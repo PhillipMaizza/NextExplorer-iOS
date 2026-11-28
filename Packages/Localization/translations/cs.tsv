@@ -950,7 +950,6 @@ login.errorSso	Jednotné přihlášení nebylo dokončeno. Zkuste to prosím zno
 login.errorNoAuthMethods	Na tomto serveru není povolen žádný způsob přihlášení.
 login.errorClientCertificateRequired	Tento server vyžaduje klientský certifikát.
 login.errorClientCertificateRejected	Server odmítl tento klientský certifikát.
-login.codeTitle	Zadejte kód
 login.codeIntroAuthenticator	Tento účet vyžaduje druhý krok. Zadejte 6místný kód z ověřovací aplikace.
 login.codeIntroRecovery	Zadejte jeden ze svých záložních kódů. Každý funguje jen jednou.
 login.codeUseRecovery	Místo toho použít záložní kód
@@ -1445,6 +1444,19 @@ emptyState.dropHintFinder	Soubory sem můžete přetáhnout také z Finderu.
 login.stepServer	Server
 login.stepLogIn	Přihlásit se
 login.stepCode	Kód
+login.serverAddressLabel	Adresa serveru
+login.serverSubtitle	Adresa, na které otevíráte NextExplorer v prohlížeči.
+login.stepProgress	%1$lld z %2$lld
+login.welcomeBack	Vítejte zpět
+login.codeTitle	Zadejte kód
+login.addClientCertificateHint	Jen pokud o něj server požádá
+login.troubleTitle	Potíže s přihlášením?
+login.lostPhoneTitle	Ztratili jste telefon?
+login.lostPhoneMessage	Použijte jeden z uložených obnovovacích kódů.
+login.schemeHttpsDetail	Šifrované, doporučeno
+login.schemeHttpDetail	Nešifrované, jen pro místní sítě
+login.schemeAccessibility	Typ připojení
+login.continueButton	Pokračovat
 apiTokens.badgeExpired	Vypršelo
 common.decrease	Snížit
 common.increase	Zvýšit

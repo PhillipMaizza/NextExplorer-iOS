@@ -1,22 +1,16 @@
 import DesignSystem
+import Localization
 import SwiftUI
 
 enum LoginCard {
     static let width: CGFloat = 440
     static let maxHeight: CGFloat = 620
     static let outerPadding: CGFloat = .space24
-    static let gradientTop = Color(red: 1.0, green: 194.0 / 255.0, blue: 40.0 / 255.0)
-    static let gradientBottom = Color(red: 1.0, green: 157.0 / 255.0, blue: 0.0)
 }
 
 struct LoginCardBackground: View {
     var body: some View {
-        LinearGradient(
-            colors: [LoginCard.gradientTop, LoginCard.gradientBottom],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
-        .ignoresSafeArea()
+        Color.accent.ignoresSafeArea()
     }
 }
 
@@ -30,7 +24,30 @@ extension View {
     }
 }
 
-#Preview("Card") {
+#if os(iOS)
+    struct LoginCloseButton: View {
+        let action: () -> Void
+
+        var body: some View {
+            Button(action: action) {
+                IconKit.close
+                    .resizable()
+                    .scaledToFit()
+                    .bold()
+                    .frame(width: .iconXSmall, height: .iconXSmall)
+                    .foregroundStyle(Color.secondaryText)
+                    .frame(width: .size36, height: .size36)
+                    .background(Circle().fill(Color.macRow))
+                    .frame(width: .size44, height: .size44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(DSPressableButtonStyle())
+            .accessibilityLabel(L10n.Common.close)
+        }
+    }
+#endif
+
+#Preview("Lock card") {
     ZStack {
         LoginCardBackground()
         DSSheetSurface()

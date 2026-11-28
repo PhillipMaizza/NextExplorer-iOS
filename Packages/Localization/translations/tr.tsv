@@ -924,7 +924,6 @@ login.errorSso	Tek oturum açma tamamlanamadı. Lütfen tekrar deneyin.
 login.errorNoAuthMethods	Bu sunucuda etkin oturum açma yöntemi yok.
 login.errorClientCertificateRequired	Bu sunucu bir istemci sertifikası istiyor.
 login.errorClientCertificateRejected	Sunucu bu istemci sertifikasını reddetti.
-login.codeTitle	Kodunuzu girin
 login.codeIntroAuthenticator	Bu hesap ikinci bir adım istiyor. Kimlik doğrulayıcı uygulamanızdaki 6 haneli kodu girin.
 login.codeIntroRecovery	Kurtarma kodlarınızdan birini girin. Her biri yalnızca bir kez işe yarar.
 login.codeUseRecovery	Bunun yerine bir kurtarma kodu kullan
@@ -1366,6 +1365,19 @@ emptyState.dropHintFinder	Dosyaları buraya Finder'dan da sürükleyebilirsiniz.
 login.stepServer	Sunucu
 login.stepLogIn	Oturum Aç
 login.stepCode	Kod
+login.serverAddressLabel	Sunucu adresi
+login.serverSubtitle	NextExplorer’ı tarayıcıda açtığınız adres.
+login.stepProgress	%1$lld / %2$lld
+login.welcomeBack	Tekrar hoş geldiniz
+login.codeTitle	Kodu girin
+login.addClientCertificateHint	Yalnızca sunucunuz isterse
+login.troubleTitle	Giriş yapmakta sorun mu var?
+login.lostPhoneTitle	Telefonunuzu mu kaybettiniz?
+login.lostPhoneMessage	Kaydettiğiniz kurtarma kodlarından birini kullanın.
+login.schemeHttpsDetail	Şifreli, önerilen
+login.schemeHttpDetail	Şifresiz, yalnızca yerel ağlar
+login.schemeAccessibility	Bağlantı türü
+login.continueButton	Devam
 apiTokens.badgeExpired	Süresi doldu
 common.decrease	Azalt
 common.increase	Artır

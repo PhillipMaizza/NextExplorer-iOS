@@ -1,10 +1,28 @@
-#if os(macOS)
-    import SwiftUI
+import SwiftUI
 
+private enum ChromeConstants {
+    static let chromeButtonOpacity: Double = 0.055
+    static let chromeHoverOpacity: Double = 0.045
+    static let hairlineShadowOpacity: Double = 0.06
+}
+
+public extension Color {
+    static let macChrome = Color("MacChrome", bundle: .module)
+    static let macSelection = Color("MacSelection", bundle: .module)
+    static let macRow = Color("MacRow", bundle: .module)
+    static let macChromeText = Color("MacChromeText", bundle: .module)
+    static let macChromeSecondary = Color("MacChromeSecondary", bundle: .module)
+    static let macChromeButton = Color.macChromeText.opacity(ChromeConstants.chromeButtonOpacity)
+    static let macChromeHover = Color.macChromeText.opacity(ChromeConstants.chromeHoverOpacity)
+    static let macCard = Color("MacCard", bundle: .module)
+    static let macLine = Color("MacLine", bundle: .module)
+    static let macSegment = Color("MacSegment", bundle: .module)
+    static let macField = Color("MacField", bundle: .module)
+    static let macCardShadow = Color.black.opacity(ChromeConstants.hairlineShadowOpacity)
+}
+
+#if os(macOS)
     private enum Constants {
-        static let chromeButtonOpacity: Double = 0.055
-        static let chromeHoverOpacity: Double = 0.045
-        static let hairlineShadowOpacity: Double = 0.06
         static let disabledTextOpacity: Double = 0.6
     }
 
@@ -29,15 +47,6 @@
     }
 
     public extension Color {
-        static let macChrome = Color("MacChrome", bundle: .module)
-        static let macCard = Color("MacCard", bundle: .module)
-        static let macSelection = Color("MacSelection", bundle: .module)
-        static let macRow = Color("MacRow", bundle: .module)
-        static let macLine = Color("MacLine", bundle: .module)
-        static let macSegment = Color("MacSegment", bundle: .module)
-        static let macField = Color("MacField", bundle: .module)
-        static let macChromeText = Color("MacChromeText", bundle: .module)
-        static let macChromeSecondary = Color("MacChromeSecondary", bundle: .module)
         static let macTagGreen = Color("MacTagGreen", bundle: .module)
         static let macTagGreenFill = Color("MacTagGreenFill", bundle: .module)
         static let macTagRed = Color("MacTagRed", bundle: .module)
@@ -50,10 +59,7 @@
         static let macRaisedSurface = Color("MacRaisedSurface", bundle: .module)
         static let macTagBlue = Color("MacTagBlue", bundle: .module)
         static let macTagBlueFill = Color("MacTagBlueFill", bundle: .module)
-        static let macChromeButton = Color.macChromeText.opacity(Constants.chromeButtonOpacity)
-        static let macChromeHover = Color.macChromeText.opacity(Constants.chromeHoverOpacity)
         static let macChromeTertiary = Color("MacChromeTertiary", bundle: .module)
         static let macChromeDisabled = Color.macChromeSecondary.opacity(Constants.disabledTextOpacity)
-        static let macCardShadow = Color.black.opacity(Constants.hairlineShadowOpacity)
     }
 #endif

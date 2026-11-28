@@ -911,7 +911,6 @@ login.errorSso	Đăng nhập một lần chưa hoàn tất. Vui lòng thử lạ
 login.errorNoAuthMethods	Máy chủ này chưa bật phương thức đăng nhập nào.
 login.errorClientCertificateRequired	Máy chủ này yêu cầu chứng chỉ máy khách.
 login.errorClientCertificateRejected	Máy chủ đã từ chối chứng chỉ máy khách này.
-login.codeTitle	Nhập mã của bạn
 login.codeIntroAuthenticator	Tài khoản này yêu cầu bước thứ hai. Hãy nhập mã 6 chữ số từ ứng dụng xác thực của bạn.
 login.codeIntroRecovery	Nhập một trong các mã khôi phục của bạn. Mỗi mã chỉ dùng được một lần.
 login.codeUseRecovery	Dùng mã khôi phục thay thế
@@ -1330,6 +1329,19 @@ emptyState.dropHintFinder	Bạn cũng có thể kéo tệp vào đây từ Finde
 login.stepServer	Máy chủ
 login.stepLogIn	Đăng nhập
 login.stepCode	Mã
+login.serverAddressLabel	Địa chỉ máy chủ
+login.serverSubtitle	Địa chỉ bạn dùng để mở NextExplorer trong trình duyệt.
+login.stepProgress	%1$lld/%2$lld
+login.welcomeBack	Chào mừng trở lại
+login.codeTitle	Nhập mã
+login.addClientCertificateHint	Chỉ khi máy chủ yêu cầu
+login.troubleTitle	Gặp sự cố khi đăng nhập?
+login.lostPhoneTitle	Mất điện thoại?
+login.lostPhoneMessage	Dùng một trong các mã khôi phục bạn đã lưu.
+login.schemeHttpsDetail	Mã hóa, nên dùng
+login.schemeHttpDetail	Không mã hóa, chỉ mạng cục bộ
+login.schemeAccessibility	Loại kết nối
+login.continueButton	Tiếp tục
 apiTokens.badgeExpired	Đã hết hạn
 common.decrease	Giảm
 common.increase	Tăng

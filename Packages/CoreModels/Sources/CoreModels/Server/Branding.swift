@@ -33,6 +33,10 @@ public struct Branding: Codable, Equatable, Sendable {
         appLogoUrl = try container.decodeIfPresent(String.self, forKey: .appLogoUrl) ?? Branding.defaultLogoPath
     }
 
+    public var isCustomized: Bool {
+        appName != Branding.defaultAppName || hasCustomLogo
+    }
+
     /// `true` once an admin has uploaded a logo, i.e. it's no longer the packaged default.
     public var hasCustomLogo: Bool {
         !appLogoUrl.isEmpty && appLogoUrl != Branding.defaultLogoPath
@@ -42,9 +46,14 @@ public struct Branding: Codable, Equatable, Sendable {
     /// (a file under `/static/logos/`); an already absolute value is returned as is.
     public func resolvedLogoURL(serverURL: URL) -> URL? {
         guard hasCustomLogo else { return nil }
-        if let absolute = URL(string: appLogoUrl), absolute.scheme != nil {
-            return absolute
+        let resolved: URL? = if let absolute = URL(string: appLogoUrl), absolute.scheme != nil {
+            absolute
+        } else {
+            URL(string: appLogoUrl, relativeTo: serverURL)?.absoluteURL
         }
-        return URL(string: appLogoUrl, relativeTo: serverURL)?.absoluteURL
+        guard let resolved, Self.webSchemes.contains(resolved.scheme?.lowercased() ?? "") else { return nil }
+        return resolved
     }
+
+    private static let webSchemes: Set<String> = ["https", "http"]
 }

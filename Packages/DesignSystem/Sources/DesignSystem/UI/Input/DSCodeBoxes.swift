@@ -10,6 +10,8 @@ public struct DSCodeBoxes: View {
     private let isInvalid: Bool
     private let accessibilityLabel: String
     private let accessibilityIdentifier: String
+    @State private var isShown = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     public init(
         code: Binding<String>,
@@ -33,7 +35,8 @@ public struct DSCodeBoxes: View {
         static let macHiddenFieldOpacity: Double = 0.01
         static let idleBorderWidth: CGFloat = 1
         static let activeBorderWidth: CGFloat = 2
-        static let idleBorderOpacity: Double = .opacityDim
+        static let staggerStep: Double = 0.04
+        static let hiddenScale: CGFloat = 0.85
         #if os(macOS)
             static let alignment: Alignment = .leading
             static var boxFill: Color {
@@ -46,11 +49,11 @@ public struct DSCodeBoxes: View {
         #else
             static let alignment: Alignment = .center
             static var boxFill: Color {
-                .backgroundSecondary
+                .macField
             }
 
             static var idleBorder: Color {
-                Color.secondaryDS.opacity(idleBorderOpacity)
+                .macLine
             }
         #endif
     }
@@ -63,8 +66,13 @@ public struct DSCodeBoxes: View {
         HStack(spacing: .space8) {
             ForEach(0 ..< length, id: \.self) { index in
                 box(at: index)
+                    .opacity(isShown ? 1 : 0)
+                    .scaleEffect(isShown || reduceMotion ? 1 : Constants.hiddenScale)
+                    .offset(y: isShown || reduceMotion ? 0 : .space8)
+                    .animation(DSMotion.appear.delay(Double(index) * Constants.staggerStep), value: isShown)
             }
         }
+        .onAppear { isShown = true }
         .frame(maxWidth: .infinity, alignment: Constants.alignment)
         // The hidden field is only as tall as one line of text, so a tap on the rest of a box
         // would miss it. The boxes take the tap themselves and hand focus to the field.

@@ -40,6 +40,7 @@ public struct LoginFormFeature {
         case submitRevert
         case oidc
         case oidcSuccessAdvance
+        case branding
     }
 
     public enum URLScheme: String, CaseIterable, Equatable, Hashable, Sendable, Identifiable {
@@ -138,6 +139,7 @@ public struct LoginFormFeature {
         public var errorMessage: String?
         public var invalidFieldsScope: InvalidFieldScope?
         public var authStatus: AuthStatus?
+        public var branding: Branding?
         /// Set when the server's TLS layer turned the app away over its client certificate, so
         /// the server page offers the certificate sheet until the address changes. Outlives the
         /// self clearing `errorMessage` on purpose: the user needs time to go find the file.
@@ -163,6 +165,7 @@ public struct LoginFormFeature {
             errorMessage: String? = nil,
             invalidFieldsScope: InvalidFieldScope? = nil,
             authStatus: AuthStatus? = nil,
+            branding: Branding? = nil,
             certificatePrompt: CertificatePrompt? = nil,
             certificateInUse: ClientCertificateSummary? = nil,
             clientCertificate: ClientCertificateFeature.State? = nil
@@ -181,6 +184,7 @@ public struct LoginFormFeature {
             self.errorMessage = errorMessage
             self.invalidFieldsScope = invalidFieldsScope
             self.authStatus = authStatus
+            self.branding = branding
             self.certificatePrompt = certificatePrompt
             self.certificateInUse = certificateInUse
             self.clientCertificate = clientCertificate
@@ -189,6 +193,12 @@ public struct LoginFormFeature {
         /// The server's host, only so a network error in the sign in log can have it blanked out.
         var serverHost: String? {
             LoginFormFeature.normalizedURL(scheme: scheme, host: host)?.host(percentEncoded: false)
+        }
+
+        var isSignInLogOffered: Bool {
+            diagnostics.problemCount >= LoginDiagnostics.problemsBeforeOffer
+                && submitPhase == .idle
+                && oidcPhase == .idle
         }
 
         mutating func logError(_ step: String, _ error: AuthClientError, at timestamp: Date) {
@@ -209,6 +219,7 @@ public struct LoginFormFeature {
             submitPhase = .idle
             oidcPhase = .idle
             authStatus = nil
+            branding = nil
             errorMessage = nil
             invalidFieldsScope = nil
             certificatePrompt = nil
@@ -232,6 +243,7 @@ public struct LoginFormFeature {
         case togglePasswordVisibility
         case testConnectionButtonTapped
         case testConnectionResponse(Result<AuthStatus, AuthClientError>)
+        case brandingLoaded(Branding)
         case advanceToCredentials
         case revertToIdle
         case revertSubmitToIdle
@@ -412,7 +424,8 @@ public struct LoginFormFeature {
                         await send(.advanceToCredentials)
                     }
                     .cancellable(id: CancelID.successAdvance, cancelInFlight: true),
-                    lookUpCertificateInUse(state)
+                    lookUpCertificateInUse(state),
+                    fetchBranding(state)
                 )
 
             case let .testConnectionResponse(.failure(error)):
@@ -432,6 +445,10 @@ public struct LoginFormFeature {
 
             case .revertSubmitToIdle:
                 state.submitPhase = .idle
+                return .none
+
+            case let .brandingLoaded(branding):
+                state.branding = branding
                 return .none
 
             case .advanceToCredentials:
@@ -665,8 +682,19 @@ public struct LoginFormFeature {
             .cancel(id: CancelID.submit),
             .cancel(id: CancelID.submitRevert),
             .cancel(id: CancelID.oidc),
-            .cancel(id: CancelID.certificateLookup)
+            .cancel(id: CancelID.certificateLookup),
+            .cancel(id: CancelID.branding)
         )
+    }
+
+    private func fetchBranding(_ state: State) -> Effect<Action> {
+        guard let url = Self.normalizedURL(scheme: state.scheme, host: state.host) else { return .none }
+        let authClient = authClient
+        return .run { send in
+            guard let branding = try? await authClient.fetchBranding(url), branding.isCustomized else { return }
+            await send(.brandingLoaded(branding))
+        }
+        .cancellable(id: CancelID.branding, cancelInFlight: true)
     }
 
     /// After a failed Test Connection, the button briefly shows a red X, then reexpands to

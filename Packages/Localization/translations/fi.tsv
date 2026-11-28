@@ -924,7 +924,6 @@ login.errorSso	Kertakirjautuminen ei onnistunut. Yritä uudelleen.
 login.errorNoAuthMethods	Tällä palvelimella ei ole käytössä mitään kirjautumistapaa.
 login.errorClientCertificateRequired	Tämä palvelin pyytää asiakasvarmennetta.
 login.errorClientCertificateRejected	Palvelin hylkäsi tämän asiakasvarmenteen.
-login.codeTitle	Syötä koodisi
 login.codeIntroAuthenticator	Tämä tili pyytää toista vaihetta. Syötä 6-numeroinen koodi todennussovelluksestasi.
 login.codeIntroRecovery	Syötä jokin palautuskoodeistasi. Jokainen toimii vain kerran.
 login.codeUseRecovery	Käytä sen sijaan palautuskoodia
@@ -1366,6 +1365,19 @@ emptyState.dropHintFinder	Voit myös vetää tiedostoja tähän Finderista.
 login.stepServer	Palvelin
 login.stepLogIn	Kirjaudu sisään
 login.stepCode	Koodi
+login.serverAddressLabel	Palvelimen osoite
+login.serverSubtitle	Osoite, jolla avaat NextExplorerin selaimessa.
+login.stepProgress	%1$lld/%2$lld
+login.welcomeBack	Tervetuloa takaisin
+login.codeTitle	Anna koodi
+login.addClientCertificateHint	Vain jos palvelin pyytää sitä
+login.troubleTitle	Ongelmia kirjautumisessa?
+login.lostPhoneTitle	Kadotitko puhelimesi?
+login.lostPhoneMessage	Käytä jotakin tallentamistasi palautuskoodeista.
+login.schemeHttpsDetail	Salattu, suositeltu
+login.schemeHttpDetail	Salaamaton, vain paikallisverkot
+login.schemeAccessibility	Yhteyden tyyppi
+login.continueButton	Jatka
 apiTokens.badgeExpired	Vanhentunut
 common.decrease	Vähennä
 common.increase	Lisää

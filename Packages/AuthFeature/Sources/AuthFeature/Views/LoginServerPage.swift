@@ -6,21 +6,14 @@ import Localization
 import SwiftUI
 
 private enum Constants {
-    static let logoSize: CGFloat = .size96
     static let checkmarkSize: CGFloat = .iconSmall
-    static let macButtonHiddenScale: CGFloat = 0.9
+    static let buttonHiddenScale: CGFloat = 0.9
     #if os(macOS)
-        static var idleButtonStyle: DSButtonStyle {
-            .primary
-        }
-
-        static let idleLabelColor: Color = .onAccent
+        static let spacing: CGFloat = .space24
+        static let horizontalPadding: CGFloat = .space24
     #else
-        static var idleButtonStyle: DSButtonStyle {
-            .inverted
-        }
-
-        static let idleLabelColor: Color = .white
+        static let spacing: CGFloat = .space24
+        static let horizontalPadding: CGFloat = .space24
     #endif
 }
 
@@ -36,195 +29,253 @@ struct LoginServerPage: View {
     let displayedErrorMessage: String?
 
     @FocusState private var isHostFocused: Bool
+    @State private var isServerInfoPresented = false
+    @State private var isSchemeMenuOpen = false
+    @State private var hostFieldHeight: CGFloat = 0
     /// Only floors the centered content's `minHeight`.
     @State private var serverScrollHeight: CGFloat = 0
-    #if os(iOS)
-        /// The "What is a server?" sheet behind the `(i)` beside the title.
-        @State private var isServerInfoPresented = false
-    #endif
 
     var body: some View {
         ScrollView {
-            VStack(spacing: .space24) {
-                Spacer(minLength: .space48)
-
-                header
-
-                VStack(spacing: .space24) {
-                    DSSegmentedControl(
-                        options: LoginFormFeature.URLScheme.allCases,
-                        selection: Binding(get: { store.scheme }, set: { store.send(.schemeChanged($0)) }),
-                        shouldAlwaysUsePill: true,
-                        label: \.displayName
-                    )
-
-                    // The picker also moves on its own: typing a leading digit (an IP) or an
-                    // `http://` prefix flips it to http. See `LoginFormFeature.inferredScheme`.
-                    TextField(
-                        text: Binding(get: { store.host }, set: { store.send(.hostChanged($0)) }),
-                        prompt: Text(hostPlaceholder).foregroundColor(Color.secondaryText)
-                    ) {
-                        EmptyView()
-                    }
-                    #if os(macOS)
-                    .macLargeField(isFocused: isHostFocused)
-                    #else
-                    .roundedFieldStyle(height: .size56)
-                    #endif
-                    .type(.body1(.regular))
-                    .tint(Color.accent)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
-                    .keyboardType(.URL)
-                    .submitLabel(.go)
-                    .onSubmit(submitTestConnection)
-                    .shake(trigger: shakeTrigger)
-                    .accessibilityIdentifier(AccessibilityIdentifiers.Login.hostField)
-                    .focused($isHostFocused)
-                    .onAppear {
-                        if shouldAutoFocus {
-                            isHostFocused = true
-                        }
-                    }
-                    .onChange(of: shouldAutoFocus) {
-                        _, ready in if ready {
-                            isHostFocused = true
-                        }
-                    }
-                }
-                .padding(.horizontal, .space24)
-
-                message
-
-                if let prompt = store.certificatePrompt {
-                    LoginCertificateButton(isRejected: prompt.isRejected) {
-                        isHostFocused = false
-                        store.send(.clientCertificateButtonTapped)
-                    }
-                    .padding(.horizontal, .space24)
-                    .transition(.opacity)
-                } else if let summary = store.certificateInUse {
-                    LoginCertificateStatus(summary: summary) {
-                        isHostFocused = false
-                        store.send(.changeClientCertificateTapped)
-                    }
-                    .padding(.horizontal, .space24)
-                    .transition(.opacity)
-                }
-
-                #if os(macOS)
-                    // No keyboard reflow on a Mac: the slot is always reserved, so the button
-                    // pops in place without shifting anything around it.
-                    testConnectionButton
-                        .padding(.horizontal, .space24)
-                        .opacity(store.host.isEmpty ? 0 : 1)
-                        .scaleEffect(store.host.isEmpty ? Constants.macButtonHiddenScale : 1)
-                        .allowsHitTesting(!store.host.isEmpty)
-                        .accessibilityHidden(store.host.isEmpty)
-                        .animation(
-                            DSMotion.pop,
-                            value: store.host.isEmpty
-                        )
-                #else
-                    if !store.host.isEmpty {
-                        testConnectionButton
-                            .padding(.horizontal, .space24)
-                            .transition(.opacity.combined(with: .move(edge: .bottom)))
-                    }
-                #endif
-
-                #if os(iOS)
-                    LoginDiagnosticsButton(diagnostics: store.diagnostics)
-                #endif
-
-                Spacer(minLength: .space48)
-            }
-            .frame(minHeight: serverScrollHeight)
-            .frame(maxWidth: .infinity)
+            page
+                .frame(minHeight: serverScrollHeight)
+                .frame(maxWidth: .infinity)
         }
         .onGeometryChange(for: CGFloat.self, of: \.size.height) { serverScrollHeight = $0 }
-        // `.interactively` swallows the first tap on `testConnectionButton` while the
-        // keyboard is up: that tap only starts the interactive dismiss gesture instead of
-        // reaching the button, so the user has to tap twice. `.immediately` dismisses on
-        // first touch instead, so the same tap reaches the button underneath.
         .scrollDismissesKeyboard(.immediately)
-        .background { LoginPageSurface(horizontalSizeClass: horizontalSizeClass) }
+        .background { LoginPageSurface() }
         .animation(DSMotion.stateFade, value: store.host.isEmpty)
-        // Get the Local Network permission alert out of the way while the user is still
-        // typing the address, not the moment they hit "Test connection".
         .onAppear { LocalNetworkPrimer.prime() }
+    }
+
+    @ViewBuilder
+    private var page: some View {
         #if os(iOS)
-            .dsSheet(isPresented: $isServerInfoPresented) {
-                ServerInfoSheet(onClose: { isServerInfoPresented = false })
+            if isCompact {
+                phoneContent
+            } else {
+                content
             }
+        #else
+            content
         #endif
     }
 
-    private var header: some View {
-        #if os(macOS)
+    #if os(iOS)
+        private var phoneContent: some View {
+            VStack(alignment: .leading, spacing: .space16) {
+                VStack(alignment: .leading, spacing: .space8) {
+                    Text(L10n.Login.serverQuestion)
+                        .type(.headline2)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(L10n.Login.serverSubtitle)
+                        .type(.body2(.regular), style: .secondary)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.bottom, .space8)
+                VStack(alignment: .leading, spacing: .space8) {
+                    DSFieldLabel(L10n.Login.serverAddressLabel, uppercased: false)
+                        .accessibilityHidden(true)
+                    DSFieldContainer(
+                        label: L10n.Login.serverAddressLabel,
+                        shakeTrigger: shakeTrigger,
+                        isInvalid: errorKind == .error && displayedErrorMessage?.isEmpty == false,
+                        isFocused: isHostFocused
+                    ) {
+                        HStack(spacing: .space8) {
+                            LoginSchemeButton(store: store, isOpen: $isSchemeMenuOpen)
+                            hostTextField
+                        }
+                    }
+                    .onGeometryChange(for: CGFloat.self, of: \.size.height) { hostFieldHeight = $0 }
+                    .overlay(alignment: .topLeading) {
+                        if isSchemeMenuOpen {
+                            LoginSchemeMenu(store: store, isOpen: $isSchemeMenuOpen)
+                                .offset(y: hostFieldHeight + .space4)
+                        }
+                    }
+                }
+                .zIndex(1)
+                if store.scheme == .http {
+                    MacNote(L10n.Login.plaintextWarning, kind: .warning)
+                        .transition(.opacity)
+                }
+                message
+                certificate
+                testConnectionButton
+                    .opacity(store.host.isEmpty ? 0 : 1)
+                    .allowsHitTesting(!store.host.isEmpty)
+                    .accessibilityHidden(store.host.isEmpty)
+                    .animation(DSMotion.pop, value: store.host.isEmpty)
+                if canAddCertificate {
+                    DSLinkRow(
+                        L10n.Login.addClientCertificate,
+                        subtitle: L10n.Login.addClientCertificateHint,
+                        icon: IconKit.shield,
+                        style: .outlined
+                    ) {
+                        isHostFocused = false
+                        store.send(.changeClientCertificateTapped)
+                    }
+                    .padding(.top, .space8)
+                    .transition(.opacity)
+                }
+                Spacer(minLength: .space24)
+                serverInfoButton
+                    .frame(maxWidth: .infinity)
+            }
+            .padding(.horizontal, Constants.horizontalPadding)
+            .padding(.top, .space24)
+            .padding(.bottom, .space16)
+            .animation(DSMotion.stateFade, value: canAddCertificate)
+            .animation(DSMotion.pop, value: isSchemeMenuOpen)
+            .animation(DSMotion.stateFade, value: store.scheme)
+            .background {
+                if isSchemeMenuOpen {
+                    Color.clear
+                        .contentShape(Rectangle())
+                        .onTapGesture { isSchemeMenuOpen = false }
+                }
+            }
+            .onChange(of: isHostFocused) { _, focused in
+                if focused {
+                    isSchemeMenuOpen = false
+                }
+            }
+        }
+
+        private var canAddCertificate: Bool {
+            store.certificatePrompt == nil && store.certificateInUse == nil
+                && LoginFormFeature.normalizedURL(scheme: store.scheme, host: store.host) != nil
+        }
+
+        private var serverInfoButton: some View {
+            Button {
+                isServerInfoPresented = true
+            } label: {
+                Label {
+                    Text(L10n.Login.serverInfoTitle).type(.body2(.semibold))
+                } icon: {
+                    IconKit.help
+                }
+                .foregroundStyle(Color.secondaryText)
+                .padding(.horizontal, .space16)
+                .frame(minHeight: .size44)
+                .dsGlass(isInteractive: true, in: Capsule())
+                .contentShape(Capsule())
+            }
+            .buttonStyle(DSPressableButtonStyle())
+            .accessibilityHint(L10n.Login.serverInfoAccessibility)
+            .dsSheet(isPresented: $isServerInfoPresented) {
+                ServerInfoSheet(onClose: { isServerInfoPresented = false })
+            }
+        }
+    #endif
+
+    private var content: some View {
+        VStack(spacing: Constants.spacing) {
+            Spacer(minLength: .space48)
             Text(L10n.Login.serverQuestion)
-                .type(.headline1)
+                .type(titleType)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, .space24)
+            DSSegmentedControl(
+                options: LoginFormFeature.URLScheme.allCases,
+                selection: Binding(get: { store.scheme }, set: { store.send(.schemeChanged($0)) }),
+                shouldAlwaysUsePill: true,
+                label: \.displayName
+            )
+            hostTextField
+                .macLargeField(isFocused: isHostFocused)
+                .shake(trigger: shakeTrigger)
+            message
+            certificate
+            testConnectionButton
+                .opacity(store.host.isEmpty ? 0 : 1)
+                .scaleEffect(store.host.isEmpty ? Constants.buttonHiddenScale : 1)
+                .allowsHitTesting(!store.host.isEmpty)
+                .accessibilityHidden(store.host.isEmpty)
+                .animation(DSMotion.pop, value: store.host.isEmpty)
+            Spacer(minLength: .space48)
+        }
+        .padding(.horizontal, Constants.horizontalPadding)
+    }
+
+    private var isCompact: Bool {
+        #if os(macOS)
+            false
         #else
-            VStack(spacing: .zero) {
-                IconKit.logo
-                    .resizable()
-                    .frame(width: Constants.logoSize, height: Constants.logoSize)
-                Button {
-                    isServerInfoPresented = true
-                } label: {
-                    // Inline `(i)` flowing right after the title text (`Text` image, so it
-                    // scales with the type and wraps with the sentence), the whole title
-                    // acting as the tap target.
-                    (
-                        Text(L10n.Login.serverQuestion)
-                            + Text(" ")
-                            + Text(IconKit.info)
-                            .font(Typography.TextType.body2(.regular).font())
-                            .foregroundColor(Color.secondaryText)
-                    )
-                    .type(.headline3, style: .primaryOnSurface)
-                    .multilineTextAlignment(.center)
-                }
-                .buttonStyle(DSPressableButtonStyle())
-                .accessibilityLabel(L10n.Login.serverQuestion)
-                .accessibilityHint(L10n.Login.serverInfoAccessibility)
-            }
-            .padding(.horizontal, .space16)
+            horizontalSizeClass != .regular
         #endif
+    }
+
+    private var titleType: Typography.TextType {
+        #if os(macOS)
+            .headline1
+        #else
+            .headline2
+        #endif
+    }
+
+    private var hostTextField: some View {
+        TextField(
+            text: Binding(get: { store.host }, set: { store.send(.hostChanged($0)) }),
+            prompt: Text(hostPlaceholder).foregroundColor(Color.secondaryText)
+        ) {
+            EmptyView()
+        }
+        .type(isCompact ? .body2(.regular) : .body1(.regular))
+        .tint(Color.accent)
+        .autocorrectionDisabled()
+        .textInputAutocapitalization(.never)
+        .keyboardType(.URL)
+        .submitLabel(.go)
+        .onSubmit(submitTestConnection)
+        .accessibilityIdentifier(AccessibilityIdentifiers.Login.hostField)
+        .focused($isHostFocused)
+        .onAppear {
+            if shouldAutoFocus {
+                isHostFocused = true
+            }
+        }
+        .onChange(of: shouldAutoFocus) { _, ready in
+            if ready {
+                isHostFocused = true
+            }
+        }
     }
 
     @ViewBuilder
     private var message: some View {
-        #if os(macOS)
-            if let errorMessage = displayedErrorMessage, !errorMessage.isEmpty {
-                MacNote(errorMessage, kind: .error)
-                    .padding(.horizontal, .space24)
-                    .transition(.opacity)
-            } else if let warning = missingPortWarning {
-                MacNote(warning, kind: .info)
-                    .padding(.horizontal, .space24)
-                    .transition(.opacity)
+        if let errorMessage = displayedErrorMessage, !errorMessage.isEmpty {
+            MacNote(errorMessage, kind: errorKind)
+                .transition(.opacity)
+        } else if let warning = missingPortWarning {
+            MacNote(warning, kind: .info)
+                .transition(.opacity)
+        }
+    }
+
+    private var errorKind: MacNote.Kind {
+        store.certificatePrompt?.isRejected == false ? .info : .error
+    }
+
+    @ViewBuilder
+    private var certificate: some View {
+        if let prompt = store.certificatePrompt {
+            LoginCertificateButton(isRejected: prompt.isRejected) {
+                isHostFocused = false
+                store.send(.clientCertificateButtonTapped)
             }
-        #else
-            if let errorMessage = displayedErrorMessage, !errorMessage.isEmpty {
-                Text(errorMessage)
-                    .type(.body2(.semibold), style: .error)
-                    .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, .space24)
-                    .transition(.opacity)
-            } else if let warning = missingPortWarning {
-                Text(warning)
-                    .type(.body1(.semibold), style: .warning)
-                    .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, .space24)
-                    .transition(.opacity)
+            .transition(.opacity)
+        } else if let summary = store.certificateInUse {
+            LoginCertificateStatus(summary: summary) {
+                isHostFocused = false
+                store.send(.changeClientCertificateTapped)
             }
-        #endif
+            .transition(.opacity)
+        }
     }
 
     private var testConnectionButton: some View {
@@ -234,7 +285,7 @@ struct LoginServerPage: View {
             isCollapsed: isCollapsed,
             style: {
                 switch store.connectionPhase {
-                case .idle, .testing: Constants.idleButtonStyle
+                case .idle, .testing: .primary
                 case .success: .success
                 case .failure: .failure
                 }
@@ -252,11 +303,11 @@ struct LoginServerPage: View {
         ZStack {
             switch store.connectionPhase {
             case .idle:
-                Text(L10n.Login.testConnection)
+                Text(isCompact ? L10n.Login.continueButton : L10n.Login.testConnection)
                     .type(.label3)
-                    .foregroundStyle(Constants.idleLabelColor)
+                    .foregroundStyle(Color.onAccent)
             case .testing:
-                DSSpinner(color: Constants.idleLabelColor)
+                DSSpinner(color: .onAccent)
             case .success:
                 IconKit.checkmark
                     .resizable()

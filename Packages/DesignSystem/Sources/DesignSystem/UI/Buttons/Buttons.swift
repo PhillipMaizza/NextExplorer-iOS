@@ -184,9 +184,9 @@ public struct DSButton: View {
     }
 }
 
-/// A CTA button that morphs between a full width rectangle with `.radiusControl` corners (matching
-/// `DSButton`) and a circle `size` wide: for async actions that show a spinner while in
-/// flight and a distinct end state (e.g. a checkmark or an X) in place, like "Test Connection".
+/// A CTA button that morphs between a full width capsule and a circle `size` wide: for async
+/// actions that show a spinner while in flight and a distinct end state (e.g. a checkmark or an X) in place, like "Test
+/// Connection".
 public struct DSAnimatedButton<Content: View, Phase: Equatable>: View {
     @Environment(\.isEnabled) private var isEnabled
 
@@ -250,8 +250,8 @@ public struct DSAnimatedButton<Content: View, Phase: Equatable>: View {
     }
 }
 
-/// Derives frame width and corner radius from one interpolated `progress` (0 = expanded
-/// `.radiusControl` rectangle, 1 = collapsed circle `height` wide) so they animate in lockstep.
+/// Derives the capsule's width from one interpolated `progress` (0 = expanded, 1 = collapsed
+/// circle `height` wide).
 struct MorphingButtonChrome: Animatable, ViewModifier {
     var progress: CGFloat
     let expandedWidth: CGFloat
@@ -264,30 +264,18 @@ struct MorphingButtonChrome: Animatable, ViewModifier {
         set { progress = newValue }
     }
 
-    /// Pure width/radius interpolation, split out from `body(content:)` so it's testable
+    /// Pure width interpolation, split out from `body(content:)` so it's testable
     /// without rendering a `View`. `nonisolated` because `ViewModifier` conformance would
     /// otherwise infer these onto `MainActor`, even though the math touches no UI state.
     nonisolated static func width(progress: CGFloat, expandedWidth: CGFloat, height: CGFloat) -> CGFloat {
         expandedWidth + (height - expandedWidth) * progress
     }
 
-    nonisolated static func radius(progress: CGFloat, height: CGFloat) -> CGFloat {
-        .radiusControl + (height / 2 - .radiusControl) * progress
-    }
-
     func body(content: Content) -> some View {
         let width = Self.width(progress: progress, expandedWidth: expandedWidth, height: height)
         content
             .frame(width: width, height: height)
-        #if os(macOS)
             .background(Capsule().fill(fillColor))
             .overlay(Capsule().strokeBorder(borderColor, lineWidth: .borderWidthHairline))
-        #else
-            .background(RoundedRectangle(cornerRadius: Self.radius(progress: progress, height: height)).fill(fillColor))
-            .overlay(
-                RoundedRectangle(cornerRadius: Self.radius(progress: progress, height: height))
-                    .stroke(borderColor, lineWidth: .borderWidthHairline)
-            )
-        #endif
     }
 }

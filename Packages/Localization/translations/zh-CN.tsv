@@ -1223,7 +1223,6 @@ login.codeField	验证码
 login.codeIntroAuthenticator	此账户需要进行第二步验证。请输入验证器 App 中的 6 位验证码。
 login.codeIntroRecovery	输入您的一个恢复码。每个恢复码只能使用一次。
 login.codeSubmit	验证
-login.codeTitle	输入验证码
 login.codeUseAuthenticator	改用验证器验证码
 login.codeUseRecovery	改用恢复码
 login.diagnosticsButton	共享登录日志
@@ -1398,6 +1397,19 @@ emptyState.dropHintFinder	你也可以从“访达”将文件拖到这里。
 login.stepServer	服务器
 login.stepLogIn	登录
 login.stepCode	验证码
+login.serverAddressLabel	服务器地址
+login.serverSubtitle	你在浏览器中打开 NextExplorer 的地址。
+login.stepProgress	%1$lld/%2$lld
+login.welcomeBack	欢迎回来
+login.codeTitle	输入验证码
+login.addClientCertificateHint	仅在服务器要求时
+login.troubleTitle	登录遇到问题？
+login.lostPhoneTitle	手机丢了？
+login.lostPhoneMessage	使用你保存的任一恢复码。
+login.schemeHttpsDetail	已加密，推荐
+login.schemeHttpDetail	未加密，仅限本地网络
+login.schemeAccessibility	连接类型
+login.continueButton	继续
 apiTokens.badgeExpired	已过期
 common.decrease	减少
 common.increase	增加

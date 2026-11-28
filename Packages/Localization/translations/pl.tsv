@@ -1283,7 +1283,6 @@ login.codeField	Kod
 login.codeIntroAuthenticator	To konto wymaga dodatkowego kroku. Wpisz 6-cyfrowy kod z aplikacji uwierzytelniającej.
 login.codeIntroRecovery	Wpisz jeden ze swoich kodów odzyskiwania. Każdy działa tylko raz.
 login.codeSubmit	Zweryfikuj
-login.codeTitle	Wpisz kod
 login.codeUseAuthenticator	Użyj zamiast tego kodu z aplikacji uwierzytelniającej
 login.codeUseRecovery	Użyj zamiast tego kodu odzyskiwania
 login.diagnosticsButton	Udostępnij dziennik logowania
@@ -1512,6 +1511,19 @@ emptyState.dropHintFinder	Możesz też przeciągnąć tu pliki z Findera.
 login.stepServer	Serwer
 login.stepLogIn	Zaloguj się
 login.stepCode	Kod
+login.serverAddressLabel	Adres serwera
+login.serverSubtitle	Adres, pod którym otwierasz NextExplorer w przeglądarce.
+login.stepProgress	%1$lld z %2$lld
+login.welcomeBack	Witaj ponownie
+login.codeTitle	Wpisz kod
+login.addClientCertificateHint	Tylko jeśli serwer o niego prosi
+login.troubleTitle	Problem z logowaniem?
+login.lostPhoneTitle	Zgubiłeś telefon?
+login.lostPhoneMessage	Użyj jednego z zapisanych kodów odzyskiwania.
+login.schemeHttpsDetail	Szyfrowane, zalecane
+login.schemeHttpDetail	Nieszyfrowane, tylko sieci lokalne
+login.schemeAccessibility	Typ połączenia
+login.continueButton	Dalej
 apiTokens.badgeExpired	Wygasł
 common.decrease	Zmniejsz
 common.increase	Zwiększ

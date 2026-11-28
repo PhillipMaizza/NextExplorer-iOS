@@ -35,6 +35,12 @@ struct LoginDiagnostics: Equatable, Sendable {
         entries.contains(where: \.isProblem)
     }
 
+    static let problemsBeforeOffer = 2
+
+    var problemCount: Int {
+        entries.count(where: \.isProblem)
+    }
+
     mutating func record(_ text: String, isProblem: Bool = false, at timestamp: Date) {
         entries.append(Entry(timestamp: timestamp, text: text, isProblem: isProblem))
         if entries.count > Constants.maxEntries {

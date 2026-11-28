@@ -21,7 +21,7 @@
         var body: some View {
             MacLoginShell {
                 MacLoginSidebarFrame {
-                    MacLoginStepRow(title: L10n.Lock.status, state: .current) {
+                    LoginStepRow(title: L10n.Lock.status, state: .current) {
                         IconKit.lock
                             .resizable()
                             .scaledToFit()

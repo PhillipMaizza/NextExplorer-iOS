@@ -5,6 +5,7 @@ import Foundation
 @DependencyClient
 public struct AuthClient: Sendable {
     public var fetchStatus: @Sendable (_ serverURL: URL) async throws -> AuthStatus
+    public var fetchBranding: @Sendable (_ serverURL: URL) async throws -> Branding = { _ in Branding() }
     public var login: @Sendable (_ serverURL: URL, _ identifier: String, _ password: String) async throws -> User
     /// The second step of a password sign in, after `login` threw `secondFactorRequired`: sends the
     /// authenticator code (or a recovery code) and persists the session the same way `login` does.

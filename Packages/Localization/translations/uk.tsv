@@ -950,7 +950,6 @@ login.errorSso	Єдиний вхід не завершено. Спробуйте
 login.errorNoAuthMethods	На цьому сервері не ввімкнено жодного способу входу.
 login.errorClientCertificateRequired	Цей сервер запитує клієнтський сертифікат.
 login.errorClientCertificateRejected	Сервер відхилив цей клієнтський сертифікат.
-login.codeTitle	Введіть код
 login.codeIntroAuthenticator	Цей обліковий запис вимагає другого кроку. Введіть 6-значний код із вашого застосунку-автентифікатора.
 login.codeIntroRecovery	Введіть один із ваших кодів відновлення. Кожен спрацьовує лише один раз.
 login.codeUseRecovery	Використати натомість код відновлення
@@ -1446,6 +1445,19 @@ emptyState.dropHintFinder	Ви також можете перетягнути с
 login.stepServer	Сервер
 login.stepLogIn	Увійти
 login.stepCode	Код
+login.serverAddressLabel	Адреса сервера
+login.serverSubtitle	Адреса, за якою ви відкриваєте NextExplorer у браузері.
+login.stepProgress	%1$lld з %2$lld
+login.welcomeBack	З поверненням
+login.codeTitle	Введіть код
+login.addClientCertificateHint	Лише якщо сервер його вимагає
+login.troubleTitle	Не вдається увійти?
+login.lostPhoneTitle	Загубили телефон?
+login.lostPhoneMessage	Скористайтеся одним зі збережених кодів відновлення.
+login.schemeHttpsDetail	Зашифровано, рекомендовано
+login.schemeHttpDetail	Без шифрування, лише локальні мережі
+login.schemeAccessibility	Тип підключення
+login.continueButton	Продовжити
 apiTokens.badgeExpired	Сплив
 common.decrease	Зменшити
 common.increase	Збільшити

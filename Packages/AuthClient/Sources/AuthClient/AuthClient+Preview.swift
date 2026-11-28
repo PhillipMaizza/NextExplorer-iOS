@@ -4,6 +4,7 @@ import Foundation
 public extension AuthClient {
     static let previewValue = AuthClient(
         fetchStatus: { _ in AuthStatus(localEnabled: true, oidcEnabled: true) },
+        fetchBranding: { _ in Branding() },
         login: { _, _, _ in User.previewAdmin },
         loginTOTP: { _, _ in User.previewAdmin },
         loginOIDC: { _, _ in User.previewAdmin },

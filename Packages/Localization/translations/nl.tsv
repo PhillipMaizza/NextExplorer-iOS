@@ -1243,7 +1243,6 @@ login.codeField	Code
 login.codeIntroAuthenticator	Voor dit account is een tweede stap nodig. Voer de 6-cijferige code uit je authenticatie-app in.
 login.codeIntroRecovery	Voer een van je herstelcodes in. Elke code werkt maar één keer.
 login.codeSubmit	Verifiëren
-login.codeTitle	Voer je code in
 login.codeUseAuthenticator	Gebruik in plaats daarvan de code van de authenticatie-app
 login.codeUseRecovery	Gebruik in plaats daarvan een herstelcode
 login.diagnosticsButton	Inloglogboek delen
@@ -1436,6 +1435,19 @@ emptyState.dropHintFinder	Je kunt ook bestanden hierheen slepen vanuit de Finder
 login.stepServer	Server
 login.stepLogIn	Inloggen
 login.stepCode	Code
+login.serverAddressLabel	Serveradres
+login.serverSubtitle	Het adres waarop je NextExplorer in een browser opent.
+login.stepProgress	%1$lld van %2$lld
+login.welcomeBack	Welkom terug
+login.codeTitle	Voer je code in
+login.addClientCertificateHint	Alleen als je server erom vraagt
+login.troubleTitle	Problemen met inloggen?
+login.lostPhoneTitle	Telefoon kwijt?
+login.lostPhoneMessage	Gebruik een van de herstelcodes die je hebt bewaard.
+login.schemeHttpsDetail	Versleuteld, aanbevolen
+login.schemeHttpDetail	Niet versleuteld, alleen lokale netwerken
+login.schemeAccessibility	Verbindingstype
+login.continueButton	Ga door
 apiTokens.badgeExpired	Verlopen
 common.decrease	Verlagen
 common.increase	Verhogen

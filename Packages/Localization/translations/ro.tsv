@@ -1263,7 +1263,6 @@ login.codeField	Cod
 login.codeIntroAuthenticator	Acest cont cere un al doilea pas. Introdu codul din 6 cifre din aplicația ta de autentificare.
 login.codeIntroRecovery	Introdu unul dintre codurile tale de recuperare. Fiecare funcționează o singură dată.
 login.codeSubmit	Verifică
-login.codeTitle	Introdu codul
 login.codeUseAuthenticator	Folosește în schimb codul din aplicația de autentificare
 login.codeUseRecovery	Folosește în schimb un cod de recuperare
 login.diagnosticsButton	Partajează jurnalul de conectare
@@ -1474,6 +1473,19 @@ emptyState.dropHintFinder	Poți trage aici fișiere și din Finder.
 login.stepServer	Server
 login.stepLogIn	Conectează-te
 login.stepCode	Cod
+login.serverAddressLabel	Adresa serverului
+login.serverSubtitle	Adresa la care deschizi NextExplorer în browser.
+login.stepProgress	%1$lld din %2$lld
+login.welcomeBack	Bine ai revenit
+login.codeTitle	Introdu codul
+login.addClientCertificateHint	Doar dacă serverul îl cere
+login.troubleTitle	Probleme la conectare?
+login.lostPhoneTitle	Ți-ai pierdut telefonul?
+login.lostPhoneMessage	Folosește unul dintre codurile de recuperare salvate.
+login.schemeHttpsDetail	Criptat, recomandat
+login.schemeHttpDetail	Necriptat, doar rețele locale
+login.schemeAccessibility	Tip de conexiune
+login.continueButton	Continuă
 apiTokens.badgeExpired	Expirat
 common.decrease	Micșorează
 common.increase	Mărește

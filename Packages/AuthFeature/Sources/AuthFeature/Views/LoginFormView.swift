@@ -37,6 +37,7 @@ public struct LoginFormView: View {
     /// form is a dialog (the Mac Add Account sheet), which simply closes instead.
     private let shouldFloodIntoApp: Bool
     private let hasStepsSidebar: Bool
+    private let onClose: (() -> Void)?
     /// Submit button's rect in this view's own space: the seed for the sign in circle that
     /// floods the screen with accent, scaling the button itself.
     @State private var submitButtonRect: CGRect = .zero
@@ -49,9 +50,6 @@ public struct LoginFormView: View {
     /// When Reduce Motion is on, the full screen accent flood (a large scaling animation) is
     /// suppressed; `AppView` already hands sign in an instant, motion free reveal instead.
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// Regular width gets the centered login card; compact (iPhone, iPad narrow multitasking)
-    /// stays full bleed. Gated on size class, never device idiom, so Split View / Slide Over
-    /// fall back to the phone layout.
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var shakeTrigger: CGFloat = 0
     @State private var identifierShakeTrigger: CGFloat = 0
@@ -67,12 +65,14 @@ public struct LoginFormView: View {
         store: StoreOf<LoginFormFeature>,
         shouldAutoFocus: Bool = true,
         shouldFloodIntoApp: Bool = true,
-        hasStepsSidebar: Bool = true
+        hasStepsSidebar: Bool = true,
+        onClose: (() -> Void)? = nil
     ) {
         self.store = store
         self.shouldAutoFocus = shouldAutoFocus
         self.shouldFloodIntoApp = shouldFloodIntoApp
         self.hasStepsSidebar = hasStepsSidebar
+        self.onClose = onClose
     }
 
     public var body: some View {
@@ -80,8 +80,7 @@ public struct LoginFormView: View {
             #if os(macOS)
                 MacLoginLayout(store: store, hasStepsSidebar: hasStepsSidebar) { pages }
             #else
-                cardWrappedPages
-                    .background(loginBackground)
+                LoginTouchLayout(store: store, onClose: onClose) { pages }
             #endif
         }
         .coordinateSpace(.named(Constants.rootSpace))
@@ -176,46 +175,6 @@ public struct LoginFormView: View {
         }
     }
 
-    #if os(iOS)
-        /// Screen background. Regular width (the card layout) sits on a warm amber accent wash so
-        /// the white card floats on a brand gradient; compact keeps the neutral app gradient.
-        private var loginBackground: some View {
-            Group {
-                if horizontalSizeClass == .regular {
-                    LoginCardBackground()
-                } else {
-                    LinearGradient.backgroundPrimary.ignoresSafeArea()
-                }
-            }
-        }
-
-        /// The two sliding pages. On regular width they float in a centered surface card over the
-        /// gradient; on compact they stay full bleed exactly as before.
-        @ViewBuilder
-        private var cardWrappedPages: some View {
-            if horizontalSizeClass == .regular {
-                // Wrap the floating card in a keyboard aware ScrollView: with the fields inside the
-                // page's own scroll view, SwiftUI's keyboard avoidance only shifts that inner scroll,
-                // so a fixed height centered card keeps its lower half (the field + button) behind the
-                // keyboard in iPad landscape. This outer scroll can lift the whole card instead;
-                // `containerRelativeFrame` keeps it centered when there's room to spare.
-                ScrollView {
-                    styledCard
-                        .containerRelativeFrame(.vertical, alignment: .center)
-                }
-                .scrollBounceBehavior(.basedOnSize)
-                .scrollIndicators(.hidden)
-            } else {
-                pages
-            }
-        }
-
-        private var styledCard: some View {
-            pages
-                .loginCard()
-        }
-    #endif
-
     private var pages: some View {
         ZStack {
             if store.currentPage == .server {
@@ -250,6 +209,7 @@ public struct LoginFormView: View {
                 LoginSecondFactorPage(
                     store: store,
                     horizontalSizeClass: horizontalSizeClass,
+                    displayedErrorMessage: displayedErrorMessage,
                     submitButtonRect: $submitButtonRect
                 )
                 .transition(.asymmetric(

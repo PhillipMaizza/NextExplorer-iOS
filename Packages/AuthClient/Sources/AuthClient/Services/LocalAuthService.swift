@@ -30,6 +30,17 @@ struct LocalAuthService: Sendable {
         return status
     }
 
+    func branding(serverURL: URL) async throws -> Branding {
+        let request = try Self.makeRequest(serverURL: serverURL, path: AuthPath.branding, method: .get)
+        let (data, response) = try await performSend(request)
+        try Self.validate(response, unauthorizedError: .sessionExpired)
+        do {
+            return try JSONDecoder().decode(Branding.self, from: data)
+        } catch {
+            throw AuthClientError.decoding(error.localizedDescription)
+        }
+    }
+
     private static let defaultHTTPSPort = 443
 
     /// The port to keep when the server answered from https: the one it answered on, or `nil` for

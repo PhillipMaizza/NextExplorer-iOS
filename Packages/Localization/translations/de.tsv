@@ -1243,7 +1243,6 @@ login.codeField	Code
 login.codeIntroAuthenticator	Dieses Konto verlangt einen zweiten Schritt. Gib den 6-stelligen Code aus deiner Authenticator-App ein.
 login.codeIntroRecovery	Gib einen deiner Wiederherstellungscodes ein. Jeder funktioniert nur einmal.
 login.codeSubmit	Bestätigen
-login.codeTitle	Code eingeben
 login.codeUseAuthenticator	Stattdessen den Authenticator-Code verwenden
 login.codeUseRecovery	Stattdessen einen Wiederherstellungscode verwenden
 login.diagnosticsButton	Anmeldeprotokoll teilen
@@ -1436,6 +1435,19 @@ emptyState.dropHintFinder	Du kannst auch Dateien aus dem Finder hierher ziehen.
 login.stepServer	Server
 login.stepLogIn	Anmelden
 login.stepCode	Code
+login.serverAddressLabel	Serveradresse
+login.serverSubtitle	Die Adresse, unter der du NextExplorer im Browser öffnest.
+login.stepProgress	%1$lld von %2$lld
+login.welcomeBack	Willkommen zurück
+login.codeTitle	Code eingeben
+login.addClientCertificateHint	Nur wenn dein Server danach fragt
+login.troubleTitle	Probleme beim Anmelden?
+login.lostPhoneTitle	Telefon verloren?
+login.lostPhoneMessage	Verwende einen deiner gespeicherten Wiederherstellungscodes.
+login.schemeHttpsDetail	Verschlüsselt, empfohlen
+login.schemeHttpDetail	Unverschlüsselt, nur lokale Netzwerke
+login.schemeAccessibility	Verbindungsart
+login.continueButton	Weiter
 apiTokens.badgeExpired	Abgelaufen
 common.decrease	Verringern
 common.increase	Erhöhen

@@ -664,6 +664,7 @@ public enum L10n {
     }
     public enum Login {
         public static var addClientCertificate: String { tr("login.addClientCertificate") }  // "Add Certificate"
+        public static var addClientCertificateHint: String { tr("login.addClientCertificateHint") }  // "Only if your server asks for one"
         public static var changeClientCertificate: String { tr("login.changeClientCertificate") }  // "Change"
         public static var clientCertificateAdded: String { tr("login.clientCertificateAdded") }  // "Certificate added"
         public static var codeField: String { tr("login.codeField") }  // "Code"
@@ -673,6 +674,7 @@ public enum L10n {
         public static var codeTitle: String { tr("login.codeTitle") }  // "Enter your code"
         public static var codeUseAuthenticator: String { tr("login.codeUseAuthenticator") }  // "Use the authenticator code instead"
         public static var codeUseRecovery: String { tr("login.codeUseRecovery") }  // "Use a recovery code instead"
+        public static var continueButton: String { tr("login.continueButton") }  // "Continue"
         public static var diagnosticsButton: String { tr("login.diagnosticsButton") }  // "Share sign in log"
         public static var diagnosticsIntro: String { tr("login.diagnosticsIntro") }
         public static var diagnosticsTitle: String { tr("login.diagnosticsTitle") }  // "Sign in log"
@@ -693,26 +695,36 @@ public enum L10n {
         public static var errorUnreachable: String { tr("login.errorUnreachable") }
         public static var hidePassword: String { tr("login.hidePassword") }  // "Hide Password"
         public static var identifierField: String { tr("login.identifierField") }  // "Email or username"
+        public static var lostPhoneMessage: String { tr("login.lostPhoneMessage") }  // "Use one of the recovery codes you saved."
+        public static var lostPhoneTitle: String { tr("login.lostPhoneTitle") }  // "Lost your phone?"
         public static var manageClientCertificate: String { tr("login.manageClientCertificate") }  // "Manage Certificate"
         public static var orDivider: String { tr("login.orDivider") }  // "or"
         public static var passwordField: String { tr("login.passwordField") }  // "Password"
         public static var plaintextWarning: String { tr("login.plaintextWarning") }
         public static var portHint: String { tr("login.portHint") }
+        public static var schemeAccessibility: String { tr("login.schemeAccessibility") }  // "Connection type"
+        public static var schemeHttpDetail: String { tr("login.schemeHttpDetail") }  // "Not encrypted, local networks only"
+        public static var schemeHttpsDetail: String { tr("login.schemeHttpsDetail") }  // "Encrypted, recommended"
+        public static var serverAddressLabel: String { tr("login.serverAddressLabel") }  // "Server address"
         public static var serverInfoAccessibility: String { tr("login.serverInfoAccessibility") }  // "About connecting to a server"
         public static var serverInfoBody: String { tr("login.serverInfoBody") }
         public static var serverInfoGuide: String { tr("login.serverInfoGuide") }  // "Open setup guide"
         public static var serverInfoTitle: String { tr("login.serverInfoTitle") }  // "What is a server?"
         public static var serverQuestion: String { tr("login.serverQuestion") }  // "Where's your instance of NextExplorer?"
+        public static var serverSubtitle: String { tr("login.serverSubtitle") }  // "The address you open NextExplorer at in a browser."
         public static var showPassword: String { tr("login.showPassword") }  // "Show Password"
         public static var ssoButton: String { tr("login.ssoButton") }  // "Sign in with SSO"
         public static var ssoClientCertificateNote: String { tr("login.ssoClientCertificateNote") }
         public static var ssoOnlyNote: String { tr("login.ssoOnlyNote") }
         public static var stepCode: String { tr("login.stepCode") }  // "Code"
         public static var stepLogIn: String { tr("login.stepLogIn") }  // "Log In"
+        public static func stepProgress(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("login.stepProgress", a0, a1) }
         public static var stepServer: String { tr("login.stepServer") }  // "Server"
         public static var submit: String { tr("login.submit") }  // "Log In"
         public static var testConnection: String { tr("login.testConnection") }  // "Test connection"
+        public static var troubleTitle: String { tr("login.troubleTitle") }  // "Trouble signing in?"
         public static func usingClientCertificate(_ a0: CVarArg) -> String { tr("login.usingClientCertificate", a0) }
+        public static var welcomeBack: String { tr("login.welcomeBack") }  // "Welcome back"
     }
     public enum MacSettings {
         public static var accountSettings: String { tr("macSettings.accountSettings") }  // "Account Settings"

@@ -1283,7 +1283,6 @@ login.codeField	Код
 login.codeIntroAuthenticator	Для этой учётной записи нужен второй шаг. Введите 6-значный код из приложения-аутентификатора.
 login.codeIntroRecovery	Введите один из резервных кодов. Каждый работает только один раз.
 login.codeSubmit	Подтвердить
-login.codeTitle	Введите код
 login.codeUseAuthenticator	Использовать код из приложения-аутентификатора
 login.codeUseRecovery	Использовать резервный код
 login.diagnosticsButton	Поделиться журналом входа
@@ -1512,6 +1511,19 @@ emptyState.dropHintFinder	Вы также можете перетащить сю
 login.stepServer	Сервер
 login.stepLogIn	Войти
 login.stepCode	Код
+login.serverAddressLabel	Адрес сервера
+login.serverSubtitle	Адрес, по которому вы открываете NextExplorer в браузере.
+login.stepProgress	%1$lld из %2$lld
+login.welcomeBack	С возвращением
+login.codeTitle	Введите код
+login.addClientCertificateHint	Только если сервер его запросит
+login.troubleTitle	Не получается войти?
+login.lostPhoneTitle	Потеряли телефон?
+login.lostPhoneMessage	Используйте один из сохранённых кодов восстановления.
+login.schemeHttpsDetail	Зашифровано, рекомендуется
+login.schemeHttpDetail	Без шифрования, только локальные сети
+login.schemeAccessibility	Тип подключения
+login.continueButton	Продолжить
 apiTokens.badgeExpired	Истёк
 common.decrease	Уменьшить
 common.increase	Увеличить

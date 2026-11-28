@@ -1243,7 +1243,6 @@ login.codeField	Kod
 login.codeIntroAuthenticator	Det här kontot kräver ett andra steg. Ange den sexsiffriga koden från din autentiseringsapp.
 login.codeIntroRecovery	Ange en av dina återställningskoder. Varje kod fungerar bara en gång.
 login.codeSubmit	Verifiera
-login.codeTitle	Ange din kod
 login.codeUseAuthenticator	Använd koden från autentiseringsappen i stället
 login.codeUseRecovery	Använd en återställningskod i stället
 login.diagnosticsButton	Dela inloggningslogg
@@ -1436,6 +1435,19 @@ emptyState.dropHintFinder	Du kan också dra filer hit från Finder.
 login.stepServer	Server
 login.stepLogIn	Logga in
 login.stepCode	Kod
+login.serverAddressLabel	Serveradress
+login.serverSubtitle	Adressen du öppnar NextExplorer på i en webbläsare.
+login.stepProgress	%1$lld av %2$lld
+login.welcomeBack	Välkommen tillbaka
+login.codeTitle	Ange din kod
+login.addClientCertificateHint	Bara om servern ber om ett
+login.troubleTitle	Problem att logga in?
+login.lostPhoneTitle	Tappat bort telefonen?
+login.lostPhoneMessage	Använd en av återställningskoderna du sparade.
+login.schemeHttpsDetail	Krypterad, rekommenderas
+login.schemeHttpDetail	Okrypterad, bara lokala nätverk
+login.schemeAccessibility	Anslutningstyp
+login.continueButton	Fortsätt
 apiTokens.badgeExpired	Har upphört
 common.decrease	Minska
 common.increase	Öka

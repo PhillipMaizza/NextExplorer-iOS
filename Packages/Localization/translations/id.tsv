@@ -911,7 +911,6 @@ login.errorSso	Single sign-on tidak selesai. Silakan coba lagi.
 login.errorNoAuthMethods	Server ini tidak mengaktifkan metode masuk apa pun.
 login.errorClientCertificateRequired	Server ini meminta sertifikat klien.
 login.errorClientCertificateRejected	Server menolak sertifikat klien ini.
-login.codeTitle	Masukkan kode Anda
 login.codeIntroAuthenticator	Akun ini meminta langkah kedua. Masukkan kode 6 digit dari aplikasi autentikator Anda.
 login.codeIntroRecovery	Masukkan salah satu kode pemulihan Anda. Masing-masing hanya berfungsi sekali.
 login.codeUseRecovery	Gunakan kode pemulihan sebagai gantinya
@@ -1330,6 +1329,19 @@ emptyState.dropHintFinder	Anda juga dapat menyeret file ke sini dari Finder.
 login.stepServer	Server
 login.stepLogIn	Masuk
 login.stepCode	Kode
+login.serverAddressLabel	Alamat server
+login.serverSubtitle	Alamat yang kamu buka untuk NextExplorer di browser.
+login.stepProgress	%1$lld dari %2$lld
+login.welcomeBack	Selamat datang kembali
+login.codeTitle	Masukkan kode
+login.addClientCertificateHint	Hanya jika server memintanya
+login.troubleTitle	Kesulitan masuk?
+login.lostPhoneTitle	Ponsel hilang?
+login.lostPhoneMessage	Gunakan salah satu kode pemulihan yang kamu simpan.
+login.schemeHttpsDetail	Terenkripsi, disarankan
+login.schemeHttpDetail	Tidak terenkripsi, hanya jaringan lokal
+login.schemeAccessibility	Jenis koneksi
+login.continueButton	Lanjutkan
 apiTokens.badgeExpired	Sudah kedaluwarsa
 common.decrease	Kurangi
 common.increase	Tambah

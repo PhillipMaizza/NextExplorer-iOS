@@ -1238,7 +1238,6 @@ login.codeField	Código
 login.codeIntroAuthenticator	Esta conta pede uma segunda etapa. Digite o código de 6 dígitos do seu app autenticador.
 login.codeIntroRecovery	Digite um dos seus códigos de recuperação. Cada um funciona apenas uma vez.
 login.codeSubmit	Verificar
-login.codeTitle	Digite seu código
 login.codeUseAuthenticator	Usar o código do autenticador
 login.codeUseRecovery	Usar um código de recuperação
 login.diagnosticsButton	Compartilhar log de login
@@ -1431,6 +1430,19 @@ emptyState.dropHintFinder	Você também pode arrastar arquivos para cá do Finde
 login.stepServer	Servidor
 login.stepLogIn	Entrar
 login.stepCode	Código
+login.serverAddressLabel	Endereço do servidor
+login.serverSubtitle	O endereço em que você abre o NextExplorer no navegador.
+login.stepProgress	%1$lld de %2$lld
+login.welcomeBack	Que bom ver você de novo
+login.codeTitle	Digite o código
+login.addClientCertificateHint	Só se o seu servidor pedir
+login.troubleTitle	Problemas para entrar?
+login.lostPhoneTitle	Perdeu o celular?
+login.lostPhoneMessage	Use um dos códigos de recuperação que você salvou.
+login.schemeHttpsDetail	Criptografado, recomendado
+login.schemeHttpDetail	Sem criptografia, só redes locais
+login.schemeAccessibility	Tipo de conexão
+login.continueButton	Continuar
 apiTokens.badgeExpired	Expirado
 common.decrease	Diminuir
 common.increase	Aumentar

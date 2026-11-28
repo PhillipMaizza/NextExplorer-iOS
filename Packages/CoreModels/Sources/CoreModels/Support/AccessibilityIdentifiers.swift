@@ -18,6 +18,7 @@ public enum AccessibilityIdentifiers {
 
     public enum Login {
         public static let hostField = "login.hostField"
+        public static let backButton = "login.backButton"
         public static let testConnectionButton = "login.testConnectionButton"
         public static let clientCertificateButton = "login.clientCertificateButton"
         public static let identifierField = "login.identifierField"
