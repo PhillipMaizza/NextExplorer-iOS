@@ -47,7 +47,7 @@
             XCTAssertTrue(hit.waitToAppear(), "The folder should be among the results")
             hit.click()
             XCTAssertTrue(field.waitToVanish(), "Choosing a result should close the panel")
-            XCTAssertTrue(backButton(in: app).waitToAppear(), "Opening the result should push the folder")
+            XCTAssertTrue(enabledEnclosingFolder(in: app).waitToAppear(), "Opening the result should push the folder")
             XCTAssertTrue(
                 text(UITestFixture.Folder.cameraRoll.name, in: app).waitToAppear(),
                 "The opened folder should load what it holds, not stay on the skeleton"
@@ -68,7 +68,7 @@
             XCTAssertTrue(hit.waitToAppear(), "The file should be among the results")
             hit.click()
             XCTAssertTrue(panelField(in: app).waitToVanish(), "Choosing a result should close the panel")
-            XCTAssertTrue(backButton(in: app).waitToVanish(), "Its folder (the root) should open")
+            XCTAssertTrue(enabledEnclosingFolder(in: app).waitToVanish(), "Its folder (the root) should open")
             XCTAssertTrue(
                 text(Fixture.folder, in: app).waitToAppear(),
                 "The folder's listing should show, not a skeleton"

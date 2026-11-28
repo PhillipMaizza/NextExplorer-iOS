@@ -12,9 +12,9 @@
             item.click()
         }
 
-        /// A row of the Offline table, found by its name cell like a Browse table row.
+        /// A row of the Offline table, found by its name cell inside the table, not the inspector.
         private func offlineRow(_ name: String, in app: XCUIApplication) -> XCUIElement {
-            text(name, in: app)
+            app.outlines.staticTexts.showing(name)
         }
 
         /// One launch through the section: it starts empty with no Sort button; the file menu keeps
@@ -25,11 +25,11 @@
             let app = launchApp()
             openOffline(in: app)
             XCTAssertTrue(
-                text(L10n.Offline.tabEmpty, in: app).waitToAppear(),
+                text(L10n.EmptyGuide.offlineTitle, in: app).waitToAppear(),
                 "With nothing pinned the Offline section says so"
             )
             XCTAssertFalse(
-                app.toolbars.buttons[L10n.Common.sort].exists,
+                app.buttons[L10n.Common.sort].exists,
                 "The table sorts from its headers, so the section has no Sort button"
             )
 
@@ -47,8 +47,8 @@
             XCTAssertTrue(offlineRow(Fixture.file, in: app).waitToAppear(), "A pinned file is listed in Offline")
             XCTAssertTrue(dot.waitToVanish(), "Opening Offline clears it")
             XCTAssertFalse(
-                app.toolbars.buttons[L10n.Menu.activity].exists,
-                "An offline run shows in the bottom bar, never as the toolbar's transfers button"
+                app.buttons[L10n.DownloadQueue.navigationTitle].exists,
+                "A finished offline run leaves no downloads button in the toolbar"
             )
 
             offlineRow(Fixture.file, in: app).doubleClick()
@@ -59,12 +59,12 @@
             XCTAssertTrue(sheet.waitToVanish(), "Esc closes it, back on the Offline section")
 
             let remove = app.menuItems[L10n.Common.remove]
-            let confirm = app.labeledButton(L10n.Offline.removeConfirm)
+            let confirm = app.sheets.buttons.labeled(L10n.Offline.removeConfirm)
             openMenu({ offlineRow(Fixture.file, in: app).rightClick() }, until: remove)
             remove.click()
             XCTAssertTrue(confirm.waitToAppear(), "Removing asks first")
             XCTAssertTrue(offlineRow(Fixture.file, in: app).exists, "The file stays while the question is open")
-            app.labeledButton(L10n.Common.cancel).click()
+            app.sheets.buttons.labeled(L10n.Common.cancel).click()
             XCTAssertTrue(confirm.waitToVanish())
             XCTAssertTrue(offlineRow(Fixture.file, in: app).exists, "Cancel keeps the pin")
 
@@ -72,7 +72,7 @@
             remove.click()
             XCTAssertTrue(confirm.waitToAppear())
             confirm.click()
-            XCTAssertTrue(text(L10n.Offline.tabEmpty, in: app).waitToAppear(), "The last pin is gone")
+            XCTAssertTrue(text(L10n.EmptyGuide.offlineTitle, in: app).waitToAppear(), "The last pin is gone")
         }
 
         func testAPinnedFolderOpensFromTheOfflineSectionAndGoesBack() {
@@ -83,7 +83,10 @@
 
             offlineRow(Fixture.folder, in: app).doubleClick()
 
-            XCTAssertTrue(backButton(in: app).waitToAppear(UITestTimeout.standard, "A pinned folder opens in place"))
+            XCTAssertTrue(
+                backButton(in: app).isEnabled(within: UITestTimeout.standard),
+                "A pinned folder opens in place"
+            )
             backButton(in: app).click()
             XCTAssertTrue(offlineRow(Fixture.folder, in: app).waitToAppear(), "Back returns to the Offline list")
         }

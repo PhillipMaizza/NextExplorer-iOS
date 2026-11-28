@@ -14,6 +14,8 @@
             /// What the file tests name a new folder and rename a file to.
             static let newFolderName = "Reports"
             static let renamedFile = "todo.txt"
+            static let newFileName = "plan.txt"
+            static let newFileText = "First line"
             /// A language other than English, for the live language switch.
             static let otherLanguage = "de"
             static let languageScroll: CGFloat = 120
@@ -23,11 +25,16 @@
             static let refreshKey = "r"
             static let goToFolderKey = "g"
             static let settingsKey = ","
+            static let copyKey = "c"
+            static let pasteKey = "v"
+            static let undoKey = "z"
+            static let settingsSidebarRows = 18
+            static let settingsWindowID = "com_apple_SwiftUI_Settings_window"
         }
 
         /// A by me link and the with me link in the mocked shares.
         static let byMeShare = "Electricity"
-        static let withMeShare = "Team Roadmap"
+        static let withMeShare = "Q1 planning"
 
         /// Text on screen, matched by label or value: table cells expose their text as a value.
         func text(_ string: String, in app: XCUIApplication) -> XCUIElement {
@@ -100,12 +107,18 @@
         }
 
         func backButton(in app: XCUIApplication) -> XCUIElement {
-            app.toolbars.buttons.labeled(L10n.Common.back)
+            app.buttons.labeled(L10n.Common.back)
         }
 
-        /// A segment of a native segmented control, which the Mac exposes as a radio button.
+        func enabledEnclosingFolder(in app: XCUIApplication) -> XCUIElement {
+            app.buttons
+                .matching(NSPredicate(format: "label == %@ AND enabled == true", L10n.Menu.enclosingFolder))
+                .firstMatch
+        }
+
+        /// A segment of `MacSegmentedPicker`, one button per option.
         func segment(_ title: String, in app: XCUIApplication) -> XCUIElement {
-            app.radioButtons.titled(title)
+            app.buttons.labeled(title)
         }
 
         /// Clicks into the table so the window is key: menu commands that act on the visible
@@ -120,6 +133,28 @@
             }, until: sentinel)
         }
 
+        /// Lower Settings sidebar rows only exist once scrolled to, so the arrows walk down from Accounts.
+        func selectSettingsPane(_ title: String, in app: XCUIApplication) {
+            let sidebar = settingsWindow(in: app).buttons
+            sidebar.labeled(L10n.Settings.sectionAccounts).click()
+            let pane = sidebar.labeled(title)
+            var steps = 0
+            while !(pane.exists && pane.isHittable), steps < Constants.settingsSidebarRows {
+                app.typeKey(XCUIKeyboardKey.downArrow, modifierFlags: [])
+                steps += 1
+            }
+            pane.click()
+        }
+
+        func settingsWindow(in app: XCUIApplication) -> XCUIElement {
+            app.windows[Constants.settingsWindowID].firstMatch
+        }
+
+        func openAccountPanel(in app: XCUIApplication, until sentinel: XCUIElement) {
+            let accounts = app.labeledButton(L10n.Settings.sectionAccounts)
+            openMenu({ accounts.click() }, until: sentinel)
+        }
+
         func focusWindow(_ app: XCUIApplication) {
             text(Fixture.folder, in: app).click()
         }
@@ -131,10 +166,10 @@
             // The table can still be rebuilding its rows right after launch, which drops the first
             // double click; one retry covers it.
             folder.doubleClick()
-            if !backButton(in: app).appears(within: UITestTimeout.short) {
+            if !enabledEnclosingFolder(in: app).appears(within: UITestTimeout.short) {
                 text(Fixture.folder, in: app).doubleClick()
             }
-            XCTAssertTrue(backButton(in: app).waitToAppear(
+            XCTAssertTrue(enabledEnclosingFolder(in: app).waitToAppear(
                 UITestTimeout.standard,
                 "Double click should open the folder",
                 file: file,

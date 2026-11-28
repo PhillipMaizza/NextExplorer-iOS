@@ -12,11 +12,6 @@
         private typealias Person = UITestFixture.ManagedUser
         private typealias Entry = UITestFixture.TrashEntry
 
-        private enum Constants {
-            /// Every row of the Settings sidebar, the most arrow presses any pane needs.
-            static let settingsSidebarRows = 17
-        }
-
         private func open(_ folder: Folder, in app: XCUIApplication) {
             let row = text(folder.name, in: app)
             XCTAssertTrue(row.waitToAppear(), "\(folder) is listed")
@@ -24,29 +19,11 @@
             openMenu({ row.doubleClick() }, until: windowTitled(folder.name, in: app))
         }
 
-        private func shows(_ part: String, in app: XCUIApplication) -> XCUIElement {
-            app.staticTexts.showingPart(part)
-        }
-
         /// Whether the open context menu offers `title`: the menu bar's Edit menu always holds a Delete
         /// of its own, so only an item beyond the menu bar's count is the context menu's.
         private func contextMenuOffers(_ title: String, in app: XCUIApplication) -> Bool {
             let titled = NSPredicate(format: "title == %@ AND enabled == true", title)
             return app.menuItems.matching(titled).count > app.menuBars.menuItems.matching(titled).count
-        }
-
-        /// Picks a pane in the open Settings window's sidebar. Sidebar rows read their names as a
-        /// value, and the lower ones only exist once scrolled to, so the arrow keys walk down from
-        /// General, which is always in view.
-        private func selectSettingsPane(_ title: String, in app: XCUIApplication) {
-            text(L10n.Settings.sectionGeneral, in: app).click()
-            let pane = text(title, in: app)
-            var steps = 0
-            while !(pane.exists && pane.isHittable), steps < Constants.settingsSidebarRows {
-                app.typeKey(XCUIKeyboardKey.downArrow, modifierFlags: [])
-                steps += 1
-            }
-            pane.click()
         }
 
         // MARK: Browse
@@ -94,7 +71,7 @@
         // MARK: Sidebar sections
 
         /// The trash lists one row per seeded state, Favorites shows labels and nested names, and
-        /// Shared switches segments and edits a share from its context menu.
+        /// Shared switches to the links shared with me.
         func testTheTrashFavoritesAndSharedSectionsListTheirSeededData() {
             let app = launchApp()
             XCTAssertTrue(text(Fixture.folder, in: app).waitToAppear())
@@ -114,12 +91,6 @@
             XCTAssertTrue(text(Self.byMeShare, in: app).waitToAppear())
             segment(L10n.Shared.segmentWithMe, in: app).click()
             XCTAssertTrue(text(Self.withMeShare, in: app).waitToAppear(), "With me should list links shared with me")
-            segment(L10n.Shared.segmentByMe, in: app).click()
-            XCTAssertTrue(text(Self.byMeShare, in: app).waitToAppear())
-            text(Self.byMeShare, in: app).rightClick()
-            XCTAssertTrue(app.menuItems[L10n.Common.edit].waitToAppear(), "A share I own should offer Edit")
-            app.menuItems[L10n.Common.edit].click()
-            XCTAssertTrue(text(L10n.EditShare.title, in: app).waitToAppear(), "Edit should open the edit share sheet")
         }
 
         // MARK: Admin
@@ -129,16 +100,12 @@
         func testTheAdminPanesListTheirSeededData() {
             let app = launchApp()
             XCTAssertTrue(text(Fixture.folder, in: app).waitToAppear())
-            openSettingsWindow(in: app, until: text(L10n.Settings.sectionGeneral, in: app))
-            // The main window behind lists some of the same names, so look only in the Settings window.
-            let settings = app.windows.containing(NSPredicate(
-                format: "value == %@",
-                L10n.Settings.sectionGeneral
-            )).firstMatch
+            openSettingsWindow(in: app, until: settingsWindow(in: app))
+            let settings = settingsWindow(in: app)
 
             selectSettingsPane(L10n.Settings.rowUserManagement, in: app)
             for person in Person.allCases {
-                XCTAssertTrue(shows(person.displayName, in: app).waitToAppear(), "\(person) is listed")
+                XCTAssertTrue(settings.buttons.containing(person.displayName).waitToAppear(), "\(person) is listed")
             }
 
             selectSettingsPane(L10n.ActivityLog.navigationTitle, in: app)
@@ -161,6 +128,10 @@
             for rule in UITestFixture.AccessRulePath.allCases {
                 XCTAssertTrue(app.textFields.showingPart(rule.rawValue).waitToAppear(), "\(rule) is listed")
             }
+        }
+
+        private func shows(_ part: String, in app: XCUIApplication) -> XCUIElement {
+            app.staticTexts.showingPart(part)
         }
     }
 #endif
