@@ -9,6 +9,8 @@
     /// start empty.
     /// The lock keeps it safe across the client's `@Sendable` async closures.
     final class MockFileTree: @unchecked Sendable {
+        static let archiveExtensions = [Constants.archiveExtension]
+
         private enum Constants {
             static let untitledFolder = "Untitled Folder"
             static let archiveKind = "zip"

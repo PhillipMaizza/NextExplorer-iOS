@@ -7,6 +7,7 @@
         private static let projects = UITestFixture.Folder.projects.name
         private static let website = UITestFixture.Folder.website.name
         private static let archive = UITestFixture.File.siteBackup.name
+        private static let archiveEntry = UITestFixture.File.index.name
 
         func testAnOlderVersionRestoresFromTheVersionsMenu() {
             let app = launchApp()
@@ -37,7 +38,7 @@
             XCTAssertTrue(file.exists, "The file stays listed")
         }
 
-        func testAZipPeeksExtractsHereAndAFolderCompresses() {
+        func testAZipOpensToItsEntriesExtractsHereAndAFolderCompresses() {
             let app = launchApp()
             let projects = text(Self.projects, in: app)
             XCTAssertTrue(projects.waitToAppear())
@@ -49,9 +50,14 @@
             zip.click()
             app.typeKey(XCUIKeyboardKey.space, modifierFlags: [])
             let peek = app.descendants(matching: .any)[AccessibilityIdentifiers.Browse.peekCard]
-            XCTAssertTrue(peek.waitToAppear(), "Space peeks into the zip")
-            app.typeKey(XCUIKeyboardKey.space, modifierFlags: [])
-            XCTAssertTrue(peek.waitToVanish())
+            XCTAssertTrue(peek.waitToAppear(), "Space peeks at the zip")
+            app.typeKey(XCUIKeyboardKey.return, modifierFlags: [])
+            XCTAssertTrue(
+                app.buttons.containing(Self.archiveEntry).waitToAppear(),
+                "Opening the zip lists what it holds"
+            )
+            app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
+            XCTAssertTrue(app.buttons.containing(Self.archiveEntry).waitToVanish(), "Esc closes the archive")
 
             let extract = app.menuItems[L10n.Browse.actionExtractHere]
             openMenu({ zip.rightClick() }, until: extract)

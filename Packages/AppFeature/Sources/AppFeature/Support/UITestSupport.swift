@@ -342,12 +342,13 @@
                         items: items.map { DeleteImpact.Disposition(path: $0.id, isTrashBound: true) }
                     ))
                 }
-                // A server with trash and versions on: deletes can be restored or purged, files keep versions.
+                // A server with trash, archives and versions on, as the real one is configured.
                 client.serverFeatures = { _ in
                     ServerFeatures(
                         isUserVolumesEnabled: true,
                         isVolumeUsageEnabled: true,
                         trash: TrashAvailability(isEnabled: true, retentionDays: trashRetentionDays),
+                        archiveExtensions: MockFileTree.archiveExtensions,
                         isVersionsEnabled: true
                     )
                 }
@@ -381,6 +382,16 @@
                     return store.transfer(items, to: destination, operation: operation)
                 }
                 client.compressItems = { _, items in store.compress(items) }
+                client.listArchive = { _, _, inside in
+                    ArchiveListing(
+                        inside: inside,
+                        entries: inside.isEmpty
+                            ? UITestFixture.File.archiveEntries.map {
+                                ArchiveListingEntry(path: $0.name, name: $0.name, isDirectory: false, size: 1024)
+                            }
+                            : []
+                    )
+                }
                 client.extractZipHere = { _, archive, _ in [store.extractHere(archive)] }
                 // Sizes and counts come from the tree; a per file "download" completes at once, so the
                 // offline flow runs without a backend or disk writes.
