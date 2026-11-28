@@ -5,7 +5,8 @@
 
     final class MacSharingUITests: MacUITestCase {
         private enum Constants {
-            static let labelSuffix = " 2026"
+            static let editedLabel = "Electricity 2026"
+            static let selectAllKey = "a"
         }
 
         func testAShareLinkMadeFromAFileShowsInShared() {
@@ -45,10 +46,19 @@
             edit.click()
             let save = app.labeledButton(L10n.EditShare.save)
             XCTAssertTrue(save.waitToAppear(), "Edit opens the share sheet")
-            app.typeText(Constants.labelSuffix)
+            app.typeKey(Constants.selectAllKey, modifierFlags: .command)
+            app.typeText(Constants.editedLabel)
             save.click()
             XCTAssertTrue(save.waitToVanish(), "Save closes the sheet")
             XCTAssertTrue(row.exists, "The saved link stays listed")
+
+            openMenu({ row.rightClick() }, until: edit)
+            edit.click()
+            let label = app.sheets.textFields.firstMatch
+            XCTAssertTrue(label.waitToAppear(), "Edit opens again")
+            XCTAssertEqual(label.value as? String, Constants.editedLabel, "The saved label comes back")
+            app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
+            XCTAssertTrue(save.waitToVanish(), "Esc closes the sheet")
 
             openMenu({ row.rightClick() }, until: edit)
             clickContextMenuItem(L10n.Common.delete, in: app)

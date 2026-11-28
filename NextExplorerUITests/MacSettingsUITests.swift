@@ -35,11 +35,11 @@
             if !german.isHittable {
                 languages.scroll(byDeltaX: 0, deltaY: -Constants.languageScroll)
             }
+            let englishRow = settingsWindow(in: app).buttons.labeled(L10n.Settings.rowAppearance)
+            XCTAssertTrue(englishRow.exists, "The sidebar starts in English")
             german.click()
-            XCTAssertTrue(
-                text(L10n.Settings.rowAppearance, in: app).waitToVanish(),
-                "The Settings window should switch to the new language"
-            )
+            XCTAssertTrue(englishRow.waitToVanish(), "The Settings window should switch to the new language")
+            XCTAssertTrue(settingsWindow(in: app).exists, "Settings stays open through the switch")
         }
 
         /// The licenses sheet in About closes with Esc like any Mac dialog.
