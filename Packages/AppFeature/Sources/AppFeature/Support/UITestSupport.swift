@@ -317,6 +317,7 @@
                     return store.createFolder(in: path, named: name)
                 }
                 client.renameItem = { _, item, newName in store.rename(item, to: newName) }
+                client.createFile = { _, path, name in store.addFile(named: name, size: 0, in: path) }
                 client.uploadFile = { _, fileURL, fileName, destination, onProgress in
                     if fileName.hasPrefix(UITestFixture.failingFolderName) {
                         throw FilesClientError.network(injectedFailure)
@@ -341,12 +342,13 @@
                         items: items.map { DeleteImpact.Disposition(path: $0.id, isTrashBound: true) }
                     ))
                 }
-                // A server with its trash on: deletes land there and can be restored or purged.
+                // A server with trash and versions on: deletes can be restored or purged, files keep versions.
                 client.serverFeatures = { _ in
                     ServerFeatures(
                         isUserVolumesEnabled: true,
                         isVolumeUsageEnabled: true,
-                        trash: TrashAvailability(isEnabled: true, retentionDays: trashRetentionDays)
+                        trash: TrashAvailability(isEnabled: true, retentionDays: trashRetentionDays),
+                        isVersionsEnabled: true
                     )
                 }
                 client.fetchTrash = { _ in store.trashListing() }
@@ -379,6 +381,7 @@
                     return store.transfer(items, to: destination, operation: operation)
                 }
                 client.compressItems = { _, items in store.compress(items) }
+                client.extractZipHere = { _, archive, _ in [store.extractHere(archive)] }
                 // Sizes and counts come from the tree; a per file "download" completes at once, so the
                 // offline flow runs without a backend or disk writes.
                 client.fetchUsage = { _, path in

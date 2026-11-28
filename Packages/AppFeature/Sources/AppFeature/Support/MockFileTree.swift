@@ -64,7 +64,8 @@
             }
         }
 
-        func addFile(named name: String, size: Int64, in path: String) {
+        @discardableResult
+        func addFile(named name: String, size: Int64, in path: String) -> FileItem {
             locked {
                 let suffix = (name as NSString).pathExtension.lowercased()
                 let file = FileItem(
@@ -75,6 +76,7 @@
                     kind: suffix.isEmpty ? FileItem.unknownKind : suffix
                 )
                 folders[path, default: []].append(file)
+                return file
             }
         }
 
@@ -325,6 +327,10 @@
                     )
                 )
             }
+        }
+
+        func extractHere(_ archive: FileItem) -> FileItem {
+            createFolder(in: archive.path, named: (archive.name as NSString).deletingPathExtension)
         }
 
         func compress(_ items: [FileItem]) -> FileItem {
