@@ -186,4 +186,15 @@ public extension LockFeature.State {
             )
         )
     }
+
+    static func previewSeveralAccounts() -> Self {
+        let state = preview(authMode: .local)
+        @Shared(.inMemory(AccountSummary.sharedKey)) var accounts: [AccountSummary] = []
+        var other = state.account
+        other.id = "other"
+        other.username = "sam"
+        other.isLocked = false
+        $accounts.withLock { $0 = [state.account, other] }
+        return state
+    }
 }

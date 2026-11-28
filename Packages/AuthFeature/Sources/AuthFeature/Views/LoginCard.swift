@@ -4,24 +4,6 @@ import SwiftUI
 
 enum LoginCard {
     static let width: CGFloat = 440
-    static let maxHeight: CGFloat = 620
-    static let outerPadding: CGFloat = .space24
-}
-
-struct LoginCardBackground: View {
-    var body: some View {
-        Color.accent.ignoresSafeArea()
-    }
-}
-
-extension View {
-    func loginCard() -> some View {
-        frame(maxWidth: LoginCard.width, maxHeight: LoginCard.maxHeight)
-            .clipShape(RoundedRectangle(cornerRadius: .radiusCard, style: .continuous))
-            .elevation(.level16)
-            .frame(maxWidth: .infinity)
-            .padding(LoginCard.outerPadding)
-    }
 }
 
 #if os(iOS)
@@ -46,12 +28,3 @@ extension View {
         }
     }
 #endif
-
-#Preview("Lock card") {
-    ZStack {
-        LoginCardBackground()
-        DSSheetSurface()
-            .frame(height: .size96)
-            .loginCard()
-    }
-}

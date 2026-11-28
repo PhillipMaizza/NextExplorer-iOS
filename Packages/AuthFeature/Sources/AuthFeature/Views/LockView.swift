@@ -11,10 +11,7 @@ public struct LockView: View {
     #endif
 
     private enum Constants {
-        #if os(iOS)
-            static let badgeSize: CGFloat = .size96
-            static let badgeFillOpacity: Double = .opacityWash
-        #elseif os(macOS)
+        #if os(macOS)
             static let sheetWidth: CGFloat = 520
             static let sheetHeight: CGFloat = 640
             static let cancelTrailing: CGFloat = .space32
@@ -32,9 +29,9 @@ public struct LockView: View {
                 MacLockView(store: store) { actions }
             #elseif os(iOS)
                 if horizontalSizeClass == .regular {
-                    card
+                    MacLockView(store: store) { actions }
                 } else {
-                    fullScreen
+                    LockPhoneView(store: store) { actions }
                 }
             #endif
         }
@@ -60,75 +57,6 @@ public struct LockView: View {
             )
         }
     }
-
-    #if os(iOS)
-        private var fullScreen: some View {
-            VStack(spacing: .space24) {
-                Spacer()
-                header
-                account
-                Spacer()
-                actions
-            }
-            .padding(.horizontal, .space24)
-            .padding(.bottom, .space32)
-            .frame(maxWidth: .sheetCardMaxWidth)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .backgroundGradient()
-        }
-
-        private var card: some View {
-            ZStack {
-                LoginCardBackground()
-                ScrollView {
-                    VStack(spacing: .space24) {
-                        header
-                        account
-                        actions
-                    }
-                    .padding(.space32)
-                    .background(DSSheetSurface(in: RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)))
-                    .loginCard()
-                    .containerRelativeFrame(.vertical, alignment: .center)
-                }
-                .scrollBounceBehavior(.basedOnSize)
-                .scrollIndicators(.hidden)
-            }
-        }
-
-        private var account: some View {
-            VStack(spacing: .space12) {
-                LockAccountCard(account: store.account)
-                if let problem = store.problem {
-                    Text(Self.message(for: problem, account: store.account))
-                        .type(.body2(.semibold), style: .error)
-                        .multilineTextAlignment(.center)
-                        .frame(maxWidth: .infinity)
-                        .accessibilityIdentifier(AccessibilityIdentifiers.Lock.problem)
-                }
-            }
-        }
-
-        private var header: some View {
-            VStack(spacing: .space12) {
-                IconKit.lock
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: .iconLarge, height: .iconLarge)
-                    .foregroundStyle(Color.accentText)
-                    .frame(width: Constants.badgeSize, height: Constants.badgeSize)
-                    .background(Circle().fill(Color.accent.opacity(Constants.badgeFillOpacity)))
-                    .accessibilityHidden(true)
-                Text(L10n.Lock.title)
-                    .type(.headline3, style: .primaryOnSurface)
-                    .multilineTextAlignment(.center)
-                    .accessibilityAddTraits(.isHeader)
-                Text(L10n.Lock.subtitle)
-                    .type(.body2(.regular), style: .secondary)
-                    .multilineTextAlignment(.center)
-            }
-        }
-    #endif
 
     private var actions: some View {
         VStack(spacing: .space8) {
@@ -225,12 +153,12 @@ public struct LockView: View {
     return LockView(store: Store(initialState: state) { LockFeature() })
 }
 
-#Preview("Card, password account") {
+#Preview("iPad, password account") {
     LockView(store: Store(initialState: .preview(authMode: .local)) { LockFeature() })
         .environment(\.horizontalSizeClass, .regular)
 }
 
-#Preview("Card, other account") {
+#Preview("iPad, other account") {
     var state = LockFeature.State.preview(authMode: .oidc)
     state.problem = .otherAccount
     return LockView(store: Store(initialState: state) { LockFeature() })
