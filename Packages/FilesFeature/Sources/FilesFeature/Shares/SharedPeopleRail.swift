@@ -8,14 +8,14 @@ private enum Constants {
     static let ringWidth: CGFloat = 2
     static let ringGap: CGFloat = 3
     static let iconSize: CGFloat = .size18
-    static let itemWidth: CGFloat = 52
+    static let itemWidth: CGFloat = .size72
     static let badgeHeight: CGFloat = .size18
     static let badgeBorder: CGFloat = 2
     static let badgeOffset = CGSize(width: 3, height: 2)
     static let allFillOpacity: Double = 0.2
     static let compactCircleSize: CGFloat = .size40
     static let compactIconSize: CGFloat = .iconSmall
-    static let compactItemWidth: CGFloat = .size48
+    static let compactItemWidth: CGFloat = .size64
     static let dimmedOpacity: Double = .opacityDim
 }
 
@@ -88,7 +88,9 @@ private struct SharedRailButton: View {
                     .overlay(alignment: .bottomTrailing) { countBadge }
                 Text(label)
                     .type(.caption(isSelected ? .bold : .regular), style: isSelected ? .primaryOnSurface : .secondary)
-                    .lineLimit(1)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .help(option.name)
             }
             .frame(width: isCompact ? Constants.compactItemWidth : Constants.itemWidth)
@@ -168,6 +170,7 @@ private let previewOptions: [SharedFeature.FilterOption] = [
     .init(filter: .people(["u1"]), name: "Anna Moreau", count: 2),
     .init(filter: .people(["u2"]), name: "Jonas Keller", count: 2),
     .init(filter: .people(["u3"]), name: "Lea Sato", count: 1, isDimmed: true),
+    .init(filter: .people(["u4"]), name: "Maria José García López", count: 1),
 ]
 
 #Preview("Rail: All") {
