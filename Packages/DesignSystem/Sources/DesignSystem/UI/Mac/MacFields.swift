@@ -96,48 +96,10 @@
         }
     }
 
-    private enum LargeFieldConstants {
-        static let shape = RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-        static let haloOpacity: Double = 0.3
-        static let haloWidth: CGFloat = .size6
-    }
-
     public extension View {
         func macAccentCaret(isFocused: Bool, isRevealed: Bool) -> some View {
             background(MacAccentCaret(isFocused: isFocused, isRevealed: isRevealed))
         }
-
-        func macLargeField(isFocused: Bool, isInvalid: Bool = false) -> some View {
-            textFieldStyle(.plain)
-                .type(.body1(.regular))
-                .padding(.horizontal, .space16)
-                .macMinHeight(.xxLarge)
-                .background(LargeFieldConstants.shape.fill(Color.macField))
-                .background(
-                    LargeFieldConstants.shape
-                        .stroke(
-                            Color.accent.opacity(LargeFieldConstants.haloOpacity),
-                            lineWidth: LargeFieldConstants.haloWidth
-                        )
-                        .opacity(isFocused ? 1 : 0)
-                )
-                .overlay(
-                    LargeFieldConstants.shape.strokeBorder(
-                        macLargeFieldBorder(isFocused: isFocused, isInvalid: isInvalid),
-                        lineWidth: isFocused ? .borderWidthFocused : .borderWidthHairline
-                    )
-                )
-                .focusEffectDisabled()
-                .animation(DSMotion.quickFade, value: isFocused)
-                .animation(DSMotion.stateFade, value: isInvalid)
-        }
-    }
-
-    private func macLargeFieldBorder(isFocused: Bool, isInvalid: Bool) -> Color {
-        if isInvalid {
-            return .negative
-        }
-        return isFocused ? .accentText : .macLine
     }
 
     #Preview("Secure field") {

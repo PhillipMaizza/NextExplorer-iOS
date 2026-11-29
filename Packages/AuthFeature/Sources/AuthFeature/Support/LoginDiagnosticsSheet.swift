@@ -10,9 +10,11 @@ struct LoginDiagnosticsButton: View {
     /// SwiftUI would see an unchanged input and never redraw the button once a failure lands.
     let hasProblem: Bool
     let text: String
+    let isRow: Bool
     @State private var isPresented = false
 
-    init(diagnostics: LoginDiagnostics) {
+    init(diagnostics: LoginDiagnostics, isRow: Bool = false) {
+        self.isRow = isRow
         hasProblem = diagnostics.hasProblem
         text = diagnostics.hasProblem ? diagnostics.rendered(header: LoginDiagnostics.environmentHeader()) : ""
     }
@@ -29,16 +31,17 @@ struct LoginDiagnosticsButton: View {
 }
 
 private extension LoginDiagnosticsButton {
+    @ViewBuilder
     var diagnosticsButton: some View {
-        #if os(macOS)
+        if isRow {
+            DSLinkRow(L10n.Login.troubleTitle, subtitle: L10n.Login.diagnosticsButton, icon: IconKit.document) {
+                isPresented = true
+            }
+        } else {
             MacLoginFooterLink(title: L10n.Login.diagnosticsButton, icon: IconKit.document) {
                 isPresented = true
             }
-        #else
-            DSButton(L10n.Login.diagnosticsButton, icon: IconKit.document, style: .ghost, size: .small) {
-                isPresented = true
-            }
-        #endif
+        }
     }
 }
 
@@ -74,23 +77,38 @@ struct LoginDiagnosticsSheet: View {
             .padding(.vertical, .space24)
         } footer: {
             DSSheetFooter {
-                HStack(spacing: .space12) {
-                    DSButton(L10n.Common.copy, icon: IconKit.copy, style: .outline) {
-                        PlatformPasteboard.copy(text)
+                #if os(iOS)
+                    VStack(spacing: .space12) {
+                        shareButton
+                        copyButton
                     }
-                    ShareLink(item: text) {
-                        Text(L10n.Common.share)
-                            .type(.label3)
-                            .foregroundStyle(Color.onAccent)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: .size48)
-                            .background(
-                                Color.accent,
-                                in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                            )
+                #else
+                    HStack(spacing: .space12) {
+                        copyButton
+                        shareButton
                     }
-                }
+                #endif
             }
+        }
+    }
+
+    private var copyButton: some View {
+        DSButton(L10n.Common.copy, icon: IconKit.copy, style: .outline) {
+            PlatformPasteboard.copy(text)
+        }
+    }
+
+    private var shareButton: some View {
+        ShareLink(item: text) {
+            Text(L10n.Common.share)
+                .type(.label3)
+                .foregroundStyle(Color.onAccent)
+                .frame(maxWidth: .infinity)
+                .frame(height: .size48)
+                .background(
+                    Color.accent,
+                    in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
+                )
         }
     }
 }

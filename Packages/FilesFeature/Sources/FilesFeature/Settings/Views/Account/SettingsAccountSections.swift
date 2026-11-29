@@ -16,14 +16,13 @@ private enum Constants {
 
 // MARK: Accounts (multiserver switcher)
 
-/// The signed in servers/accounts. The active account sits on top with a disclosure chevron;
-/// expanding it reveals sign out (which acts on the active session). The other accounts follow,
-/// each switching on tap (no reauth) with a trailing swipe to sign it out, then a row to add
-/// another. The switch / remove / add work is owned upstream where `authClient` lives; this only
-/// renders `store.accounts` and emits intent. Hidden while searching.
+/// The signed in servers/accounts. The active account sits on top with sign out always under it
+/// (acting on the active session). The other accounts follow, each switching on tap (no reauth)
+/// with a trailing swipe to sign it out, then a row to add another. The switch / remove / add work
+/// is owned upstream where `authClient` lives; this only renders `store.accounts` and emits intent.
+/// Hidden while searching.
 struct SettingsAccountsSection: View {
     let store: StoreOf<SettingsFeature>
-    @State private var isActiveAccountExpanded = false
     /// On iPad the sidebar's account popover switches, adds, signs out and opens the second factor,
     /// so the section is left out there.
     @Environment(\.isSplitViewDetail) private var isSplitViewDetail
@@ -41,9 +40,7 @@ struct SettingsAccountsSection: View {
     private var accountsSection: some View {
         Section {
             activeAccountRow(activeAccount)
-            if isActiveAccountExpanded {
-                signOutRow
-            }
+            signOutRow
             ForEach(store.accountRows.filter { !$0.isActive }) { account in
                 switchableAccountRow(account)
             }
@@ -54,44 +51,27 @@ struct SettingsAccountsSection: View {
         .listRowBackground(Color.backgroundSecondary)
     }
 
-    /// The active account: tapping toggles the disclosure rather than switching (it is already
-    /// active). The chevron flips like the Shared card's header.
     private func activeAccountRow(_ account: AccountSummary) -> some View {
-        Button {
-            withAnimation(DSMotion.disclosure) { isActiveAccountExpanded.toggle() }
-        } label: {
-            HStack(spacing: Constants.profileRowSpacing) {
-                AvatarView.person(account.displayName, size: Constants.avatarSize)
+        HStack(spacing: Constants.profileRowSpacing) {
+            AvatarView.person(account.displayName, size: Constants.avatarSize)
 
-                VStack(alignment: .leading, spacing: .space2) {
-                    Text(account.displayName).type(.body2(.bold), style: .primaryOnSurface)
-                    if let server = account.serverSubtitle {
-                        Text(server)
-                            .type(.body3(.regular), style: .secondary)
-                            .lineLimit(1)
-                            .truncationMode(.middle)
-                    }
+            VStack(alignment: .leading, spacing: .space2) {
+                Text(account.displayName).type(.body2(.bold), style: .primaryOnSurface)
+                if let server = account.serverSubtitle {
+                    Text(server)
+                        .type(.body3(.regular), style: .secondary)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
                 }
-
-                Spacer()
-
-                activeBadge
-
-                IconKit.chevronDown
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(Color.tertiaryDS)
-                    .frame(width: .iconXSmall, height: .iconXSmall)
-                    .rotationEffect(.degrees(isActiveAccountExpanded ? 180 : 0))
             }
-            .contentShape(Rectangle())
+
+            Spacer()
+
+            activeBadge
         }
-        .buttonStyle(.plain)
-        .disabled(store.isSigningOut)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier(AccessibilityIdentifiers.Settings.activeAccount)
         .accessibilityLabel(L10n.Settings.accountActiveLabel(account.displayName, account.serverHost))
-        .accessibilityAddTraits(isActiveAccountExpanded ? [.isButton, .isSelected] : .isButton)
     }
 
     private func switchableAccountRow(_ account: AccountSummary) -> some View {
@@ -223,10 +203,10 @@ struct SettingsProfileSection: View {
 
 // MARK: Server admin
 
-/// Admin only server config that isn't per user: thumbnail generation and folder access
-/// rules, each a pushed detail screen. Mirrors the web client's admin settings pages.
+/// Admin only server config that isn't per user, in three groups: files, access and recovery,
+/// monitoring. Each row pushes its own screen. Mirrors the web client's admin settings pages.
 struct SettingsServerAdminSection: View {
-    @Bindable var store: StoreOf<SettingsFeature>
+    let store: StoreOf<SettingsFeature>
 
     var body: some View {
         if store.user.isAdmin {
@@ -234,20 +214,25 @@ struct SettingsServerAdminSection: View {
                 DSNavigationRow(title: L10n.Settings.rowThumbnails, icon: IconKit.photo) {
                     store.send(.thumbnailSettingsButtonTapped)
                 }
-                DSNavigationRow(title: L10n.Settings.rowAccessRules, icon: IconKit.shield) {
-                    store.send(.accessRulesButtonTapped)
-                }
                 DSNavigationRow(title: L10n.UploadSettings.navigationTitle, icon: IconKit.upload) {
                     store.send(.uploadSettingsButtonTapped)
-                }
-                DSNavigationRow(title: L10n.SearchIndexSettings.navigationTitle, icon: IconKit.search) {
-                    store.send(.searchIndexSettingsButtonTapped)
                 }
                 DSNavigationRow(title: L10n.FolderSizeSettings.navigationTitle, icon: IconKit.folder) {
                     store.send(.folderSizeSettingsButtonTapped)
                 }
+                DSNavigationRow(title: L10n.SearchIndexSettings.navigationTitle, icon: IconKit.search) {
+                    store.send(.searchIndexSettingsButtonTapped)
+                }
                 DSNavigationRow(title: L10n.FfmpegSettings.navigationTitle, icon: IconKit.film) {
                     store.send(.ffmpegSettingsButtonTapped)
+                }
+            } header: {
+                AdminGroupHeader(title: L10n.Settings.sectionFiles)
+            }
+            .listRowBackground(Color.backgroundSecondary)
+            Section {
+                DSNavigationRow(title: L10n.Settings.rowAccessRules, icon: IconKit.shield) {
+                    store.send(.accessRulesButtonTapped)
                 }
                 DSNavigationRow(title: L10n.TrashSettings.navigationTitle, icon: IconKit.delete) {
                     store.send(.trashSettingsButtonTapped)
@@ -255,6 +240,11 @@ struct SettingsServerAdminSection: View {
                 DSNavigationRow(title: L10n.VersionedFiles.navigationTitle, icon: IconKit.archiveDocument) {
                     store.send(.versionedFilesButtonTapped)
                 }
+            } header: {
+                AdminGroupHeader(title: L10n.Settings.adminGroupAccess)
+            }
+            .listRowBackground(Color.backgroundSecondary)
+            Section {
                 DSNavigationRow(title: L10n.ActivityLog.navigationTitle, icon: IconKit.time) {
                     store.send(.activityLogButtonTapped)
                 }
@@ -262,13 +252,19 @@ struct SettingsServerAdminSection: View {
                     store.send(.serverToolsButtonTapped)
                 }
             } header: {
-                SettingsSectionHeader(L10n.Settings.sectionAdmin)
+                AdminGroupHeader(title: L10n.Settings.adminGroupMonitoring)
             }
             .listRowBackground(Color.backgroundSecondary)
-            .navigationDestination(item: $store.scope(state: \.serverTools, action: \.serverTools)) { toolsStore in
-                ServerToolsView(store: toolsStore)
-            }
         }
+    }
+}
+
+private struct AdminGroupHeader: View {
+    let title: String
+
+    var body: some View {
+        DSFieldLabel(title)
+            .accessibilityAddTraits(.isHeader)
     }
 }
 

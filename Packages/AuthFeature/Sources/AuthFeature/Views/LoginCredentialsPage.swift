@@ -6,19 +6,25 @@ import SwiftUI
 
 private enum Constants {
     static let checkmarkSize: CGFloat = .iconSmall
-    static let ssoIconSize: CGFloat = .iconSmall
     #if os(macOS)
         static let identifierPrompt = L10n.Login.identifierField
         static let maskedPasswordPlaceholder = L10n.Login.passwordField
+        static let spacing: CGFloat = .space24
+        static let horizontalPadding: CGFloat = .space16
+        static let topPadding: CGFloat = .space32
+        static let bottomPadding: CGFloat = .zero
     #else
+        static let spacing: CGFloat = .space24
         static let identifierPrompt = "name@company.com"
         static let maskedPasswordPlaceholder = "••••••••"
+        static let horizontalPadding: CGFloat = .space24
+        static let topPadding: CGFloat = .space32
+        static let bottomPadding: CGFloat = .space24
     #endif
     /// Focusing the identifier the instant the page appears races its slide in: the field takes
     /// focus before its frame settles, and a keyboard AutoFill made then silently fails.
     /// Waiting out the page transition avoids that.
     static let identifierAutoFocusDelay: Duration = .seconds(0.4)
-    static let dividerOpacity: Double = .opacityDim
 }
 
 /// The sign in form's second page: the server's name with a way back, then email and password,
@@ -41,82 +47,128 @@ struct LoginCredentialsPage: View {
     @Binding var ssoButtonRect: CGRect
 
     @FocusState private var focusedField: Field?
+    @State private var scrollHeight: CGFloat = 0
 
     var body: some View {
-        VStack(spacing: 0) {
-            #if os(iOS)
-                LoginBackBar(title: store.host) { store.send(.backButtonTapped) }
-            #endif
-
-            ScrollView {
-                VStack(alignment: .leading, spacing: .space24) {
-                    #if os(macOS)
-                        MacLoginPageHeader(host: store.host, title: L10n.Login.submit) {
-                            store.send(.backButtonTapped)
-                        }
-                    #endif
-
-                    if let summary = store.certificateInUse {
-                        LoginCertificateStatus(summary: summary) {
-                            focusedField = nil
-                            store.send(.changeClientCertificateTapped)
-                        }
+        ScrollView {
+            VStack(alignment: .leading, spacing: Constants.spacing) {
+                heading
+                if let summary = store.certificateInUse {
+                    LoginCertificateStatus(summary: summary) {
+                        focusedField = nil
+                        store.send(.changeClientCertificateTapped)
                     }
-
-                    if store.authStatus?.isLocalEnabled == true {
-                        identifierField
-                        passwordField
-
-                        // After the fields on purpose: a conditional sibling *above* them shifts
-                        // their position in the container and drops the keyboard's AutoFill session.
-                        if store.scheme == .http {
-                            #if os(macOS)
-                                MacNote(L10n.Login.plaintextWarning, kind: .warning)
-                            #else
-                                DSInfoCard(L10n.Login.plaintextWarning)
-                            #endif
-                        }
-
-                        continueButton
-                    }
-
-                    if store.authStatus?.isOIDCEnabled == true {
-                        if isSSOOnly {
-                            Text(L10n.Login.ssoOnlyNote)
-                                .type(.body2(.regular), style: .secondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        } else {
-                            orDivider
-                        }
-                        ssoButton
-                        if store.certificateInUse != nil {
-                            Text(L10n.Login.ssoClientCertificateNote)
-                                .type(.body3(.regular), style: .secondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
-
-                    if let errorMessage = displayedErrorMessage, !errorMessage.isEmpty {
-                        LoginErrorNote(message: errorMessage)
-                    }
-
-                    #if os(iOS)
-                        LoginDiagnosticsButton(diagnostics: store.diagnostics)
-                    #endif
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.horizontal, .space16)
-                .padding(.top, .space32)
+                if isLocalEnabled {
+                    labeled(L10n.Login.identifierField) { identifierField }
+                    labeled(L10n.Login.passwordField) { passwordField }
+                    #if os(iOS)
+                        errorNote
+                    #endif
+                    if store.scheme == .http {
+                        MacNote(L10n.Login.plaintextWarning, kind: .warning)
+                    }
+                }
+                if isSSOOnly, store.authStatus?.isOIDCEnabled == true {
+                    MacNote(L10n.Login.ssoOnlyNote, kind: .info)
+                }
+                if isLocalEnabled {
+                    continueButton
+                }
+                if store.authStatus?.isOIDCEnabled == true {
+                    if !isSSOOnly {
+                        LoginOrDivider()
+                    }
+                    LoginSSOButton(
+                        phase: store.oidcPhase,
+                        isSSOOnly: isSSOOnly,
+                        buttonRect: $ssoButtonRect,
+                        action: { submit(.ssoButtonTapped) }
+                    )
+                    if store.certificateInUse != nil {
+                        Text(L10n.Login.ssoClientCertificateNote)
+                            .type(.body3(.regular), style: .secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                #if os(macOS)
+                    errorNote
+                #else
+                    if horizontalSizeClass == .compact {
+                        Spacer(minLength: .zero)
+                        if store.isSignInLogOffered {
+                            LoginDiagnosticsButton(diagnostics: store.diagnostics, isRow: true)
+                                .transition(.opacity.combined(with: .move(edge: .bottom)))
+                        }
+                    }
+                #endif
             }
-            .scrollDismissesKeyboard(.immediately)
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, Constants.horizontalPadding)
+            .padding(.top, Constants.topPadding)
+            .padding(.bottom, Constants.bottomPadding)
+            .frame(minHeight: horizontalSizeClass == .compact ? scrollHeight : nil)
         }
-        .background { LoginPageSurface(horizontalSizeClass: horizontalSizeClass) }
+        .onGeometryChange(for: CGFloat.self, of: \.size.height) { scrollHeight = $0 }
+        .scrollDismissesKeyboard(.immediately)
+        .background { LoginPageSurface() }
+        .animation(DSMotion.appear, value: store.isSignInLogOffered)
+    }
+
+    @ViewBuilder
+    private var heading: some View {
+        #if os(iOS)
+            if horizontalSizeClass == .compact {
+                Text(L10n.Login.welcomeBack)
+                    .type(.headline2)
+                    .accessibilityAddTraits(.isHeader)
+                LoginServerCard(branding: store.branding, host: store.host, serverURL: serverURL)
+            } else {
+                serverHeading
+            }
+        #else
+            serverHeading
+        #endif
+    }
+
+    private var serverHeading: some View {
+        LoginServerHeading(branding: store.branding, host: store.host, serverURL: serverURL) {
+            store.send(.backButtonTapped)
+        }
+    }
+
+    private var serverURL: URL? {
+        LoginFormFeature.normalizedURL(scheme: store.scheme, host: store.host)
+    }
+
+    @ViewBuilder
+    private func labeled(_ label: String, @ViewBuilder field: () -> some View) -> some View {
+        if horizontalSizeClass == .compact {
+            VStack(alignment: .leading, spacing: .space8) {
+                DSFieldLabel(label, uppercased: false)
+                    .accessibilityHidden(true)
+                field()
+            }
+        } else {
+            field()
+        }
+    }
+
+    @ViewBuilder
+    private var errorNote: some View {
+        if let errorMessage = displayedErrorMessage, !errorMessage.isEmpty {
+            MacNote(errorMessage, kind: .error)
+                .transition(.opacity.combined(with: .move(edge: .top)))
+        }
+    }
+
+    private var isLocalEnabled: Bool {
+        store.authStatus?.isLocalEnabled == true
     }
 
     private var identifierField: some View {
         DSFieldContainer(
             label: L10n.Login.identifierField,
-            icon: IconKit.person,
             shakeTrigger: identifierShakeTrigger,
             isInvalid: isIdentifierFieldInvalid,
             isFocused: focusedField == .identifier
@@ -137,6 +189,7 @@ struct LoginCredentialsPage: View {
             .textContentType(.username)
             .autocorrectionDisabled()
             .textInputAutocapitalization(.never)
+            .accessibilityLabel(L10n.Login.identifierField)
             .accessibilityIdentifier(AccessibilityIdentifiers.Login.identifierField)
             .focused($focusedField, equals: .identifier)
             .submitLabel(.next)
@@ -152,7 +205,6 @@ struct LoginCredentialsPage: View {
     private var passwordField: some View {
         DSFieldContainer(
             label: L10n.Login.passwordField,
-            icon: IconKit.lock,
             shakeTrigger: passwordShakeTrigger,
             isInvalid: isPasswordFieldInvalid,
             isFocused: focusedField == .password
@@ -173,6 +225,7 @@ struct LoginCredentialsPage: View {
                     .opacity(store.isPasswordVisible ? 0 : 1)
                     .allowsHitTesting(!store.isPasswordVisible)
                     .accessibilityHidden(store.isPasswordVisible)
+                    .accessibilityLabel(L10n.Login.passwordField)
                     .accessibilityIdentifier(AccessibilityIdentifiers.Login.passwordField)
                     // Only the field currently on screen may claim `.password`; both fields
                     // staying mounted with the same content type makes AutoFill's
@@ -189,6 +242,7 @@ struct LoginCredentialsPage: View {
                     .opacity(store.isPasswordVisible ? 1 : 0)
                     .allowsHitTesting(store.isPasswordVisible)
                     .accessibilityHidden(!store.isPasswordVisible)
+                    .accessibilityLabel(L10n.Login.passwordField)
                     .accessibilityIdentifier(AccessibilityIdentifiers.Login.passwordFieldVisible)
                     .textContentType(store.isPasswordVisible ? .password : nil)
                 }
@@ -211,7 +265,10 @@ struct LoginCredentialsPage: View {
                     Button {
                         store.send(.togglePasswordVisibility)
                     } label: {
-                        (store.isPasswordVisible ? IconKit.eyeSlash : IconKit.eye)
+                        (store.isPasswordVisible ? IconKit.macEyeSlash : IconKit.macEye)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: .size20, height: .size20)
                             .foregroundStyle(Color.secondaryText)
                             .frame(minWidth: .size44, minHeight: .size44)
                             .contentShape(Rectangle())
@@ -271,66 +328,8 @@ struct LoginCredentialsPage: View {
         .animation(DSMotion.quickFade, value: isSubmitLocalEnabled)
     }
 
-    private var orDivider: some View {
-        HStack(spacing: .space12) {
-            Rectangle().fill(Color.secondaryText.opacity(Constants.dividerOpacity)).frame(height: 1)
-            Text(L10n.Login.orDivider)
-                .type(.body2(.semibold), style: .secondary)
-                .fixedSize()
-            Rectangle().fill(Color.secondaryText.opacity(Constants.dividerOpacity)).frame(height: 1)
-        }
-        .accessibilityHidden(true)
-    }
-
-    private var ssoButton: some View {
-        let phase = store.oidcPhase
-        let isCollapsed = phase != .idle
-        return DSAnimatedButton(
-            phase: phase,
-            isCollapsed: isCollapsed,
-            // Outline while idle/authenticating so it stays visually secondary to Continue, then
-            // `.primary` (accent) on success so the collapsed circle is the same object the
-            // accent flood grows out of, exactly like the password button collapses and floods.
-            style: phase == .success || isSSOOnly ? .primary : .outline,
-            size: .medium,
-            isHitEnabled: !isCollapsed,
-            action: { submit(.ssoButtonTapped) }
-        ) {
-            ZStack {
-                switch phase {
-                case .idle:
-                    HStack(spacing: .space8) {
-                        IconKit.person
-                            .resizable()
-                            .frame(width: Constants.ssoIconSize, height: Constants.ssoIconSize)
-                        Text(L10n.Login.ssoButton)
-                            .type(.label3)
-                    }
-                    .foregroundStyle(ssoLabelColor)
-                case .authenticating:
-                    DSSpinner(color: ssoLabelColor)
-                case .success:
-                    IconKit.checkmark
-                        .resizable()
-                        .frame(width: Constants.checkmarkSize, height: Constants.checkmarkSize)
-                        .foregroundStyle(Color.onAccent)
-                        .bold()
-                }
-            }
-        }
-        .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .named(LoginCoordinateSpace.root)) }) { newFrame in
-            if newFrame != .zero {
-                ssoButtonRect = newFrame
-            }
-        }
-    }
-
     private var isSSOOnly: Bool {
-        store.authStatus?.isLocalEnabled != true
-    }
-
-    private var ssoLabelColor: Color {
-        isSSOOnly ? .onAccent : .primaryDS
+        !isLocalEnabled
     }
 
     private var isSubmitLocalEnabled: Bool {

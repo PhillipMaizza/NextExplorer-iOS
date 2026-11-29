@@ -595,6 +595,8 @@ settings.serverStorageUsed	%1$@ από %2$@
 settings.sectionLicenses	Άδειες χρήσης
 settings.sectionLegal	Νομικά
 settings.sectionAdmin	Διαχείριση
+settings.adminGroupAccess	Πρόσβαση και ανάκτηση
+settings.adminGroupMonitoring	Παρακολούθηση
 settings.sectionInfo	Πληροφορίες
 settings.toggleShowHiddenFiles	Εμφάνιση κρυφών αρχείων
 settings.toggleRenderHTML	Απόδοση σελίδων HTML
@@ -924,7 +926,6 @@ login.errorSso	Το single sign-on δεν ολοκληρώθηκε. Δοκιμά
 login.errorNoAuthMethods	Αυτός ο διακομιστής δεν έχει ενεργοποιημένες μεθόδους σύνδεσης.
 login.errorClientCertificateRequired	Αυτός ο διακομιστής ζητά πιστοποιητικό πελάτη.
 login.errorClientCertificateRejected	Ο διακομιστής απέρριψε αυτό το πιστοποιητικό πελάτη.
-login.codeTitle	Εισαγάγετε τον κωδικό σας
 login.codeIntroAuthenticator	Αυτός ο λογαριασμός ζητά δεύτερο βήμα. Εισαγάγετε τον 6ψήφιο κωδικό από την εφαρμογή ελέγχου ταυτότητας.
 login.codeIntroRecovery	Εισαγάγετε έναν από τους κωδικούς ανάκτησής σας. Καθένας λειτουργεί μόνο μία φορά.
 login.codeUseRecovery	Χρήση κωδικού ανάκτησης αντί αυτού
@@ -1366,6 +1367,19 @@ emptyState.dropHintFinder	Μπορείτε επίσης να σύρετε αρχ
 login.stepServer	Διακομιστής
 login.stepLogIn	Σύνδεση
 login.stepCode	Κωδικός
+login.serverAddressLabel	Διεύθυνση διακομιστή
+login.serverSubtitle	Η διεύθυνση όπου ανοίγετε το NextExplorer σε πρόγραμμα περιήγησης.
+login.stepProgress	%1$lld από %2$lld
+login.welcomeBack	Καλώς ήρθατε ξανά
+login.codeTitle	Εισαγάγετε τον κωδικό
+login.addClientCertificateHint	Μόνο αν το ζητήσει ο διακομιστής σας
+login.troubleTitle	Πρόβλημα με τη σύνδεση;
+login.lostPhoneTitle	Χάσατε το τηλέφωνό σας;
+login.lostPhoneMessage	Χρησιμοποιήστε έναν από τους κωδικούς ανάκτησης που αποθηκεύσατε.
+login.schemeHttpsDetail	Κρυπτογραφημένο, προτείνεται
+login.schemeHttpDetail	Μη κρυπτογραφημένο, μόνο τοπικά δίκτυα
+login.schemeAccessibility	Τύπος σύνδεσης
+login.continueButton	Συνέχεια
 apiTokens.badgeExpired	Έληξε
 common.decrease	Μείωση
 common.increase	Αύξηση

@@ -42,9 +42,19 @@ struct BrandingTests {
         #expect(branding.resolvedLogoURL(serverURL: serverURL)?.absoluteString
             == Constants.remoteLogoURLString)
     }
+
+    @Test("a logo URL that is not http or https resolves to nothing")
+    func nonWebLogoIsRefused() {
+        for value in [Constants.fileLogoURLString, Constants.dataLogoURLString] {
+            let branding = Branding(appName: "X", appLogoUrl: value)
+            #expect(branding.resolvedLogoURL(serverURL: serverURL) == nil)
+        }
+    }
 }
 
 private enum Constants {
     static let customLogoPath = "/static/logos/custom-logo.png"
     static let remoteLogoURLString = "https://cdn.example.net/logo.png"
+    static let fileLogoURLString = "file:///etc/hosts"
+    static let dataLogoURLString = "data:image/png;base64,AAAA"
 }

@@ -393,6 +393,8 @@ settings.serverStorageUsed	%2$@ 中 %1$@
 settings.sectionLicenses	ライセンス
 settings.sectionLegal	法律
 settings.sectionAdmin	管理
+settings.adminGroupAccess	アクセスと復元
+settings.adminGroupMonitoring	モニタリング
 settings.sectionInfo	情報
 settings.toggleShowHiddenFiles	隠しファイルを表示
 settings.toggleRenderHTML	HTML ページをレンダリング
@@ -1223,7 +1225,6 @@ login.codeField	コード
 login.codeIntroAuthenticator	このアカウントでは2段階目の認証が必要です。認証アプリに表示される 6 桁のコードを入力してください。
 login.codeIntroRecovery	リカバリーコードを1つ入力してください。各コードは1回のみ使えます。
 login.codeSubmit	確認
-login.codeTitle	コードを入力
 login.codeUseAuthenticator	代わりに認証アプリのコードを使う
 login.codeUseRecovery	代わりにリカバリーコードを使う
 login.diagnosticsButton	サインインログを共有
@@ -1398,6 +1399,19 @@ emptyState.dropHintFinder	Finderからファイルをここにドラッグする
 login.stepServer	サーバー
 login.stepLogIn	ログイン
 login.stepCode	コード
+login.serverAddressLabel	サーバのアドレス
+login.serverSubtitle	ブラウザで NextExplorer を開くときのアドレスです。
+login.stepProgress	%1$lld/%2$lld
+login.welcomeBack	おかえりなさい
+login.codeTitle	コードを入力
+login.addClientCertificateHint	サーバから求められた場合のみ
+login.troubleTitle	サインインできませんか？
+login.lostPhoneTitle	電話をなくしましたか？
+login.lostPhoneMessage	保存したリカバリコードのいずれかを使ってください。
+login.schemeHttpsDetail	暗号化、推奨
+login.schemeHttpDetail	暗号化なし、ローカルネットワークのみ
+login.schemeAccessibility	接続の種類
+login.continueButton	続ける
 apiTokens.badgeExpired	期限切れ
 common.decrease	減らす
 common.increase	増やす

@@ -47,6 +47,9 @@ struct SettingsAdminDestinations: ViewModifier {
             .navigationDestination(item: $store.scope(state: \.activityLog, action: \.activityLog)) { activityStore in
                 ActivityLogView(store: activityStore)
             }
+            .navigationDestination(item: $store.scope(state: \.serverTools, action: \.serverTools)) { toolsStore in
+                ServerToolsView(store: toolsStore)
+            }
             .navigationDestination(item: $store.scope(state: \.trashSettings, action: \.trashSettings)) { trashStore in
                 TrashSettingsView(store: trashStore)
             }

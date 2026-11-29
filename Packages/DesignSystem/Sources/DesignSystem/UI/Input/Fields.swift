@@ -1,16 +1,11 @@
 import SwiftUI
 
-private enum FieldConstants {
-    static let invalidBorderWidth: CGFloat = 2
-}
-
-/// Chrome shared by every labeled input field in the app: a label above a leading icon,
-/// box bordered at `.radiusControl`, with an optional shake on error and a red border while
-/// `isInvalid` is set. The actual `TextField`/`SecureField` (focus, content type,
+/// Chrome shared by the sign in fields: the large field box, its label read by VoiceOver, an
+/// optional shake on error and a red border while `isInvalid` is set. The actual `TextField`/`SecureField` (focus,
+/// content type,
 /// autocorrection, etc. all stay call site concerns) is supplied via `content`.
 public struct DSFieldContainer<Content: View>: View {
     private let label: String
-    private let icon: Image
     private let shakeTrigger: CGFloat
     private let isInvalid: Bool
     private let isFocused: Bool
@@ -18,14 +13,12 @@ public struct DSFieldContainer<Content: View>: View {
 
     public init(
         label: String,
-        icon: Image,
         shakeTrigger: CGFloat = 0,
         isInvalid: Bool = false,
         isFocused: Bool = false,
         @ViewBuilder content: () -> Content
     ) {
         self.label = label
-        self.icon = icon
         self.shakeTrigger = shakeTrigger
         self.isInvalid = isInvalid
         self.isFocused = isFocused
@@ -33,51 +26,18 @@ public struct DSFieldContainer<Content: View>: View {
     }
 
     public var body: some View {
+        content
+            .macLargeField(isFocused: isFocused, isInvalid: isInvalid)
         #if os(macOS)
-            content
-                .macLargeField(isFocused: isFocused, isInvalid: isInvalid)
-                .accessibilityLabel(label)
-                .shake(trigger: shakeTrigger)
-        #else
-            labeledField
+            .accessibilityLabel(label)
         #endif
-    }
-
-    private var labeledField: some View {
-        VStack(alignment: .leading, spacing: .space8) {
-            Text(label)
-                .type(.body2(.semibold), style: .primaryOnSurface)
-
-            HStack(spacing: .space8) {
-                icon
-                    .foregroundStyle(Color.secondaryDS)
-                    .frame(width: .iconSmall)
-
-                content
-            }
-            .padding(.horizontal, .space12)
-            .frame(height: .size56)
-            .background(
-                RoundedRectangle(cornerRadius: .radiusControl)
-                    .fill(Color.backgroundSecondary)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: .radiusControl)
-                    .stroke(
-                        isInvalid ? Color.negative : Color.borderPrimary,
-                        lineWidth: isInvalid ? FieldConstants.invalidBorderWidth : .borderWidthHairline
-                    )
-            )
-            .animation(DSMotion.stateFade, value: isInvalid)
             .shake(trigger: shakeTrigger)
-        }
     }
 }
 
 /// The label above a form field or section, small, semibold, `secondaryDS`, so every
 /// labelled field and section across the app reads the same. Uppercased by default for
 /// section headers; pass `uppercased: false` for a form whose labels would otherwise shout.
-/// `DSFieldContainer` on the login screen keeps its own larger label by design.
 public struct DSFieldLabel: View {
     private let text: String
     private let isUppercased: Bool

@@ -406,6 +406,8 @@ settings.serverStorageUsed	%1$@ sur %2$@
 settings.sectionLicenses	Licences
 settings.sectionLegal	Mentions légales
 settings.sectionAdmin	Administration
+settings.adminGroupAccess	Accès et récupération
+settings.adminGroupMonitoring	Surveillance
 settings.sectionInfo	Informations
 settings.toggleShowHiddenFiles	Afficher les fichiers masqués
 settings.toggleRenderHTML	Afficher les pages HTML
@@ -1243,7 +1245,6 @@ login.codeField	Code
 login.codeIntroAuthenticator	Ce compte demande une seconde étape. Saisissez le code à 6 chiffres de votre app d'authentification.
 login.codeIntroRecovery	Saisissez l'un de vos codes de récupération. Chacun ne fonctionne qu'une seule fois.
 login.codeSubmit	Vérifier
-login.codeTitle	Saisissez votre code
 login.codeUseAuthenticator	Utiliser plutôt le code de l'app d'authentification
 login.codeUseRecovery	Utiliser plutôt un code de récupération
 login.diagnosticsButton	Partager le journal de connexion
@@ -1436,6 +1437,19 @@ emptyState.dropHintFinder	Vous pouvez aussi glisser des fichiers ici depuis le F
 login.stepServer	Serveur
 login.stepLogIn	Se connecter
 login.stepCode	Code
+login.serverAddressLabel	Adresse du serveur
+login.serverSubtitle	L’adresse à laquelle vous ouvrez NextExplorer dans un navigateur.
+login.stepProgress	%1$lld sur %2$lld
+login.welcomeBack	Bon retour
+login.codeTitle	Saisissez votre code
+login.addClientCertificateHint	Seulement si votre serveur le demande
+login.troubleTitle	Un problème pour vous connecter ?
+login.lostPhoneTitle	Téléphone perdu ?
+login.lostPhoneMessage	Utilisez l’un des codes de récupération que vous avez enregistrés.
+login.schemeHttpsDetail	Chiffré, recommandé
+login.schemeHttpDetail	Non chiffré, réseaux locaux uniquement
+login.schemeAccessibility	Type de connexion
+login.continueButton	Continuer
 apiTokens.badgeExpired	Expiré
 common.decrease	Diminuer
 common.increase	Augmenter

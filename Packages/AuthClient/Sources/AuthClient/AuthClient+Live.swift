@@ -82,6 +82,9 @@ public extension AuthClient {
             fetchStatus: { serverURL in
                 try await localAuthService.status(serverURL: serverURL)
             },
+            fetchBranding: { serverURL in
+                try await localAuthService.branding(serverURL: serverURL)
+            },
             login: { serverURL, identifier, password in
                 let signedIn = try await localAuthService.login(
                     serverURL: serverURL,

@@ -42,6 +42,14 @@ struct AddAccountSheet: ViewModifier {
         #endif
     }
 
+    private var closeAction: (() -> Void)? {
+        #if os(iOS)
+            { store.send(.addAccount(.dismiss)) }
+        #else
+            nil
+        #endif
+    }
+
     private var sheetStore: Binding<StoreOf<LoginFormFeature>?> {
         Binding(
             get: { shouldShowSheet ? store.scope(state: \.addAccount, action: \.addAccount.presented) : nil },
@@ -60,7 +68,8 @@ struct AddAccountSheet: ViewModifier {
                     store: addAccountStore,
                     shouldAutoFocus: true,
                     shouldFloodIntoApp: !shouldAddAccountInDialog,
-                    hasStepsSidebar: false
+                    hasStepsSidebar: false,
+                    onClose: closeAction
                 )
                 #if os(macOS)
                 // A Mac sheet sizes to its content's ideal size, which the flexible login

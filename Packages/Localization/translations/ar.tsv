@@ -458,6 +458,8 @@ settings.serverStorageUsed	%1$@ من %2$@
 settings.sectionLicenses	التراخيص
 settings.sectionLegal	قانوني
 settings.sectionAdmin	الإدارة
+settings.adminGroupAccess	الوصول والاسترداد
+settings.adminGroupMonitoring	المراقبة
 settings.sectionInfo	معلومات
 settings.toggleShowHiddenFiles	إظهار الملفات المخفية
 settings.toggleRenderHTML	عرض صفحات HTML
@@ -1323,7 +1325,6 @@ login.codeField	الرمز
 login.codeIntroAuthenticator	يطلب هذا الحساب خطوة ثانية. أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة.
 login.codeIntroRecovery	أدخل أحد رموز الاسترداد. يعمل كل رمز مرة واحدة فقط.
 login.codeSubmit	تحقق
-login.codeTitle	أدخل الرمز
 login.codeUseAuthenticator	استخدم رمز تطبيق المصادقة بدلًا من ذلك
 login.codeUseRecovery	استخدم رمز استرداد بدلًا من ذلك
 login.diagnosticsButton	مشاركة سجل تسجيل الدخول
@@ -1588,6 +1589,19 @@ emptyState.dropHintFinder	يمكنك أيضًا سحب الملفات إلى ه�
 login.stepServer	الخادم
 login.stepLogIn	تسجيل الدخول
 login.stepCode	الرمز
+login.serverAddressLabel	عنوان الخادم
+login.serverSubtitle	العنوان الذي تفتح به NextExplorer في المتصفح.
+login.stepProgress	%1$lld من %2$lld
+login.welcomeBack	مرحبًا بعودتك
+login.codeTitle	أدخل الرمز
+login.addClientCertificateHint	فقط إذا طلبها خادمك
+login.troubleTitle	هل تواجه مشكلة في تسجيل الدخول؟
+login.lostPhoneTitle	فقدت هاتفك؟
+login.lostPhoneMessage	استخدم أحد رموز الاسترداد التي حفظتها.
+login.schemeHttpsDetail	مشفّر، موصى به
+login.schemeHttpDetail	غير مشفّر، للشبكات المحلية فقط
+login.schemeAccessibility	نوع الاتصال
+login.continueButton	متابعة
 apiTokens.badgeExpired	انتهت صلاحيته
 common.decrease	تقليل
 common.increase	زيادة

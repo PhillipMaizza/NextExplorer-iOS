@@ -677,6 +677,8 @@ settings.serverStorageUsed	%1$@ of %2$@
 settings.sectionLicenses	Licenses
 settings.sectionLegal	Legal
 settings.sectionAdmin	Admin
+settings.adminGroupAccess	Access and Recovery
+settings.adminGroupMonitoring	Monitoring
 settings.sectionInfo	Info
 settings.toggleShowHiddenFiles	Show Hidden Files
 settings.toggleRenderHTML	Render HTML Pages
@@ -1091,7 +1093,6 @@ login.errorSso	Single sign-on didn't complete. Please try again.
 login.errorNoAuthMethods	This server has no sign-in methods enabled.
 login.errorClientCertificateRequired	This server asks for a client certificate.
 login.errorClientCertificateRejected	The server refused this client certificate.
-login.codeTitle	Enter your code
 login.codeIntroAuthenticator	This account asks for a second step. Enter the 6 digit code from your authenticator app.
 login.codeIntroRecovery	Enter one of your recovery codes. Each one works only once.
 login.codeUseRecovery	Use a recovery code instead
@@ -1581,6 +1582,19 @@ serverTools.missingFormats	Cannot open: %@
 login.stepServer	Server
 login.stepLogIn	Log In
 login.stepCode	Code
+login.serverAddressLabel	Server address
+login.serverSubtitle	The address you open NextExplorer at in a browser.
+login.stepProgress	%1$lld of %2$lld
+login.welcomeBack	Welcome back
+login.codeTitle	Enter your code
+login.addClientCertificateHint	Only if your server asks for one
+login.troubleTitle	Trouble signing in?
+login.lostPhoneTitle	Lost your phone?
+login.lostPhoneMessage	Use one of the recovery codes you saved.
+login.schemeHttpsDetail	Encrypted, recommended
+login.schemeHttpDetail	Not encrypted, local networks only
+login.schemeAccessibility	Connection type
+login.continueButton	Continue
 fileInfo.sectionSelected	Selected
 fileInfo.selectionFootnote	Sharing, versions and permissions are shown when one item is selected.
 fileInfo.moreSelected	%lld more

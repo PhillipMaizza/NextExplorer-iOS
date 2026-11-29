@@ -595,6 +595,8 @@ settings.serverStorageUsed	%1$@ av %2$@
 settings.sectionLicenses	Lisenser
 settings.sectionLegal	Juridisk
 settings.sectionAdmin	Administrasjon
+settings.adminGroupAccess	Tilgang og gjenoppretting
+settings.adminGroupMonitoring	Overvåking
 settings.sectionInfo	Info
 settings.toggleShowHiddenFiles	Vis skjulte filer
 settings.toggleRenderHTML	Gjengi HTML-sider
@@ -924,7 +926,6 @@ login.errorSso	Single sign-on ble ikke fullført. Prøv igjen.
 login.errorNoAuthMethods	Denne serveren har ingen innloggingsmåter slått på.
 login.errorClientCertificateRequired	Denne serveren ber om et klientsertifikat.
 login.errorClientCertificateRejected	Serveren avviste dette klientsertifikatet.
-login.codeTitle	Skriv inn koden din
 login.codeIntroAuthenticator	Denne kontoen krever et ekstra trinn. Skriv inn den sekssifrede koden fra autentiseringsappen din.
 login.codeIntroRecovery	Skriv inn en av gjenopprettingskodene dine. Hver av dem fungerer bare én gang.
 login.codeUseRecovery	Bruk en gjenopprettingskode i stedet
@@ -1366,6 +1367,19 @@ emptyState.dropHintFinder	Du kan også dra filer hit fra Finder.
 login.stepServer	Server
 login.stepLogIn	Logg inn
 login.stepCode	Kode
+login.serverAddressLabel	Serveradresse
+login.serverSubtitle	Adressen du åpner NextExplorer på i en nettleser.
+login.stepProgress	%1$lld av %2$lld
+login.welcomeBack	Velkommen tilbake
+login.codeTitle	Skriv inn koden
+login.addClientCertificateHint	Bare hvis serveren ber om et
+login.troubleTitle	Problemer med å logge på?
+login.lostPhoneTitle	Mistet telefonen?
+login.lostPhoneMessage	Bruk en av gjenopprettingskodene du lagret.
+login.schemeHttpsDetail	Kryptert, anbefales
+login.schemeHttpDetail	Ikke kryptert, bare lokale nettverk
+login.schemeAccessibility	Tilkoblingstype
+login.continueButton	Fortsett
 apiTokens.badgeExpired	Utløpt
 common.decrease	Reduser
 common.increase	Øk

@@ -406,6 +406,8 @@ settings.serverStorageUsed	%2$@ में से %1$@
 settings.sectionLicenses	लाइसेंस
 settings.sectionLegal	कानूनी
 settings.sectionAdmin	व्यवस्थापन
+settings.adminGroupAccess	पहुँच और पुनर्प्राप्ति
+settings.adminGroupMonitoring	निगरानी
 settings.sectionInfo	जानकारी
 settings.toggleShowHiddenFiles	छिपी हुई फ़ाइलें दिखाएं
 settings.toggleRenderHTML	HTML पृष्ठ रेंडर करें
@@ -1243,7 +1245,6 @@ login.codeField	कोड
 login.codeIntroAuthenticator	यह खाता दूसरा चरण मांगता है। अपने ऑथेंटिकेटर ऐप से 6 अंकों का कोड दर्ज करें।
 login.codeIntroRecovery	अपने रिकवरी कोड में से कोई एक दर्ज करें। हर कोड केवल एक बार काम करता है।
 login.codeSubmit	सत्यापित करें
-login.codeTitle	अपना कोड दर्ज करें
 login.codeUseAuthenticator	इसके बजाय ऑथेंटिकेटर कोड इस्तेमाल करें
 login.codeUseRecovery	इसके बजाय रिकवरी कोड इस्तेमाल करें
 login.diagnosticsButton	साइन इन लॉग साझा करें
@@ -1436,6 +1437,19 @@ emptyState.dropHintFinder	आप Finder से भी फ़ाइलें य�
 login.stepServer	सर्वर
 login.stepLogIn	साइन इन करें
 login.stepCode	कोड
+login.serverAddressLabel	सर्वर का पता
+login.serverSubtitle	वह पता जिससे आप ब्राउज़र में NextExplorer खोलते हैं।
+login.stepProgress	%2$lld में से %1$lld
+login.welcomeBack	फिर से स्वागत है
+login.codeTitle	अपना कोड डालें
+login.addClientCertificateHint	सिर्फ़ तब, जब आपका सर्वर मांगे
+login.troubleTitle	साइन इन करने में दिक्कत?
+login.lostPhoneTitle	फ़ोन खो गया?
+login.lostPhoneMessage	अपने सहेजे गए रिकवरी कोड में से एक इस्तेमाल करें।
+login.schemeHttpsDetail	एन्क्रिप्टेड, सुझाया गया
+login.schemeHttpDetail	एन्क्रिप्टेड नहीं, सिर्फ़ लोकल नेटवर्क
+login.schemeAccessibility	कनेक्शन का प्रकार
+login.continueButton	जारी रखें
 apiTokens.badgeExpired	समाप्त
 common.decrease	घटाएँ
 common.increase	बढ़ाएँ

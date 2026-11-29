@@ -156,4 +156,19 @@ struct LoginDiagnosticsTests {
         #expect(header[0].hasPrefix("NextExplorer "))
         #expect(header[1].hasPrefix("OS: "))
     }
+
+    @Test("the sign in log is offered only after the second problem, and only while nothing is in flight")
+    func signInLogOfferedAfterTwoProblems() {
+        var state = LoginFormFeature.State(currentPage: .secondFactor)
+        state.diagnostics.record("code: sending", at: timestamp)
+        state.diagnostics.record("code: rejected", isProblem: true, at: timestamp)
+        #expect(!state.isSignInLogOffered)
+        state.diagnostics.record("code: rejected", isProblem: true, at: timestamp)
+        #expect(state.isSignInLogOffered)
+        state.submitPhase = .failure
+        #expect(!state.isSignInLogOffered)
+        state.submitPhase = .idle
+        state.oidcPhase = .authenticating
+        #expect(!state.isSignInLogOffered)
+    }
 }

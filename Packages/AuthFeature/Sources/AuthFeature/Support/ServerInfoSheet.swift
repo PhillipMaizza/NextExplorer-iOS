@@ -32,14 +32,29 @@ struct ServerInfoSheet: View {
             .padding(.vertical, .space24)
         } footer: {
             DSSheetFooter {
-                HStack(spacing: .space12) {
-                    DSButton(L10n.Common.close, style: .outline, action: onClose)
-                    DSButton(L10n.Login.serverInfoGuide, style: .primary) {
-                        guard let url = Constants.setupGuide else { return }
-                        openURL(url)
+                #if os(iOS)
+                    VStack(spacing: .space12) {
+                        guideButton
+                        closeButton
                     }
-                }
+                #else
+                    HStack(spacing: .space12) {
+                        closeButton
+                        guideButton
+                    }
+                #endif
             }
+        }
+    }
+
+    private var closeButton: some View {
+        DSButton(L10n.Common.close, style: .outline, action: onClose)
+    }
+
+    private var guideButton: some View {
+        DSButton(L10n.Login.serverInfoGuide, style: .primary) {
+            guard let url = Constants.setupGuide else { return }
+            openURL(url)
         }
     }
 }

@@ -36,7 +36,9 @@ private extension View {
                 MacFormRow(label: { self }, control: { EmptyView() })
             }
         #elseif os(iOS)
-            dsCard()
+            padding(.horizontal, .space16)
+                .padding(.vertical, .space12)
+                .background(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous).fill(Color.macRow))
         #endif
     }
 }

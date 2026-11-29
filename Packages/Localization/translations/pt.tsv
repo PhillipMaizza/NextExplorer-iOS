@@ -406,6 +406,8 @@ settings.serverStorageUsed	%1$@ de %2$@
 settings.sectionLicenses	Licenças
 settings.sectionLegal	Aspetos legais
 settings.sectionAdmin	Administração
+settings.adminGroupAccess	Acesso e recuperação
+settings.adminGroupMonitoring	Monitorização
 settings.sectionInfo	Informações
 settings.toggleShowHiddenFiles	Mostrar ficheiros ocultos
 settings.toggleRenderHTML	Compor páginas HTML
@@ -1243,7 +1245,6 @@ login.codeField	Código
 login.codeIntroAuthenticator	Esta conta pede um segundo passo. Introduza o código de 6 dígitos da sua aplicação de autenticação.
 login.codeIntroRecovery	Introduza um dos seus códigos de recuperação. Cada um só funciona uma vez.
 login.codeSubmit	Verificar
-login.codeTitle	Introduza o seu código
 login.codeUseAuthenticator	Utilizar antes o código da aplicação de autenticação
 login.codeUseRecovery	Utilizar antes um código de recuperação
 login.diagnosticsButton	Partilhar registo de início de sessão
@@ -1436,6 +1437,19 @@ emptyState.dropHintFinder	Também pode arrastar ficheiros para aqui a partir do 
 login.stepServer	Servidor
 login.stepLogIn	Iniciar sessão
 login.stepCode	Código
+login.serverAddressLabel	Endereço do servidor
+login.serverSubtitle	O endereço onde abre o NextExplorer no navegador.
+login.stepProgress	%1$lld de %2$lld
+login.welcomeBack	Bem-vindo de volta
+login.codeTitle	Introduza o código
+login.addClientCertificateHint	Só se o servidor o pedir
+login.troubleTitle	Problemas ao iniciar sessão?
+login.lostPhoneTitle	Perdeu o telemóvel?
+login.lostPhoneMessage	Use um dos códigos de recuperação que guardou.
+login.schemeHttpsDetail	Encriptado, recomendado
+login.schemeHttpDetail	Não encriptado, só redes locais
+login.schemeAccessibility	Tipo de ligação
+login.continueButton	Continuar
 apiTokens.badgeExpired	Expirado
 common.decrease	Diminuir
 common.increase	Aumentar

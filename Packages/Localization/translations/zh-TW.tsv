@@ -393,6 +393,8 @@ settings.serverStorageUsed	%2$@ 中的 %1$@
 settings.sectionLicenses	授權
 settings.sectionLegal	法律
 settings.sectionAdmin	管理
+settings.adminGroupAccess	存取與復原
+settings.adminGroupMonitoring	監控
 settings.sectionInfo	資訊
 settings.toggleShowHiddenFiles	顯示隱藏檔案
 settings.toggleRenderHTML	算繪 HTML 頁面
@@ -1223,7 +1225,6 @@ login.codeField	驗證碼
 login.codeIntroAuthenticator	此帳號需要進行第二步驗證。請輸入驗證器 App 中的 6 位數驗證碼。
 login.codeIntroRecovery	輸入您的其中一組復原碼。每組復原碼只能使用一次。
 login.codeSubmit	驗證
-login.codeTitle	輸入驗證碼
 login.codeUseAuthenticator	改用驗證器驗證碼
 login.codeUseRecovery	改用復原碼
 login.diagnosticsButton	共享登入記錄
@@ -1398,6 +1399,19 @@ emptyState.dropHintFinder	你也可以從「Finder」將檔案拖移到這裡。
 login.stepServer	伺服器
 login.stepLogIn	登入
 login.stepCode	驗證碼
+login.serverAddressLabel	伺服器位址
+login.serverSubtitle	你在瀏覽器中開啟 NextExplorer 的位址。
+login.stepProgress	%1$lld/%2$lld
+login.welcomeBack	歡迎回來
+login.codeTitle	輸入驗證碼
+login.addClientCertificateHint	僅在伺服器要求時
+login.troubleTitle	登入遇到問題？
+login.lostPhoneTitle	手機遺失了？
+login.lostPhoneMessage	使用你儲存的任一復原碼。
+login.schemeHttpsDetail	已加密，建議使用
+login.schemeHttpDetail	未加密，僅限本機網路
+login.schemeAccessibility	連線類型
+login.continueButton	繼續
 apiTokens.badgeExpired	已過期
 common.decrease	減少
 common.increase	增加

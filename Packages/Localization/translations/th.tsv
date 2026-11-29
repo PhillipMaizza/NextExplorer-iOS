@@ -582,6 +582,8 @@ settings.serverStorageUsed	%1$@ จาก %2$@
 settings.sectionLicenses	ใบอนุญาต
 settings.sectionLegal	ข้อมูลทางกฎหมาย
 settings.sectionAdmin	การดูแลระบบ
+settings.adminGroupAccess	การเข้าถึงและการกู้คืน
+settings.adminGroupMonitoring	การตรวจสอบ
 settings.sectionInfo	ข้อมูล
 settings.toggleShowHiddenFiles	แสดงไฟล์ที่ซ่อน
 settings.toggleRenderHTML	แสดงผลหน้า HTML
@@ -911,7 +913,6 @@ login.errorSso	การลงชื่อเข้าใช้ครั้ง�
 login.errorNoAuthMethods	เซิร์ฟเวอร์นี้ไม่ได้เปิดใช้วิธีการเข้าสู่ระบบใดๆ
 login.errorClientCertificateRequired	เซิร์ฟเวอร์นี้ขอใบรับรองไคลเอนต์
 login.errorClientCertificateRejected	เซิร์ฟเวอร์ปฏิเสธใบรับรองไคลเอนต์นี้
-login.codeTitle	ป้อนรหัสของคุณ
 login.codeIntroAuthenticator	บัญชีนี้ขอขั้นตอนที่สอง ป้อนรหัส 6 หลักจากแอปยืนยันตัวตนของคุณ
 login.codeIntroRecovery	ป้อนรหัสกู้คืนของคุณหนึ่งรหัส แต่ละรหัสใช้ได้เพียงครั้งเดียว
 login.codeUseRecovery	ใช้รหัสกู้คืนแทน
@@ -1330,6 +1331,19 @@ emptyState.dropHintFinder	คุณยังลากไฟล์มาที่
 login.stepServer	เซิร์ฟเวอร์
 login.stepLogIn	เข้าสู่ระบบ
 login.stepCode	รหัส
+login.serverAddressLabel	ที่อยู่เซิร์ฟเวอร์
+login.serverSubtitle	ที่อยู่ที่คุณใช้เปิด NextExplorer ในเบราว์เซอร์
+login.stepProgress	%1$lld จาก %2$lld
+login.welcomeBack	ยินดีต้อนรับกลับ
+login.codeTitle	ป้อนรหัส
+login.addClientCertificateHint	เฉพาะเมื่อเซิร์ฟเวอร์ขอ
+login.troubleTitle	เข้าสู่ระบบไม่ได้ใช่ไหม
+login.lostPhoneTitle	โทรศัพท์หาย?
+login.lostPhoneMessage	ใช้รหัสกู้คืนที่คุณบันทึกไว้หนึ่งรหัส
+login.schemeHttpsDetail	เข้ารหัส แนะนำ
+login.schemeHttpDetail	ไม่เข้ารหัส เฉพาะเครือข่ายภายใน
+login.schemeAccessibility	ประเภทการเชื่อมต่อ
+login.continueButton	ดำเนินการต่อ
 apiTokens.badgeExpired	หมดอายุแล้ว
 common.decrease	ลด
 common.increase	เพิ่ม

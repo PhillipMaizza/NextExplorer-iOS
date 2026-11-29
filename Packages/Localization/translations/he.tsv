@@ -608,6 +608,8 @@ settings.serverStorageUsed	%1$@ מתוך %2$@
 settings.sectionLicenses	רישיונות
 settings.sectionLegal	משפטי
 settings.sectionAdmin	ניהול
+settings.adminGroupAccess	גישה ושחזור
+settings.adminGroupMonitoring	ניטור
 settings.sectionInfo	מידע
 settings.toggleShowHiddenFiles	הצגת קבצים מוסתרים
 settings.toggleRenderHTML	הצגת דפי HTML
@@ -937,7 +939,6 @@ login.errorSso	הכניסה היחידה לא הושלמה. אנא נסו שוב
 login.errorNoAuthMethods	בשרת הזה לא מופעלות שיטות התחברות.
 login.errorClientCertificateRequired	השרת הזה מבקש אישור לקוח.
 login.errorClientCertificateRejected	השרת דחה את אישור הלקוח הזה.
-login.codeTitle	הזינו את הקוד שלכם
 login.codeIntroAuthenticator	החשבון הזה מבקש שלב שני. הזינו את הקוד בן 6 הספרות מאפליקציית האימות שלכם.
 login.codeIntroRecovery	הזינו אחד מקודי השחזור שלכם. כל אחד פועל פעם אחת בלבד.
 login.codeUseRecovery	שימוש בקוד שחזור במקום זאת
@@ -1408,6 +1409,19 @@ emptyState.dropHintFinder	אפשר גם לגרור לכאן קבצים מ־Finde
 login.stepServer	שרת
 login.stepLogIn	התחברות
 login.stepCode	קוד
+login.serverAddressLabel	כתובת השרת
+login.serverSubtitle	הכתובת שבה אתם פותחים את NextExplorer בדפדפן.
+login.stepProgress	%1$lld מתוך %2$lld
+login.welcomeBack	ברוכים השבים
+login.codeTitle	הזינו את הקוד
+login.addClientCertificateHint	רק אם השרת מבקש
+login.troubleTitle	בעיה בהתחברות?
+login.lostPhoneTitle	איבדתם את הטלפון?
+login.lostPhoneMessage	השתמשו באחד מקודי השחזור ששמרתם.
+login.schemeHttpsDetail	מוצפן, מומלץ
+login.schemeHttpDetail	לא מוצפן, רשתות מקומיות בלבד
+login.schemeAccessibility	סוג חיבור
+login.continueButton	המשך
 apiTokens.badgeExpired	פג תוקף
 common.decrease	הקטנה
 common.increase	הגדלה

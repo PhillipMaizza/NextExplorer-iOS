@@ -98,13 +98,13 @@ private struct FieldsPreviewView: View {
 
     var body: some View {
         VStack(spacing: .space16) {
-            DSFieldContainer(label: "Empty", icon: IconKit.envelope) {
+            DSFieldContainer(label: "Empty") {
                 DSPlaceholderText("name@company.com")
             }
-            DSFieldContainer(label: "Filled", icon: IconKit.envelope) {
+            DSFieldContainer(label: "Filled") {
                 Text("jane.doe@example.com").type(.body1(.regular))
             }
-            DSFieldContainer(label: "Invalid", icon: IconKit.lock, isInvalid: true) {
+            DSFieldContainer(label: "Invalid", isInvalid: true) {
                 Text("wrong-password").type(.body1(.regular))
             }
         }

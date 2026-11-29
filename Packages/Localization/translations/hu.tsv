@@ -595,6 +595,8 @@ settings.serverStorageUsed	%1$@ / %2$@
 settings.sectionLicenses	Licencek
 settings.sectionLegal	Jogi információk
 settings.sectionAdmin	Adminisztráció
+settings.adminGroupAccess	Hozzáférés és helyreállítás
+settings.adminGroupMonitoring	Megfigyelés
 settings.sectionInfo	Információk
 settings.toggleShowHiddenFiles	Rejtett fájlok megjelenítése
 settings.toggleRenderHTML	HTML-oldalak megjelenítése
@@ -924,7 +926,6 @@ login.errorSso	Az egyszeri bejelentkezés nem fejeződött be. Próbálja újra.
 login.errorNoAuthMethods	Ezen a kiszolgálón nincs engedélyezett bejelentkezési mód.
 login.errorClientCertificateRequired	Ez a kiszolgáló kliens tanúsítványt kér.
 login.errorClientCertificateRejected	A kiszolgáló elutasította ezt a kliens tanúsítványt.
-login.codeTitle	Adja meg a kódját
 login.codeIntroAuthenticator	Ez a fiók második lépést kér. Adja meg a hitelesítő alkalmazás 6 számjegyű kódját.
 login.codeIntroRecovery	Adja meg az egyik helyreállítási kódját. Mindegyik csak egyszer használható.
 login.codeUseRecovery	Használjon helyette helyreállítási kódot
@@ -1366,6 +1367,19 @@ emptyState.dropHintFinder	Fájlokat a Finderből is idehúzhat.
 login.stepServer	Kiszolgáló
 login.stepLogIn	Bejelentkezés
 login.stepCode	Kód
+login.serverAddressLabel	Szervercím
+login.serverSubtitle	A cím, amelyen böngészőben megnyitod a NextExplorert.
+login.stepProgress	%1$lld/%2$lld
+login.welcomeBack	Üdv újra
+login.codeTitle	Add meg a kódot
+login.addClientCertificateHint	Csak ha a szerver kéri
+login.troubleTitle	Nem sikerül bejelentkezni?
+login.lostPhoneTitle	Elvesztetted a telefonod?
+login.lostPhoneMessage	Használd az egyik elmentett helyreállítási kódot.
+login.schemeHttpsDetail	Titkosított, ajánlott
+login.schemeHttpDetail	Titkosítatlan, csak helyi hálózat
+login.schemeAccessibility	Kapcsolat típusa
+login.continueButton	Tovább
 apiTokens.badgeExpired	Lejárt
 common.decrease	Csökkentés
 common.increase	Növelés

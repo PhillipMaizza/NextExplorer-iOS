@@ -406,6 +406,8 @@ settings.serverStorageUsed	%1$@ de %2$@
 settings.sectionLicenses	Licencias
 settings.sectionLegal	Legal
 settings.sectionAdmin	Administración
+settings.adminGroupAccess	Acceso y recuperación
+settings.adminGroupMonitoring	Supervisión
 settings.sectionInfo	Información
 settings.toggleShowHiddenFiles	Mostrar archivos ocultos
 settings.toggleRenderHTML	Renderizar páginas HTML
@@ -1243,7 +1245,6 @@ login.codeField	Código
 login.codeIntroAuthenticator	Esta cuenta pide un segundo paso. Introduce el código de 6 dígitos de tu app de autenticación.
 login.codeIntroRecovery	Introduce uno de tus códigos de recuperación. Cada uno funciona solo una vez.
 login.codeSubmit	Verificar
-login.codeTitle	Introduce tu código
 login.codeUseAuthenticator	Usar en su lugar el código de autenticación
 login.codeUseRecovery	Usar en su lugar un código de recuperación
 login.diagnosticsButton	Compartir registro de inicio de sesión
@@ -1436,6 +1437,19 @@ emptyState.dropHintFinder	También puedes arrastrar archivos aquí desde el Find
 login.stepServer	Servidor
 login.stepLogIn	Iniciar sesión
 login.stepCode	Código
+login.serverAddressLabel	Dirección del servidor
+login.serverSubtitle	La dirección con la que abres NextExplorer en un navegador.
+login.stepProgress	%1$lld de %2$lld
+login.welcomeBack	Hola de nuevo
+login.codeTitle	Introduce tu código
+login.addClientCertificateHint	Solo si tu servidor lo pide
+login.troubleTitle	¿Problemas para iniciar sesión?
+login.lostPhoneTitle	¿Perdiste tu teléfono?
+login.lostPhoneMessage	Usa uno de los códigos de recuperación que guardaste.
+login.schemeHttpsDetail	Cifrado, recomendado
+login.schemeHttpDetail	Sin cifrar, solo redes locales
+login.schemeAccessibility	Tipo de conexión
+login.continueButton	Continuar
 apiTokens.badgeExpired	Caducado
 common.decrease	Reducir
 common.increase	Aumentar
