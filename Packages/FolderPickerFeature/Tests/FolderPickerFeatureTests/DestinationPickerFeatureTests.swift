@@ -27,8 +27,12 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
         }
 
         await store.send(.onAppear) { $0.phase = .loading }
-        await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: [folder(TestFolder.documents)]) }
+        await store.receive(\.foldersResponse.success) {
+            finishLoad(&$0, folders: [folder(TestFolder.documents)])
+            $0.files = [file("readme.txt")]
+        }
         await store.receive(\.recentsResponse)
+        await store.receive(\.locationsResponse) { $0.locations = [folder(TestFolder.documents)] }
     }
 
     @Test
@@ -105,6 +109,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
         await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: [folder(TestFolder.documents)]) }
         await store.receive(\.recentsResponse)
+        await store.receive(\.locationsResponse) { $0.locations = [folder(TestFolder.documents)] }
         await store.send(.folderTapped(folder(TestFolder.documents))) {
             $0.directoryPath = TestFolder.documents
             $0.navigationHistory = [TestFolder.inbox]
@@ -239,6 +244,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
             $0.phase = .failed(L10n.Browse.destinationPickerLoadFailed)
         }
         await store.receive(\.recentsResponse)
+        await store.receive(\.locationsResponse)
         await store.send(.retryTapped) { $0.phase = .loading }
         await store.receive(\.foldersResponse.failure) {
             $0.phase = .failed(L10n.Browse.destinationPickerLoadFailed)
@@ -252,6 +258,9 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
             items: [file(TestFile.aText, path: TestFolder.inbox)]
         )
         state.directoryPath = TestFolder.documents
+        state.currentAccess = FileAccess(
+            canRead: true, canWrite: true, canUpload: true, canDelete: true, canShare: true, canDownload: true
+        )
 
         let store = TestStore(initialState: state) { DestinationPickerFeature() }
 
@@ -280,7 +289,15 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
             items: [file(TestFile.aText, path: TestFolder.inbox)]
         )
         ok.directoryPath = TestFolder.documents
+        ok.currentAccess = FileAccess(
+            canRead: true, canWrite: true, canUpload: true, canDelete: true, canShare: true, canDownload: true
+        )
         #expect(ok.canConfirm == true)
+
+        ok.currentAccess = FileAccess(
+            canRead: true, canWrite: true, canUpload: false, canDelete: true, canShare: true, canDownload: true
+        )
+        #expect(ok.canConfirm == false)
     }
 
     @Test
@@ -340,6 +357,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
             folders: [folder(TestFolder.photos, path: TestFolder.media)]
         ) }
         await store.receive(\.recentsResponse)
+        await store.receive(\.locationsResponse) { $0.locations = [folder(TestFolder.photos, path: TestFolder.media)] }
 
         await store.send(.searchQueryChanged("sum")) {
             $0.searchQuery = "sum"
@@ -477,8 +495,8 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
             }
         }
 
-        await store.send(.searchQueryChanged(Constants.shortTerm)) {
-            $0.searchQuery = Constants.shortTerm
+        await store.send(.searchQueryChanged(shortSearchTerm)) {
+            $0.searchQuery = shortSearchTerm
         }
         await clock.advance(by: FilesClient.searchDebounce)
 
@@ -525,7 +543,6 @@ extension DestinationPickerFeatureTests {
 }
 
 private enum Constants {
-    static let shortTerm = "p"
     static let searchTerm = "sum"
     static let longerSearchTerm = "summ"
     static let searchTermWithSpace = "sum "

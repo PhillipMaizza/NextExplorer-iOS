@@ -7,7 +7,6 @@ import SwiftUI
 
 private enum Constants {
     static let actionHeight: CGFloat = .size48
-    static let deletingOpacity: Double = 0.4
 }
 
 /// One share in the item sheet: the item, the copy split button, who it reaches, then its facts
@@ -60,9 +59,9 @@ struct SharedSharePage: View {
                 SharedDetailHero(
                     share: share,
                     iconName: item.name,
-                    title: isPushed ? share.trimmedLabel ?? item.name : item.name,
+                    title: isPushed ? share.trimmedLabel ?? item.title : item.title,
                     subtitle: isByMe
-                        ? SharedDetailHero.fullPath(of: share) ?? item.name
+                        ? SharedDetailHero.fullPath(of: share) ?? item.title
                         : L10n.Shared.fromSharer(sharerName),
                     serverURL: store.serverURL,
                     isByMe: isByMe,
@@ -93,7 +92,7 @@ struct SharedSharePage: View {
             }
 
             Section {
-                fact(L10n.Shared.metaAccess, share.accessMode.title)
+                fact(L10n.Shared.metaAccess, share.accessChoice.title)
                 fact(L10n.Common.password, facts.password)
                 fact(facts.expiresTitle, facts.expires, style: facts.expiresStyle)
                 if isByMe {
@@ -137,9 +136,9 @@ struct SharedSharePage: View {
             }
         }
         .sharedSheetList()
-        .opacity(isDeleting ? Constants.deletingOpacity : 1)
+        .opacity(isDeleting ? SharedRowMetrics.deletingOpacity : 1)
         .disabled(isDeleting)
-        .navigationTitle(isPushed ? item.name : "")
+        .navigationTitle(isPushed ? item.title : "")
         .navigationBarTitleDisplayMode(.inline)
         #if os(iOS)
             .navigationDestination(item: $store.scope(state: \.editSheet, action: \.editSheet)) { editStore in

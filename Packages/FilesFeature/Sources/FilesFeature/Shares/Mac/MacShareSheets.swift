@@ -5,18 +5,12 @@
     import Localization
     import SwiftUI
 
-    private enum Metrics {
-        static let width: CGFloat = 540
-        static let copyFeedbackSeconds: Double = 2
-    }
-
     /// Create Share Link as a native Mac dialog: the form, then the created link with copy and
     /// share buttons.
     struct MacCreateShareLinkSheet: View {
         @Bindable var store: StoreOf<CreateShareLinkFeature>
         var onViewShares: (() -> Void)?
         @Environment(\.dismiss) private var dismiss
-        @State private var copied: URL?
 
         var body: some View {
             Group {
@@ -36,15 +30,18 @@
                 isConfirmEnabled: store.isCreateEnabled,
                 isWorking: store.isCreating,
                 errorMessage: store.errorMessage ?? store.usersPhase.errorMessage,
-                width: Metrics.width,
+                width: MacShareFormMetrics.sheetWidth,
+                layout: .stacked,
                 onCancel: { dismiss() },
                 onConfirm: { store.send(.createTapped) }
             ) {
                 MacShareFormFields(
                     itemName: store.itemName,
-                    sourcePath: store.sourcePath,
+                    isDirectory: store.isDirectory,
+                    location: store.itemPath,
                     label: $store.label.sending(\.labelChanged),
-                    accessMode: $store.accessMode.sending(\.accessModeChanged),
+                    accessChoice: $store.accessChoice.sending(\.accessChoiceChanged),
+                    permissions: $store.permissions.sending(\.permissionsChanged),
                     target: $store.target.sending(\.targetChanged),
                     users: Array(store.shareableUsers),
                     selectedUserIDs: store.selectedUserIDs,
@@ -54,13 +51,15 @@
                     password: $store.password.sending(\.passwordChanged),
                     passwordPrompt: L10n.Common.password,
                     isExpiryOn: $store.isExpiryEnabled.sending(\.expiryEnabledChanged),
-                    expiresAt: $store.expiresAt.sending(\.expiresAtChanged)
+                    expiresAt: $store.expiresAt.sending(\.expiresAtChanged),
+                    isWritable: store.isWritable
                 )
             }
         }
 
         private func createdSheet(_ created: CreatedShare) -> some View {
             let directLink = store.directLink ?? created.directFileUrl
+            let shareLink = store.shareLink ?? created.shareUrl
             return MacFormSheet(
                 title: L10n.CreateShare.titleCreated,
                 confirmTitle: L10n.Common.done,
@@ -70,77 +69,38 @@
                     dismiss()
                     onViewShares?()
                 },
-                width: Metrics.width,
+                layout: .stacked,
+                isSuccess: true,
                 onCancel: { dismiss() },
                 onConfirm: { dismiss() }
             ) {
-                Text(L10n.CreateShare.createdBanner).foregroundStyle(Color.positiveText)
-                    .padding(.bottom, .space8)
-                MacSettingsRow(L10n.CreateShare.sectionShareLink) {
-                    linkRow(created.shareUrl)
+                HStack(spacing: .space8) {
+                    MacCopyBox(shareLink.absoluteString, icon: IconKit.link, isProminent: true)
+                    ShareLink(item: shareLink) { IconKit.share }
+                        .buttonStyle(.macDS(.secondary))
+                        .accessibilityLabel(L10n.Common.share)
                 }
-                MacSettingsRow(created.share.isDirectory
-                    ? L10n.CreateShare.directFolderLink
-                    : L10n.CreateShare.directFileLink)
-                {
-                    Picker(
-                        L10n.CreateShare.directLinkMode,
-                        selection: $store.directLinkMode.sending(\.directLinkModeChanged)
-                    ) {
-                        ForEach(DirectLinkMode.allCases) { Text($0.title).tag($0) }
-                    }
-                    .labelsHidden()
-                    .fixedSize()
-                    linkRow(directLink)
+                MacShareSettingsChips(share: created.share)
+                MacLabeledField(L10n.CreateShare.summarySharedWith) {
+                    MacShareAudienceRow(target: created.share.sharingType, recipients: recipients)
                 }
-                MacSettingsRow(L10n.CreateShare.summaryAccess) {
-                    Text(created.share.accessMode.title)
-                }
-                MacSettingsRow(L10n.CreateShare.summarySharedWith) {
-                    Text(created.share.sharingType == .anyone ? L10n.Shared.anyoneWithLink : recipientNames)
-                }
-                if created.share.hasPassword {
-                    MacSettingsRow(L10n.Common.password) { Text(L10n.CreateShare.summaryPasswordProtected) }
-                }
-                if let expiresAt = created.share.expiresAt {
-                    MacSettingsRow(L10n.CreateShare.summaryExpires) {
-                        Text(expiresAt.formatted(date: .abbreviated, time: .shortened))
+                if !created.share.directLinkChoices.isEmpty {
+                    MacLabeledField(created.share.isDirectory
+                        ? L10n.CreateShare.directFolderLink
+                        : L10n.CreateShare.directFileLink)
+                    {
+                        MacShareDirectLinkRow(
+                            share: created.share,
+                            link: directLink,
+                            mode: $store.directLinkMode.sending(\.directLinkModeChanged)
+                        )
                     }
                 }
             }
         }
 
-        /// The link itself, selectable, with Copy and the system share menu (AirDrop, Messages,
-        /// Mail) beside it.
-        private func linkRow(_ url: URL) -> some View {
-            HStack(spacing: .space8) {
-                Text(url.absoluteString)
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-                    .textSelection(.enabled)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Button(copied == url ? L10n.Common.copied : L10n.Common.copy) { copy(url) }
-                ShareLink(item: url) { IconKit.share }
-                    .accessibilityLabel(L10n.Common.share)
-            }
-        }
-
-        private var recipientNames: String {
-            let names = store.shareableUsers
-                .filter { store.selectedUserIDs.contains($0.id) }
-                .map { $0.displayName ?? $0.username }
-            return names.isEmpty ? L10n.CreateShare.summarySpecificPeople : names.joined(separator: ", ")
-        }
-
-        private func copy(_ url: URL) {
-            PlatformPasteboard.copy(url.absoluteString)
-            copied = url
-            Task {
-                try? await Task.sleep(for: .seconds(Metrics.copyFeedbackSeconds))
-                if copied == url {
-                    copied = nil
-                }
-            }
+        private var recipients: [User] {
+            store.shareableUsers.filter { store.selectedUserIDs.contains($0.id) }
         }
     }
 
@@ -157,15 +117,18 @@
                 isConfirmEnabled: store.isSaveEnabled,
                 isWorking: store.isSaving,
                 errorMessage: store.fieldError?.message ?? store.errorMessage ?? store.usersPhase.errorMessage,
-                width: Metrics.width,
+                width: MacShareFormMetrics.sheetWidth,
+                layout: .stacked,
                 onCancel: { dismiss() },
                 onConfirm: { store.send(.saveTapped) }
             ) {
                 MacShareFormFields(
-                    itemName: store.share.displayName,
-                    sourcePath: store.share.sourcePath,
+                    itemName: store.share.itemName,
+                    isDirectory: store.share.isDirectory,
+                    location: store.share.itemLocation,
                     label: $store.label.sending(\.labelChanged),
-                    accessMode: $store.accessMode.sending(\.accessModeChanged),
+                    accessChoice: $store.accessChoice.sending(\.accessChoiceChanged),
+                    permissions: $store.permissions.sending(\.permissionsChanged),
                     target: $store.target.sending(\.targetChanged),
                     users: Array(store.shareableUsers),
                     selectedUserIDs: store.selectedUserIDs,
@@ -176,7 +139,9 @@
                     passwordPrompt: store.share.hasPassword ? L10n.EditShare.passwordKeepHint : L10n.Common.password,
                     isExpiryOn: $store.isExpiryEnabled.sending(\.expiryEnabledChanged),
                     expiresAt: $store.expiresAt.sending(\.expiresAtChanged)
-                )
+                ) {
+                    MacCopyBox(store.share.shareLink(serverURL: store.serverURL), icon: IconKit.link)
+                }
             }
             .task { store.send(.task) }
         }
@@ -190,6 +155,23 @@
             isDirectory: true,
             now: .now
         )) { CreateShareLinkFeature() } withDependencies: { $0.filesClient = .previewValue })
+    }
+
+    #Preview("Created") {
+        var state = CreateShareLinkFeature.State(
+            serverURL: sharedPreviewServerURL,
+            itemName: "Electricity",
+            itemPath: "Documents/Bills",
+            isDirectory: true,
+            now: .now
+        )
+        let link = sharedPreviewServerURL.appending(path: "share/toks5")
+        state.step = .created(CreatedShare(
+            share: .previewCard(hasPassword: true, expiresAt: Date().addingTimeInterval(86_400 * 7)),
+            shareUrl: link,
+            directFileUrl: link.appending(path: "file")
+        ))
+        return MacCreateShareLinkSheet(store: Store(initialState: state) { CreateShareLinkFeature() })
     }
 
     #Preview("Edit") {

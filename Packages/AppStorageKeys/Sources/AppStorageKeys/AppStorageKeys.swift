@@ -38,6 +38,9 @@ public enum AppStorageKeys {
     public static let favoritesViewMode = "favoritesViewMode"
     public static let downloadsViewMode = "downloadsViewMode"
 
+    public static let macSidebarCompact = "macSidebarCompact"
+    public static let macSidebarWidth = "macSidebarWidth"
+    public static let macSettingsPane = "macSettingsCategory"
     public static let defaultSortOption = "defaultSortOption"
     public static let defaultSortDirection = "defaultSortDirection"
 

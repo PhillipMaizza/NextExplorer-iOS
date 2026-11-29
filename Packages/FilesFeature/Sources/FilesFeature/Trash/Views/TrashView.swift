@@ -6,7 +6,7 @@ import SwiftUI
 
 private enum Constants {
     /// An item whose volume is gone reads as out of reach.
-    static let unavailableOpacity: Double = 0.5
+    static let unavailableOpacity: Double = .opacityHalf
 }
 
 /// The trash on iPhone and iPad, pushed from the Browse root's Trash row: the Browse rows,
@@ -54,9 +54,18 @@ struct TrashView: View {
     }
 
     private var content: some View {
-        TrashPhaseContent(phase: store.phase, isEmpty: store.items.isEmpty, onRetry: { store.send(.retryTapped) }) {
+        TrashPhaseContent(
+            phase: store.phase,
+            isEmpty: store.items.isEmpty,
+            searchMiss: store.searchMiss,
+            onRetry: { store.send(.retryTapped) }
+        ) {
             VStack(spacing: .space24) {
-                EmptyStateView(icon: IconKit.delete, message: L10n.Trash.emptyState)
+                #if os(iOS)
+                    ListGuideView(guide: .trash(retentionDays: store.retentionDays))
+                #elseif os(macOS)
+                    MacListGuideView(guide: .trash(retentionDays: store.retentionDays))
+                #endif
                 footer
             }
             .padding(.space16)

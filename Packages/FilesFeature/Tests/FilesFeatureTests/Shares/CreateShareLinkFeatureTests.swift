@@ -31,8 +31,8 @@ struct CreateShareLinkFeatureTests {
                 accessMode: .readonly, sharingType: target, hasPassword: false,
                 createdAt: now, updatedAt: now
             ),
-            shareUrl: URL(string: "\(TestHost.serverURLString)/share/TOK123")!,
-            directFileUrl: URL(string: "\(TestHost.serverURLString)/api/share/TOK123/file")!
+            shareUrl: URL(string: "http://proxy.internal/share/TOK123")!,
+            directFileUrl: URL(string: "http://proxy.internal/api/share/TOK123/file")!
         )
     }
 
@@ -55,7 +55,8 @@ struct CreateShareLinkFeatureTests {
             }
         }
 
-        await store.send(.accessModeChanged(.readonly))
+        await store
+            .send(.accessChoiceChanged(.viewOnly)) { $0.permissions.canDownload = false; $0.accessChoice = .viewOnly }
         await store.send(.createTapped) { $0.step = .creating }
         gate.open()
         await store.receive(\.createResponse.success) {
@@ -69,7 +70,7 @@ struct CreateShareLinkFeatureTests {
         let store = TestStore(initialState: makeState()) { CreateShareLinkFeature() }
 
         await store.send(.labelChanged("Bills")) { $0.label = "Bills" }
-        await store.send(.accessModeChanged(.readwrite)) { $0.accessMode = .readwrite }
+        await store.send(.accessChoiceChanged(.canEdit)) { $0.accessChoice = .canEdit }
         await store.send(.passwordEnabledChanged(true)) { $0.isPasswordEnabled = true }
         await store.send(.passwordChanged(TestAccount.password)) { $0.password = TestAccount.password }
         await store.send(.expiryEnabledChanged(true)) {
@@ -113,6 +114,10 @@ struct CreateShareLinkFeatureTests {
         await store.send(.createTapped) {
             $0.errorMessage = L10n.CreateShare.errorPasswordRequired
         }
+        await store.send(.passwordChanged(TestAccount.password)) {
+            $0.password = TestAccount.password
+            $0.errorMessage = nil
+        }
     }
 
     @Test
@@ -127,6 +132,8 @@ struct CreateShareLinkFeatureTests {
 
         await store.send(.targetChanged(.users)) {
             $0.target = .users
+            $0.permissions.showsVersions = true
+            $0.permissions.canDownloadVersions = true
             $0.usersPhase = .loading
         }
         await store.receive(\.shareableUsersResponse.success) {
@@ -141,7 +148,7 @@ struct CreateShareLinkFeatureTests {
         #expect(store.state.isCreateEnabled == true)
     }
 
-    @Test
+    @Test("Specific users are sent, and a password typed before switching to them is not: passwords guard links only")
     func specificUsersAreSentInTheCreateRequest() async {
         let jamie = User.jamieFixture
         let created = makeCreated(target: .users)
@@ -150,6 +157,8 @@ struct CreateShareLinkFeatureTests {
         state.usersPhase = .loaded
         state.shareableUsers = [jamie]
         state.selectedUserIDs = [jamie.id]
+        state.isPasswordEnabled = true
+        state.password = TestAccount.password
 
         let gate = AsyncGate()
         let store = TestStore(initialState: state) {
@@ -159,6 +168,7 @@ struct CreateShareLinkFeatureTests {
             $0.filesClient.createShareLink = { _, request in
                 #expect(request.target == .users)
                 #expect(request.userIds == ["u2"])
+                #expect(request.password == nil)
                 try await gate.wait()
                 return created
             }
@@ -189,6 +199,68 @@ struct CreateShareLinkFeatureTests {
     }
 
     // MARK: Default expiration
+
+    @Test
+    func aHitFromAnotherFolderLearnsItIsReadOnlyAndDropsEditing() async {
+        var state = makeState()
+        state.shouldCheckWritability = true
+        state.accessChoice = .canEdit
+        let locked = FileItem(
+            name: FilesFeatureTestValue.reportName,
+            path: TestFolder.documents,
+            dateModified: now,
+            size: 1,
+            kind: TestKind.pdf,
+            readOnly: "access"
+        )
+        let store = TestStore(initialState: state) {
+            CreateShareLinkFeature()
+        } withDependencies: {
+            $0.filesClient.fetchPreferences = { _ in UserPreferences() }
+            $0.filesClient.browse = { _, _ in
+                BrowseResult(items: [locked], access: BrowseTestSupport.fullAccess, path: TestFolder.documents)
+            }
+        }
+
+        await store.send(.onAppear)
+        await store.receive(\.preferencesResponse)
+        await store.receive(\.writabilityResponse) {
+            $0.isWritable = false
+            $0.accessChoice = .canDownload
+            $0.permissions = ShareAccessChoice.canDownload.applied(to: state.permissions, from: .canEdit)
+        }
+    }
+
+    @Test(
+        "A folder is asked about itself: a volume at the top can be shared for editing though the top is not writable"
+    )
+    func aFolderLearnsItsOwnWritability() async {
+        let asked = LockIsolated<[String]>([])
+        let store = TestStore(initialState: CreateShareLinkFeature.State(
+            serverURL: serverURL,
+            itemName: TestFolder.files,
+            itemPath: "",
+            isDirectory: true,
+            isWritable: false,
+            shouldCheckWritability: true,
+            now: now
+        )) {
+            CreateShareLinkFeature()
+        } withDependencies: {
+            $0.filesClient.fetchPreferences = { _ in UserPreferences() }
+            $0.filesClient.browse = { _, path in
+                asked.withValue { $0.append(path) }
+                return BrowseResult(items: [], access: BrowseTestSupport.fullAccess, path: path)
+            }
+        }
+
+        await store.send(.onAppear)
+        await store.receive(\.preferencesResponse)
+        await store.receive(\.writabilityResponse) {
+            $0.isWritable = true
+        }
+        #expect(asked.value == [TestFolder.files])
+    }
 
     @Test
     func onAppearAppliesTheUsersDefaultShareExpiration() async {
@@ -256,6 +328,13 @@ struct CreateShareLinkFeatureTests {
     }
 
     @Test
+    func linksUseTheAccountServerRatherThanTheHostTheServerSawBehindAProxy() {
+        var state = makeState()
+        state.step = .created(makeCreated())
+        #expect(state.shareLink?.absoluteString == "\(TestHost.serverURLString)/share/TOK123")
+    }
+
+    @Test
     func directLinkAppendsTheModeQuery() {
         var state = makeState()
         state.step = .created(makeCreated())
@@ -263,5 +342,24 @@ struct CreateShareLinkFeatureTests {
         #expect(state.directLink?.absoluteString == "\(TestHost.serverURLString)/api/share/TOK123/file?mode=download")
         state.directLinkMode = .auto
         #expect(state.directLink?.absoluteString == "\(TestHost.serverURLString)/api/share/TOK123/file")
+    }
+
+    @Test(arguments: [
+        (true, nil as String?, true),
+        (true, "access", false),
+        (false, nil, false),
+    ])
+    func aLinkMayEditOnlyWhatTheServerLetsBeWritten(folderCanWrite: Bool, readOnly: String?, isWritable: Bool) {
+        var state = BrowseFeature.State(serverURL: serverURL, directoryPath: TestFolder.docs, title: TestFolder.docs)
+        state.access = folderCanWrite ? BrowseTestSupport.fullAccess : BrowseTestSupport.readOnlyAccess
+        let item = FileItem(
+            name: TestFolder.archive,
+            path: TestFolder.docs,
+            dateModified: now,
+            size: 0,
+            kind: FileItem.directoryKind,
+            readOnly: readOnly
+        )
+        #expect(state.isWritable(item) == isWritable)
     }
 }

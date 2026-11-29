@@ -8,7 +8,6 @@ common.remove	移除
 common.clear	清除
 common.done	完成
 common.openSettings	打开设置
-common.logOut	退出登录
 common.close	关闭
 common.back	返回
 common.share	共享
@@ -68,6 +67,16 @@ browse.actionPermissions	权限
 browse.actionRename	重命名
 browse.actionRefreshSize	刷新大小
 browse.actionExtract	解压
+browse.actionExtractHere	解压到此处
+browse.actionVersions	版本
+browse.actionShowAllVersions	显示所有版本…
+browse.downloadAsTitle	将 %lld 个项目下载为
+browse.downloadOneArchive	一个压缩包
+browse.downloadSeparateFiles	单独的文件
+browse.downloadSeparateFilesHint	每个文件夹各自成为一个 ZIP。
+browse.downloadSaveTo	存储到
+browse.downloadToFilesApp	文件
+browse.downloadToShareSheet	共享…
 browse.actionCompress	压缩
 browse.actionDownload	下载
 browse.actionAddToFavorites	添加到收藏
@@ -92,19 +101,36 @@ browse.searchNoMatchesInFolder	没有“%@”的结果。
 browse.searchEverywhere	在所有位置搜索
 browse.searchFailed	无法搜索。请检查连接后重试。
 browse.progressExtracting	正在解压…
+browse.archivePasswordTitle	需要密码
+browse.archivePasswordMessage	此压缩包受密码保护。请输入密码以解压。
+browse.archivePasswordPlaceholder	压缩包密码
+browse.archivePasswordInvalid	密码不正确，或压缩包已损坏。
 browse.progressCompressing	正在压缩…
 browse.offlineBannerDetail	正在显示来自 %@ 的已保存副本
 browse.actionCopy	拷贝
-browse.destinationPickerMoveTitle	移动到…
+browse.destinationPickerMoveTitle	移动到
 browse.destinationPickerConfirmMove	移动到此处
+browse.destinationPickerCopyTitle	拷贝到
+browse.destinationPickerConfirmCopy	拷贝到此处
+browse.actionMoveTo	移动到…
+browse.actionCopyTo	拷贝到…
 browse.destinationPickerNoFolders	此处没有文件夹
 browse.destinationPickerLoadFailed	无法加载文件夹。
 browse.destinationPickerRecent	最近使用
 browse.destinationPickerReplaceTitle	要替换哪个文件？
+browse.destinationPickerMoveItems#other	移动 %lld 个项目
+browse.destinationPickerCopyItems#other	拷贝 %lld 个项目
+browse.destinationPickerLocations	位置
+browse.destinationPickerInto	到 %@
+browse.destinationPickerAlreadyThere	已在 %@ 中
+browse.destinationPickerIntoItself	文件夹不能放入其自身
+browse.destinationPickerNoRights	你无法在此处添加这些项目
+browse.destinationPickerChooseFolder	选择文件夹
 browse.actionMove	移动
 browse.actionPaste	粘贴
 browse.actionPasteCount	粘贴 %lld 项
 browse.actionPasteHere	粘贴到此处
+browse.actionPasteIntoFolder	粘贴到文件夹
 browse.actionClearClipboard	清空剪贴板
 browse.clipboardCopiedOne	已拷贝 %@
 browse.clipboardCopiedMany	已拷贝 %lld 项
@@ -133,6 +159,12 @@ favorites.editIconOutline	轮廓
 favorites.editIconSolid	实心
 favorites.editColorLabel	颜色
 favorites.editColorDefault	默认
+favorites.editColorRed	红色
+favorites.editColorOrange	橙色
+favorites.editColorYellow	黄色
+favorites.editColorGreen	绿色
+favorites.editColorBlue	蓝色
+favorites.editColorPurple	紫色
 favorites.editSave	保存
 favorites.reorderFailed	无法保存新顺序。
 favorites.removeConfirm#other	移除 %lld 个收藏？
@@ -158,7 +190,7 @@ uploads.actionUploadFromPhotos	从相册上传
 uploads.actionTakePhoto	拍照或录像
 uploads.cameraDeniedTitle	需要相机访问权限
 uploads.cameraDeniedMessage	请在“设置”中允许相机访问，以便拍照或录像。
-uploads.destinationTitle	上传到…
+uploads.destinationTitle	上传到
 uploads.destinationConfirm	上传到此处
 uploads.reviewTitleOne	上传 1 个文件
 uploads.reviewTitleMany	上传 %lld 个文件
@@ -190,6 +222,7 @@ uploads.cancelAll	取消所有上传
 shared.navigationTitle	共享
 shared.segmentByMe	由我共享
 shared.segmentWithMe	与我共享
+shared.sharedWithMe	与我共享
 shared.sectionExpired	已过期
 shared.filterAll	全部
 shared.filterAnyone	任何人
@@ -236,6 +269,27 @@ shared.badgeExpired	已过期
 shared.emptyByMe	共享文件或文件夹后即可在此处查看其链接。
 shared.emptyWithMe	他人与您共享的链接会显示在此处。
 shared.noSearchMatches	没有与“%@”匹配的共享。
+shared.noSearchMatchesFiltered	这里没有与“%@”匹配的内容。选择“全部”以搜索所有链接。
+shared.searchPrompt	搜索共享
+shared.deleteLink	删除链接
+shared.links	链接
+shared.quotedLabel	“%@”
+shared.limit	限制
+shared.link	链接
+shared.direct	直接
+shared.directDownloadLink	直接下载链接
+shared.directHint	跳过共享页面。用于嵌入文件或在脚本中使用。
+shared.directOpen	在浏览器中打开
+shared.directOpenDetail	浏览器能显示就显示，否则下载
+shared.directDownloadDetail	始终保存文件
+shared.directRawDetail	原始字节，用于脚本和嵌入
+shared.directZip	ZIP 下载
+shared.directZipDetail	整个文件夹打包为一个 ZIP 文件
+shared.linkExpires	链接到期
+shared.tomorrow	明天
+shared.inSevenDays	7 天后
+shared.inThirtyDays	30 天后
+shared.endsOn	%@ 结束
 shared.deleteTitle	删除共享链接？
 shared.deleteMessage	链接会立即停止工作。文件或文件夹本身不受影响。
 shared.sharedByUnknown	某人
@@ -244,8 +298,6 @@ shared.metaSharedBy	共享者
 shared.metaSharedWith	共享给
 shared.anyoneWithLink	任何拥有链接的人
 shared.actionShareLink	共享链接
-shared.actionFolderLink	文件夹链接
-shared.actionFileLink	文件链接
 shared.moreRecipients	+%lld
 shared.copiedShareLink	已拷贝共享链接
 shared.copiedFolderZip	已拷贝文件夹 ZIP 链接
@@ -253,8 +305,8 @@ shared.copiedDirectFile	已拷贝直接文件链接
 createShare.title	创建共享链接
 createShare.titleCreated	已创建共享
 createShare.sectionLabel	标签
-createShare.sectionAccessMode	访问模式
 createShare.sectionWhoCanAccess	谁可以访问
+createShare.addPeople	添加用户
 createShare.sectionShareLink	共享链接
 createShare.togglePasswordProtect	密码保护
 createShare.toggleSetExpiration	设置到期日期
@@ -274,6 +326,23 @@ createShare.summaryPasswordProtected	受保护
 createShare.summaryExpires	到期
 createShare.summarySpecificPeople	特定人员
 createShare.errorPastExpiration	请选择将来的到期日期。
+createShare.peopleCan	用户可以
+createShare.accessViewOnly	仅查看
+createShare.accessViewOnlyHint	打开并阅读。不可复制。
+createShare.accessCanDownload	可下载
+createShare.accessCanDownloadHint	打开并下载。
+createShare.accessCanEdit	可编辑
+createShare.accessCanEditHint	打开、更改、添加和删除文件。
+createShare.accessCanEditFileHint	打开、下载和更改文件。
+createShare.accessCustomHint	逐项选择权限。
+createShare.permissionDelete	删除文件
+createShare.permissionCreateFolders	创建文件夹
+createShare.permissionCreateFiles	创建文件
+createShare.permissionUpload	上传文件和文件夹
+createShare.versionsVisible	显示文件版本
+createShare.versionsVisibleHint	使用此共享的人可以看到其文件的历史版本，若有编辑权限还可以恢复。
+createShare.versionsDownload	下载版本
+createShare.passwordAnyoneOnly	仅适用于“任何拥有链接的人”。你选择的人改为登录访问。
 editShare.title	编辑共享链接
 editShare.save	保存更改
 editShare.passwordKeepHint	留空以保留当前密码
@@ -281,9 +350,6 @@ editShare.saved	已保存更改
 editShare.custom	自定义
 editShare.neverFooter	链接在你删除前一直有效。
 editShare.usersHint	仅限你选择的人，登录后可用。
-editShare.readOnlyHint	可以打开和下载。
-editShare.readWriteHint	还可以在其中上传、重命名和删除。
-editShare.readWriteFileHint	还可以编辑该文件。
 editShare.discardTitle	放弃更改？
 editShare.discardMessage	你对此链接的修改尚未保存。
 editShare.discard	放弃
@@ -314,6 +380,7 @@ accessRules.permissionHidden	隐藏
 accessRules.remove	移除
 accessRules.unavailable	访问规则仅对管理员可用。
 accessRules.saveButton	保存更改
+settings.changesSaved	已保存更改
 settings.rowThumbnails	缩略图
 settings.rowAccessRules	文件夹访问规则
 settings.navigationTitle	设置
@@ -353,7 +420,7 @@ settings.removeAllDownloadsConfirm	全部移除
 settings.removeAllDownloadsMessage	这会从此设备删除所有已下载的文件。它们仍保留在服务器上。
 settings.clearCacheTitle	清除缓存？
 settings.clearCacheConfirm	清除
-settings.clearCacheMessage	这会清除用于离线的缓存预览、缩略图和已保存的文件夹列表。服务器上的内容不受影响。
+settings.clearCacheMessage	这会清除此账户用于离线的缓存预览、缩略图和已保存的文件夹列表。其他账户和服务器不受影响。
 settings.signOutAlertTitle	退出登录？
 settings.signOutMessage	您需要重新登录才能访问您的文件。
 settings.signOutButton	退出登录
@@ -380,6 +447,10 @@ fileInfo.rowSize	大小
 fileInfo.rowLocation	位置
 fileInfo.rowDateModified	修改日期
 fileInfo.rowDateCreated	创建日期
+fileInfo.rowContains	包含
+fileInfo.rowWhere	位置
+fileInfo.rowModified	修改日期
+fileInfo.rowCreated	创建日期
 fileInfo.rowFiles	文件
 fileInfo.rowFolders	文件夹
 fileInfo.rowTotalSize	总大小
@@ -392,6 +463,7 @@ fileInfo.rowDateTaken	拍摄日期
 fileInfo.rowDuration	时长
 fileInfo.partialScan	已计入部分扫描：此文件夹非常大。
 permissions.title	权限
+permissions.titleFor	“%@”的权限
 permissions.sectionMode	模式
 permissions.numericLabel	数字
 permissions.applyToEnclosed	应用于所含项目
@@ -407,11 +479,21 @@ permissions.scopeOthers	其他
 permissions.rightRead	读取
 permissions.rightWrite	写入
 permissions.rightExecute	执行
+permissions.rightOpen	打开
+permissions.rightRun	运行
+permissions.scopeEveryone	所有人
 archive.emptyFolder	此文件夹为空。
+archive.unreadable	此压缩包为空或无法读取。
 archive.openFailed	无法打开此文件。
 archive.openArchiveFailed	无法打开此压缩包。
 archive.entryTooLarge	此项目过大，无法打开。
+archive.passwordProtected	此压缩包受密码保护。
+archive.tooManyEntries	此压缩包包含的项目过多，无法打开。
+archive.entryEncrypted	此文件已加密，无法预览。
 gallery.loadFailed	无法加载此图像。
+gallery.loadFailedTitle	无法载入“%@”
+gallery.decodeFailed	文件可能已损坏，或格式是这台 Mac 无法读取的。
+gallery.checkConnection	请检查连接，然后重试。
 textPreview.saved	已保存
 textPreview.loadFailed	无法加载此文件。请检查连接后重试。
 userManagement.navigationTitle	用户管理
@@ -534,9 +616,10 @@ login.passwordField	密码
 login.submit	登录
 login.plaintextWarning	此连接未加密。您的密码和会话以明文形式通过本地网络发送。
 error.sessionExpired	您的会话已过期。请重新登录。
+error.accountsSignedOut	已退出 %@。请通过添加账户重新登录。
 error.rateLimited	请求过多。请稍后重试。
 error.network	无法连接到服务器。
-error.offline	您已离线。请连接到互联网后重试。
+error.offline	无法连接服务器。请检查网络连接后重试。
 error.decoding	服务器响应异常。
 error.server	服务器错误 (%lld)。
 error.forbidden	您没有执行此操作的权限。
@@ -596,8 +679,8 @@ login.serverInfoTitle	什么是服务器？
 login.serverInfoBody	NextExplorer 连接到你自己的 NextExplorer 服务器。管理员负责运行服务器、创建账户并与你分享其网址。输入该网址即可登录。\n\n还没有服务器？安装指南将教你如何自行搭建。
 login.serverInfoGuide	打开安装指南
 login.ssoButton	使用 SSO 登录
+login.ssoOnlyNote	此服务器使用单点登录。你将在安全窗口中使用组织账户登录。
 login.errorSso	单点登录未完成。请重试。
-common.syncCompleted	同步完成
 settings.toggleShowTabLabels	显示标签栏文字
 login.orDivider	或
 login.errorNoAuthMethods	此服务器未启用任何登录方式。
@@ -611,6 +694,10 @@ tipJar.toastThanks	感谢你支持这个项目！🙏
 tipJar.errorLoad	无法加载打赏选项。请重试。
 tipJar.errorPurchase	购买未完成。请重试。
 tipJar.pending	等待批准。批准后将进行扣款。
+tipJar.mostPopular	最受欢迎
+tipJar.noteCoffee	为一下午的修复加油
+tipJar.noteCake	助力下一个功能上线
+tipJar.noteGenerous	让 NextExplorer 对所有人免费
 settings.sectionAccounts	账户
 settings.addAccount	添加账户
 settings.accountSignOut	退出登录
@@ -669,10 +756,6 @@ browse.clipboardCutMany	%lld 个项目已准备移动
 menu.enclosingFolder	上层文件夹
 common.more	更多
 openWith.print	打印…
-menu.newWindow	新建窗口
-menu.newTab	新建标签页
-browse.actionOpenInNewWindow	在新窗口中打开
-browse.actionOpenInNewTab	在新标签页中打开
 select.slideTipTitle	滑动选择
 select.slideTipMessage	用手指横向滑过项目，即可一次选择多个。
 settings.rowAppearance	外观
@@ -681,6 +764,9 @@ appearance.light	浅色
 appearance.dark	深色
 browse.myFiles	我的文件
 browse.myFilesSubtitle	仅你可见
+browse.noValue	--
+browse.today	今天
+browse.yesterday	昨天
 downloadQueue.navigationTitle	下载队列
 downloadQueue.emptyList	没有进行中的下载。
 downloadQueue.statusSaved	已保存
@@ -698,6 +784,8 @@ browse.downloadSavedTo	已保存到 %@
 browse.downloadSavedAllTo	已将 %1$lld 项保存到 %2$@
 macSettings.labelFormat	%@：
 macSettings.addAccount	添加账户…
+macSettings.accountSettings	账户设置
+macSettings.switchAccountHeader	切换账户
 macSettings.changePassword	更改密码…
 macSettings.signOut	退出登录…
 macSettings.switchAccount	切换到此账户
@@ -709,24 +797,31 @@ macSettings.roleUser	用户
 macSettings.status	状态
 macSettings.statusSignedIn	已登录
 macSettings.cache	缓存
+macSettings.cachedFiles	缓存的文件
 macSettings.support	帮助与支持…
 macSettings.permission	权限
 macSettings.icon	图标
 menu.go	前往
-menu.activity	传输
 menu.showAll	显示全部
 uploads.notifyDone	上传完成
 uploads.notifyBody#other	已上传 %lld 个文件
+uploads.summary	已上传 %1$lld/%2$lld
+uploads.uploadMore	上传更多文件
 downloadQueue.notifyDone	下载完成
 fileInfo.rowSoftware	软件
 fileInfo.sectionVersions	版本
 fileInfo.versionsNone	没有更早的版本
+fileInfo.versionsLoadFailed	无法载入版本。请检查连接后重试。
 fileInfo.versionRestore	恢复…
 fileInfo.restoreTitle	恢复此版本？
 fileInfo.restoreMessage	文件将恢复到 %@ 时的状态。当前内容会保留为一个版本。
 fileInfo.restoreConfirm	恢复
 fileInfo.sectionSharing	共享
 fileInfo.notShared	没有共享链接
+fileInfo.createLink	创建链接
+fileInfo.newLink	新链接
+fileInfo.versionCurrent	当前
+fileInfo.quickFavorite	收藏
 fileInfo.versionActions	版本操作
 fileInfo.versionViewText	查看文本
 fileInfo.versionTextTruncated	仅显示此版本的开头部分。
@@ -755,8 +850,6 @@ menu.copyPath	拷贝路径
 menu.recentFolders	最近使用的文件夹
 menu.clearRecent	清除菜单
 common.loading	正在载入…
-browse.quickLookUnavailable	此文件类型不支持快速查看。
-browse.quickLookTooLarge	此文件过大，无法快速查看。
 menu.zoomIn	放大
 menu.zoomOut	缩小
 menu.zoomToFit	缩放以适合窗口
@@ -806,6 +899,7 @@ clientCertificate.removeMessage	NextExplorer 将不再向 %@ 出示此证书。�
 clientCertificate.removeConfirm	移除
 clientCertificate.expiredWarning	此证书已过期。服务器很可能会拒绝它。
 clientCertificate.errorRemove	无法从此设备移除证书。
+login.clientCertificateAdded	已添加证书
 login.usingClientCertificate	正在使用客户端证书 %@
 login.changeClientCertificate	更改
 login.ssoClientCertificateNote	单点登录会在 Safari 中打开，而 Safari 无法使用此 App 的客户端证书。请使用密码登录，或在此设备上安装证书以使用单点登录。
@@ -880,7 +974,7 @@ shareUpload.retrySignInBody	请先登录 NextExplorer，然后再次点按“重
 shareUpload.causeFolder	无法共享文件夹。请改为共享其中的文件。
 shareUpload.accountSummary	%1$@ · %2$@
 shareUpload.notificationMoreNames	另外 %lld 个
-unsupportedPreview.macDescription	%1$@ · %2$@\n%3$@
+unsupportedPreview.noPreview	%@ 文件无法预览
 uploadSettings.navigationTitle	上传
 uploadSettings.subtitle	配置文件发送到服务器的方式。
 uploadSettings.chunkedEnable	启用分块上传
@@ -938,6 +1032,7 @@ activityLog.retentionInvalid	1 到 3650 天之间。
 activityLog.saveButton	保存更改
 activityLog.off	日志已关闭，没有记录任何内容。
 activityLog.none	尚未记录任何内容。
+activityLog.noMatches	没有符合这些筛选条件的内容。
 activityLog.filterAction	类型
 activityLog.anyAction	所有类型
 activityLog.filterOutcome	结果
@@ -1166,17 +1261,24 @@ twoFactor.shareCodesButton	共享恢复码
 twoFactor.turnOffButton	关闭
 twoFactor.turnOnButton	开启
 browse.actionAvailableOffline	可离线使用
+browse.actionKeepOffline	保留离线副本
 browse.actionSaveToDevice	存储到设备
 previewToolbar.saveToDevice	存储到设备
 downloadQueue.savedToPhotos	已存储到“照片”
 downloadQueue.savedToDevice	已存储到你的设备
 downloadQueue.photosAccessDenied	请在“设置”中允许访问“照片”，以存储图片和视频。
 downloadQueue.photosSaveFailed	无法添加到“照片”。
+downloadQueue.summary	已保存 %1$lld/%2$lld
 tab.offline	离线
 offline.sectionSavedEarlier	之前存储的
 offline.newFilesBadge	有新文件可离线使用
 search.onDevice	在此设备上
 search.remote	远程
+search.inOtherFolders	在其他文件夹中
+search.volumes	卷
+search.noMatchesAnywhere	任何位置都没有“%@”的结果。
+search.nothingInThisFolder	此文件夹中没有名称为或包含“%@”的内容。
+search.showAllEverywhere	显示所有位置的结果
 offline.tabEmpty	目前还没有可离线使用的内容。请在文件或文件夹上选择“可离线使用”。
 offline.removeItemTitle	要将“%@”从“可离线使用”中移除吗？
 offline.removeItemsTitle	要将 %lld 个项目从“可离线使用”中移除吗？
@@ -1194,7 +1296,10 @@ shareUpload.nameLabel	文件名
 shareUpload.namesLabel	文件名
 shareUpload.nameHint	上传时使用的文件名。扩展名保持不变。
 spotlight.placeholder	搜索文件和文件夹
+spotlight.hintMove	移动
+spotlight.hintOpen	打开
 trash.title	回收站
+trash.searchPrompt	搜索废纸篓
 trash.moveToTrash	移至回收站
 trash.deletePermanently	永久删除
 trash.deleteMessage#other	它会进入回收站，回收站会将已删除项目保留 %lld 天，以便恢复。
@@ -1228,6 +1333,7 @@ trash.deletedByUnknown	未知
 trash.deletedBy	删除者：%@
 trash.restore	还原
 trash.restoreTo	还原到…
+trash.restoreToTitle	还原到
 trash.restoreHere	恢复到此处
 trash.restoreFolder	还原整个文件夹
 trash.openLocation	打开原位置
@@ -1285,17 +1391,41 @@ shareUpload.deferredBody#other	打开 NextExplorer 以上传 %lld 个大文件�
 shareUpload.failureTooLarge#other	%lld 个文件未能上传。 服务器连接拒绝这么大的文件。请再次分享，NextExplorer 会分段发送。
 shareUpload.startedDeferred	已为 NextExplorer 保存。请打开应用上传大文件。
 menu.goToFolderPlaceholder	文稿/报告
+menu.toggleSidebar	显示或隐藏边栏
+menu.hideInspector	隐藏检查器
 emptyState.dropHintFiles	你也可以从“文件”或“照片”将文件拖到这里。
 emptyState.dropHintFinder	你也可以从“访达”将文件拖到这里。
+login.stepServer	服务器
+login.stepLogIn	登录
+login.stepCode	验证码
+apiTokens.badgeExpired	已过期
+common.decrease	减少
+common.increase	增加
+common.moreInfo	更多信息
+common.retryFailed	重试失败项
+common.clearFinished	清除已完成
+versionedFiles.pathHeader	路径
+versionedFiles.versionsHeader	版本
+fileInfo.sectionSelected	已选择
+fileInfo.selectionFootnote	选择单个项目时会显示共享、版本和权限。
+fileInfo.moreSelected	另外 %lld 个
+fileInfo.dateRange	%1$@至%2$@
+browse.folderCount#other	%lld 个文件夹
+browse.fileCount#other	%lld 个文件
+browse.contentSummary	%1$@，%2$@
 settings.rowDefaultSort	默认排序
 settings.rowSortOrder	顺序
-settings.defaultSortFooter	未排序的文件夹按此顺序打开。你排序过的文件夹会在登录此服务器的每台设备上保持自己的顺序。
+settings.defaultSortFooter	未排序的文件夹按此顺序打开。\n你排序过的文件夹会在登录此服务器的每台设备上保持自己的顺序。
 settings.sectionSecurity	安全
 settings.rowRequireSignIn	要求登录
 lock.title	NextExplorer 已锁定
 lock.subtitle	请重新登录以打开你的文件。
 lock.signIn	登录
 lock.otherAccount	这是另一个账户。请以 %@ 身份登录以解锁，或退出登录。
+lock.status	已锁定
+lockedSettings.note	%@ 已锁定。重新登录后，账户和服务器设置会恢复。
+lockedSettings.showLockScreen	显示锁定屏幕
+lockedSettings.accountFooter	此账户已锁定，会话已结束。请在锁定屏幕重新登录，以查看其设置和服务器设置。
 requireSignIn.footer	离开应用后，此账户会锁定并结束会话。解锁需要重新登录；如果登录需要，还需使用你的安全密钥。
 requireSignIn.sectionLock	锁定
 requireSignIn.appStart	应用启动时
@@ -1308,6 +1438,50 @@ requireSignIn.keepOfflineFilesFooter	关闭后，锁定时还会从此设备移�
 shareUpload.locked	NextExplorer 已锁定。请打开应用重新登录，然后再次共享。
 requireSignIn.navigationTitle	要求登录
 requireSignIn.toggle	要求登录
+
+# Mac empty state guides.
+emptyGuide.goToBrowse	前往浏览
+emptyGuide.favoritesTitle	一键直达文件夹
+emptyGuide.favoritesBody	在“浏览”中右键点按文件夹并选择“%1$@”。\n它会显示在这里，用“%2$@”可为它设置名称、颜色和图标。
+emptyGuide.favoritesBodyTouch	在“浏览”中按住文件夹并选择“%1$@”。\n它会显示在这里，用“%2$@”可为它设置名称、颜色和图标。
+emptyGuide.sharedTitle	通过链接共享
+emptyGuide.sharedBody	在“浏览”中右键点按文件或文件夹并选择“%@”。\n链接会显示在这里，并注明谁可以打开以及有效期限。
+emptyGuide.sharedBodyTouch	在“浏览”中按住文件或文件夹并选择“%@”。\n链接会显示在这里，并注明谁可以打开以及有效期限。
+emptyGuide.sharedWithMeTitle	还没有人与你共享内容
+emptyGuide.offlineTitle	将文件保留在这台 Mac 上
+emptyGuide.offlineTitleDevice	将文件保留在这台设备上
+emptyGuide.offlineBody	在“浏览”中右键点按任意文件或文件夹并选择“%@”。\n每次 App 同步时，文件夹都会获取新文件。\n\n已下载的文件即使没有网络也能打开。
+emptyGuide.offlineBodyTouch	在“浏览”中按住任意文件或文件夹并选择“%@”。\n每次 App 同步时，文件夹都会获取新文件。\n\n已下载的文件即使没有网络也能打开。
+emptyGuide.accessRulesTitle	还没有文件夹规则
+emptyGuide.accessRulesReadOnly	“%@”允许打开文件夹，但不能更改其中的内容。
+emptyGuide.accessRulesHidden	“%@”会把文件夹从所有列表和搜索中移除。
+emptyGuide.readOnlyTitle	此文件夹为只读
+emptyGuide.readOnlyOpen	添加到此处的文件可供你打开和下载。
+emptyGuide.readOnlyOpenOnly	添加到此处的文件可供你打开。
+emptyGuide.readOnlyLocked	你在此处无法上传、新建文件夹、重命名或删除。
+emptyGuide.openAccessRules	打开%@
+settings.groupTheme	主题
+settings.sectionFiles	文件
+settings.groupFileLists	文件列表
+settings.groupPreviews	预览
+emptyGuide.trashTitle	废纸篓为空
+emptyGuide.trashRestore	恢复会将项目放回原处，或放入你选择的任意文件夹。
+emptyGuide.trashShareLinks	文件在这里期间，共享链接会失效。\n恢复后可重新启用。
+emptyGuide.browseDropTitle	将文件拖到此处上传
+emptyGuide.browseRootUnassignedTitle	未分配卷。
+emptyGuide.browseRootUnassignedBody	卷由管理员为你分配。\n其他人与你共享的链接在“共享”中。
+emptyGuide.goToShared	前往共享
+emptyGuide.browseRootNoVolumesTitle	服务器上没有卷
+emptyGuide.browseRootVolumeFolders	服务器卷目录中的每个文件夹都会在这里显示为一个卷。
+emptyGuide.browseRootAddFolder	在服务器的该目录中添加一个文件夹，然后选择刷新。
+common.minimize	最小化
+emptyGuide.folderMissingTitle	此文件夹不在这里
+emptyGuide.folderMissingBody	它可能已被移动、重命名或删除，或者你没有访问权限。
+emptyGuide.serverProblemTitle	服务器遇到了问题
+emptyGuide.serverProblemBody	现在无法打开此文件夹。服务器可能繁忙或正在重启，通常再试一次就可以。
+emptyGuide.goBack	返回
+emptyGuide.errorCode	错误 %lld
+browse.serverProblemFooter	服务器遇到了问题。
 settings.sectionFolders	文件夹
 browse.actionOpenAtLaunch	启动时打开
 browse.actionStopOpeningAtLaunch	停止启动时打开

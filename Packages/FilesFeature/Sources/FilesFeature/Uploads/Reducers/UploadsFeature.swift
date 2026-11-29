@@ -40,12 +40,19 @@ public struct UploadsFeature {
         /// When the job last entered `.uploading`. Used only to spot a job that has been
         /// "uploading" implausibly long across a background/resume so it can be restarted.
         public var startedAt: Date?
+        public var fractionPerSecond: Double?
+        public var size: Int64?
         /// Whether the last failure was a transport one (offline, network) that a foreground retry can
         /// fix. Server rejections, local errors and a timeout (the server may have stored the file, so
         /// a retry could duplicate it) never are: those wait for a manual retry.
         public var isTransportFailure = false
         /// Automatic foreground requeues so far, capped so a job that keeps failing stops retrying.
         public var autoRetryCount = 0
+
+        var estimatedSecondsRemaining: Double? {
+            guard status == .uploading, let fractionPerSecond, fractionPerSecond > 0 else { return nil }
+            return max(1 - progress, 0) / fractionPerSecond
+        }
     }
 
     /// Reported to the parent when the queue drains: what to toast, and which folders to
@@ -94,6 +101,10 @@ public struct UploadsFeature {
             jobs.contains { $0.status.isTerminal }
         }
 
+        var hasCompletedJobs: Bool {
+            jobs.contains { $0.status == .completed }
+        }
+
         /// Files still waiting or in flight: the only count the bar shows, so it stays honest
         /// even when a second batch is enqueued before the first drains.
         var remainingCount: Int {
@@ -106,6 +117,13 @@ public struct UploadsFeature {
             guard !jobs.isEmpty else { return nil }
             let inFlight = jobs.filter { $0.status == .uploading }.map(\.progress).reduce(0, +)
             return (Double(completedCount) + inFlight) / Double(jobs.count)
+        }
+
+        var estimatedSecondsRemaining: Double? {
+            guard let current = currentJob, let fileSeconds = current.estimatedSecondsRemaining,
+                  let rate = current.fractionPerSecond else { return nil }
+            let queued = jobs.filter { $0.status == .queued }.count
+            return fileSeconds + Double(queued) / rate
         }
     }
 
@@ -127,6 +145,7 @@ public struct UploadsFeature {
         case retryTapped(id: UUID)
         case retryAllFailedTapped
         case clearFinishedTapped
+        case clearCompletedTapped
         case sheetPresented(Bool)
         case barTapped
         case delegate(Delegate)
@@ -147,6 +166,7 @@ public struct UploadsFeature {
         /// past any realistic single file transfer that a foreground `URLSession` would keep.
         static let wedgedUploadAge: TimeInterval = 300
         static let maxAutoRetries = 3
+        static let minimumElapsedForRate: TimeInterval = 1
     }
 
     public init() {}
@@ -166,7 +186,7 @@ public struct UploadsFeature {
                 for item in pending {
                     state.jobs.append(UploadJob(
                         id: item.id, fileURL: item.fileURL, fileName: item.fileName,
-                        destination: item.destination, progress: 0, status: .queued
+                        destination: item.destination, progress: 0, status: .queued, size: item.size
                     ))
                 }
                 return .send(.startNextIfIdle)
@@ -216,10 +236,19 @@ public struct UploadsFeature {
                 state.jobs[id: next.id]?.status = .uploading
                 state.jobs[id: next.id]?.progress = 0
                 state.jobs[id: next.id]?.startedAt = date.now
+                state.jobs[id: next.id]?.fractionPerSecond = nil
                 return upload(next, serverURL: state.serverURL)
 
             case let .progress(id, value):
-                state.jobs[id: id]?.progress = value
+                guard var job = state.jobs[id: id] else { return .none }
+                job.progress = value
+                if let startedAt = job.startedAt {
+                    let elapsed = date.now.timeIntervalSince(startedAt)
+                    if elapsed >= Constants.minimumElapsedForRate {
+                        job.fractionPerSecond = value / elapsed
+                    }
+                }
+                state.jobs[id: id] = job
                 return .none
 
             case let .uploadResponse(id, result):
@@ -287,12 +316,10 @@ public struct UploadsFeature {
                 return .send(.startNextIfIdle)
 
             case .clearFinishedTapped:
-                let stagedURLs = state.jobs.filter(\.status.isTerminal).map(\.fileURL)
-                state.jobs.removeAll { $0.status.isTerminal }
-                if state.jobs.isEmpty {
-                    state.isSheetPresented = false
-                }
-                return discard(stagedURLs)
+                return clear(&state) { $0.isTerminal }
+
+            case .clearCompletedTapped:
+                return clear(&state) { $0 == .completed }
 
             case let .sheetPresented(isPresented):
                 state.isSheetPresented = isPresented
@@ -310,6 +337,15 @@ public struct UploadsFeature {
 
     /// Best effort delete of staged temp files once their jobs finish or are removed. Binds the
     /// dependency locally so the `@Sendable` effect closure doesn't capture `self`.
+    private func clear(_ state: inout State, where shouldClear: (UploadJob.Status) -> Bool) -> Effect<Action> {
+        let stagedURLs = state.jobs.filter { shouldClear($0.status) }.map(\.fileURL)
+        state.jobs.removeAll { shouldClear($0.status) }
+        if state.jobs.isEmpty {
+            state.isSheetPresented = false
+        }
+        return discard(stagedURLs)
+    }
+
     private func discard(_ urls: [URL]) -> Effect<Action> {
         guard !urls.isEmpty else { return .none }
         let uploadStaging = uploadStaging

@@ -34,6 +34,50 @@ extension DirectLinkMode {
     }
 }
 
+enum DirectLinkChoice: Hashable, Identifiable {
+    case openInBrowser
+    case download
+    case raw
+    case zip
+
+    var id: Self {
+        self
+    }
+
+    var mode: DirectLinkMode {
+        switch self {
+        case .openInBrowser, .zip: .auto
+        case .download: .download
+        case .raw: .raw
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .openInBrowser: L10n.Shared.directOpen
+        case .download: L10n.Common.download
+        case .raw: L10n.DirectLinkMode.raw
+        case .zip: L10n.Shared.directZip
+        }
+    }
+
+    var detail: String {
+        switch self {
+        case .openInBrowser: L10n.Shared.directOpenDetail
+        case .download: L10n.Shared.directDownloadDetail
+        case .raw: L10n.Shared.directRawDetail
+        case .zip: L10n.Shared.directZipDetail
+        }
+    }
+}
+
+extension Share {
+    var directLinkChoices: [DirectLinkChoice] {
+        guard isDownloadAllowed else { return [] }
+        return isDirectory ? [.zip] : [.openInBrowser, .download, .raw]
+    }
+}
+
 /// The two links a share hands out, as the web builds them: the share page and the direct
 /// file (or folder zip) endpoint.
 extension Share {
@@ -81,11 +125,73 @@ extension Share {
         sourcePath?.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
     }
 
+    var itemName: String {
+        if let leaf = trimmedSourcePath?.split(separator: "/").last {
+            return String(leaf)
+        }
+        if let sourceName, !sourceName.isEmpty {
+            return sourceName
+        }
+        return displayName
+    }
+
+    var itemLocation: String {
+        (trimmedSourcePath?.split(separator: "/").dropLast() ?? []).joined(separator: "/")
+    }
+
+    var browsePath: String? {
+        guard let path = trimmedSourcePath, !path.isEmpty else { return nil }
+        return sourceSpace == PersonalSpace.rootPath ? "\(PersonalSpace.rootPath)/\(path)" : path
+    }
+
+    func fileItem(size: Int64 = 0, modified: Date? = nil) -> FileItem? {
+        isDirectory ? nil : item(size: size, modified: modified)
+    }
+
+    func item(size: Int64 = 0, modified: Date? = nil) -> FileItem? {
+        guard let path = browsePath else { return nil }
+        return fileItem(
+            named: (path as NSString).lastPathComponent,
+            in: (path as NSString).deletingLastPathComponent,
+            size: size,
+            modified: modified
+        )
+    }
+
+    var receivedPath: String {
+        "\(ReceivedShareSpace.rootPath)/\(shareToken)"
+    }
+
+    var receivedFileItem: FileItem? {
+        guard !isDirectory, let sourceName, !sourceName.isEmpty else { return nil }
+        return fileItem(named: sourceName, in: receivedPath, size: 0, modified: nil)
+    }
+
+    private func fileItem(named name: String, in parent: String, size: Int64, modified: Date?) -> FileItem {
+        let kind = isDirectory ? FileItem.directoryKind : (name as NSString).pathExtension.lowercased()
+        return FileItem(
+            name: name,
+            path: parent,
+            dateModified: modified ?? updatedAt,
+            size: size,
+            kind: kind,
+            supportsThumbnail: FileItem.isImageKind(kind) || FileItem.isVideoKind(kind) || FileItem.isAudioKind(kind)
+        )
+    }
+
     private static func origin(of serverURL: URL) -> String {
         if let scheme = serverURL.scheme, let host = serverURL.host {
             let port = serverURL.port.map { ":\($0)" } ?? ""
             return "\(scheme)://\(host)\(port)"
         }
         return serverURL.absoluteString
+    }
+}
+
+enum ReceivedShareSpace {
+    static let rootPath = PersonalSpace.receivedSharesRootPath
+
+    static func shareRoot(of path: String) -> String? {
+        PersonalSpace.receivedShareRoot(of: path)
     }
 }

@@ -24,7 +24,7 @@ extension BrowseFeature {
         }
         // A second tap on the same star before the first resolves supersedes it, so a rapid
         // double tap can never fire two competing add/remove requests for one path.
-        .cancellable(id: CancelID.favorite(path), cancelInFlight: true)
+        .cancellable(id: state.cancelID(.favorite(path)), cancelInFlight: true)
     }
 
     func confirmRename(_ state: inout State, newName: String) -> Effect<Action> {
@@ -101,7 +101,7 @@ extension BrowseFeature {
                 try await filesClient.deleteImpact(serverURL, items)
             }))
         }
-        .cancellable(id: CancelID.deleteImpact, cancelInFlight: true)
+        .cancellable(id: state.cancelID(.deleteImpact), cancelInFlight: true)
     }
 
     func confirmDelete(_ state: inout State, deferred: Bool = false, permanent: Bool = false) -> Effect<Action> {
@@ -150,7 +150,7 @@ extension BrowseFeature {
                 return DeleteResult(requested: itemsToDelete, outcome: outcome)
             }), animation: DSMotion.listDiff)
         }
-        .cancellable(id: CancelID.bulkDelete)
+        .cancellable(id: state.cancelID(.bulkDelete))
     }
 
     /// The items the trash refused, deleted for good after the user agreed.
@@ -173,13 +173,17 @@ extension BrowseFeature {
     /// prompt, and announces what went to the trash.
     func applyDeleteResult(_ state: inout State, _ result: DeleteResult) -> Effect<Action> {
         var hasFavorited = false
+        dropFromSearch(&state, ids: Set(result.removedIDs))
         for itemID in result.removedIDs {
             state.items.remove(id: itemID)
-            if state.favoritePaths.remove(itemID) != nil {
+            if repointFavorites(&state, from: itemID, to: nil) {
                 hasFavorited = true
             }
         }
         state.keptDeletes = result.kept
+        if !result.trashed.isEmpty {
+            recordUndo(&state, FileUndoEntry(.trashed(result.trashed)))
+        }
         if result.trashedCount > 0 {
             state.trashNotice = MovedToTrashNotice(
                 count: result.trashedCount,
@@ -190,6 +194,48 @@ extension BrowseFeature {
             syncListingCache(state)
         }
         return hasFavorited ? .send(.delegate(.favoritesChanged)) : .none
+    }
+
+    func dropFromSearch(_ state: inout State, ids: Set<String>) {
+        state.searchResults?.removeAll { ids.contains($0.id) }
+        state.elsewhereResults.removeAll { ids.contains($0.id) }
+        state.searchOnDeviceIDs.subtract(ids)
+    }
+
+    func renameInSearch(_ state: inout State, from originalID: String, to renamed: FileItem) {
+        let rename: (SearchResultItem) -> SearchResultItem = { hit in
+            guard hit.id == originalID else { return hit }
+            return SearchResultItem(
+                name: renamed.name,
+                path: hit.path,
+                kind: hit.kind,
+                matchLine: hit.matchLine,
+                matchLineNumber: hit.matchLineNumber,
+                isNameMatch: hit.isNameMatch,
+                isContentMatch: hit.isContentMatch
+            )
+        }
+        if let results = state.searchResults {
+            state.searchResults = IdentifiedArray(
+                results.map(rename),
+                id: \.id,
+                uniquingIDsWith: { first, _ in first }
+            )
+        }
+        state.elsewhereResults = state.elsewhereResults.map(rename)
+        if state.searchOnDeviceIDs.remove(originalID) != nil {
+            state.searchOnDeviceIDs.insert(renamed.id)
+        }
+    }
+
+    func repointFavorites(_ state: inout State, from path: String, to newPath: String?) -> Bool {
+        let touched = state.favoritePaths.filter { $0 == path || $0.hasPrefix(path + "/") }
+        guard !touched.isEmpty else { return false }
+        state.favoritePaths.subtract(touched)
+        if let newPath {
+            state.favoritePaths.formUnion(touched.map { newPath + $0.dropFirst(path.count) })
+        }
+        return true
     }
 
     /// Every selected directory is toggled, mirroring the single item context menu action:

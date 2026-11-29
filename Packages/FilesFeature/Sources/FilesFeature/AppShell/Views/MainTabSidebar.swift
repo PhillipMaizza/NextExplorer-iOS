@@ -25,36 +25,21 @@ private enum Constants {
         static var profileServerType: Typography.TextType {
             .body3(.regular)
         }
-    #elseif os(macOS)
-        static let avatarSize: CGFloat = .size32
-        static var profileNameType: Typography.TextType {
-            .body3(.bold)
-        }
-
-        static var profileServerType: Typography.TextType {
-            .caption(.regular)
-        }
     #endif
     /// Where the system's selection pill sits inside a sidebar row, so the hover wash lines up with it.
     static let macPillInset: CGFloat = .space16
-    /// Keeps the account chevron off the Mac card's edge.
     static let chevronTrailingInset: CGFloat = .space12
-    /// The wash behind the Mac account card.
-    static let accountCardOpacity: Double = 0.06
     #if os(macOS)
         /// The Mac rows carry their own inset inside their pill, so the footer sits on the sections' edge.
         static let footerHorizontalPadding: CGFloat = macPillInset
-        static let profileInset: CGFloat = .space8
+        static let coffeeIcon = IconKit.macSidebarCoffee
+        static let helpIcon = IconKit.macSidebarHelp
     #else
         static let footerHorizontalPadding: CGFloat = .space16
         static let profileInset: CGFloat = footerRowInset
+        static let coffeeIcon = IconKit.coffee
+        static let helpIcon = IconKit.help
     #endif
-}
-
-enum MacSidebarWidth {
-    static let min: CGFloat = 240
-    static let ideal: CGFloat = 280
-    static let max: CGFloat = 360
 }
 
 /// The split view's sidebar on iPad and the Mac: the app's name, the sections, then the tip jar, help
@@ -64,6 +49,7 @@ struct MainTabSidebar: View {
     @Environment(\.openURL) private var openURL
     #if os(macOS)
         @Environment(\.openSettings) private var openSettings
+        @Environment(\.isMacAccountPanelShown) private var isAccountPanelShown
     #endif
 
     /// The tab bar's identifiers, so a sidebar row is the same destination to VoiceOver and UI tests.
@@ -94,13 +80,14 @@ struct MainTabSidebar: View {
 
     var body: some View {
         #if os(macOS)
-            // The system sidebar list: native selection, hover and vibrancy over the window's glass.
             // The footer is a sibling of the list, not an inset over it, so its rows get their own hover.
             VStack(spacing: 0) {
                 MacSidebarSections(store: store)
                     .listStyle(.sidebar)
+                    .scrollContentBackground(.hidden)
                 sidebarFooter
             }
+            .macChromeBackground()
         #else
             sidebarList
                 .listStyle(.sidebar)
@@ -205,26 +192,21 @@ struct MainTabSidebar: View {
     /// The tip jar, help and Settings, then a divider and the signed in account.
     private var sidebarFooter: some View {
         VStack(alignment: .leading, spacing: 0) {
-            footerButton(L10n.TipJar.title, icon: IconKit.coffee, action: openTipJar)
-            footerButton(L10n.Settings.rowSupport, icon: IconKit.help) {
+            footerButton(L10n.TipJar.title, icon: Constants.coffeeIcon, action: openTipJar)
+            footerButton(L10n.Settings.rowSupport, icon: Constants.helpIcon) {
                 openURL(AppLinks.supportMail)
             }
             #if os(iOS)
                 settingsButton
             #else
                 // Settings has its own window (⌘,) on the Mac.
-                footerButton(L10n.Tab.settings, icon: IconKit.gearshape, shortcut: "\u{2318} ,") {
+                footerButton(L10n.Tab.settings, icon: IconKit.macSidebarSettings, shortcut: MacShortcutHint.settings) {
                     openSettings()
                 }
             #endif
             #if os(macOS)
                 sidebarProfile
-                    .padding(.vertical, .space8)
-                    .background(
-                        RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                            .fill(Color.primaryDS.opacity(Constants.accountCardOpacity))
-                    )
-                    .padding(.top, .space12)
+                    .padding(.top, .space8)
             #else
                 Divider()
                     .padding(.top, .space16)
@@ -261,11 +243,7 @@ struct MainTabSidebar: View {
         action: @escaping () -> Void
     ) -> some View {
         #if os(macOS)
-            MacSidebarRow(title: title, icon: icon, action: action) {
-                if let shortcut {
-                    MacTag(text: shortcut)
-                }
-            }
+            MacSidebarRow(title: title, icon: icon, size: .regular, shortcut: shortcut, action: action)
         #else
             // The section rows' own label, height and inset, so both groups read as one list.
             Button(action: action) {
@@ -284,52 +262,65 @@ struct MainTabSidebar: View {
         #endif
     }
 
-    /// Signed in identity at the foot of the sidebar: avatar, name and server address. It opens the account
-    /// popover, for switching, adding and signing out without a trip to Settings.
-    private var sidebarProfile: some View {
-        SidebarAccountMenu(
-            store: store.scope(state: \.settings, action: \.settings),
-            onChangePassword: {
-                #if os(iOS)
-                    // Change Password is pushed inside Settings on iPad.
-                    store.send(.tabSelected(.settings))
-                #endif
-                store.send(.settings(.changePasswordButtonTapped))
-            },
-            revealSettings: {
-                #if os(iOS)
-                    store.send(.tabSelected(.settings))
-                #endif
+    #if os(macOS)
+        private var sidebarProfile: some View {
+            Button { isAccountPanelShown.wrappedValue.toggle() } label: {
+                MacSidebarAccountLabel(
+                    displayName: store.settings.activeAccount.displayName,
+                    server: store.settings.activeAccount.serverSubtitle,
+                    isOpen: isAccountPanelShown.wrappedValue
+                )
             }
-        ) {
-            HStack(spacing: .space8) {
-                profileSummary
-                IconKit.chevronUpDown
-                    .foregroundStyle(Color.secondaryDS)
-                    .padding(.trailing, Constants.chevronTrailingInset)
-            }
-            .contentShape(Rectangle())
+            .buttonStyle(.plain)
+            .accessibilityLabel(L10n.Settings.sectionAccounts)
+            .accessibilityValue(store.settings.activeAccount.displayName)
+            .task { store.send(.settings(.signInStatusRequested)) }
         }
-    }
-
-    private var profileSummary: some View {
-        HStack(spacing: .space12) {
-            AvatarView(displayName: store.settings.activeAccount.displayName, size: Constants.avatarSize)
-            VStack(alignment: .leading, spacing: .space2) {
-                Text(store.settings.activeAccount.displayName)
-                    .type(Constants.profileNameType, style: .primaryOnSurface)
-                    .lineLimit(1)
-                if let server = store.settings.activeAccount.serverSubtitle {
-                    Text(server)
-                        .type(Constants.profileServerType, style: .secondary)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
+    #else
+        /// Signed in identity at the foot of the sidebar: avatar, name and server address. It opens the account
+        /// popover, for switching, adding and signing out without a trip to Settings.
+        private var sidebarProfile: some View {
+            SidebarAccountMenu(
+                store: store.scope(state: \.settings, action: \.settings),
+                onChangePassword: {
+                    store.send(.tabSelected(.settings))
+                    store.send(.settings(.changePasswordButtonTapped))
+                },
+                revealSettings: {
+                    store.send(.tabSelected(.settings))
                 }
+            ) {
+                HStack(spacing: .space8) {
+                    profileSummary
+                    IconKit.chevronUpDown
+                        .foregroundStyle(Color.secondaryDS)
+                        .padding(.trailing, Constants.chevronTrailingInset)
+                }
+                .contentShape(Rectangle())
             }
-            Spacer(minLength: 0)
         }
-        .padding(.horizontal, Constants.profileInset)
-    }
+    #endif
+
+    #if os(iOS)
+        private var profileSummary: some View {
+            HStack(spacing: .space12) {
+                AvatarView.person(store.settings.activeAccount.displayName, size: Constants.avatarSize)
+                VStack(alignment: .leading, spacing: .space2) {
+                    Text(store.settings.activeAccount.displayName)
+                        .type(Constants.profileNameType, style: .primaryOnSurface)
+                        .lineLimit(1)
+                    if let server = store.settings.activeAccount.serverSubtitle {
+                        Text(server)
+                            .type(Constants.profileServerType, style: .secondary)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, Constants.profileInset)
+        }
+    #endif
 }
 
 #if os(iOS)

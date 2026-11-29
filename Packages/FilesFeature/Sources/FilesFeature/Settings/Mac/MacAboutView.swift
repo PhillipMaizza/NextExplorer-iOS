@@ -1,117 +1,126 @@
 #if os(macOS)
     import AppKit
+    import CoreModels
     import DesignSystem
     import Localization
     import StoreKit
     import SwiftUI
 
     private enum Metrics {
-        static let iconSize: CGFloat = 128
-        static let columnSpacing: CGFloat = .space32
-        static let infoSpacing: CGFloat = .space8
-        static let linkSpacing: CGFloat = .space4
-        static let sectionSpacing: CGFloat = .space24
-        static let padding: CGFloat = .space32
-        static let width: CGFloat = 520
-        static let licensesWidth: CGFloat = 680
-        static let licensesHeight: CGFloat = 520
+        static let iconSize: CGFloat = 88
+        static let contentWidth: CGFloat = 520
+        static let windowWidth: CGFloat = 600
+        static let settingsTopInset: CGFloat = .space48
     }
 
     /// The Mac's About NextExplorer window (app menu). It works signed out too, unlike the
-    /// Settings window, which shows the same content as its Info pane.
+    /// Settings window and its Info pane.
     public struct MacAboutView: View {
         public static let windowID = "about"
 
-        /// Opens the tip jar in the main window, where the session lives.
         private let onTip: (@MainActor () -> Void)?
+        @State private var isShowingLicenses = false
 
         public init(onTip: (@MainActor () -> Void)? = nil) {
             self.onTip = onTip
         }
 
         public var body: some View {
-            MacAboutContent(onTip: onTip)
-                .padding(Metrics.padding)
-                .frame(width: Metrics.width)
+            MacAboutContent(onTip: onTip) { isShowingLicenses = true }
+                .padding(.space32)
+                .frame(width: Metrics.windowWidth)
+                .macLicensesSheet(isPresented: $isShowingLicenses)
         }
     }
 
-    /// The app icon beside its name, version and links, with the credits underneath, like a
-    /// native Mac app's About pane.
+    struct MacSettingsInfoPane: View {
+        let onTip: @MainActor () -> Void
+        let onLicenses: () -> Void
+
+        var body: some View {
+            ScrollView {
+                MacAboutContent(onTip: onTip, onLicenses: onLicenses)
+                    .padding(.top, Metrics.settingsTopInset)
+                    .padding(.bottom, .space32)
+                    .padding(.horizontal, .space40)
+                    .frame(maxWidth: .infinity)
+            }
+        }
+    }
+
     struct MacAboutContent: View {
-        /// Opens the tip jar; the About window has no session of its own, so its owner supplies this.
         var onTip: (@MainActor () -> Void)?
+        let onLicenses: () -> Void
 
         @Environment(\.requestReview) private var requestReview
         @Environment(\.openURL) private var openURL
-        @State private var isShowingLicenses = false
 
         var body: some View {
-            VStack(spacing: Metrics.sectionSpacing) {
-                HStack(alignment: .top, spacing: Metrics.columnSpacing) {
-                    Image(nsImage: NSApplication.shared.applicationIconImage)
-                        .resizable()
-                        .frame(width: Metrics.iconSize, height: Metrics.iconSize)
-                        .accessibilityHidden(true)
-                    info
-                }
-                .fixedSize()
-                VStack(spacing: .space4) {
-                    Text(L10n.Settings.creditsMadeBy)
-                        .foregroundStyle(.secondary)
-                    if let onTip {
-                        Button(action: onTip) {
-                            Text(L10n.Settings.creditsLikeApp + " ").foregroundStyle(.secondary)
-                                + Text(L10n.Settings.creditsBuyCoffee).fontWeight(.semibold)
-                                .foregroundStyle(Color.accent)
+            VStack(spacing: .space24) {
+                identity
+                VStack(spacing: .space16) {
+                    MacFormGroup {
+                        if let onTip {
+                            MacFormRow {
+                                MacFormIconLabel(L10n.Settings.creditsLikeApp, icon: IconKit.coffee)
+                            } control: {
+                                Button(L10n.Settings.creditsBuyCoffee, action: onTip)
+                                    .buttonStyle(.macDS(.primary, size: .small))
+                            }
                         }
-                        .buttonStyle(.plain)
+                        MacFormLinkRow(L10n.Settings.rowRateApp, icon: IconKit.star) { requestReview() }
+                        MacFormLinkRow(L10n.MacSettings.support, icon: IconKit.macSidebarHelp, destination: .external) {
+                            openURL(AppLinks.supportMail)
+                        }
                     }
-                }
-                .font(.callout)
-                .multilineTextAlignment(.center)
-            }
-            .sheet(isPresented: $isShowingLicenses) {
-                VStack(spacing: 0) {
-                    MacLicensesView()
-                    Divider()
-                    HStack {
-                        Spacer()
-                        Button(L10n.Common.close) { isShowingLicenses = false }
-                            .keyboardShortcut(.defaultAction)
+                    MacFormGroup {
+                        MacFormLinkRow(L10n.Settings.rowPrivacyPolicy, icon: IconKit.shield, destination: .external) {
+                            openURL(AppLinks.privacy)
+                        }
+                        MacFormLinkRow(L10n.Settings.rowTermsOfUse, icon: IconKit.document, destination: .external) {
+                            openURL(AppLinks.terms)
+                        }
+                        MacFormLinkRow(L10n.Settings.rowOpenSourceLicenses, icon: IconKit.kindCode, action: onLicenses)
                     }
-                    .padding(.space16)
+                    Text(L10n.Settings.creditsMadeBy)
+                        .type(.body3(.regular), style: .secondary)
                 }
-                .frame(width: Metrics.licensesWidth, height: Metrics.licensesHeight)
-                // Esc closes it like any Mac dialog; Close keeps Return.
-                .onExitCommand { isShowingLicenses = false }
+                .frame(maxWidth: Metrics.contentWidth)
             }
         }
 
-        private var info: some View {
-            VStack(alignment: .leading, spacing: Metrics.infoSpacing) {
-                Text(AppIdentity.name)
-                    .font(.title2.weight(.semibold))
-                Text(AppDiagnostics.versionText)
-                    .foregroundStyle(.secondary)
-                    .textSelection(.enabled)
-                VStack(alignment: .leading, spacing: Metrics.linkSpacing) {
-                    Button(L10n.Settings.rowOpenSourceLicenses) { isShowingLicenses = true }
-                    Button(L10n.Settings.rowPrivacyPolicy) { openURL(AppLinks.privacy) }
-                    Button(L10n.Settings.rowTermsOfUse) { openURL(AppLinks.terms) }
+        private var identity: some View {
+            VStack(spacing: .space12) {
+                Image(nsImage: NSApplication.shared.applicationIconImage)
+                    .resizable()
+                    .frame(width: Metrics.iconSize, height: Metrics.iconSize)
+                    .accessibilityHidden(true)
+                VStack(spacing: .space4) {
+                    Text(AppIdentity.name).type(.display)
+                    Text(AppDiagnostics.versionText)
+                        .type(.body2(.regular), style: .secondary)
+                        .textSelection(.enabled)
                 }
-                .buttonStyle(.link)
-                .padding(.vertical, Metrics.infoSpacing)
-                HStack {
-                    Button(L10n.MacSettings.support) { openURL(AppLinks.supportMail) }
-                    Button(L10n.Settings.rowRateApp) { requestReview() }
-                }
-                .controlSize(.large)
             }
         }
     }
 
     #Preview("About") {
+        MacAboutView(onTip: {})
+    }
+
+    #Preview("About, dark") {
+        MacAboutView(onTip: {})
+            .environment(\.colorScheme, .dark)
+    }
+
+    #Preview("About, no tip jar") {
         MacAboutView()
+    }
+
+    #Preview("Settings Info") {
+        MacSettingsInfoPane(onTip: {}, onLicenses: {})
+            .previewCanvas(.settingsWindow)
+            .background(Color.macCard)
     }
 #endif

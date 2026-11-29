@@ -7,29 +7,49 @@ import Foundation
 extension BrowseFeature {
     /// `settle` holds the requests back a moment, for an inspector following the selection: arrow
     /// keys skipping past rows then never ask the server for each one (a folder's size is a scan).
+    func closeInfo(_ state: inout State) -> Effect<Action> {
+        state.infoItem = nil
+        state.infoMetadata = nil
+        state.infoUsage = nil
+        state.infoPhase = .idle
+        state.isInfoShowingSelection = false
+        return .cancel(id: state.cancelID(.info))
+    }
+
+    func showSelectionInfo(_ state: inout State) -> Effect<Action> {
+        let effect = closeInfo(&state)
+        state.isInfoShowingSelection = true
+        return effect
+    }
+
+    func settleSelectionInfo(_ state: inout State) -> Effect<Action> {
+        guard state.isInspectorOpen, !state.isSelecting else { return .none }
+        let selected = state.selectedItems
+        if selected.count > 1 {
+            return state.isInfoShowingSelection ? .none : showSelectionInfo(&state)
+        }
+        if state.isInfoShowingSelection {
+            guard let item = selected.first ?? state.folderItem(now: date.now) else { return closeInfo(&state) }
+            return loadInfo(&state, item: item)
+        }
+        guard let item = selected.first, item.id != state.infoItem?.id else { return .none }
+        return loadInfo(&state, item: item, settle: Constants.inspectorFollowDelay)
+    }
+
     func loadInfo(_ state: inout State, item: FileItem, settle: Duration? = nil) -> Effect<Action> {
+        state.isInfoShowingSelection = false
         state.infoItem = item
         state.infoMetadata = nil
         state.infoUsage = nil
         state.infoPhase = .loading
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        let clock = clock
-        let path = item.id
-        let metadata = Effect<Action>.run { send in
-            if let settle {
-                try await clock.sleep(for: settle)
-            }
-            try await send(.infoMetadataResponse(apiResult { try await filesClient.fetchMetadata(serverURL, path) }))
-        }
-        guard item.isDirectory else { return metadata.cancellable(id: CancelID.info, cancelInFlight: true) }
-        return .merge(metadata, .run { send in
-            if let settle {
-                try await clock.sleep(for: settle)
-            }
-            try await send(.infoUsageResponse(apiResult { try await filesClient.fetchUsage(serverURL, path) }))
-        })
-        .cancellable(id: CancelID.info, cancelInFlight: true)
+        return FileInfoLoad.effect(
+            for: item,
+            serverURL: state.serverURL,
+            settle: settle,
+            metadata: Action.infoMetadataResponse,
+            usage: Action.infoUsageResponse
+        )
+        .cancellable(id: state.cancelID(.info), cancelInFlight: true)
     }
 
     /// Only reached for non streamable items: `rowTapped` already set `state.previewItem`
@@ -42,7 +62,7 @@ extension BrowseFeature {
         return .run { send in
             try await send(.previewFileResponse(apiResult { try await filesClient.previewDocument(serverURL, item) }))
         }
-        .cancellable(id: CancelID.preview, cancelInFlight: true)
+        .cancellable(id: state.cancelID(.preview), cancelInFlight: true)
     }
 
     func loadTextContent(_ state: inout State, item: FileItem) -> Effect<Action> {
@@ -56,13 +76,14 @@ extension BrowseFeature {
         return .run { send in
             try await send(.textContentResponse(apiResult { try await filesClient.fetchTextContent(serverURL, path) }))
         }
-        .cancellable(id: CancelID.preview, cancelInFlight: true)
+        .cancellable(id: state.cancelID(.preview), cancelInFlight: true)
     }
 
     /// Fetches a Google Drive stub file, reads the link out of its JSON, and hands it to the
     /// system to open (the Google app or the browser). No preview state is touched unless the
     /// fetch fails, in which case `googleDocsPointerResponse` falls back to the text viewer.
-    func openGoogleDocsPointer(serverURL: URL, item: FileItem) -> Effect<Action> {
+    func openGoogleDocsPointer(_ state: State, item: FileItem) -> Effect<Action> {
+        let serverURL = state.serverURL
         let filesClient = filesClient
         let path = item.id
         return .run { send in
@@ -74,7 +95,7 @@ extension BrowseFeature {
                 return url
             }))
         }
-        .cancellable(id: CancelID.googleDocsPointer, cancelInFlight: true)
+        .cancellable(id: state.cancelID(.googleDocsPointer), cancelInFlight: true)
     }
 
     func confirmTextSave(_ state: inout State, newContent: String) -> Effect<Action> {
@@ -119,6 +140,18 @@ extension BrowseFeature.State {
         #endif
     }
 
+    func canExtractOnServer(_ item: FileItem) -> Bool {
+        archiveExtensions.contains(item.kind.lowercased())
+    }
+
+    func canExtract(_ item: FileItem) -> Bool {
+        canExtractOnServer(item) || item.isZip
+    }
+
+    func isWritable(_ item: FileItem) -> Bool {
+        access?.canWrite == true && item.readOnly == nil
+    }
+
     /// Whether the cover has what it needs to present: the gallery opens at once, but the file
     /// tapped as a document or text waits for its first fetch so the cover zooms in on content.
     var isPreviewContentReady: Bool {
@@ -144,5 +177,14 @@ extension BrowseFeature.State {
     func galleryItems(startingAt item: FileItem) -> [FileItem] {
         guard phase != .idle, !isPreviewOutsideListing else { return [item] }
         return Array(displayedItems.filter { !$0.isDirectory && !$0.isGoogleDocsPointer })
+    }
+
+    var isArchivePeek: Bool {
+        #if os(macOS)
+            guard let item = previewItem else { return false }
+            return PreviewKind(item) == .archive || canExtractOnServer(item)
+        #elseif os(iOS)
+            false
+        #endif
     }
 }

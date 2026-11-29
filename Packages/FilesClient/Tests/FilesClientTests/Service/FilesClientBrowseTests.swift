@@ -204,7 +204,8 @@ extension FilesClientLiveTests {
                         canShare: false,
                         canDownload: true
                     ),
-                    path: TestPath.docsLowercase
+                    path: TestPath.docsLowercase,
+                    shareInfo: BrowseResult.ShareInfo(label: "Team", sourceFolderName: "Docs")
                 ),
                 etag: "\"v1\"",
                 fetchedAt: MockDate.date
@@ -219,6 +220,7 @@ extension FilesClientLiveTests {
 
             let result = try await client.browse(serverURL, TestPath.docsLowercase)
             #expect(result.items.map(\.name) == ["Saved"])
+            #expect(result.shareInfo?.name == "Docs")
             // The 304 refreshes the entry's timestamp so a prefetch freshness check sees it as current.
             #expect(store.read(serverURL: serverURL, path: TestPath.docsLowercase)?.fetchedAt == MockDate.date
                 .addingTimeInterval(500))
@@ -359,9 +361,10 @@ extension FilesClientLiveTests {
         func searchKeepsAPlusAndAnAmpersandInsideTheTerm() async throws {
             try stub(statusCode: 200, body: FilesClientFixture.commonItemsEmpty.data())
             StubURLProtocol.capturedRequest = nil
+            StubURLProtocol.requests = []
             _ = try await makeClient().search(serverURL, "", Constants.reservedTerm, nil)
-            let url = try #require(StubURLProtocol.capturedRequest?.url)
-            #expect(url.query(percentEncoded: true) == Constants.reservedTermQuery)
+            let queries = StubURLProtocol.requests.compactMap { $0.url?.query(percentEncoded: true) }
+            #expect(Set(queries) == [Constants.reservedTermQuery, Constants.reservedWordsQuery])
         }
 
         @Test
@@ -403,6 +406,7 @@ private enum Constants {
     /// A server reads a raw `+` as a space and a raw `&` as the next item.
     static let reservedTerm = "C++ a&b"
     static let reservedTermQuery = "q=C%2B%2B%20a%26b"
+    static let reservedWordsQuery = "q=%2AC%2B%2B%2Aa%26b%2A"
     static let plusName = "a+b.txt"
     static let plusNameQuery = "path=a%2Bb.txt"
 }

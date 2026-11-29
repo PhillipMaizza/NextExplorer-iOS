@@ -8,7 +8,7 @@
 
     private enum Constants {
         static let expiryAnchor = "expiry"
-        static let savingOpacity: Double = 0.5
+        static let savingOpacity: Double = .opacityHalf
     }
 
     /// Edit for one share, pushed inside the detail sheet on top of its share page. Save is the
@@ -38,7 +38,9 @@
                     labelSection
                     audienceSection
                     accessSection
-                    passwordSection
+                    if store.target == .anyone {
+                        passwordSection
+                    }
                     EditShareExpirySection(store: store, isCalendarShown: $isCalendarShown)
                         .id(Constants.expiryAnchor)
                 }
@@ -61,7 +63,7 @@
             .task { store.send(.task) }
             .dsAlert(isPresented: discardBinding) {
                 DSAlertSheet(
-                    icon: IconKit.delete,
+                    icon: .delete,
                     title: L10n.EditShare.discardTitle,
                     message: L10n.EditShare.discardMessage,
                     confirmTitle: L10n.EditShare.discard,
@@ -161,7 +163,7 @@
                 Text(L10n.Common.none).type(.body2(.regular), style: .secondary)
             } else {
                 let people = store.selectedUsers.map {
-                    SharedFeature.Person(id: $0.id, name: $0.displayName ?? $0.username)
+                    SharedFeature.Person(id: $0.id, name: $0.displayLabel)
                 }
                 SharedPeopleStack(
                     badge: SharedFeature.ShareBadge(
@@ -176,17 +178,19 @@
         }
 
         private var accessSection: some View {
-            Section {
-                EditShareChoices(
-                    options: ShareAccessMode.allCases,
-                    selection: store.accessMode,
-                    title: \.title,
-                    hint: { [isDirectory = store.share.isDirectory] in $0.hint(isDirectory: isDirectory) },
-                    icon: \.icon,
-                    onSelect: { store.send(.accessModeChanged($0)) }
-                )
-            } header: {
-                DSFieldLabel(L10n.Shared.metaAccess)
+            Group {
+                Section {
+                    ShareAccessOptions(
+                        isDirectory: store.share.isDirectory,
+                        choice: $store.accessChoice.sending(\.accessChoiceChanged).animation(DSMotion.stateFade),
+                        permissions: $store.permissions.sending(\.permissionsChanged)
+                    )
+                } header: {
+                    DSFieldLabel(L10n.CreateShare.peopleCan)
+                }
+                Section {
+                    ShareVersionsToggles(permissions: $store.permissions.sending(\.permissionsChanged))
+                }
             }
         }
 

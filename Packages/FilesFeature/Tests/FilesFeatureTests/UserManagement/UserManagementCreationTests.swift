@@ -17,10 +17,14 @@ struct UserManagementCreationTests: UserManagementTestSupport {
 
     @Test
     func creatingAUserSendsTheTrimmedRequestAndAppendsItToTheList() async {
-        let created = makeUser(id: "9")
-        let store = makeStore(loadedState([makeUser(id: "1", admin: true)]), createUser: { created })
+        let admin = makeUser(id: "1", admin: true)
+        let created = makeUser(id: "9", password: false)
+        let listed = makeUser(id: "9")
+        let store = makeStore(loadedState([admin]), users: { [admin, listed] }, createUser: { created })
 
-        await store.send(.createUserTapped) { $0.createSheet = .init() }
+        await store.send(.createUserTapped) {
+            $0.createSheet = .init(takenUsernames: ["user1"], passwordEmails: ["user1@example.com"])
+        }
         await store.send(.createEmailChanged("new@example.com")) { $0.createSheet?.email = "new@example.com" }
         await store.send(.createUsernameChanged("  newbie  ")) { $0.createSheet?.username = "  newbie  " }
         await store.send(.createPasswordChanged("secret1")) { $0.createSheet?.password = "secret1" }
@@ -31,6 +35,7 @@ struct UserManagementCreationTests: UserManagementTestSupport {
             $0.users.append(created)
             $0.toast = L10n.UserManagement.toastUserCreated
         }
+        await receiveCreatedUserReload(store, created: created, listed: listed)
         #expect(calls.value == [.createUser(CreateUserRequest(
             email: "new@example.com",
             username: "newbie",
@@ -44,8 +49,9 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         arguments: ["", TestValue.blank]
     )
     func aBlankUsernameIsOmitted(_ username: String) async {
-        let created = makeUser(id: "9")
-        let store = makeStore(loadedState([]), createUser: { created })
+        let created = makeUser(id: "9", password: false)
+        let listed = makeUser(id: "9")
+        let store = makeStore(loadedState([]), users: { [listed] }, createUser: { created })
 
         await store.send(.createUserTapped) { $0.createSheet = .init() }
         await store.send(.createEmailChanged("new@example.com")) { $0.createSheet?.email = "new@example.com" }
@@ -59,12 +65,32 @@ struct UserManagementCreationTests: UserManagementTestSupport {
             $0.users.append(created)
             $0.toast = L10n.UserManagement.toastUserCreated
         }
+        await receiveCreatedUserReload(store, created: created, listed: listed)
         #expect(calls.value == [.createUser(CreateUserRequest(
             email: "new@example.com",
             username: nil,
             password: "secret1",
             isAdmin: false
         ))])
+    }
+
+    private func receiveCreatedUserReload(
+        _ store: TestStoreOf<UserManagementFeature>,
+        created: User,
+        listed: User
+    ) async {
+        #if os(macOS)
+            await store.receive(\.userTapped) {
+                $0.detailUserID = created.id
+                $0.editDisplayName = created.displayName ?? ""
+                $0.editUsername = created.username
+                $0.editEmail = created.email ?? ""
+            }
+        #endif
+        await store.receive(\.usersResponse.success) {
+            $0.users[id: listed.id] = listed
+        }
+        #expect(store.state.users[id: created.id]?.hasLocalPassword == true)
     }
 
     struct CreateCase: Sendable {
@@ -236,5 +262,35 @@ struct UserManagementCreationTests: UserManagementTestSupport {
 
         await store.send(.passwordSubmitTapped)
         #expect(calls.value.isEmpty)
+    }
+
+    @Test
+    func aNewAccountCannotTakeAUsernameOrAPasswordAccountsEmail() {
+        var sheet = UserManagementFeature.CreateUserState(
+            takenUsernames: ["user1"],
+            passwordEmails: ["user1@example.com"]
+        )
+        sheet.password = "secret1"
+        sheet.email = " USER1@example.com "
+        sheet.username = "User1"
+        #expect(sheet.emailError == L10n.UserManagement.errorEmailTaken)
+        #expect(sheet.usernameError == L10n.UserManagement.errorUsernameTaken)
+        #expect(!sheet.isSubmitEnabled)
+        sheet.email = "sso@example.com"
+        sheet.username = "user\u{C9}"
+        #expect(sheet.isSubmitEnabled)
+    }
+
+    @Test
+    func aProfileEditCannotTakeAnotherUsersUsernameOrEmail() {
+        var state = loadedState([makeUser(id: "1"), makeUser(id: "2")], detail: "2")
+        state.editUsername = "USER1"
+        state.editEmail = "user1@example.com"
+        #expect(state.profileUsernameError == L10n.UserManagement.errorUsernameTaken)
+        #expect(state.profileEmailError == L10n.UserManagement.errorEmailTaken)
+        state.editUsername = "user2"
+        state.editEmail = "user2@example.com"
+        #expect(state.profileUsernameError == nil)
+        #expect(state.profileEmailError == nil)
     }
 }

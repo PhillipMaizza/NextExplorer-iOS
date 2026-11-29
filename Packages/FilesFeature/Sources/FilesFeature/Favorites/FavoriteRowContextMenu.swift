@@ -18,10 +18,19 @@ struct FavoriteRowContextMenu: View {
     var body: some View {
         if !isOffline {
             Section {
+                #if os(macOS)
+                    Button {
+                        store.send(.infoTapped(favorite))
+                    } label: {
+                        Label { Text(L10n.Browse.actionGetInfo) } icon: { MenuIcon.getInfo.image }
+                    }
+                    .tint(.primaryDS)
+                    .keyboardShortcut("i", modifiers: .command)
+                #endif
                 Button {
                     store.send(.editTapped(favorite))
                 } label: {
-                    Label { Text(L10n.Favorites.actionEdit) } icon: { IconKit.rename }
+                    Label { Text(L10n.Favorites.actionEdit) } icon: { MenuIcon.rename.image }
                 }
                 .tint(.primaryDS)
             }
@@ -33,19 +42,20 @@ struct FavoriteRowContextMenu: View {
             if !isOffline || isKept {
                 RemovableMenuButton(
                     title: isKept ? L10n.Browse.actionRemoveFromOffline : L10n.Browse.actionAvailableOffline,
-                    icon: IconKit.availableOffline,
+                    icon: MenuIcon.keepOffline.image,
                     isRemoval: isKept
                 ) {
                     store.send(.offlineToggleTapped(favorite))
                 }
             }
             if !isOffline {
-                Button(role: .destructive) {
+                RemovableMenuButton(
+                    title: L10n.Favorites.actionRemoveFromFavorites,
+                    icon: MenuIcon.unfavorite.image,
+                    isRemoval: true
+                ) {
                     store.send(.removeTapped(favorite))
-                } label: {
-                    Label { Text(L10n.Favorites.actionRemoveFromFavorites) } icon: { IconKit.unfavorite }
                 }
-                .tint(.negative)
             }
         }
     }

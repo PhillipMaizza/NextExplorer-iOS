@@ -30,6 +30,7 @@ public struct TrashFeature {
         @Presents public var folder: TrashFolderFeature.State?
         public var text: TrashTextPreview.State = .closed
         public var notice: TrashNotice?
+        public var searchQuery = ""
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
@@ -46,11 +47,22 @@ public struct TrashFeature {
 
         /// The items in the order the list shows them.
         public var displayedItems: [TrashItem] {
-            items.elements.sorted(by: sortOption, sortDirection)
+            let term = searchQuery.trimmingCharacters(in: .whitespaces)
+            let matches = term.isEmpty
+                ? items.elements
+                : items.elements.filter { $0.name.localizedStandardContains(term) }
+            return matches.sorted(by: sortOption, sortDirection)
+        }
+
+        public var searchMiss: String? {
+            searchQuery.trimmingCharacters(in: .whitespaces).isEmpty || !displayedItems.isEmpty
+                ? nil
+                : L10n.EmptyState.noSearchMatches(searchQuery)
         }
 
         public var isAllSelected: Bool {
-            !items.isEmpty && selectedIDs.count == items.count
+            let shown = displayedItems
+            return !shown.isEmpty && selectedIDs.count == shown.count
         }
     }
 
@@ -72,6 +84,7 @@ public struct TrashFeature {
         case selectionSwept(Set<TrashItem.ID>)
         case sortOptionChanged(TrashSortOption)
         case sortDirectionChanged(BrowseFeature.SortDirection)
+        case searchQueryChanged(String)
         case restoreTapped([TrashItem])
         case restoreToTapped([TrashItem])
         case deletePermanentlyTapped([TrashItem])
@@ -156,6 +169,11 @@ public struct TrashFeature {
                 }
                 return .none
 
+            case let .searchQueryChanged(query):
+                state.searchQuery = query
+                state.selectedIDs.formIntersection(state.displayedItems.map(\.id))
+                return .none
+
             case let .itemTapped(item):
                 if state.isSelecting {
                     return .send(.selectionToggled(item.id))
@@ -201,7 +219,7 @@ public struct TrashFeature {
                 return .none
 
             case .selectAllTapped:
-                state.selectedIDs = state.isAllSelected ? [] : Set(state.items.ids)
+                state.selectedIDs = state.isAllSelected ? [] : Set(state.displayedItems.map(\.id))
                 return .none
 
             case let .selectionSwept(ids):

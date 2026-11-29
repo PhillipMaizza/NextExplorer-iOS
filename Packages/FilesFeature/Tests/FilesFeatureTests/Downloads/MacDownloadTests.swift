@@ -15,6 +15,12 @@ import TestUtils
         private let serverURL = BrowseTestSupport.serverURL
         private let access = BrowseTestSupport.fullAccess
 
+        private func screen(_ path: String, title: String) -> BrowseFeature.State {
+            var state = BrowseFeature.State(serverURL: serverURL, directoryPath: path, title: title)
+            state.access = access
+            return state
+        }
+
         private func temporaryFolder() throws -> URL {
             let url = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name(), isDirectory: true)
             try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
@@ -38,11 +44,7 @@ import TestUtils
                 kind: TestKind.pdf
             )
             let suggested = LockIsolated<[String]>([])
-            let store = TestStore(initialState: BrowseFeature.State(
-                serverURL: serverURL,
-                directoryPath: TestFolder.docs,
-                title: TestFolder.docs
-            )) {
+            let store = TestStore(initialState: screen(TestFolder.docs, title: TestFolder.docs)) {
                 BrowseFeature()
             } withDependencies: {
                 $0.saveLocationPicker.chooseFile = { name in
@@ -67,11 +69,7 @@ import TestUtils
                 kind: TestKind.pdf
             )
             let target = try temporaryFolder().appendingPathComponent("Saved report.pdf")
-            let store = TestStore(initialState: BrowseFeature.State(
-                serverURL: serverURL,
-                directoryPath: TestFolder.docs,
-                title: TestFolder.docs
-            )) {
+            let store = TestStore(initialState: screen(TestFolder.docs, title: TestFolder.docs)) {
                 BrowseFeature()
             } withDependencies: {
                 $0.saveLocationPicker.chooseFile = { _ in target }
@@ -101,11 +99,7 @@ import TestUtils
                 kind: TestKind.text
             )
             let folder = try temporaryFolder()
-            var state = BrowseFeature.State(
-                serverURL: serverURL,
-                directoryPath: TestFolder.docs,
-                title: TestFolder.docs
-            )
+            var state = screen(TestFolder.docs, title: TestFolder.docs)
             state.items = [first, second]
             state.isSelecting = true
             state.selectedItemIDs = [first.id, second.id]
@@ -402,15 +396,32 @@ import TestUtils
             #expect(zip.fileName == "Trip.zip")
         }
 
-        @Test("Space refuses archives and large files unless saved offline")
-        func spaceRefusesArchivesAndLargeFilesUnlessSavedOffline() {
-            let archive = FileItem(name: "backup.7z", path: "", dateModified: MockDate.date, size: 10, kind: "7z")
+        @Test("Peek summarizes archives, binaries, large downloads and large libvlc media unless saved offline")
+        func peekSummarizesArchivesBinariesAndLargeDownloads() {
+            let tooLarge = MacPeekContent.Kind.byteLimit + 1
+            let archive = FileItem(name: TestFile.archive, path: "", dateModified: MockDate.date, size: 10, kind: "zip")
+            let binary = FileItem(name: "backup.7z", path: "", dateModified: MockDate.date, size: 10, kind: "7z")
             let movie = FileItem(
-                name: "movie.mp4",
+                name: TestFile.clip,
                 path: "",
                 dateModified: MockDate.date,
-                size: MacQuickLookPolicy.byteLimit + 1,
+                size: tooLarge,
                 kind: TestKind.video
+            )
+            let film = FileItem(name: "film.mkv", path: "", dateModified: MockDate.date, size: tooLarge, kind: "mkv")
+            let report = FileItem(
+                name: TestFile.report,
+                path: "",
+                dateModified: MockDate.date,
+                size: tooLarge,
+                kind: "pdf"
+            )
+            let folder = FileItem(
+                name: TestFolder.docs,
+                path: "",
+                dateModified: MockDate.date,
+                size: tooLarge,
+                kind: "directory"
             )
             let photo = FileItem(
                 name: TestFile.aPhoto,
@@ -420,10 +431,39 @@ import TestUtils
                 kind: TestKind.photo
             )
 
-            #expect(MacQuickLookPolicy.refusal(for: archive, isSavedOffline: false) == L10n.Browse.quickLookUnavailable)
-            #expect(MacQuickLookPolicy.refusal(for: movie, isSavedOffline: false) == L10n.Browse.quickLookTooLarge)
-            #expect(MacQuickLookPolicy.refusal(for: movie, isSavedOffline: true) == nil)
-            #expect(MacQuickLookPolicy.refusal(for: photo, isSavedOffline: false) == nil)
+            #expect(MacPeekContent.Kind(archive, isSavedOffline: false) == .summary)
+            #expect(MacPeekContent.Kind(binary, isSavedOffline: false) == .summary)
+            #expect(MacPeekContent.Kind(report, isSavedOffline: false) == .summary)
+            #expect(MacPeekContent.Kind(report, isSavedOffline: true) == .document)
+            #expect(MacPeekContent.Kind(movie, isSavedOffline: false) == .media)
+            #expect(MacPeekContent.Kind(film, isSavedOffline: false) == .summary)
+            #expect(MacPeekContent.Kind(film, isSavedOffline: true) == .media)
+            #expect(MacPeekContent.Kind(folder, isSavedOffline: false) == .folder)
+            #expect(MacPeekContent.Kind(photo, isSavedOffline: false) == .image)
+        }
+
+        @Test("A folder peek lists folders first, hides dot files and counts what it leaves out")
+        func aFolderPeekListsFoldersFirstAndCountsWhatItLeavesOut() {
+            let files = (1 ... MacPeekFolder.shownCount + 1).map {
+                FileItem(name: "file \($0).txt", path: "", dateModified: MockDate.date, size: 1, kind: "txt")
+            }
+            let folder = FileItem(
+                name: TestFolder.docs,
+                path: "",
+                dateModified: MockDate.date,
+                size: 0,
+                kind: "directory"
+            )
+            let hidden = FileItem(name: TestFile.dotFile, path: "", dateModified: MockDate.date, size: 1, kind: "env")
+            let shown = MacPeekFolder.visible(files.reversed() + [hidden, folder], showsHiddenFiles: false)
+
+            #expect(shown.first == folder)
+            #expect(shown.dropFirst().first?.name == "file 1.txt")
+            #expect(!shown.contains(hidden))
+            #expect(MacPeekFolder.summary(shown) == L10n.Browse.contentSummary(
+                FolderContentSummary.text(for: shown) ?? "",
+                L10n.FileInfo.moreSelected(shown.count - MacPeekFolder.shownCount)
+            ))
         }
     }
 

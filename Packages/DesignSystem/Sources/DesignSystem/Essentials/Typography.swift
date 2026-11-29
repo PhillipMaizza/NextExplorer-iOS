@@ -1,5 +1,11 @@
 import SwiftUI
 
+#if os(macOS)
+    private enum Constants {
+        static let macDisplaySize: CGFloat = 34
+    }
+#endif
+
 public enum Typography {
     public enum Trait {
         case bold
@@ -130,11 +136,37 @@ public enum Typography {
                 case .caption: .caption
                 }
             }
+
+            private var macSize: CGFloat {
+                if case .display = self {
+                    return Constants.macDisplaySize
+                }
+                return switch macTextStyle {
+                case .largeTitle: 26
+                case .title: 22
+                case .title2: 17
+                case .title3: 15
+                case .callout: 12
+                case .caption: 10
+                default: 13
+                }
+            }
+        #endif
+
+        #if os(macOS)
+            func macPointSize(scale: CGFloat) -> CGFloat {
+                MacTextScale.pointSize(macSize, scale: scale)
+            }
+
+            public func font(scale: CGFloat) -> Font {
+                _ = Self.fontsRegistered
+                return .custom(DesignSystemFonts.familyName, fixedSize: macPointSize(scale: scale))
+            }
         #endif
 
         public func font() -> Font {
             #if os(macOS)
-                return .system(macTextStyle)
+                font(scale: 1)
             #else
                 _ = Self.fontsRegistered
                 return .custom(DesignSystemFonts.familyName, size: size, relativeTo: relativeTextStyle)
@@ -163,9 +195,9 @@ public enum Typography {
             switch self {
             case .primaryOnSurface: .primaryDS
             case .primaryOnAccent: .primaryInverted
-            case .secondary: .secondaryDS
-            case .tertiary: .tertiaryDS
-            case .disabled: .tertiaryDS
+            case .secondary: .secondaryText
+            case .tertiary: .tertiaryText
+            case .disabled: .disabledText
             case .inverted: .primaryInverted
             case .invertedSecondary: .secondaryInverted
             case .success: .positiveText
@@ -197,10 +229,19 @@ public extension View {
 private struct DSTextTypeModifier: ViewModifier {
     let type: Typography.TextType
     @Environment(\.legibilityWeight) private var legibilityWeight
+    #if os(macOS)
+        @Environment(\.macTextScale) private var macTextScale
+    #endif
 
     func body(content: Content) -> some View {
-        content
-            .font(type.font())
-            .fontWeight(type.weight(boldText: legibilityWeight == .bold))
+        #if os(macOS)
+            content
+                .font(type.font(scale: macTextScale))
+                .fontWeight(type.weight(boldText: legibilityWeight == .bold))
+        #else
+            content
+                .font(type.font())
+                .fontWeight(type.weight(boldText: legibilityWeight == .bold))
+        #endif
     }
 }

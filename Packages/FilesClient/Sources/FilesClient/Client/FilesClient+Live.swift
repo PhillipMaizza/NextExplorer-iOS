@@ -67,7 +67,9 @@ public extension FilesClient {
                 directoryCacheStore.touch(
                     serverURL: serverURL, path: path, expectedETag: cached.etag, fetchedAt: now()
                 )
-                return BrowseResult(items: cached.items, access: cached.access, path: cached.path)
+                return BrowseResult(
+                    items: cached.items, access: cached.access, path: cached.path, shareInfo: cached.shareInfo
+                )
             }
         }
 
@@ -222,8 +224,20 @@ public extension FilesClient {
             saveTextContent: { serverURL, path, content in
                 try await service.saveTextContent(serverURL: serverURL, path: path, content: content)
             },
-            extractZip: { serverURL, item in
-                try await service.extractZip(serverURL: serverURL, item: item)
+            extractZip: { serverURL, item, password in
+                try await service.extractZip(serverURL: serverURL, item: item, password: password)
+            },
+            extractZipHere: { serverURL, item, password in
+                try await service.extractZipHere(serverURL: serverURL, item: item, password: password)
+            },
+            listArchive: { serverURL, archive, inside in
+                try await service.listArchive(serverURL: serverURL, archive: archive, inside: inside)
+            },
+            downloadArchiveEntry: { serverURL, archive, entryPath in
+                try await service.downloadArchiveEntry(serverURL: serverURL, archive: archive, entryPath: entryPath)
+            },
+            extractArchiveEntries: { serverURL, archive, entryPaths in
+                try await service.extractArchiveEntries(serverURL: serverURL, archive: archive, entryPaths: entryPaths)
             },
             downloadRawFile: { serverURL, item in
                 try await service.downloadRawFile(serverURL: serverURL, item: item)
@@ -239,6 +253,11 @@ public extension FilesClient {
             downloadItem: { serverURL, item, onProgress in
                 try await service.downloadItem(serverURL: serverURL, item: item, onProgress: onProgress)
             },
+            downloadArchive: { serverURL, items, basePath, onProgress in
+                try await service.downloadArchive(
+                    serverURL: serverURL, items: items, basePath: basePath, onProgress: onProgress
+                )
+            },
             flushDownloadConnections: { await networkClient.flushDownloadConnections() },
             uploadFile: { serverURL, fileURL, fileName, destination, onProgress in
                 try await service.uploadFile(
@@ -246,8 +265,13 @@ public extension FilesClient {
                     destination: destination, onProgress: onProgress
                 )
             },
-            compressItem: { serverURL, item in
-                try await service.compressItem(serverURL: serverURL, item: item)
+            reserveFolderUpload: { serverURL, destination, folderName in
+                try await service.reserveFolderUpload(
+                    serverURL: serverURL, destination: destination, folderName: folderName
+                )
+            },
+            compressItems: { serverURL, items in
+                try await service.compressItems(serverURL: serverURL, items: items)
             },
             createShareLink: { serverURL, request in
                 try await service.createShareLink(serverURL: serverURL, request: request)

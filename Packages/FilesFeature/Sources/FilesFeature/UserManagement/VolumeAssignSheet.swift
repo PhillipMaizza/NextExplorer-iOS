@@ -38,7 +38,7 @@ struct VolumeAssignSheet: View {
                 )
 
                 if let sheet {
-                    if let error = sheet.errorMessage {
+                    if let error = sheet.errorMessage ?? sheet.labelError ?? sheet.pathError {
                         DSErrorCard(error)
                     }
 
@@ -209,4 +209,8 @@ private func volumeSheetPreview(_ sheet: UserManagementFeature.VolumeSheetState)
         selectedPath: "/mnt/media",
         accessMode: .readonly
     ))
+}
+
+#Preview("Reserved label") {
+    volumeSheetPreview(UserManagementFeature.VolumeSheetState(userID: "u2", label: "Share", selectedPath: "/mnt/media"))
 }

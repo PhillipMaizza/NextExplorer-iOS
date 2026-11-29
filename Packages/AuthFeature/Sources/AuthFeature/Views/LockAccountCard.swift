@@ -7,7 +7,7 @@ struct LockAccountCard: View {
 
     var body: some View {
         HStack(spacing: .space12) {
-            AvatarView(displayName: account.displayName, size: .size48)
+            AvatarView.person(account.displayName, size: .size48)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: .space2) {
                 Text(account.displayName)
@@ -23,8 +23,21 @@ struct LockAccountCard: View {
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity)
-        .dsCard()
+        .lockCardSurface()
         .accessibilityElement(children: .combine)
+    }
+}
+
+private extension View {
+    @ViewBuilder
+    func lockCardSurface() -> some View {
+        #if os(macOS)
+            MacFormGroup {
+                MacFormRow(label: { self }, control: { EmptyView() })
+            }
+        #elseif os(iOS)
+            dsCard()
+        #endif
     }
 }
 

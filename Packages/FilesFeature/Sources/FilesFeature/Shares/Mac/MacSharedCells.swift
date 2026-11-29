@@ -5,7 +5,7 @@
     import SwiftUI
 
     private enum Metrics {
-        static let expiredOpacity: Double = 0.45
+        static let expiredOpacity: Double = .opacityDim
         static let audienceGlyphSize: CGFloat = .iconXSmall
         static let sharerAvatarSize: CGFloat = .size20
     }
@@ -14,6 +14,9 @@
     /// label beside. Fades once expired.
     struct MacSharedNameCell: View {
         let row: MacSharedRow
+        var serverURL: URL?
+        var sizedFile: FileItem?
+        var onNeedsSize: () -> Void = {}
         let isExpired: Bool
 
         var body: some View {
@@ -37,7 +40,7 @@
                     }
                 } else {
                     icon
-                    Text(row.item.name)
+                    Text(row.item.title)
                         .fontWeight(.semibold)
                         .lineLimit(1)
                         .truncationMode(.middle)
@@ -46,17 +49,19 @@
             .opacity(isExpired ? Metrics.expiredOpacity : 1)
         }
 
-        /// Decorative: the name already says what the item is.
+        @ViewBuilder
         private var icon: some View {
-            Group {
-                if row.item.shares[0].isDirectory {
-                    MacTableFolderIcon(image: IconKit.folderFill, tint: Color.accent)
-                } else {
-                    FileTypeIcon(kind: (row.item.name as NSString).pathExtension)
-                        .frame(width: MacBrowseTableMetrics.iconSize, height: MacBrowseTableMetrics.iconSize)
-                }
+            if let serverURL {
+                MacShareFileTile(
+                    share: row.item.shares[0],
+                    name: row.item.name,
+                    serverURL: serverURL,
+                    sizedItem: sizedFile,
+                    onNeedsSize: onNeedsSize
+                )
+            } else {
+                MacItemTile(name: row.item.name, isDirectory: row.item.shares[0].isDirectory)
             }
-            .accessibilityHidden(true)
         }
     }
 
@@ -94,7 +99,7 @@
 
         var body: some View {
             HStack(spacing: .space8) {
-                AvatarView(displayName: name, size: Metrics.sharerAvatarSize, tint: Color.categorical(for: name))
+                AvatarView.person(name, size: Metrics.sharerAvatarSize)
                     .accessibilityHidden(true)
                 Text(name).lineLimit(1)
             }

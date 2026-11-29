@@ -48,7 +48,15 @@ public enum DSButtonStyle: CaseIterable, Hashable {
     }
 
     var borderColor: Color {
-        self == .secondary || self == .outline ? .borderPrimary : .clear
+        self == .secondary || self == .outline ? Self.hairline : .clear
+    }
+
+    private static var hairline: Color {
+        #if os(macOS)
+            .macLine
+        #else
+            .borderPrimary
+        #endif
     }
 }
 
@@ -68,7 +76,7 @@ public enum DSButtonSize: CaseIterable, Hashable {
 
 private enum Constants {
     static let loadingOpacity: Double = 0.7
-    static let disabledOpacity: Double = 0.4
+    static let disabledOpacity: Double = .opacityDim
     /// Fixed dark charcoal fill for `.inverted`, deliberately not theme adaptive.
     static let invertedFillWhite: Double = 0.15
     /// Press down feedback: a subtle scale down over this duration.
@@ -152,19 +160,27 @@ public struct DSButton: View {
             // taller and the pill grows with it instead of clipping the text.
             .fixedSize(horizontal: false, vertical: true)
             .frame(minHeight: size.height)
-            .background(RoundedRectangle(cornerRadius: .radiusControl).fill(style.backgroundColor))
+            .background(chromeShape.fill(style.backgroundColor))
             .overlay(
-                RoundedRectangle(cornerRadius: .radiusControl)
-                    .stroke(
-                        style.borderColor,
-                        lineWidth: style == .secondary || style == .outline ? .borderWidthHairline : 0
-                    )
+                chromeShape.stroke(
+                    style.borderColor,
+                    lineWidth: style == .secondary || style == .outline ? .borderWidthHairline : 0
+                )
             )
+            .contentShape(chromeShape)
         }
         .buttonStyle(DSPressableButtonStyle())
         .allowsHitTesting(isEnabled && !isLoading)
         .opacity(!isEnabled ? Constants.disabledOpacity : isLoading ? Constants.loadingOpacity : 1)
         .animation(DSMotion.quickFade, value: isLoading)
+    }
+
+    private var chromeShape: AnyShape {
+        #if os(macOS)
+            AnyShape(Capsule())
+        #else
+            AnyShape(RoundedRectangle(cornerRadius: .radiusControl))
+        #endif
     }
 }
 
@@ -261,10 +277,17 @@ struct MorphingButtonChrome: Animatable, ViewModifier {
 
     func body(content: Content) -> some View {
         let width = Self.width(progress: progress, expandedWidth: expandedWidth, height: height)
-        let radius = Self.radius(progress: progress, height: height)
         content
             .frame(width: width, height: height)
-            .background(RoundedRectangle(cornerRadius: radius).fill(fillColor))
-            .overlay(RoundedRectangle(cornerRadius: radius).stroke(borderColor, lineWidth: .borderWidthHairline))
+        #if os(macOS)
+            .background(Capsule().fill(fillColor))
+            .overlay(Capsule().strokeBorder(borderColor, lineWidth: .borderWidthHairline))
+        #else
+            .background(RoundedRectangle(cornerRadius: Self.radius(progress: progress, height: height)).fill(fillColor))
+            .overlay(
+                RoundedRectangle(cornerRadius: Self.radius(progress: progress, height: height))
+                    .stroke(borderColor, lineWidth: .borderWidthHairline)
+            )
+        #endif
     }
 }

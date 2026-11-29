@@ -8,7 +8,7 @@
         static let tileSpacing: CGFloat = .space12
         static let tilePadding: CGFloat = .space16
         static let tileContentSpacing: CGFloat = .space4
-        static let selectedFillOpacity: Double = 0.16
+        static let selectedFillOpacity: Double = .opacityWash
         static let indicatorSize: CGFloat = .size20
         /// Glyphs are sized as type, not stretched into a square, so wide ones (people) keep their weight.
         static let glyphPointSize: CGFloat = .iconSmall
@@ -171,13 +171,13 @@
     }
 
     private struct ChoicesPreview: View {
-        @State private var mode = ShareAccessMode.readwrite
+        @State private var mode = ShareAccessChoice.canEdit
 
         var body: some View {
             DSGroupedList {
                 Section {
                     EditShareChoices(
-                        options: ShareAccessMode.allCases,
+                        options: ShareAccessChoice.allCases,
                         selection: mode,
                         title: \.title,
                         hint: { $0.hint(isDirectory: true) },

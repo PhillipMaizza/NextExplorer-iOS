@@ -221,6 +221,35 @@ struct AccountScopedCacheTests {
         #expect(slotsByScope[accountA]?.count == 2)
     }
 
+    @Test("Preview cache: previewCacheSizeBytes(scope:) counts only that account's slots and thumbnails")
+    func previewSizeScope() throws {
+        let caches = makeRoot()
+        defer { try? FileManager.default.removeItem(at: caches) }
+        let item = FileItem(
+            name: TestFile.aText,
+            path: TestPath.docsLowercase,
+            dateModified: fetchedAt,
+            size: 1,
+            kind: TestKind.text
+        )
+        let thumbnails = caches.appendingPathComponent(FilesService.previewCacheRootDirectory, isDirectory: true)
+            .appendingPathComponent(CacheLayout.thumbnailsDirectoryName, isDirectory: true)
+        try FileManager.default.createDirectory(at: thumbnails, withIntermediateDirectories: true)
+        for (scope, bytes) in [(accountA, "ab"), (accountB, "abcdefgh")] {
+            for namespace in [FilesService.previewCacheNamespace, FilesService.rawDownloadCacheNamespace] {
+                let slot = FilesService.previewCacheDirectory(for: item, namespace: namespace, scope: scope, in: caches)
+                try FileManager.default.createDirectory(at: slot, withIntermediateDirectories: true)
+                try Data(bytes.utf8).write(to: slot.appendingPathComponent("file.bin"))
+            }
+            try Data(bytes.utf8).write(to: thumbnails.appendingPathComponent(
+                CacheAccountScope.scopedFileName("digest", scope: scope)
+            ))
+        }
+
+        #expect(FilesService.previewCacheSizeBytes(scope: accountA, in: caches) == 6)
+        #expect(FilesService.previewCacheSizeBytes(scope: accountB, in: caches) == 24)
+    }
+
     @Test("Preview cache: an explicit scope decides the slot, not the process wide scope")
     func previewSlotFollowsTheCapturedScope() {
         let item = FileItem(
@@ -288,6 +317,27 @@ struct AccountScopedCacheTests {
         for file in files {
             #expect(FileManager.default.fileExists(atPath: file.path) == !file.lastPathComponent.hasPrefix(prefixA))
         }
+    }
+
+    @Test("Open With copies: clearPreviewCache(scope:) removes only that account's copies")
+    func openWithClearScope() throws {
+        let caches = makeRoot()
+        defer { try? FileManager.default.removeItem(at: caches) }
+        let directory = caches
+            .appendingPathComponent(FilesService.previewCacheRootDirectory, isDirectory: true)
+            .appendingPathComponent(CacheLayout.openWithDirectoryName, isDirectory: true)
+        var copies: [String: URL] = [:]
+        for scope in [accountA, accountB] {
+            let folder = directory.appendingPathComponent(CacheAccountScope.scopedFileName("copy", scope: scope))
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            try Data("x".utf8).write(to: folder.appendingPathComponent("report.pdf"))
+            copies[scope] = folder
+        }
+
+        FilesService.clearPreviewCache(scope: accountA, in: caches)
+
+        #expect(try !FileManager.default.fileExists(atPath: #require(copies[accountA]).path))
+        #expect(try FileManager.default.fileExists(atPath: #require(copies[accountB]).path))
     }
 
     @Test("Offline files: removeScope deletes the named account's directory and keeps another's")

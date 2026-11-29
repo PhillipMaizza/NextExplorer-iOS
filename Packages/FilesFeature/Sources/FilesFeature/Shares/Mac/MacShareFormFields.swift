@@ -4,18 +4,20 @@
     import Localization
     import SwiftUI
 
-    private enum Metrics {
-        static let avatarSize: CGFloat = .size24
-        static let userListMaxHeight: CGFloat = 160
+    enum MacShareFormMetrics {
+        static let sheetWidth: CGFloat = 760
+        static let columnSpacing: CGFloat = .space24
     }
 
-    /// The fields Create Share Link and Edit Share have in common, as rows of a native
-    /// `MacFormSheet`: what is shared, its label, access, who can open it, password and expiry.
-    struct MacShareFormFields: View {
+    /// The fields Create Share Link and Edit Share have in common, stacked in a `MacFormSheet`:
+    /// what is shared, its label, access, who can open it, password and expiry.
+    struct MacShareFormFields<Link: View>: View {
         let itemName: String
-        let sourcePath: String?
+        let isDirectory: Bool
+        let location: String
         let label: Binding<String>
-        let accessMode: Binding<ShareAccessMode>
+        let accessChoice: Binding<ShareAccessChoice>
+        let permissions: Binding<SharePermissions>
         let target: Binding<ShareTarget>
         let users: [User]
         let selectedUserIDs: Set<User.ID>
@@ -26,103 +28,121 @@
         let passwordPrompt: String
         let isExpiryOn: Binding<Bool>
         let expiresAt: Binding<Date>
+        var isWritable = true
+        @ViewBuilder var link: () -> Link
 
         var body: some View {
-            MacSettingsRow(L10n.CreateShare.sharingPrefix) {
-                Text(itemName).fontWeight(.semibold).lineLimit(1)
-                if let sourcePath {
-                    MacSettingsNote(sourcePath)
+            MacSheetSubject(name: itemName, isDirectory: isDirectory, location: location, label: label)
+            link()
+            HStack(alignment: .top, spacing: MacShareFormMetrics.columnSpacing) {
+                MacShareAccessField(
+                    isDirectory: isDirectory,
+                    isWritable: isWritable,
+                    choice: accessChoice,
+                    permissions: permissions
+                )
+                .frame(maxWidth: .infinity, alignment: .topLeading)
+                VStack(alignment: .leading, spacing: MacFormSheetMetrics.spacing) {
+                    MacLabeledField(L10n.CreateShare.sectionWhoCanAccess) {
+                        MacSegmentedPicker(
+                            L10n.CreateShare.sectionWhoCanAccess,
+                            options: ShareTarget.allCases,
+                            selection: target
+                        ) { $0.title }
+                        Text(target.wrappedValue.hint)
+                            .type(.caption(.regular), style: .secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .animation(nil, value: target.wrappedValue)
+                    }
+                    VStack(alignment: .leading, spacing: MacFormSheetMetrics.spacing) {
+                        if target.wrappedValue == .users {
+                            MacShareUserPicker(
+                                users: users,
+                                selectedUserIDs: selectedUserIDs,
+                                usersPhase: usersPhase,
+                                onToggleUser: onToggleUser
+                            )
+                        }
+                        MacFormGroup {
+                            MacShareVersionsOptions(permissions: permissions)
+                            passwordOption
+                            MacToggleOption(L10n.CreateShare.fieldExpires, isDetailTrailing: true, isOn: isExpiryOn) {
+                                MacDatePopup(L10n.CreateShare.fieldExpires, date: expiresAt, in: Date()...)
+                            }
+                        }
+                    }
+                    .animation(nil, value: target.wrappedValue)
                 }
-            }
-            MacSettingsRow(L10n.CreateShare.sectionLabel) {
-                TextField(L10n.CreateShare.sectionLabel, text: label, prompt: Text(verbatim: itemName))
-                    .labelsHidden()
-                    .autocorrectionDisabled()
-            }
-            MacSettingsRow(L10n.CreateShare.sectionAccessMode) {
-                Picker(L10n.CreateShare.sectionAccessMode, selection: accessMode) {
-                    ForEach(ShareAccessMode.allCases, id: \.self) { Text($0.title).tag($0) }
-                }
-                .labelsHidden()
-                .pickerStyle(.segmented)
-                .fixedSize()
-            }
-            MacSettingsRow(L10n.CreateShare.sectionWhoCanAccess) {
-                Picker(L10n.CreateShare.sectionWhoCanAccess, selection: target) {
-                    ForEach(ShareTarget.allCases, id: \.self) { Text($0.title).tag($0) }
-                }
-                .labelsHidden()
-                .pickerStyle(.segmented)
-                .fixedSize()
-                if target.wrappedValue == .users {
-                    userPicker
-                }
-            }
-            MacSettingsRow(L10n.Common.password) {
-                Toggle(L10n.CreateShare.togglePasswordProtect, isOn: isPasswordOn)
-                if isPasswordOn.wrappedValue {
-                    SecureField(L10n.Common.password, text: password, prompt: Text(passwordPrompt))
-                        .labelsHidden()
-                }
-            }
-            MacSettingsRow(L10n.CreateShare.fieldExpires) {
-                Toggle(L10n.CreateShare.toggleSetExpiration, isOn: isExpiryOn)
-                if isExpiryOn.wrappedValue {
-                    DatePicker(
-                        L10n.CreateShare.fieldExpires,
-                        selection: expiresAt,
-                        in: Date()...,
-                        displayedComponents: [.date, .hourAndMinute]
-                    )
-                    .labelsHidden()
-                    .datePickerStyle(.field)
-                    .fixedSize()
-                }
+                .frame(maxWidth: .infinity, alignment: .topLeading)
             }
         }
 
-        @ViewBuilder
-        private var userPicker: some View {
-            if usersPhase == .loading {
-                HStack {
-                    MacSpinner()
-                    Text(L10n.CreateShare.loadingUsers).foregroundStyle(.secondary)
-                }
-            } else if users.isEmpty {
-                Text(L10n.CreateShare.noOtherUsers).foregroundStyle(.secondary)
-            } else {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: .space4) {
-                        ForEach(users) { user in
-                            Toggle(isOn: Binding(
-                                get: { selectedUserIDs.contains(user.id) },
-                                set: { _ in onToggleUser(user.id) }
-                            )) {
-                                HStack(spacing: .space8) {
-                                    AvatarView(displayName: user.displayName ?? user.username, size: Metrics.avatarSize)
-                                    Text(user.displayName ?? user.username).lineLimit(1)
-                                    if let email = user.email {
-                                        Text(email).foregroundStyle(.secondary).lineLimit(1)
-                                    }
-                                }
-                            }
-                            .toggleStyle(.checkbox)
-                        }
-                    }
-                }
-                .frame(maxHeight: Metrics.userListMaxHeight)
+        private var passwordOption: some View {
+            let isAvailable = target.wrappedValue == .anyone
+            return MacToggleOption(
+                L10n.CreateShare.togglePasswordProtect,
+                subtitle: isAvailable ? nil : L10n.CreateShare.passwordAnyoneOnly,
+                isOn: isAvailable ? isPasswordOn : .constant(false)
+            ) {
+                MacSecureField(L10n.Common.password, text: password, prompt: Text(passwordPrompt))
             }
+            .disabled(!isAvailable)
+            .opacity(isAvailable ? 1 : .opacityHalf)
+        }
+    }
+
+    extension MacShareFormFields where Link == EmptyView {
+        init(
+            itemName: String,
+            isDirectory: Bool,
+            location: String,
+            label: Binding<String>,
+            accessChoice: Binding<ShareAccessChoice>,
+            permissions: Binding<SharePermissions>,
+            target: Binding<ShareTarget>,
+            users: [User],
+            selectedUserIDs: Set<User.ID>,
+            usersPhase: DataPhase,
+            onToggleUser: @escaping (User.ID) -> Void,
+            isPasswordOn: Binding<Bool>,
+            password: Binding<String>,
+            passwordPrompt: String,
+            isExpiryOn: Binding<Bool>,
+            expiresAt: Binding<Date>,
+            isWritable: Bool = true
+        ) {
+            self.init(
+                itemName: itemName,
+                isDirectory: isDirectory,
+                location: location,
+                label: label,
+                accessChoice: accessChoice,
+                permissions: permissions,
+                target: target,
+                users: users,
+                selectedUserIDs: selectedUserIDs,
+                usersPhase: usersPhase,
+                onToggleUser: onToggleUser,
+                isPasswordOn: isPasswordOn,
+                password: password,
+                passwordPrompt: passwordPrompt,
+                isExpiryOn: isExpiryOn,
+                expiresAt: expiresAt,
+                isWritable: isWritable
+            ) { EmptyView() }
         }
     }
 
     @MainActor
     private func shareFieldsPreview(target: ShareTarget, usersPhase: DataPhase = .loaded) -> some View {
-        Form {
+        VStack(alignment: .leading, spacing: .space16) {
             MacShareFormFields(
                 itemName: "Electricity",
-                sourcePath: "Documents/Bills",
+                isDirectory: true,
+                location: "Documents/Bills",
                 label: .constant(""),
-                accessMode: .constant(.readonly),
+                accessChoice: .constant(.canDownload),
+                permissions: .constant(SharePermissions()),
                 target: .constant(target),
                 users: User.previewManagedUsers,
                 selectedUserIDs: [],
@@ -135,9 +155,9 @@
                 expiresAt: .constant(Date())
             )
         }
-        .formStyle(.columns)
         .padding(.space24)
-        .previewCanvasWidth(.sheet)
+        .frame(width: MacShareFormMetrics.sheetWidth)
+        .background(Color.macCard)
     }
 
     #Preview("Anyone") {

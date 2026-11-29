@@ -35,6 +35,7 @@ enum CoreModelsFixture: String, FixtureFile {
 
     case browseResultDirectoryWithAccess = "browse-result/directory-with-access"
     case browseResultEmptyDirectory = "browse-result/empty-directory"
+    case browseResultReceivedShare = "browse-result/received-share"
 
     // MARK: cached-directory
 
@@ -118,11 +119,13 @@ enum CoreModelsFixture: String, FixtureFile {
 
     // MARK: server-features
 
+    case serverFeaturesArchives = "server-features/archives"
     case serverFeaturesEditorExtensions = "server-features/editor-extensions"
     case serverFeaturesPersonalEnabled = "server-features/personal-enabled"
     case serverFeaturesVolumeUsageEnabledUserVolumesDisabled = "server-features/volume-usage-enabled-user-volumes-disabled"
     case serverFeaturesTrashEnabled = "server-features/trash-enabled"
     case serverFeaturesTrashErrorShape = "server-features/trash-error-shape"
+    case serverFeaturesVersionsEnabled = "server-features/versions-enabled"
 
     // MARK: trash
 
@@ -145,6 +148,7 @@ enum CoreModelsFixture: String, FixtureFile {
     // MARK: share
 
     case shareAnyoneOwnerString = "share/anyone-owner-string"
+    case shareCustomPermissions = "share/custom-permissions"
     case shareCreatedMissingUrls = "share/created-missing-urls"
     case shareCreatedWithUrls = "share/created-with-urls"
     case shareMissingShareToken = "share/missing-share-token"
@@ -165,6 +169,7 @@ enum CoreModelsFixture: String, FixtureFile {
     case storageUsageDeniedAllZero = "storage-usage/denied-all-zero"
     case storageUsageFortyOfHundred = "storage-usage/forty-of-hundred"
     case storageUsageNoTotalReported = "storage-usage/no-total-reported"
+    case storageUsageSizeOnly = "storage-usage/size-only"
     case storageUsageSmallFolderOnNearlyFullDisk = "storage-usage/small-folder-on-nearly-full-disk"
     case storageUsageUsedExceedsCapacity = "storage-usage/used-exceeds-capacity"
 

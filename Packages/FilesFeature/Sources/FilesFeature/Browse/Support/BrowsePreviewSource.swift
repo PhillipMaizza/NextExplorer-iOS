@@ -27,6 +27,34 @@ extension BrowseFeature.State {
         directoryPath.isEmpty && isPersonalSpaceEnabled && !isSearching && !isSelecting
     }
 
+    var isPersonalSpaceSelected: Bool {
+        shouldShowPersonalSpace && selectedItemIDs == [PersonalSpace.rootPath]
+    }
+
+    var hasNothingToList: Bool {
+        !hasDisplayedItems && !shouldShowPersonalSpace
+    }
+
+    var rootEmptyGuide: ListGuide? {
+        guard directoryPath.isEmpty else { return nil }
+        return isUserVolumesEnabled && !isAdmin ? .browseRootUnassigned : .browseRootNoVolumes
+    }
+
+    var failureGuide: ListGuide? {
+        switch listingFailure {
+        case .folderMissing: .folderMissing
+        case let .serverProblem(statusCode): .serverProblem(statusCode: statusCode)
+        case nil: nil
+        }
+    }
+
+    var readOnlyEmptyGuide: ListGuide? {
+        guard !directoryPath.isEmpty, !isSelecting, !isSearching, let access,
+              !access.canWrite, !access.canUpload, !access.canCreateFolder, !access.canCreateFile
+        else { return nil }
+        return .readOnlyFolder(canDownload: access.canDownload)
+    }
+
     /// The Trash button sits in the root's toolbar on iPhone and iPad; the Mac has a sidebar row instead.
     var shouldShowTrashButton: Bool {
         #if os(iOS)

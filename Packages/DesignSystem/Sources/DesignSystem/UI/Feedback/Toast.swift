@@ -7,12 +7,11 @@ private enum Constants {
     static let spacing: CGFloat = .space8
     static let actionHorizontalPadding: CGFloat = .space12
     static let actionVerticalPadding: CGFloat = .space4
-    static let actionFillOpacity: Double = 0.12
+    static let actionFillOpacity: Double = .opacityFaint
     static let borderOpacity: Double = 0.25
-    static let darkBorderOpacity: Double = 0.12
+    static let darkBorderOpacity: Double = .opacityFaint
     static let iconSize: CGFloat = .iconSmall
     static let bottomInset: CGFloat = .space16
-    static let autoDismissDelay: Duration = .seconds(4.5)
     // How much of the surface color sits over the frosted glass: enough to keep the text legible,
     // little enough to let the glass through. Solid on the Mac, whose windows are already frosted.
     #if os(macOS)
@@ -20,108 +19,6 @@ private enum Constants {
     #else
         static let tintOpacity: Double = 0.78
     #endif
-    static let progressIDPrefix = "progress:"
-}
-
-/// A brief message overlaid at the bottom of the screen: either a self dismissing warning
-/// (e.g. "Unsupported file type") or a persistent progress indicator (e.g. "Extracting…")
-/// that stays until whoever's driving it clears the binding themselves.
-public struct DSToastMessage: Equatable, Identifiable {
-    public let id: String
-    public let icon: Image?
-    public let text: String
-    public let tint: Color
-    public let isPersistent: Bool
-    /// Distinguishes a success confirmation from a warning: both are brief and
-    /// auto dismissing, but only one should play a success haptic instead of an error one.
-    fileprivate let isSuccess: Bool
-    /// An optional trailing action button (e.g. "Open"). Not part of `Equatable`: the
-    /// custom `==` below only compares `id`, so a closure here doesn't need to conform.
-    public let actionTitle: String?
-    public let action: (() -> Void)?
-
-    /// A brief, auto dismissing warning style toast.
-    public init(icon: Image, text: String) {
-        // A fresh id per instance, not derived from `text`: `.task(id:)` below only restarts
-        // the auto dismiss timer when `id` changes, so two identical text toasts triggered
-        // back to back (e.g. tapping two different unsupported files in a row) need distinct
-        // ids or the second tap's toast silently inherits whatever time was left on the
-        // first one's timer instead of a fresh window.
-        id = UUID().uuidString
-        self.icon = icon
-        self.text = text
-        tint = .negativeText
-        isPersistent = false
-        isSuccess = false
-        actionTitle = nil
-        action = nil
-    }
-
-    /// A persistent progress toast: no auto dismiss timer at all, since there's no fixed
-    /// duration for e.g. an archive extract/compress to know in advance. Stays until the
-    /// caller's own state (driving the binding) clears it.
-    public static func progress(_ text: String) -> DSToastMessage {
-        DSToastMessage(progressText: text)
-    }
-
-    /// A brief, auto dismissing success confirmation (e.g. "Saved to Documents"). `actionTitle`/
-    /// `action` add a trailing button (e.g. "Open"): omit both for a plain confirmation.
-    public static func success(
-        _ text: String,
-        actionTitle: String? = nil,
-        action: (() -> Void)? = nil
-    ) -> DSToastMessage {
-        DSToastMessage(successText: text, actionTitle: actionTitle, action: action)
-    }
-
-    /// A brief, auto dismissing failure toast (warning icon in `.negativeText`) with an
-    /// optional trailing action: e.g. "Retry" on a copy/move that didn't go through.
-    public static func failure(
-        _ text: String,
-        actionTitle: String? = nil,
-        action: (() -> Void)? = nil
-    ) -> DSToastMessage {
-        DSToastMessage(failureText: text, actionTitle: actionTitle, action: action)
-    }
-
-    /// Keyed by its text, not a fresh id: callers rebuild it from state on every render, and a new
-    /// id each time would restart the presenter swap forever. With no timer, reuse is harmless.
-    private init(progressText: String) {
-        id = Constants.progressIDPrefix + progressText
-        icon = nil
-        text = progressText
-        tint = .tertiaryDS
-        isPersistent = true
-        isSuccess = false
-        actionTitle = nil
-        action = nil
-    }
-
-    private init(successText: String, actionTitle: String?, action: (() -> Void)?) {
-        id = UUID().uuidString
-        icon = IconKit.checkmarkCircleFill
-        text = successText
-        tint = .positiveText
-        isPersistent = false
-        isSuccess = true
-        self.actionTitle = actionTitle
-        self.action = action
-    }
-
-    private init(failureText: String, actionTitle: String?, action: (() -> Void)?) {
-        id = UUID().uuidString
-        icon = IconKit.errorFill
-        text = failureText
-        tint = .negativeText
-        isPersistent = false
-        isSuccess = false
-        self.actionTitle = actionTitle
-        self.action = action
-    }
-
-    public static func == (lhs: DSToastMessage, rhs: DSToastMessage) -> Bool {
-        lhs.id == rhs.id
-    }
 }
 
 /// One toast on screen at a time, app wide. Every `dsToast` registers its message here; the
@@ -133,8 +30,8 @@ final class DSToastPresenter {
     static let shared = DSToastPresenter()
 
     private(set) var visibleID: String?
-    private var requests: [(owner: UUID, id: String)] = []
-    private(set) var swapTask: Task<Void, Never>?
+    @ObservationIgnored private var requests: [(owner: UUID, id: String)] = []
+    @ObservationIgnored private(set) var swapTask: Task<Void, Never>?
 
     func set(_ message: DSToastMessage?, owner: UUID) {
         requests.removeAll { $0.owner == owner }
@@ -166,9 +63,15 @@ private struct DSToastModifier: ViewModifier {
     var extraBottomInset: CGFloat = 0
 
     func body(content: Content) -> some View {
-        content.overlay(alignment: .bottom) {
-            DSToastOverlay(message: $message, extraBottomInset: extraBottomInset)
-        }
+        #if os(macOS)
+            content.overlay(alignment: .bottomTrailing) {
+                MacToastHost(message: $message, extraBottomInset: extraBottomInset)
+            }
+        #else
+            content.overlay(alignment: .bottom) {
+                DSToastOverlay(message: $message, extraBottomInset: extraBottomInset)
+            }
+        #endif
     }
 }
 
@@ -211,6 +114,26 @@ private struct DSToastOverlay: View {
     }
 
     private func toast(_ message: DSToastMessage) -> some View {
+        capsule(message)
+            .padding(.bottom, Constants.bottomInset + extraBottomInset)
+            .transition(.move(edge: .bottom).combined(with: .opacity))
+            .accessibilityElement(children: message.action == nil ? .combine : .contain)
+            .accessibilityAddTraits(message.action == nil ? .isStaticText : [])
+            .task(id: message.id) {
+                AccessibilityNotification.Announcement(message.text).post()
+                guard !message.isPersistent, !(UITestEnvironment.isActive && message.action != nil) else { return }
+                try? await Task.sleep(for: DSToastMessage.autoDismissDelay)
+                guard !Task.isCancelled else { return }
+                self.message = nil
+            }
+    }
+
+    private func run(_ message: DSToastMessage) {
+        self.message = nil
+        message.action?()
+    }
+
+    private func capsule(_ message: DSToastMessage) -> some View {
         HStack(spacing: Constants.spacing) {
             if let icon = message.icon {
                 icon
@@ -224,19 +147,16 @@ private struct DSToastOverlay: View {
             Text(message.text)
                 .type(.body2(.semibold))
                 .accessibilityIdentifier(AccessibilityIdentifiers.Toast.message)
-            if let actionTitle = message.actionTitle, let action = message.action {
+            if let actionTitle = message.actionTitle, message.action != nil {
                 // The toast has done its job once its button is used: it goes, then the action runs.
-                Button(actionTitle) {
-                    self.message = nil
-                    action()
-                }
-                .buttonStyle(DSPressableButtonStyle())
-                .type(.body3(.bold))
-                .foregroundStyle(Color.accentText)
-                .textCase(.uppercase)
-                .padding(.horizontal, Constants.actionHorizontalPadding)
-                .padding(.vertical, Constants.actionVerticalPadding)
-                .background(Capsule().fill(Color.accent.opacity(Constants.actionFillOpacity)))
+                Button(actionTitle) { run(message) }
+                    .buttonStyle(DSPressableButtonStyle())
+                    .type(.body3(.bold))
+                    .foregroundStyle(Color.accentText)
+                    .textCase(.uppercase)
+                    .padding(.horizontal, Constants.actionHorizontalPadding)
+                    .padding(.vertical, Constants.actionVerticalPadding)
+                    .background(Capsule().fill(Color.accent.opacity(Constants.actionFillOpacity)))
             }
         }
         .foregroundStyle(Color.primaryDS)
@@ -254,25 +174,6 @@ private struct DSToastOverlay: View {
                 }
                 .compositingGroup()
                 .elevation(.level4)
-        }
-        .padding(.bottom, Constants.bottomInset + extraBottomInset)
-        .transition(.move(edge: .bottom).combined(with: .opacity))
-        // One VoiceOver element, spoken as a status announcement the moment it appears, since a
-        // transient toast never receives focus on its own. With a button, the text and the button
-        // stay apart so the button can still be reached and pressed.
-        .accessibilityElement(children: message.action == nil ? .combine : .contain)
-        .accessibilityAddTraits(message.action == nil ? .isStaticText : [])
-        // Starts only once the toast is on screen, so time spent waiting for an earlier one
-        // to leave never shortens this one.
-        .task(id: message.id) {
-            AccessibilityNotification.Announcement(message.text).post()
-            // Under UI tests a toast with a button stays until it is used or replaced: the timer runs
-            // on the wall clock, which a test that is slow to reach the button would otherwise race.
-            guard !message.isPersistent, !(UITestEnvironment.isActive && message.action != nil) else { return }
-            try? await Task.sleep(for: Constants.autoDismissDelay)
-            // A toast swapped out early is cancelled here; clearing then would wipe its successor.
-            guard !Task.isCancelled else { return }
-            self.message = nil
         }
     }
 }

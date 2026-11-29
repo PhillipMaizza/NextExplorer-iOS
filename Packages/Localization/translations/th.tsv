@@ -3,13 +3,11 @@ common.cancel	ยกเลิก
 common.save	บันทึก
 common.edit	แก้ไข
 common.retry	ลองอีกครั้ง
-common.syncCompleted	ซิงค์เสร็จสิ้น
 common.delete	ลบ
 common.remove	นำออก
 common.clear	ล้าง
 common.done	เสร็จสิ้น
 common.openSettings	เปิดการตั้งค่า
-common.logOut	ออกจากระบบ
 common.close	ปิด
 common.back	กลับ
 common.share	แชร์
@@ -72,6 +70,16 @@ browse.actionGetInfo	แสดงข้อมูล
 browse.actionPermissions	สิทธิ์
 browse.actionRename	เปลี่ยนชื่อ
 browse.actionExtract	แตกไฟล์
+browse.actionExtractHere	แตกไฟล์ที่นี่
+browse.actionVersions	เวอร์ชัน
+browse.actionShowAllVersions	แสดงทุกเวอร์ชัน…
+browse.downloadAsTitle	ดาวน์โหลด %lld รายการเป็น
+browse.downloadOneArchive	ไฟล์บีบอัดเดียว
+browse.downloadSeparateFiles	แยกเป็นไฟล์
+browse.downloadSeparateFilesHint	แต่ละโฟลเดอร์จะมาเป็น ZIP แยกกัน
+browse.downloadSaveTo	บันทึกไปที่
+browse.downloadToFilesApp	ไฟล์
+browse.downloadToShareSheet	แชร์…
 browse.actionCompress	บีบอัด
 browse.actionDownload	ดาวน์โหลด
 browse.actionAddToFavorites	เพิ่มในรายการโปรด
@@ -99,17 +107,34 @@ browse.searchNoMatchesInFolder	ไม่พบผลลัพธ์สำหร�
 browse.searchEverywhere	ค้นหาทุกที่
 browse.searchFailed	ค้นหาไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
 browse.progressExtracting	กำลังแตกไฟล์…
+browse.archivePasswordTitle	ต้องใช้รหัสผ่าน
+browse.archivePasswordMessage	ไฟล์บีบอัดนี้ได้รับการป้องกัน ป้อนรหัสผ่านเพื่อแตกไฟล์
+browse.archivePasswordPlaceholder	รหัสผ่านไฟล์บีบอัด
+browse.archivePasswordInvalid	รหัสผ่านไม่ถูกต้อง หรือไฟล์บีบอัดเสียหาย
 browse.progressCompressing	กำลังบีบอัด…
 browse.offlineBannerDetail	กำลังแสดงสำเนาที่บันทึกไว้จาก %@
 browse.actionCopy	คัดลอก
-browse.destinationPickerMoveTitle	ย้ายไปที่…
+browse.destinationPickerMoveTitle	ย้ายไปที่
 browse.destinationPickerConfirmMove	ย้ายมาที่นี่
+browse.destinationPickerCopyTitle	คัดลอกไปที่
+browse.destinationPickerConfirmCopy	คัดลอกมาที่นี่
+browse.actionMoveTo	ย้ายไปที่…
+browse.actionCopyTo	คัดลอกไปที่…
 browse.destinationPickerNoFolders	ไม่มีโฟลเดอร์ที่นี่
 browse.destinationPickerLoadFailed	ไม่สามารถโหลดโฟลเดอร์ได้
+browse.destinationPickerMoveItems#other	ย้าย %lld รายการ
+browse.destinationPickerCopyItems#other	คัดลอก %lld รายการ
+browse.destinationPickerLocations	ตำแหน่งที่ตั้ง
+browse.destinationPickerInto	ไปที่ %@
+browse.destinationPickerAlreadyThere	อยู่ใน %@ แล้ว
+browse.destinationPickerIntoItself	ไม่สามารถวางโฟลเดอร์ไว้ในตัวเองได้
+browse.destinationPickerNoRights	คุณไม่สามารถเพิ่มรายการเหล่านี้ที่นี่ได้
+browse.destinationPickerChooseFolder	เลือกโฟลเดอร์
 browse.actionMove	ย้าย
 browse.actionPaste	วาง
 browse.actionPasteCount	วาง %lld รายการ
 browse.actionPasteHere	วางที่นี่
+browse.actionPasteIntoFolder	วางลงในโฟลเดอร์
 browse.actionClearClipboard	ล้างคลิปบอร์ด
 browse.clipboardCopiedOne	คัดลอก %@ แล้ว
 browse.clipboardCopiedMany	คัดลอก %lld รายการแล้ว
@@ -138,6 +163,12 @@ favorites.editIconOutline	เส้นขอบ
 favorites.editIconSolid	ทึบ
 favorites.editColorLabel	สี
 favorites.editColorDefault	ค่าเริ่มต้น
+favorites.editColorRed	แดง
+favorites.editColorOrange	ส้ม
+favorites.editColorYellow	เหลือง
+favorites.editColorGreen	เขียว
+favorites.editColorBlue	น้ำเงิน
+favorites.editColorPurple	ม่วง
 favorites.editSave	บันทึก
 favorites.reorderFailed	ไม่สามารถบันทึกลำดับใหม่ได้
 favorites.removeConfirm#other	นำรายการโปรดออก %lld รายการหรือไม่
@@ -156,6 +187,7 @@ downloads.errorMissing	ไม่พบไฟล์นั้นอีกต่อ
 downloads.errorGeneric	ไม่สามารถดำเนินการนั้นให้เสร็จสิ้นได้
 unsupportedPreview.genericType	ไฟล์
 unsupportedPreview.cannotOpen	แอปนี้ไม่สามารถเปิดไฟล์ชนิดนี้ได้
+unsupportedPreview.noPreview	ไม่มีการแสดงตัวอย่างสำหรับไฟล์ %@
 uploads.navigationTitle	การอัปโหลด
 uploads.menuTitle	อัปโหลด
 uploads.actionUploadFromFiles	อัปโหลดจากไฟล์
@@ -163,7 +195,7 @@ uploads.actionUploadFromPhotos	อัปโหลดจากคลังภา�
 uploads.actionTakePhoto	ถ่ายภาพหรือวิดีโอ
 uploads.cameraDeniedTitle	ต้องใช้สิทธิ์เข้าถึงกล้อง
 uploads.cameraDeniedMessage	อนุญาตการเข้าถึงกล้องในการตั้งค่าเพื่อถ่ายภาพหรือวิดีโอ
-uploads.destinationTitle	อัปโหลดไปที่…
+uploads.destinationTitle	อัปโหลดไปที่
 uploads.destinationConfirm	อัปโหลดที่นี่
 uploads.reviewTitleOne	อัปโหลด 1 ไฟล์
 uploads.reviewTitleMany	อัปโหลด %lld ไฟล์
@@ -195,6 +227,7 @@ uploads.cancelAll	ยกเลิกการอัปโหลดทั้ง�
 shared.navigationTitle	ที่แชร์
 shared.segmentByMe	โดยฉัน
 shared.segmentWithMe	กับฉัน
+shared.sharedWithMe	แชร์กับฉัน
 shared.sectionExpired	หมดอายุแล้ว
 shared.filterAll	ทั้งหมด
 shared.filterAnyone	ทุกคน
@@ -241,6 +274,27 @@ shared.badgeExpired	หมดอายุแล้ว
 shared.emptyByMe	แชร์ไฟล์หรือโฟลเดอร์เพื่อดูลิงก์ที่นี่
 shared.emptyWithMe	ลิงก์ที่ผู้อื่นแชร์ให้คุณจะแสดงที่นี่
 shared.noSearchMatches	ไม่มีการแชร์ที่ตรงกับ “%@”
+shared.noSearchMatchesFiltered	ไม่มีรายการที่ตรงกับ “%@” ที่นี่ เลือกทั้งหมดเพื่อค้นหาในทุกลิงก์
+shared.searchPrompt	ค้นหารายการที่แชร์
+shared.deleteLink	ลบลิงก์
+shared.links	ลิงก์
+shared.quotedLabel	“%@”
+shared.limit	จำกัด
+shared.link	ลิงก์
+shared.direct	โดยตรง
+shared.directDownloadLink	ลิงก์ดาวน์โหลดโดยตรง
+shared.directHint	ข้ามหน้าการแชร์ ใช้สำหรับฝังไฟล์หรือใช้ในสคริปต์
+shared.directOpen	เปิดในเบราว์เซอร์
+shared.directOpenDetail	แสดงถ้าเบราว์เซอร์ทำได้ ไม่เช่นนั้นจะดาวน์โหลด
+shared.directDownloadDetail	บันทึกไฟล์เสมอ
+shared.directRawDetail	ไบต์ดิบ สำหรับสคริปต์และการฝัง
+shared.directZip	ดาวน์โหลด ZIP
+shared.directZipDetail	ทั้งโฟลเดอร์เป็นไฟล์ ZIP เดียว
+shared.linkExpires	ลิงก์หมดอายุ
+shared.tomorrow	พรุ่งนี้
+shared.inSevenDays	ใน 7 วัน
+shared.inThirtyDays	ใน 30 วัน
+shared.endsOn	สิ้นสุด %@
 shared.deleteTitle	ลบลิงก์แชร์หรือไม่
 shared.deleteMessage	ลิงก์จะหยุดทำงานทันที ตัวไฟล์หรือโฟลเดอร์จะไม่ได้รับผลกระทบ
 shared.sharedByUnknown	บางคน
@@ -249,16 +303,14 @@ shared.metaSharedBy	แชร์โดย
 shared.metaSharedWith	แชร์กับ
 shared.anyoneWithLink	ทุกคนที่มีลิงก์
 shared.actionShareLink	ลิงก์แชร์
-shared.actionFolderLink	ลิงก์โฟลเดอร์
-shared.actionFileLink	ลิงก์ไฟล์
 shared.copiedShareLink	คัดลอกลิงก์แชร์แล้ว
 shared.copiedFolderZip	คัดลอกลิงก์ ZIP ของโฟลเดอร์แล้ว
 shared.copiedDirectFile	คัดลอกลิงก์โดยตรงของไฟล์แล้ว
 createShare.title	สร้างลิงก์แชร์
 createShare.titleCreated	สร้างการแชร์แล้ว
 createShare.sectionLabel	ป้ายกำกับ
-createShare.sectionAccessMode	โหมดการเข้าถึง
 createShare.sectionWhoCanAccess	ใครเข้าถึงได้
+createShare.addPeople	เพิ่มผู้ใช้
 createShare.sectionShareLink	ลิงก์แชร์
 createShare.togglePasswordProtect	ป้องกันด้วยรหัสผ่าน
 createShare.toggleSetExpiration	ตั้งวันหมดอายุ
@@ -278,6 +330,23 @@ createShare.summaryPasswordProtected	ป้องกันแล้ว
 createShare.summaryExpires	หมดอายุ
 createShare.summarySpecificPeople	บุคคลที่ระบุ
 createShare.errorPastExpiration	เลือกวันหมดอายุในอนาคต
+createShare.peopleCan	ผู้คนสามารถ
+createShare.accessViewOnly	ดูอย่างเดียว
+createShare.accessViewOnlyHint	เปิดและอ่าน ไม่มีสำเนา
+createShare.accessCanDownload	ดาวน์โหลดได้
+createShare.accessCanDownloadHint	เปิดและดาวน์โหลด
+createShare.accessCanEdit	แก้ไขได้
+createShare.accessCanEditHint	เปิด เปลี่ยน เพิ่ม และลบไฟล์
+createShare.accessCanEditFileHint	เปิด ดาวน์โหลด และเปลี่ยนไฟล์
+createShare.accessCustomHint	เลือกสิทธิ์แต่ละรายการ
+createShare.permissionDelete	ลบไฟล์
+createShare.permissionCreateFolders	สร้างโฟลเดอร์
+createShare.permissionCreateFiles	สร้างไฟล์
+createShare.permissionUpload	อัปโหลดไฟล์และโฟลเดอร์
+createShare.versionsVisible	แสดงเวอร์ชันของไฟล์
+createShare.versionsVisibleHint	ผู้ที่ใช้การแชร์นี้จะเห็นเวอร์ชันก่อนหน้าของไฟล์ และกู้คืนได้หากมีสิทธิ์แก้ไข
+createShare.versionsDownload	ดาวน์โหลดเวอร์ชัน
+createShare.passwordAnyoneOnly	สำหรับ "ทุกคนที่มีลิงก์" เท่านั้น ผู้ที่คุณเลือกจะลงชื่อเข้าใช้แทน
 editShare.title	แก้ไขลิงก์แชร์
 editShare.save	บันทึกการเปลี่ยนแปลง
 editShare.passwordKeepHint	เว้นว่างไว้เพื่อใช้รหัสผ่านปัจจุบันต่อ
@@ -285,9 +354,6 @@ editShare.saved	บันทึกการเปลี่ยนแปลงแ�
 editShare.custom	กำหนดเอง
 editShare.neverFooter	ลิงก์ใช้งานได้จนกว่าคุณจะลบ
 editShare.usersHint	เฉพาะคนที่คุณเลือก หลังจากลงชื่อเข้าใช้
-editShare.readOnlyHint	ผู้คนเปิดและดาวน์โหลดได้
-editShare.readWriteHint	ผู้คนยังอัปโหลด เปลี่ยนชื่อ และลบภายในได้
-editShare.readWriteFileHint	ผู้คนยังแก้ไขไฟล์ได้
 editShare.discardTitle	ละทิ้งการเปลี่ยนแปลง?
 editShare.discardMessage	การแก้ไขลิงก์นี้ยังไม่ได้บันทึก
 editShare.discard	ละทิ้ง
@@ -358,6 +424,7 @@ activityLog.retentionInvalid	ระหว่าง 1 ถึง 3650 วัน
 activityLog.saveButton	บันทึกการเปลี่ยนแปลง
 activityLog.off	บันทึกปิดอยู่ จึงไม่มีการบันทึกอะไร
 activityLog.none	ยังไม่มีการบันทึก
+activityLog.noMatches	ไม่มีรายการที่ตรงกับตัวกรองเหล่านี้
 activityLog.filterAction	ชนิด
 activityLog.anyAction	ชนิดใดก็ได้
 activityLog.filterOutcome	ผลลัพธ์
@@ -503,6 +570,7 @@ accessRules.permissionHidden	ซ่อน
 accessRules.remove	นำออก
 accessRules.unavailable	กฎการเข้าถึงใช้ได้สำหรับผู้ดูแลระบบเท่านั้น
 accessRules.saveButton	บันทึกการเปลี่ยนแปลง
+settings.changesSaved	บันทึกการเปลี่ยนแปลงแล้ว
 settings.rowThumbnails	ภาพขนาดย่อ
 settings.rowAccessRules	กฎการเข้าถึงโฟลเดอร์
 settings.navigationTitle	การตั้งค่า
@@ -543,7 +611,7 @@ settings.removeAllDownloadsConfirm	นำออกทั้งหมด
 settings.removeAllDownloadsMessage	การดำเนินการนี้จะลบไฟล์ที่ดาวน์โหลดทุกไฟล์ออกจากอุปกรณ์เครื่องนี้ ไฟล์ยังอยู่บนเซิร์ฟเวอร์
 settings.clearCacheTitle	ล้างแคชหรือไม่
 settings.clearCacheConfirm	ล้าง
-settings.clearCacheMessage	การดำเนินการนี้จะล้างตัวอย่าง ภาพขนาดย่อ และรายการโฟลเดอร์ที่บันทึกไว้ซึ่งใช้ในโหมดออฟไลน์ ไม่มีสิ่งใดบนเซิร์ฟเวอร์ได้รับผลกระทบ
+settings.clearCacheMessage	การดำเนินการนี้จะล้างตัวอย่าง ภาพขนาดย่อ และรายการโฟลเดอร์ที่บันทึกไว้ของบัญชีนี้ซึ่งใช้ในโหมดออฟไลน์ บัญชีอื่นและเซิร์ฟเวอร์ไม่ได้รับผลกระทบ
 settings.signOutAlertTitle	ออกจากระบบหรือไม่
 settings.signOutMessage	คุณจะต้องเข้าสู่ระบบอีกครั้งเพื่อเข้าถึงไฟล์ของคุณ ตัวอย่าง ภาพขนาดย่อ และรายการโฟลเดอร์ที่บันทึกไว้ในอุปกรณ์เครื่องนี้จะถูกล้าง
 settings.signOutButton	ออกจากระบบ
@@ -580,6 +648,10 @@ fileInfo.rowSize	ขนาด
 fileInfo.rowLocation	ตำแหน่งที่ตั้ง
 fileInfo.rowDateModified	วันที่แก้ไข
 fileInfo.rowDateCreated	วันที่สร้าง
+fileInfo.rowContains	ประกอบด้วย
+fileInfo.rowWhere	ตำแหน่งที่ตั้ง
+fileInfo.rowModified	แก้ไข
+fileInfo.rowCreated	สร้าง
 fileInfo.rowFiles	ไฟล์
 fileInfo.rowFolders	โฟลเดอร์
 fileInfo.rowTotalSize	ขนาดรวม
@@ -592,6 +664,7 @@ fileInfo.rowDateTaken	วันที่ถ่าย
 fileInfo.rowDuration	ระยะเวลา
 fileInfo.partialScan	นับจากการสแกนบางส่วน: โฟลเดอร์นี้ใหญ่มาก
 permissions.title	สิทธิ์
+permissions.titleFor	สิทธิ์ของ “%@”
 permissions.sectionMode	โหมด
 permissions.numericLabel	ตัวเลข
 permissions.applyToEnclosed	ใช้กับรายการที่อยู่ข้างใน
@@ -607,11 +680,21 @@ permissions.scopeOthers	อื่นๆ
 permissions.rightRead	อ่าน
 permissions.rightWrite	เขียน
 permissions.rightExecute	เรียกใช้
+permissions.rightOpen	เปิด
+permissions.rightRun	เรียกใช้
+permissions.scopeEveryone	ทุกคน
 archive.emptyFolder	โฟลเดอร์นี้ว่างเปล่า
+archive.unreadable	ไฟล์บีบอัดนี้ว่างเปล่าหรืออ่านไม่ได้
 archive.openFailed	ไม่สามารถเปิดไฟล์นี้ได้
 archive.openArchiveFailed	ไม่สามารถเปิดไฟล์เก็บถาวรนี้ได้
 archive.entryTooLarge	รายการนี้ใหญ่เกินไปที่จะเปิด
+archive.passwordProtected	ไฟล์บีบอัดนี้ได้รับการป้องกันด้วยรหัสผ่าน
+archive.tooManyEntries	ไฟล์บีบอัดนี้มีรายการมากเกินไปที่จะเปิด
+archive.entryEncrypted	ไฟล์นี้ถูกเข้ารหัสและไม่สามารถแสดงตัวอย่างได้
 gallery.loadFailed	ไม่สามารถโหลดรูปภาพนี้ได้
+gallery.loadFailedTitle	โหลด %@ ไม่ได้
+gallery.decodeFailed	ไฟล์อาจเสียหายหรืออยู่ในรูปแบบที่ Mac เครื่องนี้อ่านไม่ได้
+gallery.checkConnection	ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
 textPreview.saved	บันทึกแล้ว
 textPreview.loadFailed	ไม่สามารถโหลดไฟล์นี้ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
 textPreview.unsavedTitle	บันทึกการเปลี่ยนแปลงใน “%@” หรือไม่
@@ -724,9 +807,10 @@ login.hidePassword	ซ่อนรหัสผ่าน
 login.submit	เข้าสู่ระบบ
 login.plaintextWarning	การเชื่อมต่อนี้ไม่ได้เข้ารหัส รหัสผ่านและเซสชันของคุณจะถูกส่งเป็นข้อความธรรมดาผ่านเครือข่ายภายใน
 error.sessionExpired	เซสชันของคุณหมดอายุ เข้าสู่ระบบอีกครั้ง
+error.accountsSignedOut	ออกจากระบบ %@ แล้ว ลงชื่อเข้าใช้อีกครั้งด้วยเพิ่มบัญชี
 error.rateLimited	คำขอมากเกินไป ลองอีกครั้งในอีกสักครู่
 error.network	ไม่สามารถติดต่อเซิร์ฟเวอร์ได้
-error.offline	คุณออฟไลน์อยู่ เชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง
+error.offline	ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
 error.decoding	เซิร์ฟเวอร์ตอบกลับโดยไม่คาดคิด
 error.server	ข้อผิดพลาดของเซิร์ฟเวอร์ (%lld)
 error.forbidden	คุณไม่มีสิทธิ์ดำเนินการนั้น
@@ -821,6 +905,7 @@ login.errorUnexpectedResponse	การตอบกลับจากเซิ�
 login.errorKeychain	ไม่สามารถบันทึกเซสชันของคุณบนอุปกรณ์เครื่องนี้ได้
 login.errorRateLimited	ลองหลายครั้งเกินไป โปรดรอสักครู่แล้วลองอีกครั้ง
 login.ssoButton	เข้าสู่ระบบด้วย SSO
+login.ssoOnlyNote	เซิร์ฟเวอร์นี้ใช้การลงชื่อเข้าใช้ครั้งเดียว คุณลงชื่อเข้าใช้ด้วยบัญชีขององค์กรในหน้าต่างที่ปลอดภัย
 login.orDivider	หรือ
 login.errorSso	การลงชื่อเข้าใช้ครั้งเดียวไม่เสร็จสมบูรณ์ โปรดลองอีกครั้ง
 login.errorNoAuthMethods	เซิร์ฟเวอร์นี้ไม่ได้เปิดใช้วิธีการเข้าสู่ระบบใดๆ
@@ -868,6 +953,10 @@ tipJar.toastThanks	ขอบคุณที่สนับสนุนโคร�
 tipJar.errorLoad	ไม่สามารถโหลดตัวเลือกทิปได้ โปรดลองอีกครั้ง
 tipJar.errorPurchase	การซื้อไม่สำเร็จ โปรดลองอีกครั้ง
 tipJar.pending	กำลังรอการอนุมัติ คุณจะถูกเรียกเก็บเงินเมื่ออนุมัติแล้ว
+tipJar.mostPopular	ยอดนิยม
+tipJar.noteCoffee	พลังงานสำหรับบ่ายแห่งการแก้บั๊ก
+tipJar.noteCake	ช่วยปล่อยฟีเจอร์ถัดไป
+tipJar.noteGenerous	ช่วยให้ NextExplorer ฟรีสำหรับทุกคน
 offline.sectionTitle	ออฟไลน์
 offline.settingsRow	ดาวน์โหลดไฟล์เพื่อใช้แบบออฟไลน์
 offline.footnote	ไฟล์ที่ดาวน์โหลดแล้วเปิดได้แม้ไม่มีการเชื่อมต่อ
@@ -917,10 +1006,6 @@ browse.clipboardCutMany	%lld รายการพร้อมย้าย
 menu.enclosingFolder	โฟลเดอร์ที่บรรจุ
 common.more	เพิ่มเติม
 openWith.print	พิมพ์…
-menu.newWindow	หน้าต่างใหม่
-menu.newTab	แท็บใหม่
-browse.actionOpenInNewWindow	เปิดในหน้าต่างใหม่
-browse.actionOpenInNewTab	เปิดในแท็บใหม่
 select.slideTipTitle	เลื่อนเพื่อเลือก
 select.slideTipMessage	เลื่อนนิ้วไปด้านข้างผ่านรายการเพื่อเลือกหลายรายการพร้อมกัน
 settings.rowAppearance	รูปลักษณ์
@@ -929,6 +1014,9 @@ appearance.light	สว่าง
 appearance.dark	มืด
 browse.myFiles	ไฟล์ของฉัน
 browse.myFilesSubtitle	มองเห็นได้เฉพาะคุณ
+browse.noValue	--
+browse.today	วันนี้
+browse.yesterday	เมื่อวาน
 downloadQueue.navigationTitle	คิวดาวน์โหลด
 downloadQueue.emptyList	ไม่มีการดาวน์โหลดที่กำลังดำเนินการ
 downloadQueue.statusSaved	บันทึกแล้ว
@@ -943,6 +1031,8 @@ downloadQueue.bytesOf	%1$@ จาก %2$@
 downloadQueue.timeLeft	เหลืออีก %@
 browse.sectionPersonal	ส่วนตัว
 macSettings.addAccount	เพิ่มบัญชี…
+macSettings.accountSettings	การตั้งค่าบัญชี
+macSettings.switchAccountHeader	สลับบัญชี
 macSettings.changePassword	เปลี่ยนรหัสผ่าน…
 macSettings.signOut	ออกจากระบบ…
 macSettings.switchAccount	สลับไปใช้บัญชีนี้
@@ -954,24 +1044,31 @@ macSettings.roleUser	ผู้ใช้
 macSettings.status	สถานะ
 macSettings.statusSignedIn	เข้าสู่ระบบแล้ว
 macSettings.cache	แคช
+macSettings.cachedFiles	ไฟล์ในแคช
 macSettings.support	ความช่วยเหลือและการสนับสนุน…
 macSettings.permission	สิทธิ์
 macSettings.icon	ไอคอน
 menu.go	ไป
-menu.activity	การถ่ายโอน
 menu.showAll	แสดงทั้งหมด
 uploads.notifyDone	อัปโหลดเสร็จสิ้น
 uploads.notifyBody#other	อัปโหลดแล้ว %lld ไฟล์
+uploads.summary	อัปโหลดแล้ว %1$lld จาก %2$lld
+uploads.uploadMore	อัปโหลดไฟล์เพิ่ม
 downloadQueue.notifyDone	ดาวน์โหลดเสร็จสิ้น
 fileInfo.rowSoftware	ซอฟต์แวร์
 fileInfo.sectionVersions	เวอร์ชัน
 fileInfo.versionsNone	ไม่มีเวอร์ชันก่อนหน้า
+fileInfo.versionsLoadFailed	โหลดเวอร์ชันไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
 fileInfo.versionRestore	กู้คืน…
 fileInfo.restoreTitle	กู้คืนเวอร์ชันนี้หรือไม่
 fileInfo.restoreMessage	ไฟล์จะกลับไปเป็นเหมือนเมื่อ %@ สิ่งที่ไฟล์มีอยู่ตอนนี้จะถูกเก็บไว้เป็นเวอร์ชันหนึ่ง
 fileInfo.restoreConfirm	กู้คืน
 fileInfo.sectionSharing	การแชร์
 fileInfo.notShared	ไม่มีลิงก์แชร์
+fileInfo.createLink	สร้างลิงก์
+fileInfo.newLink	ลิงก์ใหม่
+fileInfo.versionCurrent	ปัจจุบัน
+fileInfo.quickFavorite	รายการโปรด
 fileInfo.versionActions	การดำเนินการของเวอร์ชัน
 fileInfo.versionDownload	ดาวน์โหลด…
 fileInfo.versionSaveCopy	บันทึกเป็นสำเนา
@@ -994,14 +1091,14 @@ menu.copyPath	คัดลอกพาธ
 menu.recentFolders	โฟลเดอร์ล่าสุด
 menu.clearRecent	ล้างเมนู
 common.loading	กำลังโหลด…
-browse.quickLookUnavailable	ไม่มี Quick Look สำหรับไฟล์ชนิดนี้
-browse.quickLookTooLarge	ไฟล์นี้ใหญ่เกินไปสำหรับ Quick Look
 menu.zoomIn	ซูมเข้า
 menu.zoomOut	ซูมออก
 menu.zoomToFit	ซูมให้พอดี
 menu.quitTransfersTitle	ออกจาก NextExplorer หรือไม่
 menu.quitTransfersMessage	การอัปโหลดหรือการดาวน์โหลดยังดำเนินอยู่ การออกตอนนี้จะหยุดการทำงานเหล่านั้น
 menu.quitTransfersConfirm	ออก
+menu.toggleSidebar	แสดงหรือซ่อนแถบด้านข้าง
+menu.hideInspector	ซ่อนตัวตรวจสอบ
 media.play	เล่น
 media.pause	หยุดชั่วคราว
 media.position	ตำแหน่งการเล่น
@@ -1035,6 +1132,7 @@ login.addClientCertificate	เพิ่มใบรับรอง
 login.manageClientCertificate	จัดการใบรับรอง
 settings.clientCertificate	ใบรับรองไคลเอนต์
 settings.clientCertificateNone	ไม่มี
+login.clientCertificateAdded	เพิ่มใบรับรองแล้ว
 login.usingClientCertificate	กำลังใช้ใบรับรองไคลเอนต์ %@
 login.changeClientCertificate	เปลี่ยน
 login.ssoClientCertificateNote	การลงชื่อเข้าใช้ครั้งเดียวเปิดใน Safari ซึ่งใช้ใบรับรองไคลเอนต์ของแอปนี้ไม่ได้ เข้าสู่ระบบด้วยรหัสผ่านของคุณ หรือติดตั้งใบรับรองบนอุปกรณ์เครื่องนี้เพื่อใช้การลงชื่อเข้าใช้ครั้งเดียว
@@ -1112,17 +1210,24 @@ trashSettings.environmentNote	ค่าเริ่มต้นมาจาก T
 trashSettings.versionsEnvironmentNote	ค่าเริ่มต้นมาจาก VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE และ VERSIONS_SESSION_CHECKPOINT_MINUTES
 versionedFiles.refresh	รีเฟรช
 browse.actionAvailableOffline	ใช้งานแบบออฟไลน์ได้
+browse.actionKeepOffline	เก็บไว้ใช้ออฟไลน์
 browse.actionSaveToDevice	บันทึกลงอุปกรณ์
 previewToolbar.saveToDevice	บันทึกลงอุปกรณ์
 downloadQueue.savedToPhotos	บันทึกลงในรูปภาพแล้ว
 downloadQueue.savedToDevice	บันทึกลงในอุปกรณ์ของคุณแล้ว
 downloadQueue.photosAccessDenied	อนุญาตการเข้าถึงรูปภาพในการตั้งค่าเพื่อบันทึกรูปภาพและวิดีโอ
 downloadQueue.photosSaveFailed	ไม่สามารถเพิ่มลงในรูปภาพได้
+downloadQueue.summary	บันทึกแล้ว %1$lld จาก %2$lld
 tab.offline	ออฟไลน์
 offline.sectionSavedEarlier	ที่บันทึกไว้ก่อนหน้านี้
 offline.newFilesBadge	มีไฟล์ใหม่ใช้งานแบบออฟไลน์ได้
 search.onDevice	บนอุปกรณ์
 search.remote	ระยะไกล
+search.inOtherFolders	ในโฟลเดอร์อื่น
+search.volumes	วอลุ่ม
+search.noMatchesAnywhere	ไม่พบผลลัพธ์สำหรับ “%@” ในที่ใดเลย
+search.nothingInThisFolder	ไม่มีรายการที่ชื่อหรือมี “%@” ในโฟลเดอร์นี้
+search.showAllEverywhere	แสดงผลลัพธ์ทั้งหมดจากทุกที่
 offline.tabEmpty	ยังไม่มีสิ่งใดใช้งานแบบออฟไลน์ได้ เลือก “ใช้งานแบบออฟไลน์ได้” ที่ไฟล์หรือโฟลเดอร์
 offline.removeItemTitle	นำ “%@” ออกจากที่ใช้งานแบบออฟไลน์ได้ใช่ไหม
 offline.removeItemsTitle	นำ %lld รายการออกจากที่ใช้งานแบบออฟไลน์ได้ใช่ไหม
@@ -1140,7 +1245,10 @@ shareUpload.nameLabel	ชื่อไฟล์
 shareUpload.namesLabel	ชื่อไฟล์
 shareUpload.nameHint	ชื่อที่ใช้อัปโหลดไฟล์ นามสกุลไฟล์ยังคงเหมือนเดิม
 spotlight.placeholder	ค้นหาไฟล์และโฟลเดอร์
+spotlight.hintMove	เลื่อน
+spotlight.hintOpen	เปิด
 trash.title	ถังขยะ
+trash.searchPrompt	ค้นหาในถังขยะ
 trash.moveToTrash	ย้ายไปที่ถังขยะ
 trash.deletePermanently	ลบถาวร
 trash.deleteMessage#other	รายการจะไปที่ถังขยะ ซึ่งเก็บรายการที่ลบไว้ %lld วันเพื่อให้กู้คืนได้
@@ -1174,6 +1282,7 @@ trash.deletedByUnknown	ไม่ทราบ
 trash.deletedBy	ลบโดย %@
 trash.restore	กู้คืน
 trash.restoreTo	กู้คืนไปที่…
+trash.restoreToTitle	กู้คืนไปที่
 trash.restoreHere	กู้คืนที่นี่
 trash.restoreFolder	กู้คืนทั้งโฟลเดอร์
 trash.openLocation	เปิดตำแหน่งเดิม
@@ -1218,15 +1327,37 @@ trash.columnDeletedOn	วันที่ลบ
 trash.columnRemoved	ลบถาวร
 emptyState.dropHintFiles	คุณยังลากไฟล์มาที่นี่จากแอปไฟล์หรือรูปภาพได้
 emptyState.dropHintFinder	คุณยังลากไฟล์มาที่นี่จาก Finder ได้
+login.stepServer	เซิร์ฟเวอร์
+login.stepLogIn	เข้าสู่ระบบ
+login.stepCode	รหัส
+apiTokens.badgeExpired	หมดอายุแล้ว
+common.decrease	ลด
+common.increase	เพิ่ม
+common.moreInfo	ข้อมูลเพิ่มเติม
+common.retryFailed	ลองรายการที่ล้มเหลวอีกครั้ง
+common.clearFinished	ล้างรายการที่เสร็จแล้ว
+versionedFiles.pathHeader	เส้นทาง
+versionedFiles.versionsHeader	เวอร์ชัน
+fileInfo.sectionSelected	ที่เลือก
+fileInfo.selectionFootnote	การแชร์ เวอร์ชัน และสิทธิ์จะแสดงเมื่อเลือกรายการเดียว
+fileInfo.moreSelected	อีก %lld
+fileInfo.dateRange	%1$@ – %2$@
+browse.folderCount#other	%lld โฟลเดอร์
+browse.fileCount#other	%lld ไฟล์
+browse.contentSummary	%1$@, %2$@
 settings.rowDefaultSort	การเรียงเริ่มต้น
 settings.rowSortOrder	ลำดับ
-settings.defaultSortFooter	โฟลเดอร์ที่คุณยังไม่ได้เรียงจะเปิดตามลำดับนี้ โฟลเดอร์ที่คุณเรียงจะคงลำดับของตัวเองบนทุกอุปกรณ์ที่ลงชื่อเข้าใช้เซิร์ฟเวอร์นี้
+settings.defaultSortFooter	โฟลเดอร์ที่คุณยังไม่ได้เรียงจะเปิดตามลำดับนี้\nโฟลเดอร์ที่คุณเรียงจะคงลำดับของตัวเองบนทุกอุปกรณ์ที่ลงชื่อเข้าใช้เซิร์ฟเวอร์นี้
 settings.sectionSecurity	ความปลอดภัย
 settings.rowRequireSignIn	กำหนดให้ลงชื่อเข้าใช้
 lock.title	NextExplorer ถูกล็อก
 lock.subtitle	ลงชื่อเข้าใช้อีกครั้งเพื่อเปิดไฟล์ของคุณ
 lock.signIn	ลงชื่อเข้าใช้
 lock.otherAccount	นี่เป็นบัญชีอื่น ลงชื่อเข้าใช้เป็น %@ เพื่อปลดล็อก หรือออกจากระบบ
+lock.status	ล็อกอยู่
+lockedSettings.note	%@ ถูกล็อกอยู่ การตั้งค่าบัญชีและเซิร์ฟเวอร์จะกลับมาหลังจากคุณลงชื่อเข้าใช้อีกครั้ง
+lockedSettings.showLockScreen	แสดงหน้าจอล็อก
+lockedSettings.accountFooter	บัญชีนี้ถูกล็อกและเซสชันสิ้นสุดแล้ว ลงชื่อเข้าใช้อีกครั้งจากหน้าจอล็อกเพื่อดูการตั้งค่าของบัญชีและของเซิร์ฟเวอร์
 requireSignIn.footer	เมื่อคุณออกจากแอป บัญชีนี้จะถูกล็อกและเซสชันจะสิ้นสุด การปลดล็อกต้องลงชื่อเข้าใช้ใหม่ พร้อมกุญแจความปลอดภัยหากการลงชื่อเข้าใช้ของคุณต้องการ
 requireSignIn.sectionLock	ล็อก
 requireSignIn.appStart	เมื่อเปิดแอป
@@ -1239,6 +1370,50 @@ requireSignIn.keepOfflineFilesFooter	เมื่อปิด การล็อ
 shareUpload.locked	NextExplorer ถูกล็อก เปิดแอป ลงชื่อเข้าใช้อีกครั้ง แล้วแชร์ใหม่
 requireSignIn.navigationTitle	กำหนดให้ลงชื่อเข้าใช้
 requireSignIn.toggle	กำหนดให้ลงชื่อเข้าใช้
+
+# Mac empty state guides.
+emptyGuide.goToBrowse	ไปที่เรียกดู
+emptyGuide.favoritesTitle	โฟลเดอร์ที่อยู่ห่างแค่คลิกเดียว
+emptyGuide.favoritesBody	คลิกขวาที่โฟลเดอร์ในเรียกดูแล้วเลือก “%1$@”\nโฟลเดอร์จะแสดงที่นี่ และ “%2$@” ให้ชื่อ สี และไอคอนของตัวเอง
+emptyGuide.favoritesBodyTouch	แตะค้างที่โฟลเดอร์ในเรียกดูแล้วเลือก “%1$@”\nโฟลเดอร์จะแสดงที่นี่ และ “%2$@” ให้ชื่อ สี และไอคอนของตัวเอง
+emptyGuide.sharedTitle	แชร์ด้วยลิงก์
+emptyGuide.sharedBody	คลิกขวาที่ไฟล์หรือโฟลเดอร์ในเรียกดูแล้วเลือก “%@”\nลิงก์จะแสดงที่นี่ พร้อมผู้ที่เปิดได้และถึงเมื่อใด
+emptyGuide.sharedBodyTouch	แตะค้างที่ไฟล์หรือโฟลเดอร์ในเรียกดูแล้วเลือก “%@”\nลิงก์จะแสดงที่นี่ พร้อมผู้ที่เปิดได้และถึงเมื่อใด
+emptyGuide.sharedWithMeTitle	ยังไม่มีใครแชร์อะไรกับคุณ
+emptyGuide.offlineTitle	เก็บไฟล์ไว้ใน Mac เครื่องนี้
+emptyGuide.offlineTitleDevice	เก็บไฟล์ไว้ในอุปกรณ์นี้
+emptyGuide.offlineBody	คลิกขวาที่ไฟล์หรือโฟลเดอร์ใดก็ได้ในเรียกดูแล้วเลือก “%@”\nโฟลเดอร์จะได้รับไฟล์ใหม่ทุกครั้งที่แอปซิงค์\n\nไฟล์ที่ดาวน์โหลดแล้วเปิดได้แม้ไม่มีการเชื่อมต่อ
+emptyGuide.offlineBodyTouch	แตะค้างที่ไฟล์หรือโฟลเดอร์ใดก็ได้ในเรียกดูแล้วเลือก “%@”\nโฟลเดอร์จะได้รับไฟล์ใหม่ทุกครั้งที่แอปซิงค์\n\nไฟล์ที่ดาวน์โหลดแล้วเปิดได้แม้ไม่มีการเชื่อมต่อ
+emptyGuide.accessRulesTitle	ยังไม่มีกฎของโฟลเดอร์
+emptyGuide.accessRulesReadOnly	%@ให้เปิดโฟลเดอร์ได้แต่แก้ไขเนื้อหาไม่ได้
+emptyGuide.accessRulesHidden	%@จะนำโฟลเดอร์ออกจากทุกรายการและการค้นหา
+emptyGuide.readOnlyTitle	โฟลเดอร์นี้อ่านได้อย่างเดียว
+emptyGuide.readOnlyOpen	ไฟล์ที่เพิ่มที่นี่จะแสดงให้คุณเปิดและดาวน์โหลด
+emptyGuide.readOnlyOpenOnly	ไฟล์ที่เพิ่มที่นี่จะแสดงให้คุณเปิด
+emptyGuide.readOnlyLocked	การอัปโหลด สร้างโฟลเดอร์ เปลี่ยนชื่อ และลบ ถูกปิดสำหรับคุณที่นี่
+emptyGuide.openAccessRules	เปิด %@
+settings.groupTheme	ธีม
+settings.sectionFiles	ไฟล์
+settings.groupFileLists	รายการไฟล์
+settings.groupPreviews	ตัวอย่าง
+emptyGuide.trashTitle	ถังขยะว่างเปล่า
+emptyGuide.trashRestore	การกู้คืนจะนำรายการกลับไปที่เดิม หรือไปยังโฟลเดอร์ใดก็ได้ที่คุณเลือก
+emptyGuide.trashShareLinks	ลิงก์แชร์จะหยุดทำงานขณะที่ไฟล์อยู่ที่นี่\nการกู้คืนสามารถนำกลับมาได้
+emptyGuide.browseDropTitle	วางไฟล์ที่นี่เพื่ออัปโหลด
+emptyGuide.browseRootUnassignedTitle	ยังไม่ได้กำหนดวอลุ่ม
+emptyGuide.browseRootUnassignedBody	ผู้ดูแลระบบเป็นผู้กำหนดวอลุ่มให้คุณ\nลิงก์ที่ผู้อื่นแชร์กับคุณอยู่ในที่แชร์
+emptyGuide.goToShared	ไปที่ที่แชร์
+emptyGuide.browseRootNoVolumesTitle	เซิร์ฟเวอร์ไม่มีวอลุ่ม
+emptyGuide.browseRootVolumeFolders	แต่ละโฟลเดอร์ในไดเรกทอรีวอลุ่มของเซิร์ฟเวอร์จะแสดงที่นี่เป็นวอลุ่ม
+emptyGuide.browseRootAddFolder	เพิ่มโฟลเดอร์ที่ตำแหน่งนั้นบนเซิร์ฟเวอร์ แล้วเลือกรีเฟรช
+common.minimize	ย่อ
+emptyGuide.folderMissingTitle	ไม่มีโฟลเดอร์นี้ที่นี่
+emptyGuide.folderMissingBody	อาจถูกย้าย เปลี่ยนชื่อ หรือลบไปแล้ว หรือคุณไม่มีสิทธิ์เข้าถึง
+emptyGuide.serverProblemTitle	เซิร์ฟเวอร์พบปัญหา
+emptyGuide.serverProblemBody	เปิดโฟลเดอร์นี้ไม่ได้ในตอนนี้ เซิร์ฟเวอร์อาจไม่ว่างหรือกำลังรีสตาร์ต ลองอีกครั้งมักจะได้ผล
+emptyGuide.goBack	ย้อนกลับ
+emptyGuide.errorCode	ข้อผิดพลาด %lld
+browse.serverProblemFooter	เซิร์ฟเวอร์พบปัญหา
 settings.sectionFolders	โฟลเดอร์
 browse.actionOpenAtLaunch	เปิดเมื่อเริ่มแอป
 browse.actionStopOpeningAtLaunch	หยุดเปิดเมื่อเริ่มแอป

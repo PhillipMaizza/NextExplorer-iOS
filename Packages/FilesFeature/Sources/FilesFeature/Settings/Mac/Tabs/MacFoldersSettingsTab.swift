@@ -1,54 +1,70 @@
 #if os(macOS)
     import AppStorageKeys
     import ComposableArchitecture
-    import CoreModels
     import DesignSystem
     import Localization
     import SwiftUI
 
     private enum Metrics {
         static let pathIconSize: CGFloat = .iconSmall
-        static let textSpacing: CGFloat = .space2
     }
 
     struct MacFoldersSettingsTab: View {
-        let store: StoreOf<SettingsFeature>
+        var launchFolder: MacLaunchFolderRow?
 
         @AppStorage(AppStorageKeys.defaultSortOption) private var defaultSortOption = BrowseFeature.SortOption.name
         @AppStorage(AppStorageKeys.defaultSortDirection) private var defaultSortDirection = BrowseFeature
             .SortDirection.ascending
 
         var body: some View {
-            MacSettingsPane {
-                Section {
-                    Picker(L10n.Settings.rowDefaultSort, selection: $defaultSortOption) {
-                        ForEach(BrowseFeature.SortOption.allCases, id: \.self) { option in
-                            Text(option.title).tag(option)
+            MacFormPage {
+                VStack(alignment: .leading, spacing: .space8) {
+                    MacFormGroup(L10n.Settings.rowDefaultSort) {
+                        MacFormRow(L10n.Settings.rowDefaultSort) {
+                            MacPopup(
+                                L10n.Settings.rowDefaultSort,
+                                valueLabel: defaultSortOption.title,
+                                selection: $defaultSortOption
+                            ) {
+                                ForEach(BrowseFeature.SortOption.allCases, id: \.self) { option in
+                                    Text(option.title).tag(option)
+                                }
+                            }
+                        }
+                        MacFormRow(L10n.Settings.rowSortOrder) {
+                            MacPopup(
+                                L10n.Settings.rowSortOrder,
+                                valueLabel: defaultSortDirection.title,
+                                selection: $defaultSortDirection
+                            ) {
+                                ForEach(BrowseFeature.SortDirection.allCases, id: \.self) { direction in
+                                    Text(direction.title).tag(direction)
+                                }
+                            }
                         }
                     }
-                    Picker(L10n.Settings.rowSortOrder, selection: $defaultSortDirection) {
-                        ForEach(BrowseFeature.SortDirection.allCases, id: \.self) { direction in
-                            Text(direction.title).tag(direction)
-                        }
-                    }
-                } header: {
-                    Text(L10n.Settings.rowDefaultSort)
-                } footer: {
-                    MacSectionFooter(L10n.Settings.defaultSortFooter)
+                    MacFormFootnote(L10n.Settings.defaultSortFooter)
                 }
-                Section {
-                    MacLaunchFolderRow(
-                        path: store.launchFolder,
-                        account: L10n.Settings.launchFolderAccount(store.user.username),
-                        onChoose: { store.send(.launchFolderChooseTapped) },
-                        onClear: { store.send(.launchFolderClearTapped) }
-                    )
-                } header: {
-                    Text(L10n.Settings.rowOpensAtLaunch)
-                } footer: {
-                    MacSectionFooter(L10n.Settings.launchFolderFooterMac)
+                if let launchFolder {
+                    VStack(alignment: .leading, spacing: .space8) {
+                        MacFormGroup(L10n.Settings.rowOpensAtLaunch) {
+                            launchFolder
+                        }
+                        MacFormFootnote(L10n.Settings.launchFolderFooterMac)
+                    }
                 }
             }
+        }
+    }
+
+    extension MacFoldersSettingsTab {
+        init(store: StoreOf<SettingsFeature>) {
+            self.init(launchFolder: MacLaunchFolderRow(
+                path: store.launchFolder,
+                account: L10n.Settings.launchFolderAccount(store.user.username),
+                onChoose: { store.send(.launchFolderChooseTapped) },
+                onClear: { store.send(.launchFolderClearTapped) }
+            ))
         }
     }
 
@@ -58,23 +74,27 @@
         let onChoose: () -> Void
         let onClear: () -> Void
 
+        private var fullPath: String {
+            path.map(LaunchFolder.crumbs(of:)) ?? L10n.Settings.launchFolderTopLevel
+        }
+
         var body: some View {
-            VStack(alignment: .leading, spacing: .space8) {
-                HStack(spacing: .space8) {
-                    VStack(alignment: .leading, spacing: Metrics.textSpacing) {
-                        Text(L10n.ShareUpload.folderLabel)
-                        Text(account)
-                            .type(.body3(.regular), style: .secondary)
-                    }
-                    Spacer()
-                    Button(L10n.MacSettings.choose, action: onChoose)
-                    if path != nil {
-                        Button(L10n.Settings.launchFolderClear, action: onClear)
+            VStack(spacing: .zero) {
+                MacFormRow {
+                    MacFormRowTitle(title: L10n.ShareUpload.folderLabel, subtitle: account)
+                } control: {
+                    HStack(spacing: .space8) {
+                        Button(L10n.MacSettings.choose, action: onChoose)
+                            .buttonStyle(.macDS(.secondary, size: .small))
+                        if path != nil {
+                            Button(L10n.Settings.launchFolderClear, action: onClear)
+                                .buttonStyle(.macDS(.secondary, size: .small))
+                        }
                     }
                 }
                 Button(action: onChoose) {
                     HStack(spacing: .space8) {
-                        IconKit.folderFill
+                        IconKit.macFolder
                             .resizable()
                             .scaledToFit()
                             .foregroundStyle(Color.accent)
@@ -87,13 +107,15 @@
                     }
                     .padding(.horizontal, .space12)
                     .padding(.vertical, .space8)
-                    .background(.quaternary, in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
+                    .background(Color.macChrome, in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .help(path.map(LaunchFolder.crumbs(of:)) ?? L10n.Settings.launchFolderTopLevel)
+                .help(fullPath)
                 .accessibilityLabel(L10n.Settings.rowOpensAtLaunch)
-                .accessibilityValue(path.map(LaunchFolder.crumbs(of:)) ?? L10n.Settings.launchFolderTopLevel)
+                .accessibilityValue(fullPath)
+                .padding(.horizontal, .space16)
+                .padding(.bottom, .space12)
             }
         }
     }
@@ -103,17 +125,23 @@
             .previewCanvas(.settingsPane)
     }
 
-    #Preview("Launch folder, long path and top level") {
-        Form {
-            MacLaunchFolderRow(
-                path: "Files/08 Nested Navigation/Level 1/Level 2/Level 3/Level 4",
-                account: "For demo on this server",
-                onChoose: {},
-                onClear: {}
-            )
-            MacLaunchFolderRow(path: nil, account: "For demo on this server", onChoose: {}, onClear: {})
+    #Preview("Folders, signed out") {
+        MacFoldersSettingsTab()
+            .previewCanvas(.settingsPane)
+    }
+
+    #Preview("Opens at Launch, long path and top level") {
+        MacFormPage {
+            MacFormGroup(L10n.Settings.rowOpensAtLaunch) {
+                MacLaunchFolderRow(
+                    path: "Files/08 Nested Navigation/Level 1/Level 2/Level 3/Level 4",
+                    account: "For demo on this server",
+                    onChoose: {},
+                    onClear: {}
+                )
+                MacLaunchFolderRow(path: nil, account: "For demo on this server", onChoose: {}, onClear: {})
+            }
         }
-        .formStyle(.grouped)
-        .frame(width: 560)
+        .previewCanvas(.settingsPane)
     }
 #endif

@@ -108,6 +108,7 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
         await store.send(.offlineManage(.delegate(.changed)))
         await store.receive(\.offline.pinnedRootsRemoved)
         await store.receive(\.browse.offlineAvailabilityChanged)
+        await store.receive(\.sharedBrowse.offlineAvailabilityChanged)
         await store.receive(\.favorites.offlineAvailabilityChanged)
         await store.receive(\.downloads.offlineAvailabilityChanged)
         await store.receive(\.browse.root.computeOfflineAvailability)
@@ -183,6 +184,25 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
 
             await store.send(.deviceExportFinished(didSave: false)) {
                 $0.pendingExportURLs = []
+            }
+            #expect(discarded.value == [staged])
+        }
+
+        @Test
+        func stagedFilesForTheShareSheetOpenItAndAreDroppedWhenItCloses() async {
+            let staged = URL(fileURLWithPath: Constants.stagedPath)
+            let discarded = LockIsolated<[URL]>([])
+            let store = makeStore {
+                $0.deviceSaver.discard = { urls in discarded.withValue { $0 += urls } }
+            }
+            var summary = DownloadQueueFeature.FinishSummary(savedCount: 1, failedCount: 0)
+            summary.shareURLs = [staged]
+
+            await store.send(.downloadQueue(.delegate(.queueFinished(summary)))) {
+                $0.pendingShare = KeptFilesShare(urls: [staged])
+            }
+            await store.send(.deviceShareFinished) {
+                $0.pendingShare = nil
             }
             #expect(discarded.value == [staged])
         }

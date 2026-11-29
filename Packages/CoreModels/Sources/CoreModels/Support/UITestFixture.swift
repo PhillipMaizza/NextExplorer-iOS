@@ -111,6 +111,8 @@
 
             /// The files the mocked search finds whatever was typed.
             public static let searchFixtures: Set<File> = [.quarterlyReport, .meetingNotes, .beach, .archiveNotes]
+
+            public static let archiveEntries: [File] = [.index, .styles, .script]
         }
 
         /// Files generated in bulk, named by number.

@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import Foundation
 import Localization
 import NetworkClient
@@ -32,6 +33,7 @@ public struct MainTabFeature {
         /// switch.
         public var recentFolders: [String] = []
         public var browse: BrowseTabFeature.State
+        public var sharedBrowse: BrowseTabFeature.State
         public var favorites: FavoritesFeature.State
         public var shared: SharedFeature.State
         public var downloads = OfflineTabFeature.State()
@@ -55,19 +57,20 @@ public struct MainTabFeature {
         public var uploadToast: UploadToast?
         /// The "saved to Downloads" confirmation once the download queue drains.
         public var downloadToast: String?
+        public var signedOutNotice: String?
         @Shared(.inMemory(LaunchFolder.sharedKey)) public var launchFolder: String?
         public var launchFolderNotice: String?
         /// iPhone and iPad: staged files waiting for the Save to Files panel.
         public var pendingExportURLs: [URL] = []
+        var pendingShare: KeptFilesShare?
         #if os(macOS)
             /// Where the last Mac save landed, revealed by the confirmation's Show in Finder.
             public var lastSavedDownloadURL: URL?
-            /// The latest folder change, for the extra Browse windows to reload.
-            public var folderWindowSync = FolderWindowSync()
         #endif
 
         public init(serverURL: URL, user: User, launchFolder: String? = nil) {
-            browse = BrowseTabFeature.State(serverURL: serverURL, launchFolder: launchFolder)
+            browse = BrowseTabFeature.State(serverURL: serverURL, isAdmin: user.isAdmin, launchFolder: launchFolder)
+            sharedBrowse = BrowseTabFeature.State(serverURL: serverURL, isAdmin: user.isAdmin, showsRoot: false)
             favorites = FavoritesFeature.State(serverURL: serverURL)
             downloads = OfflineTabFeature.State(serverURL: serverURL)
             shared = SharedFeature.State(serverURL: serverURL)
@@ -96,10 +99,32 @@ public struct MainTabFeature {
         var currentBrowseDirectory: String {
             browse.path.last?.directoryPath ?? browse.root.directoryPath
         }
+
+        var isBrowsingReceivedShare: Bool {
+            selectedTab == .shared && !sharedBrowse.path.isEmpty
+        }
+
+        var visibleFolderPath: String? {
+            switch selectedTab {
+            case .browse: currentBrowseDirectory
+            case .shared: sharedBrowse.path.last?.directoryPath
+            case .favorites, .downloads, .settings, .trash: nil
+            }
+        }
+
+        var visibleFailureGuide: ListGuide? {
+            switch selectedTab {
+            case .browse: browse.visibleFolder.failureGuide
+            case .shared: sharedBrowse.path.last?.failureGuide
+            case .favorites: favorites.path.last?.failureGuide
+            case .downloads, .settings, .trash: nil
+            }
+        }
     }
 
     public enum Action: Sendable {
         case tabSelected(Tab)
+        case sharedWithMeRequested
         /// Mac menu bar commands: refresh whatever the selected tab shows, and create a folder
         /// in the visible Browse folder (only while Browse is the selected tab).
         case refreshSelectedTab
@@ -120,11 +145,6 @@ public struct MainTabFeature {
         case spotlightOpened
         case spotlight(PresentationAction<SpotlightFeature.Action>)
         case recentFoldersCleared
-        #if os(macOS)
-            /// An extra Browse window changed these folders; the main window and the other
-            /// windows reload what they show of them.
-            case folderWindowChanged(FolderContentsChange, origin: UUID)
-        #endif
         /// Sent when the scene becomes active again after being backgrounded: `BrowseTabFeature`
         /// refetches the current folder and every pushed subfolder, since `BrowseFeature.onAppear`
         /// deliberately no ops once a folder already has items loaded.
@@ -137,6 +157,7 @@ public struct MainTabFeature {
         /// banners clear and they show live data without a manual pull.
         case connectivityRestored
         case browse(BrowseTabFeature.Action)
+        case sharedBrowse(BrowseTabFeature.Action)
         case favorites(FavoritesFeature.Action)
         case shared(SharedFeature.Action)
         case downloads(OfflineTabFeature.Action)
@@ -150,8 +171,12 @@ public struct MainTabFeature {
         case dismissUploadToast
         case openDownloadsTab
         case dismissDownloadToast
+        case accountsSignedOut([String])
+        case signedOutNoticeDismissed
+        case signedOutAddAccountTapped
         /// The Save to Files panel closed; `didSave` is false when the user cancelled it.
         case deviceExportFinished(didSave: Bool)
+        case deviceShareFinished
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -182,6 +207,7 @@ public struct MainTabFeature {
         #if os(macOS)
             switch action {
             case .browse(.path(.popFrom)): selectedTab != .browse
+            case .sharedBrowse(.path(.popFrom)): selectedTab != .shared
             case .favorites(.path(.popFrom)): selectedTab != .favorites
             default: false
             }
@@ -199,11 +225,15 @@ public struct MainTabFeature {
             let favorites = Scope<State, Action, FavoritesFeature>(state: \.favorites, action: \.favorites) {
                 FavoritesFeature()
             }
+            let sharedBrowse = Scope<State, Action, BrowseTabFeature>(state: \.sharedBrowse, action: \.sharedBrowse) {
+                BrowseTabFeature()
+            }
             Reduce { state, action in
                 guard !Self.isSectionTeardownPop(action, selectedTab: state.selectedTab) else { return .none }
                 return .merge(
                     browse._reduce(into: &state, action: action),
-                    favorites._reduce(into: &state, action: action)
+                    favorites._reduce(into: &state, action: action),
+                    sharedBrowse._reduce(into: &state, action: action)
                 )
             }
             Scope(state: \.shared, action: \.shared) {
@@ -234,7 +264,38 @@ public struct MainTabFeature {
                 switch action {
                 case let .tabSelected(tab):
                     state.selectedTab = tab
-                    return tab == .trash ? Self.refreshTrashIfLoaded(state) : .none
+                    switch tab {
+                    case .trash: return Self.refreshTrashIfLoaded(state)
+                    case .shared where state.shared.phase.hasLoaded:
+                        return .send(.shared(.segmentChanged(state.shared.segment)))
+                    default: return .none
+                    }
+
+                case .sharedWithMeRequested:
+                    state.selectedTab = .shared
+                    state.sharedBrowse.path.removeAll()
+                    return .send(.shared(.segmentChanged(.withMe)))
+
+                case .refreshSelectedTab where state.isBrowsingReceivedShare:
+                    return .send(.sharedBrowse(.refreshVisibleFolder))
+
+                case .newFolderRequested where state.isBrowsingReceivedShare:
+                    return .send(.sharedBrowse(.newFolderInVisibleFolder))
+
+                case .newFileRequested where state.isBrowsingReceivedShare:
+                    return .send(.sharedBrowse(.newFileInVisibleFolder))
+
+                case let .folderCommandRequested(command) where state.isBrowsingReceivedShare:
+                    return .send(.sharedBrowse(.commandInVisibleFolder(command)))
+
+                case .backRequested where state.isBrowsingReceivedShare:
+                    return .send(.sharedBrowse(.goBack))
+
+                case .forwardRequested where state.selectedTab == .shared && state.sharedBrowse.canGoForward:
+                    return .send(.sharedBrowse(.goForward))
+
+                case .enclosingFolderRequested where state.isBrowsingReceivedShare:
+                    return .send(.sharedBrowse(.goToEnclosingFolder))
 
                 case .refreshSelectedTab:
                     switch state.selectedTab {
@@ -262,7 +323,8 @@ public struct MainTabFeature {
                     switch state.selectedTab {
                     case .browse: return .send(.browse(.goBack))
                     case .favorites: return .send(.favorites(.goBack))
-                    case .shared, .downloads, .settings, .trash: return .none
+                    case .trash: return Self.trashFolderUp(state)
+                    case .shared, .downloads, .settings: return .none
                     }
 
                 case .forwardRequested:
@@ -283,8 +345,11 @@ public struct MainTabFeature {
                 case let .goToFolderRequested(rawPath):
                     state.isGoToFolderPresented = false
                     guard let path = Self.goToFolderPath(rawPath) else { return .none }
+                    guard ReceivedShareSpace.shareRoot(of: path) == nil else {
+                        return Self.open(path, title: (path as NSString).lastPathComponent, in: &state)
+                    }
                     state.selectedTab = .browse
-                    return .send(.browse(.navigateToDirectory(path: path, title: (path as NSString).lastPathComponent)))
+                    return .send(.browse(.goToPath(path)))
 
                 case .spotlightToggled where state.spotlight != nil:
                     state.spotlight = nil
@@ -319,7 +384,8 @@ public struct MainTabFeature {
                     switch state.selectedTab {
                     case .browse: return .send(.browse(.goToEnclosingFolder))
                     case .favorites: return .send(.favorites(.goToEnclosingFolder))
-                    case .shared, .downloads, .settings, .trash: return .none
+                    case .trash: return Self.trashFolderUp(state)
+                    case .shared, .downloads, .settings: return .none
                     }
 
                 case .sharedFilesArrived:
@@ -330,16 +396,20 @@ public struct MainTabFeature {
                     return .send(.browse(.receiveSharedFiles(urls)))
 
                 case let .browse(.delegate(.uploadRequested(files))),
+                     let .sharedBrowse(.delegate(.uploadRequested(files))),
                      let .favorites(.delegate(.uploadRequested(files))),
                      let .downloads(.delegate(.uploadRequested(files))):
                     return .send(.uploads(.enqueue(files)))
 
                 case let .browse(.delegate(.downloadRequested(items))),
+                     let .shared(.delegate(.downloadRequested(items))),
+                     let .sharedBrowse(.delegate(.downloadRequested(items))),
                      let .favorites(.delegate(.downloadRequested(items))),
                      let .downloads(.delegate(.downloadRequested(items))):
                     return .send(.downloadQueue(.enqueue(items)))
 
                 case let .browse(.delegate(.saveRequested(requests))),
+                     let .sharedBrowse(.delegate(.saveRequested(requests))),
                      let .favorites(.delegate(.saveRequested(requests))),
                      let .downloads(.delegate(.saveRequested(requests))):
                     return .send(.downloadQueue(.enqueueSaves(requests)))
@@ -348,6 +418,7 @@ public struct MainTabFeature {
                     return .merge(
                         .send(.downloads(.refreshButtonTapped)),
                         .send(.browse(.offlineAvailabilityChanged)),
+                        .send(.sharedBrowse(.offlineAvailabilityChanged)),
                         .send(.favorites(.offlineAvailabilityChanged)),
                         .send(.downloads(.offlineAvailabilityChanged))
                     )
@@ -383,12 +454,25 @@ public struct MainTabFeature {
                     state.downloadToast = nil
                     return .none
 
+                case let .accountsSignedOut(names):
+                    state.signedOutNotice = L10n.Error.accountsSignedOut(names.formatted(.list(type: .and)))
+                    return .none
+
+                case .signedOutNoticeDismissed:
+                    state.signedOutNotice = nil
+                    return .none
+
+                case .signedOutAddAccountTapped:
+                    state.signedOutNotice = nil
+                    return .send(.delegate(.addAccountRequested))
+
                 case let .uploads(.delegate(.queueFinished(summary))):
                     // Refetch only the folders an upload actually landed in, and only where they
                     // are on screen: `refreshDirectory` does nothing for a path nothing is showing.
                     var effects: [Effect<Action>] = []
                     for path in summary.changedPaths {
                         effects.append(.send(.browse(.refreshDirectory(path: path))))
+                        effects.append(.send(.sharedBrowse(.refreshDirectory(path: path))))
                         effects.append(.send(.favorites(.refreshDirectory(path: path))))
                     }
                     // Failures are surfaced by the persistent failed bar (with its own Retry), so
@@ -397,8 +481,7 @@ public struct MainTabFeature {
                         let message = summary.uploadedCount == 1
                             ? L10n.Uploads.complete
                             : L10n.Uploads.completeMany(summary.uploadedCount)
-                        let alreadyThere = state.selectedTab == .browse
-                            && summary.lastDestination == state.currentBrowseDirectory
+                        let alreadyThere = summary.lastDestination == state.visibleFolderPath
                         state.uploadToast = UploadToast(
                             message: message,
                             openDestination: alreadyThere ? nil : summary.lastDestination
@@ -411,11 +494,10 @@ public struct MainTabFeature {
 
                 case let .openUploadedLocation(destination):
                     state.uploadToast = nil
-                    state.selectedTab = .browse
                     let title = destination.isEmpty
                         ? L10n.Browse.navigationTitle
                         : (destination as NSString).lastPathComponent
-                    return .send(.browse(.navigateToDirectory(path: destination, title: title)))
+                    return Self.open(destination, title: title, in: &state)
 
                 case .dismissUploadToast:
                     state.uploadToast = nil
@@ -424,6 +506,7 @@ public struct MainTabFeature {
                 case .appBecameActive:
                     return .merge(
                         .send(.browse(.syncPathStack)),
+                        .send(.sharedBrowse(.syncPathStack)),
                         .send(.favorites(.syncPathStack)),
                         .send(.uploads(.appResumed)),
                         .send(.settings(.loadPreferences)),
@@ -475,6 +558,7 @@ public struct MainTabFeature {
                     // the Favorites tab keeps its "saved copy" banner after the connection is back.
                     return .merge(
                         .send(.browse(.syncPathStack)),
+                        .send(.sharedBrowse(.syncPathStack)),
                         .send(.favorites(.refreshButtonTapped)),
                         .send(.favorites(.syncPathStack)),
                         .send(.shared(.refreshRequested)),
@@ -484,15 +568,19 @@ public struct MainTabFeature {
                     )
 
                 case .browse(.delegate(.favoritesChanged)),
+                     .sharedBrowse(.delegate(.favoritesChanged)),
                      .favorites(.delegate(.favoritesChanged)),
                      .downloads(.delegate(.favoritesChanged)):
                     return .send(.favorites(.refreshButtonTapped))
 
-                case .browse(.delegate(.openDownloadsTapped)), .favorites(.delegate(.openDownloadsTapped)):
+                case .browse(.delegate(.openDownloadsTapped)),
+                     .sharedBrowse(.delegate(.openDownloadsTapped)),
+                     .favorites(.delegate(.openDownloadsTapped)):
                     state.selectedTab = .downloads
                     return .send(.downloads(.refreshButtonTapped))
 
                 case .browse(.delegate(.openTrashTapped)),
+                     .sharedBrowse(.delegate(.openTrashTapped)),
                      .favorites(.delegate(.openTrashTapped)),
                      .downloads(.delegate(.openTrashTapped)):
                     #if os(macOS)
@@ -507,8 +595,15 @@ public struct MainTabFeature {
                     return .send(.browse(.syncPathStack))
 
                 case let .trash(.delegate(.openPath(path, title))):
-                    state.selectedTab = .browse
-                    return .send(.browse(.navigateToDirectory(path: path, title: title)))
+                    return Self.open(path, title: title, in: &state)
+
+                case .browse(.delegate(.openSharedWithMe)), .sharedBrowse(.delegate(.openSharedWithMe)):
+                    return .send(.sharedWithMeRequested)
+
+                case let .shared(.delegate(.openFolder(path, title))),
+                     let .sharedBrowse(.delegate(.openOutsideShare(path, title))),
+                     let .browse(.delegate(.openOutsideShare(path, title))):
+                    return Self.open(path, title: title, in: &state)
 
                 case .browse(.delegate(.launchFolderMissing)):
                     guard let missing = state.launchFolder else { return .none }
@@ -521,9 +616,11 @@ public struct MainTabFeature {
                     )
 
                 case .browse(.delegate(.goToSharedTab)),
+                     .sharedBrowse(.delegate(.goToSharedTab)),
                      .favorites(.delegate(.goToSharedTab)),
                      .downloads(.delegate(.goToSharedTab)):
                     state.selectedTab = .shared
+                    state.shared.segment = .byMe
                     return .send(.shared(.refreshRequested))
 
                 case .settings(.delegate(.signOutButtonTapped)):
@@ -551,6 +648,9 @@ public struct MainTabFeature {
                 case .settings(.delegate(.cancelOfflineDownload)):
                     return .send(.offline(.cancelTapped))
 
+                case .settings(.delegate(.openDownloadQueue)):
+                    return .send(.downloadQueue(.barTapped))
+
                 case .settings(.delegate(.resyncOffline)):
                     return .send(.offline(.resyncTapped))
 
@@ -564,18 +664,9 @@ public struct MainTabFeature {
                     state.recentFolders = []
                     return .none
 
-                #if os(macOS)
-                    case let .folderWindowChanged(change, origin):
-                        state.folderWindowSync.broadcast(change, from: origin)
-                        return .merge(
-                            BrowseTabFeature.refresh(for: change).map(Action.browse),
-                            FavoritesFeature.refresh(for: change).map(Action.favorites)
-                        )
-                #endif
-
-                case .browse, .favorites, .shared, .downloads, .settings, .trash, .uploads, .downloadQueue, .offline,
-                     .offlineManage, .delegate,
-                     .deviceExportFinished:
+                case .browse, .sharedBrowse, .favorites, .shared, .downloads, .settings, .trash, .uploads,
+                     .downloadQueue, .offline, .offlineManage, .delegate,
+                     .deviceExportFinished, .deviceShareFinished:
                     return .none
                 }
             }
@@ -598,6 +689,7 @@ public struct MainTabFeature {
                     return .merge(
                         .send(.offline(.pinnedRootsRemoved)),
                         .send(.browse(.offlineAvailabilityChanged)),
+                        .send(.sharedBrowse(.offlineAvailabilityChanged)),
                         .send(.favorites(.offlineAvailabilityChanged)),
                         .send(.downloads(.offlineAvailabilityChanged))
                     )
@@ -609,11 +701,17 @@ public struct MainTabFeature {
                         state.downloadToast = L10n.DownloadQueue.savedToDevice
                     }
                     return .none
+                case .deviceShareFinished:
+                    deviceSaver.discard(state.pendingShare?.urls ?? [])
+                    state.pendingShare = nil
+                    return .none
                 case let .browse(.delegate(.offlinePinRequested(items))),
+                     let .sharedBrowse(.delegate(.offlinePinRequested(items))),
                      let .favorites(.delegate(.offlinePinRequested(items))),
                      let .downloads(.delegate(.offlinePinRequested(items))):
                     return .send(.offline(.startDownload(items)))
                 case let .browse(.delegate(.offlineUnpinRequested(path))),
+                     let .sharedBrowse(.delegate(.offlineUnpinRequested(path))),
                      let .favorites(.delegate(.offlineUnpinRequested(path))),
                      let .downloads(.delegate(.offlineUnpinRequested(path))):
                     return .send(.offline(.unpinTapped(path: path)))
@@ -623,7 +721,7 @@ public struct MainTabFeature {
             }
             #if os(macOS)
                 Reduce { state, action in
-                    Self.syncFolderWindows(&state, after: action)
+                    Self.syncSections(after: action, in: state)
                 }
             #endif
         }
@@ -641,7 +739,7 @@ public struct MainTabFeature {
         }
         .onChange(of: \.browse.currentDirectoryPath) { _, path in
             Reduce { state, _ in
-                guard !path.isEmpty else { return .none }
+                guard !path.isEmpty, ReceivedShareSpace.shareRoot(of: path) == nil else { return .none }
                 state.recentFolders.removeAll { $0 == path }
                 state.recentFolders.insert(path, at: 0)
                 state.recentFolders = Array(state.recentFolders.prefix(Self.recentFoldersLimit))
@@ -659,9 +757,12 @@ public struct MainTabFeature {
         #if os(macOS)
             return .none
         #else
+            if !summary.shareURLs.isEmpty {
+                state.pendingShare = KeptFilesShare(urls: (state.pendingShare?.urls ?? []) + summary.shareURLs)
+            }
             if !summary.exportURLs.isEmpty {
                 state.pendingExportURLs += summary.exportURLs
-            } else if summary.failedCount == 0, summary.photosCount > 0 {
+            } else if summary.shareURLs.isEmpty, summary.failedCount == 0, summary.photosCount > 0 {
                 state.downloadToast = L10n.DownloadQueue.savedToPhotos
             }
             return .none
@@ -688,8 +789,22 @@ public struct MainTabFeature {
         }
     }
 
+    static func trashFolderUp(_ state: State) -> Effect<Action> {
+        guard let folder = state.trash.folder else { return .none }
+        return .send(.trash(.folder(folder.canGoUp ? .presented(.upTapped) : .dismiss)))
+    }
+
     static func refreshTrashIfLoaded(_ state: State) -> Effect<Action> {
         state.trash.phase.hasLoaded ? .send(.trash(.refreshPulled)) : .none
+    }
+
+    static func open(_ path: String, title: String, in state: inout State) -> Effect<Action> {
+        guard ReceivedShareSpace.shareRoot(of: path) != nil else {
+            state.selectedTab = .browse
+            return .send(.browse(.navigateToDirectory(path: path, title: title)))
+        }
+        state.selectedTab = .shared
+        return .send(.sharedBrowse(.navigateToDirectory(path: path, title: title)))
     }
 
     /// As many as Finder's Recent Folders menu keeps by default.
@@ -716,6 +831,37 @@ extension OfflineDownloadProgress.Phase {
         switch self {
         case .preparing, .downloading, .failed: true
         case .idle, .completed, .waitingForNetwork: false
+        }
+    }
+}
+
+extension MainTabFeature.State {
+    var canGoBack: Bool {
+        switch selectedTab {
+        case .browse: browse.canGoBackFromScreen
+        case .favorites: favorites.canGoBack
+        case .trash: trash.folder != nil
+        case .shared: sharedBrowse.canGoBack
+        case .downloads, .settings: false
+        }
+    }
+
+    var canGoUp: Bool {
+        switch selectedTab {
+        case .browse: browse.trash == nil && browse.canGoBack
+        case .favorites: favorites.canGoBack
+        case .trash: trash.folder != nil
+        case .shared: sharedBrowse.canGoBack
+        case .downloads, .settings: false
+        }
+    }
+
+    var canGoForward: Bool {
+        switch selectedTab {
+        case .browse: browse.canGoForward
+        case .favorites: favorites.canGoForward
+        case .shared: sharedBrowse.canGoForward
+        case .downloads, .settings, .trash: false
         }
     }
 }

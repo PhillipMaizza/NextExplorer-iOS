@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import Localization
 import SwiftUI
 
 /// Search hits and browse rows share an `id` scheme (`path/name`), so `searchResultTapped`
@@ -109,7 +110,8 @@ struct BrowseSearchFooter: View {
     var body: some View {
         SearchStatusFooter(
             message: Self.message(store),
-            canShowMore: store.canShowMoreSearchResults && store.searchPhase != .loading,
+            canShowMore: store.canShowMoreSearchResults && store.searchPhase != .loading
+                && !store.isSearchingMyFilesAndVolumes,
             onShowMore: { store.send(.searchShowMoreTapped) },
             onSearchEverywhere: Self
                 .canOfferWiderSearch(store) ? { store.send(.searchScopeChanged(.everywhere)) } : nil,
@@ -125,13 +127,47 @@ struct BrowseSearchFooter: View {
         SearchStatusFooter.message(
             failure: store.searchFailureMessage,
             isTooShort: store.isSearchTermTooShort,
-            shortfall: store.searchShortfall
+            shortfall: store.isSearchingMyFilesAndVolumes && store.searchShortfall != .stoppedEarly
+                ? nil
+                : store.searchShortfall
         )
     }
 
     /// A search in a folder can be widened to everywhere, unless the term is too short for the
     /// server to search at all.
     private static func canOfferWiderSearch(_ store: StoreOf<BrowseFeature>) -> Bool {
-        store.canWidenSearch && !store.isSearchTermTooShort
+        store.canWidenSearch && !store.isSearchTermTooShort && store.displayedSearchResults?.isEmpty == false
+    }
+}
+
+struct BrowseSearchLaneHeader: View {
+    let lane: SearchLane
+
+    var body: some View {
+        HStack(spacing: .space8) {
+            DSFieldLabel(lane.title)
+                .accessibilityAddTraits(.isHeader)
+            if !lane.rows.isEmpty {
+                Text(lane.rows.count.formatted())
+                    .type(.body3(.semibold), style: .secondary)
+            }
+            Spacer(minLength: .space8)
+            if let failure = lane.phase.errorMessage {
+                Text(failure)
+                    .type(.caption(.regular), style: .error)
+                    .lineLimit(1)
+                if let onRetry = lane.onRetry {
+                    Button(L10n.Common.retry, action: onRetry)
+                        .type(.body3(.semibold), style: .link)
+                        .buttonStyle(.borderless)
+                }
+            } else if lane.phase == .loading {
+                DSSpinner(size: .small)
+            } else if let onShowMore = lane.onShowMore {
+                Button(L10n.Browse.searchShowMore, action: onShowMore)
+                    .type(.body3(.semibold), style: .link)
+                    .buttonStyle(.borderless)
+            }
+        }
     }
 }

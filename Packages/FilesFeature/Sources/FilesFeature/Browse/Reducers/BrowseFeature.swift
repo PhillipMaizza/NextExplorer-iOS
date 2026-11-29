@@ -25,9 +25,9 @@ public struct BrowseFeature {
         public var directoryPath: String
         public var title: String
         public var items: IdentifiedArrayOf<FileItem> = []
-        /// A file a search sent the user to: selected, scrolled to and opened once the listing holds it.
-        var revealItemID: FileItem.ID?
-        /// The row the Mac table scrolls into view, set when `revealItemID` lands in the listing.
+        /// An item a search sent the user to: selected and scrolled to once the listing holds it, opened when asked.
+        var reveal: BrowseReveal?
+        /// The row the Mac table scrolls into view, set when `reveal` lands in the listing.
         var scrollTargetID: FileItem.ID?
         public var favoritePaths: Set<String> = []
         /// A favorites answer has landed. Until then `favoritePaths` says nothing, and toggling a star
@@ -58,19 +58,36 @@ public struct BrowseFeature {
         public var isPersonalSpaceEnabled = false
         /// The server has a trash (any server since mid September 2026): the root offers a Trash row.
         public var isTrashAvailable = false
+        public var isUserVolumesEnabled = false
+        var isVersionsEnabled = false
+        #if os(iOS)
+            var versionsItem: FileItem?
+        #endif
+        @Shared(.inMemory(AccountRole.isAdminSharedKey)) public var isAdmin = false
+        var archiveExtensions: [String] = []
         /// How far the server's folder size index goes, from its last features answer (kept on disk so
         /// a pushed folder knows without asking). Folder rows show a size only while this is not `.off`.
         public var folderSizeMode: FolderSizeMode = .off
         /// The size to show for each folder in this listing, by item id. Only folders the server has
         /// counted are here, and it is empty while the feature is off.
         public var folderSizes: [FileItem.ID: Int64] = [:]
+        public var excludedFolderSizeIDs: Set<FileItem.ID> = []
+        public var refusedFolderSizeRefreshIDs: Set<FileItem.ID> = []
+
+        public func offersFolderSizeRefresh(_ item: FileItem) -> Bool {
+            item.isDirectory && folderSizeMode != .off
+                && !excludedFolderSizeIDs.contains(item.id) && !refusedFolderSizeRefreshIDs.contains(item.id)
+        }
+
         /// Folders whose rescan was asked for and is still being read back.
         var refreshingFolderSizeIDs: Set<FileItem.ID> = []
         public var access: FileAccess?
+        public var shareName: String?
         /// The folder listing load lifecycle. `phase.hasLoaded` flips true the first time a
         /// browse response lands (success or failure), so the view shows the loading skeleton
         /// rather than the empty state until then; `phase.errorMessage` carries a failed load.
         public var phase: DataPhase = .idle
+        var listingFailure: ListingFailure?
         /// `.cached` while the listing on screen is an offline copy; back to `.live` as soon as
         /// a fresh fetch lands. Drives the "showing saved copy" banner.
         public var dataSource: DataSource = .live
@@ -82,6 +99,25 @@ public struct BrowseFeature {
         public var createdFolderIDs: Set<FileItem.ID> = []
         public var searchQuery = ""
         public var searchScope: SearchScope = .thisFolder
+        public var elsewherePhase: DataPhase = .idle
+        public var elsewhereResults: [SearchResultItem] = []
+
+        public var isShowingElsewhereResults: Bool {
+            elsewherePhase == .loaded && !elsewhereResults.isEmpty
+        }
+
+        var volumeSearch = VolumeSearch()
+
+        func searchHit(id: String) -> SearchResultItem? {
+            searchResults?[id: id]
+                ?? elsewhereResults.first { $0.id == id }
+                ?? volumeSearch.results.first { $0.id == id }
+        }
+
+        public var isSearchingMyFilesAndVolumes: Bool {
+            effectiveSearchScope == .everywhere
+                && directoryPath.split(separator: "/").first.map(String.init) == PersonalSpace.rootPath
+        }
 
         /// How far below the root this folder sits: 0 at the root, 1 for a top level location.
         var folderDepth: Int {
@@ -100,7 +136,10 @@ public struct BrowseFeature {
 
         /// The folder a search runs from: the root everywhere, this folder otherwise.
         var searchBasePath: String {
-            effectiveSearchScope == .everywhere ? "" : directoryPath
+            if isSearchingMyFilesAndVolumes {
+                return PersonalSpace.rootPath
+            }
+            return effectiveSearchScope == .everywhere ? "" : directoryPath
         }
 
         public var searchResults: IdentifiedArrayOf<SearchResultItem>?
@@ -229,6 +268,8 @@ public struct BrowseFeature {
         /// Items the trash refused during the last delete, still on disk. Non empty puts up the
         /// prompt that offers to delete them for good.
         public var keptDeletes: [KeptDelete] = []
+        public var archivePasswordPrompt: ArchivePasswordPrompt?
+        public var bulkDownloadChoice: [FileItem]?
         /// Set after a delete sent anything to the trash; becomes a toast that opens the trash.
         public var trashNotice: MovedToTrashNotice?
         /// Drives a persistent progress toast: `nil` when no extract/compress/download is
@@ -249,6 +290,11 @@ public struct BrowseFeature {
         /// The `GET /api/metadata/*` load lifecycle for the Get Info sheet; `infoErrorMessage` is
         /// derived from it.
         public var infoPhase: DataPhase = .idle
+        public var isInfoShowingSelection = false
+
+        public var isInspectorOpen: Bool {
+            infoItem != nil || isInfoShowingSelection
+        }
 
         public var infoErrorMessage: String? {
             infoPhase.errorMessage
@@ -435,16 +481,46 @@ public struct BrowseFeature {
             SearchResultSections(displayedSearchResults.map(Array.init) ?? [], onDeviceIDs: searchOnDeviceIDs)
         }
 
+        var displayedVolumeResults: [SearchResultItem] {
+            let visible = visibleVolumeResults
+            guard !selectedSearchCategories.isEmpty else { return visible }
+            return visible.filter { selectedSearchCategories.contains(Self.category(of: $0)) }
+        }
+
+        var volumeResultSections: SearchResultSections {
+            SearchResultSections(displayedVolumeResults, onDeviceIDs: searchOnDeviceIDs)
+        }
+
+        public var isEverySearchLaneEmpty: Bool {
+            (displayedSearchResults?.isEmpty ?? true) && displayedVolumeResults.isEmpty
+        }
+
+        public var isAnySearchLanePending: Bool {
+            isSearchPending || (isSearching && volumeSearch.phase == .loading)
+        }
+
+        private var visibleVolumeResults: [SearchResultItem] {
+            preferences.shouldShowHiddenFiles
+                ? volumeSearch.results
+                : volumeSearch.results.filter { !isHiddenFileName($0.name) }
+        }
+
         /// The categories actually present in the current (hidden filtered) results, in display
         /// order: the rows the filter sheet offers. Independent of the current selection, so
         /// toggling a category off doesn't make it vanish from the sheet.
         public var availableSearchCategories: [FileCategory] {
+            FileCategory.present(in: visibleSearchResults + visibleVolumeResults)
+        }
+
+        public var searchCategoryCounts: [FileCategory: Int] {
+            FileCategory.counts(in: visibleSearchResults + visibleVolumeResults)
+        }
+
+        private var visibleSearchResults: [SearchResultItem] {
             guard let searchResults else { return [] }
-            let visible = preferences.shouldShowHiddenFiles
-                ? searchResults
-                : searchResults.filter { !isHiddenFileName($0.name) }
-            let present = Set(visible.map(Self.category(of:)))
-            return FileCategory.allCases.filter(present.contains)
+            return preferences.shouldShowHiddenFiles
+                ? searchResults.elements
+                : searchResults.filter { !isHiddenFileName($0.name) }.elements
         }
 
         /// A search hit reports only `dir`/`file` for kind, so derive the extension from the name
@@ -467,9 +543,17 @@ public struct BrowseFeature {
                 jsonCacheStore, BrowseFeature.folderSizeModeCacheNamespace, serverURL: serverURL, scope: cacheScope,
                 as: FolderSizeMode.self
             )?.value ?? .off
+            archiveExtensions = ListCache.load(
+                jsonCacheStore, BrowseFeature.archiveExtensionsCacheNamespace, serverURL: serverURL, scope: cacheScope,
+                as: [String].self
+            )?.value ?? []
             if directoryPath.isEmpty {
                 isPersonalSpaceEnabled = ListCache.load(
                     jsonCacheStore, BrowseFeature.personalSpaceCacheNamespace, serverURL: serverURL, scope: cacheScope,
+                    as: Bool.self
+                )?.value ?? false
+                isUserVolumesEnabled = ListCache.load(
+                    jsonCacheStore, BrowseFeature.userVolumesCacheNamespace, serverURL: serverURL, scope: cacheScope,
                     as: Bool.self
                 )?.value ?? false
             }
@@ -523,6 +607,9 @@ public struct BrowseFeature {
         /// The listings saved below the search's folder, read off the main actor.
         case searchSavedItemsLoaded([FileItem])
         case searchResultsResponse(Result<SearchPage, FilesClientError>, term: String)
+        case searchElsewhereResponse(Result<SearchPage, FilesClientError>, term: String)
+        case searchVolumesResponse(Result<SearchPage, FilesClientError>, term: String)
+        case searchVolumesShowMoreTapped
         case sortOptionChanged(SortOption)
         case sortDirectionChanged(SortDirection)
         case sortChanged(SortOption, SortDirection)
@@ -561,9 +648,14 @@ public struct BrowseFeature {
         case keptDeleteDismissed
         case deleteImpactResponse(Result<DeleteImpact, FilesClientError>)
         case deleteResponse(Result<DeleteResult, FilesClientError>)
-        case extractZipTapped(FileItem)
-        case extractZipResponse(Result<FileItem, FilesClientError>)
+        case extractTapped(FileItem, entryPaths: [String]? = nil)
+        case extractHereTapped(FileItem)
+        case extractResponse(Result<[FileItem], FilesClientError>)
+        case archivePasswordRequired(ArchivePasswordPrompt)
+        case archivePasswordSubmitted(String)
+        case archivePasswordCancelled
         case compressTapped(FileItem)
+        case compressSelectionTapped
         case compressResponse(Result<FileItem, FilesClientError>)
         case downloadTapped(FileItem)
         /// Files staged without the review sheet: a Mac drop or pick, or files shared from another
@@ -594,6 +686,10 @@ public struct BrowseFeature {
         case bulkFavoriteTapped
         case bulkFavoriteResponse(BulkFavoriteToggleResult)
         case bulkDownloadTapped
+        case bulkDownloadChoiceMade(BulkDownloadChoice?)
+        #if os(iOS)
+            case bulkDownloadSaved(BulkDownloadChoice, to: DeviceSaveDestination)
+        #endif
         /// Share on device content: the kept copies of these files go to the system share sheet.
         case keptShareTapped([FileItem])
         case keptShareResolved([URL])
@@ -609,15 +705,19 @@ public struct BrowseFeature {
         case uploadReview(PresentationAction<UploadReviewFeature.Action>)
         case copyTapped(FileItem)
         case moveTapped(FileItem)
+        case copyToTapped(FileItem)
+        case copySelectionToTapped
         case bulkCopyTapped
         case bulkMoveTapped
         case clipboardCleared
         case pasteTapped(keepItemsAfterCopy: Bool)
+        case pasteIntoTapped(FileItem, keepItemsAfterCopy: Bool)
         /// Keyboard driven actions for the Mac file table, acting on whatever rows are selected
         /// there (tracked in `selectedItemIDs` without entering select mode).
         case tableSelectionChanged(Set<FileItem.ID>)
         /// The listing now holds the file a search sent the user to: select it, scroll to it, open it.
         case revealItemShown(FileItem.ID)
+        case scrollTargetShown
         case copySelectionTapped
         case cutSelectionTapped
         /// Copies the selection into its own folder; the server names the copies "Name (2)".
@@ -640,6 +740,10 @@ public struct BrowseFeature {
         case transferResponse(Result<TransferOutcome, FilesClientError>)
         case destinationPicker(PresentationAction<DestinationPickerFeature.Action>)
         case infoTapped(FileItem)
+        #if os(iOS)
+            case versionsTapped(FileItem)
+            case versionsClosed
+        #endif
         case permissionsTapped(FileItem)
         case permissions(PresentationAction<PermissionsFeature.Action>)
         case infoDismissed
@@ -663,6 +767,7 @@ public struct BrowseFeature {
         public enum Delegate: Equatable, Sendable {
             case openFolder(FileItem)
             case openPath(path: String, title: String)
+            case revealInFolder(path: String, title: String, itemID: FileItem.ID)
             case favoritesChanged
             /// Files the user picked from the `+` menu, each already carrying its destination
             /// folder: bubbled up to `MainTabFeature`'s app wide upload queue.
@@ -696,7 +801,9 @@ public struct BrowseFeature {
     @Dependency(\.directoryCacheStore) var directoryCacheStore
     @Dependency(\.jsonCacheStore) var jsonCacheStore
     static let personalSpaceCacheNamespace = "personalSpace"
+    static let userVolumesCacheNamespace = "userVolumes"
     static let folderSizeModeCacheNamespace = "folderSizeMode"
+    static let archiveExtensionsCacheNamespace = "archiveExtensions"
     @Dependency(\.continuousClock) var clock
     @Dependency(\.date) var date
     @Dependency(\.uploadStaging) var uploadStaging
@@ -709,7 +816,8 @@ public struct BrowseFeature {
     /// Internal (not private) so the effect helpers extracted into `BrowseFeature+*.swift`
     /// can reference these cancel ids across files.
     enum CancelID: Hashable {
-        case search, searchSavedItems, bulkDelete, transfer, googleDocsPointer, deleteImpact, load, preview, info,
+        case search, searchVolumes, searchSavedItems, bulkDelete, transfer, googleDocsPointer, deleteImpact, load,
+             preview, info,
              previewDeferredAction, folderSizes
         case prefetchChildren, prefetchFavorites, offlineAvailability, searchOnDevice, arrivalRecheck, newFileExtensions
         /// Per path, so spamming one item's star collapses to a single in flight toggle
@@ -742,14 +850,24 @@ public struct BrowseFeature {
         }
         // An inspector open on an item that left this folder (deleted, moved away, gone in a
         // refresh) closes, rather than offering actions on a path that no longer exists.
-        .onChange(of: \.items) { _, items in
+        .onChange(of: \.items) { old, items in
             Reduce { state, _ in
-                guard let shown = state.infoItem, items[id: shown.id] == nil else { return .none }
-                state.infoItem = nil
-                state.infoMetadata = nil
-                state.infoUsage = nil
-                state.infoPhase = .idle
-                return .cancel(id: CancelID.info)
+                state.selectedItemIDs.formIntersection(items.ids)
+                if state.isInfoShowingSelection {
+                    return settleSelectionInfo(&state)
+                }
+                guard let shown = state.infoItem else { return .none }
+                if shown.id == state.directoryPath {
+                    guard old.count != items.count, let folder = state.folderItem(now: date.now) else { return .none }
+                    return loadInfo(&state, item: folder, settle: Constants.inspectorFollowDelay)
+                }
+                guard items[id: shown.id] == nil else { return .none }
+                return closeInfo(&state)
+            }
+        }
+        .onChange(of: \.selectedItemIDs) { _, _ in
+            Reduce { state, _ in
+                settleSelectionInfo(&state)
             }
         }
     }

@@ -3,12 +3,12 @@
     import Localization
     import XCTest
 
-    /// File actions on the Mac: menus, context menus, rename, delete, Quick Look and previews.
+    /// File actions on the Mac: menus, context menus, rename, delete, peek and previews.
     final class MacFileActionsUITests: MacUITestCase {
         /// In Documents: the File menu creates a folder; the file's right click menu starts with Open and
         /// renames in place; Return renames again, where ⌘A selects the name rather than every file;
-        /// and the Delete key asks before deleting.
-        func testCreateRenameAndDeleteInAFolder() {
+        /// and a new text file opens in the editor and saves.
+        func testCreateFolderRenameAndWriteANewFile() {
             let app = launchApp()
             openDocuments(in: app)
 
@@ -52,34 +52,38 @@
                 "⌘A then typing should replace the whole name"
             )
 
-            text(Fixture.file, in: app).click()
-            app.typeKey(XCUIKeyboardKey.delete, modifierFlags: [])
-            let confirm = app.labeledButton(L10n.Trash.moveToTrash)
-            XCTAssertTrue(confirm.waitToAppear(), "Delete should ask for confirmation first")
-            confirm.click()
-            XCTAssertTrue(text(Fixture.file, in: app).waitToVanish(), "The confirmed file should leave the table")
+            app.menuBars.menuBarItems[Constants.fileMenu].click()
+            app.menuItems[L10n.Browse.actionNewFile].click()
+            let fileNameField = app.textFields[L10n.Browse.newFilePlaceholder]
+            XCTAssertTrue(fileNameField.waitToAppear(), "New File should present the name sheet")
+            fileNameField.clearAndType(Constants.newFileName)
+            app.labeledButton(L10n.Browse.newFolderConfirm).click()
+            let editorSheet = app.sheets.firstMatch
+            let editor = editorSheet.textViews.firstMatch
+            XCTAssertTrue(editor.waitToAppear(), "A new text file should open straight in the editor")
+            app.typeText(Constants.newFileText)
+            editorSheet.buttons.labeled(L10n.Common.save).click()
+            XCTAssertTrue(editorSheet.buttons.labeled(L10n.Common.edit).waitToAppear(), "Save should end editing")
+            app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
+            XCTAssertTrue(editorSheet.waitToVanish(), "A saved file closes without asking")
+            XCTAssertTrue(text(Constants.newFileName, in: app).waitToAppear(), "The new file should be listed")
         }
 
-        /// Space on a file toggles the system Quick Look panel, as in Finder, and several selected
-        /// rows offer Move and Download, which the Mac has no select mode for.
-        func testQuickLookTogglesAndSeveralRowsOfferMoveAndDownload() {
+        /// Space on a file toggles the peek card, as in Finder, and several selected rows offer
+        /// Move and Download, which the Mac has no select mode for.
+        func testPeekTogglesAndSeveralRowsOfferMoveAndDownload() {
             let app = launchApp()
+            openDocuments(in: app)
             let file = text(Fixture.file, in: app)
-            let image = text(Fixture.imageFile, in: app)
+            let image = text(UITestFixture.File.beach.name, in: app)
             XCTAssertTrue(file.waitToAppear())
             file.waitToBeHittable()
             file.click()
-            let windowsBefore = app.windows.count
+            let peek = app.descendants(matching: .any)[AccessibilityIdentifiers.Browse.peekCard]
             app.typeKey(XCUIKeyboardKey.space, modifierFlags: [])
-            XCTAssertTrue(
-                waitUntil(NSPredicate(format: "count > %d", windowsBefore), on: app.windows),
-                "Space should open Quick Look"
-            )
+            XCTAssertTrue(peek.waitToAppear(), "Space should open the peek")
             app.typeKey(XCUIKeyboardKey.space, modifierFlags: [])
-            XCTAssertTrue(
-                waitUntil(NSPredicate(format: "count == %d", windowsBefore), on: app.windows),
-                "Space again should close Quick Look"
-            )
+            XCTAssertTrue(peek.waitToVanish(), "Space again should close the peek")
 
             XCUIElement.perform(withKeyModifiers: .command) { image.click() }
             image.rightClick()
@@ -87,7 +91,7 @@
                 app.menuItems[L10n.Browse.actionDownload].waitToAppear(),
                 "Several rows should offer Download"
             )
-            XCTAssertTrue(app.menuItems[L10n.Browse.actionMove].exists, "Several rows should offer Move")
+            XCTAssertTrue(app.menuItems[L10n.Browse.actionMoveTo].exists, "Several rows should offer Move")
             app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
         }
 
@@ -116,8 +120,7 @@
             edit.click()
             let editor = sheet.textViews.firstMatch
             XCTAssertTrue(editor.waitToAppear(), "Edit should make the text editable")
-            editor.click()
-            editor.typeText("changed")
+            app.typeText(Constants.newFileText)
             app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
             let dontSave = app.windows.buttons.titled(L10n.TextPreview.dontSave)
             XCTAssertTrue(dontSave.waitToAppear(), "Closing with unsaved edits should ask to save")

@@ -1,3 +1,4 @@
+import CoreModels
 import SwiftUI
 
 private enum Constants {
@@ -37,14 +38,14 @@ public struct DSAlertSheet: View {
         }
     }
 
-    private let icon: Image
+    let icon: DSAlertIcon
     let title: String
     let message: String?
     let confirmTitle: String
     let dismissTitle: String
     let neutralTitle: String?
     let role: Role
-    private let isConfirmLoading: Bool
+    let isConfirmLoading: Bool
     private let closeAccessibilityLabel: String
     let onConfirm: () -> Void
     let onNeutral: (() -> Void)?
@@ -52,7 +53,7 @@ public struct DSAlertSheet: View {
     @AccessibilityFocusState private var isPromptFocused: Bool
 
     public init(
-        icon: Image,
+        icon: DSAlertIcon,
         title: String,
         message: String? = nil,
         confirmTitle: String,
@@ -87,7 +88,7 @@ public struct DSAlertSheet: View {
         DSDynamicHeightSheet {
             VStack(alignment: .leading, spacing: Constants.contentSpacing) {
                 DSSheetHeader(
-                    icon: icon,
+                    icon: icon.image,
                     tint: role.headerTint,
                     closeAccessibilityLabel: closeAccessibilityLabel,
                     onClose: onDismiss
@@ -105,6 +106,7 @@ public struct DSAlertSheet: View {
             DSSheetFooter {
                 VStack(spacing: Constants.buttonSpacing) {
                     DSButton(confirmTitle, style: role.confirmStyle, isLoading: isConfirmLoading, action: onConfirm)
+                        .accessibilityIdentifier(AccessibilityIdentifiers.Alert.confirm)
                         // As a system alert: Return takes the safe default, never a destructive action.
                         .keyboardShortcut(role == .standard ? .defaultAction : nil)
                     if let neutralTitle, let onNeutral {
@@ -146,7 +148,7 @@ public struct DSAlertSheet: View {
 #Preview("Standard") {
     Color.clear.sheet(isPresented: .constant(true)) {
         DSAlertSheet(
-            icon: IconKit.signOut,
+            icon: .signOut,
             title: "Sign Out?",
             message: "You'll need to sign in again to access your files.",
             confirmTitle: "Log Out",
@@ -159,7 +161,7 @@ public struct DSAlertSheet: View {
 #Preview("Destructive") {
     Color.clear.sheet(isPresented: .constant(true)) {
         DSAlertSheet(
-            icon: IconKit.delete,
+            icon: .delete,
             title: "Delete “vacation.jpg”?",
             message: "This can't be undone.",
             confirmTitle: "Delete",
@@ -173,7 +175,7 @@ public struct DSAlertSheet: View {
 #Preview("Three actions") {
     Color.clear.sheet(isPresented: .constant(true)) {
         DSAlertSheet(
-            icon: IconKit.warning,
+            icon: .warning,
             title: "Replace items?",
             message: "\"report.pdf\" already exists in this folder.",
             confirmTitle: "Replace",
@@ -189,7 +191,7 @@ public struct DSAlertSheet: View {
 #Preview("Loading") {
     Color.clear.sheet(isPresented: .constant(true)) {
         DSAlertSheet(
-            icon: IconKit.signOut,
+            icon: .signOut,
             title: "Sign Out?",
             message: "You'll need to sign in again to access your files.",
             confirmTitle: "Log Out",

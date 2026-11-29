@@ -79,6 +79,8 @@ struct ServerSettingsSectionsTests {
         ("ffmpeg", "", false),
         ("", "bin/ffprobe", false),
         ("/a", "relative", false),
+        ("  /usr/bin/ffmpeg\n", "", true),
+        ("   ", "", false),
     ])
     func onlyAbsoluteOrEmptyPathsAreValid(ffmpeg: String, ffprobe: String, isValid: Bool) {
         #expect(FFmpegSettings(ffmpegPath: ffmpeg, ffprobePath: ffprobe).isValid == isValid)
@@ -107,6 +109,21 @@ struct ServerSettingsSectionsTests {
         let excluded = ExcludedPaths(paths: [Constants.alphaPath], environmentPaths: ["tmp"])
 
         #expect(excluded.adding(raw) == [Constants.alphaPath])
+    }
+
+    @Test(arguments: [
+        ("./Files/zz", "Files/zz" as String?),
+        ("Files//zz/", "Files/zz/"),
+        ("Files\\zz", "Files/zz"),
+        ("Files/a/../..", ""),
+        ("..", nil),
+        ("../x", nil),
+        ("Files/../../x", nil),
+    ])
+    func excludedPathsAreNormalizedLikeTheServerStoresThem(raw: String, expected: String?) {
+        #expect(ExcludedPaths.normalized(raw) == expected)
+        let added = ExcludedPaths().adding(raw)
+        #expect(added == (expected.map { $0.isEmpty ? [] : [$0] } ?? []))
     }
 
     // MARK: Patch

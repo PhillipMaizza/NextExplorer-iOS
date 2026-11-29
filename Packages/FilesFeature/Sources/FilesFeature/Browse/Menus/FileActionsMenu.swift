@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesClient
 import Localization
 import SwiftUI
 #if os(macOS)
@@ -18,8 +19,12 @@ struct FileActionsMenu: View {
     var onOpenWithFailed: (String) -> Void = { _ in }
 
     #if os(macOS)
-        @Environment(\.openWindow) private var openWindow
+        @Dependency(\.offlineFileStore) private var offlineFileStore
     #endif
+
+    private var actions: FileItemActions {
+        store.state.actions(for: item)
+    }
 
     var body: some View {
         #if os(macOS)
@@ -27,73 +32,84 @@ struct FileActionsMenu: View {
             Button {
                 store.send(.rowTapped(item))
             } label: {
-                Label { Text(L10n.Browse.open) } icon: { item.isDirectory ? IconKit.folder : IconKit.document }
+                Label { Text(L10n.Browse.open) } icon: { MenuIcon.open(isDirectory: item.isDirectory).image }
             }
             .tint(.primaryDS)
-            if item.isDirectory {
-                Button {
-                    openWindow(value: FolderWindowRoute(path: item.id, title: item.name))
-                } label: {
-                    Label { Text(L10n.Browse.actionOpenInNewWindow) } icon: { IconKit.newWindow }
-                }
-                .tint(.primaryDS)
-                Button {
-                    openWindow(value: FolderWindowRoute(
-                        path: item.id,
-                        title: item.name,
-                        tabHostWindowNumber: NSApp.keyWindow?.windowNumber
-                    ))
-                } label: {
-                    Label { Text(L10n.Browse.actionOpenInNewTab) } icon: { IconKit.newTab }
-                }
-                .tint(.primaryDS)
-                Divider()
-            } else {
+            .keyboardShortcut("o")
+            if !item.isDirectory, actions.canExport {
                 MacOpenWithMenuItems(item: item, serverURL: store.serverURL, onFailure: onOpenWithFailed)
-                Divider()
             }
+            Divider()
         #endif
         // Explicit `.tint`: the Browse tree runs under `.tint(Color.accent)`, which would
         // otherwise cascade into the menu and color every icon/label gold instead of the
         // system's normal label color: only removals and Delete stand out, in red.
         // Device content offers only actions on kept files.
-        if !store.shouldShowDeviceContent {
-            Section { aboutActions }
-        }
+        Section { aboutActions }
         Section { editActions }
-        Section { sendActions }
-        Section { keepActions }
-        if store.access?.canDelete ?? false {
+        #if os(macOS)
             Section {
-                Button(role: .destructive) {
+                sendActions
+                keepActions(removals: false)
+            }
+            if actions.canCompress {
+                Section { archiveActions }
+            }
+        #elseif os(iOS)
+            Section { sendActions }
+            Section { keepActions(removals: false) }
+        #endif
+        Section {
+            keepActions(removals: true)
+            if actions.canDelete {
+                RemovableMenuButton(title: L10n.Browse.actionDelete, icon: MenuIcon.delete.image, isRemoval: true) {
                     store.send(.deleteTapped(item))
-                } label: {
-                    Label { Text(L10n.Browse.actionDelete) } icon: { IconKit.delete }
                 }
-                .tint(.negative)
+                .macMenuShortcut(.delete)
             }
         }
     }
 
     @ViewBuilder
     private var aboutActions: some View {
-        Button {
-            store.send(.infoTapped(item))
-        } label: {
-            Label { Text(L10n.Browse.actionGetInfo) } icon: { IconKit.info }
+        if isGetInfoAvailable, !store.shouldShowDeviceContent {
+            Button {
+                store.send(.infoTapped(item))
+            } label: {
+                Label { Text(L10n.Browse.actionGetInfo) } icon: { MenuIcon.getInfo.image }
+            }
+            .tint(.primaryDS)
+            .macMenuShortcut("i")
+            #if os(macOS)
+                MacVersionsMenu(store: store, item: item)
+                    .tint(.primaryDS)
+            #else
+                if store.isVersionsEnabled, !item.isDirectory {
+                    Button {
+                        store.send(.versionsTapped(item))
+                    } label: {
+                        Label { Text(L10n.Browse.actionVersions) } icon: { MenuIcon.versions.image }
+                    }
+                    .tint(.primaryDS)
+                }
+            #endif
         }
-        .tint(.primaryDS)
-        Button {
-            store.send(.permissionsTapped(item))
-        } label: {
-            Label { Text(L10n.Browse.actionPermissions) } icon: { IconKit.lock }
+        #if os(macOS)
+            renameAction
+        #endif
+        if actions.canEditPermissions {
+            Button {
+                store.send(.permissionsTapped(item))
+            } label: {
+                Label { Text(L10n.Browse.actionPermissions) } icon: { MenuIcon.permissions.image }
+            }
+            .tint(.primaryDS)
         }
-        .tint(.primaryDS)
-        if item.isHTML {
+        if item.isHTML, !store.shouldShowDeviceContent {
             Button {
                 store.send(.openInBrowserTapped(item))
             } label: {
-                Label { Text(L10n.Browse.actionOpenInBrowser) } icon: { IconKit.web }
+                Label { Text(L10n.Browse.actionOpenInBrowser) } icon: { MenuIcon.openInBrowser.image }
             }
             .tint(.primaryDS)
         }
@@ -101,96 +117,132 @@ struct FileActionsMenu: View {
 
     @ViewBuilder
     private var editActions: some View {
-        if item.isDirectory, store.folderSizeMode != .off {
+        if store.state.offersFolderSizeRefresh(item) {
             Button {
                 store.send(.folderSizeRefreshTapped(item.id))
             } label: {
-                Label { Text(L10n.Browse.actionRefreshSize) } icon: { IconKit.retry }
+                Label { Text(L10n.Browse.actionRefreshSize) } icon: { MenuIcon.refresh.image }
             }
             .tint(.primaryDS)
         }
-        if store.access?.canWrite ?? false {
-            Button {
-                store.send(.renameTapped(item))
-            } label: {
-                Label { Text(L10n.Browse.actionRename) } icon: { IconKit.rename }
+        #if os(iOS)
+            renameAction
+            if actions.canCompress {
+                archiveActions
             }
-            .tint(.primaryDS)
-            // Extract only offers `.zip`: the server's own extract route 415s anything else
-            // ("Only .zip archives are supported"), `.rar` included despite this app being
-            // able to browse rar contents client side.
-            if item.kind.lowercased() == "zip" {
-                Button {
-                    store.send(.extractZipTapped(item))
-                } label: {
-                    Label { Text(L10n.Browse.actionExtract) } icon: { IconKit.extract }
-                }
-                .tint(.primaryDS)
-            }
-            Button {
-                store.send(.compressTapped(item))
-            } label: {
-                Label { Text(L10n.Browse.actionCompress) } icon: { IconKit.archiveDocument }
-            }
-            .tint(.primaryDS)
-        }
-        // Copy needs no permission on this folder (the server checks the destination on
-        // paste); move has to delete the original, so it mirrors the web client's
-        // `canWrite && canDelete` gate. A lone root location has nowhere to go and can't be
-        // left absent, so neither is offered for it.
-        if !isSoleRootLocation, !store.shouldShowDeviceContent {
+        #endif
+        if actions.canCopy {
             Button {
                 store.send(.copyTapped(item), animation: DSMotion.listDiff)
             } label: {
-                Label { Text(L10n.Browse.actionCopy) } icon: { IconKit.copy }
+                Label { Text(L10n.Browse.actionCopy) } icon: { MenuIcon.copy.image }
             }
             .tint(.primaryDS)
+            .macMenuShortcut("c")
             #if os(macOS)
-                if store.access?.canWrite ?? false, !store.directoryPath.isEmpty {
+                if actions.canDuplicate {
                     Button {
                         store.send(.tableSelectionChanged([item.id]))
                         store.send(.duplicateSelectionTapped, animation: DSMotion.listDiff)
                     } label: {
-                        Label { Text(L10n.Browse.actionDuplicate) } icon: { IconKit.duplicate }
+                        Label { Text(L10n.Browse.actionDuplicate) } icon: { MenuIcon.duplicate.image }
                     }
                     .tint(.primaryDS)
+                    .keyboardShortcut("d")
                 }
-                // Stages the row for a move, as Command X does; Move still opens the picker.
-                if store.access?.canWrite ?? false, store.access?.canDelete ?? false {
+                if actions.canMove, isInListing {
                     Button {
                         store.send(.tableSelectionChanged([item.id]))
                         store.send(.cutSelectionTapped, animation: DSMotion.listDiff)
                     } label: {
-                        Label { Text(L10n.Browse.actionCut) } icon: { IconKit.cut }
+                        Label { Text(L10n.Browse.actionCut) } icon: { MenuIcon.cut.image }
                     }
                     .tint(.primaryDS)
+                    .keyboardShortcut("x")
                 }
             #endif
-            if store.access?.canWrite ?? false, store.access?.canDelete ?? false {
+            if actions.canMove {
                 Button {
                     store.send(.moveTapped(item), animation: DSMotion.listDiff)
                 } label: {
-                    Label { Text(L10n.Browse.actionMove) } icon: { IconKit.move }
+                    Label { Text(MoveActionStyle.title) } icon: { MenuIcon.move.image }
                 }
                 .tint(.primaryDS)
             }
+            Button {
+                store.send(.copyToTapped(item))
+            } label: {
+                Label { Text(L10n.Browse.actionCopyTo) } icon: { MenuIcon.copyTo.image }
+            }
+            .tint(.primaryDS)
         }
+    }
+
+    @ViewBuilder
+    private var renameAction: some View {
+        if actions.canRename {
+            Button {
+                store.send(.renameTapped(item))
+            } label: {
+                Label { Text(L10n.Browse.actionRename) } icon: { MenuIcon.rename.image }
+            }
+            .tint(.primaryDS)
+        }
+    }
+
+    @ViewBuilder
+    private var archiveActions: some View {
+        if actions.canExtract {
+            Button {
+                store.send(.extractTapped(item))
+            } label: {
+                Label { Text(L10n.Browse.actionExtract) } icon: { MenuIcon.extract.image }
+            }
+            .tint(.primaryDS)
+            Button {
+                store.send(.extractHereTapped(item))
+            } label: {
+                Label { Text(L10n.Browse.actionExtractHere) } icon: { MenuIcon.extract.image }
+            }
+            .tint(.primaryDS)
+        }
+        Button {
+            store.send(.compressTapped(item))
+        } label: {
+            Label { Text(L10n.Browse.actionCompress) } icon: { MenuIcon.compress.image }
+        }
+        .tint(.primaryDS)
+    }
+
+    private static var shouldSaveKeptCopyLocally: Bool {
+        #if os(macOS)
+            true
+        #elseif os(iOS)
+            false
+        #endif
     }
 
     /// On device content only a kept file can be saved or shared, from its copy on the device.
     private var isKept: Bool {
-        store.offlineItemIDs.contains(item.id)
+        store.offlineItemIDs.contains(item.id) || store.searchOnDeviceIDs.contains(item.id)
     }
 
     @ViewBuilder
     private var sendActions: some View {
-        if store.access?.canDownload ?? false, SaveActionStyle.isAvailable(for: item.isDirectory),
-           !store.shouldShowDeviceContent || isKept
+        #if os(macOS)
+            if store.shouldShowDeviceContent, isKept, !item.isDirectory {
+                MacLocalFileMenuItems(
+                    resolve: offlineFileStore.pinned(to: store.cacheScope).keptCopy(of: item)
+                )
+            }
+        #endif
+        if actions.canDownload, SaveActionStyle.isAvailable(for: item.isDirectory),
+           !store.shouldShowDeviceContent || (isKept && !Self.shouldSaveKeptCopyLocally)
         {
             Button {
                 store.send(.downloadTapped(item))
             } label: {
-                Label { Text(SaveActionStyle.title) } icon: { SaveActionStyle.icon }
+                Label { Text(SaveActionStyle.title) } icon: { MenuIcon.download.image }
             }
             .tint(.primaryDS)
         }
@@ -199,41 +251,39 @@ struct FileActionsMenu: View {
                 Button {
                     store.send(.keptShareTapped([item]))
                 } label: {
-                    Label { Text(L10n.PreviewToolbar.share) } icon: { IconKit.share }
+                    Label { Text(L10n.PreviewToolbar.share) } icon: { MenuIcon.systemShare.image }
                 }
                 .tint(.primaryDS)
             }
-        } else if store.access?.canShare ?? false {
+        } else if actions.canShare {
             Button {
                 onShare(item)
             } label: {
-                Label { Text(L10n.Browse.actionShare) } icon: { IconKit.shareLink }
+                Label { Text(L10n.Browse.actionShare) } icon: { MenuIcon.shareLink.image }
             }
             .tint(.primaryDS)
         }
     }
 
-    /// Available Offline and Favorites, always their own group. Taking an item off either reads as a
-    /// removal: red, like Delete.
+    /// Available Offline and Favorites. Taking an item off either reads as a removal: red, like Delete.
     @ViewBuilder
-    private var keepActions: some View {
-        if store.access?.canDownload ?? false, !store.shouldShowDeviceContent || isKept {
+    private func keepActions(removals: Bool) -> some View {
+        if isKept == removals, isKept || actions.canKeepOffline {
             // A file kept through a pinned folder removes that folder, after a confirmation naming it.
-            let isRemoval = store.offlineItemIDs.contains(item.id)
             RemovableMenuButton(
-                title: isRemoval ? L10n.Browse.actionRemoveFromOffline : L10n.Browse.actionAvailableOffline,
-                icon: IconKit.availableOffline,
-                isRemoval: isRemoval
+                title: isKept ? L10n.Browse.actionRemoveFromOffline : L10n.Browse.actionAvailableOffline,
+                icon: MenuIcon.keepOffline.image,
+                isRemoval: isKept
             ) {
                 store.send(.offlineToggleTapped(item))
             }
         }
         // Only folders can be favorited: the server 400s on anything else.
-        if item.isDirectory, !store.shouldShowDeviceContent {
-            let isFavorite = store.favoritePaths.contains(item.id)
+        if item.isDirectory, !store.shouldShowDeviceContent, store.favoritePaths.contains(item.id) == removals {
+            let isFavorite = removals
             RemovableMenuButton(
                 title: isFavorite ? L10n.Browse.actionRemoveFromFavorites : L10n.Browse.actionAddToFavorites,
-                icon: isFavorite ? IconKit.starFill : IconKit.star,
+                icon: MenuIcon.favorite(isOn: isFavorite).image,
                 isRemoval: isFavorite
             ) {
                 store.send(.favoriteToggleButtonTapped(item))
@@ -243,10 +293,16 @@ struct FileActionsMenu: View {
         }
     }
 
-    /// A top level location (root screen) that is the only one there: it has nowhere to be
-    /// copied or moved to, and can't be left absent, so the transfer actions are hidden.
-    private var isSoleRootLocation: Bool {
-        store.directoryPath.isEmpty && item.path.isEmpty && store.items.count <= 1
+    private var isInListing: Bool {
+        store.items[id: item.id] != nil
+    }
+
+    private var isGetInfoAvailable: Bool {
+        #if os(macOS)
+            !store.directoryPath.isEmpty || !isInListing
+        #elseif os(iOS)
+            true
+        #endif
     }
 }
 
@@ -280,4 +336,14 @@ private enum PreviewSample {
 
 #Preview("Folder kept offline and favorited") {
     PreviewSample.menu()
+}
+
+private extension View {
+    func macMenuShortcut(_ key: KeyEquivalent, modifiers: EventModifiers = .command) -> some View {
+        #if os(macOS)
+            keyboardShortcut(key, modifiers: modifiers)
+        #elseif os(iOS)
+            self
+        #endif
+    }
 }

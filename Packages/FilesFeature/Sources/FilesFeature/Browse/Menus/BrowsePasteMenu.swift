@@ -20,6 +20,9 @@ struct BrowsePasteMenu: View {
                 Label { Text(L10n.Browse.actionPasteHere) } icon: { IconKit.paste }
             }
             .disabled(!Self.canPaste(store))
+            #if os(macOS)
+                .keyboardShortcut(BrowseShortcut.paste)
+            #endif
             Button {
                 store.send(.clipboardCleared, animation: DSMotion.listDiff)
             } label: {
@@ -30,7 +33,7 @@ struct BrowsePasteMenu: View {
 
     /// Whether the current folder is a legitimate paste target for the staged clipboard.
     static func canPaste(_ store: StoreOf<BrowseFeature>) -> Bool {
-        store.clipboard?.canPaste(into: store.directoryPath, canWrite: store.access?.canWrite ?? false) ?? false
+        store.state.canPaste(into: store.directoryPath)
     }
 
     /// "Paste" for a single staged item, "Paste N items" past that.

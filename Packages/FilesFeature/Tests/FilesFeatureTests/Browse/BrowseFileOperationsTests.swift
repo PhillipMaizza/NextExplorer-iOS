@@ -63,7 +63,7 @@ struct BrowseFileOperationsTests {
         #expect(requested.value == ["vacation.jpg to beach.jpg"])
     }
 
-    @Test("A failed rename shows a readable message and leaves the item as it was")
+    @Test("A failed rename shows a readable message, leaves the item as it was and ends the Mac's in place rename")
     func renameConfirmedFailureSurfacesAReadableErrorMessageAndLeavesTheItemUnchanged() async {
         let store = BrowseFixtures.store(renamingState()) {
             $0.filesClient.renameItem = { _, _, _ in throw FilesClientError.server(statusCode: 409) }
@@ -75,6 +75,9 @@ struct BrowseFileOperationsTests {
         await store.receive(\.renameResponse.failure) {
             $0.isPerformingFileAction = false
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 409).userMessage
+            #if os(macOS)
+                $0.renameSheetItem = nil
+            #endif
         }
     }
 
@@ -138,6 +141,8 @@ struct BrowseFileOperationsTests {
             $0.isPerformingFileAction = false
             $0.isNewFolderSheetPresented = false
             $0.items = [existing, created]
+            $0.selectedItemIDs = [created.id]
+            $0.scrollTargetID = created.id
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(created))) }
             $0.createdFolderIDs = [created.id]
         }
@@ -178,6 +183,8 @@ struct BrowseFileOperationsTests {
         // revisit shows the folder, not the state before the create.
         await store.send(.newFolderResponse(.success(newFolder))) {
             $0.items = [existing, newFolder]
+            $0.selectedItemIDs = [newFolder.id]
+            $0.scrollTargetID = newFolder.id
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(newFolder))) }
             $0.createdFolderIDs = [newFolder.id]
         }
@@ -275,6 +282,8 @@ struct BrowseFileOperationsTests {
             $0.isPerformingFileAction = false
             $0.isNewFileSheetPresented = false
             $0.items = [created]
+            $0.selectedItemIDs = [created.id]
+            $0.scrollTargetID = created.id
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(created))) }
             $0.newlyCreatedFileID = created.id
         }

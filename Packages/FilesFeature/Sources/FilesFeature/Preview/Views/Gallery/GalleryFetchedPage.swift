@@ -36,13 +36,15 @@ struct GalleryFetchedPage<Value: Equatable & Sendable, Content: View>: View {
             case let .loaded(value):
                 content(value)
             case let .failed(message):
-                PreviewErrorView(message: message) {
-                    phase = .loading
-                    attempt += 1
-                }
+                PreviewErrorView(message: message, onRetry: retry)
             }
         }
         .task(id: "\(isNear)\u{0}\(attempt)") { await load() }
+    }
+
+    private func retry() {
+        phase = .loading
+        attempt += 1
     }
 
     @MainActor

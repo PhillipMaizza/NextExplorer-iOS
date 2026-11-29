@@ -7,15 +7,48 @@
     import SwiftUI
 
     private enum Metrics {
-        static let nameColumnMinWidth: CGFloat = 200
-        static let audienceColumnMinWidth: CGFloat = 120
-        static let audienceColumnIdealWidth: CGFloat = 150
-        static let sharerColumnMinWidth: CGFloat = 160
-        static let sharerColumnIdealWidth: CGFloat = 220
-        static let dateColumnMinWidth: CGFloat = 100
-        static let dateColumnIdealWidth: CGFloat = 120
-        static let downloadsColumnWidth: CGFloat = 80
-        static let deletingOpacity: Double = 0.4
+        static let audienceColumnWidth: CGFloat = .size96
+        static let sharerColumnWidth: CGFloat = 180
+        static let dateColumnWidth: CGFloat = 120
+        static let downloadsColumnWidth: CGFloat = .size96
+    }
+
+    struct MacSharedTableColumns: Equatable {
+        enum Column {
+            case audience
+            case sharer
+            case expires
+            case lastOpened
+            case downloads
+            case received
+        }
+
+        private let fit: MacTableColumnFit<Column>
+
+        init(width: CGFloat, isByMe: Bool) {
+            let byPriority: [(Column, CGFloat)] = isByMe
+                ? [
+                    (.expires, Metrics.dateColumnWidth),
+                    (.audience, Metrics.audienceColumnWidth),
+                    (.lastOpened, Metrics.dateColumnWidth),
+                    (.downloads, Metrics.downloadsColumnWidth),
+                ]
+                : [
+                    (.sharer, Metrics.sharerColumnWidth),
+                    (.expires, Metrics.dateColumnWidth),
+                    (.received, Metrics.dateColumnWidth),
+                ]
+            fit = MacTableColumnFit(
+                width: width,
+                nameWidth: MacBrowseTableMetrics.nameColumnMinWidth,
+                spacing: MacTableMetrics.columnSpacing,
+                byPriority: byPriority
+            )
+        }
+
+        func shows(_ column: Column) -> Bool {
+            fit.shows(column)
+        }
     }
 
     /// One Shared segment as a Mac outline table grouped by item: an item with several shares opens
@@ -25,22 +58,30 @@
         let store: StoreOf<SharedFeature>
         let segment: SharedFeature.Segment
         @Binding var selection: Set<MacSharedRow.ID>
+        @Binding var isPeeking: Bool
+        let onOpen: (Share) -> Void
         let onToast: (DSToastMessage) -> Void
 
         /// Sorted here by the columns: By me by name, With me newest received first.
         @State private var sortOrder: [KeyPathComparator<MacSharedRow>]
         @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
         @FocusState private var isFocused: Bool
+        @State private var width: CGFloat = .zero
+        @State private var isSkeletonDue = false
 
         init(
             store: StoreOf<SharedFeature>,
             segment: SharedFeature.Segment,
             selection: Binding<Set<MacSharedRow.ID>>,
+            isPeeking: Binding<Bool>,
+            onOpen: @escaping (Share) -> Void,
             onToast: @escaping (DSToastMessage) -> Void
         ) {
             self.store = store
             self.segment = segment
             _selection = selection
+            _isPeeking = isPeeking
+            self.onOpen = onOpen
             self.onToast = onToast
             _sortOrder = State(initialValue: segment == .byMe
                 ? [KeyPathComparator(\.name)]
@@ -73,7 +114,8 @@
         }
 
         var body: some View {
-            let rows = (isLoading ? SharedSegmentList.placeholderItems : store.state.items(for: segment))
+            let placeholders = isSkeletonDue ? SharedSegmentList.placeholderItems : []
+            let rows = (isLoading ? placeholders : store.state.items(for: segment))
                 .map { item in
                     var row = MacSharedRow(
                         item: item,
@@ -85,18 +127,23 @@
                 }
                 .sorted(using: sortOrder)
             table(rows)
-                .scrollContentBackground(.hidden)
-                // AppKit stripes the empty space below the rows at its default row height, which
-                // never lines up with the taller rows here.
-                .alternatingRowBackgrounds(.disabled)
+                .macBoardTable(showsHeaders: !rows.isEmpty)
+                .macBrowseTableWidth($width)
                 // The table's scroll view otherwise draws its header material up under the pinned title.
                 .clipped()
                 .allowsHitTesting(!isLoading)
+                .task(id: isLoading) {
+                    isSkeletonDue = false
+                    guard isLoading else { return }
+                    try? await DSMotion.waitForStep(DSMotion.skeletonGraceDuration)
+                    guard !Task.isCancelled else { return }
+                    isSkeletonDue = true
+                }
                 // The placeholder rows carry made up names; VoiceOver skips them.
                 .accessibilityHidden(isLoading)
                 .focused($isFocused)
                 .focusEffectDisabled()
-                .onAppear { isFocused = true }
+                .focusedWhenOnTop($isFocused)
                 .onDeleteCommand {
                     if let share = ownShare(for: selection, in: rows) {
                         store.send(.deleteTapped(share))
@@ -105,6 +152,23 @@
                 .onChange(of: Self.allIDs(of: rows)) { _, ids in
                     selection.formIntersection(ids)
                 }
+                .modifier(MacItemPeek(
+                    item: selection.count == 1 ? peekItem(for: selection.first, in: rows) : nil,
+                    items: rows.compactMap { peekItem(for: $0.id, in: rows) },
+                    isPeeking: $isPeeking,
+                    serverURL: store.serverURL,
+                    shouldShowThumbnails: true,
+                    showsHiddenFiles: false,
+                    size: { $0.isDirectory || $0.size == .zero ? nil : $0.size },
+                    onSelect: { item in
+                        guard let row = rows.first(where: { peekItem(for: $0.id, in: rows)?.id == item.id })
+                        else { return }
+                        selection = [row.id]
+                    },
+                    showsMore: false,
+                    isListFocused: $isFocused,
+                    more: { _ in EmptyView() }
+                ))
                 .syncRefreshFeedback(errorMessage: phase.errorMessage, shouldSignalErrorHaptic: false) {
                     await store.send(.refreshRequested).finish()
                 }
@@ -114,8 +178,9 @@
                         errorMessage: phase.errorMessage,
                         emptyIcon: IconKit.shareLink,
                         emptyMessage: store.state.emptyMessage(for: segment),
-                        noResultsMessage: L10n.Shared.noSearchMatches(store.searchQuery),
+                        noResultsMessage: store.state.noResultsMessage(for: segment),
                         pullOffset: 0,
+                        guide: isByMe ? .sharedByMe : .sharedWithMe,
                         onRetry: { store.send(.refreshRequested) }
                     )
                 }
@@ -123,29 +188,67 @@
         }
 
         private func table(_ rows: [MacSharedRow]) -> some View {
-            Table(rows, children: \.children, selection: $selection, sortOrder: $sortOrder) {
-                TableColumn(L10n.Sort.name, value: \.name) { row in
-                    MacSharedNameCell(row: row, isExpired: !isLoading && isExpired(row))
-                        .padding(.vertical, MacBrowseTableMetrics.rowVerticalPadding)
+            Group {
+                if rows.contains(where: { $0.children != nil }) {
+                    Table(rows, children: \.children, selection: $selection, sortOrder: $sortOrder) { columns }
+                } else {
+                    Table(rows, selection: $selection, sortOrder: $sortOrder) { columns }
+                }
+            }
+            .contextMenu(forSelectionType: MacSharedRow.ID.self) { ids in
+                if let share = ownShare(for: ids, in: rows) {
+                    MacSharedRowMenu(share: share, store: store, onToast: onToast)
+                        .labelStyle(.titleAndIcon)
+                } else if let share = receivedShare(for: ids, in: rows) {
+                    MacReceivedShareMenu(share: share, store: store, onOpen: onOpen, onToast: onToast)
+                        .labelStyle(.titleAndIcon)
+                }
+            } primaryAction: { ids in
+                open(ids, in: rows)
+            }
+            .macOpenShortcut(isEnabled: isFocused) { open(selection, in: rows) }
+            // Escape deselects, which closes the inspector.
+            .onExitCommand {
+                if store.editPopover != nil {
+                    store.send(.editPopoverDismissed)
+                } else {
+                    selection = []
+                }
+            }
+        }
+
+        @TableColumnBuilder<MacSharedRow, KeyPathComparator<MacSharedRow>>
+        private var columns: some TableColumnContent<MacSharedRow, KeyPathComparator<MacSharedRow>> {
+            let shown = MacSharedTableColumns(width: width, isByMe: isByMe)
+            TableColumn(L10n.Sort.name, value: \.name) { row in
+                MacSharedNameCell(
+                    row: row,
+                    serverURL: isByMe ? store.serverURL : nil,
+                    sizedFile: store.shareFiles[row.item.shares[0].id],
+                    onNeedsSize: { store.send(.shareFileNeeded(row.item.shares[0])) },
+                    isExpired: !isLoading && isExpired(row)
+                )
+                .macBoardTableCell()
+                .modifier(MacSharedPlaceholderCell(isActive: isLoading))
+                .opacity(opacity(for: row))
+            }
+            .width(min: MacBrowseTableMetrics.nameColumnCompactWidth)
+            if shown.shows(.audience) {
+                TableColumn(L10n.Shared.metaSharedWith, value: \.recipientCount) { row in
+                    SharedAudienceBadgeRow(badges: badges(for: row), ringColor: Color.backgroundPrimary)
                         .modifier(MacSharedPlaceholderCell(isActive: isLoading))
                         .opacity(opacity(for: row))
                 }
-                .width(min: Metrics.nameColumnMinWidth)
-                if isByMe {
-                    TableColumn(L10n.Shared.metaSharedWith, value: \.recipientCount) { row in
-                        SharedAudienceBadgeRow(badges: badges(for: row), ringColor: Color.backgroundPrimary)
-                            .modifier(MacSharedPlaceholderCell(isActive: isLoading))
-                            .opacity(opacity(for: row))
-                    }
-                    .width(min: Metrics.audienceColumnMinWidth, ideal: Metrics.audienceColumnIdealWidth)
+                .width(Metrics.audienceColumnWidth)
+            }
+            if shown.shows(.sharer) {
+                TableColumn(L10n.Shared.metaSharedBy, value: \.sharer) { row in
+                    MacSharedSharerCell(name: row.sharer)
+                        .modifier(MacSharedPlaceholderCell(isActive: isLoading))
                 }
-                if !isByMe {
-                    TableColumn(L10n.Shared.metaSharedBy, value: \.sharer) { row in
-                        MacSharedSharerCell(name: row.sharer)
-                            .modifier(MacSharedPlaceholderCell(isActive: isLoading))
-                    }
-                    .width(min: Metrics.sharerColumnMinWidth, ideal: Metrics.sharerColumnIdealWidth)
-                }
+                .width(Metrics.sharerColumnWidth)
+            }
+            if shown.shows(.expires) {
                 TableColumn(L10n.Shared.metaExpires, value: \.expirySortDate) { row in
                     let share = row.expiringShare
                     MacSharedExpiryCell(
@@ -156,37 +259,31 @@
                     .modifier(MacSharedPlaceholderCell(isActive: isLoading))
                     .opacity(opacity(for: row))
                 }
-                .width(min: Metrics.dateColumnMinWidth, ideal: Metrics.dateColumnIdealWidth)
-                if isByMe {
-                    TableColumn(L10n.Shared.metaLastOpened, value: \.lastOpenedSortDate) { row in
-                        secondaryText(
-                            SharedShareFacts.lastOpened(row.lastOpenedAt),
-                            for: row
-                        )
-                    }
-                    .width(min: Metrics.dateColumnMinWidth, ideal: Metrics.dateColumnIdealWidth)
-                    TableColumn(L10n.Shared.metaDownloads, value: \.downloadCount) { row in
-                        secondaryText(row.downloadCount.formatted(), for: row)
-                            .monospacedDigit()
-                            .frame(maxWidth: .infinity, alignment: .trailing)
-                    }
-                    .width(Metrics.downloadsColumnWidth)
-                }
-                if !isByMe {
-                    TableColumn(L10n.Shared.metaReceived, value: \.createdAt) { row in
-                        secondaryText(dateFormat.string(from: row.createdAt), for: row)
-                    }
-                    .width(min: Metrics.dateColumnMinWidth, ideal: Metrics.dateColumnIdealWidth)
-                }
+                .width(Metrics.dateColumnWidth)
             }
-            .contextMenu(forSelectionType: MacSharedRow.ID.self) { ids in
-                if let share = ownShare(for: ids, in: rows) {
-                    MacSharedRowMenu(share: share, store: store, onToast: onToast)
-                        .labelStyle(.titleAndIcon)
+            if shown.shows(.lastOpened) {
+                TableColumn(L10n.Shared.metaLastOpened, value: \.lastOpenedSortDate) { row in
+                    secondaryText(
+                        SharedShareFacts.lastOpened(row.lastOpenedAt),
+                        for: row
+                    )
                 }
+                .width(Metrics.dateColumnWidth)
             }
-            // Escape deselects, which closes the inspector.
-            .onExitCommand { selection = [] }
+            if shown.shows(.downloads) {
+                TableColumn(L10n.Shared.metaDownloads, value: \.downloadCount) { row in
+                    secondaryText(row.downloadCount.formatted(), for: row)
+                        .monospacedDigit()
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                }
+                .width(Metrics.downloadsColumnWidth)
+            }
+            if shown.shows(.received) {
+                TableColumn(L10n.Shared.metaReceived, value: \.createdAt) { row in
+                    secondaryText(dateFormat.string(from: row.createdAt), for: row)
+                }
+                .width(Metrics.dateColumnWidth)
+            }
         }
 
         private func secondaryText(_ text: String, for row: MacSharedRow) -> some View {
@@ -208,7 +305,7 @@
 
         private func opacity(for row: MacSharedRow) -> Double {
             let ids = row.child.map { [$0.id] } ?? row.item.shares.map(\.id)
-            return ids.allSatisfy(store.deletingIDs.contains) ? Metrics.deletingOpacity : 1
+            return ids.allSatisfy(store.deletingIDs.contains) ? SharedRowMetrics.deletingOpacity : 1
         }
 
         /// Nil while that share's delete is in flight, so it cannot be deleted or edited twice.
@@ -219,16 +316,28 @@
             return share
         }
 
-        private static func row(_ id: MacSharedRow.ID, in rows: [MacSharedRow]) -> MacSharedRow? {
-            for row in rows {
-                if row.id == id {
-                    return row
-                }
-                if let child = row.children?.first(where: { $0.id == id }) {
-                    return child
-                }
+        private func open(_ ids: Set<MacSharedRow.ID>, in rows: [MacSharedRow]) {
+            if let share = receivedShare(for: ids, in: rows) {
+                onOpen(share)
             }
-            return nil
+        }
+
+        private func receivedShare(for ids: Set<MacSharedRow.ID>, in rows: [MacSharedRow]) -> Share? {
+            guard !isByMe, !isLoading, ids.count == 1, let id = ids.first, let row = Self.row(id, in: rows)
+            else { return nil }
+            let share = row.share ?? row.item.shares[0]
+            return store.state.isExpired(share) ? nil : share
+        }
+
+        private func peekItem(for id: MacSharedRow.ID?, in rows: [MacSharedRow]) -> FileItem? {
+            guard !isLoading, let id, let row = Self.row(id, in: rows) else { return nil }
+            let share = row.item.shares[0]
+            guard isByMe else { return store.state.isExpired(share) ? nil : share.receivedFileItem }
+            return store.shareFiles[share.id] ?? share.item()
+        }
+
+        private static func row(_ id: MacSharedRow.ID, in rows: [MacSharedRow]) -> MacSharedRow? {
+            rows.lazy.compactMap { $0.id == id ? $0 : $0.children?.first { $0.id == id } }.first
         }
 
         private static func allIDs(of rows: [MacSharedRow]) -> [MacSharedRow.ID] {
@@ -242,7 +351,14 @@
         mutate: (inout SharedFeature.State) -> Void = { _ in }
     ) -> some View {
         macSharedPreview(segment, mutate: mutate) {
-            MacSharedTable(store: $0, segment: segment, selection: .constant([]), onToast: { _ in })
+            MacSharedTable(
+                store: $0,
+                segment: segment,
+                selection: .constant([]),
+                isPeeking: .constant(false),
+                onOpen: { _ in },
+                onToast: { _ in }
+            )
         }
         .previewCanvas(.table)
     }

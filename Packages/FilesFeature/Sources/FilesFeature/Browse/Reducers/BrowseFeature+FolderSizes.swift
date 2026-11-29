@@ -17,6 +17,8 @@ extension BrowseFeature {
         if mode == .off {
             state.folderSizes = [:]
             state.refreshingFolderSizeIDs = []
+            state.excludedFolderSizeIDs = []
+            state.refusedFolderSizeRefreshIDs = []
         }
         let jsonCacheStore = jsonCacheStore
         let serverURL = state.serverURL
@@ -49,7 +51,7 @@ extension BrowseFeature {
                 await send(.folderSizesUnavailable)
             } catch {}
         }
-        .cancellable(id: CancelID.folderSizes, cancelInFlight: true)
+        .cancellable(id: state.cancelID(.folderSizes), cancelInFlight: true)
     }
 
     func reduceFolderSizes(_ state: inout State, _ action: Action) -> Effect<Action> {
@@ -57,6 +59,11 @@ extension BrowseFeature {
         case let .folderSizesResponse(attempt, sizes):
             for (id, entry) in sizes {
                 state.folderSizes[id] = entry.shownBytes
+                if entry.isExcluded {
+                    state.excludedFolderSizeIDs.insert(id)
+                } else {
+                    state.excludedFolderSizeIDs.remove(id)
+                }
             }
             let isSettling = sizes.values.contains(where: \.isDirty) || !state.refreshingFolderSizeIDs.isEmpty
             guard isSettling, attempt < Self.folderSizeRetryDelays.count else {
@@ -69,7 +76,7 @@ extension BrowseFeature {
                 try await clock.sleep(for: delay)
                 await send(.folderSizesDue(attempt: attempt + 1))
             }
-            .cancellable(id: CancelID.folderSizes, cancelInFlight: true)
+            .cancellable(id: state.cancelID(.folderSizes), cancelInFlight: true)
 
         case let .folderSizesDue(attempt):
             return loadFolderSizes(state, attempt: attempt)
@@ -93,6 +100,9 @@ extension BrowseFeature {
 
         case let .folderSizeRefreshResponse(id, .failure(error)):
             state.refreshingFolderSizeIDs.remove(id)
+            if error.isBadRequest {
+                state.refusedFolderSizeRefreshIDs.insert(id)
+            }
             state.fileActionErrorMessage = error.userMessage
             return .none
 

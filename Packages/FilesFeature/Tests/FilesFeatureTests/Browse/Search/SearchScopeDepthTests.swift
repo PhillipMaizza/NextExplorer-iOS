@@ -16,6 +16,12 @@ struct SearchScopeDepthTests {
         static let taxesFolder = "Files/Documents/Taxes"
         static let otherFolder = "Files/Other"
         static let taxes = "Taxes"
+        #if os(macOS)
+            static let searchesElsewhere = true
+        #else
+            static let searchesElsewhere = false
+        #endif
+        static let elsewherePaths = searchesElsewhere ? [""] : []
     }
 
     private func state(_ path: String, scope: BrowseFeature.SearchScope = .thisFolder) -> BrowseFeature.State {
@@ -40,6 +46,7 @@ struct SearchScopeDepthTests {
 
     /// Types the query and lets the debounced server search answer with nothing.
     private func searchForQuery(_ store: TestStoreOf<BrowseFeature>, clock: TestClock<Duration>) async {
+        let looksElsewhere = Constants.searchesElsewhere && store.state.canWidenSearch
         await store.send(.searchQueryChanged(Constants.query)) {
             $0.searchQuery = Constants.query
             $0.searchResults = []
@@ -49,6 +56,11 @@ struct SearchScopeDepthTests {
         await store.receive(\.searchResultsResponse) {
             $0.searchAnsweredTerm = Constants.query
             $0.searchPhase = .loaded
+            $0.elsewherePhase = looksElsewhere ? .loading : .idle
+        }
+        guard looksElsewhere else { return }
+        await store.receive(\.searchElsewhereResponse) {
+            $0.elsewherePhase = .loaded
         }
     }
 
@@ -78,7 +90,7 @@ struct SearchScopeDepthTests {
         let store = searchingStore(state(TestPath.filesDocuments), clock: clock, searchedPaths: searchedPaths)
 
         await searchForQuery(store, clock: clock)
-        #expect(searchedPaths.value == [TestPath.filesDocuments])
+        #expect(searchedPaths.value == [TestPath.filesDocuments] + Constants.elsewherePaths)
     }
 
     @Test
@@ -93,12 +105,13 @@ struct SearchScopeDepthTests {
             $0.searchScope = .everywhere
             $0.searchPhase = .loading
             $0.searchAnsweredTerm = nil
+            $0.elsewherePhase = .idle
         }
         await store.receive(\.searchResultsResponse) {
             $0.searchPhase = .loaded
             $0.searchAnsweredTerm = Constants.query
         }
-        #expect(searchedPaths.value == [TestPath.filesDocuments, ""])
+        #expect(searchedPaths.value == [TestPath.filesDocuments] + Constants.elsewherePaths + [""])
     }
 
     @Test

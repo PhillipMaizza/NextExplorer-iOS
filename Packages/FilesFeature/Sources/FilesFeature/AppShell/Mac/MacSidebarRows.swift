@@ -6,99 +6,239 @@
     import SwiftUI
 
     private enum Constants {
-        /// A Mac sidebar row's height and hover wash, matching the system list rows.
-        static let macRowHeight: CGFloat = 28
-        static let hoverOpacity: Double = 0.08
-        static let selectedOpacity: Double = 0.14
-        static let macLogoSize: CGFloat = .size24
+        static let brandHeight: CGFloat = .size40
+        static let logoSize: CGFloat = .size24
+        static let rowRadius: CGFloat = .radiusControl
+        static let selectionShadowRadius: CGFloat = 1
+        static let selectionShadowOffset: CGFloat = 1
+        static let railRadius: CGFloat = .radiusMedium
+        static let railDotInset: CGFloat = 9
     }
 
-    /// The logo and name above the sections. Opens the About window, with the same hover pill as the rows.
+    enum MacSidebarRail {
+        static let width: CGFloat = 84
+        static let item: CGFloat = .size48
+    }
+
+    extension EnvironmentValues {
+        @Entry var isMacSidebarRail = false
+        @Entry var isMacAccountPanelShown: Binding<Bool> = .constant(false)
+    }
+
     struct MacSidebarIdentity: View {
         let action: () -> Void
+        @Environment(\.isMacSidebarRail) private var isRail
         @State private var isHovered = false
 
         var body: some View {
-            aboutButton
-        }
-
-        private var aboutButton: some View {
             Button(action: action) {
                 HStack(spacing: .space8) {
                     IconKit.logo
                         .resizable()
                         .scaledToFit()
-                        .frame(width: Constants.macLogoSize, height: Constants.macLogoSize)
+                        .frame(width: Constants.logoSize, height: Constants.logoSize)
                         .accessibilityHidden(true)
-                    Text(AppIdentity.name)
-                        .type(.headline4, style: .primaryOnSurface)
-                        .lineLimit(1)
-                    Spacer(minLength: 0)
+                    if !isRail {
+                        Text(AppIdentity.name)
+                            .type(.headline4)
+                            .foregroundStyle(Color.macChromeText)
+                            .lineLimit(1)
+                        Spacer(minLength: .zero)
+                    }
                 }
-                .padding(.horizontal, .space12)
-                .frame(maxWidth: .infinity, minHeight: Constants.macRowHeight, alignment: .leading)
+                .padding(.horizontal, isRail ? .zero : .space12)
+                .macSidebarItemFrame(isRail: isRail, height: Constants.brandHeight)
                 .background(
-                    RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                        .fill(Color.primaryDS.opacity(isHovered ? Constants.hoverOpacity : 0))
+                    RoundedRectangle(
+                        cornerRadius: isRail ? Constants.railRadius : Constants.rowRadius,
+                        style: .continuous
+                    )
+                    .fill(isHovered ? Color.macChromeHover : .clear)
                 )
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .padding(.vertical, .space8)
+            .frame(maxWidth: .infinity)
+            .padding(.bottom, .space8)
             .onHover { isHovered = $0 }
             .help(L10n.Menu.about)
             .accessibilityLabel(L10n.Menu.about)
         }
     }
 
-    /// A sidebar row drawn here rather than by the list, so the selected and hovered pills keep a gap
-    /// between rows. Used by the sections and the footer links alike.
     struct MacSidebarRow<Trailing: View>: View {
+        enum Size {
+            case compact
+            case regular
+
+            var height: CGFloat {
+                switch self {
+                case .compact: 28
+                case .regular: 36
+                }
+            }
+
+            var iconSize: CGFloat {
+                switch self {
+                case .compact: 17
+                case .regular: 18
+                }
+            }
+
+            var iconSpacing: CGFloat {
+                switch self {
+                case .compact: .space12
+                case .regular: .space8
+                }
+            }
+
+            var rowGap: CGFloat {
+                switch self {
+                case .compact: .space2
+                case .regular: .zero
+                }
+            }
+
+            func textType(isSelected: Bool) -> Typography.TextType {
+                switch self {
+                case .compact: .body2(isSelected ? .semibold : .regular)
+                case .regular: .body1(isSelected ? .semibold : .regular)
+                }
+            }
+        }
+
         let title: String
         let icon: Image
         var isSelected = false
+        var size: Size = .compact
+        var shortcut: String?
+        var hasDot = false
         let action: () -> Void
         @ViewBuilder var trailing: () -> Trailing
+        @Environment(\.isMacSidebarRail) private var isRail
         @State private var isHovered = false
 
-        private var fillOpacity: Double {
-            if isSelected {
-                Constants.selectedOpacity
-            } else if isHovered {
-                Constants.hoverOpacity
-            } else {
-                0
-            }
+        private var tooltip: String {
+            [title, shortcut].compactMap(\.self).joined(separator: "  ")
         }
 
         var body: some View {
             Button(action: action) {
-                HStack {
-                    Label {
+                HStack(spacing: size.iconSpacing) {
+                    icon
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: size.iconSize, height: size.iconSize)
+                        .foregroundStyle(isSelected ? Color.accentText : Color.macChromeSecondary)
+                        .accessibilityHidden(true)
+                    if !isRail {
                         Text(title)
-                    } icon: {
-                        MacSidebarIcon(image: icon, isAccented: isSelected)
+                            .type(size.textType(isSelected: isSelected))
+                            .foregroundStyle(Color.macChromeText)
+                            .lineLimit(1)
+                        Spacer(minLength: .zero)
+                        if hasDot {
+                            NewFilesDot()
+                                .accessibilityHidden(true)
+                        }
+                        if let shortcut {
+                            MacKeyHint(shortcut, isHighlighted: isSelected)
+                        }
+                        trailing()
                     }
-                    .fontWeight(isSelected ? .semibold : .regular)
-                    Spacer(minLength: 0)
-                    trailing()
                 }
-                .padding(.horizontal, .space12)
-                .frame(maxWidth: .infinity, minHeight: Constants.macRowHeight, alignment: .leading)
-                .background(
-                    RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                        .fill(Color.primaryDS.opacity(fillOpacity))
-                )
-                .contentShape(Rectangle())
+                .padding(.horizontal, isRail ? .zero : .space12)
+                .macSidebarItemFrame(isRail: isRail, height: size.height)
+                .overlay(alignment: .topTrailing) {
+                    if isRail, hasDot {
+                        NewFilesDot()
+                            .padding(Constants.railDotInset)
+                            .accessibilityHidden(true)
+                    }
+                }
+                .macSidebarSelection(isSelected: isSelected, isHovered: isHovered, isRail: isRail)
             }
             .buttonStyle(.plain)
-            .padding(.vertical, .space2)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, size.rowGap)
             .onHover { isHovered = $0 }
+            .help(isRail ? tooltip : "")
+            .accessibilityLabel(title)
             .accessibilityAddTraits(isSelected ? .isSelected : [])
         }
     }
 
+    extension MacSidebarRow where Trailing == EmptyView {
+        init(
+            title: String,
+            icon: Image,
+            isSelected: Bool = false,
+            size: Size = .compact,
+            shortcut: String? = nil,
+            hasDot: Bool = false,
+            action: @escaping () -> Void
+        ) {
+            self.init(
+                title: title,
+                icon: icon,
+                isSelected: isSelected,
+                size: size,
+                shortcut: shortcut,
+                hasDot: hasDot,
+                action: action
+            ) { EmptyView() }
+        }
+    }
+
+    extension View {
+        func macSidebarSelection(isSelected: Bool, isHovered: Bool, isRail: Bool = false) -> some View {
+            let shape = RoundedRectangle(
+                cornerRadius: isRail ? Constants.railRadius : Constants.rowRadius,
+                style: .continuous
+            )
+            return background {
+                if isSelected {
+                    shape
+                        .fill(Color.macSelection)
+                        .shadow(
+                            color: .macCardShadow,
+                            radius: Constants.selectionShadowRadius,
+                            y: Constants.selectionShadowOffset
+                        )
+                } else if isHovered {
+                    shape.fill(Color.macChromeHover)
+                }
+            }
+            .contentShape(Rectangle())
+        }
+
+        func macSidebarItemFrame(isRail: Bool, height: CGFloat) -> some View {
+            frame(
+                minWidth: isRail ? MacSidebarRail.item : nil,
+                maxWidth: isRail ? MacSidebarRail.item : .infinity,
+                minHeight: isRail ? MacSidebarRail.item : height,
+                alignment: isRail ? .center : .leading
+            )
+        }
+    }
+
     /// The Mac sidebar's sections: the app's name, then a row per section with its ⌘ shortcut.
+    enum MacShortcutHint {
+        static let settings = "\u{2318},"
+        static let search = "\u{2318}K"
+        static let find = "\u{2318}F"
+        static let escape = "esc"
+        static let arrows = "\u{2191}\u{2193}"
+        static let sideArrows = "\u{2190}\u{2192}"
+        static let back = "\u{2318}["
+        static let enter = "\u{21B5}"
+        static let space = "space"
+
+        static func tab(_ number: Int) -> String {
+            "\u{2318}\(number)"
+        }
+    }
+
     struct MacSidebarSections: View {
         let store: StoreOf<MainTabFeature>
         @Environment(\.openWindow) private var openWindow
@@ -107,7 +247,7 @@
         private static func shortcutHint(for tab: MainTabFeature.Tab) -> String? {
             guard let index = MainTabSidebar.sectionItems(showsTrash: true).firstIndex(where: { $0.tab == tab })
             else { return nil }
-            return "\u{2318} \(index + 1)"
+            return MacShortcutHint.tab(index + 1)
         }
 
         /// The logo and name above the sections. Opens the About window, and is not a destination.
@@ -124,22 +264,13 @@
             let isSelected = store.selectedTab == item.tab
             return MacSidebarRow(
                 title: item.title,
-                icon: Self.macIcon(for: item.tab, isSelected: isSelected),
-                isSelected: isSelected
+                icon: Self.macIcon(for: item.tab),
+                isSelected: isSelected,
+                size: .regular,
+                shortcut: Self.shortcutHint(for: item.tab),
+                hasDot: hasNewFiles
             ) {
                 store.send(.tabSelected(item.tab))
-            } trailing: {
-                if hasNewFiles {
-                    NewFilesDot()
-                        .accessibilityHidden(true)
-                }
-                if let hint = Self.shortcutHint(for: item.tab) {
-                    MacTag(
-                        text: hint,
-                        tint: isSelected ? .accent : .tertiaryDS,
-                        style: isSelected ? .link : .tertiary
-                    )
-                }
             }
             .listRowInsets(EdgeInsets())
             .accessibilityValue(hasNewFiles ? L10n.Offline.newFilesBadge : "")
@@ -172,16 +303,14 @@
             }
         }
 
-        /// The tab bar artwork is drawn for iOS tab bars; the Mac sidebar uses system symbols
-        /// at the standard sidebar size instead.
-        private static func macIcon(for tab: MainTabFeature.Tab, isSelected: Bool) -> Image {
+        private static func macIcon(for tab: MainTabFeature.Tab) -> Image {
             switch tab {
-            case .browse: isSelected ? IconKit.folderFill : IconKit.folder
-            case .favorites: isSelected ? IconKit.starFill : IconKit.star
-            case .shared: isSelected ? IconKit.shareLinkFill : IconKit.shareLink
-            case .downloads: isSelected ? IconKit.availableOfflineFill : IconKit.availableOffline
-            case .settings: isSelected ? IconKit.gearshapeFill : IconKit.gearshape
-            case .trash: isSelected ? IconKit.deleteFill : IconKit.delete
+            case .browse: IconKit.macSidebarBrowse
+            case .favorites: IconKit.macSidebarFavorites
+            case .shared: IconKit.macSidebarShared
+            case .downloads: IconKit.macSidebarOffline
+            case .settings: IconKit.macSidebarSettings
+            case .trash: IconKit.macSidebarTrash
             }
         }
     }
@@ -195,7 +324,7 @@
         state.selectedTab = selectedTab
         return MacSidebarSections(store: Store(initialState: state) { MainTabFeature() })
             .listStyle(.sidebar)
-            .frame(width: 250, height: 260)
+            .frame(width: MacSidebarWidth.ideal, height: MacSidebarWidth.ideal)
     }
 
     #Preview("Sections, Browse") {
@@ -206,20 +335,39 @@
         previewSections(selectedTab: .downloads)
     }
 
+    #Preview("Sections, rail") {
+        previewSections(selectedTab: .downloads)
+            .environment(\.isMacSidebarRail, true)
+            .frame(width: MacSidebarRail.width)
+    }
+
     #Preview("Identity") {
         MacSidebarIdentity {}
             .padding()
-            .frame(width: 250)
+            .frame(width: MacSidebarWidth.ideal)
     }
 
     #Preview("Rows") {
         VStack(spacing: 0) {
-            MacSidebarRow(title: L10n.Tab.browse, icon: IconKit.tabBrowse, isSelected: true, action: {}) {
-                MacTag(text: "\u{2318} 1")
-            }
-            MacSidebarRow(title: L10n.Tab.favorites, icon: IconKit.tabFavorites, action: {}) { EmptyView() }
+            MacSidebarRow(
+                title: L10n.Tab.browse,
+                icon: IconKit.macSidebarBrowse,
+                isSelected: true,
+                size: .regular,
+                shortcut: MacShortcutHint.tab(1),
+                action: {}
+            )
+            MacSidebarRow(
+                title: L10n.Tab.offline,
+                icon: IconKit.macSidebarOffline,
+                size: .regular,
+                shortcut: MacShortcutHint.tab(4),
+                hasDot: true,
+                action: {}
+            )
+            MacSidebarRow(title: L10n.Tab.settings, icon: IconKit.macSidebarSettings, size: .regular, action: {})
         }
         .padding()
-        .frame(width: 250)
+        .frame(width: MacSidebarWidth.ideal)
     }
 #endif

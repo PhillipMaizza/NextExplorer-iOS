@@ -3,13 +3,11 @@ common.cancel	Ακύρωση
 common.save	Αποθήκευση
 common.edit	Επεξεργασία
 common.retry	Δοκιμάστε ξανά
-common.syncCompleted	Ο συγχρονισμός ολοκληρώθηκε
 common.delete	Διαγραφή
 common.remove	Αφαίρεση
 common.clear	Εκκαθάριση
 common.done	Τέλος
 common.openSettings	Άνοιγμα Ρυθμίσεων
-common.logOut	Αποσύνδεση
 common.close	Κλείσιμο
 common.back	Πίσω
 common.share	Κοινοποίηση
@@ -72,6 +70,16 @@ browse.actionGetInfo	Λήψη πληροφοριών
 browse.actionPermissions	Δικαιώματα
 browse.actionRename	Μετονομασία
 browse.actionExtract	Εξαγωγή
+browse.actionExtractHere	Αποσυμπίεση εδώ
+browse.actionVersions	Εκδόσεις
+browse.actionShowAllVersions	Εμφάνιση όλων των εκδόσεων…
+browse.downloadAsTitle	Λήψη %lld στοιχείων ως
+browse.downloadOneArchive	Ένα αρχείο συμπίεσης
+browse.downloadSeparateFiles	Ξεχωριστά αρχεία
+browse.downloadSeparateFilesHint	Κάθε φάκελος έρχεται ως ξεχωριστό ZIP.
+browse.downloadSaveTo	Αποθήκευση σε
+browse.downloadToFilesApp	Αρχεία
+browse.downloadToShareSheet	Κοινοποίηση…
 browse.actionCompress	Συμπίεση
 browse.actionDownload	Λήψη
 browse.actionAddToFavorites	Προσθήκη στα Αγαπημένα
@@ -99,17 +107,36 @@ browse.searchNoMatchesInFolder	Κανένα αποτέλεσμα για «%@».
 browse.searchEverywhere	Αναζήτηση παντού
 browse.searchFailed	Η αναζήτηση απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.
 browse.progressExtracting	Εξαγωγή…
+browse.archivePasswordTitle	Απαιτείται κωδικός
+browse.archivePasswordMessage	Αυτό το αρχείο συμπίεσης προστατεύεται. Εισαγάγετε τον κωδικό του για να το αποσυμπιέσετε.
+browse.archivePasswordPlaceholder	Κωδικός αρχείου συμπίεσης
+browse.archivePasswordInvalid	Λάθος κωδικός ή το αρχείο συμπίεσης είναι κατεστραμμένο.
 browse.progressCompressing	Συμπίεση…
 browse.offlineBannerDetail	Εμφάνιση αποθηκευμένου αντιγράφου από %@
 browse.actionCopy	Αντιγραφή
-browse.destinationPickerMoveTitle	Μετακίνηση σε…
+browse.destinationPickerMoveTitle	Μετακίνηση σε
 browse.destinationPickerConfirmMove	Μετακίνηση εδώ
+browse.destinationPickerCopyTitle	Αντιγραφή σε
+browse.destinationPickerConfirmCopy	Αντιγραφή εδώ
+browse.actionMoveTo	Μετακίνηση σε…
+browse.actionCopyTo	Αντιγραφή σε…
 browse.destinationPickerNoFolders	Δεν υπάρχουν φάκελοι εδώ
 browse.destinationPickerLoadFailed	Δεν ήταν δυνατή η φόρτωση των φακέλων.
+browse.destinationPickerMoveItems#one	Μετακίνηση %lld στοιχείου
+browse.destinationPickerMoveItems#other	Μετακίνηση %lld στοιχείων
+browse.destinationPickerCopyItems#one	Αντιγραφή %lld στοιχείου
+browse.destinationPickerCopyItems#other	Αντιγραφή %lld στοιχείων
+browse.destinationPickerLocations	Τοποθεσίες
+browse.destinationPickerInto	Σε %@
+browse.destinationPickerAlreadyThere	Ήδη στο %@
+browse.destinationPickerIntoItself	Ένας φάκελος δεν μπορεί να μπει στον εαυτό του
+browse.destinationPickerNoRights	Δεν μπορείτε να προσθέσετε αυτά τα στοιχεία εδώ
+browse.destinationPickerChooseFolder	Επιλέξτε φάκελο
 browse.actionMove	Μετακίνηση
 browse.actionPaste	Επικόλληση
 browse.actionPasteCount	Επικόλληση %lld στοιχείων
 browse.actionPasteHere	Επικόλληση εδώ
+browse.actionPasteIntoFolder	Επικόλληση στον φάκελο
 browse.actionClearClipboard	Εκκαθάριση προχείρου
 browse.clipboardCopiedOne	Αντιγράφηκε το %@
 browse.clipboardCopiedMany	Αντιγράφηκαν %lld στοιχεία
@@ -142,6 +169,12 @@ favorites.editIconOutline	Περίγραμμα
 favorites.editIconSolid	Γεμάτο
 favorites.editColorLabel	Χρώμα
 favorites.editColorDefault	Προεπιλογή
+favorites.editColorRed	Κόκκινο
+favorites.editColorOrange	Πορτοκαλί
+favorites.editColorYellow	Κίτρινο
+favorites.editColorGreen	Πράσινο
+favorites.editColorBlue	Μπλε
+favorites.editColorPurple	Μωβ
 favorites.editSave	Αποθήκευση
 favorites.reorderFailed	Δεν ήταν δυνατή η αποθήκευση της νέας σειράς.
 favorites.removeConfirm#one	Αφαίρεση %lld αγαπημένου;
@@ -161,6 +194,7 @@ downloads.errorMissing	Το αρχείο δεν βρέθηκε πλέον.
 downloads.errorGeneric	Δεν ήταν δυνατή η ολοκλήρωση της ενέργειας.
 unsupportedPreview.genericType	Αρχείο
 unsupportedPreview.cannotOpen	Αυτή η εφαρμογή δεν μπορεί να ανοίξει αυτόν τον τύπο αρχείου.
+unsupportedPreview.noPreview	Δεν υπάρχει προεπισκόπηση για αρχεία %@
 uploads.navigationTitle	Μεταφορτώσεις
 uploads.menuTitle	Μεταφόρτωση
 uploads.actionUploadFromFiles	Μεταφόρτωση από τα Αρχεία
@@ -168,7 +202,7 @@ uploads.actionUploadFromPhotos	Μεταφόρτωση από τη Συλλογή
 uploads.actionTakePhoto	Λήψη φωτογραφίας ή βίντεο
 uploads.cameraDeniedTitle	Απαιτείται πρόσβαση στην κάμερα
 uploads.cameraDeniedMessage	Επιτρέψτε την πρόσβαση στην κάμερα στις Ρυθμίσεις για να τραβήξετε φωτογραφία ή βίντεο.
-uploads.destinationTitle	Μεταφόρτωση σε…
+uploads.destinationTitle	Μεταφόρτωση σε
 uploads.destinationConfirm	Μεταφόρτωση εδώ
 uploads.reviewTitleOne	Μεταφόρτωση 1 αρχείου
 uploads.reviewTitleMany	Μεταφόρτωση %lld αρχείων
@@ -201,6 +235,7 @@ uploads.cancelAll	Ακύρωση όλων των μεταφορτώσεων
 shared.navigationTitle	Κοινόχρηστα
 shared.segmentByMe	Από εμένα
 shared.segmentWithMe	Με εμένα
+shared.sharedWithMe	Κοινόχρηστα με εμένα
 shared.sectionExpired	Έληξε
 shared.filterAll	Όλα
 shared.filterAnyone	Οποιοσδήποτε
@@ -252,6 +287,27 @@ shared.badgeExpired	έληξε
 shared.emptyByMe	Κοινοποιήστε ένα αρχείο ή φάκελο για να δείτε εδώ τον σύνδεσμό του.
 shared.emptyWithMe	Οι σύνδεσμοι που κοινοποιούν σε εσάς άλλοι εμφανίζονται εδώ.
 shared.noSearchMatches	Καμία κοινοποίηση δεν ταιριάζει με «%@».
+shared.noSearchMatchesFiltered	Τίποτα εδώ δεν ταιριάζει με «%@». Επιλέξτε Όλα για αναζήτηση σε όλους τους συνδέσμους.
+shared.searchPrompt	Αναζήτηση κοινοποιήσεων
+shared.deleteLink	Διαγραφή συνδέσμου
+shared.links	Σύνδεσμοι
+shared.quotedLabel	«%@»
+shared.limit	Περιορισμός
+shared.link	Σύνδεσμος
+shared.direct	Άμεσος
+shared.directDownloadLink	Σύνδεσμος άμεσης λήψης
+shared.directHint	Παρακάμπτει τη σελίδα κοινής χρήσης. Για ενσωμάτωση του αρχείου ή χρήση σε σενάρια.
+shared.directOpen	Άνοιγμα στο πρόγραμμα περιήγησης
+shared.directOpenDetail	Το εμφανίζει αν μπορεί το πρόγραμμα περιήγησης, αλλιώς το κατεβάζει
+shared.directDownloadDetail	Αποθηκεύει πάντα το αρχείο
+shared.directRawDetail	Σκέτα bytes, για σενάρια και ενσωματώσεις
+shared.directZip	Λήψη ZIP
+shared.directZipDetail	Όλος ο φάκελος ως ένα αρχείο ZIP
+shared.linkExpires	Λήξη συνδέσμου
+shared.tomorrow	Αύριο
+shared.inSevenDays	Σε 7 ημέρες
+shared.inThirtyDays	Σε 30 ημέρες
+shared.endsOn	Λήγει %@
 shared.deleteTitle	Διαγραφή συνδέσμου κοινοποίησης;
 shared.deleteMessage	Ο σύνδεσμος σταματά να λειτουργεί αμέσως. Το ίδιο το αρχείο ή ο φάκελος δεν επηρεάζεται.
 shared.sharedByUnknown	Κάποιος
@@ -260,16 +316,14 @@ shared.metaSharedBy	Κοινοποιήθηκε από
 shared.metaSharedWith	Κοινοποιήθηκε σε
 shared.anyoneWithLink	Όποιος έχει τον σύνδεσμο
 shared.actionShareLink	Σύνδεσμος κοινοποίησης
-shared.actionFolderLink	Σύνδεσμος φακέλου
-shared.actionFileLink	Σύνδεσμος αρχείου
 shared.copiedShareLink	Ο σύνδεσμος κοινοποίησης αντιγράφηκε
 shared.copiedFolderZip	Ο σύνδεσμος ZIP του φακέλου αντιγράφηκε
 shared.copiedDirectFile	Ο άμεσος σύνδεσμος αρχείου αντιγράφηκε
 createShare.title	Δημιουργία συνδέσμου κοινοποίησης
 createShare.titleCreated	Η κοινοποίηση δημιουργήθηκε
 createShare.sectionLabel	Ετικέτα
-createShare.sectionAccessMode	Λειτουργία πρόσβασης
 createShare.sectionWhoCanAccess	Ποιος έχει πρόσβαση
+createShare.addPeople	Προσθήκη ατόμων
 createShare.sectionShareLink	Σύνδεσμος κοινοποίησης
 createShare.togglePasswordProtect	Προστασία με κωδικό πρόσβασης
 createShare.toggleSetExpiration	Ορισμός ημερομηνίας λήξης
@@ -289,6 +343,23 @@ createShare.summaryPasswordProtected	Προστατευμένο
 createShare.summaryExpires	Λήγει
 createShare.summarySpecificPeople	Συγκεκριμένα άτομα
 createShare.errorPastExpiration	Επιλέξτε ημερομηνία λήξης στο μέλλον.
+createShare.peopleCan	Οι χρήστες μπορούν
+createShare.accessViewOnly	Μόνο προβολή
+createShare.accessViewOnlyHint	Άνοιγμα και ανάγνωση. Χωρίς αντίγραφα.
+createShare.accessCanDownload	Λήψη
+createShare.accessCanDownloadHint	Άνοιγμα και λήψη.
+createShare.accessCanEdit	Επεξεργασία
+createShare.accessCanEditHint	Άνοιγμα, αλλαγή, προσθήκη και διαγραφή αρχείων.
+createShare.accessCanEditFileHint	Άνοιγμα, λήψη και αλλαγή του αρχείου.
+createShare.accessCustomHint	Επιλέξτε κάθε άδεια.
+createShare.permissionDelete	Διαγραφή αρχείων
+createShare.permissionCreateFolders	Δημιουργία φακέλων
+createShare.permissionCreateFiles	Δημιουργία αρχείων
+createShare.permissionUpload	Μεταφόρτωση αρχείων και φακέλων
+createShare.versionsVisible	Εμφάνιση εκδόσεων αρχείων
+createShare.versionsVisibleHint	Όσοι χρησιμοποιούν αυτή την κοινή χρήση βλέπουν τις προηγούμενες εκδόσεις των αρχείων της και μπορούν να τις επαναφέρουν αν έχουν δικαίωμα επεξεργασίας.
+createShare.versionsDownload	Λήψη εκδόσεων
+createShare.passwordAnyoneOnly	Μόνο για «Όποιος έχει τον σύνδεσμο». Τα άτομα που επιλέγετε συνδέονται αντί για αυτό.
 editShare.title	Επεξεργασία συνδέσμου κοινοποίησης
 editShare.save	Αποθήκευση αλλαγών
 editShare.passwordKeepHint	Αφήστε το κενό για να διατηρηθεί ο τρέχων κωδικός πρόσβασης
@@ -296,9 +367,6 @@ editShare.saved	Οι αλλαγές αποθηκεύτηκαν
 editShare.custom	Προσαρμογή
 editShare.neverFooter	Ο σύνδεσμος λειτουργεί μέχρι να τον διαγράψετε.
 editShare.usersHint	Μόνο τα άτομα που επιλέγετε, αφού συνδεθούν.
-editShare.readOnlyHint	Τα άτομα μπορούν να ανοίγουν και να κατεβάζουν.
-editShare.readWriteHint	Τα άτομα μπορούν επίσης να ανεβάζουν, να μετονομάζουν και να διαγράφουν μέσα.
-editShare.readWriteFileHint	Τα άτομα μπορούν επίσης να επεξεργάζονται το αρχείο.
 editShare.discardTitle	Απόρριψη αλλαγών;
 editShare.discardMessage	Οι αλλαγές σας σε αυτόν τον σύνδεσμο δεν έχουν αποθηκευτεί.
 editShare.discard	Απόρριψη
@@ -369,6 +437,7 @@ activityLog.retentionInvalid	Από 1 έως 3650 ημέρες.
 activityLog.saveButton	Αποθήκευση αλλαγών
 activityLog.off	Η καταγραφή είναι απενεργοποιημένη, επομένως δεν καταγράφεται τίποτα.
 activityLog.none	Δεν έχει καταγραφεί ακόμη τίποτα.
+activityLog.noMatches	Τίποτα δεν ταιριάζει με αυτά τα φίλτρα.
 activityLog.filterAction	Είδος
 activityLog.anyAction	Οποιοδήποτε είδος
 activityLog.filterOutcome	Αποτέλεσμα
@@ -514,6 +583,7 @@ accessRules.permissionHidden	Κρυφό
 accessRules.remove	Αφαίρεση
 accessRules.unavailable	Οι κανόνες πρόσβασης είναι διαθέσιμοι μόνο στους διαχειριστές.
 accessRules.saveButton	Αποθήκευση αλλαγών
+settings.changesSaved	Οι αλλαγές αποθηκεύτηκαν
 settings.rowThumbnails	Μικρογραφίες
 settings.rowAccessRules	Κανόνες πρόσβασης φακέλων
 settings.navigationTitle	Ρυθμίσεις
@@ -554,7 +624,7 @@ settings.removeAllDownloadsConfirm	Αφαίρεση όλων
 settings.removeAllDownloadsMessage	Αυτό διαγράφει κάθε αρχείο που έχει ληφθεί από αυτήν τη συσκευή. Παραμένουν στον διακομιστή.
 settings.clearCacheTitle	Εκκαθάριση προσωρινής μνήμης;
 settings.clearCacheConfirm	Εκκαθάριση
-settings.clearCacheMessage	Αυτό εκκαθαρίζει τις προεπισκοπήσεις, τις μικρογραφίες και τις αποθηκευμένες λίστες φακέλων που χρησιμοποιούνται εκτός σύνδεσης. Τίποτα στον διακομιστή δεν επηρεάζεται.
+settings.clearCacheMessage	Αυτό εκκαθαρίζει τις προεπισκοπήσεις, τις μικρογραφίες και τις αποθηκευμένες λίστες φακέλων αυτού του λογαριασμού που χρησιμοποιούνται εκτός σύνδεσης. Οι άλλοι λογαριασμοί και ο διακομιστής δεν επηρεάζονται.
 settings.signOutAlertTitle	Αποσύνδεση;
 settings.signOutMessage	Θα χρειαστεί να συνδεθείτε ξανά για να αποκτήσετε πρόσβαση στα αρχεία σας. Οι προεπισκοπήσεις, οι μικρογραφίες και οι αποθηκευμένες λίστες φακέλων σε αυτήν τη συσκευή θα εκκαθαριστούν.
 settings.signOutButton	Αποσύνδεση
@@ -591,6 +661,10 @@ fileInfo.rowSize	Μέγεθος
 fileInfo.rowLocation	Θέση
 fileInfo.rowDateModified	Ημερομηνία τροποποίησης
 fileInfo.rowDateCreated	Ημερομηνία δημιουργίας
+fileInfo.rowContains	Περιέχει
+fileInfo.rowWhere	Θέση
+fileInfo.rowModified	Τροποποιήθηκε
+fileInfo.rowCreated	Δημιουργήθηκε
 fileInfo.rowFiles	Αρχεία
 fileInfo.rowFolders	Φάκελοι
 fileInfo.rowTotalSize	Συνολικό μέγεθος
@@ -603,6 +677,7 @@ fileInfo.rowDateTaken	Ημερομηνία λήψης
 fileInfo.rowDuration	Διάρκεια
 fileInfo.partialScan	Μετρήθηκε με μερική σάρωση: αυτός ο φάκελος είναι πολύ μεγάλος.
 permissions.title	Δικαιώματα
+permissions.titleFor	Δικαιώματα για «%@»
 permissions.sectionMode	Λειτουργία
 permissions.numericLabel	Αριθμητικό
 permissions.applyToEnclosed	Εφαρμογή στα περιεχόμενα στοιχεία
@@ -618,11 +693,21 @@ permissions.scopeOthers	Άλλοι
 permissions.rightRead	Ανάγνωση
 permissions.rightWrite	Εγγραφή
 permissions.rightExecute	Εκτέλεση
+permissions.rightOpen	Άνοιγμα
+permissions.rightRun	Εκτέλεση
+permissions.scopeEveryone	Όλοι
 archive.emptyFolder	Αυτός ο φάκελος είναι κενός.
+archive.unreadable	Αυτό το αρχείο συμπίεσης είναι κενό ή δεν μπορεί να διαβαστεί.
 archive.openFailed	Δεν ήταν δυνατό το άνοιγμα αυτού του αρχείου.
 archive.openArchiveFailed	Δεν ήταν δυνατό το άνοιγμα αυτού του αρχείου συμπίεσης.
 archive.entryTooLarge	Αυτό το στοιχείο είναι πολύ μεγάλο για άνοιγμα.
+archive.passwordProtected	Αυτό το αρχείο συμπίεσης προστατεύεται με κωδικό.
+archive.tooManyEntries	Αυτό το αρχείο συμπίεσης περιέχει πάρα πολλά στοιχεία για να ανοίξει.
+archive.entryEncrypted	Αυτό το αρχείο είναι κρυπτογραφημένο και δεν μπορεί να προβληθεί.
 gallery.loadFailed	Δεν ήταν δυνατή η φόρτωση αυτής της εικόνας.
+gallery.loadFailedTitle	Δεν ήταν δυνατή η φόρτωση του %@
+gallery.decodeFailed	Το αρχείο μπορεί να είναι κατεστραμμένο ή σε μορφή που δεν διαβάζει αυτό το Mac.
+gallery.checkConnection	Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.
 textPreview.saved	Αποθηκεύτηκε
 textPreview.loadFailed	Δεν ήταν δυνατή η φόρτωση αυτού του αρχείου. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.
 textPreview.unsavedTitle	Αποθήκευση αλλαγών στο «%@»;
@@ -735,9 +820,10 @@ login.hidePassword	Απόκρυψη κωδικού πρόσβασης
 login.submit	Σύνδεση
 login.plaintextWarning	Αυτή η σύνδεση δεν είναι κρυπτογραφημένη. Ο κωδικός πρόσβασης και η συνεδρία σας αποστέλλονται σε απλό κείμενο μέσω του τοπικού δικτύου.
 error.sessionExpired	Η συνεδρία σας έληξε. Συνδεθείτε ξανά.
+error.accountsSignedOut	Έγινε αποσύνδεση από %@. Συνδεθείτε ξανά με Προσθήκη λογαριασμού.
 error.rateLimited	Πάρα πολλά αιτήματα. Δοκιμάστε ξανά σε λίγο.
 error.network	Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή.
-error.offline	Είστε εκτός σύνδεσης. Συνδεθείτε στο διαδίκτυο και δοκιμάστε ξανά.
+error.offline	Ο διακομιστής δεν είναι προσβάσιμος. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.
 error.decoding	Ο διακομιστής απάντησε απροσδόκητα.
 error.server	Σφάλμα διακομιστή (%lld).
 error.forbidden	Δεν έχετε δικαίωμα να το κάνετε αυτό.
@@ -832,6 +918,7 @@ login.errorUnexpectedResponse	Απροσδόκητη απάντηση από τ�
 login.errorKeychain	Δεν ήταν δυνατή η αποθήκευση της συνεδρίας σας σε αυτήν τη συσκευή.
 login.errorRateLimited	Πάρα πολλές προσπάθειες. Περιμένετε λίγα λεπτά και δοκιμάστε ξανά.
 login.ssoButton	Σύνδεση με SSO
+login.ssoOnlyNote	Αυτός ο διακομιστής χρησιμοποιεί ενιαία σύνδεση. Συνδέεστε με τον λογαριασμό του οργανισμού σας σε ασφαλές παράθυρο.
 login.orDivider	ή
 login.errorSso	Το single sign-on δεν ολοκληρώθηκε. Δοκιμάστε ξανά.
 login.errorNoAuthMethods	Αυτός ο διακομιστής δεν έχει ενεργοποιημένες μεθόδους σύνδεσης.
@@ -879,6 +966,10 @@ tipJar.toastThanks	Ευχαριστούμε που στηρίζετε το έρ�
 tipJar.errorLoad	Δεν ήταν δυνατή η φόρτωση των επιλογών φιλοδωρήματος. Δοκιμάστε ξανά.
 tipJar.errorPurchase	Η αγορά δεν ολοκληρώθηκε. Δοκιμάστε ξανά.
 tipJar.pending	Αναμονή έγκρισης. Θα χρεωθείτε μόλις εγκριθεί.
+tipJar.mostPopular	Πιο δημοφιλές
+tipJar.noteCoffee	Καύσιμο για ένα απόγευμα διορθώσεων
+tipJar.noteCake	Βοηθά να κυκλοφορήσει η επόμενη λειτουργία
+tipJar.noteGenerous	Κρατά το NextExplorer δωρεάν για όλους
 offline.sectionTitle	Εκτός σύνδεσης
 offline.settingsRow	Λήψη αρχείων για χρήση εκτός σύνδεσης
 offline.footnote	Τα αρχεία που έχουν ληφθεί ανοίγουν ακόμη και χωρίς σύνδεση.
@@ -928,10 +1019,6 @@ browse.clipboardCutMany	%lld στοιχεία έτοιμα για μετακίν
 menu.enclosingFolder	Περιέχων φάκελος
 common.more	Περισσότερα
 openWith.print	Εκτύπωση…
-menu.newWindow	Νέο παράθυρο
-menu.newTab	Νέα καρτέλα
-browse.actionOpenInNewWindow	Άνοιγμα σε νέο παράθυρο
-browse.actionOpenInNewTab	Άνοιγμα σε νέα καρτέλα
 select.slideTipTitle	Σύρετε για επιλογή
 select.slideTipMessage	Σύρετε ένα δάχτυλο πλάγια πάνω από στοιχεία για να επιλέξετε πολλά μαζί.
 settings.rowAppearance	Εμφάνιση
@@ -940,6 +1027,9 @@ appearance.light	Φωτεινή
 appearance.dark	Σκοτεινή
 browse.myFiles	Τα αρχεία μου
 browse.myFilesSubtitle	Ορατό μόνο σε εσάς
+browse.noValue	--
+browse.today	Σήμερα
+browse.yesterday	Χθες
 downloadQueue.navigationTitle	Ουρά λήψεων
 downloadQueue.emptyList	Δεν υπάρχουν λήψεις σε εξέλιξη.
 downloadQueue.statusSaved	Αποθηκεύτηκε
@@ -954,6 +1044,8 @@ downloadQueue.bytesOf	%1$@ από %2$@
 downloadQueue.timeLeft	Απομένουν %@
 browse.sectionPersonal	Προσωπικά
 macSettings.addAccount	Προσθήκη λογαριασμού…
+macSettings.accountSettings	Ρυθμίσεις λογαριασμού
+macSettings.switchAccountHeader	Εναλλαγή λογαριασμού
 macSettings.changePassword	Αλλαγή κωδικού πρόσβασης…
 macSettings.signOut	Αποσύνδεση…
 macSettings.switchAccount	Εναλλαγή σε αυτόν τον λογαριασμό
@@ -965,25 +1057,32 @@ macSettings.roleUser	Χρήστης
 macSettings.status	Κατάσταση
 macSettings.statusSignedIn	Συνδεδεμένος
 macSettings.cache	Προσωρινή μνήμη
+macSettings.cachedFiles	Αρχεία στην κρυφή μνήμη
 macSettings.support	Βοήθεια και υποστήριξη…
 macSettings.permission	Δικαίωμα
 macSettings.icon	Εικονίδιο
 menu.go	Μετάβαση
-menu.activity	Μεταφορές
 menu.showAll	Εμφάνιση όλων
 uploads.notifyDone	Οι μεταφορτώσεις ολοκληρώθηκαν
 uploads.notifyBody#one	Μεταφορτώθηκε %lld αρχείο
 uploads.notifyBody#other	Μεταφορτώθηκαν %lld αρχεία
+uploads.summary	Μεταφορτώθηκαν %1$lld από %2$lld
+uploads.uploadMore	Μεταφόρτωση περισσότερων αρχείων
 downloadQueue.notifyDone	Οι λήψεις ολοκληρώθηκαν
 fileInfo.rowSoftware	Λογισμικό
 fileInfo.sectionVersions	Εκδόσεις
 fileInfo.versionsNone	Δεν υπάρχουν προηγούμενες εκδόσεις
+fileInfo.versionsLoadFailed	Δεν ήταν δυνατή η φόρτωση των εκδόσεων. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.
 fileInfo.versionRestore	Επαναφορά…
 fileInfo.restoreTitle	Επαναφορά αυτής της έκδοσης;
 fileInfo.restoreMessage	Το αρχείο επιστρέφει στην κατάσταση που είχε στις %@. Ό,τι περιέχει τώρα διατηρείται ως έκδοση.
 fileInfo.restoreConfirm	Επαναφορά
 fileInfo.sectionSharing	Κοινοποίηση
 fileInfo.notShared	Κανένας σύνδεσμος κοινοποίησης
+fileInfo.createLink	Δημιουργία συνδέσμου
+fileInfo.newLink	Νέος σύνδεσμος
+fileInfo.versionCurrent	Τρέχουσα
+fileInfo.quickFavorite	Αγαπημένο
 fileInfo.versionActions	Ενέργειες έκδοσης
 fileInfo.versionDownload	Λήψη…
 fileInfo.versionSaveCopy	Αποθήκευση ως αντίγραφο
@@ -1006,14 +1105,14 @@ menu.copyPath	Αντιγραφή διαδρομής
 menu.recentFolders	Πρόσφατοι φάκελοι
 menu.clearRecent	Εκκαθάριση μενού
 common.loading	Φόρτωση…
-browse.quickLookUnavailable	Η Γρήγορη προβολή δεν είναι διαθέσιμη για αυτόν τον τύπο αρχείου.
-browse.quickLookTooLarge	Αυτό το αρχείο είναι πολύ μεγάλο για τη Γρήγορη προβολή.
 menu.zoomIn	Μεγέθυνση
 menu.zoomOut	Σμίκρυνση
 menu.zoomToFit	Προσαρμογή στο παράθυρο
 menu.quitTransfersTitle	Έξοδος από το NextExplorer;
 menu.quitTransfersMessage	Μεταφορτώσεις ή λήψεις βρίσκονται ακόμη σε εξέλιξη. Αν βγείτε τώρα, θα σταματήσουν.
 menu.quitTransfersConfirm	Έξοδος
+menu.toggleSidebar	Εμφάνιση ή απόκρυψη πλαϊνής στήλης
+menu.hideInspector	Απόκρυψη επιθεωρητή
 media.play	Αναπαραγωγή
 media.pause	Παύση
 media.position	Θέση αναπαραγωγής
@@ -1047,6 +1146,7 @@ login.addClientCertificate	Προσθήκη πιστοποιητικού
 login.manageClientCertificate	Διαχείριση πιστοποιητικού
 settings.clientCertificate	Πιστοποιητικό πελάτη
 settings.clientCertificateNone	Κανένα
+login.clientCertificateAdded	Το πιστοποιητικό προστέθηκε
 login.usingClientCertificate	Χρήση πιστοποιητικού πελάτη %@
 login.changeClientCertificate	Αλλαγή
 login.ssoClientCertificateNote	Το single sign-on ανοίγει στο Safari, το οποίο δεν μπορεί να χρησιμοποιήσει το πιστοποιητικό πελάτη αυτής της εφαρμογής. Συνδεθείτε με τον κωδικό πρόσβασής σας ή εγκαταστήστε το πιστοποιητικό σε αυτήν τη συσκευή για να χρησιμοποιήσετε το single sign-on.
@@ -1130,17 +1230,24 @@ trashSettings.environmentNote	Οι προεπιλογές προέρχονται
 trashSettings.versionsEnvironmentNote	Οι προεπιλογές προέρχονται από τα VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE και VERSIONS_SESSION_CHECKPOINT_MINUTES.
 versionedFiles.refresh	Ανανέωση
 browse.actionAvailableOffline	Διαθέσιμο εκτός σύνδεσης
+browse.actionKeepOffline	Διατήρηση εκτός σύνδεσης
 browse.actionSaveToDevice	Αποθήκευση στη συσκευή
 previewToolbar.saveToDevice	Αποθήκευση στη συσκευή
 downloadQueue.savedToPhotos	Αποθηκεύτηκε στις Φωτογραφίες
 downloadQueue.savedToDevice	Αποθηκεύτηκε στη συσκευή σας
 downloadQueue.photosAccessDenied	Επιτρέψτε την πρόσβαση στις Φωτογραφίες από τις Ρυθμίσεις για να αποθηκεύετε εικόνες και βίντεο.
 downloadQueue.photosSaveFailed	Δεν ήταν δυνατή η προσθήκη στις Φωτογραφίες.
+downloadQueue.summary	Αποθηκεύτηκαν %1$lld από %2$lld
 tab.offline	Εκτός σύνδεσης
 offline.sectionSavedEarlier	Αποθηκεύτηκαν παλαιότερα
 offline.newFilesBadge	Νέα αρχεία διαθέσιμα εκτός σύνδεσης
 search.onDevice	Στη συσκευή
 search.remote	Απομακρυσμένα
+search.inOtherFolders	Σε άλλους φακέλους
+search.volumes	Τόμοι
+search.noMatchesAnywhere	Κανένα αποτέλεσμα πουθενά για «%@».
+search.nothingInThisFolder	Τίποτα σε αυτόν τον φάκελο δεν ονομάζεται ή δεν περιέχει «%@».
+search.showAllEverywhere	Εμφάνιση όλων των αποτελεσμάτων παντού
 offline.tabEmpty	Τίποτα δεν είναι διαθέσιμο εκτός σύνδεσης ακόμη. Επιλέξτε «Διαθέσιμο εκτός σύνδεσης» σε ένα αρχείο ή φάκελο.
 offline.removeItemTitle	Κατάργηση του «%@» από τα διαθέσιμα εκτός σύνδεσης;
 offline.removeItemsTitle	Κατάργηση %lld στοιχείων από τα διαθέσιμα εκτός σύνδεσης;
@@ -1158,7 +1265,10 @@ shareUpload.nameLabel	Όνομα αρχείου
 shareUpload.namesLabel	Ονόματα αρχείων
 shareUpload.nameHint	Το όνομα με το οποίο ανεβαίνει το αρχείο. Η επέκταση μένει ίδια.
 spotlight.placeholder	Αναζήτηση αρχείων και φακέλων
+spotlight.hintMove	Μετακίνηση
+spotlight.hintOpen	Άνοιγμα
 trash.title	Κάδος απορριμμάτων
+trash.searchPrompt	Αναζήτηση στον κάδο
 trash.moveToTrash	Μεταφορά στον κάδο
 trash.deletePermanently	Οριστική διαγραφή
 trash.deleteMessage#one	Θα πάει στον κάδο, που κρατά τα διαγραμμένα στοιχεία για %lld ημέρα ώστε να μπορούν να επανέλθουν.
@@ -1198,6 +1308,7 @@ trash.deletedByUnknown	Άγνωστος
 trash.deletedBy	Διαγράφηκε από %@
 trash.restore	Επαναφορά
 trash.restoreTo	Επαναφορά σε…
+trash.restoreToTitle	Επαναφορά σε
 trash.restoreHere	Επαναφορά εδώ
 trash.restoreFolder	Επαναφορά ολόκληρου του φακέλου
 trash.openLocation	Άνοιγμα αρχικής θέσης
@@ -1252,15 +1363,39 @@ trash.columnDeletedOn	Ημερομηνία διαγραφής
 trash.columnRemoved	Αφαίρεση
 emptyState.dropHintFiles	Μπορείτε επίσης να σύρετε αρχεία εδώ από τα Αρχεία ή τις Φωτογραφίες.
 emptyState.dropHintFinder	Μπορείτε επίσης να σύρετε αρχεία εδώ από το Finder.
+login.stepServer	Διακομιστής
+login.stepLogIn	Σύνδεση
+login.stepCode	Κωδικός
+apiTokens.badgeExpired	Έληξε
+common.decrease	Μείωση
+common.increase	Αύξηση
+common.moreInfo	Περισσότερες πληροφορίες
+common.retryFailed	Επανάληψη αποτυχημένων
+common.clearFinished	Εκκαθάριση ολοκληρωμένων
+versionedFiles.pathHeader	Διαδρομή
+versionedFiles.versionsHeader	Εκδόσεις
+fileInfo.sectionSelected	Επιλεγμένα
+fileInfo.selectionFootnote	Η κοινή χρήση, οι εκδόσεις και τα δικαιώματα εμφανίζονται όταν επιλέγετε ένα στοιχείο.
+fileInfo.moreSelected	Ακόμη %lld
+fileInfo.dateRange	%1$@ – %2$@
+browse.folderCount#one	%lld φάκελος
+browse.folderCount#other	%lld φάκελοι
+browse.fileCount#one	%lld αρχείο
+browse.fileCount#other	%lld αρχεία
+browse.contentSummary	%1$@, %2$@
 settings.rowDefaultSort	Προεπιλεγμένη ταξινόμηση
 settings.rowSortOrder	Σειρά
-settings.defaultSortFooter	Οι φάκελοι που δεν έχετε ταξινομήσει ανοίγουν με αυτή τη σειρά. Ένας φάκελος που ταξινομείτε κρατά τη δική του σειρά σε κάθε συσκευή συνδεδεμένη σε αυτόν τον διακομιστή.
+settings.defaultSortFooter	Οι φάκελοι που δεν έχετε ταξινομήσει ανοίγουν με αυτή τη σειρά.\nΈνας φάκελος που ταξινομείτε κρατά τη δική του σειρά σε κάθε συσκευή συνδεδεμένη σε αυτόν τον διακομιστή.
 settings.sectionSecurity	Ασφάλεια
 settings.rowRequireSignIn	Απαίτηση σύνδεσης
 lock.title	Το NextExplorer είναι κλειδωμένο
 lock.subtitle	Συνδεθείτε ξανά για να ανοίξετε τα αρχεία σας.
 lock.signIn	Σύνδεση
 lock.otherAccount	Αυτός είναι άλλος λογαριασμός. Συνδεθείτε ως %@ για ξεκλείδωμα ή αποσυνδεθείτε.
+lock.status	Κλειδωμένο
+lockedSettings.note	Ο λογαριασμός %@ είναι κλειδωμένος. Οι ρυθμίσεις λογαριασμού και διακομιστή επιστρέφουν όταν συνδεθείτε ξανά.
+lockedSettings.showLockScreen	Εμφάνιση οθόνης κλειδώματος
+lockedSettings.accountFooter	Αυτός ο λογαριασμός είναι κλειδωμένος και η συνεδρία του έληξε. Συνδεθείτε ξανά από την οθόνη κλειδώματος για να δείτε τις ρυθμίσεις του και του διακομιστή.
 requireSignIn.footer	Όταν βγαίνετε από την εφαρμογή, ο λογαριασμός κλειδώνει και η συνεδρία του λήγει. Το ξεκλείδωμα απαιτεί νέα σύνδεση, με το κλειδί ασφαλείας σας αν το ζητά η σύνδεσή σας.
 requireSignIn.sectionLock	Κλείδωμα
 requireSignIn.appStart	Κατά την εκκίνηση της εφαρμογής
@@ -1273,6 +1408,50 @@ requireSignIn.keepOfflineFilesFooter	Όταν είναι ανενεργό, το 
 shareUpload.locked	Το NextExplorer είναι κλειδωμένο. Ανοίξτε το, συνδεθείτε ξανά και μετά κοινοποιήστε ξανά.
 requireSignIn.navigationTitle	Απαίτηση σύνδεσης
 requireSignIn.toggle	Απαίτηση σύνδεσης
+
+# Mac empty state guides.
+emptyGuide.goToBrowse	Μετάβαση στην Περιήγηση
+emptyGuide.favoritesTitle	Οι φάκελοι με ένα κλικ
+emptyGuide.favoritesBody	Κάντε δεξί κλικ σε έναν φάκελο στην Περιήγηση και επιλέξτε «%1$@».\nΕμφανίζεται εδώ, και με το «%2$@» του δίνετε δικό του όνομα, χρώμα και εικονίδιο.
+emptyGuide.favoritesBodyTouch	Πατήστε παρατεταμένα έναν φάκελο στην Περιήγηση και επιλέξτε «%1$@».\nΕμφανίζεται εδώ, και με το «%2$@» του δίνετε δικό του όνομα, χρώμα και εικονίδιο.
+emptyGuide.sharedTitle	Κοινή χρήση με σύνδεσμο
+emptyGuide.sharedBody	Κάντε δεξί κλικ σε ένα αρχείο ή φάκελο στην Περιήγηση και επιλέξτε «%@».\nΟ σύνδεσμος εμφανίζεται εδώ, με το ποιος μπορεί να τον ανοίξει και μέχρι πότε.
+emptyGuide.sharedBodyTouch	Πατήστε παρατεταμένα ένα αρχείο ή φάκελο στην Περιήγηση και επιλέξτε «%@».\nΟ σύνδεσμος εμφανίζεται εδώ, με το ποιος μπορεί να τον ανοίξει και μέχρι πότε.
+emptyGuide.sharedWithMeTitle	Δεν έχει κοινοποιηθεί τίποτα σε εσάς ακόμη
+emptyGuide.offlineTitle	Κρατήστε αρχεία σε αυτό το Mac
+emptyGuide.offlineTitleDevice	Κρατήστε αρχεία σε αυτή τη συσκευή
+emptyGuide.offlineBody	Κάντε δεξί κλικ σε οποιοδήποτε αρχείο ή φάκελο στην Περιήγηση και επιλέξτε «%@».\nΟι φάκελοι παίρνουν τα νέα αρχεία σε κάθε συγχρονισμό της εφαρμογής.\n\nΤα αρχεία που έχουν ληφθεί ανοίγουν ακόμη και χωρίς σύνδεση.
+emptyGuide.offlineBodyTouch	Πατήστε παρατεταμένα οποιοδήποτε αρχείο ή φάκελο στην Περιήγηση και επιλέξτε «%@».\nΟι φάκελοι παίρνουν τα νέα αρχεία σε κάθε συγχρονισμό της εφαρμογής.\n\nΤα αρχεία που έχουν ληφθεί ανοίγουν ακόμη και χωρίς σύνδεση.
+emptyGuide.accessRulesTitle	Δεν υπάρχουν ακόμη κανόνες φακέλων
+emptyGuide.accessRulesReadOnly	Η «%@» επιτρέπει το άνοιγμα ενός φακέλου χωρίς αλλαγές στο περιεχόμενό του.
+emptyGuide.accessRulesHidden	Η «%@» αφαιρεί έναν φάκελο από κάθε λίστα και αναζήτηση.
+emptyGuide.readOnlyTitle	Αυτός ο φάκελος είναι μόνο για ανάγνωση
+emptyGuide.readOnlyOpen	Τα αρχεία που προστίθενται εδώ εμφανίζονται για να τα ανοίξετε και να τα κατεβάσετε.
+emptyGuide.readOnlyOpenOnly	Τα αρχεία που προστίθενται εδώ εμφανίζονται για να τα ανοίξετε.
+emptyGuide.readOnlyLocked	Η μεταφόρτωση, οι νέοι φάκελοι, η μετονομασία και η διαγραφή είναι απενεργοποιημένα για εσάς εδώ.
+emptyGuide.openAccessRules	Άνοιγμα %@
+settings.groupTheme	Θέμα
+settings.sectionFiles	Αρχεία
+settings.groupFileLists	Λίστες αρχείων
+settings.groupPreviews	Προεπισκοπήσεις
+emptyGuide.trashTitle	Ο κάδος είναι άδειος
+emptyGuide.trashRestore	Η επαναφορά επιστρέφει ένα στοιχείο εκεί που ήταν ή σε όποιον φάκελο επιλέξετε.
+emptyGuide.trashShareLinks	Οι σύνδεσμοι κοινής χρήσης σταματούν να λειτουργούν όσο το αρχείο είναι εδώ.\nΜια επαναφορά μπορεί να τους επαναφέρει.
+emptyGuide.browseDropTitle	Αφήστε αρχεία εδώ για μεταφόρτωση
+emptyGuide.browseRootUnassignedTitle	Δεν έχουν εκχωρηθεί τόμοι.
+emptyGuide.browseRootUnassignedBody	Τους τόμους σάς τους εκχωρεί ένας διαχειριστής.\nΟι σύνδεσμοι που μοιράζονται άλλοι μαζί σας βρίσκονται στα Κοινόχρηστα.
+emptyGuide.goToShared	Μετάβαση στα Κοινόχρηστα
+emptyGuide.browseRootNoVolumesTitle	Ο διακομιστής δεν έχει τόμους
+emptyGuide.browseRootVolumeFolders	Κάθε φάκελος στον κατάλογο τόμων του διακομιστή εμφανίζεται εδώ ως τόμος.
+emptyGuide.browseRootAddFolder	Προσθέστε έναν φάκελο εκεί στον διακομιστή και μετά επιλέξτε Ανανέωση.
+common.minimize	Ελαχιστοποίηση
+emptyGuide.folderMissingTitle	Αυτός ο φάκελος δεν είναι εδώ
+emptyGuide.folderMissingBody	Μπορεί να μετακινήθηκε, να μετονομάστηκε ή να διαγράφηκε, ή δεν έχετε πρόσβαση σε αυτόν.
+emptyGuide.serverProblemTitle	Ο διακομιστής αντιμετώπισε πρόβλημα
+emptyGuide.serverProblemBody	Δεν ήταν δυνατό να ανοίξει αυτός ο φάκελος τώρα. Ο διακομιστής ίσως είναι απασχολημένος ή επανεκκινείται, οπότε μια νέα προσπάθεια συνήθως πετυχαίνει.
+emptyGuide.goBack	Πίσω
+emptyGuide.errorCode	Σφάλμα %lld
+browse.serverProblemFooter	Ο διακομιστής αντιμετώπισε πρόβλημα.
 settings.sectionFolders	Φάκελοι
 browse.actionOpenAtLaunch	Άνοιγμα κατά την εκκίνηση
 browse.actionStopOpeningAtLaunch	Διακοπή ανοίγματος κατά την εκκίνηση

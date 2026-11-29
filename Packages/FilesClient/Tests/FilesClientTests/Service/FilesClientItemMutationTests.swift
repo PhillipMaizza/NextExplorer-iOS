@@ -399,7 +399,7 @@ extension FilesClientLiveTests {
                 kind: "zip"
             )
 
-            let extracted = try await makeClient().extractZip(serverURL, item)
+            let extracted = try await makeClient().extractZip(serverURL, item, nil)
 
             #expect(extracted.name == "bundle")
             let request = try #require(StubURLProtocol.capturedRequest)
@@ -415,8 +415,24 @@ extension FilesClientLiveTests {
             stub(statusCode: 415, body: Data())
             let item = FileItem(name: "bundle.rar", path: "", dateModified: MockDate.date, size: 0, kind: "rar")
             await #expect(throws: FilesClientError.server(statusCode: 415)) {
-                _ = try await makeClient().extractZip(serverURL, item)
+                _ = try await makeClient().extractZip(serverURL, item, nil)
             }
+        }
+
+        @Test
+        func reserveFolderUploadSendsTheFolderAndAnswersTheReservedName() async throws {
+            try stub(statusCode: 201, body: FilesClientFixture.itemMutationFolderUploadReserved.data())
+            StubURLProtocol.capturedRequest = nil
+
+            let name = try await makeClient().reserveFolderUpload(serverURL, TestFolder.inbox, TestFolder.documents)
+
+            #expect(name == "\(TestFolder.documents) (1)")
+            let request = try #require(StubURLProtocol.capturedRequest)
+            #expect(request.httpMethod == HTTPMethod.post.rawValue)
+            #expect(request.url?.path == "/api/upload/folder-session")
+            let body = try #require(StubURLProtocol.capturedRequestBody)
+            let bodyJSON = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
+            #expect(bodyJSON == ["uploadTo": TestFolder.inbox, "sourceRoot": TestFolder.documents])
         }
 
         @Test
@@ -432,7 +448,7 @@ extension FilesClientLiveTests {
                 kind: FileItem.directoryKind
             )
 
-            let compressed = try await makeClient().compressItem(serverURL, item)
+            let compressed = try await makeClient().compressItems(serverURL, [item])
 
             #expect(compressed.name == Constants.documentsArchive)
             let request = try #require(StubURLProtocol.capturedRequest)
@@ -456,7 +472,7 @@ extension FilesClientLiveTests {
                 kind: FileItem.directoryKind
             )
             await #expect(throws: FilesClientError.forbidden(message: nil)) {
-                _ = try await makeClient().compressItem(serverURL, item)
+                _ = try await makeClient().compressItems(serverURL, [item])
             }
         }
 
@@ -475,7 +491,7 @@ extension FilesClientLiveTests {
                 kind: FileItem.directoryKind
             )
 
-            let compressed = try await makeClient().compressItem(serverURL, item)
+            let compressed = try await makeClient().compressItems(serverURL, [item])
 
             #expect(compressed.name == Constants.documentsArchive)
             #expect(compressed.size == 157)
@@ -496,8 +512,32 @@ extension FilesClientLiveTests {
                 kind: FileItem.directoryKind
             )
             await #expect(throws: FilesClientError.serverMessage(statusCode: 500, message: "Disk full")) {
-                _ = try await makeClient().compressItem(serverURL, item)
+                _ = try await makeClient().compressItems(serverURL, [item])
             }
+        }
+
+        @Test
+        func extractZipHereAsksForTheCurrentFolderAndAnswersEveryPlacedItem() async throws {
+            try stub(
+                statusCode: 200,
+                body: FilesClientFixture.itemMutationNdjsonExtractHereDone.data(),
+                headers: [HTTPHeaderField.contentType: "application/x-ndjson"]
+            )
+            StubURLProtocol.capturedRequest = nil
+            let archive = FileItem(
+                name: "photos.zip",
+                path: TestFolder.files,
+                dateModified: MockDate.date,
+                size: 10,
+                kind: "zip"
+            )
+
+            let extracted = try await makeClient().extractZipHere(serverURL, archive, nil)
+
+            #expect(extracted.map(\.name) == ["a.jpg", "b.jpg"])
+            let body = try #require(StubURLProtocol.capturedRequestBody)
+            let bodyJSON = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
+            #expect(bodyJSON == ["path": archive.id, "destination": "current"])
         }
 
         @Test
@@ -515,7 +555,7 @@ extension FilesClientLiveTests {
                 kind: "zip"
             )
 
-            let extracted = try await makeClient().extractZip(serverURL, archive)
+            let extracted = try await makeClient().extractZip(serverURL, archive, nil)
 
             #expect(extracted.name == "photos")
             #expect(extracted.isDirectory)

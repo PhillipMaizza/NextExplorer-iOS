@@ -17,7 +17,7 @@ extension BrowseFeature {
         preferred: Set<String> = [],
         shouldIncludePinnedRoots: Bool = false,
         limit: Int,
-        cancelID: CancelID
+        cancelID: ScreenCancelID
     ) -> Effect<Action> {
         guard !connectivity.isMetered() else { return .none }
         let paths = paths.filter { !$0.isEmpty }
@@ -81,7 +81,7 @@ extension BrowseFeature {
             }.value
             await send(.offlineAvailabilityComputed(all: all, pinned: pinned))
         }
-        .cancellable(id: CancelID.offlineAvailability, cancelInFlight: true)
+        .cancellable(id: state.cancelID(.offlineAvailability), cancelInFlight: true)
     }
 
     /// A mutation that timed out, that a gateway answered for, or whose success answer could not be
@@ -108,7 +108,7 @@ extension BrowseFeature {
     /// already showing live items keeps them and reports the error as a toast, like the Favorites and
     /// Shares tabs, rather than blanking the list.
     func failItemsLoad(_ state: inout State, _ error: FilesClientError) -> Effect<Action> {
-        if state.isShowingCachePaint || state.dataSource != .live {
+        if state.isShowingCachePaint || state.dataSource != .live || state.listingFailure == .folderMissing {
             state.isShowingCachePaint = false
             state.dataSource = .live
             state.items = []
@@ -129,6 +129,7 @@ extension BrowseFeature {
     /// An Offline tab screen lists what is kept on the device, with no request; any other screen
     /// (or an Offline tab folder with nothing kept yet) asks the server.
     func load(_ state: inout State, fromDevice: Bool? = nil) -> Effect<Action> {
+        state.listingFailure = nil
         if fromDevice ?? state.isKeptOffline {
             state.phase = .loading
             let offlineFileStore = offlineFileStore.pinned(to: state.cacheScope)
@@ -137,7 +138,7 @@ extension BrowseFeature {
                 let roots = offlineFileStore.pinnedRoots()
                 await send(.keptListingResolved(offlineFileStore.listing(directoryPath)?.keeping(roots.keeps)))
             }
-            .cancellable(id: CancelID.load, cancelInFlight: true)
+            .cancellable(id: state.cancelID(.load), cancelInFlight: true)
         }
         let hadLoaded = state.phase.hasLoaded
         state.phase = .loading
@@ -180,7 +181,7 @@ extension BrowseFeature {
             ),
             features
         )
-        .cancellable(id: CancelID.load, cancelInFlight: true)
+        .cancellable(id: state.cancelID(.load), cancelInFlight: true)
     }
 
     /// A mutation that edits this folder in place (rename/create/delete/extract/compress) updates

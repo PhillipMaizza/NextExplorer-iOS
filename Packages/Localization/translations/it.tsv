@@ -8,7 +8,6 @@ common.remove	Rimuovi
 common.clear	Cancella
 common.done	Fatto
 common.openSettings	Apri Impostazioni
-common.logOut	Esci
 common.close	Chiudi
 common.back	Indietro
 common.share	Condividi
@@ -68,6 +67,16 @@ browse.actionPermissions	Autorizzazioni
 browse.actionRename	Rinomina
 browse.actionRefreshSize	Aggiorna dimensione
 browse.actionExtract	Estrai
+browse.actionExtractHere	Estrai qui
+browse.actionVersions	Versioni
+browse.actionShowAllVersions	Mostra tutte le versioni…
+browse.downloadAsTitle	Scarica %lld elementi come
+browse.downloadOneArchive	Un archivio
+browse.downloadSeparateFiles	File separati
+browse.downloadSeparateFilesHint	Ogni cartella arriva come ZIP a sé.
+browse.downloadSaveTo	Salva in
+browse.downloadToFilesApp	File
+browse.downloadToShareSheet	Condividi…
 browse.actionCompress	Comprimi
 browse.actionDownload	Scarica
 browse.actionAddToFavorites	Aggiungi ai Preferiti
@@ -92,19 +101,38 @@ browse.searchNoMatchesInFolder	Nessun risultato per “%@”.
 browse.searchEverywhere	Cerca ovunque
 browse.searchFailed	Ricerca non riuscita. Controlla la connessione e riprova.
 browse.progressExtracting	Estrazione…
+browse.archivePasswordTitle	Password richiesta
+browse.archivePasswordMessage	Questo archivio è protetto. Inserisci la sua password per estrarlo.
+browse.archivePasswordPlaceholder	Password dell'archivio
+browse.archivePasswordInvalid	Password errata o archivio danneggiato.
 browse.progressCompressing	Compressione…
 browse.offlineBannerDetail	Visualizzazione di una copia salvata da %@
 browse.actionCopy	Copia
-browse.destinationPickerMoveTitle	Sposta in…
+browse.destinationPickerMoveTitle	Sposta in
 browse.destinationPickerConfirmMove	Sposta qui
+browse.destinationPickerCopyTitle	Copia in
+browse.destinationPickerConfirmCopy	Copia qui
+browse.actionMoveTo	Sposta in…
+browse.actionCopyTo	Copia in…
 browse.destinationPickerNoFolders	Nessuna cartella qui
 browse.destinationPickerLoadFailed	Impossibile caricare le cartelle.
 browse.destinationPickerRecent	Recenti
 browse.destinationPickerReplaceTitle	Quale file sostituire?
+browse.destinationPickerMoveItems#one	Sposta %lld elemento
+browse.destinationPickerMoveItems#other	Sposta %lld elementi
+browse.destinationPickerCopyItems#one	Copia %lld elemento
+browse.destinationPickerCopyItems#other	Copia %lld elementi
+browse.destinationPickerLocations	Posizioni
+browse.destinationPickerInto	In %@
+browse.destinationPickerAlreadyThere	Già in %@
+browse.destinationPickerIntoItself	Una cartella non può andare dentro sé stessa
+browse.destinationPickerNoRights	Non puoi aggiungere questi elementi qui
+browse.destinationPickerChooseFolder	Scegli una cartella
 browse.actionMove	Sposta
 browse.actionPaste	Incolla
 browse.actionPasteCount	Incolla %lld elementi
 browse.actionPasteHere	Incolla qui
+browse.actionPasteIntoFolder	Incolla nella cartella
 browse.actionClearClipboard	Svuota appunti
 browse.clipboardCopiedOne	%@ copiato
 browse.clipboardCopiedMany	%lld elementi copiati
@@ -137,6 +165,12 @@ favorites.editIconOutline	Contorno
 favorites.editIconSolid	Pieno
 favorites.editColorLabel	Colore
 favorites.editColorDefault	Predefinito
+favorites.editColorRed	Rosso
+favorites.editColorOrange	Arancione
+favorites.editColorYellow	Giallo
+favorites.editColorGreen	Verde
+favorites.editColorBlue	Blu
+favorites.editColorPurple	Viola
 favorites.editSave	Salva
 favorites.reorderFailed	Impossibile salvare il nuovo ordine.
 favorites.removeConfirm#one	Rimuovere %lld preferito?
@@ -163,7 +197,7 @@ uploads.actionUploadFromPhotos	Carica dalla galleria
 uploads.actionTakePhoto	Scatta foto o video
 uploads.cameraDeniedTitle	Accesso alla fotocamera necessario
 uploads.cameraDeniedMessage	Consenti l'accesso alla fotocamera in Impostazioni per scattare una foto o un video.
-uploads.destinationTitle	Carica in…
+uploads.destinationTitle	Carica in
 uploads.destinationConfirm	Carica qui
 uploads.reviewTitleOne	Carica 1 file
 uploads.reviewTitleMany	Carica %lld file
@@ -196,6 +230,7 @@ uploads.cancelAll	Annulla tutti i caricamenti
 shared.navigationTitle	Condivisi
 shared.segmentByMe	Da me
 shared.segmentWithMe	Con me
+shared.sharedWithMe	Condivisi con me
 shared.sectionExpired	Scaduti
 shared.filterAll	Tutti
 shared.filterAnyone	Chiunque
@@ -247,6 +282,27 @@ shared.badgeExpired	scaduto
 shared.emptyByMe	Condividi un file o una cartella per vederne il link qui.
 shared.emptyWithMe	I link che altri condividono con te appaiono qui.
 shared.noSearchMatches	Nessun elemento condiviso corrisponde a “%@”.
+shared.noSearchMatchesFiltered	Nessun elemento qui corrisponde a “%@”. Scegli Tutti per cercare in tutti i link.
+shared.searchPrompt	Cerca condivisioni
+shared.deleteLink	Elimina link
+shared.links	Link
+shared.quotedLabel	«%@»
+shared.limit	Limita
+shared.link	Link
+shared.direct	Diretto
+shared.directDownloadLink	Link di download diretto
+shared.directHint	Salta la pagina di condivisione. Per incorporare il file o usarlo negli script.
+shared.directOpen	Apri nel browser
+shared.directOpenDetail	Lo mostra se il browser può, altrimenti lo scarica
+shared.directDownloadDetail	Salva sempre il file
+shared.directRawDetail	Byte grezzi, per script e incorporamenti
+shared.directZip	Download ZIP
+shared.directZipDetail	L’intera cartella in un unico file ZIP
+shared.linkExpires	Scadenza link
+shared.tomorrow	Domani
+shared.inSevenDays	Tra 7 giorni
+shared.inThirtyDays	Tra 30 giorni
+shared.endsOn	Termina il %@
 shared.deleteTitle	Eliminare il link di condivisione?
 shared.deleteMessage	Il link smette di funzionare immediatamente. Il file o la cartella non viene toccato.
 shared.sharedByUnknown	Qualcuno
@@ -255,8 +311,6 @@ shared.metaSharedBy	Condiviso da
 shared.metaSharedWith	Condiviso con
 shared.anyoneWithLink	Chiunque abbia il link
 shared.actionShareLink	Condividi link
-shared.actionFolderLink	Link cartella
-shared.actionFileLink	Link file
 shared.moreRecipients	+%lld
 shared.copiedShareLink	Link di condivisione copiato
 shared.copiedFolderZip	Link ZIP della cartella copiato
@@ -264,8 +318,8 @@ shared.copiedDirectFile	Link diretto al file copiato
 createShare.title	Crea link di condivisione
 createShare.titleCreated	Condivisione creata
 createShare.sectionLabel	Etichetta
-createShare.sectionAccessMode	Modalità di accesso
 createShare.sectionWhoCanAccess	Chi può accedere
+createShare.addPeople	Aggiungi persone
 createShare.sectionShareLink	Link di condivisione
 createShare.togglePasswordProtect	Proteggi con password
 createShare.toggleSetExpiration	Imposta data di scadenza
@@ -285,6 +339,23 @@ createShare.summaryPasswordProtected	Protetto
 createShare.summaryExpires	Scade
 createShare.summarySpecificPeople	Persone specifiche
 createShare.errorPastExpiration	Scegli una data di scadenza futura.
+createShare.peopleCan	Le persone possono
+createShare.accessViewOnly	Solo visualizzare
+createShare.accessViewOnlyHint	Aprire e leggere. Nessuna copia.
+createShare.accessCanDownload	Scaricare
+createShare.accessCanDownloadHint	Aprire e scaricare.
+createShare.accessCanEdit	Modificare
+createShare.accessCanEditHint	Aprire, cambiare, aggiungere ed eliminare file.
+createShare.accessCanEditFileHint	Aprire, scaricare e cambiare il file.
+createShare.accessCustomHint	Scegli ogni permesso.
+createShare.permissionDelete	Eliminare file
+createShare.permissionCreateFolders	Creare cartelle
+createShare.permissionCreateFiles	Creare file
+createShare.permissionUpload	Caricare file e cartelle
+createShare.versionsVisible	Mostra le versioni dei file
+createShare.versionsVisibleHint	Chi usa questa condivisione vede le versioni precedenti dei suoi file e può ripristinarle se ha il permesso di modifica.
+createShare.versionsDownload	Scaricare le versioni
+createShare.passwordAnyoneOnly	Solo per Chiunque abbia il link. Le persone scelte accedono con il proprio account.
 editShare.title	Modifica link di condivisione
 editShare.save	Salva modifiche
 editShare.passwordKeepHint	Lascia vuoto per mantenere la password attuale
@@ -292,9 +363,6 @@ editShare.saved	Modifiche salvate
 editShare.custom	Personalizzata
 editShare.neverFooter	Il link funziona finché non lo elimini.
 editShare.usersHint	Solo le persone che scegli, dopo l'accesso.
-editShare.readOnlyHint	Le persone possono aprire e scaricare.
-editShare.readWriteHint	Le persone possono anche caricare, rinominare ed eliminare al suo interno.
-editShare.readWriteFileHint	Le persone possono anche modificare il file.
 editShare.discardTitle	Annullare le modifiche?
 editShare.discardMessage	Le modifiche a questo link non sono state salvate.
 editShare.discard	Annulla modifiche
@@ -325,6 +393,7 @@ accessRules.permissionHidden	Nascosto
 accessRules.remove	Rimuovi
 accessRules.unavailable	Le regole di accesso sono disponibili solo per gli amministratori.
 accessRules.saveButton	Salva modifiche
+settings.changesSaved	Modifiche salvate
 settings.rowThumbnails	Miniature
 settings.rowAccessRules	Regole di accesso alle cartelle
 settings.navigationTitle	Impostazioni
@@ -363,7 +432,7 @@ settings.removeAllDownloadsConfirm	Rimuovi tutto
 settings.removeAllDownloadsMessage	Questo elimina ogni file scaricato da questo dispositivo. Restano sul server.
 settings.clearCacheTitle	Svuotare la cache?
 settings.clearCacheConfirm	Svuota
-settings.clearCacheMessage	Questo cancella anteprime, miniature ed elenchi di cartelle salvati per l'uso offline. Nulla sul server viene toccato.
+settings.clearCacheMessage	Questo cancella anteprime, miniature ed elenchi di cartelle salvati di questo account per l'uso offline. Gli altri account e il server non vengono toccati.
 settings.signOutAlertTitle	Uscire?
 settings.signOutMessage	Dovrai accedere di nuovo per usare i tuoi file.
 settings.signOutButton	Esci
@@ -390,6 +459,10 @@ fileInfo.rowSize	Dimensione
 fileInfo.rowLocation	Posizione
 fileInfo.rowDateModified	Data di modifica
 fileInfo.rowDateCreated	Data di creazione
+fileInfo.rowContains	Contiene
+fileInfo.rowWhere	Posizione
+fileInfo.rowModified	Modificato
+fileInfo.rowCreated	Creato
 fileInfo.rowFiles	File
 fileInfo.rowFolders	Cartelle
 fileInfo.rowTotalSize	Dimensione totale
@@ -402,6 +475,7 @@ fileInfo.rowDateTaken	Data dello scatto
 fileInfo.rowDuration	Durata
 fileInfo.partialScan	Conteggiata una scansione parziale: questa cartella è molto grande.
 permissions.title	Autorizzazioni
+permissions.titleFor	Autorizzazioni per “%@”
 permissions.sectionMode	Modalità
 permissions.numericLabel	Numerico
 permissions.applyToEnclosed	Applica agli elementi contenuti
@@ -417,11 +491,21 @@ permissions.scopeOthers	Altri
 permissions.rightRead	Lettura
 permissions.rightWrite	Scrittura
 permissions.rightExecute	Esecuzione
+permissions.rightOpen	Apri
+permissions.rightRun	Esegui
+permissions.scopeEveryone	Tutti
 archive.emptyFolder	Questa cartella è vuota.
+archive.unreadable	Questo archivio è vuoto o non può essere letto.
 archive.openFailed	Impossibile aprire questo file.
 archive.openArchiveFailed	Impossibile aprire questo archivio.
 archive.entryTooLarge	Questo elemento è troppo grande per essere aperto.
+archive.passwordProtected	Questo archivio è protetto da password.
+archive.tooManyEntries	Questo archivio contiene troppi elementi per essere aperto.
+archive.entryEncrypted	Questo file è crittografato e non può essere visualizzato.
 gallery.loadFailed	Impossibile caricare questa immagine.
+gallery.loadFailedTitle	Impossibile caricare %@
+gallery.decodeFailed	Il file potrebbe essere danneggiato o in un formato che questo Mac non riesce a leggere.
+gallery.checkConnection	Controlla la connessione e riprova.
 textPreview.saved	Salvato
 textPreview.loadFailed	Impossibile caricare questo file. Controlla la connessione e riprova.
 userManagement.navigationTitle	Gestione utenti
@@ -544,9 +628,10 @@ login.passwordField	Password
 login.submit	Accedi
 login.plaintextWarning	Questa connessione non è cifrata. La tua password e la tua sessione vengono inviate in chiaro sulla rete locale.
 error.sessionExpired	La tua sessione è scaduta. Accedi di nuovo.
+error.accountsSignedOut	Disconnesso da %@. Accedi di nuovo con Aggiungi account.
 error.rateLimited	Troppe richieste. Riprova tra poco.
 error.network	Impossibile raggiungere il server.
-error.offline	Sei offline. Connettiti a internet e riprova.
+error.offline	Impossibile raggiungere il server. Controlla la connessione e riprova.
 error.decoding	Il server ha risposto in modo inatteso.
 error.server	Errore del server (%lld).
 error.forbidden	Non hai il permesso di farlo.
@@ -607,8 +692,8 @@ login.serverInfoTitle	Cos'è un server?
 login.serverInfoBody	NextExplorer si connette al tuo server NextExplorer. Un amministratore gestisce il server, crea gli account e ti comunica il suo indirizzo web. Inserisci quell'indirizzo per accedere.\n\nNon hai ancora un server? La guida alla configurazione ti mostra come ospitarne uno.
 login.serverInfoGuide	Apri la guida alla configurazione
 login.ssoButton	Accedi con SSO
+login.ssoOnlyNote	Questo server usa l’accesso unico. Accedi con l’account della tua organizzazione in una finestra sicura.
 login.errorSso	L'accesso Single Sign-On non è andato a buon fine. Riprova.
-common.syncCompleted	Sincronizzazione completata
 settings.toggleShowTabLabels	Mostra etichette schede
 login.orDivider	o
 login.errorNoAuthMethods	Questo server non ha metodi di accesso abilitati.
@@ -622,6 +707,10 @@ tipJar.toastThanks	Grazie per aver sostenuto il progetto! 🙏
 tipJar.errorLoad	Impossibile caricare le opzioni di offerta. Riprova.
 tipJar.errorPurchase	L’acquisto non è andato a buon fine. Riprova.
 tipJar.pending	In attesa di approvazione. L’addebito avverrà una volta approvata.
+tipJar.mostPopular	Il più scelto
+tipJar.noteCoffee	Carburante per un pomeriggio di correzioni
+tipJar.noteCake	Aiuta a rilasciare la prossima funzione
+tipJar.noteGenerous	Mantiene NextExplorer gratuito per tutti
 settings.sectionAccounts	Account
 settings.addAccount	Aggiungi account
 settings.accountSignOut	Esci
@@ -680,10 +769,6 @@ browse.clipboardCutMany	%lld elementi pronti da spostare
 menu.enclosingFolder	Cartella superiore
 common.more	Altro
 openWith.print	Stampa…
-menu.newWindow	Nuova finestra
-menu.newTab	Nuovo pannello
-browse.actionOpenInNewWindow	Apri in una nuova finestra
-browse.actionOpenInNewTab	Apri in un nuovo pannello
 select.slideTipTitle	Scorri per selezionare
 select.slideTipMessage	Fai scorrere un dito di lato sugli elementi per selezionarne più di uno alla volta.
 settings.rowAppearance	Aspetto
@@ -692,6 +777,9 @@ appearance.light	Chiaro
 appearance.dark	Scuro
 browse.myFiles	I miei file
 browse.myFilesSubtitle	Visibile solo a te
+browse.noValue	--
+browse.today	Oggi
+browse.yesterday	Ieri
 downloadQueue.navigationTitle	Coda di download
 downloadQueue.emptyList	Nessun download in corso.
 downloadQueue.statusSaved	Salvato
@@ -709,6 +797,8 @@ browse.downloadSavedTo	Salvato in %@
 browse.downloadSavedAllTo	Salvati %1$lld elementi in %2$@
 macSettings.labelFormat	%@:
 macSettings.addAccount	Aggiungi account…
+macSettings.accountSettings	Impostazioni account
+macSettings.switchAccountHeader	Cambia account
 macSettings.changePassword	Cambia password…
 macSettings.signOut	Esci…
 macSettings.switchAccount	Passa a questo account
@@ -720,25 +810,32 @@ macSettings.roleUser	Utente
 macSettings.status	Stato
 macSettings.statusSignedIn	Accesso eseguito
 macSettings.cache	Cache
+macSettings.cachedFiles	File nella cache
 macSettings.support	Aiuto e supporto…
 macSettings.permission	Permesso
 macSettings.icon	Icona
 menu.go	Vai
-menu.activity	Trasferimenti
 menu.showAll	Mostra tutto
 uploads.notifyDone	Caricamenti completati
 uploads.notifyBody#one	%lld file caricato
 uploads.notifyBody#other	%lld file caricati
+uploads.summary	%1$lld di %2$lld caricati
+uploads.uploadMore	Carica altri file
 downloadQueue.notifyDone	Download completati
 fileInfo.rowSoftware	Software
 fileInfo.sectionVersions	Versioni
 fileInfo.versionsNone	Nessuna versione precedente
+fileInfo.versionsLoadFailed	Impossibile caricare le versioni. Controlla la connessione e riprova.
 fileInfo.versionRestore	Ripristina…
 fileInfo.restoreTitle	Ripristinare questa versione?
 fileInfo.restoreMessage	Il file torna com'era il %@. Il contenuto attuale viene conservato come versione.
 fileInfo.restoreConfirm	Ripristina
 fileInfo.sectionSharing	Condivisione
 fileInfo.notShared	Nessun link di condivisione
+fileInfo.createLink	Crea link
+fileInfo.newLink	Nuovo link
+fileInfo.versionCurrent	Attuale
+fileInfo.quickFavorite	Preferito
 fileInfo.versionActions	Azioni versione
 fileInfo.versionViewText	Mostra testo
 fileInfo.versionTextTruncated	Viene mostrata solo la prima parte di questa versione.
@@ -767,8 +864,6 @@ menu.copyPath	Copia percorso
 menu.recentFolders	Cartelle recenti
 menu.clearRecent	Cancella menu
 common.loading	Caricamento…
-browse.quickLookUnavailable	Quick Look non è disponibile per questo tipo di file.
-browse.quickLookTooLarge	Questo file è troppo grande per Quick Look.
 menu.zoomIn	Ingrandisci
 menu.zoomOut	Riduci
 menu.zoomToFit	Adatta alla finestra
@@ -818,6 +913,7 @@ clientCertificate.removeMessage	NextExplorer smetterà di presentarlo a %@. Se q
 clientCertificate.removeConfirm	Rimuovi
 clientCertificate.expiredWarning	Questo certificato è scaduto. Probabilmente il server lo rifiuterà.
 clientCertificate.errorRemove	Impossibile rimuovere il certificato da questo dispositivo.
+login.clientCertificateAdded	Certificato aggiunto
 login.usingClientCertificate	Certificato client in uso: %@
 login.changeClientCertificate	Cambia
 login.ssoClientCertificateNote	Il single sign-on si apre in Safari, che non può usare il certificato client di questa app. Accedi con la password oppure installa il certificato su questo dispositivo per usare il single sign-on.
@@ -898,7 +994,7 @@ shareUpload.retrySignInBody	Accedi a NextExplorer, poi tocca di nuovo “Riprova
 shareUpload.causeFolder	Le cartelle non possono essere condivise. Condividi invece i file al loro interno.
 shareUpload.accountSummary	%1$@ · %2$@
 shareUpload.notificationMoreNames	altri %lld
-unsupportedPreview.macDescription	%1$@ · %2$@\n%3$@
+unsupportedPreview.noPreview	Nessuna anteprima per i file %@
 uploadSettings.navigationTitle	Caricamenti
 uploadSettings.subtitle	Configura come i file vengono inviati al server.
 uploadSettings.chunkedEnable	Abilita caricamenti a blocchi
@@ -956,6 +1052,7 @@ activityLog.retentionInvalid	Tra 1 e 3650 giorni.
 activityLog.saveButton	Salva modifiche
 activityLog.off	Il registro è spento: non viene annotato nulla.
 activityLog.none	Ancora nulla di registrato.
+activityLog.noMatches	Nessun risultato per questi filtri.
 activityLog.filterAction	Tipo
 activityLog.anyAction	Qualsiasi tipo
 activityLog.filterOutcome	Esito
@@ -1184,17 +1281,24 @@ twoFactor.shareCodesButton	Condividi codici
 twoFactor.turnOffButton	Disattiva
 twoFactor.turnOnButton	Attiva
 browse.actionAvailableOffline	Disponibile offline
+browse.actionKeepOffline	Mantieni offline
 browse.actionSaveToDevice	Salva sul dispositivo
 previewToolbar.saveToDevice	Salva sul dispositivo
 downloadQueue.savedToPhotos	Salvato in Foto
 downloadQueue.savedToDevice	Salvato sul tuo dispositivo
 downloadQueue.photosAccessDenied	Consenti l’accesso a Foto in Impostazioni per salvare immagini e video.
 downloadQueue.photosSaveFailed	Impossibile aggiungere questo elemento a Foto.
+downloadQueue.summary	%1$lld di %2$lld salvati
 tab.offline	Offline
 offline.sectionSavedEarlier	Salvati in precedenza
 offline.newFilesBadge	Nuovi file disponibili offline
 search.onDevice	Sul dispositivo
 search.remote	Remoto
+search.inOtherFolders	In altre cartelle
+search.volumes	Volumi
+search.noMatchesAnywhere	Nessun risultato da nessuna parte per “%@”.
+search.nothingInThisFolder	Niente in questa cartella si chiama o contiene “%@”.
+search.showAllEverywhere	Mostra tutti i risultati ovunque
 offline.tabEmpty	Ancora nulla è disponibile offline. Scegli “Disponibile offline” su un file o una cartella.
 offline.removeItemTitle	Rimuovere “%@” da Disponibili offline?
 offline.removeItemsTitle	Rimuovere %lld elementi da Disponibili offline?
@@ -1212,7 +1316,10 @@ shareUpload.nameLabel	Nome del file
 shareUpload.namesLabel	Nomi dei file
 shareUpload.nameHint	Il nome con cui il file viene caricato. L’estensione resta la stessa.
 spotlight.placeholder	Cerca file e cartelle
+spotlight.hintMove	Sposta
+spotlight.hintOpen	Apri
 trash.title	Cestino
+trash.searchPrompt	Cerca nel cestino
 trash.moveToTrash	Sposta nel cestino
 trash.deletePermanently	Elimina definitivamente
 trash.deleteMessage#one	Andrà nel cestino, che conserva gli elementi eliminati per %lld giorno così da poterli ripristinare.
@@ -1252,6 +1359,7 @@ trash.deletedByUnknown	Sconosciuto
 trash.deletedBy	Eliminato da %@
 trash.restore	Ripristina
 trash.restoreTo	Ripristina in…
+trash.restoreToTitle	Ripristina in
 trash.restoreHere	Ripristina qui
 trash.restoreFolder	Ripristina l'intera cartella
 trash.openLocation	Apri posizione originale
@@ -1321,17 +1429,43 @@ shareUpload.failureTooLarge#one	%lld file non è stato caricato. La connessione 
 shareUpload.failureTooLarge#other	%lld file non sono stati caricati. La connessione al tuo server rifiuta file così grandi. Condividili di nuovo e NextExplorer li invierà a blocchi.
 shareUpload.startedDeferred	Salvato per NextExplorer. Apri l'app per caricare i file grandi.
 menu.goToFolderPlaceholder	Documenti/Report
+menu.toggleSidebar	Mostra o nascondi barra laterale
+menu.hideInspector	Nascondi Inspector
 emptyState.dropHintFiles	Puoi anche trascinare qui i file da File o Foto.
 emptyState.dropHintFinder	Puoi anche trascinare qui i file dal Finder.
+login.stepServer	Server
+login.stepLogIn	Accedi
+login.stepCode	Codice
+apiTokens.badgeExpired	Scaduto
+common.decrease	Diminuisci
+common.increase	Aumenta
+common.moreInfo	Altre informazioni
+common.retryFailed	Riprova non riusciti
+common.clearFinished	Cancella completati
+versionedFiles.pathHeader	Percorso
+versionedFiles.versionsHeader	Versioni
+fileInfo.sectionSelected	Selezionati
+fileInfo.selectionFootnote	Condivisione, versioni e permessi vengono mostrati quando è selezionato un solo elemento.
+fileInfo.moreSelected	altri %lld
+fileInfo.dateRange	%1$@ – %2$@
+browse.folderCount#one	%lld cartella
+browse.folderCount#other	%lld cartelle
+browse.fileCount#one	%lld file
+browse.fileCount#other	%lld file
+browse.contentSummary	%1$@, %2$@
 settings.rowDefaultSort	Ordinamento predefinito
 settings.rowSortOrder	Ordine
-settings.defaultSortFooter	Le cartelle che non hai ordinato si aprono in questo ordine. Una cartella che ordini mantiene il proprio ordine su ogni dispositivo connesso a questo server.
+settings.defaultSortFooter	Le cartelle che non hai ordinato si aprono in questo ordine.\nUna cartella che ordini mantiene il proprio ordine su ogni dispositivo connesso a questo server.
 settings.sectionSecurity	Sicurezza
 settings.rowRequireSignIn	Richiedi accesso
 lock.title	NextExplorer è bloccato
 lock.subtitle	Accedi di nuovo per aprire i tuoi file.
 lock.signIn	Accedi
 lock.otherAccount	Questo è un altro account. Accedi come %@ per sbloccare, oppure esci.
+lock.status	Bloccato
+lockedSettings.note	%@ è bloccato. Le impostazioni dell’account e del server tornano dopo un nuovo accesso.
+lockedSettings.showLockScreen	Mostra schermata di blocco
+lockedSettings.accountFooter	Questo account è bloccato e la sua sessione è terminata. Accedi di nuovo dalla schermata di blocco per vedere le sue impostazioni e quelle del server.
 requireSignIn.footer	Quando esci dall’app, questo account si blocca e la sua sessione termina. Per sbloccare serve un nuovo accesso, con la tua chiave di sicurezza se il tuo accesso la richiede.
 requireSignIn.sectionLock	Blocca
 requireSignIn.appStart	All’avvio dell’app
@@ -1344,6 +1478,50 @@ requireSignIn.keepOfflineFilesFooter	Se disattivato, il blocco rimuove da questo
 shareUpload.locked	NextExplorer è bloccato. Aprilo, accedi di nuovo e poi condividi ancora.
 requireSignIn.navigationTitle	Richiedi accesso
 requireSignIn.toggle	Richiedi accesso
+
+# Mac empty state guides.
+emptyGuide.goToBrowse	Vai a Esplora
+emptyGuide.favoritesTitle	Cartelle a portata di clic
+emptyGuide.favoritesBody	Fai clic destro su una cartella in Esplora e scegli «%1$@».\nComparirà qui, e con «%2$@» puoi darle un nome, un colore e un’icona.
+emptyGuide.favoritesBodyTouch	Tieni premuta una cartella in Esplora e scegli «%1$@».\nComparirà qui, e con «%2$@» puoi darle un nome, un colore e un’icona.
+emptyGuide.sharedTitle	Condividi con un link
+emptyGuide.sharedBody	Fai clic destro su un file o una cartella in Esplora e scegli «%@».\nIl link comparirà qui, con chi può aprirlo e fino a quando.
+emptyGuide.sharedBodyTouch	Tieni premuto un file o una cartella in Esplora e scegli «%@».\nIl link comparirà qui, con chi può aprirlo e fino a quando.
+emptyGuide.sharedWithMeTitle	Ancora nulla condiviso con te
+emptyGuide.offlineTitle	Tieni i file su questo Mac
+emptyGuide.offlineTitleDevice	Tieni i file su questo dispositivo
+emptyGuide.offlineBody	Fai clic destro su un file o una cartella in Esplora e scegli «%@».\nLe cartelle ricevono i nuovi file a ogni sincronizzazione dell’app.\n\nI file scaricati si aprono anche senza connessione.
+emptyGuide.offlineBodyTouch	Tieni premuto un file o una cartella in Esplora e scegli «%@».\nLe cartelle ricevono i nuovi file a ogni sincronizzazione dell’app.\n\nI file scaricati si aprono anche senza connessione.
+emptyGuide.accessRulesTitle	Ancora nessuna regola sulle cartelle
+emptyGuide.accessRulesReadOnly	%@ permette di aprire una cartella senza modificarne il contenuto.
+emptyGuide.accessRulesHidden	%@ toglie una cartella da ogni elenco e ricerca.
+emptyGuide.readOnlyTitle	Questa cartella è di sola lettura
+emptyGuide.readOnlyOpen	I file aggiunti qui compariranno per essere aperti e scaricati.
+emptyGuide.readOnlyOpenOnly	I file aggiunti qui compariranno per essere aperti.
+emptyGuide.readOnlyLocked	Caricamento, nuove cartelle, rinomina ed eliminazione sono disattivati per te qui.
+emptyGuide.openAccessRules	Apri %@
+settings.groupTheme	Tema
+settings.sectionFiles	File
+settings.groupFileLists	Elenchi dei file
+settings.groupPreviews	Anteprime
+emptyGuide.trashTitle	Il cestino è vuoto
+emptyGuide.trashRestore	Ripristina rimette un elemento dov’era, o in una cartella a tua scelta.
+emptyGuide.trashShareLinks	I link di condivisione smettono di funzionare finché il file è qui.\nUn ripristino può riattivarli.
+emptyGuide.browseDropTitle	Trascina qui i file da caricare
+emptyGuide.browseRootUnassignedTitle	Nessun volume assegnato.
+emptyGuide.browseRootUnassignedBody	I volumi te li assegna un amministratore.\nI link che altri condividono con te sono in Condivisi.
+emptyGuide.goToShared	Vai a Condivisi
+emptyGuide.browseRootNoVolumesTitle	Il server non ha volumi
+emptyGuide.browseRootVolumeFolders	Ogni cartella nella directory dei volumi del server appare qui come volume.
+emptyGuide.browseRootAddFolder	Aggiungi una cartella lì sul server, poi scegli Aggiorna.
+common.minimize	Riduci
+emptyGuide.folderMissingTitle	Questa cartella non è qui
+emptyGuide.folderMissingBody	Potrebbe essere stata spostata, rinominata o eliminata, oppure non hai accesso.
+emptyGuide.serverProblemTitle	Il server ha avuto un problema
+emptyGuide.serverProblemBody	Non è stato possibile aprire questa cartella ora. Il server potrebbe essere occupato o in riavvio, quindi riprovare di solito funziona.
+emptyGuide.goBack	Torna indietro
+emptyGuide.errorCode	Errore %lld
+browse.serverProblemFooter	Il server ha avuto un problema.
 settings.sectionFolders	Cartelle
 browse.actionOpenAtLaunch	Apri all’avvio
 browse.actionStopOpeningAtLaunch	Non aprire più all’avvio

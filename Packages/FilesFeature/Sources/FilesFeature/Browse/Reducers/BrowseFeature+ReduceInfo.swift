@@ -16,7 +16,19 @@ extension BrowseFeature {
         case let .infoTapped(item):
             return loadInfo(&state, item: item)
 
+        #if os(iOS)
+            case let .versionsTapped(item):
+                guard state.isVersionsEnabled, !item.isDirectory else { return .none }
+                state.versionsItem = item
+                return closeInfo(&state)
+
+            case .versionsClosed:
+                state.versionsItem = nil
+                return .none
+        #endif
+
         case let .permissionsTapped(item):
+            guard state.actions(for: item).canEditPermissions else { return .none }
             state.permissions = PermissionsFeature.State(serverURL: state.serverURL, item: item)
             return .none
 
@@ -24,11 +36,7 @@ extension BrowseFeature {
             return .none
 
         case .infoDismissed:
-            state.infoItem = nil
-            state.infoMetadata = nil
-            state.infoUsage = nil
-            state.infoPhase = .idle
-            return .cancel(id: CancelID.info)
+            return closeInfo(&state)
 
         case let .infoMetadataResponse(.success(metadata)):
             state.infoPhase = .loaded
@@ -59,7 +67,7 @@ extension BrowseFeature {
             state.textSaveError = nil
             state.textSaveConflict = nil
             state.isPreviewEditing = false
-            return .merge(.cancel(id: CancelID.preview), .cancel(id: CancelID.googleDocsPointer))
+            return .merge(.cancel(id: state.cancelID(.preview)), .cancel(id: state.cancelID(.googleDocsPointer)))
 
         case let .previewEditTapped(item):
             // The gallery swiped to this file, so it becomes the preview; a fresh read so the
@@ -117,13 +125,20 @@ extension BrowseFeature {
             return loadTextContent(&state, item: item)
 
         case let .textSaveTapped(newContent):
+            guard let item = state.previewItem, state.actions(for: item).canEditText else { return .none }
             return confirmTextSave(&state, newContent: newContent)
 
         case let .textSaveResponse(path, .success(savedContent)):
             let isStillOpen = path == state.previewItem?.id
             state.savingTexts[path] = nil
+            let now = date.now
+            let size = Int64(savedContent.utf8.count)
             if isStillOpen {
                 state.textContent = savedContent
+                state.previewItem = state.previewItem?.changing(dateModified: now, size: size)
+            }
+            if let saved = state.items[id: path] {
+                state.items[id: path] = saved.changing(dateModified: now, size: size)
             }
             return .none
 

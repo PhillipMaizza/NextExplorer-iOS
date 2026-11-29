@@ -56,8 +56,30 @@ class SourceRuleTests(unittest.TestCase):
     def test_a_raw_string_in_a_view_is_found(self):
         self.assertEqual(len(lines_of(SOURCE, 'Text("Hi")', 'Button("Go") {}', '.navigationTitle("Trash")')), 3)
 
+    def test_a_literal_equal_to_a_ds_token_is_found(self):
+        found = lines_of(SOURCE, "static let gap: CGFloat = 16", ".padding(48)", ".frame(width: 1, height: 24)", ".padding(.top, 8)")
+        self.assertEqual(len(found), 4)
+
+    def test_tokens_and_other_literals_pass(self):
+        self.assertEqual(
+            lines_of(SOURCE, "static let gap: CGFloat = .space16", "static let width: CGFloat = 340", "static let columns = 2", ".frame(width: 1)"),
+            [],
+        )
+
+    def test_the_token_definitions_hold_their_literals(self):
+        spacing = "Packages/DesignSystem/Sources/DesignSystem/Essentials/Spacing.swift"
+        self.assertEqual(lines_of(spacing, "    static let space40: CGFloat = 40"), [])
+
+    def test_a_symbol_name_outside_iconkit_is_found(self):
+        self.assertEqual(len(lines_of(SOURCE, 'Image(systemName: "trash")', 'Label(L10n.Trash.title, systemImage: "trash")')), 2)
+        self.assertEqual(lines_of("Packages/DesignSystem/Sources/DesignSystem/Essentials/IconKit.swift", 'Image(systemName: "trash")'), [])
+
+    def test_an_indented_preview_counts_as_a_preview(self):
+        content = "#if os(macOS)\n    struct A {}\n    #Preview {\n        Text(\"Hi\")\n    }\n#endif\n"
+        self.assertEqual(check.check_lines(SOURCE, [(4, '        Text("Hi")')], content, []), [])
+
     def test_localized_and_symbol_strings_pass(self):
-        self.assertEqual(lines_of(SOURCE, "Text(L10n.Trash.title)", 'Text(verbatim: "%")', 'Image(systemName: "trash")'), [])
+        self.assertEqual(lines_of(SOURCE, "Text(L10n.Trash.title)", 'Text(verbatim: "%")', "Image(IconKit.trash)"), [])
 
     def test_a_raw_string_in_a_preview_or_test_passes(self):
         content = "struct A {}\n#Preview {\n    Text(\"Hi\")\n}\n"
@@ -204,6 +226,39 @@ class MovedFileTests(unittest.TestCase):
                 check.ROOT = real_root
         self.assertEqual(statuses, {"Views/Row.swift": ("M", "Row.swift")})
 
+
+
+class IndexIsolationTests(unittest.TestCase):
+    def test_the_comment_check_leaves_the_callers_index_alone(self):
+        import os
+        import subprocess
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as temp:
+            def git(*args):
+                return subprocess.run(["git", *args], cwd=temp, capture_output=True, text=True, check=True).stdout
+
+            git("init", "-q")
+            (pathlib.Path(temp) / "Scripts").mkdir()
+            (pathlib.Path(temp) / "Scripts/comment-baseline.json").write_text("{}")
+            (pathlib.Path(temp) / "Scripts/check-comments.py").write_text("")
+            (pathlib.Path(temp) / ".swiftlint.yml").write_text("")
+            (pathlib.Path(temp) / "A.swift").write_text("let a = 1\n")
+            git("add", "-A")
+            index = pathlib.Path(git("rev-parse", "--absolute-git-dir").strip()) / "index"
+            before = index.read_bytes()
+            real_root, real_index = check.ROOT, os.environ.get("GIT_INDEX_FILE")
+            check.ROOT = pathlib.Path(temp)
+            os.environ["GIT_INDEX_FILE"] = str(index)
+            try:
+                check.check_comments(["A.swift"], None)
+            finally:
+                check.ROOT = real_root
+                if real_index is None:
+                    os.environ.pop("GIT_INDEX_FILE")
+                else:
+                    os.environ["GIT_INDEX_FILE"] = real_index
+            self.assertEqual(index.read_bytes(), before)
 
 if __name__ == "__main__":
     unittest.main()

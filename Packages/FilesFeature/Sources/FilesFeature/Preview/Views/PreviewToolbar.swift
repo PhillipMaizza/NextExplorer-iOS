@@ -27,6 +27,7 @@ extension View {
         hasFrostedBars: Bool = false,
         hasBottomBar: Bool = true,
         file: FileItem? = nil,
+        hasOpenWithPage: Bool = false,
         playbackSpeed: Binding<PlaybackSpeed>? = nil,
         onClose: @escaping () -> Void
     ) -> some View {
@@ -36,6 +37,7 @@ extension View {
             hasFrostedBars: hasFrostedBars,
             hasBottomBar: hasBottomBar,
             file: file,
+            hasOpenWithPage: hasOpenWithPage,
             playbackSpeed: playbackSpeed,
             title: title,
             systemShare: systemShare,
@@ -63,8 +65,10 @@ private struct PreviewChrome: ViewModifier {
     let hasBottomBar: Bool
     /// The file on screen, which names the save action: a photo or video goes to Photos.
     let file: FileItem?
+    let hasOpenWithPage: Bool
     let playbackSpeed: Binding<PlaybackSpeed>?
     @Environment(\.previewOffline) private var environmentOffline
+    @Environment(\.canExportPreview) private var canExport
     let title: String?
     let systemShare: SystemShareSource
     let onShareLink: (() -> Void)?
@@ -107,8 +111,12 @@ private struct PreviewChrome: ViewModifier {
         image.foregroundStyle(Color.primaryDS)
     }
 
+    private var shareSource: SystemShareSource {
+        canExport ? systemShare : .unavailable
+    }
+
     private var hasSystemShare: Bool {
-        if case .unavailable = systemShare {
+        if case .unavailable = shareSource {
             return false
         }
         return true
@@ -118,7 +126,9 @@ private struct PreviewChrome: ViewModifier {
         #if os(macOS)
             // A sheet on the Mac shows no NavigationStack toolbar, so the chrome is a bar of its
             // own across the top, like Preview's title bar.
-            content.safeAreaInset(edge: .top, spacing: 0) { macBar }
+            content
+                .safeAreaInset(edge: .top, spacing: 0) { macBar }
+                .environment(\.macPreviewDownload, onDownload.map(MacPreviewDownload.init))
         #else
             content
                 .navigationTitle(title ?? "")
@@ -155,7 +165,7 @@ private struct PreviewChrome: ViewModifier {
                     }
                     if hasBottomBar {
                         ToolbarItemGroup(placement: .bottomBar) {
-                            SystemShareButton(source: systemShare)
+                            SystemShareButton(source: shareSource)
                             if let onDelete {
                                 Spacer()
                                 Button { onDelete() } label: { IconKit.delete.foregroundStyle(Color.negative) }
@@ -166,7 +176,7 @@ private struct PreviewChrome: ViewModifier {
                 }
                 .systemShareSheet(shareModel)
                 .onDisappear { shareModel.cancel() }
-                .onChange(of: systemShare.fileID) { shareModel.cancel() }
+                .onChange(of: shareSource.fileID) { shareModel.cancel() }
                 .onChange(of: shareModel.hasFailed) { _, hasFailed in
                     guard hasFailed else { return }
                     shareFailureToast = .failure(L10n.OpenWith.failed)
@@ -177,24 +187,33 @@ private struct PreviewChrome: ViewModifier {
     }
 
     private var hasFileActions: Bool {
-        [onInfo, onRename, onMove, onCopy, onShareLink, onDownload, onDelete].contains { $0 != nil }
-            || offlineAction != nil
+        hasMenuOnlyActions || onShareLink != nil
+    }
+
+    private var hasMenuOnlyActions: Bool {
+        [onInfo, onRename, onMove, onCopy, onDownload, onDelete].contains { $0 != nil } || offlineAction != nil
     }
 
     /// The file's actions, grouped: about the file, sending it, keeping it, removing it. The
     /// title menu on iOS, the More menu on the Mac.
     @ViewBuilder
-    private func fileActions(includesShare: Bool, includesDelete: Bool) -> some View {
+    private func fileActions(includesShare: Bool, includesShareLink: Bool = true, includesDelete: Bool) -> some View {
         Section {
             menuButton(L10n.Browse.actionGetInfo, icon: IconKit.info, action: onInfo)
             menuButton(L10n.PreviewToolbar.rename, icon: IconKit.rename, action: onRename)
-            menuButton(L10n.Browse.actionMove, icon: IconKit.move, action: onMove)
+            menuButton(MoveActionStyle.title, icon: IconKit.move, action: onMove)
             menuButton(L10n.Browse.actionCopy, icon: IconKit.copy, action: onCopy)
         }
         Section {
-            menuButton(L10n.PreviewToolbar.createShareLink, icon: IconKit.shareLink, action: onShareLink)
+            menuButton(
+                L10n.PreviewToolbar.createShareLink,
+                icon: IconKit.shareLink,
+                action: includesShareLink
+                    ? onShareLink
+                    : nil
+            )
             if includesShare, hasSystemShare {
-                Button { shareModel.prepare(systemShare) } label: {
+                Button { shareModel.prepare(shareSource) } label: {
                     Label { Text(L10n.PreviewToolbar.share) } icon: { menuIcon(IconKit.share) }
                 }
                 .disabled(shareModel.isPreparing)
@@ -215,10 +234,9 @@ private struct PreviewChrome: ViewModifier {
         }
         if includesDelete, let onDelete {
             Section {
-                Button(role: .destructive) { onDelete() } label: {
-                    Label { Text(L10n.PreviewToolbar.delete) } icon: { IconKit.delete }
+                RemovableMenuButton(title: L10n.PreviewToolbar.delete, icon: IconKit.delete, isRemoval: true) {
+                    onDelete()
                 }
-                .tint(.red)
             }
         }
     }
@@ -234,38 +252,44 @@ private struct PreviewChrome: ViewModifier {
     }
 
     #if os(macOS)
-        /// Close (Esc) on the leading edge, the file name in the middle, then Edit, Open With and
-        /// Share as buttons and every other action in one More menu, like Finder's toolbar.
         private var macBar: some View {
-            MacPreviewBar(title: title, onClose: onClose) {
-                EmptyView()
-            } trailing: {
+            MacPreviewBar(title: title, file: file, onClose: onClose) {
                 if let playbackSpeed {
-                    PlaybackSpeedMenu(speed: playbackSpeed)
-                        .fixedSize()
-                        .tint(Color.primaryDS)
+                    PlaybackSpeedMenu(speed: playbackSpeed) { speed in
+                        if speed == .normal {
+                            MacIconGlyph(IconKit.speed)
+                        } else {
+                            PlaybackSpeedGlyph(speed: speed)
+                                .foregroundStyle(Color.primaryDS)
+                                .padding(.horizontal, .space8)
+                                .macHeight(points: MacControlHeight.large.points)
+                                .background(Capsule().fill(Color.macButtonRaised).elevation(.level1))
+                        }
+                    }
+                    .fixedSize()
                 }
                 if let onEdit {
-                    Button(action: onEdit) {
-                        Label { Text(L10n.Common.edit) } icon: { IconKit.rename }
-                    }
-                    .help(L10n.Common.edit)
+                    MacIconButton(IconKit.rename, label: L10n.Common.edit, action: onEdit)
                 }
                 if hasSystemShare {
-                    MacOpenWithMenu(source: systemShare)
-                        .fixedSize()
-                    SystemShareButton(source: systemShare)
-                }
-                if hasFileActions {
-                    Menu {
-                        fileActions(includesShare: false, includesDelete: true)
-                    } label: {
-                        IconKit.moreOptions
+                    if file?.isUnsupportedForPreview != true, !hasOpenWithPage {
+                        MacOpenWithMenu(source: shareSource)
                     }
-                    .menuStyle(.borderlessButton)
+                    SystemShareButton(source: shareSource)
+                }
+                if let onShareLink {
+                    MacIconButton(IconKit.link, label: L10n.PreviewToolbar.createShareLink, action: onShareLink)
+                }
+                if hasMenuOnlyActions {
+                    Menu {
+                        fileActions(includesShare: false, includesShareLink: false, includesDelete: true)
+                    } label: {
+                        MacIconGlyph(IconKit.ellipsis)
+                    }
+                    .menuStyle(.button)
+                    .buttonStyle(.plain)
                     .menuIndicator(.hidden)
                     .fixedSize()
-                    .tint(Color.primaryDS)
                     .accessibilityLabelWithTooltip(L10n.Common.more)
                 }
             }

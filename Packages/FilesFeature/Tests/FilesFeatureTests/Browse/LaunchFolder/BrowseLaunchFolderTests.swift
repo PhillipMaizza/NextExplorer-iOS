@@ -86,15 +86,19 @@ struct BrowseLaunchFolderTests {
         await store.send(.undoResponse(.success(entry))) {
             $0.$redoStack.withLock { $0 = [entry] }
             $0.$launchFolder.withLock { $0 = folder.id }
+            $0.reveal = .select(folder.id)
         }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.favoritesChanged))
         #expect(launchFolders.load(Constants.account) == folder.id)
 
         await store.send(.redoResponse(.success(entry))) {
             $0.$undoStack.withLock { $0 = [entry, entry] }
             $0.$launchFolder.withLock { $0 = renamed.id }
+            $0.reveal = .select(renamed.id)
         }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.favoritesChanged))
         #expect(launchFolders.load(Constants.account) == renamed.id)
     }
 

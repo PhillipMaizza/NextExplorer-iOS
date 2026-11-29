@@ -4,16 +4,19 @@ import DesignSystem
 import Localization
 import SwiftUI
 
+enum SharedRowMetrics {
+    static let deletingOpacity: Double = .opacityDim
+}
+
 private enum Constants {
-    static let iconSize: CGFloat = 36
+    static let iconSize: CGFloat = .size36
     static let folderGlyphSize: CGFloat = 30
     static var dividerInset: CGFloat {
         .space16 + iconSize + .space12
     }
 
     static let sharerAvatarSize: CGFloat = 20
-    static let expiredOpacity: Double = 0.45
-    static let deletingOpacity: Double = 0.4
+    static let expiredOpacity: Double = .opacityDim
 }
 
 /// One shared file or folder on the Shared list: icon, name and parent folder, who each share
@@ -37,7 +40,7 @@ struct SharedItemRow: View {
 
                 VStack(alignment: .leading, spacing: .space4) {
                     HStack(alignment: .top, spacing: .space8) {
-                        Text(item.name)
+                        Text(item.title)
                             .type(.body2(.semibold), style: .primaryOnSurface)
                             .lineLimit(2)
                             .opacity(item.isExpired ? Constants.expiredOpacity : 1)
@@ -48,13 +51,9 @@ struct SharedItemRow: View {
                     }
                     locationText
                     if !isByMe, let sharer = item.badges.first?.people.first {
-                        AvatarView(
-                            displayName: sharer.name,
-                            size: Constants.sharerAvatarSize,
-                            tint: Color.categorical(for: sharer.name)
-                        )
-                        .opacity(item.isExpired ? Constants.expiredOpacity : 1)
-                        .accessibilityLabel(sharer.name)
+                        AvatarView.person(sharer.name, size: Constants.sharerAvatarSize)
+                            .opacity(item.isExpired ? Constants.expiredOpacity : 1)
+                            .accessibilityLabel(sharer.name)
                     }
                     if let daysLeft {
                         Text(L10n.Shared.daysLeft(daysLeft))
@@ -73,24 +72,18 @@ struct SharedItemRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(DSPressableButtonStyle())
-        .opacity(isDeleting ? Constants.deletingOpacity : 1)
+        .opacity(isDeleting ? SharedRowMetrics.deletingOpacity : 1)
         .disabled(isDeleting)
     }
 
     @ViewBuilder
     private var locationText: some View {
         if let location = item.location {
-            Text(Self.pathText(location))
+            Text(PathTrail.text(location))
                 .type(.body3(.regular), style: .secondary)
                 .lineLimit(1)
                 .truncationMode(.head)
         }
-    }
-
-    /// `Work/Roadmap` as `Work › Roadmap`, joined through the localized step format.
-    private static func pathText(_ location: String) -> String {
-        let parts = location.split(separator: "/").map(String.init)
-        return parts.dropFirst().reduce(parts.first ?? location) { L10n.Shared.pathStep($0, $1) }
     }
 
     /// The soonest countdown among the shares still live.

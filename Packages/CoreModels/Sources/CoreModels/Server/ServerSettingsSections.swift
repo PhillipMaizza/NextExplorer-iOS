@@ -73,7 +73,9 @@ public struct FFmpegSettings: Equatable, Sendable, Codable {
 
     /// The server only accepts absolute paths; an empty field is allowed and clears the override.
     public var isValid: Bool {
-        [ffmpegPath, ffprobePath].allSatisfy { $0.isEmpty || $0.hasPrefix("/") }
+        [ffmpegPath, ffprobePath].allSatisfy {
+            $0.isEmpty || $0.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("/")
+        }
     }
 
     /// Encoded as `null` when empty, which is how the web page clears an override.
@@ -119,11 +121,16 @@ public struct ExcludedPaths: Equatable, Sendable, Decodable {
         environmentPaths = try container.decodeIfPresent([String].self, forKey: .environmentExcludedPaths) ?? []
     }
 
-    /// Adds a path the way the web page does: leading slashes dropped, blanks and duplicates
-    /// (including paths the environment already excludes) ignored, the list kept sorted.
+    public static func normalized(_ rawPath: String) -> String? {
+        AccessRule.normalizedRelativePath(rawPath.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+
+    /// Adds a path the way the server stores it: normalized, blanks and duplicates (including
+    /// paths the environment already excludes) ignored, the list kept sorted.
     public func adding(_ rawPath: String) -> [String] {
-        let path = String(rawPath.trimmingCharacters(in: .whitespacesAndNewlines).drop(while: { $0 == "/" }))
-        guard !path.isEmpty, !paths.contains(path), !environmentPaths.contains(path) else { return paths }
+        guard let path = Self.normalized(rawPath), !path.isEmpty, !paths.contains(path),
+              !environmentPaths.contains(path)
+        else { return paths }
         return (paths + [path]).sorted { $0.localizedCompare($1) == .orderedAscending }
     }
 }

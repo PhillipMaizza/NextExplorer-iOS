@@ -172,6 +172,8 @@
         /// What `slowOperations` reports before it waits, and how long it waits (a cancel ends it sooner).
         static let heldProgress = 0.4
         static let heldSeconds = 600
+        static let uploadSteps = 8
+        static let uploadStepDelay: Duration = .milliseconds(400)
         /// Signing in as this name answers "the password is right, now send a code", so a UI test
         /// can drive the second factor page.
         static let secondFactorIdentifier = UITestFixture.Credential.secondFactorUser.rawValue
@@ -269,6 +271,11 @@
             client.clearAllSessions = { sessions.clearAll() }
             client.lockSessions = { shouldLock in sessions.lock(where: shouldLock) }
             client.setRequireSignIn = { id, requireSignIn in sessions.setRequireSignIn(requireSignIn, id: id) }
+            client.setProfile = { id, displayName, isAdmin in sessions.setProfile(
+                displayName: displayName,
+                isAdmin: isAdmin,
+                id: id
+            ) }
             switch auth {
             case .loggedOut:
                 client.restoreSession = { nil }
@@ -310,6 +317,18 @@
                     return store.createFolder(in: path, named: name)
                 }
                 client.renameItem = { _, item, newName in store.rename(item, to: newName) }
+                client.createFile = { _, path, name in store.addFile(named: name, size: 0, in: path) }
+                client.uploadFile = { _, fileURL, fileName, destination, onProgress in
+                    if fileName.hasPrefix(UITestFixture.failingFolderName) {
+                        throw FilesClientError.network(injectedFailure)
+                    }
+                    for step in 1 ... uploadSteps {
+                        try await Task.sleep(for: uploadStepDelay)
+                        onProgress(Double(step) / Double(uploadSteps))
+                    }
+                    let size = (try? fileURL.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? .zero
+                    store.addFile(named: fileName, size: Int64(size), in: destination)
+                }
                 client.deleteItems = { _, items, permanent, onProgress in
                     guard scenario == .slowOperations else { return store.delete(items, permanent: permanent) }
                     onProgress?(heldProgress)
@@ -323,12 +342,14 @@
                         items: items.map { DeleteImpact.Disposition(path: $0.id, isTrashBound: true) }
                     ))
                 }
-                // A server with its trash on: deletes land there and can be restored or purged.
+                // A server with trash, archives and versions on, as the real one is configured.
                 client.serverFeatures = { _ in
                     ServerFeatures(
                         isUserVolumesEnabled: true,
                         isVolumeUsageEnabled: true,
-                        trash: TrashAvailability(isEnabled: true, retentionDays: trashRetentionDays)
+                        trash: TrashAvailability(isEnabled: true, retentionDays: trashRetentionDays),
+                        archiveExtensions: MockFileTree.archiveExtensions,
+                        isVersionsEnabled: true
                     )
                 }
                 client.fetchTrash = { _ in store.trashListing() }
@@ -360,7 +381,18 @@
                     try await Task.sleep(for: .seconds(heldSeconds))
                     return store.transfer(items, to: destination, operation: operation)
                 }
-                client.compressItem = { _, item in store.compress(item) }
+                client.compressItems = { _, items in store.compress(items) }
+                client.listArchive = { _, _, inside in
+                    ArchiveListing(
+                        inside: inside,
+                        entries: inside.isEmpty
+                            ? UITestFixture.File.archiveEntries.map {
+                                ArchiveListingEntry(path: $0.name, name: $0.name, isDirectory: false, size: 1024)
+                            }
+                            : []
+                    )
+                }
+                client.extractZipHere = { _, archive, _ in [store.extractHere(archive)] }
                 // Sizes and counts come from the tree; a per file "download" completes at once, so the
                 // offline flow runs without a backend or disk writes.
                 client.fetchUsage = { _, path in
@@ -497,6 +529,10 @@
 
         func setRequireSignIn(_ requireSignIn: RequireSignIn?, id: String) {
             locked { stored.setRequireSignIn(requireSignIn, id: id) }
+        }
+
+        func setProfile(displayName: String?, isAdmin: Bool, id: String) {
+            locked { stored.setProfile(displayName: displayName, isAdmin: isAdmin, id: id) }
         }
     }
 

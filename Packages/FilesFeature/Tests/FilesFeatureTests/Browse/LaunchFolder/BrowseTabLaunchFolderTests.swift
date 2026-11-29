@@ -67,8 +67,11 @@ struct BrowseTabLaunchFolderTests {
         let id = store.state.path.ids[2]
 
         await store.send(.path(.element(id: id, action: .itemsResponse(.failure(Constants.serverError))))) {
-            $0.path[id: id]?.phase = .failed(Constants.serverError.userMessage)
+            $0.path[id: id]?.listingFailure = .serverProblem(statusCode: HTTPStatus.internalServerError.rawValue)
             $0.pendingLaunchFolder = nil
+        }
+        await store.receive(\.path[id: id].offlineListingResolved) {
+            $0.path[id: id]?.phase = .failed(Constants.serverError.userMessage)
         }
     }
 
@@ -79,6 +82,7 @@ struct BrowseTabLaunchFolderTests {
 
         await store.send(.path(.element(id: parentID, action: .itemsResponse(.failure(Constants.notFound))))) {
             $0.path[id: parentID]?.phase = .failed(Constants.notFound.userMessage)
+            $0.path[id: parentID]?.listingFailure = .folderMissing
         }
     }
 
@@ -92,6 +96,7 @@ struct BrowseTabLaunchFolderTests {
 
         await store.send(.path(.element(id: ids[1], action: .itemsResponse(.failure(Constants.notFound))))) {
             $0.path[id: ids[1]]?.phase = .failed(Constants.notFound.userMessage)
+            $0.path[id: ids[1]]?.listingFailure = .folderMissing
         }
         await store.send(.path(.element(id: ids[2], action: .itemsResponse(.failure(Constants.notFound))))) {
             $0.path.removeLast()
@@ -100,6 +105,7 @@ struct BrowseTabLaunchFolderTests {
         await store.receive(.delegate(.launchFolderMissing))
         await store.receive(.path(.element(id: ids[1], action: .refreshButtonTapped))) {
             $0.path[id: ids[1]]?.phase = .loading
+            $0.path[id: ids[1]]?.listingFailure = nil
         }
         await store.receive(\.path[id: ids[1]].itemsResponse) {
             $0.path.removeLast()

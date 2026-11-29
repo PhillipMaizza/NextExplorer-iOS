@@ -8,7 +8,6 @@ common.remove	निकालें
 common.clear	साफ़ करें
 common.done	पूर्ण
 common.openSettings	सेटिंग्स खोलें
-common.logOut	साइन आउट करें
 common.close	बंद करें
 common.back	वापस
 common.share	साझा करें
@@ -68,6 +67,16 @@ browse.actionPermissions	अनुमतियां
 browse.actionRename	नाम बदलें
 browse.actionRefreshSize	आकार रीफ़्रेश करें
 browse.actionExtract	निकालें
+browse.actionExtractHere	यहाँ निकालें
+browse.actionVersions	संस्करण
+browse.actionShowAllVersions	सभी संस्करण दिखाएँ…
+browse.downloadAsTitle	%lld आइटम इस रूप में डाउनलोड करें
+browse.downloadOneArchive	एक संग्रह
+browse.downloadSeparateFiles	अलग फ़ाइलें
+browse.downloadSeparateFilesHint	हर फ़ोल्डर अपनी अलग ZIP के रूप में आता है।
+browse.downloadSaveTo	यहाँ सहेजें
+browse.downloadToFilesApp	फ़ाइलें
+browse.downloadToShareSheet	साझा करें…
 browse.actionCompress	संपीड़ित करें
 browse.actionDownload	डाउनलोड करें
 browse.actionAddToFavorites	पसंदीदा में जोड़ें
@@ -92,19 +101,38 @@ browse.searchNoMatchesInFolder	“%@” के लिए कोई परिण�
 browse.searchEverywhere	हर जगह खोजें
 browse.searchFailed	खोज नहीं सके। अपना कनेक्शन जांचें और पुनः प्रयास करें।
 browse.progressExtracting	निकाला जा रहा है…
+browse.archivePasswordTitle	पासवर्ड आवश्यक है
+browse.archivePasswordMessage	यह संग्रह सुरक्षित है। इसे निकालने के लिए इसका पासवर्ड दर्ज करें।
+browse.archivePasswordPlaceholder	संग्रह का पासवर्ड
+browse.archivePasswordInvalid	पासवर्ड गलत है, या संग्रह क्षतिग्रस्त है।
 browse.progressCompressing	संपीड़ित किया जा रहा है…
 browse.offlineBannerDetail	%@ से सहेजी गई प्रति दिखाई जा रही है
 browse.actionCopy	कॉपी करें
-browse.destinationPickerMoveTitle	यहां ले जाएं…
+browse.destinationPickerMoveTitle	यहां ले जाएं
 browse.destinationPickerConfirmMove	यहां ले जाएं
+browse.destinationPickerCopyTitle	यहां कॉपी करें
+browse.destinationPickerConfirmCopy	यहां कॉपी करें
+browse.actionMoveTo	यहां ले जाएं…
+browse.actionCopyTo	यहां कॉपी करें…
 browse.destinationPickerNoFolders	यहां कोई फ़ोल्डर नहीं
 browse.destinationPickerLoadFailed	फ़ोल्डर लोड नहीं कर सके।
 browse.destinationPickerRecent	हाल के
 browse.destinationPickerReplaceTitle	कौन सी फ़ाइल बदलनी है?
+browse.destinationPickerMoveItems#one	%lld आइटम ले जाएं
+browse.destinationPickerMoveItems#other	%lld आइटम ले जाएं
+browse.destinationPickerCopyItems#one	%lld आइटम कॉपी करें
+browse.destinationPickerCopyItems#other	%lld आइटम कॉपी करें
+browse.destinationPickerLocations	स्थान
+browse.destinationPickerInto	%@ में
+browse.destinationPickerAlreadyThere	पहले से %@ में है
+browse.destinationPickerIntoItself	फ़ोल्डर खुद के अंदर नहीं जा सकता
+browse.destinationPickerNoRights	आप ये आइटम यहां नहीं जोड़ सकते
+browse.destinationPickerChooseFolder	फ़ोल्डर चुनें
 browse.actionMove	ले जाएं
 browse.actionPaste	पेस्ट करें
 browse.actionPasteCount	%lld आइटम पेस्ट करें
 browse.actionPasteHere	यहां पेस्ट करें
+browse.actionPasteIntoFolder	फ़ोल्डर में चिपकाएँ
 browse.actionClearClipboard	क्लिपबोर्ड साफ़ करें
 browse.clipboardCopiedOne	%@ कॉपी किया गया
 browse.clipboardCopiedMany	%lld आइटम कॉपी किए गए
@@ -137,6 +165,12 @@ favorites.editIconOutline	रूपरेखा
 favorites.editIconSolid	ठोस
 favorites.editColorLabel	रंग
 favorites.editColorDefault	डिफ़ॉल्ट
+favorites.editColorRed	लाल
+favorites.editColorOrange	नारंगी
+favorites.editColorYellow	पीला
+favorites.editColorGreen	हरा
+favorites.editColorBlue	नीला
+favorites.editColorPurple	बैंगनी
 favorites.editSave	सहेजें
 favorites.reorderFailed	नया क्रम सहेज नहीं सके।
 favorites.removeConfirm#one	%lld पसंदीदा निकालें?
@@ -163,7 +197,7 @@ uploads.actionUploadFromPhotos	गैलरी से अपलोड करे�
 uploads.actionTakePhoto	फ़ोटो या वीडियो लें
 uploads.cameraDeniedTitle	कैमरा एक्सेस आवश्यक
 uploads.cameraDeniedMessage	फ़ोटो या वीडियो लेने के लिए सेटिंग्स में कैमरा एक्सेस की अनुमति दें।
-uploads.destinationTitle	यहां अपलोड करें…
+uploads.destinationTitle	यहां अपलोड करें
 uploads.destinationConfirm	यहां अपलोड करें
 uploads.reviewTitleOne	1 फ़ाइल अपलोड करें
 uploads.reviewTitleMany	%lld फ़ाइलें अपलोड करें
@@ -196,6 +230,7 @@ uploads.cancelAll	सभी अपलोड रद्द करें
 shared.navigationTitle	साझा किए गए
 shared.segmentByMe	मेरे द्वारा
 shared.segmentWithMe	मेरे साथ
+shared.sharedWithMe	मेरे साथ साझा
 shared.sectionExpired	समाप्त
 shared.filterAll	सभी
 shared.filterAnyone	कोई भी
@@ -247,6 +282,27 @@ shared.badgeExpired	समाप्त
 shared.emptyByMe	इसका लिंक यहां देखने के लिए कोई फ़ाइल या फ़ोल्डर साझा करें।
 shared.emptyWithMe	अन्य लोग आपके साथ जो लिंक साझा करते हैं वे यहां दिखते हैं।
 shared.noSearchMatches	“%@” से कोई साझा मेल नहीं खाता।
+shared.noSearchMatchesFiltered	यहाँ “%@” से कुछ मेल नहीं खाता। सभी लिंक में खोजने के लिए सभी चुनें।
+shared.searchPrompt	शेयर खोजें
+shared.deleteLink	लिंक हटाएँ
+shared.links	लिंक
+shared.quotedLabel	“%@”
+shared.limit	सीमित करें
+shared.link	लिंक
+shared.direct	सीधा
+shared.directDownloadLink	सीधा डाउनलोड लिंक
+shared.directHint	शेयर पेज छोड़ देता है। फ़ाइल को एम्बेड करने या स्क्रिप्ट में इस्तेमाल करने के लिए।
+shared.directOpen	ब्राउज़र में खोलें
+shared.directOpenDetail	ब्राउज़र दिखा सके तो दिखाता है, नहीं तो डाउनलोड करता है
+shared.directDownloadDetail	फ़ाइल हमेशा सहेजता है
+shared.directRawDetail	सादे बाइट, स्क्रिप्ट और एम्बेड के लिए
+shared.directZip	ZIP डाउनलोड
+shared.directZipDetail	पूरा फ़ोल्डर एक ZIP फ़ाइल में
+shared.linkExpires	लिंक की समाप्ति
+shared.tomorrow	कल
+shared.inSevenDays	7 दिनों में
+shared.inThirtyDays	30 दिनों में
+shared.endsOn	%@ को समाप्त
 shared.deleteTitle	साझा लिंक हटाएं?
 shared.deleteMessage	लिंक तुरंत काम करना बंद कर देता है। फ़ाइल या फ़ोल्डर स्वयं प्रभावित नहीं होता।
 shared.sharedByUnknown	कोई
@@ -255,8 +311,6 @@ shared.metaSharedBy	साझाकर्ता
 shared.metaSharedWith	इनके साथ साझा
 shared.anyoneWithLink	लिंक वाला कोई भी व्यक्ति
 shared.actionShareLink	लिंक साझा करें
-shared.actionFolderLink	फ़ोल्डर लिंक
-shared.actionFileLink	फ़ाइल लिंक
 shared.moreRecipients	+%lld
 shared.copiedShareLink	साझा लिंक कॉपी किया गया
 shared.copiedFolderZip	फ़ोल्डर ZIP लिंक कॉपी किया गया
@@ -264,8 +318,8 @@ shared.copiedDirectFile	सीधा फ़ाइल लिंक कॉपी �
 createShare.title	साझा लिंक बनाएं
 createShare.titleCreated	साझा बनाया गया
 createShare.sectionLabel	लेबल
-createShare.sectionAccessMode	एक्सेस मोड
 createShare.sectionWhoCanAccess	कौन एक्सेस कर सकता है
+createShare.addPeople	लोग जोड़ें
 createShare.sectionShareLink	साझा लिंक
 createShare.togglePasswordProtect	पासवर्ड से सुरक्षित करें
 createShare.toggleSetExpiration	समाप्ति तिथि सेट करें
@@ -285,6 +339,23 @@ createShare.summaryPasswordProtected	सुरक्षित
 createShare.summaryExpires	समाप्त होता है
 createShare.summarySpecificPeople	विशिष्ट लोग
 createShare.errorPastExpiration	भविष्य की समाप्ति तिथि चुनें।
+createShare.peopleCan	लोग कर सकते हैं
+createShare.accessViewOnly	केवल देखें
+createShare.accessViewOnlyHint	खोलें और पढ़ें। कोई प्रति नहीं।
+createShare.accessCanDownload	डाउनलोड करें
+createShare.accessCanDownloadHint	खोलें और डाउनलोड करें।
+createShare.accessCanEdit	संपादित करें
+createShare.accessCanEditHint	फ़ाइलें खोलें, बदलें, जोड़ें और हटाएँ।
+createShare.accessCanEditFileHint	फ़ाइल खोलें, डाउनलोड करें और बदलें।
+createShare.accessCustomHint	हर अनुमति चुनें।
+createShare.permissionDelete	फ़ाइलें हटाएँ
+createShare.permissionCreateFolders	फ़ोल्डर बनाएँ
+createShare.permissionCreateFiles	फ़ाइलें बनाएँ
+createShare.permissionUpload	फ़ाइलें और फ़ोल्डर अपलोड करें
+createShare.versionsVisible	फ़ाइल संस्करण दिखाएँ
+createShare.versionsVisibleHint	इस साझाकरण का उपयोग करने वाले इसकी फ़ाइलों के पिछले संस्करण देखते हैं, और संपादन की अनुमति होने पर उन्हें पुनर्स्थापित कर सकते हैं।
+createShare.versionsDownload	संस्करण डाउनलोड करें
+createShare.passwordAnyoneOnly	केवल "लिंक वाला कोई भी व्यक्ति" के लिए। आपके चुने हुए लोग इसके बजाय साइन इन करते हैं।
 editShare.title	साझा लिंक संपादित करें
 editShare.save	परिवर्तन सहेजें
 editShare.passwordKeepHint	वर्तमान पासवर्ड रखने के लिए खाली छोड़ें
@@ -292,9 +363,6 @@ editShare.saved	बदलाव सहेजे गए
 editShare.custom	कस्टम
 editShare.neverFooter	लिंक तब तक काम करता है जब तक आप इसे हटा नहीं देते।
 editShare.usersHint	केवल वे लोग जिन्हें आप चुनें, साइन इन करने के बाद।
-editShare.readOnlyHint	लोग खोल और डाउनलोड कर सकते हैं।
-editShare.readWriteHint	लोग इसके अंदर अपलोड, नाम बदल और हटा भी सकते हैं।
-editShare.readWriteFileHint	लोग फ़ाइल को संपादित भी कर सकते हैं।
 editShare.discardTitle	बदलाव छोड़ें?
 editShare.discardMessage	इस लिंक में आपके बदलाव सहेजे नहीं गए हैं।
 editShare.discard	छोड़ें
@@ -325,6 +393,7 @@ accessRules.permissionHidden	छिपा हुआ
 accessRules.remove	निकालें
 accessRules.unavailable	एक्सेस नियम केवल व्यवस्थापकों के लिए उपलब्ध हैं।
 accessRules.saveButton	परिवर्तन सहेजें
+settings.changesSaved	बदलाव सहेजे गए
 settings.rowThumbnails	थंबनेल
 settings.rowAccessRules	फ़ोल्डर एक्सेस नियम
 settings.navigationTitle	सेटिंग्स
@@ -364,7 +433,7 @@ settings.removeAllDownloadsConfirm	सभी हटाएं
 settings.removeAllDownloadsMessage	यह इस डिवाइस से हर डाउनलोड की गई फ़ाइल हटा देता है। वे सर्वर पर बनी रहती हैं।
 settings.clearCacheTitle	कैश साफ़ करें?
 settings.clearCacheConfirm	साफ़ करें
-settings.clearCacheMessage	यह ऑफ़लाइन उपयोग किए गए कैश किए गए पूर्वावलोकन, थंबनेल और सहेजी गई फ़ोल्डर सूचियां साफ़ करता है। सर्वर पर कुछ भी प्रभावित नहीं होता।
+settings.clearCacheMessage	यह इस खाते के ऑफ़लाइन उपयोग किए गए कैश किए गए पूर्वावलोकन, थंबनेल और सहेजी गई फ़ोल्डर सूचियां साफ़ करता है। अन्य खाते और सर्वर प्रभावित नहीं होते।
 settings.signOutAlertTitle	साइन आउट करें?
 settings.signOutMessage	अपनी फ़ाइलों तक पहुंचने के लिए आपको फिर से साइन इन करना होगा।
 settings.signOutButton	साइन आउट करें
@@ -391,6 +460,10 @@ fileInfo.rowSize	आकार
 fileInfo.rowLocation	स्थान
 fileInfo.rowDateModified	संशोधन तिथि
 fileInfo.rowDateCreated	निर्माण तिथि
+fileInfo.rowContains	सामग्री
+fileInfo.rowWhere	स्थान
+fileInfo.rowModified	संशोधित
+fileInfo.rowCreated	बनाया गया
 fileInfo.rowFiles	फ़ाइलें
 fileInfo.rowFolders	फ़ोल्डर
 fileInfo.rowTotalSize	कुल आकार
@@ -403,6 +476,7 @@ fileInfo.rowDateTaken	लिए जाने की तिथि
 fileInfo.rowDuration	अवधि
 fileInfo.partialScan	आंशिक स्कैन गिना गया: यह फ़ोल्डर बहुत बड़ा है।
 permissions.title	अनुमतियां
+permissions.titleFor	“%@” की अनुमतियां
 permissions.sectionMode	मोड
 permissions.numericLabel	संख्यात्मक
 permissions.applyToEnclosed	संलग्न आइटम पर लागू करें
@@ -418,11 +492,21 @@ permissions.scopeOthers	अन्य
 permissions.rightRead	पढ़ें
 permissions.rightWrite	लिखें
 permissions.rightExecute	निष्पादित करें
+permissions.rightOpen	खोलें
+permissions.rightRun	चलाएँ
+permissions.scopeEveryone	सभी
 archive.emptyFolder	यह फ़ोल्डर खाली है।
+archive.unreadable	यह आर्काइव खाली है या पढ़ा नहीं जा सकता।
 archive.openFailed	यह फ़ाइल नहीं खोल सके।
 archive.openArchiveFailed	यह संग्रह नहीं खोल सके।
 archive.entryTooLarge	यह आइटम खोलने के लिए बहुत बड़ा है।
+archive.passwordProtected	यह आर्काइव पासवर्ड से सुरक्षित है।
+archive.tooManyEntries	इस आर्काइव में खोलने के लिए बहुत अधिक आइटम हैं।
+archive.entryEncrypted	यह फ़ाइल एन्क्रिप्टेड है और इसका पूर्वावलोकन नहीं किया जा सकता।
 gallery.loadFailed	यह छवि लोड नहीं कर सके।
+gallery.loadFailedTitle	%@ लोड नहीं हो सका
+gallery.decodeFailed	फ़ाइल खराब हो सकती है या ऐसे फ़ॉर्मैट में हो सकती है जिसे यह Mac नहीं पढ़ सकता।
+gallery.checkConnection	कनेक्शन जाँचें और फिर से कोशिश करें।
 textPreview.saved	सहेजा गया
 textPreview.loadFailed	यह फ़ाइल लोड नहीं कर सके। अपना कनेक्शन जांचें और पुनः प्रयास करें।
 userManagement.navigationTitle	उपयोगकर्ता प्रबंधन
@@ -545,9 +629,10 @@ login.passwordField	पासवर्ड
 login.submit	साइन इन करें
 login.plaintextWarning	यह कनेक्शन एन्क्रिप्टेड नहीं है। आपका पासवर्ड और सत्र स्थानीय नेटवर्क पर सादे रूप में भेजे जाते हैं।
 error.sessionExpired	आपका सत्र समाप्त हो गया। फिर से साइन इन करें।
+error.accountsSignedOut	%@ से साइन आउट हो गया। खाता जोड़ें से फिर से साइन इन करें।
 error.rateLimited	बहुत अधिक अनुरोध। थोड़ी देर में पुनः प्रयास करें।
 error.network	सर्वर तक नहीं पहुंच सके।
-error.offline	आप ऑफ़लाइन हैं। इंटरनेट से कनेक्ट करें और पुनः प्रयास करें।
+error.offline	सर्वर तक नहीं पहुंच सके। अपना कनेक्शन जांचें और पुनः प्रयास करें।
 error.decoding	सर्वर ने अप्रत्याशित रूप से प्रतिक्रिया दी।
 error.server	सर्वर त्रुटि (%lld)।
 error.forbidden	आपके पास यह करने की अनुमति नहीं है।
@@ -607,8 +692,8 @@ login.serverInfoTitle	सर्वर क्या है?
 login.serverInfoBody	NextExplorer आपके अपने NextExplorer सर्वर से कनेक्ट होता है। एक व्यवस्थापक सर्वर चलाता है, खाते बनाता है और आपके साथ इसका वेब पता साझा करता है। साइन इन करने के लिए वह पता दर्ज करें।\n\nअभी तक सर्वर नहीं है? सेटअप गाइड आपको एक होस्ट करने का तरीका बताती है।
 login.serverInfoGuide	सेटअप गाइड खोलें
 login.ssoButton	SSO से साइन इन करें
+login.ssoOnlyNote	यह सर्वर सिंगल साइन-ऑन का उपयोग करता है। आप एक सुरक्षित विंडो में अपने संगठन के खाते से साइन इन करते हैं।
 login.errorSso	सिंगल साइन-ऑन पूरा नहीं हुआ। कृपया फिर से प्रयास करें।
-common.syncCompleted	सिंक पूरा हुआ
 settings.toggleShowTabLabels	टैब लेबल दिखाएं
 login.orDivider	या
 login.errorNoAuthMethods	इस सर्वर पर कोई साइन-इन विधि सक्षम नहीं है।
@@ -622,6 +707,10 @@ tipJar.toastThanks	प्रोजेक्ट का समर्थन कर�
 tipJar.errorLoad	टिप विकल्प लोड नहीं हो सके। कृपया पुनः प्रयास करें।
 tipJar.errorPurchase	खरीदारी पूरी नहीं हो सकी। कृपया पुनः प्रयास करें।
 tipJar.pending	अनुमोदन की प्रतीक्षा है। स्वीकृत होते ही शुल्क लिया जाएगा।
+tipJar.mostPopular	सबसे लोकप्रिय
+tipJar.noteCoffee	सुधारों की एक दोपहर का ईंधन
+tipJar.noteCake	अगली सुविधा लाने में मदद करता है
+tipJar.noteGenerous	NextExplorer को सबके लिए मुफ़्त रखता है
 settings.sectionAccounts	खाते
 settings.addAccount	खाता जोड़ें
 settings.accountSignOut	साइन आउट
@@ -680,10 +769,6 @@ browse.clipboardCutMany	%lld आइटम ले जाने के लिए �
 menu.enclosingFolder	मूल फ़ोल्डर
 common.more	और
 openWith.print	प्रिंट करें…
-menu.newWindow	नई विंडो
-menu.newTab	नया टैब
-browse.actionOpenInNewWindow	नई विंडो में खोलें
-browse.actionOpenInNewTab	नए टैब में खोलें
 select.slideTipTitle	चुनने के लिए स्लाइड करें
 select.slideTipMessage	एक साथ कई आइटम चुनने के लिए उन पर उंगली को बगल की ओर स्लाइड करें।
 settings.rowAppearance	रूप-रंग
@@ -692,6 +777,9 @@ appearance.light	लाइट
 appearance.dark	डार्क
 browse.myFiles	मेरी फ़ाइलें
 browse.myFilesSubtitle	सिर्फ़ आपको दिखाई देता है
+browse.noValue	--
+browse.today	आज
+browse.yesterday	कल
 downloadQueue.navigationTitle	डाउनलोड कतार
 downloadQueue.emptyList	कोई डाउनलोड जारी नहीं है।
 downloadQueue.statusSaved	सहेजा गया
@@ -709,6 +797,8 @@ browse.downloadSavedTo	%@ में सहेजा गया
 browse.downloadSavedAllTo	%1$lld आइटम %2$@ में सहेजे गए
 macSettings.labelFormat	%@:
 macSettings.addAccount	खाता जोड़ें…
+macSettings.accountSettings	खाता सेटिंग्स
+macSettings.switchAccountHeader	खाता बदलें
 macSettings.changePassword	पासवर्ड बदलें…
 macSettings.signOut	साइन आउट करें…
 macSettings.switchAccount	इस खाते पर स्विच करें
@@ -720,25 +810,32 @@ macSettings.roleUser	उपयोगकर्ता
 macSettings.status	स्थिति
 macSettings.statusSignedIn	साइन इन है
 macSettings.cache	कैश
+macSettings.cachedFiles	कैश की गई फ़ाइलें
 macSettings.support	सहायता और समर्थन…
 macSettings.permission	अनुमति
 macSettings.icon	आइकन
 menu.go	जाएँ
-menu.activity	स्थानांतरण
 menu.showAll	सभी दिखाएँ
 uploads.notifyDone	अपलोड पूरे हुए
 uploads.notifyBody#one	%lld फ़ाइल अपलोड हुई
 uploads.notifyBody#other	%lld फ़ाइलें अपलोड हुईं
+uploads.summary	%2$lld में से %1$lld अपलोड हुए
+uploads.uploadMore	और फ़ाइलें अपलोड करें
 downloadQueue.notifyDone	डाउनलोड पूरे हुए
 fileInfo.rowSoftware	सॉफ़्टवेयर
 fileInfo.sectionVersions	संस्करण
 fileInfo.versionsNone	कोई पिछला संस्करण नहीं
+fileInfo.versionsLoadFailed	संस्करण लोड नहीं हो सके। कनेक्शन जाँचें और फिर से कोशिश करें।
 fileInfo.versionRestore	पुनर्स्थापित करें…
 fileInfo.restoreTitle	यह संस्करण पुनर्स्थापित करें?
 fileInfo.restoreMessage	फ़ाइल %@ की स्थिति में लौट आएगी। इसकी मौजूदा सामग्री एक संस्करण के रूप में रखी जाएगी।
 fileInfo.restoreConfirm	पुनर्स्थापित करें
 fileInfo.sectionSharing	साझाकरण
 fileInfo.notShared	कोई साझा लिंक नहीं
+fileInfo.createLink	लिंक बनाएं
+fileInfo.newLink	नया लिंक
+fileInfo.versionCurrent	वर्तमान
+fileInfo.quickFavorite	पसंदीदा
 fileInfo.versionActions	संस्करण कार्रवाइयाँ
 fileInfo.versionViewText	टेक्स्ट देखें
 fileInfo.versionTextTruncated	इस संस्करण का केवल शुरुआती हिस्सा दिखाया जा रहा है।
@@ -767,8 +864,6 @@ menu.copyPath	पथ कॉपी करें
 menu.recentFolders	हाल के फ़ोल्डर
 menu.clearRecent	मेनू साफ़ करें
 common.loading	लोड हो रहा है…
-browse.quickLookUnavailable	इस फ़ाइल प्रकार के लिए क्विक लुक उपलब्ध नहीं है।
-browse.quickLookTooLarge	यह फ़ाइल क्विक लुक के लिए बहुत बड़ी है।
 menu.zoomIn	ज़ूम इन
 menu.zoomOut	ज़ूम आउट
 menu.zoomToFit	विंडो में फ़िट करें
@@ -818,6 +913,7 @@ clientCertificate.removeMessage	NextExplorer इसे %@ को दिखान
 clientCertificate.removeConfirm	हटाएँ
 clientCertificate.expiredWarning	यह सर्टिफ़िकेट समाप्त हो चुका है। सर्वर शायद इसे अस्वीकार कर देगा।
 clientCertificate.errorRemove	इस डिवाइस से सर्टिफ़िकेट हटाया नहीं जा सका।
+login.clientCertificateAdded	प्रमाणपत्र जोड़ा गया
 login.usingClientCertificate	क्लाइंट सर्टिफ़िकेट %@ इस्तेमाल हो रहा है
 login.changeClientCertificate	बदलें
 login.ssoClientCertificateNote	सिंगल साइन-ऑन Safari में खुलता है, जो इस ऐप का क्लाइंट सर्टिफ़िकेट इस्तेमाल नहीं कर सकता। अपने पासवर्ड से साइन इन करें, या सिंगल साइन-ऑन के लिए इस डिवाइस पर सर्टिफ़िकेट इंस्टॉल करें।
@@ -898,7 +994,7 @@ shareUpload.retrySignInBody	NextExplorer में साइन इन करे
 shareUpload.causeFolder	फ़ोल्डर शेयर नहीं किए जा सकते। इसके बजाय उनके अंदर की फ़ाइलें शेयर करें।
 shareUpload.accountSummary	%1$@ · %2$@
 shareUpload.notificationMoreNames	%lld अन्य
-unsupportedPreview.macDescription	%1$@ · %2$@\n%3$@
+unsupportedPreview.noPreview	%@ फ़ाइलों के लिए कोई प्रीव्यू नहीं
 uploadSettings.navigationTitle	अपलोड
 uploadSettings.subtitle	कॉन्फ़िगर करें कि फ़ाइलें सर्वर पर कैसे भेजी जाती हैं।.
 uploadSettings.chunkedEnable	चंक्ड अपलोड सक्षम करें
@@ -956,6 +1052,7 @@ activityLog.retentionInvalid	1 से 3650 दिनों के बीच।
 activityLog.saveButton	बदलाव सहेजें
 activityLog.off	लॉग बंद है, कुछ भी दर्ज नहीं हो रहा।.
 activityLog.none	अभी तक कुछ दर्ज नहीं हुआ।.
+activityLog.noMatches	इन फ़िल्टर से कुछ भी मेल नहीं खाता।
 activityLog.filterAction	प्रकार
 activityLog.anyAction	कोई भी प्रकार
 activityLog.filterOutcome	परिणाम
@@ -1184,17 +1281,24 @@ twoFactor.shareCodesButton	कोड साझा करें
 twoFactor.turnOffButton	बंद करें
 twoFactor.turnOnButton	चालू करें
 browse.actionAvailableOffline	ऑफ़लाइन उपलब्ध
+browse.actionKeepOffline	ऑफ़लाइन रखें
 browse.actionSaveToDevice	डिवाइस में सहेजें
 previewToolbar.saveToDevice	डिवाइस में सहेजें
 downloadQueue.savedToPhotos	फ़ोटो में सहेजा गया
 downloadQueue.savedToDevice	आपके डिवाइस में सहेजा गया
 downloadQueue.photosAccessDenied	चित्र और वीडियो सहेजने के लिए सेटिंग में फ़ोटो की अनुमति दें।
 downloadQueue.photosSaveFailed	इसे फ़ोटो में जोड़ा नहीं जा सका।
+downloadQueue.summary	%2$lld में से %1$lld सहेजे गए
 tab.offline	ऑफ़लाइन
 offline.sectionSavedEarlier	पहले सहेजे गए
 offline.newFilesBadge	नई फ़ाइलें ऑफ़लाइन उपलब्ध हैं
 search.onDevice	डिवाइस पर
 search.remote	रिमोट
+search.inOtherFolders	अन्य फ़ोल्डरों में
+search.volumes	वॉल्यूम
+search.noMatchesAnywhere	“%@” के लिए कहीं कोई परिणाम नहीं।
+search.nothingInThisFolder	इस फ़ोल्डर में “%@” नाम वाला या उसे शामिल करने वाला कुछ नहीं है।
+search.showAllEverywhere	हर जगह के सभी परिणाम दिखाएँ
 offline.tabEmpty	अभी कुछ भी ऑफ़लाइन उपलब्ध नहीं है। किसी फ़ाइल या फ़ोल्डर पर “ऑफ़लाइन उपलब्ध” चुनें।
 offline.removeItemTitle	“%@” को ऑफ़लाइन उपलब्ध से हटाएँ?
 offline.removeItemsTitle	%lld आइटम को ऑफ़लाइन उपलब्ध से हटाएँ?
@@ -1212,7 +1316,10 @@ shareUpload.nameLabel	फ़ाइल का नाम
 shareUpload.namesLabel	फ़ाइलों के नाम
 shareUpload.nameHint	वह नाम जिससे फ़ाइल अपलोड होगी। एक्सटेंशन वही रहता है।
 spotlight.placeholder	फ़ाइलें और फ़ोल्डर खोजें
+spotlight.hintMove	चलें
+spotlight.hintOpen	खोलें
 trash.title	रीसायकल बिन
+trash.searchPrompt	ट्रैश में खोजें
 trash.moveToTrash	रीसायकल बिन में ले जाएँ
 trash.deletePermanently	स्थायी रूप से हटाएँ
 trash.deleteMessage#one	यह रीसायकल बिन में जाएगा, जो हटाए गए आइटम %lld दिन तक रखता है ताकि उन्हें पुनर्स्थापित किया जा सके।
@@ -1252,6 +1359,7 @@ trash.deletedByUnknown	अज्ञात
 trash.deletedBy	%@ द्वारा हटाया गया
 trash.restore	पुनर्स्थापित करें
 trash.restoreTo	कहीं और पुनर्स्थापित करें…
+trash.restoreToTitle	कहीं और पुनर्स्थापित करें
 trash.restoreHere	यहाँ पुनर्स्थापित करें
 trash.restoreFolder	पूरा फ़ोल्डर पुनर्स्थापित करें
 trash.openLocation	मूल स्थान खोलें
@@ -1321,17 +1429,43 @@ shareUpload.failureTooLarge#one	%lld फ़ाइल अपलोड नही�
 shareUpload.failureTooLarge#other	%lld फ़ाइलें अपलोड नहीं हुईं। आपके सर्वर का कनेक्शन इतनी बड़ी फ़ाइलें मना करता है। इन्हें फिर से शेयर करें, NextExplorer इन्हें हिस्सों में भेजेगा।
 shareUpload.startedDeferred	NextExplorer के लिए सहेजा गया। बड़ी फ़ाइलें अपलोड करने के लिए ऐप खोलें।
 menu.goToFolderPlaceholder	दस्तावेज़/रिपोर्ट
+menu.toggleSidebar	साइडबार दिखाएँ या छिपाएँ
+menu.hideInspector	इंस्पेक्टर छिपाएं
 emptyState.dropHintFiles	आप Files या Photos से भी फ़ाइलें यहाँ खींच सकते हैं।
 emptyState.dropHintFinder	आप Finder से भी फ़ाइलें यहाँ खींच सकते हैं।
+login.stepServer	सर्वर
+login.stepLogIn	साइन इन करें
+login.stepCode	कोड
+apiTokens.badgeExpired	समाप्त
+common.decrease	घटाएँ
+common.increase	बढ़ाएँ
+common.moreInfo	अधिक जानकारी
+common.retryFailed	विफल फिर से आज़माएँ
+common.clearFinished	पूर्ण साफ़ करें
+versionedFiles.pathHeader	पथ
+versionedFiles.versionsHeader	संस्करण
+fileInfo.sectionSelected	चयनित
+fileInfo.selectionFootnote	साझाकरण, संस्करण और अनुमतियाँ एक आइटम चुनने पर दिखाई देती हैं।
+fileInfo.moreSelected	%lld अन्य
+fileInfo.dateRange	%1$@ – %2$@
+browse.folderCount#one	%lld फ़ोल्डर
+browse.folderCount#other	%lld फ़ोल्डर
+browse.fileCount#one	%lld फ़ाइल
+browse.fileCount#other	%lld फ़ाइलें
+browse.contentSummary	%1$@, %2$@
 settings.rowDefaultSort	डिफ़ॉल्ट क्रम
 settings.rowSortOrder	क्रम
-settings.defaultSortFooter	जिन फ़ोल्डरों को आपने क्रमबद्ध नहीं किया है, वे इसी क्रम में खुलते हैं। आपके द्वारा क्रमबद्ध किया गया फ़ोल्डर इस सर्वर में साइन इन हर डिवाइस पर अपना क्रम रखता है।
+settings.defaultSortFooter	जिन फ़ोल्डरों को आपने क्रमबद्ध नहीं किया है, वे इसी क्रम में खुलते हैं।\nआपके द्वारा क्रमबद्ध किया गया फ़ोल्डर इस सर्वर में साइन इन हर डिवाइस पर अपना क्रम रखता है।
 settings.sectionSecurity	सुरक्षा
 settings.rowRequireSignIn	साइन इन ज़रूरी करें
 lock.title	NextExplorer लॉक है
 lock.subtitle	अपनी फ़ाइलें खोलने के लिए फिर से साइन इन करें।
 lock.signIn	साइन इन करें
 lock.otherAccount	यह कोई दूसरा खाता है। अनलॉक करने के लिए %@ के रूप में साइन इन करें, या साइन आउट करें।
+lock.status	लॉक है
+lockedSettings.note	%@ लॉक है। फिर से साइन इन करने के बाद खाते और सर्वर की सेटिंग्स वापस आ जाएँगी।
+lockedSettings.showLockScreen	लॉक स्क्रीन दिखाएँ
+lockedSettings.accountFooter	यह खाता लॉक है और इसका सत्र समाप्त हो गया है। इसकी और सर्वर की सेटिंग्स देखने के लिए लॉक स्क्रीन से फिर से साइन इन करें।
 requireSignIn.footer	ऐप छोड़ने पर यह खाता लॉक हो जाता है और इसका सत्र खत्म हो जाता है। अनलॉक करने के लिए फिर से साइन इन करना होगा, और अगर आपका साइन इन माँगे तो सुरक्षा कुंजी के साथ।
 requireSignIn.sectionLock	लॉक
 requireSignIn.appStart	ऐप शुरू होने पर
@@ -1344,6 +1478,50 @@ requireSignIn.keepOfflineFilesFooter	बंद होने पर, लॉक �
 shareUpload.locked	NextExplorer लॉक है। इसे खोलें, फिर से साइन इन करें, फिर दोबारा शेयर करें।
 requireSignIn.navigationTitle	साइन इन ज़रूरी करें
 requireSignIn.toggle	साइन इन ज़रूरी करें
+
+# Mac empty state guides.
+emptyGuide.goToBrowse	ब्राउज़ करें पर जाएँ
+emptyGuide.favoritesTitle	फ़ोल्डर बस एक क्लिक दूर
+emptyGuide.favoritesBody	ब्राउज़ करें में किसी फ़ोल्डर पर राइट क्लिक करें और “%1$@” चुनें।\nवह यहाँ दिखेगा, और “%2$@” से उसे अपना नाम, रंग और आइकन मिलता है।
+emptyGuide.favoritesBodyTouch	ब्राउज़ करें में किसी फ़ोल्डर को दबाकर रखें और “%1$@” चुनें।\nवह यहाँ दिखेगा, और “%2$@” से उसे अपना नाम, रंग और आइकन मिलता है।
+emptyGuide.sharedTitle	लिंक से शेयर करें
+emptyGuide.sharedBody	ब्राउज़ करें में किसी फ़ाइल या फ़ोल्डर पर राइट क्लिक करें और “%@” चुनें।\nउसका लिंक यहाँ दिखेगा, साथ में कौन उसे खोल सकता है और कब तक।
+emptyGuide.sharedBodyTouch	ब्राउज़ करें में किसी फ़ाइल या फ़ोल्डर को दबाकर रखें और “%@” चुनें।\nउसका लिंक यहाँ दिखेगा, साथ में कौन उसे खोल सकता है और कब तक।
+emptyGuide.sharedWithMeTitle	अभी तक आपके साथ कुछ शेयर नहीं किया गया
+emptyGuide.offlineTitle	फ़ाइलें इस Mac पर रखें
+emptyGuide.offlineTitleDevice	फ़ाइलें इस डिवाइस पर रखें
+emptyGuide.offlineBody	ब्राउज़ करें में किसी भी फ़ाइल या फ़ोल्डर पर राइट क्लिक करें और “%@” चुनें।\nहर बार ऐप सिंक होने पर फ़ोल्डरों में नई फ़ाइलें आ जाती हैं।\n\nडाउनलोड की गई फ़ाइलें बिना कनेक्शन के भी खुलती हैं।
+emptyGuide.offlineBodyTouch	ब्राउज़ करें में किसी भी फ़ाइल या फ़ोल्डर को दबाकर रखें और “%@” चुनें।\nहर बार ऐप सिंक होने पर फ़ोल्डरों में नई फ़ाइलें आ जाती हैं।\n\nडाउनलोड की गई फ़ाइलें बिना कनेक्शन के भी खुलती हैं।
+emptyGuide.accessRulesTitle	अभी कोई फ़ोल्डर नियम नहीं
+emptyGuide.accessRulesReadOnly	%@ से लोग फ़ोल्डर खोल सकते हैं, पर उसकी सामग्री बदल नहीं सकते।
+emptyGuide.accessRulesHidden	%@ फ़ोल्डर को हर सूची और खोज से हटा देता है।
+emptyGuide.readOnlyTitle	यह फ़ोल्डर केवल पढ़ने के लिए है
+emptyGuide.readOnlyOpen	यहाँ जोड़ी गई फ़ाइलें आपको खोलने और डाउनलोड करने के लिए दिखेंगी।
+emptyGuide.readOnlyOpenOnly	यहाँ जोड़ी गई फ़ाइलें आपको खोलने के लिए दिखेंगी।
+emptyGuide.readOnlyLocked	अपलोड, नए फ़ोल्डर, नाम बदलना और हटाना यहाँ आपके लिए बंद हैं।
+emptyGuide.openAccessRules	%@ खोलें
+settings.groupTheme	थीम
+settings.sectionFiles	फ़ाइलें
+settings.groupFileLists	फ़ाइल सूचियाँ
+settings.groupPreviews	पूर्वावलोकन
+emptyGuide.trashTitle	ट्रैश खाली है
+emptyGuide.trashRestore	रीस्टोर किसी आइटम को उसकी जगह पर, या आपके चुने किसी भी फ़ोल्डर में वापस रखता है।
+emptyGuide.trashShareLinks	फ़ाइल यहाँ रहने तक शेयर लिंक काम नहीं करते।\nरीस्टोर उन्हें वापस ला सकता है।
+emptyGuide.browseDropTitle	अपलोड करने के लिए फ़ाइलें यहाँ छोड़ें
+emptyGuide.browseRootUnassignedTitle	कोई वॉल्यूम निर्दिष्ट नहीं।
+emptyGuide.browseRootUnassignedBody	व्यवस्थापक आपको वॉल्यूम निर्दिष्ट करता है।\nदूसरे लोग आपके साथ जो लिंक साझा करते हैं, वे साझा किए गए में हैं।
+emptyGuide.goToShared	साझा किए गए पर जाएँ
+emptyGuide.browseRootNoVolumesTitle	सर्वर पर कोई वॉल्यूम नहीं है
+emptyGuide.browseRootVolumeFolders	सर्वर की वॉल्यूम डायरेक्टरी का हर फ़ोल्डर यहाँ एक वॉल्यूम के रूप में दिखता है।
+emptyGuide.browseRootAddFolder	वहाँ सर्वर पर एक फ़ोल्डर जोड़ें, फिर रीफ़्रेश करें चुनें।
+common.minimize	छोटा करें
+emptyGuide.folderMissingTitle	यह फ़ोल्डर यहाँ नहीं है
+emptyGuide.folderMissingBody	हो सकता है इसे ले जाया गया हो, नाम बदला गया हो या हटा दिया गया हो, या आपके पास इसकी पहुँच न हो।
+emptyGuide.serverProblemTitle	सर्वर में समस्या आई
+emptyGuide.serverProblemBody	यह फ़ोल्डर अभी नहीं खुल सका। सर्वर व्यस्त हो सकता है या फिर से शुरू हो रहा हो, इसलिए दोबारा कोशिश करना आमतौर पर काम करता है।
+emptyGuide.goBack	वापस जाएँ
+emptyGuide.errorCode	त्रुटि %lld
+browse.serverProblemFooter	सर्वर में समस्या आई।
 settings.sectionFolders	फ़ोल्डर
 browse.actionOpenAtLaunch	लॉन्च पर खोलें
 browse.actionStopOpeningAtLaunch	लॉन्च पर खोलना बंद करें

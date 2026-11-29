@@ -3,23 +3,29 @@ import FilesClient
 import Foundation
 import NetworkClient
 
-/// A Mac download the user placed in Finder: the item and where it goes. It runs in the app
-/// wide download queue, so it keeps going when the folder it started from closes, can be
-/// cancelled, and shows in the toolbar activity. iOS never makes one.
+/// A download with a chosen place: on the Mac where the user put it in Finder, on iPhone and iPad
+/// the Save to Files panel or the share sheet. It runs in the app wide download queue, so it keeps
+/// going when the folder it started from closes, can be cancelled, and shows in the activity.
 public struct DownloadSaveRequest: Equatable, Sendable {
     public enum Target: Equatable, Sendable {
-        /// The save panel's exact choice; the panel already confirmed replacing anything there.
-        case replacing(URL)
-        /// A folder picked for several items; each lands under a name nothing there uses yet.
-        case into(URL)
+        #if os(macOS)
+            /// The save panel's exact choice; the panel already confirmed replacing anything there.
+            case replacing(URL)
+            /// A folder picked for several items; each lands under a name nothing there uses yet.
+            case into(URL)
+        #else
+            case device(DeviceSaveDestination)
+        #endif
     }
 
     public let item: FileItem
     public let target: Target
+    public let archiveOf: [FileItem]
 
-    public init(item: FileItem, target: Target) {
+    public init(item: FileItem, target: Target, archiveOf: [FileItem] = []) {
         self.item = item
         self.target = target
+        self.archiveOf = archiveOf
     }
 }
 
@@ -49,8 +55,10 @@ public struct DownloadSaveRequest: Equatable, Sendable {
         ) async throws -> URL {
             let item = request.item
             let destination = destination(for: item, target: request.target)
-            guard item.isDirectory else {
-                let temporary = try await filesClient.downloadItem(serverURL, item, onProgress)
+            guard request.archiveOf.isEmpty, item.isDirectory else {
+                let temporary = try await request.archiveOf.isEmpty
+                    ? filesClient.downloadItem(serverURL, item, onProgress)
+                    : filesClient.downloadArchive(serverURL, request.archiveOf, item.path, onProgress)
                 defer { try? FileManager.default.removeItem(at: temporary) }
                 try Task.checkCancellation()
                 try local { try move(temporary, to: destination) }

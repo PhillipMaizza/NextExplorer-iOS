@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 import FolderPickerFeature
 import Foundation
+import Localization
 
 /// Drives the "Permissions" sheet (`PermissionsSheet`) for one file or folder: view the
 /// POSIX mode / owner / group from `GET /api/permissions/*`, then chmod and chown via
@@ -21,6 +22,8 @@ public struct PermissionsFeature {
         /// Editable rights grid, seeded from `permissions` on each load.
         public var grid: [PermissionScope: Set<PermissionRight>] = [:]
         public var recursive = false
+        public var numericDraft = ""
+        var shouldApplyOwnershipAfterMode = false
         public var ownerDraft = ""
         public var groupDraft = ""
 
@@ -47,6 +50,19 @@ public struct PermissionsFeature {
             return octalString != original
         }
 
+        public var isDirty: Bool {
+            (isModeDirty || isOwnershipDirty) && FilePermissions.grid(fromOctal: numericDraft) != nil
+                && ownershipError == nil
+        }
+
+        public var ownershipError: String? {
+            let isValid = [ownerDraft, groupDraft].allSatisfy { draft in
+                let name = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+                return name.isEmpty || FilePermissions.isValidAccountName(name)
+            }
+            return isValid ? nil : L10n.Permissions.errorAccountName
+        }
+
         public var isOwnershipDirty: Bool {
             guard let permissions else { return false }
             let owner = ownerDraft.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -60,9 +76,11 @@ public struct PermissionsFeature {
         case onAppear
         case permissionsResponse(Result<FilePermissions, FilesClientError>)
         case toggle(PermissionScope, PermissionRight)
+        case numericChanged(String)
         case recursiveChanged(Bool)
         case ownerDraftChanged(String)
         case groupDraftChanged(String)
+        case saveTapped
         case applyModeTapped
         case modeResponse(Result<Bool, FilesClientError>)
         case applyOwnershipTapped
@@ -94,6 +112,7 @@ public struct PermissionsFeature {
                 state.phase = .loaded
                 state.permissions = permissions
                 state.grid = permissions.grid
+                state.numericDraft = permissions.octalString
                 state.recursive = false
                 state.ownerDraft = permissions.owner
                 state.groupDraft = permissions.group
@@ -111,7 +130,16 @@ public struct PermissionsFeature {
                     rights.insert(right)
                 }
                 state.grid[scope] = rights
+                state.numericDraft = state.octalString
                 state.actionError = nil
+                return .none
+
+            case let .numericChanged(text):
+                state.numericDraft = text
+                if let grid = FilePermissions.grid(fromOctal: text) {
+                    state.grid = grid
+                    state.actionError = nil
+                }
                 return .none
 
             case let .recursiveChanged(value):
@@ -127,6 +155,11 @@ public struct PermissionsFeature {
                 state.groupDraft = value
                 state.actionError = nil
                 return .none
+
+            case .saveTapped:
+                guard state.isModeDirty else { return .send(.applyOwnershipTapped) }
+                state.shouldApplyOwnershipAfterMode = state.isOwnershipDirty
+                return .send(.applyModeTapped)
 
             case .applyModeTapped:
                 guard state.isModeDirty, !state.isSavingMode else { return .none }
@@ -147,10 +180,13 @@ public struct PermissionsFeature {
 
             case .modeResponse(.success):
                 state.isSavingMode = false
-                return .send(.onAppear)
+                guard state.shouldApplyOwnershipAfterMode else { return .send(.onAppear) }
+                state.shouldApplyOwnershipAfterMode = false
+                return .send(.applyOwnershipTapped)
 
             case let .modeResponse(.failure(error)):
                 state.isSavingMode = false
+                state.shouldApplyOwnershipAfterMode = false
                 state.actionError = error.userMessage
                 return .none
 

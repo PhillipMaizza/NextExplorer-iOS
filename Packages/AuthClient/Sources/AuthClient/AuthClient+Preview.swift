@@ -20,6 +20,7 @@ public extension AuthClient {
         clearAllSessions: {},
         lockSessions: { _ in [] },
         endSession: { _ in },
-        setRequireSignIn: { _, _ in }
+        setRequireSignIn: { _, _ in },
+        setProfile: { _, _, _ in }
     )
 }

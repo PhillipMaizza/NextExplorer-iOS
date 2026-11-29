@@ -3,13 +3,11 @@ common.cancel	Avbryt
 common.save	Lagre
 common.edit	Rediger
 common.retry	Prøv igjen
-common.syncCompleted	Synkroniseringen er fullført
 common.delete	Slett
 common.remove	Fjern
 common.clear	Tøm
 common.done	Ferdig
 common.openSettings	Åpne Innstillinger
-common.logOut	Logg ut
 common.close	Lukk
 common.back	Tilbake
 common.share	Del
@@ -72,6 +70,16 @@ browse.actionGetInfo	Vis info
 browse.actionPermissions	Tillatelser
 browse.actionRename	Gi nytt navn
 browse.actionExtract	Pakk ut
+browse.actionExtractHere	Pakk ut her
+browse.actionVersions	Versjoner
+browse.actionShowAllVersions	Vis alle versjoner…
+browse.downloadAsTitle	Last ned %lld elementer som
+browse.downloadOneArchive	Ett arkiv
+browse.downloadSeparateFiles	Separate filer
+browse.downloadSeparateFilesHint	Hver mappe kommer som sin egen ZIP.
+browse.downloadSaveTo	Lagre i
+browse.downloadToFilesApp	Filer
+browse.downloadToShareSheet	Del…
 browse.actionCompress	Komprimer
 browse.actionDownload	Last ned
 browse.actionAddToFavorites	Legg til i favoritter
@@ -99,17 +107,36 @@ browse.searchNoMatchesInFolder	Ingen treff for «%@».
 browse.searchEverywhere	Søk overalt
 browse.searchFailed	Kunne ikke søke. Sjekk tilkoblingen og prøv igjen.
 browse.progressExtracting	Pakker ut…
+browse.archivePasswordTitle	Passord kreves
+browse.archivePasswordMessage	Dette arkivet er beskyttet. Skriv inn passordet for å pakke det ut.
+browse.archivePasswordPlaceholder	Arkivpassord
+browse.archivePasswordInvalid	Feil passord, eller arkivet er skadet.
 browse.progressCompressing	Komprimerer…
 browse.offlineBannerDetail	Viser en lagret kopi fra %@
 browse.actionCopy	Kopier
-browse.destinationPickerMoveTitle	Flytt til…
+browse.destinationPickerMoveTitle	Flytt til
 browse.destinationPickerConfirmMove	Flytt hit
+browse.destinationPickerCopyTitle	Kopier til
+browse.destinationPickerConfirmCopy	Kopier hit
+browse.actionMoveTo	Flytt til…
+browse.actionCopyTo	Kopier til…
 browse.destinationPickerNoFolders	Ingen mapper her
 browse.destinationPickerLoadFailed	Kunne ikke laste mappene.
+browse.destinationPickerMoveItems#one	Flytt %lld element
+browse.destinationPickerMoveItems#other	Flytt %lld elementer
+browse.destinationPickerCopyItems#one	Kopier %lld element
+browse.destinationPickerCopyItems#other	Kopier %lld elementer
+browse.destinationPickerLocations	Steder
+browse.destinationPickerInto	Til %@
+browse.destinationPickerAlreadyThere	Allerede i %@
+browse.destinationPickerIntoItself	En mappe kan ikke ligge i seg selv
+browse.destinationPickerNoRights	Du kan ikke legge til disse elementene her
+browse.destinationPickerChooseFolder	Velg en mappe
 browse.actionMove	Flytt
 browse.actionPaste	Lim inn
 browse.actionPasteCount	Lim inn %lld elementer
 browse.actionPasteHere	Lim inn her
+browse.actionPasteIntoFolder	Lim inn i mappe
 browse.actionClearClipboard	Tøm utklippstavlen
 browse.clipboardCopiedOne	%@ kopiert
 browse.clipboardCopiedMany	%lld elementer kopiert
@@ -142,6 +169,12 @@ favorites.editIconOutline	Omriss
 favorites.editIconSolid	Fylt
 favorites.editColorLabel	Farge
 favorites.editColorDefault	Standard
+favorites.editColorRed	Rød
+favorites.editColorOrange	Oransje
+favorites.editColorYellow	Gul
+favorites.editColorGreen	Grønn
+favorites.editColorBlue	Blå
+favorites.editColorPurple	Lilla
 favorites.editSave	Lagre
 favorites.reorderFailed	Kunne ikke lagre den nye rekkefølgen.
 favorites.removeConfirm#one	Fjerne %lld favoritt?
@@ -161,6 +194,7 @@ downloads.errorMissing	Fant ikke filen lenger.
 downloads.errorGeneric	Kunne ikke fullføre handlingen.
 unsupportedPreview.genericType	Fil
 unsupportedPreview.cannotOpen	Denne appen kan ikke åpne denne filtypen.
+unsupportedPreview.noPreview	Ingen forhåndsvisning av %@-filer
 uploads.navigationTitle	Opplastinger
 uploads.menuTitle	Last opp
 uploads.actionUploadFromFiles	Last opp fra Filer
@@ -168,7 +202,7 @@ uploads.actionUploadFromPhotos	Last opp fra Galleri
 uploads.actionTakePhoto	Ta bilde eller video
 uploads.cameraDeniedTitle	Kameratilgang kreves
 uploads.cameraDeniedMessage	Gi tilgang til kameraet i Innstillinger for å ta et bilde eller en video.
-uploads.destinationTitle	Last opp til…
+uploads.destinationTitle	Last opp til
 uploads.destinationConfirm	Last opp hit
 uploads.reviewTitleOne	Last opp 1 fil
 uploads.reviewTitleMany	Last opp %lld filer
@@ -201,6 +235,7 @@ uploads.cancelAll	Avbryt alle opplastinger
 shared.navigationTitle	Delt
 shared.segmentByMe	Av meg
 shared.segmentWithMe	Med meg
+shared.sharedWithMe	Delt med meg
 shared.sectionExpired	Utløpt
 shared.filterAll	Alle
 shared.filterAnyone	Enhver
@@ -252,6 +287,27 @@ shared.badgeExpired	utløpt
 shared.emptyByMe	Del en fil eller mappe for å se lenken her.
 shared.emptyWithMe	Lenker andre deler med deg, vises her.
 shared.noSearchMatches	Ingen delinger samsvarer med «%@».
+shared.noSearchMatchesFiltered	Ingenting her samsvarer med «%@». Velg Alle for å søke i alle lenker.
+shared.searchPrompt	Søk i delinger
+shared.deleteLink	Slett lenke
+shared.links	Lenker
+shared.quotedLabel	«%@»
+shared.limit	Begrens
+shared.link	Lenke
+shared.direct	Direkte
+shared.directDownloadLink	Direkte nedlastingslenke
+shared.directHint	Hopper over delingssiden. Bruk den til å bygge inn filen eller i skript.
+shared.directOpen	Åpne i nettleser
+shared.directOpenDetail	Viser den hvis nettleseren kan, ellers lastes den ned
+shared.directDownloadDetail	Lagrer alltid filen
+shared.directRawDetail	Rå byte, for skript og innebygging
+shared.directZip	ZIP-nedlasting
+shared.directZipDetail	Hele mappen som én ZIP-fil
+shared.linkExpires	Lenken utløper
+shared.tomorrow	I morgen
+shared.inSevenDays	Om 7 dager
+shared.inThirtyDays	Om 30 dager
+shared.endsOn	Slutter %@
 shared.deleteTitle	Slette delingslenken?
 shared.deleteMessage	Lenken slutter å virke umiddelbart. Selve filen eller mappen berøres ikke.
 shared.sharedByUnknown	Noen
@@ -260,16 +316,14 @@ shared.metaSharedBy	Delt av
 shared.metaSharedWith	Delt med
 shared.anyoneWithLink	Alle med lenken
 shared.actionShareLink	Delingslenke
-shared.actionFolderLink	Mappelenke
-shared.actionFileLink	Fillenke
 shared.copiedShareLink	Delingslenken er kopiert
 shared.copiedFolderZip	ZIP-lenken til mappen er kopiert
 shared.copiedDirectFile	Direkte fillenke er kopiert
 createShare.title	Opprett delingslenke
 createShare.titleCreated	Deling opprettet
 createShare.sectionLabel	Etikett
-createShare.sectionAccessMode	Tilgangsmodus
 createShare.sectionWhoCanAccess	Hvem har tilgang
+createShare.addPeople	Legg til personer
 createShare.sectionShareLink	Delingslenke
 createShare.togglePasswordProtect	Passordbeskytt
 createShare.toggleSetExpiration	Angi utløpsdato
@@ -289,6 +343,23 @@ createShare.summaryPasswordProtected	Beskyttet
 createShare.summaryExpires	Utløper
 createShare.summarySpecificPeople	Bestemte personer
 createShare.errorPastExpiration	Velg en utløpsdato i fremtiden.
+createShare.peopleCan	Personer kan
+createShare.accessViewOnly	Bare se
+createShare.accessViewOnlyHint	Åpne og lese. Ingen kopier.
+createShare.accessCanDownload	Laste ned
+createShare.accessCanDownloadHint	Åpne og laste ned.
+createShare.accessCanEdit	Redigere
+createShare.accessCanEditHint	Åpne, endre, legge til og slette filer.
+createShare.accessCanEditFileHint	Åpne, laste ned og endre filen.
+createShare.accessCustomHint	Velg hver tillatelse.
+createShare.permissionDelete	Slette filer
+createShare.permissionCreateFolders	Opprette mapper
+createShare.permissionCreateFiles	Opprette filer
+createShare.permissionUpload	Laste opp filer og mapper
+createShare.versionsVisible	Vis filversjoner
+createShare.versionsVisibleHint	De som bruker denne delingen, ser tidligere versjoner av filene og kan gjenopprette dem hvis de får redigere.
+createShare.versionsDownload	Last ned versjoner
+createShare.passwordAnyoneOnly	Bare for Alle med lenken. Personene du velger, logger på i stedet.
 editShare.title	Rediger delingslenke
 editShare.save	Lagre endringer
 editShare.passwordKeepHint	La feltet stå tomt for å beholde gjeldende passord
@@ -296,9 +367,6 @@ editShare.saved	Endringer lagret
 editShare.custom	Egendefinert
 editShare.neverFooter	Lenken virker til du sletter den.
 editShare.usersHint	Bare personene du velger, etter at de logger inn.
-editShare.readOnlyHint	Personer kan åpne og laste ned.
-editShare.readWriteHint	Personer kan også laste opp, gi nytt navn og slette inni.
-editShare.readWriteFileHint	Personer kan også redigere filen.
 editShare.discardTitle	Forkaste endringer?
 editShare.discardMessage	Endringene dine i denne lenken er ikke lagret.
 editShare.discard	Forkast
@@ -369,6 +437,7 @@ activityLog.retentionInvalid	Mellom 1 og 3650 dager.
 activityLog.saveButton	Lagre endringer
 activityLog.off	Loggen er av, så ingenting registreres.
 activityLog.none	Ingenting registrert ennå.
+activityLog.noMatches	Ingenting samsvarer med disse filtrene.
 activityLog.filterAction	Art
 activityLog.anyAction	Alle arter
 activityLog.filterOutcome	Utfall
@@ -514,6 +583,7 @@ accessRules.permissionHidden	Skjult
 accessRules.remove	Fjern
 accessRules.unavailable	Tilgangsregler er bare tilgjengelige for administratorer.
 accessRules.saveButton	Lagre endringer
+settings.changesSaved	Endringer lagret
 settings.rowThumbnails	Miniatyrbilder
 settings.rowAccessRules	Tilgangsregler for mapper
 settings.navigationTitle	Innstillinger
@@ -554,7 +624,7 @@ settings.removeAllDownloadsConfirm	Fjern alle
 settings.removeAllDownloadsMessage	Dette sletter alle nedlastede filer fra denne enheten. De blir liggende på serveren.
 settings.clearCacheTitle	Tømme hurtigbufferen?
 settings.clearCacheConfirm	Tøm
-settings.clearCacheMessage	Dette tømmer bufrede forhåndsvisninger, miniatyrbilder og lagrede mappelister som brukes frakoblet. Ingenting på serveren påvirkes.
+settings.clearCacheMessage	Dette tømmer denne kontoens bufrede forhåndsvisninger, miniatyrbilder og lagrede mappelister som brukes frakoblet. Andre kontoer og serveren påvirkes ikke.
 settings.signOutAlertTitle	Logge ut?
 settings.signOutMessage	Du må logge inn igjen for å få tilgang til filene dine. Bufrede forhåndsvisninger, miniatyrbilder og lagrede mappelister på denne enheten tømmes.
 settings.signOutButton	Logg ut
@@ -591,6 +661,10 @@ fileInfo.rowSize	Størrelse
 fileInfo.rowLocation	Plassering
 fileInfo.rowDateModified	Endringsdato
 fileInfo.rowDateCreated	Opprettelsesdato
+fileInfo.rowContains	Inneholder
+fileInfo.rowWhere	Plassering
+fileInfo.rowModified	Endret
+fileInfo.rowCreated	Opprettet
 fileInfo.rowFiles	Filer
 fileInfo.rowFolders	Mapper
 fileInfo.rowTotalSize	Total størrelse
@@ -603,6 +677,7 @@ fileInfo.rowDateTaken	Opptaksdato
 fileInfo.rowDuration	Varighet
 fileInfo.partialScan	Telt ved en delvis skanning: denne mappen er svært stor.
 permissions.title	Tillatelser
+permissions.titleFor	Tillatelser for «%@»
 permissions.sectionMode	Modus
 permissions.numericLabel	Numerisk
 permissions.applyToEnclosed	Bruk på elementer innenfor
@@ -618,11 +693,21 @@ permissions.scopeOthers	Andre
 permissions.rightRead	Lese
 permissions.rightWrite	Skrive
 permissions.rightExecute	Kjøre
+permissions.rightOpen	Åpne
+permissions.rightRun	Kjør
+permissions.scopeEveryone	Alle
 archive.emptyFolder	Denne mappen er tom.
+archive.unreadable	Dette arkivet er tomt eller kan ikke leses.
 archive.openFailed	Kunne ikke åpne denne filen.
 archive.openArchiveFailed	Kunne ikke åpne dette arkivet.
 archive.entryTooLarge	Dette elementet er for stort til å åpnes.
+archive.passwordProtected	Dette arkivet er beskyttet med et passord.
+archive.tooManyEntries	Dette arkivet inneholder for mange elementer til å åpnes.
+archive.entryEncrypted	Denne filen er kryptert og kan ikke forhåndsvises.
 gallery.loadFailed	Kunne ikke laste dette bildet.
+gallery.loadFailedTitle	Kunne ikke laste inn %@
+gallery.decodeFailed	Filen kan være skadet eller i et format denne Macen ikke kan lese.
+gallery.checkConnection	Sjekk tilkoblingen og prøv igjen.
 textPreview.saved	Lagret
 textPreview.loadFailed	Kunne ikke laste denne filen. Sjekk tilkoblingen og prøv igjen.
 textPreview.unsavedTitle	Lagre endringer i «%@»?
@@ -735,9 +820,10 @@ login.hidePassword	Skjul passord
 login.submit	Logg inn
 login.plaintextWarning	Denne tilkoblingen er ikke kryptert. Passordet og økten din sendes i klartekst over det lokale nettverket.
 error.sessionExpired	Økten din har utløpt. Logg inn igjen.
+error.accountsSignedOut	Logget ut av %@. Logg inn igjen med Legg til konto.
 error.rateLimited	For mange forespørsler. Prøv igjen om litt.
 error.network	Fikk ikke kontakt med serveren.
-error.offline	Du er frakoblet. Koble til internett og prøv igjen.
+error.offline	Får ikke kontakt med serveren. Sjekk tilkoblingen og prøv igjen.
 error.decoding	Serveren svarte uventet.
 error.server	Serverfeil (%lld).
 error.forbidden	Du har ikke tillatelse til å gjøre det.
@@ -832,6 +918,7 @@ login.errorUnexpectedResponse	Uventet svar fra serveren.
 login.errorKeychain	Kunne ikke lagre økten din på denne enheten.
 login.errorRateLimited	For mange forsøk. Vent noen minutter og prøv igjen.
 login.ssoButton	Logg inn med SSO
+login.ssoOnlyNote	Denne serveren bruker enkel pålogging. Du logger inn med organisasjonskontoen din i et sikkert vindu.
 login.orDivider	eller
 login.errorSso	Single sign-on ble ikke fullført. Prøv igjen.
 login.errorNoAuthMethods	Denne serveren har ingen innloggingsmåter slått på.
@@ -879,6 +966,10 @@ tipJar.toastThanks	Takk for at du støtter prosjektet! 🙏
 tipJar.errorLoad	Kunne ikke laste tipsalternativene. Prøv igjen.
 tipJar.errorPurchase	Kjøpet gikk ikke gjennom. Prøv igjen.
 tipJar.pending	Venter på godkjenning. Du blir belastet når det er godkjent.
+tipJar.mostPopular	Mest populær
+tipJar.noteCoffee	Drivstoff til en ettermiddag med rettelser
+tipJar.noteCake	Hjelper med å lansere neste funksjon
+tipJar.noteGenerous	Holder NextExplorer gratis for alle
 offline.sectionTitle	Frakoblet
 offline.settingsRow	Last ned filer for frakoblet bruk
 offline.footnote	Nedlastede filer kan åpnes selv uten tilkobling.
@@ -928,10 +1019,6 @@ browse.clipboardCutMany	%lld elementer er klare til å flyttes
 menu.enclosingFolder	Overordnet mappe
 common.more	Mer
 openWith.print	Skriv ut…
-menu.newWindow	Nytt vindu
-menu.newTab	Ny fane
-browse.actionOpenInNewWindow	Åpne i nytt vindu
-browse.actionOpenInNewTab	Åpne i ny fane
 select.slideTipTitle	Sveip for å velge
 select.slideTipMessage	Sveip en finger sidelengs over objekter for å velge flere samtidig.
 settings.rowAppearance	Utseende
@@ -940,6 +1027,9 @@ appearance.light	Lys
 appearance.dark	Mørk
 browse.myFiles	Mine filer
 browse.myFilesSubtitle	Bare synlig for deg
+browse.noValue	--
+browse.today	I dag
+browse.yesterday	I går
 downloadQueue.navigationTitle	Nedlastingskø
 downloadQueue.emptyList	Ingen nedlastinger pågår.
 downloadQueue.statusSaved	Lagret
@@ -954,6 +1044,8 @@ downloadQueue.bytesOf	%1$@ av %2$@
 downloadQueue.timeLeft	%@ igjen
 browse.sectionPersonal	Personlig
 macSettings.addAccount	Legg til konto…
+macSettings.accountSettings	Kontoinnstillinger
+macSettings.switchAccountHeader	Bytt konto
 macSettings.changePassword	Endre passord…
 macSettings.signOut	Logg ut…
 macSettings.switchAccount	Bytt til denne kontoen
@@ -965,25 +1057,32 @@ macSettings.roleUser	Bruker
 macSettings.status	Status
 macSettings.statusSignedIn	Logget inn
 macSettings.cache	Hurtigbuffer
+macSettings.cachedFiles	Bufrede filer
 macSettings.support	Hjelp og støtte…
 macSettings.permission	Tillatelse
 macSettings.icon	Symbol
 menu.go	Gå
-menu.activity	Overføringer
 menu.showAll	Vis alle
 uploads.notifyDone	Opplastinger ferdig
 uploads.notifyBody#one	%lld fil lastet opp
 uploads.notifyBody#other	%lld filer lastet opp
+uploads.summary	%1$lld av %2$lld lastet opp
+uploads.uploadMore	Last opp flere filer
 downloadQueue.notifyDone	Nedlastinger ferdig
 fileInfo.rowSoftware	Programvare
 fileInfo.sectionVersions	Versjoner
 fileInfo.versionsNone	Ingen tidligere versjoner
+fileInfo.versionsLoadFailed	Kunne ikke laste inn versjonene. Sjekk tilkoblingen og prøv igjen.
 fileInfo.versionRestore	Gjenopprett…
 fileInfo.restoreTitle	Gjenopprette denne versjonen?
 fileInfo.restoreMessage	Filen går tilbake til slik den var %@. Det den inneholder nå, beholdes som en versjon.
 fileInfo.restoreConfirm	Gjenopprett
 fileInfo.sectionSharing	Deling
 fileInfo.notShared	Ingen delingslenker
+fileInfo.createLink	Opprett lenke
+fileInfo.newLink	Ny lenke
+fileInfo.versionCurrent	Gjeldende
+fileInfo.quickFavorite	Favoritt
 fileInfo.versionActions	Versjonshandlinger
 fileInfo.versionDownload	Last ned…
 fileInfo.versionSaveCopy	Lagre som kopi
@@ -1006,14 +1105,14 @@ menu.copyPath	Kopier sti
 menu.recentFolders	Nylige mapper
 menu.clearRecent	Tøm meny
 common.loading	Laster inn…
-browse.quickLookUnavailable	Quick Look er ikke tilgjengelig for denne filtypen.
-browse.quickLookTooLarge	Denne filen er for stor for Quick Look.
 menu.zoomIn	Zoom inn
 menu.zoomOut	Zoom ut
 menu.zoomToFit	Tilpass til vindu
 menu.quitTransfersTitle	Avslutte NextExplorer?
 menu.quitTransfersMessage	Opplastinger eller nedlastinger pågår fortsatt. Hvis du avslutter nå, stoppes de.
 menu.quitTransfersConfirm	Avslutt
+menu.toggleSidebar	Vis eller skjul sidepanel
+menu.hideInspector	Skjul inspektør
 media.play	Spill av
 media.pause	Pause
 media.position	Avspillingsposisjon
@@ -1047,6 +1146,7 @@ login.addClientCertificate	Legg til sertifikat
 login.manageClientCertificate	Administrer sertifikat
 settings.clientCertificate	Klientsertifikat
 settings.clientCertificateNone	Ingen
+login.clientCertificateAdded	Sertifikat lagt til
 login.usingClientCertificate	Bruker klientsertifikatet %@
 login.changeClientCertificate	Endre
 login.ssoClientCertificateNote	Single sign-on åpnes i Safari, som ikke kan bruke denne appens klientsertifikat. Logg inn med passordet ditt, eller installer sertifikatet på denne enheten for å bruke single sign-on.
@@ -1130,17 +1230,24 @@ trashSettings.environmentNote	Standardverdiene kommer fra TRASH_ENABLED, TRASH_R
 trashSettings.versionsEnvironmentNote	Standardverdiene kommer fra VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE og VERSIONS_SESSION_CHECKPOINT_MINUTES.
 versionedFiles.refresh	Oppdater
 browse.actionAvailableOffline	Tilgjengelig frakoblet
+browse.actionKeepOffline	Behold frakoblet
 browse.actionSaveToDevice	Arkiver på enheten
 previewToolbar.saveToDevice	Arkiver på enheten
 downloadQueue.savedToPhotos	Arkivert i Bilder
 downloadQueue.savedToDevice	Arkivert på enheten din
 downloadQueue.photosAccessDenied	Gi tilgang til Bilder i Innstillinger for å arkivere bilder og videoer.
 downloadQueue.photosSaveFailed	Kunne ikke legge dette til i Bilder.
+downloadQueue.summary	%1$lld av %2$lld lagret
 tab.offline	Frakoblet
 offline.sectionSavedEarlier	Arkivert tidligere
 offline.newFilesBadge	Nye filer tilgjengelig frakoblet
 search.onDevice	På enheten
 search.remote	Eksternt
+search.inOtherFolders	I andre mapper
+search.volumes	Volumer
+search.noMatchesAnywhere	Ingen treff noe sted for «%@».
+search.nothingInThisFolder	Ingenting i denne mappen heter eller inneholder «%@».
+search.showAllEverywhere	Vis alle resultater overalt
 offline.tabEmpty	Ingenting er tilgjengelig uten nett ennå. Velg «Tilgjengelig frakoblet» på en fil eller mappe.
 offline.removeItemTitle	Fjerne «%@» fra tilgjengelig uten nett?
 offline.removeItemsTitle	Fjerne %lld objekter fra tilgjengelig uten nett?
@@ -1158,7 +1265,10 @@ shareUpload.nameLabel	Filnavn
 shareUpload.namesLabel	Filnavn
 shareUpload.nameHint	Navnet filen lastes opp med. Filtypen forblir den samme.
 spotlight.placeholder	Søk i filer og mapper
+spotlight.hintMove	Flytt
+spotlight.hintOpen	Åpne
 trash.title	Papirkurv
+trash.searchPrompt	Søk i papirkurven
 trash.moveToTrash	Flytt til papirkurven
 trash.deletePermanently	Slett permanent
 trash.deleteMessage#one	Det havner i papirkurven, som tar vare på slettede elementer i %lld dag slik at de kan gjenopprettes.
@@ -1198,6 +1308,7 @@ trash.deletedByUnknown	Ukjent
 trash.deletedBy	Slettet av %@
 trash.restore	Gjenopprett
 trash.restoreTo	Gjenopprett til…
+trash.restoreToTitle	Gjenopprett til
 trash.restoreHere	Gjenopprett her
 trash.restoreFolder	Gjenopprett hele mappen
 trash.openLocation	Åpne opprinnelig plassering
@@ -1252,15 +1363,39 @@ trash.columnDeletedOn	Slettet
 trash.columnRemoved	Fjernes
 emptyState.dropHintFiles	Du kan også dra filer hit fra Filer eller Bilder.
 emptyState.dropHintFinder	Du kan også dra filer hit fra Finder.
+login.stepServer	Server
+login.stepLogIn	Logg inn
+login.stepCode	Kode
+apiTokens.badgeExpired	Utløpt
+common.decrease	Reduser
+common.increase	Øk
+common.moreInfo	Mer informasjon
+common.retryFailed	Prøv mislykkede på nytt
+common.clearFinished	Fjern fullførte
+versionedFiles.pathHeader	Bane
+versionedFiles.versionsHeader	Versjoner
+fileInfo.sectionSelected	Valgt
+fileInfo.selectionFootnote	Deling, versjoner og tillatelser vises når ett objekt er valgt.
+fileInfo.moreSelected	%lld til
+fileInfo.dateRange	%1$@ – %2$@
+browse.folderCount#one	%lld mappe
+browse.folderCount#other	%lld mapper
+browse.fileCount#one	%lld fil
+browse.fileCount#other	%lld filer
+browse.contentSummary	%1$@, %2$@
 settings.rowDefaultSort	Standard sortering
 settings.rowSortOrder	Rekkefølge
-settings.defaultSortFooter	Mapper du ikke har sortert, åpnes i denne rekkefølgen. En mappe du sorterer, beholder sin egen rekkefølge på alle enheter som er logget på denne serveren.
+settings.defaultSortFooter	Mapper du ikke har sortert, åpnes i denne rekkefølgen.\nEn mappe du sorterer, beholder sin egen rekkefølge på alle enheter som er logget på denne serveren.
 settings.sectionSecurity	Sikkerhet
 settings.rowRequireSignIn	Krev pålogging
 lock.title	NextExplorer er låst
 lock.subtitle	Logg på igjen for å åpne filene dine.
 lock.signIn	Logg på
 lock.otherAccount	Det er en annen konto. Logg på som %@ for å låse opp, eller logg av.
+lock.status	Låst
+lockedSettings.note	%@ er låst. Konto- og serverinnstillinger kommer tilbake når du logger på igjen.
+lockedSettings.showLockScreen	Vis låseskjerm
+lockedSettings.accountFooter	Denne kontoen er låst, og økten er avsluttet. Logg på igjen fra låseskjermen for å se innstillingene og serverens.
 requireSignIn.footer	Når du forlater appen, låses denne kontoen og økten avsluttes. Opplåsing krever ny pålogging, med sikkerhetsnøkkelen din hvis påloggingen ber om den.
 requireSignIn.sectionLock	Lås
 requireSignIn.appStart	Når appen starter
@@ -1273,6 +1408,50 @@ requireSignIn.keepOfflineFilesFooter	Når dette er av, fjerner låsing også den
 shareUpload.locked	NextExplorer er låst. Åpne appen, logg på igjen og del på nytt.
 requireSignIn.navigationTitle	Krev pålogging
 requireSignIn.toggle	Krev pålogging
+
+# Mac empty state guides.
+emptyGuide.goToBrowse	Gå til Utforsk
+emptyGuide.favoritesTitle	Mapper ett klikk unna
+emptyGuide.favoritesBody	Høyreklikk på en mappe i Utforsk og velg «%1$@».\nDen vises her, og med «%2$@» gir du den eget navn, farge og symbol.
+emptyGuide.favoritesBodyTouch	Hold fingeren på en mappe i Utforsk og velg «%1$@».\nDen vises her, og med «%2$@» gir du den eget navn, farge og symbol.
+emptyGuide.sharedTitle	Del med en lenke
+emptyGuide.sharedBody	Høyreklikk på en fil eller mappe i Utforsk og velg «%@».\nLenken vises her, med hvem som kan åpne den og til når.
+emptyGuide.sharedBodyTouch	Hold fingeren på en fil eller mappe i Utforsk og velg «%@».\nLenken vises her, med hvem som kan åpne den og til når.
+emptyGuide.sharedWithMeTitle	Ingenting er delt med deg ennå
+emptyGuide.offlineTitle	Behold filer på denne Macen
+emptyGuide.offlineTitleDevice	Behold filer på denne enheten
+emptyGuide.offlineBody	Høyreklikk på en fil eller mappe i Utforsk og velg «%@».\nMapper henter nye filer hver gang appen synkroniserer.\n\nNedlastede filer kan åpnes selv uten tilkobling.
+emptyGuide.offlineBodyTouch	Hold fingeren på en fil eller mappe i Utforsk og velg «%@».\nMapper henter nye filer hver gang appen synkroniserer.\n\nNedlastede filer kan åpnes selv uten tilkobling.
+emptyGuide.accessRulesTitle	Ingen mapperegler ennå
+emptyGuide.accessRulesReadOnly	%@ lar folk åpne en mappe, men ikke endre innholdet.
+emptyGuide.accessRulesHidden	%@ fjerner en mappe fra alle lister og søk.
+emptyGuide.readOnlyTitle	Denne mappen er skrivebeskyttet
+emptyGuide.readOnlyOpen	Filer som legges her, kan du åpne og laste ned.
+emptyGuide.readOnlyOpenOnly	Filer som legges her, kan du åpne.
+emptyGuide.readOnlyLocked	Opplasting, nye mapper, nytt navn og sletting er slått av for deg her.
+emptyGuide.openAccessRules	Åpne %@
+settings.groupTheme	Tema
+settings.sectionFiles	Filer
+settings.groupFileLists	Fillister
+settings.groupPreviews	Forhåndsvisninger
+emptyGuide.trashTitle	Papirkurven er tom
+emptyGuide.trashRestore	Gjenopprett legger et objekt tilbake der det var, eller i en mappe du velger.
+emptyGuide.trashShareLinks	Delingslenker slutter å virke mens filen ligger her.\nEn gjenoppretting kan hente dem tilbake.
+emptyGuide.browseDropTitle	Slipp filer her for å laste opp
+emptyGuide.browseRootUnassignedTitle	Ingen volumer er tildelt.
+emptyGuide.browseRootUnassignedBody	En administrator tildeler deg volumer.\nLenker andre deler med deg, finner du under Delt.
+emptyGuide.goToShared	Gå til Delt
+emptyGuide.browseRootNoVolumesTitle	Serveren har ingen volumer
+emptyGuide.browseRootVolumeFolders	Hver mappe i serverens volummappe vises her som et volum.
+emptyGuide.browseRootAddFolder	Legg til en mappe der på serveren, og velg deretter Oppdater.
+common.minimize	Minimer
+emptyGuide.folderMissingTitle	Denne mappen er ikke her
+emptyGuide.folderMissingBody	Den kan ha blitt flyttet, gitt nytt navn eller slettet, eller du har ikke tilgang til den.
+emptyGuide.serverProblemTitle	Serveren fikk et problem
+emptyGuide.serverProblemBody	Mappen kunne ikke åpnes akkurat nå. Serveren kan være opptatt eller starte på nytt, så det fungerer som regel å prøve igjen.
+emptyGuide.goBack	Gå tilbake
+emptyGuide.errorCode	Feil %lld
+browse.serverProblemFooter	Serveren fikk et problem.
 settings.sectionFolders	Mapper
 browse.actionOpenAtLaunch	Åpne ved oppstart
 browse.actionStopOpeningAtLaunch	Slutt å åpne ved oppstart

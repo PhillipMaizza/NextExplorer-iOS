@@ -3,13 +3,11 @@ common.cancel	Mégse
 common.save	Mentés
 common.edit	Szerkesztés
 common.retry	Próbálja újra
-common.syncCompleted	A szinkronizálás befejeződött
 common.delete	Törlés
 common.remove	Eltávolítás
 common.clear	Ürítés
 common.done	Kész
 common.openSettings	Beállítások megnyitása
-common.logOut	Kijelentkezés
 common.close	Bezárás
 common.back	Vissza
 common.share	Megosztás
@@ -72,6 +70,16 @@ browse.actionGetInfo	Információk
 browse.actionPermissions	Engedélyek
 browse.actionRename	Átnevezés
 browse.actionExtract	Kicsomagolás
+browse.actionExtractHere	Kibontás ide
+browse.actionVersions	Verziók
+browse.actionShowAllVersions	Összes verzió megjelenítése…
+browse.downloadAsTitle	%lld elem letöltése így
+browse.downloadOneArchive	Egy archívum
+browse.downloadSeparateFiles	Külön fájlok
+browse.downloadSeparateFilesHint	Minden mappa külön ZIP-ként érkezik.
+browse.downloadSaveTo	Mentés ide
+browse.downloadToFilesApp	Fájlok
+browse.downloadToShareSheet	Megosztás…
 browse.actionCompress	Tömörítés
 browse.actionDownload	Letöltés
 browse.actionAddToFavorites	Hozzáadás a kedvencekhez
@@ -99,17 +107,36 @@ browse.searchNoMatchesInFolder	Nincs találat a következőre: „%@”.
 browse.searchEverywhere	Keresés mindenhol
 browse.searchFailed	A keresés nem sikerült. Ellenőrizze a kapcsolatot, és próbálja újra.
 browse.progressExtracting	Kicsomagolás…
+browse.archivePasswordTitle	Jelszó szükséges
+browse.archivePasswordMessage	Ez az archívum védett. Add meg a jelszavát a kibontáshoz.
+browse.archivePasswordPlaceholder	Archívum jelszava
+browse.archivePasswordInvalid	Hibás jelszó, vagy az archívum sérült.
 browse.progressCompressing	Tömörítés…
 browse.offlineBannerDetail	Mentett másolat megjelenítése innen: %@
 browse.actionCopy	Másolás
-browse.destinationPickerMoveTitle	Áthelyezés ide…
+browse.destinationPickerMoveTitle	Áthelyezés ide
 browse.destinationPickerConfirmMove	Áthelyezés ide
+browse.destinationPickerCopyTitle	Másolás ide
+browse.destinationPickerConfirmCopy	Másolás ide
+browse.actionMoveTo	Áthelyezés ide…
+browse.actionCopyTo	Másolás ide…
 browse.destinationPickerNoFolders	Itt nincsenek mappák
 browse.destinationPickerLoadFailed	A mappákat nem sikerült betölteni.
+browse.destinationPickerMoveItems#one	%lld elem áthelyezése
+browse.destinationPickerMoveItems#other	%lld elem áthelyezése
+browse.destinationPickerCopyItems#one	%lld elem másolása
+browse.destinationPickerCopyItems#other	%lld elem másolása
+browse.destinationPickerLocations	Helyek
+browse.destinationPickerInto	Ide: %@
+browse.destinationPickerAlreadyThere	Már itt van: %@
+browse.destinationPickerIntoItself	Egy mappa nem kerülhet önmagába
+browse.destinationPickerNoRights	Ide nem adhatod hozzá ezeket az elemeket
+browse.destinationPickerChooseFolder	Válassz mappát
 browse.actionMove	Áthelyezés
 browse.actionPaste	Beillesztés
 browse.actionPasteCount	%lld elem beillesztése
 browse.actionPasteHere	Beillesztés ide
+browse.actionPasteIntoFolder	Beillesztés a mappába
 browse.actionClearClipboard	Vágólap ürítése
 browse.clipboardCopiedOne	%@ másolva
 browse.clipboardCopiedMany	%lld elem másolva
@@ -142,6 +169,12 @@ favorites.editIconOutline	Körvonal
 favorites.editIconSolid	Kitöltött
 favorites.editColorLabel	Szín
 favorites.editColorDefault	Alapértelmezett
+favorites.editColorRed	Piros
+favorites.editColorOrange	Narancs
+favorites.editColorYellow	Sárga
+favorites.editColorGreen	Zöld
+favorites.editColorBlue	Kék
+favorites.editColorPurple	Lila
 favorites.editSave	Mentés
 favorites.reorderFailed	Az új sorrendet nem sikerült menteni.
 favorites.removeConfirm#one	%lld kedvenc eltávolítása?
@@ -161,6 +194,7 @@ downloads.errorMissing	A fájlt már nem sikerült megtalálni.
 downloads.errorGeneric	A műveletet nem sikerült befejezni.
 unsupportedPreview.genericType	Fájl
 unsupportedPreview.cannotOpen	Ez az alkalmazás nem tudja megnyitni ezt a fájltípust.
+unsupportedPreview.noPreview	A(z) %@ fájlokhoz nincs előnézet
 uploads.navigationTitle	Feltöltések
 uploads.menuTitle	Feltöltés
 uploads.actionUploadFromFiles	Feltöltés a Fájlokból
@@ -168,7 +202,7 @@ uploads.actionUploadFromPhotos	Feltöltés a Galériából
 uploads.actionTakePhoto	Fénykép vagy videó készítése
 uploads.cameraDeniedTitle	Kamerahozzáférés szükséges
 uploads.cameraDeniedMessage	Engedélyezze a kamerahozzáférést a Beállításokban fénykép vagy videó készítéséhez.
-uploads.destinationTitle	Feltöltés ide…
+uploads.destinationTitle	Feltöltés ide
 uploads.destinationConfirm	Feltöltés ide
 uploads.reviewTitleOne	1 fájl feltöltése
 uploads.reviewTitleMany	%lld fájl feltöltése
@@ -201,6 +235,7 @@ uploads.cancelAll	Az összes feltöltés megszakítása
 shared.navigationTitle	Megosztott
 shared.segmentByMe	Általam
 shared.segmentWithMe	Velem
+shared.sharedWithMe	Velem megosztott
 shared.sectionExpired	Lejárt
 shared.filterAll	Mind
 shared.filterAnyone	Bárki
@@ -252,6 +287,27 @@ shared.badgeExpired	lejárt
 shared.emptyByMe	Ossza meg egy fájlt vagy mappát, hogy itt lássa a hivatkozását.
 shared.emptyWithMe	A mások által Önnel megosztott hivatkozások itt jelennek meg.
 shared.noSearchMatches	Egy megosztás sem felel meg a következőnek: „%@”.
+shared.noSearchMatchesFiltered	Itt semmi sem felel meg a következőnek: „%@”. Válaszd a Mind lehetőséget az összes link kereséséhez.
+shared.searchPrompt	Megosztások keresése
+shared.deleteLink	Hivatkozás törlése
+shared.links	Hivatkozások
+shared.quotedLabel	„%@”
+shared.limit	Korlátozás
+shared.link	Link
+shared.direct	Közvetlen
+shared.directDownloadLink	Közvetlen letöltési link
+shared.directHint	Kihagyja a megosztási oldalt. A fájl beágyazásához vagy szkriptekhez.
+shared.directOpen	Megnyitás böngészőben
+shared.directOpenDetail	Megjeleníti, ha a böngésző tudja, különben letölti
+shared.directDownloadDetail	Mindig menti a fájlt
+shared.directRawDetail	Nyers bájtok szkriptekhez és beágyazáshoz
+shared.directZip	ZIP letöltés
+shared.directZipDetail	Az egész mappa egyetlen ZIP-fájlban
+shared.linkExpires	Link lejárata
+shared.tomorrow	Holnap
+shared.inSevenDays	7 nap múlva
+shared.inThirtyDays	30 nap múlva
+shared.endsOn	Lejár: %@
 shared.deleteTitle	Törli a megosztási hivatkozást?
 shared.deleteMessage	A hivatkozás azonnal megszűnik működni. Magához a fájlhoz vagy mappához nem nyúlunk.
 shared.sharedByUnknown	Valaki
@@ -260,16 +316,14 @@ shared.metaSharedBy	Megosztotta
 shared.metaSharedWith	Megosztva vele
 shared.anyoneWithLink	Bárki, aki rendelkezik a hivatkozással
 shared.actionShareLink	Megosztási hivatkozás
-shared.actionFolderLink	Mappahivatkozás
-shared.actionFileLink	Fájlhivatkozás
 shared.copiedShareLink	A megosztási hivatkozás másolva
 shared.copiedFolderZip	A mappa ZIP-hivatkozása másolva
 shared.copiedDirectFile	A fájl közvetlen hivatkozása másolva
 createShare.title	Megosztási hivatkozás létrehozása
 createShare.titleCreated	A megosztás létrejött
 createShare.sectionLabel	Címke
-createShare.sectionAccessMode	Hozzáférési mód
 createShare.sectionWhoCanAccess	Ki férhet hozzá
+createShare.addPeople	Személyek hozzáadása
 createShare.sectionShareLink	Megosztási hivatkozás
 createShare.togglePasswordProtect	Védelem jelszóval
 createShare.toggleSetExpiration	Lejárati dátum megadása
@@ -289,6 +343,23 @@ createShare.summaryPasswordProtected	Védett
 createShare.summaryExpires	Lejár
 createShare.summarySpecificPeople	Meghatározott személyek
 createShare.errorPastExpiration	Válasszon lejárati dátumot a jövőben.
+createShare.peopleCan	Az emberek
+createShare.accessViewOnly	Csak megtekintés
+createShare.accessViewOnlyHint	Megnyitás és olvasás. Nincs másolat.
+createShare.accessCanDownload	Letöltés
+createShare.accessCanDownloadHint	Megnyitás és letöltés.
+createShare.accessCanEdit	Szerkesztés
+createShare.accessCanEditHint	Megnyitás, módosítás, hozzáadás és fájlok törlése.
+createShare.accessCanEditFileHint	Megnyitás, letöltés és a fájl módosítása.
+createShare.accessCustomHint	Válassza ki az egyes engedélyeket.
+createShare.permissionDelete	Fájlok törlése
+createShare.permissionCreateFolders	Mappák létrehozása
+createShare.permissionCreateFiles	Fájlok létrehozása
+createShare.permissionUpload	Fájlok és mappák feltöltése
+createShare.versionsVisible	Fájlverziók megjelenítése
+createShare.versionsVisibleHint	A megosztás használói látják a fájlok korábbi verzióit, és visszaállíthatják őket, ha szerkeszthetnek.
+createShare.versionsDownload	Verziók letöltése
+createShare.passwordAnyoneOnly	Csak a „Bárki, aki rendelkezik a hivatkozással” esetén. A kiválasztott személyek inkább bejelentkeznek.
 editShare.title	Megosztási hivatkozás szerkesztése
 editShare.save	Módosítások mentése
 editShare.passwordKeepHint	Hagyja üresen a jelenlegi jelszó megtartásához
@@ -296,9 +367,6 @@ editShare.saved	Változások mentve
 editShare.custom	Egyéni
 editShare.neverFooter	A link addig működik, amíg nem törlöd.
 editShare.usersHint	Csak a kiválasztott személyek, bejelentkezés után.
-editShare.readOnlyHint	A személyek megnyithatják és letölthetik.
-editShare.readWriteHint	A személyek feltölthetnek, átnevezhetnek és törölhetnek is benne.
-editShare.readWriteFileHint	A személyek a fájlt is szerkeszthetik.
 editShare.discardTitle	Elveted a módosításokat?
 editShare.discardMessage	A link módosításai nincsenek mentve.
 editShare.discard	Elvetés
@@ -369,6 +437,7 @@ activityLog.retentionInvalid	1 és 3650 nap között.
 activityLog.saveButton	Módosítások mentése
 activityLog.off	A napló ki van kapcsolva, ezért semmi sincs rögzítve.
 activityLog.none	Még nincs semmi rögzítve.
+activityLog.noMatches	Semmi sem felel meg ezeknek a szűrőknek.
 activityLog.filterAction	Fajta
 activityLog.anyAction	Bármilyen fajta
 activityLog.filterOutcome	Eredmény
@@ -514,6 +583,7 @@ accessRules.permissionHidden	Rejtett
 accessRules.remove	Eltávolítás
 accessRules.unavailable	A hozzáférési szabályok csak rendszergazdák számára érhetők el.
 accessRules.saveButton	Módosítások mentése
+settings.changesSaved	Változások mentve
 settings.rowThumbnails	Miniatűrök
 settings.rowAccessRules	Mappahozzáférési szabályok
 settings.navigationTitle	Beállítások
@@ -554,7 +624,7 @@ settings.removeAllDownloadsConfirm	Összes eltávolítása
 settings.removeAllDownloadsMessage	Ez minden letöltött fájlt töröl erről az eszközről. A kiszolgálón megmaradnak.
 settings.clearCacheTitle	Üríti a gyorsítótárat?
 settings.clearCacheConfirm	Ürítés
-settings.clearCacheMessage	Ez törli a gyorsítótárazott előnézeteket, miniatűröket és az offline használt mentett mappalistákat. A kiszolgálón semmi sem változik.
+settings.clearCacheMessage	Ez törli ennek a fióknak a gyorsítótárazott előnézeteit, miniatűrjeit és az offline használt mentett mappalistáit. A többi fiók és a kiszolgáló nem változik.
 settings.signOutAlertTitle	Kijelentkezik?
 settings.signOutMessage	A fájlok eléréséhez újra be kell jelentkeznie. A gyorsítótárazott előnézetek, miniatűrök és mentett mappalisták ezen az eszközön törlődnek.
 settings.signOutButton	Kijelentkezés
@@ -591,6 +661,10 @@ fileInfo.rowSize	Méret
 fileInfo.rowLocation	Hely
 fileInfo.rowDateModified	Módosítás dátuma
 fileInfo.rowDateCreated	Létrehozás dátuma
+fileInfo.rowContains	Tartalom
+fileInfo.rowWhere	Hely
+fileInfo.rowModified	Módosítva
+fileInfo.rowCreated	Létrehozva
 fileInfo.rowFiles	Fájlok
 fileInfo.rowFolders	Mappák
 fileInfo.rowTotalSize	Teljes méret
@@ -603,6 +677,7 @@ fileInfo.rowDateTaken	Készítés dátuma
 fileInfo.rowDuration	Időtartam
 fileInfo.partialScan	Részleges vizsgálat alapján számolva: ez a mappa nagyon nagy.
 permissions.title	Engedélyek
+permissions.titleFor	„%@” engedélyei
 permissions.sectionMode	Mód
 permissions.numericLabel	Numerikus
 permissions.applyToEnclosed	Alkalmazás a benne lévő elemekre
@@ -618,11 +693,21 @@ permissions.scopeOthers	Mások
 permissions.rightRead	Olvasás
 permissions.rightWrite	Írás
 permissions.rightExecute	Végrehajtás
+permissions.rightOpen	Megnyitás
+permissions.rightRun	Futtatás
+permissions.scopeEveryone	Mindenki
 archive.emptyFolder	Ez a mappa üres.
+archive.unreadable	Ez az archívum üres, vagy nem olvasható.
 archive.openFailed	Ezt a fájlt nem sikerült megnyitni.
 archive.openArchiveFailed	Ezt az archívumot nem sikerült megnyitni.
 archive.entryTooLarge	Ez az elem túl nagy a megnyitáshoz.
+archive.passwordProtected	Ez az archívum jelszóval védett.
+archive.tooManyEntries	Ez az archívum túl sok elemet tartalmaz a megnyitáshoz.
+archive.entryEncrypted	Ez a fájl titkosított, és nem tekinthető meg.
 gallery.loadFailed	Ezt a képet nem sikerült betölteni.
+gallery.loadFailedTitle	%@ nem tölthető be
+gallery.decodeFailed	Lehet, hogy a fájl sérült, vagy olyan formátumú, amelyet ez a Mac nem tud olvasni.
+gallery.checkConnection	Ellenőrizd a kapcsolatot, és próbáld újra.
 textPreview.saved	Mentve
 textPreview.loadFailed	Ezt a fájlt nem sikerült betölteni. Ellenőrizze a kapcsolatot, és próbálja újra.
 textPreview.unsavedTitle	Menti a módosításokat a(z) „%@” fájlban?
@@ -735,9 +820,10 @@ login.hidePassword	Jelszó elrejtése
 login.submit	Bejelentkezés
 login.plaintextWarning	Ez a kapcsolat nincs titkosítva. A jelszava és a munkamenete egyszerű szövegként kerül elküldésre a helyi hálózaton.
 error.sessionExpired	A munkamenet lejárt. Jelentkezzen be újra.
+error.accountsSignedOut	Kijelentkezve: %@. Jelentkezz be újra a Fiók hozzáadása menüponttal.
 error.rateLimited	Túl sok kérés. Próbálja újra egy kicsit később.
 error.network	A kiszolgáló nem érhető el.
-error.offline	Offline van. Csatlakozzon az internethez, és próbálja újra.
+error.offline	A szerver nem érhető el. Ellenőrizze a kapcsolatot, és próbálja újra.
 error.decoding	A kiszolgáló váratlan választ adott.
 error.server	Kiszolgálóhiba (%lld).
 error.forbidden	Nincs jogosultsága ehhez.
@@ -832,6 +918,7 @@ login.errorUnexpectedResponse	Váratlan válasz a kiszolgálótól.
 login.errorKeychain	A munkamenetet nem sikerült elmenteni ezen az eszközön.
 login.errorRateLimited	Túl sok próbálkozás. Várjon néhány percet, és próbálja újra.
 login.ssoButton	Bejelentkezés SSO-val
+login.ssoOnlyNote	Ez a szerver egyszeri bejelentkezést használ. A szervezeted fiókjával jelentkezel be egy biztonságos ablakban.
 login.orDivider	vagy
 login.errorSso	Az egyszeri bejelentkezés nem fejeződött be. Próbálja újra.
 login.errorNoAuthMethods	Ezen a kiszolgálón nincs engedélyezett bejelentkezési mód.
@@ -879,6 +966,10 @@ tipJar.toastThanks	Köszönjük, hogy támogatja a projektet! 🙏
 tipJar.errorLoad	A borravaló-lehetőségeket nem sikerült betölteni. Próbálja újra.
 tipJar.errorPurchase	A vásárlás nem sikerült. Próbálja újra.
 tipJar.pending	Jóváhagyásra vár. A jóváhagyás után kerül levonásra az összeg.
+tipJar.mostPopular	Legnépszerűbb
+tipJar.noteCoffee	Üzemanyag egy délutánnyi javításhoz
+tipJar.noteCake	Segít kiadni a következő funkciót
+tipJar.noteGenerous	Mindenkinek ingyenesen tartja a NextExplorert
 offline.sectionTitle	Offline
 offline.settingsRow	Fájlok letöltése offline használatra
 offline.footnote	A letöltött fájlok kapcsolat nélkül is megnyílnak.
@@ -928,10 +1019,6 @@ browse.clipboardCutMany	%lld elem készen áll az áthelyezésre
 menu.enclosingFolder	Tartalmazó mappa
 common.more	Továbbiak
 openWith.print	Nyomtatás…
-menu.newWindow	Új ablak
-menu.newTab	Új lap
-browse.actionOpenInNewWindow	Megnyitás új ablakban
-browse.actionOpenInNewTab	Megnyitás új lapon
 select.slideTipTitle	Kijelölés csúsztatással
 select.slideTipMessage	Csúsztasd az ujjad oldalirányban az elemeken, hogy egyszerre többet jelölj ki.
 settings.rowAppearance	Megjelenés
@@ -940,6 +1027,9 @@ appearance.light	Világos
 appearance.dark	Sötét
 browse.myFiles	Fájljaim
 browse.myFilesSubtitle	Csak Ön látja
+browse.noValue	--
+browse.today	Ma
+browse.yesterday	Tegnap
 downloadQueue.navigationTitle	Letöltési sor
 downloadQueue.emptyList	Nincs folyamatban lévő letöltés.
 downloadQueue.statusSaved	Mentve
@@ -954,6 +1044,8 @@ downloadQueue.bytesOf	%1$@ / %2$@
 downloadQueue.timeLeft	%@ van hátra
 browse.sectionPersonal	Személyes
 macSettings.addAccount	Fiók hozzáadása…
+macSettings.accountSettings	Fiókbeállítások
+macSettings.switchAccountHeader	Fiókváltás
 macSettings.changePassword	Jelszó módosítása…
 macSettings.signOut	Kijelentkezés…
 macSettings.switchAccount	Váltás erre a fiókra
@@ -965,25 +1057,32 @@ macSettings.roleUser	Felhasználó
 macSettings.status	Állapot
 macSettings.statusSignedIn	Bejelentkezve
 macSettings.cache	Gyorsítótár
+macSettings.cachedFiles	Gyorsítótárazott fájlok
 macSettings.support	Súgó és támogatás…
 macSettings.permission	Engedély
 macSettings.icon	Ikon
 menu.go	Ugrás
-menu.activity	Átvitelek
 menu.showAll	Összes megjelenítése
 uploads.notifyDone	A feltöltések befejeződtek
 uploads.notifyBody#one	%lld fájl feltöltve
 uploads.notifyBody#other	%lld fájl feltöltve
+uploads.summary	%1$lld / %2$lld feltöltve
+uploads.uploadMore	További fájlok feltöltése
 downloadQueue.notifyDone	A letöltések befejeződtek
 fileInfo.rowSoftware	Szoftver
 fileInfo.sectionVersions	Verziók
 fileInfo.versionsNone	Nincsenek korábbi verziók
+fileInfo.versionsLoadFailed	Nem sikerült betölteni a verziókat. Ellenőrizd a kapcsolatot, és próbáld újra.
 fileInfo.versionRestore	Visszaállítás…
 fileInfo.restoreTitle	Visszaállítja ezt a verziót?
 fileInfo.restoreMessage	A fájl visszaáll arra az állapotra, amilyen ekkor volt: %@. Ami most benne van, az verzióként megmarad.
 fileInfo.restoreConfirm	Visszaállítás
 fileInfo.sectionSharing	Megosztás
 fileInfo.notShared	Nincsenek megosztási hivatkozások
+fileInfo.createLink	Hivatkozás létrehozása
+fileInfo.newLink	Új hivatkozás
+fileInfo.versionCurrent	Jelenlegi
+fileInfo.quickFavorite	Kedvenc
 fileInfo.versionActions	Verzióműveletek
 fileInfo.versionDownload	Letöltés…
 fileInfo.versionSaveCopy	Mentés másolatként
@@ -1006,14 +1105,14 @@ menu.copyPath	Elérési út másolása
 menu.recentFolders	Legutóbbi mappák
 menu.clearRecent	Menü törlése
 common.loading	Betöltés…
-browse.quickLookUnavailable	A Gyors megtekintés nem érhető el ehhez a fájltípushoz.
-browse.quickLookTooLarge	Ez a fájl túl nagy a Gyors megtekintéshez.
 menu.zoomIn	Nagyítás
 menu.zoomOut	Kicsinyítés
 menu.zoomToFit	Ablakhoz igazítás
 menu.quitTransfersTitle	Kilép a NextExplorerből?
 menu.quitTransfersMessage	Feltöltések vagy letöltések még folyamatban vannak. Ha most kilép, leállnak.
 menu.quitTransfersConfirm	Kilépés
+menu.toggleSidebar	Oldalsáv megjelenítése vagy elrejtése
+menu.hideInspector	Felügyelő elrejtése
 media.play	Lejátszás
 media.pause	Szünet
 media.position	Lejátszási pozíció
@@ -1047,6 +1146,7 @@ login.addClientCertificate	Tanúsítvány hozzáadása
 login.manageClientCertificate	Tanúsítvány kezelése
 settings.clientCertificate	Kliens tanúsítvány
 settings.clientCertificateNone	Nincs
+login.clientCertificateAdded	Tanúsítvány hozzáadva
 login.usingClientCertificate	Kliens tanúsítvány használatban: %@
 login.changeClientCertificate	Módosítás
 login.ssoClientCertificateNote	Az egyszeri bejelentkezés Safariban nyílik meg, amely nem tudja használni az alkalmazás kliens tanúsítványát. Jelentkezzen be jelszóval, vagy telepítse a tanúsítványt ezen az eszközön az egyszeri bejelentkezés használatához.
@@ -1130,17 +1230,24 @@ trashSettings.environmentNote	Az alapértékek a következőkből származnak: T
 trashSettings.versionsEnvironmentNote	Az alapértékek a következőkből származnak: VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE és VERSIONS_SESSION_CHECKPOINT_MINUTES.
 versionedFiles.refresh	Frissítés
 browse.actionAvailableOffline	Elérhető offline
+browse.actionKeepOffline	Megtartás offline
 browse.actionSaveToDevice	Mentés az eszközre
 previewToolbar.saveToDevice	Mentés az eszközre
 downloadQueue.savedToPhotos	Mentve a Fotókba
 downloadQueue.savedToDevice	Mentve az eszközre
 downloadQueue.photosAccessDenied	Engedélyezze a Fotók elérését a Beállításokban a képek és videók mentéséhez.
 downloadQueue.photosSaveFailed	Nem sikerült hozzáadni a Fotókhoz.
+downloadQueue.summary	%1$lld / %2$lld mentve
 tab.offline	Offline
 offline.sectionSavedEarlier	Korábban mentett
 offline.newFilesBadge	Új fájlok érhetők el offline
 search.onDevice	Az eszközön
 search.remote	Távoli
+search.inOtherFolders	Más mappákban
+search.volumes	Kötetek
+search.noMatchesAnywhere	Sehol nincs találat erre: „%@”.
+search.nothingInThisFolder	Ebben a mappában semmi sem ezt a nevet viseli, és nem is tartalmazza: „%@”.
+search.showAllEverywhere	Összes találat mindenhonnan
 offline.tabEmpty	Még semmi sem érhető el offline. Válassza a(z) „Elérhető offline” lehetőséget egy fájlnál vagy mappánál.
 offline.removeItemTitle	Eltávolítja a(z) „%@” elemet az offline elérhetők közül?
 offline.removeItemsTitle	Eltávolít %lld elemet az offline elérhetők közül?
@@ -1158,7 +1265,10 @@ shareUpload.nameLabel	Fájlnév
 shareUpload.namesLabel	Fájlnevek
 shareUpload.nameHint	A név, amelyen a fájl feltöltődik. A kiterjesztés nem változik.
 spotlight.placeholder	Fájlok és mappák keresése
+spotlight.hintMove	Mozgás
+spotlight.hintOpen	Megnyitás
 trash.title	Kuka
+trash.searchPrompt	Keresés a kukában
 trash.moveToTrash	Áthelyezés a kukába
 trash.deletePermanently	Végleges törlés
 trash.deleteMessage#one	A kukába kerül, amely %lld napig őrzi a törölt elemeket, hogy visszaállíthatók legyenek.
@@ -1198,6 +1308,7 @@ trash.deletedByUnknown	Ismeretlen
 trash.deletedBy	Törölte: %@
 trash.restore	Visszaállítás
 trash.restoreTo	Visszaállítás ide…
+trash.restoreToTitle	Visszaállítás ide
 trash.restoreHere	Visszaállítás ide
 trash.restoreFolder	Teljes mappa visszaállítása
 trash.openLocation	Eredeti hely megnyitása
@@ -1252,15 +1363,39 @@ trash.columnDeletedOn	Törlés dátuma
 trash.columnRemoved	Törlődik
 emptyState.dropHintFiles	Fájlokat a Fájlok vagy a Fotók appból is idehúzhat.
 emptyState.dropHintFinder	Fájlokat a Finderből is idehúzhat.
+login.stepServer	Kiszolgáló
+login.stepLogIn	Bejelentkezés
+login.stepCode	Kód
+apiTokens.badgeExpired	Lejárt
+common.decrease	Csökkentés
+common.increase	Növelés
+common.moreInfo	További információ
+common.retryFailed	Sikertelenek újrapróbálása
+common.clearFinished	Befejezettek törlése
+versionedFiles.pathHeader	Útvonal
+versionedFiles.versionsHeader	Verziók
+fileInfo.sectionSelected	Kijelölve
+fileInfo.selectionFootnote	A megosztás, a verziók és az engedélyek egyetlen elem kijelölésekor jelennek meg.
+fileInfo.moreSelected	még %lld
+fileInfo.dateRange	%1$@ – %2$@
+browse.folderCount#one	%lld mappa
+browse.folderCount#other	%lld mappa
+browse.fileCount#one	%lld fájl
+browse.fileCount#other	%lld fájl
+browse.contentSummary	%1$@, %2$@
 settings.rowDefaultSort	Alapértelmezett rendezés
 settings.rowSortOrder	Sorrend
-settings.defaultSortFooter	A nem rendezett mappák ebben a sorrendben nyílnak meg. Az általad rendezett mappa megtartja saját sorrendjét minden, ehhez a szerverhez bejelentkezett eszközön.
+settings.defaultSortFooter	A nem rendezett mappák ebben a sorrendben nyílnak meg.\nAz általad rendezett mappa megtartja saját sorrendjét minden, ehhez a szerverhez bejelentkezett eszközön.
 settings.sectionSecurity	Biztonság
 settings.rowRequireSignIn	Bejelentkezés kérése
 lock.title	A NextExplorer zárolva van
 lock.subtitle	Jelentkezz be újra a fájljaid megnyitásához.
 lock.signIn	Bejelentkezés
 lock.otherAccount	Ez egy másik fiók. Jelentkezz be mint %@ a feloldáshoz, vagy jelentkezz ki.
+lock.status	Zárolva
+lockedSettings.note	%@ zárolva van. A fiók- és szerverbeállítások újbóli bejelentkezés után visszatérnek.
+lockedSettings.showLockScreen	Zárolási képernyő megjelenítése
+lockedSettings.accountFooter	Ez a fiók zárolva van, és a munkamenete véget ért. Jelentkezz be újra a zárolási képernyőn, hogy lásd a fiók és a szerver beállításait.
 requireSignIn.footer	Amikor kilépsz az appból, ez a fiók zárolódik, és a munkamenete véget ér. A feloldáshoz új bejelentkezés kell, a biztonsági kulcsoddal, ha a bejelentkezésed kéri.
 requireSignIn.sectionLock	Zárolás
 requireSignIn.appStart	Az app indításakor
@@ -1273,6 +1408,50 @@ requireSignIn.keepOfflineFilesFooter	Ha ki van kapcsolva, a zárolás erről az 
 shareUpload.locked	A NextExplorer zárolva van. Nyisd meg, jelentkezz be újra, majd oszd meg ismét.
 requireSignIn.navigationTitle	Bejelentkezés kérése
 requireSignIn.toggle	Bejelentkezés kérése
+
+# Mac empty state guides.
+emptyGuide.goToBrowse	Ugrás a Böngészéshez
+emptyGuide.favoritesTitle	Mappák egy kattintásnyira
+emptyGuide.favoritesBody	Kattints jobb gombbal egy mappára a Böngészésben, és válaszd a „%1$@” lehetőséget.\nItt jelenik meg, a „%2$@” pedig saját nevet, színt és ikont ad neki.
+emptyGuide.favoritesBodyTouch	Tarts nyomva egy mappát a Böngészésben, és válaszd a „%1$@” lehetőséget.\nItt jelenik meg, a „%2$@” pedig saját nevet, színt és ikont ad neki.
+emptyGuide.sharedTitle	Megosztás linkkel
+emptyGuide.sharedBody	Kattints jobb gombbal egy fájlra vagy mappára a Böngészésben, és válaszd a „%@” lehetőséget.\nA link itt jelenik meg, azzal együtt, hogy ki és meddig nyithatja meg.
+emptyGuide.sharedBodyTouch	Tarts nyomva egy fájlt vagy mappát a Böngészésben, és válaszd a „%@” lehetőséget.\nA link itt jelenik meg, azzal együtt, hogy ki és meddig nyithatja meg.
+emptyGuide.sharedWithMeTitle	Még semmit sem osztottak meg veled
+emptyGuide.offlineTitle	Fájlok megtartása ezen a Macen
+emptyGuide.offlineTitleDevice	Fájlok megtartása ezen az eszközön
+emptyGuide.offlineBody	Kattints jobb gombbal bármely fájlra vagy mappára a Böngészésben, és válaszd a „%@” lehetőséget.\nA mappák minden szinkronizáláskor megkapják az új fájlokat.\n\nA letöltött fájlok kapcsolat nélkül is megnyílnak.
+emptyGuide.offlineBodyTouch	Tarts nyomva bármely fájlt vagy mappát a Böngészésben, és válaszd a „%@” lehetőséget.\nA mappák minden szinkronizáláskor megkapják az új fájlokat.\n\nA letöltött fájlok kapcsolat nélkül is megnyílnak.
+emptyGuide.accessRulesTitle	Még nincsenek mappaszabályok
+emptyGuide.accessRulesReadOnly	A(z) %@ megengedi a mappa megnyitását, de a tartalma nem módosítható.
+emptyGuide.accessRulesHidden	A(z) %@ kiveszi a mappát minden listából és keresésből.
+emptyGuide.readOnlyTitle	Ez a mappa csak olvasható
+emptyGuide.readOnlyOpen	Az ide kerülő fájlokat megnyithatod és letöltheted.
+emptyGuide.readOnlyOpenOnly	Az ide kerülő fájlokat megnyithatod.
+emptyGuide.readOnlyLocked	A feltöltés, új mappa, átnevezés és törlés itt ki van kapcsolva számodra.
+emptyGuide.openAccessRules	%@ megnyitása
+settings.groupTheme	Téma
+settings.sectionFiles	Fájlok
+settings.groupFileLists	Fájllisták
+settings.groupPreviews	Előnézetek
+emptyGuide.trashTitle	A kuka üres
+emptyGuide.trashRestore	A visszaállítás az elemet az eredeti helyére vagy egy választott mappába teszi vissza.
+emptyGuide.trashShareLinks	A megosztási linkek nem működnek, amíg a fájl itt van.\nEgy visszaállítás visszahozhatja őket.
+emptyGuide.browseDropTitle	Húzd ide a feltöltendő fájlokat
+emptyGuide.browseRootUnassignedTitle	Nincsenek hozzárendelt kötetek.
+emptyGuide.browseRootUnassignedBody	A köteteket egy rendszergazda rendeli hozzád.\nA mások által veled megosztott hivatkozások a Megosztott részben vannak.
+emptyGuide.goToShared	Ugrás a Megosztotthoz
+emptyGuide.browseRootNoVolumesTitle	A kiszolgálón nincsenek kötetek
+emptyGuide.browseRootVolumeFolders	A kiszolgáló kötetkönyvtárának minden mappája kötetként jelenik meg itt.
+emptyGuide.browseRootAddFolder	Adj hozzá egy mappát ott a kiszolgálón, majd válaszd a Frissítést.
+common.minimize	Kis méret
+emptyGuide.folderMissingTitle	Ez a mappa nincs itt
+emptyGuide.folderMissingBody	Lehet, hogy áthelyezték, átnevezték vagy törölték, vagy nincs hozzáférésed.
+emptyGuide.serverProblemTitle	Hiba történt a szerveren
+emptyGuide.serverProblemBody	A mappát most nem sikerült megnyitni. A szerver lehet, hogy foglalt vagy újraindul, ezért egy újabb próbálkozás általában sikerül.
+emptyGuide.goBack	Vissza
+emptyGuide.errorCode	Hiba: %lld
+browse.serverProblemFooter	Hiba történt a szerveren.
 settings.sectionFolders	Mappák
 browse.actionOpenAtLaunch	Megnyitás indításkor
 browse.actionStopOpeningAtLaunch	Ne nyíljon meg indításkor

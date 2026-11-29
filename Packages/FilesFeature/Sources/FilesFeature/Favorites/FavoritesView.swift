@@ -29,10 +29,9 @@ struct FavoritesView: View {
         #endif
     }
 
-    /// The Mac lists favorites as a table once they load; the skeleton list stands in before.
     private var isMacTable: Bool {
         #if os(macOS)
-            listPhase != .loading
+            true
         #else
             false
         #endif
@@ -82,15 +81,31 @@ struct FavoritesView: View {
         L10n.Favorites.removeConfirm(store.selectedFavoriteIDs.count)
     }
 
+    private var stateOverlay: some View {
+        ListStateOverlay(
+            phase: listPhase,
+            errorMessage: overlayErrorMessage,
+            emptyIcon: IconKit.star,
+            emptyMessage: L10n.Favorites.emptyList,
+            noResultsMessage: L10n.EmptyState.noSearchMatches(store.searchQuery),
+            pullOffset: pullOffset,
+            guide: .favorites,
+            onRetry: { store.send(store.isSearching ? .searchRetryTapped : .refreshButtonTapped) }
+        )
+    }
+
     /// The folder path bar is `SplitDetailBreadcrumb`, floating over the split view: an iPhone
     /// shows none.
     var body: some View {
         NavigationStack(path: $store.scope(state: \.path, action: \.path)) {
             rootContent
+                .macFavoritesInspector(store)
         } destination: { store in
             BrowseContentView(store: store)
+                .hidesSystemBackOnMac()
         }
         .platformAccentTint()
+        .instantPushOnMac(depth: store.path.count)
     }
 
     private var rootContent: some View {
@@ -99,9 +114,13 @@ struct FavoritesView: View {
                 FavoritesSearchResultsList(store: store, phase: listPhase, pullOffset: $pullOffset, zoom: zoom)
             } else if isMacTable {
                 #if os(macOS)
-                    MacFavoritesTableView(store: store, favorites: store.displayedFavorites)
-                        .backgroundGradient()
-                        .transition(.opacity)
+                    if listPhase == .loading {
+                        MacBrowseTableSkeleton()
+                    } else {
+                        MacFavoritesTableView(store: store, favorites: store.displayedFavorites)
+                            .backgroundGradient()
+                            .transition(.opacity)
+                    }
                 #endif
             } else if viewMode == .list {
                 listContent
@@ -110,10 +129,19 @@ struct FavoritesView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .overlay {
+            if isMacTable {
+                stateOverlay
+            }
+        }
         .safeAreaInset(edge: .top, spacing: 0) {
             PinnedTitleSearchHeader(
                 title: L10n.Favorites.navigationTitle,
                 selectionTitle: store.isSelecting ? L10n.Common.selectedCount(store.selectedFavoriteIDs.count) : nil,
+                subtitle: store.displayedFavorites.isEmpty
+                    ? nil
+                    : L10n.Shared
+                        .itemCount(store.displayedFavorites.count),
                 searchText: $store.searchQuery.sending(\.searchQueryChanged),
                 shouldFadeIntoContent: !isMacTable,
                 isSearchPending: store.isSearchPending
@@ -144,15 +172,9 @@ struct FavoritesView: View {
         // empty/error message is an overlay fed the list's pull to refresh drag so it
         // rubber bands with it. One animation cross fades the whole state change.
         .overlay {
-            ListStateOverlay(
-                phase: listPhase,
-                errorMessage: overlayErrorMessage,
-                emptyIcon: IconKit.star,
-                emptyMessage: L10n.Favorites.emptyList,
-                noResultsMessage: L10n.EmptyState.noSearchMatches(store.searchQuery),
-                pullOffset: pullOffset,
-                onRetry: { store.send(store.isSearching ? .searchRetryTapped : .refreshButtonTapped) }
-            )
+            if !isMacTable {
+                stateOverlay
+            }
         }
         .animation(DSMotion.contentReveal, value: listPhase)
         .featureToast(error: store.actionErrorMessage)
@@ -226,7 +248,7 @@ struct FavoritesView: View {
         }
         .dsAlert(isPresented: bulkRemoveConfirmationBinding) {
             DSAlertSheet(
-                icon: IconKit.unfavorite,
+                icon: .unfavorite,
                 title: bulkRemoveConfirmationTitle,
                 message: L10n.Favorites.removeMessage,
                 confirmTitle: L10n.Common.remove,
@@ -335,4 +357,14 @@ struct FavoritesView: View {
             $0.filesClient.favorites = { _ in [] }
         }
     )
+}
+
+extension View {
+    func macFavoritesInspector(_ store: StoreOf<FavoritesFeature>) -> some View {
+        #if os(macOS)
+            modifier(MacFavoritesInspector(store: store))
+        #elseif os(iOS)
+            self
+        #endif
+    }
 }

@@ -6,7 +6,7 @@
     extension View {
         /// The Mac's stand in for pull to refresh, which a Mac list does not have: publishes the
         /// refresh the window's toolbar button (`macWindowToolbar`) and View › Refresh (⌘R) both
-        /// run, so either dims the button and toasts alike.
+        /// run, so either dims the button.
         func macToolbarRefresh(
             onRefresh: @escaping @Sendable () async -> Void,
             onFinished: @escaping () -> Void
@@ -47,13 +47,10 @@
         let action: () -> Void
 
         var body: some View {
-            // A plain system glyph like Safari's reload; while it runs the button just dims
-            // instead of swapping in a spinner.
-            Button(action: action) {
-                Label { Text(L10n.Menu.refresh) } icon: { IconKit.retry }
-            }
-            .disabled(isRefreshing)
-            .help(L10n.Menu.refresh)
+            Button(action: action) { IconKit.macToolbarRefresh.macToolbarGlyph() }
+                .buttonStyle(.macToolbarCircle)
+                .disabled(isRefreshing)
+                .accessibilityLabelWithTooltip(L10n.Menu.refresh)
         }
     }
 

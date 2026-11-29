@@ -27,16 +27,19 @@ public enum TestFile {
     /// A third photo name next to a.jpg and b.jpg.
     public static let cPhoto = "c.jpg"
     public static let clip = "clip.mp4"
+    public static let byteCount: Int64 = 4_200_000
     public static let archive = "archive.zip"
     /// Photo and video names with the upper case extensions a camera writes, and a PNG.
     public static let cameraPhoto = "a.HEIC"
     public static let screenshot = "a.png"
     public static let cameraClip = "a.MOV"
+    public static let dotFile = ".env"
 }
 
 public enum TestAccount {
     public static let username = "phillip"
     public static let email = "phillip@example.com"
+    public static let fullName = "Phillip Example"
     public static let password = "hunter2"
     /// A six digit authenticator code.
     public static let totpCode = "123456"
@@ -85,6 +88,11 @@ public enum TestHost {
         components.host = host
         return components.url ?? URL(fileURLWithPath: "/")
     }
+}
+
+public enum TestHTTP {
+    public static let cookie = "Cookie"
+    public static let setCookie = "Set-Cookie"
 }
 
 public enum TestSession {
@@ -160,6 +168,7 @@ public enum TestUpload {
 }
 
 public enum TestPath {
+    public static let root = ""
     /// A folder two levels below the root.
     public static let filesDocuments = "Files/Documents"
     /// The Docs folder as a lowercase cache path.

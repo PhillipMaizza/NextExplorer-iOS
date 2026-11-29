@@ -39,7 +39,11 @@ struct CreateUserSheet: View {
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     }
-                    LabeledField(L10n.UserManagement.createUsernameField, uppercased: false) {
+                    LabeledField(
+                        L10n.UserManagement.createUsernameField,
+                        error: sheet.usernameError,
+                        uppercased: false
+                    ) {
                         DSTextField(
                             L10n.UserManagement.createUsernamePlaceholder,
                             text: fieldBinding(\.username, UserManagementFeature.Action.createUsernameChanged)
@@ -161,6 +165,12 @@ private func sheetPreview(
 
 #Preview("Create user") {
     sheetPreview(CreateUserSheet.init) { $0.createSheet = UserManagementFeature.CreateUserState() }
+}
+
+#Preview("Create user: username taken") {
+    sheetPreview(CreateUserSheet.init) {
+        $0.createSheet = UserManagementFeature.CreateUserState(username: "jamie", takenUsernames: ["jamie"])
+    }
 }
 
 #Preview("Create user: error") {

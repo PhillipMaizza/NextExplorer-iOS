@@ -6,6 +6,15 @@
     import Localization
     import SwiftUI
 
+    private enum Metrics {
+        static let searchWidth: CGFloat = 240
+        static let timeWidth: CGFloat = 100
+        static let actorWidth: CGFloat = 120
+        static let addressWidth: CGFloat = 140
+        static let outcomeWidth: CGFloat = .size96
+        static let dateStyle = Date.FormatStyle.dateTime.day().month(.abbreviated).hour().minute()
+    }
+
     /// The Activity Log pane: the switch and retention, the filters, the lines of the log, and
     /// emptying it.
     struct MacActivityLogPane: View {
@@ -17,128 +26,178 @@
                 unavailableMessage: L10n.ActivityLog.unavailable,
                 failureMessage: store.phase.errorMessage,
                 isLoadingFirstTime: store.phase == .loading && store.events.isEmpty,
-                save: MacAdminSave(
-                    title: L10n.ActivityLog.saveButton,
-                    isSaving: store.isSavingSettings,
-                    isEnabled: store.isSaveSettingsEnabled,
-                    action: { store.send(.saveSettingsTapped) }
-                ),
                 onAppear: { store.send(.onAppear) }
             ) {
-                settingsSection
-                filtersSection
-                eventsSection
-                Section {
-                    Button(L10n.ActivityLog.clear, role: .destructive) { store.send(.clearTapped) }
-                        .disabled(store.clearPhase.isRunning)
+                settingsGroup
+                if !store.isLogEnabled {
+                    MacNote(L10n.ActivityLog.off, kind: .info)
+                }
+                filtersRow
+                if store.isLogEnabled || !store.events.isEmpty {
+                    eventsTable
                 }
                 if let error = store.bannerError {
-                    Text(error).foregroundStyle(Color.negativeText)
+                    MacNote(error, kind: .error)
                 }
             }
-            .confirmationDialog(
-                L10n.ActivityLog.clearTitle,
-                isPresented: Binding(get: { store.clearPhase.isConfirming }, set: { _ in })
-            ) {
-                Button(L10n.ActivityLog.clearConfirm, role: .destructive) { store.send(.clearConfirmed) }
-                Button(L10n.Common.cancel, role: .cancel) { store.send(.clearCancelled) }
-            } message: {
-                Text(L10n.ActivityLog.clearMessage)
-            }
+            .activityLogClearAlert(store)
         }
 
-        private var settingsSection: some View {
-            Section {
-                Toggle(isOn: $store.isEnabledDraft.sending(\.enabledChanged)) {
-                    MacRowTitle(title: L10n.ActivityLog.enabled, subtitle: L10n.ActivityLog.enabledHelp)
-                }
-                LabeledContent(L10n.ActivityLog.retention) {
-                    MacNumberStepper(
+        private var settingsGroup: some View {
+            MacFormGroup {
+                MacSwitchRow(L10n.ActivityLog.enabled, isOn: $store.isEnabledDraft.sending(\.enabledChanged))
+                MacFormRow(L10n.ActivityLog.retention) {
+                    MacStepper(
                         label: L10n.ActivityLog.retention,
-                        value: Int(store.retentionText) ?? ActivitySettings.retentionRange.lowerBound,
+                        value: store.retentionDays ?? ActivitySettings.defaultRetentionDays,
                         range: ActivitySettings.retentionRange,
                         step: 1
                     ) { store.send(.retentionChanged(String($0))) }
+                        .disabled(!store.isEnabledDraft)
                 }
                 if !store.isRetentionValid {
-                    Text(L10n.ActivityLog.retentionInvalid).foregroundStyle(Color.negativeText)
+                    MacFormRow(L10n.ActivityLog.retentionInvalid) { EmptyView() }
+                        .foregroundStyle(Color.negativeText)
                 }
-            } footer: {
-                MacSectionFooter(L10n.ActivityLog.subtitle)
+            }
+            .disabled(store.isSavingSettings)
+        }
+
+        private var actionLabel: String {
+            store.filter.action.map(ActivityActionLabel.title(for:)) ?? L10n.ActivityLog.anyAction
+        }
+
+        private var outcomeLabel: String {
+            switch store.filter.outcome {
+            case .none: L10n.ActivityLog.anyOutcome
+            case .ok: L10n.ActivityLog.outcomeOk
+            case .refused: L10n.ActivityLog.outcomeRefused
             }
         }
 
-        private var filtersSection: some View {
-            Section {
-                Picker(L10n.ActivityLog.filterAction, selection: $store.filter.action.sending(\.actionFilterChanged)) {
+        private var filtersRow: some View {
+            HStack(spacing: .space8) {
+                MacTextField(
+                    L10n.ActivityLog.searchPlaceholder,
+                    text: $store.filter.query.sending(\.queryChanged),
+                    prompt: L10n.ActivityLog.searchPlaceholder
+                )
+                .autocorrectionDisabled()
+                .onSubmit { store.send(.searchSubmitted) }
+                .frame(width: Metrics.searchWidth)
+                MacPopup(
+                    L10n.ActivityLog.filterAction,
+                    valueLabel: actionLabel,
+                    selection: $store.filter.action.sending(\.actionFilterChanged)
+                ) {
                     Text(L10n.ActivityLog.anyAction).tag(String?.none)
                     ForEach(store.actions, id: \.self) { action in
                         Text(ActivityActionLabel.title(for: action)).tag(String?.some(action))
                     }
                 }
-                Picker(
+                MacPopup(
                     L10n.ActivityLog.filterOutcome,
+                    valueLabel: outcomeLabel,
                     selection: $store.filter.outcome.sending(\.outcomeFilterChanged)
                 ) {
                     Text(L10n.ActivityLog.anyOutcome).tag(ActivityOutcome?.none)
                     Text(L10n.ActivityLog.outcomeOk).tag(ActivityOutcome?.some(.ok))
                     Text(L10n.ActivityLog.outcomeRefused).tag(ActivityOutcome?.some(.refused))
                 }
-                HStack(spacing: .space8) {
-                    TextField(
-                        L10n.ActivityLog.searchPlaceholder,
-                        text: $store.filter.query.sending(\.queryChanged),
-                        prompt: Text(L10n.ActivityLog.searchPlaceholder)
-                    )
-                    .labelsHidden()
-                    .textFieldStyle(.roundedBorder)
-                    .autocorrectionDisabled()
-                    .onSubmit { store.send(.searchSubmitted) }
-                    Button(L10n.ActivityLog.refresh) { store.send(.refreshTapped) }
-                }
+                Spacer(minLength: .zero)
+                Button(L10n.ActivityLog.refresh) { store.send(.refreshTapped) }
+                    .buttonStyle(.macDS(.secondary, size: .small))
+                    .fixedSize()
             }
+            .disabled(!store.isLogEnabled && store.events.isEmpty)
         }
 
-        @ViewBuilder
-        private var eventsSection: some View {
-            if !store.isLogEnabled, store.events.isEmpty {
-                Section { Text(L10n.ActivityLog.off).foregroundStyle(.secondary) }
-            } else if store.events.isEmpty, store.phase == .loaded {
-                Section { Text(L10n.ActivityLog.none).foregroundStyle(.secondary) }
-            } else if !store.events.isEmpty {
-                Section {
-                    ForEach(store.events) { event in
-                        eventRow(event)
+        private var eventsTable: some View {
+            VStack(alignment: .leading, spacing: .zero) {
+                if store.events.isEmpty, store.phase == .loaded {
+                    MacTableEmptyLine(
+                        store.submittedFilter == ActivityFilter() ? L10n.ActivityLog.none : L10n.ActivityLog.noMatches
+                    )
+                } else {
+                    ForEach(Array(store.events.enumerated()), id: \.element.id) { index, event in
+                        MacActivityEventRow(event: event, isShaded: index.isMultiple(of: 2))
                     }
                     if store.canLoadMore {
-                        HStack {
-                            Spacer()
-                            Button(L10n.ActivityLog.more) { store.send(.loadMoreTapped) }
-                                .disabled(store.isLoadingMore)
+                        Button { store.send(.loadMoreTapped) } label: {
+                            Text(L10n.ActivityLog.more)
+                                .type(.body2(.semibold), style: .secondary)
+                                .padding(.horizontal, .space16)
+                                .padding(.vertical, .space8)
                         }
+                        .buttonStyle(.plain)
+                        .disabled(store.isLoadingMore)
                     }
                 }
             }
         }
+    }
 
-        private func eventRow(_ event: ActivityEvent) -> some View {
-            VStack(alignment: .leading, spacing: .space2) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text(ActivityActionLabel.title(for: event.action)).fontWeight(.semibold)
-                    if event.outcome == .refused {
-                        RefusedTag()
-                    }
-                    Spacer()
-                    if let date = event.date {
-                        Text(date.formatted(date: .abbreviated, time: .standard)).foregroundStyle(.secondary)
-                    }
-                }
-                let details = [event.actor, event.target, event.ip.map { L10n.ActivityLog.fromAddress($0) }]
-                    .compactMap { $0 }
-                if !details.isEmpty {
-                    Text(ServerSettingsMetrics.joined(details)).font(.callout).foregroundStyle(.secondary)
+    struct MacActivityLogHeaderButtons: View {
+        let store: StoreOf<ActivityLogFeature>
+
+        var body: some View {
+            if !store.isUnavailable, store.phase.errorMessage == nil {
+                HStack(spacing: .space8) {
+                    Button(L10n.ActivityLog.clear, role: .destructive) { store.send(.clearTapped) }
+                        .buttonStyle(.macDS(.secondary))
+                        .disabled(store.clearPhase.isRunning || store.events.isEmpty && store
+                            .submittedFilter == ActivityFilter())
+                    MacPaneSaveButton(
+                        title: L10n.ActivityLog.saveButton,
+                        isSaving: store.isSavingSettings,
+                        isEnabled: store.isSaveSettingsEnabled
+                    ) { store.send(.saveSettingsTapped) }
                 }
             }
+        }
+    }
+
+    private struct MacActivityEventRow: View {
+        let event: ActivityEvent
+        let isShaded: Bool
+
+        private var summary: String {
+            ServerSettingsMetrics.joined([ActivityActionLabel.title(for: event.action), event.target].compactMap { $0 })
+        }
+
+        private var time: String {
+            guard let date = event.date else { return "" }
+            return Calendar.current.isDateInToday(date)
+                ? date.formatted(date: .omitted, time: .shortened)
+                : date.formatted(Metrics.dateStyle)
+        }
+
+        var body: some View {
+            HStack(spacing: MacTableMetrics.columnSpacing) {
+                Text(time)
+                    .type(.body2(.regular), style: .secondary)
+                    .frame(width: Metrics.timeWidth, alignment: .leading)
+                Text(event.actor ?? "")
+                    .type(.body2(.regular), style: .secondary)
+                    .frame(width: Metrics.actorWidth, alignment: .leading)
+                Text(summary)
+                    .type(.body2(.semibold))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Text(event.ip ?? "")
+                    .type(.body3(.regular), style: .secondary)
+                    .monospaced()
+                    .frame(width: Metrics.addressWidth, alignment: .leading)
+                Group {
+                    switch event.outcome {
+                    case .ok: MacChip(text: L10n.ActivityLog.outcomeOk, tone: .green)
+                    case .refused: MacChip(text: L10n.ActivityLog.outcomeRefused, tone: .red)
+                    }
+                }
+                .frame(width: Metrics.outcomeWidth, alignment: .leading)
+            }
+            .lineLimit(1)
+            .macTableRow(isShaded: isShaded)
+            .accessibilityElement(children: .combine)
         }
     }
 
@@ -157,7 +216,7 @@
 
     #Preview("Failed") {
         var state = ActivityLogFeature.State(serverURL: ServerSettingsPreview.serverURL)
-        state.phase = .failed("The server could not be reached.")
+        state.phase = .failed(ServerSettingsPreview.errorMessage)
         return MacActivityLogPane(store: Store(initialState: state) { ActivityLogFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in throw FilesClientError.offline }
         })

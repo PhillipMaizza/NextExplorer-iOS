@@ -155,7 +155,18 @@ public struct FilesClient: Sendable {
     public var previewFileLowPriority: @Sendable (_ serverURL: URL, _ item: FileItem) async throws -> URL
     public var fetchTextContent: @Sendable (_ serverURL: URL, _ path: String) async throws -> String
     public var saveTextContent: @Sendable (_ serverURL: URL, _ path: String, _ content: String) async throws -> Void
-    public var extractZip: @Sendable (_ serverURL: URL, _ item: FileItem) async throws -> FileItem
+    public var extractZip: @Sendable (_ serverURL: URL, _ item: FileItem, _ password: String?) async throws -> FileItem
+    public var extractZipHere: @Sendable (_ serverURL: URL, _ item: FileItem, _ password: String?) async throws
+        -> [FileItem]
+    public var listArchive: @Sendable (
+        _ serverURL: URL, _ archive: FileItem, _ inside: String
+    ) async throws -> ArchiveListing
+    public var downloadArchiveEntry: @Sendable (
+        _ serverURL: URL, _ archive: FileItem, _ entryPath: String
+    ) async throws -> URL
+    public var extractArchiveEntries: @Sendable (
+        _ serverURL: URL, _ archive: FileItem, _ entryPaths: [String]
+    ) async throws -> [FileItem]
     public var downloadRawFile: @Sendable (_ serverURL: URL, _ item: FileItem) async throws -> URL
     /// `downloadRawFile` over the low priority session, for document thumbnails while browsing. Same
     /// cache slot, so a later tap to open reuses whatever this downloaded.
@@ -179,6 +190,12 @@ public struct FilesClient: Sendable {
         _ item: FileItem,
         _ onProgress: @Sendable @escaping (_ progress: TransferProgress) -> Void
     ) async throws -> URL
+    public var downloadArchive: @Sendable (
+        _ serverURL: URL,
+        _ items: [FileItem],
+        _ basePath: String,
+        _ onProgress: @Sendable @escaping (_ progress: TransferProgress) -> Void
+    ) async throws -> URL
     public var flushDownloadConnections: @Sendable () async -> Void
     public var uploadFile: @Sendable (
         _ serverURL: URL,
@@ -187,7 +204,10 @@ public struct FilesClient: Sendable {
         _ destination: String,
         _ onProgress: @Sendable @escaping (Double) -> Void
     ) async throws -> Void
-    public var compressItem: @Sendable (_ serverURL: URL, _ item: FileItem) async throws -> FileItem
+    public var reserveFolderUpload: @Sendable (
+        _ serverURL: URL, _ destination: String, _ folderName: String
+    ) async throws -> String
+    public var compressItems: @Sendable (_ serverURL: URL, _ items: [FileItem]) async throws -> FileItem
     public var createShareLink: @Sendable (
         _ serverURL: URL, _ request: CreateShareLinkRequest
     ) async throws -> CreatedShare

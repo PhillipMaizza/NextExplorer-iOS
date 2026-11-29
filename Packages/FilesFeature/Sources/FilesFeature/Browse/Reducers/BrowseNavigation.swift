@@ -1,11 +1,30 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import Foundation
 
 /// Shared helpers for the folder drill in navigation stack that `BrowseTabFeature` and
 /// `FavoritesFeature` both host (a flat `StackState<BrowseFeature.State>`, one entry per
 /// pushed subfolder). Centralises how a pushed browse screen is built.
+enum BrowseReveal: Equatable, Sendable {
+    case open(FileItem.ID)
+    case select(FileItem.ID)
+
+    var itemID: FileItem.ID {
+        switch self {
+        case let .open(id), let .select(id): id
+        }
+    }
+}
+
 enum BrowseNavigation {
+    @discardableResult
+    static func reveal(_ reveal: BrowseReveal, on stack: inout StackState<BrowseFeature.State>) -> Bool {
+        guard let id = stack.ids.last else { return false }
+        stack[id: id]?.reveal = reveal
+        return true
+    }
+
     /// A pushed screen for drilling into `item`.
     /// `isKeptOffline` marks a screen pushed from the Offline tab, which offers only what works on
     /// files kept on the device.
@@ -18,11 +37,13 @@ enum BrowseNavigation {
         var screen = BrowseFeature.State(serverURL: serverURL, directoryPath: item.id, title: item.name)
         screen.isKeptOffline = isKeptOffline
         screen.isShowingCachePaint = opener?.createdFolderIDs.contains(item.id) ?? false
+        screen.isTrashAvailable = opener?.isTrashAvailable ?? false
         return screen
     }
 
     /// Reset the stack and jump straight to an arbitrary path (e.g. a deep search result).
-    /// An empty path just clears back to the root.
+    /// An empty path just clears back to the root. A folder already open in the stack is popped
+    /// to as it is, since a fresh copy of it would never load.
     static func jump(
         to path: String,
         title: String,
@@ -30,8 +51,10 @@ enum BrowseNavigation {
         isKeptOffline: Bool = false,
         stack: inout StackState<BrowseFeature.State>
     ) {
-        // Already there: swapping in a fresh copy of the folder on screen leaves it never loaded.
-        guard stack.last?.directoryPath != path else { return }
+        if let open = stack.ids.last(where: { stack[id: $0]?.directoryPath == path }) {
+            stack.pop(to: open)
+            return
+        }
         stack.removeAll()
         guard !path.isEmpty else { return }
         var screen = BrowseFeature.State(serverURL: serverURL, directoryPath: path, title: title)
@@ -40,9 +63,12 @@ enum BrowseNavigation {
     }
 
     /// Opens `path` on top of the folders already open, so Back returns to where the user was.
-    /// The root is no pushable screen: going there clears the stack.
+    /// A folder already open is popped to; the root is no screen, so going there clears the stack.
     static func push(to path: String, title: String, serverURL: URL, stack: inout StackState<BrowseFeature.State>) {
-        guard (stack.last?.directoryPath ?? "") != path else { return }
+        if let open = stack.ids.last(where: { stack[id: $0]?.directoryPath == path }) {
+            stack.pop(to: open)
+            return
+        }
         guard !path.isEmpty else {
             stack.removeAll()
             return
@@ -60,6 +86,14 @@ protocol BrowseHistoryState {
 }
 
 extension BrowseHistoryState {
+    var canGoBack: Bool {
+        !path.isEmpty
+    }
+
+    var canGoForward: Bool {
+        !forwardStack.isEmpty
+    }
+
     /// Back (⌘[): the visible folder leaves the stack, and Forward can reopen it.
     mutating func goBack() {
         guard let id = path.ids.last else { return }
@@ -75,6 +109,21 @@ extension BrowseHistoryState {
         path.append(screen)
     }
 
+    mutating func jump(to directoryPath: String, title: String, serverURL: URL) {
+        let openIndex = directoryPath.isEmpty
+            ? -1
+            : path.ids.lastIndex { path[id: $0]?.directoryPath == directoryPath }
+        guard let openIndex else {
+            forwardStack = []
+            BrowseNavigation.jump(to: directoryPath, title: title, serverURL: serverURL, stack: &path)
+            return
+        }
+        guard path.ids.indices.contains(openIndex + 1) else { return }
+        let firstLeft = path.ids[openIndex + 1]
+        recordPop(from: firstLeft)
+        path.pop(from: firstLeft)
+    }
+
     /// Leaving with the toolbar's Back pops everything from `id` up; those levels can come back
     /// with Forward, the nearest first.
     mutating func recordPop(from id: StackElementID) {
@@ -88,7 +137,9 @@ extension BrowseHistoryState {
     /// screen has no parent of its own here, as a favorite's folder in Favorites.
     mutating func goToEnclosingFolder(serverURL: URL, isFirstScreenTop: Bool = false) {
         guard let top = path.last else { return }
-        let parent = (top.directoryPath as NSString).deletingLastPathComponent
+        let parent = ReceivedShareSpace.shareRoot(of: top.directoryPath) == top.directoryPath
+            ? ""
+            : (top.directoryPath as NSString).deletingLastPathComponent
         let below = path.count > 1 ? path[id: path.ids[path.ids.count - 2]] : nil
         if below?.directoryPath == parent || (path.count == 1 && (parent.isEmpty || isFirstScreenTop)) {
             goBack()
@@ -103,7 +154,7 @@ extension BrowseHistoryState {
         path.append(BrowseFeature.State(
             serverURL: serverURL,
             directoryPath: parent,
-            title: (parent as NSString).lastPathComponent
+            title: PersonalSpace.folderTitle(parent)
         ))
     }
 }

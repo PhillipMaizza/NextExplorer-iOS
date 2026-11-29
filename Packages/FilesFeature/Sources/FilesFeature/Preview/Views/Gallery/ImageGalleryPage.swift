@@ -44,6 +44,34 @@ private enum GalleryImagePhase {
             false
         }
     }
+
+    static func loadFailure(_ error: Error) -> Self {
+        .failed((error as? FilesClientError)?.userMessage ?? FailureCopy.unreachable)
+    }
+
+    static var decodeFailure: Self {
+        .failed(FailureCopy.undecodable)
+    }
+}
+
+private enum FailureCopy {
+    #if os(macOS)
+        static var unreachable: String {
+            L10n.Gallery.checkConnection
+        }
+
+        static var undecodable: String {
+            L10n.Gallery.decodeFailed
+        }
+    #elseif os(iOS)
+        static var unreachable: String {
+            L10n.Gallery.loadFailed
+        }
+
+        static var undecodable: String {
+            L10n.Gallery.loadFailed
+        }
+    #endif
 }
 
 struct ImageGalleryPage: View {
@@ -58,11 +86,33 @@ struct ImageGalleryPage: View {
     @State private var phase: GalleryImagePhase = .loading
     /// The date and size the shown image was loaded for, so a file replaced on the server loads again.
     @State private var loadedSignature: String?
+    @State private var attempt = 0
     @Dependency(\.filesClient) private var filesClient
     @Dependency(\.offlineFileStore) private var offlineFileStore
     @Dependency(\.connectivity) private var connectivity
 
     @Environment(\.displayScale) private var displayScale
+    #if os(macOS)
+        @Environment(\.macPeekFallback) private var peekFallback
+    #endif
+
+    @ViewBuilder
+    private func failure(_ message: String) -> some View {
+        #if os(macOS)
+            if peekFallback == nil {
+                MacLoadFailedPage(item: item, message: message, onRetry: retry)
+            } else {
+                PreviewErrorView(message: message, onRetry: retry)
+            }
+        #elseif os(iOS)
+            PreviewErrorView(message: message, onRetry: retry)
+        #endif
+    }
+
+    private func retry() {
+        phase = .loading
+        attempt += 1
+    }
 
     /// Decode ceiling for a still image. Generous enough that `ZoomableScrollView`'s 4x zoom
     /// still looks sharp, without ever holding a full 48MP bitmap resident. Sized off the
@@ -99,6 +149,14 @@ struct ImageGalleryPage: View {
         return false
     }
 
+    private static func isShownAtPixelSize(_ image: PlatformImage) -> Bool {
+        #if os(macOS)
+            true
+        #elseif os(iOS)
+            ThumbnailImage.isIconSized(image)
+        #endif
+    }
+
     var body: some View {
         ZStack {
             if showsPlaceholder {
@@ -128,9 +186,9 @@ struct ImageGalleryPage: View {
                 }
             case let .streaming(uiImage), let .loaded(uiImage):
                 ZoomableScrollView(onZoomChange: onZoomChange) {
-                    // An icon sized picture shows one point per pixel, as Quick Look does,
-                    // instead of blown up to the screen; pinch still zooms it.
-                    let iconSide = ThumbnailImage.isIconSized(uiImage) ? uiImage.cgImage : nil
+                    // A picture smaller than the space shows one point per pixel, as Quick Look does,
+                    // instead of blown up; pinch still zooms it.
+                    let iconSide = Self.isShownAtPixelSize(uiImage) ? uiImage.cgImage : nil
                     Image(platformImage: uiImage).resizable().scaledToFit()
                         .frame(
                             maxWidth: iconSide.map { CGFloat($0.width) },
@@ -144,14 +202,14 @@ struct ImageGalleryPage: View {
                 .scaleEffect(phase.isFinal ? 1 : Constants.settleFromScale)
                 .animation(DSMotion.galleryFade, value: phase.isFinal)
             case let .failed(message):
-                PreviewErrorView(message: message)
+                failure(message)
             case .loading:
                 EmptyView()
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .animation(DSMotion.galleryFade, value: phase.hasImage)
-        .task(id: "\(item.id)\u{0}\(item.cacheSignature)\u{0}\(isNear)") { await load() }
+        .task(id: "\(item.id)\u{0}\(item.cacheSignature)\u{0}\(isNear)\u{0}\(attempt)") { await load() }
         #if os(macOS)
             .modifier(MacPreviewZoom())
         #endif
@@ -182,7 +240,7 @@ struct ImageGalleryPage: View {
             } catch {
                 noteSessionExpiry(error)
                 if !Task.isCancelled {
-                    phase = .failed((error as? FilesClientError)?.userMessage ?? L10n.Gallery.loadFailed)
+                    phase = .loadFailure(error)
                 }
             }
             return
@@ -218,7 +276,7 @@ struct ImageGalleryPage: View {
             if Task.isCancelled {
                 return
             }
-            phase = decoded.map(GalleryImagePhase.loaded) ?? .failed(L10n.Gallery.loadFailed)
+            phase = decoded.map(GalleryImagePhase.loaded) ?? .decodeFailure
             return
         case .download:
             await decodeViaPreviewFile(target: target)
@@ -259,11 +317,11 @@ struct ImageGalleryPage: View {
             if Task.isCancelled {
                 return
             }
-            phase = decoded.map(GalleryImagePhase.loaded) ?? .failed(L10n.Gallery.loadFailed)
+            phase = decoded.map(GalleryImagePhase.loaded) ?? .decodeFailure
         } catch {
             noteSessionExpiry(error)
             if !Task.isCancelled {
-                phase = .failed((error as? FilesClientError)?.userMessage ?? L10n.Gallery.loadFailed)
+                phase = .loadFailure(error)
             }
         }
     }

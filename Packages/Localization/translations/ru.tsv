@@ -8,7 +8,6 @@ common.remove	Убрать
 common.clear	Очистить
 common.done	Готово
 common.openSettings	Открыть настройки
-common.logOut	Выйти
 common.close	Закрыть
 common.back	Назад
 common.share	Поделиться
@@ -68,6 +67,16 @@ browse.actionPermissions	Права доступа
 browse.actionRename	Переименовать
 browse.actionRefreshSize	Обновить размер
 browse.actionExtract	Извлечь
+browse.actionExtractHere	Извлечь сюда
+browse.actionVersions	Версии
+browse.actionShowAllVersions	Показать все версии…
+browse.downloadAsTitle	Скачать объекты (%lld) как
+browse.downloadOneArchive	Один архив
+browse.downloadSeparateFiles	Отдельные файлы
+browse.downloadSeparateFilesHint	Каждая папка придёт отдельным ZIP.
+browse.downloadSaveTo	Сохранить в
+browse.downloadToFilesApp	Файлы
+browse.downloadToShareSheet	Поделиться…
 browse.actionCompress	Сжать
 browse.actionDownload	Загрузить
 browse.actionAddToFavorites	Добавить в избранное
@@ -92,19 +101,42 @@ browse.searchNoMatchesInFolder	Нет результатов для «%@».
 browse.searchEverywhere	Искать везде
 browse.searchFailed	Не удалось выполнить поиск. Проверьте соединение и повторите попытку.
 browse.progressExtracting	Извлечение…
+browse.archivePasswordTitle	Требуется пароль
+browse.archivePasswordMessage	Этот архив защищен. Введите пароль, чтобы его извлечь.
+browse.archivePasswordPlaceholder	Пароль архива
+browse.archivePasswordInvalid	Неверный пароль или архив поврежден.
 browse.progressCompressing	Сжатие…
 browse.offlineBannerDetail	Показана сохранённая копия от %@
 browse.actionCopy	Скопировать
-browse.destinationPickerMoveTitle	Переместить в…
+browse.destinationPickerMoveTitle	Переместить в
 browse.destinationPickerConfirmMove	Переместить сюда
+browse.destinationPickerCopyTitle	Скопировать в
+browse.destinationPickerConfirmCopy	Скопировать сюда
+browse.actionMoveTo	Переместить в…
+browse.actionCopyTo	Скопировать в…
 browse.destinationPickerNoFolders	Здесь нет папок
 browse.destinationPickerLoadFailed	Не удалось загрузить папки.
 browse.destinationPickerRecent	Недавние
 browse.destinationPickerReplaceTitle	Какой файл заменить?
+browse.destinationPickerMoveItems#one	Переместить %lld объект
+browse.destinationPickerMoveItems#few	Переместить %lld объекта
+browse.destinationPickerMoveItems#many	Переместить %lld объектов
+browse.destinationPickerMoveItems#other	Переместить %lld объекта
+browse.destinationPickerCopyItems#one	Скопировать %lld объект
+browse.destinationPickerCopyItems#few	Скопировать %lld объекта
+browse.destinationPickerCopyItems#many	Скопировать %lld объектов
+browse.destinationPickerCopyItems#other	Скопировать %lld объекта
+browse.destinationPickerLocations	Места
+browse.destinationPickerInto	В %@
+browse.destinationPickerAlreadyThere	Уже в %@
+browse.destinationPickerIntoItself	Папку нельзя поместить в саму себя
+browse.destinationPickerNoRights	Сюда нельзя добавить эти объекты
+browse.destinationPickerChooseFolder	Выберите папку
 browse.actionMove	Переместить
 browse.actionPaste	Вставить
 browse.actionPasteCount	Вставить объектов: %lld
 browse.actionPasteHere	Вставить сюда
+browse.actionPasteIntoFolder	Вставить в папку
 browse.actionClearClipboard	Очистить буфер обмена
 browse.clipboardCopiedOne	%@ скопировано
 browse.clipboardCopiedMany	Скопировано объектов: %lld
@@ -145,6 +177,12 @@ favorites.editIconOutline	Контур
 favorites.editIconSolid	Заливка
 favorites.editColorLabel	Цвет
 favorites.editColorDefault	По умолчанию
+favorites.editColorRed	Красный
+favorites.editColorOrange	Оранжевый
+favorites.editColorYellow	Жёлтый
+favorites.editColorGreen	Зелёный
+favorites.editColorBlue	Синий
+favorites.editColorPurple	Фиолетовый
 favorites.editSave	Сохранить
 favorites.reorderFailed	Не удалось сохранить новый порядок.
 favorites.removeConfirm#one	Убрать из избранного: %lld?
@@ -173,7 +211,7 @@ uploads.actionUploadFromPhotos	Отправить из галереи
 uploads.actionTakePhoto	Сделать фото или видео
 uploads.cameraDeniedTitle	Требуется доступ к камере
 uploads.cameraDeniedMessage	Разрешите доступ к камере в Настройках, чтобы сделать фото или видео.
-uploads.destinationTitle	Отправить в…
+uploads.destinationTitle	Отправить в
 uploads.destinationConfirm	Отправить сюда
 uploads.reviewTitleOne	Отправить 1 файл
 uploads.reviewTitleMany	Отправить файлов: %lld
@@ -208,6 +246,7 @@ uploads.cancelAll	Отменить все отправки
 shared.navigationTitle	Общие
 shared.segmentByMe	Мной
 shared.segmentWithMe	Со мной
+shared.sharedWithMe	Доступные мне
 shared.sectionExpired	Истёкшие
 shared.filterAll	Все
 shared.filterAnyone	Любой
@@ -269,6 +308,27 @@ shared.badgeExpired	истёк
 shared.emptyByMe	Откройте доступ к файлу или папке, чтобы увидеть ссылку здесь.
 shared.emptyWithMe	Ссылки, которыми с вами делятся другие, появятся здесь.
 shared.noSearchMatches	Нет совпадений для «%@».
+shared.noSearchMatchesFiltered	Здесь нет совпадений для «%@». Выберите «Все», чтобы искать по всем ссылкам.
+shared.searchPrompt	Поиск общих ресурсов
+shared.deleteLink	Удалить ссылку
+shared.links	Ссылки
+shared.quotedLabel	«%@»
+shared.limit	Ограничить
+shared.link	Ссылка
+shared.direct	Прямая
+shared.directDownloadLink	Прямая ссылка для скачивания
+shared.directHint	Минует страницу общего доступа. Для встраивания файла или скриптов.
+shared.directOpen	Открыть в браузере
+shared.directOpenDetail	Показывает, если браузер может, иначе скачивает
+shared.directDownloadDetail	Всегда сохраняет файл
+shared.directRawDetail	Байты как есть, для скриптов и встраивания
+shared.directZip	Скачать ZIP
+shared.directZipDetail	Вся папка одним ZIP-файлом
+shared.linkExpires	Срок действия ссылки
+shared.tomorrow	Завтра
+shared.inSevenDays	Через 7 дней
+shared.inThirtyDays	Через 30 дней
+shared.endsOn	Заканчивается %@
 shared.deleteTitle	Удалить ссылку доступа?
 shared.deleteMessage	Ссылка сразу перестанет работать. Сам файл или папка не затрагиваются.
 shared.sharedByUnknown	Кто-то
@@ -277,8 +337,6 @@ shared.metaSharedBy	Поделился
 shared.metaSharedWith	Доступ открыт
 shared.anyoneWithLink	Любой, у кого есть ссылка
 shared.actionShareLink	Поделиться ссылкой
-shared.actionFolderLink	Ссылка на папку
-shared.actionFileLink	Ссылка на файл
 shared.moreRecipients	+%lld
 shared.copiedShareLink	Ссылка доступа скопирована
 shared.copiedFolderZip	ZIP-ссылка на папку скопирована
@@ -286,8 +344,8 @@ shared.copiedDirectFile	Прямая ссылка на файл скопиров
 createShare.title	Создать ссылку доступа
 createShare.titleCreated	Доступ создан
 createShare.sectionLabel	Метка
-createShare.sectionAccessMode	Режим доступа
 createShare.sectionWhoCanAccess	Кто имеет доступ
+createShare.addPeople	Добавить людей
 createShare.sectionShareLink	Ссылка доступа
 createShare.togglePasswordProtect	Защитить паролем
 createShare.toggleSetExpiration	Задать срок действия
@@ -307,6 +365,23 @@ createShare.summaryPasswordProtected	Защищено
 createShare.summaryExpires	Истекает
 createShare.summarySpecificPeople	Определённые люди
 createShare.errorPastExpiration	Выберите дату истечения в будущем.
+createShare.peopleCan	Пользователи могут
+createShare.accessViewOnly	Только просмотр
+createShare.accessViewOnlyHint	Открывать и читать. Без копий.
+createShare.accessCanDownload	Скачивание
+createShare.accessCanDownloadHint	Открывать и скачивать.
+createShare.accessCanEdit	Редактирование
+createShare.accessCanEditHint	Открывать, менять, добавлять и удалять файлы.
+createShare.accessCanEditFileHint	Открывать, скачивать и менять файл.
+createShare.accessCustomHint	Выберите каждое разрешение.
+createShare.permissionDelete	Удалять файлы
+createShare.permissionCreateFolders	Создавать папки
+createShare.permissionCreateFiles	Создавать файлы
+createShare.permissionUpload	Загружать файлы и папки
+createShare.versionsVisible	Показывать версии файлов
+createShare.versionsVisibleHint	Пользователи этого общего доступа видят предыдущие версии его файлов и могут восстанавливать их, если им разрешено редактирование.
+createShare.versionsDownload	Скачивать версии
+createShare.passwordAnyoneOnly	Только для варианта «Любой, у кого есть ссылка». Выбранные люди вместо этого входят в аккаунт.
 editShare.title	Изменить ссылку доступа
 editShare.save	Сохранить изменения
 editShare.passwordKeepHint	Оставьте пустым, чтобы сохранить текущий пароль
@@ -314,9 +389,6 @@ editShare.saved	Изменения сохранены
 editShare.custom	Своя дата
 editShare.neverFooter	Ссылка работает, пока вы её не удалите.
 editShare.usersHint	Только выбранные люди после входа.
-editShare.readOnlyHint	Можно открывать и скачивать.
-editShare.readWriteHint	Можно также загружать, переименовывать и удалять внутри.
-editShare.readWriteFileHint	Можно также редактировать файл.
 editShare.discardTitle	Отменить изменения?
 editShare.discardMessage	Изменения этой ссылки не сохранены.
 editShare.discard	Отменить
@@ -347,6 +419,7 @@ accessRules.permissionHidden	Скрыто
 accessRules.remove	Убрать
 accessRules.unavailable	Правила доступа доступны только администраторам.
 accessRules.saveButton	Сохранить изменения
+settings.changesSaved	Изменения сохранены
 settings.rowThumbnails	Миниатюры
 settings.rowAccessRules	Правила доступа к папкам
 settings.navigationTitle	Настройки
@@ -386,7 +459,7 @@ settings.removeAllDownloadsConfirm	Удалить все
 settings.removeAllDownloadsMessage	Это удалит все загруженные файлы с этого устройства. Они останутся на сервере.
 settings.clearCacheTitle	Очистить кеш?
 settings.clearCacheConfirm	Очистить
-settings.clearCacheMessage	Это очистит кешированные превью, миниатюры и сохранённые списки папок для офлайн-режима. На сервере ничего не затрагивается.
+settings.clearCacheMessage	Это очистит кешированные превью, миниатюры и сохранённые списки папок этой учётной записи для офлайн-режима. Другие учётные записи и сервер не затрагиваются.
 settings.signOutAlertTitle	Выйти?
 settings.signOutMessage	Чтобы получить доступ к файлам, нужно снова войти.
 settings.signOutButton	Выйти
@@ -413,6 +486,10 @@ fileInfo.rowSize	Размер
 fileInfo.rowLocation	Расположение
 fileInfo.rowDateModified	Дата изменения
 fileInfo.rowDateCreated	Дата создания
+fileInfo.rowContains	Содержит
+fileInfo.rowWhere	Расположение
+fileInfo.rowModified	Изменён
+fileInfo.rowCreated	Создан
 fileInfo.rowFiles	Файлы
 fileInfo.rowFolders	Папки
 fileInfo.rowTotalSize	Общий размер
@@ -425,6 +502,7 @@ fileInfo.rowDateTaken	Дата съёмки
 fileInfo.rowDuration	Длительность
 fileInfo.partialScan	Подсчитано частичное сканирование: эта папка очень большая.
 permissions.title	Права доступа
+permissions.titleFor	Права доступа к «%@»
 permissions.sectionMode	Режим
 permissions.numericLabel	Числовой
 permissions.applyToEnclosed	Применить к вложенным объектам
@@ -440,11 +518,21 @@ permissions.scopeOthers	Остальные
 permissions.rightRead	Чтение
 permissions.rightWrite	Запись
 permissions.rightExecute	Выполнение
+permissions.rightOpen	Открыть
+permissions.rightRun	Запуск
+permissions.scopeEveryone	Все
 archive.emptyFolder	Эта папка пуста.
+archive.unreadable	Этот архив пуст или не может быть прочитан.
 archive.openFailed	Не удалось открыть этот файл.
 archive.openArchiveFailed	Не удалось открыть этот архив.
 archive.entryTooLarge	Этот объект слишком большой, чтобы его открыть.
+archive.passwordProtected	Этот архив защищён паролем.
+archive.tooManyEntries	В этом архиве слишком много объектов, чтобы его открыть.
+archive.entryEncrypted	Этот файл зашифрован, и его нельзя просмотреть.
 gallery.loadFailed	Не удалось загрузить это изображение.
+gallery.loadFailedTitle	Не удалось загрузить %@
+gallery.decodeFailed	Файл может быть повреждён или иметь формат, который этот Mac не может прочитать.
+gallery.checkConnection	Проверьте подключение и повторите попытку.
 textPreview.saved	Сохранено
 textPreview.loadFailed	Не удалось загрузить этот файл. Проверьте соединение и повторите попытку.
 userManagement.navigationTitle	Управление пользователями
@@ -567,9 +655,10 @@ login.passwordField	Пароль
 login.submit	Войти
 login.plaintextWarning	Это соединение не зашифровано. Ваш пароль и сессия передаются в открытом виде по локальной сети.
 error.sessionExpired	Ваша сессия истекла. Войдите снова.
+error.accountsSignedOut	Выполнен выход из %@. Войдите снова через «Добавить аккаунт».
 error.rateLimited	Слишком много запросов. Повторите попытку позже.
 error.network	Не удалось связаться с сервером.
-error.offline	Вы офлайн. Подключитесь к интернету и повторите попытку.
+error.offline	Не удаётся связаться с сервером. Проверьте подключение и повторите попытку.
 error.decoding	Сервер ответил неожиданно.
 error.server	Ошибка сервера (%lld).
 error.forbidden	У вас нет прав для этого действия.
@@ -629,8 +718,8 @@ login.serverInfoTitle	Что такое сервер?
 login.serverInfoBody	NextExplorer подключается к вашему собственному серверу NextExplorer. Администратор управляет сервером, создаёт учётные записи и сообщает вам его веб-адрес. Введите этот адрес, чтобы войти.\n\nЕщё нет сервера? Руководство по установке покажет, как разместить свой.
 login.serverInfoGuide	Открыть руководство по установке
 login.ssoButton	Войти через SSO
+login.ssoOnlyNote	Этот сервер использует единый вход. Вы входите с учётной записью своей организации в защищённом окне.
 login.errorSso	Не удалось выполнить единый вход. Повторите попытку.
-common.syncCompleted	Синхронизация завершена
 settings.toggleShowTabLabels	Показывать подписи вкладок
 login.orDivider	или
 login.errorNoAuthMethods	На этом сервере не включены способы входа.
@@ -644,6 +733,10 @@ tipJar.toastThanks	Спасибо за поддержку проекта! 🙏
 tipJar.errorLoad	Не удалось загрузить варианты чаевых. Попробуйте ещё раз.
 tipJar.errorPurchase	Покупка не прошла. Попробуйте ещё раз.
 tipJar.pending	Ожидание подтверждения. Списание произойдёт после одобрения.
+tipJar.mostPopular	Самый популярный
+tipJar.noteCoffee	Заряд на день исправлений
+tipJar.noteCake	Помогает выпустить следующую функцию
+tipJar.noteGenerous	Сохраняет NextExplorer бесплатным для всех
 settings.sectionAccounts	Аккаунты
 settings.addAccount	Добавить аккаунт
 settings.accountSignOut	Выйти
@@ -702,10 +795,6 @@ browse.clipboardCutMany	Объектов готово к перемещению:
 menu.enclosingFolder	Родительская папка
 common.more	Еще
 openWith.print	Напечатать…
-menu.newWindow	Новое окно
-menu.newTab	Новая вкладка
-browse.actionOpenInNewWindow	Открыть в новом окне
-browse.actionOpenInNewTab	Открыть в новой вкладке
 select.slideTipTitle	Выбор смахиванием
 select.slideTipMessage	Проведите пальцем в сторону по объектам, чтобы выбрать сразу несколько.
 settings.rowAppearance	Оформление
@@ -714,6 +803,9 @@ appearance.light	Светлое
 appearance.dark	Тёмное
 browse.myFiles	Мои файлы
 browse.myFilesSubtitle	Видно только вам
+browse.noValue	--
+browse.today	Сегодня
+browse.yesterday	Вчера
 downloadQueue.navigationTitle	Очередь загрузок
 downloadQueue.emptyList	Нет активных загрузок.
 downloadQueue.statusSaved	Сохранено
@@ -731,6 +823,8 @@ browse.downloadSavedTo	Сохранено в %@
 browse.downloadSavedAllTo	Сохранено объектов: %1$lld в %2$@
 macSettings.labelFormat	%@:
 macSettings.addAccount	Добавить аккаунт…
+macSettings.accountSettings	Настройки аккаунта
+macSettings.switchAccountHeader	Сменить аккаунт
 macSettings.changePassword	Изменить пароль…
 macSettings.signOut	Выйти…
 macSettings.switchAccount	Переключиться на этот аккаунт
@@ -742,27 +836,34 @@ macSettings.roleUser	Пользователь
 macSettings.status	Статус
 macSettings.statusSignedIn	Вход выполнен
 macSettings.cache	Кэш
+macSettings.cachedFiles	Кэшированные файлы
 macSettings.support	Помощь и поддержка…
 macSettings.permission	Доступ
 macSettings.icon	Значок
 menu.go	Переход
-menu.activity	Передачи
 menu.showAll	Показать все
 uploads.notifyDone	Загрузка на сервер завершена
 uploads.notifyBody#one	Загружено файлов: %lld
 uploads.notifyBody#few	Загружено файлов: %lld
 uploads.notifyBody#many	Загружено файлов: %lld
 uploads.notifyBody#other	Загружено файлов: %lld
+uploads.summary	Загружено %1$lld из %2$lld
+uploads.uploadMore	Загрузить ещё файлы
 downloadQueue.notifyDone	Загрузки завершены
 fileInfo.rowSoftware	Программа
 fileInfo.sectionVersions	Версии
 fileInfo.versionsNone	Нет более ранних версий
+fileInfo.versionsLoadFailed	Не удалось загрузить версии. Проверьте подключение и повторите попытку.
 fileInfo.versionRestore	Восстановить…
 fileInfo.restoreTitle	Восстановить эту версию?
 fileInfo.restoreMessage	Файл вернётся к состоянию на %@. Текущее содержимое сохранится как версия.
 fileInfo.restoreConfirm	Восстановить
 fileInfo.sectionSharing	Общий доступ
 fileInfo.notShared	Нет ссылок общего доступа
+fileInfo.createLink	Создать ссылку
+fileInfo.newLink	Новая ссылка
+fileInfo.versionCurrent	Текущая
+fileInfo.quickFavorite	Избранное
 fileInfo.versionActions	Действия с версией
 fileInfo.versionViewText	Показать текст
 fileInfo.versionTextTruncated	Показано только начало этой версии.
@@ -791,8 +892,6 @@ menu.copyPath	Скопировать путь
 menu.recentFolders	Недавние папки
 menu.clearRecent	Очистить меню
 common.loading	Загрузка…
-browse.quickLookUnavailable	Быстрый просмотр недоступен для этого типа файлов.
-browse.quickLookTooLarge	Этот файл слишком велик для быстрого просмотра.
 menu.zoomIn	Увеличить
 menu.zoomOut	Уменьшить
 menu.zoomToFit	По размеру окна
@@ -842,6 +941,7 @@ clientCertificate.removeMessage	NextExplorer больше не будет пре
 clientCertificate.removeConfirm	Удалить
 clientCertificate.expiredWarning	Срок действия сертификата истёк. Скорее всего, сервер его отклонит.
 clientCertificate.errorRemove	Не удалось удалить сертификат с этого устройства.
+login.clientCertificateAdded	Сертификат добавлен
 login.usingClientCertificate	Используется клиентский сертификат %@
 login.changeClientCertificate	Изменить
 login.ssoClientCertificateNote	Единый вход открывается в Safari, который не может использовать клиентский сертификат этого приложения. Войдите с паролем или установите сертификат на это устройство, чтобы пользоваться единым входом.
@@ -934,7 +1034,7 @@ shareUpload.retrySignInBody	Войдите в NextExplorer, затем снов�
 shareUpload.causeFolder	Папки нельзя отправлять. Поделитесь файлами внутри них.
 shareUpload.accountSummary	%1$@ · %2$@
 shareUpload.notificationMoreNames	ещё %lld
-unsupportedPreview.macDescription	%1$@ · %2$@\n%3$@
+unsupportedPreview.noPreview	Нет предпросмотра для файлов %@
 uploadSettings.navigationTitle	Отправки
 uploadSettings.subtitle	Настройте способ отправки файлов на сервер.
 uploadSettings.chunkedEnable	Включить загрузку по частям
@@ -992,6 +1092,7 @@ activityLog.retentionInvalid	От 1 до 3650 дней.
 activityLog.saveButton	Сохранить изменения
 activityLog.off	Журнал выключен, ничего не записывается.
 activityLog.none	Пока ничего не записано.
+activityLog.noMatches	Ничего не подходит под эти фильтры.
 activityLog.filterAction	Тип
 activityLog.anyAction	Любой тип
 activityLog.filterOutcome	Результат
@@ -1220,17 +1321,24 @@ twoFactor.shareCodesButton	Поделиться кодами
 twoFactor.turnOffButton	Выключить
 twoFactor.turnOnButton	Включить
 browse.actionAvailableOffline	Доступно офлайн
+browse.actionKeepOffline	Сохранить офлайн
 browse.actionSaveToDevice	Сохранить на устройство
 previewToolbar.saveToDevice	Сохранить на устройство
 downloadQueue.savedToPhotos	Сохранено в Фото
 downloadQueue.savedToDevice	Сохранено на устройство
 downloadQueue.photosAccessDenied	Разрешите доступ к Фото в настройках, чтобы сохранять изображения и видео.
 downloadQueue.photosSaveFailed	Не удалось добавить это в Фото.
+downloadQueue.summary	Сохранено %1$lld из %2$lld
 tab.offline	Офлайн
 offline.sectionSavedEarlier	Сохранено ранее
 offline.newFilesBadge	Новые файлы доступны офлайн
 search.onDevice	На устройстве
 search.remote	Удалённо
+search.inOtherFolders	В других папках
+search.volumes	Тома
+search.noMatchesAnywhere	Нигде нет результатов для «%@».
+search.nothingInThisFolder	В этой папке нет ничего с именем или содержимым «%@».
+search.showAllEverywhere	Показать все результаты отовсюду
 offline.tabEmpty	Пока нет ничего, что доступно офлайн. Выберите «Доступно офлайн» для файла или папки.
 offline.removeItemTitle	Убрать «%@» из доступных офлайн?
 offline.removeItemsTitle	Убрать %lld объектов из доступных офлайн?
@@ -1248,7 +1356,10 @@ shareUpload.nameLabel	Имя файла
 shareUpload.namesLabel	Имена файлов
 shareUpload.nameHint	Имя, под которым файл будет загружен. Расширение не изменится.
 spotlight.placeholder	Поиск файлов и папок
+spotlight.hintMove	Перемещение
+spotlight.hintOpen	Открыть
 trash.title	Корзина
+trash.searchPrompt	Поиск в корзине
 trash.moveToTrash	В корзину
 trash.deletePermanently	Удалить навсегда
 trash.deleteMessage#one	Объект попадёт в корзину, где удалённые объекты хранятся (дней: %lld), чтобы их можно было восстановить.
@@ -1300,6 +1411,7 @@ trash.deletedByUnknown	Неизвестно
 trash.deletedBy	Удалил: %@
 trash.restore	Восстановить
 trash.restoreTo	Восстановить в…
+trash.restoreToTitle	Восстановить в
 trash.restoreHere	Восстановить сюда
 trash.restoreFolder	Восстановить всю папку
 trash.openLocation	Открыть исходное расположение
@@ -1393,17 +1505,47 @@ shareUpload.failureTooLarge#many	%lld файлов не загружено. Со
 shareUpload.failureTooLarge#other	%lld файла не загружено. Соединение с сервером отклоняет такие большие файлы. Поделитесь ими снова, и NextExplorer отправит их по частям.
 shareUpload.startedDeferred	Сохранено для NextExplorer. Откройте приложение, чтобы загрузить большие файлы.
 menu.goToFolderPlaceholder	Документы/Отчёты
+menu.toggleSidebar	Показать или скрыть боковое меню
+menu.hideInspector	Скрыть инспектор
 emptyState.dropHintFiles	Вы также можете перетащить сюда файлы из «Файлов» или «Фото».
 emptyState.dropHintFinder	Вы также можете перетащить сюда файлы из Finder.
+login.stepServer	Сервер
+login.stepLogIn	Войти
+login.stepCode	Код
+apiTokens.badgeExpired	Истёк
+common.decrease	Уменьшить
+common.increase	Увеличить
+common.moreInfo	Подробнее
+common.retryFailed	Повторить неудачные
+common.clearFinished	Очистить завершённые
+versionedFiles.pathHeader	Путь
+versionedFiles.versionsHeader	Версии
+fileInfo.sectionSelected	Выбрано
+fileInfo.selectionFootnote	Общий доступ, версии и права показываются, когда выбран один объект.
+fileInfo.moreSelected	ещё %lld
+fileInfo.dateRange	%1$@ – %2$@
+browse.folderCount#one	%lld папка
+browse.folderCount#few	%lld папки
+browse.folderCount#many	%lld папок
+browse.folderCount#other	%lld папки
+browse.fileCount#one	%lld файл
+browse.fileCount#few	%lld файла
+browse.fileCount#many	%lld файлов
+browse.fileCount#other	%lld файла
+browse.contentSummary	%1$@, %2$@
 settings.rowDefaultSort	Сортировка по умолчанию
 settings.rowSortOrder	Порядок
-settings.defaultSortFooter	Папки, которые вы не сортировали, открываются в этом порядке. Папка, которую вы отсортировали, сохраняет свой порядок на всех устройствах, вошедших на этот сервер.
+settings.defaultSortFooter	Папки, которые вы не сортировали, открываются в этом порядке.\nПапка, которую вы отсортировали, сохраняет свой порядок на всех устройствах, вошедших на этот сервер.
 settings.sectionSecurity	Безопасность
 settings.rowRequireSignIn	Требовать вход
 lock.title	NextExplorer заблокирован
 lock.subtitle	Войдите снова, чтобы открыть файлы.
 lock.signIn	Войти
 lock.otherAccount	Это другая учётная запись. Войдите как %@, чтобы разблокировать, или выйдите.
+lock.status	Заблокировано
+lockedSettings.note	%@ заблокирован. Настройки учётной записи и сервера вернутся после повторного входа.
+lockedSettings.showLockScreen	Показать экран блокировки
+lockedSettings.accountFooter	Эта учётная запись заблокирована, и её сеанс завершён. Войдите снова на экране блокировки, чтобы увидеть её настройки и настройки сервера.
 requireSignIn.footer	Когда вы выходите из приложения, эта учётная запись блокируется, а её сеанс завершается. Для разблокировки нужен новый вход, с ключом безопасности, если вход его запрашивает.
 requireSignIn.sectionLock	Блокировка
 requireSignIn.appStart	При запуске приложения
@@ -1416,6 +1558,50 @@ requireSignIn.keepOfflineFilesFooter	Если выключено, блокиро
 shareUpload.locked	NextExplorer заблокирован. Откройте его, войдите снова и поделитесь ещё раз.
 requireSignIn.navigationTitle	Требовать вход
 requireSignIn.toggle	Требовать вход
+
+# Mac empty state guides.
+emptyGuide.goToBrowse	Перейти в Обзор
+emptyGuide.favoritesTitle	Папки в один клик
+emptyGuide.favoritesBody	Нажмите правой кнопкой на папку в Обзоре и выберите «%1$@».\nОна появится здесь, а «%2$@» даст ей своё имя, цвет и значок.
+emptyGuide.favoritesBodyTouch	Нажмите и удерживайте папку в Обзоре и выберите «%1$@».\nОна появится здесь, а «%2$@» даст ей своё имя, цвет и значок.
+emptyGuide.sharedTitle	Поделиться ссылкой
+emptyGuide.sharedBody	Нажмите правой кнопкой на файл или папку в Обзоре и выберите «%@».\nСсылка появится здесь вместе с тем, кто и до какого срока может её открыть.
+emptyGuide.sharedBodyTouch	Нажмите и удерживайте файл или папку в Обзоре и выберите «%@».\nСсылка появится здесь вместе с тем, кто и до какого срока может её открыть.
+emptyGuide.sharedWithMeTitle	С вами пока ничем не поделились
+emptyGuide.offlineTitle	Храните файлы на этом Mac
+emptyGuide.offlineTitleDevice	Храните файлы на этом устройстве
+emptyGuide.offlineBody	Нажмите правой кнопкой на любой файл или папку в Обзоре и выберите «%@».\nПапки получают новые файлы при каждой синхронизации приложения.\n\nЗагруженные файлы открываются даже без подключения.
+emptyGuide.offlineBodyTouch	Нажмите и удерживайте любой файл или папку в Обзоре и выберите «%@».\nПапки получают новые файлы при каждой синхронизации приложения.\n\nЗагруженные файлы открываются даже без подключения.
+emptyGuide.accessRulesTitle	Правил для папок пока нет
+emptyGuide.accessRulesReadOnly	«%@» позволяет открыть папку, но не менять её содержимое.
+emptyGuide.accessRulesHidden	«%@» убирает папку из всех списков и поиска.
+emptyGuide.readOnlyTitle	Эта папка только для чтения
+emptyGuide.readOnlyOpen	Добавленные сюда файлы можно будет открыть и скачать.
+emptyGuide.readOnlyOpenOnly	Добавленные сюда файлы можно будет открыть.
+emptyGuide.readOnlyLocked	Загрузка, новые папки, переименование и удаление здесь для вас отключены.
+emptyGuide.openAccessRules	Открыть %@
+settings.groupTheme	Тема
+settings.sectionFiles	Файлы
+settings.groupFileLists	Списки файлов
+settings.groupPreviews	Предпросмотр
+emptyGuide.trashTitle	Корзина пуста
+emptyGuide.trashRestore	Восстановление вернёт объект на прежнее место или в выбранную папку.
+emptyGuide.trashShareLinks	Ссылки для общего доступа не работают, пока файл здесь.\nВосстановление может вернуть их.
+emptyGuide.browseDropTitle	Перетащите файлы сюда для загрузки
+emptyGuide.browseRootUnassignedTitle	Тома не назначены.
+emptyGuide.browseRootUnassignedBody	Тома вам назначает администратор.\nСсылки, которыми с вами поделились другие, находятся в разделе «Общие».
+emptyGuide.goToShared	Перейти в Общие
+emptyGuide.browseRootNoVolumesTitle	На сервере нет томов
+emptyGuide.browseRootVolumeFolders	Каждая папка в каталоге томов сервера отображается здесь как том.
+emptyGuide.browseRootAddFolder	Добавьте туда папку на сервере, затем выберите «Обновить».
+common.minimize	Свернуть
+emptyGuide.folderMissingTitle	Этой папки здесь нет
+emptyGuide.folderMissingBody	Возможно, её переместили, переименовали или удалили, или у вас нет к ней доступа.
+emptyGuide.serverProblemTitle	На сервере возникла проблема
+emptyGuide.serverProblemBody	Сейчас не удалось открыть эту папку. Сервер может быть занят или перезапускается, поэтому повторная попытка обычно помогает.
+emptyGuide.goBack	Назад
+emptyGuide.errorCode	Ошибка %lld
+browse.serverProblemFooter	На сервере возникла проблема.
 settings.sectionFolders	Папки
 browse.actionOpenAtLaunch	Открывать при запуске
 browse.actionStopOpeningAtLaunch	Не открывать при запуске

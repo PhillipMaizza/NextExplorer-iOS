@@ -26,8 +26,8 @@ struct AccountConfirmations: ViewModifier {
     #endif
 
     private var isPromptPending: Bool {
-        store.isConfirmingSignOut || store.accountPendingRemoval != nil || store.changePassword != nil || store
-            .twoFactor != nil
+        store.isConfirmingSignOut || store.accountPendingRemoval != nil || store.accountPendingSwitch != nil
+            || store.changePassword != nil || store.twoFactor != nil
     }
 
     private var shouldShowPrompts: Bool {
@@ -78,15 +78,19 @@ struct AccountConfirmations: ViewModifier {
     func body(content: Content) -> some View {
         content
             .sheet(item: twoFactorSheet) { twoFactorStore in
-                NavigationStack {
-                    TwoFactorView(store: twoFactorStore)
-                        .toolbar {
-                            ToolbarItem(placement: .cancellationAction) {
-                                Button(L10n.Common.done) { store.send(.twoFactor(.dismiss)) }
+                #if os(macOS)
+                    MacTwoFactorSheet(store: twoFactorStore) { store.send(.twoFactor(.dismiss)) }
+                #else
+                    NavigationStack {
+                        TwoFactorView(store: twoFactorStore)
+                            .toolbar {
+                                ToolbarItem(placement: .cancellationAction) {
+                                    Button(L10n.Common.done) { store.send(.twoFactor(.dismiss)) }
+                                }
                             }
-                        }
-                }
-                .frame(minWidth: Metrics.sheetMinWidth, minHeight: Metrics.sheetMinHeight)
+                    }
+                    .frame(minWidth: Metrics.sheetMinWidth, minHeight: Metrics.sheetMinHeight)
+                #endif
             }
             .sheet(item: changePasswordSheet) { passwordStore in
                 #if os(macOS)
@@ -100,10 +104,10 @@ struct AccountConfirmations: ViewModifier {
             }
             .dsAlert(isPresented: Binding(get: { shouldShowPrompts && store.isConfirmingSignOut }, set: { _ in })) {
                 DSAlertSheet(
-                    icon: IconKit.signOut,
+                    icon: .signOut,
                     title: L10n.Settings.signOutAlertTitle,
                     message: L10n.Settings.signOutMessage,
-                    confirmTitle: L10n.Common.logOut,
+                    confirmTitle: L10n.Settings.signOutButton,
                     dismissTitle: L10n.Common.cancel,
                     role: .destructive,
                     isConfirmLoading: store.isSigningOut,
@@ -117,10 +121,10 @@ struct AccountConfirmations: ViewModifier {
                 set: { _ in }
             )) {
                 DSAlertSheet(
-                    icon: IconKit.signOut,
+                    icon: .signOut,
                     title: L10n.Settings.accountSignOutTitle,
                     message: L10n.Settings.accountSignOutMessage(store.accountPendingRemoval?.displayName ?? ""),
-                    confirmTitle: L10n.Common.logOut,
+                    confirmTitle: L10n.Settings.signOutButton,
                     dismissTitle: L10n.Common.cancel,
                     role: .destructive,
                     closeAccessibilityLabel: L10n.Common.close,
@@ -128,8 +132,24 @@ struct AccountConfirmations: ViewModifier {
                     onDismiss: { store.send(.removeAccountCancelled) }
                 )
             }
+            .dsAlert(isPresented: Binding(
+                get: { shouldShowPrompts && store.accountPendingSwitch != nil },
+                set: { _ in }
+            )) {
+                DSAlertSheet(
+                    icon: .warning,
+                    title: L10n.EditShare.discardTitle,
+                    message: L10n.TextPreview.unsavedMessage,
+                    confirmTitle: L10n.EditShare.discard,
+                    dismissTitle: L10n.EditShare.keepEditing,
+                    role: .destructive,
+                    closeAccessibilityLabel: L10n.Common.close,
+                    onConfirm: { store.send(.switchDiscardingChangesConfirmed) },
+                    onDismiss: { store.send(.switchDiscardingChangesCancelled) }
+                )
+            }
         #if os(macOS)
-            .onWindowPromptChange(of: isPromptPending) { _, isOwner in
+            .onWindowPromptChange(for: AccountConfirmations.self, of: isPromptPending) { _, isOwner in
                 isPromptOwner = isOwner
             }
         #endif

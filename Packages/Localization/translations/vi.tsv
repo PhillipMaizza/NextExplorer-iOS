@@ -3,13 +3,11 @@ common.cancel	Hủy
 common.save	Lưu
 common.edit	Sửa
 common.retry	Thử lại
-common.syncCompleted	Đã đồng bộ xong
 common.delete	Xóa
 common.remove	Gỡ
 common.clear	Xóa sạch
 common.done	Xong
 common.openSettings	Mở Cài đặt
-common.logOut	Đăng xuất
 common.close	Đóng
 common.back	Quay lại
 common.share	Chia sẻ
@@ -72,6 +70,16 @@ browse.actionGetInfo	Xem thông tin
 browse.actionPermissions	Quyền
 browse.actionRename	Đổi tên
 browse.actionExtract	Giải nén
+browse.actionExtractHere	Giải nén tại đây
+browse.actionVersions	Phiên bản
+browse.actionShowAllVersions	Hiển thị tất cả phiên bản…
+browse.downloadAsTitle	Tải xuống %lld mục dưới dạng
+browse.downloadOneArchive	Một tệp nén
+browse.downloadSeparateFiles	Các tệp riêng
+browse.downloadSeparateFilesHint	Mỗi thư mục đến dưới dạng một tệp ZIP riêng.
+browse.downloadSaveTo	Lưu vào
+browse.downloadToFilesApp	Tệp
+browse.downloadToShareSheet	Chia sẻ…
 browse.actionCompress	Nén
 browse.actionDownload	Tải xuống
 browse.actionAddToFavorites	Thêm vào Yêu thích
@@ -99,17 +107,34 @@ browse.searchNoMatchesInFolder	Không có kết quả cho “%@”.
 browse.searchEverywhere	Tìm kiếm ở mọi nơi
 browse.searchFailed	Không thể tìm kiếm. Hãy kiểm tra kết nối và thử lại.
 browse.progressExtracting	Đang giải nén…
+browse.archivePasswordTitle	Cần mật khẩu
+browse.archivePasswordMessage	Tệp nén này được bảo vệ. Nhập mật khẩu để giải nén.
+browse.archivePasswordPlaceholder	Mật khẩu tệp nén
+browse.archivePasswordInvalid	Mật khẩu không đúng, hoặc tệp nén bị hỏng.
 browse.progressCompressing	Đang nén…
 browse.offlineBannerDetail	Đang hiển thị bản sao đã lưu từ %@
 browse.actionCopy	Sao chép
-browse.destinationPickerMoveTitle	Di chuyển đến…
+browse.destinationPickerMoveTitle	Di chuyển đến
 browse.destinationPickerConfirmMove	Di chuyển vào đây
+browse.destinationPickerCopyTitle	Sao chép đến
+browse.destinationPickerConfirmCopy	Sao chép vào đây
+browse.actionMoveTo	Di chuyển đến…
+browse.actionCopyTo	Sao chép đến…
 browse.destinationPickerNoFolders	Không có thư mục nào ở đây
 browse.destinationPickerLoadFailed	Không thể tải các thư mục.
+browse.destinationPickerMoveItems#other	Di chuyển %lld mục
+browse.destinationPickerCopyItems#other	Sao chép %lld mục
+browse.destinationPickerLocations	Vị trí
+browse.destinationPickerInto	Vào %@
+browse.destinationPickerAlreadyThere	Đã ở trong %@
+browse.destinationPickerIntoItself	Không thể đặt thư mục vào chính nó
+browse.destinationPickerNoRights	Bạn không thể thêm các mục này vào đây
+browse.destinationPickerChooseFolder	Chọn thư mục
 browse.actionMove	Di chuyển
 browse.actionPaste	Dán
 browse.actionPasteCount	Dán %lld mục
 browse.actionPasteHere	Dán vào đây
+browse.actionPasteIntoFolder	Dán vào thư mục
 browse.actionClearClipboard	Xóa bộ nhớ tạm
 browse.clipboardCopiedOne	Đã sao chép %@
 browse.clipboardCopiedMany	Đã sao chép %lld mục
@@ -138,6 +163,12 @@ favorites.editIconOutline	Viền
 favorites.editIconSolid	Đặc
 favorites.editColorLabel	Màu
 favorites.editColorDefault	Mặc định
+favorites.editColorRed	Đỏ
+favorites.editColorOrange	Cam
+favorites.editColorYellow	Vàng
+favorites.editColorGreen	Xanh lá
+favorites.editColorBlue	Xanh dương
+favorites.editColorPurple	Tím
 favorites.editSave	Lưu
 favorites.reorderFailed	Không thể lưu thứ tự mới.
 favorites.removeConfirm#other	Xóa %lld mục yêu thích?
@@ -156,6 +187,7 @@ downloads.errorMissing	Không còn tìm thấy tệp đó.
 downloads.errorGeneric	Không thể hoàn tất thao tác đó.
 unsupportedPreview.genericType	Tệp
 unsupportedPreview.cannotOpen	Ứng dụng này không thể mở loại tệp này.
+unsupportedPreview.noPreview	Không có bản xem trước cho tệp %@
 uploads.navigationTitle	Tải lên
 uploads.menuTitle	Tải lên
 uploads.actionUploadFromFiles	Tải lên từ Tệp
@@ -163,7 +195,7 @@ uploads.actionUploadFromPhotos	Tải lên từ Thư viện
 uploads.actionTakePhoto	Chụp ảnh hoặc quay video
 uploads.cameraDeniedTitle	Cần quyền truy cập camera
 uploads.cameraDeniedMessage	Hãy cho phép truy cập camera trong Cài đặt để chụp ảnh hoặc quay video.
-uploads.destinationTitle	Tải lên vào…
+uploads.destinationTitle	Tải lên vào
 uploads.destinationConfirm	Tải lên đây
 uploads.reviewTitleOne	Tải lên 1 tệp
 uploads.reviewTitleMany	Tải lên %lld tệp
@@ -195,6 +227,7 @@ uploads.cancelAll	Hủy tất cả lượt tải lên
 shared.navigationTitle	Đã chia sẻ
 shared.segmentByMe	Bởi tôi
 shared.segmentWithMe	Với tôi
+shared.sharedWithMe	Được chia sẻ với tôi
 shared.sectionExpired	Đã hết hạn
 shared.filterAll	Tất cả
 shared.filterAnyone	Bất kỳ ai
@@ -241,6 +274,27 @@ shared.badgeExpired	đã hết hạn
 shared.emptyByMe	Hãy chia sẻ một tệp hoặc thư mục để xem liên kết của nó ở đây.
 shared.emptyWithMe	Các liên kết người khác chia sẻ với bạn sẽ hiển thị ở đây.
 shared.noSearchMatches	Không có mục chia sẻ nào khớp với “%@”.
+shared.noSearchMatchesFiltered	Không có mục nào ở đây khớp với “%@”. Chọn Tất cả để tìm trong mọi liên kết.
+shared.searchPrompt	Tìm mục chia sẻ
+shared.deleteLink	Xóa liên kết
+shared.links	Liên kết
+shared.quotedLabel	“%@”
+shared.limit	Giới hạn
+shared.link	Liên kết
+shared.direct	Trực tiếp
+shared.directDownloadLink	Liên kết tải xuống trực tiếp
+shared.directHint	Bỏ qua trang chia sẻ. Dùng để nhúng tệp hoặc dùng trong script.
+shared.directOpen	Mở trong trình duyệt
+shared.directOpenDetail	Hiển thị nếu trình duyệt mở được, nếu không thì tải xuống
+shared.directDownloadDetail	Luôn lưu tệp
+shared.directRawDetail	Byte thô, cho script và nhúng
+shared.directZip	Tải xuống ZIP
+shared.directZipDetail	Toàn bộ thư mục trong một tệp ZIP
+shared.linkExpires	Liên kết hết hạn
+shared.tomorrow	Ngày mai
+shared.inSevenDays	Sau 7 ngày
+shared.inThirtyDays	Sau 30 ngày
+shared.endsOn	Kết thúc %@
 shared.deleteTitle	Xóa liên kết chia sẻ?
 shared.deleteMessage	Liên kết sẽ ngừng hoạt động ngay lập tức. Bản thân tệp hoặc thư mục không bị ảnh hưởng.
 shared.sharedByUnknown	Ai đó
@@ -249,16 +303,14 @@ shared.metaSharedBy	Chia sẻ bởi
 shared.metaSharedWith	Chia sẻ với
 shared.anyoneWithLink	Bất kỳ ai có liên kết
 shared.actionShareLink	Liên kết chia sẻ
-shared.actionFolderLink	Liên kết thư mục
-shared.actionFileLink	Liên kết tệp
 shared.copiedShareLink	Đã sao chép liên kết chia sẻ
 shared.copiedFolderZip	Đã sao chép liên kết ZIP của thư mục
 shared.copiedDirectFile	Đã sao chép liên kết trực tiếp của tệp
 createShare.title	Tạo liên kết chia sẻ
 createShare.titleCreated	Đã tạo chia sẻ
 createShare.sectionLabel	Nhãn
-createShare.sectionAccessMode	Chế độ truy cập
 createShare.sectionWhoCanAccess	Ai có thể truy cập
+createShare.addPeople	Thêm người
 createShare.sectionShareLink	Liên kết chia sẻ
 createShare.togglePasswordProtect	Bảo vệ bằng mật khẩu
 createShare.toggleSetExpiration	Đặt ngày hết hạn
@@ -278,6 +330,23 @@ createShare.summaryPasswordProtected	Được bảo vệ
 createShare.summaryExpires	Hết hạn
 createShare.summarySpecificPeople	Những người cụ thể
 createShare.errorPastExpiration	Hãy chọn một ngày hết hạn trong tương lai.
+createShare.peopleCan	Mọi người có thể
+createShare.accessViewOnly	Chỉ xem
+createShare.accessViewOnlyHint	Mở và đọc. Không sao chép.
+createShare.accessCanDownload	Tải xuống
+createShare.accessCanDownloadHint	Mở và tải xuống.
+createShare.accessCanEdit	Chỉnh sửa
+createShare.accessCanEditHint	Mở, thay đổi, thêm và xóa tệp.
+createShare.accessCanEditFileHint	Mở, tải xuống và thay đổi tệp.
+createShare.accessCustomHint	Chọn từng quyền.
+createShare.permissionDelete	Xóa tệp
+createShare.permissionCreateFolders	Tạo thư mục
+createShare.permissionCreateFiles	Tạo tệp
+createShare.permissionUpload	Tải lên tệp và thư mục
+createShare.versionsVisible	Hiện các phiên bản tệp
+createShare.versionsVisibleHint	Người dùng chia sẻ này thấy các phiên bản trước của tệp và có thể khôi phục nếu được phép chỉnh sửa.
+createShare.versionsDownload	Tải xuống phiên bản
+createShare.passwordAnyoneOnly	Chỉ dành cho Bất kỳ ai có liên kết. Những người bạn chọn sẽ đăng nhập thay vào đó.
 editShare.title	Sửa liên kết chia sẻ
 editShare.save	Lưu thay đổi
 editShare.passwordKeepHint	Để trống để giữ mật khẩu hiện tại
@@ -285,9 +354,6 @@ editShare.saved	Đã lưu thay đổi
 editShare.custom	Tùy chỉnh
 editShare.neverFooter	Liên kết hoạt động cho đến khi bạn xóa.
 editShare.usersHint	Chỉ những người bạn chọn, sau khi đăng nhập.
-editShare.readOnlyHint	Mọi người có thể mở và tải xuống.
-editShare.readWriteHint	Mọi người cũng có thể tải lên, đổi tên và xóa bên trong.
-editShare.readWriteFileHint	Mọi người cũng có thể chỉnh sửa tệp.
 editShare.discardTitle	Bỏ thay đổi?
 editShare.discardMessage	Các chỉnh sửa liên kết này chưa được lưu.
 editShare.discard	Bỏ
@@ -358,6 +424,7 @@ activityLog.retentionInvalid	Từ 1 đến 3650 ngày.
 activityLog.saveButton	Lưu thay đổi
 activityLog.off	Nhật ký đang tắt nên không có gì được ghi lại.
 activityLog.none	Chưa ghi lại gì.
+activityLog.noMatches	Không có gì khớp với các bộ lọc này.
 activityLog.filterAction	Loại
 activityLog.anyAction	Mọi loại
 activityLog.filterOutcome	Kết quả
@@ -503,6 +570,7 @@ accessRules.permissionHidden	Ẩn
 accessRules.remove	Gỡ
 accessRules.unavailable	Quy tắc truy cập chỉ dành cho quản trị viên.
 accessRules.saveButton	Lưu thay đổi
+settings.changesSaved	Đã lưu thay đổi
 settings.rowThumbnails	Ảnh thu nhỏ
 settings.rowAccessRules	Quy tắc truy cập thư mục
 settings.navigationTitle	Cài đặt
@@ -543,7 +611,7 @@ settings.removeAllDownloadsConfirm	Xóa tất cả
 settings.removeAllDownloadsMessage	Thao tác này xóa mọi tệp đã tải xuống khỏi thiết bị này. Chúng vẫn còn trên máy chủ.
 settings.clearCacheTitle	Xóa bộ nhớ đệm?
 settings.clearCacheConfirm	Xóa sạch
-settings.clearCacheMessage	Thao tác này xóa bản xem trước, ảnh thu nhỏ và danh sách thư mục đã lưu dùng khi ngoại tuyến. Không ảnh hưởng đến máy chủ.
+settings.clearCacheMessage	Thao tác này xóa bản xem trước, ảnh thu nhỏ và danh sách thư mục đã lưu của tài khoản này dùng khi ngoại tuyến. Không ảnh hưởng đến tài khoản khác và máy chủ.
 settings.signOutAlertTitle	Đăng xuất?
 settings.signOutMessage	Bạn sẽ cần đăng nhập lại để truy cập tệp. Bản xem trước, ảnh thu nhỏ và danh sách thư mục đã lưu trên thiết bị này sẽ bị xóa.
 settings.signOutButton	Đăng xuất
@@ -580,6 +648,10 @@ fileInfo.rowSize	Kích thước
 fileInfo.rowLocation	Vị trí
 fileInfo.rowDateModified	Ngày sửa đổi
 fileInfo.rowDateCreated	Ngày tạo
+fileInfo.rowContains	Chứa
+fileInfo.rowWhere	Vị trí
+fileInfo.rowModified	Đã sửa đổi
+fileInfo.rowCreated	Đã tạo
 fileInfo.rowFiles	Tệp
 fileInfo.rowFolders	Thư mục
 fileInfo.rowTotalSize	Tổng kích thước
@@ -592,6 +664,7 @@ fileInfo.rowDateTaken	Ngày chụp
 fileInfo.rowDuration	Thời lượng
 fileInfo.partialScan	Đếm theo quét một phần: thư mục này rất lớn.
 permissions.title	Quyền
+permissions.titleFor	Quyền của “%@”
 permissions.sectionMode	Chế độ
 permissions.numericLabel	Dạng số
 permissions.applyToEnclosed	Áp dụng cho các mục bên trong
@@ -607,11 +680,21 @@ permissions.scopeOthers	Người khác
 permissions.rightRead	Đọc
 permissions.rightWrite	Ghi
 permissions.rightExecute	Thực thi
+permissions.rightOpen	Mở
+permissions.rightRun	Chạy
+permissions.scopeEveryone	Mọi người
 archive.emptyFolder	Thư mục này trống.
+archive.unreadable	Tệp nén này trống hoặc không thể đọc được.
 archive.openFailed	Không thể mở tệp này.
 archive.openArchiveFailed	Không thể mở tệp lưu trữ này.
 archive.entryTooLarge	Mục này quá lớn để mở.
+archive.passwordProtected	Tệp nén này được bảo vệ bằng mật khẩu.
+archive.tooManyEntries	Tệp nén này chứa quá nhiều mục để mở.
+archive.entryEncrypted	Tệp này đã được mã hóa và không thể xem trước.
 gallery.loadFailed	Không thể tải ảnh này.
+gallery.loadFailedTitle	Không thể tải %@
+gallery.decodeFailed	Tệp có thể bị hỏng hoặc ở định dạng mà máy Mac này không đọc được.
+gallery.checkConnection	Kiểm tra kết nối rồi thử lại.
 textPreview.saved	Đã lưu
 textPreview.loadFailed	Không thể tải tệp này. Hãy kiểm tra kết nối và thử lại.
 textPreview.unsavedTitle	Lưu thay đổi cho “%@”?
@@ -724,9 +807,10 @@ login.hidePassword	Ẩn mật khẩu
 login.submit	Đăng nhập
 login.plaintextWarning	Kết nối này không được mã hóa. Mật khẩu và phiên của bạn được gửi dạng văn bản thuần qua mạng nội bộ.
 error.sessionExpired	Phiên của bạn đã hết hạn. Hãy đăng nhập lại.
+error.accountsSignedOut	Đã đăng xuất khỏi %@. Đăng nhập lại bằng Thêm tài khoản.
 error.rateLimited	Quá nhiều yêu cầu. Hãy thử lại sau ít phút.
 error.network	Không thể kết nối đến máy chủ.
-error.offline	Bạn đang ngoại tuyến. Hãy kết nối internet và thử lại.
+error.offline	Không thể kết nối tới máy chủ. Hãy kiểm tra kết nối và thử lại.
 error.decoding	Máy chủ phản hồi bất ngờ.
 error.server	Lỗi máy chủ (%lld).
 error.forbidden	Bạn không có quyền thực hiện thao tác đó.
@@ -821,6 +905,7 @@ login.errorUnexpectedResponse	Phản hồi bất ngờ từ máy chủ.
 login.errorKeychain	Không thể lưu phiên của bạn trên thiết bị này.
 login.errorRateLimited	Quá nhiều lần thử. Vui lòng đợi vài phút rồi thử lại.
 login.ssoButton	Đăng nhập bằng SSO
+login.ssoOnlyNote	Máy chủ này dùng đăng nhập một lần. Bạn đăng nhập bằng tài khoản tổ chức trong một cửa sổ an toàn.
 login.orDivider	hoặc
 login.errorSso	Đăng nhập một lần chưa hoàn tất. Vui lòng thử lại.
 login.errorNoAuthMethods	Máy chủ này chưa bật phương thức đăng nhập nào.
@@ -868,6 +953,10 @@ tipJar.toastThanks	Cảm ơn bạn đã ủng hộ dự án! 🙏
 tipJar.errorLoad	Không thể tải các tùy chọn ủng hộ. Vui lòng thử lại.
 tipJar.errorPurchase	Giao dịch không thành công. Vui lòng thử lại.
 tipJar.pending	Đang chờ phê duyệt. Bạn sẽ bị tính phí sau khi được phê duyệt.
+tipJar.mostPopular	Phổ biến nhất
+tipJar.noteCoffee	Tiếp sức cho một buổi chiều sửa lỗi
+tipJar.noteCake	Giúp ra mắt tính năng tiếp theo
+tipJar.noteGenerous	Giữ NextExplorer miễn phí cho mọi người
 offline.sectionTitle	Ngoại tuyến
 offline.settingsRow	Tải tệp để dùng ngoại tuyến
 offline.footnote	Các tệp đã tải xuống vẫn mở được khi không có kết nối.
@@ -917,10 +1006,6 @@ browse.clipboardCutMany	%lld mục sẵn sàng để di chuyển
 menu.enclosingFolder	Thư mục chứa
 common.more	Thêm
 openWith.print	In…
-menu.newWindow	Cửa sổ mới
-menu.newTab	Tab mới
-browse.actionOpenInNewWindow	Mở trong cửa sổ mới
-browse.actionOpenInNewTab	Mở trong tab mới
 select.slideTipTitle	Trượt để chọn
 select.slideTipMessage	Trượt ngón tay ngang qua các mục để chọn nhiều mục cùng lúc.
 settings.rowAppearance	Giao diện
@@ -929,6 +1014,9 @@ appearance.light	Sáng
 appearance.dark	Tối
 browse.myFiles	Tệp của tôi
 browse.myFilesSubtitle	Chỉ mình bạn thấy
+browse.noValue	--
+browse.today	Hôm nay
+browse.yesterday	Hôm qua
 downloadQueue.navigationTitle	Hàng đợi tải xuống
 downloadQueue.emptyList	Không có tệp nào đang tải xuống.
 downloadQueue.statusSaved	Đã lưu
@@ -943,6 +1031,8 @@ downloadQueue.bytesOf	%1$@ trên %2$@
 downloadQueue.timeLeft	Còn %@
 browse.sectionPersonal	Cá nhân
 macSettings.addAccount	Thêm tài khoản…
+macSettings.accountSettings	Cài đặt tài khoản
+macSettings.switchAccountHeader	Chuyển tài khoản
 macSettings.changePassword	Đổi mật khẩu…
 macSettings.signOut	Đăng xuất…
 macSettings.switchAccount	Chuyển sang tài khoản này
@@ -954,24 +1044,31 @@ macSettings.roleUser	Người dùng
 macSettings.status	Trạng thái
 macSettings.statusSignedIn	Đã đăng nhập
 macSettings.cache	Bộ nhớ đệm
+macSettings.cachedFiles	Tệp đã lưu bộ nhớ đệm
 macSettings.support	Trợ giúp và hỗ trợ…
 macSettings.permission	Quyền
 macSettings.icon	Biểu tượng
 menu.go	Đi tới
-menu.activity	Chuyển tệp
 menu.showAll	Hiện tất cả
 uploads.notifyDone	Tải lên hoàn tất
 uploads.notifyBody#other	Đã tải lên %lld tệp
+uploads.summary	Đã tải lên %1$lld/%2$lld
+uploads.uploadMore	Tải lên thêm tệp
 downloadQueue.notifyDone	Tải xuống hoàn tất
 fileInfo.rowSoftware	Phần mềm
 fileInfo.sectionVersions	Phiên bản
 fileInfo.versionsNone	Không có phiên bản trước
+fileInfo.versionsLoadFailed	Không thể tải các phiên bản. Hãy kiểm tra kết nối và thử lại.
 fileInfo.versionRestore	Khôi phục…
 fileInfo.restoreTitle	Khôi phục phiên bản này?
 fileInfo.restoreMessage	Tệp sẽ quay về như lúc %@. Nội dung hiện tại được giữ lại thành một phiên bản.
 fileInfo.restoreConfirm	Khôi phục
 fileInfo.sectionSharing	Chia sẻ
 fileInfo.notShared	Không có liên kết chia sẻ
+fileInfo.createLink	Tạo liên kết
+fileInfo.newLink	Liên kết mới
+fileInfo.versionCurrent	Hiện tại
+fileInfo.quickFavorite	Yêu thích
 fileInfo.versionActions	Thao tác phiên bản
 fileInfo.versionDownload	Tải xuống…
 fileInfo.versionSaveCopy	Lưu thành bản sao
@@ -994,14 +1091,14 @@ menu.copyPath	Sao chép đường dẫn
 menu.recentFolders	Thư mục gần đây
 menu.clearRecent	Xóa menu
 common.loading	Đang tải…
-browse.quickLookUnavailable	Quick Look không khả dụng cho loại tệp này.
-browse.quickLookTooLarge	Tệp này quá lớn đối với Quick Look.
 menu.zoomIn	Phóng to
 menu.zoomOut	Thu nhỏ
 menu.zoomToFit	Vừa khít
 menu.quitTransfersTitle	Thoát NextExplorer?
 menu.quitTransfersMessage	Các lượt tải lên hoặc tải xuống vẫn đang diễn ra. Thoát bây giờ sẽ dừng chúng.
 menu.quitTransfersConfirm	Thoát
+menu.toggleSidebar	Hiện hoặc ẩn thanh bên
+menu.hideInspector	Ẩn trình kiểm tra
 media.play	Phát
 media.pause	Tạm dừng
 media.position	Vị trí phát
@@ -1035,6 +1132,7 @@ login.addClientCertificate	Thêm chứng chỉ
 login.manageClientCertificate	Quản lý chứng chỉ
 settings.clientCertificate	Chứng chỉ máy khách
 settings.clientCertificateNone	Không có
+login.clientCertificateAdded	Đã thêm chứng chỉ
 login.usingClientCertificate	Đang dùng chứng chỉ máy khách %@
 login.changeClientCertificate	Thay đổi
 login.ssoClientCertificateNote	Đăng nhập một lần mở trong Safari, vốn không dùng được chứng chỉ máy khách của ứng dụng này. Hãy đăng nhập bằng mật khẩu, hoặc cài chứng chỉ trên thiết bị này để dùng đăng nhập một lần.
@@ -1112,17 +1210,24 @@ trashSettings.environmentNote	Giá trị mặc định lấy từ TRASH_ENABLED,
 trashSettings.versionsEnvironmentNote	Giá trị mặc định lấy từ VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE và VERSIONS_SESSION_CHECKPOINT_MINUTES.
 versionedFiles.refresh	Làm mới
 browse.actionAvailableOffline	Có sẵn ngoại tuyến
+browse.actionKeepOffline	Giữ ngoại tuyến
 browse.actionSaveToDevice	Lưu vào thiết bị
 previewToolbar.saveToDevice	Lưu vào thiết bị
 downloadQueue.savedToPhotos	Đã lưu vào Ảnh
 downloadQueue.savedToDevice	Đã lưu vào thiết bị của bạn
 downloadQueue.photosAccessDenied	Cho phép truy cập Ảnh trong Cài đặt để lưu hình ảnh và video.
 downloadQueue.photosSaveFailed	Không thể thêm mục này vào Ảnh.
+downloadQueue.summary	Đã lưu %1$lld/%2$lld
 tab.offline	Ngoại tuyến
 offline.sectionSavedEarlier	Đã lưu trước đây
 offline.newFilesBadge	Có tệp mới dùng ngoại tuyến
 search.onDevice	Trên thiết bị
 search.remote	Từ xa
+search.inOtherFolders	Trong thư mục khác
+search.volumes	Volume
+search.noMatchesAnywhere	Không có kết quả nào ở bất kỳ đâu cho “%@”.
+search.nothingInThisFolder	Không có gì trong thư mục này có tên hoặc chứa “%@”.
+search.showAllEverywhere	Hiển thị tất cả kết quả ở mọi nơi
 offline.tabEmpty	Chưa có gì khả dụng ngoại tuyến. Chọn “Có sẵn ngoại tuyến” trên một tệp hoặc thư mục.
 offline.removeItemTitle	Xóa “%@” khỏi mục có sẵn ngoại tuyến?
 offline.removeItemsTitle	Xóa %lld mục khỏi mục có sẵn ngoại tuyến?
@@ -1140,7 +1245,10 @@ shareUpload.nameLabel	Tên tệp
 shareUpload.namesLabel	Tên tệp
 shareUpload.nameHint	Tên dùng khi tải tệp lên. Phần mở rộng giữ nguyên.
 spotlight.placeholder	Tìm tệp và thư mục
+spotlight.hintMove	Di chuyển
+spotlight.hintOpen	Mở
 trash.title	Thùng rác
+trash.searchPrompt	Tìm trong thùng rác
 trash.moveToTrash	Chuyển vào thùng rác
 trash.deletePermanently	Xóa vĩnh viễn
 trash.deleteMessage#other	Mục sẽ vào thùng rác, nơi giữ các mục đã xóa trong %lld ngày để có thể khôi phục.
@@ -1174,6 +1282,7 @@ trash.deletedByUnknown	Không xác định
 trash.deletedBy	Người xóa: %@
 trash.restore	Khôi phục
 trash.restoreTo	Khôi phục vào…
+trash.restoreToTitle	Khôi phục vào
 trash.restoreHere	Khôi phục tại đây
 trash.restoreFolder	Khôi phục cả thư mục
 trash.openLocation	Mở vị trí ban đầu
@@ -1218,15 +1327,37 @@ trash.columnDeletedOn	Ngày xóa
 trash.columnRemoved	Xóa vĩnh viễn
 emptyState.dropHintFiles	Bạn cũng có thể kéo tệp vào đây từ Tệp hoặc Ảnh.
 emptyState.dropHintFinder	Bạn cũng có thể kéo tệp vào đây từ Finder.
+login.stepServer	Máy chủ
+login.stepLogIn	Đăng nhập
+login.stepCode	Mã
+apiTokens.badgeExpired	Đã hết hạn
+common.decrease	Giảm
+common.increase	Tăng
+common.moreInfo	Thêm thông tin
+common.retryFailed	Thử lại mục lỗi
+common.clearFinished	Xóa mục đã xong
+versionedFiles.pathHeader	Đường dẫn
+versionedFiles.versionsHeader	Phiên bản
+fileInfo.sectionSelected	Đã chọn
+fileInfo.selectionFootnote	Chia sẻ, phiên bản và quyền được hiển thị khi chọn một mục.
+fileInfo.moreSelected	Thêm %lld
+fileInfo.dateRange	%1$@ – %2$@
+browse.folderCount#other	%lld thư mục
+browse.fileCount#other	%lld tệp
+browse.contentSummary	%1$@, %2$@
 settings.rowDefaultSort	Sắp xếp mặc định
 settings.rowSortOrder	Thứ tự
-settings.defaultSortFooter	Các thư mục bạn chưa sắp xếp sẽ mở theo thứ tự này. Thư mục bạn sắp xếp giữ thứ tự riêng trên mọi thiết bị đăng nhập vào máy chủ này.
+settings.defaultSortFooter	Các thư mục bạn chưa sắp xếp sẽ mở theo thứ tự này.\nThư mục bạn sắp xếp giữ thứ tự riêng trên mọi thiết bị đăng nhập vào máy chủ này.
 settings.sectionSecurity	Bảo mật
 settings.rowRequireSignIn	Yêu cầu đăng nhập
 lock.title	NextExplorer đã khóa
 lock.subtitle	Đăng nhập lại để mở tệp của bạn.
 lock.signIn	Đăng nhập
 lock.otherAccount	Đó là tài khoản khác. Đăng nhập bằng %@ để mở khóa, hoặc đăng xuất.
+lock.status	Đã khóa
+lockedSettings.note	%@ đang bị khóa. Cài đặt tài khoản và máy chủ sẽ trở lại sau khi bạn đăng nhập lại.
+lockedSettings.showLockScreen	Hiện màn hình khóa
+lockedSettings.accountFooter	Tài khoản này đang bị khóa và phiên đã kết thúc. Đăng nhập lại từ màn hình khóa để xem cài đặt của tài khoản và máy chủ.
 requireSignIn.footer	Khi bạn rời ứng dụng, tài khoản này sẽ bị khóa và phiên của nó kết thúc. Mở khóa cần đăng nhập lại, kèm khóa bảo mật nếu việc đăng nhập yêu cầu.
 requireSignIn.sectionLock	Khóa
 requireSignIn.appStart	Khi khởi động ứng dụng
@@ -1239,6 +1370,50 @@ requireSignIn.keepOfflineFilesFooter	Khi tắt, việc khóa cũng xóa tệp ng
 shareUpload.locked	NextExplorer đã khóa. Mở ứng dụng, đăng nhập lại rồi chia sẻ lại.
 requireSignIn.navigationTitle	Yêu cầu đăng nhập
 requireSignIn.toggle	Yêu cầu đăng nhập
+
+# Mac empty state guides.
+emptyGuide.goToBrowse	Đi tới Duyệt
+emptyGuide.favoritesTitle	Thư mục chỉ cách một cú nhấp
+emptyGuide.favoritesBody	Nhấp chuột phải vào một thư mục trong Duyệt và chọn “%1$@”.\nThư mục sẽ hiện ở đây, và “%2$@” cho nó tên, màu và biểu tượng riêng.
+emptyGuide.favoritesBodyTouch	Chạm và giữ một thư mục trong Duyệt và chọn “%1$@”.\nThư mục sẽ hiện ở đây, và “%2$@” cho nó tên, màu và biểu tượng riêng.
+emptyGuide.sharedTitle	Chia sẻ bằng liên kết
+emptyGuide.sharedBody	Nhấp chuột phải vào tệp hoặc thư mục trong Duyệt và chọn “%@”.\nLiên kết hiện ở đây, kèm ai có thể mở và đến khi nào.
+emptyGuide.sharedBodyTouch	Chạm và giữ tệp hoặc thư mục trong Duyệt và chọn “%@”.\nLiên kết hiện ở đây, kèm ai có thể mở và đến khi nào.
+emptyGuide.sharedWithMeTitle	Chưa có gì được chia sẻ với bạn
+emptyGuide.offlineTitle	Giữ tệp trên máy Mac này
+emptyGuide.offlineTitleDevice	Giữ tệp trên thiết bị này
+emptyGuide.offlineBody	Nhấp chuột phải vào bất kỳ tệp hoặc thư mục nào trong Duyệt và chọn “%@”.\nThư mục nhận tệp mới mỗi lần ứng dụng đồng bộ.\n\nCác tệp đã tải xuống vẫn mở được khi không có kết nối.
+emptyGuide.offlineBodyTouch	Chạm và giữ bất kỳ tệp hoặc thư mục nào trong Duyệt và chọn “%@”.\nThư mục nhận tệp mới mỗi lần ứng dụng đồng bộ.\n\nCác tệp đã tải xuống vẫn mở được khi không có kết nối.
+emptyGuide.accessRulesTitle	Chưa có quy tắc thư mục
+emptyGuide.accessRulesReadOnly	%@ cho phép mở thư mục nhưng không thay đổi nội dung.
+emptyGuide.accessRulesHidden	%@ sẽ đưa thư mục ra khỏi mọi danh sách và tìm kiếm.
+emptyGuide.readOnlyTitle	Thư mục này chỉ đọc
+emptyGuide.readOnlyOpen	Tệp được thêm vào đây sẽ hiện để bạn mở và tải xuống.
+emptyGuide.readOnlyOpenOnly	Tệp được thêm vào đây sẽ hiện để bạn mở.
+emptyGuide.readOnlyLocked	Tải lên, tạo thư mục, đổi tên và xóa đã tắt với bạn ở đây.
+emptyGuide.openAccessRules	Mở %@
+settings.groupTheme	Chủ đề
+settings.sectionFiles	Tệp
+settings.groupFileLists	Danh sách tệp
+settings.groupPreviews	Bản xem trước
+emptyGuide.trashTitle	Thùng rác trống
+emptyGuide.trashRestore	Khôi phục đưa mục về chỗ cũ, hoặc vào bất kỳ thư mục nào bạn chọn.
+emptyGuide.trashShareLinks	Liên kết chia sẻ ngừng hoạt động khi tệp nằm ở đây.\nKhôi phục có thể đưa chúng trở lại.
+emptyGuide.browseDropTitle	Thả tệp vào đây để tải lên
+emptyGuide.browseRootUnassignedTitle	Chưa gán volume nào.
+emptyGuide.browseRootUnassignedBody	Quản trị viên sẽ gán volume cho bạn.\nLiên kết người khác chia sẻ với bạn nằm trong Đã chia sẻ.
+emptyGuide.goToShared	Đi tới Đã chia sẻ
+emptyGuide.browseRootNoVolumesTitle	Máy chủ không có volume nào
+emptyGuide.browseRootVolumeFolders	Mỗi thư mục trong thư mục volume của máy chủ hiển thị ở đây dưới dạng một volume.
+emptyGuide.browseRootAddFolder	Thêm một thư mục ở đó trên máy chủ, rồi chọn Làm mới.
+common.minimize	Thu nhỏ
+emptyGuide.folderMissingTitle	Thư mục này không có ở đây
+emptyGuide.folderMissingBody	Có thể thư mục đã bị di chuyển, đổi tên hoặc xóa, hoặc bạn không có quyền truy cập.
+emptyGuide.serverProblemTitle	Máy chủ gặp sự cố
+emptyGuide.serverProblemBody	Không thể mở thư mục này lúc này. Máy chủ có thể đang bận hoặc đang khởi động lại, nên thử lại thường sẽ được.
+emptyGuide.goBack	Quay lại
+emptyGuide.errorCode	Lỗi %lld
+browse.serverProblemFooter	Máy chủ gặp sự cố.
 settings.sectionFolders	Thư mục
 browse.actionOpenAtLaunch	Mở khi khởi chạy
 browse.actionStopOpeningAtLaunch	Ngừng mở khi khởi chạy

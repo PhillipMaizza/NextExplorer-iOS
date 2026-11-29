@@ -9,6 +9,11 @@ private enum Constants {
     static let verticalPadding: CGFloat = .space24
 }
 
+enum NameInputRule {
+    case fileName
+    case versionLabel
+}
+
 /// A one field name entry sheet shared by "Create Folder", "Create File" and "Rename": a `DSDynamicHeightSheet`
 /// with a single text field and a confirm button, sizing to its own content. The draft lives
 /// in this view's own `@State` rather than the store: a `TextField` bound through a TCA
@@ -23,10 +28,13 @@ struct NameInputSheet: View {
     /// A rule on top of the file name rules, such as "an extension the editor opens" for a new
     /// file: returns why the trimmed name can't be used, or `nil`.
     let additionalRule: ((String) -> String?)?
+    let hint: String?
     let shouldCapitalizeWords: Bool
+    let rule: NameInputRule
     let onConfirm: (String) -> Void
     let onCancel: () -> Void
 
+    private let isRenaming: Bool
     @State private var name: String
     @FocusState private var isFieldFocused: Bool
 
@@ -38,7 +46,9 @@ struct NameInputSheet: View {
         initialName: String = "",
         isBusy: Bool,
         additionalRule: ((String) -> String?)? = nil,
+        hint: String? = nil,
         shouldCapitalizeWords: Bool = true,
+        rule: NameInputRule = .fileName,
         onConfirm: @escaping (String) -> Void,
         onCancel: @escaping () -> Void
     ) {
@@ -48,9 +58,12 @@ struct NameInputSheet: View {
         self.confirmTitle = confirmTitle
         self.isBusy = isBusy
         self.additionalRule = additionalRule
+        self.hint = hint
         self.shouldCapitalizeWords = shouldCapitalizeWords
+        self.rule = rule
         self.onConfirm = onConfirm
         self.onCancel = onCancel
+        isRenaming = !initialName.isEmpty
         _name = State(initialValue: initialName)
     }
 
@@ -60,14 +73,26 @@ struct NameInputSheet: View {
 
     /// Inline reason the current name can't be used (a path separator, a reserved name), or `nil`.
     private var validationError: String? {
+        guard rule == .fileName else { return nil }
         if let error = FileNameValidation.errorMessage(forTrimmed: trimmedName) {
             return error
         }
-        return trimmedName.isEmpty ? nil : additionalRule?(trimmedName)
+        if trimmedName.isEmpty {
+            return isRenaming ? L10n.Favorites.editNameErrorEmpty : nil
+        }
+        return additionalRule?(trimmedName)
     }
 
     private var canSubmit: Bool {
-        FileNameValidation.isAcceptable(trimmed: trimmedName) && additionalRule?(trimmedName) == nil
+        guard rule == .fileName else { return true }
+        return FileNameValidation.isAcceptable(trimmed: trimmedName) && additionalRule?(trimmedName) == nil
+    }
+
+    private var nameBinding: Binding<String> {
+        Binding(
+            get: { name },
+            set: { name = rule == .versionLabel ? FileVersion.cappedLabel($0) : $0 }
+        )
     }
 
     var body: some View {
@@ -89,12 +114,19 @@ struct NameInputSheet: View {
                 onCancel: onCancel,
                 onConfirm: submit
             ) {
-                TextField(placeholder, text: $name, prompt: Text(placeholder))
-                    .labelsHidden()
-                    .focused($isFieldFocused)
-                    .autocorrectionDisabled()
-                    .onSubmit(submit)
-                MacFieldError(message: validationError)
+                MacFormSheetRow(L10n.Browse.renameNamePlaceholder) {
+                    MacTextField(placeholder, text: nameBinding, prompt: placeholder, isInvalid: validationError != nil)
+                        .focused($isFieldFocused)
+                        .autocorrectionDisabled()
+                        .onSubmit(submit)
+                    if let line = validationError ?? hint {
+                        Text(line)
+                            .type(.body3(.regular), style: validationError == nil ? .secondary : .error)
+                            .contentTransition(.opacity)
+                            .animation(DSMotion.stateFade, value: line)
+                            .macDialogReveal()
+                    }
+                }
             }
             .task { isFieldFocused = true }
         }
@@ -105,7 +137,7 @@ struct NameInputSheet: View {
             VStack(alignment: .leading, spacing: Constants.contentSpacing) {
                 DSSheetHeader(icon: icon, title: title, closeAccessibilityLabel: L10n.Common.close, onClose: onCancel)
                 VStack(alignment: .leading, spacing: .space8) {
-                    DSTextField(placeholder, text: $name, focused: $isFieldFocused)
+                    DSTextField(placeholder, text: nameBinding, focused: $isFieldFocused)
                         .textInputAutocapitalization(shouldCapitalizeWords ? .words : .never)
                         .autocorrectionDisabled()
                         .submitLabel(.done)

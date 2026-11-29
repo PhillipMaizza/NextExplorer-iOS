@@ -36,7 +36,8 @@ public struct EditShareFeature {
         let openedExpiresAt: Date
 
         public var label: String
-        public var accessMode: ShareAccessMode
+        public var accessChoice: ShareAccessChoice
+        public var permissions: SharePermissions
         public var target: ShareTarget
         public var expiryPreset: ExpiryPreset
         public var expiresAt: Date
@@ -57,6 +58,10 @@ public struct EditShareFeature {
             share.id
         }
 
+        public var accessMode: ShareAccessMode {
+            accessChoice.accessMode
+        }
+
         /// The label opens filled with the share's name. An expired share opens on Custom with a
         /// fresh date a week out, so bringing it back is one tap on Save.
         public init(serverURL: URL, share: Share, now: Date) {
@@ -64,7 +69,8 @@ public struct EditShareFeature {
             self.share = share
             openedAt = now
             label = share.displayName
-            accessMode = share.accessMode
+            accessChoice = ShareAccessChoice(accessMode: share.accessMode, permissions: share.permissions)
+            permissions = share.permissions
             target = share.sharingType
             isPasswordEnabled = share.hasPassword
             selectedUserIDs = Set(share.permittedUserIds ?? [])
@@ -126,6 +132,7 @@ public struct EditShareFeature {
             let isPeopleChanged = target == .users && selectedUserIDs != Set(share.permittedUserIds ?? [])
             return savedLabel != share.trimmedLabel
                 || accessMode != share.accessMode
+                || permissions != share.permissions
                 || target != share.sharingType
                 || isPeopleChanged
                 || isPasswordEnabled != share.hasPassword
@@ -135,6 +142,10 @@ public struct EditShareFeature {
         /// Back and the sheet's swipe down ask first while there is something to lose.
         public var isLeavingGuarded: Bool {
             hasEdits || isSaving
+        }
+
+        var isPasswordMissing: Bool {
+            isPasswordEnabled && !share.hasPassword && newPassword.isEmpty
         }
 
         var isSaveEnabled: Bool {
@@ -152,6 +163,9 @@ public struct EditShareFeature {
         /// What to do with the password on save. A field left blank with the toggle still on keeps
         /// the current password; turning the toggle off on a protected share removes it.
         var passwordChange: UpdateShareRequest.PasswordChange {
+            if target == .users {
+                return share.hasPassword ? .remove : .keep
+            }
             if isPasswordEnabled, !newPassword.isEmpty {
                 return .set(newPassword)
             }
@@ -165,11 +179,13 @@ public struct EditShareFeature {
     public enum Action: Equatable, Sendable {
         case task
         case labelChanged(String)
-        case accessModeChanged(ShareAccessMode)
+        case accessChoiceChanged(ShareAccessChoice)
+        case permissionsChanged(SharePermissions)
         case targetChanged(ShareTarget)
         case wantsPasswordChanged(Bool)
         case newPasswordChanged(String)
         case expiryPresetTapped(ExpiryPreset)
+        case expiryDaysTapped(Int)
         case expiryEnabledChanged(Bool)
         case expiresAtChanged(Date)
         case userToggled(User.ID)
@@ -205,9 +221,15 @@ public struct EditShareFeature {
                 state.label = label
                 return .none
 
-            case let .accessModeChanged(mode):
-                state.accessMode = mode
+            case let .accessChoiceChanged(choice):
+                state.permissions = choice.applied(to: state.permissions, from: state.accessChoice)
+                state.accessChoice = choice
                 state.errorMessage = nil
+                state.errorMessage = nil
+                return .none
+
+            case let .permissionsChanged(permissions):
+                state.permissions = permissions
                 return .none
 
             case let .targetChanged(target):
@@ -249,8 +271,16 @@ public struct EditShareFeature {
                 state.expiryPreset = preset
                 clear(.pastExpiration, in: &state)
                 if let component = preset.component,
-                   let presetDate = calendar.date(byAdding: component, value: 1, to: date.now)
+                   let presetDate = calendar.date(byAdding: component, value: 1, to: state.openedAt)
                 {
+                    state.expiresAt = presetDate
+                }
+                return .none
+
+            case let .expiryDaysTapped(days):
+                state.expiryPreset = .custom
+                clear(.pastExpiration, in: &state)
+                if let presetDate = calendar.date(byAdding: .day, value: days, to: state.openedAt) {
                     state.expiresAt = presetDate
                 }
                 return .none
@@ -282,7 +312,7 @@ public struct EditShareFeature {
 
             case .saveTapped:
                 guard state.isSaveEnabled else { return .none }
-                if state.isPasswordEnabled, !state.share.hasPassword, state.newPassword.isEmpty {
+                if state.isPasswordMissing {
                     state.fieldError = .passwordRequired
                     return .none
                 }
@@ -299,7 +329,8 @@ public struct EditShareFeature {
                     target: state.target,
                     expiresAt: state.isExpiryEnabled ? state.expiresAt : nil,
                     userIds: state.target == .users ? state.selectedUserIDs.sorted() : [],
-                    password: state.passwordChange
+                    password: state.passwordChange,
+                    permissions: state.permissions
                 )
                 let serverURL = state.serverURL
                 let shareID = state.share.id

@@ -58,6 +58,11 @@
     /// The Offline tab as a Mac table, matching Favorites and Browse: name, location and size
     /// columns, double click to open a folder or preview a saved file, the row actions on right
     /// click and Delete to remove. The selection is the table's own; there is no select mode on the Mac.
+    private enum Column {
+        case location
+        case size
+    }
+
     struct MacOfflineTableView: View {
         let store: StoreOf<OfflineTabFeature>
         let offlineStore: StoreOf<OfflineManageFeature>
@@ -68,8 +73,34 @@
 
         /// The offline run's phase, kept here so the table updates per phase, not per progress tick.
         @State private var phase = OfflineDownloadProgress.Phase.idle
-        @State private var selection: Set<MacOfflineTableRow.ID> = []
+        @Environment(\.macOfflineSelection) private var sharedSelection
+        @State private var ownSelection: Set<MacOfflineTableRow.ID> = []
+
+        private var selectionBinding: Binding<Set<MacOfflineTableRow.ID>> {
+            sharedSelection ?? $ownSelection
+        }
+
+        private var selection: Set<MacOfflineTableRow.ID> {
+            get { selectionBinding.wrappedValue }
+            nonmutating set { selectionBinding.wrappedValue = newValue }
+        }
+
         @FocusState private var isFocused: Bool
+        @State private var isPeeking = false
+        @State private var width: CGFloat = .zero
+        @Dependency(\.offlineFileStore) private var offlineFileStore
+
+        private var columns: MacTableColumnFit<Column> {
+            MacTableColumnFit(
+                width: width,
+                nameWidth: MacBrowseTableMetrics.nameColumnMinWidth,
+                spacing: MacTableMetrics.columnSpacing,
+                byPriority: [
+                    (.size, MacBrowseTableMetrics.sizeColumnWidth),
+                    (.location, Metrics.locationColumnMinWidth),
+                ]
+            )
+        }
 
         private var rows: [MacOfflineTableRow] {
             pinned.map(MacOfflineTableRow.pinned) + saved.map(MacOfflineTableRow.saved)
@@ -77,14 +108,14 @@
 
         var body: some View {
             let rows = rows
-            Table(rows, selection: $selection, sortOrder: sortOrder) {
+            Table(rows, selection: selectionBinding, sortOrder: sortOrder) {
                 TableColumn(L10n.Sort.name, value: \.sortName) { row in
                     HStack(spacing: .space8) {
                         icon(for: row)
-                        Text(row.sortName).lineLimit(1).truncationMode(.middle)
+                        MacFileNameText(name: row.sortName, isDirectory: row.pinned?.root.isDirectory == true)
                         if row.pinned != nil {
                             MacTableFolderIcon(
-                                image: IconKit.availableOffline,
+                                image: MenuIcon.keepOffline.image,
                                 tint: Color.accent,
                                 size: MacBrowseTableMetrics.badgeSize
                             )
@@ -94,44 +125,48 @@
                             }
                         }
                     }
-                    .padding(.vertical, MacBrowseTableMetrics.rowVerticalPadding)
+                    .macBoardTableCell()
                 }
                 .width(min: MacBrowseTableMetrics.nameColumnMinWidth)
-                TableColumn(L10n.FileInfo.rowLocation) { row in
-                    Text(location(of: row))
-                        .lineLimit(1)
-                        .truncationMode(.head)
-                        .foregroundStyle(.secondary)
+                if columns.shows(.location) {
+                    TableColumn(L10n.FileInfo.rowLocation) { row in
+                        Text(location(of: row))
+                            .lineLimit(1)
+                            .truncationMode(.head)
+                            .foregroundStyle(.secondary)
+                    }
+                    .width(min: Metrics.locationColumnMinWidth)
                 }
-                .width(min: Metrics.locationColumnMinWidth)
-                TableColumn(L10n.Sort.size, value: \.sortSize) { row in
-                    Text(FileSizeFormat.string(row.sortSize))
-                        .foregroundStyle(.secondary)
-                        .monospacedDigit()
+                if columns.shows(.size) {
+                    TableColumn(L10n.Sort.size, value: \.sortSize) { row in
+                        Text(FileSizeFormat.string(row.sortSize))
+                            .foregroundStyle(.secondary)
+                            .monospacedDigit()
+                    }
+                    .width(MacBrowseTableMetrics.sizeColumnWidth)
                 }
-                .width(MacBrowseTableMetrics.sizeColumnWidth)
             }
             .contextMenu(forSelectionType: MacOfflineTableRow.ID.self) { ids in
                 menu(for: ids)
                     .labelStyle(.titleAndIcon)
             } primaryAction: { ids in
-                if ids.count == 1, let row = row(for: ids.first, in: rows) {
-                    open(row)
-                }
+                open(ids, in: rows)
             }
-            .scrollContentBackground(.hidden)
-            .alternatingRowBackgrounds(.disabled)
+            .macOpenShortcut(isEnabled: isFocused) { open(selection, in: rows) }
+            .macBoardTable(showsHeaders: !rows.isEmpty)
+            .macBrowseTableWidth($width)
             // The table's scroll view otherwise draws its header material up under the pinned title.
             .clipped()
             .focused($isFocused)
             .focusEffectDisabled()
-            .onAppear { isFocused = true }
+            .focusedWhenOnTop($isFocused)
             .onKeyPress(.return) {
                 guard selection.count == 1, let row = row(for: selection.first, in: rows) else { return .ignored }
                 open(row)
                 return .handled
             }
             .onDeleteCommand { remove(selection) }
+            .modifier(peek(rows))
             .onOfflinePhaseChange(isInitial: true) { phase = $0 }
             .onChange(of: rows.map(\.id)) { _, ids in
                 selection.formIntersection(ids)
@@ -144,13 +179,22 @@
             if selected.count == 1, let download = selected.first?.saved {
                 DownloadRowContextMenu(store: store, download: download)
             } else if !selected.isEmpty, selected.allSatisfy({ $0.pinned != nil }) {
-                Button(role: .destructive) { remove(ids) } label: {
-                    Label { Text(L10n.Common.remove) } icon: { IconKit.delete }
+                if selected.count == 1, let root = selected.first?.pinned?.root, !root.isDirectory {
+                    Section {
+                        MacLocalFileMenuItems(
+                            resolve: offlineFileStore.keptCopy(of: OfflineDownloadsFeature.fileItem(from: root))
+                        )
+                    }
                 }
+                Button(role: .destructive) { remove(ids) } label: {
+                    Label { Text(L10n.Common.remove) } icon: { MenuIcon.delete.image }
+                }
+                .tint(.negative)
             } else if !selected.isEmpty, selected.allSatisfy({ $0.saved != nil }) {
                 Button(role: .destructive) { remove(ids) } label: {
-                    Label { Text(L10n.Common.delete) } icon: { IconKit.delete }
+                    Label { Text(L10n.Common.delete) } icon: { MenuIcon.delete.image }
                 }
+                .tint(.negative)
             }
         }
 
@@ -159,18 +203,15 @@
             Group {
                 switch row {
                 case let .pinned(usage) where usage.root.isDirectory:
-                    let favorite = favorites.first { $0.path == usage.root.path }
-                    MacTableFolderIcon(
-                        image: favorite.map { FavoriteIcon.symbol(for: $0.icon) } ?? IconKit.folderFill,
-                        tint: favorite.flatMap { FavoriteColor.resolve($0.color) } ?? Color.accent,
-                        isFilled: favorite.map { FavoriteIcon.isFilled($0.icon) } ?? true
-                    )
+                    if let favorite = favorites.first(where: { $0.path == usage.root.path }) {
+                        MacFavoriteTile(favorite: favorite)
+                    } else {
+                        MacItemTile(kind: usage.kind, isDirectory: true, size: MacBrowseTableMetrics.tileSize)
+                    }
                 case let .pinned(usage):
-                    FileTypeIcon(kind: usage.kind)
-                        .frame(width: MacBrowseTableMetrics.iconSize, height: MacBrowseTableMetrics.iconSize)
+                    MacItemTile(kind: usage.kind, isDirectory: false, size: MacBrowseTableMetrics.tileSize)
                 case let .saved(download):
-                    FileTypeIcon(kind: (download.fileName as NSString).pathExtension)
-                        .frame(width: MacBrowseTableMetrics.iconSize, height: MacBrowseTableMetrics.iconSize)
+                    MacItemTile(name: download.fileName, isDirectory: false)
                 }
             }
             .accessibilityHidden(true)
@@ -202,8 +243,14 @@
 
         private func location(of row: MacOfflineTableRow) -> String {
             switch row {
-            case let .pinned(usage): usage.parentPath
+            case let .pinned(usage): MacInspectorLocation.trail(parent: usage.parentPath)
             case .saved: L10n.Offline.sectionSavedEarlier
+            }
+        }
+
+        private func open(_ ids: Set<MacOfflineTableRow.ID>, in rows: [MacOfflineTableRow]) {
+            if ids.count == 1, let row = row(for: ids.first, in: rows) {
+                open(row)
             }
         }
 
@@ -212,6 +259,36 @@
         }
 
         /// A pinned folder opens in place, a pinned file previews from its kept copy, a saved file previews.
+        private func peek(_ rows: [MacOfflineTableRow]) -> MacItemPeek<EmptyView> {
+            let pinnedRows = rows.filter { $0.pinned != nil }
+            return MacItemPeek(
+                item: selection.count == 1 ? peekItem(for: selection.first, in: rows) : nil,
+                items: pinnedRows.compactMap { peekItem(for: $0.id, in: rows) },
+                isPeeking: $isPeeking,
+                serverURL: store.serverURL,
+                shouldShowThumbnails: store.preferences.shouldShowThumbnails,
+                showsHiddenFiles: store.preferences.shouldShowHiddenFiles,
+                isSavedOffline: { _ in true },
+                size: { item in pinned.first { $0.root.path == item.id }?.sizeBytes },
+                onSelect: { item in
+                    guard let row = pinnedRows.first(where: { $0.pinned?.root.path == item.id }) else { return }
+                    selection = [row.id]
+                },
+                onOpen: { item in
+                    guard let row = pinnedRows.first(where: { $0.pinned?.root.path == item.id }) else { return }
+                    open(row)
+                },
+                showsMore: false,
+                isListFocused: $isFocused,
+                more: { _ in EmptyView() }
+            )
+        }
+
+        private func peekItem(for id: MacOfflineTableRow.ID?, in rows: [MacOfflineTableRow]) -> FileItem? {
+            guard let usage = row(for: id, in: rows)?.pinned else { return nil }
+            return OfflineDownloadsFeature.fileItem(from: usage.root)
+        }
+
         private func open(_ row: MacOfflineTableRow) {
             switch row {
             case let .pinned(usage):

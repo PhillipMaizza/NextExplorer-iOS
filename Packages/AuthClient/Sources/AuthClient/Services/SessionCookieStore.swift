@@ -22,7 +22,8 @@ struct SessionCookieStore: Sendable {
         authMode: AuthMode,
         cookieName: String,
         username: String?,
-        email: String? = nil
+        email: String? = nil,
+        displayName: String? = nil
     ) -> SessionCredentials? {
         guard let host = serverURL.host else { return nil }
         let matching = cookieStorage.cookies(for: serverURL)?.first { $0.name == cookieName }
@@ -38,7 +39,8 @@ struct SessionCookieStore: Sendable {
             isCookieSecure: cookie.isSecure,
             expiresAt: cookie.expiresDate,
             username: username,
-            email: email
+            email: email,
+            displayName: displayName
         )
     }
 
@@ -160,12 +162,21 @@ struct SessionCookieStore: Sendable {
         for session in unlocked {
             deleteCookies(serverURL: session.serverBaseURL)
         }
+        if let active = stored.active {
+            install(active)
+        }
         return unlocked
     }
 
     func setRequireSignIn(_ requireSignIn: RequireSignIn?, id: String) throws {
         var stored = try loadForChange()
         stored.setRequireSignIn(requireSignIn, id: id)
+        try saveStored(stored)
+    }
+
+    func setProfile(displayName: String?, isAdmin: Bool, id: String) throws {
+        var stored = try loadForChange()
+        stored.setProfile(displayName: displayName, isAdmin: isAdmin, id: id)
         try saveStored(stored)
     }
 
@@ -202,8 +213,18 @@ struct SessionCookieStore: Sendable {
 
     func install(_ credentials: SessionCredentials) {
         guard !credentials.isLocked, let cookie = credentials.httpCookie else { return }
+        adopt([cookie], serverURL: credentials.serverBaseURL)
+    }
+
+    func adopt(_ cookies: [HTTPCookie], serverURL: URL) {
         cookieStorage.cookieAcceptPolicy = .always
-        cookieStorage.setCookie(cookie)
+        let names = Set(cookies.map(\.name))
+        for stale in cookieStorage.cookies(for: serverURL) ?? [] where names.contains(stale.name) {
+            cookieStorage.deleteCookie(stale)
+        }
+        for cookie in cookies {
+            cookieStorage.setCookie(cookie)
+        }
     }
 
     private func deleteCookies(serverURL: URL) {

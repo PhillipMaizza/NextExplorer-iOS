@@ -112,6 +112,14 @@ public struct TrashSettingsFeature {
         public var zones: [TrashZone] = []
         public var zonesPhase: DataPhase = .idle
         public var zonesError: String?
+
+        var latestMaintenanceZone: TrashZone? {
+            zones
+                .compactMap { zone in zone.lastPass?.at.flatMap(ServerTimestamp.date(from:)).map { (zone, $0) } }
+                .max { $0.1 < $1.1 }?
+                .0
+        }
+
         public var verification: [TrashVerification]?
         public var isVerifying = false
         public var isMaintaining = false
@@ -184,7 +192,17 @@ public struct TrashSettingsFeature {
         let filesClient = filesClient
         return .api(
             cancelID: CancelID.zones,
-            operation: { try await filesClient.fetchTrashZones(serverURL) },
+            operation: {
+                async let zones = filesClient.fetchTrashZones(serverURL)
+                let names = await ZoneOwners.names(filesClient, serverURL)
+                return try await zones.map { zone in
+                    var zone = zone
+                    if zone.kind == .personal {
+                        zone.ownerName = names[zone.name]
+                    }
+                    return zone
+                }
+            },
             response: { .zonesResponse($0) }
         )
     }

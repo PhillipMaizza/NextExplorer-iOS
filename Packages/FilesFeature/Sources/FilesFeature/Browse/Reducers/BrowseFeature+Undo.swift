@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 import FolderPickerFeature
 import Foundation
+import NetworkClient
 
 extension BrowseFeature {
     /// A confirmed copy or move: show its outcome in this listing right away (the refresh that
@@ -13,13 +14,10 @@ extension BrowseFeature {
         let landed: [(source: FileItem, item: FileItem)] = outcome.result.items.compactMap { entry in
             guard !entry.isSkipped, let source = sourcesByID[Self.trimmedPath(entry.from)] else { return nil }
             let path = Self.trimmedPath(entry.to)
-            let item = FileItem(
+            let item = source.changing(
                 name: (path as NSString).lastPathComponent,
                 path: destination,
-                dateModified: outcome.operation == .copy ? date.now : source.dateModified,
-                size: source.size,
-                kind: source.kind,
-                supportsThumbnail: source.supportsThumbnail
+                dateModified: outcome.operation == .copy ? date.now : nil
             )
             return (source, item)
         }
@@ -34,6 +32,8 @@ extension BrowseFeature {
             for pair in landed where state.items[id: pair.item.id] == nil {
                 state.items.append(pair.item)
             }
+            state.selectedItemIDs = Set(landed.map(\.item.id))
+            state.scrollTargetID = landed.first?.item.id
         }
 
         switch outcome.operation {
@@ -74,6 +74,10 @@ extension BrowseFeature {
                     }
                 case let .renamed(item, previousName):
                     _ = try await filesClient.renameItem(serverURL, item, previousName)
+                case let .trashed(items):
+                    let result = try await filesClient
+                        .restoreTrash(serverURL, .items(items.map(\.trashID)), nil, .restore) { _ in }
+                    return try Self.restored(items, by: result)
                 }
                 return entry
             }))
@@ -103,42 +107,41 @@ extension BrowseFeature {
                     // Undone, each item sits in its old parent again: move it back where it went.
                     let byDestination = Dictionary(grouping: moves, by: \.item.path)
                     for (destination, group) in byDestination {
-                        let items = group.map { $0.item.relocated(to: $0.originalParent) }
+                        let items = group.map { $0.item.changing(path: $0.originalParent) }
                         _ = try await filesClient.transferItems(serverURL, items, destination, .move, nil)
                     }
                 case let .renamed(item, previousName):
-                    _ = try await filesClient.renameItem(serverURL, item.named(previousName), item.name)
+                    _ = try await filesClient.renameItem(serverURL, item.changing(name: previousName), item.name)
+                case let .trashed(trashed):
+                    let items = trashed.map(\.item)
+                    let outcome = try await filesClient.deleteItems(serverURL, items, false, nil)
+                    return FileUndoEntry(.trashed(outcome.trashed(of: items)))
                 }
                 return entry
             }))
         }
     }
 
+    static func restored(
+        _ trashed: [FileUndoEntry.TrashedItem],
+        by result: TrashActionResult
+    ) throws -> FileUndoEntry {
+        let restored = trashed.compactMap { trashedItem -> FileUndoEntry.TrashedItem? in
+            guard let entry = result.items.first(where: { $0.key == trashedItem.trashID }),
+                  entry.status == .restored else { return nil }
+            let name = entry.restoredName ?? trashedItem.item.name
+            return FileUndoEntry.TrashedItem(item: trashedItem.item.changing(name: name), trashID: trashedItem.trashID)
+        }
+        guard !restored.isEmpty else {
+            throw FilesClientError.serverMessage(
+                statusCode: HTTPStatus.conflict.rawValue,
+                message: (result.failed.first?.status ?? .unknown).reason
+            )
+        }
+        return FileUndoEntry(.trashed(restored))
+    }
+
     static func trimmedPath(_ path: String) -> String {
         path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-    }
-}
-
-extension FileItem {
-    func relocated(to parent: String) -> FileItem {
-        FileItem(
-            name: name,
-            path: parent,
-            dateModified: dateModified,
-            size: size,
-            kind: kind,
-            supportsThumbnail: supportsThumbnail
-        )
-    }
-
-    func named(_ newName: String) -> FileItem {
-        FileItem(
-            name: newName,
-            path: path,
-            dateModified: dateModified,
-            size: size,
-            kind: kind,
-            supportsThumbnail: supportsThumbnail
-        )
     }
 }

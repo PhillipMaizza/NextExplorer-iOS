@@ -9,10 +9,13 @@
     /// start empty.
     /// The lock keeps it safe across the client's `@Sendable` async closures.
     final class MockFileTree: @unchecked Sendable {
+        static let archiveExtensions = [Constants.archiveExtension]
+
         private enum Constants {
             static let untitledFolder = "Untitled Folder"
             static let archiveKind = "zip"
             static let archiveExtension = "zip"
+            static let multiItemArchiveName = "Archive"
             static let trashIDPrefix = "trash-"
             static let day: TimeInterval = 86400
         }
@@ -63,6 +66,22 @@
             }
         }
 
+        @discardableResult
+        func addFile(named name: String, size: Int64, in path: String) -> FileItem {
+            locked {
+                let suffix = (name as NSString).pathExtension.lowercased()
+                let file = FileItem(
+                    name: freeName(name, in: path),
+                    path: path,
+                    dateModified: Date(),
+                    size: size,
+                    kind: suffix.isEmpty ? FileItem.unknownKind : suffix
+                )
+                folders[path, default: []].append(file)
+                return file
+            }
+        }
+
         func rename(_ item: FileItem, to newName: String) -> FileItem {
             locked {
                 let renamed = Self.relocated(item, to: item.path, named: newName)
@@ -90,7 +109,7 @@
                         deletedAt: deletedAt,
                         expiresAt: deletedAt
                             .addingTimeInterval(Double(UITestSupport.trashRetentionDays) * Constants.day),
-                        location: TrashItem.Location(isPersonal: false, name: nil, parent: item.path),
+                        location: .mockVolume(item.path),
                         openPath: item.path
                     )
                     trash.insert(Trashed(item: trashed, original: item, subtree: subtree), at: 0)
@@ -312,16 +331,22 @@
             }
         }
 
-        func compress(_ item: FileItem) -> FileItem {
+        func extractHere(_ archive: FileItem) -> FileItem {
+            createFolder(in: archive.path, named: (archive.name as NSString).deletingPathExtension)
+        }
+
+        func compress(_ items: [FileItem]) -> FileItem {
             locked {
+                let folder = items.first?.path ?? ""
+                let base = items.count == 1 ? items[0].name : Constants.multiItemArchiveName
                 let archive = FileItem(
-                    name: freeName("\(item.name).\(Constants.archiveExtension)", in: item.path),
-                    path: item.path,
+                    name: freeName("\(base).\(Constants.archiveExtension)", in: folder),
+                    path: folder,
                     dateModified: Date(),
                     size: 0,
                     kind: Constants.archiveKind
                 )
-                folders[item.path, default: []].append(archive)
+                folders[folder, default: []].append(archive)
                 return archive
             }
         }
@@ -403,6 +428,13 @@
                 kind: item.kind,
                 supportsThumbnail: item.supportsThumbnail
             )
+        }
+    }
+
+    extension TrashItem.Location {
+        static func mockVolume(_ path: String) -> Self {
+            let parts = path.split(separator: "/", maxSplits: 1).map(String.init)
+            return Self(isPersonal: false, name: parts.first, parent: parts.dropFirst().first ?? "")
         }
     }
 #endif

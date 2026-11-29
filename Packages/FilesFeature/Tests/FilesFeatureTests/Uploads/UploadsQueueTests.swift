@@ -43,6 +43,31 @@ struct UploadsQueueTests: UploadsTestSupport {
     }
 
     @Test
+    func aQueuedFileKeepsItsSizeForTheList() async {
+        let store = makeStore(state())
+        let picked = pending(TestFile.aText, 0)
+        var queued = job(TestFile.aText, 0, .queued)
+        queued.size = TestFile.byteCount
+
+        await store.send(.enqueue([PendingUpload(
+            id: picked.id,
+            fileURL: picked.fileURL,
+            fileName: picked.fileName,
+            destination: picked.destination,
+            size: TestFile.byteCount
+        )])) {
+            $0.jobs = [queued]
+        }
+        await store.receive(\.startNextIfIdle) { markUploading(&$0, 0) }
+        await store.receive(\.uploadResponse) { markCompleted(&$0, 0) }
+        await store.receive(.delegate(.queueFinished(
+            summary(uploaded: 1, failed: 0, lastDestination: TestFolder.inbox, changedPaths: [TestFolder.inbox])
+        )))
+        await store.finish()
+        #expect(store.state.jobs[id: picked.id]?.size == TestFile.byteCount)
+    }
+
+    @Test
     func enqueueingNothingDoesNothing() async {
         let store = makeStore(state())
 
@@ -90,6 +115,21 @@ struct UploadsQueueTests: UploadsTestSupport {
 
         await store.send(.cancelAllTapped) { $0.jobs = [] }
         await store.finish()
+    }
+
+    @Test
+    func progressEstimatesTheTimeLeftFromTheRateSoFar() async {
+        let startedAt = now.addingTimeInterval(-4)
+        let store = makeStore(state([
+            job(TestFile.aText, 0, .uploading, startedAt: startedAt),
+            job(TestFile.bText, 1, .queued),
+        ]))
+
+        await store.send(.progress(id: UUID(0), 0.5)) {
+            $0.jobs[id: UUID(0)]?.progress = 0.5
+            $0.jobs[id: UUID(0)]?.fractionPerSecond = 0.125
+        }
+        #expect(store.state.estimatedSecondsRemaining == 12)
     }
 
     @Test

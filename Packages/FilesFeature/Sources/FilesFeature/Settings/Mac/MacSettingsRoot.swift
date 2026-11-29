@@ -1,17 +1,38 @@
 #if os(macOS)
+    import AppStorageKeys
     import ComposableArchitecture
     import DesignSystem
     import Localization
     import SwiftUI
 
     private enum Metrics {
-        static let sidebarWidth: CGFloat = 240
+        static let sidebarWidth: CGFloat = 272
+    }
+
+    struct MacSettingsShell<Sidebar: View, Detail: View>: View {
+        @ViewBuilder let sidebar: () -> Sidebar
+        @ViewBuilder let detail: () -> Detail
+
+        var body: some View {
+            HStack(spacing: .zero) {
+                List(content: sidebar)
+                    .listStyle(.sidebar)
+                    .scrollContentBackground(.hidden)
+                    .clipped()
+                    .frame(width: Metrics.sidebarWidth)
+                detail()
+            }
+            .containerBackground(Color.macChrome, for: .window)
+            .toolbarBackground(.hidden, for: .windowToolbar)
+            .toolbar(removing: .title)
+        }
     }
 
     /// One page of the Mac Settings window's sidebar.
     enum MacSettingsCategory: String, CaseIterable, Identifiable {
         case accounts
-        case general
+        case appearance
+        case files
         case folders
         case storage
         case apiTokens
@@ -33,7 +54,25 @@
             rawValue
         }
 
-        static let everyone: [Self] = [.accounts, .general, .folders, .storage, .apiTokens]
+        var adminPane: SettingsFeature.AdminPane? {
+            switch self {
+            case .server: .server
+            case .users: .users
+            case .thumbnails: .thumbnails
+            case .accessRules: .accessRules
+            case .uploads: .uploads
+            case .searchIndex: .searchIndex
+            case .folderSize: .folderSize
+            case .ffmpeg: .ffmpeg
+            case .activity: .activity
+            case .serverTools: .serverTools
+            case .trash: .trash
+            case .versions: .versions
+            case .accounts, .appearance, .files, .folders, .storage, .apiTokens, .about: nil
+            }
+        }
+
+        static let everyone: [Self] = [.accounts, .appearance, .files, .folders, .storage, .apiTokens]
         static let admin: [Self] = [
             .server,
             .users,
@@ -50,10 +89,30 @@
         ]
         static let app: [Self] = [.about]
 
+        var headerTitle: String? {
+            self == .about ? nil : title
+        }
+
+        var subtitle: String? {
+            switch self {
+            case .thumbnails: L10n.ThumbnailSettings.subtitle
+            case .accessRules: L10n.AccessRules.subtitle
+            case .uploads: L10n.UploadSettings.subtitle
+            case .searchIndex: L10n.SearchIndexSettings.subtitle
+            case .folderSize: L10n.FolderSizeSettings.subtitle
+            case .ffmpeg: L10n.FfmpegSettings.subtitle
+            case .activity: L10n.ActivityLog.subtitle
+            case .serverTools: L10n.ServerTools.subtitle
+            case .accounts, .appearance, .files, .folders, .storage, .apiTokens, .server, .users, .trash,
+                 .versions, .about: nil
+            }
+        }
+
         var title: String {
             switch self {
             case .accounts: L10n.Settings.sectionAccounts
-            case .general: L10n.Settings.sectionGeneral
+            case .appearance: L10n.Settings.rowAppearance
+            case .files: L10n.Settings.sectionFiles
             case .folders: L10n.Settings.sectionFolders
             case .storage: L10n.Settings.sectionStorage
             case .apiTokens: L10n.ApiTokens.navigationTitle
@@ -76,8 +135,9 @@
         var icon: Image {
             switch self {
             case .accounts: IconKit.account
-            case .general: IconKit.gearshape
-            case .folders: IconKit.folder
+            case .appearance: IconKit.appearance
+            case .files: IconKit.folder
+            case .folders: IconKit.home
             case .storage: IconKit.storage
             case .apiTokens: IconKit.key
             case .server: IconKit.serverRack
@@ -102,87 +162,107 @@
     /// the app's own info.
     struct MacSettingsRoot: View {
         @Bindable var store: StoreOf<SettingsFeature>
-        @SceneStorage("macSettingsCategory") private var selection: MacSettingsCategory = .general
+        @AppStorage(AppStorageKeys.macSettingsPane) private var selection: MacSettingsCategory = .appearance
+        @State private var isShowingLicenses = false
+        @State private var ownerAccountID: String?
+        @State private var pendingSelection: MacSettingsCategory?
 
         private var visibleSelection: MacSettingsCategory {
-            store.user.isAdmin || !MacSettingsCategory.admin.contains(selection) ? selection : .general
+            store.user.isAdmin || !MacSettingsCategory.admin.contains(selection) ? selection : .appearance
+        }
+
+        private func subtitle(for category: MacSettingsCategory) -> String? {
+            guard category == .trash else { return category.subtitle }
+            return store.trashSettings?.latestMaintenanceZone
+                .map { L10n.TrashSettings.lastPass(TrashSettingsView.lastPass(for: $0)) }
         }
 
         var body: some View {
-            NavigationSplitView {
-                List(selection: Binding(get: { visibleSelection }, set: {
-                    if let category = $0 {
-                        selection = category
-                    }
-                })) {
-                    Section {
-                        ForEach(MacSettingsCategory.everyone) { sidebarRow($0) }
-                    }
-                    if store.user.isAdmin {
-                        Section(L10n.Settings.sectionAdmin) {
-                            ForEach(MacSettingsCategory.admin) { sidebarRow($0) }
-                        }
-                    }
-                    Section {
-                        ForEach(MacSettingsCategory.app) { sidebarRow($0) }
+            MacSettingsShell {
+                Section {
+                    ForEach(MacSettingsCategory.everyone) { sidebarRow($0) }
+                }
+                if store.user.isAdmin {
+                    Section(L10n.Settings.sectionAdmin) {
+                        ForEach(MacSettingsCategory.admin) { sidebarRow($0) }
                     }
                 }
-                .toolbar(removing: .sidebarToggle)
-                // Must come after the toolbar change, which otherwise drops it and lets AppKit
-                // shrink the column until the category names truncate.
-                .navigationSplitViewColumnWidth(
-                    min: Metrics.sidebarWidth,
-                    ideal: Metrics.sidebarWidth,
-                    max: Metrics.sidebarWidth
-                )
+                Section {
+                    ForEach(MacSettingsCategory.app) { sidebarRow($0) }
+                }
             } detail: {
                 NavigationStack {
-                    pane(visibleSelection)
-                        .navigationTitle(visibleSelection.title)
-                        .navigationDestination(item: $store.scope(
-                            state: \.offlineManage,
-                            action: \.offlineManage
-                        )) { manageStore in
-                            MacOfflineManagePane(store: manageStore)
-                        }
+                    MacPaneCard(title: visibleSelection.headerTitle, subtitle: subtitle(for: visibleSelection)) {
+                        pane(visibleSelection)
+                    } tools: {
+                        MacSettingsHeaderTools(store: store, category: visibleSelection)
+                    }
+                    .navigationTitle(visibleSelection.title)
+                    .toolbar(removing: .title)
+                    .navigationDestination(item: $store.scope(
+                        state: \.offlineManage,
+                        action: \.offlineManage
+                    )) { manageStore in
+                        MacOfflineManagePane(store: manageStore)
+                    }
                 }
                 .id(visibleSelection)
             }
             // A pane left behind (another category, or the window closed) is released, so coming
             // back loads it fresh: the Users list otherwise kept showing what it first loaded.
             .onChange(of: visibleSelection) { previous, _ in release(previous) }
-            .onDisappear { release(visibleSelection) }
+            .onAppear { ownerAccountID = store.accountID }
+            .onDisappear {
+                guard store.accountID == ownerAccountID,
+                      !(visibleSelection.adminPane.map(store.state.hasUnsavedChanges(in:)) ?? false) else { return }
+                release(visibleSelection)
+            }
+            .macLicensesSheet(isPresented: $isShowingLicenses)
+            .alert(
+                L10n.EditShare.discardTitle,
+                isPresented: Binding(get: { pendingSelection != nil }, set: {
+                    if !$0 {
+                        pendingSelection = nil
+                    }
+                }),
+                presenting: pendingSelection
+            ) { category in
+                Button(L10n.EditShare.discard, role: .destructive) {
+                    pendingSelection = nil
+                    selection = category
+                }
+                Button(L10n.EditShare.keepEditing, role: .cancel) { pendingSelection = nil }
+            } message: { _ in
+                Text(L10n.TextPreview.unsavedMessage)
+            }
         }
 
         private func release(_ category: MacSettingsCategory) {
-            switch category {
-            case .server: store.send(.adminPaneLeft(.server))
-            case .users: store.send(.adminPaneLeft(.users))
-            case .thumbnails: store.send(.adminPaneLeft(.thumbnails))
-            case .accessRules: store.send(.adminPaneLeft(.accessRules))
-            case .uploads: store.send(.adminPaneLeft(.uploads))
-            case .searchIndex: store.send(.adminPaneLeft(.searchIndex))
-            case .folderSize: store.send(.adminPaneLeft(.folderSize))
-            case .ffmpeg: store.send(.adminPaneLeft(.ffmpeg))
-            case .activity: store.send(.adminPaneLeft(.activity))
-            case .serverTools: store.send(.adminPaneLeft(.serverTools))
-            case .trash: store.send(.adminPaneLeft(.trash))
-            case .versions: store.send(.adminPaneLeft(.versions))
-            case .apiTokens: if store.apiTokens != nil {
-                    store.send(.apiTokens(.dismiss))
-                }
-            case .accounts, .general, .folders, .storage, .about: break
+            if let pane = category.adminPane {
+                store.send(.adminPaneLeft(pane))
+            } else if category == .apiTokens, store.apiTokens != nil {
+                store.send(.apiTokens(.dismiss))
             }
         }
 
-        /// Xcode style: an outline glyph in the app accent, white on the emphasized selection.
-        private func sidebarRow(_ category: MacSettingsCategory) -> some View {
-            Label {
-                Text(category.title)
-            } icon: {
-                MacSidebarIcon(image: category.icon)
+        private func select(_ category: MacSettingsCategory) {
+            guard category != visibleSelection else { return }
+            if let pane = visibleSelection.adminPane, store.state.hasUnsavedChanges(in: pane) {
+                pendingSelection = category
+            } else {
+                selection = category
             }
-            .tag(category)
+        }
+
+        private func sidebarRow(_ category: MacSettingsCategory) -> some View {
+            MacSidebarRow(
+                title: category.title,
+                icon: category.icon,
+                isSelected: category == visibleSelection
+            ) {
+                select(category)
+            }
+            .macSettingsSidebarRow()
         }
 
         @ViewBuilder
@@ -190,15 +270,17 @@
             switch category {
             case .accounts:
                 MacAccountsSettingsTab(store: store)
-            case .general:
-                MacGeneralSettingsTab(store: store)
+            case .appearance:
+                MacAppearanceSettingsTab()
+            case .files:
+                MacFilesSettingsTab(store: store)
             case .folders:
                 MacFoldersSettingsTab(store: store)
             case .storage:
                 MacStorageSettingsTab(store: store)
             case .apiTokens:
                 if let tokensStore = store.scope(state: \.apiTokens, action: \.apiTokens.presented) {
-                    APITokensView(store: tokensStore)
+                    MacAPITokensPane(store: tokensStore)
                 } else {
                     Color.clear.onAppear { store.send(.apiTokensButtonTapped) }
                 }
@@ -221,9 +303,10 @@
                     Color.clear.onAppear { store.send(.thumbnailSettingsButtonTapped) }
                 }
             case .about:
-                MacAboutContent { store.send(.tipJarButtonTapped) }
-                    .padding(.space32)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                MacSettingsInfoPane(
+                    onTip: { store.send(.tipJarButtonTapped) },
+                    onLicenses: { isShowingLicenses = true }
+                )
             case .accessRules:
                 if let detailStore = store.scope(state: \.accessRules, action: \.accessRules.presented) {
                     MacAccessRulesPane(store: detailStore)

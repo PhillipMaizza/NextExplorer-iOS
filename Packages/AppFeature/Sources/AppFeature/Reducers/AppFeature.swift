@@ -26,6 +26,7 @@ public struct AppFeature {
         public var destination: Destination.State
         /// Login sheet for adding another server while already signed in (multi-server).
         @Presents public var addAccount: LoginFormFeature.State?
+        @Presents public var tipJar: TipJarFeature.State?
         /// An account the add account sheet just signed in, adopted once the sheet has fully
         /// dismissed (`addAccountSheetDismissed`).
         public var pendingAddedAccount: AddedAccount?
@@ -53,6 +54,8 @@ public struct AppFeature {
         /// Every signed-in account, for the Settings switcher. Rebuilt after any account change.
         @Shared(.inMemory(AccountSummary.sharedKey)) public var accounts: [AccountSummary] = []
         public var leftAt: Date?
+        public var expiredAccountNames: [String] = []
+        public var returnAccountID: String?
 
         public init(destination: Destination.State = .loading) {
             self.destination = destination
@@ -63,6 +66,8 @@ public struct AppFeature {
             $fileUndoStack.withLock { $0 = [] }
             $fileRedoStack.withLock { $0 = [] }
             $preferences.withLock { $0 = UserPreferences() }
+            @Shared(.inMemory(Branding.sharedKey)) var branding = Branding()
+            $branding.withLock { $0 = Branding() }
         }
 
         var currentAccountID: String? {
@@ -94,11 +99,13 @@ public struct AppFeature {
         /// The server confirmed the session of this account is rejected, so it is torn down unless
         /// the active account changed in the meantime.
         case sessionExpiryConfirmed(accountID: String)
-        case activeAccountTornDown(SessionCredentials?)
+        case activeAccountTornDown(SessionCredentials?, expiredName: String?)
         case activateAccount(SessionCredentials)
         case accountsRefreshed([AccountSummary])
         case addAccount(PresentationAction<LoginFormFeature.Action>)
         case addAccountSheetDismissed
+        case tipJarRequested
+        case tipJar(PresentationAction<TipJarFeature.Action>)
         /// Files opened in the app from another app's share sheet.
         case incomingFiles([URL])
         /// The user tapped an "upload finished" notification: open the folder the files went to.
@@ -180,12 +187,14 @@ public struct AppFeature {
     /// When the stored accounts can't be read the account stays signed in, since tearing down then
     /// would sign every account out, and the next 401 asks again; its caches still go, because the
     /// server already ended its session.
-    private func tearDownExpired(accountID: String) -> Effect<Action> {
+    private func tearDownExpired(_ state: State, accountID: String) -> Effect<Action> {
+        let expiredName = state.accounts.first { $0.id == accountID }?.displayName
+        let returnAccountID = state.returnAccountID.flatMap { $0 == accountID ? nil : $0 }
         let authClient = authClient
         let accountCacheWipe = accountCacheWipe
         return .run { send in
             accountCacheWipe.markPending(accountID)
-            let next: SessionCredentials?
+            var next: SessionCredentials?
             do {
                 next = try await authClient.clearActiveSession()
             } catch {
@@ -194,8 +203,18 @@ public struct AppFeature {
                 return
             }
             accountCacheWipe.wipe(accountID)
-            await send(.activeAccountTornDown(next))
+            if next != nil, let returnAccountID, let back = try? await authClient.switchAccount(returnAccountID) {
+                next = back
+            }
+            await send(.activeAccountTornDown(next, expiredName: expiredName))
         }
+    }
+
+    private func announceExpiredAccounts(_ state: inout State) -> Effect<Action> {
+        guard !state.expiredAccountNames.isEmpty else { return .none }
+        let names = state.expiredAccountNames
+        state.expiredAccountNames = []
+        return .send(.destination(.authenticated(.mainTab(.accountsSignedOut(names)))))
     }
 
     private static func isSessionRejection(_ error: AuthClientError) -> Bool {
@@ -212,9 +231,19 @@ public struct AppFeature {
         static let unauthorizedStatusCode = 401
     }
 
+    private struct AccountWork: Hashable {
+        let accountID: String
+    }
+
     public var body: some ReducerOf<Self> {
-        Scope(state: \.destination, action: \.destination) {
-            Destination.body
+        Reduce { state, action in
+            let accountID = state.currentAccountID
+            let effect = Scope(state: \State.destination, action: \Action.Cases.destination) {
+                Destination.body
+            }
+            ._reduce(into: &state, action: action)
+            guard let accountID else { return effect }
+            return effect.cancellable(id: AccountWork(accountID: accountID))
         }
 
         Reduce { state, action in
@@ -290,17 +319,33 @@ public struct AppFeature {
                 // An answer for an account that is no longer the active one must not touch the one
                 // that is.
                 guard credentials.accountID == state.currentAccountID else { return .none }
+                guard credentials.username == nil || credentials.username == user.username else {
+                    return tearDownExpired(state, accountID: credentials.accountID)
+                }
                 if state.sessionDidExpire {
                     state.$sessionDidExpire.withLock { $0 = false }
                 }
+                state.returnAccountID = nil
                 let recordOwner = beginDownloadScope(
                     &state,
                     accountID: credentials.accountID,
                     serverURL: credentials.serverBaseURL,
                     userID: user.id
                 )
-                if case let .authenticated(current) = state.destination, current.user == user {
-                    return .merge(refreshAccounts, recordOwner)
+                let accounts = Effect<Action>.concatenate(
+                    storeProfile(credentials, of: user),
+                    refreshAccounts
+                )
+                if case var .authenticated(current) = state.destination,
+                   current.accountID == credentials.accountID
+                {
+                    if current.user != user {
+                        current.user = user
+                        current.mainTab.settings.user = user
+                        current.mainTab.browse.root.$isAdmin.withLock { $0 = user.isAdmin }
+                        state.destination = .authenticated(current)
+                    }
+                    return .merge(accounts, recordOwner, announceExpiredAccounts(&state))
                 }
                 withAnimation(DSMotion.contentReveal) {
                     state.destination = .authenticated(
@@ -311,7 +356,7 @@ public struct AppFeature {
                         )
                     )
                 }
-                return .merge(refreshAccounts, recordOwner)
+                return .merge(accounts, recordOwner, announceExpiredAccounts(&state))
 
             case let .sessionValidationResponse(.failure(error), credentials):
                 // Only a real auth rejection tears down the optimistic session; a network
@@ -322,7 +367,7 @@ public struct AppFeature {
                 }
                 // The active account is invalid: drop it and fall through to whatever account
                 // remains (or the login screen when it was the last one).
-                return tearDownExpired(accountID: credentials.accountID)
+                return tearDownExpired(state, accountID: credentials.accountID)
 
             case .sessionExpiryDetected:
                 if state.sessionDidExpire {
@@ -343,11 +388,14 @@ public struct AppFeature {
 
             case let .sessionExpiryConfirmed(accountID):
                 guard accountID == state.currentAccountID else { return .none }
-                return tearDownExpired(accountID: accountID)
+                return tearDownExpired(state, accountID: accountID)
 
-            case let .activeAccountTornDown(next):
+            case let .activeAccountTornDown(next, expiredName):
                 state.clearAccountSharedState()
                 if let next {
+                    if let expiredName {
+                        state.expiredAccountNames.append(expiredName)
+                    }
                     // Another account is still signed in: switch to it rather than dropping the
                     // user out to the login screen.
                     return .send(.activateAccount(next))
@@ -359,6 +407,9 @@ public struct AppFeature {
 
             case let .activateAccount(credentials):
                 let leavingAccountID = state.currentAccountID
+                if state.returnAccountID == nil {
+                    state.returnAccountID = leavingAccountID
+                }
                 if credentials.isLocked {
                     return .concatenate(
                         stopOfflineWork(leaving: leavingAccountID),
@@ -511,6 +562,17 @@ public struct AppFeature {
                 guard case .authenticated = state.destination else { return .none }
                 return .send(.destination(.authenticated(.mainTab(.sharedFilesArrived))))
 
+            case .tipJarRequested:
+                state.tipJar = TipJarFeature.State()
+                return .none
+
+            case .tipJar(.presented(.delegate(.tipped))):
+                state.tipJar = nil
+                return .none
+
+            case .tipJar:
+                return .none
+
             case .addAccountSheetDismissed:
                 // Login already persisted and activated the new account; adopt it without a cache
                 // wipe so the accounts already signed in keep their caches. The real user is in
@@ -556,6 +618,14 @@ public struct AppFeature {
         .ifLet(\.$addAccount, action: \.addAccount) {
             LoginFormFeature()
         }
+        .ifLet(\.$tipJar, action: \.tipJar) {
+            TipJarFeature()
+        }
+        .onChange(of: \.currentAccountID) { leftAccountID, _ in
+            Reduce { _, _ in
+                leftAccountID.map { .cancel(id: AccountWork(accountID: $0)) } ?? .none
+            }
+        }
 
         UploadFolderRouting()
     }
@@ -596,6 +666,14 @@ public struct AppFeature {
         }
     }
 
+    func storeProfile(_ credentials: SessionCredentials, of user: User) -> Effect<Action> {
+        guard credentials.displayName != user.displayName || credentials.isAdmin != user.isAdmin else { return .none }
+        let authClient = authClient
+        return .run { _ in
+            try? await authClient.setProfile(credentials.accountID, user.displayName, user.isAdmin)
+        }
+    }
+
     private static func summaries(_ sessions: [SessionCredentials], activeID: String?) -> [AccountSummary] {
         sessions.map { AccountSummary($0, isActive: $0.accountID == activeID) }
     }
@@ -603,6 +681,8 @@ public struct AppFeature {
     /// Full teardown to the login screen: no account left signed in. Clears every cache and
     /// per-session state so nothing leaks into the next sign in.
     func teardownToLogin(_ state: inout State, removesClientCertificates: Bool) -> Effect<Action> {
+        state.expiredAccountNames = []
+        state.returnAccountID = nil
         state.clearAccountSharedState()
         state.$downloadScope.withLock { $0 = "" }
         CacheAccountScope.set("")
@@ -623,9 +703,9 @@ public struct AppFeature {
         let uploadDefaults = uploadDefaults
         let launchFolders = launchFolders
         let shareUploads = shareUploads
-        AppStorageKeys.resetSessionPreferences()
         return .merge(
             refreshAccounts,
+            .run { @MainActor _ in AppStorageKeys.resetSessionPreferences() },
             .run { _ in
                 await authClient.clearAllSessions()
                 // A download still landing is dropped by its `CacheAccountScope.wipeStamp`.

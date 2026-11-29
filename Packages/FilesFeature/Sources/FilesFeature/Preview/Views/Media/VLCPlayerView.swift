@@ -66,24 +66,18 @@ struct VLCPlayerView: View {
         self.isEmbedded = isEmbedded
     }
 
-    @ViewBuilder
     private var chrome: some View {
-        if isEmbedded {
+        MediaPreviewChrome(
+            item: item,
+            serverURL: serverURL,
+            isEmbedded: isEmbedded,
+            onDismiss: onDismiss,
+            onShare: onShare,
+            onRename: onRename,
+            onDownload: onDownload,
+            onDelete: onDelete
+        ) {
             playerStack
-        } else {
-            NavigationStack {
-                playerStack
-                    .previewChrome(
-                        title: item.name,
-                        systemShare: .remote(item, serverURL: serverURL),
-                        onShareLink: onShare,
-                        onRename: onRename,
-                        onDownload: onDownload,
-                        onDelete: onDelete,
-                        file: item,
-                        onClose: onDismiss
-                    )
-            }
         }
     }
 
@@ -120,15 +114,32 @@ struct VLCPlayerView: View {
                     }
                 }
             } else {
-                VLCPlaybackControls(controller: controller)
-                    .opacity(areControlsVisible ? 1 : 0)
-                    .allowsHitTesting(areControlsVisible)
+                VLCPlaybackControls(controller: controller) { audioTile }
+                    .opacity(areControlsVisible || hasAudioTile ? 1 : 0)
+                    .allowsHitTesting(areControlsVisible || hasAudioTile)
                     .animation(
                         DSMotion.galleryFade,
                         value: areControlsVisible
                     )
             }
         }
+    }
+
+    private var hasAudioTile: Bool {
+        #if os(macOS)
+            item.isAudio
+        #else
+            false
+        #endif
+    }
+
+    @ViewBuilder
+    private var audioTile: some View {
+        #if os(macOS)
+            if hasAudioTile {
+                MacFileTile(item: item, serverURL: serverURL, size: .size64)
+            }
+        #endif
     }
 
     var body: some View {
@@ -139,9 +150,7 @@ struct VLCPlayerView: View {
             }
         #if os(macOS)
             // Space plays and pauses, as a Mac player does; the arrows keep stepping through the folder.
-            .focusable()
-            .focusEffectDisabled()
-            .focused($isKeyboardFocused)
+            .macKeyFocus($isKeyboardFocused)
             .task { isKeyboardFocused = true }
             .onKeyPress(.space) {
                 controller.togglePlayPause()

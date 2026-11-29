@@ -16,8 +16,8 @@
         static let iconWidth: CGFloat = .size20
         static let rowPadding: CGFloat = .space12
         static let noticePadding: CGFloat = .space12
-        static let noticeOpacity: Double = 0.12
-        static let borderOpacity: Double = 0.5
+        static let noticeOpacity: Double = .opacityFaint
+        static let borderOpacity: Double = .opacityHalf
     }
 
     /// The Mac share sheet: the app mark and what is being sent, the account and folder in one
@@ -33,18 +33,23 @@
                 header
                 if store.shouldShowNames {
                     ShareUploadNameFields(store: store)
+                        .macDialogReveal()
                 }
                 if store.credentials != nil, store.canChooseAccount || store.shouldShowDetails {
                     details
+                        .macDialogReveal()
                 }
                 if let notice {
                     ShareUploadMacNotice(notice: notice)
+                        .macDialogReveal()
                 }
                 if store.phase == .preparing || store.phase == .handingOff {
                     preparingProgress
+                        .macDialogReveal()
                 }
                 if !store.failures.isEmpty, store.phase == .partiallyPrepared || store.phase == .failed {
                     failureList
+                        .macDialogReveal()
                 }
                 buttons
             }
@@ -107,6 +112,7 @@
         private var preparingProgress: some View {
             VStack(alignment: .leading, spacing: .space4) {
                 ProgressView(value: store.preparationFraction)
+                    .animation(DSMotion.stateFade, value: store.preparationFraction)
                 Text(L10n.ShareUpload.keepOpen).font(.callout).foregroundStyle(.secondary)
             }
             .accessibilityElement(children: .combine)

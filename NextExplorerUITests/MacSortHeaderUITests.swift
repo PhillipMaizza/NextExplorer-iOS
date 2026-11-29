@@ -21,13 +21,13 @@
 
             let size = app.buttons[L10n.Sort.size]
             XCTAssertTrue(size.waitToAppear(), "The table should have a Size header")
-            size.click()
+            size.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).click()
             XCTAssertTrue(isAbove(Constants.small, Constants.large, in: app), "Size sorts smallest first")
 
-            size.click()
+            size.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).click()
             XCTAssertTrue(isAbove(Constants.large, Constants.small, in: app), "A second click sorts largest first")
 
-            app.buttons[L10n.Sort.name].click()
+            app.buttons[L10n.Sort.name].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).click()
             XCTAssertTrue(isAbove(Constants.large, Constants.small, in: app), "Name sorts by name again")
         }
     }

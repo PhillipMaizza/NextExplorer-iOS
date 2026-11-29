@@ -17,36 +17,77 @@
                 Button {
                     onToast(.success(share.copyShareLink(serverURL: store.serverURL)))
                 } label: {
-                    Label { Text(L10n.Shared.actionShareLink) } icon: { IconKit.shareLink }
+                    Label { Text(L10n.Shared.actionShareLink) } icon: { MenuIcon.shareLink.image }
                 }
-                Menu {
-                    ForEach(DirectLinkMode.allCases) { mode in
-                        Button(mode.title) {
-                            onToast(.success(share.copyDirectLink(serverURL: store.serverURL, mode: mode)))
-                        }
+                if share.directLinkChoices.count > 1 {
+                    Menu {
+                        directButtons
+                    } label: {
+                        Label { Text(L10n.Shared.direct) } icon: { MenuIcon.directLink.image }
                     }
-                } label: {
-                    Label {
-                        Text(share.isDirectory ? L10n.Shared.actionFolderLink : L10n.Shared.actionFileLink)
-                    } icon: {
-                        IconKit.link
-                    }
+                } else {
+                    directButtons
                 }
             } label: {
-                Label { Text(L10n.Common.copy) } icon: { IconKit.copy }
+                Label { Text(L10n.Common.copy) } icon: { MenuIcon.copy.image }
             }
+            .tint(.primaryDS)
             // The system share menu: AirDrop, Messages, Mail and the rest.
             if let url = URL(string: share.shareLink(serverURL: store.serverURL)) {
                 ShareLink(item: url) {
-                    Label { Text(L10n.Common.share) } icon: { IconKit.share }
+                    Label { Text(L10n.Common.share) } icon: { MenuIcon.systemShare.image }
+                }
+                .tint(.primaryDS)
+            }
+            Section {
+                Button { store.send(.editTapped(share)) } label: {
+                    Label { Text(L10n.Common.edit) } icon: { MenuIcon.rename.image }
+                }
+                .tint(.primaryDS)
+            }
+            Section {
+                RemovableMenuButton(title: L10n.Common.delete, icon: MenuIcon.delete.image, isRemoval: true) {
+                    store.send(.deleteTapped(share))
                 }
             }
-            Divider()
-            Button { store.send(.editTapped(share)) } label: {
-                Label { Text(L10n.Common.edit) } icon: { IconKit.rename }
+        }
+
+        private var directButtons: some View {
+            ForEach(share.directLinkChoices) { choice in
+                Button {
+                    onToast(.success(share.copyDirectLink(serverURL: store.serverURL, mode: choice.mode)))
+                } label: {
+                    Text(choice.title)
+                    Text(choice.detail)
+                }
             }
-            Button(role: .destructive) { store.send(.deleteTapped(share)) } label: {
-                Label { Text(L10n.Common.delete) } icon: { IconKit.delete }
+        }
+    }
+
+    struct MacReceivedShareMenu: View {
+        let share: Share
+        let store: StoreOf<SharedFeature>
+        let onOpen: (Share) -> Void
+        let onToast: (DSToastMessage) -> Void
+
+        var body: some View {
+            Button { onOpen(share) } label: {
+                Label { Text(L10n.Browse.open) } icon: { MenuIcon.open(isDirectory: share.isDirectory).image }
+            }
+            .tint(.primaryDS)
+            if share.receivedFileItem != nil, share.isDownloadAllowed {
+                Button { store.send(.downloadTapped(share)) } label: {
+                    Label { Text(L10n.Browse.actionDownload) } icon: { MenuIcon.download.image }
+                }
+                .tint(.primaryDS)
+            }
+            Section {
+                Button {
+                    onToast(.success(share.copyShareLink(serverURL: store.serverURL)))
+                } label: {
+                    Label { Text(L10n.Shared.copyLink) } icon: { MenuIcon.directLink.image }
+                }
+                .tint(.primaryDS)
             }
         }
     }

@@ -40,6 +40,7 @@ struct BrowseContentView: View {
     /// swipe morphs back to the visible image instead of the one first tapped. `nil` until the
     /// gallery reports a page, then the tapped item's id is used.
     @State private var galleryCurrentItemID: String?
+    @State private var isPeeking = false
     @Environment(\.isSplitViewDetail) private var isSplitViewDetail
     /// The screen's bottom safe area (the home indicator), part of the path bar's clearance.
     @State private var bottomSafeInset: CGFloat = 0
@@ -59,7 +60,6 @@ struct BrowseContentView: View {
 
     private var viewMode: BrowseViewMode {
         #if os(macOS)
-            // The Mac always shows the sortable column table.
             return .table
         #else
             let mode = BrowseViewMode(rawValue: viewModeRaw) ?? .list
@@ -132,12 +132,16 @@ struct BrowseContentView: View {
                 galleryCurrentItemID: $galleryCurrentItemID
             ))
         #if os(macOS)
-            .modifier(MacBrowseInspector(screen: store) { shareTarget = $0 })
+            .modifier(MacBrowsePanels(
+                store: store,
+                isPeeking: $isPeeking,
+                shareTarget: $shareTarget,
+                toastMessage: $toastMessage,
+                onOpen: handleTap
+            ))
         #endif
     }
 
-    /// Placeholder rows, cells or table rows in the current view mode, while a folder's first
-    /// listing or a search's first answer is on its way.
     @ViewBuilder
     private var loadingSkeleton: some View {
         if viewMode == .table {
@@ -161,7 +165,7 @@ struct BrowseContentView: View {
                         shouldKeepClipboard: shouldKeepClipboardAfterCopy,
                         isFilesPickerPresented: $isFilesPickerPresented,
                         onOpen: handleTap,
-                        onQuickLookUnavailable: { toastMessage = DSToastMessage(icon: IconKit.errorFill, text: $0) }
+                        isPeeking: $isPeeking
                     ) { fileActionsMenu(for: $0) }
                 #endif
             } else if viewMode != .grid {
@@ -203,11 +207,6 @@ struct BrowseContentView: View {
                 ? UploadToVisibleFolderAction { isFilesPickerPresented = true }
                 : nil
         )
-        .syncCompletedToast(
-            hasFinishedRefreshing: hasFinishedRefreshing,
-            isErrorFree: store.phase.errorMessage == nil,
-            extraBottomInset: bottomChromeClearance
-        )
         #endif
         .focusedSceneValue(\.browseCreateAvailability, store.createAvailability)
         .hapticFeedback(.success, trigger: hasFinishedRefreshing) { _, _ in store.phase.errorMessage == nil }
@@ -225,6 +224,9 @@ struct BrowseContentView: View {
             PinnedTitleSearchHeader(
                 title: displayTitle,
                 selectionTitle: store.isSelecting ? L10n.Common.selectedCount(store.selectedItems.count) : nil,
+                subtitle: store.headerSubtitle,
+                crumbs: store.headerCrumbs,
+                onCrumbTapped: { store.send(.delegate(.openPath(path: $0.path, title: $0.title))) },
                 searchText: $store.searchQuery.sending(\.searchQueryChanged),
                 shouldFadeIntoContent: viewMode != .table,
                 isSearchPending: store.isSearchPending
@@ -254,7 +256,6 @@ struct BrowseContentView: View {
                     }
                 },
                 onTrash: store.shouldShowTrashButton && !isSplitViewDetail ? { store.send(.trashTapped) } : nil,
-                hasClipboardItems: store.clipboard != nil && !store.directoryPath.isEmpty,
                 clipboardMenu: {
                     BrowseClipboardMenu(store: store, shouldKeepClipboard: shouldKeepClipboardAfterCopy)
                 }
@@ -324,11 +325,14 @@ struct BrowseContentView: View {
             BrowseSelectionToolbar(store: store) { shareTarget = $0 }
         }
         .modifier(BrowseListSheets(store: store, isSortSheetPresented: $isSortSheetPresented))
+        #if os(macOS)
+            .modifier(ArchivePeekPresenter(store: store))
+        #endif
     }
 
     private var previewPresentedBinding: Binding<Bool> {
         Binding(
-            get: { store.previewItem != nil && store.isPreviewContentReady },
+            get: { store.previewItem != nil && store.isPreviewContentReady && !store.isArchivePeek },
             set: {
                 if !$0 {
                     store.send(.previewDismissed)

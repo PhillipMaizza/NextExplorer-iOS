@@ -14,11 +14,14 @@ extension BrowseFeature {
     func reduceSearch(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .rowTapped(item):
+            if !state.isPreviewOutsideListing, state.items[id: item.id] == nil, let hit = state.searchHit(id: item.id) {
+                return .send(.searchResultTapped(hit))
+            }
             guard item.isDirectory else {
                 // Google Drive stub files (`.gsheet`, `.gdoc`, …) link out to a real
                 // Google document: open that, don't show the JSON stub.
                 if item.isGoogleDocsPointer {
-                    return openGoogleDocsPointer(serverURL: state.serverURL, item: item)
+                    return openGoogleDocsPointer(state, item: item)
                 }
                 // Sets `previewItem` unconditionally so the viewer presents immediately.
                 // • Files the app has no viewer for (archives it can't browse, known
@@ -50,15 +53,17 @@ extension BrowseFeature {
             state.searchQuery = query
             guard isNewTerm else { return .none }
             state.searchLimit = FilesClient.searchLimitSteps[0]
+            state.volumeSearch.limit = FilesClient.searchLimitSteps[0]
             return search(&state)
 
         case let .searchScopeChanged(scope):
             guard scope != state.searchScope else { return .none }
             state.searchScope = scope
             state.searchLimit = FilesClient.searchLimitSteps[0]
+            state.volumeSearch = VolumeSearch()
             // Another folder to search from: what was saved below the old one says nothing.
             state.searchSavedItems = nil
-            return .merge(.cancel(id: CancelID.searchSavedItems), search(&state, isDebounced: false))
+            return .merge(.cancel(id: state.cancelID(.searchSavedItems)), search(&state, isDebounced: false))
 
         case .searchShowMoreTapped:
             guard state.canShowMoreSearchResults else { return .none }
@@ -68,6 +73,31 @@ extension BrowseFeature {
 
         case .searchRetryTapped:
             return refreshSearch(&state)
+
+        case .searchVolumesShowMoreTapped:
+            guard state.volumeSearch.canShowMore, state.volumeSearch.phase != .loading else { return .none }
+            let steps = FilesClient.searchLimitSteps
+            state.volumeSearch.limit = steps.first { $0 > state.volumeSearch.limit } ?? state.volumeSearch.limit
+            state.volumeSearch.phase = .loading
+            return fetchVolumeResults(state, isDebounced: false)
+
+        case let .searchVolumesResponse(_, term)
+            where term != SearchTerm(state.searchQuery).text || !state.isSearchingMyFilesAndVolumes:
+            return .none
+
+        case let .searchVolumesResponse(.success(page), _):
+            state.volumeSearch.phase = .loaded
+            state.volumeSearch.results = Array(
+                IdentifiedArray(page.items, id: \.id, uniquingIDsWith: { first, _ in first })
+            )
+            state.volumeSearch.shortfall = SearchShortfall(page)
+            return .none
+
+        case let .searchVolumesResponse(.failure(error), _):
+            state.volumeSearch.results = []
+            state.volumeSearch.shortfall = nil
+            state.volumeSearch.phase = Self.meansNoVolumes(error) ? .loaded : .failed(searchFailureMessage(error))
+            return .none
 
         case let .searchSavedItemsLoaded(items):
             savedSearchItemsLoaded(items, state: &state)
@@ -129,12 +159,28 @@ extension BrowseFeature {
 
         case let .searchResultsResponse(.success(page), term):
             state.searchPhase = .loaded
+            state.elsewherePhase = .idle
+            state.elsewhereResults = []
             state.searchResults = IdentifiedArray(page.items, id: \.id, uniquingIDsWith: { first, _ in first })
             state.searchAnsweredTerm = term
             state.searchShortfall = SearchShortfall(page)
             // Drop any selected category the new results no longer contain, so the filter
             // can't strand the list on an empty set the sheet doesn't even offer.
             state.selectedSearchCategories.formIntersection(Set(state.availableSearchCategories))
+            return searchElsewhereIfEmpty(&state, page: page, term: term)
+
+        case let .searchElsewhereResponse(_, term)
+            where term != SearchTerm(state.searchQuery).text || state.elsewherePhase != .loading:
+            return .none
+
+        case let .searchElsewhereResponse(.success(page), _):
+            let folderPrefix = state.directoryPath + "/"
+            state.elsewhereResults = page.items.filter { !$0.id.hasPrefix(folderPrefix) }
+            state.elsewherePhase = .loaded
+            return .none
+
+        case let .searchElsewhereResponse(.failure(error), _):
+            state.elsewherePhase = .failed(searchFailureMessage(error))
             return .none
 
         case let .searchResultsResponse(.failure(error), term):
@@ -171,6 +217,14 @@ extension BrowseFeature {
 }
 
 extension BrowseFeature {
+    static func meansNoVolumes(_ error: FilesClientError) -> Bool {
+        switch error {
+        case .forbidden, .offline, .server(statusCode: HTTPStatus.notFound),
+             .serverMessage(statusCode: HTTPStatus.notFound, _): true
+        default: false
+        }
+    }
+
     func saveSort(_ state: inout State, option: SortOption, direction: SortDirection) -> Effect<Action> {
         let sort = FolderSort(field: option.rawValue, isAscending: direction == .ascending)
         let path = FolderSort.folderKey(state.directoryPath)
@@ -189,6 +243,6 @@ extension BrowseFeature {
             else { return }
             await send(.folderSortSaved(path: path, echoed))
         }
-        .cancellable(id: CancelID.folderSort(path), cancelInFlight: true)
+        .cancellable(id: state.cancelID(.folderSort(path)), cancelInFlight: true)
     }
 }

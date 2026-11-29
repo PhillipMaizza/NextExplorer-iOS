@@ -11,7 +11,7 @@ private enum Constants {
     static let tagVerticalPadding: CGFloat = .space4
     static let tagBorderWidth: CGFloat = 1
     /// Accent avatar dimming on an inactive account, so it reads as not current.
-    static let inactiveOpacity: Double = 0.35
+    static let inactiveOpacity: Double = .opacityDim
 }
 
 // MARK: Accounts (multiserver switcher)
@@ -61,7 +61,7 @@ struct SettingsAccountsSection: View {
             withAnimation(DSMotion.disclosure) { isActiveAccountExpanded.toggle() }
         } label: {
             HStack(spacing: Constants.profileRowSpacing) {
-                AvatarView(displayName: account.displayName, size: Constants.avatarSize)
+                AvatarView.person(account.displayName, size: Constants.avatarSize)
 
                 VStack(alignment: .leading, spacing: .space2) {
                     Text(account.displayName).type(.body2(.bold), style: .primaryOnSurface)
@@ -99,7 +99,7 @@ struct SettingsAccountsSection: View {
             store.send(.switchAccountTapped(account.id))
         } label: {
             HStack(spacing: Constants.profileRowSpacing) {
-                AvatarView(displayName: account.displayName, size: Constants.avatarSize)
+                AvatarView.person(account.displayName, size: Constants.avatarSize)
                     .opacity(Constants.inactiveOpacity)
 
                 VStack(alignment: .leading, spacing: .space2) {
@@ -176,6 +176,7 @@ extension SettingsFeature.State {
             guard account.isActive else { return account }
             var current = account
             current.email = user.email ?? account.email
+            current.isAdmin = user.isAdmin
             return current
         }
     }
@@ -190,7 +191,8 @@ extension SettingsFeature.State {
             username: user.username,
             serverURL: serverURL,
             isActive: true,
-            email: user.email
+            email: user.email,
+            isAdmin: user.isAdmin
         )
     }
 }
@@ -286,7 +288,7 @@ struct SettingsServerStorageSection: View {
                             Text(row.volume.name).type(.body2(.regular), style: .primaryOnSurface)
                             Spacer()
                             if let usage = row.usage, usage.isMeaningful {
-                                Text(usageCaption(usage)).type(.body3(.regular), style: .secondary)
+                                Text(usage.usedCaption).type(.body3(.regular), style: .secondary)
                             } else if row.usage == nil {
                                 DSSpinner(size: .small)
                             }
@@ -303,11 +305,14 @@ struct SettingsServerStorageSection: View {
             .listRowBackground(Color.backgroundSecondary)
         }
     }
+}
 
-    private func usageCaption(_ usage: StorageUsage) -> String {
+@MainActor
+extension StorageUsage {
+    var usedCaption: String {
         L10n.Settings.serverStorageUsed(
-            FileSizeFormat.string(usage.used),
-            FileSizeFormat.string(usage.capacity)
+            FileSizeFormat.string(used),
+            FileSizeFormat.string(capacity)
         )
     }
 }

@@ -3,10 +3,6 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-private enum Constants {
-    static let iconSize: CGFloat = .size64
-}
-
 /// Full screen stand in for a file the app has no viewer for (`FileItem.isUnsupportedForPreview`)
 /// a font, a disk image, a `.webm` AVFoundation can't decode. Mirrors the Files app: the
 /// file's icon, name, type and size centered on screen, a `DSInfoCard` saying it can't be
@@ -40,28 +36,7 @@ struct UnsupportedFilePreviewView: View {
 
     private var content: some View {
         #if os(macOS)
-            // Finder's look for a file Quick Look can't show: its real icon, name and details,
-            // then the apps that can open it.
-            ContentUnavailableView {
-                Label {
-                    Text(item.name)
-                } icon: {
-                    Image(nsImage: MacFileTypeIcon.image(forFileName: item.name))
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: Constants.iconSize, height: Constants.iconSize)
-                }
-            } description: {
-                Text(verbatim: L10n.UnsupportedPreview.macDescription(
-                    item.previewTypeText, FileSizeFormat.string(item.size), L10n.UnsupportedPreview.cannotOpen
-                ))
-            } actions: {
-                MacOpenWithButtons(source: systemShare)
-            }
-            // Fills the sheet: without it the sheet centers a content sized view, leaving empty
-            // bands above the bar and below the content.
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.backgroundPrimary.ignoresSafeArea())
+            MacNoPreviewPage(item: item, source: systemShare)
         #else
             FileSummaryView(item: item, message: L10n.UnsupportedPreview.cannotOpen)
         #endif

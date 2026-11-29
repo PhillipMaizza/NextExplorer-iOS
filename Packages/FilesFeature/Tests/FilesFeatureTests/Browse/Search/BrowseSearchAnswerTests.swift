@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import FilesClient
 @testable import FilesFeature
 import Foundation
@@ -95,7 +96,15 @@ struct BrowseSearchAnswerTests {
             $0.searchPhase = .loaded
             $0.searchResults = []
             $0.searchAnsweredTerm = Constants.longerTerm
+            #if os(macOS)
+                $0.elsewherePhase = .loading
+            #endif
         }
+        #if os(macOS)
+            await store.receive(\.searchElsewhereResponse) {
+                $0.elsewherePhase = .loaded
+            }
+        #endif
     }
 
     @Test("Shortening the term below what the server searches swaps the answer for the instant matches")
@@ -248,6 +257,13 @@ struct BrowseSearchAnswerTests {
             "Docs/rapport.pdf",
             "Docs/vieux-rapport.pdf",
         ])
+    }
+
+    @Test("Searching everywhere from My Files matches its files at once, since it asks My Files too")
+    func everywhereFromMyFilesInstantMatches() {
+        let myFiles = reportsState(PersonalSpace.rootPath, scope: .everywhere)
+        #expect(instantIDs(TestSearch.rankTerm, in: myFiles).count == 3)
+        #expect(instantIDs(TestSearch.rankTerm, in: reportsState(PersonalSpace.rootPath)).count == 3)
     }
 
     @Test("A path below a folder is what follows it, and the whole path below the root")

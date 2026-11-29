@@ -8,7 +8,6 @@ common.remove	Verwijderen
 common.clear	Wissen
 common.done	Gereed
 common.openSettings	Open Instellingen
-common.logOut	Uitloggen
 common.close	Sluiten
 common.back	Terug
 common.share	Delen
@@ -68,6 +67,16 @@ browse.actionPermissions	Rechten
 browse.actionRename	Naam wijzigen
 browse.actionRefreshSize	Grootte vernieuwen
 browse.actionExtract	Uitpakken
+browse.actionExtractHere	Hier uitpakken
+browse.actionVersions	Versies
+browse.actionShowAllVersions	Alle versies tonen…
+browse.downloadAsTitle	%lld onderdelen downloaden als
+browse.downloadOneArchive	Eén archief
+browse.downloadSeparateFiles	Losse bestanden
+browse.downloadSeparateFilesHint	Elke map komt als eigen ZIP.
+browse.downloadSaveTo	Bewaar in
+browse.downloadToFilesApp	Bestanden
+browse.downloadToShareSheet	Delen…
 browse.actionCompress	Comprimeren
 browse.actionDownload	Downloaden
 browse.actionAddToFavorites	Aan favorieten toevoegen
@@ -92,19 +101,38 @@ browse.searchNoMatchesInFolder	Geen resultaten voor “%@”.
 browse.searchEverywhere	Overal zoeken
 browse.searchFailed	Zoeken mislukt. Controleer je verbinding en probeer het opnieuw.
 browse.progressExtracting	Uitpakken…
+browse.archivePasswordTitle	Wachtwoord vereist
+browse.archivePasswordMessage	Dit archief is beveiligd. Voer het wachtwoord in om het uit te pakken.
+browse.archivePasswordPlaceholder	Wachtwoord van het archief
+browse.archivePasswordInvalid	Onjuist wachtwoord, of het archief is beschadigd.
 browse.progressCompressing	Comprimeren…
 browse.offlineBannerDetail	Bewaarde kopie van %@ wordt getoond
 browse.actionCopy	Kopiëren
-browse.destinationPickerMoveTitle	Verplaatsen naar…
+browse.destinationPickerMoveTitle	Verplaatsen naar
 browse.destinationPickerConfirmMove	Hierheen verplaatsen
+browse.destinationPickerCopyTitle	Kopiëren naar
+browse.destinationPickerConfirmCopy	Hierheen kopiëren
+browse.actionMoveTo	Verplaatsen naar…
+browse.actionCopyTo	Kopiëren naar…
 browse.destinationPickerNoFolders	Geen mappen hier
 browse.destinationPickerLoadFailed	Kan de mappen niet laden.
 browse.destinationPickerRecent	Recent
 browse.destinationPickerReplaceTitle	Welk bestand vervangen?
+browse.destinationPickerMoveItems#one	%lld item verplaatsen
+browse.destinationPickerMoveItems#other	%lld items verplaatsen
+browse.destinationPickerCopyItems#one	%lld item kopiëren
+browse.destinationPickerCopyItems#other	%lld items kopiëren
+browse.destinationPickerLocations	Locaties
+browse.destinationPickerInto	Naar %@
+browse.destinationPickerAlreadyThere	Al in %@
+browse.destinationPickerIntoItself	Een map kan niet in zichzelf
+browse.destinationPickerNoRights	Je kunt deze items hier niet toevoegen
+browse.destinationPickerChooseFolder	Kies een map
 browse.actionMove	Verplaatsen
 browse.actionPaste	Plakken
 browse.actionPasteCount	%lld items plakken
 browse.actionPasteHere	Hier plakken
+browse.actionPasteIntoFolder	Plak in map
 browse.actionClearClipboard	Klembord wissen
 browse.clipboardCopiedOne	%@ gekopieerd
 browse.clipboardCopiedMany	%lld items gekopieerd
@@ -137,6 +165,12 @@ favorites.editIconOutline	Omlijnd
 favorites.editIconSolid	Gevuld
 favorites.editColorLabel	Kleur
 favorites.editColorDefault	Standaard
+favorites.editColorRed	Rood
+favorites.editColorOrange	Oranje
+favorites.editColorYellow	Geel
+favorites.editColorGreen	Groen
+favorites.editColorBlue	Blauw
+favorites.editColorPurple	Paars
 favorites.editSave	Bewaren
 favorites.reorderFailed	Kan de nieuwe volgorde niet bewaren.
 favorites.removeConfirm#one	%lld favoriet verwijderen?
@@ -163,7 +197,7 @@ uploads.actionUploadFromPhotos	Uploaden vanuit galerij
 uploads.actionTakePhoto	Foto of video maken
 uploads.cameraDeniedTitle	Cameratoegang vereist
 uploads.cameraDeniedMessage	Sta cameratoegang toe in Instellingen om een foto of video te maken.
-uploads.destinationTitle	Uploaden naar…
+uploads.destinationTitle	Uploaden naar
 uploads.destinationConfirm	Hierheen uploaden
 uploads.reviewTitleOne	1 bestand uploaden
 uploads.reviewTitleMany	%lld bestanden uploaden
@@ -196,6 +230,7 @@ uploads.cancelAll	Alle uploads annuleren
 shared.navigationTitle	Gedeeld
 shared.segmentByMe	Door mij
 shared.segmentWithMe	Met mij
+shared.sharedWithMe	Gedeeld met mij
 shared.sectionExpired	Verlopen
 shared.filterAll	Alles
 shared.filterAnyone	Iedereen
@@ -247,6 +282,27 @@ shared.badgeExpired	verlopen
 shared.emptyByMe	Deel een bestand of map om de link hier te zien.
 shared.emptyWithMe	Links die anderen met je delen verschijnen hier.
 shared.noSearchMatches	Geen gedeelde items komen overeen met “%@”.
+shared.noSearchMatchesFiltered	Niets hier komt overeen met “%@”. Kies Alles om in alle links te zoeken.
+shared.searchPrompt	Shares zoeken
+shared.deleteLink	Link verwijderen
+shared.links	Links
+shared.quotedLabel	‘%@’
+shared.limit	Beperken
+shared.link	Link
+shared.direct	Direct
+shared.directDownloadLink	Directe downloadlink
+shared.directHint	Slaat de deelpagina over. Gebruik het om het bestand in te sluiten of in scripts.
+shared.directOpen	Openen in browser
+shared.directOpenDetail	Toont het als de browser dat kan, anders downloaden
+shared.directDownloadDetail	Slaat het bestand altijd op
+shared.directRawDetail	Kale bytes, voor scripts en insluiten
+shared.directZip	ZIP-download
+shared.directZipDetail	De hele map als één ZIP-bestand
+shared.linkExpires	Link verloopt
+shared.tomorrow	Morgen
+shared.inSevenDays	Over 7 dagen
+shared.inThirtyDays	Over 30 dagen
+shared.endsOn	Eindigt op %@
 shared.deleteTitle	Deellink verwijderen?
 shared.deleteMessage	De link werkt onmiddellijk niet meer. Het bestand of de map zelf blijft ongemoeid.
 shared.sharedByUnknown	Iemand
@@ -255,8 +311,6 @@ shared.metaSharedBy	Gedeeld door
 shared.metaSharedWith	Gedeeld met
 shared.anyoneWithLink	Iedereen met de link
 shared.actionShareLink	Link delen
-shared.actionFolderLink	Maplink
-shared.actionFileLink	Bestandslink
 shared.moreRecipients	+%lld
 shared.copiedShareLink	Deellink gekopieerd
 shared.copiedFolderZip	ZIP-link van map gekopieerd
@@ -264,8 +318,8 @@ shared.copiedDirectFile	Directe bestandslink gekopieerd
 createShare.title	Deellink maken
 createShare.titleCreated	Deellink aangemaakt
 createShare.sectionLabel	Label
-createShare.sectionAccessMode	Toegangsmodus
 createShare.sectionWhoCanAccess	Wie heeft toegang
+createShare.addPeople	Personen toevoegen
 createShare.sectionShareLink	Deellink
 createShare.togglePasswordProtect	Beveiligen met wachtwoord
 createShare.toggleSetExpiration	Vervaldatum instellen
@@ -285,6 +339,23 @@ createShare.summaryPasswordProtected	Beveiligd
 createShare.summaryExpires	Verloopt
 createShare.summarySpecificPeople	Specifieke personen
 createShare.errorPastExpiration	Kies een vervaldatum in de toekomst.
+createShare.peopleCan	Mensen kunnen
+createShare.accessViewOnly	Alleen bekijken
+createShare.accessViewOnlyHint	Openen en lezen. Geen kopieën.
+createShare.accessCanDownload	Downloaden
+createShare.accessCanDownloadHint	Openen en downloaden.
+createShare.accessCanEdit	Bewerken
+createShare.accessCanEditHint	Openen, wijzigen, toevoegen en bestanden verwijderen.
+createShare.accessCanEditFileHint	Openen, downloaden en het bestand wijzigen.
+createShare.accessCustomHint	Kies elke toestemming.
+createShare.permissionDelete	Bestanden verwijderen
+createShare.permissionCreateFolders	Mappen maken
+createShare.permissionCreateFiles	Bestanden maken
+createShare.permissionUpload	Bestanden en mappen uploaden
+createShare.versionsVisible	Bestandsversies tonen
+createShare.versionsVisibleHint	Wie deze deellink gebruikt, ziet de eerdere versies van de bestanden en kan ze terugzetten als bewerken is toegestaan.
+createShare.versionsDownload	Versies downloaden
+createShare.passwordAnyoneOnly	Alleen voor Iedereen met de link. Mensen die je kiest, melden zich in plaats daarvan aan.
 editShare.title	Deellink bewerken
 editShare.save	Wijzigingen bewaren
 editShare.passwordKeepHint	Laat leeg om het huidige wachtwoord te behouden
@@ -292,9 +363,6 @@ editShare.saved	Wijzigingen bewaard
 editShare.custom	Aangepast
 editShare.neverFooter	De link werkt tot je hem verwijdert.
 editShare.usersHint	Alleen de mensen die je kiest, na inloggen.
-editShare.readOnlyHint	Mensen kunnen openen en downloaden.
-editShare.readWriteHint	Mensen kunnen er ook in uploaden, hernoemen en verwijderen.
-editShare.readWriteFileHint	Mensen kunnen het bestand ook bewerken.
 editShare.discardTitle	Wijzigingen weggooien?
 editShare.discardMessage	Je wijzigingen aan deze link zijn niet bewaard.
 editShare.discard	Weggooien
@@ -325,6 +393,7 @@ accessRules.permissionHidden	Verborgen
 accessRules.remove	Verwijderen
 accessRules.unavailable	Toegangsregels zijn alleen beschikbaar voor beheerders.
 accessRules.saveButton	Wijzigingen bewaren
+settings.changesSaved	Wijzigingen bewaard
 settings.rowThumbnails	Miniaturen
 settings.rowAccessRules	Toegangsregels voor mappen
 settings.navigationTitle	Instellingen
@@ -364,7 +433,7 @@ settings.removeAllDownloadsConfirm	Alles verwijderen
 settings.removeAllDownloadsMessage	Hiermee worden alle gedownloade bestanden van dit apparaat verwijderd. Ze blijven op de server.
 settings.clearCacheTitle	Cache wissen?
 settings.clearCacheConfirm	Wissen
-settings.clearCacheMessage	Hiermee worden gecachte voorbeelden, miniaturen en offline bewaarde mapoverzichten gewist. Niets op de server wordt beïnvloed.
+settings.clearCacheMessage	Hiermee worden de gecachte voorbeelden, miniaturen en offline bewaarde mapoverzichten van dit account gewist. Andere accounts en de server worden niet beïnvloed.
 settings.signOutAlertTitle	Uitloggen?
 settings.signOutMessage	Je moet opnieuw inloggen om bij je bestanden te komen.
 settings.signOutButton	Uitloggen
@@ -391,6 +460,10 @@ fileInfo.rowSize	Grootte
 fileInfo.rowLocation	Locatie
 fileInfo.rowDateModified	Wijzigingsdatum
 fileInfo.rowDateCreated	Aanmaakdatum
+fileInfo.rowContains	Bevat
+fileInfo.rowWhere	Locatie
+fileInfo.rowModified	Gewijzigd
+fileInfo.rowCreated	Aangemaakt
 fileInfo.rowFiles	Bestanden
 fileInfo.rowFolders	Mappen
 fileInfo.rowTotalSize	Totale grootte
@@ -403,6 +476,7 @@ fileInfo.rowDateTaken	Opnamedatum
 fileInfo.rowDuration	Duur
 fileInfo.partialScan	Gedeeltelijke scan geteld: deze map is erg groot.
 permissions.title	Rechten
+permissions.titleFor	Rechten voor “%@”
 permissions.sectionMode	Modus
 permissions.numericLabel	Numeriek
 permissions.applyToEnclosed	Toepassen op ingesloten items
@@ -418,11 +492,21 @@ permissions.scopeOthers	Anderen
 permissions.rightRead	Lezen
 permissions.rightWrite	Schrijven
 permissions.rightExecute	Uitvoeren
+permissions.rightOpen	Openen
+permissions.rightRun	Uitvoeren
+permissions.scopeEveryone	Iedereen
 archive.emptyFolder	Deze map is leeg.
+archive.unreadable	Dit archief is leeg of kan niet worden gelezen.
 archive.openFailed	Kan dit bestand niet openen.
 archive.openArchiveFailed	Kan dit archief niet openen.
 archive.entryTooLarge	Dit item is te groot om te openen.
+archive.passwordProtected	Dit archief is beveiligd met een wachtwoord.
+archive.tooManyEntries	Dit archief bevat te veel onderdelen om te openen.
+archive.entryEncrypted	Dit bestand is versleuteld en kan niet worden bekeken.
 gallery.loadFailed	Kan deze afbeelding niet laden.
+gallery.loadFailedTitle	Kan %@ niet laden
+gallery.decodeFailed	Het bestand is mogelijk beschadigd of heeft een formaat dat deze Mac niet kan lezen.
+gallery.checkConnection	Controleer de verbinding en probeer het opnieuw.
 textPreview.saved	Bewaard
 textPreview.loadFailed	Kan dit bestand niet laden. Controleer je verbinding en probeer het opnieuw.
 userManagement.navigationTitle	Gebruikersbeheer
@@ -545,9 +629,10 @@ login.passwordField	Wachtwoord
 login.submit	Inloggen
 login.plaintextWarning	Deze verbinding is niet versleuteld. Je wachtwoord en sessie worden onversleuteld over het lokale netwerk verzonden.
 error.sessionExpired	Je sessie is verlopen. Meld je opnieuw aan.
+error.accountsSignedOut	Afgemeld bij %@. Meld je opnieuw aan met Account toevoegen.
 error.rateLimited	Te veel verzoeken. Probeer het zo dadelijk opnieuw.
 error.network	Kan de server niet bereiken.
-error.offline	Je bent offline. Maak verbinding met internet en probeer het opnieuw.
+error.offline	Kan de server niet bereiken. Controleer je verbinding en probeer het opnieuw.
 error.decoding	De server gaf een onverwacht antwoord.
 error.server	Serverfout (%lld).
 error.forbidden	Je hebt geen toestemming om dat te doen.
@@ -607,8 +692,8 @@ login.serverInfoTitle	Wat is een server?
 login.serverInfoBody	NextExplorer maakt verbinding met je eigen NextExplorer-server. Een beheerder beheert de server, maakt accounts aan en deelt het webadres met je. Voer dat adres in om in te loggen.\n\nNog geen server? De installatiegids laat zien hoe je er zelf een host.
 login.serverInfoGuide	Installatiegids openen
 login.ssoButton	Aanmelden met SSO
+login.ssoOnlyNote	Deze server gebruikt single sign-on. Je logt in met het account van je organisatie in een beveiligd venster.
 login.errorSso	Eenmalige aanmelding is niet voltooid. Probeer het opnieuw.
-common.syncCompleted	Synchronisatie voltooid
 settings.toggleShowTabLabels	Tabbladlabels tonen
 login.orDivider	of
 login.errorNoAuthMethods	Op deze server zijn geen aanmeldmethoden ingeschakeld.
@@ -622,6 +707,10 @@ tipJar.toastThanks	Bedankt voor je steun aan het project! 🙏
 tipJar.errorLoad	Kan de fooiopties niet laden. Probeer het opnieuw.
 tipJar.errorPurchase	De aankoop is niet gelukt. Probeer het opnieuw.
 tipJar.pending	Wachten op goedkeuring. Er wordt afgeschreven zodra dit is goedgekeurd.
+tipJar.mostPopular	Meest gekozen
+tipJar.noteCoffee	Brandstof voor een middag vol fixes
+tipJar.noteCake	Helpt de volgende functie uit te brengen
+tipJar.noteGenerous	Houdt NextExplorer gratis voor iedereen
 settings.sectionAccounts	Accounts
 settings.addAccount	Account toevoegen
 settings.accountSignOut	Afmelden
@@ -680,10 +769,6 @@ browse.clipboardCutMany	%lld onderdelen klaar om te verplaatsen
 menu.enclosingFolder	Bovenliggende map
 common.more	Meer
 openWith.print	Druk af…
-menu.newWindow	Nieuw venster
-menu.newTab	Nieuw tabblad
-browse.actionOpenInNewWindow	Open in nieuw venster
-browse.actionOpenInNewTab	Open in nieuw tabblad
 select.slideTipTitle	Veeg om te selecteren
 select.slideTipMessage	Veeg met een vinger zijwaarts over onderdelen om er meerdere tegelijk te selecteren.
 settings.rowAppearance	Weergave
@@ -692,6 +777,9 @@ appearance.light	Licht
 appearance.dark	Donker
 browse.myFiles	Mijn bestanden
 browse.myFilesSubtitle	Alleen zichtbaar voor jou
+browse.noValue	--
+browse.today	Vandaag
+browse.yesterday	Gisteren
 downloadQueue.navigationTitle	Downloadwachtrij
 downloadQueue.emptyList	Geen downloads bezig.
 downloadQueue.statusSaved	Opgeslagen
@@ -709,6 +797,8 @@ browse.downloadSavedTo	Bewaard in %@
 browse.downloadSavedAllTo	%1$lld items bewaard in %2$@
 macSettings.labelFormat	%@:
 macSettings.addAccount	Account toevoegen…
+macSettings.accountSettings	Accountinstellingen
+macSettings.switchAccountHeader	Wissel van account
 macSettings.changePassword	Wachtwoord wijzigen…
 macSettings.signOut	Afmelden…
 macSettings.switchAccount	Naar dit account overschakelen
@@ -720,25 +810,32 @@ macSettings.roleUser	Gebruiker
 macSettings.status	Status
 macSettings.statusSignedIn	Aangemeld
 macSettings.cache	Cache
+macSettings.cachedFiles	Bestanden in cache
 macSettings.support	Hulp en ondersteuning…
 macSettings.permission	Toegang
 macSettings.icon	Symbool
 menu.go	Ga
-menu.activity	Overdrachten
 menu.showAll	Toon alles
 uploads.notifyDone	Uploads voltooid
 uploads.notifyBody#one	%lld bestand geüpload
 uploads.notifyBody#other	%lld bestanden geüpload
+uploads.summary	%1$lld van %2$lld geüpload
+uploads.uploadMore	Meer bestanden uploaden
 downloadQueue.notifyDone	Downloads voltooid
 fileInfo.rowSoftware	Software
 fileInfo.sectionVersions	Versies
 fileInfo.versionsNone	Geen eerdere versies
+fileInfo.versionsLoadFailed	Kan versies niet laden. Controleer de verbinding en probeer het opnieuw.
 fileInfo.versionRestore	Zet terug…
 fileInfo.restoreTitle	Deze versie terugzetten?
 fileInfo.restoreMessage	Het bestand gaat terug naar hoe het was op %@. De huidige inhoud blijft bewaard als versie.
 fileInfo.restoreConfirm	Zet terug
 fileInfo.sectionSharing	Delen
 fileInfo.notShared	Geen deellinks
+fileInfo.createLink	Link maken
+fileInfo.newLink	Nieuwe link
+fileInfo.versionCurrent	Huidig
+fileInfo.quickFavorite	Favoriet
 fileInfo.versionActions	Versieacties
 fileInfo.versionViewText	Tekst bekijken
 fileInfo.versionTextTruncated	Alleen het eerste deel van deze versie wordt getoond.
@@ -767,8 +864,6 @@ menu.copyPath	Kopieer pad
 menu.recentFolders	Recente mappen
 menu.clearRecent	Wis menu
 common.loading	Laden…
-browse.quickLookUnavailable	Snelle weergave is niet beschikbaar voor dit bestandstype.
-browse.quickLookTooLarge	Dit bestand is te groot voor Snelle weergave.
 menu.zoomIn	Zoom in
 menu.zoomOut	Zoom uit
 menu.zoomToFit	Passend in venster
@@ -818,6 +913,7 @@ clientCertificate.removeMessage	NextExplorer toont het niet meer aan %@. Als die
 clientCertificate.removeConfirm	Verwijder
 clientCertificate.expiredWarning	Dit certificaat is verlopen. De server zal het waarschijnlijk weigeren.
 clientCertificate.errorRemove	Kan het certificaat niet van dit apparaat verwijderen.
+login.clientCertificateAdded	Certificaat toegevoegd
 login.usingClientCertificate	Clientcertificaat %@ in gebruik
 login.changeClientCertificate	Wijzig
 login.ssoClientCertificateNote	Eenmalige aanmelding opent in Safari, dat het clientcertificaat van deze app niet kan gebruiken. Log in met je wachtwoord of installeer het certificaat op dit apparaat om eenmalige aanmelding te gebruiken.
@@ -898,7 +994,7 @@ shareUpload.retrySignInBody	Log in bij NextExplorer en tik daarna opnieuw op ‘
 shareUpload.causeFolder	Mappen kunnen niet worden gedeeld. Deel in plaats daarvan de bestanden erin.
 shareUpload.accountSummary	%1$@ · %2$@
 shareUpload.notificationMoreNames	nog %lld
-unsupportedPreview.macDescription	%1$@ · %2$@\n%3$@
+unsupportedPreview.noPreview	Geen voorvertoning voor %@-bestanden
 uploadSettings.navigationTitle	Uploads
 uploadSettings.subtitle	Stel in hoe bestanden naar de server worden verzonden.
 uploadSettings.chunkedEnable	Uploads in delen inschakelen
@@ -956,6 +1052,7 @@ activityLog.retentionInvalid	Tussen 1 en 3650 dagen.
 activityLog.saveButton	Wijzigingen bewaren
 activityLog.off	Het logboek staat uit, er wordt niets vastgelegd.
 activityLog.none	Nog niets vastgelegd.
+activityLog.noMatches	Niets komt overeen met deze filters.
 activityLog.filterAction	Soort
 activityLog.anyAction	Alle soorten
 activityLog.filterOutcome	Resultaat
@@ -1184,17 +1281,24 @@ twoFactor.shareCodesButton	Codes delen
 twoFactor.turnOffButton	Uitschakelen
 twoFactor.turnOnButton	Inschakelen
 browse.actionAvailableOffline	Offline beschikbaar
+browse.actionKeepOffline	Offline bewaren
 browse.actionSaveToDevice	Bewaar op apparaat
 previewToolbar.saveToDevice	Bewaar op apparaat
 downloadQueue.savedToPhotos	Bewaard in Foto’s
 downloadQueue.savedToDevice	Bewaard op je apparaat
 downloadQueue.photosAccessDenied	Sta in Instellingen toegang tot Foto’s toe om afbeeldingen en video’s te bewaren.
 downloadQueue.photosSaveFailed	Kon dit niet aan Foto’s toevoegen.
+downloadQueue.summary	%1$lld van %2$lld bewaard
 tab.offline	Offline
 offline.sectionSavedEarlier	Eerder bewaard
 offline.newFilesBadge	Nieuwe bestanden offline beschikbaar
 search.onDevice	Op apparaat
 search.remote	Extern
+search.inOtherFolders	In andere mappen
+search.volumes	Volumes
+search.noMatchesAnywhere	Nergens resultaten voor ‘%@’.
+search.nothingInThisFolder	Niets in deze map heet of bevat ‘%@’.
+search.showAllEverywhere	Alle resultaten overal tonen
 offline.tabEmpty	Er is nog niets offline beschikbaar. Kies ‘Offline beschikbaar’ bij een bestand of map.
 offline.removeItemTitle	‘%@’ verwijderen uit Offline beschikbaar?
 offline.removeItemsTitle	%lld onderdelen verwijderen uit Offline beschikbaar?
@@ -1212,7 +1316,10 @@ shareUpload.nameLabel	Bestandsnaam
 shareUpload.namesLabel	Bestandsnamen
 shareUpload.nameHint	De naam waaronder het bestand wordt geüpload. De extensie blijft hetzelfde.
 spotlight.placeholder	Bestanden en mappen zoeken
+spotlight.hintMove	Navigeren
+spotlight.hintOpen	Openen
 trash.title	Prullenbak
+trash.searchPrompt	Zoeken in prullenmand
 trash.moveToTrash	Naar prullenbak verplaatsen
 trash.deletePermanently	Definitief verwijderen
 trash.deleteMessage#one	Het gaat naar de prullenbak, die verwijderde onderdelen %lld dag bewaart zodat ze teruggezet kunnen worden.
@@ -1252,6 +1359,7 @@ trash.deletedByUnknown	Onbekend
 trash.deletedBy	Verwijderd door %@
 trash.restore	Terugzetten
 trash.restoreTo	Terugzetten naar…
+trash.restoreToTitle	Terugzetten naar
 trash.restoreHere	Hier terugzetten
 trash.restoreFolder	Hele map terugzetten
 trash.openLocation	Oorspronkelijke locatie openen
@@ -1321,17 +1429,43 @@ shareUpload.failureTooLarge#one	%lld bestand is niet geüpload. De verbinding me
 shareUpload.failureTooLarge#other	%lld bestanden zijn niet geüpload. De verbinding met je server weigert zulke grote bestanden. Deel ze opnieuw en NextExplorer verstuurt ze in delen.
 shareUpload.startedDeferred	Bewaard voor NextExplorer. Open de app om je grote bestanden te uploaden.
 menu.goToFolderPlaceholder	Documenten/Rapporten
+menu.toggleSidebar	Toon of verberg navigatiekolom
+menu.hideInspector	Verberg inspector
 emptyState.dropHintFiles	Je kunt ook bestanden hierheen slepen vanuit Bestanden of Foto's.
 emptyState.dropHintFinder	Je kunt ook bestanden hierheen slepen vanuit de Finder.
+login.stepServer	Server
+login.stepLogIn	Inloggen
+login.stepCode	Code
+apiTokens.badgeExpired	Verlopen
+common.decrease	Verlagen
+common.increase	Verhogen
+common.moreInfo	Meer info
+common.retryFailed	Mislukte opnieuw proberen
+common.clearFinished	Voltooide wissen
+versionedFiles.pathHeader	Pad
+versionedFiles.versionsHeader	Versies
+fileInfo.sectionSelected	Geselecteerd
+fileInfo.selectionFootnote	Delen, versies en rechten worden getoond als er één onderdeel is geselecteerd.
+fileInfo.moreSelected	nog %lld
+fileInfo.dateRange	%1$@ – %2$@
+browse.folderCount#one	%lld map
+browse.folderCount#other	%lld mappen
+browse.fileCount#one	%lld bestand
+browse.fileCount#other	%lld bestanden
+browse.contentSummary	%1$@, %2$@
 settings.rowDefaultSort	Standaardsortering
 settings.rowSortOrder	Volgorde
-settings.defaultSortFooter	Mappen die je niet hebt gesorteerd, openen in deze volgorde. Een map die je sorteert, houdt zijn eigen volgorde op elk apparaat dat bij deze server is ingelogd.
+settings.defaultSortFooter	Mappen die je niet hebt gesorteerd, openen in deze volgorde.\nEen map die je sorteert, houdt zijn eigen volgorde op elk apparaat dat bij deze server is ingelogd.
 settings.sectionSecurity	Beveiliging
 settings.rowRequireSignIn	Inloggen vereisen
 lock.title	NextExplorer is vergrendeld
 lock.subtitle	Log opnieuw in om je bestanden te openen.
 lock.signIn	Inloggen
 lock.otherAccount	Dat is een ander account. Log in als %@ om te ontgrendelen, of log uit.
+lock.status	Vergrendeld
+lockedSettings.note	%@ is vergrendeld. Account- en serverinstellingen komen terug nadat je opnieuw inlogt.
+lockedSettings.showLockScreen	Toon vergrendelscherm
+lockedSettings.accountFooter	Dit account is vergrendeld en de sessie is beëindigd. Log opnieuw in via het vergrendelscherm om de instellingen en die van de server te zien.
 requireSignIn.footer	Als je de app verlaat, wordt dit account vergrendeld en eindigt de sessie. Ontgrendelen vraagt een nieuwe login, met je beveiligingssleutel als je login daarom vraagt.
 requireSignIn.sectionLock	Vergrendelen
 requireSignIn.appStart	Bij het starten van de app
@@ -1344,6 +1478,50 @@ requireSignIn.keepOfflineFilesFooter	Als dit uit staat, verwijdert vergrendelen 
 shareUpload.locked	NextExplorer is vergrendeld. Open de app, log opnieuw in en deel daarna opnieuw.
 requireSignIn.navigationTitle	Inloggen vereisen
 requireSignIn.toggle	Inloggen vereisen
+
+# Mac empty state guides.
+emptyGuide.goToBrowse	Naar Verkennen
+emptyGuide.favoritesTitle	Mappen op één klik afstand
+emptyGuide.favoritesBody	Klik in Verkennen met de rechtermuisknop op een map en kies ‘%1$@’.\nHij verschijnt hier, en met ‘%2$@’ geef je hem een eigen naam, kleur en symbool.
+emptyGuide.favoritesBodyTouch	Houd in Verkennen een map ingedrukt en kies ‘%1$@’.\nHij verschijnt hier, en met ‘%2$@’ geef je hem een eigen naam, kleur en symbool.
+emptyGuide.sharedTitle	Delen met een link
+emptyGuide.sharedBody	Klik in Verkennen met de rechtermuisknop op een bestand of map en kies ‘%@’.\nDe link verschijnt hier, met wie hem kan openen en tot wanneer.
+emptyGuide.sharedBodyTouch	Houd in Verkennen een bestand of map ingedrukt en kies ‘%@’.\nDe link verschijnt hier, met wie hem kan openen en tot wanneer.
+emptyGuide.sharedWithMeTitle	Nog niets met je gedeeld
+emptyGuide.offlineTitle	Bestanden op deze Mac bewaren
+emptyGuide.offlineTitleDevice	Bestanden op dit apparaat bewaren
+emptyGuide.offlineBody	Klik in Verkennen met de rechtermuisknop op een bestand of map en kies ‘%@’.\nMappen halen nieuwe bestanden op bij elke synchronisatie van de app.\n\nGedownloade bestanden openen ook zonder verbinding.
+emptyGuide.offlineBodyTouch	Houd in Verkennen een bestand of map ingedrukt en kies ‘%@’.\nMappen halen nieuwe bestanden op bij elke synchronisatie van de app.\n\nGedownloade bestanden openen ook zonder verbinding.
+emptyGuide.accessRulesTitle	Nog geen mapregels
+emptyGuide.accessRulesReadOnly	%@ laat een map openen maar de inhoud niet wijzigen.
+emptyGuide.accessRulesHidden	%@ haalt een map uit elk overzicht en elke zoekopdracht.
+emptyGuide.readOnlyTitle	Deze map is alleen-lezen
+emptyGuide.readOnlyOpen	Bestanden die hier worden toegevoegd, kun je openen en downloaden.
+emptyGuide.readOnlyOpenOnly	Bestanden die hier worden toegevoegd, kun je openen.
+emptyGuide.readOnlyLocked	Uploaden, nieuwe mappen, hernoemen en verwijderen staan hier voor jou uit.
+emptyGuide.openAccessRules	%@ openen
+settings.groupTheme	Thema
+settings.sectionFiles	Bestanden
+settings.groupFileLists	Bestandslijsten
+settings.groupPreviews	Voorvertoningen
+emptyGuide.trashTitle	De prullenmand is leeg
+emptyGuide.trashRestore	Herstellen zet een item terug waar het was, of in een map naar keuze.
+emptyGuide.trashShareLinks	Deellinks werken niet zolang hun bestand hier staat.\nHerstellen kan ze terugbrengen.
+emptyGuide.browseDropTitle	Zet bestanden hier neer om te uploaden
+emptyGuide.browseRootUnassignedTitle	Geen volumes toegewezen.
+emptyGuide.browseRootUnassignedBody	Een beheerder wijst je volumes toe.\nLinks die anderen met je delen, staan bij Gedeeld.
+emptyGuide.goToShared	Naar Gedeeld
+emptyGuide.browseRootNoVolumesTitle	De server heeft geen volumes
+emptyGuide.browseRootVolumeFolders	Elke map in de volumemap van de server verschijnt hier als volume.
+emptyGuide.browseRootAddFolder	Voeg daar op de server een map toe en kies dan Vernieuwen.
+common.minimize	Minimaliseer
+emptyGuide.folderMissingTitle	Deze map is hier niet
+emptyGuide.folderMissingBody	Hij is misschien verplaatst, hernoemd of verwijderd, of je hebt er geen toegang toe.
+emptyGuide.serverProblemTitle	De server liep tegen een probleem aan
+emptyGuide.serverProblemBody	Deze map kon nu niet worden geopend. De server is misschien druk of start opnieuw op, dus opnieuw proberen werkt meestal.
+emptyGuide.goBack	Ga terug
+emptyGuide.errorCode	Fout %lld
+browse.serverProblemFooter	De server liep tegen een probleem aan.
 settings.sectionFolders	Mappen
 browse.actionOpenAtLaunch	Openen bij starten
 browse.actionStopOpeningAtLaunch	Niet meer openen bij starten

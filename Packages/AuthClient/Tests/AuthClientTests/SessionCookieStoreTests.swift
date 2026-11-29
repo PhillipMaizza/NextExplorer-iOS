@@ -259,6 +259,29 @@ struct SessionCookieStoreTests {
         #expect(cookieStorage.cookies(for: serverA)?.contains { $0.value == "aaa" } == true)
     }
 
+    @Test("switching between two users of one server replaces the HttpOnly cookie the last sign in left")
+    func switchOnOneServerReplacesTheSignInCookie() throws {
+        let store = makeStore(keychainClient: .inMemory())
+        let serverURL = makeUniqueServerURL()
+        let credsA = try credentials(
+            serverURL: serverURL,
+            value: Constants.firstCookieValue,
+            username: TestAccount.username
+        )
+        let credsB = try credentials(serverURL: serverURL, value: Constants.secondCookieValue, username: TestUser.jane)
+        try store.persist(credsA)
+        try store.persist(credsB)
+        let signInCookies = HTTPCookie.cookies(
+            withResponseHeaderFields: [TestHTTP.setCookie: Constants.httpOnlySecondCookie],
+            for: serverURL
+        )
+        cookieStorage.setCookies(signInCookies, for: serverURL, mainDocumentURL: nil)
+
+        try store.setActive(id: credsA.accountID)
+
+        #expect(cookieStorage.cookies(for: serverURL)?.map(\.value) == [Constants.firstCookieValue])
+    }
+
     @Test("remove happy path: removing the active account returns the next remaining account and drops its cookie")
     func removeActiveReturnsNext() throws {
         let store = makeStore(keychainClient: .inMemory())
@@ -395,6 +418,29 @@ struct SessionCookieStoreTests {
         store.install(stored)
         #expect(cookieStorage.cookies(for: serverURL)?.isEmpty ?? true)
     }
+
+    @Test("Locking another account on the active account's server keeps the active cookie")
+    func lockKeepsTheActiveCookieOnTheSameServer() throws {
+        let store = makeStore()
+        let serverURL = makeUniqueServerURL()
+        var other = try credentials(
+            serverURL: serverURL,
+            value: Constants.firstCookieValue,
+            username: TestUser.jane
+        )
+        other.requireSignIn = RequireSignIn()
+        try store.persist(other)
+        try store.persist(credentials(
+            serverURL: serverURL,
+            value: Constants.secondCookieValue,
+            username: TestAccount.username
+        ))
+
+        let unlocked = try store.lock { $0.requireSignIn != nil }
+
+        #expect(unlocked == [other])
+        #expect(cookieStorage.cookies(for: serverURL)?.map(\.value) == [Constants.secondCookieValue])
+    }
 }
 
 private enum Constants {
@@ -403,4 +449,5 @@ private enum Constants {
     static let legacyCookieValue = "legacy"
     static let persistedValue = "persisted-value"
     static let secondCookieValue = "bbb"
+    static let httpOnlySecondCookie = "\(AuthClientConfiguration.CookieName.local)=\(secondCookieValue); Path=/; HttpOnly"
 }

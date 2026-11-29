@@ -62,17 +62,17 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
         let store = TestStore(initialState: loadedState()) { DestinationPickerFeature() }
         #expect(!store.state.canConfirm)
 
-        await store.send(.rowSelected(picked.id)) { $0.selectedPath = picked.id }
+        await store.send(.rowSelected(picked.id)) { $0.selectedFilePath = picked.id }
         #expect(store.state.canConfirm)
 
-        await store.send(.rowSelected(folder(TestFolder.documents).id)) { $0.selectedPath = nil }
+        await store.send(.rowSelected(folder(TestFolder.documents).id)) { $0.selectedFilePath = nil }
         #expect(!store.state.canConfirm)
     }
 
     @Test
     func confirmNeedsWriteAccessToTheFolder() {
         var state = loadedState()
-        state.selectedPath = file(TestFile.bText, path: TestFolder.inbox).id
+        state.selectedFilePath = file(TestFile.bText, path: TestFolder.inbox).id
         state.currentAccess = FileAccess(
             canRead: true,
             canWrite: false,
@@ -88,7 +88,7 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
     func confirmHandsBackThePickedFilesPath() async {
         let picked = file(TestFile.bText, path: TestFolder.inbox)
         var state = loadedState()
-        state.selectedPath = picked.id
+        state.selectedFilePath = picked.id
         let store = TestStore(initialState: state) { DestinationPickerFeature() }
 
         await store.send(.confirmTapped)
@@ -98,7 +98,7 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
     @Test
     func openingAFolderClearsThePickedFile() async {
         var state = loadedState()
-        state.selectedPath = file(TestFile.bText, path: TestFolder.inbox).id
+        state.selectedFilePath = file(TestFile.bText, path: TestFolder.inbox).id
         let store = TestStore(initialState: state) { DestinationPickerFeature() } withDependencies: {
             $0.filesClient.browse = { _, path in BrowseResult(items: [], access: access(), path: path) }
         }
@@ -106,21 +106,11 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
         await store.send(.folderTapped(folder(TestFolder.documents))) {
             $0.directoryPath = TestFolder.documents
             $0.navigationHistory = [TestFolder.inbox]
-            $0.selectedPath = nil
+            $0.selectedFilePath = nil
             $0.phase = .loading
             $0.currentAccess = nil
         }
         await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: []) }
-    }
-
-    @Test
-    func rowSelectionDoesNothingOutsideTheFileChooser() async {
-        var state = DestinationPickerFeature.State(serverURL: serverURL, items: [source()])
-        finishLoad(&state, folders: [folder(TestFolder.documents)])
-        let store = TestStore(initialState: state) { DestinationPickerFeature() }
-
-        await store.send(.rowSelected(TestFolder.documents))
-        #expect(store.state.selectedPath == nil)
     }
 
     @Test
@@ -164,11 +154,11 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
             $0.pendingFileSelection = picked.id
             $0.phase = .loading
             $0.currentAccess = nil
-            $0.selectedPath = nil
+            $0.selectedFilePath = nil
         }
         await store.receive(\.foldersResponse.success) {
             finishLoad(&$0, folders: [picked])
-            $0.selectedPath = picked.id
+            $0.selectedFilePath = picked.id
             $0.pendingFileSelection = nil
         }
     }

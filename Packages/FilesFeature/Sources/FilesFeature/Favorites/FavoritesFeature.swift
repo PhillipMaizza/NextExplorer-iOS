@@ -11,6 +11,7 @@ public struct FavoritesFeature {
     @ObservableState
     public struct State: Equatable {
         public var serverURL: URL
+        @Shared(.inMemory("userPreferences")) var preferences = UserPreferences()
         /// The account scope the saved list is filed under, captured when this state was created.
         let cacheScope: String
         public var favorites: IdentifiedArrayOf<Favorite> = []
@@ -55,6 +56,7 @@ public struct FavoritesFeature {
         /// Lifecycle of the file search above: `.loading` on first run with no prior results,
         /// `.loaded` once merged results land, `.failed` when every favorite's search errored.
         public var searchPhase: DataPhase = .idle
+        public var selectedSearchCategories: Set<FileCategory> = []
         @Presents public var editSheet: FavoriteEditFeature.State?
         /// A `BrowseFeature` scoped to a search hit's parent folder, presented as a full screen
         /// preview cover over the results: so tapping a file result opens it directly (no visible
@@ -139,6 +141,20 @@ public struct FavoritesFeature {
         }
 
         public var displayedSearchResults: [SearchResultItem] {
+            let visible = visibleSearchResults
+            guard !selectedSearchCategories.isEmpty else { return visible }
+            return visible.filter { selectedSearchCategories.contains(BrowseFeature.State.category(of: $0)) }
+        }
+
+        public var availableSearchCategories: [FileCategory] {
+            FileCategory.present(in: visibleSearchResults)
+        }
+
+        public var searchCategoryCounts: [FileCategory: Int] {
+            FileCategory.counts(in: visibleSearchResults)
+        }
+
+        private var visibleSearchResults: [SearchResultItem] {
             guard let fileSearchResults else { return [] }
             return fileSearchResults.filter { shouldShowHiddenFiles || !isHiddenFileName($0.name) }
         }
@@ -146,6 +162,19 @@ public struct FavoritesFeature {
         /// Mirrors the browse preference so a hidden file inside a favorite doesn't surface in
         /// results unless the user opted in. Kept here so the reducer test can flip it.
         public var shouldShowHiddenFiles = false
+        public var tableSelection: Set<Favorite.ID> = []
+        public var infoItem: FileItem?
+        public var infoMetadata: FileMetadata?
+        public var infoUsage: StorageUsage?
+        public var infoPhase: DataPhase = .idle
+
+        public var infoErrorMessage: String? {
+            infoPhase.errorMessage
+        }
+
+        var infoFavorite: Favorite? {
+            infoItem.flatMap { item in favorites.first { $0.path == item.id } }
+        }
     }
 
     public enum Action: Equatable, Sendable {
@@ -175,6 +204,8 @@ public struct FavoritesFeature {
         case searchQueryChanged(String)
         case fileSearchResponse(Result<[SearchResultItem], FilesClientError>, term: String)
         case searchRetryTapped
+        case searchCategoryToggled(FileCategory)
+        case searchFilterCleared
         /// The results changed, or what is kept offline did: find which results are on the device.
         case computeSearchOnDevice
         case searchOnDeviceComputed(Set<String>)
@@ -212,6 +243,12 @@ public struct FavoritesFeature {
         case refreshDirectory(path: String)
         /// A download landed: recompute the "available offline" badges on pushed folders.
         case offlineAvailabilityChanged
+        case tableSelectionChanged(Set<Favorite.ID>)
+        case infoSelectionTapped
+        case infoTapped(Favorite)
+        case infoDismissed
+        case infoMetadataResponse(Result<FileMetadata, FilesClientError>)
+        case infoUsageResponse(Result<StorageUsage, FilesClientError>)
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -238,8 +275,8 @@ public struct FavoritesFeature {
     /// Cache namespace for this tab's saved offline copy.
     static let cacheNamespace = "favorites"
 
-    private enum CancelID: Hashable { case reorder, load, remove(Favorite.ID), search, offlineAvailability,
-                                           searchOnDevice
+    enum CancelID: Hashable { case reorder, load, remove(Favorite.ID), search, offlineAvailability,
+                                   searchOnDevice, info
     }
 
     private enum Constants {
@@ -251,6 +288,10 @@ public struct FavoritesFeature {
     public var body: some ReducerOf<Self> {
         Reduce { state, action in
             switch action {
+            case .tableSelectionChanged, .infoSelectionTapped, .infoTapped, .infoDismissed,
+                 .infoMetadataResponse, .infoUsageResponse:
+                return reduceInfo(&state, action)
+
             case .goBack:
                 state.goBack()
                 return .none
@@ -383,9 +424,11 @@ public struct FavoritesFeature {
                 .cancellable(id: CancelID.remove(favorite.id), cancelInFlight: true)
 
             case let .removeResponse(id, .success):
+                let removedPath = state.favorites[id: id]?.path
                 state.favorites.remove(id: id)
                 syncCache(state)
-                return .none
+                guard let removedPath, removedPath == state.infoItem?.id else { return .none }
+                return closeInfo(&state)
 
             case let .removeResponse(_, .failure(error)):
                 state.actionErrorMessage = error.userMessage
@@ -449,6 +492,15 @@ public struct FavoritesFeature {
                     SearchTerm(state.searchQuery).ranked(results), id: \.id, uniquingIDsWith: { first, _ in first }
                 )
                 state.searchPhase = .loaded
+                state.selectedSearchCategories.formIntersection(state.availableSearchCategories)
+                return .none
+
+            case let .searchCategoryToggled(category):
+                state.selectedSearchCategories.formSymmetricDifference([category])
+                return .none
+
+            case .searchFilterCleared:
+                state.selectedSearchCategories = []
                 return .none
 
             case let .fileSearchResponse(.failure(error), _):
@@ -498,6 +550,7 @@ public struct FavoritesFeature {
 
             case let .searchResultEnclosingFolderTapped(result):
                 pushFolder(result.path, title: result.enclosingFolderTitle, in: &state)
+                BrowseNavigation.reveal(.select(result.id), on: &state.path)
                 return .none
 
             case let .path(.element(id: _, action: .delegate(.downloadRequested(items)))),
@@ -603,6 +656,12 @@ public struct FavoritesFeature {
             case let .path(.element(id: _, action: .delegate(.openPath(path, title)))):
                 return .send(.navigateToDirectory(path: path, title: title))
 
+            case let .path(.element(id: _, action: .delegate(.revealInFolder(path, title, itemID)))):
+                state.forwardStack = []
+                BrowseNavigation.push(to: path, title: title, serverURL: state.serverURL, stack: &state.path)
+                BrowseNavigation.reveal(.select(itemID), on: &state.path)
+                return .none
+
             case .path(.element(id: _, action: .delegate(.favoritesChanged))):
                 return .send(.delegate(.favoritesChanged))
 
@@ -631,8 +690,7 @@ public struct FavoritesFeature {
                 return .merge(effects)
 
             case let .navigateToDirectory(path, title):
-                state.forwardStack = []
-                BrowseNavigation.jump(to: path, title: title, serverURL: state.serverURL, stack: &state.path)
+                state.jump(to: path, title: title, serverURL: state.serverURL)
                 return .none
 
             case .syncPathStack:
@@ -788,6 +846,7 @@ public struct FavoritesFeature {
         // A term too short to search is never sent.
         guard term.isSearchable else {
             state.fileSearchResults = nil
+            state.selectedSearchCategories = []
             state.searchPhase = .idle
             return .cancel(id: CancelID.search)
         }

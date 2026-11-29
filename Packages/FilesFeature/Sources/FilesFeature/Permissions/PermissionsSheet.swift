@@ -190,6 +190,9 @@ struct PermissionsSheet: View {
                 .autocorrectionDisabled()
             }
 
+            if let error = store.ownershipError {
+                Text(error).type(.body3(.regular), style: .error)
+            }
             Text(L10n.Permissions.ownershipNote).type(.body3(.regular), style: .tertiary)
         }
     }
@@ -197,19 +200,11 @@ struct PermissionsSheet: View {
     // MARK: Column/row labels
 
     private static var scopes: [(PermissionScope, String)] {
-        [
-            (.owner, L10n.Permissions.scopeOwner),
-            (.group, L10n.Permissions.scopeGroup),
-            (.others, L10n.Permissions.scopeOthers),
-        ]
+        PermissionScope.allCases.map { ($0, $0.title) }
     }
 
     private static var rights: [(PermissionRight, String)] {
-        [
-            (.read, L10n.Permissions.rightRead),
-            (.write, L10n.Permissions.rightWrite),
-            (.execute, L10n.Permissions.rightExecute),
-        ]
+        PermissionRight.allCases.map { ($0, $0.title) }
     }
 }
 
@@ -247,7 +242,8 @@ private let previewFolder = FileItem(name: "Projects", path: "", dateModified: D
 private func previewState(
     item: FileItem = previewFile,
     permissions: FilePermissions? = nil,
-    actionError: String? = nil
+    actionError: String? = nil,
+    ownerDraft: String? = nil
 ) -> PermissionsFeature.State {
     var state = PermissionsFeature.State(serverURL: previewServerURL, item: item)
     if let permissions {
@@ -257,6 +253,9 @@ private func previewState(
         state.groupDraft = permissions.group
     }
     state.actionError = actionError
+    if let ownerDraft {
+        state.ownerDraft = ownerDraft
+    }
     return state
 }
 
@@ -277,6 +276,12 @@ private let folderPermissions = FilePermissions(
 #Preview("Directory") {
     permissionsPreview(previewState(item: previewFolder, permissions: folderPermissions)) {
         $0.fetchPermissions = { _, _ in folderPermissions }
+    }
+}
+
+#Preview("Invalid owner") {
+    permissionsPreview(previewState(permissions: filePermissions, ownerDraft: "-phillip")) {
+        $0.fetchPermissions = { _, _ in filePermissions }
     }
 }
 

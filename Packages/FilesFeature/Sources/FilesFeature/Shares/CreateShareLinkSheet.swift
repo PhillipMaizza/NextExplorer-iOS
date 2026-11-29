@@ -119,13 +119,16 @@ struct CreateShareLinkSheet: View {
                 .autocorrectionDisabled()
             }
 
-            section(L10n.CreateShare.sectionAccessMode) {
-                DSSegmentedControl(
-                    options: ShareAccessMode.allCases,
-                    selection: $store.accessMode.sending(\.accessModeChanged),
-                    label: { $0.title }
-                )
-            }
+            #if os(iOS)
+                section(L10n.CreateShare.peopleCan) {
+                    ShareAccessOptions(
+                        isDirectory: store.isDirectory,
+                        isWritable: store.isWritable,
+                        choice: $store.accessChoice.sending(\.accessChoiceChanged),
+                        permissions: $store.permissions.sending(\.permissionsChanged)
+                    )
+                }
+            #endif
 
             section(L10n.CreateShare.sectionWhoCanAccess) {
                 DSSegmentedControl(
@@ -137,13 +140,18 @@ struct CreateShareLinkSheet: View {
                     ShareUserPicker(store: store)
                 }
             }
+            #if os(iOS)
+                ShareVersionsToggles(permissions: $store.permissions.sending(\.permissionsChanged))
+            #endif
 
-            DSToggleRow(
-                title: L10n.CreateShare.togglePasswordProtect,
-                icon: IconKit.lock,
-                isOn: $store.isPasswordEnabled.sending(\.passwordEnabledChanged)
-            )
-            if store.isPasswordEnabled {
+            if store.target == .anyone {
+                DSToggleRow(
+                    title: L10n.CreateShare.togglePasswordProtect,
+                    icon: IconKit.lock,
+                    isOn: $store.isPasswordEnabled.sending(\.passwordEnabledChanged)
+                )
+            }
+            if store.target == .anyone, store.isPasswordEnabled {
                 DSSecureField(
                     L10n.Common.password,
                     text: $store.password.sending(\.passwordChanged),
@@ -169,6 +177,7 @@ struct CreateShareLinkSheet: View {
                 .transition(Constants.fieldReveal)
             }
         }
+        .animation(Constants.fieldRevealAnimation, value: store.accessChoice)
         .animation(Constants.fieldRevealAnimation, value: store.isPasswordEnabled)
         .animation(Constants.fieldRevealAnimation, value: store.isExpiryEnabled)
     }
@@ -177,7 +186,8 @@ struct CreateShareLinkSheet: View {
         VStack(alignment: .leading, spacing: .space2) {
             Text(L10n.CreateShare.sharingPrefix).type(.body3(.regular), style: .secondary)
             Text(store.itemName).type(.body2(.bold), style: .primaryOnSurface).lineLimit(1)
-            Text(store.sourcePath).type(.caption(.regular), style: .tertiary).lineLimit(1).truncationMode(.middle)
+            Text(PersonalSpace.trail(store.sourcePath)).type(.caption(.regular), style: .tertiary).lineLimit(1)
+                .truncationMode(.middle)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Constants.cardPadding)
@@ -201,11 +211,11 @@ struct CreateShareLinkSheet: View {
                 }
                 .padding(Constants.cardPadding)
                 .background(RoundedRectangle(cornerRadius: Constants.cardCornerRadius)
-                    .fill(Color.positive.opacity(0.12)))
+                    .fill(Color.positive.opacity(.opacityFaint)))
 
                 section(L10n.CreateShare.sectionShareLink) {
-                    copyRow(value: created.shareUrl.absoluteString, field: .shareLink) {
-                        copy(created.shareUrl.absoluteString, as: .shareLink)
+                    copyRow(value: (store.shareLink ?? created.shareUrl).absoluteString, field: .shareLink) {
+                        copy((store.shareLink ?? created.shareUrl).absoluteString, as: .shareLink)
                     }
                 }
 
@@ -241,13 +251,13 @@ struct CreateShareLinkSheet: View {
     private var recipientNames: String {
         let names = store.shareableUsers
             .filter { store.selectedUserIDs.contains($0.id) }
-            .map { $0.displayName ?? $0.username }
+            .map(\.displayLabel)
         return names.isEmpty ? L10n.CreateShare.summarySpecificPeople : names.joined(separator: ", ")
     }
 
     private func summaryRows(for created: CreatedShare) -> some View {
         VStack(alignment: .leading, spacing: .space12) {
-            summaryRow(IconKit.lock, L10n.CreateShare.summaryAccess, created.share.accessMode.title)
+            summaryRow(IconKit.lock, L10n.CreateShare.summaryAccess, created.share.accessChoice.title)
             summaryRow(
                 created.share.audienceIcon,
                 L10n.CreateShare.summarySharedWith,
@@ -337,17 +347,21 @@ struct CreateShareLinkSheet: View {
     }()
 }
 
+private func previewState() -> CreateShareLinkFeature.State {
+    CreateShareLinkFeature.State(
+        serverURL: sharedPreviewServerURL,
+        itemName: "Electricity",
+        itemPath: "Documents/Bills",
+        isDirectory: true,
+        now: .now
+    )
+}
+
 #Preview("Form") {
     Color.clear.sheet(isPresented: .constant(true)) {
         CreateShareLinkSheet(
             store: Store(
-                initialState: CreateShareLinkFeature.State(
-                    serverURL: sharedPreviewServerURL,
-                    itemName: "Electricity",
-                    itemPath: "Documents/Bills",
-                    isDirectory: true,
-                    now: .now
-                )
+                initialState: previewState()
             ) {
                 CreateShareLinkFeature()
             } withDependencies: {
@@ -362,13 +376,7 @@ struct CreateShareLinkSheet: View {
         CreateShareLinkSheet(
             store: Store(
                 initialState: {
-                    var state = CreateShareLinkFeature.State(
-                        serverURL: sharedPreviewServerURL,
-                        itemName: "Electricity",
-                        itemPath: "Documents/Bills",
-                        isDirectory: true,
-                        now: .now
-                    )
+                    var state = previewState()
                     state.step = .created(CreatedShare(
                         share: Share(
                             id: "s1", shareToken: "UrkLIGIHMF", ownerId: "u",

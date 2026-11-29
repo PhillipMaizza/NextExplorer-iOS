@@ -49,6 +49,12 @@ public struct StoredSessions: Codable, Equatable, Sendable {
         sessions[index].requireSignIn = requireSignIn
     }
 
+    public mutating func setProfile(displayName: String?, isAdmin: Bool, id: String) {
+        guard let index = sessions.firstIndex(where: { $0.accountID == id }) else { return }
+        sessions[index].displayName = displayName
+        sessions[index].isAdmin = isAdmin
+    }
+
     /// Removes an account. If it was active, the first remaining account becomes active (or `nil`
     /// when none are left).
     public mutating func remove(id: String) {

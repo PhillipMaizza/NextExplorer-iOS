@@ -8,16 +8,13 @@
     import SwiftUI
 
     private enum Metrics {
-        static let iconSize: CGFloat = .size44
-        /// Matches `BrowseFeature`'s follow delay: rows skipped past with the arrow keys never
-        /// load their permissions or versions.
-        static let followDelay: Duration = .milliseconds(200)
+        static let separator = " \u{00B7} "
     }
 
     /// Get Info on the Mac: a trailing side panel instead of a sheet, so it can stay open
     /// while the selection moves (`BrowseFeature` reloads it for each newly selected row). Laid
     /// out like Finder's inspector, in native grouped sections.
-    struct MacFileInspector: View {
+    struct MacFileInspector<More: View>: View {
         let item: FileItem
         let metadata: FileMetadata?
         let usage: StorageUsage?
@@ -25,7 +22,7 @@
         let serverURL: URL
         /// While the Permissions dialog is open; closing it reloads the section.
         var isEditingPermissions = false
-        let onEditPermissions: () -> Void
+        var onEditPermissions: (() -> Void)?
         /// `nil` for a file: only folders can be favorites.
         var isFavorite: Bool?
         var onToggleFavorite: () -> Void = {}
@@ -35,14 +32,20 @@
         var shares: [Share]?
         /// Opens Create Share Link; `nil` without the right to share.
         var onShare: (() -> Void)?
-        /// After a version is restored, so the listing picks up the restored file.
-        var onRestored: () -> Void = {}
+        var onOpen: (() -> Void)?
+        var onRetry: () -> Void = {}
+        var shouldShowThumbnails = true
+        var showsMore = false
+        var title: String?
+        var folderTitle: String?
+        var canSaveVersionCopy = true
+        var versions: VersionsModel?
         let onClose: () -> Void
+        @ViewBuilder let more: () -> More
 
         @Dependency(\.filesClient) private var filesClient
         /// Owner, group and mode come from the permissions endpoint, which metadata leaves out.
         @State private var permissions: FilePermissions?
-        @State private var versions = MacVersionsModel()
         @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
         @AppStorage(AppStorageKeys.includeTimeInDates) private var shouldIncludeTime = false
 
@@ -51,201 +54,213 @@
         }
 
         var body: some View {
-            Form {
-                Section {
-                    header
-                }
-                if let errorMessage {
-                    Text(errorMessage).foregroundStyle(Color.negativeText)
-                } else if let metadata {
-                    details(metadata)
-                    if let isFavorite {
-                        Section {
-                            HStack {
-                                Spacer()
-                                Button(
-                                    isFavorite
-                                        ? L10n.Browse.actionRemoveFromFavorites
-                                        : L10n.Browse.actionAddToFavorites,
-                                    action: onToggleFavorite
-                                )
-                                .disabled(!isFavoriteToggleEnabled)
-                            }
-                        }
-                    }
-                    if let shares {
-                        MacInspectorSharingSection(shares: shares, serverURL: serverURL, onShare: onShare)
-                    }
-                    if let history = versions.history, history.isEnabled || !history.versions.isEmpty {
-                        MacInspectorVersionsSection(model: versions, history: history)
-                    }
-                    permissionsSection
-                } else {
-                    MacSpinner().frame(maxWidth: .infinity)
-                }
+            ScrollViewReader { proxy in
+                content(proxy)
             }
-            .formStyle(.grouped)
-            .frame(width: MacInspectorMetrics.width)
+        }
+
+        private func content(_ proxy: ScrollViewProxy) -> some View {
+            ScrollView {
+                VStack(alignment: .leading, spacing: MacInspectorMetrics.sectionSpacing) {
+                    MacInspectorHeader(
+                        item: item,
+                        subtitle: headerSubtitle,
+                        serverURL: serverURL,
+                        badge: pictureBadge,
+                        shouldShowThumbnails: shouldShowThumbnails,
+                        title: title,
+                        onClose: onClose
+                    )
+                    MacInspectorQuickActions(actions: quickActions, showsMore: showsMore, more: more)
+                    if let errorMessage {
+                        VStack(alignment: .leading, spacing: .space8) {
+                            Text(errorMessage).type(.body3(.regular), style: .error)
+                            Button(L10n.Common.retry, action: onRetry)
+                                .buttonStyle(.macDS(.secondary, size: .small))
+                        }
+                    } else if let metadata {
+                        details(metadata)
+                        if let shares {
+                            MacInspectorSharingSection(shares: shares, serverURL: serverURL, onShare: onShare)
+                        }
+                        if let versions, let history = versions.history(for: item),
+                           history.isEnabled || !history.versions.isEmpty
+                        {
+                            MacInspectorVersionsSection(
+                                model: versions,
+                                history: history,
+                                current: item,
+                                canSaveCopy: canSaveVersionCopy
+                            ) {
+                                withAnimation(DSMotion.contentReveal) {
+                                    proxy.scrollTo(MacInspectorVersionsSection.anchor, anchor: .top)
+                                }
+                            }
+                            .id(MacInspectorVersionsSection.anchor)
+                        }
+                        if let permissions {
+                            MacInspectorPermissionsSection(
+                                permissions: permissions,
+                                isDirectory: item.isDirectory,
+                                onEdit: onEditPermissions
+                            )
+                        }
+                    } else {
+                        MacSpinner().frame(maxWidth: .infinity)
+                    }
+                }
+                .padding(MacInspectorMetrics.padding)
+            }
+            .scrollIndicators(.never)
+            .defaultScrollAnchor(.top)
+            .id(item.id)
             .task(id: PermissionsLoad(path: item.id, isEditing: isEditingPermissions)) {
                 permissions = nil
-                try? await Task.sleep(for: Metrics.followDelay)
+                try? await Task.sleep(for: MacInspectorMetrics.followDelay)
                 guard !Task.isCancelled else { return }
                 let loaded = try? await filesClient.fetchPermissions(serverURL, item.id)
                 guard !Task.isCancelled else { return }
                 permissions = loaded
             }
-            .task(id: item.id) {
-                versions.onFilesChanged = onRestored
-                await versions.load(item: item, serverURL: serverURL, settle: Metrics.followDelay)
-            }
-            .modifier(MacVersionsDialogs(model: versions))
         }
 
-        private var header: some View {
-            HStack(alignment: .top, spacing: .space12) {
-                Group {
-                    if item.isDirectory {
-                        IconKit.folderFill
-                            .resizable()
-                            .scaledToFit()
-                            .foregroundStyle(Color.accent)
-                    } else {
-                        FileTypeIcon(kind: item.kind)
-                    }
-                }
-                .frame(width: Metrics.iconSize, height: Metrics.iconSize)
-                Text(item.name)
-                    .font(.headline)
-                    .lineLimit(3)
-                    .textSelection(.enabled)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                // Close lives in the panel, not the window toolbar, so the inspector never adds
-                // toolbar items of its own.
-                Button(action: onClose) { IconKit.closeCircle }
-                    .buttonStyle(.borderless)
-                    .foregroundStyle(.secondary)
-                    .accessibilityLabelWithTooltip(L10n.Common.close)
-                    .keyboardShortcut(.cancelAction)
+        private var kindTitle: String {
+            item.isDirectory ? L10n.FileInfo.navigationTitleFolder : item.kind.uppercased()
+        }
+
+        private var headerSubtitle: String {
+            if item.isDirectory, let directory = metadata?.directory {
+                let count = Int64(directory.fileCount + directory.dirCount)
+                return [kindTitle, L10n.Shared.itemCount(count)].joined(separator: Metrics.separator)
             }
+            return item.isDirectory
+                ? kindTitle
+                : [kindTitle, Self.bytes(item.size)].joined(separator: Metrics.separator)
+        }
+
+        private var dimensions: String? {
+            if let width = metadata?.image?.width ?? metadata?.video?.width,
+               let height = metadata?.image?.height ?? metadata?.video?.height
+            {
+                return "\(width) \u{00D7} \(height)"
+            }
+            return nil
+        }
+
+        private var duration: String? {
+            metadata?.video?.duration.map { seconds in
+                Duration.seconds(seconds).formatted(.time(pattern: seconds >= 3600 ? .hourMinuteSecond : .minuteSecond))
+            }
+        }
+
+        private var pictureBadge: String? {
+            duration ?? dimensions
+        }
+
+        private var quickActions: [MacInspectorQuickAction] {
+            var actions: [MacInspectorQuickAction] = []
+            if let onOpen {
+                actions.append(MacInspectorQuickAction(
+                    icon: IconKit.openInApp,
+                    title: L10n.Browse.open,
+                    action: onOpen
+                ))
+            }
+            if let onShare {
+                actions.append(MacInspectorQuickAction(
+                    icon: IconKit.link,
+                    title: L10n.Common.share,
+                    action: onShare
+                ))
+            }
+            if let isFavorite {
+                actions.append(MacInspectorQuickAction(
+                    icon: isFavorite ? IconKit.starFill : IconKit.star,
+                    title: L10n.FileInfo.quickFavorite,
+                    isOn: isFavorite,
+                    isEnabled: isFavoriteToggleEnabled,
+                    action: onToggleFavorite
+                ))
+            }
+            return actions
+        }
+
+        private func date(_ value: Date) -> String {
+            dateFormat.string(from: value, includeTime: shouldIncludeTime)
         }
 
         @ViewBuilder
         private func details(_ metadata: FileMetadata) -> some View {
-            Section {
-                MacInfoRow(
-                    L10n.FileInfo.rowKind,
-                    metadata.isDirectory ? L10n.FileInfo.navigationTitleFolder : metadata.kind.uppercased()
-                )
-                MacInfoRow(L10n.FileInfo.rowSize, Self.bytes(metadata.size))
-                MacInfoRow(L10n.FileInfo.rowLocation, metadata.path)
-                MacInfoRow(
-                    L10n.FileInfo.rowDateModified,
-                    dateFormat.string(from: metadata.dateModified, includeTime: shouldIncludeTime)
-                )
-                MacInfoRow(
-                    L10n.FileInfo.rowDateCreated,
-                    dateFormat.string(from: metadata.dateCreated, includeTime: shouldIncludeTime)
-                )
-            }
-            if let directory = metadata.directory {
-                Section {
-                    MacInfoRow(L10n.FileInfo.rowFiles, directory.fileCount.formatted())
-                    MacInfoRow(L10n.FileInfo.rowFolders, directory.dirCount.formatted())
-                    MacInfoRow(L10n.FileInfo.rowTotalSize, Self.bytes(directory.totalSize))
-                } footer: {
-                    if directory.isTruncated {
-                        Text(L10n.FileInfo.partialScan).font(.callout).foregroundStyle(.secondary)
-                    }
+            MacInspectorGroup {
+                if let directory = metadata.directory {
+                    MacInspectorRow(
+                        L10n.FileInfo.rowContains,
+                        FolderContentSummary.text(folders: directory.dirCount, files: directory.fileCount)
+                            ?? L10n.Shared.itemCount(Int64(0))
+                    )
+                    MacInspectorRow(L10n.FileInfo.rowSize, Self.bytes(directory.totalSize))
+                } else {
+                    MacInspectorRow(L10n.FileInfo.rowKind, kindTitle)
+                    MacInspectorRow(L10n.FileInfo.rowSize, Self.bytes(metadata.size))
                 }
-            }
-            if let usage, usage.isMeaningful {
-                Section(L10n.FileInfo.sectionServerDisk) {
-                    VStack(alignment: .leading, spacing: .space4) {
-                        ProgressView(value: usage.fraction)
-                        Text(L10n.FileInfo.diskFreeOf(Self.bytes(usage.free), Self.bytes(usage.capacity)))
-                            .font(.callout)
-                            .foregroundStyle(.secondary)
-                    }
+                if let duration {
+                    MacInspectorRow(L10n.FileInfo.rowDuration, duration)
                 }
+                if let dimensions {
+                    MacInspectorRow(L10n.FileInfo.rowDimensions, dimensions)
+                }
+                MacInspectorRow(L10n.FileInfo.rowWhere, location, icon: IconKit.folderFill)
+                MacInspectorRow(L10n.FileInfo.rowModified, date(metadata.dateModified))
+                MacInspectorRow(L10n.FileInfo.rowCreated, date(metadata.dateCreated))
             }
-            if let image = metadata.image {
-                Section {
-                    if let width = image.width, let height = image.height {
-                        MacInfoRow(L10n.FileInfo.rowDimensions, "\(width) × \(height)")
-                    }
+            if metadata.directory?.isTruncated == true {
+                Text(L10n.FileInfo.partialScan).type(.caption(.regular), style: .secondary)
+            }
+            if let image = metadata.image, image.cameraModel != nil || image.lensModel != nil
+                || image.software != nil || image.dateTaken != nil || image.gps != nil
+            {
+                MacInspectorGroup {
                     if let model = image.cameraModel {
-                        MacInfoRow(
+                        MacInspectorRow(
                             L10n.FileInfo.rowCamera,
                             [image.cameraMake, model].compactMap(\.self).joined(separator: " ")
                         )
                     }
                     if let lensModel = image.lensModel {
-                        MacInfoRow(L10n.FileInfo.rowLens, lensModel)
+                        MacInspectorRow(L10n.FileInfo.rowLens, lensModel)
                     }
                     if let software = image.software {
-                        MacInfoRow(L10n.FileInfo.rowSoftware, software)
+                        MacInspectorRow(L10n.FileInfo.rowSoftware, software)
                     }
                     if let dateTaken = image.dateTaken {
-                        MacInfoRow(
-                            L10n.FileInfo.rowDateTaken,
-                            dateFormat.string(from: dateTaken, includeTime: shouldIncludeTime)
-                        )
+                        MacInspectorRow(L10n.FileInfo.rowDateTaken, date(dateTaken))
                     }
                     if let gps = image.gps {
-                        MacInfoRow(L10n.FileInfo.rowLocation, String(format: "%.4f, %.4f", gps.lat, gps.lon))
+                        MacInspectorRow(L10n.FileInfo.rowLocation, String(format: "%.4f, %.4f", gps.lat, gps.lon))
                     }
                 }
             }
-            if let video = metadata.video {
-                Section {
-                    if let width = video.width, let height = video.height {
-                        MacInfoRow(L10n.FileInfo.rowDimensions, "\(width) × \(height)")
+            if let usage, usage.isMeaningful {
+                VStack(alignment: .leading, spacing: .space8) {
+                    MacInspectorSectionHeader(title: L10n.FileInfo.sectionServerDisk)
+                    VStack(alignment: .leading, spacing: .space8) {
+                        MacProgressBar(value: usage.fraction)
+                        Text(L10n.FileInfo.diskFreeOf(Self.bytes(usage.free), Self.bytes(usage.capacity)))
+                            .type(.body3(.regular), style: .secondary)
                     }
-                    if let duration = video.duration {
-                        MacInfoRow(L10n.FileInfo.rowDuration, Self.durationFormatter.string(from: duration) ?? "-")
-                    }
-                }
-            }
-        }
-
-        /// Like Finder's Sharing & Permissions: who owns it and the mode, with Edit opening the
-        /// full Permissions dialog. Left out when the server doesn't report permissions.
-        @ViewBuilder
-        private var permissionsSection: some View {
-            if let permissions {
-                Section(L10n.Permissions.title) {
-                    MacInfoRow(L10n.Permissions.fieldOwner, permissions.owner)
-                    MacInfoRow(L10n.Permissions.fieldGroup, permissions.group)
-                    MacInfoRow(L10n.Permissions.sectionMode, Self.modeString(permissions.mode))
-                    HStack {
-                        Spacer()
-                        Button(L10n.Common.edit + "…", action: onEditPermissions)
-                    }
+                    .padding(.space16)
+                    .macGroupedRows()
                 }
             }
         }
 
-        /// The Unix permission string and octal mode from a raw stat mode.
-        private static func modeString(_ mode: Int) -> String {
-            let bits = mode & 0o777
-            let symbols = ["r", "w", "x"]
-            let text = (0 ..< 9).map { index in
-                bits & (1 << (8 - index)) != 0 ? symbols[index % 3] : "-"
-            }.joined()
-            return "\(text) (\(String(bits, radix: 8)))"
+        private var location: String {
+            folderTitle ?? MacInspectorLocation.title(parent: MacInspectorLocation.parent(of: item))
         }
 
         private static func bytes(_ count: Int64) -> String {
             FileSizeFormat.string(count)
         }
-
-        private static let durationFormatter: DateComponentsFormatter = {
-            let formatter = DateComponentsFormatter()
-            formatter.allowedUnits = [.hour, .minute, .second]
-            formatter.unitsStyle = .positional
-            formatter.zeroFormattingBehavior = .dropLeading
-            return formatter
-        }()
     }
 
     private struct SharesLoad: Hashable {
@@ -261,55 +276,90 @@
     /// Get Info beside a Browse screen, as a plain side panel on each screen rather than
     /// SwiftUI's `.inspector` around the stack: wrapped around a `NavigationStack`, that stopped
     /// showing pushes past the third folder deep.
-    struct MacBrowseInspector: ViewModifier {
+    struct MacBrowseInspector<More: View>: ViewModifier {
         let screen: StoreOf<BrowseFeature>
-        var onShare: (FileItem) -> Void = { _ in }
+        let versions: VersionsModel
+        let onOpen: (FileItem) -> Void
+        let onShare: (FileItem) -> Void
+        @ViewBuilder let more: (FileItem) -> More
 
-        @Dependency(\.filesClient) private var filesClient
-        /// Bumped whenever a share link is created or edited anywhere in the app.
-        @Shared(.inMemory(SharedFeature.revisionKey)) private var shareLinksRevision = 0
-        /// The caller's shared by me links, loaded once while the panel is open rather than for
-        /// every selection; each item shows its own from this list.
         @State private var sharedLinks: [Share]?
 
-        private func shares(for item: FileItem) -> [Share]? {
-            // The server stores the path without leading or trailing slashes.
-            let path = item.id.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-            return sharedLinks?
-                .filter { $0.sourcePath?.trimmingCharacters(in: CharacterSet(charactersIn: "/")) == path }
+        func body(content: Content) -> some View {
+            content
+                .macInspectorPane(
+                    isOpen: screen.isInspectorOpen,
+                    onOpen: screen.directoryPath.isEmpty ? nil : { screen.send(.infoSelectionTapped) },
+                    onClose: { screen.send(.infoDismissed) }
+                ) {
+                    if let item = screen.infoItem {
+                        inspector(item)
+                    } else if screen.isInfoShowingSelection {
+                        MacSelectionInspector(store: screen) { screen.send(.infoDismissed) }
+                    }
+                }
+                .modifier(MacInspectorSharedLinks(
+                    isOpen: screen.infoItem != nil,
+                    serverURL: screen.serverURL,
+                    links: $sharedLinks
+                ))
         }
 
+        private func inspector(_ item: FileItem) -> some View {
+            MacFileInspector(
+                item: item,
+                metadata: screen.infoMetadata,
+                usage: screen.infoUsage,
+                errorMessage: screen.infoErrorMessage,
+                serverURL: screen.serverURL,
+                isEditingPermissions: screen.permissions != nil,
+                onEditPermissions: screen.state.actions(for: item).canEditPermissions
+                    ? { screen.send(.permissionsTapped(item)) }
+                    : nil,
+                isFavorite: item.isDirectory ? screen.favoritePaths.contains(item.id) : nil,
+                onToggleFavorite: { screen.send(.favoriteToggleButtonTapped(item)) },
+                isFavoriteToggleEnabled: screen.hasLoadedFavorites,
+                shares: ReceivedShareSpace.shareRoot(of: item.id) == nil
+                    ? MacInspectorSharedLinks.links(sharedLinks, for: item)
+                    : nil,
+                onShare: screen.state.actions(for: item).canShare ? { onShare(item) } : nil,
+                onOpen: item.id == screen.directoryPath ? nil : { onOpen(item) },
+                onRetry: { screen.send(.infoTapped(item)) },
+                shouldShowThumbnails: screen.preferences.shouldShowThumbnails,
+                showsMore: (screen.items[id: item.id] != nil || item.id == screen.directoryPath)
+                    && !screen.state.inspectorMoreRows(for: item).isEmpty,
+                title: item.id == screen.directoryPath ? screen.title : nil,
+                folderTitle: MacInspectorLocation.folderTitle(of: item, on: screen.state),
+                canSaveVersionCopy: screen.canCreateFileHere,
+                versions: versions,
+                onClose: { screen.send(.infoDismissed) },
+                more: { more(item) }
+            )
+        }
+    }
+
+    /// The caller's shared by me links, loaded once while an inspector is open rather than for
+    /// every selection, reloaded when a link is created or edited anywhere in the app.
+    struct MacInspectorSharedLinks: ViewModifier {
+        let isOpen: Bool
+        let serverURL: URL
+        @Binding var links: [Share]?
+
+        @Dependency(\.filesClient) private var filesClient
+        @Shared(.inMemory(SharedFeature.revisionKey)) private var shareLinksRevision = 0
+
         func body(content: Content) -> some View {
-            HStack(spacing: 0) {
-                content
-                if let item = screen.infoItem {
-                    Divider()
-                    MacFileInspector(
-                        item: item,
-                        metadata: screen.infoMetadata,
-                        usage: screen.infoUsage,
-                        errorMessage: screen.infoErrorMessage,
-                        serverURL: screen.serverURL,
-                        isEditingPermissions: screen.permissions != nil,
-                        onEditPermissions: { screen.send(.permissionsTapped(item)) },
-                        isFavorite: item.isDirectory ? screen.favoritePaths.contains(item.id) : nil,
-                        onToggleFavorite: { screen.send(.favoriteToggleButtonTapped(item)) },
-                        isFavoriteToggleEnabled: screen.hasLoadedFavorites,
-                        shares: shares(for: item),
-                        onShare: (screen.access?.canShare ?? false) ? { onShare(item) } : nil,
-                        onRestored: { screen.send(.refreshButtonTapped) },
-                        onClose: { screen.send(.infoDismissed) }
-                    )
-                    .transition(.move(edge: .trailing))
-                }
-            }
-            .animation(DSMotion.stateFade, value: screen.infoItem == nil)
-            .task(id: SharesLoad(isOpen: screen.infoItem != nil, revision: shareLinksRevision)) {
-                guard screen.infoItem != nil else { return }
-                let links = try? await filesClient.mySharedLinks(screen.serverURL)
+            content.task(id: SharesLoad(isOpen: isOpen, revision: shareLinksRevision)) {
+                guard isOpen else { return }
+                let loaded = try? await filesClient.mySharedLinks(serverURL)
                 guard !Task.isCancelled else { return }
-                sharedLinks = links
+                links = loaded
             }
+        }
+
+        static func links(_ all: [Share]?, for item: FileItem) -> [Share]? {
+            let path = item.id.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+            return all?.filter { $0.browsePath == path }
         }
     }
 
@@ -317,7 +367,7 @@
         MacFileInspector(
             item: FileItem(name: "report.pdf", path: "Docs", dateModified: Date(), size: 2_400_000, kind: "pdf"),
             metadata: nil, usage: nil, errorMessage: nil,
-            serverURL: URL(fileURLWithPath: "/"), onEditPermissions: {}, onClose: {}
+            serverURL: URL(fileURLWithPath: "/"), onEditPermissions: {}, onClose: {}, more: { EmptyView() }
         )
     }
 
@@ -329,7 +379,7 @@
                 dateModified: Date(), dateCreated: Date().addingTimeInterval(-86_400)
             ),
             usage: nil, errorMessage: nil,
-            serverURL: URL(fileURLWithPath: "/"), onEditPermissions: {}, onClose: {}
+            serverURL: URL(fileURLWithPath: "/"), onEditPermissions: {}, onClose: {}, more: { EmptyView() }
         )
     }
 
@@ -337,7 +387,7 @@
         MacFileInspector(
             item: FileItem(name: "Photos", path: "", dateModified: Date(), size: 0, kind: "directory"),
             metadata: nil, usage: nil, errorMessage: "Couldn't reach the server.",
-            serverURL: URL(fileURLWithPath: "/"), onEditPermissions: {}, onClose: {}
+            serverURL: URL(fileURLWithPath: "/"), onEditPermissions: {}, onClose: {}, more: { EmptyView() }
         )
     }
 #endif

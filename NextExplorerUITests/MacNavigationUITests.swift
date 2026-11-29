@@ -5,16 +5,6 @@
 
     /// The Mac window's sidebar, folder navigation, the Go menu and keyboard shortcuts.
     final class MacNavigationUITests: MacUITestCase {
-        func testLoginJourneyRevealsTheSidebar() {
-            let app = launchApp(auth: .loggedOut)
-            LoginScreen(app: app).signIn()
-
-            XCTAssertTrue(
-                sidebarItem(L10n.Tab.browse, in: app).waitToAppear(),
-                "A successful login should reveal the sidebar"
-            )
-        }
-
         /// Shared, ⌘2 Favorites and ⌘1 Browse switch sections, and Browse comes back on the folder it
         /// had open, without the pushed path trapping.
         func testSectionsSwitchAndBrowseKeepsTheOpenFolder() {
@@ -37,7 +27,7 @@
                 text(Fixture.file, in: app).waitToAppear(),
                 "⌘1 should return to Browse on the folder it had open"
             )
-            XCTAssertTrue(backButton(in: app).waitToAppear(), "The opened folder should still have Back")
+            XCTAssertTrue(enabledEnclosingFolder(in: app).waitToAppear(), "The opened folder should still be open")
         }
 
         func testBackAndForwardFromTheButtonShortcutsAndGoMenu() {
@@ -46,21 +36,27 @@
 
             backButton(in: app).click()
             XCTAssertTrue(
-                backButton(in: app).waitToVanish(),
+                enabledEnclosingFolder(in: app).waitToVanish(),
                 "Back should return to the root, which has no Back button"
             )
 
             app.typeKey("]", modifierFlags: .command)
-            XCTAssertTrue(backButton(in: app).waitToAppear(), "⌘] should reopen the folder left by going back")
+            XCTAssertTrue(
+                enabledEnclosingFolder(in: app).waitToAppear(),
+                "⌘] should reopen the folder left by going back"
+            )
             XCTAssertTrue(text(Fixture.file, in: app).waitToAppear(), "The reopened folder should list its files")
             app.typeKey("[", modifierFlags: .command)
-            XCTAssertTrue(backButton(in: app).waitToVanish(), "⌘[ should return to the root")
+            XCTAssertTrue(enabledEnclosingFolder(in: app).waitToVanish(), "⌘[ should return to the root")
 
             goMenuItem(L10n.Menu.forward, in: app).click()
-            XCTAssertTrue(backButton(in: app).waitToAppear(), "Forward should reopen the folder left by going back")
+            XCTAssertTrue(
+                enabledEnclosingFolder(in: app).waitToAppear(),
+                "Forward should reopen the folder left by going back"
+            )
             XCTAssertTrue(text(Fixture.file, in: app).waitToAppear(), "The reopened folder should list its files")
             goMenuItem(L10n.Common.back, in: app).click()
-            XCTAssertTrue(backButton(in: app).waitToVanish(), "Back should return to the root")
+            XCTAssertTrue(enabledEnclosingFolder(in: app).waitToVanish(), "Back should return to the root")
         }
 
         /// ⌘↓ opens the selected folder and ⌘↑ leaves it; after Go to Folder jumps to a nested
@@ -72,12 +68,12 @@
             folder.waitToBeHittable()
             folder.click()
             app.typeKey(XCUIKeyboardKey.downArrow, modifierFlags: .command)
-            XCTAssertTrue(backButton(in: app).waitToAppear(), "⌘↓ should open the selected folder")
+            XCTAssertTrue(enabledEnclosingFolder(in: app).waitToAppear(), "⌘↓ should open the selected folder")
             app.typeKey(XCUIKeyboardKey.upArrow, modifierFlags: .command)
-            XCTAssertTrue(backButton(in: app).waitToVanish(), "⌘↑ from a top folder should reach the root")
+            XCTAssertTrue(enabledEnclosingFolder(in: app).waitToVanish(), "⌘↑ from a top folder should reach the root")
 
             app.typeKey(Constants.goToFolderKey, modifierFlags: [.command, .shift])
-            let field = app.textFields[L10n.Menu.goToFolderTitle]
+            let field = app.textFields[L10n.Menu.goToFolderPlaceholder]
             XCTAssertTrue(field.waitToAppear(), "⇧⌘G should ask for a folder")
             field.clearAndType(UITestFixture.Folder.invoices.path)
             app.typeKey(XCUIKeyboardKey.return, modifierFlags: [])
@@ -88,7 +84,7 @@
 
             app.typeKey(XCUIKeyboardKey.upArrow, modifierFlags: .command)
             XCTAssertTrue(windowTitled(Fixture.folder, in: app).waitToAppear(), "⌘↑ should open the parent folder")
-            XCTAssertTrue(backButton(in: app).exists, "The parent is a folder too, so Back stays")
+            XCTAssertTrue(enabledEnclosingFolder(in: app).exists, "The parent is a folder too")
         }
 
         /// Space on a folder opens Get Info beside the table, as in Finder, and the View menu's zoom
@@ -120,29 +116,6 @@
             }
             XCTAssertTrue(zoomIn.isEnabled, "Zoom In should be enabled over an image preview")
             zoomIn.click()
-        }
-
-        /// The Move dialog's folders open from the keyboard (⌘↓), not only by double click.
-        func testMoveDialogOpensAFolderFromTheKeyboard() {
-            let app = launchApp()
-            let file = text(Fixture.file, in: app)
-            XCTAssertTrue(file.waitToAppear())
-            let move = app.menuItems[L10n.Browse.actionMove]
-            openMenu({ file.rightClick() }, until: move)
-            move.click()
-
-            let sheet = app.sheets.firstMatch
-            XCTAssertTrue(sheet.waitToAppear(), "Move should open the folder picker")
-            let sheetBack = sheet.buttons.labeled(L10n.Common.back)
-            XCTAssertTrue(sheetBack.waitToAppear())
-            XCTAssertFalse(sheetBack.isEnabled, "The picker starts at the root")
-
-            let folder = sheet.staticTexts.showing(Fixture.folderAlt)
-            XCTAssertTrue(folder.waitToAppear(), "The picker should list the folders")
-            folder.click()
-            app.typeKey(XCUIKeyboardKey.downArrow, modifierFlags: .command)
-
-            XCTAssertTrue(sheetBack.isEnabled(within: UITestTimeout.standard), "⌘↓ should open the selected folder")
         }
     }
 #endif

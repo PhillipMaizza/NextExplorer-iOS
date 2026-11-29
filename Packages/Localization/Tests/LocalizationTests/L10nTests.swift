@@ -8,7 +8,7 @@ struct L10nTests {
         let pairs: [(key: String, value: String)] = [
             ("common.cancel", L10n.Common.cancel),
             ("common.retry", L10n.Common.retry),
-            ("common.logOut", L10n.Common.logOut),
+            ("settings.signOutButton", L10n.Settings.signOutButton),
             ("tab.browse", L10n.Tab.browse),
             ("browse.navigationTitle", L10n.Browse.navigationTitle),
             ("browse.action.getInfo", L10n.Browse.actionGetInfo),
@@ -69,5 +69,19 @@ struct L10nTests {
         #expect(L10n.Browse.searchNoMatchesInFolder("vac") == "No matches for “vac”.")
         #expect(L10n.DownloadQueue.barTitleOne("movie.mkv") == "Downloading movie.mkv")
         #expect(L10n.DownloadQueue.savedMany(3) == "3 items saved to Downloads")
+    }
+
+    @Test("every supported language has a flag, built from its region's indicator letters")
+    func everyLanguageHasAFlag() {
+        #expect(LocalizationOverride.supportedLanguages.allSatisfy { LocalizationOverride.flag(for: $0) != nil })
+        #expect(LocalizationOverride.flag(for: "de") == "\u{1F1E9}\u{1F1EA}")
+        #expect(LocalizationOverride.flag(for: "pt-BR") == "\u{1F1E7}\u{1F1F7}")
+        #expect(LocalizationOverride.flag(for: "xx") == nil)
+    }
+
+    @Test("the system language is always one the app ships, so System Default always has a flag")
+    func systemLanguageIsSupported() {
+        #expect(LocalizationOverride.supportedLanguages.contains(LocalizationOverride.systemLanguage))
+        #expect(LocalizationOverride.flag(for: LocalizationOverride.systemLanguage) != nil)
     }
 }

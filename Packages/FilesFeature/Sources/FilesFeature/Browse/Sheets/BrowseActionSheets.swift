@@ -16,6 +16,9 @@ struct BrowseActionSheets: ViewModifier {
     @Binding var shareTarget: FileItem?
     /// From the folder picker appearing until its sheet has fully closed.
     @Binding var isDestinationPickerOnScreen: Bool
+    #if os(iOS)
+        @State private var versions = VersionsModel()
+    #endif
 
     private var isFrontmost: Bool {
         (store.previewItem != nil) == isInPreview
@@ -26,6 +29,11 @@ struct BrowseActionSheets: ViewModifier {
             .sheet(item: destinationPickerBinding, onDismiss: { isDestinationPickerOnScreen = false }) { pickerStore in
                 DestinationPickerView(store: pickerStore)
                     .onAppear { isDestinationPickerOnScreen = true }
+                #if os(macOS)
+                    .environment(\.macPickerItemTile, MacPickerItemTile { [serverURL = store.serverURL] item, size in
+                        AnyView(MacFileTile(item: item, serverURL: serverURL, size: size, shouldShowPlayBadge: false))
+                    })
+                #endif
             }
             .dsAlert(isPresented: deleteBinding) { deleteSheet }
             .dsAlert(isPresented: keptBinding) { keptSheet }
@@ -37,8 +45,91 @@ struct BrowseActionSheets: ViewModifier {
                 }
             }
         #if os(iOS)
-            .dsSheet(item: infoBinding) { BrowseInfoSheetContent(store: store, phase: $0) }
+            .dsSheet(item: infoBinding) { BrowseInfoSheetContent(store: store, phase: $0, versions: versions) }
+            .navigationDestination(item: versionsBinding) { item in
+                VersionsPage(
+                    item: item,
+                    serverURL: store.serverURL,
+                    account: store.cacheScope,
+                    model: versions,
+                    onFilesChanged: { store.send(.refreshButtonTapped) }
+                )
+            }
+            .dsSheet(isPresented: bulkDownloadSheetBinding) {
+                BrowseDownloadChoiceSheet(
+                    count: store.bulkDownloadChoice?.count ?? 0,
+                    archiveName: store.bulkArchiveName,
+                    onSave: { store.send(.bulkDownloadSaved($0, to: $1)) },
+                    onCancel: { store.send(.bulkDownloadChoiceMade(nil)) }
+                )
+            }
+            .dsSheet(isPresented: archivePasswordSheetBinding) {
+                if let prompt = store.archivePasswordPrompt {
+                    ArchivePasswordSheet(store: store, prompt: prompt)
+                }
+            }
+        #else
+            .sheet(isPresented: archivePasswordBinding) {
+                if let prompt = store.archivePasswordPrompt {
+                    MacArchivePasswordAlert(store: store, prompt: prompt)
+                }
+            }
+            .dsAlert(isPresented: bulkDownloadBinding) {
+                DSAlertSheet(
+                    icon: .download,
+                    title: L10n.Browse.downloadAsTitle(store.bulkDownloadChoice?.count ?? 0),
+                    confirmTitle: L10n.Browse.downloadOneArchive,
+                    dismissTitle: L10n.Common.cancel,
+                    neutralTitle: L10n.Browse.downloadSeparateFiles,
+                    onConfirm: { store.send(.bulkDownloadChoiceMade(.oneArchive)) },
+                    onNeutral: { store.send(.bulkDownloadChoiceMade(.separateFiles)) },
+                    onDismiss: { store.send(.bulkDownloadChoiceMade(nil)) }
+                )
+            }
         #endif
+    }
+
+    #if os(iOS)
+        private var versionsBinding: Binding<FileItem?> {
+            Binding(
+                get: { isInPreview ? nil : store.versionsItem },
+                set: { item in
+                    if item == nil, store.versionsItem != nil {
+                        store.send(.versionsClosed)
+                    }
+                }
+            )
+        }
+    #endif
+
+    private var bulkDownloadSheetBinding: Binding<Bool> {
+        Binding(
+            get: { store.bulkDownloadChoice != nil && isFrontmost },
+            set: { isPresented in
+                if !isPresented, store.bulkDownloadChoice != nil {
+                    store.send(.bulkDownloadChoiceMade(nil))
+                }
+            }
+        )
+    }
+
+    private var bulkDownloadBinding: Binding<Bool> {
+        Binding(get: { store.bulkDownloadChoice != nil && isFrontmost }, set: { _ in })
+    }
+
+    private var archivePasswordSheetBinding: Binding<Bool> {
+        Binding(
+            get: { store.archivePasswordPrompt != nil && isFrontmost },
+            set: { isPresented in
+                if !isPresented, store.archivePasswordPrompt != nil {
+                    store.send(.archivePasswordCancelled)
+                }
+            }
+        )
+    }
+
+    private var archivePasswordBinding: Binding<Bool> {
+        Binding(get: { store.archivePasswordPrompt != nil && isFrontmost }, set: { _ in })
     }
 
     /// The folder picker over whichever surface is frontmost.
@@ -109,6 +200,9 @@ struct BrowseActionSheets: ViewModifier {
             confirmTitle: L10n.Common.save,
             initialName: item.name,
             isBusy: store.isPerformingFileAction,
+            additionalRule: { [items = store.items] name in
+                FileNameValidation.takenMessage(name, in: items, except: item.id)
+            },
             onConfirm: { store.send(.renameConfirmed($0)) },
             onCancel: { store.send(.renameCancelled) }
         )
@@ -126,6 +220,8 @@ struct BrowseActionSheets: ViewModifier {
                     itemName: item.name,
                     itemPath: item.path,
                     isDirectory: item.isDirectory,
+                    isWritable: store.state.isWritable(item),
+                    shouldCheckWritability: item.isDirectory || item.path != store.state.directoryPath,
                     now: date.now
                 )
             ) {
@@ -200,6 +296,9 @@ struct BrowseListSheets: ViewModifier {
                     placeholder: L10n.Browse.newFolderPlaceholder,
                     confirmTitle: L10n.Browse.newFolderConfirm,
                     isBusy: store.isPerformingFileAction,
+                    additionalRule: { [items = store.items] name in
+                        FileNameValidation.takenMessage(name, in: items)
+                    },
                     onConfirm: { store.send(.newFolderConfirmed($0)) },
                     onCancel: { store.send(.newFolderCancelled) }
                 )
@@ -211,11 +310,12 @@ struct BrowseListSheets: ViewModifier {
                     placeholder: L10n.Browse.newFilePlaceholder,
                     confirmTitle: L10n.Browse.newFolderConfirm,
                     isBusy: store.isPerformingFileAction,
-                    additionalRule: { [extensions = store.newFileServerExtensions] name in
+                    additionalRule: { [extensions = store.newFileServerExtensions, items = store.items] name in
                         EditableTextFiles.isEditable(name: name, serverExtensions: extensions)
-                            ? nil
+                            ? FileNameValidation.takenMessage(name, in: items)
                             : L10n.Browse.newFileTypeHint
                     },
+                    hint: L10n.Browse.newFileTypeHint,
                     shouldCapitalizeWords: false,
                     onConfirm: { store.send(.newFileConfirmed($0)) },
                     onCancel: { store.send(.newFileCancelled) }

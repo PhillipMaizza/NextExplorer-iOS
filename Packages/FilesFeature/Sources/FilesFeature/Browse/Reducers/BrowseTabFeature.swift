@@ -1,5 +1,7 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
+import FilesClient
 import Foundation
 import Localization
 
@@ -16,11 +18,15 @@ public struct BrowseTabFeature {
         public var forwardStack: [BrowseFeature.State] = []
         /// The trash, pushed over the root from its row or a delete's Open Trash.
         @Presents public var trash: TrashFeature.State?
+        var inspectorLeftOpenPaths: Set<String> = []
+        var showsRoot = true
 
         public var pendingLaunchFolder: String?
 
-        public init(serverURL: URL, launchFolder: String? = nil) {
+        public init(serverURL: URL, isAdmin: Bool = false, showsRoot: Bool = true, launchFolder: String? = nil) {
             root = BrowseFeature.State(serverURL: serverURL, directoryPath: "", title: L10n.Browse.navigationTitle)
+            root.$isAdmin.withLock { $0 = isAdmin }
+            self.showsRoot = showsRoot
             guard let launchFolder else { return }
             path = StackState(LaunchFolder.screens(for: launchFolder, serverURL: serverURL))
             pendingLaunchFolder = path.last?.directoryPath
@@ -35,10 +41,41 @@ public struct BrowseTabFeature {
             visibleFolder.directoryPath
         }
 
+        var canGoBackFromScreen: Bool {
+            trash != nil || canGoBack
+        }
+
+        var isInReceivedShare: Bool {
+            path.first.map { ReceivedShareSpace.shareRoot(of: $0.directoryPath) != nil } ?? false
+        }
+
+        var isAtReceivedShareRoot: Bool {
+            guard trash == nil, path.count == 1, let top = path.last else { return false }
+            return ReceivedShareSpace.shareRoot(of: top.directoryPath) == top.directoryPath
+        }
+
         /// The folder on screen: the top of the stack, or the root when nothing is pushed.
         var visibleFolder: BrowseFeature.State {
             path.last ?? root
         }
+
+        var backDestinationPath: String {
+            path.ids.dropLast().last.flatMap { path[id: $0]?.directoryPath } ?? root.directoryPath
+        }
+
+        var visibleInspector: VisibleInspector {
+            VisibleInspector(
+                screenID: path.ids.last,
+                directoryPath: visibleFolder.directoryPath,
+                isOpen: visibleFolder.isInspectorOpen
+            )
+        }
+    }
+
+    struct VisibleInspector: Equatable {
+        let screenID: StackElementID?
+        let directoryPath: String
+        let isOpen: Bool
     }
 
     public enum Action: Equatable, Sendable {
@@ -48,6 +85,7 @@ public struct BrowseTabFeature {
         /// A search hit: opens the folder (or the one holding the file, then selects and opens it) on top
         /// of the folders already open, so Back returns to the previous one.
         case navigateToItem(folder: String, title: String, revealing: String?)
+        case goToPath(String)
         /// Refetches the root folder and every pushed subfolder currently on the live
         /// navigation stack: sent when the app becomes active again after being backgrounded.
         case syncPathStack
@@ -63,6 +101,7 @@ public struct BrowseTabFeature {
         case newFileInVisibleFolder
         /// Mac ⌘[: leave the visible folder for the screen under it.
         case goBack
+        case inspectorClosedForBack(StackElementID)
         /// Mac ⌘↑: open the folder that contains the visible one.
         case goToEnclosingFolder
         /// Mac ⌘]: reopen the folder last left by going back.
@@ -80,6 +119,8 @@ public struct BrowseTabFeature {
             case favoritesChanged
             case openDownloadsTapped
             case goToSharedTab
+            case openSharedWithMe
+            case openOutsideShare(path: String, title: String)
             case uploadRequested([PendingUpload])
             case downloadRequested([FileItem])
             case offlinePinRequested([FileItem])
@@ -101,7 +142,29 @@ public struct BrowseTabFeature {
         case selectAll
     }
 
+    @Dependency(\.continuousClock) var clock
+    @Dependency(\.filesClient) var filesClient
+
+    private enum CancelID {
+        case goToPath
+    }
+
     public init() {}
+
+    static func navigation(toGoToPath path: String, metadata: FileMetadata?) -> Action {
+        guard let metadata else {
+            return .navigateToItem(folder: path, title: PersonalSpace.folderTitle(path), revealing: nil)
+        }
+        guard !metadata.isDirectory else {
+            return .navigateToItem(
+                folder: metadata.path,
+                title: PersonalSpace.folderTitle(metadata.path),
+                revealing: nil
+            )
+        }
+        let folder = (metadata.path as NSString).deletingLastPathComponent
+        return .navigateToItem(folder: folder, title: PersonalSpace.folderTitle(folder), revealing: metadata.path)
+    }
 
     public var body: some ReducerOf<Self> {
         Scope(state: \.root, action: \.root) {
@@ -110,10 +173,39 @@ public struct BrowseTabFeature {
         Reduce { state, action in
             switch action {
             case .goBack:
+                if state.trash != nil {
+                    state.trash = nil
+                    return .none
+                }
+                #if os(macOS)
+                    if let id = state.path.ids.last, state.path[id: id]?.isInspectorOpen == true,
+                       !state.inspectorLeftOpenPaths.contains(state.backDestinationPath)
+                    {
+                        let clock = clock
+                        return .run { send in
+                            await send(.path(.element(id: id, action: .infoDismissed)), animation: DSMotion.quickFade)
+                            try await clock.sleep(for: .seconds(DSMotion.quickFadeDuration))
+                            await send(.inspectorClosedForBack(id))
+                        }
+                    }
+                #endif
+                if state.isAtReceivedShareRoot {
+                    state.goBack()
+                    return .send(.delegate(.openSharedWithMe))
+                }
+                state.goBack()
+                return .none
+
+            case let .inspectorClosedForBack(id):
+                guard state.trash == nil, state.path.ids.last == id else { return .none }
                 state.goBack()
                 return .none
 
             case .goToEnclosingFolder:
+                if state.isAtReceivedShareRoot {
+                    state.goBack()
+                    return .send(.delegate(.openSharedWithMe))
+                }
                 state.goToEnclosingFolder(serverURL: state.root.serverURL)
                 return .none
 
@@ -173,6 +265,13 @@ public struct BrowseTabFeature {
 
             case let .root(.delegate(.openPath(path, title))):
                 return .send(.navigateToDirectory(path: path, title: title))
+
+            case let .root(.delegate(.revealInFolder(path, title, itemID))),
+                 let .path(.element(id: _, action: .delegate(.revealInFolder(path, title, itemID)))):
+                state.forwardStack = []
+                BrowseNavigation.push(to: path, title: title, serverURL: state.root.serverURL, stack: &state.path)
+                state.reveal(.select(itemID))
+                return .none
 
             case .root(.delegate(.favoritesChanged)):
                 return .send(.delegate(.favoritesChanged))
@@ -236,7 +335,7 @@ public struct BrowseTabFeature {
 
             case .offlineAvailabilityChanged:
                 return .merge(
-                    [.send(.root(.computeOfflineAvailability))]
+                    (state.showsRoot ? [.send(.root(.computeOfflineAvailability))] : [])
                         + state.path.ids.map { .send(.path(.element(id: $0, action: .computeOfflineAvailability))) }
                 )
 
@@ -257,6 +356,13 @@ public struct BrowseTabFeature {
 
             case .path(.element(id: _, action: .delegate(.openDownloadsTapped))):
                 return .send(.delegate(.openDownloadsTapped))
+
+            case let .navigateToDirectory(path, _) where path == ReceivedShareSpace.rootPath:
+                return .send(.delegate(.openSharedWithMe))
+
+            case let .navigateToDirectory(path, title) where state.isInReceivedShare
+                && ReceivedShareSpace.shareRoot(of: path) == nil:
+                return .send(.delegate(.openOutsideShare(path: path, title: title)))
 
             case let .path(.element(id, action: .itemsResponse(result))) where state.isOpeningLaunchFolder(id):
                 guard case let .failure(error) = result, error.isNotFound else {
@@ -279,24 +385,27 @@ public struct BrowseTabFeature {
                 }
 
             case let .navigateToDirectory(path, title):
-                state.forwardStack = []
-                BrowseNavigation.jump(to: path, title: title, serverURL: state.root.serverURL, stack: &state.path)
+                state.jump(to: path, title: title)
                 return .none
 
             case let .navigateToItem(folder, title, itemID):
                 state.forwardStack = []
                 BrowseNavigation.push(to: folder, title: title, serverURL: state.root.serverURL, stack: &state.path)
                 guard let itemID else { return .none }
-                if let id = state.path.ids.last {
-                    state.path[id: id]?.revealItemID = itemID
-                } else {
-                    state.root.revealItemID = itemID
-                }
+                state.reveal(.open(itemID))
                 return .none
+
+            case let .goToPath(path):
+                let serverURL = state.root.serverURL
+                return .run { [filesClient] send in
+                    let metadata = try? await filesClient.fetchMetadata(serverURL, path)
+                    await send(Self.navigation(toGoToPath: path, metadata: metadata))
+                }
+                .cancellable(id: CancelID.goToPath, cancelInFlight: true)
 
             case .syncPathStack:
                 return .merge(
-                    [.send(.root(.refreshButtonTapped))]
+                    (state.showsRoot ? [.send(.root(.refreshButtonTapped))] : [])
                         + state.path.ids.map { .send(.path(.element(id: $0, action: .refreshButtonTapped))) }
                 )
 
@@ -320,6 +429,50 @@ public struct BrowseTabFeature {
         .ifLet(\.$trash, action: \.trash) {
             TrashFeature()
         }
+        .onChange(of: \.visibleInspector) { old, new in
+            Reduce { state, _ in
+                guard old.screenID != new.screenID else { return .none }
+                let isDeeper = new.directoryPath != old.directoryPath
+                    && (old.directoryPath.isEmpty || new.directoryPath.hasPrefix(old.directoryPath + "/"))
+                if isDeeper, old.isOpen {
+                    state.inspectorLeftOpenPaths.insert(old.directoryPath)
+                }
+                let wasLeftOpen = state.inspectorLeftOpenPaths.remove(new.directoryPath) != nil
+                return Self.carryInspector(state, from: old, to: new, isBackAllowed: wasLeftOpen)
+            }
+        }
+    }
+
+    private static func carryInspector(
+        _ state: State,
+        from old: VisibleInspector,
+        to new: VisibleInspector,
+        isBackAllowed: Bool
+    ) -> Effect<Action> {
+        #if os(macOS)
+            guard old.isOpen, !new.isOpen else { return .none }
+            var effects: [Effect<Action>] = []
+            if let cameFrom = state.visibleFolder.items[id: old.directoryPath] {
+                guard isBackAllowed else { return .none }
+                effects.append(sendToVisibleFolder(state, .tableSelectionChanged([cameFrom.id])))
+                effects.append(sendToVisibleFolder(state, .infoTapped(cameFrom)))
+            } else if let entered = ([state.root] + Array(state.path))
+                .lazy
+                .compactMap({ $0.items[id: new.directoryPath] })
+                .first
+            {
+                effects.append(sendToVisibleFolder(state, .infoTapped(entered)))
+            }
+            if new.screenID != nil, state.root.isInspectorOpen {
+                effects.append(.send(.root(.infoDismissed)))
+            }
+            for id in state.path.ids.dropLast() where state.path[id: id]?.isInspectorOpen == true {
+                effects.append(.send(.path(.element(id: id, action: .infoDismissed))))
+            }
+            return .concatenate(effects)
+        #else
+            return .none
+        #endif
     }
 
     private static func sendToVisibleFolder(_ state: State, _ action: BrowseFeature.Action) -> Effect<Action> {
@@ -327,5 +480,17 @@ public struct BrowseTabFeature {
             return .send(.path(.element(id: id, action: action)))
         }
         return .send(.root(action))
+    }
+}
+
+private extension BrowseTabFeature.State {
+    mutating func jump(to path: String, title: String) {
+        inspectorLeftOpenPaths = []
+        jump(to: path, title: title, serverURL: root.serverURL)
+    }
+
+    mutating func reveal(_ reveal: BrowseReveal) {
+        guard !BrowseNavigation.reveal(reveal, on: &path) else { return }
+        root.reveal = reveal
     }
 }

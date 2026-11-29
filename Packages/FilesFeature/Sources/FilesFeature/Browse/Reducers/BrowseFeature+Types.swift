@@ -53,6 +53,18 @@ public extension BrowseFeature {
         }
     }
 
+    struct VolumeSearch: Equatable, Sendable {
+        var phase: DataPhase = .idle
+        var results: [SearchResultItem] = []
+        var limit = FilesClient.searchLimitSteps[0]
+        var shortfall: SearchShortfall?
+
+        var canShowMore: Bool {
+            guard case .firstOnly = shortfall else { return false }
+            return limit < (FilesClient.searchLimitSteps.last ?? limit)
+        }
+    }
+
     /// How `displayedItems` orders a folder's contents. Folders always sort before files
     /// regardless of option; this only decides the order within each of those two groups.
     enum SortOption: String, Hashable, Sendable, CaseIterable {
@@ -113,11 +125,18 @@ public extension BrowseFeature {
         public let removedIDs: [FileItem.ID]
         public let kept: [KeptDelete]
         public let trashedCount: Int
+        public let trashed: [FileUndoEntry.TrashedItem]
 
-        public init(removedIDs: [FileItem.ID], kept: [KeptDelete] = [], trashedCount: Int = 0) {
+        public init(
+            removedIDs: [FileItem.ID],
+            kept: [KeptDelete] = [],
+            trashedCount: Int = 0,
+            trashed: [FileUndoEntry.TrashedItem] = []
+        ) {
             self.removedIDs = removedIDs
             self.kept = kept
             self.trashedCount = trashedCount
+            self.trashed = trashed
         }
 
         /// Pairs the server's answers with the request by position, as it answers in order.
@@ -131,8 +150,29 @@ public extension BrowseFeature {
             self.init(
                 removedIDs: requested.map(\.id).filter { !keptIDs.contains($0) },
                 kept: kept,
-                trashedCount: outcome.trashedCount
+                trashedCount: outcome.trashedCount,
+                trashed: outcome.trashed(of: requested)
             )
+        }
+    }
+
+    enum BulkDownloadChoice: Equatable, Sendable {
+        case oneArchive
+        case separateFiles
+    }
+
+    enum ArchiveExtractDestination: Equatable, Sendable {
+        case newFolder
+        case currentFolder
+    }
+
+    struct ArchivePasswordPrompt: Equatable, Sendable {
+        public let item: FileItem
+        public let destination: ArchiveExtractDestination
+        public var invalidAttempts = 0
+
+        public var isInvalid: Bool {
+            invalidAttempts > 0
         }
     }
 
@@ -235,5 +275,42 @@ public extension BrowseFeature {
         case live
         /// Served from the offline cache, stamped with when it was last fetched from the server.
         case cached(fetchedAt: Date)
+    }
+
+    enum ListingFailure: Equatable, Sendable {
+        case folderMissing
+        case serverProblem(statusCode: Int)
+
+        init?(_ error: FilesClientError) {
+            guard let statusCode = error.statusCode else { return nil }
+            if statusCode == HTTPStatus.notFound {
+                self = .folderMissing
+            } else if HTTPStatus.serverError.contains(statusCode) {
+                self = .serverProblem(statusCode: statusCode)
+            } else {
+                return nil
+            }
+        }
+
+        var shouldKeepSavedCopy: Bool {
+            if case .serverProblem = self {
+                true
+            } else {
+                false
+            }
+        }
+    }
+}
+
+extension BrowseFeature {
+    struct ScreenCancelID: Hashable {
+        let directoryPath: String
+        let id: CancelID
+    }
+}
+
+extension BrowseFeature.State {
+    func cancelID(_ id: BrowseFeature.CancelID) -> BrowseFeature.ScreenCancelID {
+        BrowseFeature.ScreenCancelID(directoryPath: directoryPath, id: id)
     }
 }

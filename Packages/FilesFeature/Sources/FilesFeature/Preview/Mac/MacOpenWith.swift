@@ -8,7 +8,6 @@
         static let rawTextSheetWidth: CGFloat = 760
         static let rawTextSheetHeight: CGFloat = 560
         static let buttonSpacing: CGFloat = .space12
-        static let buttonMaxWidth: CGFloat = 320
         /// The spinner sits just outside the buttons while the file downloads.
         static let workingIndicatorOffset: CGFloat = .space32
     }
@@ -43,25 +42,24 @@
                 Divider()
                 if model.canViewAsText {
                     Button { model.viewAsText() } label: {
-                        Label { Text(L10n.OpenWith.viewAsText) } icon: { IconKit.document }
+                        Label { Text(L10n.OpenWith.viewAsText) } icon: { MenuIcon.viewAsText.image }
                     }
                 }
                 if model.printKind != nil {
                     Button { model.print() } label: {
-                        Label { Text(L10n.OpenWith.print) } icon: { IconKit.print }
+                        Label { Text(L10n.OpenWith.print) } icon: { MenuIcon.print.image }
                     }
                 }
             } label: {
-                if model.isWorking {
-                    DSSpinner()
-                } else {
-                    IconKit.openInApp
-                }
+                MacIconGlyph(MenuIcon.openWith.image)
+                    .macWorking(model.isWorking)
             }
-            .menuStyle(.borderlessButton)
+            .menuStyle(.button)
+            .buttonStyle(.plain)
             .menuIndicator(.hidden)
+            .fixedSize()
             .accessibilityLabelWithTooltip(L10n.OpenWith.openWith)
-            .focusedSceneValue(\.printPreview, model.printKind == nil ? nil : PrintPreviewAction { model.print() })
+            .focusedSceneValue(\.printPreview, model.printKind == nil ? nil : FocusedMenuAction { model.print() })
             .modifier(MacOpenWithPresentation(model: model))
         }
     }
@@ -73,10 +71,11 @@
         let item: FileItem
         let serverURL: URL
         let onFailure: (String) -> Void
+        var includesDefaultApp = true
 
         var body: some View {
             let apps = MacOpenWithApp.apps(forFileNamed: item.name)
-            if let preferred = apps.preferred {
+            if includesDefaultApp, let preferred = apps.preferred {
                 Button { model().open(with: nil) } label: {
                     Label { Text(L10n.OpenWith.openIn(preferred.name)) } icon: { preferred.icon }
                 }
@@ -90,7 +89,7 @@
                         }
                     }
                 } label: {
-                    Label { Text(L10n.OpenWith.openWith) } icon: { IconKit.openInApp }
+                    Label { Text(L10n.OpenWith.openWith) } icon: { MenuIcon.openWith.image }
                 }
                 .tint(.primaryDS)
             }
@@ -102,10 +101,9 @@
         }
     }
 
-    /// The same actions as prominent buttons, for the "can't preview this file" screen where
-    /// opening elsewhere is the main thing to do.
-    struct MacOpenWithButtons: View {
+    struct MacOpenWithSplitButton: View {
         @State private var model: MacOpenWithModel
+        @Environment(\.macPreviewDownload) private var download
 
         init(source: SystemShareSource) {
             _model = State(initialValue: MacOpenWithModel(source: source))
@@ -113,39 +111,53 @@
 
         var body: some View {
             let apps = model.apps
+            let others = apps.map { lookup in lookup.all.filter { $0.id != lookup.preferred?.id } } ?? []
             VStack(spacing: Metrics.buttonSpacing) {
                 if let preferred = apps?.preferred {
-                    Button { model.open(with: nil) } label: {
-                        Label { Text(L10n.OpenWith.openIn(preferred.name)) } icon: { preferred.icon }
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
-                    .disabled(model.isWorking)
-                }
-                if let all = apps?.all, all.count > 1 {
-                    Menu(L10n.OpenWith.openWith) {
-                        ForEach(all) { app in
-                            Button { model.open(with: app) } label: {
-                                Label { Text(app.name) } icon: { app.icon }
-                            }
+                    if others.isEmpty {
+                        Button { model.open(with: nil) } label: { openLabel(preferred) }
+                            .buttonStyle(.macDS(.primary))
+                    } else {
+                        MacSplitButton(menuLabel: L10n.OpenWith.openWith) {
+                            model.open(with: nil)
+                        } label: {
+                            openLabel(preferred)
+                        } items: {
+                            appItems(others)
                         }
                     }
-                    .menuStyle(.button)
-                    .controlSize(.large)
+                } else if !others.isEmpty {
+                    MacPopupMenu(L10n.OpenWith.openWith, valueLabel: L10n.OpenWith.openWith) {
+                        appItems(others)
+                    }
+                } else if apps != nil, !model.canViewAsText, let download {
+                    Button(L10n.Common.download, action: download.perform)
+                        .buttonStyle(.macDS(.primary))
                 }
                 if model.canViewAsText {
                     Button(L10n.OpenWith.viewAsText) { model.viewAsText() }
-                        .buttonStyle(.link)
+                        .buttonStyle(.macDS(.tertiary))
                 }
             }
-            .frame(maxWidth: Metrics.buttonMaxWidth)
+            .disabled(model.isWorking)
             .overlay(alignment: .trailing) {
                 if model.isWorking {
                     MacSpinner().offset(x: Metrics.workingIndicatorOffset)
                 }
             }
             .modifier(MacOpenWithPresentation(model: model))
+        }
+
+        private func openLabel(_ app: MacOpenWithApp) -> some View {
+            Label { Text(L10n.OpenWith.openIn(app.name)) } icon: { app.icon }
+        }
+
+        private func appItems(_ apps: [MacOpenWithApp]) -> some View {
+            ForEach(apps) { app in
+                Button { model.open(with: app) } label: {
+                    Label { Text(app.name) } icon: { app.icon }
+                }
+            }
         }
     }
 
@@ -190,12 +202,18 @@
     }
 
     #Preview("Buttons") {
-        MacOpenWithButtons(source: .local(URL(fileURLWithPath: "/System/Library/CoreServices/SystemVersion.plist")))
+        MacOpenWithSplitButton(source: .local(URL(fileURLWithPath: "/System/Library/CoreServices/SystemVersion.plist")))
+            .padding(.space24)
+    }
+
+    #Preview("No apps, Download") {
+        MacOpenWithSplitButton(source: .local(URL(fileURLWithPath: "/tmp/database.sqlite")))
+            .environment(\.macPreviewDownload, MacPreviewDownload {})
             .padding(.space24)
     }
 
     #Preview("Unavailable") {
-        MacOpenWithButtons(source: .unavailable)
+        MacOpenWithSplitButton(source: .unavailable)
             .padding(.space24)
     }
 

@@ -34,10 +34,10 @@ extension BrowseFeature {
     static func launchFolderMoves(of entry: FileUndoEntry) -> [(from: String, to: String)] {
         switch entry.kind {
         case let .renamed(item, previousName):
-            [(item.named(previousName).id, item.id)]
+            [(item.changing(name: previousName).id, item.id)]
         case let .moved(moves):
-            moves.map { ($0.item.relocated(to: $0.originalParent).id, $0.item.id) }
-        case .created, .madeNew:
+            moves.map { ($0.item.changing(path: $0.originalParent).id, $0.item.id) }
+        case .created, .madeNew, .trashed:
             []
         }
     }

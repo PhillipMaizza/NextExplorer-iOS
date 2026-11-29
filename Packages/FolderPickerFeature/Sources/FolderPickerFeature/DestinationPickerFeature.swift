@@ -15,10 +15,12 @@ public struct DestinationPickerFeature {
         static let searchLimit = 50
     }
 
-    public enum Purpose: Equatable, Sendable { case move, upload, restore, replaceFile, launchFolder }
+    public enum Purpose: Equatable, Sendable { case move, copy, upload, restore, replaceFile, launchFolder }
 
     @ObservableState
     public struct State: Equatable, Sendable {
+        public static let sidebarRecentLimit = 5
+
         public var serverURL: URL
         public var purpose: Purpose
         /// The items being moved (empty for `.upload`). Held so their current parents / own
@@ -35,7 +37,8 @@ public struct DestinationPickerFeature {
         public var currentAccess: FileAccess?
         /// `.replaceFile` only: the file picked in the folder on screen. Folders are never picked,
         /// they are opened; changing folder clears it.
-        public var selectedPath: String?
+        public var selectedFilePath: String?
+        public var selectedFolderPath: String?
         /// `.replaceFile` only: a file found by search, picked once its folder has been listed.
         public var pendingFileSelection: String?
         public var phase: DataPhase = .idle
@@ -49,6 +52,53 @@ public struct DestinationPickerFeature {
         /// Folders this user last moved or copied into, newest first. Best effort: empty until the
         /// server answers, and left empty when it can't.
         public var recents: [String] = []
+        public var locations: [FileItem] = []
+        public var files: [FileItem] = []
+        public var shareName: String?
+        public var newFolder: NewFolderDraft?
+
+        public var crumbs: [PathCrumb] {
+            PathCrumb.trail(for: directoryPath, shareName: shareName)
+        }
+
+        public var destinationTrail: String {
+            PathTrail.text(destinationCrumbs.map(\.title).joined(separator: "/"))
+        }
+
+        public var destinationName: String {
+            destinationCrumbs.last?.title ?? ""
+        }
+
+        private var destinationCrumbs: [PathCrumb] {
+            PathCrumb.trail(for: transferDestination, shareName: shareName)
+        }
+
+        public var sidebarRecents: [String] {
+            Array(recents.prefix(Self.sidebarRecentLimit))
+        }
+
+        public var activeLocation: String? {
+            guard !sidebarRecents.contains(directoryPath) else { return nil }
+            return locations.map(\.id).first { $0 == directoryPath || directoryPath.hasPrefix("\($0)/") }
+        }
+
+        public var canCreateFolder: Bool {
+            purpose != .replaceFile && !directoryPath.isEmpty && !showsSearchResults
+                && (currentAccess?.canCreateFolder ?? false)
+        }
+
+        public var refusal: FileClipboard.Refusal? {
+            guard phase == .loaded else { return nil }
+            switch purpose {
+            case .move, .copy: return transferRefusal
+            case .upload, .restore, .replaceFile, .launchFolder: return nil
+            }
+        }
+
+        private var transferRefusal: FileClipboard.Refusal? {
+            FileClipboard(items: items, operation: purpose == .copy ? .copy : .move)
+                .refusal(into: transferDestination, canReceive: currentAccess?.canReceive(items) ?? false)
+        }
 
         /// The recents worth offering from here: the folder already on screen is not a shortcut.
         public var displayedRecents: [String] {
@@ -59,6 +109,10 @@ public struct DestinationPickerFeature {
         /// nothing typed, so a deep folder is not cluttered by it.
         public var showsRecentsSection: Bool {
             navigationHistory.isEmpty && searchQuery.isEmpty && !displayedRecents.isEmpty
+        }
+
+        public var showsLocationsSection: Bool {
+            navigationHistory.isEmpty && searchQuery.isEmpty && !directoryPath.isEmpty && !locations.isEmpty
         }
 
         /// True once the term is long enough for the server: the folder search replaces the listing.
@@ -82,12 +136,14 @@ public struct DestinationPickerFeature {
         public var displayedFolders: IdentifiedArrayOf<FileItem> {
             let term = SearchTerm(searchQuery)
             guard term.isTooShort else { return folders }
-            return folders.filter { term.matches($0.name) }
+            return folders.filter { folder in
+                term.matches(PersonalSpace.displayName(forSegment: folder.name, isFirstSegment: folder.path.isEmpty))
+            }
         }
 
-        public init(serverURL: URL, items: [FileItem]) {
+        public init(serverURL: URL, items: [FileItem], isCopy: Bool = false) {
             self.serverURL = serverURL
-            purpose = .move
+            purpose = isCopy ? .copy : .move
             self.items = items
             // Start in the folder the items already sit in, so the common case (moving into a
             // sibling or a nearby folder) opens right where the user is, with the breadcrumb
@@ -132,13 +188,17 @@ public struct DestinationPickerFeature {
             !navigationHistory.isEmpty
         }
 
+        public var transferDestination: String {
+            selectedFolderPath ?? directoryPath
+        }
+
         /// Whether the trailing confirm button is enabled for the folder currently shown.
         /// Move: `FileClipboard.canPaste` rules (never root, never the item's own parent or a
         /// folder nested in a staged item). Upload: any non-root folder the user can upload to.
         public var canConfirm: Bool {
             switch purpose {
-            case .move:
-                FileClipboard(items: items, operation: .move).canPaste(into: directoryPath, canWrite: true)
+            case .move, .copy:
+                transferRefusal == nil
             case .upload:
                 // `nil` while the folder's listing is still loading: confirm stays disabled
                 // until the server says uploads are allowed here.
@@ -146,16 +206,41 @@ public struct DestinationPickerFeature {
             case .restore:
                 !directoryPath.isEmpty && currentAccess != nil
             case .launchFolder:
-                selectedPath != nil || (!directoryPath.isEmpty && currentAccess != nil)
+                selectedFolderPath != nil || (!directoryPath.isEmpty && currentAccess != nil)
             case .replaceFile:
-                selectedPath != nil && (currentAccess?.canWrite ?? false)
+                selectedFilePath != nil && (currentAccess?.canWrite ?? false)
             }
+        }
+    }
+
+    public struct NewFolderDraft: Equatable, Sendable {
+        public var name = ""
+        public var phase: DataPhase = .idle
+
+        public var trimmedName: String {
+            name.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+
+        public var problem: String? {
+            FileNameRule.problem(forTrimmed: trimmedName)?.message
+        }
+
+        public var canCreate: Bool {
+            FileNameRule.isAcceptable(trimmed: trimmedName) && phase != .loading
         }
     }
 
     public enum Action: Equatable, Sendable {
         case onAppear
         case foldersResponse(Result<BrowseResult, FilesClientError>)
+        case locationsResponse([FileItem])
+        case locationTapped(String)
+        case newFolderTapped
+        case newFolderNameChanged(String)
+        case newFolderConfirmed
+        case newFolderCancelled
+        case newFolderResponse(Result<FileItem, FilesClientError>)
+        case personalSpaceAvailable
         case searchQueryChanged(String)
         case searchResultsResponse(Result<[SearchResultItem], FilesClientError>, term: String)
         case searchResultTapped(SearchResultItem)
@@ -182,7 +267,7 @@ public struct DestinationPickerFeature {
 
     @Dependency(\.filesClient) var filesClient
     @Dependency(\.continuousClock) var clock
-    private enum CancelID { case load, search, recents }
+    private enum CancelID { case load, search, recents, locations, newFolder }
 
     public init() {}
 
@@ -194,7 +279,7 @@ public struct DestinationPickerFeature {
                       state.phase != .loading else { return .none }
                 // One after the other: the folders are what the user is waiting for, and a fixed order
                 // keeps the two answers from racing each other.
-                return .concatenate(load(&state), loadRecents(state))
+                return .concatenate(load(&state), loadRecents(state), loadLocations(state))
 
             case .retryTapped:
                 return load(&state)
@@ -202,10 +287,21 @@ public struct DestinationPickerFeature {
             case let .foldersResponse(.success(result)):
                 state.phase = .loaded
                 state.currentAccess = result.access
+                state.shareName = result.shareInfo?.name
                 state.folders = IdentifiedArray(uniqueElements: Self.choices(from: result.items, for: state))
-                state.selectedPath = state.pendingFileSelection.flatMap { state.folders[id: $0] }
+                state.files = state.purpose == .replaceFile || state.purpose == .launchFolder || state.directoryPath
+                    .isEmpty
+                    ? []
+                    : result.items.filter { !$0.isDirectory }.sorted(by: Self.byName)
+                state.selectedFilePath = state.pendingFileSelection.flatMap { state.folders[id: $0] }
                     .flatMap { $0.isDirectory ? nil : $0.id }
                 state.pendingFileSelection = nil
+                return .none
+
+            case .personalSpaceAvailable:
+                guard state.phase == .loaded, state.directoryPath.isEmpty, state.purpose != .replaceFile,
+                      state.folders[id: PersonalSpace.rootPath] == nil else { return .none }
+                state.folders.insert(Self.personalSpaceFolder, at: 0)
                 return .none
 
             case let .foldersResponse(.failure(error)):
@@ -221,6 +317,7 @@ public struct DestinationPickerFeature {
                 let isNewTerm = SearchTerm(query) != SearchTerm(state.searchQuery)
                 state.searchQuery = query
                 guard isNewTerm else { return .none }
+                state.selectedFolderPath = nil
                 return search(&state)
 
             case let .searchResultsResponse(_, term) where term != SearchTerm(state.searchQuery).text:
@@ -265,6 +362,63 @@ public struct DestinationPickerFeature {
                 }
                 return .none
 
+            case let .locationsResponse(locations):
+                state.locations = locations
+                return .none
+
+            case let .locationTapped(path):
+                guard path != state.directoryPath else { return .none }
+                return drill(&state, into: path)
+
+            case .newFolderTapped:
+                guard state.canCreateFolder else { return .none }
+                state.newFolder = NewFolderDraft()
+                return .none
+
+            case let .newFolderNameChanged(name):
+                state.newFolder?.name = name
+                if state.newFolder?.phase.errorMessage != nil {
+                    state.newFolder?.phase = .idle
+                }
+                return .none
+
+            case .newFolderCancelled:
+                state.newFolder = nil
+                return .cancel(id: CancelID.newFolder)
+
+            case .newFolderConfirmed:
+                guard let draft = state.newFolder, draft.canCreate else { return .none }
+                state.newFolder?.phase = .loading
+                let serverURL = state.serverURL
+                let path = state.directoryPath
+                let name = draft.trimmedName
+                let filesClient = filesClient
+                return .run { send in
+                    try await send(.newFolderResponse(apiResult { try await filesClient.createFolder(
+                        serverURL,
+                        path,
+                        name
+                    ) }))
+                }
+                .cancellable(id: CancelID.newFolder, cancelInFlight: true)
+
+            case let .newFolderResponse(.success(folder)):
+                state.newFolder = nil
+                guard folder.path == state.directoryPath else { return .none }
+                #if os(iOS)
+                    return drill(&state, into: folder.id)
+                #else
+                    state.folders[id: folder.id] = folder
+                    state.folders.sort(by: Self.byName)
+                    state.searchQuery = ""
+                    state.selectedFolderPath = folder.id
+                    return .none
+                #endif
+
+            case let .newFolderResponse(.failure(error)):
+                state.newFolder?.phase = .failed(error.userMessage)
+                return .none
+
             case let .recentTapped(path):
                 guard path != state.directoryPath else { return .none }
                 return drill(&state, into: path)
@@ -285,23 +439,33 @@ public struct DestinationPickerFeature {
                 return load(&state)
 
             case let .rowSelected(id):
-                let item = id.flatMap { state.folders[id: $0] }
                 switch state.purpose {
                 case .replaceFile:
-                    state.selectedPath = item.flatMap { $0.isDirectory ? nil : $0.id }
-                case .launchFolder:
-                    state.selectedPath = item.flatMap { $0.isDirectory ? $0.id : nil }
-                case .move, .upload, .restore:
+                    state.selectedFilePath = id.flatMap { state.folders[id: $0] }
+                        .flatMap { $0.isDirectory ? nil : $0.id }
+                case .move, .copy, .launchFolder:
+                    state.selectedFolderPath = id.flatMap { path in
+                        let isFolder = state.folders[id: path]?.isDirectory ?? state.searchResults[id: path]?
+                            .isDirectory
+                        return isFolder == true ? path : nil
+                    }
+                case .upload, .restore:
                     break
                 }
                 return .none
 
             case .confirmTapped:
                 guard state.canConfirm else { return .none }
-                if state.purpose == .replaceFile || state.purpose == .launchFolder, let selected = state.selectedPath {
-                    return .send(.delegate(.confirmed(destination: selected)))
+                if state.purpose == .replaceFile {
+                    guard let file = state.selectedFilePath else { return .none }
+                    return .send(.delegate(.confirmed(destination: file)))
                 }
-                return .send(.delegate(.confirmed(destination: state.directoryPath)))
+                switch state.purpose {
+                case .move, .copy, .launchFolder:
+                    return .send(.delegate(.confirmed(destination: state.transferDestination)))
+                case .upload, .restore, .replaceFile:
+                    return .send(.delegate(.confirmed(destination: state.directoryPath)))
+                }
 
             case .cancelTapped:
                 return .send(.delegate(.cancelled))
@@ -332,6 +496,19 @@ public struct DestinationPickerFeature {
         .cancellable(id: CancelID.recents, cancelInFlight: true)
     }
 
+    private func loadLocations(_ state: State) -> Effect<Action> {
+        guard state.purpose != .replaceFile else { return .none }
+        let serverURL = state.serverURL
+        let filesClient = filesClient
+        return .run { send in
+            let volumes = await (try? filesClient.browse(serverURL, ""))?.items.filter(\.isDirectory) ?? []
+            let hasPersonal = await (try? filesClient.serverFeatures(serverURL))?.isPersonalEnabled == true
+            let personal = hasPersonal ? [Self.personalSpaceFolder] : []
+            await send(.locationsResponse(personal + volumes.sorted(by: Self.byName)))
+        }
+        .cancellable(id: CancelID.locations, cancelInFlight: true)
+    }
+
     /// A breadcrumb jump lands on an ancestor of the current folder, so the drill path is
     /// trimmed to the folders that still sit above the tapped one.
     private func truncateHistory(_ state: inout State, to path: String) {
@@ -355,12 +532,23 @@ public struct DestinationPickerFeature {
         lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending
     }
 
+    static let personalSpaceFolder = FileItem(
+        name: PersonalSpace.rootPath,
+        path: "",
+        dateModified: .distantPast,
+        size: 0,
+        kind: FileItem.directoryKind
+    )
+
     private func load(_ state: inout State) -> Effect<Action> {
         state.phase = .loading
         state.searchPhase = .idle
         // Drop the previous folder's access so an upload confirm can't fire against stale info.
         state.currentAccess = nil
-        state.selectedPath = nil
+        state.selectedFilePath = nil
+        state.selectedFolderPath = nil
+        state.files = []
+        state.newFolder = nil
         let serverURL = state.serverURL
         let directoryPath = state.directoryPath
         let filesClient = filesClient
@@ -368,6 +556,9 @@ public struct DestinationPickerFeature {
             .cancel(id: CancelID.search),
             .run { send in
                 try await send(.foldersResponse(apiResult { try await filesClient.browse(serverURL, directoryPath) }))
+                guard directoryPath.isEmpty,
+                      await (try? filesClient.serverFeatures(serverURL))?.isPersonalEnabled == true else { return }
+                await send(.personalSpaceAvailable)
             }
             .cancellable(id: CancelID.load, cancelInFlight: true)
         )

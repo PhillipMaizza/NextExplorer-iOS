@@ -2,6 +2,15 @@ import DesignSystem
 import Localization
 import SwiftUI
 
+enum ListGuide: Equatable {
+    case favorites, sharedByMe, sharedWithMe, offline
+    case browseRootUnassigned, browseRootNoVolumes
+    case readOnlyFolder(canDownload: Bool)
+    case trash(retentionDays: Int?)
+    case folderMissing
+    case serverProblem(statusCode: Int)
+}
+
 enum ListPhase: Equatable {
     case loading, error, empty, noResults, content
 
@@ -46,6 +55,7 @@ struct ListStateOverlay: View {
     let emptyMessage: String
     let noResultsMessage: String
     var pullOffset: CGFloat = 0
+    var guide: ListGuide?
     let onRetry: () -> Void
 
     var body: some View {
@@ -59,7 +69,7 @@ struct ListStateOverlay: View {
             )
             .shown(phase == .error && errorMessage != nil)
 
-            EmptyStateView(icon: emptyIcon, message: emptyMessage)
+            emptyState
                 .shown(phase == .empty)
 
             EmptyStateView(icon: IconKit.search, message: noResultsMessage)
@@ -70,6 +80,23 @@ struct ListStateOverlay: View {
         // Let list row taps through whenever the list itself is on screen; capture them (and
         // keep the retry button live) only while a placeholder is up.
         .allowsHitTesting(phase.isPlaceholder)
+    }
+
+    @ViewBuilder
+    private var emptyState: some View {
+        #if os(macOS)
+            if let guide {
+                Color.clear.macEmptyGuide(phase == .empty ? guide : nil)
+            } else {
+                EmptyStateView(icon: emptyIcon, message: emptyMessage)
+            }
+        #elseif os(iOS)
+            if let guide {
+                ListGuideView(guide: guide)
+            } else {
+                EmptyStateView(icon: emptyIcon, message: emptyMessage)
+            }
+        #endif
     }
 }
 

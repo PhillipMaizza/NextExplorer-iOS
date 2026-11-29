@@ -8,20 +8,6 @@
     import Localization
     import SwiftUI
 
-    /// Column layout shared with `MacBrowseTableSkeleton`, so loading and loaded line up.
-    enum MacBrowseTableMetrics {
-        static let iconSize: CGFloat = .size20
-        /// Extra room above and below each row's content, for rows taller than AppKit's default.
-        static let rowVerticalPadding: CGFloat = .space4
-        static let badgeSize: CGFloat = .iconXSmall
-        /// Finder's look for rows staged by Cut.
-        static let cutRowOpacity: Double = 0.5
-        static let nameColumnMinWidth: CGFloat = 220
-        static let dateColumnWidth: CGFloat = 170
-        static let sizeColumnWidth: CGFloat = 90
-        static let kindColumnWidth: CGFloat = 90
-    }
-
     /// Browse's Mac only table: sortable columns on the store's own sort, double click to open, and the
     /// file actions menu of the list and grid. Rows arrive sorted by `BrowseFeature`, so a header click
     /// only forwards the new sort. Right click hands `contextMenu` the clicked rows, none for empty space.
@@ -39,11 +25,13 @@
         var favoriteItemIDs: Set<FileItem.ID> = []
         var launchFolderID: FileItem.ID?
         var folderSizes: [FileItem.ID: Int64] = [:]
+        var shouldShowThumbnails = false
         let onOpen: (FileItem) -> Void
         let keyboardActions: BrowseKeyboardActions
         let serverURL: URL
         let scope: String
         let canDropOnFolders: Bool
+        var canExportFiles = true
         let onDropOnFolder: ([FileItem.ID], FileItem) -> Void
         /// Rows from another Browse window dropped on a folder row, which this table doesn't list.
         var onDropForeignItemsOnFolder: ([FileItem], FileItem) -> Void = { _, _ in }
@@ -59,76 +47,63 @@
         /// personal folders on. Its id is the `personal` path space, which is never a volume.
         var personalSpace: FileItem?
         var onOpenPersonalSpace: () -> Void = {}
-        /// Space on a file Quick Look can't show: the reason, for the screen's toast.
-        var onQuickLookUnavailable: (String) -> Void = { _ in }
+        var isPeeking = false
+        var onPeek: () -> Void = {}
         /// A row to scroll into view, such as the file a search opened this folder for.
         var scrollTargetID: FileItem.ID?
+        var onScrollTargetShown: () -> Void = {}
 
         @Dependency(\.filesClient) private var filesClient
         @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
         /// The table takes focus when a folder opens, so Cut, Copy and Paste reach it at once.
         @FocusState private var isFocused: Bool
-        /// The system Quick Look panel, showing a local copy fetched through the preview cache.
-        @State private var quickLookPanel = MacQuickLookPanel()
-        @State private var isQuickLooking = false
-        @State private var quickLookTask: Task<Void, Never>?
+        @State private var width = CGFloat.infinity
 
         var body: some View {
+            let columns = MacBrowseTableColumns(width: width)
             Table(of: FileItem.self, selection: $selection, sortOrder: sortOrder) {
                 TableColumn(L10n.Sort.name, value: \.name) { item in
-                    HStack(spacing: .space8) {
-                        if isPersonalSpace(item) {
-                            MacTableFolderIcon(image: IconKit.person, tint: Color.accent)
-                        } else {
-                            icon(for: item)
-                        }
-                        if item.id == renamingItemID {
-                            MacInlineRenameField(
-                                originalName: item.name,
-                                onCommit: onRenameCommit,
-                                onCancel: onRenameCancel
-                            )
-                        } else {
-                            Text(isPersonalSpace(item) ? L10n.Browse.myFiles : item.name)
-                                .lineLimit(1)
-                                .truncationMode(.middle)
-                                // A cut row is only dimmed on screen; VoiceOver says so in words.
-                                // On the name alone, never the rename field, whose value is its text.
-                                .accessibilityValue(cutItemIDs.contains(item.id) ? L10n.Browse.actionCut : "")
-                        }
-                        if item.id == launchFolderID {
-                            MacTableBadge(image: IconKit.homeFill, label: L10n.Settings.rowOpensAtLaunch)
-                        }
-                        if offlineItemIDs.contains(item.id) {
-                            MacTableBadge(image: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
-                        }
-                        if favoriteItemIDs.contains(item.id) {
-                            MacTableBadge(image: IconKit.starFill, label: L10n.Favorites.accessibilityBadge)
-                        }
-                    }
-                    .padding(.vertical, MacBrowseTableMetrics.rowVerticalPadding)
+                    MacBrowseNameCell(
+                        item: item,
+                        title: isPersonalSpace(item) ? L10n.Browse.myFiles : item.name,
+                        glyph: isPersonalSpace(item) ? IconKit.person : IconKit.folderFill,
+                        serverURL: shouldShowThumbnails ? serverURL : nil,
+                        isRenaming: item.id == renamingItemID,
+                        isCut: cutItemIDs.contains(item.id),
+                        isLaunchFolder: item.id == launchFolderID,
+                        isOffline: offlineItemIDs.contains(item.id),
+                        isFavorite: favoriteItemIDs.contains(item.id),
+                        onRenameCommit: onRenameCommit,
+                        onRenameCancel: onRenameCancel
+                    )
+                    .macBoardTableCell()
                     .opacity(opacity(for: item))
                 }
-                .width(min: MacBrowseTableMetrics.nameColumnMinWidth)
-                TableColumn(L10n.Sort.dateModified, value: \.dateModified) { item in
-                    Text(isPersonalSpace(item) ? "" : dateFormat.string(from: item.dateModified, includeTime: true))
-                        .foregroundStyle(.secondary)
-                        .opacity(opacity(for: item))
+                .width(min: MacBrowseTableMetrics.nameColumnCompactWidth)
+                if columns.showsDate {
+                    TableColumn(L10n.Sort.dateModified, value: \.dateModified) { item in
+                        secondaryText(isPersonalSpace(item) || !item.hasKnownDate
+                            ? L10n.Browse.noValue
+                            : dateFormat.tableString(from: item.dateModified, now: .now))
+                            .opacity(opacity(for: item))
+                    }
+                    .width(MacBrowseTableMetrics.dateColumnWidth)
                 }
-                .width(MacBrowseTableMetrics.dateColumnWidth)
-                TableColumn(L10n.Sort.size, value: \.size) { item in
-                    Text(FileSizeFormat.string(for: item, folderSize: folderSizes[item.id]))
-                        .foregroundStyle(.secondary)
-                        .monospacedDigit()
-                        .opacity(opacity(for: item))
+                if columns.showsSize {
+                    TableColumn(L10n.Sort.size, value: \.size) { item in
+                        secondaryText(FileSizeFormat.string(for: item, folderSize: folderSizes[item.id]))
+                            .monospacedDigit()
+                            .opacity(opacity(for: item))
+                    }
+                    .width(MacBrowseTableMetrics.sizeColumnWidth)
                 }
-                .width(MacBrowseTableMetrics.sizeColumnWidth)
-                TableColumn(L10n.Sort.kind, value: \.kind) { item in
-                    Text(item.isDirectory ? L10n.FileInfo.navigationTitleFolder : item.kind.uppercased())
-                        .foregroundStyle(.secondary)
-                        .opacity(opacity(for: item))
+                if columns.showsKind {
+                    TableColumn(L10n.Sort.kind, value: \.kind) { item in
+                        secondaryText(item.isDirectory ? L10n.FileInfo.navigationTitleFolder : item.kind.uppercased())
+                            .opacity(opacity(for: item))
+                    }
+                    .width(MacBrowseTableMetrics.kindColumnWidth)
                 }
-                .width(MacBrowseTableMetrics.kindColumnWidth)
             } rows: {
                 if let personalSpace {
                     TableRow(personalSpace)
@@ -139,7 +114,8 @@
                             item: item,
                             serverURL: serverURL,
                             scope: scope,
-                            filesClient: filesClient
+                            filesClient: filesClient,
+                            canExport: canExportFiles
                         ))
                         .dropDestination(for: MacRowDrop.self) { drops in
                             guard item.isDirectory else { return }
@@ -195,61 +171,36 @@
             .background {
                 MacTableRowScroller(
                     row: scrollTargetID.flatMap { items.index(id: $0) }.map { $0 + (personalSpace == nil ? 0 : 1) },
-                    target: scrollTargetID
+                    target: scrollTargetID,
+                    onScrolled: onScrollTargetShown
                 )
             }
-            .scrollContentBackground(.hidden)
-            // AppKit stripes the empty space below the rows at its default row height, which
-            // never lines up with the taller rows here.
-            .alternatingRowBackgrounds(.disabled)
+            .macBoardTable(showsHeaders: !items.isEmpty || personalSpace != nil)
             .backgroundGradient()
+            .macBrowseTableWidth($width)
             // The table's scroll view otherwise draws its header material up under the pinned title.
             .clipped()
             .focused($isFocused)
             .focusEffectDisabled()
-            .onAppear { isFocused = true }
-            // The panel is the app's shared one; leaving the folder must not leave it showing a
-            // file from here, or a download running for it.
-            .onDisappear(perform: closeQuickLook)
-            // Finder conventions: Space toggles Quick Look on a file (and Get Info on a folder, which
-            // a double click opens), Return renames, Delete deletes; Edit menu Cut/Copy/Paste/Select
+            .focusedWhenOnTop($isFocused)
+            .onChange(of: isPeeking) { _, isOpen in
+                isFocused = !isOpen
+            }
+            // Finder conventions: Return renames, Delete deletes; Edit menu Cut/Copy/Paste/Select
             // All and ⌘I reach the selection through the focused value.
             .onKeyPress(.space) {
-                guard renamingItemID == nil, selection.count == 1,
-                      let item = item(for: selection.first) else { return .ignored }
-                if item.isDirectory {
-                    keyboardActions.getInfo()
-                } else if quickLookPanel.isVisible {
-                    closeQuickLook()
-                } else {
-                    quickLook(item)
+                guard renamingItemID == nil, selection.count == 1, item(for: selection.first) != nil else {
+                    return .ignored
                 }
+                onPeek()
                 return .handled
             }
-            // Like Finder, an open Quick Look follows the selection, also while its first file is
-            // still coming down (the panel is not up yet).
-            .onChange(of: selection) { _, newSelection in
-                guard isQuickLooking else { return }
-                if newSelection.count == 1, let item = item(for: newSelection.first), !item.isDirectory {
-                    quickLook(item)
-                } else {
-                    closeQuickLook()
-                }
-            }
-            .background(MacQuickLookResponderAnchor(responder: quickLookPanel.responder))
             // Finder's ⌘↓ opens the selection. A key equivalent, since the table takes arrow
             // keys before `onKeyPress` sees them; live only while the table has focus.
-            .background {
-                Button(L10n.Browse.open) {
-                    if selection.count == 1 {
-                        keyboardActions.open()
-                    }
+            .macOpenShortcut(isEnabled: isFocused) {
+                if selection.count == 1 {
+                    keyboardActions.open()
                 }
-                .keyboardShortcut(.downArrow, modifiers: .command)
-                .disabled(!isFocused)
-                .opacity(0)
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
             }
             .onDeleteCommand {
                 if renamingItemID == nil {
@@ -259,47 +210,12 @@
             // While a name is being edited in place its field has focus inside the table, so the
             // Edit menu (⌘A, ⌘C, ⌘V, ⌘Z, ⌘⌫) must edit that text, not act on the files.
             .focusedValue(\.browseKeyboardActions, renamingItemID == nil ? keyboardActions : nil)
-        }
-
-        private func quickLook(_ item: FileItem) {
-            if let reason = MacQuickLookPolicy.refusal(for: item, isSavedOffline: offlineItemIDs.contains(item.id)) {
-                closeQuickLook()
-                onQuickLookUnavailable(reason)
-                return
-            }
-            isQuickLooking = true
-            quickLookTask?.cancel()
-            quickLookTask = Task {
-                // The preview endpoint only serves the types the web app previews; anything else
-                // comes down whole, so Quick Look can show it too.
-                let url: URL? = if let preview = try? await filesClient.previewFile(serverURL, item) {
-                    preview
-                } else {
-                    try? await filesClient.downloadRawFile(serverURL, item)
-                }
-                guard let url, !Task.isCancelled, isQuickLooking else { return }
-                quickLookPanel.show(url, onMove: moveQuickLookSelection) {
-                    isQuickLooking = false
-                    quickLookTask?.cancel()
-                }
-            }
-        }
-
-        private func closeQuickLook() {
-            isQuickLooking = false
-            quickLookTask?.cancel()
-            quickLookTask = nil
-            quickLookPanel.close()
-        }
-
-        /// Up and Down in the Quick Look panel: select the previous or next file in the table,
-        /// skipping folders, and the panel follows the selection.
-        private func moveQuickLookSelection(by offset: Int) {
-            let files = items.filter { !$0.isDirectory }
-            guard let current = selection.first,
-                  let index = files.firstIndex(where: { $0.id == current }),
-                  files.indices.contains(index + offset) else { return }
-            selection = [files[index + offset].id]
+            .focusedSceneValue(
+                \.duplicateBrowseSelection,
+                renamingItemID == nil && !selection.isEmpty && keyboardActions.canDuplicate
+                    ? FocusedMenuAction(perform: keyboardActions.duplicate)
+                    : nil
+            )
         }
 
         private func opacity(for item: FileItem) -> Double {
@@ -318,17 +234,10 @@
             id.flatMap { items[id: $0] }
         }
 
-        private func icon(for item: FileItem) -> some View {
-            // Decorative: the name and kind columns already say what the row is.
-            Group {
-                if item.isDirectory {
-                    MacTableFolderIcon(image: IconKit.folderFill, tint: Color.accent)
-                } else {
-                    FileTypeIcon(kind: item.kind)
-                        .frame(width: MacBrowseTableMetrics.iconSize, height: MacBrowseTableMetrics.iconSize)
-                }
-            }
-            .accessibilityHidden(true)
+        private func secondaryText(_ text: String) -> some View {
+            Text(text)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
         }
 
         /// The store owns the sort; the table only renders it and reports header clicks.
@@ -337,10 +246,9 @@
                 get: { [sortOption.tableComparator(sortDirection)] },
                 set: { newValue in
                     guard let first = newValue.first else { return }
-                    onSortChanged(
-                        BrowseFeature.SortOption(tableComparator: first),
-                        first.order == .forward ? .ascending : .descending
-                    )
+                    let option = BrowseFeature.SortOption(tableComparator: first)
+                    let direction: BrowseFeature.SortDirection = first.order == .forward ? .ascending : .descending
+                    Task { @MainActor in onSortChanged(option, direction) }
                 }
             )
         }

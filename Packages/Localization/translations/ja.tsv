@@ -8,7 +8,6 @@ common.remove	取り除く
 common.clear	消去
 common.done	完了
 common.openSettings	設定を開く
-common.logOut	ログアウト
 common.close	閉じる
 common.back	戻る
 common.share	共有
@@ -68,6 +67,16 @@ browse.actionPermissions	アクセス権
 browse.actionRename	名称変更
 browse.actionRefreshSize	サイズを更新
 browse.actionExtract	展開
+browse.actionExtractHere	ここに展開
+browse.actionVersions	バージョン
+browse.actionShowAllVersions	すべてのバージョンを表示…
+browse.downloadAsTitle	%lld 項目のダウンロード方法
+browse.downloadOneArchive	1つのアーカイブ
+browse.downloadSeparateFiles	個別のファイル
+browse.downloadSeparateFilesHint	フォルダはそれぞれ個別のZIPになります。
+browse.downloadSaveTo	保存先
+browse.downloadToFilesApp	ファイル
+browse.downloadToShareSheet	共有…
 browse.actionCompress	圧縮
 browse.actionDownload	ダウンロード
 browse.actionAddToFavorites	お気に入りに追加
@@ -92,19 +101,36 @@ browse.searchNoMatchesInFolder	「%@」の結果がありません。
 browse.searchEverywhere	すべての場所を検索
 browse.searchFailed	検索できませんでした。接続を確認して再試行してください。
 browse.progressExtracting	展開中…
+browse.archivePasswordTitle	パスワードが必要です
+browse.archivePasswordMessage	このアーカイブは保護されています。展開するにはパスワードを入力してください。
+browse.archivePasswordPlaceholder	アーカイブのパスワード
+browse.archivePasswordInvalid	パスワードが正しくないか、アーカイブが破損しています。
 browse.progressCompressing	圧縮中…
 browse.offlineBannerDetail	%@ の保存済みコピーを表示中
 browse.actionCopy	コピー
-browse.destinationPickerMoveTitle	移動先…
+browse.destinationPickerMoveTitle	移動先
 browse.destinationPickerConfirmMove	ここに移動
+browse.destinationPickerCopyTitle	コピー先
+browse.destinationPickerConfirmCopy	ここにコピー
+browse.actionMoveTo	移動先…
+browse.actionCopyTo	コピー先…
 browse.destinationPickerNoFolders	ここにフォルダはありません
 browse.destinationPickerLoadFailed	フォルダを読み込めませんでした。
 browse.destinationPickerRecent	最近使った項目
 browse.destinationPickerReplaceTitle	どのファイルを置き換えますか?
+browse.destinationPickerMoveItems#other	%lld 項目を移動
+browse.destinationPickerCopyItems#other	%lld 項目をコピー
+browse.destinationPickerLocations	場所
+browse.destinationPickerInto	%@ へ
+browse.destinationPickerAlreadyThere	すでに %@ にあります
+browse.destinationPickerIntoItself	フォルダをそれ自体の中に入れることはできません
+browse.destinationPickerNoRights	ここにはこれらの項目を追加できません
+browse.destinationPickerChooseFolder	フォルダを選択
 browse.actionMove	移動
 browse.actionPaste	ペースト
 browse.actionPasteCount	%lld 項目をペースト
 browse.actionPasteHere	ここにペースト
+browse.actionPasteIntoFolder	フォルダにペースト
 browse.actionClearClipboard	クリップボードを消去
 browse.clipboardCopiedOne	%@ をコピーしました
 browse.clipboardCopiedMany	%lld 項目をコピーしました
@@ -133,6 +159,12 @@ favorites.editIconOutline	アウトライン
 favorites.editIconSolid	塗りつぶし
 favorites.editColorLabel	カラー
 favorites.editColorDefault	デフォルト
+favorites.editColorRed	レッド
+favorites.editColorOrange	オレンジ
+favorites.editColorYellow	イエロー
+favorites.editColorGreen	グリーン
+favorites.editColorBlue	ブルー
+favorites.editColorPurple	パープル
 favorites.editSave	保存
 favorites.reorderFailed	新しい並び順を保存できませんでした。
 favorites.removeConfirm#other	%lld 件のお気に入りを削除しますか？
@@ -158,7 +190,7 @@ uploads.actionUploadFromPhotos	ギャラリーからアップロード
 uploads.actionTakePhoto	写真またはビデオを撮る
 uploads.cameraDeniedTitle	カメラへのアクセスが必要です
 uploads.cameraDeniedMessage	写真やビデオを撮るには、設定でカメラへのアクセスを許可してください。
-uploads.destinationTitle	アップロード先…
+uploads.destinationTitle	アップロード先
 uploads.destinationConfirm	ここにアップロード
 uploads.reviewTitleOne	1 個のファイルをアップロード
 uploads.reviewTitleMany	%lld 個のファイルをアップロード
@@ -190,6 +222,7 @@ uploads.cancelAll	すべてのアップロードをキャンセル
 shared.navigationTitle	共有
 shared.segmentByMe	自分から
 shared.segmentWithMe	自分宛て
+shared.sharedWithMe	自分と共有
 shared.sectionExpired	期限切れ
 shared.filterAll	すべて
 shared.filterAnyone	誰でも
@@ -236,6 +269,27 @@ shared.badgeExpired	期限切れ
 shared.emptyByMe	ファイルやフォルダを共有すると、そのリンクがここに表示されます。
 shared.emptyWithMe	他の人があなたと共有したリンクがここに表示されます。
 shared.noSearchMatches	「%@」に一致する共有はありません。
+shared.noSearchMatchesFiltered	ここには「%@」に一致するものがありません。すべてのリンクを検索するには「すべて」を選択してください。
+shared.searchPrompt	共有を検索
+shared.deleteLink	リンクを削除
+shared.links	リンク
+shared.quotedLabel	「%@」
+shared.limit	制限
+shared.link	リンク
+shared.direct	直接
+shared.directDownloadLink	直接ダウンロードリンク
+shared.directHint	共有ページを経由しません。ファイルの埋め込みやスクリプトに使えます。
+shared.directOpen	ブラウザで開く
+shared.directOpenDetail	ブラウザで表示できれば表示し、できなければダウンロードします
+shared.directDownloadDetail	常にファイルを保存します
+shared.directRawDetail	加工なしのバイト。スクリプトや埋め込み用
+shared.directZip	ZIPダウンロード
+shared.directZipDetail	フォルダ全体を1つのZIPファイルで
+shared.linkExpires	リンクの有効期限
+shared.tomorrow	明日
+shared.inSevenDays	7日後
+shared.inThirtyDays	30日後
+shared.endsOn	%@に終了
 shared.deleteTitle	共有リンクを削除しますか？
 shared.deleteMessage	リンクはすぐに機能しなくなります。ファイルやフォルダ自体には影響しません。
 shared.sharedByUnknown	誰か
@@ -244,8 +298,6 @@ shared.metaSharedBy	共有者
 shared.metaSharedWith	共有相手
 shared.anyoneWithLink	リンクを知っている全員
 shared.actionShareLink	リンクを共有
-shared.actionFolderLink	フォルダリンク
-shared.actionFileLink	ファイルリンク
 shared.moreRecipients	+%lld
 shared.copiedShareLink	共有リンクをコピーしました
 shared.copiedFolderZip	フォルダの ZIP リンクをコピーしました
@@ -253,8 +305,8 @@ shared.copiedDirectFile	ファイルの直接リンクをコピーしました
 createShare.title	共有リンクを作成
 createShare.titleCreated	共有を作成しました
 createShare.sectionLabel	ラベル
-createShare.sectionAccessMode	アクセスモード
 createShare.sectionWhoCanAccess	アクセスできる人
+createShare.addPeople	ユーザを追加
 createShare.sectionShareLink	共有リンク
 createShare.togglePasswordProtect	パスワードで保護
 createShare.toggleSetExpiration	有効期限を設定
@@ -274,6 +326,23 @@ createShare.summaryPasswordProtected	保護済み
 createShare.summaryExpires	有効期限
 createShare.summarySpecificPeople	特定の人
 createShare.errorPastExpiration	将来の有効期限を選択してください。
+createShare.peopleCan	できること
+createShare.accessViewOnly	閲覧のみ
+createShare.accessViewOnlyHint	開いて読む。コピーは不可。
+createShare.accessCanDownload	ダウンロード可
+createShare.accessCanDownloadHint	開いてダウンロード。
+createShare.accessCanEdit	編集可
+createShare.accessCanEditHint	ファイルを開く、変更、追加、削除。
+createShare.accessCanEditFileHint	ファイルを開く、ダウンロード、変更。
+createShare.accessCustomHint	権限を個別に選択します。
+createShare.permissionDelete	ファイルの削除
+createShare.permissionCreateFolders	フォルダの作成
+createShare.permissionCreateFiles	ファイルの作成
+createShare.permissionUpload	ファイルとフォルダのアップロード
+createShare.versionsVisible	ファイルのバージョンを表示
+createShare.versionsVisibleHint	この共有を使う人はファイルの以前のバージョンを見ることができ、編集が許可されていれば復元できます。
+createShare.versionsDownload	バージョンのダウンロード
+createShare.passwordAnyoneOnly	「リンクを知っている全員」の場合のみ。選んだユーザーは代わりにサインインします。
 editShare.title	共有リンクを編集
 editShare.save	変更を保存
 editShare.passwordKeepHint	現在のパスワードを保持するには空のままにします
@@ -281,9 +350,6 @@ editShare.saved	変更を保存しました
 editShare.custom	カスタム
 editShare.neverFooter	削除するまでリンクは有効です。
 editShare.usersHint	選んだユーザーのみ（サインイン後）。
-editShare.readOnlyHint	開いてダウンロードできます。
-editShare.readWriteHint	中でアップロード、名前変更、削除もできます。
-editShare.readWriteFileHint	ファイルの編集もできます。
 editShare.discardTitle	変更を破棄しますか？
 editShare.discardMessage	このリンクへの変更は保存されていません。
 editShare.discard	破棄
@@ -314,6 +380,7 @@ accessRules.permissionHidden	非表示
 accessRules.remove	取り除く
 accessRules.unavailable	アクセスルールは管理者のみが利用できます。
 accessRules.saveButton	変更を保存
+settings.changesSaved	変更を保存しました
 settings.rowThumbnails	サムネール
 settings.rowAccessRules	フォルダアクセスルール
 settings.navigationTitle	設定
@@ -353,7 +420,7 @@ settings.removeAllDownloadsConfirm	すべて削除
 settings.removeAllDownloadsMessage	このデバイスからすべてのダウンロード済みファイルを削除します。サーバーには残ります。
 settings.clearCacheTitle	キャッシュを消去しますか？
 settings.clearCacheConfirm	消去
-settings.clearCacheMessage	オフラインで使用するキャッシュ済みのプレビュー、サムネール、保存済みフォルダリストを消去します。サーバー上のものには影響しません。
+settings.clearCacheMessage	このアカウントのオフラインで使用するキャッシュ済みのプレビュー、サムネール、保存済みフォルダリストを消去します。ほかのアカウントとサーバーには影響しません。
 settings.signOutAlertTitle	サインアウトしますか？
 settings.signOutMessage	ファイルにアクセスするには再度サインインする必要があります。
 settings.signOutButton	サインアウト
@@ -380,6 +447,10 @@ fileInfo.rowSize	サイズ
 fileInfo.rowLocation	場所
 fileInfo.rowDateModified	変更日
 fileInfo.rowDateCreated	作成日
+fileInfo.rowContains	内容
+fileInfo.rowWhere	場所
+fileInfo.rowModified	変更日
+fileInfo.rowCreated	作成日
 fileInfo.rowFiles	ファイル
 fileInfo.rowFolders	フォルダ
 fileInfo.rowTotalSize	合計サイズ
@@ -392,6 +463,7 @@ fileInfo.rowDateTaken	撮影日
 fileInfo.rowDuration	再生時間
 fileInfo.partialScan	部分スキャンを集計しました: このフォルダは非常に大きいです。
 permissions.title	アクセス権
+permissions.titleFor	「%@」のアクセス権
 permissions.sectionMode	モード
 permissions.numericLabel	数値
 permissions.applyToEnclosed	内包する項目に適用
@@ -407,11 +479,21 @@ permissions.scopeOthers	その他
 permissions.rightRead	読み出し
 permissions.rightWrite	書き込み
 permissions.rightExecute	実行
+permissions.rightOpen	開く
+permissions.rightRun	実行
+permissions.scopeEveryone	全員
 archive.emptyFolder	このフォルダは空です。
+archive.unreadable	このアーカイブは空か、読み取れません。
 archive.openFailed	このファイルを開けませんでした。
 archive.openArchiveFailed	このアーカイブを開けませんでした。
 archive.entryTooLarge	この項目は大きすぎて開けません。
+archive.passwordProtected	このアーカイブはパスワードで保護されています。
+archive.tooManyEntries	このアーカイブは項目が多すぎて開けません。
+archive.entryEncrypted	このファイルは暗号化されているためプレビューできません。
 gallery.loadFailed	この画像を読み込めませんでした。
+gallery.loadFailedTitle	%@を読み込めませんでした
+gallery.decodeFailed	ファイルが破損しているか、このMacで読み取れない形式の可能性があります。
+gallery.checkConnection	接続を確認して、もう一度お試しください。
 textPreview.saved	保存しました
 textPreview.loadFailed	このファイルを読み込めませんでした。接続を確認して再試行してください。
 userManagement.navigationTitle	ユーザ管理
@@ -534,9 +616,10 @@ login.passwordField	パスワード
 login.submit	ログイン
 login.plaintextWarning	この接続は暗号化されていません。パスワードとセッションはローカルネットワーク上を平文で送信されます。
 error.sessionExpired	セッションの有効期限が切れました。再度サインインしてください。
+error.accountsSignedOut	%@ からサインアウトしました。アカウントを追加から再度サインインしてください。
 error.rateLimited	リクエストが多すぎます。しばらくしてから再試行してください。
 error.network	サーバーに接続できませんでした。
-error.offline	オフラインです。インターネットに接続して再試行してください。
+error.offline	サーバに接続できません。接続を確認して再試行してください。
 error.decoding	サーバーから予期しない応答がありました。
 error.server	サーバーエラー (%lld)。
 error.forbidden	この操作を行う権限がありません。
@@ -596,8 +679,8 @@ login.serverInfoTitle	サーバーとは？
 login.serverInfoBody	NextExplorer はあなた自身の NextExplorer サーバーに接続します。管理者がサーバーを運用し、アカウントを作成して、その Web アドレスを共有します。そのアドレスを入力してサインインしてください。\n\nまだサーバーがありませんか？セットアップガイドが自分でホストする方法を説明します。
 login.serverInfoGuide	セットアップガイドを開く
 login.ssoButton	SSO でサインイン
+login.ssoOnlyNote	このサーバはシングルサインオンを使用しています。安全なウインドウで組織のアカウントを使ってサインインします。
 login.errorSso	シングルサインオンを完了できませんでした。もう一度お試しください。
-common.syncCompleted	同期が完了しました
 settings.toggleShowTabLabels	タブラベルを表示
 login.orDivider	または
 login.errorNoAuthMethods	このサーバーでは有効なサインイン方法がありません。
@@ -611,6 +694,10 @@ tipJar.toastThanks	プロジェクトへのご支援ありがとうございま�
 tipJar.errorLoad	チップの項目を読み込めませんでした。もう一度お試しください。
 tipJar.errorPurchase	購入が完了しませんでした。もう一度お試しください。
 tipJar.pending	承認待ちです。承認されると課金されます。
+tipJar.mostPopular	一番人気
+tipJar.noteCoffee	午後の修正作業の燃料に
+tipJar.noteCake	次の機能のリリースを後押し
+tipJar.noteGenerous	NextExplorerをみんなに無料で
 settings.sectionAccounts	アカウント
 settings.addAccount	アカウントを追加
 settings.accountSignOut	サインアウト
@@ -669,10 +756,6 @@ browse.clipboardCutMany	%lld項目を移動する準備ができました
 menu.enclosingFolder	内包しているフォルダ
 common.more	その他
 openWith.print	プリント…
-menu.newWindow	新規ウインドウ
-menu.newTab	新規タブ
-browse.actionOpenInNewWindow	新規ウインドウで開く
-browse.actionOpenInNewTab	新規タブで開く
 select.slideTipTitle	スライドして選択
 select.slideTipMessage	項目の上で指を横にスライドすると、まとめて選択できます。
 settings.rowAppearance	外観
@@ -681,6 +764,9 @@ appearance.light	ライト
 appearance.dark	ダーク
 browse.myFiles	マイファイル
 browse.myFilesSubtitle	あなただけに表示されます
+browse.noValue	--
+browse.today	今日
+browse.yesterday	昨日
 downloadQueue.navigationTitle	ダウンロードキュー
 downloadQueue.emptyList	進行中のダウンロードはありません。
 downloadQueue.statusSaved	保存済み
@@ -698,6 +784,8 @@ browse.downloadSavedTo	%@ に保存しました
 browse.downloadSavedAllTo	%1$lld 件を %2$@ に保存しました
 macSettings.labelFormat	%@：
 macSettings.addAccount	アカウントを追加…
+macSettings.accountSettings	アカウント設定
+macSettings.switchAccountHeader	アカウントを切り替える
 macSettings.changePassword	パスワードを変更…
 macSettings.signOut	サインアウト…
 macSettings.switchAccount	このアカウントに切り替える
@@ -709,24 +797,31 @@ macSettings.roleUser	ユーザー
 macSettings.status	状態
 macSettings.statusSignedIn	サインイン済み
 macSettings.cache	キャッシュ
+macSettings.cachedFiles	キャッシュ済みファイル
 macSettings.support	ヘルプとサポート…
 macSettings.permission	アクセス権
 macSettings.icon	アイコン
 menu.go	移動
-menu.activity	転送
 menu.showAll	すべて表示
 uploads.notifyDone	アップロード完了
 uploads.notifyBody#other	%lld 個のファイルをアップロードしました
+uploads.summary	%2$lld 件中 %1$lld 件アップロード済み
+uploads.uploadMore	ほかのファイルをアップロード
 downloadQueue.notifyDone	ダウンロード完了
 fileInfo.rowSoftware	ソフトウェア
 fileInfo.sectionVersions	バージョン
 fileInfo.versionsNone	以前のバージョンはありません
+fileInfo.versionsLoadFailed	バージョンを読み込めませんでした。接続を確認してもう一度お試しください。
 fileInfo.versionRestore	復元…
 fileInfo.restoreTitle	このバージョンを復元しますか？
 fileInfo.restoreMessage	ファイルは %@ の状態に戻ります。現在の内容はバージョンとして保持されます。
 fileInfo.restoreConfirm	復元
 fileInfo.sectionSharing	共有
 fileInfo.notShared	共有リンクはありません
+fileInfo.createLink	リンクを作成
+fileInfo.newLink	新規リンク
+fileInfo.versionCurrent	現在
+fileInfo.quickFavorite	お気に入り
 fileInfo.versionActions	バージョンの操作
 fileInfo.versionViewText	テキストを表示
 fileInfo.versionTextTruncated	このバージョンの先頭部分のみ表示しています。
@@ -755,8 +850,6 @@ menu.copyPath	パスをコピー
 menu.recentFolders	最近使ったフォルダ
 menu.clearRecent	メニューを消去
 common.loading	読み込み中…
-browse.quickLookUnavailable	このファイルの種類ではクイックルックを使用できません。
-browse.quickLookTooLarge	このファイルはクイックルックで表示するには大きすぎます。
 menu.zoomIn	拡大
 menu.zoomOut	縮小
 menu.zoomToFit	ウインドウに合わせる
@@ -806,6 +899,7 @@ clientCertificate.removeMessage	NextExplorer は %@ にこの証明書を提示�
 clientCertificate.removeConfirm	削除
 clientCertificate.expiredWarning	この証明書は期限切れです。サーバーに拒否される可能性があります。
 clientCertificate.errorRemove	このデバイスから証明書を削除できませんでした。
+login.clientCertificateAdded	証明書を追加済み
 login.usingClientCertificate	クライアント証明書 %@ を使用中
 login.changeClientCertificate	変更
 login.ssoClientCertificateNote	シングルサインオンは Safari で開くため、このアプリのクライアント証明書を使用できません。パスワードでサインインするか、このデバイスに証明書をインストールしてシングルサインオンを使用してください。
@@ -880,7 +974,7 @@ shareUpload.retrySignInBody	NextExplorerにサインインしてから、もう�
 shareUpload.causeFolder	フォルダは共有できません。代わりに中のファイルを共有してください。
 shareUpload.accountSummary	%1$@ · %2$@
 shareUpload.notificationMoreNames	ほか %lld 件
-unsupportedPreview.macDescription	%1$@ · %2$@\n%3$@
+unsupportedPreview.noPreview	%@ファイルはプレビューできません
 uploadSettings.navigationTitle	アップロード
 uploadSettings.subtitle	ファイルをサーバーへ送る方法を設定します。
 uploadSettings.chunkedEnable	分割アップロードを有効にする
@@ -938,6 +1032,7 @@ activityLog.retentionInvalid	1〜3650日の間で指定してください。
 activityLog.saveButton	変更を保存
 activityLog.off	ログがオフのため、何も記録されていません。
 activityLog.none	まだ何も記録されていません。
+activityLog.noMatches	このフィルタに一致するものはありません。
 activityLog.filterAction	種類
 activityLog.anyAction	すべての種類
 activityLog.filterOutcome	結果
@@ -1166,17 +1261,24 @@ twoFactor.shareCodesButton	コードを共有
 twoFactor.turnOffButton	オフにする
 twoFactor.turnOnButton	オンにする
 browse.actionAvailableOffline	オフラインで利用可能
+browse.actionKeepOffline	オフラインで保持
 browse.actionSaveToDevice	デバイスに保存
 previewToolbar.saveToDevice	デバイスに保存
 downloadQueue.savedToPhotos	写真に保存しました
 downloadQueue.savedToDevice	デバイスに保存しました
 downloadQueue.photosAccessDenied	画像や動画を保存するには、設定で写真へのアクセスを許可してください。
 downloadQueue.photosSaveFailed	写真に追加できませんでした。
+downloadQueue.summary	%2$lld 件中 %1$lld 件保存済み
 tab.offline	オフライン
 offline.sectionSavedEarlier	以前に保存したもの
 offline.newFilesBadge	新しいファイルがオフラインで利用可能
 search.onDevice	このデバイス上
 search.remote	リモート
+search.inOtherFolders	ほかのフォルダ
+search.volumes	ボリューム
+search.noMatchesAnywhere	どこにも「%@」の結果がありません。
+search.nothingInThisFolder	このフォルダには「%@」という名前のもの、または含むものはありません。
+search.showAllEverywhere	すべての場所の結果を表示
 offline.tabEmpty	オフラインで利用できる項目はまだありません。ファイルまたはフォルダで「オフラインで利用可能」を選択してください。
 offline.removeItemTitle	「%@」をオフラインで利用可能から削除しますか？
 offline.removeItemsTitle	%lld件の項目をオフラインで利用可能から削除しますか？
@@ -1194,7 +1296,10 @@ shareUpload.nameLabel	ファイル名
 shareUpload.namesLabel	ファイル名
 shareUpload.nameHint	アップロード時のファイル名です。拡張子は変わりません。
 spotlight.placeholder	ファイルとフォルダを検索
+spotlight.hintMove	移動
+spotlight.hintOpen	開く
 trash.title	ゴミ箱
+trash.searchPrompt	ゴミ箱を検索
 trash.moveToTrash	ゴミ箱に移動
 trash.deletePermanently	完全に削除
 trash.deleteMessage#other	ゴミ箱に移動します。ゴミ箱は削除した項目を %lld 日間保管するので、復元できます。
@@ -1228,6 +1333,7 @@ trash.deletedByUnknown	不明
 trash.deletedBy	削除したユーザ：%@
 trash.restore	復元
 trash.restoreTo	復元先を選択…
+trash.restoreToTitle	復元先を選択
 trash.restoreHere	ここに復元
 trash.restoreFolder	フォルダ全体を復元
 trash.openLocation	元の場所を開く
@@ -1285,17 +1391,41 @@ shareUpload.deferredBody#other	NextExplorer を開いて、%lld 個の大きな�
 shareUpload.failureTooLarge#other	%lld 個のファイルをアップロードできませんでした。 サーバー接続がこの大きさのファイルを拒否しました。もう一度共有すると、NextExplorer が分割して送信します。
 shareUpload.startedDeferred	NextExplorer 用に保存しました。アプリを開いて大きなファイルをアップロードしてください。
 menu.goToFolderPlaceholder	書類/レポート
+menu.toggleSidebar	サイドバーの表示を切り替える
+menu.hideInspector	インスペクタを隠す
 emptyState.dropHintFiles	「ファイル」や「写真」からファイルをここにドラッグすることもできます。
 emptyState.dropHintFinder	Finderからファイルをここにドラッグすることもできます。
+login.stepServer	サーバー
+login.stepLogIn	ログイン
+login.stepCode	コード
+apiTokens.badgeExpired	期限切れ
+common.decrease	減らす
+common.increase	増やす
+common.moreInfo	詳細情報
+common.retryFailed	失敗した項目を再試行
+common.clearFinished	完了した項目を消去
+versionedFiles.pathHeader	パス
+versionedFiles.versionsHeader	バージョン
+fileInfo.sectionSelected	選択中
+fileInfo.selectionFootnote	共有、バージョン、アクセス権は項目を1つ選択すると表示されます。
+fileInfo.moreSelected	ほか %lld 件
+fileInfo.dateRange	%1$@～%2$@
+browse.folderCount#other	%lld個のフォルダ
+browse.fileCount#other	%lld個のファイル
+browse.contentSummary	%1$@、%2$@
 settings.rowDefaultSort	デフォルトの並べ替え
 settings.rowSortOrder	順序
-settings.defaultSortFooter	並べ替えていないフォルダはこの順序で開きます。並べ替えたフォルダは、このサーバにサインインしているすべてのデバイスで独自の順序を保ちます。
+settings.defaultSortFooter	並べ替えていないフォルダはこの順序で開きます。\n並べ替えたフォルダは、このサーバにサインインしているすべてのデバイスで独自の順序を保ちます。
 settings.sectionSecurity	セキュリティ
 settings.rowRequireSignIn	サインインを要求
 lock.title	NextExplorer はロックされています
 lock.subtitle	ファイルを開くにはもう一度サインインしてください。
 lock.signIn	サインイン
 lock.otherAccount	別のアカウントです。ロックを解除するには %@ としてサインインするか、サインアウトしてください。
+lock.status	ロック中
+lockedSettings.note	%@ はロック中です。もう一度サインインすると、アカウントとサーバの設定が戻ります。
+lockedSettings.showLockScreen	ロック画面を表示
+lockedSettings.accountFooter	このアカウントはロック中で、セッションは終了しています。設定とサーバの設定を見るには、ロック画面からもう一度サインインしてください。
 requireSignIn.footer	アプリを離れると、このアカウントはロックされセッションが終了します。ロック解除には再度のサインインが必要です。サインインで求められる場合はセキュリティキーも使います。
 requireSignIn.sectionLock	ロック
 requireSignIn.appStart	アプリの起動時
@@ -1308,6 +1438,50 @@ requireSignIn.keepOfflineFilesFooter	オフにすると、ロック時にこの�
 shareUpload.locked	NextExplorer はロックされています。アプリを開いて再度サインインしてから、もう一度共有してください。
 requireSignIn.navigationTitle	サインインを要求
 requireSignIn.toggle	サインインを要求
+
+# Mac empty state guides.
+emptyGuide.goToBrowse	ブラウズへ移動
+emptyGuide.favoritesTitle	フォルダにワンクリックで
+emptyGuide.favoritesBody	ブラウズでフォルダを右クリックして「%1$@」を選択します。\nここに表示され、「%2$@」で名前、色、アイコンを設定できます。
+emptyGuide.favoritesBodyTouch	ブラウズでフォルダを長押しして「%1$@」を選択します。\nここに表示され、「%2$@」で名前、色、アイコンを設定できます。
+emptyGuide.sharedTitle	リンクで共有
+emptyGuide.sharedBody	ブラウズでファイルまたはフォルダを右クリックして「%@」を選択します。\nリンクがここに表示され、誰がいつまで開けるかもわかります。
+emptyGuide.sharedBodyTouch	ブラウズでファイルまたはフォルダを長押しして「%@」を選択します。\nリンクがここに表示され、誰がいつまで開けるかもわかります。
+emptyGuide.sharedWithMeTitle	まだ共有されているものはありません
+emptyGuide.offlineTitle	このMacにファイルを保持
+emptyGuide.offlineTitleDevice	このデバイスにファイルを保持
+emptyGuide.offlineBody	ブラウズで任意のファイルまたはフォルダを右クリックして「%@」を選択します。\nフォルダはアプリが同期するたびに新しいファイルを取り込みます。\n\nダウンロードしたファイルは接続がなくても開けます。
+emptyGuide.offlineBodyTouch	ブラウズで任意のファイルまたはフォルダを長押しして「%@」を選択します。\nフォルダはアプリが同期するたびに新しいファイルを取り込みます。\n\nダウンロードしたファイルは接続がなくても開けます。
+emptyGuide.accessRulesTitle	フォルダのルールはまだありません
+emptyGuide.accessRulesReadOnly	「%@」はフォルダを開けますが、中身は変更できません。
+emptyGuide.accessRulesHidden	「%@」はフォルダをすべての一覧と検索から外します。
+emptyGuide.readOnlyTitle	このフォルダは読み取り専用です
+emptyGuide.readOnlyOpen	ここに追加されたファイルは開いたりダウンロードしたりできます。
+emptyGuide.readOnlyOpenOnly	ここに追加されたファイルは開くことができます。
+emptyGuide.readOnlyLocked	ここではアップロード、新規フォルダ、名前の変更、削除はできません。
+emptyGuide.openAccessRules	%@を開く
+settings.groupTheme	テーマ
+settings.sectionFiles	ファイル
+settings.groupFileLists	ファイルリスト
+settings.groupPreviews	プレビュー
+emptyGuide.trashTitle	ゴミ箱は空です
+emptyGuide.trashRestore	復元すると、項目は元の場所か、選んだフォルダに戻ります。
+emptyGuide.trashShareLinks	ファイルがここにある間、共有リンクは使えません。\n復元するとリンクも戻せます。
+emptyGuide.browseDropTitle	ここにファイルをドロップしてアップロード
+emptyGuide.browseRootUnassignedTitle	割り当て済みのボリュームはありません。
+emptyGuide.browseRootUnassignedBody	ボリュームは管理者が割り当てます。\n他の人があなたと共有したリンクは「共有」にあります。
+emptyGuide.goToShared	共有へ移動
+emptyGuide.browseRootNoVolumesTitle	サーバにボリュームがありません
+emptyGuide.browseRootVolumeFolders	サーバのボリュームディレクトリ内の各フォルダが、ここにボリュームとして表示されます。
+emptyGuide.browseRootAddFolder	サーバのそのディレクトリにフォルダを追加してから、更新を選択してください。
+common.minimize	最小化
+emptyGuide.folderMissingTitle	このフォルダはここにありません
+emptyGuide.folderMissingBody	移動、名前の変更、削除されたか、アクセス権がない可能性があります。
+emptyGuide.serverProblemTitle	サーバで問題が発生しました
+emptyGuide.serverProblemBody	いまこのフォルダを開けませんでした。サーバが混雑しているか再起動中の可能性があるため、もう一度試すと通常は開けます。
+emptyGuide.goBack	戻る
+emptyGuide.errorCode	エラー %lld
+browse.serverProblemFooter	サーバで問題が発生しました。
 settings.sectionFolders	フォルダ
 browse.actionOpenAtLaunch	起動時に開く
 browse.actionStopOpeningAtLaunch	起動時に開くのをやめる

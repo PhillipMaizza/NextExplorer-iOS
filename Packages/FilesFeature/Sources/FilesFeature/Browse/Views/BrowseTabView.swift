@@ -13,12 +13,28 @@ struct BrowseTabView: View {
             BrowseContentView(store: store.scope(state: \.root, action: \.root))
                 .navigationDestination(item: $store.scope(state: \.trash, action: \.trash)) { trashStore in
                     TrashView(store: trashStore)
+                        .hidesSystemBackOnMac()
                 }
         } destination: { store in
             BrowseContentView(store: store)
+                .hidesSystemBackOnMac()
         }
         .platformAccentTint()
+        .instantPushOnMac(depth: store.path.count)
+        #if os(macOS)
+            .transformPreference(MacEmptyGuideKey.self) { guide in
+                if !isRootVisible {
+                    guide = nil
+                }
+            }
+        #endif
     }
+
+    #if os(macOS)
+        private var isRootVisible: Bool {
+            store.path.isEmpty && store.trash == nil
+        }
+    #endif
 }
 
 #Preview {

@@ -3,13 +3,11 @@ common.cancel	Zrušit
 common.save	Uložit
 common.edit	Upravit
 common.retry	Zkusit znovu
-common.syncCompleted	Synchronizace dokončena
 common.delete	Smazat
 common.remove	Odebrat
 common.clear	Vymazat
 common.done	Hotovo
 common.openSettings	Otevřít Nastavení
-common.logOut	Odhlásit se
 common.close	Zavřít
 common.back	Zpět
 common.share	Sdílet
@@ -72,6 +70,16 @@ browse.actionGetInfo	Informace
 browse.actionPermissions	Oprávnění
 browse.actionRename	Přejmenovat
 browse.actionExtract	Rozbalit
+browse.actionExtractHere	Rozbalit sem
+browse.actionVersions	Verze
+browse.actionShowAllVersions	Zobrazit všechny verze…
+browse.downloadAsTitle	Stáhnout položky (%lld) jako
+browse.downloadOneArchive	Jeden archiv
+browse.downloadSeparateFiles	Samostatné soubory
+browse.downloadSeparateFilesHint	Každá složka přijde jako vlastní ZIP.
+browse.downloadSaveTo	Uložit do
+browse.downloadToFilesApp	Soubory
+browse.downloadToShareSheet	Sdílet…
 browse.actionCompress	Komprimovat
 browse.actionDownload	Stáhnout
 browse.actionAddToFavorites	Přidat do oblíbených
@@ -99,17 +107,40 @@ browse.searchNoMatchesInFolder	Žádné shody pro „%@“.
 browse.searchEverywhere	Hledat všude
 browse.searchFailed	Hledání se nezdařilo. Zkontrolujte připojení a zkuste to znovu.
 browse.progressExtracting	Rozbalování…
+browse.archivePasswordTitle	Vyžadováno heslo
+browse.archivePasswordMessage	Tento archiv je chráněný. Zadejte jeho heslo a rozbalte ho.
+browse.archivePasswordPlaceholder	Heslo archivu
+browse.archivePasswordInvalid	Nesprávné heslo, nebo je archiv poškozený.
 browse.progressCompressing	Komprimace…
 browse.offlineBannerDetail	Zobrazuje se uložená kopie z %@
 browse.actionCopy	Kopírovat
-browse.destinationPickerMoveTitle	Přesunout do…
+browse.destinationPickerMoveTitle	Přesunout do
 browse.destinationPickerConfirmMove	Přesunout sem
+browse.destinationPickerCopyTitle	Kopírovat do
+browse.destinationPickerConfirmCopy	Kopírovat sem
+browse.actionMoveTo	Přesunout do…
+browse.actionCopyTo	Kopírovat do…
 browse.destinationPickerNoFolders	Žádné složky
 browse.destinationPickerLoadFailed	Složky se nepodařilo načíst.
+browse.destinationPickerMoveItems#one	Přesunout %lld položku
+browse.destinationPickerMoveItems#few	Přesunout %lld položky
+browse.destinationPickerMoveItems#many	Přesunout %lld položky
+browse.destinationPickerMoveItems#other	Přesunout %lld položek
+browse.destinationPickerCopyItems#one	Kopírovat %lld položku
+browse.destinationPickerCopyItems#few	Kopírovat %lld položky
+browse.destinationPickerCopyItems#many	Kopírovat %lld položky
+browse.destinationPickerCopyItems#other	Kopírovat %lld položek
+browse.destinationPickerLocations	Umístění
+browse.destinationPickerInto	Do %@
+browse.destinationPickerAlreadyThere	Už je v %@
+browse.destinationPickerIntoItself	Složku nelze vložit do sebe sama
+browse.destinationPickerNoRights	Sem tyto položky přidat nemůžete
+browse.destinationPickerChooseFolder	Vyberte složku
 browse.actionMove	Přesunout
 browse.actionPaste	Vložit
 browse.actionPasteCount	Vložit položky (%lld)
 browse.actionPasteHere	Vložit sem
+browse.actionPasteIntoFolder	Vložit do složky
 browse.actionClearClipboard	Vymazat schránku
 browse.clipboardCopiedOne	Zkopírováno: %@
 browse.clipboardCopiedMany	Zkopírováno položek: %lld
@@ -150,6 +181,12 @@ favorites.editIconOutline	Obrys
 favorites.editIconSolid	Plná
 favorites.editColorLabel	Barva
 favorites.editColorDefault	Výchozí
+favorites.editColorRed	Červená
+favorites.editColorOrange	Oranžová
+favorites.editColorYellow	Žlutá
+favorites.editColorGreen	Zelená
+favorites.editColorBlue	Modrá
+favorites.editColorPurple	Fialová
 favorites.editSave	Uložit
 favorites.reorderFailed	Nové pořadí se nepodařilo uložit.
 favorites.removeConfirm#one	Odebrat oblíbené (%lld)?
@@ -171,6 +208,7 @@ downloads.errorMissing	Tento soubor již nebylo možné najít.
 downloads.errorGeneric	Tuto akci se nepodařilo dokončit.
 unsupportedPreview.genericType	Soubor
 unsupportedPreview.cannotOpen	Tato aplikace tento typ souboru neotevře.
+unsupportedPreview.noPreview	Pro soubory %@ není náhled
 uploads.navigationTitle	Nahrávání
 uploads.menuTitle	Nahrát
 uploads.actionUploadFromFiles	Nahrát ze Souborů
@@ -178,7 +216,7 @@ uploads.actionUploadFromPhotos	Nahrát z galerie
 uploads.actionTakePhoto	Pořídit fotku nebo video
 uploads.cameraDeniedTitle	Je potřeba přístup k fotoaparátu
 uploads.cameraDeniedMessage	Povolte v Nastavení přístup k fotoaparátu, abyste mohli pořídit fotku nebo video.
-uploads.destinationTitle	Nahrát do…
+uploads.destinationTitle	Nahrát do
 uploads.destinationConfirm	Nahrát sem
 uploads.reviewTitleOne	Nahrát 1 soubor
 uploads.reviewTitleMany	Nahrát soubory (%lld)
@@ -213,6 +251,7 @@ uploads.cancelAll	Zrušit všechna nahrávání
 shared.navigationTitle	Sdílené
 shared.segmentByMe	Mnou
 shared.segmentWithMe	Se mnou
+shared.sharedWithMe	Sdíleno se mnou
 shared.sectionExpired	Platnost vypršela
 shared.filterAll	Vše
 shared.filterAnyone	Kdokoli
@@ -274,6 +313,27 @@ shared.badgeExpired	platnost vypršela
 shared.emptyByMe	Nasdílejte soubor nebo složku a uvidíte zde jeho odkaz.
 shared.emptyWithMe	Odkazy, které s vámi sdílejí ostatní, se zobrazí zde.
 shared.noSearchMatches	Žádné sdílení neodpovídá „%@“.
+shared.noSearchMatchesFiltered	Nic zde neodpovídá „%@“. Vyberte Vše a hledejte ve všech odkazech.
+shared.searchPrompt	Hledat sdílení
+shared.deleteLink	Smazat odkaz
+shared.links	Odkazy
+shared.quotedLabel	„%@“
+shared.limit	Omezit
+shared.link	Odkaz
+shared.direct	Přímý
+shared.directDownloadLink	Přímý odkaz ke stažení
+shared.directHint	Přeskočí stránku sdílení. Hodí se pro vložení souboru nebo skripty.
+shared.directOpen	Otevřít v prohlížeči
+shared.directOpenDetail	Zobrazí ho, pokud to prohlížeč umí, jinak ho stáhne
+shared.directDownloadDetail	Soubor vždy uloží
+shared.directRawDetail	Čistá data pro skripty a vkládání
+shared.directZip	Stáhnout ZIP
+shared.directZipDetail	Celá složka jako jeden soubor ZIP
+shared.linkExpires	Platnost odkazu
+shared.tomorrow	Zítra
+shared.inSevenDays	Za 7 dní
+shared.inThirtyDays	Za 30 dní
+shared.endsOn	Končí %@
 shared.deleteTitle	Smazat odkaz ke sdílení?
 shared.deleteMessage	Odkaz okamžitě přestane fungovat. Samotného souboru ani složky se to netýká.
 shared.sharedByUnknown	Někdo
@@ -282,16 +342,14 @@ shared.metaSharedBy	Sdílí
 shared.metaSharedWith	Sdíleno s
 shared.anyoneWithLink	Kdokoli s odkazem
 shared.actionShareLink	Odkaz ke sdílení
-shared.actionFolderLink	Odkaz na složku
-shared.actionFileLink	Odkaz na soubor
 shared.copiedShareLink	Odkaz ke sdílení zkopírován
 shared.copiedFolderZip	Odkaz na ZIP složky zkopírován
 shared.copiedDirectFile	Přímý odkaz na soubor zkopírován
 createShare.title	Vytvořit odkaz ke sdílení
 createShare.titleCreated	Sdílení vytvořeno
 createShare.sectionLabel	Popisek
-createShare.sectionAccessMode	Režim přístupu
 createShare.sectionWhoCanAccess	Kdo má přístup
+createShare.addPeople	Přidat lidi
 createShare.sectionShareLink	Odkaz ke sdílení
 createShare.togglePasswordProtect	Chránit heslem
 createShare.toggleSetExpiration	Nastavit datum vypršení
@@ -311,6 +369,23 @@ createShare.summaryPasswordProtected	Chráněno
 createShare.summaryExpires	Vyprší
 createShare.summarySpecificPeople	Konkrétní lidé
 createShare.errorPastExpiration	Vyberte datum vypršení v budoucnosti.
+createShare.peopleCan	Lidé mohou
+createShare.accessViewOnly	Jen zobrazit
+createShare.accessViewOnlyHint	Otevřít a číst. Bez kopií.
+createShare.accessCanDownload	Stahovat
+createShare.accessCanDownloadHint	Otevřít a stáhnout.
+createShare.accessCanEdit	Upravovat
+createShare.accessCanEditHint	Otevírat, měnit, přidávat a mazat soubory.
+createShare.accessCanEditFileHint	Otevřít, stáhnout a změnit soubor.
+createShare.accessCustomHint	Zvolte každé oprávnění.
+createShare.permissionDelete	Mazat soubory
+createShare.permissionCreateFolders	Vytvářet složky
+createShare.permissionCreateFiles	Vytvářet soubory
+createShare.permissionUpload	Nahrávat soubory a složky
+createShare.versionsVisible	Zobrazit verze souborů
+createShare.versionsVisibleHint	Uživatelé tohoto sdílení vidí starší verze jeho souborů a mohou je obnovit, pokud smějí upravovat.
+createShare.versionsDownload	Stahovat verze
+createShare.passwordAnyoneOnly	Jen pro Kdokoli s odkazem. Lidé, které vyberete, se místo toho přihlásí.
 editShare.title	Upravit odkaz ke sdílení
 editShare.save	Uložit změny
 editShare.passwordKeepHint	Nechte prázdné, aby zůstalo stávající heslo
@@ -318,9 +393,6 @@ editShare.saved	Změny uloženy
 editShare.custom	Vlastní
 editShare.neverFooter	Odkaz funguje, dokud ho nesmažete.
 editShare.usersHint	Jen lidé, které vyberete, po přihlášení.
-editShare.readOnlyHint	Lidé mohou otevírat a stahovat.
-editShare.readWriteHint	Lidé mohou uvnitř také nahrávat, přejmenovávat a mazat.
-editShare.readWriteFileHint	Lidé mohou soubor také upravovat.
 editShare.discardTitle	Zahodit změny?
 editShare.discardMessage	Úpravy tohoto odkazu nebyly uloženy.
 editShare.discard	Zahodit
@@ -391,6 +463,7 @@ activityLog.retentionInvalid	Od 1 do 3650 dnů.
 activityLog.saveButton	Uložit změny
 activityLog.off	Protokol je vypnutý, takže se nic nezaznamenává.
 activityLog.none	Zatím nic nezaznamenáno.
+activityLog.noMatches	Těmto filtrům nic neodpovídá.
 activityLog.filterAction	Druh
 activityLog.anyAction	Libovolný druh
 activityLog.filterOutcome	Výsledek
@@ -536,6 +609,7 @@ accessRules.permissionHidden	Skryté
 accessRules.remove	Odebrat
 accessRules.unavailable	Pravidla přístupu jsou dostupná pouze správcům.
 accessRules.saveButton	Uložit změny
+settings.changesSaved	Změny uloženy
 settings.rowThumbnails	Miniatury
 settings.rowAccessRules	Pravidla přístupu ke složkám
 settings.navigationTitle	Nastavení
@@ -576,7 +650,7 @@ settings.removeAllDownloadsConfirm	Odebrat vše
 settings.removeAllDownloadsMessage	Tím se z tohoto zařízení smažou všechny stažené soubory. Na serveru zůstanou.
 settings.clearCacheTitle	Vymazat mezipaměť?
 settings.clearCacheConfirm	Vymazat
-settings.clearCacheMessage	Tím se vymažou uložené náhledy, miniatury a uložené výpisy složek používané offline. Na serveru se nic nemění.
+settings.clearCacheMessage	Tím se vymažou uložené náhledy, miniatury a uložené výpisy složek tohoto účtu používané offline. Ostatní účty ani server se nemění.
 settings.signOutAlertTitle	Odhlásit se?
 settings.signOutMessage	Pro přístup k souborům se budete muset znovu přihlásit. Uložené náhledy, miniatury a výpisy složek na tomto zařízení budou vymazány.
 settings.signOutButton	Odhlásit se
@@ -613,6 +687,10 @@ fileInfo.rowSize	Velikost
 fileInfo.rowLocation	Umístění
 fileInfo.rowDateModified	Datum změny
 fileInfo.rowDateCreated	Datum vytvoření
+fileInfo.rowContains	Obsahuje
+fileInfo.rowWhere	Umístění
+fileInfo.rowModified	Změněno
+fileInfo.rowCreated	Vytvořeno
 fileInfo.rowFiles	Soubory
 fileInfo.rowFolders	Složky
 fileInfo.rowTotalSize	Celková velikost
@@ -625,6 +703,7 @@ fileInfo.rowDateTaken	Datum pořízení
 fileInfo.rowDuration	Doba trvání
 fileInfo.partialScan	Spočítáno částečným skenováním: tato složka je velmi velká.
 permissions.title	Oprávnění
+permissions.titleFor	Oprávnění pro „%@“
 permissions.sectionMode	Režim
 permissions.numericLabel	Číselný
 permissions.applyToEnclosed	Použít na obsažené položky
@@ -640,11 +719,21 @@ permissions.scopeOthers	Ostatní
 permissions.rightRead	Čtení
 permissions.rightWrite	Zápis
 permissions.rightExecute	Spuštění
+permissions.rightOpen	Otevřít
+permissions.rightRun	Spustit
+permissions.scopeEveryone	Všichni
 archive.emptyFolder	Tato složka je prázdná.
+archive.unreadable	Tento archiv je prázdný nebo ho nelze přečíst.
 archive.openFailed	Tento soubor se nepodařilo otevřít.
 archive.openArchiveFailed	Tento archiv se nepodařilo otevřít.
 archive.entryTooLarge	Tato položka je příliš velká na otevření.
+archive.passwordProtected	Tento archiv je chráněn heslem.
+archive.tooManyEntries	Tento archiv obsahuje příliš mnoho položek na otevření.
+archive.entryEncrypted	Tento soubor je zašifrovaný a nelze jej zobrazit.
 gallery.loadFailed	Tento obrázek se nepodařilo načíst.
+gallery.loadFailedTitle	%@ se nepodařilo načíst
+gallery.decodeFailed	Soubor může být poškozený nebo ve formátu, který tento Mac neumí přečíst.
+gallery.checkConnection	Zkontrolujte připojení a zkuste to znovu.
 textPreview.saved	Uloženo
 textPreview.loadFailed	Tento soubor se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.
 textPreview.unsavedTitle	Uložit změny v „%@“?
@@ -757,9 +846,10 @@ login.hidePassword	Skrýt heslo
 login.submit	Přihlásit se
 login.plaintextWarning	Toto připojení není šifrované. Vaše heslo a relace se přenášejí v čitelné podobě přes místní síť.
 error.sessionExpired	Platnost vaší relace vypršela. Přihlaste se znovu.
+error.accountsSignedOut	Odhlášeno z účtu %@. Znovu se přihlaste přes Přidat účet.
 error.rateLimited	Příliš mnoho požadavků. Zkuste to za chvíli znovu.
 error.network	Server není dostupný.
-error.offline	Jste offline. Připojte se k internetu a zkuste to znovu.
+error.offline	Server není dostupný. Zkontrolujte připojení a zkuste to znovu.
 error.decoding	Server odpověděl neočekávaně.
 error.server	Chyba serveru (%lld).
 error.forbidden	K tomu nemáte oprávnění.
@@ -854,6 +944,7 @@ login.errorUnexpectedResponse	Neočekávaná odpověď serveru.
 login.errorKeychain	Relaci se nepodařilo uložit na tomto zařízení.
 login.errorRateLimited	Příliš mnoho pokusů. Počkejte prosím několik minut a zkuste to znovu.
 login.ssoButton	Přihlásit se přes SSO
+login.ssoOnlyNote	Tento server používá jednotné přihlášení. Přihlásíte se účtem své organizace v zabezpečeném okně.
 login.orDivider	nebo
 login.errorSso	Jednotné přihlášení nebylo dokončeno. Zkuste to prosím znovu.
 login.errorNoAuthMethods	Na tomto serveru není povolen žádný způsob přihlášení.
@@ -901,6 +992,10 @@ tipJar.toastThanks	Děkujeme za podporu projektu! 🙏
 tipJar.errorLoad	Možnosti spropitného se nepodařilo načíst. Zkuste to prosím znovu.
 tipJar.errorPurchase	Nákup se nezdařil. Zkuste to prosím znovu.
 tipJar.pending	Čeká se na schválení. Platba proběhne po schválení.
+tipJar.mostPopular	Nejoblíbenější
+tipJar.noteCoffee	Pohon na odpoledne oprav
+tipJar.noteCake	Pomůže vydat další funkci
+tipJar.noteGenerous	Udrží NextExplorer zdarma pro všechny
 offline.sectionTitle	Offline
 offline.settingsRow	Stáhnout soubory pro offline použití
 offline.footnote	Stažené soubory se otevřou i bez připojení.
@@ -950,10 +1045,6 @@ browse.clipboardCutMany	Položky připravené k přesunu: %lld
 menu.enclosingFolder	Nadřazená složka
 common.more	Více
 openWith.print	Tisk…
-menu.newWindow	Nové okno
-menu.newTab	Nová karta
-browse.actionOpenInNewWindow	Otevřít v novém okně
-browse.actionOpenInNewTab	Otevřít v nové kartě
 select.slideTipTitle	Výběr tažením
 select.slideTipMessage	Přejeďte prstem do strany přes položky a vyberete jich několik najednou.
 settings.rowAppearance	Vzhled
@@ -962,6 +1053,9 @@ appearance.light	Světlý
 appearance.dark	Tmavý
 browse.myFiles	Moje soubory
 browse.myFilesSubtitle	Viditelné jen pro vás
+browse.noValue	--
+browse.today	Dnes
+browse.yesterday	Včera
 downloadQueue.navigationTitle	Fronta stahování
 downloadQueue.emptyList	Nic se právě nestahuje.
 downloadQueue.statusSaved	Uloženo
@@ -976,6 +1070,8 @@ downloadQueue.bytesOf	%1$@ z %2$@
 downloadQueue.timeLeft	Zbývá: %@
 browse.sectionPersonal	Osobní
 macSettings.addAccount	Přidat účet…
+macSettings.accountSettings	Nastavení účtu
+macSettings.switchAccountHeader	Přepnout účet
 macSettings.changePassword	Změnit heslo…
 macSettings.signOut	Odhlásit se…
 macSettings.switchAccount	Přepnout na tento účet
@@ -987,26 +1083,33 @@ macSettings.roleUser	Uživatel
 macSettings.status	Stav
 macSettings.statusSignedIn	Přihlášeno
 macSettings.cache	Mezipaměť
+macSettings.cachedFiles	Soubory v mezipaměti
 macSettings.support	Nápověda a podpora…
 macSettings.permission	Oprávnění
 macSettings.icon	Ikona
 menu.go	Přejít
-menu.activity	Přenosy
 menu.showAll	Zobrazit vše
 uploads.notifyDone	Nahrávání dokončeno
 uploads.notifyBody#one	Nahráno souborů: %lld
 uploads.notifyBody#few	Nahráno souborů: %lld
 uploads.notifyBody#many	Nahráno souborů: %lld
 uploads.notifyBody#other	Nahráno souborů: %lld
+uploads.summary	Nahráno %1$lld z %2$lld
+uploads.uploadMore	Nahrát další soubory
 downloadQueue.notifyDone	Stahování dokončeno
 fileInfo.sectionVersions	Verze
 fileInfo.versionsNone	Žádné dřívější verze
+fileInfo.versionsLoadFailed	Verze se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.
 fileInfo.versionRestore	Obnovit…
 fileInfo.restoreTitle	Obnovit tuto verzi?
 fileInfo.restoreMessage	Soubor se vrátí do stavu z %@. To, co obsahuje nyní, se uchová jako verze.
 fileInfo.restoreConfirm	Obnovit
 fileInfo.sectionSharing	Sdílení
 fileInfo.notShared	Žádné odkazy ke sdílení
+fileInfo.createLink	Vytvořit odkaz
+fileInfo.newLink	Nový odkaz
+fileInfo.versionCurrent	Aktuální
+fileInfo.quickFavorite	Oblíbené
 fileInfo.versionActions	Akce s verzí
 fileInfo.versionDownload	Stáhnout…
 fileInfo.versionSaveCopy	Uložit jako kopii
@@ -1029,14 +1132,14 @@ menu.copyPath	Kopírovat cestu
 menu.recentFolders	Nedávné složky
 menu.clearRecent	Vymazat nabídku
 common.loading	Načítání…
-browse.quickLookUnavailable	Rychlý náhled není pro tento typ souboru k dispozici.
-browse.quickLookTooLarge	Tento soubor je pro Rychlý náhled příliš velký.
 menu.zoomIn	Přiblížit
 menu.zoomOut	Oddálit
 menu.zoomToFit	Přizpůsobit velikosti
 menu.quitTransfersTitle	Ukončit NextExplorer?
 menu.quitTransfersMessage	Nahrávání nebo stahování stále probíhá. Ukončením ho zastavíte.
 menu.quitTransfersConfirm	Ukončit
+menu.toggleSidebar	Zobrazit nebo skrýt boční panel
+menu.hideInspector	Skrýt inspektor
 media.play	Přehrát
 media.pause	Pozastavit
 media.position	Pozice přehrávání
@@ -1070,6 +1173,7 @@ login.addClientCertificate	Přidat certifikát
 login.manageClientCertificate	Spravovat certifikát
 settings.clientCertificate	Klientský certifikát
 settings.clientCertificateNone	Žádný
+login.clientCertificateAdded	Certifikát přidán
 login.usingClientCertificate	Používá se klientský certifikát %@
 login.changeClientCertificate	Změnit
 login.ssoClientCertificateNote	Jednotné přihlášení se otevírá v Safari, který klientský certifikát této aplikace použít nemůže. Přihlaste se heslem nebo nainstalujte certifikát do tohoto zařízení, abyste mohli jednotné přihlášení používat.
@@ -1165,17 +1269,24 @@ trashSettings.environmentNote	Výchozí hodnoty pocházejí z TRASH_ENABLED, TRA
 trashSettings.versionsEnvironmentNote	Výchozí hodnoty pocházejí z VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE a VERSIONS_SESSION_CHECKPOINT_MINUTES.
 versionedFiles.refresh	Obnovit
 browse.actionAvailableOffline	Dostupné offline
+browse.actionKeepOffline	Ponechat offline
 browse.actionSaveToDevice	Uložit do zařízení
 previewToolbar.saveToDevice	Uložit do zařízení
 downloadQueue.savedToPhotos	Uloženo do Fotek
 downloadQueue.savedToDevice	Uloženo do zařízení
 downloadQueue.photosAccessDenied	Povolte v Nastavení přístup k Fotkám, abyste mohli ukládat obrázky a videa.
 downloadQueue.photosSaveFailed	Nepodařilo se přidat do Fotek.
+downloadQueue.summary	Uloženo %1$lld z %2$lld
 tab.offline	Offline
 offline.sectionSavedEarlier	Uloženo dříve
 offline.newFilesBadge	Nové soubory dostupné offline
 search.onDevice	V zařízení
 search.remote	Vzdálené
+search.inOtherFolders	V jiných složkách
+search.volumes	Svazky
+search.noMatchesAnywhere	Nikde žádné výsledky pro „%@“.
+search.nothingInThisFolder	V této složce nic nemá v názvu ani neobsahuje „%@“.
+search.showAllEverywhere	Zobrazit všechny výsledky všude
 offline.tabEmpty	Zatím není nic dostupné offline. U souboru nebo složky zvolte „Dostupné offline“.
 offline.removeItemTitle	Odebrat „%@“ z dostupných offline?
 offline.removeItemsTitle	Odebrat %lld položek z dostupných offline?
@@ -1193,7 +1304,10 @@ shareUpload.nameLabel	Název souboru
 shareUpload.namesLabel	Názvy souborů
 shareUpload.nameHint	Název, pod kterým se soubor nahraje. Přípona zůstane stejná.
 spotlight.placeholder	Hledat soubory a složky
+spotlight.hintMove	Pohyb
+spotlight.hintOpen	Otevřít
 trash.title	Koš
+trash.searchPrompt	Hledat v koši
 trash.moveToTrash	Přesunout do koše
 trash.deletePermanently	Smazat trvale
 trash.deleteMessage#one	Přesune se do koše, který smazané položky uchovává (dní: %lld), aby šly obnovit.
@@ -1245,6 +1359,7 @@ trash.deletedByUnknown	Neznámý
 trash.deletedBy	Smazal(a): %@
 trash.restore	Obnovit
 trash.restoreTo	Obnovit do…
+trash.restoreToTitle	Obnovit do
 trash.restoreHere	Obnovit sem
 trash.restoreFolder	Obnovit celou složku
 trash.openLocation	Otevřít původní umístění
@@ -1327,15 +1442,43 @@ shareUpload.failureTooLarge#few	%lld soubory se nenahrály. Připojení k server
 shareUpload.failureTooLarge#many	%lld souboru se nenahrálo. Připojení k serveru takto velké soubory odmítá. Sdílejte je znovu a NextExplorer je odešle po částech.
 emptyState.dropHintFiles	Soubory sem můžete přetáhnout také z aplikace Soubory nebo Fotky.
 emptyState.dropHintFinder	Soubory sem můžete přetáhnout také z Finderu.
+login.stepServer	Server
+login.stepLogIn	Přihlásit se
+login.stepCode	Kód
+apiTokens.badgeExpired	Vypršelo
+common.decrease	Snížit
+common.increase	Zvýšit
+common.moreInfo	Další informace
+common.retryFailed	Zopakovat neúspěšné
+common.clearFinished	Vymazat dokončené
+versionedFiles.pathHeader	Cesta
+versionedFiles.versionsHeader	Verze
+fileInfo.sectionSelected	Vybráno
+fileInfo.selectionFootnote	Sdílení, verze a oprávnění se zobrazí, když vyberete jednu položku.
+fileInfo.moreSelected	Dalších: %lld
+fileInfo.dateRange	%1$@ – %2$@
+browse.folderCount#one	%lld složka
+browse.folderCount#few	%lld složky
+browse.folderCount#many	%lld složky
+browse.folderCount#other	%lld složek
+browse.fileCount#one	%lld soubor
+browse.fileCount#few	%lld soubory
+browse.fileCount#many	%lld souboru
+browse.fileCount#other	%lld souborů
+browse.contentSummary	%1$@, %2$@
 settings.rowDefaultSort	Výchozí řazení
 settings.rowSortOrder	Pořadí
-settings.defaultSortFooter	Složky, které jste neseřadili, se otevírají v tomto pořadí. Složka, kterou seřadíte, si své pořadí ponechá na všech zařízeních přihlášených k tomuto serveru.
+settings.defaultSortFooter	Složky, které jste neseřadili, se otevírají v tomto pořadí.\nSložka, kterou seřadíte, si své pořadí ponechá na všech zařízeních přihlášených k tomuto serveru.
 settings.sectionSecurity	Zabezpečení
 settings.rowRequireSignIn	Vyžadovat přihlášení
 lock.title	NextExplorer je zamčený
 lock.subtitle	Přihlaste se znovu a otevřete své soubory.
 lock.signIn	Přihlásit se
 lock.otherAccount	To je jiný účet. Přihlaste se jako %@ a odemkněte, nebo se odhlaste.
+lock.status	Zamčeno
+lockedSettings.note	%@ je uzamčen. Nastavení účtu a serveru se vrátí, až se znovu přihlásíte.
+lockedSettings.showLockScreen	Zobrazit zamykací obrazovku
+lockedSettings.accountFooter	Tento účet je uzamčen a jeho relace skončila. Přihlaste se znovu na zamykací obrazovce, abyste viděli jeho nastavení a nastavení serveru.
 requireSignIn.footer	Když aplikaci opustíte, tento účet se zamkne a jeho relace skončí. Odemčení vyžaduje nové přihlášení, s bezpečnostním klíčem, pokud ho přihlášení žádá.
 requireSignIn.sectionLock	Zamknout
 requireSignIn.appStart	Při spuštění aplikace
@@ -1348,6 +1491,50 @@ requireSignIn.keepOfflineFilesFooter	Když je vypnuto, zamčení z tohoto zaří
 shareUpload.locked	NextExplorer je zamčený. Otevřete ho, znovu se přihlaste a pak sdílejte znovu.
 requireSignIn.navigationTitle	Vyžadovat přihlášení
 requireSignIn.toggle	Vyžadovat přihlášení
+
+# Mac empty state guides.
+emptyGuide.goToBrowse	Přejít do sekce Procházet
+emptyGuide.favoritesTitle	Složky na jedno kliknutí
+emptyGuide.favoritesBody	Klikněte pravým tlačítkem na složku v sekci Procházet a vyberte „%1$@“.\nObjeví se tady a pomocí „%2$@“ jí dáte vlastní název, barvu a ikonu.
+emptyGuide.favoritesBodyTouch	Podržte prst na složce v sekci Procházet a vyberte „%1$@“.\nObjeví se tady a pomocí „%2$@“ jí dáte vlastní název, barvu a ikonu.
+emptyGuide.sharedTitle	Sdílet odkazem
+emptyGuide.sharedBody	Klikněte pravým tlačítkem na soubor nebo složku v sekci Procházet a vyberte „%@“.\nOdkaz se objeví tady, i s tím, kdo ho může otevřít a do kdy.
+emptyGuide.sharedBodyTouch	Podržte prst na souboru nebo složce v sekci Procházet a vyberte „%@“.\nOdkaz se objeví tady, i s tím, kdo ho může otevřít a do kdy.
+emptyGuide.sharedWithMeTitle	Zatím s vámi nikdo nic nesdílel
+emptyGuide.offlineTitle	Mít soubory na tomto Macu
+emptyGuide.offlineTitleDevice	Mít soubory v tomto zařízení
+emptyGuide.offlineBody	Klikněte pravým tlačítkem na libovolný soubor nebo složku v sekci Procházet a vyberte „%@“.\nSložky si nové soubory stáhnou při každé synchronizaci aplikace.\n\nStažené soubory se otevřou i bez připojení.
+emptyGuide.offlineBodyTouch	Podržte prst na libovolném souboru nebo složce v sekci Procházet a vyberte „%@“.\nSložky si nové soubory stáhnou při každé synchronizaci aplikace.\n\nStažené soubory se otevřou i bez připojení.
+emptyGuide.accessRulesTitle	Zatím žádná pravidla složek
+emptyGuide.accessRulesReadOnly	%@ umožní složku otevřít, ale ne měnit její obsah.
+emptyGuide.accessRulesHidden	%@ odstraní složku ze všech výpisů i z hledání.
+emptyGuide.readOnlyTitle	Tato složka je jen pro čtení
+emptyGuide.readOnlyOpen	Soubory přidané sem uvidíte a můžete je otevřít a stáhnout.
+emptyGuide.readOnlyOpenOnly	Soubory přidané sem uvidíte a můžete je otevřít.
+emptyGuide.readOnlyLocked	Nahrávání, nové složky, přejmenování a mazání tu pro vás nejsou dostupné.
+emptyGuide.openAccessRules	Otevřít %@
+settings.groupTheme	Motiv
+settings.sectionFiles	Soubory
+settings.groupFileLists	Seznamy souborů
+settings.groupPreviews	Náhledy
+emptyGuide.trashTitle	Koš je prázdný
+emptyGuide.trashRestore	Obnovit vrátí položku tam, kde byla, nebo do vybrané složky.
+emptyGuide.trashShareLinks	Odkazy na sdílení nefungují, dokud je soubor tady.\nObnovení je může vrátit.
+emptyGuide.browseDropTitle	Přetáhněte sem soubory k nahrání
+emptyGuide.browseRootUnassignedTitle	Nejsou přiřazeny žádné svazky.
+emptyGuide.browseRootUnassignedBody	Svazky vám přiřazuje správce.\nOdkazy, které s vámi sdílejí ostatní, najdete v sekci Sdílené.
+emptyGuide.goToShared	Přejít do sekce Sdílené
+emptyGuide.browseRootNoVolumesTitle	Server nemá žádné svazky
+emptyGuide.browseRootVolumeFolders	Každá složka v adresáři svazků na serveru se tu zobrazí jako svazek.
+emptyGuide.browseRootAddFolder	Přidejte tam na serveru složku a pak zvolte Obnovit.
+common.minimize	Minimalizovat
+emptyGuide.folderMissingTitle	Tato složka tu není
+emptyGuide.folderMissingBody	Mohla být přesunuta, přejmenována nebo smazána, nebo k ní nemáte přístup.
+emptyGuide.serverProblemTitle	Server narazil na problém
+emptyGuide.serverProblemBody	Tuto složku teď nešlo otevřít. Server může být vytížený nebo se restartuje, takže další pokus obvykle pomůže.
+emptyGuide.goBack	Zpět
+emptyGuide.errorCode	Chyba %lld
+browse.serverProblemFooter	Server narazil na problém.
 settings.sectionFolders	Složky
 browse.actionOpenAtLaunch	Otevřít při spuštění
 browse.actionStopOpeningAtLaunch	Neotevírat při spuštění

@@ -1,61 +1,89 @@
 #if os(macOS)
+    import CoreModels
     import DesignSystem
     import Localization
     import SwiftUI
 
-    /// The bar across the top of a Mac preview sheet, like Preview's title bar: Close (Esc) on
-    /// the leading edge, the file name in the middle, the actions trailing. A Mac sheet shows no
-    /// `NavigationStack` toolbar, so every preview draws this instead.
-    struct MacPreviewBar<Leading: View, Trailing: View>: View {
+    struct MacPreviewBar<Trailing: View>: View {
         let title: String?
+        var file: FileItem?
         let onClose: () -> Void
-        @ViewBuilder var leading: () -> Leading
         @ViewBuilder var trailing: () -> Trailing
 
         var body: some View {
-            HStack(spacing: .space8) {
-                Button(action: onClose) {
-                    Label { Text(L10n.PreviewToolbar.close) } icon: { IconKit.close }
+            HStack(spacing: .space12) {
+                if let file {
+                    MacFileTile(item: file, size: MacPeekMetrics.iconSize, shouldShowPlayBadge: false)
+                        .accessibilityHidden(true)
                 }
-                .keyboardShortcut(.cancelAction)
-                .help(L10n.PreviewToolbar.close)
-                leading()
-                Spacer(minLength: .space8)
-                if let title {
-                    Text(title).font(.headline).lineLimit(1).truncationMode(.middle)
+                VStack(alignment: .leading, spacing: .space2) {
+                    if let title {
+                        Text(title)
+                            .type(.subtitle2)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                    }
+                    if let file {
+                        Text(file.macPeekFacts)
+                            .type(.body3(.regular), style: .secondary)
+                            .lineLimit(1)
+                    }
                 }
-                Spacer(minLength: .space8)
-                trailing()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                HStack(spacing: .space8) {
+                    trailing()
+                    MacIconButton(IconKit.close, label: L10n.PreviewToolbar.close, action: onClose)
+                        .keyboardShortcut(.cancelAction)
+                }
             }
-            .labelStyle(.iconOnly)
-            .buttonStyle(.borderless)
-            .padding(.horizontal, .space12)
-            .padding(.vertical, .space8)
-            .background(.bar)
-            .overlay(alignment: .bottom) { Divider() }
+            .padding(.leading, .space24)
+            .padding(.trailing, .space16)
+            .padding(.vertical, .space16)
+            .background(Color.macCard)
         }
     }
 
     extension View {
         func macPreviewBar(
             title: String?,
+            file: FileItem? = nil,
             onClose: @escaping () -> Void,
-            @ViewBuilder leading: @escaping () -> some View = { EmptyView() },
             @ViewBuilder trailing: @escaping () -> some View = { EmptyView() }
         ) -> some View {
             safeAreaInset(edge: .top, spacing: 0) {
-                MacPreviewBar(title: title, onClose: onClose, leading: leading, trailing: trailing)
+                MacPreviewBar(title: title, file: file, onClose: onClose, trailing: trailing)
             }
         }
     }
 
-    #Preview("Preview bar") {
+    extension View {
+        func macWorking(_ isWorking: Bool) -> some View {
+            opacity(isWorking ? .zero : 1)
+                .overlay {
+                    if isWorking {
+                        MacSpinner()
+                    }
+                }
+        }
+    }
+
+    #Preview("Name only") {
         Text(verbatim: "notes.txt")
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .macPreviewBar(title: "notes.txt", onClose: {}) {
-                EmptyView()
-            } trailing: {
                 Button(L10n.Common.edit) {}
+                    .buttonStyle(.macDS(.primary))
+            }
+            .previewCanvas(.dialog)
+    }
+
+    #Preview("File") {
+        let file = FileItem(name: "Welcome.pdf", path: "", dateModified: Date(), size: 188_416, kind: "pdf")
+        Text(verbatim: file.name)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .macPreviewBar(title: file.name, file: file, onClose: {}) {
+                MacIconButton(IconKit.link, label: L10n.PreviewToolbar.createShareLink) {}
+                MacIconButton(IconKit.ellipsis, label: L10n.Common.more) {}
             }
             .previewCanvas(.dialog)
     }

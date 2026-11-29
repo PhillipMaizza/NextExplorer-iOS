@@ -99,6 +99,7 @@ public struct SettingsFeature {
         /// One shot signal: set when a tip completes so the view can raise the thank you toast,
         /// cleared by `tipToastShown`.
         public var tipToast: String?
+        public var savedToast: String?
         /// Server branding, fetched on appear and shared with `ServerDetailsFeature` so an
         /// admin's edit there is reflected in the server row the moment it saves.
         @Shared(.inMemory(Branding.sharedKey)) public var branding = Branding()
@@ -116,6 +117,7 @@ public struct SettingsFeature {
         /// Set when the user taps to sign an account out of the switcher, driving the confirm
         /// dialog; cleared on cancel or confirm.
         public var accountPendingRemoval: AccountSummary?
+        public var accountPendingSwitch: String?
         public var preferencesPhase: DataPhase = .idle
         public var removeAllDownloadsPhase: ConfirmPhase = .idle
         /// Checked independently of the Downloads tab's own state (which may never have
@@ -155,8 +157,36 @@ public struct SettingsFeature {
             self.user = user
             uploadDefaults = UploadDefaultsFeature.State(
                 serverURL: serverURL,
-                accountID: serverURL.absoluteString + "|" + user.username
+                accountID: Self.accountID(serverURL: serverURL, username: user.username)
             )
+        }
+
+        var hasUnsavedAdminChanges: Bool {
+            AdminPane.allCases.contains(where: hasUnsavedChanges(in:))
+        }
+
+        func hasUnsavedChanges(in pane: AdminPane) -> Bool {
+            switch pane {
+            case .server: serverDetails?.isDirty == true
+            case .thumbnails: thumbnailSettings?.isDirty == true
+            case .accessRules: accessRules?.isDirty == true
+            case .uploads: uploadSettings?.isDirty == true
+            case .searchIndex: searchIndexSettings?.isDirty == true
+            case .folderSize: folderSizeSettings?.isDirty == true
+            case .ffmpeg: ffmpegSettings?.isDirty == true
+            case .activity: activityLog?.isSettingsDirty == true
+            case .trash: trashSettings?.isDirty == true
+            case .users: userManagement?.isProfileDirty == true
+            case .versions, .serverTools: false
+            }
+        }
+
+        var accountID: String {
+            Self.accountID(serverURL: serverURL, username: user.username)
+        }
+
+        private static func accountID(serverURL: URL, username: String) -> String {
+            serverURL.absoluteString + "|" + username
         }
     }
 
@@ -170,7 +200,7 @@ public struct SettingsFeature {
     }
 
     /// The admin pages the Mac Settings window shows as panes of their own.
-    public enum AdminPane: Equatable, Sendable {
+    public enum AdminPane: Equatable, Sendable, CaseIterable {
         case server, users, thumbnails, accessRules
         case uploads, searchIndex, folderSize, ffmpeg, activity, trash, versions, serverTools
     }
@@ -222,6 +252,7 @@ public struct SettingsFeature {
         case offlineManageButtonTapped
         case offlineManage(PresentationAction<OfflineManageFeature.Action>)
         case cancelOfflineDownloadTapped
+        case openDownloadQueueTapped
         case resyncOfflineTapped
         case removeOfflineTapped
         case removeOfflineCancelled
@@ -235,6 +266,7 @@ public struct SettingsFeature {
         case clientCertificate(PresentationAction<ClientCertificateFeature.Action>)
         case uploadDefaults(UploadDefaultsFeature.Action)
         case tipToastShown
+        case savedToastShown
         case brandingResponse(Result<Branding, FilesClientError>)
         case serverFeaturesResponse(ServerFeatures)
         case volumesResponse([Volume])
@@ -253,6 +285,8 @@ public struct SettingsFeature {
         case addAccountTapped
         case removeAccountTapped(AccountSummary)
         case removeAccountCancelled
+        case switchDiscardingChangesConfirmed
+        case switchDiscardingChangesCancelled
         case removeAccountConfirmed
         case removeAllDownloadsTapped
         case removeAllDownloadsCancelled
@@ -284,6 +318,7 @@ public struct SettingsFeature {
             /// is not).
             case startOfflineDownload([FileItem])
             case cancelOfflineDownload
+            case openDownloadQueue
             case resyncOffline
             case removeOfflineFiles
         }
@@ -299,13 +334,16 @@ public struct SettingsFeature {
     /// What "Clear Cache" frees: previews and downloads in the preview cache, the saved folder and
     /// list copies, and the thumbnails seeded for files shared into the app.
     static func cacheSizeBytes(
+        scope: String,
         preview: PreviewCacheStore,
         directories: DirectoryCacheStore,
         lists: JSONCacheStore,
         uploadThumbnails: LocalThumbnailStore
     ) -> Int64 {
-        ((try? preview.size()) ?? 0) + directories.totalSizeBytes() + lists.totalSizeBytes() + uploadThumbnails
-            .totalSizeBytes()
+        CacheAccountScope.withPinned(scope) {
+            preview.size(scope) + directories.totalSizeBytes() + lists.totalSizeBytes() + uploadThumbnails
+                .totalSizeBytes()
+        }
     }
 
     @Dependency(\.offlineFileStore) var offlineFileStore
@@ -425,6 +463,21 @@ public struct SettingsFeature {
             return .none
 
         case .serverDetails:
+            return .none
+
+        case .thumbnailSettings(.presented(.delegate(.saved))),
+             .accessRules(.presented(.delegate(.saved))),
+             .uploadSettings(.presented(.delegate(.saved))),
+             .ffmpegSettings(.presented(.delegate(.saved))),
+             .searchIndexSettings(.presented(.delegate(.saved))),
+             .folderSizeSettings(.presented(.delegate(.saved))),
+             .activityLog(.presented(.saveSettingsResponse(.success))),
+             .trashSettings(.presented(.saveResponse(.success))):
+            state.savedToast = L10n.Settings.changesSaved
+            return .none
+
+        case .savedToastShown:
+            state.savedToast = nil
             return .none
 
         case .thumbnailSettingsButtonTapped:
@@ -552,6 +605,9 @@ public struct SettingsFeature {
         case .cancelOfflineDownloadTapped:
             return .send(.delegate(.cancelOfflineDownload))
 
+        case .openDownloadQueueTapped:
+            return .send(.delegate(.openDownloadQueue))
+
         case .resyncOfflineTapped:
             return .send(.delegate(.resyncOffline))
 
@@ -676,9 +732,11 @@ public struct SettingsFeature {
             let directoryCacheStore = directoryCacheStore
             let jsonCacheStore = jsonCacheStore
             let localThumbnailStore = localThumbnailStore
+            let sizeScope = cacheScope.current()
             let checkCacheSize = Effect<Action>.run { send in
                 await send(.cacheSizeResponse(Self.cacheSizeBytes(
-                    preview: previewCacheStore, directories: directoryCacheStore, lists: jsonCacheStore,
+                    scope: sizeScope, preview: previewCacheStore, directories: directoryCacheStore,
+                    lists: jsonCacheStore,
                     uploadThumbnails: localThumbnailStore
                 )))
             }
@@ -783,7 +841,20 @@ public struct SettingsFeature {
         case let .switchAccountTapped(id):
             // Tapping the already active account is a no op.
             guard state.accounts.first(where: { $0.id == id })?.isActive != true else { return .none }
+            guard !state.hasUnsavedAdminChanges else {
+                state.accountPendingSwitch = id
+                return .none
+            }
             return .send(.delegate(.switchAccount(id)))
+
+        case .switchDiscardingChangesConfirmed:
+            guard let id = state.accountPendingSwitch else { return .none }
+            state.accountPendingSwitch = nil
+            return .send(.delegate(.switchAccount(id)))
+
+        case .switchDiscardingChangesCancelled:
+            state.accountPendingSwitch = nil
+            return .none
 
         case .addAccountTapped:
             return .send(.delegate(.addAccountRequested))
@@ -852,8 +923,9 @@ public struct SettingsFeature {
         case .clearCacheConfirmed:
             state.clearCachePhase = .running
             let caches = RebuildableCaches.fromDependencies
+            let scope = cacheScope.current()
             return .run { send in
-                caches.clearAll()
+                caches.clearAccount(scope)
                 await send(.clearCacheResponse)
             }
 

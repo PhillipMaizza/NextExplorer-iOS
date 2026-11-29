@@ -98,8 +98,9 @@ struct SharedSegmentList: View {
                 errorMessage: errorMessage,
                 emptyIcon: IconKit.shareLink,
                 emptyMessage: store.state.emptyMessage(for: segment),
-                noResultsMessage: L10n.Shared.noSearchMatches(store.searchQuery),
+                noResultsMessage: store.state.noResultsMessage(for: segment),
                 pullOffset: pullOffset,
+                guide: segment == .byMe ? .sharedByMe : .sharedWithMe,
                 onRetry: { store.send(.refreshRequested) }
             )
             .animation(DSMotion.contentReveal, value: listPhase)
@@ -202,7 +203,7 @@ private func segmentListPreview(
     state.now = Date()
     state.userNames = Dictionary(uniqueKeysWithValues: Share.previewShareableUsers.map { (
         $0.id,
-        $0.displayName ?? $0.username
+        $0.displayLabel
     ) })
     mutate(&state)
     let store = Store(initialState: state) { SharedFeature() } withDependencies: {

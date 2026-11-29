@@ -8,20 +8,47 @@ import SwiftUI
 /// cancel while it runs, retry on failure, and a shortcut to the Downloads tab.
 struct DownloadQueueView: View {
     @Bindable var store: StoreOf<DownloadQueueFeature>
+    #if os(macOS)
+        var activity: MacDownloadActivity?
+    #endif
     @Environment(\.locale) private var locale
 
     var body: some View {
         #if os(macOS)
             MacTransferQueueSheet(
+                icon: IconKit.macDownload,
                 title: L10n.DownloadQueue.navigationTitle,
-                rows: rows,
+                summary: summary,
+                progress: store.jobs.isEmpty ? activity?.fraction : store.overallProgress,
+                rows: (activity?.offlineRow).map { [$0] + rows } ?? rows,
                 emptyMessage: L10n.DownloadQueue.emptyList,
-                canClear: store.hasClearableJobs,
-                onCancel: cancel,
-                onRetry: retry,
-                onClear: clear,
+                canClear: store.hasCompletedJobs,
+                canRetryFailed: store.failedCount > 0,
+                onCancel: { id in
+                    if id == MacDownloadActivity.offlineRowID {
+                        activity?.cancelOfflineRow()
+                    } else {
+                        cancel(id)
+                    }
+                },
+                onRetry: { id in
+                    if id == MacDownloadActivity.offlineRowID {
+                        activity?.retryOfflineRow()
+                    } else {
+                        retry(id)
+                    }
+                },
+                onUploadMore: nil,
+                onRetryFailed: { store.send(.retryAllFailedTapped, animation: DSMotion.listDiff) },
+                onClear: { store.send(.clearCompletedTapped, animation: DSMotion.listDiff) },
+                onMinimize: minimize,
                 onClose: close
             )
+            .onChange(of: activity?.isActive) { wasActive, isActive in
+                guard wasActive == true, isActive == false, store.jobs.isEmpty,
+                      activity?.offlineRow == nil else { return }
+                close()
+            }
         #else
             PhoneTransferQueueSheet(
                 title: L10n.DownloadQueue.navigationTitle,
@@ -49,9 +76,22 @@ struct DownloadQueueView: View {
                 case .completed: .done(savedLabel(job))
                 case let .failed(message): .failed(message)
                 }
-            }())
+            }(), subtitle: DownloadProgressText.size(of: job, locale: locale))
         }
     }
+
+    #if os(macOS)
+        private var summary: TransferQueueSummary {
+            if store.jobs.isEmpty, let activity {
+                return activity.offlineSummary
+            }
+            return TransferQueueSummary(
+                done: L10n.DownloadQueue.summary(store.savedCount, store.jobs.count),
+                failure: store.failedCount > 0 ? TransferFailureText.downloads(store.failedCount) : nil,
+                timeLeft: DownloadProgressText.timeLeft(store.currentJob?.estimatedSecondsRemaining, locale: locale)
+            )
+        }
+    #endif
 
     private func cancel(_ id: UUID) {
         store.send(.cancelJobTapped(id: id), animation: DSMotion.listDiff)
@@ -63,6 +103,15 @@ struct DownloadQueueView: View {
 
     private func clear() {
         store.send(.clearFinishedTapped, animation: DSMotion.listDiff)
+    }
+
+    private var minimize: (() -> Void)? {
+        #if os(macOS)
+            guard store.isActive || activity?.isActive == true else { return nil }
+        #else
+            guard store.isActive else { return nil }
+        #endif
+        return close
     }
 
     private func close() {

@@ -12,25 +12,31 @@
     /// Browse search results as a Mac table, like the folder it searches: the name with the
     /// matched line under it, and where the hit lives. Double click or Return opens it. Results kept
     /// on this device head the table under "On device", the rest follow under "Remote".
-    struct MacSearchResultsTable: View {
+    struct MacSearchResultsTable<FileActions: View>: View {
         let sections: SearchResultSections
+        var elsewhere: [SearchResultItem] = []
+        var elsewhereNote: AttributedString?
+        var lanes: [SearchLane] = []
         let favoritePaths: Set<String>
+        var serverURL: URL?
         let onOpen: (SearchResultItem) -> Void
-        var onShowInFolder: (SearchResultItem) -> Void = { _ in }
+        @ViewBuilder var fileActions: (SearchResultItem) -> FileActions
 
         @State private var selection: Set<SearchResultItem.ID> = []
+        @State private var sortOrder: [KeyPathComparator<SearchResultItem>] = []
+        @FocusState private var isFocused: Bool
 
         private var results: [SearchResultItem] {
-            sections.onDevice + sections.remote
+            sections.onDevice + sections.remote + elsewhere + lanes.flatMap(\.rows)
         }
 
         var body: some View {
-            Table(of: SearchResultItem.self, selection: $selection) {
-                TableColumn(L10n.Sort.name) { result in
+            Table(of: SearchResultItem.self, selection: $selection, sortOrder: $sortOrder) {
+                TableColumn(L10n.Sort.name, value: \.name) { result in
                     HStack(spacing: .space8) {
                         icon(for: result)
                         VStack(alignment: .leading, spacing: .space2) {
-                            Text(result.name).lineLimit(1).truncationMode(.middle)
+                            MacFileNameText(name: result.name, isDirectory: result.isDirectory)
                             if let snippet = searchResultSnippet(result) {
                                 Text(snippet)
                                     .font(.callout)
@@ -42,11 +48,11 @@
                             MacTableBadge(image: IconKit.starFill, label: L10n.Favorites.accessibilityBadge)
                         }
                     }
-                    .padding(.vertical, MacBrowseTableMetrics.rowVerticalPadding)
+                    .macBoardTableCell()
                 }
                 .width(min: MacBrowseTableMetrics.nameColumnMinWidth)
-                TableColumn(L10n.FileInfo.rowLocation) { result in
-                    Text(result.path.isEmpty ? "/" : result.path)
+                TableColumn(L10n.FileInfo.rowLocation, value: \.path) { result in
+                    Text(MacInspectorLocation.trail(parent: result.path))
                         .lineLimit(1)
                         .truncationMode(.head)
                         .foregroundStyle(.secondary)
@@ -59,47 +65,64 @@
                 }
                 .width(min: Metrics.matchColumnMinWidth)
             } rows: {
-                if sections.isSplit {
+                if !lanes.isEmpty {
+                    ForEach(lanes.filter(\.isShown)) { lane in
+                        Section {
+                            ForEach(sorted(lane.rows)) { TableRow($0) }
+                        } header: {
+                            MacSearchLaneHeader(lane: lane)
+                        }
+                    }
+                } else if sections.isSplit {
                     Section(L10n.Search.onDevice) {
-                        ForEach(sections.onDevice) { TableRow($0) }
+                        ForEach(sorted(sections.onDevice)) { TableRow($0) }
                     }
                     if !sections.remote.isEmpty {
                         Section(L10n.Search.remote) {
-                            ForEach(sections.remote) { TableRow($0) }
+                            ForEach(sorted(sections.remote)) { TableRow($0) }
                         }
                     }
                 } else {
-                    ForEach(sections.remote) { TableRow($0) }
+                    ForEach(sorted(sections.remote)) { TableRow($0) }
+                }
+                if !elsewhere.isEmpty {
+                    Section {
+                        ForEach(sorted(elsewhere)) { TableRow($0) }
+                    } header: {
+                        MacElsewhereSectionHeader(note: elsewhereNote, count: elsewhere.count)
+                    }
                 }
             }
             .contextMenu(forSelectionType: SearchResultItem.ID.self, menu: { ids in
                 // Finder's search results menu: open the hit, show where it lives, copy its path.
                 if ids.count == 1, let result = results.first(where: { $0.id == ids.first }) {
-                    SearchResultMenu(
-                        result: result,
-                        onOpen: { onOpen(result) },
-                        onShowInFolder: { onShowInFolder(result) }
-                    )
-                    .labelStyle(.titleAndIcon)
+                    fileActions(result)
+                        .labelStyle(.titleAndIcon)
                 }
             }, primaryAction: { ids in
-                guard ids.count == 1, let result = results.first(where: { $0.id == ids.first }) else { return }
-                onOpen(result)
+                open(ids)
             })
-            .scrollContentBackground(.hidden)
-            .alternatingRowBackgrounds(.disabled)
+            .macBoardTable()
+            .focused($isFocused)
+            .macOpenShortcut(isEnabled: isFocused) { open(selection) }
         }
 
+        private func open(_ ids: Set<SearchResultItem.ID>) {
+            guard ids.count == 1, let result = results.first(where: { $0.id == ids.first }) else { return }
+            onOpen(result)
+        }
+
+        private func sorted(_ results: [SearchResultItem]) -> [SearchResultItem] {
+            sortOrder.isEmpty ? results : results.sorted(using: sortOrder)
+        }
+
+        @ViewBuilder
         private func icon(for result: SearchResultItem) -> some View {
-            Group {
-                if result.isDirectory {
-                    MacTableFolderIcon(image: IconKit.folderFill, tint: Color.accent)
-                } else {
-                    FileTypeIcon(kind: (result.name as NSString).pathExtension.lowercased())
-                        .frame(width: MacBrowseTableMetrics.iconSize, height: MacBrowseTableMetrics.iconSize)
-                }
+            if let file = result.thumbnailFile {
+                MacFileTile(item: file, serverURL: serverURL)
+            } else {
+                MacItemTile(name: result.name, isDirectory: result.isDirectory)
             }
-            .accessibilityHidden(true)
         }
     }
 
@@ -120,13 +143,20 @@
                 ),
             ], onDeviceIDs: ["Photos/Trips/Beach.jpg"]),
             favoritePaths: ["Photos/Trips"],
-            onOpen: { _ in }
+            serverURL: URL(string: "https://cloud.example.com"),
+            onOpen: { _ in },
+            fileActions: { _ in EmptyView() }
         )
         .previewCanvas(.table)
     }
 
     #Preview("Empty") {
-        MacSearchResultsTable(sections: SearchResultSections([], onDeviceIDs: []), favoritePaths: [], onOpen: { _ in })
-            .previewCanvas(.table)
+        MacSearchResultsTable(
+            sections: SearchResultSections([], onDeviceIDs: []),
+            favoritePaths: [],
+            onOpen: { _ in },
+            fileActions: { _ in EmptyView() }
+        )
+        .previewCanvas(.table)
     }
 #endif

@@ -3,13 +3,11 @@ common.cancel	Peruuta
 common.save	Tallenna
 common.edit	Muokkaa
 common.retry	Yritä uudelleen
-common.syncCompleted	Synkronointi valmis
 common.delete	Poista
 common.remove	Poista
 common.clear	Tyhjennä
 common.done	Valmis
 common.openSettings	Avaa asetukset
-common.logOut	Kirjaudu ulos
 common.close	Sulje
 common.back	Takaisin
 common.share	Jaa
@@ -72,6 +70,16 @@ browse.actionGetInfo	Näytä tiedot
 browse.actionPermissions	Käyttöoikeudet
 browse.actionRename	Nimeä uudelleen
 browse.actionExtract	Pura
+browse.actionExtractHere	Pura tähän
+browse.actionVersions	Versiot
+browse.actionShowAllVersions	Näytä kaikki versiot…
+browse.downloadAsTitle	Lataa %lld kohdetta muodossa
+browse.downloadOneArchive	Yksi arkisto
+browse.downloadSeparateFiles	Erilliset tiedostot
+browse.downloadSeparateFilesHint	Jokainen kansio tulee omana ZIP-tiedostonaan.
+browse.downloadSaveTo	Tallenna kohteeseen
+browse.downloadToFilesApp	Tiedostot
+browse.downloadToShareSheet	Jaa…
 browse.actionCompress	Pakkaa
 browse.actionDownload	Lataa
 browse.actionAddToFavorites	Lisää suosikkeihin
@@ -99,17 +107,36 @@ browse.searchNoMatchesInFolder	Ei tuloksia haulle “%@”.
 browse.searchEverywhere	Hae kaikkialta
 browse.searchFailed	Hakua ei voitu tehdä. Tarkista yhteytesi ja yritä uudelleen.
 browse.progressExtracting	Puretaan…
+browse.archivePasswordTitle	Salasana vaaditaan
+browse.archivePasswordMessage	Tämä arkisto on suojattu. Pura se antamalla sen salasana.
+browse.archivePasswordPlaceholder	Arkiston salasana
+browse.archivePasswordInvalid	Väärä salasana, tai arkisto on vioittunut.
 browse.progressCompressing	Pakataan…
 browse.offlineBannerDetail	Näytetään tallennettu kopio ajalta %@
 browse.actionCopy	Kopioi
-browse.destinationPickerMoveTitle	Siirrä kohteeseen…
+browse.destinationPickerMoveTitle	Siirrä kohteeseen
 browse.destinationPickerConfirmMove	Siirrä tänne
+browse.destinationPickerCopyTitle	Kopioi kohteeseen
+browse.destinationPickerConfirmCopy	Kopioi tänne
+browse.actionMoveTo	Siirrä kohteeseen…
+browse.actionCopyTo	Kopioi kohteeseen…
 browse.destinationPickerNoFolders	Ei kansioita täällä
 browse.destinationPickerLoadFailed	Kansioita ei voitu ladata.
+browse.destinationPickerMoveItems#one	Siirrä %lld kohde
+browse.destinationPickerMoveItems#other	Siirrä %lld kohdetta
+browse.destinationPickerCopyItems#one	Kopioi %lld kohde
+browse.destinationPickerCopyItems#other	Kopioi %lld kohdetta
+browse.destinationPickerLocations	Sijainnit
+browse.destinationPickerInto	Kohteeseen %@
+browse.destinationPickerAlreadyThere	Jo kansiossa %@
+browse.destinationPickerIntoItself	Kansiota ei voi siirtää itsensä sisään
+browse.destinationPickerNoRights	Et voi lisätä näitä kohteita tähän
+browse.destinationPickerChooseFolder	Valitse kansio
 browse.actionMove	Siirrä
 browse.actionPaste	Liitä
 browse.actionPasteCount	Liitä %lld kohdetta
 browse.actionPasteHere	Liitä tähän
+browse.actionPasteIntoFolder	Liitä kansioon
 browse.actionClearClipboard	Tyhjennä leikepöytä
 browse.clipboardCopiedOne	%@ kopioitu
 browse.clipboardCopiedMany	%lld kohdetta kopioitu
@@ -142,6 +169,12 @@ favorites.editIconOutline	Ääriviiva
 favorites.editIconSolid	Täytetty
 favorites.editColorLabel	Väri
 favorites.editColorDefault	Oletus
+favorites.editColorRed	Punainen
+favorites.editColorOrange	Oranssi
+favorites.editColorYellow	Keltainen
+favorites.editColorGreen	Vihreä
+favorites.editColorBlue	Sininen
+favorites.editColorPurple	Violetti
 favorites.editSave	Tallenna
 favorites.reorderFailed	Uutta järjestystä ei voitu tallentaa.
 favorites.removeConfirm#one	Poistetaanko %lld suosikki?
@@ -161,6 +194,7 @@ downloads.errorMissing	Tiedostoa ei enää löytynyt.
 downloads.errorGeneric	Toimintoa ei voitu suorittaa loppuun.
 unsupportedPreview.genericType	Tiedosto
 unsupportedPreview.cannotOpen	Tämä sovellus ei voi avata tämäntyyppistä tiedostoa.
+unsupportedPreview.noPreview	%@-tiedostoille ei ole esikatselua
 uploads.navigationTitle	Lähetykset
 uploads.menuTitle	Lähetä
 uploads.actionUploadFromFiles	Lähetä Tiedostoista
@@ -168,7 +202,7 @@ uploads.actionUploadFromPhotos	Lähetä Galleriasta
 uploads.actionTakePhoto	Ota kuva tai video
 uploads.cameraDeniedTitle	Kameran käyttöoikeus vaaditaan
 uploads.cameraDeniedMessage	Salli kameran käyttö Asetuksissa ottaaksesi kuvan tai videon.
-uploads.destinationTitle	Lähetä kohteeseen…
+uploads.destinationTitle	Lähetä kohteeseen
 uploads.destinationConfirm	Lähetä tänne
 uploads.reviewTitleOne	Lähetä 1 tiedosto
 uploads.reviewTitleMany	Lähetä %lld tiedostoa
@@ -201,6 +235,7 @@ uploads.cancelAll	Peruuta kaikki lähetykset
 shared.navigationTitle	Jaetut
 shared.segmentByMe	Minun
 shared.segmentWithMe	Minulle jaetut
+shared.sharedWithMe	Jaettu kanssani
 shared.sectionExpired	Vanhentunut
 shared.filterAll	Kaikki
 shared.filterAnyone	Kuka tahansa
@@ -252,6 +287,27 @@ shared.badgeExpired	vanhentunut
 shared.emptyByMe	Jaa tiedosto tai kansio nähdäksesi sen linkin täällä.
 shared.emptyWithMe	Muiden kanssasi jakamat linkit näkyvät täällä.
 shared.noSearchMatches	Mikään jako ei vastaa hakua “%@”.
+shared.noSearchMatchesFiltered	Mikään tässä ei vastaa hakua “%@”. Valitse Kaikki hakeaksesi kaikista linkeistä.
+shared.searchPrompt	Hae jakoja
+shared.deleteLink	Poista linkki
+shared.links	Linkit
+shared.quotedLabel	”%@”
+shared.limit	Rajoita
+shared.link	Linkki
+shared.direct	Suora
+shared.directDownloadLink	Suora latauslinkki
+shared.directHint	Ohittaa jakosivun. Käytä tiedoston upottamiseen tai skripteissä.
+shared.directOpen	Avaa selaimessa
+shared.directOpenDetail	Näyttää sen, jos selain osaa, muuten lataa
+shared.directDownloadDetail	Tallentaa tiedoston aina
+shared.directRawDetail	Pelkät tavut skripteille ja upotuksille
+shared.directZip	ZIP-lataus
+shared.directZipDetail	Koko kansio yhtenä ZIP-tiedostona
+shared.linkExpires	Linkki vanhenee
+shared.tomorrow	Huomenna
+shared.inSevenDays	7 päivän päästä
+shared.inThirtyDays	30 päivän päästä
+shared.endsOn	Päättyy %@
 shared.deleteTitle	Poistetaanko jakolinkki?
 shared.deleteMessage	Linkki lakkaa toimimasta heti. Itse tiedostoon tai kansioon ei kosketa.
 shared.sharedByUnknown	Joku
@@ -260,16 +316,14 @@ shared.metaSharedBy	Jakaja
 shared.metaSharedWith	Jaettu henkilölle
 shared.anyoneWithLink	Kuka tahansa, jolla on linkki
 shared.actionShareLink	Jakolinkki
-shared.actionFolderLink	Kansiolinkki
-shared.actionFileLink	Tiedostolinkki
 shared.copiedShareLink	Jakolinkki kopioitu
 shared.copiedFolderZip	Kansion ZIP-linkki kopioitu
 shared.copiedDirectFile	Suora tiedostolinkki kopioitu
 createShare.title	Luo jakolinkki
 createShare.titleCreated	Jako luotu
 createShare.sectionLabel	Nimike
-createShare.sectionAccessMode	Käyttötila
 createShare.sectionWhoCanAccess	Kenellä on pääsy
+createShare.addPeople	Lisää henkilöitä
 createShare.sectionShareLink	Jakolinkki
 createShare.togglePasswordProtect	Suojaa salasanalla
 createShare.toggleSetExpiration	Aseta vanhenemispäivä
@@ -289,6 +343,23 @@ createShare.summaryPasswordProtected	Suojattu
 createShare.summaryExpires	Vanhenee
 createShare.summarySpecificPeople	Tietyt henkilöt
 createShare.errorPastExpiration	Valitse vanhenemispäivä tulevaisuudesta.
+createShare.peopleCan	Ihmiset voivat
+createShare.accessViewOnly	Vain katsoa
+createShare.accessViewOnlyHint	Avata ja lukea. Ei kopioita.
+createShare.accessCanDownload	Ladata
+createShare.accessCanDownloadHint	Avata ja ladata.
+createShare.accessCanEdit	Muokata
+createShare.accessCanEditHint	Avata, muuttaa, lisätä ja poistaa tiedostoja.
+createShare.accessCanEditFileHint	Avata, ladata ja muuttaa tiedostoa.
+createShare.accessCustomHint	Valitse jokainen oikeus.
+createShare.permissionDelete	Poistaa tiedostoja
+createShare.permissionCreateFolders	Luoda kansioita
+createShare.permissionCreateFiles	Luoda tiedostoja
+createShare.permissionUpload	Lähettää tiedostoja ja kansioita
+createShare.versionsVisible	Näytä tiedostoversiot
+createShare.versionsVisibleHint	Tämän jaon käyttäjät näkevät sen tiedostojen aiemmat versiot ja voivat palauttaa ne, jos heillä on muokkausoikeus.
+createShare.versionsDownload	Lataa versiot
+createShare.passwordAnyoneOnly	Vain kohteelle Kuka tahansa, jolla on linkki. Valitsemasi henkilöt kirjautuvat sisään.
 editShare.title	Muokkaa jakolinkkiä
 editShare.save	Tallenna muutokset
 editShare.passwordKeepHint	Jätä tyhjäksi säilyttääksesi nykyisen salasanan
@@ -296,9 +367,6 @@ editShare.saved	Muutokset tallennettu
 editShare.custom	Mukautettu
 editShare.neverFooter	Linkki toimii, kunnes poistat sen.
 editShare.usersHint	Vain valitsemasi henkilöt kirjautumisen jälkeen.
-editShare.readOnlyHint	Henkilöt voivat avata ja ladata.
-editShare.readWriteHint	Henkilöt voivat myös ladata palvelimelle, nimetä uudelleen ja poistaa sisällä.
-editShare.readWriteFileHint	Henkilöt voivat myös muokata tiedostoa.
 editShare.discardTitle	Hylätäänkö muutokset?
 editShare.discardMessage	Tämän linkin muutoksia ei ole tallennettu.
 editShare.discard	Hylkää
@@ -369,6 +437,7 @@ activityLog.retentionInvalid	1–3650 päivää.
 activityLog.saveButton	Tallenna muutokset
 activityLog.off	Loki on pois päältä, joten mitään ei kirjata.
 activityLog.none	Mitään ei ole vielä kirjattu.
+activityLog.noMatches	Mikään ei vastaa näitä suodattimia.
 activityLog.filterAction	Laji
 activityLog.anyAction	Mikä tahansa laji
 activityLog.filterOutcome	Tulos
@@ -514,6 +583,7 @@ accessRules.permissionHidden	Piilotettu
 accessRules.remove	Poista
 accessRules.unavailable	Käyttösäännöt ovat vain ylläpitäjien käytettävissä.
 accessRules.saveButton	Tallenna muutokset
+settings.changesSaved	Muutokset tallennettu
 settings.rowThumbnails	Pikkukuvat
 settings.rowAccessRules	Kansioiden käyttösäännöt
 settings.navigationTitle	Asetukset
@@ -554,7 +624,7 @@ settings.removeAllDownloadsConfirm	Poista kaikki
 settings.removeAllDownloadsMessage	Tämä poistaa kaikki ladatut tiedostot tästä laitteesta. Ne säilyvät palvelimella.
 settings.clearCacheTitle	Tyhjennetäänkö välimuisti?
 settings.clearCacheConfirm	Tyhjennä
-settings.clearCacheMessage	Tämä tyhjentää offline-käytössä olevat välimuistissa olevat esikatselut, pikkukuvat ja tallennetut kansioluettelot. Palvelimeen ei vaikuteta.
+settings.clearCacheMessage	Tämä tyhjentää tämän tilin offline-käytössä olevat välimuistissa olevat esikatselut, pikkukuvat ja tallennetut kansioluettelot. Muihin tileihin ja palvelimeen ei vaikuteta.
 settings.signOutAlertTitle	Kirjaudutaanko ulos?
 settings.signOutMessage	Sinun on kirjauduttava uudelleen sisään päästäksesi tiedostoihisi. Tämän laitteen välimuistissa olevat esikatselut, pikkukuvat ja tallennetut kansioluettelot tyhjennetään.
 settings.signOutButton	Kirjaudu ulos
@@ -591,6 +661,10 @@ fileInfo.rowSize	Koko
 fileInfo.rowLocation	Sijainti
 fileInfo.rowDateModified	Muokkauspäivä
 fileInfo.rowDateCreated	Luontipäivä
+fileInfo.rowContains	Sisältää
+fileInfo.rowWhere	Sijainti
+fileInfo.rowModified	Muokattu
+fileInfo.rowCreated	Luotu
 fileInfo.rowFiles	Tiedostot
 fileInfo.rowFolders	Kansiot
 fileInfo.rowTotalSize	Kokonaiskoko
@@ -603,6 +677,7 @@ fileInfo.rowDateTaken	Kuvauspäivä
 fileInfo.rowDuration	Kesto
 fileInfo.partialScan	Laskettu osittaisella skannauksella: tämä kansio on hyvin suuri.
 permissions.title	Käyttöoikeudet
+permissions.titleFor	Käyttöoikeudet: ”%@”
 permissions.sectionMode	Tila
 permissions.numericLabel	Numeerinen
 permissions.applyToEnclosed	Käytä sisällä oleviin kohteisiin
@@ -618,11 +693,21 @@ permissions.scopeOthers	Muut
 permissions.rightRead	Luku
 permissions.rightWrite	Kirjoitus
 permissions.rightExecute	Suoritus
+permissions.rightOpen	Avaa
+permissions.rightRun	Suorita
+permissions.scopeEveryone	Kaikki
 archive.emptyFolder	Tämä kansio on tyhjä.
+archive.unreadable	Tämä arkisto on tyhjä tai sitä ei voi lukea.
 archive.openFailed	Tiedostoa ei voitu avata.
 archive.openArchiveFailed	Arkistoa ei voitu avata.
 archive.entryTooLarge	Tämä kohde on liian suuri avattavaksi.
+archive.passwordProtected	Tämä arkisto on suojattu salasanalla.
+archive.tooManyEntries	Tässä arkistossa on liian monta kohdetta avattavaksi.
+archive.entryEncrypted	Tämä tiedosto on salattu, eikä sitä voi esikatsella.
 gallery.loadFailed	Kuvaa ei voitu ladata.
+gallery.loadFailedTitle	Kohdetta %@ ei voitu ladata
+gallery.decodeFailed	Tiedosto voi olla vioittunut tai muodossa, jota tämä Mac ei pysty lukemaan.
+gallery.checkConnection	Tarkista yhteys ja yritä uudelleen.
 textPreview.saved	Tallennettu
 textPreview.loadFailed	Tiedostoa ei voitu ladata. Tarkista yhteytesi ja yritä uudelleen.
 textPreview.unsavedTitle	Tallennetaanko muutokset kohteeseen “%@”?
@@ -735,9 +820,10 @@ login.hidePassword	Piilota salasana
 login.submit	Kirjaudu sisään
 login.plaintextWarning	Tämä yhteys ei ole salattu. Salasanasi ja istuntosi lähetetään selkokielisenä paikallisen verkon kautta.
 error.sessionExpired	Istuntosi on vanhentunut. Kirjaudu uudelleen sisään.
+error.accountsSignedOut	Kirjauduttu ulos tililtä %@. Kirjaudu uudelleen kohdasta Lisää tili.
 error.rateLimited	Liian monta pyyntöä. Yritä hetken kuluttua uudelleen.
 error.network	Palvelimeen ei saatu yhteyttä.
-error.offline	Olet offline-tilassa. Yhdistä internetiin ja yritä uudelleen.
+error.offline	Palvelimeen ei saada yhteyttä. Tarkista yhteys ja yritä uudelleen.
 error.decoding	Palvelin vastasi odottamattomasti.
 error.server	Palvelinvirhe (%lld).
 error.forbidden	Sinulla ei ole lupaa tehdä sitä.
@@ -832,6 +918,7 @@ login.errorUnexpectedResponse	Odottamaton vastaus palvelimelta.
 login.errorKeychain	Istuntoasi ei voitu tallentaa tälle laitteelle.
 login.errorRateLimited	Liian monta yritystä. Odota muutama minuutti ja yritä uudelleen.
 login.ssoButton	Kirjaudu sisään SSO:lla
+login.ssoOnlyNote	Tämä palvelin käyttää kertakirjautumista. Kirjaudut organisaatiosi tilillä suojatussa ikkunassa.
 login.orDivider	tai
 login.errorSso	Kertakirjautuminen ei onnistunut. Yritä uudelleen.
 login.errorNoAuthMethods	Tällä palvelimella ei ole käytössä mitään kirjautumistapaa.
@@ -879,6 +966,10 @@ tipJar.toastThanks	Kiitos projektin tukemisesta! 🙏
 tipJar.errorLoad	Juomarahavaihtoehtoja ei voitu ladata. Yritä uudelleen.
 tipJar.errorPurchase	Osto ei onnistunut. Yritä uudelleen.
 tipJar.pending	Odotetaan hyväksyntää. Veloitus tehdään hyväksynnän jälkeen.
+tipJar.mostPopular	Suosituin
+tipJar.noteCoffee	Polttoainetta iltapäivän korjauksiin
+tipJar.noteCake	Auttaa julkaisemaan seuraavan ominaisuuden
+tipJar.noteGenerous	Pitää NextExplorerin ilmaisena kaikille
 offline.sectionTitle	Offline
 offline.settingsRow	Lataa tiedostot offline-käyttöön
 offline.footnote	Ladatut tiedostot aukeavat myös ilman yhteyttä.
@@ -928,10 +1019,6 @@ browse.clipboardCutMany	%lld kohdetta on valmiina siirrettäväksi
 menu.enclosingFolder	Sisältävä kansio
 common.more	Lisää
 openWith.print	Tulosta…
-menu.newWindow	Uusi ikkuna
-menu.newTab	Uusi välilehti
-browse.actionOpenInNewWindow	Avaa uudessa ikkunassa
-browse.actionOpenInNewTab	Avaa uudessa välilehdessä
 select.slideTipTitle	Valitse pyyhkäisemällä
 select.slideTipMessage	Pyyhkäise sormella sivuttain kohteiden yli valitaksesi useita kerralla.
 settings.rowAppearance	Ulkoasu
@@ -940,6 +1027,9 @@ appearance.light	Vaalea
 appearance.dark	Tumma
 browse.myFiles	Omat tiedostot
 browse.myFilesSubtitle	Näkyy vain sinulle
+browse.noValue	--
+browse.today	Tänään
+browse.yesterday	Eilen
 downloadQueue.navigationTitle	Latausjono
 downloadQueue.emptyList	Ei käynnissä olevia latauksia.
 downloadQueue.statusSaved	Tallennettu
@@ -954,6 +1044,8 @@ downloadQueue.bytesOf	%1$@ / %2$@
 downloadQueue.timeLeft	%@ jäljellä
 browse.sectionPersonal	Henkilökohtainen
 macSettings.addAccount	Lisää tili…
+macSettings.accountSettings	Tilin asetukset
+macSettings.switchAccountHeader	Vaihda tiliä
 macSettings.changePassword	Vaihda salasana…
 macSettings.signOut	Kirjaudu ulos…
 macSettings.switchAccount	Vaihda tähän tiliin
@@ -965,25 +1057,32 @@ macSettings.roleUser	Käyttäjä
 macSettings.status	Tila
 macSettings.statusSignedIn	Kirjauduttu sisään
 macSettings.cache	Välimuisti
+macSettings.cachedFiles	Välimuistin tiedostot
 macSettings.support	Ohje ja tuki…
 macSettings.permission	Käyttöoikeus
 macSettings.icon	Kuvake
 menu.go	Siirry
-menu.activity	Siirrot
 menu.showAll	Näytä kaikki
 uploads.notifyDone	Lähetykset valmiit
 uploads.notifyBody#one	%lld tiedosto lähetetty
 uploads.notifyBody#other	%lld tiedostoa lähetetty
+uploads.summary	%1$lld/%2$lld ladattu
+uploads.uploadMore	Lataa lisää tiedostoja
 downloadQueue.notifyDone	Lataukset valmiit
 fileInfo.rowSoftware	Ohjelmisto
 fileInfo.sectionVersions	Versiot
 fileInfo.versionsNone	Ei aiempia versioita
+fileInfo.versionsLoadFailed	Versioita ei voitu ladata. Tarkista yhteys ja yritä uudelleen.
 fileInfo.versionRestore	Palauta…
 fileInfo.restoreTitle	Palautetaanko tämä versio?
 fileInfo.restoreMessage	Tiedosto palautuu sellaiseksi kuin se oli %@. Sen nykyinen sisältö säilytetään versiona.
 fileInfo.restoreConfirm	Palauta
 fileInfo.sectionSharing	Jakaminen
 fileInfo.notShared	Ei jakolinkkejä
+fileInfo.createLink	Luo linkki
+fileInfo.newLink	Uusi linkki
+fileInfo.versionCurrent	Nykyinen
+fileInfo.quickFavorite	Suosikki
 fileInfo.versionActions	Version toiminnot
 fileInfo.versionDownload	Lataa…
 fileInfo.versionSaveCopy	Tallenna kopiona
@@ -1006,14 +1105,14 @@ menu.copyPath	Kopioi polku
 menu.recentFolders	Viimeisimmät kansiot
 menu.clearRecent	Tyhjennä valikko
 common.loading	Ladataan…
-browse.quickLookUnavailable	Pikakatselu ei ole käytettävissä tälle tiedostotyypille.
-browse.quickLookTooLarge	Tämä tiedosto on liian suuri pikakatseluun.
 menu.zoomIn	Lähennä
 menu.zoomOut	Loitonna
 menu.zoomToFit	Sovita ikkunaan
 menu.quitTransfersTitle	Lopetetaanko NextExplorer?
 menu.quitTransfersMessage	Lähetyksiä tai latauksia on yhä kesken. Lopettaminen nyt pysäyttää ne.
 menu.quitTransfersConfirm	Lopeta
+menu.toggleSidebar	Näytä tai kätke sivupalkki
+menu.hideInspector	Piilota tarkastaja
 media.play	Toista
 media.pause	Tauko
 media.position	Toiston kohta
@@ -1047,6 +1146,7 @@ login.addClientCertificate	Lisää varmenne
 login.manageClientCertificate	Hallinnoi varmennetta
 settings.clientCertificate	Asiakasvarmenne
 settings.clientCertificateNone	Ei mitään
+login.clientCertificateAdded	Varmenne lisätty
 login.usingClientCertificate	Käytetään asiakasvarmennetta %@
 login.changeClientCertificate	Vaihda
 login.ssoClientCertificateNote	Kertakirjautuminen avautuu Safarissa, joka ei voi käyttää tämän sovelluksen asiakasvarmennetta. Kirjaudu salasanallasi tai asenna varmenne tälle laitteelle käyttääksesi kertakirjautumista.
@@ -1130,17 +1230,24 @@ trashSettings.environmentNote	Oletusarvot tulevat muuttujista TRASH_ENABLED, TRA
 trashSettings.versionsEnvironmentNote	Oletusarvot tulevat muuttujista VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE ja VERSIONS_SESSION_CHECKPOINT_MINUTES.
 versionedFiles.refresh	Päivitä
 browse.actionAvailableOffline	Saatavilla offline-tilassa
+browse.actionKeepOffline	Pidä offline-tilassa
 browse.actionSaveToDevice	Tallenna laitteelle
 previewToolbar.saveToDevice	Tallenna laitteelle
 downloadQueue.savedToPhotos	Tallennettu Kuviin
 downloadQueue.savedToDevice	Tallennettu laitteellesi
 downloadQueue.photosAccessDenied	Salli pääsy Kuviin Asetuksissa, jotta voit tallentaa kuvia ja videoita.
 downloadQueue.photosSaveFailed	Tätä ei voitu lisätä Kuviin.
+downloadQueue.summary	%1$lld/%2$lld tallennettu
 tab.offline	Offline
 offline.sectionSavedEarlier	Aiemmin tallennetut
 offline.newFilesBadge	Uusia tiedostoja saatavilla offline-tilassa
 search.onDevice	Laitteella
 search.remote	Etänä
+search.inOtherFolders	Muissa kansioissa
+search.volumes	Taltiot
+search.noMatchesAnywhere	Ei tuloksia mistään haulle ”%@”.
+search.nothingInThisFolder	Tässä kansiossa mikään ei ole nimeltään tai sisällä ”%@”.
+search.showAllEverywhere	Näytä kaikki tulokset kaikkialta
 offline.tabEmpty	Mitään ei ole vielä saatavilla offline-tilassa. Valitse tiedostolle tai kansiolle “Saatavilla offline-tilassa”.
 offline.removeItemTitle	Poistetaanko “%@” offline-saatavista?
 offline.removeItemsTitle	Poistetaanko %lld kohdetta offline-saatavista?
@@ -1158,7 +1265,10 @@ shareUpload.nameLabel	Tiedostonimi
 shareUpload.namesLabel	Tiedostonimet
 shareUpload.nameHint	Nimi, jolla tiedosto ladataan. Tiedostopääte pysyy samana.
 spotlight.placeholder	Hae tiedostoja ja kansioita
+spotlight.hintMove	Siirry
+spotlight.hintOpen	Avaa
 trash.title	Roskakori
+trash.searchPrompt	Hae roskakorista
 trash.moveToTrash	Siirrä roskakoriin
 trash.deletePermanently	Poista pysyvästi
 trash.deleteMessage#one	Se siirtyy roskakoriin, joka säilyttää poistettuja kohteita %lld päivän, jotta ne voi palauttaa.
@@ -1198,6 +1308,7 @@ trash.deletedByUnknown	Tuntematon
 trash.deletedBy	Poistaja: %@
 trash.restore	Palauta
 trash.restoreTo	Palauta kohteeseen…
+trash.restoreToTitle	Palauta kohteeseen
 trash.restoreHere	Palauta tähän
 trash.restoreFolder	Palauta koko kansio
 trash.openLocation	Avaa alkuperäinen sijainti
@@ -1252,15 +1363,39 @@ trash.columnDeletedOn	Poistettu
 trash.columnRemoved	Poistetaan
 emptyState.dropHintFiles	Voit myös vetää tiedostoja tähän Tiedostot- tai Kuvat-apista.
 emptyState.dropHintFinder	Voit myös vetää tiedostoja tähän Finderista.
+login.stepServer	Palvelin
+login.stepLogIn	Kirjaudu sisään
+login.stepCode	Koodi
+apiTokens.badgeExpired	Vanhentunut
+common.decrease	Vähennä
+common.increase	Lisää
+common.moreInfo	Lisätietoja
+common.retryFailed	Yritä epäonnistuneita uudelleen
+common.clearFinished	Tyhjennä valmiit
+versionedFiles.pathHeader	Polku
+versionedFiles.versionsHeader	Versiot
+fileInfo.sectionSelected	Valitut
+fileInfo.selectionFootnote	Jakaminen, versiot ja oikeudet näytetään, kun yksi kohde on valittuna.
+fileInfo.moreSelected	%lld lisää
+fileInfo.dateRange	%1$@ – %2$@
+browse.folderCount#one	%lld kansio
+browse.folderCount#other	%lld kansiota
+browse.fileCount#one	%lld tiedosto
+browse.fileCount#other	%lld tiedostoa
+browse.contentSummary	%1$@, %2$@
 settings.rowDefaultSort	Oletuslajittelu
 settings.rowSortOrder	Järjestys
-settings.defaultSortFooter	Kansiot, joita et ole lajitellut, avautuvat tässä järjestyksessä. Lajittelemasi kansio säilyttää oman järjestyksensä kaikilla tähän palvelimeen kirjautuneilla laitteilla.
+settings.defaultSortFooter	Kansiot, joita et ole lajitellut, avautuvat tässä järjestyksessä.\nLajittelemasi kansio säilyttää oman järjestyksensä kaikilla tähän palvelimeen kirjautuneilla laitteilla.
 settings.sectionSecurity	Suojaus
 settings.rowRequireSignIn	Vaadi kirjautuminen
 lock.title	NextExplorer on lukittu
 lock.subtitle	Kirjaudu uudelleen avataksesi tiedostosi.
 lock.signIn	Kirjaudu
 lock.otherAccount	Tämä on eri tili. Kirjaudu tilillä %@ avataksesi lukituksen tai kirjaudu ulos.
+lock.status	Lukittu
+lockedSettings.note	%@ on lukittu. Tilin ja palvelimen asetukset palaavat, kun kirjaudut uudelleen.
+lockedSettings.showLockScreen	Näytä lukitusnäyttö
+lockedSettings.accountFooter	Tämä tili on lukittu ja sen istunto on päättynyt. Kirjaudu uudelleen lukitusnäytöstä nähdäksesi sen ja palvelimen asetukset.
 requireSignIn.footer	Kun poistut sovelluksesta, tili lukitaan ja sen istunto päättyy. Lukituksen avaaminen vaatii uuden kirjautumisen, suojausavaimella jos kirjautumisesi sitä pyytää.
 requireSignIn.sectionLock	Lukitse
 requireSignIn.appStart	Kun sovellus käynnistyy
@@ -1273,6 +1408,50 @@ requireSignIn.keepOfflineFilesFooter	Kun tämä on pois päältä, lukitus poist
 shareUpload.locked	NextExplorer on lukittu. Avaa sovellus, kirjaudu uudelleen ja jaa sitten uudelleen.
 requireSignIn.navigationTitle	Vaadi kirjautuminen
 requireSignIn.toggle	Vaadi kirjautuminen
+
+# Mac empty state guides.
+emptyGuide.goToBrowse	Siirry Selaa-näkymään
+emptyGuide.favoritesTitle	Kansiot yhden klikkauksen päässä
+emptyGuide.favoritesBody	Napsauta kansiota hiiren oikealla painikkeella Selaa-näkymässä ja valitse ”%1$@”.\nSe näkyy täällä, ja ”%2$@” antaa sille oman nimen, värin ja kuvakkeen.
+emptyGuide.favoritesBodyTouch	Paina pitkään kansiota Selaa-näkymässä ja valitse ”%1$@”.\nSe näkyy täällä, ja ”%2$@” antaa sille oman nimen, värin ja kuvakkeen.
+emptyGuide.sharedTitle	Jaa linkillä
+emptyGuide.sharedBody	Napsauta tiedostoa tai kansiota hiiren oikealla painikkeella Selaa-näkymässä ja valitse ”%@”.\nLinkki näkyy täällä, ja siinä kerrotaan, kuka voi avata sen ja mihin asti.
+emptyGuide.sharedBodyTouch	Paina pitkään tiedostoa tai kansiota Selaa-näkymässä ja valitse ”%@”.\nLinkki näkyy täällä, ja siinä kerrotaan, kuka voi avata sen ja mihin asti.
+emptyGuide.sharedWithMeTitle	Kanssasi ei ole vielä jaettu mitään
+emptyGuide.offlineTitle	Pidä tiedostot tällä Macilla
+emptyGuide.offlineTitleDevice	Pidä tiedostot tällä laitteella
+emptyGuide.offlineBody	Napsauta mitä tahansa tiedostoa tai kansiota hiiren oikealla painikkeella Selaa-näkymässä ja valitse ”%@”.\nKansiot saavat uudet tiedostot aina, kun sovellus synkronoi.\n\nLadatut tiedostot aukeavat myös ilman yhteyttä.
+emptyGuide.offlineBodyTouch	Paina pitkään mitä tahansa tiedostoa tai kansiota Selaa-näkymässä ja valitse ”%@”.\nKansiot saavat uudet tiedostot aina, kun sovellus synkronoi.\n\nLadatut tiedostot aukeavat myös ilman yhteyttä.
+emptyGuide.accessRulesTitle	Ei vielä kansiosääntöjä
+emptyGuide.accessRulesReadOnly	%@ sallii kansion avaamisen mutta ei sen sisällön muuttamista.
+emptyGuide.accessRulesHidden	%@ poistaa kansion kaikista luetteloista ja hauista.
+emptyGuide.readOnlyTitle	Tämä kansio on vain luku
+emptyGuide.readOnlyOpen	Tänne lisätyt tiedostot voit avata ja ladata.
+emptyGuide.readOnlyOpenOnly	Tänne lisätyt tiedostot voit avata.
+emptyGuide.readOnlyLocked	Lataaminen palvelimelle, uudet kansiot, uudelleennimeäminen ja poistaminen eivät ole sinulle käytössä täällä.
+emptyGuide.openAccessRules	Avaa %@
+settings.groupTheme	Teema
+settings.sectionFiles	Tiedostot
+settings.groupFileLists	Tiedostoluettelot
+settings.groupPreviews	Esikatselut
+emptyGuide.trashTitle	Roskakori on tyhjä
+emptyGuide.trashRestore	Palauta vie kohteen takaisin paikalleen tai valitsemaasi kansioon.
+emptyGuide.trashShareLinks	Jakolinkit lakkaavat toimimasta, kun tiedosto on täällä.\nPalautus voi tuoda ne takaisin.
+emptyGuide.browseDropTitle	Pudota tiedostot tähän ladataksesi ne
+emptyGuide.browseRootUnassignedTitle	Taltioita ei ole määritetty.
+emptyGuide.browseRootUnassignedBody	Ylläpitäjä määrittää taltiot sinulle.\nLinkit, joita muut jakavat kanssasi, ovat Jaetut-näkymässä.
+emptyGuide.goToShared	Siirry Jaetut-näkymään
+emptyGuide.browseRootNoVolumesTitle	Palvelimella ei ole taltioita
+emptyGuide.browseRootVolumeFolders	Jokainen palvelimen taltiohakemiston kansio näkyy täällä taltiona.
+emptyGuide.browseRootAddFolder	Lisää kansio sinne palvelimelle ja valitse sitten Päivitä.
+common.minimize	Pienennä
+emptyGuide.folderMissingTitle	Tätä kansiota ei ole täällä
+emptyGuide.folderMissingBody	Se on ehkä siirretty, nimetty uudelleen tai poistettu, tai sinulla ei ole siihen käyttöoikeutta.
+emptyGuide.serverProblemTitle	Palvelimella ilmeni ongelma
+emptyGuide.serverProblemBody	Kansiota ei voitu avata juuri nyt. Palvelin voi olla kiireinen tai käynnistymässä uudelleen, joten uusi yritys yleensä onnistuu.
+emptyGuide.goBack	Takaisin
+emptyGuide.errorCode	Virhe %lld
+browse.serverProblemFooter	Palvelimella ilmeni ongelma.
 settings.sectionFolders	Kansiot
 browse.actionOpenAtLaunch	Avaa käynnistyksessä
 browse.actionStopOpeningAtLaunch	Älä avaa käynnistyksessä

@@ -25,11 +25,14 @@ extension BrowseFeature {
             return openUploadReview(source, state: &state)
 
         case let .searchResultEnclosingFolderTapped(result):
+            let reveal = Effect<Action>.send(.delegate(.revealInFolder(
+                path: result.path,
+                title: result.enclosingFolderTitle,
+                itemID: result.id
+            )))
+            guard result.path == state.directoryPath else { return reveal }
             state.searchQuery = ""
-            return .merge(
-                search(&state),
-                .send(.delegate(.openPath(path: result.path, title: result.enclosingFolderTitle)))
-            )
+            return .merge(search(&state), reveal)
 
         #if os(macOS)
             case let .reviewUpload(source):
@@ -38,9 +41,7 @@ extension BrowseFeature {
         #endif
 
         case let .itemsDroppedFromOtherWindow(dropped, destination):
-            // The source folder lives in another window, so the backend enforces its canDelete. This window
-            // is the destination: canWrite is the client side guard, as the web client's paste check.
-            guard state.access?.canWrite ?? false else { return .none }
+            guard state.access?.canReceive(dropped) ?? false else { return .none }
             // Not where they already are, and never into themselves or their own subfolders.
             let items = dropped.filter { item in
                 item.path != destination && item.id != destination && !destination.hasPrefix(item.id + "/")
@@ -61,9 +62,7 @@ extension BrowseFeature {
                 state.fileActionErrorMessage = L10n.Uploads.stagingFailed
                 return .none
             }
-            return .send(.delegate(.uploadRequested(files.map {
-                PendingUpload(id: $0.id, fileURL: $0.fileURL, fileName: $0.fileName, destination: destination)
-            })))
+            return requestUploads(files, destination: destination, serverURL: state.serverURL)
 
         case let .receiveSharedFiles(urls):
             guard !urls.isEmpty else { return .none }
@@ -89,9 +88,7 @@ extension BrowseFeature {
         case let .uploadReview(.presented(.delegate(.confirmed(files, destination)))):
             state.uploadReview = nil
             guard !files.isEmpty, !destination.isEmpty else { return .none }
-            return .send(.delegate(.uploadRequested(files.map {
-                PendingUpload(id: $0.id, fileURL: $0.fileURL, fileName: $0.fileName, destination: destination)
-            })))
+            return requestUploads(Array(files), destination: destination, serverURL: state.serverURL)
 
         case .uploadReview(.presented(.delegate(.cancelled))):
             // Discard whatever staging already copied: those files are never uploaded now.
@@ -105,17 +102,38 @@ extension BrowseFeature {
             return .none
 
         case let .copyTapped(item):
+            guard state.actions(for: item).canCopy else { return .none }
             state.$clipboard.withLock { $0 = FileClipboard(items: [item], operation: .copy) }
             state.clipboardStagedMessage = L10n.Browse.clipboardCopiedOne(item.name)
             return .none
 
         case let .moveTapped(item):
+            guard state.actions(for: item).canMove else { return .none }
             state.destinationPicker = DestinationPickerFeature.State(serverURL: state.serverURL, items: [item])
+            return .none
+
+        case let .copyToTapped(item):
+            guard state.actions(for: item).canCopy else { return .none }
+            state.destinationPicker = DestinationPickerFeature.State(
+                serverURL: state.serverURL,
+                items: [item],
+                isCopy: true
+            )
+            return .none
+
+        case .copySelectionToTapped:
+            let items = state.selectedItems
+            guard state.actions(for: items).canCopy else { return .none }
+            state.destinationPicker = DestinationPickerFeature.State(
+                serverURL: state.serverURL,
+                items: items,
+                isCopy: true
+            )
             return .none
 
         case .bulkCopyTapped:
             let items = state.selectedItems
-            guard !items.isEmpty else { return .none }
+            guard state.actions(for: items).canCopy else { return .none }
             state.$clipboard.withLock { $0 = FileClipboard(items: items, operation: .copy) }
             state.clipboardStagedMessage = items.count == 1
                 ? L10n.Browse.clipboardCopiedOne(items[0].name)
@@ -126,10 +144,9 @@ extension BrowseFeature {
 
         case .bulkMoveTapped:
             let items = state.selectedItems
-            guard !items.isEmpty else { return .none }
+            guard state.actions(for: items).canMove else { return .none }
             state.destinationPicker = DestinationPickerFeature.State(serverURL: state.serverURL, items: items)
-            state.isSelecting = false
-            state.selectedItemIDs = []
+            leaveSelectMode(&state)
             return .none
 
         case .clipboardCleared:
@@ -137,27 +154,32 @@ extension BrowseFeature {
             return .none
 
         case let .pasteTapped(keepItemsAfterCopy):
-            return paste(&state, keepItemsAfterCopy: keepItemsAfterCopy)
+            return paste(&state, into: state.directoryPath, keepItemsAfterCopy: keepItemsAfterCopy)
+
+        case let .pasteIntoTapped(folder, keepItemsAfterCopy):
+            guard folder.isDirectory, state.items[id: folder.id] != nil else { return .none }
+            return paste(&state, into: folder.id, keepItemsAfterCopy: keepItemsAfterCopy)
 
         case let .tableSelectionChanged(ids):
             guard !state.isSelecting else { return .none }
             state.selectedItemIDs = ids
-            // An open inspector follows the selection to the newly picked row.
-            guard state.infoItem != nil, ids.count == 1,
-                  let item = state.selectedItems.first, item.id != state.infoItem?.id
-            else { return .none }
-            return loadInfo(&state, item: item, settle: Constants.inspectorFollowDelay)
+            return .none
 
         case let .revealItemShown(id):
-            guard state.revealItemID == id, let item = state.items[id: id] else { return .none }
-            state.revealItemID = nil
+            guard let reveal = state.reveal, reveal.itemID == id, let item = state.items[id: id] else { return .none }
+            state.reveal = nil
             state.scrollTargetID = id
+            guard case .open = reveal else { return .send(.tableSelectionChanged([id])) }
             // Its folder first, then the file itself, as a double click on its row would.
             return .concatenate(.send(.tableSelectionChanged([id])), .send(.rowTapped(item)))
 
+        case .scrollTargetShown:
+            state.scrollTargetID = nil
+            return .none
+
         case .copySelectionTapped:
             let items = state.selectedItems
-            guard !items.isEmpty else { return .none }
+            guard state.actions(for: items).canCopy else { return .none }
             state.$clipboard.withLock { $0 = FileClipboard(items: items, operation: .copy) }
             state.clipboardStagedMessage = items.count == 1
                 ? L10n.Browse.clipboardCopiedOne(items[0].name)
@@ -166,7 +188,7 @@ extension BrowseFeature {
 
         case .cutSelectionTapped:
             let items = state.selectedItems
-            guard !items.isEmpty, state.access?.canDelete ?? false else { return .none }
+            guard state.actions(for: items).canMove else { return .none }
             state.$clipboard.withLock { $0 = FileClipboard(items: items, operation: .move) }
             state.clipboardStagedMessage = items.count == 1
                 ? L10n.Browse.clipboardCutOne(items[0].name)
@@ -181,7 +203,8 @@ extension BrowseFeature {
             if entry.isRedoable {
                 state.$redoStack.withLock { $0.record(entry) }
             }
-            return .send(.delegate(.directoryContentsChanged))
+            state.selectChanged(entry, isUndone: true)
+            return contentsChanged(by: entry)
 
         case .redoTapped:
             return redo(&state)
@@ -189,7 +212,8 @@ extension BrowseFeature {
         case let .redoResponse(.success(entry)):
             state.isPerformingFileAction = false
             state.$undoStack.withLock { $0.record(entry) }
-            return .send(.delegate(.directoryContentsChanged))
+            state.selectChanged(entry, isUndone: false)
+            return contentsChanged(by: entry)
 
         case let .undoResponse(.failure(error)), let .redoResponse(.failure(error)):
             state.isPerformingFileAction = false
@@ -198,7 +222,7 @@ extension BrowseFeature {
 
         case .duplicateSelectionTapped:
             let items = state.selectedItems
-            guard !items.isEmpty, !state.directoryPath.isEmpty, state.access?.canWrite ?? false else { return .none }
+            guard state.actions(for: items).canDuplicate else { return .none }
             return performTransfer(&state, retry: TransferRetry(
                 items: items,
                 destination: state.directoryPath,
@@ -209,12 +233,12 @@ extension BrowseFeature {
 
         case .deleteSelectionTapped:
             let items = state.selectedItems
-            guard !items.isEmpty, state.access?.canDelete ?? false else { return .none }
+            guard state.actions(for: items).canDelete else { return .none }
             return items.count == 1 ? .send(.deleteTapped(items[0])) : .send(.bulkDeleteTapped)
 
         case .renameSelectionTapped:
             let items = state.selectedItems
-            guard items.count == 1, state.access?.canWrite ?? false else { return .none }
+            guard state.actions(for: items).canRename else { return .none }
             return .send(.renameTapped(items[0]))
 
         case let .itemsDroppedOnFolder(ids, folder):
@@ -230,20 +254,30 @@ extension BrowseFeature {
             ))
 
         case .infoSelectionTapped:
+            let items = state.selectedItems
+            #if os(macOS)
+                guard !state.directoryPath.isEmpty else { return .none }
+                if items.count > 1 {
+                    return state.isInfoShowingSelection ? .send(.infoDismissed) : showSelectionInfo(&state)
+                }
+            #endif
+            guard let item = items.count == 1 ? items.first : items.isEmpty ? state.folderItem(now: date.now) : nil
+            else { return .none }
             // ⌘I toggles: pressing it again for the item already shown closes the inspector.
-            if state.infoItem != nil, state.infoItem?.id == state.selectedItems.first?.id {
+            if state.infoItem?.id == item.id {
                 return .send(.infoDismissed)
             }
-            let items = state.selectedItems
-            guard items.count == 1 else { return .none }
-            return .send(.infoTapped(items[0]))
+            return .send(.infoTapped(item))
 
         case let .destinationPicker(.presented(.delegate(.confirmed(destination)))):
             guard let picker = state.destinationPicker else { return .none }
             let items = picker.items
             state.destinationPicker = nil
             return runTransfer(&state, retry: TransferRetry(
-                items: items, destination: destination, operation: .move, shouldClearClipboard: false
+                items: items,
+                destination: destination,
+                operation: picker.purpose == .copy ? .copy : .move,
+                shouldClearClipboard: false
             ))
 
         case .destinationPicker(.presented(.delegate(.cancelled))):
@@ -298,7 +332,7 @@ extension BrowseFeature {
             state.transferProgress = nil
             state.pendingTransferRetry = nil
             // The server stops where it was: what it already copied or moved stays, so read the folder again.
-            return .merge(.cancel(id: CancelID.transfer), load(&state))
+            return .merge(.cancel(id: state.cancelID(.transfer)), load(&state))
 
         case let .transferResponse(.success(outcome)):
             let sources = state.pendingTransferRetry?.items ?? []
@@ -309,10 +343,23 @@ extension BrowseFeature {
             if outcome.shouldClearClipboard {
                 state.$clipboard.withLock { $0 = nil }
             }
-            state.transferSuccessMessage = Self.transferSuccessMessage(for: outcome)
+            #if os(macOS)
+                let isLandingOnScreen = Self.trimmedPath(outcome.result.destination) == state.directoryPath
+            #elseif os(iOS)
+                let isLandingOnScreen = false
+            #endif
+            if !isLandingOnScreen {
+                state.transferSuccessMessage = Self.transferSuccessMessage(for: outcome)
+            }
+            let movedFavorites = outcome.operation == .move
+                ? sources.map { repointFavorites(&state, from: $0.id, to: nil) }.contains(true)
+                : false
             applyTransfer(&state, outcome: outcome, sources: sources)
             awaitArrivals(&state, from: outcome.result)
-            return .send(.delegate(.directoryContentsChanged))
+            return .merge(
+                .send(.delegate(.directoryContentsChanged)),
+                movedFavorites ? .send(.delegate(.favoritesChanged)) : .none
+            )
 
         case let .transferResponse(.failure(error)):
             state.isPerformingFileAction = false
@@ -323,5 +370,60 @@ extension BrowseFeature {
         default:
             return .none
         }
+    }
+}
+
+extension BrowseFeature {
+    func contentsChanged(by entry: FileUndoEntry) -> Effect<Action> {
+        .merge(
+            .send(.delegate(.directoryContentsChanged)),
+            entry.isFolderRelocation ? .send(.delegate(.favoritesChanged)) : .none
+        )
+    }
+}
+
+extension FileUndoEntry {
+    var isTrashing: Bool {
+        if case .trashed = kind {
+            true
+        } else {
+            false
+        }
+    }
+
+    var isFolderRelocation: Bool {
+        switch kind {
+        case let .moved(items): items.contains { $0.item.isDirectory }
+        case let .renamed(item, _): item.isDirectory
+        case let .trashed(items): items.contains { $0.item.isDirectory }
+        case .created, .madeNew: false
+        }
+    }
+}
+
+extension BrowseFeature.State {
+    mutating func selectChanged(_ entry: FileUndoEntry, isUndone: Bool) {
+        switch entry.kind {
+        case let .renamed(item, previousName) where item.path == directoryPath:
+            reveal = .select(isUndone ? item.changing(name: previousName).id : item.id)
+        case let .trashed(items) where isUndone:
+            if let restored = items.first(where: { $0.item.path == directoryPath }) {
+                reveal = .select(restored.item.id)
+            }
+        default:
+            break
+        }
+    }
+
+    func folderItem(now: Date) -> FileItem? {
+        let parts = directoryPath.split(separator: "/").map(String.init)
+        guard let name = parts.last else { return nil }
+        return FileItem(
+            name: name,
+            path: parts.dropLast().joined(separator: "/"),
+            dateModified: now,
+            size: 0,
+            kind: FileItem.directoryKind
+        )
     }
 }

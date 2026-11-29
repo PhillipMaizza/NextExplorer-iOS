@@ -1,7 +1,7 @@
 import Foundation
 
 struct TransferQueueRow: Identifiable {
-    enum Status {
+    enum Status: Equatable {
         case waiting
         case running(progress: Double?, detail: String?)
         case done(String)
@@ -11,4 +11,11 @@ struct TransferQueueRow: Identifiable {
     let id: UUID
     let name: String
     let status: Status
+    var subtitle: String?
+}
+
+struct TransferQueueSummary {
+    let done: String
+    let failure: String?
+    let timeLeft: String?
 }

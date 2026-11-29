@@ -9,6 +9,10 @@
         static let locationColumnMinWidth: CGFloat = 200
     }
 
+    private enum Column {
+        case location
+    }
+
     /// Favorites as a Mac table, matching Browse's: name and location columns, double click to
     /// open, the favorite actions on right click, Delete to remove and drag to reorder. The
     /// selection is the table's own; there is no select mode on the Mac.
@@ -17,36 +21,49 @@
         let favorites: [Favorite]
 
         @State private var selection: Set<Favorite.ID> = []
+        @State private var sortOrder: [KeyPathComparator<Favorite>] = []
         @FocusState private var isFocused: Bool
+        @State private var isPeeking = false
+        @State private var width: CGFloat = .zero
+
+        private var showsLocation: Bool {
+            MacTableColumnFit(
+                width: width,
+                nameWidth: MacBrowseTableMetrics.nameColumnMinWidth,
+                spacing: MacTableMetrics.columnSpacing,
+                byPriority: [(Column.location, Metrics.locationColumnMinWidth)]
+            )
+            .shows(.location)
+        }
+
+        private var displayed: [Favorite] {
+            sortOrder.isEmpty ? favorites : favorites.sorted(using: sortOrder)
+        }
 
         var body: some View {
-            Table(of: Favorite.self, selection: $selection) {
-                TableColumn(L10n.Sort.name) { favorite in
+            Table(of: Favorite.self, selection: $selection, sortOrder: $sortOrder) {
+                TableColumn(L10n.Sort.name, value: \.displayName) { favorite in
                     HStack(spacing: .space8) {
-                        MacTableFolderIcon(
-                            image: FavoriteIcon.symbol(for: favorite.icon),
-                            tint: FavoriteColor.resolve(favorite.color) ?? Color.accent,
-                            isFilled: FavoriteIcon.isFilled(favorite.icon)
-                        )
-                        // Decorative: a symbol's own name ("star", "house") is not the favorite's.
-                        .accessibilityHidden(true)
+                        MacFavoriteTile(favorite: favorite)
                         Text(favorite.displayName).lineLimit(1).truncationMode(.middle)
                         if store.offlineFavoriteIDs.contains(favorite.id) {
                             MacTableBadge(image: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
                         }
                     }
-                    .padding(.vertical, MacBrowseTableMetrics.rowVerticalPadding)
+                    .macBoardTableCell()
                 }
                 .width(min: MacBrowseTableMetrics.nameColumnMinWidth)
-                TableColumn(L10n.FileInfo.rowLocation) { favorite in
-                    Text(favorite.path)
-                        .lineLimit(1)
-                        .truncationMode(.head)
-                        .foregroundStyle(.secondary)
+                if showsLocation {
+                    TableColumn(L10n.FileInfo.rowLocation, value: \.path) { favorite in
+                        Text(MacInspectorLocation.trail(parent: (favorite.path as NSString).deletingLastPathComponent))
+                            .lineLimit(1)
+                            .truncationMode(.head)
+                            .foregroundStyle(.secondary)
+                    }
+                    .width(min: Metrics.locationColumnMinWidth)
                 }
-                .width(min: Metrics.locationColumnMinWidth)
             } rows: {
-                ForEach(favorites) { favorite in
+                ForEach(displayed) { favorite in
                     // The app's own private drag type: a plain string would drop the id as text
                     // into other apps, and accept any text dragged in.
                     TableRow(favorite)
@@ -55,6 +72,7 @@
                             origin: .current(serverURL: store.serverURL, scope: store.cacheScope)
                         ))
                         .dropDestination(for: ServerItemReference.self) { references in
+                            guard sortOrder.isEmpty else { return }
                             let receiver = DragOrigin.current(serverURL: store.serverURL, scope: store.cacheScope)
                             move(references.first { $0.origin == receiver }?.id, onto: favorite.id)
                         }
@@ -66,25 +84,51 @@
                         .labelStyle(.titleAndIcon)
                 }
             } primaryAction: { ids in
-                if ids.count == 1, let favorite = favorite(for: ids.first) {
-                    store.send(.rowTapped(favorite))
-                }
+                open(ids)
             }
-            .scrollContentBackground(.hidden)
-            .alternatingRowBackgrounds(.disabled)
+            .macOpenShortcut(isEnabled: isFocused) { open(selection) }
+            .macBoardTable(showsHeaders: !favorites.isEmpty)
+            .macBrowseTableWidth($width)
             // The table's scroll view otherwise draws its header material up under the pinned title.
             .clipped()
             .focused($isFocused)
             .focusEffectDisabled()
-            .onAppear { isFocused = true }
+            .focusedWhenOnTop($isFocused)
             .onKeyPress(.return) {
                 guard selection.count == 1, let favorite = favorite(for: selection.first) else { return .ignored }
                 store.send(.rowTapped(favorite))
                 return .handled
             }
             .onDeleteCommand(perform: removeSelection)
+            .modifier(MacItemPeek(
+                item: favorite(for: selection.first).map { $0.fileItem(modified: FileItem.unknownDate) },
+                items: displayed.map { $0.fileItem(modified: FileItem.unknownDate) },
+                isPeeking: $isPeeking,
+                serverURL: store.serverURL,
+                shouldShowThumbnails: store.preferences.shouldShowThumbnails,
+                showsHiddenFiles: store.shouldShowHiddenFiles,
+                onSelect: { item in
+                    selection = Set(favorites.filter { $0.path == item.id }.map(\.id))
+                },
+                onOpen: { item in
+                    guard let favorite = favorites.first(where: { $0.path == item.id }) else { return }
+                    store.send(.rowTapped(favorite))
+                },
+                showsMore: false,
+                isListFocused: $isFocused,
+                more: { _ in EmptyView() }
+            ))
             .onChange(of: favorites.map(\.id)) { _, ids in
                 selection.formIntersection(ids)
+            }
+            .onChange(of: selection) { _, ids in
+                store.send(.tableSelectionChanged(ids))
+            }
+        }
+
+        private func open(_ ids: Set<Favorite.ID>) {
+            if ids.count == 1, let favorite = favorite(for: ids.first) {
+                store.send(.rowTapped(favorite))
             }
         }
 
@@ -127,28 +171,7 @@
                     serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
                 )
             ) { FavoritesFeature() },
-            favorites: [
-                Favorite(
-                    id: "1",
-                    path: "/Documents/Projects",
-                    label: "Projects",
-                    icon: "folder",
-                    color: nil,
-                    position: 0,
-                    createdAt: Date(),
-                    updatedAt: Date()
-                ),
-                Favorite(
-                    id: "2",
-                    path: "/Photos/2026",
-                    label: nil,
-                    icon: "star",
-                    color: "blue",
-                    position: 1,
-                    createdAt: Date(),
-                    updatedAt: Date()
-                ),
-            ]
+            favorites: MacFavoritePreviewData.favorites
         )
         .previewCanvas(.table)
     }

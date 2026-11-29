@@ -46,7 +46,13 @@ struct SharedFeatureItemsTests {
         )
     }
 
-    private func withMe(_ id: String, owner: String, name: String, age: TimeInterval = 0) -> Share {
+    private func withMe(
+        _ id: String,
+        owner: String,
+        name: String,
+        label: String? = nil,
+        age: TimeInterval = 0
+    ) -> Share {
         Share(
             id: id,
             shareToken: "tok\(id)",
@@ -56,6 +62,7 @@ struct SharedFeatureItemsTests {
             accessMode: .readonly,
             sharingType: .users,
             hasPassword: false,
+            label: label,
             createdAt: MockDate.date.addingTimeInterval(age),
             updatedAt: MockDate.date
         )
@@ -111,6 +118,27 @@ struct SharedFeatureItemsTests {
         #expect(items[0].badges[0].people == [SharedFeature.Person(id: "u1", name: "Anna Moreau")])
         #expect(items[1].badges[0].people[0].name == state().sharedByLabel(for: second))
         #expect(items.allSatisfy { $0.location == nil })
+    }
+
+    @Test("A received share is titled by its owner's label, as the web names it, and keeps its file name")
+    func withMeTitlesAShareByItsLabel() throws {
+        let labelled = withMe("w1", owner: "u1", name: "Report.pdf", label: "Night notes")
+        let plain = withMe("w2", owner: "u1", name: "Notes.txt")
+
+        let items = state(withMe: [labelled, plain]).items(for: .withMe)
+        let titled = try #require(items.first { $0.id == "w1" })
+        let untitled = try #require(items.first { $0.id == "w2" })
+        #expect(titled.title == "Night notes")
+        #expect(titled.name == "Report.pdf")
+        #expect(untitled.title == "Notes.txt")
+    }
+
+    @Test("Searching With me finds a labelled share by its file or folder name too, as the web does")
+    func withMeSearchFindsALabelledShareByItsName() {
+        var searched = state(withMe: [withMe("w1", owner: "u1", name: "QA Night", label: "Night notes")])
+        searched.searchQuery = "QA Night"
+
+        #expect(searched.displayedShares(for: .withMe).map(\.id) == ["w1"])
     }
 
     @Test

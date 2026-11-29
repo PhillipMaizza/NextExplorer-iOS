@@ -8,7 +8,6 @@ common.remove	移除
 common.clear	清除
 common.done	完成
 common.openSettings	打開設定
-common.logOut	登出
 common.close	關閉
 common.back	返回
 common.share	分享
@@ -68,6 +67,16 @@ browse.actionPermissions	權限
 browse.actionRename	重新命名
 browse.actionRefreshSize	重新整理大小
 browse.actionExtract	解壓縮
+browse.actionExtractHere	解壓縮至此處
+browse.actionVersions	版本
+browse.actionShowAllVersions	顯示所有版本…
+browse.downloadAsTitle	將 %lld 個項目下載為
+browse.downloadOneArchive	一個壓縮檔
+browse.downloadSeparateFiles	個別檔案
+browse.downloadSeparateFilesHint	每個資料夾各自成為一個 ZIP。
+browse.downloadSaveTo	儲存到
+browse.downloadToFilesApp	檔案
+browse.downloadToShareSheet	分享…
 browse.actionCompress	壓縮
 browse.actionDownload	下載
 browse.actionAddToFavorites	加入喜好項目
@@ -92,19 +101,36 @@ browse.searchNoMatchesInFolder	沒有「%@」的結果。
 browse.searchEverywhere	在所有位置搜尋
 browse.searchFailed	無法搜尋。請檢查連線後重試。
 browse.progressExtracting	正在解壓縮…
+browse.archivePasswordTitle	需要密碼
+browse.archivePasswordMessage	此壓縮檔受密碼保護。請輸入密碼以解壓縮。
+browse.archivePasswordPlaceholder	壓縮檔密碼
+browse.archivePasswordInvalid	密碼不正確，或壓縮檔已損毀。
 browse.progressCompressing	正在壓縮…
 browse.offlineBannerDetail	正在顯示來自 %@ 的已儲存副本
 browse.actionCopy	拷貝
-browse.destinationPickerMoveTitle	移動到…
+browse.destinationPickerMoveTitle	移動到
 browse.destinationPickerConfirmMove	移動到此處
+browse.destinationPickerCopyTitle	拷貝到
+browse.destinationPickerConfirmCopy	拷貝到此處
+browse.actionMoveTo	移動到…
+browse.actionCopyTo	拷貝到…
 browse.destinationPickerNoFolders	此處沒有檔案夾
 browse.destinationPickerLoadFailed	無法載入檔案夾。
 browse.destinationPickerRecent	最近使用
 browse.destinationPickerReplaceTitle	要取代哪個檔案？
+browse.destinationPickerMoveItems#other	移動 %lld 個項目
+browse.destinationPickerCopyItems#other	拷貝 %lld 個項目
+browse.destinationPickerLocations	位置
+browse.destinationPickerInto	到 %@
+browse.destinationPickerAlreadyThere	已在 %@ 中
+browse.destinationPickerIntoItself	檔案夾無法放入其自身
+browse.destinationPickerNoRights	你無法在此處加入這些項目
+browse.destinationPickerChooseFolder	選擇檔案夾
 browse.actionMove	移動
 browse.actionPaste	貼上
 browse.actionPasteCount	貼上 %lld 個項目
 browse.actionPasteHere	貼上到此處
+browse.actionPasteIntoFolder	貼到資料夾
 browse.actionClearClipboard	清除剪貼板
 browse.clipboardCopiedOne	已拷貝 %@
 browse.clipboardCopiedMany	已拷貝 %lld 個項目
@@ -133,6 +159,12 @@ favorites.editIconOutline	外框
 favorites.editIconSolid	實心
 favorites.editColorLabel	顏色
 favorites.editColorDefault	預設
+favorites.editColorRed	紅色
+favorites.editColorOrange	橙色
+favorites.editColorYellow	黃色
+favorites.editColorGreen	綠色
+favorites.editColorBlue	藍色
+favorites.editColorPurple	紫色
 favorites.editSave	儲存
 favorites.reorderFailed	無法儲存新順序。
 favorites.removeConfirm#other	移除 %lld 個喜好項目？
@@ -158,7 +190,7 @@ uploads.actionUploadFromPhotos	從圖庫上傳
 uploads.actionTakePhoto	拍照或錄影
 uploads.cameraDeniedTitle	需要相機取用權限
 uploads.cameraDeniedMessage	請在「設定」中允許相機取用，以便拍照或錄影。
-uploads.destinationTitle	上傳到…
+uploads.destinationTitle	上傳到
 uploads.destinationConfirm	上傳到此處
 uploads.reviewTitleOne	上傳 1 個檔案
 uploads.reviewTitleMany	上傳 %lld 個檔案
@@ -190,6 +222,7 @@ uploads.cancelAll	取消所有上傳
 shared.navigationTitle	共享
 shared.segmentByMe	由我共享
 shared.segmentWithMe	與我共享
+shared.sharedWithMe	與我共用
 shared.sectionExpired	已過期
 shared.filterAll	全部
 shared.filterAnyone	任何人
@@ -236,6 +269,27 @@ shared.badgeExpired	已過期
 shared.emptyByMe	共享檔案或檔案夾後即可在此處查看其連結。
 shared.emptyWithMe	他人與您共享的連結會顯示在此處。
 shared.noSearchMatches	沒有與「%@」相符的共享。
+shared.noSearchMatchesFiltered	這裡沒有與「%@」相符的項目。選擇「全部」以搜尋所有連結。
+shared.searchPrompt	搜尋共享
+shared.deleteLink	刪除連結
+shared.links	連結
+shared.quotedLabel	「%@」
+shared.limit	限制
+shared.link	連結
+shared.direct	直接
+shared.directDownloadLink	直接下載連結
+shared.directHint	略過分享頁面。用於嵌入檔案或在指令碼中使用。
+shared.directOpen	在瀏覽器中開啟
+shared.directOpenDetail	瀏覽器能顯示就顯示，否則下載
+shared.directDownloadDetail	一律儲存檔案
+shared.directRawDetail	原始位元組，用於指令碼和嵌入
+shared.directZip	ZIP 下載
+shared.directZipDetail	整個資料夾打包成一個 ZIP 檔案
+shared.linkExpires	連結到期
+shared.tomorrow	明天
+shared.inSevenDays	7 天後
+shared.inThirtyDays	30 天後
+shared.endsOn	%@ 結束
 shared.deleteTitle	刪除共享連結？
 shared.deleteMessage	連結會立即停止運作。檔案或檔案夾本身不受影響。
 shared.sharedByUnknown	某人
@@ -244,8 +298,6 @@ shared.metaSharedBy	共享者
 shared.metaSharedWith	共享給
 shared.anyoneWithLink	任何擁有連結的人
 shared.actionShareLink	共享連結
-shared.actionFolderLink	檔案夾連結
-shared.actionFileLink	檔案連結
 shared.moreRecipients	+%lld
 shared.copiedShareLink	已拷貝共享連結
 shared.copiedFolderZip	已拷貝檔案夾 ZIP 連結
@@ -253,8 +305,8 @@ shared.copiedDirectFile	已拷貝直接檔案連結
 createShare.title	建立共享連結
 createShare.titleCreated	已建立共享
 createShare.sectionLabel	標籤
-createShare.sectionAccessMode	取用模式
 createShare.sectionWhoCanAccess	誰可以取用
+createShare.addPeople	加入使用者
 createShare.sectionShareLink	共享連結
 createShare.togglePasswordProtect	密碼保護
 createShare.toggleSetExpiration	設定到期日期
@@ -274,6 +326,23 @@ createShare.summaryPasswordProtected	受保護
 createShare.summaryExpires	到期
 createShare.summarySpecificPeople	特定人員
 createShare.errorPastExpiration	請選擇未來的到期日期。
+createShare.peopleCan	使用者可以
+createShare.accessViewOnly	僅檢視
+createShare.accessViewOnlyHint	開啟並閱讀。不可複製。
+createShare.accessCanDownload	可下載
+createShare.accessCanDownloadHint	開啟並下載。
+createShare.accessCanEdit	可編輯
+createShare.accessCanEditHint	開啟、變更、新增和刪除檔案。
+createShare.accessCanEditFileHint	開啟、下載和變更檔案。
+createShare.accessCustomHint	逐項選擇權限。
+createShare.permissionDelete	刪除檔案
+createShare.permissionCreateFolders	建立資料夾
+createShare.permissionCreateFiles	建立檔案
+createShare.permissionUpload	上傳檔案和資料夾
+createShare.versionsVisible	顯示檔案版本
+createShare.versionsVisibleHint	使用此共用的人可以看到其檔案的先前版本，若有編輯權限還可以還原。
+createShare.versionsDownload	下載版本
+createShare.passwordAnyoneOnly	僅適用於「任何擁有連結的人」。你選擇的人改為登入存取。
 editShare.title	編輯共享連結
 editShare.save	儲存更改
 editShare.passwordKeepHint	留空以保留目前密碼
@@ -281,9 +350,6 @@ editShare.saved	已儲存變更
 editShare.custom	自訂
 editShare.neverFooter	連結在你刪除前都有效。
 editShare.usersHint	僅限你選擇的人，登入後可用。
-editShare.readOnlyHint	可以開啟和下載。
-editShare.readWriteHint	也可以在其中上傳、重新命名和刪除。
-editShare.readWriteFileHint	也可以編輯該檔案。
 editShare.discardTitle	放棄變更？
 editShare.discardMessage	你對此連結的修改尚未儲存。
 editShare.discard	放棄
@@ -314,6 +380,7 @@ accessRules.permissionHidden	隱藏
 accessRules.remove	移除
 accessRules.unavailable	取用規則僅對管理員可用。
 accessRules.saveButton	儲存更改
+settings.changesSaved	已儲存變更
 settings.rowThumbnails	縮覽圖
 settings.rowAccessRules	檔案夾取用規則
 settings.navigationTitle	設定
@@ -353,7 +420,7 @@ settings.removeAllDownloadsConfirm	全部移除
 settings.removeAllDownloadsMessage	這會從此裝置刪除所有已下載的檔案。它們仍保留在伺服器上。
 settings.clearCacheTitle	清除快取？
 settings.clearCacheConfirm	清除
-settings.clearCacheMessage	這會清除用於離線的快取預覽、縮覽圖和已儲存的檔案夾列表。伺服器上的內容不受影響。
+settings.clearCacheMessage	這會清除此帳號用於離線的快取預覽、縮覽圖和已儲存的檔案夾列表。其他帳號和伺服器不受影響。
 settings.signOutAlertTitle	登出？
 settings.signOutMessage	您需要重新登入才能取用您的檔案。
 settings.signOutButton	登出
@@ -380,6 +447,10 @@ fileInfo.rowSize	大小
 fileInfo.rowLocation	位置
 fileInfo.rowDateModified	修改日期
 fileInfo.rowDateCreated	建立日期
+fileInfo.rowContains	包含
+fileInfo.rowWhere	位置
+fileInfo.rowModified	修改日期
+fileInfo.rowCreated	建立日期
 fileInfo.rowFiles	檔案
 fileInfo.rowFolders	檔案夾
 fileInfo.rowTotalSize	總大小
@@ -392,6 +463,7 @@ fileInfo.rowDateTaken	拍攝日期
 fileInfo.rowDuration	時間長度
 fileInfo.partialScan	已計入部分掃描：此檔案夾非常大。
 permissions.title	權限
+permissions.titleFor	「%@」的權限
 permissions.sectionMode	模式
 permissions.numericLabel	數字
 permissions.applyToEnclosed	套用至所含項目
@@ -407,11 +479,21 @@ permissions.scopeOthers	其他
 permissions.rightRead	讀取
 permissions.rightWrite	寫入
 permissions.rightExecute	執行
+permissions.rightOpen	打開
+permissions.rightRun	執行
+permissions.scopeEveryone	所有人
 archive.emptyFolder	此檔案夾是空的。
+archive.unreadable	此壓縮檔是空的或無法讀取。
 archive.openFailed	無法打開此檔案。
 archive.openArchiveFailed	無法打開此壓縮檔。
 archive.entryTooLarge	此項目過大，無法打開。
+archive.passwordProtected	此壓縮檔受密碼保護。
+archive.tooManyEntries	此壓縮檔包含的項目過多，無法開啟。
+archive.entryEncrypted	此檔案已加密，無法預覽。
 gallery.loadFailed	無法載入此圖像。
+gallery.loadFailedTitle	無法載入「%@」
+gallery.decodeFailed	檔案可能已損毀，或格式是這台 Mac 無法讀取的。
+gallery.checkConnection	請檢查連線，然後再試一次。
 textPreview.saved	已儲存
 textPreview.loadFailed	無法載入此檔案。請檢查連線後重試。
 userManagement.navigationTitle	使用者管理
@@ -534,9 +616,10 @@ login.passwordField	密碼
 login.submit	登入
 login.plaintextWarning	此連線未加密。您的密碼和工作階段以明文形式透過本地網路傳送。
 error.sessionExpired	您的工作階段已過期。請重新登入。
+error.accountsSignedOut	已登出 %@。請透過新增帳號重新登入。
 error.rateLimited	請求過多。請稍後重試。
 error.network	無法連線到伺服器。
-error.offline	您已離線。請連線到網際網路後重試。
+error.offline	無法連線到伺服器。請檢查網路連線後重試。
 error.decoding	伺服器回應異常。
 error.server	伺服器錯誤 (%lld)。
 error.forbidden	您沒有執行此操作的權限。
@@ -596,8 +679,8 @@ login.serverInfoTitle	什麼是伺服器？
 login.serverInfoBody	NextExplorer 會連線到你自己的 NextExplorer 伺服器。管理員負責運行伺服器、建立帳戶並與你分享其網址。輸入該網址即可登入。\n\n還沒有伺服器？安裝指南會教你如何自行架設。
 login.serverInfoGuide	開啟安裝指南
 login.ssoButton	使用 SSO 登入
+login.ssoOnlyNote	此伺服器使用單一登入。你將在安全視窗中使用組織帳號登入。
 login.errorSso	單一登入未完成。請重試。
-common.syncCompleted	同步完成
 settings.toggleShowTabLabels	顯示分頁標籤
 login.orDivider	或
 login.errorNoAuthMethods	此伺服器未啟用任何登入方式。
@@ -611,6 +694,10 @@ tipJar.toastThanks	感謝你支持這個專案！🙏
 tipJar.errorLoad	無法載入贊助選項。請重試。
 tipJar.errorPurchase	購買未完成。請重試。
 tipJar.pending	等待核准。核准後將會扣款。
+tipJar.mostPopular	最受歡迎
+tipJar.noteCoffee	為一下午的修正加油
+tipJar.noteCake	助力下一個功能上線
+tipJar.noteGenerous	讓 NextExplorer 對所有人免費
 settings.sectionAccounts	帳戶
 settings.addAccount	新增帳戶
 settings.accountSignOut	登出
@@ -669,10 +756,6 @@ browse.clipboardCutMany	%lld 個項目已準備移動
 menu.enclosingFolder	上層檔案夾
 common.more	更多
 openWith.print	列印⋯
-menu.newWindow	新增視窗
-menu.newTab	新增標籤頁
-browse.actionOpenInNewWindow	在新視窗中打開
-browse.actionOpenInNewTab	在新標籤頁中打開
 select.slideTipTitle	滑動選取
 select.slideTipMessage	用手指橫向滑過項目，即可一次選取多個。
 settings.rowAppearance	外觀
@@ -681,6 +764,9 @@ appearance.light	淺色
 appearance.dark	深色
 browse.myFiles	我的檔案
 browse.myFilesSubtitle	只有你看得到
+browse.noValue	--
+browse.today	今天
+browse.yesterday	昨天
 downloadQueue.navigationTitle	下載佇列
 downloadQueue.emptyList	沒有進行中的下載。
 downloadQueue.statusSaved	已儲存
@@ -698,6 +784,8 @@ browse.downloadSavedTo	已儲存到 %@
 browse.downloadSavedAllTo	已將 %1$lld 個項目儲存到 %2$@
 macSettings.labelFormat	%@：
 macSettings.addAccount	新增帳號…
+macSettings.accountSettings	帳號設定
+macSettings.switchAccountHeader	切換帳號
 macSettings.changePassword	更改密碼…
 macSettings.signOut	登出…
 macSettings.switchAccount	切換到此帳號
@@ -709,24 +797,31 @@ macSettings.roleUser	使用者
 macSettings.status	狀態
 macSettings.statusSignedIn	已登入
 macSettings.cache	快取
+macSettings.cachedFiles	快取的檔案
 macSettings.support	幫助與支援…
 macSettings.permission	權限
 macSettings.icon	圖示
 menu.go	前往
-menu.activity	傳輸
 menu.showAll	顯示全部
 uploads.notifyDone	上傳完成
 uploads.notifyBody#other	已上傳 %lld 個檔案
+uploads.summary	已上傳 %1$lld/%2$lld
+uploads.uploadMore	上傳更多檔案
 downloadQueue.notifyDone	下載完成
 fileInfo.rowSoftware	軟體
 fileInfo.sectionVersions	版本
 fileInfo.versionsNone	沒有較早的版本
+fileInfo.versionsLoadFailed	無法載入版本。請檢查連線後再試一次。
 fileInfo.versionRestore	回復…
 fileInfo.restoreTitle	回復此版本？
 fileInfo.restoreMessage	檔案將回到 %@ 時的狀態。目前的內容會保留為一個版本。
 fileInfo.restoreConfirm	回復
 fileInfo.sectionSharing	共享
 fileInfo.notShared	沒有共享連結
+fileInfo.createLink	建立連結
+fileInfo.newLink	新連結
+fileInfo.versionCurrent	目前
+fileInfo.quickFavorite	收藏
 fileInfo.versionActions	版本操作
 fileInfo.versionViewText	檢視文字
 fileInfo.versionTextTruncated	僅顯示此版本的開頭部分。
@@ -755,8 +850,6 @@ menu.copyPath	拷貝路徑
 menu.recentFolders	最近使用的檔案夾
 menu.clearRecent	清除選單
 common.loading	載入中…
-browse.quickLookUnavailable	此檔案類型無法使用快速查看。
-browse.quickLookTooLarge	此檔案太大，無法快速查看。
 menu.zoomIn	放大
 menu.zoomOut	縮小
 menu.zoomToFit	縮放至符合視窗
@@ -806,6 +899,7 @@ clientCertificate.removeMessage	NextExplorer 將不再向 %@ 出示此憑證。�
 clientCertificate.removeConfirm	移除
 clientCertificate.expiredWarning	此憑證已過期。伺服器很可能會拒絕它。
 clientCertificate.errorRemove	無法從此裝置移除憑證。
+login.clientCertificateAdded	已加入憑證
 login.usingClientCertificate	正在使用用戶端憑證 %@
 login.changeClientCertificate	更改
 login.ssoClientCertificateNote	單一登入會在 Safari 中開啟，而 Safari 無法使用此 App 的用戶端憑證。請使用密碼登入，或在此裝置上安裝憑證以使用單一登入。
@@ -880,7 +974,7 @@ shareUpload.retrySignInBody	請先登入 NextExplorer，然後再次點一下「
 shareUpload.causeFolder	無法分享資料夾。請改為分享其中的檔案。
 shareUpload.accountSummary	%1$@ · %2$@
 shareUpload.notificationMoreNames	另外 %lld 個
-unsupportedPreview.macDescription	%1$@ · %2$@\n%3$@
+unsupportedPreview.noPreview	%@ 檔案無法預覽
 uploadSettings.navigationTitle	上傳
 uploadSettings.subtitle	設定檔案傳送到伺服器的方式。
 uploadSettings.chunkedEnable	啟用分塊上傳
@@ -938,6 +1032,7 @@ activityLog.retentionInvalid	1 到 3650 天之間。
 activityLog.saveButton	儲存變更
 activityLog.off	記錄已關閉，沒有記錄任何內容。
 activityLog.none	尚未記錄任何內容。
+activityLog.noMatches	沒有符合這些篩選條件的內容。
 activityLog.filterAction	類型
 activityLog.anyAction	所有類型
 activityLog.filterOutcome	結果
@@ -1166,17 +1261,24 @@ twoFactor.shareCodesButton	共享復原碼
 twoFactor.turnOffButton	關閉
 twoFactor.turnOnButton	開啟
 browse.actionAvailableOffline	可離線使用
+browse.actionKeepOffline	保留離線副本
 browse.actionSaveToDevice	儲存到裝置
 previewToolbar.saveToDevice	儲存到裝置
 downloadQueue.savedToPhotos	已儲存到「照片」
 downloadQueue.savedToDevice	已儲存到你的裝置
 downloadQueue.photosAccessDenied	請在「設定」中允許存取「照片」，以儲存圖片和影片。
 downloadQueue.photosSaveFailed	無法加入「照片」。
+downloadQueue.summary	已儲存 %1$lld/%2$lld
 tab.offline	離線
 offline.sectionSavedEarlier	先前儲存的
 offline.newFilesBadge	有新檔案可離線使用
 search.onDevice	在此裝置上
 search.remote	遠端
+search.inOtherFolders	在其他資料夾中
+search.volumes	卷宗
+search.noMatchesAnywhere	任何位置都沒有「%@」的結果。
+search.nothingInThisFolder	此資料夾中沒有名稱為或包含「%@」的項目。
+search.showAllEverywhere	顯示所有位置的結果
 offline.tabEmpty	目前還沒有可離線使用的項目。請在檔案或檔案夾上選擇「可離線使用」。
 offline.removeItemTitle	要將「%@」從「可離線使用」中移除嗎？
 offline.removeItemsTitle	要將 %lld 個項目從「可離線使用」中移除嗎？
@@ -1194,7 +1296,10 @@ shareUpload.nameLabel	檔案名稱
 shareUpload.namesLabel	檔案名稱
 shareUpload.nameHint	上傳時使用的檔案名稱。副檔名維持不變。
 spotlight.placeholder	搜尋檔案和資料夾
+spotlight.hintMove	移動
+spotlight.hintOpen	打開
 trash.title	資源回收筒
+trash.searchPrompt	搜尋垃圾桶
 trash.moveToTrash	移至資源回收筒
 trash.deletePermanently	永久刪除
 trash.deleteMessage#other	它會移到資源回收筒，資源回收筒會將已刪除項目保留 %lld 天，以便回復。
@@ -1228,6 +1333,7 @@ trash.deletedByUnknown	未知
 trash.deletedBy	刪除者：%@
 trash.restore	還原
 trash.restoreTo	還原到…
+trash.restoreToTitle	還原到
 trash.restoreHere	回復到這裡
 trash.restoreFolder	還原整個資料夾
 trash.openLocation	開啟原始位置
@@ -1285,17 +1391,41 @@ shareUpload.deferredBody#other	打開 NextExplorer 以上傳 %lld 個大型檔�
 shareUpload.failureTooLarge#other	%lld 個檔案未能上傳。 伺服器連線拒絕這麼大的檔案。請再次分享，NextExplorer 會分段傳送。
 shareUpload.startedDeferred	已為 NextExplorer 儲存。請打開 App 上傳大型檔案。
 menu.goToFolderPlaceholder	文件/報告
+menu.toggleSidebar	顯示或隱藏側邊欄
+menu.hideInspector	隱藏檢閱器
 emptyState.dropHintFiles	你也可以從「檔案」或「照片」將檔案拖移到這裡。
 emptyState.dropHintFinder	你也可以從「Finder」將檔案拖移到這裡。
+login.stepServer	伺服器
+login.stepLogIn	登入
+login.stepCode	驗證碼
+apiTokens.badgeExpired	已過期
+common.decrease	減少
+common.increase	增加
+common.moreInfo	更多資訊
+common.retryFailed	重試失敗項目
+common.clearFinished	清除已完成
+versionedFiles.pathHeader	路徑
+versionedFiles.versionsHeader	版本
+fileInfo.sectionSelected	已選取
+fileInfo.selectionFootnote	選取單一項目時會顯示共享、版本和權限。
+fileInfo.moreSelected	另外 %lld 個
+fileInfo.dateRange	%1$@至%2$@
+browse.folderCount#other	%lld 個資料夾
+browse.fileCount#other	%lld 個檔案
+browse.contentSummary	%1$@，%2$@
 settings.rowDefaultSort	預設排序
 settings.rowSortOrder	順序
-settings.defaultSortFooter	未排序的資料夾會依此順序開啟。你排序過的資料夾會在登入此伺服器的每部裝置上保留自己的順序。
+settings.defaultSortFooter	未排序的資料夾會依此順序開啟。\n你排序過的資料夾會在登入此伺服器的每部裝置上保留自己的順序。
 settings.sectionSecurity	安全性
 settings.rowRequireSignIn	要求登入
 lock.title	NextExplorer 已鎖定
 lock.subtitle	請重新登入以開啟你的檔案。
 lock.signIn	登入
 lock.otherAccount	這是另一個帳號。請以 %@ 身分登入以解鎖，或登出。
+lock.status	已鎖定
+lockedSettings.note	%@ 已鎖定。重新登入後，帳號和伺服器設定會恢復。
+lockedSettings.showLockScreen	顯示鎖定畫面
+lockedSettings.accountFooter	此帳號已鎖定，工作階段已結束。請在鎖定畫面重新登入，以查看其設定和伺服器設定。
 requireSignIn.footer	離開 App 後，此帳號會鎖定並結束工作階段。解鎖需要重新登入；若登入需要，也需使用你的安全金鑰。
 requireSignIn.sectionLock	鎖定
 requireSignIn.appStart	App 啟動時
@@ -1308,6 +1438,50 @@ requireSignIn.keepOfflineFilesFooter	關閉時，鎖定也會從此裝置移除�
 shareUpload.locked	NextExplorer 已鎖定。請開啟 App 重新登入，然後再分享一次。
 requireSignIn.navigationTitle	要求登入
 requireSignIn.toggle	要求登入
+
+# Mac empty state guides.
+emptyGuide.goToBrowse	前往瀏覽
+emptyGuide.favoritesTitle	一鍵直達資料夾
+emptyGuide.favoritesBody	在「瀏覽」中右鍵點按資料夾並選擇「%1$@」。\n它會顯示在這裡，用「%2$@」可為它設定名稱、顏色和圖示。
+emptyGuide.favoritesBodyTouch	在「瀏覽」中按住資料夾並選擇「%1$@」。\n它會顯示在這裡，用「%2$@」可為它設定名稱、顏色和圖示。
+emptyGuide.sharedTitle	透過連結分享
+emptyGuide.sharedBody	在「瀏覽」中右鍵點按檔案或資料夾並選擇「%@」。\n連結會顯示在這裡，並註明誰可以開啟以及期限。
+emptyGuide.sharedBodyTouch	在「瀏覽」中按住檔案或資料夾並選擇「%@」。\n連結會顯示在這裡，並註明誰可以開啟以及期限。
+emptyGuide.sharedWithMeTitle	還沒有人與你分享內容
+emptyGuide.offlineTitle	將檔案保留在這台 Mac 上
+emptyGuide.offlineTitleDevice	將檔案保留在這台裝置上
+emptyGuide.offlineBody	在「瀏覽」中右鍵點按任何檔案或資料夾並選擇「%@」。\n每次 App 同步時，資料夾都會取得新檔案。\n\n已下載的檔案即使沒有連線也能開啟。
+emptyGuide.offlineBodyTouch	在「瀏覽」中按住任何檔案或資料夾並選擇「%@」。\n每次 App 同步時，資料夾都會取得新檔案。\n\n已下載的檔案即使沒有連線也能開啟。
+emptyGuide.accessRulesTitle	還沒有檔案夾規則
+emptyGuide.accessRulesReadOnly	「%@」允許打開檔案夾，但不能更改其中的內容。
+emptyGuide.accessRulesHidden	「%@」會把檔案夾從所有列表和搜尋中移除。
+emptyGuide.readOnlyTitle	此資料夾為唯讀
+emptyGuide.readOnlyOpen	加入此處的檔案可供你開啟和下載。
+emptyGuide.readOnlyOpenOnly	加入此處的檔案可供你開啟。
+emptyGuide.readOnlyLocked	你在此處無法上傳、新增檔案夾、重新命名或刪除。
+emptyGuide.openAccessRules	開啟%@
+settings.groupTheme	主題
+settings.sectionFiles	檔案
+settings.groupFileLists	檔案列表
+settings.groupPreviews	預覽
+emptyGuide.trashTitle	垃圾桶是空的
+emptyGuide.trashRestore	還原會將項目放回原處，或放入你選擇的任何資料夾。
+emptyGuide.trashShareLinks	檔案在這裡期間，分享連結會失效。\n還原後可重新啟用。
+emptyGuide.browseDropTitle	將檔案拖到此處上傳
+emptyGuide.browseRootUnassignedTitle	未指派卷宗。
+emptyGuide.browseRootUnassignedBody	卷宗由管理員為你指派。\n其他人與你共享的連結在「共享」中。
+emptyGuide.goToShared	前往共享
+emptyGuide.browseRootNoVolumesTitle	伺服器上沒有卷宗
+emptyGuide.browseRootVolumeFolders	伺服器卷宗目錄中的每個資料夾都會在這裡顯示為一個卷宗。
+emptyGuide.browseRootAddFolder	在伺服器的該目錄中加入一個資料夾，然後選擇重新整理。
+common.minimize	縮到最小
+emptyGuide.folderMissingTitle	此資料夾不在這裡
+emptyGuide.folderMissingBody	它可能已被移動、重新命名或刪除，或者你沒有存取權限。
+emptyGuide.serverProblemTitle	伺服器發生問題
+emptyGuide.serverProblemBody	現在無法開啟此資料夾。伺服器可能忙碌或正在重新啟動，通常再試一次就可以。
+emptyGuide.goBack	返回
+emptyGuide.errorCode	錯誤 %lld
+browse.serverProblemFooter	伺服器發生問題。
 settings.sectionFolders	檔案夾
 browse.actionOpenAtLaunch	啟動時打開
 browse.actionStopOpeningAtLaunch	停止啟動時打開

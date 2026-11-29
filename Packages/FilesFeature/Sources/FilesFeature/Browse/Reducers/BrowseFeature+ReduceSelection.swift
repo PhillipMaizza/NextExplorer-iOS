@@ -43,7 +43,7 @@ extension BrowseFeature {
 
         case .bulkDeleteTapped:
             let selected = state.selectedItems
-            guard !selected.isEmpty else { return .none }
+            guard state.actions(for: selected).canDelete else { return .none }
             state.bulkDeletePhase = .confirming
             state.deleteImpactCheck = .checking
             return checkDeleteImpact(&state, items: selected)
@@ -51,7 +51,7 @@ extension BrowseFeature {
         case .bulkDeleteCancelled:
             state.bulkDeletePhase = .idle
             state.deleteImpactCheck = .idle
-            return .cancel(id: CancelID.deleteImpact)
+            return .cancel(id: state.cancelID(.deleteImpact))
 
         case .bulkDeleteConfirmed:
             return confirmBulkDelete(&state)
@@ -68,7 +68,7 @@ extension BrowseFeature {
             state.isBulkActionInFlight = false
             state.bulkDeleteProgress = nil
             // The server stops where it was: what it already removed is gone, so read the folder again.
-            return .merge(.cancel(id: CancelID.bulkDelete), load(&state))
+            return .merge(.cancel(id: state.cancelID(.bulkDelete)), load(&state))
 
         case let .bulkDeleteResponse(.success(result)):
             state.isBulkActionInFlight = false
@@ -91,8 +91,7 @@ extension BrowseFeature {
             state.isBulkActionInFlight = false
             state.favoritePaths.formUnion(result.added)
             state.favoritePaths.subtract(result.removed)
-            state.isSelecting = false
-            state.selectedItemIDs = []
+            leaveSelectMode(&state)
             if result.failedCount > 0 {
                 state.fileActionErrorMessage = L10n.Browse.bulkFavoriteFailed(result.failedCount, result.totalCount)
             }
@@ -101,23 +100,57 @@ extension BrowseFeature {
 
         case .bulkDownloadTapped:
             let targets = state.selectedItems
-            guard !targets.isEmpty else { return .none }
-            state.isSelecting = false
-            state.selectedItemIDs = []
+            guard state.actions(for: targets).canDownload else { return .none }
+            leaveSelectMode(&state)
             #if os(macOS)
+                if targets.contains(where: \.isDirectory), targets.contains(where: { !$0.isDirectory }) {
+                    state.bulkDownloadChoice = Array(targets)
+                    return .none
+                }
                 return startBulkDownload(&state, targets: Array(targets))
             #else
-                // Save to Device takes files only; folders in the selection are left out.
-                let files = targets.filter { !$0.isDirectory }
-                return files.isEmpty ? .none : .send(.delegate(.downloadRequested(Array(files))))
+                if targets.contains(where: \.isDirectory), targets.contains(where: { !$0.isDirectory }) {
+                    state.bulkDownloadChoice = Array(targets)
+                    return .none
+                }
+                if targets.allSatisfy(\.isDirectory) {
+                    return startDeviceDownload(
+                        state,
+                        targets: Array(targets),
+                        choice: .separateFiles,
+                        destination: .files
+                    )
+                }
+                return .send(.delegate(.downloadRequested(Array(targets))))
             #endif
+
+        case let .bulkDownloadChoiceMade(choice):
+            guard let targets = state.bulkDownloadChoice else { return .none }
+            state.bulkDownloadChoice = nil
+            #if os(macOS)
+                switch choice {
+                case .oneArchive: return startArchiveDownload(&state, targets: targets)
+                case .separateFiles: return startBulkDownload(&state, targets: targets)
+                case nil: return .none
+                }
+            #else
+                return .none
+            #endif
+
+        #if os(iOS)
+            case let .bulkDownloadSaved(choice, destination):
+                guard let targets = state.bulkDownloadChoice else { return .none }
+                state.bulkDownloadChoice = nil
+                return startDeviceDownload(state, targets: targets, choice: choice, destination: destination)
+        #endif
 
         case .bulkOfflineTapped:
             let targets = state.selectedItems
             guard !targets.isEmpty else { return .none }
-            state.isSelecting = false
-            state.selectedItemIDs = []
-            let toPin = targets.filter { !state.offlineItemIDs.contains($0.id) }
+            leaveSelectMode(&state)
+            let toPin = state.actions(for: targets).canDownload
+                ? targets.filter { !state.offlineItemIDs.contains($0.id) }
+                : []
             if !toPin.isEmpty {
                 state.offlineItemIDs.formUnion(toPin.map(\.id))
                 state.offlinePinnedItemIDs.formUnion(toPin.map(\.id))
@@ -129,5 +162,12 @@ extension BrowseFeature {
         default:
             return .none
         }
+    }
+
+    func leaveSelectMode(_ state: inout State) {
+        if state.isSelecting {
+            state.selectedItemIDs = []
+        }
+        state.isSelecting = false
     }
 }

@@ -46,6 +46,14 @@ import SwiftUI
     }
 #endif
 
+#if os(macOS)
+    private enum MacAppDefaults {
+        static let ignorePersistenceKey = "ApplePersistenceIgnoreState"
+        static let tooltipDelayKey = "NSInitialToolTipDelay"
+        static let tooltipDelayMilliseconds = 250
+    }
+#endif
+
 @main
 struct NextExplorerApp: App {
     #if os(iOS)
@@ -87,7 +95,10 @@ struct NextExplorerApp: App {
         #if os(macOS)
             // No window restores (each scene opts out), and leftover saved state from a crash,
             // Force Quit or test run made AppKit restore nothing, so no window opened at all.
-            UserDefaults.standard.register(defaults: ["ApplePersistenceIgnoreState": true])
+            UserDefaults.standard.register(defaults: [
+                MacAppDefaults.ignorePersistenceKey: true,
+                MacAppDefaults.tooltipDelayKey: MacAppDefaults.tooltipDelayMilliseconds,
+            ])
         #endif
         // Point localization at the saved language before the first view builds, so the splash and
         // login are already in the chosen language rather than flashing the system one first.
@@ -100,11 +111,12 @@ struct NextExplorerApp: App {
     }
 
     #if os(macOS)
-        /// The About window's coffee link: the tip jar sheet belongs to the main window, so that
-        /// window comes forward and presents it. Signed out, there is no session and nothing opens.
         private static func openTipJar() {
-            guard case .authenticated = store.destination else { return }
-            store.send(.destination(.authenticated(.mainTab(.settings(.tipJarButtonTapped)))))
+            if case .authenticated = store.destination {
+                store.send(.destination(.authenticated(.mainTab(.settings(.tipJarButtonTapped)))))
+            } else {
+                store.send(.tipJarRequested)
+            }
             NSApp.activate(ignoringOtherApps: true)
             NSApp.windows.first { $0.isVisible && $0.canBecomeMain && $0.title != L10n.Menu.about }?
                 .makeKeyAndOrderFront(nil)
@@ -129,6 +141,7 @@ struct NextExplorerApp: App {
                 .environment(\.horizontalSizeClass, .regular)
                 .frame(minWidth: MacWindow.minWidth, minHeight: MacWindow.minHeight)
                 .macFrostedWindow()
+                .handlesExternalEvents(preferring: MacWindow.externalEvents, allowing: MacWindow.externalEvents)
             #endif
             #if DEBUG
             .disablesAnimationsUnderUITest()
@@ -150,22 +163,9 @@ struct NextExplorerApp: App {
         .commands { IOSKeyboardCommands(store: Self.store) }
         #endif
         #if os(macOS)
-            WindowGroup(id: FolderWindowRoute.windowID, for: FolderWindowRoute.self) { $route in
-                if let route {
-                    MacFolderWindow(route: route, mainStore: Self.store)
-                        .macFrostedWindow()
-                        .appAppearance(appearanceMode)
-                }
-            }
-            .defaultSize(width: MacWindow.folderWindowWidth, height: MacWindow.folderWindowHeight)
-            // Never reopened at launch: a restored window would come back empty (or under
-            // another account) instead of from the live session.
-            .restorationBehavior(.disabled)
-
             Window(L10n.Menu.about, id: MacAboutView.windowID) {
                 MacAboutView(onTip: { Self.openTipJar() })
-                    .containerBackground(.ultraThinMaterial, for: .window)
-                    .macFrostedWindow()
+                    .containerBackground(Color.macCard, for: .window)
                     .followsAppLanguage()
                     .appAppearance(appearanceMode)
             }
@@ -174,7 +174,7 @@ struct NextExplorerApp: App {
 
             // The native Settings window; SwiftUI adds NextExplorer > Settings… (⌘,) for it.
             Settings {
-                MacSettingsWindow(mainStore: Self.store)
+                MacSettingsWindow(mainStore: Self.store) { Self.openTipJar() }
                     .followsAppLanguage()
                     .appAppearance(appearanceMode)
             }
@@ -184,12 +184,11 @@ struct NextExplorerApp: App {
 
 #if os(macOS)
     private enum MacWindow {
-        static let minWidth: CGFloat = 760
+        static let minWidth: CGFloat = 800
         static let minHeight: CGFloat = 520
         static let defaultWidth: CGFloat = 1180
         static let defaultHeight: CGFloat = 780
-        static let folderWindowWidth: CGFloat = 960
-        static let folderWindowHeight: CGFloat = 640
+        static let externalEvents: Set<String> = ["*"]
     }
 #endif
 

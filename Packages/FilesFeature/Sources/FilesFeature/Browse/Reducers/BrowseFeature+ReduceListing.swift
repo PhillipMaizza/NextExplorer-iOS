@@ -28,10 +28,10 @@ extension BrowseFeature {
 
         case .computeSearchOnDevice:
             return .searchOnDevice(
-                state.searchResults?.elements ?? [],
+                (state.searchResults?.elements ?? []) + state.volumeSearch.results,
                 ids: &state.searchOnDeviceIDs,
                 store: offlineFileStore.pinned(to: state.cacheScope),
-                cancelID: CancelID.searchOnDevice
+                cancelID: state.cancelID(.searchOnDevice)
             ) { .searchOnDeviceComputed($0) }
 
         case let .searchOnDeviceComputed(ids):
@@ -64,6 +64,7 @@ extension BrowseFeature {
             state.offlineRemoval = nil
             state.offlineItemIDs.subtract(request.paths)
             state.offlinePinnedItemIDs.subtract(request.paths)
+            state.searchOnDeviceIDs = state.searchOnDeviceIDs.filter { !Self.isTakenOff($0, by: request.paths) }
             // A removed folder takes the files kept through it off the device too, except one
             // pinned on its own, which stays.
             state.offlineItemIDs = state.offlineItemIDs.filter { id in
@@ -94,12 +95,16 @@ extension BrowseFeature {
             return .none
 
         case let .offlineToggleTapped(item):
-            if state.offlineItemIDs.contains(item.id) {
+            if state.offlineItemIDs.contains(item.id) || state.searchOnDeviceIDs.contains(item.id) {
                 state.offlineRemoval = offlineRemoval(of: [item], state: state)
                 return .none
             }
+            guard state.actions(for: item).canKeepOffline else { return .none }
             state.offlinePinnedItemIDs.insert(item.id)
             state.offlineItemIDs.insert(item.id)
+            if state.searchHit(id: item.id) != nil {
+                state.searchOnDeviceIDs.insert(item.id)
+            }
             return .send(.delegate(.offlinePinRequested([item])))
 
         case let .itemsResponse(.success(result)):
@@ -112,6 +117,12 @@ extension BrowseFeature {
                 uniquingIDsWith: { first, _ in first }
             )
             state.access = Self.shownAccess(result.access, isNarrowed: state.isKeptOffline)
+            state.refusedFolderSizeRefreshIDs = []
+            state.shareName = result.shareInfo?.name
+            let isShareRoot = ReceivedShareSpace.shareRoot(of: state.directoryPath) == state.directoryPath
+            if isShareRoot, let shareName = state.shareName {
+                state.title = shareName
+            }
             listingChanged(&state)
             return .merge(
                 recheckArrivals(&state),
@@ -124,12 +135,15 @@ extension BrowseFeature {
                     preferred: state.favoritePaths,
                     shouldIncludePinnedRoots: true,
                     limit: Constants.maxPrefetchedFolders,
-                    cancelID: CancelID.prefetchChildren
+                    cancelID: state.cancelID(.prefetchChildren)
                 )
             )
 
         case let .itemsResponse(.failure(error)):
-            guard error == .offline else { return failItemsLoad(&state, error) }
+            state.listingFailure = ListingFailure(error)
+            guard error == .offline || state.listingFailure?.shouldKeepSavedCopy == true else {
+                return failItemsLoad(&state, error)
+            }
             let directoryCacheStore = directoryCacheStore.bound(to: state.cacheScope)
             let offlineFileStore = offlineFileStore.pinned(to: state.cacheScope)
             let serverURL = state.serverURL
@@ -144,7 +158,7 @@ extension BrowseFeature {
                 )
                 await send(.offlineListingResolved(cached, error))
             }
-            .cancellable(id: CancelID.load)
+            .cancellable(id: state.cancelID(.load))
 
         case let .offlineListingResolved(cached, error):
             // Offline (server unreachable) with a copy to show: keep it on screen under the
@@ -197,6 +211,10 @@ extension BrowseFeature {
         case let .serverFeaturesResponse(features):
             state.isPersonalSpaceEnabled = features.isPersonalEnabled
             state.isTrashAvailable = features.trash != nil
+            state.isUserVolumesEnabled = features.isUserVolumesEnabled
+            state.isVersionsEnabled = features.isVersionsEnabled
+            let archiveExtensions = features.archiveExtensions ?? []
+            state.archiveExtensions = archiveExtensions
             let modeSaved = rememberFolderSizeMode(&state, features.folderSizeMode)
             let jsonCacheStore = jsonCacheStore
             let serverURL = state.serverURL
@@ -209,6 +227,20 @@ extension BrowseFeature {
                         serverURL: serverURL,
                         scope: cacheScope,
                         value: features.isPersonalEnabled
+                    )
+                    ListCache.save(
+                        jsonCacheStore,
+                        Self.userVolumesCacheNamespace,
+                        serverURL: serverURL,
+                        scope: cacheScope,
+                        value: features.isUserVolumesEnabled
+                    )
+                    ListCache.save(
+                        jsonCacheStore,
+                        Self.archiveExtensionsCacheNamespace,
+                        serverURL: serverURL,
+                        scope: cacheScope,
+                        value: archiveExtensions
                     )
                 },
                 modeSaved,
@@ -231,7 +263,7 @@ extension BrowseFeature {
                 paths: Self.favoriteFolderPaths(favorites, knownItems: state.items),
                 scope: state.cacheScope,
                 limit: Constants.maxPrefetchedFavorites,
-                cancelID: CancelID.prefetchFavorites
+                cancelID: state.cancelID(.prefetchFavorites)
             )
 
         default:

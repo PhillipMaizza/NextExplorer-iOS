@@ -7,21 +7,35 @@ private enum VLCPlaybackConstants {
     static let seekStepSeconds: Double = 10
 }
 
-struct VLCPlaybackControls: View {
+extension VLCPlaybackControls where Artwork == EmptyView {
+    init(controller: VLCPlaybackController) {
+        self.init(controller: controller) { EmptyView() }
+    }
+}
+
+struct VLCPlaybackControls<Artwork: View>: View {
     @ObservedObject var controller: VLCPlaybackController
+    @ViewBuilder var artwork: Artwork
 
     var body: some View {
         VStack {
             Spacer()
 
-            HStack(spacing: .space32) {
-                skipButton(IconKit.skipBack, label: L10n.Media.skipBack, seconds: -VLCPlaybackConstants.seekStepSeconds)
-                playButton
-                skipButton(
-                    IconKit.skipForward,
-                    label: L10n.Media.skipForward,
-                    seconds: VLCPlaybackConstants.seekStepSeconds
-                )
+            VStack(spacing: .space16) {
+                artwork
+                HStack(spacing: .space32) {
+                    skipButton(
+                        IconKit.skipBack,
+                        label: L10n.Media.skipBack,
+                        seconds: -VLCPlaybackConstants.seekStepSeconds
+                    )
+                    playButton
+                    skipButton(
+                        IconKit.skipForward,
+                        label: L10n.Media.skipForward,
+                        seconds: VLCPlaybackConstants.seekStepSeconds
+                    )
+                }
             }
 
             Spacer()
@@ -103,8 +117,8 @@ private struct VLCScrubBar: View {
     @ObservedObject var controller: VLCPlaybackController
 
     private let trackHeight: CGFloat = 3
-    private let thumbSize: CGFloat = 12
-    private let hitHeight: CGFloat = 44
+    private let thumbSize: CGFloat = .size12
+    private let hitHeight: CGFloat = .size44
 
     var body: some View {
         GeometryReader { geo in

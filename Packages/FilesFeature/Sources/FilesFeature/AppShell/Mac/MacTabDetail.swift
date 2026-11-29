@@ -1,21 +1,64 @@
 #if os(macOS)
     import ComposableArchitecture
     import CoreModels
+    import DesignSystem
     import SwiftUI
 
     /// The Mac split view's detail: the selected section. One split view whose detail swaps by
     /// section, so the sidebar and its toggle stay put.
     struct MacTabDetail: View {
         let store: StoreOf<MainTabFeature>
+        @State private var inspectorReserve: CGFloat = .zero
+        @State private var browseOpener: MacSectionOpener
+        @State private var sharedWithMeOpener: MacSectionOpener
+        @State private var enclosingFolderOpener: MacSectionOpener
+        @State private var previousFolderOpener: MacSectionOpener
+        @State private var retryFolderOpener: MacSectionOpener
+
+        init(store: StoreOf<MainTabFeature>) {
+            self.store = store
+            _browseOpener = State(initialValue: MacSectionOpener { store.send(.tabSelected(.browse)) })
+            _sharedWithMeOpener = State(initialValue: MacSectionOpener { store.send(.sharedWithMeRequested) })
+            _enclosingFolderOpener = State(initialValue: MacSectionOpener { store.send(.enclosingFolderRequested) })
+            _previousFolderOpener = State(initialValue: MacSectionOpener { store.send(.backRequested) })
+            _retryFolderOpener = State(initialValue: MacSectionOpener { store.send(.refreshSelectedTab) })
+        }
 
         var body: some View {
+            if store.selectedTab == .settings {
+                section
+                    .macToastPane()
+            } else {
+                MacPaneCard(title: nil, subtitle: nil, reserve: inspectorReserve) {
+                    section.padding(.horizontal, MacPaneInset.section)
+                }
+                .macFailureGuide(store.visibleFailureGuide)
+                .macEmptyGuideOverlay()
+                .macToastPane()
+                .environment(\.showMacBrowse, browseOpener)
+                .environment(\.showMacSharedWithMe, sharedWithMeOpener)
+                .environment(\.showMacEnclosingFolder, enclosingFolderOpener)
+                .environment(\.showMacPreviousFolder, previousFolderOpener)
+                .environment(\.retryMacFolder, retryFolderOpener)
+                .environment(\.canOpenMacAccessRules, store.browse.root.isAdmin)
+                .onPreferenceChange(MacInspectorReserveKey.self) { reserve in
+                    withAnimation(DSMotion.stateFade) { inspectorReserve = reserve }
+                }
+            }
+        }
+
+        @ViewBuilder
+        private var section: some View {
             switch store.selectedTab {
             case .browse:
                 BrowseTabView(store: store.scope(state: \.browse, action: \.browse))
             case .favorites:
                 FavoritesView(store: store.scope(state: \.favorites, action: \.favorites))
             case .shared:
-                SharedView(store: store.scope(state: \.shared, action: \.shared))
+                SharedView(
+                    store: store.scope(state: \.shared, action: \.shared),
+                    folders: store.scope(state: \.sharedBrowse, action: \.sharedBrowse)
+                )
             case .downloads:
                 OfflineTabView(
                     store: store.scope(state: \.downloads, action: \.downloads),
@@ -34,22 +77,74 @@
     /// beside the sidebar, the transfers button and the window's Upload, Refresh and Search.
     struct MacSplitChrome: ViewModifier {
         let store: StoreOf<MainTabFeature>
-        /// Where the sidebar ends, so the offline bar spans only the content beside it.
-        let sidebarInset: CGFloat
+        /// Where the sidebar ends, so the offline bar and the toolbar's controls start beside it.
+        let sidebarWidth: CGFloat
+        var isSidebarCompact = false
+        let toggleSidebar: () -> Void
+
+        @State private var topInset: CGFloat = 0
+        @State private var isFullScreen = false
+        @State private var windowWidth: CGFloat = 0
+        @FocusedValue(\.uploadToVisibleFolder) private var upload
+        @FocusedValue(\.refreshVisibleScreen) private var refresh
+        @FocusedValue(\.sharedSegment) private var sharedSegment
+        @FocusedValue(\.openMacInspector) private var openInspector
+        @FocusedValue(\.macSearchText) private var searchText
+        @FocusedValue(\.closeMacInspector) private var closeInspector
 
         func body(content: Content) -> some View {
             content
-                .environment(\.openSpotlight, OpenSpotlightAction { store.send(.spotlightOpened) })
-                .modifier(MacOfflineStatusBar(store: store, leadingInset: sidebarInset))
-                .toolbar {
-                    // Uploads and downloads only: an offline run has its own bar along the window's bottom.
-                    if store.uploads.isBarVisible || store.downloadQueue.isBarVisible {
-                        ToolbarItem(id: "transfers", placement: .primaryAction) {
-                            MacTransferActivityButton(store: store)
-                        }
+                .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: { topInset = $0 }
+                .overlay(alignment: .top) {
+                    if !isFullScreen {
+                        topBar
+                            .frame(height: topInset)
+                            .offset(y: -topInset)
                     }
                 }
-                .macWindowToolbar()
+                .background { MacFullScreenReader(isFullScreen: $isFullScreen) }
+                .onGeometryChange(for: CGFloat.self) { $0.size.width.rounded() } action: { windowWidth = $0 }
+                .toolbar {
+                    ToolbarItem(placement: .primaryAction) {
+                        if isFullScreen {
+                            topBar.frame(width: MacTopBar.fullScreenWidth(window: windowWidth))
+                        } else {
+                            Color.clear
+                                .frame(width: .borderWidthHairline, height: .borderWidthHairline)
+                                .accessibilityHidden(true)
+                        }
+                    }
+                    .macPlainToolbarItem()
+                }
+                .toolbar(removing: .title)
+                .toolbarBackground(Color.macChrome, for: .windowToolbar)
+                .toolbarBackground(isFullScreen ? .visible : .hidden, for: .windowToolbar)
+        }
+
+        private var topBar: some View {
+            MacTopBar(
+                store: store,
+                sidebarWidth: sidebarWidth,
+                isFullScreen: isFullScreen,
+                isSidebarCompact: isSidebarCompact,
+                toggleSidebar: toggleSidebar,
+                refresh: refresh,
+                searchText: searchText,
+                actions: MacWindowActions(
+                    upload: upload,
+                    refresh: nil,
+                    isShared: sharedSegment != nil,
+                    openInspector: openInspector,
+                    closeInspector: closeInspector,
+                    uploads: store.uploads.isBarVisible
+                        ? MacUploadsActivity(
+                            progress: store.uploads.isActive ? store.uploads.overallProgress ?? .zero : nil,
+                            failedCount: store.uploads.failedCount,
+                            open: { store.send(.uploads(.barTapped)) }
+                        )
+                        : nil
+                )
+            )
         }
     }
 
@@ -63,7 +158,8 @@
                 serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
                 user: User.preview
             )) { MainTabFeature() },
-            sidebarInset: 0
+            sidebarWidth: MacSidebarWidth.ideal,
+            toggleSidebar: {}
         ))
     }
 

@@ -25,6 +25,8 @@ public enum FilesClientError: Error, Equatable, Sendable {
     case clientCertificateRequired
     /// The installed client certificate was refused by the server.
     case clientCertificateRejected
+    case archivePasswordRequired
+    case archiveInvalidPassword
 }
 
 /// The server is still making a thumbnail (it answered 202 with `pending`), so there is neither a
@@ -38,12 +40,22 @@ public struct ThumbnailPendingError: Error, Equatable, Sendable {
     }
 }
 
+public extension FilesClientError {
+    var statusCode: Int? {
+        switch self {
+        case let .server(statusCode), let .serverMessage(statusCode, _): statusCode
+        default: nil
+        }
+    }
+
+    var isBadRequest: Bool {
+        statusCode == HTTPStatus.badRequest.rawValue
+    }
+}
+
 extension FilesClientError {
     /// The server or a proxy in front of it refused the request for its size (413).
     var isPayloadTooLarge: Bool {
-        switch self {
-        case let .server(statusCode), let .serverMessage(statusCode, _): statusCode == HTTPStatus.payloadTooLarge
-        default: false
-        }
+        statusCode.map { $0 == HTTPStatus.payloadTooLarge } ?? false
     }
 }

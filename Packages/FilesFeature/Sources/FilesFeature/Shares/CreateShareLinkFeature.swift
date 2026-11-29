@@ -27,9 +27,12 @@ public struct CreateShareLinkFeature {
         public var itemName: String
         public var itemPath: String
         public var isDirectory: Bool
+        public var isWritable: Bool
+        var shouldCheckWritability: Bool
 
         public var label: String
-        public var accessMode: ShareAccessMode = .readonly
+        public var accessChoice: ShareAccessChoice = .canDownload
+        public var permissions = SharePermissions.defaults(for: .anyone)
         public var target: ShareTarget = .anyone
         public var isPasswordEnabled = false
         public var password = ""
@@ -52,11 +55,25 @@ public struct CreateShareLinkFeature {
         /// Shared with `SharedFeature`: bumping it makes the Shared tab reload.
         @Shared(.inMemory(SharedFeature.revisionKey)) var shareLinksRevision = 0
 
-        public init(serverURL: URL, itemName: String, itemPath: String, isDirectory: Bool, now: Date) {
+        public var accessMode: ShareAccessMode {
+            accessChoice.accessMode
+        }
+
+        public init(
+            serverURL: URL,
+            itemName: String,
+            itemPath: String,
+            isDirectory: Bool,
+            isWritable: Bool = true,
+            shouldCheckWritability: Bool = false,
+            now: Date
+        ) {
             self.serverURL = serverURL
             self.itemName = itemName
             self.itemPath = itemPath
             self.isDirectory = isDirectory
+            self.isWritable = isWritable
+            self.shouldCheckWritability = shouldCheckWritability
             label = itemName
             expiresAt = now.addingTimeInterval(defaultExpiryDays * 24 * 60 * 60)
         }
@@ -87,16 +104,22 @@ public struct CreateShareLinkFeature {
             return true
         }
 
+        public var shareLink: URL? {
+            createdShare.flatMap { URL(string: $0.share.shareLink(serverURL: serverURL)) }
+        }
+
         public var directLink: URL? {
-            createdShare?.directLink(mode: directLinkMode)
+            createdShare.flatMap { URL(string: $0.share.directLink(serverURL: serverURL, mode: directLinkMode)) }
         }
     }
 
     public enum Action: Equatable, Sendable {
         case onAppear
         case preferencesResponse(UserPreferences)
+        case writabilityResponse(Bool)
         case labelChanged(String)
-        case accessModeChanged(ShareAccessMode)
+        case accessChoiceChanged(ShareAccessChoice)
+        case permissionsChanged(SharePermissions)
         case targetChanged(ShareTarget)
         case passwordEnabledChanged(Bool)
         case passwordChanged(String)
@@ -121,10 +144,36 @@ public struct CreateShareLinkFeature {
             case .onAppear:
                 let serverURL = state.serverURL
                 let filesClient = filesClient
+                let shouldCheckWritability = state.shouldCheckWritability
+                let isDirectory = state.isDirectory
+                let folder = state.itemPath
+                let name = state.itemName
+                let source = state.sourcePath
                 return .run { send in
-                    guard let preferences = try? await filesClient.fetchPreferences(serverURL) else { return }
-                    await send(.preferencesResponse(preferences))
+                    if let preferences = try? await filesClient.fetchPreferences(serverURL) {
+                        await send(.preferencesResponse(preferences))
+                    }
+                    guard shouldCheckWritability else { return }
+                    if isDirectory {
+                        guard let listing = try? await filesClient.browse(serverURL, source) else { return }
+                        await send(.writabilityResponse(listing.access.canWrite))
+                    } else {
+                        guard let listing = try? await filesClient.browse(serverURL, folder) else { return }
+                        let item = listing.items.first { $0.name == name }
+                        await send(.writabilityResponse(listing.access.canWrite && item?.readOnly == nil))
+                    }
                 }
+
+            case let .writabilityResponse(isWritable):
+                state.isWritable = isWritable
+                if !isWritable, state.accessChoice.accessMode == .readwrite {
+                    state.permissions = ShareAccessChoice.canDownload.applied(
+                        to: state.permissions,
+                        from: state.accessChoice
+                    )
+                    state.accessChoice = .canDownload
+                }
+                return .none
 
             case let .preferencesResponse(preferences):
                 // Match the web client: a user with a default expiration set gets expiry
@@ -142,13 +191,20 @@ public struct CreateShareLinkFeature {
                 state.label = label
                 return .none
 
-            case let .accessModeChanged(mode):
-                state.accessMode = mode
+            case let .accessChoiceChanged(choice):
+                state.permissions = choice.applied(to: state.permissions, from: state.accessChoice)
+                state.accessChoice = choice
                 state.errorMessage = nil
+                return .none
+
+            case let .permissionsChanged(permissions):
+                state.permissions = permissions
                 return .none
 
             case let .targetChanged(target):
                 state.target = target
+                state.permissions.showsVersions = target == .users
+                state.permissions.canDownloadVersions = target == .users
                 state.errorMessage = nil
                 guard target == .users, state.usersPhase.shouldLoadOnAppear else { return .none }
                 state.usersPhase = .loading
@@ -179,20 +235,24 @@ public struct CreateShareLinkFeature {
 
             case let .passwordEnabledChanged(isEnabled):
                 state.isPasswordEnabled = isEnabled
+                state.errorMessage = nil
                 return .none
 
             case let .passwordChanged(password):
                 state.password = password
+                state.errorMessage = nil
                 return .none
 
             case let .expiryEnabledChanged(isEnabled):
                 state.isExpiryEnabled = isEnabled
                 state.hasTouchedExpiry = true
+                state.errorMessage = nil
                 return .none
 
             case let .expiresAtChanged(date):
                 state.expiresAt = date
                 state.hasTouchedExpiry = true
+                state.errorMessage = nil
                 return .none
 
             case let .directLinkModeChanged(mode):
@@ -220,9 +280,12 @@ public struct CreateShareLinkFeature {
                         : state.label.trimmingCharacters(in: .whitespacesAndNewlines),
                     accessMode: state.accessMode,
                     target: state.target,
-                    password: state.isPasswordEnabled && !state.password.isEmpty ? state.password : nil,
+                    password: state.target == .anyone && state.isPasswordEnabled && !state.password.isEmpty
+                        ? state.password
+                        : nil,
                     userIds: state.target == .users ? Array(state.selectedUserIDs) : [],
-                    expiresAt: state.isExpiryEnabled ? state.expiresAt : nil
+                    expiresAt: state.isExpiryEnabled ? state.expiresAt : nil,
+                    permissions: state.permissions
                 )
                 let serverURL = state.serverURL
                 let filesClient = filesClient

@@ -15,16 +15,20 @@ enum BrowseOverlayState: Hashable {
     init(store: StoreOf<BrowseFeature>) {
         if store.phase.errorMessage != nil {
             self = .error
-        } else if store.isListingKnown, !store.isSearching, !store.hasDisplayedItems {
+        } else if store.isListingKnown, !store.isSearching, store.hasNothingToList {
             self = .empty
-        } else if store.isSearchPending, store.displayedSearchResults?.isEmpty ?? true {
+        } else if store.isAnySearchLanePending, store.isEverySearchLaneEmpty {
             // A recursive backend search is in flight with nothing to show yet (the instant
             // matches found nothing local): placeholders rather than a flash of "no results".
             self = .searching
-        } else if store.searchFailureMessage != nil, store.displayedSearchResults?.isEmpty ?? true {
+        } else if store.searchFailureMessage != nil, store.isEverySearchLaneEmpty {
             self = .searchFailed
-        } else if store.isSearching, let results = store.displayedSearchResults, results.isEmpty {
-            self = .noResults
+        } else if store.isSearching, store.displayedSearchResults != nil, store.isEverySearchLaneEmpty {
+            switch store.elsewherePhase {
+            case .loading: self = .searching
+            case .loaded where store.isShowingElsewhereResults: self = .none
+            default: self = .noResults
+            }
         } else {
             self = .none
         }
@@ -46,15 +50,13 @@ struct BrowseOverlayContent<Skeleton: View, EmptyFolder: View>: View {
             skeleton()
                 .transition(.opacity)
         case .error:
-            if let errorMessage = store.phase.errorMessage {
-                EmptyStateView(
-                    icon: IconKit.warning,
-                    message: errorMessage
-                ) {
-                    store.send(.refreshButtonTapped)
+            #if os(macOS)
+                if store.failureGuide == nil {
+                    errorState
                 }
-                .transition(.opacity)
-            }
+            #else
+                errorState
+            #endif
         case .empty:
             emptyFolder()
                 .transition(.opacity)
@@ -70,6 +72,19 @@ struct BrowseOverlayContent<Skeleton: View, EmptyFolder: View>: View {
                 .transition(.opacity)
         case .none:
             EmptyView()
+        }
+    }
+
+    @ViewBuilder
+    private var errorState: some View {
+        if let errorMessage = store.phase.errorMessage {
+            EmptyStateView(
+                icon: IconKit.warning,
+                message: errorMessage
+            ) {
+                store.send(.refreshButtonTapped)
+            }
+            .transition(.opacity)
         }
     }
 }

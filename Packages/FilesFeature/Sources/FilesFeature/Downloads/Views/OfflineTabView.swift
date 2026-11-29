@@ -49,10 +49,9 @@ struct OfflineTabView: View {
         #endif
     }
 
-    /// The Mac lists the tab as a table once it loads, like Favorites; the skeleton list stands in before.
     private var isMacTable: Bool {
         #if os(macOS)
-            listPhase != .loading
+            true
         #else
             false
         #endif
@@ -92,14 +91,6 @@ struct OfflineTabView: View {
             isEmpty: store.downloads.isEmpty && offlineStore.isEmpty,
             hasNoResults: !store.searchQuery.isEmpty && store.displayedDownloads.isEmpty && displayedPinned.isEmpty
         )
-    }
-
-    private var renameItemBinding: Binding<LocalDownload?> {
-        Binding(get: { store.renameItem }, set: {
-            if $0 == nil {
-                store.send(.renameCancelled)
-            }
-        })
     }
 
     @ViewBuilder
@@ -202,21 +193,37 @@ struct OfflineTabView: View {
         }
     }
 
+    private var stateOverlay: some View {
+        ListStateOverlay(
+            phase: listPhase,
+            errorMessage: store.errorMessage,
+            emptyIcon: IconKit.availableOffline,
+            emptyMessage: L10n.Offline.tabEmpty,
+            noResultsMessage: L10n.EmptyState.noSearchMatches(store.searchQuery),
+            guide: .offline,
+            onRetry: { store.send(.refreshButtonTapped) }
+        )
+    }
+
     var body: some View {
         NavigationStack(path: $store.scope(state: \.path, action: \.path)) {
             Group {
                 if isMacTable {
                     #if os(macOS)
-                        MacOfflineTableView(
-                            store: store,
-                            offlineStore: offlineStore,
-                            pinned: displayedPinned,
-                            saved: store.displayedDownloads,
-                            favorites: favorites,
-                            onPreview: { previewedDownload = $0 }
-                        )
-                        .backgroundGradient()
-                        .transition(.opacity)
+                        if listPhase == .loading {
+                            MacBrowseTableSkeleton()
+                        } else {
+                            MacOfflineTableView(
+                                store: store,
+                                offlineStore: offlineStore,
+                                pinned: displayedPinned,
+                                saved: store.displayedDownloads,
+                                favorites: favorites,
+                                onPreview: { previewedDownload = $0 }
+                            )
+                            .backgroundGradient()
+                            .transition(.opacity)
+                        }
                     #endif
                 } else if viewMode == .list {
                     listContent
@@ -229,28 +236,30 @@ struct OfflineTabView: View {
             // appearance, and the overlay (centered by default on whatever frame it currently
             // sees) visibly slides from that transient small frame to the real one.
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .overlay {
+                if isMacTable {
+                    stateOverlay
+                }
+            }
             .safeAreaInset(edge: .top, spacing: 0) {
                 PinnedTitleSearchHeader(
                     title: L10n.Tab.offline,
                     selectionTitle: store.isSelecting ? L10n.Common.selectedCount(store.selectedCount) : nil,
+                    subtitle: isMacTable && listPhase == .empty ? nil : L10n.Offline.footnote,
                     searchText: $store.searchQuery.sending(\.searchQueryChanged),
                     shouldFadeIntoContent: !isMacTable
                 )
             }
+            .macOfflineInspector(store, offlineStore, pinned: displayedPinned) { previewedDownload = $0 }
             // No refresh control: the tab lists what is on the device, read again on appear and
             // whenever an offline run finishes; there is nothing on the server to sync.
             // Skeleton rows live inside the List/grid (see `listContent`/`gridContent`); the
             // empty/error message is an overlay fed the list's pull to refresh drag so it
             // rubber bands with it. One animation crossfades the whole state change.
             .overlay {
-                ListStateOverlay(
-                    phase: listPhase,
-                    errorMessage: store.errorMessage,
-                    emptyIcon: IconKit.availableOffline,
-                    emptyMessage: L10n.Offline.tabEmpty,
-                    noResultsMessage: L10n.EmptyState.noSearchMatches(store.searchQuery),
-                    onRetry: { store.send(.refreshButtonTapped) }
-                )
+                if !isMacTable {
+                    stateOverlay
+                }
             }
             .animation(DSMotion.contentReveal, value: listPhase)
             .featureToast(error: store.actionErrorMessage)
@@ -325,18 +334,7 @@ struct OfflineTabView: View {
                     },
                     onCancel: { offlineStore.send(.removeCancelled) }
                 )
-                .dsSheet(item: renameItemBinding) { item in
-                    NameInputSheet(
-                        icon: IconKit.rename,
-                        title: L10n.Browse.renameTitle,
-                        placeholder: L10n.Browse.renameNamePlaceholder,
-                        confirmTitle: L10n.Common.save,
-                        initialName: item.fileName,
-                        isBusy: false,
-                        onConfirm: { store.send(.renameConfirmed($0)) },
-                        onCancel: { store.send(.renameCancelled) }
-                    )
-                }
+                .downloadRenameSheet(store: store)
                 .modifier(PreviewHostCover(
                     host: $store.scope(state: \.previewHost, action: \.previewHost),
                     zoom: zoom,

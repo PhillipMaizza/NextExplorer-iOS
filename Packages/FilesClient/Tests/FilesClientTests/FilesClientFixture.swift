@@ -84,6 +84,11 @@ enum FilesClientFixture: String, FixtureFile {
     case folderSizeErrorExcluded = "folder-size/error-excluded"
     case folderSizeRefreshAccepted = "folder-size/refresh-accepted"
 
+    // MARK: archive
+
+    case archiveListRoot = "archive/list-root"
+    case archiveExtractDone = "archive/extract-done"
+
     // MARK: item-mutation
 
     case itemMutationDeleteOutcomeMixed = "item-mutation/delete-outcome-mixed"
@@ -91,11 +96,15 @@ enum FilesClientFixture: String, FixtureFile {
     case itemMutationCompressedBundleDirectory = "item-mutation/compressed-bundle-directory"
     case itemMutationCompressedDocumentsZip = "item-mutation/compressed-documents-zip"
     case itemMutationCreatedNotesTxt = "item-mutation/created-notes-txt"
+    case itemMutationFolderUploadReserved = "item-mutation/folder-upload-reserved"
     case itemMutationErrorTransferToRoot = "item-mutation/error-transfer-to-root"
     case itemMutationNdjsonCompressDone = "item-mutation/ndjson-compress-done"
+    case itemMutationNdjsonExtractHereDone = "item-mutation/ndjson-extract-here-done"
     case itemMutationNdjsonCompressError = "item-mutation/ndjson-compress-error"
     case itemMutationNdjsonDeleteDone = "item-mutation/ndjson-delete-done"
     case itemMutationNdjsonExtractDone = "item-mutation/ndjson-extract-done"
+    case itemMutationNdjsonExtractPasswordRequired = "item-mutation/ndjson-extract-password-required"
+    case itemMutationNdjsonExtractPasswordInvalid = "item-mutation/ndjson-extract-password-invalid"
     case itemMutationNdjsonMoveDone = "item-mutation/ndjson-move-done"
     case itemMutationNdjsonMoveError = "item-mutation/ndjson-move-error"
     case itemMutationRecentDestinations = "item-mutation/recent-destinations"
@@ -232,8 +241,10 @@ enum FilesClientFixture: String, FixtureFile {
     var fileExtension: String {
         switch self {
         case .itemMutationNdjsonCompressDone, .itemMutationNdjsonCompressError, .itemMutationNdjsonDeleteDone,
-             .itemMutationNdjsonExtractDone, .itemMutationNdjsonMoveDone, .itemMutationNdjsonMoveError,
-             .trashRestoreToDone, .trashRestoreToError:
+             .itemMutationNdjsonExtractDone, .itemMutationNdjsonExtractHereDone, .itemMutationNdjsonMoveDone,
+             .itemMutationNdjsonExtractPasswordRequired, .itemMutationNdjsonExtractPasswordInvalid,
+             .itemMutationNdjsonMoveError,
+             .trashRestoreToDone, .trashRestoreToError, .archiveExtractDone:
             "ndjson"
         default:
             "json"

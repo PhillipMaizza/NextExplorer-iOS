@@ -200,7 +200,7 @@ public extension FilesClient {
         },
         fetchTextContent: { _, _ in "" },
         saveTextContent: { _, _, _ in },
-        extractZip: { _, item in
+        extractZip: { _, item, _ in
             FileItem(
                 name: item.name.replacingOccurrences(of: ".zip", with: ""),
                 path: item.path,
@@ -209,6 +209,14 @@ public extension FilesClient {
                 kind: "directory"
             )
         },
+        extractZipHere: { _, _, _ in [] },
+        listArchive: { _, _, inside in
+            ArchiveListing(inside: inside, entries: [])
+        },
+        downloadArchiveEntry: { _, _, entryPath in
+            emptyStandIn(named: (entryPath as NSString).lastPathComponent, in: "Downloads-Preview")
+        },
+        extractArchiveEntries: { _, _, _ in [] },
         downloadRawFile: { _, item in
             emptyStandIn(named: item.name, in: "Downloads-Preview")
         },
@@ -226,10 +234,17 @@ public extension FilesClient {
             onProgress(TransferProgress(receivedBytes: 1, expectedBytes: 1))
             return fileURL
         },
+        downloadArchive: { _, _, _, onProgress in
+            let fileURL = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+            try? Data().write(to: fileURL)
+            onProgress(TransferProgress(receivedBytes: 1, expectedBytes: nil))
+            return fileURL
+        },
         flushDownloadConnections: {},
         uploadFile: { _, _, _, _, onProgress in onProgress(1) },
-        compressItem: { _, item in
-            FileItem(name: "\(item.name).zip", path: item.path, dateModified: Date(), size: 0, kind: "zip")
+        reserveFolderUpload: { _, _, folderName in folderName },
+        compressItems: { _, items in
+            FileItem(name: "\(items[0].name).zip", path: items[0].path, dateModified: Date(), size: 0, kind: "zip")
         },
         createShareLink: { _, request in
             let token = "PREVIEW1234"
@@ -242,6 +257,7 @@ public extension FilesClient {
                 accessMode: request.accessMode,
                 sharingType: request.target,
                 hasPassword: request.password?.isEmpty == false,
+                permissions: request.permissions ?? SharePermissions(),
                 expiresAt: request.expiresAt,
                 label: request.label,
                 createdAt: Date(),
@@ -739,7 +755,7 @@ public extension Share {
             id: id, shareToken: shareToken, ownerId: ownerId,
             sourcePath: sourcePath, sourceSpace: sourceSpace, sourceName: sourceName, isDirectory: isDirectory,
             accessMode: request.accessMode, sharingType: request.target, hasPassword: hasPassword,
-            expiresAt: request.expiresAt, label: request.label,
+            permissions: request.permissions ?? permissions, expiresAt: request.expiresAt, label: request.label,
             downloadCount: downloadCount, lastAccessedAt: lastAccessedAt,
             permittedUserIds: request.target == .users ? request.userIds : nil,
             createdAt: createdAt, updatedAt: date

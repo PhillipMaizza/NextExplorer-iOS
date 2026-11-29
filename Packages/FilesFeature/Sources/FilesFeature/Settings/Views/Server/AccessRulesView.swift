@@ -37,7 +37,7 @@ struct AccessRulesView: View {
                         store.send(.addRuleTapped, animation: DSMotion.listDiff)
                     }
 
-                    if let error = store.errorMessage ?? store.phase.errorMessage {
+                    if let error = store.errorMessage ?? store.pathError ?? store.phase.errorMessage {
                         DSErrorCard(error)
                     }
 
@@ -159,6 +159,18 @@ private extension AccessRulesFeature.State {
                 initialState: .preview(rules: [
                     AccessRule(id: "1", path: "Documents/Reports", isRecursive: true, permission: .readOnly),
                     AccessRule(id: "2", path: "Private", isRecursive: false, permission: .hidden),
+                ])
+            ) { AccessRulesFeature() }
+        )
+    }
+}
+
+#Preview("Path outside the volumes") {
+    NavigationStack {
+        AccessRulesView(
+            store: Store(
+                initialState: .preview(rules: [
+                    AccessRule(id: "1", path: "../Reports", isRecursive: true, permission: .readOnly),
                 ])
             ) { AccessRulesFeature() }
         )

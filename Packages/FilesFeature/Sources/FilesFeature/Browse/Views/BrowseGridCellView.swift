@@ -38,6 +38,7 @@ struct GridCellView: View {
     /// the preview holds off until ready.
     var isOpening: Bool = false
     var isAvailableOffline: Bool = false
+    var isFolderWell = false
     var isLaunchFolder = false
     /// Shown in place of an unknown size, as a list row does.
     private let dateModified: Date?
@@ -94,9 +95,11 @@ struct GridCellView: View {
         matchedSource: PreviewMatchedSource? = nil,
         isOpening: Bool = false,
         isAvailableOffline: Bool = false,
+        isFolderWell: Bool = false,
         isLaunchFolder: Bool = false
     ) {
         self.isAvailableOffline = isAvailableOffline
+        self.isFolderWell = isFolderWell
         self.isLaunchFolder = isLaunchFolder
         name = item.name
         isDirectory = item.isDirectory
@@ -154,7 +157,7 @@ struct GridCellView: View {
     }
 
     var body: some View {
-        if isDirectory {
+        if isDirectory, !isFolderWell {
             FolderGridTile(
                 name: displayName,
                 isHidden: isHidden,
@@ -200,7 +203,18 @@ struct GridCellView: View {
 
     @ViewBuilder
     private var picture: some View {
-        if isEligibleForThumbnail, let serverURL, let itemID {
+        if isDirectory {
+            GridWellSymbol(kind: "") { _ in
+                GeometryReader { proxy in
+                    if customIcon == nil {
+                        FolderTile(size: min(proxy.size.width, proxy.size.height))
+                            .frame(width: proxy.size.width, height: proxy.size.height)
+                    } else {
+                        folderIcon
+                    }
+                }
+            }
+        } else if isEligibleForThumbnail, let serverURL, let itemID {
             ThumbnailImage(
                 serverURL: serverURL, path: itemID, signature: thumbnailSignature, fallbackIcon: IconKit.document,
                 iconTint: Color.secondaryDS,
@@ -223,6 +237,16 @@ struct GridCellView: View {
         GridCellView(name: "Documents", isDirectory: true, isFavorite: true, isAvailableOffline: true)
     }
     .frame(width: Constants.previewFolderWidth * 2 + .space12)
+    .padding(.space16)
+    .background(Color.backgroundPrimary)
+}
+
+#Preview("Folder in a well") {
+    GridCellView(
+        item: FileItem(name: "Invoices", path: "", dateModified: .distantPast, size: 0, kind: "directory"),
+        isFolderWell: true
+    )
+    .frame(width: Constants.previewFolderWidth)
     .padding(.space16)
     .background(Color.backgroundPrimary)
 }

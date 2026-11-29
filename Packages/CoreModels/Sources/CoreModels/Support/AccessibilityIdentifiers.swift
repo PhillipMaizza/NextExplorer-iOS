@@ -43,8 +43,13 @@ public enum AccessibilityIdentifiers {
         public static let spotlightField = "search.spotlightField"
     }
 
+    public enum Alert {
+        public static let confirm = "alert.confirm"
+    }
+
     public enum Toast {
         public static let message = "toast.message"
+        public static let close = "toast.close"
     }
 
     public enum Offline {
@@ -65,6 +70,7 @@ public enum AccessibilityIdentifiers {
 
         /// A share page's Delete, apart from the confirm button of the same name.
         public static let deleteShare = "shared.deleteShare"
+        public static let openShare = "shared.openShare"
         /// The Edit page's Save check in the navigation bar.
         public static let saveEdit = "shared.saveEdit"
         /// The Edit page's People row, which pushes the people picker.
@@ -77,6 +83,7 @@ public enum AccessibilityIdentifiers {
         public static let moreMenu = "browse.moreMenu"
         public static let gridSettingsButton = "browse.gridSettingsButton"
         public static let trashButton = "browse.trashButton"
+        public static let peekCard = "browse.peekCard"
         /// Every type chip over a folder or search results, so row lookups can skip a chip named like a folder.
         public static let filterChip = "browse.filterChip"
     }

@@ -39,11 +39,39 @@ extension FilesService {
     }
 
     struct ExtractZipBody: Encodable {
+        enum Destination: String, Encodable {
+            case current
+        }
+
         let path: String
+        var destination: Destination?
+        var password: String?
     }
 
     struct ExtractZipEnvelope: Decodable {
         let item: FileItem
+    }
+
+    struct ExtractZipHereEnvelope: Decodable {
+        let items: [FileItem]
+    }
+
+    struct ArchiveExtractBody: Encodable {
+        let path: String
+        let entries: [String]
+    }
+
+    struct ArchiveExtractEnvelope: Decodable {
+        let items: [FileItem]
+    }
+
+    struct FolderUploadBody: Encodable {
+        let uploadTo: String
+        let sourceRoot: String
+    }
+
+    struct FolderUploadEnvelope: Decodable {
+        let targetRoot: String
     }
 
     struct CompressItemBody: Encodable {
@@ -63,6 +91,7 @@ extension FilesService {
 
         let type: String?
         let message: String?
+        let code: String?
         /// A transfer's progress (`copiedBytes` of `totalBytes`), or an archive's (`percent`).
         let copiedBytes: Int64?
         let totalBytes: Int64?
@@ -76,6 +105,18 @@ extension FilesService {
                 return min(max(Double(copiedBytes) / Double(totalBytes), 0), 1)
             }
             return percent.map { min(max($0 / 100, 0), 1) }
+        }
+    }
+
+    enum ArchivePasswordCode: String {
+        case required = "ARCHIVE_PASSWORD_REQUIRED"
+        case invalid = "ARCHIVE_INVALID_PASSWORD"
+
+        var error: FilesClientError {
+            switch self {
+            case .required: .archivePasswordRequired
+            case .invalid: .archiveInvalidPassword
+            }
         }
     }
 
