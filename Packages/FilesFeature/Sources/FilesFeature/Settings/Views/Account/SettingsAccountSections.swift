@@ -16,14 +16,13 @@ private enum Constants {
 
 // MARK: Accounts (multiserver switcher)
 
-/// The signed in servers/accounts. The active account sits on top with a disclosure chevron;
-/// expanding it reveals sign out (which acts on the active session). The other accounts follow,
-/// each switching on tap (no reauth) with a trailing swipe to sign it out, then a row to add
-/// another. The switch / remove / add work is owned upstream where `authClient` lives; this only
-/// renders `store.accounts` and emits intent. Hidden while searching.
+/// The signed in servers/accounts. The active account sits on top with sign out always under it
+/// (acting on the active session). The other accounts follow, each switching on tap (no reauth)
+/// with a trailing swipe to sign it out, then a row to add another. The switch / remove / add work
+/// is owned upstream where `authClient` lives; this only renders `store.accounts` and emits intent.
+/// Hidden while searching.
 struct SettingsAccountsSection: View {
     let store: StoreOf<SettingsFeature>
-    @State private var isActiveAccountExpanded = false
     /// On iPad the sidebar's account popover switches, adds, signs out and opens the second factor,
     /// so the section is left out there.
     @Environment(\.isSplitViewDetail) private var isSplitViewDetail
@@ -41,9 +40,7 @@ struct SettingsAccountsSection: View {
     private var accountsSection: some View {
         Section {
             activeAccountRow(activeAccount)
-            if isActiveAccountExpanded {
-                signOutRow
-            }
+            signOutRow
             ForEach(store.accountRows.filter { !$0.isActive }) { account in
                 switchableAccountRow(account)
             }
@@ -54,44 +51,27 @@ struct SettingsAccountsSection: View {
         .listRowBackground(Color.backgroundSecondary)
     }
 
-    /// The active account: tapping toggles the disclosure rather than switching (it is already
-    /// active). The chevron flips like the Shared card's header.
     private func activeAccountRow(_ account: AccountSummary) -> some View {
-        Button {
-            withAnimation(DSMotion.disclosure) { isActiveAccountExpanded.toggle() }
-        } label: {
-            HStack(spacing: Constants.profileRowSpacing) {
-                AvatarView.person(account.displayName, size: Constants.avatarSize)
+        HStack(spacing: Constants.profileRowSpacing) {
+            AvatarView.person(account.displayName, size: Constants.avatarSize)
 
-                VStack(alignment: .leading, spacing: .space2) {
-                    Text(account.displayName).type(.body2(.bold), style: .primaryOnSurface)
-                    if let server = account.serverSubtitle {
-                        Text(server)
-                            .type(.body3(.regular), style: .secondary)
-                            .lineLimit(1)
-                            .truncationMode(.middle)
-                    }
+            VStack(alignment: .leading, spacing: .space2) {
+                Text(account.displayName).type(.body2(.bold), style: .primaryOnSurface)
+                if let server = account.serverSubtitle {
+                    Text(server)
+                        .type(.body3(.regular), style: .secondary)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
                 }
-
-                Spacer()
-
-                activeBadge
-
-                IconKit.chevronDown
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(Color.tertiaryDS)
-                    .frame(width: .iconXSmall, height: .iconXSmall)
-                    .rotationEffect(.degrees(isActiveAccountExpanded ? 180 : 0))
             }
-            .contentShape(Rectangle())
+
+            Spacer()
+
+            activeBadge
         }
-        .buttonStyle(.plain)
-        .disabled(store.isSigningOut)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier(AccessibilityIdentifiers.Settings.activeAccount)
         .accessibilityLabel(L10n.Settings.accountActiveLabel(account.displayName, account.serverHost))
-        .accessibilityAddTraits(isActiveAccountExpanded ? [.isButton, .isSelected] : .isButton)
     }
 
     private func switchableAccountRow(_ account: AccountSummary) -> some View {

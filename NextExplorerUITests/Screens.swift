@@ -767,20 +767,12 @@ struct SettingsScreen {
         _ = addAccountRow.waitToAppear()
     }
 
-    /// Brings Sign Out on screen: in the account popover on iPad, under the expanded active
-    /// account on iPhone.
+    /// Brings Sign Out on screen: in the account popover on iPad; on iPhone it always shows under
+    /// the active account.
     func revealSignOut() {
         if keepsAccountsInSidebar {
             openAccounts()
-        } else if activeAccountRow.waitToAppear() {
-            activeAccountRow.tap()
         }
-    }
-
-    /// The active account row (expands to reveal Sign Out). A stable identifier
-    /// since its label is a combined accessibility element.
-    var activeAccountRow: XCUIElement {
-        app.buttons[AccessibilityIdentifiers.Settings.activeAccount].firstMatch
     }
 
     /// The DSAlertSheet's destructive confirm button.

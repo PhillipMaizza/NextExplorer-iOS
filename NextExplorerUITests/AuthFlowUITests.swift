@@ -15,7 +15,7 @@
             )
             selectTab(TabBar(app: app).settings, until: settings.root)
             settings.revealSignOut()
-            XCTAssertTrue(settings.signOutButton.waitToAppear(), "Expanding the account should reveal Sign Out")
+            XCTAssertTrue(settings.signOutButton.waitToAppear(), "Settings should show Sign Out")
             settings.signOutButton.tap()
             XCTAssertTrue(settings.confirmSignOut.waitToAppear(), "Sign out should present a confirmation sheet")
             settings.confirmSignOut.tap()
