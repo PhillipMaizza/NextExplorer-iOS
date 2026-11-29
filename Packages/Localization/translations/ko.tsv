@@ -1308,3 +1308,7 @@ requireSignIn.keepOfflineFilesFooter	끄면 잠글 때 이 계정의 오프라�
 shareUpload.locked	NextExplorer가 잠겨 있습니다. 앱을 열고 다시 로그인한 다음 다시 공유하세요.
 requireSignIn.navigationTitle	로그인 요구
 requireSignIn.toggle	로그인 요구
+media.playbackSpeed	재생 속도
+media.speedValue	%@×
+media.skipBack	10초 뒤로
+media.skipForward	10초 앞으로

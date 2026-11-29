@@ -1272,3 +1272,7 @@ requireSignIn.keepOfflineFilesFooter	Kapalıyken kilitleme bu hesabın çevrimd�
 shareUpload.locked	NextExplorer kilitli. Uygulamayı aç, yeniden oturum aç ve sonra tekrar paylaş.
 requireSignIn.navigationTitle	Oturum Açmayı İste
 requireSignIn.toggle	Oturum Açmayı İste
+media.playbackSpeed	Oynatma Hızı
+media.speedValue	%@×
+media.skipBack	10 Saniye Geri
+media.skipForward	10 Saniye İleri

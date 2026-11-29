@@ -1344,3 +1344,7 @@ requireSignIn.keepOfflineFilesFooter	Als dit uit staat, verwijdert vergrendelen 
 shareUpload.locked	NextExplorer is vergrendeld. Open de app, log opnieuw in en deel daarna opnieuw.
 requireSignIn.navigationTitle	Inloggen vereisen
 requireSignIn.toggle	Inloggen vereisen
+media.playbackSpeed	Afspeelsnelheid
+media.speedValue	%@×
+media.skipBack	10 seconden terug
+media.skipForward	10 seconden vooruit

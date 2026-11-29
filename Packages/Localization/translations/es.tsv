@@ -1344,3 +1344,7 @@ requireSignIn.keepOfflineFilesFooter	Si está desactivado, al bloquear también 
 shareUpload.locked	NextExplorer está bloqueado. Ábrelo, vuelve a iniciar sesión y comparte de nuevo.
 requireSignIn.navigationTitle	Exigir inicio de sesión
 requireSignIn.toggle	Exigir inicio de sesión
+media.playbackSpeed	Velocidad de reproducción
+media.speedValue	%@×
+media.skipBack	Retroceder 10 segundos
+media.skipForward	Avanzar 10 segundos

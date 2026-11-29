@@ -1273,3 +1273,7 @@ requireSignIn.keepOfflineFilesFooter	Όταν είναι ανενεργό, το 
 shareUpload.locked	Το NextExplorer είναι κλειδωμένο. Ανοίξτε το, συνδεθείτε ξανά και μετά κοινοποιήστε ξανά.
 requireSignIn.navigationTitle	Απαίτηση σύνδεσης
 requireSignIn.toggle	Απαίτηση σύνδεσης
+media.playbackSpeed	Ταχύτητα αναπαραγωγής
+media.speedValue	%@×
+media.skipBack	Πίσω 10 δευτερόλεπτα
+media.skipForward	Μπροστά 10 δευτερόλεπτα

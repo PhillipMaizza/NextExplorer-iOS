@@ -1348,3 +1348,7 @@ requireSignIn.keepOfflineFilesFooter	Když je vypnuto, zamčení z tohoto zaří
 shareUpload.locked	NextExplorer je zamčený. Otevřete ho, znovu se přihlaste a pak sdílejte znovu.
 requireSignIn.navigationTitle	Vyžadovat přihlášení
 requireSignIn.toggle	Vyžadovat přihlášení
+media.playbackSpeed	Rychlost přehrávání
+media.speedValue	%@×
+media.skipBack	Zpět o 10 sekund
+media.skipForward	Vpřed o 10 sekund

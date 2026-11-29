@@ -1308,3 +1308,7 @@ requireSignIn.keepOfflineFilesFooter	オフにすると、ロック時にこの�
 shareUpload.locked	NextExplorer はロックされています。アプリを開いて再度サインインしてから、もう一度共有してください。
 requireSignIn.navigationTitle	サインインを要求
 requireSignIn.toggle	サインインを要求
+media.playbackSpeed	再生速度
+media.speedValue	%@×
+media.skipBack	10秒戻る
+media.skipForward	10秒進む

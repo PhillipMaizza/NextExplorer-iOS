@@ -1380,3 +1380,7 @@ requireSignIn.keepOfflineFilesFooter	Când este dezactivat, blocarea elimină de
 shareUpload.locked	NextExplorer este blocat. Deschide aplicația, autentifică-te din nou, apoi partajează din nou.
 requireSignIn.navigationTitle	Solicită autentificarea
 requireSignIn.toggle	Solicită autentificarea
+media.playbackSpeed	Viteză de redare
+media.speedValue	%@×
+media.skipBack	Înapoi 10 secunde
+media.skipForward	Înainte 10 secunde

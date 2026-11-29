@@ -1416,3 +1416,7 @@ requireSignIn.keepOfflineFilesFooter	Gdy wyłączone, blokada usuwa też z tego 
 shareUpload.locked	NextExplorer jest zablokowany. Otwórz aplikację, zaloguj się ponownie i udostępnij jeszcze raz.
 requireSignIn.navigationTitle	Wymagaj logowania
 requireSignIn.toggle	Wymagaj logowania
+media.playbackSpeed	Szybkość odtwarzania
+media.speedValue	%@×
+media.skipBack	10 sekund wstecz
+media.skipForward	10 sekund do przodu

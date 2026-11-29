@@ -1344,3 +1344,7 @@ requireSignIn.keepOfflineFilesFooter	बंद होने पर, लॉक �
 shareUpload.locked	NextExplorer लॉक है। इसे खोलें, फिर से साइन इन करें, फिर दोबारा शेयर करें।
 requireSignIn.navigationTitle	साइन इन ज़रूरी करें
 requireSignIn.toggle	साइन इन ज़रूरी करें
+media.playbackSpeed	प्लेबैक गति
+media.speedValue	%@×
+media.skipBack	10 सेकंड पीछे
+media.skipForward	10 सेकंड आगे

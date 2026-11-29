@@ -1344,3 +1344,7 @@ requireSignIn.keepOfflineFilesFooter	Se disattivato, il blocco rimuove da questo
 shareUpload.locked	NextExplorer è bloccato. Aprilo, accedi di nuovo e poi condividi ancora.
 requireSignIn.navigationTitle	Richiedi accesso
 requireSignIn.toggle	Richiedi accesso
+media.playbackSpeed	Velocità di riproduzione
+media.speedValue	%@×
+media.skipBack	Indietro di 10 secondi
+media.skipForward	Avanti di 10 secondi

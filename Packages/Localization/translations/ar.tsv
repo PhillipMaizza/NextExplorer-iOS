@@ -1488,3 +1488,7 @@ requireSignIn.keepOfflineFilesFooter	عند الإيقاف، يزيل القفل
 shareUpload.locked	NextExplorer مقفل. افتحه وسجّل الدخول مرة أخرى، ثم شارك مجددًا.
 requireSignIn.navigationTitle	طلب تسجيل الدخول
 requireSignIn.toggle	طلب تسجيل الدخول
+media.playbackSpeed	سرعة التشغيل
+media.speedValue	%@×
+media.skipBack	الرجوع 10 ثوانٍ
+media.skipForward	التقديم 10 ثوانٍ

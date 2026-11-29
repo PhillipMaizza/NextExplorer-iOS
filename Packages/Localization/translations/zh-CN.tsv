@@ -1308,3 +1308,7 @@ requireSignIn.keepOfflineFilesFooter	关闭后，锁定时还会从此设备移�
 shareUpload.locked	NextExplorer 已锁定。请打开应用重新登录，然后再次共享。
 requireSignIn.navigationTitle	要求登录
 requireSignIn.toggle	要求登录
+media.playbackSpeed	播放速度
+media.speedValue	%@×
+media.skipBack	后退 10 秒
+media.skipForward	前进 10 秒

@@ -1273,3 +1273,7 @@ requireSignIn.keepOfflineFilesFooter	Ha ki van kapcsolva, a zárolás erről az 
 shareUpload.locked	A NextExplorer zárolva van. Nyisd meg, jelentkezz be újra, majd oszd meg ismét.
 requireSignIn.navigationTitle	Bejelentkezés kérése
 requireSignIn.toggle	Bejelentkezés kérése
+media.playbackSpeed	Lejátszási sebesség
+media.speedValue	%@×
+media.skipBack	10 másodperccel vissza
+media.skipForward	10 másodperccel előre

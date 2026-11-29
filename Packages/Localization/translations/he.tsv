@@ -1313,3 +1313,7 @@ requireSignIn.keepOfflineFilesFooter	כשהאפשרות כבויה, הנעילה
 shareUpload.locked	NextExplorer נעול. פתח אותו, התחבר שוב ואז שתף שוב.
 requireSignIn.navigationTitle	דרישת התחברות
 requireSignIn.toggle	דרישת התחברות
+media.playbackSpeed	מהירות הפעלה
+media.speedValue	%@×
+media.skipBack	10 שניות אחורה
+media.skipForward	10 שניות קדימה
