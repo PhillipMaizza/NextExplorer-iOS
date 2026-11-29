@@ -419,6 +419,8 @@ settings.serverStorageUsed	%1$@ din %2$@
 settings.sectionLicenses	Licențe
 settings.sectionLegal	Aspecte legale
 settings.sectionAdmin	Administrare
+settings.adminGroupAccess	Acces și recuperare
+settings.adminGroupMonitoring	Monitorizare
 settings.sectionInfo	Informații
 settings.toggleShowHiddenFiles	Afișează fișierele ascunse
 settings.toggleRenderHTML	Randează paginile HTML

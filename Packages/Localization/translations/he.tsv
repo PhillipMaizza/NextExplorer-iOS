@@ -608,6 +608,8 @@ settings.serverStorageUsed	%1$@ מתוך %2$@
 settings.sectionLicenses	רישיונות
 settings.sectionLegal	משפטי
 settings.sectionAdmin	ניהול
+settings.adminGroupAccess	גישה ושחזור
+settings.adminGroupMonitoring	ניטור
 settings.sectionInfo	מידע
 settings.toggleShowHiddenFiles	הצגת קבצים מוסתרים
 settings.toggleRenderHTML	הצגת דפי HTML

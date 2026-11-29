@@ -582,6 +582,8 @@ settings.serverStorageUsed	%1$@ dari %2$@
 settings.sectionLicenses	Lisensi
 settings.sectionLegal	Hukum
 settings.sectionAdmin	Admin
+settings.adminGroupAccess	Akses dan Pemulihan
+settings.adminGroupMonitoring	Pemantauan
 settings.sectionInfo	Info
 settings.toggleShowHiddenFiles	Tampilkan File Tersembunyi
 settings.toggleRenderHTML	Render Halaman HTML

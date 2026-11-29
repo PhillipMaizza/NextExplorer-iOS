@@ -393,6 +393,8 @@ settings.serverStorageUsed	%2$@ 中的 %1$@
 settings.sectionLicenses	授權
 settings.sectionLegal	法律
 settings.sectionAdmin	管理
+settings.adminGroupAccess	存取與復原
+settings.adminGroupMonitoring	監控
 settings.sectionInfo	資訊
 settings.toggleShowHiddenFiles	顯示隱藏檔案
 settings.toggleRenderHTML	算繪 HTML 頁面

@@ -393,6 +393,8 @@ settings.serverStorageUsed	%2$@ 中的 %1$@
 settings.sectionLicenses	许可证
 settings.sectionLegal	法律
 settings.sectionAdmin	管理
+settings.adminGroupAccess	访问与恢复
+settings.adminGroupMonitoring	监控
 settings.sectionInfo	信息
 settings.toggleShowHiddenFiles	显示隐藏文件
 settings.toggleRenderHTML	渲染 HTML 页面

@@ -677,6 +677,8 @@ settings.serverStorageUsed	%1$@ of %2$@
 settings.sectionLicenses	Licenses
 settings.sectionLegal	Legal
 settings.sectionAdmin	Admin
+settings.adminGroupAccess	Access and Recovery
+settings.adminGroupMonitoring	Monitoring
 settings.sectionInfo	Info
 settings.toggleShowHiddenFiles	Show Hidden Files
 settings.toggleRenderHTML	Render HTML Pages

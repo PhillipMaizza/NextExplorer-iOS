@@ -393,6 +393,8 @@ settings.serverStorageUsed	%2$@ 중 %1$@
 settings.sectionLicenses	라이선스
 settings.sectionLegal	법률
 settings.sectionAdmin	관리
+settings.adminGroupAccess	접근 및 복구
+settings.adminGroupMonitoring	모니터링
 settings.sectionInfo	정보
 settings.toggleShowHiddenFiles	숨김 파일 표시
 settings.toggleRenderHTML	HTML 페이지 렌더링

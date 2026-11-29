@@ -203,10 +203,10 @@ struct SettingsProfileSection: View {
 
 // MARK: Server admin
 
-/// Admin only server config that isn't per user: thumbnail generation and folder access
-/// rules, each a pushed detail screen. Mirrors the web client's admin settings pages.
+/// Admin only server config that isn't per user, in three groups: files, access and recovery,
+/// monitoring. Each row pushes its own screen. Mirrors the web client's admin settings pages.
 struct SettingsServerAdminSection: View {
-    @Bindable var store: StoreOf<SettingsFeature>
+    let store: StoreOf<SettingsFeature>
 
     var body: some View {
         if store.user.isAdmin {
@@ -214,20 +214,25 @@ struct SettingsServerAdminSection: View {
                 DSNavigationRow(title: L10n.Settings.rowThumbnails, icon: IconKit.photo) {
                     store.send(.thumbnailSettingsButtonTapped)
                 }
-                DSNavigationRow(title: L10n.Settings.rowAccessRules, icon: IconKit.shield) {
-                    store.send(.accessRulesButtonTapped)
-                }
                 DSNavigationRow(title: L10n.UploadSettings.navigationTitle, icon: IconKit.upload) {
                     store.send(.uploadSettingsButtonTapped)
-                }
-                DSNavigationRow(title: L10n.SearchIndexSettings.navigationTitle, icon: IconKit.search) {
-                    store.send(.searchIndexSettingsButtonTapped)
                 }
                 DSNavigationRow(title: L10n.FolderSizeSettings.navigationTitle, icon: IconKit.folder) {
                     store.send(.folderSizeSettingsButtonTapped)
                 }
+                DSNavigationRow(title: L10n.SearchIndexSettings.navigationTitle, icon: IconKit.search) {
+                    store.send(.searchIndexSettingsButtonTapped)
+                }
                 DSNavigationRow(title: L10n.FfmpegSettings.navigationTitle, icon: IconKit.film) {
                     store.send(.ffmpegSettingsButtonTapped)
+                }
+            } header: {
+                AdminGroupHeader(title: L10n.Settings.sectionFiles)
+            }
+            .listRowBackground(Color.backgroundSecondary)
+            Section {
+                DSNavigationRow(title: L10n.Settings.rowAccessRules, icon: IconKit.shield) {
+                    store.send(.accessRulesButtonTapped)
                 }
                 DSNavigationRow(title: L10n.TrashSettings.navigationTitle, icon: IconKit.delete) {
                     store.send(.trashSettingsButtonTapped)
@@ -235,6 +240,11 @@ struct SettingsServerAdminSection: View {
                 DSNavigationRow(title: L10n.VersionedFiles.navigationTitle, icon: IconKit.archiveDocument) {
                     store.send(.versionedFilesButtonTapped)
                 }
+            } header: {
+                AdminGroupHeader(title: L10n.Settings.adminGroupAccess)
+            }
+            .listRowBackground(Color.backgroundSecondary)
+            Section {
                 DSNavigationRow(title: L10n.ActivityLog.navigationTitle, icon: IconKit.time) {
                     store.send(.activityLogButtonTapped)
                 }
@@ -242,13 +252,19 @@ struct SettingsServerAdminSection: View {
                     store.send(.serverToolsButtonTapped)
                 }
             } header: {
-                SettingsSectionHeader(L10n.Settings.sectionAdmin)
+                AdminGroupHeader(title: L10n.Settings.adminGroupMonitoring)
             }
             .listRowBackground(Color.backgroundSecondary)
-            .navigationDestination(item: $store.scope(state: \.serverTools, action: \.serverTools)) { toolsStore in
-                ServerToolsView(store: toolsStore)
-            }
         }
+    }
+}
+
+private struct AdminGroupHeader: View {
+    let title: String
+
+    var body: some View {
+        DSFieldLabel(title)
+            .accessibilityAddTraits(.isHeader)
     }
 }
 

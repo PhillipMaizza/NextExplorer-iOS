@@ -595,6 +595,8 @@ settings.serverStorageUsed	%1$@ / %2$@
 settings.sectionLicenses	Lisenssit
 settings.sectionLegal	Oikeudelliset tiedot
 settings.sectionAdmin	Ylläpito
+settings.adminGroupAccess	Käyttö ja palautus
+settings.adminGroupMonitoring	Valvonta
 settings.sectionInfo	Tiedot
 settings.toggleShowHiddenFiles	Näytä piilotetut tiedostot
 settings.toggleRenderHTML	Hahmonna HTML-sivut

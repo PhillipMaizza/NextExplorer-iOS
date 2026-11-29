@@ -458,6 +458,8 @@ settings.serverStorageUsed	%1$@ من %2$@
 settings.sectionLicenses	التراخيص
 settings.sectionLegal	قانوني
 settings.sectionAdmin	الإدارة
+settings.adminGroupAccess	الوصول والاسترداد
+settings.adminGroupMonitoring	المراقبة
 settings.sectionInfo	معلومات
 settings.toggleShowHiddenFiles	إظهار الملفات المخفية
 settings.toggleRenderHTML	عرض صفحات HTML

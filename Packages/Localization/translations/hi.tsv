@@ -406,6 +406,8 @@ settings.serverStorageUsed	%2$@ में से %1$@
 settings.sectionLicenses	लाइसेंस
 settings.sectionLegal	कानूनी
 settings.sectionAdmin	व्यवस्थापन
+settings.adminGroupAccess	पहुँच और पुनर्प्राप्ति
+settings.adminGroupMonitoring	निगरानी
 settings.sectionInfo	जानकारी
 settings.toggleShowHiddenFiles	छिपी हुई फ़ाइलें दिखाएं
 settings.toggleRenderHTML	HTML पृष्ठ रेंडर करें

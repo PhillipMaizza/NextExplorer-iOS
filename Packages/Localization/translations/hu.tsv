@@ -595,6 +595,8 @@ settings.serverStorageUsed	%1$@ / %2$@
 settings.sectionLicenses	Licencek
 settings.sectionLegal	Jogi információk
 settings.sectionAdmin	Adminisztráció
+settings.adminGroupAccess	Hozzáférés és helyreállítás
+settings.adminGroupMonitoring	Megfigyelés
 settings.sectionInfo	Információk
 settings.toggleShowHiddenFiles	Rejtett fájlok megjelenítése
 settings.toggleRenderHTML	HTML-oldalak megjelenítése

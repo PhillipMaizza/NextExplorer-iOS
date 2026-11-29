@@ -621,6 +621,8 @@ settings.serverStorageUsed	%1$@ із %2$@
 settings.sectionLicenses	Ліцензії
 settings.sectionLegal	Правова інформація
 settings.sectionAdmin	Адміністрування
+settings.adminGroupAccess	Доступ і відновлення
+settings.adminGroupMonitoring	Моніторинг
 settings.sectionInfo	Інформація
 settings.toggleShowHiddenFiles	Показувати приховані файли
 settings.toggleRenderHTML	Відображати сторінки HTML

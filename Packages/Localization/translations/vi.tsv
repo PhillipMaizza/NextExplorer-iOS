@@ -582,6 +582,8 @@ settings.serverStorageUsed	%1$@ trên %2$@
 settings.sectionLicenses	Giấy phép
 settings.sectionLegal	Pháp lý
 settings.sectionAdmin	Quản trị
+settings.adminGroupAccess	Truy cập và khôi phục
+settings.adminGroupMonitoring	Giám sát
 settings.sectionInfo	Thông tin
 settings.toggleShowHiddenFiles	Hiện tệp ẩn
 settings.toggleRenderHTML	Hiển thị trang HTML

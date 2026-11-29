@@ -406,6 +406,8 @@ settings.serverStorageUsed	%1$@ av %2$@
 settings.sectionLicenses	Licenser
 settings.sectionLegal	Juridiskt
 settings.sectionAdmin	Administration
+settings.adminGroupAccess	Åtkomst och återställning
+settings.adminGroupMonitoring	Övervakning
 settings.sectionInfo	Info
 settings.toggleShowHiddenFiles	Visa dolda filer
 settings.toggleRenderHTML	Rendera HTML-sidor

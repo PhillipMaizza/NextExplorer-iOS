@@ -432,6 +432,8 @@ settings.serverStorageUsed	%1$@ из %2$@
 settings.sectionLicenses	Лицензии
 settings.sectionLegal	Правовая информация
 settings.sectionAdmin	Администрирование
+settings.adminGroupAccess	Доступ и восстановление
+settings.adminGroupMonitoring	Мониторинг
 settings.sectionInfo	Информация
 settings.toggleShowHiddenFiles	Показывать скрытые файлы
 settings.toggleRenderHTML	Отображать HTML-страницы

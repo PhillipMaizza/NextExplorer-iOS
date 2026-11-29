@@ -582,6 +582,8 @@ settings.serverStorageUsed	%1$@ จาก %2$@
 settings.sectionLicenses	ใบอนุญาต
 settings.sectionLegal	ข้อมูลทางกฎหมาย
 settings.sectionAdmin	การดูแลระบบ
+settings.adminGroupAccess	การเข้าถึงและการกู้คืน
+settings.adminGroupMonitoring	การตรวจสอบ
 settings.sectionInfo	ข้อมูล
 settings.toggleShowHiddenFiles	แสดงไฟล์ที่ซ่อน
 settings.toggleRenderHTML	แสดงผลหน้า HTML

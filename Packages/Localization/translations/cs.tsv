@@ -621,6 +621,8 @@ settings.serverStorageUsed	%1$@ z %2$@
 settings.sectionLicenses	Licence
 settings.sectionLegal	Právní informace
 settings.sectionAdmin	Správa
+settings.adminGroupAccess	Přístup a obnova
+settings.adminGroupMonitoring	Sledování
 settings.sectionInfo	Informace
 settings.toggleShowHiddenFiles	Zobrazit skryté soubory
 settings.toggleRenderHTML	Vykreslovat stránky HTML

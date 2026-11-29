@@ -406,6 +406,8 @@ settings.serverStorageUsed	%1$@ van %2$@
 settings.sectionLicenses	Licenties
 settings.sectionLegal	Juridisch
 settings.sectionAdmin	Beheer
+settings.adminGroupAccess	Toegang en herstel
+settings.adminGroupMonitoring	Bewaking
 settings.sectionInfo	Info
 settings.toggleShowHiddenFiles	Verborgen bestanden tonen
 settings.toggleRenderHTML	HTML-pagina's weergeven

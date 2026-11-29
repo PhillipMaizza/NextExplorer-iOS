@@ -595,6 +595,8 @@ settings.serverStorageUsed	%1$@ / %2$@
 settings.sectionLicenses	Lisanslar
 settings.sectionLegal	Yasal
 settings.sectionAdmin	Yönetim
+settings.adminGroupAccess	Erişim ve Kurtarma
+settings.adminGroupMonitoring	İzleme
 settings.sectionInfo	Bilgi
 settings.toggleShowHiddenFiles	Gizli Dosyaları Göster
 settings.toggleRenderHTML	HTML Sayfalarını Görüntüle

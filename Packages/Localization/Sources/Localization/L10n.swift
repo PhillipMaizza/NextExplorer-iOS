@@ -965,6 +965,8 @@ public enum L10n {
         public static func accountSignOutMessage(_ a0: CVarArg) -> String { tr("settings.accountSignOutMessage", a0) }
         public static var accountSignOutTitle: String { tr("settings.accountSignOutTitle") }  // "Sign Out?"
         public static var addAccount: String { tr("settings.addAccount") }  // "Add Account"
+        public static var adminGroupAccess: String { tr("settings.adminGroupAccess") }  // "Access and Recovery"
+        public static var adminGroupMonitoring: String { tr("settings.adminGroupMonitoring") }  // "Monitoring"
         public static func appVersion(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("settings.appVersion", a0, a1) }
         public static var badgeActive: String { tr("settings.badgeActive") }  // "Active"
         public static var changesSaved: String { tr("settings.changesSaved") }  // "Changes saved"

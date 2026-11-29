@@ -606,6 +606,8 @@ settings.serverStorageUsed	%1$@ de %2$@
 settings.sectionLicenses	Licenças
 settings.sectionLegal	Aspectos legais
 settings.sectionAdmin	Administrador
+settings.adminGroupAccess	Acesso e recuperação
+settings.adminGroupMonitoring	Monitoramento
 settings.sectionInfo	Informações
 settings.toggleShowHiddenFiles	Mostrar arquivos ocultos
 settings.toggleRenderHTML	Renderizar páginas HTML

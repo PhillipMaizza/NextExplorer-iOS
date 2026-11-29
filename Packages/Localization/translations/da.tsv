@@ -595,6 +595,8 @@ settings.serverStorageUsed	%1$@ af %2$@
 settings.sectionLicenses	Licenser
 settings.sectionLegal	Juridisk
 settings.sectionAdmin	Administration
+settings.adminGroupAccess	Adgang og gendannelse
+settings.adminGroupMonitoring	Overvågning
 settings.sectionInfo	Info
 settings.toggleShowHiddenFiles	Vis skjulte filer
 settings.toggleRenderHTML	Gengiv HTML-sider

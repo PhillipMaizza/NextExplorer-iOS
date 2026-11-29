@@ -393,6 +393,8 @@ settings.serverStorageUsed	%2$@ 中 %1$@
 settings.sectionLicenses	ライセンス
 settings.sectionLegal	法律
 settings.sectionAdmin	管理
+settings.adminGroupAccess	アクセスと復元
+settings.adminGroupMonitoring	モニタリング
 settings.sectionInfo	情報
 settings.toggleShowHiddenFiles	隠しファイルを表示
 settings.toggleRenderHTML	HTML ページをレンダリング
