@@ -1499,3 +1499,7 @@ settings.launchFolderClear	مسح
 settings.launchFolderFooter	اضغط مطولًا على أي مجلد واختر «فتح عند التشغيل»، أو اضغط على المجلد أعلاه، لتغييره. لـ %@ على هذا الخادم فقط.
 settings.launchFolderFooterMac	انقر بزر الماوس الأيمن على مجلد واختر «فتح عند التشغيل»، أو انقر «اختيار…»، لتغييره.
 settings.launchFolderAccount	لـ %@ على هذا الخادم
+media.playbackSpeed	سرعة التشغيل
+media.speedValue	%@×
+media.skipBack	الرجوع 10 ثوانٍ
+media.skipForward	التقديم 10 ثوانٍ

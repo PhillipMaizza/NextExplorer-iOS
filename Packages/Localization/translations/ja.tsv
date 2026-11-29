@@ -1319,3 +1319,7 @@ settings.launchFolderClear	クリア
 settings.launchFolderFooter	変更するには、フォルダを長押しして「起動時に開く」を選ぶか、上のフォルダをタップします。このサーバの %@ のみ。
 settings.launchFolderFooterMac	変更するには、フォルダを右クリックして「起動時に開く」を選ぶか、「選択…」をクリックします。
 settings.launchFolderAccount	このサーバの %@
+media.playbackSpeed	再生速度
+media.speedValue	%@×
+media.skipBack	10秒戻る
+media.skipForward	10秒進む

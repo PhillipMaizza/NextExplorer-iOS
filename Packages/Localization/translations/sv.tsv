@@ -1355,3 +1355,7 @@ settings.launchFolderClear	Rensa
 settings.launchFolderFooter	Håll ned en mapp och välj Öppna vid start, eller tryck på mappen ovan, för att ändra. Bara för %@ på den här servern.
 settings.launchFolderFooterMac	Högerklicka på en mapp och välj Öppna vid start, eller klicka på Välj …, för att ändra.
 settings.launchFolderAccount	För %@ på den här servern
+media.playbackSpeed	Uppspelningshastighet
+media.speedValue	%@×
+media.skipBack	10 sekunder bakåt
+media.skipForward	10 sekunder framåt

@@ -1284,3 +1284,7 @@ settings.launchFolderClear	Tøm
 settings.launchFolderFooter	Hold fingeren på en mappe og velg Åpne ved oppstart, eller trykk på mappen over, for å endre det. Bare for %@ på denne serveren.
 settings.launchFolderFooterMac	Høyreklikk på en mappe og velg Åpne ved oppstart, eller klikk på Velg …, for å endre det.
 settings.launchFolderAccount	For %@ på denne serveren
+media.playbackSpeed	Avspillingshastighet
+media.speedValue	%@×
+media.skipBack	10 sekunder tilbake
+media.skipForward	10 sekunder frem

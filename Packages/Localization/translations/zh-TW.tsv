@@ -1319,3 +1319,7 @@ settings.launchFolderClear	清除
 settings.launchFolderFooter	長按任一資料夾並選擇「啟動時打開」，或點一下上方的資料夾即可更改。僅限此伺服器上的 %@。
 settings.launchFolderFooterMac	按右鍵點一下資料夾並選擇「啟動時打開」，或按一下「選擇⋯」即可更改。
 settings.launchFolderAccount	此伺服器上的 %@
+media.playbackSpeed	播放速度
+media.speedValue	%@×
+media.skipBack	倒退 10 秒
+media.skipForward	快轉 10 秒

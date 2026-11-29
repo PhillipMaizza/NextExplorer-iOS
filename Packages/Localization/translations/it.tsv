@@ -1355,3 +1355,7 @@ settings.launchFolderClear	Cancella
 settings.launchFolderFooter	Tieni premuta una cartella e scegli Apri all’avvio, oppure tocca la cartella qui sopra, per cambiarla. Solo per %@ su questo server.
 settings.launchFolderFooterMac	Fai clic destro su una cartella e scegli Apri all’avvio, oppure fai clic su Scegli…, per cambiarla.
 settings.launchFolderAccount	Per %@ su questo server
+media.playbackSpeed	Velocità di riproduzione
+media.speedValue	%@×
+media.skipBack	Indietro di 10 secondi
+media.skipForward	Avanti di 10 secondi

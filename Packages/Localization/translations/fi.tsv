@@ -1284,3 +1284,7 @@ settings.launchFolderClear	Tyhjennä
 settings.launchFolderFooter	Paina kansiota pitkään ja valitse Avaa käynnistyksessä tai napauta yllä olevaa kansiota vaihtaaksesi. Vain käyttäjälle %@ tällä palvelimella.
 settings.launchFolderFooterMac	Napsauta kansiota hiiren oikealla ja valitse Avaa käynnistyksessä tai napsauta Valitse… vaihtaaksesi.
 settings.launchFolderAccount	Käyttäjälle %@ tällä palvelimella
+media.playbackSpeed	Toistonopeus
+media.speedValue	%@×
+media.skipBack	10 sekuntia taaksepäin
+media.skipForward	10 sekuntia eteenpäin

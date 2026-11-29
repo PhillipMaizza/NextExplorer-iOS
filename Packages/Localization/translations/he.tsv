@@ -1324,3 +1324,7 @@ settings.launchFolderClear	ניקוי
 settings.launchFolderFooter	לחצו לחיצה ארוכה על תיקייה ובחרו ״פתיחה בהפעלה״, או הקישו על התיקייה למעלה, כדי לשנות. רק עבור %@ בשרת הזה.
 settings.launchFolderFooterMac	לחצו לחיצה ימנית על תיקייה ובחרו ״פתיחה בהפעלה״, או לחצו ״בחירה…״, כדי לשנות.
 settings.launchFolderAccount	עבור %@ בשרת הזה
+media.playbackSpeed	מהירות הפעלה
+media.speedValue	%@×
+media.skipBack	10 שניות אחורה
+media.skipForward	10 שניות קדימה

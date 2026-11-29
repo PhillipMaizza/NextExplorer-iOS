@@ -613,8 +613,12 @@ public enum L10n {
         public static var clientCertificateUnsupported: String { tr("media.clientCertificateUnsupported") }
         public static var pause: String { tr("media.pause") }  // "Pause"
         public static var play: String { tr("media.play") }  // "Play"
+        public static var playbackSpeed: String { tr("media.playbackSpeed") }  // "Playback Speed"
         public static var position: String { tr("media.position") }  // "Playback Position"
         public static func positionValue(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("media.positionValue", a0, a1) }
+        public static var skipBack: String { tr("media.skipBack") }  // "Back 10 Seconds"
+        public static var skipForward: String { tr("media.skipForward") }  // "Forward 10 Seconds"
+        public static func speedValue(_ a0: CVarArg) -> String { tr("media.speedValue", a0) }
         public static var subtitles: String { tr("media.subtitles") }  // "Subtitles"
         public static var tracks: String { tr("media.tracks") }  // "Audio and Subtitles"
     }

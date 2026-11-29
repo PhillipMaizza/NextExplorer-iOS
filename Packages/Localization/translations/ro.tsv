@@ -1391,3 +1391,7 @@ settings.launchFolderClear	Șterge
 settings.launchFolderFooter	Ține apăsat pe un dosar și alege Deschide la pornire, sau atinge dosarul de mai sus, pentru a schimba. Doar pentru %@ pe acest server.
 settings.launchFolderFooterMac	Fă clic dreapta pe un dosar și alege Deschide la pornire, sau fă clic pe Alege…, pentru a schimba.
 settings.launchFolderAccount	Pentru %@ pe acest server
+media.playbackSpeed	Viteză de redare
+media.speedValue	%@×
+media.skipBack	Înapoi 10 secunde
+media.skipForward	Înainte 10 secunde

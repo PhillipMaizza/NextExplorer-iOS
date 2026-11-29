@@ -27,6 +27,7 @@ extension View {
         hasFrostedBars: Bool = false,
         hasBottomBar: Bool = true,
         file: FileItem? = nil,
+        playbackSpeed: Binding<PlaybackSpeed>? = nil,
         onClose: @escaping () -> Void
     ) -> some View {
         modifier(PreviewChrome(
@@ -35,6 +36,7 @@ extension View {
             hasFrostedBars: hasFrostedBars,
             hasBottomBar: hasBottomBar,
             file: file,
+            playbackSpeed: playbackSpeed,
             title: title,
             systemShare: systemShare,
             onShareLink: onShareLink,
@@ -61,6 +63,7 @@ private struct PreviewChrome: ViewModifier {
     let hasBottomBar: Bool
     /// The file on screen, which names the save action: a photo or video goes to Photos.
     let file: FileItem?
+    let playbackSpeed: Binding<PlaybackSpeed>?
     @Environment(\.previewOffline) private var environmentOffline
     let title: String?
     let systemShare: SystemShareSource
@@ -136,6 +139,12 @@ private struct PreviewChrome: ViewModifier {
                         ToolbarItem(placement: .topBarTrailing) {
                             Button { onEdit() } label: { IconKit.rename.foregroundStyle(Color.primaryDS) }
                                 .accessibilityLabelWithTooltip(L10n.Common.edit)
+                        }
+                    }
+                    if let playbackSpeed {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            PlaybackSpeedMenu(speed: playbackSpeed)
+                                .foregroundStyle(Color.primaryDS)
                         }
                     }
                     if shareModel.isPreparing {
@@ -231,6 +240,11 @@ private struct PreviewChrome: ViewModifier {
             MacPreviewBar(title: title, onClose: onClose) {
                 EmptyView()
             } trailing: {
+                if let playbackSpeed {
+                    PlaybackSpeedMenu(speed: playbackSpeed)
+                        .fixedSize()
+                        .tint(Color.primaryDS)
+                }
                 if let onEdit {
                     Button(action: onEdit) {
                         Label { Text(L10n.Common.edit) } icon: { IconKit.rename }

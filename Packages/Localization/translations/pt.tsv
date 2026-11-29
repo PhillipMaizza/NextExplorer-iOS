@@ -1355,3 +1355,7 @@ settings.launchFolderClear	Limpar
 settings.launchFolderFooter	Mantenha premida uma pasta e escolha Abrir ao iniciar, ou toque na pasta acima, para alterar. Apenas para %@ neste servidor.
 settings.launchFolderFooterMac	Clique com o botão direito numa pasta e escolha Abrir ao iniciar, ou clique em Escolher…, para alterar.
 settings.launchFolderAccount	Para %@ neste servidor
+media.playbackSpeed	Velocidade de reprodução
+media.speedValue	%@×
+media.skipBack	Recuar 10 segundos
+media.skipForward	Avançar 10 segundos

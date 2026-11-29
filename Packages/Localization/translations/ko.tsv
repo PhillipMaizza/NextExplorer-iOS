@@ -1319,3 +1319,7 @@ settings.launchFolderClear	지우기
 settings.launchFolderFooter	폴더를 길게 누르고 실행 시 열기를 선택하거나 위의 폴더를 탭하여 변경하세요. 이 서버의 %@에게만 적용됩니다.
 settings.launchFolderFooterMac	폴더를 오른쪽 클릭하고 실행 시 열기를 선택하거나 선택…을 클릭하여 변경하세요.
 settings.launchFolderAccount	이 서버의 %@
+media.playbackSpeed	재생 속도
+media.speedValue	%@×
+media.skipBack	10초 뒤로
+media.skipForward	10초 앞으로

@@ -1250,3 +1250,7 @@ settings.launchFolderClear	Xoá
 settings.launchFolderFooter	Nhấn giữ một thư mục và chọn Mở khi khởi chạy, hoặc chạm vào thư mục ở trên, để thay đổi. Chỉ cho %@ trên máy chủ này.
 settings.launchFolderFooterMac	Nhấp chuột phải vào thư mục và chọn Mở khi khởi chạy, hoặc nhấp Chọn…, để thay đổi.
 settings.launchFolderAccount	Cho %@ trên máy chủ này
+media.playbackSpeed	Tốc độ phát
+media.speedValue	%@×
+media.skipBack	Lùi 10 giây
+media.skipForward	Tới 10 giây

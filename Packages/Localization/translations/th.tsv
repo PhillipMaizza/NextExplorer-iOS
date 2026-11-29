@@ -1250,3 +1250,7 @@ settings.launchFolderClear	ล้าง
 settings.launchFolderFooter	กดค้างที่โฟลเดอร์แล้วเลือกเปิดเมื่อเริ่มแอป หรือแตะโฟลเดอร์ด้านบนเพื่อเปลี่ยน สำหรับ %@ บนเซิร์ฟเวอร์นี้เท่านั้น
 settings.launchFolderFooterMac	คลิกขวาที่โฟลเดอร์แล้วเลือกเปิดเมื่อเริ่มแอป หรือคลิกเลือก… เพื่อเปลี่ยน
 settings.launchFolderAccount	สำหรับ %@ บนเซิร์ฟเวอร์นี้
+media.playbackSpeed	ความเร็วในการเล่น
+media.speedValue	%@×
+media.skipBack	ย้อนกลับ 10 วินาที
+media.skipForward	ข้ามไป 10 วินาที

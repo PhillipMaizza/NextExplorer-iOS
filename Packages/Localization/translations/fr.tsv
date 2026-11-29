@@ -1355,3 +1355,7 @@ settings.launchFolderClear	Effacer
 settings.launchFolderFooter	Maintenez le doigt sur un dossier et choisissez Ouvrir au lancement, ou touchez le dossier ci-dessus, pour le changer. Uniquement pour %@ sur ce serveur.
 settings.launchFolderFooterMac	Cliquez avec le bouton droit sur un dossier et choisissez Ouvrir au lancement, ou cliquez sur Choisir…, pour le changer.
 settings.launchFolderAccount	Pour %@ sur ce serveur
+media.playbackSpeed	Vitesse de lecture
+media.speedValue	%@×
+media.skipBack	Reculer de 10 secondes
+media.skipForward	Avancer de 10 secondes

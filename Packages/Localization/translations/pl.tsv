@@ -1427,3 +1427,7 @@ settings.launchFolderClear	Wyczyść
 settings.launchFolderFooter	Przytrzymaj folder i wybierz Otwieraj przy uruchomieniu albo stuknij folder powyżej, aby to zmienić. Tylko dla %@ na tym serwerze.
 settings.launchFolderFooterMac	Kliknij folder prawym przyciskiem i wybierz Otwieraj przy uruchomieniu albo kliknij Wybierz…, aby to zmienić.
 settings.launchFolderAccount	Dla %@ na tym serwerze
+media.playbackSpeed	Szybkość odtwarzania
+media.speedValue	%@×
+media.skipBack	10 sekund wstecz
+media.skipForward	10 sekund do przodu

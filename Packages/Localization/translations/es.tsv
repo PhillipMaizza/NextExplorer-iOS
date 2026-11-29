@@ -1355,3 +1355,7 @@ settings.launchFolderClear	Borrar
 settings.launchFolderFooter	Mantén pulsada una carpeta y elige Abrir al iniciar, o toca la carpeta de arriba, para cambiarla. Solo para %@ en este servidor.
 settings.launchFolderFooterMac	Haz clic derecho en una carpeta y elige Abrir al iniciar, o haz clic en Elegir…, para cambiarla.
 settings.launchFolderAccount	Para %@ en este servidor
+media.playbackSpeed	Velocidad de reproducción
+media.speedValue	%@×
+media.skipBack	Retroceder 10 segundos
+media.skipForward	Avanzar 10 segundos

@@ -1284,3 +1284,7 @@ settings.launchFolderClear	Ryd
 settings.launchFolderFooter	Hold fingeren på en mappe og vælg Åbn ved start, eller tryk på mappen ovenfor, for at ændre det. Kun for %@ på denne server.
 settings.launchFolderFooterMac	Højreklik på en mappe og vælg Åbn ved start, eller klik på Vælg…, for at ændre det.
 settings.launchFolderAccount	For %@ på denne server
+media.playbackSpeed	Afspilningshastighed
+media.speedValue	%@×
+media.skipBack	10 sekunder tilbage
+media.skipForward	10 sekunder frem
