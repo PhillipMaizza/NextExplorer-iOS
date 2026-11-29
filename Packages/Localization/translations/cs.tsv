@@ -1535,3 +1535,18 @@ emptyGuide.serverProblemBody	Tuto složku teď nešlo otevřít. Server může b
 emptyGuide.goBack	Zpět
 emptyGuide.errorCode	Chyba %lld
 browse.serverProblemFooter	Server narazil na problém.
+settings.sectionFolders	Složky
+browse.actionOpenAtLaunch	Otevřít při spuštění
+browse.actionStopOpeningAtLaunch	Neotevírat při spuštění
+browse.launchFolderSet	%@ se otevře při spuštění
+browse.launchFolderMissing	%@ už neexistuje, proto se otevřela nejbližší nadřazená složka.
+settings.rowOpensAtLaunch	Otevře se při spuštění
+settings.launchFolderTopLevel	Nejvyšší úroveň
+settings.launchFolderClear	Vymazat
+settings.launchFolderFooter	Podržte prst na libovolné složce a zvolte Otevřít při spuštění, nebo klepněte na složku výše. Jen pro %@ na tomto serveru.
+settings.launchFolderFooterMac	Klikněte pravým tlačítkem na složku a zvolte Otevřít při spuštění, nebo klikněte na Vybrat…
+settings.launchFolderAccount	Pro %@ na tomto serveru
+media.playbackSpeed	Rychlost přehrávání
+media.speedValue	%@×
+media.skipBack	Zpět o 10 sekund
+media.skipForward	Vpřed o 10 sekund

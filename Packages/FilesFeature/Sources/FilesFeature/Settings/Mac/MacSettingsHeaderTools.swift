@@ -109,7 +109,7 @@
                 {
                     MacTrashSettingsTools(store: trash)
                 }
-            case .appearance, .files, .storage, .serverTools, .versions, .about:
+            case .appearance, .files, .folders, .storage, .serverTools, .versions, .about:
                 EmptyView()
             }
         }

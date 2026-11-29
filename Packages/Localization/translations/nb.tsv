@@ -1452,3 +1452,18 @@ emptyGuide.serverProblemBody	Mappen kunne ikke åpnes akkurat nå. Serveren kan 
 emptyGuide.goBack	Gå tilbake
 emptyGuide.errorCode	Feil %lld
 browse.serverProblemFooter	Serveren fikk et problem.
+settings.sectionFolders	Mapper
+browse.actionOpenAtLaunch	Åpne ved oppstart
+browse.actionStopOpeningAtLaunch	Slutt å åpne ved oppstart
+browse.launchFolderSet	%@ åpnes ved oppstart
+browse.launchFolderMissing	%@ finnes ikke lenger, så den nærmeste mappen over ble åpnet.
+settings.rowOpensAtLaunch	Åpnes ved oppstart
+settings.launchFolderTopLevel	Øverste nivå
+settings.launchFolderClear	Tøm
+settings.launchFolderFooter	Hold fingeren på en mappe og velg Åpne ved oppstart, eller trykk på mappen over, for å endre det. Bare for %@ på denne serveren.
+settings.launchFolderFooterMac	Høyreklikk på en mappe og velg Åpne ved oppstart, eller klikk på Velg …, for å endre det.
+settings.launchFolderAccount	For %@ på denne serveren
+media.playbackSpeed	Avspillingshastighet
+media.speedValue	%@×
+media.skipBack	10 sekunder tilbake
+media.skipForward	10 sekunder frem

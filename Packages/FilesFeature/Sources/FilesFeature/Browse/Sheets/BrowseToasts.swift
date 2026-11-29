@@ -94,6 +94,10 @@ struct BrowseToastEvents: ViewModifier {
                 toastMessage = .success(newValue)
             }
         #endif
+            .onChange(of: store.launchFolderNotice) { _, newValue in
+                guard let newValue else { return }
+                toastMessage = .success(newValue)
+            }
             .onChange(of: store.transferErrorMessage) { _, newValue in
                 guard let newValue else { return }
                 toastMessage = .failure(newValue, actionTitle: L10n.Common.retry) {

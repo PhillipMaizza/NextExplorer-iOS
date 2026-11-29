@@ -54,7 +54,6 @@ struct GeneralSettingsSection: View {
     @AppStorage(AppStorageKeys.renderMarkdownPages) private var shouldRenderMarkdownPages = false
     @AppStorage(AppStorageKeys.hapticsEnabled) private var isHapticsEnabled = true
     @AppStorage(AppStorageKeys.appLanguage) private var appLanguage = ""
-    @AppStorage(AppStorageKeys.defaultSortOption) private var defaultSortOption = BrowseFeature.SortOption.name
 
     private var currentLanguageLabel: String {
         appLanguage.isEmpty ? L10n.Language.systemDefault : LocalizationOverride.displayName(for: appLanguage)
@@ -73,7 +72,6 @@ struct GeneralSettingsSection: View {
             L10n.Settings.toggleRenderHTML,
             L10n.Settings.toggleRenderMarkdown,
             L10n.Settings.rowDateFormat,
-            L10n.Settings.rowDefaultSort,
             L10n.Settings.rowLanguage,
             L10n.Settings.toggleHaptics,
         ]) {
@@ -103,17 +101,6 @@ struct GeneralSettingsSection: View {
                             title: L10n.Settings.rowDateFormat,
                             value: dateFormat.wrappedValue.title,
                             icon: IconKit.calendar
-                        )
-                    }
-                }
-                if !isMac, filter.matches(L10n.Settings.rowDefaultSort) {
-                    NavigationLink {
-                        DefaultSortPickerView()
-                    } label: {
-                        SettingsValueLabel(
-                            title: L10n.Settings.rowDefaultSort,
-                            value: defaultSortOption.title,
-                            icon: IconKit.sort
                         )
                     }
                 }

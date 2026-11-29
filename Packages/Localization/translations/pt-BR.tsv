@@ -1517,3 +1517,18 @@ emptyGuide.serverProblemBody	Não foi possível abrir esta pasta agora. O servid
 emptyGuide.goBack	Voltar
 emptyGuide.errorCode	Erro %lld
 browse.serverProblemFooter	O servidor teve um problema.
+settings.sectionFolders	Pastas
+browse.actionOpenAtLaunch	Abrir ao Iniciar
+browse.actionStopOpeningAtLaunch	Parar de Abrir ao Iniciar
+browse.launchFolderSet	%@ abre ao iniciar
+browse.launchFolderMissing	%@ não existe mais, então a pasta acima mais próxima foi aberta.
+settings.rowOpensAtLaunch	Abre ao Iniciar
+settings.launchFolderTopLevel	Nível Superior
+settings.launchFolderClear	Limpar
+settings.launchFolderFooter	Toque e segure uma pasta e escolha Abrir ao Iniciar, ou toque na pasta acima, para mudar. Só para %@ neste servidor.
+settings.launchFolderFooterMac	Clique com o botão direito em uma pasta e escolha Abrir ao Iniciar, ou clique em Escolher…, para mudar.
+settings.launchFolderAccount	Para %@ neste servidor
+media.playbackSpeed	Velocidade de reprodução
+media.speedValue	%@×
+media.skipBack	Voltar 10 segundos
+media.skipForward	Avançar 10 segundos

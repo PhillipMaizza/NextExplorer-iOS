@@ -1522,3 +1522,18 @@ emptyGuide.serverProblemBody	Deze map kon nu niet worden geopend. De server is m
 emptyGuide.goBack	Ga terug
 emptyGuide.errorCode	Fout %lld
 browse.serverProblemFooter	De server liep tegen een probleem aan.
+settings.sectionFolders	Mappen
+browse.actionOpenAtLaunch	Openen bij starten
+browse.actionStopOpeningAtLaunch	Niet meer openen bij starten
+browse.launchFolderSet	%@ opent bij starten
+browse.launchFolderMissing	%@ bestaat niet meer, dus de dichtstbijzijnde map erboven is geopend.
+settings.rowOpensAtLaunch	Opent bij starten
+settings.launchFolderTopLevel	Hoogste niveau
+settings.launchFolderClear	Wis
+settings.launchFolderFooter	Houd een map ingedrukt en kies Openen bij starten, of tik op de map hierboven, om dit te wijzigen. Alleen voor %@ op deze server.
+settings.launchFolderFooterMac	Klik met de rechtermuisknop op een map en kies Openen bij starten, of klik op Kies…, om dit te wijzigen.
+settings.launchFolderAccount	Voor %@ op deze server
+media.playbackSpeed	Afspeelsnelheid
+media.speedValue	%@×
+media.skipBack	10 seconden terug
+media.skipForward	10 seconden vooruit

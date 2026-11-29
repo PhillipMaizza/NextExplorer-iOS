@@ -1452,3 +1452,18 @@ emptyGuide.serverProblemBody	Bu klasör şu anda açılamadı. Sunucu meşgul ol
 emptyGuide.goBack	Geri Dön
 emptyGuide.errorCode	Hata %lld
 browse.serverProblemFooter	Sunucu bir sorunla karşılaştı.
+settings.sectionFolders	Klasörler
+browse.actionOpenAtLaunch	Açılışta Aç
+browse.actionStopOpeningAtLaunch	Açılışta Açmayı Durdur
+browse.launchFolderSet	%@ açılışta açılır
+browse.launchFolderMissing	%@ artık yok, bu yüzden üstündeki en yakın klasör açıldı.
+settings.rowOpensAtLaunch	Açılışta Açılır
+settings.launchFolderTopLevel	En Üst Düzey
+settings.launchFolderClear	Temizle
+settings.launchFolderFooter	Değiştirmek için bir klasöre uzun basıp Açılışta Aç'ı seçin ya da yukarıdaki klasöre dokunun. Yalnızca bu sunucudaki %@ için.
+settings.launchFolderFooterMac	Değiştirmek için bir klasöre sağ tıklayıp Açılışta Aç'ı seçin ya da Seç… düğmesine tıklayın.
+settings.launchFolderAccount	Bu sunucudaki %@ için
+media.playbackSpeed	Oynatma Hızı
+media.speedValue	%@×
+media.skipBack	10 Saniye Geri
+media.skipForward	10 Saniye İleri

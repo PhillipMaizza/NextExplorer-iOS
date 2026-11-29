@@ -6,6 +6,7 @@ struct MediaPreviewChrome<Content: View>: View {
     let serverURL: URL
     let isEmbedded: Bool
     var hasOpenWithPage = false
+    var playbackSpeed: Binding<PlaybackSpeed>?
     let onDismiss: () -> Void
     var onShare: (() -> Void)?
     var onRename: (() -> Void)?
@@ -28,6 +29,7 @@ struct MediaPreviewChrome<Content: View>: View {
                         onDelete: onDelete,
                         file: item,
                         hasOpenWithPage: hasOpenWithPage,
+                        playbackSpeed: playbackSpeed,
                         onClose: onDismiss
                     )
             }

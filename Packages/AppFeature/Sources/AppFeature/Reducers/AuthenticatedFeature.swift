@@ -13,10 +13,10 @@ public struct AuthenticatedFeature {
         public var user: User
         public var mainTab: MainTabFeature.State
 
-        public init(serverURL: URL, user: User) {
+        public init(serverURL: URL, user: User, launchFolder: String? = nil) {
             self.serverURL = serverURL
             self.user = user
-            mainTab = MainTabFeature.State(serverURL: serverURL, user: user)
+            mainTab = MainTabFeature.State(serverURL: serverURL, user: user, launchFolder: launchFolder)
         }
 
         /// This account's stable identity, matching `SessionCredentials.accountID`.

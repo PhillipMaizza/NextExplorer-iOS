@@ -58,6 +58,8 @@ public struct MainTabFeature {
         /// The "saved to Downloads" confirmation once the download queue drains.
         public var downloadToast: String?
         public var signedOutNotice: String?
+        @Shared(.inMemory(LaunchFolder.sharedKey)) public var launchFolder: String?
+        public var launchFolderNotice: String?
         /// iPhone and iPad: staged files waiting for the Save to Files panel.
         public var pendingExportURLs: [URL] = []
         var pendingShare: KeptFilesShare?
@@ -66,8 +68,8 @@ public struct MainTabFeature {
             public var lastSavedDownloadURL: URL?
         #endif
 
-        public init(serverURL: URL, user: User) {
-            browse = BrowseTabFeature.State(serverURL: serverURL, isAdmin: user.isAdmin)
+        public init(serverURL: URL, user: User, launchFolder: String? = nil) {
+            browse = BrowseTabFeature.State(serverURL: serverURL, isAdmin: user.isAdmin, launchFolder: launchFolder)
             sharedBrowse = BrowseTabFeature.State(serverURL: serverURL, isAdmin: user.isAdmin, showsRoot: false)
             favorites = FavoritesFeature.State(serverURL: serverURL)
             downloads = OfflineTabFeature.State(serverURL: serverURL)
@@ -77,6 +79,7 @@ public struct MainTabFeature {
             uploads = UploadsFeature.State(serverURL: serverURL)
             downloadQueue = DownloadQueueFeature.State(serverURL: serverURL)
             offline = OfflineDownloadsFeature.State(serverURL: serverURL)
+            $launchFolder.withLock { $0 = launchFolder }
         }
 
         /// The tab bar's selection: the phone has no Trash tab, so a sidebar selection carried into
@@ -189,6 +192,7 @@ public struct MainTabFeature {
     @Dependency(\.connectivity) var connectivity
     @Dependency(\.deviceSaver) var deviceSaver
     @Dependency(\.shareUploads) var shareUploads
+    @Dependency(\.launchFolders) var launchFolders
     @Dependency(\.uuid) var uuid
     @Dependency(\.clientCertificateClient) var clientCertificateClient
 
@@ -600,6 +604,16 @@ public struct MainTabFeature {
                      let .sharedBrowse(.delegate(.openOutsideShare(path, title))),
                      let .browse(.delegate(.openOutsideShare(path, title))):
                     return Self.open(path, title: title, in: &state)
+
+                case .browse(.delegate(.launchFolderMissing)):
+                    guard let missing = state.launchFolder else { return .none }
+                    state.launchFolderNotice = L10n.Browse.launchFolderMissing(LaunchFolder.name(of: missing))
+                    return LaunchFolder.save(
+                        nil,
+                        to: state.$launchFolder,
+                        accountID: state.browse.root.cacheScope,
+                        client: launchFolders
+                    )
 
                 case .browse(.delegate(.goToSharedTab)),
                      .sharedBrowse(.delegate(.goToSharedTab)),

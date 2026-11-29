@@ -39,6 +39,7 @@ struct GridCellView: View {
     var isOpening: Bool = false
     var isAvailableOffline: Bool = false
     var isFolderWell = false
+    var isLaunchFolder = false
     /// Shown in place of an unknown size, as a list row does.
     private let dateModified: Date?
     @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
@@ -94,10 +95,12 @@ struct GridCellView: View {
         matchedSource: PreviewMatchedSource? = nil,
         isOpening: Bool = false,
         isAvailableOffline: Bool = false,
-        isFolderWell: Bool = false
+        isFolderWell: Bool = false,
+        isLaunchFolder: Bool = false
     ) {
         self.isAvailableOffline = isAvailableOffline
         self.isFolderWell = isFolderWell
+        self.isLaunchFolder = isLaunchFolder
         name = item.name
         isDirectory = item.isDirectory
         self.isFavorite = isFavorite
@@ -161,6 +164,7 @@ struct GridCellView: View {
                 sizeText: sizeText,
                 isFavorite: isFavorite,
                 isAvailableOffline: isAvailableOffline,
+                isLaunchFolder: isLaunchFolder,
                 isOpening: isOpening,
                 matchedSource: matchedSource
             ) {

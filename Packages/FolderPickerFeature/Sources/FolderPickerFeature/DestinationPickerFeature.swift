@@ -15,7 +15,7 @@ public struct DestinationPickerFeature {
         static let searchLimit = 50
     }
 
-    public enum Purpose: Equatable, Sendable { case move, copy, upload, restore, replaceFile }
+    public enum Purpose: Equatable, Sendable { case move, copy, upload, restore, replaceFile, launchFolder }
 
     @ObservableState
     public struct State: Equatable, Sendable {
@@ -91,7 +91,7 @@ public struct DestinationPickerFeature {
             guard phase == .loaded else { return nil }
             switch purpose {
             case .move, .copy: return transferRefusal
-            case .upload, .restore, .replaceFile: return nil
+            case .upload, .restore, .replaceFile, .launchFolder: return nil
             }
         }
 
@@ -167,6 +167,13 @@ public struct DestinationPickerFeature {
             directoryPath = startPath
         }
 
+        public init(serverURL: URL, launchFolderStartingAt startPath: String) {
+            self.serverURL = serverURL
+            purpose = .launchFolder
+            items = []
+            directoryPath = startPath
+        }
+
         /// A folder to restore trashed items into, starting at the root location list.
         public init(serverURL: URL, restoringFrom startPath: String) {
             self.serverURL = serverURL
@@ -197,8 +204,9 @@ public struct DestinationPickerFeature {
                 // until the server says uploads are allowed here.
                 !directoryPath.isEmpty && (currentAccess?.canUpload ?? false)
             case .restore:
-                // The server checks the right to create each item; this only rules out the root.
                 !directoryPath.isEmpty && currentAccess != nil
+            case .launchFolder:
+                selectedFolderPath != nil || (!directoryPath.isEmpty && currentAccess != nil)
             case .replaceFile:
                 selectedFilePath != nil && (currentAccess?.canWrite ?? false)
             }
@@ -281,7 +289,8 @@ public struct DestinationPickerFeature {
                 state.currentAccess = result.access
                 state.shareName = result.shareInfo?.name
                 state.folders = IdentifiedArray(uniqueElements: Self.choices(from: result.items, for: state))
-                state.files = state.purpose == .replaceFile || state.directoryPath.isEmpty
+                state.files = state.purpose == .replaceFile || state.purpose == .launchFolder || state.directoryPath
+                    .isEmpty
                     ? []
                     : result.items.filter { !$0.isDirectory }.sorted(by: Self.byName)
                 state.selectedFilePath = state.pendingFileSelection.flatMap { state.folders[id: $0] }
@@ -434,7 +443,7 @@ public struct DestinationPickerFeature {
                 case .replaceFile:
                     state.selectedFilePath = id.flatMap { state.folders[id: $0] }
                         .flatMap { $0.isDirectory ? nil : $0.id }
-                case .move, .copy:
+                case .move, .copy, .launchFolder:
                     state.selectedFolderPath = id.flatMap { path in
                         let isFolder = state.folders[id: path]?.isDirectory ?? state.searchResults[id: path]?
                             .isDirectory
@@ -452,7 +461,7 @@ public struct DestinationPickerFeature {
                     return .send(.delegate(.confirmed(destination: file)))
                 }
                 switch state.purpose {
-                case .move, .copy:
+                case .move, .copy, .launchFolder:
                     return .send(.delegate(.confirmed(destination: state.transferDestination)))
                 case .upload, .restore, .replaceFile:
                     return .send(.delegate(.confirmed(destination: state.directoryPath)))

@@ -1522,3 +1522,18 @@ emptyGuide.serverProblemBody	No se ha podido abrir esta carpeta ahora. Puede que
 emptyGuide.goBack	Volver
 emptyGuide.errorCode	Error %lld
 browse.serverProblemFooter	El servidor ha tenido un problema.
+settings.sectionFolders	Carpetas
+browse.actionOpenAtLaunch	Abrir al iniciar
+browse.actionStopOpeningAtLaunch	Dejar de abrir al iniciar
+browse.launchFolderSet	%@ se abre al iniciar
+browse.launchFolderMissing	%@ ya no existe, así que se abrió la carpeta superior más cercana.
+settings.rowOpensAtLaunch	Se abre al iniciar
+settings.launchFolderTopLevel	Nivel superior
+settings.launchFolderClear	Borrar
+settings.launchFolderFooter	Mantén pulsada una carpeta y elige Abrir al iniciar, o toca la carpeta de arriba, para cambiarla. Solo para %@ en este servidor.
+settings.launchFolderFooterMac	Haz clic derecho en una carpeta y elige Abrir al iniciar, o haz clic en Elegir…, para cambiarla.
+settings.launchFolderAccount	Para %@ en este servidor
+media.playbackSpeed	Velocidad de reproducción
+media.speedValue	%@×
+media.skipBack	Retroceder 10 segundos
+media.skipForward	Avanzar 10 segundos

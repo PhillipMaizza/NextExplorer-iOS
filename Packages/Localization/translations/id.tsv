@@ -1414,3 +1414,18 @@ emptyGuide.serverProblemBody	Folder ini tidak bisa dibuka sekarang. Server mungk
 emptyGuide.goBack	Kembali
 emptyGuide.errorCode	Kesalahan %lld
 browse.serverProblemFooter	Server mengalami masalah.
+settings.sectionFolders	Folder
+browse.actionOpenAtLaunch	Buka saat Diluncurkan
+browse.actionStopOpeningAtLaunch	Berhenti Membuka saat Diluncurkan
+browse.launchFolderSet	%@ dibuka saat diluncurkan
+browse.launchFolderMissing	%@ sudah tidak ada, jadi folder terdekat di atasnya yang dibuka.
+settings.rowOpensAtLaunch	Dibuka saat Diluncurkan
+settings.launchFolderTopLevel	Tingkat Teratas
+settings.launchFolderClear	Hapus
+settings.launchFolderFooter	Tekan lama folder mana pun lalu pilih Buka saat Diluncurkan, atau ketuk folder di atas, untuk mengubahnya. Hanya untuk %@ di server ini.
+settings.launchFolderFooterMac	Klik kanan folder lalu pilih Buka saat Diluncurkan, atau klik Pilih…, untuk mengubahnya.
+settings.launchFolderAccount	Untuk %@ di server ini
+media.playbackSpeed	Kecepatan Putar
+media.speedValue	%@×
+media.skipBack	Mundur 10 Detik
+media.skipForward	Maju 10 Detik

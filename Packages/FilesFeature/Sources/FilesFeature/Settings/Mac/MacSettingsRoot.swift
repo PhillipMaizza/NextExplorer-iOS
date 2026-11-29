@@ -33,6 +33,7 @@
         case accounts
         case appearance
         case files
+        case folders
         case storage
         case apiTokens
         case server
@@ -67,11 +68,11 @@
             case .serverTools: .serverTools
             case .trash: .trash
             case .versions: .versions
-            case .accounts, .appearance, .files, .storage, .apiTokens, .about: nil
+            case .accounts, .appearance, .files, .folders, .storage, .apiTokens, .about: nil
             }
         }
 
-        static let everyone: [Self] = [.accounts, .appearance, .files, .storage, .apiTokens]
+        static let everyone: [Self] = [.accounts, .appearance, .files, .folders, .storage, .apiTokens]
         static let admin: [Self] = [
             .server,
             .users,
@@ -102,8 +103,8 @@
             case .ffmpeg: L10n.FfmpegSettings.subtitle
             case .activity: L10n.ActivityLog.subtitle
             case .serverTools: L10n.ServerTools.subtitle
-            case .accounts, .appearance, .files, .storage, .apiTokens, .server, .users, .trash, .versions,
-                 .about: nil
+            case .accounts, .appearance, .files, .folders, .storage, .apiTokens, .server, .users, .trash,
+                 .versions, .about: nil
             }
         }
 
@@ -112,6 +113,7 @@
             case .accounts: L10n.Settings.sectionAccounts
             case .appearance: L10n.Settings.rowAppearance
             case .files: L10n.Settings.sectionFiles
+            case .folders: L10n.Settings.sectionFolders
             case .storage: L10n.Settings.sectionStorage
             case .apiTokens: L10n.ApiTokens.navigationTitle
             case .server: L10n.Settings.rowServer
@@ -135,6 +137,7 @@
             case .accounts: IconKit.account
             case .appearance: IconKit.appearance
             case .files: IconKit.folder
+            case .folders: IconKit.home
             case .storage: IconKit.storage
             case .apiTokens: IconKit.key
             case .server: IconKit.serverRack
@@ -271,6 +274,8 @@
                 MacAppearanceSettingsTab()
             case .files:
                 MacFilesSettingsTab(store: store)
+            case .folders:
+                MacFoldersSettingsTab(store: store)
             case .storage:
                 MacStorageSettingsTab(store: store)
             case .apiTokens:

@@ -1452,3 +1452,18 @@ emptyGuide.serverProblemBody	Kansiota ei voitu avata juuri nyt. Palvelin voi oll
 emptyGuide.goBack	Takaisin
 emptyGuide.errorCode	Virhe %lld
 browse.serverProblemFooter	Palvelimella ilmeni ongelma.
+settings.sectionFolders	Kansiot
+browse.actionOpenAtLaunch	Avaa käynnistyksessä
+browse.actionStopOpeningAtLaunch	Älä avaa käynnistyksessä
+browse.launchFolderSet	%@ avautuu käynnistyksessä
+browse.launchFolderMissing	%@ on poistunut, joten lähin sen yläpuolella oleva kansio avattiin.
+settings.rowOpensAtLaunch	Avautuu käynnistyksessä
+settings.launchFolderTopLevel	Ylin taso
+settings.launchFolderClear	Tyhjennä
+settings.launchFolderFooter	Paina kansiota pitkään ja valitse Avaa käynnistyksessä tai napauta yllä olevaa kansiota vaihtaaksesi. Vain käyttäjälle %@ tällä palvelimella.
+settings.launchFolderFooterMac	Napsauta kansiota hiiren oikealla ja valitse Avaa käynnistyksessä tai napsauta Valitse… vaihtaaksesi.
+settings.launchFolderAccount	Käyttäjälle %@ tällä palvelimella
+media.playbackSpeed	Toistonopeus
+media.speedValue	%@×
+media.skipBack	10 sekuntia taaksepäin
+media.skipForward	10 sekuntia eteenpäin

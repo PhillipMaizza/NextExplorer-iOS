@@ -1,5 +1,6 @@
 import AppStorageKeys
 import DesignSystem
+import Localization
 import SwiftUI
 
 private enum Constants {
@@ -112,7 +113,7 @@ struct FileGridTile<Picture: View>: View {
             .previewMatchedSource(matchedSource)
             .overlay(alignment: .topTrailing) {
                 if isAvailableOffline {
-                    GridTileOfflineMark()
+                    GridTileMark(icon: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
                         .padding(Constants.overlayInset)
                 }
             }

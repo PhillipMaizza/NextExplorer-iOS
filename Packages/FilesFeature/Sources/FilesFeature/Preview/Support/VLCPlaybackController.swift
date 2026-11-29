@@ -28,6 +28,11 @@ final class VLCPlaybackController: NSObject, ObservableObject, VLCMediaPlayerDel
     @Published var position: Float = 0
     @Published var elapsedText = "0:00"
     @Published var durationText = "0:00"
+    @Published var remainingText = "0:00"
+    @Published var speed = PlaybackSpeed.normal {
+        didSet { player.rate = speed.rawValue }
+    }
+
     @Published var audioTracks: [VLCTrackChoice] = []
     @Published var subtitleTracks: [VLCTrackChoice] = []
     @Published var selectedAudioID: Int32 = -1
@@ -147,7 +152,11 @@ final class VLCPlaybackController: NSObject, ObservableObject, VLCMediaPlayerDel
                 isBuffering = false
             }
             durationText = player.media?.length.stringValue ?? durationText
+            remainingText = player.remainingTime?.stringValue ?? remainingText
             if player.state == .playing {
+                if player.rate != speed.rawValue {
+                    player.rate = speed.rawValue
+                }
                 refreshTracks()
             }
         }
@@ -158,6 +167,7 @@ final class VLCPlaybackController: NSObject, ObservableObject, VLCMediaPlayerDel
             guard let self, !isScrubbing else { return }
             position = player.position
             elapsedText = player.time.stringValue
+            remainingText = player.remainingTime?.stringValue ?? remainingText
             durationText = player.media?.length.stringValue ?? durationText
             if isBuffering {
                 isBuffering = false

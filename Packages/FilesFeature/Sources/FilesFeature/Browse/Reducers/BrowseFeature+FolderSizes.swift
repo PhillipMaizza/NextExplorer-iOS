@@ -5,16 +5,6 @@ import FolderPickerFeature
 import Foundation
 import NetworkClient
 
-private extension FilesClientError {
-    /// The folder size routes answer 404 while the server has the feature off.
-    var isMissingRoute: Bool {
-        switch self {
-        case let .server(statusCode), let .serverMessage(statusCode, _): statusCode == HTTPStatus.notFound
-        default: false
-        }
-    }
-}
-
 extension BrowseFeature {
     /// The waits between reads of a size the server is still working on (a copied folder, a rescan):
     /// a bounded backoff on the folders in view, so a large tree is never polled for long.
@@ -57,7 +47,7 @@ extension BrowseFeature {
                 let sizes = try await filesClient.folderSizes(serverURL, paths)
                 guard !Task.isCancelled else { return }
                 await send(.folderSizesResponse(attempt: attempt, sizes))
-            } catch let error as FilesClientError where error.isMissingRoute {
+            } catch let error as FilesClientError where error.isNotFound {
                 await send(.folderSizesUnavailable)
             } catch {}
         }

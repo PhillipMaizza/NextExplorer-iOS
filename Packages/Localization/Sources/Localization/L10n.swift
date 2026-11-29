@@ -149,6 +149,7 @@ public enum L10n {
         public static var actionMoveTo: String { tr("browse.actionMoveTo") }  // "Move To…"
         public static var actionNewFile: String { tr("browse.actionNewFile") }  // "Create File"
         public static var actionNewFolder: String { tr("browse.actionNewFolder") }  // "Create Folder"
+        public static var actionOpenAtLaunch: String { tr("browse.actionOpenAtLaunch") }  // "Open at Launch"
         public static var actionOpenInBrowser: String { tr("browse.actionOpenInBrowser") }  // "Open in Browser"
         public static var actionPaste: String { tr("browse.actionPaste") }  // "Paste"
         public static func actionPasteCount(_ a0: CVarArg) -> String { tr("browse.actionPasteCount", a0) }
@@ -162,6 +163,7 @@ public enum L10n {
         public static var actionSaveToDevice: String { tr("browse.actionSaveToDevice") }  // "Save to Device"
         public static var actionShare: String { tr("browse.actionShare") }  // "Create share link"
         public static var actionShowAllVersions: String { tr("browse.actionShowAllVersions") }  // "Show All Versions…"
+        public static var actionStopOpeningAtLaunch: String { tr("browse.actionStopOpeningAtLaunch") }  // "Stop Opening at Launch"
         public static var actionVersions: String { tr("browse.actionVersions") }  // "Versions"
         public static var archivePasswordInvalid: String { tr("browse.archivePasswordInvalid") }  // "Incorrect password, or the archive is damaged."
         public static var archivePasswordMessage: String { tr("browse.archivePasswordMessage") }  // "This archive is protected. Enter its password to extract it."
@@ -208,6 +210,8 @@ public enum L10n {
         public static var downloadToShareSheet: String { tr("browse.downloadToShareSheet") }  // "Share…"
         public static func fileCount(_ a0: CVarArg) -> String { tr("browse.fileCount", a0) }
         public static func folderCount(_ a0: CVarArg) -> String { tr("browse.folderCount", a0) }
+        public static func launchFolderMissing(_ a0: CVarArg) -> String { tr("browse.launchFolderMissing", a0) }
+        public static func launchFolderSet(_ a0: CVarArg) -> String { tr("browse.launchFolderSet", a0) }
         public static var locations: String { tr("browse.locations") }  // "Locations"
         public static var myFiles: String { tr("browse.myFiles") }  // "My Files"
         public static var myFilesSubtitle: String { tr("browse.myFilesSubtitle") }  // "Only visible to you"
@@ -741,8 +745,12 @@ public enum L10n {
         public static var clientCertificateUnsupported: String { tr("media.clientCertificateUnsupported") }
         public static var pause: String { tr("media.pause") }  // "Pause"
         public static var play: String { tr("media.play") }  // "Play"
+        public static var playbackSpeed: String { tr("media.playbackSpeed") }  // "Playback Speed"
         public static var position: String { tr("media.position") }  // "Playback Position"
         public static func positionValue(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("media.positionValue", a0, a1) }
+        public static var skipBack: String { tr("media.skipBack") }  // "Back 10 Seconds"
+        public static var skipForward: String { tr("media.skipForward") }  // "Forward 10 Seconds"
+        public static func speedValue(_ a0: CVarArg) -> String { tr("media.speedValue", a0) }
         public static var subtitles: String { tr("media.subtitles") }  // "Subtitles"
         public static var tracks: String { tr("media.tracks") }  // "Audio and Subtitles"
     }
@@ -958,6 +966,11 @@ public enum L10n {
         public static var groupFileLists: String { tr("settings.groupFileLists") }  // "File Lists"
         public static var groupPreviews: String { tr("settings.groupPreviews") }  // "Previews"
         public static var groupTheme: String { tr("settings.groupTheme") }  // "Theme"
+        public static func launchFolderAccount(_ a0: CVarArg) -> String { tr("settings.launchFolderAccount", a0) }
+        public static var launchFolderClear: String { tr("settings.launchFolderClear") }  // "Clear"
+        public static func launchFolderFooter(_ a0: CVarArg) -> String { tr("settings.launchFolderFooter", a0) }
+        public static var launchFolderFooterMac: String { tr("settings.launchFolderFooterMac") }
+        public static var launchFolderTopLevel: String { tr("settings.launchFolderTopLevel") }  // "Top Level"
         public static var navigationTitle: String { tr("settings.navigationTitle") }  // "Settings"
         public static var removeAllDownloadsConfirm: String { tr("settings.removeAllDownloadsConfirm") }  // "Remove All"
         public static var removeAllDownloadsMessage: String { tr("settings.removeAllDownloadsMessage") }
@@ -971,6 +984,7 @@ public enum L10n {
         public static var rowDefaultSort: String { tr("settings.rowDefaultSort") }  // "Default Sort"
         public static var rowLanguage: String { tr("settings.rowLanguage") }  // "Language"
         public static var rowOpenSourceLicenses: String { tr("settings.rowOpenSourceLicenses") }  // "Open Source Licenses"
+        public static var rowOpensAtLaunch: String { tr("settings.rowOpensAtLaunch") }  // "Opens at Launch"
         public static var rowPrivacyPolicy: String { tr("settings.rowPrivacyPolicy") }  // "Privacy Policy"
         public static var rowRateApp: String { tr("settings.rowRateApp") }  // "Rate NextExplorer"
         public static var rowRemoveAllDownloads: String { tr("settings.rowRemoveAllDownloads") }  // "Remove All Downloads"
@@ -986,6 +1000,7 @@ public enum L10n {
         public static var sectionAdmin: String { tr("settings.sectionAdmin") }  // "Admin"
         public static var sectionDisplay: String { tr("settings.sectionDisplay") }  // "Display"
         public static var sectionFiles: String { tr("settings.sectionFiles") }  // "Files"
+        public static var sectionFolders: String { tr("settings.sectionFolders") }  // "Folders"
         public static var sectionGeneral: String { tr("settings.sectionGeneral") }  // "General"
         public static var sectionInfo: String { tr("settings.sectionInfo") }  // "Info"
         public static var sectionLegal: String { tr("settings.sectionLegal") }  // "Legal"

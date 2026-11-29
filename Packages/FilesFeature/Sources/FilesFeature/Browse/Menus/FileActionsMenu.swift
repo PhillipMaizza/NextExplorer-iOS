@@ -289,6 +289,7 @@ struct FileActionsMenu: View {
                 store.send(.favoriteToggleButtonTapped(item))
             }
             .disabled(!store.hasLoadedFavorites)
+            LaunchFolderMenuButton(store: store, item: item)
         }
     }
 

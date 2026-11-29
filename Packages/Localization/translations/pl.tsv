@@ -1602,3 +1602,18 @@ emptyGuide.serverProblemBody	Nie udało się teraz otworzyć tego folderu. Serwe
 emptyGuide.goBack	Wróć
 emptyGuide.errorCode	Błąd %lld
 browse.serverProblemFooter	Na serwerze wystąpił problem.
+settings.sectionFolders	Foldery
+browse.actionOpenAtLaunch	Otwieraj przy uruchomieniu
+browse.actionStopOpeningAtLaunch	Nie otwieraj przy uruchomieniu
+browse.launchFolderSet	%@ otwiera się przy uruchomieniu
+browse.launchFolderMissing	%@ już nie istnieje, więc otwarto najbliższy folder nadrzędny.
+settings.rowOpensAtLaunch	Otwiera się przy uruchomieniu
+settings.launchFolderTopLevel	Najwyższy poziom
+settings.launchFolderClear	Wyczyść
+settings.launchFolderFooter	Przytrzymaj folder i wybierz Otwieraj przy uruchomieniu albo stuknij folder powyżej, aby to zmienić. Tylko dla %@ na tym serwerze.
+settings.launchFolderFooterMac	Kliknij folder prawym przyciskiem i wybierz Otwieraj przy uruchomieniu albo kliknij Wybierz…, aby to zmienić.
+settings.launchFolderAccount	Dla %@ na tym serwerze
+media.playbackSpeed	Szybkość odtwarzania
+media.speedValue	%@×
+media.skipBack	10 sekund wstecz
+media.skipForward	10 sekund do przodu

@@ -1602,3 +1602,18 @@ emptyGuide.serverProblemBody	Сейчас не удалось открыть э�
 emptyGuide.goBack	Назад
 emptyGuide.errorCode	Ошибка %lld
 browse.serverProblemFooter	На сервере возникла проблема.
+settings.sectionFolders	Папки
+browse.actionOpenAtLaunch	Открывать при запуске
+browse.actionStopOpeningAtLaunch	Не открывать при запуске
+browse.launchFolderSet	%@ открывается при запуске
+browse.launchFolderMissing	%@ больше нет, поэтому открылась ближайшая папка выше.
+settings.rowOpensAtLaunch	Открывается при запуске
+settings.launchFolderTopLevel	Верхний уровень
+settings.launchFolderClear	Очистить
+settings.launchFolderFooter	Нажмите и удерживайте папку и выберите «Открывать при запуске» или коснитесь папки выше, чтобы изменить. Только для %@ на этом сервере.
+settings.launchFolderFooterMac	Нажмите правой кнопкой на папку и выберите «Открывать при запуске» или нажмите «Выбрать…», чтобы изменить.
+settings.launchFolderAccount	Для %@ на этом сервере
+media.playbackSpeed	Скорость воспроизведения
+media.speedValue	%@×
+media.skipBack	Назад на 10 секунд
+media.skipForward	Вперёд на 10 секунд

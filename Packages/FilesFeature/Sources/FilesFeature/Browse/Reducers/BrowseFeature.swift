@@ -230,6 +230,8 @@ public struct BrowseFeature {
         /// Set when an item is staged with "Copy"; `BrowseContentView` turns it into a brief
         /// "<name> copied" toast.
         public var clipboardStagedMessage: String?
+        public var launchFolderNotice: String?
+        @Shared(.inMemory(LaunchFolder.sharedKey)) public var launchFolder: String?
         /// Item currently being renamed via the native rename alert. The in progress text
         /// itself lives in `BrowseContentView`'s own `@State`, not here: a `.alert`'s
         /// `TextField` bound through a TCA `.sending` binding didn't reliably propagate
@@ -615,6 +617,7 @@ public struct BrowseFeature {
         case renameTapped(FileItem)
         case deleteTapped(FileItem)
         case favoriteToggleButtonTapped(FileItem)
+        case launchFolderToggled(FileItem)
         case favoriteToggleResponse(Result<FavoriteToggleResult, FilesClientError>)
         case renameCancelled
         case renameConfirmed(String)
@@ -805,6 +808,7 @@ public struct BrowseFeature {
     @Dependency(\.date) var date
     @Dependency(\.uploadStaging) var uploadStaging
     @Dependency(\.uploadDefaults) var uploadDefaults
+    @Dependency(\.launchFolders) var launchFolders
     @Dependency(\.openURL) var openURL
     @Dependency(\.offlineFileStore) var offlineFileStore
     @Dependency(\.connectivity) var connectivity
@@ -833,6 +837,7 @@ public struct BrowseFeature {
             Reduce(reduceMoves)
             Reduce(reduceInfo)
             Reduce(reduceFolderSizes)
+            Reduce(reduceLaunchFolder)
         }
         .ifLet(\.$destinationPicker, action: \.destinationPicker) {
             DestinationPickerFeature()

@@ -1482,3 +1482,18 @@ emptyGuide.serverProblemBody	いまこのフォルダを開けませんでした
 emptyGuide.goBack	戻る
 emptyGuide.errorCode	エラー %lld
 browse.serverProblemFooter	サーバで問題が発生しました。
+settings.sectionFolders	フォルダ
+browse.actionOpenAtLaunch	起動時に開く
+browse.actionStopOpeningAtLaunch	起動時に開くのをやめる
+browse.launchFolderSet	%@ を起動時に開きます
+browse.launchFolderMissing	%@ が見つからないため、その上の最も近いフォルダを開きました。
+settings.rowOpensAtLaunch	起動時に開く
+settings.launchFolderTopLevel	最上位
+settings.launchFolderClear	クリア
+settings.launchFolderFooter	変更するには、フォルダを長押しして「起動時に開く」を選ぶか、上のフォルダをタップします。このサーバの %@ のみ。
+settings.launchFolderFooterMac	変更するには、フォルダを右クリックして「起動時に開く」を選ぶか、「選択…」をクリックします。
+settings.launchFolderAccount	このサーバの %@
+media.playbackSpeed	再生速度
+media.speedValue	%@×
+media.skipBack	10秒戻る
+media.skipForward	10秒進む
