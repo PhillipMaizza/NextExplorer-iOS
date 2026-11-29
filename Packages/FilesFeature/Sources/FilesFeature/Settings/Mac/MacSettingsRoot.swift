@@ -12,6 +12,7 @@
     enum MacSettingsCategory: String, CaseIterable, Identifiable {
         case accounts
         case general
+        case folders
         case storage
         case apiTokens
         case server
@@ -32,7 +33,7 @@
             rawValue
         }
 
-        static let everyone: [Self] = [.accounts, .general, .storage, .apiTokens]
+        static let everyone: [Self] = [.accounts, .general, .folders, .storage, .apiTokens]
         static let admin: [Self] = [
             .server,
             .users,
@@ -53,6 +54,7 @@
             switch self {
             case .accounts: L10n.Settings.sectionAccounts
             case .general: L10n.Settings.sectionGeneral
+            case .folders: L10n.Settings.sectionFolders
             case .storage: L10n.Settings.sectionStorage
             case .apiTokens: L10n.ApiTokens.navigationTitle
             case .server: L10n.Settings.rowServer
@@ -75,6 +77,7 @@
             switch self {
             case .accounts: IconKit.account
             case .general: IconKit.gearshape
+            case .folders: IconKit.folder
             case .storage: IconKit.storage
             case .apiTokens: IconKit.key
             case .server: IconKit.serverRack
@@ -168,7 +171,7 @@
             case .apiTokens: if store.apiTokens != nil {
                     store.send(.apiTokens(.dismiss))
                 }
-            case .accounts, .general, .storage, .about: break
+            case .accounts, .general, .folders, .storage, .about: break
             }
         }
 
@@ -189,6 +192,8 @@
                 MacAccountsSettingsTab(store: store)
             case .general:
                 MacGeneralSettingsTab(store: store)
+            case .folders:
+                MacFoldersSettingsTab(store: store)
             case .storage:
                 MacStorageSettingsTab(store: store)
             case .apiTokens:

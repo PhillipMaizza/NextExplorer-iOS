@@ -9,6 +9,7 @@ import SwiftUI
 public enum SettingsPage: Hashable, Sendable {
     case general
     case display
+    case folders
     case sharedFiles
     case storage
     case offline
@@ -23,6 +24,7 @@ extension SettingsPage {
         switch self {
         case .general: SettingsMenuEntry.general.title
         case .display: SettingsMenuEntry.display.title
+        case .folders: SettingsMenuEntry.folders.title
         case .sharedFiles: SettingsMenuEntry.sharedFiles.title
         case .storage: SettingsMenuEntry.storage.title
         case .offline: SettingsMenuEntry.offline.title
@@ -39,6 +41,7 @@ extension SettingsPage {
 enum SettingsMenuEntry: CaseIterable {
     case general
     case display
+    case folders
     case sharedFiles
     case storage
     case offline
@@ -53,6 +56,7 @@ enum SettingsMenuEntry: CaseIterable {
         switch self {
         case .general: L10n.Settings.sectionGeneral
         case .display: L10n.Settings.sectionDisplay
+        case .folders: L10n.Settings.sectionFolders
         case .sharedFiles: L10n.Settings.uploadDefaultsRow
         case .storage: L10n.Settings.sectionStorage
         case .offline: L10n.Offline.sectionTitle
@@ -69,6 +73,7 @@ enum SettingsMenuEntry: CaseIterable {
         switch self {
         case .general: IconKit.gearshape
         case .display: IconKit.paintbrush
+        case .folders: IconKit.folder
         case .sharedFiles: IconKit.upload
         case .storage: IconKit.storage
         case .offline: IconKit.availableOffline
@@ -87,6 +92,7 @@ enum SettingsMenuEntry: CaseIterable {
         case .developers: AccessibilityIdentifiers.Settings.apiTokensRow
         case .general: AccessibilityIdentifiers.Settings.page(.general)
         case .display: AccessibilityIdentifiers.Settings.page(.display)
+        case .folders: AccessibilityIdentifiers.Settings.page(.folders)
         case .sharedFiles: AccessibilityIdentifiers.Settings.page(.sharedFiles)
         case .storage: AccessibilityIdentifiers.Settings.page(.storage)
         case .offline: AccessibilityIdentifiers.Settings.page(.offline)
@@ -168,6 +174,7 @@ struct SettingsMenuSection<Footer: View>: View {
         switch entry {
         case .general: onOpen(.general)
         case .display: onOpen(.display)
+        case .folders: onOpen(.folders)
         case .sharedFiles: onOpen(.sharedFiles)
         case .storage: onOpen(.storage)
         case .offline:

@@ -59,7 +59,7 @@
             .task { store.send(.onAppear) }
             .onChange(of: selectedFolderID) { _, id in store.send(.rowSelected(id)) }
             .onChange(of: store.directoryPath) { selectedFolderID = nil }
-            .onChange(of: store.selectedFilePath) { _, path in
+            .onChange(of: store.selectedPath) { _, path in
                 if let path {
                     selectedFolderID = path
                 }

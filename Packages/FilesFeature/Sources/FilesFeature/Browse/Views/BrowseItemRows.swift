@@ -81,7 +81,8 @@ struct BrowseGridCells<Menu: View>: View {
             folderSize: store.folderSizes[item.id],
             matchedSource: source.matched(item.id),
             isOpening: source.isOpening(item.id, in: store),
-            isAvailableOffline: store.offlineItemIDs.contains(item.id)
+            isAvailableOffline: store.offlineItemIDs.contains(item.id),
+            isLaunchFolder: store.launchFolder == item.id
         )
     }
 }
@@ -153,6 +154,7 @@ struct BrowseFolderRows<Menu: View>: View {
             matchedSource: source.matched(item.id),
             isOpening: source.isOpening(item.id, in: store),
             isAvailableOffline: store.offlineItemIDs.contains(item.id),
+            isLaunchFolder: store.launchFolder == item.id,
             folderSize: store.folderSizes[item.id]
         )
     }

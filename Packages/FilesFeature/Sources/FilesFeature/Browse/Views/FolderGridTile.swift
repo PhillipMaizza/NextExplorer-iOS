@@ -1,5 +1,6 @@
 import AppStorageKeys
 import DesignSystem
+import Localization
 import SwiftUI
 
 private enum Constants {
@@ -31,6 +32,7 @@ struct FolderGridTile<Icon: View>: View {
     let sizeText: String?
     var isFavorite = false
     var isAvailableOffline = false
+    var isLaunchFolder = false
     var isOpening = false
     var matchedSource: PreviewMatchedSource?
     @ViewBuilder let icon: () -> Icon
@@ -77,8 +79,11 @@ struct FolderGridTile<Icon: View>: View {
         .background(Color.backgroundSecondary, in: shape)
         .overlay(alignment: .topTrailing) {
             HStack(spacing: Constants.trailingSpacing) {
+                if isLaunchFolder {
+                    GridTileMark(icon: IconKit.homeFill, label: L10n.Settings.rowOpensAtLaunch)
+                }
                 if isAvailableOffline {
-                    GridTileOfflineMark()
+                    GridTileMark(icon: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
                 }
                 if isOpening {
                     DSSpinner()

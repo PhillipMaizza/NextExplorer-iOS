@@ -1416,3 +1416,14 @@ requireSignIn.keepOfflineFilesFooter	Если выключено, блокиро
 shareUpload.locked	NextExplorer заблокирован. Откройте его, войдите снова и поделитесь ещё раз.
 requireSignIn.navigationTitle	Требовать вход
 requireSignIn.toggle	Требовать вход
+settings.sectionFolders	Папки
+browse.actionOpenAtLaunch	Открывать при запуске
+browse.actionStopOpeningAtLaunch	Не открывать при запуске
+browse.launchFolderSet	%@ открывается при запуске
+browse.launchFolderMissing	%@ больше нет, поэтому открылась ближайшая папка выше.
+settings.rowOpensAtLaunch	Открывается при запуске
+settings.launchFolderTopLevel	Верхний уровень
+settings.launchFolderClear	Очистить
+settings.launchFolderFooter	Нажмите и удерживайте папку и выберите «Открывать при запуске» или коснитесь папки выше, чтобы изменить. Только для %@ на этом сервере.
+settings.launchFolderFooterMac	Нажмите правой кнопкой на папку и выберите «Открывать при запуске» или нажмите «Выбрать…», чтобы изменить.
+settings.launchFolderAccount	Для %@ на этом сервере

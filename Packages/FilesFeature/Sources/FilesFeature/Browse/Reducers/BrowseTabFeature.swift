@@ -17,8 +17,17 @@ public struct BrowseTabFeature {
         /// The trash, pushed over the root from its row or a delete's Open Trash.
         @Presents public var trash: TrashFeature.State?
 
-        public init(serverURL: URL) {
+        public var pendingLaunchFolder: String?
+
+        public init(serverURL: URL, launchFolder: String? = nil) {
             root = BrowseFeature.State(serverURL: serverURL, directoryPath: "", title: L10n.Browse.navigationTitle)
+            guard let launchFolder else { return }
+            path = StackState(LaunchFolder.screens(for: launchFolder, serverURL: serverURL))
+            pendingLaunchFolder = path.last?.directoryPath
+        }
+
+        func isOpeningLaunchFolder(_ id: StackElementID) -> Bool {
+            pendingLaunchFolder != nil && path[id: id]?.directoryPath == pendingLaunchFolder
         }
 
         /// The server path of the folder on screen; empty at the volume root.
@@ -78,6 +87,7 @@ public struct BrowseTabFeature {
             case saveRequested([DownloadSaveRequest])
             /// Mac: the trash lives in the sidebar, outside this tab.
             case openTrashTapped
+            case launchFolderMissing
         }
     }
 
@@ -247,6 +257,26 @@ public struct BrowseTabFeature {
 
             case .path(.element(id: _, action: .delegate(.openDownloadsTapped))):
                 return .send(.delegate(.openDownloadsTapped))
+
+            case let .path(.element(id, action: .itemsResponse(result))) where state.isOpeningLaunchFolder(id):
+                guard case let .failure(error) = result, error.isNotFound else {
+                    state.pendingLaunchFolder = nil
+                    return .none
+                }
+                state.path.pop(from: id)
+                state.pendingLaunchFolder = nil
+                let missing = Effect<Action>.send(.delegate(.launchFolderMissing))
+                guard let parentID = state.path.ids.last, let parent = state.path[id: parentID] else { return missing }
+                switch parent.phase {
+                case .loaded:
+                    return missing
+                case .failed:
+                    state.pendingLaunchFolder = parent.directoryPath
+                    return .merge(missing, .send(.path(.element(id: parentID, action: .refreshButtonTapped))))
+                case .idle, .loading:
+                    state.pendingLaunchFolder = parent.directoryPath
+                    return missing
+                }
 
             case let .navigateToDirectory(path, title):
                 state.forwardStack = []

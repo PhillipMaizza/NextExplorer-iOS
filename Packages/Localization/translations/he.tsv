@@ -1313,3 +1313,14 @@ requireSignIn.keepOfflineFilesFooter	כשהאפשרות כבויה, הנעילה
 shareUpload.locked	NextExplorer נעול. פתח אותו, התחבר שוב ואז שתף שוב.
 requireSignIn.navigationTitle	דרישת התחברות
 requireSignIn.toggle	דרישת התחברות
+settings.sectionFolders	תיקיות
+browse.actionOpenAtLaunch	פתיחה בהפעלה
+browse.actionStopOpeningAtLaunch	הפסקת פתיחה בהפעלה
+browse.launchFolderSet	%@ ייפתח בהפעלה
+browse.launchFolderMissing	%@ כבר לא קיים, לכן נפתחה התיקייה הקרובה ביותר מעליו.
+settings.rowOpensAtLaunch	נפתח בהפעלה
+settings.launchFolderTopLevel	רמה עליונה
+settings.launchFolderClear	ניקוי
+settings.launchFolderFooter	לחצו לחיצה ארוכה על תיקייה ובחרו ״פתיחה בהפעלה״, או הקישו על התיקייה למעלה, כדי לשנות. רק עבור %@ בשרת הזה.
+settings.launchFolderFooterMac	לחצו לחיצה ימנית על תיקייה ובחרו ״פתיחה בהפעלה״, או לחצו ״בחירה…״, כדי לשנות.
+settings.launchFolderAccount	עבור %@ בשרת הזה

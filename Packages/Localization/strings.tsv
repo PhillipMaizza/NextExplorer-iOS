@@ -1443,3 +1443,14 @@ serverTools.missing	Missing
 serverTools.notUsed	Not used
 serverTools.package	Package: %@
 serverTools.missingFormats	Cannot open: %@
+settings.sectionFolders	Folders
+browse.actionOpenAtLaunch	Open at Launch
+browse.actionStopOpeningAtLaunch	Stop Opening at Launch
+browse.launchFolderSet	%@ opens at launch
+browse.launchFolderMissing	%@ is gone, so the nearest folder above it opened.
+settings.rowOpensAtLaunch	Opens at Launch
+settings.launchFolderTopLevel	Top Level
+settings.launchFolderClear	Clear
+settings.launchFolderFooter	Long press any folder and choose Open at Launch, or tap the folder above, to change it. Only for %@ on this server.
+settings.launchFolderFooterMac	Right click a folder and choose Open at Launch, or click Choose…, to change it.
+settings.launchFolderAccount	For %@ on this server

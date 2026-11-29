@@ -1344,3 +1344,14 @@ requireSignIn.keepOfflineFilesFooter	बंद होने पर, लॉक �
 shareUpload.locked	NextExplorer लॉक है। इसे खोलें, फिर से साइन इन करें, फिर दोबारा शेयर करें।
 requireSignIn.navigationTitle	साइन इन ज़रूरी करें
 requireSignIn.toggle	साइन इन ज़रूरी करें
+settings.sectionFolders	फ़ोल्डर
+browse.actionOpenAtLaunch	लॉन्च पर खोलें
+browse.actionStopOpeningAtLaunch	लॉन्च पर खोलना बंद करें
+browse.launchFolderSet	%@ लॉन्च पर खुलेगा
+browse.launchFolderMissing	%@ अब मौजूद नहीं है, इसलिए उसके ऊपर का सबसे पास का फ़ोल्डर खुला।
+settings.rowOpensAtLaunch	लॉन्च पर खुलता है
+settings.launchFolderTopLevel	सबसे ऊपरी स्तर
+settings.launchFolderClear	साफ़ करें
+settings.launchFolderFooter	बदलने के लिए किसी फ़ोल्डर को देर तक दबाएँ और लॉन्च पर खोलें चुनें, या ऊपर के फ़ोल्डर पर टैप करें। इस सर्वर पर सिर्फ़ %@ के लिए।
+settings.launchFolderFooterMac	बदलने के लिए किसी फ़ोल्डर पर राइट क्लिक करें और लॉन्च पर खोलें चुनें, या चुनें… पर क्लिक करें।
+settings.launchFolderAccount	इस सर्वर पर %@ के लिए

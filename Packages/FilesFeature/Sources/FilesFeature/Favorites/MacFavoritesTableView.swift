@@ -32,12 +32,7 @@
                         .accessibilityHidden(true)
                         Text(favorite.displayName).lineLimit(1).truncationMode(.middle)
                         if store.offlineFavoriteIDs.contains(favorite.id) {
-                            MacTableFolderIcon(
-                                image: IconKit.availableOffline,
-                                tint: Color.accent,
-                                size: MacBrowseTableMetrics.badgeSize
-                            )
-                            .accessibilityLabel(L10n.Offline.badgeAvailable)
+                            MacTableBadge(image: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
                         }
                     }
                     .padding(.vertical, MacBrowseTableMetrics.rowVerticalPadding)

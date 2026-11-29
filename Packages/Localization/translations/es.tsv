@@ -1344,3 +1344,14 @@ requireSignIn.keepOfflineFilesFooter	Si está desactivado, al bloquear también 
 shareUpload.locked	NextExplorer está bloqueado. Ábrelo, vuelve a iniciar sesión y comparte de nuevo.
 requireSignIn.navigationTitle	Exigir inicio de sesión
 requireSignIn.toggle	Exigir inicio de sesión
+settings.sectionFolders	Carpetas
+browse.actionOpenAtLaunch	Abrir al iniciar
+browse.actionStopOpeningAtLaunch	Dejar de abrir al iniciar
+browse.launchFolderSet	%@ se abre al iniciar
+browse.launchFolderMissing	%@ ya no existe, así que se abrió la carpeta superior más cercana.
+settings.rowOpensAtLaunch	Se abre al iniciar
+settings.launchFolderTopLevel	Nivel superior
+settings.launchFolderClear	Borrar
+settings.launchFolderFooter	Mantén pulsada una carpeta y elige Abrir al iniciar, o toca la carpeta de arriba, para cambiarla. Solo para %@ en este servidor.
+settings.launchFolderFooterMac	Haz clic derecho en una carpeta y elige Abrir al iniciar, o haz clic en Elegir…, para cambiarla.
+settings.launchFolderAccount	Para %@ en este servidor

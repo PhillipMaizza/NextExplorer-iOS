@@ -1488,3 +1488,14 @@ requireSignIn.keepOfflineFilesFooter	عند الإيقاف، يزيل القفل
 shareUpload.locked	NextExplorer مقفل. افتحه وسجّل الدخول مرة أخرى، ثم شارك مجددًا.
 requireSignIn.navigationTitle	طلب تسجيل الدخول
 requireSignIn.toggle	طلب تسجيل الدخول
+settings.sectionFolders	المجلدات
+browse.actionOpenAtLaunch	فتح عند التشغيل
+browse.actionStopOpeningAtLaunch	إيقاف الفتح عند التشغيل
+browse.launchFolderSet	يُفتح %@ عند التشغيل
+browse.launchFolderMissing	لم يعد %@ موجودًا، لذا فُتح أقرب مجلد فوقه.
+settings.rowOpensAtLaunch	يُفتح عند التشغيل
+settings.launchFolderTopLevel	المستوى الأعلى
+settings.launchFolderClear	مسح
+settings.launchFolderFooter	اضغط مطولًا على أي مجلد واختر «فتح عند التشغيل»، أو اضغط على المجلد أعلاه، لتغييره. لـ %@ على هذا الخادم فقط.
+settings.launchFolderFooterMac	انقر بزر الماوس الأيمن على مجلد واختر «فتح عند التشغيل»، أو انقر «اختيار…»، لتغييره.
+settings.launchFolderAccount	لـ %@ على هذا الخادم

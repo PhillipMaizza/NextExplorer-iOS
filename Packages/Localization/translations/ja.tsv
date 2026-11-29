@@ -1308,3 +1308,14 @@ requireSignIn.keepOfflineFilesFooter	オフにすると、ロック時にこの�
 shareUpload.locked	NextExplorer はロックされています。アプリを開いて再度サインインしてから、もう一度共有してください。
 requireSignIn.navigationTitle	サインインを要求
 requireSignIn.toggle	サインインを要求
+settings.sectionFolders	フォルダ
+browse.actionOpenAtLaunch	起動時に開く
+browse.actionStopOpeningAtLaunch	起動時に開くのをやめる
+browse.launchFolderSet	%@ を起動時に開きます
+browse.launchFolderMissing	%@ が見つからないため、その上の最も近いフォルダを開きました。
+settings.rowOpensAtLaunch	起動時に開く
+settings.launchFolderTopLevel	最上位
+settings.launchFolderClear	クリア
+settings.launchFolderFooter	変更するには、フォルダを長押しして「起動時に開く」を選ぶか、上のフォルダをタップします。このサーバの %@ のみ。
+settings.launchFolderFooterMac	変更するには、フォルダを右クリックして「起動時に開く」を選ぶか、「選択…」をクリックします。
+settings.launchFolderAccount	このサーバの %@

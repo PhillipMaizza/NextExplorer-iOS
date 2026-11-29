@@ -1380,3 +1380,14 @@ requireSignIn.keepOfflineFilesFooter	Când este dezactivat, blocarea elimină de
 shareUpload.locked	NextExplorer este blocat. Deschide aplicația, autentifică-te din nou, apoi partajează din nou.
 requireSignIn.navigationTitle	Solicită autentificarea
 requireSignIn.toggle	Solicită autentificarea
+settings.sectionFolders	Dosare
+browse.actionOpenAtLaunch	Deschide la pornire
+browse.actionStopOpeningAtLaunch	Nu mai deschide la pornire
+browse.launchFolderSet	%@ se deschide la pornire
+browse.launchFolderMissing	%@ nu mai există, așa că s-a deschis cel mai apropiat dosar de deasupra.
+settings.rowOpensAtLaunch	Se deschide la pornire
+settings.launchFolderTopLevel	Nivel superior
+settings.launchFolderClear	Șterge
+settings.launchFolderFooter	Ține apăsat pe un dosar și alege Deschide la pornire, sau atinge dosarul de mai sus, pentru a schimba. Doar pentru %@ pe acest server.
+settings.launchFolderFooterMac	Fă clic dreapta pe un dosar și alege Deschide la pornire, sau fă clic pe Alege…, pentru a schimba.
+settings.launchFolderAccount	Pentru %@ pe acest server

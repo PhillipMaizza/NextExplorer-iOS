@@ -1239,3 +1239,14 @@ requireSignIn.keepOfflineFilesFooter	Jika nonaktif, penguncian juga menghapus fi
 shareUpload.locked	NextExplorer terkunci. Buka aplikasinya, masuk lagi, lalu bagikan lagi.
 requireSignIn.navigationTitle	Wajibkan Masuk
 requireSignIn.toggle	Wajibkan Masuk
+settings.sectionFolders	Folder
+browse.actionOpenAtLaunch	Buka saat Diluncurkan
+browse.actionStopOpeningAtLaunch	Berhenti Membuka saat Diluncurkan
+browse.launchFolderSet	%@ dibuka saat diluncurkan
+browse.launchFolderMissing	%@ sudah tidak ada, jadi folder terdekat di atasnya yang dibuka.
+settings.rowOpensAtLaunch	Dibuka saat Diluncurkan
+settings.launchFolderTopLevel	Tingkat Teratas
+settings.launchFolderClear	Hapus
+settings.launchFolderFooter	Tekan lama folder mana pun lalu pilih Buka saat Diluncurkan, atau ketuk folder di atas, untuk mengubahnya. Hanya untuk %@ di server ini.
+settings.launchFolderFooterMac	Klik kanan folder lalu pilih Buka saat Diluncurkan, atau klik Pilih…, untuk mengubahnya.
+settings.launchFolderAccount	Untuk %@ di server ini

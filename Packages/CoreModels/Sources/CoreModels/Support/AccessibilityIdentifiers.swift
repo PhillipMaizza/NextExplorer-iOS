@@ -95,6 +95,7 @@ public enum AccessibilityIdentifiers {
         public enum Page: String, CaseIterable, Sendable {
             case general
             case display
+            case folders
             case sharedFiles
             case storage
             case offline

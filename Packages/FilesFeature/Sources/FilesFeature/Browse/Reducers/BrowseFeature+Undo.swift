@@ -119,7 +119,7 @@ extension BrowseFeature {
     }
 }
 
-private extension FileItem {
+extension FileItem {
     func relocated(to parent: String) -> FileItem {
         FileItem(
             name: name,

@@ -96,6 +96,7 @@ public enum IconKit {
     public static let textformat = Image(systemName: "textformat")
     public static let calendar = Image(systemName: "calendar")
     public static let home = Image(systemName: "house")
+    public static let homeFill = Image(systemName: "house.fill")
     public static let radioUnselected = Image(systemName: "circle")
     public static let radioSelected = Image(systemName: "largecircle.fill.circle")
     public static let tag = Image(systemName: "tag")

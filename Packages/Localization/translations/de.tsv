@@ -1344,3 +1344,14 @@ requireSignIn.keepOfflineFilesFooter	Wenn aus, entfernt das Sperren auch die Off
 shareUpload.locked	NextExplorer ist gesperrt. Öffne die App, melde dich erneut an und teile dann noch einmal.
 requireSignIn.navigationTitle	Anmeldung erforderlich
 requireSignIn.toggle	Anmeldung erforderlich
+settings.sectionFolders	Ordner
+browse.actionOpenAtLaunch	Beim Start öffnen
+browse.actionStopOpeningAtLaunch	Nicht mehr beim Start öffnen
+browse.launchFolderSet	%@ wird beim Start geöffnet
+browse.launchFolderMissing	%@ existiert nicht mehr, daher wurde der nächste übergeordnete Ordner geöffnet.
+settings.rowOpensAtLaunch	Beim Start öffnen
+settings.launchFolderTopLevel	Oberste Ebene
+settings.launchFolderClear	Löschen
+settings.launchFolderFooter	Halte einen Ordner gedrückt und wähle „Beim Start öffnen“ oder tippe auf den Ordner oben, um das zu ändern. Nur für %@ auf diesem Server.
+settings.launchFolderFooterMac	Klicke mit der rechten Maustaste auf einen Ordner und wähle „Beim Start öffnen“ oder klicke auf „Auswählen …“, um das zu ändern.
+settings.launchFolderAccount	Für %@ auf diesem Server

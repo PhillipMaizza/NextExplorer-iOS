@@ -1344,3 +1344,14 @@ requireSignIn.keepOfflineFilesFooter	Se desativado, o bloqueio também remove de
 shareUpload.locked	O NextExplorer está bloqueado. Abra-o, inicie sessão novamente e partilhe outra vez.
 requireSignIn.navigationTitle	Exigir início de sessão
 requireSignIn.toggle	Exigir início de sessão
+settings.sectionFolders	Pastas
+browse.actionOpenAtLaunch	Abrir ao iniciar
+browse.actionStopOpeningAtLaunch	Deixar de abrir ao iniciar
+browse.launchFolderSet	%@ abre ao iniciar
+browse.launchFolderMissing	%@ já não existe, por isso abriu a pasta acima mais próxima.
+settings.rowOpensAtLaunch	Abre ao iniciar
+settings.launchFolderTopLevel	Nível superior
+settings.launchFolderClear	Limpar
+settings.launchFolderFooter	Mantenha premida uma pasta e escolha Abrir ao iniciar, ou toque na pasta acima, para alterar. Apenas para %@ neste servidor.
+settings.launchFolderFooterMac	Clique com o botão direito numa pasta e escolha Abrir ao iniciar, ou clique em Escolher…, para alterar.
+settings.launchFolderAccount	Para %@ neste servidor
