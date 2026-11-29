@@ -1464,3 +1464,22 @@ emptyGuide.serverProblemBody	Δεν ήταν δυνατό να ανοίξει α
 emptyGuide.goBack	Πίσω
 emptyGuide.errorCode	Σφάλμα %lld
 browse.serverProblemFooter	Ο διακομιστής αντιμετώπισε πρόβλημα.
+settings.sectionFolders	Φάκελοι
+browse.actionOpenAtLaunch	Άνοιγμα κατά την εκκίνηση
+browse.actionStopOpeningAtLaunch	Διακοπή ανοίγματος κατά την εκκίνηση
+browse.launchFolderSet	Το %@ ανοίγει κατά την εκκίνηση
+browse.launchFolderMissing	Το %@ δεν υπάρχει πια, οπότε άνοιξε ο πλησιέστερος φάκελος πάνω από αυτό.
+settings.rowOpensAtLaunch	Ανοίγει κατά την εκκίνηση
+settings.launchFolderTopLevel	Ανώτατο επίπεδο
+settings.launchFolderClear	Απαλοιφή
+settings.launchFolderFooter	Πατήστε παρατεταμένα έναν φάκελο και επιλέξτε Άνοιγμα κατά την εκκίνηση, ή πατήστε τον φάκελο παραπάνω, για αλλαγή. Μόνο για %@ σε αυτόν τον διακομιστή.
+settings.launchFolderFooterMac	Κάντε δεξί κλικ σε έναν φάκελο και επιλέξτε Άνοιγμα κατά την εκκίνηση, ή κάντε κλικ στο Επιλογή…, για αλλαγή.
+settings.launchFolderAccount	Για %@ σε αυτόν τον διακομιστή
+media.playbackSpeed	Ταχύτητα αναπαραγωγής
+media.speedValue	%@×
+media.skipBack	Πίσω 10 δευτερόλεπτα
+media.skipForward	Μπροστά 10 δευτερόλεπτα
+officeEditor.saving	Αποθήκευση…
+officeEditor.saved	Όλες οι αλλαγές αποθηκεύτηκαν
+officeEditor.viewOnly	Μόνο προβολή
+browse.actionPreview	Προεπισκόπηση

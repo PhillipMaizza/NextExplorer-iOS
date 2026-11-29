@@ -48,6 +48,7 @@ struct FileRowView: View {
     /// True when this item is downloaded (or covered by a pinned folder) for offline use: the row
     /// shows a small offline badge so the user can tell what's available without a connection.
     var isAvailableOffline: Bool = false
+    var isLaunchFolder = false
     /// Read live so an already visible row updates immediately when the user changes the
     /// date format in Settings, rather than only on the next fetch.
     @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
@@ -109,10 +110,12 @@ struct FileRowView: View {
         matchedSource: PreviewMatchedSource? = nil,
         isOpening: Bool = false,
         isAvailableOffline: Bool = false,
+        isLaunchFolder: Bool = false,
         folderSize: Int64? = nil
     ) {
         name = item.name
         self.isAvailableOffline = isAvailableOffline
+        self.isLaunchFolder = isLaunchFolder
         isDirectory = item.isDirectory
         dateModified = item.hasKnownDate ? item.dateModified : nil
         size = item.isDirectory ? folderSize : item.size
@@ -199,6 +202,17 @@ struct FileRowView: View {
                     .controlSize(.small)
             }
 
+            if isLaunchFolder {
+                IconKit.homeFill
+                    .resizable()
+                    .scaledToFit()
+                    .foregroundStyle(Color.accent)
+                    .frame(width: .iconSmall, height: .iconSmall)
+                    .symbolEffect(.bounce, value: isLaunchFolder)
+                    .transition(.scale.combined(with: .opacity))
+                    .accessibilityLabel(L10n.Settings.rowOpensAtLaunch)
+            }
+
             if isAvailableOffline {
                 IconKit.availableOffline
                     .resizable()
@@ -238,6 +252,10 @@ struct FileRowView: View {
         .animation(
             DSMotion.pop,
             value: isAvailableOffline
+        )
+        .animation(
+            DSMotion.pop,
+            value: isLaunchFolder
         )
     }
 

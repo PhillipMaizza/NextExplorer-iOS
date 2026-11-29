@@ -130,12 +130,7 @@
                         icon(for: item)
                         MacFileNameText(name: item.name, isDirectory: item.isDirectory)
                         if item.shareCount > 0 {
-                            MacTableFolderIcon(
-                                image: MenuIcon.shareLink.image,
-                                tint: .accent,
-                                size: MacBrowseTableMetrics.badgeSize
-                            )
-                            .accessibilityLabel(L10n.Trash.sharesBadge)
+                            MacTableBadge(image: MenuIcon.shareLink.image, label: L10n.Trash.sharesBadge)
                         }
                     }
                     .macBoardTableCell()

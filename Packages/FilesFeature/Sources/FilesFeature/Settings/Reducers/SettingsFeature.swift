@@ -80,6 +80,7 @@ public struct SettingsFeature {
         @Presents public var thumbnailSettings: ThumbnailSettingsFeature.State?
         @Presents public var uploadSettings: UploadSettingsFeature.State?
         @Presents public var ffmpegSettings: FFmpegSettingsFeature.State?
+        @Presents public var launchFolderPicker: DestinationPickerFeature.State?
         @Presents public var serverTools: ServerToolsFeature.State?
         @Presents public var searchIndexSettings: SearchIndexSettingsFeature.State?
         @Presents public var folderSizeSettings: FolderSizeSettingsFeature.State?
@@ -102,6 +103,7 @@ public struct SettingsFeature {
         /// Server branding, fetched on appear and shared with `ServerDetailsFeature` so an
         /// admin's edit there is reflected in the server row the moment it saves.
         @Shared(.inMemory(Branding.sharedKey)) public var branding = Branding()
+        @Shared(.inMemory(LaunchFolder.sharedKey)) public var launchFolder: String?
         /// Shared with `BrowseFeature` under the same in memory key, so toggling
         /// "Show Hidden Files" here is reflected immediately in an already open folder.
         @Shared(.inMemory(UserPreferences.sharedKey)) public var preferences = UserPreferences()
@@ -229,6 +231,7 @@ public struct SettingsFeature {
         case serverTools(PresentationAction<ServerToolsFeature.Action>)
         case ffmpegSettingsButtonTapped
         case ffmpegSettings(PresentationAction<FFmpegSettingsFeature.Action>)
+        case launchFolderPicker(PresentationAction<DestinationPickerFeature.Action>)
         case searchIndexSettingsButtonTapped
         case searchIndexSettings(PresentationAction<SearchIndexSettingsFeature.Action>)
         case folderSizeSettingsButtonTapped
@@ -269,6 +272,8 @@ public struct SettingsFeature {
         case volumesResponse([Volume])
         case serverUsageResponse(path: String, Result<StorageUsage, FilesClientError>)
         case loadPreferences
+        case launchFolderClearTapped
+        case launchFolderChooseTapped
         case preferencesResponse(Result<UserPreferences, FilesClientError>)
         case setShowHiddenFiles(Bool)
         case setShowThumbnails(Bool)
@@ -344,6 +349,7 @@ public struct SettingsFeature {
     @Dependency(\.offlineFileStore) var offlineFileStore
     @Dependency(\.clientCertificateClient) var clientCertificateClient
     @Dependency(\.cacheScope) var cacheScope
+    @Dependency(\.launchFolders) var launchFolders
 
     private enum CancelID: Hashable { case serverUsage, volumeUsage, preference(UserPreferenceKey), offlineSize,
                                            authMethods, authStatus, preferences
@@ -777,6 +783,27 @@ public struct SettingsFeature {
         case .loadPreferences:
             return fetchPreferences(serverURL: state.serverURL)
 
+        case .launchFolderClearTapped:
+            return saveLaunchFolder(&state, nil)
+
+        case .launchFolderChooseTapped:
+            state.launchFolderPicker = DestinationPickerFeature.State(
+                serverURL: state.serverURL,
+                launchFolderStartingAt: state.launchFolder.map { ($0 as NSString).deletingLastPathComponent } ?? ""
+            )
+            return .none
+
+        case let .launchFolderPicker(.presented(.delegate(.confirmed(path)))):
+            state.launchFolderPicker = nil
+            return saveLaunchFolder(&state, path)
+
+        case .launchFolderPicker(.presented(.delegate(.cancelled))):
+            state.launchFolderPicker = nil
+            return .none
+
+        case .launchFolderPicker:
+            return .none
+
         case let .preferencesResponse(.success(preferences)):
             state.preferencesPhase = .loaded
             state.$preferences.withLock { $0.adopt(preferences) }
@@ -917,6 +944,9 @@ public struct SettingsFeature {
             UploadDefaultsFeature()
         }
         Reduce(core(into:action:))
+            .ifLet(\.$launchFolderPicker, action: \.launchFolderPicker) {
+                DestinationPickerFeature()
+            }
             .ifLet(\.$userManagement, action: \.userManagement) {
                 UserManagementFeature()
             }
@@ -1004,5 +1034,16 @@ public struct SettingsFeature {
         // Per key, so hammering one toggle converges the server on the latest value instead of
         // letting an earlier PATCH land last and leave the server out of sync with the switch.
         .cancellable(id: CancelID.preference(key), cancelInFlight: true)
+    }
+}
+
+extension SettingsFeature {
+    func saveLaunchFolder(_ state: inout State, _ path: String?) -> Effect<Action> {
+        LaunchFolder.save(
+            path,
+            to: state.$launchFolder,
+            accountID: state.uploadDefaults.accountID,
+            client: launchFolders
+        )
     }
 }

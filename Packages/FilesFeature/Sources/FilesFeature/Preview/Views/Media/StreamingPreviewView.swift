@@ -31,6 +31,7 @@ struct StreamingPreviewView: View {
     @State private var hasStartedPlaying = false
     @State private var timeControlStatus: AVPlayer.TimeControlStatus = .paused
     @State private var hasReportedFailure = false
+    @State private var speed = PlaybackSpeed.normal
 
     init(
         item: FileItem,
@@ -79,6 +80,17 @@ struct StreamingPreviewView: View {
                     hasStartedPlaying = true
                 }
             }
+            .onReceive(player.publisher(for: \.defaultRate)) { rate in
+                if let chosen = PlaybackSpeed(rawValue: rate), chosen != speed {
+                    speed = chosen
+                }
+            }
+            .onChange(of: speed) { _, speed in
+                player.defaultRate = speed.rawValue
+                if player.rate != 0 {
+                    player.rate = speed.rawValue
+                }
+            }
             .onReceive(player.publisher(for: \.timeControlStatus)) { status in
                 timeControlStatus = status
             }
@@ -124,6 +136,7 @@ struct StreamingPreviewView: View {
             item: item,
             serverURL: serverURL,
             isEmbedded: isEmbedded,
+            playbackSpeed: hasSystemSpeedButton ? nil : $speed,
             onDismiss: onDismiss,
             onShare: onShare,
             onRename: onRename,
@@ -167,6 +180,13 @@ struct StreamingPreviewView: View {
 
     /// Report a decode/load failure exactly once, so the host swaps to the libvlc player. Guarded so
     /// the several failure signals (status, failed to end notification) don't fire it repeatedly.
+    private var hasSystemSpeedButton: Bool {
+        if #available(iOS 27, macOS 27, *) {
+            return true
+        }
+        return false
+    }
+
     private func reportFailureOnce() {
         guard !hasReportedFailure, let onPlaybackFailed else { return }
         hasReportedFailure = true

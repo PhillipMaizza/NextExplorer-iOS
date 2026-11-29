@@ -1,0 +1,53 @@
+@testable import FilesFeature
+import Foundation
+import Localization
+import Testing
+import TestUtils
+
+@Suite("Launch folder paths")
+struct LaunchFolderPathTests {
+    private enum Constants {
+        static let year = "2024"
+        static let deep = "Media/Photos/2024"
+        static let personalDocs = "personal/Docs"
+    }
+
+    @Test("Every folder on the way gets its own screen, so Back walks up")
+    func screensWalkUp() {
+        let screens = LaunchFolder.screens(for: Constants.deep, serverURL: BrowseTestSupport.serverURL)
+        #expect(screens.map(\.directoryPath) == ["Media", "Media/Photos", "Media/Photos/2024"])
+        #expect(screens.map(\.title) == [TestFolder.media, TestFolder.photos, Constants.year])
+    }
+
+    @Test("The personal space opens under its own name")
+    func personalSpaceTitle() {
+        let screens = LaunchFolder.screens(for: Constants.personalDocs, serverURL: BrowseTestSupport.serverURL)
+        #expect(screens.map(\.title) == [L10n.Browse.myFiles, TestFolder.docs])
+        #expect(LaunchFolder.name(of: "personal") == L10n.Browse.myFiles)
+        #expect(LaunchFolder.name(of: Constants.personalDocs) == TestFolder.docs)
+    }
+
+    @Test("The path reads from the top")
+    func crumbs() {
+        #expect(LaunchFolder.crumbs(of: Constants.deep) == "Media › Photos › 2024")
+        #expect(LaunchFolder.foldedCrumbs(of: Constants.deep) == "Media › Photos › 2024")
+        #expect(LaunchFolder.foldedCrumbs(of: "Files/08 Nested/L1/L2/L4") == "Files › 08 Nested › … › L4")
+    }
+
+    @Test("A rename or move of the folder or one above it carries the launch folder along")
+    func followsRenames() {
+        #expect(LaunchFolder
+            .following(Constants.deep, from: Constants.deep, to: "Media/Photos/Y2024") == "Media/Photos/Y2024")
+        #expect(LaunchFolder
+            .following(Constants.deep, from: "Media/Photos", to: "Media/Pictures") == "Media/Pictures/2024")
+        #expect(LaunchFolder
+            .following(Constants.deep, from: "Media", to: "Archive/Media") == "Archive/Media/Photos/2024")
+    }
+
+    @Test("Folders beside the launch folder never move it")
+    func ignoresSiblings() {
+        #expect(LaunchFolder.following(Constants.deep, from: "Media/Pho", to: "Media/X") == nil)
+        #expect(LaunchFolder.following(Constants.deep, from: "Media/Photos/2024 old", to: "Media/X") == nil)
+        #expect(LaunchFolder.following(Constants.deep, from: TestFolder.docs, to: TestFolder.archive) == nil)
+    }
+}

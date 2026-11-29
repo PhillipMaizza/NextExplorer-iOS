@@ -1694,3 +1694,22 @@ emptyGuide.serverProblemBody	تعذّر فتح هذا المجلد الآن. ق�
 emptyGuide.goBack	رجوع
 emptyGuide.errorCode	الخطأ %lld
 browse.serverProblemFooter	واجه الخادم مشكلة.
+settings.sectionFolders	المجلدات
+browse.actionOpenAtLaunch	فتح عند التشغيل
+browse.actionStopOpeningAtLaunch	إيقاف الفتح عند التشغيل
+browse.launchFolderSet	يُفتح %@ عند التشغيل
+browse.launchFolderMissing	لم يعد %@ موجودًا، لذا فُتح أقرب مجلد فوقه.
+settings.rowOpensAtLaunch	يُفتح عند التشغيل
+settings.launchFolderTopLevel	المستوى الأعلى
+settings.launchFolderClear	مسح
+settings.launchFolderFooter	اضغط مطولًا على أي مجلد واختر «فتح عند التشغيل»، أو اضغط على المجلد أعلاه، لتغييره. لـ %@ على هذا الخادم فقط.
+settings.launchFolderFooterMac	انقر بزر الماوس الأيمن على مجلد واختر «فتح عند التشغيل»، أو انقر «اختيار…»، لتغييره.
+settings.launchFolderAccount	لـ %@ على هذا الخادم
+media.playbackSpeed	سرعة التشغيل
+media.speedValue	%@×
+media.skipBack	الرجوع 10 ثوانٍ
+media.skipForward	التقديم 10 ثوانٍ
+officeEditor.saving	جارٍ الحفظ…
+officeEditor.saved	تم حفظ كل التغييرات
+officeEditor.viewOnly	للعرض فقط
+browse.actionPreview	معاينة

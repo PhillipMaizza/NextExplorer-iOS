@@ -215,6 +215,7 @@ extension BrowseFeature {
             state.isVersionsEnabled = features.isVersionsEnabled
             let archiveExtensions = features.archiveExtensions ?? []
             state.archiveExtensions = archiveExtensions
+            state.officeExtensions = features.officeExtensions
             let modeSaved = rememberFolderSizeMode(&state, features.folderSizeMode)
             let jsonCacheStore = jsonCacheStore
             let serverURL = state.serverURL
@@ -241,6 +242,13 @@ extension BrowseFeature {
                         serverURL: serverURL,
                         scope: cacheScope,
                         value: archiveExtensions
+                    )
+                    ListCache.save(
+                        jsonCacheStore,
+                        Self.officeExtensionsCacheNamespace,
+                        serverURL: serverURL,
+                        scope: cacheScope,
+                        value: features.officeExtensions
                     )
                 },
                 modeSaved,

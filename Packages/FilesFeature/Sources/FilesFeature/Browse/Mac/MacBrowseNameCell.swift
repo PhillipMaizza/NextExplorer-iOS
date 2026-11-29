@@ -11,6 +11,7 @@
         var serverURL: URL?
         var isRenaming = false
         var isCut = false
+        var isLaunchFolder = false
         var isOffline = false
         var isFavorite = false
         var onRenameCommit: (String) -> Void = { _ in }
@@ -30,21 +31,14 @@
                     MacFileNameText(name: title, isDirectory: item.isDirectory)
                         .accessibilityValue(isCut ? L10n.Browse.actionCut : "")
                 }
+                if isLaunchFolder {
+                    MacTableBadge(image: IconKit.homeFill, label: L10n.Settings.rowOpensAtLaunch)
+                }
                 if isOffline {
-                    MacTableFolderIcon(
-                        image: IconKit.availableOffline,
-                        tint: Color.accent,
-                        size: MacBrowseTableMetrics.badgeSize
-                    )
-                    .accessibilityLabel(L10n.Offline.badgeAvailable)
+                    MacTableBadge(image: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
                 }
                 if isFavorite {
-                    MacTableFolderIcon(
-                        image: IconKit.starFill,
-                        tint: Color.accent,
-                        size: MacBrowseTableMetrics.badgeSize
-                    )
-                    .accessibilityLabel(L10n.Favorites.accessibilityBadge)
+                    MacTableBadge(image: IconKit.starFill, label: L10n.Favorites.accessibilityBadge)
                 }
             }
         }
@@ -66,6 +60,12 @@
     #Preview("Name cells") {
         VStack(alignment: .leading, spacing: .space12) {
             MacBrowseNameCell(item: PreviewFixture.folder, title: PreviewFixture.folder.name, isFavorite: true)
+            MacBrowseNameCell(
+                item: PreviewFixture.folder,
+                title: PreviewFixture.folder.name,
+                isLaunchFolder: true,
+                isOffline: true
+            )
             MacBrowseNameCell(item: PreviewFixture.file, title: PreviewFixture.file.name, isOffline: true)
             MacBrowseNameCell(item: PreviewFixture.folder, title: L10n.Browse.myFiles, glyph: IconKit.person)
             MacBrowseNameCell(item: PreviewFixture.file, title: PreviewFixture.file.name, isRenaming: true)

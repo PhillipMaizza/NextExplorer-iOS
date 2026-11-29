@@ -52,6 +52,17 @@ extension BrowseFeature {
         .cancellable(id: state.cancelID(.info), cancelInFlight: true)
     }
 
+    func openPreview(_ state: inout State, item: FileItem) -> Effect<Action> {
+        switch PreviewKind(item) {
+        case .unsupported, .archive, .media, .image:
+            .none
+        case .document:
+            loadPreview(&state, item: item)
+        case .text:
+            loadTextContent(&state, item: item)
+        }
+    }
+
     /// Only reached for non streamable items: `rowTapped` already set `state.previewItem`
     /// and skipped this for video/audio, which play live instead of downloading.
     func loadPreview(_ state: inout State, item: FileItem) -> Effect<Action> {
@@ -140,6 +151,14 @@ extension BrowseFeature.State {
         #endif
     }
 
+    var hasOpenOfficeEditor: Bool {
+        officeEditor.map { !$0.isClosing } ?? false
+    }
+
+    func canOpenInOfficeEditor(_ item: FileItem) -> Bool {
+        item.isOfficeDocument && officeExtensions.contains(item.kind.lowercased())
+    }
+
     func canExtractOnServer(_ item: FileItem) -> Bool {
         archiveExtensions.contains(item.kind.lowercased())
     }
@@ -156,7 +175,7 @@ extension BrowseFeature.State {
     /// tapped as a document or text waits for its first fetch so the cover zooms in on content.
     var isPreviewContentReady: Bool {
         guard let item = previewItem else { return false }
-        if isPreviewEditing {
+        if isPreviewEditing || officeEditor != nil {
             return true
         }
         switch PreviewKind(item) {

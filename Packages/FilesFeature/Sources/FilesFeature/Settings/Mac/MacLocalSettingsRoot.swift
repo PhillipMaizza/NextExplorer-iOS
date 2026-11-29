@@ -18,6 +18,7 @@
             case account
             case appearance
             case files
+            case folders
             case about
         }
 
@@ -66,6 +67,7 @@
             case .account: lockedAccount?.displayName
             case .appearance: MacSettingsCategory.appearance.headerTitle
             case .files: MacSettingsCategory.files.headerTitle
+            case .folders: MacSettingsCategory.folders.headerTitle
             case .about: MacSettingsCategory.about.headerTitle
             }
         }
@@ -81,6 +83,7 @@
                     }
                     categoryRow(.appearance, pane: .appearance)
                     categoryRow(.files, pane: .files)
+                    categoryRow(.folders, pane: .folders)
                 }
                 Section {
                     categoryRow(.about, pane: .about)
@@ -124,6 +127,8 @@
                 }
             case .files:
                 MacFilesSettingsTab(showHiddenFiles: nil)
+            case .folders:
+                MacFoldersSettingsTab()
             case .about:
                 MacSettingsInfoPane(onTip: onTip) { isShowingLicenses = true }
             }

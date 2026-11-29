@@ -45,12 +45,7 @@
                             }
                         }
                         if favoritePaths.contains(result.id) {
-                            MacTableFolderIcon(
-                                image: IconKit.starFill,
-                                tint: Color.accent,
-                                size: MacBrowseTableMetrics.badgeSize
-                            )
-                            .accessibilityLabel(L10n.Favorites.accessibilityBadge)
+                            MacTableBadge(image: IconKit.starFill, label: L10n.Favorites.accessibilityBadge)
                         }
                     }
                     .macBoardTableCell()

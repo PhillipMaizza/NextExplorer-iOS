@@ -207,6 +207,8 @@ struct SettingsView: View {
             SettingsSubpage(title: page.title) { GeneralSettingsSection(store: store, filter: filter) }
         case .display:
             SettingsSubpage(title: page.title) { DisplaySettingsSection(store: store, filter: filter) }
+        case .folders:
+            SettingsSubpage(title: page.title) { FoldersSettingsSection(store: store, filter: filter) }
         case .storage:
             SettingsSubpage(title: page.title) { StorageSettingsSection(store: store, filter: filter) }
         case .offline:
@@ -274,6 +276,9 @@ struct SettingsView: View {
                 state: \.uploadDefaults.folderPicker,
                 action: \.uploadDefaults.folderPicker
             )) { pickerStore in
+                DestinationPickerView(store: pickerStore)
+            }
+            .sheet(item: $store.scope(state: \.launchFolderPicker, action: \.launchFolderPicker)) { pickerStore in
                 DestinationPickerView(store: pickerStore)
             }
             .sheet(item: $store.scope(state: \.offlineSelection, action: \.offlineSelection)) { selectionStore in

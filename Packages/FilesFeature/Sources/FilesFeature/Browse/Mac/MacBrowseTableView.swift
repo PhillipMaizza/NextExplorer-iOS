@@ -23,6 +23,7 @@
         let offlineItemIDs: Set<FileItem.ID>
         /// Favorited items, starred like the iOS rows.
         var favoriteItemIDs: Set<FileItem.ID> = []
+        var launchFolderID: FileItem.ID?
         var folderSizes: [FileItem.ID: Int64] = [:]
         var shouldShowThumbnails = false
         let onOpen: (FileItem) -> Void
@@ -69,6 +70,7 @@
                         serverURL: shouldShowThumbnails ? serverURL : nil,
                         isRenaming: item.id == renamingItemID,
                         isCut: cutItemIDs.contains(item.id),
+                        isLaunchFolder: item.id == launchFolderID,
                         isOffline: offlineItemIDs.contains(item.id),
                         isFavorite: favoriteItemIDs.contains(item.id),
                         onRenameCommit: onRenameCommit,

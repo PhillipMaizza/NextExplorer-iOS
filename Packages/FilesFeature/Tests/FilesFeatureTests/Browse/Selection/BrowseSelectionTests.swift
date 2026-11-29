@@ -250,7 +250,11 @@ struct BrowseSelectionTests {
         @Test("Downloading hands the item to the app download queue")
         func downloadTappedHandsTheItemToTheAppDownloadQueue() async {
             let item = BrowseFixtures.file("movie.mkv", in: TestFolder.files, size: 1_600_000_000)
-            let store = BrowseFixtures.store(BrowseFixtures.state(TestFolder.files, title: TestFolder.files))
+            let store = BrowseFixtures.store(BrowseFixtures.state(
+                TestFolder.files,
+                title: TestFolder.files,
+                access: BrowseTestSupport.fullAccess
+            ))
 
             await store.send(.downloadTapped(item))
             await store.receive(.delegate(.downloadRequested([item])))
@@ -259,7 +263,11 @@ struct BrowseSelectionTests {
         @Test("Downloading from a preview also confirms with a toast")
         func downloadTappedFromAPreviewAlsoConfirmsWithAToast() async {
             let item = BrowseFixtures.file("movie.mkv", in: TestFolder.files)
-            var state = BrowseFixtures.state(TestFolder.files, title: TestFolder.files)
+            var state = BrowseFixtures.state(
+                TestFolder.files,
+                title: TestFolder.files,
+                access: BrowseTestSupport.fullAccess
+            )
             state.previewItem = item
             let store = BrowseFixtures.store(state)
 
@@ -269,41 +277,36 @@ struct BrowseSelectionTests {
             await store.receive(.delegate(.downloadRequested([item])))
         }
 
-        @Test("Bulk download queues the selection in listing order and leaves select mode")
+        @Test("Bulk download queues the picked files in listing order and leaves select mode")
         func bulkDownloadTappedQueuesTheSelectionInListingOrderAndLeavesSelectMode() async {
             let photos = BrowseFixtures.folder(TestFolder.photos, in: TestFolder.files)
             let notes = BrowseFixtures.file(TestFile.notes, in: TestFolder.files, size: 1)
-            let skipped = BrowseFixtures.file("skip.txt", in: TestFolder.files, size: 1)
-            var state = BrowseFixtures.state(TestFolder.files, title: TestFolder.files, items: [photos, notes, skipped])
+            let report = BrowseFixtures.file("report.txt", in: TestFolder.files, size: 1)
+            var state = BrowseFixtures.state(
+                TestFolder.files,
+                title: TestFolder.files,
+                items: [photos, notes, report],
+                access: BrowseTestSupport.fullAccess
+            )
             state.isSelecting = true
-            state.selectedItemIDs = [notes.id, photos.id]
+            state.selectedItemIDs = [report.id, notes.id]
             let store = BrowseFixtures.store(state)
 
             await store.send(.bulkDownloadTapped) {
                 $0.isSelecting = false
                 $0.selectedItemIDs = []
             }
-            await store.receive(.delegate(.downloadRequested([notes])))
-        }
-
-        @Test("Bulk Save to Device leaves folders out and does nothing when only folders are selected")
-        func bulkDownloadTappedWithOnlyFoldersDoesNothing() async {
-            let photos = BrowseFixtures.folder(TestFolder.photos, in: TestFolder.files)
-            var state = BrowseFixtures.state(TestFolder.files, title: TestFolder.files, items: [photos])
-            state.isSelecting = true
-            state.selectedItemIDs = [photos.id]
-            let store = BrowseFixtures.store(state)
-
-            await store.send(.bulkDownloadTapped) {
-                $0.isSelecting = false
-                $0.selectedItemIDs = []
-            }
+            await store.receive(.delegate(.downloadRequested([notes, report])))
         }
 
         @Test("Save to Device ignores a folder")
         func downloadTappedIgnoresAFolder() async {
             let photos = BrowseFixtures.folder(TestFolder.photos, in: TestFolder.files)
-            let store = BrowseFixtures.store(BrowseFixtures.state(TestFolder.files, items: [photos]))
+            let store = BrowseFixtures.store(BrowseFixtures.state(
+                TestFolder.files,
+                items: [photos],
+                access: BrowseTestSupport.fullAccess
+            ))
 
             await store.send(.downloadTapped(photos))
         }

@@ -21,10 +21,19 @@ public struct BrowseTabFeature {
         var inspectorLeftOpenPaths: Set<String> = []
         var showsRoot = true
 
-        public init(serverURL: URL, isAdmin: Bool = false, showsRoot: Bool = true) {
+        public var pendingLaunchFolder: String?
+
+        public init(serverURL: URL, isAdmin: Bool = false, showsRoot: Bool = true, launchFolder: String? = nil) {
             root = BrowseFeature.State(serverURL: serverURL, directoryPath: "", title: L10n.Browse.navigationTitle)
             root.$isAdmin.withLock { $0 = isAdmin }
             self.showsRoot = showsRoot
+            guard let launchFolder else { return }
+            path = StackState(LaunchFolder.screens(for: launchFolder, serverURL: serverURL))
+            pendingLaunchFolder = path.last?.directoryPath
+        }
+
+        func isOpeningLaunchFolder(_ id: StackElementID) -> Bool {
+            pendingLaunchFolder != nil && path[id: id]?.directoryPath == pendingLaunchFolder
         }
 
         /// The server path of the folder on screen; empty at the volume root.
@@ -119,6 +128,7 @@ public struct BrowseTabFeature {
             case saveRequested([DownloadSaveRequest])
             /// Mac: the trash lives in the sidebar, outside this tab.
             case openTrashTapped
+            case launchFolderMissing
         }
     }
 
@@ -353,6 +363,26 @@ public struct BrowseTabFeature {
             case let .navigateToDirectory(path, title) where state.isInReceivedShare
                 && ReceivedShareSpace.shareRoot(of: path) == nil:
                 return .send(.delegate(.openOutsideShare(path: path, title: title)))
+
+            case let .path(.element(id, action: .itemsResponse(result))) where state.isOpeningLaunchFolder(id):
+                guard case let .failure(error) = result, error.isNotFound else {
+                    state.pendingLaunchFolder = nil
+                    return .none
+                }
+                state.path.pop(from: id)
+                state.pendingLaunchFolder = nil
+                let missing = Effect<Action>.send(.delegate(.launchFolderMissing))
+                guard let parentID = state.path.ids.last, let parent = state.path[id: parentID] else { return missing }
+                switch parent.phase {
+                case .loaded:
+                    return missing
+                case .failed:
+                    state.pendingLaunchFolder = parent.directoryPath
+                    return .merge(missing, .send(.path(.element(id: parentID, action: .refreshButtonTapped))))
+                case .idle, .loading:
+                    state.pendingLaunchFolder = parent.directoryPath
+                    return missing
+                }
 
             case let .navigateToDirectory(path, title):
                 state.jump(to: path, title: title)

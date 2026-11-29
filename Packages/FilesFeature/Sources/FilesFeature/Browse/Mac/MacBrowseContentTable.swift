@@ -91,6 +91,7 @@
                 cutItemIDs: store.clipboard?.operation == .move ? store.clipboard?.sourceItemPaths ?? [] : [],
                 offlineItemIDs: store.offlineItemIDs,
                 favoriteItemIDs: store.favoritePaths,
+                launchFolderID: store.launchFolder,
                 folderSizes: store.folderSizes,
                 shouldShowThumbnails: store.preferences.shouldShowThumbnails,
                 onOpen: onOpen,

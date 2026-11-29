@@ -43,7 +43,7 @@ extension UploadDefaultsClient: DependencyKey {
     }
 
     static func live(defaults: UserDefaults) -> UploadDefaultsClient {
-        let store = LockedDefaults(defaults: defaults)
+        let store = AccountDefaultsStore<UploadDefaults>(defaults: defaults, key: storageKey)
         return UploadDefaultsClient(
             load: { store.read()[$0] ?? UploadDefaults() },
             loadActive: { store.read()[CacheAccountScope.current] ?? UploadDefaults() },
@@ -69,35 +69,6 @@ extension UploadDefaultsClient: DependencyKey {
             remove: { accountID in values.withValue { $0[accountID] = nil } },
             retain: { accountIDs in values.withValue { $0 = $0.filter { accountIDs.contains($0.key) } } }
         )
-    }
-}
-
-/// `UserDefaults` is thread safe; the lock makes each read, modify, write of the whole map atomic.
-private final class LockedDefaults: @unchecked Sendable {
-    private let defaults: UserDefaults
-    private let lock = NSLock()
-
-    init(defaults: UserDefaults) {
-        self.defaults = defaults
-    }
-
-    func read() -> [String: UploadDefaults] {
-        lock.withLock { decode() }
-    }
-
-    func update(_ change: (inout [String: UploadDefaults]) -> Void) {
-        lock.withLock {
-            var values = decode()
-            change(&values)
-            if let data = try? JSONEncoder().encode(values) {
-                defaults.set(data, forKey: UploadDefaultsClient.storageKey)
-            }
-        }
-    }
-
-    private func decode() -> [String: UploadDefaults] {
-        guard let data = defaults.data(forKey: UploadDefaultsClient.storageKey) else { return [:] }
-        return (try? JSONDecoder().decode([String: UploadDefaults].self, from: data)) ?? [:]
     }
 }
 

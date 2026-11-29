@@ -1574,3 +1574,22 @@ emptyGuide.serverProblemBody	Dosarul nu a putut fi deschis acum. Serverul poate 
 emptyGuide.goBack	Înapoi
 emptyGuide.errorCode	Eroare %lld
 browse.serverProblemFooter	Serverul a întâmpinat o problemă.
+settings.sectionFolders	Dosare
+browse.actionOpenAtLaunch	Deschide la pornire
+browse.actionStopOpeningAtLaunch	Nu mai deschide la pornire
+browse.launchFolderSet	%@ se deschide la pornire
+browse.launchFolderMissing	%@ nu mai există, așa că s-a deschis cel mai apropiat dosar de deasupra.
+settings.rowOpensAtLaunch	Se deschide la pornire
+settings.launchFolderTopLevel	Nivel superior
+settings.launchFolderClear	Șterge
+settings.launchFolderFooter	Ține apăsat pe un dosar și alege Deschide la pornire, sau atinge dosarul de mai sus, pentru a schimba. Doar pentru %@ pe acest server.
+settings.launchFolderFooterMac	Fă clic dreapta pe un dosar și alege Deschide la pornire, sau fă clic pe Alege…, pentru a schimba.
+settings.launchFolderAccount	Pentru %@ pe acest server
+media.playbackSpeed	Viteză de redare
+media.speedValue	%@×
+media.skipBack	Înapoi 10 secunde
+media.skipForward	Înainte 10 secunde
+officeEditor.saving	Se salvează…
+officeEditor.saved	Toate modificările au fost salvate
+officeEditor.viewOnly	Doar citire
+browse.actionPreview	Previzualizare

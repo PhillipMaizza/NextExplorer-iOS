@@ -6,6 +6,7 @@ enum MenuIcon {
     case openLocation
     case openWith
     case viewAsText
+    case preview
     case print
     case getInfo
     case permissions
@@ -41,6 +42,7 @@ enum MenuIcon {
             case .open, .openLocation: IconKit.macOpen
             case .openWith: IconKit.macOpenWith
             case .viewAsText: IconKit.macDocument
+            case .preview: IconKit.macEye
             case .print: IconKit.macPrint
             case .getInfo: IconKit.macInfo
             case .permissions: IconKit.macLock
@@ -77,6 +79,7 @@ enum MenuIcon {
         case .openLocation, .newFolder: IconKit.folder
         case .openWith: IconKit.openInApp
         case .viewAsText: IconKit.document
+        case .preview: IconKit.eye
         case .print: IconKit.print
         case .getInfo: IconKit.info
         case .permissions: IconKit.lock

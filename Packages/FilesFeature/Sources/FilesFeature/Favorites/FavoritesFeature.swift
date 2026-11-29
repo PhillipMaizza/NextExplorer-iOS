@@ -571,10 +571,14 @@ public struct FavoritesFeature {
 
             case .previewHost(.presented(.previewDismissed)):
                 // Closing the file preview tears the whole host down, returning to the results.
+                guard state.previewHost?.previewItem == nil else { return .none }
                 state.previewHost = nil
                 return .none
 
             case .viewSharesFromPreviewTapped:
+                guard state.previewHost?.hasOpenOfficeEditor != true else {
+                    return .merge(.send(.previewHost(.presented(.previewDismissed))), .send(.delegate(.goToSharedTab)))
+                }
                 state.previewHost = nil
                 return .send(.delegate(.goToSharedTab))
 

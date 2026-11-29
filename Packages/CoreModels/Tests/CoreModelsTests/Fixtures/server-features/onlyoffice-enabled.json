@@ -1,0 +1,7 @@
+{
+  "onlyoffice": {
+    "enabled": true,
+    "extensions": ["doc", "DOCX", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "rtf", "txt", "pdf", "csv"]
+  },
+  "collabora": { "enabled": false, "extensions": [] }
+}

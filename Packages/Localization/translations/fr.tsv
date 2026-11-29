@@ -1534,3 +1534,22 @@ emptyGuide.serverProblemBody	Impossible d’ouvrir ce dossier pour le moment. Le
 emptyGuide.goBack	Revenir
 emptyGuide.errorCode	Erreur %lld
 browse.serverProblemFooter	Le serveur a rencontré un problème.
+settings.sectionFolders	Dossiers
+browse.actionOpenAtLaunch	Ouvrir au lancement
+browse.actionStopOpeningAtLaunch	Ne plus ouvrir au lancement
+browse.launchFolderSet	%@ s’ouvre au lancement
+browse.launchFolderMissing	%@ n’existe plus, le dossier parent le plus proche s’est donc ouvert.
+settings.rowOpensAtLaunch	S’ouvre au lancement
+settings.launchFolderTopLevel	Niveau supérieur
+settings.launchFolderClear	Effacer
+settings.launchFolderFooter	Maintenez le doigt sur un dossier et choisissez Ouvrir au lancement, ou touchez le dossier ci-dessus, pour le changer. Uniquement pour %@ sur ce serveur.
+settings.launchFolderFooterMac	Cliquez avec le bouton droit sur un dossier et choisissez Ouvrir au lancement, ou cliquez sur Choisir…, pour le changer.
+settings.launchFolderAccount	Pour %@ sur ce serveur
+media.playbackSpeed	Vitesse de lecture
+media.speedValue	%@×
+media.skipBack	Reculer de 10 secondes
+media.skipForward	Avancer de 10 secondes
+officeEditor.saving	Enregistrement…
+officeEditor.saved	Toutes les modifications sont enregistrées
+officeEditor.viewOnly	Lecture seule
+browse.actionPreview	Aperçu

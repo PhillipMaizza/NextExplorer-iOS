@@ -34,6 +34,7 @@ public enum TestFile {
     public static let screenshot = "a.png"
     public static let cameraClip = "a.MOV"
     public static let dotFile = ".env"
+    public static let letter = "letter.docx"
 }
 
 public enum TestAccount {

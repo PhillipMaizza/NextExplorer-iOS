@@ -1534,3 +1534,22 @@ emptyGuide.serverProblemBody	यह फ़ोल्डर अभी नहीं
 emptyGuide.goBack	वापस जाएँ
 emptyGuide.errorCode	त्रुटि %lld
 browse.serverProblemFooter	सर्वर में समस्या आई।
+settings.sectionFolders	फ़ोल्डर
+browse.actionOpenAtLaunch	लॉन्च पर खोलें
+browse.actionStopOpeningAtLaunch	लॉन्च पर खोलना बंद करें
+browse.launchFolderSet	%@ लॉन्च पर खुलेगा
+browse.launchFolderMissing	%@ अब मौजूद नहीं है, इसलिए उसके ऊपर का सबसे पास का फ़ोल्डर खुला।
+settings.rowOpensAtLaunch	लॉन्च पर खुलता है
+settings.launchFolderTopLevel	सबसे ऊपरी स्तर
+settings.launchFolderClear	साफ़ करें
+settings.launchFolderFooter	बदलने के लिए किसी फ़ोल्डर को देर तक दबाएँ और लॉन्च पर खोलें चुनें, या ऊपर के फ़ोल्डर पर टैप करें। इस सर्वर पर सिर्फ़ %@ के लिए।
+settings.launchFolderFooterMac	बदलने के लिए किसी फ़ोल्डर पर राइट क्लिक करें और लॉन्च पर खोलें चुनें, या चुनें… पर क्लिक करें।
+settings.launchFolderAccount	इस सर्वर पर %@ के लिए
+media.playbackSpeed	प्लेबैक गति
+media.speedValue	%@×
+media.skipBack	10 सेकंड पीछे
+media.skipForward	10 सेकंड आगे
+officeEditor.saving	सहेजा जा रहा है…
+officeEditor.saved	सभी बदलाव सहेजे गए
+officeEditor.viewOnly	केवल देखने के लिए
+browse.actionPreview	पूर्वावलोकन
