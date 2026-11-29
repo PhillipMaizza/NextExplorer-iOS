@@ -14,6 +14,7 @@ import SwiftUI
 extension View {
     func previewChrome(
         title: String? = nil,
+        subtitle: String? = nil,
         systemShare: SystemShareSource = .unavailable,
         onShareLink: (() -> Void)? = nil,
         onRename: (() -> Void)? = nil,
@@ -40,6 +41,7 @@ extension View {
             hasOpenWithPage: hasOpenWithPage,
             playbackSpeed: playbackSpeed,
             title: title,
+            subtitle: subtitle,
             systemShare: systemShare,
             onShareLink: onShareLink,
             onRename: onRename,
@@ -70,6 +72,7 @@ private struct PreviewChrome: ViewModifier {
     @Environment(\.previewOffline) private var environmentOffline
     @Environment(\.canExportPreview) private var canExport
     let title: String?
+    let subtitle: String?
     let systemShare: SystemShareSource
     let onShareLink: (() -> Void)?
     let onRename: (() -> Void)?
@@ -133,6 +136,7 @@ private struct PreviewChrome: ViewModifier {
             content
                 .navigationTitle(title ?? "")
                 .navigationBarTitleDisplayMode(.inline)
+                .modifier(PreviewSubtitle(text: subtitle))
                 .toolbarBackground(.bar, for: .navigationBar, .bottomBar)
                 .toolbarBackgroundVisibility(hasFrostedBars ? .visible : .hidden, for: .navigationBar)
                 .toolbarBackgroundVisibility(hasFrostedBars ? .visible : .automatic, for: .bottomBar)
@@ -253,7 +257,7 @@ private struct PreviewChrome: ViewModifier {
 
     #if os(macOS)
         private var macBar: some View {
-            MacPreviewBar(title: title, file: file, onClose: onClose) {
+            MacPreviewBar(title: title, file: file, subtitle: subtitle, onClose: onClose) {
                 if let playbackSpeed {
                     PlaybackSpeedMenu(speed: playbackSpeed) { speed in
                         if speed == .normal {
@@ -296,3 +300,17 @@ private struct PreviewChrome: ViewModifier {
         }
     #endif
 }
+
+#if os(iOS)
+    private struct PreviewSubtitle: ViewModifier {
+        let text: String?
+
+        func body(content: Content) -> some View {
+            if #available(iOS 26.0, *), let text {
+                content.navigationSubtitle(text)
+            } else {
+                content
+            }
+        }
+    }
+#endif

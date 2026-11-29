@@ -1467,3 +1467,7 @@ media.playbackSpeed	Oynatma Hızı
 media.speedValue	%@×
 media.skipBack	10 Saniye Geri
 media.skipForward	10 Saniye İleri
+officeEditor.saving	Kaydediliyor…
+officeEditor.saved	Tüm değişiklikler kaydedildi
+officeEditor.viewOnly	Yalnızca görüntüleme
+browse.actionPreview	Önizleme

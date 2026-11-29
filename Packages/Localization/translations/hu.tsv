@@ -1467,3 +1467,7 @@ media.playbackSpeed	Lejátszási sebesség
 media.speedValue	%@×
 media.skipBack	10 másodperccel vissza
 media.skipForward	10 másodperccel előre
+officeEditor.saving	Mentés…
+officeEditor.saved	Minden módosítás mentve
+officeEditor.viewOnly	Csak olvasható
+browse.actionPreview	Előnézet

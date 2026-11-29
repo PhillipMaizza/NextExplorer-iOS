@@ -155,6 +155,21 @@ public struct FilesClient: Sendable {
     public var previewFileLowPriority: @Sendable (_ serverURL: URL, _ item: FileItem) async throws -> URL
     public var fetchTextContent: @Sendable (_ serverURL: URL, _ path: String) async throws -> String
     public var saveTextContent: @Sendable (_ serverURL: URL, _ path: String, _ content: String) async throws -> Void
+    public var openOfficeDocument: @Sendable (
+        _ serverURL: URL,
+        _ path: String,
+        _ mode: OfficeEditorMode,
+        _ theme: OfficeEditorTheme
+    ) async throws -> OfficeLaunch
+    public var heartbeatOfficeSession: @Sendable (_ serverURL: URL, _ path: String, _ sessionID: String) async throws
+        -> Void
+    public var forceSaveOfficeDocument: @Sendable (
+        _ serverURL: URL,
+        _ path: String,
+        _ sessionID: String,
+        _ reason: OfficeSaveReason
+    ) async throws -> Void
+    public var endOfficeSession: @Sendable (_ serverURL: URL, _ path: String, _ sessionID: String) async throws -> Void
     public var extractZip: @Sendable (_ serverURL: URL, _ item: FileItem, _ password: String?) async throws -> FileItem
     public var extractZipHere: @Sendable (_ serverURL: URL, _ item: FileItem, _ password: String?) async throws
         -> [FileItem]

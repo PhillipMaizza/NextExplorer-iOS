@@ -1,0 +1,13 @@
+{
+  "documentServerUrl": "https://office.example.com/",
+  "config": {
+    "documentType": "word",
+    "type": "desktop",
+    "document": { "fileType": "docx", "key": "doc-key-1", "title": "letter.docx", "url": "https://cloud.example.com/api/onlyoffice/file?path=Files%2Fletter.docx" },
+    "editorConfig": { "mode": "edit", "callbackUrl": "https://cloud.example.com/api/onlyoffice/callback?path=Files%2Fletter.docx" },
+    "token": "signed.config.token"
+  },
+  "forceSaveSessionId": "session-1",
+  "editorSessionId": "session-1",
+  "autoSaveIntervalMs": 0
+}

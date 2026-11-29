@@ -87,6 +87,7 @@ browse.locations	Locations
 browse.breadcrumbHint	Opens this folder
 browse.open	Open
 browse.actionGetInfo	Get Info
+browse.actionPreview	Preview
 browse.actionPermissions	Permissions
 browse.actionRename	Rename
 browse.actionRefreshSize	Refresh Size
@@ -1643,3 +1644,6 @@ settings.launchFolderClear	Clear
 settings.launchFolderFooter	Long press any folder and choose Open at Launch, or tap the folder above, to change it. Only for %@ on this server.
 settings.launchFolderFooterMac	Right click a folder and choose Open at Launch, or click Choose…, to change it.
 settings.launchFolderAccount	For %@ on this server
+officeEditor.saving	Saving…
+officeEditor.saved	All changes saved
+officeEditor.viewOnly	View Only

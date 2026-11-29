@@ -96,7 +96,9 @@ struct BrowsePreviewRouter: View {
         #if os(iOS)
             // Every file opens in the gallery and pages through the folder; only
             // editing a text file (or a file New File just made) shows the editor.
-            if store.shouldShowTextEditor {
+            if let editor = store.scope(state: \.officeEditor, action: \.officeEditor.presented) {
+                officeEditor(editor)
+            } else if store.shouldShowTextEditor {
                 textEditor
             } else {
                 FileGalleryView(
@@ -118,6 +120,15 @@ struct BrowsePreviewRouter: View {
         @ViewBuilder
         private var macRouted: some View {
             let actions = actions
+            if let editor = store.scope(state: \.officeEditor, action: \.officeEditor.presented) {
+                officeEditor(editor)
+            } else {
+                macKindRouted(actions)
+            }
+        }
+
+        @ViewBuilder
+        private func macKindRouted(_ actions: FileGalleryActions) -> some View {
             switch store.shouldShowTextEditor ? .text : PreviewKind(item) {
             case .unsupported:
                 UnsupportedFilePreviewView(
@@ -166,6 +177,16 @@ struct BrowsePreviewRouter: View {
             }
         }
     #endif
+
+    private func officeEditor(_ editor: StoreOf<OfficeEditorFeature>) -> some View {
+        let allowed = store.state.actions(for: item)
+        return OfficeEditorView(
+            store: editor,
+            onShareLink: allowed.canShare ? { onShareTarget(item) } : nil,
+            onDownload: allowed.canDownload ? { store.send(.downloadTapped(item)) } : nil,
+            onInfo: { store.send(.infoTapped(item)) }
+        )
+    }
 
     private var textEditor: some View {
         TextFilePreviewView(

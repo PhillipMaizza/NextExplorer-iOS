@@ -1497,3 +1497,7 @@ media.playbackSpeed	재생 속도
 media.speedValue	%@×
 media.skipBack	10초 뒤로
 media.skipForward	10초 앞으로
+officeEditor.saving	저장 중…
+officeEditor.saved	모든 변경 사항 저장됨
+officeEditor.viewOnly	보기 전용
+browse.actionPreview	미리보기

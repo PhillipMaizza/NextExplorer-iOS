@@ -224,6 +224,23 @@ public extension FilesClient {
             saveTextContent: { serverURL, path, content in
                 try await service.saveTextContent(serverURL: serverURL, path: path, content: content)
             },
+            openOfficeDocument: { serverURL, path, mode, theme in
+                try await service.openOfficeDocument(serverURL: serverURL, path: path, mode: mode, theme: theme)
+            },
+            heartbeatOfficeSession: { serverURL, path, sessionID in
+                try await service.heartbeatOfficeSession(serverURL: serverURL, path: path, sessionID: sessionID)
+            },
+            forceSaveOfficeDocument: { serverURL, path, sessionID, reason in
+                try await service.forceSaveOfficeDocument(
+                    serverURL: serverURL,
+                    path: path,
+                    sessionID: sessionID,
+                    reason: reason
+                )
+            },
+            endOfficeSession: { serverURL, path, sessionID in
+                try await service.endOfficeSession(serverURL: serverURL, path: path, sessionID: sessionID)
+            },
             extractZip: { serverURL, item, password in
                 try await service.extractZip(serverURL: serverURL, item: item, password: password)
             },

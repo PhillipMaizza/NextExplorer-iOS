@@ -1,0 +1,7 @@
+{
+  "documentServerUrl": "https://office.example.com/",
+  "config": { "documentType": "word", "editorConfig": { "mode": "view" }, "token": "signed.config.token" },
+  "forceSaveSessionId": null,
+  "editorSessionId": null,
+  "autoSaveIntervalMs": 0
+}

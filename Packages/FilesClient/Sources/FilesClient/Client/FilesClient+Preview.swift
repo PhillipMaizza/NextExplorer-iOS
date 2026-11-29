@@ -200,6 +200,10 @@ public extension FilesClient {
         },
         fetchTextContent: { _, _ in "" },
         saveTextContent: { _, _, _ in },
+        openOfficeDocument: { _, _, _, _ in throw FilesClientError.offline },
+        heartbeatOfficeSession: { _, _, _ in },
+        forceSaveOfficeDocument: { _, _, _, _ in },
+        endOfficeSession: { _, _, _ in },
         extractZip: { _, item, _ in
             FileItem(
                 name: item.name.replacingOccurrences(of: ".zip", with: ""),

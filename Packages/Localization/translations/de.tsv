@@ -1537,3 +1537,7 @@ media.playbackSpeed	Wiedergabegeschwindigkeit
 media.speedValue	%@×
 media.skipBack	10 Sekunden zurück
 media.skipForward	10 Sekunden vor
+officeEditor.saving	Wird gesichert…
+officeEditor.saved	Alle Änderungen gesichert
+officeEditor.viewOnly	Nur lesen
+browse.actionPreview	Vorschau
