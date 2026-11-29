@@ -1429,3 +1429,7 @@ media.playbackSpeed	ความเร็วในการเล่น
 media.speedValue	%@×
 media.skipBack	ย้อนกลับ 10 วินาที
 media.skipForward	ข้ามไป 10 วินาที
+officeEditor.saving	กำลังบันทึก…
+officeEditor.saved	บันทึกการเปลี่ยนแปลงทั้งหมดแล้ว
+officeEditor.viewOnly	ดูอย่างเดียว
+browse.actionPreview	แสดงตัวอย่าง

@@ -7,6 +7,7 @@
     struct MacPreviewBar<Trailing: View>: View {
         let title: String?
         var file: FileItem?
+        var subtitle: String?
         let onClose: () -> Void
         @ViewBuilder var trailing: () -> Trailing
 
@@ -23,8 +24,8 @@
                             .lineLimit(1)
                             .truncationMode(.middle)
                     }
-                    if let file {
-                        Text(file.macPeekFacts)
+                    if let facts = subtitle ?? file?.macPeekFacts {
+                        Text(facts)
                             .type(.body3(.regular), style: .secondary)
                             .lineLimit(1)
                     }

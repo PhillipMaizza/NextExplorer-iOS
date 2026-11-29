@@ -1550,3 +1550,7 @@ media.playbackSpeed	Rychlost přehrávání
 media.speedValue	%@×
 media.skipBack	Zpět o 10 sekund
 media.skipForward	Vpřed o 10 sekund
+officeEditor.saving	Ukládání…
+officeEditor.saved	Všechny změny uloženy
+officeEditor.viewOnly	Jen pro čtení
+browse.actionPreview	Náhled

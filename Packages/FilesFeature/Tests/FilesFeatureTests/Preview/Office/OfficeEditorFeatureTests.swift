@@ -1,0 +1,178 @@
+import ComposableArchitecture
+import CoreModels
+import FilesClient
+@testable import FilesFeature
+import Foundation
+import Testing
+import TestUtils
+
+@Suite(.isolatedDependencies)
+@MainActor
+struct OfficeEditorFeatureTests {
+    private typealias State = OfficeEditorFeature.State
+
+    enum Call: Hashable, Sendable {
+        case open(OfficeEditorMode, OfficeEditorTheme)
+        case heartbeat(String)
+        case forceSave(String, OfficeSaveReason)
+        case end(String)
+    }
+
+    private let clock = TestClock()
+    private let calls = LockIsolated<[Call]>([])
+    private let serverURL = URL(string: TestHost.serverURLString)!
+    private let item = FileItem(
+        name: TestFile.letter,
+        path: TestFolder.documents,
+        dateModified: MockDate.date,
+        size: 4096,
+        kind: "docx"
+    )
+
+    private nonisolated static func launch(sessionID: String?) -> OfficeLaunch {
+        OfficeLaunch(
+            documentServerURL: URL(string: Constants.documentServer)!,
+            config: Data(Constants.config.utf8),
+            sessionID: sessionID
+        )
+    }
+
+    private func makeStore(
+        _ state: State? = nil,
+        open: @escaping @Sendable () throws -> OfficeLaunch
+    ) -> TestStoreOf<OfficeEditorFeature> {
+        let calls = calls
+        return TestStore(initialState: state ?? State(item: item, serverURL: serverURL)) {
+            OfficeEditorFeature()
+        } withDependencies: {
+            $0.continuousClock = clock
+            $0.filesClient.openOfficeDocument = { _, _, mode, theme in
+                calls.withValue { $0.append(.open(mode, theme)) }
+                return try open()
+            }
+            $0.filesClient.heartbeatOfficeSession = { _, _, session in
+                calls.withValue { $0.append(.heartbeat(session)) }
+            }
+            $0.filesClient.forceSaveOfficeDocument = { _, _, session, reason in
+                calls.withValue { $0.append(.forceSave(session, reason)) }
+            }
+            $0.filesClient.endOfficeSession = { _, _, session in
+                calls.withValue { $0.append(.end(session)) }
+            }
+        }
+    }
+
+    private func loaded(sessionID: String?) -> State {
+        var state = State(item: item, serverURL: serverURL)
+        state.launch = Self.launch(sessionID: sessionID)
+        state.phase = .loaded
+        return state
+    }
+
+    @Test("Opening asks for an edit session in the screen's theme")
+    func opensForEditingInTheme() async {
+        let launch = Self.launch(sessionID: Constants.session)
+        let store = makeStore { launch }
+
+        await store.send(.task(.dark)) {
+            $0.theme = .dark
+            $0.phase = .loading
+        }
+        await store.receive(\.launchResponse.success) {
+            $0.launch = launch
+            $0.phase = .loaded
+        }
+        #expect(calls.value == [.open(.edit, .dark)])
+    }
+
+    @Test("Offline hands the file back to the preview")
+    func offlineFallsBack() async {
+        let store = makeStore { throw FilesClientError.offline }
+
+        await store.send(.task(.light)) {
+            $0.phase = .loading
+        }
+        await store.receive(\.launchResponse.failure)
+        await store.receive(.delegate(.unavailableOffline))
+    }
+
+    @Test("The editor beats every minute once ready, and Done saves, ends the session, then closes")
+    func heartbeatThenClose() async {
+        let store = makeStore(loaded(sessionID: Constants.session)) { Self.launch(sessionID: Constants.session) }
+
+        await store.send(.editor(.ready))
+        await clock.advance(by: OfficeEditorFeature.Timing.heartbeat)
+        #expect(calls.value == [.heartbeat(Constants.session), .heartbeat(Constants.session)])
+
+        await store.send(.closeTapped) {
+            $0.isClosing = true
+        }
+        await clock.advance(by: OfficeEditorFeature.Timing.closeFlush)
+        await store.receive(.delegate(.closed))
+        #expect(calls.value.suffix(2) == [.forceSave(Constants.session, .close), .end(Constants.session)])
+    }
+
+    @Test("A saved change asks the server to store it once typing settles")
+    func savedChangeForcesSave() async {
+        let store = makeStore(loaded(sessionID: Constants.session)) { Self.launch(sessionID: Constants.session) }
+
+        await store.send(.editor(.documentStateChanged(isModified: true))) {
+            $0.saveState = .saving
+        }
+        await store.send(.editor(.documentStateChanged(isModified: false))) {
+            $0.saveState = .saved
+        }
+        await clock.advance(by: OfficeEditorFeature.Timing.autoSave)
+        #expect(calls.value == [.forceSave(Constants.session, .auto)])
+    }
+
+    @Test("Closing before the pending save drops it for the closing save")
+    func closeReplacesPendingSave() async {
+        let store = makeStore(loaded(sessionID: Constants.session)) { Self.launch(sessionID: Constants.session) }
+
+        await store.send(.editor(.documentStateChanged(isModified: false)))
+        await store.send(.closeTapped) {
+            $0.isClosing = true
+        }
+        await clock.advance(by: OfficeEditorFeature.Timing.autoSave)
+        await store.receive(.delegate(.closed))
+        #expect(calls.value == [.forceSave(Constants.session, .close), .end(Constants.session)])
+    }
+
+    @Test("View only has no session: nothing to beat or save, closing is immediate")
+    func viewOnlyClosesAtOnce() async {
+        let store = makeStore(loaded(sessionID: nil)) { Self.launch(sessionID: nil) }
+
+        await store.send(.editor(.ready))
+        await store.send(.editor(.documentStateChanged(isModified: false)))
+        await store.send(.closeTapped) {
+            $0.isClosing = true
+        }
+        await store.receive(.delegate(.closed))
+        #expect(calls.value.isEmpty)
+        #expect(store.state.isViewOnly)
+    }
+
+    @Test("A newer version on the server ends this session and opens the file again")
+    func outdatedReopens() async {
+        let fresh = Self.launch(sessionID: Constants.nextSession)
+        let store = makeStore(loaded(sessionID: Constants.session)) { fresh }
+
+        await store.send(.editor(.outdatedVersion)) {
+            $0.launch = nil
+            $0.phase = .loading
+        }
+        await store.receive(\.launchResponse.success) {
+            $0.launch = fresh
+            $0.phase = .loaded
+        }
+        #expect(Set(calls.value) == [.end(Constants.session), .open(.edit, .light)])
+    }
+}
+
+private enum Constants {
+    static let session = "session-1"
+    static let nextSession = "session-2"
+    static let documentServer = "https://office.example.com/"
+    static let config = "signed-config"
+}

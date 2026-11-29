@@ -1467,3 +1467,7 @@ media.playbackSpeed	Toistonopeus
 media.speedValue	%@×
 media.skipBack	10 sekuntia taaksepäin
 media.skipForward	10 sekuntia eteenpäin
+officeEditor.saving	Tallennetaan…
+officeEditor.saved	Kaikki muutokset tallennettu
+officeEditor.viewOnly	Vain luku
+browse.actionPreview	Esikatselu

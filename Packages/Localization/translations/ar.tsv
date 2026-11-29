@@ -1697,3 +1697,7 @@ media.playbackSpeed	سرعة التشغيل
 media.speedValue	%@×
 media.skipBack	الرجوع 10 ثوانٍ
 media.skipForward	التقديم 10 ثوانٍ
+officeEditor.saving	جارٍ الحفظ…
+officeEditor.saved	تم حفظ كل التغييرات
+officeEditor.viewOnly	للعرض فقط
+browse.actionPreview	معاينة

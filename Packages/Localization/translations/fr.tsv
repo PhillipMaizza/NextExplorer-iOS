@@ -1537,3 +1537,7 @@ media.playbackSpeed	Vitesse de lecture
 media.speedValue	%@×
 media.skipBack	Reculer de 10 secondes
 media.skipForward	Avancer de 10 secondes
+officeEditor.saving	Enregistrement…
+officeEditor.saved	Toutes les modifications sont enregistrées
+officeEditor.viewOnly	Lecture seule
+browse.actionPreview	Aperçu

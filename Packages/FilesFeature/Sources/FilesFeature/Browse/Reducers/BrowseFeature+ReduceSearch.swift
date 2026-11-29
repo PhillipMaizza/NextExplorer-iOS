@@ -33,16 +33,18 @@ extension BrowseFeature {
                 // Only PDFs and plain text files need a fetch here.
                 state.previewItem = item
                 state.isPreviewEditing = false
-                switch PreviewKind(item) {
-                case .unsupported, .archive, .media, .image:
+                if state.canOpenInOfficeEditor(item) {
+                    state.officeEditor = OfficeEditorFeature.State(item: item, serverURL: state.serverURL)
                     return .none
-                case .document:
-                    return loadPreview(&state, item: item)
-                case .text:
-                    return loadTextContent(&state, item: item)
                 }
+                return openPreview(&state, item: item)
             }
             return .send(.delegate(.openFolder(item)))
+
+        case let .previewWithoutEditorTapped(item):
+            state.previewItem = item
+            state.isPreviewEditing = false
+            return openPreview(&state, item: item)
 
         case let .searchQueryChanged(query):
             // A focus change or keyboard dismiss resends the same text through the field's

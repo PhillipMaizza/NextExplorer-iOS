@@ -65,6 +65,7 @@ public struct BrowseFeature {
         #endif
         @Shared(.inMemory(AccountRole.isAdminSharedKey)) public var isAdmin = false
         var archiveExtensions: [String] = []
+        var officeExtensions: [String] = []
         /// How far the server's folder size index goes, from its last features answer (kept on disk so
         /// a pushed folder knows without asking). Folder rows show a size only while this is not `.off`.
         public var folderSizeMode: FolderSizeMode = .off
@@ -211,6 +212,7 @@ public struct BrowseFeature {
         @Presents public var uploadReview: UploadReviewFeature.State?
         /// The "Permissions" sheet for a single item: view/chmod/chown via `/api/permissions`.
         @Presents public var permissions: PermissionsFeature.State?
+        @Presents public var officeEditor: OfficeEditorFeature.State?
         /// Set once a transfer finishes; `BrowseContentView` turns this into a success toast,
         /// mirroring `downloadSuccessMessage`'s lifecycle.
         public var transferSuccessMessage: String?
@@ -547,6 +549,10 @@ public struct BrowseFeature {
                 jsonCacheStore, BrowseFeature.archiveExtensionsCacheNamespace, serverURL: serverURL, scope: cacheScope,
                 as: [String].self
             )?.value ?? []
+            officeExtensions = ListCache.load(
+                jsonCacheStore, BrowseFeature.officeExtensionsCacheNamespace, serverURL: serverURL, scope: cacheScope,
+                as: [String].self
+            )?.value ?? []
             if directoryPath.isEmpty {
                 isPersonalSpaceEnabled = ListCache.load(
                     jsonCacheStore, BrowseFeature.personalSpaceCacheNamespace, serverURL: serverURL, scope: cacheScope,
@@ -746,6 +752,8 @@ public struct BrowseFeature {
         #endif
         case permissionsTapped(FileItem)
         case permissions(PresentationAction<PermissionsFeature.Action>)
+        case officeEditor(PresentationAction<OfficeEditorFeature.Action>)
+        case previewWithoutEditorTapped(FileItem)
         case infoDismissed
         case infoMetadataResponse(Result<FileMetadata, FilesClientError>)
         case infoUsageResponse(Result<StorageUsage, FilesClientError>)
@@ -804,6 +812,7 @@ public struct BrowseFeature {
     static let userVolumesCacheNamespace = "userVolumes"
     static let folderSizeModeCacheNamespace = "folderSizeMode"
     static let archiveExtensionsCacheNamespace = "archiveExtensions"
+    static let officeExtensionsCacheNamespace = "officeExtensions"
     @Dependency(\.continuousClock) var clock
     @Dependency(\.date) var date
     @Dependency(\.uploadStaging) var uploadStaging
@@ -847,6 +856,9 @@ public struct BrowseFeature {
         }
         .ifLet(\.$permissions, action: \.permissions) {
             PermissionsFeature()
+        }
+        .ifLet(\.$officeEditor, action: \.officeEditor) {
+            OfficeEditorFeature()
         }
         // An inspector open on an item that left this folder (deleted, moved away, gone in a
         // refresh) closes, rather than offering actions on a path that no longer exists.

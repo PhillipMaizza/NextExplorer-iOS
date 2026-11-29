@@ -383,10 +383,14 @@ public struct OfflineTabFeature {
                 return .send(.delegate(.saveRequested(requests)))
 
             case .previewHost(.presented(.delegate(.goToSharedTab))), .viewSharesFromPreviewTapped:
+                guard state.previewHost?.hasOpenOfficeEditor != true else {
+                    return .merge(.send(.previewHost(.presented(.previewDismissed))), .send(.delegate(.goToSharedTab)))
+                }
                 state.previewHost = nil
                 return .send(.delegate(.goToSharedTab))
 
             case .previewHost(.presented(.previewDismissed)):
+                guard state.previewHost?.previewItem == nil else { return .none }
                 state.previewHost = nil
                 return .none
 

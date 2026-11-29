@@ -57,6 +57,9 @@ extension BrowseFeature {
             return .none
 
         case .previewDismissed:
+            if state.hasOpenOfficeEditor {
+                return .send(.officeEditor(.presented(.closeTapped)))
+            }
             state.newlyCreatedFileID = nil
             state.previewItem = nil
             state.isPreviewOutsideListing = false
@@ -67,7 +70,20 @@ extension BrowseFeature {
             state.textSaveError = nil
             state.textSaveConflict = nil
             state.isPreviewEditing = false
+            state.officeEditor = nil
             return .merge(.cancel(id: state.cancelID(.preview)), .cancel(id: state.cancelID(.googleDocsPointer)))
+
+        case .officeEditor(.presented(.delegate(.closed))):
+            guard let editor = state.officeEditor,
+                  editor.sessionID != nil,
+                  state.items[id: editor.item.id] != nil
+            else { return .send(.previewDismissed) }
+            return .merge(.send(.previewDismissed), load(&state))
+
+        case .officeEditor(.presented(.delegate(.unavailableOffline))):
+            state.officeEditor = nil
+            guard let item = state.previewItem else { return .none }
+            return openPreview(&state, item: item)
 
         case let .previewEditTapped(item):
             // The gallery swiped to this file, so it becomes the preview; a fresh read so the

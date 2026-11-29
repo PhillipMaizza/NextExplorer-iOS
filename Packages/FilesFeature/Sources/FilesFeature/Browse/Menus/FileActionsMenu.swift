@@ -36,6 +36,7 @@ struct FileActionsMenu: View {
             }
             .tint(.primaryDS)
             .keyboardShortcut("o")
+            previewAction
             if !item.isDirectory, actions.canExport {
                 MacOpenWithMenuItems(item: item, serverURL: store.serverURL, onFailure: onOpenWithFailed)
             }
@@ -71,7 +72,22 @@ struct FileActionsMenu: View {
     }
 
     @ViewBuilder
+    private var previewAction: some View {
+        if store.state.canOpenInOfficeEditor(item) {
+            Button {
+                store.send(.previewWithoutEditorTapped(item))
+            } label: {
+                Label { Text(L10n.Browse.actionPreview) } icon: { MenuIcon.preview.image }
+            }
+            .tint(.primaryDS)
+        }
+    }
+
+    @ViewBuilder
     private var aboutActions: some View {
+        #if os(iOS)
+            previewAction
+        #endif
         if isGetInfoAvailable, !store.shouldShowDeviceContent {
             Button {
                 store.send(.infoTapped(item))

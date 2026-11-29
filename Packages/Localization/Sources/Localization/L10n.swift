@@ -156,6 +156,7 @@ public enum L10n {
         public static var actionPasteHere: String { tr("browse.actionPasteHere") }  // "Paste here"
         public static var actionPasteIntoFolder: String { tr("browse.actionPasteIntoFolder") }  // "Paste into folder"
         public static var actionPermissions: String { tr("browse.actionPermissions") }  // "Permissions"
+        public static var actionPreview: String { tr("browse.actionPreview") }  // "Preview"
         public static var actionRefreshSize: String { tr("browse.actionRefreshSize") }  // "Refresh Size"
         public static var actionRemoveFromFavorites: String { tr("browse.actionRemoveFromFavorites") }  // "Remove from Favorites"
         public static var actionRemoveFromOffline: String { tr("browse.actionRemoveFromOffline") }  // "Remove from Offline"
@@ -779,6 +780,11 @@ public enum L10n {
         public static var zoomIn: String { tr("menu.zoomIn") }  // "Zoom In"
         public static var zoomOut: String { tr("menu.zoomOut") }  // "Zoom Out"
         public static var zoomToFit: String { tr("menu.zoomToFit") }  // "Zoom to Fit"
+    }
+    public enum OfficeEditor {
+        public static var saved: String { tr("officeEditor.saved") }  // "All changes saved"
+        public static var saving: String { tr("officeEditor.saving") }  // "Saving…"
+        public static var viewOnly: String { tr("officeEditor.viewOnly") }  // "View Only"
     }
     public enum Offline {
         public static func available(_ a0: CVarArg) -> String { tr("offline.available", a0) }

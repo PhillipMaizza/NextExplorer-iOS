@@ -1467,3 +1467,7 @@ media.playbackSpeed	Afspilningshastighed
 media.speedValue	%@×
 media.skipBack	10 sekunder tilbage
 media.skipForward	10 sekunder frem
+officeEditor.saving	Gemmer…
+officeEditor.saved	Alle ændringer er gemt
+officeEditor.viewOnly	Kun visning
+browse.actionPreview	Eksempel
