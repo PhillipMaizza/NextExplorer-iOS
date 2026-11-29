@@ -1273,3 +1273,7 @@ requireSignIn.keepOfflineFilesFooter	Kun tämä on pois päältä, lukitus poist
 shareUpload.locked	NextExplorer on lukittu. Avaa sovellus, kirjaudu uudelleen ja jaa sitten uudelleen.
 requireSignIn.navigationTitle	Vaadi kirjautuminen
 requireSignIn.toggle	Vaadi kirjautuminen
+media.playbackSpeed	Toistonopeus
+media.speedValue	%@×
+media.skipBack	10 sekuntia taaksepäin
+media.skipForward	10 sekuntia eteenpäin

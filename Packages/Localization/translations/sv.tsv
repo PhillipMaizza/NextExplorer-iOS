@@ -1344,3 +1344,7 @@ requireSignIn.keepOfflineFilesFooter	När detta är av tar låsningen även bort
 shareUpload.locked	NextExplorer är låst. Öppna appen, logga in igen och dela sedan på nytt.
 requireSignIn.navigationTitle	Kräv inloggning
 requireSignIn.toggle	Kräv inloggning
+media.playbackSpeed	Uppspelningshastighet
+media.speedValue	%@×
+media.skipBack	10 sekunder bakåt
+media.skipForward	10 sekunder framåt

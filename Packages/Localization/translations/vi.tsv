@@ -1239,3 +1239,7 @@ requireSignIn.keepOfflineFilesFooter	Khi tắt, việc khóa cũng xóa tệp ng
 shareUpload.locked	NextExplorer đã khóa. Mở ứng dụng, đăng nhập lại rồi chia sẻ lại.
 requireSignIn.navigationTitle	Yêu cầu đăng nhập
 requireSignIn.toggle	Yêu cầu đăng nhập
+media.playbackSpeed	Tốc độ phát
+media.speedValue	%@×
+media.skipBack	Lùi 10 giây
+media.skipForward	Tới 10 giây

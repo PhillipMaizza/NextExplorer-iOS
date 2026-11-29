@@ -1308,3 +1308,7 @@ requireSignIn.keepOfflineFilesFooter	關閉時，鎖定也會從此裝置移除�
 shareUpload.locked	NextExplorer 已鎖定。請開啟 App 重新登入，然後再分享一次。
 requireSignIn.navigationTitle	要求登入
 requireSignIn.toggle	要求登入
+media.playbackSpeed	播放速度
+media.speedValue	%@×
+media.skipBack	倒退 10 秒
+media.skipForward	快轉 10 秒

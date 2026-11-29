@@ -1344,3 +1344,7 @@ requireSignIn.keepOfflineFilesFooter	Si désactivé, le verrouillage supprime au
 shareUpload.locked	NextExplorer est verrouillé. Ouvrez l’app, reconnectez-vous, puis partagez à nouveau.
 requireSignIn.navigationTitle	Exiger la connexion
 requireSignIn.toggle	Exiger la connexion
+media.playbackSpeed	Vitesse de lecture
+media.speedValue	%@×
+media.skipBack	Reculer de 10 secondes
+media.skipForward	Avancer de 10 secondes

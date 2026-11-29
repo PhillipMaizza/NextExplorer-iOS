@@ -1416,3 +1416,7 @@ requireSignIn.keepOfflineFilesFooter	Если выключено, блокиро
 shareUpload.locked	NextExplorer заблокирован. Откройте его, войдите снова и поделитесь ещё раз.
 requireSignIn.navigationTitle	Требовать вход
 requireSignIn.toggle	Требовать вход
+media.playbackSpeed	Скорость воспроизведения
+media.speedValue	%@×
+media.skipBack	Назад на 10 секунд
+media.skipForward	Вперёд на 10 секунд

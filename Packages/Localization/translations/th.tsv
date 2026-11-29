@@ -1239,3 +1239,7 @@ requireSignIn.keepOfflineFilesFooter	เมื่อปิด การล็อ
 shareUpload.locked	NextExplorer ถูกล็อก เปิดแอป ลงชื่อเข้าใช้อีกครั้ง แล้วแชร์ใหม่
 requireSignIn.navigationTitle	กำหนดให้ลงชื่อเข้าใช้
 requireSignIn.toggle	กำหนดให้ลงชื่อเข้าใช้
+media.playbackSpeed	ความเร็วในการเล่น
+media.speedValue	%@×
+media.skipBack	ย้อนกลับ 10 วินาที
+media.skipForward	ข้ามไป 10 วินาที
