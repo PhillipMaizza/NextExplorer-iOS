@@ -25,6 +25,7 @@ public struct ServerFeatures: Equatable, Sendable, Decodable {
     public let trash: TrashAvailability?
     public let archiveExtensions: [String]?
     public let isVersionsEnabled: Bool
+    public let officeExtensions: [String]
 
     public init(
         isUserVolumesEnabled: Bool = false,
@@ -38,7 +39,8 @@ public struct ServerFeatures: Equatable, Sendable, Decodable {
         folderSizeLockedBy: String? = nil,
         trash: TrashAvailability? = nil,
         archiveExtensions: [String]? = nil,
-        isVersionsEnabled: Bool = false
+        isVersionsEnabled: Bool = false,
+        officeExtensions: [String] = []
     ) {
         self.isUserVolumesEnabled = isUserVolumesEnabled
         self.isVolumeUsageEnabled = isVolumeUsageEnabled
@@ -52,6 +54,7 @@ public struct ServerFeatures: Equatable, Sendable, Decodable {
         self.trash = trash
         self.archiveExtensions = archiveExtensions
         self.isVersionsEnabled = isVersionsEnabled
+        self.officeExtensions = officeExtensions
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -65,6 +68,7 @@ public struct ServerFeatures: Equatable, Sendable, Decodable {
         case trash
         case archives
         case versions
+        case onlyoffice
     }
 
     private struct FlagSection: Decodable {
@@ -101,6 +105,16 @@ public struct ServerFeatures: Equatable, Sendable, Decodable {
         let extensions: [String]?
     }
 
+    private struct OfficeSection: Decodable {
+        let isEnabled: Bool?
+        let extensions: [String]?
+
+        private enum CodingKeys: String, CodingKey {
+            case isEnabled = "enabled"
+            case extensions
+        }
+    }
+
     private struct FolderSizeSection: Decodable {
         let mode: String?
         let lockedBy: String?
@@ -127,6 +141,8 @@ public struct ServerFeatures: Equatable, Sendable, Decodable {
         archiveExtensions = (try? container.decodeIfPresent(ArchivesSection.self, forKey: .archives))?
             .extensions?.map { $0.lowercased() }
         isVersionsEnabled = (try? container.decodeIfPresent(FlagSection.self, forKey: .versions))?.isEnabled ?? false
+        let office = try? container.decodeIfPresent(OfficeSection.self, forKey: .onlyoffice)
+        officeExtensions = office?.isEnabled == true ? (office?.extensions ?? []).map { $0.lowercased() } : []
     }
 }
 

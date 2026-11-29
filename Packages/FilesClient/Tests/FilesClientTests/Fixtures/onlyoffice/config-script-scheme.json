@@ -1,0 +1,5 @@
+{
+  "documentServerUrl": "javascript:alert(1)",
+  "config": { "documentType": "word" },
+  "forceSaveSessionId": "session-1"
+}

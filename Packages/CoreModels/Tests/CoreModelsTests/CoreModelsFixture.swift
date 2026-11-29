@@ -126,6 +126,8 @@ enum CoreModelsFixture: String, FixtureFile {
     case serverFeaturesTrashEnabled = "server-features/trash-enabled"
     case serverFeaturesTrashErrorShape = "server-features/trash-error-shape"
     case serverFeaturesVersionsEnabled = "server-features/versions-enabled"
+    case serverFeaturesOnlyOfficeEnabled = "server-features/onlyoffice-enabled"
+    case serverFeaturesOnlyOfficeDisabled = "server-features/onlyoffice-disabled"
 
     // MARK: trash
 

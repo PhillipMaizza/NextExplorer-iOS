@@ -1,0 +1,3 @@
+{
+  "onlyoffice": { "enabled": false, "extensions": ["docx", "xlsx"] }
+}
