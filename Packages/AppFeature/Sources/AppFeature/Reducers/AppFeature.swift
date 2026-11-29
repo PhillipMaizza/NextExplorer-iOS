@@ -124,6 +124,7 @@ public struct AppFeature {
     @Dependency(\.sessionScratchStore) var sessionScratchStore
     @Dependency(\.clientCertificateClient) var clientCertificateClient
     @Dependency(\.uploadDefaults) var uploadDefaults
+    @Dependency(\.launchFolders) var launchFolders
     @Dependency(\.shareUploads) var shareUploads
     @Dependency(\.date) var date
 
@@ -264,7 +265,8 @@ public struct AppFeature {
                     state.destination = .authenticated(
                         AuthenticatedFeature.State(
                             serverURL: credentials.serverBaseURL,
-                            user: User(id: "", username: credentials.username ?? "", email: nil)
+                            user: User(id: "", username: credentials.username ?? "", email: nil),
+                            launchFolder: launchFolders.load(credentials.accountID)
                         )
                     )
                 }
@@ -302,7 +304,11 @@ public struct AppFeature {
                 }
                 withAnimation(DSMotion.contentReveal) {
                     state.destination = .authenticated(
-                        AuthenticatedFeature.State(serverURL: credentials.serverBaseURL, user: user)
+                        AuthenticatedFeature.State(
+                            serverURL: credentials.serverBaseURL,
+                            user: user,
+                            launchFolder: launchFolders.load(credentials.accountID)
+                        )
                     )
                 }
                 return .merge(refreshAccounts, recordOwner)
@@ -375,7 +381,8 @@ public struct AppFeature {
                     state.destination = .authenticated(
                         AuthenticatedFeature.State(
                             serverURL: credentials.serverBaseURL,
-                            user: User(id: "", username: credentials.username ?? "", email: nil)
+                            user: User(id: "", username: credentials.username ?? "", email: nil),
+                            launchFolder: launchFolders.load(credentials.accountID)
                         )
                     )
                 }
@@ -420,7 +427,11 @@ public struct AppFeature {
                 )
                 state.didAuthenticateFromLogin = true
                 state.destination = .authenticated(
-                    AuthenticatedFeature.State(serverURL: serverURL, user: user)
+                    AuthenticatedFeature.State(
+                        serverURL: serverURL,
+                        user: user,
+                        launchFolder: launchFolders.load(accountID)
+                    )
                 )
                 // A fresh sign in on the login screen means no account is currently active, so
                 // clear every cache: on a shared device this must not expose a previous account's
@@ -523,7 +534,11 @@ public struct AppFeature {
                 state.didAuthenticateFromLogin = false
                 withAnimation(DSMotion.contentReveal) {
                     state.destination = .authenticated(
-                        AuthenticatedFeature.State(serverURL: serverURL, user: user)
+                        AuthenticatedFeature.State(
+                            serverURL: serverURL,
+                            user: user,
+                            launchFolder: launchFolders.load(accountID)
+                        )
                     )
                 }
                 return .merge(
@@ -553,6 +568,7 @@ public struct AppFeature {
         let authClient = authClient
         let clientCertificateClient = clientCertificateClient
         let uploadDefaults = uploadDefaults
+        let launchFolders = launchFolders
         let shareUploads = shareUploads
         return .run { _ in
             // An unreadable keychain is not "nobody is signed in": prune nothing then.
@@ -565,6 +581,7 @@ public struct AppFeature {
             // A signed out account's default upload folder and pending share uploads go with it.
             let signedIn = Set(sessions.map(\.accountID))
             uploadDefaults.retain(signedIn)
+            launchFolders.retain(signedIn)
             shareUploads.cancel(signedIn)
         }
     }
@@ -604,6 +621,7 @@ public struct AppFeature {
         let pendingAccountWipes = pendingAccountWipes
         let clientCertificateClient = clientCertificateClient
         let uploadDefaults = uploadDefaults
+        let launchFolders = launchFolders
         let shareUploads = shareUploads
         AppStorageKeys.resetSessionPreferences()
         return .merge(
@@ -621,6 +639,7 @@ public struct AppFeature {
                 if removesClientCertificates {
                     await clientCertificateClient.removeAll([])
                     uploadDefaults.retain([])
+                    launchFolders.retain([])
                     shareUploads.cancel([])
                 }
             }

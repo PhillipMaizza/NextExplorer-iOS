@@ -31,6 +31,7 @@ public struct DestinationPickerView: View {
         case .move: L10n.Browse.destinationPickerMoveTitle
         case .restore: L10n.Trash.restoreTo
         case .replaceFile: L10n.Browse.destinationPickerReplaceTitle
+        case .launchFolder: L10n.Browse.actionOpenAtLaunch
         }
     }
 
@@ -40,6 +41,7 @@ public struct DestinationPickerView: View {
         case .move: L10n.Browse.destinationPickerConfirmMove
         case .restore: L10n.Trash.restoreHere
         case .replaceFile: L10n.Browse.transferConflictReplace
+        case .launchFolder: L10n.Common.select
         }
     }
 

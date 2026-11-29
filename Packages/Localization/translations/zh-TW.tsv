@@ -1308,6 +1308,17 @@ requireSignIn.keepOfflineFilesFooter	關閉時，鎖定也會從此裝置移除�
 shareUpload.locked	NextExplorer 已鎖定。請開啟 App 重新登入，然後再分享一次。
 requireSignIn.navigationTitle	要求登入
 requireSignIn.toggle	要求登入
+settings.sectionFolders	檔案夾
+browse.actionOpenAtLaunch	啟動時打開
+browse.actionStopOpeningAtLaunch	停止啟動時打開
+browse.launchFolderSet	啟動時打開 %@
+browse.launchFolderMissing	%@ 已不存在，因此打開了其上方最近的資料夾。
+settings.rowOpensAtLaunch	啟動時打開
+settings.launchFolderTopLevel	最上層
+settings.launchFolderClear	清除
+settings.launchFolderFooter	長按任一資料夾並選擇「啟動時打開」，或點一下上方的資料夾即可更改。僅限此伺服器上的 %@。
+settings.launchFolderFooterMac	按右鍵點一下資料夾並選擇「啟動時打開」，或按一下「選擇⋯」即可更改。
+settings.launchFolderAccount	此伺服器上的 %@
 media.playbackSpeed	播放速度
 media.speedValue	%@×
 media.skipBack	倒退 10 秒

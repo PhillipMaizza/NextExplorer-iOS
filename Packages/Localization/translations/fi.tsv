@@ -1273,6 +1273,17 @@ requireSignIn.keepOfflineFilesFooter	Kun tämä on pois päältä, lukitus poist
 shareUpload.locked	NextExplorer on lukittu. Avaa sovellus, kirjaudu uudelleen ja jaa sitten uudelleen.
 requireSignIn.navigationTitle	Vaadi kirjautuminen
 requireSignIn.toggle	Vaadi kirjautuminen
+settings.sectionFolders	Kansiot
+browse.actionOpenAtLaunch	Avaa käynnistyksessä
+browse.actionStopOpeningAtLaunch	Älä avaa käynnistyksessä
+browse.launchFolderSet	%@ avautuu käynnistyksessä
+browse.launchFolderMissing	%@ on poistunut, joten lähin sen yläpuolella oleva kansio avattiin.
+settings.rowOpensAtLaunch	Avautuu käynnistyksessä
+settings.launchFolderTopLevel	Ylin taso
+settings.launchFolderClear	Tyhjennä
+settings.launchFolderFooter	Paina kansiota pitkään ja valitse Avaa käynnistyksessä tai napauta yllä olevaa kansiota vaihtaaksesi. Vain käyttäjälle %@ tällä palvelimella.
+settings.launchFolderFooterMac	Napsauta kansiota hiiren oikealla ja valitse Avaa käynnistyksessä tai napsauta Valitse… vaihtaaksesi.
+settings.launchFolderAccount	Käyttäjälle %@ tällä palvelimella
 media.playbackSpeed	Toistonopeus
 media.speedValue	%@×
 media.skipBack	10 sekuntia taaksepäin

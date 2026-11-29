@@ -1273,6 +1273,17 @@ requireSignIn.keepOfflineFilesFooter	Når det er slået fra, fjerner låsning og
 shareUpload.locked	NextExplorer er låst. Åbn appen, log ind igen, og del derefter igen.
 requireSignIn.navigationTitle	Kræv login
 requireSignIn.toggle	Kræv login
+settings.sectionFolders	Mapper
+browse.actionOpenAtLaunch	Åbn ved start
+browse.actionStopOpeningAtLaunch	Stop med at åbne ved start
+browse.launchFolderSet	%@ åbnes ved start
+browse.launchFolderMissing	%@ findes ikke længere, så den nærmeste mappe over den blev åbnet.
+settings.rowOpensAtLaunch	Åbnes ved start
+settings.launchFolderTopLevel	Øverste niveau
+settings.launchFolderClear	Ryd
+settings.launchFolderFooter	Hold fingeren på en mappe og vælg Åbn ved start, eller tryk på mappen ovenfor, for at ændre det. Kun for %@ på denne server.
+settings.launchFolderFooterMac	Højreklik på en mappe og vælg Åbn ved start, eller klik på Vælg…, for at ændre det.
+settings.launchFolderAccount	For %@ på denne server
 media.playbackSpeed	Afspilningshastighed
 media.speedValue	%@×
 media.skipBack	10 sekunder tilbage

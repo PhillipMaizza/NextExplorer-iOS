@@ -1273,6 +1273,17 @@ requireSignIn.keepOfflineFilesFooter	Ha ki van kapcsolva, a zárolás erről az 
 shareUpload.locked	A NextExplorer zárolva van. Nyisd meg, jelentkezz be újra, majd oszd meg ismét.
 requireSignIn.navigationTitle	Bejelentkezés kérése
 requireSignIn.toggle	Bejelentkezés kérése
+settings.sectionFolders	Mappák
+browse.actionOpenAtLaunch	Megnyitás indításkor
+browse.actionStopOpeningAtLaunch	Ne nyíljon meg indításkor
+browse.launchFolderSet	%@ indításkor megnyílik
+browse.launchFolderMissing	%@ már nem létezik, ezért a legközelebbi szülőmappa nyílt meg.
+settings.rowOpensAtLaunch	Indításkor megnyílik
+settings.launchFolderTopLevel	Legfelső szint
+settings.launchFolderClear	Törlés
+settings.launchFolderFooter	Tartsd lenyomva bármelyik mappát, és válaszd a Megnyitás indításkor lehetőséget, vagy koppints a fenti mappára. Csak %@ számára ezen a szerveren.
+settings.launchFolderFooterMac	Kattints jobb gombbal egy mappára, és válaszd a Megnyitás indításkor lehetőséget, vagy kattints a Kiválasztás… gombra.
+settings.launchFolderAccount	%@ számára ezen a szerveren
 media.playbackSpeed	Lejátszási sebesség
 media.speedValue	%@×
 media.skipBack	10 másodperccel vissza

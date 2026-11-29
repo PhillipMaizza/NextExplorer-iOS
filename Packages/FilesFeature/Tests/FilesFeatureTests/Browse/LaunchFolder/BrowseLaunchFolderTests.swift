@@ -1,0 +1,140 @@
+import ComposableArchitecture
+import CoreModels
+@testable import FilesFeature
+import Foundation
+import Localization
+import ShareUploads
+import Testing
+import TestUtils
+
+@Suite(.isolatedDependencies)
+@MainActor
+struct BrowseLaunchFolderTests {
+    private enum Constants {
+        static let account = "account"
+        static let renamedPhotos = "Pictures"
+    }
+
+    private let launchFolders = LaunchFolderClient.inMemory()
+    private let folder = FileItem(
+        name: TestFolder.photos,
+        path: TestFolder.media,
+        dateModified: MockDate.date,
+        size: 0,
+        kind: FileItem.directoryKind
+    )
+
+    private func makeStore() -> TestStoreOf<BrowseFeature> {
+        let state = withDependencies {
+            $0.cacheScope = CacheScopeSource { Constants.account }
+        } operation: {
+            BrowseFeature.State(
+                serverURL: BrowseTestSupport.serverURL,
+                directoryPath: TestFolder.media,
+                title: TestFolder.media
+            )
+        }
+        return TestStore(initialState: state) {
+            BrowseFeature()
+        } withDependencies: {
+            $0.launchFolders = launchFolders
+        }
+    }
+
+    @Test("Open at Launch picks the folder for this account; choosing it again stops it")
+    func toggles() async {
+        let store = makeStore()
+
+        await store.send(.launchFolderToggled(folder)) {
+            $0.$launchFolder.withLock { $0 = folder.id }
+            $0.launchFolderNotice = L10n.Browse.launchFolderSet(TestFolder.photos)
+        }
+        #expect(launchFolders.load(Constants.account) == folder.id)
+
+        await store.send(.launchFolderToggled(folder)) {
+            $0.$launchFolder.withLock { $0 = nil }
+            $0.launchFolderNotice = nil
+        }
+        #expect(launchFolders.load(Constants.account) == nil)
+    }
+
+    @Test("Renaming the launch folder keeps it as the launch folder")
+    func followsARename() async {
+        let store = makeStore()
+        await store.send(.launchFolderToggled(folder)) {
+            $0.$launchFolder.withLock { $0 = folder.id }
+            $0.launchFolderNotice = L10n.Browse.launchFolderSet(TestFolder.photos)
+        }
+        let renamed = FileItem(
+            name: Constants.renamedPhotos,
+            path: TestFolder.media,
+            dateModified: MockDate.date,
+            size: 0,
+            kind: FileItem.directoryKind
+        )
+
+        await store.send(.renameResponse(.success(BrowseFeature.RenameResult(
+            originalID: folder.id,
+            renamed: renamed
+        )))) {
+            $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamed, previousName: TestFolder.photos))] }
+            $0.$launchFolder.withLock { $0 = renamed.id }
+        }
+        #expect(launchFolders.load(Constants.account) == renamed.id)
+
+        let entry = FileUndoEntry(.renamed(renamed, previousName: TestFolder.photos))
+        await store.send(.undoResponse(.success(entry))) {
+            $0.$redoStack.withLock { $0 = [entry] }
+            $0.$launchFolder.withLock { $0 = folder.id }
+        }
+        await store.receive(.delegate(.directoryContentsChanged))
+        #expect(launchFolders.load(Constants.account) == folder.id)
+
+        await store.send(.redoResponse(.success(entry))) {
+            $0.$undoStack.withLock { $0 = [entry, entry] }
+            $0.$launchFolder.withLock { $0 = renamed.id }
+        }
+        await store.receive(.delegate(.directoryContentsChanged))
+        #expect(launchFolders.load(Constants.account) == renamed.id)
+    }
+
+    @Test("Moving a folder above the launch folder carries it along")
+    func followsAMove() async {
+        let store = makeStore()
+        await store.send(.launchFolderToggled(folder)) {
+            $0.$launchFolder.withLock { $0 = folder.id }
+            $0.launchFolderNotice = L10n.Browse.launchFolderSet(TestFolder.photos)
+        }
+        let outcome = BrowseFeature.TransferOutcome(
+            result: TransferResult(
+                destination: TestFolder.archive,
+                items: [TransferResult.Entry(from: TestFolder.media, to: "Archive/Media")]
+            ),
+            operation: .move,
+            shouldClearClipboard: false
+        )
+
+        await store.send(.transferResponse(.success(outcome))) {
+            $0.transferSuccessMessage = BrowseFeature.transferSuccessMessage(for: outcome)
+            $0.$launchFolder.withLock { $0 = "Archive/Media/Photos" }
+        }
+        await store.receive(.delegate(.directoryContentsChanged))
+        #expect(launchFolders.load(Constants.account) == "Archive/Media/Photos")
+    }
+
+    @Test("Undoing a move of a folder above the launch folder carries it back")
+    func followsAnUndoneMove() {
+        let moved = FileItem(
+            name: TestFolder.media,
+            path: TestFolder.archive,
+            dateModified: MockDate.date,
+            size: 0,
+            kind: FileItem.directoryKind
+        )
+        let moves = BrowseFeature.launchFolderMoves(of: FileUndoEntry(.moved([
+            FileUndoEntry.MovedItem(item: moved, originalParent: ""),
+        ])))
+        #expect(moves.map(\.from) == [TestFolder.media])
+        #expect(moves.map(\.to) == ["Archive/Media"])
+    }
+}

@@ -37,6 +37,7 @@
         let offlineItemIDs: Set<FileItem.ID>
         /// Favorited items, starred like the iOS rows.
         var favoriteItemIDs: Set<FileItem.ID> = []
+        var launchFolderID: FileItem.ID?
         var folderSizes: [FileItem.ID: Int64] = [:]
         let onOpen: (FileItem) -> Void
         let keyboardActions: BrowseKeyboardActions
@@ -95,21 +96,14 @@
                                 // On the name alone, never the rename field, whose value is its text.
                                 .accessibilityValue(cutItemIDs.contains(item.id) ? L10n.Browse.actionCut : "")
                         }
+                        if item.id == launchFolderID {
+                            MacTableBadge(image: IconKit.homeFill, label: L10n.Settings.rowOpensAtLaunch)
+                        }
                         if offlineItemIDs.contains(item.id) {
-                            MacTableFolderIcon(
-                                image: IconKit.availableOffline,
-                                tint: Color.accent,
-                                size: MacBrowseTableMetrics.badgeSize
-                            )
-                            .accessibilityLabel(L10n.Offline.badgeAvailable)
+                            MacTableBadge(image: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
                         }
                         if favoriteItemIDs.contains(item.id) {
-                            MacTableFolderIcon(
-                                image: IconKit.starFill,
-                                tint: Color.accent,
-                                size: MacBrowseTableMetrics.badgeSize
-                            )
-                            .accessibilityLabel(L10n.Favorites.accessibilityBadge)
+                            MacTableBadge(image: IconKit.starFill, label: L10n.Favorites.accessibilityBadge)
                         }
                     }
                     .padding(.vertical, MacBrowseTableMetrics.rowVerticalPadding)

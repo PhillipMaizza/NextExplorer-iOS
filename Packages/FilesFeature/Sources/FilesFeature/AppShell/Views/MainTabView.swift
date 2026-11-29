@@ -156,6 +156,7 @@ public struct MainTabView: View {
                     }
                 }
             ), extraBottomInset: Constants.toastTabBarClearance)
+            .featureToast(error: store.launchFolderNotice, extraBottomInset: Constants.toastTabBarClearance)
             .featureToast(
                 error: store.settings.hasAccountChangeFailed ? L10n.Settings.accountChangeFailed : nil,
                 extraBottomInset: Constants.toastTabBarClearance

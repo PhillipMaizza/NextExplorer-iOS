@@ -144,7 +144,11 @@ extension AppFeature {
             userID: user.id
         )
         withAnimation(DSMotion.contentReveal) {
-            state.destination = .authenticated(AuthenticatedFeature.State(serverURL: serverURL, user: user))
+            state.destination = .authenticated(AuthenticatedFeature.State(
+                serverURL: serverURL,
+                user: user,
+                launchFolder: launchFolders.load(accountID)
+            ))
         }
         return .merge(refreshAccounts, recordOwner, finishAccountWipes)
     }

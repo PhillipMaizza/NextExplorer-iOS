@@ -1239,6 +1239,17 @@ requireSignIn.keepOfflineFilesFooter	เมื่อปิด การล็อ
 shareUpload.locked	NextExplorer ถูกล็อก เปิดแอป ลงชื่อเข้าใช้อีกครั้ง แล้วแชร์ใหม่
 requireSignIn.navigationTitle	กำหนดให้ลงชื่อเข้าใช้
 requireSignIn.toggle	กำหนดให้ลงชื่อเข้าใช้
+settings.sectionFolders	โฟลเดอร์
+browse.actionOpenAtLaunch	เปิดเมื่อเริ่มแอป
+browse.actionStopOpeningAtLaunch	หยุดเปิดเมื่อเริ่มแอป
+browse.launchFolderSet	%@ จะเปิดเมื่อเริ่มแอป
+browse.launchFolderMissing	ไม่พบ %@ แล้ว จึงเปิดโฟลเดอร์ที่ใกล้ที่สุดด้านบนแทน
+settings.rowOpensAtLaunch	เปิดเมื่อเริ่มแอป
+settings.launchFolderTopLevel	ระดับบนสุด
+settings.launchFolderClear	ล้าง
+settings.launchFolderFooter	กดค้างที่โฟลเดอร์แล้วเลือกเปิดเมื่อเริ่มแอป หรือแตะโฟลเดอร์ด้านบนเพื่อเปลี่ยน สำหรับ %@ บนเซิร์ฟเวอร์นี้เท่านั้น
+settings.launchFolderFooterMac	คลิกขวาที่โฟลเดอร์แล้วเลือกเปิดเมื่อเริ่มแอป หรือคลิกเลือก… เพื่อเปลี่ยน
+settings.launchFolderAccount	สำหรับ %@ บนเซิร์ฟเวอร์นี้
 media.playbackSpeed	ความเร็วในการเล่น
 media.speedValue	%@×
 media.skipBack	ย้อนกลับ 10 วินาที

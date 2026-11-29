@@ -138,6 +138,7 @@ public enum L10n {
         public static var actionMove: String { tr("browse.actionMove") }  // "Move"
         public static var actionNewFile: String { tr("browse.actionNewFile") }  // "Create File"
         public static var actionNewFolder: String { tr("browse.actionNewFolder") }  // "Create Folder"
+        public static var actionOpenAtLaunch: String { tr("browse.actionOpenAtLaunch") }  // "Open at Launch"
         public static var actionOpenInBrowser: String { tr("browse.actionOpenInBrowser") }  // "Open in Browser"
         public static var actionOpenInNewTab: String { tr("browse.actionOpenInNewTab") }  // "Open in New Tab"
         public static var actionOpenInNewWindow: String { tr("browse.actionOpenInNewWindow") }  // "Open in New Window"
@@ -151,6 +152,7 @@ public enum L10n {
         public static var actionRename: String { tr("browse.actionRename") }  // "Rename"
         public static var actionSaveToDevice: String { tr("browse.actionSaveToDevice") }  // "Save to Device"
         public static var actionShare: String { tr("browse.actionShare") }  // "Create share link"
+        public static var actionStopOpeningAtLaunch: String { tr("browse.actionStopOpeningAtLaunch") }  // "Stop Opening at Launch"
         public static var breadcrumbHint: String { tr("browse.breadcrumbHint") }  // "Opens this folder"
         public static func bulkFavoriteFailed(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("browse.bulkFavoriteFailed", a0, a1) }
         public static func clipboardCopiedMany(_ a0: CVarArg) -> String { tr("browse.clipboardCopiedMany", a0) }
@@ -172,6 +174,8 @@ public enum L10n {
         public static var destinationPickerReplaceTitle: String { tr("browse.destinationPickerReplaceTitle") }  // "Replace Which File?"
         public static func downloadSavedAllTo(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("browse.downloadSavedAllTo", a0, a1) }
         public static func downloadSavedTo(_ a0: CVarArg) -> String { tr("browse.downloadSavedTo", a0) }
+        public static func launchFolderMissing(_ a0: CVarArg) -> String { tr("browse.launchFolderMissing", a0) }
+        public static func launchFolderSet(_ a0: CVarArg) -> String { tr("browse.launchFolderSet", a0) }
         public static var locations: String { tr("browse.locations") }  // "Locations"
         public static var myFiles: String { tr("browse.myFiles") }  // "My Files"
         public static var myFilesSubtitle: String { tr("browse.myFilesSubtitle") }  // "Only visible to you"
@@ -817,6 +821,11 @@ public enum L10n {
         public static var dateFormatNavigationTitle: String { tr("settings.dateFormatNavigationTitle") }  // "Date Format"
         public static var dateFormatShowTime: String { tr("settings.dateFormatShowTime") }  // "Show Time"
         public static var defaultSortFooter: String { tr("settings.defaultSortFooter") }
+        public static func launchFolderAccount(_ a0: CVarArg) -> String { tr("settings.launchFolderAccount", a0) }
+        public static var launchFolderClear: String { tr("settings.launchFolderClear") }  // "Clear"
+        public static func launchFolderFooter(_ a0: CVarArg) -> String { tr("settings.launchFolderFooter", a0) }
+        public static var launchFolderFooterMac: String { tr("settings.launchFolderFooterMac") }
+        public static var launchFolderTopLevel: String { tr("settings.launchFolderTopLevel") }  // "Top Level"
         public static var navigationTitle: String { tr("settings.navigationTitle") }  // "Settings"
         public static var removeAllDownloadsConfirm: String { tr("settings.removeAllDownloadsConfirm") }  // "Remove All"
         public static var removeAllDownloadsMessage: String { tr("settings.removeAllDownloadsMessage") }
@@ -830,6 +839,7 @@ public enum L10n {
         public static var rowDefaultSort: String { tr("settings.rowDefaultSort") }  // "Default Sort"
         public static var rowLanguage: String { tr("settings.rowLanguage") }  // "Language"
         public static var rowOpenSourceLicenses: String { tr("settings.rowOpenSourceLicenses") }  // "Open Source Licenses"
+        public static var rowOpensAtLaunch: String { tr("settings.rowOpensAtLaunch") }  // "Opens at Launch"
         public static var rowPrivacyPolicy: String { tr("settings.rowPrivacyPolicy") }  // "Privacy Policy"
         public static var rowRateApp: String { tr("settings.rowRateApp") }  // "Rate NextExplorer"
         public static var rowRemoveAllDownloads: String { tr("settings.rowRemoveAllDownloads") }  // "Remove All Downloads"
@@ -844,6 +854,7 @@ public enum L10n {
         public static var sectionAccounts: String { tr("settings.sectionAccounts") }  // "Accounts"
         public static var sectionAdmin: String { tr("settings.sectionAdmin") }  // "Admin"
         public static var sectionDisplay: String { tr("settings.sectionDisplay") }  // "Display"
+        public static var sectionFolders: String { tr("settings.sectionFolders") }  // "Folders"
         public static var sectionGeneral: String { tr("settings.sectionGeneral") }  // "General"
         public static var sectionInfo: String { tr("settings.sectionInfo") }  // "Info"
         public static var sectionLegal: String { tr("settings.sectionLegal") }  // "Legal"

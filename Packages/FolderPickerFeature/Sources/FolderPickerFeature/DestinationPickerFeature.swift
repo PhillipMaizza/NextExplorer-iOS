@@ -15,7 +15,7 @@ public struct DestinationPickerFeature {
         static let searchLimit = 50
     }
 
-    public enum Purpose: Equatable, Sendable { case move, upload, restore, replaceFile }
+    public enum Purpose: Equatable, Sendable { case move, upload, restore, replaceFile, launchFolder }
 
     @ObservableState
     public struct State: Equatable, Sendable {
@@ -35,7 +35,7 @@ public struct DestinationPickerFeature {
         public var currentAccess: FileAccess?
         /// `.replaceFile` only: the file picked in the folder on screen. Folders are never picked,
         /// they are opened; changing folder clears it.
-        public var selectedFilePath: String?
+        public var selectedPath: String?
         /// `.replaceFile` only: a file found by search, picked once its folder has been listed.
         public var pendingFileSelection: String?
         public var phase: DataPhase = .idle
@@ -111,6 +111,13 @@ public struct DestinationPickerFeature {
             directoryPath = startPath
         }
 
+        public init(serverURL: URL, launchFolderStartingAt startPath: String) {
+            self.serverURL = serverURL
+            purpose = .launchFolder
+            items = []
+            directoryPath = startPath
+        }
+
         /// A folder to restore trashed items into, starting at the root location list.
         public init(serverURL: URL, restoringFrom startPath: String) {
             self.serverURL = serverURL
@@ -137,10 +144,11 @@ public struct DestinationPickerFeature {
                 // until the server says uploads are allowed here.
                 !directoryPath.isEmpty && (currentAccess?.canUpload ?? false)
             case .restore:
-                // The server checks the right to create each item; this only rules out the root.
                 !directoryPath.isEmpty && currentAccess != nil
+            case .launchFolder:
+                selectedPath != nil || (!directoryPath.isEmpty && currentAccess != nil)
             case .replaceFile:
-                selectedFilePath != nil && (currentAccess?.canWrite ?? false)
+                selectedPath != nil && (currentAccess?.canWrite ?? false)
             }
         }
     }
@@ -195,7 +203,7 @@ public struct DestinationPickerFeature {
                 state.phase = .loaded
                 state.currentAccess = result.access
                 state.folders = IdentifiedArray(uniqueElements: Self.choices(from: result.items, for: state))
-                state.selectedFilePath = state.pendingFileSelection.flatMap { state.folders[id: $0] }
+                state.selectedPath = state.pendingFileSelection.flatMap { state.folders[id: $0] }
                     .flatMap { $0.isDirectory ? nil : $0.id }
                 state.pendingFileSelection = nil
                 return .none
@@ -277,15 +285,21 @@ public struct DestinationPickerFeature {
                 return load(&state)
 
             case let .rowSelected(id):
-                guard state.purpose == .replaceFile else { return .none }
-                state.selectedFilePath = id.flatMap { state.folders[id: $0] }.flatMap { $0.isDirectory ? nil : $0.id }
+                let item = id.flatMap { state.folders[id: $0] }
+                switch state.purpose {
+                case .replaceFile:
+                    state.selectedPath = item.flatMap { $0.isDirectory ? nil : $0.id }
+                case .launchFolder:
+                    state.selectedPath = item.flatMap { $0.isDirectory ? $0.id : nil }
+                case .move, .upload, .restore:
+                    break
+                }
                 return .none
 
             case .confirmTapped:
                 guard state.canConfirm else { return .none }
-                if state.purpose == .replaceFile {
-                    guard let file = state.selectedFilePath else { return .none }
-                    return .send(.delegate(.confirmed(destination: file)))
+                if state.purpose == .replaceFile || state.purpose == .launchFolder, let selected = state.selectedPath {
+                    return .send(.delegate(.confirmed(destination: selected)))
                 }
                 return .send(.delegate(.confirmed(destination: state.directoryPath)))
 
@@ -346,7 +360,7 @@ public struct DestinationPickerFeature {
         state.searchPhase = .idle
         // Drop the previous folder's access so an upload confirm can't fire against stale info.
         state.currentAccess = nil
-        state.selectedFilePath = nil
+        state.selectedPath = nil
         let serverURL = state.serverURL
         let directoryPath = state.directoryPath
         let filesClient = filesClient

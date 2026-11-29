@@ -1239,6 +1239,17 @@ requireSignIn.keepOfflineFilesFooter	Khi tắt, việc khóa cũng xóa tệp ng
 shareUpload.locked	NextExplorer đã khóa. Mở ứng dụng, đăng nhập lại rồi chia sẻ lại.
 requireSignIn.navigationTitle	Yêu cầu đăng nhập
 requireSignIn.toggle	Yêu cầu đăng nhập
+settings.sectionFolders	Thư mục
+browse.actionOpenAtLaunch	Mở khi khởi chạy
+browse.actionStopOpeningAtLaunch	Ngừng mở khi khởi chạy
+browse.launchFolderSet	%@ mở khi khởi chạy
+browse.launchFolderMissing	%@ không còn nữa, nên thư mục gần nhất phía trên đã được mở.
+settings.rowOpensAtLaunch	Mở khi khởi chạy
+settings.launchFolderTopLevel	Cấp cao nhất
+settings.launchFolderClear	Xoá
+settings.launchFolderFooter	Nhấn giữ một thư mục và chọn Mở khi khởi chạy, hoặc chạm vào thư mục ở trên, để thay đổi. Chỉ cho %@ trên máy chủ này.
+settings.launchFolderFooterMac	Nhấp chuột phải vào thư mục và chọn Mở khi khởi chạy, hoặc nhấp Chọn…, để thay đổi.
+settings.launchFolderAccount	Cho %@ trên máy chủ này
 media.playbackSpeed	Tốc độ phát
 media.speedValue	%@×
 media.skipBack	Lùi 10 giây

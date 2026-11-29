@@ -1308,6 +1308,17 @@ requireSignIn.keepOfflineFilesFooter	끄면 잠글 때 이 계정의 오프라�
 shareUpload.locked	NextExplorer가 잠겨 있습니다. 앱을 열고 다시 로그인한 다음 다시 공유하세요.
 requireSignIn.navigationTitle	로그인 요구
 requireSignIn.toggle	로그인 요구
+settings.sectionFolders	폴더
+browse.actionOpenAtLaunch	실행 시 열기
+browse.actionStopOpeningAtLaunch	실행 시 열지 않기
+browse.launchFolderSet	실행 시 %@ 폴더가 열립니다
+browse.launchFolderMissing	%@ 폴더가 없어서 가장 가까운 상위 폴더를 열었습니다.
+settings.rowOpensAtLaunch	실행 시 열림
+settings.launchFolderTopLevel	최상위
+settings.launchFolderClear	지우기
+settings.launchFolderFooter	폴더를 길게 누르고 실행 시 열기를 선택하거나 위의 폴더를 탭하여 변경하세요. 이 서버의 %@에게만 적용됩니다.
+settings.launchFolderFooterMac	폴더를 오른쪽 클릭하고 실행 시 열기를 선택하거나 선택…을 클릭하여 변경하세요.
+settings.launchFolderAccount	이 서버의 %@
 media.playbackSpeed	재생 속도
 media.speedValue	%@×
 media.skipBack	10초 뒤로

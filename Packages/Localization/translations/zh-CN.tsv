@@ -1308,6 +1308,17 @@ requireSignIn.keepOfflineFilesFooter	关闭后，锁定时还会从此设备移�
 shareUpload.locked	NextExplorer 已锁定。请打开应用重新登录，然后再次共享。
 requireSignIn.navigationTitle	要求登录
 requireSignIn.toggle	要求登录
+settings.sectionFolders	文件夹
+browse.actionOpenAtLaunch	启动时打开
+browse.actionStopOpeningAtLaunch	停止启动时打开
+browse.launchFolderSet	启动时打开 %@
+browse.launchFolderMissing	%@ 已不存在，因此打开了其上方最近的文件夹。
+settings.rowOpensAtLaunch	启动时打开
+settings.launchFolderTopLevel	顶层
+settings.launchFolderClear	清除
+settings.launchFolderFooter	长按任意文件夹并选择“启动时打开”，或轻点上方的文件夹即可更改。仅限此服务器上的 %@。
+settings.launchFolderFooterMac	右键点按文件夹并选择“启动时打开”，或点按“选择…”即可更改。
+settings.launchFolderAccount	此服务器上的 %@
 media.playbackSpeed	播放速度
 media.speedValue	%@×
 media.skipBack	后退 10 秒

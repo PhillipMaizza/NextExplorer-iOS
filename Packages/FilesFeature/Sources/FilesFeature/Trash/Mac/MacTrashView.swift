@@ -85,12 +85,7 @@
                         icon(for: item)
                         Text(item.name).lineLimit(1).truncationMode(.middle)
                         if item.shareCount > 0 {
-                            MacTableFolderIcon(
-                                image: IconKit.shareLink,
-                                tint: .accent,
-                                size: MacBrowseTableMetrics.badgeSize
-                            )
-                            .accessibilityLabel(L10n.Trash.sharesBadge)
+                            MacTableBadge(image: IconKit.shareLink, label: L10n.Trash.sharesBadge)
                         }
                     }
                     .padding(.vertical, MacBrowseTableMetrics.rowVerticalPadding)

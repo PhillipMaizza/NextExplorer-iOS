@@ -69,6 +69,7 @@
                 cutItemIDs: store.clipboard?.operation == .move ? store.clipboard?.sourceItemPaths ?? [] : [],
                 offlineItemIDs: store.offlineItemIDs,
                 favoriteItemIDs: store.favoritePaths,
+                launchFolderID: store.launchFolder,
                 folderSizes: store.folderSizes,
                 onOpen: onOpen,
                 keyboardActions: BrowseKeyboardActions(

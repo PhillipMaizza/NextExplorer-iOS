@@ -1344,6 +1344,17 @@ requireSignIn.keepOfflineFilesFooter	Se disattivato, il blocco rimuove da questo
 shareUpload.locked	NextExplorer è bloccato. Aprilo, accedi di nuovo e poi condividi ancora.
 requireSignIn.navigationTitle	Richiedi accesso
 requireSignIn.toggle	Richiedi accesso
+settings.sectionFolders	Cartelle
+browse.actionOpenAtLaunch	Apri all’avvio
+browse.actionStopOpeningAtLaunch	Non aprire più all’avvio
+browse.launchFolderSet	%@ si apre all’avvio
+browse.launchFolderMissing	%@ non esiste più, quindi si è aperta la cartella superiore più vicina.
+settings.rowOpensAtLaunch	Si apre all’avvio
+settings.launchFolderTopLevel	Livello principale
+settings.launchFolderClear	Cancella
+settings.launchFolderFooter	Tieni premuta una cartella e scegli Apri all’avvio, oppure tocca la cartella qui sopra, per cambiarla. Solo per %@ su questo server.
+settings.launchFolderFooterMac	Fai clic destro su una cartella e scegli Apri all’avvio, oppure fai clic su Scegli…, per cambiarla.
+settings.launchFolderAccount	Per %@ su questo server
 media.playbackSpeed	Velocità di riproduzione
 media.speedValue	%@×
 media.skipBack	Indietro di 10 secondi

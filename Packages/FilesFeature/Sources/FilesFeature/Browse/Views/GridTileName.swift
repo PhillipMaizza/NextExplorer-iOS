@@ -8,18 +8,19 @@ private enum Constants {
     static let nameSpacing: CGFloat = .space4
 }
 
-/// A grid tile's offline mark: the dotted arrow of the Offline tab, in accent, with a soft shadow so
-/// it still reads over a picture.
-struct GridTileOfflineMark: View {
+struct GridTileMark: View {
+    let icon: Image
+    let label: String
+
     var body: some View {
-        IconKit.availableOffline
+        icon
             .resizable()
             .scaledToFit()
             .foregroundStyle(Color.accent)
             .frame(width: Constants.glyphSize, height: Constants.glyphSize)
             .elevation(.level1)
             .transition(.scale.combined(with: .opacity))
-            .accessibilityLabel(L10n.Offline.badgeAvailable)
+            .accessibilityLabel(label)
     }
 }
 
@@ -68,7 +69,7 @@ struct GridTileName: View {
 }
 
 #Preview("Offline mark, dark") {
-    GridTileOfflineMark()
+    GridTileMark(icon: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
         .padding(.space16)
         .background(Color.backgroundPrimary)
         .preferredColorScheme(.dark)
