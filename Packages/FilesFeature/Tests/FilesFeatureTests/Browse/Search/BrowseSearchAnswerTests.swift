@@ -96,11 +96,15 @@ struct BrowseSearchAnswerTests {
             $0.searchPhase = .loaded
             $0.searchResults = []
             $0.searchAnsweredTerm = Constants.longerTerm
-            $0.elsewherePhase = .loading
+            #if os(macOS)
+                $0.elsewherePhase = .loading
+            #endif
         }
-        await store.receive(\.searchElsewhereResponse) {
-            $0.elsewherePhase = .loaded
-        }
+        #if os(macOS)
+            await store.receive(\.searchElsewhereResponse) {
+                $0.elsewherePhase = .loaded
+            }
+        #endif
     }
 
     @Test("Shortening the term below what the server searches swaps the answer for the instant matches")
@@ -255,14 +259,10 @@ struct BrowseSearchAnswerTests {
         ])
     }
 
-    @Test("Searching everywhere from My Files matches its files at once on the Mac, which asks My Files too")
+    @Test("Searching everywhere from My Files matches its files at once, since it asks My Files too")
     func everywhereFromMyFilesInstantMatches() {
         let myFiles = reportsState(PersonalSpace.rootPath, scope: .everywhere)
-        #if os(macOS)
-            #expect(instantIDs(TestSearch.rankTerm, in: myFiles).count == 3)
-        #else
-            #expect(instantIDs(TestSearch.rankTerm, in: myFiles).isEmpty)
-        #endif
+        #expect(instantIDs(TestSearch.rankTerm, in: myFiles).count == 3)
         #expect(instantIDs(TestSearch.rankTerm, in: reportsState(PersonalSpace.rootPath)).count == 3)
     }
 
