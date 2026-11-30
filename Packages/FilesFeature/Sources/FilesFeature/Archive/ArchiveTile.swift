@@ -1,7 +1,6 @@
 #if os(iOS)
     import CoreModels
     import DesignSystem
-    import Localization
     import SwiftUI
 
     private enum Metrics {

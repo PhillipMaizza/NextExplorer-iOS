@@ -1,4 +1,3 @@
-import AuthClient
 import ComposableArchitecture
 import CoreModels
 import DesignSystem

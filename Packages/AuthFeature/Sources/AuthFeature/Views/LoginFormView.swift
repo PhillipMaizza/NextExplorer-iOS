@@ -3,7 +3,6 @@ import ClientCertificateFeature
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
-import Localization
 import SwiftUI
 
 private enum Constants {

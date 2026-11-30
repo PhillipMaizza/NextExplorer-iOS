@@ -1,5 +1,4 @@
 #if os(macOS)
-    import CoreModels
     import SwiftUI
 
     @MainActor

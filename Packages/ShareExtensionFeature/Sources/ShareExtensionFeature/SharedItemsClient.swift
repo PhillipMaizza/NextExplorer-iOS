@@ -2,7 +2,6 @@ import CoreModels
 import Dependencies
 import DependenciesMacros
 import Foundation
-import Localization
 import ShareUploads
 import UniformTypeIdentifiers
 

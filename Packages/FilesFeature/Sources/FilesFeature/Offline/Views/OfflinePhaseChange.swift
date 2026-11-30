@@ -1,5 +1,4 @@
 import ComposableArchitecture
-import FilesClient
 import SwiftUI
 
 extension View {

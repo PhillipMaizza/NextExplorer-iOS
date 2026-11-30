@@ -3,7 +3,6 @@ import CoreModels
 import FilesClient
 import FolderPickerFeature
 import Foundation
-import Localization
 
 /// Drives editing an existing share (the pushed `EditSharePage` on iOS, `MacEditShareSheet` on the
 /// Mac), saving via `PUT /api/shares/:id`. The shared path can't change; the password's current

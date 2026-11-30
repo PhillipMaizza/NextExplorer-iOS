@@ -1,4 +1,3 @@
-import CoreModels
 import Foundation
 
 /// Wire types for the preview/download endpoints. See `FilesService+PreviewCache.swift`.

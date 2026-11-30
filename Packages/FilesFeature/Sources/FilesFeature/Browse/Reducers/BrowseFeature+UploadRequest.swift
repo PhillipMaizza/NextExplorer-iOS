@@ -1,5 +1,4 @@
 import ComposableArchitecture
-import CoreModels
 import Foundation
 
 extension BrowseFeature {

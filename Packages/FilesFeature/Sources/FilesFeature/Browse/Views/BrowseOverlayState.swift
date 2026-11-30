@@ -1,9 +1,6 @@
-import AppStorageKeys
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
-import FilesClient
-import Localization
 import SwiftUI
 
 /// Which branch of `BrowseOverlayContent` is currently showing: a plain discriminant so the

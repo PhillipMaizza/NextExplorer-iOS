@@ -1,4 +1,3 @@
-import CoreModels
 import Foundation
 
 /// Wire types for the Favorites endpoints. See `FilesService+Favorites.swift`.

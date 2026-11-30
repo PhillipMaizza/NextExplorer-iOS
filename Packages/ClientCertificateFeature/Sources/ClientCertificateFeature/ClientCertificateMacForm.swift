@@ -2,7 +2,6 @@
     import ComposableArchitecture
     import DesignSystem
     import Localization
-    import NetworkClient
     import SwiftUI
 
     private enum Metrics {

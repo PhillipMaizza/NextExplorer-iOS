@@ -1,7 +1,6 @@
 #if os(macOS)
     import ComposableArchitecture
     import DesignSystem
-    import Localization
     import SwiftUI
 
     private enum Constants {

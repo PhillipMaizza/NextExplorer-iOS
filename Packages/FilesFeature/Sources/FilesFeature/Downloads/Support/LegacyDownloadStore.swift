@@ -1,5 +1,4 @@
 import ComposableArchitecture
-import CoreModels
 import Foundation
 
 /// One file an earlier version saved into the app, listed under "Saved earlier" in the Offline

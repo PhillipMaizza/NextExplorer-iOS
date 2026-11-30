@@ -4,7 +4,6 @@ import DesignSystem
 import FilesClient
 import FolderPickerFeature
 import Foundation
-import Localization
 
 extension BrowseFeature {
     func toggleFavorite(_ state: inout State, item: FileItem) -> Effect<Action> {

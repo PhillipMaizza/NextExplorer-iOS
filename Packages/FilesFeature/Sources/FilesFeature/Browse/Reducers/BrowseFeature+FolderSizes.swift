@@ -3,7 +3,6 @@ import CoreModels
 import FilesClient
 import FolderPickerFeature
 import Foundation
-import NetworkClient
 
 extension BrowseFeature {
     /// The waits between reads of a size the server is still working on (a copied folder, a rescan):

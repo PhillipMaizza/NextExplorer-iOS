@@ -2,7 +2,6 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
-    import Localization
     import SwiftUI
 
     /// The Server tools pane: the optional programs the server found, read only.

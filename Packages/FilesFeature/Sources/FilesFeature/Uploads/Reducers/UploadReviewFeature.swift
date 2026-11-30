@@ -2,7 +2,6 @@ import ComposableArchitecture
 import DesignSystem
 import FolderPickerFeature
 import Foundation
-import Localization
 import PhotosUI
 import SwiftUI
 

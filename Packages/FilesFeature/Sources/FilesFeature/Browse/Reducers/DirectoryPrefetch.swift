@@ -1,4 +1,3 @@
-import CoreModels
 import FilesClient
 import Foundation
 

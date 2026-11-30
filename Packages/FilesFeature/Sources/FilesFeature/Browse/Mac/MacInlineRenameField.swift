@@ -1,6 +1,5 @@
 #if os(macOS)
     import AppStorageKeys
-    import CoreModels
     import DesignSystem
     import Localization
     import SwiftUI

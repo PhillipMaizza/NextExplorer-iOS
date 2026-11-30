@@ -1,5 +1,4 @@
 #if os(macOS)
-    import Localization
     import SwiftUI
 
     private enum Constants {

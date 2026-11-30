@@ -1,4 +1,3 @@
-import CoreModels
 import Foundation
 
 /// Wire types for the Permissions endpoints. See `FilesService+Permissions.swift`.
