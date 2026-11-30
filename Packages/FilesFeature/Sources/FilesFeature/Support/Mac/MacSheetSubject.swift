@@ -11,7 +11,7 @@
 
         var body: some View {
             HStack(spacing: .space12) {
-                MacItemTile(
+                ItemTile(
                     kind: (name as NSString).pathExtension.lowercased(),
                     isDirectory: isDirectory,
                     size: .size40

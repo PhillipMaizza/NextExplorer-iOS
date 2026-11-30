@@ -52,7 +52,7 @@
             DSTableRowButton(isShaded: isShaded, isSelected: isSelected, action: onSelect) {
                 HStack(spacing: DSTableMetrics.columnSpacing) {
                     HStack(spacing: .space8) {
-                        MacItemIcon(name: file.name, isDirectory: false)
+                        ItemIcon(name: file.name, isDirectory: false)
                         Text(file.relativePath)
                             .type(.body2(.semibold))
                             .truncationMode(.middle)

@@ -42,7 +42,7 @@
         var uploads: MacUploadsActivity?
 
         var body: some View {
-            HStack(spacing: MacToolbarMetrics.gap) {
+            HStack(spacing: ToolbarMetrics.gap) {
                 if let refresh, !isShared {
                     MacRefreshToolbarButton(isRefreshing: refresh.isRefreshing) { refresh() }
                         .transition(Self.buttonTransition)
@@ -52,8 +52,8 @@
                         .macTransferButtonAnchor(.uploads)
                         .transition(Self.buttonTransition)
                 } else if let upload {
-                    Button { upload() } label: { IconKit.upload.macToolbarGlyph() }
-                        .buttonStyle(.macToolbarCircle)
+                    Button { upload() } label: { IconKit.upload.toolbarGlyph() }
+                        .buttonStyle(.toolbarCircle)
                         .accessibilityLabelWithTooltip(L10n.Uploads.actionUploadFromFiles)
                         .accessibilityIdentifier(AccessibilityIdentifiers.Browse.uploadMenu)
                         .macTransferButtonAnchor(.uploads)
@@ -66,8 +66,8 @@
                         } else {
                             openInspector?()
                         }
-                    } label: { IconKit.macToolbarInspector.macToolbarGlyph() }
-                        .buttonStyle(.macToolbarCircle)
+                    } label: { IconKit.macToolbarInspector.toolbarGlyph() }
+                        .buttonStyle(.toolbarCircle)
                         .accessibilityLabelWithTooltip(
                             closeInspector == nil ? L10n.Browse.actionGetInfo : L10n.Menu.hideInspector
                         )
@@ -78,7 +78,7 @@
         }
 
         static var buttonTransition: AnyTransition {
-            .scale(scale: MacToolbarMetrics.appearScale).combined(with: .opacity)
+            .scale(scale: ToolbarMetrics.appearScale).combined(with: .opacity)
         }
 
         private var visibleButtons: [Bool] {

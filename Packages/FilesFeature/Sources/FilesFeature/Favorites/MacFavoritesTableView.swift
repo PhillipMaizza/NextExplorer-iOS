@@ -27,9 +27,9 @@
         @State private var width: CGFloat = .zero
 
         private var showsLocation: Bool {
-            MacTableColumnFit(
+            TableColumnFit(
                 width: width,
-                nameWidth: MacBrowseTableMetrics.nameColumnMinWidth,
+                nameWidth: BrowseTableMetrics.nameColumnMinWidth,
                 spacing: DSTableMetrics.columnSpacing,
                 byPriority: [(Column.location, Metrics.locationColumnMinWidth)]
             )
@@ -47,13 +47,13 @@
                         MacFavoriteTile(favorite: favorite)
                         Text(favorite.displayName).lineLimit(1).truncationMode(.middle)
                         if store.offlineFavoriteIDs.contains(favorite.id) {
-                            MacTableBadge(image: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
+                            TableBadge(image: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
                         }
                     }
-                    .macBoardTableCell()
-                    .macRowTag(favorite.id)
+                    .boardTableCell()
+                    .rowTag(favorite.id)
                 }
-                .width(min: MacBrowseTableMetrics.nameColumnMinWidth)
+                .width(min: BrowseTableMetrics.nameColumnMinWidth)
                 if showsLocation {
                     TableColumn(L10n.FileInfo.rowLocation, value: \.path) { favorite in
                         Text(MacInspectorLocation.trail(parent: (favorite.path as NSString).deletingLastPathComponent))
@@ -79,16 +79,16 @@
                         }
                 }
             }
-            .macTableContextMenu(selection: selection) { ids in
+            .tableContextMenu(selection: selection) { ids in
                 if ids.count == 1, let favorite = favorite(for: ids.first) {
                     FavoriteRowContextMenu(store: store, favorite: favorite)
                 }
             } primaryAction: { ids in
                 open(ids)
             }
-            .macOpenShortcut(isEnabled: isFocused) { open(selection) }
-            .macBoardTable(showsHeaders: !favorites.isEmpty)
-            .macBrowseTableWidth($width)
+            .openShortcut(isEnabled: isFocused) { open(selection) }
+            .boardTable(showsHeaders: !favorites.isEmpty)
+            .measuredTableWidth($width)
             // The table's scroll view otherwise draws its header material up under the pinned title.
             .clipped()
             .focused($isFocused)

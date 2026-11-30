@@ -236,7 +236,7 @@
         private func volumeRow(_ volume: UserVolume) -> some View {
             FormRow {
                 HStack(spacing: .space12) {
-                    MacItemIcon(kind: "", isDirectory: true)
+                    ItemIcon(kind: "", isDirectory: true)
                     VStack(alignment: .leading, spacing: .space2) {
                         Text(volume.label)
                         Text(volume.path)

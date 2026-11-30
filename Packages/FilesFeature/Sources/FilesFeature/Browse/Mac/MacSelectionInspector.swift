@@ -58,7 +58,7 @@
             HStack(alignment: .top, spacing: .space16) {
                 ZStack(alignment: .topLeading) {
                     ForEach(Array(items.prefix(Metrics.stackLimit).enumerated()), id: \.element.id) { index, item in
-                        MacItemTile(kind: item.kind, isDirectory: item.isDirectory, size: Metrics.stackTile)
+                        ItemTile(kind: item.kind, isDirectory: item.isDirectory, size: Metrics.stackTile)
                             .background(
                                 RoundedRectangle(
                                     cornerRadius: Metrics.stackTile * Metrics.stackCornerFraction + Metrics.stackRing,
@@ -110,7 +110,7 @@
                 MacInspectorGroup {
                     ForEach(items.prefix(Metrics.rowLimit)) { item in
                         HStack(spacing: .space8) {
-                            MacItemTile(kind: item.kind, isDirectory: item.isDirectory, size: Metrics.rowTile)
+                            ItemTile(kind: item.kind, isDirectory: item.isDirectory, size: Metrics.rowTile)
                             Text(item.name)
                                 .type(.body3(.regular))
                                 .foregroundStyle(Color.primaryDS)

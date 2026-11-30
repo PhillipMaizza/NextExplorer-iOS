@@ -264,7 +264,7 @@
                     EmptyGuideTile(icon: IconKit.macSidebarBrowse)
                 } detail: {
                     EmptyGuideBullet(icon: IconKit.macSidebarBrowse, text: L10n.EmptyGuide.browseRootVolumeFolders)
-                    EmptyGuideBullet(icon: IconKit.macToolbarRefresh, text: L10n.EmptyGuide.browseRootAddFolder)
+                    EmptyGuideBullet(icon: IconKit.toolbarRefresh, text: L10n.EmptyGuide.browseRootAddFolder)
                 }
             }
         }

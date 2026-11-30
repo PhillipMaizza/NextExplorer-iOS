@@ -1,0 +1,272 @@
+import ComposableArchitecture
+import CoreModels
+import DesignSystem
+import Localization
+import SwiftUI
+
+private typealias Metrics = TrashColumnMetrics
+
+/// The trash as the Mac sidebar's Trash section: a table like Browse's, with the item actions on
+/// right click, double click to look inside a folder or read a text file, and Empty Trash.
+struct TrashTableView: View {
+    @Bindable var store: StoreOf<TrashFeature>
+    @State private var selection: Set<TrashItem.ID> = []
+    @FocusState private var isFocused: Bool
+    @State private var width = CGFloat.infinity
+    @Dependency(\.date) private var date
+    @Dependency(\.calendar) private var calendar
+
+    var body: some View {
+        NavigationStack {
+            content
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .toolbarRefresh(onRefresh: { await store.send(.refreshPulled).finish() }, onFinished: {})
+                .safeAreaInset(edge: .top, spacing: .zero) {
+                    PaneHeader(
+                        title: L10n.Trash.title,
+                        subtitle: footnote.isEmpty || isGuideShown ? nil : footnote,
+                        inset: PaneInset.sectionHeader,
+                        bottom: PaneInset.listGap
+                    ) {
+                        Button(role: .destructive) { store.send(.emptyTrashTapped) } label: {
+                            Label { Text(L10n.Trash.emptyTrash) } icon: { MenuIcon.delete.image }
+                        }
+                        .buttonStyle(.macDS(.secondary))
+                        .disabled(store.items.isEmpty || store.isBusy)
+                    }
+                }
+                .navigationDestination(item: $store.scope(state: \.folder, action: \.folder)) { folderStore in
+                    TrashFolderView(store: folderStore)
+                }
+        }
+        .instantPushOnMac(depth: store.folder == nil ? 0 : 1)
+        .task { store.send(.task) }
+        .focusedSceneValue(\.topBarSearchText, $store.searchQuery.sending(\.searchQueryChanged))
+        .modifier(TrashRestorePrompts(
+            store: store.scope(state: \.restore, action: \.restore),
+            screenNotice: store.notice
+        ))
+        .dsAlert(isPresented: confirmationBinding) {
+            TrashConfirmation.alert(
+                store.confirmation,
+                isRunning: store.confirmPhase.isRunning,
+                onConfirm: { store.send(.confirmationConfirmed) },
+                onDismiss: { store.send(.confirmationDismissed) }
+            )
+        }
+        .sheet(isPresented: textBinding) {
+            TrashTextSheet(state: store.text) { store.send(.textDismissed) }
+                .frame(minWidth: MacSheetMetrics.textMinWidth, minHeight: MacSheetMetrics.textMinHeight)
+        }
+    }
+
+    /// How long items stay, or that the trash is off, under the window title.
+    private var footnote: String {
+        guard store.isEnabled else { return L10n.Trash.disabledNotice }
+        return store.retentionDays.map { L10n.Trash.subtitle($0) } ?? ""
+    }
+
+    private var isGuideShown: Bool {
+        store.isEnabled && store.phase == .loaded && store.items.isEmpty
+    }
+
+    @ViewBuilder
+    private var emptyGuide: some View {
+        if store.isEnabled {
+            #if os(macOS)
+                Color.clear.macEmptyGuide(.trash(retentionDays: store.retentionDays))
+            #else
+                ListGuideView(guide: .trash(retentionDays: store.retentionDays))
+                    .padding(.space16)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            #endif
+        } else {
+            EmptyStateView(icon: MenuIcon.delete.image, message: L10n.Trash.emptyState)
+        }
+    }
+
+    private var content: some View {
+        TrashPhaseContent(
+            phase: store.phase,
+            isEmpty: store.items.isEmpty,
+            searchMiss: store.searchMiss,
+            onRetry: { store.send(.retryTapped) }
+        ) {
+            emptyGuide
+        } loaded: {
+            table
+        }
+    }
+
+    private var table: some View {
+        #if os(macOS)
+            macTable
+        #else
+            TrashPadTable(store: store, width: $width)
+        #endif
+    }
+
+    private func cell(_ column: TrashColumn, _ item: TrashItem) -> TrashCell {
+        TrashCell(column: column, item: item, now: date.now, calendar: calendar)
+    }
+
+    #if os(macOS)
+        private var macTable: some View {
+            let columns = TrashColumn.fit(width: width)
+            return Table(store.displayedItems, selection: $selection, sortOrder: sortOrder) {
+                TableColumn(L10n.Sort.name, value: \.name) { item in
+                    cell(.name, item)
+                        .boardTableCell()
+                        .rowTag(item.id)
+                }
+                .width(min: Metrics.nameColumnMinWidth)
+                if columns.shows(.location) {
+                    TableColumn(L10n.Trash.columnOriginalLocation, value: \.sortLocation) { cell(.location, $0) }
+                        .width(min: Metrics.locationColumnMinWidth)
+                }
+                if columns.shows(.deletedBy) {
+                    TableColumn(L10n.Trash.columnDeletedBy, value: \.sortDeletedBy) { cell(.deletedBy, $0) }
+                        .width(Metrics.deletedByColumnWidth)
+                }
+                if columns.shows(.deletedOn) {
+                    TableColumn(L10n.Trash.columnDeletedOn, value: \.sortDeletedAt) { cell(.deletedOn, $0) }
+                        .width(Metrics.dateColumnWidth)
+                }
+                if columns.shows(.removed) {
+                    TableColumn(L10n.Trash.columnRemoved, value: \.sortExpiresAt) { cell(.removed, $0) }
+                        .width(min: Metrics.removedColumnWidth)
+                }
+                if columns.shows(.size) {
+                    TableColumn(L10n.Sort.size, value: \.sortSize) { cell(.size, $0) }
+                        .width(Metrics.sizeColumnWidth)
+                }
+            }
+            .tableContextMenu(selection: selection) { ids in
+                menu(for: ids)
+            } primaryAction: { ids in
+                open(ids)
+            }
+            .openShortcut(isEnabled: isFocused) { open(selection) }
+            #if os(macOS)
+                .onDeleteCommand { store.send(.deletePermanentlyTapped(items(selection))) }
+            #endif
+                .boardTable()
+                .measuredTableWidth($width)
+                .backgroundGradient()
+                .clipped()
+                .focused($isFocused)
+                .focusEffectDisabled()
+                .focusedWhenOnTop($isFocused)
+                .disabled(store.isBusy)
+                .onChange(of: store.displayedItems.map(\.id)) { _, ids in selection.formIntersection(ids) }
+        }
+
+        /// The store owns the sort; the table renders it and reports header clicks.
+        private var sortOrder: Binding<[KeyPathComparator<TrashItem>]> {
+            Binding(
+                get: {
+                    let order: SortOrder = store.sortDirection == .ascending ? .forward : .reverse
+                    return switch store.sortOption {
+                    case .name: [KeyPathComparator(\.name, order: order)]
+                    case .size: [KeyPathComparator(\.sortSize, order: order)]
+                    case .deletedOn: [KeyPathComparator(\.sortDeletedAt, order: order)]
+                    case .location: [KeyPathComparator(\.sortLocation, order: order)]
+                    case .deletedBy: [KeyPathComparator(\.sortDeletedBy, order: order)]
+                    case .removed: [KeyPathComparator(\.sortExpiresAt, order: order)]
+                    }
+                },
+                set: { newValue in
+                    guard let first = newValue.first else { return }
+                    let option: TrashSortOption = switch first.keyPath {
+                    case \TrashItem.sortSize: .size
+                    case \TrashItem.sortDeletedAt: .deletedOn
+                    case \TrashItem.sortLocation: .location
+                    case \TrashItem.sortDeletedBy: .deletedBy
+                    case \TrashItem.sortExpiresAt: .removed
+                    default: .name
+                    }
+                    store.send(.sortOptionChanged(option))
+                    store.send(.sortDirectionChanged(first.order == .forward ? .ascending : .descending))
+                }
+            )
+        }
+
+        @ViewBuilder
+        private func menu(for ids: Set<TrashItem.ID>) -> some View {
+            let picked = items(ids)
+            if picked.count == 1, let item = picked.first {
+                TrashItemMenu(item: item, store: store)
+            } else if !picked.isEmpty {
+                Button { store.send(.restoreTapped(picked)) } label: {
+                    Label { Text(L10n.Trash.restore) } icon: { MenuIcon.restore.image }
+                }
+                Button { store.send(.restoreToTapped(picked)) } label: {
+                    Label { Text(L10n.Trash.restoreTo) } icon: { MenuIcon.restoreTo.image }
+                }
+                Divider()
+                RemovableMenuButton(title: L10n.Trash.deletePermanently, icon: MenuIcon.delete.image, isRemoval: true) {
+                    store.send(.deletePermanentlyTapped(picked))
+                }
+            }
+        }
+
+        private func open(_ ids: Set<TrashItem.ID>) {
+            if ids.count == 1, let id = ids.first, let item = store.items[id: id] {
+                store.send(.itemTapped(item))
+            }
+        }
+
+        private func items(_ ids: Set<TrashItem.ID>) -> [TrashItem] {
+            store.displayedItems.filter { ids.contains($0.id) }
+        }
+    #endif
+
+    private var confirmationBinding: Binding<Bool> {
+        Binding(get: { store.confirmPhase != .idle }, set: { _ in })
+    }
+
+    private var textBinding: Binding<Bool> {
+        Binding(get: { store.text.isPresented }, set: {
+            if !$0 {
+                store.send(.textDismissed)
+            }
+        })
+    }
+}
+
+private enum MacSheetMetrics {
+    static let textMinWidth: CGFloat = 560
+    static let textMinHeight: CGFloat = 420
+}
+
+#Preview("Trash") {
+    TrashTableView(store: TrashPreviewData.trash())
+        .frame(width: 900, height: 400)
+}
+
+#Preview("Trash, dark") {
+    TrashTableView(store: TrashPreviewData.trash())
+        .frame(width: 900, height: 400)
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Empty") {
+    TrashTableView(store: TrashPreviewData.trash { $0.items = [] })
+    #if os(macOS)
+        .macEmptyGuideOverlay()
+    #endif
+        .frame(width: 900, height: 400)
+}
+
+#Preview("Switched off") {
+    TrashTableView(store: TrashPreviewData.trash { $0.isEnabled = false })
+        .frame(width: 900, height: 400)
+}
+
+#Preview("Failed") {
+    TrashTableView(store: TrashPreviewData.trash {
+        $0.items = []
+        $0.phase = .failed(L10n.Trash.loadFailed)
+    })
+    .frame(width: 900, height: 400)
+}

@@ -52,7 +52,7 @@
                         Button {
                             onPick(sibling)
                         } label: {
-                            MacItemTile(kind: sibling.kind, isDirectory: false, size: MacPeekMetrics.iconSize)
+                            ItemTile(kind: sibling.kind, isDirectory: false, size: MacPeekMetrics.iconSize)
                                 .padding(.space4)
                                 .overlay {
                                     RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)

@@ -11,40 +11,40 @@
         @State private var width = CGFloat.infinity
 
         var body: some View {
-            let columns = MacBrowseTableColumns(width: width)
+            let columns = BrowseTableColumns(width: width)
             Table(BrowseSkeletonView.placeholderItems) {
                 TableColumn(L10n.Sort.name) { item in
                     placeholder(
                         HStack(spacing: .space8) {
                             FileTypeIcon(kind: item.kind)
-                                .frame(width: MacBrowseTableMetrics.tileSize, height: MacBrowseTableMetrics.tileSize)
+                                .frame(width: BrowseTableMetrics.tileSize, height: BrowseTableMetrics.tileSize)
                             Text(item.name)
                         }
-                        .macBoardTableCell()
+                        .boardTableCell()
                     )
                 }
-                .width(min: MacBrowseTableMetrics.nameColumnCompactWidth)
+                .width(min: BrowseTableMetrics.nameColumnCompactWidth)
                 if columns.showsDate {
                     TableColumn(L10n.Sort.dateModified) { item in
                         placeholder(Text(item.dateModified, format: .dateTime))
                     }
-                    .width(MacBrowseTableMetrics.dateColumnWidth)
+                    .width(BrowseTableMetrics.dateColumnWidth)
                 }
                 if columns.showsSize {
                     TableColumn(L10n.Sort.size) { item in
                         placeholder(Text(item.size, format: .byteCount(style: .file)))
                     }
-                    .width(MacBrowseTableMetrics.sizeColumnWidth)
+                    .width(BrowseTableMetrics.sizeColumnWidth)
                 }
                 if columns.showsKind {
                     TableColumn(L10n.Sort.kind) { _ in
                         placeholder(Text(verbatim: "MMMM"))
                     }
-                    .width(MacBrowseTableMetrics.kindColumnWidth)
+                    .width(BrowseTableMetrics.kindColumnWidth)
                 }
             }
-            .macBrowseTableWidth($width)
-            .macBoardTable()
+            .measuredTableWidth($width)
+            .boardTable()
             // The table's scroll view otherwise draws its header material up under the pinned title.
             .clipped()
             .scrollDisabled(true)

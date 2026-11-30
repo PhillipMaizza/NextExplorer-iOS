@@ -144,7 +144,7 @@ struct TrashView: View {
 
     private var sortSheet: some View {
         SortSheet(
-            options: TrashSortOption.allCases,
+            options: TrashSortOption.sheetOptions,
             directions: BrowseFeature.SortDirection.allCases,
             sortOption: store.sortOption,
             sortDirection: store.sortDirection,

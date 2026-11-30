@@ -239,7 +239,7 @@
         let store = Store(initialState: state) {
             EmptyReducer<TrashSettingsFeature.State, TrashSettingsFeature.Action>()
         }
-        return MacPaneCard(title: L10n.TrashSettings.navigationTitle, subtitle: nil) {
+        return PaneCard(title: L10n.TrashSettings.navigationTitle, subtitle: nil) {
             MacTrashSettingsPane(store: store)
         } tools: {
             MacTrashSettingsTools(store: store)

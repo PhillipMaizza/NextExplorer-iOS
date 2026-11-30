@@ -10,7 +10,7 @@
         @Environment(\.dismiss) private var dismiss
 
         var body: some View {
-            MacPaneCard(
+            PaneCard(
                 title: L10n.Offline.manageTitle,
                 subtitle: L10n.Offline.available(FileSizeFormat.string(store.totalBytes))
             ) {
@@ -49,7 +49,7 @@
         private func row(_ usage: OfflinePinnedRootUsage) -> some View {
             FormRow {
                 HStack(spacing: .space12) {
-                    MacItemIcon(name: usage.displayName, isDirectory: usage.root.isDirectory)
+                    ItemIcon(name: usage.displayName, isDirectory: usage.root.isDirectory)
                     FormRowTitle(title: usage.displayName, subtitle: Self.location(of: usage))
                 }
             } control: {

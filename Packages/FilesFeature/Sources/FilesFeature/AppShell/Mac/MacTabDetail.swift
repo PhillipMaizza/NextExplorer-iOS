@@ -29,8 +29,8 @@
                 section
                     .macToastPane()
             } else {
-                MacPaneCard(title: nil, subtitle: nil, reserve: inspectorReserve) {
-                    section.padding(.horizontal, MacPaneInset.section)
+                PaneCard(title: nil, subtitle: nil, reserve: inspectorReserve) {
+                    section.padding(.horizontal, PaneInset.section)
                 }
                 .macFailureGuide(store.visibleFailureGuide)
                 .macEmptyGuideOverlay()
@@ -68,7 +68,7 @@
             case .settings:
                 SettingsView(store: store.scope(state: \.settings, action: \.settings))
             case .trash:
-                MacTrashView(store: store.scope(state: \.trash, action: \.trash))
+                TrashTableView(store: store.scope(state: \.trash, action: \.trash))
             }
         }
     }
@@ -89,7 +89,7 @@
         @FocusedValue(\.refreshVisibleScreen) private var refresh
         @FocusedValue(\.sharedSegment) private var sharedSegment
         @FocusedValue(\.openMacInspector) private var openInspector
-        @FocusedValue(\.macSearchText) private var searchText
+        @FocusedValue(\.topBarSearchText) private var searchText
         @FocusedValue(\.closeMacInspector) private var closeInspector
 
         func body(content: Content) -> some View {
@@ -158,7 +158,7 @@
                 serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
                 user: User.preview
             )) { MainTabFeature() },
-            sidebarWidth: MacSidebarWidth.ideal,
+            sidebarWidth: SidebarWidth.ideal,
             toggleSidebar: {}
         ))
     }

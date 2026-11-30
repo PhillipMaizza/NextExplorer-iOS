@@ -131,7 +131,7 @@
     ) -> some View {
         macSharedPreview(segment, mutate: mutate) { store in
             MacSharedContent(store: store, onToast: { _ in }) {
-                MacPaneHeader(title: L10n.Shared.navigationTitle, inset: MacPaneInset.sectionHeader)
+                PaneHeader(title: L10n.Shared.navigationTitle, inset: PaneInset.sectionHeader)
             }
         }
         .previewCanvas(.window)

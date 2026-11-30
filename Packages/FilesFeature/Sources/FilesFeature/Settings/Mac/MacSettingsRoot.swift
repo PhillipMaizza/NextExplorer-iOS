@@ -192,7 +192,7 @@
                 }
             } detail: {
                 NavigationStack {
-                    MacPaneCard(title: visibleSelection.headerTitle, subtitle: subtitle(for: visibleSelection)) {
+                    PaneCard(title: visibleSelection.headerTitle, subtitle: subtitle(for: visibleSelection)) {
                         pane(visibleSelection)
                     } tools: {
                         MacSettingsHeaderTools(store: store, category: visibleSelection)
@@ -255,7 +255,7 @@
         }
 
         private func sidebarRow(_ category: MacSettingsCategory) -> some View {
-            MacSidebarRow(
+            SidebarRow(
                 title: category.title,
                 icon: category.icon,
                 isSelected: category == visibleSelection

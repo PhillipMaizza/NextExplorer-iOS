@@ -19,7 +19,7 @@
                 if let file = sizedItem ?? share.fileItem() {
                     MacFileTile(item: file, serverURL: serverURL)
                 } else {
-                    MacItemTile(name: name, isDirectory: share.isDirectory)
+                    ItemTile(name: name, isDirectory: share.isDirectory)
                 }
             }
             .onAppear {

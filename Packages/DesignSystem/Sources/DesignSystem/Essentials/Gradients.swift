@@ -37,7 +37,21 @@ public extension View {
             // the one on show alive, and a see through screen would show them.
             background(Color.macCard.ignoresSafeArea())
         #else
-            background(LinearGradient.backgroundPrimary.ignoresSafeArea())
+            modifier(ScreenBackground())
         #endif
     }
 }
+
+#if os(iOS)
+    private struct ScreenBackground: ViewModifier {
+        @Environment(\.usesMacPalette) private var usesMacPalette
+
+        func body(content: Content) -> some View {
+            if usesMacPalette {
+                content.background(Color.macCard.ignoresSafeArea())
+            } else {
+                content.background(LinearGradient.backgroundPrimary.ignoresSafeArea())
+            }
+        }
+    }
+#endif

@@ -36,7 +36,7 @@
                     HStack(spacing: .space8) {
                         icon(for: result)
                         VStack(alignment: .leading, spacing: .space2) {
-                            MacFileNameText(name: result.name, isDirectory: result.isDirectory)
+                            FileNameText(name: result.name, isDirectory: result.isDirectory)
                             if let snippet = searchResultSnippet(result) {
                                 Text(snippet)
                                     .font(.callout)
@@ -45,13 +45,13 @@
                             }
                         }
                         if favoritePaths.contains(result.id) {
-                            MacTableBadge(image: IconKit.starFill, label: L10n.Favorites.accessibilityBadge)
+                            TableBadge(image: IconKit.starFill, label: L10n.Favorites.accessibilityBadge)
                         }
                     }
-                    .macBoardTableCell()
-                    .macRowTag(result.id)
+                    .boardTableCell()
+                    .rowTag(result.id)
                 }
-                .width(min: MacBrowseTableMetrics.nameColumnMinWidth)
+                .width(min: BrowseTableMetrics.nameColumnMinWidth)
                 TableColumn(L10n.FileInfo.rowLocation, value: \.path) { result in
                     Text(MacInspectorLocation.trail(parent: result.path))
                         .lineLimit(1)
@@ -94,7 +94,7 @@
                     }
                 }
             }
-            .macTableContextMenu(selection: selection, menu: { ids in
+            .tableContextMenu(selection: selection, menu: { ids in
                 // Finder's search results menu: open the hit, show where it lives, copy its path.
                 if ids.count == 1, let result = results.first(where: { $0.id == ids.first }) {
                     fileActions(result)
@@ -102,9 +102,9 @@
             }, primaryAction: { ids in
                 open(ids)
             })
-            .macBoardTable()
+            .boardTable()
             .focused($isFocused)
-            .macOpenShortcut(isEnabled: isFocused) { open(selection) }
+            .openShortcut(isEnabled: isFocused) { open(selection) }
         }
 
         private func open(_ ids: Set<SearchResultItem.ID>) {
@@ -121,7 +121,7 @@
             if let file = result.thumbnailFile {
                 MacFileTile(item: file, serverURL: serverURL)
             } else {
-                MacItemTile(name: result.name, isDirectory: result.isDirectory)
+                ItemTile(name: result.name, isDirectory: result.isDirectory)
             }
         }
     }

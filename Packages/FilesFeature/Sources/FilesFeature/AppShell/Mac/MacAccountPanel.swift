@@ -22,7 +22,7 @@
         static let addStroke: CGFloat = .borderWidthFocused
         static let addGlyph: CGFloat = .iconXSmall
         static let fullBottomInset: CGFloat = 84
-        static let railLeadingInset: CGFloat = MacSidebarRail.width - .space8
+        static let railLeadingInset: CGFloat = SidebarRail.width - .space8
     }
 
     struct MacAccountPanel: View {

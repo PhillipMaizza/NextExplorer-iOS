@@ -42,6 +42,44 @@ struct TrashSortAndSelectionTests {
         #expect(store.state.displayedItems.map(\.id) == [small.id, big.id, undated.id])
     }
 
+    @Test("Sorting by location, deleter or removal date orders the list by what those columns show")
+    func sortsByLocationDeleterAndRemoval() async {
+        var state = TrashFeature.State(serverURL: TestHost.serverURL)
+        state.phase = .loaded
+        let documents = TrashItem(
+            id: "d",
+            name: "d.txt",
+            expiresAt: Constants.later,
+            deletedBy: TrashItem.DeletedBy(label: "Zoe", isYou: false),
+            location: TrashItem.Location(isPersonal: false, name: "Documents", parent: "")
+        )
+        let photos = TrashItem(
+            id: "p",
+            name: "p.txt",
+            expiresAt: Constants.earlier,
+            deletedBy: TrashItem.DeletedBy(label: "Ada", isYou: false),
+            location: TrashItem.Location(isPersonal: false, name: "Photos", parent: "")
+        )
+        let offline = TrashItem(
+            id: "a",
+            name: "a.txt",
+            location: TrashItem.Location(isPersonal: false, name: "Archive", parent: ""),
+            isAvailable: false
+        )
+        state.items = IdentifiedArray(uniqueElements: [photos, documents])
+        let store = TestStore(initialState: state) { TrashFeature() }
+        await store.send(.sortDirectionChanged(.ascending)) { $0.sortDirection = .ascending }
+        await store.send(.sortOptionChanged(.location)) { $0.sortOption = .location }
+        #expect(store.state.displayedItems.map(\.id) == ["d", "p"])
+        #expect(offline.sortLocation == L10n.Trash.unavailable)
+        await store.send(.sortOptionChanged(.deletedBy)) { $0.sortOption = .deletedBy }
+        #expect(store.state.displayedItems.map(\.id) == ["p", "d"])
+        await store.send(.sortOptionChanged(.removed)) { $0.sortOption = .removed }
+        #expect(store.state.displayedItems.map(\.id) == ["p", "d"])
+        await store.send(.sortDirectionChanged(.descending)) { $0.sortDirection = .descending }
+        #expect(store.state.displayedItems.map(\.id) == ["d", "p"])
+    }
+
     @Test("Searching keeps the items whose name holds the term, in the list's order")
     func searchFiltersByName() async {
         let store = store()

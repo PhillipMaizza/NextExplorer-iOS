@@ -28,17 +28,17 @@
                         onCancel: onRenameCancel
                     )
                 } else {
-                    MacFileNameText(name: title, isDirectory: item.isDirectory)
+                    FileNameText(name: title, isDirectory: item.isDirectory)
                         .accessibilityValue(isCut ? L10n.Browse.actionCut : "")
                 }
                 if isLaunchFolder {
-                    MacTableBadge(image: IconKit.homeFill, label: L10n.Settings.rowOpensAtLaunch)
+                    TableBadge(image: IconKit.homeFill, label: L10n.Settings.rowOpensAtLaunch)
                 }
                 if isOffline {
-                    MacTableBadge(image: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
+                    TableBadge(image: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
                 }
                 if isFavorite {
-                    MacTableBadge(image: IconKit.starFill, label: L10n.Favorites.accessibilityBadge)
+                    TableBadge(image: IconKit.starFill, label: L10n.Favorites.accessibilityBadge)
                 }
             }
         }

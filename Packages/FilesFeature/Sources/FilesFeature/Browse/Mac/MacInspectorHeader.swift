@@ -86,7 +86,7 @@
         }
 
         private var icon: some View {
-            MacItemTile(kind: item.kind, isDirectory: item.isDirectory, size: Metrics.iconSize)
+            ItemTile(kind: item.kind, isDirectory: item.isDirectory, size: Metrics.iconSize)
         }
     }
 

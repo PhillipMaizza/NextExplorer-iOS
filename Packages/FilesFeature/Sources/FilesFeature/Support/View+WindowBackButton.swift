@@ -54,4 +54,10 @@ extension View {
             modifier(FocusWhenOnTop(isFocused: isFocused))
         }
     }
+#else
+    extension View {
+        func focusedWhenOnTop(_: FocusState<Bool>.Binding) -> some View {
+            self
+        }
+    }
 #endif

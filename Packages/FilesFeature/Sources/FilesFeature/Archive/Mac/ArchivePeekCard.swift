@@ -50,7 +50,7 @@
         private var header: some View {
             HStack(spacing: .space12) {
                 if store.isAtRoot {
-                    MacItemTile(kind: store.archive.kind, isDirectory: false, size: MacPeekMetrics.iconSize)
+                    ItemTile(kind: store.archive.kind, isDirectory: false, size: MacPeekMetrics.iconSize)
                 } else {
                     DSIconButton(IconKit.back, label: L10n.Common.back) { store.send(.backTapped) }
                 }

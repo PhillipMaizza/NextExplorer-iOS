@@ -23,7 +23,7 @@
                         .scaledToFit()
                         .padding(.space16)
                 } else {
-                    MacItemTile(kind: item.kind, isDirectory: item.isDirectory, size: Metrics.iconSize)
+                    ItemTile(kind: item.kind, isDirectory: item.isDirectory, size: Metrics.iconSize)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

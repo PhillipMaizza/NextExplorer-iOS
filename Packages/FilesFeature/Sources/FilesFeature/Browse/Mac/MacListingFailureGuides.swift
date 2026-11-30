@@ -47,7 +47,7 @@
                     .type(.body1(.regular), style: .secondary)
                 HStack(spacing: .space8) {
                     if let retry {
-                        MacGuideButton(title: L10n.Common.retry, icon: IconKit.macToolbarRefresh) { retry() }
+                        MacGuideButton(title: L10n.Common.retry, icon: IconKit.toolbarRefresh) { retry() }
                             .buttonStyle(.macDS(.primary))
                     }
                     if let previousFolder {

@@ -1,29 +1,29 @@
+import Localization
+import SwiftUI
+
+public enum MacInspectorMetrics {
+    public static let width: CGFloat = 340
+    public static let gap: CGFloat = .space12
+    public static let padding: CGFloat = .space24
+    public static let sectionSpacing: CGFloat = .space24
+    public static let rowHeight: CGFloat = ControlHeight.xLarge.points
+    public static let tileHeight: CGFloat = 62
+    public static let closeSize: CGFloat = 30
+    public static let pictureScrimOpacity: Double = 0.55
+    public static let pictureHeight: CGFloat = 250
+    public static let followDelay: Duration = .milliseconds(200)
+    public static let reserve = width + gap
+}
+
+public struct MacInspectorReserveKey: PreferenceKey {
+    public static let defaultValue: CGFloat = .zero
+
+    public static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = max(value, nextValue())
+    }
+}
+
 #if os(macOS)
-    import Localization
-    import SwiftUI
-
-    public enum MacInspectorMetrics {
-        public static let width: CGFloat = 340
-        public static let gap: CGFloat = .space12
-        public static let padding: CGFloat = .space24
-        public static let sectionSpacing: CGFloat = .space24
-        public static let rowHeight: CGFloat = ControlHeight.xLarge.points
-        public static let tileHeight: CGFloat = 62
-        public static let closeSize: CGFloat = 30
-        public static let pictureScrimOpacity: Double = 0.55
-        public static let pictureHeight: CGFloat = 250
-        public static let followDelay: Duration = .milliseconds(200)
-        public static let reserve = width + gap
-    }
-
-    public struct MacInspectorReserveKey: PreferenceKey {
-        public static let defaultValue: CGFloat = .zero
-
-        public static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
-            value = max(value, nextValue())
-        }
-    }
-
     public extension View {
         func macInspectorColumn() -> some View {
             frame(width: MacInspectorMetrics.width)
@@ -32,8 +32,8 @@
                     Color.macCard,
                     in: RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
                 )
-                .padding(.leading, MacPaneInset.section + MacInspectorMetrics.gap)
-                .padding(.trailing, -MacPaneInset.section)
+                .padding(.leading, PaneInset.section + MacInspectorMetrics.gap)
+                .padding(.trailing, -PaneInset.section)
                 .preference(key: MacInspectorReserveKey.self, value: MacInspectorMetrics.reserve)
         }
     }

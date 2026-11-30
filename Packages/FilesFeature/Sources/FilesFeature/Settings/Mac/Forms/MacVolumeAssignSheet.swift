@@ -136,7 +136,7 @@
 
         private func directoryRow(_ directory: AdminDirectory, isSelected: Bool) -> some View {
             HStack(spacing: .space8) {
-                MacItemIcon(kind: "", isDirectory: true)
+                ItemIcon(kind: "", isDirectory: true)
                 Text(directory.name).lineLimit(1)
                 Spacer(minLength: .zero)
                 IconKit.chevronRight

@@ -96,7 +96,7 @@
                 .toggleStyle(.macCheckbox)
                 .disabled(isOffline)
                 .accessibilityLabel(item.name)
-                MacItemIcon(name: item.name, isDirectory: item.isDirectory)
+                ItemIcon(name: item.name, isDirectory: item.isDirectory)
                 Text(item.name)
                     .lineLimit(1)
                     .truncationMode(.middle)

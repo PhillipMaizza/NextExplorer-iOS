@@ -68,13 +68,13 @@ struct PinnedTitleSearchHeader<Accessory: View>: View {
     var body: some View {
         #if os(macOS)
             VStack(alignment: .leading, spacing: 0) {
-                MacPaneHeader(
+                PaneHeader(
                     title: shownTitle,
                     subtitle: subtitle,
                     crumbs: crumbs,
                     onCrumbTapped: onCrumbTapped,
-                    inset: MacPaneInset.sectionHeader,
-                    bottom: MacPaneInset.listGap
+                    inset: PaneInset.sectionHeader,
+                    bottom: PaneInset.listGap
                 )
                 accessory()
             }
@@ -90,7 +90,7 @@ struct PinnedTitleSearchHeader<Accessory: View>: View {
                         .allowsHitTesting(false)
                 }
             }
-            .focusedSceneValue(\.macSearchText, shouldShowSearchField ? $searchText : nil)
+            .focusedSceneValue(\.topBarSearchText, shouldShowSearchField ? $searchText : nil)
         #else
             header
                 .onAppear { isOnScreen = true }
@@ -220,20 +220,18 @@ extension PinnedTitleSearchHeader where Accessory == EmptyView {
     }
 }
 
-#if os(macOS)
-    /// Focuses the visible screen's search field; published by `PinnedTitleSearchHeader`.
-    public struct FocusSearchAction {
-        let perform: () -> Void
+/// Focuses the visible screen's search field; published by `PinnedTitleSearchHeader`.
+public struct FocusSearchAction {
+    let perform: () -> Void
 
-        public func callAsFunction() {
-            perform()
-        }
+    public func callAsFunction() {
+        perform()
     }
+}
 
-    public extension FocusedValues {
-        @Entry var focusSearchField: FocusSearchAction?
-    }
-#endif
+public extension FocusedValues {
+    @Entry var focusSearchField: FocusSearchAction?
+}
 
 #if os(iOS)
     /// ⌘F on an iPad keyboard: the screen on show focuses its search field.

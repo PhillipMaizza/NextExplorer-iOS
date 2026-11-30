@@ -89,7 +89,7 @@
                     categoryRow(.about, pane: .about)
                 }
             } detail: {
-                MacPaneCard(title: title, subtitle: nil) {
+                PaneCard(title: title, subtitle: nil) {
                     pane
                 }
             }
@@ -97,7 +97,7 @@
         }
 
         private func categoryRow(_ category: MacSettingsCategory, pane: Pane) -> some View {
-            MacSidebarRow(title: category.title, icon: category.icon, isSelected: visibleSelection == pane) {
+            SidebarRow(title: category.title, icon: category.icon, isSelected: visibleSelection == pane) {
                 selection = pane
             }
             .macSettingsSidebarRow()
@@ -157,8 +157,8 @@
                     Spacer(minLength: .zero)
                 }
                 .padding(.horizontal, .space12)
-                .macSidebarItemFrame(isRail: false, height: Metrics.sidebarRowHeight)
-                .macSidebarSelection(isSelected: isSelected, isHovered: isHovered)
+                .sidebarItemFrame(isRail: false, height: Metrics.sidebarRowHeight)
+                .sidebarSelection(isSelected: isSelected, isHovered: isHovered)
             }
             .buttonStyle(.plain)
             .frame(maxWidth: .infinity)

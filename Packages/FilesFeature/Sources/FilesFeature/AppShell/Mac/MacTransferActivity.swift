@@ -22,7 +22,7 @@
         var body: some View {
             ZStack {
                 (hasFailures && progress == nil ? IconKit.error : glyph)
-                    .macToolbarGlyph()
+                    .toolbarGlyph()
                     .foregroundStyle(
                         hasFailures && progress == nil
                             ? AnyShapeStyle(Color.negativeText)
@@ -53,7 +53,7 @@
                     hasFailures: activity.failedCount > 0
                 )
             }
-            .buttonStyle(.macToolbarCircle)
+            .buttonStyle(.toolbarCircle)
             .accessibilityLabelWithTooltip(L10n.Uploads.navigationTitle)
             .accessibilityValue(
                 activity.progress?.formatted(.percent.precision(.fractionLength(0)))

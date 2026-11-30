@@ -32,7 +32,7 @@ public enum IconKit {
     public static let macToolbarForward = Image("macToolbarForward", bundle: .module).renderingMode(.template)
     public static let macToolbarUp = Image("macToolbarUp", bundle: .module).renderingMode(.template)
     public static let macToolbarSearch = Image("macToolbarSearch", bundle: .module).renderingMode(.template)
-    public static let macToolbarRefresh = Image("macToolbarRefresh", bundle: .module).renderingMode(.template)
+    public static let toolbarRefresh = Image("toolbarRefresh", bundle: .module).renderingMode(.template)
     public static let macToolbarInspector = Image("macToolbarInspector", bundle: .module).renderingMode(.template)
     public static let macSidebarSettings = Image("macSidebarSettings", bundle: .module).renderingMode(.template)
     public static let macSidebarHelp = Image("macSidebarHelp", bundle: .module).renderingMode(.template)

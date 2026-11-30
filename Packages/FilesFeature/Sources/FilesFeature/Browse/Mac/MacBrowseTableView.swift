@@ -60,7 +60,7 @@
         @State private var width = CGFloat.infinity
 
         var body: some View {
-            let columns = MacBrowseTableColumns(width: width)
+            let columns = BrowseTableColumns(width: width)
             Table(of: FileItem.self, selection: $selection, sortOrder: sortOrder) {
                 TableColumn(L10n.Sort.name, value: \.name) { item in
                     MacBrowseNameCell(
@@ -76,11 +76,11 @@
                         onRenameCommit: onRenameCommit,
                         onRenameCancel: onRenameCancel
                     )
-                    .macBoardTableCell()
+                    .boardTableCell()
                     .opacity(opacity(for: item))
-                    .macRowTag(item.id)
+                    .rowTag(item.id)
                 }
-                .width(min: MacBrowseTableMetrics.nameColumnCompactWidth)
+                .width(min: BrowseTableMetrics.nameColumnCompactWidth)
                 if columns.showsDate {
                     TableColumn(L10n.Sort.dateModified, value: \.dateModified) { item in
                         secondaryText(isPersonalSpace(item) || !item.hasKnownDate
@@ -88,7 +88,7 @@
                             : dateFormat.tableString(from: item.dateModified, now: .now))
                             .opacity(opacity(for: item))
                     }
-                    .width(MacBrowseTableMetrics.dateColumnWidth)
+                    .width(BrowseTableMetrics.dateColumnWidth)
                 }
                 if columns.showsSize {
                     TableColumn(L10n.Sort.size, value: \.size) { item in
@@ -96,14 +96,14 @@
                             .monospacedDigit()
                             .opacity(opacity(for: item))
                     }
-                    .width(MacBrowseTableMetrics.sizeColumnWidth)
+                    .width(BrowseTableMetrics.sizeColumnWidth)
                 }
                 if columns.showsKind {
                     TableColumn(L10n.Sort.kind, value: \.kind) { item in
                         secondaryText(item.isDirectory ? L10n.FileInfo.navigationTitleFolder : item.kind.uppercased())
                             .opacity(opacity(for: item))
                     }
-                    .width(MacBrowseTableMetrics.kindColumnWidth)
+                    .width(BrowseTableMetrics.kindColumnWidth)
                 }
             } rows: {
                 if let personalSpace {
@@ -182,9 +182,9 @@
                     onScrolled: onScrollTargetShown
                 )
             }
-            .macBoardTable(showsHeaders: !items.isEmpty || personalSpace != nil)
+            .boardTable(showsHeaders: !items.isEmpty || personalSpace != nil)
             .backgroundGradient()
-            .macBrowseTableWidth($width)
+            .measuredTableWidth($width)
             // The table's scroll view otherwise draws its header material up under the pinned title.
             .clipped()
             .focused($isFocused)
@@ -204,7 +204,7 @@
             }
             // Finder's ⌘↓ opens the selection. A key equivalent, since the table takes arrow
             // keys before `onKeyPress` sees them; live only while the table has focus.
-            .macOpenShortcut(isEnabled: isFocused) {
+            .openShortcut(isEnabled: isFocused) {
                 if selection.count == 1 {
                     keyboardActions.open()
                 }
@@ -226,7 +226,7 @@
         }
 
         private func opacity(for item: FileItem) -> Double {
-            cutItemIDs.contains(item.id) ? MacBrowseTableMetrics.cutRowOpacity : 1
+            cutItemIDs.contains(item.id) ? BrowseTableMetrics.cutRowOpacity : 1
         }
 
         private var dateFormat: DateDisplayFormat {

@@ -8,8 +8,9 @@ import SwiftUI
 /// whole folder. Used on iPhone, iPad and the Mac.
 struct TrashFolderView: View {
     @Bindable var store: StoreOf<TrashFolderFeature>
-    #if os(macOS)
-        @Environment(\.dismiss) private var dismiss
+    @Environment(\.dismiss) private var dismiss
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
     #endif
 
     var body: some View {
@@ -17,11 +18,22 @@ struct TrashFolderView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .backgroundGradient()
         #if os(macOS)
-            .safeAreaInset(edge: .top, spacing: .zero) { macHeader }
+            .safeAreaInset(edge: .top, spacing: .zero) { paneHeader }
             .navigationBarBackButtonHidden()
         #else
+            .safeAreaInset(edge: .top, spacing: .zero) {
+                if isRegularLayout {
+                    paneHeader
+                }
+            }
             .navigationTitle(store.title)
-            .toolbar { toolbar }
+            .toolbar {
+                if !isRegularLayout {
+                    toolbar
+                }
+            }
+            .toolbar(isRegularLayout ? .hidden : .automatic, for: .navigationBar)
+            .navigationBarBackButtonHidden(isRegularLayout)
         #endif
             // Its own: the trash list's chrome above it would show or hide these circles with the list's.
             .selectModeChrome(isSelecting: store.isSelecting)
@@ -40,16 +52,20 @@ struct TrashFolderView: View {
             EmptyStateView(icon: IconKit.folder, message: L10n.Trash.folderEmpty)
         } loaded: {
             #if os(macOS)
-                MacTrashFolderTable(store: store)
+                TrashFolderTable(store: store)
             #elseif os(iOS)
                 let entries = store.entries
-                DSGroupedList {
-                    ForEach(entries) { entry in
-                        row(entry, isFirst: entry.id == entries.first?.id, isLast: entry.id == entries.last?.id)
+                if isRegularLayout {
+                    TrashFolderTable(store: store)
+                } else {
+                    DSGroupedList {
+                        ForEach(entries) { entry in
+                            row(entry, isFirst: entry.id == entries.first?.id, isLast: entry.id == entries.last?.id)
+                        }
                     }
+                    .listStyle(.insetGrouped)
+                    .scrollContentBackground(.hidden)
                 }
-                .listStyle(.insetGrouped)
-                .scrollContentBackground(.hidden)
             #endif
         }
     }
@@ -95,29 +111,27 @@ struct TrashFolderView: View {
         }
     #endif
 
-    #if os(macOS)
-        private static let trashListCrumb = PathCrumb(title: L10n.Trash.title, path: "/")
+    private static let trashListCrumb = PathCrumb(title: L10n.Trash.title, path: "/")
 
-        private var macHeader: some View {
-            MacPaneHeader(
-                title: store.title,
-                crumbs: [Self.trashListCrumb] + store.crumbs,
-                onCrumbTapped: { crumb in
-                    if crumb == Self.trashListCrumb {
-                        dismiss()
-                    } else {
-                        store.send(.crumbTapped(path: crumb.path))
-                    }
-                },
-                inset: MacPaneInset.sectionHeader,
-                bottom: MacPaneInset.listGap
-            ) {
-                Button(L10n.Trash.restoreFolder) { store.send(.restoreFolderTapped) }
-                    .buttonStyle(.macDS(.secondary))
-                    .disabled(store.restore.isRestoring)
-            }
+    private var paneHeader: some View {
+        PaneHeader(
+            title: store.title,
+            crumbs: [Self.trashListCrumb] + store.crumbs,
+            onCrumbTapped: { crumb in
+                if crumb == Self.trashListCrumb {
+                    dismiss()
+                } else {
+                    store.send(.crumbTapped(path: crumb.path))
+                }
+            },
+            inset: PaneInset.sectionHeader,
+            bottom: PaneInset.listGap
+        ) {
+            Button(L10n.Trash.restoreFolder) { store.send(.restoreFolderTapped) }
+                .buttonStyle(.macDS(.secondary))
+                .disabled(store.restore.isRestoring)
         }
-    #endif
+    }
 
     #if os(iOS)
         @ToolbarContentBuilder

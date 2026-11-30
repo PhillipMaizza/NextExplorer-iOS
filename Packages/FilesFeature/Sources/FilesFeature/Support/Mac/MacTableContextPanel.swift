@@ -45,17 +45,6 @@
         ) -> some View {
             modifier(MacTableContextPanel(selection: selection, ignoredIDs: ignoredIDs, menu: menu))
         }
-
-        func macTableContextMenu<ID: Hashable>(
-            selection: Set<ID>,
-            @ViewBuilder menu: @escaping (Set<ID>) -> some View,
-            primaryAction: @escaping (Set<ID>) -> Void
-        ) -> some View {
-            contextMenu(forSelectionType: ID.self) { menu($0).labelStyle(.titleAndIcon) } primaryAction: {
-                primaryAction($0)
-            }
-            .macTableContextPanel(selection: selection, menu: menu)
-        }
     }
 
     private struct MacTableRightClickCatcher: NSViewRepresentable {
@@ -191,7 +180,7 @@
     }
 
     extension View {
-        func macRowTag(_ id: some Hashable) -> some View {
+        func rowTag(_ id: some Hashable) -> some View {
             background(MacRowTag(id: AnyHashable(id)))
         }
     }

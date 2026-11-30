@@ -23,7 +23,7 @@
             case received
         }
 
-        private let fit: MacTableColumnFit<Column>
+        private let fit: TableColumnFit<Column>
 
         init(width: CGFloat, isByMe: Bool) {
             let byPriority: [(Column, CGFloat)] = isByMe
@@ -38,9 +38,9 @@
                     (.expires, Metrics.dateColumnWidth),
                     (.received, Metrics.dateColumnWidth),
                 ]
-            fit = MacTableColumnFit(
+            fit = TableColumnFit(
                 width: width,
-                nameWidth: MacBrowseTableMetrics.nameColumnMinWidth,
+                nameWidth: BrowseTableMetrics.nameColumnMinWidth,
                 spacing: DSTableMetrics.columnSpacing,
                 byPriority: byPriority
             )
@@ -127,8 +127,8 @@
                 }
                 .sorted(using: sortOrder)
             table(rows)
-                .macBoardTable(showsHeaders: !rows.isEmpty)
-                .macBrowseTableWidth($width)
+                .boardTable(showsHeaders: !rows.isEmpty)
+                .measuredTableWidth($width)
                 // The table's scroll view otherwise draws its header material up under the pinned title.
                 .clipped()
                 .allowsHitTesting(!isLoading)
@@ -195,7 +195,7 @@
                     Table(rows, selection: $selection, sortOrder: $sortOrder) { columns }
                 }
             }
-            .macTableContextMenu(selection: selection) { ids in
+            .tableContextMenu(selection: selection) { ids in
                 if let share = ownShare(for: ids, in: rows) {
                     MacSharedRowMenu(share: share, store: store, onToast: onToast)
                 } else if let share = receivedShare(for: ids, in: rows) {
@@ -204,7 +204,7 @@
             } primaryAction: { ids in
                 open(ids, in: rows)
             }
-            .macOpenShortcut(isEnabled: isFocused) { open(selection, in: rows) }
+            .openShortcut(isEnabled: isFocused) { open(selection, in: rows) }
             // Escape deselects, which closes the inspector.
             .onExitCommand {
                 if store.editPopover != nil {
@@ -226,12 +226,12 @@
                     onNeedsSize: { store.send(.shareFileNeeded(row.item.shares[0])) },
                     isExpired: !isLoading && isExpired(row)
                 )
-                .macBoardTableCell()
+                .boardTableCell()
                 .modifier(MacSharedPlaceholderCell(isActive: isLoading))
                 .opacity(opacity(for: row))
-                .macRowTag(row.id)
+                .rowTag(row.id)
             }
-            .width(min: MacBrowseTableMetrics.nameColumnCompactWidth)
+            .width(min: BrowseTableMetrics.nameColumnCompactWidth)
             if shown.shows(.audience) {
                 TableColumn(L10n.Shared.metaSharedWith, value: \.recipientCount) { row in
                     SharedAudienceBadgeRow(badges: badges(for: row), ringColor: Color.backgroundPrimary)

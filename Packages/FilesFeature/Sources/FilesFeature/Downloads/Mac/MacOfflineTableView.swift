@@ -90,13 +90,13 @@
         @State private var width: CGFloat = .zero
         @Dependency(\.offlineFileStore) private var offlineFileStore
 
-        private var columns: MacTableColumnFit<Column> {
-            MacTableColumnFit(
+        private var columns: TableColumnFit<Column> {
+            TableColumnFit(
                 width: width,
-                nameWidth: MacBrowseTableMetrics.nameColumnMinWidth,
+                nameWidth: BrowseTableMetrics.nameColumnMinWidth,
                 spacing: DSTableMetrics.columnSpacing,
                 byPriority: [
-                    (.size, MacBrowseTableMetrics.sizeColumnWidth),
+                    (.size, BrowseTableMetrics.sizeColumnWidth),
                     (.location, Metrics.locationColumnMinWidth),
                 ]
             )
@@ -112,12 +112,12 @@
                 TableColumn(L10n.Sort.name, value: \.sortName) { row in
                     HStack(spacing: .space8) {
                         icon(for: row)
-                        MacFileNameText(name: row.sortName, isDirectory: row.pinned?.root.isDirectory == true)
+                        FileNameText(name: row.sortName, isDirectory: row.pinned?.root.isDirectory == true)
                         if row.pinned != nil {
-                            MacTableFolderIcon(
+                            TableFolderIcon(
                                 image: MenuIcon.keepOffline.image,
                                 tint: Color.accent,
-                                size: MacBrowseTableMetrics.badgeSize
+                                size: BrowseTableMetrics.badgeSize
                             )
                             .accessibilityLabel(L10n.Offline.badgeAvailable)
                             if let title = OfflineSyncState(phase: phase).title {
@@ -125,10 +125,10 @@
                             }
                         }
                     }
-                    .macBoardTableCell()
-                    .macRowTag(row.id)
+                    .boardTableCell()
+                    .rowTag(row.id)
                 }
-                .width(min: MacBrowseTableMetrics.nameColumnMinWidth)
+                .width(min: BrowseTableMetrics.nameColumnMinWidth)
                 if columns.shows(.location) {
                     TableColumn(L10n.FileInfo.rowLocation) { row in
                         Text(location(of: row))
@@ -144,17 +144,17 @@
                             .foregroundStyle(.secondary)
                             .monospacedDigit()
                     }
-                    .width(MacBrowseTableMetrics.sizeColumnWidth)
+                    .width(BrowseTableMetrics.sizeColumnWidth)
                 }
             }
-            .macTableContextMenu(selection: selection) { ids in
+            .tableContextMenu(selection: selection) { ids in
                 menu(for: ids)
             } primaryAction: { ids in
                 open(ids, in: rows)
             }
-            .macOpenShortcut(isEnabled: isFocused) { open(selection, in: rows) }
-            .macBoardTable(showsHeaders: !rows.isEmpty)
-            .macBrowseTableWidth($width)
+            .openShortcut(isEnabled: isFocused) { open(selection, in: rows) }
+            .boardTable(showsHeaders: !rows.isEmpty)
+            .measuredTableWidth($width)
             // The table's scroll view otherwise draws its header material up under the pinned title.
             .clipped()
             .focused($isFocused)
@@ -206,12 +206,12 @@
                     if let favorite = favorites.first(where: { $0.path == usage.root.path }) {
                         MacFavoriteTile(favorite: favorite)
                     } else {
-                        MacItemTile(kind: usage.kind, isDirectory: true, size: MacBrowseTableMetrics.tileSize)
+                        ItemTile(kind: usage.kind, isDirectory: true, size: BrowseTableMetrics.tileSize)
                     }
                 case let .pinned(usage):
-                    MacItemTile(kind: usage.kind, isDirectory: false, size: MacBrowseTableMetrics.tileSize)
+                    ItemTile(kind: usage.kind, isDirectory: false, size: BrowseTableMetrics.tileSize)
                 case let .saved(download):
-                    MacItemTile(name: download.fileName, isDirectory: false)
+                    ItemTile(name: download.fileName, isDirectory: false)
                 }
             }
             .accessibilityHidden(true)

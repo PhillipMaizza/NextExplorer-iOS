@@ -1,0 +1,248 @@
+#if os(iOS)
+    import DesignSystem
+    import SwiftUI
+
+    enum RegularTableMetrics {
+        static let columnSpacing: CGFloat = .space24
+        static let rowInset: CGFloat = .space8
+    }
+
+    private enum Metrics {
+        static let columnSpacing = RegularTableMetrics.columnSpacing
+        static let rowInset = RegularTableMetrics.rowInset
+        static let headerHeight: CGFloat = .size40
+        static let dividerHeight: CGFloat = .space16
+        static let sortGlyph: CGFloat = .iconXSmall
+        static let rowShape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
+    }
+
+    enum RegularTableWidth: Equatable {
+        case fixed(CGFloat)
+        case flexible(min: CGFloat)
+
+        var minimum: CGFloat {
+            switch self {
+            case let .fixed(width), let .flexible(min: width): width
+            }
+        }
+    }
+
+    struct RegularTableColumn<ID: Hashable>: Identifiable {
+        let id: ID
+        let title: String
+        let width: RegularTableWidth
+        var isSortable = false
+    }
+
+    struct TableColumnsLayout: Layout {
+        let widths: [RegularTableWidth]
+        let spacing: CGFloat
+
+        func resolvedWidths(in total: CGFloat) -> [CGFloat] {
+            let gaps = spacing * CGFloat(max(widths.count - 1, 0))
+            let minimums = widths.reduce(CGFloat.zero) { $0 + $1.minimum }
+            let flexibleMinimums = widths.reduce(CGFloat.zero) { sum, width in
+                if case let .flexible(min) = width {
+                    sum + min
+                } else {
+                    sum
+                }
+            }
+            let extra = max(.zero, total - gaps - minimums)
+            return widths.map { width in
+                switch width {
+                case let .fixed(value): value
+                case let .flexible(min): min + (flexibleMinimums > .zero ? extra * min / flexibleMinimums : .zero)
+                }
+            }
+        }
+
+        func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache _: inout ()) -> CGSize {
+            let total = proposal.width ?? widths.reduce(CGFloat.zero) { $0 + $1.minimum }
+            let resolved = resolvedWidths(in: total)
+            let height = zip(subviews, resolved).reduce(CGFloat.zero) { tallest, pair in
+                max(tallest, pair.0.sizeThatFits(ProposedViewSize(width: pair.1, height: proposal.height)).height)
+            }
+            return CGSize(width: total, height: height)
+        }
+
+        func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) {
+            var x = bounds.minX
+            for (subview, width) in zip(subviews, resolvedWidths(in: bounds.width)) {
+                subview.place(
+                    at: CGPoint(x: x, y: bounds.midY),
+                    anchor: .leading,
+                    proposal: ProposedViewSize(width: width, height: bounds.height)
+                )
+                x += width + spacing
+            }
+        }
+    }
+
+    struct RegularTable<Item: Identifiable, Column: Hashable, Cell: View, Menu: View, Swipes: View>: View {
+        let items: [Item]
+        let columns: [RegularTableColumn<Column>]
+        var sortedColumn: Column?
+        var isAscending = true
+        var onSort: (Column) -> Void = { _ in }
+        let onOpen: (Item) -> Void
+        @ViewBuilder let cell: (Column, Item) -> Cell
+        @ViewBuilder let menu: (Item) -> Menu
+        @ViewBuilder let swipeActions: (Item) -> Swipes
+
+        private var layout: TableColumnsLayout {
+            TableColumnsLayout(widths: columns.map(\.width), spacing: Metrics.columnSpacing)
+        }
+
+        var body: some View {
+            List {
+                ForEach(items) { item in
+                    Button { onOpen(item) } label: {
+                        layout {
+                            ForEach(columns) { column in
+                                cell(column.id, item)
+                                    .lineLimit(1)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                        }
+                        .frame(minHeight: BoardTableMetrics.rowHeight)
+                        .padding(.horizontal, Metrics.rowInset)
+                        .contentShape(Metrics.rowShape)
+                    }
+                    .buttonStyle(RegularTableRowStyle())
+                    .contextMenu { menu(item).labelStyle(.titleAndIcon) }
+                    .swipeActions(edge: .trailing) { swipeActions(item) }
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                    .listRowSeparatorTint(Color.macLine)
+                    .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] + Metrics.rowInset }
+                }
+            }
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+            .tint(Color.macChromeText)
+            .environment(\.defaultMinListRowHeight, .zero)
+            .safeAreaInset(edge: .top, spacing: .zero) { header }
+        }
+
+        private var header: some View {
+            layout {
+                ForEach(Array(columns.enumerated()), id: \.element.id) { index, column in
+                    headerCell(column)
+                        .overlay(alignment: .leading) {
+                            if index > 0 {
+                                Rectangle()
+                                    .fill(Color.macLine)
+                                    .frame(width: .borderWidthHairline, height: Metrics.dividerHeight)
+                                    .padding(.leading, -Metrics.columnSpacing / 2)
+                                    .accessibilityHidden(true)
+                            }
+                        }
+                }
+            }
+            .padding(.horizontal, Metrics.rowInset)
+            .frame(height: Metrics.headerHeight)
+            .overlay(alignment: .bottom) {
+                Rectangle()
+                    .fill(Color.macLine)
+                    .frame(height: .borderWidthHairline)
+            }
+            .background(Color.macCard)
+        }
+
+        @ViewBuilder
+        private func headerCell(_ column: RegularTableColumn<Column>) -> some View {
+            let isSorted = column.id == sortedColumn
+            let label = HStack(spacing: .space4) {
+                Text(column.title)
+                    .type(.body2(isSorted ? .semibold : .regular))
+                    .foregroundStyle(Color.macChromeText)
+                    .lineLimit(1)
+                Spacer(minLength: .zero)
+                if isSorted {
+                    (isAscending ? IconKit.chevronUp : IconKit.chevronDown)
+                        .iconFrame(Metrics.sortGlyph)
+                        .foregroundStyle(Color.macChromeSecondary)
+                        .accessibilityHidden(true)
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .contentShape(Rectangle())
+            if column.isSortable {
+                Button { onSort(column.id) } label: { label }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(isSorted ? [.isHeader, .isSelected] : .isHeader)
+            } else {
+                label
+                    .accessibilityAddTraits(.isHeader)
+            }
+        }
+    }
+
+    private struct RegularTableRowStyle: ButtonStyle {
+        func makeBody(configuration: Configuration) -> some View {
+            configuration.label
+                .foregroundStyle(Color.macChromeText)
+                .background(
+                    Metrics.rowShape
+                        .fill(configuration.isPressed ? Color.macRow : .clear)
+                )
+        }
+    }
+
+    private struct PreviewRow: Identifiable {
+        let id: Int
+        let name: String
+        let place: String
+        let size: String
+    }
+
+    private enum PreviewColumn: Hashable {
+        case name, place, size
+    }
+
+    private let previewRows = [
+        PreviewRow(id: 1, name: "Old Photos", place: "Photos", size: "--"),
+        PreviewRow(id: 2, name: "Shared Plan.pdf", place: "Documents", size: "410 KB"),
+        PreviewRow(id: 3, name: "Archive 2019.zip", place: "Volume unavailable", size: "83,9 MB"),
+    ]
+
+    private func previewTable(rows: [PreviewRow], isAscending: Bool) -> some View {
+        RegularTable(
+            items: rows,
+            columns: [
+                RegularTableColumn(id: PreviewColumn.name, title: "Name", width: .flexible(min: 200), isSortable: true),
+                RegularTableColumn(id: PreviewColumn.place, title: "Location", width: .flexible(min: 140)),
+                RegularTableColumn(id: PreviewColumn.size, title: "Size", width: .fixed(80), isSortable: true),
+            ],
+            sortedColumn: PreviewColumn.name,
+            isAscending: isAscending,
+            onOpen: { _ in }
+        ) { column, row in
+            switch column {
+            case .name: Text(verbatim: row.name)
+            case .place: Text(verbatim: row.place).foregroundStyle(Color.macChromeSecondary)
+            case .size: Text(verbatim: row.size).foregroundStyle(Color.macChromeSecondary)
+            }
+        } menu: { _ in
+            Button(action: {}) { Text(verbatim: "Restore") }
+        } swipeActions: { _ in
+            Button(action: {}) { Text(verbatim: "Restore") }
+        }
+        .frame(width: 700, height: 300)
+        .background(Color.macCard)
+    }
+
+    #Preview("Table") {
+        previewTable(rows: previewRows, isAscending: true)
+    }
+
+    #Preview("Table, descending, dark") {
+        previewTable(rows: previewRows, isAscending: false)
+            .preferredColorScheme(.dark)
+    }
+
+    #Preview("Table, empty") {
+        previewTable(rows: [], isAscending: true)
+    }
+#endif

@@ -7,11 +7,11 @@
         let item: FileItem
         var serverURL: URL?
         var glyph = IconKit.folderFill
-        var size: CGFloat = MacBrowseTableMetrics.tileSize
+        var size: CGFloat = BrowseTableMetrics.tileSize
         var shouldShowPlayBadge = true
 
         private var radius: CGFloat {
-            MacBrowseTableMetrics.tileRadius * size / MacBrowseTableMetrics.tileSize
+            BrowseTableMetrics.tileRadius * size / BrowseTableMetrics.tileSize
         }
 
         var body: some View {
@@ -23,7 +23,7 @@
                     fallbackIcon: IconKit.document,
                     fallbackKind: item.kind,
                     iconTint: Color.secondaryDS,
-                    maxPixelDimension: MacBrowseTableMetrics.thumbnailMaxPixels,
+                    maxPixelDimension: BrowseTableMetrics.thumbnailMaxPixels,
                     fileSize: item.size,
                     modified: item.dateModified,
                     fill: .crop
@@ -36,20 +36,20 @@
                             .resizable()
                             .scaledToFit()
                             .frame(
-                                width: MacBrowseTableMetrics.playGlyphSize,
-                                height: MacBrowseTableMetrics.playGlyphSize
+                                width: BrowseTableMetrics.playGlyphSize,
+                                height: BrowseTableMetrics.playGlyphSize
                             )
                             .foregroundStyle(.white)
-                            .shadow(radius: MacBrowseTableMetrics.playGlyphShadow)
+                            .shadow(radius: BrowseTableMetrics.playGlyphShadow)
                     }
                 }
             } else if let serverURL, DocumentThumbnailStore.isEligible(item) {
                 DocumentThumbnailImage(serverURL: serverURL, item: item) {
-                    MacItemTile(kind: item.kind, isDirectory: false, size: size)
+                    ItemTile(kind: item.kind, isDirectory: false, size: size)
                 }
                 .frame(width: size, height: size)
             } else {
-                MacItemTile(
+                ItemTile(
                     kind: item.kind,
                     isDirectory: item.isDirectory,
                     size: size,

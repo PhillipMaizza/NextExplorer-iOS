@@ -50,8 +50,8 @@
         }
 
         var body: some View {
-            HStack(spacing: MacToolbarMetrics.gap) {
-                HStack(spacing: MacToolbarMetrics.gap) {
+            HStack(spacing: ToolbarMetrics.gap) {
+                HStack(spacing: ToolbarMetrics.gap) {
                     button(IconKit.macToolbarSidebar, label: L10n.Menu.toggleSidebar, action: toggleSidebar)
                     button(IconKit.macToolbarBack, label: L10n.Common.back) { store.send(.backRequested) }
                         .disabled(!store.canGoBack)
@@ -69,14 +69,14 @@
                 .animation(DSMotion.controlMorph, value: refresh != nil)
                 .padding(.leading, max(.zero, sidebarWidth - leadingInset))
                 .animation(DSMotion.controlMorph, value: isSidebarCompact)
-                MacTopBarSearch(
+                TopBarSearch(
                     text: searchText,
                     prompt: searchPrompt
                 ) { store.send(.spotlightOpened) }
-                HStack(spacing: MacToolbarMetrics.gap) {
+                HStack(spacing: ToolbarMetrics.gap) {
                     if isDownloadsButtonVisible {
                         MacTransferActivityButton(store: store)
-                            .buttonStyle(.macToolbarCircle)
+                            .buttonStyle(.toolbarCircle)
                             .macTransferButtonAnchor(.downloads)
                             .transition(MacWindowActions.buttonTransition)
                     }
@@ -118,8 +118,8 @@
         }
 
         private func button(_ icon: Image, label: String, action: @escaping () -> Void) -> some View {
-            Button(action: action) { icon.macToolbarGlyph() }
-                .buttonStyle(.macToolbarCircle)
+            Button(action: action) { icon.toolbarGlyph() }
+                .buttonStyle(.toolbarCircle)
                 .accessibilityLabelWithTooltip(label)
         }
     }
@@ -130,7 +130,7 @@
                 serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
                 user: User.preview
             )) { MainTabFeature() },
-            sidebarWidth: MacSidebarWidth.ideal,
+            sidebarWidth: SidebarWidth.ideal,
             toggleSidebar: {},
             refresh: RefreshScreenAction(isRefreshing: false) {},
             searchText: .constant(""),

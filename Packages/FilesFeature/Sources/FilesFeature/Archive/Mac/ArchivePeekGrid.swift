@@ -52,7 +52,7 @@
                                 .iconFrame(.iconMedium)
                                 .foregroundStyle(Color.secondaryText)
                         } else {
-                            MacItemTile(kind: entry.kind, isDirectory: entry.isDirectory, size: MacPeekMetrics.iconSize)
+                            ItemTile(kind: entry.kind, isDirectory: entry.isDirectory, size: MacPeekMetrics.iconSize)
                         }
                     }
                     .clipShape(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))

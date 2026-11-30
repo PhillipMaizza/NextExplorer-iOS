@@ -12,7 +12,7 @@
     struct MacMainShell: View {
         let store: StoreOf<MainTabFeature>
         @AppStorage(AppStorageKeys.macSidebarCompact) private var isSidebarCompact = false
-        @AppStorage(AppStorageKeys.macSidebarWidth) private var expandedWidth = Double(MacSidebarWidth.ideal)
+        @AppStorage(AppStorageKeys.macSidebarWidth) private var expandedWidth = Double(SidebarWidth.ideal)
         @State private var dragStartWidth: CGFloat?
         @State private var liveWidth: CGFloat?
         @State private var isAccountPanelShown = false
@@ -32,11 +32,11 @@
         }
 
         private var sidebarWidth: CGFloat {
-            isRailShown ? MacSidebarRail.width : liveWidth ?? expandedWidth
+            isRailShown ? SidebarRail.width : liveWidth ?? expandedWidth
         }
 
         private var detailInset: CGFloat {
-            isSidebarCompact || isSqueezedToRail ? MacSidebarRail.width : liveWidth ?? expandedWidth
+            isSidebarCompact || isSqueezedToRail ? SidebarRail.width : liveWidth ?? expandedWidth
         }
 
         var body: some View {
@@ -45,7 +45,7 @@
                     .environment(\.isSplitViewDetail, true)
                     .padding(.leading, detailInset)
                 MainTabSidebar(store: store)
-                    .environment(\.isMacSidebarRail, isRailShown)
+                    .environment(\.isSidebarRail, isRailShown)
                     .environment(\.isMacAccountPanelShown, $isAccountPanelShown)
                     .frame(width: sidebarWidth)
                     .frame(maxHeight: .infinity)
@@ -114,7 +114,7 @@
                         isAccountPanelShown = false
                     }
                     .padding(MacAccountPanel.padding(isRail: isRailShown))
-                    .transition(.scale(scale: MacSidebarWidth.panelAppearScale, anchor: .bottomLeading)
+                    .transition(.scale(scale: SidebarWidth.panelAppearScale, anchor: .bottomLeading)
                         .combined(with: .opacity))
                 }
             }
@@ -123,7 +123,7 @@
 
         private var resizeHandle: some View {
             Color.clear
-                .frame(width: MacSidebarWidth.handle)
+                .frame(width: SidebarWidth.handle)
                 .contentShape(Rectangle())
                 .pointerStyle(.columnResize)
                 .gesture(
@@ -145,7 +145,7 @@
         }
 
         private func resize(to proposed: CGFloat) {
-            let collapses = proposed < MacSidebarWidth.collapseThreshold
+            let collapses = proposed < SidebarWidth.collapseThreshold
             if collapses != isSidebarCompact {
                 isSidebarCompact = collapses
             }
@@ -153,7 +153,7 @@
                 var transaction = Transaction()
                 transaction.disablesAnimations = true
                 withTransaction(transaction) {
-                    liveWidth = min(max(proposed, MacSidebarWidth.min), MacSidebarWidth.max)
+                    liveWidth = min(max(proposed, SidebarWidth.min), SidebarWidth.max)
                 }
             }
         }
@@ -179,14 +179,5 @@
             $0.filesClient = .previewValue
         })
         .frame(width: 1100, height: 700)
-    }
-
-    enum MacSidebarWidth {
-        static let min: CGFloat = 220
-        static let ideal: CGFloat = 280
-        static let max: CGFloat = 360
-        static let handle: CGFloat = .space8
-        static let collapseThreshold: CGFloat = (MacSidebarRail.width + min) / 2
-        static let panelAppearScale: CGFloat = 0.96
     }
 #endif

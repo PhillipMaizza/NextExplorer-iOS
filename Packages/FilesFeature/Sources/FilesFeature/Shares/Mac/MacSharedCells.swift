@@ -22,13 +22,13 @@
         var body: some View {
             HStack(spacing: .space8) {
                 if let share = row.child {
-                    MacTableFolderIcon(
+                    TableFolderIcon(
                         image: share.audienceIcon,
                         tint: Color.secondaryDS,
                         isFilled: false,
                         size: Metrics.audienceGlyphSize
                     )
-                    .frame(width: MacBrowseTableMetrics.iconSize)
+                    .frame(width: BrowseTableMetrics.iconSize)
                     .accessibilityHidden(true)
                     Text(share.audienceTitle)
                         .fontWeight(.medium)
@@ -60,7 +60,7 @@
                     onNeedsSize: onNeedsSize
                 )
             } else {
-                MacItemTile(name: row.item.name, isDirectory: row.item.shares[0].isDirectory)
+                ItemTile(name: row.item.name, isDirectory: row.item.shares[0].isDirectory)
             }
         }
     }

@@ -87,7 +87,7 @@
 
         private func fileRow(_ file: PickedFile) -> some View {
             HStack(spacing: .space8) {
-                MacItemTile(
+                ItemTile(
                     kind: (file.fileName as NSString).pathExtension.lowercased(),
                     isDirectory: false,
                     size: Metrics.tileSize

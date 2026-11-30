@@ -53,14 +53,6 @@ public struct MainTabView: View {
     /// narrow multitasking) keeps the bottom tab bar. Gated on size class, never device idiom.
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var layoutSize = CGSize.zero
-    #if os(iOS)
-        /// Keep the sidebar open beside the detail in both orientations so the account header and
-        /// sections stay visible; the toolbar toggle still hides it on demand.
-        @State private var columnVisibility: NavigationSplitViewVisibility = .all
-        /// Where the sidebar ends, so the path bar floating over the split view keeps to the detail
-        /// column. The detail's own size is not reported again after a rotation; the sidebar's is.
-        @State private var sidebarTrailingEdge: CGFloat = 0
-    #endif
 
     public init(store: StoreOf<MainTabFeature>) {
         self.store = store
@@ -217,49 +209,9 @@ public struct MainTabView: View {
         #if os(macOS)
             MacMainShell(store: store)
         #else
-            perTabSplitView
+            RegularMainShell(store: store)
         #endif
     }
-
-    #if os(iOS)
-        @ViewBuilder
-        private var perTabSplitView: some View {
-            switch store.selectedTab {
-            case .browse:
-                split { BrowseTabView(store: store.scope(state: \.browse, action: \.browse)) }
-            case .favorites:
-                split { FavoritesView(store: store.scope(state: \.favorites, action: \.favorites)) }
-            case .shared:
-                split { SharedView(store: store.scope(state: \.shared, action: \.shared)) }
-            case .downloads:
-                split { OfflineTabView(
-                    store: store.scope(state: \.downloads, action: \.downloads),
-                    offlineStore: store.scope(state: \.offlineManage, action: \.offlineManage),
-                    favorites: store.favorites.favorites
-                ) }
-            case .settings: split { SettingsView(store: store.scope(state: \.settings, action: \.settings)) }
-            case .trash: split { NavigationStack { TrashView(store: store.scope(state: \.trash, action: \.trash)) } }
-            }
-        }
-
-        private func split(@ViewBuilder detail: () -> some View) -> some View {
-            NavigationSplitView(columnVisibility: $columnVisibility) {
-                MainTabSidebar(store: store)
-            } detail: {
-                detail()
-                    .environment(\.isSplitViewDetail, true)
-                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minX } action: {
-                        sidebarTrailingEdge = $0
-                    }
-            }
-            .overlay(alignment: .bottom) {
-                SplitDetailBreadcrumb(store: store)
-                    .padding(.leading, columnVisibility == .detailOnly ? 0 : max(0, sidebarTrailingEdge))
-            }
-            .navigationSplitViewStyle(.balanced)
-            .platformAccentTint()
-        }
-    #endif
 
     private var tabs: some View {
         TabView(selection: Binding(

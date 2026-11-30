@@ -198,7 +198,7 @@ struct BrowseContentView: View {
             hasFinishedRefreshing.toggle()
         }
         #if os(macOS)
-        .macToolbarRefresh(onRefresh: { await store.send(.refreshButtonTapped).finish() }) {
+        .toolbarRefresh(onRefresh: { await store.send(.refreshButtonTapped).finish() }) {
             hasFinishedRefreshing.toggle()
         }
         .focusedSceneValue(

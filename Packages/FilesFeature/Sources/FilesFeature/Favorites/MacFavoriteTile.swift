@@ -8,7 +8,7 @@
 
         var body: some View {
             FolderTile(
-                size: MacBrowseTableMetrics.tileSize,
+                size: BrowseTableMetrics.tileSize,
                 glyph: FavoriteIcon.symbol(for: favorite.icon),
                 tint: FavoriteColor.resolve(favorite.color) ?? Color.accent
             )

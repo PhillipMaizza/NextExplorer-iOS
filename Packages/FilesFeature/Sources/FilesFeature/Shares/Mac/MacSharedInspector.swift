@@ -116,7 +116,7 @@
                     }
                 } else {
                     HStack(alignment: .center, spacing: .space16) {
-                        MacItemTile(name: item.name, isDirectory: item.shares[0].isDirectory, size: Metrics.tileSize)
+                        ItemTile(name: item.name, isDirectory: item.shares[0].isDirectory, size: Metrics.tileSize)
                             .opacity(item.isExpired ? Metrics.expiredOpacity : 1)
                         titles
                         shareButton

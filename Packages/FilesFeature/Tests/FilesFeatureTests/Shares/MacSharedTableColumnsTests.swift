@@ -23,9 +23,9 @@
 
         @Test
         func aNarrowTableKeepsTheNameAndDropsTheLeastUsefulColumnsFirst() {
-            let tooNarrow = MacSharedTableColumns(width: MacBrowseTableMetrics.nameColumnMinWidth, isByMe: true)
+            let tooNarrow = MacSharedTableColumns(width: BrowseTableMetrics.nameColumnMinWidth, isByMe: true)
             let expiresOnly = MacSharedTableColumns(
-                width: MacBrowseTableMetrics.nameColumnMinWidth + DSTableMetrics.columnSpacing + 130,
+                width: BrowseTableMetrics.nameColumnMinWidth + DSTableMetrics.columnSpacing + 130,
                 isByMe: true
             )
 

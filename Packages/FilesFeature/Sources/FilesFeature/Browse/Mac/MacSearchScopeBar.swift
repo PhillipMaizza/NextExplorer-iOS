@@ -32,7 +32,7 @@
                             .buttonStyle(MacScopeChipStyle(isSelected: selectedCategories.contains(category)))
                         }
                     }
-                    .padding(.horizontal, MacPaneInset.sectionHeader)
+                    .padding(.horizontal, PaneInset.sectionHeader)
                 }
                 .scrollClipDisabled()
                 .scrollStartOnResize()

@@ -78,10 +78,10 @@ struct SharedView: View {
 
             #if os(macOS)
                 MacSharedContent(store: store, onToast: { toastMessage = $0 }) {
-                    MacPaneHeader(
+                    PaneHeader(
                         title: L10n.Shared.navigationTitle,
-                        inset: MacPaneInset.sectionHeader,
-                        bottom: MacPaneInset.listGap
+                        inset: PaneInset.sectionHeader,
+                        bottom: PaneInset.listGap
                     ) {
                         MacSegmentedPicker(
                             L10n.Shared.navigationTitle,
@@ -114,7 +114,7 @@ struct SharedView: View {
                 )
             }
         #elseif os(macOS)
-            .focusedSceneValue(\.macSearchText, $store.searchQuery.sending(\.searchQueryChanged))
+            .focusedSceneValue(\.topBarSearchText, $store.searchQuery.sending(\.searchQueryChanged))
         #endif
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if case let .cached(fetchedAt) = store.dataSources[store.segment] ?? .live {
