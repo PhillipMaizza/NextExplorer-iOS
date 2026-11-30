@@ -10,8 +10,7 @@
         static let tileContentSpacing: CGFloat = .space4
         static let selectedFillOpacity: Double = .opacityWash
         static let indicatorSize: CGFloat = .size20
-        /// Glyphs are sized as type, not stretched into a square, so wide ones (people) keep their weight.
-        static let glyphPointSize: CGFloat = .iconSmall
+        static let glyphHeight: CGFloat = .iconSmall
         static let glyphColumn: CGFloat = .iconMedium
         static let rowSpacing: CGFloat = .space16
         static let textIndent: CGFloat = glyphColumn + rowSpacing
@@ -80,9 +79,10 @@
                 VStack(alignment: .leading, spacing: .space2) {
                     HStack(spacing: Constants.rowSpacing) {
                         icon
-                            .font(.system(size: Constants.glyphPointSize))
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: Constants.glyphColumn, height: Constants.glyphHeight)
                             .foregroundStyle(Color.tertiaryDS)
-                            .frame(width: Constants.glyphColumn)
                         Text(title).type(.body2(.semibold), style: .primaryOnSurface)
                         Spacer(minLength: .space8)
                         EditShareCheck(isSelected: isSelected)
@@ -140,7 +140,9 @@
                 VStack(alignment: .leading, spacing: Constants.tileContentSpacing) {
                     HStack {
                         icon
-                            .font(.system(size: Constants.glyphPointSize))
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: Constants.glyphColumn, height: Constants.glyphHeight)
                             .foregroundStyle(isSelected ? Color.accentText : Color.tertiaryDS)
                         Spacer(minLength: .space8)
                         EditShareCheck(isSelected: isSelected)

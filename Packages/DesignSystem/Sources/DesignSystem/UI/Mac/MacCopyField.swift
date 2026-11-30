@@ -31,7 +31,7 @@
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Button(action: onCopy) {
-                    IconKit.macCopy
+                    IconKit.copy
                         .resizable()
                         .scaledToFit()
                         .macSquare(.iconSmall)

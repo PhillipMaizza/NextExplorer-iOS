@@ -265,7 +265,7 @@ struct LoginCredentialsPage: View {
                     Button {
                         store.send(.togglePasswordVisibility)
                     } label: {
-                        (store.isPasswordVisible ? IconKit.macEyeSlash : IconKit.macEye)
+                        (store.isPasswordVisible ? IconKit.eyeSlash : IconKit.eye)
                             .resizable()
                             .scaledToFit()
                             .frame(width: .size20, height: .size20)

@@ -29,9 +29,9 @@ public struct MacNote: View {
     }
 
     public var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: .space8) {
+        HStack(alignment: .top, spacing: .space8) {
             icon
-                .type(.body3(.regular))
+                .iconFrame(.iconSmall)
                 .foregroundStyle(tint)
                 .accessibilityHidden(true)
             Text(text)

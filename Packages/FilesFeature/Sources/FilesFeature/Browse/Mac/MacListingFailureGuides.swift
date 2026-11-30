@@ -13,7 +13,7 @@
 
         var body: some View {
             EmptyGuide(title: L10n.EmptyGuide.folderMissingTitle) {
-                EmptyGuideTile(icon: IconKit.macFolder)
+                EmptyGuideTile(icon: IconKit.folder)
             } detail: {
                 Text(L10n.EmptyGuide.folderMissingBody)
                     .type(.body1(.regular), style: .secondary)
@@ -41,7 +41,7 @@
 
         var body: some View {
             EmptyGuide(title: L10n.EmptyGuide.serverProblemTitle) {
-                EmptyGuideTile(icon: IconKit.macWarning)
+                EmptyGuideTile(icon: IconKit.warning)
             } detail: {
                 Text(L10n.EmptyGuide.serverProblemBody)
                     .type(.body1(.regular), style: .secondary)

@@ -62,11 +62,11 @@
                 EmptyGuideTile(icon: IconKit.accessRules)
             } detail: {
                 EmptyGuideBullet(
-                    icon: IconKit.macLock,
+                    icon: IconKit.lock,
                     text: L10n.EmptyGuide.accessRulesReadOnly(L10n.AccessRules.permissionReadOnly)
                 )
                 EmptyGuideBullet(
-                    icon: IconKit.macEyeSlash,
+                    icon: IconKit.eyeSlash,
                     text: L10n.EmptyGuide.accessRulesHidden(L10n.AccessRules.permissionHidden)
                 )
                 Button(L10n.AccessRules.addRule) { store.send(.addRuleTapped, animation: DSMotion.listDiff) }

@@ -50,7 +50,8 @@
                 ScrollView {
                     MacFormRows {
                         languageRow(L10n.Language.systemDefault, code: "") {
-                            IconKit.web.foregroundStyle(Color.macChromeSecondary)
+                            IconKit.web.iconFrame(MacActionMenuMetrics.iconSize)
+                                .foregroundStyle(Color.macChromeSecondary)
                         }
                         ForEach(LocalizationOverride.supportedLanguages, id: \.self) { code in
                             languageRow(LocalizationOverride.displayName(for: code), code: code) {

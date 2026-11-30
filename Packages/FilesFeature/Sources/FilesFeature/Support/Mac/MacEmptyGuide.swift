@@ -115,11 +115,11 @@
 
             var icon: Image {
                 switch self {
-                case .open: IconKit.macOpen
+                case .open: IconKit.open
                 case .share: IconKit.macSidebarShared
-                case .offline: IconKit.macDownload
-                case .favorite: IconKit.macStar
-                case .delete: IconKit.macTrash
+                case .offline: IconKit.download
+                case .favorite: IconKit.star
+                case .delete: IconKit.delete
                 }
             }
         }
@@ -174,13 +174,13 @@
 
         var body: some View {
             EmptyGuide(title: L10n.EmptyGuide.readOnlyTitle) {
-                EmptyGuideTile(icon: IconKit.macLock)
+                EmptyGuideTile(icon: IconKit.lock)
             } detail: {
                 EmptyGuideBullet(
-                    icon: IconKit.macEye,
+                    icon: IconKit.eye,
                     text: canDownload ? L10n.EmptyGuide.readOnlyOpen : L10n.EmptyGuide.readOnlyOpenOnly
                 )
-                EmptyGuideBullet(icon: IconKit.macLock, text: L10n.EmptyGuide.readOnlyLocked)
+                EmptyGuideBullet(icon: IconKit.lock, text: L10n.EmptyGuide.readOnlyLocked)
                 HStack(spacing: .space8) {
                     if let enclosingFolder {
                         Button { enclosingFolder() } label: {
@@ -239,12 +239,12 @@
                 )
             case let .trash(retentionDays):
                 EmptyGuide(title: L10n.EmptyGuide.trashTitle) {
-                    EmptyGuideTile(icon: IconKit.macTrash)
+                    EmptyGuideTile(icon: IconKit.delete)
                 } detail: {
                     if let retentionDays {
-                        EmptyGuideBullet(icon: IconKit.macClock, text: L10n.Trash.subtitle(retentionDays))
+                        EmptyGuideBullet(icon: IconKit.time, text: L10n.Trash.subtitle(retentionDays))
                     }
-                    EmptyGuideBullet(icon: IconKit.macRestore, text: L10n.EmptyGuide.trashRestore)
+                    EmptyGuideBullet(icon: IconKit.restore, text: L10n.EmptyGuide.trashRestore)
                     EmptyGuideBullet(icon: IconKit.macSidebarShared, text: L10n.EmptyGuide.trashShareLinks)
                 }
             case .browseRootUnassigned:

@@ -176,6 +176,7 @@ import SwiftUI
                 if !account.isActive {
                     Button(action: onSignOut) {
                         IconKit.signOut
+                            .iconFrame(.iconSmall)
                             .foregroundStyle(Color.negativeText)
                             .frame(width: Metrics.signOutHitSize, height: Metrics.signOutHitSize)
                             .contentShape(Rectangle())

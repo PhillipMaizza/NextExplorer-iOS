@@ -15,6 +15,7 @@
 
         var body: some View {
             icon
+                .iconFrame(.iconSmall)
                 .foregroundStyle(Color.macChromeSecondary)
                 .frame(width: Metrics.bubble, height: Metrics.bubble)
                 .background(Circle().fill(Color.macSegment))
@@ -138,7 +139,7 @@
                     }
                     HStack(alignment: .firstTextBaseline, spacing: .space4) {
                         IconKit.info
-                            .imageScale(.small)
+                            .iconFrame(.iconXSmall)
                             .accessibilityHidden(true)
                         Text(choice.detail)
                             .fixedSize(horizontal: false, vertical: true)
@@ -158,11 +159,11 @@
             HStack(spacing: .space8) {
                 MacIconChip(icon: share.accessChoice.icon, tone: .gray, help: share.accessChoice.title)
                 if share.hasPassword {
-                    MacIconChip(icon: IconKit.macLock, tone: .amber, help: L10n.Common.password)
+                    MacIconChip(icon: IconKit.lock, tone: .amber, help: L10n.Common.password)
                 }
                 if let expiresAt = share.expiresAt {
                     let date = expiresAt.formatted(date: .abbreviated, time: time(for: expiresAt))
-                    MacChip(text: date, tone: .amber, icon: IconKit.macCalendar)
+                    MacChip(text: date, tone: .amber, icon: IconKit.calendar)
                         .help(L10n.ApiTokens.expires(date))
                 }
             }

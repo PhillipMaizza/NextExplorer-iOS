@@ -55,7 +55,8 @@
                     if !isByMe, let share, !isExpiredShare {
                         Button { onOpen(share) } label: {
                             Label { Text(L10n.Browse.open) } icon: {
-                                share.isDirectory ? IconKit.folder : IconKit.document
+                                (share.isDirectory ? IconKit.folder : IconKit.document)
+                                    .iconFrame(MacActionMenuMetrics.iconSize)
                             }
                             .frame(maxWidth: .infinity)
                         }
@@ -145,6 +146,7 @@
             if isByMe, let share, let url = URL(string: share.shareLink(serverURL: store.serverURL)) {
                 ShareLink(item: url) {
                     IconKit.share
+                        .iconFrame(.iconSmall)
                         .foregroundStyle(Color.primaryDS)
                         .frame(width: Metrics.shareButtonSize, height: Metrics.shareButtonSize)
                         .background(Circle().fill(Color.macRow))

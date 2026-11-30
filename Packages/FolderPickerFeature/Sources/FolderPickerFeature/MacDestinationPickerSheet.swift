@@ -152,7 +152,9 @@
             ) {
                 if store.purpose != .replaceFile {
                     Button { store.send(.newFolderTapped) } label: {
-                        Label { Text(L10n.Browse.newFolderTitle) } icon: { IconKit.macNewFolder }
+                        Label { Text(L10n.Browse.newFolderTitle) } icon: {
+                            IconKit.newFolder.iconFrame(MacActionMenuMetrics.iconSize)
+                        }
                     }
                     .buttonStyle(.macDS(.secondary, size: .small))
                     .disabled(!store.canCreateFolder)

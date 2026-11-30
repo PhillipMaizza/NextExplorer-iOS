@@ -38,9 +38,9 @@
 
         var panelIcon: Image {
             switch self {
-            case .share: MenuIcon.systemShare.panelImage
-            case .copy: MenuIcon.duplicate.panelImage
-            case .save: MenuIcon.download.panelImage
+            case .share: MenuIcon.systemShare.image
+            case .copy: MenuIcon.duplicate.image
+            case .save: MenuIcon.download.image
             }
         }
 

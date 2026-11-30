@@ -51,7 +51,7 @@
             )
             MacToggleOption(
                 L10n.CreateShare.versionsDownload,
-                icon: IconKit.macClock,
+                icon: IconKit.time,
                 isOn: permissions.canDownloadVersions
             )
             .disabled(!permissions.wrappedValue.showsVersions)

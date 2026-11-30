@@ -191,11 +191,13 @@
 
     @MainActor
     private func previewRow(_ item: FileItem, canMove: Bool, canUpload: Bool) -> some View {
-        Label { Text(item.name) } icon: { item.isDirectory ? IconKit.folderFill : IconKit.document }
-            .modifier(IOSRowDragDrop(
-                item: item, serverURL: PreviewFixture.serverURL, scope: PreviewFixture.scope,
-                canDropHere: true, canMove: canMove, canUpload: canUpload, selection: { [] }, onDrop: { _ in true }
-            ))
+        Label { Text(item.name) } icon: {
+            (item.isDirectory ? IconKit.folderFill : IconKit.document).iconFrame(.iconSmall)
+        }
+        .modifier(IOSRowDragDrop(
+            item: item, serverURL: PreviewFixture.serverURL, scope: PreviewFixture.scope,
+            canDropHere: true, canMove: canMove, canUpload: canUpload, selection: { [] }, onDrop: { _ in true }
+        ))
     }
 
     #Preview("Rows") {

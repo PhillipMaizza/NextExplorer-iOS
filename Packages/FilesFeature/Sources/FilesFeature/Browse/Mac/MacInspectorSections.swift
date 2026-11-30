@@ -73,7 +73,7 @@
                         }
                         Spacer(minLength: .zero)
                         MacIconButton(
-                            IconKit.macCopy,
+                            IconKit.copy,
                             label: L10n.Shared.copyLink,
                             size: .compact,
                             tint: .secondaryDS

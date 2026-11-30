@@ -37,11 +37,11 @@ enum SharePermissionSwitch: CaseIterable, Hashable {
     var icon: Image {
         #if os(macOS)
             switch self {
-            case .download: IconKit.macDownload
-            case .delete: IconKit.macTrash
-            case .createFolders: IconKit.macNewFolder
-            case .createFiles: IconKit.macNewFile
-            case .upload: IconKit.macUpload
+            case .download: IconKit.download
+            case .delete: IconKit.delete
+            case .createFolders: IconKit.newFolder
+            case .createFiles: IconKit.newFile
+            case .upload: IconKit.upload
             }
         #else
             switch self {
@@ -83,16 +83,16 @@ extension ShareAccessChoice {
     var icon: Image {
         #if os(macOS)
             switch self {
-            case .viewOnly: IconKit.macEye
-            case .canDownload: IconKit.macDownload
-            case .canEdit: IconKit.macPencil
-            case .custom: IconKit.macSliders
+            case .viewOnly: IconKit.eye
+            case .canDownload: IconKit.download
+            case .canEdit: IconKit.rename
+            case .custom: IconKit.sliders
             }
         #else
             switch self {
             case .viewOnly: IconKit.eye
             case .canDownload: IconKit.download
-            case .canEdit: IconKit.pencil
+            case .canEdit: IconKit.rename
             case .custom: IconKit.sliders
             }
         #endif

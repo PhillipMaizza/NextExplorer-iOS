@@ -37,7 +37,7 @@
         private var icon: Image {
             switch guide {
             case .favorites: IconKit.star
-            case .sharedByMe, .sharedWithMe: IconKit.shareLink
+            case .sharedByMe, .sharedWithMe: IconKit.link
             case .offline: IconKit.availableOffline
             case .trash: IconKit.delete
             case .browseRootUnassigned, .browseRootNoVolumes: IconKit.server
@@ -63,7 +63,7 @@
                     EmptyGuideBullet(icon: IconKit.time, text: L10n.Trash.subtitle(retentionDays))
                 }
                 EmptyGuideBullet(icon: IconKit.restore, text: L10n.EmptyGuide.trashRestore)
-                EmptyGuideBullet(icon: IconKit.shareLink, text: L10n.EmptyGuide.trashShareLinks)
+                EmptyGuideBullet(icon: IconKit.link, text: L10n.EmptyGuide.trashShareLinks)
             case .browseRootUnassigned:
                 message(L10n.EmptyGuide.browseRootUnassignedBody)
             case .browseRootNoVolumes:

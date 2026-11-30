@@ -19,6 +19,7 @@
         var body: some View {
             HStack(spacing: .space12) {
                 IconKit.web
+                    .iconFrame(.iconSmall)
                     .foregroundStyle(Metrics.anyoneTint)
                     .frame(width: Metrics.anyoneIconSize, height: Metrics.anyoneIconSize)
                     .background(

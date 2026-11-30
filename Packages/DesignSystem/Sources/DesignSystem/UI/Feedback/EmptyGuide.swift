@@ -110,10 +110,10 @@ private extension View {
 #if os(macOS)
     #Preview("Empty guide") {
         EmptyGuide(title: "Trash is empty") {
-            EmptyGuideTile(icon: IconKit.macTrash)
+            EmptyGuideTile(icon: IconKit.delete)
         } detail: {
-            EmptyGuideBullet(icon: IconKit.macClock, text: "Items stay here for 30 days.")
-            EmptyGuideBullet(icon: IconKit.macRestore, text: "Restore puts an item back where it was.")
+            EmptyGuideBullet(icon: IconKit.time, text: "Items stay here for 30 days.")
+            EmptyGuideBullet(icon: IconKit.restore, text: "Restore puts an item back where it was.")
         }
         .background(Color.macCard)
         .previewCanvas(.settingsPane)
@@ -144,7 +144,7 @@ private extension View {
 
     #Preview("Empty guide, dark") {
         EmptyGuide(title: "Nothing shared with you yet") {
-            EmptyGuideTile(icon: IconKit.shareLink, size: .size64)
+            EmptyGuideTile(icon: IconKit.link, size: .size64)
         } detail: {
             Text(verbatim: "Links other people share with you show up here.")
                 .type(.body1(.regular), style: .secondary)

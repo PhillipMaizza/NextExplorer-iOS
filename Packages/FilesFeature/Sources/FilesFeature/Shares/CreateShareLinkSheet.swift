@@ -55,7 +55,7 @@ struct CreateShareLinkSheet: View {
         DSDynamicHeightSheet(maxHeightFraction: Constants.maxHeightFraction) {
             VStack(alignment: .leading, spacing: Constants.contentSpacing) {
                 DSSheetHeader(
-                    icon: IconKit.shareLink,
+                    icon: IconKit.link,
                     title: store.createdShare != nil ? L10n.CreateShare.titleCreated : L10n.CreateShare.title,
                     closeAccessibilityLabel: L10n.Common.close,
                     onClose: { dismiss() }

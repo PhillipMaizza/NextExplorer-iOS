@@ -24,7 +24,7 @@
             DSDynamicHeightSheet {
                 VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
                     DSSheetHeader(
-                        icon: IconKit.menuDownload,
+                        icon: IconKit.download,
                         title: L10n.Browse.downloadAsTitle(count),
                         closeAccessibilityLabel: L10n.Common.cancel,
                         onClose: onCancel

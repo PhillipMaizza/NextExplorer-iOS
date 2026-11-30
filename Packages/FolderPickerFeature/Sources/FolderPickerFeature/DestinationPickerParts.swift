@@ -78,7 +78,7 @@ extension DestinationPickerFeature.State {
             Label {
                 Text(message).type(.body3(.regular), style: .secondary)
             } icon: {
-                IconKit.info.foregroundStyle(Color.secondaryDS)
+                IconKit.info.iconFrame(.iconSmall).foregroundStyle(Color.secondaryDS)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, .space16)

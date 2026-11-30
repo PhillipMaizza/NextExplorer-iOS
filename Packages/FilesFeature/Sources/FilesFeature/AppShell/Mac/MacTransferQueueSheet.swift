@@ -169,7 +169,7 @@
             if let onUploadMore {
                 Button(action: onUploadMore) {
                     HStack(spacing: .space4) {
-                        IconKit.upload
+                        IconKit.upload.iconFrame(MacActionMenuMetrics.iconSize)
                         Text(L10n.Uploads.uploadMore)
                     }
                 }
@@ -313,7 +313,7 @@
     @MainActor
     private func queuePreview(_ rows: [TransferQueueRow], failure: String? = "1 upload failed") -> some View {
         MacTransferQueueSheet(
-            icon: IconKit.macUpload,
+            icon: IconKit.upload,
             title: "Uploads",
             summary: TransferQueueSummary(done: "1 of 4 uploaded", failure: failure, timeLeft: "40s left"),
             progress: rows.isEmpty ? nil : 0.4,

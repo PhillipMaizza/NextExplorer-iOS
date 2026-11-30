@@ -23,7 +23,7 @@
                         MacFileNameText(name: entry.name, isDirectory: entry.isDirectory)
                         if entry.shareCount > 0 {
                             MacTableFolderIcon(
-                                image: IconKit.shareLink,
+                                image: IconKit.link,
                                 tint: .accent,
                                 size: MacBrowseTableMetrics.badgeSize
                             )

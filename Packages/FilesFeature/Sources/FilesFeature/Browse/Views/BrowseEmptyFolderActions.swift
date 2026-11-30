@@ -295,7 +295,7 @@ private struct EmptyFolderTile: View {
 private struct EmptyFolderUploadLabel: View {
     var body: some View {
         HStack(spacing: .space8) {
-            IconKit.upload
+            IconKit.upload.iconFrame(.iconSmall)
             Text(L10n.Uploads.menuTitle)
         }
         .type(.label3)
@@ -316,7 +316,7 @@ private struct EmptyFolderPill: View {
     var body: some View {
         HStack(spacing: .space8) {
             icon
-                .imageScale(.small)
+                .iconFrame(.iconSmall)
                 .foregroundStyle(Color.accentText)
             Text(title)
                 .type(.label4)

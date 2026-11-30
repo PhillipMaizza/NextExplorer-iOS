@@ -101,7 +101,7 @@ struct MacLoginFooterLinks: View {
             isServerInfoPresented = true
         }
         .accessibilityHint(L10n.Login.serverInfoAccessibility)
-        MacLoginFooterLink(title: certificateTitle, icon: IconKit.macLock) {
+        MacLoginFooterLink(title: certificateTitle, icon: IconKit.lock) {
             store.send(.changeClientCertificateTapped)
         }
         .disabled(!canManageCertificate)

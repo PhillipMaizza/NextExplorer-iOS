@@ -35,7 +35,7 @@
                     isRevealed.toggle()
                     isFocused = true
                 } label: {
-                    (isRevealed ? IconKit.macEyeSlash : IconKit.macEye)
+                    (isRevealed ? IconKit.eyeSlash : IconKit.eye)
                         .resizable()
                         .scaledToFit()
                         .foregroundStyle(Color.macChromeSecondary)

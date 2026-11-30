@@ -44,9 +44,7 @@
 
     extension Image {
         func macToolbarGlyph() -> some View {
-            resizable()
-                .scaledToFit()
-                .frame(width: Constants.iconSize, height: Constants.iconSize)
+            iconFrame(Constants.iconSize)
         }
     }
 #endif

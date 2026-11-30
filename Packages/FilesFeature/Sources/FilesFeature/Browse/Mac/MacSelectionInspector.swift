@@ -89,13 +89,13 @@
             var actions: [MacInspectorQuickAction] = []
             if availability.canSave {
                 actions.append(MacInspectorQuickAction(
-                    icon: MenuIcon.download.panelImage,
+                    icon: MenuIcon.download.image,
                     title: SaveActionStyle.title
                 ) { store.send(.bulkDownloadTapped) })
             }
             if availability.canFavorite {
                 actions.append(MacInspectorQuickAction(
-                    icon: MenuIcon.favorite(isOn: availability.isAllFavorite).panelImage,
+                    icon: MenuIcon.favorite(isOn: availability.isAllFavorite).image,
                     title: L10n.FileInfo.quickFavorite,
                     isOn: availability.isAllFavorite,
                     isEnabled: availability.hasLoadedFavorites
@@ -202,7 +202,7 @@
             let hasOrganize = Self.hasOrganizeActions(availability, directoryPath: store.directoryPath)
             let offlineAction = Self.hasOfflineAction(availability) ? availability.offlineAction : nil
             if offlineAction == .add {
-                MacActionMenuButton(L10n.Browse.actionKeepOffline, icon: MenuIcon.keepOffline.panelImage) {
+                MacActionMenuButton(L10n.Browse.actionKeepOffline, icon: MenuIcon.keepOffline.image) {
                     store.send(.bulkOfflineTapped)
                 }
                 if hasOrganize || availability.canDelete {
@@ -212,24 +212,24 @@
             if availability.canDuplicate {
                 MacActionMenuButton(
                     L10n.Browse.actionDuplicate,
-                    icon: MenuIcon.duplicate.panelImage,
+                    icon: MenuIcon.duplicate.image,
                     accessory: .shortcut(MacMenuShortcut.duplicate)
                 ) {
                     store.send(.duplicateSelectionTapped, animation: DSMotion.listDiff)
                 }
             }
             if availability.canMove {
-                MacActionMenuButton(L10n.Browse.actionMoveTo, icon: MenuIcon.move.panelImage) {
+                MacActionMenuButton(L10n.Browse.actionMoveTo, icon: MenuIcon.move.image) {
                     store.send(.bulkMoveTapped)
                 }
             }
             if availability.canTransfer {
-                MacActionMenuButton(L10n.Browse.actionCopyTo, icon: MenuIcon.copyTo.panelImage) {
+                MacActionMenuButton(L10n.Browse.actionCopyTo, icon: MenuIcon.copyTo.image) {
                     store.send(.copySelectionToTapped)
                 }
             }
             if availability.canCompress {
-                MacActionMenuButton(L10n.Browse.actionCompress, icon: MenuIcon.compress.panelImage) {
+                MacActionMenuButton(L10n.Browse.actionCompress, icon: MenuIcon.compress.image) {
                     store.send(.compressSelectionTapped)
                 }
             }
@@ -239,7 +239,7 @@
                 }
                 MacActionMenuButton(
                     L10n.Browse.actionRemoveFromOffline,
-                    icon: MenuIcon.keepOffline.panelImage,
+                    icon: MenuIcon.keepOffline.image,
                     isDestructive: true
                 ) {
                     store.send(.bulkOfflineTapped)

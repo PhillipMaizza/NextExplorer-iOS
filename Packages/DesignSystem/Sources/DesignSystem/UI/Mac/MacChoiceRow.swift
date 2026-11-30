@@ -73,7 +73,7 @@
             MacChoiceRow(
                 "Can download",
                 subtitle: "Open and download.",
-                icon: IconKit.menuDownload,
+                icon: IconKit.download,
                 isSelected: true
             ) {}
             MacChoiceRow("Custom", subtitle: "Choose each permission.", icon: IconKit.sliders, isSelected: false) {}

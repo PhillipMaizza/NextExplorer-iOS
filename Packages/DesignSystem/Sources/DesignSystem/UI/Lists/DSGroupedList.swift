@@ -153,7 +153,7 @@ public extension View {
         }
         Section("Documents") {
             ForEach(["Report.pdf", "Notes.txt"], id: \.self) { name in
-                Label { Text(name) } icon: { IconKit.document }
+                Label { Text(name) } icon: { IconKit.document.iconFrame(.iconSmall) }
             }
         }
     }

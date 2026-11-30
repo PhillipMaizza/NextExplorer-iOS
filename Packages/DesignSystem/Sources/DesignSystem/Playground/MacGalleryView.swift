@@ -30,8 +30,8 @@
                     MacGallerySection(title: "Inspector") { MacGalleryInspector() }
                     MacGallerySection(title: "List") { MacGalleryList() }
                     MacGallerySection(title: "Empty guide") {
-                        EmptyGuideBullet(icon: IconKit.macRestore, text: "Restore puts an item back.")
-                        EmptyGuideTile(icon: IconKit.macTrash, size: .size56)
+                        EmptyGuideBullet(icon: IconKit.restore, text: "Restore puts an item back.")
+                        EmptyGuideTile(icon: IconKit.delete, size: .size56)
                     }
                     MacGallerySection(title: "Feedback") { MacGalleryFeedback() }
                     MacGallerySection(title: "Alert") {
@@ -120,8 +120,12 @@
                     Button(L10n.Common.delete, role: .destructive) {}.buttonStyle(.macDS(.outline))
                     Button {} label: { Label { Text(L10n.Common.more) } icon: { IconKit.moreOptions } }
                         .buttonStyle(.macToolbar)
-                    Button {} label: { Label { Text(L10n.Common.download) } icon: { IconKit.upload } }
-                        .buttonStyle(.macToolbarAccent)
+                    Button {} label: {
+                        Label { Text(L10n.Common.download) } icon: {
+                            IconKit.upload.iconFrame(MacActionMenuMetrics.iconSize)
+                        }
+                    }
+                    .buttonStyle(.macToolbarAccent)
                 }
                 MacSplitButton(menuLabel: L10n.Common.more, action: {}) {
                     Text(L10n.Common.save)
