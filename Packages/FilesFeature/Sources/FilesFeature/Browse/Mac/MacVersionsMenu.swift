@@ -20,7 +20,7 @@
             if let versions {
                 let phase = versions.menuPhase(for: item)
                 if phase != .hidden {
-                    Menu {
+                    MacSubmenu {
                         entries(phase, versions: versions)
                     } label: {
                         label()
@@ -45,7 +45,7 @@
                 ForEach(history.versions.prefix(Constants.listedVersions)) { version in
                     let title = version.label ?? VersionsModel.date(version.modifiedAt)
                     if version.isAvailable != false, history.rights.canActOnVersion {
-                        Menu(title) {
+                        MacSubmenu(title) {
                             if history.rights.canRestore {
                                 Button(L10n.FileInfo.versionRestore) {
                                     onPick(); versions.beginRestore(version, of: item)

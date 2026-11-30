@@ -78,6 +78,7 @@
                     )
                     .macBoardTableCell()
                     .opacity(opacity(for: item))
+                    .macRowTag(item.id)
                 }
                 .width(min: MacBrowseTableMetrics.nameColumnCompactWidth)
                 if columns.showsDate {
@@ -146,6 +147,12 @@
                             }
                         }
                 }
+            }
+            .macTableContextPanel(
+                selection: selection,
+                ignoredIDs: personalSpace.map { [$0.id] } ?? []
+            ) { ids in
+                contextMenu(ids.filter { $0 != personalSpace?.id })
             }
             .contextMenu(forSelectionType: FileItem.ID.self) { ids in
                 // My Files has no file actions of its own.

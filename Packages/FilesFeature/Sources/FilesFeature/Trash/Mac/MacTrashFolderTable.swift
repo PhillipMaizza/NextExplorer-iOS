@@ -31,6 +31,7 @@
                         }
                     }
                     .macBoardTableCell()
+                    .macRowTag(entry.id)
                 }
                 .width(min: MacBrowseTableMetrics.nameColumnCompactWidth)
                 if columns.showsDate {
@@ -57,7 +58,7 @@
                     .width(MacBrowseTableMetrics.kindColumnWidth)
                 }
             }
-            .contextMenu(forSelectionType: TrashEntry.ID.self) { ids in
+            .macTableContextMenu(selection: selection) { ids in
                 let picked = entries(ids)
                 if !picked.isEmpty {
                     Button { store.send(.restoreTapped(picked)) } label: {

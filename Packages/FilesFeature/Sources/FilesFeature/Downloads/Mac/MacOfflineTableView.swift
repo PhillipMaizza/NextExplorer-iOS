@@ -126,6 +126,7 @@
                         }
                     }
                     .macBoardTableCell()
+                    .macRowTag(row.id)
                 }
                 .width(min: MacBrowseTableMetrics.nameColumnMinWidth)
                 if columns.shows(.location) {
@@ -146,9 +147,8 @@
                     .width(MacBrowseTableMetrics.sizeColumnWidth)
                 }
             }
-            .contextMenu(forSelectionType: MacOfflineTableRow.ID.self) { ids in
+            .macTableContextMenu(selection: selection) { ids in
                 menu(for: ids)
-                    .labelStyle(.titleAndIcon)
             } primaryAction: { ids in
                 open(ids, in: rows)
             }

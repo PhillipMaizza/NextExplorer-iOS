@@ -28,14 +28,14 @@
                         Label { Text(L10n.Browse.actionNewFolder) } icon: { MenuIcon.newFolder.image }
                     }
                     .tint(.primaryDS)
-                    .keyboardShortcut(BrowseShortcut.newFolder)
+                    .macMenuShortcut(BrowseShortcut.newFolder)
                 }
                 if !store.directoryPath.isEmpty, store.canCreateFileHere {
                     Button { store.send(.newFileTapped) } label: {
                         Label { Text(L10n.Browse.actionNewFile) } icon: { MenuIcon.newFile.image }
                     }
                     .tint(.primaryDS)
-                    .keyboardShortcut(BrowseShortcut.newFile)
+                    .macMenuShortcut(BrowseShortcut.newFile)
                 }
                 if store.canUploadHere {
                     Button { isFilesPickerPresented = true } label: {
@@ -66,7 +66,7 @@
                             Label { Text(L10n.Browse.actionCopy) } icon: { MenuIcon.copy.image }
                         }
                         .tint(.primaryDS)
-                        .keyboardShortcut("c")
+                        .macMenuShortcut(KeyboardShortcut("c"))
                     }
                     if actions(items).canDuplicate {
                         Button {
@@ -76,7 +76,7 @@
                             Label { Text(L10n.Browse.actionDuplicate) } icon: { MenuIcon.duplicate.image }
                         }
                         .tint(.primaryDS)
-                        .keyboardShortcut("d")
+                        .macMenuShortcut(KeyboardShortcut("d"))
                     }
                     if actions(items).canMove {
                         Button {
@@ -86,7 +86,7 @@
                             Label { Text(L10n.Browse.actionCut) } icon: { MenuIcon.cut.image }
                         }
                         .tint(.primaryDS)
-                        .keyboardShortcut("x")
+                        .macMenuShortcut(KeyboardShortcut("x"))
                     }
                     if actions(items).canMove {
                         Button {
@@ -142,14 +142,15 @@
                             store.send(.tableSelectionChanged(ids))
                             store.send(.deleteSelectionTapped)
                         }
-                        .keyboardShortcut(.delete)
+                        .macMenuShortcut(KeyboardShortcut(.delete))
                     }
                 }
             }
             if store.clipboard != nil, !store.directoryPath.isEmpty {
-                Divider()
-                BrowsePasteMenu(store: store, shouldKeepClipboard: shouldKeepClipboard)
-                    .tint(.primaryDS)
+                Section {
+                    BrowsePasteMenu(store: store, shouldKeepClipboard: shouldKeepClipboard)
+                        .tint(.primaryDS)
+                }
             }
         }
 

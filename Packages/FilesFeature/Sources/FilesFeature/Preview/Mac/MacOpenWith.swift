@@ -82,7 +82,7 @@
                 .tint(.primaryDS)
             }
             if !apps.all.isEmpty {
-                Menu {
+                MacSubmenu {
                     ForEach(apps.all) { app in
                         Button { model().open(with: app) } label: {
                             Label { Text(app.name) } icon: { app.icon }

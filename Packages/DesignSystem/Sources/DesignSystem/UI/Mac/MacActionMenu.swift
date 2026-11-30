@@ -7,6 +7,7 @@
         static let rowRadius: CGFloat = .radiusSmall
         static let rowSpacing: CGFloat = .space8
         public static let iconSize: CGFloat = 13
+        static let rowIconSize: CGFloat = 15
         static let chevronSize: CGFloat = 10
         static let dividerInset: CGFloat = .space8
         static let dividerSpacing: CGFloat = 5
@@ -64,8 +65,6 @@
         var accessory = MacActionMenuAccessory.none
         var isDestructive = false
         @State private var isHovered = false
-        @Environment(\.isEnabled) private var isEnabled
-
         public init(
             _ title: String,
             icon: Image,
@@ -83,8 +82,8 @@
                 icon
                     .resizable()
                     .scaledToFit()
-                    .macSquare(Metrics.iconSize)
-                    .foregroundStyle(isDestructive ? Color.negativeText : Color.macChromeSecondary)
+                    .macSquare(Metrics.rowIconSize)
+                    .foregroundStyle(isDestructive ? Color.negativeText : Color.primaryDS)
                 Text(title)
                     .type(.body2(.regular))
                     .foregroundStyle(isDestructive ? Color.negativeText : Color.primaryDS)
@@ -104,15 +103,7 @@
                         .foregroundStyle(Color.macChromeSecondary)
                 }
             }
-            .padding(.horizontal, Metrics.rowSpacing)
-            .macMinHeight(.small)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                RoundedRectangle(cornerRadius: Metrics.rowRadius, style: .continuous)
-                    .fill(isHovered && isEnabled ? Color.macSelection : Color.clear)
-            )
-            .contentShape(Rectangle())
-            .opacity(isEnabled ? 1 : MacOpacity.disabled)
+            .macContextMenuRow(isHighlighted: isHovered)
             .onHover { isHovered = $0 }
         }
     }
@@ -216,4 +207,29 @@
         }
         .background(Color.macCard)
     }
+
+    private struct MacMenuRowChrome: ViewModifier {
+        let isHighlighted: Bool
+        @Environment(\.isEnabled) private var isEnabled
+
+        func body(content: Content) -> some View {
+            content
+                .padding(.horizontal, Metrics.rowSpacing)
+                .macMinHeight(.small)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(
+                    RoundedRectangle(cornerRadius: Metrics.rowRadius, style: .continuous)
+                        .fill(isHighlighted && isEnabled ? Color.macMenuHover : Color.clear)
+                )
+                .contentShape(Rectangle())
+                .opacity(isEnabled ? 1 : MacOpacity.disabled)
+        }
+    }
+
+    extension View {
+        func macContextMenuRow(isHighlighted: Bool) -> some View {
+            modifier(MacMenuRowChrome(isHighlighted: isHighlighted))
+        }
+    }
+
 #endif
