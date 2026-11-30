@@ -304,20 +304,21 @@ struct BackgroundUploadEventsTests {
         let clock = TestClock()
         let task = PeriodicTask()
         let fires = LockIsolated(0)
-        let (fired, report) = AsyncStream.makeStream(of: Void.self)
         task.start(every: interval, clock: clock) {
             fires.withValue { $0 += 1 }
-            report.yield()
         }
-        var iterator = fired.makeAsyncIterator()
 
         await clock.advance(by: interval - .seconds(1))
         #expect(fires.value == 0, "nothing before the interval")
         await clock.advance(by: .seconds(1) + pastTheBeat)
-        await iterator.next()
+        while fires.value < 1 {
+            await clock.advance()
+        }
         #expect(fires.value == 1)
         await clock.advance(by: interval)
-        await iterator.next()
+        while fires.value < 2 {
+            await clock.advance()
+        }
         #expect(fires.value == 2)
         task.stop()
     }
