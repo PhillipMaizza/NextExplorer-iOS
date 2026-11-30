@@ -220,7 +220,39 @@ public extension View {
 
     /// Applies both a text type (font + weight) and style (color) in one call.
     func type(_ type: Typography.TextType, style: Typography.TextStyle) -> some View {
-        modifier(DSTextTypeModifier(type: type)).foregroundColor(style.color)
+        modifier(DSTextTypeModifier(type: type)).modifier(DSTextStyleModifier(style: style))
+    }
+
+    func macPalette() -> some View {
+        environment(\.usesMacPalette, true)
+    }
+}
+
+public extension EnvironmentValues {
+    #if os(macOS)
+        @Entry var usesMacPalette = true
+    #else
+        @Entry var usesMacPalette = false
+    #endif
+}
+
+private struct DSTextStyleModifier: ViewModifier {
+    let style: Typography.TextStyle
+    @Environment(\.usesMacPalette) private var usesMacPalette
+
+    func body(content: Content) -> some View {
+        content.foregroundColor(usesMacPalette ? style.macColor : style.color)
+    }
+}
+
+private extension Typography.TextStyle {
+    var macColor: Color {
+        switch self {
+        case .secondary: .macChromeSecondary
+        case .tertiary: .macChromeTertiary
+        case .disabled: .macChromeDisabled
+        default: color
+        }
     }
 }
 

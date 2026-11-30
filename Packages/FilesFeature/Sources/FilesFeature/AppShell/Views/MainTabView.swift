@@ -52,6 +52,7 @@ public struct MainTabView: View {
     /// Regular width (iPad) renders a `NavigationSplitView` sidebar; compact (iPhone, iPad
     /// narrow multitasking) keeps the bottom tab bar. Gated on size class, never device idiom.
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @State private var layoutSize = CGSize.zero
     #if os(iOS)
         /// Keep the sidebar open beside the detail in both orientations so the account header and
         /// sections stay visible; the toolbar toggle still hides it on demand.
@@ -67,6 +68,9 @@ public struct MainTabView: View {
 
     public var body: some View {
         shell
+            .environment(\.isRegularLayout, horizontalSizeClass == .regular)
+            .environment(\.layoutSize, layoutSize)
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { layoutSize = $0 }
         #if os(macOS)
             .modifier(MacMainWindowChrome(store: store))
         #endif

@@ -17,6 +17,7 @@ private enum Constants {
 /// Browse uses.
 public struct DestinationPickerView: View {
     @Bindable var store: StoreOf<DestinationPickerFeature>
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     public init(store: StoreOf<DestinationPickerFeature>) {
         self.store = store
@@ -50,9 +51,13 @@ public struct DestinationPickerView: View {
 
     public var body: some View {
         #if os(macOS)
-            MacDestinationPickerSheet(store: store, title: purposeTitle, confirmTitle: confirmLabel)
+            DestinationPickerSheet(store: store, title: purposeTitle, confirmTitle: confirmLabel)
         #else
-            NavigationStack { pickerBody }
+            if isRegularLayout {
+                RegularPickerCard(store: store, title: purposeTitle, confirmTitle: confirmLabel)
+            } else {
+                NavigationStack { pickerBody }
+            }
         #endif
     }
 

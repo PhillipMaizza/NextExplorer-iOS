@@ -23,45 +23,48 @@ public extension Color {
     static let macCardShadow = Color.black.opacity(ChromeConstants.hairlineShadowOpacity)
 }
 
-#if os(macOS)
-    private enum Constants {
-        static let disabledTextOpacity: Double = 0.6
-    }
+private enum Constants {
+    static let disabledTextOpacity: Double = 0.6
+}
 
-    enum MacOpacity {
-        static let disabled: Double = 0.4
-    }
+enum MacOpacity {
+    static let disabled: Double = 0.4
+}
 
-    struct MacDisabledDim: ViewModifier {
-        @Environment(\.isEnabled) private var isEnabled
+struct MacDisabledDim: ViewModifier {
+    @Environment(\.isEnabled) private var isEnabled
 
-        func body(content: Content) -> some View {
-            content
-                .opacity(isEnabled ? 1 : MacOpacity.disabled)
-                .animation(DSMotion.stateFade, value: isEnabled)
-        }
+    func body(content: Content) -> some View {
+        content
+            .opacity(isEnabled ? 1 : MacOpacity.disabled)
+            .animation(DSMotion.stateFade, value: isEnabled)
     }
+}
 
-    public extension View {
-        func macDisabledDim() -> some View {
-            modifier(MacDisabledDim())
-        }
+public extension View {
+    func macDisabledDim() -> some View {
+        modifier(MacDisabledDim())
     }
+}
 
-    public extension Color {
-        static let macTagGreen = Color("MacTagGreen", bundle: .module)
-        static let macTagGreenFill = Color("MacTagGreenFill", bundle: .module)
-        static let macTagRed = Color("MacTagRed", bundle: .module)
-        static let macTagRedFill = Color("MacTagRedFill", bundle: .module)
-        static let macTagAmber = Color("MacTagAmber", bundle: .module)
-        static let macTagAmberFill = Color("MacTagAmberFill", bundle: .module)
-        static let macTagGray = Color("MacTagGray", bundle: .module)
-        static let macTagGrayFill = Color("MacTagGrayFill", bundle: .module)
-        static let macButtonRaised = Color("MacButtonRaised", bundle: .module)
-        static let macRaisedSurface = Color("MacRaisedSurface", bundle: .module)
-        static let macTagBlue = Color("MacTagBlue", bundle: .module)
-        static let macTagBlueFill = Color("MacTagBlueFill", bundle: .module)
-        static let macChromeTertiary = Color("MacChromeTertiary", bundle: .module)
-        static let macChromeDisabled = Color.macChromeSecondary.opacity(Constants.disabledTextOpacity)
-    }
-#endif
+public extension Color {
+    static let macTagGreen = Color("MacTagGreen", bundle: .module)
+    static let macTagGreenFill = Color("MacTagGreenFill", bundle: .module)
+    static let macTagRed = Color("MacTagRed", bundle: .module)
+    static let macTagRedFill = Color("MacTagRedFill", bundle: .module)
+    static let macTagAmber = Color("MacTagAmber", bundle: .module)
+    static let macTagAmberFill = Color("MacTagAmberFill", bundle: .module)
+    static let macTagGray = Color("MacTagGray", bundle: .module)
+    static let macTagGrayFill = Color("MacTagGrayFill", bundle: .module)
+    static let macButtonRaised = Color("MacButtonRaised", bundle: .module)
+    static let macRaisedSurface = Color("MacRaisedSurface", bundle: .module)
+    static let macTagBlue = Color("MacTagBlue", bundle: .module)
+    static let macTagBlueFill = Color("MacTagBlueFill", bundle: .module)
+    static let macChromeTertiary = Color("MacChromeTertiary", bundle: .module)
+    static let macChromeDisabled = Color.macChromeSecondary.opacity(Constants.disabledTextOpacity)
+    #if os(macOS)
+        static let macFocusRing = Color(nsColor: .keyboardFocusIndicatorColor)
+    #else
+        static let macFocusRing = Color.accentText
+    #endif
+}

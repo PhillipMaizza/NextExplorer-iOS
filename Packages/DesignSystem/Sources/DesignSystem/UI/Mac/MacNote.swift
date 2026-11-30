@@ -4,13 +4,11 @@ public extension EnvironmentValues {
     @Entry var macInsetFill = Color.macRow
 }
 
-#if os(macOS)
-    public extension View {
-        func macSheetSurface() -> some View {
-            presentationBackground(Color.macCard)
-        }
+public extension View {
+    func macSheetSurface() -> some View {
+        presentationBackground(Color.macCard)
     }
-#endif
+}
 
 public struct MacNote: View {
     public enum Kind: Sendable {
@@ -73,22 +71,20 @@ public struct MacNote: View {
     .padding(.space24)
 }
 
-#if os(macOS)
-    #Preview("Notes in a card") {
-        VStack(spacing: .space12) {
-            MacNote("Could not reach that server. Check the address and try again.", kind: .error)
-            MacNote("Add a port (e.g. :3000).", kind: .info)
-        }
+#Preview("Notes in a card") {
+    VStack(spacing: .space12) {
+        MacNote("Could not reach that server. Check the address and try again.", kind: .error)
+        MacNote("Add a port (e.g. :3000).", kind: .info)
+    }
+    .padding(.space24)
+    .frame(width: MacFormSheetMetrics.width)
+    .macCard()
+}
+
+#Preview("Notes in a sheet") {
+    MacNote("That code is not right.", kind: .error)
         .padding(.space24)
         .frame(width: MacFormSheetMetrics.width)
-        .macCard()
-    }
-
-    #Preview("Notes in a sheet") {
-        MacNote("That code is not right.", kind: .error)
-            .padding(.space24)
-            .frame(width: MacFormSheetMetrics.width)
-            .macSheetSurface()
-            .background(Color.macRow)
-    }
-#endif
+        .macSheetSurface()
+        .background(Color.macRow)
+}
