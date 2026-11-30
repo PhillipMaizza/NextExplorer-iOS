@@ -293,7 +293,8 @@ final class VersionsModel {
     }
 
     /// The file name with the capture date and time appended, like the server's own name for a copy.
-    private static func copyName(for fileName: String, version: FileVersion) -> String {
+    private static func copyName(for rawName: String, version: FileVersion) -> String {
+        let fileName = SafeFileName.component(rawName)
         let base = (fileName as NSString).deletingPathExtension
         let ext = (fileName as NSString).pathExtension
         let stamp = version.modifiedAt.formatted(.iso8601.year().month().day().dateSeparator(.dash))

@@ -139,7 +139,7 @@
                 let text = codes.joined(separator: "\n")
                 HStack(spacing: .space8) {
                     Spacer()
-                    Button(L10n.TwoFactor.copyCodesButton) { PlatformPasteboard.copy(text) }
+                    Button(L10n.TwoFactor.copyCodesButton) { PlatformPasteboard.copySecret(text) }
                         .buttonStyle(.macDS(.secondary))
                     ShareLink(item: text) { Text(L10n.TwoFactor.shareCodesButton) }
                         .buttonStyle(.macDS(.secondary))
@@ -184,7 +184,7 @@
                     VStack(alignment: .leading, spacing: .space4) {
                         Text(L10n.TwoFactor.keyLabel).type(.body3(.semibold), style: .secondary)
                         MacCopyField(setup.secret, copyLabel: L10n.TwoFactor.copyKeyAccessibilityLabel) {
-                            PlatformPasteboard.copy(setup.secret)
+                            PlatformPasteboard.copySecret(setup.secret)
                         }
                     }
                 }

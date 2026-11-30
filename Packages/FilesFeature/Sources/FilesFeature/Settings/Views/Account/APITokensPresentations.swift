@@ -105,7 +105,7 @@ private struct APITokenIssuedSheet: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     DSButton(isCopied ? L10n.ApiTokens.copiedToken : L10n.ApiTokens.copyToken, style: .secondary) {
-                        PlatformPasteboard.copy(issued.secret)
+                        PlatformPasteboard.copySecret(issued.secret)
                         isCopied = true
                     }
                     .formActionAlignment()

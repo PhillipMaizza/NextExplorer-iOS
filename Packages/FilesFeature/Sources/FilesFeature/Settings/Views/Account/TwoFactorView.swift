@@ -97,7 +97,7 @@ struct TwoFactorView: View {
                         .type(.body2(.regular), style: .primaryOnSurface)
                         .textSelection(.enabled)
                     Spacer()
-                    Button { PlatformPasteboard.copy(setup.secret) } label: {
+                    Button { PlatformPasteboard.copySecret(setup.secret) } label: {
                         IconKit.copy.iconFrame(.iconSmall).accessibilityLabel(L10n.TwoFactor.copyKeyAccessibilityLabel)
                     }
                     .buttonStyle(.plain)
@@ -142,7 +142,7 @@ struct TwoFactorView: View {
                 }
             }
             DSButton(L10n.TwoFactor.copyCodesButton, style: .secondary) {
-                PlatformPasteboard.copy(text)
+                PlatformPasteboard.copySecret(text)
             }
             .formActionAlignment()
             ShareLink(item: text) {
