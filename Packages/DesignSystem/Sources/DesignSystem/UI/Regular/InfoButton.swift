@@ -6,7 +6,7 @@ private enum Constants {
     static let popoverWidth: CGFloat = 260
 }
 
-public struct MacInfoButton: View {
+public struct InfoButton: View {
     private let lines: [String]
     @State private var isPresented = false
 
@@ -45,7 +45,7 @@ public struct MacInfoButton: View {
     }
 }
 
-public struct MacInfoLabel: View {
+public struct InfoLabel: View {
     private let title: String
     private let info: [String]
 
@@ -57,15 +57,15 @@ public struct MacInfoLabel: View {
     public var body: some View {
         HStack(spacing: .space4) {
             Text(title)
-            MacInfoButton(lines: info)
+            InfoButton(lines: info)
         }
     }
 }
 
 #Preview("Info button") {
     VStack(alignment: .leading, spacing: .space16) {
-        MacInfoLabel("Retention (days)", info: "From 1 to 3650 days.")
-        MacInfoButton("Each volume keeps its trash in a hidden folder.", "Deleting never copies anything.")
+        InfoLabel("Retention (days)", info: "From 1 to 3650 days.")
+        InfoButton("Each volume keeps its trash in a hidden folder.", "Deleting never copies anything.")
     }
     .padding()
     .previewCanvas(.control)

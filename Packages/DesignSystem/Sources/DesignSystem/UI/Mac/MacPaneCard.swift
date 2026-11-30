@@ -215,9 +215,9 @@
 
     #Preview("Pane card") {
         MacPaneCard(title: "Thumbnails", subtitle: "Control how previews are generated.") {
-            MacFormPage {
-                MacFormGroup("General") {
-                    MacFormRow("Show Hidden Files") { Toggle("Show Hidden Files", isOn: .constant(true)).labelsHidden()
+            FormPage {
+                FormGroup("General") {
+                    FormRow("Show Hidden Files") { Toggle("Show Hidden Files", isOn: .constant(true)).labelsHidden()
                     }
                 }
             }
@@ -230,9 +230,9 @@
 
     #Preview("Pane card, no subtitle, split") {
         MacPaneCard(title: "General", subtitle: nil, reserve: MacInspectorMetrics.reserve) {
-            MacFormPage {
-                MacFormGroup("General") {
-                    MacFormRow("Show Hidden Files") { Toggle("Show Hidden Files", isOn: .constant(true)).labelsHidden()
+            FormPage {
+                FormGroup("General") {
+                    FormRow("Show Hidden Files") { Toggle("Show Hidden Files", isOn: .constant(true)).labelsHidden()
                     }
                 }
             }
@@ -259,6 +259,6 @@
         )
         .frame(width: 700)
         .background(Color.macCard)
-        .macTextScale(MacTextScale.range.upperBound)
+        .macTextScale(TextScale.range.upperBound)
     }
 #endif

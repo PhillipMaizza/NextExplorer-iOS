@@ -17,7 +17,7 @@
                 Rectangle()
                     .fill(Color.macLine)
                     .frame(width: .borderWidthHairline)
-                MacFormPage {
+                FormPage {
                     if let user = store.detailUser {
                         MacUserDetailForm(store: store, user: user)
                     }

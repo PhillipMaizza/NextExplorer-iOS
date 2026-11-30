@@ -9,7 +9,7 @@
         static let columnSpacing: CGFloat = .space24
     }
 
-    /// The fields Create Share Link and Edit Share have in common, stacked in a `MacFormSheet`:
+    /// The fields Create Share Link and Edit Share have in common, stacked in a `FormSheet`:
     /// what is shared, its label, access, who can open it, password and expiry.
     struct MacShareFormFields<Link: View>: View {
         let itemName: String
@@ -42,7 +42,7 @@
                     permissions: permissions
                 )
                 .frame(maxWidth: .infinity, alignment: .topLeading)
-                VStack(alignment: .leading, spacing: MacFormSheetMetrics.spacing) {
+                VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
                     MacLabeledField(L10n.CreateShare.sectionWhoCanAccess) {
                         MacSegmentedPicker(
                             L10n.CreateShare.sectionWhoCanAccess,
@@ -54,7 +54,7 @@
                             .fixedSize(horizontal: false, vertical: true)
                             .animation(nil, value: target.wrappedValue)
                     }
-                    VStack(alignment: .leading, spacing: MacFormSheetMetrics.spacing) {
+                    VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
                         if target.wrappedValue == .users {
                             MacShareUserPicker(
                                 users: users,
@@ -63,11 +63,11 @@
                                 onToggleUser: onToggleUser
                             )
                         }
-                        MacFormGroup {
+                        FormGroup {
                             MacShareVersionsOptions(permissions: permissions)
                             passwordOption
                             MacToggleOption(L10n.CreateShare.fieldExpires, isDetailTrailing: true, isOn: isExpiryOn) {
-                                MacDatePopup(L10n.CreateShare.fieldExpires, date: expiresAt, in: Date()...)
+                                DatePopup(L10n.CreateShare.fieldExpires, date: expiresAt, in: Date()...)
                             }
                         }
                     }

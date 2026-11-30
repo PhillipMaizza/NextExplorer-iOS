@@ -65,7 +65,7 @@
 
         var body: some View {
             VStack(alignment: .leading, spacing: .zero) {
-                MacFormRow {
+                FormRow {
                     VStack(alignment: .leading, spacing: .space2) {
                         Text(TrashSettingsView.label(for: zone))
                         if zone.isAvailable {
@@ -79,9 +79,9 @@
                 } control: {
                     HStack(spacing: .space8) {
                         if problems > 0 {
-                            MacChip(text: L10n.TrashSettings.zoneProblems(problems), tone: .red)
+                            DSChip(text: L10n.TrashSettings.zoneProblems(problems), tone: .red)
                         }
-                        MacChip(text: TrashSettingsView.state(for: zone), tone: zone.isAvailable ? .green : .red)
+                        DSChip(text: TrashSettingsView.state(for: zone), tone: zone.isAvailable ? .green : .red)
                     }
                 }
                 if isExpanded {
@@ -92,7 +92,7 @@
     }
 
     #Preview("Zones") {
-        MacFormGroup(L10n.TrashSettings.zonesHeader) {
+        FormGroup(L10n.TrashSettings.zonesHeader) {
             MacTrashZoneRow(zone: PreviewZones.available, problems: 0)
             MacTrashZoneRow(zone: PreviewZones.available, problems: 2)
             MacTrashZoneRow(zone: PreviewZones.missing, problems: 0)

@@ -1,14 +1,14 @@
 import SwiftUI
 
-public struct MacSwitchToggleStyle: ToggleStyle {
+public struct DSSwitchToggleStyle: ToggleStyle {
     public init() {}
 
     public func makeBody(configuration: Configuration) -> some View {
-        MacSwitch(configuration: configuration)
+        DSSwitch(configuration: configuration)
     }
 }
 
-private struct MacSwitch: View {
+private struct DSSwitch: View {
     let configuration: ToggleStyleConfiguration
 
     var body: some View {
@@ -19,9 +19,9 @@ private struct MacSwitch: View {
     }
 }
 
-public extension ToggleStyle where Self == MacSwitchToggleStyle {
+public extension ToggleStyle where Self == DSSwitchToggleStyle {
     static var macSwitch: Self {
-        MacSwitchToggleStyle()
+        DSSwitchToggleStyle()
     }
 }
 

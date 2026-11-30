@@ -62,7 +62,7 @@
         private var buttons: some View {
             let primary = store.state.primaryAction(canOpenApp: openApp.isAvailable)
             let secondary = store.state.secondaryAction(canOpenApp: openApp.isAvailable)
-            return MacDialogButtons(
+            return DialogButtons(
                 confirmTitle: primary?.title,
                 isConfirmEnabled: primary != .upload || store.canUpload,
                 isWorking: store.isWorking,

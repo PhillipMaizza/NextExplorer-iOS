@@ -32,8 +32,8 @@ private extension View {
     @ViewBuilder
     func lockCardSurface() -> some View {
         #if os(macOS)
-            MacFormGroup {
-                MacFormRow(label: { self }, control: { EmptyView() })
+            FormGroup {
+                FormRow(label: { self }, control: { EmptyView() })
             }
         #elseif os(iOS)
             padding(.horizontal, .space16)

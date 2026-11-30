@@ -72,7 +72,7 @@
                             Text(subtitle(for: share)).type(.caption(.regular), style: .secondary).lineLimit(1)
                         }
                         Spacer(minLength: .zero)
-                        MacIconButton(
+                        DSIconButton(
                             IconKit.copy,
                             label: L10n.Shared.copyLink,
                             size: .compact,

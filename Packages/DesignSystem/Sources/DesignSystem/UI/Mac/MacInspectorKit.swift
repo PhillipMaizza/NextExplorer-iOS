@@ -7,7 +7,7 @@
         public static let gap: CGFloat = .space12
         public static let padding: CGFloat = .space24
         public static let sectionSpacing: CGFloat = .space24
-        public static let rowHeight: CGFloat = MacControlHeight.xLarge.points
+        public static let rowHeight: CGFloat = ControlHeight.xLarge.points
         public static let tileHeight: CGFloat = 62
         public static let closeSize: CGFloat = 30
         public static let pictureScrimOpacity: Double = 0.55
@@ -135,7 +135,7 @@
                     .type(.body2(.bold))
                     .accessibilityAddTraits(.isHeader)
                 if let count {
-                    MacChip(text: count.formatted(), tone: .gray, size: .small)
+                    DSChip(text: count.formatted(), tone: .gray, size: .small)
                 }
                 Spacer(minLength: .zero)
                 if let actionTitle, let action {
@@ -197,7 +197,7 @@
                     .accessibilityAddTraits(action.isOn ? .isSelected : [])
                 }
                 if showsMore {
-                    MacActionMenuSoleItem(content: more) { item in
+                    ActionMenuSoleItem(content: more) { item in
                         Button(action: item.action) {
                             tile(icon: item.icon, title: item.title, isOn: false)
                         }
@@ -208,7 +208,7 @@
                         }
                         .buttonStyle(.plain)
                         .popover(isPresented: $isMoreOpen, arrowEdge: .bottom) {
-                            MacActionMenuPanel(content: more)
+                            ActionMenuPanel(content: more)
                         }
                     }
                 }
@@ -274,7 +274,7 @@
                 MacInspectorQuickAction(icon: IconKit.star, title: "Favorite", isOn: true) {},
                 MacInspectorQuickAction(icon: IconKit.download, title: "Download", isEnabled: false) {},
             ], showsMore: true) {
-                MacActionMenuButton("Rename…", icon: IconKit.rename) {}
+                ActionMenuButton("Rename…", icon: IconKit.rename) {}
             }
             MacInspectorGroup {
                 MacInspectorRow("Kind", "PDF")
@@ -302,6 +302,6 @@
         .padding(MacInspectorMetrics.padding)
         .frame(width: MacInspectorMetrics.width)
         .background(Color.macCard)
-        .macTextScale(MacTextScale.range.upperBound)
+        .macTextScale(TextScale.range.upperBound)
     }
 #endif

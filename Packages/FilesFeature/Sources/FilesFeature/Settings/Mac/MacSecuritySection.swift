@@ -13,23 +13,23 @@
         }
 
         var body: some View {
-            MacFormGroup(L10n.Settings.sectionSecurity) {
+            FormGroup(L10n.Settings.sectionSecurity) {
                 if store.shouldShowPasswordRow {
-                    MacFormRow(L10n.Common.password) {
+                    FormRow(L10n.Common.password) {
                         actionButton(L10n.MacSettings.changePassword) { store.send(.changePasswordButtonTapped) }
                     }
                 }
                 if store.shouldShowTwoFactorRow {
-                    MacFormRow(L10n.TwoFactor.navigationTitle) {
+                    FormRow(L10n.TwoFactor.navigationTitle) {
                         actionButton(L10n.TwoFactor.manageButton) { store.send(.twoFactorButtonTapped) }
                     }
                 }
-                MacFormRow {
+                FormRow {
                     let detail = store.clientCertificateStatus.settingsDetail()
                     if detail.isEmpty {
                         Text(L10n.Settings.clientCertificate)
                     } else {
-                        MacFormRowTitle(title: L10n.Settings.clientCertificate, subtitle: detail)
+                        FormRowTitle(title: L10n.Settings.clientCertificate, subtitle: detail)
                     }
                 } control: {
                     actionButton(L10n.ellipsized(L10n.Login.manageClientCertificate)) {
@@ -43,8 +43,8 @@
                 )
                 .accessibilityIdentifier(AccessibilityIdentifiers.Settings.requireSignInToggle)
                 if let requireSignIn {
-                    MacFormRow(L10n.RequireSignIn.sectionLock) {
-                        MacPopup(
+                    FormRow(L10n.RequireSignIn.sectionLock) {
+                        DSPopup(
                             L10n.RequireSignIn.sectionLock,
                             valueLabel: requireSignIn.lockAfter.title,
                             selection: store.requireSignIn(\.lockAfter)
@@ -72,7 +72,7 @@
     }
 
     #Preview("Off") {
-        MacFormPage {
+        FormPage {
             MacSecuritySection(store: Store(initialState: .preview) { SettingsFeature() })
         }
         .previewCanvas(.settingsPane)
@@ -80,7 +80,7 @@
     }
 
     #Preview("On") {
-        MacFormPage {
+        FormPage {
             MacSecuritySection(store: Store(initialState: .previewRequiringSignIn) { SettingsFeature() })
         }
         .previewCanvas(.settingsPane)

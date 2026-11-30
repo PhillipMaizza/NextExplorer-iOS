@@ -29,7 +29,7 @@
                 case .volumes: volumesTab
                 }
                 if let error = store.detailErrorMessage {
-                    MacNote(error, kind: .error)
+                    DSNote(error, kind: .error)
                 }
             }
         }
@@ -56,7 +56,7 @@
 
         private var profileTab: some View {
             VStack(alignment: .leading, spacing: .space8) {
-                MacFormGroup(L10n.UserDetail.sectionGeneralInfo) {
+                FormGroup(L10n.UserDetail.sectionGeneralInfo) {
                     profileFieldRows
                 }
                 profileNotes
@@ -68,7 +68,7 @@
                         isEnabled: store.isProfileSaveEnabled
                     ) { store.send(.saveProfileTapped) }
                 }
-                MacFormGroup(L10n.UserDetail.sectionRoles) {
+                FormGroup(L10n.UserDetail.sectionRoles) {
                     roleRow
                 }
                 .padding(.top, .space8)
@@ -102,14 +102,14 @@
         }
 
         private var roleRow: some View {
-            MacFormRow {
-                MacFormRowTitle(
+            FormRow {
+                FormRowTitle(
                     title: L10n.UserDetail.roleAdmin,
                     subtitle: user.isAdmin ? L10n.UserDetail.roleAdminLocked : L10n.UserDetail.roleAdminSubtitle
                 )
             } control: {
                 if store.isUpdatingRoles {
-                    MacSpinner()
+                    RegularSpinner()
                 } else if !user.isAdmin {
                     Button { store.send(.grantAdminTapped) } label: {
                         accountActionLabel(L10n.UserDetail.roleGrantAdmin, icon: IconKit.shield)
@@ -127,9 +127,9 @@
                     .foregroundStyle(Color.negativeText)
                     .padding(.horizontal, .space4)
                     .accessibilityAddTraits(.isHeader)
-                MacFormGroup {
-                    MacFormRow {
-                        MacFormRowTitle(
+                FormGroup {
+                    FormRow {
+                        FormRowTitle(
                             title: L10n.UserDetail.dangerZoneRemoveUser,
                             subtitle: L10n.UserDetail.dangerZoneSubtitle
                         )
@@ -152,8 +152,8 @@
 
         private var securityTab: some View {
             VStack(alignment: .leading, spacing: .space16) {
-                MacFormGroup(L10n.UserDetail.sectionLocalPassword) {
-                    MacFormRow {
+                FormGroup(L10n.UserDetail.sectionLocalPassword) {
+                    FormRow {
                         Text(user.hasLocalPassword ? L10n.UserDetail.passwordHasLocal : L10n.UserDetail.passwordSSOOnly)
                             .fixedSize(horizontal: false, vertical: true)
                     } control: {
@@ -168,10 +168,10 @@
                 }
                 let recoveryRows = store.isViewingOwnAccount ? [] : UserRecoveryRow.rows(for: user)
                 if !recoveryRows.isEmpty {
-                    MacFormGroup(L10n.UserDetail.sectionAccountRecovery) {
+                    FormGroup(L10n.UserDetail.sectionAccountRecovery) {
                         ForEach(recoveryRows) { row in
-                            MacFormRow {
-                                MacFormRowTitle(title: row.title, subtitle: row.subtitle)
+                            FormRow {
+                                FormRowTitle(title: row.title, subtitle: row.subtitle)
                             } control: {
                                 Button(
                                     row.reset.actionTitle,
@@ -188,14 +188,14 @@
                         }
                     }
                 }
-                MacFormGroup(L10n.UserDetail.sectionSSO) {
-                    MacFormRow {
+                FormGroup(L10n.UserDetail.sectionSSO) {
+                    FormRow {
                         if user.oidcMethods.isEmpty {
                             Text(L10n.UserDetail.ssoNone)
                         } else {
                             HStack(spacing: .space8) {
                                 ForEach(Array(user.oidcMethods.enumerated()), id: \.offset) { _, method in
-                                    MacChip(text: method.provider ?? L10n.UserDetail.ssoBadge, tone: .green)
+                                    DSChip(text: method.provider ?? L10n.UserDetail.ssoBadge, tone: .green)
                                 }
                             }
                         }
@@ -208,15 +208,15 @@
 
         private var volumesTab: some View {
             VStack(alignment: .leading, spacing: .space8) {
-                MacFormGroup(L10n.UserDetail.sectionAssignedVolumes) {
+                FormGroup(L10n.UserDetail.sectionAssignedVolumes) {
                     if store.volumesPhase == .loading {
-                        MacFormRow {
-                            MacSpinner()
+                        FormRow {
+                            RegularSpinner()
                         } control: {
                             EmptyView()
                         }
                     } else if store.volumes.isEmpty {
-                        MacFormRow {
+                        FormRow {
                             Text(L10n.UserDetail.volumesNone).foregroundStyle(Color.macChromeSecondary)
                         } control: {
                             EmptyView()
@@ -226,7 +226,7 @@
                         volumeRow(volume)
                     }
                 }
-                MacFormFootnote(L10n.UserDetail.volumesFootnote)
+                FormFootnote(L10n.UserDetail.volumesFootnote)
                 Button(L10n.ellipsized(L10n.UserDetail.volumesAssign)) { store.send(.addVolumeTapped) }
                     .buttonStyle(.macDS(.primary, size: .small))
                     .padding(.top, .space8)
@@ -234,7 +234,7 @@
         }
 
         private func volumeRow(_ volume: UserVolume) -> some View {
-            MacFormRow {
+            FormRow {
                 HStack(spacing: .space12) {
                     MacItemIcon(kind: "", isDirectory: true)
                     VStack(alignment: .leading, spacing: .space2) {
@@ -248,7 +248,7 @@
                 }
             } control: {
                 HStack(spacing: .space8) {
-                    MacChip(
+                    DSChip(
                         text: volume.accessMode == .readonly ? L10n.AccessMode.readonly : L10n.AccessMode.readwrite,
                         tone: volume.accessMode == .readonly ? .gray : .green
                     )
@@ -266,10 +266,10 @@
         @ViewBuilder
         private var profileNotes: some View {
             if store.isProfileDirty, let error = store.profileUsernameError {
-                MacNote(error, kind: .error)
+                DSNote(error, kind: .error)
             }
             if store.isProfileDirty, let error = store.profileEmailError {
-                MacNote(error, kind: .error)
+                DSNote(error, kind: .error)
             }
         }
 
@@ -279,7 +279,7 @@
             _ keyPath: KeyPath<UserManagementFeature.State, String>,
             _ action: @escaping @Sendable (String) -> UserManagementFeature.Action
         ) -> some View {
-            MacFormRow(title) {
+            FormRow(title) {
                 field(title, prompt: prompt, keyPath, action)
                     .frame(width: Metrics.fieldWidth)
             }
@@ -291,7 +291,7 @@
             _ keyPath: KeyPath<UserManagementFeature.State, String>,
             _ action: @escaping @Sendable (String) -> UserManagementFeature.Action
         ) -> some View {
-            MacTextField(
+            RegularTextField(
                 title,
                 text: Binding(get: { store.state[keyPath: keyPath] }, set: { store.send(action($0)) }),
                 prompt: prompt

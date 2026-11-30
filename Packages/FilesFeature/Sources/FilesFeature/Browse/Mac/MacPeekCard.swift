@@ -107,19 +107,19 @@
                         .buttonStyle(.macDS(.primary))
                 }
                 if let onShare {
-                    MacIconButton(IconKit.link, label: L10n.Common.share, action: onShare)
+                    DSIconButton(IconKit.link, label: L10n.Common.share, action: onShare)
                 }
                 if showsMore {
-                    MacActionMenuSoleItem(content: more) { item in
-                        MacIconButton(item.icon, label: item.title, action: item.action)
+                    ActionMenuSoleItem(content: more) { item in
+                        DSIconButton(item.icon, label: item.title, action: item.action)
                     } many: {
-                        MacIconButton(IconKit.ellipsis, label: L10n.Common.more) { isMoreOpen.toggle() }
+                        DSIconButton(IconKit.ellipsis, label: L10n.Common.more) { isMoreOpen.toggle() }
                             .popover(isPresented: $isMoreOpen, arrowEdge: .bottom) {
-                                MacActionMenuPanel(content: more)
+                                ActionMenuPanel(content: more)
                             }
                     }
                 }
-                MacIconButton(IconKit.close, label: L10n.Common.close, action: onClose)
+                DSIconButton(IconKit.close, label: L10n.Common.close, action: onClose)
             }
             .padding(.leading, .space24)
             .padding(.trailing, .space16)
@@ -213,7 +213,7 @@
                 onStep: { _ in },
                 onClose: {}
             ) {
-                MacActionMenuButton(L10n.Common.share, icon: IconKit.link) {}
+                ActionMenuButton(L10n.Common.share, icon: IconKit.link) {}
             }
             .padding(MacPeekMetrics.margin)
             .frame(width: 960, height: 820)

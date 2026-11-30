@@ -52,7 +52,7 @@
                 if store.isAtRoot {
                     MacItemTile(kind: store.archive.kind, isDirectory: false, size: MacPeekMetrics.iconSize)
                 } else {
-                    MacIconButton(IconKit.back, label: L10n.Common.back) { store.send(.backTapped) }
+                    DSIconButton(IconKit.back, label: L10n.Common.back) { store.send(.backTapped) }
                 }
                 VStack(alignment: .leading, spacing: .space2) {
                     ArchivePeekCrumbs(names: store.crumbs, onTap: { store.send(.crumbTapped($0)) })
@@ -65,7 +65,7 @@
                     Button(L10n.Browse.actionExtract) { onExtract(store.extractPaths) }
                         .buttonStyle(.macDS(.primary))
                 }
-                MacIconButton(IconKit.close, label: L10n.Common.close, action: onClose)
+                DSIconButton(IconKit.close, label: L10n.Common.close, action: onClose)
             }
             .padding(.leading, .space24)
             .padding(.trailing, .space16)

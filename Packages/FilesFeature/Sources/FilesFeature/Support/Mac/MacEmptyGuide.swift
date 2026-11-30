@@ -130,9 +130,9 @@
             VStack(alignment: .leading, spacing: .zero) {
                 ForEach(Item.allCases, id: \.self) { item in
                     if item == .favorite || item == .delete {
-                        MacActionMenuDivider()
+                        ActionMenuDivider()
                     }
-                    MacActionMenuRow(item.title, icon: item.icon, isDestructive: item == .delete)
+                    ActionMenuRow(item.title, icon: item.icon, isDestructive: item == .delete)
                         .background(
                             item == highlighted ? Color.accent.opacity(Metrics.highlightTint) : Color.clear,
                             in: RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)

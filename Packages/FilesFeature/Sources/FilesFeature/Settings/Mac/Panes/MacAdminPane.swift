@@ -29,17 +29,17 @@
         }
 
         var body: some View {
-            MacFormPage {
+            FormPage {
                 Group {
                     switch phase {
                     case .unavailable:
-                        MacNote(unavailableMessage, kind: .info)
+                        DSNote(unavailableMessage, kind: .info)
                     case .failed:
-                        MacNote(failureMessage ?? "", kind: .error)
+                        DSNote(failureMessage ?? "", kind: .error)
                         Button(L10n.Common.retry, action: onAppear)
                             .buttonStyle(.macDS(.secondary, size: .small))
                     case .loading:
-                        MacSpinner()
+                        RegularSpinner()
                             .frame(maxWidth: .infinity)
                     case .loaded:
                         content()
@@ -68,28 +68,28 @@
         let onToggle: (String) -> Void
 
         var body: some View {
-            MacFormGroup(environmentTitle) {
+            FormGroup(environmentTitle) {
                 if environmentPaths.isEmpty {
-                    MacFormRow {
+                    FormRow {
                         Text(emptyTitle).foregroundStyle(Color.macChromeSecondary)
                     } control: {
                         EmptyView()
                     }
                 }
                 ForEach(environmentPaths, id: \.self) { path in
-                    MacFormRow {
+                    FormRow {
                         Text(path).monospaced()
                     } control: {
                         EmptyView()
                     }
                 }
             }
-            MacFormGroup(additionalTitle) {
+            FormGroup(additionalTitle) {
                 ForEach(displayedPaths, id: \.self) { path in
                     pathRow(path, isExcluded: checkedPaths.contains(path))
                 }
-                MacFormRow {
-                    MacTextField(placeholder, text: $newPath, prompt: placeholder)
+                FormRow {
+                    RegularTextField(placeholder, text: $newPath, prompt: placeholder)
                         .autocorrectionDisabled()
                         .onSubmit(onAdd)
                 } control: {
@@ -102,7 +102,7 @@
         }
 
         private func pathRow(_ path: String, isExcluded: Bool) -> some View {
-            MacFormRow {
+            FormRow {
                 Text(path)
                     .monospaced()
                     .strikethrough(!isExcluded)

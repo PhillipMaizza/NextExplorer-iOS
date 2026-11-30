@@ -7,7 +7,7 @@ private enum Constants {
     static let navigationSize: CGFloat = .size24
 }
 
-public struct MacMonthCalendar: View {
+public struct MonthCalendar: View {
     @Binding private var selection: Date
     private let minimum: Date?
     @State private var month: Date?
@@ -147,6 +147,6 @@ public struct MacMonthCalendar: View {
 
 #Preview("Month calendar") {
     @Previewable @State var date = Date.now
-    MacMonthCalendar(selection: $date, minimum: .now)
+    MonthCalendar(selection: $date, minimum: .now)
         .previewCanvasWidth(.control)
 }

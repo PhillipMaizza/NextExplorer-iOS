@@ -29,7 +29,7 @@
         @Namespace private var selection
 
         var body: some View {
-            MacFormSheet(
+            FormSheet(
                 title: L10n.Favorites.editTitle,
                 confirmTitle: L10n.Favorites.editSave,
                 isConfirmEnabled: store.isSaveEnabled,
@@ -60,14 +60,14 @@
                 VStack(alignment: .leading, spacing: .space4) {
                     Text(L10n.Favorites.editNameLabel)
                         .type(.body2(.semibold), style: .secondary)
-                    MacTextField(
+                    RegularTextField(
                         L10n.Favorites.editNameLabel,
                         text: $store.nameDraft.sending(\.nameChanged),
                         prompt: store.favorite.folderName,
                         isInvalid: store.nameErrorText != nil
                     )
                     .autocorrectionDisabled()
-                    MacFieldError(message: store.nameErrorText)
+                    DSFieldError(message: store.nameErrorText)
                 }
             }
         }

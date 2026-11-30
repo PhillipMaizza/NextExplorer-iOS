@@ -17,16 +17,16 @@
         @Bindable var store: StoreOf<ThumbnailSettingsFeature>
 
         var body: some View {
-            MacFormPage {
+            FormPage {
                 if store.isUnavailable {
-                    MacNote(L10n.ThumbnailSettings.unavailable, kind: .info)
+                    DSNote(L10n.ThumbnailSettings.unavailable, kind: .info)
                 } else if store.phase == .loading, store.loaded == nil {
-                    MacSpinner()
+                    RegularSpinner()
                         .frame(maxWidth: .infinity)
                 } else {
                     settingsGroup
                     if let error = store.errorMessage ?? store.phase.errorMessage {
-                        MacNote(error, kind: .error)
+                        DSNote(error, kind: .error)
                     }
                 }
             }
@@ -35,15 +35,15 @@
         }
 
         private var settingsGroup: some View {
-            MacFormGroup {
+            FormGroup {
                 MacSwitchRow(
                     L10n.ThumbnailSettings.enable,
                     help: L10n.ThumbnailSettings.enableHelp,
                     isOn: $store.draft.isEnabled.sending(\.enabledChanged)
                 )
                 Group {
-                    MacFormRow {
-                        MacFormRowTitle(
+                    FormRow {
+                        FormRowTitle(
                             title: L10n.ThumbnailSettings.quality,
                             subtitle: L10n.ThumbnailSettings.qualityHelp
                         )

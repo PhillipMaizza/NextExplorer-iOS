@@ -7,7 +7,7 @@ private enum Constants {
 }
 
 extension DSButtonSize {
-    var macHeight: MacControlHeight {
+    var macHeight: ControlHeight {
         switch self {
         case .large: .xLarge
         case .medium: .medium
@@ -24,7 +24,7 @@ extension DSButtonSize {
     }
 }
 
-public enum MacButtonTone: CaseIterable, Sendable {
+public enum ButtonTone: CaseIterable, Sendable {
     case neutral
     case success
     case accent
@@ -43,7 +43,7 @@ extension DSButtonStyle {
         self == .secondary ? .macButtonRaised : backgroundColor
     }
 
-    func macForeground(isDestructive: Bool, tone: MacButtonTone) -> Color {
+    func macForeground(isDestructive: Bool, tone: ButtonTone) -> Color {
         switch self {
         case .primary: .onAccent
         case .success, .failure, .inverted: .white
@@ -53,25 +53,25 @@ extension DSButtonStyle {
         }
     }
 
-    func macBorder(isDestructive: Bool, tone: MacButtonTone) -> Color {
+    func macBorder(isDestructive: Bool, tone: ButtonTone) -> Color {
         guard self == .outline else { return .clear }
         return isDestructive ? .negativeText : tone.outlineColor ?? .macChromeDisabled
     }
 }
 
-public struct MacDSButtonStyle: ButtonStyle {
+public struct RegularButtonStyle: ButtonStyle {
     let style: DSButtonStyle
     let size: DSButtonSize
-    let tone: MacButtonTone
+    let tone: ButtonTone
 
-    public init(style: DSButtonStyle, size: DSButtonSize, tone: MacButtonTone = .neutral) {
+    public init(style: DSButtonStyle, size: DSButtonSize, tone: ButtonTone = .neutral) {
         self.style = style
         self.size = size
         self.tone = tone
     }
 
     public func makeBody(configuration: Configuration) -> some View {
-        MacDSButtonBody(
+        RegularButtonBody(
             label: configuration.label,
             isPressed: configuration.isPressed,
             isDestructive: configuration.role == .destructive,
@@ -82,23 +82,23 @@ public struct MacDSButtonStyle: ButtonStyle {
     }
 }
 
-public extension ButtonStyle where Self == MacDSButtonStyle {
+public extension ButtonStyle where Self == RegularButtonStyle {
     static func macDS(
         _ style: DSButtonStyle = .secondary,
         size: DSButtonSize = .medium,
-        tone: MacButtonTone = .neutral
-    ) -> MacDSButtonStyle {
-        MacDSButtonStyle(style: style, size: size, tone: tone)
+        tone: ButtonTone = .neutral
+    ) -> RegularButtonStyle {
+        RegularButtonStyle(style: style, size: size, tone: tone)
     }
 }
 
-private struct MacDSButtonBody<Label: View>: View {
+private struct RegularButtonBody<Label: View>: View {
     let label: Label
     let isPressed: Bool
     let isDestructive: Bool
     let style: DSButtonStyle
     let size: DSButtonSize
-    let tone: MacButtonTone
+    let tone: ButtonTone
 
     var body: some View {
         label
@@ -109,23 +109,23 @@ private struct MacDSButtonBody<Label: View>: View {
             .macMinHeight(size.macHeight)
             .background {
                 if style == .secondary {
-                    MacButtonShape.pill.fill(style.macFill)
+                    ButtonShape.pill.fill(style.macFill)
                         .elevation(.level1)
                 } else {
-                    MacButtonShape.pill.fill(style.macFill)
+                    ButtonShape.pill.fill(style.macFill)
                 }
             }
             .overlay(
-                MacButtonShape.pill.strokeBorder(
+                ButtonShape.pill.strokeBorder(
                     style.macBorder(isDestructive: isDestructive, tone: tone),
                     lineWidth: .borderWidthHairline
                 )
             )
-            .modifier(MacButtonInteraction(shape: MacButtonShape.pill, isPressed: isPressed))
+            .modifier(ButtonInteraction(shape: ButtonShape.pill, isPressed: isPressed))
     }
 }
 
-public struct MacToolbarButtonStyle: ButtonStyle {
+public struct ToolbarButtonStyle: ButtonStyle {
     let isAccent: Bool
 
     public init(isAccent: Bool = false) {
@@ -133,21 +133,21 @@ public struct MacToolbarButtonStyle: ButtonStyle {
     }
 
     public func makeBody(configuration: Configuration) -> some View {
-        MacToolbarButtonBody(label: configuration.label, isPressed: configuration.isPressed, isAccent: isAccent)
+        ToolbarButtonBody(label: configuration.label, isPressed: configuration.isPressed, isAccent: isAccent)
     }
 }
 
-public extension ButtonStyle where Self == MacToolbarButtonStyle {
-    static var macToolbar: MacToolbarButtonStyle {
-        MacToolbarButtonStyle()
+public extension ButtonStyle where Self == ToolbarButtonStyle {
+    static var macToolbar: ToolbarButtonStyle {
+        ToolbarButtonStyle()
     }
 
-    static var macToolbarAccent: MacToolbarButtonStyle {
-        MacToolbarButtonStyle(isAccent: true)
+    static var macToolbarAccent: ToolbarButtonStyle {
+        ToolbarButtonStyle(isAccent: true)
     }
 }
 
-private struct MacToolbarButtonBody<Label: View>: View {
+private struct ToolbarButtonBody<Label: View>: View {
     let label: Label
     let isPressed: Bool
     let isAccent: Bool
@@ -158,17 +158,17 @@ private struct MacToolbarButtonBody<Label: View>: View {
             .type(.body2(.regular))
             .macSquare(.iconSmall)
             .foregroundStyle(isAccent ? Color.onAccent : Color.macChromeText)
-            .macSquare(MacControlHeight.large.points)
+            .macSquare(ControlHeight.large.points)
             .background(Circle().fill(isAccent ? Color.accent : Color.macChromeButton))
-            .modifier(MacButtonInteraction(shape: Circle(), isPressed: isPressed))
+            .modifier(ButtonInteraction(shape: Circle(), isPressed: isPressed))
     }
 }
 
-enum MacButtonShape {
+enum ButtonShape {
     static let pill = Capsule(style: .continuous)
 }
 
-struct MacButtonInteraction<S: InsettableShape>: ViewModifier {
+struct ButtonInteraction<S: InsettableShape>: ViewModifier {
     let shape: S
     let isPressed: Bool
     @Environment(\.isEnabled) private var isEnabled
@@ -239,7 +239,7 @@ public extension View {
             }
         }
         HStack(spacing: .space8) {
-            ForEach(MacButtonTone.allCases, id: \.self) { tone in
+            ForEach(ButtonTone.allCases, id: \.self) { tone in
                 Button(L10n.Common.edit) {}.buttonStyle(.macDS(.outline, size: .small, tone: tone))
             }
             Button(L10n.Common.delete, role: .destructive) {}.buttonStyle(.macDS(.outline, size: .small))
@@ -257,11 +257,11 @@ public extension View {
     HStack(spacing: .space12) {
         Button {} label: { Label { Text(L10n.Common.more) } icon: { IconKit.moreOptions } }.buttonStyle(.macToolbar)
         Button {} label: {
-            Label { Text(L10n.Common.share) } icon: { IconKit.link.iconFrame(MacActionMenuMetrics.iconSize) }
+            Label { Text(L10n.Common.share) } icon: { IconKit.link.iconFrame(ActionMenuMetrics.iconSize) }
         }
         .buttonStyle(.macToolbar)
         Button {} label: {
-            Label { Text(L10n.Common.download) } icon: { IconKit.upload.iconFrame(MacActionMenuMetrics.iconSize) }
+            Label { Text(L10n.Common.download) } icon: { IconKit.upload.iconFrame(ActionMenuMetrics.iconSize) }
         }
         .buttonStyle(.macToolbarAccent)
         Button {} label: { Label { Text(L10n.Common.more) } icon: { IconKit.moreOptions } }.buttonStyle(.macToolbar)

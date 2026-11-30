@@ -1,7 +1,7 @@
 import Localization
 import SwiftUI
 
-public struct MacIconButton: View {
+public struct DSIconButton: View {
     private enum Metrics {
         static let miniGlyph: CGFloat = 9
     }
@@ -13,9 +13,9 @@ public struct MacIconButton: View {
 
         var side: CGFloat {
             switch self {
-            case .regular: MacControlHeight.large.points
-            case .compact: MacControlHeight.regular.points
-            case .mini: MacControlHeight.mini.points
+            case .regular: ControlHeight.large.points
+            case .compact: ControlHeight.regular.points
+            case .mini: ControlHeight.mini.points
             }
         }
 
@@ -57,24 +57,24 @@ public struct MacIconButton: View {
 
     public var body: some View {
         Button(action: action) {
-            MacIconGlyph(icon, isFilled: isFilled, size: size, tint: tint)
+            IconGlyph(icon, isFilled: isFilled, size: size, tint: tint)
         }
         .buttonStyle(.plain)
         .accessibilityLabelWithTooltip(label)
     }
 }
 
-public struct MacIconGlyph: View {
+public struct IconGlyph: View {
     let icon: Image
     let isFilled: Bool
-    let size: MacIconButton.Size
+    let size: DSIconButton.Size
     let tint: Color
     @Environment(\.isEnabled) private var isEnabled
 
     public init(
         _ icon: Image,
         isFilled: Bool = true,
-        size: MacIconButton.Size = .regular,
+        size: DSIconButton.Size = .regular,
         tint: Color = .primaryDS
     ) {
         self.icon = icon
@@ -103,11 +103,11 @@ public struct MacIconGlyph: View {
 
 #Preview("Icon buttons") {
     HStack(spacing: .space8) {
-        MacIconButton(IconKit.ellipsis, label: L10n.Common.more) {}
-        MacIconButton(IconKit.close, label: L10n.Common.close, isFilled: false) {}
-        MacIconButton(IconKit.close, label: L10n.Common.close, size: .compact) {}
-        MacIconButton(IconKit.retry, label: L10n.Common.retry, size: .mini, tint: .accentText) {}
-        MacIconButton(IconKit.close, label: L10n.Common.close, size: .mini, tint: .secondaryDS) {}
+        DSIconButton(IconKit.ellipsis, label: L10n.Common.more) {}
+        DSIconButton(IconKit.close, label: L10n.Common.close, isFilled: false) {}
+        DSIconButton(IconKit.close, label: L10n.Common.close, size: .compact) {}
+        DSIconButton(IconKit.retry, label: L10n.Common.retry, size: .mini, tint: .accentText) {}
+        DSIconButton(IconKit.close, label: L10n.Common.close, size: .mini, tint: .secondaryDS) {}
     }
     .padding(.space16)
     .background(Color.macCard)

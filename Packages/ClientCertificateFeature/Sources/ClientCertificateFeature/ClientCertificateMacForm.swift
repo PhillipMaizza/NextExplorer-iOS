@@ -14,7 +14,7 @@
         @Bindable var store: StoreOf<ClientCertificateFeature>
 
         var body: some View {
-            MacFormSheet(
+            FormSheet(
                 title: L10n.ClientCertificate.title,
                 message: L10n.ClientCertificate.intro,
                 confirmTitle: confirmTitle,

@@ -18,11 +18,11 @@
         var body: some View {
             VStack(spacing: .space16) {
                 HStack(spacing: .space16) {
-                    MacIconButton(IconKit.back, label: L10n.VersionedFiles.previous) { onStep(-1) }
+                    DSIconButton(IconKit.back, label: L10n.VersionedFiles.previous) { onStep(-1) }
                         .disabled(index == .zero)
                     content
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    MacIconButton(IconKit.chevronRight, label: L10n.VersionedFiles.next) { onStep(1) }
+                    DSIconButton(IconKit.chevronRight, label: L10n.VersionedFiles.next) { onStep(1) }
                         .disabled(index >= files.count - 1)
                 }
                 if files.count > 1 {

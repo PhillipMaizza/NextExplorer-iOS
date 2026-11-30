@@ -35,7 +35,7 @@
                 .fixedSize()
                 .accessibilityLabelWithTooltip(menuLabel)
             }
-            .clipShape(MacButtonShape.pill)
+            .clipShape(ButtonShape.pill)
             .macDisabledDim()
         }
     }
@@ -51,7 +51,7 @@
                 .padding(.horizontal, padding)
                 .macMinHeight(DSButtonSize.medium.macHeight)
                 .background(DSButtonStyle.primary.macFill)
-                .modifier(MacButtonInteraction(shape: Rectangle(), isPressed: configuration.isPressed))
+                .modifier(ButtonInteraction(shape: Rectangle(), isPressed: configuration.isPressed))
         }
     }
 

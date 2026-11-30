@@ -10,7 +10,7 @@
         static let compactBoxIconSize: CGFloat = 14
         static let copiedHold: Duration = .milliseconds(1500)
         static let optionMinHeight: CGFloat = 46
-        static let optionIcon: CGFloat = MacActionMenuMetrics.iconSize
+        static let optionIcon: CGFloat = ActionMenuMetrics.iconSize
     }
 
     public struct MacLabeledField<Content: View>: View {
@@ -205,7 +205,7 @@
                 HStack(spacing: .space4) {
                     Text(title).type(.body2(icon == nil ? .semibold : .regular))
                     if let info {
-                        MacInfoButton(info)
+                        InfoButton(info)
                     }
                 }
                 if let subtitle {
@@ -231,7 +231,7 @@
     #Preview("Labeled field") {
         VStack(alignment: .leading, spacing: .space16) {
             MacLabeledField("Label") {
-                MacTextField("Label", text: .constant("Website"))
+                RegularTextField("Label", text: .constant("Website"))
             }
             MacLabeledField("Access Mode", hint: "People can open and download.") {
                 MacSegmentedPicker(
@@ -246,7 +246,7 @@
     }
 
     #Preview("Toggle options") {
-        MacFormGroup {
+        FormGroup {
             MacToggleOption("Password protect", isOn: .constant(true)) {
                 MacSecureField("Password", text: .constant(""))
             }

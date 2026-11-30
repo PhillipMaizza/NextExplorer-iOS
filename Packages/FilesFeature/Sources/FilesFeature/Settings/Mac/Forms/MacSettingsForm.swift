@@ -16,7 +16,7 @@
         var body: some View {
             HStack(spacing: Metrics.rowSpacing) {
                 if isSaving {
-                    MacSpinner()
+                    RegularSpinner()
                 }
                 Button(title, action: action)
                     .buttonStyle(.macDS(.primary))

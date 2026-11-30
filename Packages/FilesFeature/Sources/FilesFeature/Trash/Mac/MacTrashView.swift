@@ -24,7 +24,7 @@
             MacTableColumnFit(
                 width: width,
                 nameWidth: Metrics.nameColumnMinWidth,
-                spacing: MacTableMetrics.columnSpacing,
+                spacing: DSTableMetrics.columnSpacing,
                 byPriority: [
                     (.deletedOn, Metrics.dateColumnWidth),
                     (.location, Metrics.locationColumnMinWidth),

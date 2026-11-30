@@ -1,6 +1,6 @@
 import SwiftUI
 
-public enum MacActionMenuMetrics {
+public enum ActionMenuMetrics {
     static let width: CGFloat = 250
     static let padding: CGFloat = 5
     static let rowRadius: CGFloat = .radiusSmall
@@ -12,15 +12,15 @@ public enum MacActionMenuMetrics {
     static let dividerSpacing: CGFloat = 5
 }
 
-private typealias Metrics = MacActionMenuMetrics
+private typealias Metrics = ActionMenuMetrics
 
-public enum MacActionMenuAccessory: Equatable {
+public enum ActionMenuAccessory: Equatable {
     case none
     case shortcut(String)
     case submenu
 }
 
-public struct MacActionMenuPanel<Content: View>: View {
+public struct ActionMenuPanel<Content: View>: View {
     @ViewBuilder let content: () -> Content
 
     public init(@ViewBuilder content: @escaping () -> Content) {
@@ -55,19 +55,19 @@ extension Array {
 
 extension ContainerValues {
     @Entry var isMacActionMenuDivider = false
-    @Entry var macActionMenuItem: MacActionMenuItem?
+    @Entry var macActionMenuItem: ActionMenuItem?
 }
 
-public struct MacActionMenuRow: View {
+public struct ActionMenuRow: View {
     let title: String
     let icon: Image
-    var accessory = MacActionMenuAccessory.none
+    var accessory = ActionMenuAccessory.none
     var isDestructive = false
     @State private var isHovered = false
     public init(
         _ title: String,
         icon: Image,
-        accessory: MacActionMenuAccessory = .none,
+        accessory: ActionMenuAccessory = .none,
         isDestructive: Bool = false
     ) {
         self.title = title
@@ -107,10 +107,10 @@ public struct MacActionMenuRow: View {
     }
 }
 
-public struct MacActionMenuButton: View {
+public struct ActionMenuButton: View {
     let title: String
     let icon: Image
-    var accessory = MacActionMenuAccessory.none
+    var accessory = ActionMenuAccessory.none
     var isDestructive = false
     let action: () -> Void
     @Environment(\.dismiss) private var dismiss
@@ -118,7 +118,7 @@ public struct MacActionMenuButton: View {
     public init(
         _ title: String,
         icon: Image,
-        accessory: MacActionMenuAccessory = .none,
+        accessory: ActionMenuAccessory = .none,
         isDestructive: Bool = false,
         action: @escaping () -> Void
     ) {
@@ -134,27 +134,27 @@ public struct MacActionMenuButton: View {
             dismiss()
             action()
         } label: {
-            MacActionMenuRow(title, icon: icon, accessory: accessory, isDestructive: isDestructive)
+            ActionMenuRow(title, icon: icon, accessory: accessory, isDestructive: isDestructive)
         }
         .buttonStyle(.plain)
-        .containerValue(\.macActionMenuItem, MacActionMenuItem(title: title, icon: icon, action: action))
+        .containerValue(\.macActionMenuItem, ActionMenuItem(title: title, icon: icon, action: action))
     }
 }
 
-public struct MacActionMenuItem {
+public struct ActionMenuItem {
     public let title: String
     public let icon: Image
     public let action: () -> Void
 }
 
-public struct MacActionMenuSoleItem<Content: View, Single: View, Many: View>: View {
+public struct ActionMenuSoleItem<Content: View, Single: View, Many: View>: View {
     private let content: () -> Content
-    private let single: (MacActionMenuItem) -> Single
+    private let single: (ActionMenuItem) -> Single
     private let many: () -> Many
 
     public init(
         @ViewBuilder content: @escaping () -> Content,
-        @ViewBuilder single: @escaping (MacActionMenuItem) -> Single,
+        @ViewBuilder single: @escaping (ActionMenuItem) -> Single,
         @ViewBuilder many: @escaping () -> Many
     ) {
         self.content = content
@@ -174,7 +174,7 @@ public struct MacActionMenuSoleItem<Content: View, Single: View, Many: View>: Vi
     }
 }
 
-public struct MacActionMenuDivider: View {
+public struct ActionMenuDivider: View {
     public init() {}
 
     public var body: some View {
@@ -188,16 +188,16 @@ public struct MacActionMenuDivider: View {
 }
 
 #Preview("Action menu") {
-    MacActionMenuPanel {
-        MacActionMenuButton("Open With", icon: IconKit.openInApp, accessory: .submenu) {}
-        MacActionMenuButton("Download", icon: IconKit.download) {}
-        MacActionMenuButton("Keep Offline", icon: IconKit.availableOffline) {}
-        MacActionMenuDivider()
-        MacActionMenuButton("Rename…", icon: IconKit.rename, accessory: .shortcut("↵")) {}
-        MacActionMenuButton("Duplicate", icon: IconKit.duplicate, accessory: .shortcut("⌘D")) {}
-        MacActionMenuButton("Compress", icon: IconKit.archiveDocument) {}.disabled(true)
-        MacActionMenuDivider()
-        MacActionMenuButton(
+    ActionMenuPanel {
+        ActionMenuButton("Open With", icon: IconKit.openInApp, accessory: .submenu) {}
+        ActionMenuButton("Download", icon: IconKit.download) {}
+        ActionMenuButton("Keep Offline", icon: IconKit.availableOffline) {}
+        ActionMenuDivider()
+        ActionMenuButton("Rename…", icon: IconKit.rename, accessory: .shortcut("↵")) {}
+        ActionMenuButton("Duplicate", icon: IconKit.duplicate, accessory: .shortcut("⌘D")) {}
+        ActionMenuButton("Compress", icon: IconKit.archiveDocument) {}.disabled(true)
+        ActionMenuDivider()
+        ActionMenuButton(
             "Move to Trash",
             icon: IconKit.delete,
             accessory: .shortcut("⌘⌫"),
@@ -207,7 +207,7 @@ public struct MacActionMenuDivider: View {
     .background(Color.macCard)
 }
 
-private struct MacMenuRowChrome: ViewModifier {
+private struct MenuRowChrome: ViewModifier {
     let isHighlighted: Bool
     @Environment(\.isEnabled) private var isEnabled
 
@@ -221,12 +221,12 @@ private struct MacMenuRowChrome: ViewModifier {
                     .fill(isHighlighted && isEnabled ? Color.macMenuHover : Color.clear)
             )
             .contentShape(Rectangle())
-            .opacity(isEnabled ? 1 : MacOpacity.disabled)
+            .opacity(isEnabled ? 1 : DSOpacity.disabled)
     }
 }
 
 extension View {
     func macContextMenuRow(isHighlighted: Bool) -> some View {
-        modifier(MacMenuRowChrome(isHighlighted: isHighlighted))
+        modifier(MenuRowChrome(isHighlighted: isHighlighted))
     }
 }

@@ -56,7 +56,7 @@
                         Button { onOpen(share) } label: {
                             Label { Text(L10n.Browse.open) } icon: {
                                 (share.isDirectory ? IconKit.folder : IconKit.document)
-                                    .iconFrame(MacActionMenuMetrics.iconSize)
+                                    .iconFrame(ActionMenuMetrics.iconSize)
                             }
                             .frame(maxWidth: .infinity)
                         }

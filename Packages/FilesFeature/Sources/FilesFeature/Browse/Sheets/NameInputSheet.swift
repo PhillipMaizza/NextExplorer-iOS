@@ -106,7 +106,7 @@ struct NameInputSheet: View {
     #if os(macOS)
         /// A native Mac dialog: the field, its error, then Cancel and the confirm button.
         private var macBody: some View {
-            MacFormSheet(
+            FormSheet(
                 title: title,
                 confirmTitle: confirmTitle,
                 isConfirmEnabled: canSubmit,
@@ -114,11 +114,16 @@ struct NameInputSheet: View {
                 onCancel: onCancel,
                 onConfirm: submit
             ) {
-                MacFormSheetRow(L10n.Browse.renameNamePlaceholder) {
-                    MacTextField(placeholder, text: nameBinding, prompt: placeholder, isInvalid: validationError != nil)
-                        .focused($isFieldFocused)
-                        .autocorrectionDisabled()
-                        .onSubmit(submit)
+                FormSheetRow(L10n.Browse.renameNamePlaceholder) {
+                    RegularTextField(
+                        placeholder,
+                        text: nameBinding,
+                        prompt: placeholder,
+                        isInvalid: validationError != nil
+                    )
+                    .focused($isFieldFocused)
+                    .autocorrectionDisabled()
+                    .onSubmit(submit)
                     if let line = validationError ?? hint {
                         Text(line)
                             .type(.body3(.regular), style: validationError == nil ? .secondary : .error)

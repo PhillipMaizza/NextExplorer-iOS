@@ -66,7 +66,7 @@
             VStack(alignment: .leading, spacing: .space12) {
                 HStack(spacing: .space8) {
                     Text(license.name).type(.headline4)
-                    MacChip(text: license.licenseName, tone: .gray)
+                    DSChip(text: license.licenseName, tone: .gray)
                 }
                 ScrollView([.vertical, .horizontal]) {
                     Text(license.text)

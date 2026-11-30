@@ -60,7 +60,7 @@
 
         public var body: some View {
             Button(action: action) {
-                MacFormRow {
+                FormRow {
                     MacFormIconLabel(title, icon: icon)
                 } control: {
                     destination.accessory
@@ -79,8 +79,8 @@
     }
 
     #Preview("Link rows") {
-        MacFormPage {
-            MacFormGroup {
+        FormPage {
+            FormGroup {
                 MacFormLinkRow("Privacy Policy", icon: IconKit.shield, destination: .external) {}
                 MacFormLinkRow("Terms of Use", icon: IconKit.document) {}
             }

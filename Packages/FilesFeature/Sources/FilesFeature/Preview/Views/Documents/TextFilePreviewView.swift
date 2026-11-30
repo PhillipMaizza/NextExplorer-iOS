@@ -173,7 +173,7 @@ struct TextFilePreviewView: View {
         @ViewBuilder
         private var macMoreButton: some View {
             if isHTML, let url = FilesClient.rawFileURL(serverURL: serverURL, item: item) {
-                MacIconButton(IconKit.web, label: L10n.Browse.actionOpenInBrowser) { openURL(url) }
+                DSIconButton(IconKit.web, label: L10n.Browse.actionOpenInBrowser) { openURL(url) }
             }
         }
     #else

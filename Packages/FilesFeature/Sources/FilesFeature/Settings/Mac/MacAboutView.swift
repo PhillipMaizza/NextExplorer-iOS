@@ -59,9 +59,9 @@
             VStack(spacing: .space24) {
                 identity
                 VStack(spacing: .space16) {
-                    MacFormGroup {
+                    FormGroup {
                         if let onTip {
-                            MacFormRow {
+                            FormRow {
                                 MacFormIconLabel(L10n.Settings.creditsLikeApp, icon: IconKit.coffee)
                             } control: {
                                 Button(L10n.Settings.creditsBuyCoffee, action: onTip)
@@ -73,7 +73,7 @@
                             openURL(AppLinks.supportMail)
                         }
                     }
-                    MacFormGroup {
+                    FormGroup {
                         MacFormLinkRow(L10n.Settings.rowPrivacyPolicy, icon: IconKit.shield, destination: .external) {
                             openURL(AppLinks.privacy)
                         }

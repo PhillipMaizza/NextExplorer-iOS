@@ -20,9 +20,9 @@
         @State private var isChoosingIcon = false
 
         var body: some View {
-            MacFormPage {
-                MacFormGroup {
-                    MacFormRow {
+            FormPage {
+                FormGroup {
+                    FormRow {
                         HStack(spacing: .space16) {
                             ServerLogoThumbnail(
                                 branding: store.branding,
@@ -37,8 +37,8 @@
                             .buttonStyle(.macDS(.secondary, size: .small))
                     }
                     .frame(minHeight: Metrics.iconRowHeight)
-                    MacFormRow(L10n.ServerDetails.nameLabel) {
-                        MacTextField(
+                    FormRow(L10n.ServerDetails.nameLabel) {
+                        RegularTextField(
                             L10n.ServerDetails.nameLabel,
                             text: $store.nameDraft.sending(\.nameChanged),
                             prompt: L10n.ServerDetails.namePlaceholder
@@ -47,7 +47,7 @@
                         .onSubmit { store.send(.updateTapped) }
                     }
                     if store.nameError == .empty {
-                        MacFormRow {
+                        FormRow {
                             Text(L10n.ServerDetails.nameErrorEmpty).foregroundStyle(Color.negativeText)
                         } control: {
                             EmptyView()
@@ -55,8 +55,8 @@
                     }
                 }
                 VStack(alignment: .leading, spacing: .space8) {
-                    MacFormGroup {
-                        MacFormRow(L10n.ServerDetails.urlLabel) {
+                    FormGroup {
+                        FormRow(L10n.ServerDetails.urlLabel) {
                             Text(store.serverURL.absoluteString)
                                 .type(.body2(.regular), style: .secondary)
                                 .lineLimit(1)
@@ -64,10 +64,10 @@
                                 .textSelection(.enabled)
                         }
                     }
-                    MacFormFootnote(L10n.ServerDetails.urlFootnote)
+                    FormFootnote(L10n.ServerDetails.urlFootnote)
                 }
                 if let error = store.errorMessage {
-                    MacNote(error, kind: .error)
+                    DSNote(error, kind: .error)
                 }
             }
             .disabled(store.isSaving)

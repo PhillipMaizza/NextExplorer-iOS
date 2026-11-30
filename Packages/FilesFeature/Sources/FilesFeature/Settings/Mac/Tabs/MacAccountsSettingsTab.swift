@@ -22,8 +22,8 @@
         }
 
         var body: some View {
-            MacFormPage {
-                MacFormGroup {
+            FormPage {
+                FormGroup {
                     ForEach(store.accountRows) { account in
                         MacAccountRow(
                             store: store,
@@ -66,7 +66,7 @@
         }
 
         private func detailsGroup(_ account: AccountSummary) -> some View {
-            MacFormGroup(account.displayName) {
+            FormGroup(account.displayName) {
                 MacValueRow(L10n.MacSettings.username, account.username)
                 if account.isActive {
                     if let email = store.user.email, !email.isEmpty {
@@ -104,7 +104,7 @@
         let onSelect: () -> Void
 
         var body: some View {
-            MacFormRow {
+            FormRow {
                 HStack(spacing: .space12) {
                     AvatarView.person(account.displayName, size: Metrics.avatarSize)
                     VStack(alignment: .leading, spacing: .space2) {
@@ -113,7 +113,7 @@
                                 .type(.body2(.semibold))
                                 .lineLimit(1)
                             if account.isAdmin {
-                                MacChip.admin()
+                                DSChip.admin()
                             }
                         }
                         if let server = account.serverSubtitle {
@@ -126,7 +126,7 @@
                 }
             } control: {
                 if account.isActive {
-                    MacChip(text: L10n.Settings.badgeActive, tone: .green)
+                    DSChip(text: L10n.Settings.badgeActive, tone: .green)
                 } else if !isSelected {
                     Button(L10n.MacSettings.switchAccount) { store.send(.switchAccountTapped(account.id)) }
                         .buttonStyle(.macDS(.secondary, size: .small))

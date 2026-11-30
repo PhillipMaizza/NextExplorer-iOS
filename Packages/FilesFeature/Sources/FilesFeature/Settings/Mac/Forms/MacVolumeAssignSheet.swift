@@ -27,7 +27,7 @@
         var body: some View {
             let sheet = store.volumeSheet
             let isEditing = sheet?.isEditing ?? false
-            MacFormSheet(
+            FormSheet(
                 title: isEditing ? L10n.UserDetail.volumeSheetTitleEdit : L10n.UserDetail.volumeSheetTitleNew,
                 confirmTitle: isEditing ? L10n.UserDetail.volumeSheetSaveEdit : L10n.UserDetail.volumeSheetSaveNew,
                 isConfirmEnabled: sheet?.isSubmitEnabled ?? false,
@@ -37,14 +37,14 @@
                 onCancel: { store.send(.volumeSheetDismissed) },
                 onConfirm: { store.send(.volumeSubmitTapped) }
             ) {
-                MacFormSheetRow(L10n.UserDetail.volumeSheetLabelField) {
-                    MacTextField(L10n.UserDetail.volumeSheetLabelField, text: Binding(
+                FormSheetRow(L10n.UserDetail.volumeSheetLabelField) {
+                    RegularTextField(L10n.UserDetail.volumeSheetLabelField, text: Binding(
                         get: { store.volumeSheet?.label ?? "" },
                         set: { store.send(.volumeLabelChanged($0)) }
                     ), prompt: L10n.UserDetail.volumeSheetLabelPlaceholder)
                         .autocorrectionDisabled()
                 }
-                MacFormSheetRow(L10n.UserDetail.volumeSheetAccessMode) {
+                FormSheetRow(L10n.UserDetail.volumeSheetAccessMode) {
                     MacSegmentedPicker(
                         L10n.UserDetail.volumeSheetAccessMode,
                         options: ShareAccessMode.allCases,
@@ -54,7 +54,7 @@
                         )
                     ) { $0.title }
                 }
-                MacFormSheetRow(L10n.UserDetail.volumeSheetDirectory) {
+                FormSheetRow(L10n.UserDetail.volumeSheetDirectory) {
                     if isEditing {
                         Text(sheet?.selectedPath ?? "")
                             .monospaced()
@@ -110,7 +110,7 @@
                 .frame(height: Metrics.browserHeight)
                 .overlay {
                     if browsePhase == .loading, listing == nil {
-                        MacSpinner()
+                        RegularSpinner()
                             .macDialogReveal()
                     }
                 }

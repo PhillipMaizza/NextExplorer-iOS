@@ -71,7 +71,7 @@ struct SystemShareButton: View {
     var body: some View {
         #if os(macOS)
             Button { model.prepare(source) } label: {
-                MacIconGlyph(IconKit.share, tint: model.hasFailed ? Color.negativeText : Color.primaryDS)
+                IconGlyph(IconKit.share, tint: model.hasFailed ? Color.negativeText : Color.primaryDS)
                     .macWorking(model.isPreparing)
             }
             .buttonStyle(.plain)

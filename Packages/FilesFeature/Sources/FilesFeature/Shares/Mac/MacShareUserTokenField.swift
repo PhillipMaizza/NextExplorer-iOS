@@ -139,7 +139,7 @@
                 }
             )
             .padding(MacInspectorMetrics.padding)
-            .frame(width: MacFormSheetMetrics.width)
+            .frame(width: FormSheetMetrics.width)
         }
     }
 

@@ -1,7 +1,7 @@
 import Localization
 import SwiftUI
 
-public enum MacFormSheetMetrics {
+public enum FormSheetMetrics {
     public static let width: CGFloat = 480
     static let padding: CGFloat = .space24
     public static let spacing: CGFloat = .space16
@@ -9,9 +9,9 @@ public enum MacFormSheetMetrics {
     static let successBadgeSize: CGFloat = .size32
 }
 
-private typealias Metrics = MacFormSheetMetrics
+private typealias Metrics = FormSheetMetrics
 
-public struct MacDialogHeading: View {
+public struct DialogHeading: View {
     let title: String
     let message: String?
 
@@ -32,14 +32,14 @@ public struct MacDialogHeading: View {
     }
 }
 
-public enum MacFormSheetLayout {
+public enum FormSheetLayout {
     case columns
     case stacked
 }
 
 /// A native Mac sheet around a form: its title, the labeled fields, any error, then Cancel
 /// (Esc) and the confirm button (Return) at the trailing edge.
-public struct MacFormSheet<Content: View, Below: View>: View {
+public struct FormSheet<Content: View, Below: View>: View {
     let title: String
     /// Explanatory text under the title, across the full width of the sheet.
     var message: String?
@@ -55,7 +55,7 @@ public struct MacFormSheet<Content: View, Below: View>: View {
     var destructiveTitle: String?
     var onDestructive: () -> Void = {}
     var width: CGFloat = Metrics.width
-    var layout = MacFormSheetLayout.columns
+    var layout = FormSheetLayout.columns
     var isSuccess = false
     let onCancel: () -> Void
     let onConfirm: () -> Void
@@ -74,8 +74,8 @@ public struct MacFormSheet<Content: View, Below: View>: View {
         onSecondary: @escaping () -> Void = {},
         destructiveTitle: String? = nil,
         onDestructive: @escaping () -> Void = {},
-        width: CGFloat = MacFormSheetMetrics.width,
-        layout: MacFormSheetLayout = .columns,
+        width: CGFloat = FormSheetMetrics.width,
+        layout: FormSheetLayout = .columns,
         isSuccess: Bool = false,
         onCancel: @escaping () -> Void,
         onConfirm: @escaping () -> Void,
@@ -114,7 +114,7 @@ public struct MacFormSheet<Content: View, Below: View>: View {
                         .macDialogPop()
                         .accessibilityHidden(true)
                 }
-                MacDialogHeading(title: title, message: message)
+                DialogHeading(title: title, message: message)
             }
             .animation(DSMotion.pop, value: isSuccess)
             switch layout {
@@ -131,8 +131,8 @@ public struct MacFormSheet<Content: View, Below: View>: View {
                 .toggleStyle(.macSwitch)
             }
             below()
-            MacFieldError(message: errorMessage, textType: .body2(.regular))
-            MacDialogButtons(
+            DSFieldError(message: errorMessage, textType: .body2(.regular))
+            DialogButtons(
                 confirmTitle: confirmTitle,
                 isConfirmEnabled: isConfirmEnabled,
                 isWorking: isWorking,
@@ -155,7 +155,7 @@ public struct MacFormSheet<Content: View, Below: View>: View {
     }
 }
 
-public extension MacFormSheet where Below == EmptyView {
+public extension FormSheet where Below == EmptyView {
     init(
         title: String,
         message: String? = nil,
@@ -168,8 +168,8 @@ public extension MacFormSheet where Below == EmptyView {
         onSecondary: @escaping () -> Void = {},
         destructiveTitle: String? = nil,
         onDestructive: @escaping () -> Void = {},
-        width: CGFloat = MacFormSheetMetrics.width,
-        layout: MacFormSheetLayout = .columns,
+        width: CGFloat = FormSheetMetrics.width,
+        layout: FormSheetLayout = .columns,
         isSuccess: Bool = false,
         onCancel: @escaping () -> Void,
         onConfirm: @escaping () -> Void,
@@ -198,8 +198,8 @@ public extension MacFormSheet where Below == EmptyView {
     }
 }
 
-/// A field with its error underneath, for the rows of a `MacFormSheet`.
-public struct MacFieldError: View {
+/// A field with its error underneath, for the rows of a `FormSheet`.
+public struct DSFieldError: View {
     let message: String?
     var textType = Typography.TextType.body3(.regular)
 
@@ -229,11 +229,11 @@ public extension View {
     }
 
     func macDialogPop() -> some View {
-        modifier(MacDialogPop())
+        modifier(DialogPop())
     }
 }
 
-private struct MacDialogPop: ViewModifier {
+private struct DialogPop: ViewModifier {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func body(content: Content) -> some View {
@@ -243,7 +243,7 @@ private struct MacDialogPop: ViewModifier {
 
 /// The trailing buttons of a Mac dialog: an optional spinner and extra button, Cancel (Esc)
 /// and the confirm button (Return), with any leading content such as a size estimate.
-public struct MacDialogButtons<Leading: View>: View {
+public struct DialogButtons<Leading: View>: View {
     /// `nil` hides the confirm button, for a state with nothing left to confirm.
     let confirmTitle: String?
     var isConfirmEnabled = true
@@ -283,7 +283,7 @@ public struct MacDialogButtons<Leading: View>: View {
             leading()
             Spacer()
             if isWorking {
-                MacSpinner()
+                RegularSpinner()
                     .macDialogPop()
             }
             if let secondaryTitle {
@@ -306,7 +306,7 @@ public struct MacDialogButtons<Leading: View>: View {
     }
 }
 
-public extension MacDialogButtons where Leading == EmptyView {
+public extension DialogButtons where Leading == EmptyView {
     init(
         confirmTitle: String?,
         isConfirmEnabled: Bool = true,
@@ -331,7 +331,7 @@ public extension MacDialogButtons where Leading == EmptyView {
 }
 
 /// The small native spinner Mac dialogs and panes show while they work, named for VoiceOver.
-public struct MacSpinner: View {
+public struct RegularSpinner: View {
     public init() {}
 
     public var body: some View {
@@ -343,9 +343,9 @@ public struct MacSpinner: View {
 
 #Preview("Buttons") {
     VStack(spacing: .space16) {
-        MacDialogButtons(confirmTitle: "Move", onCancel: {}, onConfirm: {})
-        MacDialogButtons(confirmTitle: "Save", isWorking: true, onCancel: {}, onConfirm: {})
-        MacDialogButtons(confirmTitle: "Download", isConfirmEnabled: false, onCancel: {}, onConfirm: {}) {
+        DialogButtons(confirmTitle: "Move", onCancel: {}, onConfirm: {})
+        DialogButtons(confirmTitle: "Save", isWorking: true, onCancel: {}, onConfirm: {})
+        DialogButtons(confirmTitle: "Download", isConfirmEnabled: false, onCancel: {}, onConfirm: {}) {
             Text(verbatim: "Estimated size: 45 MB").monospacedDigit()
         }
     }
@@ -354,12 +354,12 @@ public struct MacSpinner: View {
 }
 
 #Preview("Spinner") {
-    MacSpinner()
+    RegularSpinner()
         .padding(.space16)
 }
 
 #Preview("Form sheet") {
-    MacFormSheet(title: "Create User", confirmTitle: "Create User", onCancel: {}, onConfirm: {}) {
+    FormSheet(title: "Create User", confirmTitle: "Create User", onCancel: {}, onConfirm: {}) {
         TextField("Email:", text: .constant(""))
         SecureField("Password:", text: .constant(""))
     }
@@ -367,9 +367,9 @@ public struct MacSpinner: View {
 
 #Preview("Heading") {
     VStack(alignment: .leading, spacing: .space16) {
-        MacDialogHeading(title: "Two factor authentication", message: "Scan the code with your authenticator app.")
-        MacDialogHeading(title: "Rename", message: nil)
+        DialogHeading(title: "Two factor authentication", message: "Scan the code with your authenticator app.")
+        DialogHeading(title: "Rename", message: nil)
     }
     .padding(.space24)
-    .frame(width: MacFormSheetMetrics.width)
+    .frame(width: FormSheetMetrics.width)
 }

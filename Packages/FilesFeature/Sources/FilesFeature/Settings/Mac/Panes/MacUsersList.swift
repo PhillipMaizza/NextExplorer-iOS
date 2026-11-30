@@ -19,7 +19,7 @@
 
         var body: some View {
             VStack(spacing: .zero) {
-                MacTextField(
+                RegularTextField(
                     L10n.UserManagement.searchPrompt,
                     text: $store.searchQuery.sending(\.searchQueryChanged),
                     prompt: L10n.UserManagement.searchPrompt
@@ -37,20 +37,20 @@
 
         @ViewBuilder private var content: some View {
             if store.phase == .loading, store.users.isEmpty {
-                MacSpinner()
+                RegularSpinner()
                     .frame(maxWidth: .infinity)
                     .macMinHeight(.large)
             } else if let error = store.phase.errorMessage, store.users.isEmpty {
                 VStack(alignment: .leading, spacing: .space8) {
-                    MacNote(error, kind: .error)
+                    DSNote(error, kind: .error)
                     Button(L10n.Common.retry) { store.send(.refreshRequested) }
                         .buttonStyle(.macDS(.secondary, size: .small))
                 }
                 .padding(.horizontal, .space4)
             } else if store.isSearchWithoutResults {
-                MacTableEmptyLine(L10n.UserManagement.noSearchMatches(store.searchQuery))
+                DSTableEmptyLine(L10n.UserManagement.noSearchMatches(store.searchQuery))
             } else if store.users.isEmpty {
-                MacTableEmptyLine(L10n.UserManagement.emptyList)
+                DSTableEmptyLine(L10n.UserManagement.emptyList)
             } else {
                 let users = store.displayedUsers
                 ForEach(Array(users.enumerated()), id: \.element.id) { index, user in
@@ -93,7 +93,7 @@
                     .lineLimit(1)
                     Spacer(minLength: .space8)
                     if user.isAdmin {
-                        MacChip.admin(size: .regular)
+                        DSChip.admin(size: .regular)
                     }
                 }
                 .foregroundStyle(Color.macChromeText)

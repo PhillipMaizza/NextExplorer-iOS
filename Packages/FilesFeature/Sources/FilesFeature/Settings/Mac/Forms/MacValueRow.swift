@@ -12,7 +12,7 @@
         }
 
         var body: some View {
-            MacFormRow(title) {
+            FormRow(title) {
                 Text(value)
                     .type(.body2(.regular), style: .secondary)
                     .lineLimit(1)
@@ -24,7 +24,7 @@
     }
 
     #Preview("Value row") {
-        MacFormGroup {
+        FormGroup {
             MacValueRow("Server", "files.example.com")
         }
         .padding()

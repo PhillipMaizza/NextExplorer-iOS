@@ -130,7 +130,7 @@ struct DestinationPickerSheet: View {
                 }
             }
             Spacer(minLength: .space8)
-            MacTextField(
+            RegularTextField(
                 L10n.Common.search,
                 text: $store.searchQuery.sending(\.searchQueryChanged),
                 prompt: L10n.Common.search
@@ -143,7 +143,7 @@ struct DestinationPickerSheet: View {
     }
 
     private var footer: some View {
-        MacDialogButtons(
+        DialogButtons(
             confirmTitle: confirmTitle,
             isConfirmEnabled: store.canConfirm,
             onCancel: { store.send(.cancelTapped) },
@@ -152,7 +152,7 @@ struct DestinationPickerSheet: View {
             if store.purpose != .replaceFile {
                 Button { store.send(.newFolderTapped) } label: {
                     Label { Text(L10n.Browse.newFolderTitle) } icon: {
-                        IconKit.newFolder.iconFrame(MacActionMenuMetrics.iconSize)
+                        IconKit.newFolder.iconFrame(ActionMenuMetrics.iconSize)
                     }
                 }
                 .buttonStyle(.macDS(.secondary, size: .small))
@@ -196,7 +196,7 @@ struct DestinationPickerSheet: View {
     private var boxContent: some View {
         if store.showsSearchResults {
             if store.searchPhase == .loading, store.searchResults.isEmpty {
-                MacSpinner()
+                RegularSpinner()
                     .frame(maxHeight: .infinity)
                     .macDialogReveal()
             } else if let errorMessage = store.searchPhase.errorMessage {
@@ -210,7 +210,7 @@ struct DestinationPickerSheet: View {
                     .macDialogReveal()
             }
         } else if store.phase == .loading, store.folders.isEmpty {
-            MacSpinner()
+            RegularSpinner()
                 .frame(maxHeight: .infinity)
                 .macDialogReveal()
         } else if let errorMessage = store.phase.errorMessage {

@@ -10,7 +10,7 @@
 
         var body: some View {
             let form = store.createForm
-            MacFormSheet(
+            FormSheet(
                 title: L10n.ApiTokens.formTitle,
                 confirmTitle: L10n.ApiTokens.createSubmit,
                 isConfirmEnabled: store.isCreateEnabled,
@@ -20,26 +20,26 @@
                 onConfirm: { store.send(.createSubmitted) }
             ) {
                 if !store.isPasswordRequired {
-                    MacNote(L10n.ApiTokens.noPasswordWarning, kind: .warning)
+                    DSNote(L10n.ApiTokens.noPasswordWarning, kind: .warning)
                 }
-                MacFormSheetRow(L10n.ApiTokens.fieldName) {
-                    MacTextField(
+                FormSheetRow(L10n.ApiTokens.fieldName) {
+                    RegularTextField(
                         L10n.ApiTokens.fieldName,
                         text: Binding(get: { form?.name ?? "" }, set: { store.send(.nameChanged($0)) }),
                         prompt: L10n.ApiTokens.namePlaceholder
                     )
                     .accessibilityIdentifier(AccessibilityIdentifiers.Settings.apiTokenNameField)
                 }
-                MacFormSheetRow(L10n.ApiTokens.fieldAccess) {
+                FormSheetRow(L10n.ApiTokens.fieldAccess) {
                     MacSegmentedPicker(
                         L10n.ApiTokens.fieldAccess,
                         options: APIToken.Scope.allCases,
                         selection: Binding(get: { form?.scope ?? .read }, set: { store.send(.scopeChanged($0)) })
                     ) { $0.title }
                 }
-                MacFormSheetRow(L10n.ApiTokens.fieldExpiry) {
+                FormSheetRow(L10n.ApiTokens.fieldExpiry) {
                     let expiry = form?.expiry ?? .days90
-                    MacPopup(
+                    DSPopup(
                         L10n.ApiTokens.fieldExpiry,
                         valueLabel: expiry.title,
                         selection: Binding(get: { expiry }, set: { store.send(.expiryChanged($0)) }),
@@ -49,12 +49,12 @@
                     }
                 }
                 if store.isPasswordRequired {
-                    MacFormSheetRow(L10n.ApiTokens.fieldPassword) {
+                    FormSheetRow(L10n.ApiTokens.fieldPassword) {
                         MacSecureField(
                             L10n.ApiTokens.fieldPassword,
                             text: Binding(get: { form?.password ?? "" }, set: { store.send(.passwordChanged($0)) })
                         )
-                        MacControlNote(L10n.ApiTokens.passwordHint)
+                        ControlNote(L10n.ApiTokens.passwordHint)
                     }
                 }
             }
@@ -65,7 +65,7 @@
         let store: StoreOf<APITokensFeature>
 
         var body: some View {
-            MacFormSheet(
+            FormSheet(
                 title: L10n.ApiTokens.renameTitle,
                 confirmTitle: L10n.ApiTokens.renameSave,
                 isConfirmEnabled: store.isRenameEnabled,
@@ -74,8 +74,8 @@
                 onCancel: { store.send(.renameCancelled) },
                 onConfirm: { store.send(.renameSubmitted) }
             ) {
-                MacFormSheetRow(L10n.ApiTokens.fieldName) {
-                    MacTextField(
+                FormSheetRow(L10n.ApiTokens.fieldName) {
+                    RegularTextField(
                         L10n.ApiTokens.fieldName,
                         text: Binding(get: { store.rename?.name ?? "" }, set: { store.send(.renameNameChanged($0)) })
                     )
@@ -89,7 +89,7 @@
         let onDone: () -> Void
 
         var body: some View {
-            MacFormSheet(
+            FormSheet(
                 title: L10n.ApiTokens.issuedTitle,
                 message: L10n.ApiTokens.issuedIntro,
                 confirmTitle: L10n.ApiTokens.issuedDone,

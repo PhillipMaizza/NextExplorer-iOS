@@ -96,7 +96,7 @@ struct LoginServerPage: View {
                 }
                 .zIndex(1)
                 if store.scheme == .http {
-                    MacNote(L10n.Login.plaintextWarning, kind: .warning)
+                    DSNote(L10n.Login.plaintextWarning, kind: .warning)
                         .transition(.opacity)
                 }
                 message
@@ -248,15 +248,15 @@ struct LoginServerPage: View {
     @ViewBuilder
     private var message: some View {
         if let errorMessage = displayedErrorMessage, !errorMessage.isEmpty {
-            MacNote(errorMessage, kind: errorKind)
+            DSNote(errorMessage, kind: errorKind)
                 .transition(.opacity)
         } else if let warning = missingPortWarning {
-            MacNote(warning, kind: .info)
+            DSNote(warning, kind: .info)
                 .transition(.opacity)
         }
     }
 
-    private var errorKind: MacNote.Kind {
+    private var errorKind: DSNote.Kind {
         store.certificatePrompt?.isRejected == false ? .info : .error
     }
 

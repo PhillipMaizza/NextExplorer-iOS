@@ -128,7 +128,7 @@ private extension View {
         }
         .background(Color.macCard)
         .previewCanvas(.settingsPane)
-        .macTextScale(MacTextScale.range.upperBound)
+        .macTextScale(TextScale.range.upperBound)
         .environment(\.colorScheme, .dark)
     }
 #elseif os(iOS)

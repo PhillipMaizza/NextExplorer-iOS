@@ -24,7 +24,7 @@
                 filters
                 MacVersionedFilesTable(store: store)
                 if let error = store.listError {
-                    MacNote(error, kind: .error)
+                    DSNote(error, kind: .error)
                 }
                 ForEach(store.files.filter { store.expanded.contains($0.id) }) { file in
                     MacVersionedFileDetail(store: store, file: file)
@@ -45,14 +45,14 @@
                         TrashSettingsView.bytes(page.totalBytes)
                     ))
                     .type(.body2(.regular), style: .secondary)
-                    MacInfoButton(L10n.VersionedFiles.subtitle)
+                    InfoButton(L10n.VersionedFiles.subtitle)
                 }
             }
         }
 
         private var filters: some View {
             HStack(spacing: .space8) {
-                MacTextField(
+                RegularTextField(
                     L10n.VersionedFiles.searchPlaceholder,
                     text: $store.filter.query.sending(\.queryChanged),
                     prompt: L10n.VersionedFiles.searchPlaceholder
@@ -61,7 +61,7 @@
                 .onSubmit { store.send(.searchSubmitted) }
                 .frame(width: Metrics.searchWidth)
                 if let zones = store.page?.zones, !zones.isEmpty {
-                    MacPopup(
+                    DSPopup(
                         L10n.VersionedFiles.zone,
                         valueLabel: zones.first { $0.id == store.filter.zoneID }
                             .map(VersionedFileWords.zone) ?? L10n.VersionedFiles.anyZone,
@@ -73,7 +73,7 @@
                         }
                     }
                 }
-                MacPopup(
+                DSPopup(
                     L10n.VersionedFiles.stateHeader,
                     valueLabel: VersionedFileWords.state(store.filter.state),
                     selection: $store.filter.state.sending(\.stateFilterChanged)
@@ -83,7 +83,7 @@
                         Text(VersionedFileWords.state(state)).tag(VersionedFileState?.some(state))
                     }
                 }
-                MacPopup(
+                DSPopup(
                     L10n.VersionedFiles.sortHeader,
                     valueLabel: VersionedFileWords.sort(store.filter.sort),
                     selection: $store.filter.sort.sending(\.sortChanged)
@@ -123,9 +123,9 @@
         }
 
         var body: some View {
-            MacFormGroup {
-                MacFormRow {
-                    MacFormRowTitle(
+            FormGroup {
+                FormRow {
+                    FormRowTitle(
                         title: file.name,
                         subtitle: ServerSettingsMetrics.joined(
                             [VersionedFileWords.zone(file.zone), file.folder].filter { !$0.isEmpty }
@@ -149,8 +149,8 @@
                     }
                 }
                 if let message = store.detailErrors[file.id] {
-                    MacFormRow {
-                        MacNote(message, kind: .error)
+                    FormRow {
+                        DSNote(message, kind: .error)
                     } control: {
                         EmptyView()
                     }
@@ -159,8 +159,8 @@
                         versionRow(version)
                     }
                 } else {
-                    MacFormRow {
-                        MacSpinner()
+                    FormRow {
+                        RegularSpinner()
                     } control: {
                         EmptyView()
                     }
@@ -169,7 +169,7 @@
         }
 
         private func versionRow(_ version: FileVersion) -> some View {
-            MacFormRow {
+            FormRow {
                 Toggle(isOn: Binding(
                     get: { store.selection[file.id]?.contains(version.id) ?? false },
                     set: { _ in store.send(.versionToggled(fileID: file.id, versionID: version.id)) }

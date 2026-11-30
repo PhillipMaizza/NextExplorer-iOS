@@ -26,7 +26,7 @@
         }
 
         var body: some View {
-            MacFormPage {
+            FormPage {
                 HStack(alignment: .top, spacing: .space24) {
                     VStack(spacing: .space24) {
                         if hasServerUsage {
@@ -37,7 +37,7 @@
                     .frame(maxWidth: .infinity)
                     VStack(alignment: .leading, spacing: .space8) {
                         offlineGroup
-                        MacFormFootnote(L10n.Offline.tunnelSpeedNote)
+                        FormFootnote(L10n.Offline.tunnelSpeedNote)
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -45,7 +45,7 @@
         }
 
         private var serverStorageGroup: some View {
-            MacFormGroup(L10n.Settings.sectionServerStorage) {
+            FormGroup(L10n.Settings.sectionServerStorage) {
                 VStack(alignment: .leading, spacing: .space16) {
                     ForEach(store.serverUsage) { row in
                         volumeUsage(row)
@@ -68,19 +68,19 @@
                         .monospacedDigit()
                     DSUsageBar(fraction: usage.fraction, height: Metrics.usageBarHeight)
                 } else if row.usage == nil {
-                    MacSpinner()
+                    RegularSpinner()
                 }
             }
         }
 
         private var cacheGroup: some View {
-            MacFormGroup(L10n.MacSettings.cache) {
-                MacFormRow {
-                    MacFormRowTitle(title: L10n.MacSettings.cachedFiles, subtitle: L10n.Settings.storageFootnoteMac)
+            FormGroup(L10n.MacSettings.cache) {
+                FormRow {
+                    FormRowTitle(title: L10n.MacSettings.cachedFiles, subtitle: L10n.Settings.storageFootnoteMac)
                 } control: {
                     sizeValue(store.cacheSize)
                 }
-                MacFormRow {
+                FormRow {
                     Spacer(minLength: .zero)
                 } control: {
                     Button(L10n.Settings.rowClearCache) { store.send(.clearCacheTapped) }
@@ -91,15 +91,15 @@
         }
 
         private var offlineGroup: some View {
-            MacFormGroup(L10n.Offline.sectionTitle) {
-                MacFormRow {
-                    MacFormRowTitle(title: L10n.Offline.manageTitle, subtitle: L10n.Offline.footnote)
+            FormGroup(L10n.Offline.sectionTitle) {
+                FormRow {
+                    FormRowTitle(title: L10n.Offline.manageTitle, subtitle: L10n.Offline.footnote)
                 } control: {
                     sizeValue(store.offlineSize)
                 }
                 if !progress.isActive, store.offlineSize > 0 {
                     Button { store.send(.offlineManageButtonTapped) } label: {
-                        MacFormRow(L10n.Offline.manageRow) {
+                        FormRow(L10n.Offline.manageRow) {
                             IconKit.chevronRight
                                 .imageScale(.small)
                                 .foregroundStyle(Color.macChromeSecondary)
@@ -115,14 +115,14 @@
                 }
                 downloadRow
                 if case let .failed(message) = progress.phase {
-                    MacFormRow {
+                    FormRow {
                         Text(message).foregroundStyle(Color.negativeText)
                     } control: {
                         EmptyView()
                     }
                 }
                 if !progress.isActive, store.offlineSize > 0 {
-                    MacFormRow {
+                    FormRow {
                         HStack(spacing: .space8) {
                             Button(L10n.Offline.resyncRow) { store.send(.resyncOfflineTapped) }
                                 .buttonStyle(.macDS(.secondary, size: .small))
@@ -153,7 +153,7 @@
                 .padding(.horizontal, .space16)
                 .padding(.vertical, .space12)
             } else {
-                MacFormRow {
+                FormRow {
                     VStack(alignment: .leading, spacing: .space8) {
                         Button(L10n.ellipsized(L10n.Offline.settingsRow)) { store.send(.offlineDownloadButtonTapped) }
                             .buttonStyle(.macDS(.secondary, size: .small))

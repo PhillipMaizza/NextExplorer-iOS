@@ -10,7 +10,7 @@ public extension View {
     }
 }
 
-public struct MacNote: View {
+public struct DSNote: View {
     public enum Kind: Sendable {
         case error
         case warning
@@ -64,27 +64,27 @@ public struct MacNote: View {
 
 #Preview("Notes") {
     VStack(spacing: .space12) {
-        MacNote("Could not reach that server. Check the address and try again.", kind: .error)
-        MacNote("This connection isn't encrypted. Your password is sent in the clear.", kind: .warning)
-        MacNote("Add a port (e.g. :3000).", kind: .info)
+        DSNote("Could not reach that server. Check the address and try again.", kind: .error)
+        DSNote("This connection isn't encrypted. Your password is sent in the clear.", kind: .warning)
+        DSNote("Add a port (e.g. :3000).", kind: .info)
     }
     .padding(.space24)
 }
 
 #Preview("Notes in a card") {
     VStack(spacing: .space12) {
-        MacNote("Could not reach that server. Check the address and try again.", kind: .error)
-        MacNote("Add a port (e.g. :3000).", kind: .info)
+        DSNote("Could not reach that server. Check the address and try again.", kind: .error)
+        DSNote("Add a port (e.g. :3000).", kind: .info)
     }
     .padding(.space24)
-    .frame(width: MacFormSheetMetrics.width)
+    .frame(width: FormSheetMetrics.width)
     .macCard()
 }
 
 #Preview("Notes in a sheet") {
-    MacNote("That code is not right.", kind: .error)
+    DSNote("That code is not right.", kind: .error)
         .padding(.space24)
-        .frame(width: MacFormSheetMetrics.width)
+        .frame(width: FormSheetMetrics.width)
         .macSheetSurface()
         .background(Color.macRow)
 }

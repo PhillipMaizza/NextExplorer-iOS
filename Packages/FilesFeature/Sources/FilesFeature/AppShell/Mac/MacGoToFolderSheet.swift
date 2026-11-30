@@ -11,7 +11,7 @@
         @FocusState private var isFocused: Bool
 
         var body: some View {
-            MacFormSheet(
+            FormSheet(
                 title: L10n.Menu.goToFolderTitle,
                 confirmTitle: L10n.Menu.go,
                 isConfirmEnabled: !path.trimmingCharacters(in: .whitespaces).isEmpty,
@@ -19,7 +19,7 @@
                 onCancel: onCancel,
                 onConfirm: { onGo(path) }
             ) {
-                MacTextField(L10n.Menu.goToFolderTitle, text: $path, prompt: L10n.Menu.goToFolderPlaceholder)
+                RegularTextField(L10n.Menu.goToFolderTitle, text: $path, prompt: L10n.Menu.goToFolderPlaceholder)
                     .monospaced()
                     .autocorrectionDisabled()
                     .focused($isFocused)

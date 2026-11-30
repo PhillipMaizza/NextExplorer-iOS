@@ -6,7 +6,7 @@ private enum Constants {
     static let windowPadding: CGFloat = .space16
     #if os(macOS)
         static let cardPadding: CGFloat = .space40
-        static let contentMaxWidth: CGFloat = MacFormSheetMetrics.width
+        static let contentMaxWidth: CGFloat = FormSheetMetrics.width
     #else
         static let cardPadding: CGFloat = .space24
         static let contentMaxWidth: CGFloat = LoginCard.width

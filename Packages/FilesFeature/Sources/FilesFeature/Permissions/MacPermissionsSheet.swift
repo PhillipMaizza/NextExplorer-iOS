@@ -17,7 +17,7 @@
         @Environment(\.dismiss) private var dismiss
 
         var body: some View {
-            MacFormSheet(
+            FormSheet(
                 title: L10n.Permissions.titleFor(store.item.name),
                 confirmTitle: L10n.Common.save,
                 isConfirmEnabled: store.isDirty,
@@ -28,7 +28,7 @@
                 onConfirm: { store.send(.saveTapped) }
             ) {
                 if store.phase == .loading, store.permissions == nil {
-                    MacSpinner().frame(maxWidth: .infinity)
+                    RegularSpinner().frame(maxWidth: .infinity)
                 } else if store.permissions == nil, store.phase.errorMessage != nil {
                     Button(L10n.Common.retry) { store.send(.onAppear) }
                         .buttonStyle(.macDS(.secondary))
@@ -83,7 +83,7 @@
         private var numericRow: some View {
             HStack(spacing: .space8) {
                 Text(L10n.Permissions.numericLabel).type(.body3(.regular), style: .secondary)
-                MacTextField(
+                RegularTextField(
                     L10n.Permissions.numericLabel,
                     text: $store.numericDraft.sending(\.numericChanged)
                 )
@@ -99,18 +99,18 @@
         private var ownership: some View {
             VStack(alignment: .leading, spacing: .space4) {
                 ownershipFields
-                MacFieldError(message: store.ownershipError)
+                DSFieldError(message: store.ownershipError)
             }
         }
 
         private var ownershipFields: some View {
             HStack(spacing: .space12) {
                 MacLabeledField(L10n.Permissions.fieldOwner) {
-                    MacTextField(L10n.Permissions.fieldOwner, text: $store.ownerDraft.sending(\.ownerDraftChanged))
+                    RegularTextField(L10n.Permissions.fieldOwner, text: $store.ownerDraft.sending(\.ownerDraftChanged))
                         .autocorrectionDisabled()
                 }
                 MacLabeledField(L10n.Permissions.fieldGroup) {
-                    MacTextField(L10n.Permissions.fieldGroup, text: $store.groupDraft.sending(\.groupDraftChanged))
+                    RegularTextField(L10n.Permissions.fieldGroup, text: $store.groupDraft.sending(\.groupDraftChanged))
                         .autocorrectionDisabled()
                 }
             }

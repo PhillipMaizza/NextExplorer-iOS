@@ -51,7 +51,7 @@
                     }
                 }
             } label: {
-                MacIconGlyph(MenuIcon.openWith.image)
+                IconGlyph(MenuIcon.openWith.image)
                     .macWorking(model.isWorking)
             }
             .menuStyle(.button)
@@ -127,7 +127,7 @@
                         }
                     }
                 } else if !others.isEmpty {
-                    MacPopupMenu(L10n.OpenWith.openWith, valueLabel: L10n.OpenWith.openWith) {
+                    PopupMenu(L10n.OpenWith.openWith, valueLabel: L10n.OpenWith.openWith) {
                         appItems(others)
                     }
                 } else if apps != nil, !model.canViewAsText, let download {
@@ -142,7 +142,7 @@
             .disabled(model.isWorking)
             .overlay(alignment: .trailing) {
                 if model.isWorking {
-                    MacSpinner().offset(x: Metrics.workingIndicatorOffset)
+                    RegularSpinner().offset(x: Metrics.workingIndicatorOffset)
                 }
             }
             .modifier(MacOpenWithPresentation(model: model))

@@ -109,7 +109,7 @@
                             .type(.body1(.bold))
                             .lineLimit(1)
                         if store.user.isAdmin {
-                            MacChip.admin()
+                            DSChip.admin()
                         }
                     }
                     if let subtitle = store.user.email ?? store.activeAccount.serverSubtitle {
@@ -212,7 +212,7 @@
                                 .foregroundStyle(Color.primaryDS)
                                 .lineLimit(1)
                             if account.isAdmin {
-                                MacAdminMark()
+                                AdminMark()
                             }
                         }
                         if let server = account.serverSubtitle {

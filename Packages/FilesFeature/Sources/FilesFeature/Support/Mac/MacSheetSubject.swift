@@ -17,7 +17,7 @@
                     size: .size40
                 )
                 VStack(alignment: .leading, spacing: .space4) {
-                    MacTextField(L10n.CreateShare.sectionLabel, text: label, prompt: name)
+                    RegularTextField(L10n.CreateShare.sectionLabel, text: label, prompt: name)
                     if !location.isEmpty {
                         Text(PersonalSpace.trail(location))
                             .type(.caption(.regular), style: .secondary)

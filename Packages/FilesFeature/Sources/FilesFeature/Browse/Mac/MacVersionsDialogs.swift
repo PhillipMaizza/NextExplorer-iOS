@@ -28,7 +28,7 @@
                 }
                 .sheet(isPresented: isPresented(\.versionToRename)) {
                     let version = model.versionToRename
-                    MacFormSheet(
+                    FormSheet(
                         title: L10n.FileInfo.renameTitle,
                         confirmTitle: L10n.Common.save,
                         onCancel: { model.versionToRename = nil },
@@ -38,7 +38,7 @@
                             }
                         }
                     ) {
-                        MacTextField(
+                        RegularTextField(
                             L10n.FileInfo.renamePlaceholder,
                             text: Binding(
                                 get: { model.renameDraft },

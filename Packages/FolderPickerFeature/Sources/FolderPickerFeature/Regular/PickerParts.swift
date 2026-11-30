@@ -183,7 +183,7 @@ struct PickerPathBar: View {
 
     var body: some View {
         HStack(spacing: .space4) {
-            MacIconButton(IconKit.back, label: L10n.Common.back, isFilled: false, size: .compact, action: onBack)
+            DSIconButton(IconKit.back, label: L10n.Common.back, isFilled: false, size: .compact, action: onBack)
                 .disabled(crumbs.isEmpty)
             if crumbs.isEmpty {
                 Text(L10n.Browse.navigationTitle).type(.body3(.semibold))
@@ -230,7 +230,7 @@ struct PickerNewFolderDialog: View {
     }
 
     var body: some View {
-        MacFormSheet(
+        FormSheet(
             title: L10n.Browse.newFolderTitle,
             confirmTitle: L10n.Browse.newFolderConfirm,
             isConfirmEnabled: draft.canCreate,
@@ -239,8 +239,8 @@ struct PickerNewFolderDialog: View {
             onCancel: { store.send(.newFolderCancelled) },
             onConfirm: { store.send(.newFolderConfirmed) }
         ) {
-            MacFormSheetRow(L10n.Browse.renameNamePlaceholder) {
-                MacTextField(
+            FormSheetRow(L10n.Browse.renameNamePlaceholder) {
+                RegularTextField(
                     L10n.Browse.newFolderPlaceholder,
                     text: Binding(get: { draft.name }, set: { store.send(.newFolderNameChanged($0)) }),
                     prompt: L10n.Browse.newFolderPlaceholder,

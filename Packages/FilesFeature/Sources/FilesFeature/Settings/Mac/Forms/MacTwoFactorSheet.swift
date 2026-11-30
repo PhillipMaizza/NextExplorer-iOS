@@ -20,18 +20,18 @@
 
         var body: some View {
             VStack(alignment: .leading, spacing: Metrics.spacing) {
-                MacDialogHeading(title: title, message: message)
+                DialogHeading(title: title, message: message)
                 ZStack(alignment: .topLeading) {
                     content
                 }
                 if let error = store.errorMessage {
-                    MacNote(error, kind: .error)
+                    DSNote(error, kind: .error)
                         .macDialogReveal()
                 }
                 buttons
             }
             .padding(.space24)
-            .frame(width: MacFormSheetMetrics.width)
+            .frame(width: FormSheetMetrics.width)
             .macSheetSurface()
             .animation(DSMotion.stateFade, value: store.phase)
             .animation(DSMotion.stateFade, value: store.passwordPrompt?.action)
@@ -66,9 +66,9 @@
         private var content: some View {
             switch store.phase {
             case .loading:
-                MacSpinner().frame(maxWidth: .infinity)
+                RegularSpinner().frame(maxWidth: .infinity)
             case let .failed(message):
-                MacNote(message, kind: .error)
+                DSNote(message, kind: .error)
             case .off:
                 statusBox(
                     title: L10n.TwoFactor.offTitle,
@@ -98,15 +98,15 @@
         private var buttons: some View {
             switch store.phase {
             case .loading:
-                MacDialogButtons(confirmTitle: nil, cancelTitle: L10n.Common.close, onCancel: onClose) {}
+                DialogButtons(confirmTitle: nil, cancelTitle: L10n.Common.close, onCancel: onClose) {}
             case .failed:
-                MacDialogButtons(
+                DialogButtons(
                     confirmTitle: L10n.Common.retry,
                     cancelTitle: L10n.Common.close,
                     onCancel: onClose
                 ) { store.send(.retryTapped) }
             case .off:
-                MacDialogButtons(
+                DialogButtons(
                     confirmTitle: L10n.TwoFactor.turnOnButton,
                     isWorking: store.isWorking,
                     cancelTitle: L10n.Common.close,
@@ -116,7 +116,7 @@
                 if let prompt = store.passwordPrompt {
                     passwordButtons(prompt)
                 } else {
-                    MacDialogButtons(
+                    DialogButtons(
                         confirmTitle: L10n.Common.done,
                         cancelTitle: nil,
                         secondaryTitle: L10n.TwoFactor.newCodesButton,
@@ -129,7 +129,7 @@
                     }
                 }
             case .enrolling:
-                MacDialogButtons(
+                DialogButtons(
                     confirmTitle: L10n.TwoFactor.confirmButton,
                     isConfirmEnabled: store.code.count == TwoFactorFeature.State.codeLength,
                     isWorking: store.isWorking,
@@ -219,7 +219,7 @@
 
         private func passwordField(_ prompt: TwoFactorFeature.PasswordPrompt) -> some View {
             Form {
-                MacFormSheetRow(L10n.TwoFactor.passwordField) {
+                FormSheetRow(L10n.TwoFactor.passwordField) {
                     MacSecureField(
                         L10n.TwoFactor.passwordField,
                         text: Binding(get: { prompt.password }, set: { store.send(.passwordChanged($0)) })
@@ -234,7 +234,7 @@
             HStack(spacing: .space8) {
                 Spacer()
                 if store.isWorking {
-                    MacSpinner()
+                    RegularSpinner()
                 }
                 Button(L10n.Common.cancel) { store.send(.passwordPromptCancelled) }
                     .buttonStyle(.macDS(.secondary))

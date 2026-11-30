@@ -257,19 +257,19 @@ private struct PreviewChrome: ViewModifier {
                 if let playbackSpeed {
                     PlaybackSpeedMenu(speed: playbackSpeed) { speed in
                         if speed == .normal {
-                            MacIconGlyph(IconKit.speed)
+                            IconGlyph(IconKit.speed)
                         } else {
                             PlaybackSpeedGlyph(speed: speed)
                                 .foregroundStyle(Color.primaryDS)
                                 .padding(.horizontal, .space8)
-                                .macHeight(points: MacControlHeight.large.points)
+                                .macHeight(points: ControlHeight.large.points)
                                 .background(Capsule().fill(Color.macButtonRaised).elevation(.level1))
                         }
                     }
                     .fixedSize()
                 }
                 if let onEdit {
-                    MacIconButton(IconKit.rename, label: L10n.Common.edit, action: onEdit)
+                    DSIconButton(IconKit.rename, label: L10n.Common.edit, action: onEdit)
                 }
                 if hasSystemShare {
                     if file?.isUnsupportedForPreview != true, !hasOpenWithPage {
@@ -278,13 +278,13 @@ private struct PreviewChrome: ViewModifier {
                     SystemShareButton(source: shareSource)
                 }
                 if let onShareLink {
-                    MacIconButton(IconKit.link, label: L10n.PreviewToolbar.createShareLink, action: onShareLink)
+                    DSIconButton(IconKit.link, label: L10n.PreviewToolbar.createShareLink, action: onShareLink)
                 }
                 if hasMenuOnlyActions {
                     Menu {
                         fileActions(includesShare: false, includesShareLink: false, includesDelete: true)
                     } label: {
-                        MacIconGlyph(IconKit.ellipsis)
+                        IconGlyph(IconKit.ellipsis)
                     }
                     .menuStyle(.button)
                     .buttonStyle(.plain)

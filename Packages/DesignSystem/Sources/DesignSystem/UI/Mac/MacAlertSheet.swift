@@ -88,7 +88,7 @@
                         ZStack {
                             Text(confirmTitle).opacity(isConfirmLoading ? 0 : 1)
                             if isConfirmLoading {
-                                MacSpinner()
+                                RegularSpinner()
                             }
                         }
                         .frame(maxWidth: .infinity, minHeight: Constants.buttonHeight)

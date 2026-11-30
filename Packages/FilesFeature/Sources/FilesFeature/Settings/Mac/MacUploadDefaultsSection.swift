@@ -10,9 +10,9 @@
 
         var body: some View {
             VStack(alignment: .leading, spacing: .space8) {
-                MacFormGroup(L10n.Settings.uploadDefaultsRow) {
-                    MacFormRow(L10n.Settings.uploadDefaultsFolder) {
-                        MacPopupMenu(L10n.Settings.uploadDefaultsFolder, valueLabel: store.folderTitle) {
+                FormGroup(L10n.Settings.uploadDefaultsRow) {
+                    FormRow(L10n.Settings.uploadDefaultsFolder) {
+                        PopupMenu(L10n.Settings.uploadDefaultsFolder, valueLabel: store.folderTitle) {
                             Button(L10n.ellipsized(L10n.ShareUpload.folderChoose)) { store.send(.chooseFolderTapped) }
                             if store.hasFolder {
                                 Button(L10n.Settings.uploadDefaultsClear) { store.send(.askEachTimeTapped) }
@@ -28,14 +28,14 @@
                     )
                     .disabled(!store.hasFolder)
                 }
-                MacFormFootnote(L10n.Settings.uploadDefaultsFooter)
+                FormFootnote(L10n.Settings.uploadDefaultsFooter)
             }
             .onAppear { store.send(.onAppear) }
         }
     }
 
     #Preview("Shared files") {
-        MacFormPage {
+        FormPage {
             MacUploadDefaultsSection(store: .uploadDefaultsPreview(folder: "Photos/Mac", withoutAsking: true))
         }
         .previewCanvas(.settingsPane)

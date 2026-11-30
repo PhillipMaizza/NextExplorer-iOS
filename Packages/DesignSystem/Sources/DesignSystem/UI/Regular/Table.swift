@@ -1,6 +1,6 @@
 import SwiftUI
 
-public enum MacTableMetrics {
+public enum DSTableMetrics {
     public static let columnSpacing: CGFloat = .space12
     static let rowInset: CGFloat = .space12
     static let headerHeight: CGFloat = 30
@@ -9,7 +9,7 @@ public enum MacTableMetrics {
     static let rowShape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
 }
 
-public struct MacTableEmptyLine: View {
+public struct DSTableEmptyLine: View {
     private let text: String
 
     public init(_ text: String) {
@@ -19,12 +19,12 @@ public struct MacTableEmptyLine: View {
     public var body: some View {
         Text(text)
             .type(.body2(.regular), style: .secondary)
-            .padding(.horizontal, MacTableMetrics.rowInset)
+            .padding(.horizontal, DSTableMetrics.rowInset)
             .macMinHeight(.large)
     }
 }
 
-public struct MacTableHeader<Content: View>: View {
+public struct DSTableHeader<Content: View>: View {
     private let content: () -> Content
 
     public init(@ViewBuilder content: @escaping () -> Content) {
@@ -32,11 +32,11 @@ public struct MacTableHeader<Content: View>: View {
     }
 
     public var body: some View {
-        HStack(spacing: MacTableMetrics.columnSpacing) {
+        HStack(spacing: DSTableMetrics.columnSpacing) {
             content()
         }
-        .padding(.horizontal, MacTableMetrics.rowInset)
-        .macMinHeight(points: MacTableMetrics.headerHeight)
+        .padding(.horizontal, DSTableMetrics.rowInset)
+        .macMinHeight(points: DSTableMetrics.headerHeight)
         .overlay(alignment: .bottom) {
             Rectangle()
                 .fill(Color.macLine)
@@ -46,7 +46,7 @@ public struct MacTableHeader<Content: View>: View {
     }
 }
 
-public struct MacTableColumnTitle: View {
+public struct DSTableColumnTitle: View {
     private let title: String
 
     public init(_ title: String) {
@@ -60,7 +60,7 @@ public struct MacTableColumnTitle: View {
     }
 }
 
-public struct MacTableSortHeader: View {
+public struct DSTableSortHeader: View {
     private let title: String
     private let isSorted: Bool
     private let isAscending: Bool
@@ -81,7 +81,7 @@ public struct MacTableSortHeader: View {
                     (isAscending ? IconKit.chevronUp : IconKit.chevronDown)
                         .resizable()
                         .scaledToFit()
-                        .frame(width: MacTableMetrics.sortGlyphSize, height: MacTableMetrics.sortGlyphSize)
+                        .frame(width: DSTableMetrics.sortGlyphSize, height: DSTableMetrics.sortGlyphSize)
                 }
             }
             .type(.body3(.semibold))
@@ -95,15 +95,15 @@ public struct MacTableSortHeader: View {
 
 public extension View {
     func macTableRow(isShaded: Bool, isSelected: Bool = false) -> some View {
-        padding(.horizontal, MacTableMetrics.rowInset)
+        padding(.horizontal, DSTableMetrics.rowInset)
             .macMinHeight(.large)
             .background(
-                MacTableMetrics.rowShape
+                DSTableMetrics.rowShape
                     .fill(isSelected
-                        ? Color.accent.opacity(MacTableMetrics.selectionOpacity)
+                        ? Color.accent.opacity(DSTableMetrics.selectionOpacity)
                         : isShaded ? Color.macRow : .clear)
             )
-            .contentShape(MacTableMetrics.rowShape)
+            .contentShape(DSTableMetrics.rowShape)
     }
 
     func macListBox() -> some View {
@@ -114,9 +114,9 @@ public extension View {
     }
 
     func macListRow(isSelected: Bool) -> some View {
-        padding(.horizontal, MacTableMetrics.rowInset)
+        padding(.horizontal, DSTableMetrics.rowInset)
             .macMinHeight(.regular)
-            .background(isSelected ? Color.accent.opacity(MacTableMetrics.selectionOpacity) : .clear)
+            .background(isSelected ? Color.accent.opacity(DSTableMetrics.selectionOpacity) : .clear)
             .contentShape(Rectangle())
     }
 
@@ -125,11 +125,11 @@ public extension View {
         onSelect: @escaping () -> Void,
         open: (label: String, action: () -> Void)? = nil
     ) -> some View {
-        modifier(MacSelectableRow(isSelected: isSelected, onSelect: onSelect, open: open))
+        modifier(SelectableRow(isSelected: isSelected, onSelect: onSelect, open: open))
     }
 }
 
-private struct MacSelectableRow: ViewModifier {
+private struct SelectableRow: ViewModifier {
     let isSelected: Bool
     let onSelect: () -> Void
     let open: (label: String, action: () -> Void)?
@@ -164,7 +164,7 @@ private struct MacSelectableRow: ViewModifier {
     }
 }
 
-public struct MacTableRowButton<Label: View>: View {
+public struct DSTableRowButton<Label: View>: View {
     let isShaded: Bool
     let isSelected: Bool
     let action: () -> Void
@@ -197,9 +197,9 @@ public struct MacTableRowButton<Label: View>: View {
 
 #Preview("Row buttons") {
     VStack(spacing: .zero) {
-        MacTableRowButton(isShaded: false, isSelected: false, action: {}) { Text(verbatim: "Plain") }
-        MacTableRowButton(isShaded: true, isSelected: false, action: {}) { Text(verbatim: "Shaded") }
-        MacTableRowButton(isShaded: false, isSelected: true, action: {}) { Text(verbatim: "Selected") }
+        DSTableRowButton(isShaded: false, isSelected: false, action: {}) { Text(verbatim: "Plain") }
+        DSTableRowButton(isShaded: true, isSelected: false, action: {}) { Text(verbatim: "Shaded") }
+        DSTableRowButton(isShaded: false, isSelected: true, action: {}) { Text(verbatim: "Selected") }
     }
     .padding(.space16)
     .frame(width: 420)
@@ -207,10 +207,10 @@ public struct MacTableRowButton<Label: View>: View {
 
 #Preview("Table") {
     VStack(spacing: .zero) {
-        MacTableHeader {
-            MacTableSortHeader("Name", isSorted: true, isAscending: true) {}
+        DSTableHeader {
+            DSTableSortHeader("Name", isSorted: true, isAscending: true) {}
                 .frame(maxWidth: .infinity, alignment: .leading)
-            MacTableColumnTitle("Email")
+            DSTableColumnTitle("Email")
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         ForEach(0 ..< 4) { index in

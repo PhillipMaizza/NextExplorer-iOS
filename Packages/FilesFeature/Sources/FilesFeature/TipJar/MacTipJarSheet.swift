@@ -30,10 +30,10 @@
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if let error = store.errorMessage {
-                    MacNote(error, kind: .error)
+                    DSNote(error, kind: .error)
                 }
                 if let notice = store.noticeMessage {
-                    MacNote(notice, kind: .info)
+                    DSNote(notice, kind: .info)
                 }
                 tiers
                 HStack {
@@ -53,21 +53,21 @@
         private var tiers: some View {
             switch store.productsPhase {
             case .idle, .loading:
-                MacSpinner()
+                RegularSpinner()
                     .frame(maxWidth: .infinity)
-                    .macMinHeight(points: MacControlHeight.formRow.points(ofRows: TipProductID.all.count))
+                    .macMinHeight(points: ControlHeight.formRow.points(ofRows: TipProductID.all.count))
             case .failed:
                 Button(L10n.Common.retry) { store.send(.task) }
                     .buttonStyle(.macDS(.secondary))
             case .loaded:
-                MacFormGroup {
+                FormGroup {
                     ForEach(store.products) { tierRow($0) }
                 }
             }
         }
 
         private func tierRow(_ product: TipProduct) -> some View {
-            MacFormRow {
+            FormRow {
                 HStack(spacing: .space12) {
                     Text(product.emoji)
                         .type(.headline4)
@@ -76,7 +76,7 @@
                         HStack(spacing: .space8) {
                             Text(product.displayName).type(.body2(.semibold))
                             if product.id == TipProductID.featured {
-                                MacChip(text: L10n.TipJar.mostPopular, tone: .amber, size: .small)
+                                DSChip(text: L10n.TipJar.mostPopular, tone: .amber, size: .small)
                             }
                         }
                         Text(Self.note(for: product.id))
@@ -87,7 +87,7 @@
                 .padding(.vertical, .space8)
             } control: {
                 if store.purchasingID == product.id {
-                    MacSpinner()
+                    RegularSpinner()
                 } else {
                     Button(product.displayPrice) { store.send(.tipTapped(product.id)) }
                         .buttonStyle(.macDS(.primary, size: .small))

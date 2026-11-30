@@ -17,11 +17,11 @@
             .SortDirection.ascending
 
         var body: some View {
-            MacFormPage {
+            FormPage {
                 VStack(alignment: .leading, spacing: .space8) {
-                    MacFormGroup(L10n.Settings.rowDefaultSort) {
-                        MacFormRow(L10n.Settings.rowDefaultSort) {
-                            MacPopup(
+                    FormGroup(L10n.Settings.rowDefaultSort) {
+                        FormRow(L10n.Settings.rowDefaultSort) {
+                            DSPopup(
                                 L10n.Settings.rowDefaultSort,
                                 valueLabel: defaultSortOption.title,
                                 selection: $defaultSortOption
@@ -31,8 +31,8 @@
                                 }
                             }
                         }
-                        MacFormRow(L10n.Settings.rowSortOrder) {
-                            MacPopup(
+                        FormRow(L10n.Settings.rowSortOrder) {
+                            DSPopup(
                                 L10n.Settings.rowSortOrder,
                                 valueLabel: defaultSortDirection.title,
                                 selection: $defaultSortDirection
@@ -43,14 +43,14 @@
                             }
                         }
                     }
-                    MacFormFootnote(L10n.Settings.defaultSortFooter)
+                    FormFootnote(L10n.Settings.defaultSortFooter)
                 }
                 if let launchFolder {
                     VStack(alignment: .leading, spacing: .space8) {
-                        MacFormGroup(L10n.Settings.rowOpensAtLaunch) {
+                        FormGroup(L10n.Settings.rowOpensAtLaunch) {
                             launchFolder
                         }
-                        MacFormFootnote(L10n.Settings.launchFolderFooterMac)
+                        FormFootnote(L10n.Settings.launchFolderFooterMac)
                     }
                 }
             }
@@ -80,8 +80,8 @@
 
         var body: some View {
             VStack(spacing: .zero) {
-                MacFormRow {
-                    MacFormRowTitle(title: L10n.ShareUpload.folderLabel, subtitle: account)
+                FormRow {
+                    FormRowTitle(title: L10n.ShareUpload.folderLabel, subtitle: account)
                 } control: {
                     HStack(spacing: .space8) {
                         Button(L10n.MacSettings.choose, action: onChoose)
@@ -131,8 +131,8 @@
     }
 
     #Preview("Opens at Launch, long path and top level") {
-        MacFormPage {
-            MacFormGroup(L10n.Settings.rowOpensAtLaunch) {
+        FormPage {
+            FormGroup(L10n.Settings.rowOpensAtLaunch) {
                 MacLaunchFolderRow(
                     path: "Files/08 Nested Navigation/Level 1/Level 2/Level 3/Level 4",
                     account: "For demo on this server",

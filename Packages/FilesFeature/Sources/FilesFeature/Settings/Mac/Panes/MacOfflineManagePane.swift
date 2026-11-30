@@ -14,10 +14,10 @@
                 title: L10n.Offline.manageTitle,
                 subtitle: L10n.Offline.available(FileSizeFormat.string(store.totalBytes))
             ) {
-                MacFormPage {
-                    MacFormGroup {
+                FormPage {
+                    FormGroup {
                         if store.isEmpty {
-                            MacFormRow {
+                            FormRow {
                                 Text(L10n.Offline.manageEmpty).foregroundStyle(Color.macChromeSecondary)
                             } control: {
                                 EmptyView()
@@ -47,10 +47,10 @@
         }
 
         private func row(_ usage: OfflinePinnedRootUsage) -> some View {
-            MacFormRow {
+            FormRow {
                 HStack(spacing: .space12) {
                     MacItemIcon(name: usage.displayName, isDirectory: usage.root.isDirectory)
-                    MacFormRowTitle(title: usage.displayName, subtitle: Self.location(of: usage))
+                    FormRowTitle(title: usage.displayName, subtitle: Self.location(of: usage))
                 }
             } control: {
                 HStack(spacing: .space16) {

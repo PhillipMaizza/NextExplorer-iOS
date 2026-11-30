@@ -19,7 +19,7 @@
         let onAddFiles: () -> Void
 
         var body: some View {
-            MacFormSheet(
+            FormSheet(
                 title: title,
                 confirmTitle: L10n.Uploads.reviewUploadButton,
                 isConfirmEnabled: store.canUpload,
@@ -27,16 +27,16 @@
                 onCancel: { store.send(.cancelTapped) },
                 onConfirm: { store.send(.uploadTapped) }
             ) {
-                MacFormSheetRow(L10n.Uploads.reviewSectionPath) {
+                FormSheetRow(L10n.Uploads.reviewSectionPath) {
                     MacPathField(
                         path: store.hasDestination ? PersonalSpace.trail(store.destination) : nil,
                         placeholder: L10n.Uploads.reviewChooseFolder
                     ) { store.send(.pathTapped) }
                 }
-                MacFormSheetRow(L10n.Uploads.reviewSectionSize) {
+                FormSheetRow(L10n.Uploads.reviewSectionSize) {
                     Text(FileSizeFormat.string(store.totalSize)).monospacedDigit()
                 }
-                MacFormSheetRow(L10n.Uploads.reviewSectionFiles) {
+                FormSheetRow(L10n.Uploads.reviewSectionFiles) {
                     filesBox
                     Button(L10n.Uploads.reviewAddMore, action: onAddFiles)
                         .buttonStyle(.macDS(.secondary, size: .small))

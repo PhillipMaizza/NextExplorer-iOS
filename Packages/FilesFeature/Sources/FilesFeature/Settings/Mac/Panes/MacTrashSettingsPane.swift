@@ -22,7 +22,7 @@
                 onAppear: { store.send(.onAppear) }
             ) {
                 if let error = store.errorMessage {
-                    MacNote(error, kind: .error)
+                    DSNote(error, kind: .error)
                 }
                 HStack(alignment: .top, spacing: Metrics.columnSpacing) {
                     VStack(alignment: .leading, spacing: .space24) {
@@ -39,7 +39,7 @@
 
         private var trashGroup: some View {
             VStack(alignment: .leading, spacing: .space8) {
-                MacFormGroup(L10n.TrashSettings.trashHeader) {
+                FormGroup(L10n.TrashSettings.trashHeader) {
                     toggleRow(
                         L10n.TrashSettings.enabled,
                         help: L10n.TrashSettings.enabledHelp,
@@ -57,10 +57,10 @@
                         text: store.trashDraft.maxPercentText,
                         range: TrashSettings.maxPercentRange
                     ) { store.send(.maxPercentChanged($0)) }
-                    MacFormRow {
-                        MacInfoLabel(L10n.TrashSettings.maxSize, info: L10n.TrashSettings.maxSizeHelp)
+                    FormRow {
+                        InfoLabel(L10n.TrashSettings.maxSize, info: L10n.TrashSettings.maxSizeHelp)
                     } control: {
-                        MacTextField(
+                        RegularTextField(
                             L10n.TrashSettings.maxSize,
                             text: $store.trashDraft.maxSizeText.sending(\.maxSizeChanged),
                             prompt: L10n.TrashSettings.maxSizeNone
@@ -71,14 +71,14 @@
                     }
                 }
                 if store.isTrashInvalid {
-                    MacNote(L10n.TrashSettings.trashInvalid, kind: .error)
+                    DSNote(L10n.TrashSettings.trashInvalid, kind: .error)
                 }
             }
         }
 
         private var versionsGroup: some View {
             VStack(alignment: .leading, spacing: .space8) {
-                MacFormGroup(
+                FormGroup(
                     L10n.TrashSettings.versionsHeader,
                     info: [L10n.TrashSettings.versionsSubtitle]
                 ) {
@@ -119,24 +119,24 @@
                     )
                 }
                 if store.isVersionsInvalid {
-                    MacNote(L10n.TrashSettings.versionsInvalid, kind: .error)
+                    DSNote(L10n.TrashSettings.versionsInvalid, kind: .error)
                 }
-                MacFormFootnote(L10n.TrashSettings.tiersHelp, L10n.TrashSettings.sharedSpace)
+                FormFootnote(L10n.TrashSettings.tiersHelp, L10n.TrashSettings.sharedSpace)
             }
         }
 
         private var zonesGroup: some View {
             VStack(alignment: .leading, spacing: .space8) {
-                MacFormGroup(L10n.TrashSettings.zonesHeader, info: [L10n.TrashSettings.zonesSubtitle]) {
+                FormGroup(L10n.TrashSettings.zonesHeader, info: [L10n.TrashSettings.zonesSubtitle]) {
                     if store.zones.isEmpty, store.zonesPhase == .loaded {
-                        MacFormRow {
+                        FormRow {
                             Text(L10n.TrashSettings.zonesEmpty).foregroundStyle(Color.macChromeSecondary)
                         } control: {
                             EmptyView()
                         }
                     } else if store.zones.isEmpty, store.zonesPhase == .loading {
-                        MacFormRow {
-                            MacSpinner()
+                        FormRow {
+                            RegularSpinner()
                         } control: {
                             EmptyView()
                         }
@@ -149,7 +149,7 @@
                     }
                 }
                 if let zonesError = store.zonesError {
-                    MacNote(zonesError, kind: .error)
+                    DSNote(zonesError, kind: .error)
                 }
                 if !store.zones.isEmpty {
                     HStack(spacing: .space8) {
@@ -157,7 +157,7 @@
                             .buttonStyle(.macDS(.secondary, size: .small))
                             .disabled(store.isVerifying)
                         if store.isVerifying {
-                            MacSpinner()
+                            RegularSpinner()
                         } else if store.verification != nil {
                             verificationSummary
                         }
@@ -177,7 +177,7 @@
         }
 
         private func toggleRow(_ title: String, help: String, isOn: Binding<Bool>) -> some View {
-            MacSwitchRow(title: title, isOn: isOn) { MacInfoLabel(title, info: help) }
+            MacSwitchRow(title: title, isOn: isOn) { InfoLabel(title, info: help) }
         }
 
         private func stepperRow(
@@ -194,7 +194,7 @@
                 onChange: { onChange(String($0)) },
                 label: {
                     if let help {
-                        MacInfoLabel(title, info: help)
+                        InfoLabel(title, info: help)
                     } else {
                         Text(title)
                     }
@@ -220,7 +220,7 @@
         var body: some View {
             HStack(spacing: .space8) {
                 if store.isMaintaining {
-                    MacSpinner()
+                    RegularSpinner()
                 }
                 Button(L10n.TrashSettings.runMaintenance) { store.send(.maintenanceTapped) }
                     .buttonStyle(.macDS(.secondary))

@@ -138,7 +138,7 @@
                 item.icon
                     .resizable()
                     .scaledToFit()
-                    .frame(width: MacActionMenuMetrics.iconSize, height: MacActionMenuMetrics.iconSize)
+                    .frame(width: ActionMenuMetrics.iconSize, height: ActionMenuMetrics.iconSize)
                     .foregroundStyle(Color.macChromeSecondary)
                     .accessibilityHidden(true)
                 Text(item.title)

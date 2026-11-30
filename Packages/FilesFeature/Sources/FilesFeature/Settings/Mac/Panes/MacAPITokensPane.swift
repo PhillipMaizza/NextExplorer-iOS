@@ -18,13 +18,13 @@
         @Bindable var store: StoreOf<APITokensFeature>
 
         var body: some View {
-            MacFormPage {
+            FormPage {
                 switch store.phase {
                 case .loading:
-                    MacSpinner()
+                    RegularSpinner()
                         .frame(maxWidth: .infinity)
                 case let .failed(message):
-                    MacNote(message, kind: .error)
+                    DSNote(message, kind: .error)
                     RetryLinkButton { store.send(.retryTapped) }
                 case .loaded:
                     loadedContent
@@ -37,13 +37,13 @@
         @ViewBuilder
         private var loadedContent: some View {
             if let message = store.errorMessage, store.createForm == nil, store.rename == nil {
-                MacNote(message, kind: .error)
+                DSNote(message, kind: .error)
             }
             VStack(alignment: .leading, spacing: .space8) {
-                MacFormGroup {
+                FormGroup {
                     if store.tokens.isEmpty {
-                        MacFormRow {
-                            MacFormRowTitle(title: L10n.ApiTokens.emptyTitle, subtitle: L10n.ApiTokens.emptyMessage)
+                        FormRow {
+                            FormRowTitle(title: L10n.ApiTokens.emptyTitle, subtitle: L10n.ApiTokens.emptyMessage)
                         } control: {
                             EmptyView()
                         }
@@ -57,7 +57,7 @@
                         }
                     }
                 }
-                MacFormFootnote(
+                FormFootnote(
                     store.hasReachedLimit
                         ? L10n.ApiTokens.limitReached(APITokenLimits.maxTokensPerAccount)
                         : L10n.ApiTokens.intro
@@ -74,7 +74,7 @@
 
         var body: some View {
             let isExpired = token.isExpired(now: now)
-            MacFormRow {
+            FormRow {
                 HStack(spacing: .space16) {
                     keyTile
                     VStack(alignment: .leading, spacing: .space2) {
@@ -82,7 +82,7 @@
                             Text(token.name)
                                 .lineLimit(1)
                             if isExpired {
-                                MacChip(text: L10n.ApiTokens.badgeExpired, tone: .red)
+                                DSChip(text: L10n.ApiTokens.badgeExpired, tone: .red)
                             }
                         }
                         Text(details)
@@ -92,7 +92,7 @@
                 }
             } control: {
                 HStack(spacing: .space12) {
-                    MacChip(text: token.scope.title, tone: token.scope == .write ? .green : .gray)
+                    DSChip(text: token.scope.title, tone: token.scope == .write ? .green : .gray)
                     menu
                 }
             }

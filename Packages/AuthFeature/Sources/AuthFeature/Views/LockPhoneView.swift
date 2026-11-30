@@ -27,7 +27,7 @@
                         .multilineTextAlignment(.center)
                         .padding(.bottom, .space8)
                     if let problem = store.problem {
-                        MacNote(LockView.message(for: problem, account: store.account), kind: .error)
+                        DSNote(LockView.message(for: problem, account: store.account), kind: .error)
                             .accessibilityIdentifier(AccessibilityIdentifiers.Lock.problem)
                     }
                     actions()

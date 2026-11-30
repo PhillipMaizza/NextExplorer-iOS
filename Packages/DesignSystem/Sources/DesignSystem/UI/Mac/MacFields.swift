@@ -39,7 +39,7 @@
                         .resizable()
                         .scaledToFit()
                         .foregroundStyle(Color.macChromeSecondary)
-                        .macSquare(MacActionMenuMetrics.iconSize)
+                        .macSquare(ActionMenuMetrics.iconSize)
                 }
                 .buttonStyle(.borderless)
                 .help(revealLabel)
@@ -121,7 +121,7 @@
                 }
                 .formStyle(.columns)
                 .padding(.space24)
-                .frame(width: MacFormSheetMetrics.width)
+                .frame(width: FormSheetMetrics.width)
             }
         }
         return Demo()
@@ -134,7 +134,7 @@
             TextField("", text: .constant("phillip")).macLargeField(isFocused: false, isInvalid: true)
         }
         .padding(.space24)
-        .frame(width: MacFormSheetMetrics.width)
+        .frame(width: FormSheetMetrics.width)
         .macCard()
     }
 
@@ -149,6 +149,6 @@
         }
         .formStyle(.columns)
         .padding(.space24)
-        .frame(width: MacFormSheetMetrics.width)
+        .frame(width: FormSheetMetrics.width)
     }
 #endif

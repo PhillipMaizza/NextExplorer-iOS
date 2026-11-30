@@ -202,15 +202,15 @@
             let hasOrganize = Self.hasOrganizeActions(availability, directoryPath: store.directoryPath)
             let offlineAction = Self.hasOfflineAction(availability) ? availability.offlineAction : nil
             if offlineAction == .add {
-                MacActionMenuButton(L10n.Browse.actionKeepOffline, icon: MenuIcon.keepOffline.image) {
+                ActionMenuButton(L10n.Browse.actionKeepOffline, icon: MenuIcon.keepOffline.image) {
                     store.send(.bulkOfflineTapped)
                 }
                 if hasOrganize || availability.canDelete {
-                    MacActionMenuDivider()
+                    ActionMenuDivider()
                 }
             }
             if availability.canDuplicate {
-                MacActionMenuButton(
+                ActionMenuButton(
                     L10n.Browse.actionDuplicate,
                     icon: MenuIcon.duplicate.image,
                     accessory: .shortcut(MacMenuShortcut.duplicate)
@@ -219,25 +219,25 @@
                 }
             }
             if availability.canMove {
-                MacActionMenuButton(L10n.Browse.actionMoveTo, icon: MenuIcon.move.image) {
+                ActionMenuButton(L10n.Browse.actionMoveTo, icon: MenuIcon.move.image) {
                     store.send(.bulkMoveTapped)
                 }
             }
             if availability.canTransfer {
-                MacActionMenuButton(L10n.Browse.actionCopyTo, icon: MenuIcon.copyTo.image) {
+                ActionMenuButton(L10n.Browse.actionCopyTo, icon: MenuIcon.copyTo.image) {
                     store.send(.copySelectionToTapped)
                 }
             }
             if availability.canCompress {
-                MacActionMenuButton(L10n.Browse.actionCompress, icon: MenuIcon.compress.image) {
+                ActionMenuButton(L10n.Browse.actionCompress, icon: MenuIcon.compress.image) {
                     store.send(.compressSelectionTapped)
                 }
             }
             if offlineAction == .remove {
                 if hasOrganize {
-                    MacActionMenuDivider()
+                    ActionMenuDivider()
                 }
-                MacActionMenuButton(
+                ActionMenuButton(
                     L10n.Browse.actionRemoveFromOffline,
                     icon: MenuIcon.keepOffline.image,
                     isDestructive: true
@@ -247,7 +247,7 @@
             }
             if availability.canDelete {
                 if hasOrganize, offlineAction != .remove {
-                    MacActionMenuDivider()
+                    ActionMenuDivider()
                 }
                 MacDeleteMenuButton(isTrashAvailable: store.isTrashAvailable) {
                     store.send(.deleteSelectionTapped)
@@ -343,7 +343,7 @@
     }
 
     #Preview("More menu") {
-        MacActionMenuPanel {
+        ActionMenuPanel {
             MacSelectionMoreMenu(store: PreviewFixture.store([
                 PreviewFixture.file("notes.txt", kind: "txt", size: 4_000, daysAgo: 3),
                 PreviewFixture.file("draft.txt", kind: "txt", size: 2_000, daysAgo: 1),

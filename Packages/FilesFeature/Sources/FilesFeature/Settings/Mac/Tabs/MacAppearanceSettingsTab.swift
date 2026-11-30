@@ -28,13 +28,13 @@
         }
 
         var body: some View {
-            MacFormPage {
+            FormPage {
                 notice()
                 VStack(alignment: .leading, spacing: .space8) {
-                    MacFormGroupTitle(L10n.Settings.groupTheme)
+                    FormGroupTitle(L10n.Settings.groupTheme)
                     MacAppearanceTiles(selection: appearance)
                 }
-                MacFormGroup(L10n.Settings.rowLanguage) {
+                FormGroup(L10n.Settings.rowLanguage) {
                     languageList
                 }
             }
@@ -48,9 +48,9 @@
         private var languageList: some View {
             ScrollViewReader { proxy in
                 ScrollView {
-                    MacFormRows {
+                    FormRows {
                         languageRow(L10n.Language.systemDefault, code: "") {
-                            IconKit.web.iconFrame(MacActionMenuMetrics.iconSize)
+                            IconKit.web.iconFrame(ActionMenuMetrics.iconSize)
                                 .foregroundStyle(Color.macChromeSecondary)
                         }
                         ForEach(LocalizationOverride.supportedLanguages, id: \.self) { code in
@@ -60,7 +60,7 @@
                         }
                     }
                 }
-                .macHeight(points: MacControlHeight.formRow.points(ofRows: Metrics.visibleLanguageRows))
+                .macHeight(points: ControlHeight.formRow.points(ofRows: Metrics.visibleLanguageRows))
                 .onAppear { proxy.scrollTo(appLanguage, anchor: .center) }
             }
             .accessibilityIdentifier(AccessibilityIdentifiers.Settings.languagePicker)
@@ -74,7 +74,7 @@
             let isSelected = appLanguage == code
             let leadingView = leading()
             return Button { selectLanguage(code) } label: {
-                MacFormRow {
+                FormRow {
                     HStack(spacing: .space12) {
                         leadingView
                             .frame(width: Metrics.flagWidth)
@@ -108,7 +108,7 @@
 
     #Preview("Appearance, locked") {
         MacAppearanceSettingsTab {
-            MacNote(L10n.LockedSettings.note(User.preview.username), kind: .warning)
+            DSNote(L10n.LockedSettings.note(User.preview.username), kind: .warning)
         }
         .previewCanvas(.settingsPane)
     }

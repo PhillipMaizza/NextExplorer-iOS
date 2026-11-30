@@ -13,7 +13,7 @@
         var body: some View {
             if usersPhase == .loading {
                 HStack(spacing: .space8) {
-                    MacSpinner()
+                    RegularSpinner()
                     Text(L10n.CreateShare.loadingUsers).type(.body3(.regular), style: .secondary)
                 }
             } else if users.isEmpty {

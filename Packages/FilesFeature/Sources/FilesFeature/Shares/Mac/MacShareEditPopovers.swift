@@ -40,7 +40,7 @@
             VStack(alignment: .leading, spacing: .space16) {
                 content()
                 if let errorMessage {
-                    MacNote(errorMessage, kind: .error)
+                    DSNote(errorMessage, kind: .error)
                 }
                 HStack(spacing: .space8) {
                     Spacer()
@@ -93,7 +93,7 @@
                             .buttonStyle(.macDS(.secondary, size: .small))
                     }
                 }
-                MacMonthCalendar(selection: $store.expiresAt.sending(\.expiresAtChanged), minimum: earliestDay)
+                MonthCalendar(selection: $store.expiresAt.sending(\.expiresAtChanged), minimum: earliestDay)
                     .opacity(store.isExpiryEnabled ? 1 : Metrics.offOpacity)
                 Text(footer)
                     .type(.body3(.regular), style: .secondary)

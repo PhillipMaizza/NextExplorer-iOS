@@ -12,7 +12,7 @@
 
         var body: some View {
             MacLabeledField(L10n.CreateShare.peopleCan) {
-                MacFormGroup {
+                FormGroup {
                     ForEach(
                         ShareAccessChoice.options(
                             isDirectory: isDirectory,
@@ -73,7 +73,7 @@
                     choice: $choice,
                     permissions: $permissions
                 )
-                MacFormGroup { MacShareVersionsOptions(permissions: $permissions) }
+                FormGroup { MacShareVersionsOptions(permissions: $permissions) }
             }
             .padding(.space24)
             .previewCanvasWidth(.sheet)

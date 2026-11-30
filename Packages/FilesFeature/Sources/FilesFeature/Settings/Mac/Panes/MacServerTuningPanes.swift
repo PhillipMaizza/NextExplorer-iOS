@@ -22,19 +22,19 @@
                 isLoadingFirstTime: store.phase == .loading && store.loaded == nil,
                 onAppear: { store.send(.onAppear) }
             ) {
-                MacFormGroup {
+                FormGroup {
                     MacSwitchRow(
                         L10n.UploadSettings.chunkedEnable,
                         help: L10n.UploadSettings.chunkedEnableHelp,
                         isOn: $store.draft.isChunkedEnabled.sending(\.chunkedChanged)
                     )
-                    MacFormRow {
-                        MacFormRowTitle(
+                    FormRow {
+                        FormRowTitle(
                             title: L10n.UploadSettings.chunkSize,
                             subtitle: L10n.UploadSettings.chunkSizeHelp
                         )
                     } control: {
-                        MacPopup(
+                        DSPopup(
                             L10n.UploadSettings.chunkSize,
                             valueLabel: L10n.UploadSettings.chunkSizeValue(store.chunkSizeMiB),
                             selection: Binding(get: { store.chunkSizeMiB }, set: { store.send(.chunkSizeChanged($0)) })
@@ -52,7 +52,7 @@
                     )
                 }
                 if let error = store.errorMessage {
-                    MacNote(error, kind: .error)
+                    DSNote(error, kind: .error)
                 }
             }
             .disabled(store.isSaving)
@@ -71,7 +71,7 @@
                 onAppear: { store.send(.onAppear) }
             ) {
                 VStack(alignment: .leading, spacing: .space8) {
-                    MacFormGroup {
+                    FormGroup {
                         pathRow(
                             L10n.FfmpegSettings.ffmpegPath,
                             L10n.FfmpegSettings.ffmpegPlaceholder,
@@ -83,21 +83,21 @@
                             $store.draft.ffprobePath.sending(\.ffprobePathChanged)
                         )
                     }
-                    MacFormFootnote(L10n.FfmpegSettings.containerPathHelp, L10n.FfmpegSettings.defaultHelp)
+                    FormFootnote(L10n.FfmpegSettings.containerPathHelp, L10n.FfmpegSettings.defaultHelp)
                 }
                 if !store.isValid {
-                    MacNote(L10n.FfmpegSettings.invalid, kind: .error)
+                    DSNote(L10n.FfmpegSettings.invalid, kind: .error)
                 }
                 if let error = store.errorMessage {
-                    MacNote(error, kind: .error)
+                    DSNote(error, kind: .error)
                 }
             }
             .disabled(store.isSaving)
         }
 
         private func pathRow(_ title: String, _ placeholder: String, _ text: Binding<String>) -> some View {
-            MacFormRow(title) {
-                MacTextField(title, text: text, prompt: placeholder)
+            FormRow(title) {
+                RegularTextField(title, text: text, prompt: placeholder)
                     .autocorrectionDisabled()
                     .monospaced()
                     .frame(width: Metrics.pathFieldWidth)
@@ -117,7 +117,7 @@
                 onAppear: { store.send(.onAppear) }
             ) {
                 VStack(alignment: .leading, spacing: .space8) {
-                    MacFormGroup {
+                    FormGroup {
                         MacSwitchRow(
                             L10n.SearchIndexSettings.running,
                             help: L10n.SearchIndexSettings.runningHelp,
@@ -126,7 +126,7 @@
                         .disabled(store.isChoiceLocked)
                     }
                     if let lockedBy = store.lockedBy {
-                        MacFormFootnote(L10n.SearchIndexSettings.locked(lockedBy))
+                        FormFootnote(L10n.SearchIndexSettings.locked(lockedBy))
                     }
                 }
                 MacExcludedPathsGroups(
@@ -145,7 +145,7 @@
                     onToggle: { store.send(.pathToggled($0), animation: DSMotion.stateFade) }
                 )
                 if let error = store.newPathError ?? store.errorMessage {
-                    MacNote(error, kind: .error)
+                    DSNote(error, kind: .error)
                 }
             }
             .disabled(store.isSaving)
@@ -164,9 +164,9 @@
                 onAppear: { store.send(.onAppear) }
             ) {
                 VStack(alignment: .leading, spacing: .space8) {
-                    MacFormGroup {
-                        MacFormRow {
-                            MacFormRowTitle(
+                    FormGroup {
+                        FormRow {
+                            FormRowTitle(
                                 title: L10n.FolderSizeSettings.running,
                                 subtitle: L10n.FolderSizeSettings.runningHelp
                             )
@@ -181,7 +181,7 @@
                         .frame(minHeight: Metrics.modeRowHeight)
                     }
                     if let lockedBy = store.lockedBy {
-                        MacFormFootnote(L10n.FolderSizeSettings.locked(lockedBy))
+                        FormFootnote(L10n.FolderSizeSettings.locked(lockedBy))
                     }
                 }
                 MacExcludedPathsGroups(
@@ -200,7 +200,7 @@
                     onToggle: { store.send(.pathToggled($0), animation: DSMotion.stateFade) }
                 )
                 if let error = store.newPathError ?? store.errorMessage {
-                    MacNote(error, kind: .error)
+                    DSNote(error, kind: .error)
                 }
             }
             .disabled(store.isSaving)

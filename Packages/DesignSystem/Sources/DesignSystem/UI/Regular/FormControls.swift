@@ -7,7 +7,7 @@ private enum Constants {
     static let shape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
 }
 
-public struct MacTextField: View {
+public struct RegularTextField: View {
     private let title: String
     @Binding private var text: String
     private let prompt: String?
@@ -32,12 +32,12 @@ public struct MacTextField: View {
     }
 }
 
-public enum MacFieldSize {
+public enum FieldSize {
     case regular
     case compact
     case flexible
 
-    var height: MacControlHeight? {
+    var height: ControlHeight? {
         switch self {
         case .regular: .medium
         case .compact: .small
@@ -47,7 +47,7 @@ public enum MacFieldSize {
 }
 
 public extension View {
-    func macFieldChrome(isFocused: Bool, isInvalid: Bool = false, size: MacFieldSize = .regular) -> some View {
+    func macFieldChrome(isFocused: Bool, isInvalid: Bool = false, size: FieldSize = .regular) -> some View {
         let ring = isInvalid ? Color.negative : Color.accentText
         return tint(Color.accent)
             .padding(.vertical, size == .flexible ? .space4 : .zero)
@@ -72,7 +72,7 @@ public extension View {
     }
 }
 
-public struct MacPopup<Value: Hashable, Options: View>: View {
+public struct DSPopup<Value: Hashable, Options: View>: View {
     private let title: String
     private let valueLabel: String
     @Binding private var selection: Value
@@ -94,7 +94,7 @@ public struct MacPopup<Value: Hashable, Options: View>: View {
     }
 
     public var body: some View {
-        MacPopupMenu(title, valueLabel: valueLabel, shouldFillWidth: shouldFillWidth) {
+        PopupMenu(title, valueLabel: valueLabel, shouldFillWidth: shouldFillWidth) {
             ForEach(subviews: options()) { option in
                 if let value = option.containerValues.tag(for: Value.self) {
                     Toggle(
@@ -112,7 +112,7 @@ public struct MacPopup<Value: Hashable, Options: View>: View {
     }
 }
 
-public struct MacPopupMenu<Items: View>: View {
+public struct PopupMenu<Items: View>: View {
     private let title: String
     private let valueLabel: String
     private let items: () -> Items
@@ -132,7 +132,7 @@ public struct MacPopupMenu<Items: View>: View {
 
     public var body: some View {
         Menu(content: items) {
-            MacPopupLabel(valueLabel: valueLabel, shouldFillWidth: shouldFillWidth)
+            PopupLabel(valueLabel: valueLabel, shouldFillWidth: shouldFillWidth)
         }
         .menuStyle(.button)
         .buttonStyle(.plain)
@@ -144,7 +144,7 @@ public struct MacPopupMenu<Items: View>: View {
     }
 }
 
-public struct MacDatePopup: View {
+public struct DatePopup: View {
     private let title: String
     @Binding private var date: Date
     private let range: PartialRangeFrom<Date>
@@ -160,7 +160,7 @@ public struct MacDatePopup: View {
         Button {
             isPresented.toggle()
         } label: {
-            MacPopupLabel(
+            PopupLabel(
                 valueLabel: date.formatted(date: .abbreviated, time: .shortened),
                 shouldFillWidth: false
             )
@@ -171,7 +171,7 @@ public struct MacDatePopup: View {
         .accessibilityValue(date.formatted(date: .long, time: .shortened))
         .popover(isPresented: $isPresented, arrowEdge: .bottom) {
             VStack(alignment: .leading, spacing: .space12) {
-                MacMonthCalendar(selection: $date, minimum: range.lowerBound)
+                MonthCalendar(selection: $date, minimum: range.lowerBound)
                 DatePicker(title, selection: $date, in: range, displayedComponents: .hourAndMinute)
                     .timeFieldStyle()
             }
@@ -193,7 +193,7 @@ private extension DatePicker {
     }
 }
 
-private struct MacPopupLabel: View {
+private struct PopupLabel: View {
     let valueLabel: String
     let shouldFillWidth: Bool
 
@@ -219,7 +219,7 @@ private struct MacPopupLabel: View {
 }
 
 #Preview("Date popup") {
-    MacDatePopup(
+    DatePopup(
         "Expires",
         date: .constant(Date(timeIntervalSinceReferenceDate: 815_000_000)),
         in: Date.distantPast...
@@ -229,13 +229,13 @@ private struct MacPopupLabel: View {
 
 #Preview("Field and popup") {
     HStack(spacing: .space8) {
-        MacTextField("Search", text: .constant(""), prompt: "A name or a path")
+        RegularTextField("Search", text: .constant(""), prompt: "A name or a path")
             .previewCanvasWidth(.control)
-        MacPopup("Kind", valueLabel: "Any kind", selection: .constant(0)) {
+        DSPopup("Kind", valueLabel: "Any kind", selection: .constant(0)) {
             Text(verbatim: "Any kind").tag(0)
             Text(verbatim: "Uploaded").tag(1)
         }
-        MacPopup("Outcome", valueLabel: "Any outcome", selection: .constant(0)) {
+        DSPopup("Outcome", valueLabel: "Any outcome", selection: .constant(0)) {
             Text(verbatim: "Any outcome").tag(0)
         }
         .disabled(true)

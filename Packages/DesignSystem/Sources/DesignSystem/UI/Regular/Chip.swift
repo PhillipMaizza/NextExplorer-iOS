@@ -6,7 +6,7 @@ private enum Constants {
     static let pillWashOpacity: Double = .opacityWash
 }
 
-public struct MacChip: View {
+public struct DSChip: View {
     public enum Kind: Sendable {
         case tag
         case pill
@@ -139,9 +139,9 @@ public struct MacChip: View {
     }
 }
 
-public extension MacChip {
-    static func admin(size: Size = .small) -> MacChip {
-        MacChip(
+public extension DSChip {
+    static func admin(size: Size = .small) -> DSChip {
+        DSChip(
             text: L10n.UserManagement.badgeAdmin,
             tone: .amber,
             size: size,
@@ -150,7 +150,7 @@ public extension MacChip {
     }
 }
 
-public struct MacAdminMark: View {
+public struct AdminMark: View {
     public init() {}
 
     public var body: some View {
@@ -164,13 +164,13 @@ public struct MacAdminMark: View {
     }
 }
 
-public struct MacIconChip: View {
-    private typealias Size = MacChip.Size
+public struct IconChip: View {
+    private typealias Size = DSChip.Size
     private let icon: Image
-    private let tone: MacChip.Tone
+    private let tone: DSChip.Tone
     private let help: String
 
-    public init(icon: Image, tone: MacChip.Tone, help: String) {
+    public init(icon: Image, tone: DSChip.Tone, help: String) {
         self.icon = icon
         self.tone = tone
         self.help = help
@@ -180,7 +180,7 @@ public struct MacIconChip: View {
         icon
             .resizable()
             .scaledToFit()
-            .macSquare(MacActionMenuMetrics.iconSize)
+            .macSquare(ActionMenuMetrics.iconSize)
             .foregroundStyle(tone.text)
             .macSquare(Size.regular.minHeight)
             .background(Circle().fill(tone.fill))
@@ -194,32 +194,32 @@ public struct MacIconChip: View {
 
 #Preview("Tones") {
     HStack {
-        MacChip(text: L10n.ActivityLog.outcomeOk, tone: .green)
-        MacChip(text: L10n.ActivityLog.outcomeRefused, tone: .red)
-        MacChip(text: L10n.ServerTools.notUsed, tone: .gray)
-        MacChip(text: L10n.ServerTools.notUsed, tone: .amber, size: .small)
-        MacChip.admin()
-        MacAdminMark()
-        MacChip(text: L10n.UserManagement.badgeAdmin, tone: .amber)
-        MacChip(text: L10n.Shared.anyoneWithLink, tone: .gray, icon: IconKit.web)
+        DSChip(text: L10n.ActivityLog.outcomeOk, tone: .green)
+        DSChip(text: L10n.ActivityLog.outcomeRefused, tone: .red)
+        DSChip(text: L10n.ServerTools.notUsed, tone: .gray)
+        DSChip(text: L10n.ServerTools.notUsed, tone: .amber, size: .small)
+        DSChip.admin()
+        AdminMark()
+        DSChip(text: L10n.UserManagement.badgeAdmin, tone: .amber)
+        DSChip(text: L10n.Shared.anyoneWithLink, tone: .gray, icon: IconKit.web)
     }
     .padding()
 }
 
 #Preview("Tags") {
     HStack {
-        MacChip(text: "\u{2318} 4")
-        MacChip(text: "1.2.0", tint: .accent, style: .link)
+        DSChip(text: "\u{2318} 4")
+        DSChip(text: "1.2.0", tint: .accent, style: .link)
     }
     .padding()
 }
 
 #Preview("Pills") {
     HStack {
-        MacChip(text: L10n.Common.on, tint: .positive, style: .success, kind: .pill)
-        MacChip(text: L10n.Common.off, kind: .pill)
-        MacChip(text: L10n.Common.never, tint: .accent, style: .link, kind: .pill)
-        MacChip(text: L10n.Common.remove, tint: .negative, style: .error, kind: .pill)
+        DSChip(text: L10n.Common.on, tint: .positive, style: .success, kind: .pill)
+        DSChip(text: L10n.Common.off, kind: .pill)
+        DSChip(text: L10n.Common.never, tint: .accent, style: .link, kind: .pill)
+        DSChip(text: L10n.Common.remove, tint: .negative, style: .error, kind: .pill)
     }
     .padding()
     .background(Color.macCard)

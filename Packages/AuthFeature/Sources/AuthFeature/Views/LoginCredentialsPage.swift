@@ -66,11 +66,11 @@ struct LoginCredentialsPage: View {
                         errorNote
                     #endif
                     if store.scheme == .http {
-                        MacNote(L10n.Login.plaintextWarning, kind: .warning)
+                        DSNote(L10n.Login.plaintextWarning, kind: .warning)
                     }
                 }
                 if isSSOOnly, store.authStatus?.isOIDCEnabled == true {
-                    MacNote(L10n.Login.ssoOnlyNote, kind: .info)
+                    DSNote(L10n.Login.ssoOnlyNote, kind: .info)
                 }
                 if isLocalEnabled {
                     continueButton
@@ -157,7 +157,7 @@ struct LoginCredentialsPage: View {
     @ViewBuilder
     private var errorNote: some View {
         if let errorMessage = displayedErrorMessage, !errorMessage.isEmpty {
-            MacNote(errorMessage, kind: .error)
+            DSNote(errorMessage, kind: .error)
                 .transition(.opacity.combined(with: .move(edge: .top)))
         }
     }

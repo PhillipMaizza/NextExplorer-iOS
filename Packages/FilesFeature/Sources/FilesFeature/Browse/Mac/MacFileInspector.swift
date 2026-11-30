@@ -106,7 +106,7 @@
                             )
                         }
                     } else {
-                        MacSpinner().frame(maxWidth: .infinity)
+                        RegularSpinner().frame(maxWidth: .infinity)
                     }
                 }
                 .padding(MacInspectorMetrics.padding)

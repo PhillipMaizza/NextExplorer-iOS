@@ -157,13 +157,13 @@
 
         var body: some View {
             HStack(spacing: .space8) {
-                MacIconChip(icon: share.accessChoice.icon, tone: .gray, help: share.accessChoice.title)
+                IconChip(icon: share.accessChoice.icon, tone: .gray, help: share.accessChoice.title)
                 if share.hasPassword {
-                    MacIconChip(icon: IconKit.lock, tone: .amber, help: L10n.Common.password)
+                    IconChip(icon: IconKit.lock, tone: .amber, help: L10n.Common.password)
                 }
                 if let expiresAt = share.expiresAt {
                     let date = expiresAt.formatted(date: .abbreviated, time: time(for: expiresAt))
-                    MacChip(text: date, tone: .amber, icon: IconKit.calendar)
+                    DSChip(text: date, tone: .amber, icon: IconKit.calendar)
                         .help(L10n.ApiTokens.expires(date))
                 }
             }
@@ -182,7 +182,7 @@
             MacShareAudienceRow(target: .users, recipients: Share.previewShareableUsers)
         }
         .padding(MacInspectorMetrics.padding)
-        .frame(width: MacFormSheetMetrics.width)
+        .frame(width: FormSheetMetrics.width)
         .background(Color.macCard)
     }
 
@@ -196,7 +196,7 @@
             ))
         }
         .padding(MacInspectorMetrics.padding)
-        .frame(width: MacFormSheetMetrics.width)
+        .frame(width: FormSheetMetrics.width)
         .background(Color.macCard)
     }
 
@@ -207,7 +207,7 @@
             mode: .constant(.auto)
         )
         .padding(MacInspectorMetrics.padding)
-        .frame(width: MacFormSheetMetrics.width)
+        .frame(width: FormSheetMetrics.width)
         .background(Color.macCard)
     }
 #endif

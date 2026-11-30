@@ -11,7 +11,7 @@
 
         var body: some View {
             let sheet = store.createSheet
-            MacFormSheet(
+            FormSheet(
                 title: L10n.UserManagement.createNavigationTitle,
                 confirmTitle: L10n.UserManagement.createSubmit,
                 isConfirmEnabled: sheet?.isSubmitEnabled ?? false,
@@ -20,36 +20,36 @@
                 onCancel: { store.send(.createSheetDismissed) },
                 onConfirm: { store.send(.createSubmitTapped) }
             ) {
-                MacFormSheetRow(L10n.UserManagement.createEmailField) {
-                    MacTextField(
+                FormSheetRow(L10n.UserManagement.createEmailField) {
+                    RegularTextField(
                         L10n.UserManagement.createEmailField,
                         text: field(\.email, UserManagementFeature.Action.createEmailChanged),
                         prompt: L10n.UserManagement.createEmailPlaceholder
                     )
                     .textContentType(.emailAddress)
                     .autocorrectionDisabled()
-                    MacFieldError(message: sheet?.emailError)
+                    DSFieldError(message: sheet?.emailError)
                 }
-                MacFormSheetRow(L10n.UserManagement.createUsernameField) {
-                    MacTextField(
+                FormSheetRow(L10n.UserManagement.createUsernameField) {
+                    RegularTextField(
                         L10n.UserManagement.createUsernameField,
                         text: field(\.username, UserManagementFeature.Action.createUsernameChanged),
                         prompt: L10n.UserManagement.createUsernamePlaceholder
                     )
                     .autocorrectionDisabled()
-                    MacFieldError(message: sheet?.usernameError)
+                    DSFieldError(message: sheet?.usernameError)
                 }
-                MacFormSheetRow(L10n.Common.password) {
+                FormSheetRow(L10n.Common.password) {
                     MacSecureField(
                         L10n.Common.password,
                         text: field(\.password, UserManagementFeature.Action.createPasswordChanged),
                         prompt: Text(L10n.UserManagement
                             .createPasswordPlaceholder(CredentialRules.minimumPasswordLength))
                     )
-                    MacFieldError(message: sheet?.passwordError)
+                    DSFieldError(message: sheet?.passwordError)
                 }
             } below: {
-                MacFormGroup(L10n.UserDetail.sectionRoles) {
+                FormGroup(L10n.UserDetail.sectionRoles) {
                     MacSwitchRow(
                         L10n.UserManagement.createGrantAdminToggle,
                         help: L10n.UserManagement.createGrantAdminSubtitle,
@@ -78,7 +78,7 @@
         var body: some View {
             let sheet = store.passwordSheet
             let isReset = sheet?.hasExistingPassword ?? false
-            MacFormSheet(
+            FormSheet(
                 title: isReset ? L10n.UserManagement.setPasswordResetTitle : L10n.UserManagement.setPasswordSetTitle,
                 message: sheet.map {
                     isReset
@@ -94,12 +94,12 @@
                 onCancel: { store.send(.passwordSheetDismissed) },
                 onConfirm: { store.send(.passwordSubmitTapped) }
             ) {
-                MacFormSheetRow(L10n.UserManagement.setPasswordNewField) {
+                FormSheetRow(L10n.UserManagement.setPasswordNewField) {
                     MacSecureField(L10n.UserManagement.setPasswordNewField, text: Binding(
                         get: { store.passwordSheet?.password ?? "" },
                         set: { store.send(.passwordFieldChanged($0)) }
                     ), prompt: Text(L10n.UserManagement.setPasswordPlaceholder(CredentialRules.minimumPasswordLength)))
-                    MacFieldError(message: sheet?.passwordError)
+                    DSFieldError(message: sheet?.passwordError)
                 }
             }
         }
@@ -111,7 +111,7 @@
         let onClose: () -> Void
 
         var body: some View {
-            MacFormSheet(
+            FormSheet(
                 title: store.mode == .add
                     ? L10n.ChangePassword.addNavigationTitle
                     : L10n.ChangePassword.navigationTitle,
@@ -127,7 +127,7 @@
                 onConfirm: { store.send(.submitTapped) }
             ) {
                 if store.mode == .change {
-                    MacFormSheetRow(L10n.ChangePassword.fieldCurrentPassword) {
+                    FormSheetRow(L10n.ChangePassword.fieldCurrentPassword) {
                         MacSecureField(
                             L10n.ChangePassword.fieldCurrentPassword,
                             text: $store.currentPassword.sending(\.currentPasswordChanged)
@@ -135,23 +135,23 @@
                         .textContentType(.password)
                     }
                 }
-                MacFormSheetRow(L10n.ChangePassword.fieldNewPasswordLabel) {
+                FormSheetRow(L10n.ChangePassword.fieldNewPasswordLabel) {
                     MacSecureField(
                         L10n.ChangePassword.fieldNewPasswordLabel,
                         text: $store.newPassword.sending(\.newPasswordChanged),
                         prompt: Text(L10n.ChangePassword.fieldNewPasswordPrompt(CredentialRules.minimumPasswordLength))
                     )
                     .textContentType(.newPassword)
-                    MacFieldError(message: newPasswordError)
+                    DSFieldError(message: newPasswordError)
                 }
-                MacFormSheetRow(L10n.ChangePassword.fieldConfirmPasswordLabel) {
+                FormSheetRow(L10n.ChangePassword.fieldConfirmPasswordLabel) {
                     MacSecureField(
                         L10n.ChangePassword.fieldConfirmPasswordLabel,
                         text: $store.confirmPassword.sending(\.confirmPasswordChanged),
                         prompt: Text(L10n.ChangePassword.fieldConfirmPassword)
                     )
                     .textContentType(.newPassword)
-                    MacFieldError(message: confirmError)
+                    DSFieldError(message: confirmError)
                 }
                 if store.hasSucceeded {
                     Text(L10n.ChangePassword.success)

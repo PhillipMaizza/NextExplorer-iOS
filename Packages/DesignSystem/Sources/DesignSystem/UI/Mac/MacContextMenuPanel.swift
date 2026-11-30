@@ -2,7 +2,7 @@
     import AppKit
     import SwiftUI
 
-    private typealias Metrics = MacActionMenuMetrics
+    private typealias Metrics = ActionMenuMetrics
 
     public extension EnvironmentValues {
         @Entry var macContextMenuDepth: Int?

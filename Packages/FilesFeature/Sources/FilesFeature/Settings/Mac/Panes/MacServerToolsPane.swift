@@ -16,7 +16,7 @@
                 isLoadingFirstTime: store.phase == .loading,
                 onAppear: { store.send(.onAppear) }
             ) {
-                MacFormGroup {
+                FormGroup {
                     ForEach(store.tools) { tool in
                         MacServerToolRow(tool: tool)
                     }
@@ -47,7 +47,7 @@
                     }
                 }
                 Spacer(minLength: .space8)
-                MacChip(text: tool.statusTitle, tone: tool.status.tone)
+                DSChip(text: tool.statusTitle, tone: tool.status.tone)
             }
             .padding(.horizontal, .space16)
             .padding(.vertical, .space8)
@@ -73,7 +73,7 @@
             }
         }
 
-        var tone: MacChip.Tone {
+        var tone: DSChip.Tone {
             switch self {
             case .installed: .green
             case .missing: .red

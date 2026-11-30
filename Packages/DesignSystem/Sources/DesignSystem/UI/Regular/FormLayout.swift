@@ -4,7 +4,7 @@ private enum Constants {
     static let groupShape = RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
 }
 
-public struct MacFormPage<Content: View>: View {
+public struct FormPage<Content: View>: View {
     private let spacing: CGFloat
     private let content: () -> Content
 
@@ -28,7 +28,7 @@ public struct MacFormPage<Content: View>: View {
     }
 }
 
-public struct MacFormGroup<Content: View>: View {
+public struct FormGroup<Content: View>: View {
     private let title: String?
     private let info: [String]
     private let content: () -> Content
@@ -43,20 +43,20 @@ public struct MacFormGroup<Content: View>: View {
         VStack(alignment: .leading, spacing: .space8) {
             if let title {
                 HStack(spacing: .zero) {
-                    MacFormGroupTitle(title)
+                    FormGroupTitle(title)
                     if !info.isEmpty {
-                        MacInfoButton(lines: info)
+                        InfoButton(lines: info)
                     }
                 }
             }
-            MacFormRows(content: content)
+            FormRows(content: content)
                 .background(Constants.groupShape.fill(Color.macRow))
                 .clipShape(Constants.groupShape)
         }
     }
 }
 
-public struct MacFormRows<Content: View>: View {
+public struct FormRows<Content: View>: View {
     private let content: () -> Content
 
     public init(@ViewBuilder content: @escaping () -> Content) {
@@ -79,7 +79,7 @@ public struct MacFormRows<Content: View>: View {
     }
 }
 
-public struct MacFormGroupTitle: View {
+public struct FormGroupTitle: View {
     private let title: String
 
     public init(_ title: String) {
@@ -94,7 +94,7 @@ public struct MacFormGroupTitle: View {
     }
 }
 
-public struct MacFormFootnote: View {
+public struct FormFootnote: View {
     private let lines: [String]
 
     public init(_ lines: String...) {
@@ -113,7 +113,7 @@ public struct MacFormFootnote: View {
     }
 }
 
-public struct MacFormRow<Label: View, Control: View>: View {
+public struct FormRow<Label: View, Control: View>: View {
     private let label: () -> Label
     private let control: () -> Control
 
@@ -134,13 +134,13 @@ public struct MacFormRow<Label: View, Control: View>: View {
     }
 }
 
-public extension MacFormRow where Label == Text {
+public extension FormRow where Label == Text {
     init(_ title: String, @ViewBuilder control: @escaping () -> Control) {
         self.init(label: { Text(title) }, control: control)
     }
 }
 
-public struct MacFormRowTitle: View {
+public struct FormRowTitle: View {
     private let title: String
     private let subtitle: String
 
@@ -157,7 +157,7 @@ public struct MacFormRowTitle: View {
     }
 }
 
-public struct MacFormSheetRow<Content: View>: View {
+public struct FormSheetRow<Content: View>: View {
     private let title: String
     private let content: () -> Content
 
@@ -177,7 +177,7 @@ public struct MacFormSheetRow<Content: View>: View {
     }
 }
 
-public struct MacControlNote: View {
+public struct ControlNote: View {
     private let lines: [String]
 
     public init(_ lines: String...) {
@@ -192,16 +192,16 @@ public struct MacControlNote: View {
 }
 
 #Preview("Form page") {
-    MacFormPage {
-        MacFormGroup("General") {
-            MacFormRow("Show Hidden Files") {
+    FormPage {
+        FormGroup("General") {
+            FormRow("Show Hidden Files") {
                 Toggle("Show Hidden Files", isOn: .constant(true)).labelsHidden()
             }
-            MacFormRow("Language") {
+            FormRow("Language") {
                 Text(verbatim: "System Default").foregroundStyle(Color.macChromeSecondary)
             }
         }
-        MacFormFootnote("Applies to every window.", "Changes take effect at once.")
+        FormFootnote("Applies to every window.", "Changes take effect at once.")
     }
     .background(Color.macCard)
     .previewCanvas(.settingsPane)
@@ -209,12 +209,12 @@ public struct MacControlNote: View {
 
 #Preview("Sheet rows") {
     Form {
-        MacFormSheetRow("Name") {
-            MacTextField("Name", text: .constant(""), prompt: "A name")
-            MacControlNote("Shown to everyone with the link.")
+        FormSheetRow("Name") {
+            RegularTextField("Name", text: .constant(""), prompt: "A name")
+            ControlNote("Shown to everyone with the link.")
         }
-        MacFormSheetRow("Expiry") {
-            MacFormRowTitle(title: "90 days", subtitle: "Renew any time.")
+        FormSheetRow("Expiry") {
+            FormRowTitle(title: "90 days", subtitle: "Renew any time.")
         }
     }
     .formStyle(.columns)

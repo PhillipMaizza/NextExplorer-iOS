@@ -114,7 +114,7 @@
                 }
                 HStack(spacing: .space8) {
                     Button(L10n.Common.save) {}.buttonStyle(.macDS(.primary)).disabled(true)
-                    ForEach(MacButtonTone.allCases, id: \.self) { tone in
+                    ForEach(ButtonTone.allCases, id: \.self) { tone in
                         Button(L10n.Common.edit) {}.buttonStyle(.macDS(.outline, tone: tone))
                     }
                     Button(L10n.Common.delete, role: .destructive) {}.buttonStyle(.macDS(.outline))
@@ -122,7 +122,7 @@
                         .buttonStyle(.macToolbar)
                     Button {} label: {
                         Label { Text(L10n.Common.download) } icon: {
-                            IconKit.upload.iconFrame(MacActionMenuMetrics.iconSize)
+                            IconKit.upload.iconFrame(ActionMenuMetrics.iconSize)
                         }
                     }
                     .buttonStyle(.macToolbarAccent)
@@ -144,8 +144,8 @@
 
         var body: some View {
             Form {
-                MacTextField(L10n.Common.search, text: $name, prompt: L10n.Common.search)
-                MacPopup(
+                RegularTextField(L10n.Common.search, text: $name, prompt: L10n.Common.search)
+                DSPopup(
                     L10n.Common.sort,
                     valueLabel: choice == 0 ? L10n.Common.on : L10n.Common.off,
                     selection: $choice
@@ -162,7 +162,7 @@
                 LabeledContent(L10n.Common.password) {
                     VStack(alignment: .leading, spacing: .space4) {
                         MacSecureField(L10n.Common.password, text: $short)
-                        MacFieldError(message: "Use at least 8 characters.")
+                        DSFieldError(message: "Use at least 8 characters.")
                     }
                 }
             }
@@ -199,12 +199,12 @@
         @State private var isOn = true
 
         var body: some View {
-            MacFormGroup {
-                MacFormRow(L10n.Common.on) {
+            FormGroup {
+                FormRow(L10n.Common.on) {
                     Toggle(L10n.Common.on, isOn: $isOn).labelsHidden()
                 }
-                MacFormRow(L10n.Common.password) {
-                    MacChip(text: L10n.Common.never, tone: .gray)
+                FormRow(L10n.Common.password) {
+                    DSChip(text: L10n.Common.never, tone: .gray)
                 }
             }
             .toggleStyle(.macSwitch)
@@ -218,16 +218,16 @@
                 HStack(spacing: .space8) {
                     MacProgressRing(progress: Constants.sampleProgress)
                         .frame(width: Constants.ringSize, height: Constants.ringSize)
-                    MacSpinner()
-                    MacChip(text: "\u{2318} 1")
-                    MacChip(text: L10n.Common.on, tint: .positive, style: .success, kind: .pill)
-                    MacChip(text: L10n.Common.never, tint: .accent, style: .link, kind: .pill)
-                    MacChip(text: L10n.Common.off, kind: .pill)
+                    RegularSpinner()
+                    DSChip(text: "\u{2318} 1")
+                    DSChip(text: L10n.Common.on, tint: .positive, style: .success, kind: .pill)
+                    DSChip(text: L10n.Common.never, tint: .accent, style: .link, kind: .pill)
+                    DSChip(text: L10n.Common.off, kind: .pill)
                 }
                 HStack(spacing: .space8) {
-                    MacChip(text: L10n.Common.on, tone: .green)
-                    MacChip(text: L10n.Common.never, tone: .red)
-                    MacChip(text: L10n.Common.off, tone: .gray)
+                    DSChip(text: L10n.Common.on, tone: .green)
+                    DSChip(text: L10n.Common.never, tone: .red)
+                    DSChip(text: L10n.Common.off, tone: .gray)
                 }
                 DSUsageBar(fraction: Constants.sampleProgress)
             }
@@ -238,7 +238,7 @@
         @State private var name = ""
 
         var body: some View {
-            MacFormSheet(
+            FormSheet(
                 title: "New Folder",
                 message: "Documents",
                 confirmTitle: L10n.Common.save,
@@ -246,8 +246,8 @@
                 onCancel: {},
                 onConfirm: {}
             ) {
-                MacFormSheetRow(L10n.Common.search) {
-                    MacTextField(L10n.Common.search, text: $name, prompt: L10n.Common.search)
+                FormSheetRow(L10n.Common.search) {
+                    RegularTextField(L10n.Common.search, text: $name, prompt: L10n.Common.search)
                 }
             }
             .macCard()
@@ -310,6 +310,6 @@
 
     #Preview("Mac gallery, largest text") {
         MacGalleryView()
-            .macTextScale(MacTextScale.range.upperBound)
+            .macTextScale(TextScale.range.upperBound)
     }
 #endif

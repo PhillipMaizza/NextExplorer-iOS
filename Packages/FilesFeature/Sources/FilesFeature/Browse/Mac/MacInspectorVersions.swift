@@ -93,7 +93,7 @@
                     entry(index: 0, isCurrent: true, isLast: history.versions.isEmpty) {
                         HStack(spacing: .space8) {
                             Text(VersionsModel.date(current.dateModified)).type(.body3(.regular))
-                            MacChip(text: L10n.FileInfo.versionCurrent, tone: .amber, size: .small)
+                            DSChip(text: L10n.FileInfo.versionCurrent, tone: .amber, size: .small)
                         }
                         Text(FileSizeFormat.string(current.size)).type(.caption(.regular), style: .secondary)
                     }
@@ -104,7 +104,7 @@
                                     .type(.body3(.regular))
                                     .lineLimit(1)
                                 if version.isPinned {
-                                    MacChip(text: L10n.FileInfo.versionKept, tone: .gray, size: .small)
+                                    DSChip(text: L10n.FileInfo.versionKept, tone: .gray, size: .small)
                                 }
                                 Spacer(minLength: .zero)
                                 actionsMenu(version)

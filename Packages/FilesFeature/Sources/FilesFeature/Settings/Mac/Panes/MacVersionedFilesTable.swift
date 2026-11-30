@@ -15,12 +15,12 @@
 
         var body: some View {
             VStack(alignment: .leading, spacing: .zero) {
-                MacTableHeader {
-                    MacTableColumnTitle(L10n.VersionedFiles.pathHeader)
+                DSTableHeader {
+                    DSTableColumnTitle(L10n.VersionedFiles.pathHeader)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    MacTableColumnTitle(L10n.VersionedFiles.versionsHeader)
+                    DSTableColumnTitle(L10n.VersionedFiles.versionsHeader)
                         .frame(width: Metrics.versionsWidth, alignment: .leading)
-                    MacTableColumnTitle(L10n.VersionedFiles.stateHeader)
+                    DSTableColumnTitle(L10n.VersionedFiles.stateHeader)
                         .frame(width: Metrics.stateWidth, alignment: .leading)
                 }
                 if store.files.isEmpty, store.phase == .loaded {
@@ -49,8 +49,8 @@
         let onSelect: () -> Void
 
         var body: some View {
-            MacTableRowButton(isShaded: isShaded, isSelected: isSelected, action: onSelect) {
-                HStack(spacing: MacTableMetrics.columnSpacing) {
+            DSTableRowButton(isShaded: isShaded, isSelected: isSelected, action: onSelect) {
+                HStack(spacing: DSTableMetrics.columnSpacing) {
                     HStack(spacing: .space8) {
                         MacItemIcon(name: file.name, isDirectory: false)
                         Text(file.relativePath)
@@ -62,7 +62,7 @@
                         .type(.body2(.regular))
                         .foregroundStyle(Color.macChromeSecondary)
                         .frame(width: Metrics.versionsWidth, alignment: .leading)
-                    MacChip(text: VersionedFileWords.state(file.state), tone: VersionedFileWords.tone(file.state))
+                    DSChip(text: VersionedFileWords.state(file.state), tone: VersionedFileWords.tone(file.state))
                         .frame(width: Metrics.stateWidth, alignment: .leading)
                 }
             }
@@ -70,7 +70,7 @@
     }
 
     extension VersionedFileWords {
-        static func tone(_ state: VersionedFileState) -> MacChip.Tone {
+        static func tone(_ state: VersionedFileState) -> DSChip.Tone {
             switch state {
             case .live: .green
             case .trashed: .amber

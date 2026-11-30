@@ -4,7 +4,7 @@
     private enum Metrics {
         static let minHeight: CGFloat = 46
         static let tile: CGFloat = .size32
-        static let glyph: CGFloat = MacActionMenuMetrics.iconSize
+        static let glyph: CGFloat = ActionMenuMetrics.iconSize
         static let spacing: CGFloat = .space12
         static let tileShape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
     }
@@ -68,7 +68,7 @@
     }
 
     #Preview("Choice rows") {
-        MacFormGroup {
+        FormGroup {
             MacChoiceRow("View only", subtitle: "Open and read. No copies.", icon: IconKit.eye, isSelected: false) {}
             MacChoiceRow(
                 "Can download",

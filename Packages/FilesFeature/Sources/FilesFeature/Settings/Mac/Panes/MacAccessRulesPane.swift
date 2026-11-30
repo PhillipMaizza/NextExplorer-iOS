@@ -27,22 +27,22 @@
                 if showsEmptyGuide {
                     emptyGuide
                 } else {
-                    MacFormPage {
+                    FormPage {
                         if store.isUnavailable {
-                            MacNote(L10n.AccessRules.unavailable, kind: .info)
+                            DSNote(L10n.AccessRules.unavailable, kind: .info)
                         } else if store.phase == .loading, store.loaded == nil {
-                            MacSpinner()
+                            RegularSpinner()
                                 .frame(maxWidth: .infinity)
                         } else {
                             if !store.drafts.isEmpty {
-                                MacFormGroup {
+                                FormGroup {
                                     ForEach(store.drafts) { rule in
                                         ruleRow(rule)
                                     }
                                 }
                             }
                             if let errorMessage {
-                                MacNote(errorMessage, kind: .error)
+                                DSNote(errorMessage, kind: .error)
                             }
                         }
                     }
@@ -77,8 +77,8 @@
 
         private func ruleRow(_ rule: AccessRule) -> some View {
             let permission = store.drafts[id: rule.id]?.permission ?? .readWrite
-            return MacFormRow {
-                MacTextField(
+            return FormRow {
+                RegularTextField(
                     L10n.AccessRules.pathLabel,
                     text: Binding(
                         get: { store.drafts[id: rule.id]?.path ?? "" },
@@ -90,7 +90,7 @@
                 .focused($focusedRuleID, equals: rule.id)
             } control: {
                 HStack(spacing: .space12) {
-                    MacPopup(
+                    DSPopup(
                         L10n.MacSettings.permission,
                         valueLabel: Self.permissionLabel(permission),
                         selection: Binding(

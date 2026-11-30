@@ -30,23 +30,23 @@
             ) {
                 settingsGroup
                 if !store.isLogEnabled {
-                    MacNote(L10n.ActivityLog.off, kind: .info)
+                    DSNote(L10n.ActivityLog.off, kind: .info)
                 }
                 filtersRow
                 if store.isLogEnabled || !store.events.isEmpty {
                     eventsTable
                 }
                 if let error = store.bannerError {
-                    MacNote(error, kind: .error)
+                    DSNote(error, kind: .error)
                 }
             }
             .activityLogClearAlert(store)
         }
 
         private var settingsGroup: some View {
-            MacFormGroup {
+            FormGroup {
                 MacSwitchRow(L10n.ActivityLog.enabled, isOn: $store.isEnabledDraft.sending(\.enabledChanged))
-                MacFormRow(L10n.ActivityLog.retention) {
+                FormRow(L10n.ActivityLog.retention) {
                     MacStepper(
                         label: L10n.ActivityLog.retention,
                         value: store.retentionDays ?? ActivitySettings.defaultRetentionDays,
@@ -56,7 +56,7 @@
                         .disabled(!store.isEnabledDraft)
                 }
                 if !store.isRetentionValid {
-                    MacFormRow(L10n.ActivityLog.retentionInvalid) { EmptyView() }
+                    FormRow(L10n.ActivityLog.retentionInvalid) { EmptyView() }
                         .foregroundStyle(Color.negativeText)
                 }
             }
@@ -77,7 +77,7 @@
 
         private var filtersRow: some View {
             HStack(spacing: .space8) {
-                MacTextField(
+                RegularTextField(
                     L10n.ActivityLog.searchPlaceholder,
                     text: $store.filter.query.sending(\.queryChanged),
                     prompt: L10n.ActivityLog.searchPlaceholder
@@ -85,7 +85,7 @@
                 .autocorrectionDisabled()
                 .onSubmit { store.send(.searchSubmitted) }
                 .frame(width: Metrics.searchWidth)
-                MacPopup(
+                DSPopup(
                     L10n.ActivityLog.filterAction,
                     valueLabel: actionLabel,
                     selection: $store.filter.action.sending(\.actionFilterChanged)
@@ -95,7 +95,7 @@
                         Text(ActivityActionLabel.title(for: action)).tag(String?.some(action))
                     }
                 }
-                MacPopup(
+                DSPopup(
                     L10n.ActivityLog.filterOutcome,
                     valueLabel: outcomeLabel,
                     selection: $store.filter.outcome.sending(\.outcomeFilterChanged)
@@ -115,7 +115,7 @@
         private var eventsTable: some View {
             VStack(alignment: .leading, spacing: .zero) {
                 if store.events.isEmpty, store.phase == .loaded {
-                    MacTableEmptyLine(
+                    DSTableEmptyLine(
                         store.submittedFilter == ActivityFilter() ? L10n.ActivityLog.none : L10n.ActivityLog.noMatches
                     )
                 } else {
@@ -173,7 +173,7 @@
         }
 
         var body: some View {
-            HStack(spacing: MacTableMetrics.columnSpacing) {
+            HStack(spacing: DSTableMetrics.columnSpacing) {
                 Text(time)
                     .type(.body2(.regular), style: .secondary)
                     .frame(width: Metrics.timeWidth, alignment: .leading)
@@ -189,8 +189,8 @@
                     .frame(width: Metrics.addressWidth, alignment: .leading)
                 Group {
                     switch event.outcome {
-                    case .ok: MacChip(text: L10n.ActivityLog.outcomeOk, tone: .green)
-                    case .refused: MacChip(text: L10n.ActivityLog.outcomeRefused, tone: .red)
+                    case .ok: DSChip(text: L10n.ActivityLog.outcomeOk, tone: .green)
+                    case .refused: DSChip(text: L10n.ActivityLog.outcomeRefused, tone: .red)
                     }
                 }
                 .frame(width: Metrics.outcomeWidth, alignment: .leading)

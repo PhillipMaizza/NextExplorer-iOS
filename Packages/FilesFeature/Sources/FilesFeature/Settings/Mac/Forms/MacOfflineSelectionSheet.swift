@@ -25,7 +25,7 @@
                         .type(.body3(.regular), style: .error)
                         .macDialogReveal()
                 }
-                MacDialogButtons(
+                DialogButtons(
                     confirmTitle: L10n.Offline.selectionDownload,
                     isConfirmEnabled: store.canConfirm && !isOverFreeSpace,
                     onCancel: { store.send(.cancelTapped) },
@@ -62,9 +62,9 @@
         private var list: some View {
             VStack(spacing: .zero) {
                 HStack(spacing: .space8) {
-                    MacTableColumnTitle(L10n.Sort.name)
+                    DSTableColumnTitle(L10n.Sort.name)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    MacTableColumnTitle(L10n.Sort.size)
+                    DSTableColumnTitle(L10n.Sort.size)
                         .frame(width: Metrics.sizeColumnWidth, alignment: .trailing)
                 }
                 .padding(.horizontal, .space12)
@@ -132,7 +132,7 @@
         @ViewBuilder
         private var overlay: some View {
             if store.phase == .loading, store.items.isEmpty {
-                MacSpinner()
+                RegularSpinner()
                     .macDialogReveal()
             } else if let errorMessage = store.phase.errorMessage {
                 VStack(spacing: .space8) {

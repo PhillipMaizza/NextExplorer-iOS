@@ -143,7 +143,7 @@
                 MacInspectorGroup {
                     if canEdit {
                         MacInspectorControlRow(label: L10n.MacSettings.permission) {
-                            MacPopup(
+                            DSPopup(
                                 L10n.MacSettings.permission,
                                 valueLabel: shownChoice.title,
                                 selection: Binding(

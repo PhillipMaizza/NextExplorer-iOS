@@ -31,7 +31,7 @@
             } else {
                 downloadAction(rows)
                 if rows.actions.canCopy {
-                    MacActionMenuButton(L10n.Browse.actionCopyTo, icon: MenuIcon.copyTo.image) {
+                    ActionMenuButton(L10n.Browse.actionCopyTo, icon: MenuIcon.copyTo.image) {
                         store.send(.copyToTapped(item))
                     }
                 }
@@ -41,7 +41,7 @@
         @ViewBuilder
         private func downloadAction(_ rows: InspectorMoreRows) -> some View {
             if rows.showsDownload {
-                MacActionMenuButton(SaveActionStyle.title, icon: MenuIcon.download.image) {
+                ActionMenuButton(SaveActionStyle.title, icon: MenuIcon.download.image) {
                     store.send(.downloadTapped(item))
                 }
             }
@@ -56,26 +56,26 @@
                 MacLocalFilePanelRows(resolve: offlineFileStore.pinned(to: store.cacheScope).keptCopy(of: item))
             }
             MacVersionsMenu(store: store, item: item, label: {
-                MacActionMenuRow(L10n.Browse.actionVersions, icon: MenuIcon.versions.image, accessory: .submenu)
+                ActionMenuRow(L10n.Browse.actionVersions, icon: MenuIcon.versions.image, accessory: .submenu)
             }, onPick: { dismiss() })
                 .menuStyle(.button)
                 .buttonStyle(.plain)
                 .menuIndicator(.hidden)
             downloadAction(rows)
             if rows.showsKeepOffline {
-                MacActionMenuButton(L10n.Browse.actionKeepOffline, icon: MenuIcon.keepOffline.image) {
+                ActionMenuButton(L10n.Browse.actionKeepOffline, icon: MenuIcon.keepOffline.image) {
                     store.send(.offlineToggleTapped(item))
                 }
             }
             if rows.actions.hasOrganizeActions {
-                MacActionMenuDivider()
+                ActionMenuDivider()
                 organizeActions(rows.actions)
             }
             if rows.showsRemoveFromOffline || rows.actions.canDelete {
-                MacActionMenuDivider()
+                ActionMenuDivider()
             }
             if rows.showsRemoveFromOffline {
-                MacActionMenuButton(
+                ActionMenuButton(
                     L10n.Browse.actionRemoveFromOffline,
                     icon: MenuIcon.keepOffline.image,
                     isDestructive: true
@@ -93,7 +93,7 @@
         @ViewBuilder
         private func organizeActions(_ actions: FileItemActions) -> some View {
             if actions.canRename {
-                MacActionMenuButton(
+                ActionMenuButton(
                     L10n.ellipsized(L10n.Browse.actionRename),
                     icon: MenuIcon.rename.image,
                     accessory: .shortcut(MacMenuShortcut.rename)
@@ -102,7 +102,7 @@
                 }
             }
             if actions.canDuplicate {
-                MacActionMenuButton(
+                ActionMenuButton(
                     L10n.Browse.actionDuplicate,
                     icon: MenuIcon.duplicate.image,
                     accessory: .shortcut(MacMenuShortcut.duplicate)
@@ -112,25 +112,25 @@
                 }
             }
             if actions.canMove {
-                MacActionMenuButton(L10n.Browse.actionMoveTo, icon: MenuIcon.move.image) {
+                ActionMenuButton(L10n.Browse.actionMoveTo, icon: MenuIcon.move.image) {
                     store.send(.moveTapped(item))
                 }
             }
             if actions.canCopy {
-                MacActionMenuButton(L10n.Browse.actionCopyTo, icon: MenuIcon.copyTo.image) {
+                ActionMenuButton(L10n.Browse.actionCopyTo, icon: MenuIcon.copyTo.image) {
                     store.send(.copyToTapped(item))
                 }
             }
             if actions.canExtract {
-                MacActionMenuButton(L10n.Browse.actionExtract, icon: MenuIcon.extract.image) {
+                ActionMenuButton(L10n.Browse.actionExtract, icon: MenuIcon.extract.image) {
                     store.send(.extractTapped(item))
                 }
-                MacActionMenuButton(L10n.Browse.actionExtractHere, icon: MenuIcon.extract.image) {
+                ActionMenuButton(L10n.Browse.actionExtractHere, icon: MenuIcon.extract.image) {
                     store.send(.extractHereTapped(item))
                 }
             }
             if actions.canCompress {
-                MacActionMenuButton(L10n.Browse.actionCompress, icon: MenuIcon.compress.image) {
+                ActionMenuButton(L10n.Browse.actionCompress, icon: MenuIcon.compress.image) {
                     store.send(.compressTapped(item))
                 }
             }
@@ -186,7 +186,7 @@
                     }
                 }
             } label: {
-                MacActionMenuRow(L10n.OpenWith.openWith, icon: MenuIcon.openWith.image, accessory: .submenu)
+                ActionMenuRow(L10n.OpenWith.openWith, icon: MenuIcon.openWith.image, accessory: .submenu)
             }
             .menuStyle(.button)
             .buttonStyle(.plain)
@@ -205,7 +205,7 @@
         let action: () -> Void
 
         var body: some View {
-            MacActionMenuButton(
+            ActionMenuButton(
                 isTrashAvailable ? L10n.Trash.moveToTrash : L10n.Browse.actionDelete,
                 icon: MenuIcon.delete.image,
                 accessory: .shortcut(MacMenuShortcut.delete),
@@ -216,7 +216,7 @@
     }
 
     #Preview("Delete item") {
-        MacActionMenuPanel {
+        ActionMenuPanel {
             MacDeleteMenuButton(isTrashAvailable: true) {}
             MacDeleteMenuButton(isTrashAvailable: false) {}
         }
@@ -235,7 +235,7 @@
             canDownload: true
         )
         state.isTrashAvailable = true
-        return MacActionMenuPanel {
+        return ActionMenuPanel {
             MacInspectorMoreMenu(store: Store(initialState: state) { BrowseFeature() }, item: item) { _ in }
         }
         .background(Color.macCard)

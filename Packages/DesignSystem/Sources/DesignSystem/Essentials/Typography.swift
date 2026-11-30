@@ -155,7 +155,7 @@ public enum Typography {
 
         #if os(macOS)
             func macPointSize(scale: CGFloat) -> CGFloat {
-                MacTextScale.pointSize(macSize, scale: scale)
+                TextScale.pointSize(macSize, scale: scale)
             }
 
             public func font(scale: CGFloat) -> Font {

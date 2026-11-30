@@ -8,7 +8,7 @@
         @ViewBuilder let label: () -> Label
 
         var body: some View {
-            MacFormRow(label: label) {
+            FormRow(label: label) {
                 Toggle(title, isOn: isOn).labelsHidden()
             }
         }
@@ -20,9 +20,9 @@
         }
     }
 
-    extension MacSwitchRow where Label == MacFormRowTitle {
+    extension MacSwitchRow where Label == FormRowTitle {
         init(_ title: String, help: String, isOn: Binding<Bool>) {
-            self.init(title: title, isOn: isOn) { MacFormRowTitle(title: title, subtitle: help) }
+            self.init(title: title, isOn: isOn) { FormRowTitle(title: title, subtitle: help) }
         }
     }
 
@@ -35,7 +35,7 @@
         @ViewBuilder let label: () -> Label
 
         var body: some View {
-            MacFormRow(label: label) {
+            FormRow(label: label) {
                 MacStepper(label: title, value: value, range: range, step: step, onChange: onChange)
             }
         }
@@ -47,7 +47,7 @@
         }
     }
 
-    extension MacStepperRow where Label == MacFormRowTitle {
+    extension MacStepperRow where Label == FormRowTitle {
         init(
             _ title: String,
             help: String,
@@ -57,20 +57,20 @@
             onChange: @escaping (Int) -> Void
         ) {
             self.init(title: title, value: value, range: range, step: step, onChange: onChange) {
-                MacFormRowTitle(title: title, subtitle: help)
+                FormRowTitle(title: title, subtitle: help)
             }
         }
     }
 
     #Preview("Setting rows") {
-        MacFormPage {
-            MacFormGroup {
+        FormPage {
+            FormGroup {
                 MacSwitchRow("Show Hidden Files", isOn: .constant(true))
                 MacSwitchRow("Enable Thumbnails", help: "Generates previews on the server.", isOn: .constant(false))
                 MacStepperRow("Retention (days)", value: 30, range: 1 ... 3650) { _ in }
                 MacStepperRow("Quality", help: "From 1 to 100.", value: 70, range: 1 ... 100, step: 5) { _ in }
                 MacSwitchRow(title: "Send to Trash", isOn: .constant(true)) {
-                    MacInfoLabel("Send to Trash", info: "Items expire after the retention.")
+                    InfoLabel("Send to Trash", info: "Items expire after the retention.")
                 }
             }
         }

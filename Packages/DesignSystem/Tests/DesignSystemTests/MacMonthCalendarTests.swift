@@ -19,7 +19,7 @@
         @Test("a later day keeps the time of day already chosen")
         func laterDayKeepsTheTime() throws {
             let time = try #require(calendar.date(byAdding: .day, value: 3, to: MockDate.date))
-            let picked = try MacMonthCalendar.date(
+            let picked = try MonthCalendar.date(
                 picking: day(10),
                 keepingTimeOf: time,
                 minimum: MockDate.date,
@@ -36,7 +36,7 @@
         @Test("today with a time already gone moves to the next full hour, never into the past")
         func todayWithAPastTimeMovesToTheNextHour() throws {
             let earlier = MockDate.date.addingTimeInterval(-60)
-            let picked = try MacMonthCalendar.date(
+            let picked = try MonthCalendar.date(
                 picking: day(0),
                 keepingTimeOf: earlier,
                 minimum: MockDate.date,

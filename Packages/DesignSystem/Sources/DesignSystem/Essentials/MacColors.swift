@@ -27,23 +27,23 @@ private enum Constants {
     static let disabledTextOpacity: Double = 0.6
 }
 
-enum MacOpacity {
+enum DSOpacity {
     static let disabled: Double = 0.4
 }
 
-struct MacDisabledDim: ViewModifier {
+struct DisabledDim: ViewModifier {
     @Environment(\.isEnabled) private var isEnabled
 
     func body(content: Content) -> some View {
         content
-            .opacity(isEnabled ? 1 : MacOpacity.disabled)
+            .opacity(isEnabled ? 1 : DSOpacity.disabled)
             .animation(DSMotion.stateFade, value: isEnabled)
     }
 }
 
 public extension View {
     func macDisabledDim() -> some View {
-        modifier(MacDisabledDim())
+        modifier(DisabledDim())
     }
 }
 

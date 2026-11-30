@@ -5,7 +5,7 @@
     import Testing
 
     struct MacBrowseTableColumnsTests {
-        private let gap = MacTableMetrics.columnSpacing
+        private let gap = DSTableMetrics.columnSpacing
 
         @Test
         func columnsAppearInPriorityOrderAsTheTableWidens() {

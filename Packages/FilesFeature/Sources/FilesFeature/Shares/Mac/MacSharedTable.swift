@@ -41,7 +41,7 @@
             fit = MacTableColumnFit(
                 width: width,
                 nameWidth: MacBrowseTableMetrics.nameColumnMinWidth,
-                spacing: MacTableMetrics.columnSpacing,
+                spacing: DSTableMetrics.columnSpacing,
                 byPriority: byPriority
             )
         }

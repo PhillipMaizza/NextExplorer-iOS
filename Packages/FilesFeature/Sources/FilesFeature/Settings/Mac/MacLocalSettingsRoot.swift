@@ -118,7 +118,7 @@
                 MacAppearanceSettingsTab {
                     if let lockedAccount {
                         HStack(spacing: .space12) {
-                            MacNote(L10n.LockedSettings.note(lockedAccount.displayName), kind: .warning)
+                            DSNote(L10n.LockedSettings.note(lockedAccount.displayName), kind: .warning)
                             Button(L10n.LockedSettings.showLockScreen, action: onShowLockScreen)
                                 .buttonStyle(.macDS(.primary, size: .small))
                                 .fixedSize()
@@ -174,16 +174,16 @@
         let onSignOut: () -> Void
 
         var body: some View {
-            MacFormPage {
+            FormPage {
                 VStack(alignment: .leading, spacing: .space8) {
-                    MacFormGroup {
-                        MacFormRow {
+                    FormGroup {
+                        FormRow {
                             HStack(spacing: .space12) {
                                 MacLockedAvatar(name: account.displayName, size: Metrics.paneAvatarSize)
-                                MacFormRowTitle(title: account.displayName, subtitle: account.serverHost)
+                                FormRowTitle(title: account.displayName, subtitle: account.serverHost)
                             }
                         } control: {
-                            MacChip(text: L10n.Lock.status, tone: .amber)
+                            DSChip(text: L10n.Lock.status, tone: .amber)
                         }
                         if let policy = account.requireSignIn {
                             MacValueRow(L10n.RequireSignIn.sectionLock, policy.lockAfter.title)
@@ -193,7 +193,7 @@
                             )
                         }
                     }
-                    MacFormFootnote(L10n.LockedSettings.accountFooter)
+                    FormFootnote(L10n.LockedSettings.accountFooter)
                 }
                 HStack(spacing: .space8) {
                     Button(L10n.LockedSettings.showLockScreen, action: onShowLockScreen)

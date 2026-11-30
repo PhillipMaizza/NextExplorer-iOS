@@ -33,7 +33,7 @@
                 .frame(maxWidth: .infinity, alignment: .leading)
                 HStack(spacing: .space8) {
                     trailing()
-                    MacIconButton(IconKit.close, label: L10n.PreviewToolbar.close, action: onClose)
+                    DSIconButton(IconKit.close, label: L10n.PreviewToolbar.close, action: onClose)
                         .keyboardShortcut(.cancelAction)
                 }
             }
@@ -62,7 +62,7 @@
             opacity(isWorking ? .zero : 1)
                 .overlay {
                     if isWorking {
-                        MacSpinner()
+                        RegularSpinner()
                     }
                 }
         }
@@ -83,8 +83,8 @@
         Text(verbatim: file.name)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .macPreviewBar(title: file.name, file: file, onClose: {}) {
-                MacIconButton(IconKit.link, label: L10n.PreviewToolbar.createShareLink) {}
-                MacIconButton(IconKit.ellipsis, label: L10n.Common.more) {}
+                DSIconButton(IconKit.link, label: L10n.PreviewToolbar.createShareLink) {}
+                DSIconButton(IconKit.ellipsis, label: L10n.Common.more) {}
             }
             .previewCanvas(.dialog)
     }

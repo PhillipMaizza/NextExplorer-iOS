@@ -144,7 +144,7 @@ struct LoginSecondFactorPage: View {
     @ViewBuilder
     private var errorNote: some View {
         if let errorMessage = displayedErrorMessage, !errorMessage.isEmpty {
-            MacNote(errorMessage, kind: .error)
+            DSNote(errorMessage, kind: .error)
                 .transition(.opacity.combined(with: .move(edge: .top)))
         }
     }

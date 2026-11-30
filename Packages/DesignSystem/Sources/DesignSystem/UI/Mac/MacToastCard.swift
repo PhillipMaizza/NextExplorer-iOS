@@ -100,7 +100,7 @@
         }
 
         private var closeButton: some View {
-            MacIconButton(IconKit.close, label: L10n.Common.close, size: .mini, tint: .secondaryDS, action: onClose)
+            DSIconButton(IconKit.close, label: L10n.Common.close, size: .mini, tint: .secondaryDS, action: onClose)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Toast.close)
         }
     }

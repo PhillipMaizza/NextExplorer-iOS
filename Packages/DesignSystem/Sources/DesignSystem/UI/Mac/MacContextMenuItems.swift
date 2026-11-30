@@ -1,7 +1,7 @@
 #if os(macOS)
     import SwiftUI
 
-    private typealias Metrics = MacActionMenuMetrics
+    private typealias Metrics = ActionMenuMetrics
 
     public struct MacSubmenu<Label: View, Content: View>: View {
         @ViewBuilder let content: () -> Content
@@ -81,7 +81,7 @@
                     ForEach(Array(filled.enumerated()), id: \.element.id) { index, section in
                         let start = filled[..<index].reduce(0) { $0 + $1.content.count }
                         if index > 0 {
-                            MacActionMenuDivider()
+                            ActionMenuDivider()
                         }
                         ForEach(Array(section.content.enumerated()), id: \.element.id) { offset, row in
                             row.environment(\.macContextMenuRowIndex, start + offset)

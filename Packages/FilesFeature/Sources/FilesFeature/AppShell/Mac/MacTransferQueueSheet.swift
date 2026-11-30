@@ -76,9 +76,9 @@
                     }
                     Spacer(minLength: .zero)
                     if let onMinimize {
-                        MacIconButton(IconKit.minimize, label: L10n.Common.minimize, size: .compact, action: onMinimize)
+                        DSIconButton(IconKit.minimize, label: L10n.Common.minimize, size: .compact, action: onMinimize)
                     } else {
-                        MacIconButton(IconKit.close, label: L10n.Common.close, size: .compact, action: onClose)
+                        DSIconButton(IconKit.close, label: L10n.Common.close, size: .compact, action: onClose)
                     }
                 }
                 if let progress {
@@ -169,7 +169,7 @@
             if let onUploadMore {
                 Button(action: onUploadMore) {
                     HStack(spacing: .space4) {
-                        IconKit.upload.iconFrame(MacActionMenuMetrics.iconSize)
+                        IconKit.upload.iconFrame(ActionMenuMetrics.iconSize)
                         Text(L10n.Uploads.uploadMore)
                     }
                 }
@@ -270,7 +270,7 @@
         private func trailingButton(_ row: TransferQueueRow) -> some View {
             switch row.status {
             case .waiting, .running:
-                MacIconButton(IconKit.close, label: L10n.Common.cancel, size: .mini, tint: .secondaryDS) {
+                DSIconButton(IconKit.close, label: L10n.Common.cancel, size: .mini, tint: .secondaryDS) {
                     onCancel(row.id)
                 }
             case .done:

@@ -38,7 +38,7 @@
                         .padding(Metrics.padding)
                 }
                 Divider()
-                MacDialogButtons(
+                DialogButtons(
                     confirmTitle: L10n.Common.close,
                     cancelTitle: nil,
                     onCancel: {},

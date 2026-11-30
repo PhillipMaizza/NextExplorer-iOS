@@ -24,7 +24,7 @@
         }
 
         private var formSheet: some View {
-            MacFormSheet(
+            FormSheet(
                 title: L10n.CreateShare.title,
                 confirmTitle: L10n.CreateShare.submit,
                 isConfirmEnabled: store.isCreateEnabled,
@@ -60,7 +60,7 @@
         private func createdSheet(_ created: CreatedShare) -> some View {
             let directLink = store.directLink ?? created.directFileUrl
             let shareLink = store.shareLink ?? created.shareUrl
-            return MacFormSheet(
+            return FormSheet(
                 title: L10n.CreateShare.titleCreated,
                 confirmTitle: L10n.Common.done,
                 cancelTitle: nil,
@@ -111,7 +111,7 @@
         @Environment(\.dismiss) private var dismiss
 
         var body: some View {
-            MacFormSheet(
+            FormSheet(
                 title: L10n.EditShare.title,
                 confirmTitle: L10n.EditShare.save,
                 isConfirmEnabled: store.isSaveEnabled,

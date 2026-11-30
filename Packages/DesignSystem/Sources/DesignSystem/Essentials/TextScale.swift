@@ -1,6 +1,6 @@
 import SwiftUI
 
-public enum MacTextScale {
+public enum TextScale {
     public static let range: ClosedRange<CGFloat> = 1 ... 1.4
     static let largestScaledPointSize: CGFloat = 32
 
@@ -25,7 +25,7 @@ public enum MacTextScale {
     }
 }
 
-public enum MacControlHeight: CaseIterable, Sendable {
+public enum ControlHeight: CaseIterable, Sendable {
     case mini
     case small
     case regular
@@ -49,7 +49,7 @@ public enum MacControlHeight: CaseIterable, Sendable {
     }
 
     public func points(scale: CGFloat) -> CGFloat {
-        points * MacTextScale.clamped(scale)
+        points * TextScale.clamped(scale)
     }
 
     public func points(ofRows count: Int) -> CGFloat {
@@ -63,28 +63,28 @@ public extension EnvironmentValues {
 
 public extension View {
     func macTextScale(_ scale: CGFloat) -> some View {
-        environment(\.macTextScale, MacTextScale.clamped(scale))
-            .controlSize(MacTextScale.controlSize(scale))
+        environment(\.macTextScale, TextScale.clamped(scale))
+            .controlSize(TextScale.controlSize(scale))
     }
 
-    func macMinHeight(_ height: MacControlHeight) -> some View {
-        modifier(MacScaledFrame(base: height.points, shape: .minHeight))
+    func macMinHeight(_ height: ControlHeight) -> some View {
+        modifier(ScaledFrame(base: height.points, shape: .minHeight))
     }
 
     func macMinHeight(points: CGFloat) -> some View {
-        modifier(MacScaledFrame(base: points, shape: .minHeight))
+        modifier(ScaledFrame(base: points, shape: .minHeight))
     }
 
     func macHeight(points: CGFloat) -> some View {
-        modifier(MacScaledFrame(base: points, shape: .height))
+        modifier(ScaledFrame(base: points, shape: .height))
     }
 
     func macSquare(_ side: CGFloat) -> some View {
-        modifier(MacScaledFrame(base: side, shape: .square))
+        modifier(ScaledFrame(base: side, shape: .square))
     }
 }
 
-private struct MacScaledFrame: ViewModifier {
+private struct ScaledFrame: ViewModifier {
     enum Shape {
         case minHeight
         case height
@@ -96,7 +96,7 @@ private struct MacScaledFrame: ViewModifier {
     @Environment(\.macTextScale) private var scale
 
     func body(content: Content) -> some View {
-        let side = base * MacTextScale.clamped(scale)
+        let side = base * TextScale.clamped(scale)
         switch shape {
         case .minHeight: content.frame(minHeight: side)
         case .height: content.frame(height: side)

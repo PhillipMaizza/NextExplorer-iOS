@@ -13,14 +13,14 @@
         @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
 
         var body: some View {
-            MacFormPage {
-                MacFormGroup(L10n.Settings.groupFileLists) {
+            FormPage {
+                FormGroup(L10n.Settings.groupFileLists) {
                     MacSwitchRow(L10n.Settings.toggleShowExtensions, isOn: $shouldShowFilenameExtensions)
                     if let showHiddenFiles {
                         MacSwitchRow(L10n.Settings.toggleShowHiddenFiles, isOn: showHiddenFiles)
                     }
                 }
-                MacFormGroup(L10n.Settings.groupPreviews) {
+                FormGroup(L10n.Settings.groupPreviews) {
                     MacSwitchRow(L10n.Settings.toggleRenderMarkdown, isOn: $shouldRenderMarkdownPages)
                     MacSwitchRow(L10n.Settings.toggleRenderHTML, isOn: $shouldRenderHTMLPages)
                 }
