@@ -39,10 +39,10 @@ on the Docker VM and come from this script with `EXTRA_IPS="192.168.1.187"`.
 
 ## 3. Trust the CA
 
-Simulator (QA sim):
+Simulator (the booted one):
 
 ```bash
-xcrun simctl keychain C3D0AF54-16CD-407B-9E07-FBBE7B7D4CE7 add-root-cert Scripts/mtls/out/ca.pem
+xcrun simctl keychain booted add-root-cert Scripts/mtls/out/ca.pem
 ```
 
 Mac: open `ca.pem` in Keychain Access, set it to Always Trust, and delete it when done.
