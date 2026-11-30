@@ -27,7 +27,7 @@
 
         var body: some View {
             VStack(spacing: .space12) {
-                MacFileTile(item: item, size: Metrics.tileSize, shouldShowPlayBadge: false)
+                FileTile(item: item, size: Metrics.tileSize, shouldShowPlayBadge: false)
                     .overlay(alignment: .bottomTrailing) { badge }
                     .accessibilityHidden(true)
                 Text(L10n.Gallery.loadFailedTitle(item.name))

@@ -4,16 +4,16 @@
     @testable import FilesFeature
     import Testing
 
-    struct MacSharedTableColumnsTests {
-        private typealias Column = MacSharedTableColumns.Column
+    struct SharedTableColumnsTests {
+        private typealias Column = SharedTableColumns.Column
         private let wide: CGFloat = 2000
         private let byMeColumns: [Column] = [.audience, .expires, .lastOpened, .downloads]
         private let withMeColumns: [Column] = [.sharer, .expires, .received]
 
         @Test
         func aWideTableShowsEveryColumnOfItsSegment() {
-            let byMe = MacSharedTableColumns(width: wide, isByMe: true)
-            let withMe = MacSharedTableColumns(width: wide, isByMe: false)
+            let byMe = SharedTableColumns(width: wide, isByMe: true)
+            let withMe = SharedTableColumns(width: wide, isByMe: false)
 
             #expect(byMeColumns.allSatisfy(byMe.shows))
             #expect(![Column.sharer, .received].contains(where: byMe.shows))
@@ -23,8 +23,8 @@
 
         @Test
         func aNarrowTableKeepsTheNameAndDropsTheLeastUsefulColumnsFirst() {
-            let tooNarrow = MacSharedTableColumns(width: BrowseTableMetrics.nameColumnMinWidth, isByMe: true)
-            let expiresOnly = MacSharedTableColumns(
+            let tooNarrow = SharedTableColumns(width: BrowseTableMetrics.nameColumnMinWidth, isByMe: true)
+            let expiresOnly = SharedTableColumns(
                 width: BrowseTableMetrics.nameColumnMinWidth + DSTableMetrics.columnSpacing + 130,
                 isByMe: true
             )

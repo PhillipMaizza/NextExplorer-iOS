@@ -13,15 +13,11 @@
         let onToast: (DSToastMessage) -> Void
         @ViewBuilder let header: () -> Header
 
-        @State private var selection: Set<MacSharedRow.ID> = []
+        @State private var selection: Set<SharedTableRow.ID> = []
         @State private var isPeeking = false
 
         private var segment: SharedFeature.Segment {
             store.segment
-        }
-
-        private var isRailShown: Bool {
-            store.state.phase(for: segment).hasLoaded && store.state.isFilterRowVisible(for: segment)
         }
 
         /// The selected item with every share on it, read live so edits and deletes show at once.
@@ -42,16 +38,7 @@
             let item = inspectedItem
             VStack(spacing: 0) {
                 header()
-                if isRailShown {
-                    SharedPeopleRail(
-                        options: store.state.filterOptions(for: segment),
-                        selection: store.state.filter(for: segment),
-                        onSelect: { store.send(.filterChanged(segment, $0)) },
-                        isCompact: true
-                    )
-                    .padding(.vertical, .space12)
-                    Divider()
-                }
+                SharedFilterStrip(store: store, segment: segment)
                 MacSharedTable(
                     store: store,
                     segment: segment,

@@ -18,6 +18,7 @@ struct SharedView: View {
     var folders: StoreOf<BrowseTabFeature>?
     @State private var toastMessage: DSToastMessage?
     @State private var isSortSheetPresented = false
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     /// Drives both the segmented control and the paged `TabView`. A tap on the control and a
     /// swipe between pages land on the same reducer action; `withAnimation` gives the tap the
@@ -27,11 +28,11 @@ struct SharedView: View {
         Binding(
             get: { store.segment },
             set: { newValue in
-                #if os(iOS)
-                    withAnimation(DSMotion.disclosure) { _ = store.send(.segmentChanged(newValue)) }
-                #elseif os(macOS)
+                if isRegularLayout {
                     withTransaction(\.disablesAnimations, true) { _ = store.send(.segmentChanged(newValue)) }
-                #endif
+                } else {
+                    withAnimation(DSMotion.disclosure) { _ = store.send(.segmentChanged(newValue)) }
+                }
             }
         )
     }
@@ -53,6 +54,21 @@ struct SharedView: View {
             .tint(Color.accent)
     }
 
+    private var paneHeader: some View {
+        PaneHeader(
+            title: L10n.Shared.navigationTitle,
+            inset: PaneInset.sectionHeader,
+            bottom: PaneInset.listGap
+        ) {
+            SegmentedPicker(
+                L10n.Shared.navigationTitle,
+                options: SharedFeature.Segment.allCases,
+                selection: segment,
+                label: { $0.title }
+            )
+        }
+    }
+
     @ViewBuilder
     private var stack: some View {
         if let folders {
@@ -64,41 +80,31 @@ struct SharedView: View {
 
     private var page: some View {
         VStack(spacing: 0) {
-            // The Mac picks the segment in its pane header instead.
-            #if os(iOS)
-                DSSegmentedControl(
-                    options: SharedFeature.Segment.allCases,
-                    selection: segment,
-                    label: { $0.title }
-                )
-                .padding(.horizontal, Constants.segmentedControlHorizontalPadding)
-                .padding(.top, Constants.segmentedControlTopPadding)
-                .padding(.bottom, Constants.segmentedControlBottomPadding)
-            #endif
-
             #if os(macOS)
-                MacSharedContent(store: store, onToast: { toastMessage = $0 }) {
-                    PaneHeader(
-                        title: L10n.Shared.navigationTitle,
-                        inset: PaneInset.sectionHeader,
-                        bottom: PaneInset.listGap
-                    ) {
-                        MacSegmentedPicker(
-                            L10n.Shared.navigationTitle,
-                            options: SharedFeature.Segment.allCases,
-                            selection: segment,
-                            label: { $0.title }
-                        )
-                    }
-                }
+                MacSharedContent(store: store, onToast: { toastMessage = $0 }) { paneHeader }
             #else
-                TabView(selection: segment) {
-                    ForEach(SharedFeature.Segment.allCases, id: \.self) { pageSegment in
-                        SharedSegmentList(store: store, segment: pageSegment)
-                            .tag(pageSegment)
+                if isRegularLayout {
+                    paneHeader
+                    SharedFilterStrip(store: store, segment: store.segment)
+                    SharedPadTable(store: store, segment: store.segment)
+                        .id(store.segment)
+                } else {
+                    DSSegmentedControl(
+                        options: SharedFeature.Segment.allCases,
+                        selection: segment,
+                        label: { $0.title }
+                    )
+                    .padding(.horizontal, Constants.segmentedControlHorizontalPadding)
+                    .padding(.top, Constants.segmentedControlTopPadding)
+                    .padding(.bottom, Constants.segmentedControlBottomPadding)
+                    TabView(selection: segment) {
+                        ForEach(SharedFeature.Segment.allCases, id: \.self) { pageSegment in
+                            SharedSegmentList(store: store, segment: pageSegment)
+                                .tag(pageSegment)
+                        }
                     }
+                    .tabViewStyle(.page(indexDisplayMode: .never))
                 }
-                .tabViewStyle(.page(indexDisplayMode: .never))
             #endif
         }
         .backgroundGradient()
@@ -108,14 +114,15 @@ struct SharedView: View {
         .navigationBarTitleDisplayMode(.inline)
         #if os(iOS)
             .safeAreaInset(edge: .top, spacing: 0) {
-                PinnedTitleSearchHeader(
-                    title: L10n.Shared.navigationTitle,
-                    searchText: $store.searchQuery.sending(\.searchQueryChanged)
-                )
+                if !isRegularLayout {
+                    PinnedTitleSearchHeader(
+                        title: L10n.Shared.navigationTitle,
+                        searchText: $store.searchQuery.sending(\.searchQueryChanged)
+                    )
+                }
             }
-        #elseif os(macOS)
-            .focusedSceneValue(\.topBarSearchText, $store.searchQuery.sending(\.searchQueryChanged))
         #endif
+            .focusedSceneValue(\.topBarSearchText, $store.searchQuery.sending(\.searchQueryChanged))
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if case let .cached(fetchedAt) = store.dataSources[store.segment] ?? .live {
                     DSInfoCard(L10n.Browse.offlineBannerDetail(OfflineRelativeTime.string(from: fetchedAt)))
@@ -127,13 +134,15 @@ struct SharedView: View {
             }
             .animation(DSMotion.stateFade, value: store.dataSources[store.segment])
             .prefersToolbarItemsInVerticalBar()
-        // The Mac table sorts from its column headers instead.
         #if os(iOS)
             .toolbar {
-                ToolbarItem(placement: .sortControl) {
-                    SortToolbarButton(isDisabled: store.isCurrentSegmentEmpty) { isSortSheetPresented = true }
+                if !isRegularLayout {
+                    ToolbarItem(placement: .sortControl) {
+                        SortToolbarButton(isDisabled: store.isCurrentSegmentEmpty) { isSortSheetPresented = true }
+                    }
                 }
             }
+            .toolbar(isRegularLayout ? .hidden : .automatic, for: .navigationBar)
         #elseif os(macOS)
             .focusedSceneValue(\.sharedSegment, segment)
         #endif

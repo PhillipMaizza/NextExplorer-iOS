@@ -234,7 +234,7 @@
                 RegularTextField("Label", text: .constant("Website"))
             }
             MacLabeledField("Access Mode", hint: "People can open and download.") {
-                MacSegmentedPicker(
+                SegmentedPicker(
                     "Access Mode",
                     options: ["Read Only", "Read & Write"],
                     selection: .constant("Read Only")

@@ -33,7 +33,7 @@ struct BrowseActionSheets: ViewModifier {
                     .onAppear { isDestinationPickerOnScreen = true }
                 #if os(macOS)
                     .environment(\.pickerItemTile, PickerItemTile { [serverURL = store.serverURL] item, size in
-                        AnyView(MacFileTile(item: item, serverURL: serverURL, size: size, shouldShowPlayBadge: false))
+                        AnyView(FileTile(item: item, serverURL: serverURL, size: size, shouldShowPlayBadge: false))
                     })
                 #endif
             }

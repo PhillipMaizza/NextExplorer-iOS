@@ -137,7 +137,7 @@ struct VLCPlayerView: View {
     private var audioTile: some View {
         #if os(macOS)
             if hasAudioTile {
-                MacFileTile(item: item, serverURL: serverURL, size: .size64)
+                FileTile(item: item, serverURL: serverURL, size: .size64)
             }
         #endif
     }

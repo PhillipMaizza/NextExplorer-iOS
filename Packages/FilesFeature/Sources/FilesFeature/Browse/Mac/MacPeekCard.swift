@@ -91,7 +91,7 @@
 
         private var header: some View {
             HStack(spacing: .space12) {
-                MacFileTile(item: item, size: MacPeekMetrics.iconSize, shouldShowPlayBadge: false)
+                FileTile(item: item, size: MacPeekMetrics.iconSize, shouldShowPlayBadge: false)
                 VStack(alignment: .leading, spacing: .space2) {
                     Text(item.name)
                         .type(.subtitle2)

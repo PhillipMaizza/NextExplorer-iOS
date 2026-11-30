@@ -124,7 +124,7 @@
             if let choice = choices.first(where: { $0.mode == mode }) ?? choices.first {
                 VStack(alignment: .leading, spacing: .space8) {
                     if choices.count > 1 {
-                        MacSegmentedPicker(
+                        SegmentedPicker(
                             L10n.CreateShare.directLinkMode,
                             options: choices,
                             selection: Binding(get: { choice }, set: { mode = $0.mode }),

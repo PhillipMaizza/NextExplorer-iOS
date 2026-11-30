@@ -417,8 +417,8 @@ struct SharedFeatureItemsTests {
     func aMacRowActsOnOneShareOnlyAndListsSeveralAsChildren() {
         let current = state(byMe: roadmapShares + [byMe("c", path: "Budget", age: 2)])
         let items = current.items(for: .byMe)
-        let budget = MacSharedRow(item: items[0], expiringShare: nil)
-        let roadmap = MacSharedRow(item: items[1], expiringShare: nil)
+        let budget = SharedTableRow(item: items[0], expiringShare: nil)
+        let roadmap = SharedTableRow(item: items[1], expiringShare: nil)
 
         #expect(budget.share?.id == "c")
         #expect(budget.children == nil)
@@ -429,13 +429,13 @@ struct SharedFeatureItemsTests {
         ])
         #expect(roadmap.children?.map { $0.share?.id } == ["a", "b"])
         #expect(roadmap.children?.first?.children == nil)
-        #expect(MacSharedRow.ID.share("a", item: ":Roadmap").itemID == ":Roadmap")
+        #expect(SharedTableRow.ID.share("a", item: ":Roadmap").itemID == ":Roadmap")
     }
 
     @Test
     func macRowsSortByTheirOwnSharesOrTheWholeItem() {
         let current = state(byMe: roadmapShares)
-        let roadmap = MacSharedRow(item: current.items(for: .byMe)[0], expiringShare: nil)
+        let roadmap = SharedTableRow(item: current.items(for: .byMe)[0], expiringShare: nil)
         let second = roadmap.children?[1]
 
         #expect(roadmap.downloadCount == 10)
@@ -447,5 +447,30 @@ struct SharedFeatureItemsTests {
         #expect(second?.lastOpenedSortDate == .distantPast)
         let byDownloads = roadmap.children?.sorted(using: KeyPathComparator(\.downloadCount, order: .reverse))
         #expect(byDownloads?.map { $0.share?.id } == ["b", "a"])
+    }
+
+    @Test("The Shared table opens By me by name and With me newest first, and a header sorts by its column")
+    func sharedTableSortsByItsColumns() {
+        typealias Column = SharedTableColumns.Column
+        let current = state(
+            byMe: [byMe("a", path: "Zeta", downloads: 1), byMe("b", path: "Alpha", downloads: 9, age: 1)],
+            withMe: [withMe("c", owner: "u1", name: "Old"), withMe("d", owner: "u2", name: "New", age: 5)]
+        )
+        let mine = SharedTableModel(state: current, segment: .byMe)
+        let received = SharedTableModel(state: current, segment: .withMe)
+
+        #expect(mine.rows(placeholders: [], sortOrder: Column.defaultSortOrder(isByMe: true)).map(\.name) == [
+            "Alpha",
+            "Zeta",
+        ])
+        #expect(received.rows(placeholders: [], sortOrder: Column.defaultSortOrder(isByMe: false)).map(\.name) == [
+            "New",
+            "Old",
+        ])
+        #expect(mine.rows(placeholders: [], sortOrder: [Column.downloads.comparator(.forward)]).map(\.name) == [
+            "Zeta",
+            "Alpha",
+        ])
+        #expect(SharedTableColumns(width: 0, isByMe: true).visible == [.name])
     }
 }

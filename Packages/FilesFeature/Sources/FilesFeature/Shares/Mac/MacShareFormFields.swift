@@ -44,7 +44,7 @@
                 .frame(maxWidth: .infinity, alignment: .topLeading)
                 VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
                     MacLabeledField(L10n.CreateShare.sectionWhoCanAccess) {
-                        MacSegmentedPicker(
+                        SegmentedPicker(
                             L10n.CreateShare.sectionWhoCanAccess,
                             options: ShareTarget.allCases,
                             selection: target

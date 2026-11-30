@@ -254,7 +254,7 @@ public struct SplitCardShape: Shape {
 
     #Preview("Header with tools") {
         PaneHeader(title: "Shared") {
-            MacSegmentedPicker("Shared", options: ["By me", "With me"], selection: .constant("By me")) { $0 }
+            SegmentedPicker("Shared", options: ["By me", "With me"], selection: .constant("By me")) { $0 }
         }
         .frame(width: 700)
         .background(Color.macCard)

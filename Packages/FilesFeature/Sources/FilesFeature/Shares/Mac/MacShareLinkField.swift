@@ -76,7 +76,7 @@
         private func direct(_ choice: DirectLinkChoice) -> some View {
             VStack(alignment: .leading, spacing: .space12) {
                 if directChoices.count > 1 {
-                    MacSegmentedPicker(
+                    SegmentedPicker(
                         L10n.CreateShare.directLinkMode,
                         options: directChoices,
                         selection: Binding(get: { choice }, set: { pickedChoice = $0 })

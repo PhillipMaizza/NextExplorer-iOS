@@ -19,7 +19,7 @@
 
         var body: some View {
             HStack(spacing: .space8) {
-                MacFileTile(item: item, serverURL: serverURL, glyph: glyph)
+                FileTile(item: item, serverURL: serverURL, glyph: glyph)
                 if isRenaming {
                     MacInlineRenameField(
                         originalName: item.name,

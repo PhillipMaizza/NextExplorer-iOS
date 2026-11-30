@@ -45,7 +45,7 @@
                         .autocorrectionDisabled()
                 }
                 FormSheetRow(L10n.UserDetail.volumeSheetAccessMode) {
-                    MacSegmentedPicker(
+                    SegmentedPicker(
                         L10n.UserDetail.volumeSheetAccessMode,
                         options: ShareAccessMode.allCases,
                         selection: Binding(

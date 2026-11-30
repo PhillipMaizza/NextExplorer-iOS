@@ -58,6 +58,7 @@
                 FavoritesView(store: store.scope(state: \.favorites, action: \.favorites))
             case .shared:
                 SharedView(store: store.scope(state: \.shared, action: \.shared))
+                    .padding(.horizontal, PaneInset.section)
             case .downloads:
                 OfflineTabView(
                     store: store.scope(state: \.downloads, action: \.downloads),

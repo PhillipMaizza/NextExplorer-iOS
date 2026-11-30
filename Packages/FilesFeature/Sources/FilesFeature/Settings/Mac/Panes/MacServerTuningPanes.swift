@@ -171,7 +171,7 @@
                                 subtitle: L10n.FolderSizeSettings.runningHelp
                             )
                         } control: {
-                            MacSegmentedPicker(
+                            SegmentedPicker(
                                 L10n.FolderSizeSettings.running,
                                 options: FolderSizeMode.allCases,
                                 selection: Binding(get: { store.mode }, set: { store.send(.choiceChanged($0)) })

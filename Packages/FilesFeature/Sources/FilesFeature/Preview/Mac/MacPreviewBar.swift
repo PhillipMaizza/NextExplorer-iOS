@@ -14,7 +14,7 @@
         var body: some View {
             HStack(spacing: .space12) {
                 if let file {
-                    MacFileTile(item: file, size: MacPeekMetrics.iconSize, shouldShowPlayBadge: false)
+                    FileTile(item: file, size: MacPeekMetrics.iconSize, shouldShowPlayBadge: false)
                         .accessibilityHidden(true)
                 }
                 VStack(alignment: .leading, spacing: .space2) {

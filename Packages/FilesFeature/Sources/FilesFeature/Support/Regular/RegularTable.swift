@@ -105,6 +105,7 @@
                                     .frame(maxWidth: .infinity, alignment: .leading)
                             }
                         }
+                        .type(.body2(.regular))
                         .frame(minHeight: BoardTableMetrics.rowHeight)
                         .padding(.horizontal, Metrics.rowInset)
                         .contentShape(Metrics.rowShape)

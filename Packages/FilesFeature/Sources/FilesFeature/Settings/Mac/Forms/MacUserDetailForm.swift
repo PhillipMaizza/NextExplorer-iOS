@@ -45,7 +45,7 @@
                 }
                 .lineLimit(1)
                 Spacer(minLength: .space16)
-                MacSegmentedPicker(
+                SegmentedPicker(
                     L10n.UserManagement.tabProfile,
                     options: tabs,
                     selection: Binding(get: { store.detailTab }, set: { store.send(.detailTabChanged($0)) })

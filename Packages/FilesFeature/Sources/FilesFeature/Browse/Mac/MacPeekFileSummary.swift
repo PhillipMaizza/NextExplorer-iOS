@@ -35,7 +35,7 @@
 
         var body: some View {
             VStack(spacing: .space12) {
-                MacFileTile(item: item, serverURL: serverURL, size: Metrics.pictureSize, shouldShowPlayBadge: false)
+                FileTile(item: item, serverURL: serverURL, size: Metrics.pictureSize, shouldShowPlayBadge: false)
                     .accessibilityHidden(true)
                 Text(item.name)
                     .type(.subtitle1)

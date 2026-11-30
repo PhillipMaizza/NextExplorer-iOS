@@ -119,7 +119,7 @@
         @ViewBuilder
         private func icon(for result: SearchResultItem) -> some View {
             if let file = result.thumbnailFile {
-                MacFileTile(item: file, serverURL: serverURL)
+                FileTile(item: file, serverURL: serverURL)
             } else {
                 ItemTile(name: result.name, isDirectory: result.isDirectory)
             }

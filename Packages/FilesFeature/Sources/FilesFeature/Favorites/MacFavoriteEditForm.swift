@@ -76,7 +76,7 @@
             VStack(spacing: .space12) {
                 HStack(spacing: .space12) {
                     sectionTitle(L10n.Favorites.editIconLabel)
-                    MacSegmentedPicker(
+                    SegmentedPicker(
                         L10n.Favorites.editIconLabel,
                         options: FavoriteEditFeature.IconStyle.allCases,
                         selection: $store.iconStyleDraft.sending(\.iconStyleSelected),

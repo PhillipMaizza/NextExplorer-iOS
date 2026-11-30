@@ -116,7 +116,7 @@
                 .firstMatch
         }
 
-        /// A segment of `MacSegmentedPicker`, one button per option.
+        /// A segment of `SegmentedPicker`, one button per option.
         func segment(_ title: String, in app: XCUIApplication) -> XCUIElement {
             app.buttons.labeled(title)
         }

@@ -3,7 +3,7 @@ import Foundation
 
 /// One row of the Mac Shared table: a shared item, or one share under an item that has several.
 /// Platform neutral so its rules run in the package tests.
-struct MacSharedRow: Identifiable {
+struct SharedTableRow: Identifiable {
     enum ID: Hashable {
         case item(SharedFeature.Item.ID)
         case share(Share.ID, item: SharedFeature.Item.ID)
@@ -26,7 +26,7 @@ struct MacSharedRow: Identifiable {
 
     /// One child row per share, oldest first, only when the item has several. The table sorts
     /// them with the same columns as the items.
-    var children: [MacSharedRow]?
+    var children: [SharedTableRow]?
 
     init(item: SharedFeature.Item, child: Share? = nil, expiringShare: Share?, sharer: String = "") {
         self.item = item
@@ -34,7 +34,7 @@ struct MacSharedRow: Identifiable {
         self.expiringShare = expiringShare
         self.sharer = sharer
         if child == nil, item.shares.count > 1 {
-            children = item.shares.map { MacSharedRow(item: item, child: $0, expiringShare: $0, sharer: sharer) }
+            children = item.shares.map { SharedTableRow(item: item, child: $0, expiringShare: $0, sharer: sharer) }
         }
     }
 
