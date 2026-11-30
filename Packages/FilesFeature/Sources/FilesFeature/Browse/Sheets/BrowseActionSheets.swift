@@ -1,3 +1,4 @@
+import AppStorageKeys
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
@@ -16,6 +17,7 @@ struct BrowseActionSheets: ViewModifier {
     @Binding var shareTarget: FileItem?
     /// From the folder picker appearing until its sheet has fully closed.
     @Binding var isDestinationPickerOnScreen: Bool
+    @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
     #if os(iOS)
         @State private var versions = VersionsModel()
     #endif
@@ -193,17 +195,26 @@ struct BrowseActionSheets: ViewModifier {
     }
 
     private func renameSheet(_ item: FileItem) -> some View {
-        NameInputSheet(
+        let hidden = hiddenFileExtension(
+            item.name,
+            isDirectory: item.isDirectory,
+            showExtension: shouldShowFilenameExtensions
+        )
+        return NameInputSheet(
             icon: IconKit.rename,
             title: L10n.Browse.renameTitle,
             placeholder: L10n.Browse.renameNamePlaceholder,
             confirmTitle: L10n.Common.save,
-            initialName: item.name,
+            initialName: displayFileName(
+                item.name,
+                isDirectory: item.isDirectory,
+                showExtension: shouldShowFilenameExtensions
+            ),
             isBusy: store.isPerformingFileAction,
             additionalRule: { [items = store.items] name in
-                FileNameValidation.takenMessage(name, in: items, except: item.id)
+                FileNameValidation.takenMessage(name + hidden, in: items, except: item.id)
             },
-            onConfirm: { store.send(.renameConfirmed($0)) },
+            onConfirm: { store.send(.renameConfirmed($0 + hidden)) },
             onCancel: { store.send(.renameCancelled) }
         )
     }
