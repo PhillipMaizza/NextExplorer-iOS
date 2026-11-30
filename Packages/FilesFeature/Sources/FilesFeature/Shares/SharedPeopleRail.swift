@@ -44,6 +44,7 @@ struct SharedPeopleRail: View {
             .padding(.horizontal, .space16)
         }
         .scrollClipDisabled()
+        .scrollStartOnResize()
     }
 
     private func isSelected(_ filter: SharedFeature.Filter) -> Bool {

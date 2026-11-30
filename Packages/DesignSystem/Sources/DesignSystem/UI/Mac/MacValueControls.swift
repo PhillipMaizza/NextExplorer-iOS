@@ -59,6 +59,7 @@
                 })
             }
             .frame(width: Constants.sliderWidth, height: Constants.knobSize)
+            .environment(\.layoutDirection, .leftToRight)
             .macDisabledDim()
             .accessibilityRepresentation {
                 Slider(

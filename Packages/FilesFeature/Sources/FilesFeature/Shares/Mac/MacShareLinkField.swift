@@ -17,9 +17,14 @@
 
         @State private var isDirectOpen = false
         @State private var pickedChoice = DirectLinkChoice.openInBrowser
+        @Environment(\.layoutDirection) private var layoutDirection
 
         private var directChoices: [DirectLinkChoice] {
             showsDirectLink ? share.directLinkChoices : []
+        }
+
+        private var openAngle: Double {
+            layoutDirection == .rightToLeft ? -Metrics.chevronOpenAngle : Metrics.chevronOpenAngle
         }
 
         private var directChoice: DirectLinkChoice? {
@@ -57,7 +62,7 @@
                         .resizable()
                         .scaledToFit()
                         .frame(width: Metrics.chevron, height: Metrics.chevron)
-                        .rotationEffect(.degrees(isDirectOpen ? Metrics.chevronOpenAngle : .zero))
+                        .rotationEffect(.degrees(isDirectOpen ? openAngle : .zero))
                     Text(share.isDirectory ? L10n.Shared.directZip : L10n.Shared.directDownloadLink)
                         .type(.body3(.semibold))
                 }

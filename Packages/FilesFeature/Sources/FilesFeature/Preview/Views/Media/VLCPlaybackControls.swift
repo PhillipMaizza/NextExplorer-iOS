@@ -151,6 +151,7 @@ private struct VLCScrubBar: View {
             )
         }
         .frame(height: hitHeight)
+        .environment(\.layoutDirection, .leftToRight)
         // A drag only bar for the pointer; VoiceOver hears where playback is and swipes to seek.
         .accessibilityElement()
         .accessibilityLabel(L10n.Media.position)

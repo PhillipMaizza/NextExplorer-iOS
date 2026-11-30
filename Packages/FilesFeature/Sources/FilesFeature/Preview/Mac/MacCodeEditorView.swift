@@ -23,9 +23,12 @@
 
         func makeNSView(context: Context) -> NSScrollView {
             let scrollView = NSScrollView()
+            scrollView.userInterfaceLayoutDirection = .leftToRight
             scrollView.drawsBackground = false
             scrollView.hasVerticalScroller = true
             let textView = EditorTextView(usingTextLayoutManager: false)
+            textView.userInterfaceLayoutDirection = .leftToRight
+            textView.baseWritingDirection = .leftToRight
             textView.isFocusedWhenShown = isEditable
             textView.autoresizingMask = .width
             textView.isVerticallyResizable = true
@@ -77,6 +80,8 @@
         private static let paragraphStyle: NSParagraphStyle = {
             let style = NSMutableParagraphStyle()
             style.lineHeightMultiple = Constants.lineHeightMultiple
+            style.baseWritingDirection = .leftToRight
+            style.alignment = .left
             return style
         }()
 

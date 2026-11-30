@@ -30,6 +30,7 @@
                     .textSelection(.enabled)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .environment(\.layoutDirection, .leftToRight)
                 Button(action: onCopy) {
                     IconKit.copy
                         .resizable()

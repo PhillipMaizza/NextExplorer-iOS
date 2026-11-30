@@ -83,6 +83,7 @@
                     .truncationMode(.middle)
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .environment(\.layoutDirection, .leftToRight)
                 MacCopyButton(value, copyTitle: copyTitle, copiedTitle: copiedTitle)
             }
             .padding(.leading, isProminent ? .space16 : .space12)
