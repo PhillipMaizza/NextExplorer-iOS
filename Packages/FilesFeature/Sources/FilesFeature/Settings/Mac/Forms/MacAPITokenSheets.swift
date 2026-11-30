@@ -102,7 +102,8 @@
                     isProminent: true,
                     isMonospaced: true,
                     copyTitle: L10n.ApiTokens.copyToken,
-                    copiedTitle: L10n.ApiTokens.copiedToken
+                    copiedTitle: L10n.ApiTokens.copiedToken,
+                    isSecret: true
                 )
             }
             .interactiveDismissDisabled()

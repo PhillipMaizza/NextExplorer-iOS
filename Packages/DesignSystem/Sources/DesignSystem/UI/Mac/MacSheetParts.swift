@@ -46,6 +46,7 @@
         var isMonospaced = false
         var copyTitle = L10n.Common.copy
         var copiedTitle = L10n.Common.copied
+        var isSecret = false
 
         public init(
             _ value: String,
@@ -53,7 +54,8 @@
             isProminent: Bool = false,
             isMonospaced: Bool = false,
             copyTitle: String = L10n.Common.copy,
-            copiedTitle: String = L10n.Common.copied
+            copiedTitle: String = L10n.Common.copied,
+            isSecret: Bool = false
         ) {
             self.value = value
             self.icon = icon
@@ -61,6 +63,7 @@
             self.isMonospaced = isMonospaced
             self.copyTitle = copyTitle
             self.copiedTitle = copiedTitle
+            self.isSecret = isSecret
         }
 
         public var body: some View {
@@ -84,7 +87,7 @@
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .environment(\.layoutDirection, .leftToRight)
-                MacCopyButton(value, copyTitle: copyTitle, copiedTitle: copiedTitle)
+                MacCopyButton(value, copyTitle: copyTitle, copiedTitle: copiedTitle, isSecret: isSecret)
             }
             .padding(.leading, isProminent ? .space16 : .space12)
             .padding(.trailing, .space8)
@@ -97,22 +100,29 @@
         let value: String
         var copyTitle = L10n.Common.copy
         var copiedTitle = L10n.Common.copied
+        var isSecret = false
 
         @State private var isCopied = false
 
         public init(
             _ value: String,
             copyTitle: String = L10n.Common.copy,
-            copiedTitle: String = L10n.Common.copied
+            copiedTitle: String = L10n.Common.copied,
+            isSecret: Bool = false
         ) {
             self.value = value
             self.copyTitle = copyTitle
             self.copiedTitle = copiedTitle
+            self.isSecret = isSecret
         }
 
         public var body: some View {
             Button(isCopied ? copiedTitle : copyTitle) {
-                PlatformPasteboard.copy(value)
+                if isSecret {
+                    PlatformPasteboard.copySecret(value)
+                } else {
+                    PlatformPasteboard.copy(value)
+                }
                 withAnimation(DSMotion.controlMorph) { isCopied = true }
             }
             .buttonStyle(.macDS(isCopied ? .success : .primary, size: .small))
