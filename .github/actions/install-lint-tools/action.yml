@@ -2,7 +2,8 @@ name: Install lint tools
 description: >
   SwiftFormat (and, on macOS, SwiftLint) at the versions the repo pins, from their release binaries
   rather than Homebrew's latest, so a rule added upstream cannot change CI or the format bot on its own.
-  Bump these together with the local tools.
+  Each download must match its pinned SHA 256, so a swapped release asset never runs with the format
+  bot's write token. Bump versions and hashes together with the local tools.
 inputs:
   swiftlint:
     description: Also install SwiftLint (macOS only).
@@ -14,6 +15,9 @@ runs:
       env:
         SWIFTFORMAT_VERSION: "0.64.6"
         SWIFTLINT_VERSION: "0.65.1"
+        SWIFTFORMAT_LINUX_SHA256: "5b9b03a383409a4bf60b0cacd6b18fb36fc3fbacd8b8af156a2865b80ff20ebe"
+        SWIFTFORMAT_MACOS_SHA256: "70e6b2057647fb1c54d620ebbb6649274de56534c57f91f67461a129ebaaba3e"
+        SWIFTLINT_SHA256: "c1e429b0599cf1b516f369a2d9ec04eaf0e436f3c12b637df8851fa52ff694d0"
         WITH_SWIFTLINT: ${{ inputs.swiftlint }}
       run: |
         set -euo pipefail
@@ -22,11 +26,14 @@ runs:
         if [[ "${RUNNER_OS}" == "Linux" ]]; then
           SWIFTFORMAT_ASSET="swiftformat_linux.zip"
           SWIFTFORMAT_NAME="swiftformat_linux"
+          SWIFTFORMAT_SHA256="${SWIFTFORMAT_LINUX_SHA256}"
         else
           SWIFTFORMAT_ASSET="swiftformat.zip"
           SWIFTFORMAT_NAME="swiftformat"
+          SWIFTFORMAT_SHA256="${SWIFTFORMAT_MACOS_SHA256}"
         fi
         curl -sSfL "https://github.com/nicklockwood/SwiftFormat/releases/download/${SWIFTFORMAT_VERSION}/${SWIFTFORMAT_ASSET}" -o "${RUNNER_TEMP}/swiftformat.zip"
+        echo "${SWIFTFORMAT_SHA256}  ${RUNNER_TEMP}/swiftformat.zip" | shasum -a 256 -c -
         unzip -o -q "${RUNNER_TEMP}/swiftformat.zip" -d "${BIN}"
         if [[ "${SWIFTFORMAT_NAME}" != "swiftformat" ]]; then
           mv "${BIN}/${SWIFTFORMAT_NAME}" "${BIN}/swiftformat"
@@ -35,6 +42,7 @@ runs:
         "${BIN}/swiftformat" --version
         if [[ "${WITH_SWIFTLINT}" == "true" && "${RUNNER_OS}" == "macOS" ]]; then
           curl -sSfL "https://github.com/realm/SwiftLint/releases/download/${SWIFTLINT_VERSION}/portable_swiftlint.zip" -o "${RUNNER_TEMP}/swiftlint.zip"
+          echo "${SWIFTLINT_SHA256}  ${RUNNER_TEMP}/swiftlint.zip" | shasum -a 256 -c -
           unzip -o -q "${RUNNER_TEMP}/swiftlint.zip" -d "${BIN}"
           chmod +x "${BIN}/swiftlint"
           "${BIN}/swiftlint" version
