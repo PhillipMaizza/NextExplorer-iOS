@@ -251,7 +251,8 @@ public struct FileItem: Codable, Equatable, Identifiable, Sendable {
             dateModified: dateModified ?? self.dateModified,
             size: size ?? self.size,
             kind: kind,
-            supportsThumbnail: supportsThumbnail
+            supportsThumbnail: supportsThumbnail,
+            readOnly: readOnly
         )
     }
 
