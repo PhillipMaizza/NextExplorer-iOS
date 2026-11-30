@@ -25,7 +25,7 @@ let package = Package(
         .package(url: "https://github.com/simonbs/TreeSitterLanguages", from: "0.1.10"),
         // Runestone's own tree sitter; the macOS editor drives it directly (Runestone is UIKit only).
         .package(url: "https://github.com/tree-sitter/tree-sitter", .upToNextMinor(from: "0.20.9")),
-        .package(url: "https://github.com/weichsel/ZIPFoundation", from: "0.9.19"),
+        .package(url: "https://github.com/weichsel/ZIPFoundation", from: "0.9.21"),
         .package(url: "https://github.com/mtgto/Unrar.swift", from: "0.5.4"),
         // libvlc (VideoLAN) as a binary xcframework, for the video/audio containers and codecs
         // AVFoundation can't decode (avi, webm, mkv, wmv, flv, mpg, mpeg; ogg, opus, wma):
