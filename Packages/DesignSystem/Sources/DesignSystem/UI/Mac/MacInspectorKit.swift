@@ -35,7 +35,6 @@
                 .padding(.leading, MacPaneInset.section + MacInspectorMetrics.gap)
                 .padding(.trailing, -MacPaneInset.section)
                 .preference(key: MacInspectorReserveKey.self, value: MacInspectorMetrics.reserve)
-                .transition(.move(edge: .trailing).combined(with: .opacity))
         }
     }
 

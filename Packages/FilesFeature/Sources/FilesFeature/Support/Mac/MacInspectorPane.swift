@@ -8,17 +8,36 @@
         let onClose: () -> Void
         @ViewBuilder let inspector: () -> Inspector
 
+        @State private var isHeld = false
+
         func body(content: Content) -> some View {
             HStack(spacing: 0) {
                 content
                     .frame(maxWidth: .infinity)
                     .clipped()
-                if isOpen {
-                    inspector()
-                        .macInspectorColumn()
+                if isOpen || isHeld {
+                    Color.clear
+                        .frame(width: MacInspectorMetrics.reserve)
                 }
             }
-            .animation(DSMotion.stateFade, value: isOpen)
+            .overlay(alignment: .trailing) {
+                ZStack {
+                    if isOpen {
+                        inspector()
+                            .macInspectorColumn()
+                            .transition(.move(edge: .trailing))
+                    }
+                }
+                .animation(DSMotion.stateFade, value: isOpen)
+            }
+            .task(id: isOpen) {
+                guard !isOpen else {
+                    isHeld = true
+                    return
+                }
+                guard await (try? DSMotion.waitForStep(.seconds(DSMotion.stateFadeDuration))) != nil else { return }
+                isHeld = false
+            }
             .onExitCommand(perform: isOpen ? onClose : nil)
             .focusedSceneValue(\.closeMacInspector, isOpen ? MacInspectorAction(perform: onClose) : nil)
             .focusedSceneValue(\.openMacInspector, isOpen ? nil : onOpen.map { MacInspectorAction(perform: $0) })
