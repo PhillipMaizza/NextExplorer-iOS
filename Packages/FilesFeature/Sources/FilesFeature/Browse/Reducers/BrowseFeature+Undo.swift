@@ -14,10 +14,13 @@ extension BrowseFeature {
         let landed: [(source: FileItem, item: FileItem)] = outcome.result.items.compactMap { entry in
             guard !entry.isSkipped, let source = sourcesByID[Self.trimmedPath(entry.from)] else { return nil }
             let path = Self.trimmedPath(entry.to)
-            let item = source.changing(
+            let item = FileItem(
                 name: (path as NSString).lastPathComponent,
                 path: destination,
-                dateModified: outcome.operation == .copy ? date.now : nil
+                dateModified: outcome.operation == .copy ? date.now : source.dateModified,
+                size: source.size,
+                kind: source.kind,
+                supportsThumbnail: source.supportsThumbnail
             )
             return (source, item)
         }
