@@ -15,6 +15,9 @@ default_platform(:ios)
 #                  TESTFLIGHT_DEFAULT_GROUPS
 #   RELEASE_NOTES_FILE  a hand written What's New (one "- " bullet per change) used instead of the
 #                  notes generated from main's history
+#   RELEASE_NOTES_FILE_IOS, RELEASE_NOTES_FILE_MAC  bullets for one platform only, put before
+#                  RELEASE_NOTES_FILE's shared bullets in that platform's What's New and What to Test;
+#                  the GitHub Release lists every bullet once
 #
 # Versions come from git tags: `release` ships the next version after the newest `v<version>`
 # tag (patch by default) by passing MARKETING_VERSION to the archive, then tags it. A project
@@ -256,10 +259,13 @@ platform :ios do
 
     # Store text stays in App Store Connect, except what an update can't be submitted without:
     # What's New (the version's user facing notes) and the copyright year.
-    whats_new = release_notes(version, ref: commit).gsub(/^- /, "• ")
-    UI.user_error!("No user facing notes for #{version}; nothing to put in What's New") if whats_new.empty?
-
     platforms = release_platforms(options)
+    whats_new = platforms.to_h do |platform|
+      notes = release_notes(version, ref: commit, platform: platform).gsub(/^- /, "• ")
+      UI.user_error!("No user facing notes for #{version} on #{platform}; nothing to put in What's New") if notes.empty?
+      [platform, notes]
+    end
+
     # Submitting renames whatever version is open in App Store Connect, so it has to be this one.
     release_version({ version: version }, platforms)
     platforms.each do |platform|
@@ -273,7 +279,7 @@ platform :ios do
         skip_binary_upload: true,
         skip_screenshots: true,
         skip_metadata: false,
-        release_notes: first_version ? nil : { "en-US" => whats_new },
+        release_notes: first_version ? nil : { "en-US" => whats_new[platform] },
         copyright: "#{Time.now.year} #{COPYRIGHT_HOLDER}",
         submit_for_review: true,
         automatic_release: options[:manual_release] != true,
@@ -289,7 +295,7 @@ platform :ios do
     push_git_tags(tag: tag)
     with_gh do
       sh("gh", "release", "create", tag, "--verify-tag", "--title", version,
-         "--notes", release_notes(version, links: true, ref: commit))
+         "--notes", github_release_notes(version, ref: commit, platforms: platforms))
     end
     UI.success("#{version} (#{build_number}) for #{platforms.join(' and ')} submitted for review and tagged #{tag}")
     bump_project_version(version)
@@ -336,11 +342,11 @@ private_lane :upload_betas do |options|
   version = options[:version]
   build_number = options[:build_number] || sh("git", "rev-list", "--count", "HEAD", log: false).strip
   api_key = asc_api_key
-  # External testers can't get a build without "What to Test".
-  notes = testflight_notes(version: version) || "NextExplorer #{version}: fixes and improvements."
   groups = ENV.fetch("TESTFLIGHT_GROUPS", "").split(",").map(&:strip).reject(&:empty?)
   groups = TESTFLIGHT_DEFAULT_GROUPS if groups.empty?
   options[:platforms].each do |platform|
+    # External testers can't get a build without "What to Test".
+    notes = testflight_notes(version: version, platform: platform) || "NextExplorer #{version}: fixes and improvements."
     app_platform = platform == "mac" ? "osx" : "ios"
     latest = begin
       latest_testflight_build_number(api_key: api_key, version: version, platform: app_platform, initial_build_number: 0)
@@ -368,7 +374,7 @@ end
 
 # "What to Test", generated from main's history for the version (Scripts/gen-changelog.py).
 private_lane :testflight_notes do |options|
-  notes = release_notes(options[:version])
+  notes = release_notes(options[:version], platform: options[:platform])
   notes.empty? ? nil : notes
 end
 
@@ -448,14 +454,19 @@ platform :mac do
 
 end
 
-# What's New for the App Store and TestFlight, and the GitHub Release text. RELEASE_NOTES_FILE, a
-# hand written list of user facing changes, wins over the notes generated from main's history.
-def release_notes(version, links: false, ref: nil)
-  file = ENV["RELEASE_NOTES_FILE"].to_s
-  unless file.empty?
-    notes = File.read(File.expand_path(file)).strip
-    UI.user_error!("#{file} is empty") if notes.empty?
-    UI.user_error!("#{file} is over the App Store's #{WHATS_NEW_LIMIT} character What's New limit") if notes.length > WHATS_NEW_LIMIT
+# What's New for the App Store and TestFlight, and the GitHub Release text. Hand written lists of
+# user facing changes win over the notes generated from main's history: a platform's own file
+# (RELEASE_NOTES_FILE_IOS, RELEASE_NOTES_FILE_MAC) first, then RELEASE_NOTES_FILE for both.
+def release_notes(version, links: false, ref: nil, platform: nil)
+  files = [platform && ENV["RELEASE_NOTES_FILE_#{platform.upcase}"], ENV["RELEASE_NOTES_FILE"]]
+          .map(&:to_s).reject(&:empty?)
+  unless files.empty?
+    notes = files.map do |file|
+      text = File.read(File.expand_path(file)).strip
+      UI.user_error!("#{file} is empty") if text.empty?
+      text
+    end.join("\n")
+    UI.user_error!("#{files.join(' + ')} is over the App Store's #{WHATS_NEW_LIMIT} character What's New limit") if notes.length > WHATS_NEW_LIMIT
     return notes
   end
   script = File.join(repo_root, "Scripts/gen-changelog.py")
@@ -464,6 +475,13 @@ def release_notes(version, links: false, ref: nil)
   # The build's commit, not HEAD: a resumed submit may run from a main that moved on.
   args += ["--ref", ref] if ref
   Fastlane::Actions.sh(*args, log: false).strip
+end
+
+# Every platform's notes once, shared bullets included a single time; the generated notes, with
+# links, when no platform has a hand written file.
+def github_release_notes(version, ref:, platforms:)
+  return release_notes(version, links: true, ref: ref) if platforms.none? { |p| ENV["RELEASE_NOTES_FILE_#{p.upcase}"].to_s != "" }
+  platforms.flat_map { |p| release_notes(version, ref: ref, platform: p).lines.map(&:rstrip) }.uniq.join("\n")
 end
 
 # Whether the required "Build and test" check passed on `sha` in CI. Any doubt (no run, gh
