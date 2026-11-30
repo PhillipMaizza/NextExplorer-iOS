@@ -206,7 +206,7 @@ struct MainTabSidebar: View {
             #endif
             #if os(macOS)
                 sidebarProfile
-                    .padding(.top, .space8)
+                    .padding(.top, .space16)
             #else
                 Divider()
                     .padding(.top, .space16)
