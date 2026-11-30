@@ -5,6 +5,12 @@ import DesignSystem
 import Localization
 import SwiftUI
 
+#if os(macOS)
+    private typealias FavoritesTable = MacFavoritesTableView
+#else
+    private typealias FavoritesTable = FavoritesPadTable
+#endif
+
 struct FavoritesView: View {
     @Bindable var store: StoreOf<FavoritesFeature>
     /// One list or grid choice for Browse, Favorites and Offline, so switching it in one is switching it everywhere.
@@ -29,13 +35,7 @@ struct FavoritesView: View {
         #endif
     }
 
-    private var isMacTable: Bool {
-        #if os(macOS)
-            true
-        #else
-            false
-        #endif
-    }
+    @Environment(\.isRegularLayout) private var isTable
 
     private var isAllSelected: Bool {
         !store.displayedFavorites.isEmpty && store.selectedFavoriteIDs.count == store.displayedFavorites.count
@@ -100,6 +100,7 @@ struct FavoritesView: View {
         NavigationStack(path: $store.scope(state: \.path, action: \.path)) {
             rootContent
                 .macFavoritesInspector(store)
+                .paneContentInset()
         } destination: { store in
             BrowseContentView(store: store)
                 .hidesSystemBackOnMac()
@@ -112,16 +113,18 @@ struct FavoritesView: View {
         Group {
             if store.isSearching {
                 FavoritesSearchResultsList(store: store, phase: listPhase, pullOffset: $pullOffset, zoom: zoom)
-            } else if isMacTable {
-                #if os(macOS)
-                    if listPhase == .loading {
+            } else if isTable {
+                if listPhase == .loading {
+                    #if os(macOS)
                         BrowseDelayedSkeleton { MacBrowseTableSkeleton() }
-                    } else {
-                        MacFavoritesTableView(store: store, favorites: store.displayedFavorites)
-                            .backgroundGradient()
-                            .transition(.opacity)
-                    }
-                #endif
+                    #else
+                        DSSpinner()
+                    #endif
+                } else {
+                    table
+                        .backgroundGradient()
+                        .transition(.opacity)
+                }
             } else if viewMode == .list {
                 listContent
             } else {
@@ -130,7 +133,7 @@ struct FavoritesView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .overlay {
-            if isMacTable {
+            if isTable {
                 stateOverlay
             }
         }
@@ -143,7 +146,7 @@ struct FavoritesView: View {
                     : L10n.Shared
                         .itemCount(store.displayedFavorites.count),
                 searchText: $store.searchQuery.sending(\.searchQueryChanged),
-                shouldFadeIntoContent: !isMacTable,
+                shouldFadeIntoContent: !isTable,
                 isSearchPending: store.isSearchPending
             )
         }
@@ -172,7 +175,7 @@ struct FavoritesView: View {
         // empty/error message is an overlay fed the list's pull to refresh drag so it
         // rubber bands with it. One animation cross fades the whole state change.
         .overlay {
-            if !isMacTable {
+            if !isTable {
                 stateOverlay
             }
         }
@@ -266,16 +269,23 @@ struct FavoritesView: View {
         )
         .navigationHistoryTitle(L10n.Favorites.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
-        .task {
-            store.send(.onAppear)
-        }
-        .onAppear { sourceVisibility.isScreenVisible = true }
-        .onDisappear { sourceVisibility.isScreenVisible = false }
-        .onOfflinePhaseChange { phase in
-            if phase == .completed {
-                Task { @MainActor in store.send(.computeOfflineAvailability) }
+        #if os(iOS)
+            .toolbar(isTable ? .hidden : .automatic, for: .navigationBar)
+        #endif
+            .task {
+                store.send(.onAppear)
             }
-        }
+            .onAppear { sourceVisibility.isScreenVisible = true }
+            .onDisappear { sourceVisibility.isScreenVisible = false }
+            .onOfflinePhaseChange { phase in
+                if phase == .completed {
+                    Task { @MainActor in store.send(.computeOfflineAvailability) }
+                }
+            }
+    }
+
+    private var table: some View {
+        FavoritesTable(store: store, favorites: store.displayedFavorites)
     }
 
     private var listContent: some View {

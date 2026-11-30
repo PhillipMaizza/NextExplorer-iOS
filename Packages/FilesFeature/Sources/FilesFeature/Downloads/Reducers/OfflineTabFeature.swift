@@ -66,6 +66,7 @@ public struct OfflineTabFeature {
         /// previews that never open one.
         public var serverURL: URL?
         public var path = StackState<BrowseFeature.State>()
+        public var forwardStack: [BrowseFeature.State] = []
         /// A pinned file opened on its own, in a cover over the tab.
         @Presents public var previewHost: BrowseFeature.State?
         /// The account the tab belongs to, so a pinned file opens from its own kept copy.
@@ -151,6 +152,8 @@ public struct OfflineTabFeature {
         /// Pins changed: pushed folders recompute which of their items are offline.
         case offlineAvailabilityChanged
         case path(StackActionOf<BrowseFeature>)
+        case goBack
+        case goForward
         case delegate(Delegate)
 
         /// What a folder opened from this tab asks of the rest of the app, as from Browse.
@@ -335,6 +338,7 @@ public struct OfflineTabFeature {
             case let .openFolderTapped(path):
                 guard let serverURL = state.serverURL else { return .none }
                 let name = (path as NSString).lastPathComponent
+                state.forwardStack = []
                 BrowseNavigation.jump(
                     to: path,
                     title: name.isEmpty ? path : name,
@@ -402,13 +406,23 @@ public struct OfflineTabFeature {
             case .previewHost:
                 return .none
 
+            case .goBack:
+                state.goBack()
+                return .none
+
+            case .goForward:
+                state.goForward()
+                return .none
+
             case let .path(.element(id: _, action: .delegate(.openFolder(item)))):
                 guard let serverURL = state.serverURL else { return .none }
+                state.forwardStack = []
                 state.path.append(BrowseNavigation.screen(for: item, serverURL: serverURL, isKeptOffline: true))
                 return .none
 
             case let .path(.element(id: _, action: .delegate(.openPath(path, title)))):
                 guard let serverURL = state.serverURL else { return .none }
+                state.forwardStack = []
                 BrowseNavigation.jump(
                     to: path,
                     title: title,

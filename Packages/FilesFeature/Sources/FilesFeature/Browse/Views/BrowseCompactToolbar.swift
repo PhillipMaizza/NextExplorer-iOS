@@ -1,0 +1,71 @@
+import ComposableArchitecture
+import CoreModels
+import DesignSystem
+import Localization
+import SwiftUI
+
+struct BrowseCompactToolbar: ToolbarContent {
+    let store: StoreOf<BrowseFeature>
+    let isGridView: Bool
+    let isTableView: Bool
+    let showsTrash: Bool
+    let shouldKeepClipboard: Bool
+    let uploads: UploadPickerBindings
+    let onToggleViewMode: () -> Void
+    let onSort: () -> Void
+
+    @Environment(\.isRegularLayout) private var isRegularLayout
+
+    private var isPadTable: Bool {
+        #if os(iOS)
+            isRegularLayout
+        #else
+            false
+        #endif
+    }
+
+    private var isAllSelected: Bool {
+        store.hasDisplayedItems && store.selectedItems.count == store.displayedItemCount
+    }
+
+    var body: some ToolbarContent {
+        if !isPadTable {
+            selectSortToolbar(
+                isSelecting: store.isSelecting,
+                isAllSelected: isAllSelected,
+                isSelectAvailable: !store.isSearching && store.canSelectItems && !isTableView,
+                isGridView: isGridView,
+                onSelectModeToggled: { store.send(.selectModeToggled) },
+                onSelectAllToggled: { store.send(isAllSelected ? .deselectAllTapped : .selectAllTapped) },
+                onCancel: { store.send(.selectModeToggled) },
+                onToggleViewMode: onToggleViewMode,
+                onTrash: showsTrash ? { store.send(.trashTapped) } : nil,
+                clipboardMenu: {
+                    BrowseClipboardMenu(store: store, shouldKeepClipboard: shouldKeepClipboard)
+                }
+            ) {
+                if !isTableView {
+                    Button(action: onSort) {
+                        Label { Text(L10n.Common.sort) } icon: { IconKit.sort }
+                    }
+                }
+            }
+        }
+        #if os(iOS)
+            if !isPadTable, !store.isSelecting, store.canAddHere {
+                if #available(iOS 26.0, *) {
+                    ToolbarSpacer(.fixed, placement: .topBarTrailing)
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    BrowseUploadMenu(
+                        store: store,
+                        isFilesPickerPresented: uploads.files,
+                        isPhotosPickerPresented: uploads.photos,
+                        isCameraPresented: uploads.camera,
+                        isCameraDeniedAlertPresented: uploads.cameraDenied
+                    )
+                }
+            }
+        #endif
+    }
+}

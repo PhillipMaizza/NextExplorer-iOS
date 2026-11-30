@@ -11,6 +11,7 @@ public enum IconKit {
     public static let checkmark = Image(systemName: "checkmark")
     public static let close = Image(systemName: "xmark")
     public static let closeCircle = Image(systemName: "xmark.circle.fill")
+    public static let sidebarToggle = Image(systemName: "sidebar.left")
     // `.backward`, not `.left`: the semantic variant auto mirrors under a right to left layout
     // (Arabic), so a back control points the correct way. `.left` is absolute and never flips.
     public static let back = Image(systemName: "chevron.backward")
@@ -32,7 +33,7 @@ public enum IconKit {
     public static let macToolbarForward = Image("macToolbarForward", bundle: .module).renderingMode(.template)
     public static let macToolbarUp = Image("macToolbarUp", bundle: .module).renderingMode(.template)
     public static let macToolbarSearch = Image("macToolbarSearch", bundle: .module).renderingMode(.template)
-    public static let toolbarRefresh = Image("toolbarRefresh", bundle: .module).renderingMode(.template)
+    public static let toolbarRefresh = Image("macToolbarRefresh", bundle: .module).renderingMode(.template)
     public static let macToolbarInspector = Image("macToolbarInspector", bundle: .module).renderingMode(.template)
     public static let macSidebarSettings = Image("macSidebarSettings", bundle: .module).renderingMode(.template)
     public static let macSidebarHelp = Image("macSidebarHelp", bundle: .module).renderingMode(.template)

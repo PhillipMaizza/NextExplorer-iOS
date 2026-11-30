@@ -53,7 +53,7 @@
                 }
                 .width(min: BrowseTableMetrics.nameColumnMinWidth)
                 TableColumn(L10n.FileInfo.rowLocation, value: \.path) { result in
-                    Text(MacInspectorLocation.trail(parent: result.path))
+                    Text(InspectorLocation.trail(parent: result.path))
                         .lineLimit(1)
                         .truncationMode(.head)
                         .foregroundStyle(.secondary)

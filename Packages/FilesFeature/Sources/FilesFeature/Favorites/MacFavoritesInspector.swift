@@ -61,9 +61,9 @@
 
         static func store(phase: DataPhase, isOpen: Bool = true) -> StoreOf<FavoritesFeature> {
             var state = FavoritesFeature.State(serverURL: serverURL)
-            state.favorites = IdentifiedArray(uniqueElements: MacFavoritePreviewData.favorites)
+            state.favorites = IdentifiedArray(uniqueElements: FavoritePreviewData.favorites)
             state.phase = .loaded
-            if isOpen, let favorite = MacFavoritePreviewData.favorites.first {
+            if isOpen, let favorite = FavoritePreviewData.favorites.first {
                 state.infoItem = FileItem(
                     name: favorite.folderName,
                     path: (favorite.path as NSString).deletingLastPathComponent,
@@ -88,28 +88,28 @@
     }
 
     #Preview("Loading") {
-        MacFavoritesTableView(store: PreviewData.store(phase: .loading), favorites: MacFavoritePreviewData.favorites)
+        MacFavoritesTableView(store: PreviewData.store(phase: .loading), favorites: FavoritePreviewData.favorites)
             .modifier(MacFavoritesInspector(store: PreviewData.store(phase: .loading)))
             .previewCanvas(.table)
     }
 
     #Preview("Loaded") {
         let store = PreviewData.store(phase: .loaded)
-        MacFavoritesTableView(store: store, favorites: MacFavoritePreviewData.favorites)
+        MacFavoritesTableView(store: store, favorites: FavoritePreviewData.favorites)
             .modifier(MacFavoritesInspector(store: store))
             .previewCanvas(.table)
     }
 
     #Preview("Failed") {
         let store = PreviewData.store(phase: .failed("Couldn't load the info."))
-        MacFavoritesTableView(store: store, favorites: MacFavoritePreviewData.favorites)
+        MacFavoritesTableView(store: store, favorites: FavoritePreviewData.favorites)
             .modifier(MacFavoritesInspector(store: store))
             .previewCanvas(.table)
     }
 
     #Preview("Closed") {
         let store = PreviewData.store(phase: .idle, isOpen: false)
-        MacFavoritesTableView(store: store, favorites: MacFavoritePreviewData.favorites)
+        MacFavoritesTableView(store: store, favorites: FavoritePreviewData.favorites)
             .modifier(MacFavoritesInspector(store: store))
             .previewCanvas(.table)
     }

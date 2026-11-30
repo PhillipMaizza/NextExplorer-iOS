@@ -5,14 +5,6 @@
     import Localization
     import SwiftUI
 
-    private enum Metrics {
-        static let locationColumnMinWidth: CGFloat = 200
-    }
-
-    private enum Column {
-        case location
-    }
-
     /// Favorites as a Mac table, matching Browse's: name and location columns, double click to
     /// open, the favorite actions on right click, Delete to remove and drag to reorder. The
     /// selection is the table's own; there is no select mode on the Mac.
@@ -27,13 +19,7 @@
         @State private var width: CGFloat = .zero
 
         private var showsLocation: Bool {
-            TableColumnFit(
-                width: width,
-                nameWidth: BrowseTableMetrics.nameColumnMinWidth,
-                spacing: DSTableMetrics.columnSpacing,
-                byPriority: [(Column.location, Metrics.locationColumnMinWidth)]
-            )
-            .shows(.location)
+            FavoriteColumn.fit(width: width).shows(.location)
         }
 
         private var displayed: [Favorite] {
@@ -43,25 +29,14 @@
         var body: some View {
             Table(of: Favorite.self, selection: $selection, sortOrder: $sortOrder) {
                 TableColumn(L10n.Sort.name, value: \.displayName) { favorite in
-                    HStack(spacing: .space8) {
-                        MacFavoriteTile(favorite: favorite)
-                        Text(favorite.displayName).lineLimit(1).truncationMode(.middle)
-                        if store.offlineFavoriteIDs.contains(favorite.id) {
-                            TableBadge(image: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
-                        }
-                    }
-                    .boardTableCell()
-                    .rowTag(favorite.id)
+                    cell(.name, favorite)
+                        .boardTableCell()
+                        .rowTag(favorite.id)
                 }
                 .width(min: BrowseTableMetrics.nameColumnMinWidth)
                 if showsLocation {
-                    TableColumn(L10n.FileInfo.rowLocation, value: \.path) { favorite in
-                        Text(MacInspectorLocation.trail(parent: (favorite.path as NSString).deletingLastPathComponent))
-                            .lineLimit(1)
-                            .truncationMode(.head)
-                            .foregroundStyle(.secondary)
-                    }
-                    .width(min: Metrics.locationColumnMinWidth)
+                    TableColumn(L10n.FileInfo.rowLocation, value: \.path) { cell(.location, $0) }
+                        .width(min: FavoriteColumnMetrics.locationColumnMinWidth)
                 }
             } rows: {
                 ForEach(displayed) { favorite in
@@ -126,6 +101,10 @@
             }
         }
 
+        private func cell(_ column: FavoriteColumn, _ favorite: Favorite) -> FavoriteCell {
+            FavoriteCell(column: column, favorite: favorite, isOffline: store.offlineFavoriteIDs.contains(favorite.id))
+        }
+
         private func open(_ ids: Set<Favorite.ID>) {
             if ids.count == 1, let favorite = favorite(for: ids.first) {
                 store.send(.rowTapped(favorite))
@@ -171,7 +150,7 @@
                     serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
                 )
             ) { FavoritesFeature() },
-            favorites: MacFavoritePreviewData.favorites
+            favorites: FavoritePreviewData.favorites
         )
         .previewCanvas(.table)
     }

@@ -16,10 +16,6 @@ struct TrashFolderTable: View {
         @FocusState private var isFocused: Bool
     #endif
 
-    private enum Column: Hashable {
-        case name, date, size, kind
-    }
-
     var body: some View {
         #if os(macOS)
             macTable
@@ -29,7 +25,7 @@ struct TrashFolderTable: View {
     }
 
     @ViewBuilder
-    private func cell(_ column: Column, _ entry: TrashEntry) -> some View {
+    private func cell(_ column: BrowseColumn, _ entry: TrashEntry) -> some View {
         switch column {
         case .name:
             HStack(spacing: .space8) {
@@ -70,36 +66,11 @@ struct TrashFolderTable: View {
 
     #if os(iOS)
         private var padTable: some View {
-            let fit = BrowseTableColumns(width: width)
-            var columns = [RegularTableColumn(
-                id: Column.name,
-                title: L10n.Sort.name,
-                width: .flexible(min: BrowseTableMetrics.nameColumnCompactWidth)
-            )]
-            if fit.showsDate {
-                columns.append(RegularTableColumn(
-                    id: .date,
-                    title: L10n.Sort.dateModified,
-                    width: .fixed(BrowseTableMetrics.dateColumnWidth)
-                ))
-            }
-            if fit.showsSize {
-                columns.append(RegularTableColumn(
-                    id: .size,
-                    title: L10n.Sort.size,
-                    width: .fixed(BrowseTableMetrics.sizeColumnWidth)
-                ))
-            }
-            if fit.showsKind {
-                columns.append(RegularTableColumn(
-                    id: .kind,
-                    title: L10n.Sort.kind,
-                    width: .fixed(BrowseTableMetrics.kindColumnWidth)
-                ))
-            }
-            return RegularTable(
+            RegularTable(
                 items: Array(store.entries),
-                columns: columns,
+                columns: BrowseTableColumns(width: width).visible.map {
+                    RegularTableColumn(id: $0, title: $0.title, width: $0.regularWidth)
+                },
                 onOpen: { store.send(.entryTapped($0)) }
             ) { column, entry in
                 cell(column, entry)

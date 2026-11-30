@@ -24,6 +24,7 @@ struct SidebarSections: View {
         #else
             SidebarIdentity()
                 .selectionDisabled()
+                .listRowInsets(EdgeInsets())
                 .listRowSeparator(.hidden)
                 .listRowBackground(Color.clear)
         #endif

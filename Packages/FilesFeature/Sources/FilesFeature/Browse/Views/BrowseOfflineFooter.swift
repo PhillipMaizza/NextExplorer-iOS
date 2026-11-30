@@ -10,6 +10,21 @@ struct BrowseOfflineFooter: View {
     var isListRow = false
     var onServerProblemRetry: (() -> Void)?
 
+    init(dataSource: BrowseFeature.DataSource, isListRow: Bool = false, onServerProblemRetry: (() -> Void)? = nil) {
+        self.dataSource = dataSource
+        self.isListRow = isListRow
+        self.onServerProblemRetry = onServerProblemRetry
+    }
+
+    init(store: StoreOf<BrowseFeature>) {
+        self.init(
+            dataSource: store.dataSource,
+            onServerProblemRetry: store.listingFailure?.shouldKeepSavedCopy == true
+                ? { store.send(.refreshButtonTapped) }
+                : nil
+        )
+    }
+
     var body: some View {
         if case let .cached(fetchedAt) = dataSource {
             let text = L10n.Browse.offlineBannerDetail(OfflineRelativeTime.string(from: fetchedAt))

@@ -6,7 +6,14 @@ import SwiftUI
 
 private enum Constants {
     static let brandHeight: CGFloat = .size40
-    static let logoSize: CGFloat = .size24
+    #if os(macOS)
+        static let logoSize: CGFloat = .size24
+        static let brandLeading: CGFloat = .space12
+    #else
+        static let logoSize: CGFloat = .size32
+        static let brandLeading: CGFloat = .space12 - (logoSize - SidebarRow<EmptyView>.Size.regular.iconSize) / 2
+        static let brandTop: CGFloat = PaneBarMetrics.top + PaneBarMetrics.midline - brandHeight / 2
+    #endif
     static let rowRadius: CGFloat = .radiusControl
     static let selectionShadowRadius: CGFloat = 1
     static let selectionShadowOffset: CGFloat = 1
@@ -31,11 +38,45 @@ enum SidebarWidth {
 extension EnvironmentValues {
     @Entry var isSidebarRail = false
     @Entry var isMacAccountPanelShown: Binding<Bool> = .constant(false)
+    @Entry var sidebarToggle: SidebarToggle?
+}
+
+#if os(iOS)
+    enum PaneBarMetrics {
+        static let top: CGFloat = .space8
+        static let midline: CGFloat = .space32
+    }
+
+    struct SidebarToggleButton: View {
+        let toggle: SidebarToggle
+
+        var body: some View {
+            Button { toggle() } label: {
+                IconKit.sidebarToggle
+                    .foregroundStyle(Color.macChromeText)
+                    .frame(width: Constants.brandHeight, height: Constants.brandHeight)
+                    .contentShape(Circle())
+            }
+            .glassCircleButton()
+            .accessibilityLabelWithTooltip(L10n.Menu.toggleSidebar)
+        }
+    }
+#endif
+
+@MainActor
+struct SidebarToggle {
+    let toggle: () -> Void
+
+    func callAsFunction() {
+        toggle()
+    }
 }
 
 struct SidebarIdentity: View {
     #if os(macOS)
         let action: () -> Void
+    #else
+        @Environment(\.sidebarToggle) private var sidebarToggle
     #endif
     @Environment(\.isSidebarRail) private var isRail
     @State private var isHovered = false
@@ -51,11 +92,19 @@ struct SidebarIdentity: View {
                 .accessibilityLabel(L10n.Menu.about)
         #else
             label
-                .frame(maxWidth: .infinity)
-                .padding(.bottom, .space8)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(AppIdentity.name)
                 .accessibilityAddTraits(.isHeader)
+                .frame(maxWidth: .infinity)
+                .padding(.top, Constants.brandTop)
+                .padding(.bottom, isRail ? .space16 : .space40)
+                .overlay(alignment: .bottom) {
+                    if let sidebarToggle, isRail {
+                        SidebarToggleButton(toggle: sidebarToggle)
+                            .offset(y: Constants.brandHeight)
+                    }
+                }
+                .padding(.bottom, sidebarToggle != nil && isRail ? Constants.brandHeight + .space12 : .zero)
         #endif
     }
 
@@ -67,14 +116,17 @@ struct SidebarIdentity: View {
                 .frame(width: Constants.logoSize, height: Constants.logoSize)
                 .accessibilityHidden(true)
             if !isRail {
-                Text(AppIdentity.name)
-                    .type(.headline4)
-                    .foregroundStyle(Color.macChromeText)
-                    .lineLimit(1)
+                #if os(macOS)
+                    Text(AppIdentity.name)
+                        .type(.headline4)
+                        .foregroundStyle(Color.macChromeText)
+                        .lineLimit(1)
+                #endif
                 Spacer(minLength: .zero)
             }
         }
-        .padding(.horizontal, isRail ? .zero : .space12)
+        .padding(.leading, isRail ? .zero : Constants.brandLeading)
+        .padding(.trailing, isRail ? .zero : .space12)
         .sidebarItemFrame(isRail: isRail, height: Constants.brandHeight)
         .background(
             RoundedRectangle(
@@ -300,3 +352,17 @@ enum MacShortcutHint {
     .padding()
     .frame(width: SidebarWidth.ideal)
 }
+
+#if os(iOS)
+    extension View {
+        @ViewBuilder
+        func glassCircleButton() -> some View {
+            if #available(iOS 26.0, *) {
+                buttonStyle(.glass)
+                    .buttonBorderShape(.circle)
+            } else {
+                buttonStyle(.toolbarCircle)
+            }
+        }
+    }
+#endif

@@ -21,6 +21,7 @@ struct TrashTableView: View {
             content
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .toolbarRefresh(onRefresh: { await store.send(.refreshPulled).finish() }, onFinished: {})
+                .paneSearch($store.searchQuery.sending(\.searchQueryChanged), prompt: L10n.Trash.searchPrompt)
                 .safeAreaInset(edge: .top, spacing: .zero) {
                     PaneHeader(
                         title: L10n.Trash.title,
@@ -35,13 +36,14 @@ struct TrashTableView: View {
                         .disabled(store.items.isEmpty || store.isBusy)
                     }
                 }
+                .paneContentInset()
                 .navigationDestination(item: $store.scope(state: \.folder, action: \.folder)) { folderStore in
                     TrashFolderView(store: folderStore)
+                        .paneContentInset()
                 }
         }
         .instantPushOnMac(depth: store.folder == nil ? 0 : 1)
         .task { store.send(.task) }
-        .focusedSceneValue(\.topBarSearchText, $store.searchQuery.sending(\.searchQueryChanged))
         .modifier(TrashRestorePrompts(
             store: store.scope(state: \.restore, action: \.restore),
             screenNotice: store.notice

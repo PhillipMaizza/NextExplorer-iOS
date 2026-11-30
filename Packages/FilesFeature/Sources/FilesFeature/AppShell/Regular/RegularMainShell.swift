@@ -11,42 +11,72 @@
     struct RegularMainShell: View {
         let store: StoreOf<MainTabFeature>
         @State private var isRailChosen: Bool?
-        @FocusedValue(\.topBarSearchText) private var searchText
         @Environment(\.layoutSize) private var layoutSize
 
         private var canFitSidebar: Bool {
             layoutSize.width - SidebarWidth.ideal >= Metrics.contentMinWidth
         }
 
+        private var canFitInspectorBesideSidebar: Bool {
+            layoutSize.width - SidebarWidth.ideal - MacInspectorMetrics.reserve >= Metrics.contentMinWidth
+        }
+
+        private var isInspectorOpen: Bool {
+            store.selectedTab == .browse && store.browse.visibleFolder.isInspectorOpen
+        }
+
+        private var isInspectorCrowding: Bool {
+            isInspectorOpen && !canFitInspectorBesideSidebar
+        }
+
         private var isRail: Bool {
-            isRailChosen ?? !canFitSidebar
+            isInspectorCrowding || (isRailChosen ?? !canFitSidebar)
+        }
+
+        private var sidebarToggle: SidebarToggle {
+            SidebarToggle(toggle: toggleSidebar)
+        }
+
+        private func toggleSidebar() {
+            guard isInspectorCrowding else {
+                isRailChosen = !isRail
+                return
+            }
+            store.send(.browse(.commandInVisibleFolder(.closeInspector)))
+            isRailChosen = false
         }
 
         var body: some View {
             HStack(spacing: .zero) {
                 MainTabSidebar(store: store)
                     .environment(\.isSidebarRail, isRail)
+                    .environment(\.sidebarToggle, sidebarToggle)
                     .frame(width: isRail ? SidebarRail.width : SidebarWidth.ideal)
-                VStack(spacing: .zero) {
-                    RegularTopBar(
-                        store: store,
-                        toggleSidebar: { isRailChosen = !isRail },
-                        searchText: searchText
-                    )
-                    PaneCard(title: nil, subtitle: nil) {
-                        section
-                            .environment(\.isSplitViewDetail, true)
+                    .overlay(alignment: .topTrailing) {
+                        if !isRail {
+                            SidebarToggleButton(toggle: sidebarToggle)
+                                .frame(height: PaneBarMetrics.midline * 2)
+                                .padding(.top, PaneBarMetrics.top)
+                                .padding(.trailing, .space8)
+                        }
                     }
-                    .overlay(alignment: .bottom) {
-                        SplitDetailBreadcrumb(store: store)
-                    }
+                PaneCard(title: nil, subtitle: nil, reserve: isInspectorOpen ? MacInspectorMetrics.reserve : .zero) {
+                    section
+                        .environment(\.isSplitViewDetail, true)
                 }
+                .animation(DSMotion.stateFade, value: isInspectorOpen)
+                .padding(.top, PaneBarMetrics.top)
             }
             .macChromeBackground()
             .macPalette()
             .ignoresSafeArea(.keyboard, edges: .bottom)
             .animation(DSMotion.controlMorph, value: isRail)
             .onChange(of: canFitSidebar) { isRailChosen = nil }
+            .onChange(of: isInspectorCrowding) { _, isCrowding in
+                if isCrowding {
+                    isRailChosen = true
+                }
+            }
         }
 
         @ViewBuilder
@@ -58,7 +88,6 @@
                 FavoritesView(store: store.scope(state: \.favorites, action: \.favorites))
             case .shared:
                 SharedView(store: store.scope(state: \.shared, action: \.shared))
-                    .padding(.horizontal, PaneInset.section)
             case .downloads:
                 OfflineTabView(
                     store: store.scope(state: \.downloads, action: \.downloads),
@@ -69,7 +98,6 @@
                 SettingsView(store: store.scope(state: \.settings, action: \.settings))
             case .trash:
                 TrashTableView(store: store.scope(state: \.trash, action: \.trash))
-                    .padding(.horizontal, PaneInset.section)
             }
         }
     }

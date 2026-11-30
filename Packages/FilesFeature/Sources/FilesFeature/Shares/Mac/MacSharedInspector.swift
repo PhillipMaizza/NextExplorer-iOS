@@ -43,7 +43,7 @@
         private var subtitle: String {
             let label = share?.trimmedLabel.flatMap { $0 == item.title ? nil : L10n.Shared.quotedLabel($0) }
             let place = isByMe
-                ? MacInspectorLocation.trail(parent: item.location ?? "")
+                ? InspectorLocation.trail(parent: item.location ?? "")
                 : L10n.Shared.fromSharer(store.state.sharedByLabel(for: share ?? item.shares[0]))
             return ServerSettingsMetrics.joined([label, place].compactMap { $0 })
         }

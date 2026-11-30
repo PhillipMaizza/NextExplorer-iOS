@@ -57,6 +57,21 @@ struct BrowseTabFolderCommandTests: MainTabTestSupport {
         }
     }
 
+    @Test("Close Inspector closes the pushed folder's inspector and leaves the root alone")
+    func closeInspectorReachesTheVisibleFolder() async {
+        var pushed = BrowseFixtures.loadedState(TestPath.docsLowercase, items: [photo, notes])
+        pushed.infoItem = photo
+        pushed.infoPhase = .loaded
+        let store = TestStore(initialState: tabState(root: [], pushing: pushed)) { BrowseTabFeature() }
+        let id = store.state.path.ids[0]
+
+        await store.send(.commandInVisibleFolder(.closeInspector))
+        await store.receive(\.path[id: id].infoDismissed) {
+            $0.path[id: id]?.infoItem = nil
+            $0.path[id: id]?.infoPhase = .idle
+        }
+    }
+
     @Test("An Edit menu command outside Browse does nothing")
     func folderCommandOutsideBrowse() async {
         let store = makeStore(makeState { $0.selectedTab = .favorites })

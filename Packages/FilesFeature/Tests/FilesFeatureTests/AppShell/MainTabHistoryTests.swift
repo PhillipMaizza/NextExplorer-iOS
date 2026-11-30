@@ -30,6 +30,32 @@ struct MainTabHistoryTests {
     }
 
     @Test
+    func backAndForwardLeaveAndReopenAFolderOpenedFromOffline() async {
+        var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)
+        state.selectedTab = .downloads
+        #expect(!state.canGoBack)
+
+        let docs = folder("docs")
+        state.downloads.forwardStack = [docs]
+        let store = TestStore(initialState: state) { MainTabFeature() }
+
+        await store.send(.forwardRequested)
+        await store.receive(\.downloads.goForward) {
+            $0.downloads.forwardStack = []
+            $0.downloads.path[id: 0] = docs
+        }
+        #expect(store.state.canGoBack)
+        #expect(store.state.canGoUp)
+
+        await store.send(.backRequested)
+        await store.receive(\.downloads.goBack) {
+            $0.downloads.path.removeAll()
+            $0.downloads.forwardStack = [docs]
+        }
+        #expect(!store.state.canGoBack)
+    }
+
+    @Test
     func backInTrashClimbsThenClosesTheDeletedFolder() async {
         var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)
         state.selectedTab = .trash

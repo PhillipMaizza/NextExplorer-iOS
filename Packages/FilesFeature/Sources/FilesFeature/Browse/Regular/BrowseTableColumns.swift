@@ -1,3 +1,4 @@
+import CoreModels
 import DesignSystem
 import Localization
 import SwiftUI
@@ -31,7 +32,7 @@ struct BrowseTableColumns: Equatable {
         fit = TableColumnFit(
             width: width,
             nameWidth: BrowseTableMetrics.nameColumnMinWidth,
-            spacing: DSTableMetrics.columnSpacing,
+            spacing: RegularTableMetrics.columnSpacing,
             byPriority: [
                 (.date, BrowseTableMetrics.dateColumnWidth),
                 (.size, BrowseTableMetrics.sizeColumnWidth),
@@ -51,6 +52,60 @@ struct BrowseTableColumns: Equatable {
     var showsKind: Bool {
         fit.shows(.kind)
     }
+
+    var visible: [BrowseColumn] {
+        BrowseColumn.allCases.filter { column in
+            switch column {
+            case .name: true
+            case .date: showsDate
+            case .size: showsSize
+            case .kind: showsKind
+            }
+        }
+    }
+}
+
+extension FileItem {
+    static var personalSpaceRow: FileItem {
+        FileItem(name: PersonalSpace.rootPath, path: "", dateModified: .distantPast, size: 0, kind: "directory")
+    }
+}
+
+enum BrowseColumn: Hashable, CaseIterable {
+    case name, date, size, kind
+
+    var title: String {
+        sortOption.title
+    }
+
+    var sortOption: BrowseFeature.SortOption {
+        switch self {
+        case .name: .name
+        case .date: .dateModified
+        case .size: .size
+        case .kind: .kind
+        }
+    }
+
+    init(_ option: BrowseFeature.SortOption) {
+        switch option {
+        case .name: self = .name
+        case .dateModified: self = .date
+        case .size: self = .size
+        case .kind: self = .kind
+        }
+    }
+
+    #if os(iOS)
+        var regularWidth: RegularTableWidth {
+            switch self {
+            case .name: .flexible(min: BrowseTableMetrics.nameColumnCompactWidth)
+            case .date: .fixed(BrowseTableMetrics.dateColumnWidth)
+            case .size: .fixed(BrowseTableMetrics.sizeColumnWidth)
+            case .kind: .fixed(BrowseTableMetrics.kindColumnWidth)
+            }
+        }
+    #endif
 }
 
 extension View {

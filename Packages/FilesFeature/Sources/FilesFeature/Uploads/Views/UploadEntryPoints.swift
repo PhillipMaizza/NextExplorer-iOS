@@ -29,6 +29,13 @@ enum CameraAccess {
     }
 }
 
+struct UploadPickerBindings {
+    let files: Binding<Bool>
+    let photos: Binding<Bool>
+    let camera: Binding<Bool>
+    let cameraDenied: Binding<Bool>
+}
+
 struct UploadPickers: ViewModifier {
     @Binding var isFilesPickerPresented: Bool
     @Binding var isPhotosPickerPresented: Bool

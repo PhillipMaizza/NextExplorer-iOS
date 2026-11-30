@@ -6,63 +6,9 @@
     import Localization
     import SwiftUI
 
-    private enum Metrics {
-        static let locationColumnMinWidth: CGFloat = 200
-    }
-
-    /// One row of the Offline table: an item kept offline, or a file saved by an earlier version.
-    enum MacOfflineTableRow: Identifiable, Equatable {
-        case pinned(OfflinePinnedRootUsage)
-        case saved(LocalDownload)
-
-        /// Prefixed, so a pinned path never collides with a saved file's path.
-        var id: String {
-            switch self {
-            case let .pinned(usage): "pinned:\(usage.id)"
-            case let .saved(download): "saved:\(download.id)"
-            }
-        }
-
-        var pinned: OfflinePinnedRootUsage? {
-            if case let .pinned(usage) = self {
-                usage
-            } else {
-                nil
-            }
-        }
-
-        var saved: LocalDownload? {
-            if case let .saved(download) = self {
-                download
-            } else {
-                nil
-            }
-        }
-
-        /// What the Name and Size headers sort by; the rows arrive sorted by the store.
-        var sortName: String {
-            switch self {
-            case let .pinned(usage): usage.displayName
-            case let .saved(download): download.fileName
-            }
-        }
-
-        var sortSize: Int64 {
-            switch self {
-            case let .pinned(usage): usage.sizeBytes
-            case let .saved(download): download.size
-            }
-        }
-    }
-
     /// The Offline tab as a Mac table, matching Favorites and Browse: name, location and size
     /// columns, double click to open a folder or preview a saved file, the row actions on right
     /// click and Delete to remove. The selection is the table's own; there is no select mode on the Mac.
-    private enum Column {
-        case location
-        case size
-    }
-
     struct MacOfflineTableView: View {
         let store: StoreOf<OfflineTabFeature>
         let offlineStore: StoreOf<OfflineManageFeature>
@@ -74,13 +20,13 @@
         /// The offline run's phase, kept here so the table updates per phase, not per progress tick.
         @State private var phase = OfflineDownloadProgress.Phase.idle
         @Environment(\.macOfflineSelection) private var sharedSelection
-        @State private var ownSelection: Set<MacOfflineTableRow.ID> = []
+        @State private var ownSelection: Set<OfflineTableRow.ID> = []
 
-        private var selectionBinding: Binding<Set<MacOfflineTableRow.ID>> {
+        private var selectionBinding: Binding<Set<OfflineTableRow.ID>> {
             sharedSelection ?? $ownSelection
         }
 
-        private var selection: Set<MacOfflineTableRow.ID> {
+        private var selection: Set<OfflineTableRow.ID> {
             get { selectionBinding.wrappedValue }
             nonmutating set { selectionBinding.wrappedValue = newValue }
         }
@@ -90,61 +36,27 @@
         @State private var width: CGFloat = .zero
         @Dependency(\.offlineFileStore) private var offlineFileStore
 
-        private var columns: TableColumnFit<Column> {
-            TableColumnFit(
-                width: width,
-                nameWidth: BrowseTableMetrics.nameColumnMinWidth,
-                spacing: DSTableMetrics.columnSpacing,
-                byPriority: [
-                    (.size, BrowseTableMetrics.sizeColumnWidth),
-                    (.location, Metrics.locationColumnMinWidth),
-                ]
-            )
-        }
-
-        private var rows: [MacOfflineTableRow] {
-            pinned.map(MacOfflineTableRow.pinned) + saved.map(MacOfflineTableRow.saved)
+        private var rows: [OfflineTableRow] {
+            OfflineTableRow.rows(pinned: pinned, saved: saved)
         }
 
         var body: some View {
             let rows = rows
+            let columns = OfflineColumn.fit(width: width)
             Table(rows, selection: selectionBinding, sortOrder: sortOrder) {
                 TableColumn(L10n.Sort.name, value: \.sortName) { row in
-                    HStack(spacing: .space8) {
-                        icon(for: row)
-                        FileNameText(name: row.sortName, isDirectory: row.pinned?.root.isDirectory == true)
-                        if row.pinned != nil {
-                            TableFolderIcon(
-                                image: MenuIcon.keepOffline.image,
-                                tint: Color.accent,
-                                size: BrowseTableMetrics.badgeSize
-                            )
-                            .accessibilityLabel(L10n.Offline.badgeAvailable)
-                            if let title = OfflineSyncState(phase: phase).title {
-                                Text(title).type(.body3(.regular)).foregroundStyle(.secondary)
-                            }
-                        }
-                    }
-                    .boardTableCell()
-                    .rowTag(row.id)
+                    cell(.name, row)
+                        .boardTableCell()
+                        .rowTag(row.id)
                 }
                 .width(min: BrowseTableMetrics.nameColumnMinWidth)
                 if columns.shows(.location) {
-                    TableColumn(L10n.FileInfo.rowLocation) { row in
-                        Text(location(of: row))
-                            .lineLimit(1)
-                            .truncationMode(.head)
-                            .foregroundStyle(.secondary)
-                    }
-                    .width(min: Metrics.locationColumnMinWidth)
+                    TableColumn(L10n.FileInfo.rowLocation) { cell(.location, $0) }
+                        .width(min: OfflineColumnMetrics.locationColumnMinWidth)
                 }
                 if columns.shows(.size) {
-                    TableColumn(L10n.Sort.size, value: \.sortSize) { row in
-                        Text(FileSizeFormat.string(row.sortSize))
-                            .foregroundStyle(.secondary)
-                            .monospacedDigit()
-                    }
-                    .width(BrowseTableMetrics.sizeColumnWidth)
+                    TableColumn(L10n.Sort.size, value: \.sortSize) { cell(.size, $0) }
+                        .width(BrowseTableMetrics.sizeColumnWidth)
                 }
             }
             .tableContextMenu(selection: selection) { ids in
@@ -174,7 +86,7 @@
         }
 
         @ViewBuilder
-        private func menu(for ids: Set<MacOfflineTableRow.ID>) -> some View {
+        private func menu(for ids: Set<OfflineTableRow.ID>) -> some View {
             let selected = ids.compactMap { row(for: $0, in: rows) }
             if selected.count == 1, let download = selected.first?.saved {
                 DownloadRowContextMenu(store: store, download: download)
@@ -198,29 +110,14 @@
             }
         }
 
-        private func icon(for row: MacOfflineTableRow) -> some View {
-            // Decorative: the name column already says what the row is.
-            Group {
-                switch row {
-                case let .pinned(usage) where usage.root.isDirectory:
-                    if let favorite = favorites.first(where: { $0.path == usage.root.path }) {
-                        MacFavoriteTile(favorite: favorite)
-                    } else {
-                        ItemTile(kind: usage.kind, isDirectory: true, size: BrowseTableMetrics.tileSize)
-                    }
-                case let .pinned(usage):
-                    ItemTile(kind: usage.kind, isDirectory: false, size: BrowseTableMetrics.tileSize)
-                case let .saved(download):
-                    ItemTile(name: download.fileName, isDirectory: false)
-                }
-            }
-            .accessibilityHidden(true)
+        private func cell(_ column: OfflineColumn, _ row: OfflineTableRow) -> OfflineCell {
+            OfflineCell(column: column, row: row, phase: phase, favorites: favorites)
         }
 
         /// The store owns the sort, shared with the phone's sort sheet; a header click only reports it.
         /// Pinned items stay above saved files, each sorted. Date Added has no column, so the table
         /// then shows no sort arrow.
-        private var sortOrder: Binding<[KeyPathComparator<MacOfflineTableRow>]> {
+        private var sortOrder: Binding<[KeyPathComparator<OfflineTableRow>]> {
             Binding(
                 get: {
                     let order: SortOrder = store.sortDirection == .ascending ? .forward : .reverse
@@ -232,7 +129,7 @@
                 },
                 set: { newValue in
                     guard let first = newValue.first else { return }
-                    let option: OfflineTabFeature.SortOption = first.keyPath == \MacOfflineTableRow.sortSize
+                    let option: OfflineTabFeature.SortOption = first.keyPath == \OfflineTableRow.sortSize
                         ? .size
                         : .name
                     store.send(.sortOptionChanged(option))
@@ -241,25 +138,18 @@
             )
         }
 
-        private func location(of row: MacOfflineTableRow) -> String {
-            switch row {
-            case let .pinned(usage): MacInspectorLocation.trail(parent: usage.parentPath)
-            case .saved: L10n.Offline.sectionSavedEarlier
-            }
-        }
-
-        private func open(_ ids: Set<MacOfflineTableRow.ID>, in rows: [MacOfflineTableRow]) {
+        private func open(_ ids: Set<OfflineTableRow.ID>, in rows: [OfflineTableRow]) {
             if ids.count == 1, let row = row(for: ids.first, in: rows) {
                 open(row)
             }
         }
 
-        private func row(for id: MacOfflineTableRow.ID?, in rows: [MacOfflineTableRow]) -> MacOfflineTableRow? {
+        private func row(for id: OfflineTableRow.ID?, in rows: [OfflineTableRow]) -> OfflineTableRow? {
             rows.first { $0.id == id }
         }
 
         /// A pinned folder opens in place, a pinned file previews from its kept copy, a saved file previews.
-        private func peek(_ rows: [MacOfflineTableRow]) -> MacItemPeek<EmptyView> {
+        private func peek(_ rows: [OfflineTableRow]) -> MacItemPeek<EmptyView> {
             let pinnedRows = rows.filter { $0.pinned != nil }
             return MacItemPeek(
                 item: selection.count == 1 ? peekItem(for: selection.first, in: rows) : nil,
@@ -284,12 +174,12 @@
             )
         }
 
-        private func peekItem(for id: MacOfflineTableRow.ID?, in rows: [MacOfflineTableRow]) -> FileItem? {
+        private func peekItem(for id: OfflineTableRow.ID?, in rows: [OfflineTableRow]) -> FileItem? {
             guard let usage = row(for: id, in: rows)?.pinned else { return nil }
             return OfflineDownloadsFeature.fileItem(from: usage.root)
         }
 
-        private func open(_ row: MacOfflineTableRow) {
+        private func open(_ row: OfflineTableRow) {
             switch row {
             case let .pinned(usage):
                 store.send(.pinnedItemTapped(usage.root))
@@ -301,7 +191,7 @@
         /// Pins go through the removal confirmation; one saved file through its own delete
         /// confirmation and several through the bulk one. A selection mixing both does nothing, as
         /// each kind asks its own question and only one can be open at a time.
-        private func remove(_ ids: Set<MacOfflineTableRow.ID>) {
+        private func remove(_ ids: Set<OfflineTableRow.ID>) {
             let selected = ids.compactMap { row(for: $0, in: rows) }
             let paths = selected.compactMap { $0.pinned?.root.path }
             let downloads = selected.compactMap(\.saved)
@@ -320,29 +210,12 @@
         }
     }
 
-    private let previewPinned = [
-        OfflinePinnedRootUsage(root: OfflinePinnedRoot(path: "Documents", isDirectory: true), sizeBytes: 45_000_000),
-        OfflinePinnedRootUsage(
-            root: OfflinePinnedRoot(path: "Photos/trip.jpg", isDirectory: false),
-            sizeBytes: 3_200_000
-        ),
-    ]
-
-    private let previewSaved = [
-        LocalDownload(
-            url: URL(fileURLWithPath: "/tmp/report.pdf"),
-            fileName: "report.pdf",
-            size: 1_200_000,
-            modifiedDate: Date()
-        ),
-    ]
-
     #Preview("Offline table") {
         MacOfflineTableView(
             store: Store(initialState: OfflineTabFeature.State()) { OfflineTabFeature() },
             offlineStore: Store(initialState: OfflineManageFeature.State()) { OfflineManageFeature() },
-            pinned: previewPinned,
-            saved: previewSaved,
+            pinned: OfflinePreviewData.pinned,
+            saved: OfflinePreviewData.saved,
             onPreview: { _ in }
         )
         .previewCanvas(.table)
@@ -352,7 +225,7 @@
         MacOfflineTableView(
             store: Store(initialState: OfflineTabFeature.State()) { OfflineTabFeature() },
             offlineStore: Store(initialState: OfflineManageFeature.State()) { OfflineManageFeature() },
-            pinned: previewPinned,
+            pinned: OfflinePreviewData.pinned,
             saved: [],
             onPreview: { _ in }
         )

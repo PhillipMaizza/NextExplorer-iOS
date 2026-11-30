@@ -42,6 +42,7 @@ struct BrowseContentView: View {
     @State private var galleryCurrentItemID: String?
     @State private var isPeeking = false
     @Environment(\.isSplitViewDetail) private var isSplitViewDetail
+    @Environment(\.isRegularLayout) private var isRegularLayout
     /// The screen's bottom safe area (the home indicator), part of the path bar's clearance.
     @State private var bottomSafeInset: CGFloat = 0
     /// From the folder picker appearing until its sheet has fully closed.
@@ -62,6 +63,7 @@ struct BrowseContentView: View {
         #if os(macOS)
             return .table
         #else
+            guard !isRegularLayout else { return .table }
             let mode = BrowseViewMode(rawValue: viewModeRaw) ?? .list
             return mode == .table ? .list : mode
         #endif
@@ -158,7 +160,7 @@ struct BrowseContentView: View {
             if isInitialLoad {
                 BrowseDelayedSkeleton { loadingSkeleton }
                     .transition(.opacity)
-            } else if viewMode == .table, store.isSearching || !store.isSelecting {
+            } else if viewMode == .table, isTableShown {
                 #if os(macOS)
                     MacBrowseContentTable(
                         store: store,
@@ -167,6 +169,12 @@ struct BrowseContentView: View {
                         onOpen: handleTap,
                         isPeeking: $isPeeking
                     ) { fileActionsMenu(for: $0) }
+                #else
+                    VStack(spacing: 0) {
+                        BrowsePadTable(store: store, onOpen: handleTap) { fileActionsMenu(for: $0) }
+                        BrowseOfflineFooter(store: store)
+                    }
+                    .transition(.opacity)
                 #endif
             } else if viewMode != .grid {
                 BrowseListContent(
@@ -234,97 +242,78 @@ struct BrowseContentView: View {
                 // The Mac shows these natively, as a scope bar and search field tokens.
                 #if os(iOS)
                     BrowseFilterChipRow(store: store)
+                        .padding(.horizontal, isRegularLayout ? PaneInset.sectionHeader : .zero)
+                        .padding(.bottom, isRegularLayout ? .space12 : .zero)
+                        .toolbar {
+                            if isRegularLayout {
+                                PadInspectorToolbar(store: store)
+                            }
+                        }
                 #endif
             }
         }
         .navigationBarTitleDisplayMode(.inline)
         .navigationHistoryTitle(displayTitle)
-        .toolbar {
-            // The Mac table selects natively (click, Command and Shift click), so select mode
-            // and the view mode control are iOS only.
-            selectSortToolbar(
-                isSelecting: store.isSelecting,
-                isAllSelected: isAllSelected,
-                isSelectAvailable: !store.isSearching && store.canSelectItems && viewMode != .table,
-                isGridView: viewMode == .grid,
-                onSelectModeToggled: { store.send(.selectModeToggled) },
-                onSelectAllToggled: { store.send(isAllSelected ? .deselectAllTapped : .selectAllTapped) },
-                onCancel: { store.send(.selectModeToggled) },
-                onToggleViewMode: {
-                    withAnimation(DSMotion.contentReveal) {
-                        viewModeRaw = (viewMode == .grid ? BrowseViewMode.list : .grid).rawValue
-                    }
-                },
-                onTrash: store.shouldShowTrashButton && !isSplitViewDetail ? { store.send(.trashTapped) } : nil,
-                clipboardMenu: {
-                    BrowseClipboardMenu(store: store, shouldKeepClipboard: shouldKeepClipboardAfterCopy)
-                }
-            ) {
-                // The Mac table sorts from its column headers, so only the other modes need this.
-                if viewMode != .table {
-                    Button {
-                        isSortSheetPresented = true
-                    } label: {
-                        Label { Text(L10n.Common.sort) } icon: { IconKit.sort }
-                    }
-                }
-            }
-            #if os(iOS)
-                if !store.isSelecting, store.canAddHere {
-                    if #available(iOS 26.0, *) {
-                        ToolbarSpacer(.fixed, placement: .topBarTrailing)
-                    }
-                    ToolbarItem(placement: .topBarTrailing) {
-                        BrowseUploadMenu(
-                            store: store,
-                            isFilesPickerPresented: $isFilesPickerPresented,
-                            isPhotosPickerPresented: $isPhotosPickerPresented,
-                            isCameraPresented: $isCameraPresented,
-                            isCameraDeniedAlertPresented: $isCameraDeniedAlertPresented
-                        )
-                    }
-                }
-            #endif
-        }
-        .modifier(UploadPickers(
-            isFilesPickerPresented: $isFilesPickerPresented,
-            isPhotosPickerPresented: $isPhotosPickerPresented,
-            isCameraPresented: $isCameraPresented,
-            isCameraDeniedAlertPresented: $isCameraDeniedAlertPresented,
-            photosSelection: $photosSelection,
-            onDocumentsPicked: { urls in
-                guard !urls.isEmpty else { return }
-                store.send(.beginUpload(.documents(urls)))
-            },
-            onPhotosPicked: { items in
-                guard !items.isEmpty else { return }
-                store.send(.beginUpload(.photos(items)))
-                photosSelection = []
-            },
-            onCameraCaptured: { url in
-                store.send(.beginUpload(.camera(url)))
-            }
-        ))
-        #if os(macOS)
-        .modifier(MacFinderDrop(
-            serverURL: store.serverURL,
-            scope: store.cacheScope,
-            isEnabled: store.canUploadHere && !store.isSelecting,
-            onDrop: { urls in store.send(.beginUpload(.documents(urls))) },
-            onDropItems: { items in
-                guard !store.directoryPath.isEmpty else { return }
-                store.send(.itemsDroppedFromOtherWindow(items, destination: store.directoryPath))
-            }
-        ))
-        #else
-        .modifier(IOSBrowseBackgroundDragDrop(store: store))
+        #if os(iOS)
+            .modifier(PadBrowseChrome(
+                store: store,
+                shareTarget: $shareTarget,
+                uploads: uploadBindings
+            ))
         #endif
-        .selectModeChrome(isSelecting: store.isSelecting)
-        .prefersToolbarItemsInVerticalBar()
-        .toolbar {
-            BrowseSelectionToolbar(store: store) { shareTarget = $0 }
-        }
-        .modifier(BrowseListSheets(store: store, isSortSheetPresented: $isSortSheetPresented))
+            .toolbar {
+                BrowseCompactToolbar(
+                    store: store,
+                    isGridView: viewMode == .grid,
+                    isTableView: viewMode == .table,
+                    showsTrash: store.shouldShowTrashButton && !isSplitViewDetail,
+                    shouldKeepClipboard: shouldKeepClipboardAfterCopy,
+                    uploads: uploadBindings,
+                    onToggleViewMode: {
+                        withAnimation(DSMotion.contentReveal) {
+                            viewModeRaw = (viewMode == .grid ? BrowseViewMode.list : .grid).rawValue
+                        }
+                    },
+                    onSort: { isSortSheetPresented = true }
+                )
+            }
+            .modifier(UploadPickers(
+                isFilesPickerPresented: $isFilesPickerPresented,
+                isPhotosPickerPresented: $isPhotosPickerPresented,
+                isCameraPresented: $isCameraPresented,
+                isCameraDeniedAlertPresented: $isCameraDeniedAlertPresented,
+                photosSelection: $photosSelection,
+                onDocumentsPicked: { urls in
+                    guard !urls.isEmpty else { return }
+                    store.send(.beginUpload(.documents(urls)))
+                },
+                onPhotosPicked: { items in
+                    guard !items.isEmpty else { return }
+                    store.send(.beginUpload(.photos(items)))
+                    photosSelection = []
+                },
+                onCameraCaptured: { url in
+                    store.send(.beginUpload(.camera(url)))
+                }
+            ))
+        #if os(macOS)
+            .modifier(MacFinderDrop(
+                serverURL: store.serverURL,
+                scope: store.cacheScope,
+                isEnabled: store.canUploadHere && !store.isSelecting,
+                onDrop: { urls in store.send(.beginUpload(.documents(urls))) },
+                onDropItems: { items in
+                    guard !store.directoryPath.isEmpty else { return }
+                    store.send(.itemsDroppedFromOtherWindow(items, destination: store.directoryPath))
+                }
+            ))
+        #else
+            .modifier(IOSBrowseBackgroundDragDrop(store: store))
+        #endif
+            .selectModeChrome(isSelecting: store.isSelecting)
+            .prefersToolbarItemsInVerticalBar()
+            .toolbar { BrowseSelectionToolbar(store: store) { shareTarget = $0 } }
+            .modifier(BrowseListSheets(store: store, isSortSheetPresented: $isSortSheetPresented))
         #if os(macOS)
             .modifier(ArchivePeekPresenter(store: store))
         #endif
@@ -341,8 +330,21 @@ struct BrowseContentView: View {
         )
     }
 
-    private var isAllSelected: Bool {
-        store.hasDisplayedItems && store.selectedItems.count == store.displayedItemCount
+    private var isTableShown: Bool {
+        #if os(macOS)
+            store.isSearching || !store.isSelecting
+        #else
+            !store.isSearching
+        #endif
+    }
+
+    private var uploadBindings: UploadPickerBindings {
+        UploadPickerBindings(
+            files: $isFilesPickerPresented,
+            photos: $isPhotosPickerPresented,
+            camera: $isCameraPresented,
+            cameraDenied: $isCameraDeniedAlertPresented
+        )
     }
 
     private func fileActionsMenu(for item: FileItem) -> some View {
@@ -374,14 +376,9 @@ struct BrowseContentView: View {
         !store.isListingKnown && store.items.isEmpty && store.phase.errorMessage == nil
     }
 
-    /// Bottom scroll clearance for the chrome floating under this list: the split view's path
-    /// bar (`SplitDetailBreadcrumb`, below a tab's root only) and the app wide upload progress
-    /// bar while it's showing. Both are placed by ancestors a `List` inside a pushed
-    /// `navigationDestination` doesn't reliably respect. The path bar stands above the home
-    /// indicator while the list scrolls down to the screen's edge, so that inset counts too.
     private var bottomChromeClearance: CGFloat {
         let showsPathBar = !store.directoryPath.isEmpty && BrowseBreadcrumbBarMetrics
-            .isShown(browseViewModeRaw: viewModeRaw, isSplitViewDetail: isSplitViewDetail)
+            .isShown(browseViewModeRaw: viewModeRaw)
         return (showsPathBar ? BrowseBreadcrumbBarMetrics.contentClearance + bottomSafeInset : 0)
             + (isUploadBarVisible ? uploadBarHeight + UploadBarChrome.gap : 0)
     }

@@ -63,7 +63,7 @@
             let columns = BrowseTableColumns(width: width)
             Table(of: FileItem.self, selection: $selection, sortOrder: sortOrder) {
                 TableColumn(L10n.Sort.name, value: \.name) { item in
-                    MacBrowseNameCell(
+                    BrowseNameCell(
                         item: item,
                         title: isPersonalSpace(item) ? L10n.Browse.myFiles : item.name,
                         glyph: isPersonalSpace(item) ? IconKit.person : IconKit.folderFill,
@@ -82,28 +82,16 @@
                 }
                 .width(min: BrowseTableMetrics.nameColumnCompactWidth)
                 if columns.showsDate {
-                    TableColumn(L10n.Sort.dateModified, value: \.dateModified) { item in
-                        secondaryText(isPersonalSpace(item) || !item.hasKnownDate
-                            ? L10n.Browse.noValue
-                            : dateFormat.tableString(from: item.dateModified, now: .now))
-                            .opacity(opacity(for: item))
-                    }
-                    .width(BrowseTableMetrics.dateColumnWidth)
+                    TableColumn(L10n.Sort.dateModified, value: \.dateModified) { detail(.date, $0) }
+                        .width(BrowseTableMetrics.dateColumnWidth)
                 }
                 if columns.showsSize {
-                    TableColumn(L10n.Sort.size, value: \.size) { item in
-                        secondaryText(FileSizeFormat.string(for: item, folderSize: folderSizes[item.id]))
-                            .monospacedDigit()
-                            .opacity(opacity(for: item))
-                    }
-                    .width(BrowseTableMetrics.sizeColumnWidth)
+                    TableColumn(L10n.Sort.size, value: \.size) { detail(.size, $0) }
+                        .width(BrowseTableMetrics.sizeColumnWidth)
                 }
                 if columns.showsKind {
-                    TableColumn(L10n.Sort.kind, value: \.kind) { item in
-                        secondaryText(item.isDirectory ? L10n.FileInfo.navigationTitleFolder : item.kind.uppercased())
-                            .opacity(opacity(for: item))
-                    }
-                    .width(BrowseTableMetrics.kindColumnWidth)
+                    TableColumn(L10n.Sort.kind, value: \.kind) { detail(.kind, $0) }
+                        .width(BrowseTableMetrics.kindColumnWidth)
                 }
             } rows: {
                 if let personalSpace {
@@ -241,10 +229,15 @@
             id.flatMap { items[id: $0] }
         }
 
-        private func secondaryText(_ text: String) -> some View {
-            Text(text)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
+        private func detail(_ column: BrowseColumn, _ item: FileItem) -> some View {
+            BrowseDetailCell(
+                column: column,
+                item: item,
+                isPersonalSpace: isPersonalSpace(item),
+                folderSize: folderSizes[item.id],
+                dateFormat: dateFormat
+            )
+            .opacity(opacity(for: item))
         }
 
         /// The store owns the sort; the table only renders it and reports header clicks.

@@ -45,7 +45,7 @@ struct SplitDetailBreadcrumb: View {
     @AppStorage(AppStorageKeys.browseViewMode) private var browseViewModeRaw = FileListViewMode.list.rawValue
 
     private var directoryPath: String? {
-        guard BrowseBreadcrumbBarMetrics.isShown(browseViewModeRaw: browseViewModeRaw, isSplitViewDetail: true) else {
+        guard BrowseBreadcrumbBarMetrics.isShown(browseViewModeRaw: browseViewModeRaw) else {
             return nil
         }
         return store.splitBreadcrumbPath

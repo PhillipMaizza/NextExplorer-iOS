@@ -11,13 +11,13 @@ import SwiftUI
 /// the preview cover. One reducer state drives both, so each presentation is bound only while its
 /// surface is the one on screen.
 struct BrowseActionSheets: ViewModifier {
-    @Dependency(\.date) private var date
     @Bindable var store: StoreOf<BrowseFeature>
     let isInPreview: Bool
     @Binding var shareTarget: FileItem?
     /// From the folder picker appearing until its sheet has fully closed.
     @Binding var isDestinationPickerOnScreen: Bool
     @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
+    @Environment(\.isRegularLayout) private var isRegularLayout
     #if os(iOS)
         @State private var versions = VersionsModel()
     #endif
@@ -224,22 +224,9 @@ struct BrowseActionSheets: ViewModifier {
     }
 
     private func shareSheet(_ item: FileItem) -> some View {
-        CreateShareLinkSheet(
-            store: Store(
-                initialState: CreateShareLinkFeature.State(
-                    serverURL: store.serverURL,
-                    itemName: item.name,
-                    itemPath: item.path,
-                    isDirectory: item.isDirectory,
-                    isWritable: store.state.isWritable(item),
-                    shouldCheckWritability: item.isDirectory || item.path != store.state.directoryPath,
-                    now: date.now
-                )
-            ) {
-                CreateShareLinkFeature()
-            },
-            onViewShares: { store.send(isInPreview ? .goToSharedTabFromPreview : .delegate(.goToSharedTab)) }
-        )
+        BrowseShareLinkSheet(store: store, item: item) {
+            store.send(isInPreview ? .goToSharedTabFromPreview : .delegate(.goToSharedTab))
+        }
     }
 
     /// The button closures own dismissal (they clear `transferConflict`); the no op setter
@@ -255,7 +242,7 @@ struct BrowseActionSheets: ViewModifier {
 
     private var infoBinding: Binding<BrowseInfoSheetPhase?> {
         Binding(
-            get: { isFrontmost ? BrowseInfoSheetPhase(store: store) : nil },
+            get: { isFrontmost && !(isRegularLayout && !isInPreview) ? BrowseInfoSheetPhase(store: store) : nil },
             set: {
                 if $0 == nil {
                     store.send(.infoDismissed)

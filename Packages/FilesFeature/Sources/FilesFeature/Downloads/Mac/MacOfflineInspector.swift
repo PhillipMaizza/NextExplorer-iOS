@@ -9,11 +9,11 @@ import SwiftUI
     import Localization
 
     extension EnvironmentValues {
-        @Entry var macOfflineSelection: Binding<Set<MacOfflineTableRow.ID>>?
+        @Entry var macOfflineSelection: Binding<Set<OfflineTableRow.ID>>?
     }
 
     struct MacOfflineInspector: View {
-        let row: MacOfflineTableRow
+        let row: OfflineTableRow
         let serverURL: URL
         let onOpen: () -> Void
         let onRemove: () -> Void
@@ -53,7 +53,7 @@ import SwiftUI
 
         private var location: String {
             switch row {
-            case let .pinned(usage): MacInspectorLocation.trail(parent: usage.parentPath)
+            case let .pinned(usage): InspectorLocation.trail(parent: usage.parentPath)
             case .saved: L10n.Offline.sectionSavedEarlier
             }
         }
@@ -129,11 +129,11 @@ import SwiftUI
         let pinned: [OfflinePinnedRootUsage]
         let onPreview: (LocalDownload) -> Void
 
-        @State private var selection: Set<MacOfflineTableRow.ID> = []
+        @State private var selection: Set<OfflineTableRow.ID> = []
 
-        private var row: MacOfflineTableRow? {
+        private var row: OfflineTableRow? {
             guard selection.count == 1, let id = selection.first else { return nil }
-            let rows = pinned.map(MacOfflineTableRow.pinned) + store.displayedDownloads.map(MacOfflineTableRow.saved)
+            let rows = pinned.map(OfflineTableRow.pinned) + store.displayedDownloads.map(OfflineTableRow.saved)
             return rows.first { $0.id == id }
         }
 
@@ -154,18 +154,18 @@ import SwiftUI
                 }
         }
 
-        private func isOpen(_ row: MacOfflineTableRow?) -> Bool {
+        private func isOpen(_ row: OfflineTableRow?) -> Bool {
             row != nil && store.serverURL != nil && store.path.isEmpty && store.previewHost == nil
         }
 
-        private func open(_ row: MacOfflineTableRow) {
+        private func open(_ row: OfflineTableRow) {
             switch row {
             case let .pinned(usage): store.send(.pinnedItemTapped(usage.root))
             case let .saved(download): onPreview(download)
             }
         }
 
-        private func remove(_ row: MacOfflineTableRow) {
+        private func remove(_ row: OfflineTableRow) {
             switch row {
             case let .pinned(usage):
                 offlineStore.send(.removeSelectionTapped(paths: [usage.root.path]), animation: DSMotion.listDiff)
@@ -177,15 +177,15 @@ import SwiftUI
 
     private enum PreviewFixture {
         static let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
-        static let folder = MacOfflineTableRow.pinned(OfflinePinnedRootUsage(
+        static let folder = OfflineTableRow.pinned(OfflinePinnedRootUsage(
             root: OfflinePinnedRoot(path: "Team Library", isDirectory: true),
             sizeBytes: 16_800_000
         ))
-        static let file = MacOfflineTableRow.pinned(OfflinePinnedRootUsage(
+        static let file = OfflineTableRow.pinned(OfflinePinnedRootUsage(
             root: OfflinePinnedRoot(path: "Documents/Welcome.pdf", isDirectory: false),
             sizeBytes: 184_000
         ))
-        static let saved = MacOfflineTableRow.saved(LocalDownload(
+        static let saved = OfflineTableRow.saved(LocalDownload(
             url: URL(fileURLWithPath: "/nonexistent/report.pdf"),
             fileName: "report.pdf",
             size: 2_400_000,
@@ -193,7 +193,7 @@ import SwiftUI
         ))
 
         @MainActor
-        static func inspector(_ row: MacOfflineTableRow) -> some View {
+        static func inspector(_ row: OfflineTableRow) -> some View {
             MacOfflineInspector(row: row, serverURL: serverURL, onOpen: {}, onRemove: {}, onClose: {})
                 .frame(width: MacInspectorMetrics.width, height: MacPeekMetrics.previewHeight)
                 .background(Color.macCard)

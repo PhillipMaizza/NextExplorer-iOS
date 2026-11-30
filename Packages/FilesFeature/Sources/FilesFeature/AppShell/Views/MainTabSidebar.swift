@@ -50,6 +50,9 @@ struct MainTabSidebar: View {
                 .listStyle(.sidebar)
                 .scrollContentBackground(.hidden)
                 .environment(\.defaultMinListRowHeight, .zero)
+            #if os(iOS)
+                .contentMargins(.top, .zero, for: .scrollContent)
+            #endif
             sidebarFooter
         }
         .macChromeBackground()

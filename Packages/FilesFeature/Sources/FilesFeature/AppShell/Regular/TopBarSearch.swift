@@ -1,3 +1,4 @@
+import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import Localization
@@ -17,10 +18,14 @@ private enum Metrics {
 struct TopBarSearch: View {
     let text: Binding<String>?
     var prompt = L10n.Spotlight.placeholder
+    var onDismiss: (() -> Void)?
     let openSpotlight: () -> Void
 
     @FocusState private var isFocused: Bool
     @State private var typedText = ""
+    #if os(iOS)
+        @Shared(.inMemory(SearchFocusRequest.key)) private var searchFocusRequests = 0
+    #endif
 
     var body: some View {
         Group {
@@ -43,6 +48,13 @@ struct TopBarSearch: View {
             }
         }
         .focusedSceneValue(\.focusSearchField, text == nil ? nil : FocusSearchAction { isFocused = true })
+        #if os(iOS)
+            .onChange(of: searchFocusRequests) {
+                if text != nil {
+                    isFocused = true
+                }
+            }
+        #endif
     }
 
     private func field(_ text: Binding<String>) -> some View {
@@ -92,14 +104,25 @@ struct TopBarSearch: View {
         }
         .animation(DSMotion.quickFade, value: text.wrappedValue.isEmpty)
         .animation(DSMotion.quickFade, value: isFocused)
+        .onAppear {
+            if onDismiss != nil {
+                isFocused = true
+            }
+        }
+        .onChange(of: isFocused) { _, focused in
+            if !focused, text.wrappedValue.isEmpty {
+                onDismiss?()
+            }
+        }
     }
 
     @ViewBuilder
     private func trailing(_ text: Binding<String>) -> some View {
-        if !text.wrappedValue.isEmpty {
+        if !text.wrappedValue.isEmpty || onDismiss != nil {
             Button {
                 typedText = ""
                 text.wrappedValue = ""
+                onDismiss?()
             } label: {
                 IconKit.closeCircle
                     .foregroundStyle(Color.macChromeSecondary)

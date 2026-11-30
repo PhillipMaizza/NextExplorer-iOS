@@ -21,12 +21,15 @@ struct BrowseTabView: View {
         }
         .platformAccentTint()
         .instantPushOnMac(depth: store.path.count)
+        #if os(iOS)
+            .modifier(PadBrowseInspector(store: store))
+        #endif
         #if os(macOS)
-            .transformPreference(MacEmptyGuideKey.self) { guide in
-                if !isRootVisible {
-                    guide = nil
-                }
+        .transformPreference(MacEmptyGuideKey.self) { guide in
+            if !isRootVisible {
+                guide = nil
             }
+        }
         #endif
     }
 

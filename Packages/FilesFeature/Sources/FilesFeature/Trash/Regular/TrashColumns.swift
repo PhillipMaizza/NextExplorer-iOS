@@ -8,16 +8,15 @@ enum TrashColumnMetrics {
         static let nameColumnMinWidth: CGFloat = 160
         static let removedColumnWidth: CGFloat = 130
         static let locationColumnMinWidth: CGFloat = 110
-        static let columnSpacing = DSTableMetrics.columnSpacing
     #else
         static let nameColumnMinWidth: CGFloat = 240
         static let removedColumnWidth: CGFloat = 190
         static let locationColumnMinWidth: CGFloat = 160
-        static let columnSpacing = RegularTableMetrics.columnSpacing
     #endif
     static let deletedByColumnWidth: CGFloat = 100
     static let dateColumnWidth: CGFloat = 116
     static let sizeColumnWidth: CGFloat = 70
+    static let columnSpacing = RegularTableMetrics.columnSpacing
     static let unavailableOpacity: Double = .opacityHalf
 }
 

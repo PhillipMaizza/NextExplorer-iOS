@@ -15,11 +15,6 @@
         @Binding var isPeeking: Bool
         @ViewBuilder let fileActions: (FileItem) -> FileActions
 
-        /// The table row standing in for My Files; its id is the `personal` path it opens.
-        private static var personalSpaceItem: FileItem {
-            FileItem(name: PersonalSpace.rootPath, path: "", dateModified: .distantPast, size: 0, kind: "directory")
-        }
-
         var body: some View {
             if store.isShowingElsewhereResults {
                 MacElsewhereResults(store: store, fileActions: hitActions)
@@ -30,12 +25,7 @@
             } else {
                 VStack(spacing: 0) {
                     table
-                    BrowseOfflineFooter(
-                        dataSource: store.dataSource,
-                        onServerProblemRetry: store.listingFailure?.shouldKeepSavedCopy == true
-                            ? { store.send(.refreshButtonTapped) }
-                            : nil
-                    )
+                    BrowseOfflineFooter(store: store)
                 }
                 .transition(.opacity)
             }
@@ -120,7 +110,7 @@
                 renamingItemID: store.shouldRenameInTable ? store.renameSheetItem?.id : nil,
                 onRenameCommit: { store.send(.renameConfirmed($0)) },
                 onRenameCancel: { store.send(.renameCancelled) },
-                personalSpace: store.shouldShowPersonalSpace ? Self.personalSpaceItem : nil,
+                personalSpace: store.shouldShowPersonalSpace ? .personalSpaceRow : nil,
                 onOpenPersonalSpace: { store.send(.personalSpaceTapped) },
                 isPeeking: isPeeking,
                 onPeek: { isPeeking = true },

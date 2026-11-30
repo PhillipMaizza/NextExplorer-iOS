@@ -1,0 +1,70 @@
+import DesignSystem
+import Localization
+import SwiftUI
+
+extension View {
+    func paneSearch(_ text: Binding<String>?, prompt: String = L10n.Spotlight.placeholder) -> some View {
+        #if os(macOS)
+            focusedSceneValue(\.topBarSearchText, text)
+        #else
+            modifier(PaneSearch(text: text, prompt: prompt))
+        #endif
+    }
+}
+
+#if os(iOS)
+    private enum Metrics {
+        static let maxWidth: CGFloat = 280
+        static let minWidth: CGFloat = 180
+        static let paneShare: CGFloat = 0.4
+    }
+
+    private struct PaneSearch: ViewModifier {
+        let text: Binding<String>?
+        let prompt: String
+        @Environment(\.isRegularLayout) private var isRegularLayout
+        @State private var isExpanded = false
+        @State private var paneWidth: CGFloat = .zero
+
+        private var fieldWidth: CGFloat {
+            min(Metrics.maxWidth, max(Metrics.minWidth, paneWidth * Metrics.paneShare))
+        }
+
+        private func field(_ text: Binding<String>) -> some View {
+            TopBarSearch(text: text, prompt: prompt, onDismiss: { setExpanded(false) }) {}
+                .frame(width: fieldWidth)
+        }
+
+        private var button: some View {
+            Button { setExpanded(true) } label: {
+                Label { Text(L10n.Common.search) } icon: { IconKit.macToolbarSearch }
+            }
+            .tint(Color.macChromeText)
+        }
+
+        private func setExpanded(_ expanded: Bool) {
+            withAnimation(DSMotion.controlMorph) { isExpanded = expanded }
+        }
+
+        func body(content: Content) -> some View {
+            content
+                .onGeometryChange(for: CGFloat.self, of: \.size.width) { paneWidth = $0 }
+                .toolbar {
+                    if isRegularLayout, let text {
+                        if isExpanded || !text.wrappedValue.isEmpty {
+                            if #available(iOS 26.0, *) {
+                                ToolbarSpacer(.fixed, placement: .topBarTrailing)
+                                ToolbarItem(placement: .topBarTrailing) { field(text) }
+                                    .sharedBackgroundVisibility(.hidden)
+                            } else {
+                                ToolbarItem(placement: .topBarTrailing) { field(text) }
+                            }
+                        } else {
+                            PadToolbarSpacer()
+                            ToolbarItem(placement: .topBarTrailing) { button }
+                        }
+                    }
+                }
+        }
+    }
+#endif

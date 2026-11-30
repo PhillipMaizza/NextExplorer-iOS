@@ -14,22 +14,23 @@ extension View {
     func instantPushOnMac(depth: Int) -> some View {
         #if os(macOS)
             transaction(value: depth) { $0.disablesAnimations = true }
-                .environment(\.macStackDepth, depth)
+                .environment(\.stackDepth, depth)
         #else
-            self
+            environment(\.stackDepth, depth)
         #endif
     }
 }
 
+extension EnvironmentValues {
+    @Entry var stackDepth = 0
+}
+
 #if os(macOS)
-    extension EnvironmentValues {
-        @Entry var macStackDepth = 0
-    }
 
     private struct FocusWhenOnTop: ViewModifier {
         let isFocused: FocusState<Bool>.Binding
 
-        @Environment(\.macStackDepth) private var stackDepth
+        @Environment(\.stackDepth) private var stackDepth
         @State private var ownDepth: Int?
 
         func body(content: Content) -> some View {

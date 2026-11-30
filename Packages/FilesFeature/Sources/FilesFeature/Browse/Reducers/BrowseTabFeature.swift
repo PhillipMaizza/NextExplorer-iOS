@@ -140,6 +140,7 @@ public struct BrowseTabFeature {
         case delete
         /// Selects every item, entering select mode first when it is not on.
         case selectAll
+        case closeInspector
     }
 
     @Dependency(\.continuousClock) var clock
@@ -231,6 +232,8 @@ public struct BrowseTabFeature {
                     // As the Select button: a folder with nothing to select stays out of select mode.
                     guard folder.canSelectItems else { return .none }
                     return .concatenate(Self.sendToVisibleFolder(state, .selectModeToggled), selectAll)
+                case .closeInspector:
+                    return Self.sendToVisibleFolder(state, .infoDismissed)
                 }
 
             case .newFolderInVisibleFolder:

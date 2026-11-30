@@ -20,6 +20,12 @@ private enum Constants {
     }
 }
 
+#if os(macOS)
+    private typealias OfflineTable = MacOfflineTableView
+#else
+    private typealias OfflineTable = OfflinePadTable
+#endif
+
 struct OfflineTabView: View {
     @Bindable var store: StoreOf<OfflineTabFeature>
     let offlineStore: StoreOf<OfflineManageFeature>
@@ -49,13 +55,7 @@ struct OfflineTabView: View {
         #endif
     }
 
-    private var isMacTable: Bool {
-        #if os(macOS)
-            true
-        #else
-            false
-        #endif
-    }
+    @Environment(\.isRegularLayout) private var isTable
 
     /// The pinned items to show: filtered by the search text and ordered like the downloads.
     private var displayedPinned: [OfflinePinnedRootUsage] {
@@ -205,26 +205,32 @@ struct OfflineTabView: View {
         )
     }
 
+    private var table: some View {
+        OfflineTable(
+            store: store,
+            offlineStore: offlineStore,
+            pinned: displayedPinned,
+            saved: store.displayedDownloads,
+            favorites: favorites,
+            onPreview: { previewedDownload = $0 }
+        )
+    }
+
     var body: some View {
         NavigationStack(path: $store.scope(state: \.path, action: \.path)) {
             Group {
-                if isMacTable {
-                    #if os(macOS)
-                        if listPhase == .loading {
+                if isTable {
+                    if listPhase == .loading {
+                        #if os(macOS)
                             BrowseDelayedSkeleton { MacBrowseTableSkeleton() }
-                        } else {
-                            MacOfflineTableView(
-                                store: store,
-                                offlineStore: offlineStore,
-                                pinned: displayedPinned,
-                                saved: store.displayedDownloads,
-                                favorites: favorites,
-                                onPreview: { previewedDownload = $0 }
-                            )
+                        #else
+                            DSSpinner()
+                        #endif
+                    } else {
+                        table
                             .backgroundGradient()
                             .transition(.opacity)
-                        }
-                    #endif
+                    }
                 } else if viewMode == .list {
                     listContent
                 } else {
@@ -237,7 +243,7 @@ struct OfflineTabView: View {
             // sees) visibly slides from that transient small frame to the real one.
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay {
-                if isMacTable {
+                if isTable {
                     stateOverlay
                 }
             }
@@ -245,9 +251,9 @@ struct OfflineTabView: View {
                 PinnedTitleSearchHeader(
                     title: L10n.Tab.offline,
                     selectionTitle: store.isSelecting ? L10n.Common.selectedCount(store.selectedCount) : nil,
-                    subtitle: isMacTable && listPhase == .empty ? nil : L10n.Offline.footnote,
+                    subtitle: isTable && listPhase == .empty ? nil : L10n.Offline.footnote,
                     searchText: $store.searchQuery.sending(\.searchQueryChanged),
-                    shouldFadeIntoContent: !isMacTable
+                    shouldFadeIntoContent: !isTable
                 )
             }
             .macOfflineInspector(store, offlineStore, pinned: displayedPinned) { previewedDownload = $0 }
@@ -257,14 +263,14 @@ struct OfflineTabView: View {
             // empty/error message is an overlay fed the list's pull to refresh drag so it
             // rubber bands with it. One animation crossfades the whole state change.
             .overlay {
-                if !isMacTable {
+                if !isTable {
                     stateOverlay
                 }
             }
             .animation(DSMotion.contentReveal, value: listPhase)
             .featureToast(error: store.actionErrorMessage)
-            // The Mac table selects and sorts natively (column headers), so the tab adds no toolbar there.
             #if os(iOS)
+                .toolbar(isTable ? .hidden : .automatic, for: .navigationBar)
                 .toolbar {
                     selectSortToolbar(
                         isSelecting: store.isSelecting,
@@ -384,9 +390,11 @@ struct OfflineTabView: View {
                         Task { @MainActor in offlineStore.send(.onAppear) }
                     }
                 }
+                .paneContentInset()
         } destination: { pushed in
             BrowseContentView(store: pushed)
         }
         .tint(Color.accent)
+        .instantPushOnMac(depth: store.path.count)
     }
 }

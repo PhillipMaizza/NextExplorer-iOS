@@ -1,18 +1,24 @@
-#if os(iOS)
-    import DesignSystem
-    import SwiftUI
+import DesignSystem
+import SwiftUI
 
-    enum RegularTableMetrics {
+enum RegularTableMetrics {
+    #if os(macOS)
+        static let columnSpacing = DSTableMetrics.columnSpacing
+    #else
         static let columnSpacing: CGFloat = .space24
-        static let rowInset: CGFloat = .space8
-    }
+    #endif
+    static let rowInset: CGFloat = .space8
+}
 
+#if os(iOS)
     private enum Metrics {
         static let columnSpacing = RegularTableMetrics.columnSpacing
         static let rowInset = RegularTableMetrics.rowInset
         static let headerHeight: CGFloat = .size40
+        static let rowHeight: CGFloat = .size64
         static let dividerHeight: CGFloat = .space16
         static let sortGlyph: CGFloat = .iconXSmall
+        static let selectionIndicator: CGFloat = .size20
         static let rowShape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
     }
 
@@ -85,6 +91,8 @@
         var sortedColumn: Column?
         var isAscending = true
         var onSort: (Column) -> Void = { _ in }
+        var onMove: ((IndexSet, Int) -> Void)?
+        var selectedIDs: Set<Item.ID>?
         let onOpen: (Item) -> Void
         @ViewBuilder let cell: (Column, Item) -> Cell
         @ViewBuilder let menu: (Item) -> Menu
@@ -98,15 +106,24 @@
             List {
                 ForEach(items) { item in
                     Button { onOpen(item) } label: {
-                        layout {
-                            ForEach(columns) { column in
-                                cell(column.id, item)
-                                    .lineLimit(1)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
+                        HStack(spacing: Metrics.columnSpacing / 2) {
+                            if let selectedIDs {
+                                DSSelectionIndicator(
+                                    isSelected: selectedIDs.contains(item.id),
+                                    size: Metrics.selectionIndicator
+                                )
+                                .transition(.move(edge: .leading).combined(with: .opacity))
+                            }
+                            layout {
+                                ForEach(columns) { column in
+                                    cell(column.id, item)
+                                        .lineLimit(1)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                }
                             }
                         }
                         .type(.body2(.regular))
-                        .frame(minHeight: BoardTableMetrics.rowHeight)
+                        .frame(minHeight: Metrics.rowHeight)
                         .padding(.horizontal, Metrics.rowInset)
                         .contentShape(Metrics.rowShape)
                     }
@@ -117,16 +134,41 @@
                     .listRowBackground(Color.clear)
                     .listRowSeparatorTint(Color.macLine)
                     .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] + Metrics.rowInset }
+                    .alignmentGuide(.listRowSeparatorTrailing) { $0[.trailing] - Metrics.rowInset }
                 }
+                .onMove(perform: onMove)
             }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
             .tint(Color.macChromeText)
             .environment(\.defaultMinListRowHeight, .zero)
-            .safeAreaInset(edge: .top, spacing: .zero) { header }
+            .safeAreaInset(edge: .top, spacing: .zero) {
+                if !items.isEmpty {
+                    header
+                }
+            }
         }
 
         private var header: some View {
+            HStack(spacing: Metrics.columnSpacing / 2) {
+                if selectedIDs != nil {
+                    Color.clear
+                        .frame(width: Metrics.selectionIndicator)
+                }
+                headerColumns
+            }
+            .padding(.horizontal, Metrics.rowInset)
+            .frame(height: Metrics.headerHeight)
+            .overlay(alignment: .bottom) {
+                Rectangle()
+                    .fill(Color.macLine)
+                    .frame(height: .borderWidthHairline)
+                    .padding(.horizontal, Metrics.rowInset)
+            }
+            .background(Color.macCard)
+        }
+
+        private var headerColumns: some View {
             layout {
                 ForEach(Array(columns.enumerated()), id: \.element.id) { index, column in
                     headerCell(column)
@@ -141,14 +183,6 @@
                         }
                 }
             }
-            .padding(.horizontal, Metrics.rowInset)
-            .frame(height: Metrics.headerHeight)
-            .overlay(alignment: .bottom) {
-                Rectangle()
-                    .fill(Color.macLine)
-                    .frame(height: .borderWidthHairline)
-            }
-            .background(Color.macCard)
         }
 
         @ViewBuilder
@@ -208,6 +242,7 @@
         PreviewRow(id: 3, name: "Archive 2019.zip", place: "Volume unavailable", size: "83,9 MB"),
     ]
 
+    @MainActor
     private func previewTable(rows: [PreviewRow], isAscending: Bool) -> some View {
         RegularTable(
             items: rows,

@@ -1,60 +1,75 @@
-#if os(macOS)
-    import ComposableArchitecture
-    import CoreModels
-    import DesignSystem
-    import SwiftUI
+import ComposableArchitecture
+import CoreModels
+import DesignSystem
+import SwiftUI
 
-    struct MacBrowsePanels: ViewModifier {
-        let store: StoreOf<BrowseFeature>
-        @Binding var isPeeking: Bool
-        @Binding var shareTarget: FileItem?
-        @Binding var toastMessage: DSToastMessage?
-        let onOpen: (FileItem) -> Void
+struct MacBrowsePanels: ViewModifier {
+    let store: StoreOf<BrowseFeature>
+    @Binding var isPeeking: Bool
+    @Binding var shareTarget: FileItem?
+    @Binding var toastMessage: DSToastMessage?
+    let onOpen: (FileItem) -> Void
 
-        @State private var versions = VersionsModel()
+    @State private var versions = VersionsModel()
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
-        func body(content: Content) -> some View {
+    func body(content: Content) -> some View {
+        if isRegularLayout {
+            panels(content)
+        } else {
             content
-                .modifier(MacBrowseInspector(
-                    screen: store,
-                    versions: versions,
-                    onOpen: onOpen,
-                    onShare: { shareTarget = $0 },
-                    more: moreMenu
-                ))
-                .modifier(MacPeekOverlay(
-                    store: store,
-                    isPeeking: $isPeeking,
-                    onOpen: onOpen,
-                    onShare: { shareTarget = $0 },
-                    more: moreMenu
-                ))
-                .modifier(MacVersionsDialogs(model: versions))
-                .environment(versions)
-                .task(id: versionsTarget?.id) {
-                    guard let item = versionsTarget else { return }
-                    versions.onFilesChanged = { store.send(.refreshButtonTapped) }
-                    versions.onMenuFailure = { toastMessage = .failure($0) }
-                    await versions.load(
-                        item: item,
-                        serverURL: store.serverURL,
-                        account: store.cacheScope,
-                        settle: MacInspectorMetrics.followDelay
-                    )
-                }
         }
+    }
 
-        private var versionsTarget: FileItem? {
-            if let item = store.infoItem {
-                return item.isDirectory ? nil : item
+    private func panels(_ content: Content) -> some View {
+        content
+            .modifier(MacBrowseInspector(
+                screen: store,
+                versions: versions,
+                onOpen: onOpen,
+                onShare: { shareTarget = $0 },
+                more: moreMenu
+            ))
+        #if os(macOS)
+            .modifier(MacPeekOverlay(
+                store: store,
+                isPeeking: $isPeeking,
+                onOpen: onOpen,
+                onShare: { shareTarget = $0 },
+                more: moreMenu
+            ))
+            .modifier(MacVersionsDialogs(model: versions))
+        #else
+            .modifier(VersionsDialogs(model: versions))
+        #endif
+            .environment(versions)
+            .task(id: versionsTarget?.id) {
+                guard let item = versionsTarget else { return }
+                versions.onFilesChanged = { store.send(.refreshButtonTapped) }
+                versions.onMenuFailure = { toastMessage = .failure($0) }
+                await versions.load(
+                    item: item,
+                    serverURL: store.serverURL,
+                    account: store.cacheScope,
+                    settle: MacInspectorMetrics.followDelay
+                )
             }
+    }
+
+    private var versionsTarget: FileItem? {
+        if let item = store.infoItem {
+            return item.isDirectory ? nil : item
+        }
+        #if os(macOS)
             let selected = store.state.selectedItems
             guard selected.count == 1, let item = selected.first, !item.isDirectory else { return nil }
             return item
-        }
-
-        private func moreMenu(for item: FileItem) -> some View {
-            MacInspectorMoreMenu(store: store, item: item) { toastMessage = .failure($0) }
-        }
+        #else
+            return nil
+        #endif
     }
-#endif
+
+    private func moreMenu(for item: FileItem) -> some View {
+        MacInspectorMoreMenu(store: store, item: item) { toastMessage = .failure($0) }
+    }
+}

@@ -52,6 +52,7 @@ struct PinnedTitleSearchHeader<Accessory: View>: View {
         @State private var isOnScreen = false
     #endif
     @Environment(\.areSelectionIndicatorsShown) private var areSelectionIndicatorsShown
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     #if os(iOS)
         /// The selection count is up on the screen on show: the moment slide to select can be tried.
@@ -66,42 +67,48 @@ struct PinnedTitleSearchHeader<Accessory: View>: View {
     }
 
     var body: some View {
-        #if os(macOS)
-            VStack(alignment: .leading, spacing: 0) {
-                PaneHeader(
-                    title: shownTitle,
-                    subtitle: subtitle,
-                    crumbs: crumbs,
-                    onCrumbTapped: onCrumbTapped,
-                    inset: PaneInset.sectionHeader,
-                    bottom: PaneInset.listGap
-                )
-                accessory()
-            }
-            .frame(maxWidth: .infinity)
-            .background(Color.macCard)
-            .overlay(alignment: .bottom) {
-                if isSearchPending {
-                    ProgressView()
-                        .progressViewStyle(.linear)
-                        .controlSize(.small)
-                        .tint(Color.accent)
-                        .accessibilityLabel(L10n.Common.loading)
-                        .allowsHitTesting(false)
-                }
-            }
-            .focusedSceneValue(\.topBarSearchText, shouldShowSearchField ? $searchText : nil)
-        #else
-            header
-                .onAppear { isOnScreen = true }
-                .onDisappear { isOnScreen = false }
-                // ⌘F from a keyboard focuses the field of the screen on show.
-                .onChange(of: searchFocusRequests) {
-                    if isOnScreen, shouldShowSearchField {
-                        isFocused = true
+        if isRegularLayout {
+            regularHeader
+        } else {
+            #if os(iOS)
+                header
+                    .onAppear { isOnScreen = true }
+                    .onDisappear { isOnScreen = false }
+                    // ⌘F from a keyboard focuses the field of the screen on show.
+                    .onChange(of: searchFocusRequests) {
+                        if isOnScreen, shouldShowSearchField {
+                            isFocused = true
+                        }
                     }
-                }
-        #endif
+            #endif
+        }
+    }
+
+    private var regularHeader: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            PaneHeader(
+                title: shownTitle,
+                subtitle: subtitle,
+                crumbs: crumbs,
+                onCrumbTapped: onCrumbTapped,
+                inset: PaneInset.sectionHeader,
+                bottom: PaneInset.listGap
+            )
+            accessory()
+        }
+        .frame(maxWidth: .infinity)
+        .background(Color.macCard)
+        .overlay(alignment: .bottom) {
+            if isSearchPending {
+                ProgressView()
+                    .progressViewStyle(.linear)
+                    .controlSize(.small)
+                    .tint(Color.accent)
+                    .accessibilityLabel(L10n.Common.loading)
+                    .allowsHitTesting(false)
+            }
+        }
+        .paneSearch(shouldShowSearchField ? $searchText : nil)
     }
 
     private var header: some View {

@@ -72,9 +72,9 @@ struct SharedView: View {
     @ViewBuilder
     private var stack: some View {
         if let folders {
-            SharedFolderStack(store: folders) { page }
+            SharedFolderStack(store: folders) { page.paneContentInset() }
         } else {
-            NavigationStack { page }
+            NavigationStack { page.paneContentInset() }
         }
     }
 
@@ -122,7 +122,7 @@ struct SharedView: View {
                 }
             }
         #endif
-            .focusedSceneValue(\.topBarSearchText, $store.searchQuery.sending(\.searchQueryChanged))
+            .paneSearch($store.searchQuery.sending(\.searchQueryChanged), prompt: L10n.Shared.searchPrompt)
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if case let .cached(fetchedAt) = store.dataSources[store.segment] ?? .live {
                     DSInfoCard(L10n.Browse.offlineBannerDetail(OfflineRelativeTime.string(from: fetchedAt)))

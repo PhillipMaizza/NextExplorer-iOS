@@ -16,6 +16,7 @@ extension View {
         tableStyle(.inset)
             .tableColumnHeaders(showsHeaders ? .visible : .hidden)
             .scrollContentBackground(.hidden)
+            .type(.body2(.regular))
         #if os(macOS)
             .alternatingRowBackgrounds(.disabled)
         #else

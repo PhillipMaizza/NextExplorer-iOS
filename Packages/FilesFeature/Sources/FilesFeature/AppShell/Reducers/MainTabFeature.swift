@@ -323,14 +323,16 @@ public struct MainTabFeature {
                     case .browse: return .send(.browse(.goBack))
                     case .favorites: return .send(.favorites(.goBack))
                     case .trash: return Self.trashFolderUp(state)
-                    case .shared, .downloads, .settings: return .none
+                    case .downloads: return .send(.downloads(.goBack))
+                    case .shared, .settings: return .none
                     }
 
                 case .forwardRequested:
                     switch state.selectedTab {
                     case .browse: return .send(.browse(.goForward))
                     case .favorites: return .send(.favorites(.goForward))
-                    case .shared, .downloads, .settings, .trash: return .none
+                    case .downloads: return .send(.downloads(.goForward))
+                    case .shared, .settings, .trash: return .none
                     }
 
                 case .goToFolderPrompted:
@@ -384,7 +386,8 @@ public struct MainTabFeature {
                     case .browse: return .send(.browse(.goToEnclosingFolder))
                     case .favorites: return .send(.favorites(.goToEnclosingFolder))
                     case .trash: return Self.trashFolderUp(state)
-                    case .shared, .downloads, .settings: return .none
+                    case .downloads: return .send(.downloads(.goBack))
+                    case .shared, .settings: return .none
                     }
 
                 case .sharedFilesArrived:
@@ -841,7 +844,8 @@ extension MainTabFeature.State {
         case .favorites: favorites.canGoBack
         case .trash: trash.folder != nil
         case .shared: sharedBrowse.canGoBack
-        case .downloads, .settings: false
+        case .downloads: downloads.canGoBack
+        case .settings: false
         }
     }
 
@@ -851,7 +855,8 @@ extension MainTabFeature.State {
         case .favorites: favorites.canGoBack
         case .trash: trash.folder != nil
         case .shared: sharedBrowse.canGoBack
-        case .downloads, .settings: false
+        case .downloads: downloads.canGoBack
+        case .settings: false
         }
     }
 
@@ -860,7 +865,8 @@ extension MainTabFeature.State {
         case .browse: browse.canGoForward
         case .favorites: favorites.canGoForward
         case .shared: sharedBrowse.canGoForward
-        case .downloads, .settings, .trash: false
+        case .downloads: downloads.canGoForward
+        case .settings, .trash: false
         }
     }
 }

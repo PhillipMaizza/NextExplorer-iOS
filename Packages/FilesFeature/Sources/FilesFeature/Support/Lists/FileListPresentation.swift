@@ -134,14 +134,13 @@ struct SelectableGridCell<Content: View, Menu: View>: View {
 }
 
 extension BrowseBreadcrumbBarMetrics {
-    /// On a Mac every Browse mode but grid is the table, which needs no breadcrumb bar: the
-    /// window already carries the back button and folder title. On iOS only the split view detail
-    /// (iPad, an open iPhone Duo) shows it: an iPhone relies on the back button's history menu.
-    static func isShown(browseViewModeRaw: String, isSplitViewDetail: Bool) -> Bool {
+    /// Every Browse mode but grid is the table, which needs no breadcrumb bar: the top bar carries
+    /// the back button and the pane header the path. An iPhone relies on the back button's history menu.
+    static func isShown(browseViewModeRaw: String) -> Bool {
         #if os(macOS)
             browseViewModeRaw == FileListViewMode.grid.rawValue
         #else
-            isSplitViewDetail
+            false
         #endif
     }
 }
