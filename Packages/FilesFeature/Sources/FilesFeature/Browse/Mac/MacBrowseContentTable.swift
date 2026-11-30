@@ -3,7 +3,6 @@
     import CoreModels
     import DesignSystem
     import Foundation
-    import Localization
     import SwiftUI
 
     /// Browse on the Mac: the sortable file table with the saved copy note under it (a table has

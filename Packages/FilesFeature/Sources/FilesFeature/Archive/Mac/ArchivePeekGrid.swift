@@ -1,7 +1,6 @@
 #if os(macOS)
     import CoreModels
     import DesignSystem
-    import Localization
     import SwiftUI
 
     struct ArchivePeekGrid: View {

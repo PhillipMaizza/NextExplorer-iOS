@@ -4,7 +4,6 @@
 import ComposableArchitecture
 import CoreModels
 import Dependencies
-import DesignSystem
 import FilesClient
 import FolderPickerFeature
 import Localization

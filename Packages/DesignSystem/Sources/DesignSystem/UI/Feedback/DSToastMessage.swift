@@ -1,4 +1,3 @@
-import CoreModels
 import SwiftUI
 
 /// A brief message overlaid at the bottom of the screen: either a self dismissing warning

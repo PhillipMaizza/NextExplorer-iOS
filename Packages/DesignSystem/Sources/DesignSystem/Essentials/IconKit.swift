@@ -18,7 +18,6 @@ public enum IconKit {
     public static let lock = Image("lock", bundle: .module).renderingMode(.template)
     public static let eye = Image("eye", bundle: .module).renderingMode(.template)
     public static let eyeSlash = Image("eyeSlash", bundle: .module).renderingMode(.template)
-    public static let eyeCircle = Image(systemName: "eye.circle")
     public static let person = Image(systemName: "person")
     public static let appearance = Image(systemName: "circle.lefthalf.filled")
     public static let logo = Image("logo", bundle: .module)
@@ -75,7 +74,6 @@ public enum IconKit {
     public static let help = Image(systemName: "questionmark.circle")
     public static let coffee = Image(systemName: "cup.and.saucer")
     public static let gearshape = Image(systemName: "gearshape")
-    public static let gearshapeFill = Image(systemName: "gearshape.fill")
     public static let paintbrush = Image(systemName: "paintbrush")
     // `.forward`, not `.right`: the semantic variant auto mirrors under a right to left layout
     // (Arabic) so disclosure and breadcrumb chevrons point into the content the correct way.
@@ -117,7 +115,6 @@ public enum IconKit {
     public static let radioSelected = Image(systemName: "largecircle.fill.circle")
     public static let tag = Image(systemName: "tag")
     public static let delete = Image("delete", bundle: .module).renderingMode(.template)
-    public static let deleteFill = Image(systemName: "trash.fill")
     /// Puts a trashed item back where it was deleted from.
     public static let restore = Image("restore", bundle: .module).renderingMode(.template)
     /// Puts a trashed item into a folder the user picks.
@@ -125,14 +122,12 @@ public enum IconKit {
     public static let time = Image("time", bundle: .module).renderingMode(.template)
     public static let rename = Image("rename", bundle: .module).renderingMode(.template)
     public static let sliders = Image("sliders", bundle: .module).renderingMode(.template)
-    public static let pencilCircle = Image(systemName: "pencil.circle")
     public static let haptics = Image(systemName: "waveform")
     /// Copies a file out of the app (Save to Device, Mac Download).
     public static let download = Image("download", bundle: .module).renderingMode(.template)
     /// Available Offline: one glyph for the badge beside a file, the actions, the pill and the empty
     /// state. Whether an item is offline shows in the label and the tint, never in a second glyph.
     public static let availableOffline = Image("availableOffline", bundle: .module).renderingMode(.template)
-    public static let availableOfflineFill = Image(systemName: "arrow.down.circle.fill")
     public static let upload = Image("upload", bundle: .module).renderingMode(.template)
     public static let uploadFill = Image(systemName: "arrow.up.circle.fill")
     public static let downloadFill = Image(systemName: "arrow.down.circle.fill")
@@ -172,7 +167,6 @@ public enum IconKit {
     public static let skipBack = Image(systemName: "gobackward.10")
     public static let skipForward = Image(systemName: "goforward.10")
     public static let filter = Image(systemName: "line.3.horizontal.decrease.circle")
-    public static let filterFill = Image(systemName: "line.3.horizontal.decrease.circle.fill")
     public static let film = Image(systemName: "film")
     /// What a file is, drawn on its page in a grid well when it has no picture of its own.
     public static let kindArchive = Image(systemName: "archivebox")
@@ -184,7 +178,6 @@ public enum IconKit {
     public static let music = Image(systemName: "music.note")
     public static let minus = Image(systemName: "minus")
     public static let removeCircle = Image(systemName: "minus.circle.fill")
-    public static let pinFill = Image(systemName: "pin.fill")
     public static let error = Image(systemName: "exclamationmark.circle")
     public static let errorFill = Image(systemName: "exclamationmark.circle.fill")
     public static let warningFill = Image(systemName: "exclamationmark.triangle.fill")

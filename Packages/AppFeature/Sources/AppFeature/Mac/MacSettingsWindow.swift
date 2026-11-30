@@ -1,6 +1,5 @@
 #if os(macOS)
     import ComposableArchitecture
-    import CoreModels
     import FilesFeature
     import SwiftUI
 

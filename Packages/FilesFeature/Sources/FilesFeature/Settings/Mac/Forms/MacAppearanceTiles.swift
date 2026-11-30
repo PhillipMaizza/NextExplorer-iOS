@@ -1,6 +1,5 @@
 #if os(macOS)
     import DesignSystem
-    import Localization
     import SwiftUI
 
     private enum Metrics {

@@ -14,7 +14,7 @@ public enum SafeFileName {
     public static func component(_ rawName: String, fallback: String = "file") -> String {
         // Normalise Windows style separators too: they're valid filename characters on
         // Apple platforms, so a `\` wouldn't be caught by `lastPathComponent` alone.
-        let normalized = rawName.replacingOccurrences(of: "\\", with: "/")
+        let normalized = rawName.replacingOccurrences(of: "\\", with: "/").replacingOccurrences(of: "\0", with: "")
         // `("/" as NSString).lastPathComponent` is `"/"`, not empty: guard it explicitly.
         let base = (normalized as NSString).lastPathComponent
         guard !base.isEmpty, base != ".", base != "..", base != "/" else { return fallback }

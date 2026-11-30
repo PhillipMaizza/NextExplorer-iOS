@@ -1,4 +1,3 @@
-import FilesClient
 import Localization
 
 /// What a pinned item's row says about keeping it current. One sync run covers every pinned item,

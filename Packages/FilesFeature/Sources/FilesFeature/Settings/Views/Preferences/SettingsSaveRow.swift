@@ -1,5 +1,4 @@
 import DesignSystem
-import FilesClient
 import SwiftUI
 
 /// The Save button of an admin form, with a Discard button beside it while there are unsaved

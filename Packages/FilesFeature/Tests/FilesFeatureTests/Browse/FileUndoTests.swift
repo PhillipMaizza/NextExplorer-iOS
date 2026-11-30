@@ -21,6 +21,10 @@ struct FileUndoTests {
     )
     private let now = MockDate.date.addingTimeInterval(100)
 
+    private enum AccessRuleSource {
+        static let access = "access"
+    }
+
     private func folder(_ name: String, in path: String) -> FileItem {
         FileItem(name: name, path: path, dateModified: MockDate.date, size: 0, kind: FileItem.directoryKind)
     }
@@ -47,9 +51,16 @@ struct FileUndoTests {
 
     /// The transfer and rename responses write the shared undo stack, so the fakes hold their answer
     /// until the test has asserted the send that started them.
-    @Test
-    func aDuplicateShowsInTheListingAtOnceAndUndoDeletesIt() async {
-        let misc = folder("Misc", in: TestFolder.docs)
+    @Test(arguments: [nil, AccessRuleSource.access])
+    func aDuplicateShowsInTheListingAtOnceAndUndoDeletesIt(sourceRule: String?) async {
+        let misc = FileItem(
+            name: "Misc",
+            path: TestFolder.docs,
+            dateModified: MockDate.date,
+            size: 0,
+            kind: FileItem.directoryKind,
+            readOnly: sourceRule
+        )
         var initial = state(TestFolder.docs, items: [misc])
         initial.selectedItemIDs = [misc.id]
         let copy = FileItem(

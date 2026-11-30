@@ -1,4 +1,3 @@
-import CoreModels
 import DesignSystem
 import SwiftUI
 
