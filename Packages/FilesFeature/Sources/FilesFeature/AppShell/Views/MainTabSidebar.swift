@@ -103,6 +103,7 @@ struct MainTabSidebar: View {
                 .safeAreaInset(edge: .bottom, spacing: 0) {
                     sidebarFooter
                 }
+                .ignoresSafeArea(.keyboard, edges: .bottom)
         #endif
     }
 
