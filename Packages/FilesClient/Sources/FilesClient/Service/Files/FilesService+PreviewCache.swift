@@ -41,10 +41,6 @@ extension FilesService {
 
     /// The already downloaded preview file for `item`, or `nil` when it isn't cached (or the
     /// cache entry is stale). Pure disk check, no network.
-    func cachedPreviewFileURL(item: FileItem) -> URL? {
-        cachedPreviewFileURL(item: item, scope: activeScope())
-    }
-
     private func cachedPreviewFileURL(item: FileItem, scope: String) -> URL? {
         let slot = previewCacheSlot(for: item, scope: scope)
         guard FileManager.default.fileExists(atPath: slot.fileURL.path),

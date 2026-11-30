@@ -190,10 +190,6 @@ private struct PreviewChrome: ViewModifier {
         #endif
     }
 
-    private var hasFileActions: Bool {
-        hasMenuOnlyActions || onShareLink != nil
-    }
-
     private var hasMenuOnlyActions: Bool {
         [onInfo, onRename, onMove, onCopy, onDownload, onDelete].contains { $0 != nil } || offlineAction != nil
     }
