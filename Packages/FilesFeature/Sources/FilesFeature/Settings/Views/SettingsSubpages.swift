@@ -203,6 +203,7 @@ struct SettingsSubpage<Content: View>: View {
             content
         }
         .scrollContentBackground(.hidden)
+        .settingsSectionSpacing()
         .backgroundGradient()
         .environment(\.isSettingsSubpage, true)
         .navigationTitle(title)
@@ -254,3 +255,23 @@ private extension StoreOf<SettingsFeature> {
         }
     }
 }
+
+extension View {
+    func settingsSectionSpacing() -> some View {
+        #if os(iOS)
+            modifier(SettingsSectionSpacing())
+        #else
+            self
+        #endif
+    }
+}
+
+#if os(iOS)
+    private struct SettingsSectionSpacing: ViewModifier {
+        @Environment(\.isRegularLayout) private var isRegularLayout
+
+        func body(content: Content) -> some View {
+            content.listSectionSpacing(isRegularLayout ? .custom(.space40) : .default)
+        }
+    }
+#endif

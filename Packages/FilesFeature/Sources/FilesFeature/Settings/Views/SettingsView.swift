@@ -133,6 +133,7 @@ struct SettingsView: View {
         }
         .groupedListRowVerticalPadding(Metrics.macRowVerticalPadding)
         .scrollContentBackground(.hidden)
+        .settingsSectionSpacing()
         .contentMargins(.bottom, Metrics.listBottomPadding, for: .scrollContent)
         .backgroundGradient()
         .dismissKeyboardOnTap()
