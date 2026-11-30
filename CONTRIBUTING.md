@@ -17,7 +17,7 @@ The backend contract is authoritative. Never invent an API shape, a limit or a v
 ## Proposing a change
 
 1. Open an issue first for anything non-trivial, so the direction is agreed before code is written. Bug reports and feature requests use the issue forms, which ask for what a fix needs: steps to reproduce, expected and observed behavior, app, system and server versions, and how the app reaches the server.
-2. Branch from `main`. Branches are named `feature/NXTIOS-short-slug` (for example `feature/NXTIOS-grid-spacing`). No bare descriptive branch names.
+2. Branch from `main`. Branches are named `feature/NXTIOS-1234-short-slug` (for example `feature/NXTIOS-0212-grid-spacing`), and commits read `NXTIOS-1234: what changed` with a body saying why. No bare descriptive branch names.
 3. Keep the change on the one working branch and open a pull request against `main` when it is ready. Describe what changed and why, and reference the issue.
 
 ## Architecture
@@ -81,7 +81,7 @@ Also:
 - Each test owns its state: a unique temporary directory or `UserDefaults` suite per test.
 - A test that fails only on CI has a race. Fix the race. Do not add a retry or a longer timeout.
 - Turn off password AutoFill on the simulator you run UI tests on, as CI does: `xcrun simctl spawn <udid> defaults write com.apple.WebUI AutoFillPasswords -bool NO`. Otherwise iOS offers to save the password after each sign in, in a sheet that takes the next tap (`LoginScreen.signIn` declines it when it does show).
-- UI tests in CI rerun a failed test once, on its own (`Scripts/ci-ui-tests.py`). A test that passes only on that rerun is flagged on the pull request as flaky: fix it like any other failure. UI tests run on `main`, from "Run workflow" on a branch, and on a pull request labelled `ui-tests` (from the next push after labelling).
+- UI tests in CI rerun a failed test once, on its own (`Scripts/ci-ui-tests.py`). A test that passes only on that rerun is flagged as flaky: fix it like any other failure. CI runs the UI tests nightly on `main` and from "Run workflow" on any branch, not on pull requests: a pull request carries a local run of both suites instead, with `Scripts/run-ui-tests.sh`.
 - When you edit a test file, remove its existing uses of the patterns above in the same change.
 - UI tests (`NextExplorerUITests`) drive a real app, so they wait on a condition with a timeout (`waitToAppear`, `waitToVanish`, `isFocused(within:)`, `waitUntil(_:on:)` in `UITestCase.swift`). They never sleep for a fixed time: the guard fails `Thread.sleep`, `usleep`, `Task.sleep`, a clock sleep and `asyncAfter` there too.
 
@@ -109,8 +109,8 @@ Helpers under `Scripts/`. Two drive localization; the others keep dependency pin
   xcodebuild test -workspace PackageTests.xcworkspace -scheme PackageTests -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
   xcodebuild test -workspace PackageTests.xcworkspace -scheme PackageTests -destination 'platform=macOS'
   ```
-  `bundle exec fastlane unit_tests` runs the first. The XCUITest suites run from the **NextExplorer** scheme (`fastlane ui_tests` on iOS; `-only-testing:NextExplorerUITests` with `-destination 'platform=macOS'` on the Mac, where only the `Mac*UITests` suites compile, which drives the real pointer and keyboard).
-- Lint as CI does (its Lint job gates `main`): `swiftformat . --lint` and `swiftlint`, with the versions CI pins (SwiftFormat 0.64.6, SwiftLint 0.65.1, pinned once in `.github/actions/install-lint-tools`) and the repo's `.swiftformat` and `.swiftlint.yml`. Imports are sorted, so a new import goes in its alphabetical slot. Lines stay within 120 columns: a call or declaration that does not fit puts each argument or parameter on its own line, indented one level, so run `swiftformat .` before committing. A scheduled format bot (`.github/workflows/format.yml`) opens a "Format Swift code" pull request for anything that slipped through.
+  `bundle exec fastlane unit_tests` runs the first. The XCUITest suites run from the **NextExplorer** scheme (`fastlane ui_tests` on iOS; `-only-testing:NextExplorerUITests` with `-destination 'platform=macOS'` on the Mac, where only the `Mac*UITests` suites compile, which drives the real pointer and keyboard). `Scripts/run-ui-tests.sh` runs both for a pull request (`ios` or `mac` for one).
+- Lint as CI does (its Build and test job lints every pull request): `swiftformat . --lint` and `swiftlint`, with the versions CI pins (SwiftFormat 0.64.6, SwiftLint 0.65.1, pinned once in `.github/actions/install-lint-tools`, each download checked against its SHA 256, so a version bump updates the hash too) and the repo's `.swiftformat` and `.swiftlint.yml`. Imports are sorted, so a new import goes in its alphabetical slot. Lines stay within 120 columns: a call or declaration that does not fit puts each argument or parameter on its own line, indented one level, so run `swiftformat .` before committing. A scheduled format bot (`.github/workflows/format.yml`) opens a "Format Swift code" pull request for anything that slipped through.
 - Confirm strings are localized, there are no magic numbers, and the app builds cleanly for both iOS and the Mac before opening the PR.
 
 ## Releasing
