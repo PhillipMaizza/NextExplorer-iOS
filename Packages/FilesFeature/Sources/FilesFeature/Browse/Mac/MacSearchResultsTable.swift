@@ -49,6 +49,7 @@
                         }
                     }
                     .macBoardTableCell()
+                    .macRowTag(result.id)
                 }
                 .width(min: MacBrowseTableMetrics.nameColumnMinWidth)
                 TableColumn(L10n.FileInfo.rowLocation, value: \.path) { result in
@@ -93,11 +94,10 @@
                     }
                 }
             }
-            .contextMenu(forSelectionType: SearchResultItem.ID.self, menu: { ids in
+            .macTableContextMenu(selection: selection, menu: { ids in
                 // Finder's search results menu: open the hit, show where it lives, copy its path.
                 if ids.count == 1, let result = results.first(where: { $0.id == ids.first }) {
                     fileActions(result)
-                        .labelStyle(.titleAndIcon)
                 }
             }, primaryAction: { ids in
                 open(ids)

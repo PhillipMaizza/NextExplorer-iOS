@@ -94,7 +94,7 @@ public struct ClientCertificateSheet: View {
                         Label {
                             Text(file.name).type(.body2(.regular)).lineLimit(1).truncationMode(.middle)
                         } icon: {
-                            IconKit.document.foregroundStyle(Color.accentText)
+                            IconKit.document.iconFrame(.iconSmall).foregroundStyle(Color.accentText)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .dsCard()

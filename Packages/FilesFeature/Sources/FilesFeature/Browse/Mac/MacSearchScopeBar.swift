@@ -35,6 +35,7 @@
                     .padding(.horizontal, MacPaneInset.sectionHeader)
                 }
                 .scrollClipDisabled()
+                .scrollStartOnResize()
                 .padding(.bottom, .space12)
             }
         }

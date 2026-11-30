@@ -99,7 +99,7 @@ struct VLCPlayerView: View {
             if controller.hasError || isBlockedByClientCertificate {
                 VStack(spacing: .space12) {
                     IconKit.warning
-                        .font(.system(size: .size44, weight: .regular))
+                        .iconFrame(.size44)
                         .foregroundStyle(.white)
                     Text(isBlockedByClientCertificate
                         ? L10n.Media.clientCertificateUnsupported

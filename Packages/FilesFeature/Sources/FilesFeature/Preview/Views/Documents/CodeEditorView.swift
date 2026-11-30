@@ -70,6 +70,7 @@
 
         func makeUIView(context: Context) -> TextView {
             let view = TextView()
+            view.semanticContentAttribute = .forceLeftToRight
             view.contentInsetAdjustmentBehavior = .never
             Self.apply(contentInsets, to: view)
             let tap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.tapped))

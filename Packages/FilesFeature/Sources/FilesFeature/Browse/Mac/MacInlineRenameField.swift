@@ -1,4 +1,5 @@
 #if os(macOS)
+    import AppStorageKeys
     import CoreModels
     import DesignSystem
     import Localization
@@ -17,6 +18,7 @@
         @State private var isFinished = false
         @State private var appearedAt = Date()
         @FocusState private var isFocused: Bool
+        @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
 
         /// Right after the context menu closes, focus bounces back to the table once; a loss
         /// this early takes focus back instead of ending the rename.
@@ -32,7 +34,17 @@
             self.isDirectory = isDirectory
             self.onCommit = onCommit
             self.onCancel = onCancel
-            _name = State(initialValue: originalName)
+            let showsExtension = UserDefaults.standard
+                .object(forKey: AppStorageKeys.showFilenameExtensions) as? Bool ?? true
+            _name = State(initialValue: displayFileName(
+                originalName,
+                isDirectory: isDirectory,
+                showExtension: showsExtension
+            ))
+        }
+
+        private var hiddenExtension: String {
+            hiddenFileExtension(originalName, isDirectory: isDirectory, showExtension: shouldShowFilenameExtensions)
         }
 
         var body: some View {
@@ -74,8 +86,9 @@
             guard !isFinished else { return }
             isFinished = true
             let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-            if commit, trimmed != originalName, !trimmed.isEmpty {
-                onCommit(trimmed)
+            let newName = trimmed + hiddenExtension
+            if commit, newName != originalName, !trimmed.isEmpty {
+                onCommit(newName)
             } else {
                 onCancel()
             }

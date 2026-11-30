@@ -51,6 +51,7 @@
                         }
                     }
                     .macBoardTableCell()
+                    .macRowTag(favorite.id)
                 }
                 .width(min: MacBrowseTableMetrics.nameColumnMinWidth)
                 if showsLocation {
@@ -78,10 +79,9 @@
                         }
                 }
             }
-            .contextMenu(forSelectionType: Favorite.ID.self) { ids in
+            .macTableContextMenu(selection: selection) { ids in
                 if ids.count == 1, let favorite = favorite(for: ids.first) {
                     FavoriteRowContextMenu(store: store, favorite: favorite)
-                        .labelStyle(.titleAndIcon)
                 }
             } primaryAction: { ids in
                 open(ids)

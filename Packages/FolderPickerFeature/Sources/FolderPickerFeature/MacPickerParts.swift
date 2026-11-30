@@ -256,8 +256,8 @@
                         .environment(\.backgroundProminence, isSelected ? .increased : .standard)
                 } else {
                     IconKit.document
+                        .iconFrame(Metrics.tileSize)
                         .foregroundStyle(Color.macChromeSecondary)
-                        .frame(width: Metrics.tileSize)
                         .accessibilityHidden(true)
                 }
                 Text(name)

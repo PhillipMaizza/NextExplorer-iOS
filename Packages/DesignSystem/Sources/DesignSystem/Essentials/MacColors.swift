@@ -4,6 +4,7 @@ private enum ChromeConstants {
     static let chromeButtonOpacity: Double = 0.055
     static let chromeHoverOpacity: Double = 0.045
     static let hairlineShadowOpacity: Double = 0.06
+    static let menuHoverOpacity: Double = 0.09
 }
 
 public extension Color {
@@ -14,6 +15,7 @@ public extension Color {
     static let macChromeSecondary = Color("MacChromeSecondary", bundle: .module)
     static let macChromeButton = Color.macChromeText.opacity(ChromeConstants.chromeButtonOpacity)
     static let macChromeHover = Color.macChromeText.opacity(ChromeConstants.chromeHoverOpacity)
+    static let macMenuHover = Color.macChromeText.opacity(ChromeConstants.menuHoverOpacity)
     static let macCard = Color("MacCard", bundle: .module)
     static let macLine = Color("MacLine", bundle: .module)
     static let macSegment = Color("MacSegment", bundle: .module)

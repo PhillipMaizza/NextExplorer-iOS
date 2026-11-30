@@ -147,7 +147,7 @@ public struct DSButton: View {
                     DSSpinner(size: .small, color: style.foregroundColor)
                 } else {
                     if let icon {
-                        icon
+                        icon.iconFrame(.iconSmall)
                     }
                     Text(title)
                         .multilineTextAlignment(.center)

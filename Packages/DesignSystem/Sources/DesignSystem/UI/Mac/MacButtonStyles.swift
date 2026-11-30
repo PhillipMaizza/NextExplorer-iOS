@@ -257,9 +257,14 @@
     #Preview("Toolbar buttons") {
         HStack(spacing: .space12) {
             Button {} label: { Label { Text(L10n.Common.more) } icon: { IconKit.moreOptions } }.buttonStyle(.macToolbar)
-            Button {} label: { Label { Text(L10n.Common.share) } icon: { IconKit.link } }.buttonStyle(.macToolbar)
-            Button {} label: { Label { Text(L10n.Common.download) } icon: { IconKit.upload } }
-                .buttonStyle(.macToolbarAccent)
+            Button {} label: {
+                Label { Text(L10n.Common.share) } icon: { IconKit.link.iconFrame(MacActionMenuMetrics.iconSize) }
+            }
+            .buttonStyle(.macToolbar)
+            Button {} label: {
+                Label { Text(L10n.Common.download) } icon: { IconKit.upload.iconFrame(MacActionMenuMetrics.iconSize) }
+            }
+            .buttonStyle(.macToolbarAccent)
             Button {} label: { Label { Text(L10n.Common.more) } icon: { IconKit.moreOptions } }.buttonStyle(.macToolbar)
                 .disabled(true)
         }

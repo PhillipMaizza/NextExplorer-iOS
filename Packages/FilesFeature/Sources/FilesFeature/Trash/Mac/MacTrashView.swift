@@ -135,6 +135,7 @@
                     }
                     .macBoardTableCell()
                     .opacity(item.isAvailable ? 1 : Metrics.unavailableOpacity)
+                    .macRowTag(item.id)
                 }
                 .width(min: Metrics.nameColumnMinWidth)
                 if columns.shows(.location) {
@@ -174,9 +175,8 @@
                     .width(Metrics.sizeColumnWidth)
                 }
             }
-            .contextMenu(forSelectionType: TrashItem.ID.self) { ids in
+            .macTableContextMenu(selection: selection) { ids in
                 menu(for: ids)
-                    .labelStyle(.titleAndIcon)
             } primaryAction: { ids in
                 open(ids)
             }

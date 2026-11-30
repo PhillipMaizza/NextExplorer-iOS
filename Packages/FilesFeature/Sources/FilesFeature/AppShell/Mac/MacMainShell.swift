@@ -21,6 +21,7 @@
         @State private var windowWidth: CGFloat = .zero
         @State private var isSqueezedToRail = false
         @Environment(\.controlActiveState) private var controlActiveState
+        @Environment(\.layoutDirection) private var layoutDirection
 
         private var isSqueezed: Bool {
             inspectorReserve > .zero && windowWidth - expandedWidth - inspectorReserve < Metrics.contentMinWidth
@@ -130,7 +131,7 @@
                         .onChanged { value in
                             let start = dragStartWidth ?? sidebarWidth
                             dragStartWidth = start
-                            resize(to: start + value.translation.width)
+                            resize(to: start + (layoutDirection == .rightToLeft ? -1 : 1) * value.translation.width)
                         }
                         .onEnded { _ in
                             if let liveWidth, !isSidebarCompact {

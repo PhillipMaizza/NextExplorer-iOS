@@ -35,7 +35,6 @@
                 .padding(.leading, MacPaneInset.section + MacInspectorMetrics.gap)
                 .padding(.trailing, -MacPaneInset.section)
                 .preference(key: MacInspectorReserveKey.self, value: MacInspectorMetrics.reserve)
-                .transition(.move(edge: .trailing).combined(with: .opacity))
         }
     }
 
@@ -93,7 +92,7 @@
                     .fixedSize()
                 Spacer(minLength: .space8)
                 if let icon {
-                    icon.foregroundStyle(Color.accent).accessibilityHidden(true)
+                    icon.iconFrame(.iconSmall).foregroundStyle(Color.accent).accessibilityHidden(true)
                 }
                 Text(value)
                     .type(.body3(.regular))
@@ -275,7 +274,7 @@
                 MacInspectorQuickAction(icon: IconKit.star, title: "Favorite", isOn: true) {},
                 MacInspectorQuickAction(icon: IconKit.download, title: "Download", isEnabled: false) {},
             ], showsMore: true) {
-                MacActionMenuButton("Rename…", icon: IconKit.pencil) {}
+                MacActionMenuButton("Rename…", icon: IconKit.rename) {}
             }
             MacInspectorGroup {
                 MacInspectorRow("Kind", "PDF")

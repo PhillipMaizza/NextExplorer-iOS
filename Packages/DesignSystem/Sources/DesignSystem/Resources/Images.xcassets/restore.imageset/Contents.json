@@ -1,0 +1,22 @@
+{
+  "images": [
+    {
+      "filename": "restore.svg",
+      "idiom": "universal",
+      "language-direction": "left-to-right"
+    },
+    {
+      "filename": "restore-mac.svg",
+      "idiom": "mac",
+      "language-direction": "left-to-right"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "preserves-vector-representation": true,
+    "template-rendering-intent": "template"
+  }
+}

@@ -115,7 +115,7 @@ struct FavoritesView: View {
             } else if isMacTable {
                 #if os(macOS)
                     if listPhase == .loading {
-                        MacBrowseTableSkeleton()
+                        BrowseDelayedSkeleton { MacBrowseTableSkeleton() }
                     } else {
                         MacFavoritesTableView(store: store, favorites: store.displayedFavorites)
                             .backgroundGradient()

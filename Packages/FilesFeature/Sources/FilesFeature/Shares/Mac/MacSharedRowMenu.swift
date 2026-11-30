@@ -13,14 +13,14 @@
         let onToast: (DSToastMessage) -> Void
 
         var body: some View {
-            Menu {
+            MacSubmenu {
                 Button {
                     onToast(.success(share.copyShareLink(serverURL: store.serverURL)))
                 } label: {
                     Label { Text(L10n.Shared.actionShareLink) } icon: { MenuIcon.shareLink.image }
                 }
                 if share.directLinkChoices.count > 1 {
-                    Menu {
+                    MacSubmenu {
                         directButtons
                     } label: {
                         Label { Text(L10n.Shared.direct) } icon: { MenuIcon.directLink.image }
@@ -34,7 +34,7 @@
             .tint(.primaryDS)
             // The system share menu: AirDrop, Messages, Mail and the rest.
             if let url = URL(string: share.shareLink(serverURL: store.serverURL)) {
-                ShareLink(item: url) {
+                MacShareMenuItem(item: url) {
                     Label { Text(L10n.Common.share) } icon: { MenuIcon.systemShare.image }
                 }
                 .tint(.primaryDS)

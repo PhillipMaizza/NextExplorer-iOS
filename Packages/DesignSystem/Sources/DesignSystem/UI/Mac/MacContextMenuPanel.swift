@@ -1,0 +1,242 @@
+#if os(macOS)
+    import AppKit
+    import SwiftUI
+
+    private typealias Metrics = MacActionMenuMetrics
+
+    public extension EnvironmentValues {
+        @Entry var macContextMenuDepth: Int?
+    }
+
+    @MainActor
+    public final class MacContextMenuPresenter {
+        public static let shared = MacContextMenuPresenter()
+
+        private struct Level {
+            let panel: NSPanel
+            let anchor: NSPoint
+            let flipX: CGFloat
+            let keys: MacContextMenuKeys
+        }
+
+        private var levels: [Level] = []
+        private weak var window: NSWindow?
+        private var anchor: NSPoint?
+        private var picker: NSSharingServicePicker?
+        private var onClose: (() -> Void)?
+        private var openedAt: TimeInterval = 0
+        private var monitors: [Any] = []
+        private var observers: [NSObjectProtocol] = []
+
+        public func show(
+            _ content: some View,
+            environment: EnvironmentValues,
+            at point: NSPoint,
+            in window: NSWindow,
+            onClose: @escaping () -> Void = {}
+        ) {
+            close()
+            self.window = window
+            self.onClose = onClose
+            anchor = point
+            openedAt = ProcessInfo.processInfo.systemUptime
+            guard present(content, environment: environment, anchor: point, flipX: point.x) else {
+                close()
+                return
+            }
+            watch()
+        }
+
+        func showSubmenu(_ content: some View, environment: EnvironmentValues, depth: Int, rowFrame: CGRect) {
+            closeSubmenus(from: depth)
+            guard depth > 0, depth == levels.count, let parent = levels.last?.panel else { return }
+            let anchor = NSPoint(
+                x: parent.frame.minX + rowFrame.maxX + Metrics.padding,
+                y: parent.frame.maxY - rowFrame.minY + Metrics.padding
+            )
+            _ = present(
+                content,
+                environment: environment,
+                anchor: anchor,
+                flipX: parent.frame.minX + rowFrame.minX - Metrics.padding
+            )
+        }
+
+        func share(_ items: [Any]) {
+            guard let window, let view = window.contentView, let anchor else { return }
+            let point = view.convert(window.convertPoint(fromScreen: anchor), from: nil)
+            let picker = NSSharingServicePicker(items: items)
+            self.picker = picker
+            picker.show(relativeTo: NSRect(origin: point, size: .zero), of: view, preferredEdge: .maxY)
+        }
+
+        func closeSubmenus(from depth: Int) {
+            while levels.count > max(depth, 1) {
+                levels.removeLast().panel.close()
+            }
+        }
+
+        public func close() {
+            monitors.forEach(NSEvent.removeMonitor)
+            monitors = []
+            observers.forEach(NotificationCenter.default.removeObserver)
+            observers = []
+            levels.forEach { $0.panel.close() }
+            levels = []
+            let onClose = onClose
+            self.onClose = nil
+            onClose?()
+        }
+
+        private func present(
+            _ content: some View,
+            environment: EnvironmentValues,
+            anchor: NSPoint,
+            flipX: CGFloat
+        ) -> Bool {
+            let keys = MacContextMenuKeys()
+            let host = MacContextMenuHost(rootView: AnyView(content.environment(keys).environment(\.self, environment)))
+            guard host.fittingSize.height > Metrics.padding * 2 + 1 else { return false }
+            let panel = MacContextMenuWindow(
+                contentRect: NSRect(origin: anchor, size: host.fittingSize),
+                styleMask: [.borderless, .nonactivatingPanel],
+                backing: .buffered,
+                defer: false
+            )
+            panel.isReleasedWhenClosed = false
+            panel.isOpaque = false
+            panel.backgroundColor = .clear
+            panel.hasShadow = true
+            panel.level = .popUpMenu
+            panel.appearance = window?.effectiveAppearance
+            panel.contentView = host
+            let level = Level(panel: panel, anchor: anchor, flipX: flipX, keys: keys)
+            levels.append(level)
+            host.onResize = { [weak self, weak panel] in
+                guard let self, let level = levels.first(where: { $0.panel === panel }) else { return }
+                place(level)
+            }
+            place(level)
+            panel.orderFront(nil)
+            DispatchQueue.main.async { [weak self] in self?.place(level) }
+            return true
+        }
+
+        private func place(_ level: Level) {
+            let size = level.panel.contentView?.fittingSize ?? .zero
+            let bounds = window?.screen?.visibleFrame ?? .infinite
+            let isSubmenu = level.panel !== levels.first?.panel
+            var origin = NSPoint(x: level.anchor.x, y: level.anchor.y - size.height)
+            if origin.y < bounds.minY {
+                origin.y = isSubmenu ? bounds.minY : level.anchor.y
+            }
+            if origin.x + size.width > bounds.maxX {
+                origin.x = level.flipX - size.width
+            }
+            level.panel.setFrame(NSRect(origin: origin, size: size), display: true)
+        }
+
+        private func isPanel(_ windowNumber: Int) -> Bool {
+            levels.contains { $0.panel.windowNumber == windowNumber }
+        }
+
+        private static func isDismissing(_ event: NSEvent) -> Bool {
+            guard event.type == .scrollWheel else { return true }
+            let isTouchNoise = event.phase.contains(.mayBegin) || event.phase.contains(.began)
+                || event.phase.contains(.cancelled)
+            return !isTouchNoise && max(abs(event.scrollingDeltaX), abs(event.scrollingDeltaY)) > 0
+        }
+
+        private func watch() {
+            let clicks: NSEvent.EventTypeMask = [.leftMouseDown, .rightMouseDown, .otherMouseDown, .scrollWheel]
+            if let local = NSEvent.addLocalMonitorForEvents(
+                matching: clicks.union(.keyDown),
+                handler: { [weak self] event in
+                    let windowNumber = event.windowNumber
+                    let timestamp = event.timestamp
+                    if event.type == .keyDown {
+                        let keyCode = event.keyCode
+                        let isHandled = MainActor.assumeIsolated { self?.handleKey(keyCode) ?? false }
+                        return isHandled ? nil : event
+                    }
+                    guard Self.isDismissing(event) else { return event }
+                    MainActor.assumeIsolated {
+                        guard let self, timestamp > self.openedAt, !self.isPanel(windowNumber) else { return }
+                        self.close()
+                    }
+                    return event
+                }
+            ) {
+                monitors.append(local)
+            }
+            if let global = NSEvent.addGlobalMonitorForEvents(matching: clicks, handler: { [weak self] event in
+                guard Self.isDismissing(event) else { return }
+                let timestamp = event.timestamp
+                MainActor.assumeIsolated {
+                    guard let self, timestamp > self.openedAt else { return }
+                    self.close()
+                }
+            }) {
+                monitors.append(global)
+            }
+            let center = NotificationCenter.default
+            for name in [NSApplication.didResignActiveNotification, NSMenu.didEndTrackingNotification] {
+                observers.append(center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                    MainActor.assumeIsolated { self?.close() }
+                })
+            }
+        }
+
+        private func handleKey(_ keyCode: UInt16) -> Bool {
+            guard let key = Key(rawValue: keyCode) else { return false }
+            let active = levels.lastIndex { $0.keys.highlighted != nil } ?? 0
+            guard levels.indices.contains(active) else { return false }
+            let keys = levels[active].keys
+            switch key {
+            case .escape:
+                close()
+            case .down:
+                keys.move(by: 1)
+            case .up:
+                keys.move(by: -1)
+            case .left:
+                closeSubmenus(from: active)
+            case .right, .return, .enter, .space:
+                let opensSubmenu = keys.isSubmenuHighlighted
+                guard opensSubmenu || key != .right else { break }
+                keys.activate()
+                if opensSubmenu, levels.indices.contains(active + 1) {
+                    levels[active + 1].keys.highlightFirstRow()
+                }
+            }
+            return true
+        }
+
+        private enum Key: UInt16 {
+            case escape = 53
+            case down = 125
+            case up = 126
+            case left = 123
+            case right = 124
+            case `return` = 36
+            case enter = 76
+            case space = 49
+        }
+    }
+
+    private final class MacContextMenuWindow: NSPanel {
+        override var canBecomeKey: Bool {
+            true
+        }
+    }
+
+    private final class MacContextMenuHost: NSHostingView<AnyView> {
+        var onResize: (() -> Void)?
+
+        override func invalidateIntrinsicContentSize() {
+            super.invalidateIntrinsicContentSize()
+            DispatchQueue.main.async { [weak self] in self?.onResize?() }
+        }
+    }
+
+#endif

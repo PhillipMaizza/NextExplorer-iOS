@@ -40,6 +40,7 @@
         var searchText: Binding<String>?
         let actions: MacWindowActions
         @State private var isDownloadsButtonVisible = false
+        @Environment(\.layoutDirection) private var layoutDirection
 
         private var searchPrompt: String {
             if actions.isShared {
@@ -66,7 +67,7 @@
                     }
                 }
                 .animation(DSMotion.controlMorph, value: refresh != nil)
-                .padding(.leading, max(.zero, sidebarWidth - edgeInset))
+                .padding(.leading, max(.zero, sidebarWidth - leadingInset))
                 .animation(DSMotion.controlMorph, value: isSidebarCompact)
                 MacTopBarSearch(
                     text: searchText,
@@ -83,8 +84,8 @@
                 }
                 .animation(DSMotion.controlMorph, value: isDownloadsButtonVisible)
             }
-            .padding(.leading, edgeInset)
-            .padding(.trailing, Metrics.trailingInset)
+            .padding(.leading, leadingInset)
+            .padding(.trailing, trailingInset)
             .frame(maxHeight: .infinity)
             .background {
                 Color.clear
@@ -100,8 +101,20 @@
             max(.zero, window - Metrics.fullScreenMargins)
         }
 
-        private var edgeInset: CGFloat {
+        private var lightsInset: CGFloat {
             isFullScreen ? Metrics.fullScreenInset : Metrics.lightsInset
+        }
+
+        private var isRightToLeft: Bool {
+            layoutDirection == .rightToLeft
+        }
+
+        private var leadingInset: CGFloat {
+            isRightToLeft ? Metrics.trailingInset : lightsInset
+        }
+
+        private var trailingInset: CGFloat {
+            isRightToLeft ? lightsInset : Metrics.trailingInset
         }
 
         private func button(_ icon: Image, label: String, action: @escaping () -> Void) -> some View {

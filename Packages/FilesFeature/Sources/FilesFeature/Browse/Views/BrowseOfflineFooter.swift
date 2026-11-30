@@ -45,7 +45,7 @@ struct BrowseOfflineFooter: View {
     #if os(macOS)
         private func serverProblemNotice(_ text: String, onRetry: @escaping () -> Void) -> some View {
             HStack(spacing: .space8) {
-                IconKit.macWarning
+                IconKit.warning
                     .resizable()
                     .scaledToFit()
                     .frame(width: .size16, height: .size16)
@@ -64,7 +64,7 @@ struct BrowseOfflineFooter: View {
         }
 
         private func savedCopyNotice(_ text: String) -> some View {
-            Label { Text(text) } icon: { IconKit.info }
+            Label { Text(text) } icon: { IconKit.info.iconFrame(.iconXSmall) }
                 .type(.caption(.regular), style: .secondary)
                 .fixedSize()
                 .frame(maxWidth: .infinity, alignment: .leading)

@@ -94,7 +94,7 @@
                 }
                 Button(action: onChoose) {
                     HStack(spacing: .space8) {
-                        IconKit.macFolder
+                        IconKit.folder
                             .resizable()
                             .scaledToFit()
                             .foregroundStyle(Color.accent)

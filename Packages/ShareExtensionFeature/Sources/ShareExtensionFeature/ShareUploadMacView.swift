@@ -219,6 +219,7 @@
         var body: some View {
             HStack(spacing: .space8) {
                 icon
+                    .iconFrame(.iconSmall)
                     .foregroundStyle(Color.accentText)
                     .frame(width: Metrics.iconWidth)
                 Text(label).foregroundStyle(.secondary).fixedSize()

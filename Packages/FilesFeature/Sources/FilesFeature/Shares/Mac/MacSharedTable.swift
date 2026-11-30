@@ -176,7 +176,7 @@
                     ListStateOverlay(
                         phase: listPhase,
                         errorMessage: phase.errorMessage,
-                        emptyIcon: IconKit.shareLink,
+                        emptyIcon: IconKit.link,
                         emptyMessage: store.state.emptyMessage(for: segment),
                         noResultsMessage: store.state.noResultsMessage(for: segment),
                         pullOffset: 0,
@@ -195,13 +195,11 @@
                     Table(rows, selection: $selection, sortOrder: $sortOrder) { columns }
                 }
             }
-            .contextMenu(forSelectionType: MacSharedRow.ID.self) { ids in
+            .macTableContextMenu(selection: selection) { ids in
                 if let share = ownShare(for: ids, in: rows) {
                     MacSharedRowMenu(share: share, store: store, onToast: onToast)
-                        .labelStyle(.titleAndIcon)
                 } else if let share = receivedShare(for: ids, in: rows) {
                     MacReceivedShareMenu(share: share, store: store, onOpen: onOpen, onToast: onToast)
-                        .labelStyle(.titleAndIcon)
                 }
             } primaryAction: { ids in
                 open(ids, in: rows)
@@ -231,6 +229,7 @@
                 .macBoardTableCell()
                 .modifier(MacSharedPlaceholderCell(isActive: isLoading))
                 .opacity(opacity(for: row))
+                .macRowTag(row.id)
             }
             .width(min: MacBrowseTableMetrics.nameColumnCompactWidth)
             if shown.shows(.audience) {

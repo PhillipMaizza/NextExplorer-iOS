@@ -156,7 +156,7 @@ struct BrowseContentView: View {
     private var browsingContent: some View {
         Group {
             if isInitialLoad {
-                loadingSkeleton
+                BrowseDelayedSkeleton { loadingSkeleton }
                     .transition(.opacity)
             } else if viewMode == .table, store.isSearching || !store.isSelecting {
                 #if os(macOS)
@@ -363,7 +363,11 @@ struct BrowseContentView: View {
     }
 
     private var overlayStateContent: some View {
-        BrowseOverlayContent(store: store, skeleton: { loadingSkeleton }, emptyFolder: { emptyFolderActions })
+        BrowseOverlayContent(
+            store: store,
+            skeleton: { BrowseDelayedSkeleton { loadingSkeleton } },
+            emptyFolder: { emptyFolderActions }
+        )
     }
 
     private var isInitialLoad: Bool {

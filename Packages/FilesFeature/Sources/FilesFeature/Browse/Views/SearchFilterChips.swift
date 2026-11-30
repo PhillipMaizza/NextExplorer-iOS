@@ -37,6 +37,7 @@ struct SearchFilterChips: View {
         }
         // Runs to the screen edges, starting in line with the header's text.
         .contentMargins(.horizontal, Constants.edgeInset, for: .scrollContent)
+        .scrollStartOnResize()
         .padding(.horizontal, -Constants.edgeInset)
         .animation(
             DSMotion.pop,

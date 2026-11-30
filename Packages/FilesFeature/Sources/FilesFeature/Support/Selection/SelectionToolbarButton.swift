@@ -43,6 +43,7 @@ struct SelectionToolbarButton: View {
             // The Mac toolbar sizes its own glyphs; a hand sized icon looked oversized there.
             Button(role: role, action: action) {
                 icon
+                    .macToolbarGlyph()
                     .foregroundStyle(iconColor)
             }
             .disabled(isDisabled)

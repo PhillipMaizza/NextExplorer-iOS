@@ -16,7 +16,7 @@ struct DownloadQueueView: View {
     var body: some View {
         #if os(macOS)
             MacTransferQueueSheet(
-                icon: IconKit.macDownload,
+                icon: IconKit.download,
                 title: L10n.DownloadQueue.navigationTitle,
                 summary: summary,
                 progress: store.jobs.isEmpty ? activity?.fraction : store.overallProgress,

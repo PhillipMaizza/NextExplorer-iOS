@@ -23,7 +23,7 @@
                         MacFileNameText(name: entry.name, isDirectory: entry.isDirectory)
                         if entry.shareCount > 0 {
                             MacTableFolderIcon(
-                                image: IconKit.shareLink,
+                                image: IconKit.link,
                                 tint: .accent,
                                 size: MacBrowseTableMetrics.badgeSize
                             )
@@ -31,6 +31,7 @@
                         }
                     }
                     .macBoardTableCell()
+                    .macRowTag(entry.id)
                 }
                 .width(min: MacBrowseTableMetrics.nameColumnCompactWidth)
                 if columns.showsDate {
@@ -57,7 +58,7 @@
                     .width(MacBrowseTableMetrics.kindColumnWidth)
                 }
             }
-            .contextMenu(forSelectionType: TrashEntry.ID.self) { ids in
+            .macTableContextMenu(selection: selection) { ids in
                 let picked = entries(ids)
                 if !picked.isEmpty {
                     Button { store.send(.restoreTapped(picked)) } label: {

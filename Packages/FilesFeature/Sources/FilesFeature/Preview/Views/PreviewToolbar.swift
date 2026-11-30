@@ -211,7 +211,7 @@ private struct PreviewChrome: ViewModifier {
         Section {
             menuButton(
                 L10n.PreviewToolbar.createShareLink,
-                icon: IconKit.shareLink,
+                icon: IconKit.link,
                 action: includesShareLink
                     ? onShareLink
                     : nil

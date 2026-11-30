@@ -29,18 +29,19 @@ struct FileActionsMenu: View {
     var body: some View {
         #if os(macOS)
             // Finder's context menu starts with Open: the folder, or the in app preview.
-            Button {
-                store.send(.rowTapped(item))
-            } label: {
-                Label { Text(L10n.Browse.open) } icon: { MenuIcon.open(isDirectory: item.isDirectory).image }
+            Section {
+                Button {
+                    store.send(.rowTapped(item))
+                } label: {
+                    Label { Text(L10n.Browse.open) } icon: { MenuIcon.open(isDirectory: item.isDirectory).image }
+                }
+                .tint(.primaryDS)
+                .macMenuShortcut("o")
+                previewAction
+                if !item.isDirectory, actions.canExport {
+                    MacOpenWithMenuItems(item: item, serverURL: store.serverURL, onFailure: onOpenWithFailed)
+                }
             }
-            .tint(.primaryDS)
-            .keyboardShortcut("o")
-            previewAction
-            if !item.isDirectory, actions.canExport {
-                MacOpenWithMenuItems(item: item, serverURL: store.serverURL, onFailure: onOpenWithFailed)
-            }
-            Divider()
         #endif
         // Explicit `.tint`: the Browse tree runs under `.tint(Color.accent)`, which would
         // otherwise cascade into the menu and color every icon/label gold instead of the
@@ -164,7 +165,7 @@ struct FileActionsMenu: View {
                         Label { Text(L10n.Browse.actionDuplicate) } icon: { MenuIcon.duplicate.image }
                     }
                     .tint(.primaryDS)
-                    .keyboardShortcut("d")
+                    .macMenuShortcut("d")
                 }
                 if actions.canMove, isInListing {
                     Button {
@@ -174,7 +175,7 @@ struct FileActionsMenu: View {
                         Label { Text(L10n.Browse.actionCut) } icon: { MenuIcon.cut.image }
                     }
                     .tint(.primaryDS)
-                    .keyboardShortcut("x")
+                    .macMenuShortcut("x")
                 }
             #endif
             if actions.canMove {
@@ -357,7 +358,7 @@ private enum PreviewSample {
 private extension View {
     func macMenuShortcut(_ key: KeyEquivalent, modifiers: EventModifiers = .command) -> some View {
         #if os(macOS)
-            keyboardShortcut(key, modifiers: modifiers)
+            macMenuShortcut(KeyboardShortcut(key, modifiers: modifiers))
         #elseif os(iOS)
             self
         #endif

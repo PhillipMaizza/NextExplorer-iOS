@@ -15,7 +15,7 @@ struct UploadsView: View {
     var body: some View {
         #if os(macOS)
             MacTransferQueueSheet(
-                icon: IconKit.macUpload,
+                icon: IconKit.upload,
                 title: L10n.Uploads.navigationTitle,
                 summary: summary,
                 progress: store.overallProgress,

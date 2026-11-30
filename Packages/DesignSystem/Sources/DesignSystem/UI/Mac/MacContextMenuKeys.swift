@@ -1,0 +1,75 @@
+#if os(macOS)
+    import SwiftUI
+
+    public extension EnvironmentValues {
+        @Entry var macMenuShortcut: KeyboardShortcut?
+    }
+
+    extension EnvironmentValues {
+        @Entry var macContextMenuRowIndex: Int?
+    }
+
+    public extension View {
+        func macMenuShortcut(_ shortcut: KeyboardShortcut) -> some View {
+            keyboardShortcut(shortcut).environment(\.macMenuShortcut, shortcut)
+        }
+    }
+
+    @MainActor
+    @Observable
+    final class MacContextMenuKeys {
+        private struct Row {
+            let isSubmenu: Bool
+            let action: () -> Void
+        }
+
+        private(set) var highlighted: Int?
+        @ObservationIgnored private var rows: [Int: Row] = [:]
+        @ObservationIgnored private var highlightsFirstRow = false
+
+        var isSubmenuHighlighted: Bool {
+            highlighted.flatMap { rows[$0] }?.isSubmenu ?? false
+        }
+
+        func register(_ index: Int, isEnabled: Bool, isSubmenu: Bool = false, action: @escaping () -> Void) {
+            rows[index] = isEnabled ? Row(isSubmenu: isSubmenu, action: action) : nil
+            if highlightsFirstRow {
+                highlighted = rows.keys.min()
+            }
+        }
+
+        func unregister(_ index: Int) {
+            rows[index] = nil
+        }
+
+        func hover(_ index: Int, isOver: Bool) {
+            highlightsFirstRow = false
+            if isOver {
+                highlighted = index
+            } else if highlighted == index, rows[index]?.isSubmenu != true {
+                highlighted = nil
+            }
+        }
+
+        func highlightFirstRow() {
+            highlightsFirstRow = true
+            highlighted = rows.keys.min()
+        }
+
+        func move(by step: Int) {
+            highlightsFirstRow = false
+            let order = rows.keys.sorted()
+            guard let current = highlighted else {
+                highlighted = step > 0 ? order.first : order.last
+                return
+            }
+            highlighted = step > 0
+                ? order.first { $0 > current } ?? order.first
+                : order.last { $0 < current } ?? order.last
+        }
+
+        func activate() {
+            highlighted.flatMap { rows[$0] }?.action()
+        }
+    }
+#endif

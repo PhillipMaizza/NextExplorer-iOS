@@ -98,7 +98,7 @@ struct TwoFactorView: View {
                         .textSelection(.enabled)
                     Spacer()
                     Button { PlatformPasteboard.copy(setup.secret) } label: {
-                        IconKit.copy.accessibilityLabel(L10n.TwoFactor.copyKeyAccessibilityLabel)
+                        IconKit.copy.iconFrame(.iconSmall).accessibilityLabel(L10n.TwoFactor.copyKeyAccessibilityLabel)
                     }
                     .buttonStyle(.plain)
                 }

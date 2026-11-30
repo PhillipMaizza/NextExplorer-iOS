@@ -146,7 +146,7 @@
                 text: L10n.UserManagement.badgeAdmin,
                 tone: .amber,
                 size: size,
-                icon: IconKit.macShield
+                icon: IconKit.shield
             )
         }
     }
@@ -155,7 +155,7 @@
         public init() {}
 
         public var body: some View {
-            IconKit.macShield
+            IconKit.shield
                 .resizable()
                 .scaledToFit()
                 .macSquare(.iconXSmall)

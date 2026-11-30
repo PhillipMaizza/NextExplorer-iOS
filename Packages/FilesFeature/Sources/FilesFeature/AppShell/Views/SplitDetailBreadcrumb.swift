@@ -83,7 +83,7 @@ struct SplitDetailBreadcrumb: View {
                 rootTitle: store.state.receivedShareTitle(root: shareRoot),
                 rootPath: shareRoot,
                 rootIcon: IconKit.folderFill,
-                containerCrumb: (L10n.Shared.sharedWithMe, "", IconKit.shareLink)
+                containerCrumb: (L10n.Shared.sharedWithMe, "", IconKit.link)
             ) { path, title in
                 if path.isEmpty {
                     store.send(.sharedWithMeRequested)

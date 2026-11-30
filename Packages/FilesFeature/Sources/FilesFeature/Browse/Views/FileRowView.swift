@@ -293,15 +293,6 @@ func isHiddenFileName(_ name: String) -> Bool {
     name.hasPrefix(".")
 }
 
-/// Strips the extension from a file's display name when the "Show Filename Extensions"
-/// setting is off. Directories never have a meaningful extension to strip, and
-/// `NSString.deletingPathExtension` already leaves a bare dotfile like `.hidden` untouched
-/// (Foundation doesn't treat the leading dot itself as an extension separator).
-func displayFileName(_ name: String, isDirectory: Bool, showExtension: Bool) -> String {
-    guard !isDirectory, !showExtension else { return name }
-    return (name as NSString).deletingPathExtension
-}
-
 #Preview {
     VStack(spacing: .space16) {
         FileRowView(

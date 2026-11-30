@@ -211,7 +211,7 @@ struct OfflineTabView: View {
                 if isMacTable {
                     #if os(macOS)
                         if listPhase == .loading {
-                            MacBrowseTableSkeleton()
+                            BrowseDelayedSkeleton { MacBrowseTableSkeleton() }
                         } else {
                             MacOfflineTableView(
                                 store: store,
