@@ -1,7 +1,7 @@
 import Localization
 import SwiftUI
 
-public enum MacInspectorMetrics {
+public enum InspectorMetrics {
     public static let width: CGFloat = 340
     public static let gap: CGFloat = .space12
     public static let padding: CGFloat = .space24
@@ -15,7 +15,7 @@ public enum MacInspectorMetrics {
     public static let reserve = width + gap
 }
 
-public struct MacInspectorReserveKey: PreferenceKey {
+public struct InspectorReserveKey: PreferenceKey {
     public static let defaultValue: CGFloat = .zero
 
     public static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
@@ -24,20 +24,20 @@ public struct MacInspectorReserveKey: PreferenceKey {
 }
 
 public extension View {
-    func macInspectorColumn() -> some View {
-        frame(width: MacInspectorMetrics.width)
+    func inspectorColumn() -> some View {
+        frame(width: InspectorMetrics.width)
             .frame(maxHeight: .infinity, alignment: .top)
             .background(
                 Color.macCard,
                 in: RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
             )
-            .padding(.leading, PaneInset.section + MacInspectorMetrics.gap)
+            .padding(.leading, PaneInset.section + InspectorMetrics.gap)
             .padding(.trailing, -PaneInset.section)
-            .preference(key: MacInspectorReserveKey.self, value: MacInspectorMetrics.reserve)
+            .preference(key: InspectorReserveKey.self, value: InspectorMetrics.reserve)
     }
 }
 
-public struct MacInspectorGroup<Content: View>: View {
+public struct InspectorGroup<Content: View>: View {
     private let content: () -> Content
 
     public init(@ViewBuilder content: @escaping () -> Content) {
@@ -63,7 +63,7 @@ public struct MacInspectorGroup<Content: View>: View {
     }
 }
 
-public struct MacInspectorRow: View {
+public struct InspectorRow: View {
     private let label: String
     private let value: String
     private let icon: Image?
@@ -102,12 +102,12 @@ public struct MacInspectorRow: View {
                 .textSelection(.enabled)
         }
         .padding(.vertical, valueLineLimit > 1 ? .space8 : .zero)
-        .macMinHeight(points: MacInspectorMetrics.rowHeight)
+        .macMinHeight(points: InspectorMetrics.rowHeight)
         .accessibilityElement(children: .combine)
     }
 }
 
-public struct MacInspectorSectionHeader: View {
+public struct InspectorSectionHeader: View {
     private let title: String
     private let count: Int?
     private let actionTitle: String?
@@ -147,7 +147,7 @@ public struct MacInspectorSectionHeader: View {
     }
 }
 
-public struct MacInspectorQuickAction {
+public struct InspectorQuickAction {
     let icon: Image
     let title: String
     let isOn: Bool
@@ -169,14 +169,14 @@ public struct MacInspectorQuickAction {
     }
 }
 
-public struct MacInspectorQuickActions<More: View>: View {
-    private let actions: [MacInspectorQuickAction]
+public struct InspectorQuickActions<More: View>: View {
+    private let actions: [InspectorQuickAction]
     private let showsMore: Bool
     private let more: () -> More
     @State private var isMoreOpen = false
 
     public init(
-        actions: [MacInspectorQuickAction],
+        actions: [InspectorQuickAction],
         showsMore: Bool = false,
         @ViewBuilder more: @escaping () -> More
     ) {
@@ -226,19 +226,19 @@ public struct MacInspectorQuickActions<More: View>: View {
                 .lineLimit(1)
         }
         .frame(maxWidth: .infinity)
-        .macMinHeight(points: MacInspectorMetrics.tileHeight)
+        .macMinHeight(points: InspectorMetrics.tileHeight)
         .macGroupedRows()
         .contentShape(Rectangle())
     }
 }
 
-public extension MacInspectorQuickActions where More == EmptyView {
-    init(actions: [MacInspectorQuickAction]) {
+public extension InspectorQuickActions where More == EmptyView {
+    init(actions: [InspectorQuickAction]) {
         self.init(actions: actions) { EmptyView() }
     }
 }
 
-public struct MacInspectorCloseButton: View {
+public struct InspectorCloseButton: View {
     private let isOnPicture: Bool
     private let action: () -> Void
 
@@ -254,9 +254,9 @@ public struct MacInspectorCloseButton: View {
                 .scaledToFit()
                 .macSquare(.iconXSmall)
                 .foregroundStyle(isOnPicture ? Color.white : Color.secondaryDS)
-                .macSquare(MacInspectorMetrics.closeSize)
+                .macSquare(InspectorMetrics.closeSize)
                 .background(Circle().fill(isOnPicture
-                        ? Color.black.opacity(MacInspectorMetrics.pictureScrimOpacity)
+                        ? Color.black.opacity(InspectorMetrics.pictureScrimOpacity)
                         : Color.macRow))
                     .contentShape(Circle())
         }
@@ -266,40 +266,40 @@ public struct MacInspectorCloseButton: View {
 }
 
 #Preview("Inspector kit") {
-    VStack(alignment: .leading, spacing: MacInspectorMetrics.sectionSpacing) {
-        MacInspectorQuickActions(actions: [
-            MacInspectorQuickAction(icon: IconKit.document, title: "Open") {},
-            MacInspectorQuickAction(icon: IconKit.link, title: "Share") {},
-            MacInspectorQuickAction(icon: IconKit.star, title: "Favorite", isOn: true) {},
-            MacInspectorQuickAction(icon: IconKit.download, title: "Download", isEnabled: false) {},
+    VStack(alignment: .leading, spacing: InspectorMetrics.sectionSpacing) {
+        InspectorQuickActions(actions: [
+            InspectorQuickAction(icon: IconKit.document, title: "Open") {},
+            InspectorQuickAction(icon: IconKit.link, title: "Share") {},
+            InspectorQuickAction(icon: IconKit.star, title: "Favorite", isOn: true) {},
+            InspectorQuickAction(icon: IconKit.download, title: "Download", isEnabled: false) {},
         ], showsMore: true) {
             ActionMenuButton("Rename…", icon: IconKit.rename) {}
         }
-        MacInspectorGroup {
-            MacInspectorRow("Kind", "PDF")
-            MacInspectorRow("Size", "2.4 MB")
-            MacInspectorRow("Where", "personal/Documents/Reports/2026", valueLineLimit: 2)
+        InspectorGroup {
+            InspectorRow("Kind", "PDF")
+            InspectorRow("Size", "2.4 MB")
+            InspectorRow("Where", "personal/Documents/Reports/2026", valueLineLimit: 2)
         }
-        MacInspectorSectionHeader(title: "Versions", count: 2, actionTitle: "Delete All", isDestructive: true) {}
+        InspectorSectionHeader(title: "Versions", count: 2, actionTitle: "Delete All", isDestructive: true) {}
         HStack {
-            MacInspectorCloseButton {}
-            MacInspectorCloseButton(isOnPicture: true) {}
+            InspectorCloseButton {}
+            InspectorCloseButton(isOnPicture: true) {}
                 .padding(.space8)
                 .background(Color.gray)
         }
     }
-    .padding(MacInspectorMetrics.padding)
-    .frame(width: MacInspectorMetrics.width)
+    .padding(InspectorMetrics.padding)
+    .frame(width: InspectorMetrics.width)
     .background(Color.macCard)
 }
 
 #Preview("Inspector kit, largest text") {
-    MacInspectorGroup {
-        MacInspectorRow("Kind", "PDF")
-        MacInspectorRow("Size", "2.4 MB")
+    InspectorGroup {
+        InspectorRow("Kind", "PDF")
+        InspectorRow("Size", "2.4 MB")
     }
-    .padding(MacInspectorMetrics.padding)
-    .frame(width: MacInspectorMetrics.width)
+    .padding(InspectorMetrics.padding)
+    .frame(width: InspectorMetrics.width)
     .background(Color.macCard)
     .macTextScale(TextScale.range.upperBound)
 }

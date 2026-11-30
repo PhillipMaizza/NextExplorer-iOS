@@ -15,7 +15,7 @@
         @FocusedValue(\.uploadToVisibleFolder) private var upload
         @FocusedValue(\.refreshVisibleScreen) private var refresh
         @FocusedValue(\.sharedSegment) private var sharedSegment
-        @FocusedValue(\.openMacInspector) private var openInspector
+        @FocusedValue(\.openInspector) private var openInspector
 
         func body(content: Content) -> some View {
             content
@@ -37,8 +37,8 @@
         let upload: UploadToVisibleFolderAction?
         let refresh: RefreshScreenAction?
         let isShared: Bool
-        let openInspector: MacInspectorAction?
-        var closeInspector: MacInspectorAction?
+        let openInspector: InspectorAction?
+        var closeInspector: InspectorAction?
         var uploads: MacUploadsActivity?
 
         var body: some View {

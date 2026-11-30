@@ -181,7 +181,7 @@
             MacShareAudienceRow(target: .users, recipients: Array(Share.previewShareableUsers.prefix(1)))
             MacShareAudienceRow(target: .users, recipients: Share.previewShareableUsers)
         }
-        .padding(MacInspectorMetrics.padding)
+        .padding(InspectorMetrics.padding)
         .frame(width: FormSheetMetrics.width)
         .background(Color.macCard)
     }
@@ -195,7 +195,7 @@
                 expiresAt: Date().addingTimeInterval(86_400 * 7)
             ))
         }
-        .padding(MacInspectorMetrics.padding)
+        .padding(InspectorMetrics.padding)
         .frame(width: FormSheetMetrics.width)
         .background(Color.macCard)
     }
@@ -206,7 +206,7 @@
             link: sharedPreviewServerURL,
             mode: .constant(.auto)
         )
-        .padding(MacInspectorMetrics.padding)
+        .padding(InspectorMetrics.padding)
         .frame(width: FormSheetMetrics.width)
         .background(Color.macCard)
     }

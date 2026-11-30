@@ -84,7 +84,7 @@
             share: Share.previewSharedByMe[0],
             isEditable: true
         )
-        .padding(MacInspectorMetrics.padding)
-        .frame(width: MacInspectorMetrics.width)
+        .padding(InspectorMetrics.padding)
+        .frame(width: InspectorMetrics.width)
     }
 #endif

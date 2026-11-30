@@ -41,7 +41,7 @@
                 .environment(\.showMacPreviousFolder, previousFolderOpener)
                 .environment(\.retryMacFolder, retryFolderOpener)
                 .environment(\.canOpenMacAccessRules, store.browse.root.isAdmin)
-                .onPreferenceChange(MacInspectorReserveKey.self) { reserve in
+                .onPreferenceChange(InspectorReserveKey.self) { reserve in
                     withAnimation(DSMotion.stateFade) { inspectorReserve = reserve }
                 }
             }
@@ -88,9 +88,9 @@
         @FocusedValue(\.uploadToVisibleFolder) private var upload
         @FocusedValue(\.refreshVisibleScreen) private var refresh
         @FocusedValue(\.sharedSegment) private var sharedSegment
-        @FocusedValue(\.openMacInspector) private var openInspector
+        @FocusedValue(\.openInspector) private var openInspector
         @FocusedValue(\.topBarSearchText) private var searchText
-        @FocusedValue(\.closeMacInspector) private var closeInspector
+        @FocusedValue(\.closeInspector) private var closeInspector
 
         func body(content: Content) -> some View {
             content

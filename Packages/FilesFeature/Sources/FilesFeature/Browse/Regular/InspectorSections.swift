@@ -13,7 +13,7 @@ private enum Metrics {
     static let permissionColumn: CGFloat = .size56
 }
 
-struct MacInspectorTile: View {
+struct InspectorTile: View {
     let icon: Image
     var tint = Color.secondaryDS
     var fill = Color.macSegment
@@ -33,14 +33,14 @@ struct MacInspectorTile: View {
     }
 }
 
-struct MacInspectorSharingSection: View {
+struct InspectorSharingSection: View {
     let shares: [Share]
     let serverURL: URL
     var onShare: (() -> Void)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Metrics.headerSpacing) {
-            MacInspectorSectionHeader(
+            InspectorSectionHeader(
                 title: L10n.FileInfo.sectionSharing,
                 count: shares.isEmpty ? nil : shares.count,
                 actionTitle: shares.isEmpty ? nil : L10n.FileInfo.newLink,
@@ -48,7 +48,7 @@ struct MacInspectorSharingSection: View {
             )
             if shares.isEmpty {
                 HStack(spacing: .space12) {
-                    MacInspectorTile(icon: IconKit.link)
+                    InspectorTile(icon: IconKit.link)
                     Text(L10n.FileInfo.notShared).type(.body3(.regular), style: .secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     if let onShare {
@@ -63,7 +63,7 @@ struct MacInspectorSharingSection: View {
             }
             ForEach(shares) { share in
                 HStack(spacing: .space12) {
-                    MacInspectorTile(
+                    InspectorTile(
                         icon: IconKit.link,
                         tint: Color.accentText,
                         fill: Color.accent.opacity(Metrics.tileFillOpacity)
@@ -98,21 +98,21 @@ struct MacInspectorSharingSection: View {
     }
 }
 
-struct MacInspectorPermissionsSection: View {
+struct InspectorPermissionsSection: View {
     let permissions: FilePermissions
     let isDirectory: Bool
     var onEdit: (() -> Void)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Metrics.headerSpacing) {
-            MacInspectorSectionHeader(
+            InspectorSectionHeader(
                 title: L10n.Permissions.title,
                 actionTitle: L10n.ellipsized(L10n.Common.edit),
                 action: onEdit
             )
-            MacInspectorGroup {
-                MacInspectorRow(L10n.Permissions.fieldOwner, permissions.owner)
-                MacInspectorRow(L10n.Permissions.fieldGroup, permissions.group)
+            InspectorGroup {
+                InspectorRow(L10n.Permissions.fieldOwner, permissions.owner)
+                InspectorRow(L10n.Permissions.fieldGroup, permissions.group)
                 VStack(alignment: .trailing, spacing: .space12) {
                     permissionsGrid
                     Text(modeText)
@@ -195,23 +195,23 @@ struct MacInspectorPermissionsSection: View {
 }
 
 #Preview("Sharing") {
-    MacInspectorSharingSection(
+    InspectorSharingSection(
         shares: [.previewCard(), .previewCard(target: .users, hasPassword: true)],
         serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
         onShare: {}
     )
-    .padding(MacInspectorMetrics.padding)
-    .frame(width: MacInspectorMetrics.width)
+    .padding(InspectorMetrics.padding)
+    .frame(width: InspectorMetrics.width)
     .background(Color.macCard)
 }
 
 #Preview("Not shared") {
-    MacInspectorSharingSection(
+    InspectorSharingSection(
         shares: [],
         serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
         onShare: {}
     )
-    .padding(MacInspectorMetrics.padding)
-    .frame(width: MacInspectorMetrics.width)
+    .padding(InspectorMetrics.padding)
+    .frame(width: InspectorMetrics.width)
     .background(Color.macCard)
 }

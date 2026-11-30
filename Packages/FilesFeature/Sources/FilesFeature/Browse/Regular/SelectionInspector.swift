@@ -16,7 +16,7 @@ private enum Metrics {
     static let rowLimit = 50
 }
 
-struct MacSelectionInspector: View {
+struct SelectionInspector: View {
     let store: StoreOf<BrowseFeature>
     let onClose: () -> Void
 
@@ -26,28 +26,28 @@ struct MacSelectionInspector: View {
         let items = store.selectedItems
         let availability = store.selectionAvailability
         ScrollView {
-            VStack(alignment: .leading, spacing: MacInspectorMetrics.sectionSpacing) {
+            VStack(alignment: .leading, spacing: InspectorMetrics.sectionSpacing) {
                 header(items)
-                MacInspectorQuickActions(
+                InspectorQuickActions(
                     actions: quickActions(availability),
-                    showsMore: MacSelectionMoreMenu.hasActions(availability, directoryPath: store.directoryPath)
+                    showsMore: SelectionMoreMenu.hasActions(availability, directoryPath: store.directoryPath)
                 ) {
-                    MacSelectionMoreMenu(store: store)
+                    SelectionMoreMenu(store: store)
                 }
-                MacInspectorGroup {
+                InspectorGroup {
                     if let total = totalSize(items) {
-                        MacInspectorRow(L10n.FileInfo.rowTotalSize, total)
+                        InspectorRow(L10n.FileInfo.rowTotalSize, total)
                     }
                     if let location = location(items) {
-                        MacInspectorRow(L10n.FileInfo.rowWhere, location, icon: IconKit.folderFill)
+                        InspectorRow(L10n.FileInfo.rowWhere, location, icon: IconKit.folderFill)
                     }
-                    MacInspectorRow(L10n.FileInfo.rowModified, modifiedRange(items), valueLineLimit: 2)
+                    InspectorRow(L10n.FileInfo.rowModified, modifiedRange(items), valueLineLimit: 2)
                 }
                 selectedList(items)
                 Text(L10n.FileInfo.selectionFootnote)
                     .type(.caption(.regular), style: .secondary)
             }
-            .padding(MacInspectorMetrics.padding)
+            .padding(InspectorMetrics.padding)
         }
         .scrollIndicators(.never)
         .defaultScrollAnchor(.top)
@@ -80,20 +80,20 @@ struct MacSelectionInspector: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.top, .space4)
-            MacInspectorCloseButton(action: onClose)
+            InspectorCloseButton(action: onClose)
         }
     }
 
-    private func quickActions(_ availability: SelectionActionsMenu.Availability) -> [MacInspectorQuickAction] {
-        var actions: [MacInspectorQuickAction] = []
+    private func quickActions(_ availability: SelectionActionsMenu.Availability) -> [InspectorQuickAction] {
+        var actions: [InspectorQuickAction] = []
         if availability.canSave {
-            actions.append(MacInspectorQuickAction(
+            actions.append(InspectorQuickAction(
                 icon: MenuIcon.download.image,
                 title: SaveActionStyle.title
             ) { store.send(.bulkDownloadTapped) })
         }
         if availability.canFavorite {
-            actions.append(MacInspectorQuickAction(
+            actions.append(InspectorQuickAction(
                 icon: MenuIcon.favorite(isOn: availability.isAllFavorite).image,
                 title: L10n.FileInfo.quickFavorite,
                 isOn: availability.isAllFavorite,
@@ -105,8 +105,8 @@ struct MacSelectionInspector: View {
 
     private func selectedList(_ items: [FileItem]) -> some View {
         VStack(alignment: .leading, spacing: .space8) {
-            MacInspectorSectionHeader(title: L10n.FileInfo.sectionSelected)
-            MacInspectorGroup {
+            InspectorSectionHeader(title: L10n.FileInfo.sectionSelected)
+            InspectorGroup {
                 ForEach(items.prefix(Metrics.rowLimit)) { item in
                     HStack(spacing: .space8) {
                         ItemTile(kind: item.kind, isDirectory: item.isDirectory, size: Metrics.rowTile)
@@ -121,13 +121,13 @@ struct MacSelectionInspector: View {
                             .monospacedDigit()
                             .fixedSize()
                     }
-                    .frame(minHeight: MacInspectorMetrics.rowHeight)
+                    .frame(minHeight: InspectorMetrics.rowHeight)
                     .accessibilityElement(children: .combine)
                 }
                 if items.count > Metrics.rowLimit {
                     Text(L10n.FileInfo.moreSelected(items.count - Metrics.rowLimit))
                         .type(.body3(.regular), style: .secondary)
-                        .frame(maxWidth: .infinity, minHeight: MacInspectorMetrics.rowHeight, alignment: .leading)
+                        .frame(maxWidth: .infinity, minHeight: InspectorMetrics.rowHeight, alignment: .leading)
                 }
             }
         }
@@ -177,7 +177,7 @@ struct MacSelectionInspector: View {
     }
 }
 
-private struct MacSelectionMoreMenu: View {
+private struct SelectionMoreMenu: View {
     let store: StoreOf<BrowseFeature>
 
     static func hasActions(_ availability: SelectionActionsMenu.Availability, directoryPath: String) -> Bool {
@@ -248,7 +248,7 @@ private struct MacSelectionMoreMenu: View {
             if hasOrganize, offlineAction != .remove {
                 ActionMenuDivider()
             }
-            MacDeleteMenuButton(isTrashAvailable: store.isTrashAvailable) {
+            DeleteMenuButton(isTrashAvailable: store.isTrashAvailable) {
                 store.send(.deleteSelectionTapped)
             }
         }
@@ -300,8 +300,8 @@ private enum PreviewFixture {
         folderSizes: [FileItem.ID: Int64] = [:],
         access: FileAccess = access
     ) -> some View {
-        MacSelectionInspector(store: store(items, folderSizes: folderSizes, access: access)) {}
-            .frame(width: MacInspectorMetrics.width, height: 880)
+        SelectionInspector(store: store(items, folderSizes: folderSizes, access: access)) {}
+            .frame(width: InspectorMetrics.width, height: 880)
             .background(Color.macCard)
     }
 }
@@ -343,7 +343,7 @@ private enum PreviewFixture {
 
 #Preview("More menu") {
     ActionMenuPanel {
-        MacSelectionMoreMenu(store: PreviewFixture.store([
+        SelectionMoreMenu(store: PreviewFixture.store([
             PreviewFixture.file("notes.txt", kind: "txt", size: 4_000, daysAgo: 3),
             PreviewFixture.file("draft.txt", kind: "txt", size: 2_000, daysAgo: 1),
         ]))

@@ -14,7 +14,7 @@ private enum Constants {
 }
 
 /// The body of "Get Info": everything `GET /api/metadata/*` returns, as grouped cards. Shared by
-/// the iOS sheet (`FileInfoSheet`) and the Mac inspector (`MacFileInspector`).
+/// the iOS sheet (`FileInfoSheet`) and the Mac inspector (`FileInspector`).
 struct FileInfoDetails: View {
     let metadata: FileMetadata
     /// Server disk figures for a directory, when the server reported them.

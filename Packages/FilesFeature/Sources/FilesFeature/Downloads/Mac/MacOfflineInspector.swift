@@ -64,10 +64,10 @@ import SwiftUI
             return format.string(from: item.dateModified, includeTime: shouldIncludeTime)
         }
 
-        private var quickActions: [MacInspectorQuickAction] {
+        private var quickActions: [InspectorQuickAction] {
             [
-                MacInspectorQuickAction(icon: IconKit.openInApp, title: L10n.Browse.open, action: onOpen),
-                MacInspectorQuickAction(
+                InspectorQuickAction(icon: IconKit.openInApp, title: L10n.Browse.open, action: onOpen),
+                InspectorQuickAction(
                     icon: IconKit.delete,
                     title: row.saved == nil ? L10n.Common.remove : L10n.Common.delete,
                     action: onRemove
@@ -77,28 +77,28 @@ import SwiftUI
 
         var body: some View {
             ScrollView {
-                VStack(alignment: .leading, spacing: MacInspectorMetrics.sectionSpacing) {
-                    MacInspectorHeader(
+                VStack(alignment: .leading, spacing: InspectorMetrics.sectionSpacing) {
+                    InspectorHeader(
                         item: item,
                         subtitle: subtitle,
                         serverURL: serverURL,
                         localFile: localFile,
                         onClose: onClose
                     )
-                    MacInspectorQuickActions(actions: quickActions, showsMore: localFile != nil && !item.isDirectory) {
+                    InspectorQuickActions(actions: quickActions, showsMore: localFile != nil && !item.isDirectory) {
                         if let localFile {
                             MacLocalFilePanelRows { localFile }
                         }
                     }
-                    MacInspectorGroup {
-                        MacInspectorRow(L10n.FileInfo.rowSize, FileSizeFormat.string(item.size))
-                        MacInspectorRow(L10n.FileInfo.rowWhere, location, icon: IconKit.folderFill)
+                    InspectorGroup {
+                        InspectorRow(L10n.FileInfo.rowSize, FileSizeFormat.string(item.size))
+                        InspectorRow(L10n.FileInfo.rowWhere, location, icon: IconKit.folderFill)
                         if let modified {
-                            MacInspectorRow(L10n.FileInfo.rowModified, modified)
+                            InspectorRow(L10n.FileInfo.rowModified, modified)
                         }
                     }
                 }
-                .padding(MacInspectorMetrics.padding)
+                .padding(InspectorMetrics.padding)
             }
             .scrollIndicators(.never)
             .defaultScrollAnchor(.top)
@@ -141,7 +141,7 @@ import SwiftUI
             let row = row
             content
                 .environment(\.macOfflineSelection, $selection)
-                .macInspectorPane(isOpen: isOpen(row), onClose: { selection = [] }) {
+                .inspectorPane(isOpen: isOpen(row), onClose: { selection = [] }) {
                     if let row, let serverURL = store.serverURL {
                         MacOfflineInspector(
                             row: row,
@@ -195,7 +195,7 @@ import SwiftUI
         @MainActor
         static func inspector(_ row: OfflineTableRow) -> some View {
             MacOfflineInspector(row: row, serverURL: serverURL, onOpen: {}, onRemove: {}, onClose: {})
-                .frame(width: MacInspectorMetrics.width, height: MacPeekMetrics.previewHeight)
+                .frame(width: InspectorMetrics.width, height: MacPeekMetrics.previewHeight)
                 .background(Color.macCard)
         }
     }

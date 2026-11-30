@@ -3,7 +3,7 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-public struct MacInspectorAction {
+public struct InspectorAction {
     let perform: () -> Void
 
     public func callAsFunction() {
@@ -12,6 +12,6 @@ public struct MacInspectorAction {
 }
 
 public extension FocusedValues {
-    @Entry var closeMacInspector: MacInspectorAction?
-    @Entry var openMacInspector: MacInspectorAction?
+    @Entry var closeInspector: InspectorAction?
+    @Entry var openInspector: InspectorAction?
 }

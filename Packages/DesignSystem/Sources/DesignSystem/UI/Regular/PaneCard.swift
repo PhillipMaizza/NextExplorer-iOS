@@ -206,7 +206,7 @@ public struct SplitCardShape: Shape {
             return path
         }
         let mainWidth = max(.zero, rect.width - reserve)
-        let side = rect.width - mainWidth - MacInspectorMetrics.gap
+        let side = rect.width - mainWidth - InspectorMetrics.gap
         path.addRoundedRect(
             in: CGRect(x: rect.minX, y: rect.minY, width: mainWidth, height: rect.height),
             cornerSize: CGSize(width: radius, height: radius),
@@ -240,7 +240,7 @@ public struct SplitCardShape: Shape {
     }
 
     #Preview("Pane card, no subtitle, split") {
-        PaneCard(title: "General", subtitle: nil, reserve: MacInspectorMetrics.reserve) {
+        PaneCard(title: "General", subtitle: nil, reserve: InspectorMetrics.reserve) {
             FormPage {
                 FormGroup("General") {
                     FormRow("Show Hidden Files") { Toggle("Show Hidden Files", isOn: .constant(true)).labelsHidden()

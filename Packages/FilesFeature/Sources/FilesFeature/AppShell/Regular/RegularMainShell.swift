@@ -18,7 +18,7 @@
         }
 
         private var canFitInspectorBesideSidebar: Bool {
-            layoutSize.width - SidebarWidth.ideal - MacInspectorMetrics.reserve >= Metrics.contentMinWidth
+            layoutSize.width - SidebarWidth.ideal - InspectorMetrics.reserve >= Metrics.contentMinWidth
         }
 
         private var isInspectorOpen: Bool {
@@ -60,7 +60,7 @@
                                 .padding(.trailing, .space8)
                         }
                     }
-                PaneCard(title: nil, subtitle: nil, reserve: isInspectorOpen ? MacInspectorMetrics.reserve : .zero) {
+                PaneCard(title: nil, subtitle: nil, reserve: isInspectorOpen ? InspectorMetrics.reserve : .zero) {
                     section
                         .environment(\.isSplitViewDetail, true)
                 }

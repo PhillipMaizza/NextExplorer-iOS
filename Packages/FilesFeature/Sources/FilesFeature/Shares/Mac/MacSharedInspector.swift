@@ -50,7 +50,7 @@
 
         var body: some View {
             ScrollView {
-                VStack(alignment: .leading, spacing: MacInspectorMetrics.sectionSpacing) {
+                VStack(alignment: .leading, spacing: InspectorMetrics.sectionSpacing) {
                     header
                     if !isByMe, let share, !isExpiredShare {
                         Button { onOpen(share) } label: {
@@ -75,7 +75,7 @@
                         shareList
                     }
                 }
-                .padding(MacInspectorMetrics.padding)
+                .padding(InspectorMetrics.padding)
                 .background {
                     Color.clear
                         .contentShape(Rectangle())
@@ -92,7 +92,7 @@
                         .foregroundStyle(Color.negativeText)
                         .disabled(store.deletingIDs.contains(share.id))
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(MacInspectorMetrics.padding)
+                        .padding(InspectorMetrics.padding)
                         .background(Color.macCard)
                         .accessibilityIdentifier(AccessibilityIdentifiers.Shared.deleteShare)
                 }
@@ -102,11 +102,11 @@
 
         private var header: some View {
             Group {
-                if let previewItem, let kind = MacInspectorPreview.Kind(previewItem) {
+                if let previewItem, let kind = InspectorPreview.Kind(previewItem) {
                     VStack(alignment: .leading, spacing: .space16) {
-                        MacInspectorPreview(item: previewItem, kind: kind, serverURL: store.serverURL)
+                        InspectorPreview(item: previewItem, kind: kind, serverURL: store.serverURL)
                             .frame(maxWidth: .infinity)
-                            .frame(height: MacInspectorMetrics.pictureHeight)
+                            .frame(height: InspectorMetrics.pictureHeight)
                             .background(Color.macRow)
                             .clipShape(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous))
                         HStack(alignment: .top, spacing: .space16) {
@@ -159,8 +159,8 @@
 
         private var shareList: some View {
             VStack(alignment: .leading, spacing: .space12) {
-                MacInspectorSectionHeader(title: L10n.Shared.links, count: item.shares.count)
-                MacInspectorGroup {
+                InspectorSectionHeader(title: L10n.Shared.links, count: item.shares.count)
+                InspectorGroup {
                     ForEach(item.shares) { share in
                         Button { onSelectShare(share.id) } label: {
                             HStack(spacing: .space12) {
@@ -183,7 +183,7 @@
                                     .foregroundStyle(Color.macChromeSecondary)
                                     .accessibilityHidden(true)
                             }
-                            .frame(minHeight: MacInspectorMetrics.rowHeight)
+                            .frame(minHeight: InspectorMetrics.rowHeight)
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
@@ -209,7 +209,7 @@
                     selectedShareID: shareID,
                     onToast: { _ in }
                 )
-                .frame(width: MacInspectorMetrics.width)
+                .frame(width: InspectorMetrics.width)
                 .background(Color.macCard)
             }
         }

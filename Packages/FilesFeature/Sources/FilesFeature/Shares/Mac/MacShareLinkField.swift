@@ -114,8 +114,8 @@
             ) { _ in }
             MacShareLinkField(share: Share.previewSharedWithMe[0], serverURL: sharedPreviewServerURL) { _ in }
         }
-        .padding(MacInspectorMetrics.padding)
-        .frame(width: MacInspectorMetrics.width)
+        .padding(InspectorMetrics.padding)
+        .frame(width: InspectorMetrics.width)
         .background(Color.macCard)
     }
 #endif

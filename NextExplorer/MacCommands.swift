@@ -19,14 +19,14 @@
         @FocusedValue(\.focusSearchField) private var focusSearchField
         /// Present while the file table has focus; otherwise the Edit menu edits text as usual.
         @FocusedValue(\.browseKeyboardActions) private var fileActions
-        @FocusedValue(\.openMacInspector) private var openMacInspector
+        @FocusedValue(\.openInspector) private var openInspector
         @FocusedValue(\.duplicateBrowseSelection) private var duplicateSelection
         @FocusedValue(\.archiveFolderBack) private var archiveFolderBack
         @FocusedValue(\.printPreview) private var printPreview
         /// The visible section's toolbar refresh, so ⌘R spins and toasts like clicking it.
         @FocusedValue(\.refreshVisibleScreen) private var refreshVisibleScreen
         @FocusedValue(\.toggleMacSidebar) private var toggleMacSidebar
-        @FocusedValue(\.closeMacInspector) private var closeMacInspector
+        @FocusedValue(\.closeInspector) private var closeInspector
         @FocusedValue(\.browseViewOptions) private var viewOptions
         /// Present while an image preview is on screen.
         @FocusedValue(\.previewZoom) private var previewZoom
@@ -78,14 +78,14 @@
                     if let fileActions {
                         fileActions.getInfo()
                     } else {
-                        openMacInspector?()
+                        openInspector?()
                     }
                 }
                 .keyboardShortcut("i")
-                .disabled(fileActions == nil && openMacInspector == nil)
-                Button(L10n.Menu.hideInspector) { closeMacInspector?() }
+                .disabled(fileActions == nil && openInspector == nil)
+                Button(L10n.Menu.hideInspector) { closeInspector?() }
                     .keyboardShortcut("i", modifiers: [.command, .control])
-                    .disabled(closeMacInspector == nil)
+                    .disabled(closeInspector == nil)
             }
             CommandGroup(replacing: .printItem) {
                 Button(L10n.OpenWith.print) { printPreview?() }

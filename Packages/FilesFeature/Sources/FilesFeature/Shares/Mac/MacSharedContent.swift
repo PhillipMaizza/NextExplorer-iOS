@@ -49,7 +49,7 @@
                 )
                 .id(segment)
             }
-            .macInspectorPane(isOpen: item != nil, onClose: { selection = [] }) {
+            .inspectorPane(isOpen: item != nil, onClose: { selection = [] }) {
                 if let item {
                     MacSharedInspector(
                         store: store,

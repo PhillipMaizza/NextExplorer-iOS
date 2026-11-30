@@ -52,7 +52,7 @@
                 notice: store.state.expiryNotice(for: share),
                 dateFormat: DateDisplayFormat(rawValue: dateFormatRaw) ?? .system
             )
-            VStack(alignment: .leading, spacing: MacInspectorMetrics.sectionSpacing) {
+            VStack(alignment: .leading, spacing: InspectorMetrics.sectionSpacing) {
                 link(facts)
                 tiles(facts)
                 people
@@ -104,7 +104,7 @@
 
         private var people: some View {
             VStack(alignment: .leading, spacing: .space12) {
-                MacInspectorSectionHeader(
+                InspectorSectionHeader(
                     title: isByMe ? L10n.Shared.metaSharedWith : L10n.Shared.metaSharedBy,
                     count: isByMe && badge?.isAnyone == false ? (badge?.people.count ?? 0) + unnamedCount : nil,
                     actionTitle: canEdit && badge?.isAnyone == false ? L10n.Common.change : nil,
@@ -117,7 +117,7 @@
                     attachmentAnchor: .point(.trailing),
                     arrowEdge: .top
                 ) { audiencePopover }
-                MacInspectorGroup {
+                InspectorGroup {
                     if badge?.isAnyone == true {
                         MacShareAnyoneRow(onLimit: canEdit ? { store.send(.editPopoverTapped(share, .limit)) } : nil)
                             .popover(
@@ -130,7 +130,7 @@
                             MacSharePersonRow(name: person.name, email: store.userEmails[person.id])
                         }
                         if unnamedCount > 0 {
-                            MacInspectorRow(L10n.Shared.people, L10n.Shared.peopleCount(unnamedCount))
+                            InspectorRow(L10n.Shared.people, L10n.Shared.peopleCount(unnamedCount))
                         }
                     }
                 }
@@ -139,8 +139,8 @@
 
         private func access(_ facts: SharedShareFacts) -> some View {
             VStack(alignment: .leading, spacing: .space12) {
-                MacInspectorSectionHeader(title: L10n.Shared.metaAccess)
-                MacInspectorGroup {
+                InspectorSectionHeader(title: L10n.Shared.metaAccess)
+                InspectorGroup {
                     if canEdit {
                         MacInspectorControlRow(label: L10n.MacSettings.permission) {
                             DSPopup(
@@ -179,14 +179,14 @@
                             expiryPopover
                         }
                     } else {
-                        MacInspectorRow(L10n.MacSettings.permission, share.accessChoice.title)
+                        InspectorRow(L10n.MacSettings.permission, share.accessChoice.title)
                         if share.accessChoice == .custom {
                             ForEach(SharePermissionSwitch.options(isDirectory: share.isDirectory), id: \.self) { item in
                                 MacInspectorPermissionRow(item: item, isOn: share.permissions[keyPath: item.keyPath])
                             }
                         }
-                        MacInspectorRow(L10n.Common.password, facts.password)
-                        MacInspectorRow(facts.expiresTitle, facts.expires, valueColor: expiresColor(facts))
+                        InspectorRow(L10n.Common.password, facts.password)
+                        InspectorRow(facts.expiresTitle, facts.expires, valueColor: expiresColor(facts))
                     }
                 }
             }
@@ -200,7 +200,7 @@
             @ViewBuilder content: @escaping () -> some View
         ) -> some View {
             Button { store.send(.editPopoverTapped(share, popover)) } label: {
-                MacInspectorRow(label, value, valueColor: color)
+                InspectorRow(label, value, valueColor: color)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -273,8 +273,8 @@
             badge: nil,
             onToast: { _ in }
         )
-        .padding(MacInspectorMetrics.padding)
-        .frame(width: MacInspectorMetrics.width)
+        .padding(InspectorMetrics.padding)
+        .frame(width: InspectorMetrics.width)
         .background(Color.macCard)
     }
 #endif

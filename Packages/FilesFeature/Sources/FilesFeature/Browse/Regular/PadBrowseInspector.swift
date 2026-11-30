@@ -13,7 +13,7 @@
         func body(content: Content) -> some View {
             if isRegularLayout, let screen = visibleScreen {
                 content
-                    .modifier(MacBrowsePanels(
+                    .modifier(BrowsePanels(
                         store: screen,
                         isPeeking: .constant(false),
                         shareTarget: $shareTarget,

@@ -11,7 +11,7 @@ enum MacMenuShortcut {
     static let delete = "\u{2318}\u{232B}"
 }
 
-struct MacInspectorMoreMenu: View {
+struct InspectorMoreMenu: View {
     let store: StoreOf<BrowseFeature>
     let item: FileItem
     let onOpenWithFailed: (String) -> Void
@@ -85,7 +85,7 @@ struct MacInspectorMoreMenu: View {
             }
         }
         if rows.actions.canDelete {
-            MacDeleteMenuButton(isTrashAvailable: store.isTrashAvailable) {
+            DeleteMenuButton(isTrashAvailable: store.isTrashAvailable) {
                 store.send(.deleteTapped(item))
             }
         }
@@ -203,7 +203,7 @@ extension BrowseFeature.State {
     }
 #endif
 
-struct MacDeleteMenuButton: View {
+struct DeleteMenuButton: View {
     let isTrashAvailable: Bool
     let action: () -> Void
 
@@ -220,8 +220,8 @@ struct MacDeleteMenuButton: View {
 
 #Preview("Delete item") {
     ActionMenuPanel {
-        MacDeleteMenuButton(isTrashAvailable: true) {}
-        MacDeleteMenuButton(isTrashAvailable: false) {}
+        DeleteMenuButton(isTrashAvailable: true) {}
+        DeleteMenuButton(isTrashAvailable: false) {}
     }
 }
 
@@ -239,7 +239,7 @@ struct MacDeleteMenuButton: View {
     )
     state.isTrashAvailable = true
     return ActionMenuPanel {
-        MacInspectorMoreMenu(store: Store(initialState: state) { BrowseFeature() }, item: item) { _ in }
+        InspectorMoreMenu(store: Store(initialState: state) { BrowseFeature() }, item: item) { _ in }
     }
     .background(Color.macCard)
 }

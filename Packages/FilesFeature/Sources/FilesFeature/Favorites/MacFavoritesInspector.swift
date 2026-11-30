@@ -11,7 +11,7 @@
 
         func body(content: Content) -> some View {
             content
-                .macInspectorPane(
+                .inspectorPane(
                     isOpen: store.infoItem != nil,
                     onOpen: store.tableSelection.count == 1 ? { store.send(.infoSelectionTapped) } : nil,
                     onClose: { store.send(.infoDismissed) }
@@ -28,7 +28,7 @@
         }
 
         private func inspector(_ item: FileItem) -> some View {
-            MacFileInspector(
+            FileInspector(
                 item: item,
                 metadata: store.infoMetadata,
                 usage: store.infoUsage,

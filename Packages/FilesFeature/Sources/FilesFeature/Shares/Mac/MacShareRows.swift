@@ -43,7 +43,7 @@
                 }
             }
             .padding(.vertical, .space8)
-            .frame(minHeight: MacInspectorMetrics.rowHeight)
+            .frame(minHeight: InspectorMetrics.rowHeight)
         }
     }
 
@@ -62,7 +62,7 @@
                     .lineLimit(1)
             }
             .padding(.vertical, .space8)
-            .frame(maxWidth: .infinity, minHeight: MacInspectorMetrics.tileHeight, alignment: .leading)
+            .frame(maxWidth: .infinity, minHeight: InspectorMetrics.tileHeight, alignment: .leading)
             .padding(.horizontal, .space12)
             .macGroupedRows()
             .accessibilityElement(children: .combine)
@@ -124,7 +124,7 @@
                 Spacer(minLength: .space8)
                 control()
             }
-            .frame(minHeight: MacInspectorMetrics.rowHeight)
+            .frame(minHeight: InspectorMetrics.rowHeight)
         }
     }
 
@@ -153,7 +153,7 @@
                     Text(isOn ? L10n.Common.on : L10n.Common.off).type(.body3(.regular))
                 }
             }
-            .frame(minHeight: MacInspectorMetrics.rowHeight)
+            .frame(minHeight: InspectorMetrics.rowHeight)
         }
     }
 
@@ -166,16 +166,16 @@
                 MacShareStatTile(value: facts.lastOpenedShort, label: L10n.Shared.metaLastOpened)
                 MacShareStatTile(value: facts.created, label: L10n.Shared.metaShared)
             }
-            MacInspectorGroup {
+            InspectorGroup {
                 MacSharePersonRow(name: user.displayLabel, email: user.email)
                 MacSharePersonRow(name: user.username, email: nil)
             }
-            MacInspectorGroup {
+            InspectorGroup {
                 MacShareAnyoneRow {}
             }
         }
-        .padding(MacInspectorMetrics.padding)
-        .frame(width: MacInspectorMetrics.width)
+        .padding(InspectorMetrics.padding)
+        .frame(width: InspectorMetrics.width)
         .background(Color.macCard)
     }
 #endif

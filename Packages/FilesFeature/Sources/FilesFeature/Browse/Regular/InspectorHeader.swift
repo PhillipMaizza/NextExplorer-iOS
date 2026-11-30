@@ -8,7 +8,7 @@ private enum Metrics {
     static let iconSize: CGFloat = .size72
 }
 
-struct MacInspectorHeader: View {
+struct InspectorHeader: View {
     let item: FileItem
     let subtitle: String
     let serverURL: URL
@@ -18,8 +18,8 @@ struct MacInspectorHeader: View {
     var title: String?
     let onClose: () -> Void
 
-    private var previewKind: MacInspectorPreview.Kind? {
-        shouldShowThumbnails ? MacInspectorPreview.Kind(item) : nil
+    private var previewKind: InspectorPreview.Kind? {
+        shouldShowThumbnails ? InspectorPreview.Kind(item) : nil
     }
 
     private var hasPicture: Bool {
@@ -32,11 +32,11 @@ struct MacInspectorHeader: View {
             if let localFile {
                 MacLocalFilePicture(url: localFile, item: item)
             } else if let previewKind {
-                MacInspectorPreview(item: item, kind: previewKind, serverURL: serverURL)
+                InspectorPreview(item: item, kind: previewKind, serverURL: serverURL)
             }
         #else
             if let previewKind {
-                MacInspectorPreview(item: item, kind: previewKind, serverURL: serverURL)
+                InspectorPreview(item: item, kind: previewKind, serverURL: serverURL)
             }
         #endif
     }
@@ -46,11 +46,11 @@ struct MacInspectorHeader: View {
             VStack(alignment: .leading, spacing: .space16) {
                 picture
                     .frame(maxWidth: .infinity)
-                    .frame(height: MacInspectorMetrics.pictureHeight)
+                    .frame(height: InspectorMetrics.pictureHeight)
                     .background(Color.macRow)
                     .clipShape(RoundedRectangle(cornerRadius: Metrics.pictureRadius, style: .continuous))
                     .overlay(alignment: .topTrailing) {
-                        MacInspectorCloseButton(isOnPicture: true, action: onClose)
+                        InspectorCloseButton(isOnPicture: true, action: onClose)
                             .padding(Metrics.pictureInset)
                     }
                     .overlay(alignment: .bottomLeading) {
@@ -61,7 +61,7 @@ struct MacInspectorHeader: View {
                                 .padding(.horizontal, .space8)
                                 .padding(.vertical, .space2)
                                 .background(Capsule()
-                                    .fill(Color.black.opacity(MacInspectorMetrics.pictureScrimOpacity)))
+                                    .fill(Color.black.opacity(InspectorMetrics.pictureScrimOpacity)))
                                 .padding(Metrics.pictureInset)
                         }
                     }
@@ -71,7 +71,7 @@ struct MacInspectorHeader: View {
             HStack(alignment: .top, spacing: .space16) {
                 icon
                 titles
-                MacInspectorCloseButton(action: onClose)
+                InspectorCloseButton(action: onClose)
             }
         }
     }
@@ -121,27 +121,27 @@ private enum PreviewFixture {
 }
 
 #Preview("Folder") {
-    MacInspectorHeader(item: PreviewFixture.folder, subtitle: "Folder", serverURL: PreviewFixture.serverURL) {}
-        .padding(MacInspectorMetrics.padding)
-        .frame(width: MacInspectorMetrics.width)
+    InspectorHeader(item: PreviewFixture.folder, subtitle: "Folder", serverURL: PreviewFixture.serverURL) {}
+        .padding(InspectorMetrics.padding)
+        .frame(width: InspectorMetrics.width)
         .background(Color.macCard)
 }
 
 #Preview("File") {
-    MacInspectorHeader(item: PreviewFixture.file, subtitle: "ZIP · 2.4 MB", serverURL: PreviewFixture.serverURL) {}
-        .padding(MacInspectorMetrics.padding)
-        .frame(width: MacInspectorMetrics.width)
+    InspectorHeader(item: PreviewFixture.file, subtitle: "ZIP · 2.4 MB", serverURL: PreviewFixture.serverURL) {}
+        .padding(InspectorMetrics.padding)
+        .frame(width: InspectorMetrics.width)
         .background(Color.macCard)
 }
 
 #Preview("Picture") {
-    MacInspectorHeader(
+    InspectorHeader(
         item: PreviewFixture.image,
         subtitle: "JPG · 2.4 MB",
         serverURL: PreviewFixture.serverURL,
         badge: "4000 × 6000"
     ) {}
-        .padding(MacInspectorMetrics.padding)
-        .frame(width: MacInspectorMetrics.width)
+        .padding(InspectorMetrics.padding)
+        .frame(width: InspectorMetrics.width)
         .background(Color.macCard)
 }

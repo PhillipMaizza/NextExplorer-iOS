@@ -134,7 +134,7 @@ struct BrowseContentView: View {
                 galleryCurrentItemID: $galleryCurrentItemID
             ))
         #if os(macOS)
-            .modifier(MacBrowsePanels(
+            .modifier(BrowsePanels(
                 store: store,
                 isPeeking: $isPeeking,
                 shareTarget: $shareTarget,

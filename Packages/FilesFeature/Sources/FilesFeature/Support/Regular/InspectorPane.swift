@@ -1,7 +1,7 @@
 import DesignSystem
 import SwiftUI
 
-struct MacInspectorPane<Inspector: View>: ViewModifier {
+struct InspectorPane<Inspector: View>: ViewModifier {
     let isOpen: Bool
     var onOpen: (() -> Void)?
     let onClose: () -> Void
@@ -16,14 +16,14 @@ struct MacInspectorPane<Inspector: View>: ViewModifier {
                 .clipped()
             if isOpen || isHeld {
                 Color.clear
-                    .frame(width: MacInspectorMetrics.reserve)
+                    .frame(width: InspectorMetrics.reserve)
             }
         }
         .overlay(alignment: .trailing) {
             ZStack {
                 if isOpen {
                     inspector()
-                        .macInspectorColumn()
+                        .inspectorColumn()
                         .transition(.move(edge: .trailing))
                 }
             }
@@ -43,29 +43,29 @@ struct MacInspectorPane<Inspector: View>: ViewModifier {
         #if os(macOS)
         .onExitCommand(perform: isOpen ? onClose : nil)
         #endif
-        .focusedSceneValue(\.closeMacInspector, isOpen ? MacInspectorAction(perform: onClose) : nil)
-        .focusedSceneValue(\.openMacInspector, isOpen ? nil : onOpen.map { MacInspectorAction(perform: $0) })
+        .focusedSceneValue(\.closeInspector, isOpen ? InspectorAction(perform: onClose) : nil)
+        .focusedSceneValue(\.openInspector, isOpen ? nil : onOpen.map { InspectorAction(perform: $0) })
     }
 }
 
 extension View {
-    func macInspectorPane(
+    func inspectorPane(
         isOpen: Bool,
         onOpen: (() -> Void)? = nil,
         onClose: @escaping () -> Void,
         @ViewBuilder inspector: @escaping () -> some View
     ) -> some View {
-        modifier(MacInspectorPane(isOpen: isOpen, onOpen: onOpen, onClose: onClose, inspector: inspector))
+        modifier(InspectorPane(isOpen: isOpen, onOpen: onOpen, onClose: onClose, inspector: inspector))
     }
 }
 
 #if os(macOS)
-    private struct MacInspectorPanePreview: View {
+    private struct InspectorPanePreview: View {
         @State var isOpen: Bool
 
         var body: some View {
             Color.macChrome
-                .macInspectorPane(isOpen: isOpen, onOpen: { isOpen = true }, onClose: { isOpen = false }) {
+                .inspectorPane(isOpen: isOpen, onOpen: { isOpen = true }, onClose: { isOpen = false }) {
                     Color.macCard
                 }
                 .padding(.space24)
@@ -74,10 +74,10 @@ extension View {
     }
 
     #Preview("Open") {
-        MacInspectorPanePreview(isOpen: true)
+        InspectorPanePreview(isOpen: true)
     }
 
     #Preview("Closed") {
-        MacInspectorPanePreview(isOpen: false)
+        InspectorPanePreview(isOpen: false)
     }
 #endif

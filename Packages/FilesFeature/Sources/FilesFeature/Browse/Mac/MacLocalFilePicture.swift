@@ -31,7 +31,7 @@
             .task(id: url) {
                 let request = QLThumbnailGenerator.Request(
                     fileAt: url,
-                    size: CGSize(width: MacInspectorMetrics.width, height: MacInspectorMetrics.pictureHeight),
+                    size: CGSize(width: InspectorMetrics.width, height: InspectorMetrics.pictureHeight),
                     scale: displayScale,
                     representationTypes: .thumbnail
                 )
@@ -47,7 +47,7 @@
             url: URL(fileURLWithPath: "/nonexistent/report.pdf"),
             item: FileItem(name: "report.pdf", path: "", dateModified: .distantPast, size: 2_400_000, kind: "pdf")
         )
-        .frame(width: MacInspectorMetrics.width, height: MacInspectorMetrics.pictureHeight)
+        .frame(width: InspectorMetrics.width, height: InspectorMetrics.pictureHeight)
         .background(Color.macRow)
     }
 #endif

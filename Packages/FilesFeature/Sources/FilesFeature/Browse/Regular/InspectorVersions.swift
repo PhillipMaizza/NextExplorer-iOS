@@ -18,7 +18,7 @@ private enum Metrics {
     static let fadeStart: CGFloat = 0.75
 }
 
-struct MacInspectorVersionsSection: View {
+struct InspectorVersionsSection: View {
     static let anchor = "versions"
 
     let model: VersionsModel
@@ -81,7 +81,7 @@ struct MacInspectorVersionsSection: View {
 
     private var section: some View {
         VStack(alignment: .leading, spacing: Metrics.headerSpacing) {
-            MacInspectorSectionHeader(
+            InspectorSectionHeader(
                 title: L10n.FileInfo.sectionVersions,
                 count: history.versions.isEmpty ? nil : history.versions.count,
                 actionTitle: canDeleteAll ? L10n.FileInfo.deleteAll : nil,
@@ -257,13 +257,13 @@ struct MacInspectorVersionsSection: View {
         totalBytes: 34_500,
         rights: .init(canSee: true, canDownload: true, canRestore: true, canRemove: true)
     )
-    return MacInspectorVersionsSection(
+    return InspectorVersionsSection(
         model: VersionsModel(),
         history: history,
         current: FileItem(name: "notes.md", path: "Docs", dateModified: Date(), size: 19_000, kind: "md")
     )
-    .padding(MacInspectorMetrics.padding)
-    .frame(width: MacInspectorMetrics.width)
+    .padding(InspectorMetrics.padding)
+    .frame(width: InspectorMetrics.width)
     .background(Color.macCard)
 }
 
@@ -282,12 +282,12 @@ struct MacInspectorVersionsSection: View {
         totalBytes: 110_400,
         rights: .init(canSee: true, canDownload: true, canRestore: true, canRemove: true)
     )
-    return MacInspectorVersionsSection(
+    return InspectorVersionsSection(
         model: VersionsModel(),
         history: history,
         current: FileItem(name: "notes.md", path: "Docs", dateModified: Date(), size: 19_000, kind: "md")
     )
-    .padding(MacInspectorMetrics.padding)
-    .frame(width: MacInspectorMetrics.width)
+    .padding(InspectorMetrics.padding)
+    .frame(width: InspectorMetrics.width)
     .background(Color.macCard)
 }

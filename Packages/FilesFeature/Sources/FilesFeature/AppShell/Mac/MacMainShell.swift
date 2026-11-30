@@ -64,7 +64,7 @@
                 }
             }
             .onGeometryChange(for: CGFloat.self, of: \.size.width) { windowWidth = $0 }
-            .onPreferenceChange(MacInspectorReserveKey.self) { inspectorReserve = $0 }
+            .onPreferenceChange(InspectorReserveKey.self) { inspectorReserve = $0 }
             .onChange(of: isSqueezed) { _, squeezed in
                 isAccountPanelShown = false
                 withAnimation(DSMotion.controlMorph) { isSqueezedToRail = squeezed }

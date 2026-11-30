@@ -30,14 +30,14 @@
 
     #Preview("Loading") {
         MacShareUserPicker(users: [], selectedUserIDs: [], usersPhase: .loading, onToggleUser: { _ in })
-            .padding(MacInspectorMetrics.padding)
-            .frame(width: MacInspectorMetrics.width)
+            .padding(InspectorMetrics.padding)
+            .frame(width: InspectorMetrics.width)
     }
 
     #Preview("No other users") {
         MacShareUserPicker(users: [], selectedUserIDs: [], usersPhase: .loaded, onToggleUser: { _ in })
-            .padding(MacInspectorMetrics.padding)
-            .frame(width: MacInspectorMetrics.width)
+            .padding(InspectorMetrics.padding)
+            .frame(width: InspectorMetrics.width)
     }
 
     #Preview("User picker") {
@@ -47,7 +47,7 @@
             usersPhase: .loaded,
             onToggleUser: { _ in }
         )
-        .padding(MacInspectorMetrics.padding)
-        .frame(width: MacInspectorMetrics.width)
+        .padding(InspectorMetrics.padding)
+        .frame(width: InspectorMetrics.width)
     }
 #endif

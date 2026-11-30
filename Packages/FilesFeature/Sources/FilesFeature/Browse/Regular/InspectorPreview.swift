@@ -15,7 +15,7 @@ private enum Metrics {
     static let maxTextBytes: Int64 = 2 * 1_024 * 1_024
 }
 
-struct MacInspectorPreview: View {
+struct InspectorPreview: View {
     enum Kind: Equatable {
         case picture
         case video
@@ -57,7 +57,7 @@ struct MacInspectorPreview: View {
             .task(id: item.id) {
                 isSettled = false
                 isPlaying = false
-                try? await Task.sleep(for: MacInspectorMetrics.followDelay)
+                try? await Task.sleep(for: InspectorMetrics.followDelay)
                 guard !Task.isCancelled else { return }
                 isSettled = true
             }
@@ -147,17 +147,17 @@ private enum PreviewFixture {
     @MainActor
     static func square(_ item: FileItem) -> some View {
         Group {
-            if let kind = MacInspectorPreview.Kind(item) {
-                MacInspectorPreview(item: item, kind: kind, serverURL: serverURL)
+            if let kind = InspectorPreview.Kind(item) {
+                InspectorPreview(item: item, kind: kind, serverURL: serverURL)
             }
         }
         .frame(
-            width: MacInspectorMetrics.width - 2 * MacInspectorMetrics.padding,
-            height: MacInspectorMetrics.pictureHeight
+            width: InspectorMetrics.width - 2 * InspectorMetrics.padding,
+            height: InspectorMetrics.pictureHeight
         )
         .background(Color.macRow)
         .clipShape(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous))
-        .padding(MacInspectorMetrics.padding)
+        .padding(InspectorMetrics.padding)
         .background(Color.macCard)
     }
 }

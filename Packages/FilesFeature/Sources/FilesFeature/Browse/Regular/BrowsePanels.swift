@@ -3,7 +3,7 @@ import CoreModels
 import DesignSystem
 import SwiftUI
 
-struct MacBrowsePanels: ViewModifier {
+struct BrowsePanels: ViewModifier {
     let store: StoreOf<BrowseFeature>
     @Binding var isPeeking: Bool
     @Binding var shareTarget: FileItem?
@@ -23,7 +23,7 @@ struct MacBrowsePanels: ViewModifier {
 
     private func panels(_ content: Content) -> some View {
         content
-            .modifier(MacBrowseInspector(
+            .modifier(BrowseInspector(
                 screen: store,
                 versions: versions,
                 onOpen: onOpen,
@@ -51,7 +51,7 @@ struct MacBrowsePanels: ViewModifier {
                     item: item,
                     serverURL: store.serverURL,
                     account: store.cacheScope,
-                    settle: MacInspectorMetrics.followDelay
+                    settle: InspectorMetrics.followDelay
                 )
             }
     }
@@ -70,6 +70,6 @@ struct MacBrowsePanels: ViewModifier {
     }
 
     private func moreMenu(for item: FileItem) -> some View {
-        MacInspectorMoreMenu(store: store, item: item) { toastMessage = .failure($0) }
+        InspectorMoreMenu(store: store, item: item) { toastMessage = .failure($0) }
     }
 }

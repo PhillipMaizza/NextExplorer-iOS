@@ -256,14 +256,14 @@
 
     private struct MacGalleryInspector: View {
         var body: some View {
-            MacInspectorSectionHeader(title: "Details", count: 3)
-            MacInspectorGroup {
-                MacInspectorRow("Kind", "PDF")
-                MacInspectorRow("Size", "2.4 MB")
+            InspectorSectionHeader(title: "Details", count: 3)
+            InspectorGroup {
+                InspectorRow("Kind", "PDF")
+                InspectorRow("Size", "2.4 MB")
             }
-            MacInspectorQuickActions(actions: [
-                MacInspectorQuickAction(icon: IconKit.link, title: "Share") {},
-                MacInspectorQuickAction(icon: IconKit.star, title: "Favorite", isOn: true) {},
+            InspectorQuickActions(actions: [
+                InspectorQuickAction(icon: IconKit.link, title: "Share") {},
+                InspectorQuickAction(icon: IconKit.star, title: "Favorite", isOn: true) {},
             ])
         }
     }
