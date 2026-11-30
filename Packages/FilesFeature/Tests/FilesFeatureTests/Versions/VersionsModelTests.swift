@@ -280,5 +280,31 @@ struct VersionsModelTests {
             #expect(model.sharedDownload == nil)
             #expect(!FileManager.default.fileExists(atPath: url.path))
         }
+
+        @Test
+        func aDownloadedVersionOfAFileNamedWithParentFoldersStaysInItsOwnFolder() async throws {
+            let destination = LockIsolated<URL?>(nil)
+            let model = withDependencies {
+                $0.filesClient.fetchVersions = { _, path in Self.history(for: path) }
+                $0.filesClient.downloadVersion = { _, _, _, url in destination.setValue(url) }
+            } operation: {
+                VersionsModel()
+            }
+            await model.load(item: Self.file(Constants.climbingName), serverURL: serverURL, account: Self.account)
+            let version = try #require(model.history?.versions.first)
+
+            await model.download(version)?.value
+
+            let url = try #require(destination.value)
+            #expect(url.deletingLastPathComponent().deletingLastPathComponent().standardizedFileURL.path
+                == FileManager.default.temporaryDirectory.standardizedFileURL.path)
+            #expect(url.lastPathComponent.hasPrefix(Constants.climbedBase))
+            model.shareFinished()
+        }
     #endif
+
+    private enum Constants {
+        static let climbingName = "../../Documents/notes.txt"
+        static let climbedBase = "notes ("
+    }
 }
