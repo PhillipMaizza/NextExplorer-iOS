@@ -1,15 +1,24 @@
 import SwiftUI
 
 public enum ActionMenuMetrics {
-    static let width: CGFloat = 250
-    static let padding: CGFloat = 5
-    static let rowRadius: CGFloat = .radiusSmall
-    static let rowSpacing: CGFloat = .space8
     public static let iconSize: CGFloat = 13
-    static let rowIconSize: CGFloat = 15
+    static let rowRadius: CGFloat = .radiusSmall
     static let chevronSize: CGFloat = 10
     static let dividerInset: CGFloat = .space8
-    static let dividerSpacing: CGFloat = 5
+    #if os(iOS)
+        static let width: CGFloat = 280
+        static let padding: CGFloat = .space8
+        static let rowSpacing: CGFloat = .space12
+        static let rowIconSize: CGFloat = .iconSmall
+        static let rowHeight: CGFloat = .size44
+        static let dividerSpacing: CGFloat = .space4
+    #else
+        static let width: CGFloat = 250
+        static let padding: CGFloat = 5
+        static let rowSpacing: CGFloat = .space8
+        static let rowIconSize: CGFloat = 15
+        static let dividerSpacing: CGFloat = 5
+    #endif
 }
 
 private typealias Metrics = ActionMenuMetrics
@@ -84,7 +93,7 @@ public struct ActionMenuRow: View {
                 .macSquare(Metrics.rowIconSize)
                 .foregroundStyle(isDestructive ? Color.negativeText : Color.primaryDS)
             Text(title)
-                .type(.body2(.regular))
+                .type(Self.titleType)
                 .foregroundStyle(isDestructive ? Color.negativeText : Color.primaryDS)
                 .lineLimit(1)
             Spacer(minLength: .space12)
@@ -105,6 +114,12 @@ public struct ActionMenuRow: View {
         .macContextMenuRow(isHighlighted: isHovered)
         .onHover { isHovered = $0 }
     }
+
+    #if os(iOS)
+        private static let titleType = Typography.TextType.body1(.regular)
+    #else
+        private static let titleType = Typography.TextType.body2(.regular)
+    #endif
 }
 
 public struct ActionMenuButton: View {
@@ -214,7 +229,11 @@ private struct MenuRowChrome: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(.horizontal, Metrics.rowSpacing)
+        #if os(iOS)
+            .frame(minHeight: Metrics.rowHeight)
+        #else
             .macMinHeight(.small)
+        #endif
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: Metrics.rowRadius, style: .continuous)
