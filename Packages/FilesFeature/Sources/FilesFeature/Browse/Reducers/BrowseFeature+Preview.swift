@@ -13,6 +13,7 @@ extension BrowseFeature {
         state.infoUsage = nil
         state.infoPhase = .idle
         state.isInfoShowingSelection = false
+        state.isInfoFromPreview = false
         return .cancel(id: state.cancelID(.info))
     }
 
@@ -38,6 +39,7 @@ extension BrowseFeature {
 
     func loadInfo(_ state: inout State, item: FileItem, settle: Duration? = nil) -> Effect<Action> {
         state.isInfoShowingSelection = false
+        state.isInfoFromPreview = state.previewItem != nil
         state.infoItem = item
         state.infoMetadata = nil
         state.infoUsage = nil

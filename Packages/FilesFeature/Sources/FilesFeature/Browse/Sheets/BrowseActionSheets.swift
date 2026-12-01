@@ -240,9 +240,13 @@ struct BrowseActionSheets: ViewModifier {
         )
     }
 
+    private var isInfoSheetSurface: Bool {
+        isInPreview ? store.isInfoFromPreview : !isRegularLayout
+    }
+
     private var infoBinding: Binding<BrowseInfoSheetPhase?> {
         Binding(
-            get: { isFrontmost && !(isRegularLayout && !isInPreview) ? BrowseInfoSheetPhase(store: store) : nil },
+            get: { isFrontmost && isInfoSheetSurface ? BrowseInfoSheetPhase(store: store) : nil },
             set: {
                 if $0 == nil {
                     store.send(.infoDismissed)

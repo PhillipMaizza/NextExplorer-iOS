@@ -292,6 +292,7 @@ public struct BrowseFeature {
         /// derived from it.
         public var infoPhase: DataPhase = .idle
         public var isInfoShowingSelection = false
+        public var isInfoFromPreview = false
 
         public var isInspectorOpen: Bool {
             infoItem != nil || isInfoShowingSelection

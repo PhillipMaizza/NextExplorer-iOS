@@ -54,6 +54,36 @@ struct BrowseInfoAndPermissionsTests {
         #expect(usagePaths.value == [TestFolder.photos])
     }
 
+    @Test("Info asked for from the preview belongs to the preview; the inspector's does not")
+    func infoFromThePreviewIsMarkedAsThePreviews() async {
+        let notes = BrowseFixtures.file(TestFile.notes, size: 12)
+        let notesMetadata = metadata(notes, size: 12)
+        var state = BrowseFixtures.state()
+        state.infoItem = photos
+        state.infoPhase = .loaded
+        state.previewItem = notes
+        let store = BrowseFixtures.store(state) {
+            $0.filesClient.fetchMetadata = { _, _ in notesMetadata }
+        }
+        #expect(!store.state.isInfoFromPreview)
+
+        await store.send(.infoTapped(notes)) {
+            $0.infoItem = notes
+            $0.infoPhase = .loading
+            $0.isInfoFromPreview = true
+        }
+        await store.receive(\.infoMetadataResponse.success) {
+            $0.infoPhase = .loaded
+            $0.infoMetadata = notesMetadata
+        }
+        await store.send(.infoDismissed) {
+            $0.infoItem = nil
+            $0.infoMetadata = nil
+            $0.infoPhase = .idle
+            $0.isInfoFromPreview = false
+        }
+    }
+
     @Test("Info on a file fetches its metadata and skips the disk usage")
     func infoTappedOnAFileSkipsTheUsageFetch() async {
         let notes = BrowseFixtures.file(TestFile.notes, size: 12)
