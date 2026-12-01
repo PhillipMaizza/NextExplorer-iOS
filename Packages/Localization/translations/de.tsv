@@ -1496,6 +1496,7 @@ requireSignIn.toggle	Anmeldung erforderlich
 # Mac empty state guides.
 emptyGuide.goToBrowse	Zu Durchsuchen
 emptyGuide.favoritesTitle	Ordner mit einem Klick erreichen
+emptyGuide.favoritesTitleTouch	Ordner mit einem Tippen erreichen
 emptyGuide.favoritesBody	Klicke in Durchsuchen mit der rechten Maustaste auf einen Ordner und wähle „%1$@“.\nEr erscheint hier, und mit „%2$@“ gibst du ihm einen eigenen Namen, eine Farbe und ein Symbol.
 emptyGuide.favoritesBodyTouch	Halte in Durchsuchen einen Ordner gedrückt und wähle „%1$@“.\nEr erscheint hier, und mit „%2$@“ gibst du ihm einen eigenen Namen, eine Farbe und ein Symbol.
 emptyGuide.sharedTitle	Mit einem Link teilen

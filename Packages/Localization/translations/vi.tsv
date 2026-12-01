@@ -1388,6 +1388,7 @@ requireSignIn.toggle	Yêu cầu đăng nhập
 # Mac empty state guides.
 emptyGuide.goToBrowse	Đi tới Duyệt
 emptyGuide.favoritesTitle	Thư mục chỉ cách một cú nhấp
+emptyGuide.favoritesTitleTouch	Thư mục chỉ cách một lần chạm
 emptyGuide.favoritesBody	Nhấp chuột phải vào một thư mục trong Duyệt và chọn “%1$@”.\nThư mục sẽ hiện ở đây, và “%2$@” cho nó tên, màu và biểu tượng riêng.
 emptyGuide.favoritesBodyTouch	Chạm và giữ một thư mục trong Duyệt và chọn “%1$@”.\nThư mục sẽ hiện ở đây, và “%2$@” cho nó tên, màu và biểu tượng riêng.
 emptyGuide.sharedTitle	Chia sẻ bằng liên kết

@@ -1496,6 +1496,7 @@ requireSignIn.toggle	साइन इन ज़रूरी करें
 # Mac empty state guides.
 emptyGuide.goToBrowse	ब्राउज़ करें पर जाएँ
 emptyGuide.favoritesTitle	फ़ोल्डर बस एक क्लिक दूर
+emptyGuide.favoritesTitleTouch	फ़ोल्डर बस एक टैप दूर
 emptyGuide.favoritesBody	ब्राउज़ करें में किसी फ़ोल्डर पर राइट क्लिक करें और “%1$@” चुनें।\nवह यहाँ दिखेगा, और “%2$@” से उसे अपना नाम, रंग और आइकन मिलता है।
 emptyGuide.favoritesBodyTouch	ब्राउज़ करें में किसी फ़ोल्डर को दबाकर रखें और “%1$@” चुनें।\nवह यहाँ दिखेगा, और “%2$@” से उसे अपना नाम, रंग और आइकन मिलता है।
 emptyGuide.sharedTitle	लिंक से शेयर करें

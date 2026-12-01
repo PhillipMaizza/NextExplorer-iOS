@@ -1456,6 +1456,7 @@ requireSignIn.toggle	サインインを要求
 # Mac empty state guides.
 emptyGuide.goToBrowse	ブラウズへ移動
 emptyGuide.favoritesTitle	フォルダにワンクリックで
+emptyGuide.favoritesTitleTouch	フォルダにワンタップで
 emptyGuide.favoritesBody	ブラウズでフォルダを右クリックして「%1$@」を選択します。\nここに表示され、「%2$@」で名前、色、アイコンを設定できます。
 emptyGuide.favoritesBodyTouch	ブラウズでフォルダを長押しして「%1$@」を選択します。\nここに表示され、「%2$@」で名前、色、アイコンを設定できます。
 emptyGuide.sharedTitle	リンクで共有

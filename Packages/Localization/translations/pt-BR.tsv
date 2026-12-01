@@ -1491,6 +1491,7 @@ requireSignIn.toggle	Exigir login
 # Mac empty state guides.
 emptyGuide.goToBrowse	Ir para Explorar
 emptyGuide.favoritesTitle	Suas pastas a um clique
+emptyGuide.favoritesTitleTouch	Suas pastas a um toque
 emptyGuide.favoritesBody	Clique com o botão direito em uma pasta em Explorar e escolha “%1$@”.\nEla aparece aqui, e “%2$@” dá a ela um nome, uma cor e um ícone próprios.
 emptyGuide.favoritesBodyTouch	Toque e segure uma pasta em Explorar e escolha “%1$@”.\nEla aparece aqui, e “%2$@” dá a ela um nome, uma cor e um ícone próprios.
 emptyGuide.sharedTitle	Compartilhar com um link

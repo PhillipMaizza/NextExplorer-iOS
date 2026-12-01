@@ -1536,6 +1536,7 @@ requireSignIn.toggle	Solicită autentificarea
 # Mac empty state guides.
 emptyGuide.goToBrowse	Mergi la Explorează
 emptyGuide.favoritesTitle	Dosarele la un clic distanță
+emptyGuide.favoritesTitleTouch	Dosarele la o atingere distanță
 emptyGuide.favoritesBody	Fă clic dreapta pe un dosar în Explorează și alege „%1$@”.\nApare aici, iar „%2$@” îi dă un nume, o culoare și o pictogramă proprii.
 emptyGuide.favoritesBodyTouch	Ține apăsat pe un dosar în Explorează și alege „%1$@”.\nApare aici, iar „%2$@” îi dă un nume, o culoare și o pictogramă proprii.
 emptyGuide.sharedTitle	Partajează cu un link

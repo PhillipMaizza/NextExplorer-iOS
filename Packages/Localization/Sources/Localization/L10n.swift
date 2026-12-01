@@ -458,6 +458,7 @@ public enum L10n {
         public static func favoritesBody(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("emptyGuide.favoritesBody", a0, a1) }
         public static func favoritesBodyTouch(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("emptyGuide.favoritesBodyTouch", a0, a1) }
         public static var favoritesTitle: String { tr("emptyGuide.favoritesTitle") }  // "Keep folders one click away"
+        public static var favoritesTitleTouch: String { tr("emptyGuide.favoritesTitleTouch") }  // "Keep folders one tap away"
         public static var folderMissingBody: String { tr("emptyGuide.folderMissingBody") }
         public static var folderMissingTitle: String { tr("emptyGuide.folderMissingTitle") }  // "This folder isn't here"
         public static var goBack: String { tr("emptyGuide.goBack") }  // "Go Back"

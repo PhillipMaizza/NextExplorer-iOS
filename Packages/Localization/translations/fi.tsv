@@ -1426,6 +1426,7 @@ requireSignIn.toggle	Vaadi kirjautuminen
 # Mac empty state guides.
 emptyGuide.goToBrowse	Siirry Selaa-näkymään
 emptyGuide.favoritesTitle	Kansiot yhden klikkauksen päässä
+emptyGuide.favoritesTitleTouch	Kansiot yhden napautuksen päässä
 emptyGuide.favoritesBody	Napsauta kansiota hiiren oikealla painikkeella Selaa-näkymässä ja valitse ”%1$@”.\nSe näkyy täällä, ja ”%2$@” antaa sille oman nimen, värin ja kuvakkeen.
 emptyGuide.favoritesBodyTouch	Paina pitkään kansiota Selaa-näkymässä ja valitse ”%1$@”.\nSe näkyy täällä, ja ”%2$@” antaa sille oman nimen, värin ja kuvakkeen.
 emptyGuide.sharedTitle	Jaa linkillä

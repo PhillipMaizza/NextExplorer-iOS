@@ -83,15 +83,15 @@
 
     #Preview("Folder missing") {
         MacFolderMissingGuide()
-            .environment(\.showMacPreviousFolder, MacSectionOpener {})
-            .environment(\.showMacEnclosingFolder, MacSectionOpener {})
+            .environment(\.showMacPreviousFolder, SectionOpener {})
+            .environment(\.showMacEnclosingFolder, SectionOpener {})
             .frame(width: 900, height: 600)
     }
 
     #Preview("Server problem, dark") {
         MacServerProblemGuide(statusCode: 500)
-            .environment(\.retryMacFolder, MacSectionOpener {})
-            .environment(\.showMacPreviousFolder, MacSectionOpener {})
+            .environment(\.retryMacFolder, SectionOpener {})
+            .environment(\.showMacPreviousFolder, SectionOpener {})
             .frame(width: 900, height: 600)
             .preferredColorScheme(.dark)
     }

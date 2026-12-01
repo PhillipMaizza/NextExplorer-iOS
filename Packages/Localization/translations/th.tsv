@@ -1388,6 +1388,7 @@ requireSignIn.toggle	กำหนดให้ลงชื่อเข้าใ�
 # Mac empty state guides.
 emptyGuide.goToBrowse	ไปที่เรียกดู
 emptyGuide.favoritesTitle	โฟลเดอร์ที่อยู่ห่างแค่คลิกเดียว
+emptyGuide.favoritesTitleTouch	โฟลเดอร์ที่อยู่ห่างแค่แตะเดียว
 emptyGuide.favoritesBody	คลิกขวาที่โฟลเดอร์ในเรียกดูแล้วเลือก “%1$@”\nโฟลเดอร์จะแสดงที่นี่ และ “%2$@” ให้ชื่อ สี และไอคอนของตัวเอง
 emptyGuide.favoritesBodyTouch	แตะค้างที่โฟลเดอร์ในเรียกดูแล้วเลือก “%1$@”\nโฟลเดอร์จะแสดงที่นี่ และ “%2$@” ให้ชื่อ สี และไอคอนของตัวเอง
 emptyGuide.sharedTitle	แชร์ด้วยลิงก์

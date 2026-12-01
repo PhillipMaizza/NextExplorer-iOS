@@ -1509,6 +1509,7 @@ requireSignIn.toggle	Vyžadovat přihlášení
 # Mac empty state guides.
 emptyGuide.goToBrowse	Přejít do sekce Procházet
 emptyGuide.favoritesTitle	Složky na jedno kliknutí
+emptyGuide.favoritesTitleTouch	Složky na jedno klepnutí
 emptyGuide.favoritesBody	Klikněte pravým tlačítkem na složku v sekci Procházet a vyberte „%1$@“.\nObjeví se tady a pomocí „%2$@“ jí dáte vlastní název, barvu a ikonu.
 emptyGuide.favoritesBodyTouch	Podržte prst na složce v sekci Procházet a vyberte „%1$@“.\nObjeví se tady a pomocí „%2$@“ jí dáte vlastní název, barvu a ikonu.
 emptyGuide.sharedTitle	Sdílet odkazem

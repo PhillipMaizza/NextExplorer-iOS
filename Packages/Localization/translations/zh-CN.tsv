@@ -1456,6 +1456,7 @@ requireSignIn.toggle	要求登录
 # Mac empty state guides.
 emptyGuide.goToBrowse	前往浏览
 emptyGuide.favoritesTitle	一键直达文件夹
+emptyGuide.favoritesTitleTouch	轻点一下直达文件夹
 emptyGuide.favoritesBody	在“浏览”中右键点按文件夹并选择“%1$@”。\n它会显示在这里，用“%2$@”可为它设置名称、颜色和图标。
 emptyGuide.favoritesBodyTouch	在“浏览”中按住文件夹并选择“%1$@”。\n它会显示在这里，用“%2$@”可为它设置名称、颜色和图标。
 emptyGuide.sharedTitle	通过链接共享

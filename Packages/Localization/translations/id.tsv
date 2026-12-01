@@ -1388,6 +1388,7 @@ requireSignIn.toggle	Wajibkan Masuk
 # Mac empty state guides.
 emptyGuide.goToBrowse	Buka Jelajahi
 emptyGuide.favoritesTitle	Folder hanya sekali klik
+emptyGuide.favoritesTitleTouch	Folder hanya sekali ketuk
 emptyGuide.favoritesBody	Klik kanan folder di Jelajahi lalu pilih “%1$@”.\nFolder akan muncul di sini, dan “%2$@” memberinya nama, warna, dan ikon sendiri.
 emptyGuide.favoritesBodyTouch	Sentuh lama folder di Jelajahi lalu pilih “%1$@”.\nFolder akan muncul di sini, dan “%2$@” memberinya nama, warna, dan ikon sendiri.
 emptyGuide.sharedTitle	Bagikan dengan tautan

@@ -1576,6 +1576,7 @@ requireSignIn.toggle	Wymagaj logowania
 # Mac empty state guides.
 emptyGuide.goToBrowse	Przejdź do sekcji Przeglądaj
 emptyGuide.favoritesTitle	Foldery na jedno kliknięcie
+emptyGuide.favoritesTitleTouch	Foldery na jedno stuknięcie
 emptyGuide.favoritesBody	Kliknij prawym przyciskiem folder w sekcji Przeglądaj i wybierz „%1$@”.\nPojawi się tutaj, a „%2$@” nada mu własną nazwę, kolor i ikonę.
 emptyGuide.favoritesBodyTouch	Przytrzymaj folder w sekcji Przeglądaj i wybierz „%1$@”.\nPojawi się tutaj, a „%2$@” nada mu własną nazwę, kolor i ikonę.
 emptyGuide.sharedTitle	Udostępnij przez link

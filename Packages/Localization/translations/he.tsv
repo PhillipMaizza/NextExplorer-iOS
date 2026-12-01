@@ -1470,6 +1470,7 @@ requireSignIn.toggle	דרישת התחברות
 # Mac empty state guides.
 emptyGuide.goToBrowse	מעבר לעיון
 emptyGuide.favoritesTitle	תיקיות במרחק לחיצה
+emptyGuide.favoritesTitleTouch	תיקיות במרחק הקשה
 emptyGuide.favoritesBody	לחצו לחיצה ימנית על תיקייה בעיון ובחרו ״%1$@״.\nהיא תופיע כאן, ו״%2$@״ ייתן לה שם, צבע וסמל משלה.
 emptyGuide.favoritesBodyTouch	לחצו לחיצה ארוכה על תיקייה בעיון ובחרו ״%1$@״.\nהיא תופיע כאן, ו״%2$@״ ייתן לה שם, צבע וסמל משלה.
 emptyGuide.sharedTitle	שיתוף בקישור

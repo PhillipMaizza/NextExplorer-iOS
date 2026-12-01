@@ -1426,6 +1426,7 @@ requireSignIn.toggle	Απαίτηση σύνδεσης
 # Mac empty state guides.
 emptyGuide.goToBrowse	Μετάβαση στην Περιήγηση
 emptyGuide.favoritesTitle	Οι φάκελοι με ένα κλικ
+emptyGuide.favoritesTitleTouch	Οι φάκελοι με ένα άγγιγμα
 emptyGuide.favoritesBody	Κάντε δεξί κλικ σε έναν φάκελο στην Περιήγηση και επιλέξτε «%1$@».\nΕμφανίζεται εδώ, και με το «%2$@» του δίνετε δικό του όνομα, χρώμα και εικονίδιο.
 emptyGuide.favoritesBodyTouch	Πατήστε παρατεταμένα έναν φάκελο στην Περιήγηση και επιλέξτε «%1$@».\nΕμφανίζεται εδώ, και με το «%2$@» του δίνετε δικό του όνομα, χρώμα και εικονίδιο.
 emptyGuide.sharedTitle	Κοινή χρήση με σύνδεσμο

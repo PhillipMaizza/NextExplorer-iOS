@@ -1656,6 +1656,7 @@ requireSignIn.toggle	طلب تسجيل الدخول
 # Mac empty state guides.
 emptyGuide.goToBrowse	الانتقال إلى تصفح
 emptyGuide.favoritesTitle	مجلداتك على بُعد نقرة
+emptyGuide.favoritesTitleTouch	مجلداتك على بُعد لمسة
 emptyGuide.favoritesBody	انقر بزر الماوس الأيمن على مجلد في تصفح واختر «%1$@».\nسيظهر هنا، ويمنحه «%2$@» اسمًا ولونًا وأيقونة خاصة به.
 emptyGuide.favoritesBodyTouch	المس مع الاستمرار مجلدًا في تصفح واختر «%1$@».\nسيظهر هنا، ويمنحه «%2$@» اسمًا ولونًا وأيقونة خاصة به.
 emptyGuide.sharedTitle	المشاركة عبر رابط

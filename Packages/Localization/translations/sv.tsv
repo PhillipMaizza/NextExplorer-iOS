@@ -1496,6 +1496,7 @@ requireSignIn.toggle	Kräv inloggning
 # Mac empty state guides.
 emptyGuide.goToBrowse	Gå till Bläddra
 emptyGuide.favoritesTitle	Mappar ett klick bort
+emptyGuide.favoritesTitleTouch	Mappar ett tryck bort
 emptyGuide.favoritesBody	Högerklicka på en mapp i Bläddra och välj ”%1$@”.\nDen visas här, och med ”%2$@” ger du den ett eget namn, en färg och en symbol.
 emptyGuide.favoritesBodyTouch	Håll fingret på en mapp i Bläddra och välj ”%1$@”.\nDen visas här, och med ”%2$@” ger du den ett eget namn, en färg och en symbol.
 emptyGuide.sharedTitle	Dela med en länk

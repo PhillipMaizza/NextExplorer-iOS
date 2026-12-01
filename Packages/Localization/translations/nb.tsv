@@ -1426,6 +1426,7 @@ requireSignIn.toggle	Krev pålogging
 # Mac empty state guides.
 emptyGuide.goToBrowse	Gå til Utforsk
 emptyGuide.favoritesTitle	Mapper ett klikk unna
+emptyGuide.favoritesTitleTouch	Mapper ett trykk unna
 emptyGuide.favoritesBody	Høyreklikk på en mappe i Utforsk og velg «%1$@».\nDen vises her, og med «%2$@» gir du den eget navn, farge og symbol.
 emptyGuide.favoritesBodyTouch	Hold fingeren på en mappe i Utforsk og velg «%1$@».\nDen vises her, og med «%2$@» gir du den eget navn, farge og symbol.
 emptyGuide.sharedTitle	Del med en lenke

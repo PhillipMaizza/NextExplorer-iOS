@@ -5,23 +5,91 @@
 
     private enum Metrics {
         static let tileSize: CGFloat = .size64
+        static let wideTileSize: CGFloat = .size96
     }
 
     struct ListGuideView: View {
         let guide: ListGuide
+        @Environment(\.isRegularLayout) private var isRegularLayout
+        @State private var isLandscape = false
+
+        private var isWide: Bool {
+            isRegularLayout && isLandscape
+        }
 
         var body: some View {
-            EmptyGuide(title: title) {
-                EmptyGuideTile(icon: icon, size: Metrics.tileSize)
-            } detail: {
+            Group {
+                if isRegularLayout, usesRegularGuide {
+                    RegularEmptyGuide(title: title, isWide: isLandscape, showsBrowse: touchAction != nil) {
+                        if let touchAction {
+                            TouchMenuArt(lit: touchAction)
+                        } else {
+                            EmptyGuideTile(icon: icon, size: Metrics.wideTileSize)
+                        }
+                    } detail: {
+                        regularDetail
+                    }
+                } else {
+                    EmptyGuide(title: title, isWide: isWide) {
+                        EmptyGuideTile(icon: icon, size: isWide ? Metrics.wideTileSize : Metrics.tileSize)
+                    } detail: {
+                        detail
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+            .onGeometryChange(for: Bool.self) { $0.size.width > $0.size.height } action: { isLandscape = $0 }
+        }
+
+        private var usesRegularGuide: Bool {
+            switch guide {
+            case .favorites, .sharedByMe, .sharedWithMe, .offline, .trash: true
+            default: false
+            }
+        }
+
+        @ViewBuilder
+        private var regularDetail: some View {
+            if let touchBody {
+                paragraphs(touchBody)
+            } else if guide == .sharedWithMe {
+                paragraphs(L10n.Shared.emptyWithMe)
+            } else {
                 detail
             }
-            .accessibilityElement(children: .combine)
+        }
+
+        private func paragraphs(_ text: String) -> some View {
+            ForEach(Array(text.split(separator: "\n").enumerated()), id: \.offset) { _, paragraph in
+                Text(paragraph)
+                    .type(.subtitle1, style: .secondary)
+            }
+        }
+
+        private var touchAction: TouchMenuAction? {
+            switch guide {
+            case .favorites: .favorite
+            case .sharedByMe: .shareLink
+            case .offline: .offline
+            default: nil
+            }
+        }
+
+        private var touchBody: String? {
+            switch guide {
+            case .favorites: L10n.EmptyGuide.favoritesBodyTouch(
+                    L10n.Browse.actionAddToFavorites,
+                    L10n.Favorites.actionEdit
+                )
+            case .sharedByMe: L10n.EmptyGuide.sharedBodyTouch(L10n.Browse.actionShare)
+            case .offline: L10n.EmptyGuide.offlineBodyTouch(L10n.Browse.actionAvailableOffline)
+            default: nil
+            }
         }
 
         private var title: String {
             switch guide {
-            case .favorites: L10n.EmptyGuide.favoritesTitle
+            case .favorites: isRegularLayout ? L10n.EmptyGuide.favoritesTitleTouch : L10n.EmptyGuide.favoritesTitle
             case .sharedByMe: L10n.EmptyGuide.sharedTitle
             case .sharedWithMe: L10n.EmptyGuide.sharedWithMeTitle
             case .offline: L10n.EmptyGuide.offlineTitleDevice
@@ -50,14 +118,12 @@
         @ViewBuilder
         private var detail: some View {
             switch guide {
-            case .favorites:
-                message(L10n.EmptyGuide.favoritesBodyTouch(L10n.Browse.actionAddToFavorites, L10n.Favorites.actionEdit))
-            case .sharedByMe:
-                message(L10n.EmptyGuide.sharedBodyTouch(L10n.Browse.actionShare))
+            case .favorites, .sharedByMe, .offline:
+                if let touchBody {
+                    message(touchBody)
+                }
             case .sharedWithMe:
                 message(L10n.Shared.emptyWithMe)
-            case .offline:
-                message(L10n.EmptyGuide.offlineBodyTouch(L10n.Browse.actionAvailableOffline))
             case let .trash(retentionDays):
                 if let retentionDays {
                     EmptyGuideBullet(icon: IconKit.time, text: L10n.Trash.subtitle(retentionDays))
@@ -102,6 +168,14 @@
     #Preview("Read only folder") {
         ListGuideView(guide: .readOnlyFolder(canDownload: true))
             .background(Color.backgroundPrimary)
+    }
+
+    #Preview("Trash, iPad landscape, dark") {
+        ListGuideView(guide: .trash(retentionDays: 30))
+            .frame(width: 1000, height: 600)
+            .background(Color.macCard)
+            .environment(\.isRegularLayout, true)
+            .preferredColorScheme(.dark)
     }
 
     #Preview("Browse root, no volumes") {

@@ -6,29 +6,13 @@
 
     private enum Metrics {
         static let bulletIconSize: CGFloat = .size16
-        static let highlightTint: Double = .opacitySelection
-        static let menuWidth: CGFloat = 220
-    }
-
-    @MainActor
-    final class MacSectionOpener {
-        private let open: () -> Void
-
-        init(_ open: @escaping () -> Void) {
-            self.open = open
-        }
-
-        func callAsFunction() {
-            open()
-        }
     }
 
     extension EnvironmentValues {
-        @Entry var showMacBrowse: MacSectionOpener?
-        @Entry var showMacSharedWithMe: MacSectionOpener?
-        @Entry var showMacEnclosingFolder: MacSectionOpener?
-        @Entry var showMacPreviousFolder: MacSectionOpener?
-        @Entry var retryMacFolder: MacSectionOpener?
+        @Entry var showMacSharedWithMe: SectionOpener?
+        @Entry var showMacEnclosingFolder: SectionOpener?
+        @Entry var showMacPreviousFolder: SectionOpener?
+        @Entry var retryMacFolder: SectionOpener?
         @Entry var canOpenMacAccessRules = false
     }
 
@@ -78,7 +62,7 @@
 
         let message: String
         var destination: Destination? = .browse
-        @Environment(\.showMacBrowse) private var showBrowse
+        @Environment(\.showBrowse) private var showBrowse
         @Environment(\.showMacSharedWithMe) private var showSharedWithMe
 
         var body: some View {
@@ -91,7 +75,7 @@
             }
         }
 
-        private func opener(for destination: Destination) -> MacSectionOpener? {
+        private func opener(for destination: Destination) -> SectionOpener? {
             switch destination {
             case .browse: showBrowse
             case .sharedWithMe: showSharedWithMe
@@ -99,66 +83,14 @@
         }
     }
 
-    struct MacEmptyGuideMenu: View {
-        enum Item: CaseIterable {
-            case open, favorite, share, offline, delete
-
-            var title: String {
-                switch self {
-                case .open: L10n.Browse.open
-                case .share: L10n.Browse.actionShare
-                case .offline: L10n.Browse.actionAvailableOffline
-                case .favorite: L10n.Browse.actionAddToFavorites
-                case .delete: L10n.Browse.actionDelete
-                }
-            }
-
-            var icon: Image {
-                switch self {
-                case .open: IconKit.open
-                case .share: IconKit.macSidebarShared
-                case .offline: IconKit.download
-                case .favorite: IconKit.star
-                case .delete: IconKit.delete
-                }
-            }
-        }
-
-        let highlighted: Item
-
-        var body: some View {
-            VStack(alignment: .leading, spacing: .zero) {
-                ForEach(Item.allCases, id: \.self) { item in
-                    if item == .favorite || item == .delete {
-                        ActionMenuDivider()
-                    }
-                    ActionMenuRow(item.title, icon: item.icon, isDestructive: item == .delete)
-                        .background(
-                            item == highlighted ? Color.accent.opacity(Metrics.highlightTint) : Color.clear,
-                            in: RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
-                        )
-                }
-            }
-            .padding(.space4)
-            .frame(width: Metrics.menuWidth)
-            .background(Color.macCard, in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                    .strokeBorder(Color.macLine, lineWidth: .borderWidthHairline)
-            )
-            .allowsHitTesting(false)
-            .accessibilityHidden(true)
-        }
-    }
-
     struct MacMenuEmptyGuide: View {
         let title: String
         let message: String
-        let highlighted: MacEmptyGuideMenu.Item
+        let highlighted: EmptyGuideMenu.Item
 
         var body: some View {
             EmptyGuide(title: title) {
-                MacEmptyGuideMenu(highlighted: highlighted)
+                EmptyGuideMenu(highlighted: highlighted)
             } detail: {
                 MacEmptyGuideMessage(message: message)
             }
@@ -278,14 +210,14 @@
 
     #Preview("Menu guide") {
         MacListGuideView(guide: .favorites)
-            .environment(\.showMacBrowse, MacSectionOpener {})
+            .environment(\.showBrowse, SectionOpener {})
             .frame(width: 900, height: 500)
             .background(Color.macCard)
     }
 
     #Preview("Menu guide, narrow, dark") {
         MacListGuideView(guide: .offline)
-            .environment(\.showMacBrowse, MacSectionOpener {})
+            .environment(\.showBrowse, SectionOpener {})
             .frame(width: 520, height: 560)
             .background(Color.macCard)
             .preferredColorScheme(.dark)
@@ -293,7 +225,7 @@
 
     #Preview("Browse root, unassigned") {
         MacListGuideView(guide: .browseRootUnassigned)
-            .environment(\.showMacSharedWithMe, MacSectionOpener {})
+            .environment(\.showMacSharedWithMe, SectionOpener {})
             .frame(width: 900, height: 500)
             .background(Color.macCard)
     }

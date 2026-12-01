@@ -1576,6 +1576,7 @@ requireSignIn.toggle	Требовать вход
 # Mac empty state guides.
 emptyGuide.goToBrowse	Перейти в Обзор
 emptyGuide.favoritesTitle	Папки в один клик
+emptyGuide.favoritesTitleTouch	Папки в одно касание
 emptyGuide.favoritesBody	Нажмите правой кнопкой на папку в Обзоре и выберите «%1$@».\nОна появится здесь, а «%2$@» даст ей своё имя, цвет и значок.
 emptyGuide.favoritesBodyTouch	Нажмите и удерживайте папку в Обзоре и выберите «%1$@».\nОна появится здесь, а «%2$@» даст ей своё имя, цвет и значок.
 emptyGuide.sharedTitle	Поделиться ссылкой

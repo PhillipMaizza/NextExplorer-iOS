@@ -1496,6 +1496,7 @@ requireSignIn.toggle	Exigir inicio de sesión
 # Mac empty state guides.
 emptyGuide.goToBrowse	Ir a Explorar
 emptyGuide.favoritesTitle	Tus carpetas a un clic
+emptyGuide.favoritesTitleTouch	Tus carpetas a un toque
 emptyGuide.favoritesBody	Haz clic derecho en una carpeta en Explorar y elige «%1$@».\nAparece aquí, y «%2$@» le da su propio nombre, color e icono.
 emptyGuide.favoritesBodyTouch	Mantén pulsada una carpeta en Explorar y elige «%1$@».\nAparece aquí, y «%2$@» le da su propio nombre, color e icono.
 emptyGuide.sharedTitle	Compartir con un enlace

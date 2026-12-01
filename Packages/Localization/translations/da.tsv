@@ -1426,6 +1426,7 @@ requireSignIn.toggle	Kræv login
 # Mac empty state guides.
 emptyGuide.goToBrowse	Gå til Gennemse
 emptyGuide.favoritesTitle	Mapper et klik væk
+emptyGuide.favoritesTitleTouch	Mapper et tryk væk
 emptyGuide.favoritesBody	Højreklik på en mappe i Gennemse, og vælg “%1$@”.\nDen vises her, og med “%2$@” giver du den sit eget navn, farve og symbol.
 emptyGuide.favoritesBodyTouch	Hold fingeren på en mappe i Gennemse, og vælg “%1$@”.\nDen vises her, og med “%2$@” giver du den sit eget navn, farve og symbol.
 emptyGuide.sharedTitle	Del med et link

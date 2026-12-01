@@ -1496,6 +1496,7 @@ requireSignIn.toggle	Inloggen vereisen
 # Mac empty state guides.
 emptyGuide.goToBrowse	Naar Verkennen
 emptyGuide.favoritesTitle	Mappen op één klik afstand
+emptyGuide.favoritesTitleTouch	Mappen op één tik afstand
 emptyGuide.favoritesBody	Klik in Verkennen met de rechtermuisknop op een map en kies ‘%1$@’.\nHij verschijnt hier, en met ‘%2$@’ geef je hem een eigen naam, kleur en symbool.
 emptyGuide.favoritesBodyTouch	Houd in Verkennen een map ingedrukt en kies ‘%1$@’.\nHij verschijnt hier, en met ‘%2$@’ geef je hem een eigen naam, kleur en symbool.
 emptyGuide.sharedTitle	Delen met een link

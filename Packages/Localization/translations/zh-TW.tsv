@@ -1456,6 +1456,7 @@ requireSignIn.toggle	要求登入
 # Mac empty state guides.
 emptyGuide.goToBrowse	前往瀏覽
 emptyGuide.favoritesTitle	一鍵直達資料夾
+emptyGuide.favoritesTitleTouch	輕點一下直達資料夾
 emptyGuide.favoritesBody	在「瀏覽」中右鍵點按資料夾並選擇「%1$@」。\n它會顯示在這裡，用「%2$@」可為它設定名稱、顏色和圖示。
 emptyGuide.favoritesBodyTouch	在「瀏覽」中按住資料夾並選擇「%1$@」。\n它會顯示在這裡，用「%2$@」可為它設定名稱、顏色和圖示。
 emptyGuide.sharedTitle	透過連結分享

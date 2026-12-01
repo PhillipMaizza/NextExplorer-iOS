@@ -1496,6 +1496,7 @@ requireSignIn.toggle	Richiedi accesso
 # Mac empty state guides.
 emptyGuide.goToBrowse	Vai a Esplora
 emptyGuide.favoritesTitle	Cartelle a portata di clic
+emptyGuide.favoritesTitleTouch	Cartelle a portata di tocco
 emptyGuide.favoritesBody	Fai clic destro su una cartella in Esplora e scegli «%1$@».\nComparirà qui, e con «%2$@» puoi darle un nome, un colore e un’icona.
 emptyGuide.favoritesBodyTouch	Tieni premuta una cartella in Esplora e scegli «%1$@».\nComparirà qui, e con «%2$@» puoi darle un nome, un colore e un’icona.
 emptyGuide.sharedTitle	Condividi con un link

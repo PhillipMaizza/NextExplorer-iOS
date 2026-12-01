@@ -1426,6 +1426,7 @@ requireSignIn.toggle	Bejelentkezés kérése
 # Mac empty state guides.
 emptyGuide.goToBrowse	Ugrás a Böngészéshez
 emptyGuide.favoritesTitle	Mappák egy kattintásnyira
+emptyGuide.favoritesTitleTouch	Mappák egy koppintásnyira
 emptyGuide.favoritesBody	Kattints jobb gombbal egy mappára a Böngészésben, és válaszd a „%1$@” lehetőséget.\nItt jelenik meg, a „%2$@” pedig saját nevet, színt és ikont ad neki.
 emptyGuide.favoritesBodyTouch	Tarts nyomva egy mappát a Böngészésben, és válaszd a „%1$@” lehetőséget.\nItt jelenik meg, a „%2$@” pedig saját nevet, színt és ikont ad neki.
 emptyGuide.sharedTitle	Megosztás linkkel

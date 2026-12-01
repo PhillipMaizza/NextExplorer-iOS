@@ -1608,6 +1608,7 @@ browse.contentSummary	%1$@, %2$@
 # Mac empty state guides.
 emptyGuide.goToBrowse	Go to Browse
 emptyGuide.favoritesTitle	Keep folders one click away
+emptyGuide.favoritesTitleTouch	Keep folders one tap away
 emptyGuide.favoritesBody	Right click a folder in Browse and choose %1$@.\nIt shows up here, and %2$@ gives it its own name, color and icon.
 emptyGuide.favoritesBodyTouch	Touch and hold a folder in Browse and choose %1$@.\nIt shows up here, and %2$@ gives it its own name, color and icon.
 emptyGuide.sharedTitle	Share with a link

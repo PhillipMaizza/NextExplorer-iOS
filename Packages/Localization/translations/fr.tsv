@@ -1496,6 +1496,7 @@ requireSignIn.toggle	Exiger la connexion
 # Mac empty state guides.
 emptyGuide.goToBrowse	Aller à Explorer
 emptyGuide.favoritesTitle	Vos dossiers à un clic
+emptyGuide.favoritesTitleTouch	Vos dossiers à portée de doigt
 emptyGuide.favoritesBody	Faites un clic droit sur un dossier dans Explorer et choisissez « %1$@ ».\nIl apparaît ici, et « %2$@ » lui donne un nom, une couleur et une icône.
 emptyGuide.favoritesBodyTouch	Touchez longuement un dossier dans Explorer et choisissez « %1$@ ».\nIl apparaît ici, et « %2$@ » lui donne un nom, une couleur et une icône.
 emptyGuide.sharedTitle	Partager avec un lien

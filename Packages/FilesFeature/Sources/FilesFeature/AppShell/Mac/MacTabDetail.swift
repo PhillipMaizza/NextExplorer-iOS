@@ -9,19 +9,19 @@
     struct MacTabDetail: View {
         let store: StoreOf<MainTabFeature>
         @State private var inspectorReserve: CGFloat = .zero
-        @State private var browseOpener: MacSectionOpener
-        @State private var sharedWithMeOpener: MacSectionOpener
-        @State private var enclosingFolderOpener: MacSectionOpener
-        @State private var previousFolderOpener: MacSectionOpener
-        @State private var retryFolderOpener: MacSectionOpener
+        @State private var browseOpener: SectionOpener
+        @State private var sharedWithMeOpener: SectionOpener
+        @State private var enclosingFolderOpener: SectionOpener
+        @State private var previousFolderOpener: SectionOpener
+        @State private var retryFolderOpener: SectionOpener
 
         init(store: StoreOf<MainTabFeature>) {
             self.store = store
-            _browseOpener = State(initialValue: MacSectionOpener { store.send(.tabSelected(.browse)) })
-            _sharedWithMeOpener = State(initialValue: MacSectionOpener { store.send(.sharedWithMeRequested) })
-            _enclosingFolderOpener = State(initialValue: MacSectionOpener { store.send(.enclosingFolderRequested) })
-            _previousFolderOpener = State(initialValue: MacSectionOpener { store.send(.backRequested) })
-            _retryFolderOpener = State(initialValue: MacSectionOpener { store.send(.refreshSelectedTab) })
+            _browseOpener = State(initialValue: SectionOpener { store.send(.tabSelected(.browse)) })
+            _sharedWithMeOpener = State(initialValue: SectionOpener { store.send(.sharedWithMeRequested) })
+            _enclosingFolderOpener = State(initialValue: SectionOpener { store.send(.enclosingFolderRequested) })
+            _previousFolderOpener = State(initialValue: SectionOpener { store.send(.backRequested) })
+            _retryFolderOpener = State(initialValue: SectionOpener { store.send(.refreshSelectedTab) })
         }
 
         var body: some View {
@@ -35,7 +35,7 @@
                 .macFailureGuide(store.visibleFailureGuide)
                 .macEmptyGuideOverlay()
                 .macToastPane()
-                .environment(\.showMacBrowse, browseOpener)
+                .environment(\.showBrowse, browseOpener)
                 .environment(\.showMacSharedWithMe, sharedWithMeOpener)
                 .environment(\.showMacEnclosingFolder, enclosingFolderOpener)
                 .environment(\.showMacPreviousFolder, previousFolderOpener)

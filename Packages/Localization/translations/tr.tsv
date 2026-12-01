@@ -1426,6 +1426,7 @@ requireSignIn.toggle	Oturum Açmayı İste
 # Mac empty state guides.
 emptyGuide.goToBrowse	Gözat’a git
 emptyGuide.favoritesTitle	Klasörler bir tık uzakta
+emptyGuide.favoritesTitleTouch	Klasörler bir dokunuş uzakta
 emptyGuide.favoritesBody	Gözat’ta bir klasöre sağ tıklayıp “%1$@” seçeneğini seçin.\nBurada görünür ve “%2$@” ona kendi adını, rengini ve simgesini verir.
 emptyGuide.favoritesBodyTouch	Gözat’ta bir klasörü basılı tutup “%1$@” seçeneğini seçin.\nBurada görünür ve “%2$@” ona kendi adını, rengini ve simgesini verir.
 emptyGuide.sharedTitle	Bağlantıyla paylaş

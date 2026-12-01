@@ -9,32 +9,47 @@ private enum Metrics {
 
 public struct EmptyGuide<Art: View, Detail: View>: View {
     private let title: String
+    private let isWide: Bool
     private let art: () -> Art
     private let detail: () -> Detail
 
-    public init(title: String, @ViewBuilder art: @escaping () -> Art, @ViewBuilder detail: @escaping () -> Detail) {
+    public init(
+        title: String,
+        isWide: Bool = false,
+        @ViewBuilder art: @escaping () -> Art,
+        @ViewBuilder detail: @escaping () -> Detail
+    ) {
         self.title = title
+        self.isWide = isWide
         self.art = art
         self.detail = detail
     }
 
     public var body: some View {
         #if os(macOS)
-            HStack(spacing: .space48) {
-                art()
-                text
-            }
-            .padding(.space40)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            wide
         #elseif os(iOS)
-            VStack(alignment: .leading, spacing: .space24) {
-                art()
-                text
+            if isWide {
+                wide
+            } else {
+                VStack(alignment: .leading, spacing: .space24) {
+                    art()
+                    text
+                }
+                .frame(maxWidth: Metrics.phoneTextWidth, alignment: .leading)
+                .padding(.horizontal, .space32)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-            .frame(maxWidth: Metrics.phoneTextWidth, alignment: .leading)
-            .padding(.horizontal, .space32)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
         #endif
+    }
+
+    private var wide: some View {
+        HStack(spacing: .space48) {
+            art()
+            text
+        }
+        .padding(.space40)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     private var text: some View {

@@ -11,7 +11,13 @@
     struct RegularMainShell: View {
         let store: StoreOf<MainTabFeature>
         @State private var isRailChosen: Bool?
+        @State private var browseOpener: SectionOpener
         @Environment(\.layoutSize) private var layoutSize
+
+        init(store: StoreOf<MainTabFeature>) {
+            self.store = store
+            _browseOpener = State(initialValue: SectionOpener { store.send(.tabSelected(.browse)) })
+        }
 
         private var canFitSidebar: Bool {
             layoutSize.width - SidebarWidth.ideal >= Metrics.contentMinWidth
@@ -63,6 +69,7 @@
                 PaneCard(title: nil, subtitle: nil, reserve: isInspectorOpen ? InspectorMetrics.reserve : .zero) {
                     section
                         .environment(\.isSplitViewDetail, true)
+                        .environment(\.showBrowse, browseOpener)
                 }
                 .padding(.top, PaneBarMetrics.top)
             }
