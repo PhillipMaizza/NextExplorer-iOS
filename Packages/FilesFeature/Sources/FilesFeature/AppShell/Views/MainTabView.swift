@@ -242,7 +242,10 @@ public struct MainTabView: View {
 
             Tab(value: MainTabFeature.Tab.shared) {
                 if visitedTabs.contains(.shared) {
-                    SharedView(store: store.scope(state: \.shared, action: \.shared))
+                    SharedView(
+                        store: store.scope(state: \.shared, action: \.shared),
+                        folders: store.scope(state: \.sharedBrowse, action: \.sharedBrowse)
+                    )
                 }
             } label: {
                 MainTabBarLabel(

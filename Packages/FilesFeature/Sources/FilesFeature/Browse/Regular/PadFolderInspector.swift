@@ -35,9 +35,11 @@
     extension StoreOf<BrowseTabFeature> {
         var visibleScreen: StoreOf<BrowseFeature>? {
             guard state.trash == nil else { return nil }
-            guard let id = state.path.ids.last else {
-                return scope(state: \.root, action: \.root)
-            }
+            return pushedFolder ?? scope(state: \.root, action: \.root)
+        }
+
+        var pushedFolder: StoreOf<BrowseFeature>? {
+            guard let id = state.path.ids.last else { return nil }
             return scope(state: \.path[id: id], action: \.path[id: id])
         }
     }

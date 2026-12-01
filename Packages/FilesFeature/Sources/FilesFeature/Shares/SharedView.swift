@@ -192,6 +192,9 @@ private struct SharedFolderStack<Root: View>: View {
         }
         .platformAccentTint()
         .instantPushOnMac(depth: store.path.count)
+        #if os(iOS)
+            .modifier(PadFolderInspector(screen: store.pushedFolder))
+        #endif
     }
 }
 
