@@ -109,6 +109,35 @@ struct MainTabHistoryTests {
         #expect(!store.state.isInspectorOpen)
     }
 
+    @Test("Closing the inspector from the shell closes the inspected shared item")
+    func inspectorOfTheSharedTab() async throws {
+        var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)
+        state.selectedTab = .shared
+        #expect(!state.isInspectorOpen)
+        state.shared.byMe = [
+            Share(
+                id: "1",
+                shareToken: "tok1",
+                ownerId: "me",
+                sourcePath: TestPath.docsLowercase,
+                isDirectory: true,
+                accessMode: .readonly,
+                sharingType: .anyone,
+                hasPassword: false,
+                createdAt: MockDate.date,
+                updatedAt: MockDate.date
+            ),
+        ]
+        let id = try #require(state.shared.items(for: .byMe).first?.id)
+        state.shared.detail = SharedFeature.Detail(segment: .byMe, id: id)
+        #expect(state.isInspectorOpen)
+
+        let store = TestStore(initialState: state) { MainTabFeature() }
+        await store.send(.closeInspectorRequested)
+        await store.receive(\.shared.detailDismissed) { $0.shared.detail = nil }
+        #expect(!store.state.isInspectorOpen)
+    }
+
     @Test
     func backInTrashClimbsThenClosesTheDeletedFolder() async {
         var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)

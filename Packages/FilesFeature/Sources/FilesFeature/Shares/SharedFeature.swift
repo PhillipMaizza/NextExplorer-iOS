@@ -204,6 +204,10 @@ public struct SharedFeature {
         public func sharedByLabel(for share: Share) -> String {
             userNames[share.ownerId] ?? L10n.Shared.sharedByUnknown
         }
+
+        public var isInspectorOpen: Bool {
+            detail.flatMap(item(for:)) != nil
+        }
     }
 
     public enum Action: Equatable, Sendable {
@@ -295,6 +299,7 @@ public struct SharedFeature {
 
             case let .segmentChanged(segment):
                 state.segment = segment
+                state.detail = nil
                 switch state.phase(for: segment) {
                 case .loading: return .none
                 case .loaded: return fetch(state, segment: segment)

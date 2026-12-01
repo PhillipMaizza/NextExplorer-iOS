@@ -42,7 +42,7 @@ import SwiftUI
             .accessibilityLabel(L10n.Settings.sectionAccounts)
             // The label is the signed in identity; VoiceOver reads it as the button's value.
             .accessibilityValue(store.activeAccount.displayName)
-            .popover(isPresented: $isPresented, arrowEdge: .bottom) {
+            .dsPopover(isPresented: $isPresented, arrowEdge: .bottom) {
                 AccountPopover(store: store, revealSettings: revealSettings) { action in
                     isPresented = false
                     action()
@@ -51,7 +51,6 @@ import SwiftUI
                     isPresented = false
                     onChangePassword()
                 }
-                .presentationCompactAdaptation(.popover)
                 .task { store.send(.signInStatusRequested) }
             }
         }

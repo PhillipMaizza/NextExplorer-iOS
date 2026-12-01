@@ -169,7 +169,7 @@ public struct DatePopup: View {
         .fixedSize()
         .accessibilityLabel(title)
         .accessibilityValue(date.formatted(date: .long, time: .shortened))
-        .popover(isPresented: $isPresented, arrowEdge: .bottom) {
+        .dsPopover(isPresented: $isPresented, arrowEdge: .bottom) {
             VStack(alignment: .leading, spacing: .space12) {
                 MonthCalendar(selection: $date, minimum: range.lowerBound)
                 DatePicker(title, selection: $date, in: range, displayedComponents: .hourAndMinute)

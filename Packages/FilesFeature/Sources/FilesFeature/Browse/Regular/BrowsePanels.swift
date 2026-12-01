@@ -38,10 +38,8 @@ struct BrowsePanels: ViewModifier {
                 onShare: { shareTarget = $0 },
                 more: moreMenu
             ))
-            .modifier(MacVersionsDialogs(model: versions))
-        #else
-            .modifier(VersionsDialogs(model: versions))
         #endif
+            .modifier(RegularVersionsDialogs(model: versions))
             .environment(versions)
             .task(id: versionsTarget?.id) {
                 guard let item = versionsTarget else { return }

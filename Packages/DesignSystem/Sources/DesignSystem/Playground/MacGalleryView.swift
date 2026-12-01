@@ -35,7 +35,7 @@
                     }
                     MacGallerySection(title: "Feedback") { MacGalleryFeedback() }
                     MacGallerySection(title: "Alert") {
-                        MacAlertSheet(
+                        AlertDialog(
                             icon: .delete,
                             title: "Revoke Token?",
                             message: "This can't be undone.",

@@ -207,7 +207,7 @@ public struct InspectorQuickActions<More: View>: View {
                         tile(icon: IconKit.ellipsis, title: L10n.Common.more, isOn: isMoreOpen)
                     }
                     .buttonStyle(.plain)
-                    .popover(isPresented: $isMoreOpen, arrowEdge: .bottom) {
+                    .dsPopover(isPresented: $isMoreOpen, arrowEdge: .bottom) {
                         ActionMenuPanel(content: more)
                     }
                 }
@@ -274,7 +274,7 @@ public struct InspectorCloseButton: View {
             InspectorQuickAction(icon: IconKit.star, title: "Favorite", isOn: true) {},
             InspectorQuickAction(icon: IconKit.download, title: "Download", isEnabled: false) {},
         ], showsMore: true) {
-            ActionMenuButton("Rename…", icon: IconKit.rename) {}
+            ActionMenuButton("Rename", icon: IconKit.rename) {}
         }
         InspectorGroup {
             InspectorRow("Kind", "PDF")

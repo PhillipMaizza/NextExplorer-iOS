@@ -37,20 +37,15 @@ struct SharedView: View {
         )
     }
 
-    /// The item sheet. Only the reducer closes it: a swipe down arrives here as `nil`.
-    private var detailBinding: Binding<SharedFeature.Detail?> {
-        Binding(
-            get: { store.detail },
-            set: { newValue in
-                if newValue == nil, store.detail != nil {
-                    store.send(.detailDismissed)
-                }
-            }
-        )
-    }
-
     var body: some View {
         stack
+        #if os(iOS)
+            .modifier(SharedDetailPresentation(
+                store: store,
+                toast: $toastMessage,
+                isRootVisible: folders?.path.isEmpty ?? true
+            ))
+        #endif
             .tint(Color.accent)
     }
 
@@ -122,7 +117,15 @@ struct SharedView: View {
                 }
             }
         #endif
-            .paneSearch($store.searchQuery.sending(\.searchQueryChanged), prompt: L10n.Shared.searchPrompt)
+            .paneSearch(
+                store.isCurrentSegmentEmpty && store.searchQuery.isEmpty
+                    ? nil
+                    : $store.searchQuery.sending(\.searchQueryChanged),
+                prompt: L10n.Shared.searchPrompt,
+                inspector: InspectorToggle(isShown: store.isInspectorOpen, isOpen: store.isInspectorOpen) {
+                    store.send(.detailDismissed)
+                }
+            )
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if case let .cached(fetchedAt) = store.dataSources[store.segment] ?? .live {
                     DSInfoCard(L10n.Browse.offlineBannerDetail(OfflineRelativeTime.string(from: fetchedAt)))
@@ -163,11 +166,6 @@ struct SharedView: View {
             }
         #if os(macOS)
             .modifier(SharedActionPresentations(store: store, toast: $toastMessage))
-        #else
-            .sheet(item: detailBinding) { detail in
-                SharedDetailSheet(store: store, presented: detail)
-            }
-            .sharedActionToast(store: store, toast: $toastMessage, isActive: store.detail == nil)
         #endif
             .dsToast($toastMessage)
             .task { store.send(.onAppear) }

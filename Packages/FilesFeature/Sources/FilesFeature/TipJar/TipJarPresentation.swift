@@ -3,13 +3,23 @@ import CoreModels
 import DesignSystem
 import SwiftUI
 
-/// The tip jar sheet and its thank you toast. iOS hosts them in Settings, where "Buy me a
-/// coffee" sits. On the Mac both the main window (the sidebar's coffee link) and the Settings
-/// window (its Info pane) host them, and the one that was active when the jar was opened shows
-/// it and its toast.
+/// The tip jar sheet and its thank you toast. iPhone hosts them in Settings, iPad in the main
+/// shell so the sidebar link opens the jar in place. On the Mac both the main window (the
+/// sidebar's coffee link) and the Settings window (its Info pane) host them, and the one that
+/// was active when the jar was opened shows it and its toast.
 struct TipJarPresentation: ViewModifier {
+    enum Host {
+        case shell, settings
+    }
+
     @Bindable var store: StoreOf<SettingsFeature>
+    var host = Host.shell
     @State private var tipToast: DSToastMessage?
+    @Environment(\.isRegularLayout) private var isRegularLayout
+
+    private var isHost: Bool {
+        host == .shell ? isRegularLayout : !isRegularLayout
+    }
 
     #if os(macOS)
         @State private var isSheetOwner = false
@@ -21,7 +31,7 @@ struct TipJarPresentation: ViewModifier {
         #if os(macOS)
             isSheetOwner
         #else
-            true
+            isHost
         #endif
     }
 
@@ -29,7 +39,7 @@ struct TipJarPresentation: ViewModifier {
         #if os(macOS)
             isToastOwner
         #else
-            true
+            isHost
         #endif
     }
 
@@ -46,15 +56,7 @@ struct TipJarPresentation: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-        #if os(macOS)
-            .sheet(item: tipJarStore) { tipStore in
-                MacTipJarSheet(store: tipStore) { store.send(.tipJar(.dismiss)) }
-            }
-        #elseif os(iOS)
-            .dsSheet(item: tipJarStore) { tipStore in
-                TipJarSheet(store: tipStore) { store.send(.tipJar(.dismiss)) }
-            }
-        #endif
+            .modifier(TipJarSheetHost(store: tipJarStore) { store.send(.tipJar(.dismiss)) })
             .dsToast($tipToast)
             .onChange(of: store.tipToast) { _, message in
                 guard let message, shouldShowToast else { return }
@@ -72,6 +74,20 @@ struct TipJarPresentation: ViewModifier {
     }
 }
 
+private struct TipJarSheetHost: ViewModifier {
+    let store: Binding<StoreOf<TipJarFeature>?>
+    let onClose: () -> Void
+    @Environment(\.isRegularLayout) private var isRegularLayout
+
+    func body(content: Content) -> some View {
+        if isRegularLayout {
+            content.sheet(item: store) { TipJarDialog(store: $0, onClose: onClose) }
+        } else {
+            content.dsSheet(item: store) { TipJarSheet(store: $0, onClose: onClose) }
+        }
+    }
+}
+
 #Preview("Tip jar") {
     var state = SettingsFeature.State(
         serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
@@ -80,5 +96,5 @@ struct TipJarPresentation: ViewModifier {
     state.tipJar = TipJarFeature.State()
     return Color.clear
         .previewCanvas(.sheet)
-        .modifier(TipJarPresentation(store: Store(initialState: state) { SettingsFeature() }))
+        .modifier(TipJarPresentation(store: Store(initialState: state) { SettingsFeature() }, host: .settings))
 }

@@ -4,7 +4,7 @@ import FilesClient
 import FolderPickerFeature
 import Foundation
 
-/// Drives editing an existing share (the pushed `EditSharePage` on iOS, `MacEditShareSheet` on the
+/// Drives editing an existing share (the pushed `EditSharePage` on iOS, `EditShareDialog` on the
 /// Mac), saving via `PUT /api/shares/:id`. The shared path can't change; the password's current
 /// value is never shown (only a hash exists server side), so the field is keep / change / remove.
 @Reducer

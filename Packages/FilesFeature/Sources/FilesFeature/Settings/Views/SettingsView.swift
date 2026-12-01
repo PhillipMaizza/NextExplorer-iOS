@@ -270,7 +270,7 @@ struct SettingsView: View {
                     onDismiss: { store.send(.clearCacheCancelled) }
                 )
             }
-            .modifier(TipJarPresentation(store: store))
+            .modifier(TipJarPresentation(store: store, host: .settings))
             .modifier(SettingsSavedToast(store: store))
             // Here rather than on its section: a sheet attached inside a `List` section may not present.
             .sheet(item: $store.scope(

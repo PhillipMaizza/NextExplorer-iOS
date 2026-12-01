@@ -3,12 +3,13 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-/// Delete for a share, plus Edit as a sheet on the Mac, presented over whatever started them so they
-/// stack on top: the detail sheet on iOS, the table on the Mac. Only one surface applies it at a
-/// time. On iOS Edit is a page the share page pushes instead.
+/// Delete for a share, plus Edit as a dialog in the regular layout, presented over whatever started
+/// them so they stack on top: the detail sheet on iPhone, the table on iPad and the Mac. Only one
+/// surface applies it at a time. On iPhone Edit is a page the share page pushes instead.
 struct SharedActionPresentations: ViewModifier {
     @Bindable var store: StoreOf<SharedFeature>
     @Binding var toast: DSToastMessage?
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     private var deleteConfirmationBinding: Binding<Bool> {
         // No op setter: the alert is dismiss disabled and only closes through one of
@@ -17,27 +18,26 @@ struct SharedActionPresentations: ViewModifier {
         Binding(get: { store.deleteConfirmationShare != nil }, set: { _ in })
     }
 
-    #if os(macOS)
-        private var editSheetStore: Binding<StoreOf<EditShareFeature>?> {
-            Binding(
-                get: { store.editPopover == nil ? store.scope(state: \.editSheet, action: \.editSheet.presented) : nil
-                },
-                set: { newValue in
-                    if newValue == nil, store.editPopover == nil, store.editSheet != nil {
-                        store.send(.editSheet(.dismiss))
-                    }
+    private var editSheetStore: Binding<StoreOf<EditShareFeature>?> {
+        Binding(
+            get: {
+                isRegularLayout && store.editPopover == nil
+                    ? store.scope(state: \.editSheet, action: \.editSheet.presented)
+                    : nil
+            },
+            set: { newValue in
+                if newValue == nil, store.editPopover == nil, store.editSheet != nil {
+                    store.send(.editSheet(.dismiss))
                 }
-            )
-        }
-    #endif
+            }
+        )
+    }
 
     func body(content: Content) -> some View {
         content
-        #if os(macOS)
             .dsSheet(item: editSheetStore) { editStore in
-                MacEditShareSheet(store: editStore)
+                EditShareDialog(store: editStore)
             }
-        #endif
             .dsAlert(isPresented: deleteConfirmationBinding) {
                 DSAlertSheet(
                     icon: .delete,

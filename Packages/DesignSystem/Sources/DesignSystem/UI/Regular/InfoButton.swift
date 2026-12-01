@@ -31,7 +31,7 @@ public struct InfoButton: View {
         .buttonStyle(.plain)
         .accessibilityLabel(L10n.Common.moreInfo)
         .help(text)
-        .popover(isPresented: $isPresented, arrowEdge: .bottom) {
+        .dsPopover(isPresented: $isPresented, arrowEdge: .bottom) {
             Text(text)
                 .type(.body3(.regular))
                 .fixedSize(horizontal: false, vertical: true)

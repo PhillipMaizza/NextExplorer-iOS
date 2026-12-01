@@ -45,7 +45,7 @@ struct CreateShareLinkSheet: View {
 
     var body: some View {
         #if os(macOS)
-            MacCreateShareLinkSheet(store: store, onViewShares: onViewShares)
+            CreateShareLinkDialog(store: store, onViewShares: onViewShares)
         #else
             phoneBody
         #endif

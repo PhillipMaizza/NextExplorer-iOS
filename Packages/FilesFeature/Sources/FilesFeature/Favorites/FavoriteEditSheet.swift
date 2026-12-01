@@ -22,15 +22,16 @@ private enum Metrics {
 struct FavoriteEditSheet: View {
     @Bindable var store: StoreOf<FavoriteEditFeature>
     let onClose: () -> Void
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     private let iconColumns = [GridItem(.adaptive(minimum: Metrics.iconColumnMin), spacing: .space8)]
 
     var body: some View {
-        #if os(macOS)
-            MacFavoriteEditForm(store: store, onClose: onClose)
-        #else
+        if isRegularLayout {
+            FavoriteEditDialog(store: store, onClose: onClose)
+        } else {
             phoneBody
-        #endif
+        }
     }
 
     private var phoneBody: some View {

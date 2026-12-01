@@ -21,7 +21,7 @@ struct BrowseNameCell: View {
             FileTile(item: item, serverURL: serverURL, glyph: glyph)
             #if os(macOS)
                 if isRenaming {
-                    MacInlineRenameField(
+                    InlineRenameField(
                         originalName: item.name,
                         isDirectory: item.isDirectory,
                         onCommit: onRenameCommit,

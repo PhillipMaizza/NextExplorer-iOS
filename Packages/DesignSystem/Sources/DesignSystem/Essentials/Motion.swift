@@ -65,6 +65,10 @@ public enum DSMotion {
         .spring(response: 0.35, dampingFraction: 0.8)
     }
 
+    public static var paneResize: Animation {
+        .smooth(duration: appearDuration)
+    }
+
     /// How long `toast` takes.
     public static let toastDuration: Double = 0.3
 

@@ -181,6 +181,22 @@ struct SharedFeatureTests {
         }
     }
 
+    @Test("Switching segment closes the inspected item, which belongs to the other table")
+    func segmentChangeClosesTheDetail() async throws {
+        var state = SharedFeature.State(serverURL: serverURL)
+        state.byMe = [makeShare()]
+        state.phases = [.byMe: .loaded, .withMe: .loading]
+        let id = try #require(state.items(for: .byMe).first?.id)
+        state.detail = SharedFeature.Detail(segment: .byMe, id: id)
+        #expect(state.isInspectorOpen)
+        let store = TestStore(initialState: state) { SharedFeature() }
+        await store.send(.segmentChanged(.withMe)) {
+            $0.segment = .withMe
+            $0.detail = nil
+        }
+        #expect(!store.state.isInspectorOpen)
+    }
+
     @Test
     func editTappedPresentsTheSheetSeededFromTheShareAndAnUpdateSwapsTheRow() async {
         let share = makeShare(id: "s1", expiresAt: MockDate.date.addingTimeInterval(3_600))

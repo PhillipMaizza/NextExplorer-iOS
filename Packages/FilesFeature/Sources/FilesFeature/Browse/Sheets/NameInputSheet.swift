@@ -37,6 +37,7 @@ struct NameInputSheet: View {
     private let isRenaming: Bool
     @State private var name: String
     @FocusState private var isFieldFocused: Bool
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     init(
         icon: Image,
@@ -96,46 +97,44 @@ struct NameInputSheet: View {
     }
 
     var body: some View {
-        #if os(macOS)
-            macBody
-        #else
+        if isRegularLayout {
+            dialogBody
+        } else {
             phoneBody
-        #endif
+        }
     }
 
-    #if os(macOS)
-        /// A native Mac dialog: the field, its error, then Cancel and the confirm button.
-        private var macBody: some View {
-            FormSheet(
-                title: title,
-                confirmTitle: confirmTitle,
-                isConfirmEnabled: canSubmit,
-                isWorking: isBusy,
-                onCancel: onCancel,
-                onConfirm: submit
-            ) {
-                FormSheetRow(L10n.Browse.renameNamePlaceholder) {
-                    RegularTextField(
-                        placeholder,
-                        text: nameBinding,
-                        prompt: placeholder,
-                        isInvalid: validationError != nil
-                    )
-                    .focused($isFieldFocused)
-                    .autocorrectionDisabled()
-                    .onSubmit(submit)
-                    if let line = validationError ?? hint {
-                        Text(line)
-                            .type(.body3(.regular), style: validationError == nil ? .secondary : .error)
-                            .contentTransition(.opacity)
-                            .animation(DSMotion.stateFade, value: line)
-                            .macDialogReveal()
-                    }
+    /// The Mac dialog, also on iPad: the field, its error, then Cancel and the confirm button.
+    private var dialogBody: some View {
+        FormSheet(
+            title: title,
+            confirmTitle: confirmTitle,
+            isConfirmEnabled: canSubmit,
+            isWorking: isBusy,
+            onCancel: onCancel,
+            onConfirm: submit
+        ) {
+            FormSheetRow(L10n.Browse.renameNamePlaceholder) {
+                RegularTextField(
+                    placeholder,
+                    text: nameBinding,
+                    prompt: placeholder,
+                    isInvalid: validationError != nil
+                )
+                .focused($isFieldFocused)
+                .autocorrectionDisabled()
+                .onSubmit(submit)
+                if let line = validationError ?? hint {
+                    Text(line)
+                        .type(.body3(.regular), style: validationError == nil ? .secondary : .error)
+                        .contentTransition(.opacity)
+                        .animation(DSMotion.stateFade, value: line)
+                        .macDialogReveal()
                 }
             }
-            .task { isFieldFocused = true }
         }
-    #endif
+        .task { isFieldFocused = true }
+    }
 
     private var phoneBody: some View {
         DSDynamicHeightSheet {

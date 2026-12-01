@@ -23,13 +23,14 @@ private enum Constants {
 struct PermissionsSheet: View {
     @Bindable var store: StoreOf<PermissionsFeature>
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     var body: some View {
-        #if os(macOS)
-            MacPermissionsSheet(store: store)
-        #else
+        if isRegularLayout {
+            PermissionsDialog(store: store)
+        } else {
             phoneBody
-        #endif
+        }
     }
 
     private var phoneBody: some View {

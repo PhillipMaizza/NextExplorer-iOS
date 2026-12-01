@@ -93,7 +93,7 @@
     }
 
     #Preview("Row menu") {
-        macSharedPreview(.byMe) { store in
+        sharedPanePreview(.byMe) { store in
             Menu(L10n.Common.copy) {
                 MacSharedRowMenu(
                     share: Share.previewSharedByMe[0],

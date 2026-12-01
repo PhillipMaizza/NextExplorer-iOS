@@ -9,16 +9,35 @@ struct InspectorPane<Inspector: View>: ViewModifier {
 
     @State private var isHeld = false
 
+    private var motion: Animation {
+        #if os(iOS)
+            DSMotion.paneResize
+        #else
+            DSMotion.stateFade
+        #endif
+    }
+
+    private var isReserved: Bool {
+        #if os(iOS)
+            isOpen
+        #else
+            isOpen || isHeld
+        #endif
+    }
+
     func body(content: Content) -> some View {
         HStack(spacing: 0) {
             content
                 .frame(maxWidth: .infinity)
                 .clipped()
-            if isOpen || isHeld {
+            if isReserved {
                 Color.clear
                     .frame(width: InspectorMetrics.reserve)
             }
         }
+        #if os(iOS)
+        .animation(motion, value: isReserved)
+        #endif
         .overlay(alignment: .trailing) {
             ZStack {
                 if isOpen {
@@ -27,11 +46,12 @@ struct InspectorPane<Inspector: View>: ViewModifier {
                         .transition(.move(edge: .trailing))
                 }
             }
-            .animation(DSMotion.stateFade, value: isOpen)
+            .animation(motion, value: isOpen)
             #if os(iOS)
                 .padding(.trailing, PaneInset.section)
             #endif
         }
+        #if os(macOS)
         .task(id: isOpen) {
             guard !isOpen else {
                 isHeld = true
@@ -40,7 +60,6 @@ struct InspectorPane<Inspector: View>: ViewModifier {
             guard await (try? DSMotion.waitForStep(.seconds(DSMotion.stateFadeDuration))) != nil else { return }
             isHeld = false
         }
-        #if os(macOS)
         .onExitCommand(perform: isOpen ? onClose : nil)
         #endif
         .focusedSceneValue(\.closeInspector, isOpen ? InspectorAction(perform: onClose) : nil)

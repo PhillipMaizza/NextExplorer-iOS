@@ -98,11 +98,7 @@ struct MainTabSidebar: View {
         #endif
     }
 
-    /// The Mac's main window hosts the tip jar; on iPad it is Settings, so the jar opens there.
     private func openTipJar() {
-        #if os(iOS)
-            store.send(.tabSelected(.settings))
-        #endif
         store.send(.settings(.tipJarButtonTapped))
     }
 

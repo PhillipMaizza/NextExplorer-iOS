@@ -183,7 +183,7 @@
                     )
                     VStack(alignment: .leading, spacing: .space4) {
                         Text(L10n.TwoFactor.keyLabel).type(.body3(.semibold), style: .secondary)
-                        MacCopyField(setup.secret, copyLabel: L10n.TwoFactor.copyKeyAccessibilityLabel) {
+                        CopyField(setup.secret, copyLabel: L10n.TwoFactor.copyKeyAccessibilityLabel) {
                             PlatformPasteboard.copySecret(setup.secret)
                         }
                     }

@@ -97,7 +97,7 @@
                 onCancel: {},
                 onConfirm: onDone
             ) {
-                MacCopyBox(
+                CopyBox(
                     issued.secret,
                     isProminent: true,
                     isMonospaced: true,
@@ -130,7 +130,7 @@
                 MacAPITokenIssuedSheet(issued: issued) { store.send(.issuedDismissed) }
             }
             .sheet(item: Binding(get: { store.tokenPendingRevoke }, set: { _ in })) { token in
-                MacAlertSheet(
+                AlertDialog(
                     icon: .delete,
                     title: L10n.ApiTokens.revokeTitle,
                     message: L10n.ApiTokens.revokeMessage(token.name),

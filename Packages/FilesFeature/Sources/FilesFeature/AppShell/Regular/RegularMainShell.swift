@@ -64,13 +64,14 @@
                     section
                         .environment(\.isSplitViewDetail, true)
                 }
-                .animation(DSMotion.stateFade, value: isInspectorOpen)
                 .padding(.top, PaneBarMetrics.top)
             }
             .macChromeBackground()
             .macPalette()
             .ignoresSafeArea(.keyboard, edges: .bottom)
-            .animation(DSMotion.controlMorph, value: isRail)
+            .modifier(TipJarPresentation(store: store.scope(state: \.settings, action: \.settings)))
+            .animation(DSMotion.paneResize, value: isRail)
+            .animation(DSMotion.paneResize, value: isInspectorOpen)
             .onChange(of: canFitSidebar) { isRailChosen = nil }
             .onChange(of: isInspectorCrowding) { _, isCrowding in
                 if isCrowding {

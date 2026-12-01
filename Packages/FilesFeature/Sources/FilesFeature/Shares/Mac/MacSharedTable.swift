@@ -242,7 +242,7 @@
         _ segment: SharedFeature.Segment,
         mutate: (inout SharedFeature.State) -> Void = { _ in }
     ) -> some View {
-        macSharedPreview(segment, mutate: mutate) {
+        sharedPanePreview(segment, mutate: mutate) {
             MacSharedTable(
                 store: $0,
                 segment: segment,

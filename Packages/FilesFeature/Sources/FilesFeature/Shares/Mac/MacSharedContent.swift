@@ -51,7 +51,7 @@
             }
             .inspectorPane(isOpen: item != nil, onClose: { selection = [] }) {
                 if let item {
-                    MacSharedInspector(
+                    SharedInspector(
                         store: store,
                         segment: segment,
                         item: item,
@@ -97,26 +97,12 @@
         var token: Any?
     }
 
-    /// A Shared store over the mock lists, for the Mac previews.
-    @MainActor
-    func macSharedPreview(
-        _ segment: SharedFeature.Segment,
-        mutate: (inout SharedFeature.State) -> Void = { _ in },
-        @ViewBuilder content: (StoreOf<SharedFeature>) -> some View
-    ) -> some View {
-        content(sharedPreviewStore { state in
-            state.segment = segment
-            mutate(&state)
-        })
-        .backgroundGradient()
-    }
-
     @MainActor
     private func contentPreview(
         _ segment: SharedFeature.Segment,
         mutate: (inout SharedFeature.State) -> Void = { _ in }
     ) -> some View {
-        macSharedPreview(segment, mutate: mutate) { store in
+        sharedPanePreview(segment, mutate: mutate) { store in
             MacSharedContent(store: store, onToast: { _ in }) {
                 PaneHeader(title: L10n.Shared.navigationTitle, inset: PaneInset.sectionHeader)
             }

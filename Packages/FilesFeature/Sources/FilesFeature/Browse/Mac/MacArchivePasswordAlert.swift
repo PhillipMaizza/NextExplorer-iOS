@@ -14,7 +14,7 @@
         }
 
         var body: some View {
-            MacAlertSheet(
+            AlertDialog(
                 icon: .lock,
                 title: L10n.Browse.archivePasswordTitle,
                 message: L10n.Browse.archivePasswordMessage,
