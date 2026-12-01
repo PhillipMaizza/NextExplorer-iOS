@@ -7,8 +7,6 @@ import Localization
 import SwiftUI
 
 private enum Constants {
-    /// Uneven redacted name / size / location widths so the skeleton doesn't line up as flat
-    /// columns. Each row is `(name, "size • location")`.
     static let skeletonEntries = [
         (8, 4, 7), (13, 5, 4), (6, 3, 9), (11, 4, 5), (16, 5, 6),
         (7, 3, 8), (10, 4, 4), (5, 4, 10), (12, 5, 5), (9, 3, 7),
@@ -94,8 +92,6 @@ struct OfflineTabView: View {
 
     @ViewBuilder
     private var downloadRows: some View {
-        // Bound once: `displayedDownloads` filters + sorts on every read, and the separator
-        // checks below would otherwise derive again it per row.
         let downloads = store.displayedDownloads
         let firstID = downloads.first?.id
         let lastID = downloads.last?.id
@@ -213,6 +209,9 @@ struct OfflineTabView: View {
             favorites: favorites,
             onPreview: { previewedDownload = $0 }
         )
+        #if os(iOS)
+        .previewZoom(zoom)
+        #endif
     }
 
     var body: some View {

@@ -13,6 +13,7 @@
         let saved: [LocalDownload]
         var favorites: IdentifiedArrayOf<Favorite> = []
         let onPreview: (LocalDownload) -> Void
+        var zoom: PreviewZoomContext?
 
         @State private var phase = OfflineDownloadProgress.Phase.idle
         @State private var width = CGFloat.infinity
@@ -40,7 +41,13 @@
                 selectedIDs: store.isSelecting ? Set(rows.filter(isSelected).map(\.id)) : nil,
                 onOpen: open
             ) { column, row in
-                OfflineCell(column: column, row: row, phase: phase, favorites: favorites)
+                OfflineCell(
+                    column: column,
+                    row: row,
+                    phase: phase,
+                    favorites: favorites,
+                    matchedSource: matchedSource(for: row)
+                )
             } menu: { row in
                 Button { store.send(.tableSelectionChanged([row.id])) } label: {
                     Label { Text(L10n.Browse.actionGetInfo) } icon: { MenuIcon.getInfo.image }
@@ -62,6 +69,19 @@
             }
             .measuredTableWidth($width)
             .onOfflinePhaseChange(isInitial: true) { phase = $0 }
+        }
+
+        func previewZoom(_ zoom: PreviewZoomContext) -> Self {
+            var table = self
+            table.zoom = zoom
+            return table
+        }
+
+        private func matchedSource(for row: OfflineTableRow) -> PreviewMatchedSource? {
+            switch row {
+            case let .pinned(usage): usage.root.isDirectory ? nil : zoom?.source(for: usage.root.path)
+            case let .saved(download): zoom?.source(for: download.id)
+            }
         }
 
         private func removeButton(_ usage: OfflinePinnedRootUsage) -> some View {

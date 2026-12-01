@@ -102,6 +102,7 @@ struct OfflineCell: View {
     let row: OfflineTableRow
     let phase: OfflineDownloadProgress.Phase
     let favorites: IdentifiedArrayOf<Favorite>
+    var matchedSource: PreviewMatchedSource?
 
     var body: some View {
         switch column {
@@ -155,6 +156,7 @@ struct OfflineCell: View {
                 ItemTile(name: download.fileName, isDirectory: false)
             }
         }
+        .previewMatchedSource(matchedSource)
         .accessibilityHidden(true)
     }
 }

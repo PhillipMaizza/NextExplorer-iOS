@@ -461,7 +461,7 @@
  "Packages/FilesFeature/Sources/FilesFeature/Downloads/Views/DownloadRowContextMenu.swift": 2,
  "Packages/FilesFeature/Sources/FilesFeature/Downloads/Views/OfflineSelectionToolbar.swift": 3,
  "Packages/FilesFeature/Sources/FilesFeature/Downloads/Views/OfflineTabDragToSelect.swift": 4,
- "Packages/FilesFeature/Sources/FilesFeature/Downloads/Views/OfflineTabView.swift": 26,
+ "Packages/FilesFeature/Sources/FilesFeature/Downloads/Views/OfflineTabView.swift": 22,
  "Packages/FilesFeature/Sources/FilesFeature/Favorites/FavoriteColor.swift": 6,
  "Packages/FilesFeature/Sources/FilesFeature/Favorites/FavoriteEditFeature.swift": 7,
  "Packages/FilesFeature/Sources/FilesFeature/Favorites/FavoriteEditSheet.swift": 5,

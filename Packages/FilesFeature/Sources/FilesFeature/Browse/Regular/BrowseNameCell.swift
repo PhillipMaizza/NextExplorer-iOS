@@ -13,12 +13,14 @@ struct BrowseNameCell: View {
     var isLaunchFolder = false
     var isOffline = false
     var isFavorite = false
+    var matchedSource: PreviewMatchedSource?
     var onRenameCommit: (String) -> Void = { _ in }
     var onRenameCancel: () -> Void = {}
 
     var body: some View {
         HStack(spacing: .space8) {
             FileTile(item: item, serverURL: serverURL, glyph: glyph)
+                .previewMatchedSource(matchedSource)
             #if os(macOS)
                 if isRenaming {
                     InlineRenameField(

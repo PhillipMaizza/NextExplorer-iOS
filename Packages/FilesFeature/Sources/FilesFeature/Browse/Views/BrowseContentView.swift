@@ -171,7 +171,9 @@ struct BrowseContentView: View {
                     ) { fileActionsMenu(for: $0) }
                 #else
                     VStack(spacing: 0) {
-                        BrowsePadTable(store: store, onOpen: handleTap) { fileActionsMenu(for: $0) }
+                        BrowsePadTable(store: store, source: previewSource, onOpen: handleTap) {
+                            fileActionsMenu(for: $0)
+                        }
                         BrowseOfflineFooter(store: store)
                     }
                     .transition(.opacity)

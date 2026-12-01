@@ -8,6 +8,7 @@
 
     struct BrowsePadTable<FileActions: View>: View {
         let store: StoreOf<BrowseFeature>
+        let source: BrowsePreviewSource
         let onOpen: (FileItem) -> Void
         @ViewBuilder let fileActions: (FileItem) -> FileActions
 
@@ -66,7 +67,8 @@
                 isCut: isCut(item),
                 isLaunchFolder: item.id == store.launchFolder,
                 isOffline: store.offlineItemIDs.contains(item.id),
-                isFavorite: store.favoritePaths.contains(item.id)
+                isFavorite: store.favoritePaths.contains(item.id),
+                matchedSource: source.matched(item.id)
             )
         }
 
@@ -96,26 +98,29 @@
         }
     }
 
+    private struct PadTablePreview: View {
+        let width: CGFloat
+        @Namespace private var namespace
+
+        var body: some View {
+            BrowsePadTable(
+                store: Store(initialState: .preview(items: browsePreviewItems)) { BrowseFeature() },
+                source: BrowsePreviewSource(namespace: namespace, visibility: PreviewSourceVisibility()),
+                onOpen: { _ in },
+                fileActions: { _ in EmptyView() }
+            )
+            .frame(width: width, height: 500)
+            .background(Color.macCard)
+            .macPalette()
+        }
+    }
+
     #Preview("iPad table") {
-        BrowsePadTable(
-            store: Store(initialState: .preview(items: browsePreviewItems)) { BrowseFeature() },
-            onOpen: { _ in },
-            fileActions: { _ in EmptyView() }
-        )
-        .frame(width: 1000, height: 500)
-        .background(Color.macCard)
-        .macPalette()
+        PadTablePreview(width: 1000)
     }
 
     #Preview("iPad table, portrait, dark") {
-        BrowsePadTable(
-            store: Store(initialState: .preview(items: browsePreviewItems)) { BrowseFeature() },
-            onOpen: { _ in },
-            fileActions: { _ in EmptyView() }
-        )
-        .frame(width: 620, height: 500)
-        .background(Color.macCard)
-        .macPalette()
-        .preferredColorScheme(.dark)
+        PadTablePreview(width: 620)
+            .preferredColorScheme(.dark)
     }
 #endif
