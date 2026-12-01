@@ -35,11 +35,15 @@ struct FavoritesView: View {
         #endif
     }
 
-    @Environment(\.isRegularLayout) private var isTable
+    @Environment(\.isRegularLayout) private var isRegularLayout
+
+    private var isTable: Bool {
+        isRegularLayout && viewMode != .grid
+    }
 
     private var isPadTable: Bool {
         #if os(iOS)
-            isTable
+            isRegularLayout
         #else
             false
         #endif
@@ -281,7 +285,14 @@ struct FavoritesView: View {
         .navigationHistoryTitle(L10n.Favorites.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         #if os(iOS)
-            .modifier(PadFavoritesChrome(store: store))
+            .modifier(PadFavoritesChrome(
+                store: store,
+                isGrid: .isGrid(
+                    $viewModeRaw,
+                    grid: FileListViewMode.grid.rawValue,
+                    list: FileListViewMode.list.rawValue
+                )
+            ))
         #endif
             .task {
                 store.send(.onAppear)

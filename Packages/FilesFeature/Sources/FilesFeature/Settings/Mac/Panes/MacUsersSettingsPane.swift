@@ -1,14 +1,14 @@
-#if os(macOS)
-    import ComposableArchitecture
-    import CoreModels
-    import DesignSystem
-    import Localization
-    import SwiftUI
+import ComposableArchitecture
+import CoreModels
+import DesignSystem
+import Localization
+import SwiftUI
 
-    struct MacUsersSettingsPane: View {
-        @Bindable var store: StoreOf<UserManagementFeature>
+struct MacUsersSettingsPane: View {
+    @Bindable var store: StoreOf<UserManagementFeature>
 
-        var body: some View {
+    var body: some View {
+        #if os(macOS)
             HStack(spacing: .zero) {
                 MacUsersList(store: store)
                     .frame(width: MacUsersList.width)
@@ -17,11 +17,7 @@
                 Rectangle()
                     .fill(Color.macLine)
                     .frame(width: .borderWidthHairline)
-                FormPage {
-                    if let user = store.detailUser {
-                        MacUserDetailForm(store: store, user: user)
-                    }
-                }
+                detailForm
             }
             .overlay(alignment: .top) {
                 Rectangle()
@@ -38,28 +34,70 @@
                     store.send(.userTapped(firstID))
                 }
             }
-            .sheet(isPresented: Binding(get: { store.createSheet != nil }, set: {
+            .modifier(UserManagementDialogs(store: store, isActive: true))
+        #else
+            MacUsersList(store: store)
+                .padding(.horizontal, PaneInset.header - .space12)
+                .padding(.top, .space16)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                .task { store.send(.onAppear) }
+                .modifier(UserManagementDialogs(store: store, isActive: store.detailUserID == nil))
+                .navigationDestination(isPresented: Binding(
+                    get: { store.detailUserID != nil },
+                    set: { isShown in
+                        if !isShown {
+                            store.send(.detailDismissed)
+                        }
+                    }
+                )) {
+                    PadPushedPage(
+                        title: store.detailUser?.displayLabel ?? "",
+                        onBack: { store.send(.detailDismissed) }
+                    ) {
+                        detailForm
+                    }
+                    .modifier(UserManagementDialogs(store: store, isActive: store.detailUserID != nil))
+                }
+        #endif
+    }
+
+    private var detailForm: some View {
+        FormPage {
+            if let user = store.detailUser {
+                MacUserDetailForm(store: store, user: user)
+            }
+        }
+    }
+}
+
+private struct UserManagementDialogs: ViewModifier {
+    let store: StoreOf<UserManagementFeature>
+    let isActive: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .sheet(isPresented: Binding(get: { isActive && store.createSheet != nil }, set: {
                 if !$0 {
                     store.send(.createSheetDismissed)
                 }
             })) {
                 MacCreateUserSheet(store: store)
             }
-            .sheet(isPresented: Binding(get: { store.passwordSheet != nil }, set: {
+            .sheet(isPresented: Binding(get: { isActive && store.passwordSheet != nil }, set: {
                 if !$0 {
                     store.send(.passwordSheetDismissed)
                 }
             })) {
                 MacSetPasswordSheet(store: store)
             }
-            .sheet(isPresented: Binding(get: { store.volumeSheet != nil }, set: {
+            .sheet(isPresented: Binding(get: { isActive && store.volumeSheet != nil }, set: {
                 if !$0 {
                     store.send(.volumeSheetDismissed)
                 }
             })) {
                 MacVolumeAssignSheet(store: store)
             }
-            .dsAlert(isPresented: Binding(get: { store.volumeToRemove != nil }, set: { _ in })) {
+            .dsAlert(isPresented: Binding(get: { isActive && store.volumeToRemove != nil }, set: { _ in })) {
                 DSAlertSheet(
                     icon: .drive,
                     title: L10n.UserDetail.removeVolumeTitle,
@@ -72,7 +110,7 @@
                     onDismiss: { store.send(.removeVolumeCancelled) }
                 )
             }
-            .dsAlert(isPresented: Binding(get: { store.userToGrantAdmin != nil }, set: { _ in })) {
+            .dsAlert(isPresented: Binding(get: { isActive && store.userToGrantAdmin != nil }, set: { _ in })) {
                 DSAlertSheet(
                     icon: .shield,
                     title: L10n.UserDetail.grantAdminTitle,
@@ -85,10 +123,10 @@
                     onDismiss: { store.send(.grantAdminCancelled) }
                 )
             }
-            .dsAlert(isPresented: Binding(get: { store.isConfirmingSecurityReset }, set: { _ in })) {
+            .dsAlert(isPresented: Binding(get: { isActive && store.isConfirmingSecurityReset }, set: { _ in })) {
                 securityResetAlert(store: store)
             }
-            .dsAlert(isPresented: Binding(get: { store.userToDelete != nil }, set: { _ in })) {
+            .dsAlert(isPresented: Binding(get: { isActive && store.userToDelete != nil }, set: { _ in })) {
                 DSAlertSheet(
                     icon: .delete,
                     title: L10n.UserDetail.removeUserTitle,
@@ -101,33 +139,32 @@
                     onDismiss: { store.send(.deleteUserCancelled) }
                 )
             }
-        }
     }
+}
 
-    #Preview("Users") {
-        var state = UserManagementFeature.State(
-            serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
-            currentUserID: "u1"
-        )
-        state.users = IdentifiedArray(uniqueElements: User.previewManagedUsers)
-        state.phase = .loaded
-        return MacUsersSettingsPane(store: Store(initialState: state) { UserManagementFeature() } withDependencies: {
-            $0.filesClient = .previewValue
-        })
-        .previewCanvas(.settingsPane)
-    }
+#Preview("Users") {
+    var state = UserManagementFeature.State(
+        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        currentUserID: "u1"
+    )
+    state.users = IdentifiedArray(uniqueElements: User.previewManagedUsers)
+    state.phase = .loaded
+    return MacUsersSettingsPane(store: Store(initialState: state) { UserManagementFeature() } withDependencies: {
+        $0.filesClient = .previewValue
+    })
+    .previewCanvas(.settingsPane)
+}
 
-    #Preview("Users: grant admin alert") {
-        var state = UserManagementFeature.State(
-            serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
-            currentUserID: "u1"
-        )
-        state.users = IdentifiedArray(uniqueElements: User.previewManagedUsers)
-        state.phase = .loaded
-        state.userToGrantAdmin = User.previewManagedUsers.first
-        return MacUsersSettingsPane(store: Store(initialState: state) { UserManagementFeature() } withDependencies: {
-            $0.filesClient = .previewValue
-        })
-        .previewCanvas(.settingsPane)
-    }
-#endif
+#Preview("Users: grant admin alert") {
+    var state = UserManagementFeature.State(
+        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        currentUserID: "u1"
+    )
+    state.users = IdentifiedArray(uniqueElements: User.previewManagedUsers)
+    state.phase = .loaded
+    state.userToGrantAdmin = User.previewManagedUsers.first
+    return MacUsersSettingsPane(store: Store(initialState: state) { UserManagementFeature() } withDependencies: {
+        $0.filesClient = .previewValue
+    })
+    .previewCanvas(.settingsPane)
+}

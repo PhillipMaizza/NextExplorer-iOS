@@ -169419,7 +169419,192 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "按右鍵點一下資料夾並選擇「啟動時打開」，或按一下「選擇⋯」即可更改。"
+            "value": "按右鍵點一下資料夾並選擇「啟動時打開」，或按一下「選擇」即可更改。"
+          }
+        }
+      }
+    },
+    "settings.launchFolderFooterTouch": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touch and hold a folder and choose Open at Launch, or tap Choose, to change it."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المس مجلدًا مع الاستمرار واختر «فتح عند التشغيل»، أو اضغط «اختيار»، لتغييره."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podržte prst na složce a zvolte Otevřít při spuštění, nebo klepněte na Vybrat, abyste ji změnili."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold fingeren på en mappe og vælg Åbn ved start, eller tryk på Vælg, for at ændre det."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte einen Ordner gedrückt und wähle „Beim Start öffnen“ oder tippe auf „Auswählen“, um das zu ändern."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αγγίξτε παρατεταμένα έναν φάκελο και επιλέξτε Άνοιγμα κατά την εκκίνηση, ή πατήστε Επιλογή, για αλλαγή."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén pulsada una carpeta y elige Abrir al iniciar, o toca Elegir, para cambiarla."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pidä kansiota painettuna ja valitse Avaa käynnistyksessä tai napauta Valitse vaihtaaksesi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez longuement un dossier et choisissez Ouvrir au lancement, ou touchez Choisir, pour le changer."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "געו בתיקייה והחזיקו ובחרו ״פתיחה בהפעלה״, או הקישו ״בחירה״, כדי לשנות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बदलने के लिए किसी फ़ोल्डर को दबाकर रखें और लॉन्च पर खोलें चुनें, या चुनें पर टैप करें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tartsd lenyomva egy mappát, és válaszd a Megnyitás indításkor lehetőséget, vagy koppints a Kiválasztás gombra."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sentuh lama folder lalu pilih Buka saat Diluncurkan, atau ketuk Pilih, untuk mengubahnya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tieni premuta una cartella e scegli Apri all’avvio, oppure tocca Scegli, per cambiarla."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変更するには、フォルダを長押しして「起動時に開く」を選ぶか、「選択」をタップします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폴더를 길게 누르고 실행 시 열기를 선택하거나 선택을 탭하여 변경하세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold inne på en mappe og velg Åpne ved oppstart, eller trykk på Velg, for å endre det."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Houd een map ingedrukt en kies Openen bij starten, of tik op Kies, om dit te wijzigen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przytrzymaj folder i wybierz Otwieraj przy uruchomieniu albo stuknij Wybierz, aby to zmienić."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque sem soltar numa pasta e escolha Abrir ao iniciar, ou toque em Escolher, para alterar."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque e segure uma pasta e escolha Abrir ao Iniciar, ou toque em Escolher, para mudar."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ține apăsat pe un dosar și alege Deschide la pornire, sau atinge Alege, pentru a schimba."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Коснитесь папки и удерживайте, затем выберите «Открывать при запуске» или нажмите «Выбрать», чтобы изменить."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Håll fingret på en mapp och välj Öppna vid start, eller tryck på Välj, för att ändra."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แตะโฟลเดอร์ค้างไว้แล้วเลือกเปิดเมื่อเริ่มแอป หรือแตะเลือก เพื่อเปลี่ยน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değiştirmek için bir klasöre basılı tutup Açılışta Aç'ı seçin ya da Seç'e dokunun."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Торкніться папки й утримуйте, потім виберіть «Відкривати під час запуску» або торкніться «Вибрати», щоб змінити."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạm và giữ thư mục rồi chọn Mở khi khởi chạy, hoặc chạm Chọn, để thay đổi."
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按住文件夹并选择“启动时打开”，或轻点“选择”即可更改。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按住資料夾並選擇「啟動時打開」，或點一下「選擇」即可更改。"
           }
         }
       }
@@ -175899,6 +176084,191 @@
         }
       }
     },
+    "settings.sectionPasting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasting"
+          }
+        }
+      }
+    },
     "settings.sectionSecurity": {
       "extractionState": "manual",
       "localizations": {
@@ -177745,6 +178115,191 @@
           "stringUnit": {
             "state": "translated",
             "value": "資料夾以 ZIP 形式下載，伺服器上不會留下任何檔案。刪除下載或清除快取只會影響此裝置，不會更動伺服器上的任何內容。"
+          }
+        }
+      }
+    },
+    "settings.storageFootnoteDevice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing the cache only affects this device; nothing on the server is touched."
           }
         }
       }
@@ -291633,181 +292188,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tick versions to delete"
+            "value": "Delete Selected"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "حدّد الإصدارات المراد حذفها"
+            "value": "حذف المحدد"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zaškrtněte verze ke smazání"
+            "value": "Smazat vybrané"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Markér versioner, der skal slettes"
+            "value": "Slet valgte"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zu löschende Versionen auswählen"
+            "value": "Auswahl löschen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Επιλέξτε τις εκδόσεις προς διαγραφή"
+            "value": "Διαγραφή επιλεγμένων"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Marca las versiones que quieras eliminar"
+            "value": "Eliminar la selección"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rastita poistettavat versiot"
+            "value": "Poista valitut"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cochez les versions à supprimer"
+            "value": "Supprimer la sélection"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "סמנו גרסאות למחיקה"
+            "value": "מחיקת הנבחרות"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "हटाने के लिए संस्करण चुनें"
+            "value": "चुने हुए हटाएँ"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jelölje be a törlendő verziókat"
+            "value": "Kijelöltek törlése"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Centang versi yang akan dihapus"
+            "value": "Hapus yang Dipilih"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spunta le versioni da eliminare"
+            "value": "Elimina selezionate"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "削除するバージョンを選択"
+            "value": "選択したものを削除"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "삭제할 버전을 선택하세요"
+            "value": "선택 항목 삭제"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Merk versjoner som skal slettes"
+            "value": "Slett valgte"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vink versies aan om te verwijderen"
+            "value": "Selectie verwijderen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zaznacz wersje do usunięcia"
+            "value": "Usuń zaznaczone"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Assinale as versões a eliminar"
+            "value": "Eliminar seleção"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Marque as versões a excluir"
+            "value": "Excluir seleção"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bifează versiunile de șters"
+            "value": "Ștergeți selecția"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Отметьте версии для удаления"
+            "value": "Удалить выбранные"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Markera versioner att ta bort"
+            "value": "Ta bort markerade"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ทำเครื่องหมายเวอร์ชันที่จะลบ"
+            "value": "ลบที่เลือก"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Silinecek sürümleri işaretleyin"
+            "value": "Seçilenleri Sil"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Позначте версії для видалення"
+            "value": "Видалити вибрані"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đánh dấu các phiên bản cần xóa"
+            "value": "Xóa mục đã chọn"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "勾选要删除的版本"
+            "value": "删除所选"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "勾選要刪除的版本"
+            "value": "刪除所選"
           }
         }
       }

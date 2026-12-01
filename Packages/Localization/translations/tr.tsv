@@ -560,7 +560,7 @@ versionedFiles.newest	En son: %@
 versionedFiles.versionPinned	Sabitlendi
 versionedFiles.versionUnavailable	Kullanılamıyor
 versionedFiles.versionBy	Ekleyen: %@
-versionedFiles.deleteSelectedNone	Silinecek sürümleri işaretleyin
+versionedFiles.deleteSelectedNone	Seçilenleri Sil
 versionedFiles.deleteSelected	Seçilenleri Sil (%lld)
 versionedFiles.deleteAll	Tüm Sürümleri Sil
 versionedFiles.confirmAllTitle	"%@" öğesinin her sürümü silinsin mi?
@@ -1477,6 +1477,7 @@ settings.launchFolderTopLevel	En Üst Düzey
 settings.launchFolderClear	Temizle
 settings.launchFolderFooter	Değiştirmek için bir klasöre uzun basıp Açılışta Aç'ı seçin ya da yukarıdaki klasöre dokunun. Yalnızca bu sunucudaki %@ için.
 settings.launchFolderFooterMac	Değiştirmek için bir klasöre sağ tıklayıp Açılışta Aç'ı seçin ya da Seç düğmesine tıklayın.
+settings.launchFolderFooterTouch	Değiştirmek için bir klasöre basılı tutup Açılışta Aç'ı seçin ya da Seç'e dokunun.
 settings.launchFolderAccount	Bu sunucudaki %@ için
 media.playbackSpeed	Oynatma Hızı
 media.speedValue	%@×

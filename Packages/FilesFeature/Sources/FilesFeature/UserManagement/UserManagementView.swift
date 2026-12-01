@@ -42,7 +42,7 @@ struct UserManagementView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 #if os(macOS)
-                    MacSortMenu(
+                    SortMenu(
                         options: UserManagementFeature.SortOption.allCases,
                         directions: BrowseFeature.SortDirection.allCases,
                         sortOption: store.sortOption,

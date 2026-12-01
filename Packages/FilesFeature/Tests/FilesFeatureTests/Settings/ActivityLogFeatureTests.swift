@@ -167,10 +167,26 @@ struct ActivityLogFeatureTests {
         state.events = [event("1")]
         let store = makeStore(state, page: { _, _ in throw FilesClientError.offline })
 
-        await store.send(.refreshTapped)
-        await store.receive(.pageResponse(.failure(.offline), isMore: false)) { $0.listError = L10n.Error.offline }
+        await store.send(.refreshTapped) { $0.refreshPhase = .running }
+        await store.receive(.pageResponse(.failure(.offline), isMore: false)) {
+            $0.listError = L10n.Error.offline
+            $0.refreshPhase = .idle
+        }
         #expect(store.state.events.map(\.id) == ["1"])
         #expect(store.state.phase == .loaded)
+    }
+
+    @Test
+    func aRefreshShowsDoneThenSettlesBack() async {
+        let store = makeStore(loadedState())
+
+        await store.send(.refreshTapped) { $0.refreshPhase = .running }
+        await store.receive(.pageResponse(.success(ActivityPage(isEnabled: true)), isMore: false)) {
+            $0.refreshPhase = .done
+            $0.isLogEnabled = true
+        }
+        await clock.advance(by: .seconds(1.2))
+        await store.receive(.refreshSettled) { $0.refreshPhase = .idle }
     }
 
     @Test

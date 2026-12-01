@@ -70,6 +70,8 @@ public struct PaneHeader<Tools: View>: View {
             }
             Spacer(minLength: .zero)
             tools()
+                .fixedSize(horizontal: true, vertical: false)
+                .layoutPriority(1)
         }
         .padding(.horizontal, inset)
         .padding(.top, Metrics.headerTop)

@@ -43,7 +43,18 @@
                         return try await base(serverURL)
                     }
                 case .apiTokens:
-                    client.fetchAPITokens = { _ in [] }
+                    let base = client.fetchAPITokens
+                    let revoke = client.revokeAPIToken
+                    let isCleared = LockIsolated(false)
+                    client.fetchAPITokens = { serverURL in
+                        if !isCleared.value {
+                            for token in try await base(serverURL) {
+                                try await revoke(serverURL, token.id)
+                            }
+                            isCleared.setValue(true)
+                        }
+                        return try await base(serverURL)
+                    }
                 }
             }
         }

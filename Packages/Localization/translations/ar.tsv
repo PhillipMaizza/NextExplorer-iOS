@@ -1257,7 +1257,7 @@ versionedFiles.newest	الأحدث: %@
 versionedFiles.versionPinned	مثبّت
 versionedFiles.versionUnavailable	غير متاح
 versionedFiles.versionBy	بواسطة %@
-versionedFiles.deleteSelectedNone	حدّد الإصدارات المراد حذفها
+versionedFiles.deleteSelectedNone	حذف المحدد
 versionedFiles.deleteSelected	حذف المحدد (%lld)
 versionedFiles.deleteAll	حذف كل الإصدارات
 versionedFiles.confirmAllTitle	هل تريد حذف كل إصدارات «%@»؟
@@ -1707,6 +1707,7 @@ settings.launchFolderTopLevel	المستوى الأعلى
 settings.launchFolderClear	مسح
 settings.launchFolderFooter	اضغط مطولًا على أي مجلد واختر «فتح عند التشغيل»، أو اضغط على المجلد أعلاه، لتغييره. لـ %@ على هذا الخادم فقط.
 settings.launchFolderFooterMac	انقر بزر الماوس الأيمن على مجلد واختر «فتح عند التشغيل»، أو انقر «اختيار»، لتغييره.
+settings.launchFolderFooterTouch	المس مجلدًا مع الاستمرار واختر «فتح عند التشغيل»، أو اضغط «اختيار»، لتغييره.
 settings.launchFolderAccount	لـ %@ على هذا الخادم
 media.playbackSpeed	سرعة التشغيل
 media.speedValue	%@×

@@ -43,8 +43,6 @@ struct OfflineTabView: View {
         PreviewZoomContext(namespace: previewTransition, visibility: sourceVisibility)
     }
 
-    @State private var isSortSheetPresented = false
-
     private var viewMode: FileListViewMode {
         #if os(macOS)
             .list
@@ -53,11 +51,15 @@ struct OfflineTabView: View {
         #endif
     }
 
-    @Environment(\.isRegularLayout) private var isTable
+    @Environment(\.isRegularLayout) private var isRegularLayout
+
+    private var isTable: Bool {
+        isRegularLayout && viewMode != .grid
+    }
 
     private var isPadTable: Bool {
         #if os(iOS)
-            isTable
+            isRegularLayout
         #else
             false
         #endif
@@ -277,10 +279,15 @@ struct OfflineTabView: View {
                 .modifier(PadOfflineChrome(
                     store: store,
                     offlineStore: offlineStore,
-                    pinnedPaths: displayedPinned.map(\.root.path)
+                    pinnedPaths: displayedPinned.map(\.root.path),
+                    isGrid: .isGrid(
+                        $viewModeRaw,
+                        grid: FileListViewMode.grid.rawValue,
+                        list: FileListViewMode.list.rawValue
+                    )
                 ))
                 .toolbar {
-                    if !isTable {
+                    if !isRegularLayout {
                         OfflineCompactToolbar(
                             store: store,
                             isSelectAvailable: !store.downloads.isEmpty || !offlineStore.isEmpty,
@@ -290,8 +297,7 @@ struct OfflineTabView: View {
                                 withAnimation(DSMotion.contentReveal) {
                                     viewModeRaw = (viewMode == .list ? FileListViewMode.grid : .list).rawValue
                                 }
-                            },
-                            onSort: { isSortSheetPresented = true }
+                            }
                         )
                     }
                 }
@@ -309,21 +315,6 @@ struct OfflineTabView: View {
                             onDelete: { store.send(.bulkDeleteTapped) }
                         )
                     }
-                }
-                .dsSheet(isPresented: $isSortSheetPresented) {
-                    SortSheet(
-                        options: OfflineTabFeature.SortOption.allCases,
-                        directions: BrowseFeature.SortDirection.allCases,
-                        sortOption: store.sortOption,
-                        sortDirection: store.sortDirection,
-                        optionIcon: { $0.icon },
-                        optionTitle: { $0.title },
-                        directionIcon: { $0.icon },
-                        directionTitle: { $0.title },
-                        onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
-                        onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) },
-                        onDismiss: { isSortSheetPresented = false }
-                    )
                 }
                 .downloadDeleteAlerts(store: store)
                 .offlineRemovalAlert(

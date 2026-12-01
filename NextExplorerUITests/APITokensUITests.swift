@@ -9,7 +9,7 @@
         private static let renamedName = "nightly"
 
         private func openTokens() -> APITokensScreen {
-            let app = launchApp(auth: .loggedIn)
+            let app = launchApp(auth: .loggedIn, empty: [.apiTokens])
             let settings = SettingsScreen(app: app)
             let screen = APITokensScreen(app: app)
             selectTab(TabBar(app: app).settings, until: settings.root)

@@ -1177,7 +1177,7 @@ versionedFiles.newest	Laatste: %@
 versionedFiles.versionPinned	Vastgezet
 versionedFiles.versionUnavailable	Niet beschikbaar
 versionedFiles.versionBy	Door %@
-versionedFiles.deleteSelectedNone	Vink versies aan om te verwijderen
+versionedFiles.deleteSelectedNone	Selectie verwijderen
 versionedFiles.deleteSelected	Selectie verwijderen (%lld)
 versionedFiles.deleteAll	Alle versies verwijderen
 versionedFiles.confirmAllTitle	Elke versie van „%@” verwijderen?
@@ -1547,6 +1547,7 @@ settings.launchFolderTopLevel	Hoogste niveau
 settings.launchFolderClear	Wis
 settings.launchFolderFooter	Houd een map ingedrukt en kies Openen bij starten, of tik op de map hierboven, om dit te wijzigen. Alleen voor %@ op deze server.
 settings.launchFolderFooterMac	Klik met de rechtermuisknop op een map en kies Openen bij starten, of klik op Kies, om dit te wijzigen.
+settings.launchFolderFooterTouch	Houd een map ingedrukt en kies Openen bij starten, of tik op Kies, om dit te wijzigen.
 settings.launchFolderAccount	Voor %@ op deze server
 media.playbackSpeed	Afspeelsnelheid
 media.speedValue	%@×

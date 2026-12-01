@@ -633,7 +633,7 @@ versionedFiles.newest	Latest: %@
 versionedFiles.versionPinned	Pinned
 versionedFiles.versionUnavailable	Unavailable
 versionedFiles.versionBy	By %@
-versionedFiles.deleteSelectedNone	Tick versions to delete
+versionedFiles.deleteSelectedNone	Delete Selected
 versionedFiles.deleteSelected	Delete Selected (%lld)
 versionedFiles.deleteAll	Delete All Versions
 versionedFiles.confirmAllTitle	Delete every version of "%@"?
@@ -706,6 +706,8 @@ settings.rowAddPassword	Add Password
 settings.rowServer	Server
 settings.storageFootnote	Folders download as a zip, with nothing left behind on the server. Removing downloads or clearing the cache only affects this device; nothing on the server is touched.
 settings.storageFootnoteMac	Clearing the cache only affects this Mac; nothing on the server is touched.
+settings.storageFootnoteDevice	Clearing the cache only affects this device; nothing on the server is touched.
+settings.sectionPasting	Pasting
 settings.removeAllDownloadsTitle	Remove All Downloads?
 settings.removeAllDownloadsConfirm	Remove All
 settings.removeAllDownloadsMessage	This deletes every downloaded file from this device. They stay on the server.
@@ -1658,6 +1660,7 @@ settings.launchFolderTopLevel	Top Level
 settings.launchFolderClear	Clear
 settings.launchFolderFooter	Long press any folder and choose Open at Launch, or tap the folder above, to change it. Only for %@ on this server.
 settings.launchFolderFooterMac	Right click a folder and choose Open at Launch, or click Choose, to change it.
+settings.launchFolderFooterTouch	Touch and hold a folder and choose Open at Launch, or tap Choose, to change it.
 settings.launchFolderAccount	For %@ on this server
 officeEditor.saving	Saving…
 officeEditor.saved	All changes saved

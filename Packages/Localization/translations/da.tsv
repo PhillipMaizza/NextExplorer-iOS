@@ -560,7 +560,7 @@ versionedFiles.newest	Seneste: %@
 versionedFiles.versionPinned	Fastgjort
 versionedFiles.versionUnavailable	Utilgængelig
 versionedFiles.versionBy	Af %@
-versionedFiles.deleteSelectedNone	Markér versioner, der skal slettes
+versionedFiles.deleteSelectedNone	Slet valgte
 versionedFiles.deleteSelected	Slet valgte (%lld)
 versionedFiles.deleteAll	Slet alle versioner
 versionedFiles.confirmAllTitle	Slet alle versioner af "%@"?
@@ -1477,6 +1477,7 @@ settings.launchFolderTopLevel	Øverste niveau
 settings.launchFolderClear	Ryd
 settings.launchFolderFooter	Hold fingeren på en mappe og vælg Åbn ved start, eller tryk på mappen ovenfor, for at ændre det. Kun for %@ på denne server.
 settings.launchFolderFooterMac	Højreklik på en mappe og vælg Åbn ved start, eller klik på Vælg, for at ændre det.
+settings.launchFolderFooterTouch	Hold fingeren på en mappe og vælg Åbn ved start, eller tryk på Vælg, for at ændre det.
 settings.launchFolderAccount	For %@ på denne server
 media.playbackSpeed	Afspilningshastighed
 media.speedValue	%@×

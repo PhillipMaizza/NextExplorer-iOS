@@ -991,6 +991,7 @@ public enum L10n {
         public static var launchFolderClear: String { tr("settings.launchFolderClear") }  // "Clear"
         public static func launchFolderFooter(_ a0: CVarArg) -> String { tr("settings.launchFolderFooter", a0) }
         public static var launchFolderFooterMac: String { tr("settings.launchFolderFooterMac") }
+        public static var launchFolderFooterTouch: String { tr("settings.launchFolderFooterTouch") }
         public static var launchFolderTopLevel: String { tr("settings.launchFolderTopLevel") }  // "Top Level"
         public static var navigationTitle: String { tr("settings.navigationTitle") }  // "Settings"
         public static var removeAllDownloadsConfirm: String { tr("settings.removeAllDownloadsConfirm") }  // "Remove All"
@@ -1026,6 +1027,7 @@ public enum L10n {
         public static var sectionInfo: String { tr("settings.sectionInfo") }  // "Info"
         public static var sectionLegal: String { tr("settings.sectionLegal") }  // "Legal"
         public static var sectionLicenses: String { tr("settings.sectionLicenses") }  // "Licenses"
+        public static var sectionPasting: String { tr("settings.sectionPasting") }  // "Pasting"
         public static var sectionSecurity: String { tr("settings.sectionSecurity") }  // "Security"
         public static var sectionServerStorage: String { tr("settings.sectionServerStorage") }  // "Server Storage"
         public static var sectionStorage: String { tr("settings.sectionStorage") }  // "Storage"
@@ -1036,6 +1038,7 @@ public enum L10n {
         public static var signOutMessage: String { tr("settings.signOutMessage") }
         public static var signingOut: String { tr("settings.signingOut") }  // "Signing Out…"
         public static var storageFootnote: String { tr("settings.storageFootnote") }
+        public static var storageFootnoteDevice: String { tr("settings.storageFootnoteDevice") }
         public static var storageFootnoteMac: String { tr("settings.storageFootnoteMac") }
         public static var toggleHaptics: String { tr("settings.toggleHaptics") }  // "Haptics"
         public static var toggleKeepClipboard: String { tr("settings.toggleKeepClipboard") }  // "Keep Items After Paste"
@@ -1622,7 +1625,7 @@ public enum L10n {
         public static var deleteAll: String { tr("versionedFiles.deleteAll") }  // "Delete All Versions"
         public static var deleteFailed: String { tr("versionedFiles.deleteFailed") }
         public static func deleteSelected(_ a0: CVarArg) -> String { tr("versionedFiles.deleteSelected", a0) }
-        public static var deleteSelectedNone: String { tr("versionedFiles.deleteSelectedNone") }  // "Tick versions to delete"
+        public static var deleteSelectedNone: String { tr("versionedFiles.deleteSelectedNone") }  // "Delete Selected"
         public static var navigationTitle: String { tr("versionedFiles.navigationTitle") }  // "File Versions"
         public static func newest(_ a0: CVarArg) -> String { tr("versionedFiles.newest", a0) }
         public static var next: String { tr("versionedFiles.next") }  // "Next"

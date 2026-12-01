@@ -13,6 +13,7 @@ public struct RegularTextField: View {
     private let prompt: String?
     private let isInvalid: Bool
     @FocusState private var isFocused: Bool
+    @Environment(\.fieldSize) private var fieldSize
 
     public init(_ title: String, text: Binding<String>, prompt: String? = nil, isInvalid: Bool = false) {
         self.title = title
@@ -28,22 +29,36 @@ public struct RegularTextField: View {
             .type(.body2(.regular))
             .focused($isFocused)
             .padding(.horizontal, .space12)
-            .macFieldChrome(isFocused: isFocused, isInvalid: isInvalid)
+            .macFieldChrome(isFocused: isFocused, isInvalid: isInvalid, size: fieldSize)
     }
 }
 
-public enum FieldSize {
+public enum FieldSize: Sendable {
     case regular
     case compact
     case flexible
+    case touch
 
     var height: ControlHeight? {
         switch self {
         case .regular: .medium
         case .compact: .small
         case .flexible: nil
+        case .touch: .xLarge
         }
     }
+
+    static var stackedDialog: FieldSize {
+        #if os(iOS)
+            .touch
+        #else
+            .regular
+        #endif
+    }
+}
+
+public extension EnvironmentValues {
+    @Entry var fieldSize = FieldSize.regular
 }
 
 public extension View {
@@ -194,6 +209,7 @@ private extension DatePicker {
 }
 
 private struct PopupLabel: View {
+    @Environment(\.isRegularLayout) private var isRegularLayout
     let valueLabel: String
     let shouldFillWidth: Bool
 
@@ -209,8 +225,8 @@ private struct PopupLabel: View {
                 .foregroundStyle(Color.macChromeSecondary)
                 .accessibilityHidden(true)
         }
-        .padding(.leading, .space12)
-        .padding(.trailing, .space8)
+        .padding(.leading, isRegularLayout ? .space16 : .space12)
+        .padding(.trailing, isRegularLayout ? .space12 : .space8)
         .macMinHeight(.regular)
         .background(Constants.shape.fill(Color.macField))
         .overlay(Constants.shape.strokeBorder(Color.macLine, lineWidth: .borderWidthHairline))

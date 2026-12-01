@@ -1197,7 +1197,7 @@ versionedFiles.newest	Ultima: %@
 versionedFiles.versionPinned	Fixată
 versionedFiles.versionUnavailable	Indisponibilă
 versionedFiles.versionBy	De %@
-versionedFiles.deleteSelectedNone	Bifează versiunile de șters
+versionedFiles.deleteSelectedNone	Ștergeți selecția
 versionedFiles.deleteSelected	Ștergeți selecția (%lld)
 versionedFiles.deleteAll	Șterge toate versiunile
 versionedFiles.confirmAllTitle	Ștergi fiecare versiune a lui „%@”?
@@ -1587,6 +1587,7 @@ settings.launchFolderTopLevel	Nivel superior
 settings.launchFolderClear	Șterge
 settings.launchFolderFooter	Ține apăsat pe un dosar și alege Deschide la pornire, sau atinge dosarul de mai sus, pentru a schimba. Doar pentru %@ pe acest server.
 settings.launchFolderFooterMac	Fă clic dreapta pe un dosar și alege Deschide la pornire, sau fă clic pe Alege, pentru a schimba.
+settings.launchFolderFooterTouch	Ține apăsat pe un dosar și alege Deschide la pornire, sau atinge Alege, pentru a schimba.
 settings.launchFolderAccount	Pentru %@ pe acest server
 media.playbackSpeed	Viteză de redare
 media.speedValue	%@×

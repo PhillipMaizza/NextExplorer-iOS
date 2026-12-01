@@ -1177,7 +1177,7 @@ versionedFiles.newest	Neueste: %@
 versionedFiles.versionPinned	Angeheftet
 versionedFiles.versionUnavailable	Nicht verfügbar
 versionedFiles.versionBy	Von %@
-versionedFiles.deleteSelectedNone	Zu löschende Versionen auswählen
+versionedFiles.deleteSelectedNone	Auswahl löschen
 versionedFiles.deleteSelected	Auswahl löschen (%lld)
 versionedFiles.deleteAll	Alle Versionen löschen
 versionedFiles.confirmAllTitle	Jede Version von „%@“ löschen?
@@ -1547,6 +1547,7 @@ settings.launchFolderTopLevel	Oberste Ebene
 settings.launchFolderClear	Löschen
 settings.launchFolderFooter	Halte einen Ordner gedrückt und wähle „Beim Start öffnen“ oder tippe auf den Ordner oben, um das zu ändern. Nur für %@ auf diesem Server.
 settings.launchFolderFooterMac	Klicke mit der rechten Maustaste auf einen Ordner und wähle „Beim Start öffnen“ oder klicke auf „Auswählen“, um das zu ändern.
+settings.launchFolderFooterTouch	Halte einen Ordner gedrückt und wähle „Beim Start öffnen“ oder tippe auf „Auswählen“, um das zu ändern.
 settings.launchFolderAccount	Für %@ auf diesem Server
 media.playbackSpeed	Wiedergabegeschwindigkeit
 media.speedValue	%@×

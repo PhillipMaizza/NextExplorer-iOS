@@ -547,7 +547,7 @@ versionedFiles.newest	Terbaru: %@
 versionedFiles.versionPinned	Disematkan
 versionedFiles.versionUnavailable	Tidak tersedia
 versionedFiles.versionBy	Oleh %@
-versionedFiles.deleteSelectedNone	Centang versi yang akan dihapus
+versionedFiles.deleteSelectedNone	Hapus yang Dipilih
 versionedFiles.deleteSelected	Hapus yang Dipilih (%lld)
 versionedFiles.deleteAll	Hapus Semua Versi
 versionedFiles.confirmAllTitle	Hapus semua versi "%@"?
@@ -1439,6 +1439,7 @@ settings.launchFolderTopLevel	Tingkat Teratas
 settings.launchFolderClear	Hapus
 settings.launchFolderFooter	Tekan lama folder mana pun lalu pilih Buka saat Diluncurkan, atau ketuk folder di atas, untuk mengubahnya. Hanya untuk %@ di server ini.
 settings.launchFolderFooterMac	Klik kanan folder lalu pilih Buka saat Diluncurkan, atau klik Pilih, untuk mengubahnya.
+settings.launchFolderFooterTouch	Sentuh lama folder lalu pilih Buka saat Diluncurkan, atau ketuk Pilih, untuk mengubahnya.
 settings.launchFolderAccount	Untuk %@ di server ini
 media.playbackSpeed	Kecepatan Putar
 media.speedValue	%@×

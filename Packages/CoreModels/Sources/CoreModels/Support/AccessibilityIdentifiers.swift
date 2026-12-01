@@ -83,6 +83,7 @@ public enum AccessibilityIdentifiers {
         public static let uploadMenu = "browse.uploadMenu"
         public static let moreMenu = "browse.moreMenu"
         public static let gridSettingsButton = "browse.gridSettingsButton"
+        public static let viewModeSwitch = "browse.viewModeSwitch"
         public static let trashButton = "browse.trashButton"
         public static let peekCard = "browse.peekCard"
         /// Every type chip over a folder or search results, so row lookups can skip a chip named like a folder.

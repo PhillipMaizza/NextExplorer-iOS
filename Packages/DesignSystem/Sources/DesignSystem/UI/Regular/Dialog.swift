@@ -7,6 +7,11 @@ public enum FormSheetMetrics {
     public static let spacing: CGFloat = .space16
     static let messageSpacing: CGFloat = .space8
     static let successBadgeSize: CGFloat = .size32
+    #if os(iOS)
+        public static let buttonSize = DSButtonSize.large
+    #else
+        public static let buttonSize = DSButtonSize.medium
+    #endif
 }
 
 private typealias Metrics = FormSheetMetrics
@@ -30,11 +35,6 @@ public struct DialogHeading: View {
             }
         }
     }
-}
-
-public enum FormSheetLayout {
-    case columns
-    case stacked
 }
 
 /// A native Mac sheet around a form: its title, the labeled fields, any error, then Cancel
@@ -117,19 +117,7 @@ public struct FormSheet<Content: View, Below: View>: View {
                 DialogHeading(title: title, message: message)
             }
             .animation(DSMotion.pop, value: isSuccess)
-            switch layout {
-            case .columns:
-                Form {
-                    content()
-                }
-                .formStyle(.columns)
-                .type(.body2(.regular))
-            case .stacked:
-                VStack(alignment: .leading, spacing: Metrics.spacing) {
-                    content()
-                }
-                .toggleStyle(.macSwitch)
-            }
+            FormSheetFields(layout: layout, content: content)
             below()
             DSFieldError(message: errorMessage, textType: .body2(.regular))
             DialogButtons(
@@ -144,7 +132,7 @@ public struct FormSheet<Content: View, Below: View>: View {
             ) {
                 if let destructiveTitle {
                     Button(destructiveTitle, role: .destructive, action: onDestructive)
-                        .buttonStyle(.macDS(.secondary))
+                        .buttonStyle(.macDS(.secondary, size: Metrics.buttonSize))
                 }
             }
         }
@@ -288,16 +276,16 @@ public struct DialogButtons<Leading: View>: View {
             }
             if let secondaryTitle {
                 Button(secondaryTitle, action: onSecondary)
-                    .buttonStyle(.macDS(.secondary))
+                    .buttonStyle(.macDS(.secondary, size: Metrics.buttonSize))
             }
             if let cancelTitle {
                 Button(cancelTitle, action: onCancel)
-                    .buttonStyle(.macDS(.secondary))
+                    .buttonStyle(.macDS(.secondary, size: Metrics.buttonSize))
                     .keyboardShortcut(.cancelAction)
             }
             if let confirmTitle {
                 Button(confirmTitle, action: onConfirm)
-                    .buttonStyle(.macDS(.primary))
+                    .buttonStyle(.macDS(.primary, size: Metrics.buttonSize))
                     .keyboardShortcut(.defaultAction)
                     .disabled(!isConfirmEnabled || isWorking)
             }

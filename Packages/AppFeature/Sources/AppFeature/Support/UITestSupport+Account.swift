@@ -18,8 +18,28 @@
         final class MockAccountStore: @unchecked Sendable {
             private let lock = NSLock()
             private var isTwoFactorEnabled = false
-            private var tokens: [APIToken] = []
+            private var tokens = UITestFixture.APITokenName.allCases.map(MockAccountStore.seededToken)
             private var nextTokenNumber = 1
+
+            private static func seededToken(_ name: UITestFixture.APITokenName) -> APIToken {
+                let id = "token-seed-\(name)"
+                let createdAt = "2026-10-02T09:30:00.000Z"
+                return switch name {
+                case .backupScript:
+                    APIToken(
+                        id: id, name: name.rawValue, scope: .read, createdAt: createdAt,
+                        lastUsedAt: "2026-11-30T07:15:00.000Z", lastUsedIp: "192.168.1.24"
+                    )
+                case .photoSync:
+                    APIToken(
+                        id: id, name: name.rawValue, scope: .write, createdAt: createdAt,
+                        expiresAt: "2027-03-01T00:00:00.000Z",
+                        lastUsedAt: "2026-11-28T21:40:00.000Z", lastUsedIp: "10.0.0.8"
+                    )
+                case .deployJob:
+                    APIToken(id: id, name: name.rawValue, scope: .write, createdAt: createdAt)
+                }
+            }
 
             private func locked<T>(_ body: () -> T) -> T {
                 lock.lock(); defer { lock.unlock() }

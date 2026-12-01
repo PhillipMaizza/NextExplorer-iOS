@@ -6,6 +6,7 @@
 
     struct PadFavoritesChrome: ViewModifier {
         let store: StoreOf<FavoritesFeature>
+        @Binding var isGrid: Bool
 
         func body(content: Content) -> some View {
             content.modifier(PadSelectChrome(
@@ -14,7 +15,11 @@
                 canSelect: !store.favorites.isEmpty && !store.isSearching,
                 isBarShown: store.isSelecting && !store.selectedFavoriteIDs.isEmpty && store.canActOnSelection,
                 onToggle: { store.send(.selectModeToggled, animation: DSMotion.selectModeStep) },
-                onSelectAll: { store.send(store.isAllSelected ? .deselectAllTapped : .selectAllTapped) }
+                onSelectAll: { store.send(store.isAllSelected ? .deselectAllTapped : .selectAllTapped) },
+                grid: PadGridControls(
+                    isGrid: $isGrid,
+                    onToggle: { store.send(.preferenceToggled($0, $1)) }
+                )
             ) {
                 if let action = store.selectedOfflineAction {
                     PadSelectionBarItem(action.title, action.icon, role: action == .remove ? .destructive : nil) {

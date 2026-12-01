@@ -45,7 +45,7 @@ struct SettingsPreferencesTests: SettingsFeatureTestSupport {
         await store.send(testCase.action) { state in
             state.$preferences.withLock { $0 = testCase.expected }
         }
-        await store.receive(\.updatePreferenceResponse)
+        await store.finish()
 
         #expect(recorded.value == ["\(testCase.key.rawValue)=\(testCase.value)"])
     }
@@ -63,7 +63,7 @@ struct SettingsPreferencesTests: SettingsFeatureTestSupport {
             state.$preferences
                 .withLock { $0 = UserPreferences(shouldShowHiddenFiles: true, shouldShowThumbnails: true) }
         }
-        await store.receive(\.updatePreferenceResponse)
+        await store.finish()
 
         #expect(store.state.preferences.shouldShowHiddenFiles)
     }
@@ -97,7 +97,6 @@ struct SettingsPreferencesTests: SettingsFeatureTestSupport {
             state.$preferences
                 .withLock { $0 = UserPreferences(shouldShowHiddenFiles: false, shouldShowThumbnails: true) }
         }
-        await store.receive(\.updatePreferenceResponse)
         await store.finish()
 
         #expect(calls.value == [true, false])

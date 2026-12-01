@@ -8,6 +8,7 @@
         let store: StoreOf<BrowseFeature>
         @Binding var shareTarget: FileItem?
         let uploads: UploadPickerBindings
+        @Binding var isGrid: Bool
         @Environment(\.isRegularLayout) private var isRegularLayout
 
         func body(content: Content) -> some View {
@@ -17,7 +18,7 @@
                 .navigationBarBackButtonHidden(isRegularLayout && store.isSelecting)
                 .toolbar {
                     if isRegularLayout {
-                        RegularBrowseToolbar(store: store, uploads: uploads)
+                        RegularBrowseToolbar(store: store, uploads: uploads, isGrid: $isGrid)
                     }
                 }
                 .safeAreaInset(edge: .bottom, spacing: .zero) {

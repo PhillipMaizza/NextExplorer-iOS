@@ -60,7 +60,7 @@ public enum DSButtonStyle: CaseIterable, Hashable {
     }
 }
 
-public enum DSButtonSize: CaseIterable, Hashable {
+public enum DSButtonSize: CaseIterable, Hashable, Sendable {
     case large
     case medium
     case small

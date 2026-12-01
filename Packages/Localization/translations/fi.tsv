@@ -560,7 +560,7 @@ versionedFiles.newest	Viimeisin: %@
 versionedFiles.versionPinned	Kiinnitetty
 versionedFiles.versionUnavailable	Ei saatavilla
 versionedFiles.versionBy	Tekijä: %@
-versionedFiles.deleteSelectedNone	Rastita poistettavat versiot
+versionedFiles.deleteSelectedNone	Poista valitut
 versionedFiles.deleteSelected	Poista valitut (%lld)
 versionedFiles.deleteAll	Poista kaikki versiot
 versionedFiles.confirmAllTitle	Poistetaanko kaikki kohteen "%@" versiot?
@@ -1477,6 +1477,7 @@ settings.launchFolderTopLevel	Ylin taso
 settings.launchFolderClear	Tyhjennä
 settings.launchFolderFooter	Paina kansiota pitkään ja valitse Avaa käynnistyksessä tai napauta yllä olevaa kansiota vaihtaaksesi. Vain käyttäjälle %@ tällä palvelimella.
 settings.launchFolderFooterMac	Napsauta kansiota hiiren oikealla ja valitse Avaa käynnistyksessä tai napsauta Valitse vaihtaaksesi.
+settings.launchFolderFooterTouch	Pidä kansiota painettuna ja valitse Avaa käynnistyksessä tai napauta Valitse vaihtaaksesi.
 settings.launchFolderAccount	Käyttäjälle %@ tällä palvelimella
 media.playbackSpeed	Toistonopeus
 media.speedValue	%@×

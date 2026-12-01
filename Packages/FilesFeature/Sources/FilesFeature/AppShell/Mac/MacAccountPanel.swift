@@ -29,7 +29,7 @@
         let store: StoreOf<SettingsFeature>
         let close: () -> Void
         @Environment(\.openSettings) private var openSettings
-        @AppStorage(AppStorageKeys.macSettingsPane) private var settingsPane = MacSettingsCategory.appearance
+        @AppStorage(AppStorageKeys.macSettingsPane) private var settingsPane = SettingsCategory.appearance
 
         var body: some View {
             VStack(alignment: .leading, spacing: .zero) {
@@ -143,7 +143,7 @@
             action()
         }
 
-        private func openSettingsPane(_ pane: MacSettingsCategory) {
+        private func openSettingsPane(_ pane: SettingsCategory) {
             settingsPane = pane
             run { openSettings() }
         }

@@ -586,7 +586,7 @@ versionedFiles.newest	Poslední: %@
 versionedFiles.versionPinned	Připnuto
 versionedFiles.versionUnavailable	Nedostupné
 versionedFiles.versionBy	Autor: %@
-versionedFiles.deleteSelectedNone	Zaškrtněte verze ke smazání
+versionedFiles.deleteSelectedNone	Smazat vybrané
 versionedFiles.deleteSelected	Smazat vybrané (%lld)
 versionedFiles.deleteAll	Smazat všechny verze
 versionedFiles.confirmAllTitle	Smazat všechny verze „%@“?
@@ -1560,6 +1560,7 @@ settings.launchFolderTopLevel	Nejvyšší úroveň
 settings.launchFolderClear	Vymazat
 settings.launchFolderFooter	Podržte prst na libovolné složce a zvolte Otevřít při spuštění, nebo klepněte na složku výše. Jen pro %@ na tomto serveru.
 settings.launchFolderFooterMac	Klikněte pravým tlačítkem na složku a zvolte Otevřít při spuštění, nebo klikněte na Vybrat
+settings.launchFolderFooterTouch	Podržte prst na složce a zvolte Otevřít při spuštění, nebo klepněte na Vybrat, abyste ji změnili.
 settings.launchFolderAccount	Pro %@ na tomto serveru
 media.playbackSpeed	Rychlost přehrávání
 media.speedValue	%@×

@@ -573,7 +573,7 @@ versionedFiles.newest	אחרונה: %@
 versionedFiles.versionPinned	מוצמדת
 versionedFiles.versionUnavailable	לא זמינה
 versionedFiles.versionBy	מאת %@
-versionedFiles.deleteSelectedNone	סמנו גרסאות למחיקה
+versionedFiles.deleteSelectedNone	מחיקת הנבחרות
 versionedFiles.deleteSelected	מחיקת הנבחרות (%lld)
 versionedFiles.deleteAll	מחיקת כל הגרסאות
 versionedFiles.confirmAllTitle	למחוק כל גרסה של "%@"?
@@ -1521,6 +1521,7 @@ settings.launchFolderTopLevel	רמה עליונה
 settings.launchFolderClear	ניקוי
 settings.launchFolderFooter	לחצו לחיצה ארוכה על תיקייה ובחרו ״פתיחה בהפעלה״, או הקישו על התיקייה למעלה, כדי לשנות. רק עבור %@ בשרת הזה.
 settings.launchFolderFooterMac	לחצו לחיצה ימנית על תיקייה ובחרו ״פתיחה בהפעלה״, או לחצו ״בחירה״, כדי לשנות.
+settings.launchFolderFooterTouch	געו בתיקייה והחזיקו ובחרו ״פתיחה בהפעלה״, או הקישו ״בחירה״, כדי לשנות.
 settings.launchFolderAccount	עבור %@ בשרת הזה
 media.playbackSpeed	מהירות הפעלה
 media.speedValue	%@×

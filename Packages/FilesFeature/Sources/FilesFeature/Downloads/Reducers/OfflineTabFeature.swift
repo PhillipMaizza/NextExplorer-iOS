@@ -139,6 +139,7 @@ public struct OfflineTabFeature {
         case sortOptionChanged(SortOption)
         case sortDirectionChanged(BrowseFeature.SortDirection)
         case selectModeToggled
+        case preferenceToggled(UserPreferenceKey, Bool)
         case tableSelectionChanged(Set<String>)
         case itemSelectionToggled(LocalDownload.ID)
         case pinnedSelectionToggled(path: String)
@@ -282,6 +283,9 @@ public struct OfflineTabFeature {
             case let .sortDirectionChanged(direction):
                 state.sortDirection = direction
                 return .none
+
+            case let .preferenceToggled(key, value):
+                return .syncPreference(key, value, in: state.$preferences, serverURL: state.serverURL)
 
             case .selectModeToggled:
                 state.isSelecting.toggle()

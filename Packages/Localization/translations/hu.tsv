@@ -560,7 +560,7 @@ versionedFiles.newest	Legutóbbi: %@
 versionedFiles.versionPinned	Kitűzve
 versionedFiles.versionUnavailable	Nem érhető el
 versionedFiles.versionBy	Készítette: %@
-versionedFiles.deleteSelectedNone	Jelölje be a törlendő verziókat
+versionedFiles.deleteSelectedNone	Kijelöltek törlése
 versionedFiles.deleteSelected	Kijelöltek törlése (%lld)
 versionedFiles.deleteAll	Az összes verzió törlése
 versionedFiles.confirmAllTitle	Törli a(z) "%@" minden verzióját?
@@ -1477,6 +1477,7 @@ settings.launchFolderTopLevel	Legfelső szint
 settings.launchFolderClear	Törlés
 settings.launchFolderFooter	Tartsd lenyomva bármelyik mappát, és válaszd a Megnyitás indításkor lehetőséget, vagy koppints a fenti mappára. Csak %@ számára ezen a szerveren.
 settings.launchFolderFooterMac	Kattints jobb gombbal egy mappára, és válaszd a Megnyitás indításkor lehetőséget, vagy kattints a Kiválasztás gombra.
+settings.launchFolderFooterTouch	Tartsd lenyomva egy mappát, és válaszd a Megnyitás indításkor lehetőséget, vagy koppints a Kiválasztás gombra.
 settings.launchFolderAccount	%@ számára ezen a szerveren
 media.playbackSpeed	Lejátszási sebesség
 media.speedValue	%@×

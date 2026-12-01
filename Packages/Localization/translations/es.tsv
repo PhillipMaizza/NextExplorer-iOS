@@ -1177,7 +1177,7 @@ versionedFiles.newest	Última: %@
 versionedFiles.versionPinned	Fijada
 versionedFiles.versionUnavailable	No disponible
 versionedFiles.versionBy	Por %@
-versionedFiles.deleteSelectedNone	Marca las versiones que quieras eliminar
+versionedFiles.deleteSelectedNone	Eliminar la selección
 versionedFiles.deleteSelected	Eliminar la selección (%lld)
 versionedFiles.deleteAll	Eliminar todas las versiones
 versionedFiles.confirmAllTitle	¿Eliminar todas las versiones de «%@»?
@@ -1547,6 +1547,7 @@ settings.launchFolderTopLevel	Nivel superior
 settings.launchFolderClear	Borrar
 settings.launchFolderFooter	Mantén pulsada una carpeta y elige Abrir al iniciar, o toca la carpeta de arriba, para cambiarla. Solo para %@ en este servidor.
 settings.launchFolderFooterMac	Haz clic derecho en una carpeta y elige Abrir al iniciar, o haz clic en Elegir, para cambiarla.
+settings.launchFolderFooterTouch	Mantén pulsada una carpeta y elige Abrir al iniciar, o toca Elegir, para cambiarla.
 settings.launchFolderAccount	Para %@ en este servidor
 media.playbackSpeed	Velocidad de reproducción
 media.speedValue	%@×

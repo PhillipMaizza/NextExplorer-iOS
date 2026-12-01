@@ -1,87 +1,85 @@
-#if os(macOS)
-    import ComposableArchitecture
-    import CoreModels
-    import DesignSystem
-    import SwiftUI
+import ComposableArchitecture
+import CoreModels
+import DesignSystem
+import SwiftUI
 
-    /// The Server tools pane: the optional programs the server found, read only.
-    struct MacServerToolsPane: View {
-        let store: StoreOf<ServerToolsFeature>
+/// The Server tools pane: the optional programs the server found, read only.
+struct MacServerToolsPane: View {
+    let store: StoreOf<ServerToolsFeature>
 
-        var body: some View {
-            MacAdminPane(
-                isUnavailable: false,
-                unavailableMessage: "",
-                failureMessage: store.phase.errorMessage,
-                isLoadingFirstTime: store.phase == .loading,
-                onAppear: { store.send(.onAppear) }
-            ) {
-                FormGroup {
-                    ForEach(store.tools) { tool in
-                        MacServerToolRow(tool: tool)
-                    }
+    var body: some View {
+        MacAdminPane(
+            isUnavailable: false,
+            unavailableMessage: "",
+            failureMessage: store.phase.errorMessage,
+            isLoadingFirstTime: store.phase == .loading,
+            onAppear: { store.send(.onAppear) }
+        ) {
+            FormGroup {
+                ForEach(store.tools) { tool in
+                    MacServerToolRow(tool: tool)
                 }
             }
         }
     }
+}
 
-    private enum Metrics {
-        static let rowMinHeight: CGFloat = .size64
-    }
+private enum Metrics {
+    static let rowMinHeight: CGFloat = .size64
+}
 
-    private struct MacServerToolRow: View {
-        let tool: ServerCapability
+private struct MacServerToolRow: View {
+    let tool: ServerCapability
 
-        var body: some View {
-            HStack(spacing: .space12) {
-                tool.status.icon
-                    .imageScale(.medium)
-                    .foregroundStyle(tool.status.tint)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: .space2) {
-                    Text(tool.name)
-                        .type(.body2(.regular))
-                        .monospaced()
-                    if let detail = tool.detail {
-                        Text(detail).type(.body3(.regular), style: .secondary)
-                    }
+    var body: some View {
+        HStack(spacing: .space12) {
+            tool.status.icon
+                .imageScale(.medium)
+                .foregroundStyle(tool.status.tint)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: .space2) {
+                Text(tool.name)
+                    .type(.body2(.regular))
+                    .monospaced()
+                if let detail = tool.detail {
+                    Text(detail).type(.body3(.regular), style: .secondary)
                 }
-                Spacer(minLength: .space8)
-                DSChip(text: tool.statusTitle, tone: tool.status.tone)
             }
-            .padding(.horizontal, .space16)
-            .padding(.vertical, .space8)
-            .frame(minHeight: Metrics.rowMinHeight)
-            .accessibilityElement(children: .combine)
+            Spacer(minLength: .space8)
+            DSChip(text: tool.statusTitle, tone: tool.status.tone)
+        }
+        .padding(.horizontal, .space16)
+        .padding(.vertical, .space8)
+        .frame(minHeight: Metrics.rowMinHeight)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private extension ServerCapability.Status {
+    var icon: Image {
+        switch self {
+        case .installed: IconKit.checkmarkCircleFill
+        case .missing: IconKit.closeCircle
+        case .notUsed: IconKit.removeCircle
         }
     }
 
-    private extension ServerCapability.Status {
-        var icon: Image {
-            switch self {
-            case .installed: IconKit.checkmarkCircleFill
-            case .missing: IconKit.closeCircle
-            case .notUsed: IconKit.removeCircle
-            }
-        }
-
-        var tint: Color {
-            switch self {
-            case .installed: .positive
-            case .missing: .negative
-            case .notUsed: .tertiaryText
-            }
-        }
-
-        var tone: DSChip.Tone {
-            switch self {
-            case .installed: .green
-            case .missing: .red
-            case .notUsed: .gray
-            }
+    var tint: Color {
+        switch self {
+        case .installed: .positive
+        case .missing: .negative
+        case .notUsed: .tertiaryText
         }
     }
-#endif
+
+    var tone: DSChip.Tone {
+        switch self {
+        case .installed: .green
+        case .missing: .red
+        case .notUsed: .gray
+        }
+    }
+}
 
 #if os(macOS)
     #Preview("Server tools") {

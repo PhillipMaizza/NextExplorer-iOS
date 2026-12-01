@@ -22,6 +22,7 @@
             installActivityMocks(into: &client, now: now)
             installVersionedFileMocks(into: &client, now: now)
             installServerSettingsMocks(into: &client)
+            installTrashZoneMocks(into: &client, now: now)
         }
 
         private static func managedUser(_ person: Person, now: Date) -> User {
@@ -273,27 +274,47 @@
             let histories =
                 LockIsolated(Dictionary(uniqueKeysWithValues: Versioned.allCases.map { ("\($0)", history($0)) }))
 
-            @Sendable func page() -> VersionedFilesPage {
+            let zones = Fixture.TrashZoneName.allCases.map { VersionedZone(id: "zone-\($0)", name: $0.rawValue) }
+
+            @Sendable func page(_ filter: VersionedFilesFilter) -> VersionedFilesPage {
                 let all = histories.value
+                let query = filter.query.trimmingCharacters(in: .whitespaces).lowercased()
                 let files = Versioned.allCases.compactMap { file -> VersionedFile? in
                     guard let versions = all["\(file)"], !versions.isEmpty else { return nil }
                     return VersionedFile(
                         id: "\(file)",
                         name: file.file.name,
+                        relativePath: "\(file.folder)/\(file.file.name)",
+                        folder: file.folder,
                         state: file == .roadmap ? .trashed : .live,
                         versions: versions.count,
                         bytes: Int(versionSize) * versions.count,
-                        newest: versions.first.map { ServerTimestamp.string(from: $0.capturedAt) }
+                        newest: versions.first.map { ServerTimestamp.string(from: $0.capturedAt) },
+                        zone: zones.first { $0.name == file.zone.rawValue }
                     )
+                }
+                .filter { file in
+                    (query.isEmpty || file.relativePath.lowercased().contains(query))
+                        && (filter.state.map { $0 == file.state } ?? true)
+                        && (filter.zoneID.map { $0 == file.zone?.id } ?? true)
+                }
+                .sorted { lhs, rhs in
+                    switch filter.sort {
+                    case .bytes: lhs.bytes > rhs.bytes
+                    case .versions: lhs.versions > rhs.versions
+                    case .newest: (lhs.newest ?? "") > (rhs.newest ?? "")
+                    case .path: lhs.relativePath.localizedStandardCompare(rhs.relativePath) == .orderedAscending
+                    }
                 }
                 return VersionedFilesPage(
                     files: files,
                     total: files.count,
                     totalBytes: files.reduce(0) { $0 + $1.bytes },
-                    totalVersions: files.reduce(0) { $0 + $1.versions }
+                    totalVersions: files.reduce(0) { $0 + $1.versions },
+                    zones: zones
                 )
             }
-            client.fetchVersionedFiles = { _, _, _, _ in page() }
+            client.fetchVersionedFiles = { _, filter, _, _ in page(filter) }
             client.fetchVersionedFile = { _, id in
                 let versions = histories.value[id] ?? []
                 return VersionedFileDetail(versions: versions, totalBytes: versionSize * Int64(versions.count))
@@ -305,46 +326,6 @@
                     let remaining = all[id]?.count ?? 0
                     return VersionsDeletion(deleted: before - remaining, remaining: remaining)
                 }
-            }
-        }
-
-        /// The server settings an admin reads and saves: the activity log on, and the access rules.
-        /// A save keeps its sections, so the page shows what was saved.
-        private static func installServerSettingsMocks(into client: inout FilesClient) {
-            typealias Rule = Fixture.AccessRulePath
-            let rules = Rule.allCases.map { rule in
-                AccessRule(id: rule.id, path: rule.rawValue, isRecursive: rule.isRecursive, permission: rule.permission)
-            }
-            let base = client.fetchSystemSettings
-            let saved = LockIsolated<SystemSettings?>(nil)
-            @Sendable func current(_ serverURL: URL) async throws -> SystemSettings {
-                if let settings = saved.value {
-                    return settings
-                }
-                var settings = try await base(serverURL)
-                settings.accessRules = rules
-                settings.activity = ActivitySettings(isEnabled: true)
-                let kept = settings
-                saved.setValue(kept)
-                return settings
-            }
-            client.fetchSystemSettings = { serverURL in try await current(serverURL) }
-            client.updateSystemSettings = { serverURL, patch in
-                var settings = try await current(serverURL)
-                settings.uploads = patch.uploads ?? settings.uploads
-                settings.activity = patch.activity ?? settings.activity
-                settings.trash = patch.trash ?? settings.trash
-                settings.versions = patch.versions ?? settings.versions
-                let kept = settings
-                saved.setValue(kept)
-                return settings
-            }
-            client.updateAccessRules = { serverURL, updated in
-                var settings = try await current(serverURL)
-                settings.accessRules = updated
-                let kept = settings
-                saved.setValue(kept)
-                return updated
             }
         }
     }

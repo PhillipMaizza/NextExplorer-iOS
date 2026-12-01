@@ -11,6 +11,7 @@ public struct MacSecureField: View {
     private let isInvalid: Bool
     @State private var isRevealed = false
     @FocusState private var isFocused: Bool
+    @Environment(\.fieldSize) private var fieldSize
 
     public init(_ title: String, text: Binding<String>, prompt: Text? = nil, isInvalid: Bool = false) {
         self.title = title
@@ -48,7 +49,7 @@ public struct MacSecureField: View {
         }
         .padding(.leading, .space12)
         .padding(.trailing, .space8)
-        .macFieldChrome(isFocused: isFocused, isInvalid: isInvalid)
+        .macFieldChrome(isFocused: isFocused, isInvalid: isInvalid, size: fieldSize)
         .macAccentCaret(isFocused: isFocused, isRevealed: isRevealed)
     }
 

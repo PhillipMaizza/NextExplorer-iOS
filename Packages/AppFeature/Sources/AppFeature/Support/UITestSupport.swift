@@ -378,6 +378,8 @@
                     ServerFeatures(
                         isUserVolumesEnabled: true,
                         isVolumeUsageEnabled: true,
+                        isSearchIndexEnabled: true,
+                        folderSizeMode: .shallow,
                         trash: TrashAvailability(isEnabled: true, retentionDays: trashRetentionDays),
                         archiveExtensions: MockFileTree.archiveExtensions,
                         isVersionsEnabled: true
@@ -426,12 +428,16 @@
                 client.extractZipHere = { _, archive, _ in [store.extractHere(archive)] }
                 // Sizes and counts come from the tree; a per file "download" completes at once, so the
                 // offline flow runs without a backend or disk writes.
-                client.fetchUsage = { _, path in
-                    StorageUsage(
+                let volumes = client.volumes
+                client.fetchUsage = { serverURL, path in
+                    let isVolume = try await volumes(serverURL).contains { $0.path == path }
+                    let total: Int64 = isVolume ? UITestFixture.volumeBytes : 0
+                    let used: Int64 = isVolume ? total * 3 / 8 : 0
+                    return StorageUsage(
                         path: path,
-                        size: store.metadata(at: path).directory?.totalSize ?? 0,
-                        free: 0,
-                        total: 0
+                        size: isVolume ? used : store.metadata(at: path).directory?.totalSize ?? 0,
+                        free: total - used,
+                        total: total
                     )
                 }
                 client.fetchMetadata = { _, path in store.metadata(at: path) }

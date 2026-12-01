@@ -1177,7 +1177,7 @@ versionedFiles.newest	Última: %@
 versionedFiles.versionPinned	Afixada
 versionedFiles.versionUnavailable	Indisponível
 versionedFiles.versionBy	Por %@
-versionedFiles.deleteSelectedNone	Assinale as versões a eliminar
+versionedFiles.deleteSelectedNone	Eliminar seleção
 versionedFiles.deleteSelected	Eliminar seleção (%lld)
 versionedFiles.deleteAll	Eliminar todas as versões
 versionedFiles.confirmAllTitle	Eliminar todas as versões de «%@»?
@@ -1547,6 +1547,7 @@ settings.launchFolderTopLevel	Nível superior
 settings.launchFolderClear	Limpar
 settings.launchFolderFooter	Mantenha premida uma pasta e escolha Abrir ao iniciar, ou toque na pasta acima, para alterar. Apenas para %@ neste servidor.
 settings.launchFolderFooterMac	Clique com o botão direito numa pasta e escolha Abrir ao iniciar, ou clique em Escolher, para alterar.
+settings.launchFolderFooterTouch	Toque sem soltar numa pasta e escolha Abrir ao iniciar, ou toque em Escolher, para alterar.
 settings.launchFolderAccount	Para %@ neste servidor
 media.playbackSpeed	Velocidade de reprodução
 media.speedValue	%@×

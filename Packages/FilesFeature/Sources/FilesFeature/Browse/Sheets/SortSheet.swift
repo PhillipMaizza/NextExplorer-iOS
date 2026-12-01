@@ -62,62 +62,61 @@ extension ToolbarItemPlacement {
     }
 }
 
-#if os(macOS)
-    /// The Mac counterpart of `SortToolbarButton` + `SortSheet`: a toolbar menu with the sort
-    /// fields and the direction as checkmarked items, the way Mac apps sort, instead of a sheet.
-    struct MacSortMenu<Option: Hashable, Direction: Hashable>: View {
-        let options: [Option]
-        let directions: [Direction]
-        let sortOption: Option
-        let sortDirection: Direction
-        let optionTitle: (Option) -> String
-        let directionTitle: (Direction) -> String
-        let onSelectOption: (Option) -> Void
-        let onSelectDirection: (Direction) -> Void
-        var isDisabled = false
+/// A toolbar menu with the sort fields and the direction as checkmarked items, used on the
+/// Mac and in the iPad grid toolbar instead of `SortToolbarButton` + `SortSheet`.
+struct SortMenu<Option: Hashable, Direction: Hashable>: View {
+    let options: [Option]
+    let directions: [Direction]
+    let sortOption: Option
+    let sortDirection: Direction
+    let optionTitle: (Option) -> String
+    let directionTitle: (Direction) -> String
+    let onSelectOption: (Option) -> Void
+    let onSelectDirection: (Direction) -> Void
+    var isDisabled = false
+    var icon = IconKit.sort
 
-        /// Local mirrors the pickers bind to; changes go out through the callbacks in
-        /// `onChange`, so no plain closure is captured by a `Binding`'s `@Sendable` setter.
-        @State private var selectedOption: Option?
-        @State private var selectedDirection: Direction?
+    /// Local mirrors the pickers bind to; changes go out through the callbacks in
+    /// `onChange`, so no plain closure is captured by a `Binding`'s `@Sendable` setter.
+    @State private var selectedOption: Option?
+    @State private var selectedDirection: Direction?
 
-        var body: some View {
-            Menu {
-                Picker(L10n.Sort.sheetTitle, selection: $selectedOption) {
-                    ForEach(options, id: \.self) { option in
-                        Text(optionTitle(option)).tag(Optional(option))
-                    }
-                }
-                .pickerStyle(.inline)
-                Picker(L10n.Sort.sheetTitle, selection: $selectedDirection) {
-                    ForEach(directions, id: \.self) { direction in
-                        Text(directionTitle(direction)).tag(Optional(direction))
-                    }
-                }
-                .pickerStyle(.inline)
-                .labelsHidden()
-            } label: {
-                IconKit.sort
-                    .foregroundStyle(Color.primaryDS)
-            }
-            .disabled(isDisabled)
-            .accessibilityLabel(L10n.Common.sort)
-            .help(L10n.Common.sort)
-            .onChange(of: sortOption, initial: true) { selectedOption = sortOption }
-            .onChange(of: sortDirection, initial: true) { selectedDirection = sortDirection }
-            .onChange(of: selectedOption) { _, option in
-                if let option, option != sortOption {
-                    onSelectOption(option)
+    var body: some View {
+        Menu {
+            Picker(L10n.Sort.sheetTitle, selection: $selectedOption) {
+                ForEach(options, id: \.self) { option in
+                    Text(optionTitle(option)).tag(Optional(option))
                 }
             }
-            .onChange(of: selectedDirection) { _, direction in
-                if let direction, direction != sortDirection {
-                    onSelectDirection(direction)
+            .pickerStyle(.inline)
+            Picker(L10n.Sort.sheetTitle, selection: $selectedDirection) {
+                ForEach(directions, id: \.self) { direction in
+                    Text(directionTitle(direction)).tag(Optional(direction))
                 }
+            }
+            .pickerStyle(.inline)
+            .labelsHidden()
+        } label: {
+            icon
+                .foregroundStyle(Color.primaryDS)
+        }
+        .disabled(isDisabled)
+        .accessibilityLabel(L10n.Common.sort)
+        .help(L10n.Common.sort)
+        .onChange(of: sortOption, initial: true) { selectedOption = sortOption }
+        .onChange(of: sortDirection, initial: true) { selectedDirection = sortDirection }
+        .onChange(of: selectedOption) { _, option in
+            if let option, option != sortOption {
+                onSelectOption(option)
+            }
+        }
+        .onChange(of: selectedDirection) { _, direction in
+            if let direction, direction != sortDirection {
+                onSelectDirection(direction)
             }
         }
     }
-#endif
+}
 
 /// Generic "Sort by" sheet: a field picker and a direction picker as radio lists in a
 /// `DSDynamicHeightSheet`. Shared by Browse, Favorites, Downloads, Shared and User Management,

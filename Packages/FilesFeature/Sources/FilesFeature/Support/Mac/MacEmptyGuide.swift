@@ -102,7 +102,7 @@
         @Environment(\.showMacEnclosingFolder) private var enclosingFolder
         @Environment(\.canOpenMacAccessRules) private var canOpenAccessRules
         @Environment(\.openSettings) private var openSettings
-        @AppStorage(AppStorageKeys.macSettingsPane) private var settingsPane = MacSettingsCategory.appearance
+        @AppStorage(AppStorageKeys.macSettingsPane) private var settingsPane = SettingsCategory.appearance
 
         var body: some View {
             EmptyGuide(title: L10n.EmptyGuide.readOnlyTitle) {

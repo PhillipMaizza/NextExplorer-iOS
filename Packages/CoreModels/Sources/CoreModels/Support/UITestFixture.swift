@@ -4,6 +4,8 @@
     /// Names the UI test mock world serves, read by the mock app and by the UI tests alike so a
     /// rename touches one place.
     public enum UITestFixture {
+        public static let volumeBytes: Int64 = 2 << 40
+
         /// Every folder in the browse tree. Root names never contain one another, since the UI tests
         /// find rows by a label that contains the name.
         public enum Folder: String, CaseIterable, Sendable {
@@ -305,11 +307,51 @@
                 case .roadmap: 4
                 }
             }
+
+            public var folder: String {
+                switch self {
+                case .notes: "Documents"
+                case .budget: "Documents/Finance"
+                case .logo: "Brand"
+                case .roadmap: "Planning/2027"
+                }
+            }
+
+            public var zone: TrashZoneName {
+                switch self {
+                case .notes, .budget: .projects
+                case .logo, .roadmap: .media
+                }
+            }
         }
 
         /// Labels on the seeded file versions.
         public enum VersionLabel: String, Sendable {
             case approved = "Approved"
+        }
+
+        public enum APITokenName: String, CaseIterable, Sendable {
+            case backupScript = "Backup script"
+            case photoSync = "Photo sync"
+            case deployJob = "Deploy job"
+        }
+
+        public enum TrashZoneName: String, CaseIterable, Sendable {
+            case media = "Media"
+            case projects = "Projects"
+            case backupDisk = "Backup Disk"
+        }
+
+        public enum ExcludedPath: String, CaseIterable, Sendable {
+            case backups = "Backups"
+            case nodeModules = "node_modules"
+            case rawMedia = "Media/Raw"
+            case environmentGit = ".git"
+        }
+
+        public enum ToolPath: String, Sendable {
+            case ffmpeg = "/usr/bin/ffmpeg"
+            case ffprobe = "/usr/bin/ffprobe"
         }
 
         /// What the seeded trash holds besides what a test deletes.

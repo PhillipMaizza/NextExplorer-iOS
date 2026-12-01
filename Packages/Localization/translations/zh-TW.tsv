@@ -1157,7 +1157,7 @@ versionedFiles.newest	最新：%@
 versionedFiles.versionPinned	已釘選
 versionedFiles.versionUnavailable	無法使用
 versionedFiles.versionBy	作者：%@
-versionedFiles.deleteSelectedNone	勾選要刪除的版本
+versionedFiles.deleteSelectedNone	刪除所選
 versionedFiles.deleteSelected	刪除所選（%lld）
 versionedFiles.deleteAll	刪除所有版本
 versionedFiles.confirmAllTitle	要刪除「%@」的所有版本嗎？
@@ -1506,7 +1506,8 @@ settings.rowOpensAtLaunch	啟動時打開
 settings.launchFolderTopLevel	最上層
 settings.launchFolderClear	清除
 settings.launchFolderFooter	長按任一資料夾並選擇「啟動時打開」，或點一下上方的資料夾即可更改。僅限此伺服器上的 %@。
-settings.launchFolderFooterMac	按右鍵點一下資料夾並選擇「啟動時打開」，或按一下「選擇⋯」即可更改。
+settings.launchFolderFooterMac	按右鍵點一下資料夾並選擇「啟動時打開」，或按一下「選擇」即可更改。
+settings.launchFolderFooterTouch	按住資料夾並選擇「啟動時打開」，或點一下「選擇」即可更改。
 settings.launchFolderAccount	此伺服器上的 %@
 media.playbackSpeed	播放速度
 media.speedValue	%@×

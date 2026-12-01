@@ -1,201 +1,199 @@
-#if os(macOS)
-    import ComposableArchitecture
-    import CoreModels
-    import DesignSystem
-    import FilesClient
-    import Localization
-    import SwiftUI
+import ComposableArchitecture
+import CoreModels
+import DesignSystem
+import FilesClient
+import Localization
+import SwiftUI
 
-    private enum Metrics {
-        static let width: CGFloat = 560
-        static let browserHeight: CGFloat = 220
-    }
+private enum Metrics {
+    static let width: CGFloat = 560
+    static let browserHeight: CGFloat = 220
+}
 
-    /// Assign or edit a user volume as a native sheet: a label, the access mode, and for a new
-    /// volume a folder browser on the server (click to choose, double click to open).
-    struct MacVolumeAssignSheet: View {
-        let store: StoreOf<UserManagementFeature>
-        @Dependency(\.filesClient) private var filesClient
+/// Assign or edit a user volume as a native sheet: a label, the access mode, and for a new
+/// volume a folder browser on the server (click to choose, double click to open).
+struct MacVolumeAssignSheet: View {
+    let store: StoreOf<UserManagementFeature>
+    @Dependency(\.filesClient) private var filesClient
 
-        @State private var listing: AdminDirectoryListing?
-        @State private var browsePhase: DataPhase = .idle
-        /// The folder being listed; `nil` is the server's volume root. A `.task(id:)` key, so
-        /// opening folders quickly cancels the listing before the next.
-        @State private var browsePath: String?
-        @State private var browseAttempt = 0
+    @State private var listing: AdminDirectoryListing?
+    @State private var browsePhase: DataPhase = .idle
+    /// The folder being listed; `nil` is the server's volume root. A `.task(id:)` key, so
+    /// opening folders quickly cancels the listing before the next.
+    @State private var browsePath: String?
+    @State private var browseAttempt = 0
 
-        var body: some View {
-            let sheet = store.volumeSheet
-            let isEditing = sheet?.isEditing ?? false
-            FormSheet(
-                title: isEditing ? L10n.UserDetail.volumeSheetTitleEdit : L10n.UserDetail.volumeSheetTitleNew,
-                confirmTitle: isEditing ? L10n.UserDetail.volumeSheetSaveEdit : L10n.UserDetail.volumeSheetSaveNew,
-                isConfirmEnabled: sheet?.isSubmitEnabled ?? false,
-                isWorking: sheet?.isSubmitting ?? false,
-                errorMessage: sheet?.errorMessage ?? sheet?.labelError ?? sheet?.pathError,
-                width: Metrics.width,
-                onCancel: { store.send(.volumeSheetDismissed) },
-                onConfirm: { store.send(.volumeSubmitTapped) }
-            ) {
-                FormSheetRow(L10n.UserDetail.volumeSheetLabelField) {
-                    RegularTextField(L10n.UserDetail.volumeSheetLabelField, text: Binding(
-                        get: { store.volumeSheet?.label ?? "" },
-                        set: { store.send(.volumeLabelChanged($0)) }
-                    ), prompt: L10n.UserDetail.volumeSheetLabelPlaceholder)
-                        .autocorrectionDisabled()
-                }
-                FormSheetRow(L10n.UserDetail.volumeSheetAccessMode) {
-                    SegmentedPicker(
-                        L10n.UserDetail.volumeSheetAccessMode,
-                        options: ShareAccessMode.allCases,
-                        selection: Binding(
-                            get: { store.volumeSheet?.accessMode ?? .readwrite },
-                            set: { store.send(.volumeAccessModeChanged($0)) }
-                        )
-                    ) { $0.title }
-                }
-                FormSheetRow(L10n.UserDetail.volumeSheetDirectory) {
-                    if isEditing {
-                        Text(sheet?.selectedPath ?? "")
-                            .monospaced()
-                            .foregroundStyle(Color.macChromeSecondary)
-                            .textSelection(.enabled)
-                    } else {
-                        browser(selectedPath: sheet?.selectedPath ?? "")
-                    }
-                }
+    var body: some View {
+        let sheet = store.volumeSheet
+        let isEditing = sheet?.isEditing ?? false
+        FormSheet(
+            title: isEditing ? L10n.UserDetail.volumeSheetTitleEdit : L10n.UserDetail.volumeSheetTitleNew,
+            confirmTitle: isEditing ? L10n.UserDetail.volumeSheetSaveEdit : L10n.UserDetail.volumeSheetSaveNew,
+            isConfirmEnabled: sheet?.isSubmitEnabled ?? false,
+            isWorking: sheet?.isSubmitting ?? false,
+            errorMessage: sheet?.errorMessage ?? sheet?.labelError ?? sheet?.pathError,
+            width: Metrics.width,
+            onCancel: { store.send(.volumeSheetDismissed) },
+            onConfirm: { store.send(.volumeSubmitTapped) }
+        ) {
+            FormSheetRow(L10n.UserDetail.volumeSheetLabelField) {
+                RegularTextField(L10n.UserDetail.volumeSheetLabelField, text: Binding(
+                    get: { store.volumeSheet?.label ?? "" },
+                    set: { store.send(.volumeLabelChanged($0)) }
+                ), prompt: L10n.UserDetail.volumeSheetLabelPlaceholder)
+                    .autocorrectionDisabled()
             }
-            .task(id: BrowseRequest(path: browsePath, attempt: browseAttempt)) {
-                guard store.volumeSheet?.isEditing == false else { return }
-                await loadDirectories(path: browsePath)
+            FormSheetRow(L10n.UserDetail.volumeSheetAccessMode) {
+                SegmentedPicker(
+                    L10n.UserDetail.volumeSheetAccessMode,
+                    options: ShareAccessMode.allCases,
+                    selection: Binding(
+                        get: { store.volumeSheet?.accessMode ?? .readwrite },
+                        set: { store.send(.volumeAccessModeChanged($0)) }
+                    )
+                ) { $0.title }
             }
-        }
-
-        private func browser(selectedPath: String) -> some View {
-            VStack(spacing: .zero) {
-                HStack(spacing: .space8) {
-                    Button { browsePath = listing?.parent } label: {
-                        IconKit.back.foregroundStyle(Color.macChromeSecondary)
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(listing?.parent == nil)
-                    .accessibilityLabelWithTooltip(L10n.UserDetail.directoryPickerGoUp)
-                    Text(listing?.current ?? "")
+            FormSheetRow(L10n.UserDetail.volumeSheetDirectory) {
+                if isEditing {
+                    Text(sheet?.selectedPath ?? "")
                         .monospaced()
-                        .lineLimit(1)
-                        .truncationMode(.head)
-                    Spacer(minLength: .zero)
+                        .foregroundStyle(Color.macChromeSecondary)
+                        .textSelection(.enabled)
+                } else {
+                    browser(selectedPath: sheet?.selectedPath ?? "")
                 }
-                .macListRow(isSelected: false)
-                hairline
-                ScrollView {
-                    LazyVStack(spacing: .zero) {
-                        ForEach(listing?.directories ?? [], id: \.path) { directory in
-                            directoryRow(directory, isSelected: directory.path == selectedPath)
-                        }
-                        if let browseError = browsePhase.errorMessage {
-                            HStack {
-                                Text(browseError).foregroundStyle(Color.negativeText)
-                                Spacer(minLength: .zero)
-                                Button(L10n.Common.retry) { browseAttempt += 1 }
-                                    .buttonStyle(.macDS(.secondary, size: .small))
-                            }
-                            .macListRow(isSelected: false)
-                            .macDialogReveal()
-                        }
-                    }
-                    .animation(DSMotion.stateFade, value: listing?.current)
-                    .animation(DSMotion.quickFade, value: selectedPath)
-                }
-                .frame(height: Metrics.browserHeight)
-                .overlay {
-                    if browsePhase == .loading, listing == nil {
-                        RegularSpinner()
-                            .macDialogReveal()
-                    }
-                }
-                hairline
-                HStack {
-                    Spacer(minLength: .zero)
-                    if let current = listing?.current {
-                        Button(L10n.UserDetail.directoryPickerUseThis) { store.send(.volumePathSelected(current)) }
-                            .buttonStyle(.macDS(.secondary, size: .small))
-                    }
-                }
-                .padding(.vertical, .space8)
-                .macListRow(isSelected: false)
             }
-            .macListBox()
         }
-
-        private var hairline: some View {
-            Rectangle()
-                .fill(Color.macLine)
-                .frame(height: .borderWidthHairline)
+        .task(id: BrowseRequest(path: browsePath, attempt: browseAttempt)) {
+            guard store.volumeSheet?.isEditing == false else { return }
+            await loadDirectories(path: browsePath)
         }
+    }
 
-        private func directoryRow(_ directory: AdminDirectory, isSelected: Bool) -> some View {
+    private func browser(selectedPath: String) -> some View {
+        VStack(spacing: .zero) {
             HStack(spacing: .space8) {
-                ItemIcon(kind: "", isDirectory: true)
-                Text(directory.name).lineLimit(1)
+                Button { browsePath = listing?.parent } label: {
+                    IconKit.back.foregroundStyle(Color.macChromeSecondary)
+                }
+                .buttonStyle(.plain)
+                .disabled(listing?.parent == nil)
+                .accessibilityLabelWithTooltip(L10n.UserDetail.directoryPickerGoUp)
+                Text(listing?.current ?? "")
+                    .monospaced()
+                    .lineLimit(1)
+                    .truncationMode(.head)
                 Spacer(minLength: .zero)
-                IconKit.chevronRight
-                    .imageScale(.small)
-                    .foregroundStyle(Color.macChromeSecondary)
             }
-            .foregroundStyle(Color.macChromeText)
-            .macListRow(isSelected: isSelected)
-            .macSelectable(
-                isSelected: isSelected,
-                onSelect: { store.send(.volumePathSelected(directory.path)) },
-                open: (L10n.UserDetail.directoryPickerOpen(directory.name), { browsePath = directory.path })
-            )
-        }
-
-        private func loadDirectories(path: String?) async {
-            browsePhase = .loading
-            do {
-                let next = try await filesClient.browseAdminDirectories(store.serverURL, path)
-                guard !Task.isCancelled else { return }
-                listing = next
-                browsePhase = .loaded
-            } catch {
-                guard !Task.isCancelled else { return }
-                let message = (error as? FilesClientError)?.userMessage
-                browsePhase = .failed(message ?? L10n.UserDetail.directoryPickerFailed)
+            .macListRow(isSelected: false)
+            hairline
+            ScrollView {
+                LazyVStack(spacing: .zero) {
+                    ForEach(listing?.directories ?? [], id: \.path) { directory in
+                        directoryRow(directory, isSelected: directory.path == selectedPath)
+                    }
+                    if let browseError = browsePhase.errorMessage {
+                        HStack {
+                            Text(browseError).foregroundStyle(Color.negativeText)
+                            Spacer(minLength: .zero)
+                            Button(L10n.Common.retry) { browseAttempt += 1 }
+                                .buttonStyle(.macDS(.secondary, size: .small))
+                        }
+                        .macListRow(isSelected: false)
+                        .macDialogReveal()
+                    }
+                }
+                .animation(DSMotion.stateFade, value: listing?.current)
+                .animation(DSMotion.quickFade, value: selectedPath)
             }
+            .frame(height: Metrics.browserHeight)
+            .overlay {
+                if browsePhase == .loading, listing == nil {
+                    RegularSpinner()
+                        .macDialogReveal()
+                }
+            }
+            hairline
+            HStack {
+                Spacer(minLength: .zero)
+                if let current = listing?.current {
+                    Button(L10n.UserDetail.directoryPickerUseThis) { store.send(.volumePathSelected(current)) }
+                        .buttonStyle(.macDS(.secondary, size: .small))
+                }
+            }
+            .padding(.vertical, .space8)
+            .macListRow(isSelected: false)
         }
+        .macListBox()
     }
 
-    private struct BrowseRequest: Hashable {
-        let path: String?
-        let attempt: Int
+    private var hairline: some View {
+        Rectangle()
+            .fill(Color.macLine)
+            .frame(height: .borderWidthHairline)
     }
 
-    @MainActor
-    private func volumeSheetPreview(editing volumeID: String? = nil, error: String? = nil) -> some View {
-        var state = UserManagementFeature.State(
-            serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
-            currentUserID: "u1"
+    private func directoryRow(_ directory: AdminDirectory, isSelected: Bool) -> some View {
+        HStack(spacing: .space8) {
+            ItemIcon(kind: "", isDirectory: true)
+            Text(directory.name).lineLimit(1)
+            Spacer(minLength: .zero)
+            IconKit.chevronRight
+                .imageScale(.small)
+                .foregroundStyle(Color.macChromeSecondary)
+        }
+        .foregroundStyle(Color.macChromeText)
+        .macListRow(isSelected: isSelected)
+        .macSelectable(
+            isSelected: isSelected,
+            onSelect: { store.send(.volumePathSelected(directory.path)) },
+            open: (L10n.UserDetail.directoryPickerOpen(directory.name), { browsePath = directory.path })
         )
-        var sheet = UserManagementFeature.VolumeSheetState(userID: "u2", editingVolumeID: volumeID)
-        sheet.label = volumeID == nil ? "" : "Media"
-        sheet.selectedPath = volumeID == nil ? "" : "/mnt/media"
-        sheet.errorMessage = error
-        state.volumeSheet = sheet
-        return MacVolumeAssignSheet(store: Store(initialState: state) { UserManagementFeature() })
-            .dependency(\.filesClient, .previewValue)
     }
 
-    #Preview("Assign") {
-        volumeSheetPreview()
+    private func loadDirectories(path: String?) async {
+        browsePhase = .loading
+        do {
+            let next = try await filesClient.browseAdminDirectories(store.serverURL, path)
+            guard !Task.isCancelled else { return }
+            listing = next
+            browsePhase = .loaded
+        } catch {
+            guard !Task.isCancelled else { return }
+            let message = (error as? FilesClientError)?.userMessage
+            browsePhase = .failed(message ?? L10n.UserDetail.directoryPickerFailed)
+        }
     }
+}
 
-    #Preview("Edit") {
-        volumeSheetPreview(editing: "v1")
-    }
+private struct BrowseRequest: Hashable {
+    let path: String?
+    let attempt: Int
+}
 
-    #Preview("Error") {
-        volumeSheetPreview(editing: "v1", error: "The folder no longer exists.")
-    }
-#endif
+@MainActor
+private func volumeSheetPreview(editing volumeID: String? = nil, error: String? = nil) -> some View {
+    var state = UserManagementFeature.State(
+        serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+        currentUserID: "u1"
+    )
+    var sheet = UserManagementFeature.VolumeSheetState(userID: "u2", editingVolumeID: volumeID)
+    sheet.label = volumeID == nil ? "" : "Media"
+    sheet.selectedPath = volumeID == nil ? "" : "/mnt/media"
+    sheet.errorMessage = error
+    state.volumeSheet = sheet
+    return MacVolumeAssignSheet(store: Store(initialState: state) { UserManagementFeature() })
+        .dependency(\.filesClient, .previewValue)
+}
+
+#Preview("Assign") {
+    volumeSheetPreview()
+}
+
+#Preview("Edit") {
+    volumeSheetPreview(editing: "v1")
+}
+
+#Preview("Error") {
+    volumeSheetPreview(editing: "v1", error: "The folder no longer exists.")
+}

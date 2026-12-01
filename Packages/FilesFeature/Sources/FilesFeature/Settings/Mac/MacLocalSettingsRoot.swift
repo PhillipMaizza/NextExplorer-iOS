@@ -65,10 +65,10 @@
         private var title: String? {
             switch visibleSelection {
             case .account: lockedAccount?.displayName
-            case .appearance: MacSettingsCategory.appearance.headerTitle
-            case .files: MacSettingsCategory.files.headerTitle
-            case .folders: MacSettingsCategory.folders.headerTitle
-            case .about: MacSettingsCategory.about.headerTitle
+            case .appearance: SettingsCategory.appearance.headerTitle
+            case .files: SettingsCategory.files.headerTitle
+            case .folders: SettingsCategory.folders.headerTitle
+            case .about: SettingsCategory.about.headerTitle
             }
         }
 
@@ -96,7 +96,7 @@
             .macLicensesSheet(isPresented: $isShowingLicenses)
         }
 
-        private func categoryRow(_ category: MacSettingsCategory, pane: Pane) -> some View {
+        private func categoryRow(_ category: SettingsCategory, pane: Pane) -> some View {
             SidebarRow(title: category.title, icon: category.icon, isSelected: visibleSelection == pane) {
                 selection = pane
             }

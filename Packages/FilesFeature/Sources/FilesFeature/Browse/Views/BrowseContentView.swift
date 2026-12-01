@@ -63,8 +63,8 @@ struct BrowseContentView: View {
         #if os(macOS)
             return .table
         #else
-            guard !isRegularLayout else { return .table }
             let mode = BrowseViewMode(rawValue: viewModeRaw) ?? .list
+            guard !isRegularLayout else { return mode == .grid ? .grid : .table }
             return mode == .table ? .list : mode
         #endif
     }
@@ -256,7 +256,8 @@ struct BrowseContentView: View {
             .modifier(PadBrowseChrome(
                 store: store,
                 shareTarget: $shareTarget,
-                uploads: uploadBindings
+                uploads: uploadBindings,
+                isGrid: .isGrid($viewModeRaw, grid: BrowseViewMode.grid.rawValue, list: BrowseViewMode.list.rawValue)
             ))
         #endif
             .toolbar {

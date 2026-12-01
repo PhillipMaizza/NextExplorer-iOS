@@ -1157,7 +1157,7 @@ versionedFiles.newest	최신: %@
 versionedFiles.versionPinned	고정됨
 versionedFiles.versionUnavailable	사용 불가
 versionedFiles.versionBy	작성자: %@
-versionedFiles.deleteSelectedNone	삭제할 버전을 선택하세요
+versionedFiles.deleteSelectedNone	선택 항목 삭제
 versionedFiles.deleteSelected	선택 항목 삭제 (%lld)
 versionedFiles.deleteAll	모든 버전 삭제
 versionedFiles.confirmAllTitle	"%@"의 모든 버전을 삭제할까요?
@@ -1507,6 +1507,7 @@ settings.launchFolderTopLevel	최상위
 settings.launchFolderClear	지우기
 settings.launchFolderFooter	폴더를 길게 누르고 실행 시 열기를 선택하거나 위의 폴더를 탭하여 변경하세요. 이 서버의 %@에게만 적용됩니다.
 settings.launchFolderFooterMac	폴더를 오른쪽 클릭하고 실행 시 열기를 선택하거나 선택을 클릭하여 변경하세요.
+settings.launchFolderFooterTouch	폴더를 길게 누르고 실행 시 열기를 선택하거나 선택을 탭하여 변경하세요.
 settings.launchFolderAccount	이 서버의 %@
 media.playbackSpeed	재생 속도
 media.speedValue	%@×

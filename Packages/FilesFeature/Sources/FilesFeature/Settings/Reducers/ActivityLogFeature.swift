@@ -33,6 +33,7 @@ public struct ActivityLogFeature {
         public var listError: String?
 
         public var clearPhase: ConfirmPhase = .idle
+        public var refreshPhase: RefreshPhase = .idle
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
@@ -71,6 +72,12 @@ public struct ActivityLogFeature {
         }
     }
 
+    public enum RefreshPhase: Equatable, Sendable {
+        case idle
+        case running
+        case done
+    }
+
     public enum Action: Equatable, Sendable {
         case onAppear
         case settingsResponse(Result<SystemSettings, FilesClientError>)
@@ -84,6 +91,7 @@ public struct ActivityLogFeature {
         case queryChanged(String)
         case searchSubmitted
         case refreshTapped
+        case refreshSettled
         case loadMoreTapped
         case clearTapped
         case clearCancelled
@@ -94,7 +102,11 @@ public struct ActivityLogFeature {
     @Dependency(\.filesClient) var filesClient
     @Dependency(\.continuousClock) var clock
 
-    private enum CancelID { case settings, page, save, clear, query }
+    private enum CancelID { case settings, page, save, clear, query, refreshSettle }
+
+    private enum Constants {
+        static let refreshConfirmation: Duration = .seconds(1.2)
+    }
 
     public init() {}
 
@@ -161,9 +173,19 @@ public struct ActivityLogFeature {
                 state.actions = page.actions
                 state.isLogEnabled = page.isEnabled
                 state.nextBefore = page.nextBefore
-                return .none
+                guard !isMore, state.refreshPhase == .running else { return .none }
+                state.refreshPhase = .done
+                let clock = clock
+                return .run { send in
+                    try await clock.sleep(for: Constants.refreshConfirmation)
+                    await send(.refreshSettled)
+                }
+                .cancellable(id: CancelID.refreshSettle, cancelInFlight: true)
 
             case let .pageResponse(.failure(error), isMore):
+                if !isMore, state.refreshPhase == .running {
+                    state.refreshPhase = .idle
+                }
                 if isMore {
                     state.morePhase = .failed(error.userMessage)
                 } else if state.phase.hasLoaded {
@@ -230,8 +252,17 @@ public struct ActivityLogFeature {
                 }
                 .cancellable(id: CancelID.query, cancelInFlight: true)
 
-            case .searchSubmitted, .refreshTapped:
+            case .searchSubmitted:
                 return .merge(.cancel(id: CancelID.query), loadPage(&state, more: false))
+
+            case .refreshTapped:
+                guard state.refreshPhase == .idle else { return .none }
+                state.refreshPhase = .running
+                return .merge(.cancel(id: CancelID.query), loadPage(&state, more: false))
+
+            case .refreshSettled:
+                state.refreshPhase = .idle
+                return .none
 
             case .loadMoreTapped:
                 return loadPage(&state, more: true)

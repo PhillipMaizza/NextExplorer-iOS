@@ -29,6 +29,21 @@ public struct UserPreferences: Decodable, Equatable, Sendable {
         self.folderSorts = folderSorts
     }
 
+    public subscript(key: UserPreferenceKey) -> Bool {
+        get {
+            switch key {
+            case .showHiddenFiles: shouldShowHiddenFiles
+            case .showThumbnails: shouldShowThumbnails
+            }
+        }
+        set {
+            switch key {
+            case .showHiddenFiles: shouldShowHiddenFiles = newValue
+            case .showThumbnails: shouldShowThumbnails = newValue
+            }
+        }
+    }
+
     public func folderSort(for path: String) -> FolderSort? {
         folderSorts?[FolderSort.folderKey(path)]
     }

@@ -677,6 +677,7 @@ public struct BrowseFeature {
         /// Rows dragged in from another Browse window, moved into `destination`.
         case itemsDroppedFromOtherWindow([FileItem], destination: String)
         case selectModeToggled
+        case preferenceToggled(UserPreferenceKey, Bool)
         case itemSelectionToggled(FileItem.ID)
         /// A finger slide across the listing in select mode picked this selection.
         case selectionSwept(Set<FileItem.ID>)

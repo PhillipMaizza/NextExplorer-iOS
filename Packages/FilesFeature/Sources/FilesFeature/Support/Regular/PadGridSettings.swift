@@ -1,0 +1,96 @@
+#if os(iOS)
+    import AppStorageKeys
+    import ComposableArchitecture
+    import CoreModels
+    import DesignSystem
+    import Localization
+    import SwiftUI
+
+    private enum Constants {
+        static let width: CGFloat = 340
+        static let padding: CGFloat = .space16
+        static let spacing: CGFloat = .space16
+        static let sectionSpacing: CGFloat = .space8
+        static let toggleSpacing: CGFloat = .space12
+    }
+
+    struct PadGridControls<SortControl: View> {
+        let isGrid: Binding<Bool>
+        let onToggle: (UserPreferenceKey, Bool) -> Void
+        var sort: SortControl?
+    }
+
+    extension PadGridControls where SortControl == EmptyView {
+        init(
+            isGrid: Binding<Bool>,
+            onToggle: @escaping (UserPreferenceKey, Bool) -> Void
+        ) {
+            self.init(isGrid: isGrid, onToggle: onToggle, sort: nil)
+        }
+    }
+
+    extension Binding where Value == Bool {
+        static func isGrid(_ raw: Binding<String>, grid: String, list: String) -> Binding<Bool> {
+            Binding(get: { raw.wrappedValue == grid }, set: { raw.wrappedValue = $0 ? grid : list })
+        }
+    }
+
+    struct PadGridSettingsButton: View {
+        let onToggle: (UserPreferenceKey, Bool) -> Void
+        @State private var isPresented = false
+
+        var body: some View {
+            Button {
+                isPresented = true
+            } label: {
+                Label { Text(L10n.Grid.settingsButton) } icon: { IconKit.sliders }
+            }
+            .accessibilityIdentifier(AccessibilityIdentifiers.Browse.gridSettingsButton)
+            .dsPopover(isPresented: $isPresented, attachmentAnchor: .point(.bottomTrailing)) {
+                GridSettingsCard(onToggle: onToggle)
+            }
+        }
+    }
+
+    struct GridSettingsCard: View {
+        let onToggle: (UserPreferenceKey, Bool) -> Void
+        @Shared(.inMemory(UserPreferences.sharedKey)) private var preferences = UserPreferences()
+        @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
+
+        var body: some View {
+            VStack(alignment: .leading, spacing: Constants.spacing) {
+                Text(L10n.Grid.settingsTitle)
+                    .type(.label3, style: .primaryOnSurface)
+                VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
+                    DSFieldLabel(L10n.Grid.sizeTitle)
+                    GridSizeTiles()
+                }
+                Divider()
+                VStack(alignment: .leading, spacing: Constants.toggleSpacing) {
+                    preferenceToggle(L10n.Settings.toggleShowThumbnails, .showThumbnails)
+                    Toggle(L10n.Settings.toggleShowExtensions, isOn: $shouldShowFilenameExtensions)
+                    preferenceToggle(L10n.Settings.toggleShowHiddenFiles, .showHiddenFiles)
+                }
+                .type(.body2(.regular), style: .primaryOnSurface)
+                .toggleStyle(.macSwitch)
+            }
+            .padding(Constants.padding)
+            .frame(width: Constants.width)
+        }
+
+        private func preferenceToggle(_ title: String, _ key: UserPreferenceKey) -> some View {
+            Toggle(title, isOn: Binding(get: { preferences[key] }, set: { onToggle(key, $0) }))
+        }
+    }
+
+    #Preview("Grid settings") {
+        GridSettingsCard { _, _ in }
+            .background(Color.macCard)
+    }
+
+    #Preview("Grid settings, dark") {
+        GridSettingsCard { _, _ in }
+            .background(Color.macCard)
+            .preferredColorScheme(.dark)
+    }
+#endif

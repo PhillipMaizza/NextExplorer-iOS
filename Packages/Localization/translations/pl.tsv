@@ -1217,7 +1217,7 @@ versionedFiles.newest	Ostatnia: %@
 versionedFiles.versionPinned	Przypięta
 versionedFiles.versionUnavailable	Niedostępna
 versionedFiles.versionBy	Przez %@
-versionedFiles.deleteSelectedNone	Zaznacz wersje do usunięcia
+versionedFiles.deleteSelectedNone	Usuń zaznaczone
 versionedFiles.deleteSelected	Usuń zaznaczone (%lld)
 versionedFiles.deleteAll	Usuń wszystkie wersje
 versionedFiles.confirmAllTitle	Usunąć każdą wersję „%@”?
@@ -1627,6 +1627,7 @@ settings.launchFolderTopLevel	Najwyższy poziom
 settings.launchFolderClear	Wyczyść
 settings.launchFolderFooter	Przytrzymaj folder i wybierz Otwieraj przy uruchomieniu albo stuknij folder powyżej, aby to zmienić. Tylko dla %@ na tym serwerze.
 settings.launchFolderFooterMac	Kliknij folder prawym przyciskiem i wybierz Otwieraj przy uruchomieniu albo kliknij Wybierz, aby to zmienić.
+settings.launchFolderFooterTouch	Przytrzymaj folder i wybierz Otwieraj przy uruchomieniu albo stuknij Wybierz, aby to zmienić.
 settings.launchFolderAccount	Dla %@ na tym serwerze
 media.playbackSpeed	Szybkość odtwarzania
 media.speedValue	%@×

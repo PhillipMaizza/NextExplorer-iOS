@@ -34,7 +34,7 @@
         }
 
         func testAnAPITokenIsMadeAndRevokedInSettings() {
-            let app = launchApp()
+            let app = launchApp(empty: [.apiTokens])
             XCTAssertTrue(text(Fixture.folder, in: app).waitToAppear())
             let tokensRow = app.labeledButton(L10n.ApiTokens.navigationTitle)
             openAccountPanel(in: app, until: tokensRow)

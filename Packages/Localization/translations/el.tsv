@@ -560,7 +560,7 @@ versionedFiles.newest	Τελευταία: %@
 versionedFiles.versionPinned	Καρφιτσωμένη
 versionedFiles.versionUnavailable	Μη διαθέσιμη
 versionedFiles.versionBy	Από %@
-versionedFiles.deleteSelectedNone	Επιλέξτε τις εκδόσεις προς διαγραφή
+versionedFiles.deleteSelectedNone	Διαγραφή επιλεγμένων
 versionedFiles.deleteSelected	Διαγραφή επιλεγμένων (%lld)
 versionedFiles.deleteAll	Διαγραφή όλων των εκδόσεων
 versionedFiles.confirmAllTitle	Διαγραφή κάθε έκδοσης του "%@";
@@ -1477,6 +1477,7 @@ settings.launchFolderTopLevel	Ανώτατο επίπεδο
 settings.launchFolderClear	Απαλοιφή
 settings.launchFolderFooter	Πατήστε παρατεταμένα έναν φάκελο και επιλέξτε Άνοιγμα κατά την εκκίνηση, ή πατήστε τον φάκελο παραπάνω, για αλλαγή. Μόνο για %@ σε αυτόν τον διακομιστή.
 settings.launchFolderFooterMac	Κάντε δεξί κλικ σε έναν φάκελο και επιλέξτε Άνοιγμα κατά την εκκίνηση, ή κάντε κλικ στο Επιλογή, για αλλαγή.
+settings.launchFolderFooterTouch	Αγγίξτε παρατεταμένα έναν φάκελο και επιλέξτε Άνοιγμα κατά την εκκίνηση, ή πατήστε Επιλογή, για αλλαγή.
 settings.launchFolderAccount	Για %@ σε αυτόν τον διακομιστή
 media.playbackSpeed	Ταχύτητα αναπαραγωγής
 media.speedValue	%@×

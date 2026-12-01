@@ -10,14 +10,10 @@ import SwiftUI
 /// each sheet is dismiss disabled and only closes through `DSAlertSheet`'s own buttons, which
 /// drive the reducer directly. Sign out tears down the whole authenticated scope on confirm, so
 /// a SwiftUI initiated dismiss would land in a dead store.
-private enum Metrics {
-    static let sheetMinWidth: CGFloat = 440
-    static let sheetMinHeight: CGFloat = 520
-}
-
 struct AccountConfirmations: ViewModifier {
     let store: StoreOf<SettingsFeature>
     var isEnabled = true
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     #if os(macOS)
         /// The main window and the Settings window both host these; the one that was active when
@@ -46,11 +42,15 @@ struct AccountConfirmations: ViewModifier {
         #endif
     }
 
-    /// Only the Mac window host presents Change Password; iOS pushes it inside Settings.
+    private var shouldHostSheets: Bool {
+        Self.isHostedByWindow || isRegularLayout
+    }
+
+    /// The Mac window and the iPad Settings present Change Password as a sheet; the iPhone pushes it inside Settings.
     private var changePasswordSheet: Binding<StoreOf<ChangePasswordFeature>?> {
         Binding(
             get: {
-                guard shouldShowPrompts, Self.isHostedByWindow else { return nil }
+                guard shouldShowPrompts, shouldHostSheets else { return nil }
                 return store.scope(state: \.changePassword, action: \.changePassword.presented)
             },
             set: { newValue in
@@ -64,7 +64,7 @@ struct AccountConfirmations: ViewModifier {
     private var twoFactorSheet: Binding<StoreOf<TwoFactorFeature>?> {
         Binding(
             get: {
-                guard shouldShowPrompts, Self.isHostedByWindow else { return nil }
+                guard shouldShowPrompts, shouldHostSheets else { return nil }
                 return store.scope(state: \.twoFactor, action: \.twoFactor.presented)
             },
             set: { newValue in
@@ -78,29 +78,10 @@ struct AccountConfirmations: ViewModifier {
     func body(content: Content) -> some View {
         content
             .sheet(item: twoFactorSheet) { twoFactorStore in
-                #if os(macOS)
-                    MacTwoFactorSheet(store: twoFactorStore) { store.send(.twoFactor(.dismiss)) }
-                #else
-                    NavigationStack {
-                        TwoFactorView(store: twoFactorStore)
-                            .toolbar {
-                                ToolbarItem(placement: .cancellationAction) {
-                                    Button(L10n.Common.done) { store.send(.twoFactor(.dismiss)) }
-                                }
-                            }
-                    }
-                    .frame(minWidth: Metrics.sheetMinWidth, minHeight: Metrics.sheetMinHeight)
-                #endif
+                MacTwoFactorSheet(store: twoFactorStore) { store.send(.twoFactor(.dismiss)) }
             }
             .sheet(item: changePasswordSheet) { passwordStore in
-                #if os(macOS)
-                    MacChangePasswordSheet(store: passwordStore) { store.send(.changePassword(.dismiss)) }
-                #else
-                    NavigationStack {
-                        ChangePasswordView(store: passwordStore)
-                    }
-                    .frame(minWidth: Metrics.sheetMinWidth, minHeight: Metrics.sheetMinHeight)
-                #endif
+                MacChangePasswordSheet(store: passwordStore) { store.send(.changePassword(.dismiss)) }
             }
             .dsAlert(isPresented: Binding(get: { shouldShowPrompts && store.isConfirmingSignOut }, set: { _ in })) {
                 DSAlertSheet(

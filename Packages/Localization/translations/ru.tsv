@@ -1217,7 +1217,7 @@ versionedFiles.newest	Последняя: %@
 versionedFiles.versionPinned	Закреплена
 versionedFiles.versionUnavailable	Недоступна
 versionedFiles.versionBy	Автор: %@
-versionedFiles.deleteSelectedNone	Отметьте версии для удаления
+versionedFiles.deleteSelectedNone	Удалить выбранные
 versionedFiles.deleteSelected	Удалить выбранные (%lld)
 versionedFiles.deleteAll	Удалить все версии
 versionedFiles.confirmAllTitle	Удалить все версии «%@»?
@@ -1627,6 +1627,7 @@ settings.launchFolderTopLevel	Верхний уровень
 settings.launchFolderClear	Очистить
 settings.launchFolderFooter	Нажмите и удерживайте папку и выберите «Открывать при запуске» или коснитесь папки выше, чтобы изменить. Только для %@ на этом сервере.
 settings.launchFolderFooterMac	Нажмите правой кнопкой на папку и выберите «Открывать при запуске» или нажмите «Выбрать», чтобы изменить.
+settings.launchFolderFooterTouch	Коснитесь папки и удерживайте, затем выберите «Открывать при запуске» или нажмите «Выбрать», чтобы изменить.
 settings.launchFolderAccount	Для %@ на этом сервере
 media.playbackSpeed	Скорость воспроизведения
 media.speedValue	%@×

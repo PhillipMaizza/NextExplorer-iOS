@@ -28,6 +28,38 @@ public struct FormPage<Content: View>: View {
     }
 }
 
+public struct FormColumns<Leading: View, Trailing: View>: View {
+    private let spacing: CGFloat
+    private let minColumnWidth: CGFloat
+    private let leading: () -> Leading
+    private let trailing: () -> Trailing
+
+    public init(
+        spacing: CGFloat = .space24,
+        minColumnWidth: CGFloat = 340,
+        @ViewBuilder leading: @escaping () -> Leading,
+        @ViewBuilder trailing: @escaping () -> Trailing
+    ) {
+        self.spacing = spacing
+        self.minColumnWidth = minColumnWidth
+        self.leading = leading
+        self.trailing = trailing
+    }
+
+    public var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .top, spacing: spacing) {
+                leading().frame(minWidth: minColumnWidth, maxWidth: .infinity, alignment: .topLeading)
+                trailing().frame(minWidth: minColumnWidth, maxWidth: .infinity, alignment: .topLeading)
+            }
+            VStack(alignment: .leading, spacing: spacing) {
+                leading().frame(maxWidth: .infinity, alignment: .topLeading)
+                trailing().frame(maxWidth: .infinity, alignment: .topLeading)
+            }
+        }
+    }
+}
+
 public struct FormGroup<Content: View>: View {
     private let title: String?
     private let info: [String]
@@ -160,6 +192,7 @@ public struct FormRowTitle: View {
 public struct FormSheetRow<Content: View>: View {
     private let title: String
     private let content: () -> Content
+    @Environment(\.formSheetLayout) private var layout
 
     public init(_ title: String, @ViewBuilder content: @escaping () -> Content) {
         self.title = title
@@ -167,13 +200,25 @@ public struct FormSheetRow<Content: View>: View {
     }
 
     public var body: some View {
-        LabeledContent(title) {
-            VStack(alignment: .leading, spacing: .space8) {
-                content()
+        switch layout {
+        case .columns:
+            LabeledContent(title) {
+                fields
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.bottom, .space8)
+        case .stacked:
+            VStack(alignment: .leading, spacing: .space8) {
+                Text(title).type(.body3(.semibold), style: .secondary)
+                fields
+            }
         }
-        .padding(.bottom, .space8)
+    }
+
+    private var fields: some View {
+        VStack(alignment: .leading, spacing: .space8) {
+            content()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

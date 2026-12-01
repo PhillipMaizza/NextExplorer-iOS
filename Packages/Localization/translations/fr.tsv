@@ -1177,7 +1177,7 @@ versionedFiles.newest	Dernière : %@
 versionedFiles.versionPinned	Épinglée
 versionedFiles.versionUnavailable	Indisponible
 versionedFiles.versionBy	Par %@
-versionedFiles.deleteSelectedNone	Cochez les versions à supprimer
+versionedFiles.deleteSelectedNone	Supprimer la sélection
 versionedFiles.deleteSelected	Supprimer la sélection (%lld)
 versionedFiles.deleteAll	Supprimer toutes les versions
 versionedFiles.confirmAllTitle	Supprimer toutes les versions de « %@ » ?
@@ -1547,6 +1547,7 @@ settings.launchFolderTopLevel	Niveau supérieur
 settings.launchFolderClear	Effacer
 settings.launchFolderFooter	Maintenez le doigt sur un dossier et choisissez Ouvrir au lancement, ou touchez le dossier ci-dessus, pour le changer. Uniquement pour %@ sur ce serveur.
 settings.launchFolderFooterMac	Cliquez avec le bouton droit sur un dossier et choisissez Ouvrir au lancement, ou cliquez sur Choisir, pour le changer.
+settings.launchFolderFooterTouch	Touchez longuement un dossier et choisissez Ouvrir au lancement, ou touchez Choisir, pour le changer.
 settings.launchFolderAccount	Pour %@ sur ce serveur
 media.playbackSpeed	Vitesse de lecture
 media.speedValue	%@×

@@ -8,6 +8,7 @@
     struct RegularBrowseToolbar: ToolbarContent {
         let store: StoreOf<BrowseFeature>
         let uploads: UploadPickerBindings
+        @Binding var isGrid: Bool
 
         private var isAllSelected: Bool {
             store.hasDisplayedItems && store.selectedItems.count == store.displayedItemCount
@@ -22,6 +23,22 @@
                 onSelectAll: { store.send(isAllSelected ? .deselectAllTapped : .selectAllTapped) }
             )
             if !store.isSelecting {
+                PadToolbarSpacer()
+                PadViewModeToolbar(controls: PadGridControls(
+                    isGrid: $isGrid,
+                    onToggle: { store.send(.preferenceToggled($0, $1)) },
+                    sort: SortMenu(
+                        options: BrowseFeature.SortOption.allCases,
+                        directions: BrowseFeature.SortDirection.allCases,
+                        sortOption: store.sortOption,
+                        sortDirection: store.sortDirection,
+                        optionTitle: { $0.title },
+                        directionTitle: { $0.title },
+                        onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
+                        onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) },
+                        icon: IconKit.macToolbarSort
+                    )
+                ))
                 if store.canUploadHere {
                     PadToolbarSpacer()
                     ToolbarItem(placement: .topBarTrailing) {

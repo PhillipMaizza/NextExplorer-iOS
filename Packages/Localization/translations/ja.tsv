@@ -1157,7 +1157,7 @@ versionedFiles.newest	最新: %@
 versionedFiles.versionPinned	ピン留め
 versionedFiles.versionUnavailable	利用不可
 versionedFiles.versionBy	作成者: %@
-versionedFiles.deleteSelectedNone	削除するバージョンを選択
+versionedFiles.deleteSelectedNone	選択したものを削除
 versionedFiles.deleteSelected	選択したものを削除（%lld）
 versionedFiles.deleteAll	すべてのバージョンを削除
 versionedFiles.confirmAllTitle	「%@」のすべてのバージョンを削除しますか？
@@ -1507,6 +1507,7 @@ settings.launchFolderTopLevel	最上位
 settings.launchFolderClear	クリア
 settings.launchFolderFooter	変更するには、フォルダを長押しして「起動時に開く」を選ぶか、上のフォルダをタップします。このサーバの %@ のみ。
 settings.launchFolderFooterMac	変更するには、フォルダを右クリックして「起動時に開く」を選ぶか、「選択」をクリックします。
+settings.launchFolderFooterTouch	変更するには、フォルダを長押しして「起動時に開く」を選ぶか、「選択」をタップします。
 settings.launchFolderAccount	このサーバの %@
 media.playbackSpeed	再生速度
 media.speedValue	%@×

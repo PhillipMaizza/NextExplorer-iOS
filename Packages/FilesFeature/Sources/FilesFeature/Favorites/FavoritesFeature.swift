@@ -11,7 +11,7 @@ public struct FavoritesFeature {
     @ObservableState
     public struct State: Equatable {
         public var serverURL: URL
-        @Shared(.inMemory("userPreferences")) var preferences = UserPreferences()
+        @Shared(.inMemory(UserPreferences.sharedKey)) var preferences = UserPreferences()
         /// The account scope the saved list is filed under, captured when this state was created.
         let cacheScope: String
         public var favorites: IdentifiedArrayOf<Favorite> = []
@@ -225,6 +225,7 @@ public struct FavoritesFeature {
         case searchResultEnclosingFolderTapped(SearchResultItem)
         case previewHost(PresentationAction<BrowseFeature.Action>)
         case selectModeToggled
+        case preferenceToggled(UserPreferenceKey, Bool)
         case itemSelectionToggled(Favorite.ID)
         /// A finger slide across the list in select mode picked this selection.
         case selectionSwept(Set<Favorite.ID>)
@@ -601,6 +602,9 @@ public struct FavoritesFeature {
 
             case .previewHost:
                 return .none
+
+            case let .preferenceToggled(key, value):
+                return .syncPreference(key, value, in: state.$preferences, serverURL: state.serverURL)
 
             case .selectModeToggled:
                 state.isSelecting.toggle()

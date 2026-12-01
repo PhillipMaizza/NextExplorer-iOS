@@ -277,7 +277,6 @@ public struct SettingsFeature {
         case preferencesResponse(Result<UserPreferences, FilesClientError>)
         case setShowHiddenFiles(Bool)
         case setShowThumbnails(Bool)
-        case updatePreferenceResponse(Result<Void, FilesClientError>)
         case signOutButtonTapped
         case cancelSignOutTapped
         case confirmSignOutTapped
@@ -351,7 +350,7 @@ public struct SettingsFeature {
     @Dependency(\.cacheScope) var cacheScope
     @Dependency(\.launchFolders) var launchFolders
 
-    private enum CancelID: Hashable { case serverUsage, volumeUsage, preference(UserPreferenceKey), offlineSize,
+    private enum CancelID: Hashable { case serverUsage, volumeUsage, offlineSize,
                                            authMethods, authStatus, preferences
     }
 
@@ -814,15 +813,10 @@ public struct SettingsFeature {
             return .none
 
         case let .setShowHiddenFiles(value):
-            state.$preferences.withLock { $0.shouldShowHiddenFiles = value }
-            return updatePreference(.showHiddenFiles, value, state: &state)
+            return .syncPreference(.showHiddenFiles, value, in: state.$preferences, serverURL: state.serverURL)
 
         case let .setShowThumbnails(value):
-            state.$preferences.withLock { $0.shouldShowThumbnails = value }
-            return updatePreference(.showThumbnails, value, state: &state)
-
-        case .updatePreferenceResponse:
-            return .none
+            return .syncPreference(.showThumbnails, value, in: state.$preferences, serverURL: state.serverURL)
 
         case .signOutButtonTapped:
             state.isConfirmingSignOut = true
@@ -1019,21 +1013,6 @@ public struct SettingsFeature {
             await send(.preferencesResponse(result))
         }
         .cancellable(id: CancelID.preferences, cancelInFlight: true)
-    }
-
-    /// Fire and forget: the toggle already updated optimistically, so a failed PATCH just
-    /// means the server falls out of sync with the switch until the next successful one.
-    private func updatePreference(_ key: UserPreferenceKey, _ value: Bool, state: inout State) -> Effect<Action> {
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        return .run { send in
-            try await send(.updatePreferenceResponse(apiResult {
-                try await filesClient.updatePreference(serverURL, key, value)
-            }))
-        }
-        // Per key, so hammering one toggle converges the server on the latest value instead of
-        // letting an earlier PATCH land last and leave the server out of sync with the switch.
-        .cancellable(id: CancelID.preference(key), cancelInFlight: true)
     }
 }
 

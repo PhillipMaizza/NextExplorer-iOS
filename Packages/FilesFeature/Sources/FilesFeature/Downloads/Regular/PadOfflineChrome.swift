@@ -9,6 +9,7 @@
         let store: StoreOf<OfflineTabFeature>
         let offlineStore: StoreOf<OfflineManageFeature>
         let pinnedPaths: [String]
+        @Binding var isGrid: Bool
 
         private var isAllSelected: Bool {
             store.state.isAllSelected(pinnedCount: pinnedPaths.count)
@@ -23,7 +24,22 @@
                 onToggle: { store.send(.selectModeToggled, animation: DSMotion.selectModeStep) },
                 onSelectAll: {
                     store.send(isAllSelected ? .deselectAllTapped : .selectAllTapped(pinnedPaths: pinnedPaths))
-                }
+                },
+                grid: PadGridControls(
+                    isGrid: $isGrid,
+                    onToggle: { store.send(.preferenceToggled($0, $1)) },
+                    sort: SortMenu(
+                        options: OfflineTabFeature.SortOption.allCases,
+                        directions: BrowseFeature.SortDirection.allCases,
+                        sortOption: store.sortOption,
+                        sortDirection: store.sortDirection,
+                        optionTitle: { $0.title },
+                        directionTitle: { $0.title },
+                        onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
+                        onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) },
+                        icon: IconKit.macToolbarSort
+                    )
+                )
             ) { selectionBar })
         }
 

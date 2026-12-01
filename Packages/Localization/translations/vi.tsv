@@ -547,7 +547,7 @@ versionedFiles.newest	Mới nhất: %@
 versionedFiles.versionPinned	Đã ghim
 versionedFiles.versionUnavailable	Không khả dụng
 versionedFiles.versionBy	Bởi %@
-versionedFiles.deleteSelectedNone	Đánh dấu các phiên bản cần xóa
+versionedFiles.deleteSelectedNone	Xóa mục đã chọn
 versionedFiles.deleteSelected	Xóa mục đã chọn (%lld)
 versionedFiles.deleteAll	Xóa tất cả phiên bản
 versionedFiles.confirmAllTitle	Xóa mọi phiên bản của "%@"?
@@ -1439,6 +1439,7 @@ settings.launchFolderTopLevel	Cấp cao nhất
 settings.launchFolderClear	Xoá
 settings.launchFolderFooter	Nhấn giữ một thư mục và chọn Mở khi khởi chạy, hoặc chạm vào thư mục ở trên, để thay đổi. Chỉ cho %@ trên máy chủ này.
 settings.launchFolderFooterMac	Nhấp chuột phải vào thư mục và chọn Mở khi khởi chạy, hoặc nhấp Chọn, để thay đổi.
+settings.launchFolderFooterTouch	Chạm và giữ thư mục rồi chọn Mở khi khởi chạy, hoặc chạm Chọn, để thay đổi.
 settings.launchFolderAccount	Cho %@ trên máy chủ này
 media.playbackSpeed	Tốc độ phát
 media.speedValue	%@×

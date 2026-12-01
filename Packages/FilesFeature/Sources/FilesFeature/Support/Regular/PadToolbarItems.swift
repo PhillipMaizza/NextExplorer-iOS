@@ -1,4 +1,5 @@
 #if os(iOS)
+    import CoreModels
     import DesignSystem
     import Localization
     import SwiftUI
@@ -9,6 +10,41 @@
         var body: some ToolbarContent {
             if #available(iOS 26.0, *) {
                 ToolbarSpacer(.fixed, placement: placement)
+            }
+        }
+    }
+
+    struct PadViewModeToolbar<SortControl: View>: ToolbarContent {
+        let controls: PadGridControls<SortControl>
+
+        var body: some ToolbarContent {
+            if controls.isGrid.wrappedValue {
+                if let sort = controls.sort {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        sort
+                            .tint(Color.macChromeText)
+                    }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    PadGridSettingsButton(onToggle: controls.onToggle)
+                        .tint(Color.macChromeText)
+                }
+                PadToolbarSpacer()
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Picker(selection: controls.isGrid.animation(DSMotion.contentReveal)) {
+                    IconKit.macToolbarList
+                        .accessibilityLabel(L10n.Select.listView)
+                        .tag(false)
+                    IconKit.macToolbarGrid
+                        .accessibilityLabel(L10n.Select.gridView)
+                        .tag(true)
+                } label: {
+                    Text(controls.isGrid.wrappedValue ? L10n.Select.gridView : L10n.Select.listView)
+                }
+                .pickerStyle(.segmented)
+                .fixedSize()
+                .accessibilityIdentifier(AccessibilityIdentifiers.Browse.viewModeSwitch)
             }
         }
     }

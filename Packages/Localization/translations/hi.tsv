@@ -1177,7 +1177,7 @@ versionedFiles.newest	नवीनतम: %@
 versionedFiles.versionPinned	पिन किया
 versionedFiles.versionUnavailable	उपलब्ध नहीं
 versionedFiles.versionBy	%@ द्वारा
-versionedFiles.deleteSelectedNone	हटाने के लिए संस्करण चुनें
+versionedFiles.deleteSelectedNone	चुने हुए हटाएँ
 versionedFiles.deleteSelected	चुने हुए हटाएँ (%lld)
 versionedFiles.deleteAll	सभी संस्करण हटाएँ
 versionedFiles.confirmAllTitle	"%@" के सभी संस्करण हटाएँ?
@@ -1547,6 +1547,7 @@ settings.launchFolderTopLevel	सबसे ऊपरी स्तर
 settings.launchFolderClear	साफ़ करें
 settings.launchFolderFooter	बदलने के लिए किसी फ़ोल्डर को देर तक दबाएँ और लॉन्च पर खोलें चुनें, या ऊपर के फ़ोल्डर पर टैप करें। इस सर्वर पर सिर्फ़ %@ के लिए।
 settings.launchFolderFooterMac	बदलने के लिए किसी फ़ोल्डर पर राइट क्लिक करें और लॉन्च पर खोलें चुनें, या चुनें पर क्लिक करें।
+settings.launchFolderFooterTouch	बदलने के लिए किसी फ़ोल्डर को दबाकर रखें और लॉन्च पर खोलें चुनें, या चुनें पर टैप करें।
 settings.launchFolderAccount	इस सर्वर पर %@ के लिए
 media.playbackSpeed	प्लेबैक गति
 media.speedValue	%@×

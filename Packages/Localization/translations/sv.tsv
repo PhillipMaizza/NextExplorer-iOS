@@ -1177,7 +1177,7 @@ versionedFiles.newest	Senaste: %@
 versionedFiles.versionPinned	Fäst
 versionedFiles.versionUnavailable	Inte tillgänglig
 versionedFiles.versionBy	Av %@
-versionedFiles.deleteSelectedNone	Markera versioner att ta bort
+versionedFiles.deleteSelectedNone	Ta bort markerade
 versionedFiles.deleteSelected	Ta bort markerade (%lld)
 versionedFiles.deleteAll	Radera alla versioner
 versionedFiles.confirmAllTitle	Radera varje version av ”%@”?
@@ -1547,6 +1547,7 @@ settings.launchFolderTopLevel	Översta nivån
 settings.launchFolderClear	Rensa
 settings.launchFolderFooter	Håll ned en mapp och välj Öppna vid start, eller tryck på mappen ovan, för att ändra. Bara för %@ på den här servern.
 settings.launchFolderFooterMac	Högerklicka på en mapp och välj Öppna vid start, eller klicka på Välj, för att ändra.
+settings.launchFolderFooterTouch	Håll fingret på en mapp och välj Öppna vid start, eller tryck på Välj, för att ändra.
 settings.launchFolderAccount	För %@ på den här servern
 media.playbackSpeed	Uppspelningshastighet
 media.speedValue	%@×

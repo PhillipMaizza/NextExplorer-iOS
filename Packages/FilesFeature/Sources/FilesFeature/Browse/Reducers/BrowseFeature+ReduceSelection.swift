@@ -9,6 +9,9 @@ extension BrowseFeature {
     /// Selecting rows and the bulk actions on the selection.
     func reduceSelection(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
+        case let .preferenceToggled(key, value):
+            return .syncPreference(key, value, in: state.$preferences, serverURL: state.serverURL)
+
         case .selectModeToggled:
             state.isSelecting.toggle()
             if !state.isSelecting {
