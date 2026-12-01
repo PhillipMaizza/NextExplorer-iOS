@@ -153,6 +153,7 @@ struct FavoritesView: View {
                     : L10n.Shared
                         .itemCount(store.displayedFavorites.count),
                 searchText: $store.searchQuery.sending(\.searchQueryChanged),
+                shouldShowSearchField: !store.favorites.isEmpty || !store.searchQuery.isEmpty,
                 shouldFadeIntoContent: !isTable,
                 isSearchPending: store.isSearchPending,
                 inspector: store.inspectorToggle

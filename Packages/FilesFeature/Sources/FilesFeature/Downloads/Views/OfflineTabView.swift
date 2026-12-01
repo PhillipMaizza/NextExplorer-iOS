@@ -252,6 +252,7 @@ struct OfflineTabView: View {
                     selectionTitle: store.isSelecting ? L10n.Common.selectedCount(store.selectedCount) : nil,
                     subtitle: isTable && listPhase == .empty ? nil : L10n.Offline.footnote,
                     searchText: $store.searchQuery.sending(\.searchQueryChanged),
+                    shouldShowSearchField: listPhase != .empty,
                     shouldFadeIntoContent: !isTable,
                     inspector: store.inspectorToggle
                 )

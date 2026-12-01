@@ -21,7 +21,12 @@ struct TrashTableView: View {
             content
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .toolbarRefresh(onRefresh: { await store.send(.refreshPulled).finish() }, onFinished: {})
-                .paneSearch($store.searchQuery.sending(\.searchQueryChanged), prompt: L10n.Trash.searchPrompt)
+                .paneSearch(
+                    store.items.isEmpty && store.searchQuery.isEmpty
+                        ? nil
+                        : $store.searchQuery.sending(\.searchQueryChanged),
+                    prompt: L10n.Trash.searchPrompt
+                )
                 .safeAreaInset(edge: .top, spacing: .zero) {
                     PaneHeader(
                         title: L10n.Trash.title,
