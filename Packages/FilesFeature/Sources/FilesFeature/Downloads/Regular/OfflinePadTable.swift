@@ -30,16 +30,21 @@
         }
 
         var body: some View {
+            let rows = OfflineTableRow.rows(pinned: pinned, saved: saved)
             RegularTable(
-                items: OfflineTableRow.rows(pinned: pinned, saved: saved),
+                items: rows,
                 columns: columns,
                 sortedColumn: OfflineColumn(store.sortOption),
                 isAscending: store.sortDirection == .ascending,
                 onSort: sort,
+                selectedIDs: store.isSelecting ? Set(rows.filter(isSelected).map(\.id)) : nil,
                 onOpen: open
             ) { column, row in
                 OfflineCell(column: column, row: row, phase: phase, favorites: favorites)
             } menu: { row in
+                Button { store.send(.tableSelectionChanged([row.id])) } label: {
+                    Label { Text(L10n.Browse.actionGetInfo) } icon: { MenuIcon.getInfo.image }
+                }
                 switch row {
                 case let .pinned(usage): removeButton(usage)
                 case let .saved(download): DownloadRowContextMenu(store: store, download: download)
@@ -86,10 +91,19 @@
             }
         }
 
-        private func open(_ row: OfflineTableRow) {
+        private func isSelected(_ row: OfflineTableRow) -> Bool {
             switch row {
-            case let .pinned(usage): store.send(.pinnedItemTapped(usage.root))
-            case let .saved(download): onPreview(download)
+            case let .pinned(usage): store.selectedPinnedPaths.contains(usage.root.path)
+            case let .saved(download): store.selectedDownloadIDs.contains(download.id)
+            }
+        }
+
+        private func open(_ row: OfflineTableRow) {
+            switch (row, store.isSelecting) {
+            case let (.pinned(usage), true): store.send(.pinnedSelectionToggled(path: usage.root.path))
+            case let (.saved(download), true): store.send(.itemSelectionToggled(download.id))
+            case let (.pinned(usage), false): store.send(.pinnedItemTapped(usage.root))
+            case let (.saved(download), false): onPreview(download)
             }
         }
     }

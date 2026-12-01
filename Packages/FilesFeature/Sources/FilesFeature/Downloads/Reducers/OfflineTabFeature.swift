@@ -56,6 +56,7 @@ public struct OfflineTabFeature {
         public var selectedDownloadIDs: Set<LocalDownload.ID> = []
         /// Pinned items picked in select mode; they can only be removed from offline, never deleted.
         public var selectedPinnedPaths: Set<String> = []
+        public var tableSelection: Set<String> = []
         public var bulkDeletePhase: ConfirmPhase = .idle
         /// Current account's downloads scope, so the tab lists only this account's files.
         @Shared(.inMemory(DownloadAccountScope.sharedKey)) public var downloadScope = ""
@@ -102,6 +103,20 @@ public struct OfflineTabFeature {
             selectedDownloadIDs.count + selectedPinnedPaths.count
         }
 
+        var selectedDownloadURLs: [URL] {
+            downloads.filter { selectedDownloadIDs.contains($0.id) }.map(\.url)
+        }
+
+        var inspectedRowID: String? {
+            guard tableSelection.count == 1, path.isEmpty, previewHost == nil, serverURL != nil else { return nil }
+            return tableSelection.first
+        }
+
+        func isAllSelected(pinnedCount: Int) -> Bool {
+            selectedCount > 0 && selectedDownloadIDs.count == displayedDownloads.count
+                && selectedPinnedPaths.count == pinnedCount
+        }
+
         mutating func clearSelection() {
             selectedDownloadIDs = []
             selectedPinnedPaths = []
@@ -124,6 +139,7 @@ public struct OfflineTabFeature {
         case sortOptionChanged(SortOption)
         case sortDirectionChanged(BrowseFeature.SortDirection)
         case selectModeToggled
+        case tableSelectionChanged(Set<String>)
         case itemSelectionToggled(LocalDownload.ID)
         case pinnedSelectionToggled(path: String)
         /// A finger slide across the tab in select mode picked these pinned items and saved files.
@@ -270,6 +286,11 @@ public struct OfflineTabFeature {
             case .selectModeToggled:
                 state.isSelecting.toggle()
                 state.clearSelection()
+                state.tableSelection = []
+                return .none
+
+            case let .tableSelectionChanged(selection):
+                state.tableSelection = selection
                 return .none
 
             case let .itemSelectionToggled(id):

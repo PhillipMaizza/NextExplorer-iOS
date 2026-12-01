@@ -849,7 +849,10 @@ extension MainTabFeature {
         case .favorites:
             guard let id = state.favorites.path.ids.last else { return .send(.favorites(.infoDismissed)) }
             return .send(.favorites(.path(.element(id: id, action: .infoDismissed))))
-        case .downloads, .shared, .settings, .trash:
+        case .downloads:
+            guard let id = state.downloads.path.ids.last else { return .send(.downloads(.tableSelectionChanged([]))) }
+            return .send(.downloads(.path(.element(id: id, action: .infoDismissed))))
+        case .shared, .settings, .trash:
             return .none
         }
     }
@@ -882,7 +885,8 @@ extension MainTabFeature.State {
         switch selectedTab {
         case .browse: browse.trash == nil && browse.visibleFolder.isInspectorOpen
         case .favorites: favorites.path.last.map(\.isInspectorOpen) ?? (favorites.infoItem != nil)
-        case .downloads, .shared, .settings, .trash: false
+        case .downloads: downloads.path.last.map(\.isInspectorOpen) ?? (downloads.inspectedRowID != nil)
+        case .shared, .settings, .trash: false
         }
     }
 

@@ -43,22 +43,32 @@
 
         var body: some View {
             Button(role: role, action: action) {
-                VStack(spacing: .space8) {
-                    icon
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: Metrics.icon, height: Metrics.icon)
-                    Text(title)
-                        .type(.body2(.regular))
-                        .lineLimit(1)
-                        .fixedSize()
-                }
-                .foregroundStyle(role == .destructive ? Color.negative : Color.macChromeText)
-                .padding(.horizontal, .space8)
-                .frame(minWidth: Self.width)
-                .contentShape(Rectangle())
+                PadSelectionBarLabel(title: title, icon: icon, isDestructive: role == .destructive)
             }
             .buttonStyle(.plain)
+        }
+    }
+
+    struct PadSelectionBarLabel: View {
+        let title: String
+        let icon: Image
+        var isDestructive = false
+
+        var body: some View {
+            VStack(spacing: .space8) {
+                icon
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: Metrics.icon, height: Metrics.icon)
+                Text(title)
+                    .type(.body2(.regular))
+                    .lineLimit(1)
+                    .fixedSize()
+            }
+            .foregroundStyle(isDestructive ? Color.negative : Color.macChromeText)
+            .padding(.horizontal, .space8)
+            .frame(minWidth: PadSelectionBarItem.width)
+            .contentShape(Rectangle())
         }
     }
 

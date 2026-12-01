@@ -19,11 +19,8 @@
 
         /// The offline run's phase, kept here so the table updates per phase, not per progress tick.
         @State private var phase = OfflineDownloadProgress.Phase.idle
-        @Environment(\.macOfflineSelection) private var sharedSelection
-        @State private var ownSelection: Set<OfflineTableRow.ID> = []
-
         private var selectionBinding: Binding<Set<OfflineTableRow.ID>> {
-            sharedSelection ?? $ownSelection
+            Binding(get: { store.tableSelection }, set: { store.send(.tableSelectionChanged($0)) })
         }
 
         private var selection: Set<OfflineTableRow.ID> {

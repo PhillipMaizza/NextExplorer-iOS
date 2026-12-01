@@ -3,6 +3,7 @@ import SwiftUI
 
 public enum InspectorMetrics {
     public static let width: CGFloat = 340
+    public static let separator = " \u{00B7} "
     public static let gap: CGFloat = .space12
     public static let padding: CGFloat = .space24
     public static let sectionSpacing: CGFloat = .space24

@@ -6,10 +6,6 @@ import FilesClient
 import Localization
 import SwiftUI
 
-private enum Metrics {
-    static let separator = " \u{00B7} "
-}
-
 /// Get Info on the Mac: a trailing side panel instead of a sheet, so it can stay open
 /// while the selection moves (`BrowseFeature` reloads it for each newly selected row). Laid
 /// out like Finder's inspector, in native grouped sections.
@@ -130,11 +126,11 @@ struct FileInspector<More: View>: View {
     private var headerSubtitle: String {
         if item.isDirectory, let directory = metadata?.directory {
             let count = Int64(directory.fileCount + directory.dirCount)
-            return [kindTitle, L10n.Shared.itemCount(count)].joined(separator: Metrics.separator)
+            return [kindTitle, L10n.Shared.itemCount(count)].joined(separator: InspectorMetrics.separator)
         }
         return item.isDirectory
             ? kindTitle
-            : [kindTitle, Self.bytes(item.size)].joined(separator: Metrics.separator)
+            : [kindTitle, Self.bytes(item.size)].joined(separator: InspectorMetrics.separator)
     }
 
     private var dimensions: String? {

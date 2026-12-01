@@ -95,6 +95,20 @@ struct MainTabHistoryTests {
         #expect(!store.state.isInspectorOpen)
     }
 
+    @Test("Closing the inspector from the shell clears the Offline table selection")
+    func inspectorOfTheOfflineTab() async {
+        var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)
+        state.selectedTab = .downloads
+        state.downloads.serverURL = TestHost.serverURL
+        state.downloads.tableSelection = [TestFile.notes]
+        #expect(state.isInspectorOpen)
+
+        let store = TestStore(initialState: state) { MainTabFeature() }
+        await store.send(.closeInspectorRequested)
+        await store.receive(\.downloads.tableSelectionChanged) { $0.downloads.tableSelection = [] }
+        #expect(!store.state.isInspectorOpen)
+    }
+
     @Test
     func backInTrashClimbsThenClosesTheDeletedFolder() async {
         var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)

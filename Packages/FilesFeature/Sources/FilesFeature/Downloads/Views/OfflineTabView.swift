@@ -57,6 +57,14 @@ struct OfflineTabView: View {
 
     @Environment(\.isRegularLayout) private var isTable
 
+    private var isPadTable: Bool {
+        #if os(iOS)
+            isTable
+        #else
+            false
+        #endif
+    }
+
     /// The pinned items to show: filtered by the search text and ordered like the downloads.
     private var displayedPinned: [OfflinePinnedRootUsage] {
         OfflineTabFeature.displayedPinned(
@@ -67,18 +75,9 @@ struct OfflineTabView: View {
         )
     }
 
-    private var isAllSelected: Bool {
-        store.selectedCount > 0 && store.selectedDownloadIDs.count == store.displayedDownloads.count
-            && store.selectedPinnedPaths.count == displayedPinned.count
-    }
-
     /// In select mode a pinned item is picked; otherwise a folder opens in place and a file in a preview.
     private func pinnedTapped(_ root: OfflinePinnedRoot) {
         store.send(store.isSelecting ? .pinnedSelectionToggled(path: root.path) : .pinnedItemTapped(root))
-    }
-
-    private var selectedDownloadURLs: [URL] {
-        store.downloads.filter { store.selectedDownloadIDs.contains($0.id) }.map(\.url)
     }
 
     /// The one screen state, derived from the store: skeleton until the first response lands
@@ -253,10 +252,15 @@ struct OfflineTabView: View {
                     selectionTitle: store.isSelecting ? L10n.Common.selectedCount(store.selectedCount) : nil,
                     subtitle: isTable && listPhase == .empty ? nil : L10n.Offline.footnote,
                     searchText: $store.searchQuery.sending(\.searchQueryChanged),
-                    shouldFadeIntoContent: !isTable
+                    shouldFadeIntoContent: !isTable,
+                    inspector: store.inspectorToggle
                 )
             }
-            .macOfflineInspector(store, offlineStore, pinned: displayedPinned) { previewedDownload = $0 }
+            .modifier(OfflineInspectorPane(
+                store: store,
+                offlineStore: offlineStore,
+                pinned: displayedPinned
+            ) { previewedDownload = $0 })
             // No refresh control: the tab lists what is on the device, read again on appear and
             // whenever an offline run finishes; there is nothing on the server to sync.
             // Skeleton rows live inside the List/grid (see `listContent`/`gridContent`); the
@@ -270,33 +274,25 @@ struct OfflineTabView: View {
             .animation(DSMotion.contentReveal, value: listPhase)
             .featureToast(error: store.actionErrorMessage)
             #if os(iOS)
-                .toolbar(isTable ? .hidden : .automatic, for: .navigationBar)
+                .modifier(PadOfflineChrome(
+                    store: store,
+                    offlineStore: offlineStore,
+                    pinnedPaths: displayedPinned.map(\.root.path)
+                ))
                 .toolbar {
-                    selectSortToolbar(
-                        isSelecting: store.isSelecting,
-                        isAllSelected: isAllSelected,
-                        isSelectAvailable: !store.downloads.isEmpty || !offlineStore.isEmpty,
-                        isGridView: viewMode == .grid,
-                        onSelectModeToggled: { store.send(.selectModeToggled) },
-                        onSelectAllToggled: {
-                            store.send(
-                                isAllSelected
-                                    ? .deselectAllTapped
-                                    : .selectAllTapped(pinnedPaths: displayedPinned.map(\.root.path))
-                            )
-                        },
-                        onCancel: { store.send(.selectModeToggled) },
-                        onToggleViewMode: {
-                            withAnimation(DSMotion.contentReveal) {
-                                viewModeRaw = (viewMode == .list ? FileListViewMode.grid : .list).rawValue
-                            }
-                        }
-                    ) {
-                        Button {
-                            isSortSheetPresented = true
-                        } label: {
-                            Label { Text(L10n.Common.sort) } icon: { IconKit.sort }
-                        }
+                    if !isTable {
+                        OfflineCompactToolbar(
+                            store: store,
+                            isSelectAvailable: !store.downloads.isEmpty || !offlineStore.isEmpty,
+                            pinnedPaths: displayedPinned.map(\.root.path),
+                            isGridView: viewMode == .grid,
+                            onToggleViewMode: {
+                                withAnimation(DSMotion.contentReveal) {
+                                    viewModeRaw = (viewMode == .list ? FileListViewMode.grid : .list).rawValue
+                                }
+                            },
+                            onSort: { isSortSheetPresented = true }
+                        )
                     }
                 }
             #endif
@@ -304,11 +300,11 @@ struct OfflineTabView: View {
                 .prefersToolbarItemsInVerticalBar()
                 .toolbar {
                     // The bar's actions only once something is picked, never greyed out over nothing.
-                    if store.isSelecting, store.selectedCount > 0 {
+                    if !isPadTable, store.isSelecting, store.selectedCount > 0 {
                         OfflineSelectionToolbar(
                             selectedPinnedPaths: displayedPinned.map(\.root.path)
                                 .filter(store.selectedPinnedPaths.contains),
-                            selectedDownloadURLs: selectedDownloadURLs,
+                            selectedDownloadURLs: store.selectedDownloadURLs,
                             onRemoveFromOffline: { offlineStore.send(.removeSelectionTapped(paths: $0)) },
                             onDelete: { store.send(.bulkDeleteTapped) }
                         )
@@ -395,6 +391,9 @@ struct OfflineTabView: View {
             BrowseContentView(store: pushed)
         }
         .tint(Color.accent)
-        .instantPushOnMac(depth: store.path.count)
+        #if os(iOS)
+            .modifier(PadFolderInspector(screen: store.visibleFolder))
+        #endif
+            .instantPushOnMac(depth: store.path.count)
     }
 }

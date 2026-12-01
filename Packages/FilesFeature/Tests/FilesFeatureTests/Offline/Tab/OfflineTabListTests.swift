@@ -192,6 +192,43 @@ struct OfflineTabListTests {
         #expect(store.state.selectedPinnedPaths.isEmpty)
     }
 
+    @Test("One picked row opens the inspector; two rows, a pushed folder or select mode close it")
+    func inspectorFollowsTheTableSelection() async {
+        var initial = state()
+        initial.serverURL = TestHost.serverURL
+        let zebraRow = OfflineTableRow.saved(zebra).id
+        let appleRow = OfflineTableRow.saved(apple).id
+        let store = TestStore(initialState: initial) { OfflineTabFeature() }
+
+        await store.send(.tableSelectionChanged([zebraRow])) { $0.tableSelection = [zebraRow] }
+        #expect(store.state.inspectedRowID == zebraRow)
+
+        await store.send(.tableSelectionChanged([zebraRow, appleRow])) { $0.tableSelection = [zebraRow, appleRow] }
+        #expect(store.state.inspectedRowID == nil)
+
+        await store.send(.tableSelectionChanged([appleRow])) { $0.tableSelection = [appleRow] }
+        var pushed = store.state
+        pushed.path.append(BrowseFeature.State(
+            serverURL: TestHost.serverURL,
+            directoryPath: Constants.pinnedFolder,
+            title: Constants.pinnedFolder
+        ))
+        #expect(pushed.inspectedRowID == nil)
+
+        await store.send(.selectModeToggled) {
+            $0.isSelecting = true
+            $0.tableSelection = []
+        }
+        #expect(store.state.inspectedRowID == nil)
+    }
+
+    @Test("Without a server the inspector stays shut")
+    func inspectorNeedsAServer() {
+        var state = state()
+        state.tableSelection = [OfflineTableRow.saved(zebra).id]
+        #expect(state.inspectedRowID == nil)
+    }
+
     @Test("Leaving and entering select mode drops picked pinned items")
     func togglingSelectModeDropsPinnedItems() async {
         var initial = state()
