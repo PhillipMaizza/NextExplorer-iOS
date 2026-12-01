@@ -71,6 +71,7 @@ struct TrashFolderTable: View {
                 columns: BrowseTableColumns(width: width).visible.map {
                     RegularTableColumn(id: $0, title: $0.title, width: $0.regularWidth)
                 },
+                selectedIDs: store.isSelecting ? store.selectedNames : nil,
                 onOpen: { store.send(.entryTapped($0)) }
             ) { column, entry in
                 cell(column, entry)

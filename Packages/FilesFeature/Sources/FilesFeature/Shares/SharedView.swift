@@ -142,7 +142,7 @@ struct SharedView: View {
                     }
                 }
             }
-            .toolbar(isRegularLayout ? .hidden : .automatic, for: .navigationBar)
+            .toolbarBackground(isRegularLayout ? .hidden : .automatic, for: .navigationBar)
         #elseif os(macOS)
             .focusedSceneValue(\.sharedSegment, segment)
         #endif

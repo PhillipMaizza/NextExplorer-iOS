@@ -51,6 +51,10 @@ public struct TrashFolderFeature {
         public var selectedEntries: [TrashEntry] {
             entries.filter { selectedNames.contains($0.id) }
         }
+
+        var isAllSelected: Bool {
+            !entries.isEmpty && selectedNames.count == entries.count
+        }
     }
 
     public enum Action: Equatable, Sendable {
@@ -62,6 +66,7 @@ public struct TrashFolderFeature {
         case crumbTapped(path: String)
         case selectModeToggled
         case selectionToggled(TrashEntry.ID)
+        case selectAllTapped
         case restoreTapped([TrashEntry])
         case restoreToTapped([TrashEntry])
         case restoreFolderTapped
@@ -160,6 +165,10 @@ public struct TrashFolderFeature {
                 } else {
                     state.selectedNames.insert(name)
                 }
+                return .none
+
+            case .selectAllTapped:
+                state.selectedNames = state.isAllSelected ? [] : Set(state.entries.map(\.id))
                 return .none
 
             case let .restoreTapped(entries):

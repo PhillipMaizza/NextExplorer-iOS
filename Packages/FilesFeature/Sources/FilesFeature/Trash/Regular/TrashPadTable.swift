@@ -32,6 +32,7 @@
                 sortedColumn: TrashColumn(store.sortOption),
                 isAscending: store.sortDirection == .ascending,
                 onSort: sort,
+                selectedIDs: store.isSelecting ? store.selectedIDs : nil,
                 onOpen: { store.send(.itemTapped($0)) }
             ) { column, item in
                 TrashCell(column: column, item: item, now: date.now, calendar: calendar)

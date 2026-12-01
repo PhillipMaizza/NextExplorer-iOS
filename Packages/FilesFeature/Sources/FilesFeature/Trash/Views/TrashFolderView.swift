@@ -32,8 +32,7 @@ struct TrashFolderView: View {
                     toolbar
                 }
             }
-            .toolbar(isRegularLayout ? .hidden : .automatic, for: .navigationBar)
-            .navigationBarBackButtonHidden(isRegularLayout)
+            .modifier(PadTrashFolderChrome(store: store))
         #endif
             // Its own: the trash list's chrome above it would show or hide these circles with the list's.
             .selectModeChrome(isSelecting: store.isSelecting)

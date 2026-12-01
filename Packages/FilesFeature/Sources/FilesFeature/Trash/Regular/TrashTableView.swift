@@ -37,6 +37,9 @@ struct TrashTableView: View {
                     }
                 }
                 .paneContentInset()
+            #if os(iOS)
+                .modifier(PadTrashChrome(store: store))
+            #endif
                 .navigationDestination(item: $store.scope(state: \.folder, action: \.folder)) { folderStore in
                     TrashFolderView(store: folderStore)
                         .paneContentInset()

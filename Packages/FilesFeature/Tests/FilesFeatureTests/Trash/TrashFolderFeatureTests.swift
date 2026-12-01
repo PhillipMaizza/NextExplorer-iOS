@@ -98,6 +98,27 @@ struct TrashFolderFeatureTests {
         }
     }
 
+    @Test("Select All picks every entry, and once all are picked it clears them")
+    func selectAllTogglesEveryEntry() async {
+        var state = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: folder)
+        state.entries = [beach, itinerary]
+        state.isSelecting = true
+        state.selectedNames = [beach.id]
+        let store = TestStore(initialState: state) { TrashFolderFeature() }
+
+        await store.send(.selectAllTapped) { $0.selectedNames = [beach.id, itinerary.id] }
+        await store.send(.selectAllTapped) { $0.selectedNames = [] }
+    }
+
+    @Test("Select All over an empty folder picks nothing")
+    func selectAllInAnEmptyFolder() async {
+        var state = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: folder)
+        state.isSelecting = true
+        let store = TestStore(initialState: state) { TrashFolderFeature() }
+
+        await store.send(.selectAllTapped)
+    }
+
     @Test("An answer for a folder no longer shown is dropped")
     func staleAnswerIsDropped() async {
         var state = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: folder)
