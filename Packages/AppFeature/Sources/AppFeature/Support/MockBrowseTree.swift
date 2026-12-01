@@ -1,5 +1,7 @@
 #if DEBUG
     import CoreModels
+    import DesignSystem
+    import FilesClient
     import Foundation
 
     /// The UI tests' file world: a real tree holding every kind of file the app treats apart
@@ -124,13 +126,30 @@
                 .file(.handbook, 2 * Size.megabyte, age: 5 * Age.month),
                 .file(.brandGuide, 14 * Size.megabyte, age: 9 * Age.month),
             ])
+            for share in Share.previewSharedWithMe where share.isDirectory {
+                let path = receivedPath(share)
+                tree[path] = [
+                    Entry.file(.meetingNotes, 6 * Size.kilobyte, age: Age.day),
+                    .file(.beach, 3 * Size.megabyte, age: 3 * Age.month, thumbnail: true),
+                    .file(.proposal, 220 * Size.kilobyte, age: 4 * Age.day),
+                    .file(.budget, 88 * Size.kilobyte, age: 6 * Age.day),
+                ].map { $0.item(in: path, now: now) }
+            }
             return tree
+        }
+
+        private static func receivedPath(_ share: Share) -> String {
+            "\(PersonalSpace.receivedSharesRootPath)/\(share.shareToken)"
         }
 
         /// What the account may do in `path`: everything, except read and download in the team library.
         static func access(for path: String) -> FileAccess {
             let library = Folder.teamLibrary.path
-            let isReadOnly = path == library || path.hasPrefix("\(library)/")
+            let received = Share.previewSharedWithMe.first { share in
+                let root = receivedPath(share)
+                return path == root || path.hasPrefix("\(root)/")
+            }
+            let isReadOnly = path == library || path.hasPrefix("\(library)/") || received?.accessMode == .readonly
             return FileAccess(
                 canRead: true,
                 canWrite: !isReadOnly,

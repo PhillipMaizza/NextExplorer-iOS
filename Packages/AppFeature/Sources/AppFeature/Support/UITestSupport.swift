@@ -90,6 +90,35 @@
             )
         }
 
+        static func seededOfflineStore() -> OfflineFileStore {
+            let files = rootItems
+                .filter { [UITestFixture.File.notes.name, UITestFixture.File.vacation.name].contains($0.name) }
+            let folder = UITestFixture.Folder.documents
+            let urls = Dictionary(uniqueKeysWithValues: files.compactMap { item in
+                (try? galleryFile(for: item)).map { (item.name, $0) }
+            })
+            let metadata = Dictionary(uniqueKeysWithValues: files.map {
+                ($0.name, OfflineCopyMetadata(dateModified: $0.dateModified, size: $0.size))
+            })
+            let folderSize = (MockBrowseTree.seed(now: Date())[folder.path] ?? []).reduce(Int64.zero) { $0 + $1.size }
+            let sizes = Dictionary(uniqueKeysWithValues: files.map { ($0.name, $0.size) })
+                .merging([folder.path: folderSize]) { $1 }
+            var offline = OfflineFileStore.inMemory(localURLs: urls, copyMetadata: metadata)
+            offline.setPinnedRoots(
+                files.map { OfflinePinnedRoot(path: $0.name, isDirectory: false) }
+                    + [OfflinePinnedRoot(path: folder.path, isDirectory: true)]
+            )
+            let roots = offline.pinnedRoots
+            offline.pinnedRootUsages = {
+                roots().map { OfflinePinnedRootUsage(
+                    root: $0,
+                    sizeBytes: sizes[$0.path] ?? .zero,
+                    copy: metadata[$0.path]
+                ) }
+            }
+            return offline
+        }
+
         /// No server to reach, and what an earlier session of the signed in account kept on the device.
         static func startOffline(_ dependencies: inout DependencyValues) {
             dependencies.authClient.me = { _ in throw AuthClientError.network("UITest offline launch") }
@@ -305,6 +334,8 @@
                     : MockFileTree(seed: MockBrowseTree.seed(now: Date()), trash: MockBrowseTree.trash(now: Date()))
                 if scenario == .gallery {
                     installGalleryFiles(into: &client)
+                } else {
+                    installPreviewFiles(into: &client)
                 }
                 client.browse = { _, path in
                     BrowseResult(items: store.list(path), access: MockBrowseTree.access(for: path), path: path)
@@ -581,6 +612,10 @@
                 $0.thumbnailCache = .testValue
                 $0.offlineFileStore = .inMemory()
                 if environment[UITestSupport.legacyDownloadsKey] == UITestLaunchKey.on {
+                    $0.localDownloadStore = UITestSupport.legacyDownloadStore()
+                }
+                if environment[UITestLaunchKey.offlineSeed.rawValue] == UITestLaunchKey.on {
+                    $0.offlineFileStore = UITestSupport.seededOfflineStore()
                     $0.localDownloadStore = UITestSupport.legacyDownloadStore()
                 }
                 if environment[UITestSupport.offlineLaunchKey] == UITestLaunchKey.on {

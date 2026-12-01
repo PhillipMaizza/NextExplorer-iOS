@@ -9,6 +9,7 @@ public enum UITestLaunchKey: String, CaseIterable, Sendable {
     /// Seeds one file saved by an earlier version into the Offline tab's "Saved earlier" list.
     case legacyDownloads = "UITEST_LEGACY_DOWNLOADS"
     case searchOffline = "UITEST_SEARCH_OFFLINE"
+    case offlineSeed = "UITEST_OFFLINE_SEED"
     case offlineLaunch = "UITEST_OFFLINE_LAUNCH"
     /// A comma list of `UITestArea`s whose routes fail, as a server error would.
     case failingAreas = "UITEST_FAIL"

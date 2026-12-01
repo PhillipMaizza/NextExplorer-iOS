@@ -37,6 +37,10 @@
         /// a temporary folder, so a run shows what the gallery does with actual files.
         static func installGalleryFiles(into client: inout FilesClient) {
             client.fetchTextContent = { _, _ in galleryNotesText }
+            installPreviewFiles(into: &client)
+        }
+
+        static func installPreviewFiles(into client: inout FilesClient) {
             client.previewFile = { _, item in try galleryFile(for: item) }
             client.previewFileLowPriority = { _, item in try galleryFile(for: item) }
         }
@@ -44,7 +48,7 @@
         private static let galleryFolder = FileManager.default.temporaryDirectory
             .appendingPathComponent("UITestGallery", isDirectory: true)
 
-        private static func galleryFile(for item: FileItem) throws -> URL {
+        static func galleryFile(for item: FileItem) throws -> URL {
             try FileManager.default.createDirectory(at: galleryFolder, withIntermediateDirectories: true)
             let url = galleryFolder.appendingPathComponent(item.name)
             if FileManager.default.fileExists(atPath: url.path) {
