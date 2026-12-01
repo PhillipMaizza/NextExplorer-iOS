@@ -39,16 +39,17 @@ struct CreateShareLinkSheet: View {
     /// (the caller dismisses the preview / switches to the Shared tab).
     var onViewShares: (() -> Void)?
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.isRegularLayout) private var isRegularLayout
     @State private var copiedField: CopiedField?
 
     private enum CopiedField: Equatable { case shareLink, directLink }
 
     var body: some View {
-        #if os(macOS)
+        if isRegularLayout {
             CreateShareLinkDialog(store: store, onViewShares: onViewShares)
-        #else
+        } else {
             phoneBody
-        #endif
+        }
     }
 
     private var phoneBody: some View {
