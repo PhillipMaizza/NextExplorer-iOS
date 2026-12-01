@@ -2,35 +2,41 @@
     @testable import FilesFeature
     import Foundation
     import Testing
+    import TestUtils
 
     struct PrettyTextTests {
         private func text(_ fixture: FilesFeatureFixture) throws -> String {
             try fixture.string().trimmingCharacters(in: .newlines)
         }
 
-        @Test("Compact JSON is indented in its own key order, strings untouched")
-        func compactJSONIsIndentedInItsOwnKeyOrder() throws {
-            #expect(try PrettyText.format(text(.prettyCompact), kind: "JSON") == text(.prettyCompactLaidOut))
-        }
-
-        @Test("Escaped quotes inside a string stay inside it")
-        func escapedQuotesStayInsideTheString() throws {
-            #expect(try PrettyText.format(text(.prettyEscaped), kind: "json") == text(.prettyEscapedLaidOut))
+        @Test(
+            "Compact JSON is indented in its own key order, strings and escaped quotes untouched, whatever the kind's case",
+            arguments: [
+                (
+                    FilesFeatureFixture.prettyCompact,
+                    FilesFeatureFixture.prettyCompactLaidOut,
+                    TestKind.json.uppercased()
+                ),
+                (.prettyEscaped, .prettyEscapedLaidOut, TestKind.json),
+            ]
+        )
+        func compactJSONIsIndented(compact: FilesFeatureFixture, laidOut: FilesFeatureFixture, kind: String) throws {
+            #expect(try PrettyText.format(text(compact), kind: kind) == text(laidOut))
         }
 
         @Test("JSON crammed onto a few lines is laid out again")
         func crampedJSONIsLaidOutAgain() throws {
-            let pretty = try #require(PrettyText.format(text(.prettyCramped), kind: "json"))
+            let pretty = try #require(PrettyText.format(text(.prettyCramped), kind: TestKind.json))
 
             #expect(pretty.contains("\n  \"limits\": {\n    \"mb\": 512,"))
         }
 
         @Test("Already indented, invalid, empty or other kinds are left as they are")
         func indentedInvalidOrOtherKindsAreLeftAlone() throws {
-            #expect(try PrettyText.format(text(.prettyIndented), kind: "json") == nil)
-            #expect(try PrettyText.format(text(.prettyTruncated), kind: "json") == nil)
-            #expect(PrettyText.format("", kind: "json") == nil)
-            #expect(try PrettyText.format(text(.prettyCompact), kind: "txt") == nil)
+            #expect(try PrettyText.format(text(.prettyIndented), kind: TestKind.json) == nil)
+            #expect(try PrettyText.format(text(.prettyTruncated), kind: TestKind.json) == nil)
+            #expect(PrettyText.format("", kind: TestKind.json) == nil)
+            #expect(try PrettyText.format(text(.prettyCompact), kind: TestKind.text) == nil)
         }
 
         @Test("Compact XML is indented, even after a declaration line")

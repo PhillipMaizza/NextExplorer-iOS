@@ -66,11 +66,13 @@ struct BrowseSelectionTests {
 
     // MARK: Bulk delete
 
-    @Test("Bulk delete with nothing selected does not show the confirmation")
-    func bulkDeleteTappedWithAnEmptySelectionDoesNotShowTheConfirmation() async {
+    @Test("Bulk delete and bulk download with nothing selected do nothing", arguments: [
+        BrowseFeature.Action.bulkDeleteTapped, .bulkDownloadTapped,
+    ])
+    func bulkActionsWithAnEmptySelectionDoNothing(action: BrowseFeature.Action) async {
         let store = BrowseFixtures.store(selectingState())
 
-        await store.send(.bulkDeleteTapped)
+        await store.send(action)
     }
 
     @Test("Bulk delete shows the confirmation and checks the share impact of every selected item")
@@ -237,13 +239,6 @@ struct BrowseSelectionTests {
     }
 
     // MARK: Downloads
-
-    @Test("Bulk download with nothing selected does nothing")
-    func bulkDownloadWithNothingSelectedDoesNothing() async {
-        let store = BrowseFixtures.store(selectingState())
-
-        await store.send(.bulkDownloadTapped)
-    }
 
     // iOS hands downloads to the app queue; macOS saves via a panel, see MacDownloadTests.
     #if os(iOS)

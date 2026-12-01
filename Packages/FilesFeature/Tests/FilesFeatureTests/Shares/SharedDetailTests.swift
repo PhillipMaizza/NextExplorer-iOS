@@ -33,7 +33,7 @@ struct SharedDetailTests {
             shareToken: "tok\(id)",
             ownerId: "me",
             sourcePath: filePath ?? Constants.path,
-            sourceSpace: "personal",
+            sourceSpace: TestPath.personalSpace,
             isDirectory: filePath == nil,
             accessMode: .readonly,
             sharingType: users == nil ? .anyone : .users,
@@ -154,7 +154,7 @@ struct SharedDetailTests {
     @Test
     func aReloadWithoutTheItemClosesTheSheet() async {
         let elsewhere = Share(
-            id: "z", shareToken: "tokz", ownerId: "me", sourcePath: "Other", sourceSpace: "personal",
+            id: "z", shareToken: "tokz", ownerId: "me", sourcePath: "Other", sourceSpace: TestPath.personalSpace,
             isDirectory: true, accessMode: .readonly, sharingType: .anyone, hasPassword: false,
             createdAt: MockDate.date, updatedAt: MockDate.date
         )
@@ -177,7 +177,7 @@ struct SharedDetailTests {
         )
         initial.editSheet = EditShareFeature.State(serverURL: serverURL, share: share, now: MockDate.date)
         let updated = Share(
-            id: "a", shareToken: "toka", ownerId: "me", sourcePath: Constants.path, sourceSpace: "personal",
+            id: "a", shareToken: "toka", ownerId: "me", sourcePath: Constants.path, sourceSpace: TestPath.personalSpace,
             isDirectory: true, accessMode: .readwrite, sharingType: .anyone, hasPassword: true,
             label: "Q1 planning", createdAt: MockDate.date, updatedAt: MockDate.date
         )
@@ -278,7 +278,7 @@ struct SharedDetailTests {
                 return FileMetadata(
                     path: path,
                     name: "brochure.pdf",
-                    kind: "pdf",
+                    kind: TestKind.pdf,
                     size: Constants.fileSize,
                     dateModified: MockDate.date,
                     dateCreated: MockDate.date

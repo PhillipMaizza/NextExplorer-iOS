@@ -10,11 +10,10 @@ import TestUtils
 struct OfflineManifestStateTests {
     private enum Constants {
         static let scopePrefix = "offline-manifest-"
-        static let docs = "Docs"
     }
 
     private let store = OfflineFileStore.liveValue
-    private let roots = [OfflinePinnedRoot(path: Constants.docs, isDirectory: true)]
+    private let roots = [OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true)]
 
     private func makeScope() -> String {
         "\(Constants.scopePrefix)\(TestID.name())"

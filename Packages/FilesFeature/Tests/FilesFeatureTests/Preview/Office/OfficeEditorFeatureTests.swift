@@ -26,7 +26,7 @@ struct OfficeEditorFeatureTests {
         path: TestFolder.documents,
         dateModified: MockDate.date,
         size: 4096,
-        kind: "docx"
+        kind: TestKind.word
     )
 
     private nonisolated static func launch(sessionID: String?) -> OfficeLaunch {

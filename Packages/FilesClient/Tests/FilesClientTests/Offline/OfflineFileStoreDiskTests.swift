@@ -12,12 +12,9 @@ struct OfflineFileStoreDiskTests {
     private enum Constants {
         static let scopePrefix = "offline-disk-"
         static let sourcePrefix = "offline-disk-src-"
-        static let docs = "Docs"
         static let docsSibling = "Docs2"
         static let docsSub = "Docs/sub"
         static let staleSizeDelta: Int64 = 1
-        static let docsFile = "Docs/a.txt"
-        static let cText = "c.txt"
     }
 
     private func makeScope() -> String {
@@ -51,7 +48,7 @@ struct OfflineFileStoreDiskTests {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue
         defer { store.removeAccount(scope) }
-        try seed(TestFile.aText, in: Constants.docs, bytes: 3, scope: scope)
+        try seed(TestFile.aText, in: TestFolder.docs, bytes: 3, scope: scope)
         try seed(TestFile.bText, in: Constants.docsSub, bytes: 5, scope: scope)
 
         #expect(store.pinned(to: scope).totalSizeBytes() == 8)
@@ -73,7 +70,7 @@ struct OfflineFileStoreDiskTests {
         defer { store.removeAccount(scope) }
         let item = FileItem(
             name: TestFile.aText,
-            path: Constants.docs,
+            path: TestFolder.docs,
             dateModified: MockDate.date,
             size: 4,
             kind: TestKind.text
@@ -90,7 +87,7 @@ struct OfflineFileStoreDiskTests {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue
         defer { store.removeAccount(scope) }
-        let item = try seed(TestFile.aText, in: Constants.docs, bytes: 3, scope: scope)
+        let item = try seed(TestFile.aText, in: TestFolder.docs, bytes: 3, scope: scope)
         let pinned = store.pinned(to: scope)
 
         pinned.setPinnedRoots([root(item.id, isDirectory: false)])
@@ -105,17 +102,17 @@ struct OfflineFileStoreDiskTests {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue
         defer { store.removeAccount(scope) }
-        try seed(TestFile.aText, in: Constants.docs, bytes: 3, scope: scope)
+        try seed(TestFile.aText, in: TestFolder.docs, bytes: 3, scope: scope)
         try seed(TestFile.bText, in: Constants.docsSub, bytes: 5, scope: scope)
-        try seed(Constants.cText, in: Constants.docsSibling, bytes: 7, scope: scope)
+        try seed(TestFile.cText, in: Constants.docsSibling, bytes: 7, scope: scope)
         let pinned = store.pinned(to: scope)
-        pinned.setPinnedRoots([root(Constants.docs), root(Constants.docsSibling), root(TestFolder.photos)])
+        pinned.setPinnedRoots([root(TestFolder.docs), root(Constants.docsSibling), root(TestFolder.photos)])
 
         let usages = pinned.pinnedRootUsages()
 
-        #expect(usages.map(\.root.path) == [Constants.docs, Constants.docsSibling, TestFolder.photos])
+        #expect(usages.map(\.root.path) == [TestFolder.docs, Constants.docsSibling, TestFolder.photos])
         #expect(usages.map(\.sizeBytes) == [8, 7, 0])
-        #expect(usages.map(\.id) == [Constants.docs, Constants.docsSibling, TestFolder.photos])
+        #expect(usages.map(\.id) == [TestFolder.docs, Constants.docsSibling, TestFolder.photos])
     }
 
     @Test
@@ -123,10 +120,10 @@ struct OfflineFileStoreDiskTests {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue
         defer { store.removeAccount(scope) }
-        try seed(TestFile.aText, in: Constants.docs, bytes: 3, scope: scope)
-        try seed("ab.txt", in: Constants.docs, bytes: 9, scope: scope)
+        try seed(TestFile.aText, in: TestFolder.docs, bytes: 3, scope: scope)
+        try seed("ab.txt", in: TestFolder.docs, bytes: 9, scope: scope)
         let pinned = store.pinned(to: scope)
-        pinned.setPinnedRoots([root(Constants.docsFile, isDirectory: false)])
+        pinned.setPinnedRoots([root(TestPath.docsAText, isDirectory: false)])
 
         #expect(pinned.pinnedRootUsages().map(\.sizeBytes) == [3])
     }
@@ -139,7 +136,7 @@ struct OfflineFileStoreDiskTests {
         let store = OfflineFileStore.liveValue
         defer { store.removeAccount(scope) }
         let pinned = store.pinned(to: scope)
-        let first = [root(Constants.docs), root(Constants.docsFile, isDirectory: false)]
+        let first = [root(TestFolder.docs), root(TestPath.docsAText, isDirectory: false)]
 
         pinned.setPinnedRoots(first)
         #expect(pinned.pinnedRoots() == first)
@@ -156,14 +153,14 @@ struct OfflineFileStoreDiskTests {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue
         defer { store.removeAccount(scope) }
-        try seed(TestFile.aText, in: Constants.docs, bytes: 3, scope: scope)
+        try seed(TestFile.aText, in: TestFolder.docs, bytes: 3, scope: scope)
         let scopeDirectory = try #require(OfflineCache.scopeDirectory(create: true, scope: scope))
         try FilesClientFixture.offlineLegacyManifest.data()
             .write(to: scopeDirectory.appendingPathComponent(OfflineCache.manifestFileName))
 
         #expect(store.pinned(to: scope).pinnedRoots() == [
-            root(Constants.docsFile, isDirectory: false),
-            root(Constants.docs),
+            root(TestPath.docsAText, isDirectory: false),
+            root(TestFolder.docs),
         ])
     }
 
@@ -186,11 +183,11 @@ struct OfflineFileStoreDiskTests {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue
         defer { store.removeAccount(scope) }
-        let kept = try seed(TestFile.aText, in: Constants.docs, bytes: 3, scope: scope)
-        let sibling = try seed(Constants.cText, in: Constants.docsSibling, bytes: 7, scope: scope)
+        let kept = try seed(TestFile.aText, in: TestFolder.docs, bytes: 3, scope: scope)
+        let sibling = try seed(TestFile.cText, in: Constants.docsSibling, bytes: 7, scope: scope)
         let orphan = try seed(TestFile.photo, in: TestFolder.photos, bytes: 5, scope: scope)
         let pinned = store.pinned(to: scope)
-        pinned.setPinnedRoots([root(Constants.docs)])
+        pinned.setPinnedRoots([root(TestFolder.docs)])
 
         pinned.reconcile()
 
@@ -205,12 +202,12 @@ struct OfflineFileStoreDiskTests {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue
         defer { store.removeAccount(scope) }
-        let removed = try seed(TestFile.aText, in: Constants.docs, bytes: 3, scope: scope)
-        let kept = try seed(Constants.cText, in: Constants.docsSibling, bytes: 7, scope: scope)
+        let removed = try seed(TestFile.aText, in: TestFolder.docs, bytes: 3, scope: scope)
+        let kept = try seed(TestFile.cText, in: Constants.docsSibling, bytes: 7, scope: scope)
         let pinned = store.pinned(to: scope)
-        pinned.setPinnedRoots([root(Constants.docs), root(Constants.docsSibling)])
+        pinned.setPinnedRoots([root(TestFolder.docs), root(Constants.docsSibling)])
 
-        pinned.removeRoot(Constants.docs)
+        pinned.removeRoot(TestFolder.docs)
 
         #expect(pinned.pinnedRoots() == [root(Constants.docsSibling)])
         #expect(pinned.localURL(removed) == nil)
@@ -222,12 +219,12 @@ struct OfflineFileStoreDiskTests {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue
         defer { store.removeAccount(scope) }
-        let direct = try seed(TestFile.aText, in: Constants.docs, bytes: 3, scope: scope)
+        let direct = try seed(TestFile.aText, in: TestFolder.docs, bytes: 3, scope: scope)
         let nested = try seed(TestFile.bText, in: Constants.docsSub, bytes: 5, scope: scope)
         let pinned = store.pinned(to: scope)
-        pinned.setPinnedRoots([root(Constants.docs), root(Constants.docsSub)])
+        pinned.setPinnedRoots([root(TestFolder.docs), root(Constants.docsSub)])
 
-        pinned.removeRoot(Constants.docs)
+        pinned.removeRoot(TestFolder.docs)
 
         #expect(pinned.localURL(direct) == nil)
         #expect(pinned.localURL(nested) != nil)
@@ -241,7 +238,7 @@ struct OfflineFileStoreDiskTests {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue
         defer { store.removeAccount(scope) }
-        let item = try seed(TestFile.aText, in: Constants.docs, bytes: 3, scope: scope)
+        let item = try seed(TestFile.aText, in: TestFolder.docs, bytes: 3, scope: scope)
         let changedOnServer = FileItem(
             name: item.name, path: item.path, dateModified: item.dateModified,
             size: item.size + Constants.staleSizeDelta, kind: item.kind
@@ -259,10 +256,10 @@ struct OfflineFileStoreDiskTests {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue
         defer { store.removeAccount(scope) }
-        let first = try seed(TestFile.aText, in: Constants.docs, bytes: 3, scope: scope, modified: MockDate.date)
+        let first = try seed(TestFile.aText, in: TestFolder.docs, bytes: 3, scope: scope, modified: MockDate.date)
         let second = try seed(
             TestFile.aText,
-            in: Constants.docs,
+            in: TestFolder.docs,
             bytes: 6,
             scope: scope,
             modified: MockDate.date.addingTimeInterval(60)
@@ -331,12 +328,12 @@ struct OfflineFileStoreDiskTests {
             store.removeAccount(scope)
             store.removeAccount(other)
         }
-        let mine = try seed(TestFile.aText, in: Constants.docs, bytes: 3, scope: scope)
-        let theirs = try seed(TestFile.aText, in: Constants.docs, bytes: 4, scope: other)
+        let mine = try seed(TestFile.aText, in: TestFolder.docs, bytes: 3, scope: scope)
+        let theirs = try seed(TestFile.aText, in: TestFolder.docs, bytes: 4, scope: other)
         let pinned = store.pinned(to: scope)
-        pinned.setPinnedRoots([root(Constants.docs)])
+        pinned.setPinnedRoots([root(TestFolder.docs)])
         pinned.setInterrupted(true)
-        store.pinned(to: other).setPinnedRoots([root(Constants.docs)])
+        store.pinned(to: other).setPinnedRoots([root(TestFolder.docs)])
 
         pinned.removeCurrentAccount()
 
@@ -345,7 +342,7 @@ struct OfflineFileStoreDiskTests {
         #expect(!pinned.wasInterrupted())
         #expect(pinned.totalSizeBytes() == 0)
         #expect(store.pinned(to: other).localURL(theirs) != nil)
-        #expect(store.pinned(to: other).pinnedRoots() == [root(Constants.docs)])
+        #expect(store.pinned(to: other).pinnedRoots() == [root(TestFolder.docs)])
     }
 
     // MARK: kept listings
@@ -377,13 +374,13 @@ struct OfflineFileStoreDiskTests {
             store.removeAccount(scope)
             store.removeAccount(otherScope)
         }
-        let kept = listing(Constants.docs)
+        let kept = listing(TestFolder.docs)
 
         store.pinned(to: scope).saveListing(kept)
 
-        #expect(store.pinned(to: scope).listing(Constants.docs) == kept)
+        #expect(store.pinned(to: scope).listing(TestFolder.docs) == kept)
         #expect(store.pinned(to: scope).listing(Constants.docsSub) == nil)
-        #expect(store.pinned(to: otherScope).listing(Constants.docs) == nil)
+        #expect(store.pinned(to: otherScope).listing(TestFolder.docs) == nil)
     }
 
     @Test
@@ -391,14 +388,14 @@ struct OfflineFileStoreDiskTests {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue.pinned(to: scope)
         defer { OfflineFileStore.liveValue.removeAccount(scope) }
-        store.setPinnedRoots([root(Constants.docs), root(Constants.docsSibling)])
-        store.saveListing(listing(Constants.docs))
+        store.setPinnedRoots([root(TestFolder.docs), root(Constants.docsSibling)])
+        store.saveListing(listing(TestFolder.docs))
         store.saveListing(listing(Constants.docsSub))
         store.saveListing(listing(Constants.docsSibling))
 
-        store.removeRoot(Constants.docs)
+        store.removeRoot(TestFolder.docs)
 
-        #expect(store.listing(Constants.docs) == nil)
+        #expect(store.listing(TestFolder.docs) == nil)
         #expect(store.listing(Constants.docsSub) == nil, "A subfolder goes with the root that covered it")
         #expect(store.listing(Constants.docsSibling) == listing(Constants.docsSibling))
     }
@@ -408,13 +405,13 @@ struct OfflineFileStoreDiskTests {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue.pinned(to: scope)
         defer { OfflineFileStore.liveValue.removeAccount(scope) }
-        store.setPinnedRoots([root(Constants.docs)])
-        store.saveListing(listing(Constants.docs))
+        store.setPinnedRoots([root(TestFolder.docs)])
+        store.saveListing(listing(TestFolder.docs))
         store.saveListing(listing(Constants.docsSibling))
 
         store.reconcile()
 
-        #expect(store.listing(Constants.docs) == listing(Constants.docs))
+        #expect(store.listing(TestFolder.docs) == listing(TestFolder.docs))
         #expect(store.listing(Constants.docsSibling) == nil, "Docs2 is not under the pinned Docs")
     }
 
@@ -425,10 +422,10 @@ struct OfflineFileStoreDiskTests {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue.pinned(to: scope)
         defer { OfflineFileStore.liveValue.removeAccount(scope) }
-        let item = try seed(TestFile.aText, in: Constants.docs, bytes: 3, scope: scope)
+        let item = try seed(TestFile.aText, in: TestFolder.docs, bytes: 3, scope: scope)
 
         #expect(store.copyMetadata(item.id) == OfflineCopyMetadata(dateModified: MockDate.date, size: 3))
-        #expect(store.copyMetadata("\(Constants.docs)/missing.txt") == nil)
+        #expect(store.copyMetadata("\(TestFolder.docs)/missing.txt") == nil)
     }
 
     @Test
@@ -436,7 +433,7 @@ struct OfflineFileStoreDiskTests {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue.pinned(to: scope)
         defer { OfflineFileStore.liveValue.removeAccount(scope) }
-        let pinned = try seed(TestFile.aText, in: Constants.docs, bytes: 3, scope: scope)
+        let pinned = try seed(TestFile.aText, in: TestFolder.docs, bytes: 3, scope: scope)
         let hit = FileItem(
             name: pinned.name, path: pinned.path, dateModified: MockDate.date.addingTimeInterval(500),
             size: 0, kind: TestKind.text
@@ -454,7 +451,7 @@ struct OfflineFileStoreDiskTests {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue.pinned(to: scope)
         let file = FileItem(
-            name: TestFile.bText, path: Constants.docs, dateModified: MockDate.date, size: 7, kind: TestKind.text
+            name: TestFile.bText, path: TestFolder.docs, dateModified: MockDate.date, size: 7, kind: TestKind.text
         )
         let folder = FileItem(
             name: Constants.docsSub, path: "", dateModified: MockDate.date, size: 0, kind: FileItem.directoryKind

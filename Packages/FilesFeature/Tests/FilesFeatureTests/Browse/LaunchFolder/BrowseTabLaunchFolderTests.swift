@@ -11,7 +11,6 @@ import TestUtils
 @MainActor
 struct BrowseTabLaunchFolderTests {
     private enum Constants {
-        static let parent = "Media/Photos"
         static let launch = "Media/Photos/2024"
         static let notFound = FilesClientError.server(statusCode: HTTPStatus.notFound.rawValue)
         static let serverError = FilesClientError.server(statusCode: HTTPStatus.internalServerError.rawValue)
@@ -32,7 +31,7 @@ struct BrowseTabLaunchFolderTests {
     @Test("The app opens on the launch folder with every folder above it under it")
     func opensOnTheLaunchFolder() {
         let state = BrowseTabFeature.State(serverURL: serverURL, launchFolder: Constants.launch)
-        #expect(state.path.map(\.directoryPath) == ["Media", Constants.parent, Constants.launch])
+        #expect(state.path.map(\.directoryPath) == [TestFolder.media, TestPath.mediaPhotos, Constants.launch])
         #expect(state.pendingLaunchFolder == Constants.launch)
         #expect(BrowseTabFeature.State(serverURL: serverURL).path.isEmpty)
     }
@@ -44,13 +43,13 @@ struct BrowseTabLaunchFolderTests {
 
         await store.send(.path(.element(id: ids[2], action: .itemsResponse(.failure(Constants.notFound))))) {
             $0.path.removeLast()
-            $0.pendingLaunchFolder = Constants.parent
+            $0.pendingLaunchFolder = TestPath.mediaPhotos
         }
         await store.receive(.delegate(.launchFolderMissing))
 
         await store.send(.path(.element(id: ids[1], action: .itemsResponse(.failure(Constants.notFound))))) {
             $0.path.removeLast()
-            $0.pendingLaunchFolder = "Media"
+            $0.pendingLaunchFolder = TestFolder.media
         }
         await store.receive(.delegate(.launchFolderMissing))
 
@@ -100,7 +99,7 @@ struct BrowseTabLaunchFolderTests {
         }
         await store.send(.path(.element(id: ids[2], action: .itemsResponse(.failure(Constants.notFound))))) {
             $0.path.removeLast()
-            $0.pendingLaunchFolder = Constants.parent
+            $0.pendingLaunchFolder = TestPath.mediaPhotos
         }
         await store.receive(.delegate(.launchFolderMissing))
         await store.receive(.path(.element(id: ids[1], action: .refreshButtonTapped))) {
@@ -109,7 +108,7 @@ struct BrowseTabLaunchFolderTests {
         }
         await store.receive(\.path[id: ids[1]].itemsResponse) {
             $0.path.removeLast()
-            $0.pendingLaunchFolder = "Media"
+            $0.pendingLaunchFolder = TestFolder.media
         }
         await store.receive(.delegate(.launchFolderMissing))
     }

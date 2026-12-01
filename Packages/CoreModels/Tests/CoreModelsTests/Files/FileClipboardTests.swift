@@ -105,10 +105,16 @@ struct FileAccessActionTests {
 
     @Test("A folder takes copied files with the right to create files, and copied folders only with both create rights")
     func receive() {
-        let file = FileItem(name: "a.txt", path: "Docs", dateModified: .distantPast, size: 1, kind: "txt")
+        let file = FileItem(
+            name: TestFile.aText,
+            path: TestFolder.docs,
+            dateModified: .distantPast,
+            size: 1,
+            kind: TestKind.text
+        )
         let folder = FileItem(
             name: "Sub",
-            path: "Docs",
+            path: TestFolder.docs,
             dateModified: .distantPast,
             size: 0,
             kind: FileItem.directoryKind

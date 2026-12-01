@@ -330,7 +330,7 @@ struct AccountScopedCacheTests {
         for scope in [accountA, accountB] {
             let folder = directory.appendingPathComponent(CacheAccountScope.scopedFileName("copy", scope: scope))
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-            try Data("x".utf8).write(to: folder.appendingPathComponent("report.pdf"))
+            try Data("x".utf8).write(to: folder.appendingPathComponent(TestFile.report))
             copies[scope] = folder
         }
 

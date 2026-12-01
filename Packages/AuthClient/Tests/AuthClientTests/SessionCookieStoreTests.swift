@@ -185,7 +185,7 @@ struct SessionCookieStoreTests {
         try keychainClient.save(TestStorageKey.storedSessions, Data(Constants.corruptBlob.utf8))
         let store = makeStore(keychainClient: keychainClient)
 
-        #expect(throws: (any Error).self) { try store.loadStoredOrThrow() }
+        #expect(throws: DecodingError.self) { try store.loadStoredOrThrow() }
         #expect(
             try keychainClient.load(TestStorageKey.storedSessions) == Data(Constants.corruptBlob.utf8),
             "the blob is left as it was"
@@ -214,7 +214,7 @@ struct SessionCookieStoreTests {
         try keychainClient.save(TestStorageKey.storedSessions, Data(Constants.corruptBlob.utf8))
         try keychainClient.save(TestStorageKey.legacySession, Data("also broken".utf8))
 
-        #expect(throws: (any Error).self) { try makeStore(keychainClient: keychainClient).loadStoredOrThrow() }
+        #expect(throws: DecodingError.self) { try makeStore(keychainClient: keychainClient).loadStoredOrThrow() }
     }
 
     @Test("the legacy key stays when the migrated set could not be saved")

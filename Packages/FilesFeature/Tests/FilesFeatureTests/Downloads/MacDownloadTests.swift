@@ -399,8 +399,20 @@ import TestUtils
         @Test("Peek summarizes archives, binaries, large downloads and large libvlc media unless saved offline")
         func peekSummarizesArchivesBinariesAndLargeDownloads() {
             let tooLarge = MacPeekContent.Kind.byteLimit + 1
-            let archive = FileItem(name: TestFile.archive, path: "", dateModified: MockDate.date, size: 10, kind: "zip")
-            let binary = FileItem(name: "backup.7z", path: "", dateModified: MockDate.date, size: 10, kind: "7z")
+            let archive = FileItem(
+                name: TestFile.archive,
+                path: "",
+                dateModified: MockDate.date,
+                size: 10,
+                kind: TestKind.archive
+            )
+            let binary = FileItem(
+                name: "backup.7z",
+                path: "",
+                dateModified: MockDate.date,
+                size: 10,
+                kind: TestKind.sevenZip
+            )
             let movie = FileItem(
                 name: TestFile.clip,
                 path: "",
@@ -408,13 +420,19 @@ import TestUtils
                 size: tooLarge,
                 kind: TestKind.video
             )
-            let film = FileItem(name: "film.mkv", path: "", dateModified: MockDate.date, size: tooLarge, kind: "mkv")
+            let film = FileItem(
+                name: "film.mkv",
+                path: "",
+                dateModified: MockDate.date,
+                size: tooLarge,
+                kind: TestKind.mkv
+            )
             let report = FileItem(
                 name: TestFile.report,
                 path: "",
                 dateModified: MockDate.date,
                 size: tooLarge,
-                kind: "pdf"
+                kind: TestKind.pdf
             )
             let folder = FileItem(
                 name: TestFolder.docs,
@@ -445,7 +463,7 @@ import TestUtils
         @Test("A folder peek lists folders first, hides dot files and counts what it leaves out")
         func aFolderPeekListsFoldersFirstAndCountsWhatItLeavesOut() {
             let files = (1 ... MacPeekFolder.shownCount + 1).map {
-                FileItem(name: "file \($0).txt", path: "", dateModified: MockDate.date, size: 1, kind: "txt")
+                FileItem(name: "file \($0).txt", path: "", dateModified: MockDate.date, size: 1, kind: TestKind.text)
             }
             let folder = FileItem(
                 name: TestFolder.docs,

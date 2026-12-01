@@ -38,7 +38,7 @@ struct BrowseClipboardTests {
 
         await store.send(.copyTapped(landed)) {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [landed], operation: .copy) }
-            $0.clipboardStagedMessage = L10n.Browse.clipboardCopiedOne("a.txt")
+            $0.clipboardStagedMessage = L10n.Browse.clipboardCopiedOne(TestFile.aText)
         }
     }
 
@@ -199,7 +199,7 @@ struct BrowseClipboardTests {
     @Test("The paste message reports how many copies the server skipped")
     func pasteSuccessMessageReportsSkippedCopies() async {
         let second = BrowseFixtures.file(TestFile.bText, in: TestFolder.inbox)
-        let third = BrowseFixtures.file("c.txt", in: TestFolder.inbox)
+        let third = BrowseFixtures.file(TestFile.cText, in: TestFolder.inbox)
         let state = makeState()
         state.$clipboard.withLock { $0 = FileClipboard(items: [incoming, second, third], operation: .copy) }
         let gate = AsyncGate()

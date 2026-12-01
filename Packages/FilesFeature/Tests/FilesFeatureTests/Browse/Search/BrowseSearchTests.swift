@@ -253,7 +253,7 @@ struct BrowseSearchTests {
     @Test("Retyping before the debounce ends searches only for the latest text")
     func rapidRetypingOnlyDeliversResultsForTheLatestQuery() async {
         // Regression: cancelling the previous keystroke's debounced request must leave only the latest one.
-        let result = SearchResultItem(name: "vacation-2.jpg", path: "Trips", kind: SearchResultItem.fileKind)
+        let result = SearchResultItem(name: "vacation-2.jpg", path: TestFolder.trips, kind: SearchResultItem.fileKind)
         let clock = TestClock()
         let queries = LockIsolated<[String]>([])
         let store = BrowseFixtures.store(BrowseFixtures.state(items: [BrowseFixtures.file(TestFile.vacationPhoto)])) {

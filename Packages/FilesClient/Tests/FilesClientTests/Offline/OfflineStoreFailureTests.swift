@@ -11,14 +11,13 @@ struct OfflineStoreFailureTests {
     private enum Constants {
         static let scopePrefix = "offline-protect-"
         static let sourcePrefix = "offline-protect-src-"
-        static let folder = "Docs"
         static let bytes = 4
     }
 
     private func item() -> FileItem {
         FileItem(
             name: TestFile.aText,
-            path: Constants.folder,
+            path: TestFolder.docs,
             dateModified: MockDate.date,
             size: Int64(Constants.bytes),
             kind: TestKind.text
@@ -40,7 +39,7 @@ struct OfflineStoreFailureTests {
         let missing = FileManager.default.temporaryDirectory
             .appendingPathComponent("\(Constants.sourcePrefix)\(TestID.name())-missing")
 
-        #expect(throws: (any Error).self) {
+        #expect(throws: CocoaError.self) {
             try OfflineCache.store(downloadedURL: missing, item: item(), scope: scope)
         }
 

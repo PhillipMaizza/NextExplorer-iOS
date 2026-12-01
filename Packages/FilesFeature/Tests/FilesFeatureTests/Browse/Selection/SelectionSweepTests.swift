@@ -14,7 +14,6 @@ struct SelectionSweepTests: FavoritesTestSupport {
         static let secondID = "2"
         static let goneID = "9"
         static let savedFolder = "/tmp/Downloads/"
-        static let pinnedPath = TestFolder.documents
         static let gonePath = "/tmp/Downloads/gone.pdf"
     }
 
@@ -65,10 +64,10 @@ struct SelectionSweepTests: FavoritesTestSupport {
         let store = TestStore(initialState: state) { OfflineTabFeature() }
 
         await store.send(.selectionSwept(
-            pinnedPaths: [Constants.pinnedPath],
+            pinnedPaths: [TestFolder.documents],
             downloadIDs: [savedReport.id, Constants.gonePath]
         )) {
-            $0.selectedPinnedPaths = [Constants.pinnedPath]
+            $0.selectedPinnedPaths = [TestFolder.documents]
             $0.selectedDownloadIDs = [savedReport.id]
         }
     }
@@ -76,15 +75,15 @@ struct SelectionSweepTests: FavoritesTestSupport {
     @Test("The tab's slide ids keep pinned items and saved files apart and split back exactly")
     func offlineTabSweepIDsRoundTrip() {
         let ids: Set<String> = [
-            OfflineTabSweepID.pinned(Constants.pinnedPath),
+            OfflineTabSweepID.pinned(TestFolder.documents),
             OfflineTabSweepID.download(savedReport.id),
         ]
 
         let split = OfflineTabSweepID.split(ids)
 
-        #expect(split.pinnedPaths == [Constants.pinnedPath])
+        #expect(split.pinnedPaths == [TestFolder.documents])
         #expect(split.downloadIDs == [savedReport.id])
-        #expect(OfflineTabSweepID.pinned(Constants.pinnedPath) != OfflineTabSweepID.download(Constants.pinnedPath))
+        #expect(OfflineTabSweepID.pinned(TestFolder.documents) != OfflineTabSweepID.download(TestFolder.documents))
     }
 
     @Test("A slide over Browse sets the selection, keeping only what the listing still has")

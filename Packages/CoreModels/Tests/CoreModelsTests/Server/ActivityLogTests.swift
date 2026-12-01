@@ -50,7 +50,7 @@ struct ActivityLogTests {
     func theTimestampParsesWithAndWithoutFractionalSeconds(fixture: CoreModelsFixture) throws {
         let event = try fixture.decode(ActivityEvent.self)
 
-        #expect(event.date != nil)
+        #expect(event.date?.timeIntervalSince1970.rounded(.down) == 1_794_381_273)
     }
 
     @Test

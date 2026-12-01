@@ -50,7 +50,7 @@ import TestUtils
         )
         private nonisolated static let transferred = TransferResult(
             destination: TestFolder.docs,
-            items: [.init(from: "Other/a.txt", to: "Docs/a.txt")]
+            items: [.init(from: "Other/a.txt", to: TestPath.docsAText)]
         )
 
         @Test(
@@ -73,12 +73,12 @@ import TestUtils
                 ),
                 ChangeCase(
                     name: "delete",
-                    action: .deleteResponse(.success(.init(removedIDs: ["Docs/a.txt"]))),
+                    action: .deleteResponse(.success(.init(removedIDs: [TestPath.docsAText]))),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(
                     name: "bulk delete",
-                    action: .bulkDeleteResponse(.success(.init(removedIDs: ["Docs/a.txt"]))),
+                    action: .bulkDeleteResponse(.success(.init(removedIDs: [TestPath.docsAText]))),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(
@@ -93,7 +93,7 @@ import TestUtils
                 ),
                 ChangeCase(
                     name: "text save",
-                    action: .textSaveResponse(path: "Docs/a.txt", result: .success("etag")),
+                    action: .textSaveResponse(path: TestPath.docsAText, result: .success("etag")),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(
@@ -122,7 +122,7 @@ import TestUtils
                 ChangeCase(name: "redo failure", action: .redoResponse(.failure(.offline)), expected: nil),
                 ChangeCase(
                     name: "text save failure",
-                    action: .textSaveResponse(path: "Docs/a.txt", result: .failure(.offline)),
+                    action: .textSaveResponse(path: TestPath.docsAText, result: .failure(.offline)),
                     expected: nil
                 ),
                 ChangeCase(name: "a refresh", action: .refreshButtonTapped, expected: nil),
@@ -228,7 +228,7 @@ import TestUtils
             ))))) {
                 $0.uploadToast = MainTabFeature.UploadToast(
                     message: L10n.Uploads.completeMany(2),
-                    openDestination: "Docs"
+                    openDestination: TestFolder.docs
                 )
             }
             await store.receive(\.browse.refreshDirectory)

@@ -34,7 +34,7 @@ struct ShareDecodingTests {
         #expect(share.downloadCount == 0)
         #expect(share.isDownloadAllowed)
         #expect(share.sourcePath == nil)
-        #expect(share.sourceName == "photo.jpg")
+        #expect(share.sourceName == TestFile.photo)
         #expect(share.sharingType == .users)
         #expect(share.accessMode == .readonly)
         #expect(share.permittedUserIds == ["u1", "u2"])
@@ -127,7 +127,7 @@ struct CreatedShareTests {
     func decodesFlattenedBody() throws {
         let value = try created()
         #expect(value.share.id == "s5")
-        #expect(value.share.sourcePath == "Docs/a.txt")
+        #expect(value.share.sourcePath == TestPath.docsAText)
         #expect(value.shareUrl.absoluteString == "\(TestHost.serverURLString)/share/tok5")
         #expect(value.directFileUrl.absoluteString == Constants.directFileURL)
     }

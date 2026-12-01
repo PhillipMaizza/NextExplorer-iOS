@@ -30,7 +30,7 @@ extension FilesClientLiveTests {
                 path: "Archives",
                 dateModified: MockDate.date,
                 size: 0,
-                kind: "zip"
+                kind: TestKind.archive
             )
 
             _ = try await makeClient().downloadRawFile(serverURL, item)
@@ -95,7 +95,13 @@ extension FilesClientLiveTests {
         @Test
         func downloadRawFileMapsAccessDeniedToAServerError() async throws {
             stub(statusCode: 403, body: Data())
-            let item = FileItem(name: "secret.docx", path: "", dateModified: MockDate.date, size: 0, kind: "docx")
+            let item = FileItem(
+                name: "secret.docx",
+                path: "",
+                dateModified: MockDate.date,
+                size: 0,
+                kind: TestKind.word
+            )
             await #expect(throws: FilesClientError.forbidden(message: nil)) {
                 _ = try await makeClient().downloadRawFile(serverURL, item)
             }
@@ -137,7 +143,7 @@ extension FilesClientLiveTests {
                 path: TestFolder.files,
                 dateModified: MockDate.date,
                 size: 0,
-                kind: "mkv"
+                kind: TestKind.mkv
             )
             await #expect(throws: FilesClientError.server(statusCode: 500)) {
                 _ = try await makeClient().downloadItem(serverURL, item) { _ in }

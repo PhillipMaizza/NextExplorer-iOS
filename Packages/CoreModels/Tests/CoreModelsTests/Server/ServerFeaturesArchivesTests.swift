@@ -1,11 +1,12 @@
 import CoreModels
 import Testing
+import TestUtils
 
 struct ServerFeaturesArchivesTests {
     @Test("ServerFeatures reads the archive formats the server can browse, lowercased")
     func decodesArchiveExtensions() throws {
         let features = try CoreModelsFixture.serverFeaturesArchives.decode(ServerFeatures.self)
-        #expect(features.archiveExtensions == ["7z", "zip", "rar", "tar"])
+        #expect(features.archiveExtensions == [TestKind.sevenZip, TestKind.archive, TestKind.rar, TestKind.tar])
     }
 
     @Test("A server older than archive browsing has no archive formats at all")

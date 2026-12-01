@@ -242,7 +242,7 @@ struct BrowseLoadingTests {
         let store = BrowseFixtures.store()
 
         await store.send(.personalSpaceTapped)
-        await store.receive(.delegate(.openPath(path: "personal", title: L10n.Browse.myFiles)))
+        await store.receive(.delegate(.openPath(path: TestPath.personalSpace, title: L10n.Browse.myFiles)))
     }
 
     @Test(

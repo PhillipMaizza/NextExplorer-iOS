@@ -54,8 +54,8 @@ struct DeleteToTrashModelTests {
     @Test("the kept items pair with the request by position")
     func keptPairsByPosition() throws {
         let outcome = try CoreModelsFixture.deleteOutcomeEachStatus.decode(DeleteOutcome.self)
-        let requested = ["a.txt", "b.txt", "c.txt", "big", "e.txt"].map {
-            FileItem(name: $0, path: "Files", dateModified: MockDate.date, size: 0, kind: "txt")
+        let requested = [TestFile.aText, TestFile.bText, TestFile.cText, "big", "e.txt"].map {
+            FileItem(name: $0, path: "Files", dateModified: MockDate.date, size: 0, kind: TestKind.text)
         }
         #expect(outcome.kept(of: requested).map(\.name) == ["big"])
     }
@@ -63,8 +63,8 @@ struct DeleteToTrashModelTests {
     @Test("the trashed items pair with the request by position and carry their trash id")
     func trashedPairsByPosition() throws {
         let outcome = try CoreModelsFixture.deleteOutcomeEachStatus.decode(DeleteOutcome.self)
-        let requested = ["a.txt", "b.txt", "c.txt", "big", "e.txt"].map {
-            FileItem(name: $0, path: "Files", dateModified: MockDate.date, size: 0, kind: "txt")
+        let requested = [TestFile.aText, TestFile.bText, TestFile.cText, "big", "e.txt"].map {
+            FileItem(name: $0, path: "Files", dateModified: MockDate.date, size: 0, kind: TestKind.text)
         }
         #expect(outcome.trashed(of: requested) == [.init(item: requested[0], trashID: "t1")])
     }
@@ -105,7 +105,7 @@ struct TrashListingTests {
         #expect(report.size == 2048)
         #expect(report.deletedAt != nil)
         #expect(report.deletedBy == TrashItem.DeletedBy(label: "Ada", isYou: true))
-        #expect(report.location == TrashItem.Location(isPersonal: true, name: "ada", parent: "Reports"))
+        #expect(report.location == TrashItem.Location(isPersonal: true, name: "ada", parent: TestFolder.reports))
         #expect(report.openPath == "personal/Reports")
         #expect(report.shareCount == 2)
         let photos = listing.items[1]

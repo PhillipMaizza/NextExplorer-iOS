@@ -25,7 +25,7 @@ extension FilesClientLiveTests {
                 path: TestFolder.files,
                 dateModified: MockDate.date,
                 size: 10,
-                kind: "zip"
+                kind: TestKind.archive
             )
 
             await #expect(throws: expected) {

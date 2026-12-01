@@ -205,7 +205,7 @@ extension FilesClientLiveTests {
                         canDownload: true
                     ),
                     path: TestPath.docsLowercase,
-                    shareInfo: BrowseResult.ShareInfo(label: "Team", sourceFolderName: "Docs")
+                    shareInfo: BrowseResult.ShareInfo(label: "Team", sourceFolderName: TestFolder.docs)
                 ),
                 etag: "\"v1\"",
                 fetchedAt: MockDate.date
@@ -220,7 +220,7 @@ extension FilesClientLiveTests {
 
             let result = try await client.browse(serverURL, TestPath.docsLowercase)
             #expect(result.items.map(\.name) == ["Saved"])
-            #expect(result.shareInfo?.name == "Docs")
+            #expect(result.shareInfo?.name == TestFolder.docs)
             // The 304 refreshes the entry's timestamp so a prefetch freshness check sees it as current.
             #expect(store.read(serverURL: serverURL, path: TestPath.docsLowercase)?.fetchedAt == MockDate.date
                 .addingTimeInterval(500))
@@ -369,7 +369,13 @@ extension FilesClientLiveTests {
 
         @Test
         func previewAndRawURLsKeepAPlusInsideThePath() throws {
-            let item = FileItem(name: Constants.plusName, path: "", dateModified: MockDate.date, size: 1, kind: "txt")
+            let item = FileItem(
+                name: Constants.plusName,
+                path: "",
+                dateModified: MockDate.date,
+                size: 1,
+                kind: TestKind.text
+            )
             let preview = try #require(FilesClient.previewURL(serverURL: serverURL, item: item))
             let raw = try #require(FilesClient.rawFileURL(serverURL: serverURL, item: item))
             #expect(preview.query(percentEncoded: true) == Constants.plusNameQuery)

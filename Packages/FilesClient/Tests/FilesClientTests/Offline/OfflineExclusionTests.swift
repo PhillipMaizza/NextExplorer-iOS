@@ -11,8 +11,6 @@ struct OfflineExclusionTests {
     private enum Constants {
         static let scopePrefix = "offline-exclusion-"
         static let sourcePrefix = "offline-exclusion-src-"
-        static let docs = "Docs"
-        static let trips = "Docs/Trips"
         static let docsFile = "Docs/\(TestFile.aText)"
         static let tripsFile = "Docs/Trips/\(TestFile.bText)"
         static let fileBytes = 3
@@ -48,14 +46,14 @@ struct OfflineExclusionTests {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue
         defer { store.removeAccount(scope) }
-        let removed = try seed(TestFile.aText, in: Constants.docs, scope: scope)
-        let kept = try seed(TestFile.bText, in: Constants.trips, scope: scope)
+        let removed = try seed(TestFile.aText, in: TestFolder.docs, scope: scope)
+        let kept = try seed(TestFile.bText, in: TestPath.docsTrips, scope: scope)
         let pinned = store.pinned(to: scope)
-        pinned.setPinnedRoots([folder(Constants.docs)])
+        pinned.setPinnedRoots([folder(TestFolder.docs)])
 
         pinned.removeRoot(Constants.docsFile)
 
-        #expect(pinned.pinnedRoots() == [folder(Constants.docs, excluding: [Constants.docsFile])])
+        #expect(pinned.pinnedRoots() == [folder(TestFolder.docs, excluding: [Constants.docsFile])])
         #expect(pinned.localURL(removed) == nil)
         #expect(pinned.localURL(kept) != nil)
     }
@@ -65,12 +63,12 @@ struct OfflineExclusionTests {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue
         defer { store.removeAccount(scope) }
-        let removed = try seed(TestFile.bText, in: Constants.trips, scope: scope)
-        let kept = try seed(TestFile.aText, in: Constants.docs, scope: scope)
+        let removed = try seed(TestFile.bText, in: TestPath.docsTrips, scope: scope)
+        let kept = try seed(TestFile.aText, in: TestFolder.docs, scope: scope)
         let pinned = store.pinned(to: scope)
-        pinned.setPinnedRoots([folder(Constants.docs)])
+        pinned.setPinnedRoots([folder(TestFolder.docs)])
         pinned.saveListing(CachedDirectory(
-            path: Constants.trips,
+            path: TestPath.docsTrips,
             items: [removed],
             access: FileAccess(
                 canRead: true,
@@ -83,24 +81,24 @@ struct OfflineExclusionTests {
             fetchedAt: MockDate.date
         ))
 
-        pinned.removeRoot(Constants.trips)
+        pinned.removeRoot(TestPath.docsTrips)
 
         #expect(pinned.localURL(removed) == nil)
         #expect(pinned.localURL(kept) != nil)
-        #expect(pinned.listing(Constants.trips) == nil)
+        #expect(pinned.listing(TestPath.docsTrips) == nil)
         #expect(pinned.pinnedRootUsages().map(\.sizeBytes) == [Int64(Constants.fileBytes)])
     }
 
     @Test("A manifest written before exclusions loads with none")
     func anOlderManifestLoads() throws {
-        let data = try JSONSerialization.data(withJSONObject: [["path": Constants.docs, "isDirectory": true]])
+        let data = try JSONSerialization.data(withJSONObject: [["path": TestFolder.docs, "isDirectory": true]])
 
-        #expect(try JSONDecoder().decode([OfflinePinnedRoot].self, from: data) == [folder(Constants.docs)])
+        #expect(try JSONDecoder().decode([OfflinePinnedRoot].self, from: data) == [folder(TestFolder.docs)])
     }
 
     @Test("Exclusions survive a round trip through the manifest")
     func exclusionsRoundTrip() throws {
-        let roots = [folder(Constants.docs, excluding: [Constants.trips])]
+        let roots = [folder(TestFolder.docs, excluding: [TestPath.docsTrips])]
 
         #expect(try JSONDecoder().decode([OfflinePinnedRoot].self, from: JSONEncoder().encode(roots)) == roots)
     }
@@ -109,26 +107,26 @@ struct OfflineExclusionTests {
 
     @Test("A pinned folder keeps what is below it except what was taken off and everything under that")
     func keepsHonorsExclusions() {
-        let root = folder(Constants.docs, excluding: [Constants.trips])
+        let root = folder(TestFolder.docs, excluding: [TestPath.docsTrips])
 
-        #expect(root.keeps(Constants.docs))
+        #expect(root.keeps(TestFolder.docs))
         #expect(root.keeps(Constants.docsFile))
-        #expect(!root.keeps(Constants.trips))
+        #expect(!root.keeps(TestPath.docsTrips))
         #expect(!root.keeps(Constants.tripsFile))
     }
 
     @Test("An item taken off has no pinned folder covering it any more")
     func anExcludedItemHasNoCoveringRoot() {
-        let roots = [folder(Constants.docs, excluding: [Constants.trips])]
+        let roots = [folder(TestFolder.docs, excluding: [TestPath.docsTrips])]
 
         #expect(roots.coveringRoot(of: Constants.tripsFile) == nil)
-        #expect(roots.coveringRoot(of: Constants.docsFile)?.path == Constants.docs)
+        #expect(roots.coveringRoot(of: Constants.docsFile)?.path == TestFolder.docs)
     }
 
     @Test("A file pinned on its own inside a folder taken off stays kept")
     func aPinnedFileInsideAnExcludedFolderStaysKept() {
         let roots = [
-            folder(Constants.docs, excluding: [Constants.trips]),
+            folder(TestFolder.docs, excluding: [TestPath.docsTrips]),
             OfflinePinnedRoot(path: Constants.tripsFile, isDirectory: false),
         ]
 
@@ -137,19 +135,19 @@ struct OfflineExclusionTests {
 
     @Test("Taking off a pinned file inside a pinned folder unpins it and leaves it out of the folder")
     func takingOffANestedPinUnpinsAndExcludes() {
-        let roots = [folder(Constants.docs), OfflinePinnedRoot(path: Constants.docsFile, isDirectory: false)]
+        let roots = [folder(TestFolder.docs), OfflinePinnedRoot(path: Constants.docsFile, isDirectory: false)]
 
-        #expect(roots.takingOff(Constants.docsFile) == [folder(Constants.docs, excluding: [Constants.docsFile])])
+        #expect(roots.takingOff(Constants.docsFile) == [folder(TestFolder.docs, excluding: [Constants.docsFile])])
     }
 
     @Test("Taking off a pinned folder only unpins it")
     func takingOffAFolderUnpinsIt() {
-        #expect([folder(Constants.docs)].takingOff(Constants.docs).isEmpty)
+        #expect([folder(TestFolder.docs)].takingOff(TestFolder.docs).isEmpty)
     }
 
     @Test("Taking off what no pin keeps changes nothing")
     func takingOffSomethingNotKeptChangesNothing() {
-        let roots = [folder(Constants.docs, excluding: [Constants.trips])]
+        let roots = [folder(TestFolder.docs, excluding: [TestPath.docsTrips])]
 
         #expect(roots.takingOff(Constants.tripsFile) == roots)
     }

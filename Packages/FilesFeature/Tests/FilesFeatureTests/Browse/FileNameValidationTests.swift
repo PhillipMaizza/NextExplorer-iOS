@@ -28,7 +28,7 @@ struct FileNameValidationTests {
 
     @Test("ordinary names, including dotfiles and names with spaces or dots, pass")
     func ordinaryNamesPass() {
-        for name in ["Reports", "vacation photos", "archive.2026", ".gitignore", "..leading", "a.b.c"] {
+        for name in [TestFolder.reports, "vacation photos", "archive.2026", ".gitignore", "..leading", "a.b.c"] {
             #expect(FileNameValidation.isAcceptable(trimmed: name), "\(name) should be acceptable")
         }
     }

@@ -7,7 +7,7 @@ import TestUtils
 @MainActor
 struct FileItemActionsTests {
     private static let folderPath = "share/tok"
-    private static let file = BrowseFixtures.file("notes.txt", in: folderPath)
+    private static let file = BrowseFixtures.file(TestFile.notes, in: folderPath)
     private static let subfolder = BrowseFixtures.folder("Sub", in: folderPath)
     private static let archive = BrowseFixtures.file("bundle.zip", in: folderPath)
 
@@ -77,7 +77,7 @@ struct FileItemActionsTests {
             write: true, upload: true, delete: true, share: true, download: true, folder: true, file: true
         ))
         state.directoryPath = ""
-        state.items = [BrowseFixtures.folder("Files", in: ""), BrowseFixtures.folder("Media", in: "")]
+        state.items = [BrowseFixtures.folder("Files", in: ""), BrowseFixtures.folder(TestFolder.media, in: "")]
         let actions = state.actions(for: state.items[0])
         #expect(actions == FileItemActions(canDownload: true, canKeepOffline: true, canExport: true, canEditText: true))
     }

@@ -220,7 +220,7 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
         let store = makeStore(state([
             job(TestFile.aText, 0, .uploading),
             job(TestFile.bText, 1, .failed("connection lost"), isTransportFailure: true),
-            job("c.txt", 2, .completed),
+            job(TestFile.cText, 2, .completed),
             job("d.txt", 3, .queued),
         ]))
 

@@ -21,7 +21,6 @@ extension AppSuites {
         private typealias AuthenticatedStore = TestStore<AuthenticatedFeature.State, AuthenticatedFeature.Action>
 
         private enum Fixture {
-            static let path = TestFolder.docs
             static let keychainFailure = "keychain unreadable"
         }
 
@@ -309,7 +308,7 @@ extension AppSuites {
             }
 
             directory.bound(to: AppFixtures.accountA).write(
-                serverURL: AppFixtures.serverA, path: Fixture.path, result: AppFixtures.readOnlyListing(), etag: nil,
+                serverURL: AppFixtures.serverA, path: TestFolder.docs, result: AppFixtures.readOnlyListing(), etag: nil,
                 fetchedAt: MockDate.date
             )
             secondPass.open()
@@ -325,7 +324,7 @@ extension AppSuites {
             #expect(pending.accounts().isEmpty, "the second pass never ran for \(pending.accounts())")
             #expect(
                 directory.bound(to: AppFixtures.accountA)
-                    .read(serverURL: AppFixtures.serverA, path: Fixture.path) == nil,
+                    .read(serverURL: AppFixtures.serverA, path: TestFolder.docs) == nil,
                 "an entry written after the first wipe is removed by the second pass"
             )
             let accountWipeWithoutDirectory: [WipeRecorder.Event] = [
@@ -349,7 +348,7 @@ extension AppSuites {
             pending.add(AppFixtures.accountA)
             let directory = DirectoryCacheStore.inMemory()
             directory.bound(to: AppFixtures.accountA).write(
-                serverURL: AppFixtures.serverA, path: Fixture.path, result: AppFixtures.readOnlyListing(), etag: nil,
+                serverURL: AppFixtures.serverA, path: TestFolder.docs, result: AppFixtures.readOnlyListing(), etag: nil,
                 fetchedAt: MockDate.date
             )
             let confirmation = AsyncGate()
@@ -393,7 +392,7 @@ extension AppSuites {
 
             #expect(pending.accounts().isEmpty)
             #expect(directory.bound(to: AppFixtures.accountA)
-                .read(serverURL: AppFixtures.serverA, path: Fixture.path) != nil)
+                .read(serverURL: AppFixtures.serverA, path: TestFolder.docs) != nil)
             #expect(
                 recorder.events.value == [.thumbnailMemoryCleared],
                 "the account was signed back in, so only the decoded thumbnails shared by every account go"
@@ -406,7 +405,7 @@ extension AppSuites {
             pending.add(AppFixtures.accountA)
             let directory = DirectoryCacheStore.inMemory()
             directory.bound(to: AppFixtures.accountA).write(
-                serverURL: AppFixtures.serverA, path: Fixture.path, result: AppFixtures.readOnlyListing(), etag: nil,
+                serverURL: AppFixtures.serverA, path: TestFolder.docs, result: AppFixtures.readOnlyListing(), etag: nil,
                 fetchedAt: MockDate.date
             )
             let confirmation = AsyncGate()
@@ -443,7 +442,7 @@ extension AppSuites {
 
             #expect(pending.accounts().isEmpty)
             #expect(directory.bound(to: AppFixtures.accountA)
-                .read(serverURL: AppFixtures.serverA, path: Fixture.path) != nil)
+                .read(serverURL: AppFixtures.serverA, path: TestFolder.docs) != nil)
             #expect(recorder.events.value.isEmpty, "the account has a session again, so nothing is wiped")
         }
 
@@ -475,7 +474,7 @@ extension AppSuites {
             pending.add(AppFixtures.accountB)
             let directory = DirectoryCacheStore.inMemory()
             directory.bound(to: AppFixtures.accountB).write(
-                serverURL: AppFixtures.serverB, path: Fixture.path, result: AppFixtures.readOnlyListing(), etag: nil,
+                serverURL: AppFixtures.serverB, path: TestFolder.docs, result: AppFixtures.readOnlyListing(), etag: nil,
                 fetchedAt: MockDate.date
             )
             var state = activeState(AppFixtures.serverA, AppFixtures.userA)
@@ -507,7 +506,7 @@ extension AppSuites {
 
             #expect(pending.accounts().isEmpty)
             #expect(directory.bound(to: AppFixtures.accountB)
-                .read(serverURL: AppFixtures.serverB, path: Fixture.path) != nil)
+                .read(serverURL: AppFixtures.serverB, path: TestFolder.docs) != nil)
             #expect(
                 recorder.events.value == [.thumbnailMemoryCleared] + WipeRecorder.prune(
                     origins: [AppFixtures.originB],

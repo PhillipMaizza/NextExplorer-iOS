@@ -9,8 +9,6 @@ struct OfflineBulkActionTests {
         static let first = "A"
         static let second = "B"
         static let third = "C"
-        static let tripsFolder = "Trips"
-        static let tripsPath = "Docs/Trips"
         static let tripsPhoto = "Docs/Trips/a.jpg"
         static let docsPhoto = "Docs/a.jpg"
     }
@@ -70,7 +68,7 @@ struct OfflineBulkActionTests {
         let request = OfflineRemovalRequest.removing(
             [(path: Constants.tripsPhoto, name: TestFile.aPhoto)],
             pinnedPaths: [],
-            coveringRoot: { _ in Constants.tripsPath }
+            coveringRoot: { _ in TestPath.docsTrips }
         )
 
         #expect(request == OfflineRemovalRequest(paths: [Constants.tripsPhoto], names: [TestFile.aPhoto]))
@@ -78,7 +76,7 @@ struct OfflineBulkActionTests {
 
     @Test("A pinned item and covered ones picked together each come off, in the order picked")
     func pinnedAndCoveredItemsEachComeOff() {
-        let bPhoto = "\(Constants.tripsPath)/\(TestFile.bPhoto)"
+        let bPhoto = "\(TestPath.docsTrips)/\(TestFile.bPhoto)"
         let request = OfflineRemovalRequest.removing(
             [
                 (path: Constants.docsPhoto, name: TestFile.aPhoto),
@@ -86,7 +84,7 @@ struct OfflineBulkActionTests {
                 (path: bPhoto, name: TestFile.bPhoto),
             ],
             pinnedPaths: [Constants.docsPhoto],
-            coveringRoot: { _ in Constants.tripsPath }
+            coveringRoot: { _ in TestPath.docsTrips }
         )
 
         #expect(request == OfflineRemovalRequest(
@@ -100,13 +98,13 @@ struct OfflineBulkActionTests {
         let request = OfflineRemovalRequest.removing(
             [
                 (path: Constants.tripsPhoto, name: TestFile.aPhoto),
-                (path: Constants.tripsPath, name: Constants.tripsFolder),
+                (path: TestPath.docsTrips, name: TestFolder.trips),
             ],
-            pinnedPaths: [Constants.tripsPath],
+            pinnedPaths: [TestPath.docsTrips],
             coveringRoot: { _ in nil }
         )
 
-        #expect(request == OfflineRemovalRequest(paths: [Constants.tripsPath], names: [Constants.tripsFolder]))
+        #expect(request == OfflineRemovalRequest(paths: [TestPath.docsTrips], names: [TestFolder.trips]))
     }
 
     @Test("The same item picked twice is named once")

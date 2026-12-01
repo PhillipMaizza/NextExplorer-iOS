@@ -13,8 +13,6 @@ import TestUtils
 @MainActor
 struct BrowseSearchRefreshTests {
     private enum Constants {
-        static let term = TestSearch.term
-        static let shortTerm = TestSearch.shortTerm
         static let refreshedName = "vacation-3.jpg"
     }
 
@@ -57,8 +55,8 @@ struct BrowseSearchRefreshTests {
         let queries = LockIsolated<[String]>([])
         let store = searchingStore(loadedState(), clock: clock, queries: queries)
 
-        await store.send(.searchQueryChanged(Constants.term)) {
-            $0.searchQuery = Constants.term
+        await store.send(.searchQueryChanged(TestSearch.term)) {
+            $0.searchQuery = TestSearch.term
             $0.searchResults = []
             $0.searchPhase = .loading
         }
@@ -71,19 +69,19 @@ struct BrowseSearchRefreshTests {
         await store.receive(\.offlineAvailabilityComputed)
         await clock.advance(by: TestSearchTiming.restOfDebounce)
         await store.receive(\.searchResultsResponse) {
-            $0.searchAnsweredTerm = Constants.term
+            $0.searchAnsweredTerm = TestSearch.term
             $0.searchPhase = .loaded
             $0.searchResults = [deepHit]
         }
-        #expect(queries.value == [Constants.term])
+        #expect(queries.value == [TestSearch.term])
     }
 
     @Test("A listing that lands after the server answered keeps its results and asks nothing")
     func aListingAfterTheAnswerKeepsTheResults() async {
         var state = loadedState()
-        state.searchQuery = Constants.term
+        state.searchQuery = TestSearch.term
         state.searchResults = [deepHit]
-        state.searchAnsweredTerm = Constants.term
+        state.searchAnsweredTerm = TestSearch.term
         state.searchPhase = .loaded
         let clock = TestClock()
         let queries = LockIsolated<[String]>([])
@@ -105,8 +103,8 @@ struct BrowseSearchRefreshTests {
         let queries = LockIsolated<[String]>([])
         let store = searchingStore(loadedState(), clock: clock, queries: queries)
 
-        await store.send(.searchQueryChanged(Constants.shortTerm)) {
-            $0.searchQuery = Constants.shortTerm
+        await store.send(.searchQueryChanged(TestSearch.shortTerm)) {
+            $0.searchQuery = TestSearch.shortTerm
             $0.searchResults = []
         }
         await store.receive(\.searchSavedItemsLoaded) {
@@ -125,7 +123,7 @@ struct BrowseSearchRefreshTests {
     func aShortTermFollowsTheSavedCopy() async {
         var state = BrowseFixtures.state(TestFolder.photos, title: TestFolder.photos)
         state.phase = .loading
-        state.searchQuery = Constants.shortTerm
+        state.searchQuery = TestSearch.shortTerm
         state.searchResults = []
         let store = BrowseFixtures.store(state)
 
@@ -147,7 +145,7 @@ struct BrowseSearchRefreshTests {
         var state = BrowseFixtures.state(TestFolder.photos, title: TestFolder.photos, items: [photo])
         state.phase = .loading
         state.isShowingCachePaint = true
-        state.searchQuery = Constants.shortTerm
+        state.searchQuery = TestSearch.shortTerm
         state.searchResults = [photoMatch]
         let error = FilesClientError.server(statusCode: 404)
         let store = BrowseFixtures.store(state)
@@ -166,9 +164,9 @@ struct BrowseSearchRefreshTests {
     func refreshingWhileSearchingRefreshesTheResults() async {
         var state = loadedState()
         state.items = [photo]
-        state.searchQuery = Constants.term
+        state.searchQuery = TestSearch.term
         state.searchResults = [deepHit]
-        state.searchAnsweredTerm = Constants.term
+        state.searchAnsweredTerm = TestSearch.term
         state.searchPhase = .loaded
         let refreshed = SearchResultItem(
             name: Constants.refreshedName,
@@ -208,6 +206,6 @@ struct BrowseSearchRefreshTests {
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
         }
-        #expect(queries.value == [Constants.term])
+        #expect(queries.value == [TestSearch.term])
     }
 }

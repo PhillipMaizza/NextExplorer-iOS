@@ -109,7 +109,7 @@ struct UploadNotificationTests {
     func arabicQuotes() {
         for count in [0, 1, 2, 3, 11, 100] {
             let text = LocalizationOverride
-                .withLanguage("ar") { L10n.ShareUpload.notificationDoneBody(count, "Photos") }
+                .withLanguage("ar") { L10n.ShareUpload.notificationDoneBody(count, TestFolder.photos) }
             #expect(
                 text.contains("«") && text.contains("»") && text.contains(TestFolder.photos),
                 Comment(rawValue: text)

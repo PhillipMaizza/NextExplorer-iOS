@@ -68,6 +68,6 @@ enum GoToPathFixture {
     }
 
     static func file(_ path: String) -> FileMetadata {
-        metadata(path, kind: "pdf")
+        metadata(path, kind: TestKind.pdf)
     }
 }

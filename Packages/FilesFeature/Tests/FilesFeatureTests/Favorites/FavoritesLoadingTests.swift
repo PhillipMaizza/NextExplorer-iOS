@@ -223,8 +223,10 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
         }
     }
 
-    @Test
-    func refreshAfterAFailureClearsThePreviousErrorMessage() async {
+    @Test("Refresh, or coming back to the tab, after a failed load loads again and clears the error", arguments: [
+        FavoritesFeature.Action.refreshButtonTapped, .onAppear,
+    ])
+    func aFailedLoadIsRetried(action: FavoritesFeature.Action) async {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.phase = .failed("Couldn't reach the server.")
         let favorite = makeFavorite()
@@ -235,7 +237,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
             $0.filesClient.favorites = { _ in [favorite] }
         }
 
-        await store.send(.refreshButtonTapped) {
+        await store.send(action) {
             $0.phase = .loading
         }
         await store.receive(\.favoritesResponse.success) {
@@ -259,29 +261,6 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
         // "Unimplemented", proving the guard skips a redundant fetch. `onAppear` still refreshes
         // the offline badges (a disk read, no network), so that one effect is expected.
         await store.send(.onAppear)
-        await store.receive(\.offlineAvailabilityComputed)
-    }
-
-    @Test
-    func onAppearRetriesAfterAFailedLoad() async {
-        var state = FavoritesFeature.State(serverURL: serverURL)
-        state.phase = .failed("Something went wrong.")
-        let favorite = makeFavorite()
-
-        let store = TestStore(initialState: state) {
-            FavoritesFeature()
-        } withDependencies: {
-            $0.filesClient.favorites = { _ in [favorite] }
-        }
-
-        // A `.failed` phase is retryable: coming back to the tab kicks a fresh load.
-        await store.send(.onAppear) {
-            $0.phase = .loading
-        }
-        await store.receive(\.favoritesResponse.success) {
-            $0.phase = .loaded
-            $0.favorites = [favorite]
-        }
         await store.receive(\.offlineAvailabilityComputed)
     }
 

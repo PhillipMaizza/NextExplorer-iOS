@@ -33,7 +33,7 @@ struct BrowseDropStagingTests {
     func stagingAMissingFileThrows() {
         let missing = FileManager.default.temporaryDirectory.appendingPathComponent("missing-\(TestID.name())")
 
-        #expect(throws: (any Error).self) {
+        #expect(throws: CocoaError.self) {
             _ = try DroppedFileStaging.copy(missing)
         }
     }
@@ -72,7 +72,7 @@ struct BrowseDropStagingTests {
         let isolated = IsolatedTemporaryFileManager(root: root)
         let missing = root.appendingPathComponent("missing.txt")
 
-        #expect(throws: (any Error).self) { try DroppedFileStaging.stage(
+        #expect(throws: CocoaError.self) { try DroppedFileStaging.stage(
             missing,
             isOriginal: false,
             fileManager: isolated

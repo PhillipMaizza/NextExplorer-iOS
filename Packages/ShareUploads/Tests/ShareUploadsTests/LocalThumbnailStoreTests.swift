@@ -130,7 +130,7 @@ struct LocalThumbnailStoreTests {
         let root = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
         let pdf = try ThumbnailFixture.pdf(in: root)
-        let text = root.appendingPathComponent("notes.txt")
+        let text = root.appendingPathComponent(TestFile.notes)
         try Data("notes".utf8).write(to: text)
         let store = store(in: root)
 
@@ -169,7 +169,7 @@ struct LocalThumbnailStoreTests {
     func pathJoinsFolderAndName() {
         #expect(LocalThumbnailStore.path(of: "a.jpg", in: "") == "a.jpg")
         #expect(LocalThumbnailStore.path(of: "a.jpg", in: "Photos/2026/") == "Photos/2026/a.jpg")
-        #expect(LocalThumbnailStore.path(of: "a.jpg", in: "/Photos") == "Photos/a.jpg")
+        #expect(LocalThumbnailStore.path(of: "a.jpg", in: "/Photos") == TestPath.photosPhoto)
     }
 
     // MARK: Accounts and session boundaries

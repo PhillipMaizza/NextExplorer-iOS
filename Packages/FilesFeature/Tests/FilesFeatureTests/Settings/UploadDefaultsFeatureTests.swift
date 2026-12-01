@@ -12,8 +12,6 @@ struct UploadDefaultsFeatureTests {
     private typealias Store = TestStoreOf<UploadDefaultsFeature>
 
     private enum Constants {
-        static let accountID = TestAccountID.alice
-        static let otherAccountID = TestAccountID.bob
         static let uploadFolder = "Inbox/Shared"
     }
 
@@ -26,7 +24,7 @@ struct UploadDefaultsFeatureTests {
 
     private func store(stored: [String: UploadDefaults] = [:], defaults: UploadDefaults = UploadDefaults()) -> Store {
         let saves = saves
-        var state = UploadDefaultsFeature.State(serverURL: TestHost.serverURL, accountID: Constants.accountID)
+        var state = UploadDefaultsFeature.State(serverURL: TestHost.serverURL, accountID: TestAccountID.alice)
         state.defaults = defaults
         return TestStore(initialState: state) {
             UploadDefaultsFeature()
@@ -46,8 +44,8 @@ struct UploadDefaultsFeatureTests {
     func appearingLoadsOnlyTheSignedInAccountsDefaults() async {
         let mine = UploadDefaults(folderPath: Constants.uploadFolder, shouldUploadWithoutAsking: true)
         let store = store(stored: [
-            Constants.accountID: mine,
-            Constants.otherAccountID: UploadDefaults(folderPath: TestFolder.photos),
+            TestAccountID.alice: mine,
+            TestAccountID.bob: UploadDefaults(folderPath: TestFolder.photos),
         ])
 
         await store.send(.onAppear) { $0.defaults = mine }
@@ -80,7 +78,7 @@ struct UploadDefaultsFeatureTests {
         }
 
         #expect(saves.value == [Saved(
-            accountID: Constants.accountID,
+            accountID: TestAccountID.alice,
             defaults: UploadDefaults(folderPath: Constants.uploadFolder, shouldUploadWithoutAsking: true)
         )])
     }
@@ -101,7 +99,7 @@ struct UploadDefaultsFeatureTests {
 
         await store.send(.askEachTimeTapped) { $0.defaults = UploadDefaults() }
 
-        #expect(saves.value == [Saved(accountID: Constants.accountID, defaults: UploadDefaults())])
+        #expect(saves.value == [Saved(accountID: TestAccountID.alice, defaults: UploadDefaults())])
     }
 
     @Test
@@ -111,7 +109,7 @@ struct UploadDefaultsFeatureTests {
         await store.send(.shouldUploadWithoutAskingChanged(true)) { $0.defaults.shouldUploadWithoutAsking = true }
 
         #expect(saves.value == [Saved(
-            accountID: Constants.accountID,
+            accountID: TestAccountID.alice,
             defaults: UploadDefaults(folderPath: Constants.uploadFolder, shouldUploadWithoutAsking: true)
         )])
     }
@@ -131,6 +129,6 @@ struct UploadDefaultsFeatureTests {
 
         await store.send(.shouldUploadWithoutAskingChanged(false)) { $0.defaults.shouldUploadWithoutAsking = false }
 
-        #expect(saves.value == [Saved(accountID: Constants.accountID, defaults: UploadDefaults())])
+        #expect(saves.value == [Saved(accountID: TestAccountID.alice, defaults: UploadDefaults())])
     }
 }

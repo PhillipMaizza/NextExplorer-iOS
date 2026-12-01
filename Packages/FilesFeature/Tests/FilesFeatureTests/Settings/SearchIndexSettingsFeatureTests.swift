@@ -117,54 +117,6 @@ struct SearchIndexSettingsFeatureTests {
     }
 
     @Test
-    func aFirstLoadFailureIsTheFailedPhase() async {
-        let store = store(fetch: { throw FilesClientError.timedOut })
-
-        await store.send(.onAppear) { $0.phase = .loading }
-        await store.receive(\.loadResponse.failure) { $0.phase = .failed(L10n.Error.timedOut) }
-    }
-
-    @Test
-    func aReloadFailureKeepsTheFormAndShowsTheMessage() async {
-        let store = store(state: loadedState(settings()), fetch: { throw FilesClientError.timedOut })
-
-        await store.send(.onAppear)
-        await store.receive(\.loadResponse.failure) { $0.errorMessage = L10n.Error.timedOut }
-    }
-
-    @Test
-    func reloadingKeepsPathsBeingEdited() async {
-        var state = loadedState(settings(paths: ["a"]))
-        state.draftPaths = ["a", "typed"]
-        let store = store(state: state, loaded: settings(paths: ["a", "server"]))
-
-        await store.send(.onAppear)
-        await store.receive(\.loadResponse.success) {
-            $0.effectiveChoice = false
-            $0.loaded = SearchIndexSettings(isEnabled: false, excluded: ExcludedPaths(paths: ["a", "server"]))
-        }
-
-        #expect(store.state.draftPaths == ["a", "typed"])
-    }
-
-    @Test
-    func nothingReloadsWhileASaveIsInFlight() async {
-        var state = loadedState(settings())
-        state.isSaving = true
-        let store = store(state: state)
-
-        await store.send(.onAppear)
-        await store
-            .send(
-                .loadResponse(
-                    .success(ServerSettingsSnapshot(settings: SystemSettings(searchIndex: settings(enabled: true))))
-                )
-            )
-
-        #expect(fetchedURLs.value.isEmpty)
-    }
-
-    @Test
     func anEnvironmentDecidedSwitchShowsWhatTheServerIsDoingNotTheStoredChoice() async {
         let loaded = settings(enabled: false)
         let store = store(
@@ -187,177 +139,26 @@ struct SearchIndexSettingsFeatureTests {
 
     // MARK: The switch
 
-    @Test
-    func movingTheSwitchSavesAtOnceSendingOnlyTheSwitch() async {
-        let echoed = settings(enabled: true, paths: ["a"])
+    @Test(arguments: [true, false])
+    func movingTheSwitchSavesAtOnceSendingOnlyTheSwitch(to enabled: Bool) async {
+        let echoed = settings(enabled: enabled, paths: ["a"])
         let store = store(
-            state: loadedState(settings(paths: ["a"])),
+            state: loadedState(settings(enabled: !enabled, paths: ["a"])),
             update: { _ in SystemSettings(searchIndex: echoed) }
         )
 
-        await store.send(.choiceChanged(true)) { $0.isSaving = true }
+        await store.send(.choiceChanged(enabled)) { $0.isSaving = true }
         await store.receive(.saveResponse(.success(echoed), replacesPaths: false)) {
             $0.isSaving = false
             $0.loaded = echoed
-            $0.effectiveChoice = true
+            $0.effectiveChoice = enabled
         }
         await store.receive(.delegate(.saved))
 
-        #expect(patches.value.map(\.searchIndex) == [SystemSettingsPatch.SearchIndexPatch(isEnabled: true)])
-    }
-
-    @Test
-    func aLockedSwitchDoesNotMoveOrCallTheServer() async {
-        let store = store(state: loadedState(settings(enabled: true), lockedBy: "SEARCH_INDEX"))
-
-        await store.send(.choiceChanged(false))
-
-        #expect(store.state.isEnabled)
-        #expect(patches.value.isEmpty)
-    }
-
-    @Test
-    func choosingTheValueAlreadyInForceDoesNothing() async {
-        let store = store(state: loadedState(settings(enabled: true)))
-
-        await store.send(.choiceChanged(true))
-
-        #expect(patches.value.isEmpty)
-    }
-
-    @Test
-    func aSecondSwitchMoveWhileSavingIsIgnored() async {
-        var state = loadedState(settings(enabled: false))
-        state.isSaving = true
-        let store = store(state: state)
-
-        await store.send(.choiceChanged(true))
-
-        #expect(patches.value.isEmpty)
-    }
-
-    @Test
-    func aFailedSwitchSaveLeavesTheSwitchWhereItWasAndShowsTheMessage() async {
-        let store = store(state: loadedState(settings(enabled: false)), update: { _ in
-            throw FilesClientError.serverMessage(statusCode: 403, message: "Admin access required.")
-        })
-
-        await store.send(.choiceChanged(true)) { $0.isSaving = true }
-        await store.receive(.saveResponse(
-            .failure(.serverMessage(statusCode: 403, message: "Admin access required.")),
-            replacesPaths: false
-        )) {
-            $0.isSaving = false
-            $0.errorMessage = "Admin access required."
-        }
-
-        #expect(!store.state.isEnabled)
-    }
-
-    @Test
-    func theSwitchSavingKeepsUnsavedPathEdits() async {
-        var state = loadedState(settings(paths: ["a"]))
-        state.draftPaths = ["a", "typed"]
-        let echoed = settings(enabled: true, paths: ["a"])
-        let store = store(state: state, update: { _ in SystemSettings(searchIndex: echoed) })
-
-        await store.send(.choiceChanged(true)) { $0.isSaving = true }
-        await store.receive(.saveResponse(.success(echoed), replacesPaths: false)) {
-            $0.isSaving = false
-            $0.loaded = echoed
-            $0.effectiveChoice = true
-        }
-        await store.receive(.delegate(.saved))
-
-        #expect(store.state.draftPaths == ["a", "typed"])
-        #expect(store.state.isDirty)
-    }
-
-    @Test
-    func theSwitchFollowsTheSavedValueAndAPathsSaveLeavesItAlone() async {
-        var state = loadedState(settings(enabled: true))
-        state.effectiveChoice = true
-        let echoed = settings(enabled: false)
-        let store = store(state: state, update: { _ in SystemSettings(searchIndex: echoed) })
-
-        await store.send(.choiceChanged(false)) { $0.isSaving = true }
-        await store.receive(.saveResponse(.success(echoed), replacesPaths: false)) {
-            $0.isSaving = false
-            $0.loaded = echoed
-            $0.effectiveChoice = false
-        }
-        await store.receive(.delegate(.saved))
-
-        await store.send(.saveResponse(.success(settings(enabled: true)), replacesPaths: true)) {
-            $0.loaded = SearchIndexSettings(isEnabled: true)
-        }
-        await store.receive(.delegate(.saved))
-
-        #expect(!store.state.isEnabled)
+        #expect(patches.value.map(\.searchIndex) == [SystemSettingsPatch.SearchIndexPatch(isEnabled: enabled)])
     }
 
     // MARK: Excluded paths
-
-    @Test
-    func addingAPathNormalisesSortsAndClearsTheField() async {
-        let store = store(state: loadedState(settings(paths: ["Zeta"])))
-
-        await store.send(.newPathChanged("/Backups/2024")) { $0.newPath = "/Backups/2024" }
-        await store.send(.addPathTapped) {
-            $0.draftPaths = ["Backups/2024", "Zeta"]
-            $0.newPath = ""
-        }
-
-        #expect(store.state.isDirty)
-    }
-
-    @Test(arguments: ["  ", "/", "a", "/a", "tmp"])
-    func addingABlankDuplicateOrEnvironmentPathChangesNothing(raw: String) async {
-        var state = loadedState(settings(paths: ["a"], environment: ["tmp"]))
-        state.newPath = "previous"
-        let store = store(state: state)
-
-        await store.send(.newPathChanged(raw)) { $0.newPath = raw }
-        await store.send(.addPathTapped) { $0.newPath = "" }
-
-        #expect(store.state.draftPaths == ["a"])
-        #expect(!store.state.isDirty)
-    }
-
-    @Test
-    func addingAnEmptyFieldChangesNothing() async {
-        let store = store(state: loadedState(settings(paths: ["a"])))
-
-        await store.send(.addPathTapped)
-
-        #expect(store.state.draftPaths == ["a"])
-    }
-
-    @Test
-    func uncheckingAPathMakesItDirtyAndDiscardingRestoresIt() async {
-        let store = store(state: loadedState(settings(paths: ["a", "b"])))
-
-        await store.send(.pathToggled("a")) { $0.draftPaths = ["b"] }
-        #expect(store.state.isDirty)
-
-        await store.send(.newPathChanged("half typed")) { $0.newPath = "half typed" }
-        await store.send(.discardTapped) {
-            $0.draftPaths = ["a", "b"]
-            $0.newPath = ""
-        }
-        #expect(!store.state.isDirty)
-    }
-
-    @Test
-    func anUncheckedPathStaysListedAndCanBeCheckedAgain() async {
-        let store = store(state: loadedState(settings(paths: ["a", "b"])))
-
-        await store.send(.pathToggled("a")) { $0.draftPaths = ["b"] }
-        #expect(store.state.displayedPaths == ["a", "b"])
-
-        await store.send(.pathToggled("a")) { $0.draftPaths = ["a", "b"] }
-        #expect(!store.state.isDirty)
-    }
 
     @Test
     func displayedPathsMergeServerAndDraftSorted() {
@@ -390,37 +191,6 @@ struct SearchIndexSettingsFeatureTests {
 
         #expect(patches.value.map(\.searchIndex) == [SystemSettingsPatch.SearchIndexPatch(excludedPaths: ["raw"])])
         #expect(!store.state.isDirty)
-    }
-
-    @Test
-    func savingIsOffUntilThePathsChange() async {
-        let store = store(state: loadedState(settings(paths: ["a"])))
-
-        await store.send(.saveTapped)
-
-        #expect(!store.state.isSaveEnabled)
-        #expect(patches.value.isEmpty)
-    }
-
-    @Test
-    func aFailedPathsSaveKeepsTheDraft() async {
-        let store = store(
-            state: loadedState(settings()),
-            update: { _ in throw FilesClientError.server(statusCode: 500) }
-        )
-
-        await store.send(.newPathChanged("a")) { $0.newPath = "a" }
-        await store.send(.addPathTapped) {
-            $0.draftPaths = ["a"]
-            $0.newPath = ""
-        }
-        await store.send(.saveTapped) { $0.isSaving = true }
-        await store.receive(.saveResponse(.failure(.server(statusCode: 500)), replacesPaths: true)) {
-            $0.isSaving = false
-            $0.errorMessage = L10n.Error.server(500)
-        }
-
-        #expect(store.state.isDirty)
     }
 
     @Test

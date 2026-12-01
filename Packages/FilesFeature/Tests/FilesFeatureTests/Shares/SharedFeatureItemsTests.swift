@@ -101,7 +101,7 @@ struct SharedFeatureItemsTests {
 
     @Test
     func theSamePathInAnotherSpaceStaysItsOwnItem() {
-        let personal = byMe("a", path: "Notes.md", space: "personal")
+        let personal = byMe("a", path: "Notes.md", space: TestPath.personalSpace)
         let volume = byMe("b", path: "Notes.md", space: "volume")
 
         #expect(state(byMe: [personal, volume]).items(for: .byMe).count == 2)

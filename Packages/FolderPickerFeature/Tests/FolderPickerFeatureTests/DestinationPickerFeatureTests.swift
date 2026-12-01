@@ -147,7 +147,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
         ) }
         #expect(store.state.canNavigateBack == true)
 
-        await store.send(.folderTapped(folder("Reports", path: TestFolder.documents))) {
+        await store.send(.folderTapped(folder(TestFolder.reports, path: TestFolder.documents))) {
             $0.directoryPath = Constants.documentsReports
             $0.navigationHistory = ["", TestFolder.documents]
             $0.phase = .loading

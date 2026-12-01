@@ -11,16 +11,15 @@ import TestUtils
 @MainActor
 struct TrashRestoreUndoTests {
     private enum Constants {
-        static let folder = "Files/Documents"
         static let restoredName = "notes (1).txt"
     }
 
     private let restored = TrashActionResult.Entry(
         key: "t3",
         status: .restored,
-        name: "notes.txt",
+        name: TestFile.notes,
         restoredName: Constants.restoredName,
-        path: Constants.folder,
+        path: TestPath.filesDocuments,
         isRenamed: true
     )
 
@@ -35,7 +34,7 @@ struct TrashRestoreUndoTests {
     }
 
     private var summary: String {
-        [L10n.Trash.restored(1), L10n.Trash.renamed("notes.txt", Constants.restoredName)].joined(separator: "\n")
+        [L10n.Trash.restored(1), L10n.Trash.renamed(TestFile.notes, Constants.restoredName)].joined(separator: "\n")
     }
 
     @Test("Undo moves what the restore brought back, under its new name, to the trash again")
@@ -55,7 +54,7 @@ struct TrashRestoreUndoTests {
             $0.phase = .idle
             $0.undoable = [FileItem(
                 name: Constants.restoredName,
-                path: Constants.folder,
+                path: TestPath.filesDocuments,
                 dateModified: .distantPast,
                 size: 0,
                 kind: ""
@@ -70,14 +69,14 @@ struct TrashRestoreUndoTests {
         }
         await store.receive(.delegate(.finished))
         #expect(sent.value.map(\.name) == [Constants.restoredName])
-        #expect(sent.value.map(\.path) == [Constants.folder])
+        #expect(sent.value.map(\.path) == [TestPath.filesDocuments])
     }
 
     @Test("A restore the server gave no folder for offers no Undo")
     func noFolderNoUndo() async {
         let store = store {
             $0.filesClient.restoreTrash = { _, _, _, _, _ in
-                TrashActionResult(items: [.init(key: "t3", status: .restored, name: "notes.txt")])
+                TrashActionResult(items: [.init(key: "t3", status: .restored, name: TestFile.notes)])
             }
         }
 

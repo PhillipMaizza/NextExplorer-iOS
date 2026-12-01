@@ -78,41 +78,54 @@ struct FileItemDecodingTests {
         #expect(item.id == "Volume")
     }
 
-    @Test("happy path: common video and audio kinds are streamable")
-    func commonVideoAndAudioKindsAreStreamable() {
-        for kind in ["mp4", "mov", "webm", "mp3", "m4a", "MP4"] {
-            let item = FileItem(name: "clip.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
-            #expect(item.isStreamableMedia, "expected \(kind) to be streamable")
-        }
+    @Test(
+        "happy path: common video and audio kinds are streamable",
+        arguments: [
+            TestKind.video, TestKind.mov, TestKind.webm, TestKind.mp3, TestKind.m4a, TestKind.video.uppercased(),
+        ]
+    )
+    func commonVideoAndAudioKindsAreStreamable(kind: String) {
+        let item = FileItem(name: "clip.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
+        #expect(item.isStreamableMedia)
     }
 
-    @Test("edge case: images, documents, and directories are not streamable")
-    func nonMediaKindsAreNotStreamable() {
-        for kind in ["jpg", "pdf", "txt", "directory"] {
-            let item = FileItem(name: "file", path: "", dateModified: MockDate.date, size: 0, kind: kind)
-            #expect(!item.isStreamableMedia, "expected \(kind) not to be streamable")
-        }
+    @Test(
+        "edge case: images, documents, and directories are not streamable",
+        arguments: [
+            TestKind.photo, TestKind.pdf, TestKind.text, FileItem.directoryKind,
+        ]
+    )
+    func nonMediaKindsAreNotStreamable(kind: String) {
+        let item = FileItem(name: "file", path: "", dateModified: MockDate.date, size: 0, kind: kind)
+        #expect(!item.isStreamableMedia)
     }
 
-    @Test("happy path: images, RAW photos, and PDFs preview via download")
-    func imagesRawAndPDFPreviewViaDownload() {
-        for kind in ["jpg", "png", "heic", "nef", "cr2", "pdf", "PDF"] {
-            let item = FileItem(name: "file.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
-            #expect(item.isPreviewableViaDownload, "expected \(kind) to be previewable via download")
-        }
+    @Test(
+        "happy path: images, RAW photos, and PDFs preview via download",
+        arguments: [
+            TestKind.photo, TestKind.png, TestKind.heic, TestKind.nef, TestKind.cr2, TestKind.pdf,
+            TestKind.pdf.uppercased(),
+        ]
+    )
+    func imagesRawAndPDFPreviewViaDownload(kind: String) {
+        let item = FileItem(name: "file.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
+        #expect(item.isPreviewableViaDownload)
     }
 
-    @Test("edge case: video, audio, text, and directories are not previewable via download")
-    func nonDownloadPreviewableKinds() {
-        for kind in ["mp4", "mp3", "txt", "directory"] {
-            let item = FileItem(name: "file", path: "", dateModified: MockDate.date, size: 0, kind: kind)
-            #expect(!item.isPreviewableViaDownload, "expected \(kind) not to be previewable via download")
-        }
+    @Test(
+        "edge case: video, audio, text, and directories are not previewable via download",
+        arguments: [
+            TestKind.video, TestKind.mp3, TestKind.text, FileItem.directoryKind,
+        ]
+    )
+    func nonDownloadPreviewableKinds(kind: String) {
+        let item = FileItem(name: "file", path: "", dateModified: MockDate.date, size: 0, kind: kind)
+        #expect(!item.isPreviewableViaDownload)
     }
 
     @Test("edge case: only RAW camera extensions report isRawImage, not regular images")
     func rawImageIsDistinctFromRegularImage() {
-        let raw = FileItem(name: "photo.nef", path: "", dateModified: MockDate.date, size: 0, kind: "nef")
+        let raw = FileItem(name: "photo.nef", path: "", dateModified: MockDate.date, size: 0, kind: TestKind.nef)
         let jpeg = FileItem(name: TestFile.photo, path: "", dateModified: MockDate.date, size: 0, kind: TestKind.photo)
         #expect(raw.isRawImage)
         #expect(!jpeg.isRawImage)
@@ -120,89 +133,99 @@ struct FileItemDecodingTests {
         #expect(!raw.isImage)
     }
 
-    @Test("happy path: common archive kinds report isArchive")
-    func commonArchiveKindsAreArchives() {
-        for kind in ["zip", "rar", "7z", "tar", "gz", "bz2", "xz", "tgz", "ZIP"] {
-            let item = FileItem(name: "bundle.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
-            #expect(item.isArchive, "expected \(kind) to be an archive")
-        }
-    }
-
-    @Test("edge case: images, documents, media, and directories are not archives")
-    func nonArchiveKindsAreNotArchives() {
-        for kind in ["jpg", "pdf", "txt", "mp4", "directory"] {
-            let item = FileItem(name: "file", path: "", dateModified: MockDate.date, size: 0, kind: kind)
-            #expect(!item.isArchive, "expected \(kind) not to be an archive")
-        }
-    }
-
-    @Test("happy path: media, images, PDFs, and ordinary text/code kinds are previewable")
-    func previewableKinds() {
-        for kind in ["mp4", "mp3", "jpg", "nef", "pdf", "txt", "md", "json", "swift"] {
-            let item = FileItem(name: "file", path: "", dateModified: MockDate.date, size: 0, kind: kind)
-            #expect(item.isPreviewable, "expected \(kind) to be previewable")
-        }
-    }
-
-    @Test("edge case: archives and known binary formats are not previewable")
-    func nonPreviewableKinds() {
-        for kind in ["zip", "exe", "dmg", "apk", "sqlite", "dll", "ttf", "psd"] {
-            let item = FileItem(name: "file", path: "", dateModified: MockDate.date, size: 0, kind: kind)
-            #expect(!item.isPreviewable, "expected \(kind) not to be previewable")
-        }
-    }
-
-    @Test("happy path: mp4/mov/m4v video and mp3/wav/aac/m4a/flac audio are natively playable")
-    func nativelyPlayableStreamableKinds() {
-        for kind in ["mp4", "mov", "m4v", "MP4", "mp3", "wav", "aac", "m4a", "flac"] {
-            let item = FileItem(name: "clip.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
-            #expect(item.isNativelyPlayable, "expected \(kind) to be natively playable")
-        }
-    }
-
-    @Test("edge case: containers/codecs AVFoundation can't decode report isNativelyPlayable false")
-    func nonNativelyPlayableStreamableKinds() {
-        for kind in ["webm", "mkv", "avi", "wmv", "flv", "mpg", "mpeg", "ogg", "opus", "wma", "jpg", "directory"] {
-            let item = FileItem(name: "clip.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
-            #expect(!item.isNativelyPlayable, "expected \(kind) not to be natively playable")
-        }
+    @Test(
+        "happy path: common archive kinds report isArchive",
+        arguments: [
+            TestKind.archive, TestKind.rar, TestKind.sevenZip, TestKind.tar, TestKind.gz, TestKind.bz2, TestKind.xz,
+            TestKind.tgz, TestKind.archive.uppercased(),
+        ]
+    )
+    func commonArchiveKindsAreArchives(kind: String) {
+        let item = FileItem(name: "bundle.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
+        #expect(item.isArchive)
     }
 
     @Test(
-        "happy path: previewable kinds (native and VLC media, downloadable, plain text, browsable archives) are never flagged unsupported"
+        "edge case: images, documents, media, and directories are not archives",
+        arguments: [
+            TestKind.photo, TestKind.pdf, TestKind.text, TestKind.video, FileItem.directoryKind,
+        ]
     )
-    func supportedKindsAreNotUnsupportedForPreview() {
-        // Includes the VLC only containers (mkv, webm, avi, ogg, wma): they play through
-        // VLCPlayerView, so they are previewable and must never report unsupported.
-        for kind in [
-            "mp4",
-            "mp3",
-            "mkv",
-            "webm",
-            "avi",
-            "ogg",
-            "wma",
-            "jpg",
-            "nef",
-            "pdf",
-            "doc",
-            "docx",
-            "txt",
-            "md",
-            "zip",
-            "rar",
-        ] {
-            let item = FileItem(name: "file.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
-            #expect(!item.isUnsupportedForPreview, "expected \(kind) not to be unsupported")
-        }
+    func nonArchiveKindsAreNotArchives(kind: String) {
+        let item = FileItem(name: "file", path: "", dateModified: MockDate.date, size: 0, kind: kind)
+        #expect(!item.isArchive)
     }
 
-    @Test("edge case: non-browsable archives and known binaries are unsupported")
-    func unsupportedKindsAreFlaggedUnsupportedForPreview() {
-        for kind in ["7z", "tar", "gz", "exe", "dmg", "ttf"] {
-            let item = FileItem(name: "file.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
-            #expect(item.isUnsupportedForPreview, "expected \(kind) to be unsupported")
-        }
+    @Test(
+        "happy path: media, images, PDFs, and ordinary text/code kinds are previewable",
+        arguments: [
+            TestKind.video, TestKind.mp3, TestKind.photo, TestKind.nef, TestKind.pdf, TestKind.text,
+            TestKind.markdown, TestKind.json, TestKind.swift,
+        ]
+    )
+    func previewableKinds(kind: String) {
+        let item = FileItem(name: "file", path: "", dateModified: MockDate.date, size: 0, kind: kind)
+        #expect(item.isPreviewable)
+    }
+
+    @Test(
+        "edge case: archives and known binary formats are not previewable",
+        arguments: [
+            TestKind.archive, TestKind.exe, TestKind.dmg, TestKind.apk, TestKind.sqlite, TestKind.dll, TestKind.ttf,
+            TestKind.psd,
+        ]
+    )
+    func nonPreviewableKinds(kind: String) {
+        let item = FileItem(name: "file", path: "", dateModified: MockDate.date, size: 0, kind: kind)
+        #expect(!item.isPreviewable)
+    }
+
+    @Test(
+        "happy path: mp4/mov/m4v video and mp3/wav/aac/m4a/flac audio are natively playable",
+        arguments: [
+            TestKind.video, TestKind.mov, TestKind.m4v, TestKind.video.uppercased(), TestKind.mp3, TestKind.wav,
+            TestKind.aac, TestKind.m4a, TestKind.flac,
+        ]
+    )
+    func nativelyPlayableStreamableKinds(kind: String) {
+        let item = FileItem(name: "clip.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
+        #expect(item.isNativelyPlayable)
+    }
+
+    @Test(
+        "edge case: containers/codecs AVFoundation can't decode report isNativelyPlayable false",
+        arguments: [
+            TestKind.webm, TestKind.mkv, TestKind.avi, TestKind.wmv, TestKind.flv, TestKind.mpg, TestKind.mpeg,
+            TestKind.ogg, TestKind.opus, TestKind.wma, TestKind.photo, FileItem.directoryKind,
+        ]
+    )
+    func nonNativelyPlayableStreamableKinds(kind: String) {
+        let item = FileItem(name: "clip.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
+        #expect(!item.isNativelyPlayable)
+    }
+
+    @Test(
+        "happy path: previewable kinds (native and VLC media, downloadable, plain text, browsable archives) are never flagged unsupported",
+        arguments: [
+            TestKind.video, TestKind.mp3, TestKind.mkv, TestKind.webm, TestKind.avi, TestKind.ogg, TestKind.wma,
+            TestKind.photo, TestKind.nef, TestKind.pdf, TestKind.doc, TestKind.word, TestKind.text,
+            TestKind.markdown, TestKind.archive, TestKind.rar,
+        ]
+    )
+    func supportedKindsAreNotUnsupportedForPreview(kind: String) {
+        let item = FileItem(name: "file.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
+        #expect(!item.isUnsupportedForPreview)
+    }
+
+    @Test(
+        "edge case: non-browsable archives and known binaries are unsupported",
+        arguments: [
+            TestKind.sevenZip, TestKind.tar, TestKind.gz, TestKind.exe, TestKind.dmg, TestKind.ttf,
+        ]
+    )
+    func unsupportedKindsAreFlaggedUnsupportedForPreview(kind: String) {
+        let item = FileItem(name: "file.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
+        #expect(item.isUnsupportedForPreview)
     }
 
     @Test(
@@ -219,43 +242,58 @@ struct FileItemDecodingTests {
         #expect(!item.isUnsupportedForPreview)
     }
 
-    @Test("happy path: only zip and rar report isBrowsableArchive")
-    func browsableArchiveKinds() {
-        for kind in ["zip", "rar", "ZIP", "RAR"] {
-            let item = FileItem(name: "bundle.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
-            #expect(item.isBrowsableArchive, "expected \(kind) to be a browsable archive")
-        }
+    @Test(
+        "happy path: only zip and rar report isBrowsableArchive",
+        arguments: [
+            TestKind.archive, TestKind.rar, TestKind.archive.uppercased(), TestKind.rar.uppercased(),
+        ]
+    )
+    func browsableArchiveKinds(kind: String) {
+        let item = FileItem(name: "bundle.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
+        #expect(item.isBrowsableArchive)
     }
 
-    @Test("edge case: other archive formats are not browsable client-side")
-    func nonBrowsableArchiveKinds() {
-        for kind in ["7z", "tar", "gz", "bz2", "xz", "tgz", "jpg", "directory"] {
-            let item = FileItem(name: "bundle.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
-            #expect(!item.isBrowsableArchive, "expected \(kind) not to be a browsable archive")
-        }
+    @Test(
+        "edge case: other archive formats are not browsable client-side",
+        arguments: [
+            TestKind.sevenZip, TestKind.tar, TestKind.gz, TestKind.bz2, TestKind.xz, TestKind.tgz, TestKind.photo,
+            FileItem.directoryKind,
+        ]
+    )
+    func nonBrowsableArchiveKinds(kind: String) {
+        let item = FileItem(name: "bundle.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
+        #expect(!item.isBrowsableArchive)
     }
 
-    @Test("happy path: office and rich document kinds report isOfficeDocument and are previewable via download")
-    func officeDocumentKinds() {
-        for kind in ["doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "rtf", "DOCX", "PPTX", "RTF"] {
-            let item = FileItem(name: "report.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
-            #expect(item.isOfficeDocument, "expected \(kind) to be an office document")
-            #expect(item.isPreviewableViaDownload, "expected \(kind) to be previewable via download")
-        }
+    @Test(
+        "happy path: office and rich document kinds report isOfficeDocument and are previewable via download",
+        arguments: [
+            TestKind.doc, TestKind.word, TestKind.xls, TestKind.xlsx, TestKind.ppt, TestKind.pptx, TestKind.odt,
+            TestKind.ods, TestKind.odp, TestKind.rtf, TestKind.word.uppercased(), TestKind.pptx.uppercased(),
+            TestKind.rtf.uppercased(),
+        ]
+    )
+    func officeDocumentKinds(kind: String) {
+        let item = FileItem(name: "report.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
+        #expect(item.isOfficeDocument)
+        #expect(item.isPreviewableViaDownload)
     }
 
-    @Test("edge case: plain text and other kinds are not office documents")
-    func nonOfficeDocumentKinds() {
-        for kind in ["txt", "pdf", "md", "csv", "directory"] {
-            let item = FileItem(name: "file", path: "", dateModified: MockDate.date, size: 0, kind: kind)
-            #expect(!item.isOfficeDocument, "expected \(kind) not to be an office document")
-        }
+    @Test(
+        "edge case: plain text and other kinds are not office documents",
+        arguments: [
+            TestKind.text, TestKind.pdf, TestKind.markdown, TestKind.csv, FileItem.directoryKind,
+        ]
+    )
+    func nonOfficeDocumentKinds(kind: String) {
+        let item = FileItem(name: "file", path: "", dateModified: MockDate.date, size: 0, kind: kind)
+        #expect(!item.isOfficeDocument)
     }
 
     @Test("error path: missing required field fails to decode")
     func missingRequiredFieldThrows() throws {
         let data = try CoreModelsFixture.fileItemMissingRequiredFields.data()
-        #expect(throws: (any Error).self) {
+        #expect(throws: DecodingError.self) {
             _ = try JSONDecoder().decode(FileItem.self, from: data)
         }
     }

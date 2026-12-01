@@ -64,7 +64,7 @@ struct MainTabNavigationTests: MainTabTestSupport {
             $0.browse.path[id: 0] = BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: TestPath.documentsReports,
-                title: "Reports"
+                title: TestFolder.reports
             )
             $0.recentFolders = [TestPath.documentsReports]
         }
@@ -112,7 +112,7 @@ struct MainTabNavigationTests: MainTabTestSupport {
             var reports = BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: TestPath.documentsReports,
-                title: "Reports"
+                title: TestFolder.reports
             )
             reports.reveal = .open(file)
             $0.browse.path[id: 0] = reports

@@ -261,7 +261,7 @@ extension FilesClientLiveTests {
 
             try expectRequest(.get, "/api/users/u1/volumes")
             #expect(volumes.map(\.id) == [Constants.volumeID, Constants.archiveVolumeID])
-            #expect(volumes.map(\.label) == [Constants.volumeLabel, "Archive"])
+            #expect(volumes.map(\.label) == [Constants.volumeLabel, TestFolder.archive])
             #expect(volumes.map(\.path) == [Constants.volumePath, "/srv/archive"])
             #expect(volumes.map(\.accessMode) == [.readwrite, .readonly])
             #expect(volumes[0].createdAt != nil)

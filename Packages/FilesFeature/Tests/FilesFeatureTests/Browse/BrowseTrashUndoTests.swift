@@ -11,18 +11,17 @@ import TestUtils
 @MainActor
 struct BrowseTrashUndoTests {
     private enum Constants {
-        static let folderPath = "Docs"
         static let firstTrashID = "t1"
         static let secondTrashID = "t2"
         static let restoredName = "vacation 2.jpg"
     }
 
-    private let photo = BrowseFixtures.file(TestFile.vacationPhoto, in: Constants.folderPath)
-    private let notes = BrowseFixtures.file(TestFile.aText, in: Constants.folderPath)
+    private let photo = BrowseFixtures.file(TestFile.vacationPhoto, in: TestFolder.docs)
+    private let notes = BrowseFixtures.file(TestFile.aText, in: TestFolder.docs)
 
     @Test("Undo after Move to Trash restores the item and selects it; Redo puts it back in the trash")
     func undoRestoresAndRedoTrashesAgain() async {
-        var state = BrowseFixtures.loadedState(Constants.folderPath, items: [photo, notes])
+        var state = BrowseFixtures.loadedState(TestFolder.docs, items: [photo, notes])
         state.deleteConfirmationItem = photo
         let restored = LockIsolated<[TrashTarget]>([])
         let deletes = LockIsolated<[Bool]>([])
@@ -97,7 +96,7 @@ struct BrowseTrashUndoTests {
 
     @Test("Undo that restores nothing says why and leaves nothing to redo")
     func undoThatRestoresNothingSaysWhy() async {
-        var state = BrowseFixtures.loadedState(Constants.folderPath, items: [notes])
+        var state = BrowseFixtures.loadedState(TestFolder.docs, items: [notes])
         state.$undoStack
             .withLock { $0 = [FileUndoEntry(.trashed([.init(item: photo, trashID: Constants.firstTrashID)]))] }
         let store = BrowseFixtures.store(state) {
@@ -120,7 +119,7 @@ struct BrowseTrashUndoTests {
 
     @Test("A permanent delete leaves nothing to undo")
     func permanentDeleteRecordsNoUndo() async {
-        var state = BrowseFixtures.loadedState(Constants.folderPath, items: [photo])
+        var state = BrowseFixtures.loadedState(TestFolder.docs, items: [photo])
         state.deleteConfirmationItem = photo
         let store = BrowseFixtures.store(state) {
             $0.directoryCacheStore = .inMemory()

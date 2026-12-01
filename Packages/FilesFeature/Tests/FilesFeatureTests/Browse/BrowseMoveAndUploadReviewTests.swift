@@ -183,7 +183,7 @@ struct BrowseMoveAndUploadReviewTests {
                 items: [incoming], destination: TestFolder.archive, operation: .move, shouldClearClipboard: false
             )
         }
-        await receiveMoveToArchive(store, moved: ["a.txt"], message: L10n.Browse.transferMoved(1), gate: gate)
+        await receiveMoveToArchive(store, moved: [TestFile.aText], message: L10n.Browse.transferMoved(1), gate: gate)
         #expect(events.value == ["list Archive", "move [\"Inbox/a.txt\"] to Archive"])
     }
 
@@ -215,13 +215,13 @@ struct BrowseMoveAndUploadReviewTests {
                 items: [incoming], destination: TestFolder.archive, operation: .move, shouldClearClipboard: false
             )
         }
-        await receiveMoveToArchive(store, moved: ["a.txt"], message: L10n.Browse.transferMoved(1), gate: gate)
+        await receiveMoveToArchive(store, moved: [TestFile.aText], message: L10n.Browse.transferMoved(1), gate: gate)
     }
 
     @Test("The move message reports how many items the server skipped")
     func moveViaPickerSuccessMessageReportsSkippedItems() async {
         let second = BrowseFixtures.file(TestFile.bText, in: TestFolder.inbox)
-        let third = BrowseFixtures.file("c.txt", in: TestFolder.inbox)
+        let third = BrowseFixtures.file(TestFile.cText, in: TestFolder.inbox)
         var state = makeState()
         state.destinationPicker = DestinationPickerFeature.State(
             serverURL: BrowseTestSupport.serverURL,
@@ -251,7 +251,7 @@ struct BrowseMoveAndUploadReviewTests {
         }
         await receiveMoveToArchive(
             store,
-            moved: ["a.txt", "b.txt"],
+            moved: [TestFile.aText, TestFile.bText],
             message: L10n.Browse.transferMovedWithSkipped(2, 1),
             gate: gate
         )

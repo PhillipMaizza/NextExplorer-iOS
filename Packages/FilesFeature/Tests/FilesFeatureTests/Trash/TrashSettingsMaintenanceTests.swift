@@ -124,16 +124,16 @@ struct TrashSettingsMaintenanceTests: TrashSettingsTestSupport {
     }
 
     @Test(arguments: [
-        JournalCase(kind: "evicted", text: L10n.TrashSettings.eventEvicted("a.txt")),
-        JournalCase(kind: "adopted", text: L10n.TrashSettings.eventAdopted("a.txt")),
-        JournalCase(kind: "lost", text: L10n.TrashSettings.eventLost("a.txt")),
-        JournalCase(kind: "failed", text: L10n.TrashSettings.eventFailed("a.txt")),
+        JournalCase(kind: "evicted", text: L10n.TrashSettings.eventEvicted(TestFile.aText)),
+        JournalCase(kind: "adopted", text: L10n.TrashSettings.eventAdopted(TestFile.aText)),
+        JournalCase(kind: "lost", text: L10n.TrashSettings.eventLost(TestFile.aText)),
+        JournalCase(kind: "failed", text: L10n.TrashSettings.eventFailed(TestFile.aText)),
         JournalCase(kind: "breaker", text: L10n.TrashSettings.eventBreaker),
-        JournalCase(kind: "forgotten", text: L10n.TrashSettings.eventForgotten("a.txt")),
-        JournalCase(kind: "version-evicted", text: L10n.TrashSettings.eventVersionEvicted("a.txt")),
+        JournalCase(kind: "forgotten", text: L10n.TrashSettings.eventForgotten(TestFile.aText)),
+        JournalCase(kind: "version-evicted", text: L10n.TrashSettings.eventVersionEvicted(TestFile.aText)),
         JournalCase(kind: "version-failed", text: L10n.TrashSettings.eventVersionFailed),
         JournalCase(kind: "version-lost", text: L10n.TrashSettings.eventVersionLost),
-        JournalCase(kind: "version-too-large", text: L10n.TrashSettings.eventVersionTooLarge("a.txt")),
+        JournalCase(kind: "version-too-large", text: L10n.TrashSettings.eventVersionTooLarge(TestFile.aText)),
         JournalCase(kind: "versions-breaker", text: L10n.TrashSettings.eventVersionsBreaker),
     ])
     func eachJournalKindHasItsOwnWording(_ testCase: JournalCase) {

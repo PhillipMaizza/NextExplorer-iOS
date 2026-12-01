@@ -22,10 +22,10 @@ struct TrashRowTextTests {
     func subtitleOrder() throws {
         let item = TrashItem(
             id: "t1",
-            name: "a.txt",
+            name: TestFile.aText,
             expiresAt: MockDate.date.addingTimeInterval(2 * Constants.day),
             deletedBy: .init(label: "Ada", isYou: false),
-            location: .init(isPersonal: false, name: "Media", parent: "2025"),
+            location: .init(isPersonal: false, name: TestFolder.media, parent: "2025"),
             isAvailable: false,
             shareCount: 1
         )
@@ -64,7 +64,7 @@ struct TrashRowTextTests {
     func ownFolderDeletedBySomeoneElse() {
         let item = TrashItem(
             id: "shared",
-            name: "notes.txt",
+            name: TestFile.notes,
             deletedBy: .init(label: "Ada", isYou: false),
             location: .init(isPersonal: true, name: "me", parent: "Shared Folder"),
             openPath: "\(PersonalSpace.rootPath)/Shared Folder"
@@ -78,9 +78,9 @@ struct TrashRowTextTests {
         #expect(TrashRowText.location(TrashItem(
             id: "b",
             name: "b",
-            location: .init(isPersonal: false, name: "Media", parent: "")
+            location: .init(isPersonal: false, name: TestFolder.media, parent: "")
         ))
-            == "Media")
+            == TestFolder.media)
         #expect(TrashRowText.location(TrashItem(id: "c", name: "c")) == L10n.Trash.locationUnknown)
     }
 

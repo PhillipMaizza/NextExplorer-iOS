@@ -1,6 +1,7 @@
 @testable import DesignSystem
 import Localization
 import Testing
+import TestUtils
 
 struct PersonalSpaceTrailTests {
     @Test("A received share's code never shows: its root reads as Shared with Me")
@@ -11,7 +12,7 @@ struct PersonalSpaceTrailTests {
 
     @Test("The personal space still reads as My Files")
     func personalSpace() {
-        #expect(PersonalSpace.folderTitle("personal") == L10n.Browse.myFiles)
+        #expect(PersonalSpace.folderTitle(TestPath.personalSpace) == L10n.Browse.myFiles)
         #expect(PersonalSpace.trail("personal/Docs") == PathTrail.text("\(L10n.Browse.myFiles)/Docs"))
     }
 }

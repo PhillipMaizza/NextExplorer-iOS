@@ -13,8 +13,6 @@ import TestUtils
 @MainActor
 struct BrowseSavedSearchTests {
     private enum Constants {
-        static let trips = "Trips"
-        static let tripsPath = "Docs/Trips"
         static let deepPhoto = "vacation-plan.pdf"
         static let unopened = "Unopened"
         static let unopenedPath = "Docs/Unopened"
@@ -23,16 +21,16 @@ struct BrowseSavedSearchTests {
     }
 
     private let photo = BrowseFixtures.file(TestFile.vacationPhoto, in: TestFolder.docs)
-    private let trips = BrowseFixtures.folder(Constants.trips, in: TestFolder.docs)
+    private let trips = BrowseFixtures.folder(TestFolder.trips, in: TestFolder.docs)
     private let unopened = BrowseFixtures.folder(Constants.unopened, in: TestFolder.docs)
-    private let deepPhoto = BrowseFixtures.file(Constants.deepPhoto, in: Constants.tripsPath)
+    private let deepPhoto = BrowseFixtures.file(Constants.deepPhoto, in: TestPath.docsTrips)
 
     private var photoMatch: SearchResultItem {
         SearchResultItem(name: TestFile.vacationPhoto, path: TestFolder.docs, kind: SearchResultItem.fileKind)
     }
 
     private var deepMatch: SearchResultItem {
-        SearchResultItem(name: Constants.deepPhoto, path: Constants.tripsPath, kind: SearchResultItem.fileKind)
+        SearchResultItem(name: Constants.deepPhoto, path: TestPath.docsTrips, kind: SearchResultItem.fileKind)
     }
 
     /// `Docs` and `Docs/Trips` saved on the device; `Docs/Unopened` was never opened.
@@ -48,8 +46,8 @@ struct BrowseSavedSearchTests {
         )
         cache.write(
             serverURL: BrowseTestSupport.serverURL,
-            path: Constants.tripsPath,
-            result: BrowseResult(items: [deepPhoto], access: access, path: Constants.tripsPath),
+            path: TestPath.docsTrips,
+            result: BrowseResult(items: [deepPhoto], access: access, path: TestPath.docsTrips),
             etag: nil,
             fetchedAt: MockDate.date
         )
@@ -88,7 +86,7 @@ struct BrowseSavedSearchTests {
         let listings = [
             "": [BrowseFixtures.folder(TestFolder.docs)],
             TestFolder.docs: [trips, unopened, photo],
-            Constants.tripsPath: [deepPhoto],
+            TestPath.docsTrips: [deepPhoto],
         ]
         let reads = LockIsolated<[String]>([])
         let read: (String) -> [FileItem]? = { path in
@@ -98,7 +96,7 @@ struct BrowseSavedSearchTests {
 
         let items = BrowseFeature.savedItems(under: [TestFolder.docs], folderLimit: 10, itemLimit: 10, read: read)
         #expect(Set(items.map(\.id)) == Set([trips.id, unopened.id, photo.id, deepPhoto.id]))
-        #expect(reads.value == [TestFolder.docs, Constants.tripsPath, Constants.unopenedPath])
+        #expect(reads.value == [TestFolder.docs, TestPath.docsTrips, Constants.unopenedPath])
 
         reads.setValue([])
         #expect(BrowseFeature.savedItems(under: [""], folderLimit: 2, itemLimit: 10, read: read).count == 4)
@@ -138,7 +136,7 @@ struct BrowseSavedSearchTests {
             path: TestFolder.docs, items: [photo, trips, unopened], access: access, fetchedAt: MockDate.date
         ))
         offline.saveListing(CachedDirectory(
-            path: Constants.tripsPath, items: [deepPhoto], access: access, fetchedAt: MockDate.date
+            path: TestPath.docsTrips, items: [deepPhoto], access: access, fetchedAt: MockDate.date
         ))
         let store = BrowseFixtures.store(docsState()) {
             $0.directoryCacheStore = DirectoryCacheStore.inMemory()

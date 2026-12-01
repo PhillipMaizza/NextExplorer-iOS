@@ -11,9 +11,7 @@ import TestUtils
 @Suite("Cache file names")
 struct CacheFileNameTests {
     private enum Fixture {
-        static let account = TestAccountID.alice
         static let server = URL(fileURLWithPath: "/")
-        static let path = TestPath.docsLowercase
         static let fetchedAt = MockDate.date.addingTimeInterval(1000)
         static let rootPrefix = "cache-file-names-"
         static let pinnedScopePrefix = "pinned-scope-"
@@ -43,12 +41,12 @@ struct CacheFileNameTests {
                 canShare: false,
                 canDownload: true
             ),
-            path: Fixture.path
+            path: TestPath.docsLowercase
         )
-        DirectoryCacheStore.onDisk(rootDirectory: root).bound(to: Fixture.account)
+        DirectoryCacheStore.onDisk(rootDirectory: root).bound(to: TestAccountID.alice)
             .write(
                 serverURL: Fixture.server,
-                path: Fixture.path,
+                path: TestPath.docsLowercase,
                 result: result,
                 etag: nil,
                 fetchedAt: Fixture.fetchedAt
@@ -58,14 +56,14 @@ struct CacheFileNameTests {
 
         #expect(written.count == 1)
         #expect(written.allSatisfy(CacheAccountScope.hasAccountPrefix))
-        #expect(written.allSatisfy { $0.hasPrefix(CacheAccountScope.namePrefix(for: Fixture.account)) })
+        #expect(written.allSatisfy { $0.hasPrefix(CacheAccountScope.namePrefix(for: TestAccountID.alice)) })
     }
 
     @Test("list cache files carry the account prefix and live where the cleanup looks")
     func listCacheNames() throws {
         let root = makeRoot()
         defer { try? FileManager.default.removeItem(at: root) }
-        let store = JSONCacheStore.onDisk(rootDirectory: root).bound(to: Fixture.account)
+        let store = JSONCacheStore.onDisk(rootDirectory: root).bound(to: TestAccountID.alice)
         store.write(key: TestCacheKey.favorites, data: Fixture.payload)
         // A read waits for the queued write.
         #expect(store.read(key: TestCacheKey.favorites)?.data == Fixture.payload)
@@ -74,7 +72,7 @@ struct CacheFileNameTests {
 
         #expect(written.count == 1)
         #expect(written.allSatisfy(CacheAccountScope.hasAccountPrefix))
-        #expect(written.allSatisfy { $0.hasPrefix(CacheAccountScope.namePrefix(for: Fixture.account)) })
+        #expect(written.allSatisfy { $0.hasPrefix(CacheAccountScope.namePrefix(for: TestAccountID.alice)) })
     }
 
     @Test(
@@ -84,16 +82,16 @@ struct CacheFileNameTests {
     func previewSlotNames(namespace: String) {
         let item = FileItem(
             name: TestFile.aText,
-            path: Fixture.path,
+            path: TestPath.docsLowercase,
             dateModified: Fixture.fetchedAt,
             size: 1,
             kind: TestKind.text
         )
 
-        let slot = FilesService.previewCacheDirectory(for: item, namespace: namespace, scope: Fixture.account)
+        let slot = FilesService.previewCacheDirectory(for: item, namespace: namespace, scope: TestAccountID.alice)
 
         #expect(CacheAccountScope.hasAccountPrefix(slot.lastPathComponent))
-        #expect(slot.lastPathComponent.hasPrefix(CacheAccountScope.namePrefix(for: Fixture.account)))
+        #expect(slot.lastPathComponent.hasPrefix(CacheAccountScope.namePrefix(for: TestAccountID.alice)))
         #expect(slot.deletingLastPathComponent().lastPathComponent == namespace)
     }
 
@@ -128,7 +126,7 @@ struct CacheFileNameTests {
             store.removeAccount(scopeA)
             store.removeAccount(scopeB)
         }
-        let root = OfflinePinnedRoot(path: Fixture.path, isDirectory: true)
+        let root = OfflinePinnedRoot(path: TestPath.docsLowercase, isDirectory: true)
 
         store.pinned(to: scopeA).setPinnedRoots([root])
 
@@ -143,7 +141,7 @@ struct CacheFileNameTests {
         defer { store.removeAccount(scope) }
         let item = FileItem(
             name: TestFile.aText,
-            path: Fixture.path,
+            path: TestPath.docsLowercase,
             dateModified: Fixture.fetchedAt,
             size: 3,
             kind: TestKind.text
@@ -155,7 +153,7 @@ struct CacheFileNameTests {
         let pinned = store.pinned(to: scope)
 
         #expect(pinned.localFileSize(item.id) == 3)
-        #expect(pinned.localFileSize("\(Fixture.path)/other.txt") == nil)
+        #expect(pinned.localFileSize("\(TestPath.docsLowercase)/other.txt") == nil)
         #expect(store.pinned(to: "\(scope)-other").localFileSize(item.id) == nil)
     }
 
@@ -165,7 +163,13 @@ struct CacheFileNameTests {
     func liveClientHonorsThePinnedScope() async throws {
         let scope = "\(Fixture.pinnedScopePrefix)\(TestID.name())"
         defer { OfflineCache.removeScope(scope) }
-        let item = FileItem(name: "a.bin", path: Fixture.path, dateModified: Fixture.fetchedAt, size: 1, kind: "bin")
+        let item = FileItem(
+            name: "a.bin",
+            path: TestPath.docsLowercase,
+            dateModified: Fixture.fetchedAt,
+            size: 1,
+            kind: "bin"
+        )
         let source = FileManager.default.temporaryDirectory
             .appendingPathComponent("\(Fixture.rootPrefix)\(TestID.name())")
         try Fixture.payload.write(to: source)

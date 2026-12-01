@@ -59,7 +59,7 @@ import TestUtils
 
             await store
                 .send(.previewHost(.presented(.deleteResponse(.success(BrowseFeature
-                        .DeleteResult(removedIDs: ["Docs/a.txt"]))))))
+                        .DeleteResult(removedIDs: [TestPath.docsAText]))))))
                 {
                     $0.previewHost = nil
                 }
@@ -80,7 +80,7 @@ import TestUtils
             }
 
             await store.send(.previewHost(.presented(.renameResponse(.success(BrowseFeature.RenameResult(
-                originalID: "Docs/a.txt",
+                originalID: TestPath.docsAText,
                 renamed: renamed
             )))))) {
                 $0.previewHost?.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(
@@ -156,7 +156,7 @@ import TestUtils
 
         @Test("Syntax highlighting stays the same once its queries are cached")
         func syntaxHighlightingStaysTheSameOnceItsQueriesAreCached() throws {
-            let language = try #require(MacSyntaxLanguage.forKind("json"))
+            let language = try #require(MacSyntaxLanguage.forKind(TestKind.json))
             let sample = try FilesFeatureFixture.highlighterSample.string()
             let first = MacSyntaxHighlighter.spans(for: sample, language: language)
             let second = MacSyntaxHighlighter.spans(for: sample, language: language)

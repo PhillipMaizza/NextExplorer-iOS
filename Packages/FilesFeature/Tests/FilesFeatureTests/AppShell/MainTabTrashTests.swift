@@ -10,7 +10,7 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct MainTabTrashTests: MainTabTestSupport {
-    private nonisolated static let item = TrashItem(id: "t1", name: "a.txt")
+    private nonisolated static let item = TrashItem(id: "t1", name: TestFile.aText)
 
     @Test("Returning to a trash already shown reads it again; one never opened waits for its screen")
     func returningRefreshesALoadedTrash() async {

@@ -51,19 +51,19 @@ struct TrashSortAndSelectionTests {
             name: "d.txt",
             expiresAt: Constants.later,
             deletedBy: TrashItem.DeletedBy(label: "Zoe", isYou: false),
-            location: TrashItem.Location(isPersonal: false, name: "Documents", parent: "")
+            location: TrashItem.Location(isPersonal: false, name: TestFolder.documents, parent: "")
         )
         let photos = TrashItem(
             id: "p",
             name: "p.txt",
             expiresAt: Constants.earlier,
             deletedBy: TrashItem.DeletedBy(label: "Ada", isYou: false),
-            location: TrashItem.Location(isPersonal: false, name: "Photos", parent: "")
+            location: TrashItem.Location(isPersonal: false, name: TestFolder.photos, parent: "")
         )
         let offline = TrashItem(
             id: "a",
-            name: "a.txt",
-            location: TrashItem.Location(isPersonal: false, name: "Archive", parent: ""),
+            name: TestFile.aText,
+            location: TrashItem.Location(isPersonal: false, name: TestFolder.archive, parent: ""),
             isAvailable: false
         )
         state.items = IdentifiedArray(uniqueElements: [photos, documents])

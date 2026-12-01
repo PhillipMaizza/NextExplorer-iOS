@@ -66,7 +66,11 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
     @Test
     func cancellingAJobWhileOthersStillRunDoesNotAnnounceTheQueueFinished() async {
         let store = makeStore(
-            state([job(TestFile.aText, 0, .completed), job(TestFile.bText, 1, .uploading), job("c.txt", 2, .queued)]),
+            state([
+                job(TestFile.aText, 0, .completed),
+                job(TestFile.bText, 1, .uploading),
+                job(TestFile.cText, 2, .queued),
+            ]),
             upload: { _, _ in
                 try await suspendUntilCancelled()
                 throw CancellationError()
@@ -85,7 +89,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
     @Test
     func cancelAllWithFinishedFilesReportsThemToTheParent() async {
         let store = makeStore(state([
-            job(TestFile.aText, 0, .completed), job(TestFile.bText, 1, .uploading), job("c.txt", 2, .queued),
+            job(TestFile.aText, 0, .completed), job(TestFile.bText, 1, .uploading), job(TestFile.cText, 2, .queued),
         ], isSheetPresented: true))
 
         await store.send(.cancelAllTapped) {
@@ -96,7 +100,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
             summary(uploaded: 1, failed: 0, lastDestination: TestFolder.inbox, changedPaths: [TestFolder.inbox])
         )))
         await store.finish()
-        #expect(Set(discarded.value) == [fileURL(TestFile.aText), fileURL(TestFile.bText), fileURL("c.txt")])
+        #expect(Set(discarded.value) == [fileURL(TestFile.aText), fileURL(TestFile.bText), fileURL(TestFile.cText)])
     }
 
     @Test

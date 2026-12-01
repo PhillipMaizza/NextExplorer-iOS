@@ -190,7 +190,7 @@ extension AppSuites {
                     path: TestFolder.files,
                     dateModified: MockDate.date,
                     size: 10,
-                    kind: "jpg"
+                    kind: TestKind.photo
                 )
                 let job = DownloadQueueFeature.DownloadJob(id: UUID(0), item: item, status: .queued)
                 let store = makeStore(signedIn(AppFixtures.serverA, AppFixtures.userA)) {

@@ -77,7 +77,7 @@ import TestUtils
                 path: TestFolder.docs,
                 dateModified: MockDate.date,
                 size: 0,
-                kind: Constants.zip
+                kind: TestKind.archive
             )
 
             await store.send(.bulkDownloadTapped) {
@@ -154,7 +154,7 @@ import TestUtils
                 path: TestFolder.docs,
                 dateModified: MockDate.date,
                 size: 0,
-                kind: Constants.zip
+                kind: TestKind.archive
             )
 
             let saved = try await MacDownloadSaving.save(
@@ -171,7 +171,6 @@ import TestUtils
     }
 
     private enum Constants {
-        static let zip = "zip"
         static let zipBytes = "PK"
     }
 #endif

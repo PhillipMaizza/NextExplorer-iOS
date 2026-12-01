@@ -45,7 +45,7 @@ extension FilesClientLiveTests {
 
             let text = try await makeClient().fetchTrashText(serverURL, Constants.itemID, "")
 
-            #expect(text == TrashText(name: "notes.txt", content: "hello"))
+            #expect(text == TrashText(name: TestFile.notes, content: "hello"))
             let url = try #require(StubURLProtocol.capturedRequest?.url?.absoluteString)
             #expect(url.hasSuffix("/api/trash/items/t1/text?path="))
         }

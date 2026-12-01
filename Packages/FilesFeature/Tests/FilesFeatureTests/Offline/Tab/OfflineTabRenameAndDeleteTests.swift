@@ -14,7 +14,6 @@ struct OfflineTabRenameAndDeleteTests {
         static let oldName = "old.pdf"
         static let newName = "new.pdf"
         static let folderPath = "/tmp/Downloads/"
-        static let scope = TestAccountID.alice
     }
 
     private func download(_ name: String) -> LocalDownload {
@@ -51,7 +50,7 @@ struct OfflineTabRenameAndDeleteTests {
         let renames = LockIsolated<[String]>([])
         let listedScopes = LockIsolated<[String]>([])
         let initial = state(downloads: [item], renameItem: item)
-        initial.$downloadScope.withLock { $0 = Constants.scope }
+        initial.$downloadScope.withLock { $0 = TestAccountID.alice }
         let store = TestStore(initialState: initial) {
             OfflineTabFeature()
         } withDependencies: {
@@ -72,7 +71,7 @@ struct OfflineTabRenameAndDeleteTests {
         }
 
         #expect(renames.value == ["\(Constants.oldName)>\(Constants.newName)"])
-        #expect(listedScopes.value == [Constants.scope])
+        #expect(listedScopes.value == [TestAccountID.alice])
     }
 
     @Test(arguments: ["", "   \n", Constants.oldName, "  \(Constants.oldName) "])

@@ -55,8 +55,15 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
         await store.receive(\.navigateToDirectory) { $0.forwardStack = [$0.path.removeLast()] }
     }
 
-    @Test
-    func favoritesChangedFromAPushedScreenBubblesUpAsADelegate() async {
+    @Test("A pushed screen's favorites, downloads and Shared requests bubble up as delegates", arguments: [
+        (BrowseFeature.Action.Delegate.favoritesChanged, FavoritesFeature.Action.Delegate.favoritesChanged),
+        (.openDownloadsTapped, .openDownloadsTapped),
+        (.goToSharedTab, .goToSharedTab),
+    ])
+    func aPushedScreensRequestBubblesUpAsADelegate(
+        pushed: BrowseFeature.Action.Delegate,
+        delegate: FavoritesFeature.Action.Delegate
+    ) async {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.path.append(BrowseFeature.State(
             serverURL: serverURL,
@@ -68,42 +75,8 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
             FavoritesFeature()
         }
 
-        await store.send(.path(.element(id: 0, action: .delegate(.favoritesChanged))))
-        await store.receive(.delegate(.favoritesChanged))
-    }
-
-    @Test
-    func openDownloadsTappedFromAPushedScreenBubblesUpAsADelegate() async {
-        var state = FavoritesFeature.State(serverURL: serverURL)
-        state.path.append(BrowseFeature.State(
-            serverURL: serverURL,
-            directoryPath: TestFolder.photos,
-            title: TestFolder.photos
-        ))
-
-        let store = TestStore(initialState: state) {
-            FavoritesFeature()
-        }
-
-        await store.send(.path(.element(id: 0, action: .delegate(.openDownloadsTapped))))
-        await store.receive(.delegate(.openDownloadsTapped))
-    }
-
-    @Test
-    func goToSharedTabFromAPushedScreenBubblesUpAsADelegate() async {
-        var state = FavoritesFeature.State(serverURL: serverURL)
-        state.path.append(BrowseFeature.State(
-            serverURL: serverURL,
-            directoryPath: TestFolder.photos,
-            title: TestFolder.photos
-        ))
-
-        let store = TestStore(initialState: state) {
-            FavoritesFeature()
-        }
-
-        await store.send(.path(.element(id: 0, action: .delegate(.goToSharedTab))))
-        await store.receive(.delegate(.goToSharedTab))
+        await store.send(.path(.element(id: 0, action: .delegate(pushed))))
+        await store.receive(.delegate(delegate))
     }
 
     @Test

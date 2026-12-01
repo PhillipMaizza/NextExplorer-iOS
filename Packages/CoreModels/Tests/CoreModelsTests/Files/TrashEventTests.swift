@@ -14,6 +14,11 @@ struct TrashEventTests {
     @Test("a text id is kept as is together with the item name and timestamp text")
     func textIdIsKept() throws {
         let event = try CoreModelsFixture.trashAdminEventStringId.decode(TrashEvent.self)
-        #expect(event == TrashEvent(id: "evt-9", kind: "purged", itemName: "a.txt", createdAt: "2023-11-14T22:13:20Z"))
+        #expect(event == TrashEvent(
+            id: "evt-9",
+            kind: "purged",
+            itemName: TestFile.aText,
+            createdAt: "2023-11-14T22:13:20Z"
+        ))
     }
 }

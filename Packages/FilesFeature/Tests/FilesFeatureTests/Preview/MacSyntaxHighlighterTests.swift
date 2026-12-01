@@ -2,12 +2,13 @@
     @testable import FilesFeature
     import Foundation
     import Testing
+    import TestUtils
 
     struct MacSyntaxHighlighterTests {
         @Test
         func swiftSourceGetsKeywordAndStringSpans() throws {
             let source = "let greeting = \"hi\""
-            let language = try #require(MacSyntaxLanguage.forKind("swift"))
+            let language = try #require(MacSyntaxLanguage.forKind(TestKind.swift))
 
             let spans = MacSyntaxHighlighter.spans(for: source, language: language)
             let text = source as NSString
@@ -30,7 +31,7 @@
 
         @Test
         func oversizedDocumentsAreNotParsed() throws {
-            let language = try #require(MacSyntaxLanguage.forKind("json"))
+            let language = try #require(MacSyntaxLanguage.forKind(TestKind.json))
             let huge = String(repeating: "1", count: MacSyntaxHighlighter.maxHighlightedLength + 1)
             #expect(MacSyntaxHighlighter.spans(for: huge, language: language).isEmpty)
         }

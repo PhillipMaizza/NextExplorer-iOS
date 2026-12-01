@@ -76,7 +76,7 @@ import TestUtils
                     try await transfer.wait()
                     return TransferResult(
                         destination: destination,
-                        items: [.init(from: "Other/a.txt", to: "Docs/a.txt")]
+                        items: [.init(from: "Other/a.txt", to: TestPath.docsAText)]
                     )
                 }
             }
@@ -103,7 +103,7 @@ import TestUtils
                 $0.$undoStack.withLock {
                     $0 = [FileUndoEntry(.moved([FileUndoEntry.MovedItem(item: moved, originalParent: "Other")]))]
                 }
-                $0.awaitedArrivalIDs = ["Docs/a.txt"]
+                $0.awaitedArrivalIDs = [TestPath.docsAText]
                 $0.arrivalChecksLeft = 3
             }
             await store.receive(.delegate(.directoryContentsChanged))

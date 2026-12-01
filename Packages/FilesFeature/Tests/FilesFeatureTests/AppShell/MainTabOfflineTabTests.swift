@@ -66,7 +66,7 @@ struct MainTabOfflineTabTests: MainTabTestSupport {
         path: TestFolder.files,
         dateModified: MockDate.date,
         size: 1,
-        kind: "mkv"
+        kind: TestKind.mkv
     )
 
     #if os(macOS)

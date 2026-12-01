@@ -13,7 +13,13 @@ extension FilesClientLiveTests {
         }
 
         private var archive: FileItem {
-            FileItem(name: TestFile.archive, path: TestFolder.files, dateModified: MockDate.date, size: 0, kind: "zip")
+            FileItem(
+                name: TestFile.archive,
+                path: TestFolder.files,
+                dateModified: MockDate.date,
+                size: 0,
+                kind: TestKind.archive
+            )
         }
 
         @Test

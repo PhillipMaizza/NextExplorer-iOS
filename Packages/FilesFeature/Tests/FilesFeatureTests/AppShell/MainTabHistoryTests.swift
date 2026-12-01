@@ -144,7 +144,7 @@ struct MainTabHistoryTests {
         state.selectedTab = .trash
         #expect(!state.canGoBack)
 
-        let deleted = TrashItem(id: "t2", name: "Photos", isDirectory: true)
+        let deleted = TrashItem(id: "t2", name: TestFolder.photos, isDirectory: true)
         state.trash.folder = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: deleted)
         #expect(state.canGoBack)
         #expect(state.canGoUp)

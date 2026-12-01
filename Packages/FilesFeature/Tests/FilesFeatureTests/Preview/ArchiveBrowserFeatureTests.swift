@@ -16,7 +16,7 @@ struct ArchiveBrowserFeatureTests {
         path: TestFolder.files,
         dateModified: MockDate.date,
         size: 0,
-        kind: "zip"
+        kind: TestKind.archive
     )
     private let photos = ArchiveListingEntry(
         path: TestFolder.photos,

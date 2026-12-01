@@ -120,7 +120,7 @@ struct BrowseFileOperationsTests {
     @Test("A created folder is appended to the listing, written through to the cache, and recorded for undo")
     func newFolderConfirmedAppendsTheCreatedFolderOnSuccess() async {
         let existing = BrowseFixtures.file("old.txt", in: TestFolder.docs)
-        let created = BrowseFixtures.folder("Reports", in: TestFolder.docs)
+        let created = BrowseFixtures.folder(TestFolder.reports, in: TestFolder.docs)
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs, items: [existing])
         state.isNewFolderSheetPresented = true
         let gate = AsyncGate()
@@ -157,7 +157,7 @@ struct BrowseFileOperationsTests {
             $0.filesClient.createFolder = { _, _, _ in throw FilesClientError.server(statusCode: 403) }
         }
 
-        await store.send(.newFolderConfirmed("Reports")) {
+        await store.send(.newFolderConfirmed(TestFolder.reports)) {
             $0.isPerformingFileAction = true
         }
         await store.receive(\.newFolderResponse.failure) {
@@ -170,7 +170,7 @@ struct BrowseFileOperationsTests {
     func anInPlaceMutationWritesTheCorrectedListingThroughToTheCache() async {
         let cache = DirectoryCacheStore.inMemory()
         let existing = BrowseFixtures.file("Old.txt", in: TestFolder.docs)
-        let newFolder = BrowseFixtures.folder("Reports", in: TestFolder.docs)
+        let newFolder = BrowseFixtures.folder(TestFolder.reports, in: TestFolder.docs)
         let state = BrowseFixtures.state(
             TestFolder.docs,
             title: TestFolder.docs,
@@ -198,7 +198,7 @@ struct BrowseFileOperationsTests {
 
     @Test("A folder just made opens on its empty state, with no loading skeleton")
     func aFolderJustMadeOpensKnownEmpty() {
-        let folder = BrowseFixtures.folder("Reports", in: TestFolder.docs)
+        let folder = BrowseFixtures.folder(TestFolder.reports, in: TestFolder.docs)
         var opener = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)
         opener.createdFolderIDs = [folder.id]
         let screen = BrowseNavigation.screen(for: folder, serverURL: BrowseTestSupport.serverURL, openedFrom: opener)
@@ -308,7 +308,7 @@ struct BrowseFileOperationsTests {
 
     @Test(
         "A file name the editor cannot open is refused without calling the server",
-        arguments: ["photo.jpg", "Makefile"]
+        arguments: [TestFile.photo, "Makefile"]
     )
     func newFileConfirmedRefusesAFileTheEditorCannotOpen(_ name: String) async {
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)

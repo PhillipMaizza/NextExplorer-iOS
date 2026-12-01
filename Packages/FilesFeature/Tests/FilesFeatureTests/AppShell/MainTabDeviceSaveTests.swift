@@ -22,11 +22,11 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
         arguments: [
             Source(
                 name: "from Browse",
-                action: .browse(.delegate(.offlinePinRequested([BrowseFixtures.folder("Docs")])))
+                action: .browse(.delegate(.offlinePinRequested([BrowseFixtures.folder(TestFolder.docs)])))
             ),
             Source(
                 name: "from Favorites",
-                action: .favorites(.delegate(.offlinePinRequested([BrowseFixtures.folder("Docs")])))
+                action: .favorites(.delegate(.offlinePinRequested([BrowseFixtures.folder(TestFolder.docs)])))
             ),
         ]
     )
@@ -50,8 +50,11 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
     @Test(
         "An unpin requested from either screen removes the pin",
         arguments: [
-            Source(name: "from Browse", action: .browse(.delegate(.offlineUnpinRequested(path: "Docs")))),
-            Source(name: "from Favorites", action: .favorites(.delegate(.offlineUnpinRequested(path: "Docs")))),
+            Source(name: "from Browse", action: .browse(.delegate(.offlineUnpinRequested(path: TestFolder.docs)))),
+            Source(
+                name: "from Favorites",
+                action: .favorites(.delegate(.offlineUnpinRequested(path: TestFolder.docs)))
+            ),
         ]
     )
     func anUnpinRequestRemovesThePin(_ source: Source) async {
@@ -126,23 +129,14 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
             }
         }
 
-        @Test
-        func stagedFilesOpenTheSaveToFilesPanelAndWaitForItsAnswer() async {
+        @Test(
+            "Staged files open the Save to Files panel and wait for its answer, a failure beside them or not",
+            arguments: [0, 1]
+        )
+        func stagedFilesOpenTheSaveToFilesPanelAndWaitForItsAnswer(failedCount: Int) async {
             let staged = URL(fileURLWithPath: Constants.stagedPath)
             let store = makeStore()
-            var summary = DownloadQueueFeature.FinishSummary(savedCount: 1, failedCount: 0)
-            summary.exportURLs = [staged]
-
-            await store.send(.downloadQueue(.delegate(.queueFinished(summary)))) {
-                $0.pendingExportURLs = [staged]
-            }
-        }
-
-        @Test
-        func aFailureDoesNotHideTheFilesThatAreReadyToExport() async {
-            let staged = URL(fileURLWithPath: Constants.stagedPath)
-            let store = makeStore()
-            var summary = DownloadQueueFeature.FinishSummary(savedCount: 1, failedCount: 1)
+            var summary = DownloadQueueFeature.FinishSummary(savedCount: 1, failedCount: failedCount)
             summary.exportURLs = [staged]
 
             await store.send(.downloadQueue(.delegate(.queueFinished(summary)))) {

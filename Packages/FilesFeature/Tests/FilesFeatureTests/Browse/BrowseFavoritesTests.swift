@@ -61,14 +61,14 @@ struct BrowseFavoritesTests {
 
         await store.send(.favoritesResponse([
             BrowseFixtures.favorite(FilesFeatureTestValue.workFolder),
-            BrowseFixtures.favorite("Trips", position: 1),
+            BrowseFixtures.favorite(TestFolder.trips, position: 1),
         ])) {
-            $0.favoritePaths = [FilesFeatureTestValue.workFolder, "Trips"]
+            $0.favoritePaths = [FilesFeatureTestValue.workFolder, TestFolder.trips]
             $0.hasLoadedFavorites = true
         }
         await store.finish()
         // The folders are warmed side by side, so their order is not fixed.
-        #expect(Set(prefetched.value) == [FilesFeatureTestValue.workFolder, "Trips"])
+        #expect(Set(prefetched.value) == [FilesFeatureTestValue.workFolder, TestFolder.trips])
         #expect(prefetched.value.count == 2)
     }
 

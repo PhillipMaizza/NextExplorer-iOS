@@ -309,7 +309,13 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
         #expect(calls.value == [.removeVolume(userID: "2", volumeID: TestETag.first)])
     }
 
-    @Test(arguments: [("Share", false), (" VOLUMES ", false), ("personal", false), ("Shared", true), ("Media", true)])
+    @Test(arguments: [
+        ("Share", false),
+        (" VOLUMES ", false),
+        (TestPath.personalSpace, false),
+        ("Shared", true),
+        (TestFolder.media, true)
+    ])
     func aLabelTheServerKeepsForItselfCannotBeAssigned(label: String, isAccepted: Bool) {
         var sheet = UserManagementFeature.VolumeSheetState(userID: "2")
         sheet.label = label

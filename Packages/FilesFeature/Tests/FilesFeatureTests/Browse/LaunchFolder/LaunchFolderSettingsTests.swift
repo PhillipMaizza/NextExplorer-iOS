@@ -11,18 +11,14 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct LaunchFolderSettingsTests {
-    private enum Constants {
-        static let launch = "Media/Photos"
-    }
-
     private let user = User(id: "1", username: TestUser.jane, email: nil, roles: [])
 
     @Test("Clear in Settings sends the account back to the top at launch")
     func clearForgetsTheFolder() async {
         let accountID = SessionCredentials.accountID(serverURL: SettingsTestSupport.serverURL, username: TestUser.jane)
-        let launchFolders = LaunchFolderClient.inMemory([accountID: Constants.launch])
+        let launchFolders = LaunchFolderClient.inMemory([accountID: TestPath.mediaPhotos])
         let state = SettingsFeature.State(serverURL: SettingsTestSupport.serverURL, user: user)
-        state.$launchFolder.withLock { $0 = Constants.launch }
+        state.$launchFolder.withLock { $0 = TestPath.mediaPhotos }
         let store = TestStore(initialState: state) {
             SettingsFeature()
         } withDependencies: {
@@ -40,7 +36,7 @@ struct LaunchFolderSettingsTests {
         let accountID = SessionCredentials.accountID(serverURL: SettingsTestSupport.serverURL, username: TestUser.jane)
         let launchFolders = LaunchFolderClient.inMemory()
         let state = SettingsFeature.State(serverURL: SettingsTestSupport.serverURL, user: user)
-        state.$launchFolder.withLock { $0 = Constants.launch }
+        state.$launchFolder.withLock { $0 = TestPath.mediaPhotos }
         let store = TestStore(initialState: state) {
             SettingsFeature()
         } withDependencies: {
@@ -74,21 +70,21 @@ struct LaunchFolderSettingsTests {
         let first = MainTabFeature.State(
             serverURL: SettingsTestSupport.serverURL,
             user: user,
-            launchFolder: Constants.launch
+            launchFolder: TestPath.mediaPhotos
         )
-        #expect(first.launchFolder == Constants.launch)
+        #expect(first.launchFolder == TestPath.mediaPhotos)
         let second = MainTabFeature.State(serverURL: SettingsTestSupport.serverURL, user: user)
         #expect(second.launchFolder == nil)
     }
 
     @Test("A gone launch folder is forgotten with one notice")
     func goneFolderIsForgottenOnce() async {
-        let launchFolders = LaunchFolderClient.inMemory(["": Constants.launch])
+        let launchFolders = LaunchFolderClient.inMemory(["": TestPath.mediaPhotos])
         let store = TestStore(
             initialState: MainTabFeature.State(
                 serverURL: SettingsTestSupport.serverURL,
                 user: user,
-                launchFolder: Constants.launch
+                launchFolder: TestPath.mediaPhotos
             )
         ) {
             MainTabFeature()

@@ -13,11 +13,8 @@ import TestUtils
 @MainActor
 struct CacheScopeCaptureTests {
     private enum Fixture {
-        static let accountA = TestAccountID.alice
-        static let accountB = TestAccountID.bob
         static let server = URL(fileURLWithPath: "/")
         static let timestamp = MockDate.date
-        static let path = TestFolder.docs
     }
 
     private func scopeSource(_ box: LockIsolated<String>) -> CacheScopeSource {
@@ -26,14 +23,14 @@ struct CacheScopeCaptureTests {
 
     private func favorite() -> Favorite {
         Favorite(
-            id: "f1", path: Fixture.path, label: nil, icon: "folder", color: nil, position: 0,
+            id: "f1", path: TestFolder.docs, label: nil, icon: "folder", color: nil, position: 0,
             createdAt: Fixture.timestamp, updatedAt: Fixture.timestamp
         )
     }
 
     @Test
     func preferencesAnsweredAfterAnAccountSwitchNeverReachTheNextAccount() async {
-        let box = LockIsolated(Fixture.accountA)
+        let box = LockIsolated(TestAccountID.alice)
         let answer = AsyncGate()
         let state = SettingsFeature.State(serverURL: Fixture.server, user: User.janeDoeFixture)
         state.$preferences.withLock { $0 = UserPreferences() }
@@ -48,7 +45,7 @@ struct CacheScopeCaptureTests {
         }
 
         await store.send(.loadPreferences)
-        box.setValue(Fixture.accountB)
+        box.setValue(TestAccountID.bob)
         answer.open()
         await store.finish()
 
@@ -57,12 +54,12 @@ struct CacheScopeCaptureTests {
 
     @Test
     func aFolderSortSavedAfterAnAccountSwitchNeverReachesTheNextAccount() async {
-        let box = LockIsolated(Fixture.accountA)
+        let box = LockIsolated(TestAccountID.alice)
         let answer = AsyncGate()
         let sort = FolderSort(field: BrowseFeature.SortOption.size.rawValue, isAscending: false)
         let echoed = FolderSort(field: BrowseFeature.SortOption.name.rawValue, isAscending: true)
         let state = withDependencies { $0.cacheScope = scopeSource(box) } operation: {
-            BrowseFeature.State(serverURL: Fixture.server, directoryPath: Fixture.path, title: Fixture.path)
+            BrowseFeature.State(serverURL: Fixture.server, directoryPath: TestFolder.docs, title: TestFolder.docs)
         }
         state.$preferences.withLock { $0 = UserPreferences() }
         let store = TestStore(initialState: state) {
@@ -76,18 +73,18 @@ struct CacheScopeCaptureTests {
         }
 
         await store.send(.sortChanged(.size, .descending)) {
-            $0.$preferences.withLock { $0.setFolderSort(sort, for: Fixture.path) }
+            $0.$preferences.withLock { $0.setFolderSort(sort, for: TestFolder.docs) }
         }
-        box.setValue(Fixture.accountB)
+        box.setValue(TestAccountID.bob)
         answer.open()
         await store.finish()
 
-        #expect(store.state.preferences.folderSort(for: Fixture.path) == sort)
+        #expect(store.state.preferences.folderSort(for: TestFolder.docs) == sort)
     }
 
     @Test
     func aFavoritesResponseAfterAnAccountSwitchIsSavedUnderTheAccountThatAsked() async {
-        let box = LockIsolated(Fixture.accountA)
+        let box = LockIsolated(TestAccountID.alice)
         let jsonStore = JSONCacheStore.inMemory()
         let state = withDependencies { $0.cacheScope = scopeSource(box) } operation: {
             FavoritesFeature.State(serverURL: Fixture.server)
@@ -100,7 +97,7 @@ struct CacheScopeCaptureTests {
             $0.filesClient.fetchMetadata = { _, _ in throw FilesClientError.offline }
         }
 
-        box.setValue(Fixture.accountB)
+        box.setValue(TestAccountID.bob)
         await store.send(.favoritesResponse(.success([favorite()]))) {
             $0.phase = .loaded
             $0.favorites = [favorite()]
@@ -108,13 +105,13 @@ struct CacheScopeCaptureTests {
         await store.receive(\.offlineAvailabilityComputed)
 
         let key = ListCache.key(FavoritesFeature.cacheNamespace, serverURL: Fixture.server)
-        #expect(jsonStore.bound(to: Fixture.accountA).read(key: key) != nil)
-        #expect(jsonStore.bound(to: Fixture.accountB).read(key: key) == nil)
+        #expect(jsonStore.bound(to: TestAccountID.alice).read(key: key) != nil)
+        #expect(jsonStore.bound(to: TestAccountID.bob).read(key: key) == nil)
     }
 
     @Test
     func aSharesResponseAfterAnAccountSwitchIsSavedUnderTheAccountThatAsked() async {
-        let box = LockIsolated(Fixture.accountA)
+        let box = LockIsolated(TestAccountID.alice)
         let jsonStore = JSONCacheStore.inMemory()
         let state = withDependencies { $0.cacheScope = scopeSource(box) } operation: {
             SharedFeature.State(serverURL: Fixture.server)
@@ -126,23 +123,23 @@ struct CacheScopeCaptureTests {
             $0.cacheScope = scopeSource(box)
         }
 
-        box.setValue(Fixture.accountB)
+        box.setValue(TestAccountID.bob)
         await store.send(.sharesResponse(.byMe, .success([]))) {
             $0.phases[.byMe] = .loaded
             $0.dataSources[.byMe] = .live
         }
 
         let key = ListCache.key(SharedFeature.cacheNamespace(.byMe), serverURL: Fixture.server)
-        #expect(jsonStore.bound(to: Fixture.accountA).read(key: key) != nil)
-        #expect(jsonStore.bound(to: Fixture.accountB).read(key: key) == nil)
+        #expect(jsonStore.bound(to: TestAccountID.alice).read(key: key) != nil)
+        #expect(jsonStore.bound(to: TestAccountID.bob).read(key: key) == nil)
     }
 
     @Test
     func aListingSyncAfterAnAccountSwitchIsWrittenUnderTheAccountThatAsked() {
-        let box = LockIsolated(Fixture.accountA)
+        let box = LockIsolated(TestAccountID.alice)
         let directoryStore = DirectoryCacheStore.inMemory()
         var state = withDependencies { $0.cacheScope = scopeSource(box) } operation: {
-            BrowseFeature.State(serverURL: Fixture.server, directoryPath: Fixture.path, title: Fixture.path)
+            BrowseFeature.State(serverURL: Fixture.server, directoryPath: TestFolder.docs, title: TestFolder.docs)
         }
         state.access = FileAccess(
             canRead: true,
@@ -153,7 +150,7 @@ struct CacheScopeCaptureTests {
             canDownload: true
         )
 
-        box.setValue(Fixture.accountB)
+        box.setValue(TestAccountID.bob)
         withDependencies {
             $0.directoryCacheStore = directoryStore
             $0.date = .constant(Fixture.timestamp)
@@ -161,7 +158,9 @@ struct CacheScopeCaptureTests {
             BrowseFeature().syncListingCache(state)
         }
 
-        #expect(directoryStore.bound(to: Fixture.accountA).read(serverURL: Fixture.server, path: Fixture.path) != nil)
-        #expect(directoryStore.bound(to: Fixture.accountB).read(serverURL: Fixture.server, path: Fixture.path) == nil)
+        #expect(directoryStore.bound(to: TestAccountID.alice)
+            .read(serverURL: Fixture.server, path: TestFolder.docs) != nil)
+        #expect(directoryStore.bound(to: TestAccountID.bob)
+            .read(serverURL: Fixture.server, path: TestFolder.docs) == nil)
     }
 }

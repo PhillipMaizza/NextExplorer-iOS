@@ -183,7 +183,6 @@
  "Packages/CoreModels/Tests/CoreModelsTests/Auth/StoredSessionsTests.swift": 2,
  "Packages/CoreModels/Tests/CoreModelsTests/CoreModelsFixture+ISODates.swift": 1,
  "Packages/CoreModels/Tests/CoreModelsTests/Files/DownloadAccountScopeTests.swift": 1,
- "Packages/CoreModels/Tests/CoreModelsTests/Files/FileItemDecodingTests.swift": 2,
  "Packages/CoreModels/Tests/CoreModelsTests/Files/FilePermissionsTests.swift": 2,
  "Packages/CoreModels/Tests/CoreModelsTests/Server/StorageUsageTests.swift": 1,
  "Packages/CoreModels/Tests/CoreModelsTests/Support/SHA256HexTests.swift": 1,
@@ -800,7 +799,7 @@
  "Packages/FilesFeature/Tests/FilesFeatureTests/Downloads/MacDownloadTests.swift": 1,
  "Packages/FilesFeature/Tests/FilesFeatureTests/Favorites/FavoriteAppearanceTests.swift": 3,
  "Packages/FilesFeature/Tests/FilesFeatureTests/Favorites/FavoriteEditFeatureTests.swift": 2,
- "Packages/FilesFeature/Tests/FilesFeatureTests/Favorites/FavoritesLoadingTests.swift": 11,
+ "Packages/FilesFeature/Tests/FilesFeatureTests/Favorites/FavoritesLoadingTests.swift": 10,
  "Packages/FilesFeature/Tests/FilesFeatureTests/Favorites/FavoritesNavigationTests.swift": 4,
  "Packages/FilesFeature/Tests/FilesFeatureTests/Favorites/FavoritesOfflineToggleTests.swift": 1,
  "Packages/FilesFeature/Tests/FilesFeatureTests/Favorites/FavoritesReorderAndEditTests.swift": 1,
@@ -972,5 +971,10 @@
  "Packages/TestUtils/Sources/TestUtils/IsolatedDependencies.swift": 5,
  "Packages/TestUtils/Sources/TestUtils/MockDate.swift": 2,
  "Packages/TestUtils/Sources/TestUtils/SplitMix64.swift": 3,
- "Packages/TestUtils/Sources/TestUtils/TestData.swift": 63
+ "Packages/TestUtils/Sources/TestUtils/TestData+Accounts.swift": 19,
+ "Packages/TestUtils/Sources/TestUtils/TestData+Files.swift": 11,
+ "Packages/TestUtils/Sources/TestUtils/TestData+Kinds.swift": 1,
+ "Packages/TestUtils/Sources/TestUtils/TestData+Network.swift": 13,
+ "Packages/TestUtils/Sources/TestUtils/TestData+Search.swift": 13,
+ "Packages/TestUtils/Sources/TestUtils/TestData.swift": 6
 }

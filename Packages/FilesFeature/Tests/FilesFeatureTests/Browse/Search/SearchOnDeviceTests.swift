@@ -12,28 +12,26 @@ import TestUtils
 @MainActor
 struct SearchOnDeviceTests {
     private enum Constants {
-        static let trips = "Trips"
         static let noMatchTerm = "zzzzzz"
-        static let tripsPath = "Docs/Trips"
         static let plan = "vacation-plan.pdf"
         static let lookalike = "DocsArchive"
         static let keptCopy = URL(fileURLWithPath: "/tmp/kept.jpg")
     }
 
     private let photo = BrowseFixtures.file(TestFile.vacationPhoto, in: TestFolder.docs)
-    private let trips = BrowseFixtures.folder(Constants.trips, in: TestFolder.docs)
-    private let plan = BrowseFixtures.file(Constants.plan, in: Constants.tripsPath)
+    private let trips = BrowseFixtures.folder(TestFolder.trips, in: TestFolder.docs)
+    private let plan = BrowseFixtures.file(Constants.plan, in: TestPath.docsTrips)
 
     private var photoHit: SearchResultItem {
         SearchResultItem(name: TestFile.vacationPhoto, path: TestFolder.docs, kind: SearchResultItem.fileKind)
     }
 
     private var tripsHit: SearchResultItem {
-        SearchResultItem(name: Constants.trips, path: TestFolder.docs, kind: SearchResultItem.directoryKind)
+        SearchResultItem(name: TestFolder.trips, path: TestFolder.docs, kind: SearchResultItem.directoryKind)
     }
 
     private var planHit: SearchResultItem {
-        SearchResultItem(name: Constants.plan, path: Constants.tripsPath, kind: SearchResultItem.fileKind)
+        SearchResultItem(name: Constants.plan, path: TestPath.docsTrips, kind: SearchResultItem.fileKind)
     }
 
     private let docsFavorite = Favorite(
@@ -50,9 +48,9 @@ struct SearchOnDeviceTests {
     /// `Docs/Trips` pinned, with its listing kept on the device.
     private func pinnedTrips() -> OfflineFileStore {
         let offline = OfflineFileStore.inMemory()
-        offline.setPinnedRoots([OfflinePinnedRoot(path: Constants.tripsPath, isDirectory: true)])
+        offline.setPinnedRoots([OfflinePinnedRoot(path: TestPath.docsTrips, isDirectory: true)])
         offline.saveListing(CachedDirectory(
-            path: Constants.tripsPath,
+            path: TestPath.docsTrips,
             items: [plan],
             access: BrowseTestSupport.readOnlyAccess,
             fetchedAt: MockDate.date
@@ -107,38 +105,38 @@ struct SearchOnDeviceTests {
     @Test("A pinned item, anything below a pinned folder and a file with a kept copy are on the device")
     func whatCountsAsOnTheDevice() {
         let entries: [(id: String, isDirectory: Bool, hasCopy: Bool)] = [
-            (Constants.tripsPath, true, false),
-            ("\(Constants.tripsPath)/\(Constants.plan)", false, false),
+            (TestPath.docsTrips, true, false),
+            ("\(TestPath.docsTrips)/\(Constants.plan)", false, false),
             ("\(TestFolder.docs)/\(TestFile.vacationPhoto)", false, true),
             ("\(Constants.lookalike)/\(Constants.plan)", false, false),
-            ("\(Constants.tripsPath)Old", true, false),
+            ("\(TestPath.docsTrips)Old", true, false),
             (TestFolder.photos, true, true),
         ]
 
         let result = OfflineAvailability.classify(
             entries,
-            roots: [OfflinePinnedRoot(path: Constants.tripsPath, isDirectory: true)],
+            roots: [OfflinePinnedRoot(path: TestPath.docsTrips, isDirectory: true)],
             id: \.id,
             isDirectory: \.isDirectory,
             hasCopy: \.hasCopy
         )
 
         #expect(result.all == [
-            Constants.tripsPath,
-            "\(Constants.tripsPath)/\(Constants.plan)",
+            TestPath.docsTrips,
+            "\(TestPath.docsTrips)/\(Constants.plan)",
             "\(TestFolder.docs)/\(TestFile.vacationPhoto)",
         ])
-        #expect(result.pinned == [Constants.tripsPath])
+        #expect(result.pinned == [TestPath.docsTrips])
     }
 
     @Test("What was taken off inside a pinned folder, and everything under it, is not on the device")
     func whatWasTakenOffIsNotOnTheDevice() {
-        let plan = "\(Constants.tripsPath)/\(Constants.plan)"
-        let entries: [(id: String, isDirectory: Bool)] = [(Constants.tripsPath, true), (plan, false)]
+        let plan = "\(TestPath.docsTrips)/\(Constants.plan)"
+        let entries: [(id: String, isDirectory: Bool)] = [(TestPath.docsTrips, true), (plan, false)]
 
         let result = OfflineAvailability.classify(
             entries,
-            roots: [OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true, excludedPaths: [Constants.tripsPath])],
+            roots: [OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true, excludedPaths: [TestPath.docsTrips])],
             id: \.id,
             isDirectory: \.isDirectory,
             hasCopy: { _ in false }
@@ -203,14 +201,14 @@ struct SearchOnDeviceTests {
     @Test("Offline, a pinned file is found with the size it was kept with, and is on the device")
     func offlineAPinnedFileIsFound() async {
         let clock = TestClock()
-        let planPath = "\(Constants.tripsPath)/\(Constants.plan)"
+        let planPath = "\(TestPath.docsTrips)/\(Constants.plan)"
         let offline = OfflineFileStore.inMemory(copyMetadata: [
             planPath: OfflineCopyMetadata(dateModified: MockDate.date, size: 4_096),
         ])
         offline.setPinnedRoots([OfflinePinnedRoot(path: planPath, isDirectory: false)])
         let kept = FileItem(
             name: Constants.plan,
-            path: Constants.tripsPath,
+            path: TestPath.docsTrips,
             dateModified: MockDate.date,
             size: 4_096,
             kind: TestKind.pdf
@@ -244,10 +242,10 @@ struct SearchOnDeviceTests {
     @Test("A folder reached from two starting points is read once")
     func aFolderIsReadOnce() {
         let reads = LockIsolated<[String]>([])
-        let listings = [TestFolder.docs: [trips], Constants.tripsPath: [plan]]
+        let listings = [TestFolder.docs: [trips], TestPath.docsTrips: [plan]]
 
         let items = BrowseFeature.savedItems(
-            under: [TestFolder.docs, Constants.tripsPath],
+            under: [TestFolder.docs, TestPath.docsTrips],
             folderLimit: 10,
             itemLimit: 10
         ) { path in
@@ -255,7 +253,7 @@ struct SearchOnDeviceTests {
             return listings[path]
         }
 
-        #expect(reads.value == [TestFolder.docs, Constants.tripsPath])
+        #expect(reads.value == [TestFolder.docs, TestPath.docsTrips])
         #expect(items == [trips, plan])
     }
 

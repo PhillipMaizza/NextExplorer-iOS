@@ -38,13 +38,13 @@ extension FilesClientLiveTests {
                 case .setUserPassword: try await client.setUserPassword(serverURL, Self.userID, Self.password)
                 case .deleteUser: try await client.deleteUser(serverURL, Self.userID)
                 case .recentDestinations: _ = try await client.recentDestinations(serverURL)
-                case .folderSizes: _ = try await client.folderSizes(serverURL, ["Docs"])
-                case .refreshFolderSize: _ = try await client.refreshFolderSize(serverURL, "Docs")
+                case .folderSizes: _ = try await client.folderSizes(serverURL, [TestFolder.docs])
+                case .refreshFolderSize: _ = try await client.refreshFolderSize(serverURL, TestFolder.docs)
                 case .resetUserSecurity: try await client.resetUserSecurity(serverURL, Self.userID, .passkeys)
-                case .versionText: _ = try await client.versionText(serverURL, "Docs/notes.txt", "v1")
+                case .versionText: _ = try await client.versionText(serverURL, TestPath.docsNotes, "v1")
                 case .replaceWithVersion: try await client.replaceWithVersion(
                         serverURL,
-                        "Docs/notes.txt",
+                        TestPath.docsNotes,
                         "v1",
                         "Docs/other.txt"
                     )

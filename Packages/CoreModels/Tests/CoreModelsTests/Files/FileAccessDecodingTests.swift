@@ -25,7 +25,7 @@ struct FileAccessDecodingTests {
     @Test("error path: missing required field fails to decode")
     func missingRequiredFieldThrows() throws {
         let data = try CoreModelsFixture.fileAccessMissingRequiredFields.data()
-        #expect(throws: (any Error).self) {
+        #expect(throws: DecodingError.self) {
             _ = try JSONDecoder().decode(FileAccess.self, from: data)
         }
     }

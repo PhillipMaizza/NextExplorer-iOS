@@ -17,12 +17,12 @@ struct InspectorSharedLinksTests {
     @Test
     func aFolderInMyFilesShowsItsOwnLinksAndAVolumeFolderItsOwn() {
         let all = [
-            share("mine", space: "personal", path: "QA mine"),
+            share("mine", space: TestPath.personalSpace, path: "QA mine"),
             share("volume", space: "volume", path: "/Files/QA mine/"),
         ]
         let personal = FileItem(
             name: "QA mine",
-            path: "personal",
+            path: TestPath.personalSpace,
             dateModified: MockDate.date,
             size: 0,
             kind: "directory"

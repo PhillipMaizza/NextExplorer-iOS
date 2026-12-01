@@ -106,7 +106,7 @@ struct DestinationPickerSidebarTests: DestinationPickerTestHelpers {
         #if os(macOS)
             await store.receive(\.newFolderResponse.success) {
                 $0.newFolder = nil
-                $0.folders = [folder("Archive", path: TestFolder.documents)]
+                $0.folders = [folder(TestFolder.archive, path: TestFolder.documents)]
                 $0.selectedFolderPath = "\(TestFolder.documents)/Archive"
             }
         #else
@@ -160,7 +160,7 @@ struct DestinationPickerSidebarTests: DestinationPickerTestHelpers {
         }
 
         await store.send(.newFolderTapped) { $0.newFolder = .init() }
-        await store.send(.newFolderNameChanged("Archive")) { $0.newFolder?.name = "Archive" }
+        await store.send(.newFolderNameChanged(TestFolder.archive)) { $0.newFolder?.name = TestFolder.archive }
         await store.send(.newFolderConfirmed) { $0.newFolder?.phase = .loading }
         await store.receive(\.newFolderResponse.failure) { $0.newFolder?.phase = .failed(L10n.Error.forbidden) }
         await store.send(.newFolderNameChanged("Archives")) {
@@ -205,7 +205,7 @@ struct DestinationPickerSidebarTests: DestinationPickerTestHelpers {
     func crumbsUseTheShareName() {
         var state = moveState(in: "share/tok/Reports")
         state.shareName = "Team"
-        #expect(state.crumbs.map(\.title) == [L10n.Shared.sharedWithMe, "Team", "Reports"])
+        #expect(state.crumbs.map(\.title) == [L10n.Shared.sharedWithMe, "Team", TestFolder.reports])
         state.selectedFolderPath = "share/tok/Reports/Q3"
         #expect(state.destinationTrail == PathTrail.text("\(L10n.Shared.sharedWithMe)/Team/Reports/Q3"))
         #expect(state.destinationName == "Q3")

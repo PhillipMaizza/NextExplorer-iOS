@@ -8,51 +8,33 @@ struct TextDecodingTests {
         Data(values)
     }
 
-    @Test
-    func aUTF8ByteOrderMarkIsStripped() {
-        let data = bytes([0xEF, 0xBB, 0xBF]) + Data(Constants.accentedText.utf8)
-        #expect(FilesService.decodeText(data) == Constants.accentedText)
+    @Test(
+        "a byte order mark picks its encoding, a UTF-32 mark included, and is stripped",
+        arguments: [
+            ([0xEF, 0xBB, 0xBF], String.Encoding.utf8),
+            ([0xFF, 0xFE], .utf16LittleEndian),
+            ([0xFE, 0xFF], .utf16BigEndian),
+            ([0xFF, 0xFE, 0x00, 0x00], .utf32LittleEndian),
+            ([0x00, 0x00, 0xFE, 0xFF], .utf32BigEndian),
+        ] as [([UInt8], String.Encoding)]
+    )
+    func aMarkedFileDecodesInItsEncoding(mark: [UInt8], encoding: String.Encoding) throws {
+        let body = try #require(Constants.accentedText.data(using: encoding))
+        #expect(FilesService.decodeText(bytes(mark) + body) == Constants.accentedText)
     }
 
-    @Test
-    func aUTF16LittleEndianFileWithAMarkDecodesAsUTF16NotLatin1() throws {
-        let body = try #require("héllo wörld".data(using: .utf16LittleEndian))
-        #expect(FilesService.decodeText(bytes([0xFF, 0xFE]) + body) == "héllo wörld")
+    @Test(
+        "markless UTF-16 decodes in both byte orders instead of becoming NUL separated text",
+        arguments: [Constants.greeting, Constants.chinese, Constants.russian],
+        [String.Encoding.utf16LittleEndian, .utf16BigEndian]
+    )
+    func marklessUTF16Decodes(text: String, encoding: String.Encoding) throws {
+        #expect(try FilesService.decodeText(#require(text.data(using: encoding))) == text)
     }
 
-    @Test
-    func aUTF16BigEndianFileWithAMarkDecodes() throws {
-        let body = try #require(Constants.accentedText.data(using: .utf16BigEndian))
-        #expect(FilesService.decodeText(bytes([0xFE, 0xFF]) + body) == Constants.accentedText)
-    }
-
-    @Test
-    func aUTF32LittleEndianMarkIsNotMistakenForUTF16() throws {
-        let body = try #require(Constants.accentedText.data(using: .utf32LittleEndian))
-        #expect(FilesService.decodeText(bytes([0xFF, 0xFE, 0x00, 0x00]) + body) == Constants.accentedText)
-    }
-
-    @Test
-    func aUTF32BigEndianFileDecodes() throws {
-        let body = try #require(Constants.accentedText.data(using: .utf32BigEndian))
-        #expect(FilesService.decodeText(bytes([0x00, 0x00, 0xFE, 0xFF]) + body) == Constants.accentedText)
-    }
-
-    @Test
-    func aMarklessUTF16LittleEndianASCIIFileDecodesInsteadOfBecomingNulSeparatedText() throws {
-        let data = try #require(Constants.greeting.data(using: .utf16LittleEndian))
-        #expect(FilesService.decodeText(data) == Constants.greeting)
-    }
-
-    @Test
-    func aMarklessUTF16BigEndianASCIIFileDecodes() throws {
-        let data = try #require(Constants.greeting.data(using: .utf16BigEndian))
-        #expect(FilesService.decodeText(data) == Constants.greeting)
-    }
-
-    @Test
-    func strictUTF8WinsForValidMultibyteText() {
-        #expect(FilesService.decodeText(Data("naïve ✓ 日本語".utf8)) == "naïve ✓ 日本語")
+    @Test(arguments: ["naïve ✓ 日本語", "a\tb\r\nc\n"])
+    func validUTF8IsReadAsItIsWithTabsAndLineBreaks(text: String) {
+        #expect(FilesService.decodeText(Data(text.utf8)) == text)
     }
 
     @Test
@@ -90,11 +72,6 @@ struct TextDecodingTests {
     }
 
     @Test
-    func tabsAndLineBreaksAreStillPlainText() {
-        #expect(FilesService.decodeText(Data("a\tb\r\nc\n".utf8)) == "a\tb\r\nc\n")
-    }
-
-    @Test
     func emptyDataIsEmptyText() {
         #expect(FilesService.decodeText(Data()) == "")
     }
@@ -110,31 +87,15 @@ struct TextDecodingTests {
         #expect(FilesService.decodeText(utf8Mark) == "café")
     }
 
-    @Test
-    func marklessUTF16OfCJKTextDecodesInBothByteOrders() throws {
-        let text = "你好世界，这是一个没有字节顺序标记的测试文件"
-        #expect(try FilesService.decodeText(#require(text.data(using: .utf16LittleEndian))) == text)
-        #expect(try FilesService.decodeText(#require(text.data(using: .utf16BigEndian))) == text)
-    }
-
-    @Test
-    func marklessUTF16OfCyrillicTextDecodes() throws {
-        let text = "Привет, мир! Это тестовый файл без метки порядка байтов."
-        #expect(try FilesService.decodeText(#require(text.data(using: .utf16LittleEndian))) == text)
-        #expect(try FilesService.decodeText(#require(text.data(using: .utf16BigEndian))) == text)
-    }
-
-    @Test
-    func latin1TextWithAccentsIsNeverTakenForUTF16() throws {
-        for text in [
-            "Café au lait, crème brûlée et œufs",
-            "Größe: 10 Straße, schön",
-            "ab éé",
-            "Señor Núñez said hello",
-        ] {
-            let data = try #require(text.data(using: .windowsCP1252))
-            #expect(FilesService.decodeText(data) == text)
-        }
+    @Test(arguments: [
+        "Café au lait, crème brûlée et œufs",
+        "Größe: 10 Straße, schön",
+        "ab éé",
+        "Señor Núñez said hello",
+    ])
+    func latin1TextWithAccentsIsNeverTakenForUTF16(text: String) throws {
+        let data = try #require(text.data(using: .windowsCP1252))
+        #expect(FilesService.decodeText(data) == text)
     }
 
     @Test
@@ -154,4 +115,6 @@ struct TextDecodingTests {
 private enum Constants {
     static let greeting = "hello world"
     static let accentedText = "héllo"
+    static let chinese = "你好世界，这是一个没有字节顺序标记的测试文件"
+    static let russian = "Привет, мир! Это тестовый файл без метки порядка байтов."
 }

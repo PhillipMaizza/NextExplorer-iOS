@@ -110,7 +110,7 @@ extension FilesClientLiveTests {
         @Test
         func previewFileNamesRawImagesWithAJPEGExtensionSinceTheServerAlwaysConvertsThem() async throws {
             stub(statusCode: 200, body: Data("jpeg bytes".utf8))
-            let item = uniquePreviewItem(name: "photo.nef", kind: "nef")
+            let item = uniquePreviewItem(name: "photo.nef", kind: TestKind.nef)
 
             let fileURL = try await makeClient().previewFile(serverURL, item)
 
@@ -220,7 +220,7 @@ extension FilesClientLiveTests {
                 path: "Evict",
                 dateModified: MockDate.date,
                 size: 600_000_000,
-                kind: "mkv"
+                kind: TestKind.mkv
             )
             let slot = FilesService.previewCacheDirectory(for: item, namespace: FilesService.rawDownloadCacheNamespace)
             try FileManager.default.createDirectory(at: slot, withIntermediateDirectories: true)

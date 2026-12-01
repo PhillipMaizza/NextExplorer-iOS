@@ -16,7 +16,7 @@ struct TrashRestoreProgressTests {
         static let halfway = 0.5
     }
 
-    private let result = TrashActionResult(items: [.init(key: "t3", status: .restored, name: "notes.txt")])
+    private let result = TrashActionResult(items: [.init(key: "t3", status: .restored, name: TestFile.notes)])
 
     private func store(
         configure: (inout DependencyValues) -> Void

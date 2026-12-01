@@ -6,14 +6,9 @@ struct APITokenDatesTests {
     private let utc = TimeZone(identifier: "UTC") ?? .gmt
     private let english = Locale(identifier: "en_US")
 
-    @Test
-    func aServerTimestampWithFractionalSecondsIsFormatted() {
-        #expect(APITokenDates.display("2026-11-10T07:00:00.000Z", locale: english, timeZone: utc) == "Nov 10, 2026")
-    }
-
-    @Test
-    func aTimestampWithoutFractionalSecondsIsFormatted() {
-        #expect(APITokenDates.display("2026-11-10T07:00:00Z", locale: english, timeZone: utc) == "Nov 10, 2026")
+    @Test(arguments: ["2026-11-10T07:00:00.000Z", "2026-11-10T07:00:00Z"])
+    func aServerTimestampWithOrWithoutFractionalSecondsIsFormatted(timestamp: String) {
+        #expect(APITokenDates.display(timestamp, locale: english, timeZone: utc) == "Nov 10, 2026")
     }
 
     @Test

@@ -24,16 +24,12 @@ struct FavoriteTests {
         #expect(favorite.displayName == "My Documents")
     }
 
-    @Test("edge case: no label falls back to the last path component")
-    func displayNameFallsBackToLastPathComponent() {
-        let favorite = makeFavorite(path: "Home/Docs/Reports", label: nil)
-        #expect(favorite.displayName == "Reports")
-    }
-
-    @Test("edge case: no label and no slash in path falls back to the whole path")
-    func displayNameFallsBackToWholePathWhenNoSlash() {
-        let favorite = makeFavorite(path: "RootVolume", label: nil)
-        #expect(favorite.displayName == "RootVolume")
+    @Test("edge case: no label falls back to the last path component, or the whole path without a slash", arguments: [
+        ("Home/Docs/Reports", TestFolder.reports),
+        ("RootVolume", "RootVolume"),
+    ])
+    func displayNameFallsBackToThePath(path: String, name: String) {
+        #expect(makeFavorite(path: path, label: nil).displayName == name)
     }
 
     @Test("decodes a full favorites row")

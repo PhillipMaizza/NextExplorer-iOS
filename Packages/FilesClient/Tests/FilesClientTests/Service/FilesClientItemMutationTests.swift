@@ -249,7 +249,7 @@ extension FilesClientLiveTests {
 
             let paths = try await makeClient().recentDestinations(serverURL)
 
-            #expect(paths == ["Documents/Work", "Media"])
+            #expect(paths == [TestPath.documentsWork, TestFolder.media])
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.httpMethod == "GET")
             #expect(request.url?.path == "/api/files/recent-destinations")
@@ -396,7 +396,7 @@ extension FilesClientLiveTests {
                 path: "",
                 dateModified: MockDate.date,
                 size: 0,
-                kind: "zip"
+                kind: TestKind.archive
             )
 
             let extracted = try await makeClient().extractZip(serverURL, item, nil)
@@ -413,7 +413,7 @@ extension FilesClientLiveTests {
         @Test
         func extractZipMapsUnsupportedFormatToAServerError() async throws {
             stub(statusCode: 415, body: Data())
-            let item = FileItem(name: "bundle.rar", path: "", dateModified: MockDate.date, size: 0, kind: "rar")
+            let item = FileItem(name: "bundle.rar", path: "", dateModified: MockDate.date, size: 0, kind: TestKind.rar)
             await #expect(throws: FilesClientError.server(statusCode: 415)) {
                 _ = try await makeClient().extractZip(serverURL, item, nil)
             }
@@ -529,7 +529,7 @@ extension FilesClientLiveTests {
                 path: TestFolder.files,
                 dateModified: MockDate.date,
                 size: 10,
-                kind: "zip"
+                kind: TestKind.archive
             )
 
             let extracted = try await makeClient().extractZipHere(serverURL, archive, nil)
@@ -552,7 +552,7 @@ extension FilesClientLiveTests {
                 path: TestFolder.files,
                 dateModified: MockDate.date,
                 size: 10,
-                kind: "zip"
+                kind: TestKind.archive
             )
 
             let extracted = try await makeClient().extractZip(serverURL, archive, nil)

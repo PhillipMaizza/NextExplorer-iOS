@@ -83,10 +83,10 @@ struct DownloadQueueFeatureTests {
             running.receivedBytes = 5
             running.expectedBytes = 10
             state.jobs = [
-                Job(id: UUID(0), item: file("a.txt"), status: .completed),
+                Job(id: UUID(0), item: file(TestFile.aText), status: .completed),
                 running,
-                Job(id: UUID(2), item: file("b.txt"), status: .queued),
-                Job(id: UUID(3), item: file("c.txt"), status: .queued),
+                Job(id: UUID(2), item: file(TestFile.bText), status: .queued),
+                Job(id: UUID(3), item: file(TestFile.cText), status: .queued),
             ]
             #expect(state.overallProgress == 0.375)
         }

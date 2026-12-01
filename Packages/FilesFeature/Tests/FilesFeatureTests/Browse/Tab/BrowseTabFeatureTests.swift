@@ -511,18 +511,13 @@ struct BrowseTabFeatureTests {
         }
     }
 
-    @Test("New Folder does nothing at the root, which is not a writable folder")
-    func newFolderInVisibleFolderDoesNothingAtTheRoot() async {
+    @Test("New Folder and New File do nothing at the root, which is not a writable folder", arguments: [
+        BrowseTabFeature.Action.newFolderInVisibleFolder, .newFileInVisibleFolder,
+    ])
+    func newItemInVisibleFolderDoesNothingAtTheRoot(action: BrowseTabFeature.Action) async {
         let store = makeStore()
 
-        await store.send(.newFolderInVisibleFolder)
-    }
-
-    @Test("New File does nothing at the root, which is not a writable folder")
-    func newFileInVisibleFolderDoesNothingAtTheRoot() async {
-        let store = makeStore()
-
-        await store.send(.newFileInVisibleFolder)
+        await store.send(action)
     }
 
     @Test("New File opens the sheet on the top pushed folder and asks the server for its editor extensions")

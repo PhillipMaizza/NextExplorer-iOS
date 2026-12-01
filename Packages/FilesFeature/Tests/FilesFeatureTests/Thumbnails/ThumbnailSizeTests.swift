@@ -3,6 +3,7 @@ import CoreGraphics
 import CoreModels
 @testable import FilesFeature
 import Testing
+import TestUtils
 
 struct ThumbnailSizeTests {
     struct Metrics: Sendable {
@@ -55,11 +56,11 @@ struct ThumbnailSizeTests {
         let items: IdentifiedArrayOf<FileItem> = [
             FileItem(name: "b", path: "", dateModified: .distantPast, size: 0, kind: FileItem.directoryKind),
             FileItem(name: "a", path: "", dateModified: .distantPast, size: 0, kind: FileItem.directoryKind),
-            FileItem(name: "z.txt", path: "", dateModified: .distantPast, size: 1, kind: "txt"),
-            FileItem(name: "c.txt", path: "", dateModified: .distantPast, size: 1, kind: "txt"),
+            FileItem(name: "z.txt", path: "", dateModified: .distantPast, size: 1, kind: TestKind.text),
+            FileItem(name: TestFile.cText, path: "", dateModified: .distantPast, size: 1, kind: TestKind.text),
         ]
         let groups = BrowseGridGroups(items: items)
         #expect(groups.folders.map(\.name) == ["b", "a"])
-        #expect(groups.files.map(\.name) == ["z.txt", "c.txt"])
+        #expect(groups.files.map(\.name) == ["z.txt", TestFile.cText])
     }
 }

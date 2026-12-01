@@ -18,11 +18,11 @@ struct FileItemKindFlagsTests {
     }
 
     private static let cases = [
-        Case(kind: "svg", isSVG: true, isPDF: false, isHTML: false, isGoogleDocsPointer: false),
-        Case(kind: "SVG", isSVG: true, isPDF: false, isHTML: false, isGoogleDocsPointer: false),
-        Case(kind: "pdf", isSVG: false, isPDF: true, isHTML: false, isGoogleDocsPointer: false),
-        Case(kind: "PDF", isSVG: false, isPDF: true, isHTML: false, isGoogleDocsPointer: false),
-        Case(kind: "html", isSVG: false, isPDF: false, isHTML: true, isGoogleDocsPointer: false),
+        Case(kind: TestKind.svg, isSVG: true, isPDF: false, isHTML: false, isGoogleDocsPointer: false),
+        Case(kind: TestKind.svg.uppercased(), isSVG: true, isPDF: false, isHTML: false, isGoogleDocsPointer: false),
+        Case(kind: TestKind.pdf, isSVG: false, isPDF: true, isHTML: false, isGoogleDocsPointer: false),
+        Case(kind: TestKind.pdf.uppercased(), isSVG: false, isPDF: true, isHTML: false, isGoogleDocsPointer: false),
+        Case(kind: TestKind.html, isSVG: false, isPDF: false, isHTML: true, isGoogleDocsPointer: false),
         Case(kind: "HTM", isSVG: false, isPDF: false, isHTML: true, isGoogleDocsPointer: false),
         Case(kind: "gsheet", isSVG: false, isPDF: false, isHTML: false, isGoogleDocsPointer: true),
         Case(kind: "GDOC", isSVG: false, isPDF: false, isHTML: false, isGoogleDocsPointer: true),

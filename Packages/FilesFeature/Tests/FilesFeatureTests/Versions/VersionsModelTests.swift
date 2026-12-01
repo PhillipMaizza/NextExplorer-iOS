@@ -122,7 +122,7 @@ struct VersionsModelTests {
         } operation: {
             VersionsModel()
         }
-        await model.load(item: Self.file("photo.jpg"), serverURL: serverURL, account: Self.account)
+        await model.load(item: Self.file(TestFile.photo), serverURL: serverURL, account: Self.account)
         #expect(!model.canViewText)
     }
 
@@ -153,7 +153,7 @@ struct VersionsModelTests {
         #expect(replaced.value.isEmpty)
 
         await model.replaceConfirmed(replacement)?.value
-        #expect(model.statusMessage == L10n.FileInfo.versionReplaced("notes.txt"))
+        #expect(model.statusMessage == L10n.FileInfo.versionReplaced(TestFile.notes))
         #expect(replaced.value == ["\(item.id)|\(version.id)|\(TestPath.docsNotes)"])
         #expect(model.replacement == nil)
         #expect(didChangeFiles.value)

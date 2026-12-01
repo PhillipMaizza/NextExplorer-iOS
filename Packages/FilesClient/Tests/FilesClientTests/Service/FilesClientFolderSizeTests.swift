@@ -13,12 +13,12 @@ extension FilesClientLiveTests {
         func batchPostsThePathsAndKeysTheAnswerByTheRequestedPath() async throws {
             try prepare(statusCode: 200, fixture: .folderSizeBatch)
 
-            let sizes = try await makeClient().folderSizes(serverURL, ["Docs", "Photos"])
+            let sizes = try await makeClient().folderSizes(serverURL, [TestFolder.docs, TestFolder.photos])
 
             try expectRequest(.post, "/api/folder-size/batch")
-            try expectJSONBody(["paths": ["Docs", "Photos"]])
-            #expect(sizes["Docs"]?.sizeBytes == 4096)
-            #expect(sizes["Photos"]?.shownBytes == nil)
+            try expectJSONBody(["paths": [TestFolder.docs, TestFolder.photos]])
+            #expect(sizes[TestFolder.docs]?.sizeBytes == 4096)
+            #expect(sizes[TestFolder.photos]?.shownBytes == nil)
         }
 
         @Test

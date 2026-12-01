@@ -16,7 +16,7 @@
         @Test
         func otherTypesAreNotPrintable() {
             #expect(MacPrintKind(fileName: "movie.mp4") == nil)
-            #expect(MacPrintKind(fileName: "archive.zip") == nil)
+            #expect(MacPrintKind(fileName: TestFile.archive) == nil)
             #expect(MacPrintKind(fileName: "no-extension") == nil)
         }
     }

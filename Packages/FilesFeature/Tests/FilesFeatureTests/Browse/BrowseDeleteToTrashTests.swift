@@ -14,11 +14,10 @@ struct BrowseDeleteToTrashTests {
         static let retentionDays = 30
         static let tooLargeSize: Int64 = 3_000_000_000
         static let budget: Int64 = 2_000_000_000
-        static let folderPath = "Docs"
     }
 
-    private let photo = BrowseFixtures.file(TestFile.vacationPhoto, in: Constants.folderPath)
-    private let notes = BrowseFixtures.file(TestFile.aText, in: Constants.folderPath)
+    private let photo = BrowseFixtures.file(TestFile.vacationPhoto, in: TestFolder.docs)
+    private let notes = BrowseFixtures.file(TestFile.aText, in: TestFolder.docs)
 
     private var allToTrash: DeleteImpact {
         DeleteImpact(shareCount: 1, trash: .init(isEnabled: true, retentionDays: Constants.retentionDays, items: [
@@ -80,7 +79,7 @@ struct BrowseDeleteToTrashTests {
     @Test("Moving to the trash removes the row, writes the listing through and announces the trash")
     func moveToTrash() async throws {
         let cache = DirectoryCacheStore.inMemory()
-        var state = BrowseFixtures.loadedState(Constants.folderPath, items: [photo, notes])
+        var state = BrowseFixtures.loadedState(TestFolder.docs, items: [photo, notes])
         state.deleteConfirmationItem = photo
         state.deleteImpactCheck = .loaded(allToTrash)
         let asked = LockIsolated<[Bool]>([])
@@ -103,7 +102,7 @@ struct BrowseDeleteToTrashTests {
             $0.trashNotice = .init(count: 1, sequence: 1)
         }
         #expect(asked.value == [false])
-        let cached = try #require(cache.read(serverURL: BrowseTestSupport.serverURL, path: Constants.folderPath))
+        let cached = try #require(cache.read(serverURL: BrowseTestSupport.serverURL, path: TestFolder.docs))
         #expect(cached.items.map(\.name) == [TestFile.aText])
     }
 

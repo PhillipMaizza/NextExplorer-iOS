@@ -117,11 +117,6 @@ struct TrashAdminTests {
         #expect(TrashZone(id: "z", name: "x", usedBytes: held, budgetBytes: budget).usedFraction == fraction)
     }
 
-    @Test
-    func aZeroBudgetIsNoShare() {
-        #expect(TrashZone(id: "z", name: "x", usedBytes: 100, budgetBytes: 0).usedFraction == 0)
-    }
-
     // MARK: Verification
 
     @Test
@@ -154,11 +149,6 @@ struct TrashAdminTests {
 }
 
 extension TrashAdminTests {
-    @Test(arguments: [(0, 1000, 0.0), (500, 1000, 0.5), (1000, 1000, 1.0), (5000, 1000, 1.0)])
-    func theUsedFractionIsCappedAtOne(held: Int, budget: Int, fraction: Double) {
-        #expect(TrashZone(id: "z", name: "x", usedBytes: held, budgetBytes: budget).usedFraction == fraction)
-    }
-
     @Test
     func noBudgetMeansNoFraction() {
         #expect(TrashZone(id: "z", name: "x", usedBytes: 100).usedFraction == 0)

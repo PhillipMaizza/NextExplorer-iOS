@@ -6,7 +6,6 @@ import TestUtils
 @Suite("Shared item renaming")
 struct SharedItemRenameTests {
     private enum Constants {
-        static let reportName = "report.pdf"
         static let quarterlyName = "Quarterly.pdf"
         static let quarterly = "Quarterly"
         static let paddedQuarterly = "  Quarterly "
@@ -20,14 +19,14 @@ struct SharedItemRenameTests {
 
     @Test("A typed name replaces the part before the extension, trimmed, and keeps the extension")
     func renameKeepsTheExtension() {
-        #expect(SharedItemLoader.renamed(Constants.reportName, to: Constants.paddedQuarterly) == Constants
+        #expect(SharedItemLoader.renamed(TestFile.report, to: Constants.paddedQuarterly) == Constants
             .quarterlyName)
         #expect(SharedItemLoader.renamed(Constants.photoBase, to: Constants.quarterly) == Constants.quarterly)
     }
 
     @Test("No name, or a blank one, keeps the item's own name", arguments: [nil, "", "   "])
     func blankKeepsTheName(base: String?) {
-        #expect(SharedItemLoader.renamed(Constants.reportName, to: base) == Constants.reportName)
+        #expect(SharedItemLoader.renamed(TestFile.report, to: base) == TestFile.report)
     }
 
     @Test("The editable part is the suggested name without its last extension")
@@ -50,7 +49,7 @@ struct SharedItemRenameTests {
             .appendingPathComponent("RenameTests-\(TestID.uuid().uuidString)")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
-        let file = root.appendingPathComponent(Constants.reportName)
+        let file = root.appendingPathComponent(TestFile.report)
         try Data(Constants.bytes.utf8).write(to: file)
         let uploader = BackgroundUploader(root: root, notifier: UploadNotifier { _ in }, defaults: .standard)
         let batch = try uploader.makeBatch(credentials: Harness.credentials, destination: TestFolder.photos)
