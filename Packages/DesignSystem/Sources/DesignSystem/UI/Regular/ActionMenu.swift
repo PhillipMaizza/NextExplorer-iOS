@@ -193,7 +193,7 @@ public struct ActionMenuDivider: View {
         ActionMenuButton("Download", icon: IconKit.download) {}
         ActionMenuButton("Keep Offline", icon: IconKit.availableOffline) {}
         ActionMenuDivider()
-        ActionMenuButton("Rename…", icon: IconKit.rename, accessory: .shortcut("↵")) {}
+        ActionMenuButton("Rename", icon: IconKit.rename, accessory: .shortcut("↵")) {}
         ActionMenuButton("Duplicate", icon: IconKit.duplicate, accessory: .shortcut("⌘D")) {}
         ActionMenuButton("Compress", icon: IconKit.archiveDocument) {}.disabled(true)
         ActionMenuDivider()

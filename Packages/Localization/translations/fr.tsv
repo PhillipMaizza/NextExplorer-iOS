@@ -69,14 +69,14 @@ browse.actionRefreshSize	Actualiser la taille
 browse.actionExtract	Extraire
 browse.actionExtractHere	Extraire ici
 browse.actionVersions	Versions
-browse.actionShowAllVersions	Afficher toutes les versions…
+browse.actionShowAllVersions	Afficher toutes les versions
 browse.downloadAsTitle	Télécharger %lld éléments en tant que
 browse.downloadOneArchive	Une archive
 browse.downloadSeparateFiles	Fichiers séparés
 browse.downloadSeparateFilesHint	Chaque dossier arrive dans son propre ZIP.
 browse.downloadSaveTo	Enregistrer dans
 browse.downloadToFilesApp	Fichiers
-browse.downloadToShareSheet	Partager…
+browse.downloadToShareSheet	Partager
 browse.actionCompress	Compresser
 browse.actionDownload	Télécharger
 browse.actionAddToFavorites	Ajouter aux favoris
@@ -112,8 +112,8 @@ browse.destinationPickerMoveTitle	Déplacer vers
 browse.destinationPickerConfirmMove	Déplacer ici
 browse.destinationPickerCopyTitle	Copier vers
 browse.destinationPickerConfirmCopy	Copier ici
-browse.actionMoveTo	Déplacer vers…
-browse.actionCopyTo	Copier vers…
+browse.actionMoveTo	Déplacer vers
+browse.actionCopyTo	Copier vers
 browse.destinationPickerNoFolders	Aucun dossier ici
 browse.destinationPickerLoadFailed	Impossible de charger les dossiers.
 browse.destinationPickerRecent	Récents
@@ -752,7 +752,7 @@ offline.preferOfflineToggle	Lire les copies téléchargées
 offline.preferOfflineSubtitle	Utiliser une vidéo téléchargée au lieu de la diffuser lorsqu'elle est disponible.
 offline.tunnelSpeedNote	Accéder à votre serveur via un tunnel distant peut ralentir les téléchargements. Pour les gros fichiers, connectez-vous au même réseau et utilisez l'adresse locale de votre serveur.
 menu.about	À propos de NextExplorer
-menu.rateApp	Noter NextExplorer…
+menu.rateApp	Noter NextExplorer
 menu.support	Assistance NextExplorer
 menu.redo	Rétablir
 menu.undo	Annuler
@@ -770,7 +770,7 @@ browse.clipboardCutOne	%@ prêt à être déplacé
 browse.clipboardCutMany	%lld éléments prêts à être déplacés
 menu.enclosingFolder	Dossier parent
 common.more	Plus
-openWith.print	Imprimer…
+openWith.print	Imprimer
 select.slideTipTitle	Glisser pour sélectionner
 select.slideTipMessage	Faites glisser un doigt sur les éléments, de côté, pour en sélectionner plusieurs à la fois.
 settings.rowAppearance	Apparence
@@ -798,11 +798,11 @@ browse.sectionPersonal	Personnel
 browse.downloadSavedTo	Enregistré dans %@
 browse.downloadSavedAllTo	%1$lld éléments enregistrés dans %2$@
 macSettings.labelFormat	%@ :
-macSettings.addAccount	Ajouter un compte…
+macSettings.addAccount	Ajouter un compte
 macSettings.accountSettings	Réglages du compte
 macSettings.switchAccountHeader	Changer de compte
-macSettings.changePassword	Modifier le mot de passe…
-macSettings.signOut	Se déconnecter…
+macSettings.changePassword	Modifier le mot de passe
+macSettings.signOut	Se déconnecter
 macSettings.switchAccount	Passer à ce compte
 macSettings.username	Nom d’utilisateur
 macSettings.email	E-mail
@@ -813,7 +813,7 @@ macSettings.status	État
 macSettings.statusSignedIn	Connecté
 macSettings.cache	Cache
 macSettings.cachedFiles	Fichiers en cache
-macSettings.support	Aide et assistance…
+macSettings.support	Aide et assistance
 macSettings.permission	Autorisation
 macSettings.icon	Icône
 menu.go	Aller
@@ -828,7 +828,7 @@ fileInfo.rowSoftware	Logiciel
 fileInfo.sectionVersions	Versions
 fileInfo.versionsNone	Aucune version antérieure
 fileInfo.versionsLoadFailed	Impossible de charger les versions. Vérifiez la connexion et réessayez.
-fileInfo.versionRestore	Restaurer…
+fileInfo.versionRestore	Restaurer
 fileInfo.restoreTitle	Restaurer cette version ?
 fileInfo.restoreMessage	Le fichier revient à son état du %@. Son contenu actuel est conservé comme version.
 fileInfo.restoreConfirm	Restaurer
@@ -842,10 +842,10 @@ fileInfo.versionActions	Actions de version
 fileInfo.versionViewText	Afficher le texte
 fileInfo.versionTextTruncated	Seul le début de cette version est affiché.
 fileInfo.versionReplaced	%@ remplacé.
-fileInfo.versionDownload	Télécharger…
+fileInfo.versionDownload	Télécharger
 fileInfo.versionSaveCopy	Enregistrer une copie
-fileInfo.versionRename	Renommer…
-fileInfo.versionReplace	Remplacer un autre fichier…
+fileInfo.versionRename	Renommer
+fileInfo.versionReplace	Remplacer un autre fichier
 fileInfo.replaceTitle	Remplacer ce fichier ?
 fileInfo.replaceMessage	%1$@ est remplacé par la version du %2$@. Son contenu actuel est conservé comme version.
 fileInfo.renameTitle	Renommer la version
@@ -853,14 +853,14 @@ fileInfo.renamePlaceholder	Nom de la version
 fileInfo.versionPin	Conserver cette version
 fileInfo.versionUnpin	Ne plus conserver cette version
 fileInfo.versionKept	Conservée
-fileInfo.versionDelete	Supprimer…
+fileInfo.versionDelete	Supprimer
 fileInfo.deleteTitle	Supprimer cette version ?
-fileInfo.deleteAll	Supprimer toutes les versions…
+fileInfo.deleteAll	Supprimer toutes les versions
 fileInfo.deleteAllTitle	Supprimer toutes les versions ?
 fileInfo.deleteMessage	Les versions supprimées le sont définitivement. Le fichier lui-même reste tel quel.
-macSettings.choose	Choisir…
+macSettings.choose	Choisir
 menu.forward	En avant
-menu.goToFolder	Aller au dossier…
+menu.goToFolder	Aller au dossier
 menu.goToFolderTitle	Aller au dossier :
 menu.copyPath	Copier le chemin
 menu.recentFolders	Dossiers récents
@@ -1263,7 +1263,7 @@ twoFactor.copyCodesButton	Copier les codes
 twoFactor.copyKeyAccessibilityLabel	Copier la clé de configuration
 twoFactor.enrollIntro	Scannez ce code QR avec votre app d'authentification, ou saisissez la clé à la main. Saisissez ensuite le code à 6 chiffres affiché par l'app.
 twoFactor.keyLabel	Clé de configuration
-twoFactor.manageButton	Gérer…
+twoFactor.manageButton	Gérer
 twoFactor.navigationTitle	Authentification à deux facteurs
 twoFactor.newCodesButton	Obtenir de nouveaux codes de récupération
 twoFactor.offIntro	Ajoutez une seconde étape à la connexion. Après votre mot de passe, vous saisirez un code issu d'une app d'authentification.
@@ -1359,7 +1359,7 @@ trash.deletedByShareLink	Lien de partage
 trash.deletedByUnknown	Inconnu
 trash.deletedBy	Supprimé par %@
 trash.restore	Restaurer
-trash.restoreTo	Restaurer vers…
+trash.restoreTo	Restaurer vers
 trash.restoreToTitle	Restaurer vers
 trash.restoreHere	Restaurer ici
 trash.restoreFolder	Restaurer tout le dossier
@@ -1545,7 +1545,7 @@ settings.rowOpensAtLaunch	S’ouvre au lancement
 settings.launchFolderTopLevel	Niveau supérieur
 settings.launchFolderClear	Effacer
 settings.launchFolderFooter	Maintenez le doigt sur un dossier et choisissez Ouvrir au lancement, ou touchez le dossier ci-dessus, pour le changer. Uniquement pour %@ sur ce serveur.
-settings.launchFolderFooterMac	Cliquez avec le bouton droit sur un dossier et choisissez Ouvrir au lancement, ou cliquez sur Choisir…, pour le changer.
+settings.launchFolderFooterMac	Cliquez avec le bouton droit sur un dossier et choisissez Ouvrir au lancement, ou cliquez sur Choisir, pour le changer.
 settings.launchFolderAccount	Pour %@ sur ce serveur
 media.playbackSpeed	Vitesse de lecture
 media.speedValue	%@×

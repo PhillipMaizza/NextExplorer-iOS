@@ -72,14 +72,14 @@ browse.actionRename	Đổi tên
 browse.actionExtract	Giải nén
 browse.actionExtractHere	Giải nén tại đây
 browse.actionVersions	Phiên bản
-browse.actionShowAllVersions	Hiển thị tất cả phiên bản…
+browse.actionShowAllVersions	Hiển thị tất cả phiên bản
 browse.downloadAsTitle	Tải xuống %lld mục dưới dạng
 browse.downloadOneArchive	Một tệp nén
 browse.downloadSeparateFiles	Các tệp riêng
 browse.downloadSeparateFilesHint	Mỗi thư mục đến dưới dạng một tệp ZIP riêng.
 browse.downloadSaveTo	Lưu vào
 browse.downloadToFilesApp	Tệp
-browse.downloadToShareSheet	Chia sẻ…
+browse.downloadToShareSheet	Chia sẻ
 browse.actionCompress	Nén
 browse.actionDownload	Tải xuống
 browse.actionAddToFavorites	Thêm vào Yêu thích
@@ -118,8 +118,8 @@ browse.destinationPickerMoveTitle	Di chuyển đến
 browse.destinationPickerConfirmMove	Di chuyển vào đây
 browse.destinationPickerCopyTitle	Sao chép đến
 browse.destinationPickerConfirmCopy	Sao chép vào đây
-browse.actionMoveTo	Di chuyển đến…
-browse.actionCopyTo	Sao chép đến…
+browse.actionMoveTo	Di chuyển đến
+browse.actionCopyTo	Sao chép đến
 browse.destinationPickerNoFolders	Không có thư mục nào ở đây
 browse.destinationPickerLoadFailed	Không thể tải các thư mục.
 browse.destinationPickerMoveItems#other	Di chuyển %lld mục
@@ -855,7 +855,7 @@ twoFactor.passwordNewCodesIntro	Nhập mật khẩu để thay mã khôi phục.
 twoFactor.passwordTurnOffIntro	Nhập mật khẩu để tắt xác thực hai yếu tố.
 twoFactor.passwordField	Mật khẩu
 twoFactor.passwordConfirmButton	Xác nhận
-twoFactor.manageButton	Quản lý…
+twoFactor.manageButton	Quản lý
 apiTokens.navigationTitle	Token API
 apiTokens.intro	Token API cho phép các tập lệnh và công cụ khác dùng tài khoản của bạn mà không cần mật khẩu. Token chỉ làm những gì quyền truy cập của nó cho phép, và bạn có thể thu hồi bất cứ lúc nào.
 apiTokens.emptyTitle	Không có token API
@@ -985,7 +985,7 @@ offline.preferOfflineToggle	Phát bản sao đã tải xuống
 offline.preferOfflineSubtitle	Dùng video đã tải xuống thay vì phát trực tuyến khi có sẵn.
 offline.tunnelSpeedNote	Truy cập máy chủ qua đường hầm từ xa có thể làm chậm việc tải xuống. Với tệp lớn, hãy kết nối cùng mạng và dùng địa chỉ cục bộ của máy chủ.
 menu.about	Giới thiệu NextExplorer
-menu.rateApp	Đánh giá NextExplorer…
+menu.rateApp	Đánh giá NextExplorer
 menu.support	Hỗ trợ NextExplorer
 menu.redo	Làm lại
 menu.undo	Hoàn tác
@@ -1006,7 +1006,7 @@ browse.clipboardCutOne	%@ sẵn sàng để di chuyển
 browse.clipboardCutMany	%lld mục sẵn sàng để di chuyển
 menu.enclosingFolder	Thư mục chứa
 common.more	Thêm
-openWith.print	In…
+openWith.print	In
 select.slideTipTitle	Trượt để chọn
 select.slideTipMessage	Trượt ngón tay ngang qua các mục để chọn nhiều mục cùng lúc.
 settings.rowAppearance	Giao diện
@@ -1031,11 +1031,11 @@ downloadQueue.savedMany	Đã lưu %lld mục vào Tải xuống
 downloadQueue.bytesOf	%1$@ trên %2$@
 downloadQueue.timeLeft	Còn %@
 browse.sectionPersonal	Cá nhân
-macSettings.addAccount	Thêm tài khoản…
+macSettings.addAccount	Thêm tài khoản
 macSettings.accountSettings	Cài đặt tài khoản
 macSettings.switchAccountHeader	Chuyển tài khoản
-macSettings.changePassword	Đổi mật khẩu…
-macSettings.signOut	Đăng xuất…
+macSettings.changePassword	Đổi mật khẩu
+macSettings.signOut	Đăng xuất
 macSettings.switchAccount	Chuyển sang tài khoản này
 macSettings.username	Tên người dùng
 macSettings.email	Email
@@ -1046,7 +1046,7 @@ macSettings.status	Trạng thái
 macSettings.statusSignedIn	Đã đăng nhập
 macSettings.cache	Bộ nhớ đệm
 macSettings.cachedFiles	Tệp đã lưu bộ nhớ đệm
-macSettings.support	Trợ giúp và hỗ trợ…
+macSettings.support	Trợ giúp và hỗ trợ
 macSettings.permission	Quyền
 macSettings.icon	Biểu tượng
 menu.go	Đi tới
@@ -1060,7 +1060,7 @@ fileInfo.rowSoftware	Phần mềm
 fileInfo.sectionVersions	Phiên bản
 fileInfo.versionsNone	Không có phiên bản trước
 fileInfo.versionsLoadFailed	Không thể tải các phiên bản. Hãy kiểm tra kết nối và thử lại.
-fileInfo.versionRestore	Khôi phục…
+fileInfo.versionRestore	Khôi phục
 fileInfo.restoreTitle	Khôi phục phiên bản này?
 fileInfo.restoreMessage	Tệp sẽ quay về như lúc %@. Nội dung hiện tại được giữ lại thành một phiên bản.
 fileInfo.restoreConfirm	Khôi phục
@@ -1071,22 +1071,22 @@ fileInfo.newLink	Liên kết mới
 fileInfo.versionCurrent	Hiện tại
 fileInfo.quickFavorite	Yêu thích
 fileInfo.versionActions	Thao tác phiên bản
-fileInfo.versionDownload	Tải xuống…
+fileInfo.versionDownload	Tải xuống
 fileInfo.versionSaveCopy	Lưu thành bản sao
-fileInfo.versionRename	Đổi tên…
+fileInfo.versionRename	Đổi tên
 fileInfo.renameTitle	Đổi tên phiên bản
 fileInfo.renamePlaceholder	Tên phiên bản
 fileInfo.versionPin	Giữ phiên bản này
 fileInfo.versionUnpin	Ngừng giữ phiên bản này
 fileInfo.versionKept	Đã giữ
-fileInfo.versionDelete	Xóa…
+fileInfo.versionDelete	Xóa
 fileInfo.deleteTitle	Xóa phiên bản này?
-fileInfo.deleteAll	Xóa tất cả phiên bản…
+fileInfo.deleteAll	Xóa tất cả phiên bản
 fileInfo.deleteAllTitle	Xóa tất cả phiên bản?
 fileInfo.deleteMessage	Các phiên bản đã xóa sẽ mất vĩnh viễn. Bản thân tệp vẫn giữ nguyên.
-macSettings.choose	Chọn…
+macSettings.choose	Chọn
 menu.forward	Tiến
-menu.goToFolder	Đi tới thư mục…
+menu.goToFolder	Đi tới thư mục
 menu.goToFolderTitle	Đi tới thư mục:
 menu.copyPath	Sao chép đường dẫn
 menu.recentFolders	Thư mục gần đây
@@ -1282,7 +1282,7 @@ trash.deletedByShareLink	Liên kết chia sẻ
 trash.deletedByUnknown	Không xác định
 trash.deletedBy	Người xóa: %@
 trash.restore	Khôi phục
-trash.restoreTo	Khôi phục vào…
+trash.restoreTo	Khôi phục vào
 trash.restoreToTitle	Khôi phục vào
 trash.restoreHere	Khôi phục tại đây
 trash.restoreFolder	Khôi phục cả thư mục
@@ -1437,7 +1437,7 @@ settings.rowOpensAtLaunch	Mở khi khởi chạy
 settings.launchFolderTopLevel	Cấp cao nhất
 settings.launchFolderClear	Xoá
 settings.launchFolderFooter	Nhấn giữ một thư mục và chọn Mở khi khởi chạy, hoặc chạm vào thư mục ở trên, để thay đổi. Chỉ cho %@ trên máy chủ này.
-settings.launchFolderFooterMac	Nhấp chuột phải vào thư mục và chọn Mở khi khởi chạy, hoặc nhấp Chọn…, để thay đổi.
+settings.launchFolderFooterMac	Nhấp chuột phải vào thư mục và chọn Mở khi khởi chạy, hoặc nhấp Chọn, để thay đổi.
 settings.launchFolderAccount	Cho %@ trên máy chủ này
 media.playbackSpeed	Tốc độ phát
 media.speedValue	%@×

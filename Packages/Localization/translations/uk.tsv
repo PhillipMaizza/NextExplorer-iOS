@@ -72,14 +72,14 @@ browse.actionRename	Перейменувати
 browse.actionExtract	Розпакувати
 browse.actionExtractHere	Видобути сюди
 browse.actionVersions	Версії
-browse.actionShowAllVersions	Показати всі версії…
+browse.actionShowAllVersions	Показати всі версії
 browse.downloadAsTitle	Завантажити об’єкти (%lld) як
 browse.downloadOneArchive	Один архів
 browse.downloadSeparateFiles	Окремі файли
 browse.downloadSeparateFilesHint	Кожна папка надійде окремим ZIP.
 browse.downloadSaveTo	Зберегти в
 browse.downloadToFilesApp	Файли
-browse.downloadToShareSheet	Поділитися…
+browse.downloadToShareSheet	Поділитися
 browse.actionCompress	Стиснути
 browse.actionDownload	Завантажити
 browse.actionAddToFavorites	Додати до обраного
@@ -118,8 +118,8 @@ browse.destinationPickerMoveTitle	Перемістити до
 browse.destinationPickerConfirmMove	Перемістити сюди
 browse.destinationPickerCopyTitle	Копіювати до
 browse.destinationPickerConfirmCopy	Копіювати сюди
-browse.actionMoveTo	Перемістити до…
-browse.actionCopyTo	Копіювати до…
+browse.actionMoveTo	Перемістити до
+browse.actionCopyTo	Копіювати до
 browse.destinationPickerNoFolders	Тут немає папок
 browse.destinationPickerLoadFailed	Не вдалося завантажити папки.
 browse.destinationPickerMoveItems#one	Перемістити %lld елемент
@@ -894,7 +894,7 @@ twoFactor.passwordNewCodesIntro	Введіть пароль, щоб заміни
 twoFactor.passwordTurnOffIntro	Введіть пароль, щоб вимкнути двофакторну автентифікацію.
 twoFactor.passwordField	Пароль
 twoFactor.passwordConfirmButton	Підтвердити
-twoFactor.manageButton	Керувати…
+twoFactor.manageButton	Керувати
 apiTokens.navigationTitle	Токени API
 apiTokens.intro	Токени API дають змогу скриптам та іншим інструментам використовувати ваш обліковий запис без пароля. Токен виконує лише те, що дозволяє його доступ, і ви можете відкликати його будь-коли.
 apiTokens.emptyTitle	Немає токенів API
@@ -1024,7 +1024,7 @@ offline.preferOfflineToggle	Відтворювати завантажені ко
 offline.preferOfflineSubtitle	Використовувати завантажене відео замість потокової передачі, коли воно доступне.
 offline.tunnelSpeedNote	Доступ до сервера через віддалений тунель може уповільнювати завантаження. Для великих файлів підключіться до тієї самої мережі й скористайтеся локальною адресою сервера.
 menu.about	Про NextExplorer
-menu.rateApp	Оцінити NextExplorer…
+menu.rateApp	Оцінити NextExplorer
 menu.support	Підтримка NextExplorer
 menu.redo	Повторити
 menu.undo	Скасувати
@@ -1045,7 +1045,7 @@ browse.clipboardCutOne	%@ готово до переміщення
 browse.clipboardCutMany	Елементів, готових до переміщення: %lld
 menu.enclosingFolder	Батьківська папка
 common.more	Більше
-openWith.print	Друк…
+openWith.print	Друк
 select.slideTipTitle	Вибір проведенням
 select.slideTipMessage	Проведіть пальцем убік по об’єктах, щоб вибрати кілька одразу.
 settings.rowAppearance	Вигляд
@@ -1070,11 +1070,11 @@ downloadQueue.savedMany	Елементів, збережених у «Заван
 downloadQueue.bytesOf	%1$@ із %2$@
 downloadQueue.timeLeft	Залишилося: %@
 browse.sectionPersonal	Особисте
-macSettings.addAccount	Додати обліковий запис…
+macSettings.addAccount	Додати обліковий запис
 macSettings.accountSettings	Налаштування облікового запису
 macSettings.switchAccountHeader	Змінити обліковий запис
-macSettings.changePassword	Змінити пароль…
-macSettings.signOut	Вийти…
+macSettings.changePassword	Змінити пароль
+macSettings.signOut	Вийти
 macSettings.switchAccount	Перемкнутися на цей обліковий запис
 macSettings.username	Ім’я користувача
 macSettings.email	Електронна пошта
@@ -1085,7 +1085,7 @@ macSettings.status	Стан
 macSettings.statusSignedIn	Вхід виконано
 macSettings.cache	Кеш
 macSettings.cachedFiles	Кешовані файли
-macSettings.support	Довідка й підтримка…
+macSettings.support	Довідка й підтримка
 macSettings.permission	Дозвіл
 macSettings.icon	Значок
 menu.go	Перейти
@@ -1102,7 +1102,7 @@ fileInfo.rowSoftware	Програмне забезпечення
 fileInfo.sectionVersions	Версії
 fileInfo.versionsNone	Немає попередніх версій
 fileInfo.versionsLoadFailed	Не вдалося завантажити версії. Перевірте зʼєднання та спробуйте ще раз.
-fileInfo.versionRestore	Відновити…
+fileInfo.versionRestore	Відновити
 fileInfo.restoreTitle	Відновити цю версію?
 fileInfo.restoreMessage	Файл повернеться до стану на %@. Те, що в ньому зараз, буде збережено як версію.
 fileInfo.restoreConfirm	Відновити
@@ -1113,22 +1113,22 @@ fileInfo.newLink	Нове посилання
 fileInfo.versionCurrent	Поточна
 fileInfo.quickFavorite	Обране
 fileInfo.versionActions	Дії з версією
-fileInfo.versionDownload	Завантажити…
+fileInfo.versionDownload	Завантажити
 fileInfo.versionSaveCopy	Зберегти як копію
-fileInfo.versionRename	Перейменувати…
+fileInfo.versionRename	Перейменувати
 fileInfo.renameTitle	Перейменувати версію
 fileInfo.renamePlaceholder	Назва версії
 fileInfo.versionPin	Зберегти цю версію
 fileInfo.versionUnpin	Припинити зберігати цю версію
 fileInfo.versionKept	Збережена
-fileInfo.versionDelete	Видалити…
+fileInfo.versionDelete	Видалити
 fileInfo.deleteTitle	Видалити цю версію?
-fileInfo.deleteAll	Видалити всі версії…
+fileInfo.deleteAll	Видалити всі версії
 fileInfo.deleteAllTitle	Видалити всі версії?
 fileInfo.deleteMessage	Видалені версії зникають назавжди. Сам файл залишається як є.
-macSettings.choose	Вибрати…
+macSettings.choose	Вибрати
 menu.forward	Вперед
-menu.goToFolder	Перейти до папки…
+menu.goToFolder	Перейти до папки
 menu.goToFolderTitle	Перейти до папки:
 menu.copyPath	Копіювати шлях
 menu.recentFolders	Нещодавні папки
@@ -1360,7 +1360,7 @@ trash.deletedByShareLink	Посилання для спільного досту
 trash.deletedByUnknown	Невідомо
 trash.deletedBy	Видалив: %@
 trash.restore	Відновити
-trash.restoreTo	Відновити в…
+trash.restoreTo	Відновити в
 trash.restoreToTitle	Відновити в
 trash.restoreHere	Відновити сюди
 trash.restoreFolder	Відновити всю папку
@@ -1559,7 +1559,7 @@ settings.rowOpensAtLaunch	Відкривається під час запуск�
 settings.launchFolderTopLevel	Верхній рівень
 settings.launchFolderClear	Очистити
 settings.launchFolderFooter	Натисніть і утримуйте папку та виберіть «Відкривати під час запуску» або торкніться папки вище, щоб змінити. Лише для %@ на цьому сервері.
-settings.launchFolderFooterMac	Клацніть правою кнопкою папку та виберіть «Відкривати під час запуску» або натисніть «Вибрати…», щоб змінити.
+settings.launchFolderFooterMac	Клацніть правою кнопкою папку та виберіть «Відкривати під час запуску» або натисніть «Вибрати», щоб змінити.
 settings.launchFolderAccount	Для %@ на цьому сервері
 media.playbackSpeed	Швидкість відтворення
 media.speedValue	%@×

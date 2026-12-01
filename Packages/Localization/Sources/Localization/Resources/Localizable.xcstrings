@@ -22207,181 +22207,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy To…"
+            "value": "Copy To"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "نسخ إلى…"
+            "value": "نسخ إلى"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopírovat do…"
+            "value": "Kopírovat do"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiér til…"
+            "value": "Kopiér til"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieren nach…"
+            "value": "Kopieren nach"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Αντιγραφή σε…"
+            "value": "Αντιγραφή σε"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiar a…"
+            "value": "Copiar a"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopioi kohteeseen…"
+            "value": "Kopioi kohteeseen"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copier vers…"
+            "value": "Copier vers"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "העתקה אל…"
+            "value": "העתקה אל"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यहां कॉपी करें…"
+            "value": "यहां कॉपी करें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Másolás ide…"
+            "value": "Másolás ide"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salin ke…"
+            "value": "Salin ke"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia in…"
+            "value": "Copia in"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "コピー先…"
+            "value": "コピー先"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "복사할 위치…"
+            "value": "복사할 위치"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopier til…"
+            "value": "Kopier til"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiëren naar…"
+            "value": "Kopiëren naar"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiuj do…"
+            "value": "Kopiuj do"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiar para…"
+            "value": "Copiar para"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiar para…"
+            "value": "Copiar para"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiază în…"
+            "value": "Copiază în"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Скопировать в…"
+            "value": "Скопировать в"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiera till…"
+            "value": "Kopiera till"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "คัดลอกไปที่…"
+            "value": "คัดลอกไปที่"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Şuraya kopyala…"
+            "value": "Şuraya kopyala"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Копіювати до…"
+            "value": "Копіювати до"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sao chép đến…"
+            "value": "Sao chép đến"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "拷贝到…"
+            "value": "拷贝到"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "拷貝到…"
+            "value": "拷貝到"
           }
         }
       }
@@ -24057,181 +24057,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Move To…"
+            "value": "Move To"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "نقل إلى…"
+            "value": "نقل إلى"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Přesunout do…"
+            "value": "Přesunout do"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Flyt til…"
+            "value": "Flyt til"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bewegen nach…"
+            "value": "Bewegen nach"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Μετακίνηση σε…"
+            "value": "Μετακίνηση σε"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mover a…"
+            "value": "Mover a"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Siirrä kohteeseen…"
+            "value": "Siirrä kohteeseen"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Déplacer vers…"
+            "value": "Déplacer vers"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "העברה אל…"
+            "value": "העברה אל"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यहां ले जाएं…"
+            "value": "यहां ले जाएं"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Áthelyezés ide…"
+            "value": "Áthelyezés ide"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pindahkan ke…"
+            "value": "Pindahkan ke"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sposta in…"
+            "value": "Sposta in"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "移動先…"
+            "value": "移動先"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이동할 위치…"
+            "value": "이동할 위치"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Flytt til…"
+            "value": "Flytt til"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verplaatsen naar…"
+            "value": "Verplaatsen naar"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przenieś do…"
+            "value": "Przenieś do"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mover para…"
+            "value": "Mover para"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mover para…"
+            "value": "Mover para"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mută în…"
+            "value": "Mută în"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Переместить в…"
+            "value": "Переместить в"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Flytta till…"
+            "value": "Flytta till"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ย้ายไปที่…"
+            "value": "ย้ายไปที่"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Şuraya taşı…"
+            "value": "Şuraya taşı"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Перемістити до…"
+            "value": "Перемістити до"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Di chuyển đến…"
+            "value": "Di chuyển đến"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "移动到…"
+            "value": "移动到"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "移動到…"
+            "value": "移動到"
           }
         }
       }
@@ -27202,181 +27202,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show All Versions…"
+            "value": "Show All Versions"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "عرض كل الإصدارات…"
+            "value": "عرض كل الإصدارات"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zobrazit všechny verze…"
+            "value": "Zobrazit všechny verze"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vis alle versioner…"
+            "value": "Vis alle versioner"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alle Versionen anzeigen…"
+            "value": "Alle Versionen anzeigen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Εμφάνιση όλων των εκδόσεων…"
+            "value": "Εμφάνιση όλων των εκδόσεων"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostrar todas las versiones…"
+            "value": "Mostrar todas las versiones"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Näytä kaikki versiot…"
+            "value": "Näytä kaikki versiot"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Afficher toutes les versions…"
+            "value": "Afficher toutes les versions"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הצגת כל הגרסאות…"
+            "value": "הצגת כל הגרסאות"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सभी संस्करण दिखाएँ…"
+            "value": "सभी संस्करण दिखाएँ"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Összes verzió megjelenítése…"
+            "value": "Összes verzió megjelenítése"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tampilkan Semua Versi…"
+            "value": "Tampilkan Semua Versi"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostra tutte le versioni…"
+            "value": "Mostra tutte le versioni"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "すべてのバージョンを表示…"
+            "value": "すべてのバージョンを表示"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "모든 버전 보기…"
+            "value": "모든 버전 보기"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vis alle versjoner…"
+            "value": "Vis alle versjoner"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alle versies tonen…"
+            "value": "Alle versies tonen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pokaż wszystkie wersje…"
+            "value": "Pokaż wszystkie wersje"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostrar todas as versões…"
+            "value": "Mostrar todas as versões"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostrar todas as versões…"
+            "value": "Mostrar todas as versões"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Afișează toate versiunile…"
+            "value": "Afișează toate versiunile"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Показать все версии…"
+            "value": "Показать все версии"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Visa alla versioner…"
+            "value": "Visa alla versioner"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "แสดงทุกเวอร์ชัน…"
+            "value": "แสดงทุกเวอร์ชัน"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tüm Sürümleri Göster…"
+            "value": "Tüm Sürümleri Göster"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Показати всі версії…"
+            "value": "Показати всі версії"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hiển thị tất cả phiên bản…"
+            "value": "Hiển thị tất cả phiên bản"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "显示所有版本…"
+            "value": "显示所有版本"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "顯示所有版本…"
+            "value": "顯示所有版本"
           }
         }
       }
@@ -36331,181 +36331,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Share…"
+            "value": "Share"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "مشاركة…"
+            "value": "مشاركة"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sdílet…"
+            "value": "Sdílet"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Del…"
+            "value": "Del"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Teilen…"
+            "value": "Teilen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Κοινοποίηση…"
+            "value": "Κοινοποίηση"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compartir…"
+            "value": "Compartir"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jaa…"
+            "value": "Jaa"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Partager…"
+            "value": "Partager"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "שיתוף…"
+            "value": "שיתוף"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "साझा करें…"
+            "value": "साझा करें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Megosztás…"
+            "value": "Megosztás"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bagikan…"
+            "value": "Bagikan"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Condividi…"
+            "value": "Condividi"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "共有…"
+            "value": "共有"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "공유…"
+            "value": "공유"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Del…"
+            "value": "Del"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delen…"
+            "value": "Delen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Udostępnij…"
+            "value": "Udostępnij"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Partilhar…"
+            "value": "Partilhar"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compartilhar…"
+            "value": "Compartilhar"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Partajează…"
+            "value": "Partajează"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Поделиться…"
+            "value": "Поделиться"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dela…"
+            "value": "Dela"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "แชร์…"
+            "value": "แชร์"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paylaş…"
+            "value": "Paylaş"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Поділитися…"
+            "value": "Поділитися"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chia sẻ…"
+            "value": "Chia sẻ"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "共享…"
+            "value": "共享"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "分享…"
+            "value": "分享"
           }
         }
       }
@@ -96910,181 +96910,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete All Versions…"
+            "value": "Delete All Versions"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "حذف كل الإصدارات…"
+            "value": "حذف كل الإصدارات"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smazat všechny verze…"
+            "value": "Smazat všechny verze"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Slet alle versioner…"
+            "value": "Slet alle versioner"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alle Versionen löschen …"
+            "value": "Alle Versionen löschen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Διαγραφή όλων των εκδόσεων…"
+            "value": "Διαγραφή όλων των εκδόσεων"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminar todas las versiones…"
+            "value": "Eliminar todas las versiones"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Poista kaikki versiot…"
+            "value": "Poista kaikki versiot"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprimer toutes les versions…"
+            "value": "Supprimer toutes les versions"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מחיקת כל הגרסאות…"
+            "value": "מחיקת כל הגרסאות"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सभी संस्करण हटाएँ…"
+            "value": "सभी संस्करण हटाएँ"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Az összes verzió törlése…"
+            "value": "Az összes verzió törlése"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hapus Semua Versi…"
+            "value": "Hapus Semua Versi"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elimina tutte le versioni…"
+            "value": "Elimina tutte le versioni"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "すべてのバージョンを削除…"
+            "value": "すべてのバージョンを削除"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "모든 버전 삭제…"
+            "value": "모든 버전 삭제"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Slett alle versjoner…"
+            "value": "Slett alle versjoner"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verwijder alle versies…"
+            "value": "Verwijder alle versies"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usuń wszystkie wersje…"
+            "value": "Usuń wszystkie wersje"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apagar todas as versões…"
+            "value": "Apagar todas as versões"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apagar todas as versões…"
+            "value": "Apagar todas as versões"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Șterge toate versiunile…"
+            "value": "Șterge toate versiunile"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Удалить все версии…"
+            "value": "Удалить все версии"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Radera alla versioner…"
+            "value": "Radera alla versioner"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ลบทุกเวอร์ชัน…"
+            "value": "ลบทุกเวอร์ชัน"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tüm Sürümleri Sil…"
+            "value": "Tüm Sürümleri Sil"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Видалити всі версії…"
+            "value": "Видалити всі версії"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Xóa tất cả phiên bản…"
+            "value": "Xóa tất cả phiên bản"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "删除所有版本…"
+            "value": "删除所有版本"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "刪除所有版本…"
+            "value": "刪除所有版本"
           }
         }
       }
@@ -104865,181 +104865,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete…"
+            "value": "Delete"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "حذف…"
+            "value": "حذف"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smazat…"
+            "value": "Smazat"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Slet…"
+            "value": "Slet"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Löschen …"
+            "value": "Löschen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Διαγραφή…"
+            "value": "Διαγραφή"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminar…"
+            "value": "Eliminar"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Poista…"
+            "value": "Poista"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprimer…"
+            "value": "Supprimer"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מחיקה…"
+            "value": "מחיקה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "हटाएँ…"
+            "value": "हटाएँ"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Törlés…"
+            "value": "Törlés"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hapus…"
+            "value": "Hapus"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elimina…"
+            "value": "Elimina"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "削除…"
+            "value": "削除"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "삭제…"
+            "value": "삭제"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Slett…"
+            "value": "Slett"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verwijder…"
+            "value": "Verwijder"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usuń…"
+            "value": "Usuń"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apagar…"
+            "value": "Apagar"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apagar…"
+            "value": "Apagar"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Șterge…"
+            "value": "Șterge"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Удалить…"
+            "value": "Удалить"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Radera…"
+            "value": "Radera"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ลบ…"
+            "value": "ลบ"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sil…"
+            "value": "Sil"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Видалити…"
+            "value": "Видалити"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Xóa…"
+            "value": "Xóa"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "删除…"
+            "value": "删除"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "刪除…"
+            "value": "刪除"
           }
         }
       }
@@ -105050,181 +105050,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download…"
+            "value": "Download"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تنزيل…"
+            "value": "تنزيل"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stáhnout…"
+            "value": "Stáhnout"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hent…"
+            "value": "Hent"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Laden …"
+            "value": "Laden"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Λήψη…"
+            "value": "Λήψη"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descargar…"
+            "value": "Descargar"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lataa…"
+            "value": "Lataa"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Télécharger…"
+            "value": "Télécharger"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הורדה…"
+            "value": "הורדה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "डाउनलोड करें…"
+            "value": "डाउनलोड करें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Letöltés…"
+            "value": "Letöltés"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unduh…"
+            "value": "Unduh"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scarica…"
+            "value": "Scarica"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ダウンロード…"
+            "value": "ダウンロード"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "다운로드…"
+            "value": "다운로드"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Last ned…"
+            "value": "Last ned"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download…"
+            "value": "Download"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pobierz…"
+            "value": "Pobierz"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Transferir…"
+            "value": "Transferir"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Baixar…"
+            "value": "Baixar"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descarcă…"
+            "value": "Descarcă"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Загрузить…"
+            "value": "Загрузить"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hämta…"
+            "value": "Hämta"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ดาวน์โหลด…"
+            "value": "ดาวน์โหลด"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İndir…"
+            "value": "İndir"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Завантажити…"
+            "value": "Завантажити"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tải xuống…"
+            "value": "Tải xuống"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "下载…"
+            "value": "下载"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "下載…"
+            "value": "下載"
           }
         }
       }
@@ -105605,181 +105605,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rename…"
+            "value": "Rename"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "إعادة تسمية…"
+            "value": "إعادة تسمية"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Přejmenovat…"
+            "value": "Přejmenovat"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Omdøb…"
+            "value": "Omdøb"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Umbenennen …"
+            "value": "Umbenennen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Μετονομασία…"
+            "value": "Μετονομασία"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Renombrar…"
+            "value": "Renombrar"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nimeä uudelleen…"
+            "value": "Nimeä uudelleen"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Renommer…"
+            "value": "Renommer"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "שינוי שם…"
+            "value": "שינוי שם"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "नाम बदलें…"
+            "value": "नाम बदलें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Átnevezés…"
+            "value": "Átnevezés"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ganti Nama…"
+            "value": "Ganti Nama"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rinomina…"
+            "value": "Rinomina"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "名前を変更…"
+            "value": "名前を変更"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이름 변경…"
+            "value": "이름 변경"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gi nytt navn…"
+            "value": "Gi nytt navn"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wijzig naam…"
+            "value": "Wijzig naam"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zmień nazwę…"
+            "value": "Zmień nazwę"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Renomear…"
+            "value": "Renomear"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Renomear…"
+            "value": "Renomear"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redenumește…"
+            "value": "Redenumește"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Переименовать…"
+            "value": "Переименовать"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Byt namn…"
+            "value": "Byt namn"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปลี่ยนชื่อ…"
+            "value": "เปลี่ยนชื่อ"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yeniden Adlandır…"
+            "value": "Yeniden Adlandır"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Перейменувати…"
+            "value": "Перейменувати"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đổi tên…"
+            "value": "Đổi tên"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "重新命名…"
+            "value": "重新命名"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "重新命名…"
+            "value": "重新命名"
           }
         }
       }
@@ -105790,181 +105790,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Another File…"
+            "value": "Replace Another File"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "استبدال ملف آخر…"
+            "value": "استبدال ملف آخر"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Another File…"
+            "value": "Replace Another File"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Another File…"
+            "value": "Replace Another File"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Andere Datei ersetzen …"
+            "value": "Andere Datei ersetzen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Another File…"
+            "value": "Replace Another File"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reemplazar otro archivo…"
+            "value": "Reemplazar otro archivo"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Another File…"
+            "value": "Replace Another File"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remplacer un autre fichier…"
+            "value": "Remplacer un autre fichier"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Another File…"
+            "value": "Replace Another File"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "दूसरी फ़ाइल बदलें…"
+            "value": "दूसरी फ़ाइल बदलें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Another File…"
+            "value": "Replace Another File"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Another File…"
+            "value": "Replace Another File"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sostituisci un altro file…"
+            "value": "Sostituisci un altro file"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "別のファイルを置き換える…"
+            "value": "別のファイルを置き換える"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "다른 파일 바꾸기…"
+            "value": "다른 파일 바꾸기"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Another File…"
+            "value": "Replace Another File"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ander bestand vervangen…"
+            "value": "Ander bestand vervangen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zastąp inny plik…"
+            "value": "Zastąp inny plik"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Substituir outro ficheiro…"
+            "value": "Substituir outro ficheiro"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Substituir outro arquivo…"
+            "value": "Substituir outro arquivo"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Înlocuiește alt fișier…"
+            "value": "Înlocuiește alt fișier"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Заменить другой файл…"
+            "value": "Заменить другой файл"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ersätt en annan fil…"
+            "value": "Ersätt en annan fil"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Another File…"
+            "value": "Replace Another File"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Another File…"
+            "value": "Replace Another File"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Another File…"
+            "value": "Replace Another File"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Another File…"
+            "value": "Replace Another File"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "替换其他文件…"
+            "value": "替换其他文件"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "取代其他檔案…"
+            "value": "取代其他檔案"
           }
         }
       }
@@ -106160,181 +106160,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restore…"
+            "value": "Restore"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "استعادة…"
+            "value": "استعادة"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Obnovit…"
+            "value": "Obnovit"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gendan…"
+            "value": "Gendan"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wiederherstellen …"
+            "value": "Wiederherstellen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Επαναφορά…"
+            "value": "Επαναφορά"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restaurar…"
+            "value": "Restaurar"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Palauta…"
+            "value": "Palauta"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restaurer…"
+            "value": "Restaurer"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "שחזור…"
+            "value": "שחזור"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "पुनर्स्थापित करें…"
+            "value": "पुनर्स्थापित करें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Visszaállítás…"
+            "value": "Visszaállítás"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulihkan…"
+            "value": "Pulihkan"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ripristina…"
+            "value": "Ripristina"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "復元…"
+            "value": "復元"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "복원…"
+            "value": "복원"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gjenopprett…"
+            "value": "Gjenopprett"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zet terug…"
+            "value": "Zet terug"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przywróć…"
+            "value": "Przywróć"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restaurar…"
+            "value": "Restaurar"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restaurar…"
+            "value": "Restaurar"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restaurează…"
+            "value": "Restaurează"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Восстановить…"
+            "value": "Восстановить"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Återställ…"
+            "value": "Återställ"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "กู้คืน…"
+            "value": "กู้คืน"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Geri Yükle…"
+            "value": "Geri Yükle"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Відновити…"
+            "value": "Відновити"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Khôi phục…"
+            "value": "Khôi phục"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "恢复…"
+            "value": "恢复"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "回復…"
+            "value": "回復"
           }
         }
       }
@@ -127620,181 +127620,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add Account…"
+            "value": "Add Account"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "إضافة حساب…"
+            "value": "إضافة حساب"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Přidat účet…"
+            "value": "Přidat účet"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tilføj konto…"
+            "value": "Tilføj konto"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Account hinzufügen …"
+            "value": "Account hinzufügen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Προσθήκη λογαριασμού…"
+            "value": "Προσθήκη λογαριασμού"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Añadir cuenta…"
+            "value": "Añadir cuenta"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lisää tili…"
+            "value": "Lisää tili"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajouter un compte…"
+            "value": "Ajouter un compte"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הוספת חשבון…"
+            "value": "הוספת חשבון"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "खाता जोड़ें…"
+            "value": "खाता जोड़ें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fiók hozzáadása…"
+            "value": "Fiók hozzáadása"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tambah Akun…"
+            "value": "Tambah Akun"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aggiungi account…"
+            "value": "Aggiungi account"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アカウントを追加…"
+            "value": "アカウントを追加"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "계정 추가…"
+            "value": "계정 추가"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Legg til konto…"
+            "value": "Legg til konto"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Account toevoegen…"
+            "value": "Account toevoegen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dodaj konto…"
+            "value": "Dodaj konto"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adicionar conta…"
+            "value": "Adicionar conta"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adicionar conta…"
+            "value": "Adicionar conta"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adaugă cont…"
+            "value": "Adaugă cont"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Добавить аккаунт…"
+            "value": "Добавить аккаунт"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lägg till konto…"
+            "value": "Lägg till konto"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เพิ่มบัญชี…"
+            "value": "เพิ่มบัญชี"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hesap Ekle…"
+            "value": "Hesap Ekle"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Додати обліковий запис…"
+            "value": "Додати обліковий запис"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thêm tài khoản…"
+            "value": "Thêm tài khoản"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "添加账户…"
+            "value": "添加账户"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "新增帳號…"
+            "value": "新增帳號"
           }
         }
       }
@@ -128175,181 +128175,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Password…"
+            "value": "Change Password"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تغيير كلمة المرور…"
+            "value": "تغيير كلمة المرور"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Změnit heslo…"
+            "value": "Změnit heslo"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skift adgangskode…"
+            "value": "Skift adgangskode"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passwort ändern …"
+            "value": "Passwort ändern"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Αλλαγή κωδικού πρόσβασης…"
+            "value": "Αλλαγή κωδικού πρόσβασης"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cambiar contraseña…"
+            "value": "Cambiar contraseña"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vaihda salasana…"
+            "value": "Vaihda salasana"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modifier le mot de passe…"
+            "value": "Modifier le mot de passe"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "שינוי סיסמה…"
+            "value": "שינוי סיסמה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "पासवर्ड बदलें…"
+            "value": "पासवर्ड बदलें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jelszó módosítása…"
+            "value": "Jelszó módosítása"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ubah Kata Sandi…"
+            "value": "Ubah Kata Sandi"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cambia password…"
+            "value": "Cambia password"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "パスワードを変更…"
+            "value": "パスワードを変更"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "암호 변경…"
+            "value": "암호 변경"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Endre passord…"
+            "value": "Endre passord"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wachtwoord wijzigen…"
+            "value": "Wachtwoord wijzigen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zmień hasło…"
+            "value": "Zmień hasło"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alterar senha…"
+            "value": "Alterar senha"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alterar senha…"
+            "value": "Alterar senha"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schimbă parola…"
+            "value": "Schimbă parola"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Изменить пароль…"
+            "value": "Изменить пароль"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ändra lösenord…"
+            "value": "Ändra lösenord"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปลี่ยนรหัสผ่าน…"
+            "value": "เปลี่ยนรหัสผ่าน"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Parolayı Değiştir…"
+            "value": "Parolayı Değiştir"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Змінити пароль…"
+            "value": "Змінити пароль"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đổi mật khẩu…"
+            "value": "Đổi mật khẩu"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "更改密码…"
+            "value": "更改密码"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "更改密碼…"
+            "value": "更改密碼"
           }
         }
       }
@@ -128360,181 +128360,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose…"
+            "value": "Choose"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "اختيار…"
+            "value": "اختيار"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vybrat…"
+            "value": "Vybrat"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vælg…"
+            "value": "Vælg"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Auswählen …"
+            "value": "Auswählen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Επιλογή…"
+            "value": "Επιλογή"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elegir…"
+            "value": "Elegir"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Valitse…"
+            "value": "Valitse"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choisir…"
+            "value": "Choisir"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "בחירה…"
+            "value": "בחירה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "चुनें…"
+            "value": "चुनें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kiválasztás…"
+            "value": "Kiválasztás"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pilih…"
+            "value": "Pilih"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scegli…"
+            "value": "Scegli"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "選択…"
+            "value": "選択"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "선택…"
+            "value": "선택"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Velg…"
+            "value": "Velg"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kies…"
+            "value": "Kies"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wybierz…"
+            "value": "Wybierz"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escolher…"
+            "value": "Escolher"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escolher…"
+            "value": "Escolher"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alege…"
+            "value": "Alege"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Выбрать…"
+            "value": "Выбрать"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Välj…"
+            "value": "Välj"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เลือก…"
+            "value": "เลือก"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seç…"
+            "value": "Seç"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вибрати…"
+            "value": "Вибрати"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chọn…"
+            "value": "Chọn"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "选取…"
+            "value": "选取"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "選擇…"
+            "value": "選擇"
           }
         }
       }
@@ -129840,181 +129840,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sign Out…"
+            "value": "Sign Out"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تسجيل الخروج…"
+            "value": "تسجيل الخروج"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odhlásit se…"
+            "value": "Odhlásit se"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Log ud…"
+            "value": "Log ud"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abmelden …"
+            "value": "Abmelden"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Αποσύνδεση…"
+            "value": "Αποσύνδεση"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cerrar sesión…"
+            "value": "Cerrar sesión"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kirjaudu ulos…"
+            "value": "Kirjaudu ulos"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se déconnecter…"
+            "value": "Se déconnecter"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "התנתקות…"
+            "value": "התנתקות"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "साइन आउट करें…"
+            "value": "साइन आउट करें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kijelentkezés…"
+            "value": "Kijelentkezés"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keluar…"
+            "value": "Keluar"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esci…"
+            "value": "Esci"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "サインアウト…"
+            "value": "サインアウト"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "로그아웃…"
+            "value": "로그아웃"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logg ut…"
+            "value": "Logg ut"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Afmelden…"
+            "value": "Afmelden"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wyloguj…"
+            "value": "Wyloguj"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sair…"
+            "value": "Sair"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sair…"
+            "value": "Sair"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deconectare…"
+            "value": "Deconectare"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Выйти…"
+            "value": "Выйти"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logga ut…"
+            "value": "Logga ut"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ออกจากระบบ…"
+            "value": "ออกจากระบบ"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oturumu Kapat…"
+            "value": "Oturumu Kapat"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вийти…"
+            "value": "Вийти"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đăng xuất…"
+            "value": "Đăng xuất"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "退出登录…"
+            "value": "退出登录"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "登出…"
+            "value": "登出"
           }
         }
       }
@@ -130395,181 +130395,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Help & Support…"
+            "value": "Help & Support"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "المساعدة والدعم…"
+            "value": "المساعدة والدعم"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nápověda a podpora…"
+            "value": "Nápověda a podpora"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hjælp og support…"
+            "value": "Hjælp og support"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hilfe & Support …"
+            "value": "Hilfe & Support"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Βοήθεια και υποστήριξη…"
+            "value": "Βοήθεια και υποστήριξη"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ayuda y soporte…"
+            "value": "Ayuda y soporte"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ohje ja tuki…"
+            "value": "Ohje ja tuki"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aide et assistance…"
+            "value": "Aide et assistance"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "עזרה ותמיכה…"
+            "value": "עזרה ותמיכה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सहायता और समर्थन…"
+            "value": "सहायता और समर्थन"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Súgó és támogatás…"
+            "value": "Súgó és támogatás"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bantuan & Dukungan…"
+            "value": "Bantuan & Dukungan"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aiuto e supporto…"
+            "value": "Aiuto e supporto"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ヘルプとサポート…"
+            "value": "ヘルプとサポート"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "도움말 및 지원…"
+            "value": "도움말 및 지원"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hjelp og støtte…"
+            "value": "Hjelp og støtte"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hulp en ondersteuning…"
+            "value": "Hulp en ondersteuning"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pomoc i wsparcie…"
+            "value": "Pomoc i wsparcie"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajuda e suporte…"
+            "value": "Ajuda e suporte"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajuda e suporte…"
+            "value": "Ajuda e suporte"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajutor și asistență…"
+            "value": "Ajutor și asistență"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Помощь и поддержка…"
+            "value": "Помощь и поддержка"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hjälp och support…"
+            "value": "Hjälp och support"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ความช่วยเหลือและการสนับสนุน…"
+            "value": "ความช่วยเหลือและการสนับสนุน"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yardım ve Destek…"
+            "value": "Yardım ve Destek"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Довідка й підтримка…"
+            "value": "Довідка й підтримка"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trợ giúp và hỗ trợ…"
+            "value": "Trợ giúp và hỗ trợ"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "帮助与支持…"
+            "value": "帮助与支持"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "幫助與支援…"
+            "value": "幫助與支援"
           }
         }
       }
@@ -134465,181 +134465,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Go to Folder…"
+            "value": "Go to Folder"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "انتقال إلى مجلد…"
+            "value": "انتقال إلى مجلد"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Přejít do složky…"
+            "value": "Přejít do složky"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gå til mappe…"
+            "value": "Gå til mappe"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gehe zum Ordner …"
+            "value": "Gehe zum Ordner"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Μετάβαση σε φάκελο…"
+            "value": "Μετάβαση σε φάκελο"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ir a la carpeta…"
+            "value": "Ir a la carpeta"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Siirry kansioon…"
+            "value": "Siirry kansioon"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aller au dossier…"
+            "value": "Aller au dossier"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מעבר לתיקייה…"
+            "value": "מעבר לתיקייה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "फ़ोल्डर पर जाएँ…"
+            "value": "फ़ोल्डर पर जाएँ"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ugrás mappához…"
+            "value": "Ugrás mappához"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pergi ke Folder…"
+            "value": "Pergi ke Folder"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vai alla cartella…"
+            "value": "Vai alla cartella"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "フォルダへ移動…"
+            "value": "フォルダへ移動"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "폴더로 이동…"
+            "value": "폴더로 이동"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gå til mappe…"
+            "value": "Gå til mappe"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ga naar map…"
+            "value": "Ga naar map"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Idź do folderu…"
+            "value": "Idź do folderu"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ir para a pasta…"
+            "value": "Ir para a pasta"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ir para a pasta…"
+            "value": "Ir para a pasta"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mergi la dosar…"
+            "value": "Mergi la dosar"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Переход к папке…"
+            "value": "Переход к папке"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gå till mapp…"
+            "value": "Gå till mapp"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ไปที่โฟลเดอร์…"
+            "value": "ไปที่โฟลเดอร์"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klasöre Git…"
+            "value": "Klasöre Git"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Перейти до папки…"
+            "value": "Перейти до папки"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đi tới thư mục…"
+            "value": "Đi tới thư mục"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "前往文件夹…"
+            "value": "前往文件夹"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "前往檔案夾…"
+            "value": "前往檔案夾"
           }
         }
       }
@@ -135760,181 +135760,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rate NextExplorer…"
+            "value": "Rate NextExplorer"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "قيّم NextExplorer…"
+            "value": "قيّم NextExplorer"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ohodnotit NextExplorer…"
+            "value": "Ohodnotit NextExplorer"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bedøm NextExplorer…"
+            "value": "Bedøm NextExplorer"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "NextExplorer bewerten …"
+            "value": "NextExplorer bewerten"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Αξιολόγηση του NextExplorer…"
+            "value": "Αξιολόγηση του NextExplorer"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Valorar NextExplorer…"
+            "value": "Valorar NextExplorer"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arvioi NextExplorer…"
+            "value": "Arvioi NextExplorer"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Noter NextExplorer…"
+            "value": "Noter NextExplorer"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "דירוג NextExplorer…"
+            "value": "דירוג NextExplorer"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "NextExplorer को रेट करें…"
+            "value": "NextExplorer को रेट करें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A NextExplorer értékelése…"
+            "value": "A NextExplorer értékelése"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beri Peringkat NextExplorer…"
+            "value": "Beri Peringkat NextExplorer"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Valuta NextExplorer…"
+            "value": "Valuta NextExplorer"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "NextExplorerを評価…"
+            "value": "NextExplorerを評価"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "NextExplorer 평가하기…"
+            "value": "NextExplorer 평가하기"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vurder NextExplorer…"
+            "value": "Vurder NextExplorer"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "NextExplorer beoordelen…"
+            "value": "NextExplorer beoordelen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oceń NextExplorer…"
+            "value": "Oceń NextExplorer"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avaliar o NextExplorer…"
+            "value": "Avaliar o NextExplorer"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avaliar o NextExplorer…"
+            "value": "Avaliar o NextExplorer"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Evaluează NextExplorer…"
+            "value": "Evaluează NextExplorer"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Оценить NextExplorer…"
+            "value": "Оценить NextExplorer"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Betygsätt NextExplorer…"
+            "value": "Betygsätt NextExplorer"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ให้คะแนน NextExplorer…"
+            "value": "ให้คะแนน NextExplorer"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "NextExplorer'ı Değerlendir…"
+            "value": "NextExplorer'ı Değerlendir"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Оцінити NextExplorer…"
+            "value": "Оцінити NextExplorer"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đánh giá NextExplorer…"
+            "value": "Đánh giá NextExplorer"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "为 NextExplorer 评分…"
+            "value": "为 NextExplorer 评分"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "為 NextExplorer 評分…"
+            "value": "為 NextExplorer 評分"
           }
         }
       }
@@ -145935,175 +145935,175 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Print…"
+            "value": "Print"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "طباعة…"
+            "value": "طباعة"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tisk…"
+            "value": "Tisk"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Udskriv…"
+            "value": "Udskriv"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drucken …"
+            "value": "Drucken"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Εκτύπωση…"
+            "value": "Εκτύπωση"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Imprimir…"
+            "value": "Imprimir"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tulosta…"
+            "value": "Tulosta"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Imprimer…"
+            "value": "Imprimer"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הדפסה…"
+            "value": "הדפסה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "प्रिंट करें…"
+            "value": "प्रिंट करें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nyomtatás…"
+            "value": "Nyomtatás"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cetak…"
+            "value": "Cetak"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stampa…"
+            "value": "Stampa"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "プリント…"
+            "value": "プリント"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "프린트…"
+            "value": "프린트"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skriv ut…"
+            "value": "Skriv ut"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Druk af…"
+            "value": "Druk af"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drukuj…"
+            "value": "Drukuj"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Imprimir…"
+            "value": "Imprimir"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Imprimir…"
+            "value": "Imprimir"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tipărește…"
+            "value": "Tipărește"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Напечатать…"
+            "value": "Напечатать"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skriv ut …"
+            "value": "Skriv ut"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "พิมพ์…"
+            "value": "พิมพ์"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yazdır…"
+            "value": "Yazdır"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Друк…"
+            "value": "Друк"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "In…"
+            "value": "In"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "打印…"
+            "value": "打印"
           }
         },
         "zh-TW": {
@@ -169060,175 +169060,175 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Right click a folder and choose Open at Launch, or click Choose…, to change it."
+            "value": "Right click a folder and choose Open at Launch, or click Choose, to change it."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "انقر بزر الماوس الأيمن على مجلد واختر «فتح عند التشغيل»، أو انقر «اختيار…»، لتغييره."
+            "value": "انقر بزر الماوس الأيمن على مجلد واختر «فتح عند التشغيل»، أو انقر «اختيار»، لتغييره."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klikněte pravým tlačítkem na složku a zvolte Otevřít při spuštění, nebo klikněte na Vybrat…"
+            "value": "Klikněte pravým tlačítkem na složku a zvolte Otevřít při spuštění, nebo klikněte na Vybrat"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Højreklik på en mappe og vælg Åbn ved start, eller klik på Vælg…, for at ændre det."
+            "value": "Højreklik på en mappe og vælg Åbn ved start, eller klik på Vælg, for at ændre det."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klicke mit der rechten Maustaste auf einen Ordner und wähle „Beim Start öffnen“ oder klicke auf „Auswählen …“, um das zu ändern."
+            "value": "Klicke mit der rechten Maustaste auf einen Ordner und wähle „Beim Start öffnen“ oder klicke auf „Auswählen“, um das zu ändern."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Κάντε δεξί κλικ σε έναν φάκελο και επιλέξτε Άνοιγμα κατά την εκκίνηση, ή κάντε κλικ στο Επιλογή…, για αλλαγή."
+            "value": "Κάντε δεξί κλικ σε έναν φάκελο και επιλέξτε Άνοιγμα κατά την εκκίνηση, ή κάντε κλικ στο Επιλογή, για αλλαγή."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Haz clic derecho en una carpeta y elige Abrir al iniciar, o haz clic en Elegir…, para cambiarla."
+            "value": "Haz clic derecho en una carpeta y elige Abrir al iniciar, o haz clic en Elegir, para cambiarla."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Napsauta kansiota hiiren oikealla ja valitse Avaa käynnistyksessä tai napsauta Valitse… vaihtaaksesi."
+            "value": "Napsauta kansiota hiiren oikealla ja valitse Avaa käynnistyksessä tai napsauta Valitse vaihtaaksesi."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cliquez avec le bouton droit sur un dossier et choisissez Ouvrir au lancement, ou cliquez sur Choisir…, pour le changer."
+            "value": "Cliquez avec le bouton droit sur un dossier et choisissez Ouvrir au lancement, ou cliquez sur Choisir, pour le changer."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לחצו לחיצה ימנית על תיקייה ובחרו ״פתיחה בהפעלה״, או לחצו ״בחירה…״, כדי לשנות."
+            "value": "לחצו לחיצה ימנית על תיקייה ובחרו ״פתיחה בהפעלה״, או לחצו ״בחירה״, כדי לשנות."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "बदलने के लिए किसी फ़ोल्डर पर राइट क्लिक करें और लॉन्च पर खोलें चुनें, या चुनें… पर क्लिक करें।"
+            "value": "बदलने के लिए किसी फ़ोल्डर पर राइट क्लिक करें और लॉन्च पर खोलें चुनें, या चुनें पर क्लिक करें।"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kattints jobb gombbal egy mappára, és válaszd a Megnyitás indításkor lehetőséget, vagy kattints a Kiválasztás… gombra."
+            "value": "Kattints jobb gombbal egy mappára, és válaszd a Megnyitás indításkor lehetőséget, vagy kattints a Kiválasztás gombra."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klik kanan folder lalu pilih Buka saat Diluncurkan, atau klik Pilih…, untuk mengubahnya."
+            "value": "Klik kanan folder lalu pilih Buka saat Diluncurkan, atau klik Pilih, untuk mengubahnya."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fai clic destro su una cartella e scegli Apri all’avvio, oppure fai clic su Scegli…, per cambiarla."
+            "value": "Fai clic destro su una cartella e scegli Apri all’avvio, oppure fai clic su Scegli, per cambiarla."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "変更するには、フォルダを右クリックして「起動時に開く」を選ぶか、「選択…」をクリックします。"
+            "value": "変更するには、フォルダを右クリックして「起動時に開く」を選ぶか、「選択」をクリックします。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "폴더를 오른쪽 클릭하고 실행 시 열기를 선택하거나 선택…을 클릭하여 변경하세요."
+            "value": "폴더를 오른쪽 클릭하고 실행 시 열기를 선택하거나 선택을 클릭하여 변경하세요."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Høyreklikk på en mappe og velg Åpne ved oppstart, eller klikk på Velg …, for å endre det."
+            "value": "Høyreklikk på en mappe og velg Åpne ved oppstart, eller klikk på Velg, for å endre det."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klik met de rechtermuisknop op een map en kies Openen bij starten, of klik op Kies…, om dit te wijzigen."
+            "value": "Klik met de rechtermuisknop op een map en kies Openen bij starten, of klik op Kies, om dit te wijzigen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kliknij folder prawym przyciskiem i wybierz Otwieraj przy uruchomieniu albo kliknij Wybierz…, aby to zmienić."
+            "value": "Kliknij folder prawym przyciskiem i wybierz Otwieraj przy uruchomieniu albo kliknij Wybierz, aby to zmienić."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clique com o botão direito numa pasta e escolha Abrir ao iniciar, ou clique em Escolher…, para alterar."
+            "value": "Clique com o botão direito numa pasta e escolha Abrir ao iniciar, ou clique em Escolher, para alterar."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clique com o botão direito em uma pasta e escolha Abrir ao Iniciar, ou clique em Escolher…, para mudar."
+            "value": "Clique com o botão direito em uma pasta e escolha Abrir ao Iniciar, ou clique em Escolher, para mudar."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fă clic dreapta pe un dosar și alege Deschide la pornire, sau fă clic pe Alege…, pentru a schimba."
+            "value": "Fă clic dreapta pe un dosar și alege Deschide la pornire, sau fă clic pe Alege, pentru a schimba."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нажмите правой кнопкой на папку и выберите «Открывать при запуске» или нажмите «Выбрать…», чтобы изменить."
+            "value": "Нажмите правой кнопкой на папку и выберите «Открывать при запуске» или нажмите «Выбрать», чтобы изменить."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Högerklicka på en mapp och välj Öppna vid start, eller klicka på Välj …, för att ändra."
+            "value": "Högerklicka på en mapp och välj Öppna vid start, eller klicka på Välj, för att ändra."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "คลิกขวาที่โฟลเดอร์แล้วเลือกเปิดเมื่อเริ่มแอป หรือคลิกเลือก… เพื่อเปลี่ยน"
+            "value": "คลิกขวาที่โฟลเดอร์แล้วเลือกเปิดเมื่อเริ่มแอป หรือคลิกเลือก เพื่อเปลี่ยน"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Değiştirmek için bir klasöre sağ tıklayıp Açılışta Aç'ı seçin ya da Seç… düğmesine tıklayın."
+            "value": "Değiştirmek için bir klasöre sağ tıklayıp Açılışta Aç'ı seçin ya da Seç düğmesine tıklayın."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Клацніть правою кнопкою папку та виберіть «Відкривати під час запуску» або натисніть «Вибрати…», щоб змінити."
+            "value": "Клацніть правою кнопкою папку та виберіть «Відкривати під час запуску» або натисніть «Вибрати», щоб змінити."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nhấp chuột phải vào thư mục và chọn Mở khi khởi chạy, hoặc nhấp Chọn…, để thay đổi."
+            "value": "Nhấp chuột phải vào thư mục và chọn Mở khi khởi chạy, hoặc nhấp Chọn, để thay đổi."
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "右键点按文件夹并选择“启动时打开”，或点按“选择…”即可更改。"
+            "value": "右键点按文件夹并选择“启动时打开”，或点按“选择”即可更改。"
           }
         },
         "zh-TW": {
@@ -237019,181 +237019,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restore To…"
+            "value": "Restore To"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "استعادة إلى…"
+            "value": "استعادة إلى"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Obnovit do…"
+            "value": "Obnovit do"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gendan til…"
+            "value": "Gendan til"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wiederherstellen nach…"
+            "value": "Wiederherstellen nach"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Επαναφορά σε…"
+            "value": "Επαναφορά σε"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restaurar en…"
+            "value": "Restaurar en"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Palauta kohteeseen…"
+            "value": "Palauta kohteeseen"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restaurer vers…"
+            "value": "Restaurer vers"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "שחזור אל…"
+            "value": "שחזור אל"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कहीं और पुनर्स्थापित करें…"
+            "value": "कहीं और पुनर्स्थापित करें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Visszaállítás ide…"
+            "value": "Visszaállítás ide"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulihkan ke…"
+            "value": "Pulihkan ke"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ripristina in…"
+            "value": "Ripristina in"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "復元先を選択…"
+            "value": "復元先を選択"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "다른 위치에 복원…"
+            "value": "다른 위치에 복원"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gjenopprett til…"
+            "value": "Gjenopprett til"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Terugzetten naar…"
+            "value": "Terugzetten naar"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przywróć do…"
+            "value": "Przywróć do"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restaurar para…"
+            "value": "Restaurar para"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restaurar em…"
+            "value": "Restaurar em"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restaurează în…"
+            "value": "Restaurează în"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Восстановить в…"
+            "value": "Восстановить в"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Återställ till…"
+            "value": "Återställ till"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "กู้คืนไปที่…"
+            "value": "กู้คืนไปที่"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Şuraya Geri Yükle…"
+            "value": "Şuraya Geri Yükle"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Відновити в…"
+            "value": "Відновити в"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Khôi phục vào…"
+            "value": "Khôi phục vào"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "还原到…"
+            "value": "还原到"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "還原到…"
+            "value": "還原到"
           }
         }
       }
@@ -254939,181 +254939,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manage…"
+            "value": "Manage"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "إدارة…"
+            "value": "إدارة"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spravovat…"
+            "value": "Spravovat"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Administrer…"
+            "value": "Administrer"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verwalten…"
+            "value": "Verwalten"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Διαχείριση…"
+            "value": "Διαχείριση"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gestionar…"
+            "value": "Gestionar"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hallinnoi…"
+            "value": "Hallinnoi"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gérer…"
+            "value": "Gérer"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "ניהול…"
+            "value": "ניהול"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "प्रबंधित करें…"
+            "value": "प्रबंधित करें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kezelés…"
+            "value": "Kezelés"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kelola…"
+            "value": "Kelola"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gestisci…"
+            "value": "Gestisci"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "管理…"
+            "value": "管理"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "관리…"
+            "value": "관리"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Administrer…"
+            "value": "Administrer"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beheren…"
+            "value": "Beheren"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zarządzaj…"
+            "value": "Zarządzaj"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gerir…"
+            "value": "Gerir"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gerenciar…"
+            "value": "Gerenciar"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gestionează…"
+            "value": "Gestionează"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Управление…"
+            "value": "Управление"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hantera…"
+            "value": "Hantera"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "จัดการ…"
+            "value": "จัดการ"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yönet…"
+            "value": "Yönet"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Керувати…"
+            "value": "Керувати"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quản lý…"
+            "value": "Quản lý"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "管理…"
+            "value": "管理"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "管理…"
+            "value": "管理"
           }
         }
       }

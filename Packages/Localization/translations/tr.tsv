@@ -72,14 +72,14 @@ browse.actionRename	Yeniden Adlandır
 browse.actionExtract	Arşivden Çıkar
 browse.actionExtractHere	Buraya çıkar
 browse.actionVersions	Sürümler
-browse.actionShowAllVersions	Tüm Sürümleri Göster…
+browse.actionShowAllVersions	Tüm Sürümleri Göster
 browse.downloadAsTitle	%lld öğeyi şöyle indir
 browse.downloadOneArchive	Tek Arşiv
 browse.downloadSeparateFiles	Ayrı Dosyalar
 browse.downloadSeparateFilesHint	Her klasör kendi ZIP dosyası olarak gelir.
 browse.downloadSaveTo	Şuraya kaydet
 browse.downloadToFilesApp	Dosyalar
-browse.downloadToShareSheet	Paylaş…
+browse.downloadToShareSheet	Paylaş
 browse.actionCompress	Sıkıştır
 browse.actionDownload	İndir
 browse.actionAddToFavorites	Favorilere Ekle
@@ -118,8 +118,8 @@ browse.destinationPickerMoveTitle	Şuraya taşı
 browse.destinationPickerConfirmMove	Buraya Taşı
 browse.destinationPickerCopyTitle	Şuraya kopyala
 browse.destinationPickerConfirmCopy	Buraya Kopyala
-browse.actionMoveTo	Şuraya taşı…
-browse.actionCopyTo	Şuraya kopyala…
+browse.actionMoveTo	Şuraya taşı
+browse.actionCopyTo	Şuraya kopyala
 browse.destinationPickerNoFolders	Burada klasör yok
 browse.destinationPickerLoadFailed	Klasörler yüklenemedi.
 browse.destinationPickerMoveItems#one	%lld Öğeyi Taşı
@@ -868,7 +868,7 @@ twoFactor.passwordNewCodesIntro	Kurtarma kodlarınızı değiştirmek için paro
 twoFactor.passwordTurnOffIntro	İki faktörlü kimlik doğrulamayı kapatmak için parolanızı girin.
 twoFactor.passwordField	Parola
 twoFactor.passwordConfirmButton	Onayla
-twoFactor.manageButton	Yönet…
+twoFactor.manageButton	Yönet
 apiTokens.navigationTitle	API Belirteçleri
 apiTokens.intro	API belirteçleri, betiklerin ve diğer araçların parolanız olmadan hesabınızı kullanmasına izin verir. Bir belirteç yalnızca erişiminin izin verdiğini yapar ve istediğiniz zaman geçersiz kılabilirsiniz.
 apiTokens.emptyTitle	API belirteci yok
@@ -998,7 +998,7 @@ offline.preferOfflineToggle	İndirilen Kopyaları Oynat
 offline.preferOfflineSubtitle	İndirilmiş bir video varsa akış yerine onu kullan.
 offline.tunnelSpeedNote	Sunucunuza uzak bir tünel üzerinden ulaşmak indirmeleri yavaşlatabilir. Büyük dosyalar için aynı ağa bağlanın ve sunucunuzun yerel adresini kullanın.
 menu.about	NextExplorer Hakkında
-menu.rateApp	NextExplorer'ı Değerlendir…
+menu.rateApp	NextExplorer'ı Değerlendir
 menu.support	NextExplorer Desteği
 menu.redo	Yinele
 menu.undo	Geri Al
@@ -1019,7 +1019,7 @@ browse.clipboardCutOne	%@ taşımaya hazır
 browse.clipboardCutMany	%lld öğe taşımaya hazır
 menu.enclosingFolder	Üst Klasör
 common.more	Daha Fazla
-openWith.print	Yazdır…
+openWith.print	Yazdır
 select.slideTipTitle	Seçmek için kaydırın
 select.slideTipMessage	Birden fazla öğeyi aynı anda seçmek için parmağınızı öğelerin üzerinde yana kaydırın.
 settings.rowAppearance	Görünüm
@@ -1044,11 +1044,11 @@ downloadQueue.savedMany	%lld öğe İndirilenler'e kaydedildi
 downloadQueue.bytesOf	%1$@ / %2$@
 downloadQueue.timeLeft	%@ kaldı
 browse.sectionPersonal	Kişisel
-macSettings.addAccount	Hesap Ekle…
+macSettings.addAccount	Hesap Ekle
 macSettings.accountSettings	Hesap Ayarları
 macSettings.switchAccountHeader	Hesap Değiştir
-macSettings.changePassword	Parolayı Değiştir…
-macSettings.signOut	Oturumu Kapat…
+macSettings.changePassword	Parolayı Değiştir
+macSettings.signOut	Oturumu Kapat
 macSettings.switchAccount	Bu Hesaba Geç
 macSettings.username	Kullanıcı adı
 macSettings.email	E-posta
@@ -1059,7 +1059,7 @@ macSettings.status	Durum
 macSettings.statusSignedIn	Oturum Açık
 macSettings.cache	Önbellek
 macSettings.cachedFiles	Önbellekteki dosyalar
-macSettings.support	Yardım ve Destek…
+macSettings.support	Yardım ve Destek
 macSettings.permission	İzin
 macSettings.icon	Simge
 menu.go	Git
@@ -1074,7 +1074,7 @@ fileInfo.rowSoftware	Yazılım
 fileInfo.sectionVersions	Sürümler
 fileInfo.versionsNone	Önceki sürüm yok
 fileInfo.versionsLoadFailed	Sürümler yüklenemedi. Bağlantını kontrol edip yeniden dene.
-fileInfo.versionRestore	Geri Yükle…
+fileInfo.versionRestore	Geri Yükle
 fileInfo.restoreTitle	Bu sürüm geri yüklensin mi?
 fileInfo.restoreMessage	Dosya, %@ tarihindeki haline döner. Şu anda içerdiği ise bir sürüm olarak saklanır.
 fileInfo.restoreConfirm	Geri Yükle
@@ -1085,22 +1085,22 @@ fileInfo.newLink	Yeni Bağlantı
 fileInfo.versionCurrent	Geçerli
 fileInfo.quickFavorite	Favori
 fileInfo.versionActions	Sürüm eylemleri
-fileInfo.versionDownload	İndir…
+fileInfo.versionDownload	İndir
 fileInfo.versionSaveCopy	Kopya Olarak Kaydet
-fileInfo.versionRename	Yeniden Adlandır…
+fileInfo.versionRename	Yeniden Adlandır
 fileInfo.renameTitle	Sürümü Yeniden Adlandır
 fileInfo.renamePlaceholder	Sürüm adı
 fileInfo.versionPin	Bu Sürümü Sakla
 fileInfo.versionUnpin	Bu Sürümü Saklamayı Bırak
 fileInfo.versionKept	Saklanıyor
-fileInfo.versionDelete	Sil…
+fileInfo.versionDelete	Sil
 fileInfo.deleteTitle	Bu sürüm silinsin mi?
-fileInfo.deleteAll	Tüm Sürümleri Sil…
+fileInfo.deleteAll	Tüm Sürümleri Sil
 fileInfo.deleteAllTitle	Tüm sürümler silinsin mi?
 fileInfo.deleteMessage	Silinen sürümler kalıcı olarak gider. Dosyanın kendisi olduğu gibi kalır.
-macSettings.choose	Seç…
+macSettings.choose	Seç
 menu.forward	İleri
-menu.goToFolder	Klasöre Git…
+menu.goToFolder	Klasöre Git
 menu.goToFolderTitle	Klasöre git:
 menu.copyPath	Yolu Kopyala
 menu.recentFolders	Son Klasörler
@@ -1308,7 +1308,7 @@ trash.deletedByShareLink	Paylaşım bağlantısı
 trash.deletedByUnknown	Bilinmiyor
 trash.deletedBy	Silen: %@
 trash.restore	Geri Yükle
-trash.restoreTo	Şuraya Geri Yükle…
+trash.restoreTo	Şuraya Geri Yükle
 trash.restoreToTitle	Şuraya Geri Yükle
 trash.restoreHere	Buraya Geri Yükle
 trash.restoreFolder	Tüm Klasörü Geri Yükle
@@ -1475,7 +1475,7 @@ settings.rowOpensAtLaunch	Açılışta Açılır
 settings.launchFolderTopLevel	En Üst Düzey
 settings.launchFolderClear	Temizle
 settings.launchFolderFooter	Değiştirmek için bir klasöre uzun basıp Açılışta Aç'ı seçin ya da yukarıdaki klasöre dokunun. Yalnızca bu sunucudaki %@ için.
-settings.launchFolderFooterMac	Değiştirmek için bir klasöre sağ tıklayıp Açılışta Aç'ı seçin ya da Seç… düğmesine tıklayın.
+settings.launchFolderFooterMac	Değiştirmek için bir klasöre sağ tıklayıp Açılışta Aç'ı seçin ya da Seç düğmesine tıklayın.
 settings.launchFolderAccount	Bu sunucudaki %@ için
 media.playbackSpeed	Oynatma Hızı
 media.speedValue	%@×

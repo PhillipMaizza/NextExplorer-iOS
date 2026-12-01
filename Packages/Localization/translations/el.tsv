@@ -72,14 +72,14 @@ browse.actionRename	Μετονομασία
 browse.actionExtract	Εξαγωγή
 browse.actionExtractHere	Αποσυμπίεση εδώ
 browse.actionVersions	Εκδόσεις
-browse.actionShowAllVersions	Εμφάνιση όλων των εκδόσεων…
+browse.actionShowAllVersions	Εμφάνιση όλων των εκδόσεων
 browse.downloadAsTitle	Λήψη %lld στοιχείων ως
 browse.downloadOneArchive	Ένα αρχείο συμπίεσης
 browse.downloadSeparateFiles	Ξεχωριστά αρχεία
 browse.downloadSeparateFilesHint	Κάθε φάκελος έρχεται ως ξεχωριστό ZIP.
 browse.downloadSaveTo	Αποθήκευση σε
 browse.downloadToFilesApp	Αρχεία
-browse.downloadToShareSheet	Κοινοποίηση…
+browse.downloadToShareSheet	Κοινοποίηση
 browse.actionCompress	Συμπίεση
 browse.actionDownload	Λήψη
 browse.actionAddToFavorites	Προσθήκη στα Αγαπημένα
@@ -118,8 +118,8 @@ browse.destinationPickerMoveTitle	Μετακίνηση σε
 browse.destinationPickerConfirmMove	Μετακίνηση εδώ
 browse.destinationPickerCopyTitle	Αντιγραφή σε
 browse.destinationPickerConfirmCopy	Αντιγραφή εδώ
-browse.actionMoveTo	Μετακίνηση σε…
-browse.actionCopyTo	Αντιγραφή σε…
+browse.actionMoveTo	Μετακίνηση σε
+browse.actionCopyTo	Αντιγραφή σε
 browse.destinationPickerNoFolders	Δεν υπάρχουν φάκελοι εδώ
 browse.destinationPickerLoadFailed	Δεν ήταν δυνατή η φόρτωση των φακέλων.
 browse.destinationPickerMoveItems#one	Μετακίνηση %lld στοιχείου
@@ -868,7 +868,7 @@ twoFactor.passwordNewCodesIntro	Εισαγάγετε τον κωδικό πρό�
 twoFactor.passwordTurnOffIntro	Εισαγάγετε τον κωδικό πρόσβασής σας για να απενεργοποιήσετε τον έλεγχο ταυτότητας δύο παραγόντων.
 twoFactor.passwordField	Κωδικός πρόσβασης
 twoFactor.passwordConfirmButton	Επιβεβαίωση
-twoFactor.manageButton	Διαχείριση…
+twoFactor.manageButton	Διαχείριση
 apiTokens.navigationTitle	Διακριτικά API
 apiTokens.intro	Τα διακριτικά API επιτρέπουν σε σενάρια και άλλα εργαλεία να χρησιμοποιούν τον λογαριασμό σας χωρίς τον κωδικό πρόσβασής σας. Ένα διακριτικό κάνει μόνο ό,τι επιτρέπει η πρόσβασή του και μπορείτε να το ανακαλέσετε οποιαδήποτε στιγμή.
 apiTokens.emptyTitle	Κανένα διακριτικό API
@@ -998,7 +998,7 @@ offline.preferOfflineToggle	Αναπαραγωγή ληφθέντων αντιγ
 offline.preferOfflineSubtitle	Χρήση ληφθέντος βίντεο αντί ροής όταν είναι διαθέσιμο.
 offline.tunnelSpeedNote	Η πρόσβαση στον διακομιστή μέσω απομακρυσμένης σήραγγας μπορεί να επιβραδύνει τις λήψεις. Για μεγάλα αρχεία, συνδεθείτε στο ίδιο δίκτυο και χρησιμοποιήστε την τοπική διεύθυνση του διακομιστή.
 menu.about	Σχετικά με το NextExplorer
-menu.rateApp	Αξιολόγηση του NextExplorer…
+menu.rateApp	Αξιολόγηση του NextExplorer
 menu.support	Υποστήριξη NextExplorer
 menu.redo	Επανάληψη
 menu.undo	Αναίρεση
@@ -1019,7 +1019,7 @@ browse.clipboardCutOne	Το %@ είναι έτοιμο για μετακίνησ
 browse.clipboardCutMany	%lld στοιχεία έτοιμα για μετακίνηση
 menu.enclosingFolder	Περιέχων φάκελος
 common.more	Περισσότερα
-openWith.print	Εκτύπωση…
+openWith.print	Εκτύπωση
 select.slideTipTitle	Σύρετε για επιλογή
 select.slideTipMessage	Σύρετε ένα δάχτυλο πλάγια πάνω από στοιχεία για να επιλέξετε πολλά μαζί.
 settings.rowAppearance	Εμφάνιση
@@ -1044,11 +1044,11 @@ downloadQueue.savedMany	%lld στοιχεία αποθηκεύτηκαν στι�
 downloadQueue.bytesOf	%1$@ από %2$@
 downloadQueue.timeLeft	Απομένουν %@
 browse.sectionPersonal	Προσωπικά
-macSettings.addAccount	Προσθήκη λογαριασμού…
+macSettings.addAccount	Προσθήκη λογαριασμού
 macSettings.accountSettings	Ρυθμίσεις λογαριασμού
 macSettings.switchAccountHeader	Εναλλαγή λογαριασμού
-macSettings.changePassword	Αλλαγή κωδικού πρόσβασης…
-macSettings.signOut	Αποσύνδεση…
+macSettings.changePassword	Αλλαγή κωδικού πρόσβασης
+macSettings.signOut	Αποσύνδεση
 macSettings.switchAccount	Εναλλαγή σε αυτόν τον λογαριασμό
 macSettings.username	Όνομα χρήστη
 macSettings.email	Email
@@ -1059,7 +1059,7 @@ macSettings.status	Κατάσταση
 macSettings.statusSignedIn	Συνδεδεμένος
 macSettings.cache	Προσωρινή μνήμη
 macSettings.cachedFiles	Αρχεία στην κρυφή μνήμη
-macSettings.support	Βοήθεια και υποστήριξη…
+macSettings.support	Βοήθεια και υποστήριξη
 macSettings.permission	Δικαίωμα
 macSettings.icon	Εικονίδιο
 menu.go	Μετάβαση
@@ -1074,7 +1074,7 @@ fileInfo.rowSoftware	Λογισμικό
 fileInfo.sectionVersions	Εκδόσεις
 fileInfo.versionsNone	Δεν υπάρχουν προηγούμενες εκδόσεις
 fileInfo.versionsLoadFailed	Δεν ήταν δυνατή η φόρτωση των εκδόσεων. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.
-fileInfo.versionRestore	Επαναφορά…
+fileInfo.versionRestore	Επαναφορά
 fileInfo.restoreTitle	Επαναφορά αυτής της έκδοσης;
 fileInfo.restoreMessage	Το αρχείο επιστρέφει στην κατάσταση που είχε στις %@. Ό,τι περιέχει τώρα διατηρείται ως έκδοση.
 fileInfo.restoreConfirm	Επαναφορά
@@ -1085,22 +1085,22 @@ fileInfo.newLink	Νέος σύνδεσμος
 fileInfo.versionCurrent	Τρέχουσα
 fileInfo.quickFavorite	Αγαπημένο
 fileInfo.versionActions	Ενέργειες έκδοσης
-fileInfo.versionDownload	Λήψη…
+fileInfo.versionDownload	Λήψη
 fileInfo.versionSaveCopy	Αποθήκευση ως αντίγραφο
-fileInfo.versionRename	Μετονομασία…
+fileInfo.versionRename	Μετονομασία
 fileInfo.renameTitle	Μετονομασία έκδοσης
 fileInfo.renamePlaceholder	Όνομα έκδοσης
 fileInfo.versionPin	Διατήρηση αυτής της έκδοσης
 fileInfo.versionUnpin	Διακοπή διατήρησης αυτής της έκδοσης
 fileInfo.versionKept	Διατηρείται
-fileInfo.versionDelete	Διαγραφή…
+fileInfo.versionDelete	Διαγραφή
 fileInfo.deleteTitle	Διαγραφή αυτής της έκδοσης;
-fileInfo.deleteAll	Διαγραφή όλων των εκδόσεων…
+fileInfo.deleteAll	Διαγραφή όλων των εκδόσεων
 fileInfo.deleteAllTitle	Διαγραφή όλων των εκδόσεων;
 fileInfo.deleteMessage	Οι διαγραμμένες εκδόσεις χάνονται για πάντα. Το ίδιο το αρχείο μένει όπως είναι.
-macSettings.choose	Επιλογή…
+macSettings.choose	Επιλογή
 menu.forward	Μπροστά
-menu.goToFolder	Μετάβαση σε φάκελο…
+menu.goToFolder	Μετάβαση σε φάκελο
 menu.goToFolderTitle	Μετάβαση στον φάκελο:
 menu.copyPath	Αντιγραφή διαδρομής
 menu.recentFolders	Πρόσφατοι φάκελοι
@@ -1308,7 +1308,7 @@ trash.deletedByShareLink	Σύνδεσμος κοινής χρήσης
 trash.deletedByUnknown	Άγνωστος
 trash.deletedBy	Διαγράφηκε από %@
 trash.restore	Επαναφορά
-trash.restoreTo	Επαναφορά σε…
+trash.restoreTo	Επαναφορά σε
 trash.restoreToTitle	Επαναφορά σε
 trash.restoreHere	Επαναφορά εδώ
 trash.restoreFolder	Επαναφορά ολόκληρου του φακέλου
@@ -1475,7 +1475,7 @@ settings.rowOpensAtLaunch	Ανοίγει κατά την εκκίνηση
 settings.launchFolderTopLevel	Ανώτατο επίπεδο
 settings.launchFolderClear	Απαλοιφή
 settings.launchFolderFooter	Πατήστε παρατεταμένα έναν φάκελο και επιλέξτε Άνοιγμα κατά την εκκίνηση, ή πατήστε τον φάκελο παραπάνω, για αλλαγή. Μόνο για %@ σε αυτόν τον διακομιστή.
-settings.launchFolderFooterMac	Κάντε δεξί κλικ σε έναν φάκελο και επιλέξτε Άνοιγμα κατά την εκκίνηση, ή κάντε κλικ στο Επιλογή…, για αλλαγή.
+settings.launchFolderFooterMac	Κάντε δεξί κλικ σε έναν φάκελο και επιλέξτε Άνοιγμα κατά την εκκίνηση, ή κάντε κλικ στο Επιλογή, για αλλαγή.
 settings.launchFolderAccount	Για %@ σε αυτόν τον διακομιστή
 media.playbackSpeed	Ταχύτητα αναπαραγωγής
 media.speedValue	%@×

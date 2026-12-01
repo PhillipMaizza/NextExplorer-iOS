@@ -72,14 +72,14 @@ browse.actionRename	เปลี่ยนชื่อ
 browse.actionExtract	แตกไฟล์
 browse.actionExtractHere	แตกไฟล์ที่นี่
 browse.actionVersions	เวอร์ชัน
-browse.actionShowAllVersions	แสดงทุกเวอร์ชัน…
+browse.actionShowAllVersions	แสดงทุกเวอร์ชัน
 browse.downloadAsTitle	ดาวน์โหลด %lld รายการเป็น
 browse.downloadOneArchive	ไฟล์บีบอัดเดียว
 browse.downloadSeparateFiles	แยกเป็นไฟล์
 browse.downloadSeparateFilesHint	แต่ละโฟลเดอร์จะมาเป็น ZIP แยกกัน
 browse.downloadSaveTo	บันทึกไปที่
 browse.downloadToFilesApp	ไฟล์
-browse.downloadToShareSheet	แชร์…
+browse.downloadToShareSheet	แชร์
 browse.actionCompress	บีบอัด
 browse.actionDownload	ดาวน์โหลด
 browse.actionAddToFavorites	เพิ่มในรายการโปรด
@@ -118,8 +118,8 @@ browse.destinationPickerMoveTitle	ย้ายไปที่
 browse.destinationPickerConfirmMove	ย้ายมาที่นี่
 browse.destinationPickerCopyTitle	คัดลอกไปที่
 browse.destinationPickerConfirmCopy	คัดลอกมาที่นี่
-browse.actionMoveTo	ย้ายไปที่…
-browse.actionCopyTo	คัดลอกไปที่…
+browse.actionMoveTo	ย้ายไปที่
+browse.actionCopyTo	คัดลอกไปที่
 browse.destinationPickerNoFolders	ไม่มีโฟลเดอร์ที่นี่
 browse.destinationPickerLoadFailed	ไม่สามารถโหลดโฟลเดอร์ได้
 browse.destinationPickerMoveItems#other	ย้าย %lld รายการ
@@ -855,7 +855,7 @@ twoFactor.passwordNewCodesIntro	ป้อนรหัสผ่านของค
 twoFactor.passwordTurnOffIntro	ป้อนรหัสผ่านของคุณเพื่อปิดการยืนยันตัวตนสองขั้นตอน
 twoFactor.passwordField	รหัสผ่าน
 twoFactor.passwordConfirmButton	ยืนยัน
-twoFactor.manageButton	จัดการ…
+twoFactor.manageButton	จัดการ
 apiTokens.navigationTitle	โทเคน API
 apiTokens.intro	โทเคน API ช่วยให้สคริปต์และเครื่องมืออื่นใช้บัญชีของคุณได้โดยไม่ต้องใช้รหัสผ่าน โทเคนทำได้เฉพาะสิ่งที่สิทธิ์การเข้าถึงอนุญาต และคุณเพิกถอนได้ทุกเมื่อ
 apiTokens.emptyTitle	ไม่มีโทเคน API
@@ -985,7 +985,7 @@ offline.preferOfflineToggle	เล่นสำเนาที่ดาวน์�
 offline.preferOfflineSubtitle	ใช้วิดีโอที่ดาวน์โหลดแทนการสตรีมเมื่อมีให้ใช้
 offline.tunnelSpeedNote	การเข้าถึงเซิร์ฟเวอร์ผ่านอุโมงค์ระยะไกลอาจทำให้การดาวน์โหลดช้าลง สำหรับไฟล์ขนาดใหญ่ ให้เชื่อมต่อเครือข่ายเดียวกันและใช้ที่อยู่ภายในของเซิร์ฟเวอร์
 menu.about	เกี่ยวกับ NextExplorer
-menu.rateApp	ให้คะแนน NextExplorer…
+menu.rateApp	ให้คะแนน NextExplorer
 menu.support	การสนับสนุน NextExplorer
 menu.redo	ทำซ้ำ
 menu.undo	เลิกทำ
@@ -1006,7 +1006,7 @@ browse.clipboardCutOne	%@ พร้อมย้าย
 browse.clipboardCutMany	%lld รายการพร้อมย้าย
 menu.enclosingFolder	โฟลเดอร์ที่บรรจุ
 common.more	เพิ่มเติม
-openWith.print	พิมพ์…
+openWith.print	พิมพ์
 select.slideTipTitle	เลื่อนเพื่อเลือก
 select.slideTipMessage	เลื่อนนิ้วไปด้านข้างผ่านรายการเพื่อเลือกหลายรายการพร้อมกัน
 settings.rowAppearance	รูปลักษณ์
@@ -1031,11 +1031,11 @@ downloadQueue.savedMany	บันทึก %lld รายการไปที�
 downloadQueue.bytesOf	%1$@ จาก %2$@
 downloadQueue.timeLeft	เหลืออีก %@
 browse.sectionPersonal	ส่วนตัว
-macSettings.addAccount	เพิ่มบัญชี…
+macSettings.addAccount	เพิ่มบัญชี
 macSettings.accountSettings	การตั้งค่าบัญชี
 macSettings.switchAccountHeader	สลับบัญชี
-macSettings.changePassword	เปลี่ยนรหัสผ่าน…
-macSettings.signOut	ออกจากระบบ…
+macSettings.changePassword	เปลี่ยนรหัสผ่าน
+macSettings.signOut	ออกจากระบบ
 macSettings.switchAccount	สลับไปใช้บัญชีนี้
 macSettings.username	ชื่อผู้ใช้
 macSettings.email	อีเมล
@@ -1046,7 +1046,7 @@ macSettings.status	สถานะ
 macSettings.statusSignedIn	เข้าสู่ระบบแล้ว
 macSettings.cache	แคช
 macSettings.cachedFiles	ไฟล์ในแคช
-macSettings.support	ความช่วยเหลือและการสนับสนุน…
+macSettings.support	ความช่วยเหลือและการสนับสนุน
 macSettings.permission	สิทธิ์
 macSettings.icon	ไอคอน
 menu.go	ไป
@@ -1060,7 +1060,7 @@ fileInfo.rowSoftware	ซอฟต์แวร์
 fileInfo.sectionVersions	เวอร์ชัน
 fileInfo.versionsNone	ไม่มีเวอร์ชันก่อนหน้า
 fileInfo.versionsLoadFailed	โหลดเวอร์ชันไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
-fileInfo.versionRestore	กู้คืน…
+fileInfo.versionRestore	กู้คืน
 fileInfo.restoreTitle	กู้คืนเวอร์ชันนี้หรือไม่
 fileInfo.restoreMessage	ไฟล์จะกลับไปเป็นเหมือนเมื่อ %@ สิ่งที่ไฟล์มีอยู่ตอนนี้จะถูกเก็บไว้เป็นเวอร์ชันหนึ่ง
 fileInfo.restoreConfirm	กู้คืน
@@ -1071,22 +1071,22 @@ fileInfo.newLink	ลิงก์ใหม่
 fileInfo.versionCurrent	ปัจจุบัน
 fileInfo.quickFavorite	รายการโปรด
 fileInfo.versionActions	การดำเนินการของเวอร์ชัน
-fileInfo.versionDownload	ดาวน์โหลด…
+fileInfo.versionDownload	ดาวน์โหลด
 fileInfo.versionSaveCopy	บันทึกเป็นสำเนา
-fileInfo.versionRename	เปลี่ยนชื่อ…
+fileInfo.versionRename	เปลี่ยนชื่อ
 fileInfo.renameTitle	เปลี่ยนชื่อเวอร์ชัน
 fileInfo.renamePlaceholder	ชื่อเวอร์ชัน
 fileInfo.versionPin	เก็บเวอร์ชันนี้ไว้
 fileInfo.versionUnpin	เลิกเก็บเวอร์ชันนี้
 fileInfo.versionKept	เก็บไว้แล้ว
-fileInfo.versionDelete	ลบ…
+fileInfo.versionDelete	ลบ
 fileInfo.deleteTitle	ลบเวอร์ชันนี้หรือไม่
-fileInfo.deleteAll	ลบทุกเวอร์ชัน…
+fileInfo.deleteAll	ลบทุกเวอร์ชัน
 fileInfo.deleteAllTitle	ลบทุกเวอร์ชันหรือไม่
 fileInfo.deleteMessage	เวอร์ชันที่ลบแล้วจะหายไปถาวร ตัวไฟล์ยังคงเหมือนเดิม
-macSettings.choose	เลือก…
+macSettings.choose	เลือก
 menu.forward	ไปข้างหน้า
-menu.goToFolder	ไปที่โฟลเดอร์…
+menu.goToFolder	ไปที่โฟลเดอร์
 menu.goToFolderTitle	ไปที่โฟลเดอร์:
 menu.copyPath	คัดลอกพาธ
 menu.recentFolders	โฟลเดอร์ล่าสุด
@@ -1282,7 +1282,7 @@ trash.deletedByShareLink	ลิงก์แชร์
 trash.deletedByUnknown	ไม่ทราบ
 trash.deletedBy	ลบโดย %@
 trash.restore	กู้คืน
-trash.restoreTo	กู้คืนไปที่…
+trash.restoreTo	กู้คืนไปที่
 trash.restoreToTitle	กู้คืนไปที่
 trash.restoreHere	กู้คืนที่นี่
 trash.restoreFolder	กู้คืนทั้งโฟลเดอร์
@@ -1437,7 +1437,7 @@ settings.rowOpensAtLaunch	เปิดเมื่อเริ่มแอป
 settings.launchFolderTopLevel	ระดับบนสุด
 settings.launchFolderClear	ล้าง
 settings.launchFolderFooter	กดค้างที่โฟลเดอร์แล้วเลือกเปิดเมื่อเริ่มแอป หรือแตะโฟลเดอร์ด้านบนเพื่อเปลี่ยน สำหรับ %@ บนเซิร์ฟเวอร์นี้เท่านั้น
-settings.launchFolderFooterMac	คลิกขวาที่โฟลเดอร์แล้วเลือกเปิดเมื่อเริ่มแอป หรือคลิกเลือก… เพื่อเปลี่ยน
+settings.launchFolderFooterMac	คลิกขวาที่โฟลเดอร์แล้วเลือกเปิดเมื่อเริ่มแอป หรือคลิกเลือก เพื่อเปลี่ยน
 settings.launchFolderAccount	สำหรับ %@ บนเซิร์ฟเวอร์นี้
 media.playbackSpeed	ความเร็วในการเล่น
 media.speedValue	%@×

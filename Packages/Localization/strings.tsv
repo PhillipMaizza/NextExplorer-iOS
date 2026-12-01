@@ -94,14 +94,14 @@ browse.actionRefreshSize	Refresh Size
 browse.actionExtract	Extract
 browse.actionExtractHere	Extract here
 browse.actionVersions	Versions
-browse.actionShowAllVersions	Show All Versions…
+browse.actionShowAllVersions	Show All Versions
 browse.downloadAsTitle	Download %lld items as
 browse.downloadOneArchive	One Archive
 browse.downloadSeparateFiles	Separate Files
 browse.downloadSeparateFilesHint	Each folder comes as its own zip.
 browse.downloadSaveTo	Save to
 browse.downloadToFilesApp	Files
-browse.downloadToShareSheet	Share…
+browse.downloadToShareSheet	Share
 browse.actionCompress	Compress
 browse.actionDownload	Download
 browse.actionAvailableOffline	Available Offline
@@ -146,8 +146,8 @@ browse.destinationPickerMoveTitle	Move To
 browse.destinationPickerConfirmMove	Move Here
 browse.destinationPickerCopyTitle	Copy To
 browse.destinationPickerConfirmCopy	Copy Here
-browse.actionMoveTo	Move To…
-browse.actionCopyTo	Copy To…
+browse.actionMoveTo	Move To
+browse.actionCopyTo	Copy To
 browse.destinationPickerNoFolders	No folders here
 browse.destinationPickerLoadFailed	Couldn't load folders.
 browse.destinationPickerRecent	Recent
@@ -1032,7 +1032,7 @@ twoFactor.passwordNewCodesIntro	Enter your password to replace your recovery cod
 twoFactor.passwordTurnOffIntro	Enter your password to turn off two-factor authentication.
 twoFactor.passwordField	Password
 twoFactor.passwordConfirmButton	Confirm
-twoFactor.manageButton	Manage…
+twoFactor.manageButton	Manage
 
 # ---- apiTokens ----
 apiTokens.navigationTitle	API Tokens
@@ -1186,7 +1186,7 @@ offline.preferOfflineToggle	Play Downloaded Copies
 offline.preferOfflineSubtitle	Use a downloaded video instead of streaming when it's available.
 offline.tunnelSpeedNote	Reaching your server through a remote tunnel can slow downloads. For large files, connect to the same network and use your server's local address.
 menu.about	About NextExplorer
-menu.rateApp	Rate NextExplorer…
+menu.rateApp	Rate NextExplorer
 menu.support	NextExplorer Support
 menu.redo	Redo
 menu.undo	Undo
@@ -1209,7 +1209,7 @@ browse.clipboardCutOne	%@ ready to move
 browse.clipboardCutMany	%lld items ready to move
 menu.enclosingFolder	Enclosing Folder
 common.more	More
-openWith.print	Print…
+openWith.print	Print
 select.slideTipTitle	Slide to Select
 select.slideTipMessage	Slide a finger sideways across items to select several at once.
 
@@ -1241,11 +1241,11 @@ downloadQueue.bytesOf	%1$@ of %2$@
 downloadQueue.timeLeft	%@ left
 browse.sectionPersonal	Personal
 macSettings.labelFormat	%@:
-macSettings.addAccount	Add Account…
+macSettings.addAccount	Add Account
 macSettings.accountSettings	Account Settings
 macSettings.switchAccountHeader	Switch Account
-macSettings.changePassword	Change Password…
-macSettings.signOut	Sign Out…
+macSettings.changePassword	Change Password
+macSettings.signOut	Sign Out
 macSettings.switchAccount	Switch to This Account
 macSettings.username	Username
 macSettings.email	Email
@@ -1256,7 +1256,7 @@ macSettings.status	Status
 macSettings.statusSignedIn	Signed In
 macSettings.cache	Cache
 macSettings.cachedFiles	Cached Files
-macSettings.support	Help & Support…
+macSettings.support	Help & Support
 macSettings.permission	Permission
 macSettings.icon	Icon
 menu.go	Go
@@ -1272,7 +1272,7 @@ fileInfo.rowSoftware	Software
 fileInfo.sectionVersions	Versions
 fileInfo.versionsNone	No earlier versions
 fileInfo.versionsLoadFailed	Couldn't load the versions. Check your connection and try again.
-fileInfo.versionRestore	Restore…
+fileInfo.versionRestore	Restore
 fileInfo.restoreTitle	Restore this version?
 fileInfo.restoreMessage	The file goes back to how it was on %@. What it holds now is kept as a version.
 fileInfo.restoreConfirm	Restore
@@ -1286,10 +1286,10 @@ fileInfo.versionActions	Version actions
 fileInfo.versionViewText	View Text
 fileInfo.versionTextTruncated	Showing the first part of this version.
 fileInfo.versionReplaced	Replaced %@.
-fileInfo.versionDownload	Download…
+fileInfo.versionDownload	Download
 fileInfo.versionSaveCopy	Save as Copy
-fileInfo.versionRename	Rename…
-fileInfo.versionReplace	Replace Another File…
+fileInfo.versionRename	Rename
+fileInfo.versionReplace	Replace Another File
 fileInfo.replaceTitle	Replace This File?
 fileInfo.replaceMessage	%1$@ is replaced with the version from %2$@. What it holds now is kept as a version.
 fileInfo.renameTitle	Rename Version
@@ -1297,14 +1297,14 @@ fileInfo.renamePlaceholder	Version name
 fileInfo.versionPin	Keep This Version
 fileInfo.versionUnpin	Stop Keeping This Version
 fileInfo.versionKept	Kept
-fileInfo.versionDelete	Delete…
+fileInfo.versionDelete	Delete
 fileInfo.deleteTitle	Delete this version?
-fileInfo.deleteAll	Delete All Versions…
+fileInfo.deleteAll	Delete All Versions
 fileInfo.deleteAllTitle	Delete all versions?
 fileInfo.deleteMessage	Deleted versions are gone for good. The file itself stays as it is.
-macSettings.choose	Choose…
+macSettings.choose	Choose
 menu.forward	Forward
-menu.goToFolder	Go to Folder…
+menu.goToFolder	Go to Folder
 menu.goToFolderTitle	Go to the folder:
 menu.goToFolderPlaceholder	Documents/Reports
 menu.copyPath	Copy Path
@@ -1511,7 +1511,7 @@ trash.deletedByShareLink	Share link
 trash.deletedByUnknown	Unknown
 trash.deletedBy	Deleted by %@
 trash.restore	Restore
-trash.restoreTo	Restore To…
+trash.restoreTo	Restore To
 trash.restoreToTitle	Restore To
 trash.restoreHere	Restore Here
 trash.restoreFolder	Restore Whole Folder
@@ -1656,7 +1656,7 @@ settings.rowOpensAtLaunch	Opens at Launch
 settings.launchFolderTopLevel	Top Level
 settings.launchFolderClear	Clear
 settings.launchFolderFooter	Long press any folder and choose Open at Launch, or tap the folder above, to change it. Only for %@ on this server.
-settings.launchFolderFooterMac	Right click a folder and choose Open at Launch, or click Choose…, to change it.
+settings.launchFolderFooterMac	Right click a folder and choose Open at Launch, or click Choose, to change it.
 settings.launchFolderAccount	For %@ on this server
 officeEditor.saving	Saving…
 officeEditor.saved	All changes saved

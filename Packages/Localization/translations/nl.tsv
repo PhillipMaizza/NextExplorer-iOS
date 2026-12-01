@@ -69,14 +69,14 @@ browse.actionRefreshSize	Grootte vernieuwen
 browse.actionExtract	Uitpakken
 browse.actionExtractHere	Hier uitpakken
 browse.actionVersions	Versies
-browse.actionShowAllVersions	Alle versies tonen…
+browse.actionShowAllVersions	Alle versies tonen
 browse.downloadAsTitle	%lld onderdelen downloaden als
 browse.downloadOneArchive	Eén archief
 browse.downloadSeparateFiles	Losse bestanden
 browse.downloadSeparateFilesHint	Elke map komt als eigen ZIP.
 browse.downloadSaveTo	Bewaar in
 browse.downloadToFilesApp	Bestanden
-browse.downloadToShareSheet	Delen…
+browse.downloadToShareSheet	Delen
 browse.actionCompress	Comprimeren
 browse.actionDownload	Downloaden
 browse.actionAddToFavorites	Aan favorieten toevoegen
@@ -112,8 +112,8 @@ browse.destinationPickerMoveTitle	Verplaatsen naar
 browse.destinationPickerConfirmMove	Hierheen verplaatsen
 browse.destinationPickerCopyTitle	Kopiëren naar
 browse.destinationPickerConfirmCopy	Hierheen kopiëren
-browse.actionMoveTo	Verplaatsen naar…
-browse.actionCopyTo	Kopiëren naar…
+browse.actionMoveTo	Verplaatsen naar
+browse.actionCopyTo	Kopiëren naar
 browse.destinationPickerNoFolders	Geen mappen hier
 browse.destinationPickerLoadFailed	Kan de mappen niet laden.
 browse.destinationPickerRecent	Recent
@@ -752,7 +752,7 @@ offline.preferOfflineToggle	Gedownloade kopieën afspelen
 offline.preferOfflineSubtitle	Een gedownloade video gebruiken in plaats van streamen wanneer die beschikbaar is.
 offline.tunnelSpeedNote	Toegang tot je server via een externe tunnel kan downloads vertragen. Verbind voor grote bestanden met hetzelfde netwerk en gebruik het lokale adres van je server.
 menu.about	Over NextExplorer
-menu.rateApp	NextExplorer beoordelen…
+menu.rateApp	NextExplorer beoordelen
 menu.support	NextExplorer-ondersteuning
 menu.redo	Opnieuw
 menu.undo	Herstel
@@ -770,7 +770,7 @@ browse.clipboardCutOne	%@ klaar om te verplaatsen
 browse.clipboardCutMany	%lld onderdelen klaar om te verplaatsen
 menu.enclosingFolder	Bovenliggende map
 common.more	Meer
-openWith.print	Druk af…
+openWith.print	Druk af
 select.slideTipTitle	Veeg om te selecteren
 select.slideTipMessage	Veeg met een vinger zijwaarts over onderdelen om er meerdere tegelijk te selecteren.
 settings.rowAppearance	Weergave
@@ -798,11 +798,11 @@ browse.sectionPersonal	Persoonlijk
 browse.downloadSavedTo	Bewaard in %@
 browse.downloadSavedAllTo	%1$lld items bewaard in %2$@
 macSettings.labelFormat	%@:
-macSettings.addAccount	Account toevoegen…
+macSettings.addAccount	Account toevoegen
 macSettings.accountSettings	Accountinstellingen
 macSettings.switchAccountHeader	Wissel van account
-macSettings.changePassword	Wachtwoord wijzigen…
-macSettings.signOut	Afmelden…
+macSettings.changePassword	Wachtwoord wijzigen
+macSettings.signOut	Afmelden
 macSettings.switchAccount	Naar dit account overschakelen
 macSettings.username	Gebruikersnaam
 macSettings.email	E-mail
@@ -813,7 +813,7 @@ macSettings.status	Status
 macSettings.statusSignedIn	Aangemeld
 macSettings.cache	Cache
 macSettings.cachedFiles	Bestanden in cache
-macSettings.support	Hulp en ondersteuning…
+macSettings.support	Hulp en ondersteuning
 macSettings.permission	Toegang
 macSettings.icon	Symbool
 menu.go	Ga
@@ -828,7 +828,7 @@ fileInfo.rowSoftware	Software
 fileInfo.sectionVersions	Versies
 fileInfo.versionsNone	Geen eerdere versies
 fileInfo.versionsLoadFailed	Kan versies niet laden. Controleer de verbinding en probeer het opnieuw.
-fileInfo.versionRestore	Zet terug…
+fileInfo.versionRestore	Zet terug
 fileInfo.restoreTitle	Deze versie terugzetten?
 fileInfo.restoreMessage	Het bestand gaat terug naar hoe het was op %@. De huidige inhoud blijft bewaard als versie.
 fileInfo.restoreConfirm	Zet terug
@@ -842,10 +842,10 @@ fileInfo.versionActions	Versieacties
 fileInfo.versionViewText	Tekst bekijken
 fileInfo.versionTextTruncated	Alleen het eerste deel van deze versie wordt getoond.
 fileInfo.versionReplaced	%@ vervangen.
-fileInfo.versionDownload	Download…
+fileInfo.versionDownload	Download
 fileInfo.versionSaveCopy	Bewaar als kopie
-fileInfo.versionRename	Wijzig naam…
-fileInfo.versionReplace	Ander bestand vervangen…
+fileInfo.versionRename	Wijzig naam
+fileInfo.versionReplace	Ander bestand vervangen
 fileInfo.replaceTitle	Dit bestand vervangen?
 fileInfo.replaceMessage	%1$@ wordt vervangen door de versie van %2$@. De huidige inhoud blijft bewaard als versie.
 fileInfo.renameTitle	Wijzig versienaam
@@ -853,14 +853,14 @@ fileInfo.renamePlaceholder	Versienaam
 fileInfo.versionPin	Bewaar deze versie
 fileInfo.versionUnpin	Bewaar deze versie niet meer
 fileInfo.versionKept	Bewaard
-fileInfo.versionDelete	Verwijder…
+fileInfo.versionDelete	Verwijder
 fileInfo.deleteTitle	Deze versie verwijderen?
-fileInfo.deleteAll	Verwijder alle versies…
+fileInfo.deleteAll	Verwijder alle versies
 fileInfo.deleteAllTitle	Alle versies verwijderen?
 fileInfo.deleteMessage	Verwijderde versies zijn voorgoed weg. Het bestand zelf blijft zoals het is.
-macSettings.choose	Kies…
+macSettings.choose	Kies
 menu.forward	Vooruit
-menu.goToFolder	Ga naar map…
+menu.goToFolder	Ga naar map
 menu.goToFolderTitle	Ga naar de map:
 menu.copyPath	Kopieer pad
 menu.recentFolders	Recente mappen
@@ -1263,7 +1263,7 @@ twoFactor.copyCodesButton	Codes kopiëren
 twoFactor.copyKeyAccessibilityLabel	Installatiesleutel kopiëren
 twoFactor.enrollIntro	Scan deze QR-code met je authenticatie-app of typ de sleutel handmatig in. Voer daarna de 6-cijferige code in die de app toont.
 twoFactor.keyLabel	Installatiesleutel
-twoFactor.manageButton	Beheren…
+twoFactor.manageButton	Beheren
 twoFactor.navigationTitle	Tweestapsverificatie
 twoFactor.newCodesButton	Nieuwe herstelcodes ophalen
 twoFactor.offIntro	Voeg een tweede stap toe aan het inloggen. Na je wachtwoord voer je een code uit een authenticatie-app in.
@@ -1359,7 +1359,7 @@ trash.deletedByShareLink	Deellink
 trash.deletedByUnknown	Onbekend
 trash.deletedBy	Verwijderd door %@
 trash.restore	Terugzetten
-trash.restoreTo	Terugzetten naar…
+trash.restoreTo	Terugzetten naar
 trash.restoreToTitle	Terugzetten naar
 trash.restoreHere	Hier terugzetten
 trash.restoreFolder	Hele map terugzetten
@@ -1545,7 +1545,7 @@ settings.rowOpensAtLaunch	Opent bij starten
 settings.launchFolderTopLevel	Hoogste niveau
 settings.launchFolderClear	Wis
 settings.launchFolderFooter	Houd een map ingedrukt en kies Openen bij starten, of tik op de map hierboven, om dit te wijzigen. Alleen voor %@ op deze server.
-settings.launchFolderFooterMac	Klik met de rechtermuisknop op een map en kies Openen bij starten, of klik op Kies…, om dit te wijzigen.
+settings.launchFolderFooterMac	Klik met de rechtermuisknop op een map en kies Openen bij starten, of klik op Kies, om dit te wijzigen.
 settings.launchFolderAccount	Voor %@ op deze server
 media.playbackSpeed	Afspeelsnelheid
 media.speedValue	%@×

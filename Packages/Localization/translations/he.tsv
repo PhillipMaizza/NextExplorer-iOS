@@ -72,14 +72,14 @@ browse.actionRename	שינוי שם
 browse.actionExtract	חילוץ
 browse.actionExtractHere	חלץ לכאן
 browse.actionVersions	גרסאות
-browse.actionShowAllVersions	הצגת כל הגרסאות…
+browse.actionShowAllVersions	הצגת כל הגרסאות
 browse.downloadAsTitle	הורדת %lld פריטים בתור
 browse.downloadOneArchive	ארכיון אחד
 browse.downloadSeparateFiles	קבצים נפרדים
 browse.downloadSeparateFilesHint	כל תיקייה מגיעה כ־ZIP נפרד.
 browse.downloadSaveTo	שמירה ב
 browse.downloadToFilesApp	קבצים
-browse.downloadToShareSheet	שיתוף…
+browse.downloadToShareSheet	שיתוף
 browse.actionCompress	דחיסה
 browse.actionDownload	הורדה
 browse.actionAddToFavorites	הוספה למועדפים
@@ -118,8 +118,8 @@ browse.destinationPickerMoveTitle	העברה אל
 browse.destinationPickerConfirmMove	העבר לכאן
 browse.destinationPickerCopyTitle	העתקה אל
 browse.destinationPickerConfirmCopy	העתק לכאן
-browse.actionMoveTo	העברה אל…
-browse.actionCopyTo	העתקה אל…
+browse.actionMoveTo	העברה אל
+browse.actionCopyTo	העתקה אל
 browse.destinationPickerNoFolders	אין כאן תיקיות
 browse.destinationPickerLoadFailed	לא ניתן היה לטעון את התיקיות.
 browse.destinationPickerMoveItems#one	העבר פריט %lld
@@ -881,7 +881,7 @@ twoFactor.passwordNewCodesIntro	הזינו את הסיסמה כדי להחליף
 twoFactor.passwordTurnOffIntro	הזינו את הסיסמה כדי לכבות את האימות הדו-שלבי.
 twoFactor.passwordField	סיסמה
 twoFactor.passwordConfirmButton	אישור
-twoFactor.manageButton	ניהול…
+twoFactor.manageButton	ניהול
 apiTokens.navigationTitle	אסימוני API
 apiTokens.intro	אסימוני API מאפשרים לסקריפטים ולכלים אחרים להשתמש בחשבון שלכם בלי הסיסמה. אסימון עושה רק את מה שהגישה שלו מתירה, ואפשר לבטל אותו בכל עת.
 apiTokens.emptyTitle	אין אסימוני API
@@ -1011,7 +1011,7 @@ offline.preferOfflineToggle	הפעלת עותקים שהורדו
 offline.preferOfflineSubtitle	שימוש בסרטון שהורד במקום סטרימינג כשהוא זמין.
 offline.tunnelSpeedNote	גישה לשרת דרך מנהרה מרוחקת עלולה להאט הורדות. לקבצים גדולים, התחברו לאותה רשת והשתמשו בכתובת המקומית של השרת.
 menu.about	אודות NextExplorer
-menu.rateApp	דירוג NextExplorer…
+menu.rateApp	דירוג NextExplorer
 menu.support	תמיכה ב-NextExplorer
 menu.redo	ביצוע חוזר
 menu.undo	ביטול פעולה
@@ -1032,7 +1032,7 @@ browse.clipboardCutOne	%@ מוכן להעברה
 browse.clipboardCutMany	%lld פריטים מוכנים להעברה
 menu.enclosingFolder	תיקייה מכילה
 common.more	עוד
-openWith.print	הדפסה…
+openWith.print	הדפסה
 select.slideTipTitle	החלקה לבחירה
 select.slideTipMessage	החליקו אצבע לרוחב על פריטים כדי לבחור כמה בבת אחת.
 settings.rowAppearance	מראה
@@ -1057,11 +1057,11 @@ downloadQueue.savedMany	%lld פריטים נשמרו בהורדות
 downloadQueue.bytesOf	%1$@ מתוך %2$@
 downloadQueue.timeLeft	נותרו %@
 browse.sectionPersonal	אישי
-macSettings.addAccount	הוספת חשבון…
+macSettings.addAccount	הוספת חשבון
 macSettings.accountSettings	הגדרות חשבון
 macSettings.switchAccountHeader	החלפת חשבון
-macSettings.changePassword	שינוי סיסמה…
-macSettings.signOut	התנתקות…
+macSettings.changePassword	שינוי סיסמה
+macSettings.signOut	התנתקות
 macSettings.switchAccount	מעבר לחשבון הזה
 macSettings.username	שם משתמש
 macSettings.email	אימייל
@@ -1072,7 +1072,7 @@ macSettings.status	מצב
 macSettings.statusSignedIn	מחובר
 macSettings.cache	מטמון
 macSettings.cachedFiles	קבצים במטמון
-macSettings.support	עזרה ותמיכה…
+macSettings.support	עזרה ותמיכה
 macSettings.permission	הרשאה
 macSettings.icon	סמל
 menu.go	מעבר
@@ -1088,7 +1088,7 @@ fileInfo.rowSoftware	תוכנה
 fileInfo.sectionVersions	גרסאות
 fileInfo.versionsNone	אין גרסאות קודמות
 fileInfo.versionsLoadFailed	לא ניתן לטעון את הגרסאות. בדקו את החיבור ונסו שוב.
-fileInfo.versionRestore	שחזור…
+fileInfo.versionRestore	שחזור
 fileInfo.restoreTitle	לשחזר את הגרסה הזו?
 fileInfo.restoreMessage	הקובץ חוזר למצבו ב-%@. מה שהוא מכיל עכשיו נשמר כגרסה.
 fileInfo.restoreConfirm	שחזור
@@ -1099,22 +1099,22 @@ fileInfo.newLink	קישור חדש
 fileInfo.versionCurrent	נוכחית
 fileInfo.quickFavorite	מועדף
 fileInfo.versionActions	פעולות גרסה
-fileInfo.versionDownload	הורדה…
+fileInfo.versionDownload	הורדה
 fileInfo.versionSaveCopy	שמירה כעותק
-fileInfo.versionRename	שינוי שם…
+fileInfo.versionRename	שינוי שם
 fileInfo.renameTitle	שינוי שם הגרסה
 fileInfo.renamePlaceholder	שם הגרסה
 fileInfo.versionPin	שמירת הגרסה הזו
 fileInfo.versionUnpin	הפסקת שמירת הגרסה הזו
 fileInfo.versionKept	נשמרת
-fileInfo.versionDelete	מחיקה…
+fileInfo.versionDelete	מחיקה
 fileInfo.deleteTitle	למחוק את הגרסה הזו?
-fileInfo.deleteAll	מחיקת כל הגרסאות…
+fileInfo.deleteAll	מחיקת כל הגרסאות
 fileInfo.deleteAllTitle	למחוק את כל הגרסאות?
 fileInfo.deleteMessage	גרסאות שנמחקו נעלמות לצמיתות. הקובץ עצמו נשאר כפי שהוא.
-macSettings.choose	בחירה…
+macSettings.choose	בחירה
 menu.forward	קדימה
-menu.goToFolder	מעבר לתיקייה…
+menu.goToFolder	מעבר לתיקייה
 menu.goToFolderTitle	מעבר לתיקייה:
 menu.copyPath	העתקת נתיב
 menu.recentFolders	תיקיות אחרונות
@@ -1334,7 +1334,7 @@ trash.deletedByShareLink	קישור שיתוף
 trash.deletedByUnknown	לא ידוע
 trash.deletedBy	נמחק על ידי %@
 trash.restore	שחזור
-trash.restoreTo	שחזור אל…
+trash.restoreTo	שחזור אל
 trash.restoreToTitle	שחזור אל
 trash.restoreHere	שחזור לכאן
 trash.restoreFolder	שחזור התיקייה כולה
@@ -1519,7 +1519,7 @@ settings.rowOpensAtLaunch	נפתח בהפעלה
 settings.launchFolderTopLevel	רמה עליונה
 settings.launchFolderClear	ניקוי
 settings.launchFolderFooter	לחצו לחיצה ארוכה על תיקייה ובחרו ״פתיחה בהפעלה״, או הקישו על התיקייה למעלה, כדי לשנות. רק עבור %@ בשרת הזה.
-settings.launchFolderFooterMac	לחצו לחיצה ימנית על תיקייה ובחרו ״פתיחה בהפעלה״, או לחצו ״בחירה…״, כדי לשנות.
+settings.launchFolderFooterMac	לחצו לחיצה ימנית על תיקייה ובחרו ״פתיחה בהפעלה״, או לחצו ״בחירה״, כדי לשנות.
 settings.launchFolderAccount	עבור %@ בשרת הזה
 media.playbackSpeed	מהירות הפעלה
 media.speedValue	%@×

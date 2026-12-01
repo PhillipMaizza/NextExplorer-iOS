@@ -69,14 +69,14 @@ browse.actionRefreshSize	Uppdatera storlek
 browse.actionExtract	Extrahera
 browse.actionExtractHere	Extrahera här
 browse.actionVersions	Versioner
-browse.actionShowAllVersions	Visa alla versioner…
+browse.actionShowAllVersions	Visa alla versioner
 browse.downloadAsTitle	Ladda ner %lld objekt som
 browse.downloadOneArchive	Ett arkiv
 browse.downloadSeparateFiles	Separata filer
 browse.downloadSeparateFilesHint	Varje mapp kommer som en egen ZIP.
 browse.downloadSaveTo	Spara i
 browse.downloadToFilesApp	Filer
-browse.downloadToShareSheet	Dela…
+browse.downloadToShareSheet	Dela
 browse.actionCompress	Komprimera
 browse.actionDownload	Ladda ner
 browse.actionAddToFavorites	Lägg till i favoriter
@@ -112,8 +112,8 @@ browse.destinationPickerMoveTitle	Flytta till
 browse.destinationPickerConfirmMove	Flytta hit
 browse.destinationPickerCopyTitle	Kopiera till
 browse.destinationPickerConfirmCopy	Kopiera hit
-browse.actionMoveTo	Flytta till…
-browse.actionCopyTo	Kopiera till…
+browse.actionMoveTo	Flytta till
+browse.actionCopyTo	Kopiera till
 browse.destinationPickerNoFolders	Inga mappar här
 browse.destinationPickerLoadFailed	Det gick inte att läsa in mapparna.
 browse.destinationPickerRecent	Senaste
@@ -752,7 +752,7 @@ offline.preferOfflineToggle	Spela upp hämtade kopior
 offline.preferOfflineSubtitle	Använd en hämtad video i stället för att strömma när den finns.
 offline.tunnelSpeedNote	Att nå servern via en fjärrtunnel kan göra nedladdningar långsamma. Anslut till samma nätverk och använd serverns lokala adress för stora filer.
 menu.about	Om NextExplorer
-menu.rateApp	Betygsätt NextExplorer…
+menu.rateApp	Betygsätt NextExplorer
 menu.support	NextExplorer-support
 menu.redo	Gör om
 menu.undo	Ångra
@@ -770,7 +770,7 @@ browse.clipboardCutOne	%@ redo att flyttas
 browse.clipboardCutMany	%lld objekt redo att flyttas
 menu.enclosingFolder	Omslutande mapp
 common.more	Mer
-openWith.print	Skriv ut …
+openWith.print	Skriv ut
 select.slideTipTitle	Svep för att välja
 select.slideTipMessage	Svep med ett finger i sidled över objekt för att välja flera på en gång.
 settings.rowAppearance	Utseende
@@ -798,11 +798,11 @@ browse.sectionPersonal	Personligt
 browse.downloadSavedTo	Sparad i %@
 browse.downloadSavedAllTo	Sparade %1$lld objekt i %2$@
 macSettings.labelFormat	%@:
-macSettings.addAccount	Lägg till konto…
+macSettings.addAccount	Lägg till konto
 macSettings.accountSettings	Kontoinställningar
 macSettings.switchAccountHeader	Byt konto
-macSettings.changePassword	Ändra lösenord…
-macSettings.signOut	Logga ut…
+macSettings.changePassword	Ändra lösenord
+macSettings.signOut	Logga ut
 macSettings.switchAccount	Byt till det här kontot
 macSettings.username	Användarnamn
 macSettings.email	E-post
@@ -813,7 +813,7 @@ macSettings.status	Status
 macSettings.statusSignedIn	Inloggad
 macSettings.cache	Cache
 macSettings.cachedFiles	Cachelagrade filer
-macSettings.support	Hjälp och support…
+macSettings.support	Hjälp och support
 macSettings.permission	Behörighet
 macSettings.icon	Symbol
 menu.go	Gå
@@ -828,7 +828,7 @@ fileInfo.rowSoftware	Programvara
 fileInfo.sectionVersions	Versioner
 fileInfo.versionsNone	Inga tidigare versioner
 fileInfo.versionsLoadFailed	Det gick inte att läsa in versionerna. Kontrollera anslutningen och försök igen.
-fileInfo.versionRestore	Återställ…
+fileInfo.versionRestore	Återställ
 fileInfo.restoreTitle	Återställa den här versionen?
 fileInfo.restoreMessage	Filen återgår till hur den var %@. Det nuvarande innehållet sparas som en version.
 fileInfo.restoreConfirm	Återställ
@@ -842,10 +842,10 @@ fileInfo.versionActions	Versionsåtgärder
 fileInfo.versionViewText	Visa text
 fileInfo.versionTextTruncated	Bara början av den här versionen visas.
 fileInfo.versionReplaced	%@ ersatt.
-fileInfo.versionDownload	Hämta…
+fileInfo.versionDownload	Hämta
 fileInfo.versionSaveCopy	Spara som kopia
-fileInfo.versionRename	Byt namn…
-fileInfo.versionReplace	Ersätt en annan fil…
+fileInfo.versionRename	Byt namn
+fileInfo.versionReplace	Ersätt en annan fil
 fileInfo.replaceTitle	Ersätta den här filen?
 fileInfo.replaceMessage	%1$@ ersätts med versionen från %2$@. Det nuvarande innehållet sparas som en version.
 fileInfo.renameTitle	Byt namn på version
@@ -853,14 +853,14 @@ fileInfo.renamePlaceholder	Versionsnamn
 fileInfo.versionPin	Behåll den här versionen
 fileInfo.versionUnpin	Sluta behålla den här versionen
 fileInfo.versionKept	Behålls
-fileInfo.versionDelete	Radera…
+fileInfo.versionDelete	Radera
 fileInfo.deleteTitle	Radera den här versionen?
-fileInfo.deleteAll	Radera alla versioner…
+fileInfo.deleteAll	Radera alla versioner
 fileInfo.deleteAllTitle	Radera alla versioner?
 fileInfo.deleteMessage	Raderade versioner försvinner för gott. Själva filen förblir som den är.
-macSettings.choose	Välj…
+macSettings.choose	Välj
 menu.forward	Framåt
-menu.goToFolder	Gå till mapp…
+menu.goToFolder	Gå till mapp
 menu.goToFolderTitle	Gå till mappen:
 menu.copyPath	Kopiera sökväg
 menu.recentFolders	Senaste mappar
@@ -1263,7 +1263,7 @@ twoFactor.copyCodesButton	Kopiera koder
 twoFactor.copyKeyAccessibilityLabel	Kopiera installationsnyckel
 twoFactor.enrollIntro	Skanna den här QR-koden med din autentiseringsapp eller skriv in nyckeln för hand. Ange sedan den sexsiffriga koden som appen visar.
 twoFactor.keyLabel	Installationsnyckel
-twoFactor.manageButton	Hantera…
+twoFactor.manageButton	Hantera
 twoFactor.navigationTitle	Tvåfaktorsautentisering
 twoFactor.newCodesButton	Hämta nya återställningskoder
 twoFactor.offIntro	Lägg till ett andra steg vid inloggning. Efter lösenordet anger du en kod från en autentiseringsapp.
@@ -1359,7 +1359,7 @@ trash.deletedByShareLink	Delningslänk
 trash.deletedByUnknown	Okänd
 trash.deletedBy	Raderat av %@
 trash.restore	Återställ
-trash.restoreTo	Återställ till…
+trash.restoreTo	Återställ till
 trash.restoreToTitle	Återställ till
 trash.restoreHere	Återställ här
 trash.restoreFolder	Återställ hela mappen
@@ -1545,7 +1545,7 @@ settings.rowOpensAtLaunch	Öppnas vid start
 settings.launchFolderTopLevel	Översta nivån
 settings.launchFolderClear	Rensa
 settings.launchFolderFooter	Håll ned en mapp och välj Öppna vid start, eller tryck på mappen ovan, för att ändra. Bara för %@ på den här servern.
-settings.launchFolderFooterMac	Högerklicka på en mapp och välj Öppna vid start, eller klicka på Välj …, för att ändra.
+settings.launchFolderFooterMac	Högerklicka på en mapp och välj Öppna vid start, eller klicka på Välj, för att ändra.
 settings.launchFolderAccount	För %@ på den här servern
 media.playbackSpeed	Uppspelningshastighet
 media.speedValue	%@×

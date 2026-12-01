@@ -72,14 +72,14 @@ browse.actionRename	Omdøb
 browse.actionExtract	Udpak
 browse.actionExtractHere	Udpak her
 browse.actionVersions	Versioner
-browse.actionShowAllVersions	Vis alle versioner…
+browse.actionShowAllVersions	Vis alle versioner
 browse.downloadAsTitle	Download %lld emner som
 browse.downloadOneArchive	Ét arkiv
 browse.downloadSeparateFiles	Separate filer
 browse.downloadSeparateFilesHint	Hver mappe kommer som sin egen ZIP.
 browse.downloadSaveTo	Gem i
 browse.downloadToFilesApp	Filer
-browse.downloadToShareSheet	Del…
+browse.downloadToShareSheet	Del
 browse.actionCompress	Komprimér
 browse.actionDownload	Hent
 browse.actionAddToFavorites	Føj til favoritter
@@ -118,8 +118,8 @@ browse.destinationPickerMoveTitle	Flyt til
 browse.destinationPickerConfirmMove	Flyt hertil
 browse.destinationPickerCopyTitle	Kopiér til
 browse.destinationPickerConfirmCopy	Kopiér hertil
-browse.actionMoveTo	Flyt til…
-browse.actionCopyTo	Kopiér til…
+browse.actionMoveTo	Flyt til
+browse.actionCopyTo	Kopiér til
 browse.destinationPickerNoFolders	Ingen mapper her
 browse.destinationPickerLoadFailed	Mapperne kunne ikke indlæses.
 browse.destinationPickerMoveItems#one	Flyt %lld emne
@@ -868,7 +868,7 @@ twoFactor.passwordNewCodesIntro	Indtast din adgangskode for at erstatte dine gen
 twoFactor.passwordTurnOffIntro	Indtast din adgangskode for at slå tofaktorgodkendelse fra.
 twoFactor.passwordField	Adgangskode
 twoFactor.passwordConfirmButton	Bekræft
-twoFactor.manageButton	Administrer…
+twoFactor.manageButton	Administrer
 apiTokens.navigationTitle	API-tokens
 apiTokens.intro	API-tokens lader scripts og andre værktøjer bruge din konto uden din adgangskode. Et token kan kun det, dets adgang tillader, og du kan tilbagekalde det når som helst.
 apiTokens.emptyTitle	Ingen API-tokens
@@ -998,7 +998,7 @@ offline.preferOfflineToggle	Afspil hentede kopier
 offline.preferOfflineSubtitle	Brug en hentet video i stedet for streaming, når den er tilgængelig.
 offline.tunnelSpeedNote	At nå din server via en fjerntunnel kan gøre downloads langsommere. Til store filer skal du oprette forbindelse til samme netværk og bruge serverens lokale adresse.
 menu.about	Om NextExplorer
-menu.rateApp	Bedøm NextExplorer…
+menu.rateApp	Bedøm NextExplorer
 menu.support	NextExplorer-support
 menu.redo	Gentag
 menu.undo	Fortryd
@@ -1019,7 +1019,7 @@ browse.clipboardCutOne	%@ klar til flytning
 browse.clipboardCutMany	%lld emner klar til flytning
 menu.enclosingFolder	Overordnet mappe
 common.more	Mere
-openWith.print	Udskriv…
+openWith.print	Udskriv
 select.slideTipTitle	Stryg for at vælge
 select.slideTipMessage	Stryg en finger sidelæns hen over emner for at vælge flere på én gang.
 settings.rowAppearance	Udseende
@@ -1044,11 +1044,11 @@ downloadQueue.savedMany	%lld emner gemt i Downloads
 downloadQueue.bytesOf	%1$@ af %2$@
 downloadQueue.timeLeft	%@ tilbage
 browse.sectionPersonal	Personlig
-macSettings.addAccount	Tilføj konto…
+macSettings.addAccount	Tilføj konto
 macSettings.accountSettings	Kontoindstillinger
 macSettings.switchAccountHeader	Skift konto
-macSettings.changePassword	Skift adgangskode…
-macSettings.signOut	Log ud…
+macSettings.changePassword	Skift adgangskode
+macSettings.signOut	Log ud
 macSettings.switchAccount	Skift til denne konto
 macSettings.username	Brugernavn
 macSettings.email	E-mail
@@ -1059,7 +1059,7 @@ macSettings.status	Status
 macSettings.statusSignedIn	Logget ind
 macSettings.cache	Cache
 macSettings.cachedFiles	Cachelagrede filer
-macSettings.support	Hjælp og support…
+macSettings.support	Hjælp og support
 macSettings.permission	Tilladelse
 macSettings.icon	Symbol
 menu.go	Gå
@@ -1074,7 +1074,7 @@ fileInfo.rowSoftware	Software
 fileInfo.sectionVersions	Versioner
 fileInfo.versionsNone	Ingen tidligere versioner
 fileInfo.versionsLoadFailed	Versionerne kunne ikke indlæses. Tjek forbindelsen, og prøv igen.
-fileInfo.versionRestore	Gendan…
+fileInfo.versionRestore	Gendan
 fileInfo.restoreTitle	Gendan denne version?
 fileInfo.restoreMessage	Filen vender tilbage til, som den var %@. Det, den indeholder nu, gemmes som en version.
 fileInfo.restoreConfirm	Gendan
@@ -1085,22 +1085,22 @@ fileInfo.newLink	Nyt link
 fileInfo.versionCurrent	Aktuel
 fileInfo.quickFavorite	Favorit
 fileInfo.versionActions	Versionshandlinger
-fileInfo.versionDownload	Hent…
+fileInfo.versionDownload	Hent
 fileInfo.versionSaveCopy	Gem som kopi
-fileInfo.versionRename	Omdøb…
+fileInfo.versionRename	Omdøb
 fileInfo.renameTitle	Omdøb version
 fileInfo.renamePlaceholder	Versionsnavn
 fileInfo.versionPin	Behold denne version
 fileInfo.versionUnpin	Stop med at beholde denne version
 fileInfo.versionKept	Beholdt
-fileInfo.versionDelete	Slet…
+fileInfo.versionDelete	Slet
 fileInfo.deleteTitle	Slet denne version?
-fileInfo.deleteAll	Slet alle versioner…
+fileInfo.deleteAll	Slet alle versioner
 fileInfo.deleteAllTitle	Slet alle versioner?
 fileInfo.deleteMessage	Slettede versioner er væk for altid. Selve filen forbliver, som den er.
-macSettings.choose	Vælg…
+macSettings.choose	Vælg
 menu.forward	Frem
-menu.goToFolder	Gå til mappe…
+menu.goToFolder	Gå til mappe
 menu.goToFolderTitle	Gå til mappen:
 menu.copyPath	Kopiér sti
 menu.recentFolders	Seneste mapper
@@ -1308,7 +1308,7 @@ trash.deletedByShareLink	Delingslink
 trash.deletedByUnknown	Ukendt
 trash.deletedBy	Slettet af %@
 trash.restore	Gendan
-trash.restoreTo	Gendan til…
+trash.restoreTo	Gendan til
 trash.restoreToTitle	Gendan til
 trash.restoreHere	Gendan her
 trash.restoreFolder	Gendan hele mappen
@@ -1475,7 +1475,7 @@ settings.rowOpensAtLaunch	Åbnes ved start
 settings.launchFolderTopLevel	Øverste niveau
 settings.launchFolderClear	Ryd
 settings.launchFolderFooter	Hold fingeren på en mappe og vælg Åbn ved start, eller tryk på mappen ovenfor, for at ændre det. Kun for %@ på denne server.
-settings.launchFolderFooterMac	Højreklik på en mappe og vælg Åbn ved start, eller klik på Vælg…, for at ændre det.
+settings.launchFolderFooterMac	Højreklik på en mappe og vælg Åbn ved start, eller klik på Vælg, for at ændre det.
 settings.launchFolderAccount	For %@ på denne server
 media.playbackSpeed	Afspilningshastighed
 media.speedValue	%@×

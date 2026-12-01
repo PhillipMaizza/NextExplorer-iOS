@@ -95,7 +95,7 @@ struct InspectorMoreMenu: View {
     private func organizeActions(_ actions: FileItemActions) -> some View {
         if actions.canRename {
             ActionMenuButton(
-                L10n.ellipsized(L10n.Browse.actionRename),
+                L10n.Browse.actionRename,
                 icon: MenuIcon.rename.image,
                 accessory: .shortcut(MacMenuShortcut.rename)
             ) {

@@ -107,7 +107,7 @@ struct InspectorPermissionsSection: View {
         VStack(alignment: .leading, spacing: Metrics.headerSpacing) {
             InspectorSectionHeader(
                 title: L10n.Permissions.title,
-                actionTitle: L10n.ellipsized(L10n.Common.edit),
+                actionTitle: L10n.Common.edit,
                 action: onEdit
             )
             InspectorGroup {

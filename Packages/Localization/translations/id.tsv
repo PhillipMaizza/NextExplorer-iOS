@@ -72,14 +72,14 @@ browse.actionRename	Ganti Nama
 browse.actionExtract	Ekstrak
 browse.actionExtractHere	Ekstrak di sini
 browse.actionVersions	Versi
-browse.actionShowAllVersions	Tampilkan Semua Versi…
+browse.actionShowAllVersions	Tampilkan Semua Versi
 browse.downloadAsTitle	Unduh %lld item sebagai
 browse.downloadOneArchive	Satu Arsip
 browse.downloadSeparateFiles	File Terpisah
 browse.downloadSeparateFilesHint	Setiap folder datang sebagai ZIP tersendiri.
 browse.downloadSaveTo	Simpan ke
 browse.downloadToFilesApp	File
-browse.downloadToShareSheet	Bagikan…
+browse.downloadToShareSheet	Bagikan
 browse.actionCompress	Kompres
 browse.actionDownload	Unduh
 browse.actionAddToFavorites	Tambahkan ke Favorit
@@ -118,8 +118,8 @@ browse.destinationPickerMoveTitle	Pindahkan ke
 browse.destinationPickerConfirmMove	Pindahkan ke Sini
 browse.destinationPickerCopyTitle	Salin ke
 browse.destinationPickerConfirmCopy	Salin ke Sini
-browse.actionMoveTo	Pindahkan ke…
-browse.actionCopyTo	Salin ke…
+browse.actionMoveTo	Pindahkan ke
+browse.actionCopyTo	Salin ke
 browse.destinationPickerNoFolders	Tidak ada folder di sini
 browse.destinationPickerLoadFailed	Tidak dapat memuat folder.
 browse.destinationPickerMoveItems#other	Pindahkan %lld Item
@@ -855,7 +855,7 @@ twoFactor.passwordNewCodesIntro	Masukkan kata sandi Anda untuk mengganti kode pe
 twoFactor.passwordTurnOffIntro	Masukkan kata sandi Anda untuk mematikan autentikasi dua faktor.
 twoFactor.passwordField	Kata Sandi
 twoFactor.passwordConfirmButton	Konfirmasi
-twoFactor.manageButton	Kelola…
+twoFactor.manageButton	Kelola
 apiTokens.navigationTitle	Token API
 apiTokens.intro	Token API memungkinkan skrip dan alat lain memakai akun Anda tanpa kata sandi. Token hanya melakukan apa yang diizinkan aksesnya, dan Anda dapat mencabutnya kapan saja.
 apiTokens.emptyTitle	Tidak ada token API
@@ -985,7 +985,7 @@ offline.preferOfflineToggle	Putar Salinan yang Diunduh
 offline.preferOfflineSubtitle	Gunakan video yang diunduh alih-alih streaming bila tersedia.
 offline.tunnelSpeedNote	Menjangkau server melalui terowongan jarak jauh dapat memperlambat unduhan. Untuk file besar, hubungkan ke jaringan yang sama dan gunakan alamat lokal server Anda.
 menu.about	Tentang NextExplorer
-menu.rateApp	Beri Peringkat NextExplorer…
+menu.rateApp	Beri Peringkat NextExplorer
 menu.support	Dukungan NextExplorer
 menu.redo	Ulangi
 menu.undo	Urungkan
@@ -1006,7 +1006,7 @@ browse.clipboardCutOne	%@ siap dipindahkan
 browse.clipboardCutMany	%lld item siap dipindahkan
 menu.enclosingFolder	Folder Induk
 common.more	Lainnya
-openWith.print	Cetak…
+openWith.print	Cetak
 select.slideTipTitle	Geser untuk Memilih
 select.slideTipMessage	Geser jari ke samping melintasi item untuk memilih beberapa sekaligus.
 settings.rowAppearance	Tampilan
@@ -1031,11 +1031,11 @@ downloadQueue.savedMany	%lld item disimpan ke Unduhan
 downloadQueue.bytesOf	%1$@ dari %2$@
 downloadQueue.timeLeft	%@ lagi
 browse.sectionPersonal	Pribadi
-macSettings.addAccount	Tambah Akun…
+macSettings.addAccount	Tambah Akun
 macSettings.accountSettings	Pengaturan Akun
 macSettings.switchAccountHeader	Ganti Akun
-macSettings.changePassword	Ubah Kata Sandi…
-macSettings.signOut	Keluar…
+macSettings.changePassword	Ubah Kata Sandi
+macSettings.signOut	Keluar
 macSettings.switchAccount	Beralih ke Akun Ini
 macSettings.username	Nama pengguna
 macSettings.email	Email
@@ -1046,7 +1046,7 @@ macSettings.status	Status
 macSettings.statusSignedIn	Sudah Masuk
 macSettings.cache	Cache
 macSettings.cachedFiles	File dalam cache
-macSettings.support	Bantuan & Dukungan…
+macSettings.support	Bantuan & Dukungan
 macSettings.permission	Izin
 macSettings.icon	Ikon
 menu.go	Pergi
@@ -1060,7 +1060,7 @@ fileInfo.rowSoftware	Perangkat Lunak
 fileInfo.sectionVersions	Versi
 fileInfo.versionsNone	Tidak ada versi sebelumnya
 fileInfo.versionsLoadFailed	Tidak dapat memuat versi. Periksa koneksi lalu coba lagi.
-fileInfo.versionRestore	Pulihkan…
+fileInfo.versionRestore	Pulihkan
 fileInfo.restoreTitle	Pulihkan versi ini?
 fileInfo.restoreMessage	File kembali seperti pada %@. Isinya saat ini disimpan sebagai versi.
 fileInfo.restoreConfirm	Pulihkan
@@ -1071,22 +1071,22 @@ fileInfo.newLink	Tautan Baru
 fileInfo.versionCurrent	Saat ini
 fileInfo.quickFavorite	Favorit
 fileInfo.versionActions	Tindakan versi
-fileInfo.versionDownload	Unduh…
+fileInfo.versionDownload	Unduh
 fileInfo.versionSaveCopy	Simpan sebagai Salinan
-fileInfo.versionRename	Ganti Nama…
+fileInfo.versionRename	Ganti Nama
 fileInfo.renameTitle	Ganti Nama Versi
 fileInfo.renamePlaceholder	Nama versi
 fileInfo.versionPin	Pertahankan Versi Ini
 fileInfo.versionUnpin	Berhenti Mempertahankan Versi Ini
 fileInfo.versionKept	Dipertahankan
-fileInfo.versionDelete	Hapus…
+fileInfo.versionDelete	Hapus
 fileInfo.deleteTitle	Hapus versi ini?
-fileInfo.deleteAll	Hapus Semua Versi…
+fileInfo.deleteAll	Hapus Semua Versi
 fileInfo.deleteAllTitle	Hapus semua versi?
 fileInfo.deleteMessage	Versi yang dihapus hilang selamanya. File itu sendiri tetap seperti adanya.
-macSettings.choose	Pilih…
+macSettings.choose	Pilih
 menu.forward	Maju
-menu.goToFolder	Pergi ke Folder…
+menu.goToFolder	Pergi ke Folder
 menu.goToFolderTitle	Pergi ke folder:
 menu.copyPath	Salin Jalur
 menu.recentFolders	Folder Terbaru
@@ -1282,7 +1282,7 @@ trash.deletedByShareLink	Tautan berbagi
 trash.deletedByUnknown	Tidak diketahui
 trash.deletedBy	Dihapus oleh %@
 trash.restore	Pulihkan
-trash.restoreTo	Pulihkan ke…
+trash.restoreTo	Pulihkan ke
 trash.restoreToTitle	Pulihkan ke
 trash.restoreHere	Pulihkan di Sini
 trash.restoreFolder	Pulihkan Seluruh Folder
@@ -1437,7 +1437,7 @@ settings.rowOpensAtLaunch	Dibuka saat Diluncurkan
 settings.launchFolderTopLevel	Tingkat Teratas
 settings.launchFolderClear	Hapus
 settings.launchFolderFooter	Tekan lama folder mana pun lalu pilih Buka saat Diluncurkan, atau ketuk folder di atas, untuk mengubahnya. Hanya untuk %@ di server ini.
-settings.launchFolderFooterMac	Klik kanan folder lalu pilih Buka saat Diluncurkan, atau klik Pilih…, untuk mengubahnya.
+settings.launchFolderFooterMac	Klik kanan folder lalu pilih Buka saat Diluncurkan, atau klik Pilih, untuk mengubahnya.
 settings.launchFolderAccount	Untuk %@ di server ini
 media.playbackSpeed	Kecepatan Putar
 media.speedValue	%@×

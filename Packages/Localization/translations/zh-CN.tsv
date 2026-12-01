@@ -69,14 +69,14 @@ browse.actionRefreshSize	刷新大小
 browse.actionExtract	解压
 browse.actionExtractHere	解压到此处
 browse.actionVersions	版本
-browse.actionShowAllVersions	显示所有版本…
+browse.actionShowAllVersions	显示所有版本
 browse.downloadAsTitle	将 %lld 个项目下载为
 browse.downloadOneArchive	一个压缩包
 browse.downloadSeparateFiles	单独的文件
 browse.downloadSeparateFilesHint	每个文件夹各自成为一个 ZIP。
 browse.downloadSaveTo	存储到
 browse.downloadToFilesApp	文件
-browse.downloadToShareSheet	共享…
+browse.downloadToShareSheet	共享
 browse.actionCompress	压缩
 browse.actionDownload	下载
 browse.actionAddToFavorites	添加到收藏
@@ -112,8 +112,8 @@ browse.destinationPickerMoveTitle	移动到
 browse.destinationPickerConfirmMove	移动到此处
 browse.destinationPickerCopyTitle	拷贝到
 browse.destinationPickerConfirmCopy	拷贝到此处
-browse.actionMoveTo	移动到…
-browse.actionCopyTo	拷贝到…
+browse.actionMoveTo	移动到
+browse.actionCopyTo	拷贝到
 browse.destinationPickerNoFolders	此处没有文件夹
 browse.destinationPickerLoadFailed	无法加载文件夹。
 browse.destinationPickerRecent	最近使用
@@ -739,7 +739,7 @@ offline.preferOfflineToggle	播放已下载的副本
 offline.preferOfflineSubtitle	可用时使用已下载的视频而非流式播放。
 offline.tunnelSpeedNote	通过远程隧道访问服务器可能会降低下载速度。下载大文件时，请连接到同一网络并使用服务器的本地地址。
 menu.about	关于 NextExplorer
-menu.rateApp	为 NextExplorer 评分…
+menu.rateApp	为 NextExplorer 评分
 menu.support	NextExplorer 支持
 menu.redo	重做
 menu.undo	撤销
@@ -757,7 +757,7 @@ browse.clipboardCutOne	%@ 已准备移动
 browse.clipboardCutMany	%lld 个项目已准备移动
 menu.enclosingFolder	上层文件夹
 common.more	更多
-openWith.print	打印…
+openWith.print	打印
 select.slideTipTitle	滑动选择
 select.slideTipMessage	用手指横向滑过项目，即可一次选择多个。
 settings.rowAppearance	外观
@@ -785,11 +785,11 @@ browse.sectionPersonal	个人
 browse.downloadSavedTo	已保存到 %@
 browse.downloadSavedAllTo	已将 %1$lld 项保存到 %2$@
 macSettings.labelFormat	%@：
-macSettings.addAccount	添加账户…
+macSettings.addAccount	添加账户
 macSettings.accountSettings	账户设置
 macSettings.switchAccountHeader	切换账户
-macSettings.changePassword	更改密码…
-macSettings.signOut	退出登录…
+macSettings.changePassword	更改密码
+macSettings.signOut	退出登录
 macSettings.switchAccount	切换到此账户
 macSettings.username	用户名
 macSettings.email	电子邮件
@@ -800,7 +800,7 @@ macSettings.status	状态
 macSettings.statusSignedIn	已登录
 macSettings.cache	缓存
 macSettings.cachedFiles	缓存的文件
-macSettings.support	帮助与支持…
+macSettings.support	帮助与支持
 macSettings.permission	权限
 macSettings.icon	图标
 menu.go	前往
@@ -814,7 +814,7 @@ fileInfo.rowSoftware	软件
 fileInfo.sectionVersions	版本
 fileInfo.versionsNone	没有更早的版本
 fileInfo.versionsLoadFailed	无法载入版本。请检查连接后重试。
-fileInfo.versionRestore	恢复…
+fileInfo.versionRestore	恢复
 fileInfo.restoreTitle	恢复此版本？
 fileInfo.restoreMessage	文件将恢复到 %@ 时的状态。当前内容会保留为一个版本。
 fileInfo.restoreConfirm	恢复
@@ -828,10 +828,10 @@ fileInfo.versionActions	版本操作
 fileInfo.versionViewText	查看文本
 fileInfo.versionTextTruncated	仅显示此版本的开头部分。
 fileInfo.versionReplaced	已替换 %@。
-fileInfo.versionDownload	下载…
+fileInfo.versionDownload	下载
 fileInfo.versionSaveCopy	存储为副本
-fileInfo.versionRename	重新命名…
-fileInfo.versionReplace	替换其他文件…
+fileInfo.versionRename	重新命名
+fileInfo.versionReplace	替换其他文件
 fileInfo.replaceTitle	替换此文件？
 fileInfo.replaceMessage	%1$@ 将被 %2$@ 的版本替换，其当前内容会保留为一个版本。
 fileInfo.renameTitle	重新命名版本
@@ -839,14 +839,14 @@ fileInfo.renamePlaceholder	版本名称
 fileInfo.versionPin	保留此版本
 fileInfo.versionUnpin	不再保留此版本
 fileInfo.versionKept	已保留
-fileInfo.versionDelete	删除…
+fileInfo.versionDelete	删除
 fileInfo.deleteTitle	删除此版本？
-fileInfo.deleteAll	删除所有版本…
+fileInfo.deleteAll	删除所有版本
 fileInfo.deleteAllTitle	删除所有版本？
 fileInfo.deleteMessage	删除的版本无法恢复。文件本身保持不变。
-macSettings.choose	选取…
+macSettings.choose	选取
 menu.forward	前进
-menu.goToFolder	前往文件夹…
+menu.goToFolder	前往文件夹
 menu.goToFolderTitle	前往文件夹：
 menu.copyPath	拷贝路径
 menu.recentFolders	最近使用的文件夹
@@ -1243,7 +1243,7 @@ twoFactor.copyCodesButton	拷贝恢复码
 twoFactor.copyKeyAccessibilityLabel	拷贝设置密钥
 twoFactor.enrollIntro	使用验证器 App 扫描此二维码，或手动输入密钥。然后输入 App 显示的 6 位验证码。
 twoFactor.keyLabel	设置密钥
-twoFactor.manageButton	管理…
+twoFactor.manageButton	管理
 twoFactor.navigationTitle	双重认证
 twoFactor.newCodesButton	获取新的恢复码
 twoFactor.offIntro	为登录添加第二步验证。输入密码后，您还需要输入验证器 App 中的验证码。
@@ -1333,7 +1333,7 @@ trash.deletedByShareLink	共享链接
 trash.deletedByUnknown	未知
 trash.deletedBy	删除者：%@
 trash.restore	还原
-trash.restoreTo	还原到…
+trash.restoreTo	还原到
 trash.restoreToTitle	还原到
 trash.restoreHere	恢复到此处
 trash.restoreFolder	还原整个文件夹
@@ -1505,7 +1505,7 @@ settings.rowOpensAtLaunch	启动时打开
 settings.launchFolderTopLevel	顶层
 settings.launchFolderClear	清除
 settings.launchFolderFooter	长按任意文件夹并选择“启动时打开”，或轻点上方的文件夹即可更改。仅限此服务器上的 %@。
-settings.launchFolderFooterMac	右键点按文件夹并选择“启动时打开”，或点按“选择…”即可更改。
+settings.launchFolderFooterMac	右键点按文件夹并选择“启动时打开”，或点按“选择”即可更改。
 settings.launchFolderAccount	此服务器上的 %@
 media.playbackSpeed	播放速度
 media.speedValue	%@×

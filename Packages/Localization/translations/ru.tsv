@@ -69,14 +69,14 @@ browse.actionRefreshSize	Обновить размер
 browse.actionExtract	Извлечь
 browse.actionExtractHere	Извлечь сюда
 browse.actionVersions	Версии
-browse.actionShowAllVersions	Показать все версии…
+browse.actionShowAllVersions	Показать все версии
 browse.downloadAsTitle	Скачать объекты (%lld) как
 browse.downloadOneArchive	Один архив
 browse.downloadSeparateFiles	Отдельные файлы
 browse.downloadSeparateFilesHint	Каждая папка придёт отдельным ZIP.
 browse.downloadSaveTo	Сохранить в
 browse.downloadToFilesApp	Файлы
-browse.downloadToShareSheet	Поделиться…
+browse.downloadToShareSheet	Поделиться
 browse.actionCompress	Сжать
 browse.actionDownload	Загрузить
 browse.actionAddToFavorites	Добавить в избранное
@@ -112,8 +112,8 @@ browse.destinationPickerMoveTitle	Переместить в
 browse.destinationPickerConfirmMove	Переместить сюда
 browse.destinationPickerCopyTitle	Скопировать в
 browse.destinationPickerConfirmCopy	Скопировать сюда
-browse.actionMoveTo	Переместить в…
-browse.actionCopyTo	Скопировать в…
+browse.actionMoveTo	Переместить в
+browse.actionCopyTo	Скопировать в
 browse.destinationPickerNoFolders	Здесь нет папок
 browse.destinationPickerLoadFailed	Не удалось загрузить папки.
 browse.destinationPickerRecent	Недавние
@@ -778,7 +778,7 @@ offline.preferOfflineToggle	Воспроизводить загруженные 
 offline.preferOfflineSubtitle	Использовать загруженное видео вместо потоковой передачи, когда оно доступно.
 offline.tunnelSpeedNote	Доступ к серверу через удалённый туннель может замедлить загрузки. Для больших файлов подключитесь к той же сети и используйте локальный адрес сервера.
 menu.about	О программе NextExplorer
-menu.rateApp	Оценить NextExplorer…
+menu.rateApp	Оценить NextExplorer
 menu.support	Поддержка NextExplorer
 menu.redo	Повторить
 menu.undo	Отменить
@@ -796,7 +796,7 @@ browse.clipboardCutOne	%@ готов к перемещению
 browse.clipboardCutMany	Объектов готово к перемещению: %lld
 menu.enclosingFolder	Родительская папка
 common.more	Еще
-openWith.print	Напечатать…
+openWith.print	Напечатать
 select.slideTipTitle	Выбор смахиванием
 select.slideTipMessage	Проведите пальцем в сторону по объектам, чтобы выбрать сразу несколько.
 settings.rowAppearance	Оформление
@@ -824,11 +824,11 @@ browse.sectionPersonal	Личное
 browse.downloadSavedTo	Сохранено в %@
 browse.downloadSavedAllTo	Сохранено объектов: %1$lld в %2$@
 macSettings.labelFormat	%@:
-macSettings.addAccount	Добавить аккаунт…
+macSettings.addAccount	Добавить аккаунт
 macSettings.accountSettings	Настройки аккаунта
 macSettings.switchAccountHeader	Сменить аккаунт
-macSettings.changePassword	Изменить пароль…
-macSettings.signOut	Выйти…
+macSettings.changePassword	Изменить пароль
+macSettings.signOut	Выйти
 macSettings.switchAccount	Переключиться на этот аккаунт
 macSettings.username	Имя пользователя
 macSettings.email	Эл. почта
@@ -839,7 +839,7 @@ macSettings.status	Статус
 macSettings.statusSignedIn	Вход выполнен
 macSettings.cache	Кэш
 macSettings.cachedFiles	Кэшированные файлы
-macSettings.support	Помощь и поддержка…
+macSettings.support	Помощь и поддержка
 macSettings.permission	Доступ
 macSettings.icon	Значок
 menu.go	Переход
@@ -856,7 +856,7 @@ fileInfo.rowSoftware	Программа
 fileInfo.sectionVersions	Версии
 fileInfo.versionsNone	Нет более ранних версий
 fileInfo.versionsLoadFailed	Не удалось загрузить версии. Проверьте подключение и повторите попытку.
-fileInfo.versionRestore	Восстановить…
+fileInfo.versionRestore	Восстановить
 fileInfo.restoreTitle	Восстановить эту версию?
 fileInfo.restoreMessage	Файл вернётся к состоянию на %@. Текущее содержимое сохранится как версия.
 fileInfo.restoreConfirm	Восстановить
@@ -870,10 +870,10 @@ fileInfo.versionActions	Действия с версией
 fileInfo.versionViewText	Показать текст
 fileInfo.versionTextTruncated	Показано только начало этой версии.
 fileInfo.versionReplaced	Заменён файл %@.
-fileInfo.versionDownload	Загрузить…
+fileInfo.versionDownload	Загрузить
 fileInfo.versionSaveCopy	Сохранить как копию
-fileInfo.versionRename	Переименовать…
-fileInfo.versionReplace	Заменить другой файл…
+fileInfo.versionRename	Переименовать
+fileInfo.versionReplace	Заменить другой файл
 fileInfo.replaceTitle	Заменить этот файл?
 fileInfo.replaceMessage	Файл %1$@ будет заменён версией от %2$@. Текущее содержимое сохранится как версия.
 fileInfo.renameTitle	Переименовать версию
@@ -881,14 +881,14 @@ fileInfo.renamePlaceholder	Название версии
 fileInfo.versionPin	Хранить эту версию
 fileInfo.versionUnpin	Не хранить эту версию
 fileInfo.versionKept	Хранится
-fileInfo.versionDelete	Удалить…
+fileInfo.versionDelete	Удалить
 fileInfo.deleteTitle	Удалить эту версию?
-fileInfo.deleteAll	Удалить все версии…
+fileInfo.deleteAll	Удалить все версии
 fileInfo.deleteAllTitle	Удалить все версии?
 fileInfo.deleteMessage	Удалённые версии исчезают навсегда. Сам файл остаётся как есть.
-macSettings.choose	Выбрать…
+macSettings.choose	Выбрать
 menu.forward	Вперед
-menu.goToFolder	Переход к папке…
+menu.goToFolder	Переход к папке
 menu.goToFolderTitle	Перейти к папке:
 menu.copyPath	Скопировать путь
 menu.recentFolders	Недавние папки
@@ -1303,7 +1303,7 @@ twoFactor.copyCodesButton	Скопировать коды
 twoFactor.copyKeyAccessibilityLabel	Скопировать ключ настройки
 twoFactor.enrollIntro	Отсканируйте этот QR-код в приложении-аутентификаторе или введите ключ вручную. Затем введите 6-значный код, который покажет приложение.
 twoFactor.keyLabel	Ключ настройки
-twoFactor.manageButton	Управление…
+twoFactor.manageButton	Управление
 twoFactor.navigationTitle	Двухфакторная аутентификация
 twoFactor.newCodesButton	Получить новые резервные коды
 twoFactor.offIntro	Добавьте второй шаг при входе. После пароля вы будете вводить код из приложения-аутентификатора.
@@ -1411,7 +1411,7 @@ trash.deletedByShareLink	Ссылка общего доступа
 trash.deletedByUnknown	Неизвестно
 trash.deletedBy	Удалил: %@
 trash.restore	Восстановить
-trash.restoreTo	Восстановить в…
+trash.restoreTo	Восстановить в
 trash.restoreToTitle	Восстановить в
 trash.restoreHere	Восстановить сюда
 trash.restoreFolder	Восстановить всю папку
@@ -1625,7 +1625,7 @@ settings.rowOpensAtLaunch	Открывается при запуске
 settings.launchFolderTopLevel	Верхний уровень
 settings.launchFolderClear	Очистить
 settings.launchFolderFooter	Нажмите и удерживайте папку и выберите «Открывать при запуске» или коснитесь папки выше, чтобы изменить. Только для %@ на этом сервере.
-settings.launchFolderFooterMac	Нажмите правой кнопкой на папку и выберите «Открывать при запуске» или нажмите «Выбрать…», чтобы изменить.
+settings.launchFolderFooterMac	Нажмите правой кнопкой на папку и выберите «Открывать при запуске» или нажмите «Выбрать», чтобы изменить.
 settings.launchFolderAccount	Для %@ на этом сервере
 media.playbackSpeed	Скорость воспроизведения
 media.speedValue	%@×

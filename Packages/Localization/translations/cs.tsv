@@ -72,14 +72,14 @@ browse.actionRename	Přejmenovat
 browse.actionExtract	Rozbalit
 browse.actionExtractHere	Rozbalit sem
 browse.actionVersions	Verze
-browse.actionShowAllVersions	Zobrazit všechny verze…
+browse.actionShowAllVersions	Zobrazit všechny verze
 browse.downloadAsTitle	Stáhnout položky (%lld) jako
 browse.downloadOneArchive	Jeden archiv
 browse.downloadSeparateFiles	Samostatné soubory
 browse.downloadSeparateFilesHint	Každá složka přijde jako vlastní ZIP.
 browse.downloadSaveTo	Uložit do
 browse.downloadToFilesApp	Soubory
-browse.downloadToShareSheet	Sdílet…
+browse.downloadToShareSheet	Sdílet
 browse.actionCompress	Komprimovat
 browse.actionDownload	Stáhnout
 browse.actionAddToFavorites	Přidat do oblíbených
@@ -118,8 +118,8 @@ browse.destinationPickerMoveTitle	Přesunout do
 browse.destinationPickerConfirmMove	Přesunout sem
 browse.destinationPickerCopyTitle	Kopírovat do
 browse.destinationPickerConfirmCopy	Kopírovat sem
-browse.actionMoveTo	Přesunout do…
-browse.actionCopyTo	Kopírovat do…
+browse.actionMoveTo	Přesunout do
+browse.actionCopyTo	Kopírovat do
 browse.destinationPickerNoFolders	Žádné složky
 browse.destinationPickerLoadFailed	Složky se nepodařilo načíst.
 browse.destinationPickerMoveItems#one	Přesunout %lld položku
@@ -894,7 +894,7 @@ twoFactor.passwordNewCodesIntro	Zadejte heslo, abyste nahradili záložní kódy
 twoFactor.passwordTurnOffIntro	Zadejte heslo, abyste vypnuli dvoufázové ověření.
 twoFactor.passwordField	Heslo
 twoFactor.passwordConfirmButton	Potvrdit
-twoFactor.manageButton	Spravovat…
+twoFactor.manageButton	Spravovat
 apiTokens.navigationTitle	Tokeny API
 apiTokens.intro	Tokeny API umožňují skriptům a dalším nástrojům používat váš účet bez hesla. Token dělá jen to, co povoluje jeho přístup, a můžete ho kdykoli odvolat.
 apiTokens.emptyTitle	Žádné tokeny API
@@ -1024,7 +1024,7 @@ offline.preferOfflineToggle	Přehrávat stažené kopie
 offline.preferOfflineSubtitle	Použít stažené video místo streamování, když je k dispozici.
 offline.tunnelSpeedNote	Připojení k serveru přes vzdálený tunel může stahování zpomalit. U velkých souborů se připojte ke stejné síti a použijte místní adresu serveru.
 menu.about	O aplikaci NextExplorer
-menu.rateApp	Ohodnotit NextExplorer…
+menu.rateApp	Ohodnotit NextExplorer
 menu.support	Podpora NextExploreru
 menu.redo	Znovu
 menu.undo	Zpět
@@ -1045,7 +1045,7 @@ browse.clipboardCutOne	%@ je připraveno k přesunu
 browse.clipboardCutMany	Položky připravené k přesunu: %lld
 menu.enclosingFolder	Nadřazená složka
 common.more	Více
-openWith.print	Tisk…
+openWith.print	Tisk
 select.slideTipTitle	Výběr tažením
 select.slideTipMessage	Přejeďte prstem do strany přes položky a vyberete jich několik najednou.
 settings.rowAppearance	Vzhled
@@ -1070,11 +1070,11 @@ downloadQueue.savedMany	Položky uložené do Stažených: %lld
 downloadQueue.bytesOf	%1$@ z %2$@
 downloadQueue.timeLeft	Zbývá: %@
 browse.sectionPersonal	Osobní
-macSettings.addAccount	Přidat účet…
+macSettings.addAccount	Přidat účet
 macSettings.accountSettings	Nastavení účtu
 macSettings.switchAccountHeader	Přepnout účet
-macSettings.changePassword	Změnit heslo…
-macSettings.signOut	Odhlásit se…
+macSettings.changePassword	Změnit heslo
+macSettings.signOut	Odhlásit se
 macSettings.switchAccount	Přepnout na tento účet
 macSettings.username	Uživatelské jméno
 macSettings.email	E-mail
@@ -1085,7 +1085,7 @@ macSettings.status	Stav
 macSettings.statusSignedIn	Přihlášeno
 macSettings.cache	Mezipaměť
 macSettings.cachedFiles	Soubory v mezipaměti
-macSettings.support	Nápověda a podpora…
+macSettings.support	Nápověda a podpora
 macSettings.permission	Oprávnění
 macSettings.icon	Ikona
 menu.go	Přejít
@@ -1101,7 +1101,7 @@ downloadQueue.notifyDone	Stahování dokončeno
 fileInfo.sectionVersions	Verze
 fileInfo.versionsNone	Žádné dřívější verze
 fileInfo.versionsLoadFailed	Verze se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.
-fileInfo.versionRestore	Obnovit…
+fileInfo.versionRestore	Obnovit
 fileInfo.restoreTitle	Obnovit tuto verzi?
 fileInfo.restoreMessage	Soubor se vrátí do stavu z %@. To, co obsahuje nyní, se uchová jako verze.
 fileInfo.restoreConfirm	Obnovit
@@ -1112,22 +1112,22 @@ fileInfo.newLink	Nový odkaz
 fileInfo.versionCurrent	Aktuální
 fileInfo.quickFavorite	Oblíbené
 fileInfo.versionActions	Akce s verzí
-fileInfo.versionDownload	Stáhnout…
+fileInfo.versionDownload	Stáhnout
 fileInfo.versionSaveCopy	Uložit jako kopii
-fileInfo.versionRename	Přejmenovat…
+fileInfo.versionRename	Přejmenovat
 fileInfo.renameTitle	Přejmenovat verzi
 fileInfo.renamePlaceholder	Název verze
 fileInfo.versionPin	Ponechat tuto verzi
 fileInfo.versionUnpin	Přestat ponechávat tuto verzi
 fileInfo.versionKept	Ponechána
-fileInfo.versionDelete	Smazat…
+fileInfo.versionDelete	Smazat
 fileInfo.deleteTitle	Smazat tuto verzi?
-fileInfo.deleteAll	Smazat všechny verze…
+fileInfo.deleteAll	Smazat všechny verze
 fileInfo.deleteAllTitle	Smazat všechny verze?
 fileInfo.deleteMessage	Smazané verze jsou nenávratně pryč. Samotný soubor zůstane, jak je.
-macSettings.choose	Vybrat…
+macSettings.choose	Vybrat
 menu.forward	Vpřed
-menu.goToFolder	Přejít do složky…
+menu.goToFolder	Přejít do složky
 menu.goToFolderTitle	Přejít do složky:
 menu.copyPath	Kopírovat cestu
 menu.recentFolders	Nedávné složky
@@ -1359,7 +1359,7 @@ trash.deletedByShareLink	Sdílený odkaz
 trash.deletedByUnknown	Neznámý
 trash.deletedBy	Smazal(a): %@
 trash.restore	Obnovit
-trash.restoreTo	Obnovit do…
+trash.restoreTo	Obnovit do
 trash.restoreToTitle	Obnovit do
 trash.restoreHere	Obnovit sem
 trash.restoreFolder	Obnovit celou složku
@@ -1558,7 +1558,7 @@ settings.rowOpensAtLaunch	Otevře se při spuštění
 settings.launchFolderTopLevel	Nejvyšší úroveň
 settings.launchFolderClear	Vymazat
 settings.launchFolderFooter	Podržte prst na libovolné složce a zvolte Otevřít při spuštění, nebo klepněte na složku výše. Jen pro %@ na tomto serveru.
-settings.launchFolderFooterMac	Klikněte pravým tlačítkem na složku a zvolte Otevřít při spuštění, nebo klikněte na Vybrat…
+settings.launchFolderFooterMac	Klikněte pravým tlačítkem na složku a zvolte Otevřít při spuštění, nebo klikněte na Vybrat
 settings.launchFolderAccount	Pro %@ na tomto serveru
 media.playbackSpeed	Rychlost přehrávání
 media.speedValue	%@×

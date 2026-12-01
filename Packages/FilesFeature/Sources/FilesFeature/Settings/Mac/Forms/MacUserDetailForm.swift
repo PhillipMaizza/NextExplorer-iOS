@@ -157,9 +157,9 @@
                         Text(user.hasLocalPassword ? L10n.UserDetail.passwordHasLocal : L10n.UserDetail.passwordSSOOnly)
                             .fixedSize(horizontal: false, vertical: true)
                     } control: {
-                        Button(L10n.ellipsized(user.hasLocalPassword
-                                ? L10n.UserDetail.passwordReset
-                                : L10n.UserDetail.passwordSet))
+                        Button(user.hasLocalPassword
+                            ? L10n.UserDetail.passwordReset
+                            : L10n.UserDetail.passwordSet)
                         {
                             store.send(.setPasswordTapped)
                         }
@@ -227,7 +227,7 @@
                     }
                 }
                 FormFootnote(L10n.UserDetail.volumesFootnote)
-                Button(L10n.ellipsized(L10n.UserDetail.volumesAssign)) { store.send(.addVolumeTapped) }
+                Button(L10n.UserDetail.volumesAssign) { store.send(.addVolumeTapped) }
                     .buttonStyle(.macDS(.primary, size: .small))
                     .padding(.top, .space8)
             }

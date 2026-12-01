@@ -69,14 +69,14 @@ browse.actionRefreshSize	تحديث الحجم
 browse.actionExtract	استخراج
 browse.actionExtractHere	استخراج هنا
 browse.actionVersions	الإصدارات
-browse.actionShowAllVersions	عرض كل الإصدارات…
+browse.actionShowAllVersions	عرض كل الإصدارات
 browse.downloadAsTitle	تنزيل %lld عناصر بصيغة
 browse.downloadOneArchive	أرشيف واحد
 browse.downloadSeparateFiles	ملفات منفصلة
 browse.downloadSeparateFilesHint	يصل كل مجلد كملف ZIP خاص به.
 browse.downloadSaveTo	حفظ في
 browse.downloadToFilesApp	الملفات
-browse.downloadToShareSheet	مشاركة…
+browse.downloadToShareSheet	مشاركة
 browse.actionCompress	ضغط
 browse.actionDownload	تنزيل
 browse.actionAddToFavorites	إضافة إلى المفضلة
@@ -112,8 +112,8 @@ browse.destinationPickerMoveTitle	نقل إلى
 browse.destinationPickerConfirmMove	النقل إلى هنا
 browse.destinationPickerCopyTitle	نسخ إلى
 browse.destinationPickerConfirmCopy	النسخ إلى هنا
-browse.actionMoveTo	نقل إلى…
-browse.actionCopyTo	نسخ إلى…
+browse.actionMoveTo	نقل إلى
+browse.actionCopyTo	نسخ إلى
 browse.destinationPickerNoFolders	لا مجلدات هنا
 browse.destinationPickerLoadFailed	تعذّر تحميل المجلدات.
 browse.destinationPickerRecent	الأخيرة
@@ -804,7 +804,7 @@ offline.preferOfflineToggle	تشغيل النسخ التي جرى تنزيلها
 offline.preferOfflineSubtitle	استخدم مقطع فيديو تم تنزيله بدلاً من البث عندما يكون متاحًا.
 offline.tunnelSpeedNote	قد يؤدي الوصول إلى خادمك عبر نفق بعيد إلى إبطاء التنزيلات. للملفات الكبيرة، اتصل بالشبكة نفسها واستخدم العنوان المحلي لخادمك.
 menu.about	حول NextExplorer
-menu.rateApp	قيّم NextExplorer…
+menu.rateApp	قيّم NextExplorer
 menu.support	دعم NextExplorer
 menu.redo	إعادة
 menu.undo	تراجع
@@ -822,7 +822,7 @@ browse.clipboardCutOne	‏%@ جاهز للنقل
 browse.clipboardCutMany	‏%lld عنصرًا جاهزًا للنقل
 menu.enclosingFolder	المجلد الحاوي
 common.more	المزيد
-openWith.print	طباعة…
+openWith.print	طباعة
 select.slideTipTitle	اسحب للتحديد
 select.slideTipMessage	اسحب إصبعك أفقيًا فوق العناصر لتحديد عدة عناصر معًا.
 settings.rowAppearance	المظهر
@@ -850,11 +850,11 @@ browse.sectionPersonal	شخصي
 browse.downloadSavedTo	تم الحفظ في %@
 browse.downloadSavedAllTo	تم حفظ %1$lld عنصر في %2$@
 macSettings.labelFormat	%@:
-macSettings.addAccount	إضافة حساب…
+macSettings.addAccount	إضافة حساب
 macSettings.accountSettings	إعدادات الحساب
 macSettings.switchAccountHeader	تبديل الحساب
-macSettings.changePassword	تغيير كلمة المرور…
-macSettings.signOut	تسجيل الخروج…
+macSettings.changePassword	تغيير كلمة المرور
+macSettings.signOut	تسجيل الخروج
 macSettings.switchAccount	التبديل إلى هذا الحساب
 macSettings.username	اسم المستخدم
 macSettings.email	البريد الإلكتروني
@@ -865,7 +865,7 @@ macSettings.status	الحالة
 macSettings.statusSignedIn	مسجّل الدخول
 macSettings.cache	ذاكرة التخزين المؤقت
 macSettings.cachedFiles	الملفات المخزنة مؤقتًا
-macSettings.support	المساعدة والدعم…
+macSettings.support	المساعدة والدعم
 macSettings.permission	الإذن
 macSettings.icon	الأيقونة
 menu.go	انتقال
@@ -884,7 +884,7 @@ fileInfo.rowSoftware	البرنامج
 fileInfo.sectionVersions	الإصدارات
 fileInfo.versionsNone	لا توجد إصدارات سابقة
 fileInfo.versionsLoadFailed	تعذّر تحميل النسخ. تحقق من الاتصال وحاول مرة أخرى.
-fileInfo.versionRestore	استعادة…
+fileInfo.versionRestore	استعادة
 fileInfo.restoreTitle	استعادة هذا الإصدار؟
 fileInfo.restoreMessage	يعود الملف إلى ما كان عليه في %@. يُحفظ محتواه الحالي كإصدار.
 fileInfo.restoreConfirm	استعادة
@@ -898,10 +898,10 @@ fileInfo.versionActions	إجراءات الإصدار
 fileInfo.versionViewText	عرض النص
 fileInfo.versionTextTruncated	يُعرض الجزء الأول فقط من هذا الإصدار.
 fileInfo.versionReplaced	تم استبدال %@.
-fileInfo.versionDownload	تنزيل…
+fileInfo.versionDownload	تنزيل
 fileInfo.versionSaveCopy	حفظ كنسخة
-fileInfo.versionRename	إعادة تسمية…
-fileInfo.versionReplace	استبدال ملف آخر…
+fileInfo.versionRename	إعادة تسمية
+fileInfo.versionReplace	استبدال ملف آخر
 fileInfo.replaceTitle	استبدال هذا الملف؟
 fileInfo.replaceMessage	سيتم استبدال %1$@ بالإصدار الصادر في %2$@. يُحفظ محتواه الحالي كإصدار.
 fileInfo.renameTitle	إعادة تسمية الإصدار
@@ -909,14 +909,14 @@ fileInfo.renamePlaceholder	اسم الإصدار
 fileInfo.versionPin	الاحتفاظ بهذا الإصدار
 fileInfo.versionUnpin	إيقاف الاحتفاظ بهذا الإصدار
 fileInfo.versionKept	محفوظ
-fileInfo.versionDelete	حذف…
+fileInfo.versionDelete	حذف
 fileInfo.deleteTitle	حذف هذا الإصدار؟
-fileInfo.deleteAll	حذف كل الإصدارات…
+fileInfo.deleteAll	حذف كل الإصدارات
 fileInfo.deleteAllTitle	حذف كل الإصدارات؟
 fileInfo.deleteMessage	تُحذف الإصدارات نهائيًا. يبقى الملف نفسه كما هو.
-macSettings.choose	اختيار…
+macSettings.choose	اختيار
 menu.forward	إلى الأمام
-menu.goToFolder	انتقال إلى مجلد…
+menu.goToFolder	انتقال إلى مجلد
 menu.goToFolderTitle	الانتقال إلى المجلد:
 menu.copyPath	نسخ المسار
 menu.recentFolders	المجلدات الأخيرة
@@ -1343,7 +1343,7 @@ twoFactor.copyCodesButton	نسخ الرموز
 twoFactor.copyKeyAccessibilityLabel	نسخ مفتاح الإعداد
 twoFactor.enrollIntro	امسح رمز QR هذا بتطبيق المصادقة، أو اكتب المفتاح يدويًا. ثم أدخل الرمز المكوّن من 6 أرقام الذي يعرضه التطبيق.
 twoFactor.keyLabel	مفتاح الإعداد
-twoFactor.manageButton	إدارة…
+twoFactor.manageButton	إدارة
 twoFactor.navigationTitle	المصادقة الثنائية
 twoFactor.newCodesButton	الحصول على رموز استرداد جديدة
 twoFactor.offIntro	أضف خطوة ثانية لتسجيل الدخول. بعد كلمة السر ستدخل رمزًا من تطبيق المصادقة.
@@ -1463,7 +1463,7 @@ trash.deletedByShareLink	رابط مشاركة
 trash.deletedByUnknown	غير معروف
 trash.deletedBy	حذفه: %@
 trash.restore	استعادة
-trash.restoreTo	استعادة إلى…
+trash.restoreTo	استعادة إلى
 trash.restoreToTitle	استعادة إلى
 trash.restoreHere	استعادة هنا
 trash.restoreFolder	استعادة المجلد كاملًا
@@ -1705,7 +1705,7 @@ settings.rowOpensAtLaunch	يُفتح عند التشغيل
 settings.launchFolderTopLevel	المستوى الأعلى
 settings.launchFolderClear	مسح
 settings.launchFolderFooter	اضغط مطولًا على أي مجلد واختر «فتح عند التشغيل»، أو اضغط على المجلد أعلاه، لتغييره. لـ %@ على هذا الخادم فقط.
-settings.launchFolderFooterMac	انقر بزر الماوس الأيمن على مجلد واختر «فتح عند التشغيل»، أو انقر «اختيار…»، لتغييره.
+settings.launchFolderFooterMac	انقر بزر الماوس الأيمن على مجلد واختر «فتح عند التشغيل»، أو انقر «اختيار»، لتغييره.
 settings.launchFolderAccount	لـ %@ على هذا الخادم
 media.playbackSpeed	سرعة التشغيل
 media.speedValue	%@×

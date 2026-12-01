@@ -69,14 +69,14 @@ browse.actionRefreshSize	Reîmprospătează dimensiunea
 browse.actionExtract	Extrage
 browse.actionExtractHere	Extrage aici
 browse.actionVersions	Versiuni
-browse.actionShowAllVersions	Afișează toate versiunile…
+browse.actionShowAllVersions	Afișează toate versiunile
 browse.downloadAsTitle	Descarcă %lld elemente ca
 browse.downloadOneArchive	O arhivă
 browse.downloadSeparateFiles	Fișiere separate
 browse.downloadSeparateFilesHint	Fiecare dosar vine ca ZIP separat.
 browse.downloadSaveTo	Salvează în
 browse.downloadToFilesApp	Fișiere
-browse.downloadToShareSheet	Partajează…
+browse.downloadToShareSheet	Partajează
 browse.actionCompress	Comprimă
 browse.actionDownload	Descarcă
 browse.actionAddToFavorites	Adaugă la favorite
@@ -112,8 +112,8 @@ browse.destinationPickerMoveTitle	Mută în
 browse.destinationPickerConfirmMove	Mută aici
 browse.destinationPickerCopyTitle	Copiază în
 browse.destinationPickerConfirmCopy	Copiază aici
-browse.actionMoveTo	Mută în…
-browse.actionCopyTo	Copiază în…
+browse.actionMoveTo	Mută în
+browse.actionCopyTo	Copiază în
 browse.destinationPickerNoFolders	Niciun dosar aici
 browse.destinationPickerLoadFailed	Nu s-au putut încărca dosarele.
 browse.destinationPickerRecent	Recente
@@ -765,7 +765,7 @@ offline.preferOfflineToggle	Redă copiile descărcate
 offline.preferOfflineSubtitle	Folosește un videoclip descărcat în loc de streaming când este disponibil.
 offline.tunnelSpeedNote	Accesarea serverului printr-un tunel la distanță poate încetini descărcările. Pentru fișiere mari, conectează-te la aceeași rețea și folosește adresa locală a serverului.
 menu.about	Despre NextExplorer
-menu.rateApp	Evaluează NextExplorer…
+menu.rateApp	Evaluează NextExplorer
 menu.support	Asistență NextExplorer
 menu.redo	Refă
 menu.undo	Anulează
@@ -783,7 +783,7 @@ browse.clipboardCutOne	%@ gata de mutat
 browse.clipboardCutMany	%lld elemente gata de mutat
 menu.enclosingFolder	Dosarul părinte
 common.more	Mai multe
-openWith.print	Tipărește…
+openWith.print	Tipărește
 select.slideTipTitle	Glisează pentru a selecta
 select.slideTipMessage	Glisează un deget lateral peste elemente pentru a selecta mai multe deodată.
 settings.rowAppearance	Aspect
@@ -811,11 +811,11 @@ browse.sectionPersonal	Personal
 browse.downloadSavedTo	Salvat în %@
 browse.downloadSavedAllTo	Salvate %1$lld elemente în %2$@
 macSettings.labelFormat	%@:
-macSettings.addAccount	Adaugă cont…
+macSettings.addAccount	Adaugă cont
 macSettings.accountSettings	Setări cont
 macSettings.switchAccountHeader	Schimbă contul
-macSettings.changePassword	Schimbă parola…
-macSettings.signOut	Deconectare…
+macSettings.changePassword	Schimbă parola
+macSettings.signOut	Deconectare
 macSettings.switchAccount	Comută la acest cont
 macSettings.username	Nume de utilizator
 macSettings.email	E-mail
@@ -826,7 +826,7 @@ macSettings.status	Stare
 macSettings.statusSignedIn	Conectat
 macSettings.cache	Cache
 macSettings.cachedFiles	Fișiere din cache
-macSettings.support	Ajutor și asistență…
+macSettings.support	Ajutor și asistență
 macSettings.permission	Permisiune
 macSettings.icon	Pictogramă
 menu.go	Mergi
@@ -842,7 +842,7 @@ fileInfo.rowSoftware	Software
 fileInfo.sectionVersions	Versiuni
 fileInfo.versionsNone	Nicio versiune anterioară
 fileInfo.versionsLoadFailed	Versiunile nu au putut fi încărcate. Verifică conexiunea și încearcă din nou.
-fileInfo.versionRestore	Restaurează…
+fileInfo.versionRestore	Restaurează
 fileInfo.restoreTitle	Restaurezi această versiune?
 fileInfo.restoreMessage	Fișierul revine la starea din %@. Conținutul actual este păstrat ca versiune.
 fileInfo.restoreConfirm	Restaurează
@@ -856,10 +856,10 @@ fileInfo.versionActions	Acțiuni versiune
 fileInfo.versionViewText	Vezi textul
 fileInfo.versionTextTruncated	Se afișează doar începutul acestei versiuni.
 fileInfo.versionReplaced	%@ a fost înlocuit.
-fileInfo.versionDownload	Descarcă…
+fileInfo.versionDownload	Descarcă
 fileInfo.versionSaveCopy	Salvează ca copie
-fileInfo.versionRename	Redenumește…
-fileInfo.versionReplace	Înlocuiește alt fișier…
+fileInfo.versionRename	Redenumește
+fileInfo.versionReplace	Înlocuiește alt fișier
 fileInfo.replaceTitle	Înlocuiești acest fișier?
 fileInfo.replaceMessage	%1$@ este înlocuit cu versiunea din %2$@. Conținutul actual este păstrat ca versiune.
 fileInfo.renameTitle	Redenumește versiunea
@@ -867,14 +867,14 @@ fileInfo.renamePlaceholder	Numele versiunii
 fileInfo.versionPin	Păstrează această versiune
 fileInfo.versionUnpin	Nu mai păstra această versiune
 fileInfo.versionKept	Păstrată
-fileInfo.versionDelete	Șterge…
+fileInfo.versionDelete	Șterge
 fileInfo.deleteTitle	Ștergi această versiune?
-fileInfo.deleteAll	Șterge toate versiunile…
+fileInfo.deleteAll	Șterge toate versiunile
 fileInfo.deleteAllTitle	Ștergi toate versiunile?
 fileInfo.deleteMessage	Versiunile șterse dispar definitiv. Fișierul rămâne neschimbat.
-macSettings.choose	Alege…
+macSettings.choose	Alege
 menu.forward	Înainte
-menu.goToFolder	Mergi la dosar…
+menu.goToFolder	Mergi la dosar
 menu.goToFolderTitle	Mergi la dosarul:
 menu.copyPath	Copiază calea
 menu.recentFolders	Dosare recente
@@ -1283,7 +1283,7 @@ twoFactor.copyCodesButton	Copiază codurile
 twoFactor.copyKeyAccessibilityLabel	Copiază cheia de configurare
 twoFactor.enrollIntro	Scanează acest cod QR cu aplicația ta de autentificare sau introdu cheia manual. Apoi introdu codul din 6 cifre afișat de aplicație.
 twoFactor.keyLabel	Cheie de configurare
-twoFactor.manageButton	Gestionează…
+twoFactor.manageButton	Gestionează
 twoFactor.navigationTitle	Autentificare în doi pași
 twoFactor.newCodesButton	Obține coduri de recuperare noi
 twoFactor.offIntro	Adaugă un al doilea pas la conectare. După parolă, vei introduce un cod dintr-o aplicație de autentificare.
@@ -1385,7 +1385,7 @@ trash.deletedByShareLink	Link de partajare
 trash.deletedByUnknown	Necunoscut
 trash.deletedBy	Șters de %@
 trash.restore	Restaurează
-trash.restoreTo	Restaurează în…
+trash.restoreTo	Restaurează în
 trash.restoreToTitle	Restaurează în
 trash.restoreHere	Restaurează aici
 trash.restoreFolder	Restaurează tot dosarul
@@ -1585,7 +1585,7 @@ settings.rowOpensAtLaunch	Se deschide la pornire
 settings.launchFolderTopLevel	Nivel superior
 settings.launchFolderClear	Șterge
 settings.launchFolderFooter	Ține apăsat pe un dosar și alege Deschide la pornire, sau atinge dosarul de mai sus, pentru a schimba. Doar pentru %@ pe acest server.
-settings.launchFolderFooterMac	Fă clic dreapta pe un dosar și alege Deschide la pornire, sau fă clic pe Alege…, pentru a schimba.
+settings.launchFolderFooterMac	Fă clic dreapta pe un dosar și alege Deschide la pornire, sau fă clic pe Alege, pentru a schimba.
 settings.launchFolderAccount	Pentru %@ pe acest server
 media.playbackSpeed	Viteză de redare
 media.speedValue	%@×

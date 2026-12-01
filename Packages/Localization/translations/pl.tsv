@@ -69,14 +69,14 @@ browse.actionRefreshSize	Odśwież rozmiar
 browse.actionExtract	Wypakuj
 browse.actionExtractHere	Wypakuj tutaj
 browse.actionVersions	Wersje
-browse.actionShowAllVersions	Pokaż wszystkie wersje…
+browse.actionShowAllVersions	Pokaż wszystkie wersje
 browse.downloadAsTitle	Pobierz elementy (%lld) jako
 browse.downloadOneArchive	Jedno archiwum
 browse.downloadSeparateFiles	Osobne pliki
 browse.downloadSeparateFilesHint	Każdy folder trafia jako osobny ZIP.
 browse.downloadSaveTo	Zapisz w
 browse.downloadToFilesApp	Pliki
-browse.downloadToShareSheet	Udostępnij…
+browse.downloadToShareSheet	Udostępnij
 browse.actionCompress	Skompresuj
 browse.actionDownload	Pobierz
 browse.actionAddToFavorites	Dodaj do ulubionych
@@ -112,8 +112,8 @@ browse.destinationPickerMoveTitle	Przenieś do
 browse.destinationPickerConfirmMove	Przenieś tutaj
 browse.destinationPickerCopyTitle	Kopiuj do
 browse.destinationPickerConfirmCopy	Kopiuj tutaj
-browse.actionMoveTo	Przenieś do…
-browse.actionCopyTo	Kopiuj do…
+browse.actionMoveTo	Przenieś do
+browse.actionCopyTo	Kopiuj do
 browse.destinationPickerNoFolders	Brak folderów tutaj
 browse.destinationPickerLoadFailed	Nie można wczytać folderów.
 browse.destinationPickerRecent	Ostatnie
@@ -778,7 +778,7 @@ offline.preferOfflineToggle	Odtwarzaj pobrane kopie
 offline.preferOfflineSubtitle	Używaj pobranego wideo zamiast strumieniowania, gdy jest dostępne.
 offline.tunnelSpeedNote	Łączenie się z serwerem przez zdalny tunel może spowalniać pobieranie. W przypadku dużych plików połącz się z tą samą siecią i użyj lokalnego adresu serwera.
 menu.about	O programie NextExplorer
-menu.rateApp	Oceń NextExplorer…
+menu.rateApp	Oceń NextExplorer
 menu.support	Pomoc NextExplorer
 menu.redo	Ponów
 menu.undo	Cofnij
@@ -796,7 +796,7 @@ browse.clipboardCutOne	%@ gotowe do przeniesienia
 browse.clipboardCutMany	%lld elementów gotowych do przeniesienia
 menu.enclosingFolder	Folder nadrzędny
 common.more	Więcej
-openWith.print	Drukuj…
+openWith.print	Drukuj
 select.slideTipTitle	Przesuń, aby zaznaczyć
 select.slideTipMessage	Przesuń palcem w bok po elementach, aby zaznaczyć kilka naraz.
 settings.rowAppearance	Wygląd
@@ -824,11 +824,11 @@ browse.sectionPersonal	Osobiste
 browse.downloadSavedTo	Zapisano w %@
 browse.downloadSavedAllTo	Zapisano %1$lld elementów w %2$@
 macSettings.labelFormat	%@:
-macSettings.addAccount	Dodaj konto…
+macSettings.addAccount	Dodaj konto
 macSettings.accountSettings	Ustawienia konta
 macSettings.switchAccountHeader	Przełącz konto
-macSettings.changePassword	Zmień hasło…
-macSettings.signOut	Wyloguj…
+macSettings.changePassword	Zmień hasło
+macSettings.signOut	Wyloguj
 macSettings.switchAccount	Przełącz na to konto
 macSettings.username	Nazwa użytkownika
 macSettings.email	E-mail
@@ -839,7 +839,7 @@ macSettings.status	Stan
 macSettings.statusSignedIn	Zalogowano
 macSettings.cache	Pamięć podręczna
 macSettings.cachedFiles	Pliki w pamięci podręcznej
-macSettings.support	Pomoc i wsparcie…
+macSettings.support	Pomoc i wsparcie
 macSettings.permission	Uprawnienie
 macSettings.icon	Ikona
 menu.go	Idź
@@ -856,7 +856,7 @@ fileInfo.rowSoftware	Oprogramowanie
 fileInfo.sectionVersions	Wersje
 fileInfo.versionsNone	Brak wcześniejszych wersji
 fileInfo.versionsLoadFailed	Nie można wczytać wersji. Sprawdź połączenie i spróbuj ponownie.
-fileInfo.versionRestore	Przywróć…
+fileInfo.versionRestore	Przywróć
 fileInfo.restoreTitle	Przywrócić tę wersję?
 fileInfo.restoreMessage	Plik wróci do stanu z %@. Jego obecna zawartość zostanie zachowana jako wersja.
 fileInfo.restoreConfirm	Przywróć
@@ -870,10 +870,10 @@ fileInfo.versionActions	Działania wersji
 fileInfo.versionViewText	Pokaż tekst
 fileInfo.versionTextTruncated	Wyświetlono tylko początek tej wersji.
 fileInfo.versionReplaced	Zastąpiono %@.
-fileInfo.versionDownload	Pobierz…
+fileInfo.versionDownload	Pobierz
 fileInfo.versionSaveCopy	Zapisz jako kopię
-fileInfo.versionRename	Zmień nazwę…
-fileInfo.versionReplace	Zastąp inny plik…
+fileInfo.versionRename	Zmień nazwę
+fileInfo.versionReplace	Zastąp inny plik
 fileInfo.replaceTitle	Zastąpić ten plik?
 fileInfo.replaceMessage	Plik %1$@ zostanie zastąpiony wersją z %2$@. Obecna zawartość zostanie zachowana jako wersja.
 fileInfo.renameTitle	Zmień nazwę wersji
@@ -881,14 +881,14 @@ fileInfo.renamePlaceholder	Nazwa wersji
 fileInfo.versionPin	Zachowaj tę wersję
 fileInfo.versionUnpin	Przestań zachowywać tę wersję
 fileInfo.versionKept	Zachowana
-fileInfo.versionDelete	Usuń…
+fileInfo.versionDelete	Usuń
 fileInfo.deleteTitle	Usunąć tę wersję?
-fileInfo.deleteAll	Usuń wszystkie wersje…
+fileInfo.deleteAll	Usuń wszystkie wersje
 fileInfo.deleteAllTitle	Usunąć wszystkie wersje?
 fileInfo.deleteMessage	Usunięte wersje znikają na zawsze. Sam plik pozostaje bez zmian.
-macSettings.choose	Wybierz…
+macSettings.choose	Wybierz
 menu.forward	Dalej
-menu.goToFolder	Idź do folderu…
+menu.goToFolder	Idź do folderu
 menu.goToFolderTitle	Idź do folderu:
 menu.copyPath	Kopiuj ścieżkę
 menu.recentFolders	Ostatnie foldery
@@ -1303,7 +1303,7 @@ twoFactor.copyCodesButton	Kopiuj kody
 twoFactor.copyKeyAccessibilityLabel	Kopiuj klucz konfiguracji
 twoFactor.enrollIntro	Zeskanuj ten kod QR aplikacją uwierzytelniającą lub wpisz klucz ręcznie. Następnie wpisz 6-cyfrowy kod pokazany w aplikacji.
 twoFactor.keyLabel	Klucz konfiguracji
-twoFactor.manageButton	Zarządzaj…
+twoFactor.manageButton	Zarządzaj
 twoFactor.navigationTitle	Uwierzytelnianie dwuskładnikowe
 twoFactor.newCodesButton	Pobierz nowe kody odzyskiwania
 twoFactor.offIntro	Dodaj drugi krok do logowania. Po wpisaniu hasła podasz kod z aplikacji uwierzytelniającej.
@@ -1411,7 +1411,7 @@ trash.deletedByShareLink	Link udostępniania
 trash.deletedByUnknown	Nieznany
 trash.deletedBy	Usunięte przez: %@
 trash.restore	Przywróć
-trash.restoreTo	Przywróć do…
+trash.restoreTo	Przywróć do
 trash.restoreToTitle	Przywróć do
 trash.restoreHere	Przywróć tutaj
 trash.restoreFolder	Przywróć cały folder
@@ -1625,7 +1625,7 @@ settings.rowOpensAtLaunch	Otwiera się przy uruchomieniu
 settings.launchFolderTopLevel	Najwyższy poziom
 settings.launchFolderClear	Wyczyść
 settings.launchFolderFooter	Przytrzymaj folder i wybierz Otwieraj przy uruchomieniu albo stuknij folder powyżej, aby to zmienić. Tylko dla %@ na tym serwerze.
-settings.launchFolderFooterMac	Kliknij folder prawym przyciskiem i wybierz Otwieraj przy uruchomieniu albo kliknij Wybierz…, aby to zmienić.
+settings.launchFolderFooterMac	Kliknij folder prawym przyciskiem i wybierz Otwieraj przy uruchomieniu albo kliknij Wybierz, aby to zmienić.
 settings.launchFolderAccount	Dla %@ na tym serwerze
 media.playbackSpeed	Szybkość odtwarzania
 media.speedValue	%@×

@@ -69,14 +69,14 @@ browse.actionRefreshSize	重新整理大小
 browse.actionExtract	解壓縮
 browse.actionExtractHere	解壓縮至此處
 browse.actionVersions	版本
-browse.actionShowAllVersions	顯示所有版本…
+browse.actionShowAllVersions	顯示所有版本
 browse.downloadAsTitle	將 %lld 個項目下載為
 browse.downloadOneArchive	一個壓縮檔
 browse.downloadSeparateFiles	個別檔案
 browse.downloadSeparateFilesHint	每個資料夾各自成為一個 ZIP。
 browse.downloadSaveTo	儲存到
 browse.downloadToFilesApp	檔案
-browse.downloadToShareSheet	分享…
+browse.downloadToShareSheet	分享
 browse.actionCompress	壓縮
 browse.actionDownload	下載
 browse.actionAddToFavorites	加入喜好項目
@@ -112,8 +112,8 @@ browse.destinationPickerMoveTitle	移動到
 browse.destinationPickerConfirmMove	移動到此處
 browse.destinationPickerCopyTitle	拷貝到
 browse.destinationPickerConfirmCopy	拷貝到此處
-browse.actionMoveTo	移動到…
-browse.actionCopyTo	拷貝到…
+browse.actionMoveTo	移動到
+browse.actionCopyTo	拷貝到
 browse.destinationPickerNoFolders	此處沒有檔案夾
 browse.destinationPickerLoadFailed	無法載入檔案夾。
 browse.destinationPickerRecent	最近使用
@@ -739,7 +739,7 @@ offline.preferOfflineToggle	播放已下載的副本
 offline.preferOfflineSubtitle	可用時使用已下載的影片而非串流播放。
 offline.tunnelSpeedNote	透過遠端通道存取伺服器可能會拖慢下載速度。下載大型檔案時，請連線到相同網路並使用伺服器的本機位址。
 menu.about	關於 NextExplorer
-menu.rateApp	為 NextExplorer 評分…
+menu.rateApp	為 NextExplorer 評分
 menu.support	NextExplorer 支援
 menu.redo	重做
 menu.undo	還原
@@ -785,11 +785,11 @@ browse.sectionPersonal	個人
 browse.downloadSavedTo	已儲存到 %@
 browse.downloadSavedAllTo	已將 %1$lld 個項目儲存到 %2$@
 macSettings.labelFormat	%@：
-macSettings.addAccount	新增帳號…
+macSettings.addAccount	新增帳號
 macSettings.accountSettings	帳號設定
 macSettings.switchAccountHeader	切換帳號
-macSettings.changePassword	更改密碼…
-macSettings.signOut	登出…
+macSettings.changePassword	更改密碼
+macSettings.signOut	登出
 macSettings.switchAccount	切換到此帳號
 macSettings.username	使用者名稱
 macSettings.email	電子郵件
@@ -800,7 +800,7 @@ macSettings.status	狀態
 macSettings.statusSignedIn	已登入
 macSettings.cache	快取
 macSettings.cachedFiles	快取的檔案
-macSettings.support	幫助與支援…
+macSettings.support	幫助與支援
 macSettings.permission	權限
 macSettings.icon	圖示
 menu.go	前往
@@ -814,7 +814,7 @@ fileInfo.rowSoftware	軟體
 fileInfo.sectionVersions	版本
 fileInfo.versionsNone	沒有較早的版本
 fileInfo.versionsLoadFailed	無法載入版本。請檢查連線後再試一次。
-fileInfo.versionRestore	回復…
+fileInfo.versionRestore	回復
 fileInfo.restoreTitle	回復此版本？
 fileInfo.restoreMessage	檔案將回到 %@ 時的狀態。目前的內容會保留為一個版本。
 fileInfo.restoreConfirm	回復
@@ -828,10 +828,10 @@ fileInfo.versionActions	版本操作
 fileInfo.versionViewText	檢視文字
 fileInfo.versionTextTruncated	僅顯示此版本的開頭部分。
 fileInfo.versionReplaced	已取代 %@。
-fileInfo.versionDownload	下載…
+fileInfo.versionDownload	下載
 fileInfo.versionSaveCopy	儲存為拷貝
-fileInfo.versionRename	重新命名…
-fileInfo.versionReplace	取代其他檔案…
+fileInfo.versionRename	重新命名
+fileInfo.versionReplace	取代其他檔案
 fileInfo.replaceTitle	取代此檔案？
 fileInfo.replaceMessage	%1$@ 將被 %2$@ 的版本取代，其目前內容會保留為一個版本。
 fileInfo.renameTitle	重新命名版本
@@ -839,14 +839,14 @@ fileInfo.renamePlaceholder	版本名稱
 fileInfo.versionPin	保留此版本
 fileInfo.versionUnpin	不再保留此版本
 fileInfo.versionKept	已保留
-fileInfo.versionDelete	刪除…
+fileInfo.versionDelete	刪除
 fileInfo.deleteTitle	刪除此版本？
-fileInfo.deleteAll	刪除所有版本…
+fileInfo.deleteAll	刪除所有版本
 fileInfo.deleteAllTitle	刪除所有版本？
 fileInfo.deleteMessage	刪除的版本無法復原。檔案本身維持不變。
-macSettings.choose	選擇…
+macSettings.choose	選擇
 menu.forward	向前
-menu.goToFolder	前往檔案夾…
+menu.goToFolder	前往檔案夾
 menu.goToFolderTitle	前往檔案夾：
 menu.copyPath	拷貝路徑
 menu.recentFolders	最近使用的檔案夾
@@ -1243,7 +1243,7 @@ twoFactor.copyCodesButton	拷貝復原碼
 twoFactor.copyKeyAccessibilityLabel	拷貝設定密鑰
 twoFactor.enrollIntro	使用驗證器 App 掃描此 QR Code，或手動輸入密鑰。然後輸入 App 顯示的 6 位數驗證碼。
 twoFactor.keyLabel	設定密鑰
-twoFactor.manageButton	管理…
+twoFactor.manageButton	管理
 twoFactor.navigationTitle	雙重認證
 twoFactor.newCodesButton	取得新的復原碼
 twoFactor.offIntro	為登入加入第二步驗證。輸入密碼後，您還需要輸入驗證器 App 中的驗證碼。
@@ -1333,7 +1333,7 @@ trash.deletedByShareLink	分享連結
 trash.deletedByUnknown	未知
 trash.deletedBy	刪除者：%@
 trash.restore	還原
-trash.restoreTo	還原到…
+trash.restoreTo	還原到
 trash.restoreToTitle	還原到
 trash.restoreHere	回復到這裡
 trash.restoreFolder	還原整個資料夾

@@ -72,14 +72,14 @@ browse.actionRename	Átnevezés
 browse.actionExtract	Kicsomagolás
 browse.actionExtractHere	Kibontás ide
 browse.actionVersions	Verziók
-browse.actionShowAllVersions	Összes verzió megjelenítése…
+browse.actionShowAllVersions	Összes verzió megjelenítése
 browse.downloadAsTitle	%lld elem letöltése így
 browse.downloadOneArchive	Egy archívum
 browse.downloadSeparateFiles	Külön fájlok
 browse.downloadSeparateFilesHint	Minden mappa külön ZIP-ként érkezik.
 browse.downloadSaveTo	Mentés ide
 browse.downloadToFilesApp	Fájlok
-browse.downloadToShareSheet	Megosztás…
+browse.downloadToShareSheet	Megosztás
 browse.actionCompress	Tömörítés
 browse.actionDownload	Letöltés
 browse.actionAddToFavorites	Hozzáadás a kedvencekhez
@@ -118,8 +118,8 @@ browse.destinationPickerMoveTitle	Áthelyezés ide
 browse.destinationPickerConfirmMove	Áthelyezés ide
 browse.destinationPickerCopyTitle	Másolás ide
 browse.destinationPickerConfirmCopy	Másolás ide
-browse.actionMoveTo	Áthelyezés ide…
-browse.actionCopyTo	Másolás ide…
+browse.actionMoveTo	Áthelyezés ide
+browse.actionCopyTo	Másolás ide
 browse.destinationPickerNoFolders	Itt nincsenek mappák
 browse.destinationPickerLoadFailed	A mappákat nem sikerült betölteni.
 browse.destinationPickerMoveItems#one	%lld elem áthelyezése
@@ -868,7 +868,7 @@ twoFactor.passwordNewCodesIntro	Adja meg a jelszavát a helyreállítási kódok
 twoFactor.passwordTurnOffIntro	Adja meg a jelszavát a kétlépcsős hitelesítés kikapcsolásához.
 twoFactor.passwordField	Jelszó
 twoFactor.passwordConfirmButton	Megerősítés
-twoFactor.manageButton	Kezelés…
+twoFactor.manageButton	Kezelés
 apiTokens.navigationTitle	API-tokenek
 apiTokens.intro	Az API-tokenek lehetővé teszik, hogy szkriptek és más eszközök a jelszava nélkül használják a fiókját. A token csak azt teheti, amit a hozzáférése megenged, és bármikor visszavonhatja.
 apiTokens.emptyTitle	Nincsenek API-tokenek
@@ -998,7 +998,7 @@ offline.preferOfflineToggle	Letöltött másolatok lejátszása
 offline.preferOfflineSubtitle	Használja a letöltött videót a streamelés helyett, ha elérhető.
 offline.tunnelSpeedNote	A kiszolgáló távoli alagúton keresztüli elérése lassíthatja a letöltéseket. Nagy fájlok esetén csatlakozzon ugyanahhoz a hálózathoz, és használja a kiszolgáló helyi címét.
 menu.about	A NextExplorerről
-menu.rateApp	A NextExplorer értékelése…
+menu.rateApp	A NextExplorer értékelése
 menu.support	NextExplorer-támogatás
 menu.redo	Ismétlés
 menu.undo	Visszavonás
@@ -1019,7 +1019,7 @@ browse.clipboardCutOne	A(z) %@ készen áll az áthelyezésre
 browse.clipboardCutMany	%lld elem készen áll az áthelyezésre
 menu.enclosingFolder	Tartalmazó mappa
 common.more	Továbbiak
-openWith.print	Nyomtatás…
+openWith.print	Nyomtatás
 select.slideTipTitle	Kijelölés csúsztatással
 select.slideTipMessage	Csúsztasd az ujjad oldalirányban az elemeken, hogy egyszerre többet jelölj ki.
 settings.rowAppearance	Megjelenés
@@ -1044,11 +1044,11 @@ downloadQueue.savedMany	%lld elem mentve a Letöltésekbe
 downloadQueue.bytesOf	%1$@ / %2$@
 downloadQueue.timeLeft	%@ van hátra
 browse.sectionPersonal	Személyes
-macSettings.addAccount	Fiók hozzáadása…
+macSettings.addAccount	Fiók hozzáadása
 macSettings.accountSettings	Fiókbeállítások
 macSettings.switchAccountHeader	Fiókváltás
-macSettings.changePassword	Jelszó módosítása…
-macSettings.signOut	Kijelentkezés…
+macSettings.changePassword	Jelszó módosítása
+macSettings.signOut	Kijelentkezés
 macSettings.switchAccount	Váltás erre a fiókra
 macSettings.username	Felhasználónév
 macSettings.email	E-mail
@@ -1059,7 +1059,7 @@ macSettings.status	Állapot
 macSettings.statusSignedIn	Bejelentkezve
 macSettings.cache	Gyorsítótár
 macSettings.cachedFiles	Gyorsítótárazott fájlok
-macSettings.support	Súgó és támogatás…
+macSettings.support	Súgó és támogatás
 macSettings.permission	Engedély
 macSettings.icon	Ikon
 menu.go	Ugrás
@@ -1074,7 +1074,7 @@ fileInfo.rowSoftware	Szoftver
 fileInfo.sectionVersions	Verziók
 fileInfo.versionsNone	Nincsenek korábbi verziók
 fileInfo.versionsLoadFailed	Nem sikerült betölteni a verziókat. Ellenőrizd a kapcsolatot, és próbáld újra.
-fileInfo.versionRestore	Visszaállítás…
+fileInfo.versionRestore	Visszaállítás
 fileInfo.restoreTitle	Visszaállítja ezt a verziót?
 fileInfo.restoreMessage	A fájl visszaáll arra az állapotra, amilyen ekkor volt: %@. Ami most benne van, az verzióként megmarad.
 fileInfo.restoreConfirm	Visszaállítás
@@ -1085,22 +1085,22 @@ fileInfo.newLink	Új hivatkozás
 fileInfo.versionCurrent	Jelenlegi
 fileInfo.quickFavorite	Kedvenc
 fileInfo.versionActions	Verzióműveletek
-fileInfo.versionDownload	Letöltés…
+fileInfo.versionDownload	Letöltés
 fileInfo.versionSaveCopy	Mentés másolatként
-fileInfo.versionRename	Átnevezés…
+fileInfo.versionRename	Átnevezés
 fileInfo.renameTitle	Verzió átnevezése
 fileInfo.renamePlaceholder	Verzió neve
 fileInfo.versionPin	Verzió megtartása
 fileInfo.versionUnpin	Verzió megtartásának leállítása
 fileInfo.versionKept	Megtartva
-fileInfo.versionDelete	Törlés…
+fileInfo.versionDelete	Törlés
 fileInfo.deleteTitle	Törli ezt a verziót?
-fileInfo.deleteAll	Az összes verzió törlése…
+fileInfo.deleteAll	Az összes verzió törlése
 fileInfo.deleteAllTitle	Törli az összes verziót?
 fileInfo.deleteMessage	A törölt verziók végleg elvesznek. Maga a fájl változatlan marad.
-macSettings.choose	Kiválasztás…
+macSettings.choose	Kiválasztás
 menu.forward	Előre
-menu.goToFolder	Ugrás mappához…
+menu.goToFolder	Ugrás mappához
 menu.goToFolderTitle	Ugrás a mappához:
 menu.copyPath	Elérési út másolása
 menu.recentFolders	Legutóbbi mappák
@@ -1308,7 +1308,7 @@ trash.deletedByShareLink	Megosztási hivatkozás
 trash.deletedByUnknown	Ismeretlen
 trash.deletedBy	Törölte: %@
 trash.restore	Visszaállítás
-trash.restoreTo	Visszaállítás ide…
+trash.restoreTo	Visszaállítás ide
 trash.restoreToTitle	Visszaállítás ide
 trash.restoreHere	Visszaállítás ide
 trash.restoreFolder	Teljes mappa visszaállítása
@@ -1475,7 +1475,7 @@ settings.rowOpensAtLaunch	Indításkor megnyílik
 settings.launchFolderTopLevel	Legfelső szint
 settings.launchFolderClear	Törlés
 settings.launchFolderFooter	Tartsd lenyomva bármelyik mappát, és válaszd a Megnyitás indításkor lehetőséget, vagy koppints a fenti mappára. Csak %@ számára ezen a szerveren.
-settings.launchFolderFooterMac	Kattints jobb gombbal egy mappára, és válaszd a Megnyitás indításkor lehetőséget, vagy kattints a Kiválasztás… gombra.
+settings.launchFolderFooterMac	Kattints jobb gombbal egy mappára, és válaszd a Megnyitás indításkor lehetőséget, vagy kattints a Kiválasztás gombra.
 settings.launchFolderAccount	%@ számára ezen a szerveren
 media.playbackSpeed	Lejátszási sebesség
 media.speedValue	%@×

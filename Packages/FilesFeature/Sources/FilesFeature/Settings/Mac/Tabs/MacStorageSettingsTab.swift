@@ -155,7 +155,7 @@
             } else {
                 FormRow {
                     VStack(alignment: .leading, spacing: .space8) {
-                        Button(L10n.ellipsized(L10n.Offline.settingsRow)) { store.send(.offlineDownloadButtonTapped) }
+                        Button(L10n.Offline.settingsRow) { store.send(.offlineDownloadButtonTapped) }
                             .buttonStyle(.macDS(.secondary, size: .small))
                         if progress.phase == .waitingForNetwork {
                             OfflineWaitingNote(

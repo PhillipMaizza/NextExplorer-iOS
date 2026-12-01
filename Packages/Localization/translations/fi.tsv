@@ -72,14 +72,14 @@ browse.actionRename	Nimeä uudelleen
 browse.actionExtract	Pura
 browse.actionExtractHere	Pura tähän
 browse.actionVersions	Versiot
-browse.actionShowAllVersions	Näytä kaikki versiot…
+browse.actionShowAllVersions	Näytä kaikki versiot
 browse.downloadAsTitle	Lataa %lld kohdetta muodossa
 browse.downloadOneArchive	Yksi arkisto
 browse.downloadSeparateFiles	Erilliset tiedostot
 browse.downloadSeparateFilesHint	Jokainen kansio tulee omana ZIP-tiedostonaan.
 browse.downloadSaveTo	Tallenna kohteeseen
 browse.downloadToFilesApp	Tiedostot
-browse.downloadToShareSheet	Jaa…
+browse.downloadToShareSheet	Jaa
 browse.actionCompress	Pakkaa
 browse.actionDownload	Lataa
 browse.actionAddToFavorites	Lisää suosikkeihin
@@ -118,8 +118,8 @@ browse.destinationPickerMoveTitle	Siirrä kohteeseen
 browse.destinationPickerConfirmMove	Siirrä tänne
 browse.destinationPickerCopyTitle	Kopioi kohteeseen
 browse.destinationPickerConfirmCopy	Kopioi tänne
-browse.actionMoveTo	Siirrä kohteeseen…
-browse.actionCopyTo	Kopioi kohteeseen…
+browse.actionMoveTo	Siirrä kohteeseen
+browse.actionCopyTo	Kopioi kohteeseen
 browse.destinationPickerNoFolders	Ei kansioita täällä
 browse.destinationPickerLoadFailed	Kansioita ei voitu ladata.
 browse.destinationPickerMoveItems#one	Siirrä %lld kohde
@@ -868,7 +868,7 @@ twoFactor.passwordNewCodesIntro	Syötä salasanasi korvataksesi palautuskoodisi.
 twoFactor.passwordTurnOffIntro	Syötä salasanasi poistaaksesi kaksivaiheisen tunnistautumisen käytöstä.
 twoFactor.passwordField	Salasana
 twoFactor.passwordConfirmButton	Vahvista
-twoFactor.manageButton	Hallinnoi…
+twoFactor.manageButton	Hallinnoi
 apiTokens.navigationTitle	API-tunnukset
 apiTokens.intro	API-tunnusten avulla komentosarjat ja muut työkalut voivat käyttää tiliäsi ilman salasanaasi. Tunnus tekee vain sen, minkä sen käyttöoikeus sallii, ja voit perua sen milloin tahansa.
 apiTokens.emptyTitle	Ei API-tunnuksia
@@ -998,7 +998,7 @@ offline.preferOfflineToggle	Toista ladatut kopiot
 offline.preferOfflineSubtitle	Käytä ladattua videota suoratoiston sijaan, kun se on saatavilla.
 offline.tunnelSpeedNote	Palvelimeen pääsy etätunnelin kautta voi hidastaa latauksia. Suurille tiedostoille yhdistä samaan verkkoon ja käytä palvelimen paikallista osoitetta.
 menu.about	Tietoja: NextExplorer
-menu.rateApp	Arvioi NextExplorer…
+menu.rateApp	Arvioi NextExplorer
 menu.support	NextExplorerin tuki
 menu.redo	Tee uudelleen
 menu.undo	Kumoa
@@ -1019,7 +1019,7 @@ browse.clipboardCutOne	%@ on valmis siirrettäväksi
 browse.clipboardCutMany	%lld kohdetta on valmiina siirrettäväksi
 menu.enclosingFolder	Sisältävä kansio
 common.more	Lisää
-openWith.print	Tulosta…
+openWith.print	Tulosta
 select.slideTipTitle	Valitse pyyhkäisemällä
 select.slideTipMessage	Pyyhkäise sormella sivuttain kohteiden yli valitaksesi useita kerralla.
 settings.rowAppearance	Ulkoasu
@@ -1044,11 +1044,11 @@ downloadQueue.savedMany	%lld kohdetta tallennettu Latauksiin
 downloadQueue.bytesOf	%1$@ / %2$@
 downloadQueue.timeLeft	%@ jäljellä
 browse.sectionPersonal	Henkilökohtainen
-macSettings.addAccount	Lisää tili…
+macSettings.addAccount	Lisää tili
 macSettings.accountSettings	Tilin asetukset
 macSettings.switchAccountHeader	Vaihda tiliä
-macSettings.changePassword	Vaihda salasana…
-macSettings.signOut	Kirjaudu ulos…
+macSettings.changePassword	Vaihda salasana
+macSettings.signOut	Kirjaudu ulos
 macSettings.switchAccount	Vaihda tähän tiliin
 macSettings.username	Käyttäjänimi
 macSettings.email	Sähköposti
@@ -1059,7 +1059,7 @@ macSettings.status	Tila
 macSettings.statusSignedIn	Kirjauduttu sisään
 macSettings.cache	Välimuisti
 macSettings.cachedFiles	Välimuistin tiedostot
-macSettings.support	Ohje ja tuki…
+macSettings.support	Ohje ja tuki
 macSettings.permission	Käyttöoikeus
 macSettings.icon	Kuvake
 menu.go	Siirry
@@ -1074,7 +1074,7 @@ fileInfo.rowSoftware	Ohjelmisto
 fileInfo.sectionVersions	Versiot
 fileInfo.versionsNone	Ei aiempia versioita
 fileInfo.versionsLoadFailed	Versioita ei voitu ladata. Tarkista yhteys ja yritä uudelleen.
-fileInfo.versionRestore	Palauta…
+fileInfo.versionRestore	Palauta
 fileInfo.restoreTitle	Palautetaanko tämä versio?
 fileInfo.restoreMessage	Tiedosto palautuu sellaiseksi kuin se oli %@. Sen nykyinen sisältö säilytetään versiona.
 fileInfo.restoreConfirm	Palauta
@@ -1085,22 +1085,22 @@ fileInfo.newLink	Uusi linkki
 fileInfo.versionCurrent	Nykyinen
 fileInfo.quickFavorite	Suosikki
 fileInfo.versionActions	Version toiminnot
-fileInfo.versionDownload	Lataa…
+fileInfo.versionDownload	Lataa
 fileInfo.versionSaveCopy	Tallenna kopiona
-fileInfo.versionRename	Nimeä uudelleen…
+fileInfo.versionRename	Nimeä uudelleen
 fileInfo.renameTitle	Nimeä versio uudelleen
 fileInfo.renamePlaceholder	Version nimi
 fileInfo.versionPin	Säilytä tämä versio
 fileInfo.versionUnpin	Lopeta tämän version säilyttäminen
 fileInfo.versionKept	Säilytetty
-fileInfo.versionDelete	Poista…
+fileInfo.versionDelete	Poista
 fileInfo.deleteTitle	Poistetaanko tämä versio?
-fileInfo.deleteAll	Poista kaikki versiot…
+fileInfo.deleteAll	Poista kaikki versiot
 fileInfo.deleteAllTitle	Poistetaanko kaikki versiot?
 fileInfo.deleteMessage	Poistetut versiot ovat poissa lopullisesti. Itse tiedosto säilyy sellaisenaan.
-macSettings.choose	Valitse…
+macSettings.choose	Valitse
 menu.forward	Eteenpäin
-menu.goToFolder	Siirry kansioon…
+menu.goToFolder	Siirry kansioon
 menu.goToFolderTitle	Siirry kansioon:
 menu.copyPath	Kopioi polku
 menu.recentFolders	Viimeisimmät kansiot
@@ -1308,7 +1308,7 @@ trash.deletedByShareLink	Jakolinkki
 trash.deletedByUnknown	Tuntematon
 trash.deletedBy	Poistaja: %@
 trash.restore	Palauta
-trash.restoreTo	Palauta kohteeseen…
+trash.restoreTo	Palauta kohteeseen
 trash.restoreToTitle	Palauta kohteeseen
 trash.restoreHere	Palauta tähän
 trash.restoreFolder	Palauta koko kansio
@@ -1475,7 +1475,7 @@ settings.rowOpensAtLaunch	Avautuu käynnistyksessä
 settings.launchFolderTopLevel	Ylin taso
 settings.launchFolderClear	Tyhjennä
 settings.launchFolderFooter	Paina kansiota pitkään ja valitse Avaa käynnistyksessä tai napauta yllä olevaa kansiota vaihtaaksesi. Vain käyttäjälle %@ tällä palvelimella.
-settings.launchFolderFooterMac	Napsauta kansiota hiiren oikealla ja valitse Avaa käynnistyksessä tai napsauta Valitse… vaihtaaksesi.
+settings.launchFolderFooterMac	Napsauta kansiota hiiren oikealla ja valitse Avaa käynnistyksessä tai napsauta Valitse vaihtaaksesi.
 settings.launchFolderAccount	Käyttäjälle %@ tällä palvelimella
 media.playbackSpeed	Toistonopeus
 media.speedValue	%@×
