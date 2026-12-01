@@ -1,0 +1,74 @@
+#if os(iOS)
+    import DesignSystem
+    import SwiftUI
+
+    private enum Metrics {
+        static let icon: CGFloat = .iconMedium
+        static let shadowRadius: CGFloat = .space16
+    }
+
+    struct PadSelectionBar<Content: View>: View {
+        @ViewBuilder let content: Content
+
+        var body: some View {
+            HStack(spacing: .space8) {
+                content
+            }
+            .padding(.space12)
+            .background(
+                Capsule()
+                    .fill(Color.macCard)
+                    .shadow(color: .macCardShadow, radius: Metrics.shadowRadius)
+            )
+            .overlay(Capsule().strokeBorder(Color.macLine, lineWidth: .borderWidthHairline))
+            .padding(.bottom, .space24)
+            .transition(.move(edge: .bottom).combined(with: .opacity))
+        }
+    }
+
+    struct PadSelectionBarItem: View {
+        static let width: CGFloat = .size72
+
+        let title: String
+        let icon: Image
+        var role: ButtonRole?
+        let action: () -> Void
+
+        init(_ title: String, _ icon: Image, role: ButtonRole? = nil, action: @escaping () -> Void) {
+            self.title = title
+            self.icon = icon
+            self.role = role
+            self.action = action
+        }
+
+        var body: some View {
+            Button(role: role, action: action) {
+                VStack(spacing: .space8) {
+                    icon
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: Metrics.icon, height: Metrics.icon)
+                    Text(title)
+                        .type(.body2(.regular))
+                        .lineLimit(1)
+                        .fixedSize()
+                }
+                .foregroundStyle(role == .destructive ? Color.negative : Color.macChromeText)
+                .padding(.horizontal, .space8)
+                .frame(minWidth: Self.width)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    #Preview("Selection bar") {
+        PadSelectionBar {
+            PadSelectionBarItem("Copy", IconKit.copy) {}
+            PadSelectionBarItem("Delete", IconKit.delete, role: .destructive) {}
+        }
+        .padding()
+        .background(Color.macChrome)
+        .macPalette()
+    }
+#endif

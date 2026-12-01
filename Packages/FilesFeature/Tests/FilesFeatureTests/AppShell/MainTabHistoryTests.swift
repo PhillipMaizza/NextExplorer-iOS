@@ -55,6 +55,46 @@ struct MainTabHistoryTests {
         #expect(!store.state.canGoBack)
     }
 
+    @Test("The inspector state follows the tab on screen, and closing it reaches that tab")
+    func inspectorFollowsTheVisibleTab() async {
+        var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)
+        state.selectedTab = .favorites
+        state.favorites.infoItem = BrowseFixtures.file(TestFile.notes, in: TestPath.docsLowercase, size: 1)
+        state.favorites.infoPhase = .loaded
+        #expect(state.isInspectorOpen)
+
+        state.selectedTab = .browse
+        #expect(!state.isInspectorOpen)
+
+        state.selectedTab = .favorites
+        let store = TestStore(initialState: state) { MainTabFeature() }
+        await store.send(.closeInspectorRequested)
+        await store.receive(\.favorites.infoDismissed) {
+            $0.favorites.infoItem = nil
+            $0.favorites.infoPhase = .idle
+        }
+        #expect(!store.state.isInspectorOpen)
+    }
+
+    @Test("A folder pushed in Favorites owns the inspector over the list under it")
+    func inspectorOfAFolderPushedInFavorites() async {
+        var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)
+        state.selectedTab = .favorites
+        var pushed = folder("docs")
+        pushed.infoItem = BrowseFixtures.file(TestFile.notes, in: TestPath.docsLowercase, size: 1)
+        pushed.infoPhase = .loaded
+        state.favorites.path.append(pushed)
+        #expect(state.isInspectorOpen)
+
+        let store = TestStore(initialState: state) { MainTabFeature() }
+        await store.send(.closeInspectorRequested)
+        await store.receive(\.favorites.path[id: 0].infoDismissed) {
+            $0.favorites.path[id: 0]?.infoItem = nil
+            $0.favorites.path[id: 0]?.infoPhase = .idle
+        }
+        #expect(!store.state.isInspectorOpen)
+    }
+
     @Test
     func backInTrashClimbsThenClosesTheDeletedFolder() async {
         var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)

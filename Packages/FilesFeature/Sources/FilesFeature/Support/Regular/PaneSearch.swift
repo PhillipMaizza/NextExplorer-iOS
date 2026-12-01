@@ -3,11 +3,15 @@ import Localization
 import SwiftUI
 
 extension View {
-    func paneSearch(_ text: Binding<String>?, prompt: String = L10n.Spotlight.placeholder) -> some View {
+    func paneSearch(
+        _ text: Binding<String>?,
+        prompt: String = L10n.Spotlight.placeholder,
+        inspector: InspectorToggle? = nil
+    ) -> some View {
         #if os(macOS)
             focusedSceneValue(\.topBarSearchText, text)
         #else
-            modifier(PaneSearch(text: text, prompt: prompt))
+            modifier(PaneSearch(text: text, prompt: prompt, inspector: inspector))
         #endif
     }
 }
@@ -22,6 +26,7 @@ extension View {
     private struct PaneSearch: ViewModifier {
         let text: Binding<String>?
         let prompt: String
+        let inspector: InspectorToggle?
         @Environment(\.isRegularLayout) private var isRegularLayout
         @State private var isExpanded = false
         @State private var paneWidth: CGFloat = .zero
@@ -50,18 +55,23 @@ extension View {
             content
                 .onGeometryChange(for: CGFloat.self, of: \.size.width) { paneWidth = $0 }
                 .toolbar {
-                    if isRegularLayout, let text {
-                        if isExpanded || !text.wrappedValue.isEmpty {
-                            if #available(iOS 26.0, *) {
-                                ToolbarSpacer(.fixed, placement: .topBarTrailing)
-                                ToolbarItem(placement: .topBarTrailing) { field(text) }
-                                    .sharedBackgroundVisibility(.hidden)
+                    if isRegularLayout {
+                        if let text {
+                            if isExpanded || !text.wrappedValue.isEmpty {
+                                if #available(iOS 26.0, *) {
+                                    ToolbarSpacer(.fixed, placement: .topBarTrailing)
+                                    ToolbarItem(placement: .topBarTrailing) { field(text) }
+                                        .sharedBackgroundVisibility(.hidden)
+                                } else {
+                                    ToolbarItem(placement: .topBarTrailing) { field(text) }
+                                }
                             } else {
-                                ToolbarItem(placement: .topBarTrailing) { field(text) }
+                                PadToolbarSpacer()
+                                ToolbarItem(placement: .topBarTrailing) { button }
                             }
-                        } else {
-                            PadToolbarSpacer()
-                            ToolbarItem(placement: .topBarTrailing) { button }
+                        }
+                        if let inspector {
+                            PadInspectorToolbar(toggle: inspector)
                         }
                     }
                 }

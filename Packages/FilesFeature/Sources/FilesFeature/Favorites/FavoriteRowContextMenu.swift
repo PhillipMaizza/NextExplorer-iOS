@@ -9,6 +9,7 @@ import SwiftUI
 struct FavoriteRowContextMenu: View {
     let store: StoreOf<FavoritesFeature>
     let favorite: Favorite
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     /// Showing the saved list with no network: only taking a kept folder off the device works.
     private var isOffline: Bool {
@@ -18,15 +19,15 @@ struct FavoriteRowContextMenu: View {
     var body: some View {
         if !isOffline {
             Section {
-                #if os(macOS)
+                if isRegularLayout {
                     Button {
                         store.send(.infoTapped(favorite))
                     } label: {
                         Label { Text(L10n.Browse.actionGetInfo) } icon: { MenuIcon.getInfo.image }
                     }
                     .tint(.primaryDS)
-                    .macMenuShortcut(KeyboardShortcut("i"))
-                #endif
+                    .macMenuShortcut("i")
+                }
                 Button {
                     store.send(.editTapped(favorite))
                 } label: {

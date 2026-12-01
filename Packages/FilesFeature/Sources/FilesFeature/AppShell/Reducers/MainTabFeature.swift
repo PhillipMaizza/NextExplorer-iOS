@@ -135,6 +135,7 @@ public struct MainTabFeature {
         case backRequested
         case enclosingFolderRequested
         case forwardRequested
+        case closeInspectorRequested
         case goToFolderPrompted
         case goToFolderDismissed
         case goToFolderRequested(String)
@@ -334,6 +335,9 @@ public struct MainTabFeature {
                     case .downloads: return .send(.downloads(.goForward))
                     case .shared, .settings, .trash: return .none
                     }
+
+                case .closeInspectorRequested:
+                    return Self.closeInspector(state)
 
                 case .goToFolderPrompted:
                     state.isGoToFolderPresented = true
@@ -837,6 +841,20 @@ extension OfflineDownloadProgress.Phase {
     }
 }
 
+extension MainTabFeature {
+    static func closeInspector(_ state: State) -> Effect<Action> {
+        switch state.selectedTab {
+        case .browse:
+            return .send(.browse(.commandInVisibleFolder(.closeInspector)))
+        case .favorites:
+            guard let id = state.favorites.path.ids.last else { return .send(.favorites(.infoDismissed)) }
+            return .send(.favorites(.path(.element(id: id, action: .infoDismissed))))
+        case .downloads, .shared, .settings, .trash:
+            return .none
+        }
+    }
+}
+
 extension MainTabFeature.State {
     var canGoBack: Bool {
         switch selectedTab {
@@ -857,6 +875,14 @@ extension MainTabFeature.State {
         case .shared: sharedBrowse.canGoBack
         case .downloads: downloads.canGoBack
         case .settings: false
+        }
+    }
+
+    var isInspectorOpen: Bool {
+        switch selectedTab {
+        case .browse: browse.trash == nil && browse.visibleFolder.isInspectorOpen
+        case .favorites: favorites.path.last.map(\.isInspectorOpen) ?? (favorites.infoItem != nil)
+        case .downloads, .shared, .settings, .trash: false
         }
     }
 

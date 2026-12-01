@@ -22,7 +22,7 @@
         }
 
         private var isInspectorOpen: Bool {
-            store.selectedTab == .browse && store.browse.visibleFolder.isInspectorOpen
+            store.isInspectorOpen
         }
 
         private var isInspectorCrowding: Bool {
@@ -42,7 +42,7 @@
                 isRailChosen = !isRail
                 return
             }
-            store.send(.browse(.commandInVisibleFolder(.closeInspector)))
+            store.send(.closeInspectorRequested)
             isRailChosen = false
         }
 

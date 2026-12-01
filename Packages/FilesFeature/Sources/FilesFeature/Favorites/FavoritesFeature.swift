@@ -45,6 +45,14 @@ public struct FavoritesFeature {
             )
         }
 
+        var isAllSelected: Bool {
+            !displayedFavorites.isEmpty && selectedFavoriteIDs.count == displayedFavorites.count
+        }
+
+        var canActOnSelection: Bool {
+            dataSource == .live || selectedOfflineAction == .remove
+        }
+
         public var searchQuery = ""
         /// Recursive file search across every favorited folder's subtree, run while `searchQuery`
         /// is non-empty. `nil` until the first search of a session; the fan out merges one backend

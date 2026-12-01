@@ -36,6 +36,26 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
         #expect(completions.value == 1)
     }
 
+    @Test("Offline, the selection can only be taken off the device")
+    func offlineSelectionOnlyActsWhenEveryPickIsKept() {
+        var state = FavoritesFeature.State(serverURL: serverURL)
+        state.favorites = [
+            makeFavorite(id: "1", path: TestFolder.documents),
+            makeFavorite(id: "2", path: TestFolder.photos),
+        ]
+        state.selectedFavoriteIDs = ["1"]
+        #expect(state.canActOnSelection)
+
+        state.dataSource = .cached(fetchedAt: MockDate.date)
+        #expect(!state.canActOnSelection)
+
+        state.offlineFavoriteIDs = ["1"]
+        #expect(state.canActOnSelection)
+
+        state.selectedFavoriteIDs = ["1", "2"]
+        #expect(!state.canActOnSelection)
+    }
+
     @Test
     func selectModeTogglesAndClearsSelection() async {
         var state = FavoritesFeature.State(serverURL: serverURL)

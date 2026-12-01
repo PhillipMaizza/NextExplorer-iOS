@@ -15,3 +15,9 @@ public extension FocusedValues {
     @Entry var closeInspector: InspectorAction?
     @Entry var openInspector: InspectorAction?
 }
+
+struct InspectorToggle {
+    let isShown: Bool
+    let isOpen: Bool
+    let onToggle: () -> Void
+}

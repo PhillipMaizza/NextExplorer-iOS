@@ -237,18 +237,14 @@ struct BrowseContentView: View {
                 onCrumbTapped: { store.send(.delegate(.openPath(path: $0.path, title: $0.title))) },
                 searchText: $store.searchQuery.sending(\.searchQueryChanged),
                 shouldFadeIntoContent: viewMode != .table,
-                isSearchPending: store.isSearchPending
+                isSearchPending: store.isSearchPending,
+                inspector: store.inspectorToggle
             ) {
                 // The Mac shows these natively, as a scope bar and search field tokens.
                 #if os(iOS)
                     BrowseFilterChipRow(store: store)
                         .padding(.horizontal, isRegularLayout ? PaneInset.sectionHeader : .zero)
                         .padding(.bottom, isRegularLayout ? .space12 : .zero)
-                        .toolbar {
-                            if isRegularLayout {
-                                PadInspectorToolbar(store: store)
-                            }
-                        }
                 #endif
             }
         }

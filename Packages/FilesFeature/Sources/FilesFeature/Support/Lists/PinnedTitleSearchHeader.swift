@@ -42,6 +42,7 @@ struct PinnedTitleSearchHeader<Accessory: View>: View {
     /// spinner (a thin bar under the header on the Mac, whose field is in the toolbar), so a list
     /// already on screen still says a newer answer is coming.
     var isSearchPending: Bool = false
+    var inspector: InspectorToggle?
     /// Rendered below the search field, e.g. a search scope segmented control plus type filter
     /// chips while searching.
     @ViewBuilder var accessory: () -> Accessory
@@ -108,7 +109,7 @@ struct PinnedTitleSearchHeader<Accessory: View>: View {
                     .allowsHitTesting(false)
             }
         }
-        .paneSearch(shouldShowSearchField ? $searchText : nil)
+        .paneSearch(shouldShowSearchField ? $searchText : nil, prompt: prompt, inspector: inspector)
     }
 
     private var header: some View {
@@ -211,7 +212,8 @@ extension PinnedTitleSearchHeader where Accessory == EmptyView {
         extraTopPadding: CGFloat = 0,
         shouldShowSearchField: Bool = true,
         shouldFadeIntoContent: Bool = true,
-        isSearchPending: Bool = false
+        isSearchPending: Bool = false,
+        inspector: InspectorToggle? = nil
     ) {
         self.init(
             title: title,
@@ -222,7 +224,8 @@ extension PinnedTitleSearchHeader where Accessory == EmptyView {
             extraTopPadding: extraTopPadding,
             shouldShowSearchField: shouldShowSearchField,
             shouldFadeIntoContent: shouldFadeIntoContent,
-            isSearchPending: isSearchPending
+            isSearchPending: isSearchPending,
+            inspector: inspector
         ) { EmptyView() }
     }
 }

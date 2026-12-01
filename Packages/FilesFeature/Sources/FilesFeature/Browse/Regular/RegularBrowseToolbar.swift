@@ -14,24 +14,14 @@
         }
 
         var body: some ToolbarContent {
-            if store.isSelecting {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button(isAllSelected ? L10n.Select.deselectAll : L10n.Select.selectAll) {
-                        store.send(isAllSelected ? .deselectAllTapped : .selectAllTapped)
-                    }
-                    .tint(Color.macChromeText)
-                }
-                PadToolbarSpacer(placement: .confirmationAction)
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(L10n.Common.done) { toggleSelectMode() }
-                }
-            } else {
-                if store.canSelectItems, !store.isSearching {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button(L10n.Common.select) { toggleSelectMode() }
-                            .tint(Color.macChromeText)
-                    }
-                }
+            PadSelectToolbar(
+                isSelecting: store.isSelecting,
+                isAllSelected: isAllSelected,
+                canSelect: store.canSelectItems && !store.isSearching,
+                onToggle: toggleSelectMode,
+                onSelectAll: { store.send(isAllSelected ? .deselectAllTapped : .selectAllTapped) }
+            )
+            if !store.isSelecting {
                 if store.canUploadHere {
                     PadToolbarSpacer()
                     ToolbarItem(placement: .topBarTrailing) {
@@ -76,42 +66,6 @@
 
         private func toggleSelectMode() {
             store.send(.selectModeToggled, animation: DSMotion.selectModeStep)
-        }
-    }
-
-    struct PadInspectorToolbar: ToolbarContent {
-        let store: StoreOf<BrowseFeature>
-
-        var body: some ToolbarContent {
-            if !store.isSelecting, store.isInspectorOpen || !store.directoryPath.isEmpty {
-                PadToolbarSpacer()
-                ToolbarItem(placement: .topBarTrailing) {
-                    inspectorButton
-                }
-            }
-        }
-
-        private var inspectorButton: some View {
-            Button {
-                store.send(store.isInspectorOpen ? .infoDismissed : .infoSelectionTapped)
-            } label: {
-                Label {
-                    Text(store.isInspectorOpen ? L10n.Menu.hideInspector : L10n.Browse.actionGetInfo)
-                } icon: {
-                    IconKit.macToolbarInspector
-                }
-            }
-            .tint(store.isInspectorOpen ? Color.accent : Color.macChromeText)
-        }
-    }
-
-    struct PadToolbarSpacer: ToolbarContent {
-        var placement: ToolbarItemPlacement = .topBarTrailing
-
-        var body: some ToolbarContent {
-            if #available(iOS 26.0, *) {
-                ToolbarSpacer(.fixed, placement: placement)
-            }
         }
     }
 #endif

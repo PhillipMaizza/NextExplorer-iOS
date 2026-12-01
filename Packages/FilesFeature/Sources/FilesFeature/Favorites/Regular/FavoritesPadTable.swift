@@ -34,8 +34,9 @@
                 sortedColumn: sortedColumn,
                 isAscending: sortOrder.first?.order != .reverse,
                 onSort: sort,
-                onMove: canReorder ? { store.send(.favoritesMoved($0, $1)) } : nil,
-                onOpen: { store.send(.rowTapped($0)) }
+                onMove: canReorder && !store.isSelecting ? { store.send(.favoritesMoved($0, $1)) } : nil,
+                selectedIDs: store.isSelecting ? store.selectedFavoriteIDs : nil,
+                onOpen: open
             ) { column, favorite in
                 FavoriteCell(
                     column: column,
@@ -58,6 +59,10 @@
             case .name: .flexible(min: BrowseTableMetrics.nameColumnMinWidth)
             case .location: .flexible(min: FavoriteColumnMetrics.locationColumnMinWidth)
             }
+        }
+
+        private func open(_ favorite: Favorite) {
+            store.send(store.isSelecting ? .itemSelectionToggled(favorite.id) : .rowTapped(favorite))
         }
 
         private func sort(by column: FavoriteColumn) {

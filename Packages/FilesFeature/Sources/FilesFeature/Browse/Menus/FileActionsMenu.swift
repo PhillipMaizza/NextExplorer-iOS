@@ -355,7 +355,7 @@ private enum PreviewSample {
     PreviewSample.menu()
 }
 
-private extension View {
+extension View {
     func macMenuShortcut(_ key: KeyEquivalent, modifiers: EventModifiers = .command) -> some View {
         #if os(macOS)
             macMenuShortcut(KeyboardShortcut(key, modifiers: modifiers))

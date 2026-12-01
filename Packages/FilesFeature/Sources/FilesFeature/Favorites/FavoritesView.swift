@@ -37,8 +37,12 @@ struct FavoritesView: View {
 
     @Environment(\.isRegularLayout) private var isTable
 
-    private var isAllSelected: Bool {
-        !store.displayedFavorites.isEmpty && store.selectedFavoriteIDs.count == store.displayedFavorites.count
+    private var isPadTable: Bool {
+        #if os(iOS)
+            isTable
+        #else
+            false
+        #endif
     }
 
     /// The one screen state, derived from the store: skeleton until the first response lands
@@ -99,14 +103,17 @@ struct FavoritesView: View {
     var body: some View {
         NavigationStack(path: $store.scope(state: \.path, action: \.path)) {
             rootContent
-                .macFavoritesInspector(store)
+                .modifier(FavoritesInspector(store: store))
                 .paneContentInset()
         } destination: { store in
             BrowseContentView(store: store)
                 .hidesSystemBackOnMac()
         }
         .platformAccentTint()
-        .instantPushOnMac(depth: store.path.count)
+        #if os(iOS)
+            .modifier(PadFolderInspector(screen: store.visibleFolder))
+        #endif
+            .instantPushOnMac(depth: store.path.count)
     }
 
     private var rootContent: some View {
@@ -147,7 +154,8 @@ struct FavoritesView: View {
                         .itemCount(store.displayedFavorites.count),
                 searchText: $store.searchQuery.sending(\.searchQueryChanged),
                 shouldFadeIntoContent: !isTable,
-                isSearchPending: store.isSearchPending
+                isSearchPending: store.isSearchPending,
+                inspector: store.inspectorToggle
             )
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -183,21 +191,23 @@ struct FavoritesView: View {
         .featureToast(error: store.actionErrorMessage)
         .prefersToolbarItemsInVerticalBar()
         .toolbar {
-            selectSortToolbar(
-                isSelecting: store.isSelecting,
-                isAllSelected: isAllSelected,
-                isSelectAvailable: !store.favorites.isEmpty,
-                isGridView: viewMode == .grid,
-                onSelectModeToggled: { store.send(.selectModeToggled) },
-                onSelectAllToggled: { store.send(isAllSelected ? .deselectAllTapped : .selectAllTapped) },
-                onCancel: { store.send(.selectModeToggled) },
-                onToggleViewMode: {
-                    withAnimation(DSMotion.contentReveal) {
-                        viewModeRaw = (viewMode == .list ? FileListViewMode.grid : .list).rawValue
-                    }
-                },
-                sortMenu: { EmptyView() }
-            )
+            if !isPadTable {
+                selectSortToolbar(
+                    isSelecting: store.isSelecting,
+                    isAllSelected: store.isAllSelected,
+                    isSelectAvailable: !store.favorites.isEmpty,
+                    isGridView: viewMode == .grid,
+                    onSelectModeToggled: { store.send(.selectModeToggled) },
+                    onSelectAllToggled: { store.send(store.isAllSelected ? .deselectAllTapped : .selectAllTapped) },
+                    onCancel: { store.send(.selectModeToggled) },
+                    onToggleViewMode: {
+                        withAnimation(DSMotion.contentReveal) {
+                            viewModeRaw = (viewMode == .list ? FileListViewMode.grid : .list).rawValue
+                        }
+                    },
+                    sortMenu: { EmptyView() }
+                )
+            }
         }
         // Below the toolbar, so its Cancel can hide the circles before select mode ends.
         .selectModeChrome(isSelecting: store.isSelecting)
@@ -216,7 +226,7 @@ struct FavoritesView: View {
             // nothing kept picked there is no bar at all.
             let isOffline = store.dataSource != .live
             let action = store.selectedOfflineAction
-            if store.isSelecting, !store.selectedFavoriteIDs.isEmpty, !isOffline || action == .remove {
+            if !isPadTable, store.isSelecting, !store.selectedFavoriteIDs.isEmpty, store.canActOnSelection {
                 #if os(iOS)
                     ToolbarItem(placement: .bottomBar) {
                         Spacer()
@@ -270,7 +280,7 @@ struct FavoritesView: View {
         .navigationHistoryTitle(L10n.Favorites.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         #if os(iOS)
-            .toolbar(isTable ? .hidden : .automatic, for: .navigationBar)
+            .modifier(PadFavoritesChrome(store: store))
         #endif
             .task {
                 store.send(.onAppear)
@@ -367,14 +377,4 @@ struct FavoritesView: View {
             $0.filesClient.favorites = { _ in [] }
         }
     )
-}
-
-extension View {
-    func macFavoritesInspector(_ store: StoreOf<FavoritesFeature>) -> some View {
-        #if os(macOS)
-            modifier(MacFavoritesInspector(store: store))
-        #elseif os(iOS)
-            self
-        #endif
-    }
 }

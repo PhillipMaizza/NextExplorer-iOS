@@ -4,14 +4,14 @@
     import DesignSystem
     import SwiftUI
 
-    struct PadBrowseInspector: ViewModifier {
-        let store: StoreOf<BrowseTabFeature>
+    struct PadFolderInspector: ViewModifier {
+        let screen: StoreOf<BrowseFeature>?
         @State private var shareTarget: FileItem?
         @State private var toastMessage: DSToastMessage?
         @Environment(\.isRegularLayout) private var isRegularLayout
 
         func body(content: Content) -> some View {
-            if isRegularLayout, let screen = visibleScreen {
+            if isRegularLayout, let screen {
                 content
                     .modifier(BrowsePanels(
                         store: screen,
@@ -30,13 +30,22 @@
                 content
             }
         }
+    }
 
-        private var visibleScreen: StoreOf<BrowseFeature>? {
-            guard store.trash == nil else { return nil }
-            guard let id = store.path.ids.last else {
-                return store.scope(state: \.root, action: \.root)
+    extension StoreOf<BrowseTabFeature> {
+        var visibleScreen: StoreOf<BrowseFeature>? {
+            guard state.trash == nil else { return nil }
+            guard let id = state.path.ids.last else {
+                return scope(state: \.root, action: \.root)
             }
-            return store.scope(state: \.path[id: id], action: \.path[id: id])
+            return scope(state: \.path[id: id], action: \.path[id: id])
+        }
+    }
+
+    extension StoreOf<FavoritesFeature> {
+        var visibleFolder: StoreOf<BrowseFeature>? {
+            guard let id = state.path.ids.last else { return nil }
+            return scope(state: \.path[id: id], action: \.path[id: id])
         }
     }
 

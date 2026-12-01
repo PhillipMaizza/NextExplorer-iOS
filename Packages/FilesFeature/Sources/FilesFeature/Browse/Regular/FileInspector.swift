@@ -297,7 +297,7 @@ struct BrowseInspector<More: View>: ViewModifier {
                     SelectionInspector(store: screen) { screen.send(.infoDismissed) }
                 }
             }
-            .modifier(MacInspectorSharedLinks(
+            .modifier(InspectorSharedLinks(
                 isOpen: screen.infoItem != nil,
                 serverURL: screen.serverURL,
                 links: $sharedLinks
@@ -319,7 +319,7 @@ struct BrowseInspector<More: View>: ViewModifier {
             onToggleFavorite: { screen.send(.favoriteToggleButtonTapped(item)) },
             isFavoriteToggleEnabled: screen.hasLoadedFavorites,
             shares: ReceivedShareSpace.shareRoot(of: item.id) == nil
-                ? MacInspectorSharedLinks.links(sharedLinks, for: item)
+                ? InspectorSharedLinks.links(sharedLinks, for: item)
                 : nil,
             onShare: screen.state.actions(for: item).canShare ? { onShare(item) } : nil,
             onOpen: item.id == screen.directoryPath ? nil : { onOpen(item) },
@@ -339,7 +339,7 @@ struct BrowseInspector<More: View>: ViewModifier {
 
 /// The caller's shared by me links, loaded once while an inspector is open rather than for
 /// every selection, reloaded when a link is created or edited anywhere in the app.
-struct MacInspectorSharedLinks: ViewModifier {
+struct InspectorSharedLinks: ViewModifier {
     let isOpen: Bool
     let serverURL: URL
     @Binding var links: [Share]?

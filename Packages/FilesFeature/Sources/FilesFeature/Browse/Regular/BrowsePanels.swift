@@ -73,3 +73,15 @@ struct BrowsePanels: ViewModifier {
         InspectorMoreMenu(store: store, item: item) { toastMessage = .failure($0) }
     }
 }
+
+extension StoreOf<BrowseFeature> {
+    var inspectorToggle: InspectorToggle {
+        let isOpen = state.isInspectorOpen
+        return InspectorToggle(
+            isShown: !state.isSelecting && (isOpen || !state.directoryPath.isEmpty),
+            isOpen: isOpen
+        ) { [self] in
+            send(isOpen ? .infoDismissed : .infoSelectionTapped)
+        }
+    }
+}
