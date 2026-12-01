@@ -43,7 +43,7 @@ struct SharedPeopleRail: View {
             }
             .padding(.horizontal, .space16)
         }
-        .scrollClipDisabled()
+        .scrollClipDisabled(!isCompact)
         .scrollStartOnResize()
     }
 

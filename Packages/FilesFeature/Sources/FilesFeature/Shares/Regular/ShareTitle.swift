@@ -71,7 +71,7 @@ struct ShareTitle: View {
             Text(name)
                 .type(.headline4)
                 .lineLimit(3)
-                .textSelection(.enabled)
+                .macTextSelection()
         }
     }
 }

@@ -81,7 +81,7 @@ struct InspectorHeader: View {
             Text(title ?? PersonalSpace.displayName(forSegment: item.name, isFirstSegment: item.path.isEmpty))
                 .type(.headline4)
                 .lineLimit(3)
-                .textSelection(.enabled)
+                .macTextSelection()
             Text(subtitle)
                 .type(.body3(.regular), style: .secondary)
                 .lineLimit(2)
