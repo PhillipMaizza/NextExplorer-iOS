@@ -35,9 +35,7 @@ public struct BrowseFeature {
         /// The row the Mac table scrolls into view, set when `reveal` lands in the listing.
         var scrollTargetID: FileItem.ID?
         public var favoritePaths: Set<String> = []
-        /// A favorites answer has landed. Until then `favoritePaths` says nothing, and toggling a star
-        /// would re add a folder that is already a favorite, resetting its label, icon and color.
-        public var hasLoadedFavorites = false
+        public var listingFacts: ListingFacts = []
         /// Ids of the items in this listing that are available offline (a pinned file, or a folder
         /// covered by a pinned root), so rows/cells can show an offline badge. Recomputed off the
         /// main actor when the listing loads, on appear, and when a download finishes.
@@ -58,13 +56,7 @@ public struct BrowseFeature {
             )
         }
 
-        /// The server has personal folders on (`features.personal.enabled`). Only the root screen
-        /// asks, since the root volume listing never includes the account's own folder.
-        public var isPersonalSpaceEnabled = false
-        /// The server has a trash (any server since mid September 2026): the root offers a Trash row.
-        public var isTrashAvailable = false
-        public var isUserVolumesEnabled = false
-        var isVersionsEnabled = false
+        public var serverFeatures: ServerCapabilities = []
         #if os(iOS)
             var versionsItem: FileItem?
         #endif
@@ -97,11 +89,6 @@ public struct BrowseFeature {
         /// `.cached` while the listing on screen is an offline copy; back to `.live` as soon as
         /// a fresh fetch lands. Drives the "showing saved copy" banner.
         public var dataSource: DataSource = .live
-        /// The items on screen are the cache first paint of a load that has not answered yet, not
-        /// something a live load confirmed: a real server error must not keep them (rule #11). Not
-        /// derivable from `phase` and `dataSource`: a refresh over live items is also `.loading` and
-        /// `.live`, and only this flag tells those items apart from an unconfirmed saved copy.
-        public var isShowingCachePaint = false
         public var createdFolderIDs: Set<FileItem.ID> = []
         public var searchQuery = ""
         public var searchScope: SearchScope = .thisFolder
@@ -245,10 +232,9 @@ public struct BrowseFeature {
         /// `TextField` bound through a TCA `.sending` binding didn't reliably propagate
         /// keystrokes back out, so `renameConfirmed` is sent the final text directly instead.
         public var renameSheetItem: FileItem?
-        /// Whether the "New folder" name sheet is open. Like rename, the draft text lives in
-        /// `BrowseContentView`'s own `@State`; `newFolderConfirmed` carries the final name.
-        public var isNewFolderSheetPresented = false
-        public var isNewFileSheetPresented = false
+        /// The New Folder or New File name sheet. Like rename, the draft text lives in
+        /// `BrowseContentView`'s own `@State`; the confirm action carries the final name.
+        public var nameSheet: NameSheet?
         /// Extra file types this server's text editor opens (`EDITOR_EXTENSIONS`), loaded when the
         /// New File sheet opens; the defaults apply until then or when the server can't be asked.
         public var newFileServerExtensions: [String] = []
@@ -261,13 +247,12 @@ public struct BrowseFeature {
         /// ever on screen at once, so one field covers both. Filled in by `delete-impact` while
         /// the alert is up; reset to `.idle` when the alert is dismissed.
         public var deleteImpactCheck: DeleteImpactCheck = .idle
-        public var isPerformingFileAction = false
+        public var inFlight: InFlightWork = []
         public var fileActionErrorMessage: String?
         /// Whether the list/grid is in multiselect mode: toggled from the toolbar, not tied
         /// to any particular item. `selectedItemIDs` is always cleared when this flips off.
         public var isSelecting = false
         public var selectedItemIDs: Set<FileItem.ID> = []
-        public var isBulkActionInFlight = false
         /// How far the running bulk delete is (0 to 1); nil when none runs. Drives the progress bar.
         public var bulkDeleteProgress: Double?
         /// How far the running copy or move is (0 to 1); nil when none runs.
@@ -321,12 +306,7 @@ public struct BrowseFeature {
         /// used for PDFs: images/RAW load themselves per page in the gallery view, and
         /// video/audio stream directly, neither going through this at all.
         public var previewItem: FileItem?
-        /// The open file came from a search hit, not this folder's listing: it can live in another
-        /// folder or be hidden here, so its gallery holds it alone.
-        var isPreviewOutsideListing = false
-        /// Pushed from the Offline tab: the screen offers only what works on files kept on the device
-        /// (copy, share, save, remove from offline), so its access is narrowed when it lands.
-        public var isKeptOffline = false
+        var previewTraits: PreviewTraits = []
         /// The listing comes from the device (an Offline tab screen, or a saved copy shown with no
         /// network): only actions on kept files are offered, done from those files, not the server.
         var shouldShowDeviceContent: Bool {
@@ -345,9 +325,6 @@ public struct BrowseFeature {
         /// streamable (anything `GET /api/preview` 415s on): fetched/saved via the real
         /// `/api/editor` endpoint, the server's actual text view+edit path.
         public var textContent: String?
-        /// The gallery handed a text file to the editor (its Edit button): the cover shows the editor
-        /// for `previewItem` until it closes back to the gallery.
-        public var isPreviewEditing = false
         /// The `/api/editor` read lifecycle. A save is a separate mutation (`isSavingTextContent`
         /// + `textSaveError`), so it never rewinds a loaded editor back to a load phase.
         public var textPhase: DataPhase = .idle
