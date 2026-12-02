@@ -241,7 +241,7 @@ def stored_bools(content):
 
 
 def check_flag_clusters(path, lines, content):
-    if content is None or not is_source(path) or path.startswith(DATA_PACKAGES):
+    if content is None or not is_source(path) or path.startswith(DATA_PACKAGES) or "/Playground/" in path:
         return []
     added = {number for number, _ in lines}
     findings = []

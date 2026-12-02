@@ -149,6 +149,11 @@ class FlagClusterTests(unittest.TestCase):
         source = "struct Share {\n    var isPublic = false\n    var isExpired = false\n}\n"
         self.assertEqual(check.check_flag_clusters("Packages/CoreModels/Sources/CoreModels/Share.swift", lines, source), [])
 
+    def test_component_gallery_demos_pass(self):
+        lines = [(2, "    @State private var isOpen = false"), (3, "    @State private var isHovered = false")]
+        path = "Packages/DesignSystem/Sources/DesignSystem/Playground/Gallery.swift"
+        self.assertEqual(check.check_flag_clusters(path, lines, self.VIEW), [])
+
     def test_braces_in_strings_do_not_end_a_type(self):
         source = 'struct State {\n    var title = "}"\n    var isOpen = false\n    var isBusy = false\n}\n'
         self.assertEqual(len(flags_in(source, {4})), 1)
