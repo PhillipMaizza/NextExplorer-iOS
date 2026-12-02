@@ -24,7 +24,7 @@
             content
                 .environment(\.horizontalSizeClass, .regular)
                 .modifier(AddAccountSheet(store: mainStore))
-                .frame(width: Metrics.width)
+                .frame(width: min(Metrics.width, NSScreen.main?.visibleFrame.width ?? Metrics.width))
                 .frame(minHeight: Metrics.minHeight)
         }
 
