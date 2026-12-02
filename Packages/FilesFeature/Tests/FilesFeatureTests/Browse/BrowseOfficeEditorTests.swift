@@ -34,7 +34,7 @@ struct BrowseOfficeEditorTests {
         "Without the editor on the server, or with it switched off in Settings, an office file previews",
         arguments: [
             (officeExtensions: [String](), opensInEditor: true),
-            (officeExtensions: Constants.serverTypes, opensInEditor: false),
+            (officeExtensions: TestKind.officeEditorTypes, opensInEditor: false),
             (officeExtensions: [String](), opensInEditor: false),
         ]
     )
