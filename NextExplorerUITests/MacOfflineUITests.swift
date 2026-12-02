@@ -35,9 +35,16 @@
 
             sidebarItem(L10n.Tab.browse, in: app).click()
             XCTAssertTrue(text(Fixture.file, in: app).waitToAppear())
-            openMenu({ text(Fixture.file, in: app).rightClick() }, until: app.menuItems[L10n.Browse.actionDownload])
-            XCTAssertTrue(app.menuItems[L10n.Browse.actionAvailableOffline].exists)
-            XCTAssertFalse(app.menuItems[L10n.Browse.actionSaveToDevice].exists, "Save to Device is the phone's action")
+            openContextMenu(
+                on: text(Fixture.file, in: app),
+                in: app,
+                until: contextMenuItem(L10n.Browse.actionDownload, in: app)
+            )
+            XCTAssertTrue(contextMenuItem(L10n.Browse.actionAvailableOffline, in: app).exists)
+            XCTAssertFalse(
+                contextMenuItem(L10n.Browse.actionSaveToDevice, in: app).exists,
+                "Save to Device is the phone's action"
+            )
             app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
 
             pinForOffline(Fixture.file, in: app)
@@ -58,9 +65,9 @@
             app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
             XCTAssertTrue(sheet.waitToVanish(), "Esc closes it, back on the Offline section")
 
-            let remove = app.menuItems[L10n.Common.remove]
+            let remove = contextMenuItem(L10n.Common.remove, in: app)
             let confirm = app.sheets.buttons.labeled(L10n.Offline.removeConfirm)
-            openMenu({ offlineRow(Fixture.file, in: app).rightClick() }, until: remove)
+            openContextMenu(on: offlineRow(Fixture.file, in: app), in: app, until: remove)
             remove.click()
             XCTAssertTrue(confirm.waitToAppear(), "Removing asks first")
             XCTAssertTrue(offlineRow(Fixture.file, in: app).exists, "The file stays while the question is open")
@@ -68,7 +75,7 @@
             XCTAssertTrue(confirm.waitToVanish())
             XCTAssertTrue(offlineRow(Fixture.file, in: app).exists, "Cancel keeps the pin")
 
-            openMenu({ offlineRow(Fixture.file, in: app).rightClick() }, until: remove)
+            openContextMenu(on: offlineRow(Fixture.file, in: app), in: app, until: remove)
             remove.click()
             XCTAssertTrue(confirm.waitToAppear())
             confirm.click()

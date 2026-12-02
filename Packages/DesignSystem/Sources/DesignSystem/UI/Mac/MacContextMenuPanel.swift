@@ -1,5 +1,6 @@
 #if os(macOS)
     import AppKit
+    import CoreModels
     import SwiftUI
 
     private typealias Metrics = MacActionMenuMetrics
@@ -103,6 +104,7 @@
                 backing: .buffered,
                 defer: false
             )
+            panel.identifier = NSUserInterfaceItemIdentifier(AccessibilityIdentifiers.ContextMenu.panel)
             panel.isReleasedWhenClosed = false
             panel.isOpaque = false
             panel.backgroundColor = .clear

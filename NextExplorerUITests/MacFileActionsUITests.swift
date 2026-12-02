@@ -24,10 +24,10 @@
                 "The new folder should appear in the table"
             )
 
-            text(Fixture.file, in: app).rightClick()
-            XCTAssertTrue(app.menuItems[L10n.Browse.open].waitToAppear(), "The file menu should offer Open")
-            XCTAssertTrue(app.menuItems[L10n.Browse.actionRename].exists, "Right click should offer Rename")
-            app.menuItems[L10n.Browse.actionRename].click()
+            openContextMenu(on: text(Fixture.file, in: app), in: app, until: contextMenuItem(L10n.Browse.open, in: app))
+            let rename = contextMenuItem(L10n.Browse.actionRename, in: app)
+            XCTAssertTrue(rename.exists, "Right click should offer Rename")
+            rename.click()
             // The name cell turns into a text field in place, Finder style, with no sheet.
             let field = app.outlines.textFields.firstMatch
             XCTAssertTrue(field.waitToAppear(), "Rename should edit the name in the table")
@@ -86,12 +86,8 @@
             XCTAssertTrue(peek.waitToVanish(), "Space again should close the peek")
 
             XCUIElement.perform(withKeyModifiers: .command) { image.click() }
-            image.rightClick()
-            XCTAssertTrue(
-                app.menuItems[L10n.Browse.actionDownload].waitToAppear(),
-                "Several rows should offer Download"
-            )
-            XCTAssertTrue(app.menuItems[L10n.Browse.actionMoveTo].exists, "Several rows should offer Move")
+            openContextMenu(on: image, in: app, until: contextMenuItem(L10n.Browse.actionDownload, in: app))
+            XCTAssertTrue(contextMenuItem(L10n.Browse.actionMoveTo, in: app).exists, "Several rows should offer Move")
             app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
         }
 
