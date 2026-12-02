@@ -198,6 +198,7 @@ public struct DatePopup: View {
     }
 }
 
+@MainActor
 private extension DatePicker {
     func timeFieldStyle() -> some View {
         #if os(macOS)

@@ -96,7 +96,7 @@ struct BrowseTrashUndoTests {
 
     @Test("Undo that restores nothing says why and leaves nothing to redo")
     func undoThatRestoresNothingSaysWhy() async {
-        var state = BrowseFixtures.loadedState(TestFolder.docs, items: [notes])
+        let state = BrowseFixtures.loadedState(TestFolder.docs, items: [notes])
         state.$undoStack
             .withLock { $0 = [FileUndoEntry(.trashed([.init(item: photo, trashID: Constants.firstTrashID)]))] }
         let store = BrowseFixtures.store(state) {

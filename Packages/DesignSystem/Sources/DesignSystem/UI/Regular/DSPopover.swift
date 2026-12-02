@@ -114,7 +114,16 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
 
     extension EnvironmentValues {
         @Entry var isInDSPopoverPanel = false
-        @Entry var closeDSPopover: (@MainActor (_ then: @escaping () -> Void) -> Void)?
+        @Entry var closeDSPopover: DSPopoverCloser?
+    }
+
+    struct DSPopoverCloser {
+        let close: @MainActor (_ then: @escaping () -> Void) -> Void
+
+        @MainActor
+        func callAsFunction(_ then: @escaping () -> Void) {
+            close(then)
+        }
     }
 
     private struct DSPopoverLayer<Content: View>: View {
@@ -175,7 +184,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
                     y: Metrics.shadowY
                 )
                 .environment(\.isInDSPopoverPanel, true)
-                .environment(\.closeDSPopover, close)
+                .environment(\.closeDSPopover, DSPopoverCloser(close: close))
         }
 
         private func close(then action: @escaping () -> Void) {
@@ -319,7 +328,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
         let close: @MainActor (_ then: @escaping () -> Void) -> Void
 
         var body: some View {
-            cover.environment(\.closeDSPopover, close)
+            cover.environment(\.closeDSPopover, DSPopoverCloser(close: close))
         }
     }
 
