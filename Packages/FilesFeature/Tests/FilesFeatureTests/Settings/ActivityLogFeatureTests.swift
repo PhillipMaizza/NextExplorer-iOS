@@ -81,8 +81,8 @@ struct ActivityLogFeatureTests {
     {
         var state = State(serverURL: serverURL)
         state.loadedSettings = settings
-        state.isEnabledDraft = settings.isEnabled
-        state.retentionText = String(settings.retentionDays)
+        state.draft.isEnabled = settings.isEnabled
+        state.draft.retentionText = String(settings.retentionDays)
         state.phase = .loaded
         return state
     }
@@ -100,8 +100,8 @@ struct ActivityLogFeatureTests {
         await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.settingsResponse.success) {
             $0.loadedSettings = ActivitySettings(isEnabled: true, retentionDays: 30)
-            $0.isEnabledDraft = true
-            $0.retentionText = "30"
+            $0.draft.isEnabled = true
+            $0.draft.retentionText = "30"
         }
         pageGate.open()
         await store.receive(\.pageResponse) {
@@ -122,7 +122,7 @@ struct ActivityLogFeatureTests {
         })
 
         await store.send(.onAppear) { $0.phase = .loading }
-        await store.receive(\.settingsResponse.success) { $0.isUnavailable = true }
+        await store.receive(\.settingsResponse.success) { $0.settingsStatus = .unavailable }
         pageGate.open()
         await store.receive(\.pageResponse) { $0.phase = .loaded }
     }
@@ -130,11 +130,11 @@ struct ActivityLogFeatureTests {
     @Test
     func aSettingsReadThatLaterFindsActivityClearsTheUnavailableFlag() async {
         var state = loadedState()
-        state.isUnavailable = true
+        state.settingsStatus = .unavailable
         let store = makeStore(state)
 
         await store
-            .send(.settingsResponse(.success(SystemSettings(activity: enabledSettings)))) { $0.isUnavailable = false }
+            .send(.settingsResponse(.success(SystemSettings(activity: enabledSettings)))) { $0.settingsStatus = .ready }
     }
 
     @Test
@@ -154,8 +154,8 @@ struct ActivityLogFeatureTests {
         await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.settingsResponse.success) {
             $0.loadedSettings = ActivitySettings(isEnabled: true, retentionDays: 30)
-            $0.isEnabledDraft = true
-            $0.retentionText = "30"
+            $0.draft.isEnabled = true
+            $0.draft.retentionText = "30"
         }
         pageGate.open()
         await store.receive(\.pageResponse) { $0.phase = .failed(L10n.Error.server(403)) }
@@ -192,7 +192,7 @@ struct ActivityLogFeatureTests {
     @Test
     func reloadingKeepsSettingsBeingEdited() async {
         var state = loadedState()
-        state.retentionText = "999"
+        state.draft.retentionText = "999"
         let store = makeStore(
             state,
             settings: { SystemSettings(activity: ActivitySettings(isEnabled: false, retentionDays: 7)) },
@@ -209,14 +209,14 @@ struct ActivityLogFeatureTests {
         ) }
         pageGate.open()
         await store.receive(\.pageResponse)
-        #expect(store.state.retentionText == "999")
-        #expect(store.state.isEnabledDraft)
+        #expect(store.state.draft.retentionText == "999")
+        #expect(store.state.draft.isEnabled)
     }
 
     @Test
     func openingTheScreenWhileASaveIsRunningLoadsNothing() async {
         var state = loadedState()
-        state.isSavingSettings = true
+        state.settingsStatus = .saving
         let store = makeStore(state)
 
         await store.send(.onAppear)
@@ -227,7 +227,7 @@ struct ActivityLogFeatureTests {
     @Test
     func aSettingsReloadThatLandsDuringASaveIsIgnored() async {
         var state = loadedState()
-        state.isSavingSettings = true
+        state.settingsStatus = .saving
         let store = makeStore(state)
 
         await store.send(.settingsResponse(.success(SystemSettings(activity: ActivitySettings(
@@ -396,7 +396,7 @@ struct ActivityLogFeatureTests {
     func aRetentionOutsideOneToThreeThousandSixHundredFiftyCannotBeSaved(text: String) async {
         let store = makeStore(loadedState())
 
-        await store.send(.retentionChanged(text)) { $0.retentionText = text }
+        await store.send(.retentionChanged(text)) { $0.draft.retentionText = text }
         await store.send(.saveSettingsTapped)
 
         #expect(!store.state.isRetentionValid)
@@ -408,7 +408,7 @@ struct ActivityLogFeatureTests {
     func aRetentionInRangeIsValidAndEnablesSaving(text: String) async {
         let store = makeStore(loadedState())
 
-        await store.send(.retentionChanged(text)) { $0.retentionText = text }
+        await store.send(.retentionChanged(text)) { $0.draft.retentionText = text }
 
         #expect(store.state.isRetentionValid)
         #expect(store.state.isSaveSettingsEnabled)
@@ -418,7 +418,7 @@ struct ActivityLogFeatureTests {
     func retentionKeepsOnlyDigits() async {
         let store = makeStore(loadedState())
 
-        await store.send(.retentionChanged("1a2-3 ")) { $0.retentionText = "123" }
+        await store.send(.retentionChanged("1a2-3 ")) { $0.draft.retentionText = "123" }
     }
 
     @Test
@@ -428,7 +428,7 @@ struct ActivityLogFeatureTests {
         let store = makeStore(state)
 
         await store.send(.enabledChanged(false)) {
-            $0.isEnabledDraft = false
+            $0.draft.isEnabled = false
             $0.settingsError = nil
         }
     }
@@ -452,11 +452,11 @@ struct ActivityLogFeatureTests {
             update: { _ in SystemSettings(activity: echoed) }
         )
 
-        await store.send(.enabledChanged(false)) { $0.isEnabledDraft = false }
-        await store.send(.retentionChanged("14")) { $0.retentionText = "14" }
-        await store.send(.saveSettingsTapped) { $0.isSavingSettings = true }
+        await store.send(.enabledChanged(false)) { $0.draft.isEnabled = false }
+        await store.send(.retentionChanged("14")) { $0.draft.retentionText = "14" }
+        await store.send(.saveSettingsTapped) { $0.settingsStatus = .saving }
         await store.receive(\.saveSettingsResponse.success) {
-            $0.isSavingSettings = false
+            $0.settingsStatus = .ready
             $0.loadedSettings = echoed
         }
         await store.receive(.pageResponse(.success(reloaded), isMore: false)) { $0.events = [event("fresh")] }
@@ -473,13 +473,13 @@ struct ActivityLogFeatureTests {
             update: { _ in throw FilesClientError.serverMessage(statusCode: 400, message: "Bad retention.") }
         )
 
-        await store.send(.retentionChanged("14")) { $0.retentionText = "14" }
-        await store.send(.saveSettingsTapped) { $0.isSavingSettings = true }
+        await store.send(.retentionChanged("14")) { $0.draft.retentionText = "14" }
+        await store.send(.saveSettingsTapped) { $0.settingsStatus = .saving }
         await store.receive(\.saveSettingsResponse.failure) {
-            $0.isSavingSettings = false
+            $0.settingsStatus = .ready
             $0.settingsError = "Bad retention."
         }
-        #expect(store.state.retentionText == "14")
+        #expect(store.state.draft.retentionText == "14")
         #expect(store.state.isSettingsDirty)
     }
 
@@ -487,10 +487,10 @@ struct ActivityLogFeatureTests {
     func anEchoWithoutActivityIsAFailedSave() async {
         let store = makeStore(loadedState(), update: { _ in SystemSettings() })
 
-        await store.send(.enabledChanged(false)) { $0.isEnabledDraft = false }
-        await store.send(.saveSettingsTapped) { $0.isSavingSettings = true }
+        await store.send(.enabledChanged(false)) { $0.draft.isEnabled = false }
+        await store.send(.saveSettingsTapped) { $0.settingsStatus = .saving }
         await store.receive(\.saveSettingsResponse.failure) {
-            $0.isSavingSettings = false
+            $0.settingsStatus = .ready
             $0.settingsError = L10n.Error.decoding
         }
     }

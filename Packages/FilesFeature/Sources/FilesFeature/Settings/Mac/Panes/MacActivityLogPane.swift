@@ -45,7 +45,7 @@ struct MacActivityLogPane: View {
 
     private var settingsGroup: some View {
         FormGroup {
-            MacSwitchRow(L10n.ActivityLog.enabled, isOn: $store.isEnabledDraft.sending(\.enabledChanged))
+            MacSwitchRow(L10n.ActivityLog.enabled, isOn: $store.draft.isEnabled.sending(\.enabledChanged))
             FormRow(L10n.ActivityLog.retention) {
                 MacStepper(
                     label: L10n.ActivityLog.retention,
@@ -53,7 +53,7 @@ struct MacActivityLogPane: View {
                     range: ActivitySettings.retentionRange,
                     step: 1
                 ) { store.send(.retentionChanged(String($0))) }
-                    .disabled(!store.isEnabledDraft)
+                    .disabled(!store.draft.isEnabled)
             }
             if !store.isRetentionValid {
                 FormRow(L10n.ActivityLog.retentionInvalid) { EmptyView() }
@@ -273,7 +273,7 @@ private struct MacActivityEventRow: View {
     let settings = ActivitySettings(isEnabled: true, retentionDays: 90)
     var state = ActivityLogFeature.State(serverURL: ServerSettingsPreview.serverURL)
     state.loadedSettings = settings
-    state.isEnabledDraft = settings.isEnabled
+    state.draft.isEnabled = settings.isEnabled
     state.events = PreviewEvents.all
     state.isLogEnabled = true
     state.phase = .loaded

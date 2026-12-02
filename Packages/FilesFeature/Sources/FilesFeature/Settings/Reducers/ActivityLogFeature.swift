@@ -12,11 +12,9 @@ public struct ActivityLogFeature {
     public struct State: Equatable {
         public let serverURL: URL
         public var loadedSettings: ActivitySettings?
-        public var isEnabledDraft = false
-        public var retentionText = String(ActivitySettings.defaultRetentionDays)
-        public var isSavingSettings = false
+        public var draft = Draft()
+        public var settingsStatus = SettingsStatus.ready
         public var settingsError: String?
-        public var isUnavailable = false
 
         public var events: [ActivityEvent] = []
         public var actions: [String] = []
@@ -39,8 +37,27 @@ public struct ActivityLogFeature {
             self.serverURL = serverURL
         }
 
+        public struct Draft: Equatable, Sendable {
+            public var isEnabled = false
+            public var retentionText = String(ActivitySettings.defaultRetentionDays)
+        }
+
+        public enum SettingsStatus: Equatable, Sendable {
+            case ready
+            case unavailable
+            case saving
+        }
+
+        public var isSavingSettings: Bool {
+            settingsStatus == .saving
+        }
+
+        public var isUnavailable: Bool {
+            settingsStatus == .unavailable
+        }
+
         var retentionDays: Int? {
-            guard let days = Int(retentionText.trimmingCharacters(in: .whitespaces)),
+            guard let days = Int(draft.retentionText.trimmingCharacters(in: .whitespaces)),
                   ActivitySettings.retentionRange.contains(days) else { return nil }
             return days
         }
@@ -51,11 +68,11 @@ public struct ActivityLogFeature {
 
         var isSettingsDirty: Bool {
             guard let loadedSettings else { return false }
-            return isEnabledDraft != loadedSettings.isEnabled || retentionDays != loadedSettings.retentionDays
+            return draft.isEnabled != loadedSettings.isEnabled || retentionDays != loadedSettings.retentionDays
         }
 
         var isSaveSettingsEnabled: Bool {
-            isSettingsDirty && isRetentionValid && !isSavingSettings
+            isSettingsDirty && isRetentionValid && settingsStatus == .ready
         }
 
         var canLoadMore: Bool {
@@ -149,16 +166,16 @@ public struct ActivityLogFeature {
                 return .none
 
             case let .settingsResponse(.success(settings)):
-                state.isUnavailable = false
+                state.settingsStatus = .ready
                 guard let activity = settings.activity else {
-                    state.isUnavailable = true
+                    state.settingsStatus = .unavailable
                     return .none
                 }
                 let untouched = !state.isSettingsDirty
                 state.loadedSettings = activity
                 if untouched {
-                    state.isEnabledDraft = activity.isEnabled
-                    state.retentionText = String(activity.retentionDays)
+                    state.draft.isEnabled = activity.isEnabled
+                    state.draft.retentionText = String(activity.retentionDays)
                 }
                 return .none
 
@@ -196,24 +213,24 @@ public struct ActivityLogFeature {
                 return .none
 
             case let .enabledChanged(isOn):
-                state.isEnabledDraft = isOn
+                state.draft.isEnabled = isOn
                 state.settingsError = nil
                 return .none
 
             case let .retentionChanged(text):
-                state.retentionText = text.filter(\.isASCIIDigit)
+                state.draft.retentionText = text.filter(\.isASCIIDigit)
                 state.settingsError = nil
                 return .none
 
             case .saveSettingsTapped:
                 guard state.isSaveSettingsEnabled, let days = state.retentionDays else { return .none }
-                state.isSavingSettings = true
+                state.settingsStatus = .saving
                 state.settingsError = nil
                 return .saveSettings(
                     filesClient,
                     serverURL: state.serverURL,
                     patch: SystemSettingsPatch(activity: ActivitySettings(
-                        isEnabled: state.isEnabledDraft,
+                        isEnabled: state.draft.isEnabled,
                         retentionDays: days
                     )),
                     section: \.activity,
@@ -224,14 +241,14 @@ public struct ActivityLogFeature {
                 )
 
             case let .saveSettingsResponse(.success(activity)):
-                state.isSavingSettings = false
+                state.settingsStatus = .ready
                 state.loadedSettings = activity
-                state.isEnabledDraft = activity.isEnabled
-                state.retentionText = String(activity.retentionDays)
+                state.draft.isEnabled = activity.isEnabled
+                state.draft.retentionText = String(activity.retentionDays)
                 return loadPage(&state, more: false)
 
             case let .saveSettingsResponse(.failure(error)):
-                state.isSavingSettings = false
+                state.settingsStatus = .ready
                 state.settingsError = error.userMessage
                 return .none
 

@@ -64,11 +64,11 @@ struct ActivityLogView: View {
                 title: L10n.ActivityLog.enabled,
                 subtitle: L10n.ActivityLog.enabledHelp,
                 icon: IconKit.time,
-                isOn: $store.isEnabledDraft.sending(\.enabledChanged)
+                isOn: $store.draft.isEnabled.sending(\.enabledChanged)
             )
             VStack(alignment: .leading, spacing: ServerSettingsMetrics.rowSpacing) {
                 DSFieldLabel(L10n.ActivityLog.retention)
-                DSTextField(L10n.ActivityLog.retention, text: $store.retentionText.sending(\.retentionChanged))
+                DSTextField(L10n.ActivityLog.retention, text: $store.draft.retentionText.sending(\.retentionChanged))
                     .keyboardType(.numberPad)
                 if !store.isRetentionValid {
                     Text(L10n.ActivityLog.retentionInvalid)
@@ -231,13 +231,13 @@ private func activityPreview(
         ActivityLogView(store: Store(initialState: {
             var state = ActivityLogFeature.State(serverURL: ServerSettingsPreview.serverURL)
             state.loadedSettings = settings
-            state.isEnabledDraft = settings.isEnabled
+            state.draft.isEnabled = settings.isEnabled
             state.events = events
             state.actions = ["sign-in", "file.delete"]
             state.isLogEnabled = isLogEnabled
             state.nextBefore = nextBefore
             state.phase = phase
-            state.isUnavailable = unavailable
+            state.settingsStatus = unavailable ? .unavailable : .ready
             return state
         }()) { ActivityLogFeature() } withDependencies: {
             $0.filesClient
