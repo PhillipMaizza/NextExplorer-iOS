@@ -399,6 +399,9 @@ settings.sectionInfo	情報
 settings.toggleShowHiddenFiles	隠しファイルを表示
 settings.toggleRenderHTML	HTML ページをレンダリング
 settings.toggleRenderMarkdown	Markdown ファイルをレンダリング
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	OfficeファイルをONLYOFFICEで編集
+settings.toggleOpenInOnlyOfficeFooter	オフにすると、文書、スプレッドシート、プレゼンテーションはプレビューで開きます。
 settings.toggleHaptics	触覚フィードバック
 settings.toggleShowThumbnails	サムネールを表示
 settings.toggleShowExtensions	ファイル拡張子を表示

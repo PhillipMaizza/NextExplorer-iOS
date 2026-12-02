@@ -399,6 +399,9 @@ settings.sectionInfo	信息
 settings.toggleShowHiddenFiles	显示隐藏文件
 settings.toggleRenderHTML	渲染 HTML 页面
 settings.toggleRenderMarkdown	渲染 Markdown 文件
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	在 ONLYOFFICE 中编辑 Office 文件
+settings.toggleOpenInOnlyOfficeFooter	关闭后，文档、电子表格和演示文稿将在预览中打开。
 settings.toggleHaptics	触感反馈
 settings.toggleShowThumbnails	显示缩略图
 settings.toggleShowExtensions	显示文件扩展名

@@ -412,6 +412,9 @@ settings.sectionInfo	Info
 settings.toggleShowHiddenFiles	Visa dolda filer
 settings.toggleRenderHTML	Rendera HTML-sidor
 settings.toggleRenderMarkdown	Rendera Markdown-filer
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	Redigera Office-filer i ONLYOFFICE
+settings.toggleOpenInOnlyOfficeFooter	När det är av öppnas dokument, kalkylblad och presentationer i förhandsvisningen.
 settings.toggleHaptics	Haptik
 settings.toggleShowThumbnails	Visa miniatyrer
 settings.toggleShowExtensions	Visa filändelser

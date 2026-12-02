@@ -601,6 +601,9 @@ settings.sectionInfo	Tiedot
 settings.toggleShowHiddenFiles	Näytä piilotetut tiedostot
 settings.toggleRenderHTML	Hahmonna HTML-sivut
 settings.toggleRenderMarkdown	Hahmonna Markdown-tiedostot
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	Muokkaa Office-tiedostoja ONLYOFFICEssa
+settings.toggleOpenInOnlyOfficeFooter	Kun asetus on pois päältä, asiakirjat, laskentataulukot ja esitykset avautuvat esikatseluun.
 settings.toggleHaptics	Haptinen palaute
 settings.toggleShowThumbnails	Näytä pikkukuvat
 settings.toggleShowExtensions	Näytä tiedostopäätteet

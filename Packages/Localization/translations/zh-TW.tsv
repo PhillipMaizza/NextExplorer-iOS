@@ -399,6 +399,9 @@ settings.sectionInfo	資訊
 settings.toggleShowHiddenFiles	顯示隱藏檔案
 settings.toggleRenderHTML	算繪 HTML 頁面
 settings.toggleRenderMarkdown	算繪 Markdown 檔案
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	在 ONLYOFFICE 中編輯 Office 檔案
+settings.toggleOpenInOnlyOfficeFooter	關閉後，文件、試算表和簡報會在預覽中開啟。
 settings.toggleHaptics	觸覺回饋
 settings.toggleShowThumbnails	顯示縮覽圖
 settings.toggleShowExtensions	顯示副檔名

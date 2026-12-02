@@ -142,8 +142,25 @@ public struct ServerFeatures: Equatable, Sendable, Decodable {
             .extensions?.map { $0.lowercased() }
         isVersionsEnabled = (try? container.decodeIfPresent(FlagSection.self, forKey: .versions))?.isEnabled ?? false
         let office = try? container.decodeIfPresent(OfficeSection.self, forKey: .onlyoffice)
-        officeExtensions = office?.isEnabled == true ? (office?.extensions ?? []).map { $0.lowercased() } : []
+        let listedOfficeExtensions = (office?.extensions ?? []).map { $0.lowercased() }
+        officeExtensions = office?.isEnabled == true
+            ? (listedOfficeExtensions.isEmpty ? Self.defaultOfficeExtensions : listedOfficeExtensions)
+            : []
     }
+
+    private static let defaultOfficeExtensions = [
+        "docx",
+        "doc",
+        "odt",
+        "rtf",
+        "xlsx",
+        "xls",
+        "ods",
+        "csv",
+        "pptx",
+        "ppt",
+        "odp",
+    ]
 }
 
 /// The `trash` section of `GET /api/features`.

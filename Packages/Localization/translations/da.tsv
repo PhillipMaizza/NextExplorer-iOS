@@ -601,6 +601,9 @@ settings.sectionInfo	Info
 settings.toggleShowHiddenFiles	Vis skjulte filer
 settings.toggleRenderHTML	Gengiv HTML-sider
 settings.toggleRenderMarkdown	Gengiv Markdown-filer
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	Rediger Office-filer i ONLYOFFICE
+settings.toggleOpenInOnlyOfficeFooter	Når den er slået fra, åbnes dokumenter, regneark og præsentationer i eksempelvisningen.
 settings.toggleHaptics	Haptik
 settings.toggleShowThumbnails	Vis miniaturer
 settings.toggleShowExtensions	Vis filtypenavne

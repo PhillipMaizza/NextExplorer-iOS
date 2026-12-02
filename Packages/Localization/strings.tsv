@@ -683,6 +683,9 @@ settings.sectionInfo	Info
 settings.toggleShowHiddenFiles	Show Hidden Files
 settings.toggleRenderHTML	Render HTML Pages
 settings.toggleRenderMarkdown	Render Markdown Files
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	Edit Office Files in ONLYOFFICE
+settings.toggleOpenInOnlyOfficeFooter	When off, documents, spreadsheets and presentations open in the preview.
 settings.toggleHaptics	Haptics
 settings.toggleShowThumbnails	Show Thumbnails
 settings.toggleShowExtensions	Show Filename Extensions

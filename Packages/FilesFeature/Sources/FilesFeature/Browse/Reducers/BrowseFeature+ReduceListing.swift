@@ -210,9 +210,8 @@ extension BrowseFeature {
             state.isTrashAvailable = features.trash != nil
             state.isUserVolumesEnabled = features.isUserVolumesEnabled
             state.isVersionsEnabled = features.isVersionsEnabled
-            let archiveExtensions = features.archiveExtensions ?? []
-            state.archiveExtensions = archiveExtensions
-            state.officeExtensions = features.officeExtensions
+            state.adoptExtensions(from: features)
+            let archiveExtensions = state.archiveExtensions
             let modeSaved = rememberFolderSizeMode(&state, features.folderSizeMode)
             let jsonCacheStore = jsonCacheStore
             let serverURL = state.serverURL

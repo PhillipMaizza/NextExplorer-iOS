@@ -254,6 +254,15 @@ public struct BrowseTabFeature {
                 state.recordPop(from: id)
                 return .none
 
+            case let .root(.serverFeaturesResponse(features)):
+                for id in state.path.ids {
+                    state.path[id: id]?.adoptExtensions(from: features)
+                }
+                for index in state.forwardStack.indices {
+                    state.forwardStack[index].adoptExtensions(from: features)
+                }
+                return .none
+
             case let .root(.delegate(.openFolder(item))):
                 state.forwardStack = []
                 state.path.append(BrowseNavigation.screen(
@@ -367,7 +376,7 @@ public struct BrowseTabFeature {
             case let .path(.element(id, action: .itemsResponse(result))) where state.isOpeningLaunchFolder(id):
                 guard case let .failure(error) = result, error.isNotFound else {
                     state.pendingLaunchFolder = nil
-                    return .none
+                    return askRootForFeatures(state)
                 }
                 state.path.pop(from: id)
                 state.pendingLaunchFolder = nil
@@ -375,7 +384,7 @@ public struct BrowseTabFeature {
                 guard let parentID = state.path.ids.last, let parent = state.path[id: parentID] else { return missing }
                 switch parent.phase {
                 case .loaded:
-                    return missing
+                    return .merge(missing, askRootForFeatures(state))
                 case .failed:
                     state.pendingLaunchFolder = parent.directoryPath
                     return .merge(missing, .send(.path(.element(id: parentID, action: .refreshButtonTapped))))
@@ -480,6 +489,15 @@ public struct BrowseTabFeature {
             return .send(.path(.element(id: id, action: action)))
         }
         return .send(.root(action))
+    }
+
+    private func askRootForFeatures(_ state: State) -> Effect<Action> {
+        let serverURL = state.root.serverURL
+        let filesClient = filesClient
+        return .run { send in
+            guard let features = try? await filesClient.serverFeatures(serverURL) else { return }
+            await send(.root(.serverFeaturesResponse(features)))
+        }
     }
 }
 
