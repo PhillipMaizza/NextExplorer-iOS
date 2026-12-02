@@ -29,7 +29,7 @@
         private func showingSelection(in path: String = TestFolder.docs) -> BrowseFeature.State {
             var state = BrowseFixtures.state(path, title: TestFolder.docs, items: [report, notes])
             state.selectedItemIDs = [report.id, notes.id]
-            state.isInfoShowingSelection = true
+            state.infoSource = .selection
             return state
         }
 
@@ -40,11 +40,11 @@
             let store = BrowseFixtures.store(state)
 
             await store.send(.infoSelectionTapped) {
-                $0.isInfoShowingSelection = true
+                $0.infoSource = .selection
             }
             await store.send(.infoSelectionTapped)
             await store.receive(\.infoDismissed) {
-                $0.isInfoShowingSelection = false
+                $0.infoSource = .browse
             }
         }
 
@@ -79,7 +79,7 @@
                 $0.selectedItemIDs = [report.id, notes.id]
                 $0.infoItem = nil
                 $0.infoPhase = .idle
-                $0.isInfoShowingSelection = true
+                $0.infoSource = .selection
             }
             metadataGate.open()
         }
@@ -95,7 +95,7 @@
 
             await store.send(.tableSelectionChanged([notes.id])) {
                 $0.selectedItemIDs = [notes.id]
-                $0.isInfoShowingSelection = false
+                $0.infoSource = .browse
                 $0.infoItem = notes
                 $0.infoPhase = .loading
             }
@@ -116,7 +116,7 @@
 
             await store.send(.tableSelectionChanged([])) {
                 $0.selectedItemIDs = []
-                $0.isInfoShowingSelection = false
+                $0.infoSource = .browse
                 $0.infoItem = folder
                 $0.infoPhase = .loading
             }
@@ -132,7 +132,7 @@
 
             await store.send(.tableSelectionChanged([])) {
                 $0.selectedItemIDs = []
-                $0.isInfoShowingSelection = false
+                $0.infoSource = .browse
             }
         }
 
@@ -143,7 +143,7 @@
             var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs, items: [invoices, photos])
             state.hasLoadedFavorites = true
             state.selectedItemIDs = [invoices.id, photos.id]
-            state.isInfoShowingSelection = true
+            state.infoSource = .selection
             let store = BrowseFixtures.store(state) {
                 $0.filesClient.addFavorite = { _, path in BrowseFixtures.favorite(path) }
             }
@@ -184,7 +184,7 @@
             await store.send(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [notes.id])))) {
                 $0.items = [report]
                 $0.selectedItemIDs = [report.id]
-                $0.isInfoShowingSelection = false
+                $0.infoSource = .browse
                 $0.infoItem = report
                 $0.infoPhase = .loading
             }
@@ -205,7 +205,7 @@
             await store.send(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [report.id, notes.id])))) {
                 $0.items = []
                 $0.selectedItemIDs = []
-                $0.isInfoShowingSelection = false
+                $0.infoSource = .browse
                 $0.infoItem = folder
                 $0.infoPhase = .loading
             }

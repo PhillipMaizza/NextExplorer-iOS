@@ -7,8 +7,12 @@
     struct RegularSettingsRoot: View {
         @Bindable var store: StoreOf<SettingsFeature>
         @State private var path: [SettingsCategory] = []
-        @State private var pendingBack = false
-        @State private var isShowingLicenses = false
+        @State private var presented: Presented?
+
+        private enum Presented {
+            case discardPrompt
+            case licenses
+        }
 
         var body: some View {
             NavigationStack(path: $path) {
@@ -33,7 +37,7 @@
             }
             .alert(
                 L10n.EditShare.discardTitle,
-                isPresented: $pendingBack
+                isPresented: isPresenting(.discardPrompt)
             ) {
                 Button(L10n.EditShare.discard, role: .destructive) { path.removeAll() }
                 Button(L10n.EditShare.keepEditing, role: .cancel) {}
@@ -79,13 +83,24 @@
             }
         }
 
+        private func isPresenting(_ kind: Presented) -> Binding<Bool> {
+            Binding(
+                get: { presented == kind },
+                set: { isShown in
+                    if !isShown, presented == kind {
+                        presented = nil
+                    }
+                }
+            )
+        }
+
         private func hasUnsavedChanges(in category: SettingsCategory) -> Bool {
             category.adminPane.map(store.state.hasUnsavedChanges(in:)) ?? false
         }
 
         private func goBack(from category: SettingsCategory) {
             if hasUnsavedChanges(in: category) {
-                pendingBack = true
+                presented = .discardPrompt
             } else {
                 path.removeAll()
             }
@@ -97,13 +112,13 @@
                 subtitle: SettingsPaneBody.subtitle(in: store, for: category),
                 canGoBack: { !hasUnsavedChanges(in: category) },
                 onBack: { goBack(from: category) },
-                onBlocked: { pendingBack = true }
+                onBlocked: { presented = .discardPrompt }
             ) {
                 MacSettingsHeaderTools(store: store, category: category)
             } content: {
-                SettingsPaneBody(store: store, category: category) { isShowingLicenses = true }
+                SettingsPaneBody(store: store, category: category) { presented = .licenses }
             }
-            .navigationDestination(isPresented: $isShowingLicenses) { LicensesView() }
+            .navigationDestination(isPresented: isPresenting(.licenses)) { LicensesView() }
             .navigationDestination(item: $store.scope(state: \.offlineManage, action: \.offlineManage)) { manageStore in
                 MacOfflineManagePane(store: manageStore)
             }

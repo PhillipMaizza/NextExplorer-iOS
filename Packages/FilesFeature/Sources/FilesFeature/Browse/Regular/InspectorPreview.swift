@@ -49,17 +49,21 @@ struct InspectorPreview: View {
     let serverURL: URL
 
     @Dependency(\.filesClient) private var filesClient
-    @State private var isSettled = false
-    @State private var isPlaying = false
+    @State private var stage = Stage.settling
+
+    private enum Stage {
+        case settling
+        case settled
+        case playing
+    }
 
     var body: some View {
         content
             .task(id: item.id) {
-                isSettled = false
-                isPlaying = false
+                stage = .settling
                 try? await Task.sleep(for: InspectorMetrics.followDelay)
-                guard !Task.isCancelled else { return }
-                isSettled = true
+                guard !Task.isCancelled, stage == .settling else { return }
+                stage = .settled
             }
     }
 
@@ -80,13 +84,13 @@ struct InspectorPreview: View {
                 fill: .backdrop
             )
         case .video:
-            MediaGalleryPage(item: item, serverURL: serverURL, isPlaying: isPlaying) {
-                isPlaying = true
+            MediaGalleryPage(item: item, serverURL: serverURL, isPlaying: stage == .playing) {
+                stage = .playing
             }
         case .text:
             paper {
                 GalleryFetchedPage(
-                    isNear: isSettled,
+                    isNear: stage != .settling,
                     failureMessage: L10n.TextPreview.loadFailed,
                     fetch: { [filesClient, serverURL, path = item.id] in
                         try await filesClient.fetchTextContent(serverURL, path)
@@ -106,7 +110,7 @@ struct InspectorPreview: View {
         case .document:
             paper {
                 GalleryFetchedPage(
-                    isNear: isSettled,
+                    isNear: stage != .settling,
                     failureMessage: L10n.EmptyState.loadFailed,
                     fetch: { [filesClient, serverURL, item] in
                         try await filesClient.previewDocument(serverURL, item)

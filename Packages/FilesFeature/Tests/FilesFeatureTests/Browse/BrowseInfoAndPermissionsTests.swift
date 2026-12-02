@@ -70,7 +70,7 @@ struct BrowseInfoAndPermissionsTests {
         await store.send(.infoTapped(notes)) {
             $0.infoItem = notes
             $0.infoPhase = .loading
-            $0.isInfoFromPreview = true
+            $0.infoSource = .preview
         }
         await store.receive(\.infoMetadataResponse.success) {
             $0.infoPhase = .loaded
@@ -80,7 +80,7 @@ struct BrowseInfoAndPermissionsTests {
             $0.infoItem = nil
             $0.infoMetadata = nil
             $0.infoPhase = .idle
-            $0.isInfoFromPreview = false
+            $0.infoSource = .browse
         }
     }
 

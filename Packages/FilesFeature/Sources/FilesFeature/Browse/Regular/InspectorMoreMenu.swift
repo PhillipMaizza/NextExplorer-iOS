@@ -139,16 +139,46 @@ struct InspectorMoreMenu: View {
 }
 
 struct InspectorMoreRows: Equatable {
+    struct Shown: OptionSet, Equatable {
+        let rawValue: Int
+
+        static let listed = Shown(rawValue: 1 << 0)
+        static let openWith = Shown(rawValue: 1 << 1)
+        static let keptCopy = Shown(rawValue: 1 << 2)
+        static let download = Shown(rawValue: 1 << 3)
+        static let keepOffline = Shown(rawValue: 1 << 4)
+        static let removeFromOffline = Shown(rawValue: 1 << 5)
+    }
+
     var actions = FileItemActions()
-    var isListed = false
-    var showsOpenWith = false
-    var showsKeptCopy = false
-    var showsDownload = false
-    var showsKeepOffline = false
-    var showsRemoveFromOffline = false
+    var shown: Shown = []
+
+    var isListed: Bool {
+        shown.contains(.listed)
+    }
+
+    var showsOpenWith: Bool {
+        shown.contains(.openWith)
+    }
+
+    var showsKeptCopy: Bool {
+        shown.contains(.keptCopy)
+    }
+
+    var showsDownload: Bool {
+        shown.contains(.download)
+    }
+
+    var showsKeepOffline: Bool {
+        shown.contains(.keepOffline)
+    }
+
+    var showsRemoveFromOffline: Bool {
+        shown.contains(.removeFromOffline)
+    }
 
     var isEmpty: Bool {
-        let listedRows = showsOpenWith || showsKeptCopy || showsKeepOffline || showsRemoveFromOffline
+        let listedRows = !shown.isDisjoint(with: [.openWith, .keptCopy, .keepOffline, .removeFromOffline])
             || actions.hasOrganizeActions || actions.canDelete
         return !showsDownload && !(isListed ? listedRows : actions.canCopy)
     }
@@ -160,15 +190,26 @@ extension BrowseFeature.State {
         let isListed = items[id: item.id] != nil
         let isOffline = offlineItemIDs.contains(item.id)
         let showsKeptCopy = isListed && shouldShowDeviceContent && isOffline && !item.isDirectory
-        return InspectorMoreRows(
-            actions: actions,
-            isListed: isListed,
-            showsOpenWith: isListed && !item.isDirectory && actions.canExport,
-            showsKeptCopy: showsKeptCopy,
-            showsDownload: !showsKeptCopy && actions.canDownload && !shouldShowDeviceContent,
-            showsKeepOffline: isListed && actions.canKeepOffline && !isOffline,
-            showsRemoveFromOffline: isListed && isOffline
-        )
+        var shown: InspectorMoreRows.Shown = []
+        if isListed {
+            shown.insert(.listed)
+        }
+        if isListed, !item.isDirectory, actions.canExport {
+            shown.insert(.openWith)
+        }
+        if showsKeptCopy {
+            shown.insert(.keptCopy)
+        }
+        if !showsKeptCopy, actions.canDownload, !shouldShowDeviceContent {
+            shown.insert(.download)
+        }
+        if isListed, actions.canKeepOffline, !isOffline {
+            shown.insert(.keepOffline)
+        }
+        if isListed, isOffline {
+            shown.insert(.removeFromOffline)
+        }
+        return InspectorMoreRows(actions: actions, shown: shown)
     }
 }
 

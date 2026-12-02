@@ -168,12 +168,12 @@
             var state = BrowseTabFeature.State(serverURL: serverURL)
             state.root.items = [photos]
             var pushed = BrowseNavigation.screen(for: photos, serverURL: serverURL)
-            pushed.isInfoShowingSelection = true
+            pushed.infoSource = .selection
             state.path.append(pushed)
             let clock = TestClock()
             let store = store(state, metadataGate: AsyncGate(), usageGate: AsyncGate(), clock: clock)
             var closed = pushed
-            closed.isInfoShowingSelection = false
+            closed.infoSource = .browse
 
             await store.send(.goBack)
             await store.receive(\.path[id: 0].infoDismissed) {

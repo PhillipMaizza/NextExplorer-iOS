@@ -26,7 +26,7 @@ struct InspectorVersionsSection: View {
     let current: FileItem
     var canSaveCopy = true
     var onReveal: () -> Void = {}
-    @State private var isRinged = false
+    @State private var ringedID: FileItem.ID?
     @State private var isExpanded = false
     @State private var entryHeights: [Int: CGFloat] = [:]
 
@@ -57,7 +57,7 @@ struct InspectorVersionsSection: View {
                 RoundedRectangle(cornerRadius: Metrics.ringRadius, style: .continuous)
                     .strokeBorder(Color.accent, lineWidth: .borderWidthFocused)
                     .padding(Metrics.ringInset)
-                    .opacity(isRinged ? 1 : 0)
+                    .opacity(ringedID == nil ? 0 : 1)
                     .allowsHitTesting(false)
             }
             .onChange(of: model.revealRequest, initial: true) {
@@ -65,17 +65,17 @@ struct InspectorVersionsSection: View {
                 model.revealRequest = nil
                 isExpanded = true
                 onReveal()
-                withAnimation(DSMotion.quickFade) { isRinged = true }
+                withAnimation(DSMotion.quickFade) { ringedID = current.id }
             }
             .onChange(of: current.id) {
                 isExpanded = false
                 entryHeights = [:]
             }
-            .task(id: isRinged) {
-                guard isRinged else { return }
+            .task(id: ringedID) {
+                guard ringedID != nil else { return }
                 try? await Task.sleep(for: Metrics.ringHold)
                 guard !Task.isCancelled else { return }
-                withAnimation(DSMotion.fadeOut) { isRinged = false }
+                withAnimation(DSMotion.fadeOut) { ringedID = nil }
             }
     }
 

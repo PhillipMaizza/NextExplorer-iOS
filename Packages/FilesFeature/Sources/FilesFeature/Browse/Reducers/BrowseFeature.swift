@@ -15,6 +15,12 @@ import SwiftUI
 /// navigation stack: `BrowseTabFeature` owns the single flat `StackState` all pushes land on.
 @Reducer
 public struct BrowseFeature {
+    public enum InfoSource: Equatable, Sendable {
+        case browse
+        case selection
+        case preview
+    }
+
     @ObservableState
     public struct State: Equatable, Sendable {
         public var serverURL: URL
@@ -291,8 +297,15 @@ public struct BrowseFeature {
         /// The `GET /api/metadata/*` load lifecycle for the Get Info sheet; `infoErrorMessage` is
         /// derived from it.
         public var infoPhase: DataPhase = .idle
-        public var isInfoShowingSelection = false
-        public var isInfoFromPreview = false
+        public var infoSource = InfoSource.browse
+
+        public var isInfoShowingSelection: Bool {
+            infoSource == .selection
+        }
+
+        public var isInfoFromPreview: Bool {
+            infoSource == .preview
+        }
 
         public var isInspectorOpen: Bool {
             infoItem != nil || isInfoShowingSelection
