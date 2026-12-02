@@ -110,6 +110,50 @@ class SourceRuleTests(unittest.TestCase):
         self.assertEqual(len(lines_of(SOURCE, "let (bytes, _) = try await session.bytes(for: request)")), 1)
 
 
+def flags_in(source, added):
+    lines = [(number, text) for number, text in enumerate(source.splitlines(), start=1) if number in added]
+    return check.check_flag_clusters(SOURCE, lines, source)
+
+
+class FlagClusterTests(unittest.TestCase):
+    STATE = "struct State {\n    var isSaving = false\n    var isDone: Bool\n    var name: String\n}\n"
+    VIEW = "struct Row: View {\n    @State private var isOpen = false\n    @State private var isHovered = false\n    var body: some View { EmptyView() }\n}\n"
+
+    def test_a_second_owned_flag_is_found(self):
+        self.assertEqual(len(flags_in(self.STATE, {3})), 1)
+        self.assertEqual(len(flags_in(self.VIEW, {2, 3})), 2)
+
+    def test_a_single_flag_or_an_untouched_cluster_passes(self):
+        self.assertEqual(flags_in("struct State {\n    var isSaving = false\n}\n", {2}), [])
+        self.assertEqual(flags_in(self.STATE, {4}), [])
+
+    def test_view_inputs_and_wrappers_are_not_owned_flags(self):
+        source = (
+            "struct Row: View {\n    let isSelected: Bool\n    var isCompact = false\n"
+            "    @Binding var isPresented: Bool\n    @AppStorage(\"k\") private var isOn = true\n"
+            "    @State private var isHovered = false\n}\n"
+        )
+        self.assertEqual(flags_in(source, set(range(1, 8))), [])
+
+    def test_computed_static_and_nested_type_flags_are_kept_apart(self):
+        source = (
+            "struct Outer {\n    var isOpen = false\n    var isAnyOpen: Bool { isOpen }\n"
+            "    static var isDebug = false\n    struct Inner {\n        var isLocked = false\n    }\n}\n"
+        )
+        self.assertEqual(flags_in(source, set(range(1, 9))), [])
+
+    def test_wire_models_and_data_packages_pass(self):
+        model = "struct Share: Codable {\n    var isPublic: Bool\n    var isExpired: Bool\n}\n"
+        self.assertEqual(flags_in(model, {2, 3}), [])
+        lines = [(2, "    var isPublic = false"), (3, "    var isExpired = false")]
+        source = "struct Share {\n    var isPublic = false\n    var isExpired = false\n}\n"
+        self.assertEqual(check.check_flag_clusters("Packages/CoreModels/Sources/CoreModels/Share.swift", lines, source), [])
+
+    def test_braces_in_strings_do_not_end_a_type(self):
+        source = 'struct State {\n    var title = "}"\n    var isOpen = false\n    var isBusy = false\n}\n'
+        self.assertEqual(len(flags_in(source, {4})), 1)
+
+
 class SecretTests(unittest.TestCase):
     def test_key_material_is_found_anywhere(self):
         found = lines_of("fastlane/Fastfile", "-----BEGIN " + "PRIVATE KEY-----", "Auth" + "Key_ABCDE12345.p8", "token ghp_" + "a" * 36)
