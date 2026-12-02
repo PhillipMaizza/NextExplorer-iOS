@@ -469,7 +469,7 @@
  "Packages/FilesFeature/Sources/FilesFeature/Favorites/FavoriteRow.swift": 8,
  "Packages/FilesFeature/Sources/FilesFeature/Favorites/FavoriteRowContextMenu.swift": 5,
  "Packages/FilesFeature/Sources/FilesFeature/Favorites/FavoritesDragToSelect.swift": 1,
- "Packages/FilesFeature/Sources/FilesFeature/Favorites/FavoritesFeature.swift": 129,
+ "Packages/FilesFeature/Sources/FilesFeature/Favorites/FavoritesFeature.swift": 127,
  "Packages/FilesFeature/Sources/FilesFeature/Favorites/FavoritesSearchResultsList.swift": 6,
  "Packages/FilesFeature/Sources/FilesFeature/Favorites/FavoritesView.swift": 29,
  "Packages/FilesFeature/Sources/FilesFeature/Favorites/MacFavoritesTableView.swift": 10,

@@ -49,6 +49,17 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         }
     }
 
+    @Test("A hidden file shows in the results only while Show Hidden Files is on", arguments: [false, true])
+    func hiddenResultsFollowThePreference(showsHidden: Bool) {
+        let dotFile = SearchResultItem(name: TestFile.dotFile, path: Constants.bills, kind: SearchResultItem.fileKind)
+        var state = FavoritesFeature.State(serverURL: serverURL)
+        state.$preferences.withLock { $0.shouldShowHiddenFiles = showsHidden }
+        state.fileSearchResults = [hit, dotFile]
+        #expect(state.displayedSearchResults.map(\.name) == (showsHidden
+                ? [Constants.internetPDF, TestFile.dotFile]
+                : [Constants.internetPDF]))
+    }
+
     @Test("The Kind filter counts each kind, narrows the results and drops a kind the next answer no longer has")
     func kindFilterNarrowsResults() async {
         let hit = hit

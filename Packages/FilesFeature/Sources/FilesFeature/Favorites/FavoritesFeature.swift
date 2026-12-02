@@ -167,9 +167,10 @@ public struct FavoritesFeature {
             return fileSearchResults.filter { shouldShowHiddenFiles || !isHiddenFileName($0.name) }
         }
 
-        /// Mirrors the browse preference so a hidden file inside a favorite doesn't surface in
-        /// results unless the user opted in. Kept here so the reducer test can flip it.
-        public var shouldShowHiddenFiles = false
+        public var shouldShowHiddenFiles: Bool {
+            preferences.shouldShowHiddenFiles
+        }
+
         public var tableSelection: Set<Favorite.ID> = []
         public var infoItem: FileItem?
         public var infoMetadata: FileMetadata?
