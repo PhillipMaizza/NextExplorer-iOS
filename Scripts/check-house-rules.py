@@ -11,6 +11,8 @@ or an oversized file grows, so older code is never blocked; it is fixed when tou
   loading flags         a stored isLoading or hasLoaded; model a DataPhase
   negated platform      #if !os(...); name the platform
   byte streaming        URLSession bytes; download the file instead
+  raw right click       .rightClick() in a Mac UI test outside MacUITestCase; go through
+                        openContextMenu, which scrolls the row in and reads the panel by its identifier
   bool name             a stored Bool not named as a question (is, has, should, can, did...); a server
                         field keeps its wire name as a CodingKeys raw value
   view size             a view file over 400 lines, newly or growing
@@ -69,6 +71,8 @@ BOOL_PREFIX = re.compile(
 )
 NEGATED_PLATFORM = re.compile(r"#(if|elseif)\s+!os\(")
 BYTE_STREAM = re.compile(r"URLSession\.bytes|\.bytes\((for|from):")
+RIGHT_CLICK = re.compile(r"\.rightClick\(\)")
+MAC_UI_HELPERS = "NextExplorerUITests/MacUITestCase.swift"
 VIEW_DECL = re.compile(r"\bstruct\s+\w+(<[^>]*>)?\s*:\s*([\w.]+\s*,\s*)*View\b")
 KEY_MATERIAL = re.compile(
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----|\bAuthKey_[A-Z0-9]{10}\b|\bghp_[A-Za-z0-9]{30,}|\bgithub_pat_\w{20,}"
@@ -160,6 +164,8 @@ def check_lines(path, lines, content, denylist):
                 findings.append(f"{where}: comment dash: {text.strip()}")
             if NEGATED_PLATFORM.search(text):
                 findings.append(f"{where}: negated platform check, name the platform")
+        if path.startswith("NextExplorerUITests/") and path != MAC_UI_HELPERS and RIGHT_CLICK.search(code_of(text)):
+            findings.append(f"{where}: raw right click, use openContextMenu(on:in:until:)")
         if is_source(path):
             in_preview = preview_from is not None and number >= preview_from
             code = text.split("//", 1)[0]
