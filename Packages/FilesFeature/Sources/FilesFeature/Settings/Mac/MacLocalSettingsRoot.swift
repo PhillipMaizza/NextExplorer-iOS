@@ -126,7 +126,7 @@
                     }
                 }
             case .files:
-                MacFilesSettingsTab(showHiddenFiles: nil)
+                MacFilesSettingsTab(showHiddenFiles: nil, isOfficeEditorAvailable: false)
             case .folders:
                 MacFoldersSettingsTab()
             case .about:

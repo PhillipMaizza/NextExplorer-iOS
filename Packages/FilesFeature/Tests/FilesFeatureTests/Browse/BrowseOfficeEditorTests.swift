@@ -12,9 +12,10 @@ struct BrowseOfficeEditorTests {
     private let letter = BrowseFixtures.file(TestFile.letter, size: 4096)
     private let downloaded = URL(fileURLWithPath: "/tmp/letter.docx")
 
-    private func state(officeExtensions: [String]) -> BrowseFeature.State {
+    private func state(officeExtensions: [String], opensInEditor: Bool = true) -> BrowseFeature.State {
         var state = BrowseFixtures.loadedState(items: [letter])
         state.officeExtensions = officeExtensions
+        state.$shouldOpenOfficeInEditor.withLock { $0 = opensInEditor }
         return state
     }
 
@@ -29,10 +30,17 @@ struct BrowseOfficeEditorTests {
         #expect(store.state.isPreviewContentReady)
     }
 
-    @Test("Without the editor on the server, an office file previews as before")
-    func noEditorPreviews() async {
+    @Test(
+        "Without the editor on the server, or with it switched off in Settings, an office file previews",
+        arguments: [
+            (officeExtensions: [String](), opensInEditor: true),
+            (officeExtensions: Constants.serverTypes, opensInEditor: false),
+            (officeExtensions: [String](), opensInEditor: false),
+        ]
+    )
+    func noEditorPreviews(officeExtensions: [String], opensInEditor: Bool) async {
         let downloaded = downloaded
-        let store = BrowseFixtures.store(state(officeExtensions: [])) {
+        let store = BrowseFixtures.store(state(officeExtensions: officeExtensions, opensInEditor: opensInEditor)) {
             $0.filesClient.downloadRawFile = { _, _ in downloaded }
         }
 

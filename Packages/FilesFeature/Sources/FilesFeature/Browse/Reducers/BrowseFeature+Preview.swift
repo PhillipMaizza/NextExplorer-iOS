@@ -156,7 +156,7 @@ extension BrowseFeature.State {
     }
 
     func canOpenInOfficeEditor(_ item: FileItem) -> Bool {
-        item.isOfficeDocument && officeExtensions.contains(item.kind.lowercased())
+        shouldOpenOfficeInEditor && item.isOfficeDocument && officeExtensions.contains(item.kind.lowercased())
     }
 
     mutating func adoptExtensions(from features: ServerFeatures) {

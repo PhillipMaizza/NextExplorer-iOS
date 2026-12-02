@@ -601,6 +601,9 @@ settings.sectionInfo	Πληροφορίες
 settings.toggleShowHiddenFiles	Εμφάνιση κρυφών αρχείων
 settings.toggleRenderHTML	Απόδοση σελίδων HTML
 settings.toggleRenderMarkdown	Απόδοση αρχείων Markdown
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	Επεξεργασία αρχείων Office στο ONLYOFFICE
+settings.toggleOpenInOnlyOfficeFooter	Όταν είναι απενεργοποιημένο, τα έγγραφα, τα υπολογιστικά φύλλα και οι παρουσιάσεις ανοίγουν στην προεπισκόπηση.
 settings.toggleHaptics	Απτική ανάδραση
 settings.toggleShowThumbnails	Εμφάνιση μικρογραφιών
 settings.toggleShowExtensions	Εμφάνιση επεκτάσεων ονομάτων αρχείων

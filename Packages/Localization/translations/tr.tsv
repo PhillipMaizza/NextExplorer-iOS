@@ -601,6 +601,9 @@ settings.sectionInfo	Bilgi
 settings.toggleShowHiddenFiles	Gizli Dosyaları Göster
 settings.toggleRenderHTML	HTML Sayfalarını Görüntüle
 settings.toggleRenderMarkdown	Markdown Dosyalarını Görüntüle
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	Office dosyalarını ONLYOFFICE’te düzenle
+settings.toggleOpenInOnlyOfficeFooter	Kapalıyken belgeler, elektronik tablolar ve sunular önizlemede açılır.
 settings.toggleHaptics	Dokunsal Geri Bildirim
 settings.toggleShowThumbnails	Küçük Resimleri Göster
 settings.toggleShowExtensions	Dosya Uzantılarını Göster

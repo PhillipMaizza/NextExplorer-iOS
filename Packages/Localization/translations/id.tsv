@@ -588,6 +588,9 @@ settings.sectionInfo	Info
 settings.toggleShowHiddenFiles	Tampilkan File Tersembunyi
 settings.toggleRenderHTML	Render Halaman HTML
 settings.toggleRenderMarkdown	Render File Markdown
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	Edit File Office di ONLYOFFICE
+settings.toggleOpenInOnlyOfficeFooter	Jika nonaktif, dokumen, spreadsheet, dan presentasi dibuka di pratinjau.
 settings.toggleHaptics	Haptik
 settings.toggleShowThumbnails	Tampilkan Gambar Mini
 settings.toggleShowExtensions	Tampilkan Ekstensi Nama File

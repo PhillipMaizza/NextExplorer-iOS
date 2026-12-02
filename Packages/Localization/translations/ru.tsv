@@ -438,6 +438,9 @@ settings.sectionInfo	Информация
 settings.toggleShowHiddenFiles	Показывать скрытые файлы
 settings.toggleRenderHTML	Отображать HTML-страницы
 settings.toggleRenderMarkdown	Отображать файлы Markdown
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	Редактировать файлы Office в ONLYOFFICE
+settings.toggleOpenInOnlyOfficeFooter	Если выключено, документы, таблицы и презентации открываются в режиме просмотра.
 settings.toggleHaptics	Тактильный отклик
 settings.toggleShowThumbnails	Показывать миниатюры
 settings.toggleShowExtensions	Показывать расширения файлов

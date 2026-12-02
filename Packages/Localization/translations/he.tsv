@@ -614,6 +614,9 @@ settings.sectionInfo	מידע
 settings.toggleShowHiddenFiles	הצגת קבצים מוסתרים
 settings.toggleRenderHTML	הצגת דפי HTML
 settings.toggleRenderMarkdown	הצגת קובצי Markdown
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	עריכת קובצי Office ב‑ONLYOFFICE
+settings.toggleOpenInOnlyOfficeFooter	כשהאפשרות כבויה, מסמכים, גיליונות אלקטרוניים ומצגות נפתחים בתצוגה המקדימה.
 settings.toggleHaptics	משוב רטט
 settings.toggleShowThumbnails	הצגת תמונות ממוזערות
 settings.toggleShowExtensions	הצגת סיומות קבצים

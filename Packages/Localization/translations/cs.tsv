@@ -627,6 +627,9 @@ settings.sectionInfo	Informace
 settings.toggleShowHiddenFiles	Zobrazit skryté soubory
 settings.toggleRenderHTML	Vykreslovat stránky HTML
 settings.toggleRenderMarkdown	Vykreslovat soubory Markdown
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	Upravovat soubory Office v ONLYOFFICE
+settings.toggleOpenInOnlyOfficeFooter	Když je vypnuto, dokumenty, tabulky a prezentace se otevřou v náhledu.
 settings.toggleHaptics	Haptická odezva
 settings.toggleShowThumbnails	Zobrazit miniatury
 settings.toggleShowExtensions	Zobrazit přípony souborů

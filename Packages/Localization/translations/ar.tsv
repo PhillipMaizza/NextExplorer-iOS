@@ -464,6 +464,9 @@ settings.sectionInfo	معلومات
 settings.toggleShowHiddenFiles	إظهار الملفات المخفية
 settings.toggleRenderHTML	عرض صفحات HTML
 settings.toggleRenderMarkdown	عرض ملفات Markdown
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	تحرير ملفات Office في ONLYOFFICE
+settings.toggleOpenInOnlyOfficeFooter	عند الإيقاف، تُفتح المستندات وجداول البيانات والعروض التقديمية في المعاينة.
 settings.toggleHaptics	الاستجابة اللمسية
 settings.toggleShowThumbnails	إظهار الصور المصغّرة
 settings.toggleShowExtensions	إظهار امتدادات الملفات

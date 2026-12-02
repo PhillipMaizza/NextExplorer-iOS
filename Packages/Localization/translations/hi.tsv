@@ -412,6 +412,9 @@ settings.sectionInfo	जानकारी
 settings.toggleShowHiddenFiles	छिपी हुई फ़ाइलें दिखाएं
 settings.toggleRenderHTML	HTML पृष्ठ रेंडर करें
 settings.toggleRenderMarkdown	Markdown फ़ाइलें रेंडर करें
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	ONLYOFFICE में Office फ़ाइलें संपादित करें
+settings.toggleOpenInOnlyOfficeFooter	बंद होने पर दस्तावेज़, स्प्रेडशीट और प्रस्तुतियाँ पूर्वावलोकन में खुलती हैं।
 settings.toggleHaptics	हैप्टिक्स
 settings.toggleShowThumbnails	थंबनेल दिखाएं
 settings.toggleShowExtensions	फ़ाइल एक्सटेंशन दिखाएं

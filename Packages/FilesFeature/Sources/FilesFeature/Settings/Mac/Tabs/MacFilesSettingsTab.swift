@@ -7,10 +7,12 @@
 
     struct MacFilesSettingsTab: View {
         let showHiddenFiles: Binding<Bool>?
+        let isOfficeEditorAvailable: Bool
 
         @AppStorage(AppStorageKeys.renderHTMLPages) private var shouldRenderHTMLPages = false
         @AppStorage(AppStorageKeys.renderMarkdownPages) private var shouldRenderMarkdownPages = false
         @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
+        @AppStorage(AppStorageKeys.openOfficeInEditor) private var shouldOpenOfficeInEditor = true
 
         var body: some View {
             MacFormPage {
@@ -24,13 +26,24 @@
                     MacSwitchRow(L10n.Settings.toggleRenderMarkdown, isOn: $shouldRenderMarkdownPages)
                     MacSwitchRow(L10n.Settings.toggleRenderHTML, isOn: $shouldRenderHTMLPages)
                 }
+                if isOfficeEditorAvailable {
+                    VStack(alignment: .leading, spacing: .space8) {
+                        MacFormGroup(L10n.Settings.sectionOnlyOffice) {
+                            MacSwitchRow(L10n.Settings.toggleOpenInOnlyOffice, isOn: $shouldOpenOfficeInEditor)
+                        }
+                        MacFormFootnote(L10n.Settings.toggleOpenInOnlyOfficeFooter)
+                    }
+                }
             }
         }
     }
 
     extension MacFilesSettingsTab {
         init(store: StoreOf<SettingsFeature>) {
-            self.init(showHiddenFiles: Bindable(store).preferences.shouldShowHiddenFiles.sending(\.setShowHiddenFiles))
+            self.init(
+                showHiddenFiles: Bindable(store).preferences.shouldShowHiddenFiles.sending(\.setShowHiddenFiles),
+                isOfficeEditorAvailable: store.isOfficeEditorAvailable
+            )
         }
     }
 
@@ -39,8 +52,13 @@
             .previewCanvas(.settingsPane)
     }
 
+    #Preview("Files, ONLYOFFICE on the server") {
+        MacFilesSettingsTab(showHiddenFiles: .constant(false), isOfficeEditorAvailable: true)
+            .previewCanvas(.settingsPane)
+    }
+
     #Preview("Files, signed out") {
-        MacFilesSettingsTab(showHiddenFiles: nil)
+        MacFilesSettingsTab(showHiddenFiles: nil, isOfficeEditorAvailable: false)
             .previewCanvas(.settingsPane)
     }
 #endif

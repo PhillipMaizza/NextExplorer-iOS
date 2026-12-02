@@ -412,6 +412,9 @@ settings.sectionInfo	Informazioni
 settings.toggleShowHiddenFiles	Mostra file nascosti
 settings.toggleRenderHTML	Renderizza pagine HTML
 settings.toggleRenderMarkdown	Renderizza file Markdown
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	Modifica i file Office in ONLYOFFICE
+settings.toggleOpenInOnlyOfficeFooter	Se disattivato, documenti, fogli di calcolo e presentazioni si aprono nell’anteprima.
 settings.toggleHaptics	Feedback aptico
 settings.toggleShowThumbnails	Mostra miniature
 settings.toggleShowExtensions	Mostra estensioni dei file

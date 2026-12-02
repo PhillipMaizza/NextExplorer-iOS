@@ -399,6 +399,9 @@ settings.sectionInfo	정보
 settings.toggleShowHiddenFiles	숨김 파일 표시
 settings.toggleRenderHTML	HTML 페이지 렌더링
 settings.toggleRenderMarkdown	Markdown 파일 렌더링
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	ONLYOFFICE에서 Office 파일 편집
+settings.toggleOpenInOnlyOfficeFooter	끄면 문서, 스프레드시트, 프레젠테이션이 미리보기로 열립니다.
 settings.toggleHaptics	햅틱
 settings.toggleShowThumbnails	썸네일 표시
 settings.toggleShowExtensions	파일 확장자 표시

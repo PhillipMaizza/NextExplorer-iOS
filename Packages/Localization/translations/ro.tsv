@@ -425,6 +425,9 @@ settings.sectionInfo	Informații
 settings.toggleShowHiddenFiles	Afișează fișierele ascunse
 settings.toggleRenderHTML	Randează paginile HTML
 settings.toggleRenderMarkdown	Randează fișierele Markdown
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	Editează fișierele Office în ONLYOFFICE
+settings.toggleOpenInOnlyOfficeFooter	Când este dezactivat, documentele, foile de calcul și prezentările se deschid în previzualizare.
 settings.toggleHaptics	Feedback haptic
 settings.toggleShowThumbnails	Afișează miniaturile
 settings.toggleShowExtensions	Afișează extensiile fișierelor

@@ -19,6 +19,7 @@ public enum AppStorageKeys {
 
     public static let renderHTMLPages = "renderHTMLPages"
     public static let renderMarkdownPages = "renderMarkdownPages"
+    public static let openOfficeInEditor = "openOfficeInEditor"
 
     public static let hapticsEnabled = "hapticsEnabled"
     public static let showFilenameExtensions = "showFilenameExtensions"
@@ -52,7 +53,7 @@ public enum AppStorageKeys {
         browseViewMode, favoritesViewMode, downloadsViewMode,
         defaultSortOption, defaultSortDirection,
         thumbnailSize, showFilenameExtensions, showTabLabels,
-        renderHTMLPages, renderMarkdownPages,
+        renderHTMLPages, renderMarkdownPages, openOfficeInEditor,
         keepClipboardAfterCopy,
         dateDisplayFormat, includeTimeInDates,
     ]

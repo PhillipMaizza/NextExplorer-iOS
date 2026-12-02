@@ -438,6 +438,9 @@ settings.sectionInfo	Informacje
 settings.toggleShowHiddenFiles	Pokaż ukryte pliki
 settings.toggleRenderHTML	Renderuj strony HTML
 settings.toggleRenderMarkdown	Renderuj pliki Markdown
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	Edytuj pliki Office w ONLYOFFICE
+settings.toggleOpenInOnlyOfficeFooter	Po wyłączeniu dokumenty, arkusze kalkulacyjne i prezentacje otwierają się w podglądzie.
 settings.toggleHaptics	Wibracje
 settings.toggleShowThumbnails	Pokaż miniatury
 settings.toggleShowExtensions	Pokaż rozszerzenia plików
