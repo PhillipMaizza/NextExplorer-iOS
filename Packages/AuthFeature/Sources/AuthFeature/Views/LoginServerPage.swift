@@ -28,11 +28,15 @@ struct LoginServerPage: View {
     let displayedErrorMessage: String?
 
     @FocusState private var isHostFocused: Bool
-    @State private var isServerInfoPresented = false
-    @State private var isSchemeMenuOpen = false
+    @State private var presented: Presented?
     @State private var hostFieldHeight: CGFloat = 0
     /// Only floors the centered content's `minHeight`.
     @State private var serverScrollHeight: CGFloat = 0
+
+    private enum Presented {
+        case serverInfo
+        case schemeMenu
+    }
 
     var body: some View {
         ScrollView {
@@ -82,14 +86,14 @@ struct LoginServerPage: View {
                         isFocused: isHostFocused
                     ) {
                         HStack(spacing: .space8) {
-                            LoginSchemeButton(store: store, isOpen: $isSchemeMenuOpen)
+                            LoginSchemeButton(store: store, isOpen: $presented.isPresenting(.schemeMenu))
                             hostTextField
                         }
                     }
                     .onGeometryChange(for: CGFloat.self, of: \.size.height) { hostFieldHeight = $0 }
                     .overlay(alignment: .topLeading) {
-                        if isSchemeMenuOpen {
-                            LoginSchemeMenu(store: store, isOpen: $isSchemeMenuOpen)
+                        if presented == .schemeMenu {
+                            LoginSchemeMenu(store: store, isOpen: $presented.isPresenting(.schemeMenu))
                                 .offset(y: hostFieldHeight + .space4)
                         }
                     }
@@ -127,18 +131,18 @@ struct LoginServerPage: View {
             .padding(.top, .space24)
             .padding(.bottom, .space16)
             .animation(DSMotion.stateFade, value: canAddCertificate)
-            .animation(DSMotion.pop, value: isSchemeMenuOpen)
+            .animation(DSMotion.pop, value: presented == .schemeMenu)
             .animation(DSMotion.stateFade, value: store.scheme)
             .background {
-                if isSchemeMenuOpen {
+                if presented == .schemeMenu {
                     Color.clear
                         .contentShape(Rectangle())
-                        .onTapGesture { isSchemeMenuOpen = false }
+                        .onTapGesture { presented = nil }
                 }
             }
             .onChange(of: isHostFocused) { _, focused in
-                if focused {
-                    isSchemeMenuOpen = false
+                if focused, presented == .schemeMenu {
+                    presented = nil
                 }
             }
         }
@@ -150,7 +154,7 @@ struct LoginServerPage: View {
 
         private var serverInfoButton: some View {
             Button {
-                isServerInfoPresented = true
+                presented = .serverInfo
             } label: {
                 Label {
                     Text(L10n.Login.serverInfoTitle).type(.body2(.semibold))
@@ -165,8 +169,8 @@ struct LoginServerPage: View {
             }
             .buttonStyle(DSPressableButtonStyle())
             .accessibilityHint(L10n.Login.serverInfoAccessibility)
-            .dsSheet(isPresented: $isServerInfoPresented) {
-                ServerInfoSheet(onClose: { isServerInfoPresented = false })
+            .dsSheet(isPresented: $presented.isPresenting(.serverInfo)) {
+                ServerInfoSheet(onClose: { presented = nil })
             }
         }
     #endif

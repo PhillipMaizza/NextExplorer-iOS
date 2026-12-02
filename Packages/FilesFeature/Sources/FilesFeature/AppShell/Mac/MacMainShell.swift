@@ -16,10 +16,9 @@
         @State private var dragStartWidth: CGFloat?
         @State private var liveWidth: CGFloat?
         @State private var isAccountPanelShown = false
-        @State private var isDisplayedCompact: Bool?
         @State private var inspectorReserve: CGFloat = .zero
         @State private var windowWidth: CGFloat = .zero
-        @State private var isSqueezedToRail = false
+        @State private var sidebarDisplay: SidebarDisplay?
         @Environment(\.controlActiveState) private var controlActiveState
         @Environment(\.layoutDirection) private var layoutDirection
 
@@ -27,8 +26,12 @@
             inspectorReserve > .zero && windowWidth - expandedWidth - inspectorReserve < Metrics.contentMinWidth
         }
 
+        private func settledDisplay(isSqueezed: Bool) -> SidebarDisplay {
+            .settled(isSqueezed: isSqueezed, isCompact: isSidebarCompact)
+        }
+
         private var isRailShown: Bool {
-            isSqueezedToRail || (isDisplayedCompact ?? isSidebarCompact)
+            (sidebarDisplay ?? settledDisplay(isSqueezed: isSqueezed)).isRail
         }
 
         private var sidebarWidth: CGFloat {
@@ -36,7 +39,7 @@
         }
 
         private var detailInset: CGFloat {
-            isSidebarCompact || isSqueezedToRail ? SidebarRail.width : liveWidth ?? expandedWidth
+            isSidebarCompact || sidebarDisplay == .squeezedToRail ? SidebarRail.width : liveWidth ?? expandedWidth
         }
 
         var body: some View {
@@ -67,18 +70,18 @@
             .onPreferenceChange(InspectorReserveKey.self) { inspectorReserve = $0 }
             .onChange(of: isSqueezed) { _, squeezed in
                 isAccountPanelShown = false
-                withAnimation(DSMotion.controlMorph) { isSqueezedToRail = squeezed }
+                withAnimation(DSMotion.controlMorph) { sidebarDisplay = settledDisplay(isSqueezed: squeezed) }
             }
             .overlay(alignment: .bottom) {
                 SplitDetailBreadcrumb(store: store)
                     .padding(.leading, detailInset)
             }
             .onAppear {
-                isDisplayedCompact = isSidebarCompact
+                sidebarDisplay = settledDisplay(isSqueezed: isSqueezed)
             }
-            .onChange(of: isSidebarCompact) { _, isCompact in
+            .onChange(of: isSidebarCompact) {
                 isAccountPanelShown = false
-                withAnimation(DSMotion.controlMorph) { isDisplayedCompact = isCompact }
+                withAnimation(DSMotion.controlMorph) { sidebarDisplay = settledDisplay(isSqueezed: isSqueezed) }
             }
             .platformAccentTint()
             .modifier(MacSplitChrome(

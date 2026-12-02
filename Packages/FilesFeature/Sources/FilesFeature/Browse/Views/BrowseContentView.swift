@@ -21,16 +21,12 @@ struct BrowseContentView: View {
     /// Observed only to refresh the offline badges when a download completes.
     @AppStorage(AppStorageKeys.browseViewMode) private var viewModeRaw = BrowseViewMode.list.rawValue
     @AppStorage(AppStorageKeys.keepClipboardAfterCopy) private var shouldKeepClipboardPreference = false
-    @State private var isSortSheetPresented = false
+    @State private var presented: Presented?
     @State private var toastMessage: DSToastMessage?
     /// The item whose "Create Share Link" sheet is open; the sheet owns its own store.
     @State private var shareTarget: FileItem?
-    /// Flipped when a pull to refresh completes, only as a `.hapticFeedback` trigger.
-    @State private var hasFinishedRefreshing = false
-    @State private var isFilesPickerPresented = false
-    @State private var isPhotosPickerPresented = false
-    @State private var isCameraPresented = false
-    @State private var isCameraDeniedAlertPresented = false
+    /// Counts finished pulls to refresh, only as a `.hapticFeedback` trigger.
+    @State private var refreshCount = 0
     @State private var photosSelection: [PhotosPickerItem] = []
     /// Pairs each cell with the preview cover for the native `.zoom` open and swipe to dismiss.
     @Namespace private var previewTransition
@@ -40,7 +36,6 @@ struct BrowseContentView: View {
     /// swipe morphs back to the visible image instead of the one first tapped. `nil` until the
     /// gallery reports a page, then the tapped item's id is used.
     @State private var galleryCurrentItemID: String?
-    @State private var isPeeking = false
     @Environment(\.isSplitViewDetail) private var isSplitViewDetail
     @Environment(\.isRegularLayout) private var isRegularLayout
     /// The screen's bottom safe area (the home indicator), part of the path bar's clearance.
@@ -136,7 +131,7 @@ struct BrowseContentView: View {
         #if os(macOS)
             .modifier(BrowsePanels(
                 store: store,
-                isPeeking: $isPeeking,
+                isPeeking: $presented.isPresenting(.peek),
                 shareTarget: $shareTarget,
                 toastMessage: $toastMessage,
                 onOpen: handleTap
@@ -165,9 +160,9 @@ struct BrowseContentView: View {
                     MacBrowseContentTable(
                         store: store,
                         shouldKeepClipboard: shouldKeepClipboardAfterCopy,
-                        isFilesPickerPresented: $isFilesPickerPresented,
+                        isFilesPickerPresented: $presented.isPresenting(.filesPicker),
                         onOpen: handleTap,
-                        isPeeking: $isPeeking
+                        isPeeking: $presented.isPresenting(.peek)
                     ) { fileActionsMenu(for: $0) }
                 #else
                     VStack(spacing: 0) {
@@ -205,21 +200,21 @@ struct BrowseContentView: View {
         .platformAccentTint()
         .refreshable {
             await store.send(.refreshButtonTapped).finish()
-            hasFinishedRefreshing.toggle()
+            refreshCount += 1
         }
         #if os(macOS)
         .toolbarRefresh(onRefresh: { await store.send(.refreshButtonTapped).finish() }) {
-            hasFinishedRefreshing.toggle()
+            refreshCount += 1
         }
         .focusedSceneValue(
             \.uploadToVisibleFolder,
             !store.isSelecting && store.canUploadHere
-                ? UploadToVisibleFolderAction { isFilesPickerPresented = true }
+                ? UploadToVisibleFolderAction { presented = .filesPicker }
                 : nil
         )
         #endif
         .focusedSceneValue(\.browseCreateAvailability, store.createAvailability)
-        .hapticFeedback(.success, trigger: hasFinishedRefreshing) { _, _ in store.phase.errorMessage == nil }
+        .hapticFeedback(.success, trigger: refreshCount) { _, _ in store.phase.errorMessage == nil }
         .hapticFeedback(.error, trigger: store.phase.errorMessage) { _, newValue in newValue != nil }
         .overlay {
             overlayStateContent
@@ -273,14 +268,14 @@ struct BrowseContentView: View {
                             viewModeRaw = (viewMode == .grid ? BrowseViewMode.list : .grid).rawValue
                         }
                     },
-                    onSort: { isSortSheetPresented = true }
+                    onSort: { presented = .sort }
                 )
             }
             .modifier(UploadPickers(
-                isFilesPickerPresented: $isFilesPickerPresented,
-                isPhotosPickerPresented: $isPhotosPickerPresented,
-                isCameraPresented: $isCameraPresented,
-                isCameraDeniedAlertPresented: $isCameraDeniedAlertPresented,
+                isFilesPickerPresented: $presented.isPresenting(.filesPicker),
+                isPhotosPickerPresented: $presented.isPresenting(.photosPicker),
+                isCameraPresented: $presented.isPresenting(.camera),
+                isCameraDeniedAlertPresented: $presented.isPresenting(.cameraDenied),
                 photosSelection: $photosSelection,
                 onDocumentsPicked: { urls in
                     guard !urls.isEmpty else { return }
@@ -312,7 +307,7 @@ struct BrowseContentView: View {
             .selectModeChrome(isSelecting: store.isSelecting)
             .prefersToolbarItemsInVerticalBar()
             .toolbar { BrowseSelectionToolbar(store: store) { shareTarget = $0 } }
-            .modifier(BrowseListSheets(store: store, isSortSheetPresented: $isSortSheetPresented))
+            .modifier(BrowseListSheets(store: store, isSortSheetPresented: $presented.isPresenting(.sort)))
         #if os(macOS)
             .modifier(ArchivePeekPresenter(store: store))
         #endif
@@ -337,12 +332,21 @@ struct BrowseContentView: View {
         #endif
     }
 
+    private enum Presented {
+        case sort
+        case peek
+        case filesPicker
+        case photosPicker
+        case camera
+        case cameraDenied
+    }
+
     private var uploadBindings: UploadPickerBindings {
         UploadPickerBindings(
-            files: $isFilesPickerPresented,
-            photos: $isPhotosPickerPresented,
-            camera: $isCameraPresented,
-            cameraDenied: $isCameraDeniedAlertPresented
+            files: $presented.isPresenting(.filesPicker),
+            photos: $presented.isPresenting(.photosPicker),
+            camera: $presented.isPresenting(.camera),
+            cameraDenied: $presented.isPresenting(.cameraDenied)
         )
     }
 
@@ -387,10 +391,10 @@ struct BrowseContentView: View {
             store: store,
             title: displayTitle,
             shouldKeepClipboard: shouldKeepClipboardAfterCopy,
-            isFilesPickerPresented: $isFilesPickerPresented,
-            isPhotosPickerPresented: $isPhotosPickerPresented,
-            isCameraPresented: $isCameraPresented,
-            isCameraDeniedAlertPresented: $isCameraDeniedAlertPresented
+            isFilesPickerPresented: $presented.isPresenting(.filesPicker),
+            isPhotosPickerPresented: $presented.isPresenting(.photosPicker),
+            isCameraPresented: $presented.isPresenting(.camera),
+            isCameraDeniedAlertPresented: $presented.isPresenting(.cameraDenied)
         )
     }
 }

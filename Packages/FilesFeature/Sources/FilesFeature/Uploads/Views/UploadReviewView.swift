@@ -26,10 +26,15 @@ private enum Constants {
 struct UploadReviewView: View {
     @Bindable var store: StoreOf<UploadReviewFeature>
 
-    @State private var isFilesPickerPresented = false
-    @State private var isPhotosPickerPresented = false
-    @State private var isCameraPresented = false
-    @State private var isCameraDeniedAlertPresented = false
+    @State private var picker: UploadSource?
+
+    private enum UploadSource {
+        case files
+        case photos
+        case camera
+        case cameraDenied
+    }
+
     @State private var photosSelection: [PhotosPickerItem] = []
     @State private var previewSelection: PreviewSelection?
 
@@ -54,10 +59,10 @@ struct UploadReviewView: View {
     private var addMoreButton: some View {
         UploadSourceMenu(
             label: { UploadDashedLabel(title: L10n.Uploads.reviewAddMore) },
-            isFilesPickerPresented: $isFilesPickerPresented,
-            isPhotosPickerPresented: $isPhotosPickerPresented,
-            isCameraPresented: $isCameraPresented,
-            isCameraDeniedAlertPresented: $isCameraDeniedAlertPresented
+            isFilesPickerPresented: $picker.isPresenting(.files),
+            isPhotosPickerPresented: $picker.isPresenting(.photos),
+            isCameraPresented: $picker.isPresenting(.camera),
+            isCameraDeniedAlertPresented: $picker.isPresenting(.cameraDenied)
         )
         .disabled(store.isPreparing)
         .opacity(store.isPreparing ? Constants.disabledOpacity : Constants.enabledOpacity)
@@ -215,7 +220,7 @@ struct UploadReviewView: View {
                 store: store,
                 title: title,
                 isServerConnectionInsecure: isServerConnectionInsecure,
-                onAddFiles: { isFilesPickerPresented = true }
+                onAddFiles: { picker = .files }
             )
         #else
             DSDynamicHeightSheet(maxHeightFraction: Constants.maxHeightFraction) {
@@ -254,10 +259,10 @@ struct UploadReviewView: View {
                 )
             }
             .modifier(UploadPickers(
-                isFilesPickerPresented: $isFilesPickerPresented,
-                isPhotosPickerPresented: $isPhotosPickerPresented,
-                isCameraPresented: $isCameraPresented,
-                isCameraDeniedAlertPresented: $isCameraDeniedAlertPresented,
+                isFilesPickerPresented: $picker.isPresenting(.files),
+                isPhotosPickerPresented: $picker.isPresenting(.photos),
+                isCameraPresented: $picker.isPresenting(.camera),
+                isCameraDeniedAlertPresented: $picker.isPresenting(.cameraDenied),
                 photosSelection: $photosSelection,
                 onDocumentsPicked: { urls in
                     guard !urls.isEmpty else { return }

@@ -22,14 +22,12 @@ struct TipJarPresentation: ViewModifier {
     }
 
     #if os(macOS)
-        @State private var isSheetOwner = false
-        /// Kept past the sheet closing, since the thank you toast follows the purchase.
-        @State private var isToastOwner = false
+        @State private var ownership = TipJarOwnership.elsewhere
     #endif
 
     private var shouldShowSheet: Bool {
         #if os(macOS)
-            isSheetOwner
+            ownership.showsSheet
         #else
             isHost
         #endif
@@ -37,7 +35,7 @@ struct TipJarPresentation: ViewModifier {
 
     private var shouldShowToast: Bool {
         #if os(macOS)
-            isToastOwner
+            ownership.showsToast
         #else
             isHost
         #endif
@@ -65,10 +63,7 @@ struct TipJarPresentation: ViewModifier {
             }
         #if os(macOS)
             .onWindowPromptChange(for: TipJarPresentation.self, of: store.tipJar != nil) { isPending, isOwner in
-                isSheetOwner = isOwner
-                if isPending {
-                    isToastOwner = isOwner
-                }
+                ownership.promptChanged(isPending: isPending, isOwner: isOwner)
             }
         #endif
     }

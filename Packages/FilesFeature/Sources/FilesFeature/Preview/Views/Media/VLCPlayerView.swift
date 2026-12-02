@@ -39,10 +39,15 @@ struct VLCPlayerView: View {
         /// reaches it, while the arrow keys still bubble up to the router.
         @FocusState private var isKeyboardFocused: Bool
     #endif
-    @State private var areControlsVisible = true
-    /// libvlc runs its own HTTP stack, which can't present a TLS client certificate, so a server
-    /// behind mTLS would just drop the stream. Say so up front instead of a generic failure.
-    @State private var isBlockedByClientCertificate = false
+    @State private var stage = PlayerChromeStage.controlsShown
+
+    private var isBlockedByClientCertificate: Bool {
+        stage.isBlockedByClientCertificate
+    }
+
+    private var areControlsVisible: Bool {
+        stage.areControlsVisible
+    }
 
     init(
         item: FileItem,
@@ -146,7 +151,7 @@ struct VLCPlayerView: View {
         chrome
             // Every play start shows the controls, and they stay until a tap hides them.
             .onChange(of: controller.isPlaying) { _, _ in
-                areControlsVisible = true
+                stage.playbackChanged()
             }
         #if os(macOS)
             // Space plays and pauses, as a Mac player does; the arrows keep stepping through the folder.
@@ -162,8 +167,9 @@ struct VLCPlayerView: View {
                     OrientationLock.shared.unlock()
                 }
                 // Checked once here, not in init: SwiftUI rebuilds the struct on every parent update.
-                isBlockedByClientCertificate = !url.isFileURL && ClientIdentityStore.shared.hasCertificate(for: url)
-                guard !isBlockedByClientCertificate else { return }
+                let isBlocked = !url.isFileURL && ClientIdentityStore.shared.hasCertificate(for: url)
+                stage.streamChecked(isBlocked: isBlocked)
+                guard !isBlocked else { return }
                 controller.start(url: url)
             }
             .onDisappear {
@@ -175,7 +181,7 @@ struct VLCPlayerView: View {
     }
 
     private func toggleControls() {
-        areControlsVisible.toggle()
+        stage.toggleControls()
     }
 }
 
