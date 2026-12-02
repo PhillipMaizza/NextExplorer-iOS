@@ -131,6 +131,11 @@ def comment_of(text):
     return code[index:] if index >= 0 else None
 
 
+def code_of(text):
+    """The line without string literals and its trailing comment, so braces in either do not count."""
+    return re.sub(r'"(?:[^"\\]|\\.)*"', '""', text).split("//", 1)[0]
+
+
 def first_preview_line(content):
     for number, text in enumerate(content.splitlines(), start=1):
         if text.lstrip().startswith("#Preview"):
