@@ -37,7 +37,7 @@
             }
             .alert(
                 L10n.EditShare.discardTitle,
-                isPresented: isPresenting(.discardPrompt)
+                isPresented: $presented.isPresenting(.discardPrompt)
             ) {
                 Button(L10n.EditShare.discard, role: .destructive) { path.removeAll() }
                 Button(L10n.EditShare.keepEditing, role: .cancel) {}
@@ -83,17 +83,6 @@
             }
         }
 
-        private func isPresenting(_ kind: Presented) -> Binding<Bool> {
-            Binding(
-                get: { presented == kind },
-                set: { isShown in
-                    if !isShown, presented == kind {
-                        presented = nil
-                    }
-                }
-            )
-        }
-
         private func hasUnsavedChanges(in category: SettingsCategory) -> Bool {
             category.adminPane.map(store.state.hasUnsavedChanges(in:)) ?? false
         }
@@ -118,7 +107,7 @@
             } content: {
                 SettingsPaneBody(store: store, category: category) { presented = .licenses }
             }
-            .navigationDestination(isPresented: isPresenting(.licenses)) { LicensesView() }
+            .navigationDestination(isPresented: $presented.isPresenting(.licenses)) { LicensesView() }
             .navigationDestination(item: $store.scope(state: \.offlineManage, action: \.offlineManage)) { manageStore in
                 MacOfflineManagePane(store: manageStore)
             }
