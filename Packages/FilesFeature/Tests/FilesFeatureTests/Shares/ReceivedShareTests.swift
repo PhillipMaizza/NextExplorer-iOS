@@ -179,11 +179,11 @@ struct ReceivedShareBrowseTests: MainTabTestSupport {
 
     @Test("Go to Folder with a share path opens it under Shared")
     func goToFolderWithASharePathOpensUnderShared() async {
-        let store = makeStore(makeState { $0.isGoToFolderPresented = true })
+        let store = makeStore(makeState { $0.macPrompt = .goToFolder })
 
         await store.send(.goToFolderRequested(Fixture.shareRoot)) {
             $0.selectedTab = .shared
-            $0.isGoToFolderPresented = false
+            $0.macPrompt = nil
         }
         await store.receive(\.sharedBrowse.navigateToDirectory) {
             $0.sharedBrowse.path[id: 0] = BrowseFeature.State(

@@ -7,6 +7,13 @@ import ShareUploads
 
 @Reducer
 public struct MainTabFeature {
+    /// The Mac window prompt on screen: the Go to Folder dialog or the search panel (⌘K), never both.
+    @Reducer
+    public enum MacPrompt {
+        case goToFolder
+        case spotlight(SpotlightFeature)
+    }
+
     public enum Tab: Equatable, Hashable, Sendable {
         /// `trash` is a sidebar section on iPad and the Mac; a phone reaches the trash from the Browse root.
         case browse, favorites, shared, downloads, settings, trash
@@ -23,10 +30,7 @@ public struct MainTabFeature {
     @ObservableState
     public struct State: Equatable {
         public var selectedTab: Tab = .browse
-        /// The Mac Go to Folder dialog is open.
-        public var isGoToFolderPresented = false
-        /// The Mac search panel (⌘K), while it is open.
-        @Presents public var spotlight: SpotlightFeature.State?
+        @Presents public var macPrompt: MacPrompt.State?
         /// Folders opened in Browse this session, newest first, for the Mac's Go ▸ Recent
         /// Folders and Dock menu. Session state, so it never outlives a sign out or an account
         /// switch.
@@ -143,7 +147,7 @@ public struct MainTabFeature {
         case spotlightToggled
         /// Opens the panel, or leaves it open; the toolbar icons send it so a repeated tap never closes it.
         case spotlightOpened
-        case spotlight(PresentationAction<SpotlightFeature.Action>)
+        case macPrompt(PresentationAction<MacPrompt.Action>)
         case recentFoldersCleared
         /// Sent when the scene becomes active again after being backgrounded: `BrowseTabFeature`
         /// refetches the current folder and every pushed subfolder, since `BrowseFeature.onAppear`
@@ -340,15 +344,17 @@ public struct MainTabFeature {
                     return Self.closeInspector(state)
 
                 case .goToFolderPrompted:
-                    state.isGoToFolderPresented = true
+                    state.macPrompt = .goToFolder
                     return .none
 
                 case .goToFolderDismissed:
-                    state.isGoToFolderPresented = false
+                    if state.macPrompt == .goToFolder {
+                        state.macPrompt = nil
+                    }
                     return .none
 
                 case let .goToFolderRequested(rawPath):
-                    state.isGoToFolderPresented = false
+                    state.macPrompt = nil
                     guard let path = Self.goToFolderPath(rawPath) else { return .none }
                     guard ReceivedShareSpace.shareRoot(of: path) == nil else {
                         return Self.open(path, title: (path as NSString).lastPathComponent, in: &state)
@@ -356,21 +362,21 @@ public struct MainTabFeature {
                     state.selectedTab = .browse
                     return .send(.browse(.goToPath(path)))
 
-                case .spotlightToggled where state.spotlight != nil:
-                    state.spotlight = nil
+                case .spotlightToggled where state.macPrompt?.is(\.spotlight) == true:
+                    state.macPrompt = nil
                     return .none
 
                 case .spotlightToggled, .spotlightOpened:
-                    if state.spotlight == nil {
-                        state.spotlight = SpotlightFeature.State(
+                    if state.macPrompt?.is(\.spotlight) != true {
+                        state.macPrompt = .spotlight(SpotlightFeature.State(
                             serverURL: state.browse.root.serverURL,
                             basePath: state.selectedTab == .browse ? state.browse.currentDirectoryPath : ""
-                        )
+                        ))
                     }
                     return .none
 
-                case let .spotlight(.presented(.delegate(.openResult(result)))):
-                    state.spotlight = nil
+                case let .macPrompt(.presented(.spotlight(.delegate(.openResult(result))))):
+                    state.macPrompt = nil
                     state.selectedTab = .browse
                     return .send(.browse(.navigateToItem(
                         folder: result.isDirectory ? result.id : result.path,
@@ -378,11 +384,11 @@ public struct MainTabFeature {
                         revealing: result.isDirectory ? nil : result.id
                     )))
 
-                case .spotlight(.presented(.delegate(.closed))):
-                    state.spotlight = nil
+                case .macPrompt(.presented(.spotlight(.delegate(.closed)))):
+                    state.macPrompt = nil
                     return .none
 
-                case .spotlight:
+                case .macPrompt:
                     return .none
 
                 case .enclosingFolderRequested:
@@ -731,9 +737,7 @@ public struct MainTabFeature {
                 }
             #endif
         }
-        .ifLet(\.$spotlight, action: \.spotlight) {
-            SpotlightFeature()
-        }
+        .ifLet(\.$macPrompt, action: \.macPrompt)
         .onChange(of: \.selectedTab) { _, tab in
             Reduce { state, _ in
                 // However Offline was reached (a tap, a menu, a toast), its new files are now seen.
@@ -905,3 +909,6 @@ extension MainTabFeature.State {
         }
     }
 }
+
+extension MainTabFeature.MacPrompt.State: Equatable {}
+extension MainTabFeature.MacPrompt.Action: Sendable {}

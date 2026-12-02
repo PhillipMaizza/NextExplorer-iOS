@@ -90,11 +90,14 @@
             .overlay(alignment: .bottomLeading) { accountPanel }
             .macPeekHosting()
             .overlay {
-                if let spotlightStore = store.scope(state: \.spotlight, action: \.spotlight.presented) {
+                if let spotlightStore = store.scope(
+                    state: \.macPrompt?.spotlight,
+                    action: \.macPrompt.presented.spotlight
+                ) {
                     SpotlightView(store: spotlightStore)
                 }
             }
-            .animation(DSMotion.stateFade, value: store.spotlight != nil)
+            .animation(DSMotion.stateFade, value: store.macPrompt?.is(\.spotlight) == true)
             .focusedSceneValue(\.toggleMacSidebar, ToggleSidebarAction(perform: toggleSidebar))
         }
 

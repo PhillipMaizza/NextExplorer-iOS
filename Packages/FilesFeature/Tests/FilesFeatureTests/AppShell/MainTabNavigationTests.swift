@@ -53,10 +53,10 @@ struct MainTabNavigationTests: MainTabTestSupport {
         }
 
         await store.send(.goToFolderPrompted) {
-            $0.isGoToFolderPresented = true
+            $0.macPrompt = .goToFolder
         }
         await store.send(.goToFolderRequested(" /Documents/Reports/ ")) {
-            $0.isGoToFolderPresented = false
+            $0.macPrompt = nil
             $0.selectedTab = .browse
         }
         await store.receive(\.browse.goToPath)
@@ -155,20 +155,36 @@ struct MainTabNavigationTests: MainTabTestSupport {
     func aBlankGoToFolderPathDoesNothing() async {
         let store = makeStore(makeState {
             $0.selectedTab = .settings
-            $0.isGoToFolderPresented = true
+            $0.macPrompt = .goToFolder
         })
 
         await store.send(.goToFolderRequested(" / ")) {
-            $0.isGoToFolderPresented = false
+            $0.macPrompt = nil
         }
     }
 
     @Test("Dismissing Go to Folder closes the dialog")
     func goToFolderDismissedClosesTheDialog() async {
-        let store = makeStore(makeState { $0.isGoToFolderPresented = true })
+        let store = makeStore(makeState { $0.macPrompt = .goToFolder })
 
         await store.send(.goToFolderDismissed) {
-            $0.isGoToFolderPresented = false
+            $0.macPrompt = nil
+        }
+    }
+
+    @Test("The search panel replaces Go to Folder, and the replaced dialog's late dismissal leaves the panel open")
+    func searchPanelReplacesGoToFolder() async {
+        let store = makeStore(makeState {
+            $0.selectedTab = .settings
+            $0.macPrompt = .goToFolder
+        })
+
+        await store.send(.spotlightOpened) {
+            $0.macPrompt = .spotlight(SpotlightFeature.State(serverURL: $0.browse.root.serverURL, basePath: ""))
+        }
+        await store.send(.goToFolderDismissed)
+        await store.send(.goToFolderPrompted) {
+            $0.macPrompt = .goToFolder
         }
     }
 

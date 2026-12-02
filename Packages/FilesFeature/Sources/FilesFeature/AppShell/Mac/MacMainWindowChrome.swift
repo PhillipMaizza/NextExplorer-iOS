@@ -25,7 +25,7 @@
         }
 
         private var isGoToFolderPresented: Binding<Bool> {
-            Binding(get: { store.isGoToFolderPresented }, set: {
+            Binding(get: { store.macPrompt == .goToFolder }, set: {
                 if !$0 {
                     store.send(.goToFolderDismissed)
                 }

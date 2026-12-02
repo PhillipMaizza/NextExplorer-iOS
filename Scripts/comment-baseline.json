@@ -350,7 +350,7 @@
  "Packages/FilesFeature/Sources/FilesFeature/AppShell/Mac/MacMainWindowChrome.swift": 5,
  "Packages/FilesFeature/Sources/FilesFeature/AppShell/Mac/MacTabDetail.swift": 5,
  "Packages/FilesFeature/Sources/FilesFeature/AppShell/Mac/MacTransferActivity.swift": 8,
- "Packages/FilesFeature/Sources/FilesFeature/AppShell/Reducers/MainTabFeature.swift": 81,
+ "Packages/FilesFeature/Sources/FilesFeature/AppShell/Reducers/MainTabFeature.swift": 80,
  "Packages/FilesFeature/Sources/FilesFeature/AppShell/Support/SplitViewDetailEnvironment.swift": 2,
  "Packages/FilesFeature/Sources/FilesFeature/AppShell/Views/MainTabBarLabel.swift": 3,
  "Packages/FilesFeature/Sources/FilesFeature/AppShell/Views/MainTabSidebar.swift": 4,
