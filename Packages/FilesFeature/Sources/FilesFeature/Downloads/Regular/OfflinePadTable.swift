@@ -39,6 +39,7 @@
                 isAscending: store.sortDirection == .ascending,
                 onSort: sort,
                 selectedIDs: store.isSelecting ? Set(rows.filter(isSelected).map(\.id)) : nil,
+                inspectedID: store.inspectedRowID,
                 onOpen: open
             ) { column, row in
                 OfflineCell(
@@ -119,6 +120,10 @@
         }
 
         private func open(_ row: OfflineTableRow) {
+            if !store.isSelecting, let inspected = store.inspectedRowID, inspected != row.id {
+                store.send(.tableSelectionChanged([row.id]))
+                return
+            }
             switch (row, store.isSelecting) {
             case let (.pinned(usage), true): store.send(.pinnedSelectionToggled(path: usage.root.path))
             case let (.saved(download), true): store.send(.itemSelectionToggled(download.id))

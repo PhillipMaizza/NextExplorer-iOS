@@ -107,7 +107,7 @@
                         isFilesPickerPresented: $isFilesPickerPresented
                     ) { fileActions($0) }
                 },
-                renamingItemID: store.shouldRenameInTable ? store.renameSheetItem?.id : nil,
+                renamingItemID: store.renameSurface == .table ? store.renameSheetItem?.id : nil,
                 onRenameCommit: { store.send(.renameConfirmed($0)) },
                 onRenameCancel: { store.send(.renameCancelled) },
                 personalSpace: store.shouldShowPersonalSpace ? .personalSpaceRow : nil,

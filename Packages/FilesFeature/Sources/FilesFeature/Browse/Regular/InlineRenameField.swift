@@ -6,8 +6,14 @@ import SwiftUI
 /// The name cell while renaming: Return or clicking away commits, Esc cancels. An unchanged
 /// or empty name cancels; an invalid one goes on so the screen can say why it was refused.
 struct InlineRenameField: View {
+    enum Placement {
+        case tableCell
+        case inspectorTitle
+    }
+
     let originalName: String
     let isDirectory: Bool
+    let placement: Placement
     let onCommit: (String) -> Void
     let onCancel: () -> Void
 
@@ -25,11 +31,13 @@ struct InlineRenameField: View {
     init(
         originalName: String,
         isDirectory: Bool,
+        placement: Placement = .tableCell,
         onCommit: @escaping (String) -> Void,
         onCancel: @escaping () -> Void
     ) {
         self.originalName = originalName
         self.isDirectory = isDirectory
+        self.placement = placement
         self.onCommit = onCommit
         self.onCancel = onCancel
         let showsExtension = UserDefaults.standard
@@ -46,11 +54,7 @@ struct InlineRenameField: View {
     }
 
     var body: some View {
-        TextField(L10n.Browse.renameNamePlaceholder, text: $name, selection: $selection)
-            .labelsHidden()
-            .textFieldStyle(.plain)
-            .padding(.horizontal, .space8)
-            .macFieldChrome(isFocused: isFocused, size: .compact)
+        chromedField
             .focused($isFocused)
             .onAppear {
                 appearedAt = Date()
@@ -72,6 +76,25 @@ struct InlineRenameField: View {
                     finish(commit: true)
                 }
             }
+    }
+
+    @ViewBuilder
+    private var chromedField: some View {
+        let field = TextField(L10n.Browse.renameNamePlaceholder, text: $name, selection: $selection)
+            .labelsHidden()
+            .textFieldStyle(.plain)
+        switch placement {
+        case .tableCell:
+            field
+                .padding(.horizontal, .space8)
+                .macFieldChrome(isFocused: isFocused, size: .compact)
+        case .inspectorTitle:
+            field
+                .type(.headline4)
+                .padding(.horizontal, .space4)
+                .macFieldChrome(isFocused: isFocused, size: .flexible)
+                .padding(.horizontal, -.space4)
+        }
     }
 
     private var stemRange: Range<String.Index> {
@@ -97,4 +120,16 @@ struct InlineRenameField: View {
     InlineRenameField(originalName: "report.pdf", isDirectory: false, onCommit: { _ in }, onCancel: {})
         .padding(.space16)
         .previewCanvasWidth(.control)
+}
+
+#Preview("Renaming, inspector title") {
+    InlineRenameField(
+        originalName: "report.pdf",
+        isDirectory: false,
+        placement: .inspectorTitle,
+        onCommit: { _ in },
+        onCancel: {}
+    )
+    .padding(.space16)
+    .previewCanvasWidth(.control)
 }

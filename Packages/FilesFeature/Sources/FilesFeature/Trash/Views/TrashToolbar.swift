@@ -23,9 +23,8 @@ struct TrashToolbar: ToolbarContent {
         selectSortToolbar(
             isSelecting: store.isSelecting,
             isAllSelected: store.isAllSelected,
-            isSelectAvailable: !store.items.isEmpty && !store.isBusy,
+            menuItems: store.items.isEmpty ? [] : store.isBusy ? .sort : [.select, .sort],
             isGridView: false,
-            isViewModeAvailable: false,
             onSelectModeToggled: { store.send(.selectModeToggled) },
             onSelectAllToggled: { store.send(.selectAllTapped) },
             onCancel: { store.send(.selectModeToggled) },

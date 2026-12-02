@@ -9,6 +9,7 @@ private enum Metrics {
     static let anyoneTint = Color.categoricalPalette[0]
     static let anyoneIconSize: CGFloat = .size36
     static let valueMinimumScale: CGFloat = 0.8
+    static let valueLineLimit = 2
     static let anyoneTintOpacity: Double = .opacityWash
 }
 
@@ -54,9 +55,10 @@ struct ShareStatTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: .space2) {
             Text(value)
-                .type(.headline4)
-                .lineLimit(1)
+                .type(.label3)
+                .lineLimit(Metrics.valueLineLimit)
                 .minimumScaleFactor(Metrics.valueMinimumScale)
+                .fixedSize(horizontal: false, vertical: true)
             Text(label)
                 .type(.caption(.regular), style: .secondary)
                 .fixedSize(horizontal: false, vertical: true)

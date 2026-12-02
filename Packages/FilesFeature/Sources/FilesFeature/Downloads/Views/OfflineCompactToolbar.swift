@@ -6,9 +6,10 @@
 
     struct OfflineCompactToolbar: ToolbarContent {
         let store: StoreOf<OfflineTabFeature>
-        let isSelectAvailable: Bool
+        let hasItems: Bool
         let pinnedPaths: [String]
         let isGridView: Bool
+        let onSort: () -> Void
         let onToggleViewMode: () -> Void
 
         private var isAllSelected: Bool {
@@ -19,7 +20,7 @@
             selectSortToolbar(
                 isSelecting: store.isSelecting,
                 isAllSelected: isAllSelected,
-                isSelectAvailable: isSelectAvailable,
+                menuItems: hasItems ? [.select, .sort, .viewMode] : [],
                 isGridView: isGridView,
                 onSelectModeToggled: { store.send(.selectModeToggled) },
                 onSelectAllToggled: {
@@ -28,20 +29,19 @@
                 onCancel: { store.send(.selectModeToggled) },
                 onToggleViewMode: onToggleViewMode
             ) {
-                OfflineSortButton(store: store)
+                Button(action: onSort) {
+                    Label { Text(L10n.Common.sort) } icon: { IconKit.sort }
+                }
             }
         }
     }
 
-    private struct OfflineSortButton: View {
+    struct OfflineSortSheet: ViewModifier {
         let store: StoreOf<OfflineTabFeature>
-        @State private var isPresented = false
+        @Binding var isPresented: Bool
 
-        var body: some View {
-            Button { isPresented = true } label: {
-                Label { Text(L10n.Common.sort) } icon: { IconKit.sort }
-            }
-            .dsSheet(isPresented: $isPresented) {
+        func body(content: Content) -> some View {
+            content.dsSheet(isPresented: $isPresented) {
                 SortSheet(
                     options: OfflineTabFeature.SortOption.allCases,
                     directions: BrowseFeature.SortDirection.allCases,
@@ -57,5 +57,34 @@
                 )
             }
         }
+    }
+
+    private struct OfflineCompactToolbarPreview: View {
+        let isGridView: Bool
+
+        var body: some View {
+            NavigationStack {
+                Color.clear
+                    .toolbar {
+                        OfflineCompactToolbar(
+                            store: Store(initialState: OfflineTabFeature.State()) { OfflineTabFeature() },
+                            hasItems: true,
+                            pinnedPaths: [],
+                            isGridView: isGridView,
+                            onSort: {},
+                            onToggleViewMode: {}
+                        )
+                    }
+            }
+        }
+    }
+
+    #Preview("List") {
+        OfflineCompactToolbarPreview(isGridView: false)
+    }
+
+    #Preview("Grid, dark") {
+        OfflineCompactToolbarPreview(isGridView: true)
+            .preferredColorScheme(.dark)
     }
 #endif

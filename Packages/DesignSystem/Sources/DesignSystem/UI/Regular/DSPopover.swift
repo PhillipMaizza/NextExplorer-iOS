@@ -5,12 +5,14 @@ public extension View {
         isPresented: Binding<Bool>,
         attachmentAnchor: PopoverAttachmentAnchor = .rect(.bounds),
         arrowEdge: Edge = .bottom,
+        toolbarItemID: String? = nil,
         @ViewBuilder content: @escaping () -> some View
     ) -> some View {
         modifier(DSPopoverModifier(
             isPresented: isPresented,
             attachmentAnchor: attachmentAnchor,
             arrowEdge: arrowEdge,
+            toolbarItemID: toolbarItemID,
             popover: content
         ))
     }
@@ -20,12 +22,18 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
     @Binding var isPresented: Bool
     let attachmentAnchor: PopoverAttachmentAnchor
     let arrowEdge: Edge
+    let toolbarItemID: String?
     let popover: () -> Popover
 
     #if os(iOS)
         @Environment(\.isInDSPopoverPanel) private var isInPanel
         @State private var anchor = CGRect.zero
         @State private var isCoverShown = false
+        @Environment(\.colorScheme) private var colorScheme
+        @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+        @Environment(\.layoutDirection) private var layoutDirection
+        @Environment(\.locale) private var locale
+        @Environment(\.isRegularLayout) private var isRegularLayout
     #endif
 
     func body(content: Content) -> some View {
@@ -44,16 +52,22 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
             } else {
                 content
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { anchor = $0 }
-                    .fullScreenCover(isPresented: $isCoverShown) {
-                        DSPopoverLayer(
-                            anchor: anchor,
-                            alignment: alignment,
-                            isPresented: isPresented,
-                            onDismiss: { isPresented = false },
-                            onHidden: { setCover(false) },
-                            content: popover
-                        )
-                        .presentationBackground(.clear)
+                    .background {
+                        OverFullScreenCover(isPresented: isCoverShown, toolbarItemID: toolbarItemID) { toolbarFrame in
+                            DSPopoverLayer(
+                                anchor: toolbarFrame ?? anchor,
+                                alignment: alignment,
+                                isPresented: isPresented,
+                                onDismiss: { isPresented = false },
+                                onHidden: { setCover(false) },
+                                content: popover
+                            )
+                            .environment(\.colorScheme, colorScheme)
+                            .environment(\.dynamicTypeSize, dynamicTypeSize)
+                            .environment(\.layoutDirection, layoutDirection)
+                            .environment(\.locale, locale)
+                            .environment(\.isRegularLayout, isRegularLayout)
+                        }
                     }
                     .onChange(of: isPresented, initial: true) { _, presented in
                         if presented {
@@ -100,6 +114,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
 
     extension EnvironmentValues {
         @Entry var isInDSPopoverPanel = false
+        @Entry var closeDSPopover: (@MainActor (_ then: @escaping () -> Void) -> Void)?
     }
 
     private struct DSPopoverLayer<Content: View>: View {
@@ -111,6 +126,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
         @ViewBuilder let content: () -> Content
 
         @State private var isPanelShown = false
+        @Environment(\.closeDSPopover) private var closeHost
 
         var body: some View {
             GeometryReader { proxy in
@@ -134,6 +150,10 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
             .ignoresSafeArea()
             .onEscape(perform: onDismiss)
             .accessibilityAction(.escape, onDismiss)
+            .onDisappear {
+                onDismiss()
+                onHidden()
+            }
             .onChange(of: isPresented, initial: true) { _, presented in
                 withAnimation(DSMotion.stateFade) { isPanelShown = presented }
             }
@@ -155,6 +175,151 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
                     y: Metrics.shadowY
                 )
                 .environment(\.isInDSPopoverPanel, true)
+                .environment(\.closeDSPopover, close)
+        }
+
+        private func close(then action: @escaping () -> Void) {
+            onDismiss()
+            onHidden()
+            if let closeHost {
+                closeHost(action)
+            } else {
+                action()
+            }
+        }
+    }
+
+    private struct OverFullScreenCover<Cover: View>: UIViewRepresentable {
+        let isPresented: Bool
+        let toolbarItemID: String?
+        @ViewBuilder let cover: (CGRect?) -> Cover
+
+        func makeUIView(context _: Context) -> UIView {
+            let view = UIView()
+            view.isUserInteractionEnabled = false
+            return view
+        }
+
+        func updateUIView(_ view: UIView, context: Context) {
+            context.coordinator.update(from: view, isPresented: isPresented, toolbarItemID: toolbarItemID, cover: cover)
+        }
+
+        func makeCoordinator() -> Coordinator {
+            Coordinator()
+        }
+
+        static func dismantleUIView(_: UIView, coordinator: Coordinator) {
+            coordinator.close()
+        }
+
+        @MainActor
+        final class Coordinator {
+            private enum Phase {
+                case hidden
+                case shown(UIHostingController<ClosableCover<Cover>>)
+                case closing
+            }
+
+            private var phase = Phase.hidden
+            private var toolbarFrame: CGRect?
+            private var pendingAction: (() -> Void)?
+
+            func update(
+                from view: UIView,
+                isPresented: Bool,
+                toolbarItemID: String?,
+                cover: (CGRect?) -> Cover
+            ) {
+                guard isPresented else {
+                    close()
+                    return
+                }
+                switch phase {
+                case .closing:
+                    return
+                case let .shown(host) where host.presentingViewController != nil:
+                    host.rootView = closable(cover(toolbarFrame))
+                    return
+                case .shown, .hidden:
+                    break
+                }
+                guard let window = view.window ?? ActiveWindowScene.current?.keyWindow,
+                      var presenter = window.rootViewController
+                else {
+                    return
+                }
+                toolbarFrame = view.window == nil
+                    ? toolbarItemID.flatMap { Self.frame(ofBarItem: $0, in: window) }
+                    : nil
+                while let next = presenter.presentedViewController, !next.isBeingDismissed {
+                    presenter = next
+                }
+                let host = UIHostingController(rootView: closable(cover(toolbarFrame)))
+                host.modalPresentationStyle = .overFullScreen
+                host.view.backgroundColor = .clear
+                presenter.present(host, animated: false)
+                phase = .shown(host)
+            }
+
+            func close() {
+                if case let .shown(host) = phase {
+                    host.dismiss(animated: false)
+                }
+                phase = .hidden
+            }
+
+            private func close(then action: @escaping () -> Void) {
+                guard case let .shown(host) = phase else {
+                    action()
+                    return
+                }
+                phase = .closing
+                pendingAction = action
+                host.dismiss(animated: false) { [weak self] in self?.runPendingAction() }
+            }
+
+            private func runPendingAction() {
+                let action = pendingAction
+                pendingAction = nil
+                action?()
+            }
+
+            private func closable(_ cover: Cover) -> ClosableCover<Cover> {
+                ClosableCover(cover: cover) { [weak self] action in
+                    guard let self else { return action() }
+                    close(then: action)
+                }
+            }
+
+            private static func frame(ofBarItem id: String, in window: UIWindow) -> CGRect? {
+                navigationBars(in: window)
+                    .flatMap { $0.items ?? [] }
+                    .flatMap(barItems)
+                    .first { $0.accessibilityIdentifier == id }?
+                    .frame(in: window)
+            }
+
+            private static func barItems(of item: UINavigationItem) -> [UIBarButtonItem] {
+                let groups = item.leadingItemGroups + item.centerItemGroups + item.trailingItemGroups
+                return (item.leftBarButtonItems ?? []) + (item.rightBarButtonItems ?? [])
+                    + groups.flatMap(\.barButtonItems)
+            }
+
+            private static func navigationBars(in view: UIView) -> [UINavigationBar] {
+                if let bar = view as? UINavigationBar {
+                    return [bar]
+                }
+                return view.subviews.flatMap { navigationBars(in: $0) }
+            }
+        }
+    }
+
+    private struct ClosableCover<Cover: View>: View {
+        let cover: Cover
+        let close: @MainActor (_ then: @escaping () -> Void) -> Void
+
+        var body: some View {
+            cover.environment(\.closeDSPopover, close)
         }
     }
 

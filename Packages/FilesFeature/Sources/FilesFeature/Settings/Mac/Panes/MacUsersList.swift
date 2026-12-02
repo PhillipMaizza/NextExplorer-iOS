@@ -101,6 +101,11 @@ private struct MacUserListRow: View {
                 if user.isAdmin {
                     DSChip.admin(size: .regular)
                 }
+                #if os(iOS)
+                    IconKit.chevronRight
+                        .foregroundStyle(Color.macChromeSecondary)
+                        .accessibilityHidden(true)
+                #endif
             }
             .foregroundStyle(Color.macChromeText)
             .padding(.horizontal, .space12)

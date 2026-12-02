@@ -101,7 +101,7 @@ extension BrowseFeature {
 
         case let .renameResponse(.failure(error)):
             state.isPerformingFileAction = false
-            if state.shouldRenameInTable {
+            if state.renameSurface != .sheet {
                 state.renameSheetItem = nil
             }
             state.fileActionErrorMessage = error.userMessage

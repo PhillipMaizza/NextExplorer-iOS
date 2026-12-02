@@ -32,6 +32,7 @@ struct FileInspector<More: View>: View {
     var shouldShowThumbnails = true
     var showsMore = false
     var title: String?
+    var rename: InspectorRename?
     var folderTitle: String?
     var canSaveVersionCopy = true
     var versions: VersionsModel?
@@ -64,6 +65,7 @@ struct FileInspector<More: View>: View {
                     badge: pictureBadge,
                     shouldShowThumbnails: shouldShowThumbnails,
                     title: title,
+                    rename: rename,
                     onClose: onClose
                 )
                 InspectorQuickActions(actions: quickActions, showsMore: showsMore, more: more)
@@ -324,6 +326,12 @@ struct BrowseInspector<More: View>: ViewModifier {
             showsMore: (screen.items[id: item.id] != nil || item.id == screen.directoryPath)
                 && !screen.state.inspectorMoreRows(for: item).isEmpty,
             title: item.id == screen.directoryPath ? screen.title : nil,
+            rename: screen.renameSurface == .inspector
+                ? InspectorRename(
+                    onCommit: { screen.send(.renameConfirmed($0)) },
+                    onCancel: { screen.send(.renameCancelled) }
+                )
+                : nil,
             folderTitle: InspectorLocation.folderTitle(of: item, on: screen.state),
             canSaveVersionCopy: screen.canCreateFileHere,
             versions: versions,

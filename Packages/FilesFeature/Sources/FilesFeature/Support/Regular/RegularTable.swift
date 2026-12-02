@@ -93,6 +93,7 @@ enum RegularTableMetrics {
         var onSort: (Column) -> Void = { _ in }
         var onMove: ((IndexSet, Int) -> Void)?
         var selectedIDs: Set<Item.ID>?
+        var inspectedID: Item.ID?
         let onOpen: (Item) -> Void
         @ViewBuilder let cell: (Column, Item) -> Cell
         @ViewBuilder let menu: (Item) -> Menu
@@ -127,7 +128,7 @@ enum RegularTableMetrics {
                         .padding(.horizontal, Metrics.rowInset)
                         .contentShape(Metrics.rowShape)
                     }
-                    .buttonStyle(RegularTableRowStyle())
+                    .buttonStyle(RegularTableRowStyle(isInspected: item.id == inspectedID))
                     .contextMenu { menu(item).labelStyle(.titleAndIcon) }
                     .swipeActions(edge: .trailing) { swipeActions(item) }
                     .listRowInsets(EdgeInsets())
@@ -215,13 +216,19 @@ enum RegularTableMetrics {
     }
 
     private struct RegularTableRowStyle: ButtonStyle {
+        let isInspected: Bool
+
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
                 .foregroundStyle(Color.macChromeText)
-                .background(
-                    Metrics.rowShape
-                        .fill(configuration.isPressed ? Color.macRow : .clear)
-                )
+                .background(Metrics.rowShape.fill(fill(isPressed: configuration.isPressed)))
+        }
+
+        private func fill(isPressed: Bool) -> Color {
+            if isInspected {
+                return .macSelection
+            }
+            return isPressed ? .macRow : .clear
         }
     }
 

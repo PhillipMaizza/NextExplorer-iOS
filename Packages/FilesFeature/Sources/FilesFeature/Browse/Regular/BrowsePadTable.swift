@@ -30,6 +30,7 @@
                 isAscending: store.sortDirection == .ascending,
                 onSort: sort,
                 selectedIDs: store.isSelecting ? store.selectedItemIDs : nil,
+                inspectedID: store.infoItem?.id,
                 onOpen: open
             ) { column, item in
                 Group {
@@ -86,6 +87,8 @@
                 store.send(.itemSelectionToggled(item.id))
             } else if isPersonalSpace(item) {
                 store.send(.personalSpaceTapped)
+            } else if store.isInspectorOpen, store.infoItem?.id != item.id {
+                store.send(.infoTapped(item))
             } else {
                 onOpen(item)
             }

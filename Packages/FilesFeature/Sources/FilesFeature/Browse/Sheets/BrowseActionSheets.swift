@@ -185,7 +185,7 @@ struct BrowseActionSheets: ViewModifier {
     /// so `renameSheetItem` clears. The reducer also nils it itself on a completed rename.
     private var renameBinding: Binding<FileItem?> {
         Binding(
-            get: { isFrontmost && !(store.shouldRenameInTable && !isInPreview) ? store.renameSheetItem : nil },
+            get: { isFrontmost && (isInPreview || isRenameSheetSurface) ? store.renameSheetItem : nil },
             set: {
                 if $0 == nil {
                     store.send(.renameCancelled)
@@ -238,6 +238,14 @@ struct BrowseActionSheets: ViewModifier {
             get: { store.transferConflict != nil && !isDestinationPickerOnScreen && isFrontmost },
             set: { _ in }
         )
+    }
+
+    private var isRenameSheetSurface: Bool {
+        switch store.renameSurface {
+        case .sheet: true
+        case .table: false
+        case .inspector: !isRegularLayout
+        }
     }
 
     private var isInfoSheetSurface: Bool {

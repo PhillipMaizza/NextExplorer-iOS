@@ -86,7 +86,11 @@ struct SharedTableCell: View {
                 isExpired: !model.isLoading && model.isExpired(row)
             )
         case .audience:
-            SharedAudienceBadgeRow(badges: model.badges(for: row), ringColor: Color.backgroundPrimary)
+            SharedAudienceBadgeRow(
+                badges: model.badges(for: row),
+                ringColor: Color.backgroundPrimary,
+                linkFill: Color.macSegment
+            )
         case .sharer:
             SharedSharerCell(name: row.sharer)
         case .expires:

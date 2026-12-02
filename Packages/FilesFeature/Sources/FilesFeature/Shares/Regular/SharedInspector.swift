@@ -76,9 +76,11 @@ struct SharedInspector: View {
             }
             .padding(InspectorMetrics.padding)
             .background {
-                Color.clear
-                    .contentShape(Rectangle())
-                    .onTapGesture { store.send(.labelEditEnded) }
+                if store.editPopover == .label {
+                    Color.clear
+                        .contentShape(Rectangle())
+                        .onTapGesture { store.send(.labelEditEnded) }
+                }
             }
         }
         .scrollIndicators(.never)

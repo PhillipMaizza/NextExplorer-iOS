@@ -8,6 +8,11 @@ private enum Metrics {
     static let iconSize: CGFloat = .size72
 }
 
+struct InspectorRename {
+    let onCommit: (String) -> Void
+    let onCancel: () -> Void
+}
+
 struct InspectorHeader: View {
     let item: FileItem
     let subtitle: String
@@ -16,6 +21,7 @@ struct InspectorHeader: View {
     var shouldShowThumbnails = true
     var localFile: URL?
     var title: String?
+    var rename: InspectorRename?
     let onClose: () -> Void
 
     private var previewKind: InspectorPreview.Kind? {
@@ -78,10 +84,20 @@ struct InspectorHeader: View {
 
     private var titles: some View {
         VStack(alignment: .leading, spacing: .space4) {
-            Text(title ?? PersonalSpace.displayName(forSegment: item.name, isFirstSegment: item.path.isEmpty))
-                .type(.headline4)
-                .lineLimit(3)
-                .macTextSelection()
+            if let rename {
+                InlineRenameField(
+                    originalName: item.name,
+                    isDirectory: item.isDirectory,
+                    placement: .inspectorTitle,
+                    onCommit: rename.onCommit,
+                    onCancel: rename.onCancel
+                )
+            } else {
+                Text(title ?? PersonalSpace.displayName(forSegment: item.name, isFirstSegment: item.path.isEmpty))
+                    .type(.headline4)
+                    .lineLimit(3)
+                    .macTextSelection()
+            }
             Text(subtitle)
                 .type(.body3(.regular), style: .secondary)
                 .lineLimit(2)
@@ -140,6 +156,18 @@ private enum PreviewFixture {
         subtitle: "JPG · 2.4 MB",
         serverURL: PreviewFixture.serverURL,
         badge: "4000 × 6000"
+    ) {}
+        .padding(InspectorMetrics.padding)
+        .frame(width: InspectorMetrics.width)
+        .background(Color.macCard)
+}
+
+#Preview("Renaming") {
+    InspectorHeader(
+        item: PreviewFixture.file,
+        subtitle: "ZIP · 2.4 MB",
+        serverURL: PreviewFixture.serverURL,
+        rename: InspectorRename(onCommit: { _ in }, onCancel: {})
     ) {}
         .padding(InspectorMetrics.padding)
         .frame(width: InspectorMetrics.width)

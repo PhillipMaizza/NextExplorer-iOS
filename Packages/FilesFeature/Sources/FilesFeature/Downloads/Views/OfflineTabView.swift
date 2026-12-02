@@ -35,6 +35,7 @@ struct OfflineTabView: View {
     @AppStorage(AppStorageKeys.browseViewMode) private var viewModeRaw = FileListViewMode.list.rawValue
 
     @State private var previewedDownload: LocalDownload?
+    @State private var isSortSheetPresented = false
     /// Native `.zoom` open + swipe to dismiss morph between a kept file or download and its preview.
     @Namespace private var previewTransition
     @State private var sourceVisibility = PreviewSourceVisibility()
@@ -290,9 +291,10 @@ struct OfflineTabView: View {
                     if !isRegularLayout {
                         OfflineCompactToolbar(
                             store: store,
-                            isSelectAvailable: !store.downloads.isEmpty || !offlineStore.isEmpty,
+                            hasItems: !store.downloads.isEmpty || !offlineStore.isEmpty,
                             pinnedPaths: displayedPinned.map(\.root.path),
                             isGridView: viewMode == .grid,
+                            onSort: { isSortSheetPresented = true },
                             onToggleViewMode: {
                                 withAnimation(DSMotion.contentReveal) {
                                     viewModeRaw = (viewMode == .list ? FileListViewMode.grid : .list).rawValue
@@ -301,6 +303,7 @@ struct OfflineTabView: View {
                         )
                     }
                 }
+                .modifier(OfflineSortSheet(store: store, isPresented: $isSortSheetPresented))
             #endif
                 .selectModeChrome(isSelecting: store.isSelecting)
                 .prefersToolbarItemsInVerticalBar()

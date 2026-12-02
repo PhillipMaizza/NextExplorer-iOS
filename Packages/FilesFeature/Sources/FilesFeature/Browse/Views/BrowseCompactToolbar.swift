@@ -28,12 +28,25 @@ struct BrowseCompactToolbar: ToolbarContent {
         store.hasDisplayedItems && store.selectedItems.count == store.displayedItemCount
     }
 
+    private var menuItems: MoreMenuItems {
+        var items: MoreMenuItems = store.clipboard != nil && !store.directoryPath.isEmpty ? .clipboard : []
+        guard !store.items.isEmpty else { return items }
+        items.insert(.viewMode)
+        if !isTableView {
+            items.insert(.sort)
+        }
+        if !store.isSearching, store.canSelectItems, !isTableView {
+            items.insert(.select)
+        }
+        return items
+    }
+
     var body: some ToolbarContent {
         if !isPadTable {
             selectSortToolbar(
                 isSelecting: store.isSelecting,
                 isAllSelected: isAllSelected,
-                isSelectAvailable: !store.isSearching && store.canSelectItems && !isTableView,
+                menuItems: menuItems,
                 isGridView: isGridView,
                 onSelectModeToggled: { store.send(.selectModeToggled) },
                 onSelectAllToggled: { store.send(isAllSelected ? .deselectAllTapped : .selectAllTapped) },
@@ -44,10 +57,8 @@ struct BrowseCompactToolbar: ToolbarContent {
                     BrowseClipboardMenu(store: store, shouldKeepClipboard: shouldKeepClipboard)
                 }
             ) {
-                if !isTableView {
-                    Button(action: onSort) {
-                        Label { Text(L10n.Common.sort) } icon: { IconKit.sort }
-                    }
+                Button(action: onSort) {
+                    Label { Text(L10n.Common.sort) } icon: { IconKit.sort }
                 }
             }
         }

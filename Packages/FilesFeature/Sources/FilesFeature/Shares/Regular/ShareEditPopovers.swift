@@ -5,9 +5,18 @@ import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let width: CGFloat = 350
+    #if os(iOS)
+        static let width: CGFloat = 380
+    #else
+        static let width: CGFloat = 350
+    #endif
     static let offOpacity: Double = .opacityHalf
     static let endsDate = Date.FormatStyle.dateTime.weekday(.abbreviated).month(.abbreviated).day().year()
+    #if os(iOS)
+        static let buttonSize = FormSheetMetrics.buttonSize
+    #else
+        static let buttonSize = DSButtonSize.small
+    #endif
 }
 
 private enum ExpiryShortcut: Int, CaseIterable {
@@ -44,10 +53,10 @@ struct ShareEditPopover<Content: View>: View {
             HStack(spacing: .space8) {
                 Spacer()
                 Button(L10n.Common.cancel, action: onCancel)
-                    .buttonStyle(.macDS(.secondary, size: .small))
+                    .buttonStyle(.macDS(.secondary, size: Metrics.buttonSize))
                     .keyboardShortcut(.cancelAction)
                 Button(L10n.Common.save, action: onSave)
-                    .buttonStyle(.macDS(.primary, size: .small))
+                    .buttonStyle(.macDS(.primary, size: Metrics.buttonSize))
                     .keyboardShortcut(.defaultAction)
                     .disabled(!(isSaveEnabled ?? store.isSaveEnabled))
             }
@@ -89,7 +98,7 @@ struct ShareExpiryPopover: View {
             HStack(spacing: .space8) {
                 ForEach(ExpiryShortcut.allCases, id: \.self) { shortcut in
                     Button(shortcut.title) { store.send(.expiryDaysTapped(shortcut.rawValue)) }
-                        .buttonStyle(.macDS(.secondary, size: .small))
+                        .buttonStyle(.macDS(.secondary, size: Metrics.buttonSize))
                 }
             }
             MonthCalendar(selection: $store.expiresAt.sending(\.expiresAtChanged), minimum: earliestDay)
@@ -151,7 +160,8 @@ struct SharePasswordPopover: View {
                 MacSecureField(
                     L10n.Common.password,
                     text: $store.newPassword.sending(\.newPasswordChanged),
-                    prompt: Text(store.share.hasPassword ? L10n.EditShare.passwordKeepHint : L10n.Common.password)
+                    prompt: Text(store.share.hasPassword ? L10n.EditShare.passwordKeepHint : L10n.Common.password),
+                    textType: .body3(.regular)
                 )
             }
         }

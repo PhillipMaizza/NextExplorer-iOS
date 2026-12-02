@@ -9,15 +9,23 @@ public struct MacSecureField: View {
     @Binding private var text: String
     private let prompt: Text?
     private let isInvalid: Bool
+    private let textType: Typography.TextType
     @State private var isRevealed = false
     @FocusState private var isFocused: Bool
     @Environment(\.fieldSize) private var fieldSize
 
-    public init(_ title: String, text: Binding<String>, prompt: Text? = nil, isInvalid: Bool = false) {
+    public init(
+        _ title: String,
+        text: Binding<String>,
+        prompt: Text? = nil,
+        isInvalid: Bool = false,
+        textType: Typography.TextType = .body2(.regular)
+    ) {
         self.title = title
         _text = text
         self.prompt = prompt
         self.isInvalid = isInvalid
+        self.textType = textType
     }
 
     public var body: some View {
@@ -31,7 +39,7 @@ public struct MacSecureField: View {
             }
             .textFieldStyle(.plain)
             .labelsHidden()
-            .type(.body2(.regular))
+            .type(textType)
             .focused($isFocused)
             Button {
                 isRevealed.toggle()

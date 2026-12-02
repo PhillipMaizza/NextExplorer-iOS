@@ -46,7 +46,11 @@
                 Label { Text(L10n.Grid.settingsButton) } icon: { IconKit.sliders }
             }
             .accessibilityIdentifier(AccessibilityIdentifiers.Browse.gridSettingsButton)
-            .dsPopover(isPresented: $isPresented, attachmentAnchor: .point(.bottomTrailing)) {
+            .dsPopover(
+                isPresented: $isPresented,
+                attachmentAnchor: .point(.bottomTrailing),
+                toolbarItemID: AccessibilityIdentifiers.Browse.gridSettingsButton
+            ) {
                 GridSettingsCard(onToggle: onToggle)
             }
         }

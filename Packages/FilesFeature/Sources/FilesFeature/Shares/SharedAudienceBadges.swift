@@ -17,6 +17,7 @@ private enum Constants {
 struct SharedAudienceBadgeRow: View {
     let badges: [SharedFeature.ShareBadge]
     var ringColor = Color.backgroundSecondary
+    var linkFill = Color.backgroundPrimary
 
     private var linkBadge: SharedFeature.ShareBadge? {
         let links = badges.filter(\.isAnyone)
@@ -26,7 +27,7 @@ struct SharedAudienceBadgeRow: View {
     var body: some View {
         HStack(spacing: .space4) {
             if let linkBadge {
-                SharedLinkCircle(isExpired: linkBadge.expiry == .expired)
+                SharedLinkCircle(isExpired: linkBadge.expiry == .expired, fill: linkFill)
             }
             ForEach(badges.filter { !$0.isAnyone }) { SharedPeopleStack(badge: $0, ringColor: ringColor) }
         }
@@ -37,6 +38,7 @@ struct SharedAudienceBadgeRow: View {
 /// A public link as a circle the size of an avatar, red when it has expired.
 private struct SharedLinkCircle: View {
     let isExpired: Bool
+    let fill: Color
 
     var body: some View {
         IconKit.web
@@ -45,7 +47,7 @@ private struct SharedLinkCircle: View {
             .foregroundStyle(isExpired ? Color.negative : Color.secondaryDS)
             .frame(width: Constants.globeSize, height: Constants.globeSize)
             .frame(width: Constants.avatarSize, height: Constants.avatarSize)
-            .background(Circle().fill(Color.backgroundPrimary))
+            .background(Circle().fill(fill))
             .opacity(isExpired ? Constants.expiredOpacity : 1)
             .accessibilityLabel(L10n.Shared.anyoneWithLink)
     }

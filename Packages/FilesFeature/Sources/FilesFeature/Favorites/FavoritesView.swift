@@ -200,7 +200,7 @@ struct FavoritesView: View {
                 selectSortToolbar(
                     isSelecting: store.isSelecting,
                     isAllSelected: store.isAllSelected,
-                    isSelectAvailable: !store.favorites.isEmpty,
+                    menuItems: store.favorites.isEmpty ? [] : [.select, .viewMode],
                     isGridView: viewMode == .grid,
                     onSelectModeToggled: { store.send(.selectModeToggled) },
                     onSelectAllToggled: { store.send(store.isAllSelected ? .deselectAllTapped : .selectAllTapped) },

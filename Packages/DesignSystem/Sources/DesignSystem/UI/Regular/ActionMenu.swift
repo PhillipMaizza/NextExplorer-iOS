@@ -129,6 +129,9 @@ public struct ActionMenuButton: View {
     var isDestructive = false
     let action: () -> Void
     @Environment(\.dismiss) private var dismiss
+    #if os(iOS)
+        @Environment(\.closeDSPopover) private var closePopover
+    #endif
 
     public init(
         _ title: String,
@@ -145,14 +148,22 @@ public struct ActionMenuButton: View {
     }
 
     public var body: some View {
-        Button {
-            dismiss()
-            action()
-        } label: {
+        Button(action: close) {
             ActionMenuRow(title, icon: icon, accessory: accessory, isDestructive: isDestructive)
         }
         .buttonStyle(.plain)
         .containerValue(\.macActionMenuItem, ActionMenuItem(title: title, icon: icon, action: action))
+    }
+
+    private func close() {
+        #if os(iOS)
+            if let closePopover {
+                closePopover(action)
+                return
+            }
+        #endif
+        dismiss()
+        action()
     }
 }
 

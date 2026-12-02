@@ -63,12 +63,18 @@ extension BrowseFeature.State {
         #endif
     }
 
-    /// The Mac folder table renames in place; search results and previews keep the sheet.
-    var shouldRenameInTable: Bool {
+    /// The Mac table and an inspector showing the item rename in place; search and previews use the sheet.
+    var renameSurface: RenameSurface {
         #if os(macOS)
-            previewItem == nil && !isSearching
+            previewItem == nil && !isSearching ? .table : .sheet
         #else
-            false
+            renameSheetItem != nil && renameSheetItem?.id == infoItem?.id && previewItem == nil ? .inspector : .sheet
         #endif
     }
+}
+
+enum RenameSurface {
+    case sheet
+    case table
+    case inspector
 }

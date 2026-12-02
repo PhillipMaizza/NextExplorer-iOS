@@ -1,4 +1,6 @@
 import AppStorageKeys
+import ComposableArchitecture
+import CoreModels
 import DesignSystem
 import SwiftUI
 
@@ -9,6 +11,8 @@ struct FileGrid<Content: View>: View {
     @ViewBuilder let cells: () -> Content
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @AppStorage(AppStorageKeys.thumbnailSize) private var thumbnailSizeRaw = ThumbnailSize.medium.rawValue
+    @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
+    @Shared(.inMemory(UserPreferences.sharedKey)) private var preferences = UserPreferences()
 
     init(_ content: FileGridMetrics.Content = .files, @ViewBuilder cells: @escaping () -> Content) {
         self.content = content
@@ -37,6 +41,9 @@ struct FileGrid<Content: View>: View {
         }
         // A new size from the Grid sheet reflows the tiles behind it instead of jumping.
         .animation(DSMotion.listDiff, value: thumbnailSizeRaw)
+        .animation(DSMotion.listDiff, value: shouldShowFilenameExtensions)
+        .animation(DSMotion.listDiff, value: preferences.shouldShowThumbnails)
+        .animation(DSMotion.listDiff, value: preferences.shouldShowHiddenFiles)
     }
 }
 

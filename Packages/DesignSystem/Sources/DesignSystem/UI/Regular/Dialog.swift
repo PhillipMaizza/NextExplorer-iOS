@@ -138,7 +138,9 @@ public struct FormSheet<Content: View, Below: View>: View {
         }
         .padding(Metrics.padding)
         .frame(width: width)
+        .fittedSheetHeight()
         .macSheetSurface()
+        .ignoresSafeArea(.keyboard)
         .presentationSizing(.fitted)
     }
 }
