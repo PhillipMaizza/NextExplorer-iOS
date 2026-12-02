@@ -63,17 +63,24 @@
             login.codeField.tap()
             login.codeField.typeText(Fixture.wrongCode)
 
-            XCTAssertTrue(login.diagnosticsButton.waitToAppear(), "A wrong code should offer the sign in log")
+            XCTAssertTrue(login.wrongCodeNote.waitToAppear(), "A wrong code says so")
             XCTAssertEqual(
                 login.codeField.value as? String ?? "",
                 "",
                 "A wrong code should be cleared, not left to erase digit by digit"
             )
-
             XCTAssertTrue(
                 app.keyboards.firstMatch.waitToAppear(),
                 "The keyboard should come back after a wrong code, so the retry needs no extra tap"
             )
+
+            login.codeField.typeText(Fixture.wrongCode)
+            XCTAssertTrue(
+                scrollTo(login.diagnosticsButton, in: app),
+                "A second wrong code should offer the sign in log"
+            )
+
+            login.codeField.tap()
             login.codeField.typeText(Fixture.validCode)
             XCTAssertTrue(
                 TabBar(app: app).browse.waitToAppear(),

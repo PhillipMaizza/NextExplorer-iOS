@@ -18,6 +18,7 @@
             static let image = "vacation.jpg"
             /// The one subfolder: the gallery skips it, a move can land there.
             static let folder = "Projects"
+            static let galleryFolder = "Gallery"
             /// The first line of what a text file reads back (mirrors `UITestSupport.galleryNotesText`).
             static let notesText = "Gallery notes"
             static let renamedDocument = "summary.pdf"
@@ -131,7 +132,10 @@
                     L10n.Browse.actionAvailableOffline,
                     L10n.PreviewToolbar.delete,
                 ] {
-                    XCTAssertTrue(app.labeledButton(label).exists, "\(name)'s title menu offers \(label)")
+                    XCTAssertTrue(
+                        revealMenuItem(app.labeledButton(label), in: app),
+                        "\(name)'s title menu offers \(label)"
+                    )
                 }
                 for other in Fixture.saveTitles where other != save {
                     XCTAssertFalse(app.labeledButton(other).exists, "\(name) only offers \(save), not \(other)")
@@ -215,7 +219,7 @@
 
             choose(L10n.Browse.actionMove, from: Fixture.text, in: app)
             XCTAssertTrue(
-                app.staticTexts[L10n.Browse.destinationPickerMoveTitle].waitToAppear(),
+                app.labeledButton(L10n.Browse.destinationPickerConfirmMove).waitToAppear(),
                 "Move opens the folder picker over the gallery"
             )
             let folderRow = app.staticTexts.matching(NSPredicate(format: "label == %@", Fixture.folder))
@@ -303,6 +307,7 @@
         private func openGallery(at name: String) -> XCUIApplication {
             let app = launchApp(auth: .loggedIn, scenario: .gallery)
             let browse = BrowseScreen(app: app)
+            openFolder(Fixture.galleryFolder, in: browse)
             XCTAssertTrue(browse.item(name).waitToAppear())
             // The first tap after launch is occasionally dropped, so retry once (see `openMenu`).
             openMenu({ browse.item(name).tap() }, until: title(name, in: app))

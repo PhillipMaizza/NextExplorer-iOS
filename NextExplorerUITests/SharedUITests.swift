@@ -7,7 +7,7 @@
         /// Labels the mocked share fixtures carry (Share.previewSharedByMe / previewSharedWithMe).
         private enum ShareFixture {
             static let byMe = "Electricity"
-            static let withMe = "Team Roadmap"
+            static let withMe = "Q3 Report.pdf"
             /// Shared only with Lea, whose filter id is `person.u6`.
             static let leaOnly = "Contract draft.pdf"
             static let lea = "person.u6"
@@ -26,7 +26,7 @@
             let shared = SharedScreen(app: app)
             selectTab(TabBar(app: app).shared, until: shared.item(ShareFixture.byMe))
 
-            shared.filter(ShareFixture.lea).tap()
+            shared.tapFilter(ShareFixture.lea)
             XCTAssertTrue(
                 waitUntil(NSPredicate(format: "exists == false"), on: shared.item(ShareFixture.byMe)),
                 "A public link only item leaves the list under a person filter"
@@ -34,7 +34,7 @@
             XCTAssertTrue(shared.item(ShareFixture.leaOnly).exists, "Items shared with Lea stay")
             XCTAssertTrue(shared.filter(ShareFixture.lea).isSelected)
 
-            shared.filter(ShareFixture.lea).tap()
+            shared.tapFilter(ShareFixture.lea)
             XCTAssertTrue(
                 shared.item(ShareFixture.byMe).waitToAppear(),
                 "Tapping the active person again clears the filter"

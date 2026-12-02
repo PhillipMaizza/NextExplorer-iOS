@@ -48,10 +48,10 @@ struct BrowsePreviewRouter: View {
     }
 
     private func offlineAction(for item: FileItem) -> PreviewOfflineAction? {
-        // A pinned file can always be taken off the device, even before its folder's access loads.
-        let isPinned = store.offlinePinnedItemIDs.contains(item.id)
-        guard isPinned || store.state.actions(for: item).canKeepOffline else { return nil }
+        // A file on the device, pinned or kept through its folder, can always be taken off.
         let isOn = store.offlineItemIDs.contains(item.id)
+        let isPinned = store.offlinePinnedItemIDs.contains(item.id)
+        guard isOn || isPinned || store.state.actions(for: item).canKeepOffline else { return nil }
         return PreviewOfflineAction(
             isOn: isOn,
             toggle: { store.send(.offlineToggleTapped(item)) }

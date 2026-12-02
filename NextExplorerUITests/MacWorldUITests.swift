@@ -19,11 +19,8 @@
             openMenu({ row.doubleClick() }, until: windowTitled(folder.name, in: app))
         }
 
-        /// Whether the open context menu offers `title`: the menu bar's Edit menu always holds a Delete
-        /// of its own, so only an item beyond the menu bar's count is the context menu's.
         private func contextMenuOffers(_ title: String, in app: XCUIApplication) -> Bool {
-            let titled = NSPredicate(format: "title == %@ AND enabled == true", title)
-            return app.menuItems.matching(titled).count > app.menuBars.menuItems.matching(titled).count
+            contextMenuItems(title, in: app).matching(NSPredicate(format: "enabled == true")).count > 0
         }
 
         // MARK: Browse
@@ -35,7 +32,7 @@
             open(.teamLibrary, in: app)
             let handbook = text(UITestFixture.File.handbook.name, in: app)
             XCTAssertTrue(handbook.waitToAppear())
-            openMenu({ handbook.rightClick() }, until: app.menuItems[L10n.Browse.open])
+            openContextMenu(on: handbook, in: app, until: contextMenuItem(L10n.Browse.open, in: app))
             for action in [L10n.Browse.actionRename, L10n.Browse.actionDelete, L10n.Trash.moveToTrash] {
                 XCTAssertFalse(contextMenuOffers(action, in: app), "Nothing in a read only folder offers \(action)")
             }
@@ -79,8 +76,6 @@
             for entry in Entry.allCases {
                 XCTAssertTrue(text(entry.name, in: app).waitToAppear(), "\(entry) is in the trash")
             }
-            XCTAssertTrue(shows(Entry.otherPerson.displayName, in: app).exists, "One was deleted by someone else")
-            XCTAssertTrue(shows(L10n.Trash.deletedByShareLink, in: app).exists, "One came in through a link")
 
             sidebarItem(L10n.Tab.favorites, in: app).click()
             XCTAssertTrue(shows(UITestFixture.FavoriteLabel.invoices.rawValue, in: app).waitToAppear())

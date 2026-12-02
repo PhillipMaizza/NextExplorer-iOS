@@ -327,10 +327,10 @@
                 installAdminMocks(into: &client, now: Date())
                 // An in memory file tree so writes (create, rename, delete, move, copy, compress) land
                 // in the folder they name and show in the next listing, as on the server.
-                // The root and its folders hold the fixture (the gallery only its root, whose one folder
-                // is where a move lands); deeper folders start empty.
+                // The root and its folders hold the fixture (the gallery one folder, whose subfolder is
+                // where a move lands); deeper folders start empty.
                 let store = scenario == .gallery
-                    ? MockFileTree(seed: ["": galleryItems])
+                    ? MockFileTree(seed: ["": galleryRoot, galleryFolderName: galleryItems])
                     : MockFileTree(seed: MockBrowseTree.seed(now: Date()), trash: MockBrowseTree.trash(now: Date()))
                 if scenario == .gallery {
                     installGalleryFiles(into: &client)

@@ -48,6 +48,10 @@ public enum AccessibilityIdentifiers {
         public static let confirm = "alert.confirm"
     }
 
+    public enum ContextMenu {
+        public static let panel = "contextMenu.panel"
+    }
+
     public enum Toast {
         public static let message = "toast.message"
         public static let close = "toast.close"

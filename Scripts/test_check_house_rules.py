@@ -109,6 +109,13 @@ class SourceRuleTests(unittest.TestCase):
     def test_byte_streaming_is_found(self):
         self.assertEqual(len(lines_of(SOURCE, "let (bytes, _) = try await session.bytes(for: request)")), 1)
 
+    def test_a_raw_right_click_in_a_ui_test_is_found(self):
+        self.assertEqual(len(lines_of("NextExplorerUITests/MacTrashUITests.swift", "row.rightClick()")), 1)
+
+    def test_a_right_click_in_the_mac_helpers_or_a_string_passes(self):
+        self.assertEqual(lines_of(check.MAC_UI_HELPERS, "openMenu({ row.rightClick() }, until: item)"), [])
+        self.assertEqual(lines_of("NextExplorerUITests/MacTrashUITests.swift", 'let hint = ".rightClick()"'), [])
+
 
 def flags_in(source, added):
     lines = [(number, text) for number, text in enumerate(source.splitlines(), start=1) if number in added]
