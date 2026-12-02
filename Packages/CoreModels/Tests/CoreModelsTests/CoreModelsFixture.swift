@@ -128,6 +128,10 @@ enum CoreModelsFixture: String, FixtureFile {
     case serverFeaturesVersionsEnabled = "server-features/versions-enabled"
     case serverFeaturesOnlyOfficeEnabled = "server-features/onlyoffice-enabled"
     case serverFeaturesOnlyOfficeDisabled = "server-features/onlyoffice-disabled"
+    case serverFeaturesOnlyOfficeNoEnabledFlag = "server-features/onlyoffice-no-enabled-flag"
+    case serverFeaturesOnlyOfficeMalformed = "server-features/onlyoffice-malformed"
+    case serverFeaturesOnlyOfficeEnabledEmptyList = "server-features/onlyoffice-enabled-empty-list"
+    case serverFeaturesOnlyOfficeEnabledNoList = "server-features/onlyoffice-enabled-no-list"
 
     // MARK: trash
 

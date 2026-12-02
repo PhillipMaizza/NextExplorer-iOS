@@ -1,0 +1,8 @@
+{
+  "onlyoffice": {
+    "extensions": ["docx", "xlsx"]
+  },
+  "archives": {
+    "extensions": ["zip"]
+  }
+}
