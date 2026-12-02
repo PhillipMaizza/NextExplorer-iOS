@@ -159,6 +159,11 @@ extension BrowseFeature.State {
         item.isOfficeDocument && officeExtensions.contains(item.kind.lowercased())
     }
 
+    mutating func adoptExtensions(from features: ServerFeatures) {
+        officeExtensions = features.officeExtensions
+        archiveExtensions = features.archiveExtensions ?? []
+    }
+
     func canExtractOnServer(_ item: FileItem) -> Bool {
         archiveExtensions.contains(item.kind.lowercased())
     }

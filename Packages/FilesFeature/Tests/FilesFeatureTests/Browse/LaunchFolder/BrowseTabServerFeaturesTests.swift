@@ -1,0 +1,148 @@
+import ComposableArchitecture
+import CoreModels
+import FilesClient
+@testable import FilesFeature
+import Foundation
+import NetworkClient
+import Testing
+import TestUtils
+
+@Suite(.isolatedDependencies)
+@MainActor
+struct BrowseTabServerFeaturesTests {
+    private enum Constants {
+        static let launch = "Media/Photos/2024"
+        static let office = [TestKind.word]
+        static let archives = [TestKind.archive]
+        static let serverError = FilesClientError.server(statusCode: HTTPStatus.internalServerError.rawValue)
+        static let notFound = FilesClientError.server(statusCode: HTTPStatus.notFound.rawValue)
+    }
+
+    private let serverURL = BrowseTestSupport.serverURL
+    private let features = ServerFeatures(archiveExtensions: Constants.archives, officeExtensions: Constants.office)
+
+    private func makeStore(
+        _ state: BrowseTabFeature.State,
+        features: ServerFeatures? = nil,
+        answerGate: AsyncGate? = nil
+    ) -> TestStoreOf<BrowseTabFeature> {
+        TestStore(initialState: state) {
+            BrowseTabFeature()
+        } withDependencies: {
+            $0.jsonCacheStore = .inMemory()
+            $0.filesClient.serverFeatures = { _ in
+                try await answerGate?.wait()
+                guard let features else { throw FilesClientError.offline }
+                return features
+            }
+        }
+    }
+
+    private func adopt(_ office: [String], _ archives: [String], in state: inout BrowseTabFeature.State) {
+        state.root.officeExtensions = office
+        state.root.archiveExtensions = archives
+        for id in state.path.ids {
+            state.path[id: id]?.officeExtensions = office
+            state.path[id: id]?.archiveExtensions = archives
+        }
+        for index in state.forwardStack.indices {
+            state.forwardStack[index].officeExtensions = office
+            state.forwardStack[index].archiveExtensions = archives
+        }
+    }
+
+    @Test("The root's features answer reaches every open folder and every folder kept for Forward", arguments: [
+        ([String](), [TestKind.word]),
+        ([TestKind.word], []),
+    ])
+    func answerReachesEveryScreen(stale: [String], fresh: [String]) async {
+        var state = BrowseTabFeature.State(serverURL: serverURL, launchFolder: Constants.launch)
+        state.forwardStack = [BrowseFeature.State(serverURL: serverURL, directoryPath: Constants.launch, title: "")]
+        adopt(stale, [], in: &state)
+        let store = makeStore(state)
+
+        await store.send(.root(.serverFeaturesResponse(ServerFeatures(
+            archiveExtensions: Constants.archives,
+            officeExtensions: fresh
+        )))) {
+            adopt(fresh, Constants.archives, in: &$0)
+        }
+    }
+
+    struct LaunchAnswer: Sendable {
+        let name: String
+        let result: Result<BrowseResult, FilesClientError>
+    }
+
+    nonisolated static let answers = [
+        LaunchAnswer(
+            name: "listed",
+            result: .success(BrowseResult(items: [], access: BrowseTestSupport.readOnlyAccess, path: Constants.launch))
+        ),
+        LaunchAnswer(name: "server error", result: .failure(Constants.serverError)),
+    ]
+
+    @Test("Opening into a start folder asks for the server's features, since the root never loads", arguments: answers)
+    func startFolderAsksForFeatures(_ answer: LaunchAnswer) async {
+        let answerGate = AsyncGate()
+        let store = makeStore(
+            BrowseTabFeature.State(serverURL: serverURL, launchFolder: Constants.launch),
+            features: features,
+            answerGate: answerGate
+        )
+        let id = store.state.path.ids[2]
+
+        await store.send(.path(.element(id: id, action: .itemsResponse(answer.result)))) {
+            $0.pendingLaunchFolder = nil
+            switch answer.result {
+            case .success:
+                $0.path[id: id]?.phase = .loaded
+                $0.path[id: id]?.access = BrowseTestSupport.readOnlyAccess
+            case .failure:
+                $0.path[id: id]?.listingFailure = .serverProblem(statusCode: HTTPStatus.internalServerError.rawValue)
+            }
+        }
+        if case .failure = answer.result {
+            await store.receive(\.path[id: id].offlineListingResolved) {
+                $0.path[id: id]?.phase = .failed(Constants.serverError.userMessage)
+            }
+        }
+        answerGate.open()
+        await store.receive(\.root.serverFeaturesResponse) {
+            adopt(Constants.office, Constants.archives, in: &$0)
+        }
+    }
+
+    @Test("Offline, a start folder keeps the features it already knew")
+    func offlineStartFolderKeepsWhatItKnew() async {
+        let store = makeStore(BrowseTabFeature.State(serverURL: serverURL, launchFolder: Constants.launch))
+        let id = store.state.path.ids[2]
+
+        await store.send(.path(.element(id: id, action: .itemsResponse(.failure(Constants.serverError))))) {
+            $0.pendingLaunchFolder = nil
+            $0.path[id: id]?.listingFailure = .serverProblem(statusCode: HTTPStatus.internalServerError.rawValue)
+        }
+        await store.receive(\.path[id: id].offlineListingResolved) {
+            $0.path[id: id]?.phase = .failed(Constants.serverError.userMessage)
+        }
+    }
+
+    @Test("A start folder that is gone, under a folder already shown, still asks for the server's features")
+    func goneStartFolderUnderALoadedParentAsks() async {
+        let answerGate = AsyncGate()
+        var state = BrowseTabFeature.State(serverURL: serverURL, launchFolder: Constants.launch)
+        state.path[id: state.path.ids[1]]?.phase = .loaded
+        let store = makeStore(state, features: features, answerGate: answerGate)
+        let id = store.state.path.ids[2]
+
+        await store.send(.path(.element(id: id, action: .itemsResponse(.failure(Constants.notFound))))) {
+            $0.path.removeLast()
+            $0.pendingLaunchFolder = nil
+        }
+        await store.receive(.delegate(.launchFolderMissing))
+        answerGate.open()
+        await store.receive(\.root.serverFeaturesResponse) {
+            adopt(Constants.office, Constants.archives, in: &$0)
+        }
+    }
+}

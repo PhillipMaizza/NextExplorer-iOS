@@ -25,6 +25,7 @@ struct BrowseTabLaunchFolderTests {
         TestStore(initialState: BrowseTabFeature.State(serverURL: serverURL, launchFolder: Constants.launch)) {
             BrowseTabFeature()
         } withDependencies: {
+            $0.filesClient.serverFeatures = { _ in throw FilesClientError.offline }
             configure(&$0)
         }
     }
