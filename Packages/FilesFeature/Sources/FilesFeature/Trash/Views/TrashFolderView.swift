@@ -191,7 +191,7 @@ struct TrashFolderView: View {
     NavigationStack {
         TrashFolderView(store: TrashPreviewData.folder {
             $0.path = "Summer"
-            $0.isSelecting = true
+            $0.mode = .selecting
             $0.selectedNames = ["beach.jpg"]
         })
     }

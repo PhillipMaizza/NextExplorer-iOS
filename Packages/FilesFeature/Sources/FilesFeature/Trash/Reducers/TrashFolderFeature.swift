@@ -18,13 +18,22 @@ public struct TrashFolderFeature {
         public var path = ""
         public var phase: DataPhase = .idle
         public var entries: IdentifiedArrayOf<TrashEntry> = []
-        public var isSelecting = false
+        public var mode = Mode.browsing
         public var selectedNames: Set<TrashEntry.ID> = []
         public var restore: TrashRestoreFeature.State
         public var text: TrashTextPreview.State = .closed
         public var notice: TrashNotice?
-        /// Restore Whole Folder is running: once it ends the folder is no longer in the trash.
-        public var isRestoringWholeFolder = false
+
+        public enum Mode: Equatable, Sendable {
+            case browsing
+            case selecting
+            /// Restore Whole Folder is running: once it ends the folder is no longer in the trash.
+            case restoringWholeFolder
+        }
+
+        public var isSelecting: Bool {
+            mode == .selecting
+        }
 
         public init(serverURL: URL, item: TrashItem) {
             self.serverURL = serverURL
@@ -155,7 +164,8 @@ public struct TrashFolderFeature {
                 return .cancel(id: CancelID.text)
 
             case .selectModeToggled:
-                state.isSelecting.toggle()
+                guard state.mode != .restoringWholeFolder else { return .none }
+                state.mode = state.mode == .selecting ? .browsing : .selecting
                 state.selectedNames = []
                 return .none
 
@@ -181,17 +191,23 @@ public struct TrashFolderFeature {
 
             case .restoreFolderTapped:
                 guard !state.restore.isRestoring else { return .none }
-                state.isRestoringWholeFolder = true
+                state.mode = .restoringWholeFolder
                 return .send(.restore(.restore(.items([state.item.id]), shareCount: state.item.shareCount)))
 
             case .restore(.delegate(.finished)):
-                state.isSelecting = false
+                let wasWholeFolder = state.mode == .restoringWholeFolder
+                state.mode = .browsing
                 state.selectedNames = []
-                guard !state.isRestoringWholeFolder else {
-                    state.isRestoringWholeFolder = false
+                guard !wasWholeFolder else {
                     return .send(.delegate(.restored(isWholeFolder: true)))
                 }
                 return .merge(load(&state), .send(.delegate(.restored(isWholeFolder: false))))
+
+            case .restore(.shareChoiceDismissed):
+                if state.mode == .restoringWholeFolder {
+                    state.mode = .browsing
+                }
+                return .none
 
             case .restore, .delegate:
                 return .none

@@ -102,7 +102,7 @@ struct TrashFolderFeatureTests {
     func selectAllTogglesEveryEntry() async {
         var state = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: folder)
         state.entries = [beach, itinerary]
-        state.isSelecting = true
+        state.mode = .selecting
         state.selectedNames = [beach.id]
         let store = TestStore(initialState: state) { TrashFolderFeature() }
 
@@ -113,7 +113,7 @@ struct TrashFolderFeatureTests {
     @Test("Select All over an empty folder picks nothing")
     func selectAllInAnEmptyFolder() async {
         var state = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: folder)
-        state.isSelecting = true
+        state.mode = .selecting
         let store = TestStore(initialState: state) { TrashFolderFeature() }
 
         await store.send(.selectAllTapped)
@@ -190,7 +190,7 @@ struct TrashFolderFeatureTests {
             }
         }
 
-        await store.send(.restoreFolderTapped) { $0.isRestoringWholeFolder = true }
+        await store.send(.restoreFolderTapped) { $0.mode = .restoringWholeFolder }
         await store.receive(\.restore.restore) {
             $0.restore.awaitingShareChoice = .init(target: .items(["t2"]), destination: nil, shareCount: 1)
         }
@@ -202,8 +202,26 @@ struct TrashFolderFeatureTests {
             $0.restore.phase = .idle
             $0.restore.notice = TrashNotice(text: L10n.Trash.restored(1), isFailure: false, sequence: 1)
         }
-        await store.receive(.restore(.delegate(.finished))) { $0.isRestoringWholeFolder = false }
+        await store.receive(.restore(.delegate(.finished))) { $0.mode = .browsing }
         await store.receive(.delegate(.restored(isWholeFolder: true)))
+    }
+
+    @Test("Dismissing the share choice of Restore Whole Folder leaves the folder browsing, not restoring")
+    func dismissedWholeFolderRestore() async {
+        var state = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: folder)
+        state.phase = .loaded
+        let store = TestStore(initialState: state) {
+            TrashFolderFeature()
+        }
+
+        await store.send(.restoreFolderTapped) { $0.mode = .restoringWholeFolder }
+        await store.receive(\.restore.restore) {
+            $0.restore.awaitingShareChoice = .init(target: .items(["t2"]), destination: nil, shareCount: 1)
+        }
+        await store.send(.restore(.shareChoiceDismissed)) {
+            $0.restore.awaitingShareChoice = nil
+            $0.mode = .browsing
+        }
     }
 
     @Test("A text entry opens by its path inside the folder")
