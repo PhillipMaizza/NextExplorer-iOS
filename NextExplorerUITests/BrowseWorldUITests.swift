@@ -11,8 +11,7 @@
         private typealias Series = UITestFixture.Series
 
         private func open(_ folder: Folder, in browse: BrowseScreen) {
-            XCTAssertTrue(browse.item(folder.name).waitToAppear())
-            openMenu({ browse.item(folder.name).tap() }, until: browse.folderNavigationBar(folder.name))
+            openFolder(folder.name, in: browse)
         }
 
         func testAReadOnlyFolderOffersNoRenameOrDelete() {

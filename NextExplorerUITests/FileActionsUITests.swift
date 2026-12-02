@@ -20,7 +20,8 @@
             browse.removeFromFavoritesAction.tap()
             XCTAssertTrue(browse.removeFromFavoritesAction.waitToVanish())
 
-            XCTAssertTrue(browse.item(Fixture.file).waitToAppear())
+            openFolder(Fixture.folder, in: browse)
+            XCTAssertTrue(scrollTo(browse.row(Fixture.file), in: app))
             openMenu({ browse.row(Fixture.file).longPress() }, until: browse.compressAction)
             browse.compressAction.tap()
             XCTAssertTrue(browse.item(zip).waitToAppear(), "Compressing should add a .zip to the listing")
@@ -40,8 +41,8 @@
             // The mocked rename succeeds, so the sheet dismisses; the field going away is the signal.
             XCTAssertTrue(browse.renameNameField.waitToVanish(), "A successful rename should dismiss the sheet")
 
-            XCTAssertTrue(browse.item(Fixture.imageFile).waitToAppear())
-            openMenu({ browse.row(Fixture.imageFile).longPress() }, until: browse.shareAction)
+            XCTAssertTrue(scrollTo(browse.row(Fixture.nextFile), in: app))
+            openMenu({ browse.row(Fixture.nextFile).longPress() }, until: browse.shareAction)
             browse.shareAction.tap()
             XCTAssertTrue(browse.createShareSubmit.waitToAppear(), "Share should present the create link sheet")
         }

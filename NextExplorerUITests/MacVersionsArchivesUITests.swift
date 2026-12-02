@@ -15,19 +15,18 @@
             let file = text(Fixture.file, in: app)
             XCTAssertTrue(file.waitToAppear())
             file.click()
-            let versions = app.menuItems[L10n.Browse.actionVersions]
-            openMenu({
-                app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
-                file.rightClick()
-            }, until: versions)
+            let versions = contextMenuItem(L10n.Browse.actionVersions, in: app)
+            openContextMenu(on: file, in: app, until: versions)
             versions.hover()
 
-            let showAll = app.menuItems[L10n.Browse.actionShowAllVersions]
+            let showAll = contextMenuItem(L10n.Browse.actionShowAllVersions, in: app)
             XCTAssertTrue(showAll.waitToAppear(), "Versions opens its submenu")
-            let newest = versions.menuItems.element(boundBy: 0)
+            let newest = app.windows.matching(identifier: AccessibilityIdentifiers.ContextMenu.panel)
+                .containing(NSPredicate(format: "label == %@", L10n.Browse.actionShowAllVersions))
+                .staticTexts.element(boundBy: 0)
             XCTAssertTrue(newest.waitToAppear(), "The submenu lists the file's versions")
             newest.hover()
-            let restore = newest.menuItems[L10n.FileInfo.versionRestore]
+            let restore = contextMenuItem(L10n.FileInfo.versionRestore, in: app)
             XCTAssertTrue(restore.waitToAppear(), "A version offers Restore")
             restore.click()
 
@@ -59,15 +58,15 @@
             app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
             XCTAssertTrue(app.buttons.containing(Self.archiveEntry).waitToVanish(), "Esc closes the archive")
 
-            let extract = app.menuItems[L10n.Browse.actionExtractHere]
-            openMenu({ zip.rightClick() }, until: extract)
+            let extract = contextMenuItem(L10n.Browse.actionExtractHere, in: app)
+            openContextMenu(on: zip, in: app, until: extract)
             extract.click()
             let extracted = (Self.archive as NSString).deletingPathExtension
             XCTAssertTrue(text(extracted, in: app).waitToAppear(), "Extract here adds the zip's folder")
 
             let website = text(Self.website, in: app)
-            let compress = app.menuItems[L10n.Browse.actionCompress]
-            openMenu({ website.rightClick() }, until: compress)
+            let compress = contextMenuItem(L10n.Browse.actionCompress, in: app)
+            openContextMenu(on: website, in: app, until: compress)
             compress.click()
             XCTAssertTrue(
                 text("\(Self.website).zip", in: app).waitToAppear(),

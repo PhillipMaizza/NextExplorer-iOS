@@ -77,11 +77,33 @@
         /// `waitsForRun: false` for a folder.
         func pinForOffline(_ name: String, in app: XCUIApplication, waitsForRun: Bool = true) {
             XCTAssertTrue(text(name, in: app).waitToAppear())
-            openMenu({ text(name, in: app).rightClick() }, until: app.menuItems[L10n.Browse.actionAvailableOffline])
-            app.menuItems[L10n.Browse.actionAvailableOffline].click()
+            let pin = contextMenuItem(L10n.Browse.actionAvailableOffline, in: app)
+            openContextMenu(on: text(name, in: app), in: app, until: pin)
+            pin.click()
             if waitsForRun {
                 XCTAssertTrue(newFilesDot(in: app).waitToAppear(), "The offline run finishes")
             }
+        }
+
+        func contextMenuItems(_ title: String, in app: XCUIApplication) -> XCUIElementQuery {
+            app.windows.matching(identifier: AccessibilityIdentifiers.ContextMenu.panel)
+                .descendants(matching: .any)
+                .matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", title, "\(title),"))
+        }
+
+        func contextMenuItem(_ title: String, in app: XCUIApplication) -> XCUIElement {
+            contextMenuItems(title, in: app).firstMatch
+        }
+
+        func openContextMenu(
+            on row: XCUIElement,
+            in app: XCUIApplication,
+            until sentinel: XCUIElement,
+            file: StaticString = #filePath,
+            line: UInt = #line
+        ) {
+            scrollTo(row, in: app)
+            openMenu({ row.rightClick() }, until: sentinel, file: file, line: line)
         }
 
         /// A section in the main window's sidebar, a row button found by the tab's identifier.

@@ -8,8 +8,8 @@
             let app = launchApp()
             let photos = text(Fixture.folderAlt, in: app)
             XCTAssertTrue(photos.waitToAppear())
-            let add = app.menuItems[L10n.Browse.actionAddToFavorites]
-            openMenu({ photos.rightClick() }, until: add)
+            let add = contextMenuItem(L10n.Browse.actionAddToFavorites, in: app)
+            openContextMenu(on: photos, in: app, until: add)
             add.click()
 
             sidebarItem(L10n.Tab.favorites, in: app).click()
@@ -20,8 +20,8 @@
 
             backButton(in: app).click()
             XCTAssertTrue(favorite.waitToAppear())
-            let remove = app.menuItems[L10n.Browse.actionRemoveFromFavorites]
-            openMenu({ favorite.rightClick() }, until: remove)
+            let remove = contextMenuItem(L10n.Browse.actionRemoveFromFavorites, in: app)
+            openContextMenu(on: favorite, in: app, until: remove)
             remove.click()
             XCTAssertTrue(favorite.waitToVanish(), "Remove from Favorites takes it off the list")
         }
@@ -49,8 +49,8 @@
             openDocuments(in: app)
             let file = text(Fixture.file, in: app)
             XCTAssertTrue(file.waitToAppear())
-            let move = app.menuItems[L10n.Browse.actionMoveTo]
-            openMenu({ file.rightClick() }, until: move)
+            let move = contextMenuItem(L10n.Browse.actionMoveTo, in: app)
+            openContextMenu(on: file, in: app, until: move)
             move.click()
 
             let sheet = app.sheets.firstMatch

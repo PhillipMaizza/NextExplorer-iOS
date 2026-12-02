@@ -12,6 +12,8 @@ class UITestCase: XCTestCase {
         static let folder = UITestFixture.Folder.documents.name
         static let file = UITestFixture.File.notes.name
         static let imageFile = UITestFixture.File.vacation.name
+        static let nextFile = UITestFixture.File.proposal.name
+        static let fileCopy = "\(UITestFixture.File.notes.stem) (2).txt"
         static let searchQuery = UITestFixture.File.vacation.stem
         /// Part of `file`'s name, so it is among the search results.
         static let fileSearchTerm = UITestFixture.File.notes.stem
@@ -140,12 +142,27 @@ class UITestCase: XCTestCase {
     /// Runs a gesture that should open a menu (a long press or a menu button tap), then waits for
     /// a sentinel item in that menu. XCUITest occasionally drops the gesture, so it retries once.
     func openMenu(_ open: () -> Void, until sentinel: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        #if os(iOS)
+            let app = XCUIApplication()
+            let menusBefore = menuLists(in: app).count
+        #endif
         open()
         // Two windows before retrying: a menu that opens slowly would otherwise get a second tap
         // on its trigger while already open, and that trigger is no longer hittable.
         if sentinel.appears(within: UITestTimeout.short) || sentinel.appears(within: UITestTimeout.short) {
             return
         }
+        #if os(iOS)
+            if menuLists(in: app).count > menusBefore {
+                XCTAssertTrue(
+                    revealMenuItem(sentinel, in: app),
+                    "Menu did not show \(sentinel)",
+                    file: file,
+                    line: line
+                )
+                return
+            }
+        #endif
         open()
         XCTAssertTrue(sentinel.waitToAppear(UITestTimeout.standard, "Menu did not open", file: file, line: line))
     }
@@ -183,6 +200,47 @@ class UITestCase: XCTestCase {
                 }
             }
             return app
+        }
+
+        func openFolder(_ name: String, in browse: BrowseScreen) {
+            XCTAssertTrue(browse.item(name).waitToAppear())
+            openMenu({ browse.item(name).tap() }, until: browse.folderNavigationBar(name))
+        }
+
+        @discardableResult
+        func revealMenuItem(_ item: XCUIElement, in app: XCUIApplication) -> Bool {
+            guard let menu = menuLists(in: app).min(by: { $0.frame.width < $1.frame.width }) else { return item.exists }
+            for direction in [MenuScroll.down, .up] {
+                var swipes = 0
+                while !(item.exists && item.isHittable), swipes < UITestTimeout.revealSwipes {
+                    drag(menu, direction, in: app)
+                    swipes += 1
+                    _ = item.appears(within: UITestTimeout.pollInterval * 2)
+                }
+            }
+            return item.exists && item.isHittable
+        }
+
+        private enum MenuScroll {
+            case down
+            case up
+        }
+
+        private func menuLists(in app: XCUIApplication) -> [XCUIElement] {
+            app.collectionViews.allElementsBoundByIndex.filter {
+                $0.exists && !$0.frame.isEmpty && $0.frame.width < app.frame.width * UITestTimeout.menuWidthShare
+            }
+        }
+
+        private func drag(_ menu: XCUIElement, _ direction: MenuScroll, in app: XCUIApplication) {
+            let shown = menu.frame.intersection(app.frame)
+            guard !shown.isEmpty else { return }
+            let reach = shown.height * UITestTimeout.menuDragShare / 2
+            let low = CGVector(dx: shown.midX, dy: shown.midY + reach)
+            let high = CGVector(dx: shown.midX, dy: shown.midY - reach)
+            let origin = app.coordinate(withNormalizedOffset: .zero)
+            let (from, to) = direction == .down ? (low, high) : (high, low)
+            origin.withOffset(from).press(forDuration: UITestTimeout.dragPress, thenDragTo: origin.withOffset(to))
         }
 
         /// Drags the container up by a point in its middle, clear of a bar floating at the bottom.
@@ -290,6 +348,9 @@ enum UITestTimeout {
     static let tabTapAttempts = 3
     /// How long a scroll drag holds before it moves: short enough to read as a swipe, not a long press.
     static let dragPress: TimeInterval = 0.05
+    static let revealSwipes = 4
+    static let menuDragShare: CGFloat = 0.6
+    static let menuWidthShare: CGFloat = 0.8
 }
 
 /// Waits until `predicate` holds for `object` (an element or a query) and returns whether it did,

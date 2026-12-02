@@ -9,18 +9,28 @@
     #endif
 
     extension UITestSupport {
+        static let galleryFolderName = "Gallery"
+
+        static let galleryRoot = [
+            FileItem(name: galleryFolderName, path: "", dateModified: Date(), size: 0, kind: FileItem.directoryKind),
+        ]
+
         /// The `gallery` scenario's folder: one file per gallery page kind, named so they list in
         /// this order, and a subfolder the gallery skips but a move can target. Mirrors
         /// `GalleryUITests.Fixture` in the test target.
-        static let galleryItems: [FileItem] = [
-            FileItem(name: "Projects", path: "", dateModified: Date(), size: 0, kind: FileItem.directoryKind),
-            FileItem(name: "archive.zip", path: "", dateModified: Date(), size: 4_096, kind: "zip"),
-            FileItem(name: "clip.mp4", path: "", dateModified: Date(), size: 8_192, kind: "mp4"),
-            FileItem(name: "installer.dmg", path: "", dateModified: Date(), size: 16_384, kind: "dmg"),
-            FileItem(name: "notes.txt", path: "", dateModified: Date(), size: 1_024, kind: "txt"),
-            FileItem(name: "report.pdf", path: "", dateModified: Date(), size: 2_048, kind: "pdf"),
-            FileItem(name: "sunset.jpg", path: "", dateModified: Date(), size: 2_400_000, kind: "jpg"),
-            FileItem(name: "vacation.jpg", path: "", dateModified: Date(), size: 2_400_000, kind: "jpg"),
+        static let galleryItems: [FileItem] = galleryRows.map { name, size, kind in
+            FileItem(name: name, path: galleryFolderName, dateModified: Date(), size: size, kind: kind)
+        }
+
+        private static let galleryRows: [(name: String, size: Int64, kind: String)] = [
+            ("Projects", 0, FileItem.directoryKind),
+            ("archive.zip", 4_096, "zip"),
+            ("clip.mp4", 8_192, "mp4"),
+            ("installer.dmg", 16_384, "dmg"),
+            ("notes.txt", 1_024, "txt"),
+            ("report.pdf", 2_048, "pdf"),
+            ("sunset.jpg", 2_400_000, "jpg"),
+            ("vacation.jpg", 2_400_000, "jpg"),
         ]
 
         /// What every text file reads back in the `gallery` scenario. Its first line is what a UI

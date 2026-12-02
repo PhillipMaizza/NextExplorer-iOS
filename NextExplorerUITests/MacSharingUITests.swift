@@ -14,8 +14,8 @@
             openDocuments(in: app)
             let file = text(Fixture.file, in: app)
             XCTAssertTrue(file.waitToAppear())
-            let share = app.menuItems[L10n.Browse.actionShare]
-            openMenu({ file.rightClick() }, until: share)
+            let share = contextMenuItem(L10n.Browse.actionShare, in: app)
+            openContextMenu(on: file, in: app, until: share)
             share.click()
 
             let submit = app.labeledButton(L10n.CreateShare.submit)
@@ -41,8 +41,8 @@
             let row = app.outlines.staticTexts.showingPart(Self.byMeShare)
             XCTAssertTrue(row.waitToAppear(), "Shared lists the links shared by me")
 
-            let edit = app.menuItems[L10n.Common.edit]
-            openMenu({ row.rightClick() }, until: edit)
+            let edit = contextMenuItem(L10n.Common.edit, in: app)
+            openContextMenu(on: row, in: app, until: edit)
             edit.click()
             let save = app.labeledButton(L10n.EditShare.save)
             XCTAssertTrue(save.waitToAppear(), "Edit opens the share sheet")
@@ -52,7 +52,7 @@
             XCTAssertTrue(save.waitToVanish(), "Save closes the sheet")
             XCTAssertTrue(row.exists, "The saved link stays listed")
 
-            openMenu({ row.rightClick() }, until: edit)
+            openContextMenu(on: row, in: app, until: edit)
             edit.click()
             let label = app.sheets.textFields.firstMatch
             XCTAssertTrue(label.waitToAppear(), "Edit opens again")
@@ -60,19 +60,12 @@
             app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
             XCTAssertTrue(save.waitToVanish(), "Esc closes the sheet")
 
-            openMenu({ row.rightClick() }, until: edit)
-            clickContextMenuItem(L10n.Common.delete, in: app)
+            openContextMenu(on: row, in: app, until: edit)
+            contextMenuItem(L10n.Common.delete, in: app).click()
             let confirm = app.buttons[AccessibilityIdentifiers.Alert.confirm].firstMatch
             XCTAssertTrue(confirm.waitToAppear(), "Deleting a link asks first")
             confirm.click()
             XCTAssertTrue(row.waitToVanish(), "The deleted link leaves Shared")
-        }
-
-        private func clickContextMenuItem(_ title: String, in app: XCUIApplication) {
-            let item = app.menuItems.matching(NSPredicate(format: "title == %@", title))
-                .allElementsBoundByIndex.first(where: \.isHittable)
-            XCTAssertNotNil(item, "The open menu offers \(title)")
-            item?.click()
         }
     }
 #endif

@@ -21,15 +21,15 @@
             let trashed = text(Fixture.file, in: app)
             XCTAssertTrue(trashed.waitToAppear(), "The deleted file should be in the Trash section")
 
-            trashed.rightClick()
-            XCTAssertTrue(app.menuItems[L10n.Trash.restore].waitToAppear(), "Right click should offer Restore")
-            app.menuItems[L10n.Trash.restore].click()
+            let restore = contextMenuItem(L10n.Trash.restore, in: app)
+            openContextMenu(on: trashed, in: app, until: restore)
+            restore.click()
             XCTAssertTrue(trashed.waitToVanish(), "The restored file should leave the trash")
 
             let confirm = app.buttons[AccessibilityIdentifiers.Alert.confirm].firstMatch
             let budget = text(UITestFixture.TrashEntry.oldBudget.name, in: app)
-            let deleteForever = app.menuItems[L10n.Trash.deletePermanently]
-            openMenu({ budget.rightClick() }, until: deleteForever)
+            let deleteForever = contextMenuItem(L10n.Trash.deletePermanently, in: app)
+            openContextMenu(on: budget, in: app, until: deleteForever)
             deleteForever.click()
             XCTAssertTrue(confirm.waitToAppear(), "Delete Permanently asks first")
             confirm.click()

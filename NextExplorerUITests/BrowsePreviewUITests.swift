@@ -8,7 +8,10 @@
             let app = launchApp(auth: .loggedIn, scenario: .empty)
             let browse = BrowseScreen(app: app)
             XCTAssertTrue(TabBar(app: app).browse.waitToAppear())
-            XCTAssertTrue(browse.emptyStateMessage.waitToAppear(), "An empty listing should show the empty state")
+            XCTAssertTrue(
+                browse.noVolumesMessage.waitToAppear(),
+                "A server with nothing at its root says it has no volumes"
+            )
             XCTAssertFalse(browse.item(Fixture.folder).exists, "An empty listing should show no fixture items")
         }
 

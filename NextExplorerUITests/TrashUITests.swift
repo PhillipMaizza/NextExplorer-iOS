@@ -20,12 +20,14 @@
         func testADeletedFileIsRestoredAndTheSeededTrashOpensAFolderAndEmpties() {
             let app = launchApp()
             let browse = BrowseScreen(app: app)
-            XCTAssertTrue(browse.item(Fixture.file).waitToAppear())
+            openFolder(Fixture.folder, in: browse)
+            XCTAssertTrue(scrollTo(browse.row(Fixture.file), in: app))
             openMenu({ browse.row(Fixture.file).longPress() }, until: browse.deleteAction)
             browse.deleteAction.tap()
             XCTAssertTrue(browse.deleteConfirmButton.waitToAppear())
             browse.deleteConfirmButton.tap()
             XCTAssertTrue(browse.item(Fixture.file).waitToVanish(), "A confirmed delete should remove the row")
+            app.navigationBars.buttons.firstMatch.tap()
 
             _ = openTrash(app)
             XCTAssertTrue(browse.item(Fixture.file).waitToAppear(), "The deleted file should be in the trash")
@@ -68,10 +70,11 @@
                 "Empty Trash should ask first"
             )
             app.labeledButton(L10n.Trash.emptyTrash).tap()
-            XCTAssertTrue(app.staticTexts[L10n.Trash.emptyState].waitToAppear(), "The trash should be empty")
+            XCTAssertTrue(app.staticTexts[L10n.EmptyGuide.trashTitle].waitToAppear(), "The trash should be empty")
 
             app.navigationBars.buttons.element(boundBy: 0).tap()
-            XCTAssertTrue(browse.item(Fixture.file).waitToAppear(), "The restored file should be back in its folder")
+            openFolder(Fixture.folder, in: browse)
+            XCTAssertTrue(scrollTo(browse.row(Fixture.file), in: app), "The restored file should be back in its folder")
         }
     }
 #endif
