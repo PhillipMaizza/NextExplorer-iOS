@@ -269,7 +269,7 @@
     #Preview("Saving") {
         editSharePreview(.previewCard()) {
             $0.label = "Renamed"
-            $0.isSaving = true
+            $0.stage = .saving
         }
     }
 

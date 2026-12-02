@@ -47,8 +47,22 @@ public struct EditShareFeature {
         public var selectedUserIDs: Set<User.ID> = []
         public var usersPhase: DataPhase = .idle
 
-        public var isSaving = false
-        public var isConfirmingDiscard = false
+        public var stage = Stage.editing
+
+        public enum Stage: Equatable, Sendable {
+            case editing
+            case confirmingDiscard
+            case saving
+        }
+
+        public var isSaving: Bool {
+            stage == .saving
+        }
+
+        public var isConfirmingDiscard: Bool {
+            stage == .confirmingDiscard
+        }
+
         public var fieldError: FieldError?
         public var errorMessage: String?
         @Shared(.inMemory(SharedFeature.revisionKey)) var shareLinksRevision = 0
@@ -298,15 +312,19 @@ public struct EditShareFeature {
             case .cancelTapped:
                 guard !state.isSaving else { return .none }
                 guard state.hasEdits else { return leave() }
-                state.isConfirmingDiscard = true
+                state.stage = .confirmingDiscard
                 return .none
 
             case .discardCancelled:
-                state.isConfirmingDiscard = false
+                if state.stage == .confirmingDiscard {
+                    state.stage = .editing
+                }
                 return .none
 
             case .discardConfirmed:
-                state.isConfirmingDiscard = false
+                if state.stage == .confirmingDiscard {
+                    state.stage = .editing
+                }
                 return leave()
 
             case .saveTapped:
@@ -319,7 +337,7 @@ public struct EditShareFeature {
                     state.fieldError = .pastExpiration
                     return .none
                 }
-                state.isSaving = true
+                state.stage = .saving
                 state.fieldError = nil
                 state.errorMessage = nil
                 let request = UpdateShareRequest(
@@ -342,12 +360,12 @@ public struct EditShareFeature {
                 .cancellable(id: CancelID.save, cancelInFlight: true)
 
             case let .saveResponse(.success(updated)):
-                state.isSaving = false
+                state.stage = .editing
                 state.$shareLinksRevision.withLock { $0 += 1 }
                 return .send(.delegate(.updated(updated)))
 
             case let .saveResponse(.failure(error)):
-                state.isSaving = false
+                state.stage = .editing
                 state.errorMessage = error.userMessage
                 return .none
 

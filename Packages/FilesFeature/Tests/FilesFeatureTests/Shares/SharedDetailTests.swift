@@ -384,11 +384,11 @@ struct SharedDetailTests {
             $0.editPopover = .inline
             $0.editSheet = edit
         }
-        await store.receive(\.editSheet.saveTapped) { $0.editSheet?.isSaving = true }
+        await store.receive(\.editSheet.saveTapped) { $0.editSheet?.stage = .saving }
         await store.send(.accessChoiceChosen(share, .canEdit))
         gate.open()
         await store.receive(\.editSheet.saveResponse.failure) {
-            $0.editSheet?.isSaving = false
+            $0.editSheet?.stage = .editing
             $0.editSheet?.errorMessage = failure.userMessage
             $0.actionErrorMessage = failure.userMessage
         }
@@ -420,9 +420,9 @@ struct SharedDetailTests {
             $0.editPopover = .inline
             $0.editSheet = edit
         }
-        await store.receive(\.editSheet.saveTapped) { $0.editSheet?.isSaving = true }
+        await store.receive(\.editSheet.saveTapped) { $0.editSheet?.stage = .saving }
         await store.receive(\.editSheet.saveResponse.failure) {
-            $0.editSheet?.isSaving = false
+            $0.editSheet?.stage = .editing
             $0.editSheet?.errorMessage = FilesClientError.offline.userMessage
             $0.actionErrorMessage = FilesClientError.offline.userMessage
         }

@@ -133,10 +133,10 @@ struct EditShareFeatureTests {
             }
         }
 
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveTapped) { $0.stage = .saving }
         gate.open()
         await store.receive(\.saveResponse.success) {
-            $0.isSaving = false
+            $0.stage = .editing
             $0.$shareLinksRevision.withLock { $0 = 1 }
         }
         await store.receive(.delegate(.updated(updated)))
@@ -175,9 +175,9 @@ struct EditShareFeatureTests {
             $0.filesClient.updateShareLink = { _, _, _ in throw FilesClientError.server(statusCode: 403) }
         }
 
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveTapped) { $0.stage = .saving }
         await store.receive(\.saveResponse.failure) {
-            $0.isSaving = false
+            $0.stage = .editing
             $0.errorMessage = FilesClientError.server(statusCode: 403).userMessage
         }
     }

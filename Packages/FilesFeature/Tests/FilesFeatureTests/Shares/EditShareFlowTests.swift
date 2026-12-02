@@ -170,11 +170,11 @@ struct EditShareFlowTests {
             $0.dismiss = DismissEffect { dismissals.withValue { $0 += 1 } }
         }
 
-        await store.send(.cancelTapped) { $0.isConfirmingDiscard = true }
-        await store.send(.discardCancelled) { $0.isConfirmingDiscard = false }
+        await store.send(.cancelTapped) { $0.stage = .confirmingDiscard }
+        await store.send(.discardCancelled) { $0.stage = .editing }
         #expect(dismissals.value == 0)
-        await store.send(.cancelTapped) { $0.isConfirmingDiscard = true }
-        await store.send(.discardConfirmed) { $0.isConfirmingDiscard = false }
+        await store.send(.cancelTapped) { $0.stage = .confirmingDiscard }
+        await store.send(.discardConfirmed) { $0.stage = .editing }
         #expect(dismissals.value == 1)
     }
 
