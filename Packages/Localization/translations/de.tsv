@@ -412,6 +412,9 @@ settings.sectionInfo	Info
 settings.toggleShowHiddenFiles	Ausgeblendete Dateien anzeigen
 settings.toggleRenderHTML	HTML-Seiten rendern
 settings.toggleRenderMarkdown	Markdown-Dateien rendern
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	Office-Dateien in ONLYOFFICE bearbeiten
+settings.toggleOpenInOnlyOfficeFooter	Wenn deaktiviert, werden Dokumente, Tabellen und Präsentationen in der Vorschau geöffnet.
 settings.toggleHaptics	Haptik
 settings.toggleShowThumbnails	Miniaturen anzeigen
 settings.toggleShowExtensions	Dateiendungen anzeigen

@@ -627,6 +627,9 @@ settings.sectionInfo	Інформація
 settings.toggleShowHiddenFiles	Показувати приховані файли
 settings.toggleRenderHTML	Відображати сторінки HTML
 settings.toggleRenderMarkdown	Відображати файли Markdown
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	Редагувати файли Office в ONLYOFFICE
+settings.toggleOpenInOnlyOfficeFooter	Якщо вимкнено, документи, таблиці та презентації відкриваються в попередньому перегляді.
 settings.toggleHaptics	Тактильний відгук
 settings.toggleShowThumbnails	Показувати мініатюри
 settings.toggleShowExtensions	Показувати розширення файлів

@@ -80,11 +80,31 @@ struct SettingsAppearTests: SettingsFeatureTestSupport {
             }
         }
 
-        await store.send(.serverFeaturesResponse(ServerFeatures(isVolumeUsageEnabled: false)))
+        await store.send(.serverFeaturesResponse(ServerFeatures(isVolumeUsageEnabled: false))) {
+            $0.features = ServerFeatures(isVolumeUsageEnabled: false)
+        }
 
         #expect(!store.state.isVolumeUsageEnabled)
         #expect(store.state.serverUsage.isEmpty)
         #expect(volumeReads.value == 0)
+    }
+
+    @Test(
+        "The ONLYOFFICE switch shows only when the server offers office types",
+        arguments: [
+            (officeExtensions: [TestKind.word], isAvailable: true),
+            (officeExtensions: [String](), isAvailable: false),
+        ]
+    )
+    func officeSwitchFollowsTheServer(officeExtensions: [String], isAvailable: Bool) async {
+        let store = makeStore()
+        #expect(!store.state.isOfficeEditorAvailable)
+
+        await store.send(.serverFeaturesResponse(ServerFeatures(officeExtensions: officeExtensions))) {
+            $0.features = ServerFeatures(officeExtensions: officeExtensions)
+        }
+
+        #expect(store.state.isOfficeEditorAvailable == isAvailable)
     }
 
     @Test
@@ -108,7 +128,8 @@ struct SettingsAppearTests: SettingsFeatureTestSupport {
         }
 
         await store
-            .send(.serverFeaturesResponse(ServerFeatures(isVolumeUsageEnabled: true))) { $0.isVolumeUsageEnabled = true
+            .send(.serverFeaturesResponse(ServerFeatures(isVolumeUsageEnabled: true))) {
+                $0.features = ServerFeatures(isVolumeUsageEnabled: true)
             }
         await store.receive(\.volumesResponse) {
             $0.serverUsage = [
@@ -136,7 +157,8 @@ struct SettingsAppearTests: SettingsFeatureTestSupport {
         }
 
         await store
-            .send(.serverFeaturesResponse(ServerFeatures(isVolumeUsageEnabled: true))) { $0.isVolumeUsageEnabled = true
+            .send(.serverFeaturesResponse(ServerFeatures(isVolumeUsageEnabled: true))) {
+                $0.features = ServerFeatures(isVolumeUsageEnabled: true)
             }
         await store.receive(\.volumesResponse) { $0.serverUsage = [SettingsFeature.VolumeUsage(
             volume: media,

@@ -588,6 +588,9 @@ settings.sectionInfo	ข้อมูล
 settings.toggleShowHiddenFiles	แสดงไฟล์ที่ซ่อน
 settings.toggleRenderHTML	แสดงผลหน้า HTML
 settings.toggleRenderMarkdown	แสดงผลไฟล์ Markdown
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	แก้ไขไฟล์ Office ใน ONLYOFFICE
+settings.toggleOpenInOnlyOfficeFooter	เมื่อปิด เอกสาร สเปรดชีต และงานนำเสนอจะเปิดในตัวอย่าง
 settings.toggleHaptics	การตอบสนองแบบสัมผัส
 settings.toggleShowThumbnails	แสดงภาพขนาดย่อ
 settings.toggleShowExtensions	แสดงนามสกุลไฟล์

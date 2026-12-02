@@ -146,10 +146,17 @@ public struct SettingsFeature {
         /// reflects a run started here even after the user navigated away and back.
         @Shared(.inMemory(OfflineDownloadProgress.sharedKey)) public var offlineProgress = OfflineDownloadProgress()
 
-        /// Server disk usage, one row per volume: the iOS take on the web client's volume
-        /// list. Only populated (and only shown) when `GET /api/features` reports
-        /// `volumeUsage.enabled`.
-        public var isVolumeUsageEnabled = false
+        /// `GET /api/features`, once it answers. Server disk usage (one row per volume) shows only
+        /// when it reports `volumeUsage.enabled`, the ONLYOFFICE switch only when it offers office types.
+        public var features: ServerFeatures?
+        public var isVolumeUsageEnabled: Bool {
+            features?.isVolumeUsageEnabled ?? false
+        }
+
+        public var isOfficeEditorAvailable: Bool {
+            !(features?.officeExtensions.isEmpty ?? true)
+        }
+
         public var serverUsage: IdentifiedArrayOf<VolumeUsage> = []
 
         public init(serverURL: URL, user: User) {
@@ -685,7 +692,7 @@ public struct SettingsFeature {
             return .none
 
         case let .serverFeaturesResponse(features):
-            state.isVolumeUsageEnabled = features.isVolumeUsageEnabled
+            state.features = features
             guard features.isVolumeUsageEnabled else { return .none }
             let serverURL = state.serverURL
             let filesClient = filesClient

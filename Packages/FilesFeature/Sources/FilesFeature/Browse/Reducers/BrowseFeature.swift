@@ -179,6 +179,7 @@ public struct BrowseFeature {
         var rootSort: FolderSort?
         @Shared(.appStorage(AppStorageKeys.defaultSortOption)) var defaultSortOption = SortOption.name
         @Shared(.appStorage(AppStorageKeys.defaultSortDirection)) var defaultSortDirection = SortDirection.ascending
+        @Shared(.appStorage(AppStorageKeys.openOfficeInEditor)) var shouldOpenOfficeInEditor = true
 
         public var sortOption: SortOption {
             savedSort?.option ?? defaultSortOption

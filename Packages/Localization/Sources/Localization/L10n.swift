@@ -1027,6 +1027,7 @@ public enum L10n {
         public static var sectionInfo: String { tr("settings.sectionInfo") }  // "Info"
         public static var sectionLegal: String { tr("settings.sectionLegal") }  // "Legal"
         public static var sectionLicenses: String { tr("settings.sectionLicenses") }  // "Licenses"
+        public static var sectionOnlyOffice: String { tr("settings.sectionOnlyOffice") }  // "ONLYOFFICE"
         public static var sectionPasting: String { tr("settings.sectionPasting") }  // "Pasting"
         public static var sectionSecurity: String { tr("settings.sectionSecurity") }  // "Security"
         public static var sectionServerStorage: String { tr("settings.sectionServerStorage") }  // "Server Storage"
@@ -1043,6 +1044,8 @@ public enum L10n {
         public static var toggleHaptics: String { tr("settings.toggleHaptics") }  // "Haptics"
         public static var toggleKeepClipboard: String { tr("settings.toggleKeepClipboard") }  // "Keep Items After Paste"
         public static var toggleKeepClipboardSubtitle: String { tr("settings.toggleKeepClipboardSubtitle") }
+        public static var toggleOpenInOnlyOffice: String { tr("settings.toggleOpenInOnlyOffice") }  // "Edit Office Files in ONLYOFFICE"
+        public static var toggleOpenInOnlyOfficeFooter: String { tr("settings.toggleOpenInOnlyOfficeFooter") }
         public static var toggleRenderHTML: String { tr("settings.toggleRenderHTML") }  // "Render HTML Pages"
         public static var toggleRenderMarkdown: String { tr("settings.toggleRenderMarkdown") }  // "Render Markdown Files"
         public static var toggleShowExtensions: String { tr("settings.toggleShowExtensions") }  // "Show Filename Extensions"

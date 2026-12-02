@@ -52,6 +52,7 @@ struct GeneralSettingsSection: View {
     @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
     @AppStorage(AppStorageKeys.renderHTMLPages) private var shouldRenderHTMLPages = false
     @AppStorage(AppStorageKeys.renderMarkdownPages) private var shouldRenderMarkdownPages = false
+    @AppStorage(AppStorageKeys.openOfficeInEditor) private var shouldOpenOfficeInEditor = true
     @AppStorage(AppStorageKeys.hapticsEnabled) private var isHapticsEnabled = true
     @AppStorage(AppStorageKeys.appLanguage) private var appLanguage = ""
 
@@ -123,6 +124,23 @@ struct GeneralSettingsSection: View {
                 #endif
             } header: {
                 SettingsSectionHeader(L10n.Settings.sectionGeneral)
+            }
+            .listRowBackground(Color.backgroundSecondary)
+        }
+        if store.isOfficeEditorAvailable, filter.matches(L10n.Settings.toggleOpenInOnlyOffice) {
+            Section {
+                DSToggleRow(
+                    title: L10n.Settings.toggleOpenInOnlyOffice,
+                    icon: IconKit.rename,
+                    isOn: $shouldOpenOfficeInEditor
+                )
+            } header: {
+                SettingsSectionHeader(L10n.Settings.sectionOnlyOffice)
+            } footer: {
+                if !filter.isActive {
+                    Text(L10n.Settings.toggleOpenInOnlyOfficeFooter)
+                        .type(.body3(.regular), style: .tertiary)
+                }
             }
             .listRowBackground(Color.backgroundSecondary)
         }

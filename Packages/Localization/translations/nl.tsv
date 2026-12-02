@@ -412,6 +412,9 @@ settings.sectionInfo	Info
 settings.toggleShowHiddenFiles	Verborgen bestanden tonen
 settings.toggleRenderHTML	HTML-pagina's weergeven
 settings.toggleRenderMarkdown	Markdown-bestanden weergeven
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	Office-bestanden bewerken in ONLYOFFICE
+settings.toggleOpenInOnlyOfficeFooter	Als dit uit staat, openen documenten, spreadsheets en presentaties in de voorvertoning.
 settings.toggleHaptics	Haptische feedback
 settings.toggleShowThumbnails	Miniaturen tonen
 settings.toggleShowExtensions	Bestandsextensies tonen

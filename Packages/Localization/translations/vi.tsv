@@ -588,6 +588,9 @@ settings.sectionInfo	Thông tin
 settings.toggleShowHiddenFiles	Hiện tệp ẩn
 settings.toggleRenderHTML	Hiển thị trang HTML
 settings.toggleRenderMarkdown	Hiển thị tệp Markdown
+settings.sectionOnlyOffice	ONLYOFFICE
+settings.toggleOpenInOnlyOffice	Sửa tệp Office trong ONLYOFFICE
+settings.toggleOpenInOnlyOfficeFooter	Khi tắt, tài liệu, bảng tính và bản trình bày sẽ mở trong bản xem trước.
 settings.toggleHaptics	Phản hồi xúc giác
 settings.toggleShowThumbnails	Hiện ảnh thu nhỏ
 settings.toggleShowExtensions	Hiện phần mở rộng tên tệp
