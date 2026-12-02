@@ -13,7 +13,7 @@ import ShareUploads
 /// built (`showHiddenFiles`, `showThumbnails`, see `UserPreferences`), and sign out.
 /// The sign out network call itself is owned by the parent (`AuthenticatedFeature`,
 /// which already holds `authClient`); this only surfaces the confirmed tap and
-/// displays whatever `isSigningOut` the parent drives back down.
+/// displays whatever `accountChange` the parent drives back down.
 @Reducer
 public struct SettingsFeature {
     /// Whether the account can use the password rows: a single sign on account has no password
@@ -41,11 +41,43 @@ public struct SettingsFeature {
     public struct State: Equatable {
         public var serverURL: URL
         public var user: User
-        public var isSigningOut = false
-        /// Set by the parent when a sign out, removal or switch could not read the stored accounts,
-        /// so the screen says why nothing happened; cleared when the next one starts.
-        public var hasAccountChangeFailed = false
-        public var isConfirmingSignOut = false
+        public var accountChange = AccountChange.idle
+
+        public enum AccountChange: Equatable, Sendable {
+            case idle
+            case confirmingSignOut
+            case signingOut
+            case leaving
+            /// Set by the parent when a sign out, removal or switch could not read the stored
+            /// accounts, so the screen says why nothing happened; cleared when the next one starts.
+            case failed
+            case signOutFailed
+        }
+
+        public var isSigningOut: Bool {
+            accountChange == .signingOut || accountChange == .leaving
+        }
+
+        public var isConfirmingSignOut: Bool {
+            [.confirmingSignOut, .signingOut, .signOutFailed].contains(accountChange)
+        }
+
+        public var hasAccountChangeFailed: Bool {
+            accountChange == .failed || accountChange == .signOutFailed
+        }
+
+        public mutating func accountChangeFailed() {
+            accountChange = accountChange == .signingOut ? .signOutFailed : .failed
+        }
+
+        public mutating func clearAccountChangeFailure() {
+            switch accountChange {
+            case .failed: accountChange = .idle
+            case .signOutFailed: accountChange = .confirmingSignOut
+            case .idle, .confirmingSignOut, .signingOut, .leaving: break
+            }
+        }
+
         /// Whether the account has a password, from `GET /api/auth/methods`.
         public var passwordStatus: PasswordStatus = .unknown
         /// Whether the server allows password sign in, from `GET /api/auth/status`.
@@ -826,17 +858,25 @@ public struct SettingsFeature {
             return .syncPreference(.showThumbnails, value, in: state.$preferences, serverURL: state.serverURL)
 
         case .signOutButtonTapped:
-            state.isConfirmingSignOut = true
+            guard state.accountChange == .idle || state.accountChange == .failed else { return .none }
+            state.accountChange = .confirmingSignOut
             return .none
 
         case .cancelSignOutTapped:
-            state.isConfirmingSignOut = false
+            switch state.accountChange {
+            case .confirmingSignOut: state.accountChange = .idle
+            case .signOutFailed: state.accountChange = .failed
+            case .idle, .signingOut, .leaving, .failed: break
+            }
             return .none
 
         case .confirmSignOutTapped:
-            // Keep the confirmation sheet up: the parent flips `isSigningOut`, which drives
+            // Keep the confirmation sheet up: the parent moves `accountChange` on, which drives
             // the sheet's confirm spinner, and the whole authenticated scope (this sheet
             // with it) is torn down once sign out finishes.
+            guard state.accountChange == .confirmingSignOut || state.accountChange == .signOutFailed else {
+                return .none
+            }
             return .send(.delegate(.signOutButtonTapped))
 
         case let .switchAccountTapped(id):

@@ -225,9 +225,11 @@ extension AppSuites {
             let store = makeAuthenticatedStore(AppFixtures.serverA, AppFixtures.userA, clock: clock)
 
             await store.send(.mainTab(.delegate(.signOutButtonTapped))) {
-                $0.mainTab.settings.isSigningOut = true
+                $0.mainTab.settings.accountChange = .signingOut
             }
-            await store.receive(\.accountChangeResolved, nil)
+            await store.receive(\.accountChangeResolved, nil) {
+                $0.mainTab.settings.accountChange = .leaving
+            }
             await clock.advance(by: .seconds(0.4))
             await store.receive(\.delegate.activeAccountChanged, nil)
 

@@ -841,7 +841,7 @@
  "Packages/FilesFeature/Tests/FilesFeatureTests/Settings/SettingsAppearTests.swift": 4,
  "Packages/FilesFeature/Tests/FilesFeatureTests/Settings/SettingsClientCertificateTests.swift": 3,
  "Packages/FilesFeature/Tests/FilesFeatureTests/Settings/SettingsFeatureTestSupport.swift": 2,
- "Packages/FilesFeature/Tests/FilesFeatureTests/Settings/SettingsPreferencesTests.swift": 3,
+ "Packages/FilesFeature/Tests/FilesFeatureTests/Settings/SettingsPreferencesTests.swift": 1,
  "Packages/FilesFeature/Tests/FilesFeatureTests/Settings/SettingsTestSupport.swift": 1,
  "Packages/FilesFeature/Tests/FilesFeatureTests/Shares/CreateShareLinkFeatureTests.swift": 1,
  "Packages/FilesFeature/Tests/FilesFeatureTests/Shares/EditShareFeatureTests.swift": 4,

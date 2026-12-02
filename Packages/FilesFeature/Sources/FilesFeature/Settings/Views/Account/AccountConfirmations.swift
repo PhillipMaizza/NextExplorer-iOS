@@ -152,7 +152,11 @@ private func confirmationsPreview(_ mutate: (inout SettingsFeature.State) -> Voi
 }
 
 #Preview("Sign out") {
-    confirmationsPreview { $0.isConfirmingSignOut = true }
+    confirmationsPreview { $0.accountChange = .confirmingSignOut }
+}
+
+#Preview("Sign out failed") {
+    confirmationsPreview { $0.accountChange = .signOutFailed }
 }
 
 #Preview("Change password") {

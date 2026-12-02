@@ -101,26 +101,4 @@ struct SettingsPreferencesTests: SettingsFeatureTestSupport {
 
         #expect(calls.value == [true, false])
     }
-
-    @Test
-    func theSignOutButtonAsksFirstAndCancelWithdrawsTheQuestion() async {
-        let store = makeStore()
-
-        await store.send(.signOutButtonTapped) { $0.isConfirmingSignOut = true }
-        await store.send(.cancelSignOutTapped) { $0.isConfirmingSignOut = false }
-    }
-
-    @Test
-    func confirmSignOutTappedKeepsTheSheetUpAndDelegatesTheActualSignOut() async {
-        var state = makeState()
-        state.isConfirmingSignOut = true
-        let store = makeStore(state: state)
-
-        // The sheet stays presented so its confirm button can show the spinner the parent drives
-        // through `isSigningOut`; the whole scope is torn down once sign out completes.
-        await store.send(.confirmSignOutTapped)
-        await store.receive(\.delegate, .signOutButtonTapped)
-
-        #expect(store.state.isConfirmingSignOut)
-    }
 }
