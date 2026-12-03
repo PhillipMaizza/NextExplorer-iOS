@@ -124,45 +124,12 @@ struct NextExplorerApp: App {
     #endif
 
     var body: some Scene {
-        WindowGroup {
-            AppView(store: Self.store)
-                // Share uploads that ran or finished while the app was closed or in the background
-                // get cleaned up and reported each time the app comes to the front.
-                .onChange(of: scenePhase, initial: true) { _, phase in
-                    guard phase == .active else { return }
-                    BackgroundUploadEvents.startPeriodicReconnect()
-                    Task.detached { await BackgroundUploadEvents.sceneDidBecomeActive() }
-                }
-                .tint(Color.accent)
-                .appAppearance(appearanceMode)
-                .observesFoldableHinge()
-            #if os(macOS)
-                // A Mac window always gets the regular width sidebar layout, never the phone tab bar.
-                .environment(\.horizontalSizeClass, .regular)
-                .frame(minWidth: MacWindow.minWidth, minHeight: MacWindow.minHeight)
-                .macFrostedWindow()
-                .handlesExternalEvents(preferring: MacWindow.externalEvents, allowing: MacWindow.externalEvents)
-            #endif
-            #if DEBUG
-            .disablesAnimationsUnderUITest()
-            .onAppear {
-                // Under XCUITest, collapse animation durations once the window is attached.
-                DispatchQueue.main.async {
-                    UITestSupport.applyAnimationSpeedIfNeeded()
-                    UITestSupport.applyOrientationIfNeeded()
-                }
-            }
-            #endif
-        }
         #if os(macOS)
-        .defaultSize(width: MacWindow.defaultWidth, height: MacWindow.defaultHeight)
-        // The session comes from the store, so the main window always opens fresh.
-        .restorationBehavior(.disabled)
-        .commands { NextExplorerCommands(store: Self.store) }
-        #elseif os(iOS)
-        .commands { IOSKeyboardCommands(store: Self.store) }
-        #endif
-        #if os(macOS)
+            WindowGroup(id: MacWindow.id) { mainWindow }
+                .defaultSize(width: MacWindow.defaultWidth, height: MacWindow.defaultHeight)
+                // The session comes from the store, so the main window always opens fresh.
+                .restorationBehavior(.disabled)
+                .commands { NextExplorerCommands(store: Self.store) }
             Window(L10n.Menu.about, id: MacAboutView.windowID) {
                 MacAboutView(onTip: { Self.openTipJar() })
                     .containerBackground(Color.macCard, for: .window)
@@ -178,12 +145,47 @@ struct NextExplorerApp: App {
                     .followsAppLanguage()
                     .appAppearance(appearanceMode)
             }
+        #else
+            WindowGroup { mainWindow }
+                .commands { IOSKeyboardCommands(store: Self.store) }
+        #endif
+    }
+
+    private var mainWindow: some View {
+        AppView(store: Self.store)
+            // Share uploads that ran or finished while the app was closed or in the background
+            // get cleaned up and reported each time the app comes to the front.
+            .onChange(of: scenePhase, initial: true) { _, phase in
+                guard phase == .active else { return }
+                BackgroundUploadEvents.startPeriodicReconnect()
+                Task.detached { await BackgroundUploadEvents.sceneDidBecomeActive() }
+            }
+            .tint(Color.accent)
+            .appAppearance(appearanceMode)
+            .observesFoldableHinge()
+        #if os(macOS)
+            // A Mac window always gets the regular width sidebar layout, never the phone tab bar.
+            .environment(\.horizontalSizeClass, .regular)
+            .frame(minWidth: MacWindow.minWidth, minHeight: MacWindow.minHeight)
+            .macFrostedWindow()
+            .handlesExternalEvents(preferring: MacWindow.externalEvents, allowing: MacWindow.externalEvents)
+        #endif
+        #if DEBUG
+        .disablesAnimationsUnderUITest()
+        .onAppear {
+            // Under XCUITest, collapse animation durations once the window is attached.
+            DispatchQueue.main.async {
+                UITestSupport.applyAnimationSpeedIfNeeded()
+                UITestSupport.applyOrientationIfNeeded()
+            }
+        }
         #endif
     }
 }
 
 #if os(macOS)
     private enum MacWindow {
+        static let id = "main"
         static let minWidth: CGFloat = 800
         static let minHeight: CGFloat = 520
         static let defaultWidth: CGFloat = 1180

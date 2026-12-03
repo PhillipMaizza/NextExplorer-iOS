@@ -27,6 +27,7 @@ public enum LaunchMigrations {
         _ = start(steps: .live)
         Task.detached(priority: .utility) {
             LegacyCacheCleanup.runIfNeeded()
+            LegacyWindowFrameCleanup.run()
             HTTPCookieStorage.shared.removeCookies(since: .distantPast)
             await PendingAccountWipeRecovery.runAtLaunch()
             // What an earlier run's thumbnails left over the cap goes before this run adds more.

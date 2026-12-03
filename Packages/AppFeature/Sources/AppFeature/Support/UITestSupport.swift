@@ -589,7 +589,9 @@
             // leak between launches and make the suite order dependent: every test starts from the
             // shipped defaults.
             if let bundleID = Bundle.main.bundleIdentifier {
-                UserDefaults.standard.removePersistentDomain(forName: bundleID)
+                for key in (UserDefaults.standard.persistentDomain(forName: bundleID) ?? [:]).keys {
+                    UserDefaults.standard.removeObject(forKey: key)
+                }
             }
 
             if environment[UITestSupport.disableAnimationsFlag] == UITestLaunchKey.on {
