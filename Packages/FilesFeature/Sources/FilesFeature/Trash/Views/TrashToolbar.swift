@@ -19,29 +19,29 @@ struct TrashToolbar: ToolbarContent {
                     ToolbarSpacer(.fixed, placement: .topBarTrailing)
                 }
             }
-        #endif
-        selectSortToolbar(
-            isSelecting: store.isSelecting,
-            isAllSelected: store.isAllSelected,
-            menuItems: store.items.isEmpty ? [] : store.isBusy ? .sort : [.select, .sort],
-            isGridView: false,
-            onSelectModeToggled: { store.send(.selectModeToggled) },
-            onSelectAllToggled: { store.send(.selectAllTapped) },
-            onCancel: { store.send(.selectModeToggled) },
-            onToggleViewMode: {},
-            extraMenuItems: {
-                Divider()
-                Button(role: .destructive) { store.send(.emptyTrashTapped) } label: {
-                    Label { Text(L10n.Trash.emptyTrash) } icon: { IconKit.delete }
+            selectSortToolbar(
+                isSelecting: store.isSelecting,
+                isAllSelected: store.isAllSelected,
+                menuItems: store.items.isEmpty ? [] : store.isBusy ? .sort : [.select, .sort],
+                isGridView: false,
+                onSelectModeToggled: { store.send(.selectModeToggled) },
+                onSelectAllToggled: { store.send(.selectAllTapped) },
+                onCancel: { store.send(.selectModeToggled) },
+                onToggleViewMode: {},
+                extraMenuItems: {
+                    Divider()
+                    Button(role: .destructive) { store.send(.emptyTrashTapped) } label: {
+                        Label { Text(L10n.Trash.emptyTrash) } icon: { IconKit.delete }
+                    }
+                    .tint(.red)
+                    .disabled(store.items.isEmpty || store.isBusy)
                 }
-                .tint(.red)
-                .disabled(store.items.isEmpty || store.isBusy)
+            ) {
+                Button(action: onSort) {
+                    Label { Text(L10n.Common.sort) } icon: { IconKit.sort }
+                }
             }
-        ) {
-            Button(action: onSort) {
-                Label { Text(L10n.Common.sort) } icon: { IconKit.sort }
-            }
-        }
+        #endif
         if store.isSelecting {
             TrashSelectionToolbar(
                 isDisabled: store.selectedIDs.isEmpty || store.isBusy,

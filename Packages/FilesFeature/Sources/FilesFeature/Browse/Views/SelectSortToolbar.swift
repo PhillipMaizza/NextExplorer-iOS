@@ -12,36 +12,30 @@ struct MoreMenuItems: OptionSet {
     static let clipboard = MoreMenuItems(rawValue: 1 << 3)
 }
 
-/// The "Select / Sort / Grid List" toolbar chrome shared by Browse, Favorites, and Downloads:
-/// the ellipsis menu with a "Select" entry, the top left Select All/Deselect All button plus
-/// trailing Cancel once selecting, the grid/list toggle, the grid settings button in grid mode, and
-/// the Trash button when the caller passes `onTrash`. What differs per screen: the sort menu's actual options, and what
-/// shows in the bottom bar while selecting: stays with
-/// each caller rather than being forced into this shared shape.
-@MainActor
-@ToolbarContentBuilder
-func selectSortToolbar(
-    isSelecting: Bool,
-    isAllSelected: Bool,
-    menuItems: MoreMenuItems,
-    isGridView: Bool,
-    onSelectModeToggled: @escaping () -> Void,
-    onSelectAllToggled: @escaping () -> Void,
-    onCancel: @escaping () -> Void,
-    onToggleViewMode: @escaping () -> Void,
-    onTrash: (() -> Void)? = nil,
-    @ViewBuilder extraMenuItems: () -> some View = { EmptyView() },
-    @ViewBuilder clipboardMenu: () -> some View = { EmptyView() },
-    @ViewBuilder sortMenu: () -> some View
-) -> some ToolbarContent {
-    #if os(macOS)
-        // Mac file lists are tables that select natively, so there is no select mode and
-        // no view toggle; the toolbar keeps only sort.
-        ToolbarItemGroup(placement: .navigation) {
-            sortMenu()
-                .labelStyle(.iconOnly)
-        }
-    #else
+#if os(iOS)
+    /// The "Select / Sort / Grid List" toolbar chrome shared by Browse, Favorites, and Downloads:
+    /// the ellipsis menu with a "Select" entry, the top left Select All/Deselect All button plus
+    /// trailing Cancel once selecting, the grid/list toggle, the grid settings button in grid mode, and
+    /// the Trash button when the caller passes `onTrash`. What differs per screen: the sort menu's actual options, and
+    /// what
+    /// shows in the bottom bar while selecting: stays with
+    /// each caller rather than being forced into this shared shape.
+    @MainActor
+    @ToolbarContentBuilder
+    func selectSortToolbar(
+        isSelecting: Bool,
+        isAllSelected: Bool,
+        menuItems: MoreMenuItems,
+        isGridView: Bool,
+        onSelectModeToggled: @escaping () -> Void,
+        onSelectAllToggled: @escaping () -> Void,
+        onCancel: @escaping () -> Void,
+        onToggleViewMode: @escaping () -> Void,
+        onTrash: (() -> Void)? = nil,
+        @ViewBuilder extraMenuItems: () -> some View = { EmptyView() },
+        @ViewBuilder clipboardMenu: () -> some View = { EmptyView() },
+        @ViewBuilder sortMenu: () -> some View
+    ) -> some ToolbarContent {
         if isSelecting {
             ToolbarItem(placement: .topBarLeading) {
                 Button(action: onSelectAllToggled) {
@@ -116,8 +110,8 @@ func selectSortToolbar(
                 }
             }
         }
-    #endif
-}
+    }
+#endif
 
 /// Cancel while selecting: hides the circles first through the screen's `selectModeChrome`, then
 /// ends select mode; with no chrome around it, it ends select mode at once.

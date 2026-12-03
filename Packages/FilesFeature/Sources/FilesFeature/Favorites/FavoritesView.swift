@@ -198,95 +198,97 @@ struct FavoritesView: View {
         .animation(DSMotion.contentReveal, value: listPhase)
         .featureToast(error: store.actionErrorMessage)
         .prefersToolbarItemsInVerticalBar()
-        .toolbar {
-            if !isPadTable {
-                selectSortToolbar(
-                    isSelecting: store.isSelecting,
-                    isAllSelected: store.isAllSelected,
-                    menuItems: store.favorites.isEmpty ? [] : [.select, .viewMode],
-                    isGridView: viewMode == .grid,
-                    onSelectModeToggled: { store.send(.selectModeToggled) },
-                    onSelectAllToggled: { store.send(store.isAllSelected ? .deselectAllTapped : .selectAllTapped) },
-                    onCancel: { store.send(.selectModeToggled) },
-                    onToggleViewMode: {
-                        withAnimation(DSMotion.contentReveal) {
-                            viewModeRaw = viewMode.toggled.rawValue
+        #if os(iOS)
+            .toolbar {
+                if !isPadTable {
+                    selectSortToolbar(
+                        isSelecting: store.isSelecting,
+                        isAllSelected: store.isAllSelected,
+                        menuItems: store.favorites.isEmpty ? [] : [.select, .viewMode],
+                        isGridView: viewMode == .grid,
+                        onSelectModeToggled: { store.send(.selectModeToggled) },
+                        onSelectAllToggled: { store.send(store.isAllSelected ? .deselectAllTapped : .selectAllTapped) },
+                        onCancel: { store.send(.selectModeToggled) },
+                        onToggleViewMode: {
+                            withAnimation(DSMotion.contentReveal) {
+                                viewModeRaw = viewMode.toggled.rawValue
+                            }
+                        },
+                        sortMenu: { EmptyView() }
+                    )
+                }
+            }
+        #endif
+            // Below the toolbar, so its Cancel can hide the circles before select mode ends.
+            .selectModeChrome(isSelecting: store.isSelecting)
+            .dsSheet(item: $store.scope(state: \.editSheet, action: \.editSheet)) { editStore in
+                FavoriteEditSheet(store: editStore, onClose: { store.send(.editSheet(.dismiss)) })
+            }
+            // A tapped file result opens directly in this cover (no folder navigation).
+            .modifier(PreviewHostCover(
+                host: $store.scope(state: \.previewHost, action: \.previewHost),
+                zoom: zoom,
+                onViewShares: { store.send(.viewSharesFromPreviewTapped) }
+            ))
+            .toolbar {
+                // The bar's actions only once something is picked, never greyed out over nothing. Showing
+                // the saved list with no network, only taking kept folders off the device works, so with
+                // nothing kept picked there is no bar at all.
+                let isOffline = store.dataSource != .live
+                let action = store.selectedOfflineAction
+                if !isPadTable, store.isSelecting, !store.selectedFavoriteIDs.isEmpty, store.canActOnSelection {
+                    #if os(iOS)
+                        ToolbarItem(placement: .bottomBar) {
+                            Spacer()
                         }
-                    },
-                    sortMenu: { EmptyView() }
+                    #endif
+                    ToolbarItem(placement: .selectionBar) {
+                        SelectionToolbarButton(
+                            icon: action?.icon ?? IconKit.availableOffline,
+                            tint: action?.tint,
+                            accessibilityLabel: action?.title ?? L10n.Browse.actionAvailableOffline,
+                            isDisabled: action == nil
+                        ) {
+                            store.send(.bulkOfflineTapped)
+                        }
+                    }
+                    if !isOffline {
+                        ToolbarItem(placement: .selectionBar) {
+                            // Filled star, not trash: this only ever unfavorites the selection:
+                            // the underlying folders/files aren't touched, so "delete" iconography
+                            // would overstate what the action does.
+                            SelectionToolbarButton(
+                                icon: IconKit.starFill,
+                                tint: .accent,
+                                accessibilityLabel: L10n.Favorites.actionRemoveFromFavorites,
+                                isDisabled: store.selectedFavoriteIDs.isEmpty
+                            ) {
+                                store.send(.bulkRemoveTapped)
+                            }
+                        }
+                    }
+                }
+            }
+            .dsAlert(isPresented: bulkRemoveConfirmationBinding) {
+                DSAlertSheet(
+                    icon: .unfavorite,
+                    title: bulkRemoveConfirmationTitle,
+                    message: L10n.Favorites.removeMessage,
+                    confirmTitle: L10n.Common.remove,
+                    dismissTitle: L10n.Common.cancel,
+                    role: .destructive,
+                    closeAccessibilityLabel: L10n.Common.close,
+                    onConfirm: { store.send(.bulkRemoveConfirmed) },
+                    onDismiss: { store.send(.bulkRemoveCancelled) }
                 )
             }
-        }
-        // Below the toolbar, so its Cancel can hide the circles before select mode ends.
-        .selectModeChrome(isSelecting: store.isSelecting)
-        .dsSheet(item: $store.scope(state: \.editSheet, action: \.editSheet)) { editStore in
-            FavoriteEditSheet(store: editStore, onClose: { store.send(.editSheet(.dismiss)) })
-        }
-        // A tapped file result opens directly in this cover (no folder navigation).
-        .modifier(PreviewHostCover(
-            host: $store.scope(state: \.previewHost, action: \.previewHost),
-            zoom: zoom,
-            onViewShares: { store.send(.viewSharesFromPreviewTapped) }
-        ))
-        .toolbar {
-            // The bar's actions only once something is picked, never greyed out over nothing. Showing
-            // the saved list with no network, only taking kept folders off the device works, so with
-            // nothing kept picked there is no bar at all.
-            let isOffline = store.dataSource != .live
-            let action = store.selectedOfflineAction
-            if !isPadTable, store.isSelecting, !store.selectedFavoriteIDs.isEmpty, store.canActOnSelection {
-                #if os(iOS)
-                    ToolbarItem(placement: .bottomBar) {
-                        Spacer()
-                    }
-                #endif
-                ToolbarItem(placement: .selectionBar) {
-                    SelectionToolbarButton(
-                        icon: action?.icon ?? IconKit.availableOffline,
-                        tint: action?.tint,
-                        accessibilityLabel: action?.title ?? L10n.Browse.actionAvailableOffline,
-                        isDisabled: action == nil
-                    ) {
-                        store.send(.bulkOfflineTapped)
-                    }
-                }
-                if !isOffline {
-                    ToolbarItem(placement: .selectionBar) {
-                        // Filled star, not trash: this only ever unfavorites the selection:
-                        // the underlying folders/files aren't touched, so "delete" iconography
-                        // would overstate what the action does.
-                        SelectionToolbarButton(
-                            icon: IconKit.starFill,
-                            tint: .accent,
-                            accessibilityLabel: L10n.Favorites.actionRemoveFromFavorites,
-                            isDisabled: store.selectedFavoriteIDs.isEmpty
-                        ) {
-                            store.send(.bulkRemoveTapped)
-                        }
-                    }
-                }
-            }
-        }
-        .dsAlert(isPresented: bulkRemoveConfirmationBinding) {
-            DSAlertSheet(
-                icon: .unfavorite,
-                title: bulkRemoveConfirmationTitle,
-                message: L10n.Favorites.removeMessage,
-                confirmTitle: L10n.Common.remove,
-                dismissTitle: L10n.Common.cancel,
-                role: .destructive,
-                closeAccessibilityLabel: L10n.Common.close,
-                onConfirm: { store.send(.bulkRemoveConfirmed) },
-                onDismiss: { store.send(.bulkRemoveCancelled) }
+            .offlineRemovalAlert(
+                store.offlineRemoval,
+                onConfirm: { store.send(.offlineRemovalConfirmed, animation: DSMotion.listDiff) },
+                onCancel: { store.send(.offlineRemovalCancelled) }
             )
-        }
-        .offlineRemovalAlert(
-            store.offlineRemoval,
-            onConfirm: { store.send(.offlineRemovalConfirmed, animation: DSMotion.listDiff) },
-            onCancel: { store.send(.offlineRemovalCancelled) }
-        )
-        .navigationHistoryTitle(L10n.Favorites.navigationTitle)
-        .navigationBarTitleDisplayMode(.inline)
+            .navigationHistoryTitle(L10n.Favorites.navigationTitle)
+            .navigationBarTitleDisplayMode(.inline)
         #if os(iOS)
             .modifier(PadFavoritesChrome(
                 store: store,

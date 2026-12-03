@@ -252,7 +252,6 @@ struct BrowseContentView: View {
                 uploads: uploadBindings,
                 isGrid: .isGrid($viewModeRaw, grid: BrowseViewMode.grid.rawValue, list: BrowseViewMode.list.rawValue)
             ))
-        #endif
             .toolbar {
                 BrowseCompactToolbar(
                     store: store,
@@ -269,6 +268,7 @@ struct BrowseContentView: View {
                     onSort: { presented = .sort }
                 )
             }
+        #endif
             .modifier(UploadPickers(
                 isFilesPickerPresented: $presented.isPresenting(.filesPicker),
                 isPhotosPickerPresented: $presented.isPresenting(.photosPicker),
