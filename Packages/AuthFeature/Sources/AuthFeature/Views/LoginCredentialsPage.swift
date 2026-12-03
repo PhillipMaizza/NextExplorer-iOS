@@ -45,78 +45,93 @@ struct LoginCredentialsPage: View {
     /// Where each sign in button sits in `LoginCoordinateSpace.root`, the seed of its flood.
     @Binding var submitButtonRect: CGRect
     @Binding var ssoButtonRect: CGRect
+    var locked: LockedSignIn?
 
     @FocusState private var focusedField: Field?
-    @State private var scrollHeight: CGFloat = 0
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Constants.spacing) {
-                heading
-                if let summary = store.certificateInUse {
-                    LoginCertificateStatus(summary: summary) {
-                        focusedField = nil
-                        store.send(.changeClientCertificateTapped)
-                    }
-                }
-                if isLocalEnabled {
-                    labeled(L10n.Login.identifierField) { identifierField }
-                    labeled(L10n.Login.passwordField) { passwordField }
-                    #if os(iOS)
-                        errorNote
-                    #endif
-                    if store.scheme == .http {
-                        DSNote(L10n.Login.plaintextWarning, kind: .warning)
-                    }
-                }
-                if isSSOOnly, store.authStatus?.isOIDCEnabled == true {
-                    DSNote(L10n.Login.ssoOnlyNote, kind: .info)
-                }
-                if isLocalEnabled {
-                    continueButton
-                }
-                if store.authStatus?.isOIDCEnabled == true {
-                    if !isSSOOnly {
-                        LoginOrDivider()
-                    }
-                    LoginSSOButton(
-                        phase: store.oidcPhase,
-                        isSSOOnly: isSSOOnly,
-                        buttonRect: $ssoButtonRect,
-                        action: { submit(.ssoButtonTapped) }
-                    )
-                    if store.certificateInUse != nil {
-                        Text(L10n.Login.ssoClientCertificateNote)
-                            .type(.body3(.regular), style: .secondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                #if os(macOS)
-                    errorNote
-                #else
-                    if horizontalSizeClass == .compact {
-                        Spacer(minLength: .zero)
-                        if store.isSignInLogOffered {
-                            LoginDiagnosticsButton(diagnostics: store.diagnostics, isRow: true)
-                                .transition(.opacity.combined(with: .move(edge: .bottom)))
-                        }
-                    }
-                #endif
+        LoginPageScroll(isEmbedded: locked != nil, horizontalSizeClass: horizontalSizeClass) { form }
+            .task {
+                guard locked != nil, isLocalEnabled else { return }
+                try? await DSMotion.waitForStep(Constants.identifierAutoFocusDelay)
+                guard !Task.isCancelled else { return }
+                focusedField = .password
             }
-            .frame(maxWidth: .infinity)
-            .padding(.horizontal, Constants.horizontalPadding)
-            .padding(.top, Constants.topPadding)
-            .padding(.bottom, Constants.bottomPadding)
-            .frame(minHeight: horizontalSizeClass == .compact ? scrollHeight : nil)
+            .animation(DSMotion.appear, value: store.isSignInLogOffered)
+    }
+
+    private var form: some View {
+        VStack(alignment: .leading, spacing: Constants.spacing) {
+            heading
+            if let summary = store.certificateInUse {
+                LoginCertificateStatus(summary: summary) {
+                    focusedField = nil
+                    store.send(.changeClientCertificateTapped)
+                }
+            }
+            if isLocalEnabled {
+                if locked == nil {
+                    labeled(L10n.Login.identifierField) { identifierField }
+                }
+                labeled(L10n.Login.passwordField) { passwordField }
+                #if os(iOS)
+                    errorNote
+                #endif
+                if store.scheme == .http {
+                    DSNote(L10n.Login.plaintextWarning, kind: .warning)
+                }
+            }
+            if isSSOOnly, store.authStatus?.isOIDCEnabled == true {
+                DSNote(L10n.Login.ssoOnlyNote, kind: .info)
+            }
+            if isLocalEnabled {
+                continueButton
+            }
+            if store.authStatus?.isOIDCEnabled == true {
+                if !isSSOOnly {
+                    LoginOrDivider()
+                }
+                LoginSSOButton(
+                    phase: store.oidcPhase,
+                    isSSOOnly: isSSOOnly,
+                    buttonRect: $ssoButtonRect,
+                    action: { submit(.ssoButtonTapped) }
+                )
+                if store.certificateInUse != nil {
+                    Text(L10n.Login.ssoClientCertificateNote)
+                        .type(.body3(.regular), style: .secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            #if os(macOS)
+                errorNote
+            #else
+                if horizontalSizeClass == .compact {
+                    Spacer(minLength: .zero)
+                    if store.isSignInLogOffered {
+                        LoginDiagnosticsButton(diagnostics: store.diagnostics, isRow: true)
+                            .transition(.opacity.combined(with: .move(edge: .bottom)))
+                    }
+                }
+            #endif
         }
-        .onGeometryChange(for: CGFloat.self, of: \.size.height) { scrollHeight = $0 }
-        .scrollDismissesKeyboard(.immediately)
-        .background { LoginPageSurface() }
-        .animation(DSMotion.appear, value: store.isSignInLogOffered)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, Constants.horizontalPadding)
+        .padding(.top, Constants.topPadding)
+        .padding(.bottom, Constants.bottomPadding)
     }
 
     @ViewBuilder
     private var heading: some View {
+        if let locked {
+            LockSignInHeader(locked: locked)
+        } else {
+            standardHeading
+        }
+    }
+
+    @ViewBuilder
+    private var standardHeading: some View {
         #if os(iOS)
             if horizontalSizeClass == .compact {
                 Text(L10n.Login.welcomeBack)

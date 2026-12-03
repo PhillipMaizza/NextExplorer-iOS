@@ -36,6 +36,7 @@ public enum AccessibilityIdentifiers {
         public static let unlockButton = "lock.unlockButton"
         public static let signOutButton = "lock.signOutButton"
         public static let problem = "lock.problem"
+        public static let changeServerButton = "lock.changeServerButton"
     }
 
     public enum Search {

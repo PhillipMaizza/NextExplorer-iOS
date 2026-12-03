@@ -224,6 +224,7 @@
             case loggedOut
             case loggedIn
             case expired
+            case locked
         }
 
         enum Scenario: String {
@@ -313,6 +314,11 @@
             case .expired:
                 client.restoreSession = { sessions.active() }
                 client.me = { _ in throw AuthClientError.sessionExpired }
+            case .locked:
+                if let id = sessions.activeID() {
+                    sessions.setRequireSignIn(RequireSignIn(), id: id)
+                }
+                client.restoreSession = { sessions.active() }
             }
             return client
         }

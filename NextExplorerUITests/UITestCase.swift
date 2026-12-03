@@ -51,6 +51,7 @@ class UITestCase: XCTestCase {
         case loggedOut
         case loggedIn
         case expired
+        case locked
     }
 
     enum Scenario: String {

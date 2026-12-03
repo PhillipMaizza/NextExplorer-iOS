@@ -14,6 +14,7 @@ public struct LockFeature {
         @Presents public var signIn: LoginFormFeature.State?
         @SharedReader(.inMemory(AccountSummary.sharedKey)) public var accounts: [AccountSummary] = []
         var pendingSignIn: SignedIn?
+        var signInHost: SignInHost = .sheet
 
         public init(account: AccountSummary) {
             self.account = account
@@ -37,6 +38,11 @@ public struct LockFeature {
         case signingIn
     }
 
+    public enum SignInHost: Equatable, Sendable {
+        case sheet
+        case inline
+    }
+
     public enum Problem: Equatable, Sendable {
         case signInFailed(AuthClientError)
         case otherAccount
@@ -52,6 +58,8 @@ public struct LockFeature {
         case ssoButtonTapped
         case ssoResponse(Result<User, AuthClientError>)
         case signInButtonTapped
+        case inlineSignInStarted
+        case changeServerTapped
         case signIn(PresentationAction<LoginFormFeature.Action>)
         case signInSheetDismissed
         case signOutButtonTapped
@@ -68,6 +76,7 @@ public struct LockFeature {
         case signedIn(User, URL)
         case signOutRequested
         case switchAccount(String)
+        case addAccountRequested
     }
 
     private enum CancelID {
@@ -109,20 +118,19 @@ public struct LockFeature {
                 return .none
 
             case .signInButtonTapped:
+                return startSignIn(&state, host: .sheet)
+
+            case .inlineSignInStarted:
+                return startSignIn(&state, host: .inline)
+
+            case .changeServerTapped:
                 guard !state.isBusy else { return .none }
-                state.problem = nil
-                var login = LoginFormFeature.State(
-                    scheme: state.account.serverURL.scheme == LoginFormFeature.URLScheme.http.rawValue ? .http : .https,
-                    host: state.account.serverHost,
-                    identifier: [state.account.email, state.account.username]
-                        .compactMap(\.self)
-                        .first { !$0.isEmpty } ?? ""
-                )
-                login.browserSession = .ephemeral
-                state.signIn = login
-                return .send(.signIn(.presented(.testConnectionButtonTapped)))
+                return .send(.delegate(.addAccountRequested))
 
             case let .signIn(.presented(.delegate(.authenticated(user, serverURL)))):
+                guard state.signInHost == .sheet else {
+                    return .send(.delegate(.signedIn(user, serverURL)))
+                }
                 state.pendingSignIn = SignedIn(user: user, serverURL: serverURL)
                 state.signIn = nil
                 return .none
@@ -149,8 +157,13 @@ public struct LockFeature {
 
             case .otherAccountRefused:
                 state.ssoPhase = .idle
+                guard state.signInHost == .inline, state.signIn != nil else {
+                    state.problem = .otherAccount
+                    return .none
+                }
+                let restart = startSignIn(&state, host: .inline)
                 state.problem = .otherAccount
-                return .none
+                return restart
 
             case .signOutFailed:
                 state.signOut = .idle
@@ -168,6 +181,22 @@ public struct LockFeature {
         .ifLet(\.$signIn, action: \.signIn) {
             LoginFormFeature()
         }
+    }
+
+    private func startSignIn(_ state: inout State, host: SignInHost) -> Effect<Action> {
+        guard !state.isBusy else { return .none }
+        state.problem = nil
+        state.signInHost = host
+        var login = LoginFormFeature.State(
+            scheme: state.account.serverURL.scheme == LoginFormFeature.URLScheme.http.rawValue ? .http : .https,
+            host: state.account.serverHost,
+            identifier: [state.account.email, state.account.username]
+                .compactMap(\.self)
+                .first { !$0.isEmpty } ?? ""
+        )
+        login.browserSession = .ephemeral
+        state.signIn = login
+        return .send(.signIn(.presented(.testConnectionButtonTapped)))
     }
 }
 

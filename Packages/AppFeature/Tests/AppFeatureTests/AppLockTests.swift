@@ -271,14 +271,23 @@ extension AppSuites {
             )
         }
 
-        @Test("Signing in again as the locked account opens it without any wipe")
-        func unlockSameAccountKeepsData() async {
-            let store = makeStore(lockedState(), sessions: [policyA]) { [policyA] in
+        @Test(
+            "Signing in again as the locked account opens it without any wipe, from the inline form through its accent flood",
+            arguments: [false, true]
+        )
+        func unlockSameAccountKeepsData(isInline: Bool) async {
+            var state = lockedState()
+            if isInline, case var .locked(lock) = state.destination {
+                lock.signIn = LoginFormFeature.State(host: TestHost.firstServer)
+                state.destination = .locked(lock)
+            }
+            let store = makeStore(state, sessions: [policyA]) { [policyA] in
                 $0.authClient.listSessionsOrThrow = { [policyA] }
             }
 
             await store.send(.destination(.locked(.delegate(.signedIn(AppFixtures.userA, AppFixtures.serverA))))) {
                 $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeA }
+                $0.didAuthenticateFromLogin = isInline
                 $0.destination = .authenticated(AuthenticatedFeature.State(
                     serverURL: AppFixtures.serverA,
                     user: AppFixtures.userA
@@ -347,6 +356,18 @@ extension AppSuites {
             }
 
             #expect(recorder.events.value.isEmpty)
+        }
+
+        @Test("Change beside the locked server opens Add Account and leaves the account locked")
+        func lockChangeServerAddsAccount() async {
+            let store = makeStore(lockedState())
+
+            await store.send(.destination(.locked(.delegate(.addAccountRequested)))) {
+                $0.addAccount = LoginFormFeature.State()
+            }
+
+            #expect(recorder.events.value.isEmpty)
+            #expect(ended.value.isEmpty, "adding an account never ends the locked session")
         }
 
         @Test("Picking another locked account on the lock switches to it and shows its own lock")

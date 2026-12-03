@@ -33,6 +33,9 @@ extension AppFeature {
                 guard let credentials = try? await authClient.switchAccount(accountID) else { return }
                 await send(.activateAccount(credentials))
             }
+        case .destination(.locked(.delegate(.addAccountRequested))):
+            state.addAccount = LoginFormFeature.State()
+            return .none
         case let .lockedAccountSignedOut(next):
             guard let next else {
                 return teardownToLogin(&state, removesClientCertificates: true)
@@ -114,7 +117,13 @@ extension AppFeature {
                 knownIDs: Set(state.accounts.map(\.id))
             )
         }
-        return unlock(&state, user: user, serverURL: serverURL, accountID: accountID)
+        return unlock(
+            &state,
+            user: user,
+            serverURL: serverURL,
+            accountID: accountID,
+            isFlooded: lock.signIn != nil
+        )
     }
 
     private func signOutLocked(_ state: State) -> Effect<Action> {
@@ -136,7 +145,8 @@ extension AppFeature {
         _ state: inout State,
         user: User,
         serverURL: URL,
-        accountID: String
+        accountID: String,
+        isFlooded: Bool
     ) -> Effect<Action> {
         if state.sessionDidExpire {
             state.$sessionDidExpire.withLock { $0 = false }
@@ -149,12 +159,18 @@ extension AppFeature {
             serverURL: serverURL,
             userID: user.id
         )
-        withAnimation(DSMotion.contentReveal) {
-            state.destination = .authenticated(AuthenticatedFeature.State(
-                serverURL: serverURL,
-                user: user,
-                launchFolder: launchFolders.load(accountID)
-            ))
+        let unlocked = AuthenticatedFeature.State(
+            serverURL: serverURL,
+            user: user,
+            launchFolder: launchFolders.load(accountID)
+        )
+        if isFlooded {
+            state.didAuthenticateFromLogin = true
+            state.destination = .authenticated(unlocked)
+        } else {
+            withAnimation(DSMotion.contentReveal) {
+                state.destination = .authenticated(unlocked)
+            }
         }
         return .merge(refreshAccounts, recordOwner, finishAccountWipes)
     }

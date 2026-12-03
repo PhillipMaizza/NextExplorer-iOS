@@ -148,6 +148,70 @@ struct LockFeatureTests {
         await store.receive(\.delegate.signedIn)
     }
 
+    @Test("Sign in inside the lock screen hands the user up at once, so its flood runs into the app")
+    func inlineSignInHandsUpAtOnce() async {
+        var state = lockState(.local)
+        state.signIn = LoginFormFeature.State(host: TestHost.nextExplorer)
+        state.signInHost = .inline
+        let store = makeStore(state)
+
+        await store.send(.signIn(.presented(.delegate(.authenticated(user, serverURL)))))
+        await store.receive(\.delegate.signedIn)
+    }
+
+    @Test("Inline sign in starts on the locked server, and another account refused starts it over")
+    func inlineSignInRestartsAfterOtherAccount() async {
+        let store = makeStore(lockState(.local)) {
+            $0.authClient.fetchStatus = { _ in
+                try await suspendUntilCancelled()
+                return LoginFormTestSupport.passwordOnly
+            }
+        }
+        let url = serverURL
+        var login = LoginFormFeature.State(
+            scheme: .https,
+            host: TestHost.nextExplorer,
+            identifier: TestAccount.username
+        )
+        login.browserSession = .ephemeral
+
+        await store.send(.inlineSignInStarted) { [login] in
+            $0.signInHost = .inline
+            $0.signIn = login
+        }
+        await store.receive(\.signIn.presented.testConnectionButtonTapped) {
+            $0.signIn?.connectionPhase = .testing
+            $0.signIn?.diagnostics.record(
+                "connecting: \(LoginDiagnostics.describe(server: url))",
+                at: MockDate.date
+            )
+        }
+        await store.send(.otherAccountRefused) { [login] in
+            $0.signIn = login
+            $0.problem = .otherAccount
+        }
+        await store.receive(\.signIn.presented.testConnectionButtonTapped) {
+            $0.signIn?.connectionPhase = .testing
+            $0.signIn?.diagnostics.record(
+                "connecting: \(LoginDiagnostics.describe(server: url))",
+                at: MockDate.date
+            )
+        }
+        await store.send(.signIn(.dismiss)) { $0.signIn = nil }
+    }
+
+    @Test("Change beside the server asks to add an account, but not while signing out")
+    func changeServer() async {
+        let store = makeStore(lockState(.local))
+
+        await store.send(.changeServerTapped)
+        await store.receive(\.delegate.addAccountRequested)
+        await store.send(.signOutButtonTapped) { $0.signOut = .confirming }
+        await store.send(.signOutConfirmed) { $0.signOut = .running }
+        await store.receive(\.delegate.signOutRequested)
+        await store.send(.changeServerTapped)
+    }
+
     @Test("Sign out asks first, then hands the request up, and a failure shows the problem")
     func signOut() async {
         let store = makeStore(lockState(.local))

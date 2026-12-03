@@ -25,33 +25,100 @@ struct MacLockView<Actions: View>: View {
         MacLoginShell {
             sidebar
         } content: {
-            ScrollView {
-                VStack(alignment: .leading, spacing: .space24) {
-                    hostChip
-                    VStack(alignment: .leading, spacing: .space8) {
-                        Text(L10n.Lock.title)
-                            .type(.headline1)
-                            .accessibilityAddTraits(.isHeader)
-                        Text(L10n.Lock.subtitle)
-                            .type(.body2(.regular), style: .secondary)
-                    }
-                    LockAccountCard(account: store.account)
-                    if let problem = store.problem {
-                        DSNote(LockView.message(for: problem, account: store.account), kind: .error)
-                            .accessibilityIdentifier(AccessibilityIdentifiers.Lock.problem)
-                    }
-                    actions()
-                }
-                .padding(.vertical, .space40)
-                .containerRelativeFrame(.vertical, alignment: .center)
+            if !store.shouldUnlockWithSSO {
+                inlineSignIn
+            } else {
+                lockedSummary
             }
-            .scrollBounceBehavior(.basedOnSize)
-            .scrollIndicators(.hidden)
-            .macLoginColumn()
+        }
+        .task(id: store.account.id) {
+            guard !store.shouldUnlockWithSSO, store.signIn == nil else { return }
+            store.send(.inlineSignInStarted)
+        }
+        .onChange(of: store.signIn == nil) { _, isClosed in
+            if isClosed {
+                store.send(.signInSheetDismissed)
+            }
+        }
+        .coordinateSpace(.named(LoginCoordinateSpace.root))
+        .overlayPreferenceValue(LoginFloodSeedKey.self) { seed in
+            if let seed {
+                LoginFloodCircle(seed: seed)
+            }
         }
         #if os(iOS)
         .onGeometryChange(for: Bool.self, of: { $0.size.width > $0.size.height }) { isWide = $0 }
         #endif
+    }
+
+    private var inlineSignIn: some View {
+        GeometryReader { proxy in
+            ScrollView {
+                inlineSignInColumn
+                    .frame(minHeight: proxy.size.height)
+            }
+            .scrollIndicators(.hidden)
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollDismissesKeyboard(.interactively)
+        }
+        .macLoginColumn()
+    }
+
+    private var inlineSignInColumn: some View {
+        VStack(spacing: .space16) {
+            Spacer(minLength: .zero)
+            if let signIn = store.scope(state: \.signIn, action: \.signIn.presented) {
+                LoginFormView(
+                    store: signIn,
+                    shouldAutoFocus: true,
+                    locked: locked
+                )
+            } else {
+                LockSignInHeader(locked: locked)
+                    .padding(.top, .space32)
+            }
+            Spacer(minLength: .zero)
+            if let problem = store.problem {
+                DSNote(LockView.message(for: problem, account: store.account), kind: .error)
+                    .accessibilityIdentifier(AccessibilityIdentifiers.Lock.problem)
+            }
+            DSButton(L10n.Settings.signOutButton, style: .ghost) {
+                store.send(.signOutButtonTapped)
+            }
+            .accessibilityIdentifier(AccessibilityIdentifiers.Lock.signOutButton)
+            .disabled(store.isBusy)
+            .padding(.bottom, .space24)
+        }
+    }
+
+    private var locked: LockedSignIn {
+        LockedSignIn(account: store.account) { store.send(.changeServerTapped) }
+    }
+
+    private var lockedSummary: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: .space24) {
+                hostChip
+                VStack(alignment: .leading, spacing: .space8) {
+                    Text(L10n.Lock.title)
+                        .type(.headline1)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(L10n.Lock.subtitle)
+                        .type(.body2(.regular), style: .secondary)
+                }
+                LockAccountCard(account: store.account)
+                if let problem = store.problem {
+                    DSNote(LockView.message(for: problem, account: store.account), kind: .error)
+                        .accessibilityIdentifier(AccessibilityIdentifiers.Lock.problem)
+                }
+                actions()
+            }
+            .padding(.vertical, .space40)
+            .containerRelativeFrame(.vertical, alignment: .center)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollIndicators(.hidden)
+        .macLoginColumn()
     }
 
     @ViewBuilder

@@ -10,15 +10,6 @@ public struct LockView: View {
         @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     #endif
 
-    private enum Constants {
-        #if os(macOS)
-            static let sheetWidth: CGFloat = 520
-            static let sheetHeight: CGFloat = 640
-            static let cancelTrailing: CGFloat = .space32
-            static let cancelBottom: CGFloat = .space24
-        #endif
-    }
-
     public init(store: StoreOf<LockFeature>) {
         self.store = store
     }
@@ -32,16 +23,16 @@ public struct LockView: View {
                     MacLockView(store: store) { actions }
                 } else {
                     LockPhoneView(store: store) { actions }
+                        .sheet(
+                            item: $store.scope(state: \.signIn, action: \.signIn),
+                            onDismiss: { store.send(.signInSheetDismissed) },
+                            content: signInSheet
+                        )
                 }
             #endif
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(AccessibilityIdentifiers.Lock.screen)
-        .sheet(
-            item: $store.scope(state: \.signIn, action: \.signIn),
-            onDismiss: { store.send(.signInSheetDismissed) },
-            content: signInSheet
-        )
         .dsAlert(isPresented: Binding(get: { store.signOut != .idle }, set: { _ in })) {
             DSAlertSheet(
                 icon: .signOut,
@@ -56,6 +47,9 @@ public struct LockView: View {
                 onDismiss: { store.send(.signOutCancelled) }
             )
         }
+        #if os(iOS)
+        .environment(\.isRegularLayout, horizontalSizeClass == .regular)
+        #endif
     }
 
     private var actions: some View {
@@ -93,24 +87,16 @@ public struct LockView: View {
         #endif
     }
 
-    private func signInSheet(_ loginStore: StoreOf<LoginFormFeature>) -> some View {
-        LoginFormView(
-            store: loginStore,
-            shouldAutoFocus: true,
-            shouldFloodIntoApp: false,
-            hasStepsSidebar: false
-        )
-        #if os(macOS)
-        .frame(width: Constants.sheetWidth, height: Constants.sheetHeight)
-        .overlay(alignment: .bottomTrailing) {
-            Button(L10n.Common.cancel) { store.send(.signIn(.dismiss)) }
-                .buttonStyle(.macDS(.secondary, size: .small))
-                .keyboardShortcut(.cancelAction)
-                .padding(.trailing, Constants.cancelTrailing)
-                .padding(.bottom, Constants.cancelBottom)
+    #if os(iOS)
+        private func signInSheet(_ loginStore: StoreOf<LoginFormFeature>) -> some View {
+            LoginFormView(
+                store: loginStore,
+                shouldAutoFocus: true,
+                shouldFloodIntoApp: false,
+                hasStepsSidebar: false
+            )
         }
-        #endif
-    }
+    #endif
 
     static func message(for problem: LockFeature.Problem, account: AccountSummary) -> String {
         switch problem {

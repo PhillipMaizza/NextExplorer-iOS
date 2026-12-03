@@ -13,8 +13,8 @@ struct LoginSecondFactorPage: View {
     /// The Verify button's rect in the sign in space, so the accent flood after a successful code
     /// grows out of this button's center, as it does from "Log In" on the password page.
     @Binding var submitButtonRect: CGRect
+    var isEmbedded = false
     @FocusState private var isCodeFocused: Bool
-    @State private var scrollHeight: CGFloat = 0
 
     private enum Constants {
         static let checkmarkSize: CGFloat = .iconSmall
@@ -38,7 +38,7 @@ struct LoginSecondFactorPage: View {
     }
 
     var body: some View {
-        ScrollView {
+        LoginPageScroll(isEmbedded: isEmbedded, horizontalSizeClass: horizontalSizeClass) {
             VStack(alignment: .leading, spacing: Constants.spacing) {
                 heading
                 codeInput
@@ -80,13 +80,9 @@ struct LoginSecondFactorPage: View {
             .padding(.horizontal, Constants.horizontalPadding)
             .padding(.top, Constants.topPadding)
             .padding(.bottom, Constants.bottomPadding)
-            .frame(minHeight: horizontalSizeClass == .compact ? scrollHeight : nil)
             .animation(DSMotion.appear, value: store.codeMode)
             .animation(DSMotion.appear, value: store.isSignInLogOffered)
         }
-        .onGeometryChange(for: CGFloat.self, of: \.size.height) { scrollHeight = $0 }
-        .scrollDismissesKeyboard(.immediately)
-        .background { LoginPageSurface() }
         .task(id: store.codeMode) {
             isCodeFocused = false
             try? await DSMotion.waitForStep(Constants.autoFocusDelay)
