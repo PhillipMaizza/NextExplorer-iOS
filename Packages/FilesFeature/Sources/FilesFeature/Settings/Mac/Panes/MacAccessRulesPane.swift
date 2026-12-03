@@ -110,7 +110,7 @@ struct MacAccessRulesPane: View {
         return HStack(spacing: .space12) {
             DSPopup(
                 L10n.MacSettings.permission,
-                valueLabel: Self.permissionLabel(permission),
+                valueLabel: permission.title,
                 selection: Binding(
                     get: { permission },
                     set: { store.send(.permissionChanged(id: rule.id, $0)) }
@@ -118,7 +118,7 @@ struct MacAccessRulesPane: View {
                 shouldFillWidth: true
             ) {
                 ForEach(AccessRule.Permission.allCases, id: \.self) { option in
-                    Text(Self.permissionLabel(option)).tag(option)
+                    Text(option.title).tag(option)
                 }
             }
             .frame(width: Metrics.permissionWidth)
@@ -136,14 +136,6 @@ struct MacAccessRulesPane: View {
             }
             .buttonStyle(.macDS(.secondary, size: .small))
             .fixedSize()
-        }
-    }
-
-    static func permissionLabel(_ permission: AccessRule.Permission) -> String {
-        switch permission {
-        case .readWrite: L10n.AccessRules.permissionReadWrite
-        case .readOnly: L10n.AccessRules.permissionReadOnly
-        case .hidden: L10n.AccessRules.permissionHidden
         }
     }
 }

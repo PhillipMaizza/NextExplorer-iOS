@@ -1,0 +1,51 @@
+import CoreModels
+import DesignSystem
+import Localization
+import SwiftUI
+
+extension ActivityOutcome {
+    var title: String {
+        switch self {
+        case .ok: L10n.ActivityLog.outcomeOk
+        case .refused: L10n.ActivityLog.outcomeRefused
+        }
+    }
+
+    var chipTone: DSChip.Tone {
+        switch self {
+        case .ok: .green
+        case .refused: .red
+        }
+    }
+}
+
+extension ActivityOutcome? {
+    var filterTitle: String {
+        switch self {
+        case .none: L10n.ActivityLog.anyOutcome
+        case let .some(outcome): outcome.title
+        }
+    }
+}
+
+extension ActivityLogFeature.RefreshPhase {
+    var isCompact: Bool {
+        self != .idle
+    }
+
+    var foreground: Color {
+        self == .done ? .white : .macChromeText
+    }
+
+    var fill: Color {
+        self == .done ? .positive : .macButtonRaised
+    }
+
+    var horizontalPadding: CGFloat {
+        isCompact ? .zero : .space12
+    }
+
+    var labelOpacity: Double {
+        isCompact ? 0 : 1
+    }
+}

@@ -35,7 +35,7 @@ struct SidebarSections: View {
         let isSelected = store.selectedTab == item.tab
         return SidebarRow(
             title: item.title,
-            icon: Self.macIcon(for: item.tab),
+            icon: item.tab.macSidebarIcon,
             isSelected: isSelected,
             size: .regular,
             shortcut: Self.shortcutHint(for: item.tab),
@@ -47,7 +47,7 @@ struct SidebarSections: View {
         .listRowBackground(Color.clear)
         .listRowSeparator(.hidden)
         .accessibilityValue(hasNewFiles ? L10n.Offline.newFilesBadge : "")
-        .accessibilityIdentifier(MainTabSidebar.identifier(for: item.tab))
+        .accessibilityIdentifier(item.tab.accessibilityIdentifier)
     }
 
     var body: some View {
@@ -74,17 +74,6 @@ struct SidebarSections: View {
             }
         }
         #endif
-    }
-
-    private static func macIcon(for tab: MainTabFeature.Tab) -> Image {
-        switch tab {
-        case .browse: IconKit.macSidebarBrowse
-        case .favorites: IconKit.macSidebarFavorites
-        case .shared: IconKit.macSidebarShared
-        case .downloads: IconKit.macSidebarOffline
-        case .settings: IconKit.macSidebarSettings
-        case .trash: IconKit.macSidebarTrash
-        }
     }
 }
 

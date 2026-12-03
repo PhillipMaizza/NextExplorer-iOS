@@ -39,7 +39,7 @@
                     details
                         .macDialogReveal()
                 }
-                if let notice {
+                if let notice = store.macNotice {
                     ShareUploadMacNotice(notice: notice)
                         .macDialogReveal()
                 }
@@ -66,7 +66,7 @@
                 confirmTitle: primary?.title,
                 isConfirmEnabled: primary != .upload || store.canUpload,
                 isWorking: store.isWorking,
-                cancelTitle: store.phase == .started ? L10n.Common.close : L10n.Common.cancel,
+                cancelTitle: store.phase.cancelTitle,
                 secondaryTitle: secondary?.title,
                 onSecondary: {
                     if let secondary {
@@ -87,7 +87,7 @@
                 DSLogoMark(size: Metrics.logoSize)
                 VStack(alignment: .leading, spacing: .space2) {
                     Text(L10n.ShareUpload.title).font(.title3.weight(.semibold))
-                    if let subtitle {
+                    if let subtitle = store.subtitle {
                         Text(subtitle).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     }
                     if store.livePhotoCount > 0, store.phase == .ready || store.phase == .checking {
@@ -95,17 +95,6 @@
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-            }
-        }
-
-        private var subtitle: String? {
-            switch store.phase {
-            case .ready: L10n.ShareUpload.itemCount(store.itemCount)
-            case .checking: L10n.ShareUpload.checking(store.serverName)
-            case .preparing, .handingOff: L10n.ShareUpload.preparing(store.preparingStep, store.preparingTotal)
-            case .partiallyPrepared: L10n.ShareUpload.readyCount(store.stagedCount)
-            case .loading, .started, .signedOut, .locked, .sessionUnreadable, .nothingToUpload, .failed,
-                 .certificateRequired, .certificateRejected: nil
             }
         }
 
@@ -175,15 +164,13 @@
                                     .truncationMode(.middle)
                                     .help(store.destination)
                             }
-                            Button(store.destination.isEmpty ? L10n.ShareUpload.folderChoose : L10n.Common.change) {
+                            Button(store.folderButtonTitle) {
                                 store.send(.chooseFolderTapped)
                             }
                             .disabled(store.phase != .ready)
                             .accessibilityLabel(L10n.ShareUpload.folderLabel)
-                            .accessibilityValue(store.destination.isEmpty
-                                ? L10n.ShareUpload.folderChoose
-                                : store.destination)
-                                .accessibilityHint(L10n.ShareUpload.folderHint)
+                            .accessibilityValue(store.destinationLabel)
+                            .accessibilityHint(L10n.ShareUpload.folderHint)
                         }
                     }
                 }
@@ -191,22 +178,6 @@
             .background(Color.backgroundSecondary, in: RoundedRectangle(cornerRadius: .radiusMedium))
             .overlay(RoundedRectangle(cornerRadius: .radiusMedium)
                 .strokeBorder(Color.borderPrimary.opacity(Metrics.borderOpacity)))
-        }
-
-        private var notice: ShareUploadMacNotice.Notice? {
-            switch store.phase {
-            case .started: .done(store.startedMessage)
-            case .signedOut: .problem(L10n.ShareUpload.signedOut)
-            case .locked: .problem(L10n.ShareUpload.locked)
-            case .sessionUnreadable: .problem(L10n.ShareUpload.sessionUnreadable)
-            case .nothingToUpload: .problem(L10n.ShareUpload.nothingToUpload)
-            case .failed: .problem(L10n.ShareUpload.failed)
-            case .certificateRequired: .problem(L10n.ShareUpload.certificateRequired)
-            case .certificateRejected: .problem(L10n.ShareUpload.certificateRejected)
-            case .ready
-                where store.notice == .defaultFolderUnavailable: .problem(L10n.ShareUpload.defaultFolderUnavailable)
-            case .loading, .checking, .ready, .preparing, .handingOff, .partiallyPrepared: nil
-            }
         }
     }
 
@@ -235,6 +206,20 @@
         enum Notice: Equatable {
             case done(String)
             case problem(String)
+
+            var icon: Image {
+                switch self {
+                case .done: IconKit.checkmark
+                case .problem: IconKit.warning
+                }
+            }
+
+            var tint: Color {
+                switch self {
+                case .done: .positiveText
+                case .problem: .negativeText
+                }
+            }
         }
 
         let notice: Notice
@@ -245,26 +230,36 @@
             }
         }
 
-        private var isProblem: Bool {
-            if case .problem = notice {
-                return true
-            }
-            return false
-        }
-
         var body: some View {
             Label {
                 Text(text).fixedSize(horizontal: false, vertical: true)
             } icon: {
-                isProblem ? IconKit.warning : IconKit.checkmark
+                notice.icon
             }
-            .foregroundStyle(isProblem ? Color.negativeText : Color.positiveText)
+            .foregroundStyle(notice.tint)
             .padding(Metrics.noticePadding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
-                (isProblem ? Color.negativeText : Color.positiveText).opacity(Metrics.noticeOpacity),
+                notice.tint.opacity(Metrics.noticeOpacity),
                 in: RoundedRectangle(cornerRadius: .radiusMedium)
             )
+        }
+    }
+
+    extension ShareUploadFeature.State {
+        var macNotice: ShareUploadMacNotice.Notice? {
+            switch phase {
+            case .started: .done(startedMessage)
+            case .signedOut: .problem(L10n.ShareUpload.signedOut)
+            case .locked: .problem(L10n.ShareUpload.locked)
+            case .sessionUnreadable: .problem(L10n.ShareUpload.sessionUnreadable)
+            case .nothingToUpload: .problem(L10n.ShareUpload.nothingToUpload)
+            case .failed: .problem(L10n.ShareUpload.failed)
+            case .certificateRequired: .problem(L10n.ShareUpload.certificateRequired)
+            case .certificateRejected: .problem(L10n.ShareUpload.certificateRejected)
+            case .ready where notice == .defaultFolderUnavailable: .problem(L10n.ShareUpload.defaultFolderUnavailable)
+            case .loading, .checking, .ready, .preparing, .handingOff, .partiallyPrepared: nil
+            }
         }
     }
 

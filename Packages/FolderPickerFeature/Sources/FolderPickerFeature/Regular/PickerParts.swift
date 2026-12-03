@@ -234,7 +234,7 @@ struct PickerNewFolderDialog: View {
             title: L10n.Browse.newFolderTitle,
             confirmTitle: L10n.Browse.newFolderConfirm,
             isConfirmEnabled: draft.canCreate,
-            isWorking: draft.phase == .loading,
+            phase: FormSheetPhase(isWorking: draft.phase == .loading),
             errorMessage: draft.phase.errorMessage,
             onCancel: { store.send(.newFolderCancelled) },
             onConfirm: { store.send(.newFolderConfirmed) }

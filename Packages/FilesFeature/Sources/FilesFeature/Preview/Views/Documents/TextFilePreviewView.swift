@@ -30,7 +30,7 @@ struct TextFilePreviewView: View {
     /// later. That empty then swap is what left Runestone's document half built and blank when the
     /// content arrived after the editor mounted (a slow "Everywhere" search hit this every time).
     @State private var draft: String?
-    @State private var isEditing = false
+    @State private var mode = TextEditMode.reading
     @State private var savedToast: DSToastMessage?
     /// Closing with edits not yet saved: asking first, then (Save) closing once the save lands.
     @State private var closeFlow = CloseFlow.idle
@@ -53,6 +53,10 @@ struct TextFilePreviewView: View {
 
     /// The text currently shown/edited: the edit buffer once the user has typed, otherwise the
     /// loaded `content` verbatim.
+    private var isEditing: Bool {
+        mode == .editing
+    }
+
     private var currentText: String {
         draft ?? content ?? ""
     }
@@ -108,7 +112,7 @@ struct TextFilePreviewView: View {
             .onChange(of: content) { _, _ in draft = nil }
             .onAppear {
                 if shouldStartEditing, canEdit {
-                    isEditing = true
+                    mode = .editing
                 }
             }
             .onChange(of: isSaving) { wasSaving, nowSaving in
@@ -119,7 +123,7 @@ struct TextFilePreviewView: View {
                     #if os(iOS)
                         savedToast = .success(L10n.TextPreview.saved)
                     #endif
-                    isEditing = false
+                    mode = .reading
                     if shouldClose {
                         onDismiss()
                     }
@@ -164,9 +168,9 @@ struct TextFilePreviewView: View {
             if isSaving {
                 DSSpinner(size: .small)
             } else if content != nil, canEdit {
-                Button(isEditing ? L10n.Common.save : L10n.Common.edit, action: toggleEditing)
+                Button(mode.actionTitle, action: toggleEditing)
                     .buttonStyle(.macDS(.primary))
-                    .keyboardShortcut(isEditing ? KeyboardShortcut("s") : nil)
+                    .keyboardShortcut(mode.shortcut)
             }
         }
 
@@ -185,10 +189,10 @@ struct TextFilePreviewView: View {
                 DSSpinner()
             } else if content != nil, canEdit {
                 Button(action: toggleEditing) {
-                    (isEditing ? IconKit.checkmark : IconKit.rename)
+                    mode.actionIcon
                         .foregroundStyle(Color.primaryDS)
                 }
-                .accessibilityLabelWithTooltip(isEditing ? L10n.Common.save : L10n.Common.edit)
+                .accessibilityLabelWithTooltip(mode.actionTitle)
             }
         }
 
@@ -213,7 +217,7 @@ struct TextFilePreviewView: View {
         if isEditing {
             onSave(currentText)
         }
-        isEditing.toggle()
+        mode = mode.toggled
     }
 
     @ViewBuilder

@@ -110,7 +110,7 @@ struct NameInputSheet: View {
             title: title,
             confirmTitle: confirmTitle,
             isConfirmEnabled: canSubmit,
-            isWorking: isBusy,
+            phase: FormSheetPhase(isWorking: isBusy),
             onCancel: onCancel,
             onConfirm: submit
         ) {

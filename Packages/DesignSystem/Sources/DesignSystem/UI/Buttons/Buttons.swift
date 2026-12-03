@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Shared style/size vocabulary for every button in the design system:
 /// `DSButton` and `DSAnimatedButton` both key off these.
-public enum DSButtonStyle: CaseIterable, Hashable {
+public enum DSButtonStyle: CaseIterable, Hashable, Sendable {
     /// Filled accent background: primary call to action.
     case primary
     /// Filled surface background: secondary action.
@@ -49,6 +49,10 @@ public enum DSButtonStyle: CaseIterable, Hashable {
 
     var borderColor: Color {
         self == .secondary || self == .outline ? Self.hairline : .clear
+    }
+
+    var borderLineWidth: CGFloat {
+        self == .secondary || self == .outline ? .borderWidthHairline : 0
     }
 
     private static var hairline: Color {
@@ -164,7 +168,7 @@ public struct DSButton: View {
             .overlay(
                 chromeShape.stroke(
                     style.borderColor,
-                    lineWidth: style == .secondary || style == .outline ? .borderWidthHairline : 0
+                    lineWidth: style.borderLineWidth
                 )
             )
             .contentShape(chromeShape)

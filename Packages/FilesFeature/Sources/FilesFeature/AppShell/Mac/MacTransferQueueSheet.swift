@@ -204,7 +204,7 @@
                         HStack(alignment: .firstTextBaseline, spacing: .space4) {
                             Text(row.name)
                                 .type(.body2(.semibold))
-                                .foregroundStyle(isWaiting(row) ? Color.secondaryDS : Color.primaryDS)
+                                .foregroundStyle(row.status.nameTint)
                                 .lineLimit(2)
                                 .truncationMode(.middle)
                             statusBadge(row.status)
@@ -242,49 +242,37 @@
 
         @ViewBuilder
         private func statusBadge(_ status: TransferQueueRow.Status) -> some View {
-            switch status {
-            case .done:
-                Text(IconKit.checkmarkCircleFill)
+            if let badge = status.badge {
+                Text(badge.icon)
                     .type(.body3(.regular))
-                    .foregroundStyle(Color.positiveText)
-                    .accessibilityLabel(L10n.Common.done)
-            case .failed:
-                Text(IconKit.errorFill)
-                    .type(.body3(.regular))
-                    .foregroundStyle(Color.negativeText)
-                    .accessibilityHidden(true)
-            case .waiting, .running:
-                EmptyView()
+                    .foregroundStyle(badge.tint)
+                    .accessibilityLabel(badge.label ?? "")
+                    .accessibilityHidden(badge.label == nil)
             }
         }
 
-        private func isWaiting(_ row: TransferQueueRow) -> Bool {
-            if case .waiting = row.status {
-                true
-            } else {
-                false
+        private func trailingButton(_ row: TransferQueueRow) -> some View {
+            HStack(spacing: .space4) {
+                ForEach(row.status.macActions, id: \.self) { action in
+                    actionButton(action, row: row)
+                }
             }
         }
 
         @ViewBuilder
-        private func trailingButton(_ row: TransferQueueRow) -> some View {
-            switch row.status {
-            case .waiting, .running:
-                DSIconButton(IconKit.close, label: L10n.Common.cancel, size: .mini, tint: .secondaryDS) {
+        private func actionButton(_ action: TransferRowAction, row: TransferQueueRow) -> some View {
+            switch action {
+            case .cancel:
+                DSIconButton(action.macIcon, label: action.label, size: .mini, tint: action.macTint) {
                     onCancel(row.id)
                 }
-            case .done:
-                rowCircleButton(IconKit.closeCircle, tint: .secondaryDS, label: L10n.Common.clear) {
-                    onCancel(row.id)
+            case .retry:
+                rowCircleButton(action.macIcon, tint: action.macTint, label: action.label) {
+                    onRetry(row.id)
                 }
-            case .failed:
-                HStack(spacing: .space4) {
-                    rowCircleButton(IconKit.retryCircleFill, tint: .accentText, label: L10n.Common.retry) {
-                        onRetry(row.id)
-                    }
-                    rowCircleButton(IconKit.closeCircle, tint: .secondaryDS, label: L10n.Common.clear) {
-                        onCancel(row.id)
-                    }
+            case .clear:
+                rowCircleButton(action.macIcon, tint: action.macTint, label: action.label) {
+                    onCancel(row.id)
                 }
             }
         }

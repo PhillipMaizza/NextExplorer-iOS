@@ -9,6 +9,13 @@ import SwiftUI
 extension ServerCapability {
     enum Status: Comparable {
         case missing, installed, notUsed
+
+        var textStyle: Typography.TextStyle {
+            switch self {
+            case .missing: .error
+            case .installed, .notUsed: .secondary
+            }
+        }
     }
 
     var status: Status {
@@ -27,6 +34,10 @@ extension ServerCapability {
         case .missing: L10n.ServerTools.missing
         case .notUsed: L10n.ServerTools.notUsed
         }
+    }
+
+    var statusStyle: Typography.TextStyle {
+        status.textStyle
     }
 
     var detail: String? {
@@ -91,7 +102,7 @@ private struct ServerToolRow: View {
             }
             Spacer(minLength: .space8)
             Text(tool.statusTitle)
-                .type(.body3(.semibold), style: tool.status == .missing ? .error : .secondary)
+                .type(.body3(.semibold), style: tool.statusStyle)
         }
         .accessibilityElement(children: .combine)
     }

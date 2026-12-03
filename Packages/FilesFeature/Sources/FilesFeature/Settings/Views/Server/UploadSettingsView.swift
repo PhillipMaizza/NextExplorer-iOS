@@ -49,7 +49,7 @@ struct UploadSettingsView: View {
                         .type(.body3(.regular), style: .tertiary)
                 }
             }
-            .opacity(store.draft.isChunkedEnabled ? 1 : ServerSettingsMetrics.disabledOpacity)
+            .settingsDimmed(!store.draft.isChunkedEnabled)
             .disabled(!store.draft.isChunkedEnabled)
 
             Card {

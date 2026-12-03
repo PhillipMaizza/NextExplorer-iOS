@@ -63,7 +63,7 @@ struct TrashRestorePrompts: ViewModifier {
 
     /// Read only: the restore clears it when it ends. A quick restore in place only says it runs.
     private var progressBinding: Binding<DSToastMessage?> {
-        Binding(get: { store.phase == .inPlace ? .progress(L10n.Trash.restoring) : nil }, set: { _ in })
+        Binding(get: { store.phase.progressToast }, set: { _ in })
     }
 
     /// A restore into a folder copies and can take a while: the transfer bar with how far it is and Cancel.

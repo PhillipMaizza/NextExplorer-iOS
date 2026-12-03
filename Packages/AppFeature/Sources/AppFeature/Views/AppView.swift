@@ -29,11 +29,10 @@ public struct AppView: View {
     /// The launch splash sits on top of `destinationContent` and removes itself once its own
     /// animation has cleared: the reducer flips `destination` the moment auth resolves, the
     /// splash just holds the frame until then.
-    @State private var isSplashPresented = true
-    /// Flipped the moment the splash commits to its exit, while it still covers the screen:
+    @State private var splashPhase = SplashPhase.covering
+    /// `exiting` starts the moment the splash commits to its exit, while it still covers the screen:
     /// the authenticated tree mounts then (not after the splash is gone) so its wing opening
     /// reveal uncovers the real Browse screen with its skeleton, not a blank frame.
-    @State private var isSplashExiting = false
     /// Opacity of the full screen accent layer that takes over from `LoginFormView`'s
     /// expanding button circle, then fades to reveal the authenticated app.
     @State private var authFillOpacity: Double = 0
@@ -89,13 +88,13 @@ public struct AppView: View {
                     .zIndex(2)
             }
 
-            if isSplashPresented {
+            if splashPhase.isPresented {
                 SplashView(
                     isReady: store.destination != .loading,
                     timeScale: Self.splashTimeScale,
-                    onExitStarted: { isSplashExiting = true }
+                    onExitStarted: { splashPhase = .exiting }
                 ) {
-                    isSplashPresented = false
+                    splashPhase = .gone
                 }
                 .transition(.identity)
                 .zIndex(3)
@@ -168,7 +167,7 @@ public struct AppView: View {
                     state: \.destination.unauthenticated,
                     action: \.destination.unauthenticated
                 ) {
-                    LoginFormView(store: scopedStore, shouldAutoFocus: !isSplashPresented)
+                    LoginFormView(store: scopedStore, shouldAutoFocus: !splashPhase.isPresented)
                         .transition(.opacity)
                 }
 
@@ -177,11 +176,11 @@ public struct AppView: View {
                 // wing opening reveal uncovers the real Browse skeleton, not a blank frame.
                 // But a `NavigationStack` that does its first layout under the splash has its
                 // large titles sized collapsed by UIKit and never revisited (every tab stuck
-                // inline until a manual tab switch). `.id(isSplashPresented)` reestablishes
+                // inline until a manual tab switch). `.id(splashPhase.isPresented)` reestablishes
                 // each nav bar's layout on screen the moment the splash is gone; the TCA store
                 // state survives the identity change, so the content stays put and only the
                 // nav bars relayout, no reload flash.
-                if !isSplashPresented || isSplashExiting,
+                if splashPhase.shouldMountAuthenticatedTree,
                    let scopedStore = store.scope(
                        state: \.destination.authenticated,
                        action: \.destination.authenticated
@@ -193,7 +192,7 @@ public struct AppView: View {
                         // A plain quick fade (not the zoom reveal): the switch should feel light.
                         // The TCA store state survives the identity change.
                         .id(AuthenticatedIdentity(
-                            isSplashPresented: isSplashPresented,
+                            isSplashPresented: splashPhase.isPresented,
                             accountID: store.currentAccountID
                         ))
                     #if os(macOS)

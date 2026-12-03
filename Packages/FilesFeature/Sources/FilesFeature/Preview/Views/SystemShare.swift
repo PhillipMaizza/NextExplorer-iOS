@@ -53,7 +53,7 @@ struct SystemShareButton: View {
             if model.isPreparing {
                 DSSpinner()
             } else {
-                IconKit.share.foregroundStyle(model.hasFailed ? Color.negative : Color.primaryDS)
+                IconKit.share.foregroundStyle(model.phase.tint)
             }
         }
     #endif
@@ -71,13 +71,13 @@ struct SystemShareButton: View {
     var body: some View {
         #if os(macOS)
             Button { model.prepare(source) } label: {
-                IconGlyph(IconKit.share, tint: model.hasFailed ? Color.negativeText : Color.primaryDS)
+                IconGlyph(IconKit.share, tint: model.phase.glyphTint)
                     .macWorking(model.isPreparing)
             }
             .buttonStyle(.plain)
             .accessibilityLabelWithTooltip(L10n.PreviewToolbar.share)
             // The red glyph alone says the file couldn't be fetched; VoiceOver hears it too.
-            .accessibilityValue(model.hasFailed ? L10n.OpenWith.failed : "")
+            .accessibilityValue(model.phase.accessibilityValue)
             .disabled(isDisabled)
             .background(MacViewAnchorView(anchor: anchor))
             .onChange(of: model.shareURL?.id) { _, _ in
@@ -95,7 +95,7 @@ struct SystemShareButton: View {
                 }
             }
             .accessibilityLabelWithTooltip(L10n.PreviewToolbar.share)
-            .accessibilityValue(model.hasFailed ? L10n.OpenWith.failed : "")
+            .accessibilityValue(model.phase.accessibilityValue)
             .systemShareSheet(model)
             .onDisappear { model.cancel() }
             .onChange(of: source.fileID) { model.cancel() }

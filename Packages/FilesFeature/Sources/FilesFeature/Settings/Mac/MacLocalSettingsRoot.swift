@@ -20,6 +20,16 @@
             case files
             case folders
             case about
+
+            func headerTitle(account: AccountSummary?) -> String? {
+                switch self {
+                case .account: account?.displayName
+                case .appearance: SettingsCategory.appearance.headerTitle
+                case .files: SettingsCategory.files.headerTitle
+                case .folders: SettingsCategory.folders.headerTitle
+                case .about: SettingsCategory.about.headerTitle
+                }
+            }
         }
 
         let lockedAccount: AccountSummary?
@@ -63,13 +73,7 @@
         }
 
         private var title: String? {
-            switch visibleSelection {
-            case .account: lockedAccount?.displayName
-            case .appearance: SettingsCategory.appearance.headerTitle
-            case .files: SettingsCategory.files.headerTitle
-            case .folders: SettingsCategory.folders.headerTitle
-            case .about: SettingsCategory.about.headerTitle
-            }
+            visibleSelection.headerTitle(account: lockedAccount)
         }
 
         public var body: some View {

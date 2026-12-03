@@ -27,14 +27,17 @@ public struct ClientCertificateSheet: View {
             .interactiveDismissDisabled(store.isImporting)
             .onAppear { store.send(.onAppear) }
             .fileImporter(
-                isPresented: $store.isFileImporterPresented.sending(\.fileImporterPresentationChanged),
+                isPresented: Binding(
+                    get: { store.presentation == .fileImporter },
+                    set: { store.send(.fileImporterPresentationChanged($0)) }
+                ),
                 allowedContentTypes: [.pkcs12]
             ) { result in
                 if case let .success(url) = result {
                     store.send(.filePicked(url))
                 }
             }
-            .dsAlert(isPresented: Binding(get: { store.isConfirmingRemoval }, set: { _ in })) {
+            .dsAlert(isPresented: Binding(get: { store.presentation == .removalConfirmation }, set: { _ in })) {
                 DSAlertSheet(
                     icon: .delete,
                     title: L10n.ClientCertificate.removeTitle,
@@ -101,7 +104,7 @@ public struct ClientCertificateSheet: View {
                     }
                     DSFieldSection(
                         L10n.ClientCertificate.passwordLabel,
-                        error: store.failure == .wrongPassword ? store.failure?.message : nil
+                        error: store.failure?.passwordFieldError
                     ) {
                         DSSecureField(
                             L10n.ClientCertificate.passwordLabel,

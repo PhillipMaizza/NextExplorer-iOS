@@ -28,7 +28,7 @@ struct BrowseDetailCell: View {
         case .size:
             FileSizeFormat.string(for: item, folderSize: folderSize)
         case .kind:
-            item.isDirectory ? L10n.FileInfo.navigationTitleFolder : item.kind.uppercased()
+            item.kindTitle
         }
     }
 }

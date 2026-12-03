@@ -20,6 +20,14 @@ enum ListPhase: Equatable {
         self == .error || self == .empty || self == .noResults
     }
 
+    var showsFootnote: Bool {
+        self != .empty
+    }
+
+    var showsSearchField: Bool {
+        self != .empty
+    }
+
     /// The one screen state precedence every listing tab shares: a first load error wins, then
     /// the skeleton until the first response lands, then the empty state, then a search that
     /// matched nothing, else the list. Callers pass the four predicates their store derives, so

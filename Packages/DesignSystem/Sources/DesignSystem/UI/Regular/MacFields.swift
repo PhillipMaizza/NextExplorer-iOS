@@ -10,7 +10,7 @@ public struct MacSecureField: View {
     private let prompt: Text?
     private let isInvalid: Bool
     private let textType: Typography.TextType
-    @State private var isRevealed = false
+    @State private var reveal = PasswordReveal.hidden
     @FocusState private var isFocused: Bool
     @Environment(\.fieldSize) private var fieldSize
 
@@ -31,7 +31,7 @@ public struct MacSecureField: View {
     public var body: some View {
         HStack(spacing: .space8) {
             Group {
-                if isRevealed {
+                if reveal.isRevealed {
                     TextField(title, text: $text, prompt: prompt)
                 } else {
                     SecureField(title, text: $text, prompt: prompt)
@@ -42,10 +42,10 @@ public struct MacSecureField: View {
             .type(textType)
             .focused($isFocused)
             Button {
-                isRevealed.toggle()
+                reveal.toggle()
                 isFocused = true
             } label: {
-                (isRevealed ? IconKit.eyeSlash : IconKit.eye)
+                reveal.icon
                     .resizable()
                     .scaledToFit()
                     .foregroundStyle(Color.macChromeSecondary)
@@ -58,11 +58,11 @@ public struct MacSecureField: View {
         .padding(.leading, .space12)
         .padding(.trailing, .space8)
         .macFieldChrome(isFocused: isFocused, isInvalid: isInvalid, size: fieldSize)
-        .macAccentCaret(isFocused: isFocused, isRevealed: isRevealed)
+        .macAccentCaret(isFocused: isFocused, isRevealed: reveal.isRevealed)
     }
 
     private var revealLabel: String {
-        isRevealed ? L10n.Login.hidePassword : L10n.Login.showPassword
+        reveal.toggleLabel
     }
 }
 

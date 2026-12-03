@@ -136,7 +136,7 @@ struct SelectionInspector: View {
     private func kinds(_ items: [FileItem]) -> String {
         var titles: [String] = []
         for item in items {
-            let title = item.isDirectory ? L10n.FileInfo.navigationTitleFolder : item.kind.uppercased()
+            let title = item.kindTitle
             if !title.isEmpty, !titles.contains(title) {
                 titles.append(title)
             }

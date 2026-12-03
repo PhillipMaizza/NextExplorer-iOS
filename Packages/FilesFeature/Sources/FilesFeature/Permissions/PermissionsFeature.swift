@@ -23,12 +23,10 @@ public struct PermissionsFeature {
         public var grid: [PermissionScope: Set<PermissionRight>] = [:]
         public var recursive = false
         public var numericDraft = ""
-        var shouldApplyOwnershipAfterMode = false
         public var ownerDraft = ""
         public var groupDraft = ""
 
-        public var isSavingMode = false
-        public var isSavingOwnership = false
+        public var saveStep = SaveStep.idle
         public var actionError: String?
 
         public var id: FileItem.ID {
@@ -69,6 +67,25 @@ public struct PermissionsFeature {
             let group = groupDraft.trimmingCharacters(in: .whitespacesAndNewlines)
             return (!owner.isEmpty && owner != permissions.owner)
                 || (!group.isEmpty && group != permissions.group)
+        }
+    }
+
+    public enum SaveStep: CaseIterable, Equatable, Sendable {
+        case idle
+        case savingMode
+        case savingModeThenOwnership
+        case savingOwnership
+
+        public var isSavingMode: Bool {
+            self == .savingMode || self == .savingModeThenOwnership
+        }
+
+        public var isSavingOwnership: Bool {
+            self == .savingOwnership
+        }
+
+        public var isBusy: Bool {
+            self != .idle
         }
     }
 
@@ -158,42 +175,26 @@ public struct PermissionsFeature {
 
             case .saveTapped:
                 guard state.isModeDirty else { return .send(.applyOwnershipTapped) }
-                state.shouldApplyOwnershipAfterMode = state.isOwnershipDirty
-                return .send(.applyModeTapped)
+                return applyMode(&state, thenOwnership: state.isOwnershipDirty)
 
             case .applyModeTapped:
-                guard state.isModeDirty, !state.isSavingMode else { return .none }
-                state.isSavingMode = true
-                state.actionError = nil
-                let serverURL = state.serverURL
-                let path = state.item.id
-                let mode = state.octalString
-                let recursive = state.recursive && state.item.isDirectory
-                let filesClient = filesClient
-                return .run { send in
-                    try await send(.modeResponse(apiResult {
-                        try await filesClient.changePermissions(serverURL, path, mode, recursive)
-                        return true
-                    }))
-                }
-                .cancellable(id: CancelID.chmod, cancelInFlight: true)
+                return applyMode(&state, thenOwnership: false)
 
             case .modeResponse(.success):
-                state.isSavingMode = false
-                guard state.shouldApplyOwnershipAfterMode else { return .send(.onAppear) }
-                state.shouldApplyOwnershipAfterMode = false
+                let thenOwnership = state.saveStep == .savingModeThenOwnership
+                state.saveStep = .idle
+                guard thenOwnership else { return .send(.onAppear) }
                 return .send(.applyOwnershipTapped)
 
             case let .modeResponse(.failure(error)):
-                state.isSavingMode = false
-                state.shouldApplyOwnershipAfterMode = false
+                state.saveStep = .idle
                 state.actionError = error.userMessage
                 return .none
 
             case .applyOwnershipTapped:
-                guard state.isOwnershipDirty, !state.isSavingOwnership,
+                guard state.isOwnershipDirty, !state.saveStep.isBusy,
                       let permissions = state.permissions else { return .none }
-                state.isSavingOwnership = true
+                state.saveStep = .savingOwnership
                 state.actionError = nil
                 let owner = state.ownerDraft.trimmingCharacters(in: .whitespacesAndNewlines)
                 let group = state.groupDraft.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -211,14 +212,32 @@ public struct PermissionsFeature {
                 .cancellable(id: CancelID.chown, cancelInFlight: true)
 
             case .ownershipResponse(.success):
-                state.isSavingOwnership = false
+                state.saveStep = .idle
                 return .send(.onAppear)
 
             case let .ownershipResponse(.failure(error)):
-                state.isSavingOwnership = false
+                state.saveStep = .idle
                 state.actionError = error.userMessage
                 return .none
             }
         }
+    }
+
+    private func applyMode(_ state: inout State, thenOwnership: Bool) -> Effect<Action> {
+        guard state.isModeDirty, !state.saveStep.isBusy else { return .none }
+        state.saveStep = thenOwnership ? .savingModeThenOwnership : .savingMode
+        state.actionError = nil
+        let serverURL = state.serverURL
+        let path = state.item.id
+        let mode = state.octalString
+        let recursive = state.recursive && state.item.isDirectory
+        let filesClient = filesClient
+        return .run { send in
+            try await send(.modeResponse(apiResult {
+                try await filesClient.changePermissions(serverURL, path, mode, recursive)
+                return true
+            }))
+        }
+        .cancellable(id: CancelID.chmod, cancelInFlight: true)
     }
 }

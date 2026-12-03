@@ -117,7 +117,7 @@
         private var sortOrder: Binding<[KeyPathComparator<OfflineTableRow>]> {
             Binding(
                 get: {
-                    let order: SortOrder = store.sortDirection == .ascending ? .forward : .reverse
+                    let order = store.sortDirection.sortOrder
                     return switch store.sortOption {
                     case .name: [KeyPathComparator(\.sortName, order: order)]
                     case .size: [KeyPathComparator(\.sortSize, order: order)]
@@ -130,7 +130,7 @@
                         ? .size
                         : .name
                     store.send(.sortOptionChanged(option))
-                    store.send(.sortDirectionChanged(first.order == .forward ? .ascending : .descending))
+                    store.send(.sortDirectionChanged(BrowseFeature.SortDirection(first.order)))
                 }
             )
         }

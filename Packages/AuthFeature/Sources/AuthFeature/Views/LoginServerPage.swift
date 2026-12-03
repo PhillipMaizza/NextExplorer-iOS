@@ -5,7 +5,6 @@ import Localization
 import SwiftUI
 
 private enum Constants {
-    static let checkmarkSize: CGFloat = .iconSmall
     static let buttonHiddenScale: CGFloat = 0.9
     #if os(macOS)
         static let spacing: CGFloat = .space24
@@ -106,10 +105,7 @@ struct LoginServerPage: View {
                 message
                 certificate
                 testConnectionButton
-                    .opacity(store.host.isEmpty ? 0 : 1)
-                    .allowsHitTesting(!store.host.isEmpty)
-                    .accessibilityHidden(store.host.isEmpty)
-                    .animation(DSMotion.pop, value: store.host.isEmpty)
+                    .hiddenWhileEmpty(store.host.isEmpty, scale: 1)
                 if canAddCertificate {
                     DSLinkRow(
                         L10n.Login.addClientCertificate,
@@ -195,11 +191,7 @@ struct LoginServerPage: View {
             message
             certificate
             testConnectionButton
-                .opacity(store.host.isEmpty ? 0 : 1)
-                .scaleEffect(store.host.isEmpty ? Constants.buttonHiddenScale : 1)
-                .allowsHitTesting(!store.host.isEmpty)
-                .accessibilityHidden(store.host.isEmpty)
-                .animation(DSMotion.pop, value: store.host.isEmpty)
+                .hiddenWhileEmpty(store.host.isEmpty, scale: Constants.buttonHiddenScale)
             Spacer(minLength: .space48)
         }
         .padding(.horizontal, Constants.horizontalPadding)
@@ -224,7 +216,7 @@ struct LoginServerPage: View {
     private var hostTextField: some View {
         TextField(
             text: Binding(get: { store.host }, set: { store.send(.hostChanged($0)) }),
-            prompt: Text(hostPlaceholder).foregroundColor(Color.secondaryText)
+            prompt: Text(store.scheme.hostPlaceholder).foregroundColor(Color.secondaryText)
         ) {
             EmptyView()
         }
@@ -261,13 +253,13 @@ struct LoginServerPage: View {
     }
 
     private var errorKind: DSNote.Kind {
-        store.certificatePrompt?.isRejected == false ? .info : .error
+        store.certificatePrompt?.kind.noteKind ?? .error
     }
 
     @ViewBuilder
     private var certificate: some View {
         if let prompt = store.certificatePrompt {
-            LoginCertificateButton(isRejected: prompt.isRejected) {
+            LoginCertificateButton(kind: prompt.kind) {
                 isHostFocused = false
                 store.send(.clientCertificateButtonTapped)
             }
@@ -286,13 +278,7 @@ struct LoginServerPage: View {
         return DSAnimatedButton(
             phase: store.connectionPhase,
             isCollapsed: isCollapsed,
-            style: {
-                switch store.connectionPhase {
-                case .idle, .testing: .primary
-                case .success: .success
-                case .failure: .failure
-                }
-            }(),
+            style: store.connectionPhase.buttonStyle,
             size: .medium,
             isHitEnabled: !isCollapsed,
             action: submitTestConnection
@@ -303,35 +289,11 @@ struct LoginServerPage: View {
     }
 
     private var testConnectionButtonLabel: some View {
-        ZStack {
-            switch store.connectionPhase {
-            case .idle:
-                Text(isCompact ? L10n.Login.continueButton : L10n.Login.testConnection)
-                    .type(.label3)
-                    .foregroundStyle(Color.onAccent)
-            case .testing:
-                DSSpinner(color: .onAccent)
-            case .success:
-                IconKit.checkmark
-                    .resizable()
-                    .frame(width: Constants.checkmarkSize, height: Constants.checkmarkSize)
-                    .foregroundStyle(.white)
-                    .bold()
-            case .failure:
-                IconKit.close
-                    .resizable()
-                    .frame(width: Constants.checkmarkSize, height: Constants.checkmarkSize)
-                    .foregroundStyle(.white)
-                    .bold()
-            }
-        }
-    }
-
-    private var hostPlaceholder: String {
-        switch store.scheme {
-        case .https: "nextexplorer.example.com"
-        case .http: "192.168.1.50:3000"
-        }
+        LoginPhaseGlyph(
+            glyph: store.connectionPhase.glyph,
+            idleTitle: isCompact ? L10n.Login.continueButton : L10n.Login.testConnection,
+            successColor: .white
+        )
     }
 
     /// HTTP homelab servers are rarely on port 80, so nudge the user to include one. Shown only
@@ -387,4 +349,14 @@ struct LoginServerPage: View {
         shakeTrigger: 0,
         displayedErrorMessage: L10n.Login.portHint
     )
+}
+
+private extension View {
+    func hiddenWhileEmpty(_ isEmpty: Bool, scale: CGFloat) -> some View {
+        opacity(isEmpty ? 0 : 1)
+            .scaleEffect(isEmpty ? scale : 1)
+            .allowsHitTesting(!isEmpty)
+            .accessibilityHidden(isEmpty)
+            .animation(DSMotion.pop, value: isEmpty)
+    }
 }

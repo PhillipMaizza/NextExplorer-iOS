@@ -15,6 +15,31 @@ private enum Constants {
 enum LoginStepShape {
     case row
     case pill
+
+    var leadingPadding: CGFloat {
+        switch self {
+        case .row: .space12
+        case .pill: .space4
+        }
+    }
+
+    var minHeight: CGFloat {
+        switch self {
+        case .row: Constants.rowHeight
+        case .pill: Constants.pillHeight
+        }
+    }
+
+    var shouldFillWidth: Bool {
+        self == .row
+    }
+
+    var selection: AnyShape {
+        switch self {
+        case .row: AnyShape(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
+        case .pill: AnyShape(Capsule())
+        }
+    }
 }
 
 struct LoginStepRow<Mark: View>: View {
@@ -26,37 +51,30 @@ struct LoginStepRow<Mark: View>: View {
     var body: some View {
         HStack(spacing: .space12) {
             ZStack {
-                Circle().fill(state == .current ? Color.accent : Color.macChromeButton)
+                Circle().fill(state.badgeFill)
                 mark()
             }
             .frame(width: Constants.stepBadgeSize, height: Constants.stepBadgeSize)
             Text(title)
-                .type(.body2(state == .current ? .semibold : .regular))
-                .foregroundStyle(state == .upcoming ? Color.macChromeSecondary : Color.macChromeText)
+                .type(.body2(state.titleTrait))
+                .foregroundStyle(state.titleColor)
                 .lineLimit(1)
-            if shape == .row {
+            if shape.shouldFillWidth {
                 Spacer(minLength: .zero)
             }
         }
-        .padding(.leading, shape == .row ? .space12 : .space4)
+        .padding(.leading, shape.leadingPadding)
         .padding(.trailing, .space12)
-        .frame(minHeight: shape == .row ? Constants.rowHeight : Constants.pillHeight)
+        .frame(minHeight: shape.minHeight)
         .background {
-            if state == .current {
-                selection
+            if state.isSelected {
+                shape.selection
                     .fill(Color.macSelection)
                     .elevation(.level1)
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(state == .current ? .isSelected : [])
-    }
-
-    private var selection: AnyShape {
-        switch shape {
-        case .row: AnyShape(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
-        case .pill: AnyShape(Capsule())
-        }
+        .accessibilityAddTraits(state.accessibilityTraits)
     }
 }
 
@@ -82,7 +100,7 @@ struct LoginStepMark: View {
         case .current, .upcoming:
             Text(step.rawValue.formatted())
                 .type(.caption(.bold))
-                .foregroundStyle(state == .current ? Color.onAccent : Color.macChromeSecondary)
+                .foregroundStyle(state.numberColor)
         }
     }
 }

@@ -54,7 +54,7 @@ struct SharedInspector: View {
                 if !isByMe, let share, !isExpiredShare {
                     Button { onOpen(share) } label: {
                         Label { Text(L10n.Browse.open) } icon: {
-                            (share.isDirectory ? IconKit.folder : IconKit.document)
+                            share.outlineIcon
                                 .iconFrame(ActionMenuMetrics.iconSize)
                         }
                         .frame(maxWidth: .infinity)
@@ -65,7 +65,7 @@ struct SharedInspector: View {
                 if let share {
                     ShareDetail(
                         store: store,
-                        isByMe: isByMe,
+                        segment: segment,
                         share: share,
                         badge: item.badges.first { $0.id == share.id },
                         onToast: onToast

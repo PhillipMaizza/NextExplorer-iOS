@@ -24,6 +24,15 @@ struct GridTileMark: View {
     }
 }
 
+extension GridTileSelection {
+    func nameStyle(isHidden: Bool) -> Typography.TextStyle {
+        if isHighlighted {
+            return .link
+        }
+        return isHidden ? .tertiary : .primaryOnSurface
+    }
+}
+
 /// A grid tile's name, with a small accent star after it when the item is a favorite.
 struct GridTileName: View {
     let name: String

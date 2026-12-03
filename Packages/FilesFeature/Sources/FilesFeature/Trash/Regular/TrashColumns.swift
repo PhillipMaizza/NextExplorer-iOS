@@ -118,7 +118,7 @@ struct TrashCell: View {
             Text(TrashRowText.removal(item, now: now, calendar: calendar) ?? "")
                 .foregroundStyle(.secondary)
         case .size:
-            Text(item.isDirectory ? L10n.Browse.noValue : item.size.map(FileSizeFormat.string) ?? "")
+            Text(TrashRowText.sizeText(isDirectory: item.isDirectory, size: item.size))
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
         }

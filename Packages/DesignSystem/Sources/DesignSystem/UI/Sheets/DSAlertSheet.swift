@@ -36,6 +36,10 @@ public struct DSAlertSheet: View {
         var confirmStyle: DSButtonStyle {
             self == .destructive ? .failure : .primary
         }
+
+        var confirmShortcut: KeyboardShortcut? {
+            self == .standard ? .defaultAction : nil
+        }
     }
 
     let icon: DSAlertIcon
@@ -108,7 +112,7 @@ public struct DSAlertSheet: View {
                     DSButton(confirmTitle, style: role.confirmStyle, isLoading: isConfirmLoading, action: onConfirm)
                         .accessibilityIdentifier(AccessibilityIdentifiers.Alert.confirm)
                         // As a system alert: Return takes the safe default, never a destructive action.
-                        .keyboardShortcut(role == .standard ? .defaultAction : nil)
+                        .keyboardShortcut(role.confirmShortcut)
                     if let neutralTitle, let onNeutral {
                         DSButton(neutralTitle, style: .secondary, action: onNeutral)
                             .disabled(isConfirmLoading)

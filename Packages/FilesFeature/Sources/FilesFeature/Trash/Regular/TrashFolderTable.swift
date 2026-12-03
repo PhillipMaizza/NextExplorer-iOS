@@ -43,7 +43,7 @@ struct TrashFolderTable: View {
         case .date:
             secondaryText(entry.modifiedAt.map { dateFormat.tableString(from: $0, now: date.now) } ?? "")
         case .size:
-            secondaryText(entry.isDirectory ? L10n.Browse.noValue : entry.size.map(FileSizeFormat.string) ?? "")
+            secondaryText(TrashRowText.sizeText(isDirectory: entry.isDirectory, size: entry.size))
                 .monospacedDigit()
         case .kind:
             secondaryText(entry.isDirectory

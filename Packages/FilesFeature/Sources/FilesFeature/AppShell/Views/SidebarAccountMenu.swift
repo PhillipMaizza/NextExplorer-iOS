@@ -62,7 +62,7 @@ import SwiftUI
         /// Closes the popover, then runs the action.
         let dismissThen: (@escaping () -> Void) -> Void
         let onChangePassword: () -> Void
-        @State private var addMenuPhase = AddAccountMenuPhase.closed
+        @State private var addMenuPhase = DisclosureState.collapsed
 
         var body: some View {
             VStack(alignment: .leading, spacing: .space4) {
@@ -83,7 +83,7 @@ import SwiftUI
                 PopoverAddAccountRow(menu: addMenuPhase) {
                     withAnimation(DSMotion.quickFade) { addMenuPhase = addMenuPhase.toggled }
                 }
-                if addMenuPhase == .open {
+                if addMenuPhase.isExpanded {
                     AddAccountChoiceList(servers: store.accountRows.servers, showsHeader: false) { serverURL in
                         dismissThen { store.send(.addAccountTapped(on: serverURL)) }
                     }
@@ -219,7 +219,7 @@ import SwiftUI
                 ? L10n.Settings.accountActiveLabel(account.displayName, account.serverHost)
                 : L10n.Common.pair(account.displayName, account.serverHost))
                 .accessibilityAddTraits(account.isActive ? .isSelected : .isButton)
-                .accessibilityValue(account.isAdmin ? L10n.UserManagement.badgeAdmin : "")
+                .accessibilityValue(account.adminBadgeValue)
                 // The tap gesture is pointer only; VoiceOver's press switches like a click does.
                 .accessibilityAction {
                     if !account.isActive {
@@ -273,7 +273,7 @@ import SwiftUI
     }
 
     private struct PopoverAddAccountRow: View {
-        let menu: AddAccountMenuPhase
+        let menu: DisclosureState
         let action: () -> Void
 
         @State private var isHovered = false

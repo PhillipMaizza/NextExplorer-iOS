@@ -58,7 +58,7 @@ struct MacAppearanceTiles: View {
                     Color.macCard
                 }
             }
-            .environment(\.colorScheme, mode == .dark ? .dark : .light)
+            .environment(\.colorScheme, mode.swatchScheme)
         }
     }
 }

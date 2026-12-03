@@ -17,7 +17,6 @@ struct LoginSecondFactorPage: View {
     @FocusState private var isCodeFocused: Bool
 
     private enum Constants {
-        static let checkmarkSize: CGFloat = .iconSmall
         static let autoFocusDelay: Duration = .seconds(0.4)
         static let recoveryCodePlaceholder = "XXXXX-XXXXX"
         #if os(macOS)
@@ -131,7 +130,7 @@ struct LoginSecondFactorPage: View {
     }
 
     private var intro: some View {
-        Text(store.codeMode == .authenticator ? L10n.Login.codeIntroAuthenticator : L10n.Login.codeIntroRecovery)
+        Text(store.codeMode.intro)
             .type(.body2(.regular), style: .secondary)
             .fixedSize(horizontal: false, vertical: true)
             .contentTransition(.opacity)
@@ -145,18 +144,14 @@ struct LoginSecondFactorPage: View {
         }
     }
 
-    private var codeModeTitle: String {
-        store.codeMode == .authenticator ? L10n.Login.codeUseRecovery : L10n.Login.codeUseAuthenticator
-    }
-
     private var codeModeButton: some View {
         #if os(macOS)
-            Button(codeModeTitle) { store.send(.toggleCodeModeTapped) }
+            Button(store.codeMode.switchTitle) { store.send(.toggleCodeModeTapped) }
                 .buttonStyle(.macDS(.tertiary, size: .small))
                 .frame(maxWidth: .infinity)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Login.codeModeButton)
         #else
-            LoginLinkButton(title: codeModeTitle) {
+            LoginLinkButton(title: store.codeMode.switchTitle) {
                 store.send(.toggleCodeModeTapped)
             }
             .frame(maxWidth: .infinity)
@@ -210,33 +205,12 @@ struct LoginSecondFactorPage: View {
         return DSAnimatedButton(
             phase: phase,
             isCollapsed: isCollapsed,
-            style: phase == .failure ? .failure : .primary,
+            style: phase.buttonStyle,
             size: .medium,
             isHitEnabled: !isCollapsed,
             action: { store.send(.codeSubmitButtonTapped) }
         ) {
-            ZStack {
-                switch phase {
-                case .idle:
-                    Text(L10n.Login.codeSubmit)
-                        .type(.label3)
-                        .foregroundStyle(Color.onAccent)
-                case .submitting:
-                    DSSpinner(color: .onAccent)
-                case .success:
-                    IconKit.checkmark
-                        .resizable()
-                        .frame(width: Constants.checkmarkSize, height: Constants.checkmarkSize)
-                        .foregroundStyle(Color.onAccent)
-                        .bold()
-                case .failure:
-                    IconKit.close
-                        .resizable()
-                        .frame(width: Constants.checkmarkSize, height: Constants.checkmarkSize)
-                        .foregroundStyle(.white)
-                        .bold()
-                }
-            }
+            LoginPhaseGlyph(glyph: phase.glyph, idleTitle: L10n.Login.codeSubmit, successColor: .onAccent)
         }
         .disabled(!isSubmitEnabled && phase == .idle)
         .accessibilityIdentifier(AccessibilityIdentifiers.Login.codeSubmitButton)

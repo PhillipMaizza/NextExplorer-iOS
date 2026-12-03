@@ -85,15 +85,19 @@ struct PermissionsSheet: View {
                 if let actionError = store.actionError {
                     DSErrorCard(actionError)
                 }
-                DSButton(L10n.Permissions.applyOwnership, style: .secondary, isLoading: store.isSavingOwnership) {
+                DSButton(
+                    L10n.Permissions.applyOwnership,
+                    style: .secondary,
+                    isLoading: store.saveStep.isSavingOwnership
+                ) {
                     store.send(.applyOwnershipTapped)
                 }
-                .disabled(!store.isOwnershipDirty)
+                .disabled(!store.isOwnershipDirty || store.saveStep.isSavingMode)
 
-                DSButton(L10n.Permissions.applyPermissions, style: .primary, isLoading: store.isSavingMode) {
+                DSButton(L10n.Permissions.applyPermissions, style: .primary, isLoading: store.saveStep.isSavingMode) {
                     store.send(.applyModeTapped)
                 }
-                .disabled(!store.isModeDirty)
+                .disabled(!store.isModeDirty || store.saveStep.isSavingOwnership)
             }
         }
     }

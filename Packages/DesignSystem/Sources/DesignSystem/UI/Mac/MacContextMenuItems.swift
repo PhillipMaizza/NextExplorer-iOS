@@ -124,7 +124,7 @@
                             .foregroundStyle(Color.macChromeSecondary)
                     }
                 }
-                .foregroundStyle(configuration.role == .destructive ? Color.negativeText : Color.primaryDS)
+                .foregroundStyle(configuration.role.menuTextColor)
                 .macContextMenuKeyRow(action: activate) { isOver in
                     if isOver, let depth {
                         MacContextMenuPresenter.shared.closeSubmenus(from: depth + 1)
@@ -273,5 +273,11 @@
             }
         }
         .padding(.space24)
+    }
+
+    extension ButtonRole? {
+        var menuTextColor: Color {
+            self == .destructive ? .negativeText : .primaryDS
+        }
     }
 #endif

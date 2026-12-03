@@ -97,12 +97,11 @@ struct SelectionActionsMenu: View {
                     .disabled(action == nil)
                 }
                 if availability.canFavorite {
+                    let favorite = FavoriteToggle(isFavorite: availability.isAllFavorite)
                     RemovableMenuButton(
-                        title: availability.isAllFavorite
-                            ? L10n.Browse.actionRemoveFromFavorites
-                            : L10n.Browse.actionAddToFavorites,
-                        icon: MenuIcon.favorite(isOn: availability.isAllFavorite).image,
-                        isRemoval: availability.isAllFavorite,
+                        title: favorite.title,
+                        icon: favorite.icon,
+                        isRemoval: favorite.isRemoval,
                         action: onFavorite
                     )
                     .disabled(!availability.hasLoadedFavorites)

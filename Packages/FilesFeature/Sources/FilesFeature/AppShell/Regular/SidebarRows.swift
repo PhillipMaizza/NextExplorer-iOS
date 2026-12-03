@@ -37,7 +37,7 @@ enum SidebarWidth {
 
 extension EnvironmentValues {
     @Entry var isSidebarRail = false
-    @Entry var isMacAccountPanelShown: Binding<Bool> = .constant(false)
+    @Entry var macAccountPanel: Binding<DisclosureState> = .constant(.collapsed)
     @Entry var sidebarToggle: SidebarToggle?
 }
 

@@ -99,20 +99,22 @@
 
     struct MacReadOnlyFolderGuide: View {
         let canDownload: Bool
+        private var guide: ListGuide {
+            .readOnlyFolder(canDownload: canDownload)
+        }
+
         @Environment(\.showMacEnclosingFolder) private var enclosingFolder
         @Environment(\.canOpenMacAccessRules) private var canOpenAccessRules
         @Environment(\.openSettings) private var openSettings
         @AppStorage(AppStorageKeys.macSettingsPane) private var settingsPane = SettingsCategory.appearance
 
         var body: some View {
-            EmptyGuide(title: L10n.EmptyGuide.readOnlyTitle) {
-                EmptyGuideTile(icon: IconKit.lock)
+            EmptyGuide(title: guide.title) {
+                EmptyGuideTile(icon: guide.macIcon)
             } detail: {
-                EmptyGuideBullet(
-                    icon: IconKit.eye,
-                    text: canDownload ? L10n.EmptyGuide.readOnlyOpen : L10n.EmptyGuide.readOnlyOpenOnly
-                )
-                EmptyGuideBullet(icon: IconKit.lock, text: L10n.EmptyGuide.readOnlyLocked)
+                ForEach(Array(guide.bullets.enumerated()), id: \.offset) { _, bullet in
+                    EmptyGuideBullet(icon: bullet.macIcon, text: bullet.text)
+                }
                 HStack(spacing: .space8) {
                     if let enclosingFolder {
                         Button { enclosingFolder() } label: {
@@ -140,50 +142,52 @@
         }
     }
 
+    extension ListGuide {
+        var menuMessage: String {
+            switch self {
+            case .favorites: L10n.EmptyGuide.favoritesBody(L10n.Browse.actionAddToFavorites, L10n.Favorites.actionEdit)
+            case .sharedByMe: L10n.EmptyGuide.sharedBody(L10n.Browse.actionShare)
+            case .offline: L10n.EmptyGuide.offlineBody(L10n.Browse.actionAvailableOffline)
+            default: message ?? ""
+            }
+        }
+
+        var menuHighlight: EmptyGuideMenu.Item {
+            switch self {
+            case .sharedByMe: .share
+            case .offline: .offline
+            default: .favorite
+            }
+        }
+    }
+
     struct MacListGuideView: View {
         let guide: ListGuide
 
         var body: some View {
             switch guide {
-            case .favorites:
+            case .favorites, .sharedByMe, .offline:
                 MacMenuEmptyGuide(
-                    title: L10n.EmptyGuide.favoritesTitle,
-                    message: L10n.EmptyGuide.favoritesBody(L10n.Browse.actionAddToFavorites, L10n.Favorites.actionEdit),
-                    highlighted: .favorite
+                    title: guide.title,
+                    message: guide.menuMessage,
+                    highlighted: guide.menuHighlight
                 )
-            case .sharedByMe:
-                MacMenuEmptyGuide(
-                    title: L10n.EmptyGuide.sharedTitle,
-                    message: L10n.EmptyGuide.sharedBody(L10n.Browse.actionShare),
-                    highlighted: .share
-                )
-            case .sharedWithMe:
-                EmptyGuide(title: L10n.EmptyGuide.sharedWithMeTitle) {
-                    EmptyGuideTile(icon: IconKit.macSidebarShared)
+            case .sharedWithMe, .browseRootUnassigned:
+                EmptyGuide(title: guide.title) {
+                    EmptyGuideTile(icon: guide.macIcon)
                 } detail: {
-                    MacEmptyGuideMessage(message: L10n.Shared.emptyWithMe, destination: nil)
+                    MacEmptyGuideMessage(
+                        message: guide.message ?? "",
+                        destination: guide == .sharedWithMe ? nil : .sharedWithMe
+                    )
                 }
-            case .offline:
-                MacMenuEmptyGuide(
-                    title: L10n.EmptyGuide.offlineTitle,
-                    message: L10n.EmptyGuide.offlineBody(L10n.Browse.actionAvailableOffline),
-                    highlighted: .offline
-                )
-            case let .trash(retentionDays):
-                EmptyGuide(title: L10n.EmptyGuide.trashTitle) {
-                    EmptyGuideTile(icon: IconKit.delete)
+            case .trash, .browseRootNoVolumes:
+                EmptyGuide(title: guide.title) {
+                    EmptyGuideTile(icon: guide.macIcon)
                 } detail: {
-                    if let retentionDays {
-                        EmptyGuideBullet(icon: IconKit.time, text: L10n.Trash.subtitle(retentionDays))
+                    ForEach(Array(guide.bullets.enumerated()), id: \.offset) { _, bullet in
+                        EmptyGuideBullet(icon: bullet.macIcon, text: bullet.text)
                     }
-                    EmptyGuideBullet(icon: IconKit.restore, text: L10n.EmptyGuide.trashRestore)
-                    EmptyGuideBullet(icon: IconKit.macSidebarShared, text: L10n.EmptyGuide.trashShareLinks)
-                }
-            case .browseRootUnassigned:
-                EmptyGuide(title: L10n.EmptyGuide.browseRootUnassignedTitle) {
-                    EmptyGuideTile(icon: IconKit.macSidebarBrowse)
-                } detail: {
-                    MacEmptyGuideMessage(message: L10n.EmptyGuide.browseRootUnassignedBody, destination: .sharedWithMe)
                 }
             case let .readOnlyFolder(canDownload):
                 MacReadOnlyFolderGuide(canDownload: canDownload)
@@ -191,13 +195,6 @@
                 MacFolderMissingGuide()
             case let .serverProblem(statusCode):
                 MacServerProblemGuide(statusCode: statusCode)
-            case .browseRootNoVolumes:
-                EmptyGuide(title: L10n.EmptyGuide.browseRootNoVolumesTitle) {
-                    EmptyGuideTile(icon: IconKit.macSidebarBrowse)
-                } detail: {
-                    EmptyGuideBullet(icon: IconKit.macSidebarBrowse, text: L10n.EmptyGuide.browseRootVolumeFolders)
-                    EmptyGuideBullet(icon: IconKit.toolbarRefresh, text: L10n.EmptyGuide.browseRootAddFolder)
-                }
             }
         }
     }

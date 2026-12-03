@@ -6,8 +6,6 @@ import Localization
 import SwiftUI
 
 private enum Constants {
-    static let fullOpacity: Double = 1.0
-    static let disabledOpacity: Double = .opacityHalf
     static let progressSpacing: CGFloat = .space8
     static let statusPulseOpacity: Double = 0.55
     static let statusPulseDuration: Double = 1.1
@@ -47,7 +45,7 @@ struct OfflineSettingsSection: View {
                             store.send(.offlineDownloadButtonTapped)
                         }
                         .disabled(progress.isActive)
-                        .opacity(progress.isActive ? Constants.disabledOpacity : Constants.fullOpacity)
+                        .settingsDimmed(progress.isActive)
                         if progress.phase == .waitingForNetwork {
                             OfflineWaitingNote(onResync: store
                                 .offlineSize > 0 ? { store.send(.resyncOfflineTapped) } : nil)

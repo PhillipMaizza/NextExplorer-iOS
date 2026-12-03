@@ -1,4 +1,5 @@
 import CoreModels
+import DesignSystem
 import Localization
 
 enum VersionedFileWords {
@@ -44,5 +45,22 @@ enum VersionedFileWords {
             parts.append(L10n.VersionedFiles.versionBy(author))
         }
         return parts.isEmpty ? nil : ServerSettingsMetrics.joined(parts)
+    }
+}
+
+extension VersionedFileState {
+    var textStyle: Typography.TextStyle {
+        switch self {
+        case .live, .trashed: .secondary
+        case .orphaned: .error
+        }
+    }
+
+    var tone: DSChip.Tone {
+        switch self {
+        case .live: .green
+        case .trashed: .amber
+        case .orphaned: .gray
+        }
     }
 }

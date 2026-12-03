@@ -356,14 +356,19 @@ public struct BrowseFeature {
         /// Overwrite and Reload: a further save asks again instead of silently replacing the changes.
         var textSaveConflict: TextSaveConflict?
         public var isTextSaveConflictPresented: Bool {
-            textSaveConflict?.isAlertPresented ?? false
+            textSaveConflict?.phase == .asking
         }
 
         /// The text a save could not write because the file changed on the server, and whether the
         /// alert asking what to do is showing (dismissing it keeps the conflict pending).
         struct TextSaveConflict: Equatable, Sendable {
+            enum Phase: Equatable, Sendable {
+                case asking
+                case dismissed
+            }
+
             var pendingText: String
-            var isAlertPresented = true
+            var phase = Phase.asking
         }
 
         public var textSaveError: String?

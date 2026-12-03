@@ -44,9 +44,9 @@ struct MacServerSettingsPane: View {
                     .frame(width: Metrics.nameFieldWidth)
                     .onSubmit { store.send(.updateTapped) }
                 }
-                if store.nameError == .empty {
+                if let nameError = store.nameError {
                     FormRow {
-                        Text(L10n.ServerDetails.nameErrorEmpty).foregroundStyle(Color.negativeText)
+                        Text(nameError.message).foregroundStyle(Color.negativeText)
                     } control: {
                         EmptyView()
                     }

@@ -13,7 +13,7 @@ struct SearchResultMenu: View {
 
     var body: some View {
         Button(action: onOpen) {
-            Label { Text(L10n.Browse.open) } icon: { result.isDirectory ? IconKit.folder : IconKit.document }
+            Label { Text(L10n.Browse.open) } icon: { result.outlineIcon }
         }
         SearchResultLocationMenu(result: result, onShowInFolder: onShowInFolder)
     }
@@ -46,7 +46,7 @@ struct MacSearchHitMenu<FileActions: View>: View {
             fileActions()
         } else {
             Button(action: onOpen) {
-                Label { Text(L10n.Browse.open) } icon: { result.isDirectory ? IconKit.folder : IconKit.document }
+                Label { Text(L10n.Browse.open) } icon: { result.outlineIcon }
             }
             Button(action: onInfo) {
                 Label { Text(L10n.Browse.actionGetInfo) } icon: { IconKit.info }

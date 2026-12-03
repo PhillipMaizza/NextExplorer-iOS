@@ -95,7 +95,7 @@ enum RegularTableMetrics {
         let items: [Item]
         let columns: [RegularTableColumn<Column>]
         var sortedColumn: Column?
-        var isAscending = true
+        var sortIndicator = SortIndicator.ascending
         var onSort: (Column) -> Void = { _ in }
         var onMove: ((IndexSet, Int) -> Void)?
         var selectedIDs: Set<Item.ID>?
@@ -215,14 +215,15 @@ enum RegularTableMetrics {
         @ViewBuilder
         private func headerCell(_ column: RegularTableColumn<Column>) -> some View {
             let isSorted = column.id == sortedColumn
+            let indicator = isSorted ? sortIndicator : .none
             let label = HStack(spacing: .space4) {
                 Text(column.title)
                     .type(.body2(isSorted ? .semibold : .regular))
                     .foregroundStyle(Color.macChromeText)
                     .lineLimit(1)
                 Spacer(minLength: .zero)
-                if isSorted {
-                    (isAscending ? IconKit.chevronUp : IconKit.chevronDown)
+                if let icon = indicator.icon {
+                    icon
                         .iconFrame(Metrics.sortGlyph)
                         .foregroundStyle(Color.macChromeSecondary)
                         .accessibilityHidden(true)
@@ -276,7 +277,7 @@ enum RegularTableMetrics {
     ]
 
     @MainActor
-    private func previewTable(rows: [PreviewRow], isAscending: Bool) -> some View {
+    private func previewTable(rows: [PreviewRow], sortIndicator: SortIndicator) -> some View {
         RegularTable(
             items: rows,
             columns: [
@@ -285,7 +286,7 @@ enum RegularTableMetrics {
                 RegularTableColumn(id: PreviewColumn.size, title: "Size", width: .fixed(80), isSortable: true),
             ],
             sortedColumn: PreviewColumn.name,
-            isAscending: isAscending,
+            sortIndicator: sortIndicator,
             onOpen: { _ in }
         ) { column, row in
             switch column {
@@ -303,15 +304,15 @@ enum RegularTableMetrics {
     }
 
     #Preview("Table") {
-        previewTable(rows: previewRows, isAscending: true)
+        previewTable(rows: previewRows, sortIndicator: .ascending)
     }
 
     #Preview("Table, descending, dark") {
-        previewTable(rows: previewRows, isAscending: false)
+        previewTable(rows: previewRows, sortIndicator: .descending)
             .preferredColorScheme(.dark)
     }
 
     #Preview("Table, empty") {
-        previewTable(rows: [], isAscending: true)
+        previewTable(rows: [], sortIndicator: .ascending)
     }
 #endif

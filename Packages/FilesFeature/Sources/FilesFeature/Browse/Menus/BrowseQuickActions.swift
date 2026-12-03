@@ -43,10 +43,10 @@ extension BrowseQuickAction {
         }
         // Only folders can be favorited: the server 400s on anything else.
         if item.isDirectory, !store.shouldShowDeviceContent {
-            let isFavorite = store.favoritePaths.contains(item.id)
+            let favorite = FavoriteToggle(isFavorite: store.favoritePaths.contains(item.id))
             actions.append(BrowseQuickAction(
-                title: isFavorite ? L10n.Browse.actionRemoveFromFavorites : L10n.Browse.actionAddToFavorites,
-                icon: isFavorite ? IconKit.starFill : IconKit.star,
+                title: favorite.title,
+                icon: favorite.icon,
                 tint: .accent,
                 isEnabled: store.hasLoadedFavorites,
                 perform: { store.send(.favoriteToggleButtonTapped(item)) }

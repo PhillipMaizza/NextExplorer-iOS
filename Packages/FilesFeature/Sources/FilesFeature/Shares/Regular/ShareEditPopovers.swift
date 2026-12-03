@@ -160,7 +160,7 @@ struct SharePasswordPopover: View {
                 MacSecureField(
                     L10n.Common.password,
                     text: $store.newPassword.sending(\.newPasswordChanged),
-                    prompt: Text(store.share.hasPassword ? L10n.EditShare.passwordKeepHint : L10n.Common.password),
+                    prompt: Text(store.share.passwordPrompt),
                     textType: .body3(.regular)
                 )
             }

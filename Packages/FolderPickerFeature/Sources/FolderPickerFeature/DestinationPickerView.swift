@@ -24,37 +24,15 @@ public struct DestinationPickerView: View {
     }
 
     private var navigationTitle: String {
-        store.directoryPath.isEmpty ? purposeTitle : (store.directoryPath as NSString).lastPathComponent
-    }
-
-    private var purposeTitle: String {
-        switch store.purpose {
-        case .upload: L10n.Uploads.destinationTitle
-        case .move: L10n.Browse.destinationPickerMoveTitle
-        case .copy: L10n.Browse.destinationPickerCopyTitle
-        case .restore: L10n.Trash.restoreToTitle
-        case .replaceFile: L10n.Browse.destinationPickerReplaceTitle
-        case .launchFolder: L10n.Browse.actionOpenAtLaunch
-        }
-    }
-
-    private var confirmLabel: String {
-        switch store.purpose {
-        case .upload: L10n.Uploads.destinationConfirm
-        case .move: L10n.Browse.destinationPickerConfirmMove
-        case .copy: L10n.Browse.destinationPickerConfirmCopy
-        case .restore: L10n.Trash.restoreHere
-        case .replaceFile: L10n.Browse.transferConflictReplace
-        case .launchFolder: L10n.Common.select
-        }
+        store.directoryPath.isEmpty ? store.purpose.title : (store.directoryPath as NSString).lastPathComponent
     }
 
     public var body: some View {
         #if os(macOS)
-            DestinationPickerSheet(store: store, title: purposeTitle, confirmTitle: confirmLabel)
+            DestinationPickerSheet(store: store, title: store.purpose.title, confirmTitle: store.purpose.confirmTitle)
         #else
             if isRegularLayout {
-                RegularPickerCard(store: store, title: purposeTitle, confirmTitle: confirmLabel)
+                RegularPickerCard(store: store, title: store.purpose.title, confirmTitle: store.purpose.confirmTitle)
             } else {
                 NavigationStack { pickerBody }
             }
@@ -98,7 +76,7 @@ public struct DestinationPickerView: View {
                             toolbarIcon(IconKit.checkmark, color: store.canConfirm ? Color.accent : Color.tertiaryDS)
                         }
                         .disabled(!store.canConfirm)
-                        .accessibilityLabel(confirmLabel)
+                        .accessibilityLabel(store.purpose.confirmTitle)
                     }
                 }
                 .searchable(

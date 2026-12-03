@@ -57,31 +57,9 @@ public struct DSNavigationRow: View {
         self.action = action
     }
 
-    private var titleStyle: Typography.TextStyle {
-        switch role {
-        case .standard: .primaryOnSurface
-        case .accent: .link
-        case .destructive: .error
-        }
-    }
-
-    /// Navigation rows read as list items (regular); accent/destructive rows are actions and
-    /// carry the weight of a button.
-    private var titleTrait: Typography.Trait {
-        role == .standard ? .regular : .semibold
-    }
-
-    private var iconColor: Color {
-        switch role {
-        case .standard: .secondaryDS
-        case .accent: .accentText
-        case .destructive: .negative
-        }
-    }
-
     public var body: some View {
         if let action {
-            Button(role: role == .destructive ? .destructive : nil, action: action) {
+            Button(role: role.buttonRole, action: action) {
                 rowLabel
             }
             .buttonStyle(DSPressableButtonStyle())
@@ -94,20 +72,20 @@ public struct DSNavigationRow: View {
     private var rowLabel: some View {
         Label {
             HStack(spacing: Constants.rowSpacing) {
-                Text(title).type(.body2(titleTrait), style: titleStyle)
+                Text(title).type(.body2(role.titleTrait), style: role.titleStyle)
                 Spacer(minLength: Constants.rowSpacing)
                 accessoryView
             }
         } icon: {
             if isLoading {
                 DSSpinner()
-                    .tint(iconColor)
+                    .tint(role.iconColor)
                     .frame(width: Constants.iconSize, height: Constants.iconSize)
             } else {
                 icon
                     .resizable()
                     .scaledToFit()
-                    .foregroundStyle(iconColor)
+                    .foregroundStyle(role.iconColor)
                     .frame(width: Constants.iconSize, height: Constants.iconSize)
             }
         }
@@ -137,6 +115,32 @@ public struct DSNavigationRow: View {
         case .none:
             EmptyView()
         }
+    }
+}
+
+extension DSNavigationRow.Role {
+    var titleStyle: Typography.TextStyle {
+        switch self {
+        case .standard: .primaryOnSurface
+        case .accent: .link
+        case .destructive: .error
+        }
+    }
+
+    var titleTrait: Typography.Trait {
+        self == .standard ? .regular : .semibold
+    }
+
+    var iconColor: Color {
+        switch self {
+        case .standard: .secondaryDS
+        case .accent: .accentText
+        case .destructive: .negative
+        }
+    }
+
+    var buttonRole: ButtonRole? {
+        self == .destructive ? .destructive : nil
     }
 }
 

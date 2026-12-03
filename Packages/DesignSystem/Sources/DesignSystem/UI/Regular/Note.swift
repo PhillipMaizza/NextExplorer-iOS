@@ -28,9 +28,9 @@ public struct DSNote: View {
 
     public var body: some View {
         HStack(alignment: .top, spacing: .space8) {
-            icon
+            kind.icon
                 .iconFrame(.iconSmall)
-                .foregroundStyle(tint)
+                .foregroundStyle(kind.tint)
                 .accessibilityHidden(true)
             Text(text)
                 .type(.body3(.regular))
@@ -44,17 +44,19 @@ public struct DSNote: View {
         )
         .accessibilityElement(children: .combine)
     }
+}
 
-    private var icon: Image {
-        switch kind {
+extension DSNote.Kind {
+    var icon: Image {
+        switch self {
         case .error: IconKit.errorFill
         case .warning: IconKit.warningFill
         case .info: IconKit.infoFill
         }
     }
 
-    private var tint: Color {
-        switch kind {
+    var tint: Color {
+        switch self {
         case .error: .negative
         case .warning: .accent
         case .info: .macChromeSecondary

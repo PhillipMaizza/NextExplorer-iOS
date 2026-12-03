@@ -123,18 +123,14 @@ struct FileInspector<More: View>: View {
         }
     }
 
-    private var kindTitle: String {
-        item.isDirectory ? L10n.FileInfo.navigationTitleFolder : item.kind.uppercased()
-    }
-
     private var headerSubtitle: String {
         if item.isDirectory, let directory = metadata?.directory {
             let count = Int64(directory.fileCount + directory.dirCount)
-            return [kindTitle, L10n.Shared.itemCount(count)].joined(separator: InspectorMetrics.separator)
+            return [item.kindTitle, L10n.Shared.itemCount(count)].joined(separator: InspectorMetrics.separator)
         }
         return item.isDirectory
-            ? kindTitle
-            : [kindTitle, Self.bytes(metadata?.size ?? item.size)].joined(separator: InspectorMetrics.separator)
+            ? item.kindTitle
+            : [item.kindTitle, Self.bytes(metadata?.size ?? item.size)].joined(separator: InspectorMetrics.separator)
     }
 
     private var dimensions: String? {
@@ -181,7 +177,7 @@ struct FileInspector<More: View>: View {
         }
         if let isFavorite {
             actions.append(InspectorQuickAction(
-                icon: isFavorite ? IconKit.starFill : IconKit.star,
+                icon: FavoriteToggle(isFavorite: isFavorite).icon,
                 title: L10n.FileInfo.quickFavorite,
                 isOn: isFavorite,
                 isEnabled: isFavoriteToggleEnabled,
@@ -206,7 +202,7 @@ struct FileInspector<More: View>: View {
                 )
                 InspectorRow(L10n.FileInfo.rowSize, Self.bytes(directory.totalSize))
             } else {
-                InspectorRow(L10n.FileInfo.rowKind, kindTitle)
+                InspectorRow(L10n.FileInfo.rowKind, item.kindTitle)
                 InspectorRow(L10n.FileInfo.rowSize, Self.bytes(metadata.size))
             }
             if let duration {

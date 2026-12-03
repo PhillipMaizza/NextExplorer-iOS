@@ -36,7 +36,7 @@
                     RegularTableColumn(id: $0, title: $0.title, width: Self.width(of: $0), isSortable: true)
                 },
                 sortedColumn: sortedColumn,
-                isAscending: sortOrder.first?.order != .reverse,
+                sortIndicator: SortIndicator(isAscending: sortOrder.first?.order != .reverse),
                 onSort: sort,
                 onOpen: { store.send(.detailOpened(segment, $0.item.id)) }
             ) { column, row in
@@ -60,7 +60,7 @@
                     emptyMessage: store.state.emptyMessage(for: segment),
                     noResultsMessage: store.state.noResultsMessage(for: segment),
                     pullOffset: 0,
-                    guide: model.isByMe ? .sharedByMe : .sharedWithMe,
+                    guide: segment.guide,
                     onRetry: { store.send(.refreshRequested) }
                 )
             }

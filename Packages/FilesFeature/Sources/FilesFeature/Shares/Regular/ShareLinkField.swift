@@ -14,7 +14,7 @@ struct ShareLinkField: View {
     var showsDirectLink = false
     let onCopied: (String) -> Void
 
-    @State private var isDirectOpen = false
+    @State private var directDisclosure = DisclosureState.collapsed
     @State private var pickedChoice = DirectLinkChoice.openInBrowser
     @Environment(\.layoutDirection) private var layoutDirection
 
@@ -41,7 +41,7 @@ struct ShareLinkField: View {
             }
             if let directChoice {
                 disclosure
-                if isDirectOpen {
+                if directDisclosure.isExpanded {
                     direct(directChoice)
                         .transition(.opacity)
                 }
@@ -54,22 +54,22 @@ struct ShareLinkField: View {
 
     private var disclosure: some View {
         Button {
-            withAnimation(DSMotion.contentReveal) { isDirectOpen.toggle() }
+            withAnimation(DSMotion.contentReveal) { directDisclosure.toggle() }
         } label: {
             HStack(spacing: .space4) {
                 IconKit.chevronRight
                     .resizable()
                     .scaledToFit()
                     .frame(width: Metrics.chevron, height: Metrics.chevron)
-                    .rotationEffect(.degrees(isDirectOpen ? openAngle : .zero))
-                Text(share.isDirectory ? L10n.Shared.directZip : L10n.Shared.directDownloadLink)
+                    .rotationEffect(.degrees(directDisclosure.isExpanded ? openAngle : .zero))
+                Text(share.directLinkTitle)
                     .type(.body3(.semibold))
             }
             .foregroundStyle(Color.accentText)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityAddTraits(isDirectOpen ? .isSelected : [])
+        .accessibilityAddTraits(directDisclosure.isExpanded ? .isSelected : [])
     }
 
     private func direct(_ choice: DirectLinkChoice) -> some View {
@@ -83,11 +83,11 @@ struct ShareLinkField: View {
             }
             CopyField(
                 attributed(share.directLink(serverURL: serverURL, mode: choice.mode)),
-                copyLabel: share.isDirectory ? L10n.Shared.copyFolderLink : L10n.Shared.copyFileLink
+                copyLabel: share.copyLinkTitle
             ) {
                 onCopied(share.copyDirectLink(serverURL: serverURL, mode: choice.mode))
             }
-            Text(share.isDirectory ? L10n.Shared.directZipDetail : L10n.Shared.directHint)
+            Text(share.directLinkHint)
                 .type(.caption(.regular), style: .secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }

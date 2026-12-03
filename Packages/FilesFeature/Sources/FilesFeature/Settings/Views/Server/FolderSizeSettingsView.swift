@@ -31,7 +31,7 @@ struct FolderSizeSettingsView: View {
                 }
                 ChoiceRowList(
                     items: FolderSizeMode.allCases,
-                    title: { label(for: $0) },
+                    title: \.title,
                     isSelected: { store.mode == $0 },
                     isDisabled: store.isChoiceLocked,
                     edges: .bottom,
@@ -67,14 +67,6 @@ struct FolderSizeSettingsView: View {
                 onSave: { store.send(.saveTapped) },
                 onDiscard: { store.send(.discardTapped) }
             )
-        }
-    }
-
-    private func label(for mode: FolderSizeMode) -> String {
-        switch mode {
-        case .off: L10n.FolderSizeSettings.modeOff
-        case .shallow: L10n.FolderSizeSettings.modeShallow
-        case .full: L10n.FolderSizeSettings.modeFull
         }
     }
 }

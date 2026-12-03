@@ -104,9 +104,25 @@ extension Share {
         return isDirectory ? L10n.Shared.copiedFolderZip : L10n.Shared.copiedDirectFile
     }
 
+    var copyLinkTitle: String {
+        isDirectory ? L10n.Shared.copyFolderLink : L10n.Shared.copyFileLink
+    }
+
+    var directLinkTitle: String {
+        isDirectory ? L10n.Shared.directZip : L10n.Shared.directDownloadLink
+    }
+
+    var directLinkHint: String {
+        isDirectory ? L10n.Shared.directZipDetail : L10n.Shared.directHint
+    }
+
+    var passwordPrompt: String {
+        hasPassword ? L10n.EditShare.passwordKeepHint : L10n.Common.password
+    }
+
     /// Who it reaches, as a title: anyone with the link, or how many people.
     var audienceTitle: String {
-        sharingType == .anyone ? L10n.Shared.anyoneWithLink : L10n.Shared.peopleCount(permittedUserIds?.count ?? 0)
+        sharingType.audienceTitle(people: L10n.Shared.peopleCount(permittedUserIds?.count ?? 0))
     }
 
     /// Who it reaches, as a glyph: a globe for a public link, people otherwise.

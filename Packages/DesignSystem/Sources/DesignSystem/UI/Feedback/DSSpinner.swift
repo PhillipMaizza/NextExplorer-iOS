@@ -45,19 +45,11 @@ public struct DSSpinner: View {
     @State private var isAnimating = false
 
     private var diameter: CGFloat {
-        switch size {
-        case .small: Constants.smallDiameter
-        case .regular: Constants.regularDiameter
-        case .large: Constants.largeDiameter
-        }
+        size.diameter
     }
 
     private var lineWidth: CGFloat {
-        switch size {
-        case .small: Constants.smallLineWidth
-        case .regular: Constants.regularLineWidth
-        case .large: Constants.largeLineWidth
-        }
+        size.lineWidth
     }
 
     public var body: some View {
@@ -65,22 +57,12 @@ public struct DSSpinner: View {
             // The Mac uses its own spinner one control size down: AppKit's regular spinner is
             // 32pt, far bigger than the iOS ring it stands in for.
             ProgressView()
-                .controlSize(macControlSize)
+                .controlSize(size.macControlSize)
                 .accessibilityLabel(accessibilityLabel)
         #else
             ringSpinner
         #endif
     }
-
-    #if os(macOS)
-        private var macControlSize: ControlSize {
-            switch size {
-            case .small: .mini
-            case .regular: .small
-            case .large: .regular
-            }
-        }
-    #endif
 
     private var ringSpinner: some View {
         ZStack {
@@ -101,6 +83,34 @@ public struct DSSpinner: View {
         .accessibilityLabel(accessibilityLabel)
         .accessibilityAddTraits(.updatesFrequently)
     }
+}
+
+extension DSSpinner.Size {
+    var diameter: CGFloat {
+        switch self {
+        case .small: Constants.smallDiameter
+        case .regular: Constants.regularDiameter
+        case .large: Constants.largeDiameter
+        }
+    }
+
+    var lineWidth: CGFloat {
+        switch self {
+        case .small: Constants.smallLineWidth
+        case .regular: Constants.regularLineWidth
+        case .large: Constants.largeLineWidth
+        }
+    }
+
+    #if os(macOS)
+        var macControlSize: ControlSize {
+            switch self {
+            case .small: .mini
+            case .regular: .small
+            case .large: .regular
+            }
+        }
+    #endif
 }
 
 #Preview("Sizes") {

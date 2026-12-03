@@ -30,6 +30,11 @@ public struct UploadReviewFeature {
         }
     }
 
+    public enum StagingPhase: Equatable, Sendable, CaseIterable {
+        case idle
+        case failed
+    }
+
     @ObservableState
     public struct State: Equatable, Sendable {
         public var serverURL: URL
@@ -38,7 +43,7 @@ public struct UploadReviewFeature {
         public var preparingCount: Int
         /// `true` when the last staging batch produced nothing and there's nothing else
         /// pending: the sheet stays open showing an error rather than vanishing.
-        public var hasStagingFailed = false
+        public var staging = StagingPhase.idle
         /// How many picked items failed to copy out of the picker across this session. Surfaced
         /// as a warning so the user knows fewer files arrived than they selected.
         public var skippedCount = 0
@@ -55,6 +60,10 @@ public struct UploadReviewFeature {
             self.files = IdentifiedArray(uniqueElements: files)
             destination = startingDestination
             self.preparingCount = preparingCount
+        }
+
+        public var isShowingStagingFailure: Bool {
+            staging == .failed && files.isEmpty
         }
 
         public var isPreparing: Bool {
@@ -112,7 +121,7 @@ public struct UploadReviewFeature {
             case let .stage(source):
                 let requested = source.count
                 guard requested > 0 else { return .none }
-                state.hasStagingFailed = false
+                state.staging = .idle
                 state.preparingCount += requested
                 let uploadStaging = uploadStaging
                 return .run { send in
@@ -141,7 +150,7 @@ public struct UploadReviewFeature {
             case let .filePrepared(file):
                 state.files.append(file)
                 state.preparingCount = max(0, state.preparingCount - 1)
-                state.hasStagingFailed = false
+                state.staging = .idle
                 return .none
 
             case let .stagingBatchFinished(requested, staged):
@@ -150,7 +159,7 @@ public struct UploadReviewFeature {
                 state.preparingCount = max(0, state.preparingCount - max(0, requested - staged))
                 guard state.files.isEmpty, state.preparingCount == 0 else { return .none }
                 if staged == 0, requested > 0 {
-                    state.hasStagingFailed = true
+                    state.staging = .failed
                     return .none
                 }
                 return .send(.delegate(.cancelled))

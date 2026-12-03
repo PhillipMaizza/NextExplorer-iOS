@@ -117,6 +117,10 @@ extension APIToken.Scope {
     var title: String {
         self == .write ? L10n.ApiTokens.scopeWrite : L10n.ApiTokens.scopeRead
     }
+
+    var chipTone: DSChip.Tone {
+        self == .write ? .green : .gray
+    }
 }
 
 @MainActor

@@ -22,6 +22,10 @@
         static let scrimLightOpacity: Double = 0.28
         static let zoomScale: CGFloat = 0.94
         static let separator = " \u{00B7} "
+
+        static func scrimOpacity(for colorScheme: ColorScheme) -> Double {
+            colorScheme == .dark ? scrimDarkOpacity : scrimLightOpacity
+        }
     }
 
     struct MacPeekCard<More: View>: View {

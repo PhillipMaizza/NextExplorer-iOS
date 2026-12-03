@@ -14,14 +14,13 @@
         /// The window (and tab) title: the folder on screen in Browse or a pushed Favorites
         /// folder, otherwise the section's name.
         private var windowTitle: String {
-            switch store.selectedTab {
+            let folderTitle: String? = switch store.selectedTab {
             case .browse: store.browse.path.last?.title ?? store.browse.root.title
-            case .favorites: store.favorites.path.last?.title ?? L10n.Tab.favorites
-            case .shared: store.sharedBrowse.path.last?.title ?? L10n.Tab.shared
-            case .downloads: L10n.Tab.offline
-            case .settings: L10n.Tab.settings
-            case .trash: L10n.Trash.title
+            case .favorites: store.favorites.path.last?.title
+            case .shared: store.sharedBrowse.path.last?.title
+            case .downloads, .settings, .trash: nil
             }
+            return folderTitle ?? store.selectedTab.title
         }
 
         private var isGoToFolderPresented: Binding<Bool> {

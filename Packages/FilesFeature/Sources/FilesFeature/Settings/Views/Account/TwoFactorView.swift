@@ -157,7 +157,7 @@ struct TwoFactorView: View {
 
     private func passwordPrompt(_ prompt: TwoFactorFeature.PasswordPrompt) -> some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
-            Text(prompt.action == .turnOff ? L10n.TwoFactor.passwordTurnOffIntro : L10n.TwoFactor.passwordNewCodesIntro)
+            Text(prompt.action.message)
                 .type(.body3(.regular), style: .secondary)
             LabeledField(L10n.TwoFactor.passwordField, uppercased: false) {
                 DSSecureField(
@@ -168,7 +168,7 @@ struct TwoFactorView: View {
             }
             DSButton(
                 L10n.TwoFactor.passwordConfirmButton,
-                style: prompt.action == .turnOff ? .secondary : .primary,
+                style: prompt.action.touchConfirmStyle,
                 isLoading: store.isWorking
             ) {
                 store.send(.passwordPromptConfirmed)

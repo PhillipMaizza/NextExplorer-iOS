@@ -104,7 +104,7 @@ public struct DSCodeBoxes: View {
 
     private func box(at index: Int) -> some View {
         let digits = Array(code)
-        let isActive = isFocused.wrappedValue && index == activeIndex
+        let state = BoxState(isActive: isFocused.wrappedValue && index == activeIndex, isInvalid: isInvalid)
         return Text(verbatim: index < digits.count ? String(digits[index]) : "")
             .type(.headline3)
             .frame(width: Constants.boxWidth, height: Constants.boxHeight)
@@ -114,19 +114,31 @@ public struct DSCodeBoxes: View {
             )
             .overlay {
                 RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                    .strokeBorder(
-                        borderColor(isActive: isActive),
-                        lineWidth: isActive || isInvalid ? Constants.activeBorderWidth : Constants.idleBorderWidth
-                    )
+                    .strokeBorder(state.borderColor, lineWidth: state.lineWidth)
             }
             .accessibilityHidden(true)
     }
 
-    private func borderColor(isActive: Bool) -> Color {
-        if isInvalid {
-            return .negative
+    private enum BoxState {
+        case idle
+        case active
+        case invalid
+
+        init(isActive: Bool, isInvalid: Bool) {
+            self = isInvalid ? .invalid : isActive ? .active : .idle
         }
-        return isActive ? .accent : Constants.idleBorder
+
+        var borderColor: Color {
+            switch self {
+            case .idle: Constants.idleBorder
+            case .active: .accent
+            case .invalid: .negative
+            }
+        }
+
+        var lineWidth: CGFloat {
+            self == .idle ? Constants.idleBorderWidth : Constants.activeBorderWidth
+        }
     }
 }
 

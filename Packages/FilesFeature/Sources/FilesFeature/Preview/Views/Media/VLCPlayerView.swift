@@ -41,14 +41,6 @@ struct VLCPlayerView: View {
     #endif
     @State private var stage = PlayerChromeStage.controlsShown
 
-    private var isBlockedByClientCertificate: Bool {
-        stage.isBlockedByClientCertificate
-    }
-
-    private var areControlsVisible: Bool {
-        stage.areControlsVisible
-    }
-
     init(
         item: FileItem,
         url: URL,
@@ -101,30 +93,30 @@ struct VLCPlayerView: View {
                 .onTapGesture { toggleControls() }
                 .ignoresSafeArea()
 
-            if controller.hasError || isBlockedByClientCertificate {
+            if controller.hasError || stage.isBlockedByClientCertificate {
                 VStack(spacing: .space12) {
                     IconKit.warning
                         .iconFrame(.size44)
                         .foregroundStyle(.white)
-                    Text(isBlockedByClientCertificate
+                    Text(stage.isBlockedByClientCertificate
                         ? L10n.Media.clientCertificateUnsupported
                         : L10n.Archive.openFailed)
                         .type(.body2(.regular))
                         .foregroundStyle(.white)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, .space24)
-                    if isBlockedByClientCertificate, let onDownload {
+                    if stage.isBlockedByClientCertificate, let onDownload {
                         DSButton(L10n.Common.download, icon: IconKit.download, style: .primary, action: onDownload)
                             .fixedSize()
                     }
                 }
             } else {
                 VLCPlaybackControls(controller: controller) { audioTile }
-                    .opacity(areControlsVisible || hasAudioTile ? 1 : 0)
-                    .allowsHitTesting(areControlsVisible || hasAudioTile)
+                    .opacity(stage.areControlsVisible || hasAudioTile ? 1 : 0)
+                    .allowsHitTesting(stage.areControlsVisible || hasAudioTile)
                     .animation(
                         DSMotion.galleryFade,
-                        value: areControlsVisible
+                        value: stage.areControlsVisible
                     )
             }
         }

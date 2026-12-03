@@ -34,7 +34,7 @@
                                 VersionRow(
                                     title: version.label ?? VersionsModel.date(version.modifiedAt),
                                     subtitle: version.rowSubtitle,
-                                    badge: version.isPinned ? L10n.FileInfo.versionKept : nil
+                                    badge: version.keptBadge
                                 )
                                 .opacity(index < Metrics.shownVersions ? 1 : Metrics.fadedOpacity)
                             }

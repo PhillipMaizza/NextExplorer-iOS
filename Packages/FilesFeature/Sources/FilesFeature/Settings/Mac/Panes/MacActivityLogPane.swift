@@ -67,14 +67,6 @@ struct MacActivityLogPane: View {
         store.filter.action.map(ActivityActionLabel.title(for:)) ?? L10n.ActivityLog.anyAction
     }
 
-    private var outcomeLabel: String {
-        switch store.filter.outcome {
-        case .none: L10n.ActivityLog.anyOutcome
-        case .ok: L10n.ActivityLog.outcomeOk
-        case .refused: L10n.ActivityLog.outcomeRefused
-        }
-    }
-
     private var filtersRow: some View {
         HStack(spacing: .space8) {
             RegularTextField(
@@ -97,7 +89,7 @@ struct MacActivityLogPane: View {
             }
             DSPopup(
                 L10n.ActivityLog.filterOutcome,
-                valueLabel: outcomeLabel,
+                valueLabel: store.filter.outcome.filterTitle,
                 selection: $store.filter.outcome.sending(\.outcomeFilterChanged)
             ) {
                 Text(L10n.ActivityLog.anyOutcome).tag(ActivityOutcome?.none)
@@ -160,14 +152,6 @@ private struct MacRefreshButton: View {
     let action: () -> Void
     @Environment(\.macTextScale) private var scale
 
-    private var isIdle: Bool {
-        phase == .idle
-    }
-
-    private var isDone: Bool {
-        phase == .done
-    }
-
     var body: some View {
         let side = ControlHeight.small.points(scale: scale)
         Button(action: action) {
@@ -175,7 +159,7 @@ private struct MacRefreshButton: View {
                 Text(L10n.ActivityLog.refresh)
                     .type(.label4)
                     .lineLimit(1)
-                    .opacity(isIdle ? 1 : 0)
+                    .opacity(phase.labelOpacity)
                 switch phase {
                 case .idle:
                     EmptyView()
@@ -187,18 +171,18 @@ private struct MacRefreshButton: View {
                         .bold()
                 }
             }
-            .foregroundStyle(isDone ? Color.white : Color.macChromeText)
-            .padding(.horizontal, isIdle ? .space12 : .zero)
-            .frame(width: isIdle ? nil : side, height: side)
+            .foregroundStyle(phase.foreground)
+            .padding(.horizontal, phase.horizontalPadding)
+            .frame(width: phase.isCompact ? side : nil, height: side)
             .background(
                 Capsule(style: .continuous)
-                    .fill(isDone ? Color.positive : Color.macButtonRaised)
+                    .fill(phase.fill)
                     .elevation(.level1)
             )
             .contentShape(Capsule(style: .continuous))
         }
         .buttonStyle(DSPressableButtonStyle())
-        .allowsHitTesting(isIdle)
+        .allowsHitTesting(!phase.isCompact)
         .fixedSize()
         .animation(DSMotion.controlMorph, value: phase)
         .accessibilityLabel(L10n.ActivityLog.refresh)
@@ -254,13 +238,8 @@ private struct MacActivityEventRow: View {
                     .monospaced()
                     .frame(width: Metrics.addressWidth, alignment: .leading)
             #endif
-            Group {
-                switch event.outcome {
-                case .ok: DSChip(text: L10n.ActivityLog.outcomeOk, tone: .green)
-                case .refused: DSChip(text: L10n.ActivityLog.outcomeRefused, tone: .red)
-                }
-            }
-            .frame(width: Metrics.outcomeWidth, alignment: .trailing)
+            DSChip(text: event.outcome.title, tone: event.outcome.chipTone)
+                .frame(width: Metrics.outcomeWidth, alignment: .trailing)
         }
         .lineLimit(1)
         .frame(minHeight: Metrics.rowMinHeight)

@@ -22,7 +22,7 @@
                 )
             ) {
                 if let action = store.selectedOfflineAction {
-                    PadSelectionBarItem(action.title, action.icon, role: action == .remove ? .destructive : nil) {
+                    PadSelectionBarItem(action.title, action.icon, role: action.role) {
                         store.send(.bulkOfflineTapped)
                     }
                 }

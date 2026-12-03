@@ -83,6 +83,10 @@ extension ClientCertificateFeature.Failure {
         case .removal: L10n.ClientCertificate.errorRemove
         }
     }
+
+    var passwordFieldError: String? {
+        self == .wrongPassword ? message : nil
+    }
 }
 
 extension ClientCertificateSummary {

@@ -5,6 +5,10 @@ import SwiftUI
 /// Favorites, Downloads (and any future listing tab) don't each redeclare the same two cases.
 enum FileListViewMode: String {
     case list, grid
+
+    var toggled: FileListViewMode {
+        self == .list ? .grid : .list
+    }
 }
 
 /// The grid geometry every file listing shares (Browse, Favorites, Offline), so the numbers live in
@@ -21,6 +25,13 @@ enum FileGridMetrics {
     enum Content {
         case files
         case folders
+
+        var rowSpacing: CGFloat {
+            switch self {
+            case .files: FileGridMetrics.rowSpacing
+            case .folders: FileGridMetrics.spacing
+            }
+        }
     }
 
     static func columns(for content: Content, size: ThumbnailSize, isCompact: Bool) -> [GridItem] {

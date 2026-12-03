@@ -273,7 +273,7 @@ struct BrowseTextEditorTests {
 
         await saveIntoAConflict(store)
         await store.send(.textSaveConflictDismissed) {
-            $0.textSaveConflict?.isAlertPresented = false
+            $0.textSaveConflict?.phase = .dismissed
             $0.textSaveError = nil
         }
         await store.send(.textSaveTapped("mine again")) {

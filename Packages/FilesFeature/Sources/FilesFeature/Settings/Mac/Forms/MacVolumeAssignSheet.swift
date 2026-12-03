@@ -30,7 +30,7 @@ struct MacVolumeAssignSheet: View {
             title: isEditing ? L10n.UserDetail.volumeSheetTitleEdit : L10n.UserDetail.volumeSheetTitleNew,
             confirmTitle: isEditing ? L10n.UserDetail.volumeSheetSaveEdit : L10n.UserDetail.volumeSheetSaveNew,
             isConfirmEnabled: sheet?.isSubmitEnabled ?? false,
-            isWorking: sheet?.isSubmitting ?? false,
+            phase: FormSheetPhase(isWorking: sheet?.isSubmitting ?? false),
             errorMessage: sheet?.errorMessage ?? sheet?.labelError ?? sheet?.pathError,
             width: Metrics.width,
             onCancel: { store.send(.volumeSheetDismissed) },

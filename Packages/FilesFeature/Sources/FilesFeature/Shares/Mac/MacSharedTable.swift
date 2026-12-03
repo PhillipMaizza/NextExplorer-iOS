@@ -51,16 +51,8 @@
             segment == .byMe
         }
 
-        private var phase: DataPhase {
-            model.phase
-        }
-
-        private var listPhase: ListPhase {
-            model.listPhase
-        }
-
         private var isLoading: Bool {
-            listPhase == .loading
+            model.listPhase == .loading
         }
 
         var body: some View {
@@ -110,22 +102,22 @@
                     isListFocused: $isFocused,
                     more: { _ in EmptyView() }
                 ))
-                .syncRefreshFeedback(errorMessage: phase.errorMessage, shouldSignalErrorHaptic: false) {
+                .syncRefreshFeedback(errorMessage: model.phase.errorMessage, shouldSignalErrorHaptic: false) {
                     await store.send(.refreshRequested).finish()
                 }
                 .overlay {
                     ListStateOverlay(
-                        phase: listPhase,
-                        loadPhase: phase,
+                        phase: model.listPhase,
+                        loadPhase: model.phase,
                         emptyIcon: IconKit.link,
                         emptyMessage: store.state.emptyMessage(for: segment),
                         noResultsMessage: store.state.noResultsMessage(for: segment),
                         pullOffset: 0,
-                        guide: isByMe ? .sharedByMe : .sharedWithMe,
+                        guide: segment.guide,
                         onRetry: { store.send(.refreshRequested) }
                     )
                 }
-                .animation(DSMotion.contentReveal, value: listPhase)
+                .animation(DSMotion.contentReveal, value: model.listPhase)
         }
 
         private func table(_ rows: [SharedTableRow]) -> some View {

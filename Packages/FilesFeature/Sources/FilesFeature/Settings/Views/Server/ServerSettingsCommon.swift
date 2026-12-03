@@ -20,7 +20,6 @@ enum ServerSettingsMetrics {
     static let contentSpacing: CGFloat = .space32
     static let horizontalPadding: CGFloat = .space16
     static let rowSpacing: CGFloat = .space8
-    static let disabledOpacity: Double = .opacityHalf
     static let tagHorizontalPadding: CGFloat = .space8
     static let tagVerticalPadding: CGFloat = .space2
     static let tagFillOpacity: Double = .opacityWash
@@ -156,7 +155,7 @@ struct ChoiceRow: View {
         }
         .buttonStyle(DSPressableButtonStyle())
         .disabled(isDisabled)
-        .opacity(isDisabled ? ServerSettingsMetrics.disabledOpacity : 1)
+        .settingsDimmed(isDisabled)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .animation(DSMotion.stateFade, value: isSelected)
         .hapticFeedback(.selection, trigger: isSelected)
@@ -345,7 +344,7 @@ struct ExcludedPathsEditor: View {
                 }
             }
         }
-        .opacity(isEnabled ? 1 : ServerSettingsMetrics.disabledOpacity)
+        .settingsDimmed(!isEnabled)
         .disabled(!isEnabled)
     }
 

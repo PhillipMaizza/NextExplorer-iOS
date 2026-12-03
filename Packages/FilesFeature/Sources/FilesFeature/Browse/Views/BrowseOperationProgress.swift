@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import DesignSystem
 import Localization
 import SwiftUI
@@ -19,10 +20,10 @@ struct BrowseRunningOperation {
                 cancelAction: .bulkDeleteCancelTapped
             )
         } else if let progress = state.transferProgress {
-            let isMove = state.pendingTransferRetry?.operation == .move
+            let operation = state.pendingTransferRetry?.operation ?? .copy
             self.init(
-                title: isMove ? L10n.Browse.progressMoving : L10n.Browse.progressCopying,
-                icon: isMove ? IconKit.move : IconKit.copy,
+                title: operation.progressTitle,
+                icon: operation.progressIcon,
                 progress: progress,
                 cancelAction: .transferCancelTapped
             )

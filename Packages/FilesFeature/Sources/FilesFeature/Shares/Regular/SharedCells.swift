@@ -69,11 +69,7 @@ struct SharedExpiryCell: View {
     @Environment(\.backgroundProminence) private var prominence
 
     private var text: String {
-        switch notice {
-        case .expired: L10n.Shared.metaExpired
-        case let .daysLeft(days): L10n.Shared.daysLeft(days)
-        case nil: expiresAt.map { dateFormat.string(from: $0) } ?? L10n.Common.never
-        }
+        notice?.cellText ?? expiresAt.map { dateFormat.string(from: $0) } ?? L10n.Common.never
     }
 
     var body: some View {

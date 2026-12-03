@@ -66,17 +66,15 @@ struct DownloadQueueView: View {
 
     private var rows: [TransferQueueRow] {
         store.jobs.map { job in
-            TransferQueueRow(id: job.id, name: job.fileName, status: {
-                switch job.status {
-                case .queued: .waiting
-                case .downloading: .running(
-                        progress: job.progress,
-                        detail: DownloadProgressText.detail(for: job, locale: locale)
-                    )
-                case .completed: .done(savedLabel(job))
-                case let .failed(message): .failed(message)
-                }
-            }(), subtitle: DownloadProgressText.size(of: job, locale: locale))
+            TransferQueueRow(
+                id: job.id,
+                name: job.fileName,
+                status: job.transferStatus(
+                    detail: DownloadProgressText.detail(for: job, locale: locale),
+                    savedLabel: savedLabel(job)
+                ),
+                subtitle: DownloadProgressText.size(of: job, locale: locale)
+            )
         }
     }
 

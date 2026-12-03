@@ -100,7 +100,7 @@ struct AccessRulesView: View {
 
             ChoiceRowList(
                 items: AccessRule.Permission.allCases,
-                title: Self.permissionLabel,
+                title: \.title,
                 isSelected: { (store.drafts[id: rule.id]?.permission ?? .readWrite) == $0 },
                 onSelect: { store.send(.permissionChanged(id: rule.id, $0)) }
             )
@@ -124,14 +124,6 @@ struct AccessRulesView: View {
         .padding(.space16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: .radiusCard).fill(Color.backgroundSecondary))
-    }
-
-    private static func permissionLabel(_ permission: AccessRule.Permission) -> String {
-        switch permission {
-        case .readWrite: L10n.AccessRules.permissionReadWrite
-        case .readOnly: L10n.AccessRules.permissionReadOnly
-        case .hidden: L10n.AccessRules.permissionHidden
-        }
     }
 }
 

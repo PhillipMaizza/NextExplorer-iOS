@@ -253,9 +253,9 @@ struct OfflineTabView: View {
                 PinnedTitleSearchHeader(
                     title: L10n.Tab.offline,
                     selectionTitle: store.isSelecting ? L10n.Common.selectedCount(store.selectedCount) : nil,
-                    subtitle: isTable && listPhase == .empty ? nil : L10n.Offline.footnote,
+                    subtitle: isTable && !listPhase.showsFootnote ? nil : L10n.Offline.footnote,
                     searchText: $store.searchQuery.sending(\.searchQueryChanged),
-                    shouldShowSearchField: listPhase != .empty,
+                    shouldShowSearchField: listPhase.showsSearchField,
                     shouldFadeIntoContent: !isTable,
                     inspector: store.inspectorToggle
                 )
@@ -298,7 +298,7 @@ struct OfflineTabView: View {
                             onSort: { isSortSheetPresented = true },
                             onToggleViewMode: {
                                 withAnimation(DSMotion.contentReveal) {
-                                    viewModeRaw = (viewMode == .list ? FileListViewMode.grid : .list).rawValue
+                                    viewModeRaw = viewMode.toggled.rawValue
                                 }
                             }
                         )

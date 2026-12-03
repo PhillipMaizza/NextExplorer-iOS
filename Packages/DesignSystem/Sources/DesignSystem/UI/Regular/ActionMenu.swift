@@ -91,10 +91,10 @@ public struct ActionMenuRow: View {
                 .resizable()
                 .scaledToFit()
                 .macSquare(Metrics.rowIconSize)
-                .foregroundStyle(isDestructive ? Color.negativeText : Color.primaryDS)
+                .foregroundStyle(labelColor)
             Text(title)
                 .type(Self.titleType)
-                .foregroundStyle(isDestructive ? Color.negativeText : Color.primaryDS)
+                .foregroundStyle(labelColor)
                 .lineLimit(1)
             Spacer(minLength: .space12)
             switch accessory {
@@ -113,6 +113,10 @@ public struct ActionMenuRow: View {
         }
         .macContextMenuRow(isHighlighted: isHovered)
         .onHover { isHovered = $0 }
+    }
+
+    private var labelColor: Color {
+        isDestructive ? .negativeText : .primaryDS
     }
 
     #if os(iOS)

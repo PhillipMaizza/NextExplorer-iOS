@@ -6,7 +6,7 @@ import SwiftUI
 struct MacTrashZoneRow: View {
     let zone: TrashZone
     let problems: Int
-    @State private var isExpanded = false
+    @State private var disclosure = DisclosureState.collapsed
 
     private var counts: String {
         ServerSettingsMetrics.joined([
@@ -30,11 +30,11 @@ struct MacTrashZoneRow: View {
 
     private var moreInfoButton: some View {
         Button {
-            withAnimation(DSMotion.contentReveal) { isExpanded.toggle() }
+            withAnimation(DSMotion.contentReveal) { disclosure.toggle() }
         } label: {
             HStack(spacing: .space4) {
                 Text(L10n.Common.moreInfo)
-                (isExpanded ? IconKit.chevronUp : IconKit.chevronDown)
+                (disclosure.isExpanded ? IconKit.chevronUp : IconKit.chevronDown)
                     .imageScale(.small)
             }
             .type(.body3(.semibold))
@@ -43,7 +43,7 @@ struct MacTrashZoneRow: View {
         }
         .buttonStyle(.plain)
         .padding(.top, .space4)
-        .accessibilityValue(isExpanded ? L10n.Common.on : L10n.Common.off)
+        .accessibilityValue(disclosure.isExpanded ? L10n.Common.on : L10n.Common.off)
     }
 
     private var details: some View {
@@ -83,7 +83,7 @@ struct MacTrashZoneRow: View {
                     DSChip(text: TrashSettingsView.state(for: zone), tone: zone.isAvailable ? .green : .red)
                 }
             }
-            if isExpanded {
+            if disclosure.isExpanded {
                 details
             }
         }

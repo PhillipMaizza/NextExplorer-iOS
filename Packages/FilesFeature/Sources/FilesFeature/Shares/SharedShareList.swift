@@ -81,7 +81,7 @@ private struct SharedShareListRow: View {
             VStack(alignment: .leading, spacing: .space2) {
                 Text(title).type(.body2(.semibold), style: .primaryOnSurface)
                 Text(status)
-                    .type(.body3(.regular), style: notice == .expired ? .error : .secondary)
+                    .type(.body3(.regular), style: notice.statusStyle)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             Button(action: onCopy) {
@@ -132,15 +132,15 @@ private struct SharedShareListRow: View {
     }
 
     private var title: String {
-        share.trimmedLabel ?? (share.sharingType == .anyone ? L10n.Shared.publicLink : L10n.Shared.people)
+        share.trimmedLabel ?? share.sharingType.listTitle
     }
 
     /// "5 people · can edit · password · never expires", joined through the localized step.
     private var status: String {
-        let audience = share.sharingType == .anyone
-            ? L10n.Shared.filterAnyone
-            : L10n.Shared.peopleCount(share.permittedUserIds?.count ?? 0)
-        var parts = [audience, share.accessMode == .readwrite ? L10n.Shared.canEdit : L10n.Shared.viewOnly]
+        let audience = share.sharingType.statusAudience(
+            people: L10n.Shared.peopleCount(share.permittedUserIds?.count ?? 0)
+        )
+        var parts = [audience, share.accessMode.shareLabel]
         if share.hasPassword {
             parts.append(L10n.Shared.statusPassword)
         }
@@ -149,14 +149,12 @@ private struct SharedShareListRow: View {
     }
 
     private var expiry: String {
-        switch notice {
-        case .expired: return L10n.Shared.badgeExpired
-        case let .daysLeft(days): return L10n.Shared.daysLeft(days)
-        case nil:
-            guard let expiresAt = share.expiresAt else { return L10n.Shared.neverExpires }
-            let format = DateDisplayFormat(rawValue: dateFormatRaw) ?? .system
-            return L10n.Shared.expiresUntil(format.string(from: expiresAt))
+        if let notice {
+            return notice.badgeText
         }
+        guard let expiresAt = share.expiresAt else { return L10n.Shared.neverExpires }
+        let format = DateDisplayFormat(rawValue: dateFormatRaw) ?? .system
+        return L10n.Shared.expiresUntil(format.string(from: expiresAt))
     }
 }
 

@@ -89,7 +89,7 @@
                     get: { store.selectedItemIDs },
                     set: { store.send(.tableSelectionChanged($0)) }
                 ),
-                cutItemIDs: store.clipboard?.operation == .move ? store.clipboard?.sourceItemPaths ?? [] : [],
+                cutItemIDs: store.clipboard?.cutItemPaths ?? [],
                 offlineItemIDs: store.offlineItemIDs,
                 favoriteItemIDs: store.favoritePaths,
                 launchFolderID: store.launchFolder,

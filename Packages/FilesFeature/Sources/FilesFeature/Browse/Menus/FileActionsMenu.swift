@@ -297,11 +297,11 @@ struct FileActionsMenu: View {
         }
         // Only folders can be favorited: the server 400s on anything else.
         if item.isDirectory, !store.shouldShowDeviceContent, store.favoritePaths.contains(item.id) == removals {
-            let isFavorite = removals
+            let favorite = FavoriteToggle(isFavorite: removals)
             RemovableMenuButton(
-                title: isFavorite ? L10n.Browse.actionRemoveFromFavorites : L10n.Browse.actionAddToFavorites,
-                icon: MenuIcon.favorite(isOn: isFavorite).image,
-                isRemoval: isFavorite
+                title: favorite.title,
+                icon: favorite.icon,
+                isRemoval: favorite.isRemoval
             ) {
                 store.send(.favoriteToggleButtonTapped(item))
             }

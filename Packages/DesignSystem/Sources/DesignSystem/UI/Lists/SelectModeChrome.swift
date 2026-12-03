@@ -55,43 +55,75 @@ public extension View {
     }
 }
 
+enum SelectModeStep {
+    case browsing
+    case tabBarHidden
+    case indicatorsShown
+
+    var isTabBarHidden: Bool {
+        self != .browsing
+    }
+
+    var areIndicatorsShown: Bool {
+        self == .indicatorsShown
+    }
+
+    mutating func hideTabBar() {
+        if self == .browsing {
+            self = .tabBarHidden
+        }
+    }
+
+    mutating func showIndicators() {
+        self = .indicatorsShown
+    }
+
+    mutating func hideIndicators() {
+        if self == .indicatorsShown {
+            self = .tabBarHidden
+        }
+    }
+
+    mutating func showTabBar() {
+        self = .browsing
+    }
+}
+
 private struct SelectModeChrome: ViewModifier {
     let isSelecting: Bool
-    @State private var isTabBarHidden = false
-    @State private var areIndicatorsShown = false
+    @State private var step = SelectModeStep.browsing
     @State private var exit = DSSelectModeExit()
 
     func body(content: Content) -> some View {
         content
-            .hidesTabBar(isTabBarHidden)
-            .environment(\.areSelectionIndicatorsShown, areIndicatorsShown)
+            .hidesTabBar(step.isTabBarHidden)
+            .environment(\.areSelectionIndicatorsShown, step.areIndicatorsShown)
             .environment(\.leaveSelectMode, exit)
             .onAppear {
                 exit.hideIndicators = {
-                    withAnimation(DSMotion.selectModeStep) { areIndicatorsShown = false }
+                    withAnimation(DSMotion.selectModeStep) { step.hideIndicators() }
                 }
                 // A screen that comes back already selecting skips the steps.
-                isTabBarHidden = isSelecting
-                areIndicatorsShown = isSelecting
+                step = isSelecting ? .indicatorsShown : .browsing
             }
             .onDisappear { exit.cancel() }
             // The tab bar slides on its own UIKit animation, which an animation completion does not
             // wait for, so each step waits out the one before it. Toggling again cancels the wait.
             .task(id: isSelecting) {
                 if isSelecting {
-                    withAnimation(DSMotion.selectModeStep) { isTabBarHidden = true }
+                    withAnimation(DSMotion.selectModeStep) { step.hideTabBar() }
                     try? await DSMotion.waitForStep(DSMotion.selectModeStepDuration)
                     guard !Task.isCancelled else { return }
-                    withAnimation(DSMotion.selectModeStep) { areIndicatorsShown = true }
+                    withAnimation(DSMotion.selectModeStep) { step.showIndicators() }
                 } else {
                     exit.cancel()
                     // Left some other way than `leaveSelectMode` (a bulk action finishing, say).
-                    if areIndicatorsShown {
-                        withAnimation(DSMotion.selectModeStep) { areIndicatorsShown = false }
+                    if step.areIndicatorsShown {
+                        withAnimation(DSMotion.selectModeStep) { step.hideIndicators() }
                         try? await DSMotion.waitForStep(DSMotion.selectModeStepDuration)
                         guard !Task.isCancelled else { return }
                     }
-                    withAnimation(DSMotion.selectModeStep) { isTabBarHidden = false }
+                    withAnimation(DSMotion.selectModeStep) { step.showTabBar() }
                 }
             }
     }

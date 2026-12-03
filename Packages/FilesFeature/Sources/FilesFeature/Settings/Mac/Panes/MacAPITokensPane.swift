@@ -91,7 +91,7 @@ private struct MacAPITokenRow: View {
             }
         } control: {
             HStack(spacing: .space12) {
-                DSChip(text: token.scope.title, tone: token.scope == .write ? .green : .gray)
+                DSChip(text: token.scope.title, tone: token.scope.chipTone)
                 menu
             }
         }

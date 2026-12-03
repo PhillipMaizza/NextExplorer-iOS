@@ -57,7 +57,7 @@
         let showsHiddenFiles: Bool
 
         @Dependency(\.filesClient) private var filesClient
-        @State private var isPlaying = false
+        @State private var playback = MacPeekPlaybackPhase.idle
 
         var body: some View {
             content
@@ -79,8 +79,8 @@
             case .image:
                 ImageGalleryPage(item: item, serverURL: serverURL)
             case .media:
-                MediaGalleryPage(item: item, serverURL: serverURL, isPlaying: isPlaying) {
-                    isPlaying = true
+                MediaGalleryPage(item: item, serverURL: serverURL, isPlaying: playback.isPlaying) {
+                    playback = .playing
                 }
             case .text:
                 GalleryFetchedPage(

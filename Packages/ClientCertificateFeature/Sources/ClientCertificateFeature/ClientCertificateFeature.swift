@@ -52,6 +52,11 @@ public struct ClientCertificateFeature {
         }
     }
 
+    public enum Presentation: Equatable, Sendable {
+        case fileImporter
+        case removalConfirmation
+    }
+
     @ObservableState
     public struct State: Equatable {
         public let origin: ClientCertificateOrigin
@@ -59,8 +64,7 @@ public struct ClientCertificateFeature {
         public var pendingFile: PendingFile?
         public var passphrase: String
         public var importPhase: ImportPhase
-        public var isFileImporterPresented: Bool
-        public var isConfirmingRemoval: Bool
+        public var presentation: Presentation?
 
         public init(
             origin: ClientCertificateOrigin,
@@ -68,16 +72,14 @@ public struct ClientCertificateFeature {
             pendingFile: PendingFile? = nil,
             passphrase: String = "",
             importPhase: ImportPhase = .idle,
-            isFileImporterPresented: Bool = false,
-            isConfirmingRemoval: Bool = false
+            presentation: Presentation? = nil
         ) {
             self.origin = origin
             self.status = status
             self.pendingFile = pendingFile
             self.passphrase = passphrase
             self.importPhase = importPhase
-            self.isFileImporterPresented = isFileImporterPresented
-            self.isConfirmingRemoval = isConfirmingRemoval
+            self.presentation = presentation
         }
 
         public var serverName: String {
@@ -152,15 +154,19 @@ public struct ClientCertificateFeature {
 
             case .chooseFileTapped:
                 guard !state.isImporting else { return .none }
-                state.isFileImporterPresented = true
+                state.presentation = .fileImporter
                 return .none
 
             case let .fileImporterPresentationChanged(isPresented):
-                state.isFileImporterPresented = isPresented
+                if isPresented {
+                    state.presentation = .fileImporter
+                } else if state.presentation == .fileImporter {
+                    state.presentation = nil
+                }
                 return .none
 
             case let .filePicked(url):
-                state.isFileImporterPresented = false
+                state.presentation = nil
                 return .run { send in
                     await send(.fileLoaded(Self.readFile(at: url)))
                 }
@@ -221,15 +227,15 @@ public struct ClientCertificateFeature {
                 return .none
 
             case .removeTapped:
-                state.isConfirmingRemoval = true
+                state.presentation = .removalConfirmation
                 return .none
 
             case .removeCancelled:
-                state.isConfirmingRemoval = false
+                state.presentation = nil
                 return .none
 
             case .removeConfirmed:
-                state.isConfirmingRemoval = false
+                state.presentation = nil
                 let origin = state.origin
                 return .run { [client = clientCertificateClient] send in
                     await client.remove(origin)

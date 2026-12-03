@@ -73,4 +73,9 @@ enum TrashRowText {
     static func kind(_ name: String, isDirectory: Bool) -> String {
         isDirectory ? FileItem.directoryKind : (name as NSString).pathExtension.lowercased()
     }
+
+    @MainActor
+    static func sizeText(isDirectory: Bool, size: Int64?) -> String {
+        isDirectory ? L10n.Browse.noValue : size.map(FileSizeFormat.string) ?? ""
+    }
 }

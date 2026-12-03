@@ -14,7 +14,7 @@ struct MacCreateUserSheet: View {
             title: L10n.UserManagement.createNavigationTitle,
             confirmTitle: L10n.UserManagement.createSubmit,
             isConfirmEnabled: sheet?.isSubmitEnabled ?? false,
-            isWorking: sheet?.isSubmitting ?? false,
+            phase: FormSheetPhase(isWorking: sheet?.isSubmitting ?? false),
             errorMessage: sheet?.errorMessage,
             onCancel: { store.send(.createSheetDismissed) },
             onConfirm: { store.send(.createSubmitTapped) }
@@ -88,7 +88,7 @@ struct MacSetPasswordSheet: View {
                 ? L10n.UserManagement.setPasswordResetTitle
                 : L10n.UserManagement.setPasswordSetTitle,
             isConfirmEnabled: sheet?.isSubmitEnabled ?? false,
-            isWorking: sheet?.isSubmitting ?? false,
+            phase: FormSheetPhase(isWorking: sheet?.isSubmitting ?? false),
             errorMessage: sheet?.errorMessage,
             onCancel: { store.send(.passwordSheetDismissed) },
             onConfirm: { store.send(.passwordSubmitTapped) }
@@ -111,15 +111,11 @@ struct MacChangePasswordSheet: View {
 
     var body: some View {
         FormSheet(
-            title: store.mode == .add
-                ? L10n.ChangePassword.addNavigationTitle
-                : L10n.ChangePassword.navigationTitle,
-            message: store.mode == .add ? L10n.ChangePassword.addIntro : L10n.ChangePassword.intro,
-            confirmTitle: store.mode == .add
-                ? L10n.ChangePassword.addSubmitButton
-                : L10n.ChangePassword.submitButton,
+            title: store.mode.title,
+            message: store.mode.intro,
+            confirmTitle: store.mode.submitTitle,
             isConfirmEnabled: store.isSubmitEnabled,
-            isWorking: store.isSubmitting,
+            phase: FormSheetPhase(isWorking: store.isSubmitting),
             errorMessage: store.errorMessage,
             cancelTitle: store.hasSucceeded ? L10n.Common.close : L10n.Common.cancel,
             layout: .platformDefault,
@@ -162,12 +158,11 @@ struct MacChangePasswordSheet: View {
     }
 
     private var newPasswordError: String? {
-        guard case let .tooShort(minimum) = store.newPasswordError else { return nil }
-        return L10n.ChangePassword.errorMinLength(minimum)
+        store.newPasswordError?.message
     }
 
     private var confirmError: String? {
-        store.confirmError == .mismatch ? L10n.ChangePassword.errorMismatch : nil
+        store.confirmError?.message
     }
 }
 

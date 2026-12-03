@@ -210,7 +210,7 @@ struct FavoritesView: View {
                     onCancel: { store.send(.selectModeToggled) },
                     onToggleViewMode: {
                         withAnimation(DSMotion.contentReveal) {
-                            viewModeRaw = (viewMode == .list ? FileListViewMode.grid : .list).rawValue
+                            viewModeRaw = viewMode.toggled.rawValue
                         }
                     },
                     sortMenu: { EmptyView() }
@@ -243,7 +243,7 @@ struct FavoritesView: View {
                 ToolbarItem(placement: .selectionBar) {
                     SelectionToolbarButton(
                         icon: action?.icon ?? IconKit.availableOffline,
-                        tint: action == .remove ? .negative : nil,
+                        tint: action?.tint,
                         accessibilityLabel: action?.title ?? L10n.Browse.actionAvailableOffline,
                         isDisabled: action == nil
                     ) {

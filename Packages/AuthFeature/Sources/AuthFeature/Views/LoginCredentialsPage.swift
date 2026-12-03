@@ -5,7 +5,6 @@ import Localization
 import SwiftUI
 
 private enum Constants {
-    static let checkmarkSize: CGFloat = .iconSmall
     #if os(macOS)
         static let identifierPrompt = L10n.Login.identifierField
         static let maskedPasswordPlaceholder = L10n.Login.passwordField
@@ -237,16 +236,16 @@ struct LoginCredentialsPage: View {
                     ) {
                         EmptyView()
                     }
-                    .opacity(store.isPasswordVisible ? 0 : 1)
-                    .allowsHitTesting(!store.isPasswordVisible)
-                    .accessibilityHidden(store.isPasswordVisible)
+                    .opacity(store.passwordReveal.isRevealed ? 0 : 1)
+                    .allowsHitTesting(!store.passwordReveal.isRevealed)
+                    .accessibilityHidden(store.passwordReveal.isRevealed)
                     .accessibilityLabel(L10n.Login.passwordField)
                     .accessibilityIdentifier(AccessibilityIdentifiers.Login.passwordField)
                     // Only the field currently on screen may claim `.password`; both fields
                     // staying mounted with the same content type makes AutoFill's
                     // username/password pairing ambiguous and it silently declines to fill
                     // either (this is what broke password manager AutoFill).
-                    .textContentType(store.isPasswordVisible ? nil : .password)
+                    .textContentType(store.passwordReveal.isRevealed ? nil : .password)
 
                     TextField(
                         text: Binding(get: { store.password }, set: { store.send(.passwordChanged($0)) }),
@@ -254,12 +253,12 @@ struct LoginCredentialsPage: View {
                     ) {
                         EmptyView()
                     }
-                    .opacity(store.isPasswordVisible ? 1 : 0)
-                    .allowsHitTesting(store.isPasswordVisible)
-                    .accessibilityHidden(!store.isPasswordVisible)
+                    .opacity(store.passwordReveal.isRevealed ? 1 : 0)
+                    .allowsHitTesting(store.passwordReveal.isRevealed)
+                    .accessibilityHidden(!store.passwordReveal.isRevealed)
                     .accessibilityLabel(L10n.Login.passwordField)
                     .accessibilityIdentifier(AccessibilityIdentifiers.Login.passwordFieldVisible)
-                    .textContentType(store.isPasswordVisible ? .password : nil)
+                    .textContentType(store.passwordReveal.isRevealed ? .password : nil)
                 }
                 .textFieldStyle(.plain)
                 .type(.body1(.regular))
@@ -268,7 +267,7 @@ struct LoginCredentialsPage: View {
                 .textInputAutocapitalization(.never)
                 .focused($focusedField, equals: .password)
                 #if os(macOS)
-                    .macAccentCaret(isFocused: focusedField == .password, isRevealed: store.isPasswordVisible)
+                    .macAccentCaret(isFocused: focusedField == .password, isRevealed: store.passwordReveal.isRevealed)
                 #endif
                     .submitLabel(.go)
                     .onSubmit {
@@ -280,7 +279,7 @@ struct LoginCredentialsPage: View {
                     Button {
                         store.send(.togglePasswordVisibility)
                     } label: {
-                        (store.isPasswordVisible ? IconKit.eyeSlash : IconKit.eye)
+                        store.passwordReveal.icon
                             .resizable()
                             .scaledToFit()
                             .frame(width: .size20, height: .size20)
@@ -289,7 +288,7 @@ struct LoginCredentialsPage: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(DSPressableButtonStyle())
-                    .accessibilityLabel(store.isPasswordVisible ? L10n.Login.hidePassword : L10n.Login.showPassword)
+                    .accessibilityLabel(store.passwordReveal.toggleLabel)
                     .transition(.opacity)
                 }
             }
@@ -305,33 +304,12 @@ struct LoginCredentialsPage: View {
             isCollapsed: isCollapsed,
             // `.primary` (accent) through success too, so the circle `AppView` grows out of
             // the collapsed button reads as the same object flooding the screen.
-            style: phase == .failure ? .failure : .primary,
+            style: phase.buttonStyle,
             size: .medium,
             isHitEnabled: !isCollapsed,
             action: { submit(.continueButtonTapped) }
         ) {
-            ZStack {
-                switch phase {
-                case .idle:
-                    Text(L10n.Login.submit)
-                        .type(.label3)
-                        .foregroundStyle(Color.onAccent)
-                case .submitting:
-                    DSSpinner(color: .onAccent)
-                case .success:
-                    IconKit.checkmark
-                        .resizable()
-                        .frame(width: Constants.checkmarkSize, height: Constants.checkmarkSize)
-                        .foregroundStyle(Color.onAccent)
-                        .bold()
-                case .failure:
-                    IconKit.close
-                        .resizable()
-                        .frame(width: Constants.checkmarkSize, height: Constants.checkmarkSize)
-                        .foregroundStyle(.white)
-                        .bold()
-                }
-            }
+            LoginPhaseGlyph(glyph: phase.glyph, idleTitle: L10n.Login.submit, successColor: .onAccent)
         }
         .disabled(!isSubmitLocalEnabled && phase == .idle)
         .accessibilityIdentifier(AccessibilityIdentifiers.Login.submitButton)

@@ -164,7 +164,7 @@ struct MacFolderSizeSettingsPane: View {
             options: FolderSizeMode.allCases,
             selection: Binding(get: { store.mode }, set: { store.send(.choiceChanged($0)) }),
             isFullWidth: isFullWidth
-        ) { Self.label(for: $0) }
+        ) { $0.title }
             .disabled(store.isChoiceLocked)
     }
 
@@ -218,14 +218,6 @@ struct MacFolderSizeSettingsPane: View {
             }
         }
         .disabled(store.isSaving)
-    }
-
-    private static func label(for mode: FolderSizeMode) -> String {
-        switch mode {
-        case .off: L10n.FolderSizeSettings.modeOff
-        case .shallow: L10n.FolderSizeSettings.modeShallow
-        case .full: L10n.FolderSizeSettings.modeFull
-        }
     }
 }
 

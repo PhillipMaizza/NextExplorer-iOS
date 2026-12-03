@@ -90,7 +90,7 @@ struct ThumbnailImage: View {
     var body: some View {
         Group {
             if let snippet, isGridWell {
-                GridWellSymbol(kind: fileItem.kind) { _ in
+                GridWellSymbol(kind: loader.item.kind) { _ in
                     TextThumbnailView(snippet: snippet)
                 }
             } else if let snippet {
@@ -99,7 +99,7 @@ struct ThumbnailImage: View {
                 if isGridWell, Self.isIconSized(uiImage) {
                     // A favicon or an icon stretched across the well would blur; it sits in the
                     // symbol box like a page instead.
-                    GridWellSymbol(kind: fileItem.kind) { _ in
+                    GridWellSymbol(kind: loader.item.kind) { _ in
                         Image(platformImage: uiImage)
                             .resizable()
                             .scaledToFit()
@@ -113,7 +113,7 @@ struct ThumbnailImage: View {
                         .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
                         .clipped()
                         .overlay(alignment: .bottomLeading) {
-                            if fileItem.isVideo || fileItem.isAudio {
+                            if loader.item.isVideo || loader.item.isAudio {
                                 GridPlayBadge()
                             }
                         }
@@ -135,14 +135,14 @@ struct ThumbnailImage: View {
             }
             guard uiImage == nil else { return }
             // Audio and text have no server thumbnail: the app reads the file's own tags or first lines.
-            if fileItem.isAudio {
+            if loader.item.isAudio {
                 uiImage = await loader.audioArtwork()
                 if !Task.isCancelled {
                     hasResolved = true
                 }
                 return
             }
-            if TextSnippet.isTextKind(fileItem.kind) {
+            if TextSnippet.isTextKind(loader.item.kind) {
                 snippet = await loader.textSnippet()
                 if !Task.isCancelled {
                     hasResolved = true
@@ -269,16 +269,12 @@ struct ThumbnailImage: View {
         )
     }
 
-    private var fileItem: FileItem {
-        loader.item
-    }
-
     /// A picture is decoded from the kept copy and a video gives its first frame, so both show with
     /// no network and need nothing saved besides the file itself.
     private func offlineImage() async -> PlatformImage? {
         let store = offlineFileStore
         let target = maxPixelDimension
-        let item = fileItem
+        let item = loader.item
         let local = await Task.detached(priority: .userInitiated) {
             store.localURLIgnoringStaleness(item)
         }.value
@@ -313,7 +309,7 @@ struct ThumbnailImage: View {
     private var fallbackImage: some View {
         Group {
             if isGridWell {
-                FileKindChip(kind: fileItem.kind)
+                FileKindChip(kind: loader.item.kind)
             } else if let fallbackKind {
                 FileTypeIcon(kind: fallbackKind)
             } else {

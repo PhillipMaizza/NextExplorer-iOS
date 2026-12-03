@@ -66,11 +66,7 @@ private struct SharedRailButton: View {
     }
 
     private var label: String {
-        switch option.filter {
-        case .all: L10n.Shared.filterAll
-        case .anyone: L10n.Shared.filterAnyone
-        case .people: option.name
-        }
+        option.title
     }
 
     var body: some View {

@@ -105,10 +105,6 @@ private struct PreviewChrome: ViewModifier {
         #endif
     }
 
-    private var downloadIcon: Image {
-        IconKit.download
-    }
-
     /// A title menu glyph in the primary color, not the accent.
     private func menuIcon(_ image: Image) -> some View {
         image.foregroundStyle(Color.primaryDS)
@@ -218,7 +214,7 @@ private struct PreviewChrome: ViewModifier {
                 }
                 .disabled(shareModel.isPreparing)
             }
-            menuButton(downloadTitle, icon: downloadIcon, action: onDownload)
+            menuButton(downloadTitle, icon: IconKit.download, action: onDownload)
         }
         if let offlineAction {
             Section {

@@ -32,6 +32,15 @@ struct BrowseClipboardTests {
 
     // MARK: Staging
 
+    @Test("Only a cut dims its rows: a move lists the staged paths, a copy lists none", arguments: [
+        (TransferOperation.move, true),
+        (.copy, false),
+    ])
+    func cutItemPathsFollowTheOperation(operation: TransferOperation, dims: Bool) {
+        let clipboard = FileClipboard(items: [landed], operation: operation)
+        #expect(clipboard.cutItemPaths == (dims ? [landed.id] : []))
+    }
+
     @Test("Copy stages the item and confirms with a toast")
     func copyTappedStagesTheItemAndConfirmsWithAToast() async {
         let store = BrowseFixtures.store(makeState())

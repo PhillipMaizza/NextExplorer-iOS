@@ -27,7 +27,7 @@ struct InspectorVersionsSection: View {
     var canSaveCopy = true
     var onReveal: () -> Void = {}
     @State private var ringedID: FileItem.ID?
-    @State private var isExpanded = false
+    @State private var disclosure = DisclosureState.collapsed
     @State private var entryHeights: [Int: CGFloat] = [:]
 
     private var isCollapsible: Bool {
@@ -35,7 +35,7 @@ struct InspectorVersionsSection: View {
     }
 
     private var isCollapsed: Bool {
-        isCollapsible && !isExpanded
+        isCollapsible && !disclosure.isExpanded
     }
 
     private var shownVersions: ArraySlice<FileVersion> {
@@ -63,12 +63,12 @@ struct InspectorVersionsSection: View {
             .onChange(of: model.revealRequest, initial: true) {
                 guard model.revealRequest == current.id else { return }
                 model.revealRequest = nil
-                isExpanded = true
+                disclosure = .expanded
                 onReveal()
                 withAnimation(DSMotion.quickFade) { ringedID = current.id }
             }
             .onChange(of: current.id) {
-                isExpanded = false
+                disclosure = .collapsed
                 entryHeights = [:]
             }
             .task(id: ringedID) {
@@ -126,8 +126,8 @@ struct InspectorVersionsSection: View {
                 )
             }
             if isCollapsible {
-                Button(isExpanded ? L10n.Shared.showLess : L10n.Shared.showMore) {
-                    withAnimation(DSMotion.quickFade) { isExpanded.toggle() }
+                Button(disclosure.toggleTitle) {
+                    withAnimation(DSMotion.quickFade) { disclosure.toggle() }
                 }
                 .buttonStyle(.plain)
                 .type(.body3(.semibold))
@@ -204,7 +204,7 @@ struct InspectorVersionsSection: View {
             if history.rights.canRestore {
                 Divider()
                 Button(L10n.FileInfo.versionRename) { model.beginRename(version) }
-                Button(version.isPinned ? L10n.FileInfo.versionUnpin : L10n.FileInfo.versionPin) {
+                Button(version.pinTitle) {
                     model.togglePin(version)
                 }
             }

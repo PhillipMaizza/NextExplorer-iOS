@@ -3,6 +3,7 @@ import AuthClient
 import ComposableArchitecture
 import CoreModels
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -260,5 +261,14 @@ struct LockFeatureTests {
 
         #expect(state.switchableAccounts.isEmpty)
         #expect(state.listedAccounts == [state.account])
+    }
+
+    @Test("Each problem explains itself in its own words", arguments: [
+        (LockFeature.Problem.signInFailed(.invalidCredentials), L10n.Login.errorInvalidCredentials),
+        (.otherAccount, L10n.Lock.otherAccount(TestAccount.username)),
+        (.signOutFailed, L10n.Settings.accountChangeFailed),
+    ])
+    func problemMessage(problem: LockFeature.Problem, expected: String) {
+        #expect(problem.message(account: lockState(.local).account) == expected)
     }
 }

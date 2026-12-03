@@ -48,14 +48,16 @@ struct UploadsView: View {
 
     private var rows: [TransferQueueRow] {
         store.jobs.map { job in
-            TransferQueueRow(id: job.id, name: job.fileName, status: {
-                switch job.status {
-                case .queued: .waiting
-                case .uploading: .running(progress: job.progress, detail: timeLeft(job))
-                case .completed: .done(destinationLabel(job.destination))
-                case let .failed(message): .failed(message)
-                }
-            }(), subtitle: size(job))
+            TransferQueueRow(
+                id: job.id,
+                name: job.fileName,
+                status: job.status.queueStatus(
+                    progress: job.progress,
+                    timeLeft: timeLeft(job),
+                    destination: job.destination
+                ),
+                subtitle: size(job)
+            )
         }
     }
 
@@ -104,10 +106,6 @@ struct UploadsView: View {
 
     private func close() {
         store.send(.sheetPresented(false))
-    }
-
-    private func destinationLabel(_ path: String) -> String {
-        path.isEmpty ? L10n.Browse.locations : (path as NSString).lastPathComponent
     }
 }
 

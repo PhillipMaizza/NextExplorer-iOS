@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 @testable import FilesFeature
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -167,6 +168,24 @@ struct OfficeEditorFeatureTests {
             $0.phase = .loaded
         }
         #expect(Set(calls.value) == [.end(Constants.session), .open(.edit, .light)])
+    }
+
+    @Test("The title bar says view only, or how saving is going, once the editor has launched", arguments: [
+        (false, String?.none, OfficeEditorFeature.SaveState.saved, String?.none),
+        (true, nil, .saving, L10n.OfficeEditor.viewOnly),
+        (true, Constants.session, .saved, L10n.OfficeEditor.saved),
+        (true, Constants.session, .saving, L10n.OfficeEditor.saving),
+    ])
+    func statusSubtitle(
+        isLaunched: Bool,
+        sessionID: String?,
+        saveState: OfficeEditorFeature.SaveState,
+        expected: String?
+    ) {
+        var state = State(item: item, serverURL: serverURL)
+        state.launch = isLaunched ? Self.launch(sessionID: sessionID) : nil
+        state.saveState = saveState
+        #expect(state.statusSubtitle == expected)
     }
 }
 

@@ -9,23 +9,6 @@ private enum Metrics {
     static let hoverOpacity: Double = 0.08
 }
 
-public enum AddAccountMenuPhase: Equatable {
-    case closed
-    case open
-
-    public var toggled: Self {
-        self == .open ? .closed : .open
-    }
-
-    public var disclosureChevron: Image {
-        self == .open ? IconKit.chevronDown : IconKit.chevronRight
-    }
-
-    public var accessibilityTraits: AccessibilityTraits {
-        self == .open ? .isSelected : []
-    }
-}
-
 public extension StrokeStyle {
     static let addAccountRing = StrokeStyle(lineWidth: .borderWidthFocused, dash: [Metrics.ringDash, Metrics.ringDash])
 }

@@ -32,7 +32,7 @@
                 items: sortOrder.isEmpty ? favorites : favorites.sorted(using: sortOrder),
                 columns: columns,
                 sortedColumn: sortedColumn,
-                isAscending: sortOrder.first?.order != .reverse,
+                sortIndicator: SortIndicator(isAscending: sortOrder.first?.order != .reverse),
                 onSort: sort,
                 onMove: canReorder && !store.isSelecting ? { store.send(.favoritesMoved($0, $1)) } : nil,
                 selectedIDs: store.isSelecting ? store.selectedFavoriteIDs : nil,

@@ -56,9 +56,7 @@ public struct SplashView: View {
 
     /// `@State` mirrors so the exit trigger only ever reads live values: a captured `isReady`
     /// inside `.task` goes stale and would strand the splash on screen.
-    @State private var isReadyLatched = false
-    @State private var hasSettled = false
-    @State private var isExiting = false
+    @State private var phase = SplashPhase.flourishing
 
     public var body: some View {
         ZStack {
@@ -75,16 +73,14 @@ public struct SplashView: View {
         .task { await run() }
         .onAppear {
             if isReady {
-                isReadyLatched = true
+                advance { $0.markReady() }
             }
         }
         .onChange(of: isReady) {
             _, new in if new {
-                isReadyLatched = true
+                advance { $0.markReady() }
             }
         }
-        .onChange(of: isReadyLatched) { _, _ in maybeExit() }
-        .onChange(of: hasSettled) { _, _ in maybeExit() }
     }
 
     private var mark: some View {
@@ -113,12 +109,11 @@ public struct SplashView: View {
         withAnimation(DSMotion.splashStep(duration: Constants.shineDuration)) { shine = 1 }
         await pause(Constants.shineDuration)
 
-        hasSettled = true
-        maybeExit()
+        advance { $0.markSettled() }
 
         // Safety net: clear no matter what.
         try? await Task.sleep(for: .seconds(Constants.maxOnScreen))
-        if !isExiting {
+        if phase != .exiting {
             onFinished()
         }
     }
@@ -129,9 +124,15 @@ public struct SplashView: View {
         try? await Task.sleep(for: .seconds(seconds * timeScale))
     }
 
-    private func maybeExit() {
-        guard hasSettled, isReadyLatched, !isExiting else { return }
-        isExiting = true
+    private func advance(_ change: (inout SplashPhase) -> Void) {
+        let before = phase
+        change(&phase)
+        if before != .exiting, phase == .exiting {
+            startExit()
+        }
+    }
+
+    private func startExit() {
         onExitStarted()
 
         Task { @MainActor in
@@ -159,5 +160,28 @@ public struct SplashView: View {
     ZStack {
         Color.clear.backgroundGradient().ignoresSafeArea()
         SplashView(isReady: true, onFinished: {})
+    }
+}
+
+enum SplashPhase {
+    case flourishing
+    case ready
+    case settled
+    case exiting
+
+    mutating func markReady() {
+        switch self {
+        case .flourishing: self = .ready
+        case .settled: self = .exiting
+        case .ready, .exiting: break
+        }
+    }
+
+    mutating func markSettled() {
+        switch self {
+        case .flourishing: self = .settled
+        case .ready: self = .exiting
+        case .settled, .exiting: break
+        }
     }
 }

@@ -129,11 +129,10 @@
             case .loading: return store.results.isEmpty ? L10n.Common.loading : nil
             case let .failed(message, _): return message
             case .loaded:
-                switch store.shortfall {
-                case .stoppedEarly: return L10n.Browse.searchStoppedEarly
-                case let .firstOnly(count): return L10n.Browse.searchFirstOnly(count)
-                case nil: return store.results.isEmpty ? L10n.Browse.searchNoMatchesInFolder(store.query) : nil
+                if let shortfall = store.shortfall {
+                    return shortfall.message
                 }
+                return store.results.isEmpty ? L10n.Browse.searchNoMatchesInFolder(store.query) : nil
             }
         }
 

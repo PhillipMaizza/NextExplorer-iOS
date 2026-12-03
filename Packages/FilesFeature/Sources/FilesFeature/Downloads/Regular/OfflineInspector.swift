@@ -41,15 +41,8 @@ struct OfflineInspector: View {
     }
 
     private var subtitle: String {
-        let kind = item.isDirectory ? L10n.FileInfo.navigationTitleFolder : item.kind.uppercased()
+        let kind = item.kindTitle
         return [kind, FileSizeFormat.string(item.size)].joined(separator: InspectorMetrics.separator)
-    }
-
-    private var location: String {
-        switch row {
-        case let .pinned(usage): InspectorLocation.trail(parent: usage.parentPath)
-        case .saved: L10n.Offline.sectionSavedEarlier
-        }
     }
 
     private var modified: String? {
@@ -71,7 +64,7 @@ struct OfflineInspector: View {
             InspectorQuickAction(icon: IconKit.openInApp, title: L10n.Browse.open, action: onOpen),
             InspectorQuickAction(
                 icon: IconKit.delete,
-                title: row.saved == nil ? L10n.Common.remove : L10n.Common.delete,
+                title: row.removeTitle,
                 action: onRemove
             ),
         ]
@@ -96,7 +89,7 @@ struct OfflineInspector: View {
                 }
                 InspectorGroup {
                     InspectorRow(L10n.FileInfo.rowSize, FileSizeFormat.string(item.size))
-                    InspectorRow(L10n.FileInfo.rowWhere, location, icon: IconKit.folderFill)
+                    InspectorRow(L10n.FileInfo.rowWhere, row.locationText, icon: IconKit.folderFill)
                     if let modified {
                         InspectorRow(L10n.FileInfo.rowModified, modified)
                     }
@@ -228,4 +221,20 @@ private enum PreviewFixture {
 
 #Preview("Saved earlier") {
     PreviewFixture.inspector(PreviewFixture.saved)
+}
+
+extension OfflineTableRow {
+    var removeTitle: String {
+        switch self {
+        case .pinned: L10n.Common.remove
+        case .saved: L10n.Common.delete
+        }
+    }
+
+    var locationText: String {
+        switch self {
+        case let .pinned(usage): InspectorLocation.trail(parent: usage.parentPath)
+        case .saved: L10n.Offline.sectionSavedEarlier
+        }
+    }
 }

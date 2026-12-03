@@ -57,7 +57,7 @@
             if rights.canRestore {
                 Divider()
                 Button(L10n.FileInfo.versionRename) { model.beginRename(version) }
-                Button(version.isPinned ? L10n.FileInfo.versionUnpin : L10n.FileInfo.versionPin) {
+                Button(version.pinTitle) {
                     model.togglePin(version)
                 }
             }

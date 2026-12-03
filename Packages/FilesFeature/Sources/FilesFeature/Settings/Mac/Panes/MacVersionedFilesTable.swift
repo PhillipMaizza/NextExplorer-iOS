@@ -84,21 +84,11 @@ private struct MacVersionedFileRow: View {
                     .type(.body2(.regular))
                     .foregroundStyle(Color.macChromeSecondary)
                     .frame(width: Metrics.versionsWidth, alignment: .leading)
-                DSChip(text: VersionedFileWords.state(file.state), tone: VersionedFileWords.tone(file.state))
+                DSChip(text: VersionedFileWords.state(file.state), tone: file.state.tone)
                     .frame(width: Metrics.stateWidth, alignment: .trailing)
             }
             .lineLimit(1)
             .frame(minHeight: .size40)
-        }
-    }
-}
-
-extension VersionedFileWords {
-    static func tone(_ state: VersionedFileState) -> DSChip.Tone {
-        switch state {
-        case .live: .green
-        case .trashed: .amber
-        case .orphaned: .gray
         }
     }
 }

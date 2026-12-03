@@ -249,7 +249,7 @@ struct UploadReviewFeatureTests {
         await store.receive(.stagingBatchFinished(requested: 1, staged: 0)) {
             $0.preparingCount = 0
             $0.skippedCount = 1
-            $0.hasStagingFailed = true
+            $0.staging = .failed
         }
     }
 
@@ -261,7 +261,7 @@ struct UploadReviewFeatureTests {
         await store.receive(.stagingBatchFinished(requested: 1, staged: 0)) {
             $0.preparingCount = 0
             $0.skippedCount = 1
-            $0.hasStagingFailed = true
+            $0.staging = .failed
         }
         #expect(!store.state.canUpload)
     }
@@ -287,7 +287,7 @@ struct UploadReviewFeatureTests {
             $0.preparingCount = 0
         }
         #expect(store.state.canUpload)
-        #expect(!store.state.hasStagingFailed)
+        #expect(store.state.staging == .idle)
     }
 
     @Test
@@ -301,18 +301,18 @@ struct UploadReviewFeatureTests {
             $0.skippedCount = 1
         }
         #expect(store.state.files == [a])
-        #expect(!store.state.hasStagingFailed)
+        #expect(store.state.staging == .idle)
     }
 
     @Test
     func aNewPickClearsAPreviousStagingError() async {
         var failed = state()
-        failed.hasStagingFailed = true
+        failed.staging = .failed
         let a = file(TestFile.aPhoto, id: 0, size: 10)
         let store = makeStore(failed, documents: [a])
 
         await store.send(.stage(.documents([URL(fileURLWithPath: "/picked/a.jpg")]))) {
-            $0.hasStagingFailed = false
+            $0.staging = .idle
             $0.preparingCount = 1
         }
         await store.receive(\.filePrepared) {
@@ -328,6 +328,14 @@ struct UploadReviewFeatureTests {
 
         await store.send(.stage(.documents([])))
         #expect(stagedDocuments.value.isEmpty)
+    }
+
+    @Test(arguments: UploadReviewFeature.StagingPhase.allCases, [true, false])
+    func theStagingFailureShowsOnlyWhileNoFilesArrived(staging: UploadReviewFeature.StagingPhase, hasFiles: Bool) {
+        var review = state(files: hasFiles ? [file(TestFile.aPhoto, id: 0, size: 10)] : [])
+        review.staging = staging
+
+        #expect(review.isShowingStagingFailure == (staging == .failed && !hasFiles))
     }
 
     // MARK: Closing

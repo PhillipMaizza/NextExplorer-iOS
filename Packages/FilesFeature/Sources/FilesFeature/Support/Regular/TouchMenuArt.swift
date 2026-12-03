@@ -63,6 +63,10 @@
             }
         }
 
+        var tint: Color {
+            self == .delete ? Color.negativeText : Color.primaryDS
+        }
+
         var icon: Image {
             switch self {
             case .getInfo: MenuIcon.getInfo.image
@@ -170,7 +174,7 @@
                     .lineLimit(1)
                 Spacer(minLength: .zero)
             }
-            .foregroundStyle(action == .delete ? Color.negativeText : Color.primaryDS)
+            .foregroundStyle(action.tint)
             .padding(.horizontal, Metrics.rowPadding)
             .frame(height: Metrics.rowHeight)
             .background(isLit ? Color.accent.opacity(Metrics.litTint) : Color.clear)

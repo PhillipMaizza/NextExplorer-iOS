@@ -32,14 +32,10 @@
         let host: MacPeekHost
         @Environment(\.colorScheme) private var colorScheme
 
-        private var scrimOpacity: Double {
-            colorScheme == .dark ? MacPeekMetrics.scrimDarkOpacity : MacPeekMetrics.scrimLightOpacity
-        }
-
         var body: some View {
             ZStack {
                 if let card = host.card {
-                    Color.black.opacity(scrimOpacity)
+                    Color.black.opacity(MacPeekMetrics.scrimOpacity(for: colorScheme))
                         .ignoresSafeArea()
                         .onTapGesture { host.close() }
                         .accessibilityHidden(true)

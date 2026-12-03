@@ -80,7 +80,7 @@ struct MacLockView<Actions: View>: View {
             }
             Spacer(minLength: .zero)
             if let problem = store.problem {
-                DSNote(LockView.message(for: problem, account: store.account), kind: .error)
+                DSNote(problem.message(account: store.account), kind: .error)
                     .accessibilityIdentifier(AccessibilityIdentifiers.Lock.problem)
             }
             DSButton(L10n.Settings.signOutButton, style: .ghost) {
@@ -109,7 +109,7 @@ struct MacLockView<Actions: View>: View {
                 }
                 LockAccountCard(account: store.account)
                 if let problem = store.problem {
-                    DSNote(LockView.message(for: problem, account: store.account), kind: .error)
+                    DSNote(problem.message(account: store.account), kind: .error)
                         .accessibilityIdentifier(AccessibilityIdentifiers.Lock.problem)
                 }
                 actions()

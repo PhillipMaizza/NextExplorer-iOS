@@ -27,7 +27,7 @@
                     RegularTableColumn(id: $0, title: $0.title, width: $0.regularWidth, isSortable: true)
                 },
                 sortedColumn: BrowseColumn(store.sortOption),
-                isAscending: store.sortDirection == .ascending,
+                sortIndicator: SortIndicator(isAscending: store.sortDirection == .ascending),
                 onSort: sort,
                 selectedIDs: store.isSelecting ? store.selectedItemIDs : nil,
                 inspectedID: store.infoItem?.id,
@@ -78,7 +78,7 @@
         }
 
         private func isCut(_ item: FileItem) -> Bool {
-            store.clipboard?.operation == .move && store.clipboard?.sourceItemPaths.contains(item.id) == true
+            store.clipboard?.cutItemPaths.contains(item.id) == true
         }
 
         private func open(_ item: FileItem) {

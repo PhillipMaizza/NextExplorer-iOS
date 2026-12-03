@@ -3,6 +3,7 @@ import AuthClient
 import ClientCertificateFeature
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import Foundation
 import Localization
 import NetworkClient
@@ -44,19 +45,19 @@ struct LoginClientCertificateTests {
     struct CertificateFailure: Sendable {
         let error: AuthClientError
         let message: String
-        let isRejected: Bool
+        let kind: LoginFormFeature.CertificatePrompt.Kind
     }
 
     nonisolated static let failures = [
         CertificateFailure(
             error: .clientCertificateRequired,
             message: L10n.Login.errorClientCertificateRequired,
-            isRejected: false
+            kind: .missing
         ),
         CertificateFailure(
             error: .clientCertificateRejected,
             message: L10n.Login.errorClientCertificateRejected,
-            isRejected: true
+            kind: .rejected
         ),
     ]
 
@@ -77,7 +78,7 @@ struct LoginClientCertificateTests {
         await store.receive(\.testConnectionResponse.failure) {
             $0.connectionPhase = .failure
             $0.errorMessage = failure.message
-            $0.certificatePrompt = .init(origin: origin, isRejected: failure.isRejected)
+            $0.certificatePrompt = .init(origin: origin, kind: failure.kind)
         }
         await clock.advance(by: .seconds(1))
         await store.receive(\.revertToIdle) { $0.connectionPhase = .idle }
@@ -93,7 +94,7 @@ struct LoginClientCertificateTests {
         let store = makeStore(
             LoginFormFeature.State(
                 host: TestHost.serverWithPort,
-                certificatePrompt: .init(origin: origin, isRejected: false),
+                certificatePrompt: .init(origin: origin, kind: .missing),
                 clientCertificate: ClientCertificateFeature.State(origin: origin, status: .empty)
             ),
             clock: clock,
@@ -121,7 +122,7 @@ struct LoginClientCertificateTests {
             LoginFormFeature.State(
                 connectionPhase: .testing,
                 host: TestHost.serverWithPort,
-                certificatePrompt: .init(origin: origin, isRejected: false)
+                certificatePrompt: .init(origin: origin, kind: .missing)
             ),
             clock: clock
         )
@@ -244,7 +245,7 @@ struct LoginClientCertificateTests {
         let store = makeStore(
             LoginFormFeature.State(
                 host: TestHost.serverWithPort,
-                certificatePrompt: .init(origin: origin, isRejected: false),
+                certificatePrompt: .init(origin: origin, kind: .missing),
                 certificateInUse: summary
             ),
             clock: TestClock()
@@ -262,7 +263,7 @@ struct LoginClientCertificateTests {
         let store = makeStore(
             LoginFormFeature.State(
                 host: TestHost.serverWithPort,
-                certificatePrompt: .init(origin: origin, isRejected: false)
+                certificatePrompt: .init(origin: origin, kind: .missing)
             ),
             clock: TestClock()
         )
@@ -292,25 +293,48 @@ struct LoginClientCertificateTests {
                 error: .clientCertificateRequired,
                 scheme: .https,
                 host: "A.com",
-                expected: .init(origin: .init(host: TestHost.shortHost, port: 443), isRejected: false)
+                expected: .init(origin: .init(host: TestHost.shortHost, port: 443), kind: .missing)
             ),
             PromptCase(
                 error: .clientCertificateRejected,
                 scheme: .https,
                 host: TestHost.shortHost,
-                expected: .init(origin: .init(host: TestHost.shortHost, port: 443), isRejected: true)
+                expected: .init(origin: .init(host: TestHost.shortHost, port: 443), kind: .rejected)
             ),
             PromptCase(
                 error: .clientCertificateRequired,
                 scheme: .http,
                 host: Constants.lanHostWithPort,
-                expected: .init(origin: .init(host: Constants.lanHost, port: 3000), isRejected: false)
+                expected: .init(origin: .init(host: Constants.lanHost, port: 3000), kind: .missing)
             ),
         ]
     )
     func certificatePrompt(_ testCase: PromptCase) {
         #expect(LoginFormFeature
             .certificatePrompt(for: testCase.error, scheme: testCase.scheme, host: testCase.host) == testCase.expected)
+    }
+
+    struct KindCase: Sendable {
+        let kind: LoginFormFeature.CertificatePrompt.Kind
+        let title: String
+        let noteKind: DSNote.Kind
+    }
+
+    @Test(
+        "A missing certificate offers Add with an info note, a refused one offers Manage with an error",
+        arguments: [
+            KindCase(kind: .missing, title: L10n.Login.addClientCertificate, noteKind: .info),
+            KindCase(kind: .rejected, title: L10n.Login.manageClientCertificate, noteKind: .error),
+        ]
+    )
+    func certificateKindPresentation(_ testCase: KindCase) {
+        #expect(testCase.kind.title == testCase.title)
+        #expect(testCase.kind.noteKind == testCase.noteKind)
+    }
+
+    @Test("Every certificate kind is covered by the presentation cases")
+    func certificateKindsCovered() {
+        #expect(LoginFormFeature.CertificatePrompt.Kind.allCases.count == 2)
     }
 }
 

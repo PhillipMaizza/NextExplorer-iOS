@@ -162,11 +162,11 @@
                 .tint(.primaryDS)
             }
             Section {
-                let isFavorite = store.favoritePaths.contains(folder.id)
+                let favorite = FavoriteToggle(isFavorite: store.favoritePaths.contains(folder.id))
                 RemovableMenuButton(
-                    title: isFavorite ? L10n.Browse.actionRemoveFromFavorites : L10n.Browse.actionAddToFavorites,
-                    icon: MenuIcon.favorite(isOn: isFavorite).image,
-                    isRemoval: isFavorite
+                    title: favorite.title,
+                    icon: favorite.icon,
+                    isRemoval: favorite.isRemoval
                 ) {
                     store.send(.favoriteToggleButtonTapped(folder))
                 }
@@ -198,10 +198,11 @@
         private func favoriteAction(_ items: some Collection<FileItem>, removals: Bool) -> some View {
             let isAllFavorite = items.allSatisfy { store.favoritePaths.contains($0.id) }
             if items.allSatisfy(\.isDirectory), isAllFavorite == removals {
+                let favorite = FavoriteToggle(isFavorite: removals)
                 RemovableMenuButton(
-                    title: removals ? L10n.Browse.actionRemoveFromFavorites : L10n.Browse.actionAddToFavorites,
-                    icon: MenuIcon.favorite(isOn: removals).image,
-                    isRemoval: removals
+                    title: favorite.title,
+                    icon: favorite.icon,
+                    isRemoval: favorite.isRemoval
                 ) {
                     store.send(.tableSelectionChanged(ids))
                     store.send(.bulkFavoriteTapped)

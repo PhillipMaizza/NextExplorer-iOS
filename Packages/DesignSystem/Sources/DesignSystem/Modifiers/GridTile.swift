@@ -20,6 +20,14 @@ public struct GridTileSelection: Equatable, Sendable {
     public var isHighlighted: Bool {
         isSelecting && isSelected
     }
+
+    var titleStyle: Typography.TextStyle {
+        isHighlighted ? .link : .primaryOnSurface
+    }
+
+    var accessibilityTraits: AccessibilityTraits {
+        isHighlighted ? .isSelected : []
+    }
 }
 
 public extension EnvironmentValues {
@@ -38,7 +46,7 @@ public extension View {
         #if os(iOS)
             .contentShape(.contextMenuPreview, shape)
         #endif
-            .accessibilityAddTraits(selection.isHighlighted ? .isSelected : [])
+            .accessibilityAddTraits(selection.accessibilityTraits)
     }
 }
 
@@ -54,7 +62,7 @@ private struct PreviewTile: View {
                 .foregroundStyle(Color.accent)
                 .frame(width: Constants.previewIconSize, height: Constants.previewIconSize)
             Text(name)
-                .type(.body2(.semibold), style: selection.isHighlighted ? .link : .primaryOnSurface)
+                .type(.body2(.semibold), style: selection.titleStyle)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity)
         }

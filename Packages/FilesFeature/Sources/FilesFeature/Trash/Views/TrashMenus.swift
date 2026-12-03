@@ -114,17 +114,12 @@ enum TrashConfirmation {
         onConfirm: @escaping () -> Void,
         onDismiss: @escaping () -> Void
     ) -> DSAlertSheet {
-        let isEmpty = confirmation == .empty
-        let count: Int = if case let .purge(ids, _) = confirmation {
-            ids.count
-        } else {
-            0
-        }
+        let kind = confirmation ?? .purge(ids: [], forget: false)
         return DSAlertSheet(
             icon: .delete,
-            title: isEmpty ? L10n.Trash.confirmEmptyTitle : L10n.Trash.confirmDeleteTitle,
-            message: isEmpty ? L10n.Trash.confirmEmptyMessage : L10n.Trash.confirmDeleteMessage(count),
-            confirmTitle: isEmpty ? L10n.Trash.emptyTrash : L10n.Trash.deletePermanently,
+            title: kind.title,
+            message: kind.message,
+            confirmTitle: kind.confirmTitle,
             dismissTitle: L10n.Common.cancel,
             role: .destructive,
             isConfirmLoading: isRunning,

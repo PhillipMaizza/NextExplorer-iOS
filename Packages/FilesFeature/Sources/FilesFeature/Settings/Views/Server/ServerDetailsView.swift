@@ -101,7 +101,7 @@ struct ServerDetailsView: View {
     private var detailsCard: some View {
         Card {
             VStack(spacing: Metrics.sectionSpacing) {
-                section(L10n.ServerDetails.nameLabel, error: nameErrorText) {
+                section(L10n.ServerDetails.nameLabel, error: store.nameError?.message) {
                     DSTextField(
                         L10n.ServerDetails.namePlaceholder,
                         text: $store.nameDraft.sending(\.nameChanged)
@@ -140,13 +140,6 @@ struct ServerDetailsView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private var nameErrorText: String? {
-        switch store.nameError {
-        case .empty: L10n.ServerDetails.nameErrorEmpty
-        case nil: nil
-        }
     }
 
     /// Tapping the logo opens the source menu directly: no separate button.

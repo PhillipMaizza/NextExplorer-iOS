@@ -7,8 +7,6 @@ import SwiftUI
 
 private enum Constants {
     static let rowIconSize: CGFloat = .iconSmall
-    static let fullOpacity: Double = 1.0
-    static let disabledOpacity: Double = .opacityHalf
 }
 
 /// View local settings search: hides individual preference rows, and whole sections once none
@@ -277,7 +275,7 @@ struct StorageSettingsSection: View {
                         store.send(.removeAllDownloadsTapped)
                     }
                     .disabled(store.removeAllDownloadsPhase.isRunning || !store.hasDownloads)
-                    .opacity(store.hasDownloads ? Constants.fullOpacity : Constants.disabledOpacity)
+                    .settingsDimmed(!store.hasDownloads)
                 }
                 if filter.matches(L10n.Settings.rowClearCache) {
                     DSNavigationRow(
@@ -289,7 +287,7 @@ struct StorageSettingsSection: View {
                         store.send(.clearCacheTapped)
                     }
                     .disabled(store.clearCachePhase.isRunning || store.cacheSize == 0)
-                    .opacity(store.cacheSize > 0 ? Constants.fullOpacity : Constants.disabledOpacity)
+                    .settingsDimmed(store.cacheSize <= 0)
                 }
             } header: {
                 SettingsSectionHeader(L10n.Settings.sectionStorage)

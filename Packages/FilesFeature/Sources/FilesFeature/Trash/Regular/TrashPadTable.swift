@@ -30,7 +30,7 @@
                 items: store.displayedItems,
                 columns: columns,
                 sortedColumn: TrashColumn(store.sortOption),
-                isAscending: store.sortDirection == .ascending,
+                sortIndicator: SortIndicator(isAscending: store.sortDirection == .ascending),
                 onSort: sort,
                 selectedIDs: store.isSelecting ? store.selectedIDs : nil,
                 onOpen: { store.send(.itemTapped($0)) }
@@ -67,7 +67,7 @@
         private func sort(by column: TrashColumn) {
             let option = column.sortOption
             if option == store.sortOption {
-                store.send(.sortDirectionChanged(store.sortDirection == .ascending ? .descending : .ascending))
+                store.send(.sortDirectionChanged(store.sortDirection.toggled))
             } else {
                 store.send(.sortOptionChanged(option))
                 store.send(.sortDirectionChanged(option.shouldStartDescending ? .descending : .ascending))

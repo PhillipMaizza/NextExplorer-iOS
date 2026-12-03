@@ -196,7 +196,7 @@ public struct SharedFeature {
         }
 
         public func emptyMessage(for segment: Segment) -> String {
-            segment == .byMe ? L10n.Shared.emptyByMe : L10n.Shared.emptyWithMe
+            segment.emptyMessage
         }
 
         /// Owner display name for a "With me" share: the recipient payload only carries

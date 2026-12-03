@@ -78,15 +78,20 @@ struct SearchStatusFooter: View {
         if isTooShort {
             return tooShortMessage
         }
-        switch shortfall {
-        case .stoppedEarly: return L10n.Browse.searchStoppedEarly
-        case let .firstOnly(count): return L10n.Browse.searchFirstOnly(count)
-        case nil: return nil
-        }
+        return shortfall?.message
     }
 
     static var tooShortMessage: String {
         SearchHint.tooShort
+    }
+}
+
+extension SearchShortfall {
+    var message: String {
+        switch self {
+        case .stoppedEarly: L10n.Browse.searchStoppedEarly
+        case let .firstOnly(count): L10n.Browse.searchFirstOnly(count)
+        }
     }
 }
 

@@ -81,7 +81,7 @@ struct FileGridTile<Picture: View>: View {
                 GridTileName(
                     name: name,
                     type: isRoomy ? .body2(.semibold) : .body3(.semibold),
-                    style: selection.isHighlighted ? .link : isHidden ? .tertiary : .primaryOnSurface,
+                    style: selection.nameStyle(isHidden: isHidden),
                     isFavorite: isFavorite
                 )
                 .frame(maxWidth: .infinity, alignment: .leading)

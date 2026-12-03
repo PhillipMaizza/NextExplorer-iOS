@@ -75,8 +75,10 @@
         @ViewBuilder
         private func subtitle(_ status: TransferQueueRow.Status) -> some View {
             switch status {
-            case .waiting:
-                Text(L10n.Uploads.statusWaiting).type(.body3(.regular), style: .secondary)
+            case .waiting, .done, .failed:
+                if let text = status.captionText {
+                    Text(text).type(.body3(.regular), style: .secondary).lineLimit(1)
+                }
             case let .running(progress, detail):
                 VStack(alignment: .leading, spacing: Constants.textSpacing) {
                     Group {
@@ -94,30 +96,23 @@
                             .monospacedDigit()
                     }
                 }
-            case let .done(text):
-                Text(text).type(.body3(.regular), style: .secondary).lineLimit(1)
-            case let .failed(message):
-                Text(message).type(.body3(.regular), style: .secondary).lineLimit(1)
             }
         }
 
         @ViewBuilder
         private func control(_ row: TransferQueueRow) -> some View {
-            switch row.status {
-            case .waiting, .running:
-                Button { onCancel(row.id) } label: {
-                    icon(IconKit.closeCircle, color: Color.secondaryDS)
-                }
-                .buttonStyle(DSPressableButtonStyle())
-                .accessibilityLabel(L10n.Common.cancel)
-            case .done:
-                icon(IconKit.checkmarkCircleFill, color: Color.positive)
-            case .failed:
-                Button { onRetry(row.id) } label: {
-                    icon(IconKit.retry, color: Color.accent)
-                }
-                .buttonStyle(DSPressableButtonStyle())
-                .accessibilityLabel(L10n.Common.retry)
+            let glyph = icon(row.status.phoneControlIcon, color: row.status.phoneControlTint)
+            switch row.status.phoneAction {
+            case .cancel:
+                Button { onCancel(row.id) } label: { glyph }
+                    .buttonStyle(DSPressableButtonStyle())
+                    .accessibilityLabel(TransferRowAction.cancel.label)
+            case .retry:
+                Button { onRetry(row.id) } label: { glyph }
+                    .buttonStyle(DSPressableButtonStyle())
+                    .accessibilityLabel(TransferRowAction.retry.label)
+            case .clear, nil:
+                glyph
             }
         }
 

@@ -108,7 +108,7 @@ public struct LoginFormView: View {
             }
 
             guard store.currentPage == .credentials else { return }
-            invalidFields = store.invalidFieldsScope == .identifierAndPassword ? .identifierAndPassword : .identifier
+            invalidFields = InvalidFields(scope: store.invalidFieldsScope)
             try? await Task.sleep(for: Constants.invalidFieldsDuration)
             guard !Task.isCancelled else { return }
             withAnimation(DSMotion.contentReveal) {
@@ -121,6 +121,13 @@ public struct LoginFormView: View {
         case none
         case identifier
         case identifierAndPassword
+
+        init(scope: LoginFormFeature.InvalidFieldScope?) {
+            switch scope {
+            case .identifierAndPassword: self = .identifierAndPassword
+            case nil: self = .identifier
+            }
+        }
     }
 
     private var floodSeed: CGRect? {

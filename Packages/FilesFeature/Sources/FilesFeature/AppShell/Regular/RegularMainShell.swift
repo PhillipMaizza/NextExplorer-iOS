@@ -29,12 +29,8 @@
             layoutSize.width - SidebarWidth.ideal - InspectorMetrics.reserve >= Metrics.contentMinWidth
         }
 
-        private var isInspectorOpen: Bool {
-            store.isInspectorOpen
-        }
-
         private var isInspectorCrowding: Bool {
-            isInspectorOpen && !canFitInspectorBesideSidebar
+            store.isInspectorOpen && !canFitInspectorBesideSidebar
         }
 
         private var isRail: Bool {
@@ -68,7 +64,7 @@
                                 .padding(.trailing, .space8)
                         }
                     }
-                PaneCard(title: nil, subtitle: nil, reserve: isInspectorOpen ? InspectorMetrics.reserve : .zero) {
+                PaneCard(title: nil, subtitle: nil, reserve: store.isInspectorOpen ? InspectorMetrics.reserve : .zero) {
                     section
                         .environment(\.isSplitViewDetail, true)
                         .environment(\.showBrowse, browseOpener)
@@ -83,7 +79,7 @@
             .ignoresSafeArea(.keyboard, edges: .bottom)
             .modifier(TipJarPresentation(store: store.scope(state: \.settings, action: \.settings)))
             .animation(DSMotion.paneResize, value: isRail)
-            .animation(DSMotion.paneResize, value: isInspectorOpen)
+            .animation(DSMotion.paneResize, value: store.isInspectorOpen)
             .onChange(of: canFitSidebar) { isRailChosen = nil }
             .onChange(of: isInspectorCrowding) { _, isCrowding in
                 if isCrowding {

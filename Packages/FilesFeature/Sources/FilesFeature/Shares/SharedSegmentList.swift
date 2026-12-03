@@ -25,10 +25,6 @@ struct SharedSegmentList: View {
         store.state.phase(for: segment)
     }
 
-    private var errorMessage: String? {
-        phase.errorMessage
-    }
-
     private var isEmpty: Bool {
         store.state.isEmpty(for: segment)
     }
@@ -37,7 +33,7 @@ struct SharedSegmentList: View {
     /// no results / list.
     private var listPhase: ListPhase {
         .derive(
-            hasError: errorMessage != nil,
+            hasError: phase.errorMessage != nil,
             hasLoaded: phase.hasLoaded,
             isEmpty: isEmpty,
             hasNoResults: store.state.isSearchWithoutResults(for: segment)
@@ -89,7 +85,7 @@ struct SharedSegmentList: View {
         }
         .scrollPullOffset($pullOffset)
         .dismissKeyboardOnTap()
-        .syncRefreshFeedback(errorMessage: errorMessage, shouldSignalErrorHaptic: false) {
+        .syncRefreshFeedback(errorMessage: phase.errorMessage, shouldSignalErrorHaptic: false) {
             await store.send(.refreshRequested).finish()
         }
         .overlay {
@@ -100,7 +96,7 @@ struct SharedSegmentList: View {
                 emptyMessage: store.state.emptyMessage(for: segment),
                 noResultsMessage: store.state.noResultsMessage(for: segment),
                 pullOffset: pullOffset,
-                guide: segment == .byMe ? .sharedByMe : .sharedWithMe,
+                guide: segment.guide,
                 onRetry: { store.send(.refreshRequested) }
             )
             .animation(DSMotion.contentReveal, value: listPhase)

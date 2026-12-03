@@ -35,7 +35,7 @@ struct FileGrid<Content: View>: View {
                 isCompact: isCompact
             ),
             alignment: .leading,
-            spacing: content == .files ? FileGridMetrics.rowSpacing : FileGridMetrics.spacing
+            spacing: content.rowSpacing
         ) {
             cells()
         }

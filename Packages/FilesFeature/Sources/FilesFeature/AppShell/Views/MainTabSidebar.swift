@@ -15,33 +15,24 @@ struct MainTabSidebar: View {
     @Environment(\.openURL) private var openURL
     #if os(macOS)
         @Environment(\.openSettings) private var openSettings
-        @Environment(\.isMacAccountPanelShown) private var isAccountPanelShown
+        @Environment(\.macAccountPanel) private var accountPanel
     #endif
 
-    /// The tab bar's identifiers, so a sidebar row is the same destination to VoiceOver and UI tests.
-    static func identifier(for tab: MainTabFeature.Tab) -> String {
-        switch tab {
-        case .browse: AccessibilityIdentifiers.Tab.browse
-        case .favorites: AccessibilityIdentifiers.Tab.favorites
-        case .shared: AccessibilityIdentifiers.Tab.shared
-        case .downloads: AccessibilityIdentifiers.Tab.downloads
-        case .settings: AccessibilityIdentifiers.Tab.settings
-        case .trash: AccessibilityIdentifiers.Tab.trash
-        }
-    }
-
     static var sectionItems: [(tab: MainTabFeature.Tab, title: String, icon: Image)] {
-        [
-            (.browse, L10n.Tab.browse, IconKit.tabBrowse),
-            (.favorites, L10n.Tab.favorites, IconKit.tabFavorites),
-            (.shared, L10n.Tab.shared, IconKit.tabShare),
-            (.downloads, L10n.Tab.offline, IconKit.tabDownloads),
-        ]
+        [MainTabFeature.Tab.browse, .favorites, .shared, .downloads].map {
+            ($0, $0.title, $0.icon(isSelected: false))
+        }
     }
 
     /// The sections this server offers: Trash only where the server has a trash.
     static func sectionItems(showsTrash: Bool) -> [(tab: MainTabFeature.Tab, title: String, icon: Image)] {
-        showsTrash ? sectionItems + [(.trash, L10n.Trash.title, IconKit.delete)] : sectionItems
+        showsTrash
+            ? sectionItems + [(
+                .trash,
+                MainTabFeature.Tab.trash.title,
+                MainTabFeature.Tab.trash.icon(isSelected: false)
+            )]
+            : sectionItems
     }
 
     var body: some View {
@@ -112,11 +103,11 @@ struct MainTabSidebar: View {
 
     #if os(macOS)
         private var isAccountOpen: Bool {
-            isAccountPanelShown.wrappedValue
+            accountPanel.wrappedValue.isExpanded
         }
 
         private var sidebarProfile: some View {
-            Button { isAccountPanelShown.wrappedValue.toggle() } label: { accountLabel }
+            Button { accountPanel.wrappedValue = accountPanel.wrappedValue.toggled } label: { accountLabel }
                 .buttonStyle(.plain)
                 .accessibilityLabel(L10n.Settings.sectionAccounts)
                 .accessibilityValue(store.settings.activeAccount.displayName)

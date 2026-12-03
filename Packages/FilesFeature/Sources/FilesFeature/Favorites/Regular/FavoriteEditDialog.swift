@@ -32,7 +32,7 @@ struct FavoriteEditDialog: View {
             title: L10n.Favorites.editTitle,
             confirmTitle: L10n.Favorites.editSave,
             isConfirmEnabled: store.isSaveEnabled,
-            isWorking: store.isSaving,
+            phase: FormSheetPhase(isWorking: store.isSaving),
             errorMessage: store.errorMessage,
             width: Metrics.width,
             layout: .stacked,

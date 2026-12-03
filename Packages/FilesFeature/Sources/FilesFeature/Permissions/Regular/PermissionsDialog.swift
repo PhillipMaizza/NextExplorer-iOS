@@ -20,7 +20,7 @@ struct PermissionsDialog: View {
             title: L10n.Permissions.titleFor(store.item.name),
             confirmTitle: L10n.Common.save,
             isConfirmEnabled: store.isDirty,
-            isWorking: store.isSavingMode || store.isSavingOwnership,
+            phase: FormSheetPhase(isWorking: store.saveStep.isBusy),
             errorMessage: store.actionError ?? store.phase.errorMessage,
             layout: .stacked,
             onCancel: { dismiss() },

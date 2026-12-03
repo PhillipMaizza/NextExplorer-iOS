@@ -15,7 +15,7 @@
         @AppStorage(AppStorageKeys.macSidebarWidth) private var expandedWidth = Double(SidebarWidth.ideal)
         @State private var dragStartWidth: CGFloat?
         @State private var liveWidth: CGFloat?
-        @State private var isAccountPanelShown = false
+        @State private var accountPanel = DisclosureState.collapsed
         @State private var inspectorReserve: CGFloat = .zero
         @State private var windowWidth: CGFloat = .zero
         @State private var sidebarDisplay: SidebarDisplay?
@@ -49,7 +49,7 @@
                     .padding(.leading, detailInset)
                 MainTabSidebar(store: store)
                     .environment(\.isSidebarRail, isRailShown)
-                    .environment(\.isMacAccountPanelShown, $isAccountPanelShown)
+                    .environment(\.macAccountPanel, $accountPanel)
                     .frame(width: sidebarWidth)
                     .frame(maxHeight: .infinity)
                     .macChromeBackground()
@@ -57,19 +57,19 @@
             }
             .macChromeBackground()
             .onKeyPress(.escape) {
-                guard isAccountPanelShown else { return .ignored }
-                isAccountPanelShown = false
+                guard accountPanel.isExpanded else { return .ignored }
+                accountPanel = .collapsed
                 return .handled
             }
             .onChange(of: controlActiveState) { _, state in
                 if state != .key {
-                    isAccountPanelShown = false
+                    accountPanel = .collapsed
                 }
             }
             .onGeometryChange(for: CGFloat.self, of: \.size.width) { windowWidth = $0 }
             .onPreferenceChange(InspectorReserveKey.self) { inspectorReserve = $0 }
             .onChange(of: isSqueezed) { _, squeezed in
-                isAccountPanelShown = false
+                accountPanel = .collapsed
                 withAnimation(DSMotion.controlMorph) { sidebarDisplay = settledDisplay(isSqueezed: squeezed) }
             }
             .overlay(alignment: .bottom) {
@@ -80,7 +80,7 @@
                 sidebarDisplay = settledDisplay(isSqueezed: isSqueezed)
             }
             .onChange(of: isSidebarCompact) {
-                isAccountPanelShown = false
+                accountPanel = .collapsed
                 withAnimation(DSMotion.controlMorph) { sidebarDisplay = settledDisplay(isSqueezed: isSqueezed) }
             }
             .platformAccentTint()
@@ -90,7 +90,7 @@
                 isSidebarCompact: isRailShown,
                 toggleSidebar: toggleSidebar
             ))
-            .overlay(alignment: .bottomLeading) { accountPanel }
+            .overlay(alignment: .bottomLeading) { accountPanelOverlay }
             .macPeekHosting()
             .overlay {
                 if let spotlightStore = store.scope(
@@ -108,23 +108,23 @@
             isSidebarCompact.toggle()
         }
 
-        private var accountPanel: some View {
+        private var accountPanelOverlay: some View {
             ZStack(alignment: .bottomLeading) {
-                if isAccountPanelShown {
+                if accountPanel.isExpanded {
                     Color.clear
                         .contentShape(Rectangle())
-                        .onTapGesture { isAccountPanelShown = false }
+                        .onTapGesture { accountPanel = .collapsed }
                         .ignoresSafeArea()
                         .accessibilityHidden(true)
                     MacAccountPanel(store: store.scope(state: \.settings, action: \.settings)) {
-                        isAccountPanelShown = false
+                        accountPanel = .collapsed
                     }
                     .padding(MacAccountPanel.padding(isRail: isRailShown))
                     .transition(.scale(scale: SidebarWidth.panelAppearScale, anchor: .bottomLeading)
                         .combined(with: .opacity))
                 }
             }
-            .animation(DSMotion.pop, value: isAccountPanelShown)
+            .animation(DSMotion.pop, value: accountPanel)
         }
 
         private var resizeHandle: some View {

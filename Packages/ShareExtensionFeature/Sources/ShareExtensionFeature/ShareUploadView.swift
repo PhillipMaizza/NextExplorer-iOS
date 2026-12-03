@@ -141,8 +141,8 @@ struct ShareUploadFolderButton: View {
         } label: {
             HStack(spacing: .space8) {
                 IconKit.folderFill.foregroundStyle(Color.accentText)
-                Text(store.destination.isEmpty ? L10n.ShareUpload.folderChoose : store.destination)
-                    .type(.body2(.regular), style: store.destination.isEmpty ? .secondary : .primaryOnSurface)
+                Text(store.destinationLabel)
+                    .type(.body2(.regular), style: store.destinationStyle)
                     .lineLimit(Metrics.singleLine)
                     .truncationMode(.head)
                 Spacer()
@@ -153,7 +153,7 @@ struct ShareUploadFolderButton: View {
         .buttonStyle(DSPressableButtonStyle())
         .disabled(store.phase != .ready)
         .accessibilityLabel(L10n.ShareUpload.folderLabel)
-        .accessibilityValue(store.destination.isEmpty ? L10n.ShareUpload.folderChoose : store.destination)
+        .accessibilityValue(store.destinationLabel)
         .accessibilityHint(L10n.ShareUpload.folderHint)
     }
 }

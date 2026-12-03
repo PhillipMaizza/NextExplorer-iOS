@@ -59,7 +59,7 @@ enum MenuIcon {
         case .keepOffline: IconKit.availableOffline
         case .systemShare: IconKit.share
         case .shareLink, .directLink: IconKit.link
-        case let .favorite(isOn): isOn ? IconKit.starFill : IconKit.star
+        case let .favorite(isOn): FavoriteToggle(isFavorite: isOn).icon
         case .unfavorite: IconKit.starFill
         case .delete: IconKit.delete
         case .restore: IconKit.restore

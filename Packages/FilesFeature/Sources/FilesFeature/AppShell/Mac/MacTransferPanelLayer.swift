@@ -2,6 +2,7 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
+    import Localization
     import SwiftUI
 
     private enum Metrics {
@@ -13,6 +14,20 @@
     enum TransferQueue: String {
         case uploads
         case downloads
+
+        var icon: Image {
+            switch self {
+            case .uploads: IconKit.uploadFill
+            case .downloads: IconKit.downloadFill
+            }
+        }
+
+        var cancelTitle: String {
+            switch self {
+            case .uploads: L10n.Uploads.cancelAll
+            case .downloads: L10n.DownloadQueue.cancelAll
+            }
+        }
     }
 
     struct MacTransferButtonAnchorKey: PreferenceKey {
@@ -51,15 +66,11 @@
             store.uploads.isSheetPresented || store.downloadQueue.isSheetPresented
         }
 
-        private var scrimOpacity: Double {
-            colorScheme == .dark ? MacPeekMetrics.scrimDarkOpacity : MacPeekMetrics.scrimLightOpacity
-        }
-
         var body: some View {
             GeometryReader { proxy in
                 ZStack {
                     if isShown {
-                        Color.black.opacity(scrimOpacity)
+                        Color.black.opacity(MacPeekMetrics.scrimOpacity(for: colorScheme))
                             .ignoresSafeArea()
                             .onTapGesture(perform: dismiss)
                             .accessibilityHidden(true)

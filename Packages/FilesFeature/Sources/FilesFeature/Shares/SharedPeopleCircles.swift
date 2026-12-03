@@ -19,7 +19,7 @@ private enum Constants {
 struct SharedPeopleCircles: View {
     let badge: SharedFeature.ShareBadge
 
-    @State private var isExpanded = false
+    @State private var disclosure = DisclosureState.collapsed
 
     /// Named people first, then one entry per unresolved recipient.
     private var entries: [SharedFeature.Person?] {
@@ -45,7 +45,7 @@ struct SharedPeopleCircles: View {
     private var people: some View {
         let entries = entries
         let canCollapse = entries.count > Constants.collapsedLimit
-        let shown = canCollapse && !isExpanded ? Array(entries.prefix(Constants.collapsedLimit)) : entries
+        let shown = canCollapse && !disclosure.isExpanded ? Array(entries.prefix(Constants.collapsedLimit)) : entries
         return DSFlowLayout(horizontalSpacing: .space12, verticalSpacing: Constants.rowSpacing) {
             ForEach(Array(shown.enumerated()), id: \.offset) { _, person in
                 if let person {
@@ -70,13 +70,13 @@ struct SharedPeopleCircles: View {
     /// `+N` with Show More while folded, a chevron with Show Less once everyone shows.
     private func toggle(hiddenCount: Int) -> some View {
         Button {
-            withAnimation(DSMotion.disclosure) { isExpanded.toggle() }
+            withAnimation(DSMotion.disclosure) { disclosure.toggle() }
         } label: {
             circle(
                 Circle()
                     .fill(Color.accent.opacity(Constants.toggleFillOpacity))
                     .overlay {
-                        if isExpanded {
+                        if disclosure.isExpanded {
                             IconKit.chevronUp
                                 .resizable().scaledToFit()
                                 .fontWeight(.semibold)
@@ -86,14 +86,14 @@ struct SharedPeopleCircles: View {
                         }
                     }
                     .foregroundStyle(Color.accentText),
-                caption: isExpanded ? L10n.Shared.showLess : L10n.Shared.showMore,
+                caption: disclosure.toggleTitle,
                 isCaptionBold: true
             )
             .contentShape(Rectangle())
         }
         .buttonStyle(DSPressableButtonStyle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(isExpanded ? L10n.Shared.showLess : L10n.Shared.showMore)
+        .accessibilityLabel(disclosure.toggleTitle)
         .accessibilityAddTraits(.isButton)
     }
 

@@ -64,7 +64,7 @@ struct FolderGridTile<Icon: View>: View {
                 GridTileName(
                     name: name,
                     type: size.isDense ? .body3(.semibold) : .body2(.semibold),
-                    style: selection.isHighlighted ? .link : isHidden ? .tertiary : .primaryOnSurface,
+                    style: selection.nameStyle(isHidden: isHidden),
                     isFavorite: isFavorite
                 )
                 if let sizeText {

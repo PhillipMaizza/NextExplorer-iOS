@@ -87,7 +87,7 @@ struct SharedSharePage: View {
                     SharedPeopleCircles(badge: badge)
                         .padding(.vertical, .space4)
                 } header: {
-                    DSFieldLabel(isByMe ? L10n.Shared.metaSharedWith : L10n.Shared.metaSharedBy)
+                    DSFieldLabel(segment.peopleTitle)
                 }
             }
 
@@ -113,7 +113,7 @@ struct SharedSharePage: View {
 
             Section {
                 fact(L10n.Shared.metaLabel, facts.label)
-                fact(isByMe ? L10n.Shared.metaShared : L10n.Shared.metaReceived, facts.created)
+                fact(segment.dateLabel, facts.created)
                 if isByMe {
                     fact(L10n.Shared.metaLastOpened, facts.lastOpened)
                     fact(L10n.Shared.metaDownloads, facts.downloads)

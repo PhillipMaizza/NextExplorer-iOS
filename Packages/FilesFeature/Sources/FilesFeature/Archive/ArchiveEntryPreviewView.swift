@@ -67,7 +67,7 @@
         let isGIF: Bool
         let onDismiss: () -> Void
 
-        @State private var areControlsHidden = false
+        @State private var controls = ArchiveControlsPhase.shown
 
         var body: some View {
             iOSBody
@@ -80,7 +80,7 @@
                     .contentShape(Rectangle())
                     .onTapGesture {
                         withAnimation(DSMotion.galleryFade) {
-                            areControlsHidden.toggle()
+                            controls = controls.toggled
                         }
                     }
                     .navigationTitle(fileName)
@@ -92,8 +92,8 @@
                                 .accessibilityLabel(L10n.Common.close)
                         }
                     }
-                    .hidesNavigationBar(areControlsHidden)
-                    .statusBarHidden(areControlsHidden)
+                    .hidesNavigationBar(controls.isHidden)
+                    .statusBarHidden(controls.isHidden)
             }
         }
 
@@ -137,10 +137,6 @@
         @State private var loadErrorMessage: String?
         @AppStorage(AppStorageKeys.renderHTMLPages) private var shouldRenderHTMLPages = false
         @AppStorage(AppStorageKeys.renderMarkdownPages) private var shouldRenderMarkdownPages = false
-
-        private var isHTML: Bool {
-            item.isHTML
-        }
 
         private var isMarkdown: Bool {
             FileItem.isMarkdown(kind: item.kind)
@@ -202,7 +198,7 @@
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if let content {
-                if isHTML, shouldRenderHTMLPages {
+                if item.isHTML, shouldRenderHTMLPages {
                     HTMLRenderedView(cacheKey: item.id, html: content, resolveAsset: resolveAsset)
                 } else if isMarkdown, shouldRenderMarkdownPages {
                     HTMLRenderedView(cacheKey: item.id, html: renderedMarkdownHTML, resolveAsset: resolveAsset)

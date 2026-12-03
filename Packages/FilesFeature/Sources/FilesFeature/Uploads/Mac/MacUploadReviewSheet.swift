@@ -23,7 +23,7 @@
                 title: title,
                 confirmTitle: L10n.Uploads.reviewUploadButton,
                 isConfirmEnabled: store.canUpload,
-                errorMessage: store.hasStagingFailed && store.files.isEmpty ? L10n.Uploads.stagingFailed : nil,
+                errorMessage: store.isShowingStagingFailure ? L10n.Uploads.stagingFailed : nil,
                 onCancel: { store.send(.cancelTapped) },
                 onConfirm: { store.send(.uploadTapped) }
             ) {

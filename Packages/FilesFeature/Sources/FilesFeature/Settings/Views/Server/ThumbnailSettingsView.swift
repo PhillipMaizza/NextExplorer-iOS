@@ -10,7 +10,6 @@ private enum Metrics {
     static let rowSpacing: CGFloat = .space8
     static let rowIconSpacing: CGFloat = .space12
     static let rowIconSize: CGFloat = .iconSmall
-    static let disabledOpacity: Double = .opacityHalf
     static let sizeStep = 8
     static let qualityStep = 5
     static let concurrencyStep = 1
@@ -101,7 +100,7 @@ struct ThumbnailSettingsView: View {
                     onChange: { store.send(.concurrencyChanged($0)) }
                 )
             }
-            .opacity(store.draft.isEnabled ? 1 : Metrics.disabledOpacity)
+            .settingsDimmed(!store.draft.isEnabled)
             .disabled(!store.draft.isEnabled)
         }
     }

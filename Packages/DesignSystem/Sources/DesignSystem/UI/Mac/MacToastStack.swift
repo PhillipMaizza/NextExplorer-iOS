@@ -67,7 +67,7 @@
     struct MacToastStack: View {
         let center: MacToastCenter
 
-        @State private var isExpanded = false
+        @State private var disclosure = DisclosureState.collapsed
         @State private var heights: [String: CGFloat] = [:]
 
         private var shown: [MacToastCenter.Entry] {
@@ -83,7 +83,7 @@
         }
 
         private func lift(rank: Int) -> CGFloat {
-            guard isExpanded else { return Metrics.peek * CGFloat(rank) }
+            guard disclosure.isExpanded else { return Metrics.peek * CGFloat(rank) }
             return shown.suffix(rank).reduce(.zero) { $0 + height($1) + Metrics.spreadGap }
         }
 
@@ -95,7 +95,7 @@
             ZStack(alignment: .bottomTrailing) {
                 ForEach(Array(shown.enumerated()), id: \.element.id) { index, entry in
                     let rank = shown.count - 1 - index
-                    let isCollapsedBehind = rank > 0 && !isExpanded
+                    let isCollapsedBehind = rank > 0 && !disclosure.isExpanded
                     MacToastCard(
                         message: entry.message,
                         collapsedHeight: isCollapsedBehind ? frontHeight : nil,
@@ -103,7 +103,7 @@
                         onClose: { center.dismiss(entry.id) },
                         onHeight: { heights[entry.id] = $0 }
                     )
-                    .scaleEffect(isExpanded ? 1 : 1 - Metrics.shrink * CGFloat(rank), anchor: .top)
+                    .scaleEffect(disclosure.isExpanded ? 1 : 1 - Metrics.shrink * CGFloat(rank), anchor: .top)
                     .offset(y: -lift(rank: rank))
                     .allowsHitTesting(!isCollapsedBehind)
                     .zIndex(Double(index))
@@ -113,7 +113,7 @@
             .frame(height: stackHeight, alignment: .bottom)
             .contentShape(Rectangle())
             .onHover { isHovering in
-                withAnimation(DSMotion.toast) { isExpanded = isHovering }
+                withAnimation(DSMotion.toast) { disclosure = DisclosureState(isExpanded: isHovering) }
                 center.setPaused(isHovering)
             }
             .animation(DSMotion.toast, value: shown.map(\.id))

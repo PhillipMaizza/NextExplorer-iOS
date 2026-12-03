@@ -43,7 +43,13 @@ func searchResultMatchDescription(_ result: SearchResultItem) -> String? {
 /// The label under a list row's snippet: the match when the hit is not just its name, where the
 /// name itself already says why it is there.
 func searchResultRowLabel(_ result: SearchResultItem) -> String? {
-    result.matchKind == .name ? nil : searchResultMatchDescription(result)
+    result.matchKind?.shouldHideRowLabel == true ? nil : searchResultMatchDescription(result)
+}
+
+extension SearchMatchKind {
+    var shouldHideRowLabel: Bool {
+        self == .name
+    }
 }
 
 private enum ThumbnailPlaceholder {

@@ -125,7 +125,7 @@ struct MainTabToasts: ViewModifier {
                 return .transfer(
                     titles.uploadBarTitle,
                     id: queue.rawValue,
-                    icon: IconKit.uploadFill,
+                    icon: queue.icon,
                     fraction: store.uploads.overallProgress,
                     fileName: store.uploads.currentJob?.fileName,
                     timeLeft: DownloadProgressText.timeLeft(store.uploads.estimatedSecondsRemaining, locale: locale),
@@ -135,7 +135,7 @@ struct MainTabToasts: ViewModifier {
                         closedTransfers.remove(.uploads)
                         store.send(.uploads(.barTapped))
                     },
-                    cancelTitle: L10n.Uploads.cancelAll,
+                    cancelTitle: queue.cancelTitle,
                     cancel: { store.send(.uploads(.cancelAllTapped)) }
                 )
             case .downloads:

@@ -193,7 +193,7 @@ extension BrowseFeature {
             return loadTextContent(&state, item: item)
 
         case .textSaveConflictDismissed:
-            state.textSaveConflict?.isAlertPresented = false
+            state.textSaveConflict?.phase = .dismissed
             state.textSaveError = nil
             return .none
 

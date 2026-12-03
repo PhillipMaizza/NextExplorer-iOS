@@ -36,7 +36,7 @@
                 items: rows,
                 columns: columns,
                 sortedColumn: OfflineColumn(store.sortOption),
-                isAscending: store.sortDirection == .ascending,
+                sortIndicator: SortIndicator(isAscending: store.sortDirection == .ascending),
                 onSort: sort,
                 selectedIDs: store.isSelecting ? Set(rows.filter(isSelected).map(\.id)) : nil,
                 inspectedID: store.inspectedRowID,
@@ -105,7 +105,7 @@
         private func sort(by column: OfflineColumn) {
             guard let option = column.sortOption else { return }
             if option == store.sortOption {
-                store.send(.sortDirectionChanged(store.sortDirection == .ascending ? .descending : .ascending))
+                store.send(.sortDirectionChanged(store.sortDirection.toggled))
             } else {
                 store.send(.sortOptionChanged(option))
                 store.send(.sortDirectionChanged(.ascending))

@@ -23,7 +23,10 @@ struct MacTwoFactorSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Metrics.spacing) {
-            DialogHeading(title: title, message: message)
+            DialogHeading(
+                title: store.phase.title(prompt: store.passwordPrompt),
+                message: store.phase.message(prompt: store.passwordPrompt)
+            )
             ZStack(alignment: .topLeading) {
                 content
             }
@@ -42,30 +45,6 @@ struct MacTwoFactorSheet: View {
         .task { store.send(.task) }
     }
 
-    private var title: String {
-        if case .showingRecoveryCodes = store.phase {
-            return L10n.TwoFactor.recoveryTitle
-        }
-        if store.passwordPrompt?.action == .newRecoveryCodes {
-            return L10n.TwoFactor.newCodesButton
-        }
-        return L10n.TwoFactor.navigationTitle
-    }
-
-    private var message: String? {
-        if let prompt = store.passwordPrompt {
-            return prompt.action == .turnOff
-                ? L10n.TwoFactor.passwordTurnOffIntro
-                : L10n.TwoFactor
-                    .passwordNewCodesIntro
-        }
-        switch store.phase {
-        case .enrolling: return L10n.TwoFactor.enrollIntro
-        case .showingRecoveryCodes: return L10n.TwoFactor.recoveryIntro
-        case .loading, .failed, .off, .on: return nil
-        }
-    }
-
     @ViewBuilder
     private var content: some View {
         switch store.phase {
@@ -74,22 +53,14 @@ struct MacTwoFactorSheet: View {
         case let .failed(message):
             DSNote(message, kind: .error)
         case .off:
-            statusBox(
-                title: L10n.TwoFactor.offTitle,
-                detail: L10n.TwoFactor.offIntro,
-                fill: .macTagGrayFill,
-                tint: .macTagGray
-            )
-        case let .on(recoveryCodesLeft):
+            if let status = store.phase.status {
+                statusBox(status)
+            }
+        case .on:
             if let prompt = store.passwordPrompt {
                 passwordField(prompt)
-            } else {
-                statusBox(
-                    title: L10n.TwoFactor.onTitle,
-                    detail: L10n.TwoFactor.recoveryCodesLeft(recoveryCodesLeft),
-                    fill: .macTagGreenFill,
-                    tint: .macTagGreen
-                )
+            } else if let status = store.phase.status {
+                statusBox(status)
             }
         case let .enrolling(setup):
             enrollment(setup)
@@ -102,18 +73,22 @@ struct MacTwoFactorSheet: View {
     private var buttons: some View {
         switch store.phase {
         case .loading:
-            DialogButtons(confirmTitle: nil, cancelTitle: L10n.Common.close, onCancel: onClose) {}
+            DialogButtons(
+                confirmTitle: store.phase.confirmTitle,
+                cancelTitle: store.phase.cancelTitle,
+                onCancel: onClose
+            ) {}
         case .failed:
             DialogButtons(
-                confirmTitle: L10n.Common.retry,
-                cancelTitle: L10n.Common.close,
+                confirmTitle: store.phase.confirmTitle,
+                cancelTitle: store.phase.cancelTitle,
                 onCancel: onClose
             ) { store.send(.retryTapped) }
         case .off:
             DialogButtons(
-                confirmTitle: L10n.TwoFactor.turnOnButton,
+                confirmTitle: store.phase.confirmTitle,
                 isWorking: store.isWorking,
-                cancelTitle: L10n.Common.close,
+                cancelTitle: store.phase.cancelTitle,
                 onCancel: onClose
             ) { store.send(.turnOnTapped) }
         case .on:
@@ -121,8 +96,8 @@ struct MacTwoFactorSheet: View {
                 passwordButtons(prompt)
             } else {
                 DialogButtons(
-                    confirmTitle: L10n.Common.done,
-                    cancelTitle: nil,
+                    confirmTitle: store.phase.confirmTitle,
+                    cancelTitle: store.phase.cancelTitle,
                     secondaryTitle: L10n.TwoFactor.newCodesButton,
                     onSecondary: { store.send(.newRecoveryCodesTapped) },
                     onCancel: onClose,
@@ -154,19 +129,19 @@ struct MacTwoFactorSheet: View {
         }
     }
 
-    private func statusBox(title: String, detail: String, fill: Color, tint: Color) -> some View {
+    private func statusBox(_ status: TwoFactorFeature.Phase.Status) -> some View {
         HStack(alignment: .top, spacing: .space12) {
             IconKit.shield
                 .resizable()
                 .scaledToFit()
                 .frame(width: Metrics.statusIconSize, height: Metrics.statusIconSize)
-                .foregroundStyle(tint)
+                .foregroundStyle(status.tint)
                 .frame(width: Metrics.statusTileSize, height: Metrics.statusTileSize)
-                .background(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous).fill(fill))
+                .background(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous).fill(status.fill))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: .space4) {
-                Text(title).type(.body2(.semibold))
-                Text(detail)
+                Text(status.title).type(.body2(.semibold))
+                Text(status.detail)
                     .type(.body3(.regular), style: .secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -243,7 +218,7 @@ struct MacTwoFactorSheet: View {
                 .buttonStyle(.macDS(.secondary, size: FormSheetMetrics.buttonSize))
                 .keyboardShortcut(.cancelAction)
             Button(L10n.TwoFactor.passwordConfirmButton) { store.send(.passwordPromptConfirmed) }
-                .buttonStyle(.macDS(prompt.action == .turnOff ? .failure : .primary, size: FormSheetMetrics.buttonSize))
+                .buttonStyle(.macDS(prompt.action.confirmStyle, size: FormSheetMetrics.buttonSize))
                 .keyboardShortcut(.defaultAction)
                 .disabled(!store.isPasswordPromptConfirmEnabled || store.isWorking)
         }

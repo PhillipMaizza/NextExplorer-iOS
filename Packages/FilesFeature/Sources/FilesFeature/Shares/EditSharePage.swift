@@ -16,12 +16,12 @@
     /// scrolled to Expires with the calendar open.
     struct EditSharePage: View {
         @Bindable var store: StoreOf<EditShareFeature>
-        @State private var isCalendarShown: Bool
+        @State private var calendar: DisclosureState
         @State private var isShowingPeople = false
 
         init(store: StoreOf<EditShareFeature>) {
             self.store = store
-            _isCalendarShown = State(initialValue: store.isExpired)
+            _calendar = State(initialValue: DisclosureState(isExpanded: store.isExpired))
         }
 
         private var discardBinding: Binding<Bool> {
@@ -41,7 +41,7 @@
                     if store.target == .anyone {
                         passwordSection
                     }
-                    EditShareExpirySection(store: store, isCalendarShown: $isCalendarShown)
+                    EditShareExpirySection(store: store, calendar: $calendar)
                         .id(Constants.expiryAnchor)
                 }
                 .sharedSheetList()
@@ -205,7 +205,7 @@
                     SecureField(
                         L10n.Common.password,
                         text: $store.newPassword.sending(\.newPasswordChanged),
-                        prompt: Text(store.share.hasPassword ? L10n.EditShare.passwordKeepHint : L10n.Common.password)
+                        prompt: Text(store.share.passwordPrompt)
                     )
                     .type(.body2(.regular), style: .primaryOnSurface)
                     .textContentType(.newPassword)

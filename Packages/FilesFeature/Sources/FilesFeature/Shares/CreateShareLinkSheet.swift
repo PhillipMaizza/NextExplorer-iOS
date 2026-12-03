@@ -262,7 +262,7 @@ struct CreateShareLinkSheet: View {
             summaryRow(
                 created.share.audienceIcon,
                 L10n.CreateShare.summarySharedWith,
-                created.share.sharingType == .anyone ? L10n.Shared.anyoneWithLink : recipientNames
+                created.share.sharingType.audienceTitle(people: recipientNames)
             )
             if created.share.hasPassword {
                 summaryRow(IconKit.lock, L10n.Common.password, L10n.CreateShare.summaryPasswordProtected)

@@ -2,6 +2,7 @@ import AuthClient
 import ClientCertificateFeature
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import Foundation
 import Localization
 import NetworkClient
@@ -100,12 +101,17 @@ public struct LoginFormFeature {
     /// The server whose TLS layer refused the app over its client certificate, and whether one was
     /// presented and refused (Manage) or none was installed (Add).
     public struct CertificatePrompt: Equatable, Sendable {
-        public var origin: ClientCertificateOrigin
-        public var isRejected: Bool
+        public enum Kind: Equatable, Sendable, CaseIterable {
+            case missing
+            case rejected
+        }
 
-        public init(origin: ClientCertificateOrigin, isRejected: Bool) {
+        public var origin: ClientCertificateOrigin
+        public var kind: Kind
+
+        public init(origin: ClientCertificateOrigin, kind: Kind) {
             self.origin = origin
-            self.isRejected = isRejected
+            self.kind = kind
         }
     }
 
@@ -131,7 +137,7 @@ public struct LoginFormFeature {
         public var code: String
         public var codeMode: CodeMode
         @ObservationStateIgnored var diagnostics = LoginDiagnostics()
-        public var isPasswordVisible: Bool
+        public var passwordReveal: PasswordReveal
         public var submitPhase: SubmitPhase
         /// The SSO button's lifecycle (idle / authenticating / success). A phase, not a bool
         /// cluster, because it now carries a success beat that drives the accent flood.
@@ -159,7 +165,7 @@ public struct LoginFormFeature {
             password: String = "",
             code: String = "",
             codeMode: CodeMode = .authenticator,
-            isPasswordVisible: Bool = false,
+            passwordReveal: PasswordReveal = .hidden,
             submitPhase: SubmitPhase = .idle,
             oidcPhase: OIDCPhase = .idle,
             errorMessage: String? = nil,
@@ -178,7 +184,7 @@ public struct LoginFormFeature {
             self.password = password
             self.code = code
             self.codeMode = codeMode
-            self.isPasswordVisible = isPasswordVisible
+            self.passwordReveal = passwordReveal
             self.submitPhase = submitPhase
             self.oidcPhase = oidcPhase
             self.errorMessage = errorMessage
@@ -366,7 +372,7 @@ public struct LoginFormFeature {
                 return .none
 
             case .togglePasswordVisibility:
-                state.isPasswordVisible.toggle()
+                state.passwordReveal.toggle()
                 return .none
 
             case .secondFactorBackButtonTapped:
@@ -673,10 +679,10 @@ public struct LoginFormFeature {
     /// client certificate. The same normalization as the connection test, so the certificate is
     /// stored under exactly the host and port the app connects to.
     static func certificatePrompt(for error: AuthClientError, scheme: URLScheme, host: String) -> CertificatePrompt? {
-        let isRejected: Bool
+        let kind: CertificatePrompt.Kind
         switch error {
-        case .clientCertificateRequired: isRejected = false
-        case .clientCertificateRejected: isRejected = true
+        case .clientCertificateRequired: kind = .missing
+        case .clientCertificateRejected: kind = .rejected
         default: return nil
         }
         guard
@@ -685,7 +691,7 @@ public struct LoginFormFeature {
         else {
             return nil
         }
-        return CertificatePrompt(origin: origin, isRejected: isRejected)
+        return CertificatePrompt(origin: origin, kind: kind)
     }
 
     /// Cancels every in flight network/timer effect this feature can have running.

@@ -62,14 +62,12 @@ public struct DSTableColumnTitle: View {
 
 public struct DSTableSortHeader: View {
     private let title: String
-    private let isSorted: Bool
-    private let isAscending: Bool
+    private let indicator: SortIndicator
     private let action: () -> Void
 
-    public init(_ title: String, isSorted: Bool, isAscending: Bool, action: @escaping () -> Void) {
+    public init(_ title: String, indicator: SortIndicator, action: @escaping () -> Void) {
         self.title = title
-        self.isSorted = isSorted
-        self.isAscending = isAscending
+        self.indicator = indicator
         self.action = action
     }
 
@@ -77,19 +75,19 @@ public struct DSTableSortHeader: View {
         Button(action: action) {
             HStack(spacing: .space4) {
                 Text(title)
-                if isSorted {
-                    (isAscending ? IconKit.chevronUp : IconKit.chevronDown)
+                if let icon = indicator.icon {
+                    icon
                         .resizable()
                         .scaledToFit()
                         .frame(width: DSTableMetrics.sortGlyphSize, height: DSTableMetrics.sortGlyphSize)
                 }
             }
             .type(.body3(.semibold))
-            .foregroundStyle(isSorted ? Color.macChromeText : .macChromeSecondary)
+            .foregroundStyle(indicator.foreground)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityAddTraits(isSorted ? .isSelected : [])
+        .accessibilityAddTraits(indicator.isSorted ? .isSelected : [])
     }
 }
 
@@ -208,7 +206,7 @@ public struct DSTableRowButton<Label: View>: View {
 #Preview("Table") {
     VStack(spacing: .zero) {
         DSTableHeader {
-            DSTableSortHeader("Name", isSorted: true, isAscending: true) {}
+            DSTableSortHeader("Name", indicator: .ascending) {}
                 .frame(maxWidth: .infinity, alignment: .leading)
             DSTableColumnTitle("Email")
                 .frame(maxWidth: .infinity, alignment: .leading)

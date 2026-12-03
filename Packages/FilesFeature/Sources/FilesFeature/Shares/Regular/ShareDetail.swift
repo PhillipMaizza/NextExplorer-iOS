@@ -11,7 +11,12 @@ private enum Metrics {
 
 struct ShareDetail: View {
     let store: StoreOf<SharedFeature>
-    let isByMe: Bool
+    let segment: SharedFeature.Segment
+
+    private var isByMe: Bool {
+        segment == .byMe
+    }
+
     let share: Share
     let badge: SharedFeature.ShareBadge?
     let onToast: (DSToastMessage) -> Void
@@ -96,7 +101,7 @@ struct ShareDetail: View {
             }
             ShareStatTile(
                 value: share.createdAt.formatted(Metrics.tileDate),
-                label: isByMe ? L10n.Shared.metaShared : L10n.Shared.metaReceived
+                label: segment.dateLabel
             )
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -105,7 +110,7 @@ struct ShareDetail: View {
     private var people: some View {
         VStack(alignment: .leading, spacing: .space12) {
             InspectorSectionHeader(
-                title: isByMe ? L10n.Shared.metaSharedWith : L10n.Shared.metaSharedBy,
+                title: segment.peopleTitle,
                 count: isByMe && badge?.isAnyone == false ? (badge?.people.count ?? 0) + unnamedCount : nil,
                 actionTitle: canEdit && badge?.isAnyone == false ? L10n.Common.change : nil,
                 action: canEdit && badge?.isAnyone == false
@@ -268,7 +273,7 @@ struct EditPopoverHost<Content: View>: View {
 #Preview("Share detail, by me") {
     ShareDetail(
         store: Store(initialState: sharedPreviewState()) { SharedFeature() },
-        isByMe: true,
+        segment: .byMe,
         share: Share.previewSharedByMe[0],
         badge: nil,
         onToast: { _ in }

@@ -45,7 +45,7 @@ public struct FormSheet<Content: View, Below: View>: View {
     var message: String?
     let confirmTitle: String
     var isConfirmEnabled = true
-    var isWorking = false
+    var phase = FormSheetPhase.editing
     var errorMessage: String?
     /// `nil` hides Cancel, for a sheet whose only way out is its confirm button.
     var cancelTitle: String? = L10n.Common.cancel
@@ -56,7 +56,6 @@ public struct FormSheet<Content: View, Below: View>: View {
     var onDestructive: () -> Void = {}
     var width: CGFloat = Metrics.width
     var layout = FormSheetLayout.columns
-    var isSuccess = false
     let onCancel: () -> Void
     let onConfirm: () -> Void
     @ViewBuilder let content: () -> Content
@@ -67,7 +66,7 @@ public struct FormSheet<Content: View, Below: View>: View {
         message: String? = nil,
         confirmTitle: String,
         isConfirmEnabled: Bool = true,
-        isWorking: Bool = false,
+        phase: FormSheetPhase = .editing,
         errorMessage: String? = nil,
         cancelTitle: String? = L10n.Common.cancel,
         secondaryTitle: String? = nil,
@@ -76,7 +75,6 @@ public struct FormSheet<Content: View, Below: View>: View {
         onDestructive: @escaping () -> Void = {},
         width: CGFloat = FormSheetMetrics.width,
         layout: FormSheetLayout = .columns,
-        isSuccess: Bool = false,
         onCancel: @escaping () -> Void,
         onConfirm: @escaping () -> Void,
         @ViewBuilder content: @escaping () -> Content,
@@ -86,7 +84,7 @@ public struct FormSheet<Content: View, Below: View>: View {
         self.message = message
         self.confirmTitle = confirmTitle
         self.isConfirmEnabled = isConfirmEnabled
-        self.isWorking = isWorking
+        self.phase = phase
         self.errorMessage = errorMessage
         self.cancelTitle = cancelTitle
         self.secondaryTitle = secondaryTitle
@@ -95,7 +93,6 @@ public struct FormSheet<Content: View, Below: View>: View {
         self.onDestructive = onDestructive
         self.width = width
         self.layout = layout
-        self.isSuccess = isSuccess
         self.onCancel = onCancel
         self.onConfirm = onConfirm
         self.content = content
@@ -105,7 +102,7 @@ public struct FormSheet<Content: View, Below: View>: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: Metrics.spacing) {
             HStack(spacing: .space12) {
-                if isSuccess {
+                if phase.isSuccess {
                     IconKit.checkmark
                         .fontWeight(.bold)
                         .foregroundStyle(Color.white)
@@ -116,14 +113,14 @@ public struct FormSheet<Content: View, Below: View>: View {
                 }
                 DialogHeading(title: title, message: message)
             }
-            .animation(DSMotion.pop, value: isSuccess)
+            .animation(DSMotion.pop, value: phase.isSuccess)
             FormSheetFields(layout: layout, content: content)
             below()
             DSFieldError(message: errorMessage, textType: .body2(.regular))
             DialogButtons(
                 confirmTitle: confirmTitle,
                 isConfirmEnabled: isConfirmEnabled,
-                isWorking: isWorking,
+                isWorking: phase.isWorking,
                 cancelTitle: cancelTitle,
                 secondaryTitle: secondaryTitle,
                 onSecondary: onSecondary,
@@ -151,7 +148,7 @@ public extension FormSheet where Below == EmptyView {
         message: String? = nil,
         confirmTitle: String,
         isConfirmEnabled: Bool = true,
-        isWorking: Bool = false,
+        phase: FormSheetPhase = .editing,
         errorMessage: String? = nil,
         cancelTitle: String? = L10n.Common.cancel,
         secondaryTitle: String? = nil,
@@ -160,7 +157,6 @@ public extension FormSheet where Below == EmptyView {
         onDestructive: @escaping () -> Void = {},
         width: CGFloat = FormSheetMetrics.width,
         layout: FormSheetLayout = .columns,
-        isSuccess: Bool = false,
         onCancel: @escaping () -> Void,
         onConfirm: @escaping () -> Void,
         @ViewBuilder content: @escaping () -> Content
@@ -170,7 +166,7 @@ public extension FormSheet where Below == EmptyView {
             message: message,
             confirmTitle: confirmTitle,
             isConfirmEnabled: isConfirmEnabled,
-            isWorking: isWorking,
+            phase: phase,
             errorMessage: errorMessage,
             cancelTitle: cancelTitle,
             secondaryTitle: secondaryTitle,
@@ -179,7 +175,6 @@ public extension FormSheet where Below == EmptyView {
             onDestructive: onDestructive,
             width: width,
             layout: layout,
-            isSuccess: isSuccess,
             onCancel: onCancel,
             onConfirm: onConfirm,
             content: content,

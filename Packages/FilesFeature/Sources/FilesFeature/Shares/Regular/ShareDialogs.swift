@@ -27,7 +27,7 @@ struct CreateShareLinkDialog: View {
             title: L10n.CreateShare.title,
             confirmTitle: L10n.CreateShare.submit,
             isConfirmEnabled: store.isCreateEnabled,
-            isWorking: store.isCreating,
+            phase: FormSheetPhase(isWorking: store.isCreating),
             errorMessage: store.errorMessage ?? store.usersPhase.errorMessage,
             width: ShareFormMetrics.sheetWidth,
             layout: .stacked,
@@ -62,6 +62,7 @@ struct CreateShareLinkDialog: View {
         return FormSheet(
             title: L10n.CreateShare.titleCreated,
             confirmTitle: L10n.Common.done,
+            phase: .succeeded,
             cancelTitle: nil,
             secondaryTitle: onViewShares == nil ? nil : L10n.CreateShare.viewInShared,
             onSecondary: {
@@ -69,7 +70,6 @@ struct CreateShareLinkDialog: View {
                 onViewShares?()
             },
             layout: .stacked,
-            isSuccess: true,
             onCancel: { dismiss() },
             onConfirm: { dismiss() }
         ) {
@@ -114,7 +114,7 @@ struct EditShareDialog: View {
             title: L10n.EditShare.title,
             confirmTitle: L10n.EditShare.save,
             isConfirmEnabled: store.isSaveEnabled,
-            isWorking: store.isSaving,
+            phase: FormSheetPhase(isWorking: store.isSaving),
             errorMessage: store.fieldError?.message ?? store.errorMessage ?? store.usersPhase.errorMessage,
             width: ShareFormMetrics.sheetWidth,
             layout: .stacked,
@@ -135,7 +135,7 @@ struct EditShareDialog: View {
                 onToggleUser: { store.send(.userToggled($0)) },
                 isPasswordOn: $store.isPasswordEnabled.sending(\.wantsPasswordChanged),
                 password: $store.newPassword.sending(\.newPasswordChanged),
-                passwordPrompt: store.share.hasPassword ? L10n.EditShare.passwordKeepHint : L10n.Common.password,
+                passwordPrompt: store.share.passwordPrompt,
                 isExpiryOn: $store.isExpiryEnabled.sending(\.expiryEnabledChanged),
                 expiresAt: $store.expiresAt.sending(\.expiresAtChanged)
             ) {

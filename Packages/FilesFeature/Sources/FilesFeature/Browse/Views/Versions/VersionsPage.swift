@@ -77,7 +77,7 @@
                 VersionRow(
                     title: version.rowTitle,
                     subtitle: version.rowSubtitle,
-                    badge: version.isPinned ? L10n.FileInfo.versionKept : nil
+                    badge: version.keptBadge
                 )
                 if rights.hasVersionActions {
                     Menu {

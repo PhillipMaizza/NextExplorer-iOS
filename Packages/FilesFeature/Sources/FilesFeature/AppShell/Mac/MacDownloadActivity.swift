@@ -5,6 +5,12 @@
     import Localization
     import SwiftUI
 
+    private enum OfflineRunReveal {
+        case hidden
+        case pending
+        case shown
+    }
+
     private enum Metrics {
         static let offlineShowDelay: Duration = .milliseconds(700)
     }
@@ -16,87 +22,77 @@
         let store: StoreOf<MainTabFeature>
         let locale: Locale
 
-        private var queue: DownloadQueueFeature.State {
-            store.downloadQueue
-        }
-
-        private var offline: OfflineDownloadProgress {
-            store.offlineProgress
-        }
-
         private var titles: TransferStatusBars {
             TransferStatusBars(store: store)
         }
 
         var isActive: Bool {
-            queue.isActive || offline.isActive
+            store.downloadQueue.isActive || store.offlineProgress.isActive
         }
 
         var offlineFailure: String? {
-            guard case let .failed(message) = offline.phase else { return nil }
+            guard case let .failed(message) = store.offlineProgress.phase else { return nil }
             return message
         }
 
         var hasFailures: Bool {
-            queue.failedCount > 0 || offlineFailure != nil
+            store.downloadQueue.failedCount > 0 || offlineFailure != nil
         }
 
         var title: String {
-            if queue.isActive {
+            if store.downloadQueue.isActive {
                 return titles.downloadBarTitle
             }
-            return offline.isActive ? titles.offlineBarTitle : failureTitle
+            return store.offlineProgress.isActive ? titles.offlineBarTitle : failureTitle
         }
 
         var failureTitle: String {
-            queue.failedCount > 0 ? TransferFailureText.downloads(queue.failedCount) : offlineFailure ?? ""
+            store.downloadQueue.failedCount > 0
+                ? TransferFailureText.downloads(store.downloadQueue.failedCount)
+                : offlineFailure ?? ""
         }
 
         var fileName: String? {
-            if queue.isActive {
-                return queue.currentJob?.fileName
+            if store.downloadQueue.isActive {
+                return store.downloadQueue.currentJob?.fileName
             }
-            return offline.currentName.isEmpty ? nil : offline.currentName
+            return store.offlineProgress.currentName.isEmpty ? nil : store.offlineProgress.currentName
         }
 
         var fraction: Double? {
-            queue.isActive ? queue.currentJob?.progress : titles.offlineBarProgress
+            store.downloadQueue.isActive ? store.downloadQueue.currentJob?.progress : titles.offlineBarProgress
         }
 
         var timeLeft: String? {
-            if queue.isActive {
-                return DownloadProgressText.timeLeft(queue.currentJob?.estimatedSecondsRemaining, locale: locale)
+            if store.downloadQueue.isActive {
+                return DownloadProgressText.timeLeft(
+                    store.downloadQueue.currentJob?.estimatedSecondsRemaining,
+                    locale: locale
+                )
             }
             return offlineTimeLeft
         }
 
         private var offlineTimeLeft: String? {
-            DownloadProgressText.timeLeft(offline.secondsRemaining(now: .now), locale: locale)
+            DownloadProgressText.timeLeft(store.offlineProgress.secondsRemaining(now: .now), locale: locale)
         }
 
         var offlineRow: TransferQueueRow? {
-            guard offline.phase.shouldShowOfflineBar || offline.phase == .waitingForNetwork else { return nil }
-            let status: TransferQueueRow.Status = switch offline.phase {
-            case let .failed(message): .failed(message)
-            case .downloading: .running(progress: offline.fractionComplete, detail: offlineTimeLeft)
-            case .preparing: .running(progress: nil, detail: nil)
-            case .idle, .completed, .waitingForNetwork: .waiting
-            }
+            guard store.offlineProgress.phase.shouldShowOfflineBar || store.offlineProgress.phase == .waitingForNetwork
+            else { return nil }
             return TransferQueueRow(
                 id: Self.offlineRowID,
                 name: titles.offlineBarTitle,
-                status: status,
-                subtitle: offline.phase == .downloading
-                    ? L10n.Offline.progressCount(offline.currentFileNumber, offline.filesTotal)
-                    : nil
+                status: store.offlineProgress.transferStatus(timeLeft: offlineTimeLeft),
+                subtitle: store.offlineProgress.rowSubtitle
             )
         }
 
         func cancel() {
-            if queue.isActive {
+            if store.downloadQueue.isActive {
                 store.send(.downloadQueue(.cancelAllTapped))
             }
-            if offline.isActive {
+            if store.offlineProgress.isActive {
                 store.send(.offline(.cancelTapped), animation: DSMotion.stateFade)
             }
         }
@@ -109,7 +105,7 @@
         }
 
         func retry() {
-            if queue.failedCount > 0 {
+            if store.downloadQueue.failedCount > 0 {
                 store.send(.downloadQueue(.retryAllFailedTapped))
             }
             if offlineFailure != nil {
@@ -118,7 +114,10 @@
         }
 
         func cancelOfflineRow() {
-            store.send(.offline(offline.isActive ? .cancelTapped : .dismissStatusTapped), animation: DSMotion.listDiff)
+            store.send(
+                .offline(store.offlineProgress.isActive ? .cancelTapped : .dismissStatusTapped),
+                animation: DSMotion.listDiff
+            )
         }
 
         func retryOfflineRow() {
@@ -126,12 +125,11 @@
         }
 
         var offlineSummary: TransferQueueSummary {
-            let done = switch offline.phase {
-            case .downloading: L10n.Offline.progressCount(offline.currentFileNumber, offline.filesTotal)
-            case .preparing: L10n.Offline.preparing
-            case .idle, .completed, .waitingForNetwork, .failed: ""
-            }
-            return TransferQueueSummary(done: done, failure: offlineFailure, timeLeft: offlineTimeLeft)
+            TransferQueueSummary(
+                done: store.offlineProgress.summaryText,
+                failure: offlineFailure,
+                timeLeft: offlineTimeLeft
+            )
         }
 
         func showAll() {
@@ -139,11 +137,11 @@
         }
 
         func notification(onShowAll: @escaping () -> Void) -> DSToastMessage? {
-            guard isActive, !queue.isSheetPresented else { return nil }
+            guard isActive, !store.downloadQueue.isSheetPresented else { return nil }
             return .transfer(
                 title,
                 id: TransferQueue.downloads.rawValue,
-                icon: IconKit.downloadFill,
+                icon: TransferQueue.downloads.icon,
                 fraction: fraction,
                 fileName: fileName,
                 timeLeft: timeLeft,
@@ -153,7 +151,7 @@
                     onShowAll()
                     showAll()
                 },
-                cancelTitle: L10n.DownloadQueue.cancelAll,
+                cancelTitle: TransferQueue.downloads.cancelTitle,
                 cancel: cancel
             )
         }
@@ -171,12 +169,12 @@
     private struct MacDownloadActivityVisibility: ViewModifier {
         let store: StoreOf<MainTabFeature>
         @Binding var isVisible: Bool
-        @State private var isOfflineRunShown = false
+        @State private var offlineRunReveal = OfflineRunReveal.hidden
 
         private var isOfflineVisible: Bool {
             switch store.offlineProgress.phase {
             case .failed: true
-            case .preparing, .downloading: isOfflineRunShown
+            case .preparing, .downloading: offlineRunReveal == .shown
             case .idle, .completed, .waitingForNetwork: false
             }
         }
@@ -190,12 +188,13 @@
                 .onChange(of: shouldShow, initial: true) { _, visible in isVisible = visible }
                 .task(id: store.offlineProgress.isActive) {
                     guard store.offlineProgress.isActive else {
-                        isOfflineRunShown = false
+                        offlineRunReveal = .hidden
                         return
                     }
+                    offlineRunReveal = .pending
                     try? await Task.sleep(for: Metrics.offlineShowDelay)
                     guard !Task.isCancelled, store.offlineProgress.isActive else { return }
-                    isOfflineRunShown = true
+                    offlineRunReveal = .shown
                 }
         }
     }

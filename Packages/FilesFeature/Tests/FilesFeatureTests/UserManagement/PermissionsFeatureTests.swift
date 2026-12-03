@@ -243,8 +243,8 @@ struct PermissionsFeatureTests {
             $0.grid[.others] = [.read, .write, .execute]
             $0.numericDraft = "757"
         }
-        await store.send(.applyModeTapped) { $0.isSavingMode = true }
-        await store.receive(\.modeResponse.success) { $0.isSavingMode = false }
+        await store.send(.applyModeTapped) { $0.saveStep = .savingMode }
+        await store.receive(\.modeResponse.success) { $0.saveStep = .idle }
         await store.receive(\.onAppear) { $0.phase = .loading }
         await store.receive(\.permissionsResponse.success) {
             $0.phase = .loaded
@@ -276,8 +276,8 @@ struct PermissionsFeatureTests {
             $0.grid[.others] = [.read]
             $0.numericDraft = "644"
         }
-        await store.send(.applyModeTapped) { $0.isSavingMode = true }
-        await store.receive(\.modeResponse.success) { $0.isSavingMode = false }
+        await store.send(.applyModeTapped) { $0.saveStep = .savingMode }
+        await store.receive(\.modeResponse.success) { $0.saveStep = .idle }
         await store.receive(\.onAppear) { $0.phase = .loading }
         await store.receive(\.permissionsResponse.success) {
             $0.phase = .loaded
@@ -297,14 +297,10 @@ struct PermissionsFeatureTests {
         state.ownerDraft = TestUser.alice
         let store = makeStore(state, fetch: { [self] in permissions() }, chmod: {}, chown: {})
 
-        await store.send(.saveTapped) { $0.shouldApplyOwnershipAfterMode = true }
-        await store.receive(\.applyModeTapped) { $0.isSavingMode = true }
-        await store.receive(\.modeResponse.success) {
-            $0.isSavingMode = false
-            $0.shouldApplyOwnershipAfterMode = false
-        }
-        await store.receive(\.applyOwnershipTapped) { $0.isSavingOwnership = true }
-        await store.receive(\.ownershipResponse.success) { $0.isSavingOwnership = false }
+        await store.send(.saveTapped) { $0.saveStep = .savingModeThenOwnership }
+        await store.receive(\.modeResponse.success) { $0.saveStep = .idle }
+        await store.receive(\.applyOwnershipTapped) { $0.saveStep = .savingOwnership }
+        await store.receive(\.ownershipResponse.success) { $0.saveStep = .idle }
         await store.receive(\.onAppear) { $0.phase = .loading }
         await store.receive(\.permissionsResponse.success) {
             $0.phase = .loaded
@@ -328,7 +324,7 @@ struct PermissionsFeatureTests {
     func applyModeIsIgnoredWhileASaveIsRunning() async {
         var state = loadedState(permissions())
         state.grid[.owner] = [.read]
-        state.isSavingMode = true
+        state.saveStep = .savingMode
         let store = makeStore(state, chmod: {})
 
         await store.send(.applyModeTapped)
@@ -343,9 +339,9 @@ struct PermissionsFeatureTests {
             $0.grid[.owner] = [.read, .execute]
             $0.numericDraft = "555"
         }
-        await store.send(.applyModeTapped) { $0.isSavingMode = true }
+        await store.send(.applyModeTapped) { $0.saveStep = .savingMode }
         await store.receive(\.modeResponse.failure) {
-            $0.isSavingMode = false
+            $0.saveStep = .idle
             $0.actionError = L10n.Error.server(403)
         }
         #expect(store.state.grid[.owner] == [.read, .execute])
@@ -360,9 +356,8 @@ struct PermissionsFeatureTests {
             $0.grid[.group] = [.read]
             $0.numericDraft = "745"
         }
-        await store.send(.saveTapped)
-        await store.receive(\.applyModeTapped) { $0.isSavingMode = true }
-        await store.receive(\.modeResponse.success) { $0.isSavingMode = false }
+        await store.send(.saveTapped) { $0.saveStep = .savingMode }
+        await store.receive(\.modeResponse.success) { $0.saveStep = .idle }
         await store.receive(\.onAppear) { $0.phase = .loading }
         await store.receive(\.permissionsResponse.success) {
             $0.phase = .loaded
@@ -397,8 +392,8 @@ struct PermissionsFeatureTests {
         state.groupDraft = testCase.group
         let store = makeStore(state, fetch: { permissions() }, chown: {})
 
-        await store.send(.applyOwnershipTapped) { $0.isSavingOwnership = true }
-        await store.receive(\.ownershipResponse.success) { $0.isSavingOwnership = false }
+        await store.send(.applyOwnershipTapped) { $0.saveStep = .savingOwnership }
+        await store.receive(\.ownershipResponse.success) { $0.saveStep = .idle }
         await store.receive(\.onAppear) { $0.phase = .loading }
         await store.receive(\.permissionsResponse.success) {
             $0.phase = .loaded
@@ -434,11 +429,37 @@ struct PermissionsFeatureTests {
         state.ownerDraft = "root"
         let store = makeStore(state, chown: { throw FilesClientError.serverMessage(statusCode: 403, message: message) })
 
-        await store.send(.applyOwnershipTapped) { $0.isSavingOwnership = true }
+        await store.send(.applyOwnershipTapped) { $0.saveStep = .savingOwnership }
         await store.receive(\.ownershipResponse.failure) {
-            $0.isSavingOwnership = false
+            $0.saveStep = .idle
             $0.actionError = message
         }
         #expect(store.state.ownerDraft == "root")
+    }
+
+    struct SaveStepExpectation: Sendable {
+        let step: PermissionsFeature.SaveStep
+        let isSavingMode: Bool
+        let isSavingOwnership: Bool
+        let isBusy: Bool
+    }
+
+    nonisolated static let saveStepExpectations = [
+        SaveStepExpectation(step: .idle, isSavingMode: false, isSavingOwnership: false, isBusy: false),
+        SaveStepExpectation(step: .savingMode, isSavingMode: true, isSavingOwnership: false, isBusy: true),
+        SaveStepExpectation(step: .savingModeThenOwnership, isSavingMode: true, isSavingOwnership: false, isBusy: true),
+        SaveStepExpectation(step: .savingOwnership, isSavingMode: false, isSavingOwnership: true, isBusy: true),
+    ]
+
+    @Test
+    func everySaveStepIsCovered() {
+        #expect(Self.saveStepExpectations.map(\.step) == PermissionsFeature.SaveStep.allCases)
+    }
+
+    @Test(arguments: saveStepExpectations)
+    func saveStepReportsWhatIsRunning(expectation: SaveStepExpectation) {
+        #expect(expectation.step.isSavingMode == expectation.isSavingMode)
+        #expect(expectation.step.isSavingOwnership == expectation.isSavingOwnership)
+        #expect(expectation.step.isBusy == expectation.isBusy)
     }
 }

@@ -53,7 +53,7 @@ struct ClientCertificateFeatureTests {
         }
 
         await store.send(.chooseFileTapped) {
-            $0.isFileImporterPresented = true
+            $0.presentation = .fileImporter
         }
         await store.send(.fileLoaded(file)) {
             $0.pendingFile = file
@@ -152,6 +152,21 @@ struct ClientCertificateFeatureTests {
         await store.send(.installTapped)
     }
 
+    @Test("Dismissing the file importer leaves a pending removal confirmation alone")
+    func importerDismissalKeepsConfirmation() async {
+        let store = TestStore(
+            initialState: ClientCertificateFeature.State(
+                origin: origin,
+                status: .installed(summary),
+                presentation: .removalConfirmation
+            )
+        ) {
+            ClientCertificateFeature()
+        }
+
+        await store.send(.fileImporterPresentationChanged(false))
+    }
+
     @Test("Removing asks first, then clears the certificate")
     func removeFlow() async {
         let removed = LockIsolated<ClientCertificateOrigin?>(nil)
@@ -164,16 +179,16 @@ struct ClientCertificateFeatureTests {
         }
 
         await store.send(.removeTapped) {
-            $0.isConfirmingRemoval = true
+            $0.presentation = .removalConfirmation
         }
         await store.send(.removeCancelled) {
-            $0.isConfirmingRemoval = false
+            $0.presentation = nil
         }
         await store.send(.removeTapped) {
-            $0.isConfirmingRemoval = true
+            $0.presentation = .removalConfirmation
         }
         await store.send(.removeConfirmed) {
-            $0.isConfirmingRemoval = false
+            $0.presentation = nil
         }
         await store.receive(\.removeFinished) {
             $0.status = .empty
@@ -188,7 +203,7 @@ struct ClientCertificateFeatureTests {
             initialState: ClientCertificateFeature.State(
                 origin: origin,
                 status: .installed(summary),
-                isConfirmingRemoval: true
+                presentation: .removalConfirmation
             )
         ) {
             ClientCertificateFeature()
@@ -198,7 +213,7 @@ struct ClientCertificateFeatureTests {
         }
 
         await store.send(.removeConfirmed) {
-            $0.isConfirmingRemoval = false
+            $0.presentation = nil
         }
         await store.receive(\.removeFinished) {
             $0.importPhase = .failed(.removal)

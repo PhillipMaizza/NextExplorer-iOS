@@ -117,7 +117,7 @@ struct VersionedFilesView: View {
                         Text(VersionedFileWords.zone(file.zone)).type(.body3(.regular), style: .secondary)
                         Text(VersionedFileWords.state(file.state)).type(
                             .body3(.semibold),
-                            style: stateStyle(file.state)
+                            style: file.state.textStyle
                         )
                         Text(L10n.VersionedFiles.rowSummary(file.versions, TrashSettingsView.bytes(file.bytes)))
                             .type(.body3(.regular), style: .tertiary)
@@ -202,14 +202,6 @@ struct VersionedFilesView: View {
     }
 
     // MARK: Words
-
-    private func stateStyle(_ state: VersionedFileState) -> Typography.TextStyle {
-        switch state {
-        case .live: .secondary
-        case .trashed: .secondary
-        case .orphaned: .error
-        }
-    }
 
     private func versionTitle(_ version: FileVersion) -> String {
         "\(version.modifiedAt.formatted(date: .abbreviated, time: .shortened)) · \(TrashSettingsView.bytes(Int(version.size)))"

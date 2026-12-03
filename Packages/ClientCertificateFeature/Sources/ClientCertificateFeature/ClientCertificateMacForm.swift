@@ -19,7 +19,7 @@
                 message: L10n.ClientCertificate.intro,
                 confirmTitle: confirmTitle,
                 isConfirmEnabled: store.pendingFile == nil ? store.status != .loading : store.canInstall,
-                isWorking: store.isImporting,
+                phase: FormSheetPhase(isWorking: store.isImporting),
                 errorMessage: store.failure.map(\.message),
                 cancelTitle: L10n.Common.close,
                 destructiveTitle: store.pendingFile == nil && store.installedSummary != nil

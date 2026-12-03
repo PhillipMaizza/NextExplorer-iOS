@@ -6,12 +6,12 @@ import SwiftUI
 /// Offered on the server page after the server refused the handshake over its client
 /// certificate: opens the certificate sheet for that exact server.
 struct LoginCertificateButton: View {
-    let isRejected: Bool
+    let kind: LoginFormFeature.CertificatePrompt.Kind
     let action: () -> Void
 
     var body: some View {
         DSButton(
-            isRejected ? L10n.Login.manageClientCertificate : L10n.Login.addClientCertificate,
+            kind.title,
             icon: IconKit.accessRules,
             style: .outline,
             action: action
@@ -21,11 +21,11 @@ struct LoginCertificateButton: View {
 }
 
 #Preview("Required") {
-    LoginCertificateButton(isRejected: false, action: {})
+    LoginCertificateButton(kind: .missing, action: {})
         .padding(.space24)
 }
 
 #Preview("Rejected") {
-    LoginCertificateButton(isRejected: true, action: {})
+    LoginCertificateButton(kind: .rejected, action: {})
         .padding(.space24)
 }

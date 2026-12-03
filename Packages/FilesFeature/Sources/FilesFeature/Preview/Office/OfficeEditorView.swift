@@ -13,26 +13,13 @@ struct OfficeEditorView: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.scenePhase) private var scenePhase
 
-    private var status: String? {
-        guard store.launch != nil else { return nil }
-        if store.isViewOnly {
-            return L10n.OfficeEditor.viewOnly
-        }
-        switch store.saveState {
-        case .saved:
-            return L10n.OfficeEditor.saved
-        case .saving:
-            return L10n.OfficeEditor.saving
-        }
-    }
-
     var body: some View {
         NavigationStack {
             content
                 .backgroundGradient()
                 .previewChrome(
                     title: store.item.name,
-                    subtitle: status,
+                    subtitle: store.statusSubtitle,
                     systemShare: .remote(store.item, serverURL: store.serverURL),
                     onShareLink: onShareLink,
                     onDownload: onDownload,

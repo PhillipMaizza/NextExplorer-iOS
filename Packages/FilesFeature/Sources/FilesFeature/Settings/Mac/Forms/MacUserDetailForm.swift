@@ -248,8 +248,8 @@ struct MacUserDetailForm: View {
         } control: {
             HStack(spacing: .space8) {
                 DSChip(
-                    text: volume.accessMode == .readonly ? L10n.AccessMode.readonly : L10n.AccessMode.readwrite,
-                    tone: volume.accessMode == .readonly ? .gray : .green
+                    text: volume.accessMode.title,
+                    tone: volume.accessMode.chipTone
                 )
                 Button(L10n.Common.edit) { store.send(.editVolumeTapped(volume)) }
                     .buttonStyle(.macDS(.secondary, size: .small))

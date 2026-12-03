@@ -47,15 +47,19 @@ extension DSButtonStyle {
         switch self {
         case .primary: .onAccent
         case .success, .failure, .inverted: .white
-        case .outline: isDestructive ? .negativeText : tone.outlineColor ?? .macChromeText
-        case .secondary, .ghost: isDestructive ? .negativeText : .macChromeText
-        case .tertiary: isDestructive ? .negativeText : .accentText
+        case .outline: Self.destructive(isDestructive, else: tone.outlineColor ?? .macChromeText)
+        case .secondary, .ghost: Self.destructive(isDestructive, else: .macChromeText)
+        case .tertiary: Self.destructive(isDestructive, else: .accentText)
         }
     }
 
     func macBorder(isDestructive: Bool, tone: ButtonTone) -> Color {
         guard self == .outline else { return .clear }
-        return isDestructive ? .negativeText : tone.outlineColor ?? .macChromeDisabled
+        return Self.destructive(isDestructive, else: tone.outlineColor ?? .macChromeDisabled)
+    }
+
+    private static func destructive(_ isDestructive: Bool, else color: Color) -> Color {
+        isDestructive ? .negativeText : color
     }
 }
 

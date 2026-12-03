@@ -25,9 +25,9 @@ struct BrowseEmptyFolderActions: View {
         #if os(macOS)
             if let guide = store.rootEmptyGuide {
                 Color.clear.macEmptyGuide(guide)
-            } else if canUpload, !store.isSelecting {
+            } else if store.canUploadHere, !store.isSelecting {
                 MacBrowseDropZone(
-                    canCreateFolder: canCreateFolder,
+                    canCreateFolder: store.createAvailability.canCreateFolder,
                     onCreateFolder: { store.send(.newFolderTapped) },
                     onUpload: { isFilesPickerPresented = true }
                 )
@@ -85,24 +85,14 @@ struct BrowseEmptyFolderActions: View {
         }
     }
 
-    private var canUpload: Bool {
-        store.canUploadHere
-    }
-
-    private var canCreateFolder: Bool {
+    private var showsPaste: Bool {
         store.createAvailability.canCreateFolder
     }
 
-    private var canCreateFile: Bool {
-        store.createAvailability.canCreateFile
-    }
-
-    private var showsPaste: Bool {
-        canCreateFolder
-    }
-
     private var hasAnyAction: Bool {
-        !store.isSelecting && (canUpload || canCreateFolder || canCreateFile)
+        !store
+            .isSelecting &&
+            (store.canUploadHere || store.createAvailability.canCreateFolder || store.createAvailability.canCreateFile)
     }
 
     private var isCompact: Bool {
@@ -138,7 +128,7 @@ struct BrowseEmptyFolderActions: View {
     }
 
     private var dropHint: String? {
-        guard canUpload else { return nil }
+        guard store.canUploadHere else { return nil }
         #if os(iOS)
             return isCompact ? nil : L10n.EmptyState.dropHintFiles
         #else
@@ -170,7 +160,7 @@ struct BrowseEmptyFolderActions: View {
             columns: Array(repeating: GridItem(.flexible(), spacing: .space8), count: columnCount),
             spacing: .space8
         ) {
-            if canUpload {
+            if store.canUploadHere {
                 uploadMenu {
                     EmptyFolderTile(title: L10n.Uploads.menuTitle, icon: IconKit.upload, shortcut: nil)
                 }
@@ -191,7 +181,7 @@ struct BrowseEmptyFolderActions: View {
 
     private var compactActions: some View {
         VStack(spacing: .space12) {
-            if canUpload {
+            if store.canUploadHere {
                 uploadMenu { EmptyFolderUploadLabel() }
             }
             DSFlowLayout(horizontalSpacing: .space8, verticalSpacing: .space8, isRowCentered: true) {
@@ -208,7 +198,7 @@ struct BrowseEmptyFolderActions: View {
 
     private var createActions: [EmptyFolderAction] {
         var actions: [EmptyFolderAction] = []
-        if canCreateFolder {
+        if store.createAvailability.canCreateFolder {
             actions.append(EmptyFolderAction(
                 title: L10n.Browse.actionNewFolder,
                 icon: IconKit.newFolder,
@@ -216,7 +206,7 @@ struct BrowseEmptyFolderActions: View {
                 perform: { store.send(.newFolderTapped) }
             ))
         }
-        if canCreateFile {
+        if store.createAvailability.canCreateFile {
             actions.append(EmptyFolderAction(
                 title: L10n.Browse.actionNewFile,
                 icon: IconKit.newFile,

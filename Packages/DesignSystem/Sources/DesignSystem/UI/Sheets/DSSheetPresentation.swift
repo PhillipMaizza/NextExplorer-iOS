@@ -120,23 +120,33 @@ private struct DSItemSheetModifier<Item: Identifiable, SheetContent: View>: View
 /// The cover is presented and removed without the system slide (which would drag the dim along);
 /// the card animates itself in on appear and out before the cover goes.
 private struct DSCardSheetState {
-    var isCoverPresented = false
-    var isCardShown = false
+    enum Phase {
+        case hidden
+        case covered
+        case shown
+    }
+
+    var phase = Phase.hidden
+
+    var isCardShown: Bool {
+        get { phase == .shown }
+        set { phase = newValue ? .shown : (phase == .hidden ? .hidden : .covered) }
+    }
 
     @MainActor
     static func update(_ state: Binding<DSCardSheetState>, presented: Bool) {
         if presented {
-            if state.wrappedValue.isCoverPresented {
-                withAnimation(Constants.presentAnimation) { state.wrappedValue.isCardShown = true }
+            if state.wrappedValue.phase != .hidden {
+                withAnimation(Constants.presentAnimation) { state.wrappedValue.phase = .shown }
             } else {
-                withoutAnimation { state.wrappedValue.isCoverPresented = true }
+                withoutAnimation { state.wrappedValue.phase = .covered }
             }
-        } else if state.wrappedValue.isCoverPresented {
+        } else if state.wrappedValue.phase != .hidden {
             withAnimation(Constants.dismissAnimation) {
-                state.wrappedValue.isCardShown = false
+                state.wrappedValue.phase = .covered
             } completion: {
-                guard !state.wrappedValue.isCardShown else { return }
-                withoutAnimation { state.wrappedValue.isCoverPresented = false }
+                guard state.wrappedValue.phase != .shown else { return }
+                withoutAnimation { state.wrappedValue.phase = .hidden }
             }
         }
     }
@@ -155,11 +165,14 @@ private extension Binding where Value == DSCardSheetState {
     /// a closure, since the setter is `@Sendable` and a binding is safe to capture there.
     func coverBinding(mirroringTo caller: Binding<Bool>) -> Binding<Bool> {
         Binding<Bool>(
-            get: { wrappedValue.isCoverPresented },
+            get: { wrappedValue.phase != .hidden },
             set: { isPresented in
-                wrappedValue.isCoverPresented = isPresented
-                if !isPresented {
-                    wrappedValue.isCardShown = false
+                if isPresented {
+                    if wrappedValue.phase == .hidden {
+                        wrappedValue.phase = .covered
+                    }
+                } else {
+                    wrappedValue.phase = .hidden
                     caller.wrappedValue = false
                 }
             }

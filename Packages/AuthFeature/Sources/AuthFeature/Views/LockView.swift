@@ -97,14 +97,6 @@ public struct LockView: View {
             )
         }
     #endif
-
-    static func message(for problem: LockFeature.Problem, account: AccountSummary) -> String {
-        switch problem {
-        case let .signInFailed(error): LoginFormFeature.message(for: error)
-        case .otherAccount: L10n.Lock.otherAccount(account.displayName)
-        case .signOutFailed: L10n.Settings.accountChangeFailed
-        }
-    }
 }
 
 #Preview("SSO account") {

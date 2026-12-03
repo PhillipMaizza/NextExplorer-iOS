@@ -45,10 +45,10 @@ struct ShareAudienceRow: View {
     let target: ShareTarget
     let recipients: [User]
 
-    @State private var isShowingAll = false
+    @State private var disclosure = DisclosureState.collapsed
 
     private var hiddenCount: Int {
-        isShowingAll ? .zero : max(recipients.count - Metrics.collapsedLimit, .zero)
+        disclosure.isExpanded ? .zero : max(recipients.count - Metrics.collapsedLimit, .zero)
     }
 
     var body: some View {
@@ -67,7 +67,7 @@ struct ShareAudienceRow: View {
                 RowBubble(icon: target.icon)
                 RowText(
                     title: target.title,
-                    detail: target == .anyone ? L10n.Shared.noAccountNeeded : L10n.CreateShare.summarySpecificPeople
+                    detail: target.createdDetail
                 )
             }
             .padding(.horizontal, .space16)
@@ -78,13 +78,13 @@ struct ShareAudienceRow: View {
 
     private var toggle: some View {
         Button {
-            withAnimation(DSMotion.controlMorph) { isShowingAll.toggle() }
+            withAnimation(DSMotion.controlMorph) { disclosure.toggle() }
         } label: {
             HStack(spacing: .space4) {
                 if hiddenCount > 0 {
                     Text(L10n.Shared.moreRecipients(hiddenCount)).type(.body3(.semibold))
                 }
-                Text(isShowingAll ? L10n.Shared.showLess : L10n.Shared.showMore)
+                Text(disclosure.toggleTitle)
                     .type(.body3(.regular), style: .secondary)
             }
             .padding(.horizontal, .space12)
@@ -115,24 +115,20 @@ struct ShareDirectLinkRow: View {
     let link: URL
     @Binding var mode: DirectLinkMode
 
-    private var choices: [DirectLinkChoice] {
-        share.directLinkChoices
-    }
-
     var body: some View {
-        if let choice = choices.first(where: { $0.mode == mode }) ?? choices.first {
+        if let choice = share.directLinkChoices.first(where: { $0.mode == mode }) ?? share.directLinkChoices.first {
             VStack(alignment: .leading, spacing: .space8) {
-                if choices.count > 1 {
+                if share.directLinkChoices.count > 1 {
                     SegmentedPicker(
                         L10n.CreateShare.directLinkMode,
-                        options: choices,
+                        options: share.directLinkChoices,
                         selection: Binding(get: { choice }, set: { mode = $0.mode }),
                         isFullWidth: true,
                         label: \.title
                     )
                 }
                 ZStack {
-                    CopyBox(link.absoluteString, icon: share.isDirectory ? IconKit.folder : IconKit.document)
+                    CopyBox(link.absoluteString, icon: share.outlineIcon)
                         .id(link)
                         .transition(.opacity)
                 }

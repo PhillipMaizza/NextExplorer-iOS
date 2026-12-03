@@ -48,6 +48,13 @@ public enum FieldSize: Sendable {
         }
     }
 
+    var verticalPadding: CGFloat {
+        switch self {
+        case .flexible: .space4
+        case .regular, .compact, .touch: .zero
+        }
+    }
+
     static var stackedDialog: FieldSize {
         #if os(iOS)
             .touch
@@ -65,7 +72,7 @@ public extension View {
     func macFieldChrome(isFocused: Bool, isInvalid: Bool = false, size: FieldSize = .regular) -> some View {
         let ring = isInvalid ? Color.negative : Color.accentText
         return tint(Color.accent)
-            .padding(.vertical, size == .flexible ? .space4 : .zero)
+            .padding(.vertical, size.verticalPadding)
             .macMinHeight(points: size.height?.points ?? .zero)
             .background(Constants.shape.fill(Color.macField))
             .background(

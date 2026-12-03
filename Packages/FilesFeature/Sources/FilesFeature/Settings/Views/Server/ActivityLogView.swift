@@ -100,7 +100,7 @@ struct ActivityLogView: View {
         Card(L10n.ActivityLog.filterOutcome) {
             ChoiceRowList(
                 items: [ActivityOutcome?.none, .some(.ok), .some(.refused)],
-                title: outcomeTitle,
+                title: \.filterTitle,
                 isSelected: { store.filter.outcome == $0 },
                 edges: .both,
                 onSelect: { store.send(.outcomeFilterChanged($0)) }
@@ -179,14 +179,6 @@ struct ActivityLogView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.vertical, ServerSettingsMetrics.choiceRowVerticalPadding)
-    }
-
-    private func outcomeTitle(_ outcome: ActivityOutcome?) -> String {
-        switch outcome {
-        case .none: L10n.ActivityLog.anyOutcome
-        case .ok: L10n.ActivityLog.outcomeOk
-        case .refused: L10n.ActivityLog.outcomeRefused
-        }
     }
 
     private var clearButton: some View {

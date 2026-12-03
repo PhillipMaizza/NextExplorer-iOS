@@ -13,7 +13,7 @@ struct MacAPITokenCreateSheet: View {
             title: L10n.ApiTokens.formTitle,
             confirmTitle: L10n.ApiTokens.createSubmit,
             isConfirmEnabled: store.isCreateEnabled,
-            isWorking: store.isWorking,
+            phase: FormSheetPhase(isWorking: store.isWorking),
             errorMessage: store.errorMessage,
             onCancel: { store.send(.createCancelled) },
             onConfirm: { store.send(.createSubmitted) }
@@ -68,7 +68,7 @@ struct MacAPITokenRenameSheet: View {
             title: L10n.ApiTokens.renameTitle,
             confirmTitle: L10n.ApiTokens.renameSave,
             isConfirmEnabled: store.isRenameEnabled,
-            isWorking: store.isWorking,
+            phase: FormSheetPhase(isWorking: store.isWorking),
             errorMessage: store.errorMessage,
             onCancel: { store.send(.renameCancelled) },
             onConfirm: { store.send(.renameSubmitted) }

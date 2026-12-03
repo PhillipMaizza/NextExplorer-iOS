@@ -29,7 +29,7 @@
         let close: () -> Void
         @Environment(\.openSettings) private var openSettings
         @AppStorage(AppStorageKeys.macSettingsPane) private var settingsPane = SettingsCategory.appearance
-        @State private var addMenuPhase = AddAccountMenuPhase.closed
+        @State private var addMenuPhase = DisclosureState.collapsed
 
         var body: some View {
             VStack(alignment: .leading, spacing: .zero) {
@@ -39,10 +39,10 @@
                     separator
                     accounts
                 }
-                .onHoverEnter { addMenuPhase = .closed }
-                MacAccountAddRow(menu: addMenuPhase) { addMenuPhase = .open }
+                .onHoverEnter { addMenuPhase = .collapsed }
+                MacAccountAddRow(menu: addMenuPhase) { addMenuPhase = .expanded }
                     .overlay(alignment: .bottomLeading) {
-                        if addMenuPhase == .open {
+                        if addMenuPhase.isExpanded {
                             addMenu
                                 .offset(x: Metrics.width - .space8 + Metrics.submenuGap)
                                 .transition(.opacity)
@@ -54,7 +54,7 @@
                         run { store.send(.signOutButtonTapped) }
                     }
                 }
-                .onHoverEnter { addMenuPhase = .closed }
+                .onHoverEnter { addMenuPhase = .collapsed }
             }
             .padding(.space8)
             .frame(width: Metrics.width)
@@ -258,13 +258,13 @@
                 ? L10n.Settings.accountActiveLabel(account.displayName, account.serverHost)
                 : L10n.Common.pair(account.displayName, account.serverHost))
                 .accessibilityAddTraits(account.isActive ? .isSelected : [])
-                .accessibilityValue(account.isAdmin ? L10n.UserManagement.badgeAdmin : "")
+                .accessibilityValue(account.adminBadgeValue)
                 .accessibilityAction(named: L10n.Settings.accountSignOut, onRemove)
         }
     }
 
     private struct MacAccountAddRow: View {
-        let menu: AddAccountMenuPhase
+        let menu: DisclosureState
         let action: () -> Void
 
         var body: some View {
@@ -295,7 +295,7 @@
                 }
                 .padding(.horizontal, .space12)
                 .frame(maxWidth: .infinity, minHeight: Metrics.accountRowHeight)
-                .background(MacAccountRowFill(isShown: menu == .open))
+                .background(MacAccountRowFill(isShown: menu.isExpanded))
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)

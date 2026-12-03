@@ -102,15 +102,12 @@ struct TransferStatusBars: View {
 
     /// The file an offline run is fetching, or that it is still working out what to fetch.
     var offlineBarTitle: String {
-        let progress = store.offlineProgress
-        return progress.phase == .downloading && !progress.currentName.isEmpty
-            ? L10n.Offline.downloadingName(progress.currentName)
-            : L10n.Offline.preparing
+        store.offlineProgress.barTitle
     }
 
     /// `nil` while the run prepares, so the bar shows an indeterminate progress.
     var offlineBarProgress: Double? {
-        store.offlineProgress.phase == .downloading ? store.offlineProgress.fractionComplete : nil
+        store.offlineProgress.barProgress
     }
 
     var downloadBarTitle: String {
