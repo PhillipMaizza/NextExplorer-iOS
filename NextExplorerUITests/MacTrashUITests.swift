@@ -25,6 +25,7 @@
             openContextMenu(on: trashed, in: app, until: restore)
             restore.click()
             XCTAssertTrue(trashed.waitToVanish(), "The restored file should leave the trash")
+            XCTAssertTrue(app.labeledButton(L10n.Trash.emptyTrash).isEnabled(), "The restore finishes")
 
             let confirm = app.buttons[AccessibilityIdentifiers.Alert.confirm].firstMatch
             let budget = text(UITestFixture.TrashEntry.oldBudget.name, in: app)

@@ -85,10 +85,19 @@
             }
         }
 
+        func contextMenuPanels(in app: XCUIApplication) -> XCUIElementQuery {
+            app.children(matching: .any).matching(identifier: AccessibilityIdentifiers.ContextMenu.panel)
+        }
+
         func contextMenuItems(_ title: String, in app: XCUIApplication) -> XCUIElementQuery {
-            app.windows.matching(identifier: AccessibilityIdentifiers.ContextMenu.panel)
+            contextMenuPanels(in: app)
                 .descendants(matching: .any)
-                .matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", title, "\(title),"))
+                .matching(NSPredicate(
+                    format: "label == %@ OR label BEGINSWITH %@ OR value == %@",
+                    title,
+                    "\(title),",
+                    title
+                ))
         }
 
         func contextMenuItem(_ title: String, in app: XCUIApplication) -> XCUIElement {

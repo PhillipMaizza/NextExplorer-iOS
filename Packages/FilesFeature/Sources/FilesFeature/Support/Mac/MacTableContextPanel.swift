@@ -12,14 +12,13 @@
         var ignoredIDs: Set<ID> = []
         @ViewBuilder let menu: (Set<ID>) -> Menu
 
-        @Environment(\.self) private var environment
-
         func body(content: Content) -> some View {
             content
                 .background {
-                    MacTableRightClickCatcher { row, point, window, onClose in
+                    MacTableRightClickCatcher { click in
+                        guard click.environment.isEnabled else { return }
                         let ids: Set<ID>
-                        if let row {
+                        if let row = click.row {
                             guard let id = row as? ID, !ignoredIDs.contains(id) else { return }
                             ids = selection.contains(id) ? selection : [id]
                         } else {
@@ -27,10 +26,10 @@
                         }
                         MacContextMenuPresenter.shared.show(
                             MacContextMenuPanel { menu(ids) },
-                            environment: environment,
-                            at: point,
-                            in: window,
-                            onClose: onClose
+                            environment: click.environment,
+                            at: click.point,
+                            in: click.window,
+                            onClose: click.onClose
                         )
                     }
                 }
@@ -47,17 +46,27 @@
         }
     }
 
+    private struct RightClick {
+        let row: AnyHashable?
+        let point: NSPoint
+        let window: NSWindow
+        let environment: EnvironmentValues
+        let onClose: () -> Void
+    }
+
     private struct MacTableRightClickCatcher: NSViewRepresentable {
-        let onRightClick: (AnyHashable?, NSPoint, NSWindow, @escaping () -> Void) -> Void
+        let onRightClick: (RightClick) -> Void
 
         func makeNSView(context: Context) -> NSView {
             let view = NSView()
+            context.coordinator.environment = context.environment
             context.coordinator.install(on: view)
             return view
         }
 
         func updateNSView(_: NSView, context: Context) {
             context.coordinator.onRightClick = onRightClick
+            context.coordinator.environment = context.environment
         }
 
         static func dismantleNSView(_: NSView, coordinator: Coordinator) {
@@ -70,12 +79,13 @@
 
         @MainActor
         final class Coordinator {
-            var onRightClick: (AnyHashable?, NSPoint, NSWindow, @escaping () -> Void) -> Void
+            var onRightClick: (RightClick) -> Void
+            var environment = EnvironmentValues()
             private weak var view: NSView?
             private static let catchers = NSHashTable<Coordinator>.weakObjects()
             private static var monitor: Any?
 
-            init(onRightClick: @escaping (AnyHashable?, NSPoint, NSWindow, @escaping () -> Void) -> Void) {
+            init(onRightClick: @escaping (RightClick) -> Void) {
                 self.onRightClick = onRightClick
             }
 
@@ -145,9 +155,14 @@
                 let tag = rowView.flatMap(MacRowTagView.first(in:))
                 guard rowView == nil || tag != nil else { return }
                 let highlight = rowView.flatMap { $0.isSelected ? nil : Self.highlight(on: $0) }
-                onRightClick(tag?.id, window.convertPoint(toScreen: location), window) {
+                onRightClick(RightClick(
+                    row: tag?.id,
+                    point: window.convertPoint(toScreen: location),
+                    window: window,
+                    environment: environment
+                ) {
                     highlight?.removeFromSuperlayer()
-                }
+                })
             }
         }
     }

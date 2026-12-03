@@ -235,6 +235,10 @@
     private final class MacContextMenuHost: NSHostingView<AnyView> {
         var onResize: (() -> Void)?
 
+        override func acceptsFirstMouse(for _: NSEvent?) -> Bool {
+            true
+        }
+
         override func invalidateIntrinsicContentSize() {
             super.invalidateIntrinsicContentSize()
             DispatchQueue.main.async { [weak self] in self?.onResize?() }
