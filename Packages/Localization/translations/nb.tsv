@@ -1096,6 +1096,7 @@ fileInfo.versionPin	Behold denne versjonen
 fileInfo.versionUnpin	Slutt å beholde denne versjonen
 fileInfo.versionKept	Beholdt
 fileInfo.versionDelete	Slett
+fileInfo.versionRestored	En tidligere versjon av %@ er gjenopprettet.
 fileInfo.deleteTitle	Slette denne versjonen?
 fileInfo.deleteAll	Slett alle versjoner
 fileInfo.deleteAllTitle	Slette alle versjoner?

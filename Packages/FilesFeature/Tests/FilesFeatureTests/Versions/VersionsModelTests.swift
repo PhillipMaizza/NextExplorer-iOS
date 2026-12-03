@@ -73,6 +73,7 @@ struct VersionsModelTests {
         #expect(model.versionToRestore == nil)
         #expect(model.history?.versions.first?.id == item.id)
         #expect(didChangeFiles.value)
+        #expect(model.statusMessage == L10n.FileInfo.versionRestored(item.name))
     }
 
     @Test

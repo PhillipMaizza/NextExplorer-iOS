@@ -45,6 +45,7 @@ struct BrowsePanels: ViewModifier {
                 guard let item = versionsTarget else { return }
                 versions.onFilesChanged = { store.send(.refreshButtonTapped) }
                 versions.onMenuFailure = { toastMessage = .failure($0) }
+                versions.onMenuSuccess = { toastMessage = .success($0) }
                 await versions.load(
                     item: item,
                     serverURL: store.serverURL,

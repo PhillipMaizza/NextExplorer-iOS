@@ -830,6 +830,7 @@ fileInfo.versionActions	版本操作
 fileInfo.versionViewText	檢視文字
 fileInfo.versionTextTruncated	僅顯示此版本的開頭部分。
 fileInfo.versionReplaced	已取代 %@。
+fileInfo.versionRestored	已還原 %@ 的較早版本。
 fileInfo.versionDownload	下載
 fileInfo.versionSaveCopy	儲存為拷貝
 fileInfo.versionRename	重新命名

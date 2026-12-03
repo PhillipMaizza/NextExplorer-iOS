@@ -830,6 +830,7 @@ fileInfo.versionActions	バージョンの操作
 fileInfo.versionViewText	テキストを表示
 fileInfo.versionTextTruncated	このバージョンの先頭部分のみ表示しています。
 fileInfo.versionReplaced	%@ を置き換えました。
+fileInfo.versionRestored	%@ を以前のバージョンに戻しました。
 fileInfo.versionDownload	ダウンロード
 fileInfo.versionSaveCopy	コピーとして保存
 fileInfo.versionRename	名前を変更

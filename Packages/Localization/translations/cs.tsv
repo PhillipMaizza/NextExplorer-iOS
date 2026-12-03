@@ -1123,6 +1123,7 @@ fileInfo.versionPin	Ponechat tuto verzi
 fileInfo.versionUnpin	Přestat ponechávat tuto verzi
 fileInfo.versionKept	Ponechána
 fileInfo.versionDelete	Smazat
+fileInfo.versionRestored	Obnovena dřívější verze souboru %@.
 fileInfo.deleteTitle	Smazat tuto verzi?
 fileInfo.deleteAll	Smazat všechny verze
 fileInfo.deleteAllTitle	Smazat všechny verze?

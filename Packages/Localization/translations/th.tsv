@@ -1082,6 +1082,7 @@ fileInfo.versionPin	เก็บเวอร์ชันนี้ไว้
 fileInfo.versionUnpin	เลิกเก็บเวอร์ชันนี้
 fileInfo.versionKept	เก็บไว้แล้ว
 fileInfo.versionDelete	ลบ
+fileInfo.versionRestored	กู้คืนเวอร์ชันก่อนหน้าของ %@ แล้ว
 fileInfo.deleteTitle	ลบเวอร์ชันนี้หรือไม่
 fileInfo.deleteAll	ลบทุกเวอร์ชัน
 fileInfo.deleteAllTitle	ลบทุกเวอร์ชันหรือไม่

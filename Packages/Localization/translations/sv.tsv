@@ -844,6 +844,7 @@ fileInfo.versionActions	Versionsåtgärder
 fileInfo.versionViewText	Visa text
 fileInfo.versionTextTruncated	Bara början av den här versionen visas.
 fileInfo.versionReplaced	%@ ersatt.
+fileInfo.versionRestored	En tidigare version av %@ har återställts.
 fileInfo.versionDownload	Hämta
 fileInfo.versionSaveCopy	Spara som kopia
 fileInfo.versionRename	Byt namn

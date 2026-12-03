@@ -872,6 +872,7 @@ fileInfo.versionActions	Действия с версией
 fileInfo.versionViewText	Показать текст
 fileInfo.versionTextTruncated	Показано только начало этой версии.
 fileInfo.versionReplaced	Заменён файл %@.
+fileInfo.versionRestored	Восстановлена предыдущая версия %@.
 fileInfo.versionDownload	Загрузить
 fileInfo.versionSaveCopy	Сохранить как копию
 fileInfo.versionRename	Переименовать

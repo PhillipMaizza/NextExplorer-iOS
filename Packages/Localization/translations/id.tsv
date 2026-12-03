@@ -1082,6 +1082,7 @@ fileInfo.versionPin	Pertahankan Versi Ini
 fileInfo.versionUnpin	Berhenti Mempertahankan Versi Ini
 fileInfo.versionKept	Dipertahankan
 fileInfo.versionDelete	Hapus
+fileInfo.versionRestored	Versi sebelumnya dari %@ dipulihkan.
 fileInfo.deleteTitle	Hapus versi ini?
 fileInfo.deleteAll	Hapus Semua Versi
 fileInfo.deleteAllTitle	Hapus semua versi?

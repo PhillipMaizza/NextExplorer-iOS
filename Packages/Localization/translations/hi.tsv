@@ -844,6 +844,7 @@ fileInfo.versionActions	संस्करण कार्रवाइयाँ
 fileInfo.versionViewText	टेक्स्ट देखें
 fileInfo.versionTextTruncated	इस संस्करण का केवल शुरुआती हिस्सा दिखाया जा रहा है।
 fileInfo.versionReplaced	%@ बदल दिया गया।
+fileInfo.versionRestored	%@ का पिछला संस्करण पुनर्स्थापित किया गया।
 fileInfo.versionDownload	डाउनलोड करें
 fileInfo.versionSaveCopy	प्रति के रूप में सहेजें
 fileInfo.versionRename	नाम बदलें

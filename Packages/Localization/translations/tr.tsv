@@ -1096,6 +1096,7 @@ fileInfo.versionPin	Bu Sürümü Sakla
 fileInfo.versionUnpin	Bu Sürümü Saklamayı Bırak
 fileInfo.versionKept	Saklanıyor
 fileInfo.versionDelete	Sil
+fileInfo.versionRestored	%@ dosyasının önceki bir sürümü geri yüklendi.
 fileInfo.deleteTitle	Bu sürüm silinsin mi?
 fileInfo.deleteAll	Tüm Sürümleri Sil
 fileInfo.deleteAllTitle	Tüm sürümler silinsin mi?

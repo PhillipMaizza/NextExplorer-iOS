@@ -45,6 +45,7 @@ final class VersionsModel {
     /// After a change that touches the file or its folder, so the listing refreshes.
     @ObservationIgnored var onFilesChanged: () -> Void = {}
     @ObservationIgnored var onMenuFailure: (String) -> Void = { _ in }
+    @ObservationIgnored var onMenuSuccess: (String) -> Void = { _ in }
 
     var history: FileVersionHistory? {
         item.flatMap { histories[$0.id] }
@@ -161,7 +162,12 @@ final class VersionsModel {
         versionToRestore = nil
         let target = restoreTarget
         restoreTarget = nil
-        return perform(on: target, changesFiles: true) { client, serverURL, path in
+        let name = (target ?? item)?.name ?? ""
+        return perform(
+            on: target,
+            changesFiles: true,
+            success: L10n.FileInfo.versionRestored(name)
+        ) { client, serverURL, path in
             try await client.restoreVersion(serverURL, path, version.id)
         }
     }
@@ -267,6 +273,9 @@ final class VersionsModel {
                 try await operation(client, serverURL, file.id)
                 if changesFiles {
                     onFilesChanged()
+                }
+                if isFromMenu, let success {
+                    onMenuSuccess(success)
                 }
                 let refreshed = try? await client.fetchVersions(serverURL, file.id)
                 guard self.serverURL == serverURL, self.account == account else { return }

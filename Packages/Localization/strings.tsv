@@ -1290,6 +1290,7 @@ fileInfo.versionActions	Version actions
 fileInfo.versionViewText	View Text
 fileInfo.versionTextTruncated	Showing the first part of this version.
 fileInfo.versionReplaced	Replaced %@.
+fileInfo.versionRestored	Restored an earlier version of %@.
 fileInfo.versionDownload	Download
 fileInfo.versionSaveCopy	Save as Copy
 fileInfo.versionRename	Rename

@@ -858,6 +858,7 @@ fileInfo.versionActions	Acțiuni versiune
 fileInfo.versionViewText	Vezi textul
 fileInfo.versionTextTruncated	Se afișează doar începutul acestei versiuni.
 fileInfo.versionReplaced	%@ a fost înlocuit.
+fileInfo.versionRestored	A fost restaurată o versiune anterioară a %@.
 fileInfo.versionDownload	Descarcă
 fileInfo.versionSaveCopy	Salvează ca copie
 fileInfo.versionRename	Redenumește

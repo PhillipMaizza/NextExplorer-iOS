@@ -1096,6 +1096,7 @@ fileInfo.versionPin	Διατήρηση αυτής της έκδοσης
 fileInfo.versionUnpin	Διακοπή διατήρησης αυτής της έκδοσης
 fileInfo.versionKept	Διατηρείται
 fileInfo.versionDelete	Διαγραφή
+fileInfo.versionRestored	Έγινε επαναφορά παλαιότερης έκδοσης του %@.
 fileInfo.deleteTitle	Διαγραφή αυτής της έκδοσης;
 fileInfo.deleteAll	Διαγραφή όλων των εκδόσεων
 fileInfo.deleteAllTitle	Διαγραφή όλων των εκδόσεων;

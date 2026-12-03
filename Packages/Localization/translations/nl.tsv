@@ -844,6 +844,7 @@ fileInfo.versionActions	Versieacties
 fileInfo.versionViewText	Tekst bekijken
 fileInfo.versionTextTruncated	Alleen het eerste deel van deze versie wordt getoond.
 fileInfo.versionReplaced	%@ vervangen.
+fileInfo.versionRestored	Een eerdere versie van %@ is hersteld.
 fileInfo.versionDownload	Download
 fileInfo.versionSaveCopy	Bewaar als kopie
 fileInfo.versionRename	Wijzig naam

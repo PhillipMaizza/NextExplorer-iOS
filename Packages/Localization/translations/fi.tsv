@@ -1096,6 +1096,7 @@ fileInfo.versionPin	Säilytä tämä versio
 fileInfo.versionUnpin	Lopeta tämän version säilyttäminen
 fileInfo.versionKept	Säilytetty
 fileInfo.versionDelete	Poista
+fileInfo.versionRestored	Kohteen %@ aiempi versio palautettiin.
 fileInfo.deleteTitle	Poistetaanko tämä versio?
 fileInfo.deleteAll	Poista kaikki versiot
 fileInfo.deleteAllTitle	Poistetaanko kaikki versiot?

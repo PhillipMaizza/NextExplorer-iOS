@@ -1110,6 +1110,7 @@ fileInfo.versionPin	שמירת הגרסה הזו
 fileInfo.versionUnpin	הפסקת שמירת הגרסה הזו
 fileInfo.versionKept	נשמרת
 fileInfo.versionDelete	מחיקה
+fileInfo.versionRestored	גרסה קודמת של %@ שוחזרה.
 fileInfo.deleteTitle	למחוק את הגרסה הזו?
 fileInfo.deleteAll	מחיקת כל הגרסאות
 fileInfo.deleteAllTitle	למחוק את כל הגרסאות?

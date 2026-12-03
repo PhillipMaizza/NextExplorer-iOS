@@ -844,6 +844,7 @@ fileInfo.versionActions	Acciones de versión
 fileInfo.versionViewText	Ver texto
 fileInfo.versionTextTruncated	Se muestra solo el principio de esta versión.
 fileInfo.versionReplaced	%@ reemplazado.
+fileInfo.versionRestored	Se restauró una versión anterior de %@.
 fileInfo.versionDownload	Descargar
 fileInfo.versionSaveCopy	Guardar como copia
 fileInfo.versionRename	Renombrar

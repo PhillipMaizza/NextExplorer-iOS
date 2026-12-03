@@ -844,6 +844,7 @@ fileInfo.versionActions	Versionsaktionen
 fileInfo.versionViewText	Text ansehen
 fileInfo.versionTextTruncated	Es wird nur der Anfang dieser Version angezeigt.
 fileInfo.versionReplaced	%@ ersetzt.
+fileInfo.versionRestored	Frühere Version von %@ wiederhergestellt.
 fileInfo.versionDownload	Laden
 fileInfo.versionSaveCopy	Als Kopie sichern
 fileInfo.versionRename	Umbenennen

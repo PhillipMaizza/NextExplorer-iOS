@@ -830,6 +830,7 @@ fileInfo.versionActions	버전 작업
 fileInfo.versionViewText	텍스트 보기
 fileInfo.versionTextTruncated	이 버전의 앞부분만 표시합니다.
 fileInfo.versionReplaced	%@ 파일을 바꿨습니다.
+fileInfo.versionRestored	%@의 이전 버전을 복원했습니다.
 fileInfo.versionDownload	다운로드
 fileInfo.versionSaveCopy	사본으로 저장
 fileInfo.versionRename	이름 변경

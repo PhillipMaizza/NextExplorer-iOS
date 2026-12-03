@@ -1124,6 +1124,7 @@ fileInfo.versionPin	Зберегти цю версію
 fileInfo.versionUnpin	Припинити зберігати цю версію
 fileInfo.versionKept	Збережена
 fileInfo.versionDelete	Видалити
+fileInfo.versionRestored	Відновлено попередню версію %@.
 fileInfo.deleteTitle	Видалити цю версію?
 fileInfo.deleteAll	Видалити всі версії
 fileInfo.deleteAllTitle	Видалити всі версії?

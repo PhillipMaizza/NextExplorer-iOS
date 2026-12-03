@@ -1096,6 +1096,7 @@ fileInfo.versionPin	Verzió megtartása
 fileInfo.versionUnpin	Verzió megtartásának leállítása
 fileInfo.versionKept	Megtartva
 fileInfo.versionDelete	Törlés
+fileInfo.versionRestored	A(z) %@ korábbi verziója visszaállítva.
 fileInfo.deleteTitle	Törli ezt a verziót?
 fileInfo.deleteAll	Az összes verzió törlése
 fileInfo.deleteAllTitle	Törli az összes verziót?

@@ -1082,6 +1082,7 @@ fileInfo.versionPin	Giữ phiên bản này
 fileInfo.versionUnpin	Ngừng giữ phiên bản này
 fileInfo.versionKept	Đã giữ
 fileInfo.versionDelete	Xóa
+fileInfo.versionRestored	Đã khôi phục phiên bản trước của %@.
 fileInfo.deleteTitle	Xóa phiên bản này?
 fileInfo.deleteAll	Xóa tất cả phiên bản
 fileInfo.deleteAllTitle	Xóa tất cả phiên bản?

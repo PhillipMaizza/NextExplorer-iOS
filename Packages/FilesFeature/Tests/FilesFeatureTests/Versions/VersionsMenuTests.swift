@@ -3,6 +3,7 @@ import Dependencies
 import FilesClient
 @testable import FilesFeature
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -94,9 +95,11 @@ struct VersionsMenuTests {
         #expect(model.menuPhase(for: first) != .hidden)
     }
 
-    @Test("A restore from the menu for another row refreshes that row's history and leaves the selection's")
+    @Test("A menu restore on another row refreshes that row, keeps the selection's history and tells the window")
     func aMenuRestoreOnAnotherRowKeepsTheSelection() async throws {
         let model = model()
+        let reported = LockIsolated<String?>(nil)
+        model.onMenuSuccess = { reported.setValue($0) }
         let other = Self.file(TestFile.bText)
         let selected = Self.file(TestFile.aText)
         await model.load(item: other, serverURL: serverURL, account: Constants.account)
@@ -109,6 +112,8 @@ struct VersionsMenuTests {
         #expect(model.restoreTarget == nil)
         #expect(model.history?.versions.first?.id == selected.id)
         #expect(model.history(for: other)?.versions.first?.id == other.id)
+        #expect(reported.value == L10n.FileInfo.versionRestored(other.name))
+        #expect(model.statusMessage == nil)
     }
 
     @Test("A failed change from the menu is reported to the window, not under the inspector")

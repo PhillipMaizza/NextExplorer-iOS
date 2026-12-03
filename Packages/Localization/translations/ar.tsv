@@ -900,6 +900,7 @@ fileInfo.versionActions	إجراءات الإصدار
 fileInfo.versionViewText	عرض النص
 fileInfo.versionTextTruncated	يُعرض الجزء الأول فقط من هذا الإصدار.
 fileInfo.versionReplaced	تم استبدال %@.
+fileInfo.versionRestored	تمت استعادة إصدار سابق من %@.
 fileInfo.versionDownload	تنزيل
 fileInfo.versionSaveCopy	حفظ كنسخة
 fileInfo.versionRename	إعادة تسمية

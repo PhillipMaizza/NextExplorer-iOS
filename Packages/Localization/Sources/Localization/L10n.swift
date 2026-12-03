@@ -609,6 +609,7 @@ public enum L10n {
         public static var versionReplace: String { tr("fileInfo.versionReplace") }  // "Replace Another File"
         public static func versionReplaced(_ a0: CVarArg) -> String { tr("fileInfo.versionReplaced", a0) }
         public static var versionRestore: String { tr("fileInfo.versionRestore") }  // "Restore"
+        public static func versionRestored(_ a0: CVarArg) -> String { tr("fileInfo.versionRestored", a0) }
         public static var versionSaveCopy: String { tr("fileInfo.versionSaveCopy") }  // "Save as Copy"
         public static var versionTextTruncated: String { tr("fileInfo.versionTextTruncated") }  // "Showing the first part of this version."
         public static var versionUnpin: String { tr("fileInfo.versionUnpin") }  // "Stop Keeping This Version"
