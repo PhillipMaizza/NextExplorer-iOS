@@ -1,3 +1,4 @@
+import CoreModels
 import FilesClient
 import Localization
 
@@ -19,5 +20,11 @@ public extension FilesClientError {
         case .archivePasswordRequired: L10n.Browse.archivePasswordMessage
         case .archiveInvalidPassword: L10n.Browse.archivePasswordInvalid
         }
+    }
+}
+
+public extension DataPhase {
+    static func failure(_ error: FilesClientError, message: String? = nil) -> DataPhase {
+        .failed(message ?? error.userMessage, reason: error.loadFailure)
     }
 }

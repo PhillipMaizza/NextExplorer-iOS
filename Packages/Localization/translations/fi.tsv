@@ -1475,7 +1475,6 @@ emptyGuide.searchNoMatchesAnywhereTip	Tarkista kirjoitusasu tai kokeile osaa nim
 emptyGuide.searchFailedTitle	Haku ei valmistunut
 emptyGuide.clearSearch	Tyhjennä haku
 emptyGuide.searchFailedBanner	Palvelinhaku ei valmistunut.
-browse.serverProblemFooter	Palvelimella ilmeni ongelma.
 settings.sectionFolders	Kansiot
 browse.actionOpenAtLaunch	Avaa käynnistyksessä
 browse.actionStopOpeningAtLaunch	Älä avaa käynnistyksessä
@@ -1501,3 +1500,17 @@ browse.searchInspectorTip	Valitse tulos nähdäksesi, missä se on ja miten se o
 fileInfo.rowMatched	Osuma
 fileInfo.rowLine	Rivi
 fileInfo.quickShowInFolder	Näytä kansiossa
+emptyGuide.listFailedTitle	Palvelimeen ei saatu yhteyttä
+emptyGuide.listFailedChecks	Tarkista nämä ja yritä uudelleen:
+emptyGuide.listFailedNetwork	Wi-Fi tai muu verkko on päällä
+emptyGuide.listFailedVPN	VPN on yhdistetty, jos palvelin tarvitsee sitä
+emptyGuide.listFailedServer	Palvelin on käynnissä osoitteessa %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Avaa Offline
+emptyGuide.details	Lisätiedot
+emptyGuide.listFailedOfflineTitle	Olet offline-tilassa
+emptyGuide.listFailedServerBody	Se voi olla kiireinen tai käynnistymässä uudelleen, joten uusi yritys yleensä onnistuu.
+emptyGuide.listFailedNoAccessTitle	Sinulla ei ole käyttöoikeutta
+emptyGuide.listFailedNoAccessBody	Pyydä palvelimen ylläpitäjää antamaan tilillesi käyttöoikeus.
+emptyGuide.listFailedOtherTitle	Luetteloa ei voitu ladata
+emptyGuide.listFailedOtherBody	Yritä hetken päästä uudelleen. Jos tämä toistuu, alla olevat tiedot auttavat palvelimen ylläpitäjää.

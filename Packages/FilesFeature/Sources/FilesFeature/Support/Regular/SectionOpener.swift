@@ -15,4 +15,6 @@ final class SectionOpener {
 
 extension EnvironmentValues {
     @Entry var showBrowse: SectionOpener?
+    @Entry var showOffline: SectionOpener?
+    @Entry var serverHost: String?
 }

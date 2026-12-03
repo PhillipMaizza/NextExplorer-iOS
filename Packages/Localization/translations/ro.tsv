@@ -1585,7 +1585,6 @@ emptyGuide.searchNoMatchesAnywhereTip	Verifică ortografia sau încearcă o part
 emptyGuide.searchFailedTitle	Căutarea nu s-a terminat
 emptyGuide.clearSearch	Golește căutarea
 emptyGuide.searchFailedBanner	Căutarea pe server nu s-a terminat.
-browse.serverProblemFooter	Serverul a întâmpinat o problemă.
 settings.sectionFolders	Dosare
 browse.actionOpenAtLaunch	Deschide la pornire
 browse.actionStopOpeningAtLaunch	Nu mai deschide la pornire
@@ -1611,3 +1610,17 @@ browse.searchInspectorTip	Selectează un rezultat pentru a vedea unde se află �
 fileInfo.rowMatched	Potrivire
 fileInfo.rowLine	Rândul
 fileInfo.quickShowInFolder	Afișează în dosar
+emptyGuide.listFailedTitle	Serverul nu a putut fi contactat
+emptyGuide.listFailedChecks	Verifică aceste lucruri, apoi încearcă din nou:
+emptyGuide.listFailedNetwork	Wi-Fi sau altă rețea este activă
+emptyGuide.listFailedVPN	VPN-ul este conectat, dacă serverul are nevoie de el
+emptyGuide.listFailedServer	Serverul rulează la %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Deschide Offline
+emptyGuide.details	Detalii
+emptyGuide.listFailedOfflineTitle	Ești offline
+emptyGuide.listFailedServerBody	Poate fi ocupat sau în curs de repornire, așa că o nouă încercare reușește de obicei.
+emptyGuide.listFailedNoAccessTitle	Nu ai acces
+emptyGuide.listFailedNoAccessBody	Cere administratorului serverului să dea acces contului tău.
+emptyGuide.listFailedOtherTitle	Lista nu a putut fi încărcată
+emptyGuide.listFailedOtherBody	Încearcă din nou peste puțin timp. Dacă se repetă, detaliile de mai jos ajută administratorul serverului.

@@ -71,7 +71,7 @@ struct BrowseTabLaunchFolderTests {
             $0.pendingLaunchFolder = nil
         }
         await store.receive(\.path[id: id].offlineListingResolved) {
-            $0.path[id: id]?.phase = .failed(Constants.serverError.userMessage)
+            $0.path[id: id]?.phase = .failure(Constants.serverError)
         }
     }
 

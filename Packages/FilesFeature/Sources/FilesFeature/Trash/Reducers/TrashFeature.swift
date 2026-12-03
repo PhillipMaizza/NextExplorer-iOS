@@ -166,7 +166,7 @@ public struct TrashFeature {
             case let .loadResponse(.failure(error)):
                 // A reload over a list on screen keeps it and says why in a toast.
                 if state.items.isEmpty {
-                    state.phase = .failed(error == .offline ? error.userMessage : L10n.Trash.loadFailed)
+                    state.phase = .failure(error, message: error == .offline ? nil : L10n.Trash.loadFailed)
                 } else {
                     state.phase = .loaded
                     state.notice = TrashNotice.after(state.notice, text: error.userMessage, isFailure: true)

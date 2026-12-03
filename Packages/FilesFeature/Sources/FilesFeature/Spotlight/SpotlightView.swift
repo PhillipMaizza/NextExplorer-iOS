@@ -127,7 +127,7 @@
             switch store.phase {
             case .idle: return nil
             case .loading: return store.results.isEmpty ? L10n.Common.loading : nil
-            case let .failed(message): return message
+            case let .failed(message, _): return message
             case .loaded:
                 switch store.shortfall {
                 case .stoppedEarly: return L10n.Browse.searchStoppedEarly

@@ -73,10 +73,8 @@ struct FavoritesView: View {
         return store.displayedSearchResults.isEmpty ? .noResults : .content
     }
 
-    /// The message the error overlay shows: the search failure while searching, otherwise the
-    /// favorites load failure.
-    private var overlayErrorMessage: String? {
-        store.isSearching ? store.searchPhase.errorMessage : store.errorMessage
+    private var overlayLoadPhase: DataPhase {
+        store.isSearching ? store.searchPhase : store.phase
     }
 
     private var bulkRemoveConfirmationBinding: Binding<Bool> {
@@ -92,7 +90,7 @@ struct FavoritesView: View {
     private var stateOverlay: some View {
         ListStateOverlay(
             phase: listPhase,
-            errorMessage: overlayErrorMessage,
+            loadPhase: overlayLoadPhase,
             emptyIcon: IconKit.star,
             emptyMessage: L10n.Favorites.emptyList,
             noResultsMessage: L10n.EmptyState.noSearchMatches(store.searchQuery),
@@ -161,7 +159,12 @@ struct FavoritesView: View {
                 shouldFadeIntoContent: !isTable,
                 isSearchPending: store.isSearchPending,
                 inspector: store.inspectorToggle
-            )
+            ) {
+                if isRegularLayout, !store.isSearching, case let .cached(fetchedAt) = store.dataSource {
+                    SavedCopyBanner(fetchedAt: fetchedAt) { store.send(.refreshButtonTapped) }
+                        .transition(.opacity)
+                }
+            }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 0) {
@@ -170,7 +173,7 @@ struct FavoritesView: View {
                         .background(Color.backgroundPrimary, ignoresSafeAreaEdges: .bottom)
                         .transition(.opacity)
                 }
-                if case let .cached(fetchedAt) = store.dataSource {
+                if !isRegularLayout, case let .cached(fetchedAt) = store.dataSource {
                     DSInfoCard(L10n.Browse.offlineBannerDetail(OfflineRelativeTime.string(from: fetchedAt)))
                         .padding(.horizontal, .space16)
                         .padding(.vertical, .space8)

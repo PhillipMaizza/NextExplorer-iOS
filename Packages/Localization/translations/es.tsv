@@ -1545,7 +1545,6 @@ emptyGuide.searchNoMatchesAnywhereTip	Revisa la ortografía o prueba con parte d
 emptyGuide.searchFailedTitle	La búsqueda no terminó
 emptyGuide.clearSearch	Borrar búsqueda
 emptyGuide.searchFailedBanner	La búsqueda en el servidor no terminó.
-browse.serverProblemFooter	El servidor ha tenido un problema.
 settings.sectionFolders	Carpetas
 browse.actionOpenAtLaunch	Abrir al iniciar
 browse.actionStopOpeningAtLaunch	Dejar de abrir al iniciar
@@ -1571,3 +1570,17 @@ browse.searchInspectorTip	Selecciona un resultado para ver dónde está y por qu
 fileInfo.rowMatched	Coincidencia
 fileInfo.rowLine	Línea
 fileInfo.quickShowInFolder	Mostrar en carpeta
+emptyGuide.listFailedTitle	No se pudo conectar con el servidor
+emptyGuide.listFailedChecks	Comprueba esto y vuelve a intentarlo:
+emptyGuide.listFailedNetwork	El Wi-Fi u otra red está activado
+emptyGuide.listFailedVPN	La VPN está conectada, si el servidor la necesita
+emptyGuide.listFailedServer	El servidor está funcionando en %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Abrir Sin conexión
+emptyGuide.details	Detalles
+emptyGuide.listFailedOfflineTitle	No tienes conexión
+emptyGuide.listFailedServerBody	Puede estar ocupado o reiniciándose, así que volver a intentarlo suele funcionar.
+emptyGuide.listFailedNoAccessTitle	No tienes acceso
+emptyGuide.listFailedNoAccessBody	Pide al administrador del servidor que dé acceso a tu cuenta.
+emptyGuide.listFailedOtherTitle	No se pudo cargar esta lista
+emptyGuide.listFailedOtherBody	Vuelve a intentarlo en un momento. Si sigue pasando, los detalles de abajo ayudan al administrador del servidor.

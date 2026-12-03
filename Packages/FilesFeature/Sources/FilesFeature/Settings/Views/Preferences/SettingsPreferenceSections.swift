@@ -32,17 +32,6 @@ struct SettingsSearchFilter {
     }
 }
 
-/// Some rows are iOS only because the Mac already covers them: its file tables show type
-/// icons with date and time columns, a copied item stays on its clipboard after pasting, and
-/// downloads are saved in Finder rather than kept in the app.
-private let isMac: Bool = {
-    #if os(macOS)
-        true
-    #else
-        false
-    #endif
-}()
-
 // MARK: General
 
 struct GeneralSettingsSection: View {
@@ -94,7 +83,7 @@ struct GeneralSettingsSection: View {
                         isOn: $shouldRenderMarkdownPages
                     )
                 }
-                if !isMac, filter.matches(L10n.Settings.rowDateFormat) {
+                if !Platform.isMac, filter.matches(L10n.Settings.rowDateFormat) {
                     NavigationLink {
                         DateFormatPickerView(selection: dateFormat)
                     } label: {
@@ -205,14 +194,14 @@ struct DisplaySettingsSection: View {
                     .tint(Color.secondaryDS)
                     .hapticFeedback(.selection, trigger: appearance.wrappedValue)
                 }
-                if !isMac, filter.matches(L10n.Settings.toggleShowThumbnails) {
+                if !Platform.isMac, filter.matches(L10n.Settings.toggleShowThumbnails) {
                     DSToggleRow(
                         title: L10n.Settings.toggleShowThumbnails,
                         icon: IconKit.photo,
                         isOn: $store.preferences.shouldShowThumbnails.sending(\.setShowThumbnails)
                     )
                 }
-                if !isMac, filter.matches(L10n.Settings.rowThumbnailSize) {
+                if !Platform.isMac, filter.matches(L10n.Settings.rowThumbnailSize) {
                     DSMenuPickerRow(selection: thumbnailSize, value: thumbnailSize.wrappedValue.title) {
                         ForEach(ThumbnailSize.allCases) { size in
                             Text(size.title).tag(size)
@@ -240,7 +229,7 @@ struct DisplaySettingsSection: View {
                 }
                 // Tab labels only exist on the bottom tab bar (compact). iPad uses the sidebar,
                 // so the toggle is meaningless there.
-                if !isMac, !isSplitViewDetail, filter.matches(L10n.Settings.toggleShowTabLabels) {
+                if !Platform.isMac, !isSplitViewDetail, filter.matches(L10n.Settings.toggleShowTabLabels) {
                     DSToggleRow(
                         title: L10n.Settings.toggleShowTabLabels,
                         icon: IconKit.tabBrowse,
@@ -270,7 +259,7 @@ struct StorageSettingsSection: View {
             L10n.Settings.rowClearCache,
         ]) {
             Section {
-                if !isMac, filter.matches(L10n.Settings.toggleKeepClipboard) {
+                if !Platform.isMac, filter.matches(L10n.Settings.toggleKeepClipboard) {
                     DSToggleRow(
                         title: L10n.Settings.toggleKeepClipboard,
                         subtitle: L10n.Settings.toggleKeepClipboardSubtitle,
@@ -278,7 +267,7 @@ struct StorageSettingsSection: View {
                         isOn: $shouldKeepClipboardAfterCopy
                     )
                 }
-                if !isMac, filter.matches(L10n.Settings.rowRemoveAllDownloads) {
+                if !Platform.isMac, filter.matches(L10n.Settings.rowRemoveAllDownloads) {
                     DSNavigationRow(
                         title: L10n.Settings.rowRemoveAllDownloads,
                         icon: IconKit.delete,
@@ -306,7 +295,7 @@ struct StorageSettingsSection: View {
                 SettingsSectionHeader(L10n.Settings.sectionStorage)
             } footer: {
                 if !filter.isActive {
-                    Text(isMac ? L10n.Settings.storageFootnoteMac : L10n.Settings.storageFootnote)
+                    Text(Platform.isMac ? L10n.Settings.storageFootnoteMac : L10n.Settings.storageFootnote)
                         .type(.body3(.regular), style: .tertiary)
                 }
             }

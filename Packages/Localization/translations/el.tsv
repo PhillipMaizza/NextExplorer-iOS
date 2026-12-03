@@ -1475,7 +1475,6 @@ emptyGuide.searchNoMatchesAnywhereTip	Ελέγξτε την ορθογραφία
 emptyGuide.searchFailedTitle	Η αναζήτηση δεν ολοκληρώθηκε
 emptyGuide.clearSearch	Εκκαθάριση αναζήτησης
 emptyGuide.searchFailedBanner	Η αναζήτηση στον διακομιστή δεν ολοκληρώθηκε.
-browse.serverProblemFooter	Ο διακομιστής αντιμετώπισε πρόβλημα.
 settings.sectionFolders	Φάκελοι
 browse.actionOpenAtLaunch	Άνοιγμα κατά την εκκίνηση
 browse.actionStopOpeningAtLaunch	Διακοπή ανοίγματος κατά την εκκίνηση
@@ -1501,3 +1500,17 @@ browse.searchInspectorTip	Επιλέξτε ένα αποτέλεσμα για ν
 fileInfo.rowMatched	Αντιστοιχία
 fileInfo.rowLine	Γραμμή
 fileInfo.quickShowInFolder	Εμφάνιση στον φάκελο
+emptyGuide.listFailedTitle	Δεν ήταν δυνατή η σύνδεση με τον διακομιστή
+emptyGuide.listFailedChecks	Ελέγξτε τα παρακάτω και δοκιμάστε ξανά:
+emptyGuide.listFailedNetwork	Το Wi-Fi ή άλλο δίκτυο είναι ενεργό
+emptyGuide.listFailedVPN	Το VPN είναι συνδεδεμένο, αν το χρειάζεται ο διακομιστής
+emptyGuide.listFailedServer	Ο διακομιστής λειτουργεί στο %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Άνοιγμα εκτός σύνδεσης
+emptyGuide.details	Λεπτομέρειες
+emptyGuide.listFailedOfflineTitle	Είστε εκτός σύνδεσης
+emptyGuide.listFailedServerBody	Μπορεί να είναι απασχολημένος ή να επανεκκινείται, οπότε μια νέα προσπάθεια συνήθως πετυχαίνει.
+emptyGuide.listFailedNoAccessTitle	Δεν έχετε πρόσβαση
+emptyGuide.listFailedNoAccessBody	Ζητήστε από τον διαχειριστή του διακομιστή να δώσει πρόσβαση στον λογαριασμό σας.
+emptyGuide.listFailedOtherTitle	Δεν ήταν δυνατή η φόρτωση της λίστας
+emptyGuide.listFailedOtherBody	Δοκιμάστε ξανά σε λίγο. Αν συνεχιστεί, οι λεπτομέρειες παρακάτω βοηθούν τον διαχειριστή του διακομιστή.

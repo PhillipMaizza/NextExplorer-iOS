@@ -173,7 +173,6 @@ struct BrowseContentView: View {
                                 fileActionsMenu(for: $0)
                             }
                         }
-                        BrowseOfflineFooter(store: store)
                     }
                     .transition(.opacity)
                 #endif

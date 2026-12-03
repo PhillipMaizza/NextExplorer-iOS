@@ -1437,7 +1437,6 @@ emptyGuide.searchNoMatchesAnywhereTip	ตรวจสอบการสะกด
 emptyGuide.searchFailedTitle	การค้นหาไม่เสร็จสิ้น
 emptyGuide.clearSearch	ล้างการค้นหา
 emptyGuide.searchFailedBanner	การค้นหาบนเซิร์ฟเวอร์ไม่เสร็จสิ้น
-browse.serverProblemFooter	เซิร์ฟเวอร์พบปัญหา
 settings.sectionFolders	โฟลเดอร์
 browse.actionOpenAtLaunch	เปิดเมื่อเริ่มแอป
 browse.actionStopOpeningAtLaunch	หยุดเปิดเมื่อเริ่มแอป
@@ -1463,3 +1462,17 @@ browse.searchInspectorTip	เลือกผลลัพธ์เพื่อด
 fileInfo.rowMatched	ตรงกับ
 fileInfo.rowLine	บรรทัด
 fileInfo.quickShowInFolder	แสดงในโฟลเดอร์
+emptyGuide.listFailedTitle	ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์
+emptyGuide.listFailedChecks	ตรวจสอบสิ่งเหล่านี้ แล้วลองอีกครั้ง:
+emptyGuide.listFailedNetwork	Wi-Fi หรือเครือข่ายอื่นเปิดอยู่
+emptyGuide.listFailedVPN	VPN เชื่อมต่ออยู่ หากเซิร์ฟเวอร์ต้องใช้
+emptyGuide.listFailedServer	เซิร์ฟเวอร์ทำงานอยู่ที่ %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	เปิดออฟไลน์
+emptyGuide.details	รายละเอียด
+emptyGuide.listFailedOfflineTitle	คุณออฟไลน์อยู่
+emptyGuide.listFailedServerBody	เซิร์ฟเวอร์อาจไม่ว่างหรือกำลังรีสตาร์ต การลองอีกครั้งมักจะได้ผล
+emptyGuide.listFailedNoAccessTitle	คุณไม่มีสิทธิ์เข้าถึง
+emptyGuide.listFailedNoAccessBody	ขอให้ผู้ดูแลเซิร์ฟเวอร์ให้สิทธิ์เข้าถึงแก่บัญชีของคุณ
+emptyGuide.listFailedOtherTitle	ไม่สามารถโหลดรายการนี้
+emptyGuide.listFailedOtherBody	ลองอีกครั้งในอีกสักครู่ หากยังเกิดขึ้นอีก รายละเอียดด้านล่างจะช่วยผู้ดูแลเซิร์ฟเวอร์ได้

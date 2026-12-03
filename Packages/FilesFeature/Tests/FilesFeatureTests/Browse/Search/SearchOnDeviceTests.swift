@@ -351,7 +351,7 @@ struct SearchOnDeviceTests {
         }
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.fileSearchResponse) {
-            $0.searchPhase = .failed(FilesClientError.offline.userMessage)
+            $0.searchPhase = .failure(.offline)
         }
     }
 

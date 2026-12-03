@@ -1545,7 +1545,6 @@ emptyGuide.searchNoMatchesAnywhereTip	Vérifiez l’orthographe ou essayez une p
 emptyGuide.searchFailedTitle	La recherche n’a pas abouti
 emptyGuide.clearSearch	Effacer la recherche
 emptyGuide.searchFailedBanner	La recherche sur le serveur n’a pas abouti.
-browse.serverProblemFooter	Le serveur a rencontré un problème.
 settings.sectionFolders	Dossiers
 browse.actionOpenAtLaunch	Ouvrir au lancement
 browse.actionStopOpeningAtLaunch	Ne plus ouvrir au lancement
@@ -1571,3 +1570,17 @@ browse.searchInspectorTip	Sélectionnez un résultat pour voir où il se trouve 
 fileInfo.rowMatched	Correspondance
 fileInfo.rowLine	Ligne
 fileInfo.quickShowInFolder	Afficher dans le dossier
+emptyGuide.listFailedTitle	Impossible de joindre le serveur
+emptyGuide.listFailedChecks	Vérifiez ces points, puis réessayez :
+emptyGuide.listFailedNetwork	Le Wi-Fi ou un autre réseau est activé
+emptyGuide.listFailedVPN	Le VPN est connecté, si le serveur en a besoin
+emptyGuide.listFailedServer	Le serveur fonctionne à l’adresse %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Ouvrir Hors ligne
+emptyGuide.details	Détails
+emptyGuide.listFailedOfflineTitle	Vous êtes hors ligne
+emptyGuide.listFailedServerBody	Il est peut-être occupé ou en cours de redémarrage, réessayer fonctionne généralement.
+emptyGuide.listFailedNoAccessTitle	Vous n’avez pas accès
+emptyGuide.listFailedNoAccessBody	Demandez à l’administrateur du serveur de donner accès à votre compte.
+emptyGuide.listFailedOtherTitle	Impossible de charger cette liste
+emptyGuide.listFailedOtherBody	Réessayez dans un instant. Si cela se reproduit, les détails ci-dessous aideront l’administrateur du serveur.

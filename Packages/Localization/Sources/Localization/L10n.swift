@@ -251,7 +251,6 @@ public enum L10n {
         public static var searchStoppedEarly: String { tr("browse.searchStoppedEarly") }
         public static func searchTooShort(_ a0: CVarArg) -> String { tr("browse.searchTooShort", a0) }
         public static var sectionPersonal: String { tr("browse.sectionPersonal") }  // "Personal"
-        public static var serverProblemFooter: String { tr("browse.serverProblemFooter") }  // "The server ran into a problem."
         public static var showInEnclosingFolder: String { tr("browse.showInEnclosingFolder") }  // "Show in Enclosing Folder"
         public static var showInFinder: String { tr("browse.showInFinder") }  // "Show in Finder"
         public static var today: String { tr("browse.today") }  // "Today"
@@ -456,6 +455,7 @@ public enum L10n {
         public static var browseRootUnassignedTitle: String { tr("emptyGuide.browseRootUnassignedTitle") }  // "No volumes assigned."
         public static var browseRootVolumeFolders: String { tr("emptyGuide.browseRootVolumeFolders") }
         public static var clearSearch: String { tr("emptyGuide.clearSearch") }  // "Clear Search"
+        public static var details: String { tr("emptyGuide.details") }  // "Details"
         public static func errorCode(_ a0: CVarArg) -> String { tr("emptyGuide.errorCode", a0) }
         public static func favoritesBody(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("emptyGuide.favoritesBody", a0, a1) }
         public static func favoritesBodyTouch(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("emptyGuide.favoritesBodyTouch", a0, a1) }
@@ -466,11 +466,24 @@ public enum L10n {
         public static var goBack: String { tr("emptyGuide.goBack") }  // "Go Back"
         public static var goToBrowse: String { tr("emptyGuide.goToBrowse") }  // "Go to Browse"
         public static var goToShared: String { tr("emptyGuide.goToShared") }  // "Go to Shared"
+        public static var listFailedChecks: String { tr("emptyGuide.listFailedChecks") }  // "Check these, then try again:"
+        public static var listFailedNetwork: String { tr("emptyGuide.listFailedNetwork") }  // "Wi-Fi or another network is on"
+        public static var listFailedNoAccessBody: String { tr("emptyGuide.listFailedNoAccessBody") }  // "Ask the server's admin to give your account access."
+        public static var listFailedNoAccessTitle: String { tr("emptyGuide.listFailedNoAccessTitle") }  // "You don't have access"
+        public static var listFailedOfflineTitle: String { tr("emptyGuide.listFailedOfflineTitle") }  // "You're offline"
+        public static var listFailedOtherBody: String { tr("emptyGuide.listFailedOtherBody") }
+        public static var listFailedOtherTitle: String { tr("emptyGuide.listFailedOtherTitle") }  // "Couldn't load this list"
+        public static func listFailedServer(_ a0: CVarArg) -> String { tr("emptyGuide.listFailedServer", a0) }
+        public static var listFailedServerBody: String { tr("emptyGuide.listFailedServerBody") }  // "It may be busy or restarting, so trying again usually works."
+        public static func listFailedStep(_ a0: CVarArg) -> String { tr("emptyGuide.listFailedStep", a0) }
+        public static var listFailedTitle: String { tr("emptyGuide.listFailedTitle") }  // "Couldn't reach the server"
+        public static var listFailedVPN: String { tr("emptyGuide.listFailedVPN") }  // "VPN is connected, if the server needs one"
         public static func offlineBody(_ a0: CVarArg) -> String { tr("emptyGuide.offlineBody", a0) }
         public static func offlineBodyTouch(_ a0: CVarArg) -> String { tr("emptyGuide.offlineBodyTouch", a0) }
         public static var offlineTitle: String { tr("emptyGuide.offlineTitle") }  // "Keep files on this Mac"
         public static var offlineTitleDevice: String { tr("emptyGuide.offlineTitleDevice") }  // "Keep files on this device"
         public static func openAccessRules(_ a0: CVarArg) -> String { tr("emptyGuide.openAccessRules", a0) }
+        public static var openOffline: String { tr("emptyGuide.openOffline") }  // "Open Offline"
         public static var readOnlyLocked: String { tr("emptyGuide.readOnlyLocked") }
         public static var readOnlyOpen: String { tr("emptyGuide.readOnlyOpen") }  // "Files added here show up for you to open and download."
         public static var readOnlyOpenOnly: String { tr("emptyGuide.readOnlyOpenOnly") }  // "Files added here show up for you to open."

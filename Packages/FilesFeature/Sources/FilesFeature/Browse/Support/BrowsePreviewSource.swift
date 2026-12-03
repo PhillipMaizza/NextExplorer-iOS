@@ -20,6 +20,19 @@ struct BrowsePreviewSource {
 }
 
 extension BrowseFeature.State {
+    var isSearchFailedBannerShown: Bool {
+        searchFailureMessage != nil && !isEverySearchLaneEmpty
+    }
+
+    var savedCopyFailure: LoadFailure {
+        listingFailure?.shouldKeepSavedCopy == true ? .serverProblem : .unreachable
+    }
+
+    var receivedShareNames: [String: String] {
+        guard let shareName, let root = PersonalSpace.receivedShareRoot(of: directoryPath) else { return [:] }
+        return [root: shareName]
+    }
+
     /// Root only, outside search and select mode: the account's private folder is not a volume,
     /// so it is not something a bulk action over the listing should touch.
     var shouldShowPersonalSpace: Bool {

@@ -10,6 +10,7 @@
         let store: StoreOf<MainTabFeature>
         @State private var inspectorReserve: CGFloat = .zero
         @State private var browseOpener: SectionOpener
+        @State private var offlineOpener: SectionOpener
         @State private var sharedWithMeOpener: SectionOpener
         @State private var enclosingFolderOpener: SectionOpener
         @State private var previousFolderOpener: SectionOpener
@@ -18,6 +19,7 @@
         init(store: StoreOf<MainTabFeature>) {
             self.store = store
             _browseOpener = State(initialValue: SectionOpener { store.send(.tabSelected(.browse)) })
+            _offlineOpener = State(initialValue: SectionOpener { store.send(.tabSelected(.downloads)) })
             _sharedWithMeOpener = State(initialValue: SectionOpener { store.send(.sharedWithMeRequested) })
             _enclosingFolderOpener = State(initialValue: SectionOpener { store.send(.enclosingFolderRequested) })
             _previousFolderOpener = State(initialValue: SectionOpener { store.send(.backRequested) })
@@ -36,6 +38,9 @@
                 .macEmptyGuideOverlay()
                 .macToastPane()
                 .environment(\.showBrowse, browseOpener)
+                .environment(\.showOffline, offlineOpener)
+                .environment(\.serverHost, store.browse.root.serverURL.host())
+                .monitorsDeviceNetwork()
                 .environment(\.showMacSharedWithMe, sharedWithMeOpener)
                 .environment(\.showMacEnclosingFolder, enclosingFolderOpener)
                 .environment(\.showMacPreviousFolder, previousFolderOpener)

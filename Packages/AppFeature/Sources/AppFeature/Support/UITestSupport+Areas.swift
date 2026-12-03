@@ -3,6 +3,7 @@
     import CoreModels
     import FilesClient
     import Foundation
+    import NetworkClient
 
     extension UITestSupport {
         /// Replaces the listing routes of `areas` so they come back empty.
@@ -60,8 +61,13 @@
         }
 
         /// Replaces the listing routes of `areas` so they fail as an unreachable server does.
-        static func fail(_ areas: Set<UITestArea>, in client: inout FilesClient) {
-            let failure = FilesClientError.network(injectedFailure)
+        static func fail(_ areas: Set<UITestArea>, as kind: UITestFailure = .network, in client: inout FilesClient) {
+            let failure: FilesClientError = switch kind {
+            case .network: .network(injectedFailure)
+            case .serverError: .server(statusCode: HTTPStatus.internalServerError.rawValue)
+            case .forbidden: .forbidden(message: nil)
+            case .badResponse: .decoding(injectedFailure)
+            }
             for area in areas {
                 switch area {
                 case .browse:

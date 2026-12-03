@@ -55,7 +55,7 @@
             .overlay {
                 ListStateOverlay(
                     phase: model.listPhase,
-                    errorMessage: model.phase.errorMessage,
+                    loadPhase: model.phase,
                     emptyIcon: IconKit.link,
                     emptyMessage: store.state.emptyMessage(for: segment),
                     noResultsMessage: store.state.noResultsMessage(for: segment),

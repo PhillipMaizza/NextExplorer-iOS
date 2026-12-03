@@ -129,7 +129,7 @@ public struct TrashFolderFeature {
 
             case let .loadResponse(path, .failure(error)):
                 guard path == state.path else { return .none }
-                state.phase = .failed(error == .offline ? error.userMessage : L10n.Trash.folderLoadFailed)
+                state.phase = .failure(error, message: error == .offline ? nil : L10n.Trash.folderLoadFailed)
                 return .none
 
             case let .entryTapped(entry):

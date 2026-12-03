@@ -11,7 +11,7 @@ public enum DataPhase: Equatable, Sendable {
     /// At least one load has landed (the data itself may still be empty).
     case loaded
     /// The first load failed with nothing to fall back to.
-    case failed(String)
+    case failed(String, reason: LoadFailure = .other)
 
     /// True once any load has resolved: a later failure over already loaded data stays
     /// `.loaded` and toasts instead, so this only goes back to false on an explicit reload.
@@ -24,8 +24,15 @@ public enum DataPhase: Equatable, Sendable {
 
     /// The full screen error text, set only while the first load is `.failed`.
     public var errorMessage: String? {
-        if case let .failed(message) = self {
+        if case let .failed(message, _) = self {
             return message
+        }
+        return nil
+    }
+
+    public var failure: LoadFailure? {
+        if case let .failed(_, reason) = self {
+            return reason
         }
         return nil
     }

@@ -1475,7 +1475,6 @@ emptyGuide.searchNoMatchesAnywhereTip	Tjek stavemåden, eller prøv en del af na
 emptyGuide.searchFailedTitle	Søgningen blev ikke færdig
 emptyGuide.clearSearch	Ryd søgning
 emptyGuide.searchFailedBanner	Søgningen på serveren blev ikke færdig.
-browse.serverProblemFooter	Serveren løb ind i et problem.
 settings.sectionFolders	Mapper
 browse.actionOpenAtLaunch	Åbn ved start
 browse.actionStopOpeningAtLaunch	Stop med at åbne ved start
@@ -1501,3 +1500,17 @@ browse.searchInspectorTip	Vælg et resultat for at se, hvor det ligger, og hvord
 fileInfo.rowMatched	Match
 fileInfo.rowLine	Linje
 fileInfo.quickShowInFolder	Vis i mappe
+emptyGuide.listFailedTitle	Kunne ikke få forbindelse til serveren
+emptyGuide.listFailedChecks	Tjek dette, og prøv igen:
+emptyGuide.listFailedNetwork	Wi-Fi eller et andet netværk er slået til
+emptyGuide.listFailedVPN	VPN er tilsluttet, hvis serveren kræver det
+emptyGuide.listFailedServer	Serveren kører på %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Åbn Offline
+emptyGuide.details	Detaljer
+emptyGuide.listFailedOfflineTitle	Du er offline
+emptyGuide.listFailedServerBody	Den kan være optaget eller ved at genstarte, så et nyt forsøg virker som regel.
+emptyGuide.listFailedNoAccessTitle	Du har ikke adgang
+emptyGuide.listFailedNoAccessBody	Bed serverens administrator om at give din konto adgang.
+emptyGuide.listFailedOtherTitle	Kunne ikke indlæse listen
+emptyGuide.listFailedOtherBody	Prøv igen om lidt. Hvis det bliver ved, kan detaljerne herunder hjælpe serverens administrator.

@@ -86,6 +86,7 @@ public enum AccessibilityIdentifiers {
 
     public enum Browse {
         public static let uploadMenu = "browse.uploadMenu"
+        public static let savedCopyBanner = "browse.savedCopyBanner"
         public static let moreMenu = "browse.moreMenu"
         public static let gridSettingsButton = "browse.gridSettingsButton"
         public static let viewModeSwitch = "browse.viewModeSwitch"

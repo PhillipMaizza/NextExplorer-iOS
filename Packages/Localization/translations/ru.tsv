@@ -1625,7 +1625,6 @@ emptyGuide.searchNoMatchesAnywhereTip	Проверьте написание ил
 emptyGuide.searchFailedTitle	Поиск не завершён
 emptyGuide.clearSearch	Очистить поиск
 emptyGuide.searchFailedBanner	Поиск на сервере не завершён.
-browse.serverProblemFooter	На сервере возникла проблема.
 settings.sectionFolders	Папки
 browse.actionOpenAtLaunch	Открывать при запуске
 browse.actionStopOpeningAtLaunch	Не открывать при запуске
@@ -1651,3 +1650,17 @@ browse.searchInspectorTip	Выберите результат, чтобы уви
 fileInfo.rowMatched	Совпадение
 fileInfo.rowLine	Строка
 fileInfo.quickShowInFolder	Показать в папке
+emptyGuide.listFailedTitle	Не удалось связаться с сервером
+emptyGuide.listFailedChecks	Проверьте следующее и повторите попытку:
+emptyGuide.listFailedNetwork	Wi-Fi или другая сеть включены
+emptyGuide.listFailedVPN	VPN подключён, если он нужен серверу
+emptyGuide.listFailedServer	Сервер работает по адресу %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Открыть Офлайн
+emptyGuide.details	Подробности
+emptyGuide.listFailedOfflineTitle	Нет подключения к сети
+emptyGuide.listFailedServerBody	Возможно, он занят или перезапускается, поэтому повторная попытка обычно помогает.
+emptyGuide.listFailedNoAccessTitle	У вас нет доступа
+emptyGuide.listFailedNoAccessBody	Попросите администратора сервера предоставить доступ вашей учётной записи.
+emptyGuide.listFailedOtherTitle	Не удалось загрузить список
+emptyGuide.listFailedOtherBody	Повторите попытку чуть позже. Если это повторяется, сведения ниже помогут администратору сервера.

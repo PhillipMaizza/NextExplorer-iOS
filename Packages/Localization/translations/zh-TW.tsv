@@ -1505,7 +1505,6 @@ emptyGuide.searchNoMatchesAnywhereTip	請檢查拼字，或試著輸入名稱的
 emptyGuide.searchFailedTitle	搜尋未完成
 emptyGuide.clearSearch	清除搜尋
 emptyGuide.searchFailedBanner	伺服器搜尋未完成。
-browse.serverProblemFooter	伺服器發生問題。
 settings.sectionFolders	檔案夾
 browse.actionOpenAtLaunch	啟動時打開
 browse.actionStopOpeningAtLaunch	停止啟動時打開
@@ -1531,3 +1530,17 @@ browse.searchInspectorTip	選擇一個結果，查看它的位置和相符方式
 fileInfo.rowMatched	符合
 fileInfo.rowLine	行
 fileInfo.quickShowInFolder	在檔案夾中顯示
+emptyGuide.listFailedTitle	無法連線伺服器
+emptyGuide.listFailedChecks	請檢查以下項目，然後再試一次：
+emptyGuide.listFailedNetwork	Wi-Fi 或其他網路已開啟
+emptyGuide.listFailedVPN	VPN 已連線（若伺服器需要）
+emptyGuide.listFailedServer	伺服器正在 %@ 上執行
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	打開離線
+emptyGuide.details	詳細資訊
+emptyGuide.listFailedOfflineTitle	你目前離線
+emptyGuide.listFailedServerBody	伺服器可能正忙碌或正在重新啟動，再試一次通常就能成功。
+emptyGuide.listFailedNoAccessTitle	你沒有存取權
+emptyGuide.listFailedNoAccessBody	請伺服器管理者為你的帳號授予存取權。
+emptyGuide.listFailedOtherTitle	無法載入此列表
+emptyGuide.listFailedOtherBody	請稍後再試一次。如果持續發生，下方的詳細資訊可以協助伺服器管理者。

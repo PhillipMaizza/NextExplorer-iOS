@@ -126,8 +126,14 @@ struct SharedView: View {
                     store.send(.detailDismissed)
                 }
             )
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if isRegularLayout, case let .cached(fetchedAt) = store.dataSources[store.segment] ?? .live {
+                    SavedCopyBanner(fetchedAt: fetchedAt) { store.send(.refreshRequested) }
+                        .transition(.opacity)
+                }
+            }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                if case let .cached(fetchedAt) = store.dataSources[store.segment] ?? .live {
+                if !isRegularLayout, case let .cached(fetchedAt) = store.dataSources[store.segment] ?? .live {
                     DSInfoCard(L10n.Browse.offlineBannerDetail(OfflineRelativeTime.string(from: fetchedAt)))
                         .padding(.horizontal, .space16)
                         .padding(.vertical, .space8)

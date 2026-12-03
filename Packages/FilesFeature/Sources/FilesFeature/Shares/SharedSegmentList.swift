@@ -95,7 +95,7 @@ struct SharedSegmentList: View {
         .overlay {
             ListStateOverlay(
                 phase: listPhase,
-                errorMessage: errorMessage,
+                loadPhase: phase,
                 emptyIcon: IconKit.link,
                 emptyMessage: store.state.emptyMessage(for: segment),
                 noResultsMessage: store.state.noResultsMessage(for: segment),

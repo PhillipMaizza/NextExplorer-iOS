@@ -1545,7 +1545,6 @@ emptyGuide.searchNoMatchesAnywhereTip	Controlla l’ortografia o prova con una p
 emptyGuide.searchFailedTitle	La ricerca non è terminata
 emptyGuide.clearSearch	Cancella ricerca
 emptyGuide.searchFailedBanner	La ricerca sul server non è terminata.
-browse.serverProblemFooter	Il server ha avuto un problema.
 settings.sectionFolders	Cartelle
 browse.actionOpenAtLaunch	Apri all’avvio
 browse.actionStopOpeningAtLaunch	Non aprire più all’avvio
@@ -1571,3 +1570,17 @@ browse.searchInspectorTip	Seleziona un risultato per vedere dove si trova e cosa
 fileInfo.rowMatched	Corrispondenza
 fileInfo.rowLine	Riga
 fileInfo.quickShowInFolder	Mostra nella cartella
+emptyGuide.listFailedTitle	Impossibile raggiungere il server
+emptyGuide.listFailedChecks	Controlla questi punti, poi riprova:
+emptyGuide.listFailedNetwork	Il Wi-Fi o un’altra rete è attiva
+emptyGuide.listFailedVPN	La VPN è connessa, se il server la richiede
+emptyGuide.listFailedServer	Il server è in esecuzione su %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Apri Offline
+emptyGuide.details	Dettagli
+emptyGuide.listFailedOfflineTitle	Sei offline
+emptyGuide.listFailedServerBody	Potrebbe essere occupato o in riavvio, quindi riprovare di solito funziona.
+emptyGuide.listFailedNoAccessTitle	Non hai accesso
+emptyGuide.listFailedNoAccessBody	Chiedi all’amministratore del server di dare accesso al tuo account.
+emptyGuide.listFailedOtherTitle	Impossibile caricare questo elenco
+emptyGuide.listFailedOtherBody	Riprova tra un momento. Se continua a succedere, i dettagli qui sotto aiutano l’amministratore del server.

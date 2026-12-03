@@ -1545,7 +1545,6 @@ emptyGuide.searchNoMatchesAnywhereTip	Controleer de spelling of probeer een deel
 emptyGuide.searchFailedTitle	Zoeken is niet voltooid
 emptyGuide.clearSearch	Zoekopdracht wissen
 emptyGuide.searchFailedBanner	Zoeken op de server is niet voltooid.
-browse.serverProblemFooter	De server liep tegen een probleem aan.
 settings.sectionFolders	Mappen
 browse.actionOpenAtLaunch	Openen bij starten
 browse.actionStopOpeningAtLaunch	Niet meer openen bij starten
@@ -1571,3 +1570,17 @@ browse.searchInspectorTip	Selecteer een resultaat om te zien waar het staat en w
 fileInfo.rowMatched	Overeenkomst
 fileInfo.rowLine	Regel
 fileInfo.quickShowInFolder	Toon in map
+emptyGuide.listFailedTitle	Kan de server niet bereiken
+emptyGuide.listFailedChecks	Controleer dit en probeer het opnieuw:
+emptyGuide.listFailedNetwork	Wifi of een ander netwerk staat aan
+emptyGuide.listFailedVPN	VPN is verbonden, als de server dat nodig heeft
+emptyGuide.listFailedServer	De server draait op %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Open Offline
+emptyGuide.details	Details
+emptyGuide.listFailedOfflineTitle	Je bent offline
+emptyGuide.listFailedServerBody	Hij is misschien druk of start opnieuw op, dus opnieuw proberen werkt meestal.
+emptyGuide.listFailedNoAccessTitle	Je hebt geen toegang
+emptyGuide.listFailedNoAccessBody	Vraag de beheerder van de server om je account toegang te geven.
+emptyGuide.listFailedOtherTitle	Kan deze lijst niet laden
+emptyGuide.listFailedOtherBody	Probeer het zo opnieuw. Blijft het gebeuren, dan helpen de details hieronder de beheerder van de server.

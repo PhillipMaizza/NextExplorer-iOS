@@ -1505,7 +1505,6 @@ emptyGuide.searchNoMatchesAnywhereTip	綴りを確認するか、名前の一部
 emptyGuide.searchFailedTitle	検索を完了できませんでした
 emptyGuide.clearSearch	検索を消去
 emptyGuide.searchFailedBanner	サーバでの検索を完了できませんでした。
-browse.serverProblemFooter	サーバで問題が発生しました。
 settings.sectionFolders	フォルダ
 browse.actionOpenAtLaunch	起動時に開く
 browse.actionStopOpeningAtLaunch	起動時に開くのをやめる
@@ -1531,3 +1530,17 @@ browse.searchInspectorTip	結果を選択すると、場所と一致した内容
 fileInfo.rowMatched	一致
 fileInfo.rowLine	行
 fileInfo.quickShowInFolder	フォルダで表示
+emptyGuide.listFailedTitle	サーバに接続できませんでした
+emptyGuide.listFailedChecks	次を確認してから、もう一度お試しください:
+emptyGuide.listFailedNetwork	Wi-Fiまたは他のネットワークがオン
+emptyGuide.listFailedVPN	サーバに必要な場合はVPNが接続済み
+emptyGuide.listFailedServer	サーバが%@で稼働中
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	オフラインを開く
+emptyGuide.details	詳細
+emptyGuide.listFailedOfflineTitle	オフラインです
+emptyGuide.listFailedServerBody	混雑しているか再起動中の可能性があるため、もう一度試すと通常は成功します。
+emptyGuide.listFailedNoAccessTitle	アクセス権がありません
+emptyGuide.listFailedNoAccessBody	サーバの管理者にアカウントへのアクセス権の付与を依頼してください。
+emptyGuide.listFailedOtherTitle	このリストを読み込めませんでした
+emptyGuide.listFailedOtherBody	しばらくしてからもう一度お試しください。繰り返し起きる場合は、下の詳細がサーバの管理者の役に立ちます。

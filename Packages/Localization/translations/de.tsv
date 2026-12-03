@@ -1545,7 +1545,6 @@ emptyGuide.searchNoMatchesAnywhereTip	Prüf die Schreibweise oder versuch es mit
 emptyGuide.searchFailedTitle	Die Suche wurde nicht abgeschlossen
 emptyGuide.clearSearch	Suche löschen
 emptyGuide.searchFailedBanner	Die Suche auf dem Server wurde nicht abgeschlossen.
-browse.serverProblemFooter	Auf dem Server ist ein Problem aufgetreten.
 settings.sectionFolders	Ordner
 browse.actionOpenAtLaunch	Beim Start öffnen
 browse.actionStopOpeningAtLaunch	Nicht mehr beim Start öffnen
@@ -1571,3 +1570,17 @@ browse.searchInspectorTip	Wähle einen Treffer, um zu sehen, wo er liegt und was
 fileInfo.rowMatched	Treffer
 fileInfo.rowLine	Zeile
 fileInfo.quickShowInFolder	Im Ordner zeigen
+emptyGuide.listFailedTitle	Server nicht erreichbar
+emptyGuide.listFailedChecks	Prüfe Folgendes und versuche es erneut:
+emptyGuide.listFailedNetwork	WLAN oder ein anderes Netzwerk ist aktiv
+emptyGuide.listFailedVPN	VPN ist verbunden, falls der Server eines braucht
+emptyGuide.listFailedServer	Der Server läuft unter %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Offline öffnen
+emptyGuide.details	Details
+emptyGuide.listFailedOfflineTitle	Du bist offline
+emptyGuide.listFailedServerBody	Er ist vielleicht ausgelastet oder startet neu, ein neuer Versuch klappt meist.
+emptyGuide.listFailedNoAccessTitle	Du hast keinen Zugriff
+emptyGuide.listFailedNoAccessBody	Bitte den Admin des Servers, deinem Konto Zugriff zu geben.
+emptyGuide.listFailedOtherTitle	Liste konnte nicht geladen werden
+emptyGuide.listFailedOtherBody	Versuche es gleich noch einmal. Passiert das öfter, helfen die Details unten dem Admin des Servers.

@@ -1658,7 +1658,20 @@ emptyGuide.searchNoMatchesAnywhereTip	Check the spelling, or try part of the nam
 emptyGuide.searchFailedTitle	Search didn't finish
 emptyGuide.clearSearch	Clear Search
 emptyGuide.searchFailedBanner	Server search didn't finish.
-browse.serverProblemFooter	The server ran into a problem.
+emptyGuide.listFailedTitle	Couldn't reach the server
+emptyGuide.listFailedChecks	Check these, then try again:
+emptyGuide.listFailedNetwork	Wi-Fi or another network is on
+emptyGuide.listFailedVPN	VPN is connected, if the server needs one
+emptyGuide.listFailedServer	The server is running at %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Open Offline
+emptyGuide.details	Details
+emptyGuide.listFailedOfflineTitle	You're offline
+emptyGuide.listFailedServerBody	It may be busy or restarting, so trying again usually works.
+emptyGuide.listFailedNoAccessTitle	You don't have access
+emptyGuide.listFailedNoAccessBody	Ask the server's admin to give your account access.
+emptyGuide.listFailedOtherTitle	Couldn't load this list
+emptyGuide.listFailedOtherBody	Try again in a moment. If it keeps happening, the details below help the server's admin.
 settings.sectionFolders	Folders
 browse.actionOpenAtLaunch	Open at Launch
 browse.actionStopOpeningAtLaunch	Stop Opening at Launch

@@ -1519,7 +1519,6 @@ emptyGuide.searchNoMatchesAnywhereTip	בדקו את האיות או נסו חל�
 emptyGuide.searchFailedTitle	החיפוש לא הסתיים
 emptyGuide.clearSearch	ניקוי החיפוש
 emptyGuide.searchFailedBanner	החיפוש בשרת לא הסתיים.
-browse.serverProblemFooter	השרת נתקל בבעיה.
 settings.sectionFolders	תיקיות
 browse.actionOpenAtLaunch	פתיחה בהפעלה
 browse.actionStopOpeningAtLaunch	הפסקת פתיחה בהפעלה
@@ -1545,3 +1544,17 @@ browse.searchInspectorTip	בחרו תוצאה כדי לראות היכן היא 
 fileInfo.rowMatched	התאמה
 fileInfo.rowLine	שורה
 fileInfo.quickShowInFolder	הצג בתיקייה
+emptyGuide.listFailedTitle	לא ניתן להתחבר לשרת
+emptyGuide.listFailedChecks	יש לבדוק את הדברים הבאים ולנסות שוב:
+emptyGuide.listFailedNetwork	Wi-Fi או רשת אחרת פועלים
+emptyGuide.listFailedVPN	VPN מחובר, אם השרת דורש זאת
+emptyGuide.listFailedServer	השרת פועל בכתובת %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	פתיחת לא מקוון
+emptyGuide.details	פרטים
+emptyGuide.listFailedOfflineTitle	אין חיבור לאינטרנט
+emptyGuide.listFailedServerBody	ייתכן שהוא עמוס או מופעל מחדש, ולכן ניסיון נוסף בדרך כלל מצליח.
+emptyGuide.listFailedNoAccessTitle	אין לך גישה
+emptyGuide.listFailedNoAccessBody	יש לבקש ממנהל השרת לתת גישה לחשבון שלך.
+emptyGuide.listFailedOtherTitle	לא ניתן לטעון את הרשימה
+emptyGuide.listFailedOtherBody	יש לנסות שוב בעוד רגע. אם זה חוזר, הפרטים למטה יעזרו למנהל השרת.

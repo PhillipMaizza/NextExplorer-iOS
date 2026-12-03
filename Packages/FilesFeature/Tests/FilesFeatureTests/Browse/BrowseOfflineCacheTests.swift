@@ -119,7 +119,7 @@ struct BrowseOfflineCacheTests {
         }
         await store.receive(\.itemsResponse.failure)
         await store.receive(\.offlineListingResolved) {
-            $0.phase = .failed(FilesClientError.offline.userMessage)
+            $0.phase = .failure(.offline)
         }
         favorites.open()
         await store.receive(\.favoritesResponse) {

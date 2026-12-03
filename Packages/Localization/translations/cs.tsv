@@ -1558,7 +1558,6 @@ emptyGuide.searchNoMatchesAnywhereTip	Zkontrolujte pravopis, nebo zkuste jen č�
 emptyGuide.searchFailedTitle	Hledání se nedokončilo
 emptyGuide.clearSearch	Vymazat hledání
 emptyGuide.searchFailedBanner	Hledání na serveru se nedokončilo.
-browse.serverProblemFooter	Server narazil na problém.
 settings.sectionFolders	Složky
 browse.actionOpenAtLaunch	Otevřít při spuštění
 browse.actionStopOpeningAtLaunch	Neotevírat při spuštění
@@ -1584,3 +1583,17 @@ browse.searchInspectorTip	Vyberte výsledek a uvidíte, kde je a v čem se shodu
 fileInfo.rowMatched	Shoda
 fileInfo.rowLine	Řádek
 fileInfo.quickShowInFolder	Ukázat ve složce
+emptyGuide.listFailedTitle	Server se nepodařilo zastihnout
+emptyGuide.listFailedChecks	Zkontrolujte tyto body a zkuste to znovu:
+emptyGuide.listFailedNetwork	Wi-Fi nebo jiná síť je zapnutá
+emptyGuide.listFailedVPN	VPN je připojená, pokud ji server vyžaduje
+emptyGuide.listFailedServer	Server běží na adrese %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Otevřít offline
+emptyGuide.details	Podrobnosti
+emptyGuide.listFailedOfflineTitle	Jste offline
+emptyGuide.listFailedServerBody	Může být zaneprázdněný nebo se restartuje, takže další pokus obvykle pomůže.
+emptyGuide.listFailedNoAccessTitle	Nemáte přístup
+emptyGuide.listFailedNoAccessBody	Požádejte správce serveru, aby vašemu účtu udělil přístup.
+emptyGuide.listFailedOtherTitle	Tento seznam se nepodařilo načíst
+emptyGuide.listFailedOtherBody	Zkuste to za chvíli znovu. Pokud se to opakuje, podrobnosti níže pomohou správci serveru.

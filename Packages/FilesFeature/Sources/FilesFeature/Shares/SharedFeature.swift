@@ -566,7 +566,7 @@ public struct SharedFeature {
     private func failLoad(_ state: inout State, segment: Segment, _ error: FilesClientError) -> Effect<Action> {
         let segmentEmpty = (segment == .byMe ? state.byMe : state.withMe).isEmpty
         if segmentEmpty {
-            state.phases[segment] = .failed(error.userMessage)
+            state.phases[segment] = .failure(error)
         } else {
             state.phases[segment] = .loaded
             state.actionErrorMessage = error.userMessage

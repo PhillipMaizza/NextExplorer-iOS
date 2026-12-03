@@ -167,7 +167,7 @@ struct BrowseListingFailureTests {
             $0.listingFailure = .serverProblem(statusCode: 500)
         }
         await store.receive(\.offlineListingResolved) {
-            $0.phase = .failed(serverError.userMessage)
+            $0.phase = .failure(serverError)
         }
         favorites.open()
         await store.receive(\.favoritesResponse) {

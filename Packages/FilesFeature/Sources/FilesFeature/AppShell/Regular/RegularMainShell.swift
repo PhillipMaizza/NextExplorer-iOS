@@ -12,11 +12,13 @@
         let store: StoreOf<MainTabFeature>
         @State private var isRailChosen: Bool?
         @State private var browseOpener: SectionOpener
+        @State private var offlineOpener: SectionOpener
         @Environment(\.layoutSize) private var layoutSize
 
         init(store: StoreOf<MainTabFeature>) {
             self.store = store
             _browseOpener = State(initialValue: SectionOpener { store.send(.tabSelected(.browse)) })
+            _offlineOpener = State(initialValue: SectionOpener { store.send(.tabSelected(.downloads)) })
         }
 
         private var canFitSidebar: Bool {
@@ -70,6 +72,9 @@
                     section
                         .environment(\.isSplitViewDetail, true)
                         .environment(\.showBrowse, browseOpener)
+                        .environment(\.showOffline, offlineOpener)
+                        .environment(\.serverHost, store.browse.root.serverURL.host())
+                        .monitorsDeviceNetwork()
                 }
                 .padding(.top, PaneBarMetrics.top)
             }

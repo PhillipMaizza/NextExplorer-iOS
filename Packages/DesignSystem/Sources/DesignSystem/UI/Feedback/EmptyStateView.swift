@@ -31,12 +31,12 @@ public struct EmptyStateView: View {
 
     public var body: some View {
         #if os(macOS)
-            // The Mac's own empty state, with Retry as a button under the message.
             ContentUnavailableView {
                 Label { Text(message) } icon: { icon }
             } actions: {
                 if let retry {
                     Button(L10n.Common.retry, action: retry)
+                        .buttonStyle(.macDS(.primary, size: .small))
                 }
             }
         #else

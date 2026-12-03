@@ -116,7 +116,7 @@
                 .overlay {
                     ListStateOverlay(
                         phase: listPhase,
-                        errorMessage: phase.errorMessage,
+                        loadPhase: phase,
                         emptyIcon: IconKit.link,
                         emptyMessage: store.state.emptyMessage(for: segment),
                         noResultsMessage: store.state.noResultsMessage(for: segment),

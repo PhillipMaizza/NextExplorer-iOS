@@ -1475,7 +1475,6 @@ emptyGuide.searchNoMatchesAnywhereTip	Yazımı kontrol edin veya adın bir kısm
 emptyGuide.searchFailedTitle	Arama tamamlanmadı
 emptyGuide.clearSearch	Aramayı Temizle
 emptyGuide.searchFailedBanner	Sunucudaki arama tamamlanmadı.
-browse.serverProblemFooter	Sunucu bir sorunla karşılaştı.
 settings.sectionFolders	Klasörler
 browse.actionOpenAtLaunch	Açılışta Aç
 browse.actionStopOpeningAtLaunch	Açılışta Açmayı Durdur
@@ -1501,3 +1500,17 @@ browse.searchInspectorTip	Nerede olduğunu ve nasıl eşleştiğini görmek içi
 fileInfo.rowMatched	Eşleşme
 fileInfo.rowLine	Satır
 fileInfo.quickShowInFolder	Klasörde Göster
+emptyGuide.listFailedTitle	Sunucuya ulaşılamadı
+emptyGuide.listFailedChecks	Bunları kontrol edip yeniden deneyin:
+emptyGuide.listFailedNetwork	Wi-Fi veya başka bir ağ açık
+emptyGuide.listFailedVPN	Sunucu gerektiriyorsa VPN bağlı
+emptyGuide.listFailedServer	Sunucu %@ adresinde çalışıyor
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Çevrimdışı'nı Aç
+emptyGuide.details	Ayrıntılar
+emptyGuide.listFailedOfflineTitle	Çevrimdışısınız
+emptyGuide.listFailedServerBody	Sunucu meşgul olabilir veya yeniden başlıyor olabilir, bu yüzden yeniden denemek genelde işe yarar.
+emptyGuide.listFailedNoAccessTitle	Erişiminiz yok
+emptyGuide.listFailedNoAccessBody	Sunucu yöneticisinden hesabınıza erişim vermesini isteyin.
+emptyGuide.listFailedOtherTitle	Bu liste yüklenemedi
+emptyGuide.listFailedOtherBody	Biraz sonra yeniden deneyin. Tekrarlarsa aşağıdaki ayrıntılar sunucu yöneticisine yardımcı olur.

@@ -295,7 +295,7 @@ struct SettingsView: View {
                 DestinationPickerView(store: pickerStore)
             }
             .sheet(item: $store.scope(state: \.offlineSelection, action: \.offlineSelection)) { selectionStore in
-                if isMacStyle {
+                if isRegularLayout {
                     MacOfflineSelectionSheet(store: selectionStore)
                 } else {
                     OfflineSelectionView(store: selectionStore)
@@ -322,14 +322,6 @@ struct SettingsView: View {
                     store.send(.refreshOfflineSize)
                 }
             }
-    }
-
-    private var isMacStyle: Bool {
-        #if os(macOS)
-            true
-        #else
-            isRegularLayout
-        #endif
     }
 
     private var userManagementToastBinding: Binding<DSToastMessage?> {

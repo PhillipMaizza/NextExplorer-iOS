@@ -113,7 +113,7 @@ extension BrowseFeature {
             state.dataSource = .live
             state.items = []
             state.access = nil
-            state.phase = .failed(error.userMessage)
+            state.phase = .failure(error)
             listingChanged(&state)
             return .none
         }
@@ -122,7 +122,7 @@ extension BrowseFeature {
             state.fileActionErrorMessage = error.userMessage
             return computeOfflineAvailability(&state)
         }
-        state.phase = .failed(error.userMessage)
+        state.phase = .failure(error)
         return .none
     }
 

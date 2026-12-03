@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import DesignSystem
+import Localization
 import SwiftUI
 
 struct BrowseSearchHeaderExtras: View {
@@ -7,26 +8,26 @@ struct BrowseSearchHeaderExtras: View {
     @Environment(\.isRegularLayout) private var isRegularLayout
 
     var body: some View {
+        if isRegularLayout, !store.isSearching, case let .cached(fetchedAt) = store.dataSource {
+            SavedCopyBanner(
+                fetchedAt: fetchedAt,
+                reason: store.savedCopyFailure
+            ) {
+                store.send(.refreshButtonTapped)
+            }
+            .transition(.opacity)
+        }
         #if os(iOS)
             BrowseFilterChipRow(store: store)
                 .padding(.horizontal, isRegularLayout ? PaneInset.sectionHeader : .zero)
                 .padding(.bottom, isRegularLayout ? .space12 : .zero)
-        #endif
-        if showsFailedBanner {
-            SearchFailedBanner(inset: isRegularLayout ? PaneInset.sectionHeader : PaneInset.card) {
-                store.send(.searchRetryTapped)
+            if isRegularLayout, store.isSearchFailedBannerShown {
+                FailureBanner(title: L10n.EmptyGuide.searchFailedBanner, inset: PaneInset.sectionHeader) {
+                    store.send(.searchRetryTapped)
+                }
+                .transition(.opacity)
             }
-            .transition(.opacity)
-        }
-    }
-
-    private var showsFailedBanner: Bool {
-        #if os(macOS)
-            let isRegular = true
-        #else
-            let isRegular = isRegularLayout
         #endif
-        return isRegular && store.searchFailureMessage != nil && !store.isEverySearchLaneEmpty
     }
 }
 

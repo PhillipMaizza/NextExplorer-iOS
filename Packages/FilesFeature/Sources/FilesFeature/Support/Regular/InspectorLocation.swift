@@ -12,7 +12,7 @@ enum InspectorLocation {
         PersonalSpace.folderTitle(parent)
     }
 
-    static func trail(parent: String) -> String {
-        parent.isEmpty ? PersonalSpace.folderTitle(parent) : PersonalSpace.trail(parent)
+    static func trail(parent: String, shareNames: [String: String] = [:]) -> String {
+        parent.isEmpty ? PersonalSpace.folderTitle(parent) : PersonalSpace.trail(parent, shareNames: shareNames)
     }
 }

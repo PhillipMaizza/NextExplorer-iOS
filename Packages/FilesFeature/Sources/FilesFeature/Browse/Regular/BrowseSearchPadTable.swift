@@ -54,7 +54,7 @@
                         serverURL: store.preferences.shouldShowThumbnails ? store.serverURL : nil
                     )
                 case .location:
-                    Text(InspectorLocation.trail(parent: result.path))
+                    Text(InspectorLocation.trail(parent: result.path, shareNames: store.receivedShareNames))
                         .truncationMode(.head)
                         .foregroundStyle(Color.macChromeSecondary)
                 }

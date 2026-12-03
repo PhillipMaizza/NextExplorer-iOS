@@ -517,7 +517,7 @@ public struct FavoritesFeature {
                 // A first search with nothing on screen shows the full screen failure; a refine over
                 // existing results keeps them and surfaces a toast instead.
                 if state.fileSearchResults == nil {
-                    state.searchPhase = .failed(error.userMessage)
+                    state.searchPhase = .failure(error)
                 } else {
                     state.searchPhase = .loaded
                     state.actionErrorMessage = error.userMessage
@@ -738,7 +738,7 @@ public struct FavoritesFeature {
     /// list stays `.loaded` and toasts instead.
     private func failLoad(_ state: inout State, _ error: FilesClientError) -> Effect<Action> {
         if state.favorites.isEmpty {
-            state.phase = .failed(error.userMessage)
+            state.phase = .failure(error)
         } else {
             state.phase = .loaded
             state.actionErrorMessage = error.userMessage

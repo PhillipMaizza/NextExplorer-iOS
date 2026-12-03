@@ -615,6 +615,7 @@
                 )
                 UITestSupport.fail(
                     UITestArea.parse(environment[UITestLaunchKey.failingAreas.rawValue]),
+                    as: UITestFailure(rawValue: environment[UITestLaunchKey.failure.rawValue] ?? "") ?? .network,
                     in: &$0.filesClient
                 )
                 if environment[UITestSupport.searchOfflineKey] == UITestLaunchKey.on {

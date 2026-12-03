@@ -1,4 +1,5 @@
 import CoreModels
+import DesignSystem
 import Foundation
 import SwiftUI
 
@@ -65,7 +66,7 @@ struct VideoPlayerHost: View {
 
     var body: some View {
         Group {
-            if shouldUseVLCFallback, !currentURL.isFileURL, isMac {
+            if shouldUseVLCFallback, !currentURL.isFileURL, Platform.isMac {
                 macLocalCopy
             } else if shouldUseVLCFallback {
                 VLCPlayerView(
@@ -97,14 +98,6 @@ struct VideoPlayerHost: View {
         // A new identity when the URL switches, so the player view reinitialises against the new
         // source (its `AVPlayer` is built once in `init`).
         .id(currentURL)
-    }
-
-    private var isMac: Bool {
-        #if os(macOS)
-            true
-        #else
-            false
-        #endif
     }
 
     @ViewBuilder

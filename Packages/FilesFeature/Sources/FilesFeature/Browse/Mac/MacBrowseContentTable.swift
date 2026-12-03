@@ -3,6 +3,7 @@
     import CoreModels
     import DesignSystem
     import Foundation
+    import Localization
     import SwiftUI
 
     /// Browse on the Mac: the sortable file table with the saved copy note under it (a table has
@@ -23,11 +24,8 @@
                 searchContent
                     .transition(.opacity)
             } else {
-                VStack(spacing: 0) {
-                    table
-                    BrowseOfflineFooter(store: store)
-                }
-                .transition(.opacity)
+                table
+                    .transition(.opacity)
             }
         }
 
@@ -40,11 +38,18 @@
                     onToggle: { store.send(.searchCategoryToggled($0)) },
                     onShowAll: { store.send(.searchFilterCleared) }
                 )
+                if store.isSearchFailedBannerShown {
+                    FailureBanner(title: L10n.EmptyGuide.searchFailedBanner, inset: PaneInset.sectionHeader) {
+                        store.send(.searchRetryTapped)
+                    }
+                    .transition(.opacity)
+                }
                 MacSearchResultsTable(
                     sections: store.searchResultSections,
                     lanes: store.searchLanes,
                     favoritePaths: store.favoritePaths,
                     serverURL: store.preferences.shouldShowThumbnails ? store.serverURL : nil,
+                    shareNames: store.receivedShareNames,
                     isInspecting: store.isInfoFromSearch,
                     onInspect: inspect,
                     onOpen: { store.send(.searchResultTapped($0)) },

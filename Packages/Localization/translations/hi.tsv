@@ -1545,7 +1545,6 @@ emptyGuide.searchNoMatchesAnywhereTip	वर्तनी जाँचें, य
 emptyGuide.searchFailedTitle	खोज पूरी नहीं हुई
 emptyGuide.clearSearch	खोज साफ़ करें
 emptyGuide.searchFailedBanner	सर्वर पर खोज पूरी नहीं हुई।
-browse.serverProblemFooter	सर्वर में समस्या आई।
 settings.sectionFolders	फ़ोल्डर
 browse.actionOpenAtLaunch	लॉन्च पर खोलें
 browse.actionStopOpeningAtLaunch	लॉन्च पर खोलना बंद करें
@@ -1571,3 +1570,17 @@ browse.searchInspectorTip	कोई परिणाम चुनें ताक
 fileInfo.rowMatched	मिलान
 fileInfo.rowLine	पंक्ति
 fileInfo.quickShowInFolder	फ़ोल्डर में दिखाएँ
+emptyGuide.listFailedTitle	सर्वर तक नहीं पहुँच सके
+emptyGuide.listFailedChecks	इन्हें जाँचें, फिर दोबारा कोशिश करें:
+emptyGuide.listFailedNetwork	वाई-फ़ाई या कोई अन्य नेटवर्क चालू है
+emptyGuide.listFailedVPN	VPN कनेक्ट है, अगर सर्वर को इसकी ज़रूरत है
+emptyGuide.listFailedServer	सर्वर %@ पर चल रहा है
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	ऑफ़लाइन खोलें
+emptyGuide.details	विवरण
+emptyGuide.listFailedOfflineTitle	आप ऑफ़लाइन हैं
+emptyGuide.listFailedServerBody	हो सकता है वह व्यस्त हो या रीस्टार्ट हो रहा हो, इसलिए दोबारा कोशिश करना आमतौर पर काम करता है।
+emptyGuide.listFailedNoAccessTitle	आपके पास ऐक्सेस नहीं है
+emptyGuide.listFailedNoAccessBody	सर्वर के एडमिन से अपने खाते को ऐक्सेस देने को कहें।
+emptyGuide.listFailedOtherTitle	यह सूची लोड नहीं हो सकी
+emptyGuide.listFailedOtherBody	थोड़ी देर में फिर से कोशिश करें। अगर यह बार-बार हो, तो नीचे दिए विवरण सर्वर के एडमिन की मदद करते हैं।

@@ -104,7 +104,7 @@ struct BrowseTabServerFeaturesTests {
         }
         if case .failure = answer.result {
             await store.receive(\.path[id: id].offlineListingResolved) {
-                $0.path[id: id]?.phase = .failed(Constants.serverError.userMessage)
+                $0.path[id: id]?.phase = .failure(Constants.serverError)
             }
         }
         answerGate.open()
@@ -123,7 +123,7 @@ struct BrowseTabServerFeaturesTests {
             $0.path[id: id]?.listingFailure = .serverProblem(statusCode: HTTPStatus.internalServerError.rawValue)
         }
         await store.receive(\.path[id: id].offlineListingResolved) {
-            $0.path[id: id]?.phase = .failed(Constants.serverError.userMessage)
+            $0.path[id: id]?.phase = .failure(Constants.serverError)
         }
     }
 

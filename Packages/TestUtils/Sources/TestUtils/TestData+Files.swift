@@ -9,6 +9,7 @@ public enum TestFolder {
     public static let other = "other"
     public static let reports = "Reports"
     public static let trips = "Trips"
+    public static let holiday = "Holiday"
 }
 
 public enum TestFile {
@@ -61,4 +62,6 @@ public enum TestPath {
     public static let docsTrips = "Docs/Trips"
     public static let docsAText = "Docs/a.txt"
     public static let personalSpace = "personal"
+    public static let receivedShare = "share/CEDGWfwhCZ"
+    public static let otherReceivedShare = "share/Other"
 }

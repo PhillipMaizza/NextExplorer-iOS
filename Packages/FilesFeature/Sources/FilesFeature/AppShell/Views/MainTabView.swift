@@ -287,6 +287,7 @@ public struct MainTabView: View {
             }
         }
         .tint(Color.accent)
+        .monitorsDeviceNetwork()
         // The tab bar caches its item views; without a fresh identity when the preference flips,
         // toggling labels off leaves the old titled items on screen. Rebuild on the toggle.
         // `visitedTabs` (MainTabView @State) and the store bound selection both survive it.

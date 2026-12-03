@@ -1505,7 +1505,6 @@ emptyGuide.searchNoMatchesAnywhereTip	请检查拼写，或尝试输入名称的
 emptyGuide.searchFailedTitle	搜索未完成
 emptyGuide.clearSearch	清除搜索
 emptyGuide.searchFailedBanner	服务器搜索未完成。
-browse.serverProblemFooter	服务器遇到了问题。
 settings.sectionFolders	文件夹
 browse.actionOpenAtLaunch	启动时打开
 browse.actionStopOpeningAtLaunch	停止启动时打开
@@ -1531,3 +1530,17 @@ browse.searchInspectorTip	选择一个结果，查看它的位置和匹配方式
 fileInfo.rowMatched	匹配
 fileInfo.rowLine	行
 fileInfo.quickShowInFolder	在文件夹中显示
+emptyGuide.listFailedTitle	无法连接服务器
+emptyGuide.listFailedChecks	请检查以下几项，然后重试：
+emptyGuide.listFailedNetwork	Wi-Fi 或其他网络已打开
+emptyGuide.listFailedVPN	VPN 已连接（如服务器需要）
+emptyGuide.listFailedServer	服务器正在 %@ 上运行
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	打开离线
+emptyGuide.details	详细信息
+emptyGuide.listFailedOfflineTitle	你已离线
+emptyGuide.listFailedServerBody	服务器可能正忙或正在重启，重试通常可以解决。
+emptyGuide.listFailedNoAccessTitle	你没有访问权限
+emptyGuide.listFailedNoAccessBody	请让服务器管理员为你的账户授予访问权限。
+emptyGuide.listFailedOtherTitle	无法载入此列表
+emptyGuide.listFailedOtherBody	请稍后重试。如果反复出现，下方的详细信息可以帮助服务器管理员。

@@ -284,11 +284,13 @@ class UITestCase: XCTestCase {
         searchOffline: Bool = false,
         offlineLaunch: Bool = false,
         failing: Set<UITestArea> = [],
+        failure: UITestFailure = .network,
         empty: Set<UITestArea> = []
     ) -> XCUIApplication {
         let app = XCUIApplication()
         if !failing.isEmpty {
             app.launchEnvironment[UITestLaunchKey.failingAreas.rawValue] = UITestArea.launchValue(failing)
+            app.launchEnvironment[UITestLaunchKey.failure.rawValue] = failure.rawValue
         }
         if !empty.isEmpty {
             app.launchEnvironment[UITestLaunchKey.emptyAreas.rawValue] = UITestArea.launchValue(empty)

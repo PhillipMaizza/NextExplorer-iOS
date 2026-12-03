@@ -13,6 +13,7 @@ public enum UITestLaunchKey: String, CaseIterable, Sendable {
     case offlineLaunch = "UITEST_OFFLINE_LAUNCH"
     /// A comma list of `UITestArea`s whose routes fail, as a server error would.
     case failingAreas = "UITEST_FAIL"
+    case failure = "UITEST_FAILURE"
     /// A comma list of `UITestArea`s whose routes answer with nothing in them.
     case emptyAreas = "UITEST_EMPTY"
 
@@ -20,6 +21,13 @@ public enum UITestLaunchKey: String, CaseIterable, Sendable {
     public static let on = "1"
     /// The `orientation` value that rotates the window.
     public static let landscape = "landscape"
+}
+
+public enum UITestFailure: String, Sendable {
+    case network
+    case serverError
+    case forbidden
+    case badResponse
 }
 
 /// A part of the mocked server a UI test can make fail or come back empty on its own, so one test

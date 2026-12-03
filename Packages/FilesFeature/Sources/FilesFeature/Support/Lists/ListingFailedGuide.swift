@@ -1,0 +1,242 @@
+import CoreModels
+import DesignSystem
+import Localization
+import SwiftUI
+
+private enum Metrics {
+    #if os(macOS)
+        static let maxWidth: CGFloat = 420
+        static let tileSize: CGFloat = .size72
+        static let spacing: CGFloat = .space12
+        static let buttonIconSize: CGFloat = .size16
+        static let buttonSize: DSButtonSize = .medium
+        static var titleType: Typography.TextType {
+            .headline3
+        }
+
+        static var bodyType: Typography.TextType {
+            .body2(.regular)
+        }
+
+        static var detailType: Typography.TextType {
+            .body3(.regular)
+        }
+    #else
+        static let maxWidth: CGFloat = 620
+        static let tileSize: CGFloat = .size112
+        static let spacing: CGFloat = .space16
+        static let buttonIconSize: CGFloat = .size20
+        static let buttonSize: DSButtonSize = .large
+        static var titleType: Typography.TextType {
+            .headline2
+        }
+
+        static var bodyType: Typography.TextType {
+            .subtitle1
+        }
+
+        static var detailType: Typography.TextType {
+            .body2(.regular)
+        }
+    #endif
+}
+
+enum ListingFailedVariant {
+    case offline, unreachable, serverProblem, noAccess, other
+
+    init(_ reason: LoadFailure, network: DeviceNetwork) {
+        switch reason {
+        case .unreachable: self = network == .disconnected ? .offline : .unreachable
+        case .serverProblem: self = .serverProblem
+        case .noAccess: self = .noAccess
+        case .other: self = .other
+        }
+    }
+
+    var icon: Image {
+        switch self {
+        case .offline: IconKit.macSidebarOffline
+        case .noAccess: IconKit.lock
+        case .unreachable, .serverProblem, .other: IconKit.warning
+        }
+    }
+
+    var tone: EmptyGuideTile.Tone {
+        self == .offline ? .accent : .negative
+    }
+
+    var title: String {
+        switch self {
+        case .offline: L10n.EmptyGuide.listFailedOfflineTitle
+        case .unreachable: L10n.EmptyGuide.listFailedTitle
+        case .serverProblem: L10n.EmptyGuide.serverProblemTitle
+        case .noAccess: L10n.EmptyGuide.listFailedNoAccessTitle
+        case .other: L10n.EmptyGuide.listFailedOtherTitle
+        }
+    }
+
+    var body: String {
+        switch self {
+        case .offline, .unreachable: L10n.EmptyGuide.listFailedChecks
+        case .serverProblem: L10n.EmptyGuide.listFailedServerBody
+        case .noAccess: L10n.EmptyGuide.listFailedNoAccessBody
+        case .other: L10n.EmptyGuide.listFailedOtherBody
+        }
+    }
+
+    var hasChecks: Bool {
+        self == .offline || self == .unreachable
+    }
+
+    var shouldOfferOffline: Bool {
+        self == .offline || self == .unreachable || self == .serverProblem
+    }
+}
+
+struct ListingFailedGuide: View {
+    let message: String
+    let reason: LoadFailure
+    let onRetry: () -> Void
+    @Environment(\.showOffline) private var showOffline
+    @Environment(\.serverHost) private var serverHost
+    @Environment(\.deviceNetwork) private var network
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
+
+    var body: some View {
+        #if os(iOS)
+            if isRegularLayout {
+                guide
+            } else {
+                EmptyStateView(icon: IconKit.warning, message: message, retry: onRetry)
+            }
+        #else
+            guide
+        #endif
+    }
+
+    private var variant: ListingFailedVariant {
+        ListingFailedVariant(reason, network: network)
+    }
+
+    private var checks: [String] {
+        [L10n.EmptyGuide.listFailedNetwork, L10n.EmptyGuide.listFailedVPN]
+            + (serverHost.map { [L10n.EmptyGuide.listFailedServer($0)] } ?? [])
+    }
+
+    private var guide: some View {
+        GeometryReader { proxy in
+            ScrollView {
+                column
+                    .frame(maxWidth: .infinity, minHeight: proxy.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+    }
+
+    private var column: some View {
+        VStack(alignment: .leading, spacing: Metrics.spacing) {
+            EmptyGuideTile(icon: variant.icon, size: Metrics.tileSize, tone: variant.tone)
+            VStack(alignment: .leading, spacing: Metrics.spacing) {
+                Text(variant.title)
+                    .type(Metrics.titleType, style: .primaryOnSurface)
+                Text(variant.body)
+                    .type(Metrics.bodyType, style: .secondary)
+                if variant.hasChecks {
+                    checkList
+                }
+            }
+            .accessibilityElement(children: .combine)
+            buttons
+                .padding(.top, .space4)
+            Divider()
+            HStack(alignment: .firstTextBaseline, spacing: .space12) {
+                Text(L10n.EmptyGuide.details)
+                Spacer(minLength: .space12)
+                Text(message)
+                    .multilineTextAlignment(.trailing)
+            }
+            .type(Metrics.detailType, style: .secondary)
+            .accessibilityElement(children: .combine)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: Metrics.maxWidth, alignment: .leading)
+        .padding(.horizontal, .space32)
+        .padding(.vertical, .space24)
+        .animation(DSMotion.stateFade, value: network)
+    }
+
+    private var checkList: some View {
+        Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: .space8, verticalSpacing: .space4) {
+            ForEach(Array(checks.enumerated()), id: \.offset) { index, check in
+                GridRow {
+                    Text(L10n.EmptyGuide.listFailedStep(index + 1))
+                    Text(check)
+                }
+            }
+        }
+        .type(Metrics.bodyType, style: .primaryOnSurface)
+    }
+
+    private var buttons: some View {
+        HStack(spacing: .space12) {
+            Button(L10n.Common.retry, action: onRetry)
+                .buttonStyle(.macDS(.primary, size: Metrics.buttonSize))
+            if variant.shouldOfferOffline, let showOffline {
+                Button {
+                    showOffline()
+                } label: {
+                    Label {
+                        Text(L10n.EmptyGuide.openOffline)
+                    } icon: {
+                        IconKit.macSidebarOffline
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: Metrics.buttonIconSize, height: Metrics.buttonIconSize)
+                    }
+                    .labelStyle(.titleAndIcon)
+                }
+                .buttonStyle(.macDS(.secondary, size: Metrics.buttonSize))
+            }
+        }
+    }
+}
+
+private struct GuidePreview: View {
+    let reason: LoadFailure
+    var network: DeviceNetwork = .connected
+    let message: String
+
+    var body: some View {
+        ListingFailedGuide(message: message, reason: reason) {}
+            .environment(\.serverHost, UITestFixture.Host.primary.rawValue)
+            .environment(\.showOffline, SectionOpener {})
+            .environment(\.deviceNetwork, network)
+            .frame(width: 900, height: 600)
+            .background(Color.macCard)
+            .macPalette()
+    }
+}
+
+#Preview("Couldn't reach the server") {
+    GuidePreview(reason: .unreachable, message: L10n.Error.offline)
+}
+
+#Preview("Offline, dark") {
+    GuidePreview(reason: .unreachable, network: .disconnected, message: L10n.Error.offline)
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Server problem") {
+    GuidePreview(reason: .serverProblem, message: L10n.Error.server(503))
+}
+
+#Preview("No access") {
+    GuidePreview(reason: .noAccess, message: L10n.Error.forbidden)
+}
+
+#Preview("Other, dark") {
+    GuidePreview(reason: .other, message: L10n.Error.decoding)
+        .preferredColorScheme(.dark)
+}

@@ -104,7 +104,7 @@ struct SharedFeatureTests {
         await store.send(.onAppear) { $0.phases[.byMe] = .loading }
         await store.receive(\.sharesResponse)
         await store.receive(\.offlineSharesResolved) {
-            $0.phases[.byMe] = .failed(FilesClientError.offline.userMessage)
+            $0.phases[.byMe] = .failure(.offline)
         }
         usersGate.open()
         await store.receive(\.usersResponse)

@@ -1437,7 +1437,6 @@ emptyGuide.searchNoMatchesAnywhereTip	Kiểm tra chính tả, hoặc thử một
 emptyGuide.searchFailedTitle	Tìm kiếm chưa hoàn tất
 emptyGuide.clearSearch	Xóa tìm kiếm
 emptyGuide.searchFailedBanner	Tìm kiếm trên máy chủ chưa hoàn tất.
-browse.serverProblemFooter	Máy chủ gặp sự cố.
 settings.sectionFolders	Thư mục
 browse.actionOpenAtLaunch	Mở khi khởi chạy
 browse.actionStopOpeningAtLaunch	Ngừng mở khi khởi chạy
@@ -1463,3 +1462,17 @@ browse.searchInspectorTip	Chọn một kết quả để xem vị trí và lý d
 fileInfo.rowMatched	Khớp
 fileInfo.rowLine	Dòng
 fileInfo.quickShowInFolder	Hiện trong thư mục
+emptyGuide.listFailedTitle	Không thể kết nối tới máy chủ
+emptyGuide.listFailedChecks	Hãy kiểm tra các mục sau rồi thử lại:
+emptyGuide.listFailedNetwork	Wi-Fi hoặc mạng khác đang bật
+emptyGuide.listFailedVPN	VPN đã kết nối, nếu máy chủ cần
+emptyGuide.listFailedServer	Máy chủ đang chạy tại %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Mở Ngoại tuyến
+emptyGuide.details	Chi tiết
+emptyGuide.listFailedOfflineTitle	Bạn đang ngoại tuyến
+emptyGuide.listFailedServerBody	Máy chủ có thể đang bận hoặc đang khởi động lại, nên thử lại thường sẽ được.
+emptyGuide.listFailedNoAccessTitle	Bạn không có quyền truy cập
+emptyGuide.listFailedNoAccessBody	Hãy nhờ quản trị viên máy chủ cấp quyền truy cập cho tài khoản của bạn.
+emptyGuide.listFailedOtherTitle	Không thể tải danh sách này
+emptyGuide.listFailedOtherBody	Hãy thử lại sau giây lát. Nếu vẫn xảy ra, chi tiết bên dưới sẽ giúp quản trị viên máy chủ.

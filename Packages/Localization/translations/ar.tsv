@@ -1705,7 +1705,6 @@ emptyGuide.searchNoMatchesAnywhereTip	تحقق من الإملاء، أو جرّ
 emptyGuide.searchFailedTitle	لم يكتمل البحث
 emptyGuide.clearSearch	مسح البحث
 emptyGuide.searchFailedBanner	لم يكتمل البحث على الخادم.
-browse.serverProblemFooter	واجه الخادم مشكلة.
 settings.sectionFolders	المجلدات
 browse.actionOpenAtLaunch	فتح عند التشغيل
 browse.actionStopOpeningAtLaunch	إيقاف الفتح عند التشغيل
@@ -1731,3 +1730,17 @@ browse.searchInspectorTip	حدّد نتيجة لترى مكانها وسبب م�
 fileInfo.rowMatched	التطابق
 fileInfo.rowLine	السطر
 fileInfo.quickShowInFolder	إظهار في المجلد
+emptyGuide.listFailedTitle	تعذر الوصول إلى الخادم
+emptyGuide.listFailedChecks	تحقق مما يلي، ثم حاول مرة أخرى:
+emptyGuide.listFailedNetwork	شبكة Wi-Fi أو شبكة أخرى مفعّلة
+emptyGuide.listFailedVPN	شبكة VPN متصلة، إذا كان الخادم يحتاج إليها
+emptyGuide.listFailedServer	الخادم يعمل على %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	فتح دون اتصال
+emptyGuide.details	التفاصيل
+emptyGuide.listFailedOfflineTitle	أنت غير متصل
+emptyGuide.listFailedServerBody	قد يكون مشغولًا أو يُعاد تشغيله، لذا تنجح إعادة المحاولة عادةً.
+emptyGuide.listFailedNoAccessTitle	ليس لديك صلاحية الوصول
+emptyGuide.listFailedNoAccessBody	اطلب من مسؤول الخادم منح حسابك صلاحية الوصول.
+emptyGuide.listFailedOtherTitle	تعذر تحميل هذه القائمة
+emptyGuide.listFailedOtherBody	حاول مرة أخرى بعد قليل. إذا تكرر ذلك، فالتفاصيل أدناه تساعد مسؤول الخادم.

@@ -264,18 +264,18 @@ public enum PersonalSpace {
         isFirstSegment && segment == rootPath ? L10n.Browse.myFiles : segment
     }
 
-    public static func folderTitle(_ path: String) -> String {
-        names(path).last ?? L10n.Browse.navigationTitle
+    public static func folderTitle(_ path: String, shareNames: [String: String] = [:]) -> String {
+        names(path, shareNames: shareNames).last ?? L10n.Browse.navigationTitle
     }
 
-    public static func trail(_ path: String) -> String {
-        PathTrail.text(names(path).joined(separator: "/"))
+    public static func trail(_ path: String, shareNames: [String: String] = [:]) -> String {
+        PathTrail.text(names(path, shareNames: shareNames).joined(separator: "/"))
     }
 
-    private static func names(_ path: String) -> [String] {
+    private static func names(_ path: String, shareNames: [String: String]) -> [String] {
         let segments = path.split(separator: "/").map(String.init)
-        if segments.count >= 2, segments[0] == receivedSharesRootPath {
-            return [L10n.Shared.sharedWithMe] + segments.dropFirst(2)
+        if let root = receivedShareRoot(of: path) {
+            return [L10n.Shared.sharedWithMe] + [shareNames[root]].compactMap(\.self) + segments.dropFirst(2)
         }
         return segments.enumerated().map { index, segment in
             displayName(forSegment: segment, isFirstSegment: index == 0)

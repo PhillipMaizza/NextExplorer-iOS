@@ -72,9 +72,10 @@ struct TrashFeatureTests {
         }
 
         await store.send(.task) { $0.phase = .loading }
-        await store.receive(\.loadResponse.failure) { $0.phase = .failed(L10n.Trash.loadFailed) }
+        await store
+            .receive(\.loadResponse.failure) { $0.phase = .failed(L10n.Trash.loadFailed, reason: .serverProblem) }
         await store.send(.retryTapped) { $0.phase = .loading }
-        await store.receive(\.loadResponse.failure) { $0.phase = .failed(FilesClientError.offline.userMessage) }
+        await store.receive(\.loadResponse.failure) { $0.phase = .failure(.offline) }
     }
 
     @Test("A reload that fails keeps the list and says why")

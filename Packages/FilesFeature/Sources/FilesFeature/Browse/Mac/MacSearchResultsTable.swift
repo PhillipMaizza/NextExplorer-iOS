@@ -18,6 +18,7 @@
         var lanes: [SearchLane] = []
         let favoritePaths: Set<String>
         var serverURL: URL?
+        var shareNames: [String: String] = [:]
         var isInspecting = false
         var onInspect: (SearchResultItem) -> Void = { _ in }
         let onOpen: (SearchResultItem) -> Void
@@ -44,7 +45,7 @@
                 }
                 .width(min: BrowseTableMetrics.nameColumnMinWidth)
                 TableColumn(L10n.FileInfo.rowLocation, value: \.path) { result in
-                    Text(InspectorLocation.trail(parent: result.path))
+                    Text(InspectorLocation.trail(parent: result.path, shareNames: shareNames))
                         .lineLimit(1)
                         .truncationMode(.head)
                         .foregroundStyle(.secondary)

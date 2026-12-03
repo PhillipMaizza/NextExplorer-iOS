@@ -127,7 +127,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
         await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.favoritesResponse.failure)
         await store.receive(\.offlineFavoritesResolved) {
-            $0.phase = .failed(FilesClientError.offline.userMessage)
+            $0.phase = .failure(.offline)
         }
     }
 

@@ -19,8 +19,8 @@ struct TrashPhaseContent<Empty: View, Loaded: View>: View {
             case .idle, .loading:
                 DSSpinner()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-            case let .failed(message):
-                EmptyStateView(icon: IconKit.warning, message: message, retry: onRetry)
+            case let .failed(message, reason):
+                ListingFailedGuide(message: message, reason: reason, onRetry: onRetry)
             case .loaded:
                 empty()
             }

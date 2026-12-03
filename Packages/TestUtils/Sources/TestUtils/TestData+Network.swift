@@ -56,4 +56,6 @@ public enum TestCacheKey {
 public enum TestFailure {
     /// The message a simulated transport failure carries.
     public static let offline = "offline"
+    public static let serverDown = "Server is down."
+    public static let badResponse = "unexpected body"
 }

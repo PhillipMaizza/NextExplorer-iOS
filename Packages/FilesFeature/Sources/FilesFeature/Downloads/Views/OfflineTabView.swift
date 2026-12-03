@@ -194,13 +194,14 @@ struct OfflineTabView: View {
     private var stateOverlay: some View {
         ListStateOverlay(
             phase: listPhase,
-            errorMessage: store.errorMessage,
+            loadPhase: store.phase,
             emptyIcon: IconKit.availableOffline,
             emptyMessage: L10n.Offline.tabEmpty,
             noResultsMessage: L10n.EmptyState.noSearchMatches(store.searchQuery),
             guide: .offline,
             onRetry: { store.send(.refreshButtonTapped) }
         )
+        .environment(\.showOffline, nil)
     }
 
     private var table: some View {

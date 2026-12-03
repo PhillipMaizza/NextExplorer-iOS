@@ -1625,7 +1625,6 @@ emptyGuide.searchNoMatchesAnywhereTip	Sprawdź pisownię albo spróbuj części 
 emptyGuide.searchFailedTitle	Wyszukiwanie nie zostało ukończone
 emptyGuide.clearSearch	Wyczyść wyszukiwanie
 emptyGuide.searchFailedBanner	Wyszukiwanie na serwerze nie zostało ukończone.
-browse.serverProblemFooter	Na serwerze wystąpił problem.
 settings.sectionFolders	Foldery
 browse.actionOpenAtLaunch	Otwieraj przy uruchomieniu
 browse.actionStopOpeningAtLaunch	Nie otwieraj przy uruchomieniu
@@ -1651,3 +1650,17 @@ browse.searchInspectorTip	Wybierz wynik, aby zobaczyć, gdzie się znajduje i co
 fileInfo.rowMatched	Dopasowanie
 fileInfo.rowLine	Wiersz
 fileInfo.quickShowInFolder	Pokaż w folderze
+emptyGuide.listFailedTitle	Nie można połączyć się z serwerem
+emptyGuide.listFailedChecks	Sprawdź poniższe i spróbuj ponownie:
+emptyGuide.listFailedNetwork	Wi-Fi lub inna sieć jest włączona
+emptyGuide.listFailedVPN	VPN jest połączony, jeśli serwer go wymaga
+emptyGuide.listFailedServer	Serwer działa pod adresem %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Otwórz Offline
+emptyGuide.details	Szczegóły
+emptyGuide.listFailedOfflineTitle	Jesteś offline
+emptyGuide.listFailedServerBody	Może być zajęty lub się restartować, więc ponowna próba zwykle pomaga.
+emptyGuide.listFailedNoAccessTitle	Nie masz dostępu
+emptyGuide.listFailedNoAccessBody	Poproś administratora serwera o nadanie dostępu Twojemu kontu.
+emptyGuide.listFailedOtherTitle	Nie można wczytać tej listy
+emptyGuide.listFailedOtherBody	Spróbuj ponownie za chwilę. Jeśli to się powtarza, szczegóły poniżej pomogą administratorowi serwera.

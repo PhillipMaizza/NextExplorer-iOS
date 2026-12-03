@@ -1545,7 +1545,6 @@ emptyGuide.searchNoMatchesAnywhereTip	Kontrollera stavningen eller försök med 
 emptyGuide.searchFailedTitle	Sökningen blev inte klar
 emptyGuide.clearSearch	Rensa sökning
 emptyGuide.searchFailedBanner	Sökningen på servern blev inte klar.
-browse.serverProblemFooter	Servern stötte på ett problem.
 settings.sectionFolders	Mappar
 browse.actionOpenAtLaunch	Öppna vid start
 browse.actionStopOpeningAtLaunch	Sluta öppna vid start
@@ -1571,3 +1570,17 @@ browse.searchInspectorTip	Välj ett resultat för att se var det finns och hur d
 fileInfo.rowMatched	Träff
 fileInfo.rowLine	Rad
 fileInfo.quickShowInFolder	Visa i mapp
+emptyGuide.listFailedTitle	Kunde inte nå servern
+emptyGuide.listFailedChecks	Kontrollera detta och försök igen:
+emptyGuide.listFailedNetwork	Wi-Fi eller ett annat nätverk är på
+emptyGuide.listFailedVPN	VPN är anslutet, om servern kräver det
+emptyGuide.listFailedServer	Servern körs på %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Öppna Offline
+emptyGuide.details	Detaljer
+emptyGuide.listFailedOfflineTitle	Du är offline
+emptyGuide.listFailedServerBody	Den kan vara upptagen eller starta om, så ett nytt försök brukar fungera.
+emptyGuide.listFailedNoAccessTitle	Du har inte åtkomst
+emptyGuide.listFailedNoAccessBody	Be serverns administratör att ge ditt konto åtkomst.
+emptyGuide.listFailedOtherTitle	Det gick inte att läsa in listan
+emptyGuide.listFailedOtherBody	Försök igen om en stund. Om det fortsätter hjälper informationen nedan serverns administratör.

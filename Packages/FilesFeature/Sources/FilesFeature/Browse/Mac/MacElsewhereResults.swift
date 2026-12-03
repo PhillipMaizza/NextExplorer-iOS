@@ -19,6 +19,7 @@
                     elsewhereNote: note,
                     favoritePaths: store.favoritePaths,
                     serverURL: store.preferences.shouldShowThumbnails ? store.serverURL : nil,
+                    shareNames: store.receivedShareNames,
                     onOpen: { store.send(.searchResultTapped($0)) },
                     fileActions: fileActions
                 )

@@ -1475,7 +1475,6 @@ emptyGuide.searchNoMatchesAnywhereTip	Ellenőrizd a helyesírást, vagy próbál
 emptyGuide.searchFailedTitle	A keresés nem fejeződött be
 emptyGuide.clearSearch	Keresés törlése
 emptyGuide.searchFailedBanner	A keresés a kiszolgálón nem fejeződött be.
-browse.serverProblemFooter	Hiba történt a szerveren.
 settings.sectionFolders	Mappák
 browse.actionOpenAtLaunch	Megnyitás indításkor
 browse.actionStopOpeningAtLaunch	Ne nyíljon meg indításkor
@@ -1501,3 +1500,17 @@ browse.searchInspectorTip	Jelöljön ki egy találatot, hogy lássa, hol van és
 fileInfo.rowMatched	Egyezés
 fileInfo.rowLine	Sor
 fileInfo.quickShowInFolder	Megjelenítés a mappában
+emptyGuide.listFailedTitle	Nem sikerült elérni a szervert
+emptyGuide.listFailedChecks	Ellenőrizd ezeket, majd próbáld újra:
+emptyGuide.listFailedNetwork	A Wi-Fi vagy más hálózat be van kapcsolva
+emptyGuide.listFailedVPN	A VPN csatlakoztatva van, ha a szervernek kell
+emptyGuide.listFailedServer	A szerver fut itt: %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Offline megnyitása
+emptyGuide.details	Részletek
+emptyGuide.listFailedOfflineTitle	Offline vagy
+emptyGuide.listFailedServerBody	Lehet, hogy leterhelt vagy újraindul, ezért egy újabb próba általában sikerül.
+emptyGuide.listFailedNoAccessTitle	Nincs hozzáférésed
+emptyGuide.listFailedNoAccessBody	Kérd meg a szerver adminisztrátorát, hogy adjon hozzáférést a fiókodnak.
+emptyGuide.listFailedOtherTitle	Nem sikerült betölteni a listát
+emptyGuide.listFailedOtherBody	Próbáld újra egy kicsit később. Ha ismétlődik, az alábbi részletek segítenek a szerver adminisztrátorának.

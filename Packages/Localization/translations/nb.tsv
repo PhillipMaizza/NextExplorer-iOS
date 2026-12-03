@@ -1475,7 +1475,6 @@ emptyGuide.searchNoMatchesAnywhereTip	Sjekk stavemåten, eller prøv en del av n
 emptyGuide.searchFailedTitle	Søket ble ikke fullført
 emptyGuide.clearSearch	Tøm søk
 emptyGuide.searchFailedBanner	Søket på serveren ble ikke fullført.
-browse.serverProblemFooter	Serveren fikk et problem.
 settings.sectionFolders	Mapper
 browse.actionOpenAtLaunch	Åpne ved oppstart
 browse.actionStopOpeningAtLaunch	Slutt å åpne ved oppstart
@@ -1501,3 +1500,17 @@ browse.searchInspectorTip	Velg et treff for å se hvor det ligger og hvordan det
 fileInfo.rowMatched	Treff
 fileInfo.rowLine	Linje
 fileInfo.quickShowInFolder	Vis i mappe
+emptyGuide.listFailedTitle	Fikk ikke kontakt med serveren
+emptyGuide.listFailedChecks	Sjekk dette, og prøv igjen:
+emptyGuide.listFailedNetwork	Wi-Fi eller et annet nettverk er på
+emptyGuide.listFailedVPN	VPN er tilkoblet, hvis serveren trenger det
+emptyGuide.listFailedServer	Serveren kjører på %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Åpne Offline
+emptyGuide.details	Detaljer
+emptyGuide.listFailedOfflineTitle	Du er frakoblet
+emptyGuide.listFailedServerBody	Den kan være opptatt eller holde på å starte på nytt, så et nytt forsøk fungerer som regel.
+emptyGuide.listFailedNoAccessTitle	Du har ikke tilgang
+emptyGuide.listFailedNoAccessBody	Be serverens administrator om å gi kontoen din tilgang.
+emptyGuide.listFailedOtherTitle	Kunne ikke laste inn listen
+emptyGuide.listFailedOtherBody	Prøv igjen om litt. Hvis det fortsetter, hjelper detaljene nedenfor serverens administrator.

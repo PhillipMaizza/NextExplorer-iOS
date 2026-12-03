@@ -1437,7 +1437,6 @@ emptyGuide.searchNoMatchesAnywhereTip	Periksa ejaannya, atau coba sebagian nama.
 emptyGuide.searchFailedTitle	Pencarian tidak selesai
 emptyGuide.clearSearch	Bersihkan Pencarian
 emptyGuide.searchFailedBanner	Pencarian di server tidak selesai.
-browse.serverProblemFooter	Server mengalami masalah.
 settings.sectionFolders	Folder
 browse.actionOpenAtLaunch	Buka saat Diluncurkan
 browse.actionStopOpeningAtLaunch	Berhenti Membuka saat Diluncurkan
@@ -1463,3 +1462,17 @@ browse.searchInspectorTip	Pilih hasil untuk melihat lokasinya dan bagaimana hasi
 fileInfo.rowMatched	Cocok
 fileInfo.rowLine	Baris
 fileInfo.quickShowInFolder	Tampilkan di Folder
+emptyGuide.listFailedTitle	Tidak dapat menjangkau server
+emptyGuide.listFailedChecks	Periksa hal berikut, lalu coba lagi:
+emptyGuide.listFailedNetwork	Wi-Fi atau jaringan lain aktif
+emptyGuide.listFailedVPN	VPN tersambung, jika server memerlukannya
+emptyGuide.listFailedServer	Server berjalan di %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Buka Offline
+emptyGuide.details	Detail
+emptyGuide.listFailedOfflineTitle	Anda sedang offline
+emptyGuide.listFailedServerBody	Server mungkin sedang sibuk atau memulai ulang, jadi mencoba lagi biasanya berhasil.
+emptyGuide.listFailedNoAccessTitle	Anda tidak punya akses
+emptyGuide.listFailedNoAccessBody	Minta admin server memberi akses ke akun Anda.
+emptyGuide.listFailedOtherTitle	Tidak dapat memuat daftar ini
+emptyGuide.listFailedOtherBody	Coba lagi sebentar lagi. Jika terus terjadi, detail di bawah membantu admin server.
