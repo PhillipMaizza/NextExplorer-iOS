@@ -74,6 +74,10 @@ class UITestTests(unittest.TestCase):
             {"Thread.sleep": 2, "Task.sleep": 1},
         )
 
+    def test_a_ui_test_pause_on_an_unfulfilled_expectation_is_found(self):
+        text = '_ = XCTWaiter.wait(for: [XCTestExpectation(description: "pause")], timeout: 2)\n'
+        self.assertEqual(check.count_patterns(text, check.UI_PATTERNS), {"unfulfilled expectation": 1})
+
     def test_a_ui_test_may_wait_on_a_condition(self):
         text = "let ok = waitUntil(predicate, on: element)\nlet now = Date()\nXCTWaiter().wait(for: [e], timeout: 3)\n"
         self.assertEqual(check.count_patterns(text, check.UI_PATTERNS), {})

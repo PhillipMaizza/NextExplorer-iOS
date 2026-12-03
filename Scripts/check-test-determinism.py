@@ -23,7 +23,7 @@ Tests must give the same result on every run, on any machine. Scans Packages/*/T
 
 UI tests (NextExplorerUITests) drive a real app, so they wait on a condition with a timeout
 (waitForExistence, waitUntil); only a fixed sleep (Task.sleep, clock.sleep, Thread.sleep, usleep,
-asyncAfter) is banned there. The git excluded QA harness folder is not scanned.
+asyncAfter, or an XCTestExpectation nothing fulfils) is banned there. The git excluded QA harness folder is not scanned.
 
 Every use fails the check: there is no baseline and no allow list. When a test truly needs a banned
 pattern, it is the wrong test; fix it.
@@ -59,7 +59,9 @@ PATTERNS = {
 }
 
 # What a UI test may not do: wait for a fixed time instead of a condition.
-UI_PATTERNS = {name: PATTERNS[name] for name in ("Task.sleep", "clock.sleep", "Thread.sleep", "asyncAfter")}
+UI_PATTERNS = {name: PATTERNS[name] for name in ("Task.sleep", "clock.sleep", "Thread.sleep", "asyncAfter")} | {
+    "unfulfilled expectation": r"\bXCTestExpectation\(description:",
+}
 UI_TESTS = "NextExplorerUITests"
 UI_EXCLUDED = "QA"
 
