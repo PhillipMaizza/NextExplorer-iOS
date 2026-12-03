@@ -178,7 +178,10 @@ struct LoginScreen {
     ) {
         XCTAssertTrue(hostField.waitToAppear(file: file, line: line))
         hostField.clearAndType(host)
-        press(testConnectionButton)
+        for _ in 0 ..< UITestTimeout.tabTapAttempts where !identifierField.exists && testConnectionButton.exists {
+            press(testConnectionButton)
+            _ = identifierField.appears(within: UITestTimeout.short)
+        }
         XCTAssertTrue(identifierField.waitToAppear(
             UITestTimeout.standard,
             "Test connection should advance to the credentials page",

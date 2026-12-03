@@ -165,8 +165,8 @@ struct SettingsScreen {
     }
 
     /// iPad keeps the accounts in the sidebar's account popover; iPhone lists them in Settings.
-    private var keepsAccountsInSidebar: Bool {
-        app.collectionViews["Sidebar"].exists
+    var keepsAccountsInSidebar: Bool {
+        app.buttons[L10n.Settings.sectionAccounts].exists
     }
 
     /// Brings the account list on screen: opens the sidebar's account popover on iPad, nothing to
