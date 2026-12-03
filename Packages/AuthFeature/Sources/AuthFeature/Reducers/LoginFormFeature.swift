@@ -211,9 +211,9 @@ public struct LoginFormFeature {
         }
 
         var isSignInLogOffered: Bool {
-            diagnostics.problemCount >= LoginDiagnostics.problemsBeforeOffer
-                && submitPhase == .idle
+            submitPhase == .idle
                 && oidcPhase == .idle
+                && diagnostics.problemCount >= LoginDiagnostics.problemsBeforeOffer
         }
 
         mutating func logError(_ step: String, _ error: AuthClientError, at timestamp: Date) {

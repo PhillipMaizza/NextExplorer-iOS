@@ -105,7 +105,9 @@ struct MacLoginFooterLinks: View {
             store.send(.changeClientCertificateTapped)
         }
         .disabled(!canManageCertificate)
-        LoginDiagnosticsButton(diagnostics: store.diagnostics)
+        if store.isSignInLogOffered {
+            LoginDiagnosticsButton(diagnostics: store.diagnostics)
+        }
     }
 
     private var certificateTitle: String {
