@@ -67,6 +67,7 @@
             let placeholders = isSkeletonDue ? SharedSegmentList.placeholderItems : []
             let rows = model.rows(placeholders: placeholders, sortOrder: sortOrder)
             table(rows)
+                .id(placeholders.isEmpty)
                 .boardTable(showsHeaders: !rows.isEmpty)
                 .measuredTableWidth($width)
                 // The table's scroll view otherwise draws its header material up under the pinned title.
