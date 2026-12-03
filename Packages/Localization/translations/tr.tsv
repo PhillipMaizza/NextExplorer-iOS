@@ -1514,3 +1514,7 @@ emptyGuide.listFailedNoAccessTitle	Erişiminiz yok
 emptyGuide.listFailedNoAccessBody	Sunucu yöneticisinden hesabınıza erişim vermesini isteyin.
 emptyGuide.listFailedOtherTitle	Bu liste yüklenemedi
 emptyGuide.listFailedOtherBody	Biraz sonra yeniden deneyin. Tekrarlarsa aşağıdaki ayrıntılar sunucu yöneticisine yardımcı olur.
+macSettings.addAccountOnHeader	Şurada hesap ekle
+macSettings.anotherServer	Başka Sunucu
+macSettings.anotherServerDetail	Sunucu adresi girin
+login.errorAccountAlreadyAdded	Zaten %@ olarak oturum açtınız. Bunun yerine o hesaba geçin.

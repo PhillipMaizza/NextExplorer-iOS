@@ -18,11 +18,10 @@
         static let shadowRadius: CGFloat = 30
         static let shadowY: CGFloat = 11
         static let shadowOpacity: Double = 0.35
-        static let addDash: [CGFloat] = [3, 3]
-        static let addStroke: CGFloat = .borderWidthFocused
         static let addGlyph: CGFloat = .iconXSmall
         static let fullBottomInset: CGFloat = 84
         static let railLeadingInset: CGFloat = SidebarRail.width - .space8
+        static let submenuGap: CGFloat = .space4
     }
 
     struct MacAccountPanel: View {
@@ -30,30 +29,37 @@
         let close: () -> Void
         @Environment(\.openSettings) private var openSettings
         @AppStorage(AppStorageKeys.macSettingsPane) private var settingsPane = SettingsCategory.appearance
+        @State private var addMenuPhase = AddAccountMenuPhase.closed
 
         var body: some View {
             VStack(alignment: .leading, spacing: .zero) {
-                header
-                actions
-                separator
-                accounts
-                MacAccountAddRow { run { store.send(.addAccountTapped) } }
-                separator
-                MacAccountPanelRow(icon: IconKit.signOut, title: L10n.Settings.signOutButton, isDestructive: true) {
-                    run { store.send(.signOutButtonTapped) }
+                Group {
+                    header
+                    actions
+                    separator
+                    accounts
                 }
+                .onHoverEnter { addMenuPhase = .closed }
+                MacAccountAddRow(menu: addMenuPhase) { addMenuPhase = .open }
+                    .overlay(alignment: .bottomLeading) {
+                        if addMenuPhase == .open {
+                            addMenu
+                                .offset(x: Metrics.width - .space8 + Metrics.submenuGap)
+                                .transition(.opacity)
+                        }
+                    }
+                Group {
+                    separator
+                    MacAccountPanelRow(icon: IconKit.signOut, title: L10n.Settings.signOutButton, isDestructive: true) {
+                        run { store.send(.signOutButtonTapped) }
+                    }
+                }
+                .onHoverEnter { addMenuPhase = .closed }
             }
             .padding(.space8)
             .frame(width: Metrics.width)
-            .background(
-                RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous)
-                    .fill(Color.macRaisedSurface)
-                    .shadow(
-                        color: .black.opacity(Metrics.shadowOpacity),
-                        radius: Metrics.shadowRadius,
-                        y: Metrics.shadowY
-                    )
-            )
+            .background(MacAccountPanelSurface())
+            .animation(DSMotion.quickFade, value: addMenuPhase)
             .accessibilityElement(children: .contain)
             .accessibilityLabel(L10n.Settings.sectionAccounts)
             .task { store.send(.signInStatusRequested) }
@@ -82,15 +88,20 @@
             }
         }
 
+        private var addMenu: some View {
+            AddAccountChoiceList(servers: store.accountRows.servers) { serverURL in
+                run { store.send(.addAccountTapped(on: serverURL)) }
+            }
+            .padding(.space8)
+            .frame(width: AddAccountChoiceList.panelWidth)
+            .background(MacAccountPanelSurface())
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(L10n.MacSettings.addAccountOnHeader)
+        }
+
         @ViewBuilder
         private var accounts: some View {
-            Text(L10n.MacSettings.switchAccountHeader)
-                .type(.caption(.semibold))
-                .foregroundStyle(Color.secondaryDS)
-                .padding(.horizontal, .space12)
-                .padding(.top, .space8)
-                .padding(.bottom, .space4)
-                .accessibilityAddTraits(.isHeader)
+            MacAccountPanelHeader(title: L10n.MacSettings.switchAccountHeader)
             ForEach(store.accountRows) { account in
                 MacAccountSwitchRow(
                     account: account,
@@ -253,8 +264,8 @@
     }
 
     private struct MacAccountAddRow: View {
+        let menu: AddAccountMenuPhase
         let action: () -> Void
-        @State private var isHovered = false
 
         var body: some View {
             Button(action: action) {
@@ -262,7 +273,7 @@
                     Circle()
                         .strokeBorder(
                             Color.macChromeTertiary,
-                            style: StrokeStyle(lineWidth: Metrics.addStroke, dash: Metrics.addDash)
+                            style: .addAccountRing
                         )
                         .frame(width: Metrics.rowAvatar, height: Metrics.rowAvatar)
                         .overlay {
@@ -277,14 +288,49 @@
                         .type(.body2(.regular))
                         .foregroundStyle(Color.primaryDS)
                     Spacer(minLength: .zero)
+                    IconKit.chevronRight
+                        .iconFrame(.iconXSmall)
+                        .foregroundStyle(Color.secondaryDS)
+                        .accessibilityHidden(true)
                 }
                 .padding(.horizontal, .space12)
                 .frame(maxWidth: .infinity, minHeight: Metrics.accountRowHeight)
-                .background(MacAccountRowFill(isShown: isHovered))
+                .background(MacAccountRowFill(isShown: menu == .open))
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .onHover { isHovered = $0 }
+            .onHover {
+                if $0 {
+                    action()
+                }
+            }
+            .accessibilityAddTraits(menu.accessibilityTraits)
+        }
+    }
+
+    private struct MacAccountPanelHeader: View {
+        let title: String
+
+        var body: some View {
+            Text(title)
+                .type(.caption(.semibold))
+                .foregroundStyle(Color.secondaryDS)
+                .padding(.horizontal, .space12)
+                .padding(.top, .space8)
+                .padding(.bottom, .space4)
+                .accessibilityAddTraits(.isHeader)
+        }
+    }
+
+    private struct MacAccountPanelSurface: View {
+        var body: some View {
+            RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous)
+                .fill(Color.macRaisedSurface)
+                .shadow(
+                    color: .black.opacity(Metrics.shadowOpacity),
+                    radius: Metrics.shadowRadius,
+                    y: Metrics.shadowY
+                )
         }
     }
 

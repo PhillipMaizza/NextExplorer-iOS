@@ -1584,3 +1584,7 @@ emptyGuide.listFailedNoAccessTitle	Je hebt geen toegang
 emptyGuide.listFailedNoAccessBody	Vraag de beheerder van de server om je account toegang te geven.
 emptyGuide.listFailedOtherTitle	Kan deze lijst niet laden
 emptyGuide.listFailedOtherBody	Probeer het zo opnieuw. Blijft het gebeuren, dan helpen de details hieronder de beheerder van de server.
+macSettings.addAccountOnHeader	Account toevoegen op
+macSettings.anotherServer	Andere server
+macSettings.anotherServerDetail	Voer een serveradres in
+login.errorAccountAlreadyAdded	Je bent al ingelogd als %@. Schakel in plaats daarvan over naar dat account.

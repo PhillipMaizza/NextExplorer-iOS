@@ -44,21 +44,30 @@
             .frame(maxHeight: .infinity)
         }
 
-        @ViewBuilder
         private var accounts: some View {
-            let accounts = store.switchableAccounts
-            if !accounts.isEmpty {
-                VStack(spacing: .space8) {
-                    ForEach(accounts) { account in
-                        LockRailAccount(account: account, isCurrent: account.id == store.account.id) {
-                            store.send(.accountTapped(account.id))
-                        }
+            let accounts = store.listedAccounts
+            return VStack(spacing: .space8) {
+                ForEach(accounts) { account in
+                    LockRailAccount(account: account, isCurrent: account.id == store.account.id) {
+                        store.send(.accountTapped(account.id))
                     }
                 }
-                .disabled(store.isBusy)
-                .accessibilityElement(children: .contain)
-                .accessibilityLabel(L10n.Settings.sectionAccounts)
+                AddAccountChooser(servers: accounts.servers, arrowEdge: .leading) {
+                    store.send(.addAccountTapped(on: $0))
+                } label: {
+                    IconKit.plus
+                        .iconFrame(.iconSmall)
+                        .foregroundStyle(Color.secondaryDS)
+                        .frame(width: Constants.tileSize, height: Constants.tileSize)
+                        .background(Circle().strokeBorder(Color.secondaryDS, style: .addAccountRing))
+                        .contentShape(Circle())
+                }
+                .buttonStyle(DSPressableButtonStyle())
+                .accessibilityLabel(L10n.Settings.addAccount)
             }
+            .disabled(store.isBusy)
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(L10n.Settings.sectionAccounts)
         }
     }
 

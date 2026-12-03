@@ -507,9 +507,8 @@ public struct AppFeature {
                     pruneClientCertificates(keeping: serverURL)
                 )
 
-            case .destination(.authenticated(.delegate(.addAccountRequested))):
-                state.addAccount = LoginFormFeature.State()
-                return .none
+            case let .destination(.authenticated(.delegate(.addAccountRequested(serverURL)))):
+                return presentAddAccount(&state, on: serverURL)
 
             case let .destination(.authenticated(.delegate(.activeAccountChanged(credentials)))):
                 guard let credentials else {
@@ -547,6 +546,10 @@ public struct AppFeature {
                 return .none
 
             case let .addAccount(.presented(.delegate(.authenticated(user, serverURL)))):
+                let accountID = SessionCredentials.accountID(serverURL: serverURL, username: user.username)
+                if let existing = state.accounts.first(where: { $0.id == accountID }) {
+                    return refuseAddedAccount(existing, returningTo: state.accounts.first(where: \.isActive)?.id)
+                }
                 // Remounting the app while the sheet was still dismissing left the sheet's
                 // presentation container over the new tree, swallowing every tap. Dismiss first,
                 // adopt from `addAccountSheetDismissed`.
@@ -664,6 +667,30 @@ public struct AppFeature {
             let active = await authClient.activeAccountID()
             await send(.accountsRefreshed(Self.summaries(sessions, activeID: active)))
         }
+    }
+
+    func presentAddAccount(_ state: inout State, on serverURL: URL?) -> Effect<Action> {
+        guard let serverURL else {
+            state.addAccount = LoginFormFeature.State()
+            return .none
+        }
+        var login = LoginFormFeature.State(knownServer: serverURL)
+        login.currentPage = .credentials
+        state.addAccount = login
+        return .send(.addAccount(.presented(.testConnectionButtonTapped)))
+    }
+
+    private func refuseAddedAccount(_ existing: AccountSummary, returningTo activeID: String?) -> Effect<Action> {
+        let authClient = authClient
+        return .concatenate(
+            .run { send in
+                if let activeID, activeID != existing.id {
+                    _ = try? await authClient.switchAccount(activeID)
+                }
+                await send(.addAccount(.presented(.accountAlreadyAdded(existing.displayName))))
+            },
+            refreshAccounts
+        )
     }
 
     func storeProfile(_ credentials: SessionCredentials, of user: User) -> Effect<Action> {

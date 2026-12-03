@@ -1584,3 +1584,7 @@ emptyGuide.listFailedNoAccessTitle	Não tem acesso
 emptyGuide.listFailedNoAccessBody	Peça ao administrador do servidor para dar acesso à sua conta.
 emptyGuide.listFailedOtherTitle	Não foi possível carregar esta lista
 emptyGuide.listFailedOtherBody	Tente novamente daqui a pouco. Se continuar a acontecer, os detalhes abaixo ajudam o administrador do servidor.
+macSettings.addAccountOnHeader	Adicionar uma conta em
+macSettings.anotherServer	Outro servidor
+macSettings.anotherServerDetail	Introduza o endereço de um servidor
+login.errorAccountAlreadyAdded	Já tem sessão iniciada como %@. Mude para essa conta.

@@ -1744,3 +1744,7 @@ emptyGuide.listFailedNoAccessTitle	ليس لديك صلاحية الوصول
 emptyGuide.listFailedNoAccessBody	اطلب من مسؤول الخادم منح حسابك صلاحية الوصول.
 emptyGuide.listFailedOtherTitle	تعذر تحميل هذه القائمة
 emptyGuide.listFailedOtherBody	حاول مرة أخرى بعد قليل. إذا تكرر ذلك، فالتفاصيل أدناه تساعد مسؤول الخادم.
+macSettings.addAccountOnHeader	إضافة حساب على
+macSettings.anotherServer	خادم آخر
+macSettings.anotherServerDetail	أدخل عنوان خادم
+login.errorAccountAlreadyAdded	أنت مسجّل الدخول بالفعل باسم %@. انتقل إلى ذلك الحساب بدلًا من ذلك.

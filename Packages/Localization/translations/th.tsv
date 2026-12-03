@@ -1476,3 +1476,7 @@ emptyGuide.listFailedNoAccessTitle	คุณไม่มีสิทธิ์เ
 emptyGuide.listFailedNoAccessBody	ขอให้ผู้ดูแลเซิร์ฟเวอร์ให้สิทธิ์เข้าถึงแก่บัญชีของคุณ
 emptyGuide.listFailedOtherTitle	ไม่สามารถโหลดรายการนี้
 emptyGuide.listFailedOtherBody	ลองอีกครั้งในอีกสักครู่ หากยังเกิดขึ้นอีก รายละเอียดด้านล่างจะช่วยผู้ดูแลเซิร์ฟเวอร์ได้
+macSettings.addAccountOnHeader	เพิ่มบัญชีบน
+macSettings.anotherServer	เซิร์ฟเวอร์อื่น
+macSettings.anotherServerDetail	ป้อนที่อยู่เซิร์ฟเวอร์
+login.errorAccountAlreadyAdded	คุณลงชื่อเข้าใช้เป็น %@ อยู่แล้ว สลับไปที่บัญชีนั้นแทน

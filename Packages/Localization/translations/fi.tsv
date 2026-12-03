@@ -1514,3 +1514,7 @@ emptyGuide.listFailedNoAccessTitle	Sinulla ei ole käyttöoikeutta
 emptyGuide.listFailedNoAccessBody	Pyydä palvelimen ylläpitäjää antamaan tilillesi käyttöoikeus.
 emptyGuide.listFailedOtherTitle	Luetteloa ei voitu ladata
 emptyGuide.listFailedOtherBody	Yritä hetken päästä uudelleen. Jos tämä toistuu, alla olevat tiedot auttavat palvelimen ylläpitäjää.
+macSettings.addAccountOnHeader	Lisää tili palvelimelle
+macSettings.anotherServer	Muu palvelin
+macSettings.anotherServerDetail	Anna palvelimen osoite
+login.errorAccountAlreadyAdded	Olet jo kirjautunut tilillä %@. Vaihda siihen tiliin.

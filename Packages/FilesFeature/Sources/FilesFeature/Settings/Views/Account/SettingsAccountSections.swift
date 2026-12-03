@@ -26,6 +26,7 @@ struct SettingsAccountsSection: View {
     /// On iPad the sidebar's account popover switches, adds, signs out and opens the second factor,
     /// so the section is left out there.
     @Environment(\.isSplitViewDetail) private var isSplitViewDetail
+    @State private var addAccountCard = AddAccountCardPhase.hidden
 
     private var activeAccount: AccountSummary {
         store.activeAccount
@@ -138,9 +139,12 @@ struct SettingsAccountsSection: View {
     /// Accent tinted to read as the primary "add" affordance, matching its plus icon.
     private var addAccountRow: some View {
         DSNavigationRow(title: L10n.Settings.addAccount, icon: IconKit.plus, accessory: .none, role: .accent) {
-            store.send(.addAccountTapped)
+            addAccountCard = .shown
         }
         .disabled(store.isSigningOut)
+        .addAccountCard($addAccountCard, servers: store.accountRows.servers) {
+            store.send(.addAccountTapped(on: $0))
+        }
     }
 }
 

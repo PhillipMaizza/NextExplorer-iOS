@@ -1544,3 +1544,7 @@ emptyGuide.listFailedNoAccessTitle	アクセス権がありません
 emptyGuide.listFailedNoAccessBody	サーバの管理者にアカウントへのアクセス権の付与を依頼してください。
 emptyGuide.listFailedOtherTitle	このリストを読み込めませんでした
 emptyGuide.listFailedOtherBody	しばらくしてからもう一度お試しください。繰り返し起きる場合は、下の詳細がサーバの管理者の役に立ちます。
+macSettings.addAccountOnHeader	アカウントを追加するサーバ
+macSettings.anotherServer	ほかのサーバ
+macSettings.anotherServerDetail	サーバのアドレスを入力
+login.errorAccountAlreadyAdded	すでに %@ としてサインインしています。そのアカウントに切り替えてください。

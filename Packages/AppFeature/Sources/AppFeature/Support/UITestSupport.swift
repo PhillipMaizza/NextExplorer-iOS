@@ -278,7 +278,7 @@
                     throw AuthClientError.invalidCredentials
                 }
                 sessions.upsert(credentials(serverURL: serverURL, username: identifier))
-                return user
+                return identifier == user.username ? user : User(id: identifier, username: identifier, email: nil)
             }
             client.loginTOTP = { serverURL, code in
                 guard code == validCode || code == validRecoveryCode else {

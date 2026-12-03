@@ -25,7 +25,11 @@ struct MainTabNavigationTests: MainTabTestSupport {
             SettingsHandOff(fromSettings: .signOutButtonTapped, upward: .signOutButtonTapped),
             SettingsHandOff(fromSettings: .switchAccount("account-2"), upward: .switchAccount("account-2")),
             SettingsHandOff(fromSettings: .removeAccount("account-3"), upward: .removeAccount("account-3")),
-            SettingsHandOff(fromSettings: .addAccountRequested, upward: .addAccountRequested),
+            SettingsHandOff(fromSettings: .addAccountRequested(on: nil), upward: .addAccountRequested(on: nil)),
+            SettingsHandOff(
+                fromSettings: .addAccountRequested(on: TestHost.serverURL),
+                upward: .addAccountRequested(on: TestHost.serverURL)
+            ),
         ]
     )
     func settingsDelegatesAreForwardedUpward(_ handOff: SettingsHandOff) async {

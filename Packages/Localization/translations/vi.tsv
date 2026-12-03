@@ -1476,3 +1476,7 @@ emptyGuide.listFailedNoAccessTitle	Bạn không có quyền truy cập
 emptyGuide.listFailedNoAccessBody	Hãy nhờ quản trị viên máy chủ cấp quyền truy cập cho tài khoản của bạn.
 emptyGuide.listFailedOtherTitle	Không thể tải danh sách này
 emptyGuide.listFailedOtherBody	Hãy thử lại sau giây lát. Nếu vẫn xảy ra, chi tiết bên dưới sẽ giúp quản trị viên máy chủ.
+macSettings.addAccountOnHeader	Thêm tài khoản trên
+macSettings.anotherServer	Máy chủ khác
+macSettings.anotherServerDetail	Nhập địa chỉ máy chủ
+login.errorAccountAlreadyAdded	Bạn đã đăng nhập với tên %@. Hãy chuyển sang tài khoản đó.

@@ -708,6 +708,7 @@ public enum L10n {
         public static var diagnosticsButton: String { tr("login.diagnosticsButton") }  // "Share sign in log"
         public static var diagnosticsIntro: String { tr("login.diagnosticsIntro") }
         public static var diagnosticsTitle: String { tr("login.diagnosticsTitle") }  // "Sign in log"
+        public static func errorAccountAlreadyAdded(_ a0: CVarArg) -> String { tr("login.errorAccountAlreadyAdded", a0) }
         public static var errorClientCertificateRejected: String { tr("login.errorClientCertificateRejected") }  // "The server refused this client certificate."
         public static var errorClientCertificateRequired: String { tr("login.errorClientCertificateRequired") }  // "This server asks for a client certificate."
         public static var errorIncomplete: String { tr("login.errorIncomplete") }  // "Sign-in didn't complete. Please try again."
@@ -759,6 +760,9 @@ public enum L10n {
     public enum MacSettings {
         public static var accountSettings: String { tr("macSettings.accountSettings") }  // "Account Settings"
         public static var addAccount: String { tr("macSettings.addAccount") }  // "Add Account"
+        public static var addAccountOnHeader: String { tr("macSettings.addAccountOnHeader") }  // "Add an Account on"
+        public static var anotherServer: String { tr("macSettings.anotherServer") }  // "Another Server"
+        public static var anotherServerDetail: String { tr("macSettings.anotherServerDetail") }  // "Enter a server address"
         public static var cache: String { tr("macSettings.cache") }  // "Cache"
         public static var cachedFiles: String { tr("macSettings.cachedFiles") }  // "Cached Files"
         public static var changePassword: String { tr("macSettings.changePassword") }  // "Change Password"

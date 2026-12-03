@@ -518,4 +518,15 @@ struct LoginSecondFactorTests {
             Support.entry("server status: password sign in on, single sign on off, redirected to https false"),
         ])
     }
+
+    @Test("an account already added after the code returns to the credentials page with the error")
+    func accountAlreadyAddedAfterCodeReturnsToCredentials() async {
+        let store = Support.makeStore(secondFactorState(code: TestAccount.totpCode), clock: TestClock())
+
+        await store.send(.accountAlreadyAdded(Self.identifier)) {
+            $0.currentPage = .credentials
+            $0.code = ""
+            $0.errorMessage = L10n.Login.errorAccountAlreadyAdded(Self.identifier)
+        }
+    }
 }

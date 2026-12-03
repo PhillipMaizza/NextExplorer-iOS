@@ -320,7 +320,7 @@ public struct SettingsFeature {
         case cancelSignOutTapped
         case confirmSignOutTapped
         case switchAccountTapped(String)
-        case addAccountTapped
+        case addAccountTapped(on: URL?)
         case removeAccountTapped(AccountSummary)
         case removeAccountCancelled
         case switchDiscardingChangesConfirmed
@@ -349,7 +349,7 @@ public struct SettingsFeature {
             /// Multiserver switcher intent, handled upstream where `authClient` lives.
             case switchAccount(String)
             case removeAccount(String)
-            case addAccountRequested
+            case addAccountRequested(on: URL?)
             case requireSignInChanged(accountID: String, RequireSignIn?)
             /// Offline download intent, handled by the session lifetime `OfflineDownloadsFeature`
             /// engine that `MainTabFeature` owns (Settings is torn down on a tab switch; the engine
@@ -897,8 +897,8 @@ public struct SettingsFeature {
             state.accountPendingSwitch = nil
             return .none
 
-        case .addAccountTapped:
-            return .send(.delegate(.addAccountRequested))
+        case let .addAccountTapped(serverURL):
+            return .send(.delegate(.addAccountRequested(on: serverURL)))
 
         case let .removeAccountTapped(account):
             state.accountPendingRemoval = account

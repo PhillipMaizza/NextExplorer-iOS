@@ -190,6 +190,15 @@ public struct LoginFormFeature {
             self.clientCertificate = clientCertificate
         }
 
+        public init(knownServer serverURL: URL, identifier: String = "") {
+            self.init(
+                scheme: serverURL.scheme == URLScheme.http.rawValue ? .http : .https,
+                host: serverURL.serverHost,
+                identifier: identifier
+            )
+            browserSession = .ephemeral
+        }
+
         /// The server's host, only so a network error in the sign in log can have it blanked out.
         var serverHost: String? {
             LoginFormFeature.normalizedURL(scheme: scheme, host: host)?.host(percentEncoded: false)
@@ -256,6 +265,7 @@ public struct LoginFormFeature {
         case submitFailed(AuthClientError)
         case ssoButtonTapped
         case oidcResponse(Result<User, AuthClientError>, URL)
+        case accountAlreadyAdded(String)
         case clientCertificateButtonTapped
         case changeClientCertificateTapped
         case certificateInUseLoaded(ClientCertificateSummary)
@@ -591,6 +601,15 @@ public struct LoginFormFeature {
                 state.logError("single sign on", error, at: now)
                 guard error != .oidcCancelled else { return .none }
                 state.errorMessage = Self.message(for: error)
+                return .none
+
+            case let .accountAlreadyAdded(name):
+                state.currentPage = .credentials
+                state.code = ""
+                state.submitPhase = .idle
+                state.oidcPhase = .idle
+                state.invalidFieldsScope = nil
+                state.errorMessage = L10n.Login.errorAccountAlreadyAdded(name)
                 return .none
 
             case .clientCertificateButtonTapped:

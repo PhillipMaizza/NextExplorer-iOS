@@ -1476,3 +1476,7 @@ emptyGuide.listFailedNoAccessTitle	Anda tidak punya akses
 emptyGuide.listFailedNoAccessBody	Minta admin server memberi akses ke akun Anda.
 emptyGuide.listFailedOtherTitle	Tidak dapat memuat daftar ini
 emptyGuide.listFailedOtherBody	Coba lagi sebentar lagi. Jika terus terjadi, detail di bawah membantu admin server.
+macSettings.addAccountOnHeader	Tambahkan Akun di
+macSettings.anotherServer	Server Lain
+macSettings.anotherServerDetail	Masukkan alamat server
+login.errorAccountAlreadyAdded	Anda sudah masuk sebagai %@. Beralihlah ke akun itu.

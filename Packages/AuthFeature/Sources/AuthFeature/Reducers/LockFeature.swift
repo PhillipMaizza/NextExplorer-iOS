@@ -28,6 +28,10 @@ public struct LockFeature {
             accounts.count > 1 ? accounts : []
         }
 
+        public var listedAccounts: [AccountSummary] {
+            accounts.isEmpty ? [account] : accounts
+        }
+
         public var isBusy: Bool {
             ssoPhase == .signingIn || signOut.isRunning
         }
@@ -68,6 +72,7 @@ public struct LockFeature {
         case otherAccountRefused
         case signOutFailed
         case accountTapped(String)
+        case addAccountTapped(on: URL?)
         case delegate(Delegate)
     }
 
@@ -76,7 +81,7 @@ public struct LockFeature {
         case signedIn(User, URL)
         case signOutRequested
         case switchAccount(String)
-        case addAccountRequested
+        case addAccountRequested(on: URL?)
     }
 
     private enum CancelID {
@@ -125,7 +130,11 @@ public struct LockFeature {
 
             case .changeServerTapped:
                 guard !state.isBusy else { return .none }
-                return .send(.delegate(.addAccountRequested))
+                return .send(.delegate(.addAccountRequested(on: nil)))
+
+            case let .addAccountTapped(serverURL):
+                guard !state.isBusy else { return .none }
+                return .send(.delegate(.addAccountRequested(on: serverURL)))
 
             case let .signIn(.presented(.delegate(.authenticated(user, serverURL)))):
                 guard state.signInHost == .sheet else {
@@ -187,15 +196,12 @@ public struct LockFeature {
         guard !state.isBusy else { return .none }
         state.problem = nil
         state.signInHost = host
-        var login = LoginFormFeature.State(
-            scheme: state.account.serverURL.scheme == LoginFormFeature.URLScheme.http.rawValue ? .http : .https,
-            host: state.account.serverHost,
+        state.signIn = LoginFormFeature.State(
+            knownServer: state.account.serverURL,
             identifier: [state.account.email, state.account.username]
                 .compactMap(\.self)
                 .first { !$0.isEmpty } ?? ""
         )
-        login.browserSession = .ephemeral
-        state.signIn = login
         return .send(.signIn(.presented(.testConnectionButtonTapped)))
     }
 }

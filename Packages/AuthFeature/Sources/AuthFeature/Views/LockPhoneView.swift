@@ -12,11 +12,13 @@
         static let badgeIconSize: CGFloat = .iconXSmall
         static let ringInset: CGFloat = -.space4
         static let chipIconSize: CGFloat = .size12
+        static let stripAvatarSize: CGFloat = .size44
     }
 
     struct LockPhoneView<Actions: View>: View {
         let store: StoreOf<LockFeature>
         @ViewBuilder let actions: () -> Actions
+        @State private var addAccountCard = AddAccountCardPhase.hidden
 
         var body: some View {
             ScrollView {
@@ -95,6 +97,7 @@
                                     store.send(.accountTapped(account.id))
                                 }
                             }
+                            LockStripAddAccount { addAccountCard = .shown }
                         }
                         .padding(.horizontal, .space16)
                         .padding(.vertical, .space12)
@@ -108,7 +111,33 @@
                 .disabled(store.isBusy)
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel(L10n.Settings.sectionAccounts)
+                .addAccountCard($addAccountCard, servers: accounts.servers) {
+                    store.send(.addAccountTapped(on: $0))
+                }
             }
+        }
+    }
+
+    private struct LockStripAddAccount: View {
+        let action: () -> Void
+
+        var body: some View {
+            Button(action: action) {
+                VStack(spacing: .space4) {
+                    IconKit.plus
+                        .iconFrame(.iconSmall)
+                        .foregroundStyle(Color.secondaryDS)
+                        .frame(width: Constants.stripAvatarSize, height: Constants.stripAvatarSize)
+                        .background(Circle().strokeBorder(Color.secondaryDS, style: .addAccountRing))
+                    Text(L10n.Settings.addAccount)
+                        .type(.caption(.regular), style: .secondary)
+                        .lineLimit(1)
+                        .frame(maxWidth: .size72)
+                }
+                .padding(.top, .space4)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(DSPressableButtonStyle())
         }
     }
 

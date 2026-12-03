@@ -41,7 +41,7 @@ public struct AuthenticatedFeature {
             /// `AppFeature` remounts the authenticated UI or drops to login.
             case activeAccountChanged(SessionCredentials?)
             /// The user asked to add another server; `AppFeature` presents the login sheet.
-            case addAccountRequested
+            case addAccountRequested(on: URL?)
         }
     }
 
@@ -114,8 +114,8 @@ public struct AuthenticatedFeature {
                 state.mainTab.settings.accountChangeFailed()
                 return .none
 
-            case .mainTab(.delegate(.addAccountRequested)):
-                return .send(.delegate(.addAccountRequested))
+            case let .mainTab(.delegate(.addAccountRequested(serverURL))):
+                return .send(.delegate(.addAccountRequested(on: serverURL)))
 
             case let .accountChangeResolved(credentials):
                 guard credentials == nil else {

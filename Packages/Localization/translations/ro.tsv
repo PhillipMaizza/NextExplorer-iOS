@@ -1624,3 +1624,7 @@ emptyGuide.listFailedNoAccessTitle	Nu ai acces
 emptyGuide.listFailedNoAccessBody	Cere administratorului serverului să dea acces contului tău.
 emptyGuide.listFailedOtherTitle	Lista nu a putut fi încărcată
 emptyGuide.listFailedOtherBody	Încearcă din nou peste puțin timp. Dacă se repetă, detaliile de mai jos ajută administratorul serverului.
+macSettings.addAccountOnHeader	Adaugă un cont pe
+macSettings.anotherServer	Alt server
+macSettings.anotherServerDetail	Introdu adresa unui server
+login.errorAccountAlreadyAdded	Ești deja conectat ca %@. Comută la acel cont.

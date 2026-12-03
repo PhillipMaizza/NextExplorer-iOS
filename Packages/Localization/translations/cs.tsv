@@ -1597,3 +1597,7 @@ emptyGuide.listFailedNoAccessTitle	Nemáte přístup
 emptyGuide.listFailedNoAccessBody	Požádejte správce serveru, aby vašemu účtu udělil přístup.
 emptyGuide.listFailedOtherTitle	Tento seznam se nepodařilo načíst
 emptyGuide.listFailedOtherBody	Zkuste to za chvíli znovu. Pokud se to opakuje, podrobnosti níže pomohou správci serveru.
+macSettings.addAccountOnHeader	Přidat účet na
+macSettings.anotherServer	Jiný server
+macSettings.anotherServerDetail	Zadejte adresu serveru
+login.errorAccountAlreadyAdded	Už jste přihlášeni jako %@. Přepněte raději na tento účet.

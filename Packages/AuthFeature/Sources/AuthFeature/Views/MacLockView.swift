@@ -48,6 +48,7 @@ struct MacLockView<Actions: View>: View {
         }
         #if os(iOS)
         .onGeometryChange(for: Bool.self, of: { $0.size.width > $0.size.height }) { isWide = $0 }
+        .ignoresSafeArea(.keyboard)
         #endif
     }
 
@@ -151,23 +152,27 @@ struct MacLockView<Actions: View>: View {
 
     @ViewBuilder
     private var accountList: some View {
-        let accounts = store.switchableAccounts
-        if !accounts.isEmpty {
-            VStack(alignment: .leading, spacing: .space4) {
-                Text(L10n.Settings.sectionAccounts)
-                    .type(.caption(.semibold))
-                    .foregroundStyle(Color.macChromeSecondary)
-                    .padding(.horizontal, .space12)
-                    .padding(.bottom, .space4)
-                    .accessibilityAddTraits(.isHeader)
-                ForEach(accounts) { account in
-                    MacLockAccountRow(account: account, isCurrent: account.id == store.account.id) {
-                        store.send(.accountTapped(account.id))
-                    }
+        let accounts = store.listedAccounts
+        VStack(alignment: .leading, spacing: .space4) {
+            Text(L10n.Settings.sectionAccounts)
+                .type(.caption(.semibold))
+                .foregroundStyle(Color.macChromeSecondary)
+                .padding(.horizontal, .space12)
+                .padding(.bottom, .space4)
+                .accessibilityAddTraits(.isHeader)
+            ForEach(accounts) { account in
+                MacLockAccountRow(account: account, isCurrent: account.id == store.account.id) {
+                    store.send(.accountTapped(account.id))
                 }
             }
-            .disabled(store.isBusy)
+            AddAccountChooser(servers: accounts.servers, arrowEdge: .leading) {
+                store.send(.addAccountTapped(on: $0))
+            } label: {
+                MacLockAddAccountLabel()
+            }
+            .buttonStyle(.plain)
         }
+        .disabled(store.isBusy)
     }
 
     private var hostChip: some View {
@@ -240,6 +245,39 @@ private struct MacLockAccountRow: View {
         .buttonStyle(.plain)
         .onHover { isHovered = $0 }
         .accessibilityAddTraits(isCurrent ? .isSelected : [])
+    }
+}
+
+private struct MacLockAddAccountLabel: View {
+    @State private var isHovered = false
+
+    var body: some View {
+        HStack(spacing: .space12) {
+            IconKit.plus
+                .iconFrame(.iconXSmall)
+                .foregroundStyle(Color.macChromeSecondary)
+                .frame(width: Constants.accountAvatarSize, height: Constants.accountAvatarSize)
+                .background(Circle().strokeBorder(Color.macChromeSecondary, style: .addAccountRing))
+                .accessibilityHidden(true)
+            Text(L10n.Settings.addAccount)
+                .type(.body2(.regular))
+                .foregroundStyle(Color.macChromeText)
+            Spacer(minLength: .zero)
+            IconKit.chevronRight
+                .iconFrame(.iconXSmall)
+                .foregroundStyle(Color.macChromeSecondary)
+                .accessibilityHidden(true)
+        }
+        .padding(.horizontal, .space12)
+        .lockMinHeight(Constants.accountRowHeight)
+        .background {
+            if isHovered {
+                RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
+                    .fill(Color.macChromeHover)
+            }
+        }
+        .contentShape(Rectangle())
+        .onHover { isHovered = $0 }
     }
 }
 

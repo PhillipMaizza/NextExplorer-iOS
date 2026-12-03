@@ -1544,3 +1544,7 @@ emptyGuide.listFailedNoAccessTitle	你没有访问权限
 emptyGuide.listFailedNoAccessBody	请让服务器管理员为你的账户授予访问权限。
 emptyGuide.listFailedOtherTitle	无法载入此列表
 emptyGuide.listFailedOtherBody	请稍后重试。如果反复出现，下方的详细信息可以帮助服务器管理员。
+macSettings.addAccountOnHeader	添加账户到
+macSettings.anotherServer	其他服务器
+macSettings.anotherServerDetail	输入服务器地址
+login.errorAccountAlreadyAdded	你已以 %@ 的身份登录。请改为切换到该账户。

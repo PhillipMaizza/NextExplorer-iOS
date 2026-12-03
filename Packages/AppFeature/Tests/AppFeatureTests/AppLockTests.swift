@@ -362,7 +362,7 @@ extension AppSuites {
         func lockChangeServerAddsAccount() async {
             let store = makeStore(lockedState())
 
-            await store.send(.destination(.locked(.delegate(.addAccountRequested)))) {
+            await store.send(.destination(.locked(.delegate(.addAccountRequested(on: nil))))) {
                 $0.addAccount = LoginFormFeature.State()
             }
 

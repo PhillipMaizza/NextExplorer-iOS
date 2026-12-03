@@ -1584,3 +1584,7 @@ emptyGuide.listFailedNoAccessTitle	आपके पास ऐक्सेस न
 emptyGuide.listFailedNoAccessBody	सर्वर के एडमिन से अपने खाते को ऐक्सेस देने को कहें।
 emptyGuide.listFailedOtherTitle	यह सूची लोड नहीं हो सकी
 emptyGuide.listFailedOtherBody	थोड़ी देर में फिर से कोशिश करें। अगर यह बार-बार हो, तो नीचे दिए विवरण सर्वर के एडमिन की मदद करते हैं।
+macSettings.addAccountOnHeader	इस पर खाता जोड़ें
+macSettings.anotherServer	दूसरा सर्वर
+macSettings.anotherServerDetail	सर्वर पता दर्ज करें
+login.errorAccountAlreadyAdded	आप पहले से %@ के रूप में साइन इन हैं। इसके बजाय उस खाते पर जाएँ।

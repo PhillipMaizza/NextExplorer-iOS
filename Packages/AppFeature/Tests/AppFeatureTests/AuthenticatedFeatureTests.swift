@@ -345,8 +345,8 @@ extension AppSuites {
         func addAccountRequestBubbles() async {
             let store = makeStore()
 
-            await store.send(.mainTab(.delegate(.addAccountRequested)))
-            await store.receive(\.delegate.addAccountRequested)
+            await store.send(.mainTab(.delegate(.addAccountRequested(on: TestHost.serverURL))))
+            await store.receive(\.delegate.addAccountRequested, TestHost.serverURL)
         }
     }
 }

@@ -33,9 +33,12 @@ struct LockSignInHeader: View {
                     .type(.body2(.regular), style: .secondary)
                     .lineLimit(1)
                     .truncationMode(.middle)
-                LoginLinkButton(title: L10n.Common.change, action: locked.onChangeServer)
-                    .accessibilityValue(locked.account.serverHost)
-                    .accessibilityIdentifier(AccessibilityIdentifiers.Lock.changeServerButton)
+                Button(action: locked.onChangeServer) {
+                    DSChip(text: L10n.Common.change, tone: .amber)
+                }
+                .buttonStyle(DSPressableButtonStyle())
+                .accessibilityValue(locked.account.serverHost)
+                .accessibilityIdentifier(AccessibilityIdentifiers.Lock.changeServerButton)
             }
         }
         .frame(maxWidth: .infinity)

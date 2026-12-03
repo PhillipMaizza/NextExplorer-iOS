@@ -1106,6 +1106,7 @@ login.codeField	Code
 login.codeSubmit	Verify
 login.errorInvalidCode	That code is not right.
 login.errorSecondFactorExpired	That sign in expired. Enter your password again.
+login.errorAccountAlreadyAdded	You're already signed in as %@. Switch to that account instead.
 login.diagnosticsButton	Share sign in log
 login.diagnosticsTitle	Sign in log
 login.diagnosticsIntro	This log shows what the server answered at each step, to help find why signing in fails. It never contains your password, the address you typed or your username. Send it to the developer.
@@ -1248,6 +1249,9 @@ macSettings.labelFormat	%@:
 macSettings.addAccount	Add Account
 macSettings.accountSettings	Account Settings
 macSettings.switchAccountHeader	Switch Account
+macSettings.addAccountOnHeader	Add an Account on
+macSettings.anotherServer	Another Server
+macSettings.anotherServerDetail	Enter a server address
 macSettings.changePassword	Change Password
 macSettings.signOut	Sign Out
 macSettings.switchAccount	Switch to This Account

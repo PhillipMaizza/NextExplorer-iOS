@@ -205,7 +205,9 @@ struct LockFeatureTests {
         let store = makeStore(lockState(.local))
 
         await store.send(.changeServerTapped)
-        await store.receive(\.delegate.addAccountRequested)
+        await store.receive(\.delegate.addAccountRequested, nil)
+        await store.send(.addAccountTapped(on: TestHost.serverURL))
+        await store.receive(\.delegate.addAccountRequested, TestHost.serverURL)
         await store.send(.signOutButtonTapped) { $0.signOut = .confirming }
         await store.send(.signOutConfirmed) { $0.signOut = .running }
         await store.receive(\.delegate.signOutRequested)
@@ -250,12 +252,13 @@ struct LockFeatureTests {
         await store.receive(\.delegate, .switchAccount("other"))
     }
 
-    @Test("A single saved account shows no account list on the lock")
+    @Test("A single saved account: no switcher on the phone lock, the sidebar still lists it")
     func singleAccountHidesList() {
         let state = lockState(.local)
         @Shared(.inMemory(AccountSummary.sharedKey)) var accounts: [AccountSummary] = []
         $accounts.withLock { $0 = [state.account] }
 
         #expect(state.switchableAccounts.isEmpty)
+        #expect(state.listedAccounts == [state.account])
     }
 }

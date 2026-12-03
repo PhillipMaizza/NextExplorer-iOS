@@ -10,9 +10,19 @@ struct MacSettingsHeaderTools: View {
     var body: some View {
         switch category {
         case .accounts:
-            Button(L10n.MacSettings.addAccount) { store.send(.addAccountTapped) }
-                .buttonStyle(.macDS(.secondary))
-                .disabled(store.isSigningOut)
+            AddAccountChooser(servers: store.accountRows.servers) {
+                store.send(.addAccountTapped(on: $0))
+            } label: {
+                HStack(spacing: .space4) {
+                    Text(L10n.MacSettings.addAccount)
+                    IconKit.chevronDown
+                        .iconFrame(.iconXSmall)
+                        .accessibilityHidden(true)
+                }
+            }
+            .buttonStyle(.macDS(.secondary))
+            .fixedSize()
+            .disabled(store.isSigningOut)
         case .apiTokens:
             if let tokens = store.scope(state: \.apiTokens, action: \.apiTokens.presented) {
                 MacAPITokensNewButton(store: tokens)

@@ -67,11 +67,13 @@ public struct EmptyGuideTile: View {
     public enum Tone: Sendable {
         case accent
         case negative
+        case neutral
 
         var fill: Color {
             switch self {
             case .accent: .accent
             case .negative: .negative
+            case .neutral: .secondaryDS
             }
         }
 
@@ -79,6 +81,7 @@ public struct EmptyGuideTile: View {
             switch self {
             case .accent: .accentText
             case .negative: .negativeText
+            case .neutral: .primaryDS
             }
         }
     }

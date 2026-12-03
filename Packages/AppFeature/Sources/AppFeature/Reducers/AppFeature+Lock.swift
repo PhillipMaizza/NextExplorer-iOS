@@ -33,9 +33,8 @@ extension AppFeature {
                 guard let credentials = try? await authClient.switchAccount(accountID) else { return }
                 await send(.activateAccount(credentials))
             }
-        case .destination(.locked(.delegate(.addAccountRequested))):
-            state.addAccount = LoginFormFeature.State()
-            return .none
+        case let .destination(.locked(.delegate(.addAccountRequested(serverURL)))):
+            return presentAddAccount(&state, on: serverURL)
         case let .lockedAccountSignedOut(next):
             guard let next else {
                 return teardownToLogin(&state, removesClientCertificates: true)

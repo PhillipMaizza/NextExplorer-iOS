@@ -6,6 +6,7 @@ import CoreModels
 import FilesClient
 import FilesFeature
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -414,6 +415,55 @@ extension AppSuites {
                     ]
                 )
             )
+        }
+
+        @Test("Adding an account on a known server opens its sign in page and checks the server behind it")
+        func addAccountOnKnownServer() async {
+            let store = makeStore(authenticated(AppFixtures.serverA, AppFixtures.userA)) {
+                $0.authClient.fetchStatus = { _ in try await Task.never() }
+                $0.continuousClock = TestClock()
+            }
+
+            await store.send(.destination(.authenticated(.delegate(.addAccountRequested(on: AppFixtures.serverB))))) {
+                $0.addAccount = LoginFormFeature.State(knownServer: AppFixtures.serverB)
+                $0.addAccount?.currentPage = .credentials
+            }
+            await store.receive(\.addAccount.presented.testConnectionButtonTapped) {
+                $0.addAccount?.connectionPhase = .testing
+            }
+            await store.send(.addAccount(.dismiss)) {
+                $0.addAccount = nil
+            }
+
+            #expect(LoginFormFeature.State(knownServer: AppFixtures.serverB).browserSession == .ephemeral)
+        }
+
+        @Test("Signing in again as an account already on the device is refused and the active one stays")
+        func addAccountRefusesExistingAccount() async {
+            let summaryA = AccountSummary(credentialsA, isActive: true)
+            let summaryB = AccountSummary(credentialsB, isActive: false)
+            var state = authenticated(AppFixtures.serverA, AppFixtures.userA)
+            state.addAccount = LoginFormFeature.State(knownServer: AppFixtures.serverB)
+            state.$accounts.withLock { $0 = [summaryA, summaryB] }
+            let switchedTo = LockIsolated<[String]>([])
+            let store = makeStore(state) {
+                $0.authClient.switchAccount = { [credentialsA] accountID in
+                    switchedTo.withValue { $0.append(accountID) }
+                    return credentialsA
+                }
+                $0.authClient.listSessions = { [credentialsA, credentialsB] in [credentialsA, credentialsB] }
+                $0.authClient.activeAccountID = { AppFixtures.accountA }
+            }
+
+            await store.send(.addAccount(.presented(.delegate(.authenticated(AppFixtures.userB, AppFixtures.serverB)))))
+            await store.receive(\.addAccount.presented.accountAlreadyAdded) {
+                $0.addAccount?.currentPage = .credentials
+                $0.addAccount?.errorMessage = L10n.Login.errorAccountAlreadyAdded(summaryB.displayName)
+            }
+            await store.receive(\.accountsRefreshed)
+
+            #expect(switchedTo.value == [AppFixtures.accountA])
+            #expect(recorder.events.value.isEmpty)
         }
 
         // MARK: Session expiry

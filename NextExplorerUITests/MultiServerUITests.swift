@@ -14,6 +14,11 @@
             XCTAssertTrue(settings.addAccountRow.waitToAppear(), "The switcher should offer an Add Account row")
             XCTAssertTrue(settings.accountRow(host: Fixture.serverHost).exists, "The active account should be listed")
             settings.addAccountRow.tap()
+            let anotherServer = app.buttons.matching(
+                NSPredicate(format: "label CONTAINS %@", L10n.MacSettings.anotherServer)
+            ).firstMatch
+            XCTAssertTrue(anotherServer.waitToAppear(), "Add Account asks where the new account is")
+            anotherServer.tap()
 
             LoginScreen(app: app).signIn(host: Fixture.otherServerHost)
 

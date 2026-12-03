@@ -1514,3 +1514,7 @@ emptyGuide.listFailedNoAccessTitle	Nincs hozzáférésed
 emptyGuide.listFailedNoAccessBody	Kérd meg a szerver adminisztrátorát, hogy adjon hozzáférést a fiókodnak.
 emptyGuide.listFailedOtherTitle	Nem sikerült betölteni a listát
 emptyGuide.listFailedOtherBody	Próbáld újra egy kicsit később. Ha ismétlődik, az alábbi részletek segítenek a szerver adminisztrátorának.
+macSettings.addAccountOnHeader	Fiók hozzáadása ezen:
+macSettings.anotherServer	Másik szerver
+macSettings.anotherServerDetail	Adjon meg egy szervercímet
+login.errorAccountAlreadyAdded	Már be van jelentkezve mint %@. Váltson inkább arra a fiókra.

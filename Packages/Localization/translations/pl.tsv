@@ -1664,3 +1664,7 @@ emptyGuide.listFailedNoAccessTitle	Nie masz dostępu
 emptyGuide.listFailedNoAccessBody	Poproś administratora serwera o nadanie dostępu Twojemu kontu.
 emptyGuide.listFailedOtherTitle	Nie można wczytać tej listy
 emptyGuide.listFailedOtherBody	Spróbuj ponownie za chwilę. Jeśli to się powtarza, szczegóły poniżej pomogą administratorowi serwera.
+macSettings.addAccountOnHeader	Dodaj konto na
+macSettings.anotherServer	Inny serwer
+macSettings.anotherServerDetail	Wpisz adres serwera
+login.errorAccountAlreadyAdded	Jesteś już zalogowany jako %@. Przełącz się na to konto.

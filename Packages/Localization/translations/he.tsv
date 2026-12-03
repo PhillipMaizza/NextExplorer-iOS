@@ -1558,3 +1558,7 @@ emptyGuide.listFailedNoAccessTitle	אין לך גישה
 emptyGuide.listFailedNoAccessBody	יש לבקש ממנהל השרת לתת גישה לחשבון שלך.
 emptyGuide.listFailedOtherTitle	לא ניתן לטעון את הרשימה
 emptyGuide.listFailedOtherBody	יש לנסות שוב בעוד רגע. אם זה חוזר, הפרטים למטה יעזרו למנהל השרת.
+macSettings.addAccountOnHeader	הוספת חשבון בשרת
+macSettings.anotherServer	שרת אחר
+macSettings.anotherServerDetail	יש להזין כתובת שרת
+login.errorAccountAlreadyAdded	כבר התחברת בתור %@. עבור לחשבון הזה במקום.

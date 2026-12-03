@@ -188,7 +188,7 @@ public struct MainTabFeature {
             /// Multiserver account switcher (Settings): activate, remove, or add another account.
             case switchAccount(String)
             case removeAccount(String)
-            case addAccountRequested
+            case addAccountRequested(on: URL?)
             case requireSignInChanged(accountID: String, RequireSignIn?)
         }
     }
@@ -476,7 +476,7 @@ public struct MainTabFeature {
 
                 case .signedOutAddAccountTapped:
                     state.signedOutNotice = nil
-                    return .send(.delegate(.addAccountRequested))
+                    return .send(.delegate(.addAccountRequested(on: nil)))
 
                 case let .uploads(.delegate(.queueFinished(summary))):
                     // Refetch only the folders an upload actually landed in, and only where they
@@ -647,8 +647,8 @@ public struct MainTabFeature {
                 case let .settings(.delegate(.requireSignInChanged(accountID, requireSignIn))):
                     return .send(.delegate(.requireSignInChanged(accountID: accountID, requireSignIn)))
 
-                case .settings(.delegate(.addAccountRequested)):
-                    return .send(.delegate(.addAccountRequested))
+                case let .settings(.delegate(.addAccountRequested(serverURL))):
+                    return .send(.delegate(.addAccountRequested(on: serverURL)))
 
                 case .settings(.delegate(.allDownloadsRemoved)):
                     state.downloads.downloads = []

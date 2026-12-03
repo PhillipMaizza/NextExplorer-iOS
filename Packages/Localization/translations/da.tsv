@@ -1514,3 +1514,7 @@ emptyGuide.listFailedNoAccessTitle	Du har ikke adgang
 emptyGuide.listFailedNoAccessBody	Bed serverens administrator om at give din konto adgang.
 emptyGuide.listFailedOtherTitle	Kunne ikke indlæse listen
 emptyGuide.listFailedOtherBody	Prøv igen om lidt. Hvis det bliver ved, kan detaljerne herunder hjælpe serverens administrator.
+macSettings.addAccountOnHeader	Tilføj en konto på
+macSettings.anotherServer	En anden server
+macSettings.anotherServerDetail	Indtast en serveradresse
+login.errorAccountAlreadyAdded	Du er allerede logget ind som %@. Skift til den konto i stedet.

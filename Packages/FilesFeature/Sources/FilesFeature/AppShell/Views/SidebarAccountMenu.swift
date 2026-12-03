@@ -62,6 +62,7 @@ import SwiftUI
         /// Closes the popover, then runs the action.
         let dismissThen: (@escaping () -> Void) -> Void
         let onChangePassword: () -> Void
+        @State private var addMenuPhase = AddAccountMenuPhase.closed
 
         var body: some View {
             VStack(alignment: .leading, spacing: .space4) {
@@ -79,8 +80,15 @@ import SwiftUI
                 }
                 Divider()
                     .padding(.vertical, .space4)
-                PopoverActionRow(title: L10n.Settings.addAccount, icon: IconKit.plus, tone: .accent) {
-                    dismissThen { store.send(.addAccountTapped) }
+                PopoverAddAccountRow(menu: addMenuPhase) {
+                    withAnimation(DSMotion.quickFade) { addMenuPhase = addMenuPhase.toggled }
+                }
+                if addMenuPhase == .open {
+                    AddAccountChoiceList(servers: store.accountRows.servers, showsHeader: false) { serverURL in
+                        dismissThen { store.send(.addAccountTapped(on: serverURL)) }
+                    }
+                    .padding(.leading, Metrics.avatarSize)
+                    .transition(.opacity)
                 }
                 if store.shouldShowTwoFactorRow {
                     PopoverActionRow(title: L10n.TwoFactor.navigationTitle, icon: IconKit.shield) {
@@ -235,6 +243,10 @@ import SwiftUI
                 }
             }
 
+            var trait: Typography.Trait {
+                self == .danger ? .semibold : .regular
+            }
+
             var iconColor: Color {
                 switch self {
                 case .neutral: .secondaryDS
@@ -253,23 +265,63 @@ import SwiftUI
 
         var body: some View {
             Button(action: action) {
-                HStack(spacing: Metrics.rowSpacing) {
-                    icon
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: Metrics.actionIconSize, height: Metrics.actionIconSize)
-                        .frame(width: Metrics.avatarSize)
-                    Text(title).type(.body2(tone == .danger ? .semibold : .regular), style: tone.textStyle)
-                    Spacer(minLength: 0)
-                }
-                .foregroundStyle(tone.iconColor)
-                .padding(.horizontal, Metrics.rowPadding)
-                .padding(.vertical, .space8)
-                .background(PopoverHoverFill(isShown: isHovered))
-                .contentShape(Rectangle())
+                PopoverActionLabel(title: title, icon: icon, tone: tone, isHovered: isHovered)
             }
             .buttonStyle(.plain)
             .onHover { isHovered = $0 }
+        }
+    }
+
+    private struct PopoverAddAccountRow: View {
+        let menu: AddAccountMenuPhase
+        let action: () -> Void
+
+        @State private var isHovered = false
+
+        var body: some View {
+            Button(action: action) {
+                PopoverActionLabel(
+                    title: L10n.Settings.addAccount,
+                    icon: IconKit.plus,
+                    tone: .accent,
+                    isHovered: isHovered,
+                    trailing: menu.disclosureChevron
+                )
+            }
+            .buttonStyle(.plain)
+            .onHover { isHovered = $0 }
+            .accessibilityAddTraits(menu.accessibilityTraits)
+        }
+    }
+
+    private struct PopoverActionLabel: View {
+        let title: String
+        let icon: Image
+        let tone: PopoverActionRow.Tone
+        let isHovered: Bool
+        var trailing: Image?
+
+        var body: some View {
+            HStack(spacing: Metrics.rowSpacing) {
+                icon
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: Metrics.actionIconSize, height: Metrics.actionIconSize)
+                    .frame(width: Metrics.avatarSize)
+                Text(title).type(.body2(tone.trait), style: tone.textStyle)
+                Spacer(minLength: 0)
+                if let trailing {
+                    trailing
+                        .iconFrame(.iconXSmall)
+                        .foregroundStyle(Color.secondaryDS)
+                        .accessibilityHidden(true)
+                }
+            }
+            .foregroundStyle(tone.iconColor)
+            .padding(.horizontal, Metrics.rowPadding)
+            .padding(.vertical, .space8)
+            .background(PopoverHoverFill(isShown: isHovered))
+            .contentShape(Rectangle())
         }
     }
 
