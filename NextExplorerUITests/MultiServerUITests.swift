@@ -1,4 +1,5 @@
 #if os(iOS)
+    import Localization
     import XCTest
 
     /// Critical path: the multi server account switcher in Settings. Presence of the switcher, opening
