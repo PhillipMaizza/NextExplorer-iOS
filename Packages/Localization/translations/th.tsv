@@ -934,7 +934,6 @@ browse.searchTooShort	พิมพ์อย่างน้อย %lld อัก�
 browse.searchStoppedEarly	การค้นหาหยุดที่ขีดจำกัดเวลา นี่คือผลลัพธ์ที่พบจนถึงตอนนี้
 browse.searchFirstOnly	%lld ผลลัพธ์แรก จำกัดการค้นหาให้แคบลงเพื่อดูเพิ่มเติม
 browse.searchShowMore	แสดงเพิ่มเติม
-browse.searchMatchColumn	ตรงกัน
 browse.searchMatchedByName	ชื่อ
 browse.searchMatchedByContent	เนื้อหา
 browse.searchMatchedByBoth	ชื่อและเนื้อหา
@@ -1431,6 +1430,12 @@ emptyGuide.serverProblemTitle	เซิร์ฟเวอร์พบปัญ�
 emptyGuide.serverProblemBody	เปิดโฟลเดอร์นี้ไม่ได้ในตอนนี้ เซิร์ฟเวอร์อาจไม่ว่างหรือกำลังรีสตาร์ต ลองอีกครั้งมักจะได้ผล
 emptyGuide.goBack	ย้อนกลับ
 emptyGuide.errorCode	ข้อผิดพลาด %lld
+emptyGuide.searchNoMatchesTitle	ไม่พบผลลัพธ์สำหรับ “%@”
+emptyGuide.searchNoMatchesTip	ตรวจสอบการสะกด หรือค้นหาในทุกโฟลเดอร์
+emptyGuide.searchNoMatchesAnywhereTip	ตรวจสอบการสะกด หรือลองใช้ส่วนหนึ่งของชื่อ
+emptyGuide.searchFailedTitle	การค้นหาไม่เสร็จสิ้น
+emptyGuide.clearSearch	ล้างการค้นหา
+emptyGuide.searchFailedBanner	การค้นหาบนเซิร์ฟเวอร์ไม่เสร็จสิ้น
 browse.serverProblemFooter	เซิร์ฟเวอร์พบปัญหา
 settings.sectionFolders	โฟลเดอร์
 browse.actionOpenAtLaunch	เปิดเมื่อเริ่มแอป
@@ -1452,3 +1457,8 @@ officeEditor.saving	กำลังบันทึก…
 officeEditor.saved	บันทึกการเปลี่ยนแปลงทั้งหมดแล้ว
 officeEditor.viewOnly	ดูอย่างเดียว
 browse.actionPreview	แสดงตัวอย่าง
+browse.searchInspectorTitle	ไม่ได้เลือกผลลัพธ์
+browse.searchInspectorTip	เลือกผลลัพธ์เพื่อดูว่าอยู่ที่ไหนและตรงกันอย่างไร
+fileInfo.rowMatched	ตรงกับ
+fileInfo.rowLine	บรรทัด
+fileInfo.quickShowInFolder	แสดงในโฟลเดอร์

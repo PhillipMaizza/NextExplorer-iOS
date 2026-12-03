@@ -10,7 +10,11 @@ extension BrowseFeature {
     func reduceInfo(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .infoTapped(item):
-            return loadInfo(&state, item: item)
+            let load = loadInfo(&state, item: item)
+            if state.isSearching, let hit = state.searchResults?.first(where: { $0.id == item.id }) {
+                state.infoSource = .search(hit)
+            }
+            return load
 
         #if os(iOS)
             case let .versionsTapped(item):
@@ -37,6 +41,17 @@ extension BrowseFeature {
         case let .infoMetadataResponse(.success(metadata)):
             state.infoPhase = .loaded
             state.infoMetadata = metadata
+            if state.isInfoFromSearch, let item = state.infoItem, item.size != metadata.size {
+                state.infoItem = FileItem(
+                    name: item.name,
+                    path: item.path,
+                    dateModified: metadata.dateModified,
+                    size: metadata.size,
+                    kind: item.kind,
+                    supportsThumbnail: item.supportsThumbnail,
+                    readOnly: item.readOnly
+                )
+            }
             return .none
 
         case let .infoMetadataResponse(.failure(error)):

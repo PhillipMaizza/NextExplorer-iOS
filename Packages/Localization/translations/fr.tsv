@@ -670,7 +670,6 @@ browse.searchTooShort	Saisissez au moins %lld caractères pour rechercher dans l
 browse.searchStoppedEarly	La recherche s'est arrêtée à sa limite de temps. Voici les résultats trouvés jusqu'ici.
 browse.searchFirstOnly	%lld premiers résultats. Affinez la recherche pour en voir plus.
 browse.searchShowMore	Afficher plus
-browse.searchMatchColumn	Correspondance
 browse.searchMatchedByName	Nom
 browse.searchMatchedByContent	Contenu
 browse.searchMatchedByBoth	Nom et contenu
@@ -1539,6 +1538,12 @@ emptyGuide.serverProblemTitle	Le serveur a rencontré un problème
 emptyGuide.serverProblemBody	Impossible d’ouvrir ce dossier pour le moment. Le serveur est peut-être occupé ou en cours de redémarrage, réessayer fonctionne généralement.
 emptyGuide.goBack	Revenir
 emptyGuide.errorCode	Erreur %lld
+emptyGuide.searchNoMatchesTitle	Aucun résultat pour « %@ »
+emptyGuide.searchNoMatchesTip	Vérifiez l’orthographe ou cherchez dans tous les dossiers.
+emptyGuide.searchNoMatchesAnywhereTip	Vérifiez l’orthographe ou essayez une partie du nom.
+emptyGuide.searchFailedTitle	La recherche n’a pas abouti
+emptyGuide.clearSearch	Effacer la recherche
+emptyGuide.searchFailedBanner	La recherche sur le serveur n’a pas abouti.
 browse.serverProblemFooter	Le serveur a rencontré un problème.
 settings.sectionFolders	Dossiers
 browse.actionOpenAtLaunch	Ouvrir au lancement
@@ -1560,3 +1565,8 @@ officeEditor.saving	Enregistrement…
 officeEditor.saved	Toutes les modifications sont enregistrées
 officeEditor.viewOnly	Lecture seule
 browse.actionPreview	Aperçu
+browse.searchInspectorTitle	Aucun résultat sélectionné
+browse.searchInspectorTip	Sélectionnez un résultat pour voir où il se trouve et ce qui correspond.
+fileInfo.rowMatched	Correspondance
+fileInfo.rowLine	Ligne
+fileInfo.quickShowInFolder	Afficher dans le dossier

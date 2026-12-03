@@ -670,7 +670,6 @@ browse.searchTooShort	सबफ़ोल्डर में खोजने क�
 browse.searchStoppedEarly	खोज अपनी समय सीमा पर रुक गई। अब तक मिले परिणाम ये हैं।
 browse.searchFirstOnly	पहले %lld परिणाम। और देखने के लिए खोज सीमित करें।
 browse.searchShowMore	और दिखाएँ
-browse.searchMatchColumn	मिलान
 browse.searchMatchedByName	नाम
 browse.searchMatchedByContent	सामग्री
 browse.searchMatchedByBoth	नाम और सामग्री
@@ -1539,6 +1538,12 @@ emptyGuide.serverProblemTitle	सर्वर में समस्या आ�
 emptyGuide.serverProblemBody	यह फ़ोल्डर अभी नहीं खुल सका। सर्वर व्यस्त हो सकता है या फिर से शुरू हो रहा हो, इसलिए दोबारा कोशिश करना आमतौर पर काम करता है।
 emptyGuide.goBack	वापस जाएँ
 emptyGuide.errorCode	त्रुटि %lld
+emptyGuide.searchNoMatchesTitle	“%@” के लिए कोई परिणाम नहीं
+emptyGuide.searchNoMatchesTip	वर्तनी जाँचें, या सभी फ़ोल्डरों में खोजें।
+emptyGuide.searchNoMatchesAnywhereTip	वर्तनी जाँचें, या नाम का कोई हिस्सा आज़माएँ।
+emptyGuide.searchFailedTitle	खोज पूरी नहीं हुई
+emptyGuide.clearSearch	खोज साफ़ करें
+emptyGuide.searchFailedBanner	सर्वर पर खोज पूरी नहीं हुई।
 browse.serverProblemFooter	सर्वर में समस्या आई।
 settings.sectionFolders	फ़ोल्डर
 browse.actionOpenAtLaunch	लॉन्च पर खोलें
@@ -1560,3 +1565,8 @@ officeEditor.saving	सहेजा जा रहा है…
 officeEditor.saved	सभी बदलाव सहेजे गए
 officeEditor.viewOnly	केवल देखने के लिए
 browse.actionPreview	पूर्वावलोकन
+browse.searchInspectorTitle	कोई परिणाम नहीं चुना गया
+browse.searchInspectorTip	कोई परिणाम चुनें ताकि देख सकें कि वह कहाँ है और कैसे मेल खाया।
+fileInfo.rowMatched	मिलान
+fileInfo.rowLine	पंक्ति
+fileInfo.quickShowInFolder	फ़ोल्डर में दिखाएँ

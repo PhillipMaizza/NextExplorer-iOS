@@ -157,6 +157,10 @@ public struct TrashFeature {
                 state.isEnabled = listing.isEnabled
                 state.retentionDays = listing.retentionDays
                 state.selectedIDs.formIntersection(state.items.ids)
+                if let opened = state.text.opened, state.items[id: opened.itemID] == nil {
+                    state.text = .closed
+                    return .cancel(id: CancelID.text)
+                }
                 return .none
 
             case let .loadResponse(.failure(error)):

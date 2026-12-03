@@ -670,7 +670,6 @@ browse.searchTooShort	Skriv minst %lld tecken för att söka i undermappar.
 browse.searchStoppedEarly	Sökningen stoppades vid tidsgränsen. Det här är resultaten som hittats hittills.
 browse.searchFirstOnly	Första %lld resultaten. Begränsa sökningen för att se fler.
 browse.searchShowMore	Visa fler
-browse.searchMatchColumn	Träff
 browse.searchMatchedByName	Namn
 browse.searchMatchedByContent	Innehåll
 browse.searchMatchedByBoth	Namn och innehåll
@@ -1539,6 +1538,12 @@ emptyGuide.serverProblemTitle	Servern stötte på ett problem
 emptyGuide.serverProblemBody	Mappen gick inte att öppna just nu. Servern kan vara upptagen eller starta om, så ett nytt försök brukar fungera.
 emptyGuide.goBack	Gå tillbaka
 emptyGuide.errorCode	Fel %lld
+emptyGuide.searchNoMatchesTitle	Inga träffar för ”%@”
+emptyGuide.searchNoMatchesTip	Kontrollera stavningen eller sök i alla mappar.
+emptyGuide.searchNoMatchesAnywhereTip	Kontrollera stavningen eller försök med en del av namnet.
+emptyGuide.searchFailedTitle	Sökningen blev inte klar
+emptyGuide.clearSearch	Rensa sökning
+emptyGuide.searchFailedBanner	Sökningen på servern blev inte klar.
 browse.serverProblemFooter	Servern stötte på ett problem.
 settings.sectionFolders	Mappar
 browse.actionOpenAtLaunch	Öppna vid start
@@ -1560,3 +1565,8 @@ officeEditor.saving	Sparar…
 officeEditor.saved	Alla ändringar har sparats
 officeEditor.viewOnly	Endast läsning
 browse.actionPreview	Förhandsvisa
+browse.searchInspectorTitle	Inget resultat valt
+browse.searchInspectorTip	Välj ett resultat för att se var det finns och hur det matchade.
+fileInfo.rowMatched	Träff
+fileInfo.rowLine	Rad
+fileInfo.quickShowInFolder	Visa i mapp

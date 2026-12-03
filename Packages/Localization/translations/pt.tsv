@@ -669,7 +669,6 @@ browse.searchTooShort	Escreva pelo menos %lld caracteres para pesquisar subpasta
 browse.searchStoppedEarly	A pesquisa parou no limite de tempo. Estes são os resultados encontrados até agora.
 browse.searchFirstOnly	Primeiros %lld resultados. Refine a pesquisa para ver mais.
 browse.searchShowMore	Mostrar mais
-browse.searchMatchColumn	Correspondência
 browse.searchMatchedByName	Nome
 browse.searchMatchedByContent	Conteúdo
 browse.searchMatchedByBoth	Nome e conteúdo
@@ -1539,6 +1538,12 @@ emptyGuide.serverProblemTitle	O servidor teve um problema
 emptyGuide.serverProblemBody	Não foi possível abrir esta pasta agora. O servidor pode estar ocupado ou a reiniciar, por isso tentar novamente costuma resultar.
 emptyGuide.goBack	Voltar
 emptyGuide.errorCode	Erro %lld
+emptyGuide.searchNoMatchesTitle	Sem resultados para “%@”
+emptyGuide.searchNoMatchesTip	Verifique a ortografia ou procure em todas as pastas.
+emptyGuide.searchNoMatchesAnywhereTip	Verifique a ortografia ou experimente parte do nome.
+emptyGuide.searchFailedTitle	A pesquisa não terminou
+emptyGuide.clearSearch	Limpar pesquisa
+emptyGuide.searchFailedBanner	A pesquisa no servidor não terminou.
 browse.serverProblemFooter	O servidor teve um problema.
 settings.sectionFolders	Pastas
 browse.actionOpenAtLaunch	Abrir ao iniciar
@@ -1560,3 +1565,8 @@ officeEditor.saving	A guardar…
 officeEditor.saved	Todas as alterações guardadas
 officeEditor.viewOnly	Só de leitura
 browse.actionPreview	Pré-visualizar
+browse.searchInspectorTitle	Nenhum resultado selecionado
+browse.searchInspectorTip	Selecione um resultado para ver onde está e como correspondeu.
+fileInfo.rowMatched	Correspondência
+fileInfo.rowLine	Linha
+fileInfo.quickShowInFolder	Mostrar na pasta

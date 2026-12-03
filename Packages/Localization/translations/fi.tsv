@@ -947,7 +947,6 @@ browse.searchTooShort	Kirjoita vähintään %lld merkkiä hakeaksesi alikansiois
 browse.searchStoppedEarly	Haku pysähtyi aikarajaansa. Nämä ovat toistaiseksi löydetyt tulokset.
 browse.searchFirstOnly	Ensimmäiset %lld tulosta. Rajaa hakua nähdäksesi lisää.
 browse.searchShowMore	Näytä lisää
-browse.searchMatchColumn	Osuma
 browse.searchMatchedByName	Nimi
 browse.searchMatchedByContent	Sisältö
 browse.searchMatchedByBoth	Nimi ja sisältö
@@ -1469,6 +1468,12 @@ emptyGuide.serverProblemTitle	Palvelimella ilmeni ongelma
 emptyGuide.serverProblemBody	Kansiota ei voitu avata juuri nyt. Palvelin voi olla kiireinen tai käynnistymässä uudelleen, joten uusi yritys yleensä onnistuu.
 emptyGuide.goBack	Takaisin
 emptyGuide.errorCode	Virhe %lld
+emptyGuide.searchNoMatchesTitle	Ei tuloksia haulle “%@”
+emptyGuide.searchNoMatchesTip	Tarkista kirjoitusasu tai hae kaikista kansioista.
+emptyGuide.searchNoMatchesAnywhereTip	Tarkista kirjoitusasu tai kokeile osaa nimestä.
+emptyGuide.searchFailedTitle	Haku ei valmistunut
+emptyGuide.clearSearch	Tyhjennä haku
+emptyGuide.searchFailedBanner	Palvelinhaku ei valmistunut.
 browse.serverProblemFooter	Palvelimella ilmeni ongelma.
 settings.sectionFolders	Kansiot
 browse.actionOpenAtLaunch	Avaa käynnistyksessä
@@ -1490,3 +1495,8 @@ officeEditor.saving	Tallennetaan…
 officeEditor.saved	Kaikki muutokset tallennettu
 officeEditor.viewOnly	Vain luku
 browse.actionPreview	Esikatselu
+browse.searchInspectorTitle	Tulosta ei ole valittu
+browse.searchInspectorTip	Valitse tulos nähdäksesi, missä se on ja miten se osui.
+fileInfo.rowMatched	Osuma
+fileInfo.rowLine	Rivi
+fileInfo.quickShowInFolder	Näytä kansiossa

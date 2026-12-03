@@ -1118,7 +1118,6 @@ browse.searchTooShort	Type at least %lld characters to search subfolders.
 browse.searchStoppedEarly	The search stopped at its time limit. These are the results found so far.
 browse.searchFirstOnly	First %lld results. Narrow the search to see more.
 browse.searchShowMore	Show More
-browse.searchMatchColumn	Match
 browse.searchMatchedByName	Name
 browse.searchMatchedByContent	Contents
 browse.searchMatchedByBoth	Name and Contents
@@ -1652,6 +1651,12 @@ emptyGuide.serverProblemTitle	The server ran into a problem
 emptyGuide.serverProblemBody	It couldn't open this folder just now. It may be busy or restarting, so trying again usually works.
 emptyGuide.goBack	Go Back
 emptyGuide.errorCode	Error %lld
+emptyGuide.searchNoMatchesTitle	No matches for “%@”
+emptyGuide.searchNoMatchesTip	Check the spelling, or look in every folder.
+emptyGuide.searchNoMatchesAnywhereTip	Check the spelling, or try part of the name.
+emptyGuide.searchFailedTitle	Search didn't finish
+emptyGuide.clearSearch	Clear Search
+emptyGuide.searchFailedBanner	Server search didn't finish.
 browse.serverProblemFooter	The server ran into a problem.
 settings.sectionFolders	Folders
 browse.actionOpenAtLaunch	Open at Launch
@@ -1668,3 +1673,8 @@ settings.launchFolderAccount	For %@ on this server
 officeEditor.saving	Saving…
 officeEditor.saved	All changes saved
 officeEditor.viewOnly	View Only
+browse.searchInspectorTitle	No Result Selected
+browse.searchInspectorTip	Select a result to see where it is and how it matched.
+fileInfo.rowMatched	Matched
+fileInfo.rowLine	Line
+fileInfo.quickShowInFolder	Show in Folder

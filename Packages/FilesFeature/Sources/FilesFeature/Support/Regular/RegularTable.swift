@@ -33,6 +33,12 @@ enum RegularTableMetrics {
         }
     }
 
+    struct RegularTableSection<Item: Identifiable>: Identifiable {
+        let id: String
+        let items: [Item]
+        let header: AnyView
+    }
+
     struct RegularTableColumn<ID: Hashable>: Identifiable {
         let id: ID
         let title: String
@@ -94,6 +100,7 @@ enum RegularTableMetrics {
         var onMove: ((IndexSet, Int) -> Void)?
         var selectedIDs: Set<Item.ID>?
         var inspectedID: Item.ID?
+        var sections: [RegularTableSection<Item>]?
         let onOpen: (Item) -> Void
         @ViewBuilder let cell: (Column, Item) -> Cell
         @ViewBuilder let menu: (Item) -> Menu
@@ -103,51 +110,70 @@ enum RegularTableMetrics {
             TableColumnsLayout(widths: columns.map(\.width), spacing: Metrics.columnSpacing)
         }
 
+        private var hasRows: Bool {
+            sections.map { $0.contains { !$0.items.isEmpty } } ?? !items.isEmpty
+        }
+
         var body: some View {
             List {
-                ForEach(items) { item in
-                    Button { onOpen(item) } label: {
-                        HStack(spacing: Metrics.columnSpacing / 2) {
-                            if let selectedIDs {
-                                DSSelectionIndicator(
-                                    isSelected: selectedIDs.contains(item.id),
-                                    size: Metrics.selectionIndicator
-                                )
-                                .transition(.move(edge: .leading).combined(with: .opacity))
-                            }
-                            layout {
-                                ForEach(columns) { column in
-                                    cell(column.id, item)
-                                        .lineLimit(1)
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                }
-                            }
+                if let sections {
+                    ForEach(sections) { section in
+                        Section {
+                            rows(section.items)
+                        } header: {
+                            section.header
+                                .padding(.horizontal, Metrics.rowInset)
                         }
-                        .type(.body2(.regular))
-                        .frame(minHeight: Metrics.rowHeight)
-                        .padding(.horizontal, Metrics.rowInset)
-                        .contentShape(Metrics.rowShape)
                     }
-                    .buttonStyle(RegularTableRowStyle(isInspected: item.id == inspectedID))
-                    .contextMenu { menu(item).labelStyle(.titleAndIcon) }
-                    .swipeActions(edge: .trailing) { swipeActions(item) }
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
-                    .listRowSeparatorTint(Color.macLine)
-                    .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] + Metrics.rowInset }
-                    .alignmentGuide(.listRowSeparatorTrailing) { $0[.trailing] - Metrics.rowInset }
+                } else {
+                    rows(items)
                 }
-                .onMove(perform: onMove)
             }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
             .tint(Color.macChromeText)
             .environment(\.defaultMinListRowHeight, .zero)
             .safeAreaInset(edge: .top, spacing: .zero) {
-                if !items.isEmpty {
+                if hasRows {
                     header
                 }
             }
+        }
+
+        private func rows(_ items: [Item]) -> some View {
+            ForEach(items) { item in
+                Button { onOpen(item) } label: {
+                    HStack(spacing: Metrics.columnSpacing / 2) {
+                        if let selectedIDs {
+                            DSSelectionIndicator(
+                                isSelected: selectedIDs.contains(item.id),
+                                size: Metrics.selectionIndicator
+                            )
+                            .transition(.move(edge: .leading).combined(with: .opacity))
+                        }
+                        layout {
+                            ForEach(columns) { column in
+                                cell(column.id, item)
+                                    .lineLimit(1)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                        }
+                    }
+                    .type(.body2(.regular))
+                    .frame(minHeight: Metrics.rowHeight)
+                    .padding(.horizontal, Metrics.rowInset)
+                    .contentShape(Metrics.rowShape)
+                }
+                .buttonStyle(RegularTableRowStyle(isInspected: item.id == inspectedID))
+                .contextMenu { menu(item).labelStyle(.titleAndIcon) }
+                .swipeActions(edge: .trailing) { swipeActions(item) }
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+                .listRowSeparatorTint(Color.macLine)
+                .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] + Metrics.rowInset }
+                .alignmentGuide(.listRowSeparatorTrailing) { $0[.trailing] - Metrics.rowInset }
+            }
+            .onMove(perform: onMove)
         }
 
         private var header: some View {

@@ -960,7 +960,6 @@ browse.searchTooShort	הקלידו לפחות %lld תווים כדי לחפש ב
 browse.searchStoppedEarly	החיפוש נעצר במגבלת הזמן שלו. אלה התוצאות שנמצאו עד כה.
 browse.searchFirstOnly	%lld התוצאות הראשונות. צמצמו את החיפוש כדי לראות עוד.
 browse.searchShowMore	הצגת עוד
-browse.searchMatchColumn	התאמה
 browse.searchMatchedByName	שם
 browse.searchMatchedByContent	תוכן
 browse.searchMatchedByBoth	שם ותוכן
@@ -1513,6 +1512,12 @@ emptyGuide.serverProblemTitle	השרת נתקל בבעיה
 emptyGuide.serverProblemBody	לא ניתן היה לפתוח את התיקייה כרגע. ייתכן שהשרת עמוס או מופעל מחדש, ולכן ניסיון נוסף בדרך כלל מצליח.
 emptyGuide.goBack	חזרה
 emptyGuide.errorCode	שגיאה %lld
+emptyGuide.searchNoMatchesTitle	אין תוצאות עבור “%@”
+emptyGuide.searchNoMatchesTip	בדקו את האיות או חפשו בכל התיקיות.
+emptyGuide.searchNoMatchesAnywhereTip	בדקו את האיות או נסו חלק מהשם.
+emptyGuide.searchFailedTitle	החיפוש לא הסתיים
+emptyGuide.clearSearch	ניקוי החיפוש
+emptyGuide.searchFailedBanner	החיפוש בשרת לא הסתיים.
 browse.serverProblemFooter	השרת נתקל בבעיה.
 settings.sectionFolders	תיקיות
 browse.actionOpenAtLaunch	פתיחה בהפעלה
@@ -1534,3 +1539,8 @@ officeEditor.saving	שומר…
 officeEditor.saved	כל השינויים נשמרו
 officeEditor.viewOnly	לצפייה בלבד
 browse.actionPreview	תצוגה מקדימה
+browse.searchInspectorTitle	לא נבחרה תוצאה
+browse.searchInspectorTip	בחרו תוצאה כדי לראות היכן היא נמצאת ולמה היא תואמת.
+fileInfo.rowMatched	התאמה
+fileInfo.rowLine	שורה
+fileInfo.quickShowInFolder	הצג בתיקייה

@@ -934,7 +934,6 @@ browse.searchTooShort	Ketik minimal %lld karakter untuk mencari di subfolder.
 browse.searchStoppedEarly	Pencarian berhenti pada batas waktunya. Ini hasil yang ditemukan sejauh ini.
 browse.searchFirstOnly	%lld hasil pertama. Persempit pencarian untuk melihat lebih banyak.
 browse.searchShowMore	Tampilkan Lebih Banyak
-browse.searchMatchColumn	Kecocokan
 browse.searchMatchedByName	Nama
 browse.searchMatchedByContent	Isi
 browse.searchMatchedByBoth	Nama dan Isi
@@ -1431,6 +1430,12 @@ emptyGuide.serverProblemTitle	Server mengalami masalah
 emptyGuide.serverProblemBody	Folder ini tidak bisa dibuka sekarang. Server mungkin sibuk atau sedang dimulai ulang, jadi mencoba lagi biasanya berhasil.
 emptyGuide.goBack	Kembali
 emptyGuide.errorCode	Kesalahan %lld
+emptyGuide.searchNoMatchesTitle	Tidak ada hasil untuk “%@”
+emptyGuide.searchNoMatchesTip	Periksa ejaannya, atau cari di semua folder.
+emptyGuide.searchNoMatchesAnywhereTip	Periksa ejaannya, atau coba sebagian nama.
+emptyGuide.searchFailedTitle	Pencarian tidak selesai
+emptyGuide.clearSearch	Bersihkan Pencarian
+emptyGuide.searchFailedBanner	Pencarian di server tidak selesai.
 browse.serverProblemFooter	Server mengalami masalah.
 settings.sectionFolders	Folder
 browse.actionOpenAtLaunch	Buka saat Diluncurkan
@@ -1452,3 +1457,8 @@ officeEditor.saving	Menyimpan…
 officeEditor.saved	Semua perubahan tersimpan
 officeEditor.viewOnly	Hanya lihat
 browse.actionPreview	Pratinjau
+browse.searchInspectorTitle	Tidak ada hasil dipilih
+browse.searchInspectorTip	Pilih hasil untuk melihat lokasinya dan bagaimana hasil itu cocok.
+fileInfo.rowMatched	Cocok
+fileInfo.rowLine	Baris
+fileInfo.quickShowInFolder	Tampilkan di Folder

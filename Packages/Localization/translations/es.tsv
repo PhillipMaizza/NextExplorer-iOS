@@ -669,7 +669,6 @@ browse.searchTooShort	Escribe al menos %lld caracteres para buscar en subcarpeta
 browse.searchStoppedEarly	La búsqueda se detuvo al alcanzar su límite de tiempo. Estos son los resultados encontrados hasta ahora.
 browse.searchFirstOnly	Primeros %lld resultados. Acota la búsqueda para ver más.
 browse.searchShowMore	Mostrar más
-browse.searchMatchColumn	Coincidencia
 browse.searchMatchedByName	Nombre
 browse.searchMatchedByContent	Contenido
 browse.searchMatchedByBoth	Nombre y contenido
@@ -1539,6 +1538,12 @@ emptyGuide.serverProblemTitle	El servidor ha tenido un problema
 emptyGuide.serverProblemBody	No se ha podido abrir esta carpeta ahora. Puede que el servidor esté ocupado o reiniciándose, así que volver a intentarlo suele funcionar.
 emptyGuide.goBack	Volver
 emptyGuide.errorCode	Error %lld
+emptyGuide.searchNoMatchesTitle	Sin resultados para “%@”
+emptyGuide.searchNoMatchesTip	Revisa la ortografía o busca en todas las carpetas.
+emptyGuide.searchNoMatchesAnywhereTip	Revisa la ortografía o prueba con parte del nombre.
+emptyGuide.searchFailedTitle	La búsqueda no terminó
+emptyGuide.clearSearch	Borrar búsqueda
+emptyGuide.searchFailedBanner	La búsqueda en el servidor no terminó.
 browse.serverProblemFooter	El servidor ha tenido un problema.
 settings.sectionFolders	Carpetas
 browse.actionOpenAtLaunch	Abrir al iniciar
@@ -1560,3 +1565,8 @@ officeEditor.saving	Guardando…
 officeEditor.saved	Todos los cambios guardados
 officeEditor.viewOnly	Solo lectura
 browse.actionPreview	Vista previa
+browse.searchInspectorTitle	Ningún resultado seleccionado
+browse.searchInspectorTip	Selecciona un resultado para ver dónde está y por qué coincide.
+fileInfo.rowMatched	Coincidencia
+fileInfo.rowLine	Línea
+fileInfo.quickShowInFolder	Mostrar en carpeta

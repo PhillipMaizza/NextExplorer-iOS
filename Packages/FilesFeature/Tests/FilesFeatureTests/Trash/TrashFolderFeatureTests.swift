@@ -238,10 +238,33 @@ struct TrashFolderFeatureTests {
             }
         }
 
-        await store.send(.entryTapped(itinerary)) { $0.text = .loading(name: "itinerary.md") }
+        await store.send(.entryTapped(itinerary)) {
+            $0.text = .loading(.init(itemID: folder.id, path: "Summer/itinerary.md", name: "itinerary.md"))
+        }
         await store.receive(\.textResponse.failure) {
             $0.text = .closed
             $0.notice = TrashNotice(text: "Too large", isFailure: true, sequence: 1)
+        }
+    }
+
+    @Test("The text page follows its entry and closes once a reload no longer lists it", arguments: [true, false])
+    func textPageClosesWhenItsEntryLeaves(isStillThere: Bool) async {
+        var state = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: folder)
+        state.phase = .loaded
+        state.entries = [itinerary, beach]
+        state.text = .loaded(
+            .init(itemID: folder.id, path: itinerary.name, name: itinerary.name),
+            TrashText(name: itinerary.name, content: "plan")
+        )
+        #expect(state.openedEntry == itinerary)
+        let store = TestStore(initialState: state) { TrashFolderFeature() }
+
+        let entries = isStillThere ? [itinerary] : [beach]
+        await store.send(.loadResponse(path: "", .success(listing("", entries)))) {
+            $0.entries = IdentifiedArray(uniqueElements: entries)
+            if !isStillThere {
+                $0.text = .closed
+            }
         }
     }
 }

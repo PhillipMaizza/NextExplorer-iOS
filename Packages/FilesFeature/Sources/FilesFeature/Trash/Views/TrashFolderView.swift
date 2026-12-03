@@ -9,6 +9,8 @@ import SwiftUI
 struct TrashFolderView: View {
     @Bindable var store: StoreOf<TrashFolderFeature>
     @Environment(\.dismiss) private var dismiss
+    @Dependency(\.date) private var date
+    @Dependency(\.calendar) private var calendar
     #if os(iOS)
         @Environment(\.isRegularLayout) private var isRegularLayout
     #endif
@@ -41,9 +43,33 @@ struct TrashFolderView: View {
                 store: store.scope(state: \.restore, action: \.restore),
                 screenNotice: store.notice
             ))
-            .sheet(isPresented: textBinding) {
+        #if os(macOS)
+            .navigationDestination(isPresented: textBinding) { textPage }
+        #else
+            .navigationDestination(isPresented: isRegularLayout ? textBinding : .constant(false)) { textPage }
+            .sheet(isPresented: isRegularLayout ? .constant(false) : textBinding) {
                 TrashTextSheet(state: store.text) { store.send(.textDismissed) }
             }
+        #endif
+    }
+
+    private var textPage: some View {
+        TrashTextPage(
+            state: store.text,
+            crumbs: [Self.trashListCrumb] + store.crumbs,
+            removal: TrashRowText.removal(store.item, now: date.now, calendar: calendar),
+            isBusy: store.restore.isRestoring,
+            onRestore: store.openedEntry.map { entry in { store.send(.restoreTapped([entry])) } },
+            onCrumbTapped: { crumb in
+                store.send(.textDismissed)
+                if crumb == Self.trashListCrumb {
+                    dismiss()
+                } else {
+                    store.send(.crumbTapped(path: crumb.path))
+                }
+            }
+        )
+        .paneContentInset()
     }
 
     private var content: some View {

@@ -947,7 +947,6 @@ browse.searchTooShort	Írjon be legalább %lld karaktert az almappákban való k
 browse.searchStoppedEarly	A keresés elérte az időkorlátját. Ezek az eddig talált eredmények.
 browse.searchFirstOnly	Első %lld találat. Szűkítse a keresést, hogy többet lásson.
 browse.searchShowMore	Továbbiak megjelenítése
-browse.searchMatchColumn	Egyezés
 browse.searchMatchedByName	Név
 browse.searchMatchedByContent	Tartalom
 browse.searchMatchedByBoth	Név és tartalom
@@ -1469,6 +1468,12 @@ emptyGuide.serverProblemTitle	Hiba történt a szerveren
 emptyGuide.serverProblemBody	A mappát most nem sikerült megnyitni. A szerver lehet, hogy foglalt vagy újraindul, ezért egy újabb próbálkozás általában sikerül.
 emptyGuide.goBack	Vissza
 emptyGuide.errorCode	Hiba: %lld
+emptyGuide.searchNoMatchesTitle	Nincs találat a következőre: „%@”
+emptyGuide.searchNoMatchesTip	Ellenőrizd a helyesírást, vagy keress minden mappában.
+emptyGuide.searchNoMatchesAnywhereTip	Ellenőrizd a helyesírást, vagy próbáld a név egy részével.
+emptyGuide.searchFailedTitle	A keresés nem fejeződött be
+emptyGuide.clearSearch	Keresés törlése
+emptyGuide.searchFailedBanner	A keresés a kiszolgálón nem fejeződött be.
 browse.serverProblemFooter	Hiba történt a szerveren.
 settings.sectionFolders	Mappák
 browse.actionOpenAtLaunch	Megnyitás indításkor
@@ -1490,3 +1495,8 @@ officeEditor.saving	Mentés…
 officeEditor.saved	Minden módosítás mentve
 officeEditor.viewOnly	Csak olvasható
 browse.actionPreview	Előnézet
+browse.searchInspectorTitle	Nincs kijelölt találat
+browse.searchInspectorTip	Jelöljön ki egy találatot, hogy lássa, hol van és mi egyezett.
+fileInfo.rowMatched	Egyezés
+fileInfo.rowLine	Sor
+fileInfo.quickShowInFolder	Megjelenítés a mappában

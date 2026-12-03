@@ -28,6 +28,8 @@ struct FileInspector<More: View>: View {
     /// Opens Create Share Link; `nil` without the right to share.
     var onShare: (() -> Void)?
     var onOpen: (() -> Void)?
+    var searchHit: SearchResultItem?
+    var onShowInFolder: (() -> Void)?
     var onRetry: () -> Void = {}
     var shouldShowThumbnails = true
     var showsMore = false
@@ -132,7 +134,7 @@ struct FileInspector<More: View>: View {
         }
         return item.isDirectory
             ? kindTitle
-            : [kindTitle, Self.bytes(item.size)].joined(separator: InspectorMetrics.separator)
+            : [kindTitle, Self.bytes(metadata?.size ?? item.size)].joined(separator: InspectorMetrics.separator)
     }
 
     private var dimensions: String? {
@@ -161,6 +163,13 @@ struct FileInspector<More: View>: View {
                 icon: IconKit.openInApp,
                 title: L10n.Browse.open,
                 action: onOpen
+            ))
+        }
+        if let onShowInFolder {
+            actions.append(InspectorQuickAction(
+                icon: IconKit.folderFill,
+                title: L10n.FileInfo.quickShowInFolder,
+                action: onShowInFolder
             ))
         }
         if let onShare {
@@ -207,6 +216,12 @@ struct FileInspector<More: View>: View {
                 InspectorRow(L10n.FileInfo.rowDimensions, dimensions)
             }
             InspectorRow(L10n.FileInfo.rowWhere, location, icon: IconKit.folderFill)
+            if let title = searchHit?.matchKind?.title {
+                InspectorRow(L10n.FileInfo.rowMatched, title)
+            }
+            if searchHit?.matchLine != nil, let line = searchHit?.matchLineNumber {
+                InspectorRow(L10n.FileInfo.rowLine, line.formatted())
+            }
             InspectorRow(L10n.FileInfo.rowModified, date(metadata.dateModified))
             InspectorRow(L10n.FileInfo.rowCreated, date(metadata.dateCreated))
         }
@@ -260,110 +275,9 @@ struct FileInspector<More: View>: View {
     }
 }
 
-private struct SharesLoad: Hashable {
-    let isOpen: Bool
-    let revision: Int
-}
-
 private struct PermissionsLoad: Hashable {
     let path: String
     let isEditing: Bool
-}
-
-/// Get Info beside a Browse screen, as a plain side panel on each screen rather than
-/// SwiftUI's `.inspector` around the stack: wrapped around a `NavigationStack`, that stopped
-/// showing pushes past the third folder deep.
-struct BrowseInspector<More: View>: ViewModifier {
-    let screen: StoreOf<BrowseFeature>
-    let versions: VersionsModel
-    let onOpen: (FileItem) -> Void
-    let onShare: (FileItem) -> Void
-    @ViewBuilder let more: (FileItem) -> More
-
-    @State private var sharedLinks: [Share]?
-
-    func body(content: Content) -> some View {
-        content
-            .inspectorPane(
-                isOpen: screen.isInspectorOpen,
-                onOpen: screen.directoryPath.isEmpty ? nil : { screen.send(.infoSelectionTapped) },
-                onClose: { screen.send(.infoDismissed) }
-            ) {
-                if let item = screen.infoItem {
-                    inspector(item)
-                } else if screen.isInfoShowingSelection {
-                    SelectionInspector(store: screen) { screen.send(.infoDismissed) }
-                }
-            }
-            .modifier(InspectorSharedLinks(
-                isOpen: screen.infoItem != nil,
-                serverURL: screen.serverURL,
-                links: $sharedLinks
-            ))
-    }
-
-    private func inspector(_ item: FileItem) -> some View {
-        FileInspector(
-            item: item,
-            metadata: screen.infoMetadata,
-            usage: screen.infoUsage,
-            errorMessage: screen.infoErrorMessage,
-            serverURL: screen.serverURL,
-            isEditingPermissions: screen.permissions != nil,
-            onEditPermissions: screen.state.actions(for: item).canEditPermissions
-                ? { screen.send(.permissionsTapped(item)) }
-                : nil,
-            isFavorite: item.isDirectory ? screen.favoritePaths.contains(item.id) : nil,
-            onToggleFavorite: { screen.send(.favoriteToggleButtonTapped(item)) },
-            isFavoriteToggleEnabled: screen.hasLoadedFavorites,
-            shares: ReceivedShareSpace.shareRoot(of: item.id) == nil
-                ? InspectorSharedLinks.links(sharedLinks, for: item)
-                : nil,
-            onShare: screen.state.actions(for: item).canShare ? { onShare(item) } : nil,
-            onOpen: item.id == screen.directoryPath ? nil : { onOpen(item) },
-            onRetry: { screen.send(.infoTapped(item)) },
-            shouldShowThumbnails: screen.preferences.shouldShowThumbnails,
-            showsMore: (screen.items[id: item.id] != nil || item.id == screen.directoryPath)
-                && !screen.state.inspectorMoreRows(for: item).isEmpty,
-            title: item.id == screen.directoryPath ? screen.title : nil,
-            rename: screen.renameSurface == .inspector
-                ? InspectorRename(
-                    onCommit: { screen.send(.renameConfirmed($0)) },
-                    onCancel: { screen.send(.renameCancelled) }
-                )
-                : nil,
-            folderTitle: InspectorLocation.folderTitle(of: item, on: screen.state),
-            canSaveVersionCopy: screen.canCreateFileHere,
-            versions: versions,
-            onClose: { screen.send(.infoDismissed) },
-            more: { more(item) }
-        )
-    }
-}
-
-/// The caller's shared by me links, loaded once while an inspector is open rather than for
-/// every selection, reloaded when a link is created or edited anywhere in the app.
-struct InspectorSharedLinks: ViewModifier {
-    let isOpen: Bool
-    let serverURL: URL
-    @Binding var links: [Share]?
-
-    @Dependency(\.filesClient) private var filesClient
-    @Shared(.inMemory(SharedFeature.revisionKey)) private var shareLinksRevision = 0
-
-    func body(content: Content) -> some View {
-        content.task(id: SharesLoad(isOpen: isOpen, revision: shareLinksRevision)) {
-            guard isOpen else { return }
-            let loaded = try? await filesClient.mySharedLinks(serverURL)
-            guard !Task.isCancelled else { return }
-            links = loaded
-        }
-    }
-
-    static func links(_ all: [Share]?, for item: FileItem) -> [Share]? {
-        let path = item.id.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-        return all?.filter { $0.browsePath == path }
-    }
 }
 
 #Preview("Loading") {

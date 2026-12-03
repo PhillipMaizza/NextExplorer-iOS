@@ -114,7 +114,7 @@
                                 .accessibilityHidden(true)
                         }
                     }
-                    .macPlainToolbarItem()
+                    .plainToolbarItem()
                 }
                 .toolbar(removing: .title)
                 .toolbarBackground(Color.macChrome, for: .windowToolbar)

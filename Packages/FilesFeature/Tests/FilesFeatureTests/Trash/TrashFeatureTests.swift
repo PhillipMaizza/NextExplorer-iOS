@@ -105,11 +105,29 @@ struct TrashFeatureTests {
             $0.folder = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: photos)
         }
         await store.send(.folder(.dismiss)) { $0.folder = nil }
-        await store.send(.itemTapped(notes)) { $0.text = .loading(name: TestFile.notes) }
-        await store
-            .receive(\.textResponse.success) { $0.text = .loaded(TrashText(name: TestFile.notes, content: "hi")) }
+        let opened = TrashTextPreview.Opened(itemID: notes.id, path: "", name: TestFile.notes)
+        await store.send(.itemTapped(notes)) { $0.text = .loading(opened) }
+        await store.receive(\.textResponse.success) {
+            $0.text = .loaded(opened, TrashText(name: TestFile.notes, content: "hi"))
+        }
         await store.send(.textDismissed) { $0.text = .closed }
         await store.send(.itemTapped(gone))
+    }
+
+    @Test("The text page closes once its file leaves the trash, and stays while it is there", arguments: [true, false])
+    func textPageClosesWhenItsFileLeaves(isStillThere: Bool) async {
+        let opened = TrashTextPreview.Opened(itemID: notes.id, path: "", name: TestFile.notes)
+        var state = loadedState([report, notes])
+        state.text = .loaded(opened, TrashText(name: TestFile.notes, content: "hi"))
+        let store = store(state)
+
+        let reloaded = isStillThere ? [report, notes, photos] : [report]
+        await store.send(.loadResponse(.success(Self.listing(reloaded)))) {
+            $0.items = IdentifiedArray(uniqueElements: reloaded)
+            if !isStillThere {
+                $0.text = .closed
+            }
+        }
     }
 
     @Test("A file the editor would not open is not previewed")

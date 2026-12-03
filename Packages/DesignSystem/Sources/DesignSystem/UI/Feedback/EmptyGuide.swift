@@ -64,12 +64,33 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
 }
 
 public struct EmptyGuideTile: View {
+    public enum Tone: Sendable {
+        case accent
+        case negative
+
+        var fill: Color {
+            switch self {
+            case .accent: .accent
+            case .negative: .negative
+            }
+        }
+
+        var glyph: Color {
+            switch self {
+            case .accent: .accentText
+            case .negative: .negativeText
+            }
+        }
+    }
+
     private let icon: Image
     private let size: CGFloat
+    private let tone: Tone
 
-    public init(icon: Image, size: CGFloat = .size96) {
+    public init(icon: Image, size: CGFloat = .size96, tone: Tone = .accent) {
         self.icon = icon
         self.size = size
+        self.tone = tone
     }
 
     public var body: some View {
@@ -77,10 +98,10 @@ public struct EmptyGuideTile: View {
             .resizable()
             .scaledToFit()
             .frame(width: size * Metrics.tileIconRatio, height: size * Metrics.tileIconRatio)
-            .foregroundStyle(Color.accentText)
+            .foregroundStyle(tone.glyph)
             .frame(width: size, height: size)
             .background(
-                Color.accent.opacity(Metrics.tileTint),
+                tone.fill.opacity(Metrics.tileTint),
                 in: RoundedRectangle(cornerRadius: size * .tileCornerRatio, style: .continuous)
             )
             .accessibilityHidden(true)

@@ -49,8 +49,10 @@ struct TrashTableView: View {
                     TrashFolderView(store: folderStore)
                         .paneContentInset()
                 }
+                .navigationDestination(isPresented: textBinding) { textPage }
         }
-        .instantPushOnMac(depth: store.folder == nil ? 0 : 1)
+        .instantPushOnMac(depth: [store.folder != nil, store.text.isPresented, store.folder?.text.isPresented == true]
+            .filter(\.self).count)
         .task { store.send(.task) }
         .modifier(TrashRestorePrompts(
             store: store.scope(state: \.restore, action: \.restore),
@@ -64,10 +66,20 @@ struct TrashTableView: View {
                 onDismiss: { store.send(.confirmationDismissed) }
             )
         }
-        .sheet(isPresented: textBinding) {
-            TrashTextSheet(state: store.text) { store.send(.textDismissed) }
-                .frame(minWidth: MacSheetMetrics.textMinWidth, minHeight: MacSheetMetrics.textMinHeight)
-        }
+    }
+
+    private var textPage: some View {
+        let item = store.text.opened.flatMap { store.items[id: $0.itemID] }
+        return TrashTextPage(
+            state: store.text,
+            crumbs: [PathCrumb(title: L10n.Trash.title, path: "/")],
+            removal: item.flatMap { TrashRowText.removal($0, now: date.now, calendar: calendar) },
+            isBusy: store.isBusy,
+            onRestore: item.map { item in { store.send(.restoreTapped([item])) } },
+            onDelete: item.map { item in { store.send(.deletePermanentlyTapped([item])) } },
+            onCrumbTapped: { _ in store.send(.textDismissed) }
+        )
+        .paneContentInset()
     }
 
     /// How long items stay, or that the trash is off, under the window title.
@@ -242,11 +254,6 @@ struct TrashTableView: View {
             }
         })
     }
-}
-
-private enum MacSheetMetrics {
-    static let textMinWidth: CGFloat = 560
-    static let textMinHeight: CGFloat = 420
 }
 
 #Preview("Trash") {

@@ -28,7 +28,7 @@
                             openInspector: openInspector
                         )
                     }
-                    .macPlainToolbarItem()
+                    .plainToolbarItem()
                 }
         }
     }

@@ -973,7 +973,6 @@ browse.searchTooShort	Введіть щонайменше символів: %lld
 browse.searchStoppedEarly	Пошук зупинився через обмеження часу. Це результати, знайдені на цей момент.
 browse.searchFirstOnly	Перші результати: %lld. Звузьте пошук, щоб побачити більше.
 browse.searchShowMore	Показати більше
-browse.searchMatchColumn	Збіг
 browse.searchMatchedByName	Ім’я
 browse.searchMatchedByContent	Вміст
 browse.searchMatchedByBoth	Ім’я та вміст
@@ -1553,6 +1552,12 @@ emptyGuide.serverProblemTitle	На сервері виникла проблем�
 emptyGuide.serverProblemBody	Зараз не вдалося відкрити цю папку. Сервер може бути зайнятий або перезапускається, тож повторна спроба зазвичай допомагає.
 emptyGuide.goBack	Назад
 emptyGuide.errorCode	Помилка %lld
+emptyGuide.searchNoMatchesTitle	Немає збігів для “%@”
+emptyGuide.searchNoMatchesTip	Перевірте написання або пошукайте в усіх папках.
+emptyGuide.searchNoMatchesAnywhereTip	Перевірте написання або спробуйте частину назви.
+emptyGuide.searchFailedTitle	Пошук не завершено
+emptyGuide.clearSearch	Очистити пошук
+emptyGuide.searchFailedBanner	Пошук на сервері не завершено.
 browse.serverProblemFooter	На сервері виникла проблема.
 settings.sectionFolders	Папки
 browse.actionOpenAtLaunch	Відкривати під час запуску
@@ -1574,3 +1579,8 @@ officeEditor.saving	Збереження…
 officeEditor.saved	Усі зміни збережено
 officeEditor.viewOnly	Лише перегляд
 browse.actionPreview	Перегляд
+browse.searchInspectorTitle	Результат не вибрано
+browse.searchInspectorTip	Виберіть результат, щоб побачити, де він і що збіглося.
+fileInfo.rowMatched	Збіг
+fileInfo.rowLine	Рядок
+fileInfo.quickShowInFolder	Показати в папці

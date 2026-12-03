@@ -49,11 +49,13 @@ extension BrowseFeature {
             // `search` would reset results to the local prefill and refetch, flashing the
             // list. Only a new term searches again; the pending one keeps its debounce.
             let isNewTerm = SearchTerm(query) != SearchTerm(state.searchQuery)
+            let wasSearching = state.isSearching
             state.searchQuery = query
             guard isNewTerm else { return .none }
             state.searchLimit = FilesClient.searchLimitSteps[0]
             state.volumeSearch.limit = FilesClient.searchLimitSteps[0]
-            return search(&state)
+            guard !wasSearching, state.isInspectorOpen else { return search(&state) }
+            return .merge(closeInfo(&state), search(&state))
 
         case let .searchScopeChanged(scope):
             guard scope != state.searchScope else { return .none }
@@ -127,6 +129,12 @@ extension BrowseFeature {
         case .folderFilterCleared:
             state.selectedFolderCategories = []
             return .none
+
+        case let .searchResultInspected(result):
+            guard state.isSearching else { return .none }
+            let load = loadInfo(&state, item: result.actionItem)
+            state.infoSource = .search(result)
+            return load
 
         case let .searchResultTapped(result):
             guard !result.isDirectory else {

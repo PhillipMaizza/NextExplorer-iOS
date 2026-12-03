@@ -252,6 +252,12 @@ extension BrowseFeature {
             ))
 
         case .infoSelectionTapped:
+            if state.isSearching {
+                guard !state.isInspectorOpen else { return .send(.infoDismissed) }
+                let close = closeInfo(&state)
+                state.infoSource = .search(nil)
+                return close
+            }
             let items = state.selectedItems
             #if os(macOS)
                 guard !state.directoryPath.isEmpty else { return .none }

@@ -17,6 +17,7 @@ extension BrowseFeature {
         state.elsewherePhase = .idle
         state.elsewhereResults = []
         guard !term.isEmpty else {
+            let closesInspector = state.isInfoFromSearch ? closeInfo(&state) : .none
             state.searchResults = nil
             state.searchAnsweredTerm = nil
             state.searchSavedItems = nil
@@ -26,6 +27,7 @@ extension BrowseFeature {
             state.searchScope = .thisFolder
             state.volumeSearch = VolumeSearch()
             return .merge(
+                closesInspector,
                 .cancel(id: state.cancelID(.search)),
                 .cancel(id: state.cancelID(.searchVolumes)),
                 .cancel(id: state.cancelID(.searchSavedItems))

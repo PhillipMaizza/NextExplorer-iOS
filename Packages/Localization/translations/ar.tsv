@@ -722,7 +722,6 @@ browse.searchTooShort	اكتب %lld أحرف على الأقل للبحث في �
 browse.searchStoppedEarly	توقف البحث عند حده الزمني. هذه هي النتائج التي عُثر عليها حتى الآن.
 browse.searchFirstOnly	أول %lld نتيجة. ضيّق البحث لرؤية المزيد.
 browse.searchShowMore	عرض المزيد
-browse.searchMatchColumn	التطابق
 browse.searchMatchedByName	الاسم
 browse.searchMatchedByContent	المحتوى
 browse.searchMatchedByBoth	الاسم والمحتوى
@@ -1699,6 +1698,12 @@ emptyGuide.serverProblemTitle	واجه الخادم مشكلة
 emptyGuide.serverProblemBody	تعذّر فتح هذا المجلد الآن. قد يكون الخادم مشغولًا أو قيد إعادة التشغيل، لذا عادةً ما تنجح إعادة المحاولة.
 emptyGuide.goBack	رجوع
 emptyGuide.errorCode	الخطأ %lld
+emptyGuide.searchNoMatchesTitle	لا نتائج لـ ‏«%@»
+emptyGuide.searchNoMatchesTip	تحقق من الإملاء، أو ابحث في كل المجلدات.
+emptyGuide.searchNoMatchesAnywhereTip	تحقق من الإملاء، أو جرّب جزءًا من الاسم.
+emptyGuide.searchFailedTitle	لم يكتمل البحث
+emptyGuide.clearSearch	مسح البحث
+emptyGuide.searchFailedBanner	لم يكتمل البحث على الخادم.
 browse.serverProblemFooter	واجه الخادم مشكلة.
 settings.sectionFolders	المجلدات
 browse.actionOpenAtLaunch	فتح عند التشغيل
@@ -1720,3 +1725,8 @@ officeEditor.saving	جارٍ الحفظ…
 officeEditor.saved	تم حفظ كل التغييرات
 officeEditor.viewOnly	للعرض فقط
 browse.actionPreview	معاينة
+browse.searchInspectorTitle	لم تُحدَّد نتيجة
+browse.searchInspectorTip	حدّد نتيجة لترى مكانها وسبب مطابقتها.
+fileInfo.rowMatched	التطابق
+fileInfo.rowLine	السطر
+fileInfo.quickShowInFolder	إظهار في المجلد

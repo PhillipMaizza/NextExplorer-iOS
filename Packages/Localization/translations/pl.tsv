@@ -696,7 +696,6 @@ browse.searchTooShort	Wpisz co najmniej %lld znaki, aby przeszukać podfoldery.
 browse.searchStoppedEarly	Wyszukiwanie zatrzymało się na limicie czasu. Oto wyniki znalezione do tej pory.
 browse.searchFirstOnly	Pierwsze wyniki: %lld. Zawęź wyszukiwanie, aby zobaczyć więcej.
 browse.searchShowMore	Pokaż więcej
-browse.searchMatchColumn	Dopasowanie
 browse.searchMatchedByName	Nazwa
 browse.searchMatchedByContent	Zawartość
 browse.searchMatchedByBoth	Nazwa i zawartość
@@ -1619,6 +1618,12 @@ emptyGuide.serverProblemTitle	Na serwerze wystąpił problem
 emptyGuide.serverProblemBody	Nie udało się teraz otworzyć tego folderu. Serwer może być zajęty lub uruchamiać się ponownie, więc kolejna próba zwykle się udaje.
 emptyGuide.goBack	Wróć
 emptyGuide.errorCode	Błąd %lld
+emptyGuide.searchNoMatchesTitle	Brak wyników dla „%@”
+emptyGuide.searchNoMatchesTip	Sprawdź pisownię albo szukaj we wszystkich folderach.
+emptyGuide.searchNoMatchesAnywhereTip	Sprawdź pisownię albo spróbuj części nazwy.
+emptyGuide.searchFailedTitle	Wyszukiwanie nie zostało ukończone
+emptyGuide.clearSearch	Wyczyść wyszukiwanie
+emptyGuide.searchFailedBanner	Wyszukiwanie na serwerze nie zostało ukończone.
 browse.serverProblemFooter	Na serwerze wystąpił problem.
 settings.sectionFolders	Foldery
 browse.actionOpenAtLaunch	Otwieraj przy uruchomieniu
@@ -1640,3 +1645,8 @@ officeEditor.saving	Zapisywanie…
 officeEditor.saved	Wszystkie zmiany zapisane
 officeEditor.viewOnly	Tylko do odczytu
 browse.actionPreview	Podgląd
+browse.searchInspectorTitle	Nie wybrano wyniku
+browse.searchInspectorTip	Wybierz wynik, aby zobaczyć, gdzie się znajduje i co pasuje.
+fileInfo.rowMatched	Dopasowanie
+fileInfo.rowLine	Wiersz
+fileInfo.quickShowInFolder	Pokaż w folderze

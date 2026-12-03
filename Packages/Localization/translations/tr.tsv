@@ -947,7 +947,6 @@ browse.searchTooShort	Alt klasörlerde aramak için en az %lld karakter yazın.
 browse.searchStoppedEarly	Arama zaman sınırında durdu. Şimdiye kadar bulunan sonuçlar bunlar.
 browse.searchFirstOnly	İlk %lld sonuç. Daha fazlasını görmek için aramayı daraltın.
 browse.searchShowMore	Daha Fazla Göster
-browse.searchMatchColumn	Eşleşme
 browse.searchMatchedByName	Ad
 browse.searchMatchedByContent	İçerik
 browse.searchMatchedByBoth	Ad ve İçerik
@@ -1469,6 +1468,12 @@ emptyGuide.serverProblemTitle	Sunucu bir sorunla karşılaştı
 emptyGuide.serverProblemBody	Bu klasör şu anda açılamadı. Sunucu meşgul olabilir veya yeniden başlıyor olabilir; tekrar denemek genellikle işe yarar.
 emptyGuide.goBack	Geri Dön
 emptyGuide.errorCode	Hata %lld
+emptyGuide.searchNoMatchesTitle	“%@” için eşleşme yok
+emptyGuide.searchNoMatchesTip	Yazımı kontrol edin veya tüm klasörlerde arayın.
+emptyGuide.searchNoMatchesAnywhereTip	Yazımı kontrol edin veya adın bir kısmını deneyin.
+emptyGuide.searchFailedTitle	Arama tamamlanmadı
+emptyGuide.clearSearch	Aramayı Temizle
+emptyGuide.searchFailedBanner	Sunucudaki arama tamamlanmadı.
 browse.serverProblemFooter	Sunucu bir sorunla karşılaştı.
 settings.sectionFolders	Klasörler
 browse.actionOpenAtLaunch	Açılışta Aç
@@ -1490,3 +1495,8 @@ officeEditor.saving	Kaydediliyor…
 officeEditor.saved	Tüm değişiklikler kaydedildi
 officeEditor.viewOnly	Yalnızca görüntüleme
 browse.actionPreview	Önizleme
+browse.searchInspectorTitle	Sonuç seçilmedi
+browse.searchInspectorTip	Nerede olduğunu ve nasıl eşleştiğini görmek için bir sonuç seçin.
+fileInfo.rowMatched	Eşleşme
+fileInfo.rowLine	Satır
+fileInfo.quickShowInFolder	Klasörde Göster

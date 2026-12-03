@@ -57,6 +57,11 @@ public struct TrashFolderFeature {
             }
         }
 
+        public var openedEntry: TrashEntry? {
+            guard let opened = text.opened else { return nil }
+            return entries.first { $0.path(in: path) == opened.path }
+        }
+
         public var selectedEntries: [TrashEntry] {
             entries.filter { selectedNames.contains($0.id) }
         }
@@ -116,6 +121,10 @@ public struct TrashFolderFeature {
                 state.phase = .loaded
                 state.item = listing.item
                 state.entries = IdentifiedArray(listing.entries, uniquingIDsWith: { first, _ in first })
+                if state.text.opened != nil, state.openedEntry == nil {
+                    state.text = .closed
+                    return .cancel(id: CancelID.text)
+                }
                 return .none
 
             case let .loadResponse(path, .failure(error)):

@@ -46,7 +46,7 @@ private struct BrowseSearchResultCell: View {
     }
 }
 
-private struct BrowseSearchResultActions: View {
+struct BrowseSearchResultActions: View {
     let store: StoreOf<BrowseFeature>
     let result: SearchResultItem
 
@@ -105,26 +105,32 @@ struct BrowseSearchResultRows: View {
 /// The note under a search's results: why it is short, how to see more, search everywhere, retry.
 struct BrowseSearchFooter: View {
     let store: StoreOf<BrowseFeature>
+    let isRegular: Bool
 
     var body: some View {
         SearchStatusFooter(
-            message: Self.message(store),
+            message: Self.message(store, isRegular: isRegular),
             canShowMore: store.canShowMoreSearchResults && store.searchPhase != .loading
                 && !store.isSearchingMyFilesAndVolumes,
             onShowMore: { store.send(.searchShowMoreTapped) },
-            onSearchEverywhere: Self
-                .canOfferWiderSearch(store) ? { store.send(.searchScopeChanged(.everywhere)) } : nil,
-            onRetry: store.searchFailureMessage == nil ? nil : { store.send(.searchRetryTapped) }
+            onSearchEverywhere: Self.canOfferWiderSearch(store, isRegular: isRegular)
+                ? { store.send(.searchScopeChanged(.everywhere)) }
+                : nil,
+            onRetry: Self.failure(store, isRegular: isRegular) == nil ? nil : { store.send(.searchRetryTapped) }
         )
     }
 
-    static func isShown(_ store: StoreOf<BrowseFeature>) -> Bool {
-        message(store) != nil || canOfferWiderSearch(store)
+    static func isShown(_ store: StoreOf<BrowseFeature>, isRegular: Bool) -> Bool {
+        message(store, isRegular: isRegular) != nil || canOfferWiderSearch(store, isRegular: isRegular)
     }
 
-    private static func message(_ store: StoreOf<BrowseFeature>) -> String? {
+    private static func failure(_ store: StoreOf<BrowseFeature>, isRegular: Bool) -> String? {
+        isRegular ? nil : store.searchFailureMessage
+    }
+
+    private static func message(_ store: StoreOf<BrowseFeature>, isRegular: Bool) -> String? {
         SearchStatusFooter.message(
-            failure: store.searchFailureMessage,
+            failure: failure(store, isRegular: isRegular),
             isTooShort: store.isSearchTermTooShort,
             shortfall: store.isSearchingMyFilesAndVolumes && store.searchShortfall != .stoppedEarly
                 ? nil
@@ -134,8 +140,9 @@ struct BrowseSearchFooter: View {
 
     /// A search in a folder can be widened to everywhere, unless the term is too short for the
     /// server to search at all.
-    private static func canOfferWiderSearch(_ store: StoreOf<BrowseFeature>) -> Bool {
-        store.canWidenSearch && !store.isSearchTermTooShort && store.displayedSearchResults?.isEmpty == false
+    private static func canOfferWiderSearch(_ store: StoreOf<BrowseFeature>, isRegular: Bool) -> Bool {
+        !isRegular && store.canWidenSearch && !store
+            .isSearchTermTooShort && store.displayedSearchResults?.isEmpty == false
     }
 }
 

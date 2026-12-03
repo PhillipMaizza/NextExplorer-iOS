@@ -168,8 +168,10 @@
                 Task {
                     let box = await Task.detached(priority: .userInitiated) {
                         let language = CodeEditorLanguage.language(forKind: kind)
+                        let theme = ClearGutterTheme()
                         return StateBox(state: language
-                            .map { TextViewState(text: newText, language: $0) } ?? TextViewState(text: newText))
+                            .map { TextViewState(text: newText, theme: theme, language: $0) }
+                            ?? TextViewState(text: newText, theme: theme))
                     }.value
                     // A newer apply superseded this one while it parsed; drop its stale result and
                     // leave `isApplyingDocument` for the newer apply to clear.

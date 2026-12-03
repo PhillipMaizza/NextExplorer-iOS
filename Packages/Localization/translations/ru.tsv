@@ -696,7 +696,6 @@ browse.searchTooShort	Введите не менее %lld символов, чт
 browse.searchStoppedEarly	Поиск остановлен по истечении лимита времени. Вот результаты, найденные на данный момент.
 browse.searchFirstOnly	Первые результаты: %lld. Уточните запрос, чтобы увидеть больше.
 browse.searchShowMore	Показать ещё
-browse.searchMatchColumn	Совпадение
 browse.searchMatchedByName	Имя
 browse.searchMatchedByContent	Содержимое
 browse.searchMatchedByBoth	Имя и содержимое
@@ -1619,6 +1618,12 @@ emptyGuide.serverProblemTitle	На сервере возникла пробле�
 emptyGuide.serverProblemBody	Сейчас не удалось открыть эту папку. Сервер может быть занят или перезапускается, поэтому повторная попытка обычно помогает.
 emptyGuide.goBack	Назад
 emptyGuide.errorCode	Ошибка %lld
+emptyGuide.searchNoMatchesTitle	Нет результатов для «%@»
+emptyGuide.searchNoMatchesTip	Проверьте написание или поищите во всех папках.
+emptyGuide.searchNoMatchesAnywhereTip	Проверьте написание или попробуйте часть имени.
+emptyGuide.searchFailedTitle	Поиск не завершён
+emptyGuide.clearSearch	Очистить поиск
+emptyGuide.searchFailedBanner	Поиск на сервере не завершён.
 browse.serverProblemFooter	На сервере возникла проблема.
 settings.sectionFolders	Папки
 browse.actionOpenAtLaunch	Открывать при запуске
@@ -1640,3 +1645,8 @@ officeEditor.saving	Сохранение…
 officeEditor.saved	Все изменения сохранены
 officeEditor.viewOnly	Только просмотр
 browse.actionPreview	Просмотр
+browse.searchInspectorTitle	Результат не выбран
+browse.searchInspectorTip	Выберите результат, чтобы увидеть, где он находится и что совпало.
+fileInfo.rowMatched	Совпадение
+fileInfo.rowLine	Строка
+fileInfo.quickShowInFolder	Показать в папке

@@ -19,6 +19,7 @@ public struct BrowseFeature {
         case browse
         case selection
         case preview
+        case search(SearchResultItem?)
     }
 
     @ObservableState
@@ -294,7 +295,21 @@ public struct BrowseFeature {
         }
 
         public var isInspectorOpen: Bool {
-            infoItem != nil || isInfoShowingSelection
+            infoItem != nil || isInfoShowingSelection || isInfoAwaitingResult
+        }
+
+        public var isInfoAwaitingResult: Bool {
+            infoSource == .search(nil)
+        }
+
+        public var inspectedSearchResult: SearchResultItem? {
+            guard case let .search(result) = infoSource else { return nil }
+            return result
+        }
+
+        var isInfoFromSearch: Bool {
+            guard case .search = infoSource else { return false }
+            return true
         }
 
         public var infoErrorMessage: String? {
@@ -598,6 +613,7 @@ public struct BrowseFeature {
         case folderCategoryToggled(FileCategory)
         case folderFilterCleared
         case searchResultTapped(SearchResultItem)
+        case searchResultInspected(SearchResultItem)
         case searchShowMoreTapped
         /// Retry under a search that could not answer: asks again at once.
         case searchRetryTapped

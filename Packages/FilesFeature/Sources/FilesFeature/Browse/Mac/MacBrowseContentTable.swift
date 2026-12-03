@@ -45,15 +45,22 @@
                     lanes: store.searchLanes,
                     favoritePaths: store.favoritePaths,
                     serverURL: store.preferences.shouldShowThumbnails ? store.serverURL : nil,
+                    isInspecting: store.isInfoFromSearch,
+                    onInspect: inspect,
                     onOpen: { store.send(.searchResultTapped($0)) },
                     fileActions: hitActions
                 )
-                if BrowseSearchFooter.isShown(store) {
+                if BrowseSearchFooter.isShown(store, isRegular: true) {
                     Divider()
-                    BrowseSearchFooter(store: store)
+                    BrowseSearchFooter(store: store, isRegular: true)
                 }
             }
             .backgroundGradient()
+        }
+
+        private func inspect(_ result: SearchResultItem) {
+            guard store.inspectedSearchResult?.id != result.id else { return }
+            store.send(.searchResultInspected(result))
         }
 
         private func hitActions(_ result: SearchResultItem) -> some View {
@@ -61,7 +68,7 @@
                 result: result,
                 isInOpenFolder: store.state.access(for: result.actionItem) != nil,
                 onOpen: { store.send(.searchResultTapped(result)) },
-                onInfo: { store.send(.infoTapped(result.actionItem)) },
+                onInfo: { store.send(.searchResultInspected(result)) },
                 onShowInFolder: { store.send(.searchResultEnclosingFolderTapped(result)) },
                 fileActions: { fileActions(result.actionItem) }
             )

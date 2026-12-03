@@ -973,7 +973,6 @@ browse.searchTooShort	Pro hledání v podsložkách zadejte alespoň znaků: %ll
 browse.searchStoppedEarly	Hledání se zastavilo na časovém limitu. Toto jsou dosud nalezené výsledky.
 browse.searchFirstOnly	Prvních výsledků: %lld. Zúžte hledání, abyste viděli další.
 browse.searchShowMore	Zobrazit další
-browse.searchMatchColumn	Shoda
 browse.searchMatchedByName	Název
 browse.searchMatchedByContent	Obsah
 browse.searchMatchedByBoth	Název a obsah
@@ -1552,6 +1551,12 @@ emptyGuide.serverProblemTitle	Server narazil na problém
 emptyGuide.serverProblemBody	Tuto složku teď nešlo otevřít. Server může být vytížený nebo se restartuje, takže další pokus obvykle pomůže.
 emptyGuide.goBack	Zpět
 emptyGuide.errorCode	Chyba %lld
+emptyGuide.searchNoMatchesTitle	Žádné shody pro „%@“
+emptyGuide.searchNoMatchesTip	Zkontrolujte pravopis, nebo hledejte ve všech složkách.
+emptyGuide.searchNoMatchesAnywhereTip	Zkontrolujte pravopis, nebo zkuste jen část názvu.
+emptyGuide.searchFailedTitle	Hledání se nedokončilo
+emptyGuide.clearSearch	Vymazat hledání
+emptyGuide.searchFailedBanner	Hledání na serveru se nedokončilo.
 browse.serverProblemFooter	Server narazil na problém.
 settings.sectionFolders	Složky
 browse.actionOpenAtLaunch	Otevřít při spuštění
@@ -1573,3 +1578,8 @@ officeEditor.saving	Ukládání…
 officeEditor.saved	Všechny změny uloženy
 officeEditor.viewOnly	Jen pro čtení
 browse.actionPreview	Náhled
+browse.searchInspectorTitle	Není vybrán žádný výsledek
+browse.searchInspectorTip	Vyberte výsledek a uvidíte, kde je a v čem se shoduje.
+fileInfo.rowMatched	Shoda
+fileInfo.rowLine	Řádek
+fileInfo.quickShowInFolder	Ukázat ve složce

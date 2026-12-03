@@ -94,7 +94,7 @@ struct TrashTextSheet: View {
         NavigationStack {
             Group {
                 switch state {
-                case let .loaded(text):
+                case let .loaded(_, text):
                     CodeEditorView(
                         kind: TrashRowText.kind(text.name, isDirectory: false),
                         text: .constant(text.content),
@@ -106,7 +106,7 @@ struct TrashTextSheet: View {
                 }
             }
             .background(Color.backgroundPrimary)
-            .navigationTitle(title)
+            .navigationTitle(state.opened?.name ?? "")
             #if os(iOS)
                 .navigationBarTitleDisplayMode(.inline)
             #endif
@@ -115,14 +115,6 @@ struct TrashTextSheet: View {
                         Button(L10n.Common.close, action: onClose)
                     }
                 }
-        }
-    }
-
-    private var title: String {
-        switch state {
-        case let .loaded(text): text.name
-        case let .loading(name): name
-        case .closed: ""
         }
     }
 }
@@ -177,10 +169,16 @@ struct TrashTextSheet: View {
 }
 
 #Preview("Text file") {
-    TrashTextSheet(state: .loaded(TrashText(name: "notes.md", content: "# Notes\nKept for later.")), onClose: {})
+    TrashTextSheet(
+        state: .loaded(
+            TrashTextPreview.Opened(itemID: "t1", path: "", name: "notes.md"),
+            TrashText(name: "notes.md", content: "# Notes\nKept for later.")
+        ),
+        onClose: {}
+    )
 }
 
 #Preview("Text file loading, dark") {
-    TrashTextSheet(state: .loading(name: "notes.md"), onClose: {})
+    TrashTextSheet(state: .loading(TrashTextPreview.Opened(itemID: "t1", path: "", name: "notes.md")), onClose: {})
         .preferredColorScheme(.dark)
 }

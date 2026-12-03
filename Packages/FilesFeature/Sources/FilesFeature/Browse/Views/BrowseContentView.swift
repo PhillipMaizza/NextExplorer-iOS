@@ -166,8 +166,12 @@ struct BrowseContentView: View {
                     ) { fileActionsMenu(for: $0) }
                 #else
                     VStack(spacing: 0) {
-                        BrowsePadTable(store: store, source: previewSource, onOpen: handleTap) {
-                            fileActionsMenu(for: $0)
+                        if store.isSearching {
+                            BrowseSearchPadTable(store: store)
+                        } else {
+                            BrowsePadTable(store: store, source: previewSource, onOpen: handleTap) {
+                                fileActionsMenu(for: $0)
+                            }
                         }
                         BrowseOfflineFooter(store: store)
                     }
@@ -237,12 +241,7 @@ struct BrowseContentView: View {
                 isSearchPending: store.isSearchPending,
                 inspector: store.inspectorToggle
             ) {
-                // The Mac shows these natively, as a scope bar and search field tokens.
-                #if os(iOS)
-                    BrowseFilterChipRow(store: store)
-                        .padding(.horizontal, isRegularLayout ? PaneInset.sectionHeader : .zero)
-                        .padding(.bottom, isRegularLayout ? .space12 : .zero)
-                #endif
+                BrowseSearchHeaderExtras(store: store)
             }
         }
         .navigationBarTitleDisplayMode(.inline)
@@ -328,7 +327,7 @@ struct BrowseContentView: View {
         #if os(macOS)
             store.isSearching || !store.isSelecting
         #else
-            !store.isSearching
+            true
         #endif
     }
 

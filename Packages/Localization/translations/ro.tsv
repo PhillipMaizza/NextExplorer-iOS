@@ -683,7 +683,6 @@ browse.searchTooShort	Tastează cel puțin %lld caractere pentru a căuta în su
 browse.searchStoppedEarly	Căutarea s-a oprit la limita de timp. Acestea sunt rezultatele găsite până acum.
 browse.searchFirstOnly	Primele %lld rezultate. Restrânge căutarea pentru a vedea mai multe.
 browse.searchShowMore	Afișează mai multe
-browse.searchMatchColumn	Potrivire
 browse.searchMatchedByName	Nume
 browse.searchMatchedByContent	Conținut
 browse.searchMatchedByBoth	Nume și conținut
@@ -1579,6 +1578,12 @@ emptyGuide.serverProblemTitle	Serverul a întâmpinat o problemă
 emptyGuide.serverProblemBody	Dosarul nu a putut fi deschis acum. Serverul poate fi ocupat sau în curs de repornire, așa că o nouă încercare de obicei reușește.
 emptyGuide.goBack	Înapoi
 emptyGuide.errorCode	Eroare %lld
+emptyGuide.searchNoMatchesTitle	Niciun rezultat pentru „%@”
+emptyGuide.searchNoMatchesTip	Verifică ortografia sau caută în toate dosarele.
+emptyGuide.searchNoMatchesAnywhereTip	Verifică ortografia sau încearcă o parte din nume.
+emptyGuide.searchFailedTitle	Căutarea nu s-a terminat
+emptyGuide.clearSearch	Golește căutarea
+emptyGuide.searchFailedBanner	Căutarea pe server nu s-a terminat.
 browse.serverProblemFooter	Serverul a întâmpinat o problemă.
 settings.sectionFolders	Dosare
 browse.actionOpenAtLaunch	Deschide la pornire
@@ -1600,3 +1605,8 @@ officeEditor.saving	Se salvează…
 officeEditor.saved	Toate modificările au fost salvate
 officeEditor.viewOnly	Doar citire
 browse.actionPreview	Previzualizare
+browse.searchInspectorTitle	Niciun rezultat selectat
+browse.searchInspectorTip	Selectează un rezultat pentru a vedea unde se află și ce s-a potrivit.
+fileInfo.rowMatched	Potrivire
+fileInfo.rowLine	Rândul
+fileInfo.quickShowInFolder	Afișează în dosar

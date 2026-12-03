@@ -934,7 +934,6 @@ browse.searchTooShort	Nhập ít nhất %lld ký tự để tìm trong thư mụ
 browse.searchStoppedEarly	Tìm kiếm đã dừng ở giới hạn thời gian. Đây là các kết quả tìm được cho đến nay.
 browse.searchFirstOnly	%lld kết quả đầu tiên. Hãy thu hẹp tìm kiếm để xem thêm.
 browse.searchShowMore	Xem thêm
-browse.searchMatchColumn	Khớp
 browse.searchMatchedByName	Tên
 browse.searchMatchedByContent	Nội dung
 browse.searchMatchedByBoth	Tên và nội dung
@@ -1431,6 +1430,12 @@ emptyGuide.serverProblemTitle	Máy chủ gặp sự cố
 emptyGuide.serverProblemBody	Không thể mở thư mục này lúc này. Máy chủ có thể đang bận hoặc đang khởi động lại, nên thử lại thường sẽ được.
 emptyGuide.goBack	Quay lại
 emptyGuide.errorCode	Lỗi %lld
+emptyGuide.searchNoMatchesTitle	Không có kết quả cho “%@”
+emptyGuide.searchNoMatchesTip	Kiểm tra chính tả, hoặc tìm trong mọi thư mục.
+emptyGuide.searchNoMatchesAnywhereTip	Kiểm tra chính tả, hoặc thử một phần của tên.
+emptyGuide.searchFailedTitle	Tìm kiếm chưa hoàn tất
+emptyGuide.clearSearch	Xóa tìm kiếm
+emptyGuide.searchFailedBanner	Tìm kiếm trên máy chủ chưa hoàn tất.
 browse.serverProblemFooter	Máy chủ gặp sự cố.
 settings.sectionFolders	Thư mục
 browse.actionOpenAtLaunch	Mở khi khởi chạy
@@ -1452,3 +1457,8 @@ officeEditor.saving	Đang lưu…
 officeEditor.saved	Đã lưu mọi thay đổi
 officeEditor.viewOnly	Chỉ xem
 browse.actionPreview	Xem trước
+browse.searchInspectorTitle	Chưa chọn kết quả
+browse.searchInspectorTip	Chọn một kết quả để xem vị trí và lý do khớp.
+fileInfo.rowMatched	Khớp
+fileInfo.rowLine	Dòng
+fileInfo.quickShowInFolder	Hiện trong thư mục

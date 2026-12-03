@@ -670,7 +670,6 @@ browse.searchTooShort	Gib mindestens %lld Zeichen ein, um Unterordner zu durchsu
 browse.searchStoppedEarly	Die Suche wurde am Zeitlimit beendet. Das sind die bisher gefundenen Ergebnisse.
 browse.searchFirstOnly	Erste %lld Ergebnisse. Grenze die Suche ein, um mehr zu sehen.
 browse.searchShowMore	Mehr anzeigen
-browse.searchMatchColumn	Treffer
 browse.searchMatchedByName	Name
 browse.searchMatchedByContent	Inhalt
 browse.searchMatchedByBoth	Name und Inhalt
@@ -1539,6 +1538,12 @@ emptyGuide.serverProblemTitle	Auf dem Server ist ein Problem aufgetreten
 emptyGuide.serverProblemBody	Der Ordner ließ sich gerade nicht öffnen. Der Server ist vielleicht ausgelastet oder startet neu, ein neuer Versuch klappt meist.
 emptyGuide.goBack	Zurück
 emptyGuide.errorCode	Fehler %lld
+emptyGuide.searchNoMatchesTitle	Keine Treffer für „%@“
+emptyGuide.searchNoMatchesTip	Prüf die Schreibweise oder such in allen Ordnern.
+emptyGuide.searchNoMatchesAnywhereTip	Prüf die Schreibweise oder versuch es mit einem Teil des Namens.
+emptyGuide.searchFailedTitle	Die Suche wurde nicht abgeschlossen
+emptyGuide.clearSearch	Suche löschen
+emptyGuide.searchFailedBanner	Die Suche auf dem Server wurde nicht abgeschlossen.
 browse.serverProblemFooter	Auf dem Server ist ein Problem aufgetreten.
 settings.sectionFolders	Ordner
 browse.actionOpenAtLaunch	Beim Start öffnen
@@ -1560,3 +1565,8 @@ officeEditor.saving	Wird gesichert…
 officeEditor.saved	Alle Änderungen gesichert
 officeEditor.viewOnly	Nur lesen
 browse.actionPreview	Vorschau
+browse.searchInspectorTitle	Kein Treffer ausgewählt
+browse.searchInspectorTip	Wähle einen Treffer, um zu sehen, wo er liegt und was übereinstimmt.
+fileInfo.rowMatched	Treffer
+fileInfo.rowLine	Zeile
+fileInfo.quickShowInFolder	Im Ordner zeigen

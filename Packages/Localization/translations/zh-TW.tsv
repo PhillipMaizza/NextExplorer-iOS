@@ -657,7 +657,6 @@ browse.searchTooShort	至少輸入 %lld 個字元以搜尋子資料夾。
 browse.searchStoppedEarly	搜尋已達到時間限制而停止。以下是目前找到的結果。
 browse.searchFirstOnly	前 %lld 個結果。縮小搜尋範圍以查看更多。
 browse.searchShowMore	顯示更多
-browse.searchMatchColumn	符合
 browse.searchMatchedByName	名稱
 browse.searchMatchedByContent	內容
 browse.searchMatchedByBoth	名稱和內容
@@ -1499,6 +1498,12 @@ emptyGuide.serverProblemTitle	伺服器發生問題
 emptyGuide.serverProblemBody	現在無法開啟此資料夾。伺服器可能忙碌或正在重新啟動，通常再試一次就可以。
 emptyGuide.goBack	返回
 emptyGuide.errorCode	錯誤 %lld
+emptyGuide.searchNoMatchesTitle	沒有「%@」的結果
+emptyGuide.searchNoMatchesTip	請檢查拼字，或在所有資料夾中搜尋。
+emptyGuide.searchNoMatchesAnywhereTip	請檢查拼字，或試著輸入名稱的一部分。
+emptyGuide.searchFailedTitle	搜尋未完成
+emptyGuide.clearSearch	清除搜尋
+emptyGuide.searchFailedBanner	伺服器搜尋未完成。
 browse.serverProblemFooter	伺服器發生問題。
 settings.sectionFolders	檔案夾
 browse.actionOpenAtLaunch	啟動時打開
@@ -1520,3 +1525,8 @@ officeEditor.saving	正在儲存…
 officeEditor.saved	已儲存所有變更
 officeEditor.viewOnly	僅檢視
 browse.actionPreview	預覽
+browse.searchInspectorTitle	未選擇結果
+browse.searchInspectorTip	選擇一個結果，查看它的位置和相符方式。
+fileInfo.rowMatched	符合
+fileInfo.rowLine	行
+fileInfo.quickShowInFolder	在檔案夾中顯示

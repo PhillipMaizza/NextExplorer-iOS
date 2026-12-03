@@ -947,7 +947,6 @@ browse.searchTooShort	Πληκτρολογήστε τουλάχιστον %lld �
 browse.searchStoppedEarly	Η αναζήτηση σταμάτησε στο χρονικό της όριο. Αυτά είναι τα αποτελέσματα που βρέθηκαν μέχρι τώρα.
 browse.searchFirstOnly	Πρώτα %lld αποτελέσματα. Περιορίστε την αναζήτηση για να δείτε περισσότερα.
 browse.searchShowMore	Εμφάνιση περισσότερων
-browse.searchMatchColumn	Αντιστοιχία
 browse.searchMatchedByName	Όνομα
 browse.searchMatchedByContent	Περιεχόμενο
 browse.searchMatchedByBoth	Όνομα και περιεχόμενο
@@ -1469,6 +1468,12 @@ emptyGuide.serverProblemTitle	Ο διακομιστής αντιμετώπισε
 emptyGuide.serverProblemBody	Δεν ήταν δυνατό να ανοίξει αυτός ο φάκελος τώρα. Ο διακομιστής ίσως είναι απασχολημένος ή επανεκκινείται, οπότε μια νέα προσπάθεια συνήθως πετυχαίνει.
 emptyGuide.goBack	Πίσω
 emptyGuide.errorCode	Σφάλμα %lld
+emptyGuide.searchNoMatchesTitle	Κανένα αποτέλεσμα για «%@»
+emptyGuide.searchNoMatchesTip	Ελέγξτε την ορθογραφία ή αναζητήστε σε όλους τους φακέλους.
+emptyGuide.searchNoMatchesAnywhereTip	Ελέγξτε την ορθογραφία ή δοκιμάστε μέρος του ονόματος.
+emptyGuide.searchFailedTitle	Η αναζήτηση δεν ολοκληρώθηκε
+emptyGuide.clearSearch	Εκκαθάριση αναζήτησης
+emptyGuide.searchFailedBanner	Η αναζήτηση στον διακομιστή δεν ολοκληρώθηκε.
 browse.serverProblemFooter	Ο διακομιστής αντιμετώπισε πρόβλημα.
 settings.sectionFolders	Φάκελοι
 browse.actionOpenAtLaunch	Άνοιγμα κατά την εκκίνηση
@@ -1490,3 +1495,8 @@ officeEditor.saving	Αποθήκευση…
 officeEditor.saved	Όλες οι αλλαγές αποθηκεύτηκαν
 officeEditor.viewOnly	Μόνο προβολή
 browse.actionPreview	Προεπισκόπηση
+browse.searchInspectorTitle	Δεν επιλέχθηκε αποτέλεσμα
+browse.searchInspectorTip	Επιλέξτε ένα αποτέλεσμα για να δείτε πού βρίσκεται και πώς ταίριαξε.
+fileInfo.rowMatched	Αντιστοιχία
+fileInfo.rowLine	Γραμμή
+fileInfo.quickShowInFolder	Εμφάνιση στον φάκελο

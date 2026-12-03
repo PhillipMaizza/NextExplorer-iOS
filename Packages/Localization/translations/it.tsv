@@ -669,7 +669,6 @@ browse.searchTooShort	Digita almeno %lld caratteri per cercare nelle sottocartel
 browse.searchStoppedEarly	La ricerca si è fermata al limite di tempo. Questi sono i risultati trovati finora.
 browse.searchFirstOnly	Primi %lld risultati. Restringi la ricerca per vederne altri.
 browse.searchShowMore	Mostra altri
-browse.searchMatchColumn	Corrispondenza
 browse.searchMatchedByName	Nome
 browse.searchMatchedByContent	Contenuto
 browse.searchMatchedByBoth	Nome e contenuto
@@ -1539,6 +1538,12 @@ emptyGuide.serverProblemTitle	Il server ha avuto un problema
 emptyGuide.serverProblemBody	Non è stato possibile aprire questa cartella ora. Il server potrebbe essere occupato o in riavvio, quindi riprovare di solito funziona.
 emptyGuide.goBack	Torna indietro
 emptyGuide.errorCode	Errore %lld
+emptyGuide.searchNoMatchesTitle	Nessun risultato per “%@”
+emptyGuide.searchNoMatchesTip	Controlla l’ortografia o cerca in tutte le cartelle.
+emptyGuide.searchNoMatchesAnywhereTip	Controlla l’ortografia o prova con una parte del nome.
+emptyGuide.searchFailedTitle	La ricerca non è terminata
+emptyGuide.clearSearch	Cancella ricerca
+emptyGuide.searchFailedBanner	La ricerca sul server non è terminata.
 browse.serverProblemFooter	Il server ha avuto un problema.
 settings.sectionFolders	Cartelle
 browse.actionOpenAtLaunch	Apri all’avvio
@@ -1560,3 +1565,8 @@ officeEditor.saving	Salvataggio…
 officeEditor.saved	Tutte le modifiche salvate
 officeEditor.viewOnly	Sola lettura
 browse.actionPreview	Anteprima
+browse.searchInspectorTitle	Nessun risultato selezionato
+browse.searchInspectorTip	Seleziona un risultato per vedere dove si trova e cosa corrisponde.
+fileInfo.rowMatched	Corrispondenza
+fileInfo.rowLine	Riga
+fileInfo.quickShowInFolder	Mostra nella cartella

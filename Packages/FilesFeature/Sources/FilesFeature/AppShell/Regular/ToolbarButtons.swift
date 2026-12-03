@@ -33,18 +33,16 @@ extension ButtonStyle where Self == ToolbarCircleButtonStyle {
     }
 }
 
-#if os(macOS)
-    extension ToolbarContent {
-        @ToolbarContentBuilder
-        func macPlainToolbarItem() -> some ToolbarContent {
-            if #available(macOS 26.0, *) {
-                sharedBackgroundVisibility(.hidden)
-            } else {
-                self
-            }
+extension ToolbarContent {
+    @ToolbarContentBuilder
+    func plainToolbarItem() -> some ToolbarContent {
+        if #available(iOS 26.0, macOS 26.0, *) {
+            sharedBackgroundVisibility(.hidden)
+        } else {
+            self
         }
     }
-#endif
+}
 
 extension Image {
     func toolbarGlyph() -> some View {

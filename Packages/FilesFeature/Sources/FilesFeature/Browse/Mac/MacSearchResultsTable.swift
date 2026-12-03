@@ -6,7 +6,6 @@
 
     private enum Metrics {
         static let locationColumnMinWidth: CGFloat = 200
-        static let matchColumnMinWidth: CGFloat = 90
     }
 
     /// Browse search results as a Mac table, like the folder it searches: the name with the
@@ -19,6 +18,8 @@
         var lanes: [SearchLane] = []
         let favoritePaths: Set<String>
         var serverURL: URL?
+        var isInspecting = false
+        var onInspect: (SearchResultItem) -> Void = { _ in }
         let onOpen: (SearchResultItem) -> Void
         @ViewBuilder var fileActions: (SearchResultItem) -> FileActions
 
@@ -33,21 +34,11 @@
         var body: some View {
             Table(of: SearchResultItem.self, selection: $selection, sortOrder: $sortOrder) {
                 TableColumn(L10n.Sort.name, value: \.name) { result in
-                    HStack(spacing: .space8) {
-                        icon(for: result)
-                        VStack(alignment: .leading, spacing: .space2) {
-                            FileNameText(name: result.name, isDirectory: result.isDirectory)
-                            if let snippet = searchResultSnippet(result) {
-                                Text(snippet)
-                                    .font(.callout)
-                                    .foregroundStyle(.secondary)
-                                    .lineLimit(1)
-                            }
-                        }
-                        if favoritePaths.contains(result.id) {
-                            TableBadge(image: IconKit.starFill, label: L10n.Favorites.accessibilityBadge)
-                        }
-                    }
+                    SearchResultNameCell(
+                        result: result,
+                        isFavorite: favoritePaths.contains(result.id),
+                        serverURL: serverURL
+                    )
                     .boardTableCell()
                     .rowTag(result.id)
                 }
@@ -59,12 +50,6 @@
                         .foregroundStyle(.secondary)
                 }
                 .width(min: Metrics.locationColumnMinWidth)
-                TableColumn(L10n.Browse.searchMatchColumn) { result in
-                    Text(searchResultMatchDescription(result) ?? "")
-                        .lineLimit(1)
-                        .foregroundStyle(.secondary)
-                }
-                .width(min: Metrics.matchColumnMinWidth)
             } rows: {
                 if !lanes.isEmpty {
                     ForEach(lanes.filter(\.isShown)) { lane in
@@ -103,8 +88,16 @@
                 open(ids)
             })
             .boardTable()
+            .onChange(of: selection) { inspectSelection() }
+            .onChange(of: isInspecting) { inspectSelection() }
             .focused($isFocused)
             .openShortcut(isEnabled: isFocused) { open(selection) }
+        }
+
+        private func inspectSelection() {
+            guard isInspecting, selection.count == 1,
+                  let result = results.first(where: { $0.id == selection.first }) else { return }
+            onInspect(result)
         }
 
         private func open(_ ids: Set<SearchResultItem.ID>) {
@@ -114,15 +107,6 @@
 
         private func sorted(_ results: [SearchResultItem]) -> [SearchResultItem] {
             sortOrder.isEmpty ? results : results.sorted(using: sortOrder)
-        }
-
-        @ViewBuilder
-        private func icon(for result: SearchResultItem) -> some View {
-            if let file = result.thumbnailFile {
-                FileTile(item: file, serverURL: serverURL)
-            } else {
-                ItemTile(name: result.name, isDirectory: result.isDirectory)
-            }
         }
     }
 

@@ -657,7 +657,6 @@ browse.searchTooShort	サブフォルダを検索するには、%lld 文字以�
 browse.searchStoppedEarly	検索は制限時間で停止しました。これまでに見つかった結果です。
 browse.searchFirstOnly	最初の %lld 件の結果です。さらに表示するには検索を絞り込んでください。
 browse.searchShowMore	さらに表示
-browse.searchMatchColumn	一致
 browse.searchMatchedByName	名前
 browse.searchMatchedByContent	内容
 browse.searchMatchedByBoth	名前と内容
@@ -1499,6 +1498,12 @@ emptyGuide.serverProblemTitle	サーバで問題が発生しました
 emptyGuide.serverProblemBody	いまこのフォルダを開けませんでした。サーバが混雑しているか再起動中の可能性があるため、もう一度試すと通常は開けます。
 emptyGuide.goBack	戻る
 emptyGuide.errorCode	エラー %lld
+emptyGuide.searchNoMatchesTitle	「%@」の結果がありません
+emptyGuide.searchNoMatchesTip	綴りを確認するか、すべてのフォルダを検索してください。
+emptyGuide.searchNoMatchesAnywhereTip	綴りを確認するか、名前の一部で試してください。
+emptyGuide.searchFailedTitle	検索を完了できませんでした
+emptyGuide.clearSearch	検索を消去
+emptyGuide.searchFailedBanner	サーバでの検索を完了できませんでした。
 browse.serverProblemFooter	サーバで問題が発生しました。
 settings.sectionFolders	フォルダ
 browse.actionOpenAtLaunch	起動時に開く
@@ -1520,3 +1525,8 @@ officeEditor.saving	保存中…
 officeEditor.saved	すべての変更を保存しました
 officeEditor.viewOnly	閲覧のみ
 browse.actionPreview	プレビュー
+browse.searchInspectorTitle	結果が選択されていません
+browse.searchInspectorTip	結果を選択すると、場所と一致した内容が表示されます。
+fileInfo.rowMatched	一致
+fileInfo.rowLine	行
+fileInfo.quickShowInFolder	フォルダで表示

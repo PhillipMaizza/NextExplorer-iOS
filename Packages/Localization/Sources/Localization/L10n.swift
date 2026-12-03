@@ -240,7 +240,8 @@ public enum L10n {
         public static var searchEverywhere: String { tr("browse.searchEverywhere") }  // "Search everywhere"
         public static var searchFailed: String { tr("browse.searchFailed") }  // "Couldn't search. Check your connection and try again."
         public static func searchFirstOnly(_ a0: CVarArg) -> String { tr("browse.searchFirstOnly", a0) }
-        public static var searchMatchColumn: String { tr("browse.searchMatchColumn") }  // "Match"
+        public static var searchInspectorTip: String { tr("browse.searchInspectorTip") }  // "Select a result to see where it is and how it matched."
+        public static var searchInspectorTitle: String { tr("browse.searchInspectorTitle") }  // "No Result Selected"
         public static func searchMatchLineLabel(_ a0: CVarArg) -> String { tr("browse.searchMatchLineLabel", a0) }
         public static var searchMatchedByBoth: String { tr("browse.searchMatchedByBoth") }  // "Name and Contents"
         public static var searchMatchedByContent: String { tr("browse.searchMatchedByContent") }  // "Contents"
@@ -454,6 +455,7 @@ public enum L10n {
         public static var browseRootUnassignedBody: String { tr("emptyGuide.browseRootUnassignedBody") }
         public static var browseRootUnassignedTitle: String { tr("emptyGuide.browseRootUnassignedTitle") }  // "No volumes assigned."
         public static var browseRootVolumeFolders: String { tr("emptyGuide.browseRootVolumeFolders") }
+        public static var clearSearch: String { tr("emptyGuide.clearSearch") }  // "Clear Search"
         public static func errorCode(_ a0: CVarArg) -> String { tr("emptyGuide.errorCode", a0) }
         public static func favoritesBody(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("emptyGuide.favoritesBody", a0, a1) }
         public static func favoritesBodyTouch(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("emptyGuide.favoritesBodyTouch", a0, a1) }
@@ -473,6 +475,11 @@ public enum L10n {
         public static var readOnlyOpen: String { tr("emptyGuide.readOnlyOpen") }  // "Files added here show up for you to open and download."
         public static var readOnlyOpenOnly: String { tr("emptyGuide.readOnlyOpenOnly") }  // "Files added here show up for you to open."
         public static var readOnlyTitle: String { tr("emptyGuide.readOnlyTitle") }  // "This folder is read only"
+        public static var searchFailedBanner: String { tr("emptyGuide.searchFailedBanner") }  // "Server search didn't finish."
+        public static var searchFailedTitle: String { tr("emptyGuide.searchFailedTitle") }  // "Search didn't finish"
+        public static var searchNoMatchesAnywhereTip: String { tr("emptyGuide.searchNoMatchesAnywhereTip") }  // "Check the spelling, or try part of the name."
+        public static var searchNoMatchesTip: String { tr("emptyGuide.searchNoMatchesTip") }  // "Check the spelling, or look in every folder."
+        public static func searchNoMatchesTitle(_ a0: CVarArg) -> String { tr("emptyGuide.searchNoMatchesTitle", a0) }
         public static var serverProblemBody: String { tr("emptyGuide.serverProblemBody") }
         public static var serverProblemTitle: String { tr("emptyGuide.serverProblemTitle") }  // "The server ran into a problem"
         public static func sharedBody(_ a0: CVarArg) -> String { tr("emptyGuide.sharedBody", a0) }
@@ -559,6 +566,7 @@ public enum L10n {
         public static var notShared: String { tr("fileInfo.notShared") }  // "No share links"
         public static var partialScan: String { tr("fileInfo.partialScan") }  // "Counted a partial scan: this folder is very large."
         public static var quickFavorite: String { tr("fileInfo.quickFavorite") }  // "Favorite"
+        public static var quickShowInFolder: String { tr("fileInfo.quickShowInFolder") }  // "Show in Folder"
         public static var renamePlaceholder: String { tr("fileInfo.renamePlaceholder") }  // "Version name"
         public static var renameTitle: String { tr("fileInfo.renameTitle") }  // "Rename Version"
         public static func replaceMessage(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("fileInfo.replaceMessage", a0, a1) }
@@ -578,7 +586,9 @@ public enum L10n {
         public static var rowFolders: String { tr("fileInfo.rowFolders") }  // "Folders"
         public static var rowKind: String { tr("fileInfo.rowKind") }  // "Kind"
         public static var rowLens: String { tr("fileInfo.rowLens") }  // "Lens"
+        public static var rowLine: String { tr("fileInfo.rowLine") }  // "Line"
         public static var rowLocation: String { tr("fileInfo.rowLocation") }  // "Location"
+        public static var rowMatched: String { tr("fileInfo.rowMatched") }  // "Matched"
         public static var rowModified: String { tr("fileInfo.rowModified") }  // "Modified"
         public static var rowSize: String { tr("fileInfo.rowSize") }  // "Size"
         public static var rowSoftware: String { tr("fileInfo.rowSoftware") }  // "Software"
