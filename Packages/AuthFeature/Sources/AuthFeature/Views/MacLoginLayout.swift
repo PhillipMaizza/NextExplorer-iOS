@@ -8,6 +8,7 @@ private enum Constants {
         static let cardPadding: CGFloat = .space40
         static let contentMaxWidth: CGFloat = FormSheetMetrics.width
     #else
+        static let sidebarMinWidth: CGFloat = 1100
         static let cardPadding: CGFloat = .space24
         static let contentMaxWidth: CGFloat = LoginCard.width
     #endif
@@ -41,7 +42,17 @@ private enum Constants {
     }
 #endif
 
+enum LoginCardKeyboard {
+    case lifts
+    case staysPut
+
+    var ignoredRegions: SafeAreaRegions {
+        self == .staysPut ? .keyboard : []
+    }
+}
+
 struct MacLoginShell<Sidebar: View, Content: View>: View {
+    var cardKeyboard = LoginCardKeyboard.lifts
     @ViewBuilder let sidebar: () -> Sidebar
     @ViewBuilder let content: () -> Content
 
@@ -51,6 +62,7 @@ struct MacLoginShell<Sidebar: View, Content: View>: View {
             content()
                 .macCard()
                 .padding(Constants.windowPadding)
+                .ignoresSafeArea(cardKeyboard.ignoredRegions)
         }
         #if os(macOS)
         .ignoresSafeArea(edges: .top)
@@ -62,6 +74,23 @@ struct MacLoginShell<Sidebar: View, Content: View>: View {
         #endif
     }
 }
+
+#if os(iOS)
+    enum LoginWidth {
+        case roomForSidebar
+        case narrow
+
+        init(_ size: CGSize) {
+            self = size.width >= Constants.sidebarMinWidth ? .roomForSidebar : .narrow
+        }
+    }
+
+    extension View {
+        func tracksLoginWidth(_ width: Binding<LoginWidth>) -> some View {
+            onGeometryChange(for: LoginWidth.self, of: { LoginWidth($0.size) }) { width.wrappedValue = $0 }
+        }
+    }
+#endif
 
 extension View {
     func macLoginColumn() -> some View {

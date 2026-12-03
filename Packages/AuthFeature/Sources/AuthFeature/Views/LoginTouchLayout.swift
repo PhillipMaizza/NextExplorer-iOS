@@ -12,20 +12,21 @@
         let onClose: (() -> Void)?
         @ViewBuilder let pages: () -> Pages
         @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-        @State private var isWide = true
+        @State private var width = LoginWidth.roomForSidebar
 
         var body: some View {
             Group {
                 if horizontalSizeClass != .regular {
                     phone
-                } else if isWide {
-                    sidebar
                 } else {
-                    band
+                    switch width {
+                    case .roomForSidebar: sidebar
+                    case .narrow: band
+                    }
                 }
             }
             .background(Color.macChrome.ignoresSafeArea())
-            .onGeometryChange(for: Bool.self, of: { $0.size.width > $0.size.height }) { isWide = $0 }
+            .tracksLoginWidth($width)
         }
 
         private var phone: some View {

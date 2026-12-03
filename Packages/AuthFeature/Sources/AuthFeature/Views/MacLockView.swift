@@ -18,11 +18,11 @@ struct MacLockView<Actions: View>: View {
     @ViewBuilder let actions: () -> Actions
 
     #if os(iOS)
-        @State private var isWide = true
+        @State private var width = LoginWidth.roomForSidebar
     #endif
 
     var body: some View {
-        MacLoginShell {
+        MacLoginShell(cardKeyboard: .staysPut) {
             sidebar
         } content: {
             if !store.shouldUnlockWithSSO {
@@ -47,8 +47,7 @@ struct MacLockView<Actions: View>: View {
             }
         }
         #if os(iOS)
-        .onGeometryChange(for: Bool.self, of: { $0.size.width > $0.size.height }) { isWide = $0 }
-        .ignoresSafeArea(.keyboard)
+        .tracksLoginWidth($width)
         #endif
     }
 
@@ -125,10 +124,9 @@ struct MacLockView<Actions: View>: View {
     @ViewBuilder
     private var sidebar: some View {
         #if os(iOS)
-            if isWide {
-                sidebarFrame
-            } else {
-                LockRail(store: store)
+            switch width {
+            case .roomForSidebar: sidebarFrame
+            case .narrow: LockRail(store: store)
             }
         #else
             sidebarFrame
