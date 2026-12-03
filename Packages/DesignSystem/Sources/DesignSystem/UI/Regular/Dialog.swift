@@ -137,7 +137,6 @@ public struct FormSheet<Content: View, Below: View>: View {
         .frame(width: width)
         .fittedSheetHeight()
         .macSheetSurface()
-        .ignoresSafeArea(.keyboard)
         .presentationSizing(.fitted)
     }
 }
