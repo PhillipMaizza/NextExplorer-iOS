@@ -236,6 +236,7 @@
         var body: some View {
             HStack(spacing: .zero) {
                 label
+                Spacer(minLength: .space12)
                 IconKit.chevronRight
                     .iconFrame(Metrics.chevronSize)
                     .foregroundStyle(Color.macChromeSecondary)
@@ -260,6 +261,11 @@
                 }
                 Button {} label: { Label { Text(verbatim: "Rename") } icon: { IconKit.rename } }
                     .disabled(true)
+            }
+            Section {
+                MacSubmenu("3 Dec 2026 at 09:12") {
+                    Button {} label: { Text(verbatim: "Restore") }
+                }
             }
             Section {
                 Button(role: .destructive) {} label: { Label { Text(verbatim: "Delete") } icon: { IconKit.delete } }
