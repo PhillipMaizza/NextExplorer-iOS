@@ -86,7 +86,7 @@ struct MacVolumeAssignSheet: View {
                 Spacer(minLength: .zero)
             }
             .macListRow(isSelected: false)
-            hairline
+            Hairline()
             ScrollView {
                 LazyVStack(spacing: .zero) {
                     ForEach(listing?.directories ?? [], id: \.path) { directory in
@@ -113,7 +113,7 @@ struct MacVolumeAssignSheet: View {
                         .macDialogReveal()
                 }
             }
-            hairline
+            Hairline()
             HStack {
                 Spacer(minLength: .zero)
                 if let current = listing?.current {
@@ -125,12 +125,6 @@ struct MacVolumeAssignSheet: View {
             .macListRow(isSelected: false)
         }
         .macListBox()
-    }
-
-    private var hairline: some View {
-        Rectangle()
-            .fill(Color.macLine)
-            .frame(height: .borderWidthHairline)
     }
 
     private func directoryRow(_ directory: AdminDirectory, isSelected: Bool) -> some View {
