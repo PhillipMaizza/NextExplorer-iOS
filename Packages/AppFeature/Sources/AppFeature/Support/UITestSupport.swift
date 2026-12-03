@@ -344,7 +344,12 @@
                     installPreviewFiles(into: &client)
                 }
                 client.browse = { _, path in
-                    BrowseResult(items: store.list(path), access: MockBrowseTree.access(for: path), path: path)
+                    BrowseResult(
+                        items: store.list(path),
+                        access: MockBrowseTree.access(for: path),
+                        path: path,
+                        shareInfo: MockBrowseTree.shareInfo(for: path)
+                    )
                 }
                 client.createFolder = { _, path, name in
                     // A sentinel name lets a test exercise the failure path (sheet stays open).

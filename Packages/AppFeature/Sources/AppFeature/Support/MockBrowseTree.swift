@@ -142,14 +142,24 @@
             "\(PersonalSpace.receivedSharesRootPath)/\(share.shareToken)"
         }
 
-        /// What the account may do in `path`: everything, except read and download in the team library.
-        static func access(for path: String) -> FileAccess {
-            let library = Folder.teamLibrary.path
-            let received = Share.previewSharedWithMe.first { share in
+        static func shareInfo(for path: String) -> BrowseResult.ShareInfo? {
+            receivedShare(at: path).map {
+                BrowseResult.ShareInfo(label: $0.label, sourceFolderName: $0.sourceName ?? "")
+            }
+        }
+
+        private static func receivedShare(at path: String) -> Share? {
+            Share.previewSharedWithMe.first { share in
                 let root = receivedPath(share)
                 return path == root || path.hasPrefix("\(root)/")
             }
-            let isReadOnly = path == library || path.hasPrefix("\(library)/") || received?.accessMode == .readonly
+        }
+
+        /// What the account may do in `path`: everything, except read and download in the team library.
+        static func access(for path: String) -> FileAccess {
+            let library = Folder.teamLibrary.path
+            let isReadOnly = path == library || path.hasPrefix("\(library)/")
+                || receivedShare(at: path)?.accessMode == .readonly
             return FileAccess(
                 canRead: true,
                 canWrite: !isReadOnly,
