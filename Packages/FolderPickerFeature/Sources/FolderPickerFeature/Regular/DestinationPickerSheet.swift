@@ -36,7 +36,7 @@ struct DestinationPickerSheet: View {
     var body: some View {
         VStack(spacing: .zero) {
             header
-            hairline
+            Hairline()
             HStack(spacing: .zero) {
                 if store.purpose != .replaceFile {
                     PickerSidebar(
@@ -47,16 +47,15 @@ struct DestinationPickerSheet: View {
                         onRecent: { store.send(.recentTapped($0)) },
                         onLocation: { store.send(.locationTapped($0)) }
                     )
-                    Rectangle().fill(Color.macLine).frame(width: .borderWidthHairline)
+                    Hairline(.vertical)
                 }
                 VStack(spacing: .zero) {
                     PickerPathBar(
                         crumbs: store.crumbs,
                         isRefining: store.isRefiningSearch,
-                        onBack: { store.send(.breadcrumbTapped(path: parentPath)) },
                         onCrumb: { store.send(.breadcrumbTapped(path: $0)) }
                     )
-                    hairline
+                    Hairline()
                     ZStack(alignment: .top) {
                         boxContent
                     }
@@ -65,7 +64,7 @@ struct DestinationPickerSheet: View {
                 .background(Color.macField)
             }
             .frame(height: PickerMetrics.bodyHeight)
-            hairline
+            Hairline()
             footer
         }
         .frame(width: PickerMetrics.sheetWidth)
@@ -98,10 +97,6 @@ struct DestinationPickerSheet: View {
                 selectedFolderID = path
             }
         }
-    }
-
-    private var hairline: some View {
-        Rectangle().fill(Color.macLine).frame(height: .borderWidthHairline)
     }
 
     private var newFolderBinding: Binding<Bool> {
@@ -186,10 +181,6 @@ struct DestinationPickerSheet: View {
             return Text(L10n.Browse.destinationPickerChooseFolder)
         }
         return Text(L10n.Browse.destinationPickerInto(store.destinationTrail))
-    }
-
-    private var parentPath: String {
-        (store.directoryPath as NSString).deletingLastPathComponent
     }
 
     @ViewBuilder

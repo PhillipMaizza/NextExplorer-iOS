@@ -49,6 +49,7 @@ struct OfflineSelectionFeatureTests {
         TestStore(initialState: state ?? OfflineSelectionFeature.State(serverURL: serverURL)) {
             OfflineSelectionFeature()
         } withDependencies: {
+            $0.filesClient.folderSizes = { _, _ in [:] }
             configure(&$0)
         }
     }
@@ -64,7 +65,34 @@ struct OfflineSelectionFeatureTests {
         await store.receive(\.itemsResponse.success) {
             $0.phase = .loaded
             $0.items = IdentifiedArray(uniqueElements: [docs, note])
+            $0.locations = [docs]
         }
+    }
+
+    @Test
+    func listedFoldersShowTheirIndexedSizeBeforeAnySelection() async {
+        let docs = folder(TestFolder.docs)
+        let result = listing([docs])
+        let store = makeStore {
+            $0.filesClient.browse = { _, _ in result }
+            $0.filesClient.folderSizes = { _, paths in
+                Dictionary(uniqueKeysWithValues: paths.map { (
+                    $0,
+                    FolderSize(sizeBytes: Constants.folderBytes, isIndexed: true)
+                ) })
+            }
+        }
+
+        await store.send(.onAppear) { $0.phase = .loading }
+        await store.receive(\.itemsResponse.success) {
+            $0.phase = .loaded
+            $0.items = [docs]
+            $0.locations = [docs]
+        }
+        await store.receive(\.listedFolderSizesResponse) {
+            $0.folderSizes[docs.id] = Constants.folderBytes
+        }
+        #expect(store.state.estimatedBytes == 0)
     }
 
     @Test
@@ -233,6 +261,7 @@ struct OfflineSelectionFeatureTests {
             $0.phase = .loaded
             $0.items = IdentifiedArray(uniqueElements: [outside, inside])
             $0.alreadyOfflineIDs = ["Docs/Sub"]
+            $0.locations = [outside, inside]
         }
     }
 
@@ -253,6 +282,7 @@ struct OfflineSelectionFeatureTests {
             $0.phase = .loaded
             $0.items = IdentifiedArray(uniqueElements: [docs, other])
             $0.alreadyOfflineIDs = [TestFolder.docs]
+            $0.locations = [docs, other]
         }
     }
 
@@ -285,8 +315,33 @@ struct OfflineSelectionFeatureTests {
         await store.receive(\.itemsResponse.success) {
             $0.phase = .loaded
             $0.items = [docs]
+            $0.locations = [docs]
         }
         #expect(browsed.value == [TestFolder.docs, ""])
+    }
+
+    @Test
+    func aSidebarLocationOpensAndBecomesActive() async {
+        let docs = folder(TestFolder.docs)
+        let other = folder("Other")
+        let note = file("n.txt", path: other.id)
+        var state = OfflineSelectionFeature.State(serverURL: serverURL)
+        state.locations = [docs, other]
+        state.directoryPath = TestFolder.docs
+        let store = makeStore(state) { $0.filesClient.browse = { _, path in listing([note], path: path) } }
+
+        #expect(store.state.activeLocation == docs.id)
+        await store.send(.locationTapped(other.id)) {
+            $0.navigationHistory = [TestFolder.docs]
+            $0.directoryPath = other.id
+            $0.phase = .loading
+        }
+        await store.receive(\.itemsResponse.success) {
+            $0.phase = .loaded
+            $0.items = [note]
+        }
+        #expect(store.state.activeLocation == other.id)
+        await store.send(.locationTapped(other.id))
     }
 
     @Test

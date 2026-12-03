@@ -265,7 +265,7 @@ struct OfflineSelectionScreen {
     }
 
     func itemRow(_ name: String) -> XCUIElement {
-        app.staticTexts[name].firstMatch
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
     }
 
     var downloadButton: XCUIElement {

@@ -37,18 +37,18 @@ struct MacStorageSettingsTab: View {
     var body: some View {
         FormPage {
             FormColumns {
-                VStack(spacing: .space24) {
+                VStack(alignment: .leading, spacing: .space24) {
                     if hasServerUsage {
                         serverStorageGroup
                     }
-                    cacheGroup
-                }
-            } trailing: {
-                VStack(alignment: .leading, spacing: .space24) {
                     VStack(alignment: .leading, spacing: .space8) {
                         offlineGroup
                         FormFootnote(L10n.Offline.tunnelSpeedNote)
                     }
+                }
+            } trailing: {
+                VStack(alignment: .leading, spacing: .space24) {
+                    cacheGroup
                     #if os(iOS)
                         pastingGroup
                     #endif
@@ -130,6 +130,20 @@ struct MacStorageSettingsTab: View {
             } control: {
                 sizeValue(store.offlineSize)
             }
+            if !progress.isActive {
+                FormRow {
+                    if progress.phase == .waitingForNetwork {
+                        OfflineWaitingNote(
+                            onResync: store.offlineSize > 0 ? { store.send(.resyncOfflineTapped) } : nil
+                        )
+                    } else {
+                        Spacer(minLength: .zero)
+                    }
+                } control: {
+                    Button(L10n.Offline.settingsRow) { store.send(.offlineDownloadButtonTapped) }
+                        .buttonStyle(.macDS(.secondary, size: .small))
+                }
+            }
             if !progress.isActive, store.offlineSize > 0 {
                 Button { store.send(.offlineManageButtonTapped) } label: {
                     FormRow(L10n.Offline.manageRow) {
@@ -146,7 +160,21 @@ struct MacStorageSettingsTab: View {
                     isOn: $shouldPreferOfflineMedia
                 )
             }
-            downloadRow
+            if progress.isActive {
+                MacOfflineProgress(
+                    progress: progress,
+                    timeLeft: DownloadProgressText.timeLeft(progress.secondsRemaining(now: .now), locale: locale),
+                    onShowAll: {
+                        #if os(macOS)
+                            MacMainWindow.bringForward()
+                        #endif
+                        store.send(.openDownloadQueueTapped)
+                    },
+                    onCancel: { store.send(.cancelOfflineDownloadTapped) }
+                )
+                .padding(.horizontal, .space16)
+                .padding(.vertical, .space12)
+            }
             if case let .failed(message) = progress.phase {
                 FormRow {
                     Text(message).foregroundStyle(Color.negativeText)
@@ -168,41 +196,6 @@ struct MacStorageSettingsTab: View {
                     EmptyView()
                 }
             }
-        }
-    }
-
-    @ViewBuilder
-    private var downloadRow: some View {
-        if progress.isActive {
-            MacOfflineProgress(
-                progress: progress,
-                timeLeft: DownloadProgressText.timeLeft(progress.secondsRemaining(now: .now), locale: locale),
-                onShowAll: {
-                    #if os(macOS)
-                        MacMainWindow.bringForward()
-                    #endif
-                    store.send(.openDownloadQueueTapped)
-                },
-                onCancel: { store.send(.cancelOfflineDownloadTapped) }
-            )
-            .padding(.horizontal, .space16)
-            .padding(.vertical, .space12)
-        } else {
-            #if os(macOS)
-                FormRow {
-                    VStack(alignment: .leading, spacing: .space8) {
-                        Button(L10n.Offline.settingsRow) { store.send(.offlineDownloadButtonTapped) }
-                            .buttonStyle(.macDS(.secondary, size: .small))
-                        if progress.phase == .waitingForNetwork {
-                            OfflineWaitingNote(
-                                onResync: store.offlineSize > 0 ? { store.send(.resyncOfflineTapped) } : nil
-                            )
-                        }
-                    }
-                } control: {
-                    EmptyView()
-                }
-            #endif
         }
     }
 

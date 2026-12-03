@@ -161,7 +161,7 @@ public struct FormRow<Label: View, Control: View>: View {
             control()
         }
         .padding(.horizontal, .space16)
-        .padding(.vertical, .space8)
+        .padding(.vertical, .space16)
         .macMinHeight(.formRow)
     }
 }

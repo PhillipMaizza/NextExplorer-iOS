@@ -1,14 +1,14 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FolderPickerFeature
 import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let width: CGFloat = 520
-    static let listHeight: CGFloat = 280
-    static let sizeColumnWidth: CGFloat = 90
     static let alreadyOfflineOpacity: Double = .opacityHalf
+    static let rowHeight: CGFloat = .size56
+    static let tileSize: CGFloat = .size32
 }
 
 struct MacOfflineSelectionSheet: View {
@@ -16,9 +16,115 @@ struct MacOfflineSelectionSheet: View {
     @Dependency(\.deviceStorage) private var deviceStorage
 
     var body: some View {
-        VStack(alignment: .leading, spacing: .space16) {
-            header
-            list
+        #if os(iOS)
+            sheet.pickerCard()
+        #else
+            sheet
+        #endif
+    }
+
+    private var sheet: some View {
+        VStack(spacing: .zero) {
+            Text(L10n.Offline.selectionTitle)
+                .type(.headline4)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, .space24)
+                .padding(.top, .space24)
+                .padding(.bottom, .space16)
+            Hairline()
+            HStack(spacing: .zero) {
+                PickerSidebar(
+                    recents: [],
+                    locations: store.locations,
+                    activeLocation: store.activeLocation,
+                    directoryPath: store.directoryPath,
+                    rowHeight: Metrics.tileSize + 2 * .space8,
+                    tileSize: Metrics.tileSize,
+                    onRecent: { _ in },
+                    onLocation: { store.send(.locationTapped($0)) }
+                )
+                Hairline(.vertical)
+                VStack(spacing: .zero) {
+                    PickerPathBar(
+                        crumbs: PathCrumb.trail(for: store.directoryPath),
+                        isRefining: false,
+                        onCrumb: { store.send(.breadcrumbTapped(path: $0)) }
+                    )
+                    Hairline()
+                    list
+                }
+                .background(Color.macField)
+            }
+            .frame(height: PickerMetrics.bodyHeight)
+            Hairline()
+            footer
+        }
+        .frame(width: PickerMetrics.sheetWidth)
+        .task { store.send(.onAppear) }
+    }
+
+    private var list: some View {
+        ScrollView {
+            LazyVStack(spacing: .zero) {
+                ForEach(store.items) { item in
+                    row(item)
+                    if item.id != store.items.last?.id {
+                        Hairline()
+                            .padding(.leading, .space12)
+                    }
+                }
+            }
+            .animation(DSMotion.stateFade, value: store.directoryPath)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .overlay { overlay }
+    }
+
+    private func row(_ item: FileItem) -> some View {
+        let isOffline = store.state.isAlreadyOffline(item)
+        let isSelected = store.state.isSelected(item) || isOffline
+        return HStack(spacing: .space12) {
+            Toggle(isOn: Binding(
+                get: { isSelected },
+                set: { _ in store.send(.selectionToggled(item)) }
+            )) {
+                EmptyView()
+            }
+            .toggleStyle(.macCheckbox)
+            .disabled(isOffline)
+            .accessibilityLabel(item.name)
+            Button {
+                if item.isDirectory {
+                    store.send(.folderTapped(item))
+                } else if !isOffline {
+                    store.send(.selectionToggled(item))
+                }
+            } label: {
+                PickerRow(
+                    name: item.name,
+                    detail: sizeText(item),
+                    isDirectory: item.isDirectory,
+                    showsChevron: item.isDirectory,
+                    isSelected: isSelected,
+                    icon: AnyView(FileTile(
+                        item: item,
+                        serverURL: store.serverURL,
+                        size: Metrics.tileSize,
+                        shouldShowPlayBadge: false
+                    ))
+                )
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(isSelected ? .isSelected : [])
+        }
+        .frame(minHeight: Metrics.rowHeight)
+        .opacity(isOffline ? Metrics.alreadyOfflineOpacity : 1)
+        .macListRow(isSelected: false)
+    }
+
+    private var footer: some View {
+        VStack(alignment: .leading, spacing: .space8) {
             if isOverFreeSpace {
                 Text(L10n.Offline.selectionInsufficientSpace)
                     .type(.body3(.regular), style: .error)
@@ -33,99 +139,8 @@ struct MacOfflineSelectionSheet: View {
                 estimate
             }
         }
-        .padding(.space24)
-        .frame(width: Metrics.width)
-        .background(Color.macCard)
-        .task { store.send(.onAppear) }
-    }
-
-    private var header: some View {
-        HStack(alignment: .center, spacing: .space8) {
-            if store.canNavigateBack {
-                Button { store.send(.backTapped) } label: { IconKit.back }
-                    .buttonStyle(.macDS(.secondary, size: .small))
-                    .accessibilityLabelWithTooltip(L10n.Common.back)
-            }
-            VStack(alignment: .leading, spacing: .space4) {
-                Text(L10n.Offline.selectionTitle).type(.headline4)
-                if !store.directoryPath.isEmpty {
-                    Text(store.directoryPath)
-                        .type(.body2(.regular), style: .secondary)
-                        .lineLimit(1)
-                        .truncationMode(.head)
-                }
-            }
-        }
-    }
-
-    private var list: some View {
-        VStack(spacing: .zero) {
-            HStack(spacing: .space8) {
-                DSTableColumnTitle(L10n.Sort.name)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                DSTableColumnTitle(L10n.Sort.size)
-                    .frame(width: Metrics.sizeColumnWidth, alignment: .trailing)
-            }
-            .padding(.horizontal, .space12)
-            .padding(.vertical, .space8)
-            Rectangle()
-                .fill(Color.macLine)
-                .frame(height: .borderWidthHairline)
-            ScrollView {
-                LazyVStack(spacing: .zero) {
-                    ForEach(store.items) { row($0) }
-                }
-                .animation(DSMotion.stateFade, value: store.directoryPath)
-            }
-            .frame(height: Metrics.listHeight)
-            .overlay { overlay }
-        }
-        .macListBox()
-    }
-
-    private func row(_ item: FileItem) -> some View {
-        let isOffline = store.state.isAlreadyOffline(item)
-        return HStack(spacing: .space8) {
-            Toggle(isOn: Binding(
-                get: { store.state.isSelected(item) || isOffline },
-                set: { _ in store.send(.selectionToggled(item)) }
-            )) {
-                EmptyView()
-            }
-            .toggleStyle(.macCheckbox)
-            .disabled(isOffline)
-            .accessibilityLabel(item.name)
-            ItemIcon(name: item.name, isDirectory: item.isDirectory)
-            Text(item.name)
-                .lineLimit(1)
-                .truncationMode(.middle)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            Text(sizeText(item))
-                .foregroundStyle(Color.macChromeSecondary)
-                .monospacedDigit()
-                .frame(width: Metrics.sizeColumnWidth, alignment: .trailing)
-            if item.isDirectory {
-                Button { store.send(.folderTapped(item)) } label: {
-                    IconKit.chevronRight.foregroundStyle(Color.macChromeSecondary)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabelWithTooltip(L10n.UserDetail.directoryPickerOpen(item.name))
-            }
-        }
-        .type(.body2(.regular))
-        .foregroundStyle(Color.macChromeText)
-        .opacity(isOffline ? Metrics.alreadyOfflineOpacity : 1)
-        .macListRow(isSelected: false)
-        .onTapGesture(count: 2) {
-            if item.isDirectory {
-                store.send(.folderTapped(item))
-            }
-        }
-        .onTapGesture {
-            if !isOffline {
-                store.send(.selectionToggled(item))
-            }
-        }
+        .padding(.horizontal, .space24)
+        .padding(.vertical, .space16)
     }
 
     @ViewBuilder
@@ -159,11 +174,12 @@ struct MacOfflineSelectionSheet: View {
         }
     }
 
-    private func sizeText(_ item: FileItem) -> String {
-        if item.isDirectory, store.estimatingPaths.contains(item.id) {
+    private func sizeText(_ item: FileItem) -> String? {
+        guard item.isDirectory else { return FileSizeFormat.string(item.size) }
+        if store.estimatingPaths.contains(item.id) {
             return L10n.Common.loading
         }
-        return FileSizeFormat.string(for: item, folderSize: store.folderSizes[item.id])
+        return store.folderSizes[item.id].map(FileSizeFormat.string)
     }
 
     private var estimateText: String {

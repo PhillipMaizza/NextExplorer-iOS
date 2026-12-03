@@ -23,14 +23,15 @@ public struct OfflineSelectionFeature {
         /// Selected roots (files or folders), keyed by `FileItem.id`, across every folder the user
         /// has drilled through.
         public var selection: [String: FileItem] = [:]
-        /// Recursive byte size for each selected folder, from its metadata directory summary. Files
-        /// use `item.size` directly. Never `GET /api/usage`: that reports the whole volume.
+        /// Folder sizes: the size index for listed folders, then the metadata directory summary once
+        /// selected. Files use `item.size`. Never `GET /api/usage`: that reports the whole volume.
         public var folderSizes: [String: Int64] = [:]
         /// Folders whose size is still being fetched, so the estimate can show "calculating".
         public var estimatingPaths: Set<String> = []
         /// Files already downloaded for offline use in the current folder. Shown pre-checked and
         /// dimmed, not selectable, and never re downloaded.
         public var alreadyOfflineIDs: Set<String> = []
+        public var locations: [FileItem] = []
 
         public init(serverURL: URL, startingAt path: String = "") {
             self.serverURL = serverURL
@@ -39,6 +40,10 @@ public struct OfflineSelectionFeature {
 
         public var canNavigateBack: Bool {
             !navigationHistory.isEmpty
+        }
+
+        public var activeLocation: String? {
+            locations.map(\.id).first { $0 == directoryPath || directoryPath.hasPrefix("\($0)/") }
         }
 
         public var canConfirm: Bool {
@@ -78,9 +83,11 @@ public struct OfflineSelectionFeature {
         case itemsResponse(Result<Listing, FilesClientError>)
         case folderTapped(FileItem)
         case backTapped
+        case locationTapped(String)
         case breadcrumbTapped(path: String)
         case selectionToggled(FileItem)
         case folderSizeResponse(path: String, Result<Int64, FilesClientError>)
+        case listedFolderSizesResponse([FileItem.ID: FolderSize])
         case retryTapped
         case confirmTapped
         case cancelTapped
@@ -94,7 +101,7 @@ public struct OfflineSelectionFeature {
 
     @Dependency(\.filesClient) var filesClient
     @Dependency(\.offlineFileStore) var offlineFileStore
-    private enum CancelID: Hashable { case load, folderSize(String) }
+    private enum CancelID: Hashable { case load, listedFolderSizes, folderSize(String) }
 
     public init() {}
 
@@ -103,6 +110,12 @@ public struct OfflineSelectionFeature {
             switch action {
             case .onAppear:
                 guard state.items.isEmpty, state.phase.shouldLoadOnAppear else { return .none }
+                return load(&state)
+
+            case let .locationTapped(path):
+                guard path != state.directoryPath else { return .none }
+                state.navigationHistory.append(state.directoryPath)
+                state.directoryPath = path
                 return load(&state)
 
             case .retryTapped:
@@ -114,6 +127,15 @@ public struct OfflineSelectionFeature {
                     uniqueElements: BrowseFeature.sortedAlphabetically(listing.items)
                 )
                 state.alreadyOfflineIDs = listing.alreadyOfflineIDs
+                if state.directoryPath.isEmpty {
+                    state.locations = state.items.filter(\.isDirectory)
+                }
+                return loadListedFolderSizes(state)
+
+            case let .listedFolderSizesResponse(sizes):
+                for (id, entry) in sizes where state.folderSizes[id] == nil {
+                    state.folderSizes[id] = entry.shownBytes
+                }
                 return .none
 
             case let .itemsResponse(.failure(error)):
@@ -144,7 +166,6 @@ public struct OfflineSelectionFeature {
                 guard !state.alreadyOfflineIDs.contains(item.id) else { return .none }
                 if state.selection[item.id] != nil {
                     state.selection[item.id] = nil
-                    state.folderSizes[item.id] = nil
                     state.estimatingPaths.remove(item.id)
                     return .cancel(id: CancelID.folderSize(item.id))
                 }
@@ -183,6 +204,18 @@ public struct OfflineSelectionFeature {
                 return .none
             }
         }
+    }
+
+    private func loadListedFolderSizes(_ state: State) -> Effect<Action> {
+        let paths = state.items.filter(\.isDirectory).map(\.id)
+        guard !paths.isEmpty else { return .none }
+        let serverURL = state.serverURL
+        let filesClient = filesClient
+        return .run { send in
+            guard let sizes = try? await filesClient.folderSizes(serverURL, paths), !sizes.isEmpty else { return }
+            await send(.listedFolderSizesResponse(sizes))
+        }
+        .cancellable(id: CancelID.listedFolderSizes, cancelInFlight: true)
     }
 
     private func load(_ state: inout State) -> Effect<Action> {

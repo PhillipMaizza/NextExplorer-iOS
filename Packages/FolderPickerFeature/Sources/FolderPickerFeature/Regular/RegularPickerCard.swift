@@ -8,22 +8,36 @@
         let store: StoreOf<DestinationPickerFeature>
         let title: String
         let confirmTitle: String
+
+        var body: some View {
+            DestinationPickerSheet(store: store, title: title, confirmTitle: confirmTitle)
+                .pickerCard()
+        }
+    }
+
+    public extension View {
+        func pickerCard() -> some View {
+            modifier(PickerCard())
+        }
+    }
+
+    private struct PickerCard: ViewModifier {
         @Environment(\.layoutSize) private var layoutSize
 
         private var size: CGSize {
             let margin = 2 * PickerMetrics.screenMargin
             let window = ActiveWindowScene.bounds?.size ?? layoutSize
-            let target = window.width > window.height
-                ? PickerMetrics.landscapeHeight
-                : PickerMetrics.portraitHeight
+            let isLandscape = window.width > window.height
+            let target = isLandscape ? PickerMetrics.landscapeHeight : PickerMetrics.portraitHeight
+            let width = isLandscape ? PickerMetrics.landscapeWidth : PickerMetrics.width
             return CGSize(
-                width: min(PickerMetrics.width, layoutSize.width - margin),
+                width: min(width, layoutSize.width - margin),
                 height: max(min(target, layoutSize.height - margin), PickerMetrics.minimumHeight)
             )
         }
 
-        var body: some View {
-            DestinationPickerSheet(store: store, title: title, confirmTitle: confirmTitle)
+        func body(content: Content) -> some View {
+            content
                 .ignoresSafeArea(.keyboard)
                 .frame(width: size.width, height: size.height)
                 .macPalette()

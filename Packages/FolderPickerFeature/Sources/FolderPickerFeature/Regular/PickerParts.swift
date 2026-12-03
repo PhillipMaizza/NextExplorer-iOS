@@ -16,29 +16,30 @@ public extension EnvironmentValues {
     @Entry var pickerItemTile: PickerItemTile?
 }
 
-enum PickerMetrics {
+public enum PickerMetrics {
     #if os(macOS)
-        static let width: CGFloat = 720
-        static let bodyHeight: CGFloat? = 330
-        static let sheetWidth: CGFloat? = width
+        static let width: CGFloat = 900
+        public static let bodyHeight: CGFloat? = 480
+        public static let sheetWidth: CGFloat? = width
         static let sidebarWidth: CGFloat = 190
         static let searchWidth: CGFloat = 200
         static let barHeight: CGFloat = .size40
-        static let rowHeight: CGFloat = .size32
+        public static let rowHeight: CGFloat = .size32
     #else
         static let width: CGFloat = 860
-        static let bodyHeight: CGFloat? = nil
-        static let sheetWidth: CGFloat? = nil
+        public static let bodyHeight: CGFloat? = nil
+        public static let sheetWidth: CGFloat? = nil
         static let portraitHeight: CGFloat = 980
-        static let landscapeHeight: CGFloat = 620
+        static let landscapeHeight: CGFloat = 860
+        static let landscapeWidth: CGFloat = 1100
         static let minimumHeight: CGFloat = 360
         static let screenMargin: CGFloat = .space40
         static let sidebarWidth: CGFloat = 240
         static let searchWidth: CGFloat = 260
         static let barHeight: CGFloat = .size48
-        static let rowHeight: CGFloat = .size44
+        public static let rowHeight: CGFloat = .size44
     #endif
-    static let tileSize: CGFloat = 22
+    public static let tileSize: CGFloat = 22
     static let stackTile: CGFloat = .size32
     static let stackStep: CGFloat = .size16
     static let stackHeight: CGFloat = .size44
@@ -97,15 +98,37 @@ struct PickerItemStack: View {
     }
 }
 
-struct PickerSidebar: View {
+public struct PickerSidebar: View {
     let recents: [String]
     let locations: [FileItem]
     let activeLocation: String?
     let directoryPath: String
     let onRecent: (String) -> Void
     let onLocation: (String) -> Void
+    let rowHeight: CGFloat
+    let tileSize: CGFloat
 
-    var body: some View {
+    public init(
+        recents: [String],
+        locations: [FileItem],
+        activeLocation: String?,
+        directoryPath: String,
+        rowHeight: CGFloat = PickerMetrics.rowHeight,
+        tileSize: CGFloat = PickerMetrics.tileSize,
+        onRecent: @escaping (String) -> Void,
+        onLocation: @escaping (String) -> Void
+    ) {
+        self.rowHeight = rowHeight
+        self.tileSize = tileSize
+        self.recents = recents
+        self.locations = locations
+        self.activeLocation = activeLocation
+        self.directoryPath = directoryPath
+        self.onRecent = onRecent
+        self.onLocation = onLocation
+    }
+
+    public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: .space2) {
                 if !recents.isEmpty {
@@ -152,18 +175,17 @@ struct PickerSidebar: View {
 
     private func row(_ title: String, glyph: Image, isActive: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            HStack(spacing: .space8) {
-                FolderTile(size: Metrics.tileSize, glyph: glyph)
-                    .environment(\.backgroundProminence, isActive ? .increased : .standard)
-                Text(title)
-                    .type(.body2(.regular))
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-                Spacer(minLength: .zero)
-            }
-            .foregroundStyle(Color.macChromeText)
+            PickerRow(
+                name: title,
+                detail: nil,
+                isDirectory: true,
+                showsChevron: false,
+                isSelected: isActive,
+                glyph: glyph,
+                tileSize: tileSize
+            )
             .padding(.horizontal, .space8)
-            .frame(height: Metrics.rowHeight)
+            .frame(height: rowHeight)
             .background(
                 RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
                     .fill(isActive ? Color.macSelection : .clear)
@@ -175,26 +197,35 @@ struct PickerSidebar: View {
     }
 }
 
-struct PickerPathBar: View {
+public struct PickerPathBar: View {
     let crumbs: [PathCrumb]
     let isRefining: Bool
-    let onBack: () -> Void
     let onCrumb: (String) -> Void
 
-    var body: some View {
+    public init(
+        crumbs: [PathCrumb],
+        isRefining: Bool,
+        onCrumb: @escaping (String) -> Void
+    ) {
+        self.crumbs = crumbs
+        self.isRefining = isRefining
+        self.onCrumb = onCrumb
+    }
+
+    public var body: some View {
         HStack(spacing: .space4) {
-            DSIconButton(IconKit.back, label: L10n.Common.back, isFilled: false, size: .compact, action: onBack)
-                .disabled(crumbs.isEmpty)
-            if crumbs.isEmpty {
-                Text(L10n.Browse.navigationTitle).type(.body3(.semibold))
+            Button { onCrumb("") } label: {
+                IconKit.home
+                    .foregroundStyle(crumbs.isEmpty ? Color.macChromeText : Color.macChromeSecondary)
             }
+            .buttonStyle(.plain)
+            .disabled(crumbs.isEmpty)
+            .accessibilityLabelWithTooltip(L10n.Browse.navigationTitle)
             ForEach(Array(crumbs.enumerated()), id: \.element.path) { index, crumb in
-                if index > 0 {
-                    IconKit.chevronRight
-                        .imageScale(.small)
-                        .foregroundStyle(Color.macChromeSecondary)
-                        .accessibilityHidden(true)
-                }
+                IconKit.chevronRight
+                    .imageScale(.small)
+                    .foregroundStyle(Color.macChromeSecondary)
+                    .accessibilityHidden(true)
                 if index == crumbs.count - 1 {
                     Text(crumb.title)
                         .type(.body3(.semibold))
@@ -260,22 +291,46 @@ struct PickerNewFolderDialog: View {
     }
 }
 
-struct PickerRow: View {
+public struct PickerRow: View {
     let name: String
     let detail: String?
     let isDirectory: Bool
     let showsChevron: Bool
     var isSelected = false
     var glyph = IconKit.folderFill
+    var tileSize = Metrics.tileSize
+    var icon: AnyView?
 
-    var body: some View {
+    public init(
+        name: String,
+        detail: String?,
+        isDirectory: Bool,
+        showsChevron: Bool,
+        isSelected: Bool = false,
+        glyph: Image = IconKit.folderFill,
+        tileSize: CGFloat = PickerMetrics.tileSize,
+        icon: AnyView? = nil
+    ) {
+        self.name = name
+        self.detail = detail
+        self.isDirectory = isDirectory
+        self.showsChevron = showsChevron
+        self.isSelected = isSelected
+        self.glyph = glyph
+        self.tileSize = tileSize
+        self.icon = icon
+    }
+
+    public var body: some View {
         HStack(spacing: .space8) {
-            if isDirectory {
-                FolderTile(size: Metrics.tileSize, glyph: glyph)
+            if let icon {
+                icon
+            } else if isDirectory {
+                FolderTile(size: tileSize, glyph: glyph)
                     .environment(\.backgroundProminence, isSelected ? .increased : .standard)
             } else {
                 IconKit.document
-                    .iconFrame(Metrics.tileSize)
+                    .iconFrame(tileSize)
                     .foregroundStyle(Color.macChromeSecondary)
                     .accessibilityHidden(true)
             }
@@ -319,7 +374,6 @@ struct PickerRow: View {
         PickerPathBar(
             crumbs: PathCrumb.trail(for: "personal/Projects"),
             isRefining: false,
-            onBack: {},
             onCrumb: { _ in }
         )
     }
