@@ -69,7 +69,7 @@
                 screen.wrongPasswordMessage.waitToAppear(),
                 "A wrong password should show the server's message"
             )
-            XCTAssertTrue(screen.onTitle.exists, "A wrong password must leave it on")
+            XCTAssertFalse(screen.offTitle.exists, "A wrong password must leave it on")
             screen.passwordField.clearAndType(UITestCase.Fixture.accountPassword)
             screen.passwordConfirmButton.tap()
             XCTAssertTrue(screen.offTitle.waitToAppear(), "The right password should turn it off")

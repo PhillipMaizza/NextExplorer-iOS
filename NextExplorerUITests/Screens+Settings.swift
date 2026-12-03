@@ -92,7 +92,7 @@ struct APITokensScreen {
     }
 
     var issuedTitle: XCUIElement {
-        app.navigationBars[L10n.ApiTokens.issuedTitle]
+        app.descendants(matching: .any).titled(L10n.ApiTokens.issuedTitle)
     }
 
     var copyButton: XCUIElement {
@@ -121,11 +121,12 @@ struct APITokensScreen {
     }
 
     var renameField: XCUIElement {
-        app.alerts.textFields.firstMatch
+        let alertField = app.alerts.textFields.firstMatch
+        return alertField.exists ? alertField : nameField
     }
 
     var renameSaveButton: XCUIElement {
-        app.alerts.buttons[L10n.ApiTokens.renameSave].firstMatch
+        app.buttons[L10n.ApiTokens.renameSave].firstMatch
     }
 
     var revokeConfirmButton: XCUIElement {
@@ -159,9 +160,30 @@ struct SettingsScreen {
         app.descendants(matching: .any)
             .matching(NSPredicate(
                 format: "identifier IN %@",
-                [AccessibilityIdentifiers.Settings.page(.general), AccessibilityIdentifiers.Settings.activeAccount]
+                [
+                    AccessibilityIdentifiers.Settings.page(.general),
+                    AccessibilityIdentifiers.Settings.activeAccount,
+                    AccessibilityIdentifiers.Settings.categoryList,
+                ]
             ))
             .firstMatch
+    }
+
+    var categoryList: XCUIElement {
+        app.descendants(matching: .any)[AccessibilityIdentifiers.Settings.categoryList].firstMatch
+    }
+
+    var listsCategories: Bool {
+        categoryList.exists
+    }
+
+    func category(_ title: String) -> XCUIElement {
+        categoryList.buttons[title].firstMatch
+    }
+
+    var back: XCUIElement {
+        let paneBack = app.buttons[L10n.Common.back].firstMatch
+        return paneBack.exists ? paneBack : app.navigationBars.buttons.firstMatch
     }
 
     /// iPad keeps the accounts in the sidebar's account popover; iPhone lists them in Settings.

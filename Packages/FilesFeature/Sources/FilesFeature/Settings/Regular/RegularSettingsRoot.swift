@@ -1,5 +1,6 @@
 #if os(iOS)
     import ComposableArchitecture
+    import CoreModels
     import DesignSystem
     import Localization
     import SwiftUI
@@ -66,6 +67,7 @@
                 .listRowBackground(Color.backgroundSecondary)
             }
             .scrollContentBackground(.hidden)
+            .accessibilityIdentifier(AccessibilityIdentifiers.Settings.categoryList)
             .environment(\.isSettingsSubpage, true)
         }
 

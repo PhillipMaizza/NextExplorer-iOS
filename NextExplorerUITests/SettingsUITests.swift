@@ -1,4 +1,5 @@
 #if os(iOS)
+    import Localization
     import XCTest
 
     /// Critical path: the Settings tab renders and its controls respond. The mocked preferences and
@@ -9,9 +10,41 @@
         func testSettingsPagesAndTheTipJarOpen() {
             let app = launchApp(auth: .loggedIn)
             let settings = SettingsScreen(app: app)
-            let back = app.navigationBars.buttons.firstMatch
             selectTab(TabBar(app: app).settings, until: settings.root)
+            if settings.listsCategories {
+                openPanes(settings)
+            } else {
+                openPages(settings)
+            }
+            XCTAssertTrue(scrollTo(settings.tipButton, in: app), "The version footer should offer a tip button")
+            settings.tipButton.tap()
+            XCTAssertTrue(settings.tipJarTitle.waitToAppear(), "Tapping the tip prompt should present the tip jar")
+        }
 
+        private func openPanes(_ settings: SettingsScreen) {
+            let app = settings.app
+            settings.category(L10n.Settings.rowAppearance).tap()
+            XCTAssertTrue(
+                app.staticTexts[L10n.Language.systemDefault].waitToAppear(),
+                "Appearance should list the languages"
+            )
+            settings.back.tap()
+
+            XCTAssertTrue(scrollTo(settings.category(L10n.Settings.rowThumbnails), in: app))
+            settings.category(L10n.Settings.rowThumbnails).tap()
+            XCTAssertTrue(
+                app.staticTexts[L10n.ThumbnailSettings.subtitle].waitToAppear(),
+                "Thumbnails should push its pane"
+            )
+            settings.back.tap()
+
+            XCTAssertTrue(scrollTo(settings.category(L10n.Settings.sectionInfo), in: app))
+            settings.category(L10n.Settings.sectionInfo).tap()
+        }
+
+        private func openPages(_ settings: SettingsScreen) {
+            let app = settings.app
+            let back = app.navigationBars.buttons.firstMatch
             XCTAssertTrue(
                 scrollTo(settings.pageRow(.general), in: app),
                 "General should be a row on the Settings root"
@@ -33,12 +66,6 @@
             XCTAssertTrue(settings.thumbnailSettingsTitle.waitToAppear(), "Thumbnails should push its settings screen")
             back.tap()
             back.tap()
-
-            // The tip button lives in the version footer at the very bottom of the List.
-            XCTAssertTrue(scrollTo(settings.tipButton, in: app), "The version footer should offer a tip button")
-            settings.tipButton.tap()
-            // The purchase itself is a StoreKit system flow; assert only that the sheet presents.
-            XCTAssertTrue(settings.tipJarTitle.waitToAppear(), "Tapping the tip prompt should present the tip jar")
         }
     }
 #endif

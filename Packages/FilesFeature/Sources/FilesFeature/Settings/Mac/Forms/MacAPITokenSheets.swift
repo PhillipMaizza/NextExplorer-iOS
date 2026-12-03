@@ -78,6 +78,7 @@ struct MacAPITokenRenameSheet: View {
                     L10n.ApiTokens.fieldName,
                     text: Binding(get: { store.rename?.name ?? "" }, set: { store.send(.renameNameChanged($0)) })
                 )
+                .accessibilityIdentifier(AccessibilityIdentifiers.Settings.apiTokenNameField)
             }
         }
     }
