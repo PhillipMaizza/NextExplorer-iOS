@@ -4,6 +4,7 @@ private enum Constants {
     static let inset: CGFloat = 3
     static let gap: CGFloat = .space2
     static let pillID = "pill"
+    static let pillShadowAlpha: Double = 0.18
 }
 
 public struct SegmentedPicker<Value: Hashable>: View {
@@ -13,6 +14,7 @@ public struct SegmentedPicker<Value: Hashable>: View {
     private let isFullWidth: Bool
     @Binding private var selection: Value
     @Namespace private var pill
+    @Environment(\.colorScheme) private var colorScheme
 
     public init(
         _ title: String,
@@ -42,6 +44,10 @@ public struct SegmentedPicker<Value: Hashable>: View {
         .accessibilityLabel(title)
     }
 
+    private var pillFill: Color {
+        colorScheme == .dark ? Color.macChromeText.opacity(.opacitySelection) : .macCard
+    }
+
     private func segment(_ option: Value) -> some View {
         let isSelected = option == selection
         return Button {
@@ -49,14 +55,15 @@ public struct SegmentedPicker<Value: Hashable>: View {
         } label: {
             Text(label(option))
                 .type(.label4)
-                .foregroundStyle(isSelected ? Color.onAccent : Color.macChromeText)
+                .foregroundStyle(Color.macChromeText)
                 .padding(.horizontal, .space12)
                 .frame(maxWidth: isFullWidth ? .infinity : nil)
                 .macMinHeight(.regular)
                 .background {
                     if isSelected {
                         Capsule()
-                            .fill(Color.accent)
+                            .fill(pillFill)
+                            .elevation(colorScheme == .dark ? .level0 : .level1, alpha: Constants.pillShadowAlpha)
                             .matchedGeometryEffect(id: Constants.pillID, in: pill)
                     }
                 }
