@@ -46,7 +46,7 @@ private struct FittedSheetHeight: ViewModifier {
                 guard abs(content.height - size.height) > Self.resizeThreshold else { return }
                 var frame = window.frameRect(forContentRect: NSRect(origin: content.origin, size: size))
                 frame.origin.y = window.frame.maxY - frame.height
-                window.setFrame(frame, display: true, animate: true)
+                window.setFrame(frame, display: true, animate: false)
             }
         }
     }

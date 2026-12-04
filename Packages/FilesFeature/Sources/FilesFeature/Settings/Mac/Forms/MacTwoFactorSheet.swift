@@ -38,6 +38,7 @@ struct MacTwoFactorSheet: View {
         }
         .padding(.space24)
         .frame(width: FormSheetMetrics.width)
+        .fittedSheetHeight()
         .macSheetSurface()
         .presentationSizing(.fitted)
         .animation(DSMotion.stateFade, value: store.phase)
