@@ -46,6 +46,7 @@ struct TipJarDialog: View {
         }
         .padding(.space24)
         .frame(width: Metrics.width)
+        .fittedSheetHeight()
         .macSheetSurface()
         .presentationSizing(.fitted)
         .task { store.send(.task) }
