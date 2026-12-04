@@ -3,10 +3,6 @@
     import DesignSystem
     import SwiftUI
 
-    private enum Constants {
-        static let windowPadding: CGFloat = .space16
-    }
-
     struct LoginTouchLayout<Pages: View>: View {
         let store: StoreOf<LoginFormFeature>
         let onClose: (() -> Void)?
@@ -20,8 +16,8 @@
                     phone
                 } else {
                     switch width {
-                    case .roomForSidebar: sidebar
-                    case .narrow: band
+                    case .roomForSidebar: shell(MacLoginSidebar(store: store))
+                    case .narrow: shell(LoginStepRail(store: store))
                     }
                 }
             }
@@ -49,25 +45,12 @@
             LoginPhoneTopBar(store: store, onClose: onClose)
         }
 
-        private var sidebar: some View {
+        private func shell(_ rail: some View) -> some View {
             MacLoginShell {
-                MacLoginSidebar(store: store)
+                rail
             } content: {
                 pages()
                     .macLoginColumn()
-            }
-        }
-
-        private var band: some View {
-            VStack(spacing: .zero) {
-                LoginStepBand(store: store)
-                pages()
-                    .macLoginColumn()
-                    .macCard()
-                    .padding(.horizontal, Constants.windowPadding)
-                MacLoginFooterLinks(store: store)
-                    .environment(\.loginFooterAxis, .horizontal)
-                    .padding(.vertical, .space8)
             }
         }
     }

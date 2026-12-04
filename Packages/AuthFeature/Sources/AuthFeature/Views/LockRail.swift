@@ -6,22 +6,15 @@
     import SwiftUI
 
     private enum Constants {
-        static let width: CGFloat = .size96
-        static let logoSize: CGFloat = .size40
         static let tileSize: CGFloat = .size44
         static let tileIconSize: CGFloat = .size20
-        static let topPadding: CGFloat = .space48
     }
 
     struct LockRail: View {
         let store: StoreOf<LockFeature>
 
         var body: some View {
-            VStack(spacing: .space16) {
-                IconKit.logo
-                    .resizable()
-                    .frame(width: Constants.logoSize, height: Constants.logoSize)
-                    .accessibilityHidden(true)
+            TouchRail {
                 IconKit.lock
                     .resizable()
                     .scaledToFit()
@@ -35,13 +28,10 @@
                     )
                     .accessibilityElement()
                     .accessibilityLabel(L10n.Lock.status)
+                    .padding(.top, .space16)
                 Spacer(minLength: .space24)
                 accounts
             }
-            .padding(.top, Constants.topPadding)
-            .padding(.bottom, .space24)
-            .frame(width: Constants.width)
-            .frame(maxHeight: .infinity)
         }
 
         private var accounts: some View {
