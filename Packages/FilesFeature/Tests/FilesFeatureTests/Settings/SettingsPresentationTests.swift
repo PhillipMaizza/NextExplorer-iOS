@@ -48,6 +48,13 @@ struct SettingsPresentationTests: SettingsFeatureTestSupport {
             present: { $0.apiTokens = APITokensFeature.State(serverURL: $1, isPasswordRequired: true) },
             clear: { $0.apiTokens = nil }
         ),
+        PresentCase(
+            description: "account settings",
+            tap: .accountSettingsTapped,
+            dismiss: .requestedCategoryOpened,
+            present: { state, _ in state.requestedCategory = .accounts },
+            clear: { $0.requestedCategory = nil }
+        ),
     ])
     func tappingARowPresentsItAndDismissingClearsIt(_ testCase: PresentCase) async {
         let store = makeStore()

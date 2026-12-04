@@ -494,6 +494,8 @@ settings.clearCacheMessage	يؤدي هذا إلى مسح المعاينات وا
 settings.signOutAlertTitle	تسجيل الخروج؟
 settings.signOutMessage	ستحتاج إلى تسجيل الدخول مرة أخرى للوصول إلى ملفاتك.
 settings.signOutButton	تسجيل الخروج
+settings.switchAccountButton	تبديل
+settings.signOutOfAccount	تسجيل الخروج من %@
 settings.signingOut	جارٍ تسجيل الخروج…
 settings.dateFormatNavigationTitle	تنسيق التاريخ
 settings.dateFormatShowTime	إظهار الوقت

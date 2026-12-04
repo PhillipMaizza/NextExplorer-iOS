@@ -659,6 +659,8 @@ settings.clearCacheMessage	Це очистить кешовані поперед
 settings.signOutAlertTitle	Вийти?
 settings.signOutMessage	Щоб отримати доступ до файлів, потрібно буде ввійти знову. Кешовані попередні перегляди, мініатюри та збережені списки папок на цьому пристрої буде очищено.
 settings.signOutButton	Вийти
+settings.switchAccountButton	Змінити
+settings.signOutOfAccount	Вийти з %@
 settings.signingOut	Вихід…
 settings.sectionAccounts	Облікові записи
 settings.addAccount	Додати обліковий запис

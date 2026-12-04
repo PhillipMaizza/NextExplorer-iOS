@@ -442,6 +442,8 @@ settings.clearCacheMessage	यह इस खाते के ऑफ़लाइ�
 settings.signOutAlertTitle	साइन आउट करें?
 settings.signOutMessage	अपनी फ़ाइलों तक पहुंचने के लिए आपको फिर से साइन इन करना होगा।
 settings.signOutButton	साइन आउट करें
+settings.switchAccountButton	बदलें
+settings.signOutOfAccount	%@ से साइन आउट करें
 settings.signingOut	साइन आउट हो रहा है…
 settings.dateFormatNavigationTitle	तिथि प्रारूप
 settings.dateFormatShowTime	समय दिखाएं

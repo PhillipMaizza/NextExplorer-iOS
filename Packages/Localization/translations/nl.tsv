@@ -442,6 +442,8 @@ settings.clearCacheMessage	Hiermee worden de gecachte voorbeelden, miniaturen en
 settings.signOutAlertTitle	Uitloggen?
 settings.signOutMessage	Je moet opnieuw inloggen om bij je bestanden te komen.
 settings.signOutButton	Uitloggen
+settings.switchAccountButton	Wissel
+settings.signOutOfAccount	%@ afmelden
 settings.signingOut	Uitloggen…
 settings.dateFormatNavigationTitle	Datumnotatie
 settings.dateFormatShowTime	Tijd tonen

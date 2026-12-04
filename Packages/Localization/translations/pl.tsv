@@ -468,6 +468,8 @@ settings.clearCacheMessage	Spowoduje to wyczyszczenie podglądów, miniatur i za
 settings.signOutAlertTitle	Wylogować się?
 settings.signOutMessage	Aby uzyskać dostęp do plików, musisz zalogować się ponownie.
 settings.signOutButton	Wyloguj się
+settings.switchAccountButton	Przełącz
+settings.signOutOfAccount	Wyloguj %@
 settings.signingOut	Wylogowywanie…
 settings.dateFormatNavigationTitle	Format daty
 settings.dateFormatShowTime	Pokaż godzinę

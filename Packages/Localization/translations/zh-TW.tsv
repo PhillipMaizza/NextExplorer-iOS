@@ -429,6 +429,8 @@ settings.clearCacheMessage	這會清除此帳號用於離線的快取預覽、�
 settings.signOutAlertTitle	登出？
 settings.signOutMessage	您需要重新登入才能取用您的檔案。
 settings.signOutButton	登出
+settings.switchAccountButton	切換
+settings.signOutOfAccount	登出 %@
 settings.signingOut	正在登出…
 settings.dateFormatNavigationTitle	日期格式
 settings.dateFormatShowTime	顯示時間

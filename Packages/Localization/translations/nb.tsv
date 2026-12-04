@@ -633,6 +633,8 @@ settings.clearCacheMessage	Dette tømmer denne kontoens bufrede forhåndsvisning
 settings.signOutAlertTitle	Logge ut?
 settings.signOutMessage	Du må logge inn igjen for å få tilgang til filene dine. Bufrede forhåndsvisninger, miniatyrbilder og lagrede mappelister på denne enheten tømmes.
 settings.signOutButton	Logg ut
+settings.switchAccountButton	Bytt
+settings.signOutOfAccount	Logg ut %@
 settings.signingOut	Logger ut…
 settings.sectionAccounts	Kontoer
 settings.addAccount	Legg til konto

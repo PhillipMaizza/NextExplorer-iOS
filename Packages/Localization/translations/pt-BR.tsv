@@ -643,6 +643,8 @@ settings.clearCacheMessage	Isto limpa pré-visualizações, miniaturas e listas 
 settings.signOutAlertTitle	Sair?
 settings.signOutMessage	Você precisará entrar novamente para acessar seus arquivos.
 settings.signOutButton	Sair
+settings.switchAccountButton	Trocar
+settings.signOutOfAccount	Sair de %@
 settings.signingOut	Saindo…
 settings.sectionAccounts	Contas
 settings.addAccount	Adicionar conta

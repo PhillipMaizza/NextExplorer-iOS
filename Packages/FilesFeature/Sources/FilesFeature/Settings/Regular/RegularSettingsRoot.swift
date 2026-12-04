@@ -32,6 +32,11 @@
                     }
                     .toolbar(.hidden, for: .navigationBar)
             }
+            .onChange(of: store.requestedCategory, initial: true) { _, category in
+                guard let category else { return }
+                path = [category]
+                store.send(.requestedCategoryOpened)
+            }
             .onChange(of: path) { previous, current in
                 guard current.count < previous.count, let left = previous.last else { return }
                 release(left)

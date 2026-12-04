@@ -161,6 +161,7 @@ public struct SettingsFeature {
         /// The section pages open over the root (General, Display, ...). Held here rather than in
         /// the view so the open page survives the tab bar rebuilding its views.
         public var pages: [SettingsPage] = []
+        var requestedCategory: SettingsCategory?
 
         /// Offline is one row (Download Files for Offline Use) until something is downloaded or a
         /// run is showing its progress; only then does it earn a page of its own. Until then its
@@ -253,6 +254,8 @@ public struct SettingsFeature {
         case userManagement(PresentationAction<UserManagementFeature.Action>)
         case changePasswordButtonTapped
         case twoFactorButtonTapped
+        case accountSettingsTapped
+        case requestedCategoryOpened
         case requireSignInChanged(RequireSignIn?)
         case apiTokensButtonTapped
         case authMethodsResponse(Result<[SignInMethod], FilesClientError>)
@@ -480,6 +483,14 @@ public struct SettingsFeature {
             return .none
 
         case .twoFactor:
+            return .none
+
+        case .accountSettingsTapped:
+            state.requestedCategory = .accounts
+            return .none
+
+        case .requestedCategoryOpened:
+            state.requestedCategory = nil
             return .none
 
         case .apiTokensButtonTapped:

@@ -633,6 +633,8 @@ settings.clearCacheMessage	Tämä tyhjentää tämän tilin offline-käytössä 
 settings.signOutAlertTitle	Kirjaudutaanko ulos?
 settings.signOutMessage	Sinun on kirjauduttava uudelleen sisään päästäksesi tiedostoihisi. Tämän laitteen välimuistissa olevat esikatselut, pikkukuvat ja tallennetut kansioluettelot tyhjennetään.
 settings.signOutButton	Kirjaudu ulos
+settings.switchAccountButton	Vaihda
+settings.signOutOfAccount	Kirjaa ulos %@
 settings.signingOut	Kirjaudutaan ulos…
 settings.sectionAccounts	Tilit
 settings.addAccount	Lisää tili

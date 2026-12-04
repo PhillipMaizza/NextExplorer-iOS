@@ -11,12 +11,14 @@
 
         private static let tokenName = "backup script"
 
-        func testTwoFactorTurnsOnFromTheAccountPanel() {
+        func testTwoFactorTurnsOnFromSettings() {
             let app = launchApp()
             XCTAssertTrue(text(Fixture.folder, in: app).waitToAppear())
-            let row = app.descendants(matching: .any)[AccessibilityIdentifiers.Settings.twoFactorRow].firstMatch
-            openAccountPanel(in: app, until: row)
-            row.click()
+            let manage = app.labeledButton(L10n.TwoFactor.manageButton)
+            openSettingsWindow(in: app, until: settingsWindow(in: app))
+            settingsWindow(in: app).buttons.labeled(L10n.Settings.sectionAccounts).click()
+            XCTAssertTrue(manage.waitToAppear(), "Accounts lists Two-Factor Authentication")
+            manage.click()
 
             let turnOn = app.labeledButton(L10n.TwoFactor.turnOnButton)
             XCTAssertTrue(turnOn.waitToAppear(), "2FA opens on the off state")
@@ -36,9 +38,8 @@
         func testAnAPITokenIsMadeAndRevokedInSettings() {
             let app = launchApp(empty: [.apiTokens])
             XCTAssertTrue(text(Fixture.folder, in: app).waitToAppear())
-            let tokensRow = app.labeledButton(L10n.ApiTokens.navigationTitle)
-            openAccountPanel(in: app, until: tokensRow)
-            tokensRow.click()
+            openSettingsWindow(in: app, until: settingsWindow(in: app))
+            selectSettingsPane(L10n.ApiTokens.navigationTitle, in: app)
 
             let empty = text(L10n.ApiTokens.emptyTitle, in: app)
             XCTAssertTrue(empty.waitToAppear(), "An account with no tokens says so")

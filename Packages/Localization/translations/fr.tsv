@@ -442,6 +442,8 @@ settings.clearCacheMessage	Cela efface les aperçus, miniatures et listes de dos
 settings.signOutAlertTitle	Se déconnecter ?
 settings.signOutMessage	Vous devrez vous reconnecter pour accéder à vos fichiers.
 settings.signOutButton	Se déconnecter
+settings.switchAccountButton	Changer
+settings.signOutOfAccount	Déconnecter %@
 settings.signingOut	Déconnexion…
 settings.dateFormatNavigationTitle	Format de date
 settings.dateFormatShowTime	Afficher l'heure

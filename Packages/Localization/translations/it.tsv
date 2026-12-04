@@ -441,6 +441,8 @@ settings.clearCacheMessage	Questo cancella anteprime, miniature ed elenchi di ca
 settings.signOutAlertTitle	Uscire?
 settings.signOutMessage	Dovrai accedere di nuovo per usare i tuoi file.
 settings.signOutButton	Esci
+settings.switchAccountButton	Cambia
+settings.signOutOfAccount	Esci da %@
 settings.signingOut	Disconnessione…
 settings.dateFormatNavigationTitle	Formato data
 settings.dateFormatShowTime	Mostra ora

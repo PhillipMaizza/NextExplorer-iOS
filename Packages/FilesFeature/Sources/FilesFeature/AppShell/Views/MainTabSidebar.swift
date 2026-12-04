@@ -121,10 +121,6 @@ struct MainTabSidebar: View {
         private var sidebarProfile: some View {
             SidebarAccountMenu(
                 store: store.scope(state: \.settings, action: \.settings),
-                onChangePassword: {
-                    store.send(.tabSelected(.settings))
-                    store.send(.settings(.changePasswordButtonTapped))
-                },
                 revealSettings: {
                     store.send(.tabSelected(.settings))
                 }

@@ -11,7 +11,7 @@
             let settings = SettingsScreen(app: app)
             let screen = TwoFactorScreen(app: app)
             selectTab(TabBar(app: app).settings, until: settings.root)
-            settings.openAccounts()
+            settings.openSecurity()
 
             XCTAssertTrue(
                 screen.row.waitToAppear(),

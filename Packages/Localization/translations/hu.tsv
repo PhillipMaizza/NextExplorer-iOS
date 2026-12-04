@@ -633,6 +633,8 @@ settings.clearCacheMessage	Ez törli ennek a fióknak a gyorsítótárazott elő
 settings.signOutAlertTitle	Kijelentkezik?
 settings.signOutMessage	A fájlok eléréséhez újra be kell jelentkeznie. A gyorsítótárazott előnézetek, miniatűrök és mentett mappalisták ezen az eszközön törlődnek.
 settings.signOutButton	Kijelentkezés
+settings.switchAccountButton	Váltás
+settings.signOutOfAccount	%@ kijelentkeztetése
 settings.signingOut	Kijelentkezés…
 settings.sectionAccounts	Fiókok
 settings.addAccount	Fiók hozzáadása

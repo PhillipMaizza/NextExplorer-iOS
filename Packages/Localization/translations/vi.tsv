@@ -620,6 +620,8 @@ settings.clearCacheMessage	Thao tác này xóa bản xem trước, ảnh thu nh�
 settings.signOutAlertTitle	Đăng xuất?
 settings.signOutMessage	Bạn sẽ cần đăng nhập lại để truy cập tệp. Bản xem trước, ảnh thu nhỏ và danh sách thư mục đã lưu trên thiết bị này sẽ bị xóa.
 settings.signOutButton	Đăng xuất
+settings.switchAccountButton	Chuyển
+settings.signOutOfAccount	Đăng xuất %@
 settings.signingOut	Đang đăng xuất…
 settings.sectionAccounts	Tài khoản
 settings.addAccount	Thêm tài khoản

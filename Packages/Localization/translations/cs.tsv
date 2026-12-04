@@ -659,6 +659,8 @@ settings.clearCacheMessage	Tím se vymažou uložené náhledy, miniatury a ulo�
 settings.signOutAlertTitle	Odhlásit se?
 settings.signOutMessage	Pro přístup k souborům se budete muset znovu přihlásit. Uložené náhledy, miniatury a výpisy složek na tomto zařízení budou vymazány.
 settings.signOutButton	Odhlásit se
+settings.switchAccountButton	Přepnout
+settings.signOutOfAccount	Odhlásit %@
 settings.signingOut	Odhlašování…
 settings.sectionAccounts	Účty
 settings.addAccount	Přidat účet

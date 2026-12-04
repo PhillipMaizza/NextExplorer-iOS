@@ -620,6 +620,8 @@ settings.clearCacheMessage	Ini membersihkan pratinjau, gambar mini, dan daftar f
 settings.signOutAlertTitle	Keluar?
 settings.signOutMessage	Anda perlu masuk lagi untuk mengakses file. Pratinjau, gambar mini, dan daftar folder tersimpan di perangkat ini akan dibersihkan.
 settings.signOutButton	Keluar
+settings.switchAccountButton	Ganti
+settings.signOutOfAccount	Keluar dari %@
 settings.signingOut	Sedang Keluar…
 settings.sectionAccounts	Akun
 settings.addAccount	Tambah Akun

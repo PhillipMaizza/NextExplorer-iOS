@@ -720,6 +720,8 @@ settings.clearCacheMessage	This clears this account's cached previews, thumbnail
 settings.signOutAlertTitle	Sign Out?
 settings.signOutMessage	You'll need to sign in again to access your files. Cached previews, thumbnails, and saved folder listings on this device will be cleared.
 settings.signOutButton	Sign Out
+settings.switchAccountButton	Switch
+settings.signOutOfAccount	Sign Out of %@
 settings.signingOut	Signing Out…
 settings.sectionAccounts	Accounts
 settings.sectionSecurity	Security

@@ -429,6 +429,8 @@ settings.clearCacheMessage	このアカウントのオフラインで使用す�
 settings.signOutAlertTitle	サインアウトしますか？
 settings.signOutMessage	ファイルにアクセスするには再度サインインする必要があります。
 settings.signOutButton	サインアウト
+settings.switchAccountButton	切り替え
+settings.signOutOfAccount	%@ からサインアウト
 settings.signingOut	サインアウト中…
 settings.dateFormatNavigationTitle	日付形式
 settings.dateFormatShowTime	時刻を表示

@@ -7,143 +7,92 @@ import SwiftUI
 private enum Constants {
     static let avatarSize: CGFloat = .size48
     static let profileRowSpacing: CGFloat = .space12
-    static let tagHorizontalPadding: CGFloat = .space8
-    static let tagVerticalPadding: CGFloat = .space4
-    static let tagBorderWidth: CGFloat = 1
-    /// Accent avatar dimming on an inactive account, so it reads as not current.
-    static let inactiveOpacity: Double = .opacityDim
+    static let chipHorizontalPadding: CGFloat = .space16
+    static let chipVerticalPadding: CGFloat = .space8
 }
 
-// MARK: Accounts (multiserver switcher)
+// MARK: Account
 
-/// The signed in servers/accounts. The active account sits on top with sign out always under it
-/// (acting on the active session). The other accounts follow, each switching on tap (no reauth)
-/// with a trailing swipe to sign it out, then a row to add another. The switch / remove / add work
-/// is owned upstream where `authClient` lives; this only renders `store.accounts` and emits intent.
-/// Hidden while searching.
 struct SettingsAccountsSection: View {
     let store: StoreOf<SettingsFeature>
-    /// On iPad the sidebar's account popover switches, adds, signs out and opens the second factor,
-    /// so the section is left out there.
     @Environment(\.isSplitViewDetail) private var isSplitViewDetail
-    @State private var addAccountCard = AddAccountCardPhase.hidden
-
-    private var activeAccount: AccountSummary {
-        store.activeAccount
-    }
+    @State private var card = AccountCardPhase.hidden
 
     var body: some View {
         if !isSplitViewDetail {
-            accountsSection
-        }
-    }
-
-    private var accountsSection: some View {
-        Section {
-            activeAccountRow(activeAccount)
-            signOutRow
-            ForEach(store.accountRows.filter { !$0.isActive }) { account in
-                switchableAccountRow(account)
-            }
-            addAccountRow
-        } header: {
-            SettingsSectionHeader(L10n.Settings.sectionAccounts)
-        }
-        .listRowBackground(Color.backgroundSecondary)
-    }
-
-    private func activeAccountRow(_ account: AccountSummary) -> some View {
-        HStack(spacing: Constants.profileRowSpacing) {
-            AvatarView.person(account.displayName, size: Constants.avatarSize)
-
-            VStack(alignment: .leading, spacing: .space2) {
-                Text(account.displayName).type(.body2(.bold), style: .primaryOnSurface)
-                if let server = account.serverSubtitle {
-                    Text(server)
-                        .type(.body3(.regular), style: .secondary)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-                }
-            }
-
-            Spacer()
-
-            activeBadge
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier(AccessibilityIdentifiers.Settings.activeAccount)
-        .accessibilityLabel(L10n.Settings.accountActiveLabel(account.displayName, account.serverHost))
-    }
-
-    private func switchableAccountRow(_ account: AccountSummary) -> some View {
-        Button {
-            store.send(.switchAccountTapped(account.id))
-        } label: {
-            HStack(spacing: Constants.profileRowSpacing) {
-                AvatarView.person(account.displayName, size: Constants.avatarSize)
-                    .opacity(Constants.inactiveOpacity)
-
-                VStack(alignment: .leading, spacing: .space2) {
-                    // Secondary color (not primary) so an inactive account reads as dimmed.
-                    Text(account.displayName).type(.body2(.regular), style: .secondary)
-                    if let server = account.serverSubtitle {
-                        Text(server)
-                            .type(.body3(.regular), style: .secondary)
-                            .lineLimit(1)
-                            .truncationMode(.middle)
+            Section {
+                AccountHeroRow(account: store.activeAccount) { card = .switcher }
+                    .disabled(store.isSigningOut)
+                    .dsSheet(
+                        isPresented: Binding(
+                            get: { card.isShown },
+                            set: { isShown in
+                                if !isShown, card.isShown {
+                                    card = .hidden
+                                }
+                            }
+                        ),
+                        onDismiss: finishPick
+                    ) {
+                        cardContent
                     }
-                }
-
-                Spacer()
+            } header: {
+                SettingsSectionHeader(L10n.Settings.sectionAccounts)
             }
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .disabled(store.isSigningOut)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(L10n.Common.pair(account.displayName, account.serverHost))
-        .accessibilityAddTraits(.isButton)
-        .swipeActions(edge: .trailing) {
-            removeAccountButton(account)
-        }
-        #if os(macOS)
-        .contextMenu { removeAccountButton(account) }
-        #endif
-    }
-
-    private func removeAccountButton(_ account: AccountSummary) -> some View {
-        Button(role: .destructive) {
-            store.send(.removeAccountTapped(account))
-        } label: {
-            Label { Text(L10n.Settings.accountSignOut) } icon: { IconKit.signOut }
+            .listRowBackground(Color.backgroundSecondary)
         }
     }
 
-    private var activeBadge: some View {
-        AccountActiveBadge()
+    @ViewBuilder
+    private var cardContent: some View {
+        if card == .addAccount {
+            AddAccountCard(servers: store.accountRows.servers) {
+                card = .hidden
+            } add: { serverURL in
+                card = .picked(.server(serverURL))
+            }
+        } else {
+            SwitchAccountCard(
+                accounts: store.accountRows,
+                activeName: store.activeAccount.displayName,
+                isSigningOut: store.isSigningOut,
+                onClose: { card = .hidden },
+                pick: { card = .picked($0) },
+                onAddAccount: { card = .addAccount }
+            )
+        }
     }
 
-    private var signOutRow: some View {
-        DSNavigationRow(
-            title: store.isSigningOut ? L10n.Settings.signingOut : L10n.Settings.signOutButton,
-            icon: IconKit.signOut,
-            accessory: .none,
-            role: .destructive,
-            isLoading: store.isSigningOut
-        ) {
-            store.send(.signOutButtonTapped)
+    private func finishPick() {
+        guard case let .picked(pick) = card else { return }
+        card = .hidden
+        switch pick {
+        case let .account(id): store.send(.switchAccountTapped(id))
+        case let .server(serverURL): store.send(.addAccountTapped(on: serverURL))
+        case let .remove(account): store.send(.removeAccountTapped(account))
+        case .signOut: store.send(.signOutButtonTapped)
         }
-        .animation(DSMotion.quickFade, value: store.isSigningOut)
     }
+}
 
-    /// Accent tinted to read as the primary "add" affordance, matching its plus icon.
-    private var addAccountRow: some View {
-        DSNavigationRow(title: L10n.Settings.addAccount, icon: IconKit.plus, accessory: .none, role: .accent) {
-            addAccountCard = .shown
-        }
-        .disabled(store.isSigningOut)
-        .addAccountCard($addAccountCard, servers: store.accountRows.servers) {
-            store.send(.addAccountTapped(on: $0))
+private struct AccountHeroRow: View {
+    let account: AccountSummary
+    let onSwitch: () -> Void
+
+    var body: some View {
+        HStack(spacing: Constants.profileRowSpacing) {
+            AccountIdentity(account: account, avatarSize: Constants.avatarSize, nameWeight: .bold)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier(AccessibilityIdentifiers.Settings.activeAccount)
+                .accessibilityLabel(L10n.Settings.accountActiveLabel(account.displayName, account.serverHost))
+                .accessibilityValue(account.adminBadgeValue)
+            Spacer(minLength: .zero)
+            Button(L10n.Settings.switchAccountButton, action: onSwitch)
+                .type(.body3(.semibold), style: .primaryOnSurface)
+                .padding(.horizontal, Constants.chipHorizontalPadding)
+                .padding(.vertical, Constants.chipVerticalPadding)
+                .background(Color.macRow, in: Capsule())
+                .buttonStyle(.plain)
         }
     }
 }
@@ -314,20 +263,5 @@ extension StorageUsage {
             FileSizeFormat.string(used),
             FileSizeFormat.string(capacity)
         )
-    }
-}
-
-/// A small accent "Active" pill on the active account, in place of a leading checkmark.
-private struct AccountActiveBadge: View {
-    var body: some View {
-        Text(L10n.Settings.badgeActive.uppercased())
-            .type(.caption(.semibold), style: .link)
-            .padding(.horizontal, Constants.tagHorizontalPadding)
-            .padding(.vertical, Constants.tagVerticalPadding)
-            .overlay(
-                RoundedRectangle(cornerRadius: .radiusSmall)
-                    .strokeBorder(Color.accent, lineWidth: Constants.tagBorderWidth)
-            )
-            .accessibilityHidden(true)
     }
 }

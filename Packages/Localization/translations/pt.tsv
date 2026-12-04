@@ -441,6 +441,8 @@ settings.clearCacheMessage	Isto limpa pré-visualizações, miniaturas e listas 
 settings.signOutAlertTitle	Terminar sessão?
 settings.signOutMessage	Terá de iniciar sessão novamente para aceder aos seus ficheiros.
 settings.signOutButton	Terminar sessão
+settings.switchAccountButton	Mudar
+settings.signOutOfAccount	Terminar sessão de %@
 settings.signingOut	A terminar sessão…
 settings.dateFormatNavigationTitle	Formato de data
 settings.dateFormatShowTime	Mostrar hora

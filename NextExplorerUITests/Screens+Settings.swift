@@ -152,7 +152,7 @@ struct SettingsScreen {
     }
 
     var signOutButton: XCUIElement {
-        app.buttons[L10n.Settings.signOutButton].firstMatch
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", L10n.Settings.signOutButton)).firstMatch
     }
 
     /// Settings is on screen: its General row, on every layout.
@@ -191,19 +191,24 @@ struct SettingsScreen {
         app.buttons[L10n.Settings.sectionAccounts].exists
     }
 
-    /// Brings the account list on screen: opens the sidebar's account popover on iPad, nothing to
-    /// do on iPhone, where Settings lists them.
+    /// Brings the account list on screen: the sidebar's account popover on iPad, the Switch card
+    /// from the account row in Settings on iPhone.
     func openAccounts() {
-        guard keepsAccountsInSidebar else { return }
-        app.buttons[L10n.Settings.sectionAccounts].firstMatch.tap()
+        let opener = keepsAccountsInSidebar
+            ? app.buttons[L10n.Settings.sectionAccounts].firstMatch
+            : app.buttons[L10n.Settings.switchAccountButton].firstMatch
+        opener.tap()
         _ = addAccountRow.waitToAppear()
     }
 
-    /// Brings Sign Out on screen: in the account popover on iPad; on iPhone it always shows under
-    /// the active account.
     func revealSignOut() {
-        if keepsAccountsInSidebar {
-            openAccounts()
+        openAccounts()
+    }
+
+    /// Brings the security rows on screen: the Accounts category on iPad; iPhone lists them in Settings.
+    func openSecurity() {
+        if listsCategories {
+            category(L10n.Settings.sectionAccounts).tap()
         }
     }
 

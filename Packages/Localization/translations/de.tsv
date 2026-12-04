@@ -442,6 +442,8 @@ settings.clearCacheMessage	Dies leert die zwischengespeicherten Vorschauen, Mini
 settings.signOutAlertTitle	Abmelden?
 settings.signOutMessage	Du musst dich erneut anmelden, um auf deine Dateien zuzugreifen.
 settings.signOutButton	Abmelden
+settings.switchAccountButton	Wechseln
+settings.signOutOfAccount	%@ abmelden
 settings.signingOut	Wird abgemeldet…
 settings.dateFormatNavigationTitle	Datumsformat
 settings.dateFormatShowTime	Uhrzeit anzeigen

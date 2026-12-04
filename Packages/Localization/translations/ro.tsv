@@ -455,6 +455,8 @@ settings.clearCacheMessage	Aceasta golește previzualizările, miniaturile și l
 settings.signOutAlertTitle	Te deconectezi?
 settings.signOutMessage	Va trebui să te conectezi din nou pentru a-ți accesa fișierele.
 settings.signOutButton	Deconectează-te
+settings.switchAccountButton	Schimbă
+settings.signOutOfAccount	Deconectează %@
 settings.signingOut	Se deconectează…
 settings.dateFormatNavigationTitle	Format dată
 settings.dateFormatShowTime	Afișează ora

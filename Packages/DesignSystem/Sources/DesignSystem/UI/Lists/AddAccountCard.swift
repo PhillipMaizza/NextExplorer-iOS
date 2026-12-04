@@ -44,12 +44,18 @@ public extension View {
     }
 }
 
-struct AddAccountCard: View {
+public struct AddAccountCard: View {
     let servers: [AccountServer]
     let onClose: () -> Void
     let add: (URL?) -> Void
 
-    var body: some View {
+    public init(servers: [AccountServer], onClose: @escaping () -> Void, add: @escaping (URL?) -> Void) {
+        self.servers = servers
+        self.onClose = onClose
+        self.add = add
+    }
+
+    public var body: some View {
         let choices = AddAccountChoice.all(servers)
         DSDynamicHeightSheet {
             VStack(spacing: .space16) {

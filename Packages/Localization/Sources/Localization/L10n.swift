@@ -1065,10 +1065,12 @@ public enum L10n {
         public static var signOutAlertTitle: String { tr("settings.signOutAlertTitle") }  // "Sign Out?"
         public static var signOutButton: String { tr("settings.signOutButton") }  // "Sign Out"
         public static var signOutMessage: String { tr("settings.signOutMessage") }
+        public static func signOutOfAccount(_ a0: CVarArg) -> String { tr("settings.signOutOfAccount", a0) }
         public static var signingOut: String { tr("settings.signingOut") }  // "Signing Out…"
         public static var storageFootnote: String { tr("settings.storageFootnote") }
         public static var storageFootnoteDevice: String { tr("settings.storageFootnoteDevice") }
         public static var storageFootnoteMac: String { tr("settings.storageFootnoteMac") }
+        public static var switchAccountButton: String { tr("settings.switchAccountButton") }  // "Switch"
         public static var toggleHaptics: String { tr("settings.toggleHaptics") }  // "Haptics"
         public static var toggleKeepClipboard: String { tr("settings.toggleKeepClipboard") }  // "Keep Items After Paste"
         public static var toggleKeepClipboardSubtitle: String { tr("settings.toggleKeepClipboardSubtitle") }

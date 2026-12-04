@@ -646,6 +646,8 @@ settings.clearCacheMessage	פעולה זו מנקה תצוגות מקדימות,
 settings.signOutAlertTitle	להתנתק?
 settings.signOutMessage	תצטרכו להתחבר שוב כדי לגשת לקבצים. תצוגות מקדימות, תמונות ממוזערות ורשימות תיקיות שמורות במכשיר זה יימחקו.
 settings.signOutButton	התנתקות
+settings.switchAccountButton	החלפה
+settings.signOutOfAccount	התנתקות מ־%@
 settings.signingOut	מתנתק…
 settings.sectionAccounts	חשבונות
 settings.addAccount	הוספת חשבון

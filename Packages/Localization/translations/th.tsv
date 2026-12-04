@@ -620,6 +620,8 @@ settings.clearCacheMessage	การดำเนินการนี้จะ�
 settings.signOutAlertTitle	ออกจากระบบหรือไม่
 settings.signOutMessage	คุณจะต้องเข้าสู่ระบบอีกครั้งเพื่อเข้าถึงไฟล์ของคุณ ตัวอย่าง ภาพขนาดย่อ และรายการโฟลเดอร์ที่บันทึกไว้ในอุปกรณ์เครื่องนี้จะถูกล้าง
 settings.signOutButton	ออกจากระบบ
+settings.switchAccountButton	สลับ
+settings.signOutOfAccount	ออกจากระบบ %@
 settings.signingOut	กำลังออกจากระบบ…
 settings.sectionAccounts	บัญชี
 settings.addAccount	เพิ่มบัญชี

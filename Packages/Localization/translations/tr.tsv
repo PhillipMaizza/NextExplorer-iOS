@@ -633,6 +633,8 @@ settings.clearCacheMessage	Bu işlem, bu hesabın çevrimdışı kullanılan ön
 settings.signOutAlertTitle	Oturum Kapatılsın mı?
 settings.signOutMessage	Dosyalarınıza erişmek için yeniden oturum açmanız gerekir. Bu cihazdaki önbelleğe alınmış önizlemeler, küçük resimler ve kayıtlı klasör listeleri temizlenir.
 settings.signOutButton	Oturumu Kapat
+settings.switchAccountButton	Değiştir
+settings.signOutOfAccount	%@ oturumunu kapat
 settings.signingOut	Oturum Kapatılıyor…
 settings.sectionAccounts	Hesaplar
 settings.addAccount	Hesap Ekle

@@ -441,6 +441,8 @@ settings.clearCacheMessage	Esto borra las vistas previas, miniaturas y listados 
 settings.signOutAlertTitle	¿Cerrar sesión?
 settings.signOutMessage	Deberás iniciar sesión de nuevo para acceder a tus archivos.
 settings.signOutButton	Cerrar sesión
+settings.switchAccountButton	Cambiar
+settings.signOutOfAccount	Cerrar sesión de %@
 settings.signingOut	Cerrando sesión…
 settings.dateFormatNavigationTitle	Formato de fecha
 settings.dateFormatShowTime	Mostrar hora

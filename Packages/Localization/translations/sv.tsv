@@ -442,6 +442,8 @@ settings.clearCacheMessage	Detta rensar det här kontots cachade förhandsvisnin
 settings.signOutAlertTitle	Logga ut?
 settings.signOutMessage	Du måste logga in igen för att komma åt dina filer.
 settings.signOutButton	Logga ut
+settings.switchAccountButton	Byt
+settings.signOutOfAccount	Logga ut %@
 settings.signingOut	Loggar ut…
 settings.dateFormatNavigationTitle	Datumformat
 settings.dateFormatShowTime	Visa tid

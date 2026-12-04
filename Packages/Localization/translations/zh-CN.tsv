@@ -429,6 +429,8 @@ settings.clearCacheMessage	这会清除此账户用于离线的缓存预览、�
 settings.signOutAlertTitle	退出登录？
 settings.signOutMessage	您需要重新登录才能访问您的文件。
 settings.signOutButton	退出登录
+settings.switchAccountButton	切换
+settings.signOutOfAccount	退出 %@
 settings.signingOut	正在退出登录…
 settings.dateFormatNavigationTitle	日期格式
 settings.dateFormatShowTime	显示时间

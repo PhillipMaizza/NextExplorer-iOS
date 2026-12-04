@@ -468,6 +468,8 @@ settings.clearCacheMessage	Это очистит кешированные пре
 settings.signOutAlertTitle	Выйти?
 settings.signOutMessage	Чтобы получить доступ к файлам, нужно снова войти.
 settings.signOutButton	Выйти
+settings.switchAccountButton	Сменить
+settings.signOutOfAccount	Выйти из %@
 settings.signingOut	Выход…
 settings.dateFormatNavigationTitle	Формат даты
 settings.dateFormatShowTime	Показывать время
