@@ -36,6 +36,7 @@ struct SettingsAccountsSection: View {
                     ) {
                         cardContent
                     }
+                signOutRow
             } header: {
                 SettingsSectionHeader(L10n.Settings.sectionAccounts)
             }
@@ -43,24 +44,30 @@ struct SettingsAccountsSection: View {
         }
     }
 
-    @ViewBuilder
     private var cardContent: some View {
-        if card == .addAccount {
-            AddAccountCard(servers: store.accountRows.servers) {
-                card = .hidden
-            } add: { serverURL in
-                card = .picked(.server(serverURL))
-            }
-        } else {
-            SwitchAccountCard(
-                accounts: store.accountRows,
-                activeName: store.activeAccount.displayName,
-                isSigningOut: store.isSigningOut,
-                onClose: { card = .hidden },
-                pick: { card = .picked($0) },
-                onAddAccount: { card = .addAccount }
-            )
+        SwitchAccountCard(
+            accounts: store.accountRows,
+            activeName: store.activeAccount.displayName,
+            isSigningOut: store.isSigningOut,
+            isAddingAccount: card == .addAccount,
+            onClose: { card = .hidden },
+            pick: { card = .picked($0) },
+            onAddAccount: { card = .addAccount },
+            onBack: { card = .switcher }
+        )
+    }
+
+    private var signOutRow: some View {
+        DSNavigationRow(
+            title: store.isSigningOut ? L10n.Settings.signingOut : L10n.Settings.signOutButton,
+            icon: IconKit.signOut,
+            accessory: .none,
+            role: .destructive,
+            isLoading: store.isSigningOut
+        ) {
+            store.send(.signOutButtonTapped)
         }
+        .animation(DSMotion.quickFade, value: store.isSigningOut)
     }
 
     private func finishPick() {

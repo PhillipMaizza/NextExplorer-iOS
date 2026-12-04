@@ -30,43 +30,78 @@ struct SwitchAccountCard: View {
     let accounts: [AccountSummary]
     let activeName: String
     let isSigningOut: Bool
+    let isAddingAccount: Bool
     let onClose: () -> Void
     let pick: (AccountCardPhase.Pick) -> Void
     let onAddAccount: () -> Void
+    let onBack: () -> Void
 
     var body: some View {
         DSDynamicHeightSheet {
-            VStack(spacing: .space16) {
-                DSSheetHeader(
-                    icon: IconKit.account,
-                    title: L10n.MacSettings.switchAccountHeader,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onClose: onClose
-                )
-                VStack(spacing: .zero) {
-                    ForEach(accounts) { account in
-                        row(account)
-                        Divider()
-                    }
-                    CardActionRow(
-                        icon: IconKit.plus,
-                        title: L10n.Settings.addAccount,
-                        tint: .accentText,
-                        action: onAddAccount
-                    )
+            ZStack(alignment: .top) {
+                if isAddingAccount {
+                    addPage
+                        .transition(.move(edge: .trailing).combined(with: .opacity))
+                } else {
+                    switchPage
+                        .transition(.move(edge: .leading).combined(with: .opacity))
                 }
-                .dsCard(padding: .zero)
-                CardActionRow(
-                    icon: IconKit.signOut,
-                    title: L10n.Settings.signOutOfAccount(activeName),
-                    tint: .negativeText
-                ) {
-                    pick(.signOut)
-                }
-                .dsCard(padding: .zero)
             }
             .padding(.space24)
+            .clipShape(Rectangle())
+            .animation(DSMotion.pageTransition, value: isAddingAccount)
             .disabled(isSigningOut)
+        }
+    }
+
+    private var switchPage: some View {
+        VStack(spacing: .space16) {
+            DSSheetHeader(
+                icon: IconKit.account,
+                title: L10n.MacSettings.switchAccountHeader,
+                tint: .primaryDS,
+                closeAccessibilityLabel: L10n.Common.close,
+                onClose: onClose
+            )
+            VStack(spacing: .zero) {
+                ForEach(accounts) { account in
+                    row(account)
+                    Divider()
+                }
+                CardActionRow(
+                    title: L10n.Settings.addAccount,
+                    tint: .primaryDS,
+                    weight: .regular,
+                    showsChevron: true,
+                    action: onAddAccount
+                ) {
+                    AddAccountRing(size: Metrics.avatarSize)
+                }
+            }
+            .dsCard(padding: .zero)
+            CardActionRow(
+                title: L10n.Settings.signOutOfAccount(activeName),
+                tint: .negativeText,
+                action: { pick(.signOut) }
+            ) {
+                IconKit.signOut
+                    .iconFrame(.iconSmall)
+                    .accessibilityHidden(true)
+            }
+            .dsCard(padding: .zero)
+        }
+    }
+
+    private var addPage: some View {
+        VStack(spacing: .space16) {
+            DSSheetHeader(
+                icon: IconKit.plus,
+                title: L10n.Settings.addAccount,
+                closeAccessibilityLabel: L10n.Common.close,
+                back: DSSheetHeader.Back(accessibilityLabel: L10n.Common.back, action: onBack),
+                onClose: onClose
+            )
+            AddAccountChoiceCard(servers: accounts.servers) { pick(.server($0)) }
         }
     }
 
@@ -82,6 +117,7 @@ struct SwitchAccountCard: View {
                 ActiveAccountCheck(isShown: account.isActive)
             }
             .padding(.horizontal, .space16)
+            .padding(.vertical, .space12)
             .frame(minHeight: Metrics.rowHeight)
             .contentShape(Rectangle())
         }
@@ -105,23 +141,29 @@ struct SwitchAccountCard: View {
     }
 }
 
-private struct CardActionRow: View {
-    let icon: Image
+private struct CardActionRow<Leading: View>: View {
     let title: String
     let tint: Color
+    var weight = Typography.Trait.semibold
+    var showsChevron = false
     let action: () -> Void
+    @ViewBuilder let leading: () -> Leading
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: .space12) {
-                icon
-                    .iconFrame(.iconSmall)
+                leading()
                     .frame(width: Metrics.avatarSize)
-                    .accessibilityHidden(true)
                 Text(title)
-                    .type(.body2(.semibold))
+                    .type(.body2(weight))
                     .lineLimit(1)
                 Spacer(minLength: .zero)
+                if showsChevron {
+                    IconKit.chevronRight
+                        .iconFrame(.iconXSmall)
+                        .foregroundStyle(Color.secondaryDS)
+                        .accessibilityHidden(true)
+                }
             }
             .foregroundStyle(tint)
             .padding(.horizontal, .space16)
@@ -141,8 +183,10 @@ private struct CardActionRow: View {
         ],
         activeName: "Jane Doe",
         isSigningOut: false,
+        isAddingAccount: false,
         onClose: {},
         pick: { _ in },
-        onAddAccount: {}
+        onAddAccount: {},
+        onBack: {}
     )
 }

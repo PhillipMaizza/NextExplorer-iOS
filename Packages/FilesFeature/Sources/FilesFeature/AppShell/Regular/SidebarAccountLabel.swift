@@ -6,6 +6,7 @@ private enum Metrics {
     static let avatarSize: CGFloat = .size32
     static let chevronSize: CGFloat = .iconSmall
     static let railAvatarSize: CGFloat = .size36
+    static let serverMinimumScale: CGFloat = 0.65
 }
 
 struct SidebarAccountLabel: View {
@@ -40,6 +41,7 @@ struct SidebarAccountLabel: View {
                         .type(.body3(.regular))
                         .foregroundStyle(Color.macChromeSecondary)
                         .lineLimit(1)
+                        .minimumScaleFactor(Metrics.serverMinimumScale)
                         .truncationMode(.middle)
                 }
             }

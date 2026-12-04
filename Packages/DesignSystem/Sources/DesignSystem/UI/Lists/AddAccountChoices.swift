@@ -3,6 +3,7 @@ import Localization
 import SwiftUI
 
 public struct AddAccountChoiceLabel: View {
+    private static let titleMinimumScale: CGFloat = 0.75
     let choice: AddAccountChoice
     let tileSize: CGFloat
 
@@ -24,6 +25,7 @@ public struct AddAccountChoiceLabel: View {
                     .type(.body2(.semibold))
                     .foregroundStyle(Color.primaryDS)
                     .lineLimit(1)
+                    .minimumScaleFactor(Self.titleMinimumScale)
                     .truncationMode(.middle)
                 Text(choice.detail)
                     .type(.body3(.regular))

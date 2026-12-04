@@ -21,6 +21,7 @@ struct MacSecuritySection: View {
             if store.shouldShowTwoFactorRow {
                 FormRow(L10n.TwoFactor.navigationTitle) {
                     actionButton(L10n.TwoFactor.manageButton) { store.send(.twoFactorButtonTapped) }
+                        .accessibilityIdentifier(AccessibilityIdentifiers.Settings.twoFactorRow)
                 }
             }
             FormRow {

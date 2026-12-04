@@ -44,39 +44,48 @@ public extension View {
     }
 }
 
-public struct AddAccountCard: View {
+struct AddAccountCard: View {
     let servers: [AccountServer]
     let onClose: () -> Void
     let add: (URL?) -> Void
 
-    public init(servers: [AccountServer], onClose: @escaping () -> Void, add: @escaping (URL?) -> Void) {
-        self.servers = servers
-        self.onClose = onClose
-        self.add = add
-    }
-
-    public var body: some View {
-        let choices = AddAccountChoice.all(servers)
+    var body: some View {
         DSDynamicHeightSheet {
             VStack(spacing: .space16) {
                 DSSheetHeader(
                     icon: IconKit.plus,
                     title: L10n.Settings.addAccount,
+                    tint: .primaryDS,
                     closeAccessibilityLabel: L10n.Common.close,
                     onClose: onClose
                 )
-                VStack(spacing: .zero) {
-                    ForEach(choices) { choice in
-                        if choice != choices.first {
-                            Divider()
-                        }
-                        row(choice)
-                    }
-                }
-                .dsCard(padding: .zero)
+                AddAccountChoiceCard(servers: servers, add: add)
             }
             .padding(.space24)
         }
+    }
+}
+
+public struct AddAccountChoiceCard: View {
+    let servers: [AccountServer]
+    let add: (URL?) -> Void
+
+    public init(servers: [AccountServer], add: @escaping (URL?) -> Void) {
+        self.servers = servers
+        self.add = add
+    }
+
+    public var body: some View {
+        let choices = AddAccountChoice.all(servers)
+        VStack(spacing: .zero) {
+            ForEach(choices) { choice in
+                if choice != choices.first {
+                    Divider()
+                }
+                row(choice)
+            }
+        }
+        .dsCard(padding: .zero)
     }
 
     private func row(_ choice: AddAccountChoice) -> some View {

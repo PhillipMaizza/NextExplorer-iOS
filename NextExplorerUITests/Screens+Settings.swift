@@ -152,7 +152,7 @@ struct SettingsScreen {
     }
 
     var signOutButton: XCUIElement {
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", L10n.Settings.signOutButton)).firstMatch
+        app.buttons[L10n.Settings.signOutButton].firstMatch
     }
 
     /// Settings is on screen: its General row, on every layout.
@@ -202,7 +202,9 @@ struct SettingsScreen {
     }
 
     func revealSignOut() {
-        openAccounts()
+        if keepsAccountsInSidebar {
+            openAccounts()
+        }
     }
 
     /// Brings the security rows on screen: the Accounts category on iPad; iPhone lists them in Settings.

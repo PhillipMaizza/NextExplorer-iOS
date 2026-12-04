@@ -25,14 +25,27 @@ public struct DSSheetHeader: View {
     private let tint: Color
     private let closeAccessibilityLabel: String
     private let onClose: () -> Void
+    private let back: Back?
+
+    public struct Back {
+        let accessibilityLabel: String
+        let action: () -> Void
+
+        public init(accessibilityLabel: String, action: @escaping () -> Void) {
+            self.accessibilityLabel = accessibilityLabel
+            self.action = action
+        }
+    }
 
     public init(
         icon: Image,
         title: String? = nil,
         tint: Color = .accent,
         closeAccessibilityLabel: String = "Close",
+        back: Back? = nil,
         onClose: @escaping () -> Void
     ) {
+        self.back = back
         self.icon = icon
         self.title = title
         self.tint = tint
@@ -43,26 +56,19 @@ public struct DSSheetHeader: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: Constants.rowToTitleSpacing) {
             HStack(spacing: Constants.rowSpacing) {
-                icon
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(tint)
-                    .frame(width: Constants.iconSize, height: Constants.iconSize)
+                if let back {
+                    circleButton(IconKit.back, label: back.accessibilityLabel, action: back.action)
+                } else {
+                    icon
+                        .resizable()
+                        .scaledToFit()
+                        .foregroundStyle(tint)
+                        .frame(width: Constants.iconSize, height: Constants.iconSize)
+                }
 
                 Spacer(minLength: Constants.rowSpacing)
 
-                Button(action: onClose) {
-                    IconKit.close
-                        .resizable()
-                        .scaledToFit()
-                        .foregroundStyle(Color.primaryDS)
-                        .frame(width: Constants.closeIconSize, height: Constants.closeIconSize)
-                        .padding(Constants.closeButtonPadding)
-                        .background(Circle().fill(Color.backgroundSecondary))
-                        .dsMinimumHitTarget()
-                }
-                .buttonStyle(DSPressableButtonStyle())
-                .accessibilityLabel(closeAccessibilityLabel)
+                circleButton(IconKit.close, label: closeAccessibilityLabel, action: onClose)
             }
 
             if let title {
@@ -72,6 +78,21 @@ public struct DSSheetHeader: View {
                     .lineLimit(Constants.titleLineLimit)
             }
         }
+    }
+
+    private func circleButton(_ glyph: Image, label: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            glyph
+                .resizable()
+                .scaledToFit()
+                .foregroundStyle(Color.primaryDS)
+                .frame(width: Constants.closeIconSize, height: Constants.closeIconSize)
+                .padding(Constants.closeButtonPadding)
+                .background(Circle().fill(Color.backgroundSecondary))
+                .dsMinimumHitTarget()
+        }
+        .buttonStyle(DSPressableButtonStyle())
+        .accessibilityLabel(label)
     }
 }
 
@@ -86,6 +107,12 @@ public struct DSSheetHeader: View {
     }
     .padding(.space24)
     .background(Color.backgroundPrimary)
+}
+
+#Preview("Back") {
+    DSSheetHeader(icon: IconKit.plus, title: "Add Account", back: .init(accessibilityLabel: "Back") {}) {}
+        .padding(.space24)
+        .background(Color.backgroundPrimary)
 }
 
 #Preview("Icon only") {

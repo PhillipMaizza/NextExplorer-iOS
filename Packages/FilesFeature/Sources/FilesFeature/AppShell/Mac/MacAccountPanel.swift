@@ -7,7 +7,7 @@
 
     private enum Metrics {
         static let width: CGFloat = 320
-        static let fullBottomInset: CGFloat = 84
+        static let fullBottomInset: CGFloat = .size72
         static let railLeadingInset: CGFloat = SidebarRail.width - .space8
     }
 

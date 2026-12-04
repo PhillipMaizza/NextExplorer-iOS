@@ -20,7 +20,7 @@ public struct MacFormIconLabel: View {
                 .resizable()
                 .scaledToFit()
                 .macSquare(Constants.iconSize)
-                .foregroundStyle(Color.accent)
+                .foregroundStyle(Color.primaryDS)
                 .accessibilityHidden(true)
             Text(title)
         }

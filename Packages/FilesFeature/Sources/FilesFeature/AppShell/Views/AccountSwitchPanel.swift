@@ -8,14 +8,14 @@ private enum Metrics {
     static let rowRadius: CGFloat = .radiusSmall
     static let accountRowHeight: CGFloat = .size48
     static let rowAvatar: CGFloat = 28
-    static let addGlyph: CGFloat = .iconXSmall
-    static let footerIcon: CGFloat = .iconXSmall
     static let submenuGap: CGFloat = .space4
     static let footerMinimumScale: CGFloat = 0.8
     #if os(macOS)
-        static let footerHeight: CGFloat = 30
+        static let footerHeight: CGFloat = .size36
+        static let footerDividerHeight: CGFloat = .size20
     #else
-        static let footerHeight: CGFloat = .size40
+        static let footerHeight: CGFloat = .size44
+        static let footerDividerHeight: CGFloat = .size24
     #endif
 }
 
@@ -28,7 +28,36 @@ struct AccountSwitchPanel: View {
     @State private var addMenuPhase = DisclosureState.collapsed
 
     var body: some View {
-        VStack(alignment: .leading, spacing: .zero) {
+        content
+            .frame(width: width)
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(L10n.Settings.sectionAccounts)
+            .task { store.send(.signInStatusRequested) }
+    }
+
+    private var content: some View {
+        #if os(macOS)
+            mainPage
+                .padding(.space12)
+                .animation(DSMotion.quickFade, value: addMenuPhase)
+        #else
+            ZStack(alignment: .topLeading) {
+                if addMenuPhase.isExpanded {
+                    addPage
+                        .transition(.move(edge: .trailing).combined(with: .opacity))
+                } else {
+                    mainPage
+                        .transition(.move(edge: .leading).combined(with: .opacity))
+                }
+            }
+            .padding(.space12)
+            .clipShape(Rectangle())
+            .animation(DSMotion.pageTransition, value: addMenuPhase)
+        #endif
+    }
+
+    private var mainPage: some View {
+        VStack(alignment: .leading, spacing: .space4) {
             Group {
                 AccountPanelHeader(title: L10n.MacSettings.switchAccountHeader)
                 ForEach(store.accountRows) { account in
@@ -47,18 +76,11 @@ struct AccountSwitchPanel: View {
             }
             .onHoverEnter(collapseAddMenu)
         }
-        .padding(.space8)
-        .frame(width: width)
-        .animation(DSMotion.quickFade, value: addMenuPhase)
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(L10n.Settings.sectionAccounts)
-        .task { store.send(.signInStatusRequested) }
     }
 
-    @ViewBuilder
     private var addAccount: some View {
         #if os(macOS)
-            AccountAddRow(menu: addMenuPhase) { addMenuPhase = .expanded }
+            AccountAddRow(isShown: addMenuPhase.isExpanded) { addMenuPhase = .expanded }
                 .onHoverEnter { addMenuPhase = .expanded }
                 .overlay(alignment: .bottomLeading) {
                     if addMenuPhase.isExpanded {
@@ -66,19 +88,37 @@ struct AccountSwitchPanel: View {
                             .padding(.space8)
                             .frame(width: AddAccountChoiceList.panelWidth)
                             .background(AccountPanelSurface())
-                            .offset(x: width - .space8 + Metrics.submenuGap)
+                            .offset(x: width - .space12 + Metrics.submenuGap)
                             .transition(.opacity)
                     }
                 }
         #else
-            AccountAddRow(menu: addMenuPhase) { addMenuPhase = addMenuPhase.toggled }
-            if addMenuPhase.isExpanded {
-                addChoices
-                    .padding(.leading, Metrics.rowAvatar)
-                    .transition(.opacity)
-            }
+            AccountAddRow(isShown: false) { addMenuPhase = .expanded }
         #endif
     }
+
+    #if os(iOS)
+        private var addPage: some View {
+            VStack(alignment: .leading, spacing: .space4) {
+                Button { addMenuPhase = .collapsed } label: {
+                    HStack(spacing: .space8) {
+                        IconKit.back
+                            .iconFrame(.iconXSmall)
+                            .accessibilityHidden(true)
+                        Text(L10n.MacSettings.addAccount)
+                            .type(.body2(.semibold))
+                    }
+                    .foregroundStyle(Color.primaryDS)
+                    .padding(.horizontal, .space12)
+                    .frame(maxWidth: .infinity, minHeight: Metrics.footerHeight, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(L10n.Common.back)
+                addChoices
+            }
+        }
+    #endif
 
     private var addChoices: some View {
         #if os(macOS)
@@ -94,32 +134,28 @@ struct AccountSwitchPanel: View {
     }
 
     private var footer: some View {
-        HStack(spacing: .space8) {
+        HStack(spacing: .zero) {
             AccountFooterButton(
-                icon: IconKit.gearshape,
                 title: L10n.MacSettings.accountSettings,
                 tone: .neutral
             ) {
                 dismissThen(openAccountSettings)
             }
+            PanelDivider(axis: .vertical)
+                .frame(height: Metrics.footerDividerHeight)
             AccountFooterButton(
-                icon: IconKit.signOut,
                 title: L10n.Settings.signOutButton,
                 tone: .negative
             ) {
                 confirm(.signOutButtonTapped)
             }
         }
-        .padding(.top, .space4)
     }
 
     private var separator: some View {
-        Rectangle()
-            .fill(Color.macLine)
-            .frame(height: .borderWidthHairline)
+        PanelDivider(axis: .horizontal)
             .padding(.horizontal, .space4)
             .padding(.vertical, .space4)
-            .accessibilityHidden(true)
     }
 
     private func confirm(_ action: SettingsFeature.Action) {
@@ -150,47 +186,6 @@ struct AccountPanelSurface: View {
     }
 }
 
-struct AccountIdentity: View {
-    let account: AccountSummary
-    let avatarSize: CGFloat
-    var nameWeight = Typography.Trait.semibold
-
-    var body: some View {
-        HStack(spacing: .space12) {
-            AvatarView.person(account.displayName, size: avatarSize)
-            VStack(alignment: .leading, spacing: .space2) {
-                HStack(spacing: .space4) {
-                    Text(account.displayName)
-                        .type(.body2(nameWeight), style: .primaryOnSurface)
-                        .lineLimit(1)
-                    if account.isAdmin {
-                        DSChip.admin()
-                    }
-                }
-                if let server = account.serverSubtitle {
-                    Text(server)
-                        .type(.body3(.regular), style: .secondary)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-                }
-            }
-        }
-    }
-}
-
-struct ActiveAccountCheck: View {
-    let isShown: Bool
-
-    var body: some View {
-        if isShown {
-            IconKit.checkmark
-                .iconFrame(.iconXSmall)
-                .foregroundStyle(Color.accentText)
-                .accessibilityHidden(true)
-        }
-    }
-}
-
 private struct AccountSwitchRow: View {
     let account: AccountSummary
     let onSwitch: () -> Void
@@ -209,6 +204,7 @@ private struct AccountSwitchRow: View {
                 ActiveAccountCheck(isShown: account.isActive)
             }
             .padding(.horizontal, .space12)
+            .padding(.vertical, .space8)
             .frame(maxWidth: .infinity, minHeight: Metrics.accountRowHeight)
             .background(AccountRowFill(isShown: account.isActive || isHovered))
             .contentShape(Rectangle())
@@ -230,41 +226,30 @@ private struct AccountSwitchRow: View {
 }
 
 private struct AccountAddRow: View {
-    let menu: DisclosureState
+    let isShown: Bool
     let action: () -> Void
     @State private var isHovered = false
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: .space12) {
-                Circle()
-                    .strokeBorder(Color.macChromeTertiary, style: .addAccountRing)
-                    .frame(width: Metrics.rowAvatar, height: Metrics.rowAvatar)
-                    .overlay {
-                        IconKit.plus
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: Metrics.addGlyph, height: Metrics.addGlyph)
-                            .foregroundStyle(Color.secondaryDS)
-                    }
-                    .accessibilityHidden(true)
+                AddAccountRing(size: Metrics.rowAvatar)
                 Text(L10n.MacSettings.addAccount)
                     .type(.body2(.regular))
                     .foregroundStyle(Color.primaryDS)
                 Spacer(minLength: .zero)
-                menu.disclosureChevron
+                IconKit.chevronRight
                     .iconFrame(.iconXSmall)
                     .foregroundStyle(Color.secondaryDS)
                     .accessibilityHidden(true)
             }
             .padding(.horizontal, .space12)
             .frame(maxWidth: .infinity, minHeight: Metrics.accountRowHeight)
-            .background(AccountRowFill(isShown: menu.isExpanded || isHovered))
+            .background(AccountRowFill(isShown: isShown || isHovered))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .onHover { isHovered = $0 }
-        .accessibilityAddTraits(menu.accessibilityTraits)
     }
 }
 
@@ -275,36 +260,26 @@ private struct AccountFooterButton: View {
         var foreground: Color {
             self == .negative ? .negativeText : .primaryDS
         }
-
-        var fill: Color {
-            self == .negative ? Color.negative.opacity(.opacityWash) : .macRow
-        }
     }
 
-    let icon: Image
     let title: String
     let tone: Tone
     let action: () -> Void
+    @State private var isHovered = false
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: .space8) {
-                icon
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: Metrics.footerIcon, height: Metrics.footerIcon)
-                    .accessibilityHidden(true)
-                Text(title)
-                    .type(.body2(.semibold))
-                    .lineLimit(1)
-                    .minimumScaleFactor(Metrics.footerMinimumScale)
-            }
-            .foregroundStyle(tone.foreground)
-            .frame(maxWidth: .infinity, minHeight: Metrics.footerHeight)
-            .background(tone.fill, in: RoundedRectangle(cornerRadius: Metrics.rowRadius, style: .continuous))
-            .contentShape(Rectangle())
+            Text(title)
+                .type(.body2(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(Metrics.footerMinimumScale)
+                .foregroundStyle(tone.foreground)
+                .frame(maxWidth: .infinity, minHeight: Metrics.footerHeight)
+                .background(AccountRowFill(isShown: isHovered))
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .onHover { isHovered = $0 }
     }
 }
 
@@ -319,6 +294,24 @@ private struct AccountPanelHeader: View {
             .padding(.top, .space8)
             .padding(.bottom, .space4)
             .accessibilityAddTraits(.isHeader)
+    }
+}
+
+private struct PanelDivider: View {
+    let axis: Axis
+
+    var body: some View {
+        #if os(macOS)
+            Divider()
+        #else
+            Rectangle()
+                .fill(Color.macLine)
+                .frame(
+                    width: axis == .vertical ? .borderWidthHairline : nil,
+                    height: axis == .horizontal ? .borderWidthHairline : nil
+                )
+                .accessibilityHidden(true)
+        #endif
     }
 }
 
