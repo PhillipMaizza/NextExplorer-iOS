@@ -5,7 +5,13 @@ import SwiftUI
 private enum Metrics {
     static let ringDash: CGFloat = 3
     static let tileSize: CGFloat = .size32
-    static let rowHeight: CGFloat = .size48
+    #if os(iOS)
+        static let rowHeight: CGFloat = .size56
+        static let rowSpacing: CGFloat = .space4
+    #else
+        static let rowHeight: CGFloat = .size48
+        static let rowSpacing: CGFloat = .zero
+    #endif
     static let hoverOpacity: Double = 0.08
 }
 
@@ -37,7 +43,7 @@ public struct AddAccountChoiceList: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: .zero) {
+        VStack(alignment: .leading, spacing: Metrics.rowSpacing) {
             if showsHeader {
                 Text(L10n.MacSettings.addAccountOnHeader)
                     .type(.caption(.semibold))

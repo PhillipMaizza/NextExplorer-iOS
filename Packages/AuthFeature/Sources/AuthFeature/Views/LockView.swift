@@ -92,8 +92,7 @@ public struct LockView: View {
             LoginFormView(
                 store: loginStore,
                 shouldAutoFocus: true,
-                shouldFloodIntoApp: false,
-                hasStepsSidebar: false
+                presentation: .lock
             )
         }
     #endif

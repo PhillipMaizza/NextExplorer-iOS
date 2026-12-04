@@ -232,6 +232,7 @@ public struct DialogButtons<Leading: View>: View {
     let confirmTitle: String?
     var isConfirmEnabled = true
     var isWorking = false
+    var confirmIdentifier = ""
     /// `nil` hides Cancel, for a dialog whose only way out is its confirm button.
     var cancelTitle: String? = L10n.Common.cancel
     var secondaryTitle: String?
@@ -244,6 +245,7 @@ public struct DialogButtons<Leading: View>: View {
         confirmTitle: String?,
         isConfirmEnabled: Bool = true,
         isWorking: Bool = false,
+        confirmIdentifier: String = "",
         cancelTitle: String? = L10n.Common.cancel,
         secondaryTitle: String? = nil,
         onSecondary: @escaping () -> Void = {},
@@ -254,6 +256,7 @@ public struct DialogButtons<Leading: View>: View {
         self.confirmTitle = confirmTitle
         self.isConfirmEnabled = isConfirmEnabled
         self.isWorking = isWorking
+        self.confirmIdentifier = confirmIdentifier
         self.cancelTitle = cancelTitle
         self.secondaryTitle = secondaryTitle
         self.onSecondary = onSecondary
@@ -284,6 +287,7 @@ public struct DialogButtons<Leading: View>: View {
                     .buttonStyle(.macDS(.primary, size: Metrics.buttonSize))
                     .keyboardShortcut(.defaultAction)
                     .disabled(!isConfirmEnabled || isWorking)
+                    .accessibilityIdentifier(confirmIdentifier)
             }
         }
         .animation(DSMotion.quickFade, value: isWorking)
@@ -295,6 +299,7 @@ public extension DialogButtons where Leading == EmptyView {
         confirmTitle: String?,
         isConfirmEnabled: Bool = true,
         isWorking: Bool = false,
+        confirmIdentifier: String = "",
         cancelTitle: String? = L10n.Common.cancel,
         secondaryTitle: String? = nil,
         onSecondary: @escaping () -> Void = {},
@@ -305,6 +310,7 @@ public extension DialogButtons where Leading == EmptyView {
             confirmTitle: confirmTitle,
             isConfirmEnabled: isConfirmEnabled,
             isWorking: isWorking,
+            confirmIdentifier: confirmIdentifier,
             cancelTitle: cancelTitle,
             secondaryTitle: secondaryTitle,
             onSecondary: onSecondary,

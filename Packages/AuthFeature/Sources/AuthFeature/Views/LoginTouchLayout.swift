@@ -42,6 +42,7 @@
                 }
             }
             .environment(\.macInsetFill, .macSegment)
+            .environment(\.loginPageGlow, onClose == nil ? .accent : .none)
         }
 
         private var topBar: some View {
@@ -54,13 +55,12 @@
             } content: {
                 pages()
                     .macLoginColumn()
-                    .overlay(alignment: .topTrailing) { closeButton }
             }
         }
 
         private var band: some View {
             VStack(spacing: .zero) {
-                LoginStepBand(store: store, onClose: onClose)
+                LoginStepBand(store: store)
                 pages()
                     .macLoginColumn()
                     .macCard()
@@ -68,14 +68,6 @@
                 MacLoginFooterLinks(store: store)
                     .environment(\.loginFooterAxis, .horizontal)
                     .padding(.vertical, .space8)
-            }
-        }
-
-        @ViewBuilder
-        private var closeButton: some View {
-            if let onClose {
-                LoginCloseButton(action: onClose)
-                    .padding(.space12)
             }
         }
     }
@@ -89,13 +81,12 @@
         }
     }
 
-    #Preview("iPad, Add Account") {
+    #Preview("iPhone, Add Account") {
         LoginTouchLayout(
             store: Store(initialState: LoginFormFeature.State()) { LoginFormFeature() },
             onClose: {}
         ) {
             Color.macCard
         }
-        .environment(\.horizontalSizeClass, .regular)
     }
 #endif

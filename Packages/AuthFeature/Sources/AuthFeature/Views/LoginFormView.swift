@@ -18,11 +18,7 @@ public struct LoginFormView: View {
     /// `false` while the launch splash still covers the screen: auto focusing the host field
     /// then would slide the keyboard up over the splash.
     private let shouldAutoFocus: Bool
-    /// Whether a successful sign in floods the screen with accent into the app. Off where the
-    /// form is a dialog (the Mac Add Account sheet), which simply closes instead.
-    private let shouldFloodIntoApp: Bool
-    private let hasStepsSidebar: Bool
-    private let onClose: (() -> Void)?
+    private let presentation: LoginPresentation
     private let locked: LockedSignIn?
     /// Submit button's rect in this view's own space: the seed for the sign in circle that
     /// floods the screen with accent, scaling the button itself.
@@ -44,16 +40,12 @@ public struct LoginFormView: View {
     public init(
         store: StoreOf<LoginFormFeature>,
         shouldAutoFocus: Bool = true,
-        shouldFloodIntoApp: Bool = true,
-        hasStepsSidebar: Bool = true,
-        onClose: (() -> Void)? = nil,
+        presentation: LoginPresentation = .firstLaunch,
         locked: LockedSignIn? = nil
     ) {
         self.store = store
         self.shouldAutoFocus = shouldAutoFocus
-        self.shouldFloodIntoApp = shouldFloodIntoApp
-        self.hasStepsSidebar = hasStepsSidebar
-        self.onClose = onClose
+        self.presentation = presentation
         self.locked = locked
     }
 
@@ -61,11 +53,13 @@ public struct LoginFormView: View {
         ZStack {
             if let locked {
                 lockedPages(locked)
+            } else if presentation.dialogCancel(horizontalSizeClass) != nil {
+                pages.loginDialogSurface()
             } else {
                 #if os(macOS)
-                    MacLoginLayout(store: store, hasStepsSidebar: hasStepsSidebar) { pages }
+                    MacLoginLayout(store: store) { pages }
                 #else
-                    LoginTouchLayout(store: store, onClose: onClose) { pages }
+                    LoginTouchLayout(store: store, onClose: presentation.onClose) { pages }
                 #endif
             }
         }
@@ -131,7 +125,7 @@ public struct LoginFormView: View {
     }
 
     private var floodSeed: CGRect? {
-        guard shouldFloodIntoApp, !reduceMotion else { return nil }
+        guard presentation.shouldFloodIntoApp, !reduceMotion else { return nil }
         if store.submitPhase == .success, submitButtonRect != .zero {
             return submitButtonRect
         }
@@ -178,7 +172,8 @@ public struct LoginFormView: View {
                     shouldAutoFocus: shouldAutoFocus,
                     horizontalSizeClass: horizontalSizeClass,
                     shakeTrigger: shakeTrigger,
-                    displayedErrorMessage: displayedErrorMessage
+                    displayedErrorMessage: displayedErrorMessage,
+                    presentation: presentation
                 )
                 .transition(.asymmetric(
                     insertion: .move(edge: .leading).combined(with: .opacity),
@@ -194,7 +189,8 @@ public struct LoginFormView: View {
                     isPasswordFieldInvalid: invalidFields == .identifierAndPassword,
                     displayedErrorMessage: displayedErrorMessage,
                     submitButtonRect: $submitButtonRect,
-                    ssoButtonRect: $ssoButtonRect
+                    ssoButtonRect: $ssoButtonRect,
+                    presentation: presentation
                 )
                 .transition(.asymmetric(
                     insertion: .move(edge: .trailing).combined(with: .opacity),
@@ -205,7 +201,8 @@ public struct LoginFormView: View {
                     store: store,
                     horizontalSizeClass: horizontalSizeClass,
                     displayedErrorMessage: displayedErrorMessage,
-                    submitButtonRect: $submitButtonRect
+                    submitButtonRect: $submitButtonRect,
+                    presentation: presentation
                 )
                 .transition(.asymmetric(
                     insertion: .move(edge: .trailing).combined(with: .opacity),
@@ -306,6 +303,38 @@ public struct LoginFormView: View {
         } withDependencies: {
             $0.authClient = .previewValue
         }
+    )
+    .environment(\.horizontalSizeClass, .regular)
+}
+
+#Preview("Add Account dialog · Server") {
+    LoginFormView(
+        store: Store(initialState: LoginFormFeature.State(host: "other.example.com")) {
+            LoginFormFeature()
+        } withDependencies: {
+            $0.authClient = .previewValue
+        },
+        shouldAutoFocus: false,
+        presentation: .addAccount(onClose: {})
+    )
+    .environment(\.horizontalSizeClass, .regular)
+}
+
+#Preview("Add Account dialog · Log In") {
+    LoginFormView(
+        store: Store(
+            initialState: LoginFormFeature.State(
+                currentPage: .credentials,
+                connectionPhase: .success,
+                host: "other.example.com",
+                authStatus: AuthStatus(localEnabled: true, oidcEnabled: true)
+            )
+        ) {
+            LoginFormFeature()
+        } withDependencies: {
+            $0.authClient = .previewValue
+        },
+        presentation: .addAccount(onClose: {})
     )
     .environment(\.horizontalSizeClass, .regular)
 }

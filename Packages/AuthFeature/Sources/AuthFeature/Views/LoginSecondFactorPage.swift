@@ -14,6 +14,7 @@ struct LoginSecondFactorPage: View {
     /// grows out of this button's center, as it does from "Log In" on the password page.
     @Binding var submitButtonRect: CGRect
     var isEmbedded = false
+    var presentation = LoginPresentation.firstLaunch
     @FocusState private var isCodeFocused: Bool
 
     private enum Constants {
@@ -37,48 +38,27 @@ struct LoginSecondFactorPage: View {
     }
 
     var body: some View {
-        LoginPageScroll(isEmbedded: isEmbedded, horizontalSizeClass: horizontalSizeClass) {
-            VStack(alignment: .leading, spacing: Constants.spacing) {
+        LoginPageScroll(isEmbedded: isEmbedded || dialogCancel != nil, horizontalSizeClass: horizontalSizeClass) {
+            VStack(alignment: .leading, spacing: dialogCancel == nil ? Constants.spacing : FormSheetMetrics.spacing) {
                 heading
                 codeInput
-                #if os(macOS)
-                    verifyButton
+                if let dialogCancel {
                     codeModeButton
                     errorNote
-                #else
-                    errorNote
-                    verifyButton
-                    if horizontalSizeClass == .compact {
-                        if store.codeMode == .recovery {
-                            codeModeButton
-                                .transition(.opacity)
-                        }
-                        Spacer(minLength: .zero)
-                        if store.codeMode == .authenticator {
-                            DSInfoCard(
-                                title: L10n.Login.lostPhoneTitle,
-                                message: L10n.Login.lostPhoneMessage,
-                                icon: IconKit.key,
-                                actionTitle: L10n.Login.codeUseRecovery
-                            ) {
-                                store.send(.toggleCodeModeTapped)
-                            }
-                            .accessibilityIdentifier(AccessibilityIdentifiers.Login.codeModeButton)
-                            .transition(.opacity.combined(with: .move(edge: .bottom)))
-                        }
-                        if store.isSignInLogOffered {
-                            LoginDiagnosticsButton(diagnostics: store.diagnostics, isRow: true)
-                                .transition(.opacity.combined(with: .move(edge: .bottom)))
-                        }
-                    } else {
-                        codeModeButton
-                    }
-                #endif
+                    DialogButtons(
+                        confirmTitle: L10n.Login.codeSubmit,
+                        isConfirmEnabled: isSubmitEnabled,
+                        isWorking: store.submitPhase == .submitting,
+                        confirmIdentifier: AccessibilityIdentifiers.Login.codeSubmitButton,
+                        onCancel: dialogCancel,
+                        onConfirm: { store.send(.codeSubmitButtonTapped) }
+                    )
+                } else {
+                    pageControls
+                }
             }
             .frame(maxWidth: .infinity)
-            .padding(.horizontal, Constants.horizontalPadding)
-            .padding(.top, Constants.topPadding)
-            .padding(.bottom, Constants.bottomPadding)
+            .padding(dialogCancel == nil ? pageInsets : EdgeInsets())
             .animation(DSMotion.appear, value: store.codeMode)
             .animation(DSMotion.appear, value: store.isSignInLogOffered)
         }
@@ -100,7 +80,68 @@ struct LoginSecondFactorPage: View {
     }
 
     @ViewBuilder
+    private var pageControls: some View {
+        #if os(macOS)
+            verifyButton
+            codeModeButton
+            errorNote
+        #else
+            errorNote
+            verifyButton
+            if horizontalSizeClass == .compact {
+                if store.codeMode == .recovery {
+                    codeModeButton
+                        .transition(.opacity)
+                }
+                Spacer(minLength: .zero)
+                if store.codeMode == .authenticator {
+                    DSInfoCard(
+                        title: L10n.Login.lostPhoneTitle,
+                        message: L10n.Login.lostPhoneMessage,
+                        icon: IconKit.key,
+                        actionTitle: L10n.Login.codeUseRecovery
+                    ) {
+                        store.send(.toggleCodeModeTapped)
+                    }
+                    .accessibilityIdentifier(AccessibilityIdentifiers.Login.codeModeButton)
+                    .transition(.opacity.combined(with: .move(edge: .bottom)))
+                }
+                if store.isSignInLogOffered {
+                    LoginDiagnosticsButton(diagnostics: store.diagnostics, isRow: true)
+                        .transition(.opacity.combined(with: .move(edge: .bottom)))
+                }
+            } else {
+                codeModeButton
+            }
+        #endif
+    }
+
+    private var pageInsets: EdgeInsets {
+        EdgeInsets(
+            top: Constants.topPadding,
+            leading: Constants.horizontalPadding,
+            bottom: Constants.bottomPadding,
+            trailing: Constants.horizontalPadding
+        )
+    }
+
+    private var dialogCancel: (() -> Void)? {
+        isEmbedded ? nil : presentation.dialogCancel(horizontalSizeClass)
+    }
+
+    @ViewBuilder
     private var heading: some View {
+        if dialogCancel != nil {
+            DialogHeading(title: L10n.Login.codeTitle, message: nil)
+            serverHeading
+            intro
+        } else {
+            pageHeading
+        }
+    }
+
+    @ViewBuilder
+    private var pageHeading: some View {
         #if os(iOS)
             if horizontalSizeClass == .compact {
                 VStack(alignment: .leading, spacing: .space8) {
@@ -173,7 +214,8 @@ struct LoginSecondFactorPage: View {
                 length: LoginFormFeature.authenticatorCodeLength,
                 isInvalid: store.errorMessage != nil,
                 accessibilityLabel: L10n.Login.codeField,
-                accessibilityIdentifier: AccessibilityIdentifiers.Login.codeField
+                accessibilityIdentifier: AccessibilityIdentifiers.Login.codeField,
+                alignment: dialogCancel == nil ? DSCodeBoxes.platformAlignment : .center
             )
             .transition(.opacity)
         case .recovery:

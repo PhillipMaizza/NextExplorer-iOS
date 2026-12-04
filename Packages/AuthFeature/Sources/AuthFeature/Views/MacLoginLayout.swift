@@ -17,26 +17,13 @@ private enum Constants {
 #if os(macOS)
     struct MacLoginLayout<Pages: View>: View {
         let store: StoreOf<LoginFormFeature>
-        let hasStepsSidebar: Bool
         @ViewBuilder let pages: () -> Pages
 
         var body: some View {
-            if hasStepsSidebar {
-                MacLoginShell {
-                    MacLoginSidebar(store: store)
-                } content: {
-                    pages().macLoginColumn()
-                }
-            } else {
-                VStack(spacing: .zero) {
-                    pages().macLoginColumn()
-                    MacLoginFooterLinks(store: store)
-                        .padding(.horizontal, Constants.cardPadding)
-                        .padding(.bottom, .space16)
-                }
-                .background(Color.macCard.ignoresSafeArea())
-                .toolbar(removing: .title)
-                .toolbarBackground(.hidden, for: .windowToolbar)
+            MacLoginShell {
+                MacLoginSidebar(store: store)
+            } content: {
+                pages().macLoginColumn()
             }
         }
     }

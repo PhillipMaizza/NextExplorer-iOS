@@ -1,28 +1,56 @@
 import SwiftUI
 
-extension View {
+public extension View {
     func fittedSheetHeight() -> some View {
         modifier(FittedSheetHeight())
     }
 }
 
 private struct FittedSheetHeight: ViewModifier {
-    #if os(iOS)
-        @State private var size = CGSize.zero
-    #endif
+    @State private var size = CGSize.zero
 
     func body(content: Content) -> some View {
+        let measured = content
+            .fixedSize(horizontal: false, vertical: true)
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { size = $0 }
         #if os(iOS)
-            content
-                .fixedSize(horizontal: false, vertical: true)
-                .onGeometryChange(for: CGSize.self) { $0.size } action: { size = $0 }
-                .background(PreferredContentSize(size: size))
-                .frame(maxHeight: .infinity, alignment: .top)
+            ScrollView {
+                measured
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollDismissesKeyboard(.interactively)
+            .background(PreferredContentSize(size: size))
         #else
-            content
+            measured
+                .background(SheetWindowSize(size: size))
         #endif
     }
 }
+
+#if os(macOS)
+    private struct SheetWindowSize: NSViewRepresentable {
+        private static let resizeThreshold: CGFloat = 0.5
+
+        let size: CGSize
+
+        func makeNSView(context _: Context) -> NSView {
+            NSView()
+        }
+
+        func updateNSView(_ view: NSView, context _: Context) {
+            guard size != .zero else { return }
+            let size = size
+            DispatchQueue.main.async { [weak view] in
+                guard let window = view?.window, window.sheetParent != nil else { return }
+                let content = window.contentRect(forFrameRect: window.frame)
+                guard abs(content.height - size.height) > Self.resizeThreshold else { return }
+                var frame = window.frameRect(forContentRect: NSRect(origin: content.origin, size: size))
+                frame.origin.y = window.frame.maxY - frame.height
+                window.setFrame(frame, display: true, animate: true)
+            }
+        }
+    }
+#endif
 
 #if os(iOS)
     private struct PreferredContentSize: UIViewRepresentable {

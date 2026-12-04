@@ -25,10 +25,10 @@ struct LoginServerPage: View {
     let horizontalSizeClass: UserInterfaceSizeClass?
     let shakeTrigger: CGFloat
     let displayedErrorMessage: String?
+    var presentation = LoginPresentation.firstLaunch
 
     @FocusState private var isHostFocused: Bool
     @State private var presented: Presented?
-    @State private var hostFieldHeight: CGFloat = 0
     /// Only floors the centered content's `minHeight`.
     @State private var serverScrollHeight: CGFloat = 0
 
@@ -38,16 +38,85 @@ struct LoginServerPage: View {
     }
 
     var body: some View {
-        ScrollView {
-            page
-                .frame(minHeight: serverScrollHeight)
-                .frame(maxWidth: .infinity)
+        Group {
+            if let onCancel = presentation.dialogCancel(horizontalSizeClass) {
+                dialog(onCancel: onCancel)
+            } else {
+                ScrollView {
+                    page
+                        .frame(minHeight: serverScrollHeight)
+                        .frame(maxWidth: .infinity)
+                }
+                .onGeometryChange(for: CGFloat.self, of: \.size.height) { serverScrollHeight = $0 }
+                .scrollDismissesKeyboard(.immediately)
+                .background { LoginPageSurface() }
+            }
         }
-        .onGeometryChange(for: CGFloat.self, of: \.size.height) { serverScrollHeight = $0 }
-        .scrollDismissesKeyboard(.immediately)
-        .background { LoginPageSurface() }
         .animation(DSMotion.stateFade, value: store.host.isEmpty)
         .onAppear { LocalNetworkPrimer.prime() }
+    }
+
+    private func dialog(onCancel: @escaping () -> Void) -> some View {
+        VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
+            DialogHeading(title: L10n.Settings.addAccount, message: L10n.Login.serverSubtitle)
+            addressField
+            if store.scheme == .http {
+                DSNote(L10n.Login.plaintextWarning, kind: .warning)
+                    .transition(.opacity)
+            }
+            message
+            certificate
+            if canAddCertificate {
+                Button {
+                    isHostFocused = false
+                    store.send(.changeClientCertificateTapped)
+                } label: {
+                    Label { Text(L10n.Login.addClientCertificate) } icon: { IconKit.lock }
+                }
+                .buttonStyle(.macDS(.tertiary, size: .small))
+                .transition(.opacity)
+            }
+            DialogButtons(
+                confirmTitle: L10n.Login.continueButton,
+                isConfirmEnabled: !store.host.isEmpty,
+                isWorking: store.connectionPhase == .testing,
+                confirmIdentifier: AccessibilityIdentifiers.Login.testConnectionButton,
+                onCancel: onCancel,
+                onConfirm: submitTestConnection
+            ) {
+                Button {
+                    presented = .serverInfo
+                } label: {
+                    Label { Text(L10n.Login.serverInfoTitle) } icon: { IconKit.help }
+                }
+                .buttonStyle(.macDS(.tertiary, size: FormSheetMetrics.buttonSize))
+                .accessibilityHint(L10n.Login.serverInfoAccessibility)
+            }
+        }
+        .animation(DSMotion.stateFade, value: canAddCertificate)
+        .animation(DSMotion.stateFade, value: store.scheme)
+        .closesSchemeMenuOnTap($presented.isPresenting(.schemeMenu))
+        .dsSheet(isPresented: $presented.isPresenting(.serverInfo)) {
+            ServerInfoSheet(onClose: { presented = nil })
+        }
+    }
+
+    private var addressField: some View {
+        LoginServerAddressField(
+            store: store,
+            menuPlacement: presentation.dialogCancel(horizontalSizeClass) == nil ? .belowField : .popover,
+            isSchemeMenuOpen: $presented.isPresenting(.schemeMenu),
+            isFocused: isHostFocused,
+            isInvalid: errorKind == .error && displayedErrorMessage?.isEmpty == false,
+            shakeTrigger: shakeTrigger
+        ) {
+            hostTextField
+        }
+    }
+
+    private var canAddCertificate: Bool {
+        store.certificatePrompt == nil && store.certificateInUse == nil
+            && LoginFormFeature.normalizedURL(scheme: store.scheme, host: store.host) != nil
     }
 
     @ViewBuilder
@@ -67,37 +136,17 @@ struct LoginServerPage: View {
         private var phoneContent: some View {
             VStack(alignment: .leading, spacing: .space16) {
                 VStack(alignment: .leading, spacing: .space8) {
-                    Text(L10n.Login.serverQuestion)
-                        .type(.headline2)
-                        .accessibilityAddTraits(.isHeader)
+                    if !presentation.isAddAccount {
+                        Text(L10n.Login.serverQuestion)
+                            .type(.headline2)
+                            .accessibilityAddTraits(.isHeader)
+                    }
                     Text(L10n.Login.serverSubtitle)
                         .type(.body2(.regular), style: .secondary)
                 }
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.bottom, .space8)
-                VStack(alignment: .leading, spacing: .space8) {
-                    DSFieldLabel(L10n.Login.serverAddressLabel, uppercased: false)
-                        .accessibilityHidden(true)
-                    DSFieldContainer(
-                        label: L10n.Login.serverAddressLabel,
-                        shakeTrigger: shakeTrigger,
-                        isInvalid: errorKind == .error && displayedErrorMessage?.isEmpty == false,
-                        isFocused: isHostFocused
-                    ) {
-                        HStack(spacing: .space8) {
-                            LoginSchemeButton(store: store, isOpen: $presented.isPresenting(.schemeMenu))
-                            hostTextField
-                        }
-                    }
-                    .onGeometryChange(for: CGFloat.self, of: \.size.height) { hostFieldHeight = $0 }
-                    .overlay(alignment: .topLeading) {
-                        if presented == .schemeMenu {
-                            LoginSchemeMenu(store: store, isOpen: $presented.isPresenting(.schemeMenu))
-                                .offset(y: hostFieldHeight + .space4)
-                        }
-                    }
-                }
-                .zIndex(1)
+                addressField
                 if store.scheme == .http {
                     DSNote(L10n.Login.plaintextWarning, kind: .warning)
                         .transition(.opacity)
@@ -105,7 +154,8 @@ struct LoginServerPage: View {
                 message
                 certificate
                 testConnectionButton
-                    .hiddenWhileEmpty(store.host.isEmpty, scale: 1)
+                    .hiddenWhileEmpty(store.host.isEmpty && !presentation.isAddAccount, scale: 1)
+                    .disabled(store.host.isEmpty)
                 if canAddCertificate {
                     DSLinkRow(
                         L10n.Login.addClientCertificate,
@@ -127,25 +177,8 @@ struct LoginServerPage: View {
             .padding(.top, .space24)
             .padding(.bottom, .space16)
             .animation(DSMotion.stateFade, value: canAddCertificate)
-            .animation(DSMotion.pop, value: presented == .schemeMenu)
             .animation(DSMotion.stateFade, value: store.scheme)
-            .background {
-                if presented == .schemeMenu {
-                    Color.clear
-                        .contentShape(Rectangle())
-                        .onTapGesture { presented = nil }
-                }
-            }
-            .onChange(of: isHostFocused) { _, focused in
-                if focused, presented == .schemeMenu {
-                    presented = nil
-                }
-            }
-        }
-
-        private var canAddCertificate: Bool {
-            store.certificatePrompt == nil && store.certificateInUse == nil
-                && LoginFormFeature.normalizedURL(scheme: store.scheme, host: store.host) != nil
+            .closesSchemeMenuOnTap($presented.isPresenting(.schemeMenu))
         }
 
         private var serverInfoButton: some View {

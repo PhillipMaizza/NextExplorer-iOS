@@ -22,17 +22,10 @@ struct LoginStepList: View {
 
     struct LoginStepBand: View {
         let store: StoreOf<LoginFormFeature>
-        let onClose: (() -> Void)?
 
         var body: some View {
             VStack(alignment: .leading, spacing: .space16) {
-                HStack(alignment: .top, spacing: .zero) {
-                    brand
-                    Spacer(minLength: .space8)
-                    if let onClose {
-                        LoginCloseButton(action: onClose)
-                    }
-                }
+                brand
                 steps
             }
             .padding(.horizontal, .space32)
@@ -66,16 +59,7 @@ struct LoginStepList: View {
 
     #Preview("Band, Server") {
         LoginStepBand(
-            store: Store(initialState: LoginFormFeature.State()) { LoginFormFeature() },
-            onClose: nil
-        )
-        .background(Color.macChrome)
-    }
-
-    #Preview("Band, Add Account") {
-        LoginStepBand(
-            store: Store(initialState: LoginFormFeature.State()) { LoginFormFeature() },
-            onClose: {}
+            store: Store(initialState: LoginFormFeature.State()) { LoginFormFeature() }
         )
         .background(Color.macChrome)
     }
@@ -87,8 +71,7 @@ struct LoginStepList: View {
                 host: "nextexplorer.example.com"
             )) {
                 LoginFormFeature()
-            },
-            onClose: nil
+            }
         )
         .background(Color.macChrome)
         .environment(\.colorScheme, .dark)

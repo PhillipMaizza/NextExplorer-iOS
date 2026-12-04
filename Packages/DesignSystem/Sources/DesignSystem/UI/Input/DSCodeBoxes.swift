@@ -10,6 +10,7 @@ public struct DSCodeBoxes: View {
     private let isInvalid: Bool
     private let accessibilityLabel: String
     private let accessibilityIdentifier: String
+    private let alignment: Alignment
     @State private var isShown = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -19,7 +20,8 @@ public struct DSCodeBoxes: View {
         length: Int,
         isInvalid: Bool,
         accessibilityLabel: String,
-        accessibilityIdentifier: String
+        accessibilityIdentifier: String,
+        alignment: Alignment = DSCodeBoxes.platformAlignment
     ) {
         _code = code
         self.isFocused = isFocused
@@ -27,7 +29,14 @@ public struct DSCodeBoxes: View {
         self.isInvalid = isInvalid
         self.accessibilityLabel = accessibilityLabel
         self.accessibilityIdentifier = accessibilityIdentifier
+        self.alignment = alignment
     }
+
+    #if os(macOS)
+        public static let platformAlignment = Alignment.leading
+    #else
+        public static let platformAlignment = Alignment.center
+    #endif
 
     private enum Constants {
         static let boxWidth: CGFloat = .size48
@@ -38,7 +47,6 @@ public struct DSCodeBoxes: View {
         static let staggerStep: Double = 0.04
         static let hiddenScale: CGFloat = 0.85
         #if os(macOS)
-            static let alignment: Alignment = .leading
             static var boxFill: Color {
                 .macField
             }
@@ -47,7 +55,6 @@ public struct DSCodeBoxes: View {
                 .macLine
             }
         #else
-            static let alignment: Alignment = .center
             static var boxFill: Color {
                 .macField
             }
@@ -73,7 +80,7 @@ public struct DSCodeBoxes: View {
             }
         }
         .onAppear { isShown = true }
-        .frame(maxWidth: .infinity, alignment: Constants.alignment)
+        .frame(maxWidth: .infinity, alignment: alignment)
         // The hidden field is only as tall as one line of text, so a tap on the rest of a box
         // would miss it. The boxes take the tap themselves and hand focus to the field.
         .contentShape(Rectangle())

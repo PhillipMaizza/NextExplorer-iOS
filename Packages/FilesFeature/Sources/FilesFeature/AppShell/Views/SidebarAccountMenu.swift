@@ -6,7 +6,7 @@ import SwiftUI
 
 #if os(iOS)
     private enum Metrics {
-        static let width: CGFloat = 320
+        static let width: CGFloat = 360
         static let avatarSize: CGFloat = .size32
         static let rowSpacing: CGFloat = .space12
         static let rowPadding: CGFloat = .space8

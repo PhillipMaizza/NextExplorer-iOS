@@ -45,22 +45,25 @@ struct LoginCredentialsPage: View {
     @Binding var submitButtonRect: CGRect
     @Binding var ssoButtonRect: CGRect
     var locked: LockedSignIn?
+    var presentation = LoginPresentation.firstLaunch
 
     @FocusState private var focusedField: Field?
 
     var body: some View {
-        LoginPageScroll(isEmbedded: locked != nil, horizontalSizeClass: horizontalSizeClass) { form }
-            .task {
-                guard locked != nil, isLocalEnabled else { return }
-                try? await DSMotion.waitForStep(Constants.identifierAutoFocusDelay)
-                guard !Task.isCancelled else { return }
-                focusedField = .password
-            }
-            .animation(DSMotion.appear, value: store.isSignInLogOffered)
+        LoginPageScroll(isEmbedded: locked != nil || dialogCancel != nil, horizontalSizeClass: horizontalSizeClass) {
+            form
+        }
+        .task {
+            guard locked != nil, isLocalEnabled else { return }
+            try? await DSMotion.waitForStep(Constants.identifierAutoFocusDelay)
+            guard !Task.isCancelled else { return }
+            focusedField = .password
+        }
+        .animation(DSMotion.appear, value: store.isSignInLogOffered)
     }
 
     private var form: some View {
-        VStack(alignment: .leading, spacing: Constants.spacing) {
+        VStack(alignment: .leading, spacing: dialogCancel == nil ? Constants.spacing : FormSheetMetrics.spacing) {
             heading
             if let summary = store.certificateInUse {
                 LoginCertificateStatus(summary: summary) {
@@ -83,7 +86,7 @@ struct LoginCredentialsPage: View {
             if isSSOOnly, store.authStatus?.isOIDCEnabled == true {
                 DSNote(L10n.Login.ssoOnlyNote, kind: .info)
             }
-            if isLocalEnabled {
+            if isLocalEnabled, dialogCancel == nil {
                 continueButton
             }
             if store.authStatus?.isOIDCEnabled == true {
@@ -113,17 +116,41 @@ struct LoginCredentialsPage: View {
                     }
                 }
             #endif
+            if let dialogCancel {
+                DialogButtons(
+                    confirmTitle: isLocalEnabled ? L10n.Login.submit : nil,
+                    isConfirmEnabled: isSubmitLocalEnabled,
+                    isWorking: store.submitPhase == .submitting,
+                    confirmIdentifier: AccessibilityIdentifiers.Login.submitButton,
+                    onCancel: dialogCancel,
+                    onConfirm: { submit(.continueButtonTapped) }
+                )
+            }
         }
         .frame(maxWidth: .infinity)
-        .padding(.horizontal, Constants.horizontalPadding)
-        .padding(.top, Constants.topPadding)
-        .padding(.bottom, Constants.bottomPadding)
+        .padding(dialogCancel == nil ? pageInsets : EdgeInsets())
+    }
+
+    private var pageInsets: EdgeInsets {
+        EdgeInsets(
+            top: Constants.topPadding,
+            leading: Constants.horizontalPadding,
+            bottom: Constants.bottomPadding,
+            trailing: Constants.horizontalPadding
+        )
+    }
+
+    private var dialogCancel: (() -> Void)? {
+        locked == nil ? presentation.dialogCancel(horizontalSizeClass) : nil
     }
 
     @ViewBuilder
     private var heading: some View {
         if let locked {
             LockSignInHeader(locked: locked)
+        } else if dialogCancel != nil {
+            DialogHeading(title: L10n.Login.submit, message: nil)
+            serverHeading
         } else {
             standardHeading
         }
@@ -133,9 +160,11 @@ struct LoginCredentialsPage: View {
     private var standardHeading: some View {
         #if os(iOS)
             if horizontalSizeClass == .compact {
-                Text(L10n.Login.welcomeBack)
-                    .type(.headline2)
-                    .accessibilityAddTraits(.isHeader)
+                if !presentation.isAddAccount {
+                    Text(L10n.Login.welcomeBack)
+                        .type(.headline2)
+                        .accessibilityAddTraits(.isHeader)
+                }
                 LoginServerCard(branding: store.branding, host: store.host, serverURL: serverURL)
             } else {
                 serverHeading
@@ -157,7 +186,7 @@ struct LoginCredentialsPage: View {
 
     @ViewBuilder
     private func labeled(_ label: String, @ViewBuilder field: () -> some View) -> some View {
-        if horizontalSizeClass == .compact {
+        if isLabeled {
             VStack(alignment: .leading, spacing: .space8) {
                 DSFieldLabel(label, uppercased: false)
                     .accessibilityHidden(true)
@@ -174,6 +203,14 @@ struct LoginCredentialsPage: View {
             DSNote(errorMessage, kind: .error)
                 .transition(.opacity.combined(with: .move(edge: .top)))
         }
+    }
+
+    private var isLabeled: Bool {
+        #if os(iOS)
+            horizontalSizeClass == .compact || dialogCancel != nil
+        #else
+            false
+        #endif
     }
 
     private var isLocalEnabled: Bool {
@@ -336,42 +373,4 @@ struct LoginCredentialsPage: View {
         focusedField = nil
         LoginKeyboard.send(action, to: store, afterDismissing: wasFocused)
     }
-}
-
-@MainActor
-private func credentialsPreview(local: Bool, sso: Bool, error: String? = nil) -> some View {
-    LoginCredentialsPage(
-        store: Store(
-            initialState: LoginFormFeature.State(
-                currentPage: .credentials,
-                connectionPhase: .success,
-                host: "nextexplorer.example.com",
-                authStatus: AuthStatus(localEnabled: local, oidcEnabled: sso)
-            )
-        ) { LoginFormFeature() },
-        horizontalSizeClass: .compact,
-        identifierShakeTrigger: 0,
-        passwordShakeTrigger: 0,
-        isIdentifierFieldInvalid: error != nil,
-        isPasswordFieldInvalid: error != nil,
-        displayedErrorMessage: error,
-        submitButtonRect: .constant(.zero),
-        ssoButtonRect: .constant(.zero)
-    )
-}
-
-#Preview("Password") {
-    credentialsPreview(local: true, sso: false)
-}
-
-#Preview("Password and SSO") {
-    credentialsPreview(local: true, sso: true)
-}
-
-#Preview("SSO only") {
-    credentialsPreview(local: false, sso: true)
-}
-
-#Preview("Error") {
-    credentialsPreview(local: true, sso: false, error: L10n.Login.portHint)
 }
