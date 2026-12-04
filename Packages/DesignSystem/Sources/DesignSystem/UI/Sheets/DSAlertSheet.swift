@@ -37,6 +37,14 @@ public struct DSAlertSheet: View {
             self == .destructive ? .failure : .primary
         }
 
+        var neutralStyle: DSButtonStyle {
+            self == .destructive ? .destructiveOutline : .secondary
+        }
+
+        func dismissStyle(hasNeutralAction: Bool) -> DSButtonStyle {
+            self == .destructive || hasNeutralAction ? .ghost : .secondary
+        }
+
         var confirmShortcut: KeyboardShortcut? {
             self == .standard ? .defaultAction : nil
         }
@@ -114,12 +122,16 @@ public struct DSAlertSheet: View {
                         // As a system alert: Return takes the safe default, never a destructive action.
                         .keyboardShortcut(role.confirmShortcut)
                     if let neutralTitle, let onNeutral {
-                        DSButton(neutralTitle, style: .secondary, action: onNeutral)
+                        DSButton(neutralTitle, style: role.neutralStyle, action: onNeutral)
                             .disabled(isConfirmLoading)
                     }
-                    DSButton(dismissTitle, style: hasNeutralAction ? .ghost : .secondary, action: onDismiss)
-                        .keyboardShortcut(.cancelAction)
-                        .disabled(isConfirmLoading)
+                    DSButton(
+                        dismissTitle,
+                        style: role.dismissStyle(hasNeutralAction: hasNeutralAction),
+                        action: onDismiss
+                    )
+                    .keyboardShortcut(.cancelAction)
+                    .disabled(isConfirmLoading)
                 }
             }
         }

@@ -9,14 +9,18 @@ private enum Constants {
 extension DSButtonSize {
     var macHeight: ControlHeight {
         switch self {
-        case .large: .xLarge
-        case .medium: .medium
-        case .small: .small
+        case .large: .regular
+        case .medium: .small
+        case .small: .mini
         }
     }
 
     var macPadding: CGFloat {
-        self == .small ? .space12 : .space16
+        switch self {
+        case .large: CGFloat.space16
+        case .medium: CGFloat.space12
+        case .small: CGFloat.space8
+        }
     }
 
     var macTextType: Typography.TextType {
@@ -50,10 +54,14 @@ extension DSButtonStyle {
         case .outline: Self.destructive(isDestructive, else: tone.outlineColor ?? .macChromeText)
         case .secondary, .ghost: Self.destructive(isDestructive, else: .macChromeText)
         case .tertiary: Self.destructive(isDestructive, else: .accentText)
+        case .destructiveOutline, .destructiveText: .negativeText
         }
     }
 
     func macBorder(isDestructive: Bool, tone: ButtonTone) -> Color {
+        if self == .destructiveOutline {
+            return borderColor
+        }
         guard self == .outline else { return .clear }
         return Self.destructive(isDestructive, else: tone.outlineColor ?? .macChromeDisabled)
     }

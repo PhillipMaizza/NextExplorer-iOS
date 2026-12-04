@@ -37,7 +37,7 @@ public enum ControlHeight: CaseIterable, Sendable {
 
     public var points: CGFloat {
         switch self {
-        case .mini: 22
+        case .mini: 24
         case .small: 28
         case .regular: .size32
         case .medium: .size36

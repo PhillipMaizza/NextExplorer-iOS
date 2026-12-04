@@ -97,9 +97,9 @@ public struct AlertDialog<Accessory: View>: View {
                 .disabled(isConfirmDisabled)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Alert.confirm)
                 if let neutralTitle, let onNeutral {
-                    button(neutralTitle, style: .secondary, action: onNeutral)
+                    button(neutralTitle, style: role.neutralStyle, action: onNeutral)
                 }
-                button(cancelTitle, style: .secondary, action: onCancel)
+                button(cancelTitle, style: role.dismissStyle(hasNeutralAction: neutralTitle != nil), action: onCancel)
                     .keyboardShortcut(.cancelAction)
             }
             .disabled(isConfirmLoading)
@@ -115,6 +115,10 @@ public struct AlertDialog<Accessory: View>: View {
             .macSheetSurface()
             .presentationSizing(.fitted)
         #endif
+    }
+
+    private var role: DSAlertSheet.Role {
+        isDestructive ? .destructive : .standard
     }
 
     private func button(_ title: String, style: DSButtonStyle, action: @escaping () -> Void) -> some View {

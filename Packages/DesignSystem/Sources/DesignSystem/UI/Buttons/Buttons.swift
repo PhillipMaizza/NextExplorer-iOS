@@ -23,12 +23,14 @@ public enum DSButtonStyle: CaseIterable, Hashable, Sendable {
     /// distinct, high contrast brand element in both light and dark mode, rather than
     /// flipping to whichever color currently contrasts with the background.
     case inverted
+    case destructiveOutline
+    case destructiveText
 
     var backgroundColor: Color {
         switch self {
         case .primary: .accent
         case .secondary: .backgroundSecondary
-        case .tertiary, .ghost, .outline: .clear
+        case .tertiary, .ghost, .outline, .destructiveOutline, .destructiveText: .clear
         case .success: .positive
         case .failure: .negative
         case .inverted: Color(white: Constants.invertedFillWhite)
@@ -44,15 +46,20 @@ public enum DSButtonStyle: CaseIterable, Hashable, Sendable {
         case .secondary, .outline: .primaryDS
         case .ghost: .secondaryDS
         case .tertiary: .accentText
+        case .destructiveOutline, .destructiveText: .negativeText
         }
     }
 
     var borderColor: Color {
-        self == .secondary || self == .outline ? Self.hairline : .clear
+        switch self {
+        case .secondary, .outline: Self.hairline
+        case .destructiveOutline: Color.negative.opacity(Constants.destructiveBorderOpacity)
+        default: .clear
+        }
     }
 
     var borderLineWidth: CGFloat {
-        self == .secondary || self == .outline ? .borderWidthHairline : 0
+        [.secondary, .outline, .destructiveOutline].contains(self) ? .borderWidthHairline : 0
     }
 
     private static var hairline: Color {
@@ -71,15 +78,17 @@ public enum DSButtonSize: CaseIterable, Hashable, Sendable {
 
     var height: CGFloat {
         switch self {
-        case .large: .size56
-        case .medium: .size48
-        case .small: .size40
+        case .large: .size48
+        case .medium: .size44
+        case .small: .size36
         }
     }
 }
 
 private enum Constants {
+    static let minimumHitHeight: CGFloat = .size44
     static let loadingOpacity: Double = 0.7
+    static let destructiveBorderOpacity: Double = 0.5
     static let disabledOpacity: Double = .opacityDim
     /// Fixed dark charcoal fill for `.inverted`, deliberately not theme adaptive.
     static let invertedFillWhite: Double = 0.15
@@ -171,7 +180,8 @@ public struct DSButton: View {
                     lineWidth: style.borderLineWidth
                 )
             )
-            .contentShape(chromeShape)
+            .frame(minHeight: Constants.minimumHitHeight)
+            .contentShape(Rectangle())
         }
         .buttonStyle(DSPressableButtonStyle())
         .allowsHitTesting(isEnabled && !isLoading)
@@ -180,11 +190,7 @@ public struct DSButton: View {
     }
 
     private var chromeShape: AnyShape {
-        #if os(macOS)
-            AnyShape(Capsule())
-        #else
-            AnyShape(RoundedRectangle(cornerRadius: .radiusControl))
-        #endif
+        AnyShape(Capsule())
     }
 }
 
