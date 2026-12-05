@@ -55,53 +55,90 @@ struct LoginDiagnosticsSheet: View {
     }
 
     var body: some View {
-        DSDynamicHeightSheet(maxHeightFraction: Constants.maxHeightFraction) {
-            VStack(alignment: .leading, spacing: .space24) {
-                DSSheetHeader(
-                    icon: IconKit.document,
-                    title: L10n.Login.diagnosticsTitle,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onClose: onClose
-                )
-                Text(L10n.Login.diagnosticsIntro)
-                    .type(.body2(.regular), style: .secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+        #if os(macOS)
+            macBody
+        #else
+            iosBody
+        #endif
+    }
+
+    #if os(macOS)
+        private var macBody: some View {
+            VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
+                DialogHeading(title: L10n.Login.diagnosticsTitle, message: L10n.Login.diagnosticsIntro)
                 Text(verbatim: text)
                     .font(.system(.footnote, design: .monospaced))
                     .foregroundStyle(Color.primaryDS)
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .dsCard()
+                    .padding(.space12)
+                    .background(
+                        RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
+                            .fill(Color.backgroundPrimary)
+                    )
+                HStack(spacing: .space8) {
+                    Spacer()
+                    Button(L10n.Common.close, action: onClose)
+                        .buttonStyle(.macDS(.outline, size: FormSheetMetrics.buttonSize))
+                        .keyboardShortcut(.cancelAction)
+                    ShareLink(item: text) {
+                        Text(L10n.Common.share)
+                    }
+                    .buttonStyle(.macDS(.outline, size: FormSheetMetrics.buttonSize))
+                    Button(L10n.Common.copy) {
+                        PlatformPasteboard.copy(text)
+                    }
+                    .buttonStyle(.macDS(.primary, size: FormSheetMetrics.buttonSize))
+                    .keyboardShortcut(.defaultAction)
+                }
             }
-            .padding(.horizontal, .space24)
-            .padding(.vertical, .space24)
-        } footer: {
-            DSSheetFooter {
-                VStack(spacing: .space12) {
-                    copyButton
-                    shareButton
+            .padding(.space24)
+            .frame(width: Constants.macWidth)
+            .fittedSheetHeight()
+            .macSheetSurface()
+            .presentationSizing(.fitted)
+        }
+    #endif
+
+    #if os(iOS)
+        private var iosBody: some View {
+            DSDynamicHeightSheet(maxHeightFraction: Constants.maxHeightFraction) {
+                VStack(alignment: .leading, spacing: .space24) {
+                    DSSheetHeader(
+                        icon: IconKit.document,
+                        title: L10n.Login.diagnosticsTitle,
+                        closeAccessibilityLabel: L10n.Common.close,
+                        onClose: onClose
+                    )
+                    Text(L10n.Login.diagnosticsIntro)
+                        .type(.body2(.regular), style: .secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Text(verbatim: text)
+                        .font(.system(.footnote, design: .monospaced))
+                        .foregroundStyle(Color.primaryDS)
+                        .textSelection(.enabled)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .dsCard()
+                }
+                .padding(.horizontal, .space24)
+                .padding(.vertical, .space24)
+            } footer: {
+                DSSheetFooter {
+                    VStack(spacing: .space12) {
+                        DSButton(L10n.Common.copy, icon: IconKit.copy, style: .primary) {
+                            PlatformPasteboard.copy(text)
+                        }
+                        ShareLink(item: text) {
+                            Text(L10n.Common.share)
+                                .frame(maxWidth: .infinity, minHeight: .size48)
+                        }
+                        .buttonStyle(.macDS(.outline))
+                    }
                 }
             }
         }
-        #if os(macOS)
-        .frame(width: Constants.macWidth)
-        #endif
-    }
-
-    private var copyButton: some View {
-        DSButton(L10n.Common.copy, icon: IconKit.copy, style: .primary) {
-            PlatformPasteboard.copy(text)
-        }
-    }
-
-    private var shareButton: some View {
-        ShareLink(item: text) {
-            Text(L10n.Common.share)
-                .frame(maxWidth: .infinity, minHeight: .size48)
-        }
-        .buttonStyle(.macDS(.outline))
-    }
+    #endif
 }
 
 #if DEBUG

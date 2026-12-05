@@ -85,9 +85,7 @@ struct LoginCredentialsPage: View {
                     labeled(L10n.Login.identifierField) { identifierField }
                 }
                 labeled(L10n.Login.passwordField) { passwordField }
-                #if os(iOS)
-                    errorNote
-                #endif
+                errorNote
                 if store.scheme == .http {
                     DSNote(L10n.Login.plaintextWarning, kind: .warning)
                 }
@@ -114,9 +112,7 @@ struct LoginCredentialsPage: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            #if os(macOS)
-                errorNote
-            #else
+            #if os(iOS)
                 if horizontalSizeClass == .compact {
                     Spacer(minLength: .zero)
                     if store.isSignInLogOffered {

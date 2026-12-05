@@ -81,7 +81,7 @@ public extension View {
                         (isInvalid ? Color.negative : Color.accent).opacity(Constants.focusHaloOpacity),
                         lineWidth: Constants.focusHaloWidth
                     )
-                    .opacity(isFocused ? 1 : 0)
+                    .opacity(isFocused && !isInvalid ? 1 : 0)
             )
             .overlay(
                 Constants.shape.strokeBorder(
