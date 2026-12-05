@@ -44,7 +44,11 @@ public enum ButtonTone: CaseIterable, Sendable {
 
 extension DSButtonStyle {
     var macFill: Color {
-        self == .secondary ? .macButtonRaised : backgroundColor
+        #if os(iOS)
+            backgroundColor
+        #else
+            self == .secondary ? .macButtonRaised : backgroundColor
+        #endif
     }
 
     func macForeground(isDestructive: Bool, tone: ButtonTone) -> Color {
@@ -62,7 +66,11 @@ extension DSButtonStyle {
         if self == .destructiveOutline {
             return borderColor
         }
-        guard self == .outline else { return .clear }
+        #if os(iOS)
+            guard self == .outline || self == .secondary else { return .clear }
+        #else
+            guard self == .outline else { return .clear }
+        #endif
         return Self.destructive(isDestructive, else: tone.outlineColor ?? .macChromeDisabled)
     }
 
@@ -120,12 +128,16 @@ private struct RegularButtonBody<Label: View>: View {
             .padding(.horizontal, size.macPadding)
             .macMinHeight(size.macHeight)
             .background {
-                if style == .secondary {
+                #if os(macOS)
+                    if style == .secondary {
+                        ButtonShape.pill.fill(style.macFill)
+                            .elevation(.level1)
+                    } else {
+                        ButtonShape.pill.fill(style.macFill)
+                    }
+                #else
                     ButtonShape.pill.fill(style.macFill)
-                        .elevation(.level1)
-                } else {
-                    ButtonShape.pill.fill(style.macFill)
-                }
+                #endif
             }
             .overlay(
                 ButtonShape.pill.strokeBorder(

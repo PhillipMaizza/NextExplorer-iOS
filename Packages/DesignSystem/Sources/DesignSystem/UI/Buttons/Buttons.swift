@@ -29,7 +29,12 @@ public enum DSButtonStyle: CaseIterable, Hashable, Sendable {
     var backgroundColor: Color {
         switch self {
         case .primary: .accent
-        case .secondary: .backgroundSecondary
+        case .secondary:
+            #if os(iOS)
+                .clear
+            #else
+                .backgroundSecondary
+            #endif
         case .tertiary, .ghost, .outline, .destructiveOutline, .destructiveText: .clear
         case .success: .positive
         case .failure: .negative
@@ -53,13 +58,24 @@ public enum DSButtonStyle: CaseIterable, Hashable, Sendable {
     var borderColor: Color {
         switch self {
         case .outline: Self.hairline
+        #if os(iOS)
+            case .secondary: Self.hairline
+        #endif
         case .destructiveOutline: Color.negative.opacity(Constants.destructiveBorderOpacity)
         default: .clear
         }
     }
 
+    private static var outlined: Set<DSButtonStyle> {
+        #if os(iOS)
+            [.secondary, .outline, .destructiveOutline]
+        #else
+            [.outline, .destructiveOutline]
+        #endif
+    }
+
     var borderLineWidth: CGFloat {
-        [.outline, .destructiveOutline].contains(self) ? .borderWidthHairline : 0
+        Self.outlined.contains(self) ? .borderWidthHairline : 0
     }
 
     private static var hairline: Color {
