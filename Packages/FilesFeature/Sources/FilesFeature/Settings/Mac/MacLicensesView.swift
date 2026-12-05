@@ -12,7 +12,11 @@
     }
 
     struct MacLicensesView: View {
-        @State private var selection: OpenSourceLicense.ID? = OpenSourceLicense.all.first?.id
+        @State private var selection: OpenSourceLicense.ID?
+
+        init(selection: OpenSourceLicense.ID? = OpenSourceLicense.all.first?.id) {
+            _selection = State(initialValue: selection)
+        }
 
         private var selected: OpenSourceLicense? {
             OpenSourceLicense.all.first { $0.id == selection }
@@ -84,13 +88,14 @@
         }
     }
 
-    private struct MacLicensesSheet: View {
+    struct MacLicensesSheet: View {
+        var selection: OpenSourceLicense.ID? = OpenSourceLicense.all.first?.id
         let onClose: () -> Void
 
         var body: some View {
             VStack(alignment: .leading, spacing: .space16) {
                 Text(L10n.Licenses.navigationTitle).type(.headline4)
-                MacLicensesView()
+                MacLicensesView(selection: selection)
                 HStack {
                     Spacer(minLength: .zero)
                     Button(L10n.Common.close, action: onClose)
