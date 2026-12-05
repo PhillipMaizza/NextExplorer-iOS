@@ -52,14 +52,14 @@ public enum DSButtonStyle: CaseIterable, Hashable, Sendable {
 
     var borderColor: Color {
         switch self {
-        case .secondary, .outline: Self.hairline
+        case .outline: Self.hairline
         case .destructiveOutline: Color.negative.opacity(Constants.destructiveBorderOpacity)
         default: .clear
         }
     }
 
     var borderLineWidth: CGFloat {
-        [.secondary, .outline, .destructiveOutline].contains(self) ? .borderWidthHairline : 0
+        [.outline, .destructiveOutline].contains(self) ? .borderWidthHairline : 0
     }
 
     private static var hairline: Color {
