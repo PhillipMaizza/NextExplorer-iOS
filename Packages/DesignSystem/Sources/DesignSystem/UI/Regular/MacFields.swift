@@ -49,7 +49,7 @@ public struct MacSecureField: View {
                     .resizable()
                     .scaledToFit()
                     .foregroundStyle(Color.macChromeSecondary)
-                    .macSquare(ActionMenuMetrics.iconSize)
+                    .macSquare(.size20)
             }
             .buttonStyle(.borderless)
             .help(revealLabel)

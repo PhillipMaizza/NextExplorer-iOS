@@ -131,7 +131,7 @@ struct LoginServerPage: View {
 
     private var canAddCertificate: Bool {
         store.certificatePrompt == nil && store.certificateInUse == nil
-            && store.host.count > 1
+            && LoginFormFeature.normalizedURL(scheme: store.scheme, host: store.host) != nil
     }
 
     @ViewBuilder

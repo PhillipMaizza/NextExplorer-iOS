@@ -1,3 +1,4 @@
+import ClientCertificateFeature
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
@@ -6,15 +7,15 @@ import SwiftUI
 
 private enum Constants {
     #if os(macOS)
-        static let identifierPrompt = L10n.Login.identifierField
-        static let maskedPasswordPlaceholder = L10n.Login.passwordField
-        static let spacing: CGFloat = .space24
+        static let identifierPrompt = "user@domain.com"
+        static let maskedPasswordPlaceholder = "••••••••"
+        static let spacing: CGFloat = .space16
         static let horizontalPadding: CGFloat = .space16
         static let topPadding: CGFloat = .space32
         static let bottomPadding: CGFloat = .zero
     #else
         static let spacing: CGFloat = .space24
-        static let identifierPrompt = "name@company.com"
+        static let identifierPrompt = "user@domain.com"
         static let maskedPasswordPlaceholder = "••••••••"
         static let horizontalPadding: CGFloat = .space24
         static let topPadding: CGFloat = .space32
@@ -66,16 +67,24 @@ struct LoginCredentialsPage: View {
         VStack(alignment: .leading, spacing: dialogCancel == nil ? Constants.spacing : FormSheetMetrics.spacing) {
             heading
             if let summary = store.certificateInUse {
-                LoginCertificateStatus(summary: summary) {
-                    focusedField = nil
-                    store.send(.changeClientCertificateTapped)
-                }
+                #if os(iOS)
+                    if horizontalSizeClass == .compact {
+                        LoginCertificateStatus(summary: summary) {
+                            focusedField = nil
+                            store.send(.changeClientCertificateTapped)
+                        }
+                    } else {
+                        ClientCertificateExpiryWarning(summary: summary)
+                    }
+                #else
+                    ClientCertificateExpiryWarning(summary: summary)
+                #endif
             }
             if isLocalEnabled {
                 if locked == nil {
-                    labeled(L10n.Login.identifierField, isFilled: !store.identifier.isEmpty) { identifierField }
+                    labeled(L10n.Login.identifierField) { identifierField }
                 }
-                labeled(L10n.Login.passwordField, isFilled: !store.password.isEmpty) { passwordField }
+                labeled(L10n.Login.passwordField) { passwordField }
                 #if os(iOS)
                     errorNote
                 #endif
@@ -175,7 +184,12 @@ struct LoginCredentialsPage: View {
     }
 
     private var serverHeading: some View {
-        LoginServerHeading(branding: store.branding, host: store.host, serverURL: serverURL) {
+        LoginServerHeading(
+            branding: store.branding,
+            host: store.host,
+            serverURL: serverURL,
+            certificate: store.certificateInUse
+        ) {
             store.send(.backButtonTapped)
         }
     }
@@ -184,16 +198,12 @@ struct LoginCredentialsPage: View {
         LoginFormFeature.normalizedURL(scheme: store.scheme, host: store.host)
     }
 
-    private func labeled(_ label: String, isFilled: Bool, @ViewBuilder field: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: .space8) {
-            if isLabeled || isFilled {
-                DSFieldLabel(label, uppercased: false)
-                    .accessibilityHidden(true)
-                    .transition(.opacity.combined(with: .move(edge: .bottom)))
-            }
+    private func labeled(_ label: String, @ViewBuilder field: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: .space4) {
+            DSFieldLabel(label, uppercased: false)
+                .accessibilityHidden(true)
             field()
         }
-        .animation(DSMotion.stateFade, value: isFilled)
     }
 
     @ViewBuilder
@@ -202,14 +212,6 @@ struct LoginCredentialsPage: View {
             DSNote(errorMessage, kind: .error)
                 .transition(.opacity.combined(with: .move(edge: .top)))
         }
-    }
-
-    private var isLabeled: Bool {
-        #if os(iOS)
-            horizontalSizeClass == .compact || dialogCancel != nil
-        #else
-            false
-        #endif
     }
 
     private var isLocalEnabled: Bool {

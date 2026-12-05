@@ -1,6 +1,8 @@
+import ClientCertificateFeature
 import CoreModels
 import DesignSystem
 import Localization
+import NetworkClient
 import SwiftUI
 
 private enum Constants {
@@ -25,6 +27,7 @@ struct LoginServerHeading: View {
     let branding: Branding?
     let host: String
     let serverURL: URL?
+    var certificate: ClientCertificateSummary?
     let onChange: () -> Void
 
     var body: some View {
@@ -40,6 +43,18 @@ struct LoginServerHeading: View {
                         .type(.body2(.regular), style: .secondary)
                         .lineLimit(1)
                         .truncationMode(.middle)
+                }
+                if let certificate {
+                    Label {
+                        Text(certificate.subject)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                    } icon: {
+                        IconKit.accessRules
+                            .foregroundStyle(Color.accentText)
+                    }
+                    .type(.body3(.regular), style: .secondary)
+                    .padding(.top, .space4)
                 }
             }
             .multilineTextAlignment(.center)

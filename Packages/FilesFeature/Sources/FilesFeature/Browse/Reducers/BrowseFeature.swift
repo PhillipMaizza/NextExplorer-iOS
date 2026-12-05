@@ -684,10 +684,6 @@ public struct BrowseFeature {
         /// Files staged without the review sheet: a Mac drop or pick, or files shared from another
         /// app when Settings says to upload them to the default folder without asking.
         case directUploadStaged([PickedFile], destination: String, requested: Int)
-        #if os(macOS)
-            /// Files opened from Finder name no folder, so they always go through the review sheet.
-            case reviewUpload(UploadReviewFeature.PickSource)
-        #endif
         case searchResultEnclosingFolderTapped(SearchResultItem)
         /// Files dropped on a folder row (Finder on a Mac, the Files app on an iPad).
         case filesDroppedOnFolder([URL], folder: FileItem)

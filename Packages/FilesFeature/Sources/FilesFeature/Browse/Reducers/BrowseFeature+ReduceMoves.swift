@@ -32,12 +32,6 @@ extension BrowseFeature {
             state.searchQuery = ""
             return .merge(search(&state), reveal)
 
-        #if os(macOS)
-            case let .reviewUpload(source):
-                return openUploadReview(source, state: &state)
-
-        #endif
-
         case let .itemsDroppedFromOtherWindow(dropped, destination):
             guard state.access?.canReceive(dropped) ?? false else { return .none }
             // Not where they already are, and never into themselves or their own subfolders.

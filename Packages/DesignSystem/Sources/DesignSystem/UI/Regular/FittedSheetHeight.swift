@@ -43,8 +43,12 @@ private struct FittedSheetHeight: ViewModifier {
             DispatchQueue.main.async { [weak view] in
                 guard let window = view?.window, window.sheetParent != nil else { return }
                 let content = window.contentRect(forFrameRect: window.frame)
-                guard abs(content.height - size.height) > Self.resizeThreshold else { return }
-                var frame = window.frameRect(forContentRect: NSRect(origin: content.origin, size: size))
+                let height = min(size.height, window.screen?.visibleFrame.height ?? size.height)
+                guard abs(content.height - height) > Self.resizeThreshold else { return }
+                var frame = window.frameRect(forContentRect: NSRect(
+                    origin: content.origin,
+                    size: CGSize(width: size.width, height: height)
+                ))
                 frame.origin.y = window.frame.maxY - frame.height
                 window.setFrame(frame, display: true, animate: false)
             }

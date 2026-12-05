@@ -72,10 +72,12 @@
 
         @ViewBuilder
         private var actions: some View {
-            if let actionTitle = message.actionTitle, message.action != nil {
+            if message.actionTitle != nil && message.action != nil || message.transfer != nil {
                 HStack(spacing: .space8) {
-                    Button(actionTitle, action: onAction)
-                        .buttonStyle(.macDS(.primary, size: .small))
+                    if let actionTitle = message.actionTitle, message.action != nil {
+                        Button(actionTitle, action: onAction)
+                            .buttonStyle(.macDS(.primary, size: .small))
+                    }
                     if let transfer = message.transfer {
                         Spacer(minLength: .zero)
                         Button(transfer.cancelTitle, action: transfer.cancel)

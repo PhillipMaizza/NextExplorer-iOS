@@ -16,45 +16,66 @@ struct ServerInfoSheet: View {
     }
 
     var body: some View {
-        DSDynamicHeightSheet(maxHeightFraction: Constants.maxHeightFraction) {
-            VStack(alignment: .leading, spacing: .space24) {
-                DSSheetHeader(
-                    icon: IconKit.info,
-                    title: L10n.Login.serverInfoTitle,
-                    tint: .primaryDS,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onClose: onClose
-                )
-                Text(L10n.Login.serverInfoBody)
-                    .type(.body1(.regular), style: .secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            .padding(.horizontal, .space24)
-            .padding(.vertical, .space24)
-        } footer: {
-            DSSheetFooter {
-                HStack(spacing: .space12) {
-                    guideButton
-                    closeButton
-                }
-            }
-        }
         #if os(macOS)
-        .frame(width: Constants.macWidth)
+            FormSheet(
+                title: L10n.Login.serverInfoTitle,
+                message: L10n.Login.serverInfoBody,
+                confirmTitle: L10n.Login.serverInfoGuide,
+                cancelTitle: L10n.Common.close,
+                width: Constants.macWidth,
+                onCancel: onClose,
+                onConfirm: openGuide
+            ) {
+                EmptyView()
+            }
+        #else
+            iosBody
         #endif
     }
 
-    private var closeButton: some View {
-        DSButton(L10n.Common.close, style: .outline, action: onClose)
+    private func openGuide() {
+        guard let url = Constants.setupGuide else { return }
+        openURL(url)
     }
 
-    private var guideButton: some View {
-        DSButton(L10n.Login.serverInfoGuide, style: .primary) {
-            guard let url = Constants.setupGuide else { return }
-            openURL(url)
+    #if os(iOS)
+        private var iosBody: some View {
+            DSDynamicHeightSheet(maxHeightFraction: Constants.maxHeightFraction) {
+                VStack(alignment: .leading, spacing: .space24) {
+                    DSSheetHeader(
+                        icon: IconKit.info,
+                        title: L10n.Login.serverInfoTitle,
+                        tint: .primaryDS,
+                        closeAccessibilityLabel: L10n.Common.close,
+                        onClose: onClose
+                    )
+                    Text(L10n.Login.serverInfoBody)
+                        .type(.body1(.regular), style: .secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .padding(.horizontal, .space24)
+                .padding(.vertical, .space24)
+            } footer: {
+                DSSheetFooter {
+                    HStack(spacing: .space12) {
+                        guideButton
+                        closeButton
+                    }
+                }
+            }
         }
-    }
+    #endif
+
+    #if os(iOS)
+        private var closeButton: some View {
+            DSButton(L10n.Common.close, style: .outline, action: onClose)
+        }
+
+        private var guideButton: some View {
+            DSButton(L10n.Login.serverInfoGuide, style: .primary, action: openGuide)
+        }
+    #endif
 }
 
 #Preview {

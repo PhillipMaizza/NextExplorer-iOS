@@ -330,7 +330,7 @@ public struct LoginFormFeature {
                 state.scheme = scheme
                 state.isSchemeSetByUser = true
                 state.resetConnection()
-                return Self.cancelInFlightWork()
+                return .concatenate(Self.cancelInFlightWork(), lookUpCertificateInUse(state))
 
             case let .hostChanged(rawText):
                 let text = String(rawText.prefix(Constants.maxHostInputLength))
@@ -355,7 +355,7 @@ public struct LoginFormFeature {
                     state.scheme = first.isNumber ? .http : .https
                 }
                 state.resetConnection()
-                return Self.cancelInFlightWork()
+                return .concatenate(Self.cancelInFlightWork(), lookUpCertificateInUse(state))
 
             case let .identifierChanged(text):
                 let identifier = String(text.prefix(Constants.maxIdentifierLength))
@@ -410,7 +410,7 @@ public struct LoginFormFeature {
 
             case .backButtonTapped:
                 state.resetConnection()
-                return Self.cancelInFlightWork()
+                return .concatenate(Self.cancelInFlightWork(), lookUpCertificateInUse(state))
 
             case let .stepSelected(page):
                 switch (state.currentPage, page) {

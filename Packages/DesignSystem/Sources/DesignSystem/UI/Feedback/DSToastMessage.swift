@@ -92,8 +92,8 @@ public struct DSToastMessage: Equatable, Identifiable {
         fileName: String?,
         timeLeft: String?,
         hasFailures: Bool = false,
-        actionTitle: String,
-        action: @escaping () -> Void,
+        actionTitle: String? = nil,
+        action: (() -> Void)? = nil,
         cancelTitle: String,
         cancel: @escaping () -> Void
     ) -> DSToastMessage {
@@ -133,8 +133,8 @@ public struct DSToastMessage: Equatable, Identifiable {
         transferText: String,
         id: String,
         icon: Image,
-        actionTitle: String,
-        action: @escaping () -> Void,
+        actionTitle: String?,
+        action: (() -> Void)?,
         transfer: Transfer
     ) {
         self.id = id

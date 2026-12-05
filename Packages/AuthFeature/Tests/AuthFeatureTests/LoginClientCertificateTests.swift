@@ -42,6 +42,43 @@ struct LoginClientCertificateTests {
         await store.receive(\.advanceToCredentials) { $0.currentPage = .credentials }
     }
 
+    @Test("Back to the server page finds the installed certificate again")
+    func backKeepsInstalledCertificate() async {
+        let store = makeStore(
+            LoginFormFeature.State(
+                currentPage: .credentials,
+                host: TestHost.serverWithPort,
+                certificateInUse: summary
+            ),
+            clock: TestClock(),
+            certificates: [origin: summary]
+        )
+
+        await store.send(.backButtonTapped) {
+            $0.currentPage = .server
+            $0.certificateInUse = nil
+        }
+        await store.receive(\.certificateInUseLoaded) { $0.certificateInUse = summary }
+    }
+
+    @Test("Editing the address drops another server's certificate and finds this server's again")
+    func hostEditFollowsTheInstalledCertificate() async {
+        let store = makeStore(
+            LoginFormFeature.State(host: TestHost.serverWithPort, certificateInUse: summary),
+            clock: TestClock(),
+            certificates: [origin: summary]
+        )
+
+        await store.send(.hostChanged(TestHost.nextExplorer)) {
+            $0.host = TestHost.nextExplorer
+            $0.certificateInUse = nil
+        }
+        await store.send(.hostChanged(TestHost.serverWithPort)) {
+            $0.host = TestHost.serverWithPort
+        }
+        await store.receive(\.certificateInUseLoaded) { $0.certificateInUse = summary }
+    }
+
     struct CertificateFailure: Sendable {
         let error: AuthClientError
         let message: String

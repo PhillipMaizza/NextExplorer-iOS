@@ -327,6 +327,7 @@ public struct RegularSpinner: View {
     public var body: some View {
         ProgressView()
             .controlSize(.small)
+            .frame(width: .size16, height: .size16)
             .accessibilityLabel(L10n.Common.loading)
     }
 }
