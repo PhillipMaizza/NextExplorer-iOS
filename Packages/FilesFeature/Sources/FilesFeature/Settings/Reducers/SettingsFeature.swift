@@ -42,6 +42,17 @@ public struct SettingsFeature {
         public var serverURL: URL
         public var user: User
         public var accountChange = AccountChange.idle
+        public var accountPanel = AccountPanel.closed
+
+        public enum AccountPanel: Equatable, Sendable {
+            case closed
+            case accounts
+            case addAccount
+
+            var isOpen: Bool {
+                self != .closed
+            }
+        }
 
         public enum AccountChange: Equatable, Sendable {
             case idle
@@ -161,7 +172,7 @@ public struct SettingsFeature {
         /// The section pages open over the root (General, Display, ...). Held here rather than in
         /// the view so the open page survives the tab bar rebuilding its views.
         public var pages: [SettingsPage] = []
-        var requestedCategory: SettingsCategory?
+        var categoryPath: [SettingsCategory] = []
 
         /// Offline is one row (Download Files for Offline Use) until something is downloaded or a
         /// run is showing its progress; only then does it earn a page of its own. Until then its
@@ -255,7 +266,8 @@ public struct SettingsFeature {
         case changePasswordButtonTapped
         case twoFactorButtonTapped
         case accountSettingsTapped
-        case requestedCategoryOpened
+        case categoryPathChanged([SettingsCategory])
+        case accountPanelChanged(State.AccountPanel)
         case requireSignInChanged(RequireSignIn?)
         case apiTokensButtonTapped
         case authMethodsResponse(Result<[SignInMethod], FilesClientError>)
@@ -486,11 +498,15 @@ public struct SettingsFeature {
             return .none
 
         case .accountSettingsTapped:
-            state.requestedCategory = .accounts
+            state.categoryPath = [.accounts]
             return .none
 
-        case .requestedCategoryOpened:
-            state.requestedCategory = nil
+        case let .accountPanelChanged(panel):
+            state.accountPanel = panel
+            return .none
+
+        case let .categoryPathChanged(path):
+            state.categoryPath = path
             return .none
 
         case .apiTokensButtonTapped:

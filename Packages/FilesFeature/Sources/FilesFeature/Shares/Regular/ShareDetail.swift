@@ -76,9 +76,7 @@ struct ShareDetail: View {
         if isByMe, facts.isExpired {
             VStack(alignment: .leading, spacing: .space8) {
                 if let note = facts.expiredNote {
-                    Text(note)
-                        .type(.body3(.regular), style: .error)
-                        .fixedSize(horizontal: false, vertical: true)
+                    DSNote(note, kind: .error)
                 }
                 Button(L10n.Shared.setNewDate) { store.send(.editPopoverTapped(share, .renew)) }
                     .buttonStyle(.macDS(.primary, size: .small))

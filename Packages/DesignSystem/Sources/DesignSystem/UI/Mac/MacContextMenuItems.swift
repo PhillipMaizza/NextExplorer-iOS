@@ -277,7 +277,7 @@
 
     extension ButtonRole? {
         var menuTextColor: Color {
-            self == .destructive ? .negativeText : .primaryDS
+            self == .destructive ? Color.red : .primaryDS
         }
     }
 #endif

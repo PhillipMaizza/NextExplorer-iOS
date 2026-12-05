@@ -20,6 +20,8 @@ struct TextFilePreviewView: View {
     let onSave: (String) -> Void
     let onRetry: () -> Void
     let onDismiss: () -> Void
+    let state: TextPreviewState
+    let send: (TextPreviewAction) -> Void
     /// A file the user just created opens ready to type, once; any other file opens to read.
     var shouldStartEditing = false
     var canEdit = true
@@ -31,22 +33,30 @@ struct TextFilePreviewView: View {
     /// content arrived after the editor mounted (a slow "Everywhere" search hit this every time).
     @State private var draft: String?
     @State private var mode = TextEditMode.reading
-    @State private var savedToast: DSToastMessage?
-    /// Closing with edits not yet saved: asking first, then (Save) closing once the save lands.
-    @State private var closeFlow = CloseFlow.idle
-
-    private enum CloseFlow: Equatable {
-        case idle
-        case confirming
-        case savingThenClosing
-    }
 
     private var isConfirmingClose: Binding<Bool> {
-        Binding(get: { closeFlow == .confirming }, set: { isShown in
-            if !isShown, closeFlow == .confirming {
-                closeFlow = .idle
+        Binding(get: { state.closeFlow == .confirming }, set: { isShown in
+            if !isShown, state.closeFlow == .confirming {
+                send(.closeCancelled)
             }
         })
+    }
+
+    private var savedToast: Binding<DSToastMessage?> {
+        Binding(
+            get: {
+                #if os(iOS)
+                    state.notice == .saved ? .success(L10n.TextPreview.saved) : nil
+                #else
+                    nil
+                #endif
+            },
+            set: {
+                if $0 == nil {
+                    send(.noticeDismissed)
+                }
+            }
+        )
     }
 
     @Environment(\.openURL) private var openURL
@@ -68,7 +78,7 @@ struct TextFilePreviewView: View {
     /// Close asks first when there are edits, like any document editor, instead of dropping them.
     private func requestClose() {
         if hasUnsavedChanges {
-            closeFlow = .confirming
+            send(.closeRequested)
         } else {
             onDismiss()
         }
@@ -86,7 +96,7 @@ struct TextFilePreviewView: View {
 
     var body: some View {
         chrome
-            .dsToast($savedToast)
+            .dsToast(savedToast)
             .dsAlert(isPresented: isConfirmingClose) {
                 DSAlertSheet(
                     icon: .rename,
@@ -96,15 +106,9 @@ struct TextFilePreviewView: View {
                     dismissTitle: L10n.Common.cancel,
                     neutralTitle: L10n.TextPreview.dontSave,
                     closeAccessibilityLabel: L10n.Common.close,
-                    onConfirm: {
-                        closeFlow = .savingThenClosing
-                        onSave(currentText)
-                    },
-                    onNeutral: {
-                        closeFlow = .idle
-                        onDismiss()
-                    },
-                    onDismiss: { closeFlow = .idle }
+                    onConfirm: { send(.saveAndClose(currentText)) },
+                    onNeutral: { send(.discardAndClose) },
+                    onDismiss: { send(.closeCancelled) }
                 )
             }
             // A new document (first load, or the reload after a save) discards any stale edit buffer so
@@ -116,18 +120,8 @@ struct TextFilePreviewView: View {
                 }
             }
             .onChange(of: isSaving) { wasSaving, nowSaving in
-                guard wasSaving, !nowSaving else { return }
-                let shouldClose = closeFlow == .savingThenClosing
-                closeFlow = .idle
-                if errorMessage == nil {
-                    #if os(iOS)
-                        savedToast = .success(L10n.TextPreview.saved)
-                    #endif
-                    mode = .reading
-                    if shouldClose {
-                        onDismiss()
-                    }
-                }
+                guard wasSaving, !nowSaving, errorMessage == nil else { return }
+                mode = .reading
             }
     }
 
@@ -253,7 +247,9 @@ struct TextFilePreviewView: View {
         isSaving: false,
         onSave: { _ in },
         onRetry: {},
-        onDismiss: {}
+        onDismiss: {},
+        state: TextPreviewState(),
+        send: { _ in }
     )
 }
 
@@ -269,7 +265,9 @@ struct TextFilePreviewView: View {
         isSaving: false,
         onSave: { _ in },
         onRetry: {},
-        onDismiss: {}
+        onDismiss: {},
+        state: TextPreviewState(),
+        send: { _ in }
     )
 }
 
@@ -285,7 +283,9 @@ struct TextFilePreviewView: View {
         isSaving: true,
         onSave: { _ in },
         onRetry: {},
-        onDismiss: {}
+        onDismiss: {},
+        state: TextPreviewState(),
+        send: { _ in }
     )
 }
 
@@ -301,6 +301,8 @@ struct TextFilePreviewView: View {
         isSaving: false,
         onSave: { _ in },
         onRetry: {},
-        onDismiss: {}
+        onDismiss: {},
+        state: TextPreviewState(),
+        send: { _ in }
     )
 }

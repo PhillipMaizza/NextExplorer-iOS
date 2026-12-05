@@ -14,21 +14,19 @@ import SwiftUI
         let revealSettings: () -> Void
         @ViewBuilder let label: () -> Label
 
-        @State private var isPresented = false
-
         var body: some View {
-            Button { isPresented.toggle() } label: {
+            Button { store.send(.accountPanelChanged(.accounts)) } label: {
                 label()
             }
             .buttonStyle(.plain)
             .accessibilityLabel(L10n.Settings.sectionAccounts)
             .accessibilityValue(store.activeAccount.displayName)
-            .dsPopover(isPresented: $isPresented, arrowEdge: .bottom) {
+            .dsPopover(isPresented: isPresented, arrowEdge: .bottom) {
                 AccountSwitchPanel(
                     store: store,
                     width: Metrics.width,
                     dismissThen: { action in
-                        isPresented = false
+                        store.send(.accountPanelChanged(.closed))
                         action()
                     },
                     openAccountSettings: {
@@ -38,6 +36,13 @@ import SwiftUI
                     revealConfirmation: revealSettings
                 )
             }
+        }
+
+        private var isPresented: Binding<Bool> {
+            Binding(
+                get: { store.accountPanel.isOpen },
+                set: { store.send(.accountPanelChanged($0 ? .accounts : .closed)) }
+            )
         }
     }
 #endif

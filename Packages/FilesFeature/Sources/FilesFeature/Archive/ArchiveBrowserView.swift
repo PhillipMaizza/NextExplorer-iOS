@@ -22,8 +22,6 @@
     }
 
     struct ArchiveBrowserView: View {
-        let item: FileItem
-        let serverURL: URL
         let onDismiss: () -> Void
 
         @State private var store: StoreOf<ArchiveBrowserFeature>
@@ -31,17 +29,30 @@
         @Dependency(\.filesClient) private var filesClient
         @Dependency(\.archiveReader) private var archiveReader
 
-        init(item: FileItem, serverURL: URL, localFileURL: URL? = nil, onDismiss: @escaping () -> Void) {
-            self.item = item
-            self.serverURL = serverURL
+        private var item: FileItem {
+            store.archive
+        }
+
+        private var serverURL: URL {
+            store.serverURL
+        }
+
+        init(store: StoreOf<ArchiveBrowserFeature>, onDismiss: @escaping () -> Void) {
             self.onDismiss = onDismiss
-            _store = State(initialValue: Store(
-                initialState: ArchiveBrowserFeature.State(
-                    archive: item,
-                    serverURL: serverURL,
-                    localFileURL: localFileURL
-                )
-            ) { ArchiveBrowserFeature() })
+            _store = State(initialValue: store)
+        }
+
+        init(item: FileItem, serverURL: URL, localFileURL: URL? = nil, onDismiss: @escaping () -> Void) {
+            self.init(
+                store: Store(
+                    initialState: ArchiveBrowserFeature.State(
+                        archive: item,
+                        serverURL: serverURL,
+                        localFileURL: localFileURL
+                    )
+                ) { ArchiveBrowserFeature() },
+                onDismiss: onDismiss
+            )
         }
 
         private var openedPreview: Binding<ArchiveEntryPreview?> {

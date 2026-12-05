@@ -28,10 +28,12 @@
             }
             let browse = store
             let dismiss: () -> Void = { browse.send(.previewDismissed) }
+            guard let child = browse.scope(state: \.archiveBrowser, action: \.archiveBrowser.presented) else {
+                host?.hide(owner: owner)
+                return
+            }
             let card = ArchivePeekCard(
-                store: Store(initialState: ArchiveBrowserFeature.State(archive: archive, serverURL: browse.serverURL)) {
-                    ArchiveBrowserFeature()
-                },
+                store: child,
                 onExtract: browse.state.actions(for: archive).canExtract
                     ? { paths in
                         dismiss()

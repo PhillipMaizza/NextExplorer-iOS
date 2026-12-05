@@ -15,7 +15,6 @@ struct MainTabSidebar: View {
     @Environment(\.openURL) private var openURL
     #if os(macOS)
         @Environment(\.openSettings) private var openSettings
-        @Environment(\.macAccountPanel) private var accountPanel
     #endif
 
     static var sectionItems: [(tab: MainTabFeature.Tab, title: String, icon: Image)] {
@@ -103,11 +102,13 @@ struct MainTabSidebar: View {
 
     #if os(macOS)
         private var isAccountOpen: Bool {
-            accountPanel.wrappedValue.isExpanded
+            store.settings.accountPanel.isOpen
         }
 
         private var sidebarProfile: some View {
-            Button { accountPanel.wrappedValue = accountPanel.wrappedValue.toggled } label: { accountLabel }
+            Button {
+                store.send(.settings(.accountPanelChanged(isAccountOpen ? .closed : .accounts)))
+            } label: { accountLabel }
                 .buttonStyle(.plain)
                 .accessibilityLabel(L10n.Settings.sectionAccounts)
                 .accessibilityValue(store.settings.activeAccount.displayName)

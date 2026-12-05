@@ -7,6 +7,7 @@ import SwiftUI
 
 private enum Metrics {
     static let pictureMaxPixels: CGFloat = 1024
+    static let placeholderSide: CGFloat = 160
     static let paperTopInset: CGFloat = .space24
     static let paperSideInset: CGFloat = .space24
     static let paperRadius: CGFloat = .radiusSmall
@@ -78,6 +79,7 @@ struct InspectorPreview: View {
                 fallbackIcon: IconKit.document,
                 fallbackKind: item.kind,
                 iconTint: Color.secondaryDS,
+                fallbackSize: Metrics.placeholderSide,
                 maxPixelDimension: Metrics.pictureMaxPixels,
                 fileSize: item.size,
                 modified: item.dateModified,

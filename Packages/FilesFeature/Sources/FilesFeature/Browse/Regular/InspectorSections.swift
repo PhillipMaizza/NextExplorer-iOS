@@ -53,7 +53,7 @@ struct InspectorSharingSection: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                     if let onShare {
                         Button(L10n.FileInfo.createLink, action: onShare)
-                            .buttonStyle(.macDS(.secondary, size: .small))
+                            .buttonStyle(.macDS(.outline, size: .small))
                             .fixedSize()
                     }
                 }

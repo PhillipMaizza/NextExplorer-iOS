@@ -34,13 +34,12 @@
                         )
                         .onSubmit(submit)
                         if prompt.isInvalid {
-                            Text(L10n.Browse.archivePasswordInvalid)
-                                .type(.caption(.regular), style: .error)
-                                .fixedSize(horizontal: false, vertical: true)
+                            DSNote(L10n.Browse.archivePasswordInvalid, kind: .error)
                         }
                     }
                 }
             )
+            .quietDismiss()
             .onChange(of: prompt.invalidAttempts) { password = "" }
         }
 

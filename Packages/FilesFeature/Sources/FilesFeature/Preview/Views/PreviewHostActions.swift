@@ -10,8 +10,6 @@ import SwiftUI
 struct PreviewHostActions: ViewModifier {
     @Dependency(\.date) private var date
     let host: StoreOf<BrowseFeature>
-    /// Set by the preview's Create Share Link button.
-    @Binding var shareTarget: FileItem?
     let onViewShares: () -> Void
 
     private var renameTarget: Binding<FileItem?> {
@@ -20,6 +18,10 @@ struct PreviewHostActions: ViewModifier {
                 host.send(.renameCancelled)
             }
         })
+    }
+
+    private var shareTarget: Binding<FileItem?> {
+        Binding(get: { host.shareTarget }, set: { host.send(.shareTargetChanged($0)) })
     }
 
     private var isConfirmingDelete: Binding<Bool> {
@@ -63,7 +65,7 @@ struct PreviewHostActions: ViewModifier {
                     onDismiss: { host.send(.keptDeleteDismissed) }
                 )
             }
-            .dsSheet(item: $shareTarget) { item in
+            .dsSheet(item: shareTarget) { item in
                 CreateShareLinkSheet(
                     store: Store(
                         initialState: CreateShareLinkFeature.State(
@@ -92,7 +94,6 @@ struct PreviewHostCover: ViewModifier {
     @Binding var host: StoreOf<BrowseFeature>?
     var zoom: PreviewZoomContext?
     let onViewShares: () -> Void
-    @State private var shareTarget: FileItem?
     /// The page the gallery shows, so closing it zooms back to that file's row.
     @State private var galleryItemID: String?
 
@@ -102,7 +103,7 @@ struct PreviewHostCover: ViewModifier {
                 let router = BrowsePreviewRouter(
                     store: hostStore,
                     item: previewItem,
-                    onShareTarget: { shareTarget = $0 },
+                    onShareTarget: { hostStore.send(.shareTargetChanged($0)) },
                     onGalleryItemChange: { galleryItemID = $0.id }
                 )
                 Group {
@@ -114,7 +115,6 @@ struct PreviewHostCover: ViewModifier {
                 }
                 .modifier(PreviewHostActions(
                     host: hostStore,
-                    shareTarget: $shareTarget,
                     onViewShares: onViewShares
                 ))
             }
@@ -139,5 +139,5 @@ extension BrowseFeature.State {
         title: "Docs"
     )) { BrowseFeature() } withDependencies: { $0.filesClient = .previewValue }
     return Text(verbatim: "report.pdf")
-        .modifier(PreviewHostActions(host: host, shareTarget: .constant(nil), onViewShares: {}))
+        .modifier(PreviewHostActions(host: host, onViewShares: {}))
 }

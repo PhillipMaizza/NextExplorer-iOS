@@ -57,6 +57,10 @@ extension BrowseFeature {
                 .cancellable(id: state.cancelID(.previewDeferredAction), cancelInFlight: true)
             )
 
+        case let .shareTargetChanged(item):
+            state.shareTarget = item
+            return .none
+
         case .goToSharedTabFromPreview:
             let clock = clock
             return .merge(

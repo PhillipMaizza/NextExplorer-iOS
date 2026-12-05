@@ -43,8 +43,8 @@ struct LoginSecondFactorPage: View {
                 heading
                 codeInput
                 if let dialogCancel {
-                    codeModeButton
                     errorNote
+                    codeModeButton
                     DialogButtons(
                         confirmTitle: L10n.Login.codeSubmit,
                         isConfirmEnabled: isSubmitEnabled,
@@ -82,9 +82,9 @@ struct LoginSecondFactorPage: View {
     @ViewBuilder
     private var pageControls: some View {
         #if os(macOS)
+            errorNote
             verifyButton
             codeModeButton
-            errorNote
         #else
             errorNote
             verifyButton
@@ -153,10 +153,14 @@ struct LoginSecondFactorPage: View {
             } else {
                 serverHeading
                 intro
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
             }
         #else
             serverHeading
             intro
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
         #endif
     }
 
@@ -215,7 +219,7 @@ struct LoginSecondFactorPage: View {
                 isInvalid: store.errorMessage != nil,
                 accessibilityLabel: L10n.Login.codeField,
                 accessibilityIdentifier: AccessibilityIdentifiers.Login.codeField,
-                alignment: dialogCancel == nil ? DSCodeBoxes.platformAlignment : .center
+                alignment: .center
             )
             .transition(.opacity)
         case .recovery:

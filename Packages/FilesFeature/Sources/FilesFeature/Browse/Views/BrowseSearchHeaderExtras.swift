@@ -16,6 +16,7 @@ struct BrowseSearchHeaderExtras: View {
                 store.send(.refreshButtonTapped)
             }
             .transition(.opacity)
+            .padding(.bottom, .space12)
         }
         #if os(iOS)
             BrowseFilterChipRow(store: store)

@@ -8,19 +8,35 @@ private enum Constants {
 
 extension DSButtonSize {
     var macHeight: ControlHeight {
-        switch self {
-        case .large: .regular
-        case .medium: .small
-        case .small: .mini
-        }
+        #if os(iOS)
+            switch self {
+            case .large: .xxLarge
+            case .medium: .xLarge
+            case .small: .medium
+            }
+        #else
+            switch self {
+            case .large: .regular
+            case .medium: .small
+            case .small: .mini
+            }
+        #endif
     }
 
     var macPadding: CGFloat {
-        switch self {
-        case .large: CGFloat.space16
-        case .medium: CGFloat.space12
-        case .small: CGFloat.space8
-        }
+        #if os(iOS)
+            switch self {
+            case .large: CGFloat.space24
+            case .medium: 20
+            case .small: CGFloat.space16
+            }
+        #else
+            switch self {
+            case .large: CGFloat.space16
+            case .medium: CGFloat.space12
+            case .small: CGFloat.space8
+            }
+        #endif
     }
 
     var macTextType: Typography.TextType {
@@ -71,7 +87,7 @@ extension DSButtonStyle {
         #else
             guard self == .outline else { return .clear }
         #endif
-        return Self.destructive(isDestructive, else: tone.outlineColor ?? .macChromeDisabled)
+        return Self.destructive(isDestructive, else: tone.outlineColor ?? .macLine)
     }
 
     private static func destructive(_ isDestructive: Bool, else color: Color) -> Color {
@@ -119,6 +135,7 @@ private struct RegularButtonBody<Label: View>: View {
     let style: DSButtonStyle
     let size: DSButtonSize
     let tone: ButtonTone
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         label
@@ -129,7 +146,7 @@ private struct RegularButtonBody<Label: View>: View {
             .macMinHeight(size.macHeight)
             .background {
                 #if os(macOS)
-                    if style == .secondary {
+                    if style == .secondary, colorScheme == .dark {
                         ButtonShape.pill.fill(style.macFill)
                             .elevation(.level1)
                     } else {

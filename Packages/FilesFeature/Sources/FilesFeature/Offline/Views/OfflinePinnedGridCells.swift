@@ -43,12 +43,11 @@ struct OfflinePinnedGridCells: View {
                 )
             } contextMenu: {
                 if !isSelecting {
-                    Button {
+                    Button(role: .destructive) {
                         store.send(.removeTapped(path: usage.root.path), animation: DSMotion.listDiff)
                     } label: {
                         Label { Text(L10n.Common.remove) } icon: { IconKit.delete }
                     }
-                    .tint(.negative)
                 }
             }
         }

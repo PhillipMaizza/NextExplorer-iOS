@@ -5,6 +5,7 @@
 
     private enum Metrics {
         static let wideSpacing: CGFloat = .size64
+        static let tileSpacing: CGFloat = .space24
         static let tallSpacing: CGFloat = .space32
         static let tallMaxWidth: CGFloat = 560
         static let copyMaxWidth: CGFloat = 520
@@ -17,6 +18,7 @@
         let title: String
         let isWide: Bool
         let showsBrowse: Bool
+        var artWidth: CGFloat = TouchMenuArt.width
         @ViewBuilder let art: () -> Art
         @ViewBuilder let detail: () -> Detail
         @Environment(\.showBrowse) private var showBrowse
@@ -24,13 +26,13 @@
         var body: some View {
             Group {
                 if isWide {
-                    HStack(spacing: Metrics.wideSpacing) {
-                        art().frame(width: TouchMenuArt.width)
+                    HStack(spacing: artWidth == TouchMenuArt.width ? Metrics.wideSpacing : Metrics.tileSpacing) {
+                        art().frame(width: artWidth)
                         copy
                     }
                 } else {
                     VStack(alignment: .leading, spacing: Metrics.tallSpacing) {
-                        art().frame(width: TouchMenuArt.width, alignment: .leading)
+                        art().frame(width: artWidth, alignment: .leading)
                         copy
                     }
                     .frame(maxWidth: Metrics.tallMaxWidth, alignment: .leading)

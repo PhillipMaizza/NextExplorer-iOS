@@ -86,4 +86,12 @@ struct UserManagementListTests: UserManagementTestSupport {
 
         #expect(state.displayedUsers.map(\.id) == ["a", "b"])
     }
+
+    @Test
+    func sortSheetOpensAndCloses() async {
+        let store = makeStore(loadedState([makeUser(id: "2")]))
+
+        await store.send(.sortSheetTapped) { $0.sortSheet = .shown }
+        await store.send(.sortSheetDismissed) { $0.sortSheet = .hidden }
+    }
 }

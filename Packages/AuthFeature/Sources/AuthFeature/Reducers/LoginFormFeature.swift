@@ -122,8 +122,14 @@ public struct LoginFormFeature {
         case identifierAndPassword
     }
 
+    public enum Presented: Equatable, Hashable, Sendable {
+        case serverInfo
+        case schemeMenu
+    }
+
     @ObservableState
     public struct State: Equatable {
+        public var presented: Presented?
         public var currentPage: Page
         public var connectionPhase: ConnectionPhase
         public var scheme: URLScheme
@@ -137,6 +143,15 @@ public struct LoginFormFeature {
         public var code: String
         public var codeMode: CodeMode
         @ObservationStateIgnored var diagnostics = LoginDiagnostics()
+
+        public var showsMissingPortHint: Bool {
+            guard scheme == .http else { return false }
+            let trimmed = host.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !trimmed.isEmpty else { return false }
+            let hostOnly = trimmed.split(separator: "/", maxSplits: 1).first.map(String.init) ?? trimmed
+            return !hostOnly.contains(":")
+        }
+
         public var passwordReveal: PasswordReveal
         public var submitPhase: SubmitPhase
         /// The SSO button's lifecycle (idle / authenticating / success). A phase, not a bool
@@ -249,6 +264,7 @@ public struct LoginFormFeature {
     }
 
     public enum Action: Equatable, Sendable {
+        case presentedChanged(Presented?)
         case schemeChanged(URLScheme)
         case hostChanged(String)
         case identifierChanged(String)
@@ -263,6 +279,7 @@ public struct LoginFormFeature {
         case revertToIdle
         case revertSubmitToIdle
         case backButtonTapped
+        case stepSelected(Page)
         case continueButtonTapped
         case secondFactorRequested
         case secondFactorBackButtonTapped
@@ -301,6 +318,10 @@ public struct LoginFormFeature {
     public var body: some ReducerOf<Self> {
         Reduce { state, action in
             switch action {
+            case let .presentedChanged(presented):
+                state.presented = presented
+                return .none
+
             case let .schemeChanged(scheme):
                 // The address stays as typed: an IP infers http, and someone whose server wants
                 // https on that IP (an mTLS proxy) taps https and keeps going. A typed prefix
@@ -390,6 +411,18 @@ public struct LoginFormFeature {
             case .backButtonTapped:
                 state.resetConnection()
                 return Self.cancelInFlightWork()
+
+            case let .stepSelected(page):
+                switch (state.currentPage, page) {
+                case (.credentials, .server), (.secondFactor, .server):
+                    return .send(.backButtonTapped)
+                case (.secondFactor, .credentials):
+                    return .send(.secondFactorBackButtonTapped)
+                case (.server, .credentials) where !state.host.isEmpty:
+                    return .send(.testConnectionButtonTapped)
+                default:
+                    return .none
+                }
 
             case .testConnectionButtonTapped:
                 guard let url = Self.normalizedURL(scheme: state.scheme, host: state.host) else {

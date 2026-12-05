@@ -51,9 +51,9 @@ struct SettingsPresentationTests: SettingsFeatureTestSupport {
         PresentCase(
             description: "account settings",
             tap: .accountSettingsTapped,
-            dismiss: .requestedCategoryOpened,
-            present: { state, _ in state.requestedCategory = .accounts },
-            clear: { $0.requestedCategory = nil }
+            dismiss: .categoryPathChanged([]),
+            present: { state, _ in state.categoryPath = [.accounts] },
+            clear: { $0.categoryPath = [] }
         ),
     ])
     func tappingARowPresentsItAndDismissingClearsIt(_ testCase: PresentCase) async {

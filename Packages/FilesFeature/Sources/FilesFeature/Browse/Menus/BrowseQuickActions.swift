@@ -47,7 +47,7 @@ extension BrowseQuickAction {
             actions.append(BrowseQuickAction(
                 title: favorite.title,
                 icon: favorite.icon,
-                tint: .accent,
+                tint: .primaryDS,
                 isEnabled: store.hasLoadedFavorites,
                 perform: { store.send(.favoriteToggleButtonTapped(item)) }
             ))

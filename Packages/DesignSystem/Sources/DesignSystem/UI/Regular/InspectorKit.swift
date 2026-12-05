@@ -224,7 +224,8 @@ public struct InspectorQuickActions<More: View>: View {
                 .foregroundStyle(isOn ? Color.accentText : Color.primaryDS)
             Text(title)
                 .type(.body3(.semibold))
-                .lineLimit(1)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity)
         .macMinHeight(points: InspectorMetrics.tileHeight)

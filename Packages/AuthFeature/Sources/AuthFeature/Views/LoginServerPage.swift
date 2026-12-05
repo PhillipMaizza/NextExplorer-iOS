@@ -28,13 +28,11 @@ struct LoginServerPage: View {
     var presentation = LoginPresentation.firstLaunch
 
     @FocusState private var isHostFocused: Bool
-    @State private var presented: Presented?
     /// Only floors the centered content's `minHeight`.
     @State private var serverScrollHeight: CGFloat = 0
 
-    private enum Presented {
-        case serverInfo
-        case schemeMenu
+    private var presented: Binding<LoginFormFeature.Presented?> {
+        Binding(get: { store.presented }, set: { store.send(.presentedChanged($0)) })
     }
 
     var body: some View {
@@ -85,7 +83,7 @@ struct LoginServerPage: View {
                 onConfirm: submitTestConnection
             ) {
                 Button {
-                    presented = .serverInfo
+                    store.send(.presentedChanged(.serverInfo))
                 } label: {
                     Label { Text(L10n.Login.serverInfoTitle) } icon: { IconKit.help }
                 }
@@ -95,9 +93,9 @@ struct LoginServerPage: View {
         }
         .animation(DSMotion.stateFade, value: canAddCertificate)
         .animation(DSMotion.stateFade, value: store.scheme)
-        .closesSchemeMenuOnTap($presented.isPresenting(.schemeMenu))
-        .dsSheet(isPresented: $presented.isPresenting(.serverInfo)) {
-            ServerInfoSheet(onClose: { presented = nil })
+        .closesSchemeMenuOnTap(presented.isPresenting(.schemeMenu))
+        .dsSheet(isPresented: presented.isPresenting(.serverInfo)) {
+            ServerInfoSheet(onClose: { store.send(.presentedChanged(nil)) })
         }
     }
 
@@ -105,7 +103,7 @@ struct LoginServerPage: View {
         LoginServerAddressField(
             store: store,
             menuPlacement: presentation.dialogCancel(horizontalSizeClass) == nil ? .belowField : .popover,
-            isSchemeMenuOpen: $presented.isPresenting(.schemeMenu),
+            isSchemeMenuOpen: presented.isPresenting(.schemeMenu),
             isFocused: isHostFocused,
             isInvalid: errorKind == .error && displayedErrorMessage?.isEmpty == false,
             shakeTrigger: shakeTrigger
@@ -114,9 +112,26 @@ struct LoginServerPage: View {
         }
     }
 
+    @ViewBuilder
+    private var inlineCertificate: some View {
+        if canAddCertificate {
+            DSLinkRow(
+                L10n.Login.addClientCertificate,
+                subtitle: L10n.Login.addClientCertificateHint,
+                icon: IconKit.shield,
+                style: .outlined
+            ) {
+                isHostFocused = false
+                store.send(.changeClientCertificateTapped)
+            }
+            .padding(.top, .space8)
+            .transition(.opacity)
+        }
+    }
+
     private var canAddCertificate: Bool {
         store.certificatePrompt == nil && store.certificateInUse == nil
-            && LoginFormFeature.normalizedURL(scheme: store.scheme, host: store.host) != nil
+            && store.host.count > 1
     }
 
     @ViewBuilder
@@ -156,19 +171,7 @@ struct LoginServerPage: View {
                 testConnectionButton
                     .hiddenWhileEmpty(store.host.isEmpty && !presentation.isAddAccount, scale: 1)
                     .disabled(store.host.isEmpty)
-                if canAddCertificate {
-                    DSLinkRow(
-                        L10n.Login.addClientCertificate,
-                        subtitle: L10n.Login.addClientCertificateHint,
-                        icon: IconKit.shield,
-                        style: .outlined
-                    ) {
-                        isHostFocused = false
-                        store.send(.changeClientCertificateTapped)
-                    }
-                    .padding(.top, .space8)
-                    .transition(.opacity)
-                }
+                inlineCertificate
                 Spacer(minLength: .space24)
                 serverInfoButton
                     .frame(maxWidth: .infinity)
@@ -178,12 +181,12 @@ struct LoginServerPage: View {
             .padding(.bottom, .space16)
             .animation(DSMotion.stateFade, value: canAddCertificate)
             .animation(DSMotion.stateFade, value: store.scheme)
-            .closesSchemeMenuOnTap($presented.isPresenting(.schemeMenu))
+            .closesSchemeMenuOnTap(presented.isPresenting(.schemeMenu))
         }
 
         private var serverInfoButton: some View {
             Button {
-                presented = .serverInfo
+                store.send(.presentedChanged(.serverInfo))
             } label: {
                 Label {
                     Text(L10n.Login.serverInfoTitle).type(.body2(.semibold))
@@ -198,8 +201,8 @@ struct LoginServerPage: View {
             }
             .buttonStyle(DSPressableButtonStyle())
             .accessibilityHint(L10n.Login.serverInfoAccessibility)
-            .dsSheet(isPresented: $presented.isPresenting(.serverInfo)) {
-                ServerInfoSheet(onClose: { presented = nil })
+            .dsSheet(isPresented: presented.isPresenting(.serverInfo)) {
+                ServerInfoSheet(onClose: { store.send(.presentedChanged(nil)) })
             }
         }
     #endif
@@ -212,10 +215,11 @@ struct LoginServerPage: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            DSSegmentedControl(
+            SegmentedPicker(
+                L10n.Login.serverQuestion,
                 options: LoginFormFeature.URLScheme.allCases,
                 selection: Binding(get: { store.scheme }, set: { store.send(.schemeChanged($0)) }),
-                shouldAlwaysUsePill: true,
+                isFullWidth: true,
                 label: \.displayName
             )
             hostTextField
@@ -225,9 +229,11 @@ struct LoginServerPage: View {
             certificate
             testConnectionButton
                 .hiddenWhileEmpty(store.host.isEmpty, scale: Constants.buttonHiddenScale)
+            inlineCertificate
             Spacer(minLength: .space48)
         }
         .padding(.horizontal, Constants.horizontalPadding)
+        .animation(DSMotion.stateFade, value: canAddCertificate)
     }
 
     private var isCompact: Bool {
@@ -329,15 +335,8 @@ struct LoginServerPage: View {
         )
     }
 
-    /// HTTP homelab servers are rarely on port 80, so nudge the user to include one. Shown only
-    /// once they have left the field, so it doesn't flash on every keystroke before the port.
     private var missingPortWarning: String? {
-        guard store.scheme == .http, !isHostFocused else { return nil }
-        let trimmed = store.host.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return nil }
-        let hostOnly = trimmed.split(separator: "/", maxSplits: 1).first.map(String.init) ?? trimmed
-        guard !hostOnly.contains(":") else { return nil }
-        return L10n.Login.portHint
+        store.showsMissingPortHint ? L10n.Login.portHint : nil
     }
 
     private func submitTestConnection() {

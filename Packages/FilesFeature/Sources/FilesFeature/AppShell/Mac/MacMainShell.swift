@@ -15,7 +15,6 @@
         @AppStorage(AppStorageKeys.macSidebarWidth) private var expandedWidth = Double(SidebarWidth.ideal)
         @State private var dragStartWidth: CGFloat?
         @State private var liveWidth: CGFloat?
-        @State private var accountPanel = DisclosureState.collapsed
         @State private var inspectorReserve: CGFloat = .zero
         @State private var windowWidth: CGFloat = .zero
         @State private var sidebarDisplay: SidebarDisplay?
@@ -49,7 +48,6 @@
                     .padding(.leading, detailInset)
                 MainTabSidebar(store: store)
                     .environment(\.isSidebarRail, isRailShown)
-                    .environment(\.macAccountPanel, $accountPanel)
                     .frame(width: sidebarWidth)
                     .frame(maxHeight: .infinity)
                     .macChromeBackground()
@@ -57,19 +55,19 @@
             }
             .macChromeBackground()
             .onKeyPress(.escape) {
-                guard accountPanel.isExpanded else { return .ignored }
-                accountPanel = .collapsed
+                guard store.settings.accountPanel.isOpen else { return .ignored }
+                closeAccountPanel()
                 return .handled
             }
             .onChange(of: controlActiveState) { _, state in
                 if state != .key {
-                    accountPanel = .collapsed
+                    closeAccountPanel()
                 }
             }
             .onGeometryChange(for: CGFloat.self, of: \.size.width) { windowWidth = $0 }
             .onPreferenceChange(InspectorReserveKey.self) { inspectorReserve = $0 }
             .onChange(of: isSqueezed) { _, squeezed in
-                accountPanel = .collapsed
+                closeAccountPanel()
                 withAnimation(DSMotion.controlMorph) { sidebarDisplay = settledDisplay(isSqueezed: squeezed) }
             }
             .overlay(alignment: .bottom) {
@@ -80,7 +78,7 @@
                 sidebarDisplay = settledDisplay(isSqueezed: isSqueezed)
             }
             .onChange(of: isSidebarCompact) {
-                accountPanel = .collapsed
+                closeAccountPanel()
                 withAnimation(DSMotion.controlMorph) { sidebarDisplay = settledDisplay(isSqueezed: isSqueezed) }
             }
             .platformAccentTint()
@@ -104,27 +102,32 @@
             .focusedSceneValue(\.toggleMacSidebar, ToggleSidebarAction(perform: toggleSidebar))
         }
 
+        private func closeAccountPanel() {
+            guard store.settings.accountPanel.isOpen else { return }
+            store.send(.settings(.accountPanelChanged(.closed)))
+        }
+
         private func toggleSidebar() {
             isSidebarCompact.toggle()
         }
 
         private var accountPanelOverlay: some View {
             ZStack(alignment: .bottomLeading) {
-                if accountPanel.isExpanded {
+                if store.settings.accountPanel.isOpen {
                     Color.clear
                         .contentShape(Rectangle())
-                        .onTapGesture { accountPanel = .collapsed }
+                        .onTapGesture { closeAccountPanel() }
                         .ignoresSafeArea()
                         .accessibilityHidden(true)
                     MacAccountPanel(store: store.scope(state: \.settings, action: \.settings)) {
-                        accountPanel = .collapsed
+                        closeAccountPanel()
                     }
                     .padding(MacAccountPanel.padding(isRail: isRailShown))
                     .transition(.scale(scale: SidebarWidth.panelAppearScale, anchor: .bottomLeading)
                         .combined(with: .opacity))
                 }
             }
-            .animation(DSMotion.pop, value: accountPanel)
+            .animation(DSMotion.pop, value: store.settings.accountPanel.isOpen)
         }
 
         private var resizeHandle: some View {

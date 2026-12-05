@@ -79,7 +79,7 @@
                     if let transfer = message.transfer {
                         Spacer(minLength: .zero)
                         Button(transfer.cancelTitle, action: transfer.cancel)
-                            .buttonStyle(.macDS(.secondary, size: .small))
+                            .buttonStyle(.macDS(.outline, size: .small))
                     }
                 }
                 .padding(.top, .space16)

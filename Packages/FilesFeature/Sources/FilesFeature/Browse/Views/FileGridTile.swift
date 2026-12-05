@@ -20,12 +20,6 @@ private enum Constants {
     #elseif os(iOS)
         static let captionInset: CGFloat = .zero
     #endif
-    /// Below this contrast ratio a well melts into the page, so it gets an outline.
-    static let outlineContrastRatio: Double = 1.15
-    static let luminanceOffset: Double = 0.05
-    static let redWeight: Double = 0.2126
-    static let greenWeight: Double = 0.7152
-    static let blueWeight: Double = 0.0722
 }
 
 /// A file in the grid: a rounded picture well (the thumbnail, a page, or the kind chip for files with
@@ -46,31 +40,6 @@ struct FileGridTile<Picture: View>: View {
 
     private var isRoomy: Bool {
         (ThumbnailSize(rawValue: thumbnailSizeRaw) ?? .medium).isRoomy
-    }
-
-    private var shouldShowOutline: Bool {
-        // Only the colour scheme matters here; reading the whole environment would redraw every
-        // tile on any change to it.
-        var environment = EnvironmentValues()
-        environment.colorScheme = colorScheme
-        return Self.isLowContrast(
-            Color.backgroundSecondary.resolve(in: environment),
-            Color.backgroundPrimary.resolve(in: environment)
-        )
-    }
-
-    /// Whether two colours sit too close in brightness to tell apart, by WCAG contrast ratio.
-    nonisolated static func isLowContrast(_ first: Color.Resolved, _ second: Color.Resolved) -> Bool {
-        let lighter = max(luminance(first), luminance(second))
-        let darker = min(luminance(first), luminance(second))
-        return (lighter + Constants.luminanceOffset) / (darker + Constants.luminanceOffset)
-            < Constants.outlineContrastRatio
-    }
-
-    private nonisolated static func luminance(_ color: Color.Resolved) -> Double {
-        Constants.redWeight * Double(color.linearRed)
-            + Constants.greenWeight * Double(color.linearGreen)
-            + Constants.blueWeight * Double(color.linearBlue)
     }
 
     var body: some View {
@@ -96,7 +65,7 @@ struct FileGridTile<Picture: View>: View {
     private var well: some View {
         let shape = RoundedRectangle(cornerRadius: Constants.wellRadius, style: .continuous)
         return Rectangle()
-            .fill(Color.backgroundSecondary)
+            .fill(colorScheme.cardFill)
             .aspectRatio(isRoomy ? Constants.roomyRatio : Constants.squareRatio, contentMode: .fit)
             .overlay {
                 picture()
@@ -122,11 +91,6 @@ struct FileGridTile<Picture: View>: View {
                     DSSelectionIndicator(isSelected: selection.isSelected, size: Constants.selectionSize)
                         .background(Circle().fill(Color.backgroundPrimary))
                         .padding(Constants.overlayInset)
-                }
-            }
-            .overlay {
-                if shouldShowOutline {
-                    shape.strokeBorder(Color.borderPrimary, lineWidth: .borderWidthHairline)
                 }
             }
             .overlay {

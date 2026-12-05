@@ -7,9 +7,9 @@ import Localization
 import NetworkClient
 
 @Reducer
-struct ArchiveBrowserFeature {
+public struct ArchiveBrowserFeature {
     @ObservableState
-    struct State: Equatable {
+    public struct State: Equatable, Sendable {
         let archive: FileItem
         let serverURL: URL
         var source: Source
@@ -57,7 +57,7 @@ struct ArchiveBrowserFeature {
         }
     }
 
-    enum Source: Equatable, Sendable {
+    public enum Source: Equatable, Sendable {
         case unresolved
         case server
         case local(URL)
@@ -74,11 +74,11 @@ struct ArchiveBrowserFeature {
         }
     }
 
-    struct Failure: Error, Equatable {
+    public struct Failure: Error, Equatable {
         let message: String
     }
 
-    enum Action: Equatable {
+    public enum Action: Equatable, Sendable {
         case task
         case sourceResolved(Result<Source, Failure>)
         case levelResponse(inside: String, Result<[ArchiveListingEntry], Failure>)
@@ -101,7 +101,7 @@ struct ArchiveBrowserFeature {
     @Dependency(\.filesClient) var filesClient
     @Dependency(\.archiveReader) var archiveReader
 
-    var body: some ReducerOf<Self> {
+    public var body: some ReducerOf<Self> {
         Reduce { state, action in
             switch action {
             case .task:
@@ -183,10 +183,15 @@ struct ArchiveBrowserFeature {
                     .cancel(id: CancelID.level),
                     .cancel(id: CancelID.entry)
                 )
-                guard case let .local(url) = state.source else { return cancels }
-                return .merge(cancels, .run { [archiveReader] _ in await archiveReader.release(url) })
+                return .merge(cancels, Self.release(state.source))
             }
         }
+    }
+
+    static func release<A>(_ source: Source) -> Effect<A> {
+        @Dependency(\.archiveReader) var archiveReader
+        guard case let .local(url) = source else { return .none }
+        return .run { _ in await archiveReader.release(url) }
     }
 
     private func start(_ state: inout State) -> Effect<Action> {

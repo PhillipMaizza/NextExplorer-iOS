@@ -9,7 +9,11 @@ struct LoginStepList: View {
     var body: some View {
         let current = LoginStep(page: store.currentPage)
         ForEach(LoginStep.visible(on: store.currentPage), id: \.self) { step in
-            LoginStepRow(step: step, state: step.state(current: current))
+            Button { store.send(.stepSelected(step.page)) } label: {
+                LoginStepRow(step: step, state: step.state(current: current))
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
         }
     }
 }

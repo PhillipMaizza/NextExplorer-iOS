@@ -420,14 +420,7 @@
         }
 
         private static func relocated(_ item: FileItem, to path: String, named name: String) -> FileItem {
-            FileItem(
-                name: name,
-                path: path,
-                dateModified: item.dateModified,
-                size: item.size,
-                kind: item.kind,
-                supportsThumbnail: item.supportsThumbnail
-            )
+            item.changing(name: name, path: path)
         }
     }
 

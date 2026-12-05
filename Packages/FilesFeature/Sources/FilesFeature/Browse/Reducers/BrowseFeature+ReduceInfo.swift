@@ -42,15 +42,7 @@ extension BrowseFeature {
             state.infoPhase = .loaded
             state.infoMetadata = metadata
             if state.isInfoFromSearch, let item = state.infoItem, item.size != metadata.size {
-                state.infoItem = FileItem(
-                    name: item.name,
-                    path: item.path,
-                    dateModified: metadata.dateModified,
-                    size: metadata.size,
-                    kind: item.kind,
-                    supportsThumbnail: item.supportsThumbnail,
-                    readOnly: item.readOnly
-                )
+                state.infoItem = item.changing(dateModified: metadata.dateModified, size: metadata.size)
             }
             return .none
 

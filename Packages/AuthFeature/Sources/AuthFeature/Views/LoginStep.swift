@@ -17,6 +17,14 @@ enum LoginStep: Int, CaseIterable, Hashable {
         page == .secondFactor ? allCases : [.server, .logIn]
     }
 
+    var page: LoginFormFeature.Page {
+        switch self {
+        case .server: .server
+        case .logIn: .credentials
+        case .code: .secondFactor
+        }
+    }
+
     var title: String {
         switch self {
         case .server: L10n.Login.stepServer

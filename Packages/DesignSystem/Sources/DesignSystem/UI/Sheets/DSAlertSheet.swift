@@ -38,11 +38,11 @@ public struct DSAlertSheet: View {
         }
 
         var neutralStyle: DSButtonStyle {
-            self == .destructive ? .destructiveOutline : .secondary
+            self == .destructive ? .destructiveOutline : .outline
         }
 
         func dismissStyle(hasNeutralAction: Bool) -> DSButtonStyle {
-            self == .destructive || hasNeutralAction ? .ghost : .secondary
+            self == .destructive || hasNeutralAction ? .ghost : .outline
         }
 
         var confirmShortcut: KeyboardShortcut? {

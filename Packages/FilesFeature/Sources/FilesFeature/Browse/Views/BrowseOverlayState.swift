@@ -108,7 +108,11 @@ struct BrowseOverlayContent<Skeleton: View, EmptyFolder: View>: View {
     @ViewBuilder
     private var errorState: some View {
         if let errorMessage = store.phase.errorMessage {
-            ListingFailedGuide(message: errorMessage, reason: store.phase.failure ?? .other) {
+            ListingFailedGuide(
+                message: errorMessage,
+                reason: store.phase.failure ?? .other,
+                failureGuide: store.failureGuide
+            ) {
                 store.send(.refreshButtonTapped)
             }
             .transition(.opacity)

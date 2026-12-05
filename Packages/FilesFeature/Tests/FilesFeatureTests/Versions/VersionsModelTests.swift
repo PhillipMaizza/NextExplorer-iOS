@@ -308,4 +308,55 @@ struct VersionsModelTests {
         static let climbingName = "../../Documents/notes.txt"
         static let climbedBase = "notes ("
     }
+
+    struct DialogCase: Sendable, CustomTestStringConvertible {
+        let name: String
+        let dialog: VersionsDialog
+
+        var testDescription: String {
+            name
+        }
+    }
+
+    private nonisolated static let sampleVersion = FileVersion(
+        id: "v",
+        size: 1,
+        modifiedAt: MockDate.date,
+        capturedAt: MockDate.date
+    )
+
+    @Test(
+        "A preset dialog stays open while other dialogs' fields are cleared, and its own field closes it",
+        arguments: [
+            DialogCase(name: "restore", dialog: .restore(sampleVersion, target: nil)),
+            DialogCase(name: "rename", dialog: .rename(sampleVersion, draft: "draft")),
+            DialogCase(name: "delete", dialog: .delete(sampleVersion)),
+            DialogCase(name: "delete all", dialog: .deleteAll),
+        ]
+    )
+    func presettingADialogOpensOnlyThatDialog(_ testCase: DialogCase) {
+        let model = VersionsModel()
+
+        model.dialog = testCase.dialog
+        model.textPreview = nil
+        model.replacement = nil
+        model.replacePicker = nil
+
+        #expect(model.dialog == testCase.dialog)
+        model.versionToRestore = nil
+        model.versionToRename = nil
+        model.versionToDelete = nil
+        model.isConfirmingDeleteAll = false
+        #expect(model.dialog == nil)
+    }
+
+    @Test
+    func renamingKeepsItsDraftInTheDialog() {
+        let model = VersionsModel()
+
+        model.beginRename(Self.sampleVersion)
+        model.renameDraft = "Final"
+
+        #expect(model.dialog == .rename(Self.sampleVersion, draft: "Final"))
+    }
 }

@@ -20,19 +20,8 @@ final class VersionsModel {
     var errorMessage: String?
     /// What the last change did, shown under the versions until the next one.
     var statusMessage: String?
-    var versionToRestore: FileVersion?
-    var restoreTarget: FileItem?
     var revealRequest: FileItem.ID?
-    var versionToDelete: FileVersion?
-    var versionToRename: FileVersion?
-    var renameDraft = ""
-    /// The version being read as text, shown in a sheet.
-    var textPreview: VersionTextPreview?
-    /// The file chooser open for "Replace Another File", `nil` otherwise.
-    var replacePicker: StoreOf<DestinationPickerFeature>?
-    /// A version and the file picked to receive it, asked about before anything is written.
-    var replacement: VersionReplacement?
-    var isConfirmingDeleteAll = false
+    var dialog: VersionsDialog?
     #if os(iOS)
         var sharedDownload: KeptFilesShare?
     #endif
@@ -46,6 +35,112 @@ final class VersionsModel {
     @ObservationIgnored var onFilesChanged: () -> Void = {}
     @ObservationIgnored var onMenuFailure: (String) -> Void = { _ in }
     @ObservationIgnored var onMenuSuccess: (String) -> Void = { _ in }
+
+    var versionToRestore: FileVersion? {
+        get {
+            if case let .restore(version, _) = dialog {
+                version
+            } else {
+                nil
+            }
+        }
+        set { dialog = replacing(newValue, in: { .restore($0, target: nil) }, where: { $0.isRestore }) }
+    }
+
+    var restoreTarget: FileItem? {
+        if case let .restore(_, target) = dialog {
+            target
+        } else {
+            nil
+        }
+    }
+
+    var versionToDelete: FileVersion? {
+        get {
+            if case let .delete(version) = dialog {
+                version
+            } else {
+                nil
+            }
+        }
+        set { dialog = replacing(newValue, in: { .delete($0) }, where: { $0.isDelete }) }
+    }
+
+    var versionToRename: FileVersion? {
+        get {
+            if case let .rename(version, _) = dialog {
+                version
+            } else {
+                nil
+            }
+        }
+        set { dialog = replacing(newValue, in: { .rename($0, draft: $0.label ?? "") }, where: { $0.isRename }) }
+    }
+
+    var renameDraft: String {
+        get {
+            if case let .rename(_, draft) = dialog {
+                draft
+            } else {
+                ""
+            }
+        }
+        set {
+            if case let .rename(version, _) = dialog {
+                dialog = .rename(version, draft: newValue)
+            }
+        }
+    }
+
+    var textPreview: VersionTextPreview? {
+        get {
+            if case let .text(preview) = dialog {
+                preview
+            } else {
+                nil
+            }
+        }
+        set { dialog = replacing(newValue, in: { .text($0) }, where: { $0.isText }) }
+    }
+
+    var replacePicker: StoreOf<DestinationPickerFeature>? {
+        get {
+            if case let .picking(store) = dialog {
+                store
+            } else {
+                nil
+            }
+        }
+        set { dialog = replacing(newValue, in: { .picking($0) }, where: { $0.isPicking }) }
+    }
+
+    var replacement: VersionReplacement? {
+        get {
+            if case let .replace(replacement) = dialog {
+                replacement
+            } else {
+                nil
+            }
+        }
+        set { dialog = replacing(newValue, in: { .replace($0) }, where: { $0.isReplace }) }
+    }
+
+    var isConfirmingDeleteAll: Bool {
+        get { dialog == .deleteAll }
+        set { dialog = replacing(newValue ? true : nil, in: { _ in .deleteAll }, where: { $0 == .deleteAll }) }
+    }
+
+    private func replacing<Value>(
+        _ value: Value?,
+        in make: (Value) -> VersionsDialog,
+        where isCurrent: (VersionsDialog) -> Bool
+    ) -> VersionsDialog? {
+        if let value {
+            return make(value)
+        }
+        guard let dialog, isCurrent(dialog) else { return dialog }
+        return nil
+    }
 
     var history: FileVersionHistory? {
         item.flatMap { histories[$0.id] }
@@ -87,8 +182,7 @@ final class VersionsModel {
     }
 
     func beginRestore(_ version: FileVersion, of item: FileItem) {
-        restoreTarget = item
-        versionToRestore = version
+        dialog = .restore(version, target: item)
     }
 
     private static let textCharacterLimit = 200_000
@@ -159,9 +253,8 @@ final class VersionsModel {
     /// button's action runs.
     @discardableResult
     func restoreConfirmed(_ version: FileVersion) -> Task<Void, Never>? {
-        versionToRestore = nil
         let target = restoreTarget
-        restoreTarget = nil
+        versionToRestore = nil
         let name = (target ?? item)?.name ?? ""
         return perform(
             on: target,
@@ -181,13 +274,12 @@ final class VersionsModel {
     }
 
     func beginRename(_ version: FileVersion) {
-        renameDraft = version.label ?? ""
-        versionToRename = version
+        dialog = .rename(version, draft: version.label ?? "")
     }
 
     func renameConfirmed(_ version: FileVersion) {
-        versionToRename = nil
         let label = renameDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+        versionToRename = nil
         perform { client, serverURL, path in
             _ = try await client.updateVersion(serverURL, path, version.id, label, nil)
         }
@@ -317,6 +409,77 @@ enum VersionsMenuPhase: Equatable {
     case unloaded
     case loading
     case loaded(FileVersionHistory)
+}
+
+enum VersionsDialog: Equatable {
+    case restore(FileVersion, target: FileItem?)
+    case rename(FileVersion, draft: String)
+    case delete(FileVersion)
+    case text(VersionTextPreview)
+    case picking(StoreOf<DestinationPickerFeature>)
+    case replace(VersionReplacement)
+    case deleteAll
+
+    var isRestore: Bool {
+        if case .restore = self {
+            true
+        } else {
+            false
+        }
+    }
+
+    var isRename: Bool {
+        if case .rename = self {
+            true
+        } else {
+            false
+        }
+    }
+
+    var isDelete: Bool {
+        if case .delete = self {
+            true
+        } else {
+            false
+        }
+    }
+
+    var isText: Bool {
+        if case .text = self {
+            true
+        } else {
+            false
+        }
+    }
+
+    var isPicking: Bool {
+        if case .picking = self {
+            true
+        } else {
+            false
+        }
+    }
+
+    var isReplace: Bool {
+        if case .replace = self {
+            true
+        } else {
+            false
+        }
+    }
+
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        switch (lhs, rhs) {
+        case let (.restore(a, at), .restore(b, bt)): a == b && at == bt
+        case let (.rename(a, ad), .rename(b, bd)): a == b && ad == bd
+        case let (.delete(a), .delete(b)): a == b
+        case let (.text(a), .text(b)): a == b
+        case let (.picking(a), .picking(b)): a === b
+        case let (.replace(a), .replace(b)): a == b
+        case (.deleteAll, .deleteAll): true
+        default: false
+        }
+    }
 }
 
 /// A version going into another file, ready to confirm.

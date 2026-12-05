@@ -98,12 +98,10 @@
                 Button(role: .destructive) { remove(ids) } label: {
                     Label { Text(L10n.Common.remove) } icon: { MenuIcon.delete.image }
                 }
-                .tint(.negative)
             } else if !selected.isEmpty, selected.allSatisfy({ $0.saved != nil }) {
                 Button(role: .destructive) { remove(ids) } label: {
                     Label { Text(L10n.Common.delete) } icon: { MenuIcon.delete.image }
                 }
-                .tint(.negative)
             }
         }
 

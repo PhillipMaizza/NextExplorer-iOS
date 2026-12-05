@@ -135,6 +135,7 @@ struct BrowseTextEditorTests {
             $0.previewItem = afterSave(notes, "one")
             $0.savingTexts = [:]
             $0.textContent = "one"
+            $0.textPreview.notice = .saved
         }
         #expect(saves.value == ["one"])
     }
@@ -178,6 +179,7 @@ struct BrowseTextEditorTests {
             $0.previewItem = afterSave(other, "two")
             $0.savingTexts[other.id] = nil
             $0.textContent = "two"
+            $0.textPreview.notice = .saved
         }
         gate.open()
         await store.receive(\.textSaveResponse) {
@@ -257,6 +259,7 @@ struct BrowseTextEditorTests {
             $0.previewItem = afterSave(notes, "mine")
             $0.savingTexts = [:]
             $0.textContent = "mine"
+            $0.textPreview.notice = .saved
         }
         #expect(sent.value == ["mine", "mine"])
     }

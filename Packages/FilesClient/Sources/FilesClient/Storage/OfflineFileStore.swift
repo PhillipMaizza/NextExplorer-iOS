@@ -590,14 +590,7 @@ public extension OfflineFileStore {
     /// copy opens first, online or not. An item with no pinned copy comes back unchanged.
     func matchingPinnedCopy(_ item: FileItem) -> FileItem {
         guard !item.isDirectory, let metadata = copyMetadata(item.id) else { return item }
-        return FileItem(
-            name: item.name,
-            path: item.path,
-            dateModified: metadata.dateModified,
-            size: metadata.size,
-            kind: item.kind,
-            supportsThumbnail: item.supportsThumbnail
-        )
+        return item.changing(dateModified: metadata.dateModified, size: metadata.size)
     }
 
     /// The pinned folder that keeps `path` on the device, the nearest one when folders nest; nil when

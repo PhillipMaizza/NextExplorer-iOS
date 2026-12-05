@@ -173,12 +173,12 @@
                         Text(L10n.Uploads.uploadMore)
                     }
                 }
-                .buttonStyle(.macDS(.primary))
+                .buttonStyle(.macDS(.outline))
                 .fixedSize()
             }
             if canRetryFailed {
                 Button(L10n.Common.retryFailed, action: onRetryFailed)
-                    .buttonStyle(.macDS(.secondary))
+                    .buttonStyle(.macDS(.outline))
                     .fixedSize()
             }
         }
@@ -186,11 +186,11 @@
         @ViewBuilder
         private var trailingButtons: some View {
             Button(L10n.Common.clearFinished, action: onClear)
-                .buttonStyle(.macDS(.secondary))
+                .buttonStyle(.macDS(.outline))
                 .disabled(!canClear)
                 .fixedSize()
             Button(L10n.Common.done, action: onMinimize ?? onClose)
-                .buttonStyle(.macDS(.secondary))
+                .buttonStyle(.macDS(.primary))
                 .keyboardShortcut(.defaultAction)
                 .fixedSize()
         }

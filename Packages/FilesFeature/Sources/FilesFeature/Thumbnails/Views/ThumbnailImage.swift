@@ -9,6 +9,7 @@ import SwiftUI
 #endif
 
 private enum Constants {
+    static let textPageInset: CGFloat = .space16
     /// How often a thumbnail the server is still making is asked for, and how long to wait between
     /// asks when the server doesn't say. About 40 seconds in all, enough for a long video.
     static let pendingAttempts = 20
@@ -90,9 +91,8 @@ struct ThumbnailImage: View {
     var body: some View {
         Group {
             if let snippet, isGridWell {
-                GridWellSymbol(kind: loader.item.kind) { _ in
-                    TextThumbnailView(snippet: snippet)
-                }
+                TextThumbnailView(snippet: snippet)
+                    .padding(Constants.textPageInset)
             } else if let snippet {
                 TextThumbnailView(snippet: snippet)
             } else if let uiImage {

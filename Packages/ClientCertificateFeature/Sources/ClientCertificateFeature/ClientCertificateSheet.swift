@@ -14,9 +14,12 @@ private enum Metrics {
 }
 
 /// Installs, replaces or removes the client certificate for one server. A native form sheet on
-/// the Mac, a design system card sheet everywhere else.
+/// the Mac and iPad, a design system card sheet on iPhone.
 public struct ClientCertificateSheet: View {
     @Bindable var store: StoreOf<ClientCertificateFeature>
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
 
     public init(store: StoreOf<ClientCertificateFeature>) {
         self.store = store
@@ -52,11 +55,16 @@ public struct ClientCertificateSheet: View {
             }
     }
 
+    @ViewBuilder
     private var content: some View {
         #if os(macOS)
             ClientCertificateMacForm(store: store)
         #else
-            phoneBody
+            if isRegularLayout {
+                ClientCertificateMacForm(store: store)
+            } else {
+                phoneBody
+            }
         #endif
     }
 

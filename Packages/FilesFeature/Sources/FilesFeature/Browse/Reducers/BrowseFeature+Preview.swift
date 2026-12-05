@@ -203,6 +203,10 @@ extension BrowseFeature.State {
         return Array(displayedItems.filter { !$0.isDirectory && !$0.isGoogleDocsPointer })
     }
 
+    var archivePeekID: String? {
+        isArchivePeek ? previewItem?.id : nil
+    }
+
     var isArchivePeek: Bool {
         #if os(macOS)
             guard let item = previewItem else { return false }

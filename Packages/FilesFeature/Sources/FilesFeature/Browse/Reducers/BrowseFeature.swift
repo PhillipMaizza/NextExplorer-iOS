@@ -82,6 +82,7 @@ public struct BrowseFeature {
         var refreshingFolderSizeIDs: Set<FileItem.ID> = []
         public var access: FileAccess?
         public var shareName: String?
+        public var shareTarget: FileItem?
         /// The folder listing load lifecycle. `phase.hasLoaded` flips true the first time a
         /// browse response lands (success or failure), so the view shows the loading skeleton
         /// rather than the empty state until then; `phase.errorMessage` carries a failed load.
@@ -207,6 +208,7 @@ public struct BrowseFeature {
         /// The "Permissions" sheet for a single item: view/chmod/chown via `/api/permissions`.
         @Presents public var permissions: PermissionsFeature.State?
         @Presents public var officeEditor: OfficeEditorFeature.State?
+        @Presents var archiveBrowser: ArchiveBrowserFeature.State?
         /// Set once a transfer finishes; `BrowseContentView` turns this into a success toast,
         /// mirroring `downloadSuccessMessage`'s lifecycle.
         public var transferSuccessMessage: String?
@@ -372,6 +374,8 @@ public struct BrowseFeature {
         }
 
         public var textSaveError: String?
+        var textPreview = TextPreviewState()
+        var gallery = GalleryChrome()
         public var isLoadingTextContent: Bool {
             textPhase == .loading
         }
@@ -644,6 +648,7 @@ public struct BrowseFeature {
         case openDownloadsFromPreview
         /// "View in Shared" tapped on the created share link sheet while a preview cover is up.
         case goToSharedTabFromPreview
+        case shareTargetChanged(FileItem?)
         case renameResponse(Result<RenameResult, FilesClientError>)
         case newFolderTapped
         case newFolderCancelled
@@ -766,6 +771,7 @@ public struct BrowseFeature {
         case permissionsTapped(FileItem)
         case permissions(PresentationAction<PermissionsFeature.Action>)
         case officeEditor(PresentationAction<OfficeEditorFeature.Action>)
+        case archiveBrowser(PresentationAction<ArchiveBrowserFeature.Action>)
         case previewWithoutEditorTapped(FileItem)
         case infoDismissed
         case infoMetadataResponse(Result<FileMetadata, FilesClientError>)
@@ -783,6 +789,8 @@ public struct BrowseFeature {
         case textSaveOverwriteTapped
         case textSaveReloadTapped
         case textSaveConflictDismissed
+        case textPreview(TextPreviewAction)
+        case gallery(GalleryAction)
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -858,6 +866,7 @@ public struct BrowseFeature {
             Reduce(reduceSelection)
             Reduce(reduceMoves)
             Reduce(reduceInfo)
+            Reduce(reducePreviewChrome)
             Reduce(reduceFolderSizes)
             Reduce(reduceLaunchFolder)
         }
@@ -872,6 +881,20 @@ public struct BrowseFeature {
         }
         .ifLet(\.$officeEditor, action: \.officeEditor) {
             OfficeEditorFeature()
+        }
+        .ifLet(\.$archiveBrowser, action: \.archiveBrowser) {
+            ArchiveBrowserFeature()
+        }
+        .onChange(of: \.archivePeekID) { _, id in
+            Reduce { state, _ in
+                let closing = state.archiveBrowser
+                state.archiveBrowser = id == nil
+                    ? nil
+                    : state.previewItem.map {
+                        ArchiveBrowserFeature.State(archive: $0, serverURL: state.serverURL)
+                    }
+                return closing.map { ArchiveBrowserFeature.release($0.source) } ?? .none
+            }
         }
         // An inspector open on an item that left this folder (deleted, moved away, gone in a
         // refresh) closes, rather than offering actions on a path that no longer exists.

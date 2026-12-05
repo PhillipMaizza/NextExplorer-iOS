@@ -84,6 +84,7 @@ VIEW_LIKE = re.compile(r":[^{]*\b(View|ViewModifier|\w*Style|Layout|Shape|\w*Rep
 WIRE_MODEL = re.compile(r"\b(Codable|Decodable|Encodable)\b")
 DATA_PACKAGES = ("Packages/CoreModels/", "Packages/FilesClient/", "Packages/AuthClient/", "Packages/NetworkClient/")
 NEGATED_PLATFORM = re.compile(r"#(if|elseif)\s+!os\(")
+ITEM_REBUILD = re.compile(r"\bsupportsThumbnail:\s*\w+\.supportsThumbnail\b")
 BYTE_STREAM = re.compile(r"URLSession\.bytes|\.bytes\((for|from):")
 RIGHT_CLICK = re.compile(r"\.rightClick\(\)")
 MAC_UI_HELPERS = "NextExplorerUITests/MacUITestCase.swift"
@@ -194,6 +195,8 @@ def check_lines(path, lines, content, denylist):
                 findings.append(f"{where}: literal equal to a DS token, use the token: {text.strip()}")
             if SYMBOL_LITERAL.search(code) and not in_preview and not path.endswith(ICON_CATALOG):
                 findings.append(f"{where}: symbol name literal, add it to IconKit: {text.strip()}")
+            if ITEM_REBUILD.search(code):
+                findings.append(f"{where}: FileItem rebuilt field by field drops fields, use changing(...)")
             if LOADING_FLAG.search(code) and "{" not in code:
                 findings.append(f"{where}: stored loading flag, model a DataPhase")
             for name in BOOL_DECL.findall(code):

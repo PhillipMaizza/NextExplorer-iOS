@@ -1,3 +1,4 @@
+import ComposableArchitecture
 import Network
 import SwiftUI
 
@@ -10,19 +11,55 @@ enum DeviceNetwork: Equatable, Sendable {
     }
 }
 
+struct DeviceNetworkClient: Sendable {
+    var updates: @Sendable () -> AsyncStream<DeviceNetwork>
+}
+
+extension DeviceNetworkClient: DependencyKey {
+    static let liveValue = DeviceNetworkClient {
+        AsyncStream { continuation in
+            let monitor = NWPathMonitor()
+            monitor.pathUpdateHandler = { continuation.yield(DeviceNetwork($0)) }
+            continuation.onTermination = { _ in monitor.cancel() }
+            monitor.start(queue: DispatchQueue(label: "DeviceNetworkClient"))
+        }
+    }
+
+    static let testValue = DeviceNetworkClient { AsyncStream { _ in } }
+    static let previewValue = testValue
+}
+
+extension DeviceNetworkClient {
+    static func fixed(_ network: DeviceNetwork) -> DeviceNetworkClient {
+        DeviceNetworkClient {
+            AsyncStream { continuation in
+                continuation.yield(network)
+            }
+        }
+    }
+}
+
+extension DependencyValues {
+    var deviceNetwork: DeviceNetworkClient {
+        get { self[DeviceNetworkClient.self] }
+        set { self[DeviceNetworkClient.self] = newValue }
+    }
+}
+
 extension EnvironmentValues {
     @Entry var deviceNetwork: DeviceNetwork = .connected
 }
 
 private struct DeviceNetworkMonitor: ViewModifier {
+    @Dependency(\.deviceNetwork) private var client
     @State private var network: DeviceNetwork = .connected
 
     func body(content: Content) -> some View {
         content
             .environment(\.deviceNetwork, network)
             .task {
-                for await path in NWPathMonitor() {
-                    network = DeviceNetwork(path)
+                for await value in client.updates() {
+                    network = value
                 }
             }
     }

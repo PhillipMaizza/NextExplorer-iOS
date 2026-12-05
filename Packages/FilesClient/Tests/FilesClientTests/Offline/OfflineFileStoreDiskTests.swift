@@ -446,6 +446,20 @@ struct OfflineFileStoreDiskTests {
         #expect(store.localURL(resolved) != nil)
     }
 
+    @Test(arguments: [nil, "access", "volume"])
+    func aPinnedCopyMatchKeepsTheItemsAccessRule(rule: String?) throws {
+        let scope = makeScope()
+        let store = OfflineFileStore.liveValue.pinned(to: scope)
+        defer { OfflineFileStore.liveValue.removeAccount(scope) }
+        let pinned = try seed(TestFile.aText, in: TestFolder.docs, bytes: 3, scope: scope)
+        let hit = FileItem(
+            name: pinned.name, path: pinned.path, dateModified: MockDate.date.addingTimeInterval(500),
+            size: 0, kind: TestKind.text, readOnly: rule
+        )
+
+        #expect(store.matchingPinnedCopy(hit).readOnly == rule)
+    }
+
     @Test
     func anItemWithNoPinnedCopyOrAFolderIsLeftAsItIs() {
         let scope = makeScope()

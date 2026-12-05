@@ -73,9 +73,9 @@ struct LoginCredentialsPage: View {
             }
             if isLocalEnabled {
                 if locked == nil {
-                    labeled(L10n.Login.identifierField) { identifierField }
+                    labeled(L10n.Login.identifierField, isFilled: !store.identifier.isEmpty) { identifierField }
                 }
-                labeled(L10n.Login.passwordField) { passwordField }
+                labeled(L10n.Login.passwordField, isFilled: !store.password.isEmpty) { passwordField }
                 #if os(iOS)
                     errorNote
                 #endif
@@ -184,17 +184,16 @@ struct LoginCredentialsPage: View {
         LoginFormFeature.normalizedURL(scheme: store.scheme, host: store.host)
     }
 
-    @ViewBuilder
-    private func labeled(_ label: String, @ViewBuilder field: () -> some View) -> some View {
-        if isLabeled {
-            VStack(alignment: .leading, spacing: .space8) {
+    private func labeled(_ label: String, isFilled: Bool, @ViewBuilder field: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: .space8) {
+            if isLabeled || isFilled {
                 DSFieldLabel(label, uppercased: false)
                     .accessibilityHidden(true)
-                field()
+                    .transition(.opacity.combined(with: .move(edge: .bottom)))
             }
-        } else {
             field()
         }
+        .animation(DSMotion.stateFade, value: isFilled)
     }
 
     @ViewBuilder

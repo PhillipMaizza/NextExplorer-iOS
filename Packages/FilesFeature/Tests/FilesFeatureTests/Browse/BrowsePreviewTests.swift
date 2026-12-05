@@ -46,6 +46,11 @@ struct BrowsePreviewTests {
 
         await store.send(.rowTapped(file)) {
             $0.previewItem = file
+            #if os(macOS)
+                if viewer.name == FilesFeatureTestValue.bundleName {
+                    $0.archiveBrowser = ArchiveBrowserFeature.State(archive: file, serverURL: $0.serverURL)
+                }
+            #endif
         }
     }
 
@@ -259,6 +264,7 @@ struct BrowsePreviewTests {
             $0.textContent = "hello world"
             $0.previewItem = BrowseFixtures.file(TestFile.notes, size: 10)
                 .changing(dateModified: MockDate.date, size: Int64("hello world".utf8.count))
+            $0.textPreview.notice = .saved
         }
         #expect(saved.value == ["notes.txt: hello world"])
     }

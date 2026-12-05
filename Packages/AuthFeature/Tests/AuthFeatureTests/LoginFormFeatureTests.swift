@@ -8,7 +8,7 @@ import Testing
 import TestUtils
 
 @MainActor
-@Suite("LoginFormFeature")
+@Suite("LoginFormFeature", .isolatedDependencies)
 struct LoginFormFeatureTests {
     private typealias Support = LoginFormTestSupport
     private typealias Store = LoginFormTestSupport.Store
@@ -270,6 +270,28 @@ struct LoginFormFeatureTests {
         }
     }
 
+    struct PortHintCase: Sendable {
+        let scheme: LoginFormFeature.URLScheme
+        let host: String
+        let expected: Bool
+    }
+
+    @Test(
+        "The port hint shows for a typed http address without a port, whatever has focus",
+        arguments: [
+            PortHintCase(scheme: .http, host: "192.168.1.50", expected: true),
+            PortHintCase(scheme: .http, host: "192.168.1.50/files", expected: true),
+            PortHintCase(scheme: .http, host: "192.168.1.50:3000", expected: false),
+            PortHintCase(scheme: .http, host: "192.168.1.50:3000/files", expected: false),
+            PortHintCase(scheme: .http, host: "  ", expected: false),
+            PortHintCase(scheme: .https, host: TestHost.server, expected: false),
+        ]
+    )
+    func missingPortHint(_ testCase: PortHintCase) {
+        let state = LoginFormFeature.State(scheme: testCase.scheme, host: testCase.host)
+        #expect(state.showsMissingPortHint == testCase.expected)
+    }
+
     @Test("A manual scheme pick sticks while typing, until the field is cleared")
     func manualSchemePickSticks() async {
         let store = Support.makeStore(LoginFormFeature.State(), clock: TestClock())
@@ -396,5 +418,19 @@ struct LoginFormFeatureTests {
         // unhandled received action and fail the finish.
         await clock.advance(by: .seconds(5))
         await store.finish()
+    }
+
+    @Test("The scheme menu and the server info sheet are one state", arguments: [
+        (LoginFormFeature.Presented?.none, LoginFormFeature.Presented?.some(.schemeMenu)),
+        (LoginFormFeature.Presented?.some(.schemeMenu), LoginFormFeature.Presented?.some(.serverInfo)),
+        (LoginFormFeature.Presented?.some(.serverInfo), LoginFormFeature.Presented?.none),
+    ])
+    func presentedChanges(from start: LoginFormFeature.Presented?, to next: LoginFormFeature.Presented?) async {
+        var state = LoginFormFeature.State()
+        state.presented = start
+        let store = TestStore(initialState: state) { LoginFormFeature() }
+        await store.send(.presentedChanged(next)) {
+            $0.presented = next
+        }
     }
 }

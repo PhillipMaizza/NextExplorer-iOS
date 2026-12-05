@@ -53,7 +53,8 @@ extension BrowseFeature.State {
     }
 
     var failureGuide: ListGuide? {
-        switch listingFailure {
+        guard phase.errorMessage != nil else { return nil }
+        return switch listingFailure {
         case .folderMissing: .folderMissing
         case let .serverProblem(statusCode): .serverProblem(statusCode: statusCode)
         case nil: nil

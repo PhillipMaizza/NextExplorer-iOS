@@ -62,6 +62,11 @@ public struct UserManagementFeature {
         }
     }
 
+    public enum SortSheetPhase: Equatable, Sendable {
+        case hidden
+        case shown
+    }
+
     public enum DetailTab: String, Hashable, Sendable, CaseIterable {
         case profile
         case security
@@ -145,6 +150,7 @@ public struct UserManagementFeature {
         public var accessMode: ShareAccessMode = .readwrite
         public var isSubmitting = false
         public var errorMessage: String?
+        public var browsePhase: DataPhase = .idle
         var otherVolumes: [UserVolume] = []
 
         var isEditing: Bool {
@@ -180,6 +186,7 @@ public struct UserManagementFeature {
         public var searchQuery = ""
         public var sortOption: SortOption = .type
         public var sortDirection: BrowseFeature.SortDirection = .ascending
+        public var sortSheet: SortSheetPhase = .hidden
         public var isUserVolumesEnabled = false
         /// `GET /api/features`, loaded once it has answered. The flag load is best effort and
         /// shouldn't block the user list, so a failed one is retried once when a detail screen opens.
@@ -321,6 +328,8 @@ public struct UserManagementFeature {
         case searchQueryChanged(String)
         case sortOptionChanged(SortOption)
         case sortDirectionChanged(BrowseFeature.SortDirection)
+        case sortSheetTapped
+        case sortSheetDismissed
 
         case userTapped(User.ID)
         case detailDismissed
@@ -366,6 +375,7 @@ public struct UserManagementFeature {
         case addVolumeTapped
         case editVolumeTapped(UserVolume)
         case volumeSheetDismissed
+        case volumeBrowsePhaseChanged(DataPhase)
         case volumeLabelChanged(String)
         case volumePathSelected(String)
         case volumeAccessModeChanged(ShareAccessMode)
@@ -427,6 +437,14 @@ public struct UserManagementFeature {
 
             case let .sortDirectionChanged(direction):
                 state.sortDirection = direction
+                return .none
+
+            case .sortSheetTapped:
+                state.sortSheet = .shown
+                return .none
+
+            case .sortSheetDismissed:
+                state.sortSheet = .hidden
                 return .none
 
             case let .userTapped(id):
@@ -777,6 +795,10 @@ public struct UserManagementFeature {
 
             case .volumeSheetDismissed:
                 state.volumeSheet = nil
+                return .none
+
+            case let .volumeBrowsePhaseChanged(phase):
+                state.volumeSheet?.browsePhase = phase
                 return .none
 
             case let .volumeLabelChanged(value):

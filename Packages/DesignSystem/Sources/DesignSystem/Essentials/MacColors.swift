@@ -68,3 +68,9 @@ public extension Color {
         static let macFocusRing = Color.accentText
     #endif
 }
+
+public extension ColorScheme {
+    var cardFill: Color {
+        self == .light ? .macChromeButton : .backgroundSecondary
+    }
+}

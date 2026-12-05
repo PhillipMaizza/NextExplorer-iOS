@@ -40,7 +40,7 @@
                         isFavorite: favoritePaths.contains(result.id),
                         serverURL: serverURL
                     )
-                    .boardTableCell()
+                    .frame(height: BoardTableMetrics.cellHeight + .space4)
                     .rowTag(result.id)
                 }
                 .width(min: BrowseTableMetrics.nameColumnMinWidth)

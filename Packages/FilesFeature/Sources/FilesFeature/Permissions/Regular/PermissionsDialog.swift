@@ -45,7 +45,7 @@ struct PermissionsDialog: View {
     }
 
     private var accessGrid: some View {
-        Grid(horizontalSpacing: .zero, verticalSpacing: .space8) {
+        Grid(horizontalSpacing: .zero, verticalSpacing: .space16) {
             GridRow {
                 Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
                 ForEach(PermissionRight.allCases, id: \.self) { right in

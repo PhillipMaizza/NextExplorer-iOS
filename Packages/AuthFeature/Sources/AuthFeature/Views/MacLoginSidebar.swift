@@ -145,21 +145,9 @@ struct MacLoginFooterLinks: View {
             isServerInfoPresented = true
         }
         .accessibilityHint(L10n.Login.serverInfoAccessibility)
-        MacLoginFooterLink(title: certificateTitle, icon: IconKit.lock) {
-            store.send(.changeClientCertificateTapped)
-        }
-        .disabled(!canManageCertificate)
         if store.isSignInLogOffered {
             LoginDiagnosticsButton(diagnostics: store.diagnostics)
         }
-    }
-
-    private var certificateTitle: String {
-        store.certificateInUse == nil ? L10n.Login.addClientCertificate : L10n.Login.manageClientCertificate
-    }
-
-    private var canManageCertificate: Bool {
-        LoginFormFeature.normalizedURL(scheme: store.scheme, host: store.host) != nil
     }
 }
 

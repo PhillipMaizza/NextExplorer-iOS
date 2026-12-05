@@ -15,7 +15,6 @@ struct VolumeAssignSheet: View {
     @Dependency(\.filesClient) private var filesClient
 
     @State private var listing: AdminDirectoryListing?
-    @State private var browsePhase: DataPhase = .idle
     /// The directory currently being listed; `nil` is the server's volume root. Bound to a
     /// `.task(id:)` so drilling in or out cancels any in flight listing before the next one,
     /// since rapid taps otherwise race and the slower one wins.
@@ -149,9 +148,9 @@ struct VolumeAssignSheet: View {
                         .accessibilityLabel(L10n.UserDetail.directoryPickerOpen(directory.name))
                     }
                 }
-            } else if browsePhase == .loading {
+            } else if sheet?.browsePhase == .loading {
                 DSSpinner().frame(maxWidth: .infinity).padding(.vertical, .space8)
-            } else if let browseError = browsePhase.errorMessage {
+            } else if let browseError = sheet?.browsePhase.errorMessage {
                 Text(browseError).type(.body3(.semibold), style: .error)
             }
         }
@@ -173,15 +172,17 @@ struct VolumeAssignSheet: View {
     }
 
     private func loadDirectories(path: String?) async {
-        browsePhase = .loading
+        store.send(.volumeBrowsePhaseChanged(.loading))
         do {
             let next = try await filesClient.browseAdminDirectories(store.serverURL, path)
             guard !Task.isCancelled else { return }
             listing = next
-            browsePhase = .loaded
+            store.send(.volumeBrowsePhaseChanged(.loaded))
         } catch {
             guard !Task.isCancelled else { return }
-            browsePhase = .failed((error as? FilesClientError)?.userMessage ?? L10n.UserDetail.directoryPickerFailed)
+            store
+                .send(.volumeBrowsePhaseChanged(.failed((error as? FilesClientError)?.userMessage ?? L10n.UserDetail
+                        .directoryPickerFailed)))
         }
     }
 }

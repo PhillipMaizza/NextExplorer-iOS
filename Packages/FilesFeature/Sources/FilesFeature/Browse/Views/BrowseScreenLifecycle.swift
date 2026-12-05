@@ -13,8 +13,8 @@ struct BrowseScreenLifecycle: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            // The share target is view local state; clear it whenever the preview closes so a
-            // stale value can't reopen the share sheet over the next preview.
+            // Clear the share target whenever the preview closes so a stale value can't
+            // reopen the share sheet over the next preview.
             .onChange(of: store.previewItem == nil) { _, previewClosed in
                 if previewClosed {
                     shareTarget = nil

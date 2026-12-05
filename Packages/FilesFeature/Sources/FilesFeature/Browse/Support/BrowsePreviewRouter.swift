@@ -107,6 +107,7 @@ struct BrowsePreviewRouter: View {
                     serverURL: store.serverURL,
                     preload: GalleryPreload(itemID: item.id, fileURL: store.previewFileURL, text: store.textContent),
                     actions: actions,
+                    store: store,
                     onDismiss: { store.send(.previewDismissed) },
                     onCurrentItemChange: onGalleryItemChange
                 )
@@ -158,6 +159,7 @@ struct BrowsePreviewRouter: View {
                     initialItem: item,
                     serverURL: store.serverURL,
                     actions: actions,
+                    store: store,
                     onDismiss: { store.send(.previewDismissed) },
                     onCurrentItemChange: onGalleryItemChange
                 )
@@ -202,6 +204,8 @@ struct BrowsePreviewRouter: View {
             onRetry: { store.send(.textContentRetryTapped) },
             // Opened from the gallery's Edit, closing goes back to the gallery on this file.
             onDismiss: { store.send(store.isPreviewEditing ? .previewEditorClosed : .previewDismissed) },
+            state: store.textPreview,
+            send: { store.send(.textPreview($0)) },
             shouldStartEditing: store.newlyCreatedFileID == item.id || store.isPreviewEditing,
             canEdit: store.state.actions(for: item).canEditText
         )

@@ -6,6 +6,8 @@
     private enum Metrics {
         static let dash: [CGFloat] = [6, 4]
         static let dashOpacity: Double = .opacityWash
+        static let tileWidth: CGFloat = 112
+        static let tileHeight: CGFloat = 80
     }
 
     struct MacBrowseDropZone: View {
@@ -22,21 +24,21 @@
                     .padding(.top, .space4)
                 Text(L10n.EmptyState.folderEmpty)
                     .type(.body1(.regular), style: .secondary)
-                HStack(spacing: .space8) {
+                HStack(spacing: .space12) {
                     if canCreateFolder {
-                        Button(action: onCreateFolder) {
-                            Label { Text(L10n.Browse.actionNewFolder) } icon: { MenuIcon.newFolder.image }
-                        }
+                        ZoneTile(
+                            title: L10n.Browse.actionNewFolder,
+                            icon: MenuIcon.newFolder.image,
+                            action: onCreateFolder
+                        )
                     }
-                    Button(action: onUpload) {
-                        Label { Text(L10n.Uploads.actionUploadFromFiles) } icon: { MenuIcon.upload.image }
-                    }
+                    ZoneTile(title: L10n.Uploads.actionUploadFromFiles, icon: MenuIcon.upload.image, action: onUpload)
                 }
-                .buttonStyle(.macDS(.secondary))
-                .padding(.top, .space8)
+                .padding(.top, .space16)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .multilineTextAlignment(.center)
-            .padding(.horizontal, .size96)
+            .padding(.horizontal, .space32)
             .padding(.vertical, .size56)
             .overlay {
                 RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous)
@@ -45,8 +47,34 @@
                         style: StrokeStyle(lineWidth: .borderWidthFocused, dash: Metrics.dash)
                     )
             }
-            .padding(.space40)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .padding(.space24)
+        }
+    }
+
+    private struct ZoneTile: View {
+        let title: String
+        let icon: Image
+        let action: () -> Void
+
+        var body: some View {
+            Button(action: action) {
+                VStack(spacing: .space8) {
+                    icon
+                        .resizable()
+                        .scaledToFit()
+                        .macSquare(.iconSmall)
+                    Text(title)
+                        .type(.body3(.semibold))
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .foregroundStyle(Color.primaryDS)
+                .frame(minWidth: Metrics.tileWidth, minHeight: Metrics.tileHeight)
+                .padding(.horizontal, .space16)
+                .macGroupedRows()
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
         }
     }
 

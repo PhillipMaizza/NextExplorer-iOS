@@ -17,7 +17,7 @@
         func outlineToneColoursTheLabelAndBorder() {
             #expect(DSButtonStyle.outline.macForeground(isDestructive: false, tone: .success) == .positiveText)
             #expect(DSButtonStyle.outline.macForeground(isDestructive: true, tone: .success) == .negativeText)
-            #expect(DSButtonStyle.outline.macBorder(isDestructive: false, tone: .neutral) == .macChromeDisabled)
+            #expect(DSButtonStyle.outline.macBorder(isDestructive: false, tone: .neutral) == .macLine)
             #expect(DSButtonStyle.secondary.macBorder(isDestructive: false, tone: .success) == .clear)
         }
 

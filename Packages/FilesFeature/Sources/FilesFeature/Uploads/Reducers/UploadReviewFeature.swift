@@ -35,6 +35,13 @@ public struct UploadReviewFeature {
         case failed
     }
 
+    public enum Picker: Equatable, Sendable {
+        case files
+        case photos
+        case camera
+        case cameraDenied
+    }
+
     @ObservableState
     public struct State: Equatable, Sendable {
         public var serverURL: URL
@@ -53,6 +60,8 @@ public struct UploadReviewFeature {
         /// Drives the "Discard upload?" confirmation: raised when the user tries to close the
         /// sheet while it still holds staged files.
         public var isConfirmingCancel = false
+        public var picker: Picker?
+        public var previewedFileID: PickedFile.ID?
         @Presents public var folderPicker: DestinationPickerFeature.State?
 
         public init(serverURL: URL, files: [PickedFile] = [], startingDestination: String, preparingCount: Int = 0) {
@@ -95,6 +104,8 @@ public struct UploadReviewFeature {
         case filePrepared(PickedFile)
         /// One `stage` batch drained: `requested` items asked for, `staged` actually copied.
         case stagingBatchFinished(requested: Int, staged: Int)
+        case pickerChanged(Picker?)
+        case previewChanged(PickedFile.ID?)
         case pathTapped
         case folderPicker(PresentationAction<DestinationPickerFeature.Action>)
         case removeFileTapped(id: PickedFile.ID)
@@ -163,6 +174,14 @@ public struct UploadReviewFeature {
                     return .none
                 }
                 return .send(.delegate(.cancelled))
+
+            case let .pickerChanged(picker):
+                state.picker = picker
+                return .none
+
+            case let .previewChanged(id):
+                state.previewedFileID = id
+                return .none
 
             case .pathTapped:
                 state.folderPicker = DestinationPickerFeature.State(

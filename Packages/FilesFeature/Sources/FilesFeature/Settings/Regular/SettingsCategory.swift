@@ -2,7 +2,7 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-enum SettingsCategory: String, CaseIterable, Identifiable {
+public enum SettingsCategory: String, CaseIterable, Identifiable, Sendable {
     case accounts
     case appearance
     case files
@@ -23,7 +23,7 @@ enum SettingsCategory: String, CaseIterable, Identifiable {
     case versions
     case about
 
-    var id: String {
+    public var id: String {
         rawValue
     }
 

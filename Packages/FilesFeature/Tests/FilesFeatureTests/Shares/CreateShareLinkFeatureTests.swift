@@ -334,6 +334,38 @@ struct CreateShareLinkFeatureTests {
         #expect(state.shareLink?.absoluteString == "\(TestHost.serverURLString)/share/TOK123")
     }
 
+    @Test(arguments: [CreateShareLinkFeature.CopiedField.shareLink, .directLink])
+    func copyFeedbackShowsThenClearsAfterItsDelay(_ field: CreateShareLinkFeature.CopiedField) async {
+        let clock = TestClock()
+        var state = makeState()
+        state.step = .created(makeCreated())
+        let store = TestStore(initialState: state) {
+            CreateShareLinkFeature()
+        } withDependencies: {
+            $0.continuousClock = clock
+        }
+
+        await store.send(.copyTapped(field)) { $0.copied = field }
+        await clock.advance(by: .seconds(CreateShareLinkFeature.copyFeedbackSeconds))
+        await store.receive(.copyFeedbackExpired) { $0.copied = nil }
+    }
+
+    @Test
+    func copyingTheOtherFieldKeepsItsOwnFullDelay() async {
+        let clock = TestClock()
+        let store = TestStore(initialState: makeState()) {
+            CreateShareLinkFeature()
+        } withDependencies: {
+            $0.continuousClock = clock
+        }
+
+        await store.send(.copyTapped(.shareLink)) { $0.copied = .shareLink }
+        await clock.advance(by: .seconds(1))
+        await store.send(.copyTapped(.directLink)) { $0.copied = .directLink }
+        await clock.advance(by: .seconds(CreateShareLinkFeature.copyFeedbackSeconds))
+        await store.receive(.copyFeedbackExpired) { $0.copied = nil }
+    }
+
     @Test
     func directLinkAppendsTheModeQuery() {
         var state = makeState()

@@ -25,7 +25,10 @@ struct AccountSwitchPanel: View {
     let dismissThen: (@escaping () -> Void) -> Void
     let openAccountSettings: () -> Void
     var revealConfirmation: () -> Void = {}
-    @State private var addMenuPhase = DisclosureState.collapsed
+
+    private var isAddPageShown: Bool {
+        store.accountPanel == .addAccount
+    }
 
     var body: some View {
         content
@@ -39,10 +42,10 @@ struct AccountSwitchPanel: View {
         #if os(macOS)
             mainPage
                 .padding(.space12)
-                .animation(DSMotion.quickFade, value: addMenuPhase)
+                .animation(DSMotion.quickFade, value: store.accountPanel)
         #else
             ZStack(alignment: .topLeading) {
-                if addMenuPhase.isExpanded {
+                if isAddPageShown {
                     addPage
                         .transition(.move(edge: .trailing).combined(with: .opacity))
                 } else {
@@ -52,7 +55,7 @@ struct AccountSwitchPanel: View {
             }
             .padding(.space12)
             .clipShape(Rectangle())
-            .animation(DSMotion.pageTransition, value: addMenuPhase)
+            .animation(DSMotion.pageTransition, value: store.accountPanel)
         #endif
     }
 
@@ -80,10 +83,10 @@ struct AccountSwitchPanel: View {
 
     private var addAccount: some View {
         #if os(macOS)
-            AccountAddRow(isShown: addMenuPhase.isExpanded) { addMenuPhase = .expanded }
-                .onHoverEnter { addMenuPhase = .expanded }
+            AccountAddRow(isShown: isAddPageShown) { store.send(.accountPanelChanged(.addAccount)) }
+                .onHoverEnter { store.send(.accountPanelChanged(.addAccount)) }
                 .overlay(alignment: .bottomLeading) {
-                    if addMenuPhase.isExpanded {
+                    if isAddPageShown {
                         addChoices
                             .padding(.space8)
                             .frame(width: AddAccountChoiceList.panelWidth)
@@ -93,14 +96,14 @@ struct AccountSwitchPanel: View {
                     }
                 }
         #else
-            AccountAddRow(isShown: false) { addMenuPhase = .expanded }
+            AccountAddRow(isShown: false) { store.send(.accountPanelChanged(.addAccount)) }
         #endif
     }
 
     #if os(iOS)
         private var addPage: some View {
             VStack(alignment: .leading, spacing: .space4) {
-                Button { addMenuPhase = .collapsed } label: {
+                Button { store.send(.accountPanelChanged(.accounts)) } label: {
                     HStack(spacing: .space8) {
                         IconKit.back
                             .iconFrame(.iconXSmall)
@@ -167,7 +170,9 @@ struct AccountSwitchPanel: View {
 
     private func collapseAddMenu() {
         #if os(macOS)
-            addMenuPhase = .collapsed
+            if isAddPageShown {
+                store.send(.accountPanelChanged(.accounts))
+            }
         #endif
     }
 }

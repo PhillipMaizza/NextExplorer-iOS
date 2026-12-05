@@ -135,7 +135,7 @@ extension DSNavigationRow.Role {
         switch self {
         case .standard: .secondaryDS
         case .accent: .accentText
-        case .destructive: .negative
+        case .destructive: .negativeText
         }
     }
 

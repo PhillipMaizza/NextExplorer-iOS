@@ -7,8 +7,8 @@
 
     struct RegularSettingsRoot: View {
         @Bindable var store: StoreOf<SettingsFeature>
-        @State private var path: [SettingsCategory] = []
         @State private var presented: Presented?
+        @Environment(\.colorScheme) private var colorScheme
 
         private enum Presented {
             case discardPrompt
@@ -16,7 +16,7 @@
         }
 
         var body: some View {
-            NavigationStack(path: $path) {
+            NavigationStack(path: $store.categoryPath.sending(\.categoryPathChanged)) {
                 categoryList
                     .safeAreaInset(edge: .top, spacing: .zero) {
                         PaneHeader(
@@ -32,12 +32,7 @@
                     }
                     .toolbar(.hidden, for: .navigationBar)
             }
-            .onChange(of: store.requestedCategory, initial: true) { _, category in
-                guard let category else { return }
-                path = [category]
-                store.send(.requestedCategoryOpened)
-            }
-            .onChange(of: path) { previous, current in
+            .onChange(of: store.categoryPath) { previous, current in
                 guard current.count < previous.count, let left = previous.last else { return }
                 release(left)
             }
@@ -45,7 +40,7 @@
                 L10n.EditShare.discardTitle,
                 isPresented: $presented.isPresenting(.discardPrompt)
             ) {
-                Button(L10n.EditShare.discard, role: .destructive) { path.removeAll() }
+                Button(L10n.EditShare.discard, role: .destructive) { store.send(.categoryPathChanged([])) }
                 Button(L10n.EditShare.keepEditing, role: .cancel) {}
             } message: {
                 Text(L10n.TextPreview.unsavedMessage)
@@ -57,19 +52,19 @@
                 Section {
                     ForEach(SettingsCategory.everyone) { row($0) }
                 }
-                .listRowBackground(Color.backgroundSecondary)
+                .listRowBackground(colorScheme.cardFill)
                 if store.user.isAdmin {
                     Section {
                         ForEach(SettingsCategory.admin) { row($0) }
                     } header: {
                         DSFieldLabel(L10n.Settings.sectionAdmin)
                     }
-                    .listRowBackground(Color.backgroundSecondary)
+                    .listRowBackground(colorScheme.cardFill)
                 }
                 Section {
                     ForEach(SettingsCategory.app) { row($0) }
                 }
-                .listRowBackground(Color.backgroundSecondary)
+                .listRowBackground(colorScheme.cardFill)
             }
             .scrollContentBackground(.hidden)
             .accessibilityIdentifier(AccessibilityIdentifiers.Settings.categoryList)
@@ -78,7 +73,7 @@
 
         private func row(_ category: SettingsCategory) -> some View {
             DSNavigationRow(title: category.title, icon: category.icon) {
-                path = [category]
+                store.send(.categoryPathChanged([category]))
             }
         }
 
@@ -98,7 +93,7 @@
             if hasUnsavedChanges(in: category) {
                 presented = .discardPrompt
             } else {
-                path.removeAll()
+                store.send(.categoryPathChanged([]))
             }
         }
 

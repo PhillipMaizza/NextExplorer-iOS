@@ -51,6 +51,7 @@ struct LoginDiagnosticsSheet: View {
 
     private enum Constants {
         static let maxHeightFraction: CGFloat = 0.9
+        static let macWidth: CGFloat = 440
     }
 
     var body: some View {
@@ -77,23 +78,19 @@ struct LoginDiagnosticsSheet: View {
             .padding(.vertical, .space24)
         } footer: {
             DSSheetFooter {
-                #if os(iOS)
-                    VStack(spacing: .space12) {
-                        shareButton
-                        copyButton
-                    }
-                #else
-                    HStack(spacing: .space12) {
-                        copyButton
-                        shareButton
-                    }
-                #endif
+                VStack(spacing: .space12) {
+                    copyButton
+                    shareButton
+                }
             }
         }
+        #if os(macOS)
+        .frame(width: Constants.macWidth)
+        #endif
     }
 
     private var copyButton: some View {
-        DSButton(L10n.Common.copy, icon: IconKit.copy, style: .outline) {
+        DSButton(L10n.Common.copy, icon: IconKit.copy, style: .primary) {
             PlatformPasteboard.copy(text)
         }
     }
@@ -101,15 +98,9 @@ struct LoginDiagnosticsSheet: View {
     private var shareButton: some View {
         ShareLink(item: text) {
             Text(L10n.Common.share)
-                .type(.label3)
-                .foregroundStyle(Color.onAccent)
-                .frame(maxWidth: .infinity)
-                .frame(height: .size48)
-                .background(
-                    Color.accent,
-                    in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                )
+                .frame(maxWidth: .infinity, minHeight: .size48)
         }
+        .buttonStyle(.macDS(.outline))
     }
 }
 

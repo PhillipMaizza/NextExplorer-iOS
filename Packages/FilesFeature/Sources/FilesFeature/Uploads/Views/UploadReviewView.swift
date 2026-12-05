@@ -26,23 +26,7 @@ private enum Constants {
 struct UploadReviewView: View {
     @Bindable var store: StoreOf<UploadReviewFeature>
 
-    @State private var picker: UploadSource?
-
-    private enum UploadSource {
-        case files
-        case photos
-        case camera
-        case cameraDenied
-    }
-
     @State private var photosSelection: [PhotosPickerItem] = []
-    @State private var previewSelection: PreviewSelection?
-
-    /// The staged file whose full screen QuickLook preview is open; `id` is the row's
-    /// `PickedFile.ID` so the preview can open on it and still swipe across the whole list.
-    private struct PreviewSelection: Identifiable, Equatable {
-        let id: PickedFile.ID
-    }
 
     private func rowIcon(_ image: Image) -> some View {
         image
@@ -59,10 +43,10 @@ struct UploadReviewView: View {
     private var addMoreButton: some View {
         UploadSourceMenu(
             label: { UploadDashedLabel(title: L10n.Uploads.reviewAddMore) },
-            isFilesPickerPresented: $picker.isPresenting(.files),
-            isPhotosPickerPresented: $picker.isPresenting(.photos),
-            isCameraPresented: $picker.isPresenting(.camera),
-            isCameraDeniedAlertPresented: $picker.isPresenting(.cameraDenied)
+            isFilesPickerPresented: $store.picker.sending(\.pickerChanged).isPresenting(.files),
+            isPhotosPickerPresented: $store.picker.sending(\.pickerChanged).isPresenting(.photos),
+            isCameraPresented: $store.picker.sending(\.pickerChanged).isPresenting(.camera),
+            isCameraDeniedAlertPresented: $store.picker.sending(\.pickerChanged).isPresenting(.cameraDenied)
         )
         .disabled(store.isPreparing)
         .opacity(store.isPreparing ? Constants.disabledOpacity : Constants.enabledOpacity)
@@ -183,7 +167,7 @@ struct UploadReviewView: View {
             ForEach(Array(store.files.enumerated()), id: \.element.id) { index, file in
                 UploadFileRow(
                     file: file,
-                    onPreview: { previewSelection = PreviewSelection(id: file.id) },
+                    onPreview: { store.send(.previewChanged(file.id)) },
                     onRemove: { store.send(.removeFileTapped(id: file.id), animation: DSMotion.listDiff) }
                 )
                 if index < store.files.count - 1 {
@@ -220,7 +204,7 @@ struct UploadReviewView: View {
                 store: store,
                 title: title,
                 isServerConnectionInsecure: isServerConnectionInsecure,
-                onAddFiles: { picker = .files }
+                onAddFiles: { store.send(.pickerChanged(.files)) }
             )
         #else
             DSDynamicHeightSheet(maxHeightFraction: Constants.maxHeightFraction) {
@@ -229,6 +213,17 @@ struct UploadReviewView: View {
                 footer
             }
         #endif
+    }
+
+    private var isPreviewing: Binding<Bool> {
+        Binding(
+            get: { store.previewedFileID != nil },
+            set: {
+                if !$0 {
+                    store.send(.previewChanged(nil))
+                }
+            }
+        )
     }
 
     var body: some View {
@@ -250,19 +245,19 @@ struct UploadReviewView: View {
             .sheet(item: $store.scope(state: \.folderPicker, action: \.folderPicker)) { pickerStore in
                 DestinationPickerView(store: pickerStore)
             }
-            .fullScreenCover(item: $previewSelection) { selection in
+            .fullScreenCover(isPresented: isPreviewing) {
                 PickedFilePreview(
                     urls: store.files.map(\.fileURL),
                     names: store.files.map(\.fileName),
-                    initialIndex: store.files.firstIndex(where: { $0.id == selection.id }) ?? 0,
-                    onClose: { previewSelection = nil }
+                    initialIndex: store.files.firstIndex(where: { $0.id == store.previewedFileID }) ?? 0,
+                    onClose: { store.send(.previewChanged(nil)) }
                 )
             }
             .modifier(UploadPickers(
-                isFilesPickerPresented: $picker.isPresenting(.files),
-                isPhotosPickerPresented: $picker.isPresenting(.photos),
-                isCameraPresented: $picker.isPresenting(.camera),
-                isCameraDeniedAlertPresented: $picker.isPresenting(.cameraDenied),
+                isFilesPickerPresented: $store.picker.sending(\.pickerChanged).isPresenting(.files),
+                isPhotosPickerPresented: $store.picker.sending(\.pickerChanged).isPresenting(.photos),
+                isCameraPresented: $store.picker.sending(\.pickerChanged).isPresenting(.camera),
+                isCameraDeniedAlertPresented: $store.picker.sending(\.pickerChanged).isPresenting(.cameraDenied),
                 photosSelection: $photosSelection,
                 onDocumentsPicked: { urls in
                     guard !urls.isEmpty else { return }

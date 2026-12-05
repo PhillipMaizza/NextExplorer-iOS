@@ -27,7 +27,7 @@ public struct DSNote: View {
     }
 
     public var body: some View {
-        HStack(alignment: .top, spacing: .space8) {
+        HStack(alignment: .center, spacing: .space8) {
             kind.icon
                 .iconFrame(.iconSmall)
                 .foregroundStyle(kind.tint)

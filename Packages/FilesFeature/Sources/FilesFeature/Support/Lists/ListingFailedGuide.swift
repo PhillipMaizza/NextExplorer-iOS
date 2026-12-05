@@ -42,7 +42,7 @@ private enum Metrics {
 }
 
 enum ListingFailedVariant {
-    case offline, unreachable, serverProblem, noAccess, other
+    case offline, unreachable, serverProblem, noAccess, folderMissing, other
 
     init(_ reason: LoadFailure, network: DeviceNetwork) {
         switch reason {
@@ -57,6 +57,7 @@ enum ListingFailedVariant {
         switch self {
         case .offline: IconKit.macSidebarOffline
         case .noAccess: IconKit.lock
+        case .folderMissing: IconKit.folder
         case .unreachable, .serverProblem, .other: IconKit.warning
         }
     }
@@ -71,6 +72,7 @@ enum ListingFailedVariant {
         case .unreachable: L10n.EmptyGuide.listFailedTitle
         case .serverProblem: L10n.EmptyGuide.serverProblemTitle
         case .noAccess: L10n.EmptyGuide.listFailedNoAccessTitle
+        case .folderMissing: L10n.EmptyGuide.folderMissingTitle
         case .other: L10n.EmptyGuide.listFailedOtherTitle
         }
     }
@@ -80,6 +82,7 @@ enum ListingFailedVariant {
         case .offline, .unreachable: L10n.EmptyGuide.listFailedChecks
         case .serverProblem: L10n.EmptyGuide.listFailedServerBody
         case .noAccess: L10n.EmptyGuide.listFailedNoAccessBody
+        case .folderMissing: L10n.EmptyGuide.folderMissingBody
         case .other: L10n.EmptyGuide.listFailedOtherBody
         }
     }
@@ -96,6 +99,7 @@ enum ListingFailedVariant {
 struct ListingFailedGuide: View {
     let message: String
     let reason: LoadFailure
+    var failureGuide: ListGuide?
     let onRetry: () -> Void
     @Environment(\.showOffline) private var showOffline
     @Environment(\.serverHost) private var serverHost
@@ -117,7 +121,7 @@ struct ListingFailedGuide: View {
     }
 
     private var variant: ListingFailedVariant {
-        ListingFailedVariant(reason, network: network)
+        failureGuide == .folderMissing ? .folderMissing : ListingFailedVariant(reason, network: network)
     }
 
     private var checks: [String] {
@@ -206,10 +210,11 @@ struct ListingFailedGuide: View {
 private struct GuidePreview: View {
     let reason: LoadFailure
     var network: DeviceNetwork = .connected
+    var failureGuide: ListGuide?
     let message: String
 
     var body: some View {
-        ListingFailedGuide(message: message, reason: reason) {}
+        ListingFailedGuide(message: message, reason: reason, failureGuide: failureGuide) {}
             .environment(\.serverHost, UITestFixture.Host.primary.rawValue)
             .environment(\.showOffline, SectionOpener {})
             .environment(\.deviceNetwork, network)
@@ -234,6 +239,10 @@ private struct GuidePreview: View {
 
 #Preview("No access") {
     GuidePreview(reason: .noAccess, message: L10n.Error.forbidden)
+}
+
+#Preview("Folder missing") {
+    GuidePreview(reason: .other, failureGuide: .folderMissing, message: L10n.Error.server(404))
 }
 
 #Preview("Other, dark") {

@@ -275,11 +275,11 @@ public struct DialogButtons<Leading: View>: View {
             }
             if let secondaryTitle {
                 Button(secondaryTitle, action: onSecondary)
-                    .buttonStyle(.macDS(.secondary, size: Metrics.buttonSize))
+                    .buttonStyle(.macDS(.outline, size: Metrics.buttonSize))
             }
             if let cancelTitle {
                 Button(cancelTitle, action: onCancel)
-                    .buttonStyle(.macDS(.secondary, size: Metrics.buttonSize))
+                    .buttonStyle(.macDS(.outline, size: Metrics.buttonSize))
                     .keyboardShortcut(.cancelAction)
             }
             if let confirmTitle {

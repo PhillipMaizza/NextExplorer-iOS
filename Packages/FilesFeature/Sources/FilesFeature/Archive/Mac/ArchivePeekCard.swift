@@ -34,7 +34,6 @@
                 store.send(.task)
             }
             .onChange(of: focusKey) { focusedKey = focusKey }
-            .onDisappear { store.send(.closed) }
             .onKeyPress(.leftArrow) { step(-1) }
             .onKeyPress(.rightArrow) { step(1) }
             .onExitCommand(perform: onClose)

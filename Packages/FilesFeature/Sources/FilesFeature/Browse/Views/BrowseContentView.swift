@@ -23,8 +23,6 @@ struct BrowseContentView: View {
     @AppStorage(AppStorageKeys.keepClipboardAfterCopy) private var shouldKeepClipboardPreference = false
     @State private var presented: Presented?
     @State private var toastMessage: DSToastMessage?
-    /// The item whose "Create Share Link" sheet is open; the sheet owns its own store.
-    @State private var shareTarget: FileItem?
     /// Counts finished pulls to refresh, only as a `.hapticFeedback` trigger.
     @State private var refreshCount = 0
     @State private var photosSelection: [PhotosPickerItem] = []
@@ -44,6 +42,10 @@ struct BrowseContentView: View {
     @State private var isDestinationPickerOnScreen = false
     @Shared(.inMemory(UploadBarChrome.visibilityKey)) private var isUploadBarVisible = false
     @Shared(.inMemory(UploadBarChrome.heightKey)) private var uploadBarHeight = UploadBarChrome.fallbackHeight
+
+    private var shareTarget: Binding<FileItem?> {
+        $store.shareTarget.sending(\.shareTargetChanged)
+    }
 
     /// A Mac keeps a copied item on the clipboard after pasting, as Finder does; iOS asks.
     private var shouldKeepClipboardAfterCopy: Bool {
@@ -103,7 +105,7 @@ struct BrowseContentView: View {
                         item: item,
                         zoomContext: PreviewZoomContext(namespace: previewTransition, visibility: sourceVisibility),
                         galleryCurrentItemID: $galleryCurrentItemID,
-                        shareTarget: $shareTarget,
+                        shareTarget: shareTarget,
                         isDestinationPickerOnScreen: $isDestinationPickerOnScreen,
                         toastMessage: $toastMessage
                     )
@@ -112,7 +114,7 @@ struct BrowseContentView: View {
             .modifier(BrowseActionSheets(
                 store: store,
                 isInPreview: false,
-                shareTarget: $shareTarget,
+                shareTarget: shareTarget,
                 isDestinationPickerOnScreen: $isDestinationPickerOnScreen
             ))
             .modifier(BrowseToasts(
@@ -125,14 +127,14 @@ struct BrowseContentView: View {
             .modifier(BrowseScreenLifecycle(
                 store: store,
                 sourceVisibility: sourceVisibility,
-                shareTarget: $shareTarget,
+                shareTarget: shareTarget,
                 galleryCurrentItemID: $galleryCurrentItemID
             ))
         #if os(macOS)
             .modifier(BrowsePanels(
                 store: store,
                 isPeeking: $presented.isPresenting(.peek),
-                shareTarget: $shareTarget,
+                shareTarget: shareTarget,
                 toastMessage: $toastMessage,
                 onOpen: handleTap
             ))
@@ -248,7 +250,7 @@ struct BrowseContentView: View {
         #if os(iOS)
             .modifier(PadBrowseChrome(
                 store: store,
-                shareTarget: $shareTarget,
+                shareTarget: shareTarget,
                 uploads: uploadBindings,
                 isGrid: .isGrid($viewModeRaw, grid: BrowseViewMode.grid.rawValue, list: BrowseViewMode.list.rawValue)
             ))
@@ -304,7 +306,7 @@ struct BrowseContentView: View {
         #endif
             .selectModeChrome(isSelecting: store.isSelecting)
             .prefersToolbarItemsInVerticalBar()
-            .toolbar { BrowseSelectionToolbar(store: store) { shareTarget = $0 } }
+            .toolbar { BrowseSelectionToolbar(store: store) { store.send(.shareTargetChanged($0)) } }
             .modifier(BrowseListSheets(store: store, isSortSheetPresented: $presented.isPresenting(.sort)))
         #if os(macOS)
             .modifier(ArchivePeekPresenter(store: store))
@@ -352,7 +354,7 @@ struct BrowseContentView: View {
         FileActionsMenu(
             store: store,
             item: item,
-            onShare: { shareTarget = $0 },
+            onShare: { store.send(.shareTargetChanged($0)) },
             onOpenWithFailed: { toastMessage = .failure($0) }
         )
     }

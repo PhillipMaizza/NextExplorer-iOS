@@ -76,7 +76,6 @@ struct SelectionInspector: View {
                     .type(.headline4)
                 Text(kinds(items))
                     .type(.body3(.regular), style: .secondary)
-                    .lineLimit(2)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.top, .space4)

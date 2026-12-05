@@ -1,3 +1,4 @@
+import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import SwiftUI
@@ -53,6 +54,7 @@ struct FileGalleryActions {
 struct FileGalleryView: View {
     let items: [FileItem]
     let serverURL: URL
+    let store: StoreOf<BrowseFeature>
     let onDismiss: () -> Void
     private let actions: FileGalleryActions
     /// What the preview fetched for the file it opened on.
@@ -67,14 +69,6 @@ struct FileGalleryView: View {
     /// `TabView` whose selected page vanishes jumps to its first page on its own, so a deleted or
     /// renamed file must never leave the selection pointing at a page that is gone.
     @State private var pages: [FileItem]
-    /// Single tap toggles the nav bar + bottom action bar + system overlays, like the Photos
-    /// app's full screen viewer.
-    @State private var areControlsHidden = false
-    /// The video or audio file playing in place. The file opened from the list starts on its own;
-    /// one swiped to waits for its play button, and swiping away stops it.
-    @State private var playingItemID: String?
-    /// The zip, rar or office document whose Open button presented it on its own.
-    @State private var openedItem: FileItem?
     /// The safe area's frame in the window: its distance from the window's edges is the bars' space.
     @State private var safeFrame = CGRect.zero
     /// When the bars last toggled: a page whose own view forwards its taps can be heard by the
@@ -87,6 +81,7 @@ struct FileGalleryView: View {
         serverURL: URL,
         preload: GalleryPreload = GalleryPreload(),
         actions: FileGalleryActions = FileGalleryActions(),
+        store: StoreOf<BrowseFeature>,
         onDismiss: @escaping () -> Void,
         onCurrentItemChange: @escaping (FileItem) -> Void = { _ in }
     ) {
@@ -94,13 +89,33 @@ struct FileGalleryView: View {
         self.serverURL = serverURL
         self.preload = preload
         self.actions = actions
+        self.store = store
         self.onDismiss = onDismiss
         self.onCurrentItemChange = onCurrentItemChange
         _selection = State(initialValue: initialItem.id)
         // A refresh or a search change between the tap and the gallery opening can drop the file it
         // opens on; it then opens alone rather than on a blank page.
         _pages = State(initialValue: items.contains { $0.id == initialItem.id } ? items : [initialItem])
-        _playingItemID = State(initialValue: PreviewKind(initialItem) == .media ? initialItem.id : nil)
+        openingItem = initialItem
+    }
+
+    private let openingItem: FileItem
+
+    /// Single tap toggles the nav bar + bottom action bar + system overlays, like the Photos
+    /// app's full screen viewer.
+    private var areControlsHidden: Bool {
+        store.gallery.controls == .hidden
+    }
+
+    /// The video or audio file playing in place. The file opened from the list starts on its own;
+    /// one swiped to waits for its play button, and swiping away stops it.
+    private var playingItemID: String? {
+        store.gallery.playingItemID
+    }
+
+    /// The zip, rar or office document whose Open button presented it on its own.
+    private var openedItem: Binding<FileItem?> {
+        Binding(get: { store.gallery.openedItem }, set: { store.send(.gallery(.itemOpened($0))) })
     }
 
     private var currentItem: FileItem? {
@@ -135,8 +150,8 @@ struct FileGalleryView: View {
                             preload: preload,
                             isPlaying: playingItemID == item.id,
                             barInsets: barInsets,
-                            onPlay: { playingItemID = item.id },
-                            onOpen: { openedItem = item },
+                            onPlay: { store.send(.gallery(.playTapped(item.id))) },
+                            onOpen: { store.send(.gallery(.itemOpened(item))) },
                             onToggleBars: toggleControls
                         )
                         .containerRelativeFrame([.horizontal, .vertical])
@@ -187,11 +202,19 @@ struct FileGalleryView: View {
             fullBleedPager
             #if os(iOS)
                 .overlay(alignment: .bottom) { pageDots }
-                .fullScreenCover(item: $openedItem) { opened in
+                .fullScreenCover(item: openedItem) { opened in
                     if PreviewKind(opened) == .archive {
-                        ArchiveBrowserView(item: opened, serverURL: serverURL, onDismiss: { openedItem = nil })
+                        ArchiveBrowserView(
+                            item: opened,
+                            serverURL: serverURL,
+                            onDismiss: { store.send(.gallery(.itemOpened(nil))) }
+                        )
                     } else {
-                        QuickLookCover(item: opened, serverURL: serverURL, onDismiss: { openedItem = nil })
+                        QuickLookCover(
+                            item: opened,
+                            serverURL: serverURL,
+                            onDismiss: { store.send(.gallery(.itemOpened(nil))) }
+                        )
                     }
                 }
             #endif
@@ -215,16 +238,10 @@ struct FileGalleryView: View {
                 // Keep the caller's zoom source and list scroll aligned with the page swiped to,
                 // and stop whatever played on the page left behind.
                 .onChange(of: selection) { _, _ in
-                    playingItemID = nil
+                    store.send(.gallery(.playbackStopped))
                     currentItem.map(onCurrentItemChange)
                 }
-                // Starting a video or song brings the bars back, so its controls are never hidden.
-                .onChange(of: playingItemID) { _, playing in
-                    guard playing != nil, areControlsHidden else { return }
-                    withAnimation(DSMotion.galleryFade) {
-                        areControlsHidden = false
-                    }
-                }
+                .onAppear { store.send(.gallery(.appeared(openingItem))) }
                 .contentShape(Rectangle())
                 // A short fade, nothing more: the page is full bleed and never moves, so only the
                 // chrome itself crossfades.
@@ -289,9 +306,7 @@ struct FileGalleryView: View {
         let now = Date()
         guard now.timeIntervalSince(lastToggle) > Constants.toggleDebounce else { return }
         lastToggle = now
-        withAnimation(DSMotion.galleryFade) {
-            areControlsHidden.toggle()
-        }
+        store.send(.gallery(.controlsToggled), animation: DSMotion.galleryFade)
     }
 
     /// Whether page `index` is close enough to the current selection to keep its content.
@@ -308,11 +323,14 @@ struct FileGalleryView: View {
     }
 }
 
-private enum PreviewSample {
+@MainActor private enum PreviewSample {
     static let serverURL = URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
     static let photo = FileItem(name: "vacation.jpg", path: "", dateModified: .distantPast, size: 0, kind: "jpg")
     static let report = FileItem(name: "report.pdf", path: "", dateModified: .distantPast, size: 0, kind: "pdf")
     static let notes = FileItem(name: "notes.txt", path: "", dateModified: .distantPast, size: 0, kind: "txt")
+    static let store = Store(initialState: BrowseFeature.State(serverURL: serverURL, directoryPath: "", title: "")) {
+        BrowseFeature()
+    }
 }
 
 #Preview("Single image") {
@@ -320,6 +338,7 @@ private enum PreviewSample {
         items: [PreviewSample.photo],
         initialItem: PreviewSample.photo,
         serverURL: PreviewSample.serverURL,
+        store: PreviewSample.store,
         onDismiss: {}
     )
 }
@@ -330,6 +349,7 @@ private enum PreviewSample {
         initialItem: PreviewSample.report,
         serverURL: PreviewSample.serverURL,
         actions: FileGalleryActions(onShare: { _ in }, onDelete: { _ in }, onEdit: { _ in }),
+        store: PreviewSample.store,
         onDismiss: {}
     )
 }

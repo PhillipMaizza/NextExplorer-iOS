@@ -357,6 +357,25 @@ struct UploadReviewFeatureTests {
         await store.receive(.delegate(.cancelled))
     }
 
+    @Test(arguments: [
+        UploadReviewFeature.Picker.files, .photos, .camera, .cameraDenied,
+    ])
+    func pickerStateIsSetAndCleared(_ picker: UploadReviewFeature.Picker) async {
+        let store = makeStore(state(files: [file(TestFile.aPhoto, id: 0, size: 1)]))
+
+        await store.send(.pickerChanged(picker)) { $0.picker = picker }
+        await store.send(.pickerChanged(nil)) { $0.picker = nil }
+    }
+
+    @Test
+    func previewOpensOnAFileAndCloses() async {
+        let picked = file(TestFile.aPhoto, id: 0, size: 1)
+        let store = makeStore(state(files: [picked]))
+
+        await store.send(.previewChanged(picked.id)) { $0.previewedFileID = picked.id }
+        await store.send(.previewChanged(nil)) { $0.previewedFileID = nil }
+    }
+
     @Test
     func dismissingTheDiscardConfirmationKeepsTheSheet() async {
         let store = makeStore(state(files: [file(TestFile.aPhoto, id: 0, size: 1)]))

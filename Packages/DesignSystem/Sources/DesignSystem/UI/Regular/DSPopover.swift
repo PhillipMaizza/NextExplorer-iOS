@@ -257,9 +257,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
                 else {
                     return
                 }
-                toolbarFrame = view.window == nil
-                    ? toolbarItemID.flatMap { Self.frame(ofBarItem: $0, in: window) }
-                    : nil
+                toolbarFrame = toolbarItemID.flatMap { Self.frame(ofBarItem: $0, in: window) }
                 while let next = presenter.presentedViewController, !next.isBeingDismissed {
                     presenter = next
                 }
@@ -302,7 +300,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
 
             private static func frame(ofBarItem id: String, in window: UIWindow) -> CGRect? {
                 navigationBars(in: window)
-                    .flatMap { $0.items ?? [] }
+                    .compactMap(\.topItem)
                     .flatMap(barItems)
                     .first { $0.accessibilityIdentifier == id }?
                     .frame(in: window)

@@ -41,6 +41,9 @@ class CommentTests(unittest.TestCase):
         lines = ["let a = 1 // a case - the common one", "/// Checks first \u2014 then saves", "// one--two", " * re-read \u2013 twice"]
         self.assertEqual(len(lines_of(SOURCE, *lines)), 4)
 
+    def test_a_file_item_rebuilt_from_another_is_found(self):
+        self.assertEqual(len(lines_of(SOURCE, "            supportsThumbnail: item.supportsThumbnail")), 1)
+
     def test_hyphenated_words_marks_and_docc_items_pass(self):
         lines = ["// a well-known case", "/// Pre-check", "// MARK: - Section", "/// - Parameters:", "///   - name: the file", "// rwx r-x r--"]
         self.assertEqual(lines_of(SOURCE, *lines), [])

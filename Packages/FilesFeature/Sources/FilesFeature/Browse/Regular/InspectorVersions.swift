@@ -10,7 +10,7 @@ private enum Metrics {
     static let dotGap: CGFloat = .space12
     static let rowGap: CGFloat = .space16
     static let lineGap: CGFloat = .space4
-    static let headerSpacing: CGFloat = .space12
+    static let headerSpacing: CGFloat = .space16
     static let ringInset: CGFloat = -.space8
     static let ringRadius: CGFloat = .radiusMedium
     static let ringHold: Duration = .seconds(1)

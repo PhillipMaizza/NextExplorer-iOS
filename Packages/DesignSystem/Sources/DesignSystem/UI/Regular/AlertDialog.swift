@@ -27,6 +27,13 @@ public struct AlertDialog<Accessory: View>: View {
     let onConfirm: () -> Void
     let onNeutral: (() -> Void)?
     let onCancel: () -> Void
+    var dismissStyleOverride: DSButtonStyle?
+
+    public func quietDismiss() -> Self {
+        var copy = self
+        copy.dismissStyleOverride = .ghost
+        return copy
+    }
 
     public init(
         icon: DSAlertIcon,
@@ -99,8 +106,12 @@ public struct AlertDialog<Accessory: View>: View {
                 if let neutralTitle, let onNeutral {
                     button(neutralTitle, style: role.neutralStyle, action: onNeutral)
                 }
-                button(cancelTitle, style: role.dismissStyle(hasNeutralAction: neutralTitle != nil), action: onCancel)
-                    .keyboardShortcut(.cancelAction)
+                button(
+                    cancelTitle,
+                    style: dismissStyleOverride ?? role.dismissStyle(hasNeutralAction: neutralTitle != nil),
+                    action: onCancel
+                )
+                .keyboardShortcut(.cancelAction)
             }
             .disabled(isConfirmLoading)
             .padding(.top, .space8)

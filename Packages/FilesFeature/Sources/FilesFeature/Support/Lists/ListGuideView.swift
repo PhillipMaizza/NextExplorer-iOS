@@ -20,7 +20,12 @@
         var body: some View {
             Group {
                 if isRegularLayout, guide.usesRegularGuide {
-                    RegularEmptyGuide(title: title, isWide: isLandscape, showsBrowse: guide.touchAction != nil) {
+                    RegularEmptyGuide(
+                        title: title,
+                        isWide: isLandscape,
+                        showsBrowse: guide.touchAction != nil,
+                        artWidth: guide.touchAction == nil ? Metrics.wideTileSize : TouchMenuArt.width
+                    ) {
                         if let touchAction = guide.touchAction {
                             TouchMenuArt(lit: touchAction)
                         } else {

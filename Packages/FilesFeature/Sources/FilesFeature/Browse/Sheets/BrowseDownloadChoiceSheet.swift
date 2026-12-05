@@ -12,6 +12,19 @@
         static let radioSize: CGFloat = .iconSmall
     }
 
+    private enum SaveTarget: CaseIterable, Hashable {
+        case files
+        case share
+
+        var title: String {
+            self == .files ? L10n.Browse.downloadToFilesApp : L10n.Browse.downloadToShareSheet
+        }
+
+        var destination: DeviceSaveDestination {
+            self == .files ? .files : .share
+        }
+    }
+
     struct BrowseDownloadChoiceSheet: View {
         let count: Int
         let archiveName: String
@@ -19,6 +32,7 @@
         let onCancel: () -> Void
 
         @State private var choice = BrowseFeature.BulkDownloadChoice.oneArchive
+        @State private var target = SaveTarget.files
 
         var body: some View {
             DSDynamicHeightSheet {
@@ -26,13 +40,20 @@
                     DSSheetHeader(
                         icon: IconKit.download,
                         title: L10n.Browse.downloadAsTitle(count),
+                        tint: .primaryDS,
                         closeAccessibilityLabel: L10n.Common.cancel,
                         onClose: onCancel
                     )
                     VStack(spacing: 0) {
-                        radioRow(.oneArchive, title: L10n.Browse.downloadOneArchive, subtitle: archiveName)
+                        radioRow(
+                            .oneArchive,
+                            icon: IconKit.archiveDocument,
+                            title: L10n.Browse.downloadOneArchive,
+                            subtitle: archiveName
+                        )
                         radioRow(
                             .separateFiles,
+                            icon: IconKit.document,
                             title: L10n.Browse.downloadSeparateFiles,
                             subtitle: L10n.Browse.downloadSeparateFilesHint
                         )
@@ -41,23 +62,15 @@
                     VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
                         DSFieldLabel(L10n.Browse.downloadSaveTo)
                             .accessibilityAddTraits(.isHeader)
-                        VStack(spacing: 0) {
-                            DSNavigationRow(
-                                title: L10n.Browse.downloadToFilesApp,
-                                icon: IconKit.folder,
-                                accessory: .none
-                            ) {
-                                onSave(choice, .files)
-                            }
-                            DSNavigationRow(
-                                title: L10n.Browse.downloadToShareSheet,
-                                icon: IconKit.share,
-                                accessory: .none
-                            ) {
-                                onSave(choice, .share)
-                            }
-                        }
-                        .dsCard()
+                        SegmentedPicker(
+                            L10n.Browse.downloadSaveTo,
+                            options: SaveTarget.allCases,
+                            selection: $target,
+                            isFullWidth: true
+                        ) { $0.title }
+                    }
+                    DSButton(L10n.Common.download, icon: IconKit.download, size: .large) {
+                        onSave(choice, target.destination)
                     }
                 }
                 .padding(Metrics.padding)
@@ -66,6 +79,7 @@
 
         private func radioRow(
             _ option: BrowseFeature.BulkDownloadChoice,
+            icon: Image,
             title: String,
             subtitle: String
         ) -> some View {
@@ -74,6 +88,11 @@
                 choice = option
             } label: {
                 HStack(spacing: Metrics.rowSpacing) {
+                    icon
+                        .resizable()
+                        .scaledToFit()
+                        .foregroundStyle(Color.primaryDS)
+                        .frame(width: Metrics.radioSize, height: Metrics.radioSize)
                     VStack(alignment: .leading, spacing: .space2) {
                         Text(title)
                             .type(.body1(isSelected ? .semibold : .regular), style: .primaryOnSurface)

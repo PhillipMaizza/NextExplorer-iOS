@@ -11,7 +11,8 @@ struct ServerInfoSheet: View {
 
     private enum Constants {
         static let maxHeightFraction: CGFloat = 0.8
-        static let setupGuide = URL(string: "https://github.com/nxzai/NextExplorer/blob/main/docs/index.md")
+        static let macWidth: CGFloat = 440
+        static let setupGuide = URL(string: "https://explorer.nxz.ai/quick-launch/overview.html")
     }
 
     var body: some View {
@@ -20,6 +21,7 @@ struct ServerInfoSheet: View {
                 DSSheetHeader(
                     icon: IconKit.info,
                     title: L10n.Login.serverInfoTitle,
+                    tint: .primaryDS,
                     closeAccessibilityLabel: L10n.Common.close,
                     onClose: onClose
                 )
@@ -32,19 +34,15 @@ struct ServerInfoSheet: View {
             .padding(.vertical, .space24)
         } footer: {
             DSSheetFooter {
-                #if os(iOS)
-                    VStack(spacing: .space12) {
-                        guideButton
-                        closeButton
-                    }
-                #else
-                    HStack(spacing: .space12) {
-                        closeButton
-                        guideButton
-                    }
-                #endif
+                HStack(spacing: .space12) {
+                    guideButton
+                    closeButton
+                }
             }
         }
+        #if os(macOS)
+        .frame(width: Constants.macWidth)
+        #endif
     }
 
     private var closeButton: some View {
