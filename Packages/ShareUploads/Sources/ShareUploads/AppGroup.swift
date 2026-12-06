@@ -1,3 +1,4 @@
+import CoreModels
 import Foundation
 import Security
 
@@ -17,11 +18,11 @@ public enum AppGroup {
                 let prefix = Bundle.main.object(forInfoDictionaryKey: "AppIdentifierPrefix") as? String,
                 !prefix.isEmpty, !prefix.hasPrefix("$(")
             else { return nil }
-            let group = prefix + "com.phillipmaizza.nextexplorer"
+            let group = prefix + AppIdentity.bundleIdentifier
             // The Mac hands out a container path whether or not the process may use it.
             return isEntitled(to: group) ? group : nil
         #else
-            let group = "group.com.phillipmaizza.nextexplorer"
+            let group = "group.\(AppIdentity.bundleIdentifier)"
             return FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) == nil ? nil : group
         #endif
     }()

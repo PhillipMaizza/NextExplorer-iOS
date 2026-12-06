@@ -19,7 +19,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
     public static let shared = BackgroundUploader()
 
     /// Every batch session's identifier starts with this, so the app knows which wake ups are its.
-    static let identifierPrefix = "com.phillipmaizza.nextexplorer.uploads."
+    static let identifierPrefix = "\(AppIdentity.bundleIdentifier).uploads."
     /// A day: room for big videos on a slow or interrupted link.
     static let resourceTimeout: TimeInterval = 24 * 60 * 60
     /// A started batch with no live task and a staged one never started are leftovers after this.

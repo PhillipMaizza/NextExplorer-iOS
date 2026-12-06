@@ -7,7 +7,7 @@ struct LiveAuth: Sendable {
     let localAuthService: LocalAuthService
     let cookieStore: SessionCookieStore
 
-    private let cookieQueue = DispatchQueue(label: "com.phillipmaizza.nextexplorer.session-cookies", qos: .default)
+    private let cookieQueue = DispatchQueue(label: "\(AppIdentity.bundleIdentifier).session-cookies", qos: .default)
 
     private func onCookieQueue<T: Sendable>(_ work: @escaping @Sendable () -> T) async -> T {
         await withCheckedContinuation { continuation in

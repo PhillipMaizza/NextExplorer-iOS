@@ -5,7 +5,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 private enum DragConstants {
-    static let itemTypeIdentifier = "com.phillipmaizza.nextexplorer.item"
+    static let itemTypeIdentifier = "\(AppIdentity.bundleIdentifier).item"
     static let pathSeparator = "/"
     static let currentDirectorySegment = "."
     static let parentDirectorySegment = ".."

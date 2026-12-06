@@ -1,3 +1,4 @@
+import CoreModels
 import Foundation
 import Security
 
@@ -86,8 +87,8 @@ struct SharedGroupKeychainStore: KeychainStore {
 /// `AppIdentifierPrefix` key both Info.plists carry (`$(AppIdentifierPrefix)`); without it (a
 /// test host, a package test) there is no shared group and items stay where they always were.
 public enum KeychainSharing {
-    static let sharedGroupSuffix = "com.phillipmaizza.nextexplorer.shared"
-    static let appGroupSuffix = "com.phillipmaizza.nextexplorer"
+    static let sharedGroupSuffix = "\(AppIdentity.bundleIdentifier).shared"
+    static let appGroupSuffix = AppIdentity.bundleIdentifier
 
     static var appIdentifierPrefix: String? {
         guard
