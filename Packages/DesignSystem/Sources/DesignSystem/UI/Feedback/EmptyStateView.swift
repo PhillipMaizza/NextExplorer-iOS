@@ -86,8 +86,8 @@ public struct EmptyStateView: View {
                 Text(detail)
                     .type(.body1(.regular), style: .secondary)
             }
-            DSButton(L10n.Common.retry, style: .primary, action: retry)
-                .fixedSize()
+            Button(L10n.Common.retry, action: retry)
+                .buttonStyle(.macDS(.primary))
                 .padding(.top, .space16)
         }
     }

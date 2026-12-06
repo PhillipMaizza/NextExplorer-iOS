@@ -113,3 +113,52 @@ struct RegularExcludedPathsGroups: View {
         }
     }
 }
+
+#Preview("Admin pane, loaded") {
+    RegularAdminPane(
+        isUnavailable: false,
+        unavailableMessage: "Only admins can change this.",
+        isLoadingFirstTime: false,
+        onAppear: {}
+    ) {
+        Text("Pane content")
+    }
+    .padding()
+}
+
+#Preview("Admin pane, loading") {
+    RegularAdminPane(
+        isUnavailable: false,
+        unavailableMessage: "Only admins can change this.",
+        isLoadingFirstTime: true,
+        onAppear: {}
+    ) {
+        Text("Pane content")
+    }
+    .padding()
+}
+
+#Preview("Admin pane, failed") {
+    RegularAdminPane(
+        isUnavailable: false,
+        unavailableMessage: "Only admins can change this.",
+        failureMessage: "Can't reach the server. Check your connection and try again.",
+        isLoadingFirstTime: false,
+        onAppear: {}
+    ) {
+        Text("Pane content")
+    }
+    .padding()
+}
+
+#Preview("Admin pane, unavailable") {
+    RegularAdminPane(
+        isUnavailable: true,
+        unavailableMessage: "Only admins can change this.",
+        isLoadingFirstTime: false,
+        onAppear: {}
+    ) {
+        Text("Pane content")
+    }
+    .padding()
+}
