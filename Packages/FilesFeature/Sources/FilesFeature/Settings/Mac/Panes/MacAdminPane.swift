@@ -34,9 +34,7 @@ struct MacAdminPane<Content: View>: View {
                 case .unavailable:
                     DSNote(unavailableMessage, kind: .info)
                 case .failed:
-                    DSNote(failureMessage ?? "", kind: .error)
-                    Button(L10n.Common.retry, action: onAppear)
-                        .buttonStyle(.macDS(.secondary, size: .small))
+                    DSNote(failureMessage ?? "", kind: .error, actionTitle: L10n.Common.retry, action: onAppear)
                 case .loading:
                     RegularSpinner()
                         .frame(maxWidth: .infinity)

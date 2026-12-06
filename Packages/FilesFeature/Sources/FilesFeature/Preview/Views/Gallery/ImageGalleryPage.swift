@@ -93,7 +93,7 @@ struct ImageGalleryPage: View {
 
     @Environment(\.displayScale) private var displayScale
     #if os(macOS)
-        @Environment(\.macPeekFallback) private var peekFallback
+        @Environment(\.previewFallback) private var peekFallback
     #endif
 
     @ViewBuilder

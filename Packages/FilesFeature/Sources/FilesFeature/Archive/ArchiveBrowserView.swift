@@ -145,8 +145,13 @@
                 DSSpinner()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if store.entries.isEmpty {
-                EmptyStateView(icon: IconKit.folderFill, message: L10n.Archive.emptyFolder)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                EmptyGuide(title: L10n.Archive.emptyArchive) {
+                    EmptyGuideTile(icon: IconKit.archiveDocument)
+                } detail: {
+                    Button(L10n.Common.close) { onDismiss() }
+                        .buttonStyle(.macDS(.secondary))
+                        .padding(.top, .space8)
+                }
             } else {
                 ScrollView {
                     FileGrid {

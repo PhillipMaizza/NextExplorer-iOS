@@ -65,12 +65,37 @@ public struct EmptyStateView: View {
                 }
             }
         #else
-            phoneBody
+            if let retry {
+                failedGuide(retry)
+            } else {
+                phoneBody
+            }
         #endif
     }
 
     private var contentPhase: EntrancePhase {
         reduceMotion ? .settled : phase
+    }
+
+    private func failedGuide(_ retry: @escaping () -> Void) -> some View {
+        let parts = Self.headlineAndDetail(message)
+        return EmptyGuide(title: parts.headline) {
+            EmptyGuideTile(icon: icon, tone: .negative)
+        } detail: {
+            if let detail = parts.detail {
+                Text(detail)
+                    .type(.body1(.regular), style: .secondary)
+            }
+            DSButton(L10n.Common.retry, style: .primary, action: retry)
+                .fixedSize()
+                .padding(.top, .space16)
+        }
+    }
+
+    static func headlineAndDetail(_ message: String) -> (headline: String, detail: String?) {
+        guard let end = message.range(of: ". ") else { return (message, nil) }
+        let detail = message[end.upperBound...].trimmingCharacters(in: .whitespaces)
+        return (String(message[..<end.lowerBound]) + ".", detail.isEmpty ? nil : detail)
     }
 
     private var phoneBody: some View {

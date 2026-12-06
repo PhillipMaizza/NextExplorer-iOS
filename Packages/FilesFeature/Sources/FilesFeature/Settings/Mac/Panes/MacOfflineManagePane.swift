@@ -8,10 +8,20 @@ struct MacOfflineManagePane: View {
     let store: StoreOf<OfflineManageFeature>
     @Environment(\.dismiss) private var dismiss
 
+    private var crumbs: [PathCrumb] {
+        #if os(iOS)
+            [PathCrumb(title: L10n.Settings.sectionStorage, path: "")]
+        #else
+            []
+        #endif
+    }
+
     var body: some View {
         PaneCard(
             title: L10n.Offline.manageTitle,
-            subtitle: L10n.Offline.available(FileSizeFormat.string(store.totalBytes))
+            subtitle: L10n.Offline.available(FileSizeFormat.string(store.totalBytes)),
+            crumbs: crumbs,
+            onCrumbTapped: { _ in dismiss() }
         ) {
             FormPage {
                 FormGroup {
@@ -28,11 +38,13 @@ struct MacOfflineManagePane: View {
                 }
             }
         } tools: {
-            Button(action: { dismiss() }, label: {
-                Label { Text(L10n.Settings.sectionStorage) } icon: { IconKit.back }
-                    .labelStyle(.titleAndIcon)
-            })
-            .buttonStyle(.macDS(.secondary))
+            #if os(macOS)
+                Button(action: { dismiss() }, label: {
+                    Label { Text(L10n.Settings.sectionStorage) } icon: { IconKit.back }
+                        .labelStyle(.titleAndIcon)
+                })
+                .buttonStyle(.macDS(.secondary))
+            #endif
         }
         .navigationTitle(L10n.Offline.manageTitle)
         .toolbar(removing: .title)

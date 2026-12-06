@@ -62,7 +62,7 @@
         var body: some View {
             content
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .environment(\.macPeekFallback, MacPeekFallback(item: item, serverURL: serverURL))
+                .environment(\.previewFallback, PreviewFallback(item: item, serverURL: serverURL))
                 .id(item.id)
         }
 

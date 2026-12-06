@@ -12,9 +12,7 @@ struct PreviewErrorView: View {
     let message: String
     var onRetry: (() -> Void)?
 
-    #if os(macOS)
-        @Environment(\.macPeekFallback) private var peekFallback
-    #endif
+    @Environment(\.previewFallback) private var peekFallback
 
     var body: some View {
         #if os(macOS)
@@ -29,7 +27,16 @@ struct PreviewErrorView: View {
                 notice
             }
         #elseif os(iOS)
-            notice
+            if let peekFallback {
+                PreviewFailureView(
+                    item: peekFallback.item,
+                    serverURL: peekFallback.serverURL,
+                    message: message,
+                    onRetry: onRetry
+                )
+            } else {
+                notice
+            }
         #endif
     }
 

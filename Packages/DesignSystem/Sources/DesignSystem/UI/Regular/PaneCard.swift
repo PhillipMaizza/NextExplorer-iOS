@@ -140,6 +140,8 @@ public struct PaneCrumbs: View {
 public struct PaneCard<Content: View, Tools: View>: View {
     private let title: String?
     private let subtitle: String?
+    private let crumbs: [PathCrumb]
+    private let onCrumbTapped: (PathCrumb) -> Void
     private let reserve: CGFloat
     private let content: () -> Content
     private let tools: () -> Tools
@@ -147,12 +149,16 @@ public struct PaneCard<Content: View, Tools: View>: View {
     public init(
         title: String?,
         subtitle: String?,
+        crumbs: [PathCrumb] = [],
+        onCrumbTapped: @escaping (PathCrumb) -> Void = { _ in },
         reserve: CGFloat = .zero,
         @ViewBuilder content: @escaping () -> Content,
         @ViewBuilder tools: @escaping () -> Tools
     ) {
         self.title = title
         self.subtitle = subtitle
+        self.crumbs = crumbs
+        self.onCrumbTapped = onCrumbTapped
         self.reserve = reserve
         self.content = content
         self.tools = tools
@@ -161,7 +167,7 @@ public struct PaneCard<Content: View, Tools: View>: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: .zero) {
             if let title {
-                PaneHeader(title: title, subtitle: subtitle, tools: tools)
+                PaneHeader(title: title, subtitle: subtitle, crumbs: crumbs, onCrumbTapped: onCrumbTapped, tools: tools)
             }
             content()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)

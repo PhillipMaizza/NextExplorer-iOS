@@ -70,10 +70,15 @@ struct BrowseActionSheets: ViewModifier {
                     ArchivePasswordSheet(store: store, prompt: prompt)
                 }
             }
+            .sheet(isPresented: archivePasswordBinding) {
+                if let prompt = store.archivePasswordPrompt {
+                    ArchivePasswordAlert(store: store, prompt: prompt)
+                }
+            }
         #else
             .sheet(isPresented: archivePasswordBinding) {
                 if let prompt = store.archivePasswordPrompt {
-                    MacArchivePasswordAlert(store: store, prompt: prompt)
+                    ArchivePasswordAlert(store: store, prompt: prompt)
                 }
             }
             .dsAlert(isPresented: bulkDownloadBinding) {
@@ -121,7 +126,7 @@ struct BrowseActionSheets: ViewModifier {
 
     private var archivePasswordSheetBinding: Binding<Bool> {
         Binding(
-            get: { store.archivePasswordPrompt != nil && isFrontmost },
+            get: { store.archivePasswordPrompt != nil && isFrontmost && !isRegularLayout },
             set: { isPresented in
                 if !isPresented, store.archivePasswordPrompt != nil {
                     store.send(.archivePasswordCancelled)
@@ -131,7 +136,15 @@ struct BrowseActionSheets: ViewModifier {
     }
 
     private var archivePasswordBinding: Binding<Bool> {
-        Binding(get: { store.archivePasswordPrompt != nil && isFrontmost }, set: { _ in })
+        Binding(get: { store.archivePasswordPrompt != nil && isFrontmost && showsPasswordAlert }, set: { _ in })
+    }
+
+    private var showsPasswordAlert: Bool {
+        #if os(macOS)
+            true
+        #else
+            isRegularLayout
+        #endif
     }
 
     /// The folder picker over whichever surface is frontmost.

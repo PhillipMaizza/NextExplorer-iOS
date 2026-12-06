@@ -12,6 +12,22 @@ private enum Metrics {
     static let shadowOffset: CGFloat = 1
 }
 
+#if os(iOS)
+    private struct GroupedUserRows: ViewModifier {
+        let isGrouped: Bool
+
+        func body(content: Content) -> some View {
+            if isGrouped {
+                content
+                    .padding(.space8)
+                    .macGroupedRows()
+            } else {
+                content
+            }
+        }
+    }
+#endif
+
 struct MacUsersList: View {
     static let width: CGFloat = 300
     @Bindable var store: StoreOf<UserManagementFeature>
@@ -24,21 +40,62 @@ struct MacUsersList: View {
                 prompt: L10n.UserManagement.searchPrompt
             )
             .padding(.space12)
-            ScrollView {
-                LazyVStack(spacing: .zero) {
-                    content
-                }
+            if showsGuide {
                 #if os(iOS)
-                .padding(.space8)
-                .macGroupedRows()
-                .padding(.horizontal, .space12)
-                .padding(.bottom, .space12)
-                #else
-                .padding(.horizontal, .space8)
-                .padding(.bottom, .space8)
+                    emptyGuide
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                 #endif
+            } else {
+                ScrollView {
+                    LazyVStack(spacing: .zero) {
+                        content
+                    }
+                    #if os(iOS)
+                    .modifier(GroupedUserRows(isGrouped: hasRows))
+                    .padding(.horizontal, .space12)
+                    .padding(.bottom, .space12)
+                    #else
+                    .padding(.horizontal, .space8)
+                    .padding(.bottom, .space8)
+                    #endif
+                }
             }
         }
+    }
+
+    #if os(iOS)
+        @ViewBuilder private var emptyGuide: some View {
+            if store.isSearchWithoutResults {
+                EmptyGuide(title: L10n.UserManagement.noSearchMatches(store.searchQuery)) {
+                    EmptyGuideTile(icon: IconKit.search)
+                } detail: {
+                    Button(L10n.UserManagement.clearSearch) { store.send(.searchQueryChanged("")) }
+                        .buttonStyle(.macDS(.primary))
+                        .padding(.top, .space16)
+                }
+            } else if store.users.isEmpty, store.phase.errorMessage == nil, store.phase != .loading {
+                EmptyGuide(title: L10n.UserManagement.emptyList) {
+                    EmptyGuideTile(icon: IconKit.plus)
+                } detail: {
+                    Button(L10n.UserManagement.createUser) { store.send(.createUserTapped) }
+                        .buttonStyle(.macDS(.primary))
+                        .padding(.top, .space16)
+                }
+            }
+        }
+    #endif
+
+    private var showsGuide: Bool {
+        #if os(iOS)
+            store.isSearchWithoutResults
+                || (store.users.isEmpty && store.phase.errorMessage == nil && store.phase != .loading)
+        #else
+            false
+        #endif
+    }
+
+    private var hasRows: Bool {
+        !store.users.isEmpty && !store.isSearchWithoutResults
     }
 
     @ViewBuilder private var content: some View {
@@ -47,12 +104,8 @@ struct MacUsersList: View {
                 .frame(maxWidth: .infinity)
                 .macMinHeight(.large)
         } else if let error = store.phase.errorMessage, store.users.isEmpty {
-            VStack(alignment: .leading, spacing: .space8) {
-                DSNote(error, kind: .error)
-                Button(L10n.Common.retry) { store.send(.refreshRequested) }
-                    .buttonStyle(.macDS(.secondary, size: .small))
-            }
-            .padding(.horizontal, .space4)
+            DSNote(error, kind: .error, actionTitle: L10n.Common.retry) { store.send(.refreshRequested) }
+                .padding(.horizontal, .space4)
         } else if store.isSearchWithoutResults {
             DSTableEmptyLine(L10n.UserManagement.noSearchMatches(store.searchQuery))
         } else if store.users.isEmpty {

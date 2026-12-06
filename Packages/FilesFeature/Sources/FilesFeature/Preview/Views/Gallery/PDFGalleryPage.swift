@@ -9,6 +9,41 @@
         static let pillDuration: Duration = .seconds(1.5)
     }
 
+    private struct PDFLockedView: View {
+        let isRejected: Bool
+        let onSubmit: (String) -> Void
+        @State private var password = ""
+
+        var body: some View {
+            EmptyGuide(title: L10n.Gallery.passwordProtected) {
+                EmptyGuideTile(icon: IconKit.lock)
+            } detail: {
+                VStack(alignment: .leading, spacing: .space8) {
+                    DSSecureField(
+                        L10n.Gallery.passwordPlaceholder,
+                        text: $password,
+                        prompt: Text(L10n.Gallery.passwordPlaceholder)
+                    )
+                    .submitLabel(.go)
+                    .onSubmit(submit)
+                    if isRejected {
+                        DSNote(L10n.Gallery.passwordInvalid, kind: .error)
+                    }
+                    DSButton(L10n.Browse.open, style: .primary, action: submit)
+                        .disabled(password.isEmpty)
+                }
+                .frame(maxWidth: 360)
+                .padding(.top, .space8)
+            }
+        }
+
+        private func submit() {
+            guard !password.isEmpty else { return }
+            onSubmit(password)
+            password = ""
+        }
+    }
+
     /// A PDF in the gallery: PDFKit in process, pages with
     /// shadows and gaps on a grey backdrop, the first page below the frosted bar with the rest
     /// scrolling under it, and a "1 of 3" pill when the page changes. Quick Look would draw it out
@@ -21,13 +56,19 @@
 
         @State private var phase = Phase.loading
         @State private var pill: PageCount?
+        @State private var attempt = PasswordAttempt.fresh
 
         private enum Phase {
             case loading
             case loaded(PDFDocumentBox)
             /// Password protected: PDFKit would draw it blank, Quick Look asks for the password.
-            case locked
+            case locked(PDFDocumentBox)
             case failed
+        }
+
+        private enum PasswordAttempt {
+            case fresh
+            case rejected
         }
 
         private struct PageCount: Equatable {
@@ -50,8 +91,15 @@
                             }
                         }
                     )
-                case .locked:
-                    QuickLookPreview(url: fileURL)
+                case let .locked(box):
+                    PDFLockedView(isRejected: attempt == .rejected) { password in
+                        if box.document.unlock(withPassword: password) {
+                            attempt = .fresh
+                            phase = .loaded(box)
+                        } else {
+                            attempt = .rejected
+                        }
+                    }
                 case .failed:
                     PreviewErrorView(message: L10n.EmptyState.loadFailed)
                 }
@@ -64,7 +112,7 @@
                     PDFDocument(url: url).map(PDFDocumentBox.init)
                 }.value
                 if !Task.isCancelled {
-                    phase = parsed.map { $0.document.isLocked ? .locked : .loaded($0) } ?? .failed
+                    phase = parsed.map { $0.document.isLocked ? .locked($0) : .loaded($0) } ?? .failed
                 }
             }
             // Each page change restarts the countdown; a newer one cancels the older.

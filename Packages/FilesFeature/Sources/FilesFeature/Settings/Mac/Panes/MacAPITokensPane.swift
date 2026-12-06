@@ -23,8 +23,7 @@ struct MacAPITokensPane: View {
                 RegularSpinner()
                     .frame(maxWidth: .infinity)
             case let .failed(message):
-                DSNote(message, kind: .error)
-                RetryLinkButton { store.send(.retryTapped) }
+                DSNote(message, kind: .error, actionTitle: L10n.Common.retry) { store.send(.retryTapped) }
             case .loaded:
                 loadedContent
             }

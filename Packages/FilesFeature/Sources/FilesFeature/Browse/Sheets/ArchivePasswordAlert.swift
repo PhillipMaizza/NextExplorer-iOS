@@ -1,10 +1,10 @@
-#if os(macOS)
+#if os(macOS) || os(iOS)
     import ComposableArchitecture
     import DesignSystem
     import Localization
     import SwiftUI
 
-    struct MacArchivePasswordAlert: View {
+    struct ArchivePasswordAlert: View {
         let store: StoreOf<BrowseFeature>
         let prompt: BrowseFeature.ArchivePasswordPrompt
         @State private var password = ""
@@ -49,15 +49,17 @@
         }
     }
 
-    #Preview("Archive password, wrong") {
-        MacArchivePasswordAlert(
-            store: Store(initialState: .preview(items: browsePreviewItems)) { BrowseFeature() },
-            prompt: BrowseFeature.ArchivePasswordPrompt(
-                item: browsePreviewItems[0],
-                destination: .newFolder,
-                invalidAttempts: 1
+    #if os(macOS)
+        #Preview("Archive password, wrong") {
+            ArchivePasswordAlert(
+                store: Store(initialState: .preview(items: browsePreviewItems)) { BrowseFeature() },
+                prompt: BrowseFeature.ArchivePasswordPrompt(
+                    item: browsePreviewItems[0],
+                    destination: .newFolder,
+                    invalidAttempts: 1
+                )
             )
-        )
-        .background(Color.macCard)
-    }
+            .background(Color.macCard)
+        }
+    #endif
 #endif

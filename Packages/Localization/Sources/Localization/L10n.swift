@@ -121,6 +121,7 @@ public enum L10n {
         public static var system: String { tr("appearance.system") }  // "System"
     }
     public enum Archive {
+        public static var emptyArchive: String { tr("archive.emptyArchive") }  // "This archive is empty."
         public static var emptyFolder: String { tr("archive.emptyFolder") }  // "This folder is empty."
         public static var entryEncrypted: String { tr("archive.entryEncrypted") }  // "This file is encrypted and can't be previewed."
         public static var entryTooLarge: String { tr("archive.entryTooLarge") }  // "This item is too large to open."
@@ -663,6 +664,9 @@ public enum L10n {
         public static var decodeFailed: String { tr("gallery.decodeFailed") }  // "The file may be damaged or in a format this Mac can't read."
         public static var loadFailed: String { tr("gallery.loadFailed") }  // "Couldn't load this image."
         public static func loadFailedTitle(_ a0: CVarArg) -> String { tr("gallery.loadFailedTitle", a0) }
+        public static var passwordInvalid: String { tr("gallery.passwordInvalid") }  // "Incorrect password."
+        public static var passwordPlaceholder: String { tr("gallery.passwordPlaceholder") }  // "Password"
+        public static var passwordProtected: String { tr("gallery.passwordProtected") }  // "This document is password protected."
     }
     public enum Grid {
         public static func perRow(_ a0: CVarArg) -> String { tr("grid.perRow", a0) }
@@ -1608,6 +1612,7 @@ public enum L10n {
     }
     public enum UserManagement {
         public static var badgeAdmin: String { tr("userManagement.badgeAdmin") }  // "Admin"
+        public static var clearSearch: String { tr("userManagement.clearSearch") }  // "Clear Search"
         public static var createEmailField: String { tr("userManagement.createEmailField") }  // "Email"
         public static var createEmailPlaceholder: String { tr("userManagement.createEmailPlaceholder") }  // "name@example.com"
         public static var createGrantAdminSubtitle: String { tr("userManagement.createGrantAdminSubtitle") }  // "Full control over files, shares and users."

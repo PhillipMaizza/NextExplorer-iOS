@@ -36,6 +36,7 @@
                         }
                         ToolbarItem(placement: .topBarTrailing) {
                             Button(L10n.Uploads.clear, action: onClear)
+                                .tint(Color.primaryDS)
                                 .disabled(!canClear)
                         }
                     }

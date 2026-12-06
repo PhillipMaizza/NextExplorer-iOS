@@ -40,11 +40,38 @@ struct BrowseEmptyFolderActions: View {
         #elseif os(iOS)
             if let guide = store.rootEmptyGuide ?? store.readOnlyEmptyGuide {
                 ListGuideView(guide: guide)
+            } else if !isCompact, hasAnyAction {
+                regularGuide
             } else {
                 actions
             }
         #endif
     }
+
+    #if os(iOS)
+        private var regularGuide: some View {
+            EmptyGuide(title: L10n.EmptyState.folderEmpty) {
+                EmptyGuideTile(icon: IconKit.folderFill)
+            } detail: {
+                if let dropHint {
+                    Text(dropHint)
+                        .type(.body1(.regular), style: .secondary)
+                }
+                DSFlowLayout(horizontalSpacing: .space8, verticalSpacing: .space8) {
+                    if store.canUploadHere {
+                        uploadMenu { Text(L10n.Uploads.menuTitle) }
+                            .menuStyle(.button)
+                            .buttonStyle(.macDS(.primary))
+                    }
+                    ForEach(createActions.filter(\.isEnabled)) { action in
+                        Button(action.title, action: action.perform)
+                            .buttonStyle(.macDS(.outline))
+                    }
+                }
+                .padding(.top, .space8)
+            }
+        }
+    #endif
 
     @ViewBuilder
     private var actions: some View {
@@ -113,17 +140,17 @@ struct BrowseEmptyFolderActions: View {
 
     private var maxWidth: CGFloat {
         #if os(iOS)
-            isCompact ? Constants.compactMaxWidth : Constants.padMaxWidth
+            isCompact ? EmptyFolderMetrics.compactMaxWidth : EmptyFolderMetrics.padMaxWidth
         #else
-            Constants.macMaxWidth
+            EmptyFolderMetrics.macMaxWidth
         #endif
     }
 
     private var columnCount: Int {
         #if os(iOS)
-            Constants.padColumns
+            EmptyFolderMetrics.padColumns
         #else
-            Constants.macColumns
+            EmptyFolderMetrics.macColumns
         #endif
     }
 
@@ -225,112 +252,6 @@ struct BrowseEmptyFolderActions: View {
         }
         return actions
     }
-}
-
-private struct EmptyFolderAction: Identifiable {
-    let title: String
-    let icon: Image
-    let shortcut: KeyboardShortcut
-    var isEnabled = true
-    let perform: () -> Void
-
-    var id: String {
-        title
-    }
-}
-
-private struct EmptyFolderTile: View {
-    let title: String
-    let icon: Image
-    let shortcut: String?
-
-    @Environment(\.isEnabled) private var isEnabled
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: .space8) {
-            HStack(spacing: .space4) {
-                icon
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: Constants.tileIconSize, height: Constants.tileIconSize)
-                    .foregroundStyle(Color.accent)
-                Spacer(minLength: .space4)
-                if let shortcut {
-                    Text(shortcut)
-                        .type(.caption(.regular), style: .secondary)
-                        .monospacedDigit()
-                }
-            }
-            Text(title)
-                .type(.label4)
-                .foregroundStyle(Color.primaryDS)
-                .multilineTextAlignment(.leading)
-                .lineLimit(2)
-        }
-        .padding(.space12)
-        .frame(maxWidth: .infinity, minHeight: Constants.tileMinHeight, alignment: .topLeading)
-        .background(RoundedRectangle(cornerRadius: .radiusControl).fill(Color.backgroundSecondary))
-        .overlay(
-            RoundedRectangle(cornerRadius: .radiusControl)
-                .stroke(Color.borderPrimary, lineWidth: .borderWidthHairline)
-        )
-        .contentShape(RoundedRectangle(cornerRadius: .radiusControl))
-        .opacity(isEnabled ? 1 : Constants.disabledOpacity)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(title)
-        .accessibilityAddTraits(.isButton)
-    }
-}
-
-private struct EmptyFolderUploadLabel: View {
-    var body: some View {
-        HStack(spacing: .space8) {
-            IconKit.upload.iconFrame(.iconSmall)
-            Text(L10n.Uploads.menuTitle)
-        }
-        .type(.label3)
-        .foregroundStyle(Color.onAccent)
-        .padding(.horizontal, .space24)
-        .frame(minHeight: .size40)
-        .background(RoundedRectangle(cornerRadius: .radiusControl).fill(Color.accent))
-        .contentShape(RoundedRectangle(cornerRadius: .radiusControl))
-    }
-}
-
-private struct EmptyFolderPill: View {
-    let title: String
-    let icon: Image
-
-    @Environment(\.isEnabled) private var isEnabled
-
-    var body: some View {
-        HStack(spacing: .space8) {
-            icon
-                .iconFrame(.iconSmall)
-                .foregroundStyle(Color.accent)
-            Text(title)
-                .type(.label4)
-                .foregroundStyle(Color.primaryDS)
-                .lineLimit(1)
-        }
-        .padding(.horizontal, .space12)
-        .frame(minHeight: Constants.pillMinHeight)
-        .background(Capsule().fill(Color.backgroundSecondary))
-        .contentShape(Capsule())
-        .opacity(isEnabled ? 1 : Constants.disabledOpacity)
-    }
-}
-
-private enum Constants {
-    static let compactMaxWidth: CGFloat = 360
-    static let padMaxWidth: CGFloat = 560
-    static let macMaxWidth: CGFloat = 400
-    static let padColumns = 4
-    static let macColumns = 2
-    static let tileMinHeight: CGFloat = .size72
-    static let tileIconSize: CGFloat = 20
-    static let pillMinHeight: CGFloat = .size36
-    static let disabledOpacity: Double = .opacityDim
 }
 
 @MainActor

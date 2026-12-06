@@ -808,6 +808,7 @@ permissions.scopeEveryone	Everyone
 
 # ---- archive browser ----
 archive.emptyFolder	This folder is empty.
+archive.emptyArchive	This archive is empty.
 archive.unreadable	This archive is empty or can't be read.
 archive.openFailed	Couldn't open this file.
 archive.openArchiveFailed	Couldn't open this archive.
@@ -818,6 +819,9 @@ archive.entryEncrypted	This file is encrypted and can't be previewed.
 
 # ---- image gallery / text preview ----
 gallery.loadFailed	Couldn't load this image.
+gallery.passwordProtected	This document is password protected.
+gallery.passwordPlaceholder	Password
+gallery.passwordInvalid	Incorrect password.
 gallery.loadFailedTitle	Couldn't load %@
 gallery.decodeFailed	The file may be damaged or in a format this Mac can't read.
 gallery.checkConnection	Check the connection and try again.
@@ -833,6 +837,7 @@ userManagement.searchPrompt	Search users
 userManagement.createUser	Create User
 userManagement.badgeAdmin	Admin
 userManagement.emptyList	No users yet.
+userManagement.clearSearch	Clear Search
 userManagement.noSearchMatches	No users match “%@”.
 userManagement.sortType	Type
 userManagement.sortName	Name

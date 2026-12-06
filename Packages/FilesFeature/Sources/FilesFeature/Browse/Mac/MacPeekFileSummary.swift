@@ -9,15 +9,6 @@
         static let noticeIconSize: CGFloat = .size16
     }
 
-    struct MacPeekFallback: Equatable {
-        let item: FileItem
-        let serverURL: URL
-    }
-
-    extension EnvironmentValues {
-        @Entry var macPeekFallback: MacPeekFallback?
-    }
-
     @MainActor
     extension FileItem {
         var macPeekFacts: String {

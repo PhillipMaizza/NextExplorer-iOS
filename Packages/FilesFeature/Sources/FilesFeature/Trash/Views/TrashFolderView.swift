@@ -74,7 +74,16 @@ struct TrashFolderView: View {
 
     private var content: some View {
         TrashPhaseContent(phase: store.phase, isEmpty: store.entries.isEmpty, onRetry: { store.send(.retryTapped) }) {
-            EmptyStateView(icon: IconKit.folder, message: L10n.Trash.folderEmpty)
+            EmptyGuide(title: L10n.Trash.folderEmpty) {
+                EmptyGuideTile(icon: IconKit.folder)
+            } detail: {
+                EmptyGuideBullet(icon: IconKit.restore, text: L10n.EmptyGuide.trashRestore)
+                EmptyGuideBullet(icon: IconKit.link, text: L10n.EmptyGuide.trashShareLinks)
+                Button(L10n.Trash.restoreFolder) { store.send(.restoreFolderTapped) }
+                    .buttonStyle(.macDS(.primary))
+                    .disabled(store.restore.isRestoring)
+                    .padding(.top, .space8)
+            }
         } loaded: {
             #if os(macOS)
                 TrashFolderTable(store: store)
@@ -152,9 +161,11 @@ struct TrashFolderView: View {
             inset: PaneInset.sectionHeader,
             bottom: PaneInset.listGap
         ) {
-            Button(L10n.Trash.restoreFolder) { store.send(.restoreFolderTapped) }
-                .buttonStyle(.macDS(.secondary))
-                .disabled(store.restore.isRestoring)
+            if !store.entries.isEmpty {
+                Button(L10n.Trash.restoreFolder) { store.send(.restoreFolderTapped) }
+                    .buttonStyle(.macDS(.secondary))
+                    .disabled(store.restore.isRestoring)
+            }
         }
     }
 
