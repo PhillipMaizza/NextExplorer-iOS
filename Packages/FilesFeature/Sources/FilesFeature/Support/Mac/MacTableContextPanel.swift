@@ -11,11 +11,12 @@
         let selection: Set<ID>
         var ignoredIDs: Set<ID> = []
         @ViewBuilder let menu: (Set<ID>) -> Menu
+        @Environment(\.accessibilityEnabled) private var isAccessibilityEnabled
 
         func body(content: Content) -> some View {
             content
                 .background {
-                    MacTableRightClickCatcher { click in
+                    MacTableRightClickCatcher(isAccessibilityEnabled: isAccessibilityEnabled) { click in
                         guard click.environment.isEnabled else { return }
                         let ids: Set<ID>
                         if let row = click.row {
@@ -55,6 +56,7 @@
     }
 
     private struct MacTableRightClickCatcher: NSViewRepresentable {
+        let isAccessibilityEnabled: Bool
         let onRightClick: (RightClick) -> Void
 
         func makeNSView(context: Context) -> NSView {

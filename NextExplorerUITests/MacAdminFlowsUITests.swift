@@ -87,7 +87,9 @@
             let password = sheet.secureTextFields[L10n.Common.password].firstMatch
             password.click()
             password.typeText(Fixture.accountPassword)
-            sheet.buttons.labeled(L10n.UserManagement.createSubmit).click()
+            let create = sheet.buttons.labeled(L10n.UserManagement.createSubmit)
+            create.waitForFrameToSettle()
+            create.click()
 
             XCTAssertTrue(sheet.waitToVanish(), "Creating closes the form")
             XCTAssertTrue(app.buttons.containing(NewUser.email).waitToAppear(), "The new user is listed")
