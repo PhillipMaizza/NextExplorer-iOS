@@ -45,16 +45,7 @@ struct LoginServerHeading: View {
                         .truncationMode(.middle)
                 }
                 if let certificate {
-                    Label {
-                        Text(certificate.subject)
-                            .lineLimit(1)
-                            .truncationMode(.middle)
-                    } icon: {
-                        IconKit.accessRules
-                            .foregroundStyle(Color.accentText)
-                    }
-                    .type(.body3(.regular), style: .secondary)
-                    .padding(.top, .space4)
+                    certificateLine(certificate)
                 }
             }
             .multilineTextAlignment(.center)
@@ -107,4 +98,24 @@ struct LoginServerHeading: View {
     LoginServerHeading(branding: nil, host: "files.example.com", serverURL: nil, onChange: {})
         .padding(.space24)
         .background(Color.macCard)
+}
+
+private extension LoginServerHeading {
+    func certificateLine(_ certificate: ClientCertificateSummary) -> some View {
+        let isWarned = certificate.expiry(now: Date()) != .valid
+        return VStack(spacing: .space4) {
+            Label {
+                Text(certificate.subject)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+            } icon: {
+                (isWarned ? IconKit.warningFill : IconKit.accessRules)
+                    .foregroundStyle(isWarned ? Color.attention : Color.accentText)
+            }
+            .type(.body3(.regular), style: .secondary)
+            ClientCertificateExpiryWarning(summary: certificate)
+                .multilineTextAlignment(.center)
+        }
+        .padding(.top, .space4)
+    }
 }

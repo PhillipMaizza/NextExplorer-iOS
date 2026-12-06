@@ -9,14 +9,16 @@ struct LoginDiagnosticsButton: View {
     /// Plain values rather than the log itself: the log compares equal whatever it holds, so
     /// SwiftUI would see an unchanged input and never redraw the button once a failure lands.
     let hasProblem: Bool
-    let text: String
+    let header: [String]
+    let entries: [LoginDiagnostics.Entry]
     let isRow: Bool
     @State private var isPresented = false
 
     init(diagnostics: LoginDiagnostics, isRow: Bool = false) {
         self.isRow = isRow
         hasProblem = diagnostics.hasProblem
-        text = diagnostics.hasProblem ? diagnostics.rendered(header: LoginDiagnostics.environmentHeader()) : ""
+        header = LoginDiagnostics.environmentHeader()
+        entries = diagnostics.hasProblem ? diagnostics.entries : []
     }
 
     var body: some View {
@@ -24,7 +26,7 @@ struct LoginDiagnosticsButton: View {
             diagnosticsButton
                 .accessibilityIdentifier(AccessibilityIdentifiers.Login.diagnosticsButton)
                 .dsSheet(isPresented: $isPresented) {
-                    LoginDiagnosticsSheet(text: text, onClose: { isPresented = false })
+                    LoginDiagnosticsSheet(header: header, entries: entries, onClose: { isPresented = false })
                 }
         }
     }
@@ -46,12 +48,18 @@ private extension LoginDiagnosticsButton {
 }
 
 struct LoginDiagnosticsSheet: View {
-    let text: String
+    let header: [String]
+    let entries: [LoginDiagnostics.Entry]
     let onClose: () -> Void
+
+    private var text: String {
+        LoginDiagnostics.render(header: header, entries: entries)
+    }
 
     private enum Constants {
         static let maxHeightFraction: CGFloat = 0.9
         static let macWidth: CGFloat = 440
+        static let closeSize: CGFloat = .size32
     }
 
     var body: some View {
@@ -65,28 +73,45 @@ struct LoginDiagnosticsSheet: View {
     #if os(macOS)
         private var macBody: some View {
             VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
-                DialogHeading(title: L10n.Login.diagnosticsTitle, message: L10n.Login.diagnosticsIntro)
-                Text(verbatim: text)
-                    .font(.system(.footnote, design: .monospaced))
-                    .foregroundStyle(Color.primaryDS)
-                    .textSelection(.enabled)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.space12)
-                    .background(
-                        RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                            .fill(Color.backgroundPrimary)
-                    )
+                HStack {
+                    Text(L10n.Login.diagnosticsTitle).type(.headline4)
+                    Spacer(minLength: .zero)
+                    Button(action: onClose) {
+                        IconKit.close
+                            .iconFrame(.iconXSmall)
+                            .foregroundStyle(Color.macChromeSecondary)
+                            .frame(width: Constants.closeSize, height: Constants.closeSize)
+                            .background(Circle().fill(Color.macChromeButton))
+                    }
+                    .buttonStyle(.plain)
+                    .keyboardShortcut(.cancelAction)
+                    .accessibilityLabel(L10n.Common.close)
+                }
+                console
+                Text(L10n.Login.diagnosticsIntro)
+                    .type(.body2(.regular), style: .secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity)
                 HStack(spacing: .space8) {
-                    Spacer()
-                    Button(L10n.Common.close, action: onClose)
-                        .buttonStyle(.macDS(.outline, size: FormSheetMetrics.buttonSize))
-                        .keyboardShortcut(.cancelAction)
                     ShareLink(item: text) {
-                        Text(L10n.Common.share)
+                        Label {
+                            Text(L10n.Common.share)
+                        } icon: {
+                            IconKit.share
+                        }
+                        .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.macDS(.outline, size: FormSheetMetrics.buttonSize))
-                    Button(L10n.Common.copy) {
+                    Button {
                         PlatformPasteboard.copy(text)
+                    } label: {
+                        Label {
+                            Text(L10n.Common.copy)
+                        } icon: {
+                            IconKit.copy
+                        }
+                        .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.macDS(.primary, size: FormSheetMetrics.buttonSize))
                     .keyboardShortcut(.defaultAction)
@@ -97,6 +122,43 @@ struct LoginDiagnosticsSheet: View {
             .fittedSheetHeight()
             .macSheetSurface()
             .presentationSizing(.fitted)
+        }
+
+        private var console: some View {
+            VStack(alignment: .leading, spacing: .space12) {
+                HStack {
+                    ForEach(header, id: \.self) { line in
+                        Text(verbatim: line)
+                        if line != header.last {
+                            Spacer(minLength: .space8)
+                        }
+                    }
+                }
+                .type(.caption(.regular), style: .secondary)
+                VStack(alignment: .leading, spacing: .space8) {
+                    ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
+                        HStack(alignment: .firstTextBaseline, spacing: .space12) {
+                            Circle()
+                                .fill(entry.isProblem ? Color.negative : Color.positive)
+                                .frame(width: .size6, height: .size6)
+                            Text(verbatim: entry.text)
+                                .foregroundStyle(entry.isProblem ? Color.negative : Color.macChromeText)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            Text(entry.timestamp, format: .dateTime.hour().minute().second())
+                                .foregroundStyle(Color.macChromeSecondary)
+                        }
+                    }
+                }
+                .font(.system(.footnote, design: .monospaced))
+                .textSelection(.enabled)
+            }
+            .padding(.space16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
+                    .fill(Color.macChrome)
+            )
+            .environment(\.colorScheme, .dark)
         }
     #endif
 
@@ -165,7 +227,7 @@ struct LoginDiagnosticsSheet: View {
         Color.backgroundPrimary
             .ignoresSafeArea()
             .sheet(isPresented: .constant(true)) {
-                LoginDiagnosticsSheet(text: previewDiagnostics.rendered(header: PreviewConstants.header), onClose: {})
+                LoginDiagnosticsSheet(header: PreviewConstants.header, entries: previewDiagnostics.entries, onClose: {})
             }
     }
 
@@ -173,7 +235,7 @@ struct LoginDiagnosticsSheet: View {
         Color.backgroundPrimary
             .ignoresSafeArea()
             .sheet(isPresented: .constant(true)) {
-                LoginDiagnosticsSheet(text: LoginDiagnostics().rendered(header: PreviewConstants.header), onClose: {})
+                LoginDiagnosticsSheet(header: PreviewConstants.header, entries: [], onClose: {})
             }
     }
 

@@ -17,21 +17,53 @@ struct ServerInfoSheet: View {
 
     var body: some View {
         #if os(macOS)
-            FormSheet(
-                title: L10n.Login.serverInfoTitle,
-                message: L10n.Login.serverInfoBody,
-                confirmTitle: L10n.Login.serverInfoGuide,
-                cancelTitle: L10n.Common.close,
-                width: Constants.macWidth,
-                onCancel: onClose,
-                onConfirm: openGuide
-            ) {
-                EmptyView()
+            VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
+                DialogHeading(title: L10n.Login.serverInfoTitle, message: paragraphs.first)
+                if let guide = paragraphs.dropFirst().first {
+                    guideCard(guide)
+                }
+                DialogButtons(
+                    confirmTitle: nil,
+                    cancelTitle: L10n.Common.close,
+                    onCancel: onClose,
+                    onConfirm: {}
+                )
             }
+            .padding(.space24)
+            .frame(width: Constants.macWidth)
+            .fittedSheetHeight()
+            .macSheetSurface()
+            .presentationSizing(.fitted)
         #else
             iosBody
         #endif
     }
+
+    private var paragraphs: [String] {
+        L10n.Login.serverInfoBody.components(separatedBy: "\n\n")
+    }
+
+    #if os(macOS)
+        private func guideCard(_ text: String) -> some View {
+            VStack(alignment: .leading, spacing: .space12) {
+                IconKit.server
+                    .iconFrame(.iconMedium)
+                    .foregroundStyle(Color.accentText)
+                    .accessibilityHidden(true)
+                Text(text)
+                    .type(.body2(.regular), style: .secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button(L10n.Login.serverInfoGuide, action: openGuide)
+                    .buttonStyle(.macDS(.primary, size: FormSheetMetrics.buttonSize))
+            }
+            .padding(.space16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .overlay(
+                RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
+                    .strokeBorder(Color.macLine)
+            )
+        }
+    #endif
 
     private func openGuide() {
         guard let url = Constants.setupGuide else { return }

@@ -66,20 +66,14 @@ struct LoginCredentialsPage: View {
     private var form: some View {
         VStack(alignment: .leading, spacing: dialogCancel == nil ? Constants.spacing : FormSheetMetrics.spacing) {
             heading
-            if let summary = store.certificateInUse {
-                #if os(iOS)
-                    if horizontalSizeClass == .compact {
-                        LoginCertificateStatus(summary: summary) {
-                            focusedField = nil
-                            store.send(.changeClientCertificateTapped)
-                        }
-                    } else {
-                        ClientCertificateExpiryWarning(summary: summary)
+            #if os(iOS)
+                if let summary = store.certificateInUse, horizontalSizeClass == .compact {
+                    LoginCertificateStatus(summary: summary) {
+                        focusedField = nil
+                        store.send(.changeClientCertificateTapped)
                     }
-                #else
-                    ClientCertificateExpiryWarning(summary: summary)
-                #endif
-            }
+                }
+            #endif
             if isLocalEnabled {
                 if locked == nil {
                     labeled(L10n.Login.identifierField) { identifierField }

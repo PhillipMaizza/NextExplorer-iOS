@@ -104,7 +104,7 @@ struct MacLockView<Actions: View>: View {
                         .type(.headline1)
                         .accessibilityAddTraits(.isHeader)
                     Text(L10n.Lock.subtitle)
-                        .type(.body2(.regular), style: .secondary)
+                        .type(.body1(.regular), style: .secondary)
                 }
                 LockAccountCard(account: store.account)
                 if let problem = store.problem {

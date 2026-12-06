@@ -37,12 +37,12 @@ struct TipJarDialog: View {
                 DSNote(notice, kind: .info)
             }
             tiers
-            HStack {
-                Spacer(minLength: .zero)
-                Button(L10n.Common.close, action: onClose)
-                    .buttonStyle(.macDS(.secondary))
-                    .keyboardShortcut(.cancelAction)
-            }
+            DialogButtons(
+                confirmTitle: nil,
+                cancelTitle: L10n.Common.close,
+                onCancel: onClose,
+                onConfirm: {}
+            )
         }
         .padding(.space24)
         .frame(width: Metrics.width)
@@ -59,9 +59,8 @@ struct TipJarDialog: View {
             RegularSpinner()
                 .frame(maxWidth: .infinity)
                 .macMinHeight(points: ControlHeight.formRow.points(ofRows: TipProductID.all.count))
-        case .failed:
-            Button(L10n.Common.retry) { store.send(.task) }
-                .buttonStyle(.macDS(.secondary))
+        case let .failed(message, _):
+            TipLoadFailure(message: message) { store.send(.task) }
         case .loaded:
             FormGroup {
                 ForEach(store.products) { tierRow($0) }
@@ -98,6 +97,33 @@ struct TipJarDialog: View {
                     .accessibilityLabel(L10n.Common.pair(product.displayName, product.displayPrice))
             }
         }
+    }
+}
+
+private struct TipLoadFailure: View {
+    let message: String
+    let onRetry: () -> Void
+    @Environment(\.macInsetFill) private var fill
+
+    var body: some View {
+        HStack(spacing: .space12) {
+            IconKit.errorFill
+                .iconFrame(.iconSmall)
+                .foregroundStyle(Color.negative)
+                .accessibilityHidden(true)
+            Text(message)
+                .type(.body3(.regular))
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Button(L10n.Common.retry, action: onRetry)
+                .buttonStyle(.macDS(.outline, size: .small))
+        }
+        .padding(.space12)
+        .background(
+            RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
+                .fill(fill)
+        )
+        .accessibilityElement(children: .contain)
     }
 }
 

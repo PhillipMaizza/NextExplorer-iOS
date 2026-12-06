@@ -11,11 +11,11 @@ struct LockAccountCard: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: .space2) {
                 Text(account.displayName)
-                    .type(.body2(.semibold), style: .primaryOnSurface)
+                    .type(.body1(.semibold), style: .primaryOnSurface)
                     .lineLimit(1)
                 if let server = account.serverSubtitle {
                     Text(server)
-                        .type(.body3(.regular), style: .secondary)
+                        .type(.body2(.regular), style: .secondary)
                         .lineLimit(1)
                         .truncationMode(.middle)
                 }

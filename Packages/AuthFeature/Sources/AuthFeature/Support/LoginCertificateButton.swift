@@ -10,10 +10,11 @@ struct LoginCertificateButton: View {
     let action: () -> Void
 
     var body: some View {
-        DSButton(
+        DSLinkRow(
             kind.title,
-            icon: IconKit.accessRules,
-            style: .outline,
+            subtitle: L10n.Login.addClientCertificateHint,
+            icon: IconKit.shield,
+            style: .outlined,
             action: action
         )
         .accessibilityIdentifier(AccessibilityIdentifiers.Login.clientCertificateButton)

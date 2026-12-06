@@ -49,6 +49,10 @@ struct LoginDiagnostics: Equatable, Sendable {
     }
 
     func rendered(header: [String]) -> String {
+        Self.render(header: header, entries: entries)
+    }
+
+    static func render(header: [String], entries: [Entry]) -> String {
         let lines = entries
             .map {
                 "\(ServerTimestamp.string(from: $0.timestamp)) \($0.isProblem ? Constants.problemMarker : "")\($0.text)"

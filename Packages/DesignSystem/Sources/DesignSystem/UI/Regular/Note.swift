@@ -59,7 +59,7 @@ extension DSNote.Kind {
         switch self {
         case .error: .negative
         case .warning: .accent
-        case .info: .macChromeSecondary
+        case .info: .macTagBlue
         }
     }
 }

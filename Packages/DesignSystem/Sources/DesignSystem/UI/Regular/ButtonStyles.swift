@@ -206,7 +206,7 @@ private struct ToolbarButtonBody<Label: View>: View {
 }
 
 enum ButtonShape {
-    static let pill = Capsule(style: .continuous)
+    static let pill = Capsule(style: .circular)
 }
 
 struct ButtonInteraction<S: InsettableShape>: ViewModifier {

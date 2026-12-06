@@ -20,7 +20,7 @@ struct ClientCertificateMacForm: View {
             confirmTitle: confirmTitle,
             isConfirmEnabled: store.pendingFile == nil ? store.status != .loading : store.canInstall,
             phase: FormSheetPhase(isWorking: store.isImporting),
-            errorMessage: store.failure.map(\.message),
+            errorMessage: store.failure == .removal ? nil : store.failure.map(\.message),
             cancelTitle: L10n.Common.close,
             destructiveTitle: store.pendingFile == nil && store.installedSummary != nil
                 ? L10n.ClientCertificate.remove
@@ -71,6 +71,11 @@ struct ClientCertificateMacForm: View {
                     }
                 }
                 .macDialogReveal()
+            }
+        } below: {
+            if store.failure == .removal {
+                DSNote(ClientCertificateFeature.Failure.removal.message, kind: .error)
+                    .macDialogReveal()
             }
         }
     }
