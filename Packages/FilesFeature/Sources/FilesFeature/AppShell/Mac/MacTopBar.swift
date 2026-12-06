@@ -94,7 +94,7 @@
                     .simultaneousGesture(TapGesture(count: 2).onEnded { TitleBarDoubleClick.perform() })
             }
             .accessibilityElement(children: .contain)
-            .macDownloadActivityVisible(store, isVisible: $isDownloadsButtonVisible)
+            .downloadActivityVisible(store, isVisible: $isDownloadsButtonVisible)
         }
 
         static func fullScreenWidth(window: CGFloat) -> CGFloat {

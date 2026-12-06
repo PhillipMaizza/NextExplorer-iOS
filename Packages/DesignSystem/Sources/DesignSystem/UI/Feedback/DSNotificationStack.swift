@@ -1,4 +1,4 @@
-#if os(macOS)
+#if os(macOS) || os(iOS)
     import SwiftUI
 
     private enum Metrics {
@@ -10,33 +10,33 @@
     }
 
     public extension View {
-        func macToastPane() -> some View {
+        func notificationPane() -> some View {
             overlay(alignment: .bottomTrailing) {
-                MacToastPane()
+                DSNotificationPane()
             }
         }
     }
 
-    private struct MacToastPane: View {
-        private let center = MacToastCenter.shared
+    private struct DSNotificationPane: View {
+        private let center = DSNotificationCenter.shared
 
         var body: some View {
             if center.renderer == .pane {
-                MacToastStack(center: center)
+                DSNotificationStack(center: center)
                     .padding(Metrics.edgeInset)
             }
         }
     }
 
-    struct MacToastHost: View {
+    struct DSNotificationHost: View {
         @Binding var message: DSToastMessage?
         let extraBottomInset: CGFloat
 
         @State private var owner = UUID()
         @Environment(\.routesToastsToPane) private var routesToPane
-        private let center = MacToastCenter.shared
+        private let center = DSNotificationCenter.shared
 
-        private var surface: MacToastCenter.Surface {
+        private var surface: DSNotificationCenter.Surface {
             routesToPane ? .pane : .host(owner)
         }
 
@@ -45,7 +45,7 @@
                 Color.clear
                     .allowsHitTesting(false)
                 if center.renderer == .host(owner) {
-                    MacToastStack(center: center)
+                    DSNotificationStack(center: center)
                         .padding(.trailing, Metrics.edgeInset)
                         .padding(.bottom, Metrics.edgeInset + extraBottomInset)
                 }
@@ -64,17 +64,21 @@
         }
     }
 
-    struct MacToastStack: View {
-        let center: MacToastCenter
+    struct DSNotificationStack: View {
+        let center: DSNotificationCenter
 
-        @State private var disclosure = DisclosureState.collapsed
+        #if os(iOS)
+            @State private var disclosure = DisclosureState.expanded
+        #else
+            @State private var disclosure = DisclosureState.collapsed
+        #endif
         @State private var heights: [String: CGFloat] = [:]
 
-        private var shown: [MacToastCenter.Entry] {
+        private var shown: [DSNotificationCenter.Entry] {
             Array(center.entries.suffix(Metrics.maxVisible))
         }
 
-        private func height(_ entry: MacToastCenter.Entry) -> CGFloat {
+        private func height(_ entry: DSNotificationCenter.Entry) -> CGFloat {
             heights[entry.id] ?? .zero
         }
 
@@ -96,7 +100,7 @@
                 ForEach(Array(shown.enumerated()), id: \.element.id) { index, entry in
                     let rank = shown.count - 1 - index
                     let isCollapsedBehind = rank > 0 && !disclosure.isExpanded
-                    MacToastCard(
+                    DSNotificationCard(
                         message: entry.message,
                         collapsedHeight: isCollapsedBehind ? frontHeight : nil,
                         onAction: { center.run(entry.id) },
@@ -124,7 +128,7 @@
     }
 
     #Preview("Three stacked") {
-        let center = MacToastCenter()
+        let center = DSNotificationCenter()
         let owner = UUID()
         center.update(from: nil, to: .progress("Compressing…"), owner: owner, surface: .pane) { _ in }
         center
@@ -141,7 +145,7 @@
             owner: UUID(),
             surface: .pane
         ) { _ in }
-        return MacToastStack(center: center)
+        return DSNotificationStack(center: center)
             .padding(.space40)
             .frame(width: 480, height: 320, alignment: .bottomTrailing)
             .background(Color.macChrome)

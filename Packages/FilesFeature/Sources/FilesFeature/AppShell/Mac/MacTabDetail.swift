@@ -29,14 +29,14 @@
         var body: some View {
             if store.selectedTab == .settings {
                 section
-                    .macToastPane()
+                    .notificationPane()
             } else {
                 PaneCard(title: nil, subtitle: nil, reserve: inspectorReserve) {
                     section.padding(.horizontal, PaneInset.section)
                 }
                 .macFailureGuide(store.visibleFailureGuide)
                 .macEmptyGuideOverlay()
-                .macToastPane()
+                .notificationPane()
                 .environment(\.showBrowse, browseOpener)
                 .environment(\.showOffline, offlineOpener)
                 .environment(\.serverHost, store.browse.root.serverURL.host())

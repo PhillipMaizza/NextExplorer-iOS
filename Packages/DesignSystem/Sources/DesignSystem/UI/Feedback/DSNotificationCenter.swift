@@ -1,9 +1,9 @@
-#if os(macOS)
+#if os(macOS) || os(iOS)
     import SwiftUI
 
     @MainActor
     @Observable
-    final class MacToastCenter {
+    final class DSNotificationCenter {
         enum Surface: Hashable {
             case pane
             case host(UUID)
@@ -20,7 +20,7 @@
             }
         }
 
-        static let shared = MacToastCenter()
+        static let shared = DSNotificationCenter()
         static let maxKept = 5
 
         private(set) var entries: [Entry] = []

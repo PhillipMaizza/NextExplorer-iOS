@@ -61,15 +61,22 @@ private struct DSToastModifier: ViewModifier {
     /// (e.g. a breadcrumb bar) at the bottom via `safeAreaInset`, which this overlay would
     /// otherwise sit on top of rather than above.
     var extraBottomInset: CGFloat = 0
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
 
     func body(content: Content) -> some View {
         #if os(macOS)
             content.overlay(alignment: .bottomTrailing) {
-                MacToastHost(message: $message, extraBottomInset: extraBottomInset)
+                DSNotificationHost(message: $message, extraBottomInset: extraBottomInset)
             }
         #else
-            content.overlay(alignment: .bottom) {
-                DSToastOverlay(message: $message, extraBottomInset: extraBottomInset)
+            content.overlay(alignment: isRegularLayout ? .bottomTrailing : .bottom) {
+                if isRegularLayout {
+                    DSNotificationHost(message: $message, extraBottomInset: extraBottomInset)
+                } else {
+                    DSToastOverlay(message: $message, extraBottomInset: extraBottomInset)
+                }
             }
         #endif
     }

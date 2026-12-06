@@ -38,9 +38,7 @@ public struct MainTabView: View {
     /// actually on screen.
     @State private var visitedTabs: Set<MainTabFeature.Tab> = [.browse]
     @State private var offlinePhase = OfflineDownloadProgress.Phase.idle
-    #if os(macOS)
-        @State private var closedTransfers: Set<TransferQueue> = []
-    #endif
+    @State private var closedTransfers: Set<TransferQueue> = []
     /// Mirrors `store.uploads.isActive` so list screens can reserve bottom inset for the bar.
     @Shared(.inMemory(UploadBarChrome.visibilityKey)) private var isUploadBarVisible = false
     /// The bar's real rendered height, measured below and read by list screens instead of a
@@ -139,21 +137,18 @@ public struct MainTabView: View {
             store.send(.deviceShareFinished)
         }
         #endif
-        #if os(macOS)
-            .modifier(MainTabToasts(
+        .modifier(MainTabToasts(
             store: store,
             extraBottomInset: Constants.toastTabBarClearance,
             closedTransfers: $closedTransfers
         ))
-        #else
-        .modifier(MainTabToasts(store: store, extraBottomInset: Constants.toastTabBarClearance))
-        #endif
         .featureToast(error: store.launchFolderNotice, extraBottomInset: Constants.toastTabBarClearance)
         .featureToast(
             error: store.settings.hasAccountChangeFailed ? L10n.Settings.accountChangeFailed : nil,
             extraBottomInset: Constants.toastTabBarClearance
         )
         .environment(\.routesToastsToPane, true)
+        .environment(\.isRegularLayout, horizontalSizeClass == .regular)
         .onChange(of: store.selectedTab, initial: true) { _, tab in
             visitedTabs.insert(tab)
         }
@@ -191,7 +186,8 @@ public struct MainTabView: View {
         #if os(macOS)
             false
         #else
-            store.uploads.isBarVisible || store.downloadQueue.isBarVisible || offlinePhase.shouldShowOfflineBar
+            horizontalSizeClass != .regular
+                && (store.uploads.isBarVisible || store.downloadQueue.isBarVisible || offlinePhase.shouldShowOfflineBar)
         #endif
     }
 

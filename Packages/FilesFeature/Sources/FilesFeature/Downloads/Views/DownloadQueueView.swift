@@ -9,7 +9,7 @@ import SwiftUI
 struct DownloadQueueView: View {
     @Bindable var store: StoreOf<DownloadQueueFeature>
     #if os(macOS)
-        var activity: MacDownloadActivity?
+        var activity: DownloadActivity?
     #endif
     @Environment(\.locale) private var locale
 
@@ -25,14 +25,14 @@ struct DownloadQueueView: View {
                 canClear: store.hasCompletedJobs,
                 canRetryFailed: store.failedCount > 0,
                 onCancel: { id in
-                    if id == MacDownloadActivity.offlineRowID {
+                    if id == DownloadActivity.offlineRowID {
                         activity?.cancelOfflineRow()
                     } else {
                         cancel(id)
                     }
                 },
                 onRetry: { id in
-                    if id == MacDownloadActivity.offlineRowID {
+                    if id == DownloadActivity.offlineRowID {
                         activity?.retryOfflineRow()
                     } else {
                         retry(id)

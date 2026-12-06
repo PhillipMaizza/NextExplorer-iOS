@@ -1,5 +1,7 @@
-#if os(macOS)
-    import AppKit
+#if os(macOS) || os(iOS)
+    #if os(macOS)
+        import AppKit
+    #endif
     import ComposableArchitecture
     import DesignSystem
     import Localization
@@ -16,7 +18,7 @@
     }
 
     @MainActor
-    struct MacDownloadActivity {
+    struct DownloadActivity {
         static let offlineRowID = UUID(uuid: (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x0F, 0xF1))
 
         let store: StoreOf<MainTabFeature>
@@ -136,6 +138,24 @@
             store.send(.downloadQueue(.barTapped))
         }
 
+        func finishedNotification() -> DSToastMessage? {
+            guard !isActive, hasFailures, !store.downloadQueue.isSheetPresented else { return nil }
+            return .transfer(
+                failureTitle,
+                id: TransferQueue.downloads.rawValue,
+                icon: TransferQueue.downloads.icon,
+                fraction: nil,
+                fileName: nil,
+                timeLeft: nil,
+                hasFailures: true,
+                phase: .finished,
+                actionTitle: L10n.Common.retry,
+                action: retry,
+                cancelTitle: L10n.Common.clear,
+                cancel: clear
+            )
+        }
+
         func notification(onShowAll: @escaping () -> Void) -> DSToastMessage? {
             guard isActive, !store.downloadQueue.isSheetPresented else { return nil }
             return .transfer(
@@ -157,16 +177,19 @@
         }
     }
 
-    enum MacMainWindow {
-        @MainActor
-        static func bringForward() {
-            NSApp.windows
-                .first { $0.isVisible && $0.canBecomeMain && $0 !== NSApp.keyWindow && $0.title != L10n.Menu.about }?
-                .makeKeyAndOrderFront(nil)
+    #if os(macOS)
+        enum MacMainWindow {
+            @MainActor
+            static func bringForward() {
+                NSApp.windows
+                    .first { $0.isVisible && $0.canBecomeMain && $0 !== NSApp.keyWindow && $0.title != L10n.Menu.about
+                    }?
+                    .makeKeyAndOrderFront(nil)
+            }
         }
-    }
+    #endif
 
-    private struct MacDownloadActivityVisibility: ViewModifier {
+    private struct DownloadActivityVisibility: ViewModifier {
         let store: StoreOf<MainTabFeature>
         @Binding var isVisible: Bool
         @State private var offlineRunReveal = OfflineRunReveal.hidden
@@ -200,8 +223,8 @@
     }
 
     extension View {
-        func macDownloadActivityVisible(_ store: StoreOf<MainTabFeature>, isVisible: Binding<Bool>) -> some View {
-            modifier(MacDownloadActivityVisibility(store: store, isVisible: isVisible))
+        func downloadActivityVisible(_ store: StoreOf<MainTabFeature>, isVisible: Binding<Bool>) -> some View {
+            modifier(DownloadActivityVisibility(store: store, isVisible: isVisible))
         }
     }
 #endif

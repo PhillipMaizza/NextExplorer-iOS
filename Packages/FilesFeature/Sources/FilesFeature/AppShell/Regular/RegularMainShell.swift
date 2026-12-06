@@ -72,6 +72,7 @@
                         .environment(\.serverHost, store.browse.root.serverURL.host())
                         .monitorsDeviceNetwork()
                 }
+                .notificationPane()
                 .padding(.top, PaneBarMetrics.top)
             }
             .macChromeBackground()

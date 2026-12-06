@@ -20,6 +20,12 @@ public struct DSToastMessage: Equatable, Identifiable {
     public let transfer: Transfer?
 
     public struct Transfer {
+        public enum Phase: Equatable {
+            case running
+            case finished
+        }
+
+        public let phase: Phase
         public let fraction: Double?
         public let fileName: String?
         public let timeLeft: String?
@@ -92,6 +98,7 @@ public struct DSToastMessage: Equatable, Identifiable {
         fileName: String?,
         timeLeft: String?,
         hasFailures: Bool = false,
+        phase: Transfer.Phase = .running,
         actionTitle: String? = nil,
         action: (() -> Void)? = nil,
         cancelTitle: String,
@@ -104,6 +111,7 @@ public struct DSToastMessage: Equatable, Identifiable {
             actionTitle: actionTitle,
             action: action,
             transfer: Transfer(
+                phase: phase,
                 fraction: fraction,
                 fileName: fileName,
                 timeLeft: timeLeft,
@@ -184,5 +192,6 @@ public struct DSToastMessage: Equatable, Identifiable {
             && lhs.transfer?.fileName == rhs.transfer?.fileName
             && lhs.transfer?.timeLeft == rhs.transfer?.timeLeft
             && lhs.transfer?.hasFailures == rhs.transfer?.hasFailures
+            && lhs.transfer?.phase == rhs.transfer?.phase
     }
 }

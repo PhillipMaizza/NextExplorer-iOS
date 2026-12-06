@@ -7,11 +7,11 @@
 
     @Suite(.isolatedDependencies)
     @MainActor
-    struct MacDownloadActivityTests: MainTabTestSupport {
-        private func activity(_ configure: (inout OfflineDownloadProgress) -> Void) -> MacDownloadActivity {
+    struct DownloadActivityTests: MainTabTestSupport {
+        private func activity(_ configure: (inout OfflineDownloadProgress) -> Void) -> DownloadActivity {
             let state = makeState { $0.$offlineProgress.withLock(configure) }
             let store = Store(initialState: state) { MainTabFeature() }
-            return MacDownloadActivity(store: store, locale: Locale(identifier: "en_US"))
+            return DownloadActivity(store: store, locale: Locale(identifier: "en_US"))
         }
 
         @Test("A downloading offline run is one active row with its file count")
@@ -24,7 +24,7 @@
             }
 
             #expect(activity.isActive)
-            #expect(activity.offlineRow?.id == MacDownloadActivity.offlineRowID)
+            #expect(activity.offlineRow?.id == DownloadActivity.offlineRowID)
             #expect(activity.offlineRow?.subtitle == L10n.Offline.progressCount(2, 4))
             #expect(activity.offlineRow?.status == .running(progress: 0.25, detail: nil))
             #expect(activity.fraction == 0.25)

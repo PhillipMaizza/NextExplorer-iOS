@@ -5,9 +5,9 @@
     import TestUtils
 
     @MainActor
-    @Suite("MacToastCenter")
-    struct MacToastCenterTests {
-        private let center = MacToastCenter(dismissDelay: .seconds(3600))
+    @Suite("DSNotificationCenter")
+    struct DSNotificationCenterTests {
+        private let center = DSNotificationCenter(dismissDelay: .seconds(3600))
 
         @Test("a new message stacks on top and its host draws the stack")
         func newMessageStacks() {
@@ -88,10 +88,10 @@
             let owner = TestID.uuid()
             let progress = DSToastMessage.progress("Compressing")
             center.update(from: nil, to: progress, owner: owner, surface: .host(owner)) { _ in }
-            for index in 1 ... MacToastCenter.maxKept {
+            for index in 1 ... DSNotificationCenter.maxKept {
                 center.update(from: nil, to: .success("Done \(index)"), owner: TestID.uuid(), surface: .pane) { _ in }
             }
-            #expect(center.entries.count == MacToastCenter.maxKept)
+            #expect(center.entries.count == DSNotificationCenter.maxKept)
             #expect(center.entries.first?.id == progress.id)
         }
     }

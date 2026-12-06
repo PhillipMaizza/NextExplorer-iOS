@@ -68,7 +68,7 @@
         @Environment(\.locale) private var locale
 
         var body: some View {
-            let activity = MacDownloadActivity(store: store, locale: locale)
+            let activity = DownloadActivity(store: store, locale: locale)
             let progress = activity.isActive ? activity.fraction ?? .zero : nil
             Button(action: activity.showAll) {
                 MacToolbarRingGlyph(glyph: IconKit.download, progress: progress, hasFailures: activity.hasFailures)

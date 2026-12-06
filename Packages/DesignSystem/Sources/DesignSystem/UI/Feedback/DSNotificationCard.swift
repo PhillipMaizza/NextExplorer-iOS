@@ -1,4 +1,4 @@
-#if os(macOS)
+#if os(macOS) || os(iOS)
     import CoreModels
     import Localization
     import SwiftUI
@@ -8,12 +8,20 @@
         static let glyphBaselineDrop: CGFloat = 5
     }
 
-    struct MacToastCard: View {
+    struct DSNotificationCard: View {
         let message: DSToastMessage
         var collapsedHeight: CGFloat?
         let onAction: () -> Void
         let onClose: () -> Void
         var onHeight: (CGFloat) -> Void = { _ in }
+
+        private var isCloseable: Bool {
+            #if os(iOS)
+                message.transfer?.phase != .running
+            #else
+                true
+            #endif
+        }
 
         private var shape: RoundedRectangle {
             RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
@@ -51,7 +59,7 @@
                             .foregroundStyle(Color.secondaryDS)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    if let transfer = message.transfer {
+                    if let transfer = message.transfer, transfer.phase == .running {
                         MacTransferStatus(
                             fileName: transfer.fileName,
                             timeLeft: transfer.timeLeft,
@@ -63,8 +71,10 @@
                     actions
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                closeButton
-                    .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + Metrics.glyphBaselineDrop }
+                if isCloseable {
+                    closeButton
+                        .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + Metrics.glyphBaselineDrop }
+                }
             }
             .padding(.horizontal, .space16)
             .padding(.vertical, .space16)
@@ -107,11 +117,11 @@
         }
     }
 
-    private struct MacToastCardPreview: View {
+    private struct DSNotificationCardPreview: View {
         let message: DSToastMessage
 
         var body: some View {
-            MacToastCard(
+            DSNotificationCard(
                 message: message,
                 onAction: {},
                 onClose: {}
@@ -122,11 +132,11 @@
     }
 
     #Preview("Success") {
-        MacToastCardPreview(message: .success("Saved to Documents"))
+        DSNotificationCardPreview(message: .success("Saved to Documents"))
     }
 
     #Preview("Success with detail and action") {
-        MacToastCardPreview(message: .success(
+        DSNotificationCardPreview(message: .success(
             "Saved to Downloads",
             detail: "report.pdf",
             actionTitle: "Show in Finder"
@@ -134,19 +144,19 @@
     }
 
     #Preview("Failure with action") {
-        MacToastCardPreview(message: .failure("Couldn't move 2 items", actionTitle: "Retry") {})
+        DSNotificationCardPreview(message: .failure("Couldn't move 2 items", actionTitle: "Retry") {})
     }
 
     #Preview("Warning") {
-        MacToastCardPreview(message: DSToastMessage(icon: IconKit.errorFill, text: "Unsupported file type"))
+        DSNotificationCardPreview(message: DSToastMessage(icon: IconKit.errorFill, text: "Unsupported file type"))
     }
 
     #Preview("Progress") {
-        MacToastCardPreview(message: .progress("Compressing…"))
+        DSNotificationCardPreview(message: .progress("Compressing…"))
     }
 
     #Preview("Transfer") {
-        MacToastCardPreview(message: .transfer(
+        DSNotificationCardPreview(message: .transfer(
             "Uploading 4 files",
             id: "uploads",
             icon: IconKit.uploadFill,
@@ -161,7 +171,7 @@
     }
 
     #Preview("Light") {
-        MacToastCardPreview(message: .success("3 items moved to the trash", actionTitle: "Open Trash") {})
+        DSNotificationCardPreview(message: .success("3 items moved to the trash", actionTitle: "Open Trash") {})
             .preferredColorScheme(.light)
     }
 #endif
