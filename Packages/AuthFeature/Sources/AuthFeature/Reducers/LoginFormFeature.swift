@@ -7,7 +7,7 @@ import Foundation
 import Localization
 import NetworkClient
 
-private enum Constants {
+enum LoginFormConstants {
     /// A real homelab call can resolve near instantly on a warm connection: hold the
     /// spinner up briefly so the loading animation is actually visible.
     static let minimumSpinnerDuration: Duration = .seconds(0.25)
@@ -32,7 +32,7 @@ private enum Constants {
 public struct LoginFormFeature {
     /// Effect identities so a stale in flight call from a host/scheme the user has since
     /// abandoned can never land its result (or an auto advance) on the current screen.
-    private enum CancelID {
+    enum CancelID {
         case connectionTest
         case certificateLookup
         case successAdvance
@@ -42,228 +42,6 @@ public struct LoginFormFeature {
         case oidc
         case oidcSuccessAdvance
         case branding
-    }
-
-    public enum URLScheme: String, CaseIterable, Equatable, Hashable, Sendable, Identifiable {
-        case https
-        case http
-
-        public var id: String {
-            rawValue
-        }
-
-        public var displayName: String {
-            rawValue
-        }
-    }
-
-    public enum Page: Equatable, Sendable {
-        case server
-        case credentials
-        case secondFactor
-    }
-
-    public enum ConnectionPhase: Equatable, Sendable {
-        case idle
-        case testing
-        case success
-        case failure
-    }
-
-    /// The credentials page submit button's morph state: full pill (`idle`), collapsed
-    /// spinner (`submitting`), collapsed checkmark (`success`, held briefly so it reads before
-    /// the app zooms in), collapsed X (`failure`, then reexpands to `idle`). Mirrors
-    /// `ConnectionPhase`'s role for the server page button.
-    /// What the second factor page asks for: the six digits from an authenticator app, or one of
-    /// the recovery codes the account was given when it turned the second factor on.
-    public enum CodeMode: Equatable, Sendable {
-        case authenticator
-        case recovery
-    }
-
-    public enum SubmitPhase: Equatable, Sendable {
-        case idle
-        case submitting
-        case success
-        case failure
-    }
-
-    /// The SSO button's lifecycle: `idle`, `authenticating` while the web sheet + code exchange
-    /// run, then a brief `success` beat that seeds the accent flood into the app. Mirrors
-    /// `submitPhase` so the SSO path gets the same login to app choreography the password path
-    /// has, instead of snapping straight in.
-    public enum OIDCPhase: Equatable, Sendable {
-        case idle
-        case authenticating
-        case success
-    }
-
-    /// The server whose TLS layer refused the app over its client certificate, and whether one was
-    /// presented and refused (Manage) or none was installed (Add).
-    public struct CertificatePrompt: Equatable, Sendable {
-        public enum Kind: Equatable, Sendable, CaseIterable {
-            case missing
-            case rejected
-        }
-
-        public var origin: ClientCertificateOrigin
-        public var kind: Kind
-
-        public init(origin: ClientCertificateOrigin, kind: Kind) {
-            self.origin = origin
-            self.kind = kind
-        }
-    }
-
-    /// Which credential field(s) should shake/red border for the current `errorMessage`: a
-    /// server rejected email or username and password implicates both (the server never says
-    /// which one was actually wrong).
-    public enum InvalidFieldScope: Equatable, Sendable {
-        case identifierAndPassword
-    }
-
-    public enum Presented: Equatable, Hashable, Sendable {
-        case serverInfo
-        case schemeMenu
-    }
-
-    @ObservableState
-    public struct State: Equatable {
-        public var presented: Presented?
-        public var currentPage: Page
-        public var connectionPhase: ConnectionPhase
-        public var scheme: URLScheme
-        public var host: String
-        /// Set once the user taps the scheme picker themselves, so typing doesn't then move it
-        /// back under them. Cleared when the host is emptied or an explicit `http(s)://` is typed.
-        var isSchemeSetByUser: Bool = false
-        public var identifier: String
-        public var password: String
-        /// The authenticator code or recovery code typed on the second factor page.
-        public var code: String
-        public var codeMode: CodeMode
-        @ObservationStateIgnored var diagnostics = LoginDiagnostics()
-
-        public var showsMissingPortHint: Bool {
-            guard scheme == .http else { return false }
-            let trimmed = host.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !trimmed.isEmpty else { return false }
-            let hostOnly = trimmed.split(separator: "/", maxSplits: 1).first.map(String.init) ?? trimmed
-            return !hostOnly.contains(":")
-        }
-
-        public var passwordReveal: PasswordReveal
-        public var submitPhase: SubmitPhase
-        /// The SSO button's lifecycle (idle / authenticating / success). A phase, not a bool
-        /// cluster, because it now carries a success beat that drives the accent flood.
-        public var oidcPhase: OIDCPhase
-        public var errorMessage: String?
-        public var invalidFieldsScope: InvalidFieldScope?
-        public var authStatus: AuthStatus?
-        public var branding: Branding?
-        /// Set when the server's TLS layer turned the app away over its client certificate, so
-        /// the server page offers the certificate sheet until the address changes. Outlives the
-        /// self clearing `errorMessage` on purpose: the user needs time to go find the file.
-        public var certificatePrompt: CertificatePrompt?
-        /// The client certificate the app presents to the server being tested, shown with a Change
-        /// link so a wrong file can be swapped without waiting for an error.
-        public var certificateInUse: ClientCertificateSummary?
-        @Presents public var clientCertificate: ClientCertificateFeature.State?
-        public var browserSession: OIDCBrowserSession = .shared
-
-        public init(
-            currentPage: Page = .server,
-            connectionPhase: ConnectionPhase = .idle,
-            scheme: URLScheme = .https,
-            host: String = "",
-            identifier: String = "",
-            password: String = "",
-            code: String = "",
-            codeMode: CodeMode = .authenticator,
-            passwordReveal: PasswordReveal = .hidden,
-            submitPhase: SubmitPhase = .idle,
-            oidcPhase: OIDCPhase = .idle,
-            errorMessage: String? = nil,
-            invalidFieldsScope: InvalidFieldScope? = nil,
-            authStatus: AuthStatus? = nil,
-            branding: Branding? = nil,
-            certificatePrompt: CertificatePrompt? = nil,
-            certificateInUse: ClientCertificateSummary? = nil,
-            clientCertificate: ClientCertificateFeature.State? = nil
-        ) {
-            self.currentPage = currentPage
-            self.connectionPhase = connectionPhase
-            self.scheme = scheme
-            self.host = host
-            self.identifier = identifier
-            self.password = password
-            self.code = code
-            self.codeMode = codeMode
-            self.passwordReveal = passwordReveal
-            self.submitPhase = submitPhase
-            self.oidcPhase = oidcPhase
-            self.errorMessage = errorMessage
-            self.invalidFieldsScope = invalidFieldsScope
-            self.authStatus = authStatus
-            self.branding = branding
-            self.certificatePrompt = certificatePrompt
-            self.certificateInUse = certificateInUse
-            self.clientCertificate = clientCertificate
-        }
-
-        public init(knownServer serverURL: URL, identifier: String = "") {
-            self.init(
-                scheme: serverURL.scheme == URLScheme.http.rawValue ? .http : .https,
-                host: serverURL.serverHost,
-                identifier: identifier
-            )
-            browserSession = .ephemeral
-        }
-
-        /// The server's host, only so a network error in the sign in log can have it blanked out.
-        var serverHost: String? {
-            LoginFormFeature.normalizedURL(scheme: scheme, host: host)?.host(percentEncoded: false)
-        }
-
-        var isSignInLogOffered: Bool {
-            submitPhase == .idle
-                && oidcPhase == .idle
-                && diagnostics.problemCount >= LoginDiagnostics.problemsBeforeOffer
-        }
-
-        mutating func logError(_ step: String, _ error: AuthClientError, at timestamp: Date) {
-            diagnostics.record(
-                "\(step): \(LoginDiagnostics.describe(error, host: serverHost))",
-                isProblem: LoginDiagnostics.isProblem(error),
-                at: timestamp
-            )
-        }
-
-        /// Any edit to the server URL, or pressing back, invalidates whatever the last
-        /// Test Connection call found: the whole handshake starts over.
-        mutating func resetConnection() {
-            currentPage = .server
-            connectionPhase = .idle
-            code = ""
-            codeMode = .authenticator
-            submitPhase = .idle
-            oidcPhase = .idle
-            authStatus = nil
-            branding = nil
-            clearError()
-            certificatePrompt = nil
-            certificateInUse = nil
-        }
-
-        mutating func clearSubmitError() {
-            guard currentPage == .credentials else { return }
-            clearError()
-        }
-
-        mutating func clearError() {
-            errorMessage = nil
-            invalidFieldsScope = nil
-        }
     }
 
     public enum Action: Equatable, Sendable {
@@ -312,9 +90,9 @@ public struct LoginFormFeature {
 
     /// The length of an authenticator app code, which the six boxes and the auto submit follow.
     static let authenticatorCodeLength = 6
-    private static let asciiDigits: Set<Character> = Set("0123456789")
+    static let asciiDigits: Set<Character> = Set("0123456789")
 
-    private var now: Date {
+    var now: Date {
         logDate()
     }
 
@@ -336,7 +114,7 @@ public struct LoginFormFeature {
                 return .concatenate(Self.cancelInFlightWork(), lookUpCertificateInUse(state))
 
             case let .hostChanged(rawText):
-                let text = String(rawText.prefix(Constants.maxHostInputLength))
+                let text = String(rawText.prefix(LoginFormConstants.maxHostInputLength))
                 // The Mac text field reports its text again when the window's state changes, with
                 // nothing edited. Treating that as a new address would cancel a connection test in
                 // flight and drop the certificate offer.
@@ -361,14 +139,14 @@ public struct LoginFormFeature {
                 return .concatenate(Self.cancelInFlightWork(), lookUpCertificateInUse(state))
 
             case let .identifierChanged(text):
-                let identifier = String(text.prefix(Constants.maxIdentifierLength))
+                let identifier = String(text.prefix(LoginFormConstants.maxIdentifierLength))
                 guard identifier != state.identifier else { return .none }
                 state.identifier = identifier
                 state.clearSubmitError()
                 return .none
 
             case let .passwordChanged(text):
-                let password = String(text.prefix(Constants.maxPasswordLength))
+                let password = String(text.prefix(LoginFormConstants.maxPasswordLength))
                 guard password != state.password else { return .none }
                 state.password = password
                 state.clearSubmitError()
@@ -377,7 +155,7 @@ public struct LoginFormFeature {
             case let .codeChanged(text):
                 switch state.codeMode {
                 case .recovery:
-                    state.code = String(text.prefix(Constants.maxRecoveryCodeLength))
+                    state.code = String(text.prefix(LoginFormConstants.maxRecoveryCodeLength))
                     return .none
                 case .authenticator:
                     // Pasting "123 456" or "123-456" still lands as six digits.
@@ -441,7 +219,7 @@ public struct LoginFormFeature {
                     .cancel(id: CancelID.successAdvance),
                     .run { send in
                         async let statusResult = Self.result { try await authClient.fetchStatus(url) }
-                        try? await clock.sleep(for: Constants.minimumSpinnerDuration)
+                        try? await clock.sleep(for: LoginFormConstants.minimumSpinnerDuration)
                         await send(.testConnectionResponse(statusResult))
                     }
                     .cancellable(id: CancelID.connectionTest, cancelInFlight: true)
@@ -471,7 +249,7 @@ public struct LoginFormFeature {
                 state.connectionPhase = .success
                 return .merge(
                     .run { send in
-                        try await clock.sleep(for: Constants.successDisplayDuration)
+                        try await clock.sleep(for: LoginFormConstants.successDisplayDuration)
                         await send(.advanceToCredentials)
                     }
                     .cancellable(id: CancelID.successAdvance, cancelInFlight: true),
@@ -525,7 +303,7 @@ public struct LoginFormFeature {
                 return .run { send in
                     async let result = Self.result { try await authClient.login(url, identifier, password) }
                     // Hold the spinner up briefly so it reads even when the call resolves fast.
-                    try? await clock.sleep(for: Constants.minimumSpinnerDuration)
+                    try? await clock.sleep(for: LoginFormConstants.minimumSpinnerDuration)
                     switch await result {
                     case let .success(user): await send(.submitSucceeded(user, url))
                     case .failure(.secondFactorRequired): await send(.secondFactorRequested)
@@ -558,7 +336,7 @@ public struct LoginFormFeature {
                 let clock = clock
                 return .run { send in
                     async let result = Self.result { try await authClient.loginTOTP(url, code) }
-                    try? await clock.sleep(for: Constants.minimumSpinnerDuration)
+                    try? await clock.sleep(for: LoginFormConstants.minimumSpinnerDuration)
                     switch await result {
                     case let .success(user): await send(.submitSucceeded(user, url))
                     case let .failure(error): await send(.submitFailed(error))
@@ -665,221 +443,6 @@ public struct LoginFormFeature {
         }
         .ifLet(\.$clientCertificate, action: \.clientCertificate) {
             ClientCertificateFeature()
-        }
-    }
-
-    /// Finds the certificate presented to the server being tested. Sends only when there is one,
-    /// so a server without mTLS adds nothing to the flow.
-    private func lookUpCertificateInUse(_ state: State) -> Effect<Action> {
-        guard let origin = Self.origin(scheme: state.scheme, host: state.host) else { return .none }
-        return .run { [client = clientCertificateClient] send in
-            if let summary = await client.summary(origin) {
-                await send(.certificateInUseLoaded(summary))
-            }
-        }
-        .cancellable(id: CancelID.certificateLookup, cancelInFlight: true)
-    }
-
-    /// The origin the certificate sheet is for, when `error` is a handshake refused over the
-    /// client certificate. The same normalization as the connection test, so the certificate is
-    /// stored under exactly the host and port the app connects to.
-    static func certificatePrompt(for error: AuthClientError, scheme: URLScheme, host: String) -> CertificatePrompt? {
-        let kind: CertificatePrompt.Kind
-        switch error {
-        case .clientCertificateRequired: kind = .missing
-        case .clientCertificateRejected: kind = .rejected
-        default: return nil
-        }
-        return origin(scheme: scheme, host: host).map { CertificatePrompt(origin: $0, kind: kind) }
-    }
-
-    private static func origin(scheme: URLScheme, host: String) -> ClientCertificateOrigin? {
-        normalizedURL(scheme: scheme, host: host).flatMap { ClientCertificateOrigin(url: $0) }
-    }
-
-    /// Cancels every in flight network/timer effect this feature can have running.
-    /// Called whenever the user abandons the current handshake (edits the host/scheme,
-    /// or backs out) so a stale response can never land on a screen the user has since
-    /// moved on from: e.g. an old Test Connection call auto advancing to credentials
-    /// after the user has already typed a different host.
-    static func cancelInFlightWork() -> Effect<Action> {
-        .merge(
-            .cancel(id: CancelID.connectionTest),
-            .cancel(id: CancelID.successAdvance),
-            .cancel(id: CancelID.failureRevert),
-            .cancel(id: CancelID.submit),
-            .cancel(id: CancelID.submitRevert),
-            .cancel(id: CancelID.oidc),
-            .cancel(id: CancelID.certificateLookup),
-            .cancel(id: CancelID.branding)
-        )
-    }
-
-    private func fetchBranding(_ state: State) -> Effect<Action> {
-        guard let url = Self.normalizedURL(scheme: state.scheme, host: state.host) else { return .none }
-        let authClient = authClient
-        return .run { send in
-            guard let branding = try? await authClient.fetchBranding(url), branding.isCustomized else { return }
-            await send(.brandingLoaded(branding))
-        }
-        .cancellable(id: CancelID.branding, cancelInFlight: true)
-    }
-
-    /// After a failed Test Connection, the button briefly shows a red X, then reexpands to
-    /// the idle "Test connection" label so the user can retry: `errorMessage` stays set and
-    /// visible independent of this, so the failure reason doesn't disappear along with it.
-    static func scheduleRevertToIdle(_ clock: any Clock<Duration>) -> Effect<Action> {
-        .run { send in
-            try await clock.sleep(for: Constants.failureDisplayDuration)
-            await send(.revertToIdle)
-        }
-        .cancellable(id: CancelID.failureRevert, cancelInFlight: true)
-    }
-
-    /// The credentials page counterpart to `scheduleRevertToIdle`: after a failed login the
-    /// submit button holds a red X, then reexpands to the idle label so the user can retry.
-    static func scheduleSubmitRevert(_ clock: any Clock<Duration>) -> Effect<Action> {
-        .run { send in
-            try await clock.sleep(for: Constants.failureDisplayDuration)
-            await send(.revertSubmitToIdle)
-        }
-        .cancellable(id: CancelID.submitRevert, cancelInFlight: true)
-    }
-
-    /// Drops a typed `http://` or `https://` so the scheme picker alone decides the scheme.
-    static func strippingSchemePrefix(_ host: String) -> String {
-        let trimmed = host.trimmingCharacters(in: .whitespaces)
-        for prefix in ["https://", "http://"] where trimmed.lowercased().hasPrefix(prefix) {
-            return String(trimmed.dropFirst(prefix.count))
-        }
-        return host
-    }
-
-    /// Reduces whatever the user typed or pasted to a bare `host[:port]` and rejects anything
-    /// that isn't a plausible server address before a network call is ever spent. Strips (in
-    /// order): surrounding whitespace, a leading `http(s)://`, any `/path`, `?query` or
-    /// `#fragment`, and a `user:pass@` userinfo prefix. What remains must be a valid host
-    /// (hostname, IPv4, or bracketed IPv6) with, at most, one numeric port in `1...65535`.
-    /// A pasted `https://user@box.local:3000/files?x=1` becomes `http(s)://box.local:3000`.
-    static func normalizedURL(scheme: URLScheme, host: String) -> URL? {
-        var text = host.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard (1 ... Constants.maxHostInputLength).contains(text.count) else { return nil }
-
-        for prefix in ["https://", "http://"] where text.lowercased().hasPrefix(prefix) {
-            text.removeFirst(prefix.count)
-            break
-        }
-        if let cut = text.firstIndex(where: { $0 == "/" || $0 == "?" || $0 == "#" }) {
-            text = String(text[..<cut])
-        }
-        if let at = text.lastIndex(of: "@") {
-            text = String(text[text.index(after: at)...])
-        }
-        guard !text.isEmpty else { return nil }
-
-        // Peel off an optional `:port`. A bracketed IPv6 literal keeps its inner colons; a
-        // bare host may carry at most one colon, the port separator: anything else (an
-        // unbracketed IPv6, a stray colon) is rejected rather than guessed at.
-        var hostPart = text
-        var portPart: Substring?
-        if text.hasPrefix("[") {
-            guard let close = text.firstIndex(of: "]") else { return nil }
-            hostPart = String(text[text.index(after: text.startIndex) ..< close])
-            let rest = text[text.index(after: close)...]
-            if rest.isEmpty {
-                portPart = nil
-            } else if rest.hasPrefix(":") {
-                portPart = rest.dropFirst()
-            } else {
-                return nil
-            }
-        } else if let colon = text.firstIndex(of: ":") {
-            let after = text[text.index(after: colon)...]
-            guard !after.contains(":") else { return nil }
-            hostPart = String(text[..<colon])
-            portPart = after
-        }
-
-        if let portPart {
-            guard let port = Int(portPart), (1 ... 65535).contains(port) else { return nil }
-        }
-        guard isValidHost(hostPart) else { return nil }
-
-        var components = URLComponents()
-        components.scheme = scheme.rawValue
-        // Foundation does not auto bracket an IPv6 literal, and an unbracketed one yields a
-        // malformed URL: so rewrap it before handing the host back to URLComponents.
-        components.host = hostPart.contains(":") ? "[\(hostPart)]" : hostPart
-        components.port = portPart.flatMap { Int($0) }
-        guard let url = components.url else { return nil }
-        return url
-    }
-
-    /// `host` with its port replaced by `port` (dropped when `nil`), so the address saved after an
-    /// http to https redirect points where the server answered. `nil` when `host` isn't a valid
-    /// server address.
-    static func hostText(_ host: String, port: Int?) -> String? {
-        guard let url = normalizedURL(scheme: .https, host: host),
-              let name = url.host(percentEncoded: false), !name.isEmpty
-        else { return nil }
-        let bare = name.contains(":") ? "[\(name.trimmingCharacters(in: CharacterSet(charactersIn: "[]")))]" : name
-        guard let port else { return bare }
-        return "\(bare):\(port)"
-    }
-
-    /// A hostname, IPv4 address, or (bracket stripped) IPv6 literal. Rejects spaces, punctuation
-    /// and other junk that `URLComponents` would otherwise silently percent encode into a host
-    /// that can never resolve.
-    static func isValidHost(_ host: String) -> Bool {
-        guard !host.isEmpty else { return false }
-        if host.contains(":") {
-            // Only reached for a bracket stripped IPv6 literal.
-            return host.range(of: #"^[0-9A-Fa-f:.]+$"#, options: .regularExpression) != nil
-                && host.filter { $0 == ":" }.count >= 2
-        }
-        // Dot separated labels of letters, digits, underscores and hyphens, none at either end of a label, ≤253 total.
-        return host.range(
-            of: #"^(?=.{1,253}$)([A-Za-z0-9_](?:[A-Za-z0-9_-]{0,61}[A-Za-z0-9_])?)(\.[A-Za-z0-9_](?:[A-Za-z0-9_-]{0,61}[A-Za-z0-9_])?)*$"#,
-            options: .regularExpression
-        ) != nil
-    }
-
-    private func handOff(_ clock: any Clock<Duration>, _ user: User, _ url: URL, id: CancelID) -> Effect<Action> {
-        .run { send in
-            try await clock.sleep(for: Constants.successDisplayDuration)
-            await send(.delegate(.authenticated(user, url)))
-        }
-        .cancellable(id: id, cancelInFlight: true)
-    }
-
-    static func result<T>(_ operation: () async throws -> T) async -> Result<T, AuthClientError> {
-        do {
-            return try await .success(operation())
-        } catch {
-            return .failure(mapError(error))
-        }
-    }
-
-    static func mapError(_ error: Error) -> AuthClientError {
-        (error as? AuthClientError) ?? .network(String(describing: error))
-    }
-
-    static func message(for error: AuthClientError) -> String {
-        switch error {
-        case .invalidCredentials: L10n.Login.errorInvalidCredentials
-        case .sessionExpired: L10n.Login.errorSessionExpired
-        case .sessionCookieMissing, .secondFactorRequired: L10n.Login.errorIncomplete
-        case .network: L10n.Login.errorUnreachable
-        case .decoding: L10n.Login.errorUnexpectedResponse
-        case .keychain: L10n.Login.errorKeychain
-        case let .server(statusCode): L10n.Login.errorServer(statusCode)
-        case .noAuthMethodsEnabled: L10n.Login.errorNoAuthMethods
-        case .rateLimited: L10n.Login.errorRateLimited
-        case .clientCertificateRequired: L10n.Login.errorClientCertificateRequired
-        case .clientCertificateRejected: L10n.Login.errorClientCertificateRejected
-        case .invalidCode: L10n.Login.errorInvalidCode
-        case .secondFactorExpired: L10n.Login.errorSecondFactorExpired
-        case .oidcCancelled, .oidcFailed: L10n.Login.errorSso
         }
     }
 }
