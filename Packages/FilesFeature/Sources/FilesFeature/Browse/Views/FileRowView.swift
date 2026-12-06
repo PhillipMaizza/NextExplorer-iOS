@@ -358,7 +358,7 @@ func isHiddenFileName(_ name: String) -> Bool {
     // showing an actual image.
     FileRowView(
         item: FileItem(
-            name: "vacation.jpg",
+            name: SampleName.vacationJPG,
             path: "",
             dateModified: Date(),
             size: 2_400_000,
@@ -374,7 +374,7 @@ func isHiddenFileName(_ name: String) -> Bool {
 #Preview("Thumbnails off (with fallback)") {
     FileRowView(
         item: FileItem(
-            name: "vacation.jpg",
+            name: SampleName.vacationJPG,
             path: "",
             dateModified: Date(),
             size: 2_400_000,

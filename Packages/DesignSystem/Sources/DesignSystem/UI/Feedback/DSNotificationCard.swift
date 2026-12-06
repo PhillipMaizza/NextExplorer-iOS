@@ -138,7 +138,7 @@
     #Preview("Success with detail and action") {
         DSNotificationCardPreview(message: .success(
             "Saved to Downloads",
-            detail: "report.pdf",
+            detail: SampleName.reportPDF,
             actionTitle: "Show in Finder"
         ) {})
     }

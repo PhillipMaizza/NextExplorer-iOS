@@ -232,7 +232,7 @@ struct BrowsePreviewRouter: View {
 }
 
 #Preview("Text save conflict alert") {
-    let item = FileItem(name: "notes.txt", path: "Docs", dateModified: .distantPast, size: 12, kind: "txt")
+    let item = FileItem(name: SampleName.notesText, path: "Docs", dateModified: .distantPast, size: 12, kind: "txt")
     var state = BrowseFeature.State(
         serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"), directoryPath: "Docs",
         title: "Docs"

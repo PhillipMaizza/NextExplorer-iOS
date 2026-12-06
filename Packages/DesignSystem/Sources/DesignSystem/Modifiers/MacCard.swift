@@ -1,3 +1,4 @@
+import CoreModels
 import SwiftUI
 
 private enum Constants {
@@ -29,7 +30,7 @@ public extension View {
 
 #Preview("Card on chrome") {
     HStack(spacing: .space12) {
-        Text(verbatim: "Documents")
+        Text(verbatim: SampleName.documents)
             .type(.headline3)
             .frame(width: 320, height: 200, alignment: .topLeading)
             .padding(.space32)

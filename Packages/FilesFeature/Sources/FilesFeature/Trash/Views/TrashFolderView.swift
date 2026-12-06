@@ -229,7 +229,7 @@ struct TrashFolderView: View {
         TrashFolderView(store: TrashPreviewData.folder {
             $0.path = "Summer"
             $0.mode = .selecting
-            $0.selectedNames = ["beach.jpg"]
+            $0.selectedNames = [SampleName.beachJPG]
         })
     }
 }

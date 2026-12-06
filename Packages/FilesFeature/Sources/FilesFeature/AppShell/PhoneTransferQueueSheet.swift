@@ -1,4 +1,5 @@
 #if os(iOS)
+    import CoreModels
     import DesignSystem
     import Localization
     import SwiftUI
@@ -144,12 +145,12 @@
         queuePreview([
             TransferQueueRow(
                 id: UUID(),
-                name: "beach.jpg",
+                name: SampleName.beachJPG,
                 status: .running(progress: 0.42, detail: "1.2 MB of 2.8 MB")
             ),
-            TransferQueueRow(id: UUID(), name: "Photos", status: .running(progress: nil, detail: "312 MB")),
+            TransferQueueRow(id: UUID(), name: SampleName.photos, status: .running(progress: nil, detail: "312 MB")),
             TransferQueueRow(id: UUID(), name: "itinerary.pdf", status: .waiting),
-            TransferQueueRow(id: UUID(), name: "notes.txt", status: .done("Uploaded")),
+            TransferQueueRow(id: UUID(), name: SampleName.notesText, status: .done("Uploaded")),
             TransferQueueRow(id: UUID(), name: "movie.mkv", status: .failed("The connection was lost.")),
         ])
     }

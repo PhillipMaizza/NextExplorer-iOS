@@ -325,9 +325,27 @@ struct FileGalleryView: View {
 
 @MainActor private enum PreviewSample {
     static let serverURL = URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
-    static let photo = FileItem(name: "vacation.jpg", path: "", dateModified: .distantPast, size: 0, kind: "jpg")
-    static let report = FileItem(name: "report.pdf", path: "", dateModified: .distantPast, size: 0, kind: "pdf")
-    static let notes = FileItem(name: "notes.txt", path: "", dateModified: .distantPast, size: 0, kind: "txt")
+    static let photo = FileItem(
+        name: SampleName.vacationJPG,
+        path: "",
+        dateModified: .distantPast,
+        size: 0,
+        kind: "jpg"
+    )
+    static let report = FileItem(
+        name: SampleName.reportPDF,
+        path: "",
+        dateModified: .distantPast,
+        size: 0,
+        kind: "pdf"
+    )
+    static let notes = FileItem(
+        name: SampleName.notesText,
+        path: "",
+        dateModified: .distantPast,
+        size: 0,
+        kind: "txt"
+    )
     static let store = Store(initialState: BrowseFeature.State(serverURL: serverURL, directoryPath: "", title: "")) {
         BrowseFeature()
     }

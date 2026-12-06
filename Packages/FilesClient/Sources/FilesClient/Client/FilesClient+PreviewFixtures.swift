@@ -30,7 +30,7 @@ public extension UserVolume {
             UserVolume(
                 id: "v1",
                 userId: userID,
-                label: "Projects",
+                label: SampleName.projects,
                 path: "/srv/volumes/projects",
                 accessMode: .readwrite,
                 createdAt: Date(),
@@ -283,17 +283,17 @@ public extension Share {
 
 extension FileItem {
     static let previewItems: [FileItem] = [
-        FileItem(name: "Photos", path: "", dateModified: Date(), size: 0, kind: FileItem.directoryKind),
-        FileItem(name: "Documents", path: "", dateModified: Date(), size: 0, kind: FileItem.directoryKind),
+        FileItem(name: SampleName.photos, path: "", dateModified: Date(), size: 0, kind: FileItem.directoryKind),
+        FileItem(name: SampleName.documents, path: "", dateModified: Date(), size: 0, kind: FileItem.directoryKind),
         FileItem(
-            name: "vacation.jpg",
+            name: SampleName.vacationJPG,
             path: "",
             dateModified: Date(),
             size: 2_400_000,
             kind: "jpg",
             supportsThumbnail: true
         ),
-        FileItem(name: "notes.txt", path: "", dateModified: Date(), size: 1_024, kind: "txt"),
+        FileItem(name: SampleName.notesText, path: "", dateModified: Date(), size: 1_024, kind: "txt"),
     ]
 }
 
@@ -301,8 +301,8 @@ extension Favorite {
     static let previewFavorites: [Favorite] = [
         Favorite(
             id: "1",
-            path: "Documents",
-            label: "Documents",
+            path: SampleName.documents,
+            label: SampleName.documents,
             icon: "folder",
             color: nil,
             position: 0,

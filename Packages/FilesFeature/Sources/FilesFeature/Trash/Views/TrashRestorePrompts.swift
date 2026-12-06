@@ -171,14 +171,17 @@ struct TrashTextSheet: View {
 #Preview("Text file") {
     TrashTextSheet(
         state: .loaded(
-            TrashTextPreview.Opened(itemID: "t1", path: "", name: "notes.md"),
-            TrashText(name: "notes.md", content: "# Notes\nKept for later.")
+            TrashTextPreview.Opened(itemID: "t1", path: "", name: SampleName.notesMarkdown),
+            TrashText(name: SampleName.notesMarkdown, content: "# Notes\nKept for later.")
         ),
         onClose: {}
     )
 }
 
 #Preview("Text file loading, dark") {
-    TrashTextSheet(state: .loading(TrashTextPreview.Opened(itemID: "t1", path: "", name: "notes.md")), onClose: {})
-        .preferredColorScheme(.dark)
+    TrashTextSheet(
+        state: .loading(TrashTextPreview.Opened(itemID: "t1", path: "", name: SampleName.notesMarkdown)),
+        onClose: {}
+    )
+    .preferredColorScheme(.dark)
 }

@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import SwiftUI
 
 #Preview {
@@ -10,13 +11,13 @@ import SwiftUI
                 [
                     LocalDownload(
                         url: URL(fileURLWithPath: "/tmp/Documents/Downloads/report.pdf"),
-                        fileName: "report.pdf",
+                        fileName: SampleName.reportPDF,
                         size: 245_000,
                         modifiedDate: Date()
                     ),
                     LocalDownload(
                         url: URL(fileURLWithPath: "/tmp/Caches/Downloads/vacation.jpg"),
-                        fileName: "vacation.jpg",
+                        fileName: SampleName.vacationJPG,
                         size: 2_400_000,
                         modifiedDate: Date().addingTimeInterval(-86400)
                     ),

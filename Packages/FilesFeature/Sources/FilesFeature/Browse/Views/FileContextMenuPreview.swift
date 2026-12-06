@@ -23,7 +23,13 @@ struct FileContextMenuPreview: View {
 
 #Preview("File") {
     FileContextMenuPreview(
-        item: FileItem(name: "report.pdf", path: "Documents", dateModified: .distantPast, size: 1, kind: "pdf"),
+        item: FileItem(
+            name: SampleName.reportPDF,
+            path: SampleName.documents,
+            dateModified: .distantPast,
+            size: 1,
+            kind: "pdf"
+        ),
         serverURL: URL(fileURLWithPath: "/"),
         shouldShowThumbnails: false
     )
@@ -32,7 +38,7 @@ struct FileContextMenuPreview: View {
 #Preview("Folder") {
     FileContextMenuPreview(
         item: FileItem(
-            name: "Photos",
+            name: SampleName.photos,
             path: "",
             dateModified: .distantPast,
             size: 0,

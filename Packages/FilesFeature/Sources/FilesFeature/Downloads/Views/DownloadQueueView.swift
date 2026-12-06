@@ -156,7 +156,7 @@ private func previewJob(
                 expected: 1_600_000_000,
                 rate: 12_000_000
             ),
-            previewJob("Photos", kind: FileItem.directoryKind, status: .downloading, received: 312_000_000),
+            previewJob(SampleName.photos, kind: FileItem.directoryKind, status: .downloading, received: 312_000_000),
             previewJob("Report.pdf", kind: "pdf", status: .completed, received: 2_400_000),
             previewJob("Big.iso", kind: "iso", status: .failed("Couldn't reach the server.")),
         ])) {

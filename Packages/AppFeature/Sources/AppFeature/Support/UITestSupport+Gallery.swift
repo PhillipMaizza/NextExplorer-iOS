@@ -23,14 +23,14 @@
         }
 
         private static let galleryRows: [(name: String, size: Int64, kind: String)] = [
-            ("Projects", 0, FileItem.directoryKind),
+            (SampleName.projects, 0, FileItem.directoryKind),
             ("archive.zip", 4_096, "zip"),
-            ("clip.mp4", 8_192, "mp4"),
+            (SampleName.clipMP4, 8_192, "mp4"),
             ("installer.dmg", 16_384, "dmg"),
-            ("notes.txt", 1_024, "txt"),
-            ("report.pdf", 2_048, "pdf"),
+            (SampleName.notesText, 1_024, "txt"),
+            (SampleName.reportPDF, 2_048, "pdf"),
             ("sunset.jpg", 2_400_000, "jpg"),
-            ("vacation.jpg", 2_400_000, "jpg"),
+            (SampleName.vacationJPG, 2_400_000, "jpg"),
         ]
 
         /// What every text file reads back in the `gallery` scenario. Its first line is what a UI

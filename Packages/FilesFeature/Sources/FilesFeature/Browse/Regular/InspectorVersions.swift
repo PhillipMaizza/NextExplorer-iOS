@@ -260,7 +260,13 @@ struct InspectorVersionsSection: View {
     return InspectorVersionsSection(
         model: VersionsModel(),
         history: history,
-        current: FileItem(name: "notes.md", path: "Docs", dateModified: Date(), size: 19_000, kind: "md")
+        current: FileItem(
+            name: SampleName.notesMarkdown,
+            path: "Docs",
+            dateModified: Date(),
+            size: 19_000,
+            kind: "md"
+        )
     )
     .padding(InspectorMetrics.padding)
     .frame(width: InspectorMetrics.width)
@@ -285,7 +291,13 @@ struct InspectorVersionsSection: View {
     return InspectorVersionsSection(
         model: VersionsModel(),
         history: history,
-        current: FileItem(name: "notes.md", path: "Docs", dateModified: Date(), size: 19_000, kind: "md")
+        current: FileItem(
+            name: SampleName.notesMarkdown,
+            path: "Docs",
+            dateModified: Date(),
+            size: 19_000,
+            kind: "md"
+        )
     )
     .padding(InspectorMetrics.padding)
     .frame(width: InspectorMetrics.width)

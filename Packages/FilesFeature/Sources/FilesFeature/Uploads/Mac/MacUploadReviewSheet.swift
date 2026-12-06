@@ -1,5 +1,6 @@
 #if os(macOS)
     import ComposableArchitecture
+    import CoreModels
     import DesignSystem
     import Localization
     import SwiftUI
@@ -130,7 +131,11 @@
         uploadReviewPreview(UploadReviewFeature.State(
             serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
             files: [
-                PickedFile(fileURL: URL(fileURLWithPath: "/tmp/beach.jpg"), fileName: "beach.jpg", size: 2_400_000),
+                PickedFile(
+                    fileURL: URL(fileURLWithPath: "/tmp/beach.jpg"),
+                    fileName: SampleName.beachJPG,
+                    size: 2_400_000
+                ),
                 PickedFile(
                     fileURL: URL(fileURLWithPath: "/tmp/itinerary.pdf"),
                     fileName: "itinerary.pdf",
@@ -152,8 +157,12 @@
     #Preview("Insecure server") {
         uploadReviewPreview(UploadReviewFeature.State(
             serverURL: URL(string: "http://192.168.1.10") ?? URL(fileURLWithPath: "/"),
-            files: [PickedFile(fileURL: URL(fileURLWithPath: "/tmp/notes.txt"), fileName: "notes.txt", size: 1_200)],
-            startingDestination: "Documents"
+            files: [PickedFile(
+                fileURL: URL(fileURLWithPath: "/tmp/notes.txt"),
+                fileName: SampleName.notesText,
+                size: 1_200
+            )],
+            startingDestination: SampleName.documents
         ), isInsecure: true)
     }
 #endif

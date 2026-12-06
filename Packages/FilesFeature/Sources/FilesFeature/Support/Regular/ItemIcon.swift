@@ -75,7 +75,7 @@ extension ItemTile {
     HStack(spacing: .space16) {
         ItemIcon(name: "Media", isDirectory: true)
         ItemIcon(name: "Welcome.pdf", isDirectory: false)
-        ItemIcon(name: "vacation.jpg", isDirectory: false)
+        ItemIcon(name: SampleName.vacationJPG, isDirectory: false)
     }
     .padding()
     .background(Color.macCard)

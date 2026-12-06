@@ -1,4 +1,5 @@
 import AppStorageKeys
+import CoreModels
 import DesignSystem
 import SwiftUI
 
@@ -18,7 +19,7 @@ struct FileNameText: View {
 
 #Preview {
     VStack(alignment: .leading, spacing: .space8) {
-        FileNameText(name: "report.pdf", isDirectory: false)
+        FileNameText(name: SampleName.reportPDF, isDirectory: false)
         FileNameText(name: "Projects.v2", isDirectory: true)
         FileNameText(name: ".env", isDirectory: false)
     }

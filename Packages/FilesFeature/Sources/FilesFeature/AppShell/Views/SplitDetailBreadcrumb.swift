@@ -124,7 +124,7 @@ private enum PreviewSample {
 #Preview("Browse, nested folder") {
     SplitDetailBreadcrumb(store: PreviewSample.store(
         tab: .browse,
-        pushed: [("Photos", "Photos"), ("Photos/Vacation", "Vacation")]
+        pushed: [(SampleName.photos, SampleName.photos), ("Photos/Vacation", "Vacation")]
     ))
     .frame(maxHeight: .infinity, alignment: .bottom)
 }
@@ -140,7 +140,7 @@ private enum PreviewSample {
 #Preview("Inside a favorite") {
     SplitDetailBreadcrumb(store: PreviewSample.store(
         tab: .favorites,
-        pushed: [("Media/Photos", "Photos"), ("Media/Photos/2024", "2024")]
+        pushed: [("Media/Photos", SampleName.photos), ("Media/Photos/2024", "2024")]
     ))
     .frame(maxHeight: .infinity, alignment: .bottom)
 }

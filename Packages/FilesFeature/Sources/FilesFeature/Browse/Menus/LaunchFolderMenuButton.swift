@@ -24,7 +24,7 @@ struct LaunchFolderMenuButton: View {
 }
 
 #Preview("Open at Launch") {
-    Menu("Projects") {
+    Menu(SampleName.projects) {
         LaunchFolderMenuButton(
             store: Store(initialState: BrowseFeature.State(
                 serverURL: URL(fileURLWithPath: "/"),
@@ -32,7 +32,7 @@ struct LaunchFolderMenuButton: View {
                 title: "Files"
             )) { BrowseFeature() },
             item: FileItem(
-                name: "Projects",
+                name: SampleName.projects,
                 path: "",
                 dateModified: .distantPast,
                 size: 0,

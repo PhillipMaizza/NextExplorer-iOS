@@ -61,7 +61,7 @@ struct FileTile: View {
 #Preview("File tiles") {
     HStack(spacing: .space16) {
         FileTile(item: FileItem(
-            name: "Projects",
+            name: SampleName.projects,
             path: "",
             dateModified: .distantPast,
             size: 0,

@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import DesignSystem
 import FolderPickerFeature
 import Foundation
@@ -277,9 +278,9 @@ private func previewFile(_ name: String, size: Int64) -> PickedFile {
                 initialState: UploadReviewFeature.State(
                     serverURL: URL(string: "https://example.com")!,
                     files: [
-                        previewFile("beach.jpg", size: 2_400_000),
+                        previewFile(SampleName.beachJPG, size: 2_400_000),
                         previewFile("itinerary.pdf", size: 180_000),
-                        previewFile("notes.txt", size: 1_200),
+                        previewFile(SampleName.notesText, size: 1_200),
                     ],
                     startingDestination: "Documents/Trips"
                 )
@@ -309,7 +310,7 @@ private func previewFile(_ name: String, size: Int64) -> PickedFile {
                 initialState: {
                     var state = UploadReviewFeature.State(
                         serverURL: URL(string: "https://example.com")!,
-                        startingDestination: "Documents"
+                        startingDestination: SampleName.documents
                     )
                     state.staging = .failed
                     return state
@@ -326,8 +327,8 @@ private func previewFile(_ name: String, size: Int64) -> PickedFile {
                 initialState: UploadReviewFeature.State(
                     serverURL: URL(string: "http://192.168.1.50:3000")!,
                     files: [
-                        previewFile("beach.jpg", size: 2_400_000),
-                        previewFile("notes.txt", size: 1_200),
+                        previewFile(SampleName.beachJPG, size: 2_400_000),
+                        previewFile(SampleName.notesText, size: 1_200),
                     ],
                     startingDestination: "Documents/Trips"
                 )

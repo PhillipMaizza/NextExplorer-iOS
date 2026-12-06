@@ -71,7 +71,7 @@ struct SearchIndexSettingsView: View {
 #Preview("On, with folders") {
     let value = SearchIndexSettings(
         isEnabled: true,
-        excluded: ExcludedPaths(paths: ["Backups", "tmp/cache"], environmentPaths: ["node_modules"])
+        excluded: ExcludedPaths(paths: [SampleName.backups, "tmp/cache"], environmentPaths: ["node_modules"])
     )
     return NavigationStack {
         SearchIndexSettingsView(store: Store(initialState: {
@@ -88,7 +88,7 @@ struct SearchIndexSettingsView: View {
 }
 
 #Preview("Off") {
-    let value = SearchIndexSettings(isEnabled: false, excluded: ExcludedPaths(paths: ["Backups"]))
+    let value = SearchIndexSettings(isEnabled: false, excluded: ExcludedPaths(paths: [SampleName.backups]))
     return NavigationStack {
         SearchIndexSettingsView(store: Store(initialState: {
             var state = SearchIndexSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)

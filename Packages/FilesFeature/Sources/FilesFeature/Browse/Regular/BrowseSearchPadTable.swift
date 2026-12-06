@@ -126,7 +126,7 @@
             state.searchResults = [
                 SearchResultItem(
                     name: "Quarterly Report.txt",
-                    path: "Documents",
+                    path: SampleName.documents,
                     kind: SearchResultItem.fileKind,
                     matchLine: "report",
                     matchLineNumber: 1,
@@ -135,7 +135,7 @@
                 ),
                 SearchResultItem(
                     name: "Reports",
-                    path: "Projects",
+                    path: SampleName.projects,
                     kind: SearchResultItem.directoryKind,
                     isNameMatch: true
                 ),
@@ -150,7 +150,7 @@
     #Preview("Results, dark, inspecting") {
         let result = SearchResultItem(
             name: "Beach.jpg",
-            path: "Photos",
+            path: SampleName.photos,
             kind: SearchResultItem.fileKind,
             isNameMatch: true
         )

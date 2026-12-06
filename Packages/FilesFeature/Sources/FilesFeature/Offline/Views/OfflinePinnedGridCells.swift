@@ -88,11 +88,11 @@ struct OfflinePinnedGrid<Trailing: View>: View {
                     store: Store(initialState: OfflineManageFeature.State()) { OfflineManageFeature() },
                     usages: [
                         OfflinePinnedRootUsage(
-                            root: OfflinePinnedRoot(path: "Documents", isDirectory: true),
+                            root: OfflinePinnedRoot(path: SampleName.documents, isDirectory: true),
                             sizeBytes: 45_000_000
                         ),
                         OfflinePinnedRootUsage(
-                            root: OfflinePinnedRoot(path: "notes.txt", isDirectory: false),
+                            root: OfflinePinnedRoot(path: SampleName.notesText, isDirectory: false),
                             sizeBytes: 1_200
                         ),
                     ]

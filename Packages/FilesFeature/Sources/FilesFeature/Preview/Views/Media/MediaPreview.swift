@@ -96,7 +96,13 @@ private struct MediaSources: Equatable {
 
 #Preview("Video") {
     MediaPreview(
-        item: FileItem(name: "clip.mp4", path: "Videos", dateModified: .distantPast, size: 1_048_576, kind: "mp4"),
+        item: FileItem(
+            name: SampleName.clipMP4,
+            path: "Videos",
+            dateModified: .distantPast,
+            size: 1_048_576,
+            kind: "mp4"
+        ),
         serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
     )
 }

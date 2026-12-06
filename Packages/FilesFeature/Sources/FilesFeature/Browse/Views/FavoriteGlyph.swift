@@ -1,3 +1,4 @@
+import CoreModels
 import DesignSystem
 import SwiftUI
 
@@ -41,13 +42,13 @@ private enum Constants {
             isCustomIconFilled: true
         )
         FileRowView(
-            name: "Projects",
+            name: SampleName.projects,
             isDirectory: true,
             customIcon: IconKit.star,
             customIconTint: Color.positive
         )
         FileRowView(
-            name: "Photos",
+            name: SampleName.photos,
             isDirectory: true,
             customIcon: IconKit.photo,
             customIconTint: Color.negative,

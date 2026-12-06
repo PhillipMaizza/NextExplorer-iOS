@@ -45,7 +45,13 @@
     #Preview("No thumbnail") {
         MacLocalFilePicture(
             url: URL(fileURLWithPath: "/nonexistent/report.pdf"),
-            item: FileItem(name: "report.pdf", path: "", dateModified: .distantPast, size: 2_400_000, kind: "pdf")
+            item: FileItem(
+                name: SampleName.reportPDF,
+                path: "",
+                dateModified: .distantPast,
+                size: 2_400_000,
+                kind: "pdf"
+            )
         )
         .frame(width: InspectorMetrics.width, height: InspectorMetrics.pictureHeight)
         .background(Color.macRow)

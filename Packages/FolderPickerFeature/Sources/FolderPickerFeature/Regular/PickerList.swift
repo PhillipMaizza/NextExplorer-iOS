@@ -1,3 +1,4 @@
+import CoreModels
 import DesignSystem
 import Localization
 import SwiftUI
@@ -70,9 +71,9 @@ private struct PreviewRow: Identifiable {
 }
 
 #Preview("Picker list") {
-    @Previewable @State var selection: String? = "Photos"
+    @Previewable @State var selection: String? = SampleName.photos
     PickerList(
-        rows: ["Documents", "Photos", "Projects"].map(PreviewRow.init),
+        rows: [SampleName.documents, SampleName.photos, SampleName.projects].map(PreviewRow.init),
         selection: $selection,
         onOpen: { _ in }
     ) { row in

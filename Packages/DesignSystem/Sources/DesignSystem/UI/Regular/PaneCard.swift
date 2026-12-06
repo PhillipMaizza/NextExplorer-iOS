@@ -1,3 +1,4 @@
+import CoreModels
 import SwiftUI
 
 private enum Metrics {
@@ -270,9 +271,12 @@ public struct SplitCardShape: Shape {
 
 #Preview("Header with crumbs, largest text") {
     PaneHeader(
-        title: "Documents",
+        title: SampleName.documents,
         subtitle: "1 folder, 13 files",
-        crumbs: [PathCrumb(title: "Browse", path: ""), PathCrumb(title: "Documents", path: "Documents")],
+        crumbs: [
+            PathCrumb(title: "Browse", path: ""),
+            PathCrumb(title: SampleName.documents, path: SampleName.documents),
+        ],
         inset: PaneInset.sectionHeader,
         bottom: PaneInset.listGap
     )

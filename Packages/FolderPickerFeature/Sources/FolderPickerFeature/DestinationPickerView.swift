@@ -271,7 +271,13 @@ public struct DestinationPickerView: View {
 #Preview("Short term filters by name") {
     var state = DestinationPickerFeature.State(
         serverURL: URL(string: "https://example.com")!,
-        items: [FileItem(name: "report.pdf", path: "Documents", dateModified: .now, size: 0, kind: "pdf")]
+        items: [FileItem(
+            name: SampleName.reportPDF,
+            path: SampleName.documents,
+            dateModified: .now,
+            size: 0,
+            kind: "pdf"
+        )]
     )
     state.searchQuery = "P"
     return DestinationPickerView(
@@ -286,18 +292,30 @@ public struct DestinationPickerView: View {
 #Preview("Refining a search") {
     var state = DestinationPickerFeature.State(
         serverURL: URL(string: "https://example.com")!,
-        items: [FileItem(name: "report.pdf", path: "Documents", dateModified: .now, size: 0, kind: "pdf")]
+        items: [FileItem(
+            name: SampleName.reportPDF,
+            path: SampleName.documents,
+            dateModified: .now,
+            size: 0,
+            kind: "pdf"
+        )]
     )
     state.searchQuery = "Pho"
     state.searchPhase = .loading
-    state.searchResults = [SearchResultItem(name: "Photos", path: "Media", kind: "dir")]
+    state.searchResults = [SearchResultItem(name: SampleName.photos, path: "Media", kind: "dir")]
     return DestinationPickerView(store: Store(initialState: state) { EmptyReducer() })
 }
 
 #Preview("Searching") {
     var state = DestinationPickerFeature.State(
         serverURL: URL(string: "https://example.com")!,
-        items: [FileItem(name: "report.pdf", path: "Documents", dateModified: .now, size: 0, kind: "pdf")]
+        items: [FileItem(
+            name: SampleName.reportPDF,
+            path: SampleName.documents,
+            dateModified: .now,
+            size: 0,
+            kind: "pdf"
+        )]
     )
     state.searchQuery = "Pho"
     state.searchPhase = .loading
@@ -307,7 +325,13 @@ public struct DestinationPickerView: View {
 #Preview("Search failed") {
     var state = DestinationPickerFeature.State(
         serverURL: URL(string: "https://example.com")!,
-        items: [FileItem(name: "report.pdf", path: "Documents", dateModified: .now, size: 0, kind: "pdf")]
+        items: [FileItem(
+            name: SampleName.reportPDF,
+            path: SampleName.documents,
+            dateModified: .now,
+            size: 0,
+            kind: "pdf"
+        )]
     )
     state.searchQuery = "Pho"
     state.searchPhase = .failed(L10n.Browse.searchFailed)
@@ -317,7 +341,13 @@ public struct DestinationPickerView: View {
 #Preview("Recent destinations") {
     var state = DestinationPickerFeature.State(
         serverURL: URL(string: "https://example.com")!,
-        items: [FileItem(name: "report.pdf", path: "Documents", dateModified: .now, size: 0, kind: "pdf")]
+        items: [FileItem(
+            name: SampleName.reportPDF,
+            path: SampleName.documents,
+            dateModified: .now,
+            size: 0,
+            kind: "pdf"
+        )]
     )
     state.recents = ["Documents/Projects", "Media/Photos"]
     return DestinationPickerView(
@@ -334,7 +364,13 @@ public struct DestinationPickerView: View {
         store: Store(
             initialState: DestinationPickerFeature.State(
                 serverURL: URL(string: "https://example.com")!,
-                items: [FileItem(name: "report.pdf", path: "Documents", dateModified: .now, size: 0, kind: "pdf")]
+                items: [FileItem(
+                    name: SampleName.reportPDF,
+                    path: SampleName.documents,
+                    dateModified: .now,
+                    size: 0,
+                    kind: "pdf"
+                )]
             )
         ) {
             DestinationPickerFeature()

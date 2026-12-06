@@ -69,7 +69,7 @@ struct OfflineSelectionToolbar: ToolbarContent {
             Color.backgroundPrimary
                 .toolbar {
                     OfflineSelectionToolbar(
-                        selectedPinnedPaths: ["Documents"],
+                        selectedPinnedPaths: [SampleName.documents],
                         selectedDownloadURLs: [],
                         onRemoveFromOffline: { _ in },
                         onDelete: {}

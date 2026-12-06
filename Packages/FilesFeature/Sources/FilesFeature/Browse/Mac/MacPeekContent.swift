@@ -174,7 +174,7 @@
     }
 
     #Preview("PDF") {
-        PreviewFixture.content(PreviewFixture.item("report.pdf", kind: "pdf"))
+        PreviewFixture.content(PreviewFixture.item(SampleName.reportPDF, kind: "pdf"))
     }
 
     #Preview("No preview") {

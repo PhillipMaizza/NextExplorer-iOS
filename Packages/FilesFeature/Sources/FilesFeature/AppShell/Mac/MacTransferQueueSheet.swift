@@ -1,4 +1,5 @@
 #if os(macOS)
+    import CoreModels
     import DesignSystem
     import Localization
     import SwiftUI
@@ -320,10 +321,15 @@
 
     #Preview("Queue") {
         queuePreview([
-            TransferQueueRow(id: UUID(), name: "notes.txt", status: .done("Projects"), subtitle: "2 KB"),
             TransferQueueRow(
                 id: UUID(),
-                name: "beach.jpg",
+                name: SampleName.notesText,
+                status: .done(SampleName.projects),
+                subtitle: "2 KB"
+            ),
+            TransferQueueRow(
+                id: UUID(),
+                name: SampleName.beachJPG,
                 status: .running(progress: 0.42, detail: "12s left"),
                 subtitle: "4.2 MB"
             ),
@@ -338,7 +344,7 @@
 
     #Preview("Light, no failures") {
         queuePreview([
-            TransferQueueRow(id: UUID(), name: "budget.xlsx", status: .done("Projects")),
+            TransferQueueRow(id: UUID(), name: SampleName.budgetXLSX, status: .done(SampleName.projects)),
             TransferQueueRow(
                 id: UUID(),
                 name: "logo-final.png",

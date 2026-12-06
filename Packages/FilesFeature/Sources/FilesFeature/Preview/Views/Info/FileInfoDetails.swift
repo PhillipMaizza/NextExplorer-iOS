@@ -179,7 +179,7 @@ struct FileInfoDetails: View {
     ScrollView {
         FileInfoDetails(metadata: FileMetadata(
             path: "Docs/report.pdf",
-            name: "report.pdf",
+            name: SampleName.reportPDF,
             kind: "pdf",
             size: 2_400_000,
             dateModified: Date(),

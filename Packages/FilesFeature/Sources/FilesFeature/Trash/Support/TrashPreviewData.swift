@@ -38,7 +38,7 @@ enum TrashPreviewData {
         ),
         TrashItem(
             id: "t3",
-            name: "notes.txt",
+            name: SampleName.notesText,
             size: 512,
             deletedAt: Constants.deletedAt,
             expiresAt: Constants.deletedAt,
@@ -50,7 +50,7 @@ enum TrashPreviewData {
 
     static let entries: [TrashEntry] = [
         TrashEntry(name: "Summer", isDirectory: true, shareCount: 1),
-        TrashEntry(name: "beach.jpg", size: 1_024_000, modifiedAt: Constants.deletedAt),
+        TrashEntry(name: SampleName.beachJPG, size: 1_024_000, modifiedAt: Constants.deletedAt),
         TrashEntry(name: "itinerary.md", size: 2048, modifiedAt: Constants.deletedAt),
     ]
 

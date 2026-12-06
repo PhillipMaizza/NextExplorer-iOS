@@ -68,7 +68,13 @@ struct MediaGalleryPage: View {
 
 #Preview("Video poster") {
     MediaGalleryPage(
-        item: FileItem(name: "clip.mp4", path: "Videos", dateModified: .distantPast, size: 1_048_576, kind: "mp4"),
+        item: FileItem(
+            name: SampleName.clipMP4,
+            path: "Videos",
+            dateModified: .distantPast,
+            size: 1_048_576,
+            kind: "mp4"
+        ),
         serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
         isPlaying: false,
         onPlay: {}
@@ -86,7 +92,13 @@ struct MediaGalleryPage: View {
 
 #Preview("Playing") {
     MediaGalleryPage(
-        item: FileItem(name: "clip.mp4", path: "Videos", dateModified: .distantPast, size: 1_048_576, kind: "mp4"),
+        item: FileItem(
+            name: SampleName.clipMP4,
+            path: "Videos",
+            dateModified: .distantPast,
+            size: 1_048_576,
+            kind: "mp4"
+        ),
         serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
         isPlaying: true,
         contentInsets: EdgeInsets(top: .size96, leading: 0, bottom: .size96, trailing: 0),

@@ -114,7 +114,7 @@
     #Preview("Results, one on the device") {
         MacSearchResultsTable(
             sections: SearchResultSections([
-                SearchResultItem(name: "Trips", path: "Photos", kind: "dir", isNameMatch: true),
+                SearchResultItem(name: "Trips", path: SampleName.photos, kind: "dir", isNameMatch: true),
                 SearchResultItem(
                     name: "Beach.jpg",
                     path: "Photos/Trips",
@@ -123,7 +123,7 @@
                     isContentMatch: true
                 ),
                 SearchResultItem(
-                    name: "Quarterly Report.txt", path: "Documents", kind: "file",
+                    name: "Quarterly Report.txt", path: SampleName.documents, kind: "file",
                     matchLine: "    vacation budget", matchLineNumber: 12, isNameMatch: false, isContentMatch: true
                 ),
             ], onDeviceIDs: ["Photos/Trips/Beach.jpg"]),

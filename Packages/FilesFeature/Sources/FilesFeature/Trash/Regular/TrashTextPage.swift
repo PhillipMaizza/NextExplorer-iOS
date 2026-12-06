@@ -115,8 +115,8 @@ struct TrashTextPage: View {
     NavigationStack {
         TrashTextPage(
             state: .loaded(
-                TrashTextPreview.Opened(itemID: "t1", path: "", name: "notes.md"),
-                TrashText(name: "notes.md", content: "# Notes\nKept for later.")
+                TrashTextPreview.Opened(itemID: "t1", path: "", name: SampleName.notesMarkdown),
+                TrashText(name: SampleName.notesMarkdown, content: "# Notes\nKept for later.")
             ),
             crumbs: [PathCrumb(title: "Trash", path: "/")],
             removal: "Removed in 20 days",

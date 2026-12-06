@@ -187,7 +187,7 @@ struct NameInputSheet: View {
         NameInputSheet(
             icon: IconKit.newFile,
             title: "New File",
-            placeholder: "notes.txt",
+            placeholder: SampleName.notesText,
             confirmTitle: "Create",
             initialName: "photo.jpg",
             isBusy: false,
@@ -209,7 +209,7 @@ struct NameInputSheet: View {
             title: "Rename",
             placeholder: "Name",
             confirmTitle: "Save",
-            initialName: "vacation.jpg",
+            initialName: SampleName.vacationJPG,
             isBusy: false,
             onConfirm: { _ in },
             onCancel: {}

@@ -1,3 +1,4 @@
+import CoreModels
 import DesignSystem
 import Localization
 import SwiftUI
@@ -32,7 +33,7 @@ struct SheetSubject: View {
     VStack(alignment: .leading, spacing: .space16) {
         SheetSubject(name: "Website", isDirectory: true, location: "Files/Developer", label: .constant(""))
         SheetSubject(
-            name: "README.md",
+            name: SampleName.readme,
             isDirectory: false,
             location: "Files/Developer/bcn-holidays-ics",
             label: .constant("Docs")

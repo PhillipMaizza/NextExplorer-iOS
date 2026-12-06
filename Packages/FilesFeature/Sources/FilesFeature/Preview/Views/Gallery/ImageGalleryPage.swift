@@ -329,7 +329,13 @@ struct ImageGalleryPage: View {
 
 #Preview("Photo") {
     ImageGalleryPage(
-        item: FileItem(name: "vacation.jpg", path: "", dateModified: .distantPast, size: 2_400_000, kind: "jpg"),
+        item: FileItem(
+            name: SampleName.vacationJPG,
+            path: "",
+            dateModified: .distantPast,
+            size: 2_400_000,
+            kind: "jpg"
+        ),
         serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
     )
 }
@@ -343,7 +349,13 @@ struct ImageGalleryPage: View {
 
 #Preview("Outside the window") {
     ImageGalleryPage(
-        item: FileItem(name: "vacation.jpg", path: "", dateModified: .distantPast, size: 2_400_000, kind: "jpg"),
+        item: FileItem(
+            name: SampleName.vacationJPG,
+            path: "",
+            dateModified: .distantPast,
+            size: 2_400_000,
+            kind: "jpg"
+        ),
         serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
         isNear: false
     )

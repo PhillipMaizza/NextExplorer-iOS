@@ -285,9 +285,9 @@ private func emptyFolderPreview(
 #Preview("Empty folder: three items to paste") {
     emptyFolderPreview(clipboard: FileClipboard(
         items: [
-            FileItem(name: "a.pdf", path: "Documents", dateModified: Date(), size: 1_024, kind: "pdf"),
-            FileItem(name: "b.pdf", path: "Documents", dateModified: Date(), size: 1_024, kind: "pdf"),
-            FileItem(name: "c.pdf", path: "Documents", dateModified: Date(), size: 1_024, kind: "pdf"),
+            FileItem(name: "a.pdf", path: SampleName.documents, dateModified: Date(), size: 1_024, kind: "pdf"),
+            FileItem(name: "b.pdf", path: SampleName.documents, dateModified: Date(), size: 1_024, kind: "pdf"),
+            FileItem(name: "c.pdf", path: SampleName.documents, dateModified: Date(), size: 1_024, kind: "pdf"),
         ],
         operation: .copy
     ))

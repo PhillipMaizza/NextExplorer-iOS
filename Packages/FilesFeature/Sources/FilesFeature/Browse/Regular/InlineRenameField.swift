@@ -1,4 +1,5 @@
 import AppStorageKeys
+import CoreModels
 import DesignSystem
 import Localization
 import SwiftUI
@@ -117,14 +118,14 @@ struct InlineRenameField: View {
 }
 
 #Preview("Renaming") {
-    InlineRenameField(originalName: "report.pdf", isDirectory: false, onCommit: { _ in }, onCancel: {})
+    InlineRenameField(originalName: SampleName.reportPDF, isDirectory: false, onCommit: { _ in }, onCancel: {})
         .padding(.space16)
         .previewCanvasWidth(.control)
 }
 
 #Preview("Renaming, inspector title") {
     InlineRenameField(
-        originalName: "report.pdf",
+        originalName: SampleName.reportPDF,
         isDirectory: false,
         placement: .inspectorTitle,
         onCommit: { _ in },

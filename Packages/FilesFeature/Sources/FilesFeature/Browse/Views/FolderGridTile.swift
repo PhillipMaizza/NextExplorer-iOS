@@ -1,4 +1,5 @@
 import AppStorageKeys
+import CoreModels
 import DesignSystem
 import Localization
 import SwiftUI
@@ -131,8 +132,8 @@ private func previewFolder(
 #Preview("States") {
     VStack(spacing: .space12) {
         HStack(alignment: .top, spacing: .space12) {
-            previewFolder("Documents")
-            previewFolder("Photos", isFavorite: true, isAvailableOffline: true)
+            previewFolder(SampleName.documents)
+            previewFolder(SampleName.photos, isFavorite: true, isAvailableOffline: true)
         }
         HStack(alignment: .top, spacing: .space12) {
             previewFolder("A folder with a name long enough to wrap", sizeText: nil)
@@ -147,7 +148,7 @@ private func previewFolder(
     HStack(alignment: .top, spacing: .space12) {
         previewFolder("Music")
             .dsGridTile(isSelecting: true, isSelected: false)
-        previewFolder("Projects", isFavorite: true)
+        previewFolder(SampleName.projects, isFavorite: true)
             .dsGridTile(isSelecting: true, isSelected: true)
     }
     .padding(.space16)

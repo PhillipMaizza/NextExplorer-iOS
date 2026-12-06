@@ -277,8 +277,18 @@ struct DeleteMenuButton: View {
 }
 
 #Preview("More menu") {
-    let item = FileItem(name: "portrait.dng", path: "Photos", dateModified: .distantPast, size: 1, kind: "dng")
-    var state = BrowseFeature.State(serverURL: URL(fileURLWithPath: "/"), directoryPath: "Photos", title: "Photos")
+    let item = FileItem(
+        name: "portrait.dng",
+        path: SampleName.photos,
+        dateModified: .distantPast,
+        size: 1,
+        kind: "dng"
+    )
+    var state = BrowseFeature.State(
+        serverURL: URL(fileURLWithPath: "/"),
+        directoryPath: SampleName.photos,
+        title: SampleName.photos
+    )
     state.items = [item]
     state.access = FileAccess(
         canRead: true,

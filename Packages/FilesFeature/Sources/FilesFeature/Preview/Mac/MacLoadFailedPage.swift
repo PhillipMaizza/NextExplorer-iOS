@@ -68,7 +68,13 @@
 
     #Preview("Server error") {
         MacLoadFailedPage(
-            item: FileItem(name: "vacation.jpg", path: "", dateModified: .distantPast, size: 2_400_000, kind: "jpg"),
+            item: FileItem(
+                name: SampleName.vacationJPG,
+                path: "",
+                dateModified: .distantPast,
+                size: 2_400_000,
+                kind: "jpg"
+            ),
             message: L10n.Gallery.checkConnection,
             onRetry: {}
         )

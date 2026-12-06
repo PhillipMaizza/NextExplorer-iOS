@@ -52,9 +52,15 @@ struct UnsupportedFilePreviewView: View {
 
 #Preview("Remote file") {
     UnsupportedFilePreviewView(
-        item: FileItem(name: "invite.ics", path: "Documents", dateModified: Date(), size: 2_048, kind: "ics"),
+        item: FileItem(
+            name: "invite.ics",
+            path: SampleName.documents,
+            dateModified: Date(),
+            size: 2_048,
+            kind: "ics"
+        ),
         systemShare: .remote(
-            FileItem(name: "invite.ics", path: "Documents", dateModified: Date(), size: 2_048, kind: "ics"),
+            FileItem(name: "invite.ics", path: SampleName.documents, dateModified: Date(), size: 2_048, kind: "ics"),
             serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
         ),
         onDismiss: {},

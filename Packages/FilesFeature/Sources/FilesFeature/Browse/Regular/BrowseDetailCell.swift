@@ -34,7 +34,7 @@ struct BrowseDetailCell: View {
 }
 
 #Preview("Detail cells") {
-    let item = FileItem(name: "report.pdf", path: "", dateModified: .distantPast, size: 182_000, kind: "pdf")
+    let item = FileItem(name: SampleName.reportPDF, path: "", dateModified: .distantPast, size: 182_000, kind: "pdf")
     HStack(spacing: .space16) {
         ForEach([BrowseColumn.date, .size, .kind], id: \.self) { column in
             BrowseDetailCell(column: column, item: item, dateFormat: .system)

@@ -141,7 +141,7 @@ struct TextDocumentBody: View {
 
 #Preview("Editing") {
     TextDocumentBody(
-        item: FileItem(name: "notes.txt", path: "", dateModified: .distantPast, size: 5, kind: "txt"),
+        item: FileItem(name: SampleName.notesText, path: "", dateModified: .distantPast, size: 5, kind: "txt"),
         serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
         kind: "txt",
         content: "Hello",

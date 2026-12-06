@@ -82,7 +82,12 @@
     #Preview("Archive grid") {
         ArchivePeekGrid(
             entries: [
-                ArchiveListingEntry(path: "Photos", name: "Photos", isDirectory: true, size: nil),
+                ArchiveListingEntry(
+                    path: SampleName.photos,
+                    name: SampleName.photos,
+                    isDirectory: true,
+                    size: nil
+                ),
                 ArchiveListingEntry(path: "cover.jpg", name: "cover.jpg", isDirectory: false, size: 820_000),
                 ArchiveListingEntry(
                     path: "Guidelines.pdf",
@@ -97,7 +102,12 @@
                     size: 640_000,
                     isEncrypted: true
                 ),
-                ArchiveListingEntry(path: "README.md", name: "README.md", isDirectory: false, size: 3_000),
+                ArchiveListingEntry(
+                    path: SampleName.readme,
+                    name: SampleName.readme,
+                    isDirectory: false,
+                    size: 3_000
+                ),
             ],
             onOpen: { _ in }
         )

@@ -172,7 +172,7 @@ struct IdentifiedURL: Identifiable {
 
 #Preview("Server file") {
     SystemShareButton(source: .remote(
-        FileItem(name: "report.pdf", path: "Docs", dateModified: .distantPast, size: 2_048, kind: "pdf"),
+        FileItem(name: SampleName.reportPDF, path: "Docs", dateModified: .distantPast, size: 2_048, kind: "pdf"),
         serverURL: URL(fileURLWithPath: "/")
     ))
 }

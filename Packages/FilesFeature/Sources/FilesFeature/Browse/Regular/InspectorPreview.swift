@@ -147,7 +147,7 @@ private enum PreviewFixture {
     static let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
 
     static func item(_ name: String, kind: String, size: Int64 = 2_400_000) -> FileItem {
-        FileItem(name: name, path: "Documents", dateModified: .distantPast, size: size, kind: kind)
+        FileItem(name: name, path: SampleName.documents, dateModified: .distantPast, size: size, kind: kind)
     }
 
     @MainActor
@@ -185,5 +185,5 @@ private enum PreviewFixture {
 }
 
 #Preview("PDF") {
-    PreviewFixture.square(PreviewFixture.item("report.pdf", kind: "pdf"))
+    PreviewFixture.square(PreviewFixture.item(SampleName.reportPDF, kind: "pdf"))
 }

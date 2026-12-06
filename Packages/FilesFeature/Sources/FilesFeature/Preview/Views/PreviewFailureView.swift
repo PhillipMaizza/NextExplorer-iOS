@@ -99,7 +99,7 @@ extension EnvironmentValues {
         static let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
         static let item = FileItem(
             name: "Beach.jpg",
-            path: "Documents",
+            path: SampleName.documents,
             dateModified: .distantPast,
             size: 3_100_000,
             kind: "jpg"

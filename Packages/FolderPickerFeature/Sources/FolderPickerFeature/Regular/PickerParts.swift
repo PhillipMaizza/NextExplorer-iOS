@@ -360,11 +360,23 @@ public struct PickerRow: View {
 #Preview("Item stack and path bar") {
     VStack(alignment: .leading, spacing: .space16) {
         PickerItemStack(items: [
-            FileItem(name: "Q3 Report.pdf", path: "Projects", dateModified: .distantPast, size: 0, kind: "pdf"),
-            FileItem(name: "Budget.xlsx", path: "Projects", dateModified: .distantPast, size: 0, kind: "xlsx"),
             FileItem(
-                name: "Photos",
-                path: "Projects",
+                name: "Q3 Report.pdf",
+                path: SampleName.projects,
+                dateModified: .distantPast,
+                size: 0,
+                kind: "pdf"
+            ),
+            FileItem(
+                name: "Budget.xlsx",
+                path: SampleName.projects,
+                dateModified: .distantPast,
+                size: 0,
+                kind: "xlsx"
+            ),
+            FileItem(
+                name: SampleName.photos,
+                path: SampleName.projects,
                 dateModified: .distantPast,
                 size: 0,
                 kind: FileItem.directoryKind

@@ -1,3 +1,4 @@
+import CoreModels
 import SwiftUI
 
 #if os(macOS)
@@ -141,11 +142,11 @@ public extension View {
 #Preview("Grouped list") {
     DSGroupedList {
         Section("Folders") {
-            ForEach(["Files", "Photos", "Music"], id: \.self) { name in
+            ForEach(["Files", SampleName.photos, "Music"], id: \.self) { name in
                 Label { Text(name) } icon: { IconKit.folderFill }
             }
         }
-        Section("Documents") {
+        Section(SampleName.documents) {
             ForEach(["Report.pdf", "Notes.txt"], id: \.self) { name in
                 Label { Text(name) } icon: { IconKit.document.iconFrame(.iconSmall) }
             }

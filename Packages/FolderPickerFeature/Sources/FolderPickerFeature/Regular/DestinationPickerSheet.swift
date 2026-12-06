@@ -310,7 +310,13 @@ let previewServer = URL(string: "https://cloud.example.com") ?? URL(fileURLWithP
     DestinationPickerSheet(
         store: previewStore(DestinationPickerFeature.State(
             serverURL: previewServer,
-            items: [FileItem(name: "report.pdf", path: "Documents", dateModified: Date(), size: 1_024, kind: "pdf")]
+            items: [FileItem(
+                name: SampleName.reportPDF,
+                path: SampleName.documents,
+                dateModified: Date(),
+                size: 1_024,
+                kind: "pdf"
+            )]
         )),
         title: L10n.Browse.destinationPickerMoveTitle,
         confirmTitle: L10n.Browse.destinationPickerConfirmMove
@@ -331,7 +337,7 @@ let previewServer = URL(string: "https://cloud.example.com") ?? URL(fileURLWithP
     DestinationPickerSheet(
         store: previewStore(DestinationPickerFeature.State(
             serverURL: previewServer,
-            uploadStartingAt: "Documents"
+            uploadStartingAt: SampleName.documents
         )),
         title: L10n.Uploads.destinationTitle,
         confirmTitle: L10n.Uploads.destinationConfirm
@@ -342,7 +348,7 @@ let previewServer = URL(string: "https://cloud.example.com") ?? URL(fileURLWithP
     DestinationPickerSheet(
         store: Store(initialState: DestinationPickerFeature.State(
             serverURL: previewServer,
-            uploadStartingAt: "Documents"
+            uploadStartingAt: SampleName.documents
         )) { DestinationPickerFeature() } withDependencies: {
             $0.filesClient = .previewValue
             $0.filesClient.browse = { _, _ in throw FilesClientError.offline }

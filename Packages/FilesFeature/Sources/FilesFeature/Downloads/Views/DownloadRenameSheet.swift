@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import DesignSystem
 import Localization
 import SwiftUI
@@ -41,7 +42,7 @@ extension View {
     var state = OfflineTabFeature.State()
     state.renameItem = LocalDownload(
         url: URL(fileURLWithPath: "/tmp/report.pdf"),
-        fileName: "report.pdf",
+        fileName: SampleName.reportPDF,
         size: 1_200_000,
         modifiedDate: Date()
     )

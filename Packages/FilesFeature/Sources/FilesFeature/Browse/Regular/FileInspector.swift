@@ -301,7 +301,7 @@ private struct PermissionsLoad: Hashable {
 
 #Preview("Loading") {
     FileInspector(
-        item: FileItem(name: "report.pdf", path: "Docs", dateModified: Date(), size: 2_400_000, kind: "pdf"),
+        item: FileItem(name: SampleName.reportPDF, path: "Docs", dateModified: Date(), size: 2_400_000, kind: "pdf"),
         metadata: nil, usage: nil, errorMessage: nil,
         serverURL: URL(fileURLWithPath: "/"), onEditPermissions: {}, onClose: {}, more: { EmptyView() }
     )
@@ -309,9 +309,9 @@ private struct PermissionsLoad: Hashable {
 
 #Preview("Loaded") {
     FileInspector(
-        item: FileItem(name: "report.pdf", path: "Docs", dateModified: Date(), size: 2_400_000, kind: "pdf"),
+        item: FileItem(name: SampleName.reportPDF, path: "Docs", dateModified: Date(), size: 2_400_000, kind: "pdf"),
         metadata: FileMetadata(
-            path: "Docs/report.pdf", name: "report.pdf", kind: "pdf", size: 2_400_000,
+            path: "Docs/report.pdf", name: SampleName.reportPDF, kind: "pdf", size: 2_400_000,
             dateModified: Date(), dateCreated: Date().addingTimeInterval(-86_400)
         ),
         usage: nil, errorMessage: nil,
@@ -321,7 +321,13 @@ private struct PermissionsLoad: Hashable {
 
 #Preview("Error") {
     FileInspector(
-        item: FileItem(name: "Photos", path: "", dateModified: Date(), size: 0, kind: FileItem.directoryKind),
+        item: FileItem(
+            name: SampleName.photos,
+            path: "",
+            dateModified: Date(),
+            size: 0,
+            kind: FileItem.directoryKind
+        ),
         metadata: nil, usage: nil, errorMessage: "Couldn't reach the server.",
         serverURL: URL(fileURLWithPath: "/"), onEditPermissions: {}, onClose: {}, more: { EmptyView() }
     )

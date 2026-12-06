@@ -51,7 +51,13 @@ struct FileInfoLoadingSheet: View {
     Color.clear
         .sheet(isPresented: .constant(true)) {
             FileInfoLoadingSheet(
-                item: FileItem(name: "Photos", path: "", dateModified: Date(), size: 0, kind: FileItem.directoryKind),
+                item: FileItem(
+                    name: SampleName.photos,
+                    path: "",
+                    dateModified: Date(),
+                    size: 0,
+                    kind: FileItem.directoryKind
+                ),
                 onDismiss: {}
             )
         }

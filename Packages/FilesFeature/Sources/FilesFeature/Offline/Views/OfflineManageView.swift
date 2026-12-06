@@ -124,7 +124,7 @@ struct OfflineManageRow: View {
                     var state = OfflineManageFeature.State()
                     state.usages = [
                         OfflinePinnedRootUsage(
-                            root: OfflinePinnedRoot(path: "Documents", isDirectory: true),
+                            root: OfflinePinnedRoot(path: SampleName.documents, isDirectory: true),
                             sizeBytes: 45_000_000
                         ),
                         OfflinePinnedRootUsage(

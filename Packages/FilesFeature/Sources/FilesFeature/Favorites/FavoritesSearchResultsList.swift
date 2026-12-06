@@ -145,10 +145,15 @@ private func previewStore(
 #Preview("Results") {
     FavoritesSearchResultsList(
         store: previewStore(results: [
-            SearchResultItem(name: "budget.xlsx", path: "Documents", kind: "file", isNameMatch: true),
             SearchResultItem(
-                name: "notes.md",
-                path: "Documents",
+                name: SampleName.budgetXLSX,
+                path: SampleName.documents,
+                kind: "file",
+                isNameMatch: true
+            ),
+            SearchResultItem(
+                name: SampleName.notesMarkdown,
+                path: SampleName.documents,
                 kind: "file",
                 matchLine: "budget for the trip",
                 matchLineNumber: 12,
@@ -164,7 +169,12 @@ private func previewStore(
     FavoritesSearchResultsList(
         store: previewStore(
             results: [
-                SearchResultItem(name: "budget.xlsx", path: "Documents", kind: "file", isNameMatch: true),
+                SearchResultItem(
+                    name: SampleName.budgetXLSX,
+                    path: SampleName.documents,
+                    kind: "file",
+                    isNameMatch: true
+                ),
                 SearchResultItem(name: "budget-2025.pdf", path: "Archive", kind: "file", isNameMatch: true),
             ],
             phase: .loaded,

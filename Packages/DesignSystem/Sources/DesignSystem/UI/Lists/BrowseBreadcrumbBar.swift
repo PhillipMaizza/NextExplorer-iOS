@@ -1,3 +1,4 @@
+import CoreModels
 import Foundation
 import Localization
 import SwiftUI
@@ -234,7 +235,7 @@ public struct BrowseBreadcrumbBar: View {
 }
 
 #Preview("One level deep") {
-    BrowseBreadcrumbBar(directoryPath: "Photos") { _, _ in }
+    BrowseBreadcrumbBar(directoryPath: SampleName.photos) { _, _ in }
 }
 
 #Preview("Deeply nested") {
@@ -244,7 +245,7 @@ public struct BrowseBreadcrumbBar: View {
 #Preview("Favorites: container crumb") {
     BrowseBreadcrumbBar(
         directoryPath: "Media/Photos/Vacation/2024",
-        rootTitle: "Photos",
+        rootTitle: SampleName.photos,
         rootPath: "Media/Photos",
         rootIcon: IconKit.folderFill,
         containerCrumb: .init(title: "Favorites", icon: IconKit.starFill)

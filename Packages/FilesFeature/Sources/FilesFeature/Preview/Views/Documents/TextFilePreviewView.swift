@@ -237,9 +237,9 @@ struct TextFilePreviewView: View {
 
 #Preview("Loading") {
     TextFilePreviewView(
-        item: FileItem(name: "notes.txt", path: "", dateModified: Date(), size: 0, kind: "txt"),
+        item: FileItem(name: SampleName.notesText, path: "", dateModified: Date(), size: 0, kind: "txt"),
         serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
-        fileName: "notes.txt",
+        fileName: SampleName.notesText,
         kind: "txt",
         content: nil,
         errorMessage: nil,
@@ -255,9 +255,9 @@ struct TextFilePreviewView: View {
 
 #Preview("Reading") {
     TextFilePreviewView(
-        item: FileItem(name: "README.md", path: "", dateModified: Date(), size: 0, kind: "md"),
+        item: FileItem(name: SampleName.readme, path: "", dateModified: Date(), size: 0, kind: "md"),
         serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
-        fileName: "README.md",
+        fileName: SampleName.readme,
         kind: "md",
         content: "# NextExplorer\n\nA native iOS client for NextExplorer.",
         errorMessage: nil,
@@ -291,9 +291,9 @@ struct TextFilePreviewView: View {
 
 #Preview("Error") {
     TextFilePreviewView(
-        item: FileItem(name: "notes.txt", path: "", dateModified: Date(), size: 0, kind: "txt"),
+        item: FileItem(name: SampleName.notesText, path: "", dateModified: Date(), size: 0, kind: "txt"),
         serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
-        fileName: "notes.txt",
+        fileName: SampleName.notesText,
         kind: "txt",
         content: nil,
         errorMessage: L10n.TextPreview.loadFailed,

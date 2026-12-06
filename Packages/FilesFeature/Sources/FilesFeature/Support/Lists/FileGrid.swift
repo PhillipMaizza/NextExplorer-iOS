@@ -63,7 +63,10 @@ struct FileGrid<Content: View>: View {
 #Preview("Folders") {
     ScrollView {
         FileGrid(.folders) {
-            ForEach(["Documents", "Photos", "Music", "Projects"], id: \.self) { name in
+            ForEach(
+                [SampleName.documents, SampleName.photos, "Music", SampleName.projects],
+                id: \.self
+            ) { name in
                 GridCellView(name: name, isDirectory: true)
                     .dsGridTile()
             }

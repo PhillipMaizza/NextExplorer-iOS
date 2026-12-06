@@ -50,9 +50,9 @@ private enum PreviewSample {
 }
 
 #Preview("One name clashes") {
-    DSAlertSheet.transferConflict(PreviewSample.conflict(["report.pdf"])) { _ in }
+    DSAlertSheet.transferConflict(PreviewSample.conflict([SampleName.reportPDF])) { _ in }
 }
 
 #Preview("Several names clash") {
-    DSAlertSheet.transferConflict(PreviewSample.conflict(["report.pdf", "notes.pdf", "plan.pdf"])) { _ in }
+    DSAlertSheet.transferConflict(PreviewSample.conflict([SampleName.reportPDF, "notes.pdf", "plan.pdf"])) { _ in }
 }

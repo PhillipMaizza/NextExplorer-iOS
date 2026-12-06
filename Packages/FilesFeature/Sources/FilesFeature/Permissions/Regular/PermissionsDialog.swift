@@ -150,7 +150,7 @@ private func permissionsPreview(
 
 #Preview("File") {
     permissionsPreview(FilePermissions(
-        path: "report.pdf",
+        path: SampleName.reportPDF,
         mode: 0o100_644,
         owner: "phillip",
         group: "staff",
@@ -163,7 +163,7 @@ private func permissionsPreview(
 #Preview("Folder") {
     permissionsPreview(
         FilePermissions(
-            path: "Projects",
+            path: SampleName.projects,
             mode: 0o40_755,
             owner: "phillip",
             group: "staff",
@@ -178,7 +178,7 @@ private func permissionsPreview(
 #Preview("Invalid owner") {
     permissionsPreview(
         FilePermissions(
-            path: "report.pdf",
+            path: SampleName.reportPDF,
             mode: 0o100_644,
             owner: "phillip",
             group: "staff",

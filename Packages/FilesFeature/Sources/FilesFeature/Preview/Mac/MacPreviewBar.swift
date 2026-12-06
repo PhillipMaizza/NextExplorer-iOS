@@ -69,9 +69,9 @@
     }
 
     #Preview("Name only") {
-        Text(verbatim: "notes.txt")
+        Text(verbatim: SampleName.notesText)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .macPreviewBar(title: "notes.txt", onClose: {}) {
+            .macPreviewBar(title: SampleName.notesText, onClose: {}) {
                 Button(L10n.Common.edit) {}
                     .buttonStyle(.macDS(.primary))
             }

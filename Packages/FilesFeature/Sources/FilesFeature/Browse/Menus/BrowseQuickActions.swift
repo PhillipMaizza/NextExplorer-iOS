@@ -93,7 +93,7 @@ struct BrowseQuickActionButtons: View {
 
 #Preview("Swipe") {
     List {
-        Text(verbatim: "notes.txt")
+        Text(verbatim: SampleName.notesText)
             .swipeActions(edge: .trailing) {
                 BrowseQuickActionButtons(
                     actions: [

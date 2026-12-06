@@ -316,20 +316,20 @@ private enum PreviewFixture {
 #Preview("Folders and files") {
     let invoices = FileItem(
         name: "Invoices",
-        path: "Documents",
+        path: SampleName.documents,
         dateModified: .distantPast,
         size: 0,
         kind: FileItem.directoryKind
     )
     let photos = FileItem(
-        name: "Photos",
-        path: "Documents",
+        name: SampleName.photos,
+        path: SampleName.documents,
         dateModified: .distantPast,
         size: 0,
         kind: FileItem.directoryKind
     )
     return PreviewFixture.inspector(
-        [invoices, photos, PreviewFixture.file("notes.txt", kind: "txt", size: 4_000, daysAgo: 3)],
+        [invoices, photos, PreviewFixture.file(SampleName.notesText, kind: "txt", size: 4_000, daysAgo: 3)],
         folderSizes: [invoices.id: 12_400_000]
     )
 }
@@ -337,14 +337,14 @@ private enum PreviewFixture {
 #Preview("Folders only") {
     let invoices = FileItem(
         name: "Invoices",
-        path: "Documents",
+        path: SampleName.documents,
         dateModified: .distantPast,
         size: 0,
         kind: FileItem.directoryKind
     )
     let photos = FileItem(
-        name: "Photos",
-        path: "Documents",
+        name: SampleName.photos,
+        path: SampleName.documents,
         dateModified: .distantPast,
         size: 0,
         kind: FileItem.directoryKind
@@ -355,7 +355,7 @@ private enum PreviewFixture {
 #Preview("More menu") {
     ActionMenuPanel {
         SelectionMoreMenu(store: PreviewFixture.store([
-            PreviewFixture.file("notes.txt", kind: "txt", size: 4_000, daysAgo: 3),
+            PreviewFixture.file(SampleName.notesText, kind: "txt", size: 4_000, daysAgo: 3),
             PreviewFixture.file("draft.txt", kind: "txt", size: 2_000, daysAgo: 1),
         ]))
     }
@@ -365,7 +365,7 @@ private enum PreviewFixture {
 #Preview("Read only") {
     PreviewFixture.inspector(
         [
-            PreviewFixture.file("notes.txt", kind: "txt", size: 4_000, daysAgo: 3),
+            PreviewFixture.file(SampleName.notesText, kind: "txt", size: 4_000, daysAgo: 3),
             PreviewFixture.file("draft.txt", kind: "txt", size: 2_000, daysAgo: 1),
         ],
         access: FileAccess(

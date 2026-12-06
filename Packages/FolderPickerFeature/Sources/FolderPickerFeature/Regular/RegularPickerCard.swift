@@ -1,5 +1,6 @@
 #if os(iOS)
     import ComposableArchitecture
+    import CoreModels
     import DesignSystem
     import Localization
     import SwiftUI
@@ -69,7 +70,7 @@
                 RegularPickerCard(
                     store: previewStore(DestinationPickerFeature.State(
                         serverURL: previewServer,
-                        uploadStartingAt: "Documents"
+                        uploadStartingAt: SampleName.documents
                     )),
                     title: L10n.Uploads.destinationTitle,
                     confirmTitle: L10n.Uploads.destinationConfirm

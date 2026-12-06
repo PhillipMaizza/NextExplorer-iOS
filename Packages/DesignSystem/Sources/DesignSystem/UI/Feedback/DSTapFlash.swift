@@ -1,3 +1,4 @@
+import CoreModels
 import SwiftUI
 
 /// A file or folder that lights up the moment it is tapped, like CSS's `:active`, so the tap is
@@ -124,8 +125,8 @@ public struct DSFlashingListRow<Content: View>: View {
                 .dsTapFlashHighlight()
                 .dsTapFlashSource()
             List {
-                DSFlashingListRow { Text("Documents") }
-                DSFlashingListRow { Text("Photos") }
+                DSFlashingListRow { Text(SampleName.documents) }
+                DSFlashingListRow { Text(SampleName.photos) }
             }
         }
         .padding(.space16)

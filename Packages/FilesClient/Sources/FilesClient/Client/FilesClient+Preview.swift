@@ -37,7 +37,7 @@ public extension FilesClient {
         updateFavorite: { _, id, label, icon, color in
             Favorite(
                 id: id,
-                path: "Documents",
+                path: SampleName.documents,
                 label: label,
                 icon: icon,
                 color: color,
@@ -134,7 +134,7 @@ public extension FilesClient {
         fetchVersions: { _, _ in FileVersionHistory.previewHistory },
         restoreVersion: { _, _, _ in },
         versionText: { _, _, _ in
-            FileVersionText(name: "notes.txt", size: 12, modifiedAt: Date(), content: "Hello, world")
+            FileVersionText(name: SampleName.notesText, size: 12, modifiedAt: Date(), content: "Hello, world")
         },
         downloadVersion: { _, _, _, _ in },
         copyVersion: { _, path, _, _ in path },

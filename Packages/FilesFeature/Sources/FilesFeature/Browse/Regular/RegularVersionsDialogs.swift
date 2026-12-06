@@ -119,7 +119,7 @@ struct RegularVersionsDialogs: ViewModifier {
 #Preview("Delete all confirmation") {
     let model = VersionsModel()
     model.isConfirmingDeleteAll = true
-    return Text(verbatim: "report.pdf")
+    return Text(verbatim: SampleName.reportPDF)
         .previewCanvas(.inspector)
         .modifier(RegularVersionsDialogs(model: model))
 }

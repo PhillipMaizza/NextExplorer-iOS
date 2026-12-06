@@ -68,7 +68,7 @@ extension SearchResultItem {
 #Preview("File") {
     List {
         SearchResultMenu(
-            result: SearchResultItem(name: "budget.xlsx", path: "Documents/Finance", kind: "file"),
+            result: SearchResultItem(name: SampleName.budgetXLSX, path: "Documents/Finance", kind: "file"),
             onOpen: {},
             onShowInFolder: {}
         )
@@ -78,7 +78,7 @@ extension SearchResultItem {
 #Preview("Folder") {
     List {
         SearchResultMenu(
-            result: SearchResultItem(name: "Trips", path: "Photos", kind: "dir"),
+            result: SearchResultItem(name: "Trips", path: SampleName.photos, kind: "dir"),
             onOpen: {},
             onShowInFolder: {}
         )

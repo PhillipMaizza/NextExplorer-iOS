@@ -138,6 +138,6 @@ extension BrowseFeature.State {
         directoryPath: "Docs",
         title: "Docs"
     )) { BrowseFeature() } withDependencies: { $0.filesClient = .previewValue }
-    return Text(verbatim: "report.pdf")
+    return Text(verbatim: SampleName.reportPDF)
         .modifier(PreviewHostActions(host: host, onViewShares: {}))
 }

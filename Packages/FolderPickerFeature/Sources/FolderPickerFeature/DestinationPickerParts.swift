@@ -90,7 +90,13 @@ extension DestinationPickerFeature.State {
     #Preview("New folder") {
         var state = DestinationPickerFeature.State(
             serverURL: URL(string: "https://example.com")!,
-            items: [FileItem(name: "report.pdf", path: "Documents", dateModified: .now, size: 0, kind: "pdf")]
+            items: [FileItem(
+                name: SampleName.reportPDF,
+                path: SampleName.documents,
+                dateModified: .now,
+                size: 0,
+                kind: "pdf"
+            )]
         )
         state.newFolder = .init(name: "Invoices/2026")
         return Color.clear.sheet(isPresented: .constant(true)) {

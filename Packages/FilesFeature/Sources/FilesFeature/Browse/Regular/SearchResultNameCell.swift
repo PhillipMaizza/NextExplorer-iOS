@@ -41,7 +41,7 @@ struct SearchResultNameCell: View {
         SearchResultNameCell(
             result: SearchResultItem(
                 name: "Quarterly Report.txt",
-                path: "Documents",
+                path: SampleName.documents,
                 kind: SearchResultItem.fileKind,
                 matchLine: "report",
                 matchLineNumber: 1,
