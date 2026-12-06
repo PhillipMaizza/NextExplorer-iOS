@@ -1,3 +1,4 @@
+import CoreModels
 import SwiftUI
 
 private enum Constants {
@@ -239,8 +240,8 @@ public struct ControlNote: View {
 #Preview("Form page") {
     FormPage {
         FormGroup("General") {
-            FormRow("Show Hidden Files") {
-                Toggle("Show Hidden Files", isOn: .constant(true)).labelsHidden()
+            FormRow(SampleName.showHiddenFiles) {
+                Toggle(SampleName.showHiddenFiles, isOn: .constant(true)).labelsHidden()
             }
             FormRow("Language") {
                 Text(verbatim: "System Default").foregroundStyle(Color.macChromeSecondary)

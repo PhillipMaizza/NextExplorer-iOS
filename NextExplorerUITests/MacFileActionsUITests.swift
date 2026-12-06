@@ -23,7 +23,11 @@
                 text(Constants.newFolderName, in: app).waitToAppear(),
                 "The new folder should appear in the table"
             )
+            renameInPlace(in: app)
+            writeANewFile(in: app)
+        }
 
+        private func renameInPlace(in app: XCUIApplication) {
             openContextMenu(on: text(Fixture.file, in: app), in: app, until: contextMenuItem(L10n.Browse.open, in: app))
             let rename = contextMenuItem(L10n.Browse.actionRename, in: app)
             XCTAssertTrue(rename.exists, "Right click should offer Rename")
@@ -51,7 +55,9 @@
                 text(Fixture.file, in: app).waitToAppear(),
                 "⌘A then typing should replace the whole name"
             )
+        }
 
+        private func writeANewFile(in app: XCUIApplication) {
             app.menuBars.menuBarItems[Constants.fileMenu].click()
             app.menuItems[L10n.Browse.actionNewFile].click()
             let fileNameField = app.textFields[L10n.Browse.newFilePlaceholder]

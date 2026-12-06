@@ -1,4 +1,5 @@
 #if os(iOS)
+    import CoreModels
     import DesignSystem
     import Localization
     import SwiftUI
@@ -77,7 +78,7 @@
     #Preview("Pushed page") {
         NavigationStack {
             PadPushedPage(title: "Morgan Diaz", subtitle: "morgan@example.com", onBack: {}) {
-                Button("Save Changes") {}.buttonStyle(.macDS(.primary))
+                Button(SampleName.saveChanges) {}.buttonStyle(.macDS(.primary))
             } content: {
                 FormPage {
                     FormGroup("General Info") {

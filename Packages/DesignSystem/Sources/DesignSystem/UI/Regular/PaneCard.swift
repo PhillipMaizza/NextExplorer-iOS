@@ -236,12 +236,13 @@ public struct SplitCardShape: Shape {
         PaneCard(title: "Thumbnails", subtitle: "Control how previews are generated.") {
             FormPage {
                 FormGroup("General") {
-                    FormRow("Show Hidden Files") { Toggle("Show Hidden Files", isOn: .constant(true)).labelsHidden()
+                    FormRow(SampleName.showHiddenFiles) {
+                        Toggle(SampleName.showHiddenFiles, isOn: .constant(true)).labelsHidden()
                     }
                 }
             }
         } tools: {
-            Button("Save Changes") {}.buttonStyle(.macDS(.primary))
+            Button(SampleName.saveChanges) {}.buttonStyle(.macDS(.primary))
         }
         .background(Color.macChrome)
         .previewCanvas(.settingsPane)
@@ -251,7 +252,8 @@ public struct SplitCardShape: Shape {
         PaneCard(title: "General", subtitle: nil, reserve: InspectorMetrics.reserve) {
             FormPage {
                 FormGroup("General") {
-                    FormRow("Show Hidden Files") { Toggle("Show Hidden Files", isOn: .constant(true)).labelsHidden()
+                    FormRow(SampleName.showHiddenFiles) {
+                        Toggle(SampleName.showHiddenFiles, isOn: .constant(true)).labelsHidden()
                     }
                 }
             }

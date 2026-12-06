@@ -1,3 +1,4 @@
+import CoreModels
 import DesignSystem
 import SwiftUI
 
@@ -64,7 +65,7 @@ extension RegularStepperRow where Label == FormRowTitle {
 #Preview("Setting rows") {
     FormPage {
         FormGroup {
-            RegularSwitchRow("Show Hidden Files", isOn: .constant(true))
+            RegularSwitchRow(SampleName.showHiddenFiles, isOn: .constant(true))
             RegularSwitchRow("Enable Thumbnails", help: "Generates previews on the server.", isOn: .constant(false))
             RegularStepperRow("Retention (days)", value: 30, range: 1 ... 3650) { _ in }
             RegularStepperRow("Quality", help: "From 1 to 100.", value: 70, range: 1 ... 100, step: 5) { _ in }

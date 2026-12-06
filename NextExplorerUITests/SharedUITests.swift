@@ -91,7 +91,10 @@
             XCTAssertTrue(shared.closeSheetButton.waitToAppear(), "Back returns to the share list")
             shared.closeSheetButton.tap()
             XCTAssertTrue(shared.copyLinkButton.waitToVanish(), "Close dismisses the sheet")
+            editAndDeleteTheOnlyShare(app, shared)
+        }
 
+        private func editAndDeleteTheOnlyShare(_ app: XCUIApplication, _ shared: SharedScreen) {
             shared.item(ShareFixture.byMe).tap()
             XCTAssertTrue(shared.copyLinkButton.waitToAppear(), "A one share item opens straight on its page")
             app.swipeUp()

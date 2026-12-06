@@ -1,3 +1,4 @@
+import CoreModels
 import SwiftUI
 
 /// A labeled `Toggle` with a leading icon, the shape every settings style switch row in
@@ -54,7 +55,7 @@ public struct DSToggleRow: View {
 #Preview {
     VStack(spacing: .space16) {
         DSToggleRow(title: "Dark Mode", icon: IconKit.darkMode, isOn: .constant(true))
-        DSToggleRow(title: "Show Hidden Files", icon: IconKit.eye, isOn: .constant(false))
+        DSToggleRow(title: SampleName.showHiddenFiles, icon: IconKit.eye, isOn: .constant(false))
         DSToggleRow(title: "Show Thumbnails", icon: IconKit.photo, isOn: .constant(true))
         DSToggleRow(
             title: "Remove Archives After Download",

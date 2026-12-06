@@ -50,7 +50,11 @@
             )
             screen.recoveryDoneButton.tap()
             XCTAssertTrue(screen.onTitle.waitToAppear(), "Done should land on the on screen")
+            renewCodes(screen)
+            turnOff(screen)
+        }
 
+        private func renewCodes(_ screen: TwoFactorScreen) {
             screen.newCodesButton.tap()
             XCTAssertTrue(screen.passwordField.waitToAppear())
             screen.passwordField.tap()
@@ -59,7 +63,9 @@
             XCTAssertTrue(screen.recoveryTitle.waitToAppear(), "The right password should show the new recovery codes")
             screen.recoveryDoneButton.tap()
             XCTAssertTrue(screen.onTitle.waitToAppear())
+        }
 
+        private func turnOff(_ screen: TwoFactorScreen) {
             screen.turnOffButton.tap()
             XCTAssertTrue(screen.passwordField.waitToAppear(), "Turning off should ask for the password")
             screen.passwordField.tap()

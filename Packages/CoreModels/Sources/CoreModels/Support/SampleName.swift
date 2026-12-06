@@ -11,4 +11,6 @@ public enum SampleName {
     public static let beachJPG = "beach.jpg"
     public static let clipMP4 = "clip.mp4"
     public static let readme = "README.md"
+    public static let showHiddenFiles = "Show Hidden Files"
+    public static let saveChanges = "Save Changes"
 }
