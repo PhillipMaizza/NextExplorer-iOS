@@ -237,13 +237,13 @@ private func permissionsPreview(
 
 private let previewFile = FileItem(
     name: "report.pdf",
-    path: "Documents",
+    path: SampleName.documents,
     dateModified: Date(),
     size: 1_024,
     kind: "pdf"
 )
 private let previewFolder = FileItem(
-    name: "Projects",
+    name: SampleName.projects,
     path: "",
     dateModified: Date(),
     size: 0,
@@ -275,7 +275,7 @@ private let filePermissions = FilePermissions(
     isDirectory: false
 )
 private let folderPermissions = FilePermissions(
-    path: "Projects", mode: 0o40_755, owner: "phillip", group: "staff", uid: 501, gid: 20, isDirectory: true
+    path: SampleName.projects, mode: 0o40_755, owner: "phillip", group: "staff", uid: 501, gid: 20, isDirectory: true
 )
 
 #Preview("File") {

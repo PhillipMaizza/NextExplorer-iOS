@@ -85,7 +85,7 @@
         static let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
         static let folder = FileItem(
             name: "Contracts",
-            path: "Documents",
+            path: SampleName.documents,
             dateModified: .distantPast,
             size: 0,
             kind: FileItem.directoryKind

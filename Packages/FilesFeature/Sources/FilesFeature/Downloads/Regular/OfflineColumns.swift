@@ -163,7 +163,10 @@ struct OfflineCell: View {
 
 enum OfflinePreviewData {
     static let pinned = [
-        OfflinePinnedRootUsage(root: OfflinePinnedRoot(path: "Documents", isDirectory: true), sizeBytes: 45_000_000),
+        OfflinePinnedRootUsage(
+            root: OfflinePinnedRoot(path: SampleName.documents, isDirectory: true),
+            sizeBytes: 45_000_000
+        ),
         OfflinePinnedRootUsage(
             root: OfflinePinnedRoot(path: "Photos/trip.jpg", isDirectory: false),
             sizeBytes: 3_200_000

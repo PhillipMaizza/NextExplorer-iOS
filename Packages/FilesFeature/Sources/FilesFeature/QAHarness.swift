@@ -43,10 +43,16 @@ public struct QAHarness: View {
             state.browse.root.searchScope = .everywhere
             state.browse.root.searchPhase = .loaded
             state.browse.root.searchResults = IdentifiedArray(uniqueElements: [
-                result("release-notes.md", "Projects", "md", "Added the waterfall layout to the gallery grid.", 12),
+                result(
+                    "release-notes.md",
+                    SampleName.projects,
+                    "md",
+                    "Added the waterfall layout to the gallery grid.",
+                    12
+                ),
                 result("app-server.swift", "Projects/Server", "swift", "let waterfall = LayoutEngine(columns: 3)", 47),
-                result("design-spec.txt", "Documents", "txt", "The waterfall view reflows on scroll.", 8),
-                result("waterfall.png", "Photos", "png", nil, nil),
+                result("design-spec.txt", SampleName.documents, "txt", "The waterfall view reflows on scroll.", 8),
+                result("waterfall.png", SampleName.photos, "png", nil, nil),
             ])
         }
 
@@ -61,9 +67,9 @@ public struct QAHarness: View {
             canDownload: true
         )
         state.browse.root.items = IdentifiedArray(uniqueElements: [
-            dir("Documents", "2026-09-12"),
-            dir("Photos", "2026-09-14"),
-            dir("Projects", "2026-09-10"),
+            dir(SampleName.documents, "2026-09-12"),
+            dir(SampleName.photos, "2026-09-14"),
+            dir(SampleName.projects, "2026-09-10"),
             dir("Music", "2026-09-08"),
             dir("Videos", "2026-09-13"),
             file("Q3 Presentation.pptx", "pptx", 2_480_000, "2026-09-11", thumb: false),
@@ -75,8 +81,8 @@ public struct QAHarness: View {
 
         state.favorites.phase = .loaded
         state.favorites.favorites = IdentifiedArray(uniqueElements: [
-            fav("1", "Photos", "Photos", 0),
-            fav("2", "Projects", "Projects", 1),
+            fav("1", SampleName.photos, SampleName.photos, 0),
+            fav("2", SampleName.projects, SampleName.projects, 1),
             fav("3", "Documents/Quarterly Report", "Quarterly Report", 2),
             fav("4", "Music", "Music", 3),
             fav("5", "Projects/Design", "Design", 4),

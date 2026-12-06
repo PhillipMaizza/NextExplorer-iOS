@@ -313,12 +313,12 @@
             SearchResultItem(name: "Budgets", path: "", kind: SearchResultItem.directoryKind, isNameMatch: true),
             SearchResultItem(
                 name: "budget.xlsx",
-                path: "Documents",
+                path: SampleName.documents,
                 kind: SearchResultItem.fileKind,
                 isNameMatch: true
             ),
             SearchResultItem(
-                name: "notes.md", path: "Documents", kind: SearchResultItem.fileKind,
+                name: "notes.md", path: SampleName.documents, kind: SearchResultItem.fileKind,
                 matchLine: "budget for the trip", matchLineNumber: 12, isContentMatch: true
             ),
         ]

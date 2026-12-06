@@ -213,7 +213,7 @@ struct VersionedFilesView: View {
 }
 
 enum PreviewVersions {
-    static let zone = VersionedZone(id: "z1", name: "Photos")
+    static let zone = VersionedZone(id: "z1", name: SampleName.photos)
     static let files = [
         VersionedFile(
             id: "f1",

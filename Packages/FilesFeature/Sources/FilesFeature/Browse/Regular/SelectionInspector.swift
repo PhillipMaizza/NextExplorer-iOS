@@ -268,7 +268,7 @@ private enum PreviewFixture {
     static func file(_ name: String, kind: String, size: Int64, daysAgo: Double) -> FileItem {
         FileItem(
             name: name,
-            path: "Documents",
+            path: SampleName.documents,
             dateModified: Date(timeIntervalSinceReferenceDate: 815_000_000 - daysAgo * 86_400),
             size: size,
             kind: kind
@@ -282,8 +282,8 @@ private enum PreviewFixture {
     ) -> StoreOf<BrowseFeature> {
         var state = BrowseFeature.State(
             serverURL: URL(fileURLWithPath: "/"),
-            directoryPath: "Documents",
-            title: "Documents"
+            directoryPath: SampleName.documents,
+            title: SampleName.documents
         )
         state.items = IdentifiedArray(uniqueElements: items)
         state.selectedItemIDs = Set(items.map(\.id))

@@ -269,7 +269,7 @@ private func emptyFolderPreview(
     }
     return BrowseEmptyFolderActions(
         store: store,
-        title: "Projects",
+        title: SampleName.projects,
         shouldKeepClipboard: false,
         isFilesPickerPresented: .constant(false),
         isPhotosPickerPresented: .constant(false),

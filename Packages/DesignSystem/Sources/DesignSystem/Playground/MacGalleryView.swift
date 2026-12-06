@@ -1,4 +1,5 @@
 #if os(macOS)
+    import CoreModels
     import Localization
     import SwiftUI
 
@@ -238,7 +239,7 @@
         var body: some View {
             FormSheet(
                 title: "New Folder",
-                message: "Documents",
+                message: SampleName.documents,
                 confirmTitle: L10n.Common.save,
                 errorMessage: "A folder with this name already exists.",
                 onCancel: {},

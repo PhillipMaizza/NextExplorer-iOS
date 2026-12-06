@@ -72,7 +72,7 @@
         static let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
 
         static func item(_ name: String, kind: String, size: Int64 = 3_100_000) -> FileItem {
-            FileItem(name: name, path: "Documents", dateModified: .distantPast, size: size, kind: kind)
+            FileItem(name: name, path: SampleName.documents, dateModified: .distantPast, size: size, kind: kind)
         }
 
         @MainActor

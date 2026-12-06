@@ -269,7 +269,7 @@ struct FileActionsMenu: View {
 @MainActor
 private enum PreviewSample {
     static let folder = FileItem(
-        name: "Projects",
+        name: SampleName.projects,
         path: "",
         dateModified: .distantPast,
         size: 0,
@@ -286,7 +286,7 @@ private enum PreviewSample {
         state.offlineItemIDs = [folder.id]
         state.offlinePinnedItemIDs = [folder.id]
         state.favoritePaths = [folder.id]
-        return Menu("Projects") {
+        return Menu(SampleName.projects) {
             FileActionsMenu(store: Store(initialState: state) { BrowseFeature() }, item: folder, onShare: { _ in })
         }
         .padding()

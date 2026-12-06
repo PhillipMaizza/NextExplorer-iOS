@@ -118,7 +118,7 @@ private extension Favorite {
         Favorite(
             id: "preview-projects",
             path: "/Documents/Projects",
-            label: "Projects",
+            label: SampleName.projects,
             icon: "folder",
             color: nil,
             position: 0,

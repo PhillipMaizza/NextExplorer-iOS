@@ -193,7 +193,7 @@ func favoriteEditPreview(
     var state = FavoriteEditFeature.State(
         serverURL: URL(string: "https://cloud.example.com")!,
         favorite: Favorite(
-            id: "f1", path: "Documents/Projects", label: "Projects",
+            id: "f1", path: "Documents/Projects", label: SampleName.projects,
             icon: icon, color: color, position: 0, createdAt: Date(), updatedAt: Date()
         )
     )

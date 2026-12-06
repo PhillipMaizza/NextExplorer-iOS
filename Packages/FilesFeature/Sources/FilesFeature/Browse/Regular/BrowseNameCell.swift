@@ -55,7 +55,7 @@ struct BrowseNameCell: View {
 
 private enum PreviewFixture {
     static let folder = FileItem(
-        name: "Projects",
+        name: SampleName.projects,
         path: "",
         dateModified: .distantPast,
         size: 0,

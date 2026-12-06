@@ -298,7 +298,8 @@ extension TrashSettingsFeature.State {
 
 enum PreviewZones {
     static let available = TrashZone(
-        id: "z1", name: "Photos", itemCount: 3, usedBytes: 120_000_000, versionCount: 5, versionBytes: 30_000_000,
+        id: "z1", name: SampleName.photos, itemCount: 3, usedBytes: 120_000_000, versionCount: 5,
+        versionBytes: 30_000_000,
         budgetBytes: 1_000_000_000, lastPass: TrashPass(at: "2026-11-11T07:00:00.000Z", purged: 2),
         events: [TrashEvent(id: "1", kind: "evicted", itemName: "holiday.mov")]
     )

@@ -123,7 +123,7 @@ private func permissionsPreview(
     ownerDraft: String? = nil
 ) -> some View {
     let item = FileItem(
-        name: isDirectory ? "Projects" : "report.pdf",
+        name: isDirectory ? SampleName.projects : "report.pdf",
         path: "Files/Developer",
         dateModified: Date(),
         size: 1_024,

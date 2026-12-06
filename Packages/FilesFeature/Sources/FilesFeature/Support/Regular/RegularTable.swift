@@ -1,3 +1,4 @@
+import CoreModels
 import DesignSystem
 import SwiftUI
 
@@ -271,8 +272,8 @@ enum RegularTableMetrics {
     }
 
     private let previewRows = [
-        PreviewRow(id: 1, name: "Old Photos", place: "Photos", size: "--"),
-        PreviewRow(id: 2, name: "Shared Plan.pdf", place: "Documents", size: "410 KB"),
+        PreviewRow(id: 1, name: "Old Photos", place: SampleName.photos, size: "--"),
+        PreviewRow(id: 2, name: "Shared Plan.pdf", place: SampleName.documents, size: "410 KB"),
         PreviewRow(id: 3, name: "Archive 2019.zip", place: "Volume unavailable", size: "83,9 MB"),
     ]
 

@@ -51,7 +51,7 @@ struct OfflinePinnedSection: View {
 
 private let previewUsages = [
     OfflinePinnedRootUsage(
-        root: OfflinePinnedRoot(path: "Documents", isDirectory: true),
+        root: OfflinePinnedRoot(path: SampleName.documents, isDirectory: true),
         sizeBytes: 45_000_000
     ),
     OfflinePinnedRootUsage(

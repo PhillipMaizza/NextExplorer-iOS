@@ -20,7 +20,7 @@ enum FavoritePreviewData {
         Favorite(
             id: "1",
             path: "/Documents/Projects",
-            label: "Projects",
+            label: SampleName.projects,
             icon: "outline:StarIcon",
             color: nil,
             position: 0,
