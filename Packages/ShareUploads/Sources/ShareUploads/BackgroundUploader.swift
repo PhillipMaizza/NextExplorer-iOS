@@ -37,7 +37,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
     static let eventsTimeout: TimeInterval = 25
     static let signInFlagPrefix = "shareUploads.needsSignIn."
 
-    private enum Constants {
+    enum Constants {
         static let removingPrefix = ".removing-"
     }
 
@@ -46,20 +46,20 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
     let notifications: NotificationCenterClient
     let defaults: UserDefaults
     let now: @Sendable () -> Date
-    private let availableCapacity: @Sendable (URL) -> Int64?
+    let availableCapacity: @Sendable (URL) -> Int64?
     let deferredUploads: DeferredUploads?
-    private let startTasks: (@Sendable (_ sessionIdentifier: String, _ specs: [UploadTaskSpec]) -> Void)?
-    private let queryTasks: (@Sendable (
+    let startTasks: (@Sendable (_ sessionIdentifier: String, _ specs: [UploadTaskSpec]) -> Void)?
+    let queryTasks: (@Sendable (
         _ sessionIdentifier: String,
         _ completion: @escaping @Sendable (LiveTasks) -> Void
     ) -> Void)?
-    private let removeEnvelope: @Sendable (URL) -> Void
-    private let certificates: ClientCertificateChallengeHandler
-    private let trustEvaluator: any ServerTrustEvaluating
-    private let events: EventsEnvironment
-    private let lock = NSLock()
-    private var sessions: [String: URLSession] = [:]
-    private var eventsRegistrations: [String: EventsRegistration] = [:]
+    let removeEnvelope: @Sendable (URL) -> Void
+    let certificates: ClientCertificateChallengeHandler
+    let trustEvaluator: any ServerTrustEvaluating
+    let events: EventsEnvironment
+    let lock = NSLock()
+    var sessions: [String: URLSession] = [:]
+    var eventsRegistrations: [String: EventsRegistration] = [:]
 
     init(
         root: URL = BackgroundUploader.defaultRoot,
@@ -106,8 +106,6 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
         root.appendingPathComponent(batchID, isDirectory: true)
     }
 
-    // MARK: Starting a batch
-
     /// A new batch for `credentials`' server, uploading into `destination`. Add files with
     /// `stage`, then `start` it.
     public func makeBatch(credentials: SessionCredentials, destination: String) throws -> UploadBatch {
@@ -153,12 +151,12 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
     }
 
     /// Only once the batch is safely started: a failed start discards the kept files again.
-    private func postDeferredNotice(for batch: UploadBatch) {
+    func postDeferredNotice(for batch: UploadBatch) {
         guard batch.deferredCount > 0 else { return }
         UploadNotifier.postDeferred(count: batch.deferredCount, using: notifications)
     }
 
-    private func submit(
+    func submit(
         _ indices: [Int], of manifest: Manifest, in directory: URL, credentials: SessionCredentials, batchID: String
     ) {
         let specs = Self.taskSpecs(for: indices, of: manifest, in: directory, credentials: credentials)
@@ -202,324 +200,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
         try? FileManager.default.removeItem(at: batch.directory)
     }
 
-    // MARK: Failed files
-
-    /// Sends the files of a finished batch that failed again, with `credentials`' current session
-    /// cookie, and returns how many went out. A later finish reports the batch once more.
-    @discardableResult
-    public func retryFailed(batchID: String, credentials: SessionCredentials) -> Int {
-        retryFailed(batchID: batchID, credentials: credentials, causes: nil)
-    }
-
-    /// Once `credentials` is valid again: sends the files of this account's reported batches that
-    /// the server refused as signed out, and returns how many went out.
-    @discardableResult
-    public func retryRefused(credentials: SessionCredentials) -> Int {
-        pendingBatchIDs().reduce(0) { total, id in
-            Manifest.claimedAt(directory(of: id)) == nil
-                ? total
-                : total + retryFailed(batchID: id, credentials: credentials, causes: [.unauthorized])
-        }
-    }
-
-    private func retryFailed(
-        batchID: String,
-        credentials: SessionCredentials,
-        causes: Set<UploadFailureCause>?
-    ) -> Int {
-        guard batchID.isBatchID else { return 0 }
-        let directory = directory(of: batchID)
-        guard var manifest = Manifest.load(from: directory),
-              manifest.accountID == credentials.accountID else { return 0 }
-        let results = Manifest.results(in: directory)
-        let failed = manifest.fileNames.indices.filter {
-            guard let cause = results[$0]?.cause, causes?.contains(cause) ?? true else { return false }
-            return FileManager.default.fileExists(atPath: directory.appendingPathComponent(manifest.envelopes[$0]).path)
-        }
-        guard !failed.isEmpty else { return 0 }
-        manifest.startedAt = now()
-        guard (try? manifest.save(in: directory)) != nil else { return 0 }
-        Manifest.clearResults(failed, in: directory)
-        Manifest.releaseClaim(directory)
-        clearNeedsSignIn(accountID: credentials.accountID)
-        notifications.remove([batchID])
-        submit(failed, of: manifest, in: directory, credentials: credentials, batchID: batchID)
-        return failed.count
-    }
-
-    /// The account a batch was uploading for, so a notification only has to carry the batch id.
-    public func accountID(ofBatch batchID: String) -> String? {
-        guard batchID.isBatchID else { return nil }
-        return Manifest.load(from: directory(of: batchID))?.accountID
-    }
-
-    // MARK: Sign in flags
-
-    /// Accounts an upload was refused for (401) since they last signed in, for the app to act on.
-    public func accountsNeedingSignIn() -> Set<String> {
-        Set(defaults.dictionaryRepresentation().keys.compactMap { key in
-            key.hasPrefix(Self.signInFlagPrefix) ? String(key.dropFirst(Self.signInFlagPrefix.count)) : nil
-        })
-    }
-
-    public func clearNeedsSignIn(accountID: String) {
-        defaults.removeObject(forKey: Self.signInFlagPrefix + accountID)
-    }
-
-    private func flagNeedsSignIn(accountID: String) {
-        defaults.set(true, forKey: Self.signInFlagPrefix + accountID)
-    }
-
-    // MARK: Waking up for a session
-
-    /// The app's `handleEventsForBackgroundURLSession`: reconnects to the session so its pending
-    /// events arrive here, and calls `completion` once they have. Nothing is held when there is
-    /// nothing to wait for (a batch that is gone or already reported has no events left to run).
-    public func handleEvents(forSession identifier: String, completion: @escaping @Sendable () -> Void) {
-        let token = registerEvents(forSession: identifier, completion: completion)
-        let directory = directory(of: String(identifier.dropFirst(Self.identifierPrefix.count)))
-        liveTasks(of: identifier) { [self] live in
-            let hasManifest = Manifest.load(from: directory) != nil
-            let isClaimed = Manifest.claimedAt(directory) != nil
-            if Self.shouldCompleteEventsImmediately(
-                liveTaskCount: live.count,
-                hasManifest: hasManifest,
-                isClaimed: isClaimed
-            ) {
-                completeEvents(identifier: identifier, token: token)
-            }
-        }
-    }
-
-    /// Holds the system's completion handler for `identifier` and arms its safety timer. A second
-    /// wake up for the same session displaces the first, whose handler is called right away rather
-    /// than lost, and the timer only ever completes its own registration.
-    @discardableResult
-    func registerEvents(forSession identifier: String, completion: @escaping @Sendable () -> Void) -> UUID {
-        let token = UUID()
-        let cancelTimer = events.schedule(Self.eventsTimeout) { [self] in
-            completeEvents(identifier: identifier, token: token)
-        }
-        let displaced = lock.withLock {
-            eventsRegistrations.updateValue(
-                EventsRegistration(token: token, completion: completion, cancelTimer: cancelTimer), forKey: identifier
-            )
-        }
-        if let displaced {
-            displaced.cancelTimer()
-            events.deliver(displaced.completion)
-        }
-        return token
-    }
-
-    static func shouldCompleteEventsImmediately(liveTaskCount: Int, hasManifest: Bool, isClaimed: Bool) -> Bool {
-        liveTaskCount == 0 && (!hasManifest || isClaimed)
-    }
-
-    /// Batches still on disk: started and not yet finished (or finished while nobody listened).
-    private func pendingBatchIDs() -> [String] {
-        FileManager.default.names(in: root).filter(\.isBatchID)
-    }
-
-    /// Whether any batch is on disk, so a periodic check can skip everything else when idle.
-    public func hasPendingBatches() -> Bool {
-        !pendingBatchIDs().isEmpty
-    }
-
-    /// Folders renamed away by `removeFinished` that a crash kept from being deleted.
-    private func sweepTombstones() {
-        for name in FileManager.default.names(in: root) where name.hasPrefix(Constants.removingPrefix) {
-            let url = root.appendingPathComponent(name, isDirectory: true)
-            if Self.isStale(url, now: now()) {
-                try? FileManager.default.removeItem(at: url)
-            }
-        }
-    }
-
-    enum PendingAction: Equatable {
-        /// Nothing to do now: another process owns it, or it is reported and waiting out its retention.
-        case wait
-        case finish
-        case expire
-        case reconnect
-    }
-
-    /// Young: started a moment ago, or its owner touched the manifest a moment ago.
-    static func isYoung(startedAt: Date, touchedAt: Date?, now: Date) -> Bool {
-        if now.timeIntervalSince(startedAt) < youngAge {
-            return true
-        }
-        guard let touchedAt else { return false }
-        let sinceTouch = now.timeIntervalSince(touchedAt)
-        return sinceTouch >= 0 && sinceTouch < heartbeatAge
-    }
-
-    static func pendingAction(
-        startedAt: Date, touchedAt: Date? = nil, resultCount: Int, fileCount: Int, claimedAt: Date?, now: Date
-    ) -> PendingAction {
-        if let claimedAt {
-            return now.timeIntervalSince(claimedAt) > failedRetention ? .expire : .wait
-        }
-        if resultCount >= fileCount {
-            return .finish
-        }
-        return isYoung(startedAt: startedAt, touchedAt: touchedAt, now: now) ? .wait : .reconnect
-    }
-
-    /// A started batch no task is running for, long after it started, will never complete by itself.
-    static func isAbandoned(liveTaskCount: Int, startedAt: Date, now: Date) -> Bool {
-        liveTaskCount == 0 && now.timeIntervalSince(startedAt) > staleAge
-    }
-
-    /// When the app launches or becomes active: reconnects to every unfinished batch so its events
-    /// arrive here, reports and cleans up batches that ended while nobody listened (the Mac never
-    /// wakes the app for them), and drops leftovers. Safe to call repeatedly: finishing a batch is
-    /// claimed once, and batches the extension may still own are left alone.
-    ///
-    /// `sessions` are the signed in accounts: a file that was never handed to the system (the
-    /// extension was killed mid start) is sent again for an account in it.
-    public func reconnectPending(sessions: [SessionCredentials] = []) {
-        sweepTombstones()
-        let sessionsByAccount = Dictionary(sessions.map { ($0.accountID, $0) }, uniquingKeysWith: { first, _ in first })
-        for id in pendingBatchIDs() {
-            let directory = directory(of: id)
-            guard let manifest = Manifest.load(from: directory) else {
-                // Staged but never started (the extension went away mid preparation). A recent one
-                // may still be filling in another process, so only old leftovers go.
-                if Self.isStale(directory, now: now()) {
-                    try? FileManager.default.removeItem(at: directory)
-                }
-                continue
-            }
-            let action = Self.pendingAction(
-                startedAt: manifest.startedAt,
-                touchedAt: Manifest.touchedAt(directory),
-                resultCount: Manifest.results(in: directory).count,
-                fileCount: manifest.fileNames.count,
-                claimedAt: Manifest.claimedAt(directory),
-                now: now()
-            )
-            switch action {
-            case .wait:
-                continue
-            case .expire:
-                try? FileManager.default.removeItem(at: directory)
-                notifications.remove([id])
-            case .finish:
-                finishBatch(id: id, manifest: manifest)
-            case .reconnect:
-                reconnect(batchID: id, manifest: manifest, credentials: sessionsByAccount[manifest.accountID])
-            }
-        }
-    }
-
-    private func reconnect(batchID: String, manifest: Manifest, credentials: SessionCredentials?) {
-        let identifier = Self.identifierPrefix + batchID
-        liveTasks(of: identifier) { [self] live in
-            let directory = directory(of: batchID)
-            let unsent = Self.unsubmittedIndexes(
-                manifest: manifest,
-                results: Manifest.results(in: directory),
-                liveIndexes: live.indexes,
-                envelopeExists: { FileManager.default.fileExists(atPath: directory.appendingPathComponent($0).path) }
-            )
-            if !unsent.isEmpty, let credentials {
-                submit(unsent, of: manifest, in: directory, credentials: credentials, batchID: batchID)
-                return
-            }
-            guard Self.isAbandoned(liveTaskCount: live.count, startedAt: manifest.startedAt, now: now()) else { return }
-            _ = events.schedule(Self.abandonGrace) { [self] in
-                liveTasks(of: identifier) { [self] live in
-                    if live.count == 0 {
-                        abandonOutstanding(batchID: batchID)
-                    }
-                }
-            }
-        }
-    }
-
-    /// Files with no result, no running task and an envelope still on disk: they never reached the system.
-    static func unsubmittedIndexes(
-        manifest: Manifest, results: [Int: UploadResult], liveIndexes: Set<Int>, envelopeExists: (String) -> Bool
-    ) -> [Int] {
-        manifest.fileNames.indices.filter {
-            results[$0] == nil && !liveIndexes.contains($0) && envelopeExists(manifest.envelopes[$0])
-        }
-    }
-
-    private func liveTasks(of identifier: String, completion: @escaping @Sendable (LiveTasks) -> Void) {
-        if let queryTasks {
-            queryTasks(identifier, completion)
-            return
-        }
-        session(for: identifier).getAllTasks { tasks in
-            completion(LiveTasks(
-                count: tasks.count,
-                indexes: Set(tasks.compactMap { $0.taskDescription.flatMap(Int.init) })
-            ))
-        }
-    }
-
-    /// Finishes a batch whose remaining files will never report: they count as failed, as
-    /// `abandoned` so an event that arrives late can still put the record right.
-    func abandonOutstanding(batchID: String) {
-        let directory = directory(of: batchID)
-        guard let manifest = Manifest.load(from: directory), Manifest.claimedAt(directory) == nil else { return }
-        let results = Manifest.results(in: directory)
-        for index in manifest.fileNames.indices where results[index] == nil {
-            Manifest.record(index: index, result: .abandoned, in: directory)
-        }
-        finishBatch(id: batchID, manifest: manifest)
-    }
-
-    /// Removes a reported batch in one step: the folder is renamed away first, so a second process
-    /// that is still finishing the same batch can't claim again in the folder that is being emptied.
-    static func removeFinished(_ directory: URL) {
-        let tombstone = directory.deletingLastPathComponent()
-            .appendingPathComponent(Constants.removingPrefix + UUID().uuidString, isDirectory: true)
-        let target = (try? FileManager.default.moveItem(at: directory, to: tombstone)) == nil ? directory : tombstone
-        try? FileManager.default.removeItem(at: target)
-    }
-
-    static func isStale(_ directory: URL, now: Date) -> Bool {
-        guard let modified = directory.modifiedAt else { return true }
-        return now.timeIntervalSince(modified) > staleAge
-    }
-
-    /// Signing out: stops every pending upload of an account not in `accountIDs` (all of them on
-    /// the last sign out) and deletes what was staged, so nothing keeps sending as an account that
-    /// left. The batch folder goes first so the cancelled tasks' callbacks find nothing to report.
-    public func cancel(keepingAccounts accountIDs: Set<String>) {
-        deferredUploads?.discard(keepingAccounts: accountIDs)
-        sweepTombstones()
-        var cancelled: [String] = []
-        for id in pendingBatchIDs() {
-            let directory = directory(of: id)
-            if let manifest = Manifest.load(from: directory) {
-                if accountIDs.contains(manifest.accountID) {
-                    continue
-                }
-            } else if !Self.isStale(directory, now: now()) {
-                // Still being filled in by the extension: not started, so nothing to cancel yet.
-                continue
-            }
-            try? FileManager.default.removeItem(at: directory)
-            cancelled.append(id)
-            let identifier = Self.identifierPrefix + id
-            session(for: identifier).invalidateAndCancel()
-            lock.withLock {
-                sessions[identifier] = nil
-            }
-        }
-        if !cancelled.isEmpty {
-            notifications.remove(cancelled)
-        }
-        for accountID in accountsNeedingSignIn().subtracting(accountIDs) {
-            clearNeedsSignIn(accountID: accountID)
-        }
-    }
-
-    private func session(for identifier: String) -> URLSession {
+    func session(for identifier: String) -> URLSession {
         lock.withLock {
             if let existing = sessions[identifier] {
                 return existing
@@ -540,79 +221,9 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
         }
     }
 
-    private func batchID(of session: URLSession) -> String? {
+    func batchID(of session: URLSession) -> String? {
         guard let identifier = session.configuration.identifier, Self.ownsSession(identifier) else { return nil }
         return String(identifier.dropFirst(Self.identifierPrefix.count))
-    }
-
-    // MARK: Finishing
-
-    /// Any 2xx means the server stored the file, whatever the reply body says: treating an
-    /// undecodable reply as a failure would let Retry upload the same file twice.
-    static func result(response: HTTPURLResponse?, error: (any Error)?) -> UploadResult {
-        if error == nil, let response, HTTPStatus.success.contains(response.statusCode) {
-            return .success
-        }
-        return .failure(.classify(statusCode: response?.statusCode, error: error))
-    }
-
-    /// Records one file's result and finishes the batch when it was the last. A failed file keeps
-    /// its envelope so it can be retried; a sent one does not. A success that arrives for a batch
-    /// already reported with that file as failed (an abandoned file whose event was only late)
-    /// corrects the record and reports the batch again.
-    func complete(batchID: String, index: Int, result: UploadResult) {
-        let directory = directory(of: batchID)
-        guard let manifest = Manifest.load(from: directory), manifest.envelopes.indices.contains(index) else { return }
-        let isCorrection = result == .success
-            && Manifest.claimedAt(directory) != nil
-            && Manifest.results(in: directory)[index]?.cause != nil
-        if result == .failure(.unauthorized) {
-            flagNeedsSignIn(accountID: manifest.accountID)
-        }
-        if result == .failure(.tooLarge) {
-            let envelope = directory.appendingPathComponent(manifest.envelopes[index])
-            DeferredUploads.learnRefusal(
-                ofBytes: DiskSpace.size(of: envelope), serverURL: manifest.serverURL, defaults: defaults
-            )
-        }
-        let results = Manifest.record(index: index, result: result, in: directory)
-        if result == .success {
-            removeEnvelope(directory.appendingPathComponent(manifest.envelopes[index]))
-        }
-        if isCorrection {
-            report(id: batchID, manifest: manifest)
-            return
-        }
-        guard results.count >= manifest.fileNames.count else { return }
-        finishBatch(id: batchID, manifest: manifest)
-    }
-
-    /// Reports the batch once, however many processes get here: the claim marker is exclusive.
-    func finishBatch(id: String, manifest: Manifest) {
-        guard Manifest.claim(directory(of: id)) else { return }
-        report(id: id, manifest: manifest)
-    }
-
-    private func report(id: String, manifest: Manifest) {
-        let directory = directory(of: id)
-        let results = Manifest.results(in: directory)
-        let failures: [FailedUpload] = manifest.fileNames.indices.compactMap { index in
-            results[index]?.cause.map { FailedUpload(name: manifest.fileNames[index], cause: $0) }
-        }
-        notifier.batchFinished(BatchOutcome(
-            batchID: id,
-            accountID: manifest.accountID,
-            host: manifest.serverURL.host ?? manifest.serverURL.absoluteString,
-            destination: manifest.destination,
-            uploaded: manifest.fileNames.count - failures.count,
-            failures: failures
-        ))
-        if failures.isEmpty {
-            Self.removeFinished(directory)
-        }
-        let identifier = Self.identifierPrefix + id
-        let session = lock.withLock { sessions.removeValue(forKey: identifier) }
-        session?.finishTasksAndInvalidate()
     }
 }
 
@@ -658,45 +269,6 @@ extension BackgroundUploader: URLSessionTaskDelegate {
         guard let identifier = session.configuration.identifier else { return }
         completeEvents(identifier: identifier)
     }
-
-    /// Calls the system's completion handler for `identifier`, once. With a `token`, only the
-    /// registration that owns it completes: a stale timer or task query never ends a newer wake up.
-    func completeEvents(identifier: String, token: UUID? = nil) {
-        let registration = lock.withLock { () -> EventsRegistration? in
-            guard let current = eventsRegistrations[identifier],
-                  token == nil || current.token == token else { return nil }
-            return eventsRegistrations.removeValue(forKey: identifier)
-        }
-        guard let registration else { return }
-        registration.cancelTimer()
-        events.deliver(registration.completion)
-    }
-}
-
-/// The system's wake up completion handler for one session, with the timer that guarantees it is
-/// called before the system's deadline.
-private struct EventsRegistration: Sendable {
-    let token: UUID
-    let completion: @Sendable () -> Void
-    let cancelTimer: @Sendable () -> Void
-}
-
-/// The two things wake up handling needs from the outside, so tests can run them by hand.
-struct EventsEnvironment: Sendable {
-    /// Runs `work` after `delay`; the returned closure cancels it.
-    var schedule: @Sendable (_ delay: TimeInterval, _ work: @escaping @Sendable () -> Void) -> @Sendable () -> Void
-    /// Calls the system's handler (UIKit expects the main thread).
-    var deliver: @Sendable (_ work: @escaping @Sendable () -> Void) -> Void
-
-    static let live = EventsEnvironment(
-        schedule: { delay, work in
-            // DispatchWorkItem is documented as thread safe for cancel().
-            nonisolated(unsafe) let item = DispatchWorkItem(block: work)
-            DispatchQueue.global().asyncAfter(deadline: .now() + delay, execute: item)
-            return { item.cancel() }
-        },
-        deliver: { work in DispatchQueue.main.async(execute: work) }
-    )
 }
 
 /// What a background session is still running: how many tasks, and which files of the batch they carry.
