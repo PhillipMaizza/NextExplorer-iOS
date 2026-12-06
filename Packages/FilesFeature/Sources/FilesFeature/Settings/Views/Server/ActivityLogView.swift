@@ -71,8 +71,7 @@ struct ActivityLogView: View {
                 DSTextField(L10n.ActivityLog.retention, text: $store.draft.retentionText.sending(\.retentionChanged))
                     .keyboardType(.numberPad)
                 if !store.isRetentionValid {
-                    Text(L10n.ActivityLog.retentionInvalid)
-                        .type(.body3(.regular), style: .error)
+                    DSNote(L10n.ActivityLog.retentionInvalid, kind: .error)
                 }
             }
             .padding(.top, ServerSettingsMetrics.fieldGroupInset)

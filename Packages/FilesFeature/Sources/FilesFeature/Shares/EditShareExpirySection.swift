@@ -129,7 +129,7 @@
         @ViewBuilder
         private var footer: some View {
             if let error = store.fieldError, error == .pastExpiration {
-                Text(error.message).type(.body3(.regular), style: .error)
+                DSNote(error.message, kind: .error)
             } else if store.isExpired, let oldDate = store.share.expiresAt {
                 Text(L10n.Shared.expiredFooter(dateFormat.string(from: oldDate)))
                     .type(.body3(.regular), style: .secondary)

@@ -87,7 +87,7 @@ private struct SharedShareListRow: View {
             Button(action: onCopy) {
                 IconKit.link
                     .resizable().scaledToFit()
-                    .foregroundStyle(Color.accentText)
+                    .foregroundStyle(Color.accent)
                     .frame(width: Constants.copyGlyphSize, height: Constants.copyGlyphSize)
                     .frame(width: Constants.copySize, height: Constants.copySize)
                     .background(Circle().fill(Color.accent.opacity(Constants.copyFillOpacity)))

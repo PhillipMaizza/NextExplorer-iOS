@@ -3,12 +3,6 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-private enum Metrics {
-    static let iconSize: CGFloat = .size20
-    static let tint: Double = .opacityWash
-    static let lineSpacing: CGFloat = .space2
-}
-
 struct FailureBanner: View {
     let title: String
     var detail: String?
@@ -16,33 +10,12 @@ struct FailureBanner: View {
     let onRetry: () -> Void
 
     var body: some View {
-        HStack(spacing: .space12) {
-            IconKit.warning
-                .resizable()
-                .scaledToFit()
-                .frame(width: Metrics.iconSize, height: Metrics.iconSize)
-                .foregroundStyle(Color.negativeText)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Metrics.lineSpacing) {
-                Text(title)
-                    .type(.body2(.semibold), style: .primaryOnSurface)
-                if let detail {
-                    Text(detail)
-                        .type(.body3(.regular), style: .secondary)
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityElement(children: .combine)
-            Button(L10n.Common.retry, action: onRetry)
-                .buttonStyle(.macDS(.primary, size: .small))
-        }
-        .padding(.horizontal, .space16)
-        .padding(.vertical, .space12)
-        .background {
-            RoundedRectangle(cornerRadius: .radiusControl)
-                .fill(Color.macCard)
-                .overlay(RoundedRectangle(cornerRadius: .radiusControl).fill(Color.negative.opacity(Metrics.tint)))
-        }
+        DSNote(
+            [title, detail].compactMap { $0 }.joined(separator: "\n"),
+            kind: .error,
+            actionTitle: L10n.Common.retry,
+            action: onRetry
+        )
         .padding(.horizontal, inset)
         .padding(.vertical, .space8)
         .background(Color.macCard)

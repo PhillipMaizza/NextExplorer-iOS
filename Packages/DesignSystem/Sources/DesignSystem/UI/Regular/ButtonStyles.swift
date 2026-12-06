@@ -3,6 +3,7 @@ import SwiftUI
 
 private enum Constants {
     static let hoverOpacity: Double = 0.06
+    static let hoverBorderOpacity: Double = 0.2
     static let pressedOpacity: Double = .opacityFaint
 }
 
@@ -162,7 +163,11 @@ private struct RegularButtonBody<Label: View>: View {
                     lineWidth: .borderWidthHairline
                 )
             )
-            .modifier(ButtonInteraction(shape: ButtonShape.pill, isPressed: isPressed))
+            .modifier(ButtonInteraction(
+                shape: ButtonShape.pill,
+                isPressed: isPressed,
+                bordersOnHover: style == .secondary
+            ))
     }
 }
 
@@ -212,6 +217,7 @@ enum ButtonShape {
 struct ButtonInteraction<S: InsettableShape>: ViewModifier {
     let shape: S
     let isPressed: Bool
+    var bordersOnHover = false
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.isFocused) private var isFocused
     @State private var isHovered = false
@@ -219,6 +225,12 @@ struct ButtonInteraction<S: InsettableShape>: ViewModifier {
     func body(content: Content) -> some View {
         content
             .overlay(shape.fill(Color.macChromeText.opacity(tintOpacity)))
+            .overlay(
+                shape.strokeBorder(
+                    Color.macChromeText.opacity(bordersOnHover && tintOpacity > 0 ? Constants.hoverBorderOpacity : 0),
+                    lineWidth: .borderWidthHairline
+                )
+            )
             .macFocusRing(isFocused, in: shape)
             .contentShape(shape)
             .macDisabledDim()

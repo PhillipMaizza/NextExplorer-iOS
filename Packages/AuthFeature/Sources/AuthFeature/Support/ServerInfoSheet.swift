@@ -11,23 +11,38 @@ struct ServerInfoSheet: View {
 
     private enum Constants {
         static let maxHeightFraction: CGFloat = 0.8
-        static let macWidth: CGFloat = 440
+        static let macWidth: CGFloat = 600
         static let setupGuide = URL(string: "https://explorer.nxz.ai/quick-launch/overview.html")
     }
 
     var body: some View {
         #if os(macOS)
             VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
-                DialogHeading(title: L10n.Login.serverInfoTitle, message: paragraphs.first)
-                if let guide = paragraphs.dropFirst().first {
-                    guideCard(guide)
+                HStack(alignment: .top, spacing: .space12) {
+                    DialogHeading(title: L10n.Login.serverInfoTitle, message: paragraphs.first)
+                    DialogCloseButton(action: onClose)
                 }
-                DialogButtons(
-                    confirmTitle: nil,
-                    cancelTitle: L10n.Common.close,
-                    onCancel: onClose,
-                    onConfirm: {}
-                )
+                HStack(alignment: .top, spacing: .space12) {
+                    if let setup = paragraphs.dropFirst().first {
+                        pathCard(
+                            icon: IconKit.serverRack,
+                            title: L10n.Login.serverInfoSetupTitle,
+                            text: setup,
+                            buttonTitle: L10n.Login.serverInfoGuide,
+                            style: .primary,
+                            action: openGuide
+                        )
+                    }
+                    pathCard(
+                        icon: IconKit.chat,
+                        title: L10n.Login.serverInfoAdminTitle,
+                        text: L10n.Login.serverInfoAdminBody,
+                        buttonTitle: L10n.Login.serverInfoBack,
+                        style: .outline,
+                        action: onClose
+                    )
+                }
+                .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.space24)
             .frame(width: Constants.macWidth)
@@ -44,20 +59,29 @@ struct ServerInfoSheet: View {
     }
 
     #if os(macOS)
-        private func guideCard(_ text: String) -> some View {
+        private func pathCard(
+            icon: Image,
+            title: String,
+            text: String,
+            buttonTitle: String,
+            style: DSButtonStyle,
+            action: @escaping () -> Void
+        ) -> some View {
             VStack(alignment: .leading, spacing: .space12) {
-                IconKit.server
+                icon
                     .iconFrame(.iconMedium)
-                    .foregroundStyle(Color.accentText)
+                    .foregroundStyle(Color.accent)
                     .accessibilityHidden(true)
+                Text(title).type(.body1(.semibold))
                 Text(text)
                     .type(.body2(.regular), style: .secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Button(L10n.Login.serverInfoGuide, action: openGuide)
-                    .buttonStyle(.macDS(.primary, size: FormSheetMetrics.buttonSize))
+                Spacer(minLength: .zero)
+                Button(buttonTitle, action: action)
+                    .buttonStyle(.macDS(style, size: FormSheetMetrics.buttonSize))
             }
             .padding(.space16)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .overlay(
                 RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
                     .strokeBorder(Color.macLine)

@@ -19,7 +19,7 @@ public struct DSErrorCard: View {
     }
 
     public var body: some View {
-        DSNoticeCard(icon: IconKit.warning, tint: .negative, style: .error, message: message)
+        DSNote(message, kind: .error)
     }
 }
 

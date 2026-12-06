@@ -126,8 +126,7 @@ struct MacOfflineSelectionSheet: View {
     private var footer: some View {
         VStack(alignment: .leading, spacing: .space8) {
             if isOverFreeSpace {
-                Text(L10n.Offline.selectionInsufficientSpace)
-                    .type(.body3(.regular), style: .error)
+                DSNote(L10n.Offline.selectionInsufficientSpace, kind: .error)
                     .macDialogReveal()
             }
             DialogButtons(
@@ -149,12 +148,8 @@ struct MacOfflineSelectionSheet: View {
             RegularSpinner()
                 .macDialogReveal()
         } else if let errorMessage = store.phase.errorMessage {
-            VStack(spacing: .space8) {
-                Text(errorMessage).foregroundStyle(Color.macChromeSecondary)
-                Button(L10n.Common.retry) { store.send(.retryTapped) }
-                    .buttonStyle(.macDS(.secondary, size: .small))
-            }
-            .macDialogReveal()
+            DSNote(errorMessage, kind: .error, actionTitle: L10n.Common.retry) { store.send(.retryTapped) }
+                .macDialogReveal()
         } else if store.items.isEmpty, store.phase == .loaded {
             Text(L10n.Offline.selectionEmpty)
                 .foregroundStyle(Color.macChromeSecondary)

@@ -253,7 +253,7 @@ private struct EmptyFolderTile: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: Constants.tileIconSize, height: Constants.tileIconSize)
-                    .foregroundStyle(Color.accentText)
+                    .foregroundStyle(Color.accent)
                 Spacer(minLength: .space4)
                 if let shortcut {
                     Text(shortcut)
@@ -307,7 +307,7 @@ private struct EmptyFolderPill: View {
         HStack(spacing: .space8) {
             icon
                 .iconFrame(.iconSmall)
-                .foregroundStyle(Color.accentText)
+                .foregroundStyle(Color.accent)
             Text(title)
                 .type(.label4)
                 .foregroundStyle(Color.primaryDS)

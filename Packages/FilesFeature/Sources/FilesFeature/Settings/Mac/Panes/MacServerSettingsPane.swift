@@ -45,11 +45,7 @@ struct MacServerSettingsPane: View {
                     .onSubmit { store.send(.updateTapped) }
                 }
                 if let nameError = store.nameError {
-                    FormRow {
-                        Text(nameError.message).foregroundStyle(Color.negativeText)
-                    } control: {
-                        EmptyView()
-                    }
+                    DSNote(nameError.message, kind: .error)
                 }
             }
             VStack(alignment: .leading, spacing: .space8) {

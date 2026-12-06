@@ -107,7 +107,7 @@ private struct SharedRailButton: View {
         case .all:
             Circle()
                 .fill(Color.accent.opacity(Constants.allFillOpacity))
-                .overlay { glyph(IconKit.squareGrid, tint: Color.accentText) }
+                .overlay { glyph(IconKit.squareGrid, tint: Color.accent) }
         case .anyone:
             glyph(IconKit.web, tint: Color.secondaryDS)
                 .frame(width: innerSize, height: innerSize)

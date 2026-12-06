@@ -958,6 +958,10 @@ login.serverInfoAccessibility	About connecting to a server
 login.serverInfoTitle	What is a server?
 login.serverInfoBody	NextExplorer connects to your own NextExplorer server. An administrator runs the server, creates accounts, and shares its web address with you. Enter that address to sign in.\n\nNo server yet? The setup guide shows you how to host one.
 login.serverInfoGuide	Open setup guide
+login.serverInfoSetupTitle	Set up my own
+login.serverInfoAdminTitle	Someone set it up for me
+login.serverInfoAdminBody	Ask them for the server's web address and your account, then enter them here.
+login.serverInfoBack	Back to sign in
 login.testConnection	Test connection
 login.identifierField	Email or username
 login.passwordField	Password

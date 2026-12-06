@@ -151,7 +151,7 @@ struct VolumeAssignSheet: View {
             } else if sheet?.browsePhase == .loading {
                 DSSpinner().frame(maxWidth: .infinity).padding(.vertical, .space8)
             } else if let browseError = sheet?.browsePhase.errorMessage {
-                Text(browseError).type(.body3(.semibold), style: .error)
+                DSNote(browseError, kind: .error)
             }
         }
         .padding(Metrics.cardPadding)

@@ -159,8 +159,7 @@ struct BrowseSearchLaneHeader: View {
             }
             Spacer(minLength: .space8)
             if let failure = lane.phase.errorMessage {
-                Text(failure)
-                    .type(.caption(.regular), style: .error)
+                DSNote(failure, kind: .error)
                     .lineLimit(1)
                 if let onRetry = lane.onRetry {
                     Button(L10n.Common.retry, action: onRetry)

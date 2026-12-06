@@ -60,7 +60,7 @@ struct TrashSettingsView: View {
             }
             .padding(.top, ServerSettingsMetrics.fieldGroupInset)
             if store.isTrashInvalid {
-                Text(L10n.TrashSettings.trashInvalid).type(.body3(.regular), style: .error)
+                DSNote(L10n.TrashSettings.trashInvalid, kind: .error)
             }
             Text(L10n.TrashSettings.environmentNote).type(.body3(.regular), style: .tertiary)
         }
@@ -87,7 +87,7 @@ struct TrashSettingsView: View {
             .padding(.top, ServerSettingsMetrics.fieldGroupInset)
             Text(L10n.TrashSettings.tiersHelp).type(.body3(.regular), style: .tertiary)
             if store.isVersionsInvalid {
-                Text(L10n.TrashSettings.versionsInvalid).type(.body3(.regular), style: .error)
+                DSNote(L10n.TrashSettings.versionsInvalid, kind: .error)
             }
             Text(L10n.TrashSettings.versionsEnvironmentNote).type(.body3(.regular), style: .tertiary)
             Text(L10n.TrashSettings.sharedSpace).type(.body3(.regular), style: .tertiary)
@@ -194,13 +194,12 @@ struct TrashSettingsView: View {
                 if let violations = store.verification?.first(where: { $0.zoneID == zone.id })?.violations,
                    !violations.isEmpty
                 {
-                    Text(L10n.TrashSettings.zoneProblems(violations.count)).type(.body3(.semibold), style: .error)
+                    DSNote(L10n.TrashSettings.zoneProblems(violations.count), kind: .error)
                     ForEach(
                         Array(violations.filter { !$0.invariant.isEmpty }.enumerated()),
                         id: \.offset
                     ) { _, violation in
-                        Text(L10n.TrashSettings.violation(violation.invariant, violation.detail))
-                            .type(.body3(.regular), style: .error)
+                        DSNote(L10n.TrashSettings.violation(violation.invariant, violation.detail), kind: .error)
                     }
                 }
             }

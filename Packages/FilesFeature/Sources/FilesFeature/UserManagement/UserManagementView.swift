@@ -170,7 +170,7 @@ struct LabeledField<Content: View>: View {
             DSFieldLabel(title, uppercased: isUppercased)
             content
             if let error {
-                Text(error).type(.body3(.semibold), style: .error)
+                DSNote(error, kind: .error)
             }
         }
     }

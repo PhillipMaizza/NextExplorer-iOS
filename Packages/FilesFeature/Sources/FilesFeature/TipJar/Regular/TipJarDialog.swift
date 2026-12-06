@@ -103,27 +103,10 @@ struct TipJarDialog: View {
 private struct TipLoadFailure: View {
     let message: String
     let onRetry: () -> Void
-    @Environment(\.macInsetFill) private var fill
 
     var body: some View {
-        HStack(spacing: .space12) {
-            IconKit.errorFill
-                .iconFrame(.iconSmall)
-                .foregroundStyle(Color.negative)
-                .accessibilityHidden(true)
-            Text(message)
-                .type(.body3(.regular))
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            Button(L10n.Common.retry, action: onRetry)
-                .buttonStyle(.macDS(.outline, size: .small))
-        }
-        .padding(.space12)
-        .background(
-            RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                .fill(fill)
-        )
-        .accessibilityElement(children: .contain)
+        DSNote(message, kind: .error, actionTitle: L10n.Common.retry, action: onRetry)
+            .accessibilityElement(children: .contain)
     }
 }
 

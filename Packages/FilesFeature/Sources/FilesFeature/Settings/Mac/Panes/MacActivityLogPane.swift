@@ -56,8 +56,7 @@ struct MacActivityLogPane: View {
                     .disabled(!store.draft.isEnabled)
             }
             if !store.isRetentionValid {
-                FormRow(L10n.ActivityLog.retentionInvalid) { EmptyView() }
-                    .foregroundStyle(Color.negativeText)
+                DSNote(L10n.ActivityLog.retentionInvalid, kind: .error)
             }
         }
         .disabled(store.isSavingSettings)

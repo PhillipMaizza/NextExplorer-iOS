@@ -137,7 +137,7 @@ struct InspectorVersionsSection: View {
                 Text(L10n.FileInfo.versionsNone).type(.body3(.regular), style: .secondary)
             }
             if let errorMessage = model.errorMessage {
-                Text(errorMessage).type(.body3(.regular), style: .error)
+                DSNote(errorMessage, kind: .error)
             } else if let statusMessage = model.statusMessage {
                 Text(statusMessage).type(.body3(.regular), style: .secondary)
             }

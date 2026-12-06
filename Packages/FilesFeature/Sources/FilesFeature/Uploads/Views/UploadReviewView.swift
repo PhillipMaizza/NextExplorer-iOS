@@ -12,7 +12,6 @@ private enum Constants {
     static let cellVerticalPadding: CGFloat = .space16
     static let cellHorizontalPadding: CGFloat = .space16
     static let rowSpacing: CGFloat = .space12
-    static let rowTextSpacing: CGFloat = .space2
     static let horizontalPadding: CGFloat = .space24
     static let verticalPadding: CGFloat = .space24
     static let enabledOpacity: Double = 1
@@ -183,15 +182,7 @@ struct UploadReviewView: View {
                 .padding(.vertical, .space4)
             }
             if store.isShowingStagingFailure {
-                HStack(spacing: Constants.rowTextSpacing * 2) {
-                    IconKit.warning
-                        .resizable()
-                        .scaledToFit()
-                        .foregroundStyle(Color.negative)
-                        .frame(width: .iconXSmall, height: .iconXSmall)
-                    Text(L10n.Uploads.stagingFailed)
-                        .type(.body3(.semibold), style: .error)
-                }
+                DSNote(L10n.Uploads.stagingFailed, kind: .error)
             }
         }
         .padding(.top, .space8)

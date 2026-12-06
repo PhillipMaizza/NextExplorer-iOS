@@ -193,6 +193,7 @@ public enum IconKit {
     /// The Settings Storage category; `size` is the same drive glyph meaning a file's size.
     public static let storage = Image(systemName: "internaldrive")
     public static let serverRack = Image(systemName: "server.rack")
+    public static let chat = Image(systemName: "bubble.left")
     public static let globe = Image(systemName: "globe")
     public static let accessRules = Image(systemName: "lock.shield")
 }

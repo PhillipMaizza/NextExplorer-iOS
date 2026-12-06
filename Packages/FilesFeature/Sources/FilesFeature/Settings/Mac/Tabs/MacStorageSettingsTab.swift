@@ -176,11 +176,7 @@ struct MacStorageSettingsTab: View {
                 .padding(.vertical, .space12)
             }
             if case let .failed(message) = progress.phase {
-                FormRow {
-                    Text(message).foregroundStyle(Color.negativeText)
-                } control: {
-                    EmptyView()
-                }
+                DSNote(message, kind: .error)
             }
             if !progress.isActive, store.offlineSize > 0 {
                 FormRow {

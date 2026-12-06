@@ -136,7 +136,7 @@ struct ServerDetailsView: View {
             DSFieldLabel(title, uppercased: false)
             content()
             if let error {
-                Text(error).type(.body3(.semibold), style: .error)
+                DSNote(error, kind: .error)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -14,7 +14,7 @@
             Text(text)
                 .type(.caption(.semibold))
                 .monospacedDigit()
-                .foregroundStyle(isHighlighted ? Color.accentText : Color.macChromeSecondary)
+                .foregroundStyle(isHighlighted ? Color.accent : Color.macChromeSecondary)
                 .padding(.horizontal, .space8)
                 .padding(.vertical, .space2)
                 .background(

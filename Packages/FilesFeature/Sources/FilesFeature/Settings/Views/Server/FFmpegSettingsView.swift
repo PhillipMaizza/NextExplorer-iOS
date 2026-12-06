@@ -38,8 +38,7 @@ struct FFmpegSettingsView: View {
                     )
                 }
                 if !store.isValid {
-                    Text(L10n.FfmpegSettings.invalid)
-                        .type(.body3(.regular), style: .error)
+                    DSNote(L10n.FfmpegSettings.invalid, kind: .error)
                 }
                 Text(L10n.FfmpegSettings.defaultHelp)
                     .type(.body3(.regular), style: .tertiary)

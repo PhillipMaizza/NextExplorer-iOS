@@ -148,7 +148,7 @@ struct VersionedFilesView: View {
     private func detail(_ file: VersionedFile) -> some View {
         Divider()
         if let message = store.detailErrors[file.id] {
-            Text(message).type(.body3(.regular), style: .error)
+            DSNote(message, kind: .error)
         } else if let detail = store.details[file.id] {
             let byID = Dictionary(detail.versions.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
             ChoiceRowList(

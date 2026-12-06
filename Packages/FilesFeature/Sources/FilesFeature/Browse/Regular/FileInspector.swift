@@ -73,7 +73,7 @@ struct FileInspector<More: View>: View {
                 InspectorQuickActions(actions: quickActions, showsMore: showsMore, more: more)
                 if let errorMessage {
                     VStack(alignment: .leading, spacing: .space8) {
-                        Text(errorMessage).type(.body3(.regular), style: .error)
+                        DSNote(errorMessage, kind: .error)
                         Button(L10n.Common.retry, action: onRetry)
                             .buttonStyle(.macDS(.secondary, size: .small))
                     }

@@ -77,7 +77,7 @@ public struct DSFieldSection<Content: View>: View {
             DSFieldLabel(title)
             content
             if let error {
-                Text(error).type(.body3(.semibold), style: .error)
+                DSNote(error, kind: .error)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -100,7 +100,7 @@ private struct MacAPITokenRow: View {
 
     private var keyTile: some View {
         RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-            .fill(Color.macTagAmberFill)
+            .fill(Color.macSegment)
             .frame(width: Metrics.tileSize, height: Metrics.tileSize)
             .overlay {
                 IconKit.keyHorizontal
@@ -108,7 +108,7 @@ private struct MacAPITokenRow: View {
                     .scaledToFit()
                     .frame(width: Metrics.tileGlyph, height: Metrics.tileGlyph)
                     .rotationEffect(.degrees(Metrics.keyAngle))
-                    .foregroundStyle(Color.macTagAmber)
+                    .foregroundStyle(Color.macChromeSecondary)
             }
             .accessibilityHidden(true)
     }

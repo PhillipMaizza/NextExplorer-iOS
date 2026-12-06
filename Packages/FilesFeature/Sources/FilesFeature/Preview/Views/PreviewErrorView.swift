@@ -34,19 +34,12 @@ struct PreviewErrorView: View {
     }
 
     private var notice: some View {
-        VStack(spacing: Constants.spacing) {
-            IconKit.warning
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(Color.negative)
-                .frame(width: .iconMedium, height: .iconMedium)
-            Text(message)
-                .type(.body1(.regular), style: .secondary)
-                .multilineTextAlignment(.center)
-            if let onRetry {
-                RetryLinkButton(action: onRetry)
-            }
-        }
+        DSNote(
+            message,
+            kind: .error,
+            actionTitle: onRetry == nil ? nil : L10n.Common.retry,
+            action: { onRetry?() }
+        )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.horizontal, .space16)
     }

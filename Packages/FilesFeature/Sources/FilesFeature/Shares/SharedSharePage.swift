@@ -106,8 +106,7 @@ struct SharedSharePage: View {
                 }
             } footer: {
                 if isByMe, let note = facts.expiredNote {
-                    Text(note)
-                        .type(.body3(.regular), style: .error)
+                    DSNote(note, kind: .error)
                 }
             }
 

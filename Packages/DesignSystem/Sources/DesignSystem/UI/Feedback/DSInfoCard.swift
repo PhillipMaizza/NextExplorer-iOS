@@ -52,7 +52,7 @@ public struct DSInfoCard: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: Metrics.iconSize, height: Metrics.iconSize)
-                .foregroundStyle(Color.accentText)
+                .foregroundStyle(Color.accent)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: .space4) {
                 Text(title).type(.body2(.semibold))

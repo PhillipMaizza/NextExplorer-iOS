@@ -191,7 +191,7 @@
             HStack(spacing: .space8) {
                 icon
                     .iconFrame(.iconSmall)
-                    .foregroundStyle(Color.accentText)
+                    .foregroundStyle(Color.accent)
                     .frame(width: Metrics.iconWidth)
                 Text(label).foregroundStyle(.secondary).fixedSize()
                 Spacer(minLength: .space16)

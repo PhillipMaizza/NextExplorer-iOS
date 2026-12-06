@@ -738,8 +738,12 @@ public enum L10n {
         public static var schemeHttpsDetail: String { tr("login.schemeHttpsDetail") }  // "Encrypted, recommended"
         public static var serverAddressLabel: String { tr("login.serverAddressLabel") }  // "Server address"
         public static var serverInfoAccessibility: String { tr("login.serverInfoAccessibility") }  // "About connecting to a server"
+        public static var serverInfoAdminBody: String { tr("login.serverInfoAdminBody") }
+        public static var serverInfoAdminTitle: String { tr("login.serverInfoAdminTitle") }  // "Someone set it up for me"
+        public static var serverInfoBack: String { tr("login.serverInfoBack") }  // "Back to sign in"
         public static var serverInfoBody: String { tr("login.serverInfoBody") }
         public static var serverInfoGuide: String { tr("login.serverInfoGuide") }  // "Open setup guide"
+        public static var serverInfoSetupTitle: String { tr("login.serverInfoSetupTitle") }  // "Set up my own"
         public static var serverInfoTitle: String { tr("login.serverInfoTitle") }  // "What is a server?"
         public static var serverQuestion: String { tr("login.serverQuestion") }  // "Where's your instance of NextExplorer?"
         public static var serverSubtitle: String { tr("login.serverSubtitle") }  // "The address you open NextExplorer at in a browser."

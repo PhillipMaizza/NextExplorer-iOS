@@ -65,7 +65,7 @@ struct InspectorSharingSection: View {
                 HStack(spacing: .space12) {
                     InspectorTile(
                         icon: IconKit.link,
-                        tint: Color.accentText,
+                        tint: Color.accent,
                         fill: Color.accent.opacity(Metrics.tileFillOpacity)
                     )
                     VStack(alignment: .leading, spacing: .space2) {

@@ -220,7 +220,7 @@ private struct MacLockAccountRow: View {
                         .scaledToFit()
                         .bold()
                         .frame(width: Constants.chipIconSize, height: Constants.chipIconSize)
-                        .foregroundStyle(Color.accentText)
+                        .foregroundStyle(Color.accent)
                         .frame(width: Constants.lockBadgeSize, height: Constants.lockBadgeSize)
                         .background(Circle().fill(Color.accent.opacity(Constants.lockBadgeFillOpacity)))
                         .accessibilityLabel(L10n.Lock.status)

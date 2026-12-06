@@ -281,8 +281,7 @@ struct PickerNewFolderDialog: View {
                 .autocorrectionDisabled()
                 .onSubmit { store.send(.newFolderConfirmed) }
                 if let problem = draft.problem {
-                    Text(problem)
-                        .type(.body3(.regular), style: .error)
+                    DSNote(problem, kind: .error)
                         .macDialogReveal()
                 }
             }

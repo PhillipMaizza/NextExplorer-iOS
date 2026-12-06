@@ -93,12 +93,12 @@ struct MacVolumeAssignSheet: View {
                         directoryRow(directory, isSelected: directory.path == selectedPath)
                     }
                     if let browseError = browsePhase.errorMessage {
-                        HStack {
-                            Text(browseError).foregroundStyle(Color.negativeText)
-                            Spacer(minLength: .zero)
-                            Button(L10n.Common.retry) { browseAttempt += 1 }
-                                .buttonStyle(.macDS(.secondary, size: .small))
-                        }
+                        DSNote(
+                            browseError,
+                            kind: .error,
+                            actionTitle: L10n.Common.retry,
+                            action: { browseAttempt += 1 }
+                        )
                         .macListRow(isSelected: false)
                         .macDialogReveal()
                     }

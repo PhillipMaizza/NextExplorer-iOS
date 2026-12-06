@@ -58,8 +58,7 @@ struct OfflineSettingsSection: View {
                 }
 
                 if case let .failed(message) = progress.phase {
-                    Text(message)
-                        .type(.body3(.regular), style: .error)
+                    DSNote(message, kind: .error)
                 }
 
                 if !progress.isActive, store.offlineSize > 0 {

@@ -116,7 +116,7 @@ public struct FormSheet<Content: View, Below: View>: View {
             .animation(DSMotion.pop, value: phase.isSuccess)
             FormSheetFields(layout: layout, content: content)
             below()
-            DSFieldError(message: errorMessage, textType: .body2(.regular))
+            DSFieldError(message: errorMessage)
             DialogButtons(
                 confirmTitle: confirmTitle,
                 isConfirmEnabled: isConfirmEnabled,
@@ -185,21 +185,14 @@ public extension FormSheet where Below == EmptyView {
 /// A field with its error underneath, for the rows of a `FormSheet`.
 public struct DSFieldError: View {
     let message: String?
-    var textType = Typography.TextType.body3(.regular)
 
     public init(message: String?) {
         self.message = message
     }
 
-    init(message: String?, textType: Typography.TextType) {
-        self.message = message
-        self.textType = textType
-    }
-
     public var body: some View {
         if let message {
-            Text(message)
-                .type(textType, style: .error)
+            DSNote(message, kind: .error)
                 .contentTransition(.opacity)
                 .animation(DSMotion.stateFade, value: message)
                 .macDialogReveal()

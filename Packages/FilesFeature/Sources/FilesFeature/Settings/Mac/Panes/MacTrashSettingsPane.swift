@@ -170,7 +170,7 @@ struct MacTrashSettingsPane: View {
         if store.totalViolations == 0 {
             Text(L10n.TrashSettings.verifyOk).type(.body3(.regular), style: .secondary)
         } else {
-            Text(L10n.TrashSettings.verifyIssues(store.totalViolations)).type(.body3(.regular), style: .error)
+            DSNote(L10n.TrashSettings.verifyIssues(store.totalViolations), kind: .error)
         }
     }
 

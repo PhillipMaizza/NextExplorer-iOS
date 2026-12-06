@@ -116,8 +116,7 @@ struct OfflineSelectionView: View {
                         .multilineTextAlignment(.trailing)
                 }
                 if isOverFreeSpace {
-                    Text(L10n.Offline.selectionInsufficientSpace)
-                        .type(.body3(.regular), style: .error)
+                    DSNote(L10n.Offline.selectionInsufficientSpace, kind: .error)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 DSButton(

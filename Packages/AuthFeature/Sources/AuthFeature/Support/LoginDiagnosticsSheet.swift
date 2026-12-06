@@ -59,7 +59,6 @@ struct LoginDiagnosticsSheet: View {
     private enum Constants {
         static let maxHeightFraction: CGFloat = 0.9
         static let macWidth: CGFloat = 440
-        static let closeSize: CGFloat = .size32
     }
 
     var body: some View {
@@ -76,23 +75,13 @@ struct LoginDiagnosticsSheet: View {
                 HStack {
                     Text(L10n.Login.diagnosticsTitle).type(.headline4)
                     Spacer(minLength: .zero)
-                    Button(action: onClose) {
-                        IconKit.close
-                            .iconFrame(.iconXSmall)
-                            .foregroundStyle(Color.macChromeSecondary)
-                            .frame(width: Constants.closeSize, height: Constants.closeSize)
-                            .background(Circle().fill(Color.macChromeButton))
-                    }
-                    .buttonStyle(.plain)
-                    .keyboardShortcut(.cancelAction)
-                    .accessibilityLabel(L10n.Common.close)
+                    DialogCloseButton(action: onClose)
                 }
                 console
                 Text(L10n.Login.diagnosticsIntro)
                     .type(.body2(.regular), style: .secondary)
-                    .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 HStack(spacing: .space8) {
                     ShareLink(item: text) {
                         Label {

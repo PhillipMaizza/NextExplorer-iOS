@@ -96,8 +96,7 @@
                         Text(DownloadProgressText.separator)
                             .type(.body3(.regular), style: .secondary)
                     }
-                    Text(failure)
-                        .type(.body3(.semibold), style: .error)
+                    DSNote(failure, kind: .error)
                 }
                 if let timeLeft = summary.timeLeft {
                     Text(DownloadProgressText.separator + timeLeft)
@@ -224,8 +223,7 @@
                         MacProgressBar(value: progress, tint: progressTint)
                             .padding(.top, .space4)
                     case let .failed(message):
-                        Text(message)
-                            .type(.body3(.semibold), style: .error)
+                        DSNote(message, kind: .error)
                             .lineLimit(2)
                             .help(message)
                     case .waiting, .done:

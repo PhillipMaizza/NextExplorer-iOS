@@ -110,7 +110,7 @@ private extension LoginServerHeading {
                     .truncationMode(.middle)
             } icon: {
                 (isWarned ? IconKit.warningFill : IconKit.accessRules)
-                    .foregroundStyle(isWarned ? Color.attention : Color.accentText)
+                    .foregroundStyle(isWarned ? Color.attention : Color.accent)
             }
             .type(.body3(.regular), style: .secondary)
             ClientCertificateExpiryWarning(summary: certificate)

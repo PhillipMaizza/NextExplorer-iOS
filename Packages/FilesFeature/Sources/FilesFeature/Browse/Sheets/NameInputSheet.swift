@@ -147,8 +147,7 @@ struct NameInputSheet: View {
                         .submitLabel(.done)
                         .onSubmit(submit)
                     if let validationError {
-                        Text(validationError)
-                            .type(.body2(.semibold), style: .error)
+                        DSNote(validationError, kind: .error)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .transition(.opacity)
                     }

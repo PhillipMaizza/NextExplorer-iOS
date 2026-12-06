@@ -50,8 +50,7 @@ extension DestinationPickerFeature.State {
                         .submitLabel(.done)
                         .onSubmit { store.send(.newFolderConfirmed) }
                         if let problem = draft.problem ?? draft.phase.errorMessage {
-                            Text(problem)
-                                .type(.body2(.semibold), style: .error)
+                            DSNote(problem, kind: .error)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .transition(.opacity)
                         }

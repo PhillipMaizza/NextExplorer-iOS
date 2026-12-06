@@ -252,10 +252,10 @@ struct MacUserDetailForm: View {
                     tone: volume.accessMode.chipTone
                 )
                 Button(L10n.Common.edit) { store.send(.editVolumeTapped(volume)) }
-                    .buttonStyle(.macDS(.secondary, size: .small))
+                    .buttonStyle(.macDS(.ghost, size: .small))
                     .accessibilityLabel(L10n.UserDetail.volumeEditAccessibility(volume.label))
                 Button(L10n.Common.remove, role: .destructive) { store.send(.removeVolumeTapped(volume)) }
-                    .buttonStyle(.macDS(.secondary, size: .small))
+                    .buttonStyle(.macDS(.destructiveText, size: .small))
                     .accessibilityLabel(L10n.UserDetail.volumeRemoveAccessibility(volume.label))
             }
         }

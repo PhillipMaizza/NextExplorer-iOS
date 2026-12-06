@@ -110,7 +110,7 @@ struct SharedItemIcon: View {
         if share.isDirectory {
             IconKit.folderFill
                 .resizable().scaledToFit()
-                .foregroundStyle(Color.accentText)
+                .foregroundStyle(Color.accent)
                 .frame(width: folderGlyphSize, height: folderGlyphSize)
         } else if let thumbnailPath {
             ThumbnailImage(

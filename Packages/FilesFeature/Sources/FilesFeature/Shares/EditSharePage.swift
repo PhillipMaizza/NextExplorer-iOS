@@ -214,7 +214,7 @@
                 DSFieldLabel(L10n.Common.password)
             } footer: {
                 if let error = store.fieldError, error == .passwordRequired {
-                    Text(error.message).type(.body3(.regular), style: .error)
+                    DSNote(error.message, kind: .error)
                 }
             }
         }

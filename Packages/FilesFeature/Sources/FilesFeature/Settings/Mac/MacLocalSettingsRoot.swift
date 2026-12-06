@@ -121,12 +121,12 @@
             case .appearance:
                 MacAppearanceSettingsTab {
                     if let lockedAccount {
-                        HStack(spacing: .space12) {
-                            DSNote(L10n.LockedSettings.note(lockedAccount.displayName), kind: .warning)
-                            Button(L10n.LockedSettings.showLockScreen, action: onShowLockScreen)
-                                .buttonStyle(.macDS(.primary, size: .small))
-                                .fixedSize()
-                        }
+                        DSNote(
+                            L10n.LockedSettings.note(lockedAccount.displayName),
+                            kind: .warning,
+                            actionTitle: L10n.LockedSettings.showLockScreen,
+                            action: onShowLockScreen
+                        )
                     }
                 }
             case .files:

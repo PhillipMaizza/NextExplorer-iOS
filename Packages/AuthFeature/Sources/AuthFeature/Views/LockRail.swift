@@ -19,7 +19,7 @@
                     .resizable()
                     .scaledToFit()
                     .frame(width: Constants.tileIconSize, height: Constants.tileIconSize)
-                    .foregroundStyle(Color.accentText)
+                    .foregroundStyle(Color.accent)
                     .frame(width: Constants.tileSize, height: Constants.tileSize)
                     .background(
                         RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)

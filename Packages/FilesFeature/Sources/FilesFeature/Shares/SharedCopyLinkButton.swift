@@ -70,7 +70,7 @@ struct SharedCopyLinkButton: View {
     private func glyph(_ image: Image, size: CGFloat) -> some View {
         image
             .resizable().scaledToFit()
-            .foregroundStyle(Color.accentText)
+            .foregroundStyle(Color.accent)
             .frame(width: size, height: size)
     }
 

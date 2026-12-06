@@ -19,11 +19,13 @@ public struct DSNote: View {
 
     private let text: String
     private let kind: Kind
+    private let action: (title: String, run: () -> Void)?
     @Environment(\.macInsetFill) private var fill
 
-    public init(_ text: String, kind: Kind) {
+    public init(_ text: String, kind: Kind, actionTitle: String? = nil, action: @escaping () -> Void = {}) {
         self.text = text
         self.kind = kind
+        self.action = actionTitle.map { ($0, action) }
     }
 
     public var body: some View {
@@ -36,13 +38,18 @@ public struct DSNote: View {
                 .type(.body3(.regular))
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
+            if let action {
+                Button(action.title, action: action.run)
+                    .buttonStyle(.macDS(.primary, size: .small))
+                    .fixedSize()
+            }
         }
         .padding(.space12)
         .background(
             RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
                 .fill(fill)
         )
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: action == nil ? .combine : .contain)
     }
 }
 
@@ -71,6 +78,15 @@ extension DSNote.Kind {
         DSNote("Add a port (e.g. :3000).", kind: .info)
     }
     .padding(.space24)
+}
+
+#Preview("Note with an action") {
+    DSNote(
+        "This account is locked. Account and server settings come back after you sign in again.",
+        kind: .warning,
+        actionTitle: "Show Lock Screen"
+    ) {}
+        .padding(.space24)
 }
 
 #Preview("Notes in a card") {
