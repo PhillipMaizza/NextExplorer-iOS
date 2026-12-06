@@ -2,7 +2,6 @@ import SwiftUI
 
 private enum Constants {
     static let inset: CGFloat = 3
-    static let gap: CGFloat = .space2
     static let pillID = "pill"
     static let pillShadowAlpha: Double = 0.18
 }
@@ -31,7 +30,7 @@ public struct SegmentedPicker<Value: Hashable>: View {
     }
 
     public var body: some View {
-        HStack(spacing: Constants.gap) {
+        HStack(spacing: .space2) {
             ForEach(options, id: \.self) { option in
                 segment(option)
             }
@@ -51,7 +50,7 @@ public struct SegmentedPicker<Value: Hashable>: View {
     private func segment(_ option: Value) -> some View {
         let isSelected = option == selection
         return Button {
-            withAnimation(DSMotion.controlMorph) { selection = option }
+            withAnimation(DSMotion.listDiff) { selection = option }
         } label: {
             Text(label(option))
                 .type(.label4)

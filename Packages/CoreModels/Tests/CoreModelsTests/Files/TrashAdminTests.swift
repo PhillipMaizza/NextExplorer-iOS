@@ -32,6 +32,14 @@ struct TrashAdminTests {
     }
 
     @Test
+    func versionsSettingsEncodeUnderTheServerKeys() throws {
+        let json = try encoded(VersionsSettings(isEnabled: false, maxPerFile: 7))
+        #expect(json["enabled"] as? Bool == false)
+        #expect(json["maxPerFile"] as? Int == 7)
+        #expect(json["isEnabled"] == nil)
+    }
+
+    @Test
     func emptySectionsTakeTheServersDefaults() throws {
         #expect(try CoreModelsFixture.emptyObject.decode(TrashSettings.self) == TrashSettings())
         #expect(try CoreModelsFixture.emptyObject.decode(VersionsSettings.self) == VersionsSettings())

@@ -54,7 +54,13 @@ struct BrowseNameCell: View {
 }
 
 private enum PreviewFixture {
-    static let folder = FileItem(name: "Projects", path: "", dateModified: .distantPast, size: 0, kind: "directory")
+    static let folder = FileItem(
+        name: "Projects",
+        path: "",
+        dateModified: .distantPast,
+        size: 0,
+        kind: FileItem.directoryKind
+    )
     static let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
     static let photo = FileItem(
         name: "beach.jpg",

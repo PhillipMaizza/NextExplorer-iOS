@@ -86,11 +86,13 @@ public struct FilePermissions: Decodable, Equatable, Sendable {
     }
 
     public var grid: [PermissionScope: Set<PermissionRight>] {
-        var result: [PermissionScope: Set<PermissionRight>] = [:]
-        for scope in PermissionScope.allCases {
-            result[scope] = Set(PermissionRight.allCases.filter { can(scope, $0) })
-        }
-        return result
+        Self.grid(bits: permissionBits)
+    }
+
+    private static func grid(bits: Int) -> [PermissionScope: Set<PermissionRight>] {
+        Dictionary(uniqueKeysWithValues: PermissionScope.allCases.map { scope in
+            (scope, Set(PermissionRight.allCases.filter { bits & ($0.bit << scope.shift) != 0 }))
+        })
     }
 
     /// The three digit octal string a grid of rights maps to, for POSTing back to `chmod`.
@@ -105,11 +107,7 @@ public struct FilePermissions: Decodable, Equatable, Sendable {
         guard text.count == 3, text.allSatisfy({ ("0" ... "7").contains($0) }), let bits = Int(text, radix: 8) else {
             return nil
         }
-        var result: [PermissionScope: Set<PermissionRight>] = [:]
-        for scope in PermissionScope.allCases {
-            result[scope] = Set(PermissionRight.allCases.filter { bits & ($0.bit << scope.shift) != 0 })
-        }
-        return result
+        return grid(bits: bits)
     }
 
     public static func symbolicString(from grid: [PermissionScope: Set<PermissionRight>]) -> String {

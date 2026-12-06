@@ -120,13 +120,9 @@ struct MacLoginSidebarFrame<Rows: View, Footer: View>: View {
 struct MacLoginFooterLinks: View {
     let store: StoreOf<LoginFormFeature>
     @Environment(\.loginFooterStyle) private var style
-    @State private var isServerInfoPresented = false
 
     var body: some View {
         links
-            .dsSheet(isPresented: $isServerInfoPresented) {
-                ServerInfoSheet(onClose: { isServerInfoPresented = false })
-            }
     }
 
     @ViewBuilder
@@ -142,7 +138,7 @@ struct MacLoginFooterLinks: View {
     @ViewBuilder
     private var rows: some View {
         MacLoginFooterLink(title: L10n.Login.serverInfoTitle, icon: IconKit.macSidebarHelp) {
-            isServerInfoPresented = true
+            store.send(.presentedChanged(.serverInfo))
         }
         .accessibilityHint(L10n.Login.serverInfoAccessibility)
         if store.isSignInLogOffered {

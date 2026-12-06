@@ -2,11 +2,9 @@
     import SwiftUI
 
     private enum Metrics {
-        static let edgeInset: CGFloat = .space32
         static let maxVisible = 3
         static let peek: CGFloat = 14
         static let shrink: CGFloat = 0.05
-        static let spreadGap: CGFloat = .space8
     }
 
     public extension View {
@@ -23,7 +21,7 @@
         var body: some View {
             if center.renderer == .pane {
                 DSNotificationStack(center: center)
-                    .padding(Metrics.edgeInset)
+                    .padding(.space32)
             }
         }
     }
@@ -46,8 +44,8 @@
                     .allowsHitTesting(false)
                 if center.renderer == .host(owner) {
                     DSNotificationStack(center: center)
-                        .padding(.trailing, Metrics.edgeInset)
-                        .padding(.bottom, Metrics.edgeInset + extraBottomInset)
+                        .padding(.trailing, .space32)
+                        .padding(.bottom, .space32 + extraBottomInset)
                 }
             }
             .onAppear { center.update(from: nil, to: message, owner: owner, surface: surface, clear: clear) }
@@ -88,7 +86,7 @@
 
         private func lift(rank: Int) -> CGFloat {
             guard disclosure.isExpanded else { return Metrics.peek * CGFloat(rank) }
-            return shown.suffix(rank).reduce(.zero) { $0 + height($1) + Metrics.spreadGap }
+            return shown.suffix(rank).reduce(.zero) { $0 + height($1) + .space8 }
         }
 
         private var stackHeight: CGFloat {

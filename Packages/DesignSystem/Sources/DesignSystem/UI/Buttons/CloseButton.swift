@@ -1,10 +1,5 @@
 import SwiftUI
 
-private enum Constants {
-    static let iconSize: CGFloat = .iconXSmall
-    static let padding: CGFloat = .space8
-}
-
 extension View {
     /// Grows a small control's tappable area to the 44pt touch minimum without changing its layout
     /// size or how it draws: the hit region is padded out and the layout padding taken back. The Mac
@@ -80,8 +75,8 @@ public struct DSCloseButton: View {
             IconKit.close
                 .resizable()
                 .foregroundStyle(Color.primaryDS)
-                .frame(width: Constants.iconSize, height: Constants.iconSize)
-                .padding(Constants.padding)
+                .frame(width: .iconXSmall, height: .iconXSmall)
+                .padding(.space8)
                 .dsGlass(isInteractive: true, in: Circle())
                 .dsMinimumHitTarget()
         }

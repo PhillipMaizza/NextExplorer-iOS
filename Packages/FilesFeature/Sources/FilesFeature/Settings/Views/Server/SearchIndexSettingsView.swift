@@ -107,7 +107,7 @@ struct SearchIndexSettingsView: View {
     NavigationStack {
         SearchIndexSettingsView(store: Store(initialState: {
             var state = SearchIndexSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .failed("The server could not be reached.")
+            state.phase = .failed(ServerSettingsPreview.errorMessage)
             return state
         }()) { SearchIndexSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in throw FilesClientError.offline }

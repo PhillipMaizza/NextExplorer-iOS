@@ -9,7 +9,6 @@ import SwiftUI
 /// iOS only. The Mac acknowledges a click natively (table selection, hover), so there these do
 /// nothing beyond what the content already does.
 private enum Constants {
-    static let flashOpacity: Double = .opacityWash
     static let holdDuration: Duration = .milliseconds(90)
 }
 
@@ -58,7 +57,7 @@ private struct TapFlashHighlight: ViewModifier {
     func body(content: Content) -> some View {
         content.overlay {
             RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                .fill(Color.accent.opacity(Constants.flashOpacity))
+                .fill(Color.accent.opacity(.opacityWash))
                 .opacity(isFlashing ? 1 : 0)
                 .allowsHitTesting(false)
         }
@@ -105,7 +104,7 @@ public struct DSFlashingListRow<Content: View>: View {
                 .listRowBackground(
                     ZStack {
                         Color.backgroundSecondary
-                        Color.accent.opacity(Constants.flashOpacity).opacity(isFlashing ? 1 : 0)
+                        Color.accent.opacity(.opacityWash).opacity(isFlashing ? 1 : 0)
                     }
                 )
         #else

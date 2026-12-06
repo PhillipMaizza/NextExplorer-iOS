@@ -33,9 +33,9 @@ public struct DeleteImpact: Decodable, Equatable, Sendable {
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
-            isEnabled = try container.decodeIfPresent(Bool.self, forKey: .enabled) ?? false
+            isEnabled = try container.value(.enabled, false)
             retentionDays = try container.decodeIfPresent(Int.self, forKey: .retentionDays)
-            items = try container.decodeIfPresent([Disposition].self, forKey: .items) ?? []
+            items = try container.value(.items, [])
         }
 
         public var trashCount: Int {
@@ -81,7 +81,7 @@ public struct DeleteImpact: Decodable, Equatable, Sendable {
             path = try container.decode(String.self, forKey: .path)
             isTrashBound = try container.decodeIfPresent(String.self, forKey: .disposition) == "trash"
             reason = try container.decodeIfPresent(String.self, forKey: .reason).map(TrashRefusal.init(serverValue:))
-            shareCount = try container.decodeIfPresent(Int.self, forKey: .shareCount) ?? 0
+            shareCount = try container.value(.shareCount, 0)
         }
     }
 }
@@ -117,7 +117,7 @@ public struct DeleteOutcome: Decodable, Equatable, Sendable {
     /// An older server answers `{ success: true }` with no items: everything was deleted.
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        items = try container.decodeIfPresent([Entry].self, forKey: .items) ?? []
+        items = try container.value(.items, [])
     }
 
     /// The answers for items still on disk. Every other item asked for is gone.

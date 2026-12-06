@@ -1,0 +1,82 @@
+import ComposableArchitecture
+import CoreModels
+import FilesClient
+@testable import FilesFeature
+import FolderPickerFeature
+import Foundation
+import Localization
+import Testing
+import TestUtils
+
+extension BrowseMoveAndUploadReviewTests {
+    @Test("Cancelling a review that is still preparing closes it with nothing to discard")
+    func cancellingTheUploadReviewSheetClosesIt() async {
+        var state = makeState()
+        state.uploadReview = UploadReviewFeature.State(
+            serverURL: BrowseTestSupport.serverURL, startingDestination: TestFolder.documents, preparingCount: 1
+        )
+        let store = BrowseFixtures.store(state)
+
+        await store.send(.uploadReview(.presented(.delegate(.cancelled)))) {
+            $0.uploadReview = nil
+        }
+    }
+
+    @Test("Cancelling a review discards the files staging already copied")
+    func cancellingTheUploadReviewSheetDiscardsTheStagedFiles() async {
+        var state = makeState()
+        let files = [picked(TestFile.aPhoto, id: UUID(0)), picked(TestFile.bText, id: UUID(1))]
+        state.uploadReview = UploadReviewFeature.State(
+            serverURL: BrowseTestSupport.serverURL,
+            files: files,
+            startingDestination: TestFolder.documents
+        )
+        let discarded = LockIsolated<[[URL]]>([])
+        let store = BrowseFixtures.store(state) {
+            $0.uploadStaging.discard = { urls in discarded.withValue { $0.append(urls) } }
+        }
+
+        await store.send(.uploadReview(.presented(.delegate(.cancelled)))) {
+            $0.uploadReview = nil
+        }
+        await store.finish()
+        #expect(discarded.value == [[URL(fileURLWithPath: "/tmp/a.jpg"), URL(fileURLWithPath: "/tmp/b.txt")]])
+    }
+
+    #if os(iOS)
+        @Test("Beginning an upload opens the review sheet and stages every file into it")
+        func beginningUploadOpensTheReviewSheetAndStartsStaging() async {
+            let urls = [URL(fileURLWithPath: "/tmp/a.jpg"), URL(fileURLWithPath: "/tmp/b.jpg")]
+            let first = picked(TestFile.aPhoto, id: UUID(0))
+            let second = picked(TestFile.bPhoto, id: UUID(1))
+            let store = BrowseFixtures.store(makeState()) {
+                $0.uploadStaging.stageDocuments = { _ in
+                    AsyncStream<PickedFile> { continuation in
+                        continuation.yield(first)
+                        continuation.yield(second)
+                        continuation.finish()
+                    }
+                }
+            }
+
+            await store.send(.beginUpload(.documents(urls))) {
+                $0.uploadReview = UploadReviewFeature.State(
+                    serverURL: BrowseTestSupport.serverURL,
+                    startingDestination: TestFolder.documents
+                )
+            }
+            await store.receive(\.uploadReview.presented.stage) {
+                $0.uploadReview?.preparingCount = 2
+            }
+            await store.receive(\.uploadReview.presented.filePrepared) {
+                $0.uploadReview?.files.append(first)
+                $0.uploadReview?.preparingCount = 1
+            }
+            await store.receive(\.uploadReview.presented.filePrepared) {
+                $0.uploadReview?.files.append(second)
+                $0.uploadReview?.preparingCount = 0
+            }
+            await store.receive(\.uploadReview.presented.stagingBatchFinished)
+        }
+    #endif
+}

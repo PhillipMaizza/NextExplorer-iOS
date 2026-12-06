@@ -3,7 +3,6 @@ import SwiftUI
 private enum Metrics {
     static let phoneTextWidth: CGFloat = 400
     static let tileIconRatio: CGFloat = 0.4375
-    static let tileTint: Double = .opacityWash
     static let bulletIconBaselineDrop: CGFloat = 5
 }
 
@@ -104,7 +103,7 @@ public struct EmptyGuideTile: View {
             .foregroundStyle(tone.glyph)
             .frame(width: size, height: size)
             .background(
-                tone.fill.opacity(Metrics.tileTint),
+                tone.fill.opacity(.opacityWash),
                 in: RoundedRectangle(cornerRadius: size * .tileCornerRatio, style: .continuous)
             )
             .accessibilityHidden(true)

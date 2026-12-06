@@ -293,7 +293,7 @@ private func versionsPreview(
 }
 
 #Preview("Failed") {
-    versionsPreview(page: nil, phase: .failed("The server could not be reached."))
+    versionsPreview(page: nil, phase: .failed(ServerSettingsPreview.errorMessage))
 }
 
 extension View {

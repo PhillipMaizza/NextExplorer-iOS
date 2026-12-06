@@ -1,7 +1,6 @@
 import SwiftUI
 
 private enum Metrics {
-    static let headerTop: CGFloat = .space32
     static let crumbGlyph: CGFloat = 10
     static let shadowRadius: CGFloat = 1.5
     static let shadowOffset: CGFloat = 1
@@ -74,7 +73,7 @@ public struct PaneHeader<Tools: View>: View {
                 .layoutPriority(1)
         }
         .padding(.horizontal, inset)
-        .padding(.top, Metrics.headerTop)
+        .padding(.top, .space32)
         .padding(.bottom, bottom)
     }
 }

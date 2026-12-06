@@ -3,7 +3,6 @@ import SwiftUI
 private enum Constants {
     static let sweepDuration: Double = 1.5
     static let bandWidthFraction: CGFloat = 0.7
-    static let ghostOpacity: Double = .opacityDim
     static let shineOpacity: Double = 0.75
 }
 
@@ -23,7 +22,7 @@ private struct ShimmerModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .opacity(Constants.ghostOpacity)
+            .opacity(.opacityDim)
             .overlay {
                 if !reduceMotion {
                     GeometryReader { proxy in

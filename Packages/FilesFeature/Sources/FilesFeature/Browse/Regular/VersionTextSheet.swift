@@ -16,7 +16,7 @@ struct VersionTextSheet: View {
     var body: some View {
         VStack(spacing: 0) {
             Text(preview.title)
-                .font(.headline)
+                .type(.subtitle1, style: .primaryOnSurface)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(Metrics.padding)
@@ -31,8 +31,7 @@ struct VersionTextSheet: View {
             if preview.isTruncated {
                 Divider()
                 Text(L10n.FileInfo.versionTextTruncated)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
+                    .type(.body2(.regular), style: .secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(Metrics.padding)
             }

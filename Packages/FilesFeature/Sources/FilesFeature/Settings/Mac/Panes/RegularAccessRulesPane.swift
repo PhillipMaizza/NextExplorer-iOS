@@ -142,7 +142,7 @@ struct RegularAccessRulesPane: View {
 
 #Preview("Access rules") {
     var state = AccessRulesFeature
-        .State(serverURL: URL(string: "https://files.example.com") ?? URL(fileURLWithPath: "/"))
+        .State(serverURL: ServerSettingsPreview.serverURL)
     let rules = [
         AccessRule(id: "1", path: "Documents/Reports", isRecursive: true, permission: .readOnly),
         AccessRule(id: "2", path: "Private", isRecursive: false, permission: .hidden),
@@ -156,7 +156,7 @@ struct RegularAccessRulesPane: View {
 
 #Preview("Path outside the volumes") {
     var state = AccessRulesFeature
-        .State(serverURL: URL(string: "https://files.example.com") ?? URL(fileURLWithPath: "/"))
+        .State(serverURL: ServerSettingsPreview.serverURL)
     let rule = AccessRule(id: "1", path: "../Reports", isRecursive: true, permission: .readOnly)
     state.loaded = []
     state.drafts = [rule]

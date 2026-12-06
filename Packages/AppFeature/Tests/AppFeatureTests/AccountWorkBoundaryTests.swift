@@ -15,6 +15,28 @@ extension AppSuites {
         private let credentialsB = AppFixtures.credentials(AppFixtures.serverB, TestUser.bob)
         private let recorder = WipeRecorder()
 
+        private func installWorkBoundary(
+            _ deps: inout DependencyValues,
+            trash: AsyncGate,
+            confirmation: AsyncGate,
+            accountList: AsyncGate
+        ) {
+            deps.filesClient.fetchTrash = { _ in
+                try await trash.wait()
+                return TrashListing(isEnabled: true, retentionDays: 30, items: [])
+            }
+            deps.authClient.me = { _ in
+                try await confirmation.wait()
+                return AppFixtures.userB
+            }
+            deps.authClient.listSessions = { [credentialsB] in
+                try? await accountList.wait()
+                return [credentialsB]
+            }
+            deps.authClient.listSessionsOrThrow = { [] }
+            deps.authClient.activeAccountID = { AppFixtures.accountB }
+        }
+
         @Test("A request the left account started never answers into the account switched to, nor its branding")
         func leftAccountAnswerNeverReachesTheNewAccount() async {
             let trash = AsyncGate()
@@ -26,22 +48,9 @@ extension AppSuites {
                 ))
             ) {
                 AppFeature()
-            } withDependencies: { [credentialsB] in
+            } withDependencies: {
                 recorder.install(into: &$0)
-                $0.filesClient.fetchTrash = { _ in
-                    try await trash.wait()
-                    return TrashListing(isEnabled: true, retentionDays: 30, items: [])
-                }
-                $0.authClient.me = { _ in
-                    try await confirmation.wait()
-                    return AppFixtures.userB
-                }
-                $0.authClient.listSessions = { [credentialsB] in
-                    try? await accountList.wait()
-                    return [credentialsB]
-                }
-                $0.authClient.listSessionsOrThrow = { [] }
-                $0.authClient.activeAccountID = { AppFixtures.accountB }
+                installWorkBoundary(&$0, trash: trash, confirmation: confirmation, accountList: accountList)
             }
 
             @Shared(.inMemory(Branding.sharedKey)) var branding = Branding()

@@ -32,9 +32,11 @@ extension FilesService {
         theme: OfficeEditorTheme
     ) async throws -> OfficeLaunch {
         let url = serverURL.appendingPathComponent(APIPath.onlyOfficeConfig)
-        var request = Self.makeRequest(url: url, method: .post)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(OfficeConfigBody(path: path, mode: mode, theme: theme))
+        let request = try Self.jsonRequest(
+            url: url,
+            method: .post,
+            body: OfficeConfigBody(path: path, mode: mode, theme: theme)
+        )
         let (data, response) = try await performSend(request)
         try Self.validateReportingMessage(data, response)
         return try Self.officeLaunch(from: data)
@@ -100,9 +102,7 @@ extension FilesService {
 
     private func postOffice(_ route: String, serverURL: URL, body: some Encodable) async throws {
         let url = serverURL.appendingPathComponent(route)
-        var request = Self.makeRequest(url: url, method: .post)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(body)
+        let request = try Self.jsonRequest(url: url, method: .post, body: body)
         let (data, response) = try await performSend(request)
         try Self.validateReportingMessage(data, response)
     }

@@ -76,9 +76,7 @@ extension FilesService {
                 url = Self.trashItemURL(serverURL, id: itemID, component: component)
                 body = RestoreBody(ids: nil, paths: paths, destination: destination, shares: shares)
             }
-            var request = Self.makeRequest(url: url, method: .post, isMutation: true)
-            request.setJSONContentType()
-            request.httpBody = try Self.encode(body)
+            let request = try Self.jsonRequest(url: url, method: .post, isMutation: true, body: body)
             let result = destination == nil
                 ? try await sendReportingMessage(request, decoding: TrashActionResult.self)
                 : try await sendStreamedOperation(request, decoding: TrashActionResult.self, onProgress: onProgress)

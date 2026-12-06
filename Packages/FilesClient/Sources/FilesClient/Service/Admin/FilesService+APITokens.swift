@@ -34,9 +34,7 @@ extension FilesService {
 
     func renameAPIToken(serverURL: URL, id: String, name: String) async throws -> APIToken {
         let url = serverURL.appendingPathComponent(APIPath.apiTokens).appendingPathComponent(id)
-        var request = Self.makeRequest(url: url, method: .patch)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(NameBody(name: name))
+        let request = try Self.jsonRequest(url: url, method: .patch, body: NameBody(name: name))
         return try await decodeAccountResponse(sendAccountRequest(request), as: APITokenEnvelope.self).token
     }
 

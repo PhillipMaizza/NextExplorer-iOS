@@ -2,10 +2,6 @@ import CoreModels
 import SwiftUI
 
 private enum Constants {
-    static let contentSpacing: CGFloat = .space16
-    static let contentPadding: CGFloat = .space24
-    static let buttonSpacing: CGFloat = .space12
-    static let messageLineSpacing: CGFloat = .space4
     static let titleLineLimit = 2
 }
 
@@ -98,7 +94,7 @@ public struct DSAlertSheet: View {
 
     public var body: some View {
         DSDynamicHeightSheet {
-            VStack(alignment: .leading, spacing: Constants.contentSpacing) {
+            VStack(alignment: .leading, spacing: .space16) {
                 DSSheetHeader(
                     icon: icon.image,
                     tint: role.headerTint,
@@ -112,11 +108,11 @@ public struct DSAlertSheet: View {
                 prompt
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, Constants.contentPadding)
-            .padding(.vertical, Constants.contentPadding)
+            .padding(.horizontal, .space24)
+            .padding(.vertical, .space24)
         } footer: {
             DSSheetFooter {
-                VStack(spacing: Constants.buttonSpacing) {
+                VStack(spacing: .space12) {
                     DSButton(confirmTitle, style: role.confirmStyle, isLoading: isConfirmLoading, action: onConfirm)
                         .accessibilityIdentifier(AccessibilityIdentifiers.Alert.confirm)
                         // As a system alert: Return takes the safe default, never a destructive action.
@@ -141,7 +137,7 @@ public struct DSAlertSheet: View {
 
     /// The title and message read as one, first, the way VoiceOver opens a system alert.
     private var prompt: some View {
-        VStack(alignment: .leading, spacing: Constants.contentSpacing) {
+        VStack(alignment: .leading, spacing: .space16) {
             Text(title)
                 .type(.headline3)
                 .foregroundColor(role.headerTint)
@@ -150,7 +146,7 @@ public struct DSAlertSheet: View {
             if let message {
                 Text(message)
                     .type(.body2(.regular), style: .secondary)
-                    .lineSpacing(Constants.messageLineSpacing)
+                    .lineSpacing(.space4)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }

@@ -78,11 +78,11 @@ extension FileInfoSheet where Footer == EmptyView {
     Color.clear
         .sheet(isPresented: .constant(true)) {
             FileInfoSheet(
-                item: FileItem(name: "Photos", path: "", dateModified: Date(), size: 0, kind: "directory"),
+                item: FileItem(name: "Photos", path: "", dateModified: Date(), size: 0, kind: FileItem.directoryKind),
                 metadata: FileMetadata(
                     path: "Photos",
                     name: "Photos",
-                    kind: "directory",
+                    kind: FileItem.directoryKind,
                     size: 4_096,
                     dateModified: Date(),
                     dateCreated: Date().addingTimeInterval(-86_400 * 30),
@@ -103,11 +103,11 @@ extension FileInfoSheet where Footer == EmptyView {
     Color.clear
         .sheet(isPresented: .constant(true)) {
             FileInfoSheet(
-                item: FileItem(name: "Media", path: "", dateModified: Date(), size: 0, kind: "directory"),
+                item: FileItem(name: "Media", path: "", dateModified: Date(), size: 0, kind: FileItem.directoryKind),
                 metadata: FileMetadata(
                     path: "Media",
                     name: "Media",
-                    kind: "directory",
+                    kind: FileItem.directoryKind,
                     size: 4_096,
                     dateModified: Date(),
                     dateCreated: Date().addingTimeInterval(-86_400 * 120),
@@ -129,9 +129,9 @@ extension FileInfoSheet where Footer == EmptyView {
     Color.clear
         .sheet(isPresented: .constant(true)) {
             FileInfoSheet(
-                item: FileItem(name: "Projects", path: "", dateModified: Date(), size: 0, kind: "directory"),
+                item: FileItem(name: "Projects", path: "", dateModified: Date(), size: 0, kind: FileItem.directoryKind),
                 metadata: FileMetadata(
-                    path: "Projects", name: "Projects", kind: "directory", size: 4_096,
+                    path: "Projects", name: "Projects", kind: FileItem.directoryKind, size: 4_096,
                     dateModified: Date(), dateCreated: Date(),
                     directory: FileMetadata.DirectorySummary(
                         totalSize: 78_000_000_000,
@@ -156,9 +156,9 @@ extension FileInfoSheet where Footer == EmptyView {
     Color.clear
         .sheet(isPresented: .constant(true)) {
             FileInfoSheet(
-                item: FileItem(name: "Backups", path: "", dateModified: Date(), size: 0, kind: "directory"),
+                item: FileItem(name: "Backups", path: "", dateModified: Date(), size: 0, kind: FileItem.directoryKind),
                 metadata: FileMetadata(
-                    path: "Backups", name: "Backups", kind: "directory", size: 4_096,
+                    path: "Backups", name: "Backups", kind: FileItem.directoryKind, size: 4_096,
                     dateModified: Date(), dateCreated: Date(),
                     directory: FileMetadata.DirectorySummary(
                         totalSize: 94_000_000_000,

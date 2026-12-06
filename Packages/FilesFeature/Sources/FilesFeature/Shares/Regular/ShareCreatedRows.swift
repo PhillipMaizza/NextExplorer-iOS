@@ -78,7 +78,7 @@ struct ShareAudienceRow: View {
 
     private var toggle: some View {
         Button {
-            withAnimation(DSMotion.controlMorph) { disclosure.toggle() }
+            withAnimation(DSMotion.listDiff) { disclosure.toggle() }
         } label: {
             HStack(spacing: .space4) {
                 if hiddenCount > 0 {

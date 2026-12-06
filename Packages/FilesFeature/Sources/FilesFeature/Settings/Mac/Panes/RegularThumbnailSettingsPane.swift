@@ -85,7 +85,7 @@ struct RegularThumbnailSettingsPane: View {
 
 #Preview("Thumbnails") {
     var state = ThumbnailSettingsFeature
-        .State(serverURL: URL(string: "https://files.example.com") ?? URL(fileURLWithPath: "/"))
+        .State(serverURL: ServerSettingsPreview.serverURL)
     state.loaded = ThumbnailSettings()
     state.draft = ThumbnailSettings()
     state.phase = .loaded

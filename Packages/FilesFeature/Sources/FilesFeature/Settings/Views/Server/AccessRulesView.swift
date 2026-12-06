@@ -133,7 +133,7 @@ private extension AccessRulesFeature.State {
         loaded: Bool = true,
         error: String? = nil
     ) -> Self {
-        var state = AccessRulesFeature.State(serverURL: URL(string: "https://files.example.com")!)
+        var state = AccessRulesFeature.State(serverURL: ServerSettingsPreview.serverURL)
         if loaded {
             state.loaded = rules
         }

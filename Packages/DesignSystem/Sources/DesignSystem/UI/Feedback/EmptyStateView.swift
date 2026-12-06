@@ -54,19 +54,16 @@ public struct EmptyStateView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var phase = EntrancePhase.entering
 
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
+
     public var body: some View {
         #if os(macOS)
-            ContentUnavailableView {
-                Label { Text(message) } icon: { icon }
-            } actions: {
-                if let retry {
-                    Button(L10n.Common.retry, action: retry)
-                        .buttonStyle(.macDS(.primary, size: .small))
-                }
-            }
+            guide
         #else
-            if let retry {
-                failedGuide(retry)
+            if isRegularLayout {
+                guide
             } else {
                 phoneBody
             }
@@ -77,18 +74,20 @@ public struct EmptyStateView: View {
         reduceMotion ? .settled : phase
     }
 
-    private func failedGuide(_ retry: @escaping () -> Void) -> some View {
+    private var guide: some View {
         let parts = Self.headlineAndDetail(message)
         return EmptyGuide(title: parts.headline) {
-            EmptyGuideTile(icon: icon, tone: .negative)
+            EmptyGuideTile(icon: icon, tone: retry == nil ? .accent : .negative)
         } detail: {
             if let detail = parts.detail {
                 Text(detail)
                     .type(.body1(.regular), style: .secondary)
             }
-            Button(L10n.Common.retry, action: retry)
-                .buttonStyle(.macDS(.primary))
-                .padding(.top, .space16)
+            if let retry {
+                Button(L10n.Common.retry, action: retry)
+                    .buttonStyle(.macDS(.primary))
+                    .padding(.top, .space16)
+            }
         }
     }
 

@@ -1,0 +1,206 @@
+import CoreModels
+import Foundation
+import Keychain
+import NetworkClient
+
+struct LiveAuth: Sendable {
+    let localAuthService: LocalAuthService
+    let cookieStore: SessionCookieStore
+
+    private let cookieQueue = DispatchQueue(label: "com.phillipmaizza.nextexplorer.session-cookies", qos: .default)
+
+    private func onCookieQueue<T: Sendable>(_ work: @escaping @Sendable () -> T) async -> T {
+        await withCheckedContinuation { continuation in
+            cookieQueue.async(qos: .default, flags: .enforceQoS) {
+                continuation.resume(returning: work())
+            }
+        }
+    }
+
+    private func onCookieQueue<T: Sendable>(_ work: @escaping @Sendable () throws -> T) async throws -> T {
+        try await withCheckedThrowingContinuation { continuation in
+            cookieQueue.async(qos: .default, flags: .enforceQoS) {
+                continuation.resume(with: Result { try work() })
+            }
+        }
+    }
+
+    private func keychainErrors<T>(_ work: () throws -> T) throws -> T {
+        do {
+            return try work()
+        } catch {
+            throw AuthClientError.keychain(String(describing: error))
+        }
+    }
+
+    private func captureAndPersist(
+        _ signedIn: LocalAuthService.SignedIn,
+        serverURL: URL,
+        authMode: AuthMode,
+        cookieName: String
+    ) async throws {
+        let username = signedIn.user.username
+        let email = signedIn.user.email
+        let displayName = signedIn.user.displayName
+        let sessionCookies = signedIn.sessionCookies
+        try await onCookieQueue {
+            cookieStore.adopt(sessionCookies, serverURL: serverURL)
+            guard let credentials = cookieStore.capture(
+                serverURL: serverURL,
+                authMode: authMode,
+                cookieName: cookieName,
+                username: username,
+                email: email,
+                displayName: displayName
+            ) else {
+                throw AuthClientError.sessionCookieMissing
+            }
+            try keychainErrors { try cookieStore.persist(credentials) }
+        }
+    }
+
+    private func signIn(_ signedIn: LocalAuthService.SignedIn, serverURL: URL) async throws -> User {
+        try await captureAndPersist(
+            signedIn,
+            serverURL: serverURL,
+            authMode: .local,
+            cookieName: AuthClientConfiguration.CookieName.local
+        )
+        return signedIn.user
+    }
+
+    func login(_ serverURL: URL, _ identifier: String, _ password: String) async throws -> User {
+        let signedIn = try await localAuthService.login(
+            serverURL: serverURL,
+            identifier: identifier,
+            password: password
+        )
+        return try await signIn(signedIn, serverURL: serverURL)
+    }
+
+    func loginTOTP(_ serverURL: URL, _ code: String) async throws -> User {
+        let signedIn = try await localAuthService.loginTOTP(serverURL: serverURL, code: code)
+        return try await signIn(signedIn, serverURL: serverURL)
+    }
+
+    func loginOIDC(_ serverURL: URL, _ browserSession: OIDCBrowserSession) async throws -> User {
+        let pkce = try PKCE.generate()
+        var components = URLComponents(
+            url: serverURL.appendingPathComponent(AuthPath.oidcMobileLogin),
+            resolvingAgainstBaseURL: false
+        )
+        components?.queryItems = [
+            URLQueryItem(name: OIDCCallback.QueryKey.codeChallenge, value: pkce.challenge),
+            URLQueryItem(name: OIDCCallback.QueryKey.codeChallengeMethod, value: OIDCCallback.challengeMethod),
+        ]
+        guard let authURL = components?.url else {
+            throw AuthClientError.oidcFailed("could not build authorization URL")
+        }
+
+        let authenticator = await OIDCWebAuthenticator()
+        let callbackURL = try await authenticator.authenticate(
+            url: authURL,
+            callbackURLScheme: AuthClientConfiguration.oidcCallbackScheme,
+            browserSession: browserSession
+        )
+
+        let code = try OIDCCallback.code(from: callbackURL)
+
+        let signedIn = try await localAuthService.exchangeOIDC(
+            serverURL: serverURL,
+            code: code,
+            codeVerifier: pkce.verifier
+        )
+        try await captureAndPersist(
+            signedIn,
+            serverURL: serverURL,
+            authMode: .oidc,
+            cookieName: AuthClientConfiguration.CookieName.local
+        )
+        return signedIn.user
+    }
+
+    func restoreSession() async -> SessionCredentials? {
+        await onCookieQueue {
+            guard let credentials = cookieStore.activeCredentials() else { return nil }
+            cookieStore.install(credentials)
+            return credentials
+        }
+    }
+
+    func loadSession() async throws -> SessionCredentials? {
+        try await onCookieQueue {
+            let stored: StoredSessions
+            do {
+                stored = try cookieStore.loadStoredOrThrow()
+            } catch {
+                throw AuthClientError.keychain(String(describing: error))
+            }
+            guard let credentials = stored.active else { return nil }
+            cookieStore.install(credentials)
+            return credentials
+        }
+    }
+
+    func listSessions() async -> [SessionCredentials] {
+        await onCookieQueue { cookieStore.allSessions() }
+    }
+
+    func listSessionsOrThrow() async throws -> [SessionCredentials] {
+        try await onCookieQueue {
+            do {
+                return try cookieStore.loadStoredOrThrow().sessions
+            } catch {
+                throw AuthClientError.keychain(String(describing: error))
+            }
+        }
+    }
+
+    func activeAccountID() async -> String? {
+        await onCookieQueue { cookieStore.activeCredentials()?.accountID }
+    }
+
+    func switchAccount(_ accountID: String) async throws -> SessionCredentials? {
+        try await onCookieQueue { try keychainErrors { try cookieStore.setActive(id: accountID) } }
+    }
+
+    func removeAccount(_ accountID: String) async throws -> SessionCredentials? {
+        let removed = await onCookieQueue {
+            cookieStore.allSessions().first(where: { $0.accountID == accountID })
+        }
+        if let removed {
+            try? await localAuthService.logout(serverURL: removed.serverBaseURL, credentials: removed)
+        }
+        return try await onCookieQueue { try keychainErrors { try cookieStore.remove(id: accountID) } }
+    }
+
+    func clearActiveSession() async throws -> SessionCredentials? {
+        try await onCookieQueue { try keychainErrors { try cookieStore.clearActive() } }
+    }
+
+    func clearAllSessions() async {
+        await onCookieQueue { cookieStore.clearAll() }
+    }
+
+    func lockSessions(
+        _ shouldLock: @escaping @Sendable (SessionCredentials) -> Bool
+    ) async throws -> [SessionCredentials] {
+        try await onCookieQueue { try keychainErrors { try cookieStore.lock(where: shouldLock) } }
+    }
+
+    func setRequireSignIn(_ accountID: String, _ requireSignIn: RequireSignIn?) async throws {
+        try await onCookieQueue {
+            try keychainErrors { try cookieStore.setRequireSignIn(requireSignIn, id: accountID) }
+        }
+    }
+
+    func setProfile(_ accountID: String, _ displayName: String?, _ isAdmin: Bool) async throws {
+        try await onCookieQueue {
+            try keychainErrors { try cookieStore.setProfile(
+                displayName: displayName,
+                isAdmin: isAdmin,
+                id: accountID
+            ) }
+        }
+    }
+}

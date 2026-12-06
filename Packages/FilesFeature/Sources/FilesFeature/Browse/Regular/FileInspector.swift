@@ -78,32 +78,7 @@ struct FileInspector<More: View>: View {
                             .buttonStyle(.macDS(.secondary, size: .small))
                     }
                 } else if let metadata {
-                    details(metadata)
-                    if let shares {
-                        InspectorSharingSection(shares: shares, serverURL: serverURL, onShare: onShare)
-                    }
-                    if let versions, let history = versions.history(for: item),
-                       history.isEnabled || !history.versions.isEmpty
-                    {
-                        InspectorVersionsSection(
-                            model: versions,
-                            history: history,
-                            current: item,
-                            canSaveCopy: canSaveVersionCopy
-                        ) {
-                            withAnimation(DSMotion.contentReveal) {
-                                proxy.scrollTo(InspectorVersionsSection.anchor, anchor: .top)
-                            }
-                        }
-                        .id(InspectorVersionsSection.anchor)
-                    }
-                    if let permissions {
-                        InspectorPermissionsSection(
-                            permissions: permissions,
-                            isDirectory: item.isDirectory,
-                            onEdit: onEditPermissions
-                        )
-                    }
+                    loadedSections(metadata, proxy)
                 } else {
                     RegularSpinner().frame(maxWidth: .infinity)
                 }
@@ -120,6 +95,36 @@ struct FileInspector<More: View>: View {
             let loaded = try? await filesClient.fetchPermissions(serverURL, item.id)
             guard !Task.isCancelled else { return }
             permissions = loaded
+        }
+    }
+
+    @ViewBuilder
+    private func loadedSections(_ metadata: FileMetadata, _ proxy: ScrollViewProxy) -> some View {
+        details(metadata)
+        if let shares {
+            InspectorSharingSection(shares: shares, serverURL: serverURL, onShare: onShare)
+        }
+        if let versions, let history = versions.history(for: item),
+           history.isEnabled || !history.versions.isEmpty
+        {
+            InspectorVersionsSection(
+                model: versions,
+                history: history,
+                current: item,
+                canSaveCopy: canSaveVersionCopy
+            ) {
+                withAnimation(DSMotion.contentReveal) {
+                    proxy.scrollTo(InspectorVersionsSection.anchor, anchor: .top)
+                }
+            }
+            .id(InspectorVersionsSection.anchor)
+        }
+        if let permissions {
+            InspectorPermissionsSection(
+                permissions: permissions,
+                isDirectory: item.isDirectory,
+                onEdit: onEditPermissions
+            )
         }
     }
 
@@ -194,30 +199,8 @@ struct FileInspector<More: View>: View {
     @ViewBuilder
     private func details(_ metadata: FileMetadata) -> some View {
         InspectorGroup {
-            if let directory = metadata.directory {
-                InspectorRow(
-                    L10n.FileInfo.rowContains,
-                    FolderContentSummary.text(folders: directory.dirCount, files: directory.fileCount)
-                        ?? L10n.Shared.itemCount(Int64(0))
-                )
-                InspectorRow(L10n.FileInfo.rowSize, Self.bytes(directory.totalSize))
-            } else {
-                InspectorRow(L10n.FileInfo.rowKind, item.kindTitle)
-                InspectorRow(L10n.FileInfo.rowSize, Self.bytes(metadata.size))
-            }
-            if let duration {
-                InspectorRow(L10n.FileInfo.rowDuration, duration)
-            }
-            if let dimensions {
-                InspectorRow(L10n.FileInfo.rowDimensions, dimensions)
-            }
-            InspectorRow(L10n.FileInfo.rowWhere, location, icon: IconKit.folderFill)
-            if let title = searchHit?.matchKind?.title {
-                InspectorRow(L10n.FileInfo.rowMatched, title)
-            }
-            if searchHit?.matchLine != nil, let line = searchHit?.matchLineNumber {
-                InspectorRow(L10n.FileInfo.rowLine, line.formatted())
-            }
+            infoRows(metadata)
+            matchRows
             InspectorRow(L10n.FileInfo.rowModified, date(metadata.dateModified))
             InspectorRow(L10n.FileInfo.rowCreated, date(metadata.dateCreated))
         }
@@ -227,38 +210,78 @@ struct FileInspector<More: View>: View {
         if let image = metadata.image, image.cameraModel != nil || image.lensModel != nil
             || image.software != nil || image.dateTaken != nil || image.gps != nil
         {
-            InspectorGroup {
-                if let model = image.cameraModel {
-                    InspectorRow(
-                        L10n.FileInfo.rowCamera,
-                        [image.cameraMake, model].compactMap(\.self).joined(separator: " ")
-                    )
-                }
-                if let lensModel = image.lensModel {
-                    InspectorRow(L10n.FileInfo.rowLens, lensModel)
-                }
-                if let software = image.software {
-                    InspectorRow(L10n.FileInfo.rowSoftware, software)
-                }
-                if let dateTaken = image.dateTaken {
-                    InspectorRow(L10n.FileInfo.rowDateTaken, date(dateTaken))
-                }
-                if let gps = image.gps {
-                    InspectorRow(L10n.FileInfo.rowLocation, String(format: "%.4f, %.4f", gps.lat, gps.lon))
-                }
-            }
+            imageGroup(image)
         }
         if let usage, usage.isMeaningful {
-            VStack(alignment: .leading, spacing: .space8) {
-                InspectorSectionHeader(title: L10n.FileInfo.sectionServerDisk)
-                VStack(alignment: .leading, spacing: .space8) {
-                    RegularProgressBar(value: usage.fraction)
-                    Text(L10n.FileInfo.diskFreeOf(Self.bytes(usage.free), Self.bytes(usage.capacity)))
-                        .type(.body3(.regular), style: .secondary)
-                }
-                .padding(.space16)
-                .macGroupedRows()
+            usageSection(usage)
+        }
+    }
+
+    @ViewBuilder
+    private func infoRows(_ metadata: FileMetadata) -> some View {
+        if let directory = metadata.directory {
+            InspectorRow(
+                L10n.FileInfo.rowContains,
+                FolderContentSummary.text(folders: directory.dirCount, files: directory.fileCount)
+                    ?? L10n.Shared.itemCount(Int64(0))
+            )
+            InspectorRow(L10n.FileInfo.rowSize, Self.bytes(directory.totalSize))
+        } else {
+            InspectorRow(L10n.FileInfo.rowKind, item.kindTitle)
+            InspectorRow(L10n.FileInfo.rowSize, Self.bytes(metadata.size))
+        }
+        if let duration {
+            InspectorRow(L10n.FileInfo.rowDuration, duration)
+        }
+        if let dimensions {
+            InspectorRow(L10n.FileInfo.rowDimensions, dimensions)
+        }
+        InspectorRow(L10n.FileInfo.rowWhere, location, icon: IconKit.folderFill)
+    }
+
+    @ViewBuilder
+    private var matchRows: some View {
+        if let title = searchHit?.matchKind?.title {
+            InspectorRow(L10n.FileInfo.rowMatched, title)
+        }
+        if searchHit?.matchLine != nil, let line = searchHit?.matchLineNumber {
+            InspectorRow(L10n.FileInfo.rowLine, line.formatted())
+        }
+    }
+
+    private func imageGroup(_ image: FileMetadata.ImageMetadata) -> some View {
+        InspectorGroup {
+            if let model = image.cameraModel {
+                InspectorRow(
+                    L10n.FileInfo.rowCamera,
+                    [image.cameraMake, model].compactMap(\.self).joined(separator: " ")
+                )
             }
+            if let lensModel = image.lensModel {
+                InspectorRow(L10n.FileInfo.rowLens, lensModel)
+            }
+            if let software = image.software {
+                InspectorRow(L10n.FileInfo.rowSoftware, software)
+            }
+            if let dateTaken = image.dateTaken {
+                InspectorRow(L10n.FileInfo.rowDateTaken, date(dateTaken))
+            }
+            if let gps = image.gps {
+                InspectorRow(L10n.FileInfo.rowLocation, String(format: "%.4f, %.4f", gps.lat, gps.lon))
+            }
+        }
+    }
+
+    private func usageSection(_ usage: StorageUsage) -> some View {
+        VStack(alignment: .leading, spacing: .space8) {
+            InspectorSectionHeader(title: L10n.FileInfo.sectionServerDisk)
+            VStack(alignment: .leading, spacing: .space8) {
+                RegularProgressBar(value: usage.fraction)
+                Text(L10n.FileInfo.diskFreeOf(Self.bytes(usage.free), Self.bytes(usage.capacity)))
+                    .type(.body3(.regular), style: .secondary)
+            }
+            .padding(.space16)
+            .macGroupedRows()
         }
     }
 
@@ -298,7 +321,7 @@ private struct PermissionsLoad: Hashable {
 
 #Preview("Error") {
     FileInspector(
-        item: FileItem(name: "Photos", path: "", dateModified: Date(), size: 0, kind: "directory"),
+        item: FileItem(name: "Photos", path: "", dateModified: Date(), size: 0, kind: FileItem.directoryKind),
         metadata: nil, usage: nil, errorMessage: "Couldn't reach the server.",
         serverURL: URL(fileURLWithPath: "/"), onEditPermissions: {}, onClose: {}, more: { EmptyView() }
     )

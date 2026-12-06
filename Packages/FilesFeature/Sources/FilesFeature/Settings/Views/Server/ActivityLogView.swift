@@ -261,7 +261,7 @@ private func activityPreview(
 }
 
 #Preview("Failed") {
-    activityPreview(events: [], nextBefore: nil, phase: .failed("The server could not be reached."))
+    activityPreview(events: [], nextBefore: nil, phase: .failed(ServerSettingsPreview.errorMessage))
 }
 
 #Preview("Not an admin") {

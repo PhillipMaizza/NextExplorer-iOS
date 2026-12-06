@@ -1,10 +1,8 @@
 import SwiftUI
 
 private enum Constants {
-    static let cellHeight: CGFloat = .size32
     static let daysInWeek = 7
     static let shownWeeks = 6
-    static let navigationSize: CGFloat = .size24
 }
 
 public struct MonthCalendar: View {
@@ -62,7 +60,7 @@ public struct MonthCalendar: View {
         } label: {
             icon
                 .foregroundStyle(Color.secondaryDS)
-                .frame(width: Constants.navigationSize, height: Constants.navigationSize)
+                .frame(width: .size24, height: .size24)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -81,7 +79,7 @@ public struct MonthCalendar: View {
                 .foregroundStyle(isSelected
                     ? Color.onAccent
                     : isInMonth && isAllowed ? Color.primaryDS : Color.tertiaryDS)
-                    .frame(maxWidth: .infinity, minHeight: Constants.cellHeight)
+                    .frame(maxWidth: .infinity, minHeight: .size32)
                     .background(
                         RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
                             .fill(isSelected ? Color.accent : Color.clear)

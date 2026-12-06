@@ -23,24 +23,15 @@ public struct UploadSettings: Equatable, Sendable, Codable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case chunkedEnabled, chunkedAutoFallback, chunkSizeBytes
+        case isChunkedEnabled = "chunkedEnabled", isChunkedAutoFallback = "chunkedAutoFallback", chunkSizeBytes
     }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let defaults = UploadSettings()
-        isChunkedEnabled = try container.decodeIfPresent(Bool.self, forKey: .chunkedEnabled)
-            ?? defaults.isChunkedEnabled
-        isChunkedAutoFallback = try container.decodeIfPresent(Bool.self, forKey: .chunkedAutoFallback)
-            ?? defaults.isChunkedAutoFallback
-        chunkSizeBytes = try container.decodeIfPresent(Int.self, forKey: .chunkSizeBytes) ?? defaults.chunkSizeBytes
-    }
-
-    public func encode(to encoder: Encoder) throws {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(isChunkedEnabled, forKey: .chunkedEnabled)
-        try container.encode(isChunkedAutoFallback, forKey: .chunkedAutoFallback)
-        try container.encode(chunkSizeBytes, forKey: .chunkSizeBytes)
+        isChunkedEnabled = try container.value(.isChunkedEnabled, defaults.isChunkedEnabled)
+        isChunkedAutoFallback = try container.value(.isChunkedAutoFallback, defaults.isChunkedAutoFallback)
+        chunkSizeBytes = try container.value(.chunkSizeBytes, defaults.chunkSizeBytes)
     }
 
     /// The chunk size in whole MiB, kept within `1...maxMiB` the way the web page does.
@@ -67,8 +58,8 @@ public struct FFmpegSettings: Equatable, Sendable, Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        ffmpegPath = try container.decodeIfPresent(String.self, forKey: .ffmpegPath) ?? ""
-        ffprobePath = try container.decodeIfPresent(String.self, forKey: .ffprobePath) ?? ""
+        ffmpegPath = try container.value(.ffmpegPath, "")
+        ffprobePath = try container.value(.ffprobePath, "")
     }
 
     /// The server only accepts absolute paths; an empty field is allowed and clears the override.
@@ -117,8 +108,8 @@ public struct ExcludedPaths: Equatable, Sendable, Decodable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        paths = try container.decodeIfPresent([String].self, forKey: .excludedPaths) ?? []
-        environmentPaths = try container.decodeIfPresent([String].self, forKey: .environmentExcludedPaths) ?? []
+        paths = try container.value(.excludedPaths, [])
+        environmentPaths = try container.value(.environmentExcludedPaths, [])
     }
 
     public static func normalized(_ rawPath: String) -> String? {
@@ -150,7 +141,7 @@ public struct SearchIndexSettings: Equatable, Sendable, Decodable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        isEnabled = try container.decodeIfPresent(Bool.self, forKey: .enabled) ?? false
+        isEnabled = try container.value(.enabled, false)
         excluded = try ExcludedPaths(from: decoder)
     }
 }

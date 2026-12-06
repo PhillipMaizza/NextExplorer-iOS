@@ -93,6 +93,12 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         #expect(store.state.users[id: created.id]?.hasLocalPassword == true)
     }
 
+    struct PasswordCase: Sendable {
+        let password: String
+        let error: String?
+        let isSubmitEnabled: Bool
+    }
+
     struct CreateCase: Sendable {
         let email: String
         let password: String
@@ -237,12 +243,17 @@ struct UserManagementCreationTests: UserManagementTestSupport {
     @Test(
         "The password sheet needs six characters",
         arguments: [
-            ("", nil, false),
-            ("12345", L10n.UserManagement.errorPasswordTooShort(6), false),
-            (TestAccount.totpCode, nil, true),
-        ] as [(String, String?, Bool)]
+            PasswordCase(password: "", error: nil, isSubmitEnabled: false),
+            PasswordCase(
+                password: "12345", error: L10n.UserManagement.errorPasswordTooShort(6), isSubmitEnabled: false
+            ),
+            PasswordCase(password: TestAccount.totpCode, error: nil, isSubmitEnabled: true),
+        ]
     )
-    func passwordSheetValidation(password: String, error: String?, isSubmitEnabled: Bool) {
+    func passwordSheetValidation(_ testCase: PasswordCase) {
+        let password = testCase.password
+        let error = testCase.error
+        let isSubmitEnabled = testCase.isSubmitEnabled
         let sheet = UserManagementFeature.PasswordSheetState(
             userID: "2",
             userLabel: "User 2",

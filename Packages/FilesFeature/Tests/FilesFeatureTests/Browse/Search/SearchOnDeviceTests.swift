@@ -11,30 +11,36 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct SearchOnDeviceTests {
-    private enum Constants {
+    enum Constants {
         static let noMatchTerm = "zzzzzz"
         static let plan = "vacation-plan.pdf"
         static let lookalike = "DocsArchive"
         static let keptCopy = URL(fileURLWithPath: "/tmp/kept.jpg")
     }
 
-    private let photo = BrowseFixtures.file(TestFile.vacationPhoto, in: TestFolder.docs)
-    private let trips = BrowseFixtures.folder(TestFolder.trips, in: TestFolder.docs)
-    private let plan = BrowseFixtures.file(Constants.plan, in: TestPath.docsTrips)
+    struct Entry {
+        let id: String
+        let isDirectory: Bool
+        let hasCopy: Bool
+    }
 
-    private var photoHit: SearchResultItem {
+    let photo = BrowseFixtures.file(TestFile.vacationPhoto, in: TestFolder.docs)
+    let trips = BrowseFixtures.folder(TestFolder.trips, in: TestFolder.docs)
+    let plan = BrowseFixtures.file(Constants.plan, in: TestPath.docsTrips)
+
+    var photoHit: SearchResultItem {
         SearchResultItem(name: TestFile.vacationPhoto, path: TestFolder.docs, kind: SearchResultItem.fileKind)
     }
 
-    private var tripsHit: SearchResultItem {
+    var tripsHit: SearchResultItem {
         SearchResultItem(name: TestFolder.trips, path: TestFolder.docs, kind: SearchResultItem.directoryKind)
     }
 
-    private var planHit: SearchResultItem {
+    var planHit: SearchResultItem {
         SearchResultItem(name: Constants.plan, path: TestPath.docsTrips, kind: SearchResultItem.fileKind)
     }
 
-    private let docsFavorite = Favorite(
+    let docsFavorite = Favorite(
         id: "1",
         path: TestFolder.docs,
         label: nil,
@@ -46,7 +52,7 @@ struct SearchOnDeviceTests {
     )
 
     /// `Docs/Trips` pinned, with its listing kept on the device.
-    private func pinnedTrips() -> OfflineFileStore {
+    func pinnedTrips() -> OfflineFileStore {
         let offline = OfflineFileStore.inMemory()
         offline.setPinnedRoots([OfflinePinnedRoot(path: TestPath.docsTrips, isDirectory: true)])
         offline.saveListing(CachedDirectory(
@@ -58,7 +64,7 @@ struct SearchOnDeviceTests {
         return offline
     }
 
-    private func docsState() -> BrowseFeature.State {
+    func docsState() -> BrowseFeature.State {
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs, items: [photo, trips])
         state.phase = .loaded
         return state
@@ -104,13 +110,13 @@ struct SearchOnDeviceTests {
 
     @Test("A pinned item, anything below a pinned folder and a file with a kept copy are on the device")
     func whatCountsAsOnTheDevice() {
-        let entries: [(id: String, isDirectory: Bool, hasCopy: Bool)] = [
-            (TestPath.docsTrips, true, false),
-            ("\(TestPath.docsTrips)/\(Constants.plan)", false, false),
-            ("\(TestFolder.docs)/\(TestFile.vacationPhoto)", false, true),
-            ("\(Constants.lookalike)/\(Constants.plan)", false, false),
-            ("\(TestPath.docsTrips)Old", true, false),
-            (TestFolder.photos, true, true),
+        let entries = [
+            Entry(id: TestPath.docsTrips, isDirectory: true, hasCopy: false),
+            Entry(id: "\(TestPath.docsTrips)/\(Constants.plan)", isDirectory: false, hasCopy: false),
+            Entry(id: "\(TestFolder.docs)/\(TestFile.vacationPhoto)", isDirectory: false, hasCopy: true),
+            Entry(id: "\(Constants.lookalike)/\(Constants.plan)", isDirectory: false, hasCopy: false),
+            Entry(id: "\(TestPath.docsTrips)Old", isDirectory: true, hasCopy: false),
+            Entry(id: TestFolder.photos, isDirectory: true, hasCopy: true),
         ]
 
         let result = OfflineAvailability.classify(
@@ -288,130 +294,5 @@ struct SearchOnDeviceTests {
 
         #expect(store.state.searchResultSections.onDevice == [planHit])
         #expect(store.state.searchResultSections.remote == [photoHit])
-    }
-
-    @Test("Favorites search without a connection answers from what the device saved and kept")
-    func favoritesSearchOfflineAnswersFromTheDevice() async {
-        let clock = TestClock()
-        let cache = DirectoryCacheStore.inMemory()
-        cache.write(
-            serverURL: BrowseTestSupport.serverURL,
-            path: TestFolder.docs,
-            result: BrowseResult(
-                items: [photo, trips],
-                access: BrowseTestSupport.readOnlyAccess,
-                path: TestFolder.docs
-            ),
-            etag: nil,
-            fetchedAt: MockDate.date
-        )
-        var state = FavoritesFeature.State(serverURL: BrowseTestSupport.serverURL)
-        state.favorites = [docsFavorite]
-        let store = TestStore(initialState: state) {
-            FavoritesFeature()
-        } withDependencies: {
-            $0.continuousClock = clock
-            $0.directoryCacheStore = cache
-            $0.offlineFileStore = pinnedTrips()
-            $0.filesClient.search = { _, _, _, _ in throw FilesClientError.offline }
-        }
-
-        await store.send(.searchQueryChanged(TestSearch.term)) {
-            $0.searchQuery = TestSearch.term
-            $0.searchPhase = .loading
-        }
-        await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.fileSearchResponse) {
-            $0.fileSearchResults = [photoHit, planHit]
-            $0.searchPhase = .loaded
-        }
-        await store.send(.computeSearchOnDevice)
-        await store.receive(\.searchOnDeviceComputed) {
-            $0.searchOnDeviceIDs = [planHit.id]
-        }
-    }
-
-    @Test("Favorites search without a connection and nothing saved still says it is offline")
-    func favoritesSearchOfflineWithNothingSaved() async {
-        let clock = TestClock()
-        var state = FavoritesFeature.State(serverURL: BrowseTestSupport.serverURL)
-        state.favorites = [docsFavorite]
-        let store = TestStore(initialState: state) {
-            FavoritesFeature()
-        } withDependencies: {
-            $0.continuousClock = clock
-            $0.directoryCacheStore = DirectoryCacheStore.inMemory()
-            $0.offlineFileStore = .inMemory()
-            $0.filesClient.search = { _, _, _, _ in throw FilesClientError.offline }
-        }
-
-        await store.send(.searchQueryChanged(TestSearch.term)) {
-            $0.searchQuery = TestSearch.term
-            $0.searchPhase = .loading
-        }
-        await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.fileSearchResponse) {
-            $0.searchPhase = .failure(.offline)
-        }
-    }
-
-    @Test("Favorites search without a connection over saved data that matches nothing answers with no results")
-    func favoritesSearchOfflineWithSavedDataButNoMatch() async {
-        let clock = TestClock()
-        let cache = DirectoryCacheStore.inMemory()
-        cache.write(
-            serverURL: BrowseTestSupport.serverURL,
-            path: TestFolder.docs,
-            result: BrowseResult(items: [photo], access: BrowseTestSupport.readOnlyAccess, path: TestFolder.docs),
-            etag: nil,
-            fetchedAt: MockDate.date
-        )
-        var state = FavoritesFeature.State(serverURL: BrowseTestSupport.serverURL)
-        state.favorites = [docsFavorite]
-        let store = TestStore(initialState: state) {
-            FavoritesFeature()
-        } withDependencies: {
-            $0.continuousClock = clock
-            $0.directoryCacheStore = cache
-            $0.offlineFileStore = .inMemory()
-            $0.filesClient.search = { _, _, _, _ in throw FilesClientError.offline }
-        }
-
-        await store.send(.searchQueryChanged(Constants.noMatchTerm)) {
-            $0.searchQuery = Constants.noMatchTerm
-            $0.searchPhase = .loading
-        }
-        await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.fileSearchResponse) {
-            $0.fileSearchResults = []
-            $0.searchPhase = .loaded
-        }
-    }
-
-    @Test("A change in what is kept offline finds the on device results again")
-    func favoritesRecomputesOnDeviceWhenAvailabilityChanges() async {
-        var state = FavoritesFeature.State(serverURL: BrowseTestSupport.serverURL)
-        state.searchQuery = TestSearch.term
-        state.fileSearchResults = [photoHit, planHit]
-        let store = TestStore(initialState: state) {
-            FavoritesFeature()
-        } withDependencies: {
-            $0.offlineFileStore = pinnedTrips()
-        }
-
-        await store.send(.offlineAvailabilityChanged)
-        await store.receive(\.computeSearchOnDevice)
-        await store.receive(\.searchOnDeviceComputed) {
-            $0.searchOnDeviceIDs = [planHit.id]
-        }
-    }
-
-    @Test("Without search results a change in what is kept offline starts no lookup")
-    func favoritesWithoutResultsStartsNoLookup() async {
-        let store = TestStore(initialState: FavoritesFeature.State(serverURL: BrowseTestSupport.serverURL)) {
-            FavoritesFeature()
-        }
-
-        await store.send(.offlineAvailabilityChanged)
     }
 }

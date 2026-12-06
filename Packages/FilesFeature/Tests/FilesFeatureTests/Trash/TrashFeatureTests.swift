@@ -11,21 +11,21 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct TrashFeatureTests {
-    private enum Constants {
+    enum Constants {
         static let retentionDays = 30
         static let destination = "Files/Restored"
     }
 
-    private let report = TrashItem(id: "t1", name: TestFile.report, openPath: "personal/Reports", shareCount: 2)
-    private let photos = TrashItem(id: "t2", name: TestFolder.photos, isDirectory: true, openPath: TestFolder.media)
-    private let notes = TrashItem(id: "t3", name: TestFile.notes)
-    private let gone = TrashItem(id: "t4", name: "gone.txt", isAvailable: false)
+    let report = TrashItem(id: "t1", name: TestFile.report, openPath: "personal/Reports", shareCount: 2)
+    let photos = TrashItem(id: "t2", name: TestFolder.photos, isDirectory: true, openPath: TestFolder.media)
+    let notes = TrashItem(id: "t3", name: TestFile.notes)
+    let gone = TrashItem(id: "t4", name: "gone.txt", isAvailable: false)
 
-    private nonisolated static func listing(_ items: [TrashItem], isEnabled: Bool = true) -> TrashListing {
+    nonisolated static func listing(_ items: [TrashItem], isEnabled: Bool = true) -> TrashListing {
         TrashListing(isEnabled: isEnabled, retentionDays: Constants.retentionDays, items: items)
     }
 
-    private func loadedState(_ items: [TrashItem]) -> TrashFeature.State {
+    func loadedState(_ items: [TrashItem]) -> TrashFeature.State {
         var state = TrashFeature.State(serverURL: TestHost.serverURL)
         state.phase = .loaded
         state.items = IdentifiedArray(uniqueElements: items)
@@ -33,7 +33,7 @@ struct TrashFeatureTests {
         return state
     }
 
-    private func store(
+    func store(
         _ state: TrashFeature.State? = nil,
         configure: (inout DependencyValues) -> Void = { _ in }
     ) -> TestStoreOf<TrashFeature> {
@@ -298,138 +298,7 @@ struct TrashFeatureTests {
 
     // MARK: Delete for good
 
-    @Test("Delete Permanently asks, then purges and counts failures")
-    func purge() async {
-        let store = store(loadedState([report, notes])) {
-            $0.filesClient.purgeTrash = { _, ids, forget in
-                #expect(ids == ["t1", "t3"])
-                #expect(!forget)
-                return TrashActionResult(items: [
-                    .init(key: "t1", status: .purged, name: TestFile.report),
-                    .init(key: "t3", status: .busy, name: TestFile.notes),
-                ])
-            }
-            $0.filesClient.fetchTrash = { _ in Self.listing([notes]) }
-        }
-
-        await store.send(.deletePermanentlyTapped([report, notes])) {
-            $0.confirmation = .purge(ids: ["t1", "t3"], forget: false)
-            $0.confirmPhase = .confirming
-        }
-        await store.send(.confirmationConfirmed) { $0.confirmPhase = .running }
-        await store.receive(\.purgeResponse.success) {
-            $0.confirmPhase = .idle
-            $0.confirmation = nil
-            $0.notice = TrashNotice(
-                text: L10n.Trash.deletedPermanently(1) + "\n" + L10n.Trash.notDeleted(1) + " " + L10n.Trash.failureBusy,
-                isFailure: false,
-                sequence: 1
-            )
-        }
-        await store.receive(\.loadResponse.success) { $0.items = [notes] }
-    }
-
-    @Test("Forget sends the administrator's forget flag")
-    func forget() async {
-        let store = store(loadedState([gone])) {
-            $0.filesClient.purgeTrash = { _, _, forget in
-                #expect(forget)
-                return TrashActionResult(items: [.init(key: "t4", status: .forgotten, name: "gone.txt")])
-            }
-            $0.filesClient.fetchTrash = { _ in Self.listing([]) }
-        }
-
-        await store.send(.forgetTapped(gone)) {
-            $0.confirmation = .purge(ids: ["t4"], forget: true)
-            $0.confirmPhase = .confirming
-        }
-        await store.send(.confirmationConfirmed) { $0.confirmPhase = .running }
-        await store.receive(\.purgeResponse.success) {
-            $0.confirmPhase = .idle
-            $0.confirmation = nil
-            $0.notice = TrashNotice(text: L10n.Trash.deletedPermanently(1), isFailure: false, sequence: 1)
-        }
-        await store.receive(\.loadResponse.success) { $0.items = [] }
-    }
-
-    @Test("Empty Trash asks, empties, and says what stayed behind")
-    func empty() async {
-        let store = store(loadedState([report, notes])) {
-            $0.filesClient.emptyTrash = { _ in TrashEmptySummary(purged: 1, unavailable: 1) }
-            $0.filesClient.fetchTrash = { _ in Self.listing([]) }
-        }
-
-        await store.send(.emptyTrashTapped) {
-            $0.confirmation = .empty
-            $0.confirmPhase = .confirming
-        }
-        await store.send(.emptyTrashTapped)
-        await store.send(.confirmationConfirmed) { $0.confirmPhase = .running }
-        await store.receive(\.emptyResponse.success) {
-            $0.confirmPhase = .idle
-            $0.confirmation = nil
-            $0.notice = TrashNotice(
-                text: L10n.Trash.emptied(1) + "\n" + L10n.Trash.leftBehind(1),
-                isFailure: false,
-                sequence: 1
-            )
-        }
-        await store.receive(\.loadResponse.success) { $0.items = [] }
-    }
-
-    @Test("Cancelling the confirmation runs nothing")
-    func confirmationDismissed() async {
-        let store = store(loadedState([report]))
-
-        await store.send(.deletePermanentlyTapped([report])) {
-            $0.confirmation = .purge(ids: ["t1"], forget: false)
-            $0.confirmPhase = .confirming
-        }
-        await store.send(.confirmationDismissed) {
-            $0.confirmation = nil
-            $0.confirmPhase = .idle
-        }
-    }
-
     // MARK: Selection
 
-    @Test("Select mode toggles items, picks all, and a tap selects instead of opening")
-    func selection() async {
-        let store = store(loadedState([report, photos]))
-
-        await store.send(.selectModeToggled) { $0.isSelecting = true }
-        await store.send(.itemTapped(photos))
-        await store.receive(\.selectionToggled) { $0.selectedIDs = ["t2"] }
-        await store.send(.selectAllTapped) { $0.selectedIDs = ["t1", "t2"] }
-        await store.send(.selectAllTapped) { $0.selectedIDs = [] }
-        await store.send(.selectModeToggled) { $0.isSelecting = false }
-    }
-
     // MARK: Whole folder
-
-    @Test("Restoring a whole folder closes it and the list carries its result and Undo")
-    func wholeFolderResultMovesToTheList() async {
-        let restored = FileItem(
-            name: TestFolder.photos,
-            path: TestFolder.media,
-            dateModified: .distantPast,
-            size: 0,
-            kind: ""
-        )
-        let notice = TrashNotice(text: L10n.Trash.restored(1), isFailure: false, isUndoable: true, sequence: 1)
-        var state = loadedState([photos])
-        var folder = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: photos)
-        folder.restore.notice = notice
-        folder.restore.undoable = [restored]
-        state.folder = folder
-        let store = store(state) { $0.filesClient.fetchTrash = { _ in Self.listing([]) } }
-
-        await store.send(.folder(.presented(.delegate(.restored(isWholeFolder: true))))) {
-            $0.folder = nil
-            $0.restore.undoable = [restored]
-            $0.restore.notice = notice
-        }
-        await store.receive(.delegate(.restored))
-        await store.receive(\.loadResponse.success) { $0.items = [] }
-    }
 }

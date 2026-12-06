@@ -38,7 +38,7 @@ public struct VersionedZone: Equatable, Sendable, Decodable, Identifiable, Hasha
         id = try container.decode(String.self, forKey: .id)
         let rawKind = try container.decodeIfPresent(String.self, forKey: .kind)
         kind = rawKind.flatMap(TrashZone.Kind.init(rawValue:)) ?? .volume
-        name = try container.decodeIfPresent(String.self, forKey: .name) ?? ""
+        name = try container.value(.name, "")
     }
 }
 
@@ -87,14 +87,14 @@ public struct VersionedFile: Equatable, Sendable, Decodable, Identifiable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decode(String.self, forKey: .id)
-        relativePath = try container.decodeIfPresent(String.self, forKey: .relativePath) ?? ""
-        name = try container.decodeIfPresent(String.self, forKey: .name) ?? relativePath
-        folder = try container.decodeIfPresent(String.self, forKey: .folder) ?? ""
+        relativePath = try container.value(.relativePath, "")
+        name = try container.value(.name, relativePath)
+        folder = try container.value(.folder, "")
         path = try container.decodeIfPresent(String.self, forKey: .path)
         let rawState = try container.decodeIfPresent(String.self, forKey: .state)
         state = rawState.flatMap(VersionedFileState.init(rawValue:)) ?? .live
-        versions = try container.decodeIfPresent(Int.self, forKey: .versions) ?? 0
-        bytes = try container.decodeIfPresent(Int.self, forKey: .bytes) ?? 0
+        versions = try container.value(.versions, 0)
+        bytes = try container.value(.bytes, 0)
         newest = try container.decodeIfPresent(String.self, forKey: .newest)
         zone = try container.decodeIfPresent(VersionedZone.self, forKey: .zone)
     }
@@ -136,13 +136,13 @@ public struct VersionedFilesPage: Equatable, Sendable, Decodable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        files = try container.decodeIfPresent([VersionedFile].self, forKey: .files) ?? []
-        total = try container.decodeIfPresent(Int.self, forKey: .total) ?? files.count
-        totalBytes = try container.decodeIfPresent(Int.self, forKey: .totalBytes) ?? 0
-        totalVersions = try container.decodeIfPresent(Int.self, forKey: .totalVersions) ?? 0
-        limit = try container.decodeIfPresent(Int.self, forKey: .limit) ?? Self.defaultPageSize
-        offset = try container.decodeIfPresent(Int.self, forKey: .offset) ?? 0
-        zones = try container.decodeIfPresent([VersionedZone].self, forKey: .zones) ?? []
+        files = try container.value(.files, [])
+        total = try container.value(.total, files.count)
+        totalBytes = try container.value(.totalBytes, 0)
+        totalVersions = try container.value(.totalVersions, 0)
+        limit = try container.value(.limit, Self.defaultPageSize)
+        offset = try container.value(.offset, 0)
+        zones = try container.value(.zones, [])
     }
 
     /// The 1 based number of the first row shown, 0 when there are none.
@@ -200,8 +200,8 @@ public struct VersionedFileDetail: Equatable, Sendable, Decodable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        versions = try container.decodeIfPresent([FileVersion].self, forKey: .versions) ?? []
-        totalBytes = try container.decodeIfPresent(Int64.self, forKey: .totalBytes) ?? 0
+        versions = try container.value(.versions, [])
+        totalBytes = try container.value(.totalBytes, 0)
     }
 }
 
@@ -228,9 +228,9 @@ public struct VersionsDeletion: Equatable, Sendable, Decodable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        deleted = try container.decodeIfPresent(Int.self, forKey: .deleted) ?? 0
-        remaining = try container.decodeIfPresent(Int.self, forKey: .remaining) ?? 0
-        let items = try container.decodeIfPresent([Item].self, forKey: .items) ?? []
+        deleted = try container.value(.deleted, 0)
+        remaining = try container.value(.remaining, 0)
+        let items: [Item] = try container.value(.items, [])
         failed = items.filter { $0.status == "failed" || $0.status == "not-found" }.count
     }
 }

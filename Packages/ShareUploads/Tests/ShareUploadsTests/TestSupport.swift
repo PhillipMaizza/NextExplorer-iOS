@@ -212,7 +212,7 @@ struct Harness {
         names: [String] = [TestFile.aPhoto, TestFile.bPhoto],
         accountID: String = Harness.credentials.accountID,
         startedAt: Date = TestClock.reference
-    ) throws -> (id: String, directory: URL, manifest: Manifest) {
+    ) throws -> StartedBatch {
         let id = TestID.uuid().uuidString
         let directory = root.appendingPathComponent(id, isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -230,10 +230,16 @@ struct Harness {
             startedAt: startedAt
         )
         try manifest.save(in: directory)
-        return (id, directory, manifest)
+        return StartedBatch(id: id, directory: directory, manifest: manifest)
     }
 
     func exists(_ url: URL) -> Bool {
         FileManager.default.fileExists(atPath: url.path)
     }
+}
+
+struct StartedBatch {
+    var id: String
+    var directory: URL
+    var manifest: Manifest
 }

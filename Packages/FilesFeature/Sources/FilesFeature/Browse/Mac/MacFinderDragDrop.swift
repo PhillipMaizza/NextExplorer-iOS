@@ -163,7 +163,7 @@
     }
 
     #Preview {
-        let folder = FileItem(name: "Projects", path: "", dateModified: Date(), size: 0, kind: "directory")
+        let folder = FileItem(name: "Projects", path: "", dateModified: Date(), size: 0, kind: FileItem.directoryKind)
         let file = FileItem(name: "report.pdf", path: "", dateModified: Date(), size: 1_024, kind: "pdf")
         return List {
             Label { Text(folder.name) } icon: { IconKit.folderFill }

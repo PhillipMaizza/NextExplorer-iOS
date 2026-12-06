@@ -2,10 +2,7 @@ import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let labelSpacing: CGFloat = .space8
     static let boxHeight: CGFloat = 42
-    static let prominentBoxHeight: CGFloat = .size48
-    static let boxIconSize: CGFloat = .size16
     static let compactBoxIconSize: CGFloat = 14
     static let copiedHold: Duration = .milliseconds(1500)
     static let optionMinHeight: CGFloat = 46
@@ -24,7 +21,7 @@ public struct DialogField<Content: View>: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: Metrics.labelSpacing) {
+        VStack(alignment: .leading, spacing: .space8) {
             Text(title).type(.caption(.semibold), style: .secondary)
             content()
             if let hint {
@@ -72,8 +69,8 @@ public struct CopyBox: View {
                     .resizable()
                     .scaledToFit()
                     .frame(
-                        width: isProminent ? Metrics.boxIconSize : Metrics.compactBoxIconSize,
-                        height: isProminent ? Metrics.boxIconSize : Metrics.compactBoxIconSize
+                        width: isProminent ? .size16 : Metrics.compactBoxIconSize,
+                        height: isProminent ? .size16 : Metrics.compactBoxIconSize
                     )
                     .foregroundStyle(Color.secondaryText)
                     .accessibilityHidden(true)
@@ -90,7 +87,7 @@ public struct CopyBox: View {
         }
         .padding(.leading, isProminent ? .space16 : .space12)
         .padding(.trailing, .space8)
-        .macMinHeight(points: isProminent ? Metrics.prominentBoxHeight : Metrics.boxHeight)
+        .macMinHeight(points: isProminent ? .size48 : Metrics.boxHeight)
         .background(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous).fill(fill))
     }
 }
@@ -122,14 +119,14 @@ public struct CopyButton: View {
             } else {
                 PlatformPasteboard.copy(value)
             }
-            withAnimation(DSMotion.controlMorph) { isCopied = true }
+            withAnimation(DSMotion.listDiff) { isCopied = true }
         }
         .buttonStyle(.macDS(isCopied ? .success : .primary, size: .small))
         .fixedSize()
         .onChange(of: value) { isCopied = false }
         .task(id: isCopied) {
             guard isCopied, await (try? DSMotion.waitForStep(Metrics.copiedHold)) != nil else { return }
-            withAnimation(DSMotion.controlMorph) { isCopied = false }
+            withAnimation(DSMotion.listDiff) { isCopied = false }
         }
     }
 }

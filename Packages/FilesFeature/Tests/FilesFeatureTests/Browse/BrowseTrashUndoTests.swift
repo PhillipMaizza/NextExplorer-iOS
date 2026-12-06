@@ -19,28 +19,25 @@ struct BrowseTrashUndoTests {
     private let photo = BrowseFixtures.file(TestFile.vacationPhoto, in: TestFolder.docs)
     private let notes = BrowseFixtures.file(TestFile.aText, in: TestFolder.docs)
 
-    @Test("Undo after Move to Trash restores the item and selects it; Redo puts it back in the trash")
-    func undoRestoresAndRedoTrashesAgain() async {
-        var state = BrowseFixtures.loadedState(TestFolder.docs, items: [photo, notes])
-        state.deleteConfirmationItem = photo
-        let restored = LockIsolated<[TrashTarget]>([])
-        let deletes = LockIsolated<[Bool]>([])
-        let trashID = LockIsolated(Constants.firstTrashID)
-        let store = BrowseFixtures.store(state) {
-            $0.directoryCacheStore = .inMemory()
-            $0.filesClient.deleteItems = { _, items, permanent, _ in
-                deletes.withValue { $0.append(permanent) }
-                return DeleteOutcome(items: items.map {
-                    .init(path: $0.id, status: .trashed, trashItemID: trashID.value)
-                })
-            }
-            $0.filesClient.restoreTrash = { _, target, _, _, _ in
-                restored.withValue { $0.append(target) }
-                return TrashActionResult(items: [.init(key: Constants.firstTrashID, status: .restored)])
-            }
+    func installTrashFakes(
+        _ deps: inout DependencyValues,
+        deletes: LockIsolated<[Bool]>,
+        restored: LockIsolated<[TrashTarget]>,
+        trashID: LockIsolated<String>
+    ) {
+        deps.filesClient.deleteItems = { _, items, permanent, _ in
+            deletes.withValue { $0.append(permanent) }
+            return DeleteOutcome(items: items.map {
+                .init(path: $0.id, status: .trashed, trashItemID: trashID.value)
+            })
         }
-        let trashed = FileUndoEntry(.trashed([.init(item: photo, trashID: Constants.firstTrashID)]))
+        deps.filesClient.restoreTrash = { _, target, _, _, _ in
+            restored.withValue { $0.append(target) }
+            return TrashActionResult(items: [.init(key: Constants.firstTrashID, status: .restored)])
+        }
+    }
 
+    func confirmDelete(_ store: TestStoreOf<BrowseFeature>, trashed: FileUndoEntry) async {
         await store.send(.deleteConfirmed) {
             $0.deleteConfirmationItem = nil
             $0.isPerformingFileAction = true
@@ -51,6 +48,22 @@ struct BrowseTrashUndoTests {
             $0.trashNotice = .init(count: 1, sequence: 1)
             $0.$undoStack.withLock { $0 = [trashed] }
         }
+    }
+
+    @Test("Undo after Move to Trash restores the item and selects it; Redo puts it back in the trash")
+    func undoRestoresAndRedoTrashesAgain() async {
+        var state = BrowseFixtures.loadedState(TestFolder.docs, items: [photo, notes])
+        state.deleteConfirmationItem = photo
+        let restored = LockIsolated<[TrashTarget]>([])
+        let deletes = LockIsolated<[Bool]>([])
+        let trashID = LockIsolated(Constants.firstTrashID)
+        let store = BrowseFixtures.store(state) {
+            $0.directoryCacheStore = .inMemory()
+            installTrashFakes(&$0, deletes: deletes, restored: restored, trashID: trashID)
+        }
+        let trashed = FileUndoEntry(.trashed([.init(item: photo, trashID: Constants.firstTrashID)]))
+
+        await confirmDelete(store, trashed: trashed)
 
         await store.send(.undoTapped) {
             $0.$undoStack.withLock { $0 = [] }

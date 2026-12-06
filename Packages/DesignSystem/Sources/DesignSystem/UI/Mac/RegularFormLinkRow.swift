@@ -1,10 +1,5 @@
 import SwiftUI
 
-private enum Constants {
-    static let iconSize: CGFloat = .iconSmall
-    static let chevronSize: CGFloat = .iconXSmall
-}
-
 public struct RegularFormIconLabel: View {
     private let title: String
     private let icon: Image
@@ -19,7 +14,7 @@ public struct RegularFormIconLabel: View {
             icon
                 .resizable()
                 .scaledToFit()
-                .macSquare(Constants.iconSize)
+                .macSquare(.iconSmall)
                 .foregroundStyle(Color.primaryDS)
                 .accessibilityHidden(true)
             Text(title)
@@ -65,7 +60,7 @@ public struct RegularFormLinkRow: View {
                 destination.accessory
                     .resizable()
                     .scaledToFit()
-                    .macSquare(Constants.chevronSize)
+                    .macSquare(.iconXSmall)
                     .foregroundStyle(Color.macChromeSecondary)
                     .accessibilityHidden(true)
             }

@@ -73,6 +73,18 @@ public struct LoginFormView: View {
         .modifier(LoginHapticsModifier(errorMessage: store.errorMessage, connectionPhase: store.connectionPhase))
         .dsSheet(item: $store.scope(state: \.clientCertificate, action: \.clientCertificate)) { certificateStore in
             ClientCertificateSheet(store: certificateStore)
+                .environment(\.isRegularLayout, horizontalSizeClass == .regular)
+        }
+        .dsSheet(isPresented: Binding(
+            get: { store.presented == .serverInfo },
+            set: {
+                if !$0, store.presented == .serverInfo {
+                    store.send(.presentedChanged(nil))
+                }
+            }
+        )) {
+            ServerInfoSheet(onClose: { store.send(.presentedChanged(nil)) })
+                .environment(\.isRegularLayout, horizontalSizeClass == .regular)
         }
         .onChange(of: store.errorMessage) { _, newValue in
             guard newValue != nil else { return }
@@ -175,10 +187,7 @@ public struct LoginFormView: View {
                     displayedErrorMessage: displayedErrorMessage,
                     presentation: presentation
                 )
-                .transition(.asymmetric(
-                    insertion: .move(edge: .leading).combined(with: .opacity),
-                    removal: .move(edge: .leading).combined(with: .opacity)
-                ))
+                .transition(.move(edge: .leading).combined(with: .opacity))
             } else if store.currentPage == .credentials {
                 LoginCredentialsPage(
                     store: store,
@@ -192,10 +201,7 @@ public struct LoginFormView: View {
                     ssoButtonRect: $ssoButtonRect,
                     presentation: presentation
                 )
-                .transition(.asymmetric(
-                    insertion: .move(edge: .trailing).combined(with: .opacity),
-                    removal: .move(edge: .trailing).combined(with: .opacity)
-                ))
+                .transition(.move(edge: .trailing).combined(with: .opacity))
             } else {
                 LoginSecondFactorPage(
                     store: store,
@@ -204,10 +210,7 @@ public struct LoginFormView: View {
                     submitButtonRect: $submitButtonRect,
                     presentation: presentation
                 )
-                .transition(.asymmetric(
-                    insertion: .move(edge: .trailing).combined(with: .opacity),
-                    removal: .move(edge: .trailing).combined(with: .opacity)
-                ))
+                .transition(.move(edge: .trailing).combined(with: .opacity))
             }
         }
         .animation(

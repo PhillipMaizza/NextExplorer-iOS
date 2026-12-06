@@ -94,9 +94,6 @@ struct LoginServerPage: View {
         .animation(DSMotion.stateFade, value: canAddCertificate)
         .animation(DSMotion.stateFade, value: store.scheme)
         .closesSchemeMenuOnTap(presented.isPresenting(.schemeMenu))
-        .dsSheet(isPresented: presented.isPresenting(.serverInfo)) {
-            ServerInfoSheet(onClose: { store.send(.presentedChanged(nil)) })
-        }
     }
 
     private var addressField: some View {
@@ -201,9 +198,6 @@ struct LoginServerPage: View {
             }
             .buttonStyle(DSPressableButtonStyle())
             .accessibilityHint(L10n.Login.serverInfoAccessibility)
-            .dsSheet(isPresented: presented.isPresenting(.serverInfo)) {
-                ServerInfoSheet(onClose: { store.send(.presentedChanged(nil)) })
-            }
         }
     #endif
 

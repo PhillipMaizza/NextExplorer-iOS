@@ -3,7 +3,6 @@ import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let tileSize: CGFloat = .size36
     static let rowHeight: CGFloat = 60
 }
 
@@ -91,7 +90,7 @@ public struct AddAccountChoiceCard: View {
     private func row(_ choice: AddAccountChoice) -> some View {
         Button { add(choice.serverURL) } label: {
             HStack(spacing: .space12) {
-                AddAccountChoiceLabel(choice: choice, tileSize: Metrics.tileSize)
+                AddAccountChoiceLabel(choice: choice, tileSize: .size36)
                 Spacer(minLength: .zero)
                 IconKit.chevronRight
                     .iconFrame(.iconXSmall)

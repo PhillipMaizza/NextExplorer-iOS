@@ -160,14 +160,19 @@ struct BrowseSearchRefreshTests {
         }
     }
 
-    @Test("Refreshing while searching refreshes the results at once and keeps them on screen meanwhile")
-    func refreshingWhileSearchingRefreshesTheResults() async {
+    func answeredSearchState() -> BrowseFeature.State {
         var state = loadedState()
         state.items = [photo]
         state.searchQuery = TestSearch.term
         state.searchResults = [deepHit]
         state.searchAnsweredTerm = TestSearch.term
         state.searchPhase = .loaded
+        return state
+    }
+
+    @Test("Refreshing while searching refreshes the results at once and keeps them on screen meanwhile")
+    func refreshingWhileSearchingRefreshesTheResults() async {
+        let state = answeredSearchState()
         let refreshed = SearchResultItem(
             name: Constants.refreshedName,
             path: TestFolder.photos,

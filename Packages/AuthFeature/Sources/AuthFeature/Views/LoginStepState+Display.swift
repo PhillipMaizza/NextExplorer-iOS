@@ -3,7 +3,7 @@ import SwiftUI
 
 extension LoginStepState {
     var badgeFill: Color {
-        self == .current ? .accent : .macChromeButton
+        self == .upcoming ? .macChromeButton : .accent
     }
 
     var titleTrait: Typography.Trait {

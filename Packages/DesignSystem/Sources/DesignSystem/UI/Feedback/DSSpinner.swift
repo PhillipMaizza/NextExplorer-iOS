@@ -7,12 +7,7 @@ private enum Constants {
     static let rotationDuration: Double = 0.85
     static let fullRotation: Double = 360
 
-    static let smallDiameter: CGFloat = .iconSmall
-    static let regularDiameter: CGFloat = .size20
-    static let largeDiameter: CGFloat = .iconLarge
-
     static let smallLineWidth: CGFloat = 2
-    static let regularLineWidth: CGFloat = .borderWidthStrong
     static let largeLineWidth: CGFloat = 3.5
 }
 
@@ -88,16 +83,16 @@ public struct DSSpinner: View {
 extension DSSpinner.Size {
     var diameter: CGFloat {
         switch self {
-        case .small: Constants.smallDiameter
-        case .regular: Constants.regularDiameter
-        case .large: Constants.largeDiameter
+        case .small: .iconSmall
+        case .regular: .size20
+        case .large: .iconLarge
         }
     }
 
     var lineWidth: CGFloat {
         switch self {
         case .small: Constants.smallLineWidth
-        case .regular: Constants.regularLineWidth
+        case .regular: .borderWidthStrong
         case .large: Constants.largeLineWidth
         }
     }

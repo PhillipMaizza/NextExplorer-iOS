@@ -36,112 +36,6 @@ final class VersionsModel {
     @ObservationIgnored var onMenuFailure: (String) -> Void = { _ in }
     @ObservationIgnored var onMenuSuccess: (String) -> Void = { _ in }
 
-    var versionToRestore: FileVersion? {
-        get {
-            if case let .restore(version, _) = dialog {
-                version
-            } else {
-                nil
-            }
-        }
-        set { dialog = replacing(newValue, in: { .restore($0, target: nil) }, where: { $0.isRestore }) }
-    }
-
-    var restoreTarget: FileItem? {
-        if case let .restore(_, target) = dialog {
-            target
-        } else {
-            nil
-        }
-    }
-
-    var versionToDelete: FileVersion? {
-        get {
-            if case let .delete(version) = dialog {
-                version
-            } else {
-                nil
-            }
-        }
-        set { dialog = replacing(newValue, in: { .delete($0) }, where: { $0.isDelete }) }
-    }
-
-    var versionToRename: FileVersion? {
-        get {
-            if case let .rename(version, _) = dialog {
-                version
-            } else {
-                nil
-            }
-        }
-        set { dialog = replacing(newValue, in: { .rename($0, draft: $0.label ?? "") }, where: { $0.isRename }) }
-    }
-
-    var renameDraft: String {
-        get {
-            if case let .rename(_, draft) = dialog {
-                draft
-            } else {
-                ""
-            }
-        }
-        set {
-            if case let .rename(version, _) = dialog {
-                dialog = .rename(version, draft: newValue)
-            }
-        }
-    }
-
-    var textPreview: VersionTextPreview? {
-        get {
-            if case let .text(preview) = dialog {
-                preview
-            } else {
-                nil
-            }
-        }
-        set { dialog = replacing(newValue, in: { .text($0) }, where: { $0.isText }) }
-    }
-
-    var replacePicker: StoreOf<DestinationPickerFeature>? {
-        get {
-            if case let .picking(store) = dialog {
-                store
-            } else {
-                nil
-            }
-        }
-        set { dialog = replacing(newValue, in: { .picking($0) }, where: { $0.isPicking }) }
-    }
-
-    var replacement: VersionReplacement? {
-        get {
-            if case let .replace(replacement) = dialog {
-                replacement
-            } else {
-                nil
-            }
-        }
-        set { dialog = replacing(newValue, in: { .replace($0) }, where: { $0.isReplace }) }
-    }
-
-    var isConfirmingDeleteAll: Bool {
-        get { dialog == .deleteAll }
-        set { dialog = replacing(newValue ? true : nil, in: { _ in .deleteAll }, where: { $0 == .deleteAll }) }
-    }
-
-    private func replacing<Value>(
-        _ value: Value?,
-        in make: (Value) -> VersionsDialog,
-        where isCurrent: (VersionsDialog) -> Bool
-    ) -> VersionsDialog? {
-        if let value {
-            return make(value)
-        }
-        guard let dialog, isCurrent(dialog) else { return dialog }
-        return nil
-    }
-
     var history: FileVersionHistory? {
         item.flatMap { histories[$0.id] }
     }
@@ -378,14 +272,18 @@ final class VersionsModel {
                 errorMessage = nil
                 statusMessage = success
             } catch {
-                noteSessionExpiry(error)
-                let message = (error as? FilesClientError)?.userMessage ?? error.localizedDescription
-                if isFromMenu {
-                    onMenuFailure(message)
-                } else if self.item?.id == file.id {
-                    errorMessage = message
-                }
+                report(error, isFromMenu: isFromMenu, file: file)
             }
+        }
+    }
+
+    private func report(_ error: Error, isFromMenu: Bool, file: FileItem) {
+        noteSessionExpiry(error)
+        let message = (error as? FilesClientError)?.userMessage ?? error.localizedDescription
+        if isFromMenu {
+            onMenuFailure(message)
+        } else if item?.id == file.id {
+            errorMessage = message
         }
     }
 
@@ -404,90 +302,6 @@ final class VersionsModel {
     }
 }
 
-enum VersionsMenuPhase: Equatable {
-    case hidden
-    case unloaded
-    case loading
-    case loaded(FileVersionHistory)
-}
-
-enum VersionsDialog: Equatable {
-    case restore(FileVersion, target: FileItem?)
-    case rename(FileVersion, draft: String)
-    case delete(FileVersion)
-    case text(VersionTextPreview)
-    case picking(StoreOf<DestinationPickerFeature>)
-    case replace(VersionReplacement)
-    case deleteAll
-
-    var isRestore: Bool {
-        if case .restore = self {
-            true
-        } else {
-            false
-        }
-    }
-
-    var isRename: Bool {
-        if case .rename = self {
-            true
-        } else {
-            false
-        }
-    }
-
-    var isDelete: Bool {
-        if case .delete = self {
-            true
-        } else {
-            false
-        }
-    }
-
-    var isText: Bool {
-        if case .text = self {
-            true
-        } else {
-            false
-        }
-    }
-
-    var isPicking: Bool {
-        if case .picking = self {
-            true
-        } else {
-            false
-        }
-    }
-
-    var isReplace: Bool {
-        if case .replace = self {
-            true
-        } else {
-            false
-        }
-    }
-
-    static func == (lhs: Self, rhs: Self) -> Bool {
-        switch (lhs, rhs) {
-        case let (.restore(a, at), .restore(b, bt)): a == b && at == bt
-        case let (.rename(a, ad), .rename(b, bd)): a == b && ad == bd
-        case let (.delete(a), .delete(b)): a == b
-        case let (.text(a), .text(b)): a == b
-        case let (.picking(a), .picking(b)): a === b
-        case let (.replace(a), .replace(b)): a == b
-        case (.deleteAll, .deleteAll): true
-        default: false
-        }
-    }
-}
-
-/// A version going into another file, ready to confirm.
-struct VersionReplacement: Equatable {
-    let version: FileVersion
-    let targetPath: String
-}
-
 /// The file chooser's own reducer plus a hook that hands its answer to the versions model.
 private struct VersionReplacePicker: Reducer {
     typealias State = DestinationPickerFeature.State
@@ -502,12 +316,4 @@ private struct VersionReplacePicker: Reducer {
             return .run { _ in await onFinish(delegate) }
         }
     }
-}
-
-/// One version's text, ready for the sheet.
-struct VersionTextPreview: Identifiable, Equatable {
-    let id: String
-    let title: String
-    let content: String
-    let isTruncated: Bool
 }

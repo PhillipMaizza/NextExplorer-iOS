@@ -11,7 +11,7 @@ enum TrashPreviewData {
         static let retentionDays = 30
     }
 
-    static let serverURL = URL(string: "https://files.example.com")!
+    static let serverURL = ServerSettingsPreview.serverURL
 
     static let items: [TrashItem] = [
         TrashItem(

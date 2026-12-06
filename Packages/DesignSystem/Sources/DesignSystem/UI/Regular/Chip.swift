@@ -3,7 +3,6 @@ import SwiftUI
 
 private enum Constants {
     static let washOpacity: Double = 0.25
-    static let pillWashOpacity: Double = .opacityWash
 }
 
 public struct DSChip: View {
@@ -133,7 +132,7 @@ public struct DSChip: View {
                     .background(Capsule().fill(tone.fill))
             } else {
                 pill.foregroundStyle(style.color)
-                    .background(Capsule().fill(tint.opacity(Constants.pillWashOpacity)))
+                    .background(Capsule().fill(tint.opacity(.opacityWash)))
             }
         }
     }

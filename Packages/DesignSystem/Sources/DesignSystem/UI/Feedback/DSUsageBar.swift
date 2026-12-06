@@ -4,7 +4,6 @@ private enum Constants {
     /// Fill switches colour as it crosses these (fraction *used*).
     static let cautionThreshold: Double = 0.7
     static let criticalThreshold: Double = 0.9
-    static let trackOpacity: Double = .opacityDim
 }
 
 /// A slim capsule meter for "X of Y used" figures (server disk usage). `fraction` is clamped
@@ -33,7 +32,7 @@ public struct DSUsageBar: View {
     public var body: some View {
         GeometryReader { proxy in
             ZStack(alignment: .leading) {
-                Capsule().fill(Color.borderPrimary.opacity(Constants.trackOpacity))
+                Capsule().fill(Color.borderPrimary.opacity(.opacityDim))
                 Capsule()
                     .fill(fillColor)
                     .frame(width: max(height, proxy.size.width * displayFraction))

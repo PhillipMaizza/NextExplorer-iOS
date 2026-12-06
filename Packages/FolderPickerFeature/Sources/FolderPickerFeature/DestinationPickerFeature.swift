@@ -426,17 +426,11 @@ public struct DestinationPickerFeature {
             case let .breadcrumbTapped(path):
                 guard path != state.directoryPath else { return .none }
                 truncateHistory(&state, to: path)
-                state.directoryPath = path
-                state.searchQuery = ""
-                state.searchResults = []
-                return load(&state)
+                return go(&state, to: path)
 
             case .backTapped:
                 guard let previous = state.navigationHistory.popLast() else { return .none }
-                state.directoryPath = previous
-                state.searchQuery = ""
-                state.searchResults = []
-                return load(&state)
+                return go(&state, to: previous)
 
             case let .rowSelected(id):
                 switch state.purpose {
@@ -456,14 +450,12 @@ public struct DestinationPickerFeature {
 
             case .confirmTapped:
                 guard state.canConfirm else { return .none }
-                if state.purpose == .replaceFile {
-                    guard let file = state.selectedFilePath else { return .none }
-                    return .send(.delegate(.confirmed(destination: file)))
-                }
                 switch state.purpose {
+                case .replaceFile:
+                    return state.selectedFilePath.map { .send(.delegate(.confirmed(destination: $0))) } ?? .none
                 case .move, .copy, .launchFolder:
                     return .send(.delegate(.confirmed(destination: state.transferDestination)))
-                case .upload, .restore, .replaceFile:
+                case .upload, .restore:
                     return .send(.delegate(.confirmed(destination: state.directoryPath)))
                 }
 
@@ -480,6 +472,10 @@ public struct DestinationPickerFeature {
     private func drill(_ state: inout State, into path: String) -> Effect<Action> {
         state.pendingFileSelection = nil
         state.navigationHistory.append(state.directoryPath)
+        return go(&state, to: path)
+    }
+
+    private func go(_ state: inout State, to path: String) -> Effect<Action> {
         state.directoryPath = path
         state.searchQuery = ""
         state.searchResults = []

@@ -195,7 +195,7 @@ struct FileInfoDetails: View {
             metadata: FileMetadata(
                 path: "Media",
                 name: "Media",
-                kind: "directory",
+                kind: FileItem.directoryKind,
                 size: 4_096,
                 dateModified: Date(),
                 dateCreated: Date().addingTimeInterval(-86_400 * 120),

@@ -3,13 +3,9 @@ import SwiftUI
 
 private enum Constants {
     static let sliderWidth: CGFloat = 220
-    static let trackHeight: CGFloat = .size6
-    static let knobSize: CGFloat = .size18
-    static let knobShadowRadius: CGFloat = .size2
     static let knobShadowOpacity: Double = 0.3
     static let stepperButtonWidth: CGFloat = 30
     static let stepperGlyph: CGFloat = 13
-    static let stepperValueWidth: CGFloat = .size56
     static let stepperMaxDigits = 6
     static let stepperShape = RoundedRectangle(cornerRadius: 9, style: .continuous)
 }
@@ -40,17 +36,17 @@ public struct RegularSlider: View {
             let travel = proxy.size.width
             let knobX = travel * fraction
             ZStack(alignment: .leading) {
-                Capsule().fill(Color.macSegment).frame(height: Constants.trackHeight)
-                Capsule().fill(Color.accent).frame(width: knobX, height: Constants.trackHeight)
+                Capsule().fill(Color.macSegment).frame(height: .size6)
+                Capsule().fill(Color.accent).frame(width: knobX, height: .size6)
                 Circle()
                     .fill(Color.white)
                     .shadow(
                         color: .black.opacity(Constants.knobShadowOpacity),
-                        radius: Constants.knobShadowRadius,
+                        radius: .size2,
                         y: 1
                     )
-                    .frame(width: Constants.knobSize, height: Constants.knobSize)
-                    .offset(x: knobX - Constants.knobSize / 2)
+                    .frame(width: .size18, height: .size18)
+                    .offset(x: knobX - .size18 / 2)
             }
             .frame(maxHeight: .infinity)
             .contentShape(Rectangle())
@@ -58,7 +54,7 @@ public struct RegularSlider: View {
                 commit(fraction: drag.location.x / max(travel, 1))
             })
         }
-        .frame(width: Constants.sliderWidth, height: Constants.knobSize)
+        .frame(width: Constants.sliderWidth, height: .size18)
         .environment(\.layoutDirection, .leftToRight)
         .macDisabledDim()
         .accessibilityRepresentation {
@@ -146,7 +142,7 @@ public struct RegularStepper: View {
                 .onChange(of: value, initial: true) { _, newValue in
                     text = String(newValue)
                 }
-                .frame(width: Constants.stepperValueWidth)
+                .frame(width: .size56)
                 .padding(.horizontal, .space4)
             stepButton(IconKit.plus, label: L10n.Common.increase, isEnabled: value < range.upperBound) {
                 onChange(min(value + step, range.upperBound))

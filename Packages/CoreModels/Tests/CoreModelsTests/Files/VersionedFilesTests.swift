@@ -28,27 +28,29 @@ struct VersionedFilesTests {
         #expect(file.zone?.kind == .volume)
     }
 
-    @Test(arguments: [
-        (0, 0, 0, 0, false, false),
-        (52, 0, 25, 25, true, false),
-        (52, 25, 25, 50, true, true),
-        (52, 50, 2, 52, false, true),
-        (10, 0, 10, 10, false, false),
-    ])
-    func theRangeAndPagingFlagsFollowTheOffset(
-        total: Int,
-        offset: Int,
-        shown: Int,
-        last: Int,
-        hasNext: Bool,
-        hasPrevious: Bool
-    ) {
-        let files = (0 ..< shown).map { VersionedFile(id: "f\($0)", name: "n") }
-        let page = VersionedFilesPage(files: files, total: total, offset: offset)
+    struct PagingCase {
+        let total: Int
+        let offset: Int
+        let shown: Int
+        let last: Int
+        let hasNext: Bool
+        let hasPrevious: Bool
+    }
 
-        #expect(page.lastShown == (total == 0 ? 0 : last))
-        #expect(page.hasNext == hasNext)
-        #expect(page.hasPrevious == hasPrevious)
+    @Test(arguments: [
+        PagingCase(total: 0, offset: 0, shown: 0, last: 0, hasNext: false, hasPrevious: false),
+        PagingCase(total: 52, offset: 0, shown: 25, last: 25, hasNext: true, hasPrevious: false),
+        PagingCase(total: 52, offset: 25, shown: 25, last: 50, hasNext: true, hasPrevious: true),
+        PagingCase(total: 52, offset: 50, shown: 2, last: 52, hasNext: false, hasPrevious: true),
+        PagingCase(total: 10, offset: 0, shown: 10, last: 10, hasNext: false, hasPrevious: false),
+    ])
+    func theRangeAndPagingFlagsFollowTheOffset(_ paging: PagingCase) {
+        let files = (0 ..< paging.shown).map { VersionedFile(id: "f\($0)", name: "n") }
+        let page = VersionedFilesPage(files: files, total: paging.total, offset: paging.offset)
+
+        #expect(page.lastShown == (paging.total == 0 ? 0 : paging.last))
+        #expect(page.hasNext == paging.hasNext)
+        #expect(page.hasPrevious == paging.hasPrevious)
     }
 
     @Test

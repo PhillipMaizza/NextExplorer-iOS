@@ -115,7 +115,7 @@ struct FavoriteEditDialog: View {
     private func iconCell(_ name: String) -> some View {
         let isSelected = store.iconDraft == name
         let shape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
-        return Button { store.send(.iconSelected(name), animation: DSMotion.controlMorph) } label: {
+        return Button { store.send(.iconSelected(name), animation: DSMotion.listDiff) } label: {
             FavoriteIcon.symbol(for: name)
                 .resizable()
                 .scaledToFit()
@@ -141,12 +141,12 @@ struct FavoriteEditDialog: View {
     private var swatches: some View {
         HStack(spacing: .space8) {
             swatch(Color.accent, isSelected: store.colorDraft == nil) {
-                store.send(.colorSelected(nil), animation: DSMotion.controlMorph)
+                store.send(.colorSelected(nil), animation: DSMotion.listDiff)
             }
             .accessibilityLabel(L10n.Favorites.editColorDefault)
             ForEach(FavoriteColor.palette) { option in
                 swatch(option.color, isSelected: FavoriteColor.matches(store.colorDraft, option.hex)) {
-                    store.send(.colorSelected(option.hex), animation: DSMotion.controlMorph)
+                    store.send(.colorSelected(option.hex), animation: DSMotion.listDiff)
                 }
                 .accessibilityLabel(option.name)
             }

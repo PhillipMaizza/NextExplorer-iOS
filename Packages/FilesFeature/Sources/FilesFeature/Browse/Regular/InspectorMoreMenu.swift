@@ -48,20 +48,7 @@ struct InspectorMoreMenu: View {
 
     @ViewBuilder
     private func listedItemActions(_ rows: InspectorMoreRows) -> some View {
-        #if os(macOS)
-            if rows.showsOpenWith {
-                MacInspectorOpenWithRow(item: item, serverURL: store.serverURL, onFailure: onOpenWithFailed)
-            }
-            if rows.showsKeptCopy {
-                MacLocalFilePanelRows(resolve: offlineFileStore.pinned(to: store.cacheScope).keptCopy(of: item))
-            }
-            MacVersionsMenu(store: store, item: item, label: {
-                ActionMenuRow(L10n.Browse.actionVersions, icon: MenuIcon.versions.image, accessory: .submenu)
-            }, onPick: { dismiss() })
-                .menuStyle(.button)
-                .buttonStyle(.plain)
-                .menuIndicator(.hidden)
-        #endif
+        macOpenActions(rows)
         downloadAction(rows)
         if rows.showsKeepOffline {
             ActionMenuButton(L10n.Browse.actionKeepOffline, icon: MenuIcon.keepOffline.image) {
@@ -89,6 +76,24 @@ struct InspectorMoreMenu: View {
                 store.send(.deleteTapped(item))
             }
         }
+    }
+
+    @ViewBuilder
+    private func macOpenActions(_ rows: InspectorMoreRows) -> some View {
+        #if os(macOS)
+            if rows.showsOpenWith {
+                MacInspectorOpenWithRow(item: item, serverURL: store.serverURL, onFailure: onOpenWithFailed)
+            }
+            if rows.showsKeptCopy {
+                MacLocalFilePanelRows(resolve: offlineFileStore.pinned(to: store.cacheScope).keptCopy(of: item))
+            }
+            MacVersionsMenu(store: store, item: item, label: {
+                ActionMenuRow(L10n.Browse.actionVersions, icon: MenuIcon.versions.image, accessory: .submenu)
+            }, onPick: { dismiss() })
+                .menuStyle(.button)
+                .buttonStyle(.plain)
+                .menuIndicator(.hidden)
+        #endif
     }
 
     @ViewBuilder
@@ -122,6 +127,11 @@ struct InspectorMoreMenu: View {
                 store.send(.copyToTapped(item))
             }
         }
+        archiveActions(actions)
+    }
+
+    @ViewBuilder
+    private func archiveActions(_ actions: FileItemActions) -> some View {
         if actions.canExtract {
             ActionMenuButton(L10n.Browse.actionExtract, icon: MenuIcon.extract.image) {
                 store.send(.extractTapped(item))

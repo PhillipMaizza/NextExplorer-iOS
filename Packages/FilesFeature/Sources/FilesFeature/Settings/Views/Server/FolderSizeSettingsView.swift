@@ -110,7 +110,7 @@ struct FolderSizeSettingsView: View {
     NavigationStack {
         FolderSizeSettingsView(store: Store(initialState: {
             var state = FolderSizeSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .failed("The server could not be reached.")
+            state.phase = .failed(ServerSettingsPreview.errorMessage)
             return state
         }()) { FolderSizeSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in throw FilesClientError.offline }

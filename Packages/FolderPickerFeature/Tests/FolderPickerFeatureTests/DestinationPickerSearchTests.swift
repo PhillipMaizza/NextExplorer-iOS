@@ -1,0 +1,237 @@
+import ComposableArchitecture
+import CoreModels
+import FilesClient
+@testable import FolderPickerFeature
+import Foundation
+import Localization
+import Testing
+import TestUtils
+
+@Suite(.isolatedDependencies)
+@MainActor
+struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
+    @Test
+    func searchRunsRecursivelyScopedToCurrentFolderAndClearsOnDrillDown() async {
+        let clock = TestClock()
+        let searchScope = LockIsolated<String?>(nil)
+        let mediaFolders = [folder(TestFolder.photos, path: TestFolder.media)]
+        let store = mediaBrowsingStore(clock: clock, searchScope: searchScope)
+
+        await store.send(.onAppear) { $0.phase = .loading }
+        await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: mediaFolders) }
+        await store.receive(\.recentsResponse)
+        await store.receive(\.locationsResponse) { $0.locations = mediaFolders }
+
+        await store.send(.searchQueryChanged("sum")) {
+            $0.searchQuery = "sum"
+            $0.searchPhase = .loading
+        }
+        await clock.advance(by: FilesClient.searchDebounce)
+        await store.receive(\.searchResultsResponse) {
+            $0.searchPhase = .loaded
+            $0.searchResults = [summerFolderResult(path: TestPath.mediaPhotos2024)]
+        }
+        #expect(searchScope.value == TestFolder.media)
+
+        await store.send(.searchResultTapped(summerFolderResult(path: TestPath.mediaPhotos2024))) {
+            $0.searchQuery = ""
+            $0.searchResults = []
+            $0.searchPhase = .idle
+            startLoading(&$0, at: "Media/Photos/2024/Summer", history: [TestFolder.media])
+        }
+        await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: mediaFolders) }
+    }
+
+    private func mediaBrowsingStore(
+        clock: TestClock<Duration>,
+        searchScope: LockIsolated<String?>
+    ) -> TestStoreOf<DestinationPickerFeature> {
+        TestStore(
+            initialState: DestinationPickerFeature.State(
+                serverURL: serverURL,
+                items: [file(TestFile.aText, path: TestFolder.media)]
+            )
+        ) {
+            DestinationPickerFeature()
+        } withDependencies: {
+            $0.filesClient.recentDestinations = { _ in [] }
+            $0.continuousClock = clock
+            $0.filesClient.browse = { _, _ in
+                BrowseResult(
+                    items: [folder(TestFolder.photos, path: TestFolder.media)],
+                    access: access(),
+                    path: TestFolder.media
+                )
+            }
+            $0.filesClient.search = { _, path, _, _ in
+                searchScope.setValue(path)
+                return [
+                    summerFolderResult(path: TestPath.mediaPhotos2024),
+                    SearchResultItem(name: TestFile.notes, path: TestPath.mediaPhotos, kind: TestKind.text),
+                ]
+            }
+        }
+    }
+
+    private func searchingStore(
+        clock: TestClock<Duration>,
+        queries: LockIsolated<[String]>
+    ) -> TestStoreOf<DestinationPickerFeature> {
+        TestStore(
+            initialState: DestinationPickerFeature.State(
+                serverURL: serverURL,
+                items: [file(TestFile.aText, path: TestFolder.media)]
+            )
+        ) {
+            DestinationPickerFeature()
+        } withDependencies: {
+            $0.filesClient.recentDestinations = { _ in [] }
+            $0.continuousClock = clock
+            $0.filesClient.search = { _, _, query, _ in
+                queries.withValue { $0.append(query) }
+                return [summerFolderResult(path: TestFolder.media)]
+            }
+        }
+    }
+
+    @Test("Typing waits 350 ms before searching folders, and not a moment less")
+    func searchWaitsOutTheDebounceExactly() async {
+        let clock = TestClock()
+        let queries = LockIsolated<[String]>([])
+        let store = searchingStore(clock: clock, queries: queries)
+
+        await store.send(.searchQueryChanged(PickerConstants.searchTerm)) {
+            $0.searchQuery = PickerConstants.searchTerm
+            $0.searchPhase = .loading
+        }
+        await clock.advance(by: TestSearchTiming.justBeforeDebounce)
+        #expect(queries.value.isEmpty)
+
+        await clock.advance(by: TestSearchTiming.lastMoment)
+        await store.receive(\.searchResultsResponse) {
+            $0.searchPhase = .loaded
+            $0.searchResults = [summerFolderResult(path: TestFolder.media)]
+        }
+        #expect(queries.value == [PickerConstants.searchTerm])
+    }
+
+    @Test("A typed space leaves the server's term unchanged, so the pending search keeps its wait")
+    func aTypedSpaceKeepsThePendingSearch() async {
+        let clock = TestClock()
+        let queries = LockIsolated<[String]>([])
+        let store = searchingStore(clock: clock, queries: queries)
+
+        await store.send(.searchQueryChanged(PickerConstants.searchTerm)) {
+            $0.searchQuery = PickerConstants.searchTerm
+            $0.searchPhase = .loading
+        }
+        await clock.advance(by: TestSearchTiming.partOfDebounce)
+        await store.send(.searchQueryChanged(PickerConstants.searchTermWithSpace)) {
+            $0.searchQuery = PickerConstants.searchTermWithSpace
+        }
+        await clock.advance(by: TestSearchTiming.restOfDebounce)
+        await store.receive(\.searchResultsResponse) {
+            $0.searchPhase = .loaded
+            $0.searchResults = [summerFolderResult(path: TestFolder.media)]
+        }
+        #expect(queries.value == [PickerConstants.searchTerm])
+    }
+
+    @Test("A term too short to search filters this level's folders by name instead of a blank search")
+    func aShortTermFiltersTheFoldersByName() async {
+        var state = DestinationPickerFeature.State(
+            serverURL: serverURL,
+            items: [file(TestFile.aText, path: TestFolder.media)]
+        )
+        finishLoad(
+            &state,
+            folders: [
+                folder(TestFolder.photos, path: TestFolder.media),
+                folder(PickerConstants.workFolder, path: TestFolder.media),
+            ]
+        )
+        let clock = TestClock()
+        let queries = LockIsolated<[String]>([])
+        let store = TestStore(initialState: state) {
+            DestinationPickerFeature()
+        } withDependencies: {
+            $0.continuousClock = clock
+            $0.filesClient.search = { _, _, query, _ in
+                queries.withValue { $0.append(query) }
+                return []
+            }
+        }
+
+        await store.send(.searchQueryChanged(shortSearchTerm)) {
+            $0.searchQuery = shortSearchTerm
+        }
+        await clock.advance(by: FilesClient.searchDebounce)
+
+        #expect(!store.state.showsSearchResults)
+        #expect(store.state.isSearchTermTooShort)
+        #expect(store.state.displayedFolders.map(\.name) == [TestFolder.photos])
+        #expect(queries.value.isEmpty)
+    }
+
+    @Test("An empty or blank term lists every folder, a searchable one shows the search instead")
+    func theListingFollowsTheTerm() {
+        var state = DestinationPickerFeature.State(serverURL: serverURL, items: [])
+        finishLoad(&state, folders: [folder(TestFolder.photos), folder(PickerConstants.workFolder)])
+
+        state.searchQuery = TestValue.blank
+        #expect(state.displayedFolders.count == 2)
+        #expect(!state.showsSearchResults)
+        #expect(!state.isSearchTermTooShort)
+
+        state.searchQuery = PickerConstants.searchTerm
+        #expect(state.showsSearchResults)
+        #expect(!state.isSearchTermTooShort)
+    }
+
+    @Test("Only a search running over results already on screen is a refine; with none the list is the spinner")
+    func aRefineNeedsResultsOnScreen() {
+        var state = DestinationPickerFeature.State(serverURL: URL(string: TestHost.exampleURLString)!, items: [])
+        state.searchQuery = PickerConstants.searchTerm
+        state.searchPhase = .loading
+        #expect(!state.isRefiningSearch)
+        state.searchResults = []
+        #expect(!state.isRefiningSearch)
+        state.searchResults = [summerFolderResult(path: TestFolder.media)]
+        #expect(state.isRefiningSearch)
+        state.searchPhase = .loaded
+        #expect(!state.isRefiningSearch)
+    }
+
+    @Test("A failed folder search says so instead of showing no matches")
+    func aFailedSearchIsAnError() async {
+        var state = DestinationPickerFeature.State(serverURL: URL(string: TestHost.exampleURLString)!, items: [])
+        state.searchQuery = PickerConstants.searchTerm
+        state.searchPhase = .loading
+        let store = TestStore(initialState: state) { DestinationPickerFeature() }
+
+        await store.send(.searchResultsResponse(.failure(.server(statusCode: 500)), term: PickerConstants.searchTerm)) {
+            $0.searchPhase = .failed(L10n.Browse.searchFailed)
+        }
+        await store.send(.searchResultsResponse(.failure(.sessionExpired), term: PickerConstants.searchTerm)) {
+            $0.searchPhase = .failed(L10n.Error.sessionExpired)
+        }
+    }
+
+    @Test("An earlier term's answer landing late is dropped and the typed term is asked at once")
+    func anEarlierTermsLateAnswerIsDroppedAndTheTypedTermAskedAgain() async {
+        let clock = TestClock()
+        let queries = LockIsolated<[String]>([])
+        let store = searchingStore(clock: clock, queries: queries)
+
+        await store.send(.searchQueryChanged(PickerConstants.longerSearchTerm)) {
+            $0.searchQuery = PickerConstants.longerSearchTerm
+            $0.searchPhase = .loading
+        }
+        await store.send(.searchResultsResponse(.success([]), term: PickerConstants.searchTerm))
+        await store.receive(\.searchResultsResponse) {
+            $0.searchPhase = .loaded
+            $0.searchResults = [summerFolderResult(path: TestFolder.media)]
+        }
+        #expect(queries.value == [PickerConstants.longerSearchTerm], "asked without waiting out the debounce")
+    }
+}

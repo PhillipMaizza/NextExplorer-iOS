@@ -106,7 +106,7 @@ public struct Share: Codable, Equatable, Identifiable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decode(String.self, forKey: .id)
         shareToken = try container.decode(String.self, forKey: .shareToken)
-        ownerId = try Self.decodeStringOrInt(container, forKey: .ownerId)
+        ownerId = try container.stringOrInt(.ownerId)
         sourcePath = try container.decodeIfPresent(String.self, forKey: .sourcePath)
         sourceSpace = try container.decodeIfPresent(String.self, forKey: .sourceSpace)
         sourceName = try container.decodeIfPresent(String.self, forKey: .sourceName)
@@ -117,7 +117,7 @@ public struct Share: Codable, Equatable, Identifiable, Sendable {
         permissions = try SharePermissions(from: decoder)
         expiresAt = try container.decodeIfPresent(Date.self, forKey: .expiresAt)
         label = try container.decodeIfPresent(String.self, forKey: .label)
-        downloadCount = try container.decodeIfPresent(Int.self, forKey: .downloadCount) ?? 0
+        downloadCount = try container.value(.downloadCount, 0)
         lastAccessedAt = try container.decodeIfPresent(Date.self, forKey: .lastAccessedAt)
         permittedUserIds = try container.decodeIfPresent([String].self, forKey: .permittedUserIds)
         createdAt = try container.decode(Date.self, forKey: .createdAt)
@@ -144,17 +144,6 @@ public struct Share: Codable, Equatable, Identifiable, Sendable {
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
         try permissions.encode(to: encoder)
-    }
-
-    /// `owner_id` follows the same unconfirmed int vs string shape as `User.id`.
-    private static func decodeStringOrInt(
-        _ container: KeyedDecodingContainer<CodingKeys>,
-        forKey key: CodingKeys
-    ) throws -> String {
-        if let stringValue = try? container.decode(String.self, forKey: key) {
-            return stringValue
-        }
-        return try String(container.decode(Int.self, forKey: key))
     }
 
     /// Explicit label, else the recipient only leaf name, else the last component of the

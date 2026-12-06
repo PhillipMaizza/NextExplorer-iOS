@@ -24,7 +24,6 @@ struct LoginDiagnostics: Equatable, Sendable {
         static let maxEntries = 200
         static let maxDetailLength = 160
         static let redactedHost = "<server>"
-        static let sixDigitCodeLength = 6
         static let problemMarker = "PROBLEM "
         static let unknown = "unknown"
     }
@@ -94,7 +93,7 @@ struct LoginDiagnostics: Equatable, Sendable {
 
     static func describe(code raw: String) -> String {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        let isSixDigits = trimmed.count == Constants.sixDigitCodeLength && trimmed.allSatisfy(\.isNumber)
+        let isSixDigits = trimmed.count == LoginFormFeature.authenticatorCodeLength && trimmed.allSatisfy(\.isNumber)
         return isSixDigits ? "6 digits" : "other, \(trimmed.count) characters"
     }
 

@@ -242,7 +242,13 @@ private let previewFile = FileItem(
     size: 1_024,
     kind: "pdf"
 )
-private let previewFolder = FileItem(name: "Projects", path: "", dateModified: Date(), size: 0, kind: "directory")
+private let previewFolder = FileItem(
+    name: "Projects",
+    path: "",
+    dateModified: Date(),
+    size: 0,
+    kind: FileItem.directoryKind
+)
 
 private func previewState(
     item: FileItem = previewFile,

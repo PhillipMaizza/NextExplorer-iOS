@@ -1,11 +1,5 @@
 import SwiftUI
 
-private enum Constants {
-    static let horizontalPadding: CGFloat = .space24
-    static let topPadding: CGFloat = .space8
-    static let bottomPadding: CGFloat = .space24
-}
-
 /// The pinned action strip every presented card sheet shares: whatever buttons a sheet puts
 /// in `DSDynamicHeightSheet`'s `footer:` closure, wrapped with the one standard padding.
 ///
@@ -21,9 +15,9 @@ public struct DSSheetFooter<Content: View>: View {
 
     public var body: some View {
         content
-            .padding(.horizontal, Constants.horizontalPadding)
-            .padding(.top, Constants.topPadding)
-            .padding(.bottom, Constants.bottomPadding)
+            .padding(.horizontal, .space24)
+            .padding(.top, .space8)
+            .padding(.bottom, .space24)
             .frame(maxWidth: .infinity)
         #if os(macOS)
             .background(Color.backgroundPrimary)

@@ -12,17 +12,17 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct BrowseClipboardTests {
-    private let incoming = BrowseFixtures.file(TestFile.aText, in: TestFolder.inbox)
-    private let landed = BrowseFixtures.file(TestFile.aText, in: TestFolder.documents)
+    let incoming = BrowseFixtures.file(TestFile.aText, in: TestFolder.inbox)
+    let landed = BrowseFixtures.file(TestFile.aText, in: TestFolder.documents)
 
-    private func makeState(
+    func makeState(
         _ path: String = TestFolder.documents,
         access: FileAccess = BrowseFixtures.writableAccess
     ) -> BrowseFeature.State {
         BrowseFixtures.state(path, title: TestFolder.docs, access: access)
     }
 
-    private func pasteRetry(shouldClearClipboard: Bool) -> BrowseFeature.TransferRetry {
+    func pasteRetry(shouldClearClipboard: Bool) -> BrowseFeature.TransferRetry {
         BrowseFeature.TransferRetry(
             items: [incoming], destination: TestFolder.documents, operation: .copy,
             shouldClearClipboard: shouldClearClipboard,
@@ -259,166 +259,5 @@ struct BrowseClipboardTests {
         }
     }
 
-    @Test("Retrying a failed paste runs the same transfer again and empties the clipboard on success")
-    func retryTransferReRunsTheFailedTransferAndClearsTheClipboardOnSuccess() async {
-        let state = makeState()
-        state.$clipboard.withLock { $0 = FileClipboard(items: [incoming], operation: .copy) }
-        let attempts = LockIsolated(0)
-        let gate = AsyncGate()
-        let store = BrowseFixtures.store(state) {
-            $0.filesClient.transferItems = { _, items, destination, _, _ in
-                let attempt = attempts.withValue { value -> Int in
-                    value += 1
-                    return value
-                }
-                if attempt == 1 {
-                    throw FilesClientError.serverMessage(statusCode: 500, message: "Nope.")
-                }
-                try await gate.wait()
-                return BrowseFixtures.transferResult(items, to: destination)
-            }
-        }
-
-        await store.send(.pasteTapped(keepItemsAfterCopy: false)) {
-            $0.isPerformingFileAction = true
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = pasteRetry(shouldClearClipboard: true)
-        }
-        await store.receive(\.transferResponse.failure) {
-            $0.isPerformingFileAction = false
-            $0.transferProgress = nil
-            $0.transferErrorMessage = "Nope."
-        }
-        await store.send(.retryTransferTapped) {
-            $0.isPerformingFileAction = true
-            $0.transferProgress = 0
-            $0.transferErrorMessage = nil
-        }
-        gate.open()
-        await BrowseFixtures.receiveCopyIntoOpenFolder(
-            store, listed: [landed], message: L10n.Browse.transferCopied(1), clearsClipboard: true
-        )
-        #expect(attempts.value == 2)
-    }
-
-    @Test("Paste does nothing at the volume root")
-    func pasteIsANoOpAtTheVolumeRoot() async {
-        let state = makeState("")
-        state.$clipboard.withLock { $0 = FileClipboard(items: [incoming], operation: .copy) }
-        // No transferItems override: a request fails the test as unimplemented.
-        let store = BrowseFixtures.store(state)
-
-        await store.send(.pasteTapped(keepItemsAfterCopy: false))
-    }
-
-    @Test("Paste does nothing in a folder that is not writable")
-    func pasteIsANoOpWhenTheFolderIsNotWritable() async {
-        let state = makeState(access: BrowseTestSupport.readOnlyAccess)
-        state.$clipboard.withLock { $0 = FileClipboard(items: [incoming], operation: .copy) }
-        let store = BrowseFixtures.store(state)
-
-        await store.send(.pasteTapped(keepItemsAfterCopy: false))
-    }
-
-    @Test("Pasting a folder into a subdirectory of itself does nothing, instead of sending a doomed request")
-    func pasteIsANoOpWhenCopyingAFolderIntoASubdirectoryOfItself() async {
-        // The server fails this with EINVAL ("Cannot copy to a subdirectory of self").
-        let state = makeState("Media/Photos/2024")
-        state.$clipboard.withLock { $0 = FileClipboard(
-            items: [BrowseFixtures.folder(TestFolder.photos, in: TestFolder.media)],
-            operation: .copy
-        ) }
-        let store = BrowseFixtures.store(state)
-
-        await store.send(.pasteTapped(keepItemsAfterCopy: false))
-    }
-
     // MARK: Duplicate
-
-    @Test("Duplicate copies the selection into its own folder and lets the server number the copy")
-    func duplicateCopiesTheSelectionIntoItsOwnFolderLettingTheServerRename() async {
-        let original = BrowseFixtures.file(TestFile.aText, in: TestFolder.documents)
-        var state = makeState()
-        state.items = [original]
-        state.selectedItemIDs = [original.id]
-        let gate = AsyncGate()
-        let requests = LockIsolated<[String]>([])
-        let store = BrowseFixtures.store(state) {
-            $0.filesClient.transferItems = { _, items, destination, operation, _ in
-                requests
-                    .withValue {
-                        $0.append("\(items.map(\.id).joined(separator: ",")) to \(destination) as \(operation)")
-                    }
-                try await gate.wait()
-                return BrowseFixtures.transferResult(items, to: destination, renamedTo: [TestFile.aText: "a 2.txt"])
-            }
-        }
-
-        await store.send(.duplicateSelectionTapped) {
-            $0.isPerformingFileAction = true
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = BrowseFeature.TransferRetry(
-                items: [original], destination: TestFolder.documents, operation: .copy, shouldClearClipboard: false,
-                resolution: .keepBoth
-            )
-        }
-        gate.open()
-        await BrowseFixtures.receiveCopyIntoOpenFolder(
-            store,
-            listed: [BrowseFixtures.file("a 2.txt", in: TestFolder.documents)],
-            message: L10n.Browse.transferCopied(1),
-            clearsClipboard: false
-        )
-        #expect(requests.value == ["Documents/a.txt to Documents as copy"])
-    }
-
-    @Test("Duplicate does nothing at the root")
-    func duplicateDoesNothingAtTheRoot() async {
-        let volume = BrowseFixtures.folder(TestFolder.files)
-        var state = makeState("")
-        state.items = [volume]
-        state.selectedItemIDs = [volume.id]
-        let store = BrowseFixtures.store(state)
-
-        await store.send(.duplicateSelectionTapped)
-    }
-
-    @Test("Paste on a folder row checks that folder's listing for clashes, as the web's Paste on a folder does")
-    func pasteIntoAFolderRowChecksThatFolder() async {
-        let photos = BrowseFixtures.folder(TestFolder.photos, in: TestFolder.documents)
-        let clash = BrowseFixtures.file(incoming.name, in: photos.id)
-        let asked = LockIsolated<[String]>([])
-        var state = makeState()
-        state.items = [photos]
-        state.$clipboard.withLock { $0 = FileClipboard(items: [incoming], operation: .copy) }
-        #expect(state.canPaste(into: photos.id))
-        let store = BrowseFixtures.store(state) {
-            $0.filesClient.browse = { _, path in
-                asked.withValue { $0.append(path) }
-                return BrowseResult(items: [clash], access: BrowseTestSupport.fullAccess, path: path)
-            }
-        }
-        let retry = BrowseFeature.TransferRetry(
-            items: [incoming],
-            destination: photos.id,
-            operation: .copy,
-            shouldClearClipboard: false
-        )
-
-        await store.send(.pasteIntoTapped(
-            BrowseFixtures.folder("Elsewhere", in: TestFolder.inbox),
-            keepItemsAfterCopy: true
-        ))
-        await store.send(.pasteIntoTapped(photos, keepItemsAfterCopy: true)) {
-            $0.isPerformingFileAction = true
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = retry
-        }
-        await store.receive(\.transferConflictCheckResponse.success) {
-            $0.isPerformingFileAction = false
-            $0.transferProgress = nil
-            $0.transferConflict = BrowseFeature.TransferConflict(retry: retry, collidingItems: [clash])
-        }
-        #expect(asked.value == [photos.id])
-    }
 }

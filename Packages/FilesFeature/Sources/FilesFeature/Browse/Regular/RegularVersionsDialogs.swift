@@ -9,89 +9,15 @@ struct RegularVersionsDialogs: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .sheet(isPresented: isPresented(\.versionToRestore)) {
-                let version = model.versionToRestore
-                AlertDialog(
-                    icon: .restore,
-                    title: L10n.FileInfo.restoreTitle,
-                    message: version.map { L10n.FileInfo.restoreMessage(VersionsModel.date($0.modifiedAt)) },
-                    confirmTitle: L10n.FileInfo.restoreConfirm,
-                    isDestructive: false,
-                    onConfirm: {
-                        if let version {
-                            _ = model.restoreConfirmed(version)
-                        }
-                    },
-                    onCancel: { model.versionToRestore = nil }
-                )
-            }
-            .sheet(isPresented: isPresented(\.versionToRename)) {
-                let version = model.versionToRename
-                FormSheet(
-                    title: L10n.FileInfo.renameTitle,
-                    confirmTitle: L10n.Common.save,
-                    onCancel: { model.versionToRename = nil },
-                    onConfirm: {
-                        if let version {
-                            model.renameConfirmed(version)
-                        }
-                    }
-                ) {
-                    RegularTextField(
-                        L10n.FileInfo.renamePlaceholder,
-                        text: Binding(
-                            get: { model.renameDraft },
-                            set: { model.renameDraft = FileVersion.cappedLabel($0) }
-                        ),
-                        prompt: L10n.FileInfo.renamePlaceholder
-                    )
-                    .onSubmit {
-                        if let version {
-                            model.renameConfirmed(version)
-                        }
-                    }
-                }
-            }
-            .sheet(isPresented: isPresented(\.versionToDelete)) {
-                let version = model.versionToDelete
-                AlertDialog(
-                    icon: .delete,
-                    title: L10n.FileInfo.deleteTitle,
-                    message: L10n.FileInfo.deleteMessage,
-                    confirmTitle: L10n.Common.delete,
-                    onConfirm: {
-                        if let version {
-                            model.deleteConfirmed(version)
-                        }
-                    },
-                    onCancel: { model.versionToDelete = nil }
-                )
-            }
-            .sheet(isPresented: isPresented(\.replacePicker)) {
+            .sheet(isPresented: model.isPresented(\.versionToRestore)) { restoreDialog }
+            .sheet(isPresented: model.isPresented(\.versionToRename)) { renameSheet }
+            .sheet(isPresented: model.isPresented(\.versionToDelete)) { deleteDialog }
+            .sheet(isPresented: model.isPresented(\.replacePicker)) {
                 if let store = model.replacePicker {
                     DestinationPickerView(store: store)
                 }
             }
-            .sheet(isPresented: isPresented(\.replacement)) {
-                let replacement = model.replacement
-                AlertDialog(
-                    icon: .warning,
-                    title: L10n.FileInfo.replaceTitle,
-                    message: replacement.map {
-                        L10n.FileInfo.replaceMessage(
-                            ($0.targetPath as NSString).lastPathComponent,
-                            VersionsModel.date($0.version.modifiedAt)
-                        )
-                    },
-                    confirmTitle: L10n.Browse.transferConflictReplace,
-                    onConfirm: {
-                        if let replacement {
-                            _ = model.replaceConfirmed(replacement)
-                        }
-                    },
-                    onCancel: { model.replacement = nil }
-                )
-            }
+            .sheet(isPresented: model.isPresented(\.replacement)) { replaceDialog }
             .sheet(item: $model.textPreview) { preview in
                 VersionTextSheet(preview: preview)
             }
@@ -107,12 +33,86 @@ struct RegularVersionsDialogs: ViewModifier {
             }
     }
 
-    private func isPresented(_ keyPath: ReferenceWritableKeyPath<VersionsModel, (some Any)?>) -> Binding<Bool> {
-        Binding(get: { model[keyPath: keyPath] != nil }, set: {
-            if !$0 {
-                model[keyPath: keyPath] = nil
+    private var restoreDialog: some View {
+        let version = model.versionToRestore
+        return AlertDialog(
+            icon: .restore,
+            title: L10n.FileInfo.restoreTitle,
+            message: version.map { L10n.FileInfo.restoreMessage(VersionsModel.date($0.modifiedAt)) },
+            confirmTitle: L10n.FileInfo.restoreConfirm,
+            isDestructive: false,
+            onConfirm: {
+                if let version {
+                    _ = model.restoreConfirmed(version)
+                }
+            },
+            onCancel: { model.versionToRestore = nil }
+        )
+    }
+
+    private var renameSheet: some View {
+        let version = model.versionToRename
+        return FormSheet(
+            title: L10n.FileInfo.renameTitle,
+            confirmTitle: L10n.Common.save,
+            onCancel: { model.versionToRename = nil },
+            onConfirm: {
+                if let version {
+                    model.renameConfirmed(version)
+                }
             }
-        })
+        ) {
+            RegularTextField(
+                L10n.FileInfo.renamePlaceholder,
+                text: Binding(
+                    get: { model.renameDraft },
+                    set: { model.renameDraft = FileVersion.cappedLabel($0) }
+                ),
+                prompt: L10n.FileInfo.renamePlaceholder
+            )
+            .onSubmit {
+                if let version {
+                    model.renameConfirmed(version)
+                }
+            }
+        }
+    }
+
+    private var deleteDialog: some View {
+        let version = model.versionToDelete
+        return AlertDialog(
+            icon: .delete,
+            title: L10n.FileInfo.deleteTitle,
+            message: L10n.FileInfo.deleteMessage,
+            confirmTitle: L10n.Common.delete,
+            onConfirm: {
+                if let version {
+                    model.deleteConfirmed(version)
+                }
+            },
+            onCancel: { model.versionToDelete = nil }
+        )
+    }
+
+    private var replaceDialog: some View {
+        let replacement = model.replacement
+        return AlertDialog(
+            icon: .warning,
+            title: L10n.FileInfo.replaceTitle,
+            message: replacement.map {
+                L10n.FileInfo.replaceMessage(
+                    ($0.targetPath as NSString).lastPathComponent,
+                    VersionsModel.date($0.version.modifiedAt)
+                )
+            },
+            confirmTitle: L10n.Browse.transferConflictReplace,
+            onConfirm: {
+                if let replacement {
+                    _ = model.replaceConfirmed(replacement)
+                }
+            },
+            onCancel: { model.replacement = nil }
+        )
     }
 }
 

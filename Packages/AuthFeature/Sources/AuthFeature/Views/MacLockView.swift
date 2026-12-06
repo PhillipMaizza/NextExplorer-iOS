@@ -159,14 +159,21 @@ struct MacLockView<Actions: View>: View {
                 .padding(.bottom, .space4)
                 .accessibilityAddTraits(.isHeader)
             ForEach(accounts) { account in
-                MacLockAccountRow(account: account, isCurrent: account.id == store.account.id) {
+                MacLockAccountRow(
+                    account: account,
+                    isCurrent: account.id == store.account.id,
+                    isHovered: store.hovered == .account(account.id),
+                    onHover: { store.send(.hoverChanged($0 ? .account(account.id) : nil)) }
+                ) {
                     store.send(.accountTapped(account.id))
                 }
             }
             AddAccountChooser(servers: accounts.servers, arrowEdge: .leading) {
                 store.send(.addAccountTapped(on: $0))
             } label: {
-                MacLockAddAccountLabel()
+                MacLockAddAccountLabel(isHovered: store.hovered == .addAccount) {
+                    store.send(.hoverChanged($0 ? .addAccount : nil))
+                }
             }
             .buttonStyle(.plain)
         }
@@ -194,8 +201,9 @@ struct MacLockView<Actions: View>: View {
 private struct MacLockAccountRow: View {
     let account: AccountSummary
     let isCurrent: Bool
+    let isHovered: Bool
+    let onHover: (Bool) -> Void
     let action: () -> Void
-    @State private var isHovered = false
 
     var body: some View {
         Button(action: action) {
@@ -241,13 +249,14 @@ private struct MacLockAccountRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .onHover { isHovered = $0 }
+        .onHover(perform: onHover)
         .accessibilityAddTraits(isCurrent ? .isSelected : [])
     }
 }
 
 private struct MacLockAddAccountLabel: View {
-    @State private var isHovered = false
+    let isHovered: Bool
+    let onHover: (Bool) -> Void
 
     var body: some View {
         HStack(spacing: .space12) {
@@ -275,7 +284,7 @@ private struct MacLockAddAccountLabel: View {
             }
         }
         .contentShape(Rectangle())
-        .onHover { isHovered = $0 }
+        .onHover(perform: onHover)
     }
 }
 

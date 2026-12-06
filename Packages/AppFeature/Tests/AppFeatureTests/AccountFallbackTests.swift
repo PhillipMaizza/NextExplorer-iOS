@@ -27,6 +27,36 @@ extension AppSuites {
             }
         }
 
+        private func announcedState(droppedName: String) -> AuthenticatedFeature.State {
+            var announced = AuthenticatedFeature.State(serverURL: AppFixtures.serverB, user: AppFixtures.userB)
+            announced.mainTab.signedOutNotice = L10n.Error.accountsSignedOut(droppedName)
+            return announced
+        }
+
+        private func finishHandover(
+            _ store: TestStore<AppFeature.State, AppFeature.Action>,
+            accountList: AsyncGate,
+            confirmation: AsyncGate,
+            announced: AuthenticatedFeature.State
+        ) async {
+            accountList.open()
+            await store.receive(\.accountsRefreshed) {
+                $0.$accounts.withLock { $0 = [] }
+            }
+            confirmation.open()
+            await store.receive(\.sessionValidationResponse) {
+                $0.returnAccountID = nil
+                $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeB }
+                $0.expiredAccountNames = []
+                $0.destination = AppFixtures.confirmed(AppFixtures.serverB, AppFixtures.userB)
+            }
+            await store.receive(\.destination.authenticated.mainTab.accountsSignedOut) {
+                $0.destination = .authenticated(announced)
+            }
+            await store.receive(\.accountsRefreshed)
+            await store.finish()
+        }
+
         @Test("Confirming the signed in user keeps what the account already loaded")
         func validationKeepsTheLoadedTree() async {
             var state = AppFeature.State(destination: AppFixtures.confirmed(AppFixtures.serverA, AppFixtures.userA))
@@ -74,8 +104,7 @@ extension AppSuites {
             }
 
             let droppedName = AccountSummary(credentialsA, isActive: true).displayName
-            var announced = AuthenticatedFeature.State(serverURL: AppFixtures.serverB, user: AppFixtures.userB)
-            announced.mainTab.signedOutNotice = L10n.Error.accountsSignedOut(droppedName)
+            let announced = announcedState(droppedName: droppedName)
 
             await store.send(.sessionValidationResponse(.failure(.sessionExpired), credentialsA))
             await store.receive(\.activeAccountTornDown) {
@@ -87,22 +116,7 @@ extension AppSuites {
             }
             await store.receive(\.destination.authenticated.mainTab.offline.accountDeactivated, AppFixtures.accountA)
             await store.receive(\.destination.authenticated.mainTab.downloadQueue.accountLeft)
-            accountList.open()
-            await store.receive(\.accountsRefreshed) {
-                $0.$accounts.withLock { $0 = [] }
-            }
-            confirmation.open()
-            await store.receive(\.sessionValidationResponse) {
-                $0.returnAccountID = nil
-                $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeB }
-                $0.expiredAccountNames = []
-                $0.destination = AppFixtures.confirmed(AppFixtures.serverB, AppFixtures.userB)
-            }
-            await store.receive(\.destination.authenticated.mainTab.accountsSignedOut) {
-                $0.destination = .authenticated(announced)
-            }
-            await store.receive(\.accountsRefreshed)
-            await store.finish()
+            await finishHandover(store, accountList: accountList, confirmation: confirmation, announced: announced)
         }
 
         @Test("A switch to an account whose session ended goes back to the account it came from")
@@ -134,8 +148,7 @@ extension AppSuites {
                 }
             }
             let droppedName = AccountSummary(credentialsA, isActive: true).displayName
-            var announced = AuthenticatedFeature.State(serverURL: AppFixtures.serverB, user: AppFixtures.userB)
-            announced.mainTab.signedOutNotice = L10n.Error.accountsSignedOut(droppedName)
+            let announced = announcedState(droppedName: droppedName)
 
             await store.send(.sessionValidationResponse(.failure(.sessionExpired), credentialsA))
             await store.receive(\.activeAccountTornDown) {
@@ -146,22 +159,7 @@ extension AppSuites {
             }
             await store.receive(\.destination.authenticated.mainTab.offline.accountDeactivated, AppFixtures.accountA)
             await store.receive(\.destination.authenticated.mainTab.downloadQueue.accountLeft)
-            accountList.open()
-            await store.receive(\.accountsRefreshed) {
-                $0.$accounts.withLock { $0 = [] }
-            }
-            confirmation.open()
-            await store.receive(\.sessionValidationResponse) {
-                $0.returnAccountID = nil
-                $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeB }
-                $0.expiredAccountNames = []
-                $0.destination = AppFixtures.confirmed(AppFixtures.serverB, AppFixtures.userB)
-            }
-            await store.receive(\.destination.authenticated.mainTab.accountsSignedOut) {
-                $0.destination = .authenticated(announced)
-            }
-            await store.receive(\.accountsRefreshed)
-            await store.finish()
+            await finishHandover(store, accountList: accountList, confirmation: confirmation, announced: announced)
         }
 
         struct ProfileCase: Sendable, CustomTestStringConvertible {

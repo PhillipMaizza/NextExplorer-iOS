@@ -1,11 +1,6 @@
 import SwiftUI
 
 private enum Constants {
-    static let iconSize: CGFloat = .iconMedium
-    static let closeIconSize: CGFloat = .iconXSmall
-    static let closeButtonPadding: CGFloat = .space8
-    static let rowSpacing: CGFloat = .space8
-    static let rowToTitleSpacing: CGFloat = .space16
     static let titleLineLimit = 2
 }
 
@@ -54,8 +49,8 @@ public struct DSSheetHeader: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: Constants.rowToTitleSpacing) {
-            HStack(spacing: Constants.rowSpacing) {
+        VStack(alignment: .leading, spacing: .space16) {
+            HStack(spacing: .space8) {
                 if let back {
                     circleButton(IconKit.back, label: back.accessibilityLabel, action: back.action)
                 } else {
@@ -63,10 +58,10 @@ public struct DSSheetHeader: View {
                         .resizable()
                         .scaledToFit()
                         .foregroundStyle(tint)
-                        .frame(width: Constants.iconSize, height: Constants.iconSize)
+                        .frame(width: .iconMedium, height: .iconMedium)
                 }
 
-                Spacer(minLength: Constants.rowSpacing)
+                Spacer(minLength: .space8)
 
                 circleButton(IconKit.close, label: closeAccessibilityLabel, action: onClose)
             }
@@ -86,8 +81,8 @@ public struct DSSheetHeader: View {
                 .resizable()
                 .scaledToFit()
                 .foregroundStyle(Color.primaryDS)
-                .frame(width: Constants.closeIconSize, height: Constants.closeIconSize)
-                .padding(Constants.closeButtonPadding)
+                .frame(width: .iconXSmall, height: .iconXSmall)
+                .padding(.space8)
                 .background(Circle().fill(Color.backgroundSecondary))
                 .dsMinimumHitTarget()
         }

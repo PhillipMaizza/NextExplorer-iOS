@@ -51,6 +51,12 @@ class CountTests(unittest.TestCase):
     def test_system_randomness_is_found_but_a_seeded_generator_is_not(self):
         self.assertEqual(check.count_in("Int.random(in: 0..<3)\nitems.shuffled()\nFuzzStrings.random(using: &rng, maxLength: 4)\n"), {"random": 2})
 
+    def test_an_extension_of_an_isolated_suite_is_covered_but_other_extensions_are_not(self):
+        body = "extension Tests {\n    @Test func a() { _ = TestStore(initialState: 1) {} }\n}\n"
+        isolated = check.isolated_suites(["@Suite(.isolatedDependencies)\n@MainActor\nstruct Tests {}\n"])
+        self.assertEqual(check.count_in(body, isolated), {})
+        self.assertIn(check.ISOLATION, check.count_in(body))
+
     def test_a_comment_is_not_code(self):
         self.assertEqual(check.count_in("// Date() is not used here\nlet x = 1 // UUID()\n"), {})
 

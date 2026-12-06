@@ -88,7 +88,7 @@
             path: "Documents",
             dateModified: .distantPast,
             size: 0,
-            kind: "directory"
+            kind: FileItem.directoryKind
         )
     }
 

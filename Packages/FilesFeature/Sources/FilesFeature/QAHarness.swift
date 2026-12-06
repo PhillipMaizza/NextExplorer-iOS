@@ -109,7 +109,7 @@ public struct QAHarness: View {
     }
 
     private static func dir(_ name: String, _ ymd: String) -> FileItem {
-        FileItem(name: name, path: "", dateModified: date(ymd), size: 0, kind: "directory")
+        FileItem(name: name, path: "", dateModified: date(ymd), size: 0, kind: FileItem.directoryKind)
     }
 
     private static func file(_ name: String, _ kind: String, _ size: Int64, _ ymd: String, thumb: Bool) -> FileItem {

@@ -64,7 +64,7 @@ enum GoToPathFixture {
     }
 
     static func folder(_ path: String) -> FileMetadata {
-        metadata(path, kind: "directory")
+        metadata(path, kind: FileItem.directoryKind)
     }
 
     static func file(_ path: String) -> FileMetadata {

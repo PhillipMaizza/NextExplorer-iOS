@@ -183,7 +183,7 @@ private struct RegularRefreshButton: View {
         .buttonStyle(DSPressableButtonStyle())
         .allowsHitTesting(!phase.isCompact)
         .fixedSize()
-        .animation(DSMotion.controlMorph, value: phase)
+        .animation(DSMotion.listDiff, value: phase)
         .accessibilityLabel(L10n.ActivityLog.refresh)
     }
 }

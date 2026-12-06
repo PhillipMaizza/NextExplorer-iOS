@@ -39,7 +39,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
     func body(content: Content) -> some View {
         #if os(iOS)
             if isInPanel {
-                VStack(alignment: .leading, spacing: Metrics.gap) {
+                VStack(alignment: .leading, spacing: .space8) {
                     content
                     if isPresented {
                         popover()
@@ -53,20 +53,8 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
                 content
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { anchor = $0 }
                     .background {
-                        OverFullScreenCover(isPresented: isCoverShown, toolbarItemID: toolbarItemID) { toolbarFrame in
-                            DSPopoverLayer(
-                                anchor: toolbarFrame ?? anchor,
-                                alignment: alignment,
-                                isPresented: isPresented,
-                                onDismiss: { isPresented = false },
-                                onHidden: { setCover(false) },
-                                content: popover
-                            )
-                            .environment(\.colorScheme, colorScheme)
-                            .environment(\.dynamicTypeSize, dynamicTypeSize)
-                            .environment(\.layoutDirection, layoutDirection)
-                            .environment(\.locale, locale)
-                            .environment(\.isRegularLayout, isRegularLayout)
+                        OverFullScreenCover(isPresented: isCoverShown, toolbarItemID: toolbarItemID) {
+                            coverLayer($0)
                         }
                     }
                     .onChange(of: isPresented, initial: true) { _, presented in
@@ -94,6 +82,22 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
             return point.x <= UnitPoint.leading.x ? .leading : .center
         }
 
+        private func coverLayer(_ toolbarFrame: CGRect?) -> some View {
+            DSPopoverLayer(
+                anchor: toolbarFrame ?? anchor,
+                alignment: alignment,
+                isPresented: isPresented,
+                onDismiss: { isPresented = false },
+                onHidden: { setCover(false) },
+                content: popover
+            )
+            .environment(\.colorScheme, colorScheme)
+            .environment(\.dynamicTypeSize, dynamicTypeSize)
+            .environment(\.layoutDirection, layoutDirection)
+            .environment(\.locale, locale)
+            .environment(\.isRegularLayout, isRegularLayout)
+        }
+
         private func setCover(_ isShown: Bool) {
             withTransaction(\.disablesAnimations, true) { isCoverShown = isShown }
         }
@@ -102,10 +106,6 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
 
 #if os(iOS)
     private enum Metrics {
-        static let gap: CGFloat = .space8
-        static let margin: CGFloat = .space16
-        static let shadowRadius: CGFloat = .space24
-        static let shadowY: CGFloat = .space8
         static let shadowOpacity: Double = 0.18
         static let enterScale: CGFloat = 0.96
         static let shape = RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
@@ -180,8 +180,8 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
                 .clipShape(Metrics.shape)
                 .shadow(
                     color: .black.opacity(Metrics.shadowOpacity),
-                    radius: Metrics.shadowRadius,
-                    y: Metrics.shadowY
+                    radius: .space24,
+                    y: .space8
                 )
                 .environment(\.isInDSPopoverPanel, true)
                 .environment(\.closeDSPopover, DSPopoverCloser(close: close))
@@ -341,16 +341,16 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
         func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) {
             guard let panel = subviews.first else { return }
             let size = panel.sizeThatFits(.unspecified)
-            let below = anchor.maxY + Metrics.gap
-            let above = anchor.minY - Metrics.gap - size.height
-            let fitsBelow = below + size.height <= bounds.height - Metrics.margin
-            let y = fitsBelow || above < Metrics.margin ? below : above
+            let below = anchor.maxY + .space8
+            let above = anchor.minY - .space8 - size.height
+            let fitsBelow = below + size.height <= bounds.height - .space16
+            let y = fitsBelow || above < .space16 ? below : above
             let x: CGFloat = switch alignment {
             case .leading: anchor.minX
             case .trailing: anchor.maxX - size.width
             default: anchor.midX - size.width / 2
             }
-            let clampedX = min(max(x, Metrics.margin), bounds.width - Metrics.margin - size.width)
+            let clampedX = min(max(x, .space16), bounds.width - .space16 - size.width)
             panel.place(
                 at: CGPoint(x: bounds.minX + clampedX, y: bounds.minY + y),
                 proposal: ProposedViewSize(size)

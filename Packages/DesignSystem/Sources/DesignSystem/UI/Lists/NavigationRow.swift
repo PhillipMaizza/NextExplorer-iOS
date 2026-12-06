@@ -1,9 +1,6 @@
 import SwiftUI
 
 private enum Constants {
-    static let iconSize: CGFloat = .iconSmall
-    static let chevronSize: CGFloat = .iconXSmall
-    static let rowSpacing: CGFloat = .space8
     /// A trailing detail (e.g. a server host:port) stays on one line and shrinks to fit the
     /// space the title leaves before it would truncate.
     static let detailMinScale: CGFloat = 0.6
@@ -71,22 +68,22 @@ public struct DSNavigationRow: View {
 
     private var rowLabel: some View {
         Label {
-            HStack(spacing: Constants.rowSpacing) {
+            HStack(spacing: .space8) {
                 Text(title).type(.body2(role.titleTrait), style: role.titleStyle)
-                Spacer(minLength: Constants.rowSpacing)
+                Spacer(minLength: .space8)
                 accessoryView
             }
         } icon: {
             if isLoading {
                 DSSpinner()
                     .tint(role.iconColor)
-                    .frame(width: Constants.iconSize, height: Constants.iconSize)
+                    .frame(width: .iconSmall, height: .iconSmall)
             } else {
                 icon
                     .resizable()
                     .scaledToFit()
                     .foregroundStyle(role.iconColor)
-                    .frame(width: Constants.iconSize, height: Constants.iconSize)
+                    .frame(width: .iconSmall, height: .iconSmall)
             }
         }
         .fullRowHitArea()
@@ -101,7 +98,7 @@ public struct DSNavigationRow: View {
                 .resizable()
                 .scaledToFit()
                 .foregroundStyle(Color.tertiaryDS)
-                .frame(width: Constants.chevronSize, height: Constants.chevronSize)
+                .frame(width: .iconXSmall, height: .iconXSmall)
         case let .detail(text):
             // A numeric text transition so a changing value (a cache/offline size after a clear)
             // rolls over instead of snapping.

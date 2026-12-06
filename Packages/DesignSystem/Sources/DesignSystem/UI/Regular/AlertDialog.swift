@@ -4,13 +4,6 @@ import SwiftUI
 
 private enum Constants {
     static let width: CGFloat = 280
-    static let tileSize: CGFloat = .size56
-    static let tileRadius: CGFloat = .radiusMedium
-    static let glyphSize: CGFloat = .size24
-    static let topPadding: CGFloat = .space24
-    static let sidePadding: CGFloat = .space16
-    static let bottomPadding: CGFloat = .space16
-    static let buttonHeight: CGFloat = .size32
 }
 
 public struct AlertDialog<Accessory: View>: View {
@@ -70,11 +63,11 @@ public struct AlertDialog<Accessory: View>: View {
             icon.image
                 .resizable()
                 .scaledToFit()
-                .frame(width: Constants.glyphSize, height: Constants.glyphSize)
+                .frame(width: .size24, height: .size24)
                 .foregroundStyle(isDestructive ? Color.macTagRed : Color.macTagBlue)
-                .frame(width: Constants.tileSize, height: Constants.tileSize)
+                .frame(width: .size56, height: .size56)
                 .background(isDestructive ? Color.macTagRedFill : Color.macTagBlueFill)
-                .clipShape(RoundedRectangle(cornerRadius: Constants.tileRadius, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous))
                 .padding(.bottom, .space4)
                 .accessibilityHidden(true)
             Text(title)
@@ -97,7 +90,7 @@ public struct AlertDialog<Accessory: View>: View {
                             RegularSpinner()
                         }
                     }
-                    .frame(maxWidth: .infinity, minHeight: Constants.buttonHeight)
+                    .frame(maxWidth: .infinity, minHeight: .size32)
                 }
                 .buttonStyle(.macDS(isDestructive ? .failure : .primary, size: .small))
                 .keyboardShortcut(isDestructive ? nil : .defaultAction)
@@ -117,9 +110,9 @@ public struct AlertDialog<Accessory: View>: View {
             .padding(.top, .space8)
         }
         .multilineTextAlignment(.center)
-        .padding(.top, Constants.topPadding)
-        .padding(.horizontal, Constants.sidePadding)
-        .padding(.bottom, Constants.bottomPadding)
+        .padding(.top, .space24)
+        .padding(.horizontal, .space16)
+        .padding(.bottom, .space16)
         .frame(width: Constants.width)
         .interactiveDismissDisabled()
         #if os(iOS)
@@ -134,7 +127,7 @@ public struct AlertDialog<Accessory: View>: View {
 
     private func button(_ title: String, style: DSButtonStyle, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(title).frame(maxWidth: .infinity, minHeight: Constants.buttonHeight)
+            Text(title).frame(maxWidth: .infinity, minHeight: .size32)
         }
         .buttonStyle(.macDS(style, size: .small))
     }

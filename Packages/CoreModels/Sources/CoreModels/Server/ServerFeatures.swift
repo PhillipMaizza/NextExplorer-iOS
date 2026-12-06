@@ -87,18 +87,18 @@ public struct ServerFeatures: Equatable, Sendable, Decodable {
         let maxChunkSizeBytes: Int?
     }
 
-    private struct SearchSection: Decodable {
-        struct Index: Decodable {
-            let isEnabled: Bool?
-            let lockedBy: String?
+    private struct SearchIndexSection: Decodable {
+        let isEnabled: Bool?
+        let lockedBy: String?
 
-            private enum CodingKeys: String, CodingKey {
-                case lockedBy
-                case isEnabled = "enabled"
-            }
+        private enum CodingKeys: String, CodingKey {
+            case lockedBy
+            case isEnabled = "enabled"
         }
+    }
 
-        let index: Index?
+    private struct SearchSection: Decodable {
+        let index: SearchIndexSection?
     }
 
     private struct ArchivesSection: Decodable {
@@ -179,7 +179,7 @@ public struct TrashAvailability: Equatable, Sendable, Decodable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        isEnabled = try container.decodeIfPresent(Bool.self, forKey: .enabled) ?? false
+        isEnabled = try container.value(.enabled, false)
         retentionDays = try container.decodeIfPresent(Int.self, forKey: .retentionDays)
     }
 }

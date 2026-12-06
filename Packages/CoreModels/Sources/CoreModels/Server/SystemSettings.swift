@@ -30,10 +30,10 @@ public struct ThumbnailSettings: Equatable, Sendable, Decodable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let defaults = ThumbnailSettings()
-        isEnabled = try container.decodeIfPresent(Bool.self, forKey: .enabled) ?? defaults.isEnabled
-        size = try container.decodeIfPresent(Int.self, forKey: .size) ?? defaults.size
-        quality = try container.decodeIfPresent(Int.self, forKey: .quality) ?? defaults.quality
-        concurrency = try container.decodeIfPresent(Int.self, forKey: .concurrency) ?? defaults.concurrency
+        isEnabled = try container.value(.enabled, defaults.isEnabled)
+        size = try container.value(.size, defaults.size)
+        quality = try container.value(.quality, defaults.quality)
+        concurrency = try container.value(.concurrency, defaults.concurrency)
     }
 }
 
@@ -117,8 +117,8 @@ public struct AccessRule: Equatable, Sendable, Codable, Identifiable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decode(String.self, forKey: .id)
         path = try container.decode(String.self, forKey: .path)
-        isRecursive = try container.decodeIfPresent(Bool.self, forKey: .recursive) ?? false
-        permission = try container.decodeIfPresent(Permission.self, forKey: .permissions) ?? .readWrite
+        isRecursive = try container.value(.recursive, false)
+        permission = try container.value(.permissions, .readWrite)
     }
 
     public func encode(to encoder: Encoder) throws {

@@ -66,9 +66,9 @@
                             .transition(MacWindowActions.buttonTransition)
                     }
                 }
-                .animation(DSMotion.controlMorph, value: refresh != nil)
+                .animation(DSMotion.listDiff, value: refresh != nil)
                 .padding(.leading, max(.zero, sidebarWidth - leadingInset))
-                .animation(DSMotion.controlMorph, value: isSidebarCompact)
+                .animation(DSMotion.listDiff, value: isSidebarCompact)
                 TopBarSearch(
                     text: searchText,
                     prompt: searchPrompt
@@ -82,7 +82,7 @@
                     }
                     actions
                 }
-                .animation(DSMotion.controlMorph, value: isDownloadsButtonVisible)
+                .animation(DSMotion.listDiff, value: isDownloadsButtonVisible)
             }
             .padding(.leading, leadingInset)
             .padding(.trailing, trailingInset)

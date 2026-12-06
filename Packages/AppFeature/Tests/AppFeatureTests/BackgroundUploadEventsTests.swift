@@ -9,42 +9,7 @@ import TestUtils
 
 @Suite("Background upload events")
 struct BackgroundUploadEventsTests {
-    private let server = URL(string: TestHost.serverURLString) ?? URL(fileURLWithPath: "/")
-
-    private func credentials(username: String) -> SessionCredentials {
-        SessionCredentials(
-            serverBaseURL: server, authMode: .local, cookieName: TestSession.cookieName,
-            cookieValue: TestSession.cookieValue,
-            cookieDomain: TestHost.server, cookiePath: "/", isCookieSecure: true, expiresAt: nil, username: username
-        )
-    }
-
-    private func authClient(
-        active: String?, sessions: [SessionCredentials], me: @escaping @Sendable (URL) async throws -> User
-    ) -> AuthClient {
-        var client = AuthClient()
-        client.me = me
-        client.listSessions = { sessions }
-        client.activeAccountID = { active }
-        return client
-    }
-
-    private func shareUploads(
-        flagged: Set<String>,
-        cleared: LockIsolated<[String]>,
-        retried: LockIsolated<[SessionCredentials]> = LockIsolated([])
-    ) -> ShareUploadsClient {
-        ShareUploadsClient(
-            cancel: { _ in },
-            accountsNeedingSignIn: { flagged },
-            clearNeedsSignIn: { id in cleared.withValue { $0.append(id) } },
-            retryRefused: { credentials in
-                retried.withValue { $0.append(credentials) }
-                return 1
-            },
-            pendingDeferred: { _ in [] }
-        )
-    }
+    let server = URL(string: TestHost.serverURLString) ?? URL(fileURLWithPath: "/")
 
     private let user = User(id: "1", username: TestAccount.username, email: nil, roles: [])
 

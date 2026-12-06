@@ -319,9 +319,15 @@ private enum PreviewFixture {
         path: "Documents",
         dateModified: .distantPast,
         size: 0,
-        kind: "directory"
+        kind: FileItem.directoryKind
     )
-    let photos = FileItem(name: "Photos", path: "Documents", dateModified: .distantPast, size: 0, kind: "directory")
+    let photos = FileItem(
+        name: "Photos",
+        path: "Documents",
+        dateModified: .distantPast,
+        size: 0,
+        kind: FileItem.directoryKind
+    )
     return PreviewFixture.inspector(
         [invoices, photos, PreviewFixture.file("notes.txt", kind: "txt", size: 4_000, daysAgo: 3)],
         folderSizes: [invoices.id: 12_400_000]
@@ -334,9 +340,15 @@ private enum PreviewFixture {
         path: "Documents",
         dateModified: .distantPast,
         size: 0,
-        kind: "directory"
+        kind: FileItem.directoryKind
     )
-    let photos = FileItem(name: "Photos", path: "Documents", dateModified: .distantPast, size: 0, kind: "directory")
+    let photos = FileItem(
+        name: "Photos",
+        path: "Documents",
+        dateModified: .distantPast,
+        size: 0,
+        kind: FileItem.directoryKind
+    )
     return PreviewFixture.inspector([invoices, photos], folderSizes: [invoices.id: 12_400_000, photos.id: 800_000])
 }
 

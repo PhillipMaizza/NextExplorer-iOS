@@ -96,7 +96,6 @@ public struct OfflineDownloadsFeature {
         /// run on every quick app switch. A reconnect or a manual update bypasses it.
         static let autoSyncMinInterval: TimeInterval = 300
         static let notFoundStatusCode = 404
-        static let directoryKind = "directory"
     }
 
     private struct CancelID: Hashable {
@@ -431,7 +430,7 @@ public struct OfflineDownloadsFeature {
             path: (root.path as NSString).deletingLastPathComponent,
             dateModified: Date(),
             size: 0,
-            kind: root.isDirectory ? Constants.directoryKind : (root.path as NSString).pathExtension
+            kind: root.isDirectory ? FileItem.directoryKind : (root.path as NSString).pathExtension
         )
     }
 

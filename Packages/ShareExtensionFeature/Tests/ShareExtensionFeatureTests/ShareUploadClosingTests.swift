@@ -31,6 +31,15 @@ extension ShareUploadFeatureTests {
             }
         }
 
+        private func suspendRecordingCancellation(_ wasCancelled: LockIsolated<Bool>) async throws {
+            do {
+                try await suspendUntilCancelled()
+            } catch {
+                wasCancelled.setValue(true)
+                throw error
+            }
+        }
+
         private static let longerThanAnyCloseDelay: Duration = .seconds(60)
 
         @Test
@@ -55,12 +64,7 @@ extension ShareUploadFeatureTests {
                 $0.sharedItems.count = { 2 }
                 $0.sharedItems.prepare = { _, _, _, _, _ in
                     signalEntered.yield()
-                    do {
-                        try await suspendUntilCancelled()
-                    } catch {
-                        wasCancelled.setValue(true)
-                        throw error
-                    }
+                    try await suspendRecordingCancellation(wasCancelled)
                     return PreparationReport(stagedCount: 2, failures: [])
                 }
                 $0.sharedItems.discard = { calls.record(ShareExtensionFeatureTestValue.discardCall) }

@@ -42,19 +42,19 @@ extension FilesService {
     }
 
     struct PatchThumbnailsBody: Encodable {
-        struct Thumbnails: Encodable {
-            let isEnabled: Bool
-            let size: Int
-            let quality: Int
-            let concurrency: Int
+        let thumbnails: ThumbnailsPatch
+    }
 
-            private enum CodingKeys: String, CodingKey {
-                case size, quality, concurrency
-                case isEnabled = "enabled"
-            }
+    struct ThumbnailsPatch: Encodable {
+        let isEnabled: Bool
+        let size: Int
+        let quality: Int
+        let concurrency: Int
+
+        private enum CodingKeys: String, CodingKey {
+            case size, quality, concurrency
+            case isEnabled = "enabled"
         }
-
-        let thumbnails: Thumbnails
     }
 
     struct PatchAccessBody: Encodable {

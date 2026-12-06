@@ -152,7 +152,7 @@ private extension ThumbnailSettingsFeature.State {
         error: String? = nil,
         unavailable: Bool = false
     ) -> Self {
-        var state = ThumbnailSettingsFeature.State(serverURL: URL(string: "https://files.example.com")!)
+        var state = ThumbnailSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
         state.loaded = loaded
         state.draft = loaded ?? ThumbnailSettings()
         state.phase = isLoading ? .loading : (loaded != nil || unavailable ? .loaded : .idle)

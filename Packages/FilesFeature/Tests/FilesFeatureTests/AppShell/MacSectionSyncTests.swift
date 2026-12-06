@@ -169,26 +169,17 @@ import TestUtils
 
         @Test("A change in a pushed Favorites folder reloads the Browse screens showing that folder")
         func aChangeInAFavoritesFolderReloadsBrowse() async {
-            let folder = FileItem(
-                name: "New",
-                path: TestFolder.docs,
-                dateModified: MockDate.date,
-                size: 0,
-                kind: FileItem.directoryKind
+            let folder = BrowseFixtures.folder("New", in: TestFolder.docs)
+            let pushed = BrowseFeature.State(
+                serverURL: serverURL,
+                directoryPath: TestFolder.docs,
+                title: TestFolder.docs
             )
             var pushedID = StackElementID(0)
             let listing = AsyncGate()
             let store = makeStore {
-                $0.favorites.path.append(BrowseFeature.State(
-                    serverURL: serverURL,
-                    directoryPath: TestFolder.docs,
-                    title: TestFolder.docs
-                ))
-                $0.browse.path.append(BrowseFeature.State(
-                    serverURL: serverURL,
-                    directoryPath: TestFolder.docs,
-                    title: TestFolder.docs
-                ))
+                $0.favorites.path.append(pushed)
+                $0.browse.path.append(pushed)
                 pushedID = $0.favorites.path.ids[0]
             } configure: {
                 $0.holdFolderListings([TestFolder.docs: listing])

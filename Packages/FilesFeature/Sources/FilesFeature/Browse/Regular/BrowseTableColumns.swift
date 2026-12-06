@@ -67,7 +67,13 @@ struct BrowseTableColumns: Equatable {
 
 extension FileItem {
     static var personalSpaceRow: FileItem {
-        FileItem(name: PersonalSpace.rootPath, path: "", dateModified: .distantPast, size: 0, kind: "directory")
+        FileItem(
+            name: PersonalSpace.rootPath,
+            path: "",
+            dateModified: .distantPast,
+            size: 0,
+            kind: FileItem.directoryKind
+        )
     }
 }
 

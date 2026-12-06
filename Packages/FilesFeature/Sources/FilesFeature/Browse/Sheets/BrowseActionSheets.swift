@@ -28,73 +28,89 @@ struct BrowseActionSheets: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .sheet(item: destinationPickerBinding, onDismiss: { isDestinationPickerOnScreen = false }) { pickerStore in
-                DestinationPickerView(store: pickerStore)
-                    .onAppear { isDestinationPickerOnScreen = true }
-                #if os(macOS)
-                    .environment(\.pickerItemTile, PickerItemTile { [serverURL = store.serverURL] item, size in
-                        AnyView(FileTile(item: item, serverURL: serverURL, size: size, shouldShowPlayBadge: false))
-                    })
-                #endif
+            .sheet(item: destinationPickerBinding, onDismiss: { isDestinationPickerOnScreen = false }) {
+                destinationPicker($0)
             }
             .dsAlert(isPresented: deleteBinding) { deleteSheet }
             .dsAlert(isPresented: keptBinding) { keptSheet }
             .dsSheet(item: renameBinding) { renameSheet($0) }
             .dsSheet(item: shareBinding) { shareSheet($0) }
-            .dsAlert(isPresented: transferConflictBinding) {
-                DSAlertSheet.transferConflict(store.transferConflict) { choice in
-                    store.send(.transferConflictResolved(choice), animation: choice == nil ? nil : DSMotion.listDiff)
-                }
-            }
+            .dsAlert(isPresented: transferConflictBinding) { transferConflictAlert }
         #if os(iOS)
             .dsSheet(item: infoBinding) { BrowseInfoSheetContent(store: store, phase: $0, versions: versions) }
-            .navigationDestination(item: versionsBinding) { item in
-                VersionsPage(
-                    item: item,
-                    serverURL: store.serverURL,
-                    account: store.cacheScope,
-                    model: versions,
-                    onFilesChanged: { store.send(.refreshButtonTapped) }
-                )
-            }
-            .dsSheet(isPresented: bulkDownloadSheetBinding) {
-                BrowseDownloadChoiceSheet(
-                    count: store.bulkDownloadChoice?.count ?? 0,
-                    archiveName: store.bulkArchiveName,
-                    onSave: { store.send(.bulkDownloadSaved($0, to: $1)) },
-                    onCancel: { store.send(.bulkDownloadChoiceMade(nil)) }
-                )
-            }
-            .dsSheet(isPresented: archivePasswordSheetBinding) {
-                if let prompt = store.archivePasswordPrompt {
-                    ArchivePasswordSheet(store: store, prompt: prompt)
-                }
-            }
-            .sheet(isPresented: archivePasswordBinding) {
-                if let prompt = store.archivePasswordPrompt {
-                    ArchivePasswordAlert(store: store, prompt: prompt)
-                }
-            }
+            .navigationDestination(item: versionsBinding) { versionsPage($0) }
+            .dsSheet(isPresented: bulkDownloadSheetBinding) { bulkDownloadSheet }
+            .dsSheet(isPresented: archivePasswordSheetBinding) { archivePasswordSheet }
+            .sheet(isPresented: archivePasswordBinding) { archivePasswordAlert }
         #else
-            .sheet(isPresented: archivePasswordBinding) {
-                if let prompt = store.archivePasswordPrompt {
-                    ArchivePasswordAlert(store: store, prompt: prompt)
-                }
-            }
-            .dsAlert(isPresented: bulkDownloadBinding) {
-                DSAlertSheet(
-                    icon: .download,
-                    title: L10n.Browse.downloadAsTitle(store.bulkDownloadChoice?.count ?? 0),
-                    confirmTitle: L10n.Browse.downloadOneArchive,
-                    dismissTitle: L10n.Common.cancel,
-                    neutralTitle: L10n.Browse.downloadSeparateFiles,
-                    onConfirm: { store.send(.bulkDownloadChoiceMade(.oneArchive)) },
-                    onNeutral: { store.send(.bulkDownloadChoiceMade(.separateFiles)) },
-                    onDismiss: { store.send(.bulkDownloadChoiceMade(nil)) }
-                )
-            }
+            .sheet(isPresented: archivePasswordBinding) { archivePasswordAlert }
+            .dsAlert(isPresented: bulkDownloadBinding) { bulkDownloadAlert }
         #endif
     }
+
+    private func destinationPicker(_ pickerStore: StoreOf<DestinationPickerFeature>) -> some View {
+        DestinationPickerView(store: pickerStore)
+            .onAppear { isDestinationPickerOnScreen = true }
+        #if os(macOS)
+            .environment(\.pickerItemTile, PickerItemTile { [serverURL = store.serverURL] item, size in
+                AnyView(FileTile(item: item, serverURL: serverURL, size: size, shouldShowPlayBadge: false))
+            })
+        #endif
+    }
+
+    private var transferConflictAlert: DSAlertSheet {
+        DSAlertSheet.transferConflict(store.transferConflict) { choice in
+            store.send(.transferConflictResolved(choice), animation: choice == nil ? nil : DSMotion.listDiff)
+        }
+    }
+
+    @ViewBuilder
+    private var archivePasswordAlert: some View {
+        if let prompt = store.archivePasswordPrompt {
+            ArchivePasswordAlert(store: store, prompt: prompt)
+        }
+    }
+
+    #if os(iOS)
+        private func versionsPage(_ item: FileItem) -> some View {
+            VersionsPage(
+                item: item,
+                serverURL: store.serverURL,
+                account: store.cacheScope,
+                model: versions,
+                onFilesChanged: { store.send(.refreshButtonTapped) }
+            )
+        }
+
+        private var bulkDownloadSheet: some View {
+            BrowseDownloadChoiceSheet(
+                count: store.bulkDownloadChoice?.count ?? 0,
+                archiveName: store.bulkArchiveName,
+                onSave: { store.send(.bulkDownloadSaved($0, to: $1)) },
+                onCancel: { store.send(.bulkDownloadChoiceMade(nil)) }
+            )
+        }
+
+        @ViewBuilder
+        private var archivePasswordSheet: some View {
+            if let prompt = store.archivePasswordPrompt {
+                ArchivePasswordSheet(store: store, prompt: prompt)
+            }
+        }
+    #else
+        private var bulkDownloadAlert: DSAlertSheet {
+            DSAlertSheet(
+                icon: .download,
+                title: L10n.Browse.downloadAsTitle(store.bulkDownloadChoice?.count ?? 0),
+                confirmTitle: L10n.Browse.downloadOneArchive,
+                dismissTitle: L10n.Common.cancel,
+                neutralTitle: L10n.Browse.downloadSeparateFiles,
+                onConfirm: { store.send(.bulkDownloadChoiceMade(.oneArchive)) },
+                onNeutral: { store.send(.bulkDownloadChoiceMade(.separateFiles)) },
+                onDismiss: { store.send(.bulkDownloadChoiceMade(nil)) }
+            )
+        }
+    #endif
 
     #if os(iOS)
         private var versionsBinding: Binding<FileItem?> {
@@ -288,62 +304,10 @@ struct BrowseListSheets: ViewModifier {
             .dsAlert(isPresented: Binding(
                 get: { store.bulkDeletePhase.isConfirming && BrowseDeleteCopy.isReady(store.deleteImpactCheck) },
                 set: { _ in }
-            )) {
-                BrowseDeleteCopy.alert(
-                    title: BrowseDeleteCopy.bulkTitle(store),
-                    check: store.deleteImpactCheck,
-                    onConfirm: { store.send(.bulkDeleteConfirmed) },
-                    onDeletePermanently: { store.send(.bulkDeletePermanentlyConfirmed) },
-                    onDismiss: { store.send(.bulkDeleteCancelled) }
-                )
-            }
-            .dsSheet(isPresented: $isSortSheetPresented) {
-                SortSheet(
-                    options: BrowseFeature.SortOption.allCases,
-                    directions: BrowseFeature.SortDirection.allCases,
-                    sortOption: store.sortOption,
-                    sortDirection: store.sortDirection,
-                    optionIcon: { $0.icon },
-                    optionTitle: { $0.title },
-                    directionIcon: { $0.icon },
-                    directionTitle: { $0.title },
-                    onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
-                    onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) },
-                    onDismiss: { isSortSheetPresented = false }
-                )
-            }
-            .dsSheet(isPresented: newFolderBinding) {
-                NameInputSheet(
-                    icon: IconKit.folder,
-                    title: L10n.Browse.newFolderTitle,
-                    placeholder: L10n.Browse.newFolderPlaceholder,
-                    confirmTitle: L10n.Browse.newFolderConfirm,
-                    isBusy: store.isPerformingFileAction,
-                    additionalRule: { [items = store.items] name in
-                        FileNameValidation.takenMessage(name, in: items)
-                    },
-                    onConfirm: { store.send(.newFolderConfirmed($0)) },
-                    onCancel: { store.send(.newFolderCancelled) }
-                )
-            }
-            .dsSheet(isPresented: newFileBinding) {
-                NameInputSheet(
-                    icon: IconKit.newFile,
-                    title: L10n.Browse.newFileTitle,
-                    placeholder: L10n.Browse.newFilePlaceholder,
-                    confirmTitle: L10n.Browse.newFolderConfirm,
-                    isBusy: store.isPerformingFileAction,
-                    additionalRule: { [extensions = store.newFileServerExtensions, items = store.items] name in
-                        EditableTextFiles.isEditable(name: name, serverExtensions: extensions)
-                            ? FileNameValidation.takenMessage(name, in: items)
-                            : L10n.Browse.newFileTypeHint
-                    },
-                    hint: L10n.Browse.newFileTypeHint,
-                    shouldCapitalizeWords: false,
-                    onConfirm: { store.send(.newFileConfirmed($0)) },
-                    onCancel: { store.send(.newFileCancelled) }
-                )
-            }
+            )) { bulkDeleteAlert }
+            .dsSheet(isPresented: $isSortSheetPresented) { sortSheet }
+            .dsSheet(isPresented: newFolderBinding) { newFolderSheet }
+            .dsSheet(isPresented: newFileBinding) { newFileSheet }
             .offlineRemovalAlert(
                 store.previewItem == nil ? store.offlineRemoval : nil,
                 onConfirm: { store.send(.offlineRemovalConfirmed, animation: DSMotion.listDiff) },
@@ -354,23 +318,80 @@ struct BrowseListSheets: ViewModifier {
         #endif
     }
 
-    private var newFileBinding: Binding<Bool> {
-        Binding(
-            get: { store.isNewFileSheetPresented },
-            set: {
-                if !$0 {
-                    store.send(.newFileCancelled)
-                }
-            }
+    private var bulkDeleteAlert: DSAlertSheet {
+        BrowseDeleteCopy.alert(
+            title: BrowseDeleteCopy.bulkTitle(store),
+            check: store.deleteImpactCheck,
+            onConfirm: { store.send(.bulkDeleteConfirmed) },
+            onDeletePermanently: { store.send(.bulkDeletePermanentlyConfirmed) },
+            onDismiss: { store.send(.bulkDeleteCancelled) }
         )
     }
 
+    private var sortSheet: some View {
+        SortSheet(
+            options: BrowseFeature.SortOption.allCases,
+            directions: BrowseFeature.SortDirection.allCases,
+            sortOption: store.sortOption,
+            sortDirection: store.sortDirection,
+            optionIcon: { $0.icon },
+            optionTitle: { $0.title },
+            directionIcon: { $0.icon },
+            directionTitle: { $0.title },
+            onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
+            onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) },
+            onDismiss: { isSortSheetPresented = false }
+        )
+    }
+
+    private var newFolderSheet: some View {
+        NameInputSheet(
+            icon: IconKit.folder,
+            title: L10n.Browse.newFolderTitle,
+            placeholder: L10n.Browse.newFolderPlaceholder,
+            confirmTitle: L10n.Browse.newFolderConfirm,
+            isBusy: store.isPerformingFileAction,
+            additionalRule: { [items = store.items] name in
+                FileNameValidation.takenMessage(name, in: items)
+            },
+            onConfirm: { store.send(.newFolderConfirmed($0)) },
+            onCancel: { store.send(.newFolderCancelled) }
+        )
+    }
+
+    private var newFileSheet: some View {
+        NameInputSheet(
+            icon: IconKit.newFile,
+            title: L10n.Browse.newFileTitle,
+            placeholder: L10n.Browse.newFilePlaceholder,
+            confirmTitle: L10n.Browse.newFolderConfirm,
+            isBusy: store.isPerformingFileAction,
+            additionalRule: { [extensions = store.newFileServerExtensions, items = store.items] name in
+                EditableTextFiles.isEditable(name: name, serverExtensions: extensions)
+                    ? FileNameValidation.takenMessage(name, in: items)
+                    : L10n.Browse.newFileTypeHint
+            },
+            hint: L10n.Browse.newFileTypeHint,
+            shouldCapitalizeWords: false,
+            onConfirm: { store.send(.newFileConfirmed($0)) },
+            onCancel: { store.send(.newFileCancelled) }
+        )
+    }
+
+    private var newFileBinding: Binding<Bool> {
+        cancelling(store.isNewFileSheetPresented, .newFileCancelled)
+    }
+
     private var newFolderBinding: Binding<Bool> {
+        cancelling(store.isNewFolderSheetPresented, .newFolderCancelled)
+    }
+
+    private func cancelling(_ isPresented: Bool, _ action: BrowseFeature.Action) -> Binding<Bool> {
         Binding(
-            get: { store.isNewFolderSheetPresented },
+            get: { isPresented },
             set: {
                 if !$0 {
-                    store.send(.newFolderCancelled)
+                    store.send(action)
                 }
             }
         )

@@ -8,6 +8,12 @@ import TestUtils
 @MainActor
 @Suite("ClientCertificateFeature", .isolatedDependencies)
 struct ClientCertificateFeatureTests {
+    private struct InstallCall: Sendable {
+        let data: Data
+        let passphrase: String
+        let origin: ClientCertificateOrigin
+    }
+
     private let origin = ClientCertificateOrigin(host: TestHost.server, port: 8443)
     private let summary = ClientCertificateSummary(subject: TestCertificate.subject, issuer: "Dev CA", expiresAt: nil)
     private let file = ClientCertificateFeature.PendingFile(name: Constants.certificateFileName, data: Data([1, 2, 3]))
@@ -42,12 +48,12 @@ struct ClientCertificateFeatureTests {
 
     @Test("A picked file asks for its password, and installing reports to the parent")
     func installFlow() async {
-        let installed = LockIsolated<(Data, String, ClientCertificateOrigin)?>(nil)
+        let installed = LockIsolated<InstallCall?>(nil)
         let store = TestStore(initialState: ClientCertificateFeature.State(origin: origin, status: .empty)) {
             ClientCertificateFeature()
         } withDependencies: { [summary] in
             $0.clientCertificateClient.install = { data, passphrase, origin in
-                installed.setValue((data, passphrase, origin))
+                installed.setValue(InstallCall(data: data, passphrase: passphrase, origin: origin))
                 return summary
             }
         }
@@ -71,9 +77,9 @@ struct ClientCertificateFeatureTests {
             $0.importPhase = .idle
         }
         await store.receive(\.delegate, .installed(summary))
-        #expect(installed.value?.0 == file.data)
-        #expect(installed.value?.1 == Constants.passphrase)
-        #expect(installed.value?.2 == origin)
+        #expect(installed.value?.data == file.data)
+        #expect(installed.value?.passphrase == Constants.passphrase)
+        #expect(installed.value?.origin == origin)
     }
 
     @Test("A wrong password keeps the file and clears once the user edits it")

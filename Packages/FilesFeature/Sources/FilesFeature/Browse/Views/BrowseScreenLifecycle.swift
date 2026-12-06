@@ -50,6 +50,15 @@ struct BrowseScreenLifecycle: ViewModifier {
                 store.send(.onAppear)
                 store.send(.computeOfflineAvailability)
             }
+            .modifier(BrowseResultsLifecycle(store: store))
+    }
+}
+
+private struct BrowseResultsLifecycle: ViewModifier {
+    let store: StoreOf<BrowseFeature>
+
+    func body(content: Content) -> some View {
+        content
             // A search hit opened this folder: once its listing holds the file, select it.
             .task(id: RevealKey(
                 id: store.reveal?.itemID,

@@ -100,20 +100,39 @@ def count_patterns(text, patterns):
     return counts
 
 
-def count_in(text):
+ISOLATED_SUITE = re.compile(r"(?:@\w+\s+)*@Suite\([^)]*\.isolatedDependencies[^)]*\)\s*(?:@\w+\s+)*(?:final\s+)?(?:struct|class|enum)\s+(\w+)")
+
+
+def isolated_suites(texts):
+    return {name for text in texts for name in ISOLATED_SUITE.findall(text)}
+
+
+def extends_isolated_suites(text, isolated):
+    extended = re.findall(r"^\s*extension\s+(\w+)", text, re.M)
+    return bool(extended) and all(name in isolated for name in extended)
+
+
+def count_in(text, isolated=frozenset()):
     counts = count_patterns(text, PATTERNS)
     lines = text.count("\n") + 1
     if lines > MAX_LINES:
         counts[TOO_LONG] = lines - MAX_LINES
-    if "TestStore(" in text and "@Test" in text and not re.search(r"@Suite\([^)]*\.isolatedDependencies", text):
+    if (
+        "TestStore(" in text
+        and "@Test" in text
+        and not re.search(r"@Suite\([^)]*\.isolatedDependencies", text)
+        and not extends_isolated_suites(text, isolated)
+    ):
         counts[ISOLATION] = 1
     return counts
 
 
 def scan(root):
     result = {}
-    for path in sorted(root.glob("Packages/*/Tests/**/*.swift")):
-        counts = count_in(path.read_text())
+    paths = sorted(root.glob("Packages/*/Tests/**/*.swift"))
+    isolated = isolated_suites(path.read_text() for path in paths)
+    for path in paths:
+        counts = count_in(path.read_text(), isolated)
         if counts:
             result[str(path.relative_to(root))] = counts
     for path in sorted((root / UI_TESTS).glob("**/*.swift")):

@@ -115,9 +115,11 @@ struct BrowseListingFailureTests {
     @Test("A server error with nothing to show gets the full guide, not a saved copy")
     func aServerErrorWithNothingGetsTheGuide() async {
         let error = FilesClientError.server(statusCode: 500)
+        let favorites = AsyncGate()
         let store = docsStore {
             $0.serveEmptyFolders()
             $0.filesClient.browse = { _, _ in throw error }
+            $0.holdFavorites(favorites)
         }
 
         await store.send(.onAppear) {
@@ -126,13 +128,14 @@ struct BrowseListingFailureTests {
         await store.receive(\.itemsResponse.failure) {
             $0.listingFailure = .serverProblem(statusCode: 500)
         }
-        await store.receive(\.favoritesResponse) {
-            $0.hasLoadedFavorites = true
-        }
         await store.receive(\.offlineListingResolved) {
             $0.phase = .failed(error.userMessage, reason: .serverProblem)
         }
         #expect(store.state.failureGuide == .serverProblem(statusCode: 500))
+        favorites.open()
+        await store.receive(\.favoritesResponse) {
+            $0.hasLoadedFavorites = true
+        }
     }
 
     @Test("A folder gone on a refresh drops its rows for the missing folder guide, with no toast")

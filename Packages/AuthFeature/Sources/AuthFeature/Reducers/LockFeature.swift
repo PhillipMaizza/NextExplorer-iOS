@@ -5,11 +5,17 @@ import Foundation
 
 @Reducer
 public struct LockFeature {
+    public enum Hovered: Equatable, Sendable {
+        case account(String)
+        case addAccount
+    }
+
     @ObservableState
     public struct State: Equatable {
         public var account: AccountSummary
         public var ssoPhase: SSOPhase = .idle
         public var problem: Problem?
+        public var hovered: Hovered?
         public var signOut: ConfirmPhase = .idle
         @Presents public var signIn: LoginFormFeature.State?
         @SharedReader(.inMemory(AccountSummary.sharedKey)) public var accounts: [AccountSummary] = []
@@ -72,6 +78,7 @@ public struct LockFeature {
         case otherAccountRefused
         case signOutFailed
         case accountTapped(String)
+        case hoverChanged(Hovered?)
         case addAccountTapped(on: URL?)
         case delegate(Delegate)
     }
@@ -102,11 +109,9 @@ public struct LockFeature {
                 let authClient = authClient
                 let serverURL = state.account.serverURL
                 return .run { send in
-                    let result = await LoginFormFeature.loginOIDCResult(
-                        authClient,
-                        serverURL,
-                        browserSession: .ephemeral
-                    )
+                    let result = await LoginFormFeature.result {
+                        try await authClient.loginOIDC(serverURL, .ephemeral)
+                    }
                     await send(.ssoResponse(result))
                 }
                 .cancellable(id: CancelID.sso, cancelInFlight: true)
@@ -177,6 +182,10 @@ public struct LockFeature {
             case .signOutFailed:
                 state.signOut = .idle
                 state.problem = .signOutFailed
+                return .none
+
+            case let .hoverChanged(hovered):
+                state.hovered = hovered
                 return .none
 
             case let .accountTapped(accountID):

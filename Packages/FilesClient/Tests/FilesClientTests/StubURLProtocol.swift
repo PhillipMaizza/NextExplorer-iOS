@@ -49,21 +49,7 @@ final class StubURLProtocol: URLProtocol {
         Self.onRequest?()
         Self.capturedRequest = request
         Self.requestsLock.withLock { Self.recordedRequests.append(request) }
-        Self.capturedRequestBody = request.httpBody ?? request.httpBodyStream.map { stream -> Data in
-            stream.open()
-            defer { stream.close() }
-            var data = Data()
-            let bufferSize = 4_096
-            var buffer = [UInt8](repeating: 0, count: bufferSize)
-            while stream.hasBytesAvailable {
-                let read = stream.read(&buffer, maxLength: bufferSize)
-                if read <= 0 {
-                    break
-                }
-                data.append(buffer, count: read)
-            }
-            return data
-        }
+        Self.capturedRequestBody = request.httpBody ?? request.httpBodyStream.map(Self.readBody)
         if let failure = Self.failure {
             client?.urlProtocol(self, didFailWithError: failure)
             return
@@ -72,14 +58,7 @@ final class StubURLProtocol: URLProtocol {
         if Self.heldMethodKeys.contains(methodKey) {
             return
         }
-        var sequenced: Stub?
-        if var queue = Self.methodSequences[methodKey], !queue.isEmpty {
-            sequenced = queue.removeFirst()
-            Self.methodSequences[methodKey] = queue
-        }
-        guard let url = request.url,
-              let stub = sequenced ?? Self.methodStubs[methodKey] ?? Self.pathStubs[url.path] ?? Self.stub
-        else {
+        guard let url = request.url, let stub = Self.nextStub(methodKey: methodKey, path: url.path) else {
             client?.urlProtocol(self, didFailWithError: URLError(.badURL))
             return
         }
@@ -98,4 +77,29 @@ final class StubURLProtocol: URLProtocol {
     }
 
     override func stopLoading() {}
+
+    private static func readBody(_ stream: InputStream) -> Data {
+        stream.open()
+        defer { stream.close() }
+        var data = Data()
+        let bufferSize = 4_096
+        var buffer = [UInt8](repeating: 0, count: bufferSize)
+        while stream.hasBytesAvailable {
+            let read = stream.read(&buffer, maxLength: bufferSize)
+            if read <= 0 {
+                break
+            }
+            data.append(buffer, count: read)
+        }
+        return data
+    }
+
+    private static func nextStub(methodKey: String, path: String) -> Stub? {
+        var sequenced: Stub?
+        if var queue = methodSequences[methodKey], !queue.isEmpty {
+            sequenced = queue.removeFirst()
+            methodSequences[methodKey] = queue
+        }
+        return sequenced ?? methodStubs[methodKey] ?? pathStubs[path] ?? stub
+    }
 }

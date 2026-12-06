@@ -46,7 +46,7 @@ private func browsePreview(
 }
 
 let browsePreviewItems: [FileItem] = [
-    FileItem(name: "Projects", path: "Documents", dateModified: Date(), size: 0, kind: "directory"),
+    FileItem(name: "Projects", path: "Documents", dateModified: Date(), size: 0, kind: FileItem.directoryKind),
     FileItem(name: "budget.xlsx", path: "Documents", dateModified: Date(), size: 44_000, kind: "xlsx"),
     FileItem(name: "notes.txt", path: "Documents", dateModified: Date(), size: 1_200, kind: "txt"),
     FileItem(

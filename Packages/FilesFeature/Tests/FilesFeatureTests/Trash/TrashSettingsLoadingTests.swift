@@ -18,6 +18,23 @@ struct TrashSettingsLoadingTests: TrashSettingsTestSupport {
     let verifyCalls = LockIsolated(0)
     let maintenanceCalls = LockIsolated(0)
 
+    func expectSeededDrafts(_ state: TrashSettingsFeature.State) {
+        let trashDraft = state.trashDraft
+        #expect(!trashDraft.isEnabled)
+        #expect(trashDraft.retentionText == "14")
+        #expect(trashDraft.maxPercentText == "20")
+        #expect(trashDraft.maxSizeText == "2")
+        let versionsDraft = state.versionsDraft
+        #expect(!versionsDraft.isEnabled)
+        #expect([
+            versionsDraft.keepAllHoursText,
+            versionsDraft.hourlyDaysText,
+            versionsDraft.dailyDaysText,
+            versionsDraft.maxPerFileText,
+            versionsDraft.checkpointMinutesText,
+        ] == ["6", "2", "9", "12", "3"])
+    }
+
     @Test
     func loadingSeedsBothFormsAndTheVolumes() async {
         let trash = TrashSettings(isEnabled: false, retentionDays: 14, maxPercent: 20, maxBytes: 2 * gib)
@@ -55,20 +72,7 @@ struct TrashSettingsLoadingTests: TrashSettingsTestSupport {
             $0.zones = [zone]
         }
 
-        let trashDraft = store.state.trashDraft
-        #expect(!trashDraft.isEnabled)
-        #expect(trashDraft.retentionText == "14")
-        #expect(trashDraft.maxPercentText == "20")
-        #expect(trashDraft.maxSizeText == "2")
-        let versionsDraft = store.state.versionsDraft
-        #expect(!versionsDraft.isEnabled)
-        #expect([
-            versionsDraft.keepAllHoursText,
-            versionsDraft.hourlyDaysText,
-            versionsDraft.dailyDaysText,
-            versionsDraft.maxPerFileText,
-            versionsDraft.checkpointMinutesText,
-        ] == ["6", "2", "9", "12", "3"])
+        expectSeededDrafts(store.state)
         #expect(!store.state.isDirty)
         #expect(settingsFetches.value == 1)
         #expect(zoneFetches.value == 1)

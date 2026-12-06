@@ -146,11 +146,6 @@ def comment_of(text):
     return code[index:] if index >= 0 else None
 
 
-def code_of(text):
-    """The line without string literals and its trailing comment, so braces in either do not count."""
-    return re.sub(r'"(?:[^"\\]|\\.)*"', '""', text).split("//", 1)[0]
-
-
 def first_preview_line(content):
     for number, text in enumerate(content.splitlines(), start=1):
         if text.lstrip().startswith("#Preview"):
@@ -402,10 +397,10 @@ def check_lint(changed):
     if not swift:
         return []
     findings = []
-    with tempfile.TemporaryDirectory() as temp:
+    with tempfile.TemporaryDirectory(dir=ROOT / ".git") as temp:
         into = pathlib.Path(temp)
-        materialize(tracked([".swiftformat", ".swiftlint.yml", *swift], None), None, into)
-        for command in (["swiftformat", "--lint", *swift], ["swiftlint", "lint", "--quiet", "--strict", "--force-exclude", *swift]):
+        materialize(tracked([".swiftformat", ".swiftlint.yml", ".swiftlint-baseline.json", *swift], None), None, into)
+        for command in (["swiftformat", "--lint", *swift], ["swiftlint", "lint", "--quiet", "--strict", "--force-exclude", "--baseline", ".swiftlint-baseline.json", *swift]):
             if shutil.which(command[0]) is None:
                 findings.append(f"{command[0]} is not installed")
                 continue

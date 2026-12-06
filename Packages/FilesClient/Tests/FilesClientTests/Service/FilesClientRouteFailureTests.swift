@@ -62,6 +62,16 @@ extension FilesClientLiveTests {
                         .readonly
                     )
                 case .removeUserVolume: try await client.removeUserVolume(serverURL, Self.userID, Self.volumeID)
+                case .browseAdminDirectories, .serverFeatures, .fetchPermissions, .changePermissions,
+                     .changeOwnership, .createShareLink, .mySharedLinks, .sharedWithMeLinks, .shareableUsers,
+                     .deleteShareLink, .favorites, .updateFavorite, .reorderFavorites, .fetchBranding,
+                     .updateBranding, .uploadServerLogo:
+                    try await callSharedRoutes(client, serverURL)
+                }
+            }
+
+            private func callSharedRoutes(_ client: FilesClient, _ serverURL: URL) async throws {
+                switch self {
                 case .browseAdminDirectories: _ = try await client.browseAdminDirectories(serverURL, nil)
                 case .serverFeatures: _ = try await client.serverFeatures(serverURL)
                 case .fetchPermissions: _ = try await client.fetchPermissions(serverURL, TestFolder.docs)
@@ -81,6 +91,7 @@ extension FilesClientLiveTests {
                 case .fetchBranding: _ = try await client.fetchBranding(serverURL)
                 case .updateBranding: _ = try await client.updateBranding(serverURL, "App", "/logo.svg")
                 case .uploadServerLogo: _ = try await client.uploadServerLogo(serverURL, Data())
+                default: break
                 }
             }
         }

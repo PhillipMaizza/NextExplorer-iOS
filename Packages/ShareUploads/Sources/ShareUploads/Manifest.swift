@@ -144,16 +144,13 @@ struct Manifest: Codable, Equatable {
     }
 
     static func touchedAt(_ directory: URL) -> Date? {
-        let values = try? directory.appendingPathComponent(fileName)
-            .resourceValues(forKeys: [.contentModificationDateKey])
-        return values?.contentModificationDate
+        directory.appendingPathComponent(fileName).modifiedAt
     }
 
     static func results(in directory: URL) -> [Int: UploadResult] {
         let folder = directory.appendingPathComponent(resultsFolder, isDirectory: true)
-        let names = (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
         var results: [Int: UploadResult] = [:]
-        for name in names {
+        for name in FileManager.default.names(in: folder) {
             guard
                 let index = Int(name),
                 let data = try? Data(contentsOf: folder.appendingPathComponent(name)),
@@ -187,8 +184,7 @@ struct Manifest: Codable, Equatable {
 
     /// When the batch was finished, or `nil` while it has not been.
     static func claimedAt(_ directory: URL) -> Date? {
-        let values = try? markerURL(directory).resourceValues(forKeys: [.contentModificationDateKey])
-        return values?.contentModificationDate
+        markerURL(directory).modifiedAt
     }
 
     private static func markerURL(_ directory: URL) -> URL {

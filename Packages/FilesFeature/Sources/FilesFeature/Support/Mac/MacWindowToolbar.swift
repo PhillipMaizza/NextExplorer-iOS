@@ -74,7 +74,7 @@
                         .transition(Self.buttonTransition)
                 }
             }
-            .animation(DSMotion.controlMorph, value: visibleButtons)
+            .animation(DSMotion.listDiff, value: visibleButtons)
         }
 
         static var buttonTransition: AnyTransition {

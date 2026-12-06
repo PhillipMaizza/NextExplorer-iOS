@@ -3,8 +3,6 @@
     import SwiftUI
 
     private enum Constants {
-        static let swatchSize: CGFloat = .size48
-        static let ringSize: CGFloat = .size24
         static let sectionWidth: CGFloat = 520
         static let sampleProgress: Double = 0.62
         static let sampleSlider: Double = 0.4
@@ -73,7 +71,7 @@
         ]
 
         var body: some View {
-            LazyVGrid(columns: Array(repeating: GridItem(.fixed(Constants.swatchSize)), count: 6), spacing: .space8) {
+            LazyVGrid(columns: Array(repeating: GridItem(.fixed(.size48)), count: 6), spacing: .space8) {
                 ForEach(swatches.indices, id: \.self) { index in
                     RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
                         .fill(swatches[index])
@@ -81,7 +79,7 @@
                             RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
                                 .strokeBorder(Color.macLine, lineWidth: .borderWidthHairline)
                         )
-                        .frame(width: Constants.swatchSize, height: Constants.swatchSize)
+                        .frame(width: .size48, height: .size48)
                 }
             }
         }
@@ -217,7 +215,7 @@
             VStack(alignment: .leading, spacing: .space12) {
                 HStack(spacing: .space8) {
                     MacProgressRing(progress: Constants.sampleProgress)
-                        .frame(width: Constants.ringSize, height: Constants.ringSize)
+                        .frame(width: .size24, height: .size24)
                     RegularSpinner()
                     DSChip(text: "\u{2318} 1")
                     DSChip(text: L10n.Common.on, tint: .positive, style: .success, kind: .pill)

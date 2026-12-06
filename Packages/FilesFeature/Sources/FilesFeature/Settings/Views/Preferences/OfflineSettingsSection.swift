@@ -216,7 +216,7 @@ private func offlinePreviewStore(
 
 #Preview("Offline: failed") {
     List { OfflineSettingsSection(
-        store: offlinePreviewStore(phase: .failed("The server could not be reached.")),
+        store: offlinePreviewStore(phase: .failed(ServerSettingsPreview.errorMessage)),
         filter: SettingsSearchFilter(query: "")
     ) }
 }

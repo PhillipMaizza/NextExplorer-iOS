@@ -2,7 +2,6 @@ import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let copySize: CGFloat = .size24
     static let shape = RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
 }
 
@@ -36,7 +35,7 @@ public struct CopyField: View {
                     .scaledToFit()
                     .macSquare(.iconSmall)
                     .foregroundStyle(Color.primaryDS)
-                    .macSquare(Metrics.copySize)
+                    .macSquare(.size24)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)

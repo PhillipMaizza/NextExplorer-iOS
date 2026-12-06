@@ -110,8 +110,7 @@ public struct DeferredUploads: Sendable {
                 meta.accountID == accountID
             else { continue }
             let payload = folder.appendingPathComponent(Constants.payload)
-            let stagedAt = (try? folder.appendingPathComponent(Constants.metaFile)
-                .resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
+            let stagedAt = folder.appendingPathComponent(Constants.metaFile).modifiedAt
             let isExpired = stagedAt.map { now.timeIntervalSince($0) > Constants.retention } ?? false
             guard !isExpired, FileManager.default.fileExists(atPath: payload.path) else {
                 try? FileManager.default.removeItem(at: folder)
@@ -129,13 +128,10 @@ public struct DeferredUploads: Sendable {
     /// Signing out: deletes the files of every account not in `accountIDs`, and any half written
     /// folder an hour old (a younger one may still be filling in the extension).
     public func discard(keepingAccounts accountIDs: Set<String>, now: Date = Date()) {
-        let all = (try? FileManager.default.contentsOfDirectory(atPath: root.path)) ?? []
-        for name in all {
+        for name in FileManager.default.names(in: root) {
             let folder = root.appendingPathComponent(name, isDirectory: true)
             if name.hasPrefix(Constants.partialPrefix) {
-                let touched = (try? folder.resourceValues(forKeys: [.contentModificationDateKey]))?
-                    .contentModificationDate
-                if let touched, now.timeIntervalSince(touched) > Constants.partialAge {
+                if let touched = folder.modifiedAt, now.timeIntervalSince(touched) > Constants.partialAge {
                     try? FileManager.default.removeItem(at: folder)
                 }
                 continue
@@ -154,8 +150,7 @@ public struct DeferredUploads: Sendable {
     }
 
     private func folders() -> [URL] {
-        let names = (try? FileManager.default.contentsOfDirectory(atPath: root.path)) ?? []
-        return names.filter { !$0.hasPrefix(Constants.partialPrefix) }
+        FileManager.default.names(in: root).filter { !$0.hasPrefix(Constants.partialPrefix) }
             .map { root.appendingPathComponent($0, isDirectory: true) }
     }
 }

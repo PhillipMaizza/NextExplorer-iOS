@@ -30,12 +30,9 @@ struct FileActionsMenu: View {
         #if os(macOS)
             // Finder's context menu starts with Open: the folder, or the in app preview.
             Section {
-                Button {
+                MenuAction(L10n.Browse.open, MenuIcon.open(isDirectory: item.isDirectory).image) {
                     store.send(.rowTapped(item))
-                } label: {
-                    Label { Text(L10n.Browse.open) } icon: { MenuIcon.open(isDirectory: item.isDirectory).image }
                 }
-                .tint(.primaryDS)
                 .macMenuShortcut("o")
                 previewAction
                 if !item.isDirectory, actions.canExport {
@@ -75,12 +72,9 @@ struct FileActionsMenu: View {
     @ViewBuilder
     private var previewAction: some View {
         if store.state.canOpenInOfficeEditor(item) {
-            Button {
+            MenuAction(L10n.Browse.actionPreview, MenuIcon.preview.image) {
                 store.send(.previewWithoutEditorTapped(item))
-            } label: {
-                Label { Text(L10n.Browse.actionPreview) } icon: { MenuIcon.preview.image }
             }
-            .tint(.primaryDS)
         }
     }
 
@@ -90,24 +84,18 @@ struct FileActionsMenu: View {
             previewAction
         #endif
         if isGetInfoAvailable, !store.shouldShowDeviceContent {
-            Button {
+            MenuAction(L10n.Browse.actionGetInfo, MenuIcon.getInfo.image) {
                 store.send(.infoTapped(item))
-            } label: {
-                Label { Text(L10n.Browse.actionGetInfo) } icon: { MenuIcon.getInfo.image }
             }
-            .tint(.primaryDS)
             .macMenuShortcut("i")
             #if os(macOS)
                 MacVersionsMenu(store: store, item: item)
                     .tint(.primaryDS)
             #else
                 if store.isVersionsEnabled, !item.isDirectory {
-                    Button {
+                    MenuAction(L10n.Browse.actionVersions, MenuIcon.versions.image) {
                         store.send(.versionsTapped(item))
-                    } label: {
-                        Label { Text(L10n.Browse.actionVersions) } icon: { MenuIcon.versions.image }
                     }
-                    .tint(.primaryDS)
                 }
             #endif
         }
@@ -115,32 +103,23 @@ struct FileActionsMenu: View {
             renameAction
         #endif
         if actions.canEditPermissions {
-            Button {
+            MenuAction(L10n.Browse.actionPermissions, MenuIcon.permissions.image) {
                 store.send(.permissionsTapped(item))
-            } label: {
-                Label { Text(L10n.Browse.actionPermissions) } icon: { MenuIcon.permissions.image }
             }
-            .tint(.primaryDS)
         }
         if item.isHTML, !store.shouldShowDeviceContent {
-            Button {
+            MenuAction(L10n.Browse.actionOpenInBrowser, MenuIcon.openInBrowser.image) {
                 store.send(.openInBrowserTapped(item))
-            } label: {
-                Label { Text(L10n.Browse.actionOpenInBrowser) } icon: { MenuIcon.openInBrowser.image }
             }
-            .tint(.primaryDS)
         }
     }
 
     @ViewBuilder
     private var editActions: some View {
         if store.state.offersFolderSizeRefresh(item) {
-            Button {
+            MenuAction(L10n.Browse.actionRefreshSize, MenuIcon.refresh.image) {
                 store.send(.folderSizeRefreshTapped(item.id))
-            } label: {
-                Label { Text(L10n.Browse.actionRefreshSize) } icon: { MenuIcon.refresh.image }
             }
-            .tint(.primaryDS)
         }
         #if os(iOS)
             renameAction
@@ -149,86 +128,59 @@ struct FileActionsMenu: View {
             }
         #endif
         if actions.canCopy {
-            Button {
+            MenuAction(L10n.Browse.actionCopy, MenuIcon.copy.image) {
                 store.send(.copyTapped(item), animation: DSMotion.listDiff)
-            } label: {
-                Label { Text(L10n.Browse.actionCopy) } icon: { MenuIcon.copy.image }
             }
-            .tint(.primaryDS)
             .macMenuShortcut("c")
             #if os(macOS)
                 if actions.canDuplicate {
-                    Button {
+                    MenuAction(L10n.Browse.actionDuplicate, MenuIcon.duplicate.image) {
                         store.send(.tableSelectionChanged([item.id]))
                         store.send(.duplicateSelectionTapped, animation: DSMotion.listDiff)
-                    } label: {
-                        Label { Text(L10n.Browse.actionDuplicate) } icon: { MenuIcon.duplicate.image }
                     }
-                    .tint(.primaryDS)
                     .macMenuShortcut("d")
                 }
                 if actions.canMove, isInListing {
-                    Button {
+                    MenuAction(L10n.Browse.actionCut, MenuIcon.cut.image) {
                         store.send(.tableSelectionChanged([item.id]))
                         store.send(.cutSelectionTapped, animation: DSMotion.listDiff)
-                    } label: {
-                        Label { Text(L10n.Browse.actionCut) } icon: { MenuIcon.cut.image }
                     }
-                    .tint(.primaryDS)
                     .macMenuShortcut("x")
                 }
             #endif
             if actions.canMove {
-                Button {
+                MenuAction(MoveActionStyle.title, MenuIcon.move.image) {
                     store.send(.moveTapped(item), animation: DSMotion.listDiff)
-                } label: {
-                    Label { Text(MoveActionStyle.title) } icon: { MenuIcon.move.image }
                 }
-                .tint(.primaryDS)
             }
-            Button {
+            MenuAction(L10n.Browse.actionCopyTo, MenuIcon.copyTo.image) {
                 store.send(.copyToTapped(item))
-            } label: {
-                Label { Text(L10n.Browse.actionCopyTo) } icon: { MenuIcon.copyTo.image }
             }
-            .tint(.primaryDS)
         }
     }
 
     @ViewBuilder
     private var renameAction: some View {
         if actions.canRename {
-            Button {
+            MenuAction(L10n.Browse.actionRename, MenuIcon.rename.image) {
                 store.send(.renameTapped(item))
-            } label: {
-                Label { Text(L10n.Browse.actionRename) } icon: { MenuIcon.rename.image }
             }
-            .tint(.primaryDS)
         }
     }
 
     @ViewBuilder
     private var archiveActions: some View {
         if actions.canExtract {
-            Button {
+            MenuAction(L10n.Browse.actionExtract, MenuIcon.extract.image) {
                 store.send(.extractTapped(item))
-            } label: {
-                Label { Text(L10n.Browse.actionExtract) } icon: { MenuIcon.extract.image }
             }
-            .tint(.primaryDS)
-            Button {
+            MenuAction(L10n.Browse.actionExtractHere, MenuIcon.extract.image) {
                 store.send(.extractHereTapped(item))
-            } label: {
-                Label { Text(L10n.Browse.actionExtractHere) } icon: { MenuIcon.extract.image }
             }
-            .tint(.primaryDS)
         }
-        Button {
+        MenuAction(L10n.Browse.actionCompress, MenuIcon.compress.image) {
             store.send(.compressTapped(item))
-        } label: {
-            Label { Text(L10n.Browse.actionCompress) } icon: { MenuIcon.compress.image }
         }
-        .tint(.primaryDS)
     }
 
     private static var shouldSaveKeptCopyLocally: Bool {
@@ -256,29 +208,20 @@ struct FileActionsMenu: View {
         if actions.canDownload, SaveActionStyle.isAvailable(for: item.isDirectory),
            !store.shouldShowDeviceContent || (isKept && !Self.shouldSaveKeptCopyLocally)
         {
-            Button {
+            MenuAction(SaveActionStyle.title, MenuIcon.download.image) {
                 store.send(.downloadTapped(item))
-            } label: {
-                Label { Text(SaveActionStyle.title) } icon: { MenuIcon.download.image }
             }
-            .tint(.primaryDS)
         }
         if store.shouldShowDeviceContent {
             if isKept, !item.isDirectory, BrowseFeature.State.canShareKeptFiles {
-                Button {
+                MenuAction(L10n.PreviewToolbar.share, MenuIcon.systemShare.image) {
                     store.send(.keptShareTapped([item]))
-                } label: {
-                    Label { Text(L10n.PreviewToolbar.share) } icon: { MenuIcon.systemShare.image }
                 }
-                .tint(.primaryDS)
             }
         } else if actions.canShare {
-            Button {
+            MenuAction(L10n.Browse.actionShare, MenuIcon.shareLink.image) {
                 onShare(item)
-            } label: {
-                Label { Text(L10n.Browse.actionShare) } icon: { MenuIcon.shareLink.image }
             }
-            .tint(.primaryDS)
         }
     }
 

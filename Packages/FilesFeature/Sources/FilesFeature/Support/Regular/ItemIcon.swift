@@ -1,3 +1,4 @@
+import CoreModels
 import DesignSystem
 import SwiftUI
 
@@ -62,9 +63,9 @@ extension ItemTile {
 
 #Preview("Tiles") {
     HStack(spacing: .space16) {
-        ItemTile(kind: "directory", isDirectory: true, size: .size40)
+        ItemTile(kind: FileItem.directoryKind, isDirectory: true, size: .size40)
         ItemTile(kind: "md", isDirectory: false, size: .size40)
-        ItemTile(kind: "directory", isDirectory: true, size: .size64)
+        ItemTile(kind: FileItem.directoryKind, isDirectory: true, size: .size64)
     }
     .padding()
     .background(Color.macCard)

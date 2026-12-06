@@ -1,7 +1,6 @@
 import SwiftUI
 
 private enum Constants {
-    static let boxSize: CGFloat = .size16
     static let glyphSize: CGFloat = 9
     static let shape = RoundedRectangle(cornerRadius: .radiusXSmall, style: .continuous)
 }
@@ -38,7 +37,7 @@ private struct RegularCheckbox: View {
                                 .foregroundStyle(Color.onAccent)
                         }
                     }
-                    .frame(width: Constants.boxSize, height: Constants.boxSize)
+                    .frame(width: .size16, height: .size16)
                 configuration.label
                     .type(.body2(.regular))
                     .foregroundStyle(Color.macChromeText)

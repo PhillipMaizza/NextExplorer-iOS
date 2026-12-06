@@ -102,10 +102,8 @@ public enum DSButtonSize: CaseIterable, Hashable, Sendable {
 }
 
 private enum Constants {
-    static let minimumHitHeight: CGFloat = .size44
     static let loadingOpacity: Double = 0.7
     static let destructiveBorderOpacity: Double = 0.5
-    static let disabledOpacity: Double = .opacityDim
     /// Fixed dark charcoal fill for `.inverted`, deliberately not theme adaptive.
     static let invertedFillWhite: Double = 0.15
     /// Press down feedback: a subtle scale down over this duration.
@@ -196,12 +194,12 @@ public struct DSButton: View {
                     lineWidth: style.borderLineWidth
                 )
             )
-            .frame(minHeight: Constants.minimumHitHeight)
+            .frame(minHeight: .size44)
             .contentShape(Rectangle())
         }
         .buttonStyle(DSPressableButtonStyle())
         .allowsHitTesting(isEnabled && !isLoading)
-        .opacity(!isEnabled ? Constants.disabledOpacity : isLoading ? Constants.loadingOpacity : 1)
+        .opacity(!isEnabled ? .opacityDim : isLoading ? Constants.loadingOpacity : 1)
         .animation(DSMotion.quickFade, value: isLoading)
     }
 
@@ -255,7 +253,7 @@ public struct DSAnimatedButton<Content: View, Phase: Equatable>: View {
             }
             .buttonStyle(DSPressableButtonStyle())
             .allowsHitTesting(isHitEnabled && isEnabled)
-            .opacity(isEnabled ? 1 : Constants.disabledOpacity)
+            .opacity(isEnabled ? 1 : .opacityDim)
             .animation(DSMotion.quickFade, value: isEnabled)
             .modifier(
                 MorphingButtonChrome(
@@ -268,7 +266,7 @@ public struct DSAnimatedButton<Content: View, Phase: Equatable>: View {
             )
             .frame(maxWidth: .infinity)
             .animation(
-                DSMotion.controlMorph,
+                DSMotion.listDiff,
                 value: isCollapsed
             )
         }

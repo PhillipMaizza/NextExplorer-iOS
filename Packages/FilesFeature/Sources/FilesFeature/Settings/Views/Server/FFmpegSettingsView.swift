@@ -98,7 +98,7 @@ struct FFmpegSettingsView: View {
     NavigationStack {
         FFmpegSettingsView(store: Store(initialState: {
             var state = FFmpegSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .failed("The server could not be reached.")
+            state.phase = .failed(ServerSettingsPreview.errorMessage)
             return state
         }()) { FFmpegSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in throw FilesClientError.offline }

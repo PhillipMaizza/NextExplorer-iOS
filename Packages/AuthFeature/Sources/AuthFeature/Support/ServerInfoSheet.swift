@@ -8,6 +8,9 @@ import SwiftUI
 struct ServerInfoSheet: View {
     let onClose: () -> Void
     @Environment(\.openURL) private var openURL
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
 
     private enum Constants {
         static let maxHeightFraction: CGFloat = 0.8
@@ -17,77 +20,80 @@ struct ServerInfoSheet: View {
 
     var body: some View {
         #if os(macOS)
-            VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
-                HStack(alignment: .top, spacing: .space12) {
-                    DialogHeading(title: L10n.Login.serverInfoTitle, message: paragraphs.first)
-                    DialogCloseButton(action: onClose)
-                }
-                HStack(alignment: .top, spacing: .space12) {
-                    if let setup = paragraphs.dropFirst().first {
-                        pathCard(
-                            icon: IconKit.serverRack,
-                            title: L10n.Login.serverInfoSetupTitle,
-                            text: setup,
-                            buttonTitle: L10n.Login.serverInfoGuide,
-                            style: .primary,
-                            action: openGuide
-                        )
-                    }
+            dialogBody
+        #else
+            if isRegularLayout {
+                dialogBody
+            } else {
+                iosBody
+            }
+        #endif
+    }
+
+    private var dialogBody: some View {
+        VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
+            HStack(alignment: .top, spacing: .space12) {
+                DialogHeading(title: L10n.Login.serverInfoTitle, message: paragraphs.first)
+                DialogCloseButton(action: onClose)
+            }
+            HStack(alignment: .top, spacing: .space12) {
+                if let setup = paragraphs.dropFirst().first {
                     pathCard(
-                        icon: IconKit.chat,
-                        title: L10n.Login.serverInfoAdminTitle,
-                        text: L10n.Login.serverInfoAdminBody,
-                        buttonTitle: L10n.Login.serverInfoBack,
-                        style: .outline,
-                        action: onClose
+                        icon: IconKit.serverRack,
+                        title: L10n.Login.serverInfoSetupTitle,
+                        text: setup,
+                        button: (L10n.Login.serverInfoGuide, .primary),
+                        action: openGuide
                     )
                 }
-                .fixedSize(horizontal: false, vertical: true)
+                pathCard(
+                    icon: IconKit.chat,
+                    title: L10n.Login.serverInfoAdminTitle,
+                    text: L10n.Login.serverInfoAdminBody,
+                    button: (L10n.Login.serverInfoBack, .outline),
+                    action: onClose
+                )
             }
-            .padding(.space24)
-            .frame(width: Constants.macWidth)
-            .fittedSheetHeight()
-            .macSheetSurface()
-            .presentationSizing(.fitted)
-        #else
-            iosBody
-        #endif
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.space24)
+        .frame(width: Constants.macWidth)
+        .fittedSheetHeight()
+        .macSheetSurface()
+        .presentationSizing(.fitted)
     }
 
     private var paragraphs: [String] {
         L10n.Login.serverInfoBody.components(separatedBy: "\n\n")
     }
 
-    #if os(macOS)
-        private func pathCard(
-            icon: Image,
-            title: String,
-            text: String,
-            buttonTitle: String,
-            style: DSButtonStyle,
-            action: @escaping () -> Void
-        ) -> some View {
-            VStack(alignment: .leading, spacing: .space12) {
-                icon
-                    .iconFrame(.iconMedium)
-                    .foregroundStyle(Color.accent)
-                    .accessibilityHidden(true)
-                Text(title).type(.body1(.semibold))
-                Text(text)
-                    .type(.body2(.regular), style: .secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: .zero)
-                Button(buttonTitle, action: action)
-                    .buttonStyle(.macDS(style, size: FormSheetMetrics.buttonSize))
-            }
-            .padding(.space16)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .overlay(
-                RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                    .strokeBorder(Color.macLine)
-            )
+    private func pathCard(
+        icon: Image,
+        title: String,
+        text: String,
+        button: (title: String, style: DSButtonStyle),
+        action: @escaping () -> Void
+    ) -> some View {
+        VStack(alignment: .leading, spacing: .space12) {
+            icon
+                .iconFrame(.iconMedium)
+                .foregroundStyle(Color.accent)
+                .accessibilityHidden(true)
+            Text(title).type(.body1(.semibold))
+            Text(text)
+                .type(.body2(.regular), style: .secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: .zero)
+            Button(button.title, action: action)
+                .buttonStyle(.macDS(button.style, size: FormSheetMetrics.buttonSize))
         }
-    #endif
+        .padding(.space16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .overlay(
+            RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
+                .strokeBorder(Color.macLine)
+        )
+    }
 
     private func openGuide() {
         guard let url = Constants.setupGuide else { return }

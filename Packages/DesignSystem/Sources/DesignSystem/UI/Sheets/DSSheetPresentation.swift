@@ -2,7 +2,6 @@ import SwiftUI
 
 private enum Constants {
     static let dimOpacity: Double = 0.3
-    static let cardMargin: CGFloat = .space8
     @MainActor static var presentAnimation: Animation {
         DSMotion.sheetPresent
     }
@@ -198,7 +197,7 @@ private struct DSCardSheetHost<CardContent: View>: View {
                     .environment(\.isDSCardSheet, true)
                     .frame(maxWidth: .sheetCardMaxWidth)
                     .clipShape(RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous))
-                    .padding(Constants.cardMargin)
+                    .padding(.space8)
                     .transition(.move(edge: .bottom))
             }
         }

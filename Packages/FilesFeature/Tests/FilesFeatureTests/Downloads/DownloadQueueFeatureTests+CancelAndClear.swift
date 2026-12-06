@@ -1,0 +1,143 @@
+import ComposableArchitecture
+import CoreModels
+import FilesClient
+@testable import FilesFeature
+import Foundation
+import Localization
+import NetworkClient
+import Testing
+import TestUtils
+
+extension DownloadQueueFeatureTests {
+    @Test
+    func cancelAllStopsTheTransferAndClearsTheQueue() async {
+        let started = AsyncStream<Void>.makeStream()
+        let store = makeStore {
+            $0.filesClient.downloadItem = { _, _, _ in
+                started.continuation.yield()
+                try await suspendUntilCancelled()
+                return URL(fileURLWithPath: "/tmp/never")
+            }
+            $0.localDownloadStore.save = { _, _, _ in
+                Issue.record("a cancelled download must never be saved")
+                return URL(fileURLWithPath: "/tmp/x")
+            }
+        }
+
+        await store.send(.enqueue([file("movie.mkv"), file("other.mkv")])) {
+            $0.jobs = [
+                Job(id: UUID(0), item: file("movie.mkv"), status: .queued),
+                Job(id: UUID(1), item: file("other.mkv"), status: .queued),
+            ]
+        }
+        await receiveStart(store, id: 0)
+        var iterator = started.stream.makeAsyncIterator()
+        await iterator.next()
+
+        await store.send(.cancelAllTapped) { $0.jobs = [] }
+        await store.finish()
+        #expect(store.state.isBarVisible == false)
+    }
+
+    @Test
+    func cancellingTheLastPendingDownloadAfterSomeSavedStillReportsTheSavedItems() async {
+        var state = DownloadQueueFeature.State(serverURL: serverURL)
+        state.jobs = [
+            Job(id: UUID(0), item: file("a.mkv"), status: .completed),
+            Job(id: UUID(1), item: file("b.mkv"), status: .downloading),
+        ]
+        let store = makeStore(state)
+
+        await store.send(.cancelJobTapped(id: UUID(1))) { $0.jobs.remove(id: UUID(1)) }
+        await store.receive(\.startNextIfIdle)
+        await store.receive(.delegate(.queueFinished(Summary(savedCount: 1, failedCount: 0))))
+    }
+
+    @Test
+    func cancellingADownloadWhileOthersAreStillQueuedDoesNotAnnounceTheQueueFinished() async {
+        var state = DownloadQueueFeature.State(serverURL: serverURL)
+        state.jobs = [
+            Job(id: UUID(0), item: file("a.mkv"), status: .completed),
+            Job(id: UUID(1), item: file("b.mkv"), status: .downloading),
+            Job(id: UUID(2), item: file("c.mkv"), status: .queued),
+        ]
+        let store = makeStore(state) {
+            $0.filesClient.downloadItem = { _, _, _ in
+                try await suspendUntilCancelled()
+                return URL(fileURLWithPath: "/tmp/never")
+            }
+        }
+
+        await store.send(.cancelJobTapped(id: UUID(1))) { $0.jobs.remove(id: UUID(1)) }
+        await receiveStart(store, id: 2)
+        await store.send(.cancelAllTapped) { $0.jobs = [] }
+        await store.receive(.delegate(.queueFinished(Summary(savedCount: 1, failedCount: 0))))
+        await store.finish()
+    }
+
+    @Test
+    func clearCompletedKeepsFailedDownloads() async {
+        var state = DownloadQueueFeature.State(serverURL: serverURL)
+        let failed = Job(id: UUID(1), item: file("b.mkv"), status: .failed("boom"))
+        state.jobs = [Job(id: UUID(0), item: file("a.mkv"), status: .completed), failed]
+        let store = makeStore(state)
+
+        await store.send(.clearCompletedTapped) { $0.jobs = [failed] }
+    }
+
+    @Test
+    func cancelAllAfterSomeSavedReportsThemButClearingAFinishedQueueDoesNot() async {
+        var state = DownloadQueueFeature.State(serverURL: serverURL)
+        state.jobs = [
+            Job(id: UUID(0), item: file("a.mkv"), status: .completed),
+            Job(id: UUID(1), item: file("b.mkv"), status: .downloading),
+        ]
+        let store = makeStore(state)
+        await store.send(.cancelAllTapped) { $0.jobs = [] }
+        await store.receive(.delegate(.queueFinished(Summary(savedCount: 1, failedCount: 0))))
+
+        var finished = DownloadQueueFeature.State(serverURL: serverURL)
+        finished.jobs = [Job(id: UUID(2), item: file("c.mkv"), status: .completed)]
+        let finishedStore = makeStore(finished)
+        await finishedStore.send(.cancelAllTapped) { $0.jobs = [] }
+    }
+
+    @Test
+    func aFolderIsSavedAsAZipNamedAfterIt() {
+        let job = DownloadQueueFeature.DownloadJob(id: UUID(0), item: folder("Holiday 2026"), status: .queued)
+        #expect(job.fileName == "Holiday 2026.zip")
+        let fileJob = DownloadQueueFeature.DownloadJob(id: UUID(1), item: file("clip.mp4"), status: .queued)
+        #expect(fileJob.fileName == "clip.mp4")
+    }
+
+    @Test("A file kept on the device is saved from that copy, with no download")
+    func aKeptFileSavesFromItsCopy() async {
+        let kept = file(TestFile.notes)
+        let downloads = LockIsolated(0)
+        let store = makeStore {
+            $0.offlineFileStore = .inMemory(localURLs: [kept.id: temporaryFile()])
+            $0.filesClient.downloadItem = { _, _, _ in
+                downloads.withValue { $0 += 1 }
+                throw FilesClientError.offline
+            }
+        }
+
+        await store.send(.enqueue([kept])) {
+            $0.jobs = [Job(id: UUID(0), item: kept, status: .queued)]
+        }
+        await receiveStart(store, id: 0)
+        var summary = Summary(savedCount: 1, failedCount: 0)
+        await store.receive(\.downloadResponse) {
+            $0.jobs[id: UUID(0)]?.status = .completed
+            #if os(iOS)
+                let staged = URL(fileURLWithPath: "/staged/\(kept.name)")
+                $0.jobs[id: UUID(0)]?.savedURL = staged
+                summary.exportURLs = [staged]
+            #endif
+        }
+        await store.receive(.delegate(.itemSaved))
+        await store.receive(.delegate(.queueFinished(summary)))
+
+        #expect(downloads.value == 0)
+    }
+}

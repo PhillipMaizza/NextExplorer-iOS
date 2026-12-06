@@ -63,7 +63,7 @@ struct ClientCertificateMacForm: View {
                     VStack(alignment: .leading, spacing: .space8) {
                         Text(L10n.ClientCertificate.passwordLabel)
                             .type(.body3(.semibold), style: .secondary)
-                        MacSecureField(
+                        RegularSecureField(
                             L10n.ClientCertificate.passwordLabel,
                             text: $store.passphrase.sending(\.passphraseChanged),
                             prompt: Text(L10n.ClientCertificate.passwordPrompt)

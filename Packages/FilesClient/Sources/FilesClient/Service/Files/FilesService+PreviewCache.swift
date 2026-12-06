@@ -3,6 +3,12 @@ import Foundation
 import NetworkClient
 
 extension FilesService {
+    private struct CacheSlot {
+        let directory: URL
+        let fileURL: URL
+        let metaURL: URL
+    }
+
     static let previewCacheRootDirectory = CacheLayout.previewCacheName
     static let cacheMetaSidecarName = ".meta"
     static let rawPreviewFileExtension = "jpg"
@@ -19,23 +25,19 @@ extension FilesService {
 
     static let previewCacheMaxBytes: Int64 = 512 * 1024 * 1024
 
-    private static let evictionLock = NSLock()
-
     /// The on disk cache slot for `item`'s downloaded preview: the directory, the file
     /// itself, and its staleness sidecar. RAW formats always come back as a JPEG stream
     /// (`rawPreviewService`) whatever the original extension, so they're stored with a
     /// matching name or QuickLook's extension based UTI detection tries to render JPEG bytes
     /// as e.g. `.nef` and fails.
-    private func previewCacheSlot(
-        for item: FileItem, scope: String
-    ) -> (directory: URL, fileURL: URL, metaURL: URL) {
+    private func previewCacheSlot(for item: FileItem, scope: String) -> CacheSlot {
         let directory = Self.previewCacheDirectory(for: item, namespace: Self.previewCacheNamespace, scope: scope)
         let safeName = SafeFileName.component(item.name)
         let fileName = item.isRawImage ? "\(safeName).\(Self.rawPreviewFileExtension)" : safeName
-        return (
-            directory,
-            directory.appendingPathComponent(fileName),
-            directory.appendingPathComponent(Self.cacheMetaSidecarName)
+        return CacheSlot(
+            directory: directory,
+            fileURL: directory.appendingPathComponent(fileName),
+            metaURL: directory.appendingPathComponent(Self.cacheMetaSidecarName)
         )
     }
 
@@ -82,10 +84,7 @@ extension FilesService {
         let slot = previewCacheSlot(for: item, scope: scope)
         let request = Self.makeRequest(url: url, method: .get)
         do {
-            return try await downloadToCache(
-                request, directory: slot.directory, fileURL: slot.fileURL, metaURL: slot.metaURL,
-                item: item, scope: scope, lowPriority: lowPriority
-            )
+            return try await downloadToCache(request, slot: slot, item: item, scope: scope, lowPriority: lowPriority)
         } catch let error as FilesClientError where error == .offline {
             // Offline and the metadata checked pin missed (e.g. a Favorites direct open seeds a
             // placeholder `FileItem` with no real size/date): serve any pinned copy for this path as
@@ -114,30 +113,23 @@ extension FilesService {
             return offline
         }
         let directory = Self.previewCacheDirectory(for: item, namespace: Self.rawDownloadCacheNamespace, scope: scope)
-        let fileURL = directory.appendingPathComponent(SafeFileName.component(item.name))
-        let metaURL = directory.appendingPathComponent(Self.cacheMetaSidecarName)
+        let slot = CacheSlot(
+            directory: directory,
+            fileURL: directory.appendingPathComponent(SafeFileName.component(item.name)),
+            metaURL: directory.appendingPathComponent(Self.cacheMetaSidecarName)
+        )
 
-        if FileManager.default.fileExists(atPath: fileURL.path),
-           let cachedMeta = try? String(contentsOf: metaURL, encoding: .utf8),
+        if FileManager.default.fileExists(atPath: slot.fileURL.path),
+           let cachedMeta = try? String(contentsOf: slot.metaURL, encoding: .utf8),
            cachedMeta == Self.cacheMetaValue(for: item)
         {
-            return fileURL
+            return slot.fileURL
         }
 
         let url = serverURL.appendingPathComponent(APIPath.download)
-        var request = Self.makeRequest(url: url, method: .post)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(DownloadRawFileBody(path: item.id))
+        let request = try Self.jsonRequest(url: url, method: .post, body: DownloadRawFileBody(path: item.id))
         do {
-            return try await downloadToCache(
-                request,
-                directory: directory,
-                fileURL: fileURL,
-                metaURL: metaURL,
-                item: item,
-                scope: scope,
-                lowPriority: lowPriority
-            )
+            return try await downloadToCache(request, slot: slot, item: item, scope: scope, lowPriority: lowPriority)
         } catch let error as FilesClientError where error == .offline {
             if let fallback = OfflineCache.localURL(forPath: item.id, scope: scope) {
                 return fallback
@@ -169,9 +161,7 @@ extension FilesService {
             throw FilesClientError.decoding("Could not open the offline store.")
         }
         let url = serverURL.appendingPathComponent(APIPath.download)
-        var request = Self.makeRequest(url: url, method: .post)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(DownloadRawFileBody(path: item.id))
+        let request = try Self.jsonRequest(url: url, method: .post, body: DownloadRawFileBody(path: item.id))
 
         let downloadedURL: URL
         let response: HTTPURLResponse
@@ -241,9 +231,7 @@ extension FilesService {
         onProgress: @Sendable @escaping (TransferProgress) -> Void
     ) async throws -> URL {
         let url = serverURL.appendingPathComponent(APIPath.download)
-        var request = Self.makeRequest(url: url, method: .post)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(body)
+        let request = try Self.jsonRequest(url: url, method: .post, body: body)
 
         let downloadedURL: URL
         let response: HTTPURLResponse
@@ -266,9 +254,9 @@ extension FilesService {
     /// staleness sidecar, or returns the existing cache entry untouched. Concurrent calls for
     /// the same `fileURL` share a single download via `downloadCoordinator`.
     private func downloadToCache(
-        _ request: URLRequest, directory: URL, fileURL: URL, metaURL: URL, item: FileItem, scope: String,
-        lowPriority: Bool = false
+        _ request: URLRequest, slot: CacheSlot, item: FileItem, scope: String, lowPriority: Bool = false
     ) async throws -> URL {
+        let (directory, fileURL, metaURL) = (slot.directory, slot.fileURL, slot.metaURL)
         let networkClient = networkClient
         return try await downloadCoordinator.run(forFileAt: fileURL) {
             let wipeStamp = CacheAccountScope.wipeStamp(scope)
@@ -312,217 +300,7 @@ extension FilesService {
         )
     }
 
-    /// Evicts the least recently modified cache slots once the preview/download/thumbnail cache
-    /// exceeds `previewCacheMaxBytes`. Runs after each successful download (already an I/O heavy
-    /// op) so growth stays bounded within a single long session, not just across relaunches. A
-    /// whole item slot (its file and `.meta`, or a single thumbnail file) is removed at once so a
-    /// slot is never left half evicted.
-    /// `protecting` is the slot the caller just wrote: it is about to be handed back, so it is
-    /// never a candidate even when it alone is larger than the budget. `cachesRoot` is a seam for
-    /// tests; production uses the app's Caches directory.
-    static func evictPreviewCacheIfNeeded(protecting protectedSlot: URL? = nil, in cachesRoot: URL? = nil) {
-        evictionLock.lock()
-        defer { evictionLock.unlock() }
-
-        let fileManager = FileManager.default
-        guard let cachesDirectory = cachesRoot ?? (try? fileManager.url(
-            for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: false
-        )) else { return }
-        let root = cachesDirectory.appendingPathComponent(Self.previewCacheRootDirectory, isDirectory: true)
-
-        // A single evictable unit removed atomically: a per item preview/download directory, or
-        // a lone thumbnail file. `url` is whatever `removeItem` should delete.
-        struct Slot {
-            let url: URL
-            let modified: Date
-            let size: Int64
-        }
-
-        var slots: [Slot] = []
-        var total: Int64 = 0
-        for namespace in [Self.previewCacheNamespace, Self.rawDownloadCacheNamespace] {
-            let namespaceRoot = root.appendingPathComponent(namespace, isDirectory: true)
-            let slotDirectories = (try? fileManager.contentsOfDirectory(
-                at: namespaceRoot, includingPropertiesForKeys: [.contentModificationDateKey], options: []
-            )) ?? []
-            for slotDirectory in slotDirectories {
-                let contents = (try? fileManager.contentsOfDirectory(
-                    at: slotDirectory, includingPropertiesForKeys: [.fileSizeKey, .contentModificationDateKey],
-                    options: []
-                )) ?? []
-                var slotSize: Int64 = 0
-                var modified = Date.distantPast
-                for entry in contents {
-                    let values = try? entry.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey])
-                    slotSize += Int64(values?.fileSize ?? 0)
-                    if let entryModified = values?.contentModificationDate, entryModified > modified {
-                        modified = entryModified
-                    }
-                }
-                slots.append(Slot(url: slotDirectory, modified: modified, size: slotSize))
-                total += slotSize
-            }
-        }
-
-        // Thumbnails, remembered thumbnail URLs and rendered PDF pages are flat files (not per
-        // item directories), so each file is its own slot. Without this they escaped eviction
-        // entirely and grew the cache without bound.
-        for flatDirectory in Self.flatScopedCacheSubdirectories {
-            let flatRoot = root.appendingPathComponent(flatDirectory, isDirectory: true)
-            let files = (try? fileManager.contentsOfDirectory(
-                at: flatRoot, includingPropertiesForKeys: [.fileSizeKey, .contentModificationDateKey], options: []
-            )) ?? []
-            for file in files {
-                let values = try? file.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey])
-                let size = Int64(values?.fileSize ?? 0)
-                slots.append(Slot(url: file, modified: values?.contentModificationDate ?? .distantPast, size: size))
-                total += size
-            }
-        }
-
-        guard total > Self.previewCacheMaxBytes else { return }
-        let protectedPath = protectedSlot?.standardizedFileURL.path
-        for slot in slots.sorted(by: { $0.modified < $1.modified }) {
-            guard total > Self.previewCacheMaxBytes else { break }
-            if slot.url.standardizedFileURL.path == protectedPath {
-                continue
-            }
-            try? fileManager.removeItem(at: slot.url)
-            total -= slot.size
-        }
-    }
-
-    /// One subdirectory per item path, keyed by a SHA256 of the full `item.id`. A hash is
-    /// injective in a way slash flattening was not (`a/b` and `a_b` both flattened to `a_b`
-    /// and could serve each other's bytes on a matching size/mtime) and can never traverse.
-    static func previewCacheDirectory(
-        for item: FileItem, namespace: String, scope: String = CacheAccountScope.current, in cachesRoot: URL? = nil
-    ) -> URL {
-        let cachesDirectory = cachesRoot
-            ?? (try? FileManager.default.url(
-                for: .cachesDirectory,
-                in: .userDomainMask,
-                appropriateFor: nil,
-                create: true
-            ))
-            ?? FileManager.default.temporaryDirectory
-        // The account is folded into the slot key so two accounts never serve each other's
-        // downloaded preview/raw bytes for a matching item id.
-        let key = CacheLayout.key(scope, item.id).sha256Hex()
-        return cachesDirectory.appendingPathComponent(Self.previewCacheRootDirectory, isDirectory: true)
-            .appendingPathComponent(namespace, isDirectory: true)
-            .appendingPathComponent(CacheAccountScope.scopedFileName(key, scope: scope), isDirectory: true)
-    }
-
-    private static func previewCacheEntries(scope: String, in cachesDirectory: URL?) -> [URL] {
-        let fileManager = FileManager.default
-        guard let cachesDirectory = cachesDirectory ?? (try? fileManager.url(
-            for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: false
-        )) else { return [] }
-        let root = cachesDirectory.appendingPathComponent(previewCacheRootDirectory, isDirectory: true)
-        let prefix = CacheAccountScope.namePrefix(for: scope)
-        let names = [previewCacheNamespace, rawDownloadCacheNamespace, CacheLayout.openWithDirectoryName]
-            + flatScopedCacheSubdirectories
-        return names.flatMap { name in
-            let directory = root.appendingPathComponent(name, isDirectory: true)
-            let entries = (try? fileManager.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)) ?? []
-            return entries.filter { $0.lastPathComponent.hasPrefix(prefix) }
-        }
-    }
-
-    /// Removes one account's downloaded preview and raw bytes and thumbnails, leaving other accounts'.
-    static func clearPreviewCache(scope: String, in cachesDirectory: URL? = nil) {
-        evictionLock.lock()
-        defer { evictionLock.unlock() }
-        for entry in previewCacheEntries(scope: scope, in: cachesDirectory) {
-            try? FileManager.default.removeItem(at: entry)
-        }
-    }
-
-    static func previewCacheSizeBytes(scope: String, in cachesDirectory: URL? = nil) -> Int64 {
-        let keys: [URLResourceKey] = [.fileSizeKey, .isRegularFileKey]
-        return previewCacheEntries(scope: scope, in: cachesDirectory).reduce(0) { total, entry in
-            let nested = FileManager.default.enumerator(at: entry, includingPropertiesForKeys: keys)?
-                .compactMap { $0 as? URL } ?? []
-            return ([entry] + nested).reduce(total) { sum, url in
-                let values = try? url.resourceValues(forKeys: Set(keys))
-                return values?.isRegularFile == true ? sum + Int64(values?.fileSize ?? 0) : sum
-            }
-        }
-    }
-
     private static func cacheMetaValue(for item: FileItem) -> String {
         "\(item.dateModified.timeIntervalSince1970)|\(item.size)"
-    }
-
-    func uploadFile(
-        serverURL: URL,
-        fileURL: URL,
-        fileName: String,
-        destination: String,
-        onProgress: @Sendable @escaping (Double) -> Void
-    ) async throws {
-        let size = (try? Self.fileSize(of: fileURL)) ?? 0
-        let fetchSettings = { try? await fetchSystemSettings(serverURL: serverURL).uploads }
-        var settings = await uploadSettings.settings(for: serverURL, fetch: fetchSettings)
-        let memory = UploadFallbackMemory(serverURL: serverURL)
-        func chunked(_ chunkSizeBytes: Int) async throws {
-            try await uploadChunked(
-                serverURL: serverURL, fileURL: fileURL, fileName: fileName,
-                destination: destination, chunkSizeBytes: chunkSizeBytes, onProgress: onProgress
-            )
-        }
-
-        if case let .chunked(chunkSizeBytes) = UploadMode.resolve(settings: settings, rememberedMiB: memory.mebibytes) {
-            return try await chunked(chunkSizeBytes)
-        }
-        do {
-            try await uploadDirect(
-                serverURL: serverURL, fileURL: fileURL, fileName: fileName,
-                destination: destination, onProgress: onProgress
-            )
-        } catch let error as FilesClientError where error.isPayloadTooLarge {
-            settings = await uploadSettings.refresh(for: serverURL, fetch: fetchSettings)
-            if let settings, settings.isChunkedEnabled {
-                return try await chunked(settings.chunkSizeBytes)
-            }
-            guard settings?.isChunkedAutoFallback == true,
-                  let next = UploadMode.nextFallbackMiB(current: memory.mebibytes, refusedBytes: size)
-            else { throw error }
-            memory.mebibytes = next
-            try await chunked(next * UploadSettings.bytesPerMiB)
-        }
-    }
-
-    func uploadDirect(
-        serverURL: URL,
-        fileURL: URL,
-        fileName: String,
-        destination: String,
-        onProgress: @Sendable @escaping (Double) -> Void
-    ) async throws {
-        let boundary = "Boundary-\(UUID().uuidString)"
-        let envelopeURL = FileManager.default.temporaryDirectory
-            .appendingPathComponent("\(SessionScratchLocation.uploadEnvelopePrefix)\(UUID().uuidString).multipart")
-        defer { try? FileManager.default.removeItem(at: envelopeURL) }
-
-        let request: URLRequest
-        do {
-            request = try UploadRequest.make(
-                serverURL: serverURL, fileURL: fileURL, fileName: fileName,
-                destination: destination, envelopeURL: envelopeURL, boundary: boundary
-            )
-        } catch {
-            throw FilesClientError.decoding(error.localizedDescription)
-        }
-
-        let data: Data
-        let response: HTTPURLResponse
-        do {
-            (data, response) = try await networkClient.upload(request, envelopeURL, onProgress)
-        } catch {
-            throw Self.mapTransportError(error)
-        }
-        _ = try UploadRequest.decodeResponse(data, response)
     }
 }

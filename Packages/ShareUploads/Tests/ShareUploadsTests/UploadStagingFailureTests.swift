@@ -108,12 +108,7 @@ struct UploadStagingFailureTests {
         #expect(ShareUploadError.isOutOfSpace(NSError(domain: NSPOSIXErrorDomain, code: Int(ENOSPC))))
     }
 
-    @Test("A Live Photo whose movie cannot be staged takes the already staged still back out")
-    func livePhotoMovieFailureDeletesTheStill() async throws {
-        let root = try temporaryDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let still = try source(in: root, name: ShareUploadsTestValue.heicName)
-        let movie = try source(in: root, name: "0F3A.mov")
+    private func livePhotoProvider(still: URL, movie: URL) -> NSItemProvider {
         let provider = NSItemProvider()
         provider.registerFileRepresentation(
             forTypeIdentifier: UTType.heic.identifier,
@@ -139,6 +134,16 @@ struct UploadStagingFailureTests {
             completion(movie, false, nil)
             return nil
         }
+        return provider
+    }
+
+    @Test("A Live Photo whose movie cannot be staged takes the already staged still back out")
+    func livePhotoMovieFailureDeletesTheStill() async throws {
+        let root = try temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let still = try source(in: root, name: ShareUploadsTestValue.heicName)
+        let movie = try source(in: root, name: "0F3A.mov")
+        let provider = livePhotoProvider(still: still, movie: movie)
         var batch = try makeBatch(in: root)
         let write = batch.writeEnvelope
         let failure = failingWriter(CocoaError(.fileWriteOutOfSpace))

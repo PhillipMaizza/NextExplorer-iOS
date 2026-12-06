@@ -21,7 +21,7 @@
                     DSCloseButton(action: onClose, accessibilityLabel: L10n.Common.close)
                     Spacer(minLength: .zero)
                 } else {
-                    MacProgressBar(
+                    RegularProgressBar(
                         value: Double(step.rawValue) / Double(count),
                         track: Color.primaryDS.opacity(.opacityFaint)
                     )

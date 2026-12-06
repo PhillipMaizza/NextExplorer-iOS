@@ -20,9 +20,7 @@ struct BackgroundUploaderRecoveryTests {
     private func oldBatch(
         in harness: Harness,
         names: [String] = [TestFile.aPhoto, TestFile.bPhoto]
-    ) throws
-        -> (id: String, directory: URL, manifest: Manifest)
-    {
+    ) throws -> StartedBatch {
         let batch = try harness.makeBatch(
             names: names, startedAt: TestClock.reference.addingTimeInterval(-BackgroundUploader.staleAge - 60)
         )

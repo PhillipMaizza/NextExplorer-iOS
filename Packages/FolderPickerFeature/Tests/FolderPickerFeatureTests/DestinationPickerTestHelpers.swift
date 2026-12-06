@@ -34,4 +34,29 @@ extension DestinationPickerTestHelpers {
         state.currentAccess = access()
         state.folders = IdentifiedArray(uniqueElements: folders)
     }
+
+    func startLoading(_ state: inout DestinationPickerFeature.State, at path: String, history: [String]) {
+        state.directoryPath = path
+        state.navigationHistory = history
+        state.phase = .loading
+        state.currentAccess = nil
+    }
+
+    func finishLoadChild(_ state: inout DestinationPickerFeature.State, of path: String) {
+        finishLoad(&state, folders: [folder(PickerConstants.childFolder, path: path)])
+    }
+
+    nonisolated func summerFolderResult(path: String) -> SearchResultItem {
+        SearchResultItem(name: PickerConstants.summerFolder, path: path, kind: SearchResultItem.directoryKind)
+    }
+}
+
+enum PickerConstants {
+    static let searchTerm = "sum"
+    static let longerSearchTerm = "summ"
+    static let searchTermWithSpace = "sum "
+    static let summerFolder = "Summer"
+    static let workFolder = "Work"
+    static let childFolder = "Child"
+    static let documentsReports = "Documents/Reports"
 }

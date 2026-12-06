@@ -14,20 +14,22 @@ enum DirectoryPrefetch {
 
     /// `paths` arrive in priority order. The folders cached recently are dropped first and `limit`
     /// then caps what is left, so fresh folders never spend the budget.
-    static func run(
-        paths: [String],
+    static func stale(
+        _ paths: [String],
         limit: Int,
         now: Date,
         serverURL: URL,
-        filesClient: FilesClient,
         directoryCacheStore: DirectoryCacheStore
-    ) async {
-        let stale = Array(paths.filter { path in
+    ) -> [String] {
+        Array(paths.filter { path in
             guard !path.isEmpty else { return false }
             guard let writtenAt = directoryCacheStore.lastWrittenAt(serverURL: serverURL, path: path)
             else { return true }
             return now.timeIntervalSince(writtenAt) >= freshnessWindow
         }.prefix(limit))
+    }
+
+    static func run(_ stale: [String], serverURL: URL, filesClient: FilesClient) async {
         guard !stale.isEmpty else { return }
 
         await withTaskGroup(of: Void.self) { group in

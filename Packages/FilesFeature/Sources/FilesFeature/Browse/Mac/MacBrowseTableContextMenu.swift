@@ -45,86 +45,62 @@
             } else if items.count == 1, let item = items.first {
                 fileActions(item)
                 if item.isDirectory, store.state.canPaste(into: item.id) {
-                    Button {
+                    MenuAction(L10n.Browse.actionPasteIntoFolder, MenuIcon.paste.image) {
                         store.send(
                             .pasteIntoTapped(item, keepItemsAfterCopy: shouldKeepClipboard),
                             animation: DSMotion.listDiff
                         )
-                    } label: {
-                        Label { Text(L10n.Browse.actionPasteIntoFolder) } icon: { MenuIcon.paste.image }
                     }
-                    .tint(.primaryDS)
                 }
             } else {
                 Section {
                     if actions(items).canCopy {
-                        Button {
+                        MenuAction(L10n.Browse.actionCopy, MenuIcon.copy.image) {
                             store.send(.tableSelectionChanged(ids))
                             store.send(.copySelectionTapped, animation: DSMotion.listDiff)
-                        } label: {
-                            Label { Text(L10n.Browse.actionCopy) } icon: { MenuIcon.copy.image }
                         }
-                        .tint(.primaryDS)
                         .macMenuShortcut(KeyboardShortcut("c"))
                     }
                     if actions(items).canDuplicate {
-                        Button {
+                        MenuAction(L10n.Browse.actionDuplicate, MenuIcon.duplicate.image) {
                             store.send(.tableSelectionChanged(ids))
                             store.send(.duplicateSelectionTapped, animation: DSMotion.listDiff)
-                        } label: {
-                            Label { Text(L10n.Browse.actionDuplicate) } icon: { MenuIcon.duplicate.image }
                         }
-                        .tint(.primaryDS)
                         .macMenuShortcut(KeyboardShortcut("d"))
                     }
                     if actions(items).canMove {
-                        Button {
+                        MenuAction(L10n.Browse.actionCut, MenuIcon.cut.image) {
                             store.send(.tableSelectionChanged(ids))
                             store.send(.cutSelectionTapped, animation: DSMotion.listDiff)
-                        } label: {
-                            Label { Text(L10n.Browse.actionCut) } icon: { MenuIcon.cut.image }
                         }
-                        .tint(.primaryDS)
                         .macMenuShortcut(KeyboardShortcut("x"))
                     }
                     if actions(items).canMove {
-                        Button {
+                        MenuAction(L10n.Browse.actionMoveTo, MenuIcon.move.image) {
                             store.send(.tableSelectionChanged(ids))
                             store.send(.bulkMoveTapped, animation: DSMotion.listDiff)
-                        } label: {
-                            Label { Text(L10n.Browse.actionMoveTo) } icon: { MenuIcon.move.image }
                         }
-                        .tint(.primaryDS)
                     }
                     if actions(items).canCopy {
-                        Button {
+                        MenuAction(L10n.Browse.actionCopyTo, MenuIcon.copyTo.image) {
                             store.send(.tableSelectionChanged(ids))
                             store.send(.copySelectionToTapped)
-                        } label: {
-                            Label { Text(L10n.Browse.actionCopyTo) } icon: { MenuIcon.copyTo.image }
                         }
-                        .tint(.primaryDS)
                     }
                     if actions(items).canCompress {
-                        Button {
+                        MenuAction(L10n.Browse.actionCompress, MenuIcon.compress.image) {
                             store.send(.tableSelectionChanged(ids))
                             store.send(.compressSelectionTapped)
-                        } label: {
-                            Label { Text(L10n.Browse.actionCompress) } icon: { MenuIcon.compress.image }
                         }
-                        .tint(.primaryDS)
                     }
                 }
                 Section {
                     // Select mode's bulk bar is iOS only, so the Mac's several row actions live here.
                     if actions(items).canDownload {
-                        Button {
+                        MenuAction(L10n.Browse.actionDownload, MenuIcon.download.image) {
                             store.send(.tableSelectionChanged(ids))
                             store.send(.bulkDownloadTapped)
-                        } label: {
-                            Label { Text(L10n.Browse.actionDownload) } icon: { MenuIcon.download.image }
                         }
-                        .tint(.primaryDS)
                     }
                     offlineAction(items, removals: false)
                     favoriteAction(items, removals: false)

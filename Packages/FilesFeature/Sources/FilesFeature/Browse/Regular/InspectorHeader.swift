@@ -118,7 +118,7 @@ private enum PreviewFixture {
         path: "Documents",
         dateModified: Date(),
         size: 0,
-        kind: "directory"
+        kind: FileItem.directoryKind
     )
     static let file = FileItem(
         name: "report.zip",

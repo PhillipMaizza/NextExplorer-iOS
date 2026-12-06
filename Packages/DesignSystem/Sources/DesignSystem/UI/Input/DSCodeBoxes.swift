@@ -39,8 +39,6 @@ public struct DSCodeBoxes: View {
     #endif
 
     private enum Constants {
-        static let boxWidth: CGFloat = .size48
-        static let boxHeight: CGFloat = .size56
         static let macHiddenFieldOpacity: Double = 0.01
         static let idleBorderWidth: CGFloat = 1
         static let activeBorderWidth: CGFloat = 2
@@ -114,7 +112,7 @@ public struct DSCodeBoxes: View {
         let state = BoxState(isActive: isFocused.wrappedValue && index == activeIndex, isInvalid: isInvalid)
         return Text(verbatim: index < digits.count ? String(digits[index]) : "")
             .type(.headline3)
-            .frame(width: Constants.boxWidth, height: Constants.boxHeight)
+            .frame(width: .size48, height: .size56)
             .background(
                 Constants.boxFill,
                 in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)

@@ -4,7 +4,6 @@ import SwiftUI
 private enum Constants {
     static let hoverOpacity: Double = 0.06
     static let hoverBorderOpacity: Double = 0.2
-    static let pressedOpacity: Double = .opacityFaint
 }
 
 extension DSButtonSize {
@@ -242,7 +241,7 @@ struct ButtonInteraction<S: InsettableShape>: ViewModifier {
     private var tintOpacity: Double {
         guard isEnabled else { return 0 }
         if isPressed {
-            return Constants.pressedOpacity
+            return .opacityFaint
         }
         return isHovered ? Constants.hoverOpacity : 0
     }

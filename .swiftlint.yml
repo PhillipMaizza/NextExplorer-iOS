@@ -1,7 +1,13 @@
 # SwiftLint configuration for NextExplorer.
 # Whitespace and ordering are owned by SwiftFormat; SwiftLint here focuses on correctness
-# and clarity. The size/complexity metric rules are disabled because TCA reducers and the
-# TestStore suites are legitimately large.
+# and clarity. Size and complexity rules are on; `.swiftlint-baseline.json` exempts code that
+# predates them, so only new or changed code is held to the limits.
+
+included:
+  - Packages
+  - NextExplorer
+  - NextExplorerShare
+  - NextExplorerUITests
 
 excluded:
   - "**/.build"
@@ -10,13 +16,6 @@ excluded:
 disabled_rules:
   - line_length
   - todo
-  - cyclomatic_complexity
-  - function_body_length
-  - type_body_length
-  - file_length
-  - function_parameter_count
-  - large_tuple
-  - nesting
   - identifier_name
   - type_name
   - trailing_comma
@@ -38,6 +37,29 @@ opt_in_rules:
   - explicit_init
   - overridden_super_call
   - unavailable_function
+
+cyclomatic_complexity:
+  warning: 8
+  error: 12
+  ignores_case_statements: true
+function_body_length:
+  warning: 40
+  error: 80
+type_body_length:
+  warning: 300
+  error: 500
+file_length:
+  warning: 400
+  error: 600
+function_parameter_count:
+  warning: 5
+  error: 7
+large_tuple:
+  warning: 2
+  error: 3
+nesting:
+  type_level: 2
+  function_level: 2
 
 analyzer_rules: []
 

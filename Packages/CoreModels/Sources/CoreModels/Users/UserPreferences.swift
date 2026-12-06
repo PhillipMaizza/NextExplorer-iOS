@@ -104,8 +104,8 @@ public struct UserPreferences: Decodable, Equatable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        shouldShowHiddenFiles = try container.decodeIfPresent(Bool.self, forKey: .shouldShowHiddenFiles) ?? false
-        shouldShowThumbnails = try container.decodeIfPresent(Bool.self, forKey: .shouldShowThumbnails) ?? true
+        shouldShowHiddenFiles = try container.value(.shouldShowHiddenFiles, false)
+        shouldShowThumbnails = try container.value(.shouldShowThumbnails, true)
         defaultShareExpiration = try container.decodeIfPresent(ShareExpiration.self, forKey: .defaultShareExpiration)
         folderSorts = (try? container.decodeIfPresent(FolderSorts.self, forKey: .folderSorts))?.entries
     }

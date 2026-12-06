@@ -250,14 +250,17 @@ public struct LoginFormFeature {
             oidcPhase = .idle
             authStatus = nil
             branding = nil
-            errorMessage = nil
-            invalidFieldsScope = nil
+            clearError()
             certificatePrompt = nil
             certificateInUse = nil
         }
 
         mutating func clearSubmitError() {
             guard currentPage == .credentials else { return }
+            clearError()
+        }
+
+        mutating func clearError() {
             errorMessage = nil
             invalidFieldsScope = nil
         }
@@ -401,8 +404,7 @@ public struct LoginFormFeature {
                 state.code = ""
                 state.codeMode = .authenticator
                 state.submitPhase = .idle
-                state.errorMessage = nil
-                state.invalidFieldsScope = nil
+                state.clearError()
                 return .merge(
                     .cancel(id: CancelID.submit),
                     .cancel(id: CancelID.submitRevert)
@@ -438,7 +440,7 @@ public struct LoginFormFeature {
                 return .merge(
                     .cancel(id: CancelID.successAdvance),
                     .run { send in
-                        async let statusResult = Self.fetchStatusResult(authClient, url)
+                        async let statusResult = Self.result { try await authClient.fetchStatus(url) }
                         try? await clock.sleep(for: Constants.minimumSpinnerDuration)
                         await send(.testConnectionResponse(statusResult))
                     }
@@ -512,8 +514,7 @@ public struct LoginFormFeature {
                 }
                 let identifier = state.identifier.trimmingCharacters(in: .whitespacesAndNewlines)
                 state.submitPhase = .submitting
-                state.errorMessage = nil
-                state.invalidFieldsScope = nil
+                state.clearError()
                 let password = state.password
                 state.diagnostics.record(
                     "sign in: sending, name \(LoginDiagnostics.describe(identifier: state.identifier)), password \(LoginDiagnostics.describe(password: password))",
@@ -522,7 +523,7 @@ public struct LoginFormFeature {
                 let authClient = authClient
                 let clock = clock
                 return .run { send in
-                    async let result = Self.loginResult(authClient, url, identifier, password)
+                    async let result = Self.result { try await authClient.login(url, identifier, password) }
                     // Hold the spinner up briefly so it reads even when the call resolves fast.
                     try? await clock.sleep(for: Constants.minimumSpinnerDuration)
                     switch await result {
@@ -551,13 +552,12 @@ public struct LoginFormFeature {
                     return .none
                 }
                 state.submitPhase = .submitting
-                state.errorMessage = nil
-                state.invalidFieldsScope = nil
+                state.clearError()
                 state.diagnostics.record("code: sending, \(LoginDiagnostics.describe(code: code))", at: now)
                 let authClient = authClient
                 let clock = clock
                 return .run { send in
-                    async let result = Self.loginTOTPResult(authClient, url, code)
+                    async let result = Self.result { try await authClient.loginTOTP(url, code) }
                     try? await clock.sleep(for: Constants.minimumSpinnerDuration)
                     switch await result {
                     case let .success(user): await send(.submitSucceeded(user, url))
@@ -569,14 +569,7 @@ public struct LoginFormFeature {
             case let .submitSucceeded(user, url):
                 state.diagnostics.record("sign in: signed in", at: now)
                 state.submitPhase = .success
-                let clock = clock
-                // Hold the checkmark a beat before handing off, so the button's success state
-                // registers ahead of the zoom into the app.
-                return .run { send in
-                    try await clock.sleep(for: Constants.successDisplayDuration)
-                    await send(.delegate(.authenticated(user, url)))
-                }
-                .cancellable(id: CancelID.successAdvance, cancelInFlight: true)
+                return handOff(clock, user, url, id: .successAdvance)
 
             case let .submitFailed(error):
                 state.logError(state.currentPage == .secondFactor ? "code" : "sign in", error, at: now)
@@ -592,13 +585,6 @@ public struct LoginFormFeature {
                 }
                 state.errorMessage = Self.message(for: error)
                 state.invalidFieldsScope = (error == .invalidCredentials) ? .identifierAndPassword : nil
-                // `.sessionCookieMissing` means the sign in itself completed but the app
-                // couldn't pick up a session from it: not a typo the user can just retry past.
-                // It stays on screen until the next submit attempt or navigation reset clears
-                // it, instead of silently vanishing after a few seconds.
-                guard error != .sessionCookieMissing else {
-                    return Self.scheduleSubmitRevert(clock)
-                }
                 return Self.scheduleSubmitRevert(clock)
 
             case .ssoButtonTapped:
@@ -610,28 +596,20 @@ public struct LoginFormFeature {
                 }
                 state.oidcPhase = .authenticating
                 state.diagnostics.record("single sign on: started", at: now)
-                state.errorMessage = nil
-                state.invalidFieldsScope = nil
+                state.clearError()
                 let authClient = authClient
                 let browserSession = state.browserSession
                 return .run { send in
                     await send(.oidcResponse(
-                        Self.loginOIDCResult(authClient, url, browserSession: browserSession),
+                        Self.result { try await authClient.loginOIDC(url, browserSession) },
                         url
                     ))
                 }
                 .cancellable(id: CancelID.oidc, cancelInFlight: true)
 
             case let .oidcResponse(.success(user), url):
-                // Mirror `submitSucceeded`: hold a brief success beat so the accent flood can
-                // grow out of the SSO button before the app zooms in, instead of snapping.
                 state.oidcPhase = .success
-                let clock = clock
-                return .run { send in
-                    try await clock.sleep(for: Constants.successDisplayDuration)
-                    await send(.delegate(.authenticated(user, url)))
-                }
-                .cancellable(id: CancelID.oidcSuccessAdvance, cancelInFlight: true)
+                return handOff(clock, user, url, id: .oidcSuccessAdvance)
 
             case let .oidcResponse(.failure(error), _):
                 state.oidcPhase = .idle
@@ -667,10 +645,7 @@ public struct LoginFormFeature {
                 return .none
 
             case .changeClientCertificateTapped:
-                guard
-                    let url = Self.normalizedURL(scheme: state.scheme, host: state.host),
-                    let origin = ClientCertificateOrigin(url: url)
-                else { return .none }
+                guard let origin = Self.origin(scheme: state.scheme, host: state.host) else { return .none }
                 state.clientCertificate = ClientCertificateFeature.State(
                     origin: origin,
                     status: state.certificateInUse.map(ClientCertificateFeature.Status.installed) ?? .loading
@@ -696,10 +671,7 @@ public struct LoginFormFeature {
     /// Finds the certificate presented to the server being tested. Sends only when there is one,
     /// so a server without mTLS adds nothing to the flow.
     private func lookUpCertificateInUse(_ state: State) -> Effect<Action> {
-        guard
-            let url = Self.normalizedURL(scheme: state.scheme, host: state.host),
-            let origin = ClientCertificateOrigin(url: url)
-        else { return .none }
+        guard let origin = Self.origin(scheme: state.scheme, host: state.host) else { return .none }
         return .run { [client = clientCertificateClient] send in
             if let summary = await client.summary(origin) {
                 await send(.certificateInUseLoaded(summary))
@@ -718,13 +690,11 @@ public struct LoginFormFeature {
         case .clientCertificateRejected: kind = .rejected
         default: return nil
         }
-        guard
-            let url = normalizedURL(scheme: scheme, host: host),
-            let origin = ClientCertificateOrigin(url: url)
-        else {
-            return nil
-        }
-        return CertificatePrompt(origin: origin, kind: kind)
+        return origin(scheme: scheme, host: host).map { CertificatePrompt(origin: $0, kind: kind) }
+    }
+
+    private static func origin(scheme: URLScheme, host: String) -> ClientCertificateOrigin? {
+        normalizedURL(scheme: scheme, host: host).flatMap { ClientCertificateOrigin(url: $0) }
     }
 
     /// Cancels every in flight network/timer effect this feature can have running.
@@ -874,46 +844,17 @@ public struct LoginFormFeature {
         ) != nil
     }
 
-    static func fetchStatusResult(_ authClient: AuthClient, _ url: URL) async -> Result<AuthStatus, AuthClientError> {
-        do {
-            return try await .success(authClient.fetchStatus(url))
-        } catch {
-            return .failure(mapError(error))
+    private func handOff(_ clock: any Clock<Duration>, _ user: User, _ url: URL, id: CancelID) -> Effect<Action> {
+        .run { send in
+            try await clock.sleep(for: Constants.successDisplayDuration)
+            await send(.delegate(.authenticated(user, url)))
         }
+        .cancellable(id: id, cancelInFlight: true)
     }
 
-    static func loginResult(
-        _ authClient: AuthClient,
-        _ url: URL,
-        _ identifier: String,
-        _ password: String
-    ) async -> Result<User, AuthClientError> {
+    static func result<T>(_ operation: () async throws -> T) async -> Result<T, AuthClientError> {
         do {
-            return try await .success(authClient.login(url, identifier, password))
-        } catch {
-            return .failure(mapError(error))
-        }
-    }
-
-    static func loginTOTPResult(
-        _ authClient: AuthClient,
-        _ url: URL,
-        _ code: String
-    ) async -> Result<User, AuthClientError> {
-        do {
-            return try await .success(authClient.loginTOTP(url, code))
-        } catch {
-            return .failure(mapError(error))
-        }
-    }
-
-    static func loginOIDCResult(
-        _ authClient: AuthClient,
-        _ url: URL,
-        browserSession: OIDCBrowserSession
-    ) async -> Result<User, AuthClientError> {
-        do {
-            return try await .success(authClient.loginOIDC(url, browserSession))
+            return try await .success(operation())
         } catch {
             return .failure(mapError(error))
         }
@@ -927,7 +868,7 @@ public struct LoginFormFeature {
         switch error {
         case .invalidCredentials: L10n.Login.errorInvalidCredentials
         case .sessionExpired: L10n.Login.errorSessionExpired
-        case .sessionCookieMissing: L10n.Login.errorIncomplete
+        case .sessionCookieMissing, .secondFactorRequired: L10n.Login.errorIncomplete
         case .network: L10n.Login.errorUnreachable
         case .decoding: L10n.Login.errorUnexpectedResponse
         case .keychain: L10n.Login.errorKeychain
@@ -936,11 +877,9 @@ public struct LoginFormFeature {
         case .rateLimited: L10n.Login.errorRateLimited
         case .clientCertificateRequired: L10n.Login.errorClientCertificateRequired
         case .clientCertificateRejected: L10n.Login.errorClientCertificateRejected
-        case .secondFactorRequired: L10n.Login.errorIncomplete
         case .invalidCode: L10n.Login.errorInvalidCode
         case .secondFactorExpired: L10n.Login.errorSecondFactorExpired
-        case .oidcCancelled: L10n.Login.errorSso
-        case .oidcFailed: L10n.Login.errorSso
+        case .oidcCancelled, .oidcFailed: L10n.Login.errorSso
         }
     }
 }

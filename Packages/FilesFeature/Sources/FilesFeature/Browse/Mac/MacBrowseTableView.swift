@@ -257,7 +257,7 @@
     #Preview("Table") {
         @Previewable @State var selection: Set<FileItem.ID> = []
         let items: IdentifiedArrayOf<FileItem> = [
-            FileItem(name: "Projects", path: "", dateModified: Date(), size: 0, kind: "directory"),
+            FileItem(name: "Projects", path: "", dateModified: Date(), size: 0, kind: FileItem.directoryKind),
             FileItem(
                 name: "report.pdf",
                 path: "",

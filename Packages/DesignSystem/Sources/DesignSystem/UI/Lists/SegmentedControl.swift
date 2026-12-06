@@ -6,7 +6,6 @@ private enum SegmentedControlConstants {
     /// Track tint over whatever surface the control sits on, so it reads on the background and in sheets.
     static let trackOpacity: Double = 0.07
     /// The dark mode pill: a lighter step above the track instead of the surface color.
-    static let darkPillOpacity: Double = .opacitySelection
     static let pillShadowAlpha: Double = 0.18
 }
 
@@ -71,10 +70,10 @@ public struct DSSegmentedControl<Option: Hashable>: View {
 
     private var pillFill: Color {
         #if os(macOS)
-            colorScheme == .dark ? Color.macChromeText.opacity(SegmentedControlConstants.darkPillOpacity) : .macCard
+            colorScheme == .dark ? Color.macChromeText.opacity(.opacitySelection) : .macCard
         #else
             colorScheme == .dark
-                ? Color.primaryDS.opacity(SegmentedControlConstants.darkPillOpacity)
+                ? Color.primaryDS.opacity(.opacitySelection)
                 : Color.backgroundSecondary
         #endif
     }
@@ -123,7 +122,7 @@ public struct DSSegmentedControl<Option: Hashable>: View {
                 .fill(trackFill)
         )
         .animation(
-            DSMotion.controlMorph,
+            DSMotion.listDiff,
             value: selection
         )
         .hapticFeedback(.selection, trigger: selection)

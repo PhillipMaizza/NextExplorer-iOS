@@ -48,7 +48,7 @@ extension View {
         }
 
         private func setExpanded(_ expanded: Bool) {
-            withAnimation(DSMotion.controlMorph) { isExpanded = expanded }
+            withAnimation(DSMotion.listDiff) { isExpanded = expanded }
         }
 
         func body(content: Content) -> some View {

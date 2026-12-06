@@ -145,23 +145,16 @@ extension DirectoryCacheStore: DependencyKey {
             return try? fileURL.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate
         }
 
-        func write(scope: String, serverURL: URL, path: String, result: BrowseResult, etag: String?, fetchedAt: Date) {
+        func write(scope: String, serverURL: URL, path: String, entry: CachedDirectory) {
             lock.lock()
             defer { lock.unlock() }
             guard let fileURL = fileURL(scope: scope, serverURL: serverURL, path: path) else { return }
-            guard result.items.count <= Constants.maxEntryItems else {
+            guard entry.items.count <= Constants.maxEntryItems else {
                 try? fileManager.removeItem(at: fileURL)
                 return
             }
-            let cached = CachedDirectory(
-                path: result.path,
-                items: result.items,
-                access: result.access,
-                fetchedAt: fetchedAt,
-                etag: etag,
-                shareInfo: result.shareInfo
-            )
-            guard let data = try? JSONEncoder.cache.encode(cached) else { return }
+            guard let data = try? JSONEncoder.cache.encode(entry)
+            else { return }
             guard data.count <= Constants.maxEntryBytes else {
                 try? fileManager.removeItem(at: fileURL)
                 return
@@ -176,17 +169,8 @@ extension DirectoryCacheStore: DependencyKey {
                 let fileURL = fileURL(scope: scope, serverURL: serverURL, path: path),
                 let data = try? Data(contentsOf: fileURL),
                 let current = try? JSONDecoder.cache.decode(CachedDirectory.self, from: data),
-                current.etag == expectedETag
-            else { return }
-            let refreshed = CachedDirectory(
-                path: current.path,
-                items: current.items,
-                access: current.access,
-                fetchedAt: fetchedAt,
-                etag: current.etag,
-                shareInfo: current.shareInfo
-            )
-            guard let encoded = try? JSONEncoder.cache.encode(refreshed) else { return }
+                current.etag == expectedETag,
+                let encoded = try? JSONEncoder.cache.encode(current.refreshed(at: fetchedAt)) else { return }
             try? cacheDirectory?.write(encoded, to: fileURL, maxEntries: maxEntries, maxTotalBytes: maxTotalBytes)
         }
 
@@ -209,11 +193,10 @@ extension DirectoryCacheStore: DependencyKey {
             cacheDirectory?.removeEntries(withPrefix: CacheAccountScope.namePrefix(for: scope))
         }
 
-        func totalSizeBytes() -> Int64 {
+        func totalSizeBytes(scope: String) -> Int64 {
             lock.lock()
             defer { lock.unlock() }
-            return cacheDirectory?
-                .totalSizeBytes(withPrefix: CacheAccountScope.namePrefix(for: CacheAccountScope.current)) ?? 0
+            return cacheDirectory?.totalSizeBytes(withPrefix: CacheAccountScope.namePrefix(for: scope)) ?? 0
         }
 
         func asStore(scope pinnedScope: String? = nil) -> DirectoryCacheStore {
@@ -223,11 +206,16 @@ extension DirectoryCacheStore: DependencyKey {
             return DirectoryCacheStore(
                 read: { self.read(scope: resolved(), serverURL: $0, path: $1) },
                 lastWrittenAt: { self.lastWrittenAt(scope: resolved(), serverURL: $0, path: $1) },
-                write: { self.write(scope: resolved(), serverURL: $0, path: $1, result: $2, etag: $3, fetchedAt: $4) },
+                write: { self.write(
+                    scope: resolved(),
+                    serverURL: $0,
+                    path: $1,
+                    entry: CachedDirectory($2, etag: $3, fetchedAt: $4)
+                ) },
                 touch: { self.touch(scope: resolved(), serverURL: $0, path: $1, expectedETag: $2, fetchedAt: $3) },
                 remove: { self.remove(scope: resolved(), serverURL: $0, path: $1) },
                 clearAll: { self.clearAll() },
-                totalSizeBytes: { self.totalSizeBytes() },
+                totalSizeBytes: { self.totalSizeBytes(scope: resolved()) },
                 clearScope: { self.clear(scope: $0) },
                 bindToScope: { self.asStore(scope: $0) }
             )
@@ -275,7 +263,12 @@ extension DirectoryCacheStore: DependencyKey {
         DirectoryCacheStore(
             read: { box.read(scope: scope, serverURL: $0, path: $1) },
             lastWrittenAt: { box.read(scope: scope, serverURL: $0, path: $1)?.fetchedAt },
-            write: { box.write(scope: scope, serverURL: $0, path: $1, result: $2, etag: $3, fetchedAt: $4) },
+            write: { box.write(
+                scope: scope,
+                serverURL: $0,
+                path: $1,
+                entry: CachedDirectory($2, etag: $3, fetchedAt: $4)
+            ) },
             touch: { box.touch(scope: scope, serverURL: $0, path: $1, expectedETag: $2, fetchedAt: $3) },
             remove: { box.remove(scope: scope, serverURL: $0, path: $1) },
             clearAll: { box.clearAll() },
@@ -302,22 +295,16 @@ extension DirectoryCacheStore: DependencyKey {
             return entries[key(scope, serverURL, path)]
         }
 
-        func write(scope: String, serverURL: URL, path: String, result: BrowseResult, etag: String?, fetchedAt: Date) {
+        func write(scope: String, serverURL: URL, path: String, entry: CachedDirectory) {
             lock.lock(); defer { lock.unlock() }
-            entries[key(scope, serverURL, path)] = CachedDirectory(
-                path: result.path, items: result.items, access: result.access, fetchedAt: fetchedAt, etag: etag,
-                shareInfo: result.shareInfo
-            )
+            entries[key(scope, serverURL, path)] = entry
         }
 
         func touch(scope: String, serverURL: URL, path: String, expectedETag: String?, fetchedAt: Date) {
             lock.lock(); defer { lock.unlock() }
             let entryKey = key(scope, serverURL, path)
             guard let current = entries[entryKey], current.etag == expectedETag else { return }
-            entries[entryKey] = CachedDirectory(
-                path: current.path, items: current.items, access: current.access, fetchedAt: fetchedAt,
-                etag: current.etag, shareInfo: current.shareInfo
-            )
+            entries[entryKey] = current.refreshed(at: fetchedAt)
         }
 
         func remove(scope: String, serverURL: URL, path: String) {

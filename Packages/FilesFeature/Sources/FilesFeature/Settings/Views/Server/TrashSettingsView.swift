@@ -354,7 +354,7 @@ private func trashPreview(
 
 #Preview("Failed") {
     var state = TrashSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-    state.phase = .failed("The server could not be reached.")
+    state.phase = .failed(ServerSettingsPreview.errorMessage)
     return trashPreview(state, failing: true)
 }
 

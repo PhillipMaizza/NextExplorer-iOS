@@ -346,7 +346,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "export PATH=\"$PATH:/opt/homebrew/bin:/usr/local/bin\"\nif which swiftformat >/dev/null 2>&1; then\n  swiftformat \"$SRCROOT\" --quiet\nelse\n  echo \"warning: SwiftFormat not installed. Run 'brew install swiftformat'.\"\nfi\nif which swiftlint >/dev/null 2>&1; then\n  swiftlint lint --quiet\nelse\n  echo \"warning: SwiftLint not installed. Run 'brew install swiftlint'.\"\nfi\n";
+			shellScript = "export PATH=\"$PATH:/opt/homebrew/bin:/usr/local/bin\"\nif which swiftformat >/dev/null 2>&1; then\n  swiftformat \"$SRCROOT\" --quiet\nelse\n  echo \"warning: SwiftFormat not installed. Run 'brew install swiftformat'.\"\nfi\nif which swiftlint >/dev/null 2>&1; then\n  swiftlint lint --quiet --baseline \"$SRCROOT/.swiftlint-baseline.json\"\nelse\n  echo \"warning: SwiftLint not installed. Run 'brew install swiftlint'.\"\nfi\n";
 		};
 		AA57C0DE0000000000000011 /* Set build number from git */ = {
 			isa = PBXShellScriptBuildPhase;

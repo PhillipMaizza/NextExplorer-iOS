@@ -129,20 +129,16 @@ struct BrowseDeleteToTrashTests {
         #expect(asked.value == [true])
     }
 
-    @Test("An item the trash refused stays listed, and agreeing deletes it for good")
-    func keptItemThenPermanentDelete() async {
-        var state = BrowseFixtures.state(items: [photo, notes])
-        state.selectedItemIDs = [photo.id, notes.id]
-        state.isSelecting = true
-        let calls = LockIsolated<[Bool]>([])
-        let answer: @Sendable ([FileItem], Bool) -> DeleteOutcome = { items, permanent in
+    func keptThenPermanentAnswer(calls: LockIsolated<[Bool]>) -> @Sendable ([FileItem], Bool) -> DeleteOutcome {
+        let photoID = photo.id
+        return { items, permanent in
             calls.withValue { $0.append(permanent) }
             if permanent {
                 return DeleteOutcome(items: items.map { .init(path: $0.id, status: .deleted) })
             }
             // Answers come in the order asked: pair them with the request the reducer built.
             return DeleteOutcome(items: items.map {
-                $0.id == photo.id
+                $0.id == photoID
                     ? .init(
                         path: $0.id,
                         status: .kept,
@@ -153,6 +149,15 @@ struct BrowseDeleteToTrashTests {
                     : .init(path: $0.id, status: .trashed)
             })
         }
+    }
+
+    @Test("An item the trash refused stays listed, and agreeing deletes it for good")
+    func keptItemThenPermanentDelete() async {
+        var state = BrowseFixtures.state(items: [photo, notes])
+        state.selectedItemIDs = [photo.id, notes.id]
+        state.isSelecting = true
+        let calls = LockIsolated<[Bool]>([])
+        let answer = keptThenPermanentAnswer(calls: calls)
         let store = BrowseFixtures.store(state) {
             $0.filesClient.deleteItems = { _, items, permanent, _ in answer(items, permanent) }
         }

@@ -23,9 +23,7 @@ extension FilesService {
     /// a 400, an account that already has one a 409; both carry a message.
     func addOwnPassword(serverURL: URL, password: String) async throws {
         let url = serverURL.appendingPathComponent(APIPath.addOwnPassword)
-        var request = Self.makeRequest(url: url, method: .post)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(AddOwnPasswordBody(password: password))
+        let request = try Self.jsonRequest(url: url, method: .post, body: AddOwnPasswordBody(password: password))
         _ = try await sendAccountRequest(request)
     }
 

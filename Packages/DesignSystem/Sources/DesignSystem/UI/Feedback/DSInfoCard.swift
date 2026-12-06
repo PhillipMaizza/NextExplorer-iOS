@@ -1,10 +1,5 @@
 import SwiftUI
 
-private enum Metrics {
-    static let iconSize: CGFloat = .iconSmall
-    static let fillAlpha: Double = .opacityFaint
-}
-
 /// A full width inline notice: a leading `info` glyph and an attention styled message on an
 /// amber tinted rounded background. The calmer sibling of `DSErrorCard`: for a heads up the
 /// user should read but that isn't a failure (an insecure connection, a caveat about a
@@ -51,7 +46,7 @@ public struct DSInfoCard: View {
             icon
                 .resizable()
                 .scaledToFit()
-                .frame(width: Metrics.iconSize, height: Metrics.iconSize)
+                .frame(width: .iconSmall, height: .iconSmall)
                 .foregroundStyle(Color.accent)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: .space4) {
@@ -73,7 +68,7 @@ public struct DSInfoCard: View {
         .padding(.bottom, .space4)
         .background(
             RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
-                .fill(Color.attention.opacity(Metrics.fillAlpha))
+                .fill(Color.attention.opacity(.opacityFaint))
         )
     }
 }

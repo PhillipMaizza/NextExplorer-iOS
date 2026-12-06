@@ -17,7 +17,7 @@ public struct FileMetadata: Codable, Equatable, Sendable {
     public let video: VideoMetadata?
 
     public var isDirectory: Bool {
-        kind == "directory"
+        kind == FileItem.directoryKind
     }
 
     public init(

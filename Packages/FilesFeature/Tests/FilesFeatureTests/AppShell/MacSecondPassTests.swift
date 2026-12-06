@@ -32,53 +32,37 @@ import TestUtils
             return state
         }
 
+        func installRecordedTransfer(
+            _ deps: inout DependencyValues,
+            transferred: LockIsolated<[String]>,
+            transfer: AsyncGate
+        ) {
+            deps.filesClient.transferItems = { _, items, destination, operation, _ in
+                transferred
+                    .withValue {
+                        $0.append("\(items.map(\.id).joined(separator: ",")) \(destination) \(operation)")
+                    }
+                try await transfer.wait()
+                return TransferResult(
+                    destination: destination,
+                    items: [.init(from: "Other/a.txt", to: TestPath.docsAText)]
+                )
+            }
+        }
+
         @Test("Rows from another window move into this folder, but rows already here or the folder itself do not")
         func rowsFromAnotherWindowMoveHereButNotOntoThemselves() async {
-            let elsewhere = FileItem(
-                name: TestFile.aText,
-                path: "Other",
-                dateModified: MockDate.date,
-                size: 1,
-                kind: TestKind.text
-            )
-            let alreadyHere = FileItem(
-                name: TestFile.bText,
-                path: TestFolder.docs,
-                dateModified: MockDate.date,
-                size: 1,
-                kind: TestKind.text
-            )
-            let parent = FileItem(
-                name: TestFolder.docs,
-                path: "",
-                dateModified: MockDate.date,
-                size: 0,
-                kind: FileItem.directoryKind
-            )
-            let moved = FileItem(
-                name: TestFile.aText,
-                path: TestFolder.docs,
-                dateModified: MockDate.date,
-                size: 1,
-                kind: TestKind.text
-            )
+            let elsewhere = BrowseFixtures.file(TestFile.aText, in: "Other", kind: TestKind.text, size: 1)
+            let alreadyHere = BrowseFixtures.file(TestFile.bText, in: TestFolder.docs, kind: TestKind.text, size: 1)
+            let parent = BrowseFixtures.folder(TestFolder.docs)
+            let moved = BrowseFixtures.file(TestFile.aText, in: TestFolder.docs, kind: TestKind.text, size: 1)
             let transferred = LockIsolated<[String]>([])
             let transfer = AsyncGate()
             let state = dropTarget()
             let store = TestStore(initialState: state) {
                 BrowseFeature()
             } withDependencies: {
-                $0.filesClient.transferItems = { _, items, destination, operation, _ in
-                    transferred
-                        .withValue {
-                            $0.append("\(items.map(\.id).joined(separator: ",")) \(destination) \(operation)")
-                        }
-                    try await transfer.wait()
-                    return TransferResult(
-                        destination: destination,
-                        items: [.init(from: "Other/a.txt", to: TestPath.docsAText)]
-                    )
-                }
+                installRecordedTransfer(&$0, transferred: transferred, transfer: transfer)
             }
 
             await store.send(.itemsDroppedFromOtherWindow(

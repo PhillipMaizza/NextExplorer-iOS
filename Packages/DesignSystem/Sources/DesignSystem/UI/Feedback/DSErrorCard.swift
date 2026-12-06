@@ -1,13 +1,5 @@
 import SwiftUI
 
-private enum Constants {
-    static let cornerRadius: CGFloat = .radiusCard
-    static let padding: CGFloat = .space16
-    static let spacing: CGFloat = .space8
-    static let iconSize: CGFloat = .iconSmall
-    static let fillAlpha: Double = .opacityFaint
-}
-
 /// A full width inline error card: a leading warning icon and an error styled message on a
 /// red tinted rounded background. Used wherever a screen surfaces a failed action without an
 /// alert (form submits, panel loads).
@@ -30,18 +22,18 @@ struct DSNoticeCard: View {
     let message: String
 
     var body: some View {
-        HStack(alignment: .center, spacing: Constants.spacing) {
+        HStack(alignment: .center, spacing: .space8) {
             icon
                 .resizable().scaledToFit()
-                .frame(width: Constants.iconSize, height: Constants.iconSize)
+                .frame(width: .iconSmall, height: .iconSmall)
                 .foregroundStyle(tint)
             Text(message)
                 .type(.body3(.semibold), style: style)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(Constants.padding)
-        .background(RoundedRectangle(cornerRadius: Constants.cornerRadius)
-            .fill(tint.opacity(Constants.fillAlpha)))
+        .padding(.space16)
+        .background(RoundedRectangle(cornerRadius: .radiusCard)
+            .fill(tint.opacity(.opacityFaint)))
     }
 }
 

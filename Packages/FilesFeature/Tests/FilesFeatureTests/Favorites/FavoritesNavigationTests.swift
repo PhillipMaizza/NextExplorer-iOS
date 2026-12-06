@@ -107,18 +107,8 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
         }
     }
 
-    @Test
-    func syncPathStackRefreshesEveryPushedSubfolder() async {
-        var state = FavoritesFeature.State(serverURL: serverURL)
-        state.path.append(BrowseFeature.State(
-            serverURL: serverURL,
-            directoryPath: TestFolder.photos,
-            title: TestFolder.photos
-        ))
-        state.path.append(BrowseFeature.State(serverURL: serverURL, directoryPath: "Photos/2020", title: "2020"))
-        let pathIDs = state.path.ids
-        let refreshed = FileItem(name: "New.txt", path: "", dateModified: MockDate.date, size: 0, kind: TestKind.text)
-        let access = FileAccess(
+    var readOnlyAccess: FileAccess {
+        FileAccess(
             canRead: true,
             canWrite: false,
             canUpload: false,
@@ -126,6 +116,25 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
             canShare: false,
             canDownload: true
         )
+    }
+
+    func pushedPhotosState() -> FavoritesFeature.State {
+        var state = FavoritesFeature.State(serverURL: serverURL)
+        state.path.append(BrowseFeature.State(
+            serverURL: serverURL,
+            directoryPath: TestFolder.photos,
+            title: TestFolder.photos
+        ))
+        state.path.append(BrowseFeature.State(serverURL: serverURL, directoryPath: "Photos/2020", title: "2020"))
+        return state
+    }
+
+    @Test
+    func syncPathStackRefreshesEveryPushedSubfolder() async {
+        let state = pushedPhotosState()
+        let pathIDs = state.path.ids
+        let refreshed = FileItem(name: "New.txt", path: "", dateModified: MockDate.date, size: 0, kind: TestKind.text)
+        let access = readOnlyAccess
         let firstGate = AsyncGate()
         let secondGate = AsyncGate()
         let browsed = LockIsolated<[String]>([])

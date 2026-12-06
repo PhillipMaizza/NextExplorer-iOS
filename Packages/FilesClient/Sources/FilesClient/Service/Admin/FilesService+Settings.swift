@@ -14,11 +14,12 @@ extension FilesService {
 
     func updatePreference(serverURL: URL, key: UserPreferenceKey, value: Bool) async throws {
         let url = serverURL.appendingPathComponent(APIPath.settings)
-        var request = Self.makeRequest(url: url, method: .patch)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(PatchPreferencesBody(user: [key.rawValue: value]))
-        let (_, response) = try await performSend(request)
-        try Self.validate(response)
+        let request = try Self.jsonRequest(
+            url: url,
+            method: .patch,
+            body: PatchPreferencesBody(user: [key.rawValue: value])
+        )
+        try await sendDiscarding(request)
     }
 
     func saveFolderSort(serverURL: URL, path: String, sort: FolderSort) async throws -> FolderSort? {

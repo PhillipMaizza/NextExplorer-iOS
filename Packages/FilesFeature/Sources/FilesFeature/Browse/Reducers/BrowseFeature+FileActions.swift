@@ -215,11 +215,7 @@ extension BrowseFeature {
             )
         }
         if let results = state.searchResults {
-            state.searchResults = IdentifiedArray(
-                results.map(rename),
-                id: \.id,
-                uniquingIDsWith: { first, _ in first }
-            )
+            state.searchResults = IdentifiedArrayOf.firstWins(results.map(rename))
         }
         state.elsewhereResults = state.elsewhereResults.map(rename)
         if state.searchOnDeviceIDs.remove(originalID) != nil {

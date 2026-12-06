@@ -69,16 +69,11 @@ struct RebuildableCachesTests {
         var thumbnails = ThumbnailCache.testValue
         thumbnails.clearMemory = {}
         let etags = TextEditorETagStore()
-        let aliceKey = TextEditorETagStore.key(
-            scope: TestAccountID.alice,
-            serverURL: TestHost.serverURL,
-            path: TestFolder.docs
-        )
-        let bobKey = TextEditorETagStore.key(
-            scope: TestAccountID.bob,
-            serverURL: TestHost.serverURL,
-            path: TestFolder.docs
-        )
+        let key = { (scope: String) in
+            TextEditorETagStore.key(scope: scope, serverURL: TestHost.serverURL, path: TestFolder.docs)
+        }
+        let aliceKey = key(TestAccountID.alice)
+        let bobKey = key(TestAccountID.bob)
         etags.set(TestETag.first, for: aliceKey)
         etags.set(TestETag.first, for: bobKey)
 

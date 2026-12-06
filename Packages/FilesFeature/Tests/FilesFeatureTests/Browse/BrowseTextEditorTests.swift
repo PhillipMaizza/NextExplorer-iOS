@@ -140,18 +140,23 @@ struct BrowseTextEditorTests {
         #expect(saves.value == ["one"])
     }
 
+    func installGatedNotesSave(_ deps: inout DependencyValues, saved: LockIsolated<[String]>, gate: AsyncGate) {
+        let notesID = notes.id
+        deps.filesClient.saveTextContent = { _, path, _ in
+            saved.withValue { $0.append(path) }
+            if path == notesID {
+                try await gate.wait()
+            }
+        }
+        deps.filesClient.fetchTextContent = { _, _ in "other" }
+    }
+
     @Test("A second file can be saved while the first save is still answering")
     func aSecondFileCanBeSavedWhileTheFirstSaveIsStillAnswering() async {
         let gate = AsyncGate()
         let saved = LockIsolated<[String]>([])
         let store = BrowseFixtures.store(editingState()) {
-            $0.filesClient.saveTextContent = { _, path, _ in
-                saved.withValue { $0.append(path) }
-                if path == notes.id {
-                    try await gate.wait()
-                }
-            }
-            $0.filesClient.fetchTextContent = { _, _ in "other" }
+            installGatedNotesSave(&$0, saved: saved, gate: gate)
         }
 
         await store.send(.textSaveTapped("one")) {

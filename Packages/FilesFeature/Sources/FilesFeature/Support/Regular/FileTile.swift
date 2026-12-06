@@ -65,7 +65,7 @@ struct FileTile: View {
             path: "",
             dateModified: .distantPast,
             size: 0,
-            kind: "directory"
+            kind: FileItem.directoryKind
         ))
         FileTile(item: FileItem(name: "notes.pdf", path: "", dateModified: .distantPast, size: 0, kind: "pdf"))
     }

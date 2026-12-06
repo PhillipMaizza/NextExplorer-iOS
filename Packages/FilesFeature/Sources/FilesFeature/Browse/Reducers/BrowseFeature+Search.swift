@@ -69,37 +69,20 @@ extension BrowseFeature {
     }
 
     func fetchVolumeResults(_ state: State, isDebounced: Bool) -> Effect<Action> {
-        let query = SearchTerm(state.searchQuery).text
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        let clock = clock
-        let limit = state.volumeSearch.limit
-        return .run { send in
-            if isDebounced {
-                try await clock.sleep(for: FilesClient.searchDebounce)
-            }
-            try await send(.searchVolumesResponse(
-                apiResult { try await filesClient.search(serverURL, "", query, limit) },
-                term: query
-            ))
+        let call = SearchCall(path: "", term: SearchTerm(state.searchQuery).text, limit: state.volumeSearch.limit)
+        return searchEffect(state, call, isDebounced: isDebounced, id: .searchVolumes) {
+            .searchVolumesResponse($0, term: call.term)
         }
-        .cancellable(id: state.cancelID(.searchVolumes), cancelInFlight: true)
     }
 
     func searchElsewhereIfEmpty(_ state: inout State, page: SearchPage, term: String) -> Effect<Action> {
         #if os(macOS)
             guard page.items.isEmpty, state.canWidenSearch else { return .none }
             state.elsewherePhase = .loading
-            let serverURL = state.serverURL
-            let filesClient = filesClient
-            let limit = state.searchLimit
-            return .run { send in
-                try await send(.searchElsewhereResponse(
-                    apiResult { try await filesClient.search(serverURL, "", term, limit) },
-                    term: term
-                ))
+            let call = SearchCall(path: "", term: term, limit: state.searchLimit)
+            return searchEffect(state, call, isDebounced: false, id: .search) {
+                .searchElsewhereResponse($0, term: term)
             }
-            .cancellable(id: state.cancelID(.search), cancelInFlight: true)
         #elseif os(iOS)
             return .none
         #endif
@@ -116,7 +99,7 @@ extension BrowseFeature {
         let inFolder = searchMatches(state.items.elements + saved, term: term, below: base)
         // In the server's order, so its answer lands without shuffling what is already there.
         let results = term.ranked(inFolder + favoriteMatches(state, term: term))
-        return IdentifiedArray(results, id: \.id, uniquingIDsWith: { first, _ in first })
+        return IdentifiedArrayOf.firstWins(results)
     }
 
     /// `path` as the server sees it below the search's folder: the whole path from the root.
@@ -154,26 +137,35 @@ extension BrowseFeature {
     /// The server search on its own, without the instant prefill: Show more widens the answer
     /// already on screen rather than starting over from the local matches.
     func fetchSearchResults(_ state: State, isDebounced: Bool) -> Effect<Action> {
-        let query = SearchTerm(state.searchQuery).text
-        // Both scopes hit the same recursive, content aware backend endpoint; only the base path
-        // differs. "This Folder" scopes to the current directory (its whole subtree); "Everywhere"
-        // searches from the root.
-        let scopePath = state.searchBasePath
+        let call = SearchCall(
+            path: state.searchBasePath,
+            term: SearchTerm(state.searchQuery).text,
+            limit: state.searchLimit
+        )
+        return searchEffect(state, call, isDebounced: isDebounced, id: .search) {
+            .searchResultsResponse($0, term: call.term)
+        }
+    }
+
+    private func searchEffect(
+        _ state: State,
+        _ call: SearchCall,
+        isDebounced: Bool,
+        id: CancelID,
+        respond: @escaping @Sendable (Result<SearchPage, FilesClientError>) -> Action
+    ) -> Effect<Action> {
         let serverURL = state.serverURL
         let filesClient = filesClient
         let clock = clock
-        let limit = state.searchLimit
-
         return .run { send in
             if isDebounced {
                 try await clock.sleep(for: FilesClient.searchDebounce)
             }
-            try await send(.searchResultsResponse(
-                apiResult { try await filesClient.search(serverURL, scopePath, query, limit) },
-                term: query
-            ))
+            try await send(respond(apiResult {
+                try await filesClient.search(serverURL, call.path, call.term, call.limit)
+            }))
         }
-        .cancellable(id: state.cancelID(.search), cancelInFlight: true)
+        .cancellable(id: state.cancelID(id), cancelInFlight: true)
     }
 
     /// Favorites whose name matches, inside the search scope, so a favorite is there to open
@@ -216,4 +208,10 @@ public enum SearchShortfall: Equatable, Sendable {
             self = .firstOnly(count: page.limit ?? page.items.count)
         }
     }
+}
+
+struct SearchCall: Sendable {
+    let path: String
+    let term: String
+    let limit: Int
 }

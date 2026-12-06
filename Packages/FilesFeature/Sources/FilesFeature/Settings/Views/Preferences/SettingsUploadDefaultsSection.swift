@@ -66,7 +66,7 @@ extension StoreOf<UploadDefaultsFeature> {
         withoutAsking: Bool = false
     ) -> StoreOf<UploadDefaultsFeature> {
         var state = UploadDefaultsFeature.State(
-            serverURL: URL(string: "https://files.example.com")!,
+            serverURL: ServerSettingsPreview.serverURL,
             accountID: "preview"
         )
         state.defaults = .init(folderPath: folder, shouldUploadWithoutAsking: withoutAsking)

@@ -4,13 +4,8 @@ import SwiftUI
 
 private enum Metrics {
     static let ringDash: CGFloat = 3
-    static let tileSize: CGFloat = .size32
     #if os(iOS)
-        static let rowHeight: CGFloat = .size56
-        static let rowSpacing: CGFloat = .space4
     #else
-        static let rowHeight: CGFloat = .size48
-        static let rowSpacing: CGFloat = .zero
     #endif
     static let hoverOpacity: Double = 0.08
 }
@@ -43,7 +38,7 @@ public struct AddAccountChoiceList: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: Metrics.rowSpacing) {
+        VStack(alignment: .leading, spacing: .zero) {
             if showsHeader {
                 Text(L10n.MacSettings.addAccountOnHeader)
                     .type(.caption(.semibold))
@@ -125,9 +120,9 @@ private struct AddAccountChoiceRow: View {
 
     var body: some View {
         Button(action: action) {
-            AddAccountChoiceLabel(choice: choice, tileSize: Metrics.tileSize)
+            AddAccountChoiceLabel(choice: choice, tileSize: .size32)
                 .padding(.horizontal, .space12)
-                .frame(maxWidth: .infinity, minHeight: Metrics.rowHeight, alignment: .leading)
+                .frame(maxWidth: .infinity, minHeight: .size48, alignment: .leading)
                 .background(
                     RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
                         .fill(isHovered ? Color.primaryDS.opacity(Metrics.hoverOpacity) : .clear)

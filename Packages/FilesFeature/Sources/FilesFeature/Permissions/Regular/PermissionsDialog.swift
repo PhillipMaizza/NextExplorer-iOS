@@ -127,7 +127,7 @@ private func permissionsPreview(
         path: "Files/Developer",
         dateModified: Date(),
         size: 1_024,
-        kind: isDirectory ? "directory" : "pdf"
+        kind: isDirectory ? FileItem.directoryKind : "pdf"
     )
     var state = PermissionsFeature.State(
         serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),

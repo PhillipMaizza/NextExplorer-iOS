@@ -76,7 +76,7 @@ extension ClientCertificateFeature.Status {
 private extension StoreOf<SettingsFeature> {
     static func settingsPreview(status: ClientCertificateFeature.Status) -> StoreOf<SettingsFeature> {
         var state = SettingsFeature.State(
-            serverURL: URL(string: "https://files.example.com")!,
+            serverURL: ServerSettingsPreview.serverURL,
             user: .init(id: "1", username: "phillip", email: nil, roles: [])
         )
         state.clientCertificateStatus = status

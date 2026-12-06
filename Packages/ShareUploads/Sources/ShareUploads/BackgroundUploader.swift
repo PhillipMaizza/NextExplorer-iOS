@@ -227,7 +227,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
         credentials: SessionCredentials,
         causes: Set<UploadFailureCause>?
     ) -> Int {
-        guard UUID(uuidString: batchID) != nil else { return 0 }
+        guard batchID.isBatchID else { return 0 }
         let directory = directory(of: batchID)
         guard var manifest = Manifest.load(from: directory),
               manifest.accountID == credentials.accountID else { return 0 }
@@ -249,7 +249,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
 
     /// The account a batch was uploading for, so a notification only has to carry the batch id.
     public func accountID(ofBatch batchID: String) -> String? {
-        guard UUID(uuidString: batchID) != nil else { return nil }
+        guard batchID.isBatchID else { return nil }
         return Manifest.load(from: directory(of: batchID))?.accountID
     }
 
@@ -318,8 +318,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
 
     /// Batches still on disk: started and not yet finished (or finished while nobody listened).
     private func pendingBatchIDs() -> [String] {
-        let names = (try? FileManager.default.contentsOfDirectory(atPath: root.path)) ?? []
-        return names.filter { UUID(uuidString: $0) != nil }
+        FileManager.default.names(in: root).filter(\.isBatchID)
     }
 
     /// Whether any batch is on disk, so a periodic check can skip everything else when idle.
@@ -329,8 +328,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
 
     /// Folders renamed away by `removeFinished` that a crash kept from being deleted.
     private func sweepTombstones() {
-        let names = (try? FileManager.default.contentsOfDirectory(atPath: root.path)) ?? []
-        for name in names where name.hasPrefix(Constants.removingPrefix) {
+        for name in FileManager.default.names(in: root) where name.hasPrefix(Constants.removingPrefix) {
             let url = root.appendingPathComponent(name, isDirectory: true)
             if Self.isStale(url, now: now()) {
                 try? FileManager.default.removeItem(at: url)
@@ -484,8 +482,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
     }
 
     static func isStale(_ directory: URL, now: Date) -> Bool {
-        let values = try? directory.resourceValues(forKeys: [.contentModificationDateKey])
-        guard let modified = values?.contentModificationDate else { return true }
+        guard let modified = directory.modifiedAt else { return true }
         return now.timeIntervalSince(modified) > staleAge
     }
 

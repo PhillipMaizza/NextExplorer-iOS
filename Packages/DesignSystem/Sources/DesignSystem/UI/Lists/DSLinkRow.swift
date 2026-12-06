@@ -1,12 +1,5 @@
 import SwiftUI
 
-private enum Metrics {
-    static let tileSize: CGFloat = .size36
-    static let chevronSize: CGFloat = .iconXSmall
-    static let minHeight: CGFloat = .size56
-    static let titleSpacing: CGFloat = .space2
-}
-
 public struct DSLinkRow: View {
     public enum Style: Sendable {
         case filled
@@ -37,8 +30,8 @@ public struct DSLinkRow: View {
     public var body: some View {
         Button(action: action) {
             HStack(spacing: .space12) {
-                EmptyGuideTile(icon: icon, size: Metrics.tileSize)
-                VStack(alignment: .leading, spacing: Metrics.titleSpacing) {
+                EmptyGuideTile(icon: icon, size: .size36)
+                VStack(alignment: .leading, spacing: .space2) {
                     Text(title).type(.body2(.semibold))
                     if let subtitle {
                         Text(subtitle).type(.body3(.regular), style: .secondary)
@@ -49,14 +42,14 @@ public struct DSLinkRow: View {
                 IconKit.chevronRight
                     .resizable()
                     .scaledToFit()
-                    .frame(width: Metrics.chevronSize, height: Metrics.chevronSize)
+                    .frame(width: .iconXSmall, height: .iconXSmall)
                     .foregroundStyle(Color.tertiaryText)
                     .accessibilityHidden(true)
             }
             .foregroundStyle(Color.primaryDS)
             .padding(.horizontal, .space12)
             .padding(.vertical, .space8)
-            .frame(minHeight: Metrics.minHeight)
+            .frame(minHeight: .size56)
             .background(background)
             .contentShape(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous))
         }

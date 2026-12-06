@@ -25,14 +25,14 @@ struct InspectorSharedLinksTests {
             path: TestPath.personalSpace,
             dateModified: MockDate.date,
             size: 0,
-            kind: "directory"
+            kind: FileItem.directoryKind
         )
         let onVolume = FileItem(
             name: "QA mine",
             path: "Files",
             dateModified: MockDate.date,
             size: 0,
-            kind: "directory"
+            kind: FileItem.directoryKind
         )
 
         #expect(InspectorSharedLinks.links(all, for: personal)?.map(\.id) == ["mine"])

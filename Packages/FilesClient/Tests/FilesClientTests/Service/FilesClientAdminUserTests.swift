@@ -381,21 +381,5 @@ extension FilesClientLiveTests {
 
             #expect(listing == AdminDirectoryListing(current: "/", parent: nil, directories: []))
         }
-
-        // MARK: serverFeatures
-
-        @Test
-        func serverFeaturesReadsTheFlagsTheAppActsOn() async throws {
-            try prepare(statusCode: 200, fixture: .featuresUserVolumesEnabled)
-
-            let features = try await makeClient().serverFeatures(serverURL)
-
-            try expectRequest(.get, "/api/features")
-            #expect(features.isUserVolumesEnabled)
-            #expect(!features.isVolumeUsageEnabled)
-            #expect(features.isPersonalEnabled)
-            #expect(features.editorExtensions == ["txt", "md"])
-            #expect(features.maxUploadChunkSizeBytes == 5_242_880)
-        }
     }
 }

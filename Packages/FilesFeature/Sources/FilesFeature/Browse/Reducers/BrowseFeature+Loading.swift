@@ -31,14 +31,14 @@ extension BrowseFeature {
             if shouldIncludePinnedRoots {
                 preferred.formUnion(offlineFileStore.pinnedRoots().map(\.path))
             }
-            await DirectoryPrefetch.run(
-                paths: BrowseFeature.prefetchOrder(paths, preferred: preferred),
+            let stale = DirectoryPrefetch.stale(
+                BrowseFeature.prefetchOrder(paths, preferred: preferred),
                 limit: limit,
                 now: now,
                 serverURL: serverURL,
-                filesClient: filesClient,
                 directoryCacheStore: directoryCacheStore
             )
+            await DirectoryPrefetch.run(stale, serverURL: serverURL, filesClient: filesClient)
         }
         .cancellable(id: cancelID, cancelInFlight: true)
     }
@@ -131,15 +131,23 @@ extension BrowseFeature {
     func load(_ state: inout State, fromDevice: Bool? = nil) -> Effect<Action> {
         state.listingFailure = nil
         if fromDevice ?? state.isKeptOffline {
-            state.phase = .loading
-            let offlineFileStore = offlineFileStore.pinned(to: state.cacheScope)
-            let directoryPath = state.directoryPath
-            return .run { send in
-                let roots = offlineFileStore.pinnedRoots()
-                await send(.keptListingResolved(offlineFileStore.listing(directoryPath)?.keeping(roots.keeps)))
-            }
-            .cancellable(id: state.cancelID(.load), cancelInFlight: true)
+            return loadKept(&state)
         }
+        return loadFromServer(&state)
+    }
+
+    private func loadKept(_ state: inout State) -> Effect<Action> {
+        state.phase = .loading
+        let offlineFileStore = offlineFileStore.pinned(to: state.cacheScope)
+        let directoryPath = state.directoryPath
+        return .run { send in
+            let roots = offlineFileStore.pinnedRoots()
+            await send(.keptListingResolved(offlineFileStore.listing(directoryPath)?.keeping(roots.keeps)))
+        }
+        .cancellable(id: state.cancelID(.load), cancelInFlight: true)
+    }
+
+    private func loadFromServer(_ state: inout State) -> Effect<Action> {
         let hadLoaded = state.phase.hasLoaded
         state.phase = .loading
         let serverURL = state.serverURL

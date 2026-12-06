@@ -204,11 +204,8 @@ struct BrowseSavedSearchTests {
         #expect(store.state.searchResults == [photoMatch])
     }
 
-    @Test("Saved folders are read once a search, and forgotten when it ends or its folder changes")
-    func savedFoldersAreReadOnceAndForgotten() async {
-        let reads = LockIsolated(0)
-        let cache = savedListings()
-        let counting = DirectoryCacheStore(
+    func countingCache(_ cache: DirectoryCacheStore, reads: LockIsolated<Int>) -> DirectoryCacheStore {
+        DirectoryCacheStore(
             read: { serverURL, path in
                 reads.withValue { $0 += 1 }
                 return cache.read(serverURL: serverURL, path: path)
@@ -220,6 +217,13 @@ struct BrowseSavedSearchTests {
             clearAll: cache.clearAll,
             totalSizeBytes: cache.totalSizeBytes
         )
+    }
+
+    @Test("Saved folders are read once a search, and forgotten when it ends or its folder changes")
+    func savedFoldersAreReadOnceAndForgotten() async {
+        let reads = LockIsolated(0)
+        let cache = savedListings()
+        let counting = countingCache(cache, reads: reads)
         let store = BrowseFixtures.store(docsState()) {
             $0.directoryCacheStore = counting
         }

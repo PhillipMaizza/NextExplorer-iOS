@@ -24,7 +24,7 @@ public extension BrowseFeature {
         /// plays on the list the user is now looking at, not mid transition.
         static let previewActionSettleDelay: Duration = .milliseconds(350)
         /// How long the Mac inspector waits on a newly selected row before loading it.
-        static let inspectorFollowDelay: Duration = .milliseconds(200)
+        static let inspectorFollowDelay = InspectorMetrics.followDelay
         /// Most folders warmed into the offline cache per prefetch pass, so opening a folder with
         /// hundreds of subfolders doesn't fan out hundreds of listings.
         static let maxPrefetchedFolders = 20
@@ -311,5 +311,11 @@ extension BrowseFeature {
 extension BrowseFeature.State {
     func cancelID(_ id: BrowseFeature.CancelID) -> BrowseFeature.ScreenCancelID {
         BrowseFeature.ScreenCancelID(directoryPath: directoryPath, id: id)
+    }
+}
+
+extension IdentifiedArrayOf where Element: Identifiable, ID == Element.ID {
+    static func firstWins(_ elements: some Sequence<Element>) -> Self {
+        IdentifiedArray(elements, id: \.id, uniquingIDsWith: { first, _ in first })
     }
 }

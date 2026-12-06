@@ -27,9 +27,9 @@ public struct TrashSettings: Equatable, Sendable, Codable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let defaults = TrashSettings()
-        isEnabled = try container.decodeIfPresent(Bool.self, forKey: .enabled) ?? defaults.isEnabled
-        retentionDays = try container.decodeIfPresent(Int.self, forKey: .retentionDays) ?? defaults.retentionDays
-        maxPercent = try container.decodeIfPresent(Int.self, forKey: .maxPercent) ?? defaults.maxPercent
+        isEnabled = try container.value(.enabled, defaults.isEnabled)
+        retentionDays = try container.value(.retentionDays, defaults.retentionDays)
+        maxPercent = try container.value(.maxPercent, defaults.maxPercent)
         maxBytes = try container.decodeIfPresent(Int.self, forKey: .maxBytes)
     }
 
@@ -106,29 +106,18 @@ public struct VersionsSettings: Equatable, Sendable, Codable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case enabled, keepAllHours, hourlyDays, dailyDays, maxPerFile, sessionCheckpointMinutes
+        case isEnabled = "enabled", keepAllHours, hourlyDays, dailyDays, maxPerFile, sessionCheckpointMinutes
     }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let defaults = VersionsSettings()
-        isEnabled = try container.decodeIfPresent(Bool.self, forKey: .enabled) ?? defaults.isEnabled
-        keepAllHours = try container.decodeIfPresent(Int.self, forKey: .keepAllHours) ?? defaults.keepAllHours
-        hourlyDays = try container.decodeIfPresent(Int.self, forKey: .hourlyDays) ?? defaults.hourlyDays
-        dailyDays = try container.decodeIfPresent(Int.self, forKey: .dailyDays) ?? defaults.dailyDays
-        maxPerFile = try container.decodeIfPresent(Int.self, forKey: .maxPerFile) ?? defaults.maxPerFile
-        sessionCheckpointMinutes = try container
-            .decodeIfPresent(Int.self, forKey: .sessionCheckpointMinutes) ?? defaults.sessionCheckpointMinutes
-    }
-
-    public func encode(to encoder: Encoder) throws {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(isEnabled, forKey: .enabled)
-        try container.encode(keepAllHours, forKey: .keepAllHours)
-        try container.encode(hourlyDays, forKey: .hourlyDays)
-        try container.encode(dailyDays, forKey: .dailyDays)
-        try container.encode(maxPerFile, forKey: .maxPerFile)
-        try container.encode(sessionCheckpointMinutes, forKey: .sessionCheckpointMinutes)
+        isEnabled = try container.value(.isEnabled, defaults.isEnabled)
+        keepAllHours = try container.value(.keepAllHours, defaults.keepAllHours)
+        hourlyDays = try container.value(.hourlyDays, defaults.hourlyDays)
+        dailyDays = try container.value(.dailyDays, defaults.dailyDays)
+        maxPerFile = try container.value(.maxPerFile, defaults.maxPerFile)
+        sessionCheckpointMinutes = try container.value(.sessionCheckpointMinutes, defaults.sessionCheckpointMinutes)
     }
 }
 
@@ -151,7 +140,7 @@ public struct TrashPass: Equatable, Sendable, Decodable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         at = try container.decodeIfPresent(String.self, forKey: .at)
-        purged = try container.decodeIfPresent(Int.self, forKey: .purged) ?? 0
+        purged = try container.value(.purged, 0)
         error = try container.decodeIfPresent(String.self, forKey: .error)
     }
 }
@@ -177,11 +166,7 @@ public struct TrashEvent: Equatable, Sendable, Decodable, Identifiable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        if let text = try? container.decode(String.self, forKey: .id) {
-            id = text
-        } else {
-            id = try String(container.decode(Int.self, forKey: .id))
-        }
+        id = try container.stringOrInt(.id)
         kind = try container.decode(String.self, forKey: .kind)
         itemName = try container.decodeIfPresent(String.self, forKey: .itemName)
         createdAt = try container.decodeIfPresent(String.self, forKey: .createdAt)
@@ -253,17 +238,17 @@ public struct TrashZone: Equatable, Sendable, Decodable, Identifiable {
         id = try container.decode(String.self, forKey: .id)
         let rawKind = try container.decodeIfPresent(String.self, forKey: .kind)
         kind = rawKind.flatMap(Kind.init(rawValue:)) ?? .volume
-        name = try container.decodeIfPresent(String.self, forKey: .name) ?? ""
-        isAvailable = try container.decodeIfPresent(Bool.self, forKey: .available) ?? true
+        name = try container.value(.name, "")
+        isAvailable = try container.value(.available, true)
         reason = try container.decodeIfPresent(String.self, forKey: .reason)
-        itemCount = try container.decodeIfPresent(Int.self, forKey: .itemCount) ?? 0
-        usedBytes = try container.decodeIfPresent(Int.self, forKey: .usedBytes) ?? 0
-        versionCount = try container.decodeIfPresent(Int.self, forKey: .versionCount) ?? 0
-        versionBytes = try container.decodeIfPresent(Int.self, forKey: .versionBytes) ?? 0
+        itemCount = try container.value(.itemCount, 0)
+        usedBytes = try container.value(.usedBytes, 0)
+        versionCount = try container.value(.versionCount, 0)
+        versionBytes = try container.value(.versionBytes, 0)
         budgetBytes = try container.decodeIfPresent(Int.self, forKey: .budgetBytes)
         freeBytes = try container.decodeIfPresent(Int.self, forKey: .freeBytes)
         lastPass = try container.decodeIfPresent(TrashPass.self, forKey: .lastPass)
-        events = try container.decodeIfPresent([TrashEvent].self, forKey: .events) ?? []
+        events = try container.value(.events, [])
     }
 
     /// What the volume holds, the trash and the versions together, since they share its budget.
@@ -296,8 +281,8 @@ public struct TrashVerification: Equatable, Sendable, Decodable {
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
-            invariant = try container.decodeIfPresent(String.self, forKey: .invariant) ?? ""
-            detail = try container.decodeIfPresent(String.self, forKey: .detail) ?? ""
+            invariant = try container.value(.invariant, "")
+            detail = try container.value(.detail, "")
         }
     }
 

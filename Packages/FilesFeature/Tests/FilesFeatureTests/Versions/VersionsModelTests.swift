@@ -9,11 +9,11 @@ import TestUtils
 
 @MainActor
 struct VersionsModelTests {
-    private let serverURL = URL(string: TestHost.exampleURLString)!
-    private static let account = "demo"
+    let serverURL = URL(string: TestHost.exampleURLString)!
+    static let account = "demo"
 
     /// One version whose id is the file's path, so a history says which file it belongs to.
-    private nonisolated static func history(for path: String) -> FileVersionHistory {
+    nonisolated static func history(for path: String) -> FileVersionHistory {
         FileVersionHistory(
             isEnabled: true,
             versions: [FileVersion(id: path, size: 1, modifiedAt: MockDate.date, capturedAt: MockDate.date)],
@@ -22,7 +22,7 @@ struct VersionsModelTests {
         )
     }
 
-    private static func file(_ name: String) -> FileItem {
+    static func file(_ name: String) -> FileItem {
         FileItem(name: name, path: TestFolder.docs, dateModified: MockDate.date, size: 1, kind: TestKind.text)
     }
 
@@ -256,55 +256,7 @@ struct VersionsModelTests {
         #expect(model.statusMessage == nil)
     }
 
-    #if os(iOS)
-        @Test
-        func aDownloadedVersionGoesToTheShareSheetAndIsDroppedAfter() async throws {
-            let written = LockIsolated<URL?>(nil)
-            let model = withDependencies {
-                $0.filesClient.fetchVersions = { _, path in Self.history(for: path) }
-                $0.filesClient.downloadVersion = { _, _, _, destination in
-                    try Data().write(to: destination)
-                    written.setValue(destination)
-                }
-            } operation: {
-                VersionsModel()
-            }
-            await model.load(item: Self.file(TestFile.aText), serverURL: serverURL, account: Self.account)
-            let version = try #require(model.history?.versions.first)
-
-            await model.download(version)?.value
-
-            let url = try #require(written.value)
-            #expect(model.sharedDownload?.urls == [url])
-            #expect(url.lastPathComponent.hasPrefix((TestFile.aText as NSString).deletingPathExtension))
-            model.shareFinished()
-            #expect(model.sharedDownload == nil)
-            #expect(!FileManager.default.fileExists(atPath: url.path))
-        }
-
-        @Test
-        func aDownloadedVersionOfAFileNamedWithParentFoldersStaysInItsOwnFolder() async throws {
-            let destination = LockIsolated<URL?>(nil)
-            let model = withDependencies {
-                $0.filesClient.fetchVersions = { _, path in Self.history(for: path) }
-                $0.filesClient.downloadVersion = { _, _, _, url in destination.setValue(url) }
-            } operation: {
-                VersionsModel()
-            }
-            await model.load(item: Self.file(Constants.climbingName), serverURL: serverURL, account: Self.account)
-            let version = try #require(model.history?.versions.first)
-
-            await model.download(version)?.value
-
-            let url = try #require(destination.value)
-            #expect(url.deletingLastPathComponent().deletingLastPathComponent().standardizedFileURL.path
-                == FileManager.default.temporaryDirectory.standardizedFileURL.path)
-            #expect(url.lastPathComponent.hasPrefix(Constants.climbedBase))
-            model.shareFinished()
-        }
-    #endif
-
-    private enum Constants {
+    enum Constants {
         static let climbingName = "../../Documents/notes.txt"
         static let climbedBase = "notes ("
     }
@@ -318,45 +270,10 @@ struct VersionsModelTests {
         }
     }
 
-    private nonisolated static let sampleVersion = FileVersion(
+    nonisolated static let sampleVersion = FileVersion(
         id: "v",
         size: 1,
         modifiedAt: MockDate.date,
         capturedAt: MockDate.date
     )
-
-    @Test(
-        "A preset dialog stays open while other dialogs' fields are cleared, and its own field closes it",
-        arguments: [
-            DialogCase(name: "restore", dialog: .restore(sampleVersion, target: nil)),
-            DialogCase(name: "rename", dialog: .rename(sampleVersion, draft: "draft")),
-            DialogCase(name: "delete", dialog: .delete(sampleVersion)),
-            DialogCase(name: "delete all", dialog: .deleteAll),
-        ]
-    )
-    func presettingADialogOpensOnlyThatDialog(_ testCase: DialogCase) {
-        let model = VersionsModel()
-
-        model.dialog = testCase.dialog
-        model.textPreview = nil
-        model.replacement = nil
-        model.replacePicker = nil
-
-        #expect(model.dialog == testCase.dialog)
-        model.versionToRestore = nil
-        model.versionToRename = nil
-        model.versionToDelete = nil
-        model.isConfirmingDeleteAll = false
-        #expect(model.dialog == nil)
-    }
-
-    @Test
-    func renamingKeepsItsDraftInTheDialog() {
-        let model = VersionsModel()
-
-        model.beginRename(Self.sampleVersion)
-        model.renameDraft = "Final"
-
-        #expect(model.dialog == .rename(Self.sampleVersion, draft: "Final"))
-    }
 }

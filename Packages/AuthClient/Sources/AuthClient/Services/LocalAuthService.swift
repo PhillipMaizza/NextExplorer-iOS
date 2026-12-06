@@ -18,11 +18,7 @@ struct LocalAuthService: Sendable {
         let (data, response) = try await performSend(request)
         try Self.validate(response, unauthorizedError: .sessionExpired)
         var status: AuthStatus
-        do {
-            status = try JSONDecoder().decode(AuthStatus.self, from: data)
-        } catch {
-            throw AuthClientError.decoding(error.localizedDescription)
-        }
+        status = try Self.decode(AuthStatus.self, data)
         status.isRedirectedToHTTPS = Self.isRedirectedToHTTPS(requested: serverURL, answered: response.url)
         if status.isRedirectedToHTTPS {
             status.redirectedPort = Self.answeredPort(response.url)
@@ -34,8 +30,20 @@ struct LocalAuthService: Sendable {
         let request = try Self.makeRequest(serverURL: serverURL, path: AuthPath.branding, method: .get)
         let (data, response) = try await performSend(request)
         try Self.validate(response, unauthorizedError: .sessionExpired)
+        return try Self.decode(Branding.self, data)
+    }
+
+    private static func decode<T: Decodable>(_: T.Type, _ data: Data) throws -> T {
         do {
-            return try JSONDecoder().decode(Branding.self, from: data)
+            return try JSONDecoder().decode(T.self, from: data)
+        } catch {
+            throw AuthClientError.decoding(error.localizedDescription)
+        }
+    }
+
+    private static func encode(_ body: some Encodable) throws -> Data {
+        do {
+            return try JSONEncoder().encode(body)
         } catch {
             throw AuthClientError.decoding(error.localizedDescription)
         }
@@ -60,14 +68,10 @@ struct LocalAuthService: Sendable {
     func login(serverURL: URL, identifier: String, password: String) async throws -> SignedIn {
         var request = try Self.makeRequest(serverURL: serverURL, path: AuthPath.login, method: .post)
         request.setJSONContentType()
-        do {
-            request.httpBody = try JSONEncoder().encode(LoginRequestBody(
-                emailOrUsername: identifier,
-                password: password
-            ))
-        } catch {
-            throw AuthClientError.decoding(error.localizedDescription)
-        }
+        request.httpBody = try Self.encode(LoginRequestBody(
+            emailOrUsername: identifier,
+            password: password
+        ))
         let (envelope, cookies) = try await signInSend(
             request,
             serverURL: serverURL,
@@ -86,11 +90,7 @@ struct LocalAuthService: Sendable {
     func loginTOTP(serverURL: URL, code: String) async throws -> SignedIn {
         var request = try Self.makeRequest(serverURL: serverURL, path: AuthPath.loginTOTP, method: .post)
         request.setJSONContentType()
-        do {
-            request.httpBody = try JSONEncoder().encode(TOTPRequestBody(code: code))
-        } catch {
-            throw AuthClientError.decoding(error.localizedDescription)
-        }
+        request.httpBody = try Self.encode(TOTPRequestBody(code: code))
         let pending = secondFactorCookies.withLock { $0 }
         Self.prepareSignIn(&request, sending: pending)
         let (data, response) = try await performSend(request)
@@ -116,13 +116,9 @@ struct LocalAuthService: Sendable {
     func exchangeOIDC(serverURL: URL, code: String, codeVerifier: String) async throws -> SignedIn {
         var request = try Self.makeRequest(serverURL: serverURL, path: AuthPath.oidcExchange, method: .post)
         request.setJSONContentType()
-        do {
-            request.httpBody = try JSONEncoder().encode(
-                OIDCExchangeRequestBody(code: code, code_verifier: codeVerifier)
-            )
-        } catch {
-            throw AuthClientError.decoding(error.localizedDescription)
-        }
+        request.httpBody = try Self.encode(
+            OIDCExchangeRequestBody(code: code, code_verifier: codeVerifier)
+        )
         let (envelope, cookies) = try await signInSend(
             request,
             serverURL: serverURL,
@@ -195,11 +191,7 @@ struct LocalAuthService: Sendable {
     ) async throws -> Response {
         let (data, response) = try await performSend(request)
         try Self.validate(response, unauthorizedError: unauthorizedError)
-        do {
-            return try JSONDecoder().decode(Response.self, from: data)
-        } catch {
-            throw AuthClientError.decoding(error.localizedDescription)
-        }
+        return try Self.decode(Response.self, data)
     }
 
     private func sendIgnoringBody(_ request: URLRequest) async throws -> HTTPURLResponse {

@@ -12,7 +12,6 @@ extension FilesService {
         static let text = "text"
         static let replace = "replace"
         static let delete = "delete"
-        static let pathQueryName = "path"
     }
 
     func fetchVersions(serverURL: URL, path: String) async throws -> FileVersionHistory {
@@ -98,17 +97,28 @@ extension FilesService {
         label: String?,
         pinned: Bool?
     ) async throws -> FileVersion {
-        var request = Self.makeRequest(url: Self.versionURL(serverURL, versionID, nil), method: .patch)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(VersionUpdateBody(path: path, label: label, isPinned: pinned))
+        let request = try Self.jsonRequest(
+            url: Self.versionURL(serverURL, versionID, nil),
+            method: .patch,
+            body: VersionUpdateBody(path: path, label: label, isPinned: pinned)
+        )
         return try await sendReportingMessage(request, decoding: FileVersion.self)
     }
 
     func deleteVersions(serverURL: URL, path: String, ids: [String]?, all: Bool) async throws {
         let url = serverURL.appendingPathComponent(APIPath.versions).appendingPathComponent(VersionRoute.delete)
-        var request = Self.makeRequest(url: url, method: .post, isMutation: true)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(VersionDeleteBody(path: path, ids: all ? nil : ids, isAll: all))
+        let request = try Self.jsonRequest(
+            url: url,
+            method: .post,
+            isMutation: true,
+            body: VersionDeleteBody(
+                path: path,
+                ids: all
+                    ? nil
+                    : ids,
+                isAll: all
+            )
+        )
         let (data, response) = try await performSend(request)
         try Self.validateReportingMessage(data, response)
     }
@@ -134,6 +144,6 @@ extension FilesService {
 
     private static func versionsURL(_ base: URL, query path: String, appendingAPIPath: Bool = true) throws -> URL {
         let url = appendingAPIPath ? base.appendingPathComponent(APIPath.versions) : base
-        return try Self.url(url, items: [(VersionRoute.pathQueryName, path)])
+        return try Self.url(url, items: [(QueryKey.path, path)])
     }
 }

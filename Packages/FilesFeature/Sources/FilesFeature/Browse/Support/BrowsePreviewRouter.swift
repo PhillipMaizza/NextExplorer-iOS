@@ -132,15 +132,7 @@ struct BrowsePreviewRouter: View {
         private func macKindRouted(_ actions: FileGalleryActions) -> some View {
             switch store.shouldShowTextEditor ? .text : PreviewKind(item) {
             case .unsupported:
-                UnsupportedFilePreviewView(
-                    item: item,
-                    systemShare: .remote(item, serverURL: store.serverURL),
-                    onDismiss: { store.send(.previewDismissed) },
-                    onShareLink: bound(actions.onShare),
-                    onRename: bound(actions.onRename),
-                    onDownload: bound(actions.onDownload),
-                    onDelete: bound(actions.onDelete)
-                )
+                unsupportedPreview(actions)
             case .media:
                 MediaPreview(
                     item: item,
@@ -177,6 +169,18 @@ struct BrowsePreviewRouter: View {
             case .text:
                 textEditor
             }
+        }
+
+        private func unsupportedPreview(_ actions: FileGalleryActions) -> some View {
+            UnsupportedFilePreviewView(
+                item: item,
+                systemShare: .remote(item, serverURL: store.serverURL),
+                onDismiss: { store.send(.previewDismissed) },
+                onShareLink: bound(actions.onShare),
+                onRename: bound(actions.onRename),
+                onDownload: bound(actions.onDownload),
+                onDelete: bound(actions.onDelete)
+            )
         }
     #endif
 

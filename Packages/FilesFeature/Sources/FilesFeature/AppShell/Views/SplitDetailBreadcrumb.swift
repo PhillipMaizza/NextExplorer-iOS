@@ -73,7 +73,7 @@ struct SplitDetailBreadcrumb: View {
                 rootTitle: store.favorites.path.first?.title ?? "",
                 rootPath: store.favorites.path.first?.directoryPath ?? "",
                 rootIcon: IconKit.folderFill,
-                containerCrumb: (L10n.Favorites.navigationTitle, "", IconKit.starFill)
+                containerCrumb: .init(title: L10n.Favorites.navigationTitle, icon: IconKit.starFill)
             ) { path, title in
                 store.send(.favorites(.navigateToDirectory(path: path, title: title)))
             }
@@ -83,7 +83,7 @@ struct SplitDetailBreadcrumb: View {
                 rootTitle: store.state.receivedShareTitle(root: shareRoot),
                 rootPath: shareRoot,
                 rootIcon: IconKit.folderFill,
-                containerCrumb: (L10n.Shared.sharedWithMe, "", IconKit.link)
+                containerCrumb: .init(title: L10n.Shared.sharedWithMe, icon: IconKit.link)
             ) { path, title in
                 if path.isEmpty {
                     store.send(.sharedWithMeRequested)

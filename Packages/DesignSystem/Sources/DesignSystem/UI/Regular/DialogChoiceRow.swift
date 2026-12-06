@@ -2,9 +2,7 @@ import SwiftUI
 
 private enum Metrics {
     static let minHeight: CGFloat = 46
-    static let tile: CGFloat = .size32
     static let glyph: CGFloat = ActionMenuMetrics.iconSize
-    static let spacing: CGFloat = .space12
     static let tileShape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
 }
 
@@ -33,13 +31,13 @@ public struct DialogChoiceRow: View {
 
     public var body: some View {
         Button(action: action) {
-            HStack(spacing: Metrics.spacing) {
+            HStack(spacing: .space12) {
                 icon
                     .resizable()
                     .scaledToFit()
                     .frame(width: Metrics.glyph, height: Metrics.glyph)
                     .foregroundStyle(Color.primaryDS)
-                    .frame(width: Metrics.tile, height: Metrics.tile)
+                    .frame(width: .size32, height: .size32)
                     .background(Metrics.tileShape.fill(Color.macSegment))
                 VStack(alignment: .leading, spacing: .zero) {
                     Text(title).type(.body2(.semibold))

@@ -159,13 +159,7 @@ extension AppSuites {
             DropTrigger(action: .mainTab(.delegate(.removeAccount(AppFixtures.accountA))), isSignOut: false),
         ]
 
-        @Test(
-            "Dropping the active account clears only that account's caches and keeps the next one's",
-            arguments: dropTriggers
-        )
-        func droppingTheActiveAccountClearsOnlyItsCaches(_ trigger: DropTrigger) async {
-            let directory = DirectoryCacheStore.inMemory()
-            let json = JSONCacheStore.inMemory()
+        func seedAccountCaches(directory: DirectoryCacheStore, json: JSONCacheStore) {
             let browse = BrowseResult(
                 items: [],
                 access: FileAccess(
@@ -188,6 +182,16 @@ extension AppSuites {
                 )
                 json.bound(to: id).write(key: TestCacheKey.favorites, data: Data(id.utf8))
             }
+        }
+
+        @Test(
+            "Dropping the active account clears only that account's caches and keeps the next one's",
+            arguments: dropTriggers
+        )
+        func droppingTheActiveAccountClearsOnlyItsCaches(_ trigger: DropTrigger) async {
+            let directory = DirectoryCacheStore.inMemory()
+            let json = JSONCacheStore.inMemory()
+            seedAccountCaches(directory: directory, json: json)
             let store = makeStore {
                 $0.authClient.removeAccount = { [recorder, credentialsB] id in
                     recorder.record(.accountRemoved(id))

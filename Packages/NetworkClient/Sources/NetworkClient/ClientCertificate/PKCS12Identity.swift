@@ -23,10 +23,11 @@ struct PKCS12Identity: @unchecked Sendable {
         default:
             throw .invalidFile
         }
+        let identityKey = kSecImportItemIdentity as String
         guard
             let entries = items as? [[String: Any]],
-            let entry = entries.first(where: { $0[kSecImportItemIdentity as String] != nil }),
-            let identityRef = entry[kSecImportItemIdentity as String],
+            let entry = entries.first(where: { $0[identityKey] != nil }),
+            let identityRef = entry[identityKey],
             CFGetTypeID(identityRef as CFTypeRef) == SecIdentityGetTypeID()
         else {
             throw .noIdentity

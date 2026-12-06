@@ -68,7 +68,7 @@
             .onPreferenceChange(InspectorReserveKey.self) { inspectorReserve = $0 }
             .onChange(of: isSqueezed) { _, squeezed in
                 closeAccountPanel()
-                withAnimation(DSMotion.controlMorph) { sidebarDisplay = settledDisplay(isSqueezed: squeezed) }
+                withAnimation(DSMotion.listDiff) { sidebarDisplay = settledDisplay(isSqueezed: squeezed) }
             }
             .overlay(alignment: .bottom) {
                 SplitDetailBreadcrumb(store: store)
@@ -79,7 +79,7 @@
             }
             .onChange(of: isSidebarCompact) {
                 closeAccountPanel()
-                withAnimation(DSMotion.controlMorph) { sidebarDisplay = settledDisplay(isSqueezed: isSqueezed) }
+                withAnimation(DSMotion.listDiff) { sidebarDisplay = settledDisplay(isSqueezed: isSqueezed) }
             }
             .platformAccentTint()
             .modifier(MacSplitChrome(

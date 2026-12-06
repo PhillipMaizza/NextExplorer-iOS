@@ -19,50 +19,63 @@ struct OfflineDownloadsUnpinTests: OfflineDownloadsTestSupport {
 
     private nonisolated let online = ConnectivityClient(isOnline: { true }, events: { AsyncStream { _ in } })
 
-    @Test
-    func unpinningWhileARunIsActiveStopsItDropsTheRootAndSyncsTheRest() async {
-        let (started, startedContinuation) = AsyncStream<Void>.makeStream()
+    private final class StoppableBrowse: Sendable {
+        let started: AsyncStream<Void>
+        let startedContinuation: AsyncStream<Void>.Continuation
         let gate = AsyncGate()
         let calls = LockIsolated(0)
         let wasCancelled = LockIsolated(false)
         let listedAfterCancel = LockIsolated<[String]>([])
+
+        init() {
+            (started, startedContinuation) = AsyncStream<Void>.makeStream()
+        }
+    }
+
+    private func installStoppableBrowse(_ deps: inout DependencyValues, _ stop: StoppableBrowse) {
+        deps.filesClient.browse = { [self] _, path in
+            let call = stop.calls.withValue { value -> Int in
+                value += 1
+                return value
+            }
+            if call == 1 {
+                stop.startedContinuation.yield()
+                do {
+                    try await stop.gate.wait()
+                } catch {
+                    stop.wasCancelled.setValue(true)
+                    throw error
+                }
+            }
+            if stop.wasCancelled.value {
+                stop.listedAfterCancel.withValue { $0.append(path) }
+            }
+            return listing([], path: path)
+        }
+    }
+
+    @Test
+    func unpinningWhileARunIsActiveStopsItDropsTheRootAndSyncsTheRest() async {
+        let stop = StoppableBrowse()
         let offline = pinnedStore([Constants.rootA, Constants.rootB])
         let run = makeRun(
             offline: offline,
             browse: { _ in throw FilesClientError.offline },
             configure: { [self] in
                 $0.connectivity = online
-                $0.filesClient.browse = { [self] _, path in
-                    let call = calls.withValue { value -> Int in
-                        value += 1
-                        return value
-                    }
-                    if call == 1 {
-                        startedContinuation.yield()
-                        do {
-                            try await gate.wait()
-                        } catch {
-                            wasCancelled.setValue(true)
-                            throw error
-                        }
-                    }
-                    if wasCancelled.value {
-                        listedAfterCancel.withValue { $0.append(path) }
-                    }
-                    return listing([], path: path)
-                }
+                installStoppableBrowse(&$0, stop)
             }
         )
 
         let task = run.store.send(.resyncTapped)
-        var iterator = started.makeAsyncIterator()
+        var iterator = stop.started.makeAsyncIterator()
         _ = await iterator.next()
         await run.store.send(.unpinTapped(path: Constants.rootA)).finish()
         await task.finish()
 
-        #expect(wasCancelled.value)
+        #expect(stop.wasCancelled.value)
         #expect(offline.pinnedRoots().map(\.path) == [Constants.rootB])
-        #expect(listedAfterCancel.value == [Constants.rootB], "only the root still pinned syncs again")
+        #expect(stop.listedAfterCancel.value == [Constants.rootB], "only the root still pinned syncs again")
         #expect(run.phase == .idle, "nothing new to fetch, so the sync ends without a status")
     }
 
@@ -115,48 +128,26 @@ struct OfflineDownloadsUnpinTests: OfflineDownloadsTestSupport {
 
     @Test
     func rootsRemovedElsewhereStopTheRunThatStillHoldsThem() async {
-        let (started, startedContinuation) = AsyncStream<Void>.makeStream()
-        let gate = AsyncGate()
-        let calls = LockIsolated(0)
-        let wasCancelled = LockIsolated(false)
-        let listedAfterCancel = LockIsolated<[String]>([])
+        let stop = StoppableBrowse()
         let offline = pinnedStore([Constants.rootA, Constants.rootB])
         let run = makeRun(
             offline: offline,
             browse: { _ in throw FilesClientError.offline },
             configure: { [self] in
                 $0.connectivity = online
-                $0.filesClient.browse = { [self] _, path in
-                    let call = calls.withValue { value -> Int in
-                        value += 1
-                        return value
-                    }
-                    if call == 1 {
-                        startedContinuation.yield()
-                        do {
-                            try await gate.wait()
-                        } catch {
-                            wasCancelled.setValue(true)
-                            throw error
-                        }
-                    }
-                    if wasCancelled.value {
-                        listedAfterCancel.withValue { $0.append(path) }
-                    }
-                    return listing([], path: path)
-                }
+                installStoppableBrowse(&$0, stop)
             }
         )
 
         let task = run.store.send(.resyncTapped)
-        var iterator = started.makeAsyncIterator()
+        var iterator = stop.started.makeAsyncIterator()
         _ = await iterator.next()
         offline.removeRoot(Constants.rootA)
         await run.store.send(.pinnedRootsRemoved).finish()
         await task.finish()
 
-        #expect(wasCancelled.value)
-        #expect(listedAfterCancel.value == [Constants.rootB])
+        #expect(stop.wasCancelled.value)
+        #expect(stop.listedAfterCancel.value == [Constants.rootB])
     }
 
     @Test

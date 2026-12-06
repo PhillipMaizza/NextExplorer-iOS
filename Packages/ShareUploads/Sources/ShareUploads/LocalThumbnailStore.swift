@@ -179,8 +179,7 @@ extension LocalThumbnailStore {
         func asStore() -> LocalThumbnailStore {
             LocalThumbnailStore(
                 seed: { fileURL, type, path, scope, startedAt in
-                    let size = (try? fileURL.resourceValues(forKeys: [.fileSizeKey]).fileSize)
-                        .flatMap { Int64($0) } ?? 0
+                    let size = DiskSpace.size(of: fileURL)
                     guard let jpeg = LocalThumbnailStore.jpeg(for: fileURL, type: type, size: size) else { return }
                     self.seed(Entry(size: size, startedAt: startedAt, jpeg: jpeg), scope: scope, path: path)
                 },

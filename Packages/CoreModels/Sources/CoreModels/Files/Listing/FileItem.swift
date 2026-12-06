@@ -202,7 +202,7 @@ public struct FileItem: Codable, Equatable, Identifiable, Sendable {
     /// `POST /api/files/download` (`FilesClient.downloadRawFile`) instead: see
     /// `isOfficeDocument`.
     public var isPreviewableViaDownload: Bool {
-        isImage || isRawImage || lowercaseKind == "pdf" || isOfficeDocument
+        isImage || isRawImage || isPDF || isOfficeDocument
     }
 
     /// Whether tapping this file should attempt any preview/edit UI at all. `false` for
@@ -218,7 +218,7 @@ public struct FileItem: Codable, Equatable, Identifiable, Sendable {
     /// anything": shared by the top level browse list and `ArchiveBrowserView`'s in archive
     /// rows, so the two don't drift on what counts as unsupported.
     public var isUnsupportedForPreview: Bool {
-        (isArchive && !isBrowsableArchive) || (!isPreviewable && !isBrowsableArchive)
+        !isBrowsableArchive && !isPreviewable
     }
 
     public init(
@@ -267,20 +267,9 @@ public struct FileItem: Codable, Equatable, Identifiable, Sendable {
         dateModified = try container.decode(Date.self, forKey: .dateModified)
         // Outside symlinks have a null size in NextExplorer 4.x listings.
         // Keep the entry browsable using zero as the fallback in the numeric size model.
-        size = try container.decodeIfPresent(Int64.self, forKey: .size) ?? 0
+        size = try container.value(.size, 0)
         kind = try container.decode(String.self, forKey: .kind)
-        supportsThumbnail = try container.decodeIfPresent(Bool.self, forKey: .supportsThumbnail) ?? false
+        supportsThumbnail = try container.value(.supportsThumbnail, false)
         readOnly = try? container.decodeIfPresent(String.self, forKey: .readOnly)
-    }
-
-    public func encode(to encoder: Encoder) throws {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(name, forKey: .name)
-        try container.encode(path, forKey: .path)
-        try container.encode(dateModified, forKey: .dateModified)
-        try container.encode(size, forKey: .size)
-        try container.encode(kind, forKey: .kind)
-        try container.encode(supportsThumbnail, forKey: .supportsThumbnail)
-        try container.encodeIfPresent(readOnly, forKey: .readOnly)
     }
 }

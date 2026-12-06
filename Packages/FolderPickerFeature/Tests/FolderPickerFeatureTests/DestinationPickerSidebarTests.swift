@@ -63,19 +63,11 @@ struct DestinationPickerSidebarTests: DestinationPickerTestHelpers {
             ]
         }
         await store.send(.locationTapped(TestFolder.media)) {
-            $0.directoryPath = TestFolder.media
-            $0.navigationHistory = [TestFolder.inbox]
-            $0.phase = .loading
-            $0.currentAccess = nil
+            startLoading(&$0, at: TestFolder.media, history: [TestFolder.inbox])
         }
         await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: []) }
         #expect(store.state.activeLocation == TestFolder.media)
-        await store.send(.backTapped) {
-            $0.directoryPath = TestFolder.inbox
-            $0.navigationHistory = []
-            $0.phase = .loading
-            $0.currentAccess = nil
-        }
+        await store.send(.backTapped) { startLoading(&$0, at: TestFolder.inbox, history: []) }
         await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: []) }
     }
 
@@ -87,13 +79,7 @@ struct DestinationPickerSidebarTests: DestinationPickerTestHelpers {
         } withDependencies: {
             $0.filesClient.createFolder = { _, path, name in
                 created.withValue { $0.append("\(path)/\(name)") }
-                return FileItem(
-                    name: name,
-                    path: path,
-                    dateModified: MockDate.date,
-                    size: 0,
-                    kind: FileItem.directoryKind
-                )
+                return folder(name, path: path)
             }
             $0.filesClient.browse = { [access = access()] _, path in
                 BrowseResult(items: [], access: access, path: path)

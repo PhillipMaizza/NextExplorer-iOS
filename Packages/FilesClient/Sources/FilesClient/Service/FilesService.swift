@@ -44,8 +44,17 @@ struct FilesService: Sendable {
     func send<Response: Decodable>(_ request: URLRequest, decoding _: Response.Type) async throws -> Response {
         let (data, response) = try await performSend(request)
         try Self.validate(response)
+        return try Self.decode(Response.self, from: data)
+    }
+
+    func sendDiscarding(_ request: URLRequest) async throws {
+        let (_, response) = try await performSend(request)
+        try Self.validate(response)
+    }
+
+    static func decode<Response: Decodable>(_: Response.Type, from data: Data) throws -> Response {
         do {
-            return try Self.makeDecoder().decode(Response.self, from: data)
+            return try makeDecoder().decode(Response.self, from: data)
         } catch {
             throw FilesClientError.decoding(error.localizedDescription)
         }
@@ -69,11 +78,7 @@ struct FilesService: Sendable {
     ) async throws -> Response {
         let (data, response) = try await performSend(request)
         try Self.validateReportingMessage(data, response)
-        do {
-            return try Self.makeDecoder().decode(Response.self, from: data)
-        } catch {
-            throw FilesClientError.decoding(error.localizedDescription)
-        }
+        return try Self.decode(Response.self, from: data)
     }
 
     /// For the endpoints that report progress while they work: copy and move
@@ -175,6 +180,15 @@ struct FilesService: Sendable {
         var request = URLRequest(url: url, method: method)
         request.setValue(MIMEType.json, forHTTPHeaderField: HTTPHeaderField.accept)
         return isMutation ? NetworkClient.markingAsMutation(request) : request
+    }
+
+    static func jsonRequest(
+        url: URL, method: HTTPMethod, isMutation: Bool = false, body: some Encodable
+    ) throws -> URLRequest {
+        var request = makeRequest(url: url, method: method, isMutation: isMutation)
+        request.setJSONContentType()
+        request.httpBody = try encode(body)
+        return request
     }
 
     static func validateReportingMessage(_ data: Data, _ response: HTTPURLResponse) throws {

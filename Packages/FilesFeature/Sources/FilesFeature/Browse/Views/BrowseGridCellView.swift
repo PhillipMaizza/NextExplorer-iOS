@@ -243,7 +243,7 @@ struct GridCellView: View {
 
 #Preview("Folder in a well") {
     GridCellView(
-        item: FileItem(name: "Invoices", path: "", dateModified: .distantPast, size: 0, kind: "directory"),
+        item: FileItem(name: "Invoices", path: "", dateModified: .distantPast, size: 0, kind: FileItem.directoryKind),
         isFolderWell: true
     )
     .frame(width: Constants.previewFolderWidth)

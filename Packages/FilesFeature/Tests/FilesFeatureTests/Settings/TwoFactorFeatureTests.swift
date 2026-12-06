@@ -10,22 +10,22 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct TwoFactorFeatureTests {
-    private typealias Store = TestStoreOf<TwoFactorFeature>
+    typealias Store = TestStoreOf<TwoFactorFeature>
 
-    private let serverURL = SettingsTestSupport.serverURL
-    private let setup = TwoFactorSetup(
+    let serverURL = SettingsTestSupport.serverURL
+    let setup = TwoFactorSetup(
         secret: "JBSWY3DPEHPK3PXP",
         uri: "otpauth://totp/NextExplorer:alice?secret=JBSWY3DPEHPK3PXP"
     )
-    private let codes = ["2HSMP-G9ZSJ", "K3QWE-7RTYU"]
-    private let wrongCode = FilesClientError.serverMessage(statusCode: 401, message: "Invalid code")
-    private let wrongPassword = FilesClientError.serverMessage(statusCode: 401, message: "Incorrect password")
-    private let confirmCalls = LockIsolated<[String]>([])
-    private let replaceCalls = LockIsolated<[String]>([])
-    private let disableCalls = LockIsolated<[String]>([])
-    private let setupCalls = LockIsolated(0)
+    let codes = ["2HSMP-G9ZSJ", "K3QWE-7RTYU"]
+    let wrongCode = FilesClientError.serverMessage(statusCode: 401, message: "Invalid code")
+    let wrongPassword = FilesClientError.serverMessage(statusCode: 401, message: "Incorrect password")
+    let confirmCalls = LockIsolated<[String]>([])
+    let replaceCalls = LockIsolated<[String]>([])
+    let disableCalls = LockIsolated<[String]>([])
+    let setupCalls = LockIsolated(0)
 
-    private func makeStore(
+    func makeStore(
         phase: TwoFactorFeature.Phase = .loading,
         status: @escaping @Sendable () async throws -> TwoFactorStatus = { throw FilesClientError.offline },
         beginSetup: @escaping @Sendable () async throws -> TwoFactorSetup = { throw FilesClientError.offline },
@@ -306,128 +306,4 @@ struct TwoFactorFeatureTests {
     }
 
     // MARK: Password prompt
-
-    @Test
-    func newRecoveryCodesAskForThePasswordFirstAndNeedOneToConfirm() async {
-        let store = makeStore(phase: .on(recoveryCodesLeft: 1), replace: { [codes] in codes })
-
-        await store.send(.newRecoveryCodesTapped) { $0.passwordPrompt = .init(action: .newRecoveryCodes) }
-        #expect(!store.state.isPasswordPromptConfirmEnabled)
-        await store.send(.passwordPromptConfirmed)
-        #expect(replaceCalls.value.isEmpty)
-    }
-
-    @Test
-    func newRecoveryCodesSendThePasswordAndShowTheNewCodes() async {
-        let store = makeStore(phase: .on(recoveryCodesLeft: 1), replace: { [codes] in codes })
-
-        await store.send(.newRecoveryCodesTapped) { $0.passwordPrompt = .init(action: .newRecoveryCodes) }
-        await store.send(.passwordChanged(TestAccount.password)) { $0.passwordPrompt?.password = TestAccount.password }
-        await store.send(.passwordPromptConfirmed) { $0.isWorking = true }
-        await store.receive(\.recoveryCodesResponse.success) {
-            $0.isWorking = false
-            $0.passwordPrompt = nil
-            $0.phase = .showingRecoveryCodes(codes)
-        }
-        #expect(replaceCalls.value == [TestAccount.password])
-        #expect(disableCalls.value.isEmpty)
-    }
-
-    @Test
-    func aWrongPasswordKeepsThePromptOpenWithTheMessage() async {
-        let failure = wrongPassword
-        let store = makeStore(phase: .on(recoveryCodesLeft: 1), replace: { throw failure })
-
-        await store.send(.newRecoveryCodesTapped) { $0.passwordPrompt = .init(action: .newRecoveryCodes) }
-        await store
-            .send(.passwordChanged(TestAccount.rejectedPassword)) {
-                $0.passwordPrompt?.password = TestAccount.rejectedPassword
-            }
-        await store.send(.passwordPromptConfirmed) { $0.isWorking = true }
-        await store.receive(\.recoveryCodesResponse.failure) {
-            $0.isWorking = false
-            $0.errorMessage = "Incorrect password"
-        }
-        #expect(store.state.passwordPrompt?.password == TestAccount.rejectedPassword)
-        #expect(store.state.phase == .on(recoveryCodesLeft: 1))
-    }
-
-    @Test
-    func turningOffSendsThePasswordAndLandsOnOff() async {
-        let store = makeStore(phase: .on(recoveryCodesLeft: 4), disable: {})
-
-        await store.send(.turnOffTapped) { $0.passwordPrompt = .init(action: .turnOff) }
-        await store.send(.passwordChanged(TestAccount.password)) { $0.passwordPrompt?.password = TestAccount.password }
-        await store.send(.passwordPromptConfirmed) { $0.isWorking = true }
-        await store.receive(\.disableResponse.success) {
-            $0.isWorking = false
-            $0.passwordPrompt = nil
-            $0.phase = .off
-        }
-        #expect(disableCalls.value == [TestAccount.password])
-        #expect(replaceCalls.value.isEmpty)
-    }
-
-    @Test
-    func aWrongPasswordWhenTurningOffLeavesItOn() async {
-        let failure = wrongPassword
-        let store = makeStore(phase: .on(recoveryCodesLeft: 4), disable: { throw failure })
-
-        await store.send(.turnOffTapped) { $0.passwordPrompt = .init(action: .turnOff) }
-        await store
-            .send(.passwordChanged(TestAccount.rejectedPassword)) {
-                $0.passwordPrompt?.password = TestAccount.rejectedPassword
-            }
-        await store.send(.passwordPromptConfirmed) { $0.isWorking = true }
-        await store.receive(\.disableResponse.failure) {
-            $0.isWorking = false
-            $0.errorMessage = "Incorrect password"
-        }
-        #expect(store.state.phase == .on(recoveryCodesLeft: 4))
-    }
-
-    @Test
-    func cancellingThePromptClearsItAndTheError() async {
-        let store = makeStore(phase: .on(recoveryCodesLeft: 4), initial: {
-            $0.passwordPrompt = .init(action: .turnOff)
-            $0.errorMessage = "x"
-        })
-
-        await store.send(.passwordPromptCancelled) {
-            $0.passwordPrompt = nil
-            $0.errorMessage = nil
-        }
-    }
-
-    @Test
-    func cancellingThePromptWhileTurningOffDropsTheAnswer() async {
-        let gate = AsyncGate()
-        let store = makeStore(phase: .on(recoveryCodesLeft: 4), disable: { try await gate.wait() })
-
-        await store.send(.turnOffTapped) { $0.passwordPrompt = .init(action: .turnOff) }
-        await store.send(.passwordChanged(TestAccount.password)) { $0.passwordPrompt?.password = TestAccount.password }
-        await store.send(.passwordPromptConfirmed) { $0.isWorking = true }
-        await store.send(.passwordPromptCancelled) {
-            $0.passwordPrompt = nil
-            $0.isWorking = false
-        }
-        await store.finish()
-        #expect(store.state.phase == .on(recoveryCodesLeft: 4))
-    }
-
-    @Test
-    func thePromptCannotBeOpenedWhileOff() async {
-        let store = makeStore(phase: .off)
-
-        await store.send(.turnOffTapped)
-        await store.send(.newRecoveryCodesTapped)
-    }
-
-    @Test
-    func thePromptCannotBeOpenedWhileWorking() async {
-        let store = makeStore(phase: .on(recoveryCodesLeft: 1), initial: { $0.isWorking = true })
-
-        await store.send(.turnOffTapped)
-        await store.send(.newRecoveryCodesTapped)
-    }
 }

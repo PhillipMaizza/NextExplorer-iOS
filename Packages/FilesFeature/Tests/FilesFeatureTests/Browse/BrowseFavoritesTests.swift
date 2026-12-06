@@ -10,9 +10,9 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct BrowseFavoritesTests {
-    private let vacation = BrowseFixtures.folder("Vacation")
+    let vacation = BrowseFixtures.folder("Vacation")
 
-    private func favoritesLoadedState(_ favoritePaths: Set<String> = []) -> BrowseFeature.State {
+    func favoritesLoadedState(_ favoritePaths: Set<String> = []) -> BrowseFeature.State {
         var state = BrowseFixtures.state()
         state.favoritePaths = favoritePaths
         state.hasLoadedFavorites = true
@@ -254,73 +254,9 @@ struct BrowseFavoritesTests {
         await store.send(.bulkFavoriteTapped)
     }
 
-    @Test("A bulk favorite where some requests fail reports how many failed and still updates the rest")
-    func bulkFavoriteWithFailuresReportsTheFailedCount() async {
-        let works = BrowseFixtures.folder("Works")
-        let broken = BrowseFixtures.folder("Broken")
-        var state = favoritesLoadedState()
-        state.items = [works, broken]
-        state.isSelecting = true
-        state.selectedItemIDs = [works.id, broken.id]
-        let store = BrowseFixtures.store(state) {
-            $0.filesClient.addFavorite = { _, path in
-                if path == "Broken" {
-                    throw FilesClientError.server(statusCode: 500)
-                }
-                return BrowseFixtures.favorite(path)
-            }
-        }
-
-        await store.send(.bulkFavoriteTapped) {
-            $0.isBulkActionInFlight = true
-        }
-        await store.receive(\.bulkFavoriteResponse) {
-            $0.isBulkActionInFlight = false
-            $0.favoritePaths = ["Works"]
-            $0.isSelecting = false
-            $0.selectedItemIDs = []
-            $0.fileActionErrorMessage = L10n.Browse.bulkFavoriteFailed(1, 2)
-        }
-        await store.receive(.delegate(.favoritesChanged))
-    }
-
-    @Test("Bulk favorite before the favorites have loaded does nothing")
-    func bulkFavoriteBeforeFavoritesLoadedIsANoOp() async {
-        var state = BrowseFixtures.state(items: [vacation])
-        state.isSelecting = true
-        state.selectedItemIDs = [vacation.id]
-        // No addFavorite or removeFavorite override: a request fails the test as unimplemented.
-        let store = BrowseFixtures.store(state)
-
-        await store.send(.bulkFavoriteTapped)
-    }
-
-    @Test("A bulk favorite where every request fails changes nothing and reports them all")
-    func aFullyFailedBulkFavoriteChangesNothingAndReportsAll() async {
-        let first = BrowseFixtures.folder("A")
-        let second = BrowseFixtures.folder("B")
-        var state = favoritesLoadedState()
-        state.items = [first, second]
-        state.isSelecting = true
-        state.selectedItemIDs = [first.id, second.id]
-        let store = BrowseFixtures.store(state) {
-            $0.filesClient.addFavorite = { _, _ in throw FilesClientError.offline }
-        }
-
-        await store.send(.bulkFavoriteTapped) {
-            $0.isBulkActionInFlight = true
-        }
-        await store.receive(\.bulkFavoriteResponse) {
-            $0.isBulkActionInFlight = false
-            $0.isSelecting = false
-            $0.selectedItemIDs = []
-            $0.fileActionErrorMessage = L10n.Browse.bulkFavoriteFailed(2, 2)
-        }
-    }
-
     // MARK: A favorites fetch that fails
 
-    private func reloadingStore(
+    func reloadingStore(
         favoritePaths: Set<String>,
         hasLoadedFavorites: Bool,
         configure: (inout DependencyValues) -> Void = { _ in }
@@ -338,7 +274,7 @@ struct BrowseFavoritesTests {
     }
 
     /// A reload whose favorites request fails: the listing lands, and no favorites answer ever follows.
-    private func reload(_ store: TestStoreOf<BrowseFeature>) async {
+    func reload(_ store: TestStoreOf<BrowseFeature>) async {
         await store.send(.onAppear) {
             $0.phase = .loading
         }
@@ -348,41 +284,5 @@ struct BrowseFavoritesTests {
         }
         await store.receive(\.offlineAvailabilityComputed)
         await store.finish()
-    }
-
-    @Test("A failed favorites fetch keeps the stars the previous answer set")
-    func aFailedFavoritesFetchKeepsThePreviousStarsOn() async {
-        let store = reloadingStore(favoritePaths: ["Vacation"], hasLoadedFavorites: true)
-
-        await reload(store)
-
-        #expect(store.state.favoritePaths == ["Vacation"])
-    }
-
-    @Test("After a failed favorites fetch the next tap on a starred folder removes it instead of adding it again")
-    func togglingAfterAFailedFavoritesFetchRemovesInsteadOfAdds() async {
-        let removed = LockIsolated<[String]>([])
-        let store = reloadingStore(favoritePaths: ["Vacation"], hasLoadedFavorites: true) {
-            $0.filesClient.removeFavorite = { _, path in removed.withValue { $0.append(path) } }
-        }
-
-        await reload(store)
-        await store.send(.favoriteToggleButtonTapped(vacation))
-        await store.receive(\.favoriteToggleResponse.success) {
-            $0.favoritePaths = []
-        }
-        await store.receive(.delegate(.favoritesChanged))
-        #expect(removed.value == ["Vacation"])
-    }
-
-    @Test("When the first favorites fetch fails the stars stay disabled, so a starred folder is never added again")
-    func aFailedFirstFavoritesFetchKeepsStarsDisabled() async {
-        // No addFavorite or removeFavorite override: a request fails the test as unimplemented.
-        let store = reloadingStore(favoritePaths: [], hasLoadedFavorites: false)
-
-        await reload(store)
-        await store.send(.favoriteToggleButtonTapped(vacation))
-
-        #expect(!store.state.hasLoadedFavorites)
     }
 }

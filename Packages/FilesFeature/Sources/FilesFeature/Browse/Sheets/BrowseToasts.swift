@@ -63,29 +63,11 @@ struct BrowseToastEvents: ViewModifier {
             }
             .onChange(of: store.transferSuccessMessage) { _, newValue in
                 guard let newValue else { return }
-                // The toast offers the undo itself: a phone has no ⌘Z at hand, and on the Mac a
-                // drag leaves focus where ⌘Z may not reach the file table.
-                if !store.undoStack.isEmpty {
-                    toastMessage = .success(newValue, actionTitle: L10n.Menu.undo) {
-                        store.send(.undoTapped, animation: DSMotion.listDiff)
-                    }
-                    return
-                }
-                toastMessage = .success(newValue)
+                toastMessage = transferToast(newValue)
             }
             .onChange(of: store.trashNotice) { _, newValue in
                 guard let newValue else { return }
-                #if os(macOS)
-                    if store.undoStack.last?.isTrashing == true {
-                        toastMessage = .success(L10n.Trash.movedToTrash(newValue.count), actionTitle: L10n.Menu.undo) {
-                            store.send(.undoTapped, animation: DSMotion.listDiff)
-                        }
-                        return
-                    }
-                #endif
-                toastMessage = .success(L10n.Trash.movedToTrash(newValue.count), actionTitle: L10n.Trash.openTrash) {
-                    store.send(.delegate(.openTrashTapped))
-                }
+                toastMessage = trashToast(count: newValue.count)
             }
         #if os(iOS)
             .onChange(of: store.clipboardStagedMessage) { _, newValue in
@@ -103,5 +85,25 @@ struct BrowseToastEvents: ViewModifier {
                     store.send(.retryTransferTapped, animation: DSMotion.listDiff)
                 }
             }
+    }
+
+    private func transferToast(_ message: String) -> DSToastMessage {
+        guard !store.undoStack.isEmpty else { return .success(message) }
+        return .success(message, actionTitle: L10n.Menu.undo) {
+            store.send(.undoTapped, animation: DSMotion.listDiff)
+        }
+    }
+
+    private func trashToast(count: Int) -> DSToastMessage {
+        #if os(macOS)
+            if store.undoStack.last?.isTrashing == true {
+                return .success(L10n.Trash.movedToTrash(count), actionTitle: L10n.Menu.undo) {
+                    store.send(.undoTapped, animation: DSMotion.listDiff)
+                }
+            }
+        #endif
+        return .success(L10n.Trash.movedToTrash(count), actionTitle: L10n.Trash.openTrash) {
+            store.send(.delegate(.openTrashTapped))
+        }
     }
 }

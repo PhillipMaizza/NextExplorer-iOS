@@ -92,68 +92,63 @@
 
         func body(content: Content) -> some View {
             content
-                .dsAlert(isPresented: isPresented(\.versionToRestore)) {
-                    let version = model.versionToRestore
-                    return DSAlertSheet(
-                        icon: .restore,
-                        title: L10n.FileInfo.restoreTitle,
-                        message: version.map { L10n.FileInfo.restoreMessage(VersionsModel.date($0.modifiedAt)) },
-                        confirmTitle: L10n.FileInfo.restoreConfirm,
-                        dismissTitle: L10n.Common.cancel,
-                        closeAccessibilityLabel: L10n.Common.close,
-                        onConfirm: {
-                            if let version {
-                                model.restoreConfirmed(version)
-                            }
-                        },
-                        onDismiss: { model.versionToRestore = nil }
-                    )
-                }
-                .dsAlert(isPresented: isPresented(\.versionToDelete)) {
-                    let version = model.versionToDelete
-                    return DSAlertSheet(
-                        icon: .delete,
-                        title: L10n.FileInfo.deleteTitle,
-                        message: L10n.FileInfo.deleteMessage,
-                        confirmTitle: L10n.Common.delete,
-                        dismissTitle: L10n.Common.cancel,
-                        role: .destructive,
-                        closeAccessibilityLabel: L10n.Common.close,
-                        onConfirm: {
-                            if let version {
-                                model.deleteConfirmed(version)
-                            }
-                        },
-                        onDismiss: { model.versionToDelete = nil }
-                    )
-                }
-                .dsSheet(item: $model.versionToRename) { version in
-                    NameInputSheet(
-                        icon: IconKit.rename,
-                        title: L10n.FileInfo.renameTitle,
-                        placeholder: L10n.FileInfo.renamePlaceholder,
-                        confirmTitle: L10n.Common.save,
-                        initialName: model.renameDraft,
-                        isBusy: false,
-                        rule: .versionLabel,
-                        onConfirm: { name in
-                            model.renameDraft = name
-                            model.renameConfirmed(version)
-                        },
-                        onCancel: { model.versionToRename = nil }
-                    )
-                }
+                .dsAlert(isPresented: model.isPresented(\.versionToRestore)) { restoreAlert }
+                .dsAlert(isPresented: model.isPresented(\.versionToDelete)) { deleteAlert }
+                .dsSheet(item: $model.versionToRename) { version in renameSheet(version) }
                 .keptFilesShareSheet(model.sharedDownload) { model.shareFinished() }
         }
 
-        private func isPresented(_ keyPath: ReferenceWritableKeyPath<VersionsModel, (some Any)?>) -> Binding<Bool> {
-            Binding(
-                get: { model[keyPath: keyPath] != nil },
-                set: { isPresented in
-                    if !isPresented {
-                        model[keyPath: keyPath] = nil
+        private var restoreAlert: DSAlertSheet {
+            let version = model.versionToRestore
+            return DSAlertSheet(
+                icon: .restore,
+                title: L10n.FileInfo.restoreTitle,
+                message: version.map { L10n.FileInfo.restoreMessage(VersionsModel.date($0.modifiedAt)) },
+                confirmTitle: L10n.FileInfo.restoreConfirm,
+                dismissTitle: L10n.Common.cancel,
+                closeAccessibilityLabel: L10n.Common.close,
+                onConfirm: {
+                    if let version {
+                        model.restoreConfirmed(version)
                     }
-                }
+                },
+                onDismiss: { model.versionToRestore = nil }
+            )
+        }
+
+        private var deleteAlert: DSAlertSheet {
+            let version = model.versionToDelete
+            return DSAlertSheet(
+                icon: .delete,
+                title: L10n.FileInfo.deleteTitle,
+                message: L10n.FileInfo.deleteMessage,
+                confirmTitle: L10n.Common.delete,
+                dismissTitle: L10n.Common.cancel,
+                role: .destructive,
+                closeAccessibilityLabel: L10n.Common.close,
+                onConfirm: {
+                    if let version {
+                        model.deleteConfirmed(version)
+                    }
+                },
+                onDismiss: { model.versionToDelete = nil }
+            )
+        }
+
+        private func renameSheet(_ version: FileVersion) -> some View {
+            NameInputSheet(
+                icon: IconKit.rename,
+                title: L10n.FileInfo.renameTitle,
+                placeholder: L10n.FileInfo.renamePlaceholder,
+                confirmTitle: L10n.Common.save,
+                initialName: model.renameDraft,
+                isBusy: false,
+                rule: .versionLabel,
+                onConfirm: { name in
+                    model.renameDraft = name
+                    model.renameConfirmed(version)
+                },
+                onCancel: { model.versionToRename = nil }
             )
         }
     }

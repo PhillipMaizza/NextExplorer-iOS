@@ -132,7 +132,7 @@ public enum SharedItemLoader {
     static func stageRepresentation(
         type: UTType,
         suggestedName: String?,
-        pairedWith stillName: String?,
+        pairedWith stillName: String? = nil,
         renamedTo base: String? = nil,
         in batch: UploadBatch,
         load: RepresentationLoader,

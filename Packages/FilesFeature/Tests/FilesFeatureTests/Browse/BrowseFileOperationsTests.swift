@@ -256,6 +256,20 @@ struct BrowseFileOperationsTests {
         await store.send(.newFolderTapped)
     }
 
+    func installGatedCreateFile(
+        _ deps: inout DependencyValues,
+        created: FileItem,
+        requested: LockIsolated<[String]>,
+        gate: AsyncGate
+    ) {
+        deps.filesClient.createFile = { _, path, name in
+            requested.withValue { $0.append("\(path)/\(name)") }
+            try await gate.wait()
+            return created
+        }
+        deps.filesClient.fetchTextContent = { _, _ in "" }
+    }
+
     @Test("A created file is listed, recorded for undo, and opened in the editor once the sheet has closed")
     func newFileConfirmedCreatesTheFileAndOpensIt() async {
         let created = BrowseFixtures.file(TestFile.notes, in: TestFolder.docs)
@@ -266,12 +280,7 @@ struct BrowseFileOperationsTests {
         let clock = TestClock()
         let store = BrowseFixtures.store(state) {
             $0.continuousClock = clock
-            $0.filesClient.createFile = { _, path, name in
-                requested.withValue { $0.append("\(path)/\(name)") }
-                try await gate.wait()
-                return created
-            }
-            $0.filesClient.fetchTextContent = { _, _ in "" }
+            installGatedCreateFile(&$0, created: created, requested: requested, gate: gate)
         }
 
         await store.send(.newFileConfirmed("  notes.txt  ")) {

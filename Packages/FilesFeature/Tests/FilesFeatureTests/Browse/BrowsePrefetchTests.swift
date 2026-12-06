@@ -35,6 +35,40 @@ struct BrowsePrefetchTests {
         String(format: "docs/F%02d", index)
     }
 
+    private func installPrefetchFakes(
+        _ deps: inout DependencyValues,
+        isMetered: Bool,
+        offline: OfflineFileStore,
+        prefetched: LockIsolated<[String]>
+    ) {
+        deps.connectivity = ConnectivityClient(
+            isOnline: { true },
+            events: { AsyncStream { _ in } },
+            isMetered: { isMetered }
+        )
+        deps.offlineFileStore = offline
+        deps.date = .constant(MockDate.date)
+        deps.filesClient.prefetchDirectory = { _, path in prefetched.withValue { $0.append(path) } }
+    }
+
+    private func installDirectoryCache(
+        _ deps: inout DependencyValues,
+        store: DirectoryCacheStore?,
+        freshPaths: Set<String>,
+        cacheAges: [String: TimeInterval]
+    ) {
+        if let store {
+            deps.directoryCacheStore = store
+        } else {
+            deps.directoryCacheStore.lastWrittenAt = { _, path in
+                if let age = cacheAges[path] {
+                    return MockDate.date.addingTimeInterval(-age)
+                }
+                return freshPaths.contains(path) ? Date.distantFuture : Date.distantPast
+            }
+        }
+    }
+
     /// Loads `directories` into `docs` and returns the folders the prefetch asked the server for.
     private func prefetchRun(
         directories: [FileItem],
@@ -58,24 +92,8 @@ struct BrowsePrefetchTests {
         let offline = OfflineFileStore.inMemory()
         offline.setPinnedRoots(pinned.map { OfflinePinnedRoot(path: $0, isDirectory: true) })
         let store = BrowseFixtures.store(state) {
-            $0.connectivity = ConnectivityClient(
-                isOnline: { true },
-                events: { AsyncStream { _ in } },
-                isMetered: { isMetered }
-            )
-            $0.offlineFileStore = offline
-            $0.date = .constant(MockDate.date)
-            $0.filesClient.prefetchDirectory = { _, path in prefetched.withValue { $0.append(path) } }
-            if let directoryCacheStore {
-                $0.directoryCacheStore = directoryCacheStore
-            } else {
-                $0.directoryCacheStore.lastWrittenAt = { _, path in
-                    if let age = cacheAges[path] {
-                        return MockDate.date.addingTimeInterval(-age)
-                    }
-                    return freshPaths.contains(path) ? Date.distantFuture : Date.distantPast
-                }
-            }
+            installPrefetchFakes(&$0, isMetered: isMetered, offline: offline, prefetched: prefetched)
+            installDirectoryCache(&$0, store: directoryCacheStore, freshPaths: freshPaths, cacheAges: cacheAges)
         }
 
         await store.send(.itemsResponse(.success(BrowseResult(

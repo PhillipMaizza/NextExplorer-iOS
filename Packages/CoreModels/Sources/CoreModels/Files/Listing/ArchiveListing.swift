@@ -47,6 +47,6 @@ public struct ArchiveListingEntry: Equatable, Sendable, Decodable, Identifiable 
         name = try container.decode(String.self, forKey: .name)
         isDirectory = try container.decode(Bool.self, forKey: .isDirectory)
         size = try container.decodeIfPresent(Int64.self, forKey: .size)
-        isEncrypted = try container.decodeIfPresent(Bool.self, forKey: .isEncrypted) ?? false
+        isEncrypted = try container.value(.isEncrypted, false)
     }
 }

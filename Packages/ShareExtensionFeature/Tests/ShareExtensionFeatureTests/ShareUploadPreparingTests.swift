@@ -44,6 +44,40 @@ extension ShareUploadFeatureTests {
             }
         }
 
+        private func succeedingSecondPassStore(
+            calls: Calls,
+            passes: LockIsolated<Int>,
+            failed: [ItemFailure]
+        ) -> Store {
+            TestStore(initialState: ShareUploadFeature.State()) {
+                ShareUploadFeature()
+            } withDependencies: {
+                $0.sharedItems.count = { 3 }
+                $0.sharedItems.prepare = { _, _, _, _, _ in
+                    let pass = passes.withValue { value -> Int in
+                        value += 1
+                        return value
+                    }
+                    calls.record(ShareExtensionFeatureTestValue.prepareCall)
+                    return pass == 1
+                        ? PreparationReport(stagedCount: 2, failures: failed)
+                        : PreparationReport(stagedCount: 3, failures: [])
+                }
+                $0.sharedItems.start = {
+                    calls.record(ShareExtensionFeatureTestValue.startCall)
+                    return 3
+                }
+                $0.sharedItems.discard = { calls.record(ShareExtensionFeatureTestValue.discardCall) }
+                $0.authClient.loadSession = { .preview }
+                $0.authClient.listSessions = { [.preview] }
+                $0.authClient.me = { _ in Self.user }
+                $0
+                    .uploadDefaults =
+                    .inMemory([SessionCredentials.preview.accountID: UploadDefaults(folderPath: TestFolder.photos)])
+                $0.continuousClock = TestClock()
+            }
+        }
+
         @Test
         func theHandOffHasItsOwnPhaseSoClosingDoesNotCountAsHavingStagedFiles() async {
             let store = store(defaults: UploadDefaults(folderPath: TestFolder.photos))
@@ -145,33 +179,7 @@ extension ShareUploadFeatureTests {
             let calls = Calls()
             let passes = LockIsolated(0)
             let failed = [ItemFailure(index: 2, name: "c.heic", cause: .other)]
-            let store = TestStore(initialState: ShareUploadFeature.State()) {
-                ShareUploadFeature()
-            } withDependencies: {
-                $0.sharedItems.count = { 3 }
-                $0.sharedItems.prepare = { _, _, _, _, _ in
-                    let pass = passes.withValue { value -> Int in
-                        value += 1
-                        return value
-                    }
-                    calls.record(ShareExtensionFeatureTestValue.prepareCall)
-                    return pass == 1
-                        ? PreparationReport(stagedCount: 2, failures: failed)
-                        : PreparationReport(stagedCount: 3, failures: [])
-                }
-                $0.sharedItems.start = {
-                    calls.record(ShareExtensionFeatureTestValue.startCall)
-                    return 3
-                }
-                $0.sharedItems.discard = { calls.record(ShareExtensionFeatureTestValue.discardCall) }
-                $0.authClient.loadSession = { .preview }
-                $0.authClient.listSessions = { [.preview] }
-                $0.authClient.me = { _ in Self.user }
-                $0
-                    .uploadDefaults =
-                    .inMemory([SessionCredentials.preview.accountID: UploadDefaults(folderPath: TestFolder.photos)])
-                $0.continuousClock = TestClock()
-            }
+            let store = succeedingSecondPassStore(calls: calls, passes: passes, failed: failed)
             await becomeReady(store, folder: TestFolder.photos)
             await store.send(.uploadTapped) {
                 $0.phase = .preparing
@@ -304,51 +312,6 @@ extension ShareUploadFeatureTests {
                 ShareExtensionFeatureTestValue.prepareCall,
                 ShareExtensionFeatureTestValue.discardCall,
             ])
-        }
-
-        @Test
-        func progressOnlyMovesForward() async {
-            var state = ShareUploadFeature.State()
-            state.phase = .preparing
-            state.preparingTotal = 4
-            let store = TestStore(initialState: state) { ShareUploadFeature() }
-
-            await store.send(.progressed(PreparationProgress(completed: 2, fraction: 0.5))) {
-                $0.progress = PreparationProgress(completed: 2, fraction: 0.5)
-            }
-            await store.send(.progressed(PreparationProgress(completed: 1, fraction: 0.9)))
-            #expect(
-                store.state.progress == PreparationProgress(completed: 2, fraction: 0.5),
-                "a late older update never rewinds"
-            )
-            #expect(store.state.preparationFraction == 0.625)
-            await store.send(.progressed(PreparationProgress(completed: 4, fraction: 0))) {
-                $0.progress = PreparationProgress(completed: 4, fraction: 0)
-            }
-            #expect(store.state.preparationFraction == 1)
-        }
-
-        @Test
-        func theFractionHandlesAnEmptyPass() {
-            var state = ShareUploadFeature.State()
-            #expect(state.preparationFraction == 0)
-            state.preparingTotal = 2
-            state.progress = PreparationProgress(completed: 5, fraction: 1)
-            #expect(state.preparationFraction == 1, "never above full")
-        }
-
-        @Test
-        func theStepShownIsTheItemBeingReadAndNeverPastTheTotal() {
-            var state = ShareUploadFeature.State()
-            state.preparingTotal = 3
-            #expect(state.preparingStep == 1)
-            state.progress = PreparationProgress(completed: 1)
-            #expect(state.preparingStep == 2)
-            state.progress = PreparationProgress(completed: 3)
-            #expect(state.preparingStep == 3, "the last item stays at 3 of 3")
-            state.preparingTotal = 0
-            state.progress = PreparationProgress()
-            #expect(state.preparingStep == 0)
         }
     }
 }

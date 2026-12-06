@@ -266,28 +266,7 @@ extension FilesClientLiveTests {
             ]
             for (name, operation) in cases {
                 resetStubs()
-                StubURLProtocol.methodStubs[FilesClientTestValue.postEditor] = try editorStub(
-                    statusCode: 200,
-                    etag: #"W/"v1""#,
-                    fixture: .editorContentHi
-                )
-                StubURLProtocol.methodStubs["POST /api/files/rename"] = try editorStub(
-                    statusCode: 200,
-                    fixture: .itemMutationRenameMTxt
-                )
-                StubURLProtocol.methodStubs["POST /api/files/move"] = try editorStub(
-                    statusCode: 200,
-                    fixture: .itemMutationTransferToOther
-                )
-                StubURLProtocol.methodStubs["DELETE /api/files"] = try editorStub(
-                    statusCode: 200,
-                    fixture: .commonEmptyObject
-                )
-                StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(statusCode: 304)
-                StubURLProtocol.methodStubs[FilesClientTestValue.putEditor] = try editorStub(
-                    statusCode: 200,
-                    fixture: .commonSuccessTrue
-                )
+                try stubRenameMoveDeleteRoutes()
                 let client = makeClient()
                 _ = try await client.fetchTextContent(serverURL, item.id)
 
@@ -300,6 +279,31 @@ extension FilesClientLiveTests {
                 )
             }
             resetStubs()
+        }
+
+        private func stubRenameMoveDeleteRoutes() throws {
+            StubURLProtocol.methodStubs[FilesClientTestValue.postEditor] = try editorStub(
+                statusCode: 200,
+                etag: #"W/"v1""#,
+                fixture: .editorContentHi
+            )
+            StubURLProtocol.methodStubs["POST /api/files/rename"] = try editorStub(
+                statusCode: 200,
+                fixture: .itemMutationRenameMTxt
+            )
+            StubURLProtocol.methodStubs["POST /api/files/move"] = try editorStub(
+                statusCode: 200,
+                fixture: .itemMutationTransferToOther
+            )
+            StubURLProtocol.methodStubs["DELETE /api/files"] = try editorStub(
+                statusCode: 200,
+                fixture: .commonEmptyObject
+            )
+            StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(statusCode: 304)
+            StubURLProtocol.methodStubs[FilesClientTestValue.putEditor] = try editorStub(
+                statusCode: 200,
+                fixture: .commonSuccessTrue
+            )
         }
 
         @Test

@@ -103,6 +103,12 @@ public struct ClientCertificateFeature {
         public var canInstall: Bool {
             pendingFile != nil && !isImporting
         }
+
+        mutating func clearPending() {
+            pendingFile = nil
+            passphrase = ""
+            importPhase = .idle
+        }
     }
 
     public enum Action: Equatable, Sendable {
@@ -177,9 +183,8 @@ public struct ClientCertificateFeature {
                     state.importPhase = .failed(.unreadable)
                     return .none
                 }
+                state.clearPending()
                 state.pendingFile = file
-                state.passphrase = ""
-                state.importPhase = .idle
                 return .none
 
             case let .passphraseChanged(passphrase):
@@ -193,9 +198,7 @@ public struct ClientCertificateFeature {
                 // An import in flight finishes in the keychain whatever happens here, so the sheet
                 // waits for it rather than pretending it was abandoned.
                 guard !state.isImporting else { return .none }
-                state.pendingFile = nil
-                state.passphrase = ""
-                state.importPhase = .idle
+                state.clearPending()
                 return .cancel(id: CancelID.install)
 
             case .installTapped:
@@ -217,9 +220,7 @@ public struct ClientCertificateFeature {
 
             case let .installResponse(.success(summary)):
                 state.status = .installed(summary)
-                state.pendingFile = nil
-                state.passphrase = ""
-                state.importPhase = .idle
+                state.clearPending()
                 return .send(.delegate(.installed(summary)))
 
             case let .installResponse(.failure(error)):

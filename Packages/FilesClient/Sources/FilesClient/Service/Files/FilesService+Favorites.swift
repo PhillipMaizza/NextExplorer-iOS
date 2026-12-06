@@ -11,9 +11,7 @@ extension FilesService {
 
     func addFavorite(serverURL: URL, path: String) async throws -> Favorite {
         let url = serverURL.appendingPathComponent(APIPath.favorites)
-        var request = Self.makeRequest(url: url, method: .post)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(FavoritePathBody(path: path))
+        let request = try Self.jsonRequest(url: url, method: .post, body: FavoritePathBody(path: path))
         return try await send(request, decoding: Favorite.self)
     }
 
@@ -27,9 +25,11 @@ extension FilesService {
         color: String?
     ) async throws -> Favorite {
         let url = serverURL.appendingPathComponent(APIPath.favorites).appendingPathComponent(id)
-        var request = Self.makeRequest(url: url, method: .patch)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(UpdateFavoriteBody(label: label, icon: icon, color: color))
+        let request = try Self.jsonRequest(
+            url: url,
+            method: .patch,
+            body: UpdateFavoriteBody(label: label, icon: icon, color: color)
+        )
         return try await sendReportingMessage(request, decoding: Favorite.self)
     }
 
@@ -37,18 +37,13 @@ extension FilesService {
     /// full list in the new order.
     func reorderFavorites(serverURL: URL, orderedIDs: [String]) async throws -> [Favorite] {
         let url = serverURL.appendingPathComponent(APIPath.favoritesReorder)
-        var request = Self.makeRequest(url: url, method: .patch)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(ReorderFavoritesBody(order: orderedIDs))
+        let request = try Self.jsonRequest(url: url, method: .patch, body: ReorderFavoritesBody(order: orderedIDs))
         return try await sendReportingMessage(request, decoding: [Favorite].self)
     }
 
     func removeFavorite(serverURL: URL, path: String) async throws {
         let url = serverURL.appendingPathComponent(APIPath.favorites)
-        var request = Self.makeRequest(url: url, method: .delete)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(FavoritePathBody(path: path))
-        let (_, response) = try await performSend(request)
-        try Self.validate(response)
+        let request = try Self.jsonRequest(url: url, method: .delete, body: FavoritePathBody(path: path))
+        try await sendDiscarding(request)
     }
 }

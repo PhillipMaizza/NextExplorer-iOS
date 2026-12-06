@@ -61,7 +61,7 @@ struct LoginStepMark: View {
                 .scaledToFit()
                 .bold()
                 .frame(width: Constants.checkSize, height: Constants.checkSize)
-                .foregroundStyle(Color.accentText)
+                .foregroundStyle(Color.onAccent)
         case .current, .upcoming:
             Text(step.rawValue.formatted())
                 .type(.caption(.bold))

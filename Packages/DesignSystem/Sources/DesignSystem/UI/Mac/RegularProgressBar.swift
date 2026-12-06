@@ -2,7 +2,6 @@ import SwiftUI
 
 public struct RegularProgressBar: View {
     private enum Metrics {
-        static let height: CGFloat = .size6
         static let segmentFraction: CGFloat = 0.35
         static let loopDuration: Double = 1.1
     }
@@ -26,7 +25,7 @@ public struct RegularProgressBar: View {
                 .overlay(alignment: .leading) { fill(width: proxy.size.width) }
                 .clipShape(Capsule())
         }
-        .frame(height: Metrics.height)
+        .frame(height: .size6)
         .onChange(of: value == nil, initial: true) { _, isIndeterminate in
             isSliding = isIndeterminate && !reduceMotion
         }

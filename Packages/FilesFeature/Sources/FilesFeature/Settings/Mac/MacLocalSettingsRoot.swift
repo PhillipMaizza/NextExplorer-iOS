@@ -284,7 +284,7 @@
         static let lockedPreview = AccountSummary(
             id: "a",
             username: User.preview.username,
-            serverURL: URL(string: "https://files.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: ServerSettingsPreview.serverURL,
             isActive: false,
             requireSignIn: RequireSignIn(),
             isLocked: true
