@@ -17,53 +17,53 @@ struct SettingsPaneBody: View {
     var body: some View {
         switch category {
         case .accounts:
-            MacAccountsSettingsTab(store: store)
+            RegularAccountsSettingsTab(store: store)
         case .appearance:
-            MacAppearanceSettingsTab()
+            RegularAppearanceSettingsTab()
         case .files:
-            MacFilesSettingsTab(store: store)
+            RegularFilesSettingsTab(store: store)
         case .folders:
-            MacFoldersSettingsTab(store: store)
+            RegularFoldersSettingsTab(store: store)
         case .storage:
-            MacStorageSettingsTab(store: store)
+            RegularStorageSettingsTab(store: store)
         case .apiTokens:
             if let tokensStore = store.scope(state: \.apiTokens, action: \.apiTokens.presented) {
-                MacAPITokensPane(store: tokensStore)
+                RegularAPITokensPane(store: tokensStore)
             } else {
                 Color.clear.onAppear { store.send(.apiTokensButtonTapped) }
             }
         case .server:
             if let detailStore = store.scope(state: \.serverDetails, action: \.serverDetails.presented) {
-                MacServerSettingsPane(store: detailStore)
+                RegularServerSettingsPane(store: detailStore)
             } else {
                 Color.clear.onAppear { store.send(.serverDetailsButtonTapped) }
             }
         case .users:
             if let detailStore = store.scope(state: \.userManagement, action: \.userManagement.presented) {
-                MacUsersSettingsPane(store: detailStore)
+                RegularUsersSettingsPane(store: detailStore)
             } else {
                 Color.clear.onAppear { store.send(.userManagementButtonTapped) }
             }
         case .thumbnails:
             if let detailStore = store.scope(state: \.thumbnailSettings, action: \.thumbnailSettings.presented) {
-                MacThumbnailSettingsPane(store: detailStore)
+                RegularThumbnailSettingsPane(store: detailStore)
             } else {
                 Color.clear.onAppear { store.send(.thumbnailSettingsButtonTapped) }
             }
         case .about:
-            MacSettingsInfoPane(
+            RegularSettingsInfoPane(
                 onTip: { store.send(.tipJarButtonTapped) },
                 onLicenses: { onLicenses() }
             )
         case .accessRules:
             if let detailStore = store.scope(state: \.accessRules, action: \.accessRules.presented) {
-                MacAccessRulesPane(store: detailStore)
+                RegularAccessRulesPane(store: detailStore)
             } else {
                 Color.clear.onAppear { store.send(.accessRulesButtonTapped) }
             }
         case .uploads:
             if let detailStore = store.scope(state: \.uploadSettings, action: \.uploadSettings.presented) {
-                MacUploadSettingsPane(store: detailStore)
+                RegularUploadSettingsPane(store: detailStore)
             } else {
                 Color.clear.onAppear { store.send(.uploadSettingsButtonTapped) }
             }
@@ -71,43 +71,43 @@ struct SettingsPaneBody: View {
             if let detailStore = store
                 .scope(state: \.searchIndexSettings, action: \.searchIndexSettings.presented)
             {
-                MacSearchIndexSettingsPane(store: detailStore)
+                RegularSearchIndexSettingsPane(store: detailStore)
             } else {
                 Color.clear.onAppear { store.send(.searchIndexSettingsButtonTapped) }
             }
         case .folderSize:
             if let detailStore = store.scope(state: \.folderSizeSettings, action: \.folderSizeSettings.presented) {
-                MacFolderSizeSettingsPane(store: detailStore)
+                RegularFolderSizeSettingsPane(store: detailStore)
             } else {
                 Color.clear.onAppear { store.send(.folderSizeSettingsButtonTapped) }
             }
         case .ffmpeg:
             if let detailStore = store.scope(state: \.ffmpegSettings, action: \.ffmpegSettings.presented) {
-                MacFFmpegSettingsPane(store: detailStore)
+                RegularFFmpegSettingsPane(store: detailStore)
             } else {
                 Color.clear.onAppear { store.send(.ffmpegSettingsButtonTapped) }
             }
         case .activity:
             if let detailStore = store.scope(state: \.activityLog, action: \.activityLog.presented) {
-                MacActivityLogPane(store: detailStore)
+                RegularActivityLogPane(store: detailStore)
             } else {
                 Color.clear.onAppear { store.send(.activityLogButtonTapped) }
             }
         case .serverTools:
             if let detailStore = store.scope(state: \.serverTools, action: \.serverTools.presented) {
-                MacServerToolsPane(store: detailStore)
+                RegularServerToolsPane(store: detailStore)
             } else {
                 Color.clear.onAppear { store.send(.serverToolsButtonTapped) }
             }
         case .trash:
             if let detailStore = store.scope(state: \.trashSettings, action: \.trashSettings.presented) {
-                MacTrashSettingsPane(store: detailStore)
+                RegularTrashSettingsPane(store: detailStore)
             } else {
                 Color.clear.onAppear { store.send(.trashSettingsButtonTapped) }
             }
         case .versions:
             if let detailStore = store.scope(state: \.versionedFiles, action: \.versionedFiles.presented) {
-                MacVersionedFilesPane(store: detailStore)
+                RegularVersionedFilesPane(store: detailStore)
             } else {
                 Color.clear.onAppear { store.send(.versionedFilesButtonTapped) }
             }

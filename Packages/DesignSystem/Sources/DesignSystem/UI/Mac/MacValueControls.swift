@@ -14,7 +14,7 @@ private enum Constants {
     static let stepperShape = RoundedRectangle(cornerRadius: 9, style: .continuous)
 }
 
-public struct MacSlider: View {
+public struct RegularSlider: View {
     private let label: String
     private let value: Int
     private let range: ClosedRange<Int>
@@ -89,7 +89,7 @@ public struct MacSlider: View {
     }
 }
 
-public struct MacStepper: View {
+public struct RegularStepper: View {
     private let label: String
     private let value: Int
     private let range: ClosedRange<Int>
@@ -205,11 +205,11 @@ public struct MacStepper: View {
     @Previewable @State var size = 400
     VStack(alignment: .leading, spacing: .space24) {
         HStack(spacing: .space12) {
-            MacSlider(label: "Quality", value: quality, range: 1 ... 100, step: 5) { quality = $0 }
+            RegularSlider(label: "Quality", value: quality, range: 1 ... 100, step: 5) { quality = $0 }
             Text(verbatim: "\(quality)")
         }
-        MacStepper(label: "Max Dimension", value: size, range: 64 ... 2048, step: 8) { size = $0 }
-        MacStepper(label: "Max Dimension", value: size, range: 64 ... 2048, step: 8) { size = $0 }
+        RegularStepper(label: "Max Dimension", value: size, range: 64 ... 2048, step: 8) { size = $0 }
+        RegularStepper(label: "Max Dimension", value: size, range: 64 ... 2048, step: 8) { size = $0 }
             .disabled(true)
     }
     .padding(.space24)

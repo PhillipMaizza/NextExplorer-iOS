@@ -1,0 +1,41 @@
+import ComposableArchitecture
+import DesignSystem
+import Localization
+import SwiftUI
+
+/// The active account's "Shared Files" settings in the Mac Accounts pane.
+struct RegularUploadDefaultsSection: View {
+    let store: StoreOf<UploadDefaultsFeature>
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: .space8) {
+            FormGroup(L10n.Settings.uploadDefaultsRow) {
+                FormRow(L10n.Settings.uploadDefaultsFolder) {
+                    PopupMenu(L10n.Settings.uploadDefaultsFolder, valueLabel: store.folderTitle) {
+                        Button(L10n.ShareUpload.folderChoose) { store.send(.chooseFolderTapped) }
+                        if store.hasFolder {
+                            Button(L10n.Settings.uploadDefaultsClear) { store.send(.askEachTimeTapped) }
+                        }
+                    }
+                }
+                RegularSwitchRow(
+                    L10n.Settings.uploadDefaultsWithoutAsking,
+                    isOn: Binding(
+                        get: { store.defaults.shouldUploadWithoutAsking },
+                        set: { store.send(.shouldUploadWithoutAskingChanged($0)) }
+                    )
+                )
+                .disabled(!store.hasFolder)
+            }
+            FormFootnote(L10n.Settings.uploadDefaultsFooter)
+        }
+        .onAppear { store.send(.onAppear) }
+    }
+}
+
+#Preview("Shared files") {
+    FormPage {
+        RegularUploadDefaultsSection(store: .uploadDefaultsPreview(folder: "Photos/Mac", withoutAsking: true))
+    }
+    .previewCanvas(.settingsPane)
+}

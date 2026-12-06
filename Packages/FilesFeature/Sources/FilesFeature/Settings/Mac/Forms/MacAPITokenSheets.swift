@@ -4,7 +4,7 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-struct MacAPITokenCreateSheet: View {
+struct RegularAPITokenCreateSheet: View {
     let store: StoreOf<APITokensFeature>
 
     var body: some View {
@@ -49,7 +49,7 @@ struct MacAPITokenCreateSheet: View {
             }
             if store.isPasswordRequired {
                 FormSheetRow(L10n.ApiTokens.fieldPassword) {
-                    MacSecureField(
+                    RegularSecureField(
                         L10n.ApiTokens.fieldPassword,
                         text: Binding(get: { form?.password ?? "" }, set: { store.send(.passwordChanged($0)) })
                     )
@@ -60,7 +60,7 @@ struct MacAPITokenCreateSheet: View {
     }
 }
 
-struct MacAPITokenRenameSheet: View {
+struct RegularAPITokenRenameSheet: View {
     let store: StoreOf<APITokensFeature>
 
     var body: some View {
@@ -84,7 +84,7 @@ struct MacAPITokenRenameSheet: View {
     }
 }
 
-struct MacAPITokenIssuedSheet: View {
+struct RegularAPITokenIssuedSheet: View {
     let issued: IssuedAPIToken
     let onDone: () -> Void
 
@@ -117,17 +117,17 @@ extension View {
                 store.send(.createCancelled)
             }
         })) {
-            MacAPITokenCreateSheet(store: store)
+            RegularAPITokenCreateSheet(store: store)
         }
         .sheet(isPresented: Binding(get: { store.rename != nil }, set: {
             if !$0 {
                 store.send(.renameCancelled)
             }
         })) {
-            MacAPITokenRenameSheet(store: store)
+            RegularAPITokenRenameSheet(store: store)
         }
         .sheet(item: Binding(get: { store.issued }, set: { _ in })) { issued in
-            MacAPITokenIssuedSheet(issued: issued) { store.send(.issuedDismissed) }
+            RegularAPITokenIssuedSheet(issued: issued) { store.send(.issuedDismissed) }
         }
         .sheet(item: Binding(get: { store.tokenPendingRevoke }, set: { _ in })) { token in
             AlertDialog(
@@ -168,31 +168,31 @@ private enum PreviewFixtures {
 }
 
 #Preview("New token") {
-    MacAPITokenCreateSheet(store: PreviewFixtures.store { $0.createForm = .init(name: "home automation") })
+    RegularAPITokenCreateSheet(store: PreviewFixtures.store { $0.createForm = .init(name: "home automation") })
 }
 
 #Preview("New token, no password") {
-    MacAPITokenCreateSheet(store: PreviewFixtures.store(isPasswordRequired: false) {
+    RegularAPITokenCreateSheet(store: PreviewFixtures.store(isPasswordRequired: false) {
         $0.createForm = .init(name: "home automation")
     })
 }
 
 #Preview("New token, wrong password") {
-    MacAPITokenCreateSheet(store: PreviewFixtures.store {
+    RegularAPITokenCreateSheet(store: PreviewFixtures.store {
         $0.createForm = .init(name: "home automation")
         $0.errorMessage = "That password is not right."
     })
 }
 
 #Preview("Rename") {
-    MacAPITokenRenameSheet(store: PreviewFixtures.store { $0.rename = .init(
+    RegularAPITokenRenameSheet(store: PreviewFixtures.store { $0.rename = .init(
         id: PreviewFixtures.token.id,
         name: PreviewFixtures.token.name
     ) })
 }
 
 #Preview("Secret") {
-    MacAPITokenIssuedSheet(issued: IssuedAPIToken(
+    RegularAPITokenIssuedSheet(issued: IssuedAPIToken(
         token: PreviewFixtures.token,
         secret: "nxt_0123456789abcdef.0123456789abcdef0123456789abcdef"
     )) {}

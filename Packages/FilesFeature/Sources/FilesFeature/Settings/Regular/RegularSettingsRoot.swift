@@ -105,13 +105,13 @@
                 onBack: { goBack(from: category) },
                 onBlocked: { presented = .discardPrompt }
             ) {
-                MacSettingsHeaderTools(store: store, category: category)
+                RegularSettingsHeaderTools(store: store, category: category)
             } content: {
                 SettingsPaneBody(store: store, category: category) { presented = .licenses }
             }
             .navigationDestination(isPresented: $presented.isPresenting(.licenses)) { LicensesView() }
             .navigationDestination(item: $store.scope(state: \.offlineManage, action: \.offlineManage)) { manageStore in
-                MacOfflineManagePane(store: manageStore)
+                RegularOfflineManagePane(store: manageStore)
             }
         }
     }

@@ -1,7 +1,7 @@
 import DesignSystem
 import SwiftUI
 
-struct MacSwitchRow<Label: View>: View {
+struct RegularSwitchRow<Label: View>: View {
     let title: String
     let isOn: Binding<Bool>
     @ViewBuilder let label: () -> Label
@@ -13,19 +13,19 @@ struct MacSwitchRow<Label: View>: View {
     }
 }
 
-extension MacSwitchRow where Label == Text {
+extension RegularSwitchRow where Label == Text {
     init(_ title: String, isOn: Binding<Bool>) {
         self.init(title: title, isOn: isOn) { Text(title) }
     }
 }
 
-extension MacSwitchRow where Label == FormRowTitle {
+extension RegularSwitchRow where Label == FormRowTitle {
     init(_ title: String, help: String, isOn: Binding<Bool>) {
         self.init(title: title, isOn: isOn) { FormRowTitle(title: title, subtitle: help) }
     }
 }
 
-struct MacStepperRow<Label: View>: View {
+struct RegularStepperRow<Label: View>: View {
     let title: String
     let value: Int
     let range: ClosedRange<Int>
@@ -35,18 +35,18 @@ struct MacStepperRow<Label: View>: View {
 
     var body: some View {
         FormRow(label: label) {
-            MacStepper(label: title, value: value, range: range, step: step, onChange: onChange)
+            RegularStepper(label: title, value: value, range: range, step: step, onChange: onChange)
         }
     }
 }
 
-extension MacStepperRow where Label == Text {
+extension RegularStepperRow where Label == Text {
     init(_ title: String, value: Int, range: ClosedRange<Int>, onChange: @escaping (Int) -> Void) {
         self.init(title: title, value: value, range: range, onChange: onChange) { Text(title) }
     }
 }
 
-extension MacStepperRow where Label == FormRowTitle {
+extension RegularStepperRow where Label == FormRowTitle {
     init(
         _ title: String,
         help: String,
@@ -64,11 +64,11 @@ extension MacStepperRow where Label == FormRowTitle {
 #Preview("Setting rows") {
     FormPage {
         FormGroup {
-            MacSwitchRow("Show Hidden Files", isOn: .constant(true))
-            MacSwitchRow("Enable Thumbnails", help: "Generates previews on the server.", isOn: .constant(false))
-            MacStepperRow("Retention (days)", value: 30, range: 1 ... 3650) { _ in }
-            MacStepperRow("Quality", help: "From 1 to 100.", value: 70, range: 1 ... 100, step: 5) { _ in }
-            MacSwitchRow(title: "Send to Trash", isOn: .constant(true)) {
+            RegularSwitchRow("Show Hidden Files", isOn: .constant(true))
+            RegularSwitchRow("Enable Thumbnails", help: "Generates previews on the server.", isOn: .constant(false))
+            RegularStepperRow("Retention (days)", value: 30, range: 1 ... 3650) { _ in }
+            RegularStepperRow("Quality", help: "From 1 to 100.", value: 70, range: 1 ... 100, step: 5) { _ in }
+            RegularSwitchRow(title: "Send to Trash", isOn: .constant(true)) {
                 InfoLabel("Send to Trash", info: "Items expire after the retention.")
             }
         }

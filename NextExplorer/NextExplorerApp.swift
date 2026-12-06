@@ -130,8 +130,8 @@ struct NextExplorerApp: App {
                 // The session comes from the store, so the main window always opens fresh.
                 .restorationBehavior(.disabled)
                 .commands { NextExplorerCommands(store: Self.store) }
-            Window(L10n.Menu.about, id: MacAboutView.windowID) {
-                MacAboutView(onTip: { Self.openTipJar() })
+            Window(L10n.Menu.about, id: RegularAboutView.windowID) {
+                RegularAboutView(onTip: { Self.openTipJar() })
                     .containerBackground(Color.macCard, for: .window)
                     .followsAppLanguage()
                     .appAppearance(appearanceMode)

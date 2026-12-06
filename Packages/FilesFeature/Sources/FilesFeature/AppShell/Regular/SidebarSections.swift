@@ -18,7 +18,7 @@ struct SidebarSections: View {
 
     private var identity: some View {
         #if os(macOS)
-            SidebarIdentity { openWindow(id: MacAboutView.windowID) }
+            SidebarIdentity { openWindow(id: RegularAboutView.windowID) }
                 .selectionDisabled()
                 .listRowSeparator(.hidden)
         #else

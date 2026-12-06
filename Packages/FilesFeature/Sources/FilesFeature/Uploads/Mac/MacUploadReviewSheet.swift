@@ -28,7 +28,7 @@
                 onConfirm: { store.send(.uploadTapped) }
             ) {
                 FormSheetRow(L10n.Uploads.reviewSectionPath) {
-                    MacPathField(
+                    RegularPathField(
                         path: store.hasDestination ? PersonalSpace.trail(store.destination) : nil,
                         placeholder: L10n.Uploads.reviewChooseFolder
                     ) { store.send(.pathTapped) }

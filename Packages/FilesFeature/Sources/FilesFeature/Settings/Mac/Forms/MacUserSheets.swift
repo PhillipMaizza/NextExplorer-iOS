@@ -5,7 +5,7 @@ import Localization
 import SwiftUI
 
 /// Create User as a native sheet: email, optional username, password and the admin switch.
-struct MacCreateUserSheet: View {
+struct RegularCreateUserSheet: View {
     let store: StoreOf<UserManagementFeature>
 
     var body: some View {
@@ -39,7 +39,7 @@ struct MacCreateUserSheet: View {
                 DSFieldError(message: sheet?.usernameError)
             }
             FormSheetRow(L10n.Common.password) {
-                MacSecureField(
+                RegularSecureField(
                     L10n.Common.password,
                     text: field(\.password, UserManagementFeature.Action.createPasswordChanged),
                     prompt: Text(L10n.UserManagement
@@ -49,7 +49,7 @@ struct MacCreateUserSheet: View {
             }
         } below: {
             FormGroup(L10n.UserDetail.sectionRoles) {
-                MacSwitchRow(
+                RegularSwitchRow(
                     L10n.UserManagement.createGrantAdminToggle,
                     help: L10n.UserManagement.createGrantAdminSubtitle,
                     isOn: Binding(
@@ -71,7 +71,7 @@ struct MacCreateUserSheet: View {
 }
 
 /// Set or reset a user's local password as a native sheet.
-struct MacSetPasswordSheet: View {
+struct RegularSetPasswordSheet: View {
     let store: StoreOf<UserManagementFeature>
 
     var body: some View {
@@ -94,7 +94,7 @@ struct MacSetPasswordSheet: View {
             onConfirm: { store.send(.passwordSubmitTapped) }
         ) {
             FormSheetRow(L10n.UserManagement.setPasswordNewField) {
-                MacSecureField(L10n.UserManagement.setPasswordNewField, text: Binding(
+                RegularSecureField(L10n.UserManagement.setPasswordNewField, text: Binding(
                     get: { store.passwordSheet?.password ?? "" },
                     set: { store.send(.passwordFieldChanged($0)) }
                 ), prompt: Text(L10n.UserManagement.setPasswordPlaceholder(CredentialRules.minimumPasswordLength)))
@@ -105,7 +105,7 @@ struct MacSetPasswordSheet: View {
 }
 
 /// The signed in user's own password change, as a native sheet.
-struct MacChangePasswordSheet: View {
+struct RegularChangePasswordSheet: View {
     @Bindable var store: StoreOf<ChangePasswordFeature>
     let onClose: () -> Void
 
@@ -124,7 +124,7 @@ struct MacChangePasswordSheet: View {
         ) {
             if store.mode == .change {
                 FormSheetRow(L10n.ChangePassword.fieldCurrentPassword) {
-                    MacSecureField(
+                    RegularSecureField(
                         L10n.ChangePassword.fieldCurrentPassword,
                         text: $store.currentPassword.sending(\.currentPasswordChanged)
                     )
@@ -132,7 +132,7 @@ struct MacChangePasswordSheet: View {
                 }
             }
             FormSheetRow(L10n.ChangePassword.fieldNewPasswordLabel) {
-                MacSecureField(
+                RegularSecureField(
                     L10n.ChangePassword.fieldNewPasswordLabel,
                     text: $store.newPassword.sending(\.newPasswordChanged),
                     prompt: Text(L10n.ChangePassword.fieldNewPasswordPrompt(CredentialRules.minimumPasswordLength))
@@ -141,7 +141,7 @@ struct MacChangePasswordSheet: View {
                 DSFieldError(message: newPasswordError)
             }
             FormSheetRow(L10n.ChangePassword.fieldConfirmPasswordLabel) {
-                MacSecureField(
+                RegularSecureField(
                     L10n.ChangePassword.fieldConfirmPasswordLabel,
                     text: $store.confirmPassword.sending(\.confirmPasswordChanged),
                     prompt: Text(L10n.ChangePassword.fieldConfirmPassword)
@@ -177,13 +177,13 @@ private func userSheetsState() -> UserManagementFeature.State {
 #Preview("Create user") {
     var state = userSheetsState()
     state.createSheet = UserManagementFeature.CreateUserState()
-    return MacCreateUserSheet(store: Store(initialState: state) { UserManagementFeature() })
+    return RegularCreateUserSheet(store: Store(initialState: state) { UserManagementFeature() })
 }
 
 #Preview("Create user, username taken") {
     var state = userSheetsState()
     state.createSheet = UserManagementFeature.CreateUserState(username: "jamie", takenUsernames: ["jamie"])
-    return MacCreateUserSheet(store: Store(initialState: state) { UserManagementFeature() })
+    return RegularCreateUserSheet(store: Store(initialState: state) { UserManagementFeature() })
 }
 
 #Preview("Create user error") {
@@ -192,7 +192,7 @@ private func userSheetsState() -> UserManagementFeature.State {
     sheet.email = "jane@example.com"
     sheet.errorMessage = "A user with this email already exists."
     state.createSheet = sheet
-    return MacCreateUserSheet(store: Store(initialState: state) { UserManagementFeature() })
+    return RegularCreateUserSheet(store: Store(initialState: state) { UserManagementFeature() })
 }
 
 #Preview("Set password") {
@@ -202,11 +202,11 @@ private func userSheetsState() -> UserManagementFeature.State {
         userLabel: "Jane Doe",
         hasExistingPassword: true
     )
-    return MacSetPasswordSheet(store: Store(initialState: state) { UserManagementFeature() })
+    return RegularSetPasswordSheet(store: Store(initialState: state) { UserManagementFeature() })
 }
 
 #Preview("Change password") {
-    MacChangePasswordSheet(
+    RegularChangePasswordSheet(
         store: Store(initialState: ChangePasswordFeature
             .State(serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")))
         {

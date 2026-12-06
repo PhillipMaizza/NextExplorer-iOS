@@ -83,7 +83,7 @@ struct ShareFormFields<Link: View>: View {
             subtitle: isAvailable ? nil : L10n.CreateShare.passwordAnyoneOnly,
             isOn: isAvailable ? isPasswordOn : .constant(false)
         ) {
-            MacSecureField(L10n.Common.password, text: password, prompt: Text(passwordPrompt))
+            RegularSecureField(L10n.Common.password, text: password, prompt: Text(passwordPrompt))
         }
         .disabled(!isAvailable)
         .opacity(isAvailable ? 1 : .opacityHalf)

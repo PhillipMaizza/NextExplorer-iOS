@@ -47,7 +47,7 @@
             }
             // About NextExplorer opens the app's own About window (credits and links).
             CommandGroup(replacing: .appInfo) {
-                Button(L10n.Menu.about) { openWindow(id: MacAboutView.windowID) }
+                Button(L10n.Menu.about) { openWindow(id: RegularAboutView.windowID) }
                     // Reading the language here rebuilds every menu in a newly chosen one.
                     .id(appLanguage)
             }

@@ -6,7 +6,7 @@ private enum Metrics {
     static let rowSpacing: CGFloat = .space8
 }
 
-struct MacPaneSaveButton: View {
+struct RegularPaneSaveButton: View {
     let title: String
     let isSaving: Bool
     let isEnabled: Bool
@@ -27,9 +27,9 @@ struct MacPaneSaveButton: View {
 
 #Preview("Save button") {
     VStack(alignment: .trailing, spacing: .space16) {
-        MacPaneSaveButton(title: L10n.Common.save, isSaving: false, isEnabled: true) {}
-        MacPaneSaveButton(title: L10n.Common.save, isSaving: false, isEnabled: false) {}
-        MacPaneSaveButton(title: L10n.Common.save, isSaving: true, isEnabled: false) {}
+        RegularPaneSaveButton(title: L10n.Common.save, isSaving: false, isEnabled: true) {}
+        RegularPaneSaveButton(title: L10n.Common.save, isSaving: false, isEnabled: false) {}
+        RegularPaneSaveButton(title: L10n.Common.save, isSaving: true, isEnabled: false) {}
     }
     .padding(.space24)
     .background(Color.macCard)

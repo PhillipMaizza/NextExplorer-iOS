@@ -82,7 +82,7 @@
                     }
                 }
                 if let progress {
-                    MacProgressBar(value: progress, tint: progressTint)
+                    RegularProgressBar(value: progress, tint: progressTint)
                 }
             }
         }
@@ -210,7 +210,7 @@
                         }
                         if case let .running(progress, detail) = row.status {
                             Spacer(minLength: .zero)
-                            MacTransferProgressLabel(timeLeft: detail, fraction: progress)
+                            RegularTransferProgressLabel(timeLeft: detail, fraction: progress)
                         }
                     }
                     if let subtitle = row.subtitle {
@@ -220,7 +220,7 @@
                     }
                     switch row.status {
                     case let .running(progress, _):
-                        MacProgressBar(value: progress, tint: progressTint)
+                        RegularProgressBar(value: progress, tint: progressTint)
                             .padding(.top, .space4)
                     case let .failed(message):
                         DSNote(message, kind: .error)

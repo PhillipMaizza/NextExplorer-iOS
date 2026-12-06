@@ -93,6 +93,7 @@ public struct SettingsFeature {
         public var passwordStatus: PasswordStatus = .unknown
         /// Whether the server allows password sign in, from `GET /api/auth/status`.
         public var localSignInStatus: LocalSignInStatus = .unknown
+        public var pendingSelection: SettingsCategory?
 
         /// A password does nothing on a server that has password sign in off (`AUTH_MODE=oidc`).
         /// Hidden until the server answers, so a row the account cannot use never shows for a moment.
@@ -301,6 +302,7 @@ public struct SettingsFeature {
         /// The Mac Settings window left an admin pane (another category, or the window closed):
         /// it is released so coming back loads it fresh.
         case adminPaneLeft(AdminPane)
+        case pendingSelectionChanged(SettingsCategory?)
         case offlineDownloadButtonTapped
         case offlineSelection(PresentationAction<OfflineSelectionFeature.Action>)
         case offlineManageButtonTapped
@@ -623,6 +625,10 @@ public struct SettingsFeature {
             return .none
 
         case .versionedFiles:
+            return .none
+
+        case let .pendingSelectionChanged(category):
+            state.pendingSelection = category
             return .none
 
         case let .adminPaneLeft(pane):

@@ -296,7 +296,7 @@ struct SettingsView: View {
             }
             .sheet(item: $store.scope(state: \.offlineSelection, action: \.offlineSelection)) { selectionStore in
                 if isRegularLayout {
-                    MacOfflineSelectionSheet(store: selectionStore)
+                    RegularOfflineSelectionSheet(store: selectionStore)
                 } else {
                     OfflineSelectionView(store: selectionStore)
                 }

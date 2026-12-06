@@ -4,7 +4,7 @@
 import Localization
 import SwiftUI
 
-public struct MacSecureField: View {
+public struct RegularSecureField: View {
     private let title: String
     @Binding private var text: String
     private let prompt: Text?
@@ -67,7 +67,7 @@ public struct MacSecureField: View {
 }
 
 #if os(macOS)
-    private struct MacAccentCaret: NSViewRepresentable {
+    private struct RegularAccentCaret: NSViewRepresentable {
         let isFocused: Bool
         let isRevealed: Bool
 
@@ -84,7 +84,7 @@ public struct MacSecureField: View {
     }
 #endif
 
-public struct MacPathField: View {
+public struct RegularPathField: View {
     private let path: String?
     private let placeholder: String
     private let onChoose: () -> Void
@@ -111,7 +111,7 @@ public struct MacPathField: View {
 public extension View {
     func macAccentCaret(isFocused: Bool, isRevealed: Bool) -> some View {
         #if os(macOS)
-            background(MacAccentCaret(isFocused: isFocused, isRevealed: isRevealed))
+            background(RegularAccentCaret(isFocused: isFocused, isRevealed: isRevealed))
         #else
             tint(Color.accent)
         #endif
@@ -126,13 +126,13 @@ public extension View {
         var body: some View {
             Form {
                 LabeledContent(L10n.Common.password) {
-                    MacSecureField(L10n.Common.password, text: $empty)
+                    RegularSecureField(L10n.Common.password, text: $empty)
                 }
                 LabeledContent(L10n.Common.password) {
-                    MacSecureField(L10n.Common.password, text: $filled)
+                    RegularSecureField(L10n.Common.password, text: $filled)
                 }
                 LabeledContent(L10n.Common.password) {
-                    MacSecureField(L10n.Common.password, text: $filled).disabled(true)
+                    RegularSecureField(L10n.Common.password, text: $filled).disabled(true)
                 }
             }
             .formStyle(.columns)
@@ -157,10 +157,10 @@ public extension View {
 #Preview("Path field") {
     Form {
         LabeledContent(L10n.Uploads.reviewSectionPath) {
-            MacPathField(path: nil, placeholder: L10n.Uploads.reviewChooseFolder) {}
+            RegularPathField(path: nil, placeholder: L10n.Uploads.reviewChooseFolder) {}
         }
         LabeledContent(L10n.Uploads.reviewSectionPath) {
-            MacPathField(path: "/Documents/Invoices/2026", placeholder: L10n.Uploads.reviewChooseFolder) {}
+            RegularPathField(path: "/Documents/Invoices/2026", placeholder: L10n.Uploads.reviewChooseFolder) {}
         }
     }
     .formStyle(.columns)

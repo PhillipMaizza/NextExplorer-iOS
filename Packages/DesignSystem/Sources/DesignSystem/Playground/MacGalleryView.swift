@@ -154,14 +154,14 @@
                     Text(L10n.Common.off).tag(1)
                 }
                 LabeledContent(L10n.Common.password) {
-                    MacSecureField(L10n.Common.password, text: $secret)
+                    RegularSecureField(L10n.Common.password, text: $secret)
                 }
                 LabeledContent(L10n.Uploads.reviewSectionPath) {
-                    MacPathField(path: nil, placeholder: L10n.Uploads.reviewChooseFolder) {}
+                    RegularPathField(path: nil, placeholder: L10n.Uploads.reviewChooseFolder) {}
                 }
                 LabeledContent(L10n.Common.password) {
                     VStack(alignment: .leading, spacing: .space4) {
-                        MacSecureField(L10n.Common.password, text: $short)
+                        RegularSecureField(L10n.Common.password, text: $short)
                         DSFieldError(message: "Use at least 8 characters.")
                     }
                 }
@@ -292,9 +292,9 @@
 
         var body: some View {
             DSNotificationCard(message: .success("Saved to Documents"), onAction: {}, onClose: {})
-            MacTransferStatus(fileName: "brief-v2.pdf", timeLeft: "12s left", fraction: Constants.sampleProgress)
-            MacSlider(label: "Quality", value: quality, range: 1 ... 100, step: 5) { quality = $0 }
-            MacStepper(label: "Max Dimension", value: dimension, range: 64 ... 2048, step: 8) { dimension = $0 }
+            RegularTransferStatus(fileName: "brief-v2.pdf", timeLeft: "12s left", fraction: Constants.sampleProgress)
+            RegularSlider(label: "Quality", value: quality, range: 1 ... 100, step: 5) { quality = $0 }
+            RegularStepper(label: "Max Dimension", value: dimension, range: 64 ... 2048, step: 8) { dimension = $0 }
         }
     }
 

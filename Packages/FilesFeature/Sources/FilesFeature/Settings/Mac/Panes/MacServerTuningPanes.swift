@@ -10,11 +10,11 @@ private enum Metrics {
     static let modeRowHeight: CGFloat = .size64
 }
 
-struct MacUploadSettingsPane: View {
+struct RegularUploadSettingsPane: View {
     @Bindable var store: StoreOf<UploadSettingsFeature>
 
     var body: some View {
-        MacAdminPane(
+        RegularAdminPane(
             isUnavailable: store.isUnavailable,
             unavailableMessage: L10n.UploadSettings.unavailable,
             failureMessage: store.phase.errorMessage,
@@ -22,7 +22,7 @@ struct MacUploadSettingsPane: View {
             onAppear: { store.send(.onAppear) }
         ) {
             FormGroup {
-                MacSwitchRow(
+                RegularSwitchRow(
                     L10n.UploadSettings.chunkedEnable,
                     help: L10n.UploadSettings.chunkedEnableHelp,
                     isOn: $store.draft.isChunkedEnabled.sending(\.chunkedChanged)
@@ -44,7 +44,7 @@ struct MacUploadSettingsPane: View {
                     }
                 }
                 .disabled(!store.draft.isChunkedEnabled)
-                MacSwitchRow(
+                RegularSwitchRow(
                     L10n.UploadSettings.autoFallback,
                     help: L10n.UploadSettings.autoFallbackHelp,
                     isOn: $store.draft.isChunkedAutoFallback.sending(\.autoFallbackChanged)
@@ -58,11 +58,11 @@ struct MacUploadSettingsPane: View {
     }
 }
 
-struct MacFFmpegSettingsPane: View {
+struct RegularFFmpegSettingsPane: View {
     @Bindable var store: StoreOf<FFmpegSettingsFeature>
 
     var body: some View {
-        MacAdminPane(
+        RegularAdminPane(
             isUnavailable: store.isUnavailable,
             unavailableMessage: L10n.FfmpegSettings.unavailable,
             failureMessage: store.phase.errorMessage,
@@ -104,11 +104,11 @@ struct MacFFmpegSettingsPane: View {
     }
 }
 
-struct MacSearchIndexSettingsPane: View {
+struct RegularSearchIndexSettingsPane: View {
     @Bindable var store: StoreOf<SearchIndexSettingsFeature>
 
     var body: some View {
-        MacAdminPane(
+        RegularAdminPane(
             isUnavailable: store.isUnavailable,
             unavailableMessage: L10n.SearchIndexSettings.unavailable,
             failureMessage: store.phase.errorMessage,
@@ -117,7 +117,7 @@ struct MacSearchIndexSettingsPane: View {
         ) {
             VStack(alignment: .leading, spacing: .space8) {
                 FormGroup {
-                    MacSwitchRow(
+                    RegularSwitchRow(
                         L10n.SearchIndexSettings.running,
                         help: L10n.SearchIndexSettings.runningHelp,
                         isOn: Binding(get: { store.isEnabled }, set: { store.send(.choiceChanged($0)) })
@@ -128,7 +128,7 @@ struct MacSearchIndexSettingsPane: View {
                     FormFootnote(L10n.SearchIndexSettings.locked(lockedBy))
                 }
             }
-            MacExcludedPathsGroups(
+            RegularExcludedPathsGroups(
                 environmentTitle: L10n.SearchIndexSettings.environment,
                 additionalTitle: L10n.SearchIndexSettings.additional,
                 emptyTitle: L10n.SearchIndexSettings.none,
@@ -151,7 +151,7 @@ struct MacSearchIndexSettingsPane: View {
     }
 }
 
-struct MacFolderSizeSettingsPane: View {
+struct RegularFolderSizeSettingsPane: View {
     @Bindable var store: StoreOf<FolderSizeSettingsFeature>
 
     private var modeTitle: some View {
@@ -183,7 +183,7 @@ struct MacFolderSizeSettingsPane: View {
     }
 
     var body: some View {
-        MacAdminPane(
+        RegularAdminPane(
             isUnavailable: store.isUnavailable,
             unavailableMessage: L10n.FolderSizeSettings.unavailable,
             failureMessage: store.phase.errorMessage,
@@ -198,7 +198,7 @@ struct MacFolderSizeSettingsPane: View {
                     FormFootnote(L10n.FolderSizeSettings.locked(lockedBy))
                 }
             }
-            MacExcludedPathsGroups(
+            RegularExcludedPathsGroups(
                 environmentTitle: L10n.FolderSizeSettings.environment,
                 additionalTitle: L10n.FolderSizeSettings.additional,
                 emptyTitle: L10n.FolderSizeSettings.none,
@@ -227,7 +227,7 @@ struct MacFolderSizeSettingsPane: View {
     state.loaded = uploads
     state.draft = uploads
     state.phase = .loaded
-    return MacUploadSettingsPane(store: Store(initialState: state) { UploadSettingsFeature() } withDependencies: {
+    return RegularUploadSettingsPane(store: Store(initialState: state) { UploadSettingsFeature() } withDependencies: {
         $0.filesClient.fetchSystemSettings = { _ in SystemSettings(uploads: uploads) }
     })
 }
@@ -235,19 +235,19 @@ struct MacFolderSizeSettingsPane: View {
 #Preview("Uploads loading") {
     var state = UploadSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
     state.phase = .loading
-    return MacUploadSettingsPane(store: Store(initialState: state) { EmptyReducer() })
+    return RegularUploadSettingsPane(store: Store(initialState: state) { EmptyReducer() })
 }
 
 #Preview("Uploads failed") {
     var state = UploadSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
     state.phase = .failed(L10n.Common.retry)
-    return MacUploadSettingsPane(store: Store(initialState: state) { EmptyReducer() })
+    return RegularUploadSettingsPane(store: Store(initialState: state) { EmptyReducer() })
 }
 
 #Preview("Uploads unavailable") {
     var state = UploadSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
     state.isUnavailable = true
-    return MacUploadSettingsPane(store: Store(initialState: state) { EmptyReducer() })
+    return RegularUploadSettingsPane(store: Store(initialState: state) { EmptyReducer() })
 }
 
 #Preview("FFmpeg") {
@@ -256,7 +256,7 @@ struct MacFolderSizeSettingsPane: View {
     state.loaded = ffmpeg
     state.draft = ffmpeg
     state.phase = .loaded
-    return MacFFmpegSettingsPane(store: Store(initialState: state) { FFmpegSettingsFeature() } withDependencies: {
+    return RegularFFmpegSettingsPane(store: Store(initialState: state) { FFmpegSettingsFeature() } withDependencies: {
         $0.filesClient.fetchSystemSettings = { _ in SystemSettings(ffmpeg: ffmpeg) }
     })
 }
@@ -270,7 +270,7 @@ struct MacFolderSizeSettingsPane: View {
     state.loaded = value
     state.draftPaths = value.excluded.paths
     state.phase = .loaded
-    return MacSearchIndexSettingsPane(store: Store(initialState: state) {
+    return RegularSearchIndexSettingsPane(store: Store(initialState: state) {
         SearchIndexSettingsFeature()
     } withDependencies: {
         $0.filesClient.fetchSystemSettings = { _ in SystemSettings(searchIndex: value) }
@@ -284,7 +284,7 @@ struct MacFolderSizeSettingsPane: View {
     state.draftPaths = value.excluded.paths
     state.newPath = "../Backups"
     state.phase = .loaded
-    return MacSearchIndexSettingsPane(store: Store(initialState: state) {
+    return RegularSearchIndexSettingsPane(store: Store(initialState: state) {
         SearchIndexSettingsFeature()
     } withDependencies: {
         $0.filesClient.fetchSystemSettings = { _ in SystemSettings(searchIndex: value) }
@@ -300,7 +300,7 @@ struct MacFolderSizeSettingsPane: View {
     state.loaded = value
     state.draftPaths = value.excluded.paths
     state.phase = .loaded
-    return MacFolderSizeSettingsPane(store: Store(initialState: state) {
+    return RegularFolderSizeSettingsPane(store: Store(initialState: state) {
         FolderSizeSettingsFeature()
     } withDependencies: {
         $0.filesClient.fetchSystemSettings = { _ in SystemSettings(folderSize: value) }

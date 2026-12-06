@@ -252,7 +252,7 @@ struct FileInspector<More: View>: View {
             VStack(alignment: .leading, spacing: .space8) {
                 InspectorSectionHeader(title: L10n.FileInfo.sectionServerDisk)
                 VStack(alignment: .leading, spacing: .space8) {
-                    MacProgressBar(value: usage.fraction)
+                    RegularProgressBar(value: usage.fraction)
                     Text(L10n.FileInfo.diskFreeOf(Self.bytes(usage.free), Self.bytes(usage.capacity)))
                         .type(.body3(.regular), style: .secondary)
                 }

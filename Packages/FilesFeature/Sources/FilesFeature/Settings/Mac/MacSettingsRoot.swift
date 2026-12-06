@@ -36,7 +36,6 @@
         @AppStorage(AppStorageKeys.macSettingsPane) private var selection: SettingsCategory = .appearance
         @State private var isShowingLicenses = false
         @State private var ownerAccountID: String?
-        @State private var pendingSelection: SettingsCategory?
 
         private var visibleSelection: SettingsCategory {
             store.user.isAdmin || !SettingsCategory.admin.contains(selection) ? selection : .appearance
@@ -63,7 +62,7 @@
                     ) {
                         SettingsPaneBody(store: store, category: visibleSelection) { isShowingLicenses = true }
                     } tools: {
-                        MacSettingsHeaderTools(store: store, category: visibleSelection)
+                        RegularSettingsHeaderTools(store: store, category: visibleSelection)
                     }
                     .navigationTitle(visibleSelection.title)
                     .toolbar(removing: .title)
@@ -71,7 +70,7 @@
                         state: \.offlineManage,
                         action: \.offlineManage
                     )) { manageStore in
-                        MacOfflineManagePane(store: manageStore)
+                        RegularOfflineManagePane(store: manageStore)
                     }
                 }
                 .id(visibleSelection)
@@ -88,18 +87,18 @@
             .macLicensesSheet(isPresented: $isShowingLicenses)
             .alert(
                 L10n.EditShare.discardTitle,
-                isPresented: Binding(get: { pendingSelection != nil }, set: {
+                isPresented: Binding(get: { store.pendingSelection != nil }, set: {
                     if !$0 {
-                        pendingSelection = nil
+                        store.send(.pendingSelectionChanged(nil))
                     }
                 }),
-                presenting: pendingSelection
+                presenting: store.pendingSelection
             ) { category in
                 Button(L10n.EditShare.discard, role: .destructive) {
-                    pendingSelection = nil
+                    store.send(.pendingSelectionChanged(nil))
                     selection = category
                 }
-                Button(L10n.EditShare.keepEditing, role: .cancel) { pendingSelection = nil }
+                Button(L10n.EditShare.keepEditing, role: .cancel) { store.send(.pendingSelectionChanged(nil)) }
             } message: { _ in
                 Text(L10n.TextPreview.unsavedMessage)
             }
@@ -116,7 +115,7 @@
         private func select(_ category: SettingsCategory) {
             guard category != visibleSelection else { return }
             if let pane = visibleSelection.adminPane, store.state.hasUnsavedChanges(in: pane) {
-                pendingSelection = category
+                store.send(.pendingSelectionChanged(category))
             } else {
                 selection = category
             }

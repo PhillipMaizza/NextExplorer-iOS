@@ -60,7 +60,7 @@
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     if let transfer = message.transfer, transfer.phase == .running {
-                        MacTransferStatus(
+                        RegularTransferStatus(
                             fileName: transfer.fileName,
                             timeLeft: transfer.timeLeft,
                             fraction: transfer.fraction,

@@ -54,7 +54,7 @@ public struct FormSheetFields<Content: View>: View {
         onCancel: {},
         onConfirm: {}
     ) {
-        FormSheetRow("Current Password") { MacSecureField("Current Password", text: .constant("")) }
-        FormSheetRow("New Password") { MacSecureField("New Password", text: .constant("hunter22")) }
+        FormSheetRow("Current Password") { RegularSecureField("Current Password", text: .constant("")) }
+        FormSheetRow("New Password") { RegularSecureField("New Password", text: .constant("hunter22")) }
     }
 }

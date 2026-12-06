@@ -78,10 +78,10 @@ struct AccountConfirmations: ViewModifier {
     func body(content: Content) -> some View {
         content
             .sheet(item: twoFactorSheet) { twoFactorStore in
-                MacTwoFactorSheet(store: twoFactorStore) { store.send(.twoFactor(.dismiss)) }
+                RegularTwoFactorSheet(store: twoFactorStore) { store.send(.twoFactor(.dismiss)) }
             }
             .sheet(item: changePasswordSheet) { passwordStore in
-                MacChangePasswordSheet(store: passwordStore) { store.send(.changePassword(.dismiss)) }
+                RegularChangePasswordSheet(store: passwordStore) { store.send(.changePassword(.dismiss)) }
             }
             .dsAlert(isPresented: Binding(get: { shouldShowPrompts && store.isConfirmingSignOut }, set: { _ in })) {
                 DSAlertSheet(

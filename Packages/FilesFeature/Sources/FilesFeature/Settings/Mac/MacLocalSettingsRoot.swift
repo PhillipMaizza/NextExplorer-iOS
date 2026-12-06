@@ -119,7 +119,7 @@
                     )
                 }
             case .appearance:
-                MacAppearanceSettingsTab {
+                RegularAppearanceSettingsTab {
                     if let lockedAccount {
                         DSNote(
                             L10n.LockedSettings.note(lockedAccount.displayName),
@@ -130,11 +130,11 @@
                     }
                 }
             case .files:
-                MacFilesSettingsTab(showHiddenFiles: nil, isOfficeEditorAvailable: false)
+                RegularFilesSettingsTab(showHiddenFiles: nil, isOfficeEditorAvailable: false)
             case .folders:
-                MacFoldersSettingsTab()
+                RegularFoldersSettingsTab()
             case .about:
-                MacSettingsInfoPane(onTip: onTip) { isShowingLicenses = true }
+                RegularSettingsInfoPane(onTip: onTip) { isShowingLicenses = true }
             }
         }
     }
@@ -190,8 +190,8 @@
                             DSChip(text: L10n.Lock.status, tone: .amber)
                         }
                         if let policy = account.requireSignIn {
-                            MacValueRow(L10n.RequireSignIn.sectionLock, policy.lockAfter.title)
-                            MacValueRow(
+                            RegularValueRow(L10n.RequireSignIn.sectionLock, policy.lockAfter.title)
+                            RegularValueRow(
                                 L10n.RequireSignIn.keepOfflineFiles,
                                 policy.shouldKeepOfflineFiles ? L10n.Common.on : L10n.Common.off
                             )
