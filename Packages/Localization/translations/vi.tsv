@@ -1482,3 +1482,4 @@ macSettings.addAccountOnHeader	Thêm tài khoản trên
 macSettings.anotherServer	Máy chủ khác
 macSettings.anotherServerDetail	Nhập địa chỉ máy chủ
 login.errorAccountAlreadyAdded	Bạn đã đăng nhập với tên %@. Hãy chuyển sang tài khoản đó.
+common.saveFailed	Không thể lưu. Hãy thử lại.

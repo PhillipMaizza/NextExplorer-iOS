@@ -1482,3 +1482,4 @@ macSettings.addAccountOnHeader	เพิ่มบัญชีบน
 macSettings.anotherServer	เซิร์ฟเวอร์อื่น
 macSettings.anotherServerDetail	ป้อนที่อยู่เซิร์ฟเวอร์
 login.errorAccountAlreadyAdded	คุณลงชื่อเข้าใช้เป็น %@ อยู่แล้ว สลับไปที่บัญชีนั้นแทน
+common.saveFailed	บันทึกไม่ได้ ลองอีกครั้ง

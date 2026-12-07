@@ -1550,3 +1550,4 @@ macSettings.addAccountOnHeader	新增帳號至
 macSettings.anotherServer	其他伺服器
 macSettings.anotherServerDetail	輸入伺服器位址
 login.errorAccountAlreadyAdded	你已以 %@ 的身分登入。請改為切換至該帳號。
+common.saveFailed	無法儲存。請再試一次。

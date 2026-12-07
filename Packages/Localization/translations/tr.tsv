@@ -1520,3 +1520,4 @@ macSettings.addAccountOnHeader	Şurada hesap ekle
 macSettings.anotherServer	Başka Sunucu
 macSettings.anotherServerDetail	Sunucu adresi girin
 login.errorAccountAlreadyAdded	Zaten %@ olarak oturum açtınız. Bunun yerine o hesaba geçin.
+common.saveFailed	Kaydedilemedi. Tekrar dene.

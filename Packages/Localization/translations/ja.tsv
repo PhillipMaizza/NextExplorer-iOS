@@ -1550,3 +1550,4 @@ macSettings.addAccountOnHeader	アカウントを追加するサーバ
 macSettings.anotherServer	ほかのサーバ
 macSettings.anotherServerDetail	サーバのアドレスを入力
 login.errorAccountAlreadyAdded	すでに %@ としてサインインしています。そのアカウントに切り替えてください。
+common.saveFailed	保存できませんでした。もう一度お試しください。

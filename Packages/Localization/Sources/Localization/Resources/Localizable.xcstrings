@@ -63029,175 +63029,175 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "تعذّر الحفظ. حاول مرة أخرى."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Nepodařilo se uložit. Zkuste to znovu."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Kunne ikke gemme. Prøv igen."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Speichern fehlgeschlagen. Versuche es erneut."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Δεν ήταν δυνατή η αποθήκευση. Δοκιμάστε ξανά."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "No se pudo guardar. Inténtalo de nuevo."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Tallennus epäonnistui. Yritä uudelleen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Impossible d’enregistrer. Réessayez."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "השמירה נכשלה. נסו שוב."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "सहेजा नहीं जा सका। फिर से कोशिश करें।"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Nem sikerült menteni. Próbáld újra."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Tidak dapat menyimpan. Coba lagi."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Impossibile salvare. Riprova."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "保存できませんでした。もう一度お試しください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "저장할 수 없습니다. 다시 시도해 주세요."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Kunne ikke lagre. Prøv igjen."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Opslaan is mislukt. Probeer het opnieuw."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Nie udało się zapisać. Spróbuj ponownie."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Não foi possível guardar. Tente novamente."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Não foi possível salvar. Tente novamente."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Nu s-a putut salva. Încearcă din nou."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Не удалось сохранить. Попробуйте ещё раз."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Det gick inte att spara. Försök igen."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "บันทึกไม่ได้ ลองอีกครั้ง"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Kaydedilemedi. Tekrar dene."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Не вдалося зберегти. Спробуйте ще раз."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "Không thể lưu. Hãy thử lại."
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "无法存储。请重试。"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't save. Try again."
+            "value": "無法儲存。請再試一次。"
           }
         }
       }

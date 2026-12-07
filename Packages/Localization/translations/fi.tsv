@@ -1520,3 +1520,4 @@ macSettings.addAccountOnHeader	Lisää tili palvelimelle
 macSettings.anotherServer	Muu palvelin
 macSettings.anotherServerDetail	Anna palvelimen osoite
 login.errorAccountAlreadyAdded	Olet jo kirjautunut tilillä %@. Vaihda siihen tiliin.
+common.saveFailed	Tallennus epäonnistui. Yritä uudelleen.

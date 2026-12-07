@@ -1520,3 +1520,4 @@ macSettings.addAccountOnHeader	Tilføj en konto på
 macSettings.anotherServer	En anden server
 macSettings.anotherServerDetail	Indtast en serveradresse
 login.errorAccountAlreadyAdded	Du er allerede logget ind som %@. Skift til den konto i stedet.
+common.saveFailed	Kunne ikke gemme. Prøv igen.

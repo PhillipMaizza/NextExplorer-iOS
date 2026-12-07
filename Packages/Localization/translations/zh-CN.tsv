@@ -1550,3 +1550,4 @@ macSettings.addAccountOnHeader	添加账户到
 macSettings.anotherServer	其他服务器
 macSettings.anotherServerDetail	输入服务器地址
 login.errorAccountAlreadyAdded	你已以 %@ 的身份登录。请改为切换到该账户。
+common.saveFailed	无法存储。请重试。

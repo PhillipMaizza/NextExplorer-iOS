@@ -1670,3 +1670,4 @@ macSettings.addAccountOnHeader	Добавить аккаунт на
 macSettings.anotherServer	Другой сервер
 macSettings.anotherServerDetail	Введите адрес сервера
 login.errorAccountAlreadyAdded	Вы уже вошли как %@. Переключитесь на этот аккаунт.
+common.saveFailed	Не удалось сохранить. Попробуйте ещё раз.

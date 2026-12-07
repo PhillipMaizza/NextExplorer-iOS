@@ -1482,3 +1482,4 @@ macSettings.addAccountOnHeader	Tambahkan Akun di
 macSettings.anotherServer	Server Lain
 macSettings.anotherServerDetail	Masukkan alamat server
 login.errorAccountAlreadyAdded	Anda sudah masuk sebagai %@. Beralihlah ke akun itu.
+common.saveFailed	Tidak dapat menyimpan. Coba lagi.

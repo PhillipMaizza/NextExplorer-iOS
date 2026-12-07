@@ -1550,3 +1550,4 @@ macSettings.addAccountOnHeader	계정 추가 위치
 macSettings.anotherServer	다른 서버
 macSettings.anotherServerDetail	서버 주소 입력
 login.errorAccountAlreadyAdded	이미 %@(으)로 로그인되어 있습니다. 해당 계정으로 전환하세요.
+common.saveFailed	저장할 수 없습니다. 다시 시도해 주세요.

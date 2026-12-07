@@ -1564,3 +1564,4 @@ macSettings.addAccountOnHeader	הוספת חשבון בשרת
 macSettings.anotherServer	שרת אחר
 macSettings.anotherServerDetail	יש להזין כתובת שרת
 login.errorAccountAlreadyAdded	כבר התחברת בתור %@. עבור לחשבון הזה במקום.
+common.saveFailed	השמירה נכשלה. נסו שוב.

@@ -1590,3 +1590,4 @@ macSettings.addAccountOnHeader	Añadir una cuenta en
 macSettings.anotherServer	Otro servidor
 macSettings.anotherServerDetail	Introduce la dirección de un servidor
 login.errorAccountAlreadyAdded	Ya has iniciado sesión como %@. Cambia a esa cuenta.
+common.saveFailed	No se pudo guardar. Inténtalo de nuevo.

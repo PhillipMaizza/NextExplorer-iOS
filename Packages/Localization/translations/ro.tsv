@@ -1630,3 +1630,4 @@ macSettings.addAccountOnHeader	Adaugă un cont pe
 macSettings.anotherServer	Alt server
 macSettings.anotherServerDetail	Introdu adresa unui server
 login.errorAccountAlreadyAdded	Ești deja conectat ca %@. Comută la acel cont.
+common.saveFailed	Nu s-a putut salva. Încearcă din nou.
