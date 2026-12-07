@@ -40,29 +40,29 @@ struct ShareUploadStatus: View {
             case .loading:
                 DSSpinner().frame(maxWidth: .infinity)
             case .signedOut:
-                DSErrorCard(L10n.ShareUpload.signedOut)
+                DSNote(L10n.ShareUpload.signedOut, kind: .error)
                 if !openApp.isAvailable {
                     Text(L10n.ShareUpload.openAppInstructions).type(.body3(.regular), style: .secondary)
                 }
             case .locked:
-                DSErrorCard(L10n.ShareUpload.locked)
+                DSNote(L10n.ShareUpload.locked, kind: .error)
                 if !openApp.isAvailable {
                     Text(L10n.ShareUpload.openAppInstructions).type(.body3(.regular), style: .secondary)
                 }
             case .sessionUnreadable:
-                DSErrorCard(L10n.ShareUpload.sessionUnreadable)
+                DSNote(L10n.ShareUpload.sessionUnreadable, kind: .error)
             case .nothingToUpload:
-                DSErrorCard(L10n.ShareUpload.nothingToUpload)
+                DSNote(L10n.ShareUpload.nothingToUpload, kind: .error)
             case .failed:
-                DSErrorCard(L10n.ShareUpload.failed)
+                DSNote(L10n.ShareUpload.failed, kind: .error)
                 ShareUploadFailureList(failures: store.failures)
             case .partiallyPrepared:
                 Text(L10n.ShareUpload.readyCount(store.stagedCount)).type(.body2(.semibold))
                 ShareUploadFailureList(failures: store.failures)
             case .certificateRequired:
-                DSErrorCard(L10n.ShareUpload.certificateRequired)
+                DSNote(L10n.ShareUpload.certificateRequired, kind: .error)
             case .certificateRejected:
-                DSErrorCard(L10n.ShareUpload.certificateRejected)
+                DSNote(L10n.ShareUpload.certificateRejected, kind: .error)
             case .checking:
                 Text(L10n.ShareUpload.itemCount(store.itemCount)).type(.body2(.regular), style: .secondary)
                 livePhotoNote
@@ -74,7 +74,7 @@ struct ShareUploadStatus: View {
                 Text(L10n.ShareUpload.itemCount(store.itemCount)).type(.body2(.regular), style: .secondary)
                 livePhotoNote
                 if store.notice == .defaultFolderUnavailable {
-                    DSInfoCard(L10n.ShareUpload.defaultFolderUnavailable)
+                    DSNote(L10n.ShareUpload.defaultFolderUnavailable, kind: .warning)
                 }
             case .preparing, .handingOff:
                 VStack(alignment: .leading, spacing: Constants.progressSpacing) {
