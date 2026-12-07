@@ -74,7 +74,7 @@ struct LoginDiagnostics: Equatable, Sendable {
     }
 
     static func describe(identifier raw: String) -> String {
-        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmed = raw.trimmed
         let shape = trimmed.contains("@") ? "email shaped" : "username shaped"
         var notes: [String] = []
         if trimmed.count != raw.count {
@@ -92,7 +92,7 @@ struct LoginDiagnostics: Equatable, Sendable {
     }
 
     static func describe(code raw: String) -> String {
-        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmed = raw.trimmed
         let isSixDigits = trimmed.count == LoginFormFeature.authenticatorCodeLength && trimmed.allSatisfy(\.isNumber)
         return isSixDigits ? "6 digits" : "other, \(trimmed.count) characters"
     }

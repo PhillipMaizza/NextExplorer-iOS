@@ -169,7 +169,7 @@ public extension DestinationPickerFeature {
         public var phase: DataPhase = .idle
 
         public var trimmedName: String {
-            name.trimmingCharacters(in: .whitespacesAndNewlines)
+            name.trimmed
         }
 
         public var problem: String? {

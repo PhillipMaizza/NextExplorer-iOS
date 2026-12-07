@@ -41,7 +41,7 @@ public struct ServerDetailsFeature {
         }
 
         var trimmedName: String {
-            nameDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+            nameDraft.trimmed
         }
 
         var isNameValid: Bool {

@@ -80,7 +80,7 @@ extension LoginFormFeature {
     }
 
     private static func authority(of host: String) -> String? {
-        var text = host.trimmingCharacters(in: .whitespacesAndNewlines)
+        var text = host.trimmed
         guard (1 ... LoginFormConstants.maxHostInputLength).contains(text.count) else { return nil }
 
         for prefix in ["https://", "http://"] where text.lowercased().hasPrefix(prefix) {

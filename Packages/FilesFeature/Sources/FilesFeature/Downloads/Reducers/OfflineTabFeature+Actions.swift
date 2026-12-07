@@ -57,7 +57,7 @@ extension OfflineTabFeature {
 
     func confirmRename(_ state: inout State, newName: String) -> Effect<Action> {
         guard let download = state.renameItem else { return .none }
-        let trimmed = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmed = newName.trimmed
         guard !trimmed.isEmpty, trimmed != download.fileName else {
             state.renameItem = nil
             return .none

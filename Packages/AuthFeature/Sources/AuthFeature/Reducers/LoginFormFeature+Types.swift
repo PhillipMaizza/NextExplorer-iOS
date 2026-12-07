@@ -92,7 +92,7 @@ public extension LoginFormFeature {
 
         public var showsMissingPortHint: Bool {
             guard scheme == .http else { return false }
-            let trimmed = host.trimmingCharacters(in: .whitespacesAndNewlines)
+            let trimmed = host.trimmed
             guard !trimmed.isEmpty else { return false }
             let hostOnly = trimmed.split(separator: "/", maxSplits: 1).first.map(String.init) ?? trimmed
             return !hostOnly.contains(":")

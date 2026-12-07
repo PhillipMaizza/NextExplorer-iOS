@@ -69,7 +69,7 @@ struct NameInputSheet: View {
     }
 
     private var trimmedName: String {
-        name.trimmingCharacters(in: .whitespacesAndNewlines)
+        name.trimmed
     }
 
     /// Inline reason the current name can't be used (a path separator, a reserved name), or `nil`.

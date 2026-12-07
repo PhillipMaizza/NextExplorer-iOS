@@ -55,7 +55,7 @@ public struct PermissionsFeature {
 
         public var ownershipError: String? {
             let isValid = [ownerDraft, groupDraft].allSatisfy { draft in
-                let name = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+                let name = draft.trimmed
                 return name.isEmpty || FilePermissions.isValidAccountName(name)
             }
             return isValid ? nil : L10n.Permissions.errorAccountName
@@ -63,8 +63,8 @@ public struct PermissionsFeature {
 
         public var isOwnershipDirty: Bool {
             guard let permissions else { return false }
-            let owner = ownerDraft.trimmingCharacters(in: .whitespacesAndNewlines)
-            let group = groupDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+            let owner = ownerDraft.trimmed
+            let group = groupDraft.trimmed
             return (!owner.isEmpty && owner != permissions.owner)
                 || (!group.isEmpty && group != permissions.group)
         }
@@ -196,8 +196,8 @@ public struct PermissionsFeature {
                       let permissions = state.permissions else { return .none }
                 state.saveStep = .savingOwnership
                 state.actionError = nil
-                let owner = state.ownerDraft.trimmingCharacters(in: .whitespacesAndNewlines)
-                let group = state.groupDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+                let owner = state.ownerDraft.trimmed
+                let group = state.groupDraft.trimmed
                 let ownerArg = (owner.isEmpty || owner == permissions.owner) ? nil : owner
                 let groupArg = (group.isEmpty || group == permissions.group) ? nil : group
                 let serverURL = state.serverURL

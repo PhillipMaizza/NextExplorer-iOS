@@ -1,0 +1,79 @@
+import ComposableArchitecture
+import CoreModels
+import DesignSystem
+import FilesClient
+import FolderPickerFeature
+import Foundation
+import Localization
+import SwiftUI
+
+extension SharedFeature {
+    func failLoad(_ state: inout State, segment: Segment, _ error: FilesClientError) -> Effect<Action> {
+        let segmentEmpty = (segment == .byMe ? state.byMe : state.withMe).isEmpty
+        if segmentEmpty {
+            state.phases[segment] = .failure(error)
+        } else {
+            state.phases[segment] = .loaded
+            state.actionErrorMessage = error.userMessage
+        }
+        return .none
+    }
+
+    func load(_ state: inout State, segment: Segment) -> Effect<Action> {
+        let current = segment == .byMe ? state.byMe : state.withMe
+        let paint: Effect<Action>
+        if !(state.phases[segment]?.hasLoaded ?? false), current.isEmpty {
+            let jsonCacheStore = jsonCacheStore
+            let serverURL = state.serverURL
+            let cacheScope = state.cacheScope
+            paint = .run { send in
+                guard let cached = ListCache.load(
+                    jsonCacheStore,
+                    Self.cacheNamespace(segment),
+                    serverURL: serverURL,
+                    scope: cacheScope,
+                    as: [Share].self
+                ) else { return }
+                await send(.cachedSharesPainted(segment, cached.value))
+            }
+        } else {
+            paint = .none
+        }
+        state.phases[segment] = .loading
+        return .merge(paint, fetch(state, segment: segment))
+    }
+
+    func fetch(_ state: State, segment: Segment) -> Effect<Action> {
+        let serverURL = state.serverURL
+        let filesClient = filesClient
+        return .run { send in
+            try await send(.sharesResponse(segment, apiResult {
+                try segment == .byMe
+                    ? await filesClient.mySharedLinks(serverURL)
+                    : await filesClient.sharedWithMeLinks(serverURL)
+            }))
+        }
+        .cancellable(id: CancelID.load(segment), cancelInFlight: true)
+    }
+
+    func syncCache(_ state: State, segment: Segment) {
+        let shares = segment == .byMe ? state.byMe : state.withMe
+        ListCache.save(
+            jsonCacheStore,
+            Self.cacheNamespace(segment),
+            serverURL: state.serverURL,
+            scope: state.cacheScope,
+            value: Array(shares)
+        )
+    }
+
+    func loadUsers(_ state: State) -> Effect<Action> {
+        let serverURL = state.serverURL
+        let filesClient = filesClient
+        return .run { send in
+            if let users = try? await filesClient.shareableUsers(serverURL) {
+                await send(.usersResponse(users))
+            }
+        }
+    }
+}

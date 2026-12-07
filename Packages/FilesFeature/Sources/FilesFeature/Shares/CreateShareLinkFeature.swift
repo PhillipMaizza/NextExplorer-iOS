@@ -301,9 +301,9 @@ public struct CreateShareLinkFeature {
                 state.errorMessage = nil
                 let request = CreateShareLinkRequest(
                     sourcePath: state.sourcePath,
-                    label: state.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    label: state.label.trimmed.isEmpty
                         ? nil
-                        : state.label.trimmingCharacters(in: .whitespacesAndNewlines),
+                        : state.label.trimmed,
                     accessMode: state.accessMode,
                     target: state.target,
                     password: state.target == .anyone && state.isPasswordEnabled && !state.password.isEmpty

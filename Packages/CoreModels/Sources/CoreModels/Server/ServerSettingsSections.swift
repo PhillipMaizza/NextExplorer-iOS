@@ -65,7 +65,7 @@ public struct FFmpegSettings: Equatable, Sendable, Codable {
     /// The server only accepts absolute paths; an empty field is allowed and clears the override.
     public var isValid: Bool {
         [ffmpegPath, ffprobePath].allSatisfy {
-            $0.isEmpty || $0.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("/")
+            $0.isEmpty || $0.trimmed.hasPrefix("/")
         }
     }
 
@@ -113,7 +113,7 @@ public struct ExcludedPaths: Equatable, Sendable, Decodable {
     }
 
     public static func normalized(_ rawPath: String) -> String? {
-        AccessRule.normalizedRelativePath(rawPath.trimmingCharacters(in: .whitespacesAndNewlines))
+        AccessRule.normalizedRelativePath(rawPath.trimmed)
     }
 
     /// Adds a path the way the server stores it: normalized, blanks and duplicates (including

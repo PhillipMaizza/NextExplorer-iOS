@@ -172,7 +172,7 @@ final class VersionsModel {
     }
 
     func renameConfirmed(_ version: FileVersion) {
-        let label = renameDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+        let label = renameDraft.trimmed
         versionToRename = nil
         perform { client, serverURL, path in
             _ = try await client.updateVersion(serverURL, path, version.id, label, nil)

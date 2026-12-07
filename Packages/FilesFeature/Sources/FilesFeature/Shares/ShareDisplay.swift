@@ -132,7 +132,7 @@ extension Share {
 
     /// The label as shown: trimmed, nil when blank.
     var trimmedLabel: String? {
-        guard let label = label?.trimmingCharacters(in: .whitespacesAndNewlines), !label.isEmpty else { return nil }
+        guard let label = label?.trimmed, !label.isEmpty else { return nil }
         return label
     }
 

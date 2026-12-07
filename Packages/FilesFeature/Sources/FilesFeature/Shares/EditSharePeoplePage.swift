@@ -18,7 +18,7 @@
         @State private var query = ""
 
         private var shownUsers: [User] {
-            let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+            let trimmed = query.trimmed
             guard !trimmed.isEmpty else { return Array(store.shareableUsers) }
             return store.shareableUsers.filter { user in
                 [user.displayName, user.username, user.email]

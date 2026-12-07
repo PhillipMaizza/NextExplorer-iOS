@@ -354,7 +354,7 @@ struct LoginCredentialsPage: View {
     }
 
     private var isSubmitLocalEnabled: Bool {
-        !store.identifier.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !store.password.isEmpty
+        !store.identifier.trimmed.isEmpty && !store.password.isEmpty
     }
 
     /// Drops the keyboard first, so its reflow doesn't shift the button mid collapse, and for

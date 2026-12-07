@@ -226,7 +226,7 @@ extension FilesService {
 
     private static func plainMessage(_ data: Data) -> String? {
         guard data.count <= TusConstants.maxPlainMessageBytes,
-              let text = String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines),
+              let text = String(data: data, encoding: .utf8)?.trimmed,
               !text.isEmpty, !text.hasPrefix("{"), !text.hasPrefix("<")
         else { return nil }
         return text

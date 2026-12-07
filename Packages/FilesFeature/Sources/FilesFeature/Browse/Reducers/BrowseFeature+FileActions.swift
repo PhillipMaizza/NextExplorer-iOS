@@ -28,7 +28,7 @@ extension BrowseFeature {
 
     func confirmRename(_ state: inout State, newName: String) -> Effect<Action> {
         guard !state.isPerformingFileAction, let item = state.renameSheetItem else { return .none }
-        let trimmedName = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedName = newName.trimmed
         guard !trimmedName.isEmpty, trimmedName != item.name else {
             state.renameSheetItem = nil
             return .none
@@ -55,7 +55,7 @@ extension BrowseFeature {
 
     func confirmNewFolder(_ state: inout State, name: String) -> Effect<Action> {
         guard !state.isPerformingFileAction else { return .none }
-        let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedName = name.trimmed
         guard !trimmedName.isEmpty else {
             state.isNewFolderSheetPresented = false
             return .none
@@ -75,7 +75,7 @@ extension BrowseFeature {
     /// action itself), since the new file opens in the editor straight away.
     func confirmNewFile(_ state: inout State, name: String) -> Effect<Action> {
         guard !state.isPerformingFileAction else { return .none }
-        let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedName = name.trimmed
         guard
             FileNameValidation.isAcceptable(trimmed: trimmedName),
             EditableTextFiles.isEditable(name: trimmedName, serverExtensions: state.newFileServerExtensions)

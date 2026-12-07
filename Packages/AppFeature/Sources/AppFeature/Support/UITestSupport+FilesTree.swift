@@ -153,7 +153,7 @@
                 return URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(item.name)
             }
             client.search = { _, scopePath, query, _ in
-                let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+                let trimmed = query.trimmed
                 guard !trimmed.isEmpty else { return [] }
                 return store.search(
                     trimmed,

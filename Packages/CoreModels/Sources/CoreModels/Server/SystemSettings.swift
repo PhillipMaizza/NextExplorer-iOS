@@ -60,7 +60,7 @@ public struct AccessRule: Equatable, Sendable, Codable, Identifiable {
     }
 
     public var isBlank: Bool {
-        path.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        path.trimmed.isEmpty
     }
 
     public var isPathAccepted: Bool {

@@ -7,7 +7,7 @@ import Localization
 /// trimmed off (code lines are indented, which would otherwise push the text far right under a
 /// big blank gap). `nil` for a filename only hit or an all whitespace line.
 func searchResultSnippet(_ result: SearchResultItem) -> String? {
-    guard let line = result.matchLine?.trimmingCharacters(in: .whitespacesAndNewlines),
+    guard let line = result.matchLine?.trimmed,
           !line.isEmpty else { return nil }
     return line
 }

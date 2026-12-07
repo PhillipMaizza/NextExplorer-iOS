@@ -29,7 +29,7 @@
         }
 
         private static func lineCount(_ text: String) -> Int {
-            text.trimmingCharacters(in: .whitespacesAndNewlines).split(separator: "\n").count
+            text.trimmed.split(separator: "\n").count
         }
 
         private static func json(_ text: String) -> String? {
@@ -115,7 +115,7 @@
             guard let document = try? XMLDocument(xmlString: text, options: []),
                   let root = document.rootElement() else { return nil }
             let body = root.xmlString(options: [.nodePrettyPrint])
-            let source = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            let source = text.trimmed
             guard source.hasPrefix("<?xml"), let end = source.range(of: "?>") else { return body }
             return source[..<end.upperBound] + "\n" + body
         }

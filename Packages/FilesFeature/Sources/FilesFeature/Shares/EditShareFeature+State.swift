@@ -50,7 +50,7 @@ public extension EditShareFeature.State {
     }
 
     internal var trimmedLabel: String {
-        label.trimmingCharacters(in: .whitespacesAndNewlines)
+        label.trimmed
     }
 
     internal var savedLabel: String? {

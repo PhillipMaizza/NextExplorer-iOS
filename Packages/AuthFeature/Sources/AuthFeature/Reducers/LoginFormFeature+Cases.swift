@@ -9,7 +9,7 @@ extension LoginFormFeature {
         let text = String(rawText.prefix(LoginFormConstants.maxHostInputLength))
         guard text != state.host else { return .none }
         state.host = text
-        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let trimmed = text.trimmed.lowercased()
         if trimmed.isEmpty {
             state.isSchemeSetByUser = false
         } else if trimmed.hasPrefix("http://") {
@@ -74,7 +74,7 @@ extension LoginFormFeature {
         else {
             return .none
         }
-        let identifier = state.identifier.trimmingCharacters(in: .whitespacesAndNewlines)
+        let identifier = state.identifier.trimmed
         state.submitPhase = .submitting
         state.clearError()
         let password = state.password
@@ -97,7 +97,7 @@ extension LoginFormFeature {
     }
 
     func codeSubmitted(_ state: inout State) -> Effect<Action> {
-        let code = state.code.trimmingCharacters(in: .whitespacesAndNewlines)
+        let code = state.code.trimmed
         guard state.currentPage == .secondFactor,
               state.submitPhase == .idle,
               !code.isEmpty,

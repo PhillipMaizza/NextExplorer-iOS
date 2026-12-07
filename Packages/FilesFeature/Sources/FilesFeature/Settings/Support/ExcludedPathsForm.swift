@@ -31,7 +31,7 @@ extension ExcludedPathsForm {
     }
 
     var newPathError: String? {
-        let path = newPath.trimmingCharacters(in: .whitespacesAndNewlines)
+        let path = newPath.trimmed
         return !path.isEmpty && ExcludedPaths.normalized(path) == nil ? L10n.AccessRules.errorPath(path) : nil
     }
 

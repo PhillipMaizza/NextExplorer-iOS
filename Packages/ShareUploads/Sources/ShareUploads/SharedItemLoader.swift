@@ -63,7 +63,7 @@ public enum SharedItemLoader {
     /// `name` under a `base` the user typed, keeping its extension: the share sheet edits only the part
     /// before it. A `nil` or blank base keeps `name` as it is.
     public static func renamed(_ name: String, to base: String?) -> String {
-        guard let base = base?.trimmingCharacters(in: .whitespacesAndNewlines), !base.isEmpty else { return name }
+        guard let base = base?.trimmed, !base.isEmpty else { return name }
         let fileExtension = (name as NSString).pathExtension
         return fileExtension.isEmpty ? base : "\(base).\(fileExtension)"
     }

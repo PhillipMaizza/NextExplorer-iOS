@@ -107,7 +107,7 @@ struct InlineRenameField: View {
     private func finish(commit: Bool) {
         guard !isFinished else { return }
         isFinished = true
-        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmed = name.trimmed
         let newName = trimmed + hiddenExtension
         if commit, newName != originalName, !trimmed.isEmpty {
             onCommit(newName)

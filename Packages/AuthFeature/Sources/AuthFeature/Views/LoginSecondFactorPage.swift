@@ -34,7 +34,7 @@ struct LoginSecondFactorPage: View {
     }
 
     private var isSubmitEnabled: Bool {
-        !store.code.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && store.submitPhase == .idle
+        !store.code.trimmed.isEmpty && store.submitPhase == .idle
     }
 
     var body: some View {

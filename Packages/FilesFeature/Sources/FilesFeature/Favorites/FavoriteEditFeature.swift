@@ -45,7 +45,7 @@ public struct FavoriteEditFeature {
         }
 
         var trimmedName: String {
-            nameDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+            nameDraft.trimmed
         }
 
         var nameError: NameError? {

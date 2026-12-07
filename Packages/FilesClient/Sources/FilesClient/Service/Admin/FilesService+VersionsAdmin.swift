@@ -38,7 +38,7 @@ extension FilesService {
         if let state = filter.state {
             items.append(("state", state.rawValue))
         }
-        let query = filter.query.trimmingCharacters(in: .whitespacesAndNewlines)
+        let query = filter.query.trimmed
         if !query.isEmpty {
             items.append(("q", query))
         }
