@@ -54,7 +54,12 @@ struct LiveAuth: Sendable {
             ) else {
                 throw AuthClientError.sessionCookieMissing
             }
-            try keychainErrors { try cookieStore.persist(credentials) }
+            do {
+                try keychainErrors { try cookieStore.persist(credentials) }
+            } catch {
+                cookieStore.discardUnstoredSession(serverURL: serverURL)
+                throw error
+            }
         }
     }
 

@@ -227,6 +227,13 @@ struct SessionCookieStore: Sendable {
         }
     }
 
+    func discardUnstoredSession(serverURL: URL) {
+        deleteCookies(serverURL: serverURL)
+        if let active = activeCredentials() {
+            install(active)
+        }
+    }
+
     private func deleteCookies(serverURL: URL) {
         guard let cookies = cookieStorage.cookies(for: serverURL) else { return }
         for cookie in cookies {

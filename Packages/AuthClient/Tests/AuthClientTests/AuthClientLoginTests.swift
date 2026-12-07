@@ -117,7 +117,10 @@ struct AuthClientLoginTests: AuthClientLiveHarness {
             _ = try await client.login(serverURL, TestAccount.username, TestAccount.password)
             Issue.record("expected login to throw")
         } catch AuthClientError.keychain {
-            // expected
+            #expect(
+                cookieStorage.cookies(for: serverURL)?.isEmpty ?? true,
+                "a session that was never stored must not stay live"
+            )
         }
     }
 
