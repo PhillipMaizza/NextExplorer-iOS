@@ -209,7 +209,7 @@ struct LoginServerPage: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            SegmentedPicker(
+            DSSegmentedControl(
                 L10n.Login.serverQuestion,
                 options: LoginFormFeature.URLScheme.allCases,
                 selection: Binding(get: { store.scheme }, set: { store.send(.schemeChanged($0)) }),
