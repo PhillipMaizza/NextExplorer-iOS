@@ -17,9 +17,66 @@ public extension DestinationPickerFeature {
         public var navigationHistory: [String] = []
         public var folders: IdentifiedArrayOf<FileItem> = []
         public var currentAccess: FileAccess?
-        public var selectedFilePath: String?
-        public var selectedFolderPath: String?
-        public var pendingFileSelection: String?
+        public var selection = Selection.none
+
+        public enum Selection: Equatable, Sendable {
+            case none
+            case folder(String)
+            case file(String)
+            case pendingFile(String)
+        }
+
+        public var selectedFolderPath: String? {
+            get {
+                if case let .folder(path) = selection {
+                    path
+                } else {
+                    nil
+                }
+            }
+            set {
+                if let newValue {
+                    selection = .folder(newValue)
+                } else if case .folder = selection {
+                    selection = .none
+                }
+            }
+        }
+
+        public var selectedFilePath: String? {
+            get {
+                if case let .file(path) = selection {
+                    path
+                } else {
+                    nil
+                }
+            }
+            set {
+                if let newValue {
+                    selection = .file(newValue)
+                } else if case .file = selection {
+                    selection = .none
+                }
+            }
+        }
+
+        public var pendingFileSelection: String? {
+            get {
+                if case let .pendingFile(path) = selection {
+                    path
+                } else {
+                    nil
+                }
+            }
+            set {
+                if let newValue {
+                    selection = .pendingFile(newValue)
+                } else if case .pendingFile = selection {
+                    selection = .none
+                }
+            }
+        }
+
         public var phase: DataPhase = .idle
         public var searchQuery = ""
         public var searchResults: IdentifiedArrayOf<SearchResultItem> = []
