@@ -116,8 +116,6 @@ extension DownloadQueueFeature {
                     onProgress(update)
                 }
             }
-        #endif
-        #if os(macOS)
             let temporaryURL = try await tools.fetch(job.item) { update in
                 onProgress(update)
             }

@@ -173,7 +173,7 @@ struct SharedSegmentList: View {
                     item: item,
                     serverURL: store.serverURL,
                     isByMe: segment == .byMe,
-                    isDeleting: item.shares.allSatisfy { store.deletingIDs.contains($0.id) },
+                    isDeleting: item.shares.allSatisfy(store.state.isDeleting),
                     shouldShowDivider: item.id != firstID,
                     onTap: { store.send(.detailOpened(segment, item.id)) }
                 )

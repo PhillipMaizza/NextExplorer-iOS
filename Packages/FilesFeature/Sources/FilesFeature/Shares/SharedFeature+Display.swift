@@ -1,3 +1,4 @@
+import CoreModels
 import DesignSystem
 import Localization
 import SwiftUI
@@ -69,5 +70,11 @@ extension SharedFeature.ExpiryNotice {
         case .expired: L10n.Shared.badgeExpired
         case let .daysLeft(days): L10n.Shared.daysLeft(days)
         }
+    }
+}
+
+extension SharedFeature.State {
+    func isDeleting(_ share: Share) -> Bool {
+        deletingIDs.contains(share.id)
     }
 }

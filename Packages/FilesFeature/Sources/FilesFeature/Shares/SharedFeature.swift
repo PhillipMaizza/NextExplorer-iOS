@@ -228,6 +228,7 @@ public struct SharedFeature {
         case usersResponse([User])
         case shareFileNeeded(Share)
         case shareFileResponse(Share.ID, FileMetadata)
+        case shareFileFailed(Share.ID)
         case deleteTapped(Share)
         case deleteConfirmed
         case deleteCancelled

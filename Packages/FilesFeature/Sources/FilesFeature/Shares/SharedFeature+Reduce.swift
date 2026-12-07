@@ -213,10 +213,16 @@ extension SharedFeature {
             let serverURL = state.serverURL
             let filesClient = filesClient
             return .run { send in
-                if let metadata = try? await filesClient.fetchMetadata(serverURL, path) {
-                    await send(.shareFileResponse(share.id, metadata))
+                do {
+                    try await send(.shareFileResponse(share.id, filesClient.fetchMetadata(serverURL, path)))
+                } catch {
+                    await send(.shareFileFailed(share.id))
                 }
             }
+
+        case let .shareFileFailed(id):
+            state.requestedShareFileIDs.remove(id)
+            return .none
 
         case let .shareFileResponse(id, metadata):
             guard let share = state.byMe[id: id] else { return .none }

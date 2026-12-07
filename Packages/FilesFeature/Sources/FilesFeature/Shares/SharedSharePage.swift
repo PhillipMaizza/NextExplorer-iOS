@@ -32,10 +32,6 @@ struct SharedSharePage: View {
         store.state.isExpired(share)
     }
 
-    private var isDeleting: Bool {
-        store.deletingIDs.contains(share.id)
-    }
-
     private var dateFormat: DateDisplayFormat {
         DateDisplayFormat(rawValue: dateFormatRaw) ?? .system
     }
@@ -135,8 +131,8 @@ struct SharedSharePage: View {
             }
         }
         .sharedSheetList()
-        .opacity(isDeleting ? SharedRowMetrics.deletingOpacity : 1)
-        .disabled(isDeleting)
+        .opacity(store.state.isDeleting(share) ? SharedRowMetrics.deletingOpacity : 1)
+        .disabled(store.state.isDeleting(share))
         .navigationTitle(isPushed ? item.title : "")
         .navigationBarTitleDisplayMode(.inline)
         #if os(iOS)

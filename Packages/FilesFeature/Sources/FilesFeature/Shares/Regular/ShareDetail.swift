@@ -23,10 +23,6 @@ struct ShareDetail: View {
 
     @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
 
-    private var isDeleting: Bool {
-        store.deletingIDs.contains(share.id)
-    }
-
     private var canEdit: Bool {
         isByMe && store.state.expiryNotice(for: share) != .expired
     }
@@ -67,8 +63,8 @@ struct ShareDetail: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .opacity(isDeleting ? SharedRowMetrics.deletingOpacity : 1)
-        .disabled(isDeleting)
+        .opacity(store.state.isDeleting(share) ? SharedRowMetrics.deletingOpacity : 1)
+        .disabled(store.state.isDeleting(share))
     }
 
     @ViewBuilder
