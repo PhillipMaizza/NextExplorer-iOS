@@ -54,7 +54,7 @@ public enum AppStorageKeys {
         defaultSortOption, defaultSortDirection,
         thumbnailSize, showFilenameExtensions, showTabLabels,
         renderHTMLPages, renderMarkdownPages, openOfficeInEditor,
-        keepClipboardAfterCopy,
+        keepClipboardAfterCopy, preferOfflineMedia,
         dateDisplayFormat, includeTimeInDates,
     ]
 
