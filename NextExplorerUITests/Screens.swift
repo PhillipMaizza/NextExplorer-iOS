@@ -17,7 +17,6 @@ extension XCUIApplication {
 /// Text based matches, so a test never spells out an `NSPredicate` for the common cases. The
 /// subscript (`query["x"]`) matches identifiers, which many controls and menu items lack.
 extension XCUIElementQuery {
-    /// The first element whose label is exactly `text`.
     func labeled(_ text: String) -> XCUIElement {
         matching(NSPredicate(format: "label == %@", text)).firstMatch
     }
@@ -34,7 +33,6 @@ extension XCUIElementQuery {
         matching(NSPredicate(format: "label == %@ OR title == %@", text, text)).firstMatch
     }
 
-    /// The first element whose label contains `text`, ignoring case.
     func containing(_ text: String) -> XCUIElement {
         matching(NSPredicate(format: "label CONTAINS[c] %@", text)).firstMatch
     }

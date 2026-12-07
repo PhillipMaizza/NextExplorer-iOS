@@ -25,8 +25,6 @@
             return (app, screen)
         }
 
-        /// A wrong code is refused and cleared, the right one shows the recovery codes and lands on
-        /// On; new codes need the password; turning off refuses a wrong password and takes the right one.
         func testTwoFactorTurnsOnRenewsItsCodesAndTurnsOff() {
             let (_, screen) = openTwoFactor()
             screen.turnOnButton.tap()

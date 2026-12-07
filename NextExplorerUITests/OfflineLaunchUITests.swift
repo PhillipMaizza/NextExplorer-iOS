@@ -5,8 +5,6 @@
     /// Opening the app with no connection at all: the signed in account stays in, Browse shows the
     /// listing saved earlier, and what was kept offline lists, opens and is found by search.
     final class OfflineLaunchUITests: UITestCase {
-        /// The saved listing shows instead of login, search finds the pinned file on the device, the
-        /// listing says it is a saved copy, and the Offline tab opens the kept file.
         func testTheAppOpensWithoutAConnectionAndKeptFilesStillWork() {
             let app = launchApp(offlineLaunch: true)
             let browse = BrowseScreen(app: app)

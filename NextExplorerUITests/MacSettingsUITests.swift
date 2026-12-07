@@ -5,8 +5,6 @@
 
     /// Shared links, the Settings window, About and the account menu on the Mac.
     final class MacSettingsUITests: MacUITestCase {
-        /// The Settings window's toggles flip, and picking another language rebuilds the window in
-        /// it, not only the main window.
         func testSettingsWindowToggleFlipsAndLanguageReachesIt() {
             let app = launchApp()
             XCTAssertTrue(text(Fixture.folder, in: app).waitToAppear())
@@ -42,7 +40,6 @@
             XCTAssertTrue(settingsWindow(in: app).exists, "Settings stays open through the switch")
         }
 
-        /// The licenses sheet in About closes with Esc like any Mac dialog.
         func testEscClosesTheLicensesSheet() {
             let app = launchApp()
             XCTAssertTrue(text(Fixture.folder, in: app).waitToAppear())

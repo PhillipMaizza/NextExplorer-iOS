@@ -36,8 +36,6 @@
             screen.createButton.tap()
         }
 
-        /// A wrong password makes nothing; the right one shows the secret once and lists the token,
-        /// which then renames, and revoking it asks first and brings back the empty state.
         func testATokenIsMadeRenamedAndRevoked() {
             let screen = openTokens()
             makeToken(screen, password: UITestCase.Fixture.wrongPassword)

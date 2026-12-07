@@ -17,10 +17,6 @@
             app.outlines.staticTexts.showing(name)
         }
 
-        /// One launch through the section: it starts empty with no Sort button; the file menu keeps
-        /// Download next to Available Offline; a pin marks the sidebar until Offline opens, lists
-        /// there and opens its preview; removing asks first, Cancel keeps it, and confirming empties
-        /// the section again.
         func testAPinListsOpensAndLeavesTheOfflineSection() {
             let app = launchApp()
             openOffline(in: app)

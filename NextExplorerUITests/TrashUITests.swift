@@ -14,9 +14,6 @@
             return browse
         }
 
-        /// A file deleted in Browse is restored from the trash; the seeded trash shows one row per
-        /// state, a deleted folder opens to what it held, and Empty Trash asks first and clears it
-        /// all, with the restored file back in its folder.
         func testADeletedFileIsRestoredAndTheSeededTrashOpensAFolderAndEmpties() {
             let app = launchApp()
             let browse = BrowseScreen(app: app)

@@ -47,8 +47,6 @@
             )
         }
 
-        /// Back from the code page returns to the password; signing in again reaches the code page,
-        /// where a wrong code clears the boxes and offers the log, and the right one signs in.
         func testBackReturnsToPasswordAndAWrongCodeClearsTheBoxes() {
             let (app, login) = reachCodePage()
             app.buttons[L10n.Common.back].tap()

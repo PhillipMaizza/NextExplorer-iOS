@@ -19,8 +19,6 @@
             static let renamedLabel = "Summer 2026"
         }
 
-        /// By me lists the mocked shares, a person filter narrows it until tapped again, expired items
-        /// sit under their own heading, and With me lists what others sent.
         func testTheListsFilterAndSwitchSegments() {
             let app = launchApp(auth: .loggedIn, scenario: .normal)
             let shared = SharedScreen(app: app)
@@ -53,10 +51,6 @@
             XCTAssertTrue(shared.item(ShareFixture.withMe).waitToAppear(), "With me should list shares others sent")
         }
 
-        /// A one share item opens straight on its page; an item with two opens on their list, a row
-        /// pushes its page, and saving an edit there shows the new values without reopening. Back on
-        /// the one share item, editing asks before discarding and saves, and deleting its only share
-        /// closes the sheet and drops the row.
         func testItemSheetsEditSaveAndDeleteTheirShares() {
             let app = launchApp(auth: .loggedIn, scenario: .normal)
             let shared = SharedScreen(app: app)

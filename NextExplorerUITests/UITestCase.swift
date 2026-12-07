@@ -32,18 +32,15 @@ class UITestCase: XCTestCase {
         /// A sign in name the mocked login answers with "send a code", the code and recovery code
         /// it then accepts.
         static let secondFactorIdentifier = Credential.secondFactorUser.rawValue
-        /// A sign in name the mocked login refuses as wrong credentials.
         static let rejectedIdentifier = Credential.rejectedUser.rawValue
         static let validCode = Credential.validCode.rawValue
         static let wrongCode = Credential.wrongCode.rawValue
         static let validRecoveryCode = Credential.recoveryCode.rawValue
-        /// The password the mocked account routes accept.
         static let accountPassword = Credential.password.rawValue
         static let wrongPassword = Credential.wrongPassword.rawValue
         /// The server address and sign in name the mocked login accepts.
         static let serverHost = UITestFixture.Host.primary.rawValue
         static let accountIdentifier = UITestFixture.SignedInAccount.email.rawValue
-        /// A second server, for adding another account.
         static let otherServerHost = UITestFixture.Host.other.rawValue
     }
 
@@ -64,7 +61,6 @@ class UITestCase: XCTestCase {
     }
 
     #if os(macOS)
-        /// Puts back the keyboard layout `KeyboardLayout.useUS` replaced for this test.
         private var restoreKeyboardLayout: (() -> Void)?
     #endif
 
@@ -244,7 +240,6 @@ class UITestCase: XCTestCase {
             origin.withOffset(from).press(forDuration: UITestTimeout.dragPress, thenDragTo: origin.withOffset(to))
         }
 
-        /// Drags the container up by a point in its middle, clear of a bar floating at the bottom.
         private func swipeUp(in container: XCUIElement) {
             let start = container.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
             let end = container.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2))

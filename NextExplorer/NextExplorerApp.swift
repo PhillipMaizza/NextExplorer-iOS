@@ -132,7 +132,6 @@ struct NextExplorerApp: App {
             .windowResizability(.contentSize)
             .restorationBehavior(.disabled)
 
-            // The native Settings window; SwiftUI adds NextExplorer > Settings… (⌘,) for it.
             Settings {
                 MacSettingsWindow(mainStore: Self.store) { Self.openTipJar() }
                     .followsAppLanguage()

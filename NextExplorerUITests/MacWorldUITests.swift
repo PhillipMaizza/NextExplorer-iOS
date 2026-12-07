@@ -25,8 +25,6 @@
 
         // MARK: Browse
 
-        /// A read only folder offers no Rename or Delete, an empty folder says so, and folders four
-        /// deep open and ⌘↑ walks back up the chain.
         func testAReadOnlyFolderAnEmptyFolderAndFoldersFourDeep() {
             let app = launchApp()
             open(.teamLibrary, in: app)
@@ -67,8 +65,6 @@
 
         // MARK: Sidebar sections
 
-        /// The trash lists one row per seeded state, Favorites shows labels and nested names, and
-        /// Shared switches to the links shared with me.
         func testTheTrashFavoritesAndSharedSectionsListTheirSeededData() {
             let app = launchApp()
             XCTAssertTrue(text(Fixture.folder, in: app).waitToAppear())
@@ -90,8 +86,6 @@
 
         // MARK: Admin
 
-        /// Every admin pane in one Settings window: Users, Activity, File Versions and Access Rules
-        /// each list their seeded variety.
         func testTheAdminPanesListTheirSeededData() {
             let app = launchApp()
             XCTAssertTrue(text(Fixture.folder, in: app).waitToAppear())

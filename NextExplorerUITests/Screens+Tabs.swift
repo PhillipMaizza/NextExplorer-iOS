@@ -55,7 +55,6 @@ struct SharedScreen {
         circle.tap()
     }
 
-    /// The item sheet's main action, on a share page.
     var copyLinkButton: XCUIElement {
         app.buttons[L10n.Shared.copyLink].firstMatch
     }
@@ -82,7 +81,6 @@ struct SharedScreen {
         )).firstMatch
     }
 
-    /// The share page's Edit, which pushes the edit page.
     var editShareButton: XCUIElement {
         app.labeledButton(L10n.Common.edit)
     }
@@ -101,7 +99,6 @@ struct SharedScreen {
         app.labeledButton(L10n.Common.back)
     }
 
-    /// An expiry choice on the edit page, by its title.
     func expiryPreset(_ title: String) -> XCUIElement {
         app.labeledButton(title)
     }
@@ -164,7 +161,6 @@ struct OfflineTabScreen {
         app.labeledButton(L10n.Offline.removeConfirm)
     }
 
-    /// The select mode bar's Remove from Offline, for the picked pinned items.
     var removeFromOfflineSelectionButton: XCUIElement {
         app.buttons[AccessibilityIdentifiers.Offline.removeSelection]
     }

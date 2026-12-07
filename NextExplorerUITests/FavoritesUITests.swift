@@ -5,9 +5,6 @@
 
     /// Critical path: the Favorites tab. Backed by the mocked favorites endpoint.
     final class FavoritesUITests: UITestCase {
-        /// The seeded favorites show the starred folder, labels in place of names and a nested
-        /// folder's own name, and a labelled one opens its folder; a folder starred in Browse then
-        /// joins them, and removing one takes it off the list.
         func testFavoritesListOpenJoinAndLeave() {
             let app = launchApp(auth: .loggedIn, scenario: .normal)
             let favorites = FavoritesScreen(app: app)

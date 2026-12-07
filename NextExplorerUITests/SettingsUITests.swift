@@ -5,8 +5,6 @@
     /// Critical path: the Settings tab renders and its controls respond. The mocked preferences and
     /// system settings back every row.
     final class SettingsUITests: UITestCase {
-        /// General pushes the language picker, Admin pushes Thumbnails, and the version footer's tip
-        /// presents the tip jar.
         func testSettingsPagesAndTheTipJarOpen() {
             let app = launchApp(auth: .loggedIn)
             let settings = SettingsScreen(app: app)

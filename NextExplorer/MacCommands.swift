@@ -45,7 +45,6 @@
                     .keyboardShortcut("s", modifiers: [.command, .control])
                     .disabled(toggleMacSidebar == nil)
             }
-            // About NextExplorer opens the app's own About window (credits and links).
             CommandGroup(replacing: .appInfo) {
                 Button(L10n.Menu.about) { openWindow(id: RegularAboutView.windowID) }
                     // Reading the language here rebuilds every menu in a newly chosen one.
@@ -159,7 +158,6 @@
                     .disabled(previewZoom == nil)
                 Divider()
             }
-            // Finder's Go menu: up a level, back, and the sidebar sections.
             CommandMenu(L10n.Menu.go) {
                 Button(L10n.Common.back) {
                     if let archiveFolderBack {
@@ -193,7 +191,6 @@
             return session.mainTab.recentFolders
         }
 
-        /// Finder's Go ▸ Recent Folders: the folders opened in Browse this session.
         private var recentFoldersMenu: some View {
             Menu(L10n.Menu.recentFolders) {
                 if !recentFolders.isEmpty {
@@ -207,7 +204,6 @@
             }
         }
 
-        /// Sort By for the visible Browse screen, with a checkmark on the current choice.
         private var sortMenu: some View {
             Menu(L10n.Sort.sheetTitle) {
                 Picker(L10n.Sort.sheetTitle, selection: Binding(
@@ -230,7 +226,6 @@
             .disabled(viewOptions == nil)
         }
 
-        /// The signed in account's Show Hidden Files preference, the same one Settings edits.
         private var shouldShowHiddenFiles: Binding<Bool> {
             Binding(
                 get: {

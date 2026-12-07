@@ -24,7 +24,6 @@
             XCTAssertFalse(browse.deleteAction.exists, "Nothing in a read only folder can be deleted")
         }
 
-        /// An empty folder says so, and folders four deep open and Back walks up the chain.
         func testAnEmptyFolderAndFoldersFourDeepWalkBackUp() {
             let app = launchApp(auth: .loggedIn, scenario: .normal)
             let browse = BrowseScreen(app: app)
@@ -61,8 +60,6 @@
             )
         }
 
-        /// A file opens its preview and goes back, a folder opens to its own contents, and a file
-        /// nothing can open there says so.
         func testFilesAndFoldersOpenAndAFileNothingCanOpenSaysSo() {
             let app = launchApp(auth: .loggedIn, scenario: .normal)
             let browse = BrowseScreen(app: app)

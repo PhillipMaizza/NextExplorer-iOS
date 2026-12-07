@@ -11,12 +11,10 @@
             /// AppKit's own menu names (the suite runs in English).
             static let fileMenu = "File"
             static let viewMenu = "View"
-            /// What the file tests name a new folder and rename a file to.
             static let newFolderName = "Reports"
             static let renamedFile = "todo.txt"
             static let newFileName = "plan.txt"
             static let newFileText = "First line"
-            /// A language other than English, for the live language switch.
             static let otherLanguage = "de"
             static let languageScroll: CGFloat = 120
             /// Shortcut keys: ⌘F top bar search, ⌘K search panel, ⌘R refresh, ⇧⌘G go to folder, ⌘, settings.
@@ -32,7 +30,6 @@
             static let settingsWindowID = "com_apple_SwiftUI_Settings_window"
         }
 
-        /// A by me link and the with me link in the mocked shares.
         static let byMeShare = "Electricity"
         static let withMeShare = "Q1 planning"
 
@@ -115,7 +112,6 @@
             openMenu({ row.rightClick() }, until: sentinel, file: file, line: line)
         }
 
-        /// A section in the main window's sidebar, a row button found by the tab's identifier.
         func sidebarItem(_ title: String, in app: XCUIApplication) -> XCUIElement {
             let identifiers = [
                 L10n.Tab.browse: AccessibilityIdentifiers.Tab.browse,
@@ -132,7 +128,6 @@
             return app.menuBars.menuItems[title]
         }
 
-        /// The main window once its title (the folder on screen) reads `title`.
         func windowTitled(_ title: String, in app: XCUIApplication) -> XCUIElement {
             app.windows.titled(title)
         }

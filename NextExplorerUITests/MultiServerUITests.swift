@@ -22,7 +22,6 @@
 
             LoginScreen(app: app).signIn(host: Fixture.otherServerHost)
 
-            // Adding a server adopts it as active and remounts the app on the new account.
             XCTAssertTrue(
                 TabBar(app: app).browse.waitToAppear(),
                 "Adding an account should reveal the app on the new account"

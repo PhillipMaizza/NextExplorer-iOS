@@ -107,7 +107,6 @@ struct APITokensScreen {
         app.staticTexts[name].firstMatch
     }
 
-    /// The overflow menu of a token row, found by its accessibility label.
     func menu(for name: String) -> XCUIElement {
         app.buttons[L10n.ApiTokens.menuAccessibilityLabel(name)].firstMatch
     }
@@ -214,7 +213,6 @@ struct SettingsScreen {
         }
     }
 
-    /// The DSAlertSheet's destructive confirm button.
     var confirmSignOut: XCUIElement {
         app.buttons[AccessibilityIdentifiers.Alert.confirm].firstMatch
     }
@@ -238,7 +236,6 @@ struct SettingsScreen {
             .firstMatch
     }
 
-    /// Admin section row that pushes the thumbnail settings screen.
     var thumbnailsRow: XCUIElement {
         app.staticTexts[L10n.Settings.rowThumbnails]
     }
@@ -257,13 +254,11 @@ struct SettingsScreen {
         app.staticTexts[L10n.TipJar.title]
     }
 
-    /// The Offline section row that opens the file/folder chooser.
     var offlineDownloadRow: XCUIElement {
         app.staticTexts[L10n.Offline.settingsRow]
     }
 }
 
-/// The "Download for Offline" selection sheet presented from Settings.
 struct OfflineSelectionScreen {
     let app: XCUIApplication
 
