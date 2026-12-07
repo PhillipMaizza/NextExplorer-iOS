@@ -19,25 +19,40 @@ public struct DSNote: View {
 
     private let text: String
     private let kind: Kind
+    private let title: String?
+    private let icon: Image?
     private let action: (title: String, run: () -> Void)?
-    @Environment(\.macInsetFill) private var fill
 
-    public init(_ text: String, kind: Kind, actionTitle: String? = nil, action: @escaping () -> Void = {}) {
+    public init(
+        _ text: String,
+        kind: Kind,
+        title: String? = nil,
+        icon: Image? = nil,
+        actionTitle: String? = nil,
+        action: @escaping () -> Void = {}
+    ) {
         self.text = text
         self.kind = kind
+        self.title = title
+        self.icon = icon
         self.action = actionTitle.map { ($0, action) }
     }
 
     public var body: some View {
-        HStack(alignment: .center, spacing: .space8) {
-            kind.icon
+        HStack(alignment: title == nil ? .center : .firstTextBaseline, spacing: .space8) {
+            (icon ?? kind.icon)
                 .iconFrame(.iconSmall)
                 .foregroundStyle(kind.tint)
                 .accessibilityHidden(true)
-            Text(text)
-                .type(.body3(.regular))
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .leading, spacing: .space4) {
+                if let title {
+                    Text(title).type(.body2(.semibold))
+                }
+                Text(text)
+                    .type(.body3(.regular), style: title == nil ? .primaryOnSurface : .secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
             if let action {
                 Button(action.title, action: action.run)
                     .buttonStyle(.macDS(.primary, size: .small))
@@ -47,7 +62,7 @@ public struct DSNote: View {
         .padding(.space12)
         .background(
             RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                .fill(fill)
+                .fill(kind.tint.opacity(.opacityTint))
         )
         .accessibilityElement(children: action == nil ? .combine : .contain)
     }
@@ -65,7 +80,7 @@ extension DSNote.Kind {
     var tint: Color {
         switch self {
         case .error: .negative
-        case .warning: .accent
+        case .warning: .attention
         case .info: .macTagBlue
         }
     }
