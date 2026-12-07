@@ -75,7 +75,7 @@ struct LoginDiagnosticsSheet: View {
                 HStack {
                     Text(L10n.Login.diagnosticsTitle).type(.headline4)
                     Spacer(minLength: .zero)
-                    DialogCloseButton(action: onClose)
+                    DSCloseButton(style: .dialog, action: onClose)
                 }
                 console
                 Text(L10n.Login.diagnosticsIntro)

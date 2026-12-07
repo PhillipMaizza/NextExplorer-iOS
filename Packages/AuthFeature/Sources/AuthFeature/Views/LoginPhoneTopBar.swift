@@ -18,7 +18,7 @@
                         .transition(.opacity)
                 }
                 if let onClose {
-                    DSCloseButton(action: onClose, accessibilityLabel: L10n.Common.close)
+                    DSCloseButton(action: onClose)
                     Spacer(minLength: .zero)
                 } else {
                     RegularProgressBar(

@@ -34,7 +34,7 @@ struct ServerInfoSheet: View {
         VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
             HStack(alignment: .top, spacing: .space12) {
                 DialogHeading(title: L10n.Login.serverInfoTitle, message: paragraphs.first)
-                DialogCloseButton(action: onClose)
+                DSCloseButton(style: .dialog, action: onClose)
             }
             HStack(alignment: .top, spacing: .space12) {
                 if let setup = paragraphs.dropFirst().first {
