@@ -177,11 +177,13 @@ enum BrowseFixtures {
         _ state: BrowseFeature.State? = nil,
         configure: (inout DependencyValues) -> Void = { _ in }
     ) -> TestStoreOf<BrowseFeature> {
-        TestStore(initialState: state ?? self.state()) {
+        let store = TestStore(initialState: state ?? self.state()) {
             BrowseFeature()
         } withDependencies: { deps in
             deps.date = .constant(MockDate.date)
             configure(&deps)
         }
+        store.timeout = TestTimeout.receive
+        return store
     }
 }
