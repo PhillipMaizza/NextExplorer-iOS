@@ -28,11 +28,11 @@
 
         var body: some View {
             if store.selectedTab == .settings {
-                section
+                MainTabSection(store: store)
                     .notificationPane()
             } else {
                 PaneCard(title: nil, subtitle: nil, reserve: inspectorReserve) {
-                    section.padding(.horizontal, PaneInset.section)
+                    MainTabSection(store: store).padding(.horizontal, PaneInset.section)
                 }
                 .macFailureGuide(store.visibleFailureGuide)
                 .macEmptyGuideOverlay()
@@ -49,31 +49,6 @@
                 .onPreferenceChange(InspectorReserveKey.self) { reserve in
                     withAnimation(DSMotion.stateFade) { inspectorReserve = reserve }
                 }
-            }
-        }
-
-        @ViewBuilder
-        private var section: some View {
-            switch store.selectedTab {
-            case .browse:
-                BrowseTabView(store: store.scope(state: \.browse, action: \.browse))
-            case .favorites:
-                FavoritesView(store: store.scope(state: \.favorites, action: \.favorites))
-            case .shared:
-                SharedView(
-                    store: store.scope(state: \.shared, action: \.shared),
-                    folders: store.scope(state: \.sharedBrowse, action: \.sharedBrowse)
-                )
-            case .downloads:
-                OfflineTabView(
-                    store: store.scope(state: \.downloads, action: \.downloads),
-                    offlineStore: store.scope(state: \.offlineManage, action: \.offlineManage),
-                    favorites: store.favorites.favorites
-                )
-            case .settings:
-                SettingsView(store: store.scope(state: \.settings, action: \.settings))
-            case .trash:
-                TrashTableView(store: store.scope(state: \.trash, action: \.trash))
             }
         }
     }
