@@ -332,7 +332,9 @@ struct BrowsePreviewTests {
         await store.receive(.previewDismissed) {
             $0.previewItem = nil
         }
-        await clock.advance(by: .milliseconds(350))
+        await clock.advance(by: .milliseconds(349))
+        await store.send(.scrollTargetShown)
+        await clock.advance(by: .milliseconds(1))
         await store.receive(.delegate(handoff.delegate))
     }
 }

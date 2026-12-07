@@ -283,9 +283,7 @@ struct BrowseFileOperationsTests {
             installGatedCreateFile(&$0, created: created, requested: requested, gate: gate)
         }
 
-        await store.send(.newFileConfirmed("  notes.txt  ")) {
-            $0.isPerformingFileAction = true
-        }
+        await store.send(.newFileConfirmed("  notes.txt  ")) { $0.isPerformingFileAction = true }
         gate.open()
         await store.receive(\.newFileResponse.success) {
             $0.isPerformingFileAction = false
@@ -296,8 +294,10 @@ struct BrowseFileOperationsTests {
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(created))) }
             $0.newlyCreatedFileID = created.id
         }
-        // Opens only once the New File sheet has finished closing.
-        await clock.advance(by: .milliseconds(350))
+        // Opens only once the New File sheet has finished closing; an early open fails the send below.
+        await clock.advance(by: .milliseconds(349))
+        await store.send(.scrollTargetShown) { $0.scrollTargetID = nil }
+        await clock.advance(by: .milliseconds(1))
         await store.receive(.rowTapped(created)) {
             $0.previewItem = created
             $0.textPhase = .loading
