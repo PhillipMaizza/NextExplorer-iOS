@@ -75,7 +75,7 @@ struct FavoriteEditDialog: View {
         VStack(spacing: .space12) {
             HStack(spacing: .space12) {
                 sectionTitle(L10n.Favorites.editIconLabel)
-                SegmentedPicker(
+                DSSegmentedControl(
                     L10n.Favorites.editIconLabel,
                     options: FavoriteEditFeature.IconStyle.allCases,
                     selection: $store.iconStyleDraft.sending(\.iconStyleSelected),

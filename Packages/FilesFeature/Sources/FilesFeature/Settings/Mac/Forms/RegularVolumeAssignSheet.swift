@@ -44,7 +44,7 @@ struct RegularVolumeAssignSheet: View {
                     .autocorrectionDisabled()
             }
             FormSheetRow(L10n.UserDetail.volumeSheetAccessMode) {
-                SegmentedPicker(
+                DSSegmentedControl(
                     L10n.UserDetail.volumeSheetAccessMode,
                     options: ShareAccessMode.allCases,
                     selection: Binding(

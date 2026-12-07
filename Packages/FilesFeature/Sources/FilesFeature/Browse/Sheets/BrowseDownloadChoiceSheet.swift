@@ -62,7 +62,7 @@
                     VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
                         DSFieldLabel(L10n.Browse.downloadSaveTo)
                             .accessibilityAddTraits(.isHeader)
-                        SegmentedPicker(
+                        DSSegmentedControl(
                             L10n.Browse.downloadSaveTo,
                             options: SaveTarget.allCases,
                             selection: $target,

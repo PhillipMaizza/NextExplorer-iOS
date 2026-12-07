@@ -30,7 +30,7 @@ struct RegularAPITokenCreateSheet: View {
                 .accessibilityIdentifier(AccessibilityIdentifiers.Settings.apiTokenNameField)
             }
             FormSheetRow(L10n.ApiTokens.fieldAccess) {
-                SegmentedPicker(
+                DSSegmentedControl(
                     L10n.ApiTokens.fieldAccess,
                     options: APIToken.Scope.allCases,
                     selection: Binding(get: { form?.scope ?? .read }, set: { store.send(.scopeChanged($0)) })

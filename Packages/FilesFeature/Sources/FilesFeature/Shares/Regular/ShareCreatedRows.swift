@@ -119,7 +119,7 @@ struct ShareDirectLinkRow: View {
         if let choice = share.directLinkChoices.first(where: { $0.mode == mode }) ?? share.directLinkChoices.first {
             VStack(alignment: .leading, spacing: .space8) {
                 if share.directLinkChoices.count > 1 {
-                    SegmentedPicker(
+                    DSSegmentedControl(
                         L10n.CreateShare.directLinkMode,
                         options: share.directLinkChoices,
                         selection: Binding(get: { choice }, set: { mode = $0.mode }),

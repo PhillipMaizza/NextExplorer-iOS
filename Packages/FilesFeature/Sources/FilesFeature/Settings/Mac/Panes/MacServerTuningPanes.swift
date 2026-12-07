@@ -159,7 +159,7 @@ struct RegularFolderSizeSettingsPane: View {
     }
 
     private func modePicker(isFullWidth: Bool) -> some View {
-        SegmentedPicker(
+        DSSegmentedControl(
             L10n.FolderSizeSettings.running,
             options: FolderSizeMode.allCases,
             selection: Binding(get: { store.mode }, set: { store.send(.choiceChanged($0)) }),

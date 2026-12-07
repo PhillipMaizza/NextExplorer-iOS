@@ -43,7 +43,7 @@ struct ShareFormFields<Link: View>: View {
             .frame(maxWidth: .infinity, alignment: .topLeading)
             VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
                 DialogField(L10n.CreateShare.sectionWhoCanAccess) {
-                    SegmentedPicker(
+                    DSSegmentedControl(
                         L10n.CreateShare.sectionWhoCanAccess,
                         options: ShareTarget.allCases,
                         selection: target

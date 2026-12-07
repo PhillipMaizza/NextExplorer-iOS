@@ -119,7 +119,7 @@ struct ShareAudiencePopover: View {
             Text(L10n.CreateShare.sectionWhoCanAccess)
                 .type(.body2(.bold))
                 .accessibilityAddTraits(.isHeader)
-            SegmentedPicker(
+            DSSegmentedControl(
                 L10n.CreateShare.sectionWhoCanAccess,
                 options: ShareTarget.allCases,
                 selection: $store.target.sending(\.targetChanged)

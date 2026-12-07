@@ -55,7 +55,7 @@ struct SharedView: View {
             inset: PaneInset.sectionHeader,
             bottom: PaneInset.listGap
         ) {
-            SegmentedPicker(
+            DSSegmentedControl(
                 L10n.Shared.navigationTitle,
                 options: SharedFeature.Segment.allCases,
                 selection: segment,
