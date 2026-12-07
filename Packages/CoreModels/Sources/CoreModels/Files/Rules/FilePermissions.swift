@@ -1,6 +1,5 @@
 import Foundation
 
-/// One of the three POSIX permission scopes.
 public enum PermissionScope: CaseIterable, Hashable, Sendable {
     case owner
     case group
@@ -80,7 +79,6 @@ public struct FilePermissions: Decodable, Equatable, Sendable {
         return String(repeating: "0", count: max(0, 3 - raw.count)) + raw
     }
 
-    /// Whether `scope` currently holds `right`.
     public func can(_ scope: PermissionScope, _ right: PermissionRight) -> Bool {
         permissionBits & (right.bit << scope.shift) != 0
     }

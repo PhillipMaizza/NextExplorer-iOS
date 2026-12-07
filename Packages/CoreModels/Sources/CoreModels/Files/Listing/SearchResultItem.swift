@@ -22,7 +22,6 @@ public struct SearchResultItem: Codable, Equatable, Identifiable, Sendable {
     public static let directoryKind = "dir"
     public static let fileKind = "file"
 
-    /// The kind a hit for a folder or a file carries.
     public static func kind(isDirectory: Bool) -> String {
         isDirectory ? directoryKind : fileKind
     }

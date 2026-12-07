@@ -164,7 +164,6 @@ public struct VersionedFilesPage: Equatable, Sendable, Decodable {
     }
 }
 
-/// What the admin versions list is narrowed and ordered by.
 public struct VersionedFilesFilter: Equatable, Sendable {
     public var query: String
     public var zoneID: String?

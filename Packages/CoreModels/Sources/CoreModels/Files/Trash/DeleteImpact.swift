@@ -10,7 +10,6 @@ public struct DeleteImpact: Decodable, Equatable, Sendable {
         self.trash = trash
     }
 
-    /// Whether a delete of these items would send any of them to the trash.
     public var hasTrashBoundItems: Bool {
         (trash?.trashCount ?? 0) > 0
     }
