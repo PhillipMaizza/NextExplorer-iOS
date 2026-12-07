@@ -46,10 +46,10 @@ final class StubURLProtocol: URLProtocol {
     }
 
     override func startLoading() {
-        Self.onRequest?()
         Self.capturedRequest = request
         Self.requestsLock.withLock { Self.recordedRequests.append(request) }
         Self.capturedRequestBody = request.httpBody ?? request.httpBodyStream.map(Self.readBody)
+        Self.onRequest?()
         if let failure = Self.failure {
             client?.urlProtocol(self, didFailWithError: failure)
             return

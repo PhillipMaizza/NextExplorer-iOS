@@ -132,6 +132,9 @@ extension FilesClientLiveTests {
             let fileURL = try makeTempFile(contents: "abcd")
             defer { try? FileManager.default.removeItem(at: fileURL) }
             let service = FilesService(networkClient: .live(protocolClasses: [StubURLProtocol.self]))
+            let (arrivals, arrival) = AsyncStream.makeStream(of: Void.self)
+            StubURLProtocol.onRequest = { arrival.yield() }
+            defer { StubURLProtocol.onRequest = nil }
             let upload = Task {
                 try await service.uploadChunked(
                     FilesService.TusJob(
@@ -141,14 +144,12 @@ extension FilesClientLiveTests {
                 ) { _ in }
             }
 
-            while !StubURLProtocol.requests.contains(where: { $0.httpMethod == "PATCH" }) {
-                await Task.yield()
-            }
+            var iterator = arrivals.makeAsyncIterator()
+            await iterator.next()
+            await iterator.next()
             upload.cancel()
             _ = await upload.result
-            while !StubURLProtocol.requests.contains(where: { $0.httpMethod == "DELETE" }) {
-                await Task.yield()
-            }
+            await iterator.next()
 
             #expect(StubURLProtocol.requests.map(\.httpMethod) == ["POST", "PATCH", "DELETE"])
         }
