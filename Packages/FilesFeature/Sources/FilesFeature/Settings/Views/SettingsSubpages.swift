@@ -241,7 +241,7 @@ struct SettingsSubpage<Content: View>: View {
 private extension StoreOf<SettingsFeature> {
     static func settingsMenuPreview(isAdmin: Bool) -> StoreOf<SettingsFeature> {
         Store(initialState: SettingsFeature.State(
-            serverURL: URL(string: "https://example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.exampleURL,
             user: User(
                 id: "1",
                 username: "demo",

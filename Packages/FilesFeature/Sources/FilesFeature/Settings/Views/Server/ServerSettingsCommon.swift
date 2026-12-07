@@ -13,7 +13,7 @@ extension Character {
 }
 
 enum ServerSettingsPreview {
-    static let serverURL = URL(string: "https://files.example.com") ?? URL(fileURLWithPath: "/")
+    static let serverURL = SampleServer.filesURL
     static let errorMessage = "The server could not be reached."
     static let excludedPaths = ExcludedPaths(
         paths: [SampleName.backups, SampleName.tmpCache],

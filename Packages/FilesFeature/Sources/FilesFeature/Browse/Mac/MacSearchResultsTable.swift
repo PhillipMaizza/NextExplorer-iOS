@@ -128,7 +128,7 @@
                 ),
             ], onDeviceIDs: ["Photos/Trips/Beach.jpg"]),
             favoritePaths: ["Photos/Trips"],
-            serverURL: URL(string: "https://cloud.example.com"),
+            serverURL: SampleServer.cloudURL,
             onOpen: { _ in },
             fileActions: { _ in EmptyView() }
         )

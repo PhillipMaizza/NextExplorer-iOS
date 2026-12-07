@@ -124,7 +124,7 @@ struct DownloadQueueView: View {
 
 private extension DownloadQueueFeature.State {
     static func preview(_ jobs: [DownloadQueueFeature.DownloadJob]) -> Self {
-        var state = Self(serverURL: URL(string: "https://example.com") ?? URL(fileURLWithPath: "/"))
+        var state = Self(serverURL: SampleServer.exampleURL)
         state.jobs = IdentifiedArray(uniqueElements: jobs)
         return state
     }

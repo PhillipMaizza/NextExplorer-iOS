@@ -365,7 +365,7 @@ func isHiddenFileName(_ name: String) -> Bool {
             kind: "jpg",
             supportsThumbnail: true
         ),
-        serverURL: URL(string: "https://nextexplorer.example.com"),
+        serverURL: SampleServer.url,
         shouldShowThumbnails: true
     )
     .padding(.space16)
@@ -381,7 +381,7 @@ func isHiddenFileName(_ name: String) -> Bool {
             kind: "jpg",
             supportsThumbnail: true
         ),
-        serverURL: URL(string: "https://nextexplorer.example.com"),
+        serverURL: SampleServer.url,
         shouldShowThumbnails: false
     )
     .padding(.space16)

@@ -285,7 +285,7 @@ struct GridCellView: View {
             kind: "jpg",
             supportsThumbnail: true
         ),
-        serverURL: URL(string: "https://nextexplorer.example.com"),
+        serverURL: SampleServer.url,
         shouldShowThumbnails: true
     )
     .frame(width: Constants.previewWidth)
