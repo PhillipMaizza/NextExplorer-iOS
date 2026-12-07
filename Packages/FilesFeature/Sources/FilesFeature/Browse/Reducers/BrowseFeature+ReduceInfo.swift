@@ -50,6 +50,13 @@ extension BrowseFeature {
             state.infoPhase = .failed(error.userMessage)
             return .none
 
+        default:
+            return reduceInfo2(&state, action)
+        }
+    }
+
+    func reduceInfo2(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .infoUsageResponse(.success(usage)):
             // Kept only when the server actually reported disk figures: a denied path
             // answers all zeros, which the "Server disk" section shouldn't show.
@@ -88,6 +95,13 @@ extension BrowseFeature {
             guard let item = state.previewItem else { return .none }
             return openPreview(&state, item: item)
 
+        default:
+            return reduceInfo3(&state, action)
+        }
+    }
+
+    func reduceInfo3(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .previewEditTapped(item):
             // The gallery swiped to this file, so it becomes the preview; a fresh read so the
             // edit starts from what the server holds now.
@@ -128,6 +142,13 @@ extension BrowseFeature {
                   let url = FilesClient.rawFileURL(serverURL: state.serverURL, item: item) else { return .none }
             return .run { [openURL] _ in await openURL(url) }
 
+        default:
+            return reduceInfo4(&state, action)
+        }
+    }
+
+    func reduceInfo4(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .googleDocsPointerResponse(item, result):
             switch result {
             case let .success(url):
@@ -161,6 +182,13 @@ extension BrowseFeature {
             }
             return .none
 
+        default:
+            return reduceInfo5(&state, action)
+        }
+    }
+
+    func reduceInfo5(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .textSaveResponse(path, .failure(error)):
             let isStillOpen = path == state.previewItem?.id
             let pendingText = state.savingTexts.removeValue(forKey: path)

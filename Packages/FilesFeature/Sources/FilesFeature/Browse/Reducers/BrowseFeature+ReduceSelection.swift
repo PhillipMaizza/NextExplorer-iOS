@@ -6,7 +6,6 @@ import Localization
 import SwiftUI
 
 extension BrowseFeature {
-    /// Selecting rows and the bulk actions on the selection.
     func reduceSelection(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .preferenceToggled(key, value):
@@ -40,6 +39,13 @@ extension BrowseFeature {
             state.selectedItemIDs = []
             return .none
 
+        default:
+            return reduceBulkDelete(&state, action)
+        }
+    }
+
+    func reduceBulkDelete(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case .bulkDeleteTapped:
             let selected = state.selectedItems
             guard state.actions(for: selected).canDelete else { return .none }
@@ -82,46 +88,22 @@ extension BrowseFeature {
             state.fileActionErrorMessage = error.userMessage
             return refetchAfterAmbiguousFailure(&state, error)
 
-        case .bulkFavoriteTapped:
-            guard state.hasLoadedFavorites else { return .none }
-            return startBulkFavorite(&state)
+        default:
+            return reduceBulkDownload(&state, action)
+        }
+    }
 
-        case let .bulkFavoriteResponse(result):
-            state.isBulkActionInFlight = false
-            state.favoritePaths.formUnion(result.added)
-            state.favoritePaths.subtract(result.removed)
-            leaveSelectMode(&state)
-            if result.failedCount > 0 {
-                state.fileActionErrorMessage = L10n.Browse.bulkFavoriteFailed(result.failedCount, result.totalCount)
-            }
-            let didChangeAnything = !result.added.isEmpty || !result.removed.isEmpty
-            return didChangeAnything ? .send(.delegate(.favoritesChanged)) : .none
-
+    func reduceBulkDownload(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case .bulkDownloadTapped:
             let targets = state.selectedItems
             guard state.actions(for: targets).canDownload else { return .none }
             leaveSelectMode(&state)
-            #if os(macOS)
-                if targets.contains(where: \.isDirectory), targets.contains(where: { !$0.isDirectory }) {
-                    state.bulkDownloadChoice = Array(targets)
-                    return .none
-                }
-                return startBulkDownload(&state, targets: Array(targets))
-            #else
-                if targets.contains(where: \.isDirectory), targets.contains(where: { !$0.isDirectory }) {
-                    state.bulkDownloadChoice = Array(targets)
-                    return .none
-                }
-                if targets.allSatisfy(\.isDirectory) {
-                    return startDeviceDownload(
-                        state,
-                        targets: Array(targets),
-                        choice: .separateFiles,
-                        destination: .files
-                    )
-                }
-                return .send(.delegate(.downloadRequested(Array(targets))))
-            #endif
+            if targets.contains(where: \.isDirectory), targets.contains(where: { !$0.isDirectory }) {
+                state.bulkDownloadChoice = Array(targets)
+                return .none
+            }
+            return startBulkDownloadOfSelection(&state, targets: Array(targets))
 
         case let .bulkDownloadChoiceMade(choice):
             guard let targets = state.bulkDownloadChoice else { return .none }
@@ -143,6 +125,28 @@ extension BrowseFeature {
                 return startDeviceDownload(state, targets: targets, choice: choice, destination: destination)
         #endif
 
+        default:
+            return reduceBulkFavoriteOffline(&state, action)
+        }
+    }
+
+    func reduceBulkFavoriteOffline(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case .bulkFavoriteTapped:
+            guard state.hasLoadedFavorites else { return .none }
+            return startBulkFavorite(&state)
+
+        case let .bulkFavoriteResponse(result):
+            state.isBulkActionInFlight = false
+            state.favoritePaths.formUnion(result.added)
+            state.favoritePaths.subtract(result.removed)
+            leaveSelectMode(&state)
+            if result.failedCount > 0 {
+                state.fileActionErrorMessage = L10n.Browse.bulkFavoriteFailed(result.failedCount, result.totalCount)
+            }
+            let didChangeAnything = !result.added.isEmpty || !result.removed.isEmpty
+            return didChangeAnything ? .send(.delegate(.favoritesChanged)) : .none
+
         case .bulkOfflineTapped:
             let targets = state.selectedItems
             guard !targets.isEmpty else { return .none }
@@ -161,6 +165,17 @@ extension BrowseFeature {
         default:
             return .none
         }
+    }
+
+    private func startBulkDownloadOfSelection(_ state: inout State, targets: [FileItem]) -> Effect<Action> {
+        #if os(macOS)
+            return startBulkDownload(&state, targets: targets)
+        #else
+            if targets.allSatisfy(\.isDirectory) {
+                return startDeviceDownload(state, targets: targets, choice: .separateFiles, destination: .files)
+            }
+            return .send(.delegate(.downloadRequested(targets)))
+        #endif
     }
 
     func leaveSelectMode(_ state: inout State) {

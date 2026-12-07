@@ -57,6 +57,13 @@ extension BrowseFeature {
             guard !wasSearching, state.isInspectorOpen else { return search(&state) }
             return .merge(closeInfo(&state), search(&state))
 
+        default:
+            return reduceSearch2(&state, action)
+        }
+    }
+
+    func reduceSearch2(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .searchScopeChanged(scope):
             guard scope != state.searchScope else { return .none }
             state.searchScope = scope
@@ -94,6 +101,13 @@ extension BrowseFeature {
             state.volumeSearch.shortfall = SearchShortfall(page)
             return .none
 
+        default:
+            return reduceSearch3(&state, action)
+        }
+    }
+
+    func reduceSearch3(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .searchVolumesResponse(.failure(error), _):
             state.volumeSearch.results = []
             state.volumeSearch.shortfall = nil
@@ -136,6 +150,13 @@ extension BrowseFeature {
             state.infoSource = .search(result)
             return load
 
+        default:
+            return reduceSearch4(&state, action)
+        }
+    }
+
+    func reduceSearch4(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .searchResultTapped(result):
             guard !result.isDirectory else {
                 // Opening a folder ends the search, as in Finder, so the search never carries
@@ -180,6 +201,13 @@ extension BrowseFeature {
             where term != SearchTerm(state.searchQuery).text || state.elsewherePhase != .loading:
             return .none
 
+        default:
+            return reduceSearch5(&state, action)
+        }
+    }
+
+    func reduceSearch5(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .searchElsewhereResponse(.success(page), _):
             let folderPrefix = state.directoryPath + "/"
             state.elsewhereResults = page.items.filter { !$0.id.hasPrefix(folderPrefix) }
