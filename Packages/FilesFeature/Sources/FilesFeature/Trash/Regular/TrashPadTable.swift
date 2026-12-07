@@ -66,12 +66,11 @@
 
         private func sort(by column: TrashColumn) {
             let option = column.sortOption
-            if option == store.sortOption {
-                store.send(.sortDirectionChanged(store.sortDirection.toggled))
-            } else {
+            let direction = store.sortDirection.afterTapping(option, current: store.sortOption)
+            if option != store.sortOption {
                 store.send(.sortOptionChanged(option))
-                store.send(.sortDirectionChanged(.ascending))
             }
+            store.send(.sortDirectionChanged(direction))
         }
     }
 

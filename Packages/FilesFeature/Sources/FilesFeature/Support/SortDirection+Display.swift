@@ -12,4 +12,8 @@ extension BrowseFeature.SortDirection {
     var toggled: Self {
         self == .ascending ? .descending : .ascending
     }
+
+    func afterTapping<Option: Equatable>(_ option: Option, current: Option) -> Self {
+        option == current ? toggled : .ascending
+    }
 }
