@@ -131,7 +131,7 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
 
             case let .loadResponse(.failure(error)):
                 if state.loaded == nil {
-                    state.phase = .failed(error.userMessage)
+                    state.phase.loadFailed(error.userMessage)
                 } else {
                     state.errorMessage = error.userMessage
                 }

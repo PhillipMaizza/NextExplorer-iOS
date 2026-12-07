@@ -110,7 +110,7 @@ public struct AccessRulesFeature {
                 return .none
 
             case let .settingsResponse(.failure(error)):
-                state.phase = .failed(error.userMessage)
+                state.phase.loadFailed(error.userMessage)
                 return .none
 
             case .addRuleTapped:

@@ -23,6 +23,13 @@ enum SettingsFormPhase: Equatable {
         return nil
     }
 
+    mutating func loadFailed(_ message: String) {
+        switch self {
+        case .idle, .loading, .loaded, .failed: self = .failed(message)
+        case .unavailable, .saving: break
+        }
+    }
+
     mutating func beginReload() {
         switch self {
         case .idle, .loading, .failed: self = .loading

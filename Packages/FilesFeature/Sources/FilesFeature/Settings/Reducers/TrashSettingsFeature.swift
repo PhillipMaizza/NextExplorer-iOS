@@ -161,7 +161,7 @@ public struct TrashSettingsFeature {
 
             case let .settingsResponse(.failure(error)):
                 if state.loadedTrash == nil {
-                    state.phase = .failed(error.userMessage)
+                    state.phase.loadFailed(error.userMessage)
                 } else {
                     state.errorMessage = error.userMessage
                 }

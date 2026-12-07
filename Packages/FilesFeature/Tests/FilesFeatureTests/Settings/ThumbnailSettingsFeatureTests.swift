@@ -193,4 +193,13 @@ struct ThumbnailSettingsFeatureTests {
             $0.loaded = ThumbnailSettings()
         }
     }
+
+    @Test
+    func aFailedReloadKeepsTheNotAnAdminState() async {
+        var unavailable = ThumbnailSettingsFeature.State(serverURL: serverURL)
+        unavailable.phase = .unavailable
+        let store = store(state: unavailable)
+
+        await store.send(.settingsResponse(.failure(.offline)))
+    }
 }
