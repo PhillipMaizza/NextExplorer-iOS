@@ -3,15 +3,27 @@ import Foundation
 /// `GET /api/auth/totp`: whether the signed in account asks for a code at sign in, and how many
 /// recovery codes it has left (`twoFactorStatus` in `backend/src/services/users/twoFactor.js`).
 public struct TwoFactorStatus: Codable, Equatable, Sendable {
-    public let isEnabled: Bool
-    /// A secret was drawn but never confirmed with a code, so the second factor is still off.
-    public let isPending: Bool
+    public enum Phase: Equatable, Sendable {
+        case off
+        /// A secret was drawn but never confirmed with a code, so the second factor is still off.
+        case pending
+        case enabled
+    }
+
+    public let phase: Phase
     public let confirmedAt: String?
     public let recoveryCodesLeft: Int
 
+    public var isEnabled: Bool {
+        phase == .enabled
+    }
+
+    public var isPending: Bool {
+        phase == .pending
+    }
+
     public init(isEnabled: Bool, isPending: Bool = false, confirmedAt: String? = nil, recoveryCodesLeft: Int = 0) {
-        self.isEnabled = isEnabled
-        self.isPending = isPending
+        phase = isEnabled ? .enabled : (isPending ? .pending : .off)
         self.confirmedAt = confirmedAt
         self.recoveryCodesLeft = recoveryCodesLeft
     }
@@ -21,6 +33,24 @@ public struct TwoFactorStatus: Codable, Equatable, Sendable {
         case isPending = "pending"
         case confirmedAt
         case recoveryCodesLeft
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        try self.init(
+            isEnabled: container.decode(Bool.self, forKey: .isEnabled),
+            isPending: container.decodeIfPresent(Bool.self, forKey: .isPending) ?? false,
+            confirmedAt: container.decodeIfPresent(String.self, forKey: .confirmedAt),
+            recoveryCodesLeft: container.decode(Int.self, forKey: .recoveryCodesLeft)
+        )
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(isEnabled, forKey: .isEnabled)
+        try container.encode(isPending, forKey: .isPending)
+        try container.encodeIfPresent(confirmedAt, forKey: .confirmedAt)
+        try container.encode(recoveryCodesLeft, forKey: .recoveryCodesLeft)
     }
 }
 
