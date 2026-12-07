@@ -246,6 +246,26 @@ struct ClientCertificateStorageTests {
         #expect(store.summary(for: origin) != nil)
     }
 
+    @Test("A certificate whose record can't be saved is not left listed as installed")
+    func recordFailureLeavesNothingListed() throws {
+        let backing = KeychainClient.inMemory()
+        let origin = ClientCertificateOrigin(host: TestHost.example, port: 443)
+        var failing = backing
+        failing.save = { key, data in
+            if key == origin.keychainKey {
+                throw KeychainError.unexpectedStatus(-25308)
+            }
+            try backing.save(key, data)
+        }
+
+        #expect(throws: ClientCertificateImportError.storage) {
+            try ClientIdentityStore(keychain: failing).install(
+                pkcs12: MutualTLSFixtures.data(.clientIdentity), passphrase: MutualTLSFixtures.passphrase, for: origin
+            )
+        }
+        #expect(ClientIdentityStore(keychain: backing).installedOrigins().isEmpty)
+    }
+
     @Test("Server trust challenges are left to the trust evaluator")
     func ignoresOtherChallenges() {
         let handler = ClientCertificateChallengeHandler(store: ClientIdentityStore(keychain: .inMemory()))

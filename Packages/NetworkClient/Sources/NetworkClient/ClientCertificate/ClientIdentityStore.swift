@@ -43,10 +43,14 @@ public final class ClientIdentityStore: @unchecked Sendable {
     ) throws(ClientCertificateImportError) -> ClientCertificateSummary {
         let decoded = try PKCS12Identity.decode(pkcs12, passphrase: passphrase)
         let record = Record(pkcs12: pkcs12, passphrase: passphrase, summary: decoded.summary)
+        let wasListed = lock.withLock { ((try? loadIndex()) ?? []).contains(origin) }
         do {
             try updateIndex { $0.insert(origin) }
             try keychain.save(origin.keychainKey, JSONEncoder().encode(record))
         } catch {
+            if !wasListed {
+                try? updateIndex { $0.remove(origin) }
+            }
             throw .storage
         }
         setEntry(.stored(record, decoded), for: origin)
