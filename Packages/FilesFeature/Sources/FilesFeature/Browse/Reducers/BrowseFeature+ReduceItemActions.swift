@@ -47,11 +47,11 @@ extension BrowseFeature {
             return confirmRename(&state, newName: newName)
 
         default:
-            return reduceItemActions2(&state, action)
+            return reducePreviewShortcuts(&state, action)
         }
     }
 
-    func reduceItemActions2(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reducePreviewShortcuts(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .openDownloadsFromPreview:
             let clock = clock
@@ -80,11 +80,11 @@ extension BrowseFeature {
             )
 
         default:
-            return reduceItemActions3(&state, action)
+            return reduceRenameResponse(&state, action)
         }
     }
 
-    func reduceItemActions3(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceRenameResponse(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .renameResponse(.success(result)):
             state.isPerformingFileAction = false
@@ -126,11 +126,11 @@ extension BrowseFeature {
             return refetchAfterAmbiguousFailure(&state, error)
 
         default:
-            return reduceItemActions4(&state, action)
+            return reduceNewFolder(&state, action)
         }
     }
 
-    func reduceItemActions4(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceNewFolder(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .newFolderTapped:
             // The menu hides it where the folder refuses new folders; a keyboard shortcut
@@ -165,11 +165,11 @@ extension BrowseFeature {
             return .none
 
         default:
-            return reduceItemActions5(&state, action)
+            return reduceNewFileStart(&state, action)
         }
     }
 
-    func reduceItemActions5(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceNewFileStart(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .newFileTapped:
             guard state.canCreateFileHere else { return .none }
@@ -197,7 +197,7 @@ extension BrowseFeature {
             return confirmNewFile(&state, name: name)
 
         default:
-            return reduceItemActions6(&state, action)
+            return reduceNewFileFinishAndDelete(&state, action)
         }
     }
 

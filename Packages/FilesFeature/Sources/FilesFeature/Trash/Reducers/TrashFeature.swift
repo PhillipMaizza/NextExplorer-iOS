@@ -36,34 +36,6 @@ public struct TrashFeature {
             self.serverURL = serverURL
             restore = TrashRestoreFeature.State(serverURL: serverURL)
         }
-
-        public var isBusy: Bool {
-            confirmPhase.isRunning || restore.isRestoring
-        }
-
-        public var selectedItems: [TrashItem] {
-            items.filter { selectedIDs.contains($0.id) }
-        }
-
-        /// The items in the order the list shows them.
-        public var displayedItems: [TrashItem] {
-            let term = searchQuery.trimmingCharacters(in: .whitespaces)
-            let matches = term.isEmpty
-                ? items.elements
-                : items.elements.filter { $0.name.localizedStandardContains(term) }
-            return matches.sorted(by: sortOption, sortDirection)
-        }
-
-        public var searchMiss: String? {
-            searchQuery.trimmingCharacters(in: .whitespaces).isEmpty || !displayedItems.isEmpty
-                ? nil
-                : L10n.EmptyState.noSearchMatches(searchQuery)
-        }
-
-        public var isAllSelected: Bool {
-            let shown = displayedItems
-            return !shown.isEmpty && selectedIDs.count == shown.count
-        }
     }
 
     public enum Confirmation: Equatable, Sendable {

@@ -7,7 +7,7 @@ import Localization
 import SwiftUI
 
 extension BrowseFeature {
-    func reduceItemActions6(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceNewFileFinishAndDelete(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .newFileResponse(.success(file)):
             state.isPerformingFileAction = false
@@ -47,11 +47,11 @@ extension BrowseFeature {
             return confirmDelete(&state)
 
         default:
-            return reduceItemActions7(&state, action)
+            return reduceDeleteOutcome(&state, action)
         }
     }
 
-    func reduceItemActions7(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceDeleteOutcome(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .deleteConfirmedFromPreview:
             return .merge(
@@ -94,11 +94,11 @@ extension BrowseFeature {
             return extractZip(&state, ArchivePasswordPrompt(item: item, destination: .currentFolder), password: nil)
 
         default:
-            return reduceItemActions8(&state, action)
+            return reduceArchivePassword(&state, action)
         }
     }
 
-    func reduceItemActions8(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceArchivePassword(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case var .archivePasswordRequired(prompt):
             state.isPerformingFileAction = false
@@ -136,11 +136,11 @@ extension BrowseFeature {
             return .none
 
         default:
-            return reduceItemActions9(&state, action)
+            return reduceCompress(&state, action)
         }
     }
 
-    func reduceItemActions9(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceCompress(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .extractResponse(.failure(error)):
             state.isPerformingFileAction = false
@@ -180,11 +180,11 @@ extension BrowseFeature {
             }
 
         default:
-            return reduceItemActions10(&state, action)
+            return reduceKeptShareAndDownload(&state, action)
         }
     }
 
-    func reduceItemActions10(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceKeptShareAndDownload(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .keptShareResolved(urls):
             guard !urls.isEmpty else {

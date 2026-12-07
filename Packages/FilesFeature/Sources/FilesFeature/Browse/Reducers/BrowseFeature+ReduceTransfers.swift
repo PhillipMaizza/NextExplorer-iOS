@@ -8,7 +8,7 @@ import ShareUploads
 import SwiftUI
 
 extension BrowseFeature {
-    func reduceMoves6(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceSelectionActions(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .redoResponse(.success(entry)):
             state.isPerformingFileAction = false
@@ -43,11 +43,11 @@ extension BrowseFeature {
             return .send(.renameTapped(items[0]))
 
         default:
-            return reduceMoves7(&state, action)
+            return reduceDropAndInfoSelection(&state, action)
         }
     }
 
-    func reduceMoves7(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceDropAndInfoSelection(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .itemsDroppedOnFolder(ids, folder):
             guard folder.isDirectory, state.access?.canDelete ?? false else { return .none }
@@ -80,11 +80,11 @@ extension BrowseFeature {
             return .send(.infoTapped(item))
 
         default:
-            return reduceMoves8(&state, action)
+            return reduceTransferDestination(&state, action)
         }
     }
 
-    func reduceMoves8(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceTransferDestination(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .destinationPicker(.presented(.delegate(.confirmed(destination)))):
             guard let picker = state.destinationPicker else { return .none }
@@ -122,11 +122,11 @@ extension BrowseFeature {
             }
 
         default:
-            return reduceMoves9(&state, action)
+            return reduceTransferConflict(&state, action)
         }
     }
 
-    func reduceMoves9(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceTransferConflict(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .transferConflictResolved(choice):
             guard let conflict = state.transferConflict else { return .none }
@@ -156,11 +156,11 @@ extension BrowseFeature {
             return .merge(.cancel(id: state.cancelID(.transfer)), load(&state))
 
         default:
-            return reduceMoves10(&state, action)
+            return reduceTransferResponse(&state, action)
         }
     }
 
-    func reduceMoves10(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceTransferResponse(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .transferResponse(.success(outcome)):
             let sources = state.pendingTransferRetry?.items ?? []

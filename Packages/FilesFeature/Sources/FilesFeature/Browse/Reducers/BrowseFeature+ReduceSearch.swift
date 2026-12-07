@@ -58,11 +58,11 @@ extension BrowseFeature {
             return .merge(closeInfo(&state), search(&state))
 
         default:
-            return reduceSearch2(&state, action)
+            return reduceSearchScope(&state, action)
         }
     }
 
-    func reduceSearch2(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceSearchScope(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .searchScopeChanged(scope):
             guard scope != state.searchScope else { return .none }
@@ -102,11 +102,11 @@ extension BrowseFeature {
             return .none
 
         default:
-            return reduceSearch3(&state, action)
+            return reduceSearchFilters(&state, action)
         }
     }
 
-    func reduceSearch3(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceSearchFilters(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .searchVolumesResponse(.failure(error), _):
             state.volumeSearch.results = []
@@ -151,11 +151,11 @@ extension BrowseFeature {
             return load
 
         default:
-            return reduceSearch4(&state, action)
+            return reduceSearchResults(&state, action)
         }
     }
 
-    func reduceSearch4(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceSearchResults(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .searchResultTapped(result):
             guard !result.isDirectory else {
@@ -202,11 +202,11 @@ extension BrowseFeature {
             return .none
 
         default:
-            return reduceSearch5(&state, action)
+            return reduceElsewhereAndSort(&state, action)
         }
     }
 
-    func reduceSearch5(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceElsewhereAndSort(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .searchElsewhereResponse(.success(page), _):
             let folderPrefix = state.directoryPath + "/"

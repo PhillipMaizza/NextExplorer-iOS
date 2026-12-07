@@ -51,11 +51,11 @@ extension BrowseFeature {
             return .none
 
         default:
-            return reduceInfo2(&state, action)
+            return reduceFolderUsageAndPreviewClose(&state, action)
         }
     }
 
-    func reduceInfo2(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceFolderUsageAndPreviewClose(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .infoUsageResponse(.success(usage)):
             // Kept only when the server actually reported disk figures: a denied path
@@ -96,11 +96,11 @@ extension BrowseFeature {
             return openPreview(&state, item: item)
 
         default:
-            return reduceInfo3(&state, action)
+            return reducePreviewFileAndText(&state, action)
         }
     }
 
-    func reduceInfo3(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reducePreviewFileAndText(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .previewEditTapped(item):
             // The gallery swiped to this file, so it becomes the preview; a fresh read so the
@@ -143,11 +143,11 @@ extension BrowseFeature {
             return .run { [openURL] _ in await openURL(url) }
 
         default:
-            return reduceInfo4(&state, action)
+            return reduceTextEditing(&state, action)
         }
     }
 
-    func reduceInfo4(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceTextEditing(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .googleDocsPointerResponse(item, result):
             switch result {
@@ -183,11 +183,11 @@ extension BrowseFeature {
             return .none
 
         default:
-            return reduceInfo5(&state, action)
+            return reduceTextSaveConflict(&state, action)
         }
     }
 
-    func reduceInfo5(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceTextSaveConflict(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .textSaveResponse(path, .failure(error)):
             let isStillOpen = path == state.previewItem?.id

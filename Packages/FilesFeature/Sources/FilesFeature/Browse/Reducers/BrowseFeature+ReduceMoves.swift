@@ -50,11 +50,11 @@ extension BrowseFeature {
             return stageDirectUpload(urls, destination: folder.id)
 
         default:
-            return reduceMoves2(&state, action)
+            return reduceUploadReview(&state, action)
         }
     }
 
-    func reduceMoves2(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceUploadReview(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .directUploadStaged(files, destination, _):
             guard !files.isEmpty else {
@@ -101,11 +101,11 @@ extension BrowseFeature {
             return .none
 
         default:
-            return reduceMoves3(&state, action)
+            return reduceCopyAndMoveTaps(&state, action)
         }
     }
 
-    func reduceMoves3(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceCopyAndMoveTaps(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .copyTapped(item):
             guard state.actions(for: item).canCopy else { return .none }
@@ -138,11 +138,11 @@ extension BrowseFeature {
             return .none
 
         default:
-            return reduceMoves4(&state, action)
+            return reduceClipboard(&state, action)
         }
     }
 
-    func reduceMoves4(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceClipboard(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .bulkCopyTapped:
             let items = state.selectedItems
@@ -187,11 +187,11 @@ extension BrowseFeature {
             return .concatenate(.send(.tableSelectionChanged([id])), .send(.rowTapped(item)))
 
         default:
-            return reduceMoves5(&state, action)
+            return reduceUndoRedo(&state, action)
         }
     }
 
-    func reduceMoves5(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceUndoRedo(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .scrollTargetShown:
             state.scrollTargetID = nil
@@ -230,7 +230,7 @@ extension BrowseFeature {
             return redo(&state)
 
         default:
-            return reduceMoves6(&state, action)
+            return reduceSelectionActions(&state, action)
         }
     }
 }

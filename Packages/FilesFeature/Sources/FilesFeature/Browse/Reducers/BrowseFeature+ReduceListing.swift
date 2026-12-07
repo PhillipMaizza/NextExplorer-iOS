@@ -57,11 +57,11 @@ extension BrowseFeature {
             return .none
 
         default:
-            return reduceListing2(&state, action)
+            return reduceOfflineRemoval(&state, action)
         }
     }
 
-    func reduceListing2(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceOfflineRemoval(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .offlineRemovalConfirmed:
             guard let request = state.offlineRemoval else { return .none }
@@ -99,11 +99,11 @@ extension BrowseFeature {
             return .none
 
         default:
-            return reduceListing3(&state, action)
+            return reduceOfflineToggle(&state, action)
         }
     }
 
-    func reduceListing3(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceOfflineToggle(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .offlineToggleTapped(item):
             if state.offlineItemIDs.contains(item.id) || state.searchOnDeviceIDs.contains(item.id) {
@@ -119,11 +119,11 @@ extension BrowseFeature {
             return .send(.delegate(.offlinePinRequested([item])))
 
         default:
-            return reduceListing4(&state, action)
+            return reduceItemsResponse(&state, action)
         }
     }
 
-    func reduceListing4(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceItemsResponse(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .itemsResponse(.success(result)):
             state.phase = .loaded
@@ -158,11 +158,11 @@ extension BrowseFeature {
             )
 
         default:
-            return reduceListing5(&state, action)
+            return reduceItemsResponseFailure(&state, action)
         }
     }
 
-    func reduceListing5(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceItemsResponseFailure(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .itemsResponse(.failure(error)):
             state.listingFailure = ListingFailure(error)
@@ -186,11 +186,11 @@ extension BrowseFeature {
             .cancellable(id: state.cancelID(.load))
 
         default:
-            return reduceListing6(&state, action)
+            return reduceResolvedListings(&state, action)
         }
     }
 
-    func reduceListing6(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceResolvedListings(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .offlineListingResolved(cached, error):
             // Offline (server unreachable) with a copy to show: keep it on screen under the
@@ -233,11 +233,11 @@ extension BrowseFeature {
             return computeOfflineAvailability(&state)
 
         default:
-            return reduceListing7(&state, action)
+            return reduceCachedListingPaint(&state, action)
         }
     }
 
-    func reduceListing7(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceCachedListingPaint(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .cachedListingPainted(cached):
             guard state.phase == .loading, state.items.isEmpty else { return .none }
@@ -248,21 +248,21 @@ extension BrowseFeature {
             return .none
 
         default:
-            return reduceListing8(&state, action)
+            return reduceServerFeatures(&state, action)
         }
     }
 
-    func reduceListing8(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceServerFeatures(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .serverFeaturesResponse(features):
             applyServerFeatures(&state, features)
 
         default:
-            reduceListing9(&state, action)
+            reduceSpaceShortcuts(&state, action)
         }
     }
 
-    func reduceListing9(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceSpaceShortcuts(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .personalSpaceTapped:
             return .send(.delegate(.openPath(path: PersonalSpace.rootPath, title: L10n.Browse.myFiles)))
