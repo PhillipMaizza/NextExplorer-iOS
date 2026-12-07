@@ -220,6 +220,32 @@ struct ClientCertificateStorageTests {
         #expect(store.summary(for: origin) == nil)
     }
 
+    @Test("A renewal whose index can't be saved keeps the certificate already installed")
+    func indexFailureKeepsTheOldCertificate() throws {
+        let backing = KeychainClient.inMemory()
+        let origin = ClientCertificateOrigin(host: TestHost.example, port: 443)
+        let installed = ClientIdentityStore(keychain: backing)
+        try installed.install(
+            pkcs12: MutualTLSFixtures.data(.clientIdentity), passphrase: MutualTLSFixtures.passphrase, for: origin
+        )
+        var failing = backing
+        failing.save = { key, data in
+            if key == "clientIdentity.index" {
+                throw KeychainError.unexpectedStatus(-25308)
+            }
+            try backing.save(key, data)
+        }
+        let store = ClientIdentityStore(keychain: failing)
+
+        #expect(throws: ClientCertificateImportError.storage) {
+            try store.install(
+                pkcs12: MutualTLSFixtures.data(.clientIdentity), passphrase: MutualTLSFixtures.passphrase, for: origin
+            )
+        }
+        #expect(try backing.load(origin.keychainKey) != nil)
+        #expect(store.summary(for: origin) != nil)
+    }
+
     @Test("Server trust challenges are left to the trust evaluator")
     func ignoresOtherChallenges() {
         let handler = ClientCertificateChallengeHandler(store: ClientIdentityStore(keychain: .inMemory()))

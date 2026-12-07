@@ -44,15 +44,9 @@ public final class ClientIdentityStore: @unchecked Sendable {
         let decoded = try PKCS12Identity.decode(pkcs12, passphrase: passphrase)
         let record = Record(pkcs12: pkcs12, passphrase: passphrase, summary: decoded.summary)
         do {
+            try updateIndex { $0.insert(origin) }
             try keychain.save(origin.keychainKey, JSONEncoder().encode(record))
         } catch {
-            throw .storage
-        }
-        do {
-            try updateIndex { $0.insert(origin) }
-        } catch {
-            // Unindexed, signing out could not find it to remove it: refuse the install instead.
-            try? keychain.delete(origin.keychainKey)
             throw .storage
         }
         setEntry(.stored(record, decoded), for: origin)
