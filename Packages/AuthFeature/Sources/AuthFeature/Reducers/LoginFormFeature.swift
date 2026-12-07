@@ -114,29 +114,7 @@ public struct LoginFormFeature {
                 return .concatenate(Self.cancelInFlightWork(), lookUpCertificateInUse(state))
 
             case let .hostChanged(rawText):
-                let text = String(rawText.prefix(LoginFormConstants.maxHostInputLength))
-                // The Mac text field reports its text again when the window's state changes, with
-                // nothing edited. Treating that as a new address would cancel a connection test in
-                // flight and drop the certificate offer.
-                guard text != state.host else { return .none }
-                state.host = text
-                let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-                if trimmed.isEmpty {
-                    state.isSchemeSetByUser = false
-                } else if trimmed.hasPrefix("http://") {
-                    state.scheme = .http
-                    state.isSchemeSetByUser = false
-                } else if trimmed.hasPrefix("https://") {
-                    state.scheme = .https
-                    state.isSchemeSetByUser = false
-                } else if !state.isSchemeSetByUser, let first = trimmed.first {
-                    // A leading digit is an IP (a homelab box, so http); a hostname is a
-                    // public server (so https). A LAN hostname that needs http is the one
-                    // case the user fixes with the picker: and then it sticks.
-                    state.scheme = first.isNumber ? .http : .https
-                }
-                state.resetConnection()
-                return .concatenate(Self.cancelInFlightWork(), lookUpCertificateInUse(state))
+                return hostChanged(&state, rawText)
 
             case let .identifierChanged(text):
                 let identifier = String(text.prefix(LoginFormConstants.maxIdentifierLength))
@@ -153,19 +131,7 @@ public struct LoginFormFeature {
                 return .none
 
             case let .codeChanged(text):
-                switch state.codeMode {
-                case .recovery:
-                    state.code = String(text.prefix(LoginFormConstants.maxRecoveryCodeLength))
-                    return .none
-                case .authenticator:
-                    // Pasting "123 456" or "123-456" still lands as six digits.
-                    state
-                        .code = String(text.filter { Self.asciiDigits.contains($0) }
-                            .prefix(Self.authenticatorCodeLength))
-                    guard state.code.count == Self.authenticatorCodeLength,
-                          state.submitPhase == .idle else { return .none }
-                    return .send(.codeSubmitButtonTapped)
-                }
+                return codeChanged(&state, text)
 
             case .toggleCodeModeTapped:
                 state.codeMode = state.codeMode == .authenticator ? .recovery : .authenticator
@@ -226,36 +192,7 @@ public struct LoginFormFeature {
                 )
 
             case let .testConnectionResponse(.success(status)):
-                state.authStatus = status
-                state.diagnostics.record(
-                    "server status: password sign in \(status.isLocalEnabled ? "on" : "off"), single sign on \(status.isOIDCEnabled ? "on" : "off"), redirected to https \(status.isRedirectedToHTTPS)",
-                    at: now
-                )
-                state.certificatePrompt = nil
-                // The server sent http to https: sign in there directly, or the password is lost
-                // in the redirect (and would travel unencrypted first).
-                if status.isRedirectedToHTTPS {
-                    state.scheme = .https
-                    if let host = Self.hostText(state.host, port: status.redirectedPort) {
-                        state.host = host
-                    }
-                }
-                let clock = clock
-                guard status.isLocalEnabled || status.isOIDCEnabled else {
-                    state.connectionPhase = .failure
-                    state.errorMessage = Self.message(for: .noAuthMethodsEnabled)
-                    return Self.scheduleRevertToIdle(clock)
-                }
-                state.connectionPhase = .success
-                return .merge(
-                    .run { send in
-                        try await clock.sleep(for: LoginFormConstants.successDisplayDuration)
-                        await send(.advanceToCredentials)
-                    }
-                    .cancellable(id: CancelID.successAdvance, cancelInFlight: true),
-                    lookUpCertificateInUse(state),
-                    fetchBranding(state)
-                )
+                return statusReceived(&state, status)
 
             case let .testConnectionResponse(.failure(error)):
                 state.connectionPhase = .failure
@@ -285,32 +222,7 @@ public struct LoginFormFeature {
                 return .none
 
             case .continueButtonTapped:
-                guard state.authStatus?.isLocalEnabled == true,
-                      let url = Self.normalizedURL(scheme: state.scheme, host: state.host)
-                else {
-                    return .none
-                }
-                let identifier = state.identifier.trimmingCharacters(in: .whitespacesAndNewlines)
-                state.submitPhase = .submitting
-                state.clearError()
-                let password = state.password
-                state.diagnostics.record(
-                    "sign in: sending, name \(LoginDiagnostics.describe(identifier: state.identifier)), password \(LoginDiagnostics.describe(password: password))",
-                    at: now
-                )
-                let authClient = authClient
-                let clock = clock
-                return .run { send in
-                    async let result = Self.result { try await authClient.login(url, identifier, password) }
-                    // Hold the spinner up briefly so it reads even when the call resolves fast.
-                    try? await clock.sleep(for: LoginFormConstants.minimumSpinnerDuration)
-                    switch await result {
-                    case let .success(user): await send(.submitSucceeded(user, url))
-                    case .failure(.secondFactorRequired): await send(.secondFactorRequested)
-                    case let .failure(error): await send(.submitFailed(error))
-                    }
-                }
-                .cancellable(id: CancelID.submit, cancelInFlight: true)
+                return passwordSubmitted(&state)
 
             case .secondFactorRequested:
                 state.logError("sign in", .secondFactorRequired, at: now)
@@ -321,28 +233,7 @@ public struct LoginFormFeature {
                 return .none
 
             case .codeSubmitButtonTapped:
-                let code = state.code.trimmingCharacters(in: .whitespacesAndNewlines)
-                guard state.currentPage == .secondFactor,
-                      state.submitPhase == .idle,
-                      !code.isEmpty,
-                      let url = Self.normalizedURL(scheme: state.scheme, host: state.host)
-                else {
-                    return .none
-                }
-                state.submitPhase = .submitting
-                state.clearError()
-                state.diagnostics.record("code: sending, \(LoginDiagnostics.describe(code: code))", at: now)
-                let authClient = authClient
-                let clock = clock
-                return .run { send in
-                    async let result = Self.result { try await authClient.loginTOTP(url, code) }
-                    try? await clock.sleep(for: LoginFormConstants.minimumSpinnerDuration)
-                    switch await result {
-                    case let .success(user): await send(.submitSucceeded(user, url))
-                    case let .failure(error): await send(.submitFailed(error))
-                    }
-                }
-                .cancellable(id: CancelID.submit, cancelInFlight: true)
+                return codeSubmitted(&state)
 
             case let .submitSucceeded(user, url):
                 state.diagnostics.record("sign in: signed in", at: now)
@@ -350,20 +241,7 @@ public struct LoginFormFeature {
                 return handOff(clock, user, url, id: .successAdvance)
 
             case let .submitFailed(error):
-                state.logError(state.currentPage == .secondFactor ? "code" : "sign in", error, at: now)
-                state.submitPhase = .failure
-                if error == .secondFactorExpired {
-                    state.currentPage = .credentials
-                    state.code = ""
-                    state.codeMode = .authenticator
-                }
-                // Six boxes full of a wrong code would have to be erased one by one.
-                if error == .invalidCode, state.codeMode == .authenticator {
-                    state.code = ""
-                }
-                state.errorMessage = Self.message(for: error)
-                state.invalidFieldsScope = (error == .invalidCredentials) ? .identifierAndPassword : nil
-                return Self.scheduleSubmitRevert(clock)
+                return submitFailed(&state, error)
 
             case .ssoButtonTapped:
                 guard state.authStatus?.isOIDCEnabled == true,
