@@ -12,6 +12,7 @@ struct BrowseFolderSortTests {
     private enum Constants {
         static let newestFirst = FolderSort(field: BrowseFeature.SortOption.dateModified.rawValue, isAscending: false)
         static let largestFirst = FolderSort(field: BrowseFeature.SortOption.size.rawValue, isAscending: false)
+        static let nameZToA = FolderSort(field: BrowseFeature.SortOption.name.rawValue, isAscending: false)
         static let customColumn = FolderSort(field: "bitrate", isAscending: false)
     }
 
@@ -44,8 +45,7 @@ struct BrowseFolderSortTests {
     @Test("Changing the sort applies at once, saves it for the folder and keeps what the server stored")
     func changingTheSortSavesItForTheFolder() async {
         let sent = LockIsolated<[String]>([])
-        let state = folder(saved: [:])
-        state.$defaultSortDirection.withLock { $0 = .descending }
+        let state = folder(saved: [TestPath.documentsWork: Constants.nameZToA])
         let store = BrowseFixtures.store(state) {
             $0.filesClient.saveFolderSort = { _, path, sort in
                 sent.withValue { $0.append(path) }
