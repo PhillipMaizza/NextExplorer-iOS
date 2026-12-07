@@ -27,8 +27,7 @@ public struct MainTabView: View {
     /// view has already mounted: that transition would otherwise fire `.appBecameActive` and
     /// stomp on whatever `onAppear` just loaded. This tracks past the first activation so only
     /// a genuine later background→active resume triggers a sync.
-    @State private var hasBecomeActiveBefore = false
-    @State private var lastActiveSync = Date.distantPast
+    @State private var lastActiveSync: Date?
     /// Tabs whose content has actually been selected at least once. A non Browse `Tab` builds
     /// its `NavigationStack` off screen while the launch splash still covers the window, and
     /// UIKit lays that nav bar out at the wrong size and never revisits it (large title stuck
@@ -153,13 +152,14 @@ public struct MainTabView: View {
         }
         .onChange(of: scenePhase) { _, newPhase in
             guard newPhase == .active else { return }
-            guard hasBecomeActiveBefore else {
-                hasBecomeActiveBefore = true
+            guard lastActiveSync != nil else {
                 lastActiveSync = Date()
                 return
             }
             #if os(macOS)
-                guard Date().timeIntervalSince(lastActiveSync) >= Constants.macActiveSyncInterval else { return }
+                if let lastActiveSync, Date().timeIntervalSince(lastActiveSync) < Constants.macActiveSyncInterval {
+                    return
+                }
             #endif
             lastActiveSync = Date()
             store.send(.appBecameActive)
