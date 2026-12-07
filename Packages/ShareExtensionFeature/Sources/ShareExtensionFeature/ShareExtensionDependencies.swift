@@ -18,7 +18,6 @@ public extension DirectoryCacheStore {
     )
 }
 
-/// The dependencies the Share Extension runs with that differ from the app's.
 public enum ShareExtensionDependencies {
     /// Browsing from the extension (the folder picker, the default folder check) never persists a
     /// directory listing.

@@ -106,7 +106,6 @@ private extension ShareUploadStatus {
     }
 }
 
-/// The files that could not be prepared, each by name with the cause.
 struct ShareUploadFailureList: View {
     let failures: [ItemFailure]
 
@@ -165,7 +164,6 @@ struct ShareUploadActions: View {
 }
 
 extension ShareUploadFeature.State {
-    /// Whether the footer has anything to show.
     func hasActions(canOpenApp: Bool) -> Bool {
         primaryAction(canOpenApp: canOpenApp) != nil || secondaryAction(canOpenApp: canOpenApp) != nil
     }

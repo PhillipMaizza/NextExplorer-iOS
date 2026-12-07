@@ -5,18 +5,15 @@ import Foundation
 import ShareUploads
 import UniformTypeIdentifiers
 
-/// Why one shared item could not be staged.
 public enum ItemFailureCause: Hashable, Sendable {
     case cannotRead
     case notEnoughSpace
-    /// A folder was shared: only files can be uploaded.
     case folder
     case other
 }
 
 /// One shared item that could not be prepared, named so the user knows which file to share again.
 public struct ItemFailure: Equatable, Sendable, Identifiable {
-    /// The item's position among everything shared.
     public let index: Int
     public let name: String
     public let cause: ItemFailureCause
@@ -76,7 +73,6 @@ public struct SharedItemName: Equatable, Sendable {
 @DependencyClient
 public struct SharedItemsClient: Sendable {
     public var count: @Sendable () -> Int = { 0 }
-    /// How many of the items are Live Photos, which upload as the still and its motion video.
     public var livePhotoCount: @Sendable () -> Int = { 0 }
     /// Each item's name, in order, for the share sheet to offer for editing.
     public var names: @Sendable () -> [SharedItemName] = { [] }

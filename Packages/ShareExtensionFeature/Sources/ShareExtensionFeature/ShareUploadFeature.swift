@@ -56,26 +56,21 @@ public struct ShareUploadFeature {
     public struct State: Equatable, Sendable {
         public var phase: Phase = .loading
         public var itemCount = 0
-        /// How many of them are Live Photos, whose motion video goes along with the still.
         public var livePhotoCount = 0
         /// How many items the running preparation pass reads (a retry reads only the failures).
         public var preparingTotal = 0
         public var progress = PreparationProgress()
-        /// How many files are staged and waiting, across every pass.
         public var stagedCount = 0
         /// How many of them are too big to send from here and wait for the app.
         public var deferredCount = 0
-        /// The items the last pass could not prepare, by name.
         public var failures: [ItemFailure] = []
         public var notice: Notice?
         public var credentials: SessionCredentials?
-        /// Every signed in account, to pick which one receives the files.
         public var accounts: [SessionCredentials] = []
         /// `""` until a folder is chosen: the server refuses uploads to the root.
         public var destination = ""
         /// Settings' "Upload Without Asking" for this account: uploads once the connection checks out.
         public var shouldUploadWithoutAsking = false
-        /// Each shared item's name, editable before the upload starts.
         public var names: [EditableItemName] = []
         @Presents public var folderPicker: DestinationPickerFeature.State?
 

@@ -131,7 +131,6 @@ struct ShareUploadAccountMenu: View {
     }
 }
 
-/// The chosen folder, tapping it opens the folder picker.
 struct ShareUploadFolderButton: View {
     let store: StoreOf<ShareUploadFeature>
 

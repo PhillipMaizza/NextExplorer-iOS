@@ -181,7 +181,6 @@
         }
     }
 
-    /// One labeled line of the grouped box: icon, label, then the value and its controls.
     struct ShareUploadMacRow<Value: View>: View {
         let icon: Image
         let label: String

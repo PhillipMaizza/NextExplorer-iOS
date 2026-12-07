@@ -52,7 +52,6 @@ struct ShareUploadFeatureTests {
     }
 }
 
-/// Shared fixtures and store builders for the suites nested in `ShareUploadFeatureTests`.
 @MainActor
 protocol ShareUploadHarness {}
 
