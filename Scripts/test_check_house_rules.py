@@ -133,6 +133,10 @@ class FlagClusterTests(unittest.TestCase):
         self.assertEqual(len(flags_in(self.STATE, {3})), 1)
         self.assertEqual(len(flags_in(self.VIEW, {2, 3})), 2)
 
+    def test_a_type_whose_brace_is_on_a_later_line_is_still_counted(self):
+        wrapped = "struct State: Equatable,\n    Sendable\n{\n    var isSaving = false\n    var isDone: Bool\n}\n"
+        self.assertEqual(len(flags_in(wrapped, {4, 5})), 2)
+
     def test_a_single_flag_or_an_untouched_cluster_passes(self):
         self.assertEqual(flags_in("struct State {\n    var isSaving = false\n}\n", {2}), [])
         self.assertEqual(flags_in(self.STATE, {4}), [])

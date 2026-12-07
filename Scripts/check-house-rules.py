@@ -225,10 +225,11 @@ def stored_bools(content):
     """{type name: [(line number, property name)]} of the Bool flags each struct, class or actor owns
     directly in its body: a view's @State, any other type's stored vars. Computed properties and statics
     are left out."""
-    found, stack, depth = {}, [], 0
+    found, stack, depth, waiting = {}, [], 0, None
     for number, text in enumerate(content.splitlines(), start=1):
         code = code_of(text)
-        declared = TYPE_DECL.match(code)
+        declared = TYPE_DECL.match(code) or waiting
+        waiting = None
         if stack and depth == stack[-1][1]:
             name, _, is_view = stack[-1]
             match = STORED_BOOL.match(code)
@@ -246,6 +247,8 @@ def stored_bools(content):
                 if stack and depth == stack[-1][1]:
                     stack.pop()
                 depth -= 1
+        if declared and "{" not in code:
+            waiting = declared
     return {name: bools for name, bools in found.items() if name is not None}
 
 
