@@ -38,7 +38,9 @@ public extension AuthClientError {
         case .sessionExpired, .sessionCookieMissing, .invalidCredentials,
              .server(statusCode: HTTPStatus.unauthorized.rawValue):
             true
-        default:
+        case .server, .network, .decoding, .keychain, .noAuthMethodsEnabled, .oidcCancelled, .oidcFailed,
+             .secondFactorRequired, .invalidCode, .secondFactorExpired, .rateLimited,
+             .clientCertificateRequired, .clientCertificateRejected:
             false
         }
     }
