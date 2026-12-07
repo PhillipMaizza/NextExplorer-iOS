@@ -29,7 +29,7 @@ public struct CreateShareLinkFeature {
     static let copyFeedbackSeconds: Double = 2
 
     @ObservableState
-    public struct State: Equatable {
+    public struct State: Equatable, ShareRecipientsState {
         public var serverURL: URL
         public var itemName: String
         public var itemPath: String
@@ -229,21 +229,12 @@ public struct CreateShareLinkFeature {
                     }))
                 }
 
-            case let .shareableUsersResponse(.success(users)):
-                state.usersPhase = .loaded
-                state.shareableUsers = IdentifiedArray(users, id: \.id, uniquingIDsWith: { first, _ in first })
-                return .none
-
-            case let .shareableUsersResponse(.failure(error)):
-                state.usersPhase = .failed(error.userMessage)
+            case let .shareableUsersResponse(result):
+                state.apply(shareableUsers: result)
                 return .none
 
             case let .userToggled(id):
-                if state.selectedUserIDs.contains(id) {
-                    state.selectedUserIDs.remove(id)
-                } else {
-                    state.selectedUserIDs.insert(id)
-                }
+                state.toggleUser(id)
                 return .none
 
             case let .passwordEnabledChanged(isEnabled):

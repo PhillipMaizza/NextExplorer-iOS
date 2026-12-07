@@ -25,7 +25,7 @@ public struct EditShareFeature {
     }
 
     @ObservableState
-    public struct State: Equatable, Identifiable {
+    public struct State: Equatable, Identifiable, ShareRecipientsState {
         public let serverURL: URL
         public let share: Share
         /// When the page opened: the reference for the days left line and for an expired share.
@@ -129,21 +129,12 @@ public struct EditShareFeature {
                 state.errorMessage = nil
                 return loadUsersIfNeeded(&state)
 
-            case let .shareableUsersResponse(.success(users)):
-                state.usersPhase = .loaded
-                state.shareableUsers = IdentifiedArray(users, id: \.id, uniquingIDsWith: { first, _ in first })
-                return .none
-
-            case let .shareableUsersResponse(.failure(error)):
-                state.usersPhase = .failed(error.userMessage)
+            case let .shareableUsersResponse(result):
+                state.apply(shareableUsers: result)
                 return .none
 
             case let .userToggled(id):
-                if state.selectedUserIDs.contains(id) {
-                    state.selectedUserIDs.remove(id)
-                } else {
-                    state.selectedUserIDs.insert(id)
-                }
+                state.toggleUser(id)
                 return .none
 
             case let .wantsPasswordChanged(isOn):
