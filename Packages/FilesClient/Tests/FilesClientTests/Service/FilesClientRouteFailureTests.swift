@@ -91,7 +91,10 @@ extension FilesClientLiveTests {
                 case .fetchBranding: _ = try await client.fetchBranding(serverURL)
                 case .updateBranding: _ = try await client.updateBranding(serverURL, "App", "/logo.svg")
                 case .uploadServerLogo: _ = try await client.uploadServerLogo(serverURL, Data())
-                default: break
+                case .listUsers, .createUser, .updateUser, .setUserPassword, .deleteUser, .recentDestinations,
+                     .resetUserSecurity, .versionText, .replaceWithVersion, .folderSizes, .refreshFolderSize,
+                     .userVolumes, .addUserVolume, .updateUserVolume, .removeUserVolume:
+                    break
                 }
             }
         }
