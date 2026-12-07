@@ -38,13 +38,13 @@
                 "Back should return to the root, which has no Back button"
             )
 
-            app.typeKey("]", modifierFlags: .command)
+            pressGoShortcut("]", menuItem: L10n.Menu.forward, in: app)
             XCTAssertTrue(
                 enabledEnclosingFolder(in: app).waitToAppear(),
                 "⌘] should reopen the folder left by going back"
             )
             XCTAssertTrue(text(Fixture.file, in: app).waitToAppear(), "The reopened folder should list its files")
-            app.typeKey("[", modifierFlags: .command)
+            pressGoShortcut("[", menuItem: L10n.Common.back, in: app)
             XCTAssertTrue(enabledEnclosingFolder(in: app).waitToVanish(), "⌘[ should return to the root")
 
             goMenuItem(L10n.Menu.forward, in: app).click()

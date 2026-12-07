@@ -4,6 +4,11 @@
     enum KeyboardLayout {
         private static let usLayoutID = "com.apple.keylayout.ABC"
 
+        static var isUS: Bool {
+            guard let current = TISCopyCurrentKeyboardInputSource()?.takeRetainedValue() else { return false }
+            return identifier(of: current) == usLayoutID
+        }
+
         /// Selects ABC and returns what restores the previous layout, or `nil` when ABC is
         /// already in use or isn't installed.
         static func useUS() -> (() -> Void)? {

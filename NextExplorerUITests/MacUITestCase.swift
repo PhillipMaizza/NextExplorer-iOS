@@ -128,6 +128,14 @@
             return app.menuBars.menuItems[title]
         }
 
+        func pressGoShortcut(_ key: String, menuItem title: String, in app: XCUIApplication) {
+            if KeyboardLayout.isUS {
+                app.typeKey(key, modifierFlags: .command)
+            } else {
+                goMenuItem(title, in: app).click()
+            }
+        }
+
         func windowTitled(_ title: String, in app: XCUIApplication) -> XCUIElement {
             app.windows.titled(title)
         }
