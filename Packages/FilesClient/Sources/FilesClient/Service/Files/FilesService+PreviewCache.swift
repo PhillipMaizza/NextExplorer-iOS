@@ -10,7 +10,6 @@ extension FilesService {
     }
 
     static let previewCacheRootDirectory = CacheLayout.previewCacheName
-    static let cacheMetaSidecarName = ".meta"
     static let rawPreviewFileExtension = "jpg"
     /// `previewCacheNamespace` / `rawDownloadCacheNamespace` keep `previewFile`
     /// (`GET /api/preview`) and `downloadRawFile` (`POST /api/download`) from ever sharing a
@@ -37,7 +36,7 @@ extension FilesService {
         return CacheSlot(
             directory: directory,
             fileURL: directory.appendingPathComponent(fileName),
-            metaURL: directory.appendingPathComponent(Self.cacheMetaSidecarName)
+            metaURL: directory.appendingPathComponent(OfflineCache.metaSidecarName)
         )
     }
 
@@ -116,7 +115,7 @@ extension FilesService {
         let slot = CacheSlot(
             directory: directory,
             fileURL: directory.appendingPathComponent(SafeFileName.component(item.name)),
-            metaURL: directory.appendingPathComponent(Self.cacheMetaSidecarName)
+            metaURL: directory.appendingPathComponent(OfflineCache.metaSidecarName)
         )
 
         if FileManager.default.fileExists(atPath: slot.fileURL.path),

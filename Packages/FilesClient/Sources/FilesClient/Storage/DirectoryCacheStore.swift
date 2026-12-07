@@ -81,7 +81,7 @@ public extension DirectoryCacheStore {
 extension DirectoryCacheStore: DependencyKey {
     private enum Constants {
         static let directoryName = CacheLayout.directoryCacheName
-        static let fileExtension = "json"
+        static let fileExtension = CacheLayout.jsonFileExtension
         static let maxEntries = 4000
         static let maxTotalBytes: Int64 = .init(40 * ByteSize.mebibyte)
         static let maxEntryBytes = 2 * ByteSize.mebibyte

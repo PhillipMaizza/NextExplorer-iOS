@@ -17,8 +17,6 @@ enum TusUpload {
         static let version = "1.0.0"
         static let offsetContentType = "application/offset+octet-stream"
         static let filenameKey = "filename"
-        static let destinationKey = "uploadTo"
-        static let relativePathKey = "relativePath"
     }
 
     /// `base64` values, comma separated, as the protocol asks. `relativePath` is the full path
@@ -26,8 +24,8 @@ enum TusUpload {
     static func metadata(fileName: String, destination: String) -> String {
         [
             (Constants.filenameKey, fileName),
-            (Constants.destinationKey, destination),
-            (Constants.relativePathKey, fileName),
+            (MultipartField.uploadDestination, destination),
+            (MultipartField.relativePath, fileName),
         ]
         .map { "\($0.0) \(Data($0.1.utf8).base64EncodedString())" }
         .joined(separator: ",")

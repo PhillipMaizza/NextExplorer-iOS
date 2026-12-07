@@ -80,7 +80,6 @@ extension FilesService {
     }
 
     private enum EditorQuery {
-        static let pathName = "path"
         /// Everything outside the unreserved characters and the path separator is percent encoded, so
         /// `+`, `&`, `#`, `%` and spaces survive: `URLQueryItem` leaves `+` and `&` as they are.
         static let allowedPathCharacters = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-._~/"))
@@ -147,7 +146,7 @@ extension FilesService {
             url: serverURL.appendingPathComponent(APIPath.editor), resolvingAgainstBaseURL: false
         ), let encodedPath = path.addingPercentEncoding(withAllowedCharacters: EditorQuery.allowedPathCharacters)
         else { return false }
-        components.percentEncodedQueryItems = [URLQueryItem(name: EditorQuery.pathName, value: encodedPath)]
+        components.percentEncodedQueryItems = [URLQueryItem(name: QueryKey.path, value: encodedPath)]
         guard let url = components.url else { return false }
         var request = Self.makeRequest(url: url, method: .head)
         request.setValue(knownETag, forHTTPHeaderField: HTTPHeaderField.ifNoneMatch)

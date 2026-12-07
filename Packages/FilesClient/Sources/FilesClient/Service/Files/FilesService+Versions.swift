@@ -6,10 +6,8 @@ import NetworkClient
 /// by its path (in the query for reads, in the body for writes) and the version by its id.
 extension FilesService {
     private enum VersionRoute {
-        static let restore = "restore"
         static let content = "content"
         static let copy = "copy"
-        static let text = "text"
         static let replace = "replace"
         static let delete = "delete"
     }
@@ -21,7 +19,7 @@ extension FilesService {
 
     /// `GET /api/versions/:id/text?path=`: the version read as text, `{ name, size, modifiedAt, content }`.
     func versionText(serverURL: URL, path: String, versionID: String) async throws -> FileVersionText {
-        let base = Self.versionURL(serverURL, versionID, VersionRoute.text)
+        let base = Self.versionURL(serverURL, versionID, APIPath.Component.text)
         let request = try Self.makeRequest(
             url: Self.versionsURL(base, query: path, appendingAPIPath: false),
             method: .get
@@ -33,7 +31,7 @@ extension FilesService {
         try await sendVersionWrite(
             serverURL,
             versionID,
-            VersionRoute.restore,
+            APIPath.Component.restore,
             method: .post,
             body: VersionPathBody(path: path)
         )
