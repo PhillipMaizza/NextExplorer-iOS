@@ -13,7 +13,7 @@ struct SearchInspectorPlaceholder: View {
         VStack(spacing: .zero) {
             HStack {
                 Spacer(minLength: .zero)
-                InspectorCloseButton(action: onClose)
+                DSCloseButton(style: .inspector, action: onClose)
             }
             Spacer(minLength: .zero)
             VStack(spacing: .space12) {

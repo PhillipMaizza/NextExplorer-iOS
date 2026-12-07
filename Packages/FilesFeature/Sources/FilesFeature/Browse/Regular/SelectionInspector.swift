@@ -79,7 +79,7 @@ struct SelectionInspector: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.top, .space4)
-            InspectorCloseButton(action: onClose)
+            DSCloseButton(style: .inspector, action: onClose)
         }
     }
 

@@ -56,7 +56,7 @@ struct InspectorHeader: View {
                     .background(Color.macRow)
                     .clipShape(RoundedRectangle(cornerRadius: Metrics.pictureRadius, style: .continuous))
                     .overlay(alignment: .topTrailing) {
-                        InspectorCloseButton(isOnPicture: true, action: onClose)
+                        DSCloseButton(style: .onPicture, action: onClose)
                             .padding(Metrics.pictureInset)
                     }
                     .overlay(alignment: .bottomLeading) {
@@ -77,7 +77,7 @@ struct InspectorHeader: View {
             HStack(alignment: .top, spacing: .space16) {
                 icon
                 titles
-                InspectorCloseButton(action: onClose)
+                DSCloseButton(style: .inspector, action: onClose)
             }
         }
     }
