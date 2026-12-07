@@ -175,6 +175,7 @@ extension FilesService {
         }
         defer { try? FileManager.default.removeItem(at: downloadedURL) }
         try Self.validate(response)
+        guard scope == activeScope() else { throw CancellationError() }
         do {
             return try OfflineCache.store(downloadedURL: downloadedURL, item: item, scope: scope)
         } catch let error as FilesClientError {

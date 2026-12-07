@@ -56,7 +56,7 @@ extension FilesService {
         )
         var offset = 0
         let uploadURL: URL
-        if let saved = resume.uploadURL, let savedOffset = try? await tusOffset(uploadURL: saved), savedOffset <= size {
+        if let saved = resume.uploadURL, let savedOffset = try await resumableOffset(of: saved, within: size) {
             uploadURL = saved
             offset = savedOffset
         } else {
@@ -80,6 +80,15 @@ extension FilesService {
                 Task.detached { _ = try? await service.performSend(request) }
             }
             throw error
+        }
+    }
+
+    private func resumableOffset(of uploadURL: URL, within size: Int) async throws -> Int? {
+        do {
+            let offset = try await tusOffset(uploadURL: uploadURL)
+            return offset <= size ? offset : nil
+        } catch TusFailure.gone {
+            return nil
         }
     }
 

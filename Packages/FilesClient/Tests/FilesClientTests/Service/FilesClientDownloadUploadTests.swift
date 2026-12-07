@@ -44,6 +44,30 @@ extension FilesClientLiveTests {
         }
 
         @Test
+        func anOfflineDownloadFinishingAfterTheAccountChangedStoresNothing() async throws {
+            stub(statusCode: 200, body: Data("offline bytes".utf8))
+            let startScope = "offline-scope-a-\(TestID.name())"
+            let scope = LockIsolated(startScope)
+            StubURLProtocol.onRequest = { scope.setValue("offline-scope-b-\(TestID.name())") }
+            defer { StubURLProtocol.onRequest = nil }
+            let service = FilesService(
+                networkClient: .live(protocolClasses: [StubURLProtocol.self]),
+                activeScope: { scope.value }
+            )
+            let item = FileItem(
+                name: "\(TestID.name()).\(TestKind.text)", path: TestFolder.docs,
+                dateModified: MockDate.date, size: 13, kind: TestKind.text
+            )
+            defer { OfflineFileStore.liveValue.removeAccount(startScope) }
+
+            await #expect(throws: CancellationError.self) {
+                _ = try await service.offlineDownloadFile(serverURL: serverURL, item: item)
+            }
+
+            #expect(OfflineCache.localURL(for: item, scope: startScope) == nil)
+        }
+
+        @Test
         func downloadRawFileLowPrioritySharesTheCacheSlotWithDownloadRawFile() async throws {
             stub(statusCode: 200, body: Data("raw file bytes".utf8))
             let item = FileItem(

@@ -98,6 +98,33 @@ extension FilesClientLiveTests {
         }
 
         @Test
+        func aSavedUploadWhoseCheckFailsForAnotherReasonIsNotReplacedByANewOne() async throws {
+            resetStubs()
+            StubURLProtocol.methodStubs["HEAD \(uploadPath)"] = tusStub(503)
+            let fileURL = try makeTempFile(contents: "abcd")
+            defer { try? FileManager.default.removeItem(at: fileURL) }
+            let service = FilesService(networkClient: .live(protocolClasses: [StubURLProtocol.self]))
+            let resume = try TusResumeMemory(
+                serverURL: serverURL, scope: service.activeScope(), destination: TestFolder.inbox,
+                fileName: SampleName.notesText, fingerprint: TusResumeMemory.fingerprint(of: fileURL, size: 4)
+            )
+            resume.uploadURL = TusUpload.uploadURL(serverURL: serverURL, location: uploadPath)
+            defer { resume.uploadURL = nil }
+
+            await #expect(throws: FilesClientError.self) {
+                try await service.uploadChunked(
+                    FilesService.TusJob(
+                        serverURL: serverURL, fileURL: fileURL, fileName: SampleName.notesText,
+                        destination: TestFolder.inbox, chunkSizeBytes: 4
+                    )
+                ) { _ in }
+            }
+
+            #expect(StubURLProtocol.requests.map(\.httpMethod) == ["HEAD"])
+            #expect(resume.uploadURL != nil)
+        }
+
+        @Test
         func aPieceRefusedForItsSizeIsSentAgainSmaller() async throws {
             resetStubs()
             try stubForcedChunking()
