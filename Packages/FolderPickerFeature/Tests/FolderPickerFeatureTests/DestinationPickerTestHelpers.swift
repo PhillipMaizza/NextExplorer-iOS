@@ -4,7 +4,6 @@ import CoreModels
 import Foundation
 import TestUtils
 
-/// Fixtures shared by the picker suites.
 @MainActor
 protocol DestinationPickerTestHelpers {}
 

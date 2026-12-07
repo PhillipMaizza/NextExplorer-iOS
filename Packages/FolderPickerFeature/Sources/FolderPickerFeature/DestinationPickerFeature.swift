@@ -39,7 +39,6 @@ public struct DestinationPickerFeature {
         /// A breadcrumb segment tap: jump straight to `path` (same behavior as the bottom
         /// `BrowseBreadcrumbBar`).
         case breadcrumbTapped(path: String)
-        /// Leading toolbar button while `canNavigateBack`: pops one level off the drill path.
         case backTapped
         case retryTapped
         case confirmTapped
