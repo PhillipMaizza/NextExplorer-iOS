@@ -147,11 +147,8 @@ extension AppFeature {
         accountID: String,
         isFlooded: Bool
     ) -> Effect<Action> {
-        if state.sessionDidExpire {
-            state.$sessionDidExpire.withLock { $0 = false }
-        }
-        CacheAccountScope.set(accountID)
-        pendingAccountWipes.remove(accountID)
+        state.clearSessionExpiry()
+        enterAccountScope(accountID)
         let recordOwner = beginDownloadScope(
             &state,
             accountID: accountID,

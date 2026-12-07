@@ -31,8 +31,7 @@ extension AppFeature {
             return refreshAccounts
         }
 
-        CacheAccountScope.set(credentials.accountID)
-        pendingAccountWipes.remove(credentials.accountID)
+        enterAccountScope(credentials.accountID)
         if let recordedScope {
             state.$downloadScope.withLock { $0 = recordedScope }
         }
@@ -56,9 +55,7 @@ extension AppFeature {
         guard credentials.username == nil || credentials.username == user.username else {
             return tearDownExpired(state, accountID: credentials.accountID)
         }
-        if state.sessionDidExpire {
-            state.$sessionDidExpire.withLock { $0 = false }
-        }
+        state.clearSessionExpiry()
         state.returnAccountID = nil
         let recordOwner = beginDownloadScope(
             &state,
@@ -104,11 +101,8 @@ extension AppFeature {
             )
         }
         state.clearAccountSharedState()
-        if state.sessionDidExpire {
-            state.$sessionDidExpire.withLock { $0 = false }
-        }
-        CacheAccountScope.set(credentials.accountID)
-        pendingAccountWipes.remove(credentials.accountID)
+        state.clearSessionExpiry()
+        enterAccountScope(credentials.accountID)
         thumbnailCache.clearMemory()
         state.$downloadScope.withLock { $0 = "" }
         state.didAuthenticateFromLogin = false
@@ -128,12 +122,9 @@ extension AppFeature {
     }
 
     func signedInFromLogin(_ state: inout State, user: User, serverURL: URL) -> Effect<Action> {
-        if state.sessionDidExpire {
-            state.$sessionDidExpire.withLock { $0 = false }
-        }
+        state.clearSessionExpiry()
         let accountID = SessionCredentials.accountID(serverURL: serverURL, username: user.username)
-        CacheAccountScope.set(accountID)
-        pendingAccountWipes.remove(accountID)
+        enterAccountScope(accountID)
         let recordOwner = beginDownloadScope(
             &state,
             accountID: accountID,
@@ -142,19 +133,11 @@ extension AppFeature {
         )
         state.didAuthenticateFromLogin = true
         state.destination = authenticatedDestination(serverURL: serverURL, user: user, accountID: accountID)
-        let caches = RebuildableCaches.fromDependencies
-        let offlineFileStore = offlineFileStore
-        let localDownloadStore = localDownloadStore
-        let sessionScratchStore = sessionScratchStore
+        let purge = purgeLocalData(.keepingActiveTransfers)
         return .merge(
             refreshAccounts,
-            .run { _ in
-                caches.clearAll()
-                offlineFileStore.removeAll()
-                localDownloadStore.removeAll()
-                sessionScratchStore.purge(.keepingActiveTransfers)
-            }
-            .concatenate(with: recordOwner),
+            .run { _ in purge() }
+                .concatenate(with: recordOwner),
             pruneClientCertificates(keeping: serverURL)
         )
     }
@@ -167,8 +150,7 @@ extension AppFeature {
         state.clearAccountSharedState()
         let accountID = SessionCredentials.accountID(serverURL: serverURL, username: user.username)
         let leavingAccountID = state.currentAccountID
-        CacheAccountScope.set(accountID)
-        pendingAccountWipes.remove(accountID)
+        enterAccountScope(accountID)
         thumbnailCache.clearMemory()
         let recordOwner = beginDownloadScope(
             &state,

@@ -95,7 +95,6 @@ public struct OfflineDownloadsFeature {
         /// Minimum gap between automatic foreground syncs, so re-walking every pinned folder doesn't
         /// run on every quick app switch. A reconnect or a manual update bypasses it.
         static let autoSyncMinInterval: TimeInterval = 300
-        static let notFoundStatusCode = 404
     }
 
     struct CancelID: Hashable {

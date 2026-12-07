@@ -178,7 +178,7 @@ public struct AppFeature {
                 // Only a real auth rejection tears down the optimistic session; a network
                 // hiccup or a non-auth server error leaves it in place for the next request
                 // to sort out.
-                guard credentials.accountID == state.currentAccountID, Self.isSessionRejection(error) else {
+                guard credentials.accountID == state.currentAccountID, error.isSessionRejection else {
                     return .none
                 }
                 // The active account is invalid: drop it and fall through to whatever account
@@ -186,9 +186,7 @@ public struct AppFeature {
                 return tearDownExpired(state, accountID: credentials.accountID)
 
             case .sessionExpiryDetected:
-                if state.sessionDidExpire {
-                    state.$sessionDidExpire.withLock { $0 = false }
-                }
+                state.clearSessionExpiry()
                 guard let accountID = state.currentAccountID,
                       let serverURL = state.currentServerURL else { return .none }
                 // Any request that answers 401 raises this flag, including late ones from an account
@@ -197,7 +195,7 @@ public struct AppFeature {
                 return .run { send in
                     do {
                         _ = try await authClient.me(serverURL)
-                    } catch let error as AuthClientError where Self.isSessionRejection(error) {
+                    } catch let error as AuthClientError where error.isSessionRejection {
                         await send(.sessionExpiryConfirmed(accountID: accountID))
                     } catch {}
                 }

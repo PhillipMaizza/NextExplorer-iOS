@@ -8,7 +8,6 @@ import ShareUploads
 /// one of their sessions, the uploader finishes the batch (cleanup, the "done" notification).
 public enum BackgroundUploadEvents {
     private enum Constants {
-        static let unauthorizedStatusCode = 401
         /// A Mac never wakes the app for an extension's finished batch, so it looks this often.
         static let reconnectInterval: Duration = .seconds(30)
     }
@@ -141,13 +140,9 @@ public enum BackgroundUploadEvents {
             shareUploads.clearNeedsSignIn(activeID)
             _ = shareUploads.retryRefused(credentials)
         } catch let error as AuthClientError {
-            switch error {
-            case .sessionExpired, .sessionCookieMissing, .invalidCredentials,
-                 .server(statusCode: Constants.unauthorizedStatusCode):
+            if error.isSessionRejection {
                 shareUploads.clearNeedsSignIn(activeID)
                 expireSession()
-            default:
-                break
             }
         } catch {
             return

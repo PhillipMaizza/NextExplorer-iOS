@@ -11,7 +11,33 @@ import NetworkClient
 import ShareUploads
 import SwiftUI
 
+extension AppFeature.State {
+    mutating func clearSessionExpiry() {
+        if sessionDidExpire {
+            $sessionDidExpire.withLock { $0 = false }
+        }
+    }
+}
+
 extension AppFeature {
+    func enterAccountScope(_ accountID: String) {
+        CacheAccountScope.set(accountID)
+        pendingAccountWipes.remove(accountID)
+    }
+
+    func purgeLocalData(_ scratch: SessionScratchStore.Scope) -> @Sendable () -> Void {
+        let caches = RebuildableCaches.fromDependencies
+        let offlineFileStore = offlineFileStore
+        let localDownloadStore = localDownloadStore
+        let sessionScratchStore = sessionScratchStore
+        return {
+            caches.clearAll()
+            offlineFileStore.removeAll()
+            localDownloadStore.removeAll()
+            sessionScratchStore.purge(scratch)
+        }
+    }
+
     func beginDownloadScope(
         _ state: inout State,
         accountID: String,
@@ -74,20 +100,6 @@ extension AppFeature {
         let names = state.expiredAccountNames
         state.expiredAccountNames = []
         return .send(.destination(.authenticated(.mainTab(.accountsSignedOut(names)))))
-    }
-
-    static func isSessionRejection(_ error: AuthClientError) -> Bool {
-        switch error {
-        case .sessionExpired, .sessionCookieMissing, .invalidCredentials,
-             .server(statusCode: Constants.unauthorizedStatusCode):
-            true
-        default:
-            false
-        }
-    }
-
-    enum Constants {
-        static let unauthorizedStatusCode = 401
     }
 
     struct AccountWork: Hashable {
@@ -177,10 +189,7 @@ extension AppFeature {
 
     func wipeEverything(removesClientCertificates: Bool) -> Effect<Action> {
         let authClient = authClient
-        let caches = RebuildableCaches.fromDependencies
-        let offlineFileStore = offlineFileStore
-        let localDownloadStore = localDownloadStore
-        let sessionScratchStore = sessionScratchStore
+        let purge = purgeLocalData(.everything)
         let pendingAccountWipes = pendingAccountWipes
         let clientCertificateClient = clientCertificateClient
         let uploadDefaults = uploadDefaults
@@ -191,10 +200,7 @@ extension AppFeature {
             .run { @MainActor _ in AppStorageKeys.resetSessionPreferences() },
             .run { _ in
                 await authClient.clearAllSessions()
-                caches.clearAll()
-                offlineFileStore.removeAll()
-                localDownloadStore.removeAll()
-                sessionScratchStore.purge(.everything)
+                purge()
                 for accountID in pendingAccountWipes.accounts() {
                     pendingAccountWipes.remove(accountID)
                 }

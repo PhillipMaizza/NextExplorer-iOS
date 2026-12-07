@@ -3,6 +3,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import Localization
+import NetworkClient
 import ShareUploads
 
 extension ShareUploadFeature {
@@ -51,8 +52,8 @@ extension ShareUploadFeature {
             do {
                 let listing = try await filesClient.browse(credentials.serverBaseURL, path)
                 check = listing.access.canUpload ? .usable : .unavailable
-            } catch FilesClientError.server(statusCode: Constants.notFoundStatusCode),
-                FilesClientError.serverMessage(statusCode: Constants.notFoundStatusCode, _),
+            } catch FilesClientError.server(statusCode: HTTPStatus.notFound.rawValue),
+                FilesClientError.serverMessage(statusCode: HTTPStatus.notFound.rawValue, _),
                 FilesClientError.forbidden
             {
                 check = .unavailable

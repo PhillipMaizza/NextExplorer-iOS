@@ -343,8 +343,8 @@ extension OfflineDownloadsFeature {
 
         init(failure error: Error) {
             switch error as? FilesClientError {
-            case .server(statusCode: Constants.notFoundStatusCode),
-                 .serverMessage(statusCode: Constants.notFoundStatusCode, _):
+            case .server(statusCode: HTTPStatus.notFound.rawValue),
+                 .serverMessage(statusCode: HTTPStatus.notFound.rawValue, _):
                 self = .gone
             case .forbidden:
                 self = .forbidden

@@ -18,7 +18,6 @@ public struct ShareUploadFeature {
         static let closeDelay: Duration = .seconds(1.5)
         /// With VoiceOver or Switch Control running, long enough to hear the result and act on it.
         static let assistiveCloseDelay: Duration = .seconds(8)
-        static let notFoundStatusCode = 404
     }
 
     public enum Phase: Hashable, Sendable {
