@@ -85,10 +85,10 @@ struct UploadReviewView: View {
                 onClose: { store.send(.cancelTapped) }
             )
             if isServerConnectionInsecure {
-                DSInfoCard(L10n.Uploads.reviewInsecureNetworkNotice)
+                DSNote(L10n.Uploads.reviewInsecureNetworkNotice, kind: .warning)
             }
             if store.skippedCount > 0 {
-                DSInfoCard(L10n.Uploads.stagingSkipped(store.skippedCount))
+                DSNote(L10n.Uploads.stagingSkipped(store.skippedCount), kind: .warning)
             }
             pathAndSizeSection
             filesSection

@@ -28,7 +28,7 @@ struct CreateUserSheet: View {
 
                 if let sheet = store.createSheet {
                     if let error = sheet.errorMessage {
-                        DSErrorCard(error)
+                        DSNote(error, kind: .error)
                     }
                     LabeledField(L10n.UserManagement.createEmailField, error: sheet.emailError, uppercased: false) {
                         DSTextField(
@@ -113,7 +113,7 @@ struct SetPasswordSheet: View {
 
                 if let sheet = store.passwordSheet {
                     if let error = sheet.errorMessage {
-                        DSErrorCard(error)
+                        DSNote(error, kind: .error)
                     }
                     Text(sheet.hasExistingPassword
                         ? L10n.UserManagement.setPasswordResetIntro(sheet.userLabel)

@@ -39,7 +39,7 @@ struct ServerDetailsView: View {
                 detailsCard
 
                 if let error = store.errorMessage {
-                    DSErrorCard(error)
+                    DSNote(error, kind: .error)
                 }
 
                 DSButton(L10n.ServerDetails.updateButton, style: .primary, isLoading: store.isSaving) {

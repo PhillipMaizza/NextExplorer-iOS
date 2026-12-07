@@ -24,7 +24,7 @@ struct UserDetailView: View {
                     header(user)
 
                     if let error = store.detailErrorMessage {
-                        DSErrorCard(error)
+                        DSNote(error, kind: .error)
                     }
 
                     DSSegmentedControl(

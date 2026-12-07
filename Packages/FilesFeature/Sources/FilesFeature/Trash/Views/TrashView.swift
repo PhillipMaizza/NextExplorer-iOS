@@ -106,7 +106,7 @@ struct TrashView: View {
     @ViewBuilder
     private var footer: some View {
         if !store.isEnabled {
-            DSInfoCard(L10n.Trash.disabledNotice)
+            DSNote(L10n.Trash.disabledNotice, kind: .warning)
         }
     }
 

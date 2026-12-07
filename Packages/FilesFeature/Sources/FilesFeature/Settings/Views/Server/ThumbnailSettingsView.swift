@@ -27,12 +27,12 @@ struct ThumbnailSettingsView: View {
                     .type(.body3(.regular), style: .secondary)
 
                 if store.isUnavailable {
-                    DSErrorCard(L10n.ThumbnailSettings.unavailable)
+                    DSNote(L10n.ThumbnailSettings.unavailable, kind: .error)
                 } else {
                     formCard
 
                     if let error = store.errorMessage ?? store.phase.errorMessage {
-                        DSErrorCard(error)
+                        DSNote(error, kind: .error)
                     }
 
                     DSButton(L10n.ThumbnailSettings.saveButton, style: .primary, isLoading: store.isSaving) {

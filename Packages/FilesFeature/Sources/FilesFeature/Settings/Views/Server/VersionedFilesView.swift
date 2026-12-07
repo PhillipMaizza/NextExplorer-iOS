@@ -38,11 +38,11 @@ struct VersionedFilesView: View {
     @ViewBuilder
     private var summary: some View {
         if let page = store.page {
-            DSInfoCard(L10n.VersionedFiles.summary(
+            DSNote(L10n.VersionedFiles.summary(
                 page.total,
                 page.totalVersions,
                 TrashSettingsView.bytes(page.totalBytes)
-            ))
+            ), kind: .warning)
         }
     }
 
@@ -98,7 +98,7 @@ struct VersionedFilesView: View {
     @ViewBuilder
     private var filesList: some View {
         if store.files.isEmpty, store.phase == .loaded {
-            DSInfoCard(L10n.VersionedFiles.none)
+            DSNote(L10n.VersionedFiles.none, kind: .warning)
         }
         ForEach(store.files) { file in
             fileCard(file)

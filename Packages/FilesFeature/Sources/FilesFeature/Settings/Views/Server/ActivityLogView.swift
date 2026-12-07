@@ -124,11 +124,11 @@ struct ActivityLogView: View {
     @ViewBuilder
     private var eventsCard: some View {
         if !store.isLogEnabled, store.phase == .loaded {
-            DSInfoCard(L10n.ActivityLog.off)
+            DSNote(L10n.ActivityLog.off, kind: .warning)
         }
         if store.events.isEmpty {
             if store.isLogEnabled, store.phase == .loaded {
-                DSInfoCard(L10n.ActivityLog.none)
+                DSNote(L10n.ActivityLog.none, kind: .warning)
             }
         } else {
             Card {

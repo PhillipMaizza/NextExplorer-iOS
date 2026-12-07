@@ -43,7 +43,7 @@ struct FileInfoSheet<Footer: View>: View {
             )
 
             if let errorMessage {
-                DSErrorCard(errorMessage)
+                DSNote(errorMessage, kind: .error)
             } else if let metadata {
                 FileInfoDetails(metadata: metadata, usage: usage)
             }

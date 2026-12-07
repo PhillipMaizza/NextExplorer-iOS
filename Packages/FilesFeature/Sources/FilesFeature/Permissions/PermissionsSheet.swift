@@ -57,7 +57,7 @@ struct PermissionsSheet: View {
     private var content: some View {
         VStack(alignment: .leading, spacing: Constants.contentSpacing) {
             if let loadError = store.phase.errorMessage {
-                DSErrorCard(loadError)
+                DSNote(loadError, kind: .error)
                 DSButton(L10n.Common.retry, style: .secondary) {
                     store.send(.onAppear)
                 }
@@ -83,7 +83,7 @@ struct PermissionsSheet: View {
         DSSheetFooter {
             VStack(spacing: .space8) {
                 if let actionError = store.actionError {
-                    DSErrorCard(actionError)
+                    DSNote(actionError, kind: .error)
                 }
                 DSButton(
                     L10n.Permissions.applyOwnership,

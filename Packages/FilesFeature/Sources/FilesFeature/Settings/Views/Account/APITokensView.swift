@@ -45,7 +45,7 @@ struct APITokensView: View {
                 case .loading:
                     ProgressView().frame(maxWidth: .infinity)
                 case let .failed(message):
-                    DSErrorCard(message)
+                    DSNote(message, kind: .error)
                     RetryLinkButton { store.send(.retryTapped) }
                 case .loaded:
                     loadedContent
@@ -76,7 +76,7 @@ struct APITokensView: View {
             }
         }
         if let message = store.errorMessage, store.createForm == nil {
-            DSErrorCard(message)
+            DSNote(message, kind: .error)
         }
         if store.tokens.isEmpty {
             VStack(spacing: .space4) {

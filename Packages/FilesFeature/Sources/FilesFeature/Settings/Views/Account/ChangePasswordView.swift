@@ -36,7 +36,7 @@ struct ChangePasswordView: View {
                 }
 
                 if let error = store.errorMessage {
-                    DSErrorCard(error)
+                    DSNote(error, kind: .error)
                 }
                 if store.hasSucceeded {
                     successBanner(L10n.ChangePassword.success)

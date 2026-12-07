@@ -38,7 +38,7 @@ struct VolumeAssignSheet: View {
 
                 if let sheet {
                     if let error = sheet.errorMessage ?? sheet.labelError ?? sheet.pathError {
-                        DSErrorCard(error)
+                        DSNote(error, kind: .error)
                     }
 
                     LabeledField(L10n.UserDetail.volumeSheetLabelField, uppercased: false) {

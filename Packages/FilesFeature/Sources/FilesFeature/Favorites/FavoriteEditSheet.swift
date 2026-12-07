@@ -46,7 +46,7 @@ struct FavoriteEditSheet: View {
                 .environment(\.symbolVariants, store.iconVariant)
 
                 if let error = store.errorMessage {
-                    DSErrorCard(error)
+                    DSNote(error, kind: .error)
                 }
 
                 DSFieldSection(L10n.Favorites.editNameLabel, error: store.nameErrorText) {

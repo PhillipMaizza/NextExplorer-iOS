@@ -23,7 +23,7 @@ struct AccessRulesView: View {
                     .type(.body3(.regular), style: .secondary)
 
                 if store.isUnavailable {
-                    DSErrorCard(L10n.AccessRules.unavailable)
+                    DSNote(L10n.AccessRules.unavailable, kind: .error)
                 } else {
                     if store.drafts.isEmpty {
                         emptyState
@@ -38,7 +38,7 @@ struct AccessRulesView: View {
                     }
 
                     if let error = store.errorMessage ?? store.pathError ?? store.phase.errorMessage {
-                        DSErrorCard(error)
+                        DSNote(error, kind: .error)
                     }
 
                     DSButton(L10n.AccessRules.saveButton, style: .primary, isLoading: store.isSaving) {

@@ -33,7 +33,7 @@
             ScrollViewReader { proxy in
                 DSGroupedList {
                     if let errorMessage = store.errorMessage ?? store.usersPhase.errorMessage {
-                        Section { DSErrorCard(errorMessage).clearRow() }
+                        Section { DSNote(errorMessage, kind: .error).clearRow() }
                     }
                     labelSection
                     audienceSection

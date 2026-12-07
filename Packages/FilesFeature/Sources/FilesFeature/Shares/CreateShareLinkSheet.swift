@@ -103,7 +103,7 @@ struct CreateShareLinkSheet: View {
     private var formContent: some View {
         VStack(alignment: .leading, spacing: Constants.contentSpacing) {
             if let errorMessage = store.errorMessage ?? store.usersPhase.errorMessage {
-                DSErrorCard(errorMessage)
+                DSNote(errorMessage, kind: .error)
             }
 
             sourceCard

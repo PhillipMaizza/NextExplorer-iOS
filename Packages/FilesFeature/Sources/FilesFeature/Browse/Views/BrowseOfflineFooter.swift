@@ -11,9 +11,12 @@ struct BrowseOfflineFooter: View {
 
     var body: some View {
         if !isRegularLayout, case let .cached(fetchedAt) = dataSource {
-            let notice = DSInfoCard(L10n.Browse.offlineBannerDetail(OfflineRelativeTime.string(from: fetchedAt)))
-                .padding(.horizontal, .space16)
-                .padding(.top, .space12)
+            let notice = DSNote(
+                L10n.Browse.offlineBannerDetail(OfflineRelativeTime.string(from: fetchedAt)),
+                kind: .warning
+            )
+            .padding(.horizontal, .space16)
+            .padding(.top, .space12)
             if isListRow {
                 notice
                     .listRowInsets(EdgeInsets())

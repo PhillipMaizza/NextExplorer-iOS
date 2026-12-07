@@ -32,7 +32,7 @@ struct TwoFactorView: View {
                 case .loading:
                     ProgressView().frame(maxWidth: .infinity)
                 case let .failed(message):
-                    DSErrorCard(message)
+                    DSNote(message, kind: .error)
                     RetryLinkButton { store.send(.retryTapped) }
                 case .off:
                     offSection
@@ -187,7 +187,7 @@ struct TwoFactorView: View {
     @ViewBuilder
     private var errorCard: some View {
         if let message = store.errorMessage {
-            DSErrorCard(message)
+            DSNote(message, kind: .error)
         }
     }
 

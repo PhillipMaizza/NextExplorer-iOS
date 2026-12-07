@@ -68,9 +68,9 @@ struct ServerSettingsPage<Content: View>: View {
                     .type(.body3(.regular), style: .secondary)
 
                 if isUnavailable {
-                    DSErrorCard(unavailableMessage)
+                    DSNote(unavailableMessage, kind: .error)
                 } else if let failureMessage {
-                    DSErrorCard(failureMessage)
+                    DSNote(failureMessage, kind: .error)
                     DSButton(L10n.Common.retry, icon: IconKit.retry, style: .secondary, action: onAppear)
                         .formActionAlignment()
                 } else {
@@ -78,7 +78,7 @@ struct ServerSettingsPage<Content: View>: View {
                         .disabled(isBusy)
 
                     if let errorMessage {
-                        DSErrorCard(errorMessage)
+                        DSNote(errorMessage, kind: .error)
                     }
                 }
             }

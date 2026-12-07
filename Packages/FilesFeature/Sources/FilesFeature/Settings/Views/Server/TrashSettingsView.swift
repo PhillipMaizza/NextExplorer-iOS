@@ -129,10 +129,10 @@ struct TrashSettingsView: View {
                 Text(L10n.TrashSettings.zonesSubtitle).type(.body3(.regular), style: .secondary)
             }
             if let zonesError = store.zonesError {
-                DSErrorCard(zonesError)
+                DSNote(zonesError, kind: .error)
             }
             if store.zones.isEmpty, store.zonesPhase == .loaded {
-                DSInfoCard(L10n.TrashSettings.zonesEmpty)
+                DSNote(L10n.TrashSettings.zonesEmpty, kind: .warning)
             }
             ForEach(store.zones) { zone in
                 zoneCard(zone)
@@ -155,9 +155,9 @@ struct TrashSettingsView: View {
     private var verificationSummary: some View {
         if store.verification != nil {
             if store.totalViolations == 0 {
-                DSInfoCard(L10n.TrashSettings.verifyOk)
+                DSNote(L10n.TrashSettings.verifyOk, kind: .warning)
             } else {
-                DSErrorCard(L10n.TrashSettings.verifyIssues(store.totalViolations))
+                DSNote(L10n.TrashSettings.verifyIssues(store.totalViolations), kind: .error)
             }
         }
     }

@@ -10,12 +10,13 @@ struct FeatureOffNotice: View {
     let isSwitchable: Bool
 
     var body: some View {
-        DSInfoCard(
+        DSNote(
             [
                 L10n.ServerSettings.featureOffTitle,
                 isSwitchable ? L10n.ServerSettings.featureOffUseSwitch : L10n.ServerSettings.featureOffHowTo(setting),
                 L10n.ServerSettings.featureOffKept,
-            ].joined(separator: "\n")
+            ].joined(separator: "\n"),
+            kind: .warning
         )
     }
 }

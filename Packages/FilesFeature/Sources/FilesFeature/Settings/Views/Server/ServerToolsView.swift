@@ -64,7 +64,7 @@ struct ServerToolsView: View {
                 Text(L10n.ServerTools.subtitle)
                     .type(.body3(.regular), style: .secondary)
                 if let message = store.phase.errorMessage {
-                    DSErrorCard(message)
+                    DSNote(message, kind: .error)
                     DSButton(L10n.Common.retry, icon: IconKit.retry, style: .secondary) { store.send(.onAppear) }
                         .formActionAlignment()
                 } else if store.phase == .loading {

@@ -142,7 +142,7 @@ struct FavoritesView: FileListModeView {
                         .transition(.opacity)
                 }
                 if !isRegularLayout, case let .cached(fetchedAt) = store.dataSource {
-                    DSInfoCard(L10n.Browse.offlineBannerDetail(OfflineRelativeTime.string(from: fetchedAt)))
+                    DSNote(L10n.Browse.offlineBannerDetail(OfflineRelativeTime.string(from: fetchedAt)), kind: .warning)
                         .padding(.horizontal, .space16)
                         .padding(.vertical, .space8)
                         .background(Color.backgroundPrimary, ignoresSafeAreaEdges: .bottom)

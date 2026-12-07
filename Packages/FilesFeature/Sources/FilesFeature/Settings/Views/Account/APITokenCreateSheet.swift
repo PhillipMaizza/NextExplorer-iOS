@@ -59,7 +59,7 @@ struct APITokenCreateSheet: View {
                         Text(L10n.ApiTokens.passwordHint).type(.body3(.regular), style: .secondary)
                     }
                     if let message = store.errorMessage {
-                        DSErrorCard(message)
+                        DSNote(message, kind: .error)
                     }
                     DSButton(L10n.ApiTokens.createSubmit, style: .primary, isLoading: store.isWorking) {
                         store.send(.createSubmitted)
