@@ -1,7 +1,8 @@
+import AppStorageKeys
 import SwiftUI
 
 extension AppearanceMode {
     var swatchScheme: ColorScheme {
-        isDark ? .dark : .light
+        self == .dark ? .dark : .light
     }
 }

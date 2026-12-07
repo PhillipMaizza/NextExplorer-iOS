@@ -140,22 +140,11 @@ struct DisplaySettingsSection: View {
     @Bindable var store: StoreOf<SettingsFeature>
     let filter: SettingsSearchFilter
 
-    @AppStorage(AppStorageKeys.appearanceOverrideSet) private var hasAppearanceOverride = false
-    @AppStorage(AppStorageKeys.prefersDarkMode) private var isDarkAppearanceOverride = false
+    @AppStorage(AppStorageKeys.appearanceMode) private var appearance = AppearanceMode.system
     @AppStorage(AppStorageKeys.thumbnailSize) private var thumbnailSizeRaw = ThumbnailSize.medium.rawValue
     @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
     @AppStorage(AppStorageKeys.showTabLabels) private var shouldShowTabLabels = false
     @Environment(\.isSplitViewDetail) private var isSplitViewDetail
-
-    private var appearance: Binding<AppearanceMode> {
-        Binding(
-            get: { AppearanceMode(hasOverride: hasAppearanceOverride, isDark: isDarkAppearanceOverride) },
-            set: { mode in
-                hasAppearanceOverride = mode.hasOverride
-                isDarkAppearanceOverride = mode.isDark
-            }
-        )
-    }
 
     private var thumbnailSize: Binding<ThumbnailSize> {
         Binding(
@@ -174,7 +163,7 @@ struct DisplaySettingsSection: View {
         ]) {
             Section {
                 if filter.matches(L10n.Settings.rowAppearance) {
-                    DSMenuPickerRow(selection: appearance, value: appearance.wrappedValue.title) {
+                    DSMenuPickerRow(selection: $appearance, value: appearance.title) {
                         ForEach(AppearanceMode.allCases) { mode in
                             Text(mode.title).tag(mode)
                         }
@@ -190,7 +179,7 @@ struct DisplaySettingsSection: View {
                         }
                     }
                     .tint(Color.secondaryDS)
-                    .hapticFeedback(.selection, trigger: appearance.wrappedValue)
+                    .hapticFeedback(.selection, trigger: appearance)
                 }
                 if !Platform.isMac, filter.matches(L10n.Settings.toggleShowThumbnails) {
                     DSToggleRow(

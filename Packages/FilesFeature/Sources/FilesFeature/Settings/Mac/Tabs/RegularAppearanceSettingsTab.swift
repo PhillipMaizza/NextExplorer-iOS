@@ -12,26 +12,15 @@ private enum Metrics {
 struct RegularAppearanceSettingsTab<Notice: View>: View {
     @ViewBuilder let notice: () -> Notice
 
-    @AppStorage(AppStorageKeys.appearanceOverrideSet) private var hasAppearanceOverride = false
-    @AppStorage(AppStorageKeys.prefersDarkMode) private var isDarkAppearanceOverride = false
+    @AppStorage(AppStorageKeys.appearanceMode) private var appearance = AppearanceMode.system
     @AppStorage(AppStorageKeys.appLanguage) private var appLanguage = ""
-
-    private var appearance: Binding<AppearanceMode> {
-        Binding(
-            get: { AppearanceMode(hasOverride: hasAppearanceOverride, isDark: isDarkAppearanceOverride) },
-            set: { mode in
-                hasAppearanceOverride = mode.hasOverride
-                isDarkAppearanceOverride = mode.isDark
-            }
-        )
-    }
 
     var body: some View {
         FormPage {
             notice()
             VStack(alignment: .leading, spacing: .space8) {
                 FormGroupTitle(L10n.Settings.groupTheme)
-                RegularAppearanceTiles(selection: appearance)
+                RegularAppearanceTiles(selection: $appearance)
             }
             FormGroup(L10n.Settings.rowLanguage) {
                 languageList
