@@ -120,7 +120,7 @@
                     configuration.label
                     if let shortcut {
                         Text(shortcut.glyphs)
-                            .type(.body2(.regular))
+                            .type(.body3(.regular))
                             .foregroundStyle(Color.macChromeSecondary)
                     }
                 }

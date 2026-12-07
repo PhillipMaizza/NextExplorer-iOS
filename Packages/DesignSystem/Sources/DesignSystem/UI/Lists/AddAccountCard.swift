@@ -34,33 +34,22 @@ public extension View {
                 phase.wrappedValue = .hidden
             }
         ) {
-            AddAccountCard(servers: servers) {
-                phase.wrappedValue = .hidden
-            } add: { serverURL in
-                phase.wrappedValue = .picked(serverURL)
+            DSDynamicHeightSheet {
+                VStack(spacing: .space16) {
+                    DSSheetHeader(
+                        icon: IconKit.plus,
+                        title: L10n.Settings.addAccount,
+                        tint: .primaryDS,
+                        closeAccessibilityLabel: L10n.Common.close
+                    ) {
+                        phase.wrappedValue = .hidden
+                    }
+                    AddAccountChoiceCard(servers: servers) { serverURL in
+                        phase.wrappedValue = .picked(serverURL)
+                    }
+                }
+                .padding(.space24)
             }
-        }
-    }
-}
-
-struct AddAccountCard: View {
-    let servers: [AccountServer]
-    let onClose: () -> Void
-    let add: (URL?) -> Void
-
-    var body: some View {
-        DSDynamicHeightSheet {
-            VStack(spacing: .space16) {
-                DSSheetHeader(
-                    icon: IconKit.plus,
-                    title: L10n.Settings.addAccount,
-                    tint: .primaryDS,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onClose: onClose
-                )
-                AddAccountChoiceCard(servers: servers, add: add)
-            }
-            .padding(.space24)
         }
     }
 }
@@ -106,14 +95,13 @@ public struct AddAccountChoiceCard: View {
 }
 
 #Preview("Add account card") {
-    AddAccountCard(
+    AddAccountChoiceCard(
         servers: [
             AccountServer(
                 serverURL: URL(string: "https://\(UITestFixture.Host.primary.rawValue)") ?? URL(fileURLWithPath: "/"),
                 accountNames: [UITestFixture.SignedInAccount.username.rawValue]
             ),
         ],
-        onClose: {},
         add: { _ in }
     )
 }

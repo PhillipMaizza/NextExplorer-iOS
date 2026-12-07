@@ -194,19 +194,15 @@ public extension PaneCard where Tools == EmptyView {
     }
 }
 
-public struct SplitCardShape: Shape {
-    public var reserve: CGFloat
+private struct SplitCardShape: Shape {
+    var reserve: CGFloat
 
-    public init(reserve: CGFloat) {
-        self.reserve = reserve
-    }
-
-    public var animatableData: CGFloat {
+    var animatableData: CGFloat {
         get { reserve }
         set { reserve = newValue }
     }
 
-    public func path(in rect: CGRect) -> Path {
+    func path(in rect: CGRect) -> Path {
         let radius = CGFloat.radiusCard
         var path = Path()
         guard reserve > .zero else {

@@ -38,6 +38,7 @@ public struct CopyBox: View {
     let value: String
     var icon: Image?
     @Environment(\.macInsetFill) private var fill
+    @State private var isCopied = false
     var isProminent = false
     var isMonospaced = false
     var copyTitle = L10n.Common.copy
@@ -83,46 +84,21 @@ public struct CopyBox: View {
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .environment(\.layoutDirection, .leftToRight)
-            CopyButton(value, copyTitle: copyTitle, copiedTitle: copiedTitle, isSecret: isSecret)
+            Button(isCopied ? copiedTitle : copyTitle) {
+                if isSecret {
+                    PlatformPasteboard.copySecret(value)
+                } else {
+                    PlatformPasteboard.copy(value)
+                }
+                withAnimation(DSMotion.listDiff) { isCopied = true }
+            }
+            .buttonStyle(.macDS(isCopied ? .success : .primary, size: .small))
+            .fixedSize()
         }
         .padding(.leading, isProminent ? .space16 : .space12)
         .padding(.trailing, .space8)
         .macMinHeight(points: isProminent ? .size48 : Metrics.boxHeight)
         .background(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous).fill(fill))
-    }
-}
-
-public struct CopyButton: View {
-    let value: String
-    var copyTitle = L10n.Common.copy
-    var copiedTitle = L10n.Common.copied
-    var isSecret = false
-
-    @State private var isCopied = false
-
-    public init(
-        _ value: String,
-        copyTitle: String = L10n.Common.copy,
-        copiedTitle: String = L10n.Common.copied,
-        isSecret: Bool = false
-    ) {
-        self.value = value
-        self.copyTitle = copyTitle
-        self.copiedTitle = copiedTitle
-        self.isSecret = isSecret
-    }
-
-    public var body: some View {
-        Button(isCopied ? copiedTitle : copyTitle) {
-            if isSecret {
-                PlatformPasteboard.copySecret(value)
-            } else {
-                PlatformPasteboard.copy(value)
-            }
-            withAnimation(DSMotion.listDiff) { isCopied = true }
-        }
-        .buttonStyle(.macDS(isCopied ? .success : .primary, size: .small))
-        .fixedSize()
         .onChange(of: value) { isCopied = false }
         .task(id: isCopied) {
             guard isCopied, await (try? DSMotion.waitForStep(Metrics.copiedHold)) != nil else { return }
