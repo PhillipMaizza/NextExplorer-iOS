@@ -11,13 +11,6 @@ public enum TrashSortOption: String, Hashable, Sendable, CaseIterable {
 
     static let sheetOptions: [Self] = [.name, .size, .deletedOn]
 
-    var shouldStartDescending: Bool {
-        switch self {
-        case .size, .deletedOn: true
-        case .name, .location, .deletedBy, .removed: false
-        }
-    }
-
     var title: String {
         switch self {
         case .name: L10n.Sort.name

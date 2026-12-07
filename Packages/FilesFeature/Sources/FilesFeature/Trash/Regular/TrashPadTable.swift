@@ -70,7 +70,7 @@
                 store.send(.sortDirectionChanged(store.sortDirection.toggled))
             } else {
                 store.send(.sortOptionChanged(option))
-                store.send(.sortDirectionChanged(option.shouldStartDescending ? .descending : .ascending))
+                store.send(.sortDirectionChanged(.ascending))
             }
         }
     }
