@@ -17,20 +17,22 @@ extension FavoritesFeature {
         return .none
     }
 
+    func cachedFavorites(_ state: State) -> @Sendable () -> (value: [Favorite], fetchedAt: Date)? {
+        ListCache.reader(
+            jsonCacheStore,
+            Self.cacheNamespace,
+            serverURL: state.serverURL,
+            scope: state.cacheScope,
+            as: [Favorite].self
+        )
+    }
+
     func load(_ state: inout State) -> Effect<Action> {
         let paint: Effect<Action>
         if !state.phase.hasLoaded, state.favorites.isEmpty {
-            let jsonCacheStore = jsonCacheStore
-            let serverURL = state.serverURL
-            let cacheScope = state.cacheScope
+            let cached = cachedFavorites(state)
             paint = .run { send in
-                guard let cached = ListCache.load(
-                    jsonCacheStore,
-                    Self.cacheNamespace,
-                    serverURL: serverURL,
-                    scope: cacheScope,
-                    as: [Favorite].self
-                ) else { return }
+                guard let cached = cached() else { return }
                 await send(.cachedFavoritesPainted(cached.value))
             }
         } else {

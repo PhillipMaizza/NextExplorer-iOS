@@ -11,7 +11,7 @@ extension FilesService {
     /// `GET /api/activity`. The server pages by the moment of the last row, so `before` is the
     /// previous page's `nextBefore`, never an offset.
     func fetchActivity(serverURL: URL, filter: ActivityFilter, before: String?) async throws -> ActivityPage {
-        var items: [(String, String)] = [("limit", String(ActivityQuery.limit))]
+        var items: [(String, String)] = [(QueryKey.limit, String(ActivityQuery.limit))]
         if let action = filter.action, !action.isEmpty {
             items.append(("action", action))
         }
@@ -20,7 +20,7 @@ extension FilesService {
         }
         let query = filter.query.trimmed
         if !query.isEmpty {
-            items.append(("q", query))
+            items.append((QueryKey.query, query))
         }
         if let before, !before.isEmpty {
             items.append(("before", before))

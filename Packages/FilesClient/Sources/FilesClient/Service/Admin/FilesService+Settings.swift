@@ -132,7 +132,7 @@ extension FilesService {
                 .decoding("Logo image exceeds the \(Self.maxLogoBytes / (ByteSize.mebibyte)) MB limit.")
         }
         let url = serverURL.appendingPathComponent(APIPath.uploadLogo)
-        let boundary = "Boundary-\(UUID().uuidString)"
+        let boundary = UploadRequest.makeBoundary()
         var request = Self.makeRequest(url: url, method: .post)
         request.setValue(
             MIMEType.multipartFormData(boundary: boundary),

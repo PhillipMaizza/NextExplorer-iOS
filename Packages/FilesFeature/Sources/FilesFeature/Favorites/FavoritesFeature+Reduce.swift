@@ -108,17 +108,9 @@ extension FavoritesFeature {
 
         case let .favoritesResponse(.failure(error)):
             guard error == .offline else { return failLoad(&state, error) }
-            let jsonCacheStore = jsonCacheStore
-            let serverURL = state.serverURL
-            let cacheScope = state.cacheScope
+            let readCached = cachedFavorites(state)
             return .run { send in
-                let cached = ListCache.load(
-                    jsonCacheStore,
-                    Self.cacheNamespace,
-                    serverURL: serverURL,
-                    scope: cacheScope,
-                    as: [Favorite].self
-                )
+                let cached = readCached()
                 await send(.offlineFavoritesResolved(
                     cached: cached?.value,
                     fetchedAt: cached?.fetchedAt,

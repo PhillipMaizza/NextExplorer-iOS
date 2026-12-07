@@ -310,7 +310,7 @@
 
             public var folder: String {
                 switch self {
-                case .notes: "Documents"
+                case .notes: Folder.documents.rawValue
                 case .budget: "Documents/Finance"
                 case .logo: "Brand"
                 case .roadmap: "Planning/2027"

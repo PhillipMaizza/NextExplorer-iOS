@@ -11,7 +11,7 @@ public enum UploadRequest {
     }
 
     private enum Constants {
-        static let chunkSizeBytes = 1_048_576
+        static let chunkSizeBytes = ByteSize.mebibyte
         static let boundaryPrefix = "Boundary-"
         static let lineBreak = "\r\n"
         static let boundaryMarker = "--"
@@ -25,6 +25,10 @@ public enum UploadRequest {
         static let dispositionPrefix = "Content-Disposition: form-data; name="
         static let filenameAttribute = "; filename="
         static let contentTypePrefix = "Content-Type: "
+    }
+
+    static func makeBoundary() -> String {
+        Constants.boundaryPrefix + UUID().uuidString
     }
 
     private static func quoted(_ value: String) -> String {
@@ -52,7 +56,7 @@ public enum UploadRequest {
         envelopeURL: URL,
         boundary: String? = nil
     ) throws -> URLRequest {
-        let boundary = boundary ?? Constants.boundaryPrefix + UUID().uuidString
+        let boundary = boundary ?? makeBoundary()
         try writeEnvelope(
             to: envelopeURL,
             boundary: boundary,

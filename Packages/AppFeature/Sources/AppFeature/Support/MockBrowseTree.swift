@@ -15,17 +15,17 @@
 
         enum Age {
             static let minute: TimeInterval = 60
-            static let hour: TimeInterval = 3600
-            static let day: TimeInterval = 86400
+            static let hour = TimeInterval.hour
+            static let day = TimeInterval.day
             static let week: TimeInterval = 7 * day
             static let month: TimeInterval = 30 * day
             static let year: TimeInterval = 365 * day
         }
 
         enum Size {
-            static let kilobyte: Int64 = 1024
-            static let megabyte: Int64 = 1024 * kilobyte
-            static let gigabyte: Int64 = 1024 * megabyte
+            static let kilobyte = Int64(ByteSize.kibibyte)
+            static let megabyte = Int64(ByteSize.mebibyte)
+            static let gigabyte = Int64(ByteSize.gibibyte)
         }
 
         /// Every folder's children by folder path ("" is the root), as the server would list them.

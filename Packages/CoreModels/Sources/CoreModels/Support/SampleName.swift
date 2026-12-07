@@ -1,9 +1,9 @@
 public enum SampleName {
-    public static let documents = "Documents"
-    public static let photos = "Photos"
-    public static let projects = "Projects"
+    public static let documents = UITestFixture.Folder.documents.rawValue
+    public static let photos = UITestFixture.Folder.photos.rawValue
+    public static let projects = UITestFixture.Folder.projects.rawValue
     public static let backups = "Backups"
-    public static let media = "Media"
+    public static let media = UITestFixture.Folder.media.rawValue
     public static let janeDoe = "Jane Doe"
     public static let exampleIPhone = "Example iPhone"
     public static let serverUnreachable = "Couldn't reach the server."

@@ -12,7 +12,7 @@ public enum UploadResumeLinks {
 
 struct TusResumeMemory {
     static let keyPrefix = "tusUploadURL."
-    private static let sampleBytes = 1_048_576
+    private static let sampleBytes = ByteSize.mebibyte
     private let key: String
     private let defaults: UserDefaults
 

@@ -8,8 +8,6 @@ private enum Metrics {
     static let avatarSize: CGFloat = .size32
     static let rowHeight: CGFloat = .size56
     static let separatorInset: CGFloat = .space12 + .size32 + .space12
-    static let shadowRadius: CGFloat = 1.5
-    static let shadowOffset: CGFloat = 1
 }
 
 #if os(iOS)
@@ -166,11 +164,7 @@ private struct RegularUserListRow: View {
             .background(
                 RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
                     .fill(fill)
-                    .shadow(
-                        color: isSelected ? .macCardShadow : .clear,
-                        radius: Metrics.shadowRadius,
-                        y: Metrics.shadowOffset
-                    )
+                    .cardShadow(color: isSelected ? .macCardShadow : .clear)
             )
             .contentShape(RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous))
         }

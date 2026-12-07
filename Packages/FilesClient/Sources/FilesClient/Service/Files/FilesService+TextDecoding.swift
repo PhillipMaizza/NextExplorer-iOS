@@ -19,8 +19,7 @@ extension FilesService {
     enum EditorLimits {
         /// `MAX_EDITOR_FILE_SIZE` in `backend/src/services/textEditorService.js` (its default, which
         /// `config.editor.maxFileSizeBytes` can raise).
-        static let maxFileSizeBytes = 1 * bytesPerKibibyte * bytesPerKibibyte
-        static let bytesPerKibibyte = 1024
+        static let maxFileSizeBytes = ByteSize.mebibyte
     }
 
     /// Decodes a pinned text file's bytes, or nil when they are not plain text (a NUL or another

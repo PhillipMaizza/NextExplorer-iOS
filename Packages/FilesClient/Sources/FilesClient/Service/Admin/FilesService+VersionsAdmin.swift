@@ -30,7 +30,7 @@ extension FilesService {
         offset: Int,
         limit: Int
     ) async throws -> VersionedFilesPage {
-        var items: [(String, String)] = [("sort", filter.sort.rawValue), ("limit", String(limit))]
+        var items: [(String, String)] = [("sort", filter.sort.rawValue), (QueryKey.limit, String(limit))]
         if let zoneID = filter.zoneID, !zoneID.isEmpty {
             items.append(("zone", zoneID))
         }
@@ -39,7 +39,7 @@ extension FilesService {
         }
         let query = filter.query.trimmed
         if !query.isEmpty {
-            items.append(("q", query))
+            items.append((QueryKey.query, query))
         }
         if offset > 0 {
             items.append(("offset", String(offset)))

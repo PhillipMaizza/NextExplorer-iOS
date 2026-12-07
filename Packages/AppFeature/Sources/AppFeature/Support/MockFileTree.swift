@@ -13,11 +13,9 @@
 
         enum Constants {
             static let untitledFolder = "Untitled Folder"
-            static let archiveKind = "zip"
             static let archiveExtension = "zip"
             static let multiItemArchiveName = "Archive"
             static let trashIDPrefix = "trash-"
-            static let day: TimeInterval = 86400
         }
 
         /// A deleted item and the folders below it, kept to put back as they were. `texts` holds
@@ -106,7 +104,7 @@
                         size: item.size,
                         deletedAt: deletedAt,
                         expiresAt: deletedAt
-                            .addingTimeInterval(Double(UITestSupport.trashRetentionDays) * Constants.day),
+                            .addingTimeInterval(Double(UITestSupport.trashRetentionDays) * TimeInterval.day),
                         location: .mockVolume(item.path),
                         openPath: item.path
                     )
@@ -208,7 +206,7 @@
                     path: folder,
                     dateModified: Date(),
                     size: 0,
-                    kind: Constants.archiveKind
+                    kind: Constants.archiveExtension
                 )
                 folders[folder, default: []].append(archive)
                 return archive

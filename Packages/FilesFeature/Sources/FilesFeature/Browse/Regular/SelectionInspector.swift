@@ -9,7 +9,7 @@ private enum Metrics {
     static let stackSize: CGFloat = .size72
     static let stackTile: CGFloat = 54
     static let stackStep: CGFloat = 9
-    static let stackRing: CGFloat = 3
+    static let stackRing: CGFloat = .borderWidthStrong
     static let stackCornerFraction: CGFloat = .tileCornerRatio
     static let stackLimit = 3
     static let rowTile: CGFloat = .size24

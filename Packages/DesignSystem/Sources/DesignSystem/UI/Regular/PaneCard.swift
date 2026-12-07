@@ -1,10 +1,14 @@
 import CoreModels
 import SwiftUI
 
+public extension View {
+    func cardShadow(color: Color = .macCardShadow) -> some View {
+        shadow(color: color, radius: 1.5, y: 1)
+    }
+}
+
 private enum Metrics {
     static let crumbGlyph: CGFloat = 10
-    static let shadowRadius: CGFloat = 1.5
-    static let shadowOffset: CGFloat = 1
     #if os(macOS)
         static var titleType: Typography.TextType {
             .display
@@ -177,7 +181,7 @@ public struct PaneCard<Content: View, Tools: View>: View {
         .background(
             SplitCardShape(reserve: reserve)
                 .fill(Color.macCard)
-                .shadow(color: .macCardShadow, radius: Metrics.shadowRadius, y: Metrics.shadowOffset)
+                .cardShadow()
         )
         .padding([.trailing, .bottom], PaneInset.card)
     }

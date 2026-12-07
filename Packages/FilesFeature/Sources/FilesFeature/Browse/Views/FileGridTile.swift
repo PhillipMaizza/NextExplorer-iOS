@@ -10,7 +10,7 @@ private enum Constants {
     static let roomyRatio: CGFloat = 4.0 / 3.0
     static let overlayInset: CGFloat = .size6
     static let selectionSize: CGFloat = .size24
-    static let selectionRingWidth: CGFloat = 3
+    static let selectionRingWidth: CGFloat = .borderWidthStrong
     static let openingDimOpacity: Double = .opacityDim
     static let hiddenOpacity: Double = .opacityHalf
     static let fullOpacity: Double = 1

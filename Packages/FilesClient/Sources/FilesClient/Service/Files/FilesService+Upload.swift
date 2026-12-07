@@ -52,7 +52,6 @@ extension FilesService {
         destination: String,
         onProgress: @Sendable @escaping (Double) -> Void
     ) async throws {
-        let boundary = "Boundary-\(UUID().uuidString)"
         let envelopeURL = FileManager.default.temporaryDirectory
             .appendingPathComponent("\(SessionScratchLocation.uploadEnvelopePrefix)\(UUID().uuidString).multipart")
         defer { try? FileManager.default.removeItem(at: envelopeURL) }
@@ -61,7 +60,7 @@ extension FilesService {
         do {
             request = try UploadRequest.make(
                 serverURL: serverURL, fileURL: fileURL, fileName: fileName,
-                destination: destination, envelopeURL: envelopeURL, boundary: boundary
+                destination: destination, envelopeURL: envelopeURL
             )
         } catch {
             throw FilesClientError.decoding(error.localizedDescription)

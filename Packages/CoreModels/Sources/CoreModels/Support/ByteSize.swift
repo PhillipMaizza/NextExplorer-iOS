@@ -7,5 +7,6 @@ public enum ByteSize {
 }
 
 public extension TimeInterval {
-    static let day: TimeInterval = 24 * 60 * 60
+    static let hour: TimeInterval = 60 * 60
+    static let day: TimeInterval = 24 * hour
 }

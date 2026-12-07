@@ -19,21 +19,23 @@ extension SharedFeature {
         return .none
     }
 
+    func cachedShares(_ state: State, _ segment: Segment) -> @Sendable () -> (value: [Share], fetchedAt: Date)? {
+        ListCache.reader(
+            jsonCacheStore,
+            Self.cacheNamespace(segment),
+            serverURL: state.serverURL,
+            scope: state.cacheScope,
+            as: [Share].self
+        )
+    }
+
     func load(_ state: inout State, segment: Segment) -> Effect<Action> {
         let current = segment == .byMe ? state.byMe : state.withMe
         let paint: Effect<Action>
         if !(state.phases[segment]?.hasLoaded ?? false), current.isEmpty {
-            let jsonCacheStore = jsonCacheStore
-            let serverURL = state.serverURL
-            let cacheScope = state.cacheScope
+            let cached = cachedShares(state, segment)
             paint = .run { send in
-                guard let cached = ListCache.load(
-                    jsonCacheStore,
-                    Self.cacheNamespace(segment),
-                    serverURL: serverURL,
-                    scope: cacheScope,
-                    as: [Share].self
-                ) else { return }
+                guard let cached = cached() else { return }
                 await send(.cachedSharesPainted(segment, cached.value))
             }
         } else {

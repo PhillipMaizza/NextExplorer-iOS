@@ -9,11 +9,6 @@
         private typealias Person = UITestFixture.ManagedUser
         private typealias Fixture = UITestFixture
 
-        private enum Age {
-            static let hour: TimeInterval = 3600
-            static let day: TimeInterval = 86400
-        }
-
         /// What an admin manages, kept in memory for one app launch so each change shows in the next
         /// listing: people (one locked, one with two factor, one single sign on only), their volumes,
         /// the activity log, files with a version history and the access rules.
@@ -46,7 +41,7 @@
                     displayName: person.displayName,
                     roles: roles,
                     isEmailVerified: isVerified,
-                    createdAt: now.addingTimeInterval(-createdDaysAgo * Age.day),
+                    createdAt: now.addingTimeInterval(-createdDaysAgo * TimeInterval.day),
                     updatedAt: now,
                     authMethods: methods,
                     lockedUntil: lockedUntil,
@@ -62,7 +57,7 @@
             case .sam:
                 user(createdDaysAgo: 5, isVerified: false, methods: [oidcMethod(.google)])
             case .riley:
-                user(createdDaysAgo: 60, methods: [password], lockedUntil: now.addingTimeInterval(Age.hour))
+                user(createdDaysAgo: 60, methods: [password], lockedUntil: now.addingTimeInterval(TimeInterval.hour))
             case .morgan:
                 user(createdDaysAgo: 120, roles: [UserRole.admin], methods: [password], isTwoFactorEnabled: true)
             }
@@ -218,7 +213,7 @@
             let seed = Action.allCases.enumerated().flatMap { index, action in
                 [ActivityOutcome.ok, .refused].map { outcome in
                     let person = actors[index % actors.count]
-                    let age = Double(index * 2 + (outcome == .ok ? 0 : 1)) * Age.hour
+                    let age = Double(index * 2 + (outcome == .ok ? 0 : 1)) * TimeInterval.hour
                     return ActivityEvent(
                         id: "activity-\(action)-\(outcome.rawValue)",
                         at: ServerTimestamp.string(from: now.addingTimeInterval(-age)),
@@ -252,7 +247,7 @@
 
         private static func versionHistory(_ file: Fixture.VersionedFile, now: Date) -> [FileVersion] {
             (0 ..< file.versionCount).map { step in
-                let captured = now.addingTimeInterval(-Double(step + 1) * Age.day)
+                let captured = now.addingTimeInterval(-Double(step + 1) * TimeInterval.day)
                 return FileVersion(
                     id: "\(file)-v\(step)",
                     size: versionSize,

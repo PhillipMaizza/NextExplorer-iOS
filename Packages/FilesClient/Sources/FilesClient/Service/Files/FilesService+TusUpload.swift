@@ -6,7 +6,7 @@ extension FilesService {
     private enum TusConstants {
         static let maxRetries = 3
         static let maxRestarts = 1
-        static let copyBlockBytes = 1_048_576
+        static let copyBlockBytes = ByteSize.mebibyte
         static let tusFilePrefix = "\(SessionScratchLocation.uploadEnvelopePrefix)tus-"
         static let maxPlainMessageBytes = 300
     }
@@ -60,6 +60,7 @@ extension FilesService {
             uploadURL = saved
             offset = savedOffset
         } else {
+            try Task.checkCancellation()
             uploadURL = try await createTusUpload(
                 serverURL: job.serverURL, size: size, fileName: job.fileName, destination: job.destination
             )

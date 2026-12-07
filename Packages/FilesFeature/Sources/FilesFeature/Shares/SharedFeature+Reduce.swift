@@ -93,17 +93,9 @@ extension SharedFeature {
         switch action {
         case let .sharesResponse(segment, .failure(error)):
             guard error == .offline else { return failLoad(&state, segment: segment, error) }
-            let jsonCacheStore = jsonCacheStore
-            let serverURL = state.serverURL
-            let cacheScope = state.cacheScope
+            let readCached = cachedShares(state, segment)
             return .run { send in
-                let cached = ListCache.load(
-                    jsonCacheStore,
-                    Self.cacheNamespace(segment),
-                    serverURL: serverURL,
-                    scope: cacheScope,
-                    as: [Share].self
-                )
+                let cached = readCached()
                 await send(.offlineSharesResolved(
                     segment,
                     cached: cached?.value,
