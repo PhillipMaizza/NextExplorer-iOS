@@ -94,9 +94,10 @@ struct LoginSecondFactorPage: View {
                 }
                 Spacer(minLength: .zero)
                 if store.codeMode == .authenticator {
-                    DSInfoCard(
+                    DSNote(
+                        L10n.Login.lostPhoneMessage,
+                        kind: .info,
                         title: L10n.Login.lostPhoneTitle,
-                        message: L10n.Login.lostPhoneMessage,
                         icon: IconKit.key,
                         actionTitle: L10n.Login.codeUseRecovery
                     ) {
