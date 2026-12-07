@@ -77,7 +77,7 @@ extension OfflineDownloadsFeature {
             if Task.isCancelled {
                 return
             }
-            guard pending.reduce(Int64(0), { $0 + max($1.size, 0) }) <= deviceStorage.freeBytes() else {
+            guard OfflineDownloadsFeature.fits(pending, freeBytes: deviceStorage.freeBytes()) else {
                 await send(.failed(L10n.Offline.selectionInsufficientSpace))
                 return
             }

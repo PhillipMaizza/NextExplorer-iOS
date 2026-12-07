@@ -55,4 +55,15 @@ struct OfflineDownloadsSpaceTests: OfflineDownloadsTestSupport {
         #expect(run.phase == .completed)
         #expect(downloaded.value == [TestFile.aText])
     }
+
+    @Test
+    func pinningAFolderThatDoesNotFitFailsBeforeDownloadingAnything() async {
+        let downloaded = LockIsolated<[String]>([])
+        let run = run(freeBytes: Constants.fileSize - 1, downloaded: downloaded)
+
+        await run.store.send(.startDownload([folder(Constants.root)])).finish()
+
+        #expect(run.phase == .failed(L10n.Offline.selectionInsufficientSpace))
+        #expect(downloaded.value.isEmpty)
+    }
 }

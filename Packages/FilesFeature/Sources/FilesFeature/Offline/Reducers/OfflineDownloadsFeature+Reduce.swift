@@ -15,6 +15,17 @@ extension OfflineDownloadsFeature {
         store.setPinnedRoots(Self.mergedRoots(existing: existingRoots, adding: newRoots))
     }
 
+    static func refusal(_ walk: OfflineWalkResult, freeBytes: Int64) -> Action? {
+        if walk.files.isEmpty, walk.hasIncompleteWalk {
+            return .waitingForNetwork
+        }
+        return fits(walk.files, freeBytes: freeBytes) ? nil : .failed(L10n.Offline.selectionInsufficientSpace)
+    }
+
+    static func fits(_ files: [FileItem], freeBytes: Int64) -> Bool {
+        files.reduce(Int64(0)) { $0 + max($1.size, 0) } <= freeBytes
+    }
+
     func beginDownload(_ state: inout State, roots: [FileItem]) -> Effect<Action> {
         let offlineFileStore = offlineFileStore.pinned(to: state.scope)
         guard !roots.isEmpty else { return .none }
@@ -25,6 +36,7 @@ extension OfflineDownloadsFeature {
         let serverURL = state.serverURL
         let scope = state.scope
         let filesClient = filesClient
+        let deviceStorage = deviceStorage
         let now = date.now
         pinRoots(roots, in: &state, store: offlineFileStore)
         return .run { send in
@@ -34,8 +46,8 @@ extension OfflineDownloadsFeature {
                     onListing: Self.listingSink(offlineFileStore, fetchedAt: now)
                 )
                 let files = walk.files
-                guard !(files.isEmpty && walk.hasIncompleteWalk) else {
-                    await send(.waitingForNetwork)
+                if let refusal = Self.refusal(walk, freeBytes: deviceStorage.freeBytes()) {
+                    await send(refusal)
                     return
                 }
                 await send(.prepared(fileCount: files.count))
