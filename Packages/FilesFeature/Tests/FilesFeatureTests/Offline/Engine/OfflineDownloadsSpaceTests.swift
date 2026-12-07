@@ -66,4 +66,24 @@ struct OfflineDownloadsSpaceTests: OfflineDownloadsTestSupport {
         #expect(run.phase == .failed(L10n.Offline.selectionInsufficientSpace))
         #expect(downloaded.value.isEmpty)
     }
+
+    @Test
+    func aFolderThatDoesNotFitIsNotLeftPinned() async {
+        let offline = pinnedStore([])
+        let run = makeRun(
+            offline: offline,
+            browse: { [self] path in
+                listing([file(TestFile.aText, path: path, size: Constants.fileSize)], path: path)
+            },
+            configure: {
+                $0.deviceStorage = DeviceStorageClient(freeBytes: { Constants.fileSize - 1 })
+                $0.connectivity = ConnectivityClient(isOnline: { true }, events: { AsyncStream { _ in } })
+            }
+        )
+
+        await run.store.send(.startDownload([folder(Constants.root)])).finish()
+
+        #expect(run.phase == .failed(L10n.Offline.selectionInsufficientSpace))
+        #expect(offline.pinnedRoots().isEmpty)
+    }
 }

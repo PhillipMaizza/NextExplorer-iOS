@@ -19,7 +19,7 @@ extension OfflineDownloadsFeature {
         if walk.files.isEmpty, walk.hasIncompleteWalk {
             return .waitingForNetwork
         }
-        return fits(walk.files, freeBytes: freeBytes) ? nil : .failed(L10n.Offline.selectionInsufficientSpace)
+        return fits(walk.files, freeBytes: freeBytes) ? nil : .insufficientSpace
     }
 
     static func fits(_ files: [FileItem], freeBytes: Int64) -> Bool {
@@ -194,8 +194,24 @@ extension OfflineDownloadsFeature {
             state.$progress.withLock { $0.phase = .failed(message) }
             return .none
 
+        case .insufficientSpace:
+            offlineFileStore.setInterrupted(false)
+            state.$progress.withLock { $0.phase = .failed(L10n.Offline.selectionInsufficientSpace) }
+            return rollBackPendingPins(&state)
+
         default:
             return reduceCancelTappedAndDismissStatusTapped(&state, action)
+        }
+    }
+
+    func rollBackPendingPins(_ state: inout State) -> Effect<Action> {
+        let offlineFileStore = offlineFileStore.pinned(to: state.scope)
+        let rolledBack = state.pendingPinPaths
+        state.pendingPinPaths = []
+        guard !rolledBack.isEmpty else { return .none }
+        return .run { _ in
+            offlineFileStore.setPinnedRoots(offlineFileStore.pinnedRoots().filter { !rolledBack.contains($0.path) })
+            offlineFileStore.reconcile()
         }
     }
 
@@ -204,20 +220,8 @@ extension OfflineDownloadsFeature {
         switch action {
         case .cancelTapped:
             offlineFileStore.setInterrupted(false)
-            let rolledBack = state.pendingPinPaths
-            state.pendingPinPaths = []
             state.$progress.withLock { $0 = OfflineDownloadProgress() }
-            return .concatenate(
-                .cancel(id: CancelID(scope: state.scope)),
-                .run { _ in
-                    if !rolledBack.isEmpty {
-                        offlineFileStore.setPinnedRoots(
-                            offlineFileStore.pinnedRoots().filter { !rolledBack.contains($0.path) }
-                        )
-                        offlineFileStore.reconcile()
-                    }
-                }
-            )
+            return .concatenate(.cancel(id: CancelID(scope: state.scope)), rollBackPendingPins(&state))
 
         case .dismissStatusTapped:
             state.$progress.withLock { $0 = OfflineDownloadProgress() }
