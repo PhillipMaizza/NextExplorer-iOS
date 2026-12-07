@@ -184,8 +184,11 @@ extension OfflineTabFeature {
             for id in deletedIDs {
                 state.downloads.remove(id: id)
             }
-            state.isSelecting = false
-            state.clearSelection()
+            state.selectedDownloadIDs.subtract(deletedIDs)
+            if state.selectedDownloadIDs.isEmpty {
+                state.isSelecting = false
+                state.clearSelection()
+            }
             return .none
 
         case let .pinnedItemTapped(root):

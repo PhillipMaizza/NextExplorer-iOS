@@ -172,7 +172,7 @@ extension FavoritesFeature {
             return confirmBulkRemove(&state)
 
         case let .bulkRemoveResponse(removedPaths, attempted):
-            state.favorites.removeAll { removedPaths.contains($0.path) }
+            let search = replaceFavorites(state.favorites.filter { !removedPaths.contains($0.path) }, in: &state)
             if removedPaths.isEmpty, attempted > 0 {
                 state.actionErrorMessage = attempted == 1
                     ? L10n.Favorites.removeFailedOne
@@ -183,7 +183,7 @@ extension FavoritesFeature {
             state.isSelecting = false
             state.selectedFavoriteIDs = []
             syncCache(state)
-            return .none
+            return search
 
         default:
             return reducePathDelegates(&state, action)

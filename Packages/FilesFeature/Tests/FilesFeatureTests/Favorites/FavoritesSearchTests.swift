@@ -119,6 +119,32 @@ struct FavoritesSearchTests: FavoritesTestSupport {
     }
 
     @Test
+    func removingFavoritesWhileSearchingSearchesAgainWithTheOnesLeft() async {
+        let vacation = makeFavorite(id: "1", path: "Photos/Vacation")
+        let work = makeFavorite(id: "2", path: TestPath.documentsWork)
+        var state = FavoritesFeature.State(serverURL: serverURL)
+        state.favorites = [vacation, work]
+        state.searchQuery = "vaca"
+        state.fileSearchResults = [hit]
+        state.searchPhase = .loaded
+        let store = TestStore(initialState: state) {
+            FavoritesFeature()
+        } withDependencies: {
+            $0.filesClient.search = { _, _, _, _ in [] }
+        }
+
+        await store.send(.bulkRemoveResponse(removedPaths: [vacation.path], attempted: 1)) {
+            $0.favorites = [work]
+            $0.searchPhase = .loading
+            $0.isSelecting = false
+        }
+        await store.receive(\.fileSearchResponse) {
+            $0.fileSearchResults = []
+            $0.searchPhase = .loaded
+        }
+    }
+
+    @Test
     func rootSearchFansOutAcrossEveryFavoriteAndMergesResults() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [

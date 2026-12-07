@@ -33,6 +33,7 @@ public struct DSSecureField: View {
             Group {
                 if reveal.isRevealed {
                     TextField(title, text: $text, prompt: prompt)
+                        .autocorrectionDisabled()
                 } else {
                     SecureField(title, text: $text, prompt: prompt)
                 }
@@ -52,6 +53,7 @@ public struct DSSecureField: View {
                     .macSquare(.size20)
             }
             .buttonStyle(.borderless)
+            .dsMinimumHitTarget()
             .help(revealLabel)
             .accessibilityLabel(revealLabel)
         }

@@ -164,7 +164,7 @@ struct OfflineTabRenameAndDeleteTests {
     }
 
     @Test
-    func confirmedBulkDeleteRemovesOnlyTheFilesThatWereActuallyDeleted() async {
+    func confirmedBulkDeleteRemovesOnlyTheFilesThatWereActuallyDeletedAndKeepsTheOthersSelected() async {
         let first = download(Constants.oldName)
         let stuck = download("locked.pdf")
         let last = download(Constants.newName)
@@ -187,8 +187,7 @@ struct OfflineTabRenameAndDeleteTests {
         await store.send(.bulkDeleteConfirmed) { $0.bulkDeletePhase = .idle }
         await store.receive(\.bulkDeleteResponse) {
             $0.downloads = [stuck]
-            $0.isSelecting = false
-            $0.selectedDownloadIDs = []
+            $0.selectedDownloadIDs = [stuck.id]
         }
 
         #expect(deleted.value == [first.url, stuck.url, last.url])

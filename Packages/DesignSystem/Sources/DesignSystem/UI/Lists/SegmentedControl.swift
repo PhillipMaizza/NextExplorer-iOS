@@ -62,6 +62,7 @@ public struct DSSegmentedControl<Value: Hashable>: View {
         } label: {
             Text(label(option))
                 .type(.body3(isSelected ? .semibold : .regular))
+                .lineLimit(1)
                 .foregroundStyle(Color.macChromeText)
                 .padding(.horizontal, .space12)
                 .frame(maxWidth: isFullWidth ? .infinity : nil)
