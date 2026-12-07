@@ -161,9 +161,8 @@ private extension ThumbnailSettingsFeature.State {
         var state = ThumbnailSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
         state.loaded = loaded
         state.draft = loaded ?? ThumbnailSettings()
-        state.phase = isLoading ? .loading : (loaded != nil || unavailable ? .loaded : .idle)
+        state.phase = isLoading ? .loading : (unavailable ? .unavailable : (loaded != nil ? .loaded : .idle))
         state.errorMessage = error
-        state.isUnavailable = unavailable
         return state
     }
 }
