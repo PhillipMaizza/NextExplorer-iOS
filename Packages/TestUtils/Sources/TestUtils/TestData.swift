@@ -9,7 +9,6 @@ public enum TestValue {
 }
 
 public enum TestUpload {
-    /// The identifier of a staged upload batch.
     public static let batchID = "BATCH"
     /// The account a batch belongs to, as the notification carries it.
     public static let accountID = "\(TestHost.serverURLString)|\(TestAccount.username)"

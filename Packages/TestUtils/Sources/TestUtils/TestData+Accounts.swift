@@ -19,11 +19,8 @@ public enum TestAccount {
 }
 
 public enum TestUser {
-    /// First persona of an account pair.
     public static let alice = "alice"
-    /// Second persona of an account pair.
     public static let bob = "bob"
-    /// A third account name.
     public static let jane = "jane"
     /// The account name the second factor tests sign in with.
     public static let asmith = "asmith"
@@ -65,7 +62,6 @@ public enum TestCertificate {
 }
 
 public enum TestAPIToken {
-    /// The identifier of the sample API token.
     public static let id = "t1"
     /// The plain text of a freshly issued API token.
     public static let secret = "nxt_abc.def"

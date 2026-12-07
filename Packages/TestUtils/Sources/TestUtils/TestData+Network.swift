@@ -3,21 +3,15 @@ import Foundation
 public enum TestHost {
     public static let server = "files.example.com"
     public static let example = "example.com"
-    /// A generic https server address.
     public static let exampleURLString = "https://example.com"
-    /// The default test server address as text.
     public static let serverURLString = "https://files.example.com"
     /// The default test server with an explicit port.
     public static let serverWithPort = "files.example.com:8443"
     public static let firstServer = "a.example.com"
-    /// First of two distinct servers as an address.
     public static let firstServerURLString = "https://a.example.com"
     public static let secondServer = "b.example.com"
-    /// Second of two distinct servers as an address.
     public static let secondServerURLString = "https://b.example.com"
-    /// A server host named like the product.
     public static let nextExplorer = "nextexplorer.example.com"
-    /// A server address named like the product.
     public static let nextExplorerURLString = "https://nextexplorer.example.com"
     /// A short host used where only the shape of the address matters.
     public static let shortHost = "a.com"
@@ -42,9 +36,7 @@ public enum TestHTTP {
 }
 
 public enum TestETag {
-    /// An entity tag value.
     public static let first = "v1"
-    /// A second entity tag value.
     public static let second = "v2"
 }
 
