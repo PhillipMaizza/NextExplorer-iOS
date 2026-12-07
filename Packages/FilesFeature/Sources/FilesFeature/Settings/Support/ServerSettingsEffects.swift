@@ -64,21 +64,17 @@ extension Effect where Action: Sendable {
     static func saveSettings<Saved: Sendable>(
         _ filesClient: FilesClient,
         serverURL: URL,
-        patch: SystemSettingsPatch,
-        section: @escaping @Sendable (SystemSettings) -> Saved?,
-        missingMessage: String,
-        cancelLoad: some Hashable & Sendable,
-        cancelID: some Hashable & Sendable,
+        save: SettingsSave<Saved>,
         response: @escaping @Sendable (Result<Saved, FilesClientError>) -> Action
     ) -> Effect<Action> {
         .merge(
-            .cancel(id: cancelLoad),
+            .cancel(id: save.cancelLoad),
             .api(
-                cancelID: cancelID,
+                cancelID: save.cancelSave,
                 operation: {
-                    let echoed = try await filesClient.updateSystemSettings(serverURL, patch)
-                    guard let saved = section(echoed) else {
-                        throw FilesClientError.decoding(missingMessage)
+                    let echoed = try await filesClient.updateSystemSettings(serverURL, save.patch)
+                    guard let saved = save.section(echoed) else {
+                        throw FilesClientError.decoding(save.missingMessage)
                     }
                     return saved
                 },
@@ -86,4 +82,12 @@ extension Effect where Action: Sendable {
             )
         )
     }
+}
+
+struct SettingsSave<Saved: Sendable> {
+    let patch: SystemSettingsPatch
+    let section: @Sendable (SystemSettings) -> Saved?
+    let missingMessage: String
+    let cancelLoad: any Hashable & Sendable
+    let cancelSave: any Hashable & Sendable
 }

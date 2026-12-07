@@ -80,11 +80,13 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
         return .saveSettings(
             filesClient,
             serverURL: state.serverURL,
-            patch: patch,
-            section: { Section.section(of: $0) },
-            missingMessage: Section.missingMessage,
-            cancelLoad: CancelID.load,
-            cancelID: CancelID.save,
+            save: .init(
+                patch: patch,
+                section: { Section.section(of: $0) },
+                missingMessage: Section.missingMessage,
+                cancelLoad: CancelID.load,
+                cancelSave: CancelID.save
+            ),
             response: { .saveResponse($0, replacesPaths: replacesPaths) }
         )
     }

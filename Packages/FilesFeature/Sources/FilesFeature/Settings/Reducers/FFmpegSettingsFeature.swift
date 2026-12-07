@@ -130,11 +130,13 @@ public struct FFmpegSettingsFeature {
                 return .saveSettings(
                     filesClient,
                     serverURL: state.serverURL,
-                    patch: SystemSettingsPatch(ffmpeg: state.patch),
-                    section: \.ffmpeg,
-                    missingMessage: "Settings response carried no ffmpeg.",
-                    cancelLoad: CancelID.load,
-                    cancelID: CancelID.save,
+                    save: .init(
+                        patch: SystemSettingsPatch(ffmpeg: state.patch),
+                        section: \.ffmpeg,
+                        missingMessage: "Settings response carried no ffmpeg.",
+                        cancelLoad: CancelID.load,
+                        cancelSave: CancelID.save
+                    ),
                     response: { .saveResponse($0) }
                 )
 

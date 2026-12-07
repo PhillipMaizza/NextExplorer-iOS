@@ -145,11 +145,13 @@ public struct UploadSettingsFeature {
                 return .saveSettings(
                     filesClient,
                     serverURL: state.serverURL,
-                    patch: SystemSettingsPatch(uploads: toSave),
-                    section: \.uploads,
-                    missingMessage: "Settings response carried no uploads.",
-                    cancelLoad: CancelID.load,
-                    cancelID: CancelID.save,
+                    save: .init(
+                        patch: SystemSettingsPatch(uploads: toSave),
+                        section: \.uploads,
+                        missingMessage: "Settings response carried no uploads.",
+                        cancelLoad: CancelID.load,
+                        cancelSave: CancelID.save
+                    ),
                     response: { .saveResponse($0) }
                 )
 

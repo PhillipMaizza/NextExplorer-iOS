@@ -229,14 +229,16 @@ public struct ActivityLogFeature {
                 return .saveSettings(
                     filesClient,
                     serverURL: state.serverURL,
-                    patch: SystemSettingsPatch(activity: ActivitySettings(
-                        isEnabled: state.draft.isEnabled,
-                        retentionDays: days
-                    )),
-                    section: \.activity,
-                    missingMessage: "Settings response carried no activity.",
-                    cancelLoad: CancelID.settings,
-                    cancelID: CancelID.save,
+                    save: .init(
+                        patch: SystemSettingsPatch(activity: ActivitySettings(
+                            isEnabled: state.draft.isEnabled,
+                            retentionDays: days
+                        )),
+                        section: \.activity,
+                        missingMessage: "Settings response carried no activity.",
+                        cancelLoad: CancelID.settings,
+                        cancelSave: CancelID.save
+                    ),
                     response: { .saveSettingsResponse($0) }
                 )
 

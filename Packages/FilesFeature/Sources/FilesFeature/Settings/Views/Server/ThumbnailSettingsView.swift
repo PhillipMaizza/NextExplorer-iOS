@@ -70,33 +70,39 @@ struct ThumbnailSettingsView: View {
 
             VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
                 numericSection(
-                    title: L10n.ThumbnailSettings.quality,
-                    footer: L10n.ThumbnailSettings.qualityHelp,
-                    icon: IconKit.sparkle,
+                    NumericOption(
+                        title: L10n.ThumbnailSettings.quality,
+                        footer: L10n.ThumbnailSettings.qualityHelp,
+                        icon: IconKit.sparkle,
+                        unit: nil,
+                        range: ThumbnailSettings.qualityRange,
+                        step: Metrics.qualityStep
+                    ),
                     value: store.draft.quality,
-                    unit: nil,
-                    range: ThumbnailSettings.qualityRange,
-                    step: Metrics.qualityStep,
                     onChange: { store.send(.qualityChanged($0)) }
                 )
                 numericSection(
-                    title: L10n.ThumbnailSettings.maxDimension,
-                    footer: L10n.ThumbnailSettings.maxDimensionHelp,
-                    icon: IconKit.resize,
+                    NumericOption(
+                        title: L10n.ThumbnailSettings.maxDimension,
+                        footer: L10n.ThumbnailSettings.maxDimensionHelp,
+                        icon: IconKit.resize,
+                        unit: "px",
+                        range: ThumbnailSettings.sizeRange,
+                        step: Metrics.sizeStep
+                    ),
                     value: store.draft.size,
-                    unit: "px",
-                    range: ThumbnailSettings.sizeRange,
-                    step: Metrics.sizeStep,
                     onChange: { store.send(.sizeChanged($0)) }
                 )
                 numericSection(
-                    title: L10n.ThumbnailSettings.concurrency,
-                    footer: L10n.ThumbnailSettings.concurrencyHelp,
-                    icon: IconKit.speed,
+                    NumericOption(
+                        title: L10n.ThumbnailSettings.concurrency,
+                        footer: L10n.ThumbnailSettings.concurrencyHelp,
+                        icon: IconKit.speed,
+                        unit: nil,
+                        range: ThumbnailSettings.concurrencyRange,
+                        step: Metrics.concurrencyStep
+                    ),
                     value: store.draft.concurrency,
-                    unit: nil,
-                    range: ThumbnailSettings.concurrencyRange,
-                    step: Metrics.concurrencyStep,
                     onChange: { store.send(.concurrencyChanged($0)) }
                 )
             }
@@ -108,36 +114,36 @@ struct ThumbnailSettingsView: View {
     /// One numeric option laid out as a grouped section: a card whose first line holds the icon,
     /// the option name, the value and the stepper, with the help text on its own line below the
     /// whole stepper.
-    private func numericSection(
-        title: String,
-        footer: String,
-        icon: Image,
-        value: Int,
-        unit: String?,
-        range: ClosedRange<Int>,
-        step: Int,
-        onChange: @escaping (Int) -> Void
-    ) -> some View {
+    private struct NumericOption {
+        let title: String
+        let footer: String
+        let icon: Image
+        let unit: String?
+        let range: ClosedRange<Int>
+        let step: Int
+    }
+
+    private func numericSection(_ option: NumericOption, value: Int, onChange: @escaping (Int) -> Void) -> some View {
         Card {
             VStack(alignment: .leading, spacing: Metrics.rowSpacing) {
                 Stepper(
                     value: Binding(get: { value }, set: { onChange($0) }),
-                    in: range,
-                    step: step
+                    in: option.range,
+                    step: option.step
                 ) {
                     HStack(spacing: Metrics.rowIconSpacing) {
-                        icon
+                        option.icon
                             .resizable().scaledToFit()
                             .foregroundStyle(Color.secondaryDS)
                             .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
-                        Text(title).type(.body2(.regular), style: .primaryOnSurface)
+                        Text(option.title).type(.body2(.regular), style: .primaryOnSurface)
                         Spacer(minLength: Metrics.rowIconSpacing)
-                        Text(unit.map { "\(value) \($0)" } ?? "\(value)")
+                        Text(option.unit.map { "\(value) \($0)" } ?? "\(value)")
                             .type(.body2(.semibold), style: .primaryOnSurface)
                             .monospacedDigit()
                     }
                 }
-                Text(footer)
+                Text(option.footer)
                     .type(.body3(.regular), style: .tertiary)
                     .padding(.leading, Metrics.rowIconSize + Metrics.rowIconSpacing)
             }
