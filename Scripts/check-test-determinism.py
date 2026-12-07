@@ -10,6 +10,7 @@ Tests must give the same result on every run, on any machine. Scans Packages/*/T
   Date(timeIntervalSinceReferenceDate:)   same as a literal epoch date
   UUID()                       use UUID(0), UUID(1), ... or the .incrementing dependency
   Task.sleep, Thread.sleep     inject a clock and use TestClock / ImmediateClock
+  Task.yield()                 a spin wait: await an AsyncStream or an AsyncGate the code under test fires
   ContinuousClock(), SuspendingClock()   same
   DispatchQueue asyncAfter     same
   XCTWaiter                    await the result instead of waiting for time to pass
@@ -49,6 +50,7 @@ PATTERNS = {
     "ContinuousClock()": r"\bContinuousClock\(\)|\bSuspendingClock\(\)",
     "asyncAfter": r"\basyncAfter\b",
     "XCTWaiter": r"\bXCTWaiter\b|\bwaitForExpectations\b",
+    "Task.yield": r"\bTask\.yield\(\)",
     "URLSession.shared": r"\bURLSession\.shared\b",
     "random": r"\b(Int|UInt|Double|Float|CGFloat|Bool)\.random\(|\.randomElement\(|\.shuffled\(\)|SystemRandomNumberGenerator",
     "exhaustivity off": r"exhaustivity\s*=\s*\.off",

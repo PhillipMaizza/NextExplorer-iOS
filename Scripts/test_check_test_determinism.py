@@ -27,6 +27,9 @@ class CountTests(unittest.TestCase):
         counts = check.count_in("try await Task.sleep(for: .seconds(1))\nThread.sleep(forTimeInterval: 1)\nusleep(5)\n")
         self.assertEqual(counts, {"Task.sleep": 1, "Thread.sleep": 2})
 
+    def test_a_yield_spin_wait_is_found(self):
+        self.assertEqual(check.count_in("while !done {\n    await Task.yield()\n}\n"), {"Task.yield": 1})
+
     def test_a_clock_sleep_is_found_too(self):
         self.assertEqual(check.count_in("try await clock.sleep(for: .seconds(1))\n"), {"clock.sleep": 1})
 
