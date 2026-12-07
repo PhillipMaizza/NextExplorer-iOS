@@ -275,7 +275,6 @@ struct LoginFormSignInTests {
         }
 
         await store.send(.continueButtonTapped) { $0.submitPhase = .submitting }
-        // The first call is now parked on the gate.
         await clock.advance(by: .seconds(0.25))
 
         await store.send(.continueButtonTapped)

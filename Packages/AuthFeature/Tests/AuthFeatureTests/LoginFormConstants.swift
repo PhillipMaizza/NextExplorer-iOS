@@ -1,6 +1,5 @@
 import TestUtils
 
-/// Addresses and names the login form tests type, defined once.
 enum LoginFormConstants {
     static let boxHostWithPort = "box.local:8080"
     static let boxURLString = "http://box.local:8080"

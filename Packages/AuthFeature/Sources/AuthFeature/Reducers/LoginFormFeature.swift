@@ -12,9 +12,7 @@ enum LoginFormConstants {
     /// A real homelab call can resolve near instantly on a warm connection: hold the
     /// spinner up briefly so the loading animation is actually visible.
     static let minimumSpinnerDuration: Duration = .seconds(0.25)
-    /// How long the green checkmark stays on screen before auto advancing to credentials.
     static let successDisplayDuration: Duration = .seconds(0.5)
-    /// How long the red X stays on screen before the button reexpands so the user can retry.
     static let failureDisplayDuration: Duration = .seconds(1)
     /// How long an error message stays on screen before it clears itself.
     /// Upper bounds on what the fields accept, so a pathological paste (a whole document

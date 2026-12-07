@@ -6,7 +6,6 @@ import DesignSystem
 import SwiftUI
 
 private enum Constants {
-    /// How long the email and password fields stay red bordered after a login failure.
     static let invalidFieldsDuration: Duration = .seconds(2)
 }
 

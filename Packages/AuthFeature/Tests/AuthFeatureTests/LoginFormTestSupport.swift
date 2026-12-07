@@ -15,7 +15,6 @@ enum LoginFormTestSupport {
     nonisolated static let host = TestHost.nextExplorer
     nonisolated static let serverURL = TestHost.nextExplorerURLString
     nonisolated static let passwordOnly = AuthStatus(localEnabled: true, oidcEnabled: false)
-    /// The account a successful sign in answers with.
     nonisolated static let user = User(id: "1", username: TestAccount.username, email: nil, roles: [])
 
     static func makeStore(
@@ -32,7 +31,6 @@ enum LoginFormTestSupport {
         }
     }
 
-    /// The credentials page of a server that was tested and offers password sign in.
     static func credentialsState(
         identifier: String = TestUser.asmith,
         password: String = TestAccount.password
@@ -55,7 +53,6 @@ enum LoginFormTestSupport {
         try await store.receive(.delegate(.authenticated(user, url(serverURL))))
     }
 
-    /// Waits out the failure beat of a failed sign in.
     static func expireSubmitError(_ store: Store, clock: TestClock<Duration>) async {
         await clock.advance(by: .seconds(1))
         await store.receive(\.revertSubmitToIdle) { $0.submitPhase = .idle }
