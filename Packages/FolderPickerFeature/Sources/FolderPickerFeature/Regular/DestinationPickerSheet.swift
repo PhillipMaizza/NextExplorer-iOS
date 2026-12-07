@@ -125,7 +125,7 @@ struct DestinationPickerSheet: View {
                 }
             }
             Spacer(minLength: .space8)
-            RegularTextField(
+            DSTextField(
                 L10n.Common.search,
                 text: $store.searchQuery.sending(\.searchQueryChanged),
                 prompt: L10n.Common.search

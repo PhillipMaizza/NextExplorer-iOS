@@ -271,7 +271,7 @@ struct PickerNewFolderDialog: View {
             onConfirm: { store.send(.newFolderConfirmed) }
         ) {
             FormSheetRow(L10n.Browse.renameNamePlaceholder) {
-                RegularTextField(
+                DSTextField(
                     L10n.Browse.newFolderPlaceholder,
                     text: Binding(get: { draft.name }, set: { store.send(.newFolderNameChanged($0)) }),
                     prompt: L10n.Browse.newFolderPlaceholder,
