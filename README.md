@@ -201,6 +201,7 @@ Native iOS 18+ and macOS 15+, SwiftUI, and [The Composable Architecture](https:/
 | `ShareExtensionFeature` / `ShareUploads` | The share extension and background uploads |
 | `NetworkClient` | HTTP layer, ETag revalidation, client certificate handshakes, connectivity |
 | `CoreModels` | Shared domain models and the rules that validate them |
+| `SampleData` | The sample hosts and secrets that previews and tests share, re-exported by `CoreModels` |
 | `DesignSystem` | Colours, typography and reusable components for iOS and the Mac |
 | `Localization` | 30 language string catalog and live in app language switch |
 | `Keychain` / `AppStorageKeys` | Credential storage and device preferences |
@@ -208,7 +209,7 @@ Native iOS 18+ and macOS 15+, SwiftUI, and [The Composable Architecture](https:/
 
 Some choices worth calling out:
 
-- **Phase driven state.** Each screen load is one `DataPhase` (`idle` / `loading` / `loaded` / `failed`), not a scatter of loading and error booleans.
+- **Phase driven state.** Each screen load is one `DataPhase` (`idle` / `loading` / `loaded` / `failed`), not a scatter of loading and error booleans. A server settings form that also saves and may be unavailable has its own `SettingsFormPhase`.
 - **Heavy work stays off the main thread.** Image decode, large reads, parsing and archive work run detached. Downloads stream instead of buffering into memory.
 - **Cancellation is not failure.** A tab switch or scroll away cancels a load cleanly, without flashing an error.
 - **Offline cache is fallback only and account safe.** Stale while revalidate on disk, wiped on every sign out, session expiry and fresh sign in, so one account's data never leaks into the next.

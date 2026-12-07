@@ -27,7 +27,7 @@ The backend contract is authoritative. Never invent an API shape, a limit or a v
 
 ### State modelling
 
-- Model each screen or data load as a single lifecycle phase: `DataPhase` (`idle` / `loading` / `loaded` / `failed`). Derive `hasLoaded`, `errorMessage` and `shouldLoadOnAppear` from the phase. Do not spread one lifecycle across `isLoading` + `hasLoaded` + `errorMessage` booleans. A single in-flight flag for a mutation (like `isSaving`) is fine; two or more booleans encoding one lifecycle is not.
+- Model each screen or data load as a single lifecycle phase: `DataPhase` (`idle` / `loading` / `loaded` / `failed`). Derive `hasLoaded`, `errorMessage` and `shouldLoadOnAppear` from the phase. Do not spread one lifecycle across `isLoading` + `hasLoaded` + `errorMessage` booleans. A single in-flight flag for a mutation (like `isSaving`) is fine; two or more booleans encoding one lifecycle is not. A settings form that loads, saves and can be unavailable uses `SettingsFormPhase` (`isSaving` and `isUnavailable` are read from it), and `loadFailed` / `beginReload` never replace a save or an unavailable page.
 - Model errors by meaning (validation, auth, expired session, rate limit, network, server, decoding). Never surface a raw technical error to the user.
 
 ### Concurrency
@@ -75,7 +75,7 @@ Also:
 - Unique temp folder names and store scopes come from `TestID.name()` / `TestID.uuid()` in `TestUtils`, never `UUID()`.
 - Split large tests: keep a test file under about 600 lines, one suite per behavior area, shared fixtures in a support file. CI fails bigger files (existing ones can only shrink).
 - Constants, not literals: Test data is a constant, never a retyped literal: a value used in 2+ files lives once in `TestUtils` (`TestFolder`, `TestFile`, `TestPath`, `TestKind`, `TestAccount`, `TestUser`, `TestHost`, `TestSession`, `TestStorageKey` ...), a value repeated inside one file is in that file's `private enum Constants`, and where production already has a typed constant or enum (`HTTPMethod`, `HTTPHeaderField`, `MIMEType`, `FileItem.directoryKind`) the test uses that. Only a wire value or decode input that IS the point of the test stays a literal.
-- Share test data: names and credentials used by several tests live once in `TestUtils` (`TestFolder`, `TestFile`, `TestAccount`, `TestHost`). No inline JSON in a test (`Data("{...}".utf8)`, raw strings, interpolated payloads): JSON bodies are `.json` files under `Tests/<Target>/Fixtures/`, named by one `FixtureFile` enum per target with an audit test (see `CoreModelsFixture`).
+- Share test data: names and credentials used by several tests live once in `TestUtils` (`TestFolder`, `TestFile`, `TestAccount`, `TestHost`). Names a preview also shows come from `CoreModels`, not a second copy: file and folder names from `SampleName`, hosts from `SampleServer`, the authenticator secret and recovery code from `SampleSecret` (the `SampleData` package; `TestUtils` builds `TestHost` from it, and cannot import `CoreModels` because `CoreModels` tests import `TestUtils`). No inline JSON in a test (`Data("{...}".utf8)`, raw strings, interpolated payloads): JSON bodies are `.json` files under `Tests/<Target>/Fixtures/`, named by one `FixtureFile` enum per target with an audit test (see `CoreModelsFixture`).
 - Expected values are literals, never computed from the code under test.
 - Work that must overlap is held and released with explicit gates, never a timing window.
 - Each test owns its state: a unique temporary directory or `UserDefaults` suite per test.
