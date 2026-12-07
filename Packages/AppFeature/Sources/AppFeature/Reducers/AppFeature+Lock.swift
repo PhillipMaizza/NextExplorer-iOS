@@ -183,11 +183,19 @@ extension AppFeature {
         let authClient = authClient
         return .concatenate(
             .run { send in
-                if !knownIDs.contains(accountID) {
-                    _ = try? await authClient.removeAccount(accountID)
+                var isRestored = true
+                do {
+                    if !knownIDs.contains(accountID) {
+                        _ = try await authClient.removeAccount(accountID)
+                    }
+                    _ = try await authClient.switchAccount(lockedID)
+                } catch {
+                    isRestored = false
                 }
-                _ = try? await authClient.switchAccount(lockedID)
                 await send(.destination(.locked(.otherAccountRefused)))
+                if !isRestored {
+                    await send(.destination(.locked(.switchFailed)))
+                }
             },
             refreshAccounts
         )

@@ -181,6 +181,32 @@ extension AppSuites {
             #expect(switchedTo.value == [AppFixtures.accountA])
             #expect(recorder.events.value.isEmpty)
         }
+
+        @Test("An account that cannot be made active again after a refused add shows the save notice")
+        func addAccountRefusalWithoutRestore() async {
+            let summaryA = AccountSummary(credentialsA, isActive: true)
+            let summaryB = AccountSummary(credentialsB, isActive: false)
+            var state = authenticated(AppFixtures.serverA, AppFixtures.userA)
+            state.addAccount = LoginFormFeature.State(knownServer: AppFixtures.serverB)
+            state.$accounts.withLock { $0 = [summaryA, summaryB] }
+            let store = makeStore(state) {
+                $0.authClient.switchAccount = { _ in throw AuthClientError.network(TestSession.cookieValue) }
+                $0.authClient.listSessions = { [credentialsA, credentialsB] in [credentialsA, credentialsB] }
+                $0.authClient.activeAccountID = { AppFixtures.accountA }
+            }
+
+            await store.send(.addAccount(.presented(.delegate(.authenticated(AppFixtures.userB, AppFixtures.serverB)))))
+            await store.receive(\.addAccount.presented.accountAlreadyAdded) {
+                $0.addAccount?.currentPage = .credentials
+                $0.addAccount?.errorMessage = L10n.Login.errorAccountAlreadyAdded(summaryB.displayName)
+            }
+            await store.receive(\.destination.authenticated.mainTab.saveFailed) {
+                guard var authenticated = $0.destination.authenticated else { return }
+                authenticated.mainTab.saveFailedNotice = L10n.Common.saveFailed
+                $0.destination = .authenticated(authenticated)
+            }
+            await store.receive(\.accountsRefreshed)
+        }
     }
 }
 

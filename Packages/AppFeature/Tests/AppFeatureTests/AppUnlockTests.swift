@@ -100,6 +100,24 @@ extension AppSuites {
             #expect(switched.value == [AppFixtures.accountA])
         }
 
+        @Test("A locked account that cannot be made active again after a refused sign in says so")
+        func otherAccountRefusedWithoutRestore() async {
+            let store = makeStore(lockedState()) {
+                $0.authClient.switchAccount = { _ in throw AuthClientError.network(TestSession.cookieValue) }
+            }
+
+            await store.send(.destination(.locked(.delegate(.signedIn(AppFixtures.userB, AppFixtures.serverB)))))
+            await store.receive(\.destination.locked.otherAccountRefused) {
+                $0.destination.modify(\.locked) { $0.problem = .otherAccount }
+            }
+            await store.receive(\.destination.locked.switchFailed) {
+                $0.destination.modify(\.locked) { $0.problem = .switchFailed }
+            }
+            accountList.open()
+            await store.receive(\.accountsRefreshed)
+            await store.finish()
+        }
+
         @Test("Signing the last locked account out wipes it and returns to the login screen")
         func signOutFromLock() async {
             let store = makeStore(lockedState(), sessions: [])

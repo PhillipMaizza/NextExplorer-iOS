@@ -150,10 +150,18 @@ extension AppFeature {
         let authClient = authClient
         return .concatenate(
             .run { send in
+                var isRestored = true
                 if let activeID, activeID != existing.id {
-                    _ = try? await authClient.switchAccount(activeID)
+                    do {
+                        _ = try await authClient.switchAccount(activeID)
+                    } catch {
+                        isRestored = false
+                    }
                 }
                 await send(.addAccount(.presented(.accountAlreadyAdded(existing.displayName))))
+                if !isRestored {
+                    await send(.destination(.authenticated(.mainTab(.saveFailed))))
+                }
             },
             refreshAccounts
         )
