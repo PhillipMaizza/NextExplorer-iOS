@@ -19,10 +19,7 @@ struct StreamingPreviewView: View {
     /// Called once if AVFoundation fails to load/decode this URL, so `VideoPlayerHost` can swap in
     /// `VLCPlayerView` for the same file. `nil` when there is no fallback (the error is shown here).
     private let onPlaybackFailed: (() -> Void)?
-    private let onShare: (() -> Void)?
-    private let onRename: (() -> Void)?
-    private let onDownload: (() -> Void)?
-    private let onDelete: (() -> Void)?
+    private let actions: PreviewItemActions
     /// Inside the gallery: the gallery draws the bars and owns rotation, so the player shows only
     /// the video.
     private let isEmbedded: Bool
@@ -39,10 +36,7 @@ struct StreamingPreviewView: View {
         serverURL: URL,
         onDismiss: @escaping () -> Void,
         onPlaybackFailed: (() -> Void)? = nil,
-        onShare: (() -> Void)? = nil,
-        onRename: (() -> Void)? = nil,
-        onDownload: (() -> Void)? = nil,
-        onDelete: (() -> Void)? = nil,
+        actions: PreviewItemActions = PreviewItemActions(),
         isEmbedded: Bool = false
     ) {
         self.item = item
@@ -50,10 +44,7 @@ struct StreamingPreviewView: View {
         self.serverURL = serverURL
         self.onDismiss = onDismiss
         self.onPlaybackFailed = onPlaybackFailed
-        self.onShare = onShare
-        self.onRename = onRename
-        self.onDownload = onDownload
-        self.onDelete = onDelete
+        self.actions = actions
         self.isEmbedded = isEmbedded
         // Only describes what to play: the player itself is built once, by the view SwiftUI keeps.
         _playback = State(initialValue: StreamingPlayback(
@@ -134,10 +125,7 @@ struct StreamingPreviewView: View {
             isEmbedded: isEmbedded,
             playbackSpeed: hasSystemSpeedButton ? nil : $speed,
             onDismiss: onDismiss,
-            onShare: onShare,
-            onRename: onRename,
-            onDownload: onDownload,
-            onDelete: onDelete
+            actions: actions
         ) {
             playerStack
         }

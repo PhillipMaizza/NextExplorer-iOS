@@ -321,3 +321,9 @@ public struct TrashSettingsFeature {
         }
     }
 }
+
+extension TrashSettingsFeature.State: ServerSettingsFormState {
+    var hasLoaded: Bool {
+        loadedTrash != nil
+    }
+}

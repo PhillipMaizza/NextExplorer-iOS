@@ -177,3 +177,9 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
         }
     }
 }
+
+extension ExcludedPathsSettingsFeature.State: ServerSettingsFormState {
+    var hasLoaded: Bool {
+        loaded != nil
+    }
+}

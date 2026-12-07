@@ -13,10 +13,7 @@ struct MediaPreview: View {
     let serverURL: URL
     var isEmbedded = false
     var onDismiss: () -> Void = {}
-    var onShare: (() -> Void)?
-    var onRename: (() -> Void)?
-    var onDownload: (() -> Void)?
-    var onDelete: (() -> Void)?
+    var actions = PreviewItemActions()
 
     @Dependency(\.offlineFileStore) private var offlineFileStore
     /// When on, a fully downloaded copy plays locally even online; off streams when online and uses
@@ -64,10 +61,7 @@ struct MediaPreview: View {
             shouldPreferNative: item.isNativelyPlayable,
             offlineFallbackURL: offlineFallbackURL,
             onDismiss: onDismiss,
-            onShare: onShare,
-            onRename: onRename,
-            onDownload: onDownload,
-            onDelete: onDelete,
+            actions: actions,
             isEmbedded: isEmbedded
         )
     }

@@ -172,3 +172,9 @@ public struct UploadSettingsFeature {
         }
     }
 }
+
+extension UploadSettingsFeature.State: ServerSettingsFormState {
+    var hasLoaded: Bool {
+        loaded != nil
+    }
+}

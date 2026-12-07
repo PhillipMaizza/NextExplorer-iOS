@@ -25,10 +25,7 @@ struct VideoPlayerHost: View {
     /// is already a local file, or nothing is pinned.
     var offlineFallbackURL: URL?
     let onDismiss: () -> Void
-    var onShare: (() -> Void)?
-    var onRename: (() -> Void)?
-    var onDownload: (() -> Void)?
-    var onDelete: (() -> Void)?
+    var actions = PreviewItemActions()
     /// Inside the gallery, which draws the bars and owns rotation.
     let isEmbedded: Bool
 
@@ -43,10 +40,7 @@ struct VideoPlayerHost: View {
         shouldPreferNative: Bool,
         offlineFallbackURL: URL? = nil,
         onDismiss: @escaping () -> Void,
-        onShare: (() -> Void)? = nil,
-        onRename: (() -> Void)? = nil,
-        onDownload: (() -> Void)? = nil,
-        onDelete: (() -> Void)? = nil,
+        actions: PreviewItemActions = PreviewItemActions(),
         isEmbedded: Bool = false
     ) {
         self.item = item
@@ -55,10 +49,7 @@ struct VideoPlayerHost: View {
         self.shouldPreferNative = shouldPreferNative
         self.offlineFallbackURL = offlineFallbackURL
         self.onDismiss = onDismiss
-        self.onShare = onShare
-        self.onRename = onRename
-        self.onDownload = onDownload
-        self.onDelete = onDelete
+        self.actions = actions
         self.isEmbedded = isEmbedded
         _currentURL = State(initialValue: url)
         _shouldUseVLCFallback = State(initialValue: !shouldPreferNative)
@@ -74,10 +65,7 @@ struct VideoPlayerHost: View {
                     url: currentURL,
                     serverURL: serverURL,
                     onDismiss: onDismiss,
-                    onShare: onShare,
-                    onRename: onRename,
-                    onDownload: onDownload,
-                    onDelete: onDelete,
+                    actions: actions,
                     isEmbedded: isEmbedded
                 )
             } else {
@@ -87,10 +75,7 @@ struct VideoPlayerHost: View {
                     serverURL: serverURL,
                     onDismiss: onDismiss,
                     onPlaybackFailed: handlePlaybackFailure,
-                    onShare: onShare,
-                    onRename: onRename,
-                    onDownload: onDownload,
-                    onDelete: onDelete,
+                    actions: actions,
                     isEmbedded: isEmbedded
                 )
             }
@@ -109,10 +94,7 @@ struct VideoPlayerHost: View {
                 isEmbedded: isEmbedded,
                 hasOpenWithPage: MacVLCLocalCopy.isTooLarge(item),
                 onDismiss: onDismiss,
-                onShare: onShare,
-                onRename: onRename,
-                onDownload: onDownload,
-                onDelete: onDelete
+                actions: actions
             ) {
                 MacVLCLocalCopy(item: item, serverURL: serverURL) { currentURL = $0 }
             }

@@ -15,11 +15,7 @@ struct SearchIndexSettingsView: View {
             title: L10n.SearchIndexSettings.navigationTitle,
             subtitle: L10n.SearchIndexSettings.subtitle,
             unavailableMessage: L10n.SearchIndexSettings.unavailable,
-            isUnavailable: store.isUnavailable,
-            failureMessage: store.phase.errorMessage,
-            errorMessage: store.errorMessage,
-            isLoadingFirstTime: store.phase == .loading && store.loaded == nil && !store.isUnavailable,
-            isBusy: store.isSaving,
+            form: store.withState { $0 },
             onAppear: { store.send(.onAppear) }
         ) {
             Card {

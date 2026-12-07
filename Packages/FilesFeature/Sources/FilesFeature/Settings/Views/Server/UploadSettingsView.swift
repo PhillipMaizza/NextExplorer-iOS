@@ -15,11 +15,7 @@ struct UploadSettingsView: View {
             title: L10n.UploadSettings.navigationTitle,
             subtitle: L10n.UploadSettings.subtitle,
             unavailableMessage: L10n.UploadSettings.unavailable,
-            isUnavailable: store.isUnavailable,
-            failureMessage: store.phase.errorMessage,
-            errorMessage: store.errorMessage,
-            isLoadingFirstTime: store.phase == .loading && store.loaded == nil && !store.isUnavailable,
-            isBusy: store.isSaving,
+            form: store.withState { $0 },
             onAppear: { store.send(.onAppear) }
         ) {
             Card {

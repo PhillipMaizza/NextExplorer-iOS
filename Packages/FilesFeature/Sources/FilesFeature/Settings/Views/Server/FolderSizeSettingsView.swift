@@ -15,11 +15,7 @@ struct FolderSizeSettingsView: View {
             title: L10n.FolderSizeSettings.navigationTitle,
             subtitle: L10n.FolderSizeSettings.subtitle,
             unavailableMessage: L10n.FolderSizeSettings.unavailable,
-            isUnavailable: store.isUnavailable,
-            failureMessage: store.phase.errorMessage,
-            errorMessage: store.errorMessage,
-            isLoadingFirstTime: store.phase == .loading && store.loaded == nil && !store.isUnavailable,
-            isBusy: store.isSaving,
+            form: store.withState { $0 },
             onAppear: { store.send(.onAppear) }
         ) {
             Card(L10n.FolderSizeSettings.running) {

@@ -15,11 +15,7 @@ struct TrashSettingsView: View {
             title: L10n.TrashSettings.navigationTitle,
             subtitle: L10n.TrashSettings.subtitle,
             unavailableMessage: L10n.TrashSettings.unavailable,
-            isUnavailable: store.isUnavailable,
-            failureMessage: store.phase.errorMessage,
-            errorMessage: store.errorMessage,
-            isLoadingFirstTime: store.phase == .loading && store.loadedTrash == nil && !store.isUnavailable,
-            isBusy: store.isSaving,
+            form: store.withState { $0 },
             onAppear: { store.send(.onAppear) }
         ) {
             trashCard

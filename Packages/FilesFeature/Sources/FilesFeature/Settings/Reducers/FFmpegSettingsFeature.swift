@@ -157,3 +157,9 @@ public struct FFmpegSettingsFeature {
         }
     }
 }
+
+extension FFmpegSettingsFeature.State: ServerSettingsFormState {
+    var hasLoaded: Bool {
+        loaded != nil
+    }
+}

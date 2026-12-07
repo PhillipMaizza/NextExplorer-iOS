@@ -15,11 +15,7 @@ struct FFmpegSettingsView: View {
             title: L10n.FfmpegSettings.navigationTitle,
             subtitle: L10n.FfmpegSettings.subtitle,
             unavailableMessage: L10n.FfmpegSettings.unavailable,
-            isUnavailable: store.isUnavailable,
-            failureMessage: store.phase.errorMessage,
-            errorMessage: store.errorMessage,
-            isLoadingFirstTime: store.phase == .loading && store.loaded == nil && !store.isUnavailable,
-            isBusy: store.isSaving,
+            form: store.withState { $0 },
             onAppear: { store.send(.onAppear) }
         ) {
             Card {

@@ -128,6 +128,15 @@ struct BrowsePreviewRouter: View {
             }
         }
 
+        private func previewItemActions(_ actions: FileGalleryActions) -> PreviewItemActions {
+            PreviewItemActions(
+                share: bound(actions.onShare),
+                rename: bound(actions.onRename),
+                download: bound(actions.onDownload),
+                delete: bound(actions.onDelete)
+            )
+        }
+
         @ViewBuilder
         private func macKindRouted(_ actions: FileGalleryActions) -> some View {
             switch store.shouldShowTextEditor ? .text : PreviewKind(item) {
@@ -138,10 +147,7 @@ struct BrowsePreviewRouter: View {
                     item: item,
                     serverURL: store.serverURL,
                     onDismiss: { store.send(.previewDismissed) },
-                    onShare: bound(actions.onShare),
-                    onRename: bound(actions.onRename),
-                    onDownload: bound(actions.onDownload),
-                    onDelete: bound(actions.onDelete)
+                    actions: previewItemActions(actions)
                 )
             case .archive:
                 EmptyView()

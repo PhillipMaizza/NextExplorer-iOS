@@ -25,10 +25,7 @@ struct VLCPlayerView: View {
     let url: URL
     let serverURL: URL
     let onDismiss: () -> Void
-    private let onShare: (() -> Void)?
-    private let onRename: (() -> Void)?
-    private let onDownload: (() -> Void)?
-    private let onDelete: (() -> Void)?
+    private let actions: PreviewItemActions
     /// Inside the gallery: the gallery draws the bars and owns rotation, so the player shows only
     /// the video and its playback controls.
     private let isEmbedded: Bool
@@ -46,20 +43,14 @@ struct VLCPlayerView: View {
         url: URL,
         serverURL: URL,
         onDismiss: @escaping () -> Void,
-        onShare: (() -> Void)? = nil,
-        onRename: (() -> Void)? = nil,
-        onDownload: (() -> Void)? = nil,
-        onDelete: (() -> Void)? = nil,
+        actions: PreviewItemActions = PreviewItemActions(),
         isEmbedded: Bool = false
     ) {
         self.item = item
         self.url = url
         self.serverURL = serverURL
         self.onDismiss = onDismiss
-        self.onShare = onShare
-        self.onRename = onRename
-        self.onDownload = onDownload
-        self.onDelete = onDelete
+        self.actions = actions
         self.isEmbedded = isEmbedded
     }
 
@@ -69,10 +60,7 @@ struct VLCPlayerView: View {
             serverURL: serverURL,
             isEmbedded: isEmbedded,
             onDismiss: onDismiss,
-            onShare: onShare,
-            onRename: onRename,
-            onDownload: onDownload,
-            onDelete: onDelete
+            actions: actions
         ) {
             playerStack
         }
@@ -105,7 +93,7 @@ struct VLCPlayerView: View {
                         .foregroundStyle(.white)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, .space24)
-                    if stage.isBlockedByClientCertificate, let onDownload {
+                    if stage.isBlockedByClientCertificate, let onDownload = actions.download {
                         DSButton(L10n.Common.download, icon: IconKit.download, style: .primary, action: onDownload)
                             .fixedSize()
                     }
