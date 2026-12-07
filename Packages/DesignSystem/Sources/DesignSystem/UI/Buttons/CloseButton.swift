@@ -1,3 +1,4 @@
+import Localization
 import SwiftUI
 
 extension View {
@@ -56,32 +57,85 @@ enum DSHitTarget {
     }
 }
 
-/// The dismiss button every full screen preview/cover uses: a plain `xmark` on a frosted
-/// material chip, legible over any content behind it (photos, video, dark code editors)
-/// without needing a theme adaptive tint.
 public struct DSCloseButton: View {
+    public enum Style: Sendable {
+        case glass
+        case sheet
+        case dialog
+        case inspector
+        case onPicture
+    }
+
+    private let style: Style
     private let action: () -> Void
     private let accessibilityLabel: String
 
-    /// `accessibilityLabel` defaults to the English "Close"; localized call sites pass their
-    /// own `L10n` string so this component stays free of an app copy dependency.
-    public init(action: @escaping () -> Void, accessibilityLabel: String = "Close") {
-        self.action = action
+    public init(
+        style: Style = .glass,
+        accessibilityLabel: String = L10n.Common.close,
+        action: @escaping () -> Void
+    ) {
+        self.style = style
         self.accessibilityLabel = accessibilityLabel
+        self.action = action
     }
 
     public var body: some View {
-        Button(action: action) {
-            IconKit.close
-                .resizable()
-                .foregroundStyle(Color.primaryDS)
-                .frame(width: .iconXSmall, height: .iconXSmall)
-                .padding(.space8)
-                .dsGlass(isInteractive: true, in: Circle())
-                .dsMinimumHitTarget()
+        switch style {
+        case .glass:
+            Button(action: action) {
+                glyph(Color.primaryDS)
+                    .padding(.space8)
+                    .dsGlass(isInteractive: true, in: Circle())
+                    .dsMinimumHitTarget()
+            }
+            .buttonStyle(DSPressableButtonStyle())
+            .accessibilityLabel(accessibilityLabel)
+        case .sheet:
+            Button(action: action) {
+                glyph(Color.primaryDS)
+                    .padding(.space8)
+                    .background(Circle().fill(Color.backgroundSecondary))
+                    .dsMinimumHitTarget()
+            }
+            .buttonStyle(DSPressableButtonStyle())
+            .accessibilityLabel(accessibilityLabel)
+        case .dialog:
+            Button(action: action) {
+                glyph(Color.macChromeSecondary)
+                    .frame(width: .size32, height: .size32)
+                    .background(Circle().fill(Color.macChromeButton))
+            }
+            .buttonStyle(.plain)
+            .keyboardShortcut(.cancelAction)
+            .accessibilityLabel(accessibilityLabel)
+        case .inspector:
+            Button(action: action) {
+                glyph(Color.secondaryDS)
+                    .macSquare(InspectorMetrics.closeSize)
+                    .background(Circle().fill(Color.macRow))
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabelWithTooltip(accessibilityLabel)
+        case .onPicture:
+            Button(action: action) {
+                glyph(Color.white)
+                    .macSquare(InspectorMetrics.closeSize)
+                    .background(Circle().fill(Color.black.opacity(InspectorMetrics.pictureScrimOpacity)))
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabelWithTooltip(accessibilityLabel)
         }
-        .buttonStyle(DSPressableButtonStyle())
-        .accessibilityLabel(accessibilityLabel)
+    }
+
+    private func glyph(_ color: Color) -> some View {
+        IconKit.close
+            .resizable()
+            .scaledToFit()
+            .foregroundStyle(color)
+            .frame(width: .iconXSmall, height: .iconXSmall)
     }
 }
 
@@ -90,4 +144,15 @@ public struct DSCloseButton: View {
         Color.black
         DSCloseButton(action: {})
     }
+}
+
+#Preview("Styles") {
+    HStack(spacing: .space16) {
+        DSCloseButton(style: .sheet) {}
+        DSCloseButton(style: .dialog) {}
+        DSCloseButton(style: .inspector) {}
+        DSCloseButton(style: .onPicture) {}
+            .background(Color.gray)
+    }
+    .padding(.space24)
 }

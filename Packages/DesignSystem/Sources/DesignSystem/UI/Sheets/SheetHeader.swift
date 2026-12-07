@@ -63,7 +63,7 @@ public struct DSSheetHeader: View {
 
                 Spacer(minLength: .space8)
 
-                circleButton(IconKit.close, label: closeAccessibilityLabel, action: onClose)
+                DSCloseButton(style: .sheet, accessibilityLabel: closeAccessibilityLabel, action: onClose)
             }
 
             if let title {

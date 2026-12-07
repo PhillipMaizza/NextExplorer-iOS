@@ -240,33 +240,6 @@ public extension InspectorQuickActions where More == EmptyView {
     }
 }
 
-public struct InspectorCloseButton: View {
-    private let isOnPicture: Bool
-    private let action: () -> Void
-
-    public init(isOnPicture: Bool = false, action: @escaping () -> Void) {
-        self.isOnPicture = isOnPicture
-        self.action = action
-    }
-
-    public var body: some View {
-        Button(action: action) {
-            IconKit.close
-                .resizable()
-                .scaledToFit()
-                .macSquare(.iconXSmall)
-                .foregroundStyle(isOnPicture ? Color.white : Color.secondaryDS)
-                .macSquare(InspectorMetrics.closeSize)
-                .background(Circle().fill(isOnPicture
-                        ? Color.black.opacity(InspectorMetrics.pictureScrimOpacity)
-                        : Color.macRow))
-                    .contentShape(Circle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabelWithTooltip(L10n.Common.close)
-    }
-}
-
 #Preview("Inspector kit") {
     VStack(alignment: .leading, spacing: InspectorMetrics.sectionSpacing) {
         InspectorQuickActions(actions: [
@@ -284,8 +257,8 @@ public struct InspectorCloseButton: View {
         }
         InspectorSectionHeader(title: "Versions", count: 2, actionTitle: "Delete All", isDestructive: true) {}
         HStack {
-            InspectorCloseButton {}
-            InspectorCloseButton(isOnPicture: true) {}
+            DSCloseButton(style: .inspector) {}
+            DSCloseButton(style: .onPicture) {}
                 .padding(.space8)
                 .background(Color.gray)
         }
