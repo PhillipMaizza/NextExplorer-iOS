@@ -190,24 +190,15 @@ struct FileInfoDetails: View {
 }
 
 #Preview("Folder with disk usage") {
-    ScrollView {
-        FileInfoDetails(
-            metadata: FileMetadata(
-                path: "Media",
-                name: "Media",
-                kind: FileItem.directoryKind,
-                size: 4_096,
-                dateModified: Date(),
-                dateCreated: Date().addingTimeInterval(-86_400 * 120),
-                directory: FileMetadata.DirectorySummary(
-                    totalSize: 41_000_000_000,
-                    fileCount: 1_200,
-                    dirCount: 60,
-                    isTruncated: true
-                )
-            ),
-            usage: StorageUsage(path: "Media", size: 41_000_000_000, free: 59_000_000_000, total: 100_000_000_000)
-        )
-        .padding()
+    let sample = FolderInfoSample(
+        name: SampleName.media,
+        usedBytes: 41 * Int64(ByteSize.gibibyte),
+        fileCount: 1_200,
+        dirCount: 60,
+        isTruncated: true
+    )
+    return ScrollView {
+        FileInfoDetails(metadata: sample.metadata, usage: sample.usage)
+            .padding()
     }
 }

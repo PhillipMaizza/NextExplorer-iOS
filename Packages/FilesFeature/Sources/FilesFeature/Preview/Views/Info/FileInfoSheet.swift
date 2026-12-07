@@ -75,30 +75,17 @@ extension FileInfoSheet where Footer == EmptyView {
 }
 
 #Preview("Folder") {
-    Color.clear
+    let sample = FolderInfoSample(
+        name: SampleName.photos,
+        usedBytes: 10 * Int64(ByteSize.mebibyte),
+        fileCount: 42,
+        dirCount: 3
+    )
+    return Color.clear
         .sheet(isPresented: .constant(true)) {
             FileInfoSheet(
-                item: FileItem(
-                    name: SampleName.photos,
-                    path: "",
-                    dateModified: Date(),
-                    size: 0,
-                    kind: FileItem.directoryKind
-                ),
-                metadata: FileMetadata(
-                    path: SampleName.photos,
-                    name: SampleName.photos,
-                    kind: FileItem.directoryKind,
-                    size: 4_096,
-                    dateModified: Date(),
-                    dateCreated: Date().addingTimeInterval(-86_400 * 30),
-                    directory: FileMetadata.DirectorySummary(
-                        totalSize: 10_485_760,
-                        fileCount: 42,
-                        dirCount: 3,
-                        isTruncated: false
-                    )
-                ),
+                item: sample.item,
+                metadata: sample.metadata,
                 errorMessage: nil,
                 onDismiss: {}
             )
@@ -106,25 +93,23 @@ extension FileInfoSheet where Footer == EmptyView {
 }
 
 #Preview("Folder with server disk") {
-    Color.clear
+    let sample = FolderInfoSample(
+        name: SampleName.media,
+        usedBytes: 41 * Int64(ByteSize.gibibyte),
+        fileCount: 1_200,
+        dirCount: 60
+    )
+    return Color.clear
         .sheet(isPresented: .constant(true)) {
             FileInfoSheet(
-                item: FileItem(name: "Media", path: "", dateModified: Date(), size: 0, kind: FileItem.directoryKind),
-                metadata: FileMetadata(
-                    path: "Media",
-                    name: "Media",
-                    kind: FileItem.directoryKind,
-                    size: 4_096,
-                    dateModified: Date(),
-                    dateCreated: Date().addingTimeInterval(-86_400 * 120),
-                    directory: FileMetadata.DirectorySummary(
-                        totalSize: 41_000_000_000,
-                        fileCount: 1_200,
-                        dirCount: 60,
-                        isTruncated: false
-                    )
-                ),
-                usage: StorageUsage(path: "Media", size: 41_000_000_000, free: 59_000_000_000, total: 100_000_000_000),
+                item: sample.item,
+                metadata: sample.metadata,
+                usage: FolderInfoSample(
+                    name: SampleName.media,
+                    usedBytes: 41 * Int64(ByteSize.gibibyte),
+                    fileCount: 1_200,
+                    dirCount: 60
+                ).usage,
                 errorMessage: nil,
                 onDismiss: {}
             )
@@ -132,33 +117,23 @@ extension FileInfoSheet where Footer == EmptyView {
 }
 
 #Preview("Folder with server disk: filling up") {
-    Color.clear
+    let sample = FolderInfoSample(
+        name: SampleName.projects,
+        usedBytes: 78 * Int64(ByteSize.gibibyte),
+        fileCount: 320,
+        dirCount: 40
+    )
+    return Color.clear
         .sheet(isPresented: .constant(true)) {
             FileInfoSheet(
-                item: FileItem(
+                item: sample.item,
+                metadata: sample.metadata,
+                usage: FolderInfoSample(
                     name: SampleName.projects,
-                    path: "",
-                    dateModified: Date(),
-                    size: 0,
-                    kind: FileItem.directoryKind
-                ),
-                metadata: FileMetadata(
-                    path: SampleName.projects, name: SampleName.projects, kind: FileItem.directoryKind,
-                    size: 4_096,
-                    dateModified: Date(), dateCreated: Date(),
-                    directory: FileMetadata.DirectorySummary(
-                        totalSize: 78_000_000_000,
-                        fileCount: 320,
-                        dirCount: 40,
-                        isTruncated: false
-                    )
-                ),
-                usage: StorageUsage(
-                    path: SampleName.projects,
-                    size: 78_000_000_000,
-                    free: 22_000_000_000,
-                    total: 100_000_000_000
-                ),
+                    usedBytes: 78 * Int64(ByteSize.gibibyte),
+                    fileCount: 320,
+                    dirCount: 40
+                ).usage,
                 errorMessage: nil,
                 onDismiss: {}
             )
@@ -166,32 +141,23 @@ extension FileInfoSheet where Footer == EmptyView {
 }
 
 #Preview("Folder with server disk: nearly full") {
-    Color.clear
+    let sample = FolderInfoSample(
+        name: SampleName.backups,
+        usedBytes: 94 * Int64(ByteSize.gibibyte),
+        fileCount: 8,
+        dirCount: 0
+    )
+    return Color.clear
         .sheet(isPresented: .constant(true)) {
             FileInfoSheet(
-                item: FileItem(
+                item: sample.item,
+                metadata: sample.metadata,
+                usage: FolderInfoSample(
                     name: SampleName.backups,
-                    path: "",
-                    dateModified: Date(),
-                    size: 0,
-                    kind: FileItem.directoryKind
-                ),
-                metadata: FileMetadata(
-                    path: SampleName.backups, name: SampleName.backups, kind: FileItem.directoryKind, size: 4_096,
-                    dateModified: Date(), dateCreated: Date(),
-                    directory: FileMetadata.DirectorySummary(
-                        totalSize: 94_000_000_000,
-                        fileCount: 8,
-                        dirCount: 0,
-                        isTruncated: false
-                    )
-                ),
-                usage: StorageUsage(
-                    path: SampleName.backups,
-                    size: 94_000_000_000,
-                    free: 6_000_000_000,
-                    total: 100_000_000_000
-                ),
+                    usedBytes: 94 * Int64(ByteSize.gibibyte),
+                    fileCount: 8,
+                    dirCount: 0
+                ).usage,
                 errorMessage: nil,
                 onDismiss: {}
             )

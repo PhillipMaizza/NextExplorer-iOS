@@ -3,6 +3,7 @@ public enum SampleName {
     public static let photos = "Photos"
     public static let projects = "Projects"
     public static let backups = "Backups"
+    public static let media = "Media"
     public static let reportPDF = "report.pdf"
     public static let notesText = "notes.txt"
     public static let notesMarkdown = "notes.md"
