@@ -32,7 +32,7 @@ enum LoginFormConstants {
 public struct LoginFormFeature {
     /// Effect identities so a stale in flight call from a host/scheme the user has since
     /// abandoned can never land its result (or an auto advance) on the current screen.
-    enum CancelID {
+    enum CancelID: CaseIterable {
         case connectionTest
         case certificateLookup
         case successAdvance

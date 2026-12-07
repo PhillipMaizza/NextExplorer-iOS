@@ -36,8 +36,7 @@ struct LiveAuth: Sendable {
     private func captureAndPersist(
         _ signedIn: LocalAuthService.SignedIn,
         serverURL: URL,
-        authMode: AuthMode,
-        cookieName: String
+        authMode: AuthMode
     ) async throws {
         let username = signedIn.user.username
         let email = signedIn.user.email
@@ -48,7 +47,7 @@ struct LiveAuth: Sendable {
             guard let credentials = cookieStore.capture(
                 serverURL: serverURL,
                 authMode: authMode,
-                cookieName: cookieName,
+                cookieName: AuthClientConfiguration.CookieName.local,
                 username: username,
                 email: email,
                 displayName: displayName
@@ -63,8 +62,7 @@ struct LiveAuth: Sendable {
         try await captureAndPersist(
             signedIn,
             serverURL: serverURL,
-            authMode: .local,
-            cookieName: AuthClientConfiguration.CookieName.local
+            authMode: .local
         )
         return signedIn.user
     }
@@ -114,8 +112,7 @@ struct LiveAuth: Sendable {
         try await captureAndPersist(
             signedIn,
             serverURL: serverURL,
-            authMode: .oidc,
-            cookieName: AuthClientConfiguration.CookieName.local
+            authMode: .oidc
         )
         return signedIn.user
     }
@@ -130,12 +127,7 @@ struct LiveAuth: Sendable {
 
     func loadSession() async throws -> SessionCredentials? {
         try await onCookieQueue {
-            let stored: StoredSessions
-            do {
-                stored = try cookieStore.loadStoredOrThrow()
-            } catch {
-                throw AuthClientError.keychain(String(describing: error))
-            }
+            let stored = try keychainErrors { try cookieStore.loadStoredOrThrow() }
             guard let credentials = stored.active else { return nil }
             cookieStore.install(credentials)
             return credentials
@@ -148,11 +140,7 @@ struct LiveAuth: Sendable {
 
     func listSessionsOrThrow() async throws -> [SessionCredentials] {
         try await onCookieQueue {
-            do {
-                return try cookieStore.loadStoredOrThrow().sessions
-            } catch {
-                throw AuthClientError.keychain(String(describing: error))
-            }
+            try keychainErrors { try cookieStore.loadStoredOrThrow().sessions }
         }
     }
 

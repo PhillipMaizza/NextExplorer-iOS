@@ -33,16 +33,7 @@ extension LoginFormFeature {
     }
 
     static func cancelInFlightWork() -> Effect<Action> {
-        .merge(
-            .cancel(id: CancelID.connectionTest),
-            .cancel(id: CancelID.successAdvance),
-            .cancel(id: CancelID.failureRevert),
-            .cancel(id: CancelID.submit),
-            .cancel(id: CancelID.submitRevert),
-            .cancel(id: CancelID.oidc),
-            .cancel(id: CancelID.certificateLookup),
-            .cancel(id: CancelID.branding)
-        )
+        .merge(CancelID.allCases.map { .cancel(id: $0) })
     }
 
     func fetchBranding(_ state: State) -> Effect<Action> {
@@ -55,20 +46,24 @@ extension LoginFormFeature {
         .cancellable(id: CancelID.branding, cancelInFlight: true)
     }
 
-    static func scheduleRevertToIdle(_ clock: any Clock<Duration>) -> Effect<Action> {
+    static func scheduleRevert(
+        _ clock: any Clock<Duration>,
+        sending action: Action,
+        id: CancelID
+    ) -> Effect<Action> {
         .run { send in
             try await clock.sleep(for: LoginFormConstants.failureDisplayDuration)
-            await send(.revertToIdle)
+            await send(action)
         }
-        .cancellable(id: CancelID.failureRevert, cancelInFlight: true)
+        .cancellable(id: id, cancelInFlight: true)
+    }
+
+    static func scheduleRevertToIdle(_ clock: any Clock<Duration>) -> Effect<Action> {
+        scheduleRevert(clock, sending: .revertToIdle, id: .failureRevert)
     }
 
     static func scheduleSubmitRevert(_ clock: any Clock<Duration>) -> Effect<Action> {
-        .run { send in
-            try await clock.sleep(for: LoginFormConstants.failureDisplayDuration)
-            await send(.revertSubmitToIdle)
-        }
-        .cancellable(id: CancelID.submitRevert, cancelInFlight: true)
+        scheduleRevert(clock, sending: .revertSubmitToIdle, id: .submitRevert)
     }
 
     static let schemePrefixes = ["https://", "http://"]
