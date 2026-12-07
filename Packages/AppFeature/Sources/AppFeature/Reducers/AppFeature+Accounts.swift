@@ -203,22 +203,22 @@ extension AppFeature {
         let uploadDefaults = uploadDefaults
         let launchFolders = launchFolders
         let shareUploads = shareUploads
-        return .merge(
-            refreshAccounts,
-            .run { @MainActor _ in AppStorageKeys.resetSessionPreferences() },
-            .run { _ in
-                await authClient.clearAllSessions()
-                purge()
-                for accountID in pendingAccountWipes.accounts() {
-                    pendingAccountWipes.remove(accountID)
-                }
-                if removesClientCertificates {
-                    await clientCertificateClient.removeAll([])
-                    uploadDefaults.retain([])
-                    launchFolders.retain([])
-                    shareUploads.cancel([])
-                }
+        let wipe: Effect<Action> = .run { _ in
+            await authClient.clearAllSessions()
+            purge()
+            for accountID in pendingAccountWipes.accounts() {
+                pendingAccountWipes.remove(accountID)
             }
+            if removesClientCertificates {
+                await clientCertificateClient.removeAll([])
+                uploadDefaults.retain([])
+                launchFolders.retain([])
+                shareUploads.cancel([])
+            }
+        }
+        return .merge(
+            .run { @MainActor _ in AppStorageKeys.resetSessionPreferences() },
+            .concatenate(wipe, refreshAccounts)
         )
     }
 }

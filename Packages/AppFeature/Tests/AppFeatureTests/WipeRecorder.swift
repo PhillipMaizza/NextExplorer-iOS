@@ -15,6 +15,7 @@ import TestUtils
 final class WipeRecorder: Sendable {
     enum Event: Equatable, Sendable {
         case sessionsCleared
+        case sessionsListed
         case directoryCacheCleared
         case jsonCacheCleared
         case previewCacheCleared

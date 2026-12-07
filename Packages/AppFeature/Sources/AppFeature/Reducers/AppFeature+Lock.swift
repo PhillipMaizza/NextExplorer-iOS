@@ -28,15 +28,7 @@ extension AppFeature {
         case .destination(.locked(.delegate(.signOutRequested))):
             return signOutLocked(state)
         case let .destination(.locked(.delegate(.switchAccount(accountID)))):
-            let authClient = authClient
-            return .run { send in
-                do {
-                    guard let credentials = try await authClient.switchAccount(accountID) else { return }
-                    await send(.activateAccount(credentials))
-                } catch {
-                    await send(.destination(.locked(.switchFailed)))
-                }
-            }
+            return switchFromLock(to: accountID)
         case let .destination(.locked(.delegate(.addAccountRequested(serverURL)))):
             return presentAddAccount(&state, on: serverURL)
         case let .lockedAccountSignedOut(next):
@@ -72,6 +64,21 @@ extension AppFeature {
             .send(.lockShown(account)),
             lockDue
         )
+    }
+
+    private func switchFromLock(to accountID: String) -> Effect<Action> {
+        let authClient = authClient
+        return .run { send in
+            do {
+                guard let credentials = try await authClient.switchAccount(accountID) else {
+                    await send(.destination(.locked(.switchFailed)))
+                    return
+                }
+                await send(.activateAccount(credentials))
+            } catch {
+                await send(.destination(.locked(.switchFailed)))
+            }
+        }
     }
 
     private func showLock(_ state: inout State, account: AccountSummary) {

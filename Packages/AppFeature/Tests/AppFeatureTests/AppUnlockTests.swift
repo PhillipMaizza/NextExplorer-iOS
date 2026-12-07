@@ -100,6 +100,46 @@ extension AppSuites {
             #expect(switched.value == [AppFixtures.accountA])
         }
 
+        @Test("Picking an account that no longer exists on the lock says so")
+        func lockSwitchToMissingAccountIsReported() async {
+            let store = makeStore(lockedState(), sessions: [policyA.locked]) {
+                $0.authClient.switchAccount = { _ in nil }
+            }
+
+            await store.send(.destination(.locked(.delegate(.switchAccount(AppFixtures.accountB)))))
+            await store.receive(\.destination.locked.switchFailed) {
+                guard var locked = $0.destination.locked else { return }
+                locked.problem = .switchFailed
+                $0.destination = .locked(locked)
+            }
+        }
+
+        @Test("The accounts list is read again only after every session is cleared")
+        func accountListIsReadAfterTheWipe() async {
+            let store = makeStore(lockedState(), sessions: []) { [recorder, accountList] in
+                $0.authClient.listSessions = {
+                    try? await accountList.wait()
+                    recorder.record(.sessionsListed)
+                    return []
+                }
+            }
+
+            await store.send(.destination(.locked(.delegate(.signOutRequested))))
+            await store.receive(\.lockedAccountSignedOut) {
+                $0.destination = .unauthenticated(.init())
+            }
+            accountList.open()
+            await store.receive(\.accountsRefreshed) {
+                $0.$accounts.withLock { $0 = [] }
+            }
+            await store.finish()
+
+            let events = recorder.events.value
+            let cleared = events.firstIndex(of: .sessionsCleared)
+            let listed = events.lastIndex(of: .sessionsListed)
+            #expect(cleared != nil && listed != nil && cleared! < listed!)
+        }
+
         @Test("A locked account that cannot be made active again after a refused sign in says so")
         func otherAccountRefusedWithoutRestore() async {
             let store = makeStore(lockedState()) {
