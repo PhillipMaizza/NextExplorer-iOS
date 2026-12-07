@@ -69,7 +69,8 @@ extension LoginFormFeature {
     }
 
     func passwordSubmitted(_ state: inout State) -> Effect<Action> {
-        guard state.authStatus?.isLocalEnabled == true,
+        guard state.submitPhase != .success,
+              state.authStatus?.isLocalEnabled == true,
               let url = Self.normalizedURL(scheme: state.scheme, host: state.host)
         else {
             return .none

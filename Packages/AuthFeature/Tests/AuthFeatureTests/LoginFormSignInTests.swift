@@ -253,6 +253,20 @@ struct LoginFormSignInTests {
         await store.finish()
     }
 
+    @Test("Continue during the hand off after a successful sign in sends nothing")
+    func continueDuringTheHandOffIsIgnored() async {
+        var state = Support.credentialsState(identifier: LoginFormConstants.phillipEmail)
+        state.submitPhase = .success
+        let store = Support.makeStore(state, clock: TestClock()) {
+            $0.authClient.login = { _, _, _ in
+                Issue.record("a second login was sent")
+                return Support.user
+            }
+        }
+
+        await store.send(.continueButtonTapped)
+    }
+
     @Test("A second Continue while the first sign in is in flight cancels it, so only the second call completes")
     func doubleSubmitCancelsFirstInFlightLogin() async throws {
         let clock = TestClock()
