@@ -17,7 +17,7 @@ public enum SampleName {
     public static let readme = "README.md"
     public static let showHiddenFiles = "Show Hidden Files"
     public static let saveChanges = "Save Changes"
-    public static let quarterlyReport = "Quarterly Report.txt"
+    public static let quarterlyReport = UITestFixture.File.quarterlyReport.rawValue
     public static let savedToDocuments = "Saved to Documents"
     public static let rivendellCloud = "Rivendell Cloud"
     public static let wrongPassword = "That password is not right."
