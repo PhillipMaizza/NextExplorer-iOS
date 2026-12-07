@@ -66,7 +66,6 @@ public enum IconKit {
     public static let tabSettingsSmall = Image("tabSettings_small", bundle: .module).renderingMode(.template)
     public static let tabSettingsFillSmall = Image("tabSettingsFill_small", bundle: .module).renderingMode(.template)
 
-    // Main screen (browse / favorites / settings)
     public static let folder = Image("folder", bundle: .module).renderingMode(.template)
     public static let folderFill = Image(systemName: "folder.fill")
     public static let document = Image("document", bundle: .module).renderingMode(.template)

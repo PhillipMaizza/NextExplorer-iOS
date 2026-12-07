@@ -106,7 +106,6 @@ private enum Constants {
     static let destructiveBorderOpacity: Double = 0.5
     /// Fixed dark charcoal fill for `.inverted`, deliberately not theme adaptive.
     static let invertedFillWhite: Double = 0.15
-    /// Press down feedback: a subtle scale down over this duration.
     static let pressedScale: CGFloat = 0.97
 }
 

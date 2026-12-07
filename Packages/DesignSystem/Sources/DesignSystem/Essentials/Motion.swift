@@ -8,7 +8,6 @@ import SwiftUI
 /// Shared animation tokens for list screens, so Browse / Favorites / Downloads / Shared
 /// cross fade and reorder identically instead of each carrying its own copy of the numbers.
 public enum DSMotion {
-    /// The cross fade animation itself.
     public static var contentReveal: Animation {
         .easeInOut(duration: 0.3)
     }
@@ -18,7 +17,6 @@ public enum DSMotion {
         .spring(response: 0.35, dampingFraction: 0.8)
     }
 
-    /// How long `quickFade` takes.
     public static let quickFadeDuration: Double = 0.15
 
     /// Small state on a control: a field's focus, a validation line, a value swapping in a field or a
@@ -27,7 +25,6 @@ public enum DSMotion {
         .easeInOut(duration: quickFadeDuration)
     }
 
-    /// How long `stateFade` takes.
     public static let stateFadeDuration: Double = 0.2
 
     /// A state change on screen that is not a list diff: a banner, a status bar, an overlay, an option
@@ -55,7 +52,6 @@ public enum DSMotion {
         .smooth(duration: 0.35)
     }
 
-    /// How long `toast` takes.
     public static let toastDuration: Double = 0.3
 
     /// A toast sliding in or out.

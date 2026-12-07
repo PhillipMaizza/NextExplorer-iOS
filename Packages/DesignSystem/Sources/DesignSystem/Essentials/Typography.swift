@@ -174,7 +174,6 @@ public enum Typography {
         }
     }
 
-    /// Text color roles.
     public enum TextStyle {
         /// Primary text on a plain surface (the app background or a card).
         case primaryOnSurface
