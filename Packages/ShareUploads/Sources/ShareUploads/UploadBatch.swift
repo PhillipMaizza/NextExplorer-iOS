@@ -5,7 +5,6 @@ import Localization
 import NetworkClient
 import UniformTypeIdentifiers
 
-/// Why a shared item could not be prepared for upload.
 public enum ShareUploadError: Error, Equatable, LocalizedError {
     /// The device cannot hold the staged copy of a file (the envelope doubles its size on disk).
     case insufficientSpace

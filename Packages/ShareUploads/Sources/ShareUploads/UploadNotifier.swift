@@ -125,7 +125,6 @@ struct NotificationCenterClient: Sendable {
     )
 }
 
-/// Tells the user how a background batch went, once for the whole batch.
 struct UploadNotifier: Sendable {
     var batchFinished: @Sendable (BatchOutcome) -> Void
 
@@ -235,7 +234,6 @@ public enum UploadNotifications {
         await UploadNotifier.requestPermission()
     }
 
-    /// Why a Retry could not send anything.
     public enum RetryFailure: Sendable {
         /// The files are gone, or the batch is: they have to be shared again.
         case nothingToSend

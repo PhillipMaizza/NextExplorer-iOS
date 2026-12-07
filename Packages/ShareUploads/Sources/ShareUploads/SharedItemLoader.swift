@@ -6,7 +6,6 @@ import UniformTypeIdentifiers
 /// rather than a JPEG copy, a video's original rather than a transcode), so nothing is compressed.
 public enum SharedItemLoader {
     enum StagingMode: Equatable {
-        /// The provider hands over the file's bytes.
         case representation
         /// The provider hands over a file URL (Finder, Files) to read the file from.
         case fileURL

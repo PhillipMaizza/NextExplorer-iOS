@@ -26,7 +26,6 @@ enum ThumbnailFixture {
         return (url, Int64(size))
     }
 
-    /// A one page PDF of `pageSize` in `root`.
     static func pdf(in root: URL) throws -> URL {
         let url = root.appendingPathComponent(pdfName)
         var box = CGRect(origin: .zero, size: pageSize)

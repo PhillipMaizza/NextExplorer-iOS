@@ -97,7 +97,6 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
             .appendingPathComponent("SharedUploads", isDirectory: true)
     }
 
-    /// Whether a session identifier the system hands the app belongs to these uploads.
     public static func ownsSession(_ identifier: String) -> Bool {
         identifier.hasPrefix(identifierPrefix)
     }
@@ -277,7 +276,6 @@ struct LiveTasks: Equatable, Sendable {
     var indexes: Set<Int>
 }
 
-/// One upload to hand to a session: the file's index in its batch, the request and its envelope.
 struct UploadTaskSpec: Equatable, Sendable {
     var index: Int
     var request: URLRequest

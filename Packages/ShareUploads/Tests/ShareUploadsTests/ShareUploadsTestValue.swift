@@ -1,4 +1,3 @@
-/// Literals shared by several ShareUploads test files, defined once.
 enum ShareUploadsTestValue {
     static let cookieHeader = "Cookie"
     static let firstEnvelope = "0.multipart"

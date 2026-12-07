@@ -192,7 +192,6 @@ struct Manifest: Codable, Equatable {
     }
 }
 
-/// One file that did not go through.
 public struct FailedUpload: Equatable, Sendable {
     public var name: String
     public var cause: UploadFailureCause

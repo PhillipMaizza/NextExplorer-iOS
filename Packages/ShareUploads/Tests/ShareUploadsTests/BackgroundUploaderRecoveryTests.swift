@@ -16,7 +16,6 @@ struct BackgroundUploaderRecoveryTests {
         return url
     }
 
-    /// A batch nobody has heard from for longer than the stale age.
     private func oldBatch(
         in harness: Harness,
         names: [String] = [TestFile.aPhoto, TestFile.bPhoto]

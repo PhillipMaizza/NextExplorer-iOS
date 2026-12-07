@@ -6,7 +6,6 @@ import Foundation
 public struct DeferredUpload: Equatable, Sendable {
     public let id: String
     public let accountID: String
-    /// Where the file's bytes are, inside the App Group.
     public let fileURL: URL
     public let fileName: String
     public let destination: String

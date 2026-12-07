@@ -3,7 +3,6 @@ import Dependencies
 import DependenciesMacros
 import Foundation
 
-/// The app's handle on uploads started from the Share Extension.
 @DependencyClient
 public struct ShareUploadsClient: Sendable {
     /// Stops and deletes every pending batch of an account not in `accountIDs`.
