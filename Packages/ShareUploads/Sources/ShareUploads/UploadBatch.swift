@@ -2,6 +2,7 @@ import CoreModels
 import FilesClient
 import Foundation
 import Localization
+import NetworkClient
 import UniformTypeIdentifiers
 
 /// Why a shared item could not be prepared for upload.
@@ -89,7 +90,6 @@ typealias EnvelopeWriter = @Sendable (
 ) throws -> URLRequest
 
 private enum EnvelopeConstants {
-    static let contentTypeHeader = "Content-Type"
     static let envelopeExtension = "multipart"
 }
 
@@ -111,7 +111,7 @@ public struct UploadBatch: Sendable {
         }
 
         var contentType: String {
-            request.value(forHTTPHeaderField: EnvelopeConstants.contentTypeHeader) ?? ""
+            request.value(forHTTPHeaderField: HTTPHeaderField.contentType) ?? ""
         }
     }
 
