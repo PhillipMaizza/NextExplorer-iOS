@@ -162,7 +162,10 @@ extension FavoritesFeature {
             for favorite in targets where await (try? filesClient.removeFavorite(serverURL, favorite.path)) != nil {
                 removedPaths.append(favorite.path)
             }
-            await send(.bulkRemoveResponse(removedPaths), animation: DSMotion.listDiff)
+            await send(
+                .bulkRemoveResponse(removedPaths: removedPaths, attempted: targets.count),
+                animation: DSMotion.listDiff
+            )
         }
     }
 }

@@ -235,7 +235,7 @@ public struct FavoritesFeature {
         case bulkRemoveTapped
         case bulkRemoveCancelled
         case bulkRemoveConfirmed
-        case bulkRemoveResponse([String])
+        case bulkRemoveResponse(removedPaths: [String], attempted: Int)
         case path(StackActionOf<BrowseFeature>)
         /// Mac ⌘[: leave the visible folder for the screen under it.
         case goBack

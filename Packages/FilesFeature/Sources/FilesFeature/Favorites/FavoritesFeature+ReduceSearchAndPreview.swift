@@ -173,8 +173,7 @@ extension FavoritesFeature {
             state.actionErrorMessage = nil
             return confirmBulkRemove(&state)
 
-        case let .bulkRemoveResponse(removedPaths):
-            let attempted = state.selectedFavoriteIDs.count
+        case let .bulkRemoveResponse(removedPaths, attempted):
             state.favorites.removeAll { removedPaths.contains($0.path) }
             if removedPaths.isEmpty, attempted > 0 {
                 state.actionErrorMessage = attempted == 1
