@@ -71,9 +71,11 @@ extension LoginFormFeature {
         .cancellable(id: CancelID.submitRevert, cancelInFlight: true)
     }
 
+    static let schemePrefixes = ["https://", "http://"]
+
     static func strippingSchemePrefix(_ host: String) -> String {
         let trimmed = host.trimmingCharacters(in: .whitespaces)
-        for prefix in ["https://", "http://"] where trimmed.lowercased().hasPrefix(prefix) {
+        for prefix in Self.schemePrefixes where trimmed.lowercased().hasPrefix(prefix) {
             return String(trimmed.dropFirst(prefix.count))
         }
         return host
@@ -83,7 +85,7 @@ extension LoginFormFeature {
         var text = host.trimmed
         guard (1 ... LoginFormConstants.maxHostInputLength).contains(text.count) else { return nil }
 
-        for prefix in ["https://", "http://"] where text.lowercased().hasPrefix(prefix) {
+        for prefix in Self.schemePrefixes where text.lowercased().hasPrefix(prefix) {
             text.removeFirst(prefix.count)
             break
         }

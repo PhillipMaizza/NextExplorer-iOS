@@ -1,7 +1,7 @@
 import Foundation
 
 /// Body for `POST /api/users` (admin). The server derives `username` and `displayName` from
-/// the email when omitted. `isAdmin` maps to `roles: ["admin"]` or `roles: []`.
+/// the email when omitted. `isAdmin` maps to `roles: [UserRole.admin]` or `roles: []`.
 public struct CreateUserRequest: Equatable, Sendable {
     public var email: String
     public var username: String?

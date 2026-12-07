@@ -16,8 +16,8 @@
             case wholeFile
             case summary
 
-            static let maxTextBytes: Int64 = 2 * 1_024 * 1_024
-            static let byteLimit: Int64 = 100 * 1_024 * 1_024
+            static let maxTextBytes: Int64 = .init(2 * ByteSize.mebibyte)
+            static let byteLimit: Int64 = .init(100 * ByteSize.mebibyte)
 
             init(_ item: FileItem, isSavedOffline: Bool) {
                 guard !item.isDirectory else {

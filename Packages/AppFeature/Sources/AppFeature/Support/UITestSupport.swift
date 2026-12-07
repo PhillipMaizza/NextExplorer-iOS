@@ -217,7 +217,7 @@
             id: UITestFixture.SignedInAccount.id.rawValue,
             username: UITestFixture.SignedInAccount.username.rawValue,
             email: UITestFixture.SignedInAccount.email.rawValue,
-            roles: ["admin"]
+            roles: [UserRole.admin]
         )
 
         enum Auth: String {

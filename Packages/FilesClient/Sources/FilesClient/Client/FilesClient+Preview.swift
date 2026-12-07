@@ -311,10 +311,10 @@ public extension FilesClient {
                 username: request.username ?? request.email.components(separatedBy: "@").first ?? request.email,
                 email: request.email,
                 displayName: request.displayName,
-                roles: request.isAdmin ? ["admin"] : [],
+                roles: request.isAdmin ? [UserRole.admin] : [],
                 createdAt: Date(),
                 updatedAt: Date(),
-                authMethods: [AuthMethod(method: "local_password")]
+                authMethods: [AuthMethod(method: SignInMethod.localPasswordType)]
             )
         },
         updateUser: { _, userID, request in

@@ -13,7 +13,7 @@ private enum Metrics {
     static let paperRadius: CGFloat = .radiusSmall
     static let paperShadowRadius: CGFloat = 1.5
     static let paperShadowOffset: CGFloat = 1
-    static let maxTextBytes: Int64 = 2 * 1_024 * 1_024
+    static let maxTextBytes: Int64 = .init(2 * ByteSize.mebibyte)
 }
 
 struct InspectorPreview: View {

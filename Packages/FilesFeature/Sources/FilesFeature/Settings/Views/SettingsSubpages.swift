@@ -248,7 +248,7 @@ private extension StoreOf<SettingsFeature> {
                 username: "demo",
                 email: "demo@example.com",
                 displayName: "Demo",
-                roles: isAdmin ? ["admin"] : []
+                roles: isAdmin ? [UserRole.admin] : []
             )
         )) {
             SettingsFeature()

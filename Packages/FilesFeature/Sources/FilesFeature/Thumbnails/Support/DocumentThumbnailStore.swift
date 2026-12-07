@@ -11,9 +11,9 @@ import ShareUploads
 private enum Constants {
     /// Don't fetch or rasterize page one of PDFs past this size: a huge scanned document
     /// isn't worth the bandwidth or the render cost for a list thumbnail.
-    static let maxPDFBytes: Int64 = 40 * 1_024 * 1_024
+    static let maxPDFBytes: Int64 = .init(40 * ByteSize.mebibyte)
     /// Other documents are downloaded whole for Quick Look to draw, so they get a tighter cap.
-    static let maxQuickLookBytes: Int64 = 10 * 1_024 * 1_024
+    static let maxQuickLookBytes: Int64 = .init(10 * ByteSize.mebibyte)
     /// Kinds Quick Look draws beside the Office documents the app opens.
     static let quickLookKinds: Set<String> = ["pages", "numbers", "epub", "usdz", "ttf", "otf"]
     /// Longest side of the render, in pixels. Sized for the biggest grid cell at ~3x, no

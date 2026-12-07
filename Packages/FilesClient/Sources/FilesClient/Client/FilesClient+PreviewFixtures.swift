@@ -5,14 +5,14 @@ public extension User {
     static let previewManagedUsers: [User] = [
         User(
             id: "u1", username: "admin", email: "admin@example.com", displayName: "Site Admin",
-            roles: ["admin"], isEmailVerified: true, createdAt: Date(timeIntervalSinceNow: -86_400 * 90),
-            updatedAt: Date(), authMethods: [AuthMethod(method: "local_password")]
+            roles: [UserRole.admin], isEmailVerified: true, createdAt: Date(timeIntervalSinceNow: -86_400 * 90),
+            updatedAt: Date(), authMethods: [AuthMethod(method: SignInMethod.localPasswordType)]
         ),
         User(
             id: "u2", username: "jamie", email: "jamie@example.com", displayName: "Jamie Rivera",
             roles: [], isEmailVerified: true, createdAt: Date(timeIntervalSinceNow: -86_400 * 30),
             updatedAt: Date(), authMethods: [
-                AuthMethod(method: "local_password"),
+                AuthMethod(method: SignInMethod.localPasswordType),
                 AuthMethod(method: "oidc", provider: "Authentik"),
             ]
         ),
