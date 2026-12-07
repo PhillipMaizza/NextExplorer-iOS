@@ -193,7 +193,7 @@ extension StoreOf<ShareUploadFeature> {
 }
 
 private enum PreviewConstants {
-    static let firstHost = "files.example.com"
+    static let firstHost = SampleServer.filesHost
     static let secondHost = "home.example.org"
     static let cookieName = "connect.sid"
     static let cookieValue = "preview"

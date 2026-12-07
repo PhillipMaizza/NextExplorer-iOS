@@ -85,7 +85,7 @@ struct LoginStepList: View {
         LoginStepRail(
             store: Store(initialState: LoginFormFeature.State(
                 currentPage: .credentials,
-                host: "nextexplorer.example.com"
+                host: SampleServer.host
             )) {
                 LoginFormFeature()
             }
@@ -98,7 +98,7 @@ struct LoginStepList: View {
         LoginStepRail(
             store: Store(initialState: LoginFormFeature.State(
                 currentPage: .secondFactor,
-                host: "nextexplorer.example.com"
+                host: SampleServer.host
             )) {
                 LoginFormFeature()
             }

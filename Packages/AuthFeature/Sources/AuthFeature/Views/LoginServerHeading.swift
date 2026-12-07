@@ -86,7 +86,7 @@ struct LoginServerHeading: View {
 #Preview("Branded") {
     LoginServerHeading(
         branding: Branding(appName: "Family Cloud"),
-        host: "files.example.com",
+        host: SampleServer.filesHost,
         serverURL: nil,
         onChange: {}
     )
@@ -95,7 +95,7 @@ struct LoginServerHeading: View {
 }
 
 #Preview("Default server") {
-    LoginServerHeading(branding: nil, host: "files.example.com", serverURL: nil, onChange: {})
+    LoginServerHeading(branding: nil, host: SampleServer.filesHost, serverURL: nil, onChange: {})
         .padding(.space24)
         .background(Color.macCard)
 }

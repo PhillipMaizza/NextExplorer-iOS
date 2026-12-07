@@ -199,7 +199,7 @@ private func userSheetsState() -> UserManagementFeature.State {
     var state = userSheetsState()
     state.passwordSheet = UserManagementFeature.PasswordSheetState(
         userID: "u2",
-        userLabel: "Jane Doe",
+        userLabel: SampleName.janeDoe,
         hasExistingPassword: true
     )
     return RegularSetPasswordSheet(store: Store(initialState: state) { UserManagementFeature() })

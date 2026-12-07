@@ -16,7 +16,7 @@ private func credentialsPreview(
             initialState: LoginFormFeature.State(
                 currentPage: .credentials,
                 connectionPhase: .success,
-                host: "nextexplorer.example.com",
+                host: SampleServer.host,
                 authStatus: AuthStatus(localEnabled: local, oidcEnabled: sso)
             )
         ) { LoginFormFeature() },

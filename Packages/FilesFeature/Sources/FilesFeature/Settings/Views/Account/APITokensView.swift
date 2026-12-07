@@ -220,7 +220,7 @@ private enum PreviewFixtures {
             tokens: PreviewFixtures.tokens
         )
         state.createForm = .init(name: "ci runner")
-        state.errorMessage = "That password is not right."
+        state.errorMessage = SampleName.wrongPassword
         return state
     }())
 }

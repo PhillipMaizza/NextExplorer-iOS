@@ -178,10 +178,16 @@ private struct CardActionRow<Leading: View>: View {
     let serverURL = SampleServer.url
     SwitchAccountCard(
         accounts: [
-            AccountSummary(id: "active", username: "Jane Doe", serverURL: serverURL, isActive: true, isAdmin: true),
+            AccountSummary(
+                id: "active",
+                username: SampleName.janeDoe,
+                serverURL: serverURL,
+                isActive: true,
+                isAdmin: true
+            ),
             AccountSummary(id: "other", username: "Sam Rivers", serverURL: serverURL, isActive: false),
         ],
-        activeName: "Jane Doe",
+        activeName: SampleName.janeDoe,
         isSigningOut: false,
         isAddingAccount: false,
         onClose: {},

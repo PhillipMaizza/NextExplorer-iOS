@@ -132,7 +132,7 @@
     }
 
     #Preview("Success") {
-        DSNotificationCardPreview(message: .success("Saved to Documents"))
+        DSNotificationCardPreview(message: .success(SampleName.savedToDocuments))
     }
 
     #Preview("Success with detail and action") {

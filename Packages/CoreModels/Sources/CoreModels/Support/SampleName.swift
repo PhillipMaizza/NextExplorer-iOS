@@ -4,6 +4,9 @@ public enum SampleName {
     public static let projects = "Projects"
     public static let backups = "Backups"
     public static let media = "Media"
+    public static let janeDoe = "Jane Doe"
+    public static let exampleIPhone = "Example iPhone"
+    public static let serverUnreachable = "Couldn't reach the server."
     public static let reportPDF = "report.pdf"
     public static let notesText = "notes.txt"
     public static let notesMarkdown = "notes.md"
@@ -14,4 +17,8 @@ public enum SampleName {
     public static let readme = "README.md"
     public static let showHiddenFiles = "Show Hidden Files"
     public static let saveChanges = "Save Changes"
+    public static let quarterlyReport = "Quarterly Report.txt"
+    public static let savedToDocuments = "Saved to Documents"
+    public static let rivendellCloud = "Rivendell Cloud"
+    public static let wrongPassword = "That password is not right."
 }

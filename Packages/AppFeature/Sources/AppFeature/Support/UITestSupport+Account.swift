@@ -9,7 +9,7 @@
         static let accountPassword = UITestFixture.Credential.password.rawValue
         /// The message the mocked routes answer a wrong code or password with, as the server does.
         static let wrongCodeMessage = "Invalid code"
-        static let wrongPasswordMessage = "That password is not right."
+        static let wrongPasswordMessage = SampleName.wrongPassword
         static let twoFactorSecret = UITestFixture.Credential.twoFactorSecret.rawValue
         static let recoveryCodes = [SampleSecret.recoveryCode, "K3QWE-7RTYU", "ABCDE-FGHJK", "MNPQR-STUVW"]
 

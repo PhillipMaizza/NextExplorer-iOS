@@ -212,7 +212,7 @@ struct MacLoginFooterLink: View {
 }
 
 #Preview("Footer links") {
-    MacLoginFooterLinks(store: Store(initialState: LoginFormFeature.State(host: "nextexplorer.example.com")) {
+    MacLoginFooterLinks(store: Store(initialState: LoginFormFeature.State(host: SampleServer.host)) {
         LoginFormFeature()
     })
     .padding(.space24)
@@ -231,7 +231,7 @@ struct MacLoginFooterLink: View {
     MacLoginSidebar(
         store: Store(initialState: LoginFormFeature.State(
             currentPage: .secondFactor,
-            host: "nextexplorer.example.com"
+            host: SampleServer.host
         )) {
             LoginFormFeature()
         }

@@ -139,7 +139,7 @@ private func createSheetPreview(isPasswordRequired: Bool, configure: (inout APIT
 #Preview("With password") { createSheetPreview(isPasswordRequired: true) }
 #Preview("No password: warning") { createSheetPreview(isPasswordRequired: false) }
 #Preview("Wrong password") {
-    createSheetPreview(isPasswordRequired: true) { $0.errorMessage = "That password is not right." }
+    createSheetPreview(isPasswordRequired: true) { $0.errorMessage = SampleName.wrongPassword }
 }
 
 #Preview("Creating") { createSheetPreview(isPasswordRequired: true) { $0.isWorking = true } }

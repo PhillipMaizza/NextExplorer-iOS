@@ -123,7 +123,7 @@
                     isContentMatch: true
                 ),
                 SearchResultItem(
-                    name: "Quarterly Report.txt", path: SampleName.documents, kind: "file",
+                    name: SampleName.quarterlyReport, path: SampleName.documents, kind: "file",
                     matchLine: "    vacation budget", matchLineNumber: 12, isNameMatch: false, isContentMatch: true
                 ),
             ], onDeviceIDs: ["Photos/Trips/Beach.jpg"]),

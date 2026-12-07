@@ -187,7 +187,7 @@ private func sheetPreview(
     sheetPreview(SetPasswordSheet.init) {
         $0.passwordSheet = UserManagementFeature.PasswordSheetState(
             userID: "u2",
-            userLabel: "Jane Doe",
+            userLabel: SampleName.janeDoe,
             hasExistingPassword: false
         )
     }
@@ -197,7 +197,7 @@ private func sheetPreview(
     sheetPreview(SetPasswordSheet.init) {
         $0.passwordSheet = UserManagementFeature.PasswordSheetState(
             userID: "u2",
-            userLabel: "Jane Doe",
+            userLabel: SampleName.janeDoe,
             hasExistingPassword: true,
             password: "short"
         )

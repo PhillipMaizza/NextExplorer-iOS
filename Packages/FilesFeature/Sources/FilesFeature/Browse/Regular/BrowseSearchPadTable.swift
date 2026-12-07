@@ -125,7 +125,7 @@
             state.searchQuery = "report"
             state.searchResults = [
                 SearchResultItem(
-                    name: "Quarterly Report.txt",
+                    name: SampleName.quarterlyReport,
                     path: SampleName.documents,
                     kind: SearchResultItem.fileKind,
                     matchLine: "report",

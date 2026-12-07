@@ -366,7 +366,7 @@ struct LoginServerPage: View {
     LoginServerPage(
         store: Store(initialState: LoginFormFeature.State(
             connectionPhase: .failure,
-            host: "nextexplorer.example.com"
+            host: SampleServer.host
         )) {
             LoginFormFeature()
         },

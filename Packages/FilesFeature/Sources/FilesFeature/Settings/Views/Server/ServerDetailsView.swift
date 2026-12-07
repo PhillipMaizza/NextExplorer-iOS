@@ -245,7 +245,7 @@ struct ServerDetailsView: View {
 
 @MainActor
 private func previewStore(
-    branding: Branding = Branding(appName: "Rivendell Cloud", appLogoUrl: Branding.defaultLogoPath),
+    branding: Branding = Branding(appName: SampleName.rivendellCloud, appLogoUrl: Branding.defaultLogoPath),
     _ mutate: @Sendable (inout ServerDetailsFeature.State) -> Void = { _ in }
 ) -> StoreOf<ServerDetailsFeature> {
     var state = ServerDetailsFeature.State(
@@ -301,7 +301,7 @@ private let previewLogoData: Data = {
 #Preview("Photo picked: dirty") {
     NavigationStack {
         ServerDetailsView(store: previewStore {
-            $0.nameDraft = "Rivendell Cloud"
+            $0.nameDraft = SampleName.rivendellCloud
             $0.pendingLogoData = previewLogoData
         })
     }

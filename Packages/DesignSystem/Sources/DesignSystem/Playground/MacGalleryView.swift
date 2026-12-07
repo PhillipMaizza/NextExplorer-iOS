@@ -290,7 +290,7 @@
         @State private var dimension = 400
 
         var body: some View {
-            DSNotificationCard(message: .success("Saved to Documents"), onAction: {}, onClose: {})
+            DSNotificationCard(message: .success(SampleName.savedToDocuments), onAction: {}, onClose: {})
             RegularTransferStatus(fileName: "brief-v2.pdf", timeLeft: "12s left", fraction: Constants.sampleProgress)
             RegularSlider(label: "Quality", value: quality, range: 1 ... 100, step: 5) { quality = $0 }
             RegularStepper(label: "Max Dimension", value: dimension, range: 64 ... 2048, step: 8) { dimension = $0 }

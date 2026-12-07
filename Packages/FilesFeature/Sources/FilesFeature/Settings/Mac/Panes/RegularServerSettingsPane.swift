@@ -96,7 +96,7 @@ struct RegularServerSettingsPane: View {
 #Preview("Server") {
     RegularServerSettingsPane(store: Store(initialState: ServerDetailsFeature.State(
         serverURL: SampleServer.cloudURL,
-        branding: Branding(appName: "Rivendell Cloud", appLogoUrl: Branding.defaultLogoPath)
+        branding: Branding(appName: SampleName.rivendellCloud, appLogoUrl: Branding.defaultLogoPath)
     )) { ServerDetailsFeature() } withDependencies: { $0.filesClient = .previewValue })
         .previewCanvas(.settingsWindow)
 }

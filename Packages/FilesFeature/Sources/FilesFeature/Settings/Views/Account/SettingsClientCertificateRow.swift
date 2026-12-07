@@ -48,7 +48,8 @@ extension ClientCertificateFeature.Status {
 
 #Preview("Installed") {
     List {
-        SettingsClientCertificateRow(store: .settingsPreview(status: .installed(.init(subject: "Example iPhone"))))
+        SettingsClientCertificateRow(store: .settingsPreview(status: .installed(.init(subject: SampleName
+                .exampleIPhone))))
     }
 }
 
@@ -61,7 +62,7 @@ extension ClientCertificateFeature.Status {
 #Preview("Expiring soon") {
     List {
         SettingsClientCertificateRow(store: .settingsPreview(status: .installed(.init(
-            subject: "Example iPhone", expiresAt: Date().addingTimeInterval(3 * TimeInterval.day)
+            subject: SampleName.exampleIPhone, expiresAt: Date().addingTimeInterval(3 * TimeInterval.day)
         ))))
     }
 }
@@ -69,7 +70,7 @@ extension ClientCertificateFeature.Status {
 #Preview("Expired") {
     List {
         SettingsClientCertificateRow(store: .settingsPreview(status: .installed(.init(
-            subject: "Example iPhone", expiresAt: Date().addingTimeInterval(-TimeInterval.day)
+            subject: SampleName.exampleIPhone, expiresAt: Date().addingTimeInterval(-TimeInterval.day)
         ))))
     }
 }

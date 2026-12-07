@@ -40,7 +40,7 @@ struct SearchResultNameCell: View {
     VStack(alignment: .leading, spacing: .space12) {
         SearchResultNameCell(
             result: SearchResultItem(
-                name: "Quarterly Report.txt",
+                name: SampleName.quarterlyReport,
                 path: SampleName.documents,
                 kind: SearchResultItem.fileKind,
                 matchLine: "report",

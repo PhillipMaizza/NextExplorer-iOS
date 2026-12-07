@@ -280,7 +280,7 @@ private enum PreviewFixtures {
 #Preview("Loading") { PreviewFixtures.view(.init(serverURL: PreviewFixtures.serverURL, phase: .loading)) }
 #Preview("Failed") { PreviewFixtures.view(.init(
     serverURL: PreviewFixtures.serverURL,
-    phase: .failed("Couldn't reach the server.")
+    phase: .failed(SampleName.serverUnreachable)
 )) }
 #Preview("Off") { PreviewFixtures.view(.init(serverURL: PreviewFixtures.serverURL, phase: .off)) }
 #Preview("On") { PreviewFixtures.view(.init(serverURL: PreviewFixtures.serverURL, phase: .on(recoveryCodesLeft: 8))) }

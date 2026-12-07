@@ -71,13 +71,13 @@ struct LoginCertificateStatus: View {
 }
 
 #Preview("In use") {
-    LoginCertificateStatus(summary: .init(subject: "Example iPhone"), onChange: {})
+    LoginCertificateStatus(summary: .init(subject: SampleName.exampleIPhone), onChange: {})
         .padding(.space24)
 }
 
 #Preview("Expiring soon") {
     LoginCertificateStatus(
-        summary: .init(subject: "Example iPhone", expiresAt: Date().addingTimeInterval(4 * TimeInterval.day)),
+        summary: .init(subject: SampleName.exampleIPhone, expiresAt: Date().addingTimeInterval(4 * TimeInterval.day)),
         onChange: {}
     )
     .padding(.space24)

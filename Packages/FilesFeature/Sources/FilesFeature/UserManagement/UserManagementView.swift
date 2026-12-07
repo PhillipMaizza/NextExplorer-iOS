@@ -233,7 +233,7 @@ func previewListState(
 #Preview("Load error") {
     NavigationStack {
         UserManagementView(store: Store(
-            initialState: previewListState { $0.phase = .failed("Couldn't reach the server.") }
+            initialState: previewListState { $0.phase = .failed(SampleName.serverUnreachable) }
         ) { UserManagementFeature() } withDependencies: { $0.filesClient = .previewValue })
     }
 }

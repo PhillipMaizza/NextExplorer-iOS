@@ -130,7 +130,7 @@ private struct ServerToolRow: View {
     NavigationStack {
         ServerToolsView(store: Store(initialState: {
             var state = ServerToolsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .failed("Couldn't reach the server.")
+            state.phase = .failed(SampleName.serverUnreachable)
             return state
         }()) { ServerToolsFeature() })
     }

@@ -50,7 +50,7 @@
 
     #Preview("Server cards") {
         VStack(spacing: .space16) {
-            LoginServerCard(branding: Branding(appName: "Family Cloud"), host: "files.example.com", serverURL: nil)
+            LoginServerCard(branding: Branding(appName: "Family Cloud"), host: SampleServer.filesHost, serverURL: nil)
             LoginServerCard(branding: nil, host: "nextexplorer-storage.family-home.example.com", serverURL: nil)
         }
         .padding(.space24)

@@ -236,7 +236,7 @@ public struct LoginFormView: View {
             initialState: LoginFormFeature.State(
                 currentPage: .credentials,
                 connectionPhase: .success,
-                host: "nextexplorer.example.com",
+                host: SampleServer.host,
                 authStatus: AuthStatus(localEnabled: true, oidcEnabled: false)
             )
         ) {
@@ -253,7 +253,7 @@ public struct LoginFormView: View {
             initialState: LoginFormFeature.State(
                 currentPage: .credentials,
                 connectionPhase: .success,
-                host: "nextexplorer.example.com",
+                host: SampleServer.host,
                 authStatus: AuthStatus(localEnabled: true, oidcEnabled: true)
             )
         ) {
@@ -298,7 +298,7 @@ public struct LoginFormView: View {
             initialState: LoginFormFeature.State(
                 currentPage: .credentials,
                 connectionPhase: .success,
-                host: "nextexplorer.example.com",
+                host: SampleServer.host,
                 authStatus: AuthStatus(localEnabled: true, oidcEnabled: true)
             )
         ) {
@@ -312,7 +312,7 @@ public struct LoginFormView: View {
 
 #Preview("Add Account dialog · Server") {
     LoginFormView(
-        store: Store(initialState: LoginFormFeature.State(host: "other.example.com")) {
+        store: Store(initialState: LoginFormFeature.State(host: SampleServer.otherHost)) {
             LoginFormFeature()
         } withDependencies: {
             $0.authClient = .previewValue
@@ -329,7 +329,7 @@ public struct LoginFormView: View {
             initialState: LoginFormFeature.State(
                 currentPage: .credentials,
                 connectionPhase: .success,
-                host: "other.example.com",
+                host: SampleServer.otherHost,
                 authStatus: AuthStatus(localEnabled: true, oidcEnabled: true)
             )
         ) {

@@ -158,7 +158,7 @@ private func previewJob(
             ),
             previewJob(SampleName.photos, kind: FileItem.directoryKind, status: .downloading, received: 312_000_000),
             previewJob("Report.pdf", kind: "pdf", status: .completed, received: 2_400_000),
-            previewJob("Big.iso", kind: "iso", status: .failed("Couldn't reach the server.")),
+            previewJob("Big.iso", kind: "iso", status: .failed(SampleName.serverUnreachable)),
         ])) {
             DownloadQueueFeature()
         }

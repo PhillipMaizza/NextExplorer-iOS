@@ -244,7 +244,7 @@ extension FileInfoSheet where Footer == EmptyView {
             FileInfoSheet(
                 item: FileItem(name: SampleName.notesText, path: "", dateModified: Date(), size: 128, kind: "txt"),
                 metadata: nil,
-                errorMessage: "Couldn't reach the server.",
+                errorMessage: SampleName.serverUnreachable,
                 onDismiss: {}
             )
         }

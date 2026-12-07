@@ -180,7 +180,7 @@ private enum PreviewFixtures {
 #Preview("New token, wrong password") {
     RegularAPITokenCreateSheet(store: PreviewFixtures.store {
         $0.createForm = .init(name: "home automation")
-        $0.errorMessage = "That password is not right."
+        $0.errorMessage = SampleName.wrongPassword
     })
 }
 

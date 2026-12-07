@@ -74,7 +74,7 @@ struct AddAccountRing: View {
             AccountIdentity(
                 account: AccountSummary(
                     id: "active",
-                    username: "Jane Doe",
+                    username: SampleName.janeDoe,
                     serverURL: serverURL,
                     isActive: true,
                     isAdmin: true

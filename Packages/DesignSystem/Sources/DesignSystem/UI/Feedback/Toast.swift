@@ -206,7 +206,7 @@ public extension View {
 }
 
 #Preview("Success") {
-    @Previewable @State var message: DSToastMessage? = .success("Saved to Documents")
+    @Previewable @State var message: DSToastMessage? = .success(SampleName.savedToDocuments)
 
     Color.backgroundPrimary
         .ignoresSafeArea()

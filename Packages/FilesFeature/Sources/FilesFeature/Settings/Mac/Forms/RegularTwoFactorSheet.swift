@@ -246,7 +246,7 @@ private enum PreviewFixtures {
 }
 
 #Preview("Loading") { PreviewFixtures.sheet(.loading) }
-#Preview("Failed") { PreviewFixtures.sheet(.failed("Couldn't reach the server.")) }
+#Preview("Failed") { PreviewFixtures.sheet(.failed(SampleName.serverUnreachable)) }
 #Preview("Off") { PreviewFixtures.sheet(.off) }
 #Preview("On") { PreviewFixtures.sheet(.on(recoveryCodesLeft: 8)) }
 #Preview("Enrolling") { PreviewFixtures.sheet(.enrolling(PreviewFixtures.setup)) }

@@ -328,7 +328,7 @@ private struct PermissionsLoad: Hashable {
             size: 0,
             kind: FileItem.directoryKind
         ),
-        metadata: nil, usage: nil, errorMessage: "Couldn't reach the server.",
+        metadata: nil, usage: nil, errorMessage: SampleName.serverUnreachable,
         serverURL: URL(fileURLWithPath: "/"), onEditPermissions: {}, onClose: {}, more: { EmptyView() }
     )
 }
