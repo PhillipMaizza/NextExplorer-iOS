@@ -138,7 +138,6 @@ struct SettingsView: View {
         }
     #endif
 
-    /// The grouped list every Settings page shares, with its title.
     private func settingsList(@ViewBuilder _ sections: () -> some View) -> some View {
         DSGroupedList {
             sections()

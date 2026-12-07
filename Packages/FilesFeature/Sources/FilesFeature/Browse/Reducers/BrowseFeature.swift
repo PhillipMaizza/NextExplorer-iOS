@@ -183,7 +183,6 @@ public struct BrowseFeature {
         case cutSelectionTapped
         /// Copies the selection into its own folder; the server names the copies "Name (2)".
         case duplicateSelectionTapped
-        /// Reverses the last recorded file operation (⌘Z).
         case undoTapped
         case undoResponse(Result<FileUndoEntry, FilesClientError>)
         case redoTapped

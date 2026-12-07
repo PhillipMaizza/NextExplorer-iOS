@@ -23,7 +23,6 @@ public extension BrowseFeature {
         /// cover finishes dismissing first and the effect: a row sliding out, a tab switch:
         /// plays on the list the user is now looking at, not mid transition.
         static let previewActionSettleDelay: Duration = .milliseconds(350)
-        /// How long the Mac inspector waits on a newly selected row before loading it.
         static let inspectorFollowDelay = InspectorMetrics.followDelay
         /// Most folders warmed into the offline cache per prefetch pass, so opening a folder with
         /// hundreds of subfolders doesn't fan out hundreds of listings.
@@ -269,7 +268,6 @@ public extension BrowseFeature {
     /// The answer to a name collision prompt. `nil` (in the action payload) is "Cancel".
     enum TransferConflictChoice: Equatable, Sendable { case replace, keepBoth }
 
-    /// Where the currently displayed listing came from.
     enum DataSource: Equatable, Sendable {
         case live
         /// Served from the offline cache, stamped with when it was last fetched from the server.

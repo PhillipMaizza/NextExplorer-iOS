@@ -53,7 +53,6 @@ struct FavoritesReorderAndEditTests: FavoritesTestSupport {
             }
         }
 
-        // Move C to the front.
         await store.send(.favoritesMoved(IndexSet(integer: 2), 0)) { $0.favorites = [c, a, b] }
         await store.receive(\.reorderResponse.success) { $0.favorites = IdentifiedArray(uniqueElements: reordered) }
         await store.receive(.delegate(.favoritesChanged))

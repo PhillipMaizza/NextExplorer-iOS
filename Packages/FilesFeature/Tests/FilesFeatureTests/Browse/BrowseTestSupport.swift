@@ -6,7 +6,6 @@ import Synchronization
 import Testing
 import TestUtils
 
-/// Fixtures the Browse tab and app shell tests share.
 enum BrowseTestSupport {
     static let serverURL: URL = {
         guard let url = URL(string: TestHost.exampleURLString) else {

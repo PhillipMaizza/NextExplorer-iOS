@@ -238,7 +238,6 @@ public struct TrashRestoreFeature {
 public struct TrashNotice: Equatable, Sendable {
     public let text: String
     public let isFailure: Bool
-    /// A restore the toast offers to undo.
     public var isUndoable = false
     public let sequence: Int
 

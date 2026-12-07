@@ -3,7 +3,6 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-/// The active account's "Shared Files" settings in the Mac Accounts pane.
 struct RegularUploadDefaultsSection: View {
     let store: StoreOf<UploadDefaultsFeature>
 

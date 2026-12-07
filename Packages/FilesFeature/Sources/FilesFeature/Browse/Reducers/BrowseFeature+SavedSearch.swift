@@ -67,7 +67,6 @@ extension BrowseFeature {
         return top != PersonalSpace.rootPath && top != PersonalSpace.receivedSharesRootPath
     }
 
-    /// `items` that `term` matches below `base`, as search results.
     nonisolated static func searchMatches(
         _ items: [FileItem],
         term: SearchTerm,

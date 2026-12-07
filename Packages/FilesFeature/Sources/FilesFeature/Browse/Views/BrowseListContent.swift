@@ -5,7 +5,6 @@ import FilesClient
 import Localization
 import SwiftUI
 
-/// A folder or its search results as a grouped list.
 struct BrowseListContent<Menu: View>: View {
     let store: StoreOf<BrowseFeature>
     let source: BrowsePreviewSource

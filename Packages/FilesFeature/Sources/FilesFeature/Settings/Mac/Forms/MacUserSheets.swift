@@ -70,7 +70,6 @@ struct RegularCreateUserSheet: View {
     }
 }
 
-/// Set or reset a user's local password as a native sheet.
 struct RegularSetPasswordSheet: View {
     let store: StoreOf<UserManagementFeature>
 
@@ -104,7 +103,6 @@ struct RegularSetPasswordSheet: View {
     }
 }
 
-/// The signed in user's own password change, as a native sheet.
 struct RegularChangePasswordSheet: View {
     @Bindable var store: StoreOf<ChangePasswordFeature>
     let onClose: () -> Void

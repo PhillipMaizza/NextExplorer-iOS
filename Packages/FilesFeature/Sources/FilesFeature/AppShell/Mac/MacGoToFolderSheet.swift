@@ -3,7 +3,6 @@
     import Localization
     import SwiftUI
 
-    /// Go ▸ Go to Folder (⇧⌘G): type a server path, like Finder's dialog, and Browse opens it.
     struct MacGoToFolderSheet: View {
         let onGo: (String) -> Void
         let onCancel: () -> Void

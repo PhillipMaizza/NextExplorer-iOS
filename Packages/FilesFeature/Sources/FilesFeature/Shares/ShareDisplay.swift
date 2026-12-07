@@ -120,12 +120,10 @@ extension Share {
         hasPassword ? L10n.EditShare.passwordKeepHint : L10n.Common.password
     }
 
-    /// Who it reaches, as a title: anyone with the link, or how many people.
     var audienceTitle: String {
         sharingType.audienceTitle(people: L10n.Shared.peopleCount(permittedUserIds?.count ?? 0))
     }
 
-    /// Who it reaches, as a glyph: a globe for a public link, people otherwise.
     var audienceIcon: Image {
         sharingType.icon
     }

@@ -22,7 +22,6 @@ enum BrowseDropFixtures {
             )
     }
 
-    /// A real staged drop copy, created the way a drop stages one.
     static func stagedCopy(name: String = "dropped.txt") throws -> URL {
         let source = FileManager.default.temporaryDirectory.appendingPathComponent("drop-src-\(TestID.name())-\(name)")
         try Data("x".utf8).write(to: source)

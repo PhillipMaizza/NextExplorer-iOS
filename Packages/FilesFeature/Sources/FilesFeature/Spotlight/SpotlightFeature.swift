@@ -46,7 +46,6 @@ public struct SpotlightFeature {
             SearchResultSections(Array(results), onDeviceIDs: onDeviceIDs)
         }
 
-        /// The hits in the order they are listed: on the device first, then the rest.
         var displayed: [SearchResultItem] {
             sections.onDevice + sections.remote
         }

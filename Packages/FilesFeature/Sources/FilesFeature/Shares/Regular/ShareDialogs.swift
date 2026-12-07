@@ -4,8 +4,6 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-/// Create Share Link as a native Mac dialog: the form, then the created link with copy and
-/// share buttons.
 struct CreateShareLinkDialog: View {
     @Bindable var store: StoreOf<CreateShareLinkFeature>
     var onViewShares: (() -> Void)?

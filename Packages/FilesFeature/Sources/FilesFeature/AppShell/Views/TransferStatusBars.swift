@@ -26,7 +26,6 @@ struct TransferStatusBars: View {
         }
     }
 
-    /// The same pill the downloads use, for a run that makes files available offline.
     @ViewBuilder
     private var offlineStatusBar: some View {
         let progress = store.offlineProgress

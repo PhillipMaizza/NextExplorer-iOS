@@ -144,7 +144,6 @@ private struct SharedRailButton: View {
 }
 
 extension SharedFeature.Filter {
-    /// The one person a people row circle stands for.
     var personID: String? {
         if case let .people(ids) = self, ids.count == 1 {
             return ids.first

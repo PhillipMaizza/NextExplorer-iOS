@@ -27,7 +27,6 @@ struct SharedItemRow: View {
     let serverURL: URL
     let isByMe: Bool
     let isDeleting: Bool
-    /// A hairline above the row, inset to the text, between items.
     var shouldShowDivider = false
     let onTap: () -> Void
 
@@ -98,7 +97,6 @@ struct SharedItemRow: View {
     }
 }
 
-/// Folder glyph, a real thumbnail for a By me image, otherwise the per format type icon.
 struct SharedItemIcon: View {
     let share: Share
     let name: String

@@ -6,7 +6,6 @@ import Localization
 import SwiftUI
 
 extension BrowseFeature.State {
-    /// A folder on an example server holding `items`, for previews.
     static func preview(
         directoryPath: String = SampleName.documents,
         items: [FileItem] = [],

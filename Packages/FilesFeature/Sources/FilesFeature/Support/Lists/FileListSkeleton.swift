@@ -1,13 +1,11 @@
 import DesignSystem
 import SwiftUI
 
-/// One redacted placeholder: a name and, for a file, an optional second line.
 struct SkeletonEntry: Hashable {
     let name: String
     var isDirectory = false
     var subtitle: String?
 
-    /// Placeholder text `count` characters wide.
     static func text(_ count: Int) -> String {
         String(repeating: "M", count: count)
     }
@@ -34,7 +32,6 @@ struct SkeletonFileRows: View {
     }
 }
 
-/// The grid's `GridCellView` stand ins, in the same grid as the real cells.
 struct SkeletonGridCells: View {
     let entries: [SkeletonEntry]
 

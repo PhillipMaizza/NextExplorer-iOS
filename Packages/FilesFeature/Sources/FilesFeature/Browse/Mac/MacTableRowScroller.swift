@@ -56,7 +56,6 @@
             var lastTarget: String?
         }
 
-        /// The table whose enclosing view also holds this probe.
         static func table(near view: NSView) -> NSTableView? {
             let probe = view.convert(NSPoint(x: view.bounds.midX, y: view.bounds.midY), to: nil)
             var ancestor = view.superview

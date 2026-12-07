@@ -67,7 +67,6 @@ struct MediaPreview: View {
     }
 }
 
-/// A media file's playback source and its fallback.
 private struct MediaSources: Equatable {
     /// A pinned copy whose `dateModified|size` staleness key proves it complete and current plays
     /// locally even online when preferred; otherwise online playback streams the fresh file.

@@ -61,8 +61,6 @@ struct TextFilePreviewView: View {
 
     @Environment(\.openURL) private var openURL
 
-    /// The text currently shown/edited: the edit buffer once the user has typed, otherwise the
-    /// loaded `content` verbatim.
     private var isEditing: Bool {
         mode == .editing
     }

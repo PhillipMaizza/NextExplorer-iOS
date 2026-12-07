@@ -44,7 +44,6 @@ public struct DownloadQueueFeature {
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
-            /// One item landed in the Downloads tab.
             case itemSaved
             case queueFinished(FinishSummary)
         }

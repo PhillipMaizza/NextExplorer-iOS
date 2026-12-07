@@ -182,7 +182,6 @@ public struct UserManagementFeature {
         /// second.
         public var removingVolumeIDs: Set<String> = []
 
-        /// Confirmations and sheets.
         public var userToDelete: User?
         /// Pending "Grant Admin" confirmation. The server refuses to demote an admin, so the
         /// grant is irreversible from the app and always asks first.
@@ -238,7 +237,6 @@ public struct UserManagementFeature {
             !searchQuery.trimmed.isEmpty && !users.isEmpty && displayedUsers.isEmpty
         }
 
-        /// Whether the Profile form differs from the loaded user.
         public var isProfileDirty: Bool {
             guard let user = detailUser else { return false }
             return editDisplayName != (user.displayName ?? "")

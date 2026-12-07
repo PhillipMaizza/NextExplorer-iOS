@@ -29,7 +29,6 @@ public enum AppLinks {
     static let terms = URL(string: "https://phillipmaizza.com/nextexplorer/terms.html")!
 }
 
-/// Rate the app through the native App Store prompt, and reach the support site.
 struct SupportSettingsSection: View {
     let filter: SettingsSearchFilter
 

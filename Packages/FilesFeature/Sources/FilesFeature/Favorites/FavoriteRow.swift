@@ -68,8 +68,6 @@ struct FavoriteListRow: View {
     }
 }
 
-/// One favorite as a grid tile: the same behavior as `FavoriteListRow` on the shared
-/// `SelectableGridCell` shell.
 struct FavoriteGridCell: View {
     let store: StoreOf<FavoritesFeature>
     let favorite: Favorite

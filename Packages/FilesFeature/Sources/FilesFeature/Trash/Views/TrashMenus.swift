@@ -4,7 +4,6 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-/// One trashed item's actions, for the iOS context menu and the Mac table alike.
 struct TrashItemMenu: View {
     let item: TrashItem
     let store: StoreOf<TrashFeature>

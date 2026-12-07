@@ -68,7 +68,6 @@ public struct OfflineTabFeature {
         public var serverURL: URL?
         public var path = StackState<BrowseFeature.State>()
         public var forwardStack: [BrowseFeature.State] = []
-        /// A pinned file opened on its own, in a cover over the tab.
         @Presents public var previewHost: BrowseFeature.State?
         /// The account the tab belongs to, so a pinned file opens from its own kept copy.
         let cacheScope: String
@@ -100,7 +99,6 @@ public struct OfflineTabFeature {
         case tableSelectionChanged(Set<String>)
         case itemSelectionToggled(LocalDownload.ID)
         case pinnedSelectionToggled(path: String)
-        /// A finger slide across the tab in select mode picked these pinned items and saved files.
         case selectionSwept(pinnedPaths: Set<String>, downloadIDs: Set<LocalDownload.ID>)
         /// `pinnedPaths` is what the tab shows of the pinned items, searched and sorted like the rest.
         case selectAllTapped(pinnedPaths: [String])
@@ -114,14 +112,11 @@ public struct OfflineTabFeature {
         case bulkDeleteCancelled
         case bulkDeleteConfirmed
         case bulkDeleteResponse([LocalDownload.ID])
-        /// A pinned row or tile was tapped: a folder opens in place, a file in a preview.
         case pinnedItemTapped(OfflinePinnedRoot)
-        /// A pinned folder row was tapped.
         case openFolderTapped(path: String)
         /// A pinned file row was tapped: it opens from its kept copy, with or without a connection.
         case pinnedFileTapped(path: String)
         case previewHost(PresentationAction<BrowseFeature.Action>)
-        /// The pinned file's preview asked to see its share links.
         case viewSharesFromPreviewTapped
         /// Pins changed: pushed folders recompute which of their items are offline.
         case offlineAvailabilityChanged
@@ -130,9 +125,7 @@ public struct OfflineTabFeature {
         case goForward
         case delegate(Delegate)
 
-        /// What a folder opened from this tab asks of the rest of the app, as from Browse.
         public enum Delegate: Equatable, Sendable {
-            /// "Open Trash" on the toast after a delete in a folder opened here.
             case openTrashTapped
             case offlinePinRequested([FileItem])
             case offlineUnpinRequested(path: String)

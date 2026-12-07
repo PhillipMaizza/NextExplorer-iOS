@@ -22,7 +22,6 @@ private enum Constants {
     static let maxHeightFraction: CGFloat = 0.9
 }
 
-/// The review sheet: what's about to upload, where to, how big, and the Upload button.
 struct UploadReviewView: View {
     @Bindable var store: StoreOf<UploadReviewFeature>
 

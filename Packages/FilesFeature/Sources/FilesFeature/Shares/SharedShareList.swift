@@ -64,7 +64,6 @@ struct SharedShareList: View {
     }
 }
 
-/// One share in the list: who it reaches, its label, a one line summary and a copy button.
 private struct SharedShareListRow: View {
     let share: Share
     let badge: SharedFeature.ShareBadge?

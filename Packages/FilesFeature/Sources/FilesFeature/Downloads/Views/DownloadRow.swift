@@ -85,8 +85,6 @@ struct DownloadListRow: View {
     }
 }
 
-/// One local download as a grid tile: the same behavior as `DownloadListRow` on the shared
-/// `SelectableGridCell` shell.
 struct DownloadGridCell: View {
     let store: StoreOf<OfflineTabFeature>
     let download: LocalDownload

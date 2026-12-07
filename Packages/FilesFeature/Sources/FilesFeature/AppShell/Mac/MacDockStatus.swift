@@ -61,7 +61,6 @@
         }
     }
 
-    /// The app icon with a thin progress bar along its bottom edge.
     private final class DockProgressView: NSView {
         var progress: Double = 0 {
             didSet { needsDisplay = true }

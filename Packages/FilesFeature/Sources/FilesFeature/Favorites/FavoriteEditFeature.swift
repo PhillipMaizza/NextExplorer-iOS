@@ -52,7 +52,6 @@ public struct FavoriteEditFeature {
             trimmedName.isEmpty ? .empty : nil
         }
 
-        /// The `"<style>:<name>"` token this edit would persist.
         var iconToken: String {
             FavoriteIcon.token(name: iconDraft, filled: iconStyleDraft == .solid)
         }

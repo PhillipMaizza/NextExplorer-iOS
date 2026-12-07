@@ -2,7 +2,6 @@ import CoreModels
 import Foundation
 
 extension SettingsFeature.State {
-    /// A signed in admin on an example server, for previews.
     static var preview: Self {
         Self(
             serverURL: SampleServer.url,

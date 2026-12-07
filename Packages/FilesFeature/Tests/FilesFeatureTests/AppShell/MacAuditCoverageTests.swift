@@ -10,7 +10,6 @@ import TestUtils
     import NetworkClient
     import Testing
 
-    /// The smaller fixes of the Mac audit, each pinned by a test.
     @MainActor
     @Suite(.isolatedDependencies)
     struct MacAuditCoverageTests {

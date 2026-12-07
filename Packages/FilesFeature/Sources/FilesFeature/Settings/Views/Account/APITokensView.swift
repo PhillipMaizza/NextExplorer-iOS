@@ -34,7 +34,6 @@ enum APITokenDates {
     }
 }
 
-/// The signed in account's API tokens. Mirrors the web client's token settings.
 struct APITokensView: View {
     @Bindable var store: StoreOf<APITokensFeature>
 

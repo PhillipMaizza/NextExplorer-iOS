@@ -5,7 +5,6 @@
     import SwiftUI
 
     extension View {
-        /// A folder window's toolbar: Refresh, Upload and Get Info at the trailing edge.
         func macWindowToolbar() -> some View {
             modifier(MacWindowToolbar())
         }

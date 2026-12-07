@@ -58,7 +58,6 @@ struct ThumbnailImage: View {
     var isGridWell = false
     var fill = ThumbnailFill.fit
 
-    /// The first lines of a text file, drawn as a small page.
     @State private var snippet: String?
     @State private var uiImage: PlatformImage?
     @State private var hasResolved = false
@@ -76,7 +75,6 @@ struct ThumbnailImage: View {
         min(max(asked ?? Constants.pendingRetryDelay, Constants.pendingMinDelay), Constants.pendingMaxDelay)
     }
 
-    /// Whether a picture is icon sized, too small to fill a grid well without blurring.
     nonisolated static func isIconSized(_ image: PlatformImage) -> Bool {
         guard let cgImage = image.cgImage else { return false }
         return max(cgImage.width, cgImage.height) <= Constants.iconSizedMaxPixels
@@ -258,7 +256,6 @@ struct ThumbnailImage: View {
         )
     }
 
-    /// What loads a thumbnail from the file's own content (cover art, first lines, a decoded picture).
     private var loader: ThumbnailContentLoader {
         ThumbnailContentLoader(
             serverURL: serverURL,
@@ -300,7 +297,6 @@ struct ThumbnailImage: View {
         return image
     }
 
-    /// Drops the seed once the server's own thumbnail is showing.
     private func dropSeed() {
         let localThumbnailStore = localThumbnailStore
         let path = path

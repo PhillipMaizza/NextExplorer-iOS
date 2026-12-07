@@ -1,7 +1,6 @@
 import Foundation
 import TestUtils
 
-/// Values the admin settings screens' tests share.
 enum SettingsTestSupport {
     static let serverURL: URL = {
         guard let url = URL(string: TestHost.serverURLString) else {

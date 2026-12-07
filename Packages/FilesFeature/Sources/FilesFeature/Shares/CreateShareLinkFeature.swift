@@ -14,7 +14,6 @@ public struct CreateShareLinkFeature {
     /// Days ahead the expiration date defaults to when the user first enables it.
     static let defaultExpiryDays: Double = 7
 
-    /// The sheet's progress: the form being filled in, the link being made, then the made link.
     public enum Step: Equatable, Sendable {
         case form
         case creating

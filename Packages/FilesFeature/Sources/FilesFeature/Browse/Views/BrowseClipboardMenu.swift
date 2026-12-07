@@ -3,7 +3,6 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-/// The toolbar's clipboard section: paste what was copied or cut, or forget it.
 struct BrowseClipboardMenu: View {
     let store: StoreOf<BrowseFeature>
     let shouldKeepClipboard: Bool

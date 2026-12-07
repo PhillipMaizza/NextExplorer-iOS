@@ -74,7 +74,6 @@ public struct TrashFeature {
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
-            /// Open Original Location: the folder an item was deleted from.
             case openPath(path: String, title: String)
             /// Items went back into folders: listings on screen read them again.
             case restored

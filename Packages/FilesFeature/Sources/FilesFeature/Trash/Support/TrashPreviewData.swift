@@ -2,7 +2,6 @@ import ComposableArchitecture
 import CoreModels
 import Foundation
 
-/// Fixed trash contents for previews: one of each kind of row the screens draw.
 @MainActor
 enum TrashPreviewData {
     private enum Constants {

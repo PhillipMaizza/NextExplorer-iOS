@@ -54,7 +54,6 @@ extension ServerCapability {
     }
 }
 
-/// Admin page listing the programs the server found, pushed from the Settings admin section.
 struct ServerToolsView: View {
     let store: StoreOf<ServerToolsFeature>
 

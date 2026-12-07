@@ -13,7 +13,6 @@ private enum Constants {
     /// Extra lift when a breadcrumb bar is also on screen (its height + `.safeAreaInset`
     /// spacing) so the upload bar rides above it, not over it.
     static let breadcrumbClearance: CGFloat = BrowseBreadcrumbBarMetrics.height + .space8
-    /// Lifts the "upload complete" toast clear of the tab bar.
     static let toastTabBarClearance: CGFloat = 56
     /// Coming back to the app refetches every open folder and checks offline pins. A Mac user
     /// switches apps all day, so there it waits this long since the last time.
@@ -191,7 +190,6 @@ public struct MainTabView: View {
         #endif
     }
 
-    /// Regular width shows the sidebar split view; compact keeps the bottom tab bar.
     @ViewBuilder
     private var shell: some View {
         if horizontalSizeClass == .regular {

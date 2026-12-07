@@ -6,7 +6,6 @@ import Foundation
 import Testing
 import TestUtils
 
-/// A versions list request a test recorded.
 struct VersionedFilesPageCall: Equatable, Sendable {
     let filter: VersionedFilesFilter
     let offset: Int

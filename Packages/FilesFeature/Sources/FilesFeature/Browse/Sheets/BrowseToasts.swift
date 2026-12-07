@@ -39,7 +39,6 @@ struct BrowseToasts: ViewModifier {
     }
 }
 
-/// Turns the reducer's result and error messages into toasts.
 struct BrowseToastEvents: ViewModifier {
     let store: StoreOf<BrowseFeature>
     @Binding var toastMessage: DSToastMessage?

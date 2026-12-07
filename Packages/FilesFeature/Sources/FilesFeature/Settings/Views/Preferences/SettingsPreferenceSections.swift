@@ -18,7 +18,6 @@ struct SettingsSearchFilter {
         !query.isEmpty
     }
 
-    /// Whether a row/section with this label should show for the current search.
     func matches(_ label: String) -> Bool {
         query.isEmpty || label.localizedCaseInsensitiveContains(query)
     }

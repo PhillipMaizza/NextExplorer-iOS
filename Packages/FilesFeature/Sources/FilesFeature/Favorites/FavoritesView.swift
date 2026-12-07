@@ -19,7 +19,6 @@ struct FavoritesView: FileListModeView {
     /// How far the list is pulled below rest, fed to the empty/error overlay so it follows the
     /// pull to refresh rubber band instead of staying pinned.
     @State var pullOffset: CGFloat = 0
-    /// A file opened from a search hit grows from its row, as it does in Browse.
     @Namespace var previewTransition
     @State var sourceVisibility = PreviewSourceVisibility()
     @Environment(\.isRegularLayout) var isRegularLayout
@@ -196,7 +195,6 @@ struct FavoritesView: FileListModeView {
             .dsSheet(item: $store.scope(state: \.editSheet, action: \.editSheet)) { editStore in
                 FavoriteEditSheet(store: editStore, onClose: { store.send(.editSheet(.dismiss)) })
             }
-            // A tapped file result opens directly in this cover (no folder navigation).
             .modifier(PreviewHostCover(
                 host: $store.scope(state: \.previewHost, action: \.previewHost),
                 zoom: zoom,

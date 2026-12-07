@@ -59,7 +59,6 @@ struct BrowseSearchResultActions: View {
     }
 }
 
-/// Search hits as grid tiles.
 struct BrowseSearchResultCells: View {
     let store: StoreOf<BrowseFeature>
     let results: [SearchResultItem]

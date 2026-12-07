@@ -37,7 +37,6 @@ public struct FavoritesFeature {
         public var offlinePinnedFavoriteIDs: Set<Favorite.ID> = []
         var offlineRemoval: OfflineRemovalRequest?
 
-        /// What the selection bar's Available Offline button does right now.
         var selectedOfflineAction: OfflineBulkAction? {
             OfflineBulkAction.resolve(
                 selectedIDs: favorites.filter { selectedFavoriteIDs.contains($0.id) }.map(\.id),
@@ -137,7 +136,6 @@ public struct FavoritesFeature {
             isSearching && searchPhase == .loading
         }
 
-        /// A name filter left none of the favorites.
         public var hasNoMatchingFavorites: Bool {
             isSearchTermTooShort && displayedFavorites.isEmpty
         }
@@ -194,10 +192,8 @@ public struct FavoritesFeature {
         case offlineFavoritesResolved(cached: [Favorite]?, fetchedAt: Date?, error: FilesClientError)
         /// The saved list read off the main actor to paint a first load.
         case cachedFavoritesPainted([Favorite])
-        /// Recompute which favorites are available offline (a pinned root, or under one).
         case computeOfflineAvailability
         case offlineAvailabilityComputed(all: Set<Favorite.ID>, pinned: Set<Favorite.ID>)
-        /// Pins the favorite's folder for offline use, or unpins it when the user pinned it.
         case offlineToggleTapped(Favorite)
         /// Pins the selected favorites' folders, or, when they all are offline, asks to unpin them.
         case bulkOfflineTapped
@@ -218,7 +214,6 @@ public struct FavoritesFeature {
         /// The results changed, or what is kept offline did: find which results are on the device.
         case computeSearchOnDevice
         case searchOnDeviceComputed(Set<String>)
-        /// "View in Shared" after creating a link from a search result's preview.
         case viewSharesFromPreviewTapped
         case searchResultTapped(SearchResultItem)
         /// A search result's Show in Enclosing Folder: pushes the folder it lives in, keeping the
@@ -228,7 +223,6 @@ public struct FavoritesFeature {
         case selectModeToggled
         case preferenceToggled(UserPreferenceKey, Bool)
         case itemSelectionToggled(Favorite.ID)
-        /// A finger slide across the list in select mode picked this selection.
         case selectionSwept(Set<Favorite.ID>)
         case selectAllTapped
         case deselectAllTapped
@@ -262,7 +256,6 @@ public struct FavoritesFeature {
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
-            /// "Open Trash" on the toast after a delete in a folder opened here.
             case openTrashTapped
             case favoritesChanged
             case openDownloadsTapped
@@ -282,7 +275,6 @@ public struct FavoritesFeature {
     @Dependency(\.continuousClock) var clock
     @Dependency(\.date) var date
 
-    /// Cache namespace for this tab's saved offline copy.
     static let cacheNamespace = "favorites"
 
     enum CancelID: Hashable { case reorder, load, remove(Favorite.ID), search, offlineAvailability,

@@ -36,7 +36,6 @@ struct MainTabBarLabel: View {
 }
 
 extension MainTabBarLabel {
-    /// The item for `tab`, filled while it is the selected one.
     init(tab: MainTabFeature.Tab, isSelected: Bool, shouldShowTitle: Bool) {
         self.init(
             shouldShowTitle: shouldShowTitle,

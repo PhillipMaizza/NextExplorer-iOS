@@ -42,7 +42,6 @@ struct FileGalleryActions {
     var onMove: ((FileItem) -> Void)?
     /// Stages the file for pasting in another folder, as the list's Copy does.
     var onCopy: ((FileItem) -> Void)?
-    /// Hands a text file to the editor.
     var onEdit: ((FileItem) -> Void)?
 }
 
@@ -57,7 +56,6 @@ struct FileGalleryView: View {
     let store: StoreOf<BrowseFeature>
     let onDismiss: () -> Void
     private let actions: FileGalleryActions
-    /// What the preview fetched for the file it opened on.
     private let preload: GalleryPreload
     /// Reports the page currently on screen as the user swipes, so the caller can keep the
     /// `.zoom` transition source (and the underlying list's scroll position) on the file the
@@ -290,7 +288,6 @@ struct FileGalleryView: View {
         #endif
     }
 
-    /// The bars' space at the top and bottom of the window.
     private var barInsets: EdgeInsets {
         let window = PlatformScreen.bounds
         guard !safeFrame.isEmpty, !window.isEmpty else { return EdgeInsets() }
@@ -309,7 +306,6 @@ struct FileGalleryView: View {
         store.send(.gallery(.controlsToggled), animation: DSMotion.galleryFade)
     }
 
-    /// Whether page `index` is close enough to the current selection to keep its content.
     private func isNear(_ index: Int) -> Bool {
         guard let selected = pages.firstIndex(where: { $0.id == selection }) else { return false }
         return abs(index - selected) <= Constants.retainWindow

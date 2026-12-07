@@ -18,7 +18,6 @@ public struct EditShareFeature {
         case custom
     }
 
-    /// A form problem shown beside the field it belongs to.
     public enum FieldError: Equatable, Sendable {
         case pastExpiration
         case passwordRequired

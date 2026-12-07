@@ -42,7 +42,6 @@ extension View {
         modifier(DragToSelectModifier(isEnabled: isEnabled, selection: selection, order: order, onChange: onChange))
     }
 
-    /// Marks one item of a `dragToSelect` list or grid, so a slide can find it.
     func dragSelectable(id: String) -> some View {
         modifier(DragSelectableModifier(id: id))
     }

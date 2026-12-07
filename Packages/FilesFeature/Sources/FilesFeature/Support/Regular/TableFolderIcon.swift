@@ -1,7 +1,6 @@
 import DesignSystem
 import SwiftUI
 
-/// A tinted symbol sized for a table row's leading icon.
 struct TableFolderIcon: View {
     let image: Image
     let tint: Color

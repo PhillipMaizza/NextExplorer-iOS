@@ -20,12 +20,10 @@ public extension SharedFeature {
         case people(Set<String>)
     }
 
-    /// One circle in the people row.
     struct FilterOption: Equatable, Identifiable, Sendable {
         public let filter: Filter
         /// The person's display name; empty for All and Anyone.
         public let name: String
-        /// Items this option keeps.
         public let count: Int
         /// A person no share reaches together with the people already picked; tapping them
         /// starts a new pick instead of joining it.
@@ -36,7 +34,6 @@ public extension SharedFeature {
         }
     }
 
-    /// A recipient or sharer drawn as an avatar.
     struct Person: Equatable, Identifiable, Sendable {
         public let id: String
         public let name: String
@@ -69,7 +66,6 @@ public extension SharedFeature {
         public let location: String?
         public let shares: [Share]
         public let badges: [ShareBadge]
-        /// Every share on it has expired.
         public let isExpired: Bool
 
         init(
@@ -113,12 +109,10 @@ public extension SharedFeature {
 }
 
 public extension SharedFeature.Item {
-    /// Downloads across every share on it.
     var downloadCount: Int {
         shares.reduce(0) { $0 + $1.downloadCount }
     }
 
-    /// The latest open across every share on it.
     var lastOpenedAt: Date? {
         shares.compactMap(\.lastAccessedAt).max()
     }

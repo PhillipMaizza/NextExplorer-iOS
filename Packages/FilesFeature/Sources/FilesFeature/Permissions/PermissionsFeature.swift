@@ -38,7 +38,6 @@ public struct PermissionsFeature {
             self.item = item
         }
 
-        /// The grid as the 3 digit octal string `chmod` wants.
         public var octalString: String {
             FilePermissions.octalString(from: grid)
         }

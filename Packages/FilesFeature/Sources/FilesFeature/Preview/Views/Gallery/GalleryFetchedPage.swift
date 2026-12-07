@@ -4,7 +4,6 @@ import FolderPickerFeature
 import Localization
 import SwiftUI
 
-/// A gallery page's fetch as one value: loading, the fetched value, or the reason it failed.
 enum GalleryLoadPhase<Value: Equatable>: Equatable {
     case loading
     case loaded(Value)

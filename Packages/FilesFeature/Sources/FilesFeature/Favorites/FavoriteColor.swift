@@ -38,7 +38,6 @@ enum FavoriteColor {
         return Color(hexString: hex)
     }
 
-    /// Whether `stored` refers to the same swatch as `hex` (case insensitive, both optional).
     static func matches(_ stored: String?, _ hex: String?) -> Bool {
         switch (stored?.lowercased(), hex?.lowercased()) {
         case (nil, nil): true

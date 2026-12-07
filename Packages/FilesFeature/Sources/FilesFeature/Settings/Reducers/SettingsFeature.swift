@@ -74,9 +74,7 @@ public struct SettingsFeature {
         @Presents public var offlineManage: OfflineManageFeature.State?
         @Presents public var tipJar: TipJarFeature.State?
         @Presents public var clientCertificate: ClientCertificateFeature.State?
-        /// The client certificate presented to this account's server, shown on its Settings row.
         public var clientCertificateStatus: ClientCertificateFeature.Status = .loading
-        /// Where files shared from other apps go for this account.
         public var uploadDefaults: UploadDefaultsFeature.State
         /// One shot signal: set when a tip completes so the view can raise the thank you toast,
         /// cleared by `tipToastShown`.

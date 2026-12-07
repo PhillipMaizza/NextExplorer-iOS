@@ -40,14 +40,12 @@ enum FavoriteIcon {
         return token
     }
 
-    /// `true` when the stored token asks for the filled (solid) weight.
     static func isFilled(_ token: String?) -> Bool {
         guard let token = token?.trimmed,
               let colon = token.firstIndex(of: ":") else { return false }
         return token[..<colon].lowercased() == "solid"
     }
 
-    /// The token to persist for a bare name + weight.
     static func token(name: String, filled: Bool) -> String {
         "\(filled ? "solid" : "outline"):\(name)"
     }

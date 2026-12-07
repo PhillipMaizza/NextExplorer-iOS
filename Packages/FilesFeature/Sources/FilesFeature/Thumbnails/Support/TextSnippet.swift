@@ -2,7 +2,6 @@ import ComposableArchitecture
 import CoreModels
 import Foundation
 
-/// The first lines of a text or code file, shaped for a thumbnail the size of a file icon.
 enum TextSnippet {
     private enum Constants {
         /// How much of the file is looked at; a thumbnail shows a few lines, so the rest is never read.

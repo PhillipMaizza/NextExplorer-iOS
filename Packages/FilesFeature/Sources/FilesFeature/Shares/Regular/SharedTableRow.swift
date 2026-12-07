@@ -52,8 +52,6 @@ struct SharedTableRow: Identifiable {
         child.map { [$0] } ?? item.shares
     }
 
-    // The sort keys, one per column.
-
     var name: String {
         item.title
     }

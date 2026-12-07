@@ -1,4 +1,3 @@
-/// Literals shared by several FilesFeature test files, defined once.
 enum FilesFeatureTestValue {
     static let bundleName = "bundle.zip"
     static let documentsReports = "Documents/Reports"

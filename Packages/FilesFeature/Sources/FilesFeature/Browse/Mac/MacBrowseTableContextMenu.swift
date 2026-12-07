@@ -190,7 +190,6 @@
 
     @MainActor
     extension BrowseKeyboardActions {
-        /// The Edit and File menu actions for the table's selection in `store`.
         init(store: StoreOf<BrowseFeature>, shouldKeepClipboard: Bool, open: @escaping (FileItem) -> Void) {
             let canPaste = store.clipboard != nil && !store.directoryPath.isEmpty
             let selected = store.state.actions(for: store.selectedItems)

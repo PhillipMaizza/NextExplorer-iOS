@@ -219,7 +219,6 @@
         }
     }
 
-    /// An edit store for a share over the mock services, for the edit pages' previews.
     @MainActor
     func editSharePreviewStore(
         _ share: Share,
@@ -232,7 +231,6 @@
         }
     }
 
-    /// The edit page over the mock services, opened inside a navigation stack like the sheet does.
     @MainActor
     private func editSharePreview(
         _ share: Share,

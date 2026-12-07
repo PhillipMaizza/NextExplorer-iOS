@@ -87,7 +87,6 @@ public struct SharedFeature {
         @Presents public var editSheet: EditShareFeature.State?
         public var editPopover: EditPopover?
         public var customShareID: Share.ID?
-        /// The item sheet opened from a row; Edit and Delete stack on top of it.
         public var detail: Detail?
         public var searchQuery = ""
         /// The people row's pick per segment; absent means `.all`.
@@ -113,7 +112,6 @@ public struct SharedFeature {
             cacheScope = cacheScopeSource.current()
         }
 
-        /// The current segment's load state.
         public var phase: DataPhase {
             phase(for: segment)
         }

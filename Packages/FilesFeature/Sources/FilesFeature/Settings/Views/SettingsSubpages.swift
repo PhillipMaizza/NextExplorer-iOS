@@ -193,7 +193,6 @@ struct SettingsMenuSection<Footer: View>: View {
     }
 }
 
-/// One section page: the grouped list, the gradient, and the page title.
 struct SettingsSubpage<Content: View>: View {
     let title: String
     @ViewBuilder let content: Content

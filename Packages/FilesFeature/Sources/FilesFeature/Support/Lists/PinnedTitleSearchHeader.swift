@@ -180,8 +180,6 @@ struct PinnedTitleSearchHeader<Accessory: View>: View {
                 .textInputAutocapitalization(.never)
                 .submitLabel(.search)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Search.field)
-            // Trailing clear (x) button appears whenever there's text. The type filter now lives
-            // in chips below the field (Browse search), so it no longer contends for this slot.
             if !searchText.isEmpty {
                 Button {
                     searchText = ""
@@ -230,7 +228,6 @@ extension PinnedTitleSearchHeader where Accessory == EmptyView {
     }
 }
 
-/// Focuses the visible screen's search field; published by `PinnedTitleSearchHeader`.
 public struct FocusSearchAction {
     let perform: () -> Void
 

@@ -36,7 +36,6 @@ struct OfflineTabView: FileListModeView {
 
     @State var previewedDownload: LocalDownload?
     @State var isSortSheetPresented = false
-    /// Native `.zoom` open + swipe to dismiss morph between a kept file or download and its preview.
     @Namespace var previewTransition
     @State var sourceVisibility = PreviewSourceVisibility()
     @Environment(\.isRegularLayout) var isRegularLayout
@@ -51,7 +50,6 @@ struct OfflineTabView: FileListModeView {
         )
     }
 
-    /// In select mode a pinned item is picked; otherwise a folder opens in place and a file in a preview.
     func pinnedTapped(_ root: OfflinePinnedRoot) {
         store.send(store.isSelecting ? .pinnedSelectionToggled(path: root.path) : .pinnedItemTapped(root))
     }

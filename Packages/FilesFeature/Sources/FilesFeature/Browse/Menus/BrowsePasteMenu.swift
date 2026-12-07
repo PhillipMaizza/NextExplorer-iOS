@@ -29,7 +29,6 @@ struct BrowsePasteMenu: View {
         }
     }
 
-    /// Whether the current folder is a legitimate paste target for the staged clipboard.
     static func canPaste(_ store: StoreOf<BrowseFeature>) -> Bool {
         store.state.canPaste(into: store.directoryPath)
     }

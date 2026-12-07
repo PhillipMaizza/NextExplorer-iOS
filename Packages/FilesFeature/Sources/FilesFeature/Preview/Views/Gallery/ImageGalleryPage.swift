@@ -198,7 +198,6 @@ struct ImageGalleryPage: View {
                         .accessibilityLabel(item.name)
                 }
                 .transition(.opacity)
-                // Settle from a slight scale to 1 the moment the final image lands.
                 .scaleEffect(phase.isFinal ? 1 : Constants.settleFromScale)
                 .animation(DSMotion.galleryFade, value: phase.isFinal)
             case let .failed(message):

@@ -112,7 +112,6 @@ private struct SharedPushedPage: View {
     }
 }
 
-/// A single mock share, for previews outside the Shared tab.
 extension Share {
     static func previewCard(
         isDirectory: Bool = false,
@@ -131,10 +130,8 @@ extension Share {
     }
 }
 
-/// The server every Shared preview pretends to talk to.
 let sharedPreviewServerURL = SampleServer.cloudURL
 
-/// Shared state over the mock lists, loaded, with names resolved, for previews.
 @MainActor
 func sharedPreviewState(mutate: (inout SharedFeature.State) -> Void = { _ in }) -> SharedFeature.State {
     var state = SharedFeature.State(serverURL: sharedPreviewServerURL)
@@ -160,7 +157,6 @@ func sharedPreviewStore(mutate: (inout SharedFeature.State) -> Void = { _ in }) 
     }
 }
 
-/// A Shared store over the mock lists, opened on one item's sheet, for the sheet's previews.
 @MainActor
 func sharedDetailPreview(
     _ segment: SharedFeature.Segment,

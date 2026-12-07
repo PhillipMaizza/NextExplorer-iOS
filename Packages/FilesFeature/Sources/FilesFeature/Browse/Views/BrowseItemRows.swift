@@ -21,7 +21,6 @@ import SwiftUI
     }
 #endif
 
-/// The tiles of a folder in grid mode.
 struct BrowseGridCells<Menu: View>: View {
     let store: StoreOf<BrowseFeature>
     let items: IdentifiedArrayOf<FileItem>

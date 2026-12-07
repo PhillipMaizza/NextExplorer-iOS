@@ -160,7 +160,6 @@ struct FavoritesSearchTests: FavoritesTestSupport {
             $0.searchPhase = .loaded
         }
 
-        // One backend search per favorite.
         #expect(searchedPaths.value == [Constants.bills, TestFolder.photos])
     }
 

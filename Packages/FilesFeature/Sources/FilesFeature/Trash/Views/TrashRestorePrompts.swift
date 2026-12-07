@@ -83,7 +83,6 @@ struct TrashRestorePrompts: ViewModifier {
     }
 }
 
-/// A text file from the trash, read only.
 struct TrashTextSheet: View {
     let state: TrashTextPreview.State
     let onClose: () -> Void

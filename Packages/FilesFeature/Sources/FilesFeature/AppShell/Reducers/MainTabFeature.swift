@@ -48,7 +48,6 @@ public struct MainTabFeature {
         /// The offline download engine, a session lifetime sibling so its long running download
         /// effect survives the user leaving the Settings screen that started it.
         public var offline: OfflineDownloadsFeature.State
-        /// What the Offline tab lists: every pinned file and folder with its size.
         public var offlineManage = OfflineManageFeature.State()
         /// Shared offline progress, reset when a fresh session mounts so a previous account's
         /// finished run never lingers on the new account's Settings screen.
@@ -58,7 +57,6 @@ public struct MainTabFeature {
         public var hasUnseenOfflineFiles = false
         @Shared(.inMemory(SharedFileInbox.sharedKey)) public var sharedFileInbox: [URL] = []
         public var uploadToast: UploadToast?
-        /// The "saved to Downloads" confirmation once the download queue drains.
         public var downloadToast: String?
         public var signedOutNotice: String?
         @Shared(.inMemory(LaunchFolder.sharedKey)) public var launchFolder: String?
@@ -143,7 +141,6 @@ public struct MainTabFeature {
         case goToFolderPrompted
         case goToFolderDismissed
         case goToFolderRequested(String)
-        /// Mac ⌘K: opens the search panel, or closes it.
         case spotlightToggled
         /// Opens the panel, or leaves it open; the toolbar icons send it so a repeated tap never closes it.
         case spotlightOpened
@@ -185,7 +182,6 @@ public struct MainTabFeature {
 
         public enum Delegate: Equatable, Sendable {
             case signOutButtonTapped
-            /// Multiserver account switcher (Settings): activate, remove, or add another account.
             case switchAccount(String)
             case removeAccount(String)
             case addAccountRequested(on: URL?)
