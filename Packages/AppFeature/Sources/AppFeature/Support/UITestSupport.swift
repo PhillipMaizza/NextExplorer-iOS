@@ -48,11 +48,9 @@
         public static let legacyDownloadsKey = UITestLaunchKey.legacyDownloads.rawValue
         public static let searchOfflineKey = UITestLaunchKey.searchOffline.rawValue
         public static let offlineLaunchKey = UITestLaunchKey.offlineLaunch.rawValue
-        /// The file the offline launch finds pinned.
         static let pinnedFileName = UITestFixture.File.notes.name
         public static let legacyDownloadName = "legacy-report.pdf"
 
-        /// Whether this launch runs under XCUITest with animations off.
         public static let shouldDisableAnimations: Bool = {
             let environment = ProcessInfo.processInfo.environment
             return environment[mockFlag] == UITestLaunchKey.on && environment[disableAnimationsFlag] == UITestLaunchKey
@@ -209,9 +207,7 @@
         /// Signing in as this name is refused as wrong credentials, so a UI test can drive the
         /// failure path.
         static let rejectedIdentifier = UITestFixture.Credential.rejectedUser.rawValue
-        /// The authenticator code the mocked `loginTOTP` accepts.
         static let validCode = UITestFixture.Credential.validCode.rawValue
-        /// The recovery code the mocked `loginTOTP` accepts.
         static let validRecoveryCode = UITestFixture.Credential.recoveryCode.rawValue
         public static let user = User(
             id: UITestFixture.SignedInAccount.id.rawValue,
@@ -351,14 +347,12 @@
 
         /// The message every injected network failure carries.
         static let injectedFailure = "UITest injected failure"
-        /// How long the mocked trash keeps an item.
         static let trashRetentionDays = 30
 
         static let fullAccess = FileAccess(
             canRead: true, canWrite: true, canUpload: true, canDelete: true, canShare: true, canDownload: true
         )
 
-        /// The root listing a launch without a server shows from its cache.
         static var rootItems: [FileItem] {
             MockBrowseTree.seed(now: Date())[""] ?? []
         }

@@ -24,7 +24,6 @@ public struct AppFeature {
     @ObservableState
     public struct State: Equatable {
         public var destination: Destination.State
-        /// Login sheet for adding another server while already signed in (multi-server).
         @Presents public var addAccount: LoginFormFeature.State?
         @Presents public var tipJar: TipJarFeature.State?
         /// An account the add account sheet just signed in, adopted once the sheet has fully
@@ -106,9 +105,7 @@ public struct AppFeature {
         case addAccountSheetDismissed
         case tipJarRequested
         case tipJar(PresentationAction<TipJarFeature.Action>)
-        /// Files opened in the app from another app's share sheet.
         case incomingFiles([URL])
-        /// The user tapped an "upload finished" notification: open the folder the files went to.
         case uploadNotificationTapped(UploadNotificationTaps.Tap)
         case appLeft
         case appReturned

@@ -6,7 +6,6 @@ import FilesClient
 import Foundation
 
 extension AppFeature.State {
-    /// A signed in session for previews of the windows and sheets the app shell hosts.
     static var previewSignedIn: Self {
         var state = Self()
         state.destination = .authenticated(AuthenticatedFeature.State(

@@ -6,7 +6,6 @@ import Foundation
 public enum UploadNotificationTaps {
     public struct Tap: Equatable, Sendable {
         public let accountID: String
-        /// The folder the files went to.
         public let folder: String
 
         public init(accountID: String, folder: String) {

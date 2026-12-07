@@ -217,7 +217,6 @@
 
         // MARK: Called with the lock held
 
-        /// Everything listed below `scope`, in a stable order.
         func items(under scope: String) -> [FileItem] {
             folders
                 .filter { path, _ in scope.isEmpty || path == scope || path.hasPrefix("\(scope)/") }

@@ -185,7 +185,6 @@
         }
     }
 
-    /// One listed item before it knows its folder and the launch time.
     struct Entry {
         let name: String
         let size: Int64
@@ -207,7 +206,6 @@
             generated(file.name, size, age: age, thumbnail: thumbnail)
         }
 
-        /// A file from a numbered series.
         static func generated(_ name: String, _ size: Int64, age: TimeInterval?, thumbnail: Bool = false) -> Entry {
             Entry(name: name, size: size, age: age, isFolder: false, hasThumbnail: thumbnail)
         }

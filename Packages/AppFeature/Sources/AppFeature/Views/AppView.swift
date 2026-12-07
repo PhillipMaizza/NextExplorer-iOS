@@ -135,7 +135,6 @@ public struct AppView: View {
             .task {
                 await TipTransactionObserver.run()
             }
-            // Tapping an "upload finished" notification opens the folder the files went to.
             .task {
                 for await tap in UploadNotificationTaps.taps {
                     store.send(.uploadNotificationTapped(tap))

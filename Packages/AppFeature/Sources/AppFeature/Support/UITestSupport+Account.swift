@@ -5,7 +5,6 @@
     import NetworkClient
 
     extension UITestSupport {
-        /// The account password the mocked two factor and token routes accept.
         static let accountPassword = UITestFixture.Credential.password.rawValue
         /// The message the mocked routes answer a wrong code or password with, as the server does.
         static let wrongCodeMessage = "Invalid code"
