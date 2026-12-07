@@ -8,6 +8,7 @@ import Localization
 import NetworkClient
 
 enum LoginFormConstants {
+    static let pageSettleDelay: Duration = .seconds(0.4)
     /// A real homelab call can resolve near instantly on a warm connection: hold the
     /// spinner up briefly so the loading animation is actually visible.
     static let minimumSpinnerDuration: Duration = .seconds(0.25)

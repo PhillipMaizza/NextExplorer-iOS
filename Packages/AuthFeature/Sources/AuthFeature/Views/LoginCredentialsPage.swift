@@ -21,10 +21,6 @@ private enum Constants {
         static let topPadding: CGFloat = .space32
         static let bottomPadding: CGFloat = .space24
     #endif
-    /// Focusing the identifier the instant the page appears races its slide in: the field takes
-    /// focus before its frame settles, and a keyboard AutoFill made then silently fails.
-    /// Waiting out the page transition avoids that.
-    static let identifierAutoFocusDelay: Duration = .seconds(0.4)
 }
 
 /// The sign in form's second page: the server's name with a way back, then email and password,
@@ -56,7 +52,7 @@ struct LoginCredentialsPage: View {
         }
         .task {
             guard locked != nil, isLocalEnabled else { return }
-            try? await DSMotion.waitForStep(Constants.identifierAutoFocusDelay)
+            try? await DSMotion.waitForStep(LoginFormConstants.pageSettleDelay)
             guard !Task.isCancelled else { return }
             focusedField = .password
         }
@@ -237,7 +233,7 @@ struct LoginCredentialsPage: View {
             .submitLabel(.next)
             .onSubmit { focusedField = .password }
             .task {
-                try? await DSMotion.waitForStep(Constants.identifierAutoFocusDelay)
+                try? await DSMotion.waitForStep(LoginFormConstants.pageSettleDelay)
                 guard !Task.isCancelled else { return }
                 focusedField = store.identifier.isEmpty ? .identifier : .password
             }

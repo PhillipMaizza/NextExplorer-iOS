@@ -18,7 +18,6 @@ struct LoginSecondFactorPage: View {
     @FocusState private var isCodeFocused: Bool
 
     private enum Constants {
-        static let autoFocusDelay: Duration = .seconds(0.4)
         static let recoveryCodePlaceholder = "XXXXX-XXXXX"
         #if os(macOS)
             static let spacing: CGFloat = .space24
@@ -64,7 +63,7 @@ struct LoginSecondFactorPage: View {
         }
         .task(id: store.codeMode) {
             isCodeFocused = false
-            try? await DSMotion.waitForStep(Constants.autoFocusDelay)
+            try? await DSMotion.waitForStep(LoginFormConstants.pageSettleDelay)
             guard !Task.isCancelled else { return }
             isCodeFocused = true
         }

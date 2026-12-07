@@ -6,9 +6,6 @@ import DesignSystem
 import SwiftUI
 
 private enum Constants {
-    /// How long after a failed Test Connection (once the button has morphed into the red X
-    /// and the field has shaken) the error text waits before fading in.
-    static let errorRevealDelay: Duration = .seconds(0.4)
     /// How long the email and password fields stay red bordered after a login failure.
     static let invalidFieldsDuration: Duration = .seconds(2)
 }
@@ -107,7 +104,7 @@ public struct LoginFormView: View {
                 }
                 return
             }
-            try? await DSMotion.waitForStep(Constants.errorRevealDelay)
+            try? await DSMotion.waitForStep(LoginFormConstants.pageSettleDelay)
             guard !Task.isCancelled else { return }
             withAnimation(DSMotion.contentReveal) {
                 displayedErrorMessage = message
