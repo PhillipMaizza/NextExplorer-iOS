@@ -215,7 +215,7 @@ public extension AlertDialog where Accessory == EmptyView {
             onCancel: {},
             accessory: {
                 VStack(alignment: .leading, spacing: .space4) {
-                    RegularSecureField("Archive password", text: .constant("secret"), isInvalid: true)
+                    DSSecureField("Archive password", text: .constant("secret"), isInvalid: true)
                     Text("Incorrect password, or the archive is damaged.")
                         .type(.caption(.regular), style: .error)
                 }

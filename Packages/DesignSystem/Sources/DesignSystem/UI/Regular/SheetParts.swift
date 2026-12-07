@@ -227,7 +227,7 @@ public extension ToggleOption where Detail == EmptyView {
 #Preview("Labeled field") {
     VStack(alignment: .leading, spacing: .space16) {
         DialogField("Label") {
-            RegularTextField("Label", text: .constant("Website"))
+            DSTextField("Label", text: .constant("Website"))
         }
         DialogField("Access Mode", hint: "People can open and download.") {
             SegmentedPicker(

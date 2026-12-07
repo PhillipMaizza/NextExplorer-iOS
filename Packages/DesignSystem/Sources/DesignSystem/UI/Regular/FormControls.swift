@@ -7,32 +7,6 @@ private enum Constants {
     static let shape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
 }
 
-public struct RegularTextField: View {
-    private let title: String
-    @Binding private var text: String
-    private let prompt: String?
-    private let isInvalid: Bool
-    @FocusState private var isFocused: Bool
-    @Environment(\.fieldSize) private var fieldSize
-
-    public init(_ title: String, text: Binding<String>, prompt: String? = nil, isInvalid: Bool = false) {
-        self.title = title
-        _text = text
-        self.prompt = prompt
-        self.isInvalid = isInvalid
-    }
-
-    public var body: some View {
-        TextField(title, text: $text, prompt: prompt.map { Text($0).foregroundStyle(Color.macChromeSecondary) })
-            .textFieldStyle(.plain)
-            .labelsHidden()
-            .type(.body2(.regular))
-            .focused($isFocused)
-            .padding(.horizontal, .space12)
-            .macFieldChrome(isFocused: isFocused, isInvalid: isInvalid, size: fieldSize)
-    }
-}
-
 public enum FieldSize: Sendable {
     case regular
     case compact
@@ -55,6 +29,14 @@ public enum FieldSize: Sendable {
         }
     }
 
+    static var platform: FieldSize {
+        #if os(iOS)
+            UIDevice.current.userInterfaceIdiom == .phone ? .touch : .regular
+        #else
+            .regular
+        #endif
+    }
+
     static var stackedDialog: FieldSize {
         #if os(iOS)
             .touch
@@ -65,7 +47,7 @@ public enum FieldSize: Sendable {
 }
 
 public extension EnvironmentValues {
-    @Entry var fieldSize = FieldSize.regular
+    @Entry var fieldSize = FieldSize.platform
 }
 
 public extension View {
@@ -253,7 +235,7 @@ private struct PopupLabel: View {
 
 #Preview("Field and popup") {
     HStack(spacing: .space8) {
-        RegularTextField("Search", text: .constant(""), prompt: "A name or a path")
+        DSTextField("Search", text: .constant(""), prompt: "A name or a path")
             .previewCanvasWidth(.control)
         DSPopup("Kind", valueLabel: "Any kind", selection: .constant(0)) {
             Text(verbatim: "Any kind").tag(0)

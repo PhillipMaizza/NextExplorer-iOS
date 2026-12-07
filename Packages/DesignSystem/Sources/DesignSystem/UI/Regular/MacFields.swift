@@ -4,7 +4,7 @@
 import Localization
 import SwiftUI
 
-public struct RegularSecureField: View {
+public struct DSSecureField: View {
     private let title: String
     @Binding private var text: String
     private let prompt: Text?
@@ -126,13 +126,13 @@ public extension View {
         var body: some View {
             Form {
                 LabeledContent(L10n.Common.password) {
-                    RegularSecureField(L10n.Common.password, text: $empty)
+                    DSSecureField(L10n.Common.password, text: $empty)
                 }
                 LabeledContent(L10n.Common.password) {
-                    RegularSecureField(L10n.Common.password, text: $filled)
+                    DSSecureField(L10n.Common.password, text: $filled)
                 }
                 LabeledContent(L10n.Common.password) {
-                    RegularSecureField(L10n.Common.password, text: $filled).disabled(true)
+                    DSSecureField(L10n.Common.password, text: $filled).disabled(true)
                 }
             }
             .formStyle(.columns)

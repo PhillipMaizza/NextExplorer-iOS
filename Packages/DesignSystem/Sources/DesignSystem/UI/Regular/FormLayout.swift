@@ -256,7 +256,7 @@ public struct ControlNote: View {
 #Preview("Sheet rows") {
     Form {
         FormSheetRow("Name") {
-            RegularTextField("Name", text: .constant(""), prompt: "A name")
+            DSTextField("Name", text: .constant(""), prompt: "A name")
             ControlNote("Shown to everyone with the link.")
         }
         FormSheetRow("Expiry") {
