@@ -79,14 +79,16 @@ struct LaunchFolderSettingsTests {
 
     @Test("A gone launch folder is forgotten with one notice")
     func goneFolderIsForgottenOnce() async {
-        let launchFolders = LaunchFolderClient.inMemory(["": TestPath.mediaPhotos])
-        let store = TestStore(
-            initialState: MainTabFeature.State(
+        let accountID = SessionCredentials.accountID(serverURL: SettingsTestSupport.serverURL, username: TestUser.jane)
+        let launchFolders = LaunchFolderClient.inMemory([accountID: TestPath.mediaPhotos])
+        let state = withDependencies { $0.cacheScope = CacheScopeSource(current: { accountID }) } operation: {
+            MainTabFeature.State(
                 serverURL: SettingsTestSupport.serverURL,
                 user: user,
                 launchFolder: TestPath.mediaPhotos
             )
-        ) {
+        }
+        let store = TestStore(initialState: state) {
             MainTabFeature()
         } withDependencies: {
             $0.launchFolders = launchFolders
@@ -97,6 +99,6 @@ struct LaunchFolderSettingsTests {
             $0.launchFolderNotice = L10n.Browse.launchFolderMissing(SampleName.photos)
         }
         await store.send(.browse(.delegate(.launchFolderMissing)))
-        #expect(launchFolders.load("") == nil)
+        #expect(launchFolders.load(accountID) == nil)
     }
 }
