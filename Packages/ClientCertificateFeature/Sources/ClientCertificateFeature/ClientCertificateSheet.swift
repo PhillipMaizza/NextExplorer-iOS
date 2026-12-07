@@ -81,7 +81,7 @@ public struct ClientCertificateSheet: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 if let failure = store.failure, store.pendingFile == nil || failure != .wrongPassword {
-                    DSErrorCard(failure.message)
+                    DSNote(failure.message, kind: .error)
                 }
 
                 DSFieldSection(L10n.ClientCertificate.serverLabel) {
