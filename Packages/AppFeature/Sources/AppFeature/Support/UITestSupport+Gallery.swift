@@ -18,19 +18,25 @@
         /// The `gallery` scenario's folder: one file per gallery page kind, named so they list in
         /// this order, and a subfolder the gallery skips but a move can target. Mirrors
         /// `GalleryUITests.Fixture` in the test target.
-        static let galleryItems: [FileItem] = galleryRows.map { name, size, kind in
-            FileItem(name: name, path: galleryFolderName, dateModified: Date(), size: size, kind: kind)
+        static let galleryItems: [FileItem] = galleryRows.map { row in
+            FileItem(name: row.name, path: galleryFolderName, dateModified: Date(), size: row.size, kind: row.kind)
         }
 
-        private static let galleryRows: [(name: String, size: Int64, kind: String)] = [
-            (SampleName.projects, 0, FileItem.directoryKind),
-            ("archive.zip", 4_096, "zip"),
-            (SampleName.clipMP4, 8_192, "mp4"),
-            ("installer.dmg", 16_384, "dmg"),
-            (SampleName.notesText, 1_024, "txt"),
-            (SampleName.reportPDF, 2_048, "pdf"),
-            ("sunset.jpg", 2_400_000, "jpg"),
-            (SampleName.vacationJPG, 2_400_000, "jpg"),
+        private struct GalleryRow {
+            let name: String
+            let size: Int64
+            let kind: String
+        }
+
+        private static let galleryRows = [
+            GalleryRow(name: SampleName.projects, size: 0, kind: FileItem.directoryKind),
+            GalleryRow(name: "archive.zip", size: 4_096, kind: "zip"),
+            GalleryRow(name: SampleName.clipMP4, size: 8_192, kind: "mp4"),
+            GalleryRow(name: "installer.dmg", size: 16_384, kind: "dmg"),
+            GalleryRow(name: SampleName.notesText, size: 1_024, kind: "txt"),
+            GalleryRow(name: SampleName.reportPDF, size: 2_048, kind: "pdf"),
+            GalleryRow(name: "sunset.jpg", size: 2_400_000, kind: "jpg"),
+            GalleryRow(name: SampleName.vacationJPG, size: 2_400_000, kind: "jpg"),
         ]
 
         /// What every text file reads back in the `gallery` scenario. Its first line is what a UI

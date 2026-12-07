@@ -32,31 +32,38 @@
                 case .versions:
                     client.fetchVersionedFiles = { _, _, _, _ in VersionedFilesPage() }
                 case .accessRules:
-                    // Cleared once, so a rule saved afterwards still loads back.
-                    let base = client.fetchSystemSettings
-                    let update = client.updateAccessRules
-                    let isCleared = LockIsolated(false)
-                    client.fetchSystemSettings = { serverURL in
-                        if !isCleared.value {
-                            _ = try await update(serverURL, [])
-                            isCleared.setValue(true)
-                        }
-                        return try await base(serverURL)
-                    }
+                    clearAccessRules(in: &client)
                 case .apiTokens:
-                    let base = client.fetchAPITokens
-                    let revoke = client.revokeAPIToken
-                    let isCleared = LockIsolated(false)
-                    client.fetchAPITokens = { serverURL in
-                        if !isCleared.value {
-                            for token in try await base(serverURL) {
-                                try await revoke(serverURL, token.id)
-                            }
-                            isCleared.setValue(true)
-                        }
-                        return try await base(serverURL)
-                    }
+                    clearAPITokens(in: &client)
                 }
+            }
+        }
+
+        private static func clearAccessRules(in client: inout FilesClient) {
+            let base = client.fetchSystemSettings
+            let update = client.updateAccessRules
+            let isCleared = LockIsolated(false)
+            client.fetchSystemSettings = { serverURL in
+                if !isCleared.value {
+                    _ = try await update(serverURL, [])
+                    isCleared.setValue(true)
+                }
+                return try await base(serverURL)
+            }
+        }
+
+        private static func clearAPITokens(in client: inout FilesClient) {
+            let base = client.fetchAPITokens
+            let revoke = client.revokeAPIToken
+            let isCleared = LockIsolated(false)
+            client.fetchAPITokens = { serverURL in
+                if !isCleared.value {
+                    for token in try await base(serverURL) {
+                        try await revoke(serverURL, token.id)
+                    }
+                    isCleared.setValue(true)
+                }
+                return try await base(serverURL)
             }
         }
 

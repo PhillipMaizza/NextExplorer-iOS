@@ -126,6 +126,14 @@
                 account.setTwoFactor(enabled: false)
             }
 
+            installAPITokenMocks(into: &client, account: account, wrongPassword: wrongPassword)
+        }
+
+        private static func installAPITokenMocks(
+            into client: inout FilesClient,
+            account: MockAccountStore,
+            wrongPassword: FilesClientError
+        ) {
             client.fetchAPITokens = { _ in account.currentTokens() }
             client.createAPIToken = { _, name, scope, expiresInDays, password in
                 guard password == accountPassword else { throw wrongPassword }

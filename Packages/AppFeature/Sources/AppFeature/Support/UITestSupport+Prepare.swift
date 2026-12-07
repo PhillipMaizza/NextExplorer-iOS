@@ -1,0 +1,76 @@
+#if DEBUG
+    import ComposableArchitecture
+    import CoreModels
+    import FilesClient
+    import Foundation
+    import SwiftUI
+    #if os(iOS)
+        import UIKit
+    #endif
+
+    public extension AppFeature {
+        static func prepareUITestDependencies(from environment: [String: String] = ProcessInfo.processInfo.environment)
+        {
+            guard environment[UITestSupport.mockFlag] == UITestLaunchKey.on else { return }
+            if let bundleID = Bundle.main.bundleIdentifier {
+                for key in (UserDefaults.standard.persistentDomain(forName: bundleID) ?? [:]).keys {
+                    UserDefaults.standard.removeObject(forKey: key)
+                }
+            }
+            if environment[UITestSupport.disableAnimationsFlag] == UITestLaunchKey.on {
+                #if os(iOS)
+                    MainActor.assumeIsolated {
+                        UIView.setAnimationsEnabled(false)
+                    }
+                #endif
+            }
+            let auth = UITestSupport.Auth(rawValue: environment[UITestSupport.authKey] ?? "") ?? .loggedOut
+            let scenario = UITestSupport.Scenario(rawValue: environment[UITestSupport.scenarioKey] ?? "") ?? .normal
+            let expiry = MockSessionExpiry()
+            prepareDependencies {
+                $0.authClient = UITestSupport.authClient(auth, expiry: expiry)
+                $0.filesClient = UITestSupport.filesClient(scenario, expiry: expiry)
+                UITestSupport.applyLaunchOverrides(environment, to: &$0.filesClient)
+                UITestSupport.installStores(environment, into: &$0)
+            }
+        }
+    }
+
+    extension UITestSupport {
+        static func applyLaunchOverrides(_ environment: [String: String], to client: inout FilesClient) {
+            empty(UITestArea.parse(environment[UITestLaunchKey.emptyAreas.rawValue]), in: &client)
+            fail(
+                UITestArea.parse(environment[UITestLaunchKey.failingAreas.rawValue]),
+                as: UITestFailure(rawValue: environment[UITestLaunchKey.failure.rawValue] ?? "") ?? .network,
+                in: &client
+            )
+            if environment[searchOfflineKey] == UITestLaunchKey.on {
+                client.search = { _, _, _, _ in throw FilesClientError.offline }
+            }
+        }
+
+        static func installStores(_ environment: [String: String], into dependencies: inout DependencyValues) {
+            dependencies.directoryCacheStore = .inMemory()
+            dependencies.jsonCacheStore = .inMemory()
+            dependencies.previewCacheStore = .testValue
+            dependencies.thumbnailCache = .testValue
+            dependencies.offlineFileStore = .inMemory()
+            if environment[legacyDownloadsKey] == UITestLaunchKey.on {
+                dependencies.localDownloadStore = legacyDownloadStore()
+            }
+            if environment[UITestLaunchKey.offlineSeed.rawValue] == UITestLaunchKey.on {
+                dependencies.offlineFileStore = seededOfflineStore()
+                dependencies.localDownloadStore = legacyDownloadStore()
+            }
+            if environment[offlineLaunchKey] == UITestLaunchKey.on {
+                startOffline(&dependencies)
+            }
+        }
+    }
+
+    public extension View {
+        func disablesAnimationsUnderUITest() -> some View {
+            transaction(UITestSupport.stripAnimations)
+        }
+    }
+#endif

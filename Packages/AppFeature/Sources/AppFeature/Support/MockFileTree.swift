@@ -11,7 +11,7 @@
     final class MockFileTree: @unchecked Sendable {
         static let archiveExtensions = [Constants.archiveExtension]
 
-        private enum Constants {
+        enum Constants {
             static let untitledFolder = "Untitled Folder"
             static let archiveKind = "zip"
             static let archiveExtension = "zip"
@@ -29,19 +29,19 @@
             var texts: [String: String] = [:]
         }
 
-        private let lock = NSLock()
+        let lock = NSLock()
         /// Each folder's children, by folder path ("" is the root).
-        private var folders: [String: [FileItem]]
+        var folders: [String: [FileItem]]
         /// The trash, newest first, as the server's trash keeps it.
-        private var trash: [Trashed] = []
-        private var nextTrashID = 0
+        var trash: [Trashed] = []
+        var nextTrashID = 0
 
         init(seed: [String: [FileItem]], trash: [Trashed] = []) {
             folders = seed
             self.trash = trash
         }
 
-        private func locked<T>(_ body: () -> T) -> T {
+        func locked<T>(_ body: () -> T) -> T {
             lock.lock()
             defer { lock.unlock() }
             return body()
@@ -116,140 +116,6 @@
                     return DeleteOutcome.Entry(path: item.id, status: .trashed)
                 }
                 return DeleteOutcome(items: entries)
-            }
-        }
-
-        func trashListing() -> TrashListing {
-            locked { TrashListing(
-                isEnabled: true,
-                retentionDays: UITestSupport.trashRetentionDays,
-                items: trash.map(\.item)
-            ) }
-        }
-
-        /// What a deleted folder held at `path` inside it ("" is its top), or nil when it is gone.
-        func trashEntries(_ itemID: TrashItem.ID, path: String) -> TrashFolderListing? {
-            locked {
-                guard let trashed = trash.first(where: { $0.item.id == itemID }) else { return nil }
-                let key = path.isEmpty ? trashed.original.id : "\(trashed.original.id)/\(path)"
-                let entries = (trashed.subtree[key] ?? []).map {
-                    TrashEntry(name: $0.name, isDirectory: $0.isDirectory, size: $0.size, modifiedAt: $0.dateModified)
-                }
-                return TrashFolderListing(item: trashed.item, path: path, entries: entries)
-            }
-        }
-
-        /// What a deleted text file reads, by its path inside the deleted item.
-        func trashText(_ itemID: TrashItem.ID, path: String) -> TrashText? {
-            locked {
-                guard let trashed = trash.first(where: { $0.item.id == itemID }),
-                      let content = trashed.texts[path]
-                else { return nil }
-                let name = path.split(separator: "/").last.map(String.init) ?? trashed.item.name
-                return TrashText(name: name, content: content)
-            }
-        }
-
-        /// Back where each came from, under a free name when its own is taken.
-        func restore(_ ids: [TrashItem.ID]) -> TrashActionResult {
-            locked {
-                TrashActionResult(items: ids.map { id in
-                    guard let index = trash.firstIndex(where: { $0.item.id == id }) else {
-                        return .init(key: id, status: .notFound)
-                    }
-                    let trashed = trash.remove(at: index)
-                    let parent = trashed.original.path
-                    let name = freeName(trashed.original.name, in: parent)
-                    let restored = Self.relocated(trashed.original, to: parent, named: name)
-                    folders[parent, default: []].append(restored)
-                    for (key, items) in trashed.subtree {
-                        let newKey = restored.id + key.dropFirst(trashed.original.id.count)
-                        folders[newKey] = items.map { Self.relocated($0, to: newKey, named: $0.name) }
-                    }
-                    return .init(
-                        key: id,
-                        status: .restored,
-                        name: trashed.original.name,
-                        restoredName: name,
-                        path: parent,
-                        isRenamed: name != trashed.original.name
-                    )
-                })
-            }
-        }
-
-        /// Single entries from inside a deleted folder, back at their own path. Folders above them
-        /// that are still deleted come back empty around them, so the restored entry has a home.
-        func restoreEntries(_ itemID: TrashItem.ID, paths: [String]) -> TrashActionResult {
-            locked {
-                guard let index = trash.firstIndex(where: { $0.item.id == itemID }) else {
-                    return TrashActionResult(items: paths.map { .init(key: $0, status: .notFound) })
-                }
-                var trashed = trash[index]
-                let entries = paths.map { path -> TrashActionResult.Entry in
-                    let full = "\(trashed.original.id)/\(path)"
-                    let parent = (full as NSString).deletingLastPathComponent
-                    guard let child = trashed.subtree[parent]?.first(where: { $0.id == full }) else {
-                        return .init(key: path, status: .notFound)
-                    }
-                    addMissingFolders(parent, dated: trashed.original.dateModified)
-                    let name = freeName(child.name, in: parent)
-                    let restored = Self.relocated(child, to: parent, named: name)
-                    folders[parent, default: []].append(restored)
-                    for (key, items) in trashed.subtree where key == full || key.hasPrefix("\(full)/") {
-                        let newKey = restored.id + key.dropFirst(full.count)
-                        folders[newKey] = items.map { Self.relocated($0, to: newKey, named: $0.name) }
-                        trashed.subtree[key] = nil
-                    }
-                    trashed.subtree[parent]?.removeAll { $0.id == full }
-                    return .init(
-                        key: path,
-                        status: .restored,
-                        name: child.name,
-                        restoredName: name,
-                        path: parent,
-                        isRenamed: name != child.name
-                    )
-                }
-                trash[index] = trashed
-                return TrashActionResult(items: entries)
-            }
-        }
-
-        private func addMissingFolders(_ path: String, dated date: Date) {
-            var parent = ""
-            for component in path.split(separator: "/").map(String.init) {
-                let id = parent.isEmpty ? component : "\(parent)/\(component)"
-                if !children(of: parent).contains(where: { $0.id == id }) {
-                    folders[parent, default: []].append(FileItem(
-                        name: component,
-                        path: parent,
-                        dateModified: date,
-                        size: 0,
-                        kind: FileItem.directoryKind
-                    ))
-                }
-                if folders[id] == nil {
-                    folders[id] = []
-                }
-                parent = id
-            }
-        }
-
-        func purge(_ ids: [TrashItem.ID]) -> TrashActionResult {
-            locked {
-                TrashActionResult(items: ids.map { id in
-                    let before = trash.count
-                    trash.removeAll { $0.item.id == id }
-                    return .init(key: id, status: trash.count < before ? .purged : .notFound)
-                })
-            }
-        }
-
-        func emptyTrash() -> TrashEmptySummary {
-            locked {
-                defer { trash = [] }
-                return TrashEmptySummary(purged: trash.count)
             }
         }
 
@@ -354,18 +220,18 @@
         // MARK: Called with the lock held
 
         /// Everything listed below `scope`, in a stable order.
-        private func items(under scope: String) -> [FileItem] {
+        func items(under scope: String) -> [FileItem] {
             folders
                 .filter { path, _ in scope.isEmpty || path == scope || path.hasPrefix("\(scope)/") }
                 .sorted { $0.key < $1.key }
                 .flatMap(\.value)
         }
 
-        private func children(of path: String) -> [FileItem] {
+        func children(of path: String) -> [FileItem] {
             folders[path] ?? []
         }
 
-        private func replaceChild(_ id: String, in path: String, with item: FileItem) {
+        func replaceChild(_ id: String, in path: String, with item: FileItem) {
             var listed = children(of: path)
             if let index = listed.firstIndex(where: { $0.id == id }) {
                 listed[index] = item
@@ -373,12 +239,12 @@
             folders[path] = listed
         }
 
-        private func removeChild(_ id: String, from path: String) {
+        func removeChild(_ id: String, from path: String) {
             folders[path] = children(of: path).filter { $0.id != id }
         }
 
         /// The folder at `old` and everything listed below it now live at `new`.
-        private func rekeySubtree(from old: String, to new: String) {
+        func rekeySubtree(from old: String, to new: String) {
             for (key, items) in subtree(of: old) {
                 folders[key] = nil
                 let newKey = new + key.dropFirst(old.count)
@@ -386,25 +252,25 @@
             }
         }
 
-        private func copySubtree(from old: String, to new: String) {
+        func copySubtree(from old: String, to new: String) {
             for (key, items) in subtree(of: old) {
                 let newKey = new + key.dropFirst(old.count)
                 folders[newKey] = items.map { Self.relocated($0, to: newKey, named: $0.name) }
             }
         }
 
-        private func dropSubtree(_ path: String) {
+        func dropSubtree(_ path: String) {
             for key in subtree(of: path).keys {
                 folders[key] = nil
             }
         }
 
-        private func subtree(of path: String) -> [String: [FileItem]] {
+        func subtree(of path: String) -> [String: [FileItem]] {
             folders.filter { $0.key == path || $0.key.hasPrefix(path + "/") }
         }
 
         /// `name`, or "name (2).ext", "name (3).ext"... when the folder already lists it.
-        private func freeName(_ name: String, in path: String) -> String {
+        func freeName(_ name: String, in path: String) -> String {
             let taken = Set(children(of: path).map(\.name))
             guard taken.contains(name) else { return name }
             let base = (name as NSString).deletingPathExtension
@@ -419,7 +285,7 @@
             }
         }
 
-        private static func relocated(_ item: FileItem, to path: String, named name: String) -> FileItem {
+        static func relocated(_ item: FileItem, to path: String, named name: String) -> FileItem {
             item.changing(name: name, path: path)
         }
     }
