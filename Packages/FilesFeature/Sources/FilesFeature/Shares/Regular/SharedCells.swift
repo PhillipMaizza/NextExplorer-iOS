@@ -4,7 +4,6 @@ import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let expiredOpacity: Double = .opacityDim
     static let audienceGlyphSize: CGFloat = .iconXSmall
     static let sharerAvatarSize: CGFloat = .size20
 }
@@ -42,7 +41,7 @@ struct SharedNameCell: View {
                     .truncationMode(.middle)
             }
         }
-        .opacity(isExpired ? Metrics.expiredOpacity : 1)
+        .dimmedWhenExpired(isExpired)
     }
 
     @ViewBuilder

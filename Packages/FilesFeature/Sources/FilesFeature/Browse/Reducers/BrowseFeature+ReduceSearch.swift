@@ -96,7 +96,7 @@ extension BrowseFeature {
         case let .searchVolumesResponse(.success(page), _):
             state.volumeSearch.phase = .loaded
             state.volumeSearch.results = Array(
-                IdentifiedArray(page.items, id: \.id, uniquingIDsWith: { first, _ in first })
+                IdentifiedArrayOf.firstWins(page.items)
             )
             state.volumeSearch.shortfall = SearchShortfall(page)
             return .none
@@ -189,7 +189,7 @@ extension BrowseFeature {
             state.searchPhase = .loaded
             state.elsewherePhase = .idle
             state.elsewhereResults = []
-            state.searchResults = IdentifiedArray(page.items, id: \.id, uniquingIDsWith: { first, _ in first })
+            state.searchResults = IdentifiedArrayOf.firstWins(page.items)
             state.searchAnsweredTerm = term
             state.searchShortfall = SearchShortfall(page)
             // Drop any selected category the new results no longer contain, so the filter

@@ -6,7 +6,6 @@ import SwiftUI
 private enum Constants {
     static let iconSize: CGFloat = .size64
     static let folderGlyphSize: CGFloat = .superIcon
-    static let expiredOpacity: Double = .opacityHalf
 }
 
 /// The top of the item sheet: the item's icon, a title and one line under it, centered. Sits in
@@ -30,7 +29,7 @@ struct SharedDetailHero: View {
                 folderGlyphSize: Constants.folderGlyphSize
             )
             .frame(width: Constants.iconSize, height: Constants.iconSize)
-            .opacity(isExpired ? Constants.expiredOpacity : 1)
+            .dimmedWhenExpired(isExpired)
             .accessibilityHidden(true)
 
             Text(title)

@@ -99,9 +99,7 @@ public struct FavoritesFeature {
                 scope: cacheScope,
                 as: [Favorite].self
             ) {
-                favorites = IdentifiedArray(
-                    cached.value.sorted { $0.position < $1.position }, id: \.id, uniquingIDsWith: { first, _ in first }
-                )
+                favorites = IdentifiedArrayOf.firstWins(cached.value.sorted { $0.position < $1.position })
             }
         }
 

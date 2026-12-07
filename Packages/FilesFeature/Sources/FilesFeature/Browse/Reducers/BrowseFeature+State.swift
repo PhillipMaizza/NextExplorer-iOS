@@ -169,11 +169,12 @@ public extension BrowseFeature.State {
     }
 
     var displayedItems: IdentifiedArrayOf<FileItem> {
-        IdentifiedArray(
-            BrowseFeature.sorted(filteredItems, by: sortOption, direction: sortDirection, folderSizes: folderSizes),
-            id: \.id,
-            uniquingIDsWith: { first, _ in first }
-        )
+        IdentifiedArrayOf.firstWins(BrowseFeature.sorted(
+            filteredItems,
+            by: sortOption,
+            direction: sortDirection,
+            folderSizes: folderSizes
+        ))
     }
 
     internal var visibleItems: [FileItem] {

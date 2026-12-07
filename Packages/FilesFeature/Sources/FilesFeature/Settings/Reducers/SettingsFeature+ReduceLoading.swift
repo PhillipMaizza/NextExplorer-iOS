@@ -24,10 +24,7 @@ extension SettingsFeature {
             .cancellable(id: CancelID.serverUsage, cancelInFlight: true)
 
         case let .volumesResponse(volumes):
-            state.serverUsage = IdentifiedArray(
-                volumes.map { VolumeUsage(volume: $0, usage: nil) },
-                id: \.id, uniquingIDsWith: { first, _ in first }
-            )
+            state.serverUsage = IdentifiedArrayOf.firstWins(volumes.map { VolumeUsage(volume: $0, usage: nil) })
             let serverURL = state.serverURL
             let filesClient = filesClient
             return .merge(volumes.map { volume in

@@ -129,11 +129,7 @@ extension BrowseFeature {
             state.phase = .loaded
             state.dataSource = .live
             state.isShowingCachePaint = false
-            state.items = IdentifiedArray(
-                Self.sortedAlphabetically(result.items),
-                id: \.id,
-                uniquingIDsWith: { first, _ in first }
-            )
+            state.items = IdentifiedArrayOf.firstWins(Self.sortedAlphabetically(result.items))
             state.access = Self.shownAccess(result.access, isNarrowed: state.isKeptOffline)
             state.refusedFolderSizeRefreshIDs = []
             state.shareName = result.shareInfo?.name
@@ -201,11 +197,7 @@ extension BrowseFeature {
             state.isShowingCachePaint = false
             if let cached {
                 state.phase = .loaded
-                state.items = IdentifiedArray(
-                    Self.sortedAlphabetically(cached.items),
-                    id: \.id,
-                    uniquingIDsWith: { first, _ in first }
-                )
+                state.items = IdentifiedArrayOf.firstWins(Self.sortedAlphabetically(cached.items))
                 state.access = Self.shownAccess(cached.access, isNarrowed: true)
                 state.dataSource = .cached(fetchedAt: cached.fetchedAt)
                 listingChanged(&state)
@@ -223,11 +215,7 @@ extension BrowseFeature {
             guard let kept else { return load(&state, fromDevice: false) }
             state.phase = .loaded
             state.isShowingCachePaint = false
-            state.items = IdentifiedArray(
-                Self.sortedAlphabetically(kept.items),
-                id: \.id,
-                uniquingIDsWith: { first, _ in first }
-            )
+            state.items = IdentifiedArrayOf.firstWins(Self.sortedAlphabetically(kept.items))
             state.access = Self.shownAccess(kept.access, isNarrowed: true)
             listingChanged(&state)
             return computeOfflineAvailability(&state)

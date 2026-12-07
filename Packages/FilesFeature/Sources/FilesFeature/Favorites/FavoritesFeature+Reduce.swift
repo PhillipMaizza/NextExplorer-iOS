@@ -186,7 +186,7 @@ extension FavoritesFeature {
             guard state.canReorder else { return .none }
             var items = Array(state.favorites)
             items.move(fromOffsets: source, toOffset: destination)
-            state.favorites = IdentifiedArray(items, id: \.id, uniquingIDsWith: { first, _ in first })
+            state.favorites = IdentifiedArrayOf.firstWins(items)
             state.actionErrorMessage = nil
             let orderedIDs = items.map(\.id)
             let serverURL = state.serverURL

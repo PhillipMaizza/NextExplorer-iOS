@@ -74,7 +74,7 @@ extension SharedFeature {
         case let .sharesResponse(segment, .success(shares)):
             state.phases[segment] = .loaded
             state.dataSources[segment] = .live
-            let identified = IdentifiedArray(shares, id: \.id, uniquingIDsWith: { first, _ in first })
+            let identified = IdentifiedArrayOf.firstWins(shares)
             if segment == .byMe {
                 state.byMe = identified
             } else {
@@ -107,7 +107,7 @@ extension SharedFeature {
 
         case let .offlineSharesResolved(segment, cached, fetchedAt, error):
             guard let cached, let fetchedAt else { return failLoad(&state, segment: segment, error) }
-            let identified = IdentifiedArray(cached, id: \.id, uniquingIDsWith: { first, _ in first })
+            let identified = IdentifiedArrayOf.firstWins(cached)
             if segment == .byMe {
                 state.byMe = identified
             } else {
@@ -128,7 +128,7 @@ extension SharedFeature {
         case let .cachedSharesPainted(segment, cached):
             let isEmpty = (segment == .byMe ? state.byMe : state.withMe).isEmpty
             guard state.phases[segment] == .loading, isEmpty else { return .none }
-            let identified = IdentifiedArray(cached, id: \.id, uniquingIDsWith: { first, _ in first })
+            let identified = IdentifiedArrayOf.firstWins(cached)
             if segment == .byMe {
                 state.byMe = identified
             } else {

@@ -166,11 +166,7 @@ public struct SharedFeature {
                     (lhs.expiresAt ?? .distantFuture) < (rhs.expiresAt ?? .distantFuture)
                 }
             }
-            return IdentifiedArray(
-                sortDirection == .ascending ? sorted : sorted.reversed(),
-                id: \.id,
-                uniquingIDsWith: { first, _ in first }
-            )
+            return IdentifiedArrayOf.firstWins(sortDirection == .ascending ? sorted : sorted.reversed())
         }
 
         /// No shares in the current segment at all (before search): drives the empty state.

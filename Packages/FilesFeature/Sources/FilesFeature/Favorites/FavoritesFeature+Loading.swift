@@ -94,11 +94,7 @@ extension FavoritesFeature {
 
     func replaceFavorites(_ favorites: [Favorite], in state: inout State) -> Effect<Action> {
         let searchedPaths = Set(state.favorites.map(\.path))
-        state.favorites = IdentifiedArray(
-            favorites.sorted { $0.position < $1.position },
-            id: \.id,
-            uniquingIDsWith: { first, _ in first }
-        )
+        state.favorites = IdentifiedArrayOf.firstWins(favorites.sorted { $0.position < $1.position })
         guard Set(state.favorites.map(\.path)) != searchedPaths else { return .none }
         return refreshSearch(&state)
     }

@@ -120,7 +120,7 @@ public struct TrashFolderFeature {
                 guard path == state.path else { return .none }
                 state.phase = .loaded
                 state.item = listing.item
-                state.entries = IdentifiedArray(listing.entries, uniquingIDsWith: { first, _ in first })
+                state.entries = IdentifiedArrayOf.firstWins(listing.entries)
                 if state.text.opened != nil, state.openedEntry == nil {
                     state.text = .closed
                     return .cancel(id: CancelID.text)

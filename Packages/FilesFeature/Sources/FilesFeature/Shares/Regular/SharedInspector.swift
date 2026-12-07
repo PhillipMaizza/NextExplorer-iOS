@@ -7,7 +7,6 @@ import SwiftUI
 private enum Metrics {
     static let audienceIconWidth: CGFloat = .size24
     static let tileSize: CGFloat = 52
-    static let expiredOpacity: Double = .opacityHalf
     static let shareButtonSize: CGFloat = .size36
 }
 
@@ -118,7 +117,7 @@ struct SharedInspector: View {
             } else {
                 HStack(alignment: .center, spacing: .space16) {
                     ItemTile(name: item.name, isDirectory: item.shares[0].isDirectory, size: Metrics.tileSize)
-                        .opacity(item.isExpired ? Metrics.expiredOpacity : 1)
+                        .dimmedWhenExpired(item.isExpired)
                     titles
                     shareButton
                 }

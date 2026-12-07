@@ -19,7 +19,7 @@ extension UserManagementFeature {
 
         case let .usersResponse(.success(users)):
             state.phase = .loaded
-            state.users = IdentifiedArray(users, id: \.id, uniquingIDsWith: { first, _ in first })
+            state.users = IdentifiedArrayOf.firstWins(users)
             if let user = state.detailUser {
                 if !state.isProfileDirty {
                     seedProfileForm(&state, from: user)
@@ -129,7 +129,7 @@ extension UserManagementFeature {
 
         case let .volumesResponse(.success(volumes)):
             state.volumesPhase = .loaded
-            state.volumes = IdentifiedArray(volumes, id: \.id, uniquingIDsWith: { first, _ in first })
+            state.volumes = IdentifiedArrayOf.firstWins(volumes)
             return .none
 
         default:

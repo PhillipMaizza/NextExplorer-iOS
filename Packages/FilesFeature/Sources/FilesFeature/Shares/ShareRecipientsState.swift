@@ -13,7 +13,7 @@ extension ShareRecipientsState {
         switch result {
         case let .success(users):
             usersPhase = .loaded
-            shareableUsers = IdentifiedArray(users, id: \.id, uniquingIDsWith: { first, _ in first })
+            shareableUsers = IdentifiedArrayOf.firstWins(users)
         case let .failure(error):
             usersPhase = .failed(error.userMessage)
         }

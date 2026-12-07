@@ -99,11 +99,7 @@ public struct AccessRulesFeature {
                 }
                 if !state.isDirty {
                     state.loaded = settings.accessRules
-                    state.drafts = IdentifiedArray(
-                        settings.accessRules,
-                        id: \.id,
-                        uniquingIDsWith: { first, _ in first }
-                    )
+                    state.drafts = IdentifiedArrayOf.firstWins(settings.accessRules)
                 } else {
                     state.loaded = settings.accessRules
                 }
@@ -158,7 +154,7 @@ public struct AccessRulesFeature {
             case let .saveResponse(.success(rules)):
                 state.phase = .loaded
                 state.loaded = rules
-                state.drafts = IdentifiedArray(rules, id: \.id, uniquingIDsWith: { first, _ in first })
+                state.drafts = IdentifiedArrayOf.firstWins(rules)
                 return .send(.delegate(.saved))
 
             case let .saveResponse(.failure(error)):

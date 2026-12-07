@@ -124,7 +124,7 @@ public struct TrashFeature {
 
             case let .loadResponse(.success(listing)):
                 state.phase = .loaded
-                state.items = IdentifiedArray(listing.items, uniquingIDsWith: { first, _ in first })
+                state.items = IdentifiedArrayOf.firstWins(listing.items)
                 state.isEnabled = listing.isEnabled
                 state.retentionDays = listing.retentionDays
                 state.selectedIDs.formIntersection(state.items.ids)

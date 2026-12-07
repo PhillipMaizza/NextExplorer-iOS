@@ -304,7 +304,7 @@
             var state = SpotlightFeature.State(serverURL: serverURL, basePath: "")
             state.query = query
             state.phase = phase
-            state.results = IdentifiedArray(results, uniquingIDsWith: { first, _ in first })
+            state.results = IdentifiedArrayOf.firstWins(results)
             state.shortfall = shortfall
             return Store(initialState: state) { SpotlightFeature() }
         }

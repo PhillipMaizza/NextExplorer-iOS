@@ -16,7 +16,6 @@ private enum Constants {
     }
 
     static let sharerAvatarSize: CGFloat = 20
-    static let expiredOpacity: Double = .opacityDim
 }
 
 /// One shared file or folder on the Shared list: icon, name and parent folder, who each share
@@ -35,14 +34,14 @@ struct SharedItemRow: View {
             HStack(alignment: .top, spacing: .space12) {
                 SharedItemIcon(share: item.shares[0], name: item.name, serverURL: serverURL, isByMe: isByMe)
                     .frame(width: Constants.iconSize, height: Constants.iconSize)
-                    .opacity(item.isExpired ? Constants.expiredOpacity : 1)
+                    .dimmedWhenExpired(item.isExpired)
 
                 VStack(alignment: .leading, spacing: .space4) {
                     HStack(alignment: .top, spacing: .space8) {
                         Text(item.title)
                             .type(.body2(.semibold), style: .primaryOnSurface)
                             .lineLimit(2)
-                            .opacity(item.isExpired ? Constants.expiredOpacity : 1)
+                            .dimmedWhenExpired(item.isExpired)
                         Spacer(minLength: .space4)
                         if isByMe {
                             SharedAudienceBadgeRow(badges: item.badges)
@@ -51,7 +50,7 @@ struct SharedItemRow: View {
                     locationText
                     if !isByMe, let sharer = item.badges.first?.people.first {
                         AvatarView.person(sharer.name, size: Constants.sharerAvatarSize)
-                            .opacity(item.isExpired ? Constants.expiredOpacity : 1)
+                            .dimmedWhenExpired(item.isExpired)
                             .accessibilityLabel(sharer.name)
                     }
                     if let daysLeft {

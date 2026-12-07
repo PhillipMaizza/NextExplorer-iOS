@@ -10,9 +10,7 @@ extension FavoritesFeature {
     func reduceFileSearchResponseAndSearchCategoryToggled(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .fileSearchResponse(.success(results), _):
-            state.fileSearchResults = IdentifiedArray(
-                SearchTerm(state.searchQuery).ranked(results), id: \.id, uniquingIDsWith: { first, _ in first }
-            )
+            state.fileSearchResults = IdentifiedArrayOf.firstWins(SearchTerm(state.searchQuery).ranked(results))
             state.searchPhase = .loaded
             state.selectedSearchCategories.formIntersection(state.availableSearchCategories)
             return .none
