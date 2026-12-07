@@ -13,7 +13,10 @@ extension OfflineTabFeature {
         case .onAppear:
             guard state.phase.shouldLoadOnAppear else { return .none }
             do {
-                state.downloads = try IdentifiedArray(uniqueElements: localDownloadStore.list(state.downloadScope))
+                state.downloads = try IdentifiedArray(
+                    localDownloadStore.list(state.downloadScope),
+                    uniquingIDsWith: { first, _ in first }
+                )
                 state.phase = .loaded
             } catch {
                 state
@@ -27,7 +30,7 @@ extension OfflineTabFeature {
 
         case let .downloadsResponse(.success(downloads)):
             state.phase = .loaded
-            state.downloads = IdentifiedArray(uniqueElements: downloads)
+            state.downloads = IdentifiedArray(downloads, uniquingIDsWith: { first, _ in first })
             return .none
 
         case let .downloadsResponse(.failure(error)):
@@ -78,7 +81,7 @@ extension OfflineTabFeature {
 
         case let .renameResponse(.success(downloads)):
             state.renameItem = nil
-            state.downloads = IdentifiedArray(uniqueElements: downloads)
+            state.downloads = IdentifiedArray(downloads, uniquingIDsWith: { first, _ in first })
             return .none
 
         case let .renameResponse(.failure(error)):
