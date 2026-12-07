@@ -84,7 +84,7 @@ struct RegularExcludedPathsGroups: View {
                 pathRow(path, isExcluded: checkedPaths.contains(path))
             }
             FormRow {
-                RegularTextField(placeholder, text: $newPath, prompt: placeholder)
+                DSTextField(placeholder, text: $newPath, prompt: placeholder)
                     .autocorrectionDisabled()
                     .onSubmit(onAdd)
             } control: {

@@ -59,7 +59,7 @@ struct FavoriteEditDialog: View {
             VStack(alignment: .leading, spacing: .space4) {
                 Text(L10n.Favorites.editNameLabel)
                     .type(.body2(.semibold), style: .secondary)
-                RegularTextField(
+                DSTextField(
                     L10n.Favorites.editNameLabel,
                     text: $store.nameDraft.sending(\.nameChanged),
                     prompt: store.favorite.folderName,

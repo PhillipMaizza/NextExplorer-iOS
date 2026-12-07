@@ -19,7 +19,7 @@
                 onCancel: onCancel,
                 onConfirm: { onGo(path) }
             ) {
-                RegularTextField(L10n.Menu.goToFolderTitle, text: $path, prompt: L10n.Menu.goToFolderPlaceholder)
+                DSTextField(L10n.Menu.goToFolderTitle, text: $path, prompt: L10n.Menu.goToFolderPlaceholder)
                     .monospaced()
                     .autocorrectionDisabled()
                     .focused($isFocused)

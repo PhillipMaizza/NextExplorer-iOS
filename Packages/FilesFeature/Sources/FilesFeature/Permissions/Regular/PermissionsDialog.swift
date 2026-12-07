@@ -82,7 +82,7 @@ struct PermissionsDialog: View {
     private var numericRow: some View {
         HStack(spacing: .space8) {
             Text(L10n.Permissions.numericLabel).type(.body3(.regular), style: .secondary)
-            RegularTextField(
+            DSTextField(
                 L10n.Permissions.numericLabel,
                 text: $store.numericDraft.sending(\.numericChanged)
             )
@@ -105,11 +105,11 @@ struct PermissionsDialog: View {
     private var ownershipFields: some View {
         HStack(spacing: .space12) {
             DialogField(L10n.Permissions.fieldOwner) {
-                RegularTextField(L10n.Permissions.fieldOwner, text: $store.ownerDraft.sending(\.ownerDraftChanged))
+                DSTextField(L10n.Permissions.fieldOwner, text: $store.ownerDraft.sending(\.ownerDraftChanged))
                     .autocorrectionDisabled()
             }
             DialogField(L10n.Permissions.fieldGroup) {
-                RegularTextField(L10n.Permissions.fieldGroup, text: $store.groupDraft.sending(\.groupDraftChanged))
+                DSTextField(L10n.Permissions.fieldGroup, text: $store.groupDraft.sending(\.groupDraftChanged))
                     .autocorrectionDisabled()
             }
         }

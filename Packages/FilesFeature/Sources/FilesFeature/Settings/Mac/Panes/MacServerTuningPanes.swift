@@ -96,7 +96,7 @@ struct RegularFFmpegSettingsPane: View {
 
     private func pathRow(_ title: String, _ placeholder: String, _ text: Binding<String>) -> some View {
         FormRow(title) {
-            RegularTextField(title, text: text, prompt: placeholder)
+            DSTextField(title, text: text, prompt: placeholder)
                 .autocorrectionDisabled()
                 .monospaced()
                 .frame(width: Metrics.pathFieldWidth)

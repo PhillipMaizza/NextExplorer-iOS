@@ -34,7 +34,7 @@ struct RegularUsersList: View {
 
     var body: some View {
         VStack(spacing: .zero) {
-            RegularTextField(
+            DSTextField(
                 L10n.UserManagement.searchPrompt,
                 text: $store.searchQuery.sending(\.searchQueryChanged),
                 prompt: L10n.UserManagement.searchPrompt

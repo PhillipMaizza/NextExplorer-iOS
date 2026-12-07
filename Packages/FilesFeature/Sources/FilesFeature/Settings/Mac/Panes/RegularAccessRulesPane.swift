@@ -93,7 +93,7 @@ struct RegularAccessRulesPane: View {
     }
 
     private func pathField(_ rule: AccessRule) -> some View {
-        RegularTextField(
+        DSTextField(
             L10n.AccessRules.pathLabel,
             text: Binding(
                 get: { store.drafts[id: rule.id]?.path ?? "" },

@@ -62,7 +62,7 @@ struct RegularVersionsDialogs: ViewModifier {
                 }
             }
         ) {
-            RegularTextField(
+            DSTextField(
                 L10n.FileInfo.renamePlaceholder,
                 text: Binding(
                     get: { model.renameDraft },

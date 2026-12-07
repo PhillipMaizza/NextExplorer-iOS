@@ -115,7 +115,7 @@ struct NameInputSheet: View {
             onConfirm: submit
         ) {
             FormSheetRow(L10n.Browse.renameNamePlaceholder) {
-                RegularTextField(
+                DSTextField(
                     placeholder,
                     text: nameBinding,
                     prompt: placeholder,

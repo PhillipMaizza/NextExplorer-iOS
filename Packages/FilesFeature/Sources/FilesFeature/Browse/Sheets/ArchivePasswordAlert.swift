@@ -26,7 +26,7 @@
                 onCancel: { store.send(.archivePasswordCancelled) },
                 accessory: {
                     VStack(alignment: .leading, spacing: .space4) {
-                        RegularSecureField(
+                        DSSecureField(
                             L10n.Browse.archivePasswordPlaceholder,
                             text: $password,
                             prompt: Text(L10n.Browse.archivePasswordPlaceholder),

@@ -37,7 +37,7 @@ struct RegularVolumeAssignSheet: View {
             onConfirm: { store.send(.volumeSubmitTapped) }
         ) {
             FormSheetRow(L10n.UserDetail.volumeSheetLabelField) {
-                RegularTextField(L10n.UserDetail.volumeSheetLabelField, text: Binding(
+                DSTextField(L10n.UserDetail.volumeSheetLabelField, text: Binding(
                     get: { store.volumeSheet?.label ?? "" },
                     set: { store.send(.volumeLabelChanged($0)) }
                 ), prompt: L10n.UserDetail.volumeSheetLabelPlaceholder)

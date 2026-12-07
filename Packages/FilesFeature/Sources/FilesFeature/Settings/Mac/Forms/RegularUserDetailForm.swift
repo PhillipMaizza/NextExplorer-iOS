@@ -290,7 +290,7 @@ struct RegularUserDetailForm: View {
         _ keyPath: KeyPath<UserManagementFeature.State, String>,
         _ action: @escaping @Sendable (String) -> UserManagementFeature.Action
     ) -> some View {
-        RegularTextField(
+        DSTextField(
             title,
             text: Binding(get: { store.state[keyPath: keyPath] }, set: { store.send(action($0)) }),
             prompt: prompt

@@ -157,7 +157,7 @@ struct SharePasswordPopover: View {
             }
             .toggleStyle(.macSwitch)
             if store.isPasswordEnabled {
-                RegularSecureField(
+                DSSecureField(
                     L10n.Common.password,
                     text: $store.newPassword.sending(\.newPasswordChanged),
                     prompt: Text(store.share.passwordPrompt),

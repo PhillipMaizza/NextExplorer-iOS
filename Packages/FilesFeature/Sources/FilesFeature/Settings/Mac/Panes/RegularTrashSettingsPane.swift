@@ -58,7 +58,7 @@ struct RegularTrashSettingsPane: View {
                 FormRow {
                     InfoLabel(L10n.TrashSettings.maxSize, info: L10n.TrashSettings.maxSizeHelp)
                 } control: {
-                    RegularTextField(
+                    DSTextField(
                         L10n.TrashSettings.maxSize,
                         text: $store.trashDraft.maxSizeText.sending(\.maxSizeChanged),
                         prompt: L10n.TrashSettings.maxSizeNone

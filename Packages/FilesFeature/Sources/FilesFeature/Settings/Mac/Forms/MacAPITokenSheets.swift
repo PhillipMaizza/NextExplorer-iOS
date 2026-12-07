@@ -22,7 +22,7 @@ struct RegularAPITokenCreateSheet: View {
                 DSNote(L10n.ApiTokens.noPasswordWarning, kind: .warning)
             }
             FormSheetRow(L10n.ApiTokens.fieldName) {
-                RegularTextField(
+                DSTextField(
                     L10n.ApiTokens.fieldName,
                     text: Binding(get: { form?.name ?? "" }, set: { store.send(.nameChanged($0)) }),
                     prompt: L10n.ApiTokens.namePlaceholder
@@ -49,7 +49,7 @@ struct RegularAPITokenCreateSheet: View {
             }
             if store.isPasswordRequired {
                 FormSheetRow(L10n.ApiTokens.fieldPassword) {
-                    RegularSecureField(
+                    DSSecureField(
                         L10n.ApiTokens.fieldPassword,
                         text: Binding(get: { form?.password ?? "" }, set: { store.send(.passwordChanged($0)) })
                     )
@@ -74,7 +74,7 @@ struct RegularAPITokenRenameSheet: View {
             onConfirm: { store.send(.renameSubmitted) }
         ) {
             FormSheetRow(L10n.ApiTokens.fieldName) {
-                RegularTextField(
+                DSTextField(
                     L10n.ApiTokens.fieldName,
                     text: Binding(get: { store.rename?.name ?? "" }, set: { store.send(.renameNameChanged($0)) })
                 )

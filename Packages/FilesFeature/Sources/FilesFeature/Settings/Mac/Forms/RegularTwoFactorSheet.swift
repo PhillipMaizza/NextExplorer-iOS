@@ -200,7 +200,7 @@ struct RegularTwoFactorSheet: View {
     private func passwordField(_ prompt: TwoFactorFeature.PasswordPrompt) -> some View {
         FormSheetFields(layout: .platformDefault) {
             FormSheetRow(L10n.TwoFactor.passwordField) {
-                RegularSecureField(
+                DSSecureField(
                     L10n.TwoFactor.passwordField,
                     text: Binding(get: { prompt.password }, set: { store.send(.passwordChanged($0)) })
                 )

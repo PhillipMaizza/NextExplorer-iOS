@@ -68,7 +68,7 @@ struct RegularActivityLogPane: View {
 
     private var filtersRow: some View {
         HStack(spacing: .space8) {
-            RegularTextField(
+            DSTextField(
                 L10n.ActivityLog.searchPlaceholder,
                 text: $store.filter.query.sending(\.queryChanged),
                 prompt: L10n.ActivityLog.searchPlaceholder

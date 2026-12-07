@@ -20,7 +20,7 @@ struct RegularCreateUserSheet: View {
             onConfirm: { store.send(.createSubmitTapped) }
         ) {
             FormSheetRow(L10n.UserManagement.createEmailField) {
-                RegularTextField(
+                DSTextField(
                     L10n.UserManagement.createEmailField,
                     text: field(\.email, UserManagementFeature.Action.createEmailChanged),
                     prompt: L10n.UserManagement.createEmailPlaceholder
@@ -30,7 +30,7 @@ struct RegularCreateUserSheet: View {
                 DSFieldError(message: sheet?.emailError)
             }
             FormSheetRow(L10n.UserManagement.createUsernameField) {
-                RegularTextField(
+                DSTextField(
                     L10n.UserManagement.createUsernameField,
                     text: field(\.username, UserManagementFeature.Action.createUsernameChanged),
                     prompt: L10n.UserManagement.createUsernamePlaceholder
@@ -39,7 +39,7 @@ struct RegularCreateUserSheet: View {
                 DSFieldError(message: sheet?.usernameError)
             }
             FormSheetRow(L10n.Common.password) {
-                RegularSecureField(
+                DSSecureField(
                     L10n.Common.password,
                     text: field(\.password, UserManagementFeature.Action.createPasswordChanged),
                     prompt: Text(L10n.UserManagement
@@ -94,7 +94,7 @@ struct RegularSetPasswordSheet: View {
             onConfirm: { store.send(.passwordSubmitTapped) }
         ) {
             FormSheetRow(L10n.UserManagement.setPasswordNewField) {
-                RegularSecureField(L10n.UserManagement.setPasswordNewField, text: Binding(
+                DSSecureField(L10n.UserManagement.setPasswordNewField, text: Binding(
                     get: { store.passwordSheet?.password ?? "" },
                     set: { store.send(.passwordFieldChanged($0)) }
                 ), prompt: Text(L10n.UserManagement.setPasswordPlaceholder(CredentialRules.minimumPasswordLength)))
@@ -124,7 +124,7 @@ struct RegularChangePasswordSheet: View {
         ) {
             if store.mode == .change {
                 FormSheetRow(L10n.ChangePassword.fieldCurrentPassword) {
-                    RegularSecureField(
+                    DSSecureField(
                         L10n.ChangePassword.fieldCurrentPassword,
                         text: $store.currentPassword.sending(\.currentPasswordChanged)
                     )
@@ -132,7 +132,7 @@ struct RegularChangePasswordSheet: View {
                 }
             }
             FormSheetRow(L10n.ChangePassword.fieldNewPasswordLabel) {
-                RegularSecureField(
+                DSSecureField(
                     L10n.ChangePassword.fieldNewPasswordLabel,
                     text: $store.newPassword.sending(\.newPasswordChanged),
                     prompt: Text(L10n.ChangePassword.fieldNewPasswordPrompt(CredentialRules.minimumPasswordLength))
@@ -141,7 +141,7 @@ struct RegularChangePasswordSheet: View {
                 DSFieldError(message: newPasswordError)
             }
             FormSheetRow(L10n.ChangePassword.fieldConfirmPasswordLabel) {
-                RegularSecureField(
+                DSSecureField(
                     L10n.ChangePassword.fieldConfirmPasswordLabel,
                     text: $store.confirmPassword.sending(\.confirmPasswordChanged),
                     prompt: Text(L10n.ChangePassword.fieldConfirmPassword)

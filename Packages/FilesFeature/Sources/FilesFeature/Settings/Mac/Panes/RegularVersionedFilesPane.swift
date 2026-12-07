@@ -47,7 +47,7 @@ struct RegularVersionedFilesPane: View {
 
     private var filters: some View {
         HStack(spacing: .space8) {
-            RegularTextField(
+            DSTextField(
                 L10n.VersionedFiles.searchPlaceholder,
                 text: $store.filter.query.sending(\.queryChanged),
                 prompt: L10n.VersionedFiles.searchPlaceholder

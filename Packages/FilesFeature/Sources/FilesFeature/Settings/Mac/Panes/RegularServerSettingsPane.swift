@@ -36,7 +36,7 @@ struct RegularServerSettingsPane: View {
                 }
                 .frame(minHeight: Metrics.iconRowHeight)
                 FormRow(L10n.ServerDetails.nameLabel) {
-                    RegularTextField(
+                    DSTextField(
                         L10n.ServerDetails.nameLabel,
                         text: $store.nameDraft.sending(\.nameChanged),
                         prompt: L10n.ServerDetails.namePlaceholder
