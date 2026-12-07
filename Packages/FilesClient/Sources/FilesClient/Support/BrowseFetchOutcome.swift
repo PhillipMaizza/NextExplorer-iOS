@@ -1,6 +1,5 @@
 import CoreModels
 
-/// The result of a conditional `GET /api/browse/*`.
 enum BrowseFetchOutcome: Sendable {
     /// `200`: a fresh listing, plus the server's `ETag` for it (absent if the server sent none).
     case modified(BrowseResult, etag: String?)

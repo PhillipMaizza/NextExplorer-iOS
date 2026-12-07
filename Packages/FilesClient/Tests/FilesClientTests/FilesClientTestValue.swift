@@ -1,4 +1,3 @@
-/// Literals shared by several FilesClient test files, defined once.
 enum FilesClientTestValue {
     static let bundleName = "bundle.zip"
     static let localEdit = "mine"

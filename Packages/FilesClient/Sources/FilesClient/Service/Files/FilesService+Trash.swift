@@ -31,7 +31,6 @@ extension FilesService {
         return URL(string: base.absoluteString + "/" + encodedSegment(id) + "/" + component) ?? base
     }
 
-    /// `GET /api/trash`.
     func fetchTrash(serverURL: URL) async throws -> TrashListing {
         let request = Self.makeRequest(url: serverURL.appendingPathComponent(APIPath.trash), method: .get)
         return try await sendReportingMessage(request, decoding: TrashListing.self)

@@ -1,7 +1,6 @@
 import CoreModels
 import Foundation
 
-/// Wire types for the Settings/branding endpoints. See `FilesService+Settings.swift`.
 extension FilesService {
     /// `GET /api/settings` / the `PATCH` echo. Only `user` and `branding` are decoded;
     /// the admin only `thumbnails`/`access` objects aren't modeled by this envelope.

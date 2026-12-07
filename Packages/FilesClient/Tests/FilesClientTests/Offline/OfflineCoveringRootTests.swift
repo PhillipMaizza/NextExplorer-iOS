@@ -3,7 +3,6 @@ import CoreModels
 import Testing
 import TestUtils
 
-/// The pinned folder that keeps a path on the device.
 struct OfflineCoveringRootTests {
     private enum Constants {
         static let tripsPhoto = "Docs/Trips/a.jpg"

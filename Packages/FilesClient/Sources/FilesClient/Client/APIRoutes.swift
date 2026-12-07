@@ -92,7 +92,6 @@ enum APIPath {
     }
 }
 
-/// URL query item names.
 enum QueryKey {
     static let query = "q"
     static let path = "path"
@@ -101,7 +100,6 @@ enum QueryKey {
     static let entry = "entry"
 }
 
-/// `multipart/form-data` field names.
 enum MultipartField {
     static let uploadDestination = "uploadTo"
     static let relativePath = "relativePath"

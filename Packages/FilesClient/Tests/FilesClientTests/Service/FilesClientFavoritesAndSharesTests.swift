@@ -75,7 +75,7 @@ extension FilesClientLiveTests {
             #expect(body["password"] == nil)
             #expect(body["label"] as? String == "New")
             #expect(body["accessMode"] as? String == "readonly")
-            #expect(body["userIds"] == nil) // not a users share
+            #expect(body["userIds"] == nil)
         }
 
         @Test

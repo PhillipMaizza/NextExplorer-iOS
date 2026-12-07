@@ -5,7 +5,6 @@ import NetworkClient
 import Testing
 import TestUtils
 
-/// The admin Server tools read through `FilesClient.live` against a stubbed `URLSession`.
 extension FilesClientLiveTests {
     struct FilesClientCapabilitiesTests: FilesClientLiveHarness {
         @Test

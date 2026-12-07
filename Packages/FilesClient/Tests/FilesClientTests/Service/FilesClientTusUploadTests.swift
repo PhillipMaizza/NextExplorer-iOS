@@ -5,7 +5,6 @@ import NetworkClient
 import Testing
 import TestUtils
 
-/// Resumable uploads through `FilesClient.live` against a stubbed `URLSession`.
 extension FilesClientLiveTests {
     struct FilesClientTusUploadTests: FilesClientTusSupport {
         @Test

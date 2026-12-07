@@ -10,7 +10,6 @@ import TestUtils
 @Suite(.serialized)
 struct FilesClientLiveTests {}
 
-/// Shared fixtures for the suites nested in `FilesClientLiveTests`.
 protocol FilesClientLiveHarness {}
 
 extension FilesClientLiveHarness {

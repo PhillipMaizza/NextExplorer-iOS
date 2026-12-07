@@ -375,7 +375,6 @@ public struct FilesClient: Sendable {
     // MARK: Admin per user volumes (also require the `USER_VOLUMES` feature)
 
     public var userVolumes: @Sendable (_ serverURL: URL, _ userID: String) async throws -> [UserVolume]
-    /// `POST /api/users/:id/volumes`.
     public var addUserVolume: @Sendable (
         _ serverURL: URL, _ userID: String, _ request: AddUserVolumeRequest
     ) async throws -> UserVolume
@@ -383,7 +382,6 @@ public struct FilesClient: Sendable {
     public var updateUserVolume: @Sendable (
         _ serverURL: URL, _ userID: String, _ volumeID: String, _ label: String?, _ accessMode: ShareAccessMode
     ) async throws -> UserVolume
-    /// `DELETE /api/users/:id/volumes/:volumeID`.
     public var removeUserVolume: @Sendable (
         _ serverURL: URL, _ userID: String, _ volumeID: String
     ) async throws -> Void

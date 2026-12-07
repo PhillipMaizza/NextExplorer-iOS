@@ -1,6 +1,5 @@
 import Foundation
 
-/// Wire types for the Permissions endpoints. See `FilesService+Permissions.swift`.
 extension FilesService {
     struct ChmodBody: Encodable {
         let path: String

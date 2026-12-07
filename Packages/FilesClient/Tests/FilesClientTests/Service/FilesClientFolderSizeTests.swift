@@ -6,7 +6,6 @@ import NetworkClient
 import Testing
 import TestUtils
 
-/// Folder size reads and rescans through `FilesClient.live` against a stubbed `URLSession`.
 extension FilesClientLiveTests {
     struct FilesClientFolderSizeTests: FilesClientLiveHarness {
         @Test

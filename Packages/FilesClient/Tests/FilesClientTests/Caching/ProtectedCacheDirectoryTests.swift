@@ -3,7 +3,6 @@ import Foundation
 import Testing
 import TestUtils
 
-/// The disk hygiene every cache store shares: a protected folder evicted oldest first.
 @Suite("Protected cache directory")
 struct ProtectedCacheDirectoryTests {
     private enum Constants {

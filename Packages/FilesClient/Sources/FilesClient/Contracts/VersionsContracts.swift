@@ -1,6 +1,5 @@
 import Foundation
 
-/// Wire types for the Versions endpoints. See `FilesService+Versions.swift`.
 extension FilesService {
     struct VersionPathBody: Encodable {
         let path: String

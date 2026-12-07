@@ -24,7 +24,6 @@ extension FilesService {
             ?? serverURL.appendingPathComponent(APIPath.versionsAdminFiles)
     }
 
-    /// `GET /api/versions/admin/files`.
     func fetchVersionedFiles(
         serverURL: URL,
         filter: VersionedFilesFilter,
@@ -51,7 +50,6 @@ extension FilesService {
         return try await sendReportingMessage(request, decoding: VersionedFilesPage.self)
     }
 
-    /// `GET /api/versions/admin/files/:id`.
     func fetchVersionedFile(serverURL: URL, id: String) async throws -> VersionedFileDetail {
         let url = Self.versionsAdminURL(serverURL, id: id)
         let request = Self.makeRequest(url: url, method: .get)
