@@ -230,6 +230,13 @@ struct LockFeatureTests {
         }
     }
 
+    @Test("A switch the keychain refuses is reported on the lock")
+    func switchFailed() async {
+        let store = makeStore(lockState(.local))
+
+        await store.send(.switchFailed) { $0.problem = .switchFailed }
+    }
+
     @Test("Another account refused at the lock says so")
     func otherAccount() async {
         let store = makeStore(lockState(.oidc))

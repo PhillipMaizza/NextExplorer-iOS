@@ -59,6 +59,7 @@ public struct MainTabFeature {
         public var uploadToast: UploadToast?
         public var downloadToast: String?
         public var signedOutNotice: String?
+        public var saveFailedNotice: String?
         @Shared(.inMemory(LaunchFolder.sharedKey)) public var launchFolder: String?
         public var launchFolderNotice: String?
         /// iPhone and iPad: staged files waiting for the Save to Files panel.
@@ -174,6 +175,8 @@ public struct MainTabFeature {
         case dismissDownloadToast
         case accountsSignedOut([String])
         case signedOutNoticeDismissed
+        case saveFailed
+        case saveFailedNoticeDismissed
         case signedOutAddAccountTapped
         /// The Save to Files panel closed; `didSave` is false when the user cancelled it.
         case deviceExportFinished(didSave: Bool)

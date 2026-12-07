@@ -342,6 +342,7 @@ public enum L10n {
         public static var retry: String { tr("common.retry") }  // "Try Again"
         public static var retryFailed: String { tr("common.retryFailed") }  // "Retry Failed"
         public static var save: String { tr("common.save") }  // "Save"
+        public static var saveFailed: String { tr("common.saveFailed") }  // "Couldn't save. Try again."
         public static var search: String { tr("common.search") }  // "Search"
         public static var select: String { tr("common.select") }  // "Select"
         public static func selectedCount(_ a0: CVarArg) -> String { tr("common.selectedCount", a0) }

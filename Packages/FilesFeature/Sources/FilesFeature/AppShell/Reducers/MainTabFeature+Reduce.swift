@@ -249,6 +249,10 @@ extension MainTabFeature {
             state.signedOutNotice = nil
             return .none
 
+        case .saveFailed, .saveFailedNoticeDismissed:
+            state.saveFailedNotice = action == .saveFailed ? L10n.Common.saveFailed : nil
+            return .none
+
         default:
             return reduceSignedOutAddAccountTappedAndUploads(&state, action)
         }

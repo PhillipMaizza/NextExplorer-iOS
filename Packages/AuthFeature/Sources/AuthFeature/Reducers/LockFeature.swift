@@ -57,6 +57,7 @@ public struct LockFeature {
         case signInFailed(AuthClientError)
         case otherAccount
         case signOutFailed
+        case switchFailed
     }
 
     public struct SignedIn: Equatable, Sendable {
@@ -77,6 +78,7 @@ public struct LockFeature {
         case signOutConfirmed
         case otherAccountRefused
         case signOutFailed
+        case switchFailed
         case accountTapped(String)
         case hoverChanged(Hovered?)
         case addAccountTapped(on: URL?)
@@ -182,6 +184,10 @@ public struct LockFeature {
             case .signOutFailed:
                 state.signOut = .idle
                 state.problem = .signOutFailed
+                return .none
+
+            case .switchFailed:
+                state.problem = .switchFailed
                 return .none
 
             case let .hoverChanged(hovered):

@@ -6,6 +6,7 @@ import CoreModels
 import FilesClient
 import FilesFeature
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -168,6 +169,26 @@ extension AppSuites {
             await store.finish()
 
             #expect(saved.value == [nil])
+        }
+
+        @Test("A require sign in change the keychain refuses shows a notice and lists the accounts again")
+        func settingsChangeFailureIsShown() async {
+            let store = makeStore(signedInWithPolicy(), sessions: [policyA]) {
+                $0.authClient.setRequireSignIn = { _, _ in throw AuthClientError.network(TestSession.cookieValue) }
+            }
+            let change = AppFeature.Action.destination(.authenticated(.mainTab(.delegate(
+                .requireSignInChanged(accountID: AppFixtures.accountA, nil)
+            ))))
+
+            await store.send(change)
+            accountList.open()
+            await store.receive(\.destination.authenticated.mainTab.saveFailed) {
+                guard var authenticated = $0.destination.authenticated else { return }
+                authenticated.mainTab.saveFailedNotice = L10n.Common.saveFailed
+                $0.destination = .authenticated(authenticated)
+            }
+            await store.receive(\.accountsRefreshed)
+            await store.finish()
         }
 
         @Test("Coming back before the lock time keeps the app open")

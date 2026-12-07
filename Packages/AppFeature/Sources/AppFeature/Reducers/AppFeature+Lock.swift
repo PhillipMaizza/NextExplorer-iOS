@@ -30,8 +30,12 @@ extension AppFeature {
         case let .destination(.locked(.delegate(.switchAccount(accountID)))):
             let authClient = authClient
             return .run { send in
-                guard let credentials = try? await authClient.switchAccount(accountID) else { return }
-                await send(.activateAccount(credentials))
+                do {
+                    guard let credentials = try await authClient.switchAccount(accountID) else { return }
+                    await send(.activateAccount(credentials))
+                } catch {
+                    await send(.destination(.locked(.switchFailed)))
+                }
             }
         case let .destination(.locked(.delegate(.addAccountRequested(serverURL)))):
             return presentAddAccount(&state, on: serverURL)

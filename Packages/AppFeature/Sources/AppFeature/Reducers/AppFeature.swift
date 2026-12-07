@@ -259,7 +259,13 @@ public struct AppFeature {
             case let .destination(.authenticated(.mainTab(.delegate(.requireSignInChanged(accountID, requireSignIn))))):
                 let authClient = authClient
                 return .concatenate(
-                    .run { _ in try? await authClient.setRequireSignIn(accountID, requireSignIn) },
+                    .run { send in
+                        do {
+                            try await authClient.setRequireSignIn(accountID, requireSignIn)
+                        } catch {
+                            await send(.destination(.authenticated(.mainTab(.saveFailed))))
+                        }
+                    },
                     refreshAccounts
                 )
 

@@ -177,5 +177,19 @@ extension AppSuites {
             #expect(switched.value == [AppFixtures.accountB])
             #expect(ended.value.isEmpty, "switching never ends a session")
         }
+
+        @Test("A switch the keychain refuses on the lock is reported there and nothing else changes")
+        func lockSwitchFailureIsReported() async {
+            let store = makeStore(lockedState(), sessions: [policyA.locked]) {
+                $0.authClient.switchAccount = { _ in throw AuthClientError.network(TestSession.cookieValue) }
+            }
+
+            await store.send(.destination(.locked(.delegate(.switchAccount(AppFixtures.accountB)))))
+            await store.receive(\.destination.locked.switchFailed) {
+                guard var locked = $0.destination.locked else { return }
+                locked.problem = .switchFailed
+                $0.destination = .locked(locked)
+            }
+        }
     }
 }

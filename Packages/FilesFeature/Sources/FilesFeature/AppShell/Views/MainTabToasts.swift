@@ -13,6 +13,7 @@ struct MainTabToasts: ViewModifier {
     @State private var uploadMessage: DSToastMessage?
     @State private var downloadMessage: DSToastMessage?
     @State private var signedOutMessage: DSToastMessage?
+    @State private var saveFailedMessage: DSToastMessage?
     #if os(iOS)
         @Environment(\.isRegularLayout) private var isRegularLayout
     #endif
@@ -80,6 +81,14 @@ struct MainTabToasts: ViewModifier {
                     store.send(.signedOutNoticeDismissed)
                 }
             }, extraBottomInset: extraBottomInset)
+            .dsToast(dismissable($saveFailedMessage) {
+                if store.saveFailedNotice != nil {
+                    store.send(.saveFailedNoticeDismissed)
+                }
+            }, extraBottomInset: extraBottomInset)
+            .onChange(of: store.saveFailedNotice, initial: true) { _, notice in
+                saveFailedMessage = notice.map { DSToastMessage(icon: IconKit.errorFill, text: $0) }
+            }
             .onChange(of: store.downloadToast, initial: true) { _, message in
                 downloadMessage = message.map(downloadToastMessage)
             }
