@@ -1,5 +1,6 @@
 import AuthClient
 @testable import AuthFeature
+import CoreModels
 import Foundation
 import Testing
 import TestUtils
@@ -60,8 +61,8 @@ struct LoginDiagnosticsTests {
         #expect(LoginDiagnostics.describe(code: TestAccount.totpCode) == "6 digits")
         #expect(LoginDiagnostics.describe(code: " 123456 ") == "6 digits")
         #expect(LoginDiagnostics.describe(code: "12345") == "other, 5 characters")
-        #expect(LoginDiagnostics.describe(code: TestAccount.recoveryCode) == "other, 11 characters")
-        #expect(!LoginDiagnostics.describe(code: TestAccount.recoveryCode).contains("2HSMP"))
+        #expect(LoginDiagnostics.describe(code: SampleSecret.recoveryCode) == "other, 11 characters")
+        #expect(!LoginDiagnostics.describe(code: SampleSecret.recoveryCode).contains("2HSMP"))
     }
 
     @Test("a server address is described by scheme and port only")

@@ -61,14 +61,14 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             ),
             CodeSignInCase(
                 mode: .recovery,
-                typed: TestAccount.recoveryCode,
-                sentCode: TestAccount.recoveryCode,
+                typed: SampleSecret.recoveryCode,
+                sentCode: SampleSecret.recoveryCode,
                 sendingLog: "code: sending, other, 11 characters"
             ),
             CodeSignInCase(
                 mode: .recovery,
                 typed: " 2HSMP-G9ZSJ ",
-                sentCode: TestAccount.recoveryCode,
+                sentCode: SampleSecret.recoveryCode,
                 sendingLog: "code: sending, other, 11 characters"
             ),
         ]
@@ -239,7 +239,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             CodeInput(mode: .authenticator, typed: "abc", expected: ""),
             CodeInput(mode: .authenticator, typed: "\u{0663}\u{0664}5", expected: "5"),
             CodeInput(mode: .authenticator, typed: String(repeating: "1", count: 500), expected: "111111"),
-            CodeInput(mode: .recovery, typed: TestAccount.recoveryCode, expected: TestAccount.recoveryCode),
+            CodeInput(mode: .recovery, typed: SampleSecret.recoveryCode, expected: SampleSecret.recoveryCode),
             CodeInput(
                 mode: .recovery,
                 typed: String(repeating: "A", count: 500),

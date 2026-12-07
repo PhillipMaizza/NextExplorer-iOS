@@ -43,7 +43,7 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
     @Test(
         "Typing never sends a recovery code, and never sends a second check while one is running",
         arguments: [
-            NoAutoSubmitCase(mode: .recovery, phase: .idle, typed: TestAccount.recoveryCode),
+            NoAutoSubmitCase(mode: .recovery, phase: .idle, typed: SampleSecret.recoveryCode),
             NoAutoSubmitCase(mode: .authenticator, phase: .submitting, typed: TestAccount.totpCode),
         ]
     )
@@ -146,7 +146,7 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
     func logNeverHoldsWhatWasTyped() async {
         let clock = TestClock()
         let store = Support
-            .makeStore(secondFactorState(code: TestAccount.recoveryCode, mode: .recovery), clock: clock) {
+            .makeStore(secondFactorState(code: SampleSecret.recoveryCode, mode: .recovery), clock: clock) {
                 $0.authClient
                     .loginTOTP = { _, _ in throw AuthClientError.network("Could not connect to \(Support.host)") }
             }

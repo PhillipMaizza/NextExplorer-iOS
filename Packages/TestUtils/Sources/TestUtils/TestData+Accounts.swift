@@ -10,12 +10,8 @@ public enum TestAccount {
     /// A password the server rejects.
     public static let wrongPassword = "wrong"
     public static let rejectedPassword = "nope"
-    /// A backup code in the dashed eleven character form.
-    public static let recoveryCode = "2HSMP-G9ZSJ"
     /// A six digit code the server rejects.
     public static let invalidTotpCode = "000000"
-    /// A base32 authenticator secret.
-    public static let totpSecret = "JBSWY3DPEHPK3PXP"
 }
 
 public enum TestUser {

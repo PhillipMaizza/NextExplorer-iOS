@@ -83,12 +83,12 @@ struct AuthClientSecondFactorTests: AuthClientLiveHarness {
             let url = try #require(request.url)
             let body = try #require(request.httpBody)
             let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
-            #expect(json["code"] == TestAccount.recoveryCode)
+            #expect(json["code"] == SampleSecret.recoveryCode)
             let responseBody = try AuthClientFixture.secondFactorLoginRecoveryUsed.data()
             return try (responseBody, signInResponse(url: url, cookieValue: TestSession.loginCookieValue))
         }
 
-        _ = try await client.loginTOTP(serverURL, TestAccount.recoveryCode)
+        _ = try await client.loginTOTP(serverURL, SampleSecret.recoveryCode)
     }
 
     @Test("loginTOTP error path: a 401 carrying AUTH_INVALID_TOTP_CODE is invalidCode, nothing persisted")

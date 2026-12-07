@@ -37,7 +37,7 @@ extension FilesClientLiveTests {
 
             let setup = try await makeClient().beginTwoFactorSetup(serverURL)
 
-            #expect(setup.secret == TestAccount.totpSecret)
+            #expect(setup.secret == SampleSecret.totp)
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.httpMethod == HTTPMethod.post.rawValue)
             #expect(request.url?.path == "/api/auth/totp/start")
