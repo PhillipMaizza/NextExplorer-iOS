@@ -88,16 +88,7 @@ extension DestinationPickerFeature.State {
     }
 
     #Preview("New folder") {
-        var state = DestinationPickerFeature.State(
-            serverURL: URL(string: "https://example.com")!,
-            items: [FileItem(
-                name: SampleName.reportPDF,
-                path: SampleName.documents,
-                dateModified: .now,
-                size: 0,
-                kind: "pdf"
-            )]
-        )
+        var state = DestinationPickerFeature.State.previewSample()
         state.newFolder = .init(name: "Invoices/2026")
         return Color.clear.sheet(isPresented: .constant(true)) {
             PickerNewFolderSheet(store: Store(initialState: state) { EmptyReducer() })
@@ -106,5 +97,22 @@ extension DestinationPickerFeature.State {
 
     #Preview("Refusal") {
         PickerRefusalLine(message: L10n.Browse.destinationPickerIntoItself)
+    }
+#endif
+
+#if DEBUG
+    extension DestinationPickerFeature.State {
+        static func previewSample() -> Self {
+            Self(
+                serverURL: SampleServer.exampleURL,
+                items: [FileItem(
+                    name: SampleName.reportPDF,
+                    path: SampleName.documents,
+                    dateModified: .now,
+                    size: 0,
+                    kind: "pdf"
+                )]
+            )
+        }
     }
 #endif

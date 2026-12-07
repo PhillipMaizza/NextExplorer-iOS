@@ -202,7 +202,7 @@ private struct OfflineSelectionRow: View {
     OfflineSelectionView(
         store: Store(
             initialState: OfflineSelectionFeature.State(
-                serverURL: URL(string: "https://example.com")!
+                serverURL: SampleServer.exampleURL
             )
         ) {
             OfflineSelectionFeature()

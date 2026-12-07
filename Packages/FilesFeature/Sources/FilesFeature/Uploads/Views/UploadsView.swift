@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import DesignSystem
 import Localization
 import SwiftUI
@@ -111,7 +112,7 @@ struct UploadsView: View {
 
 #Preview {
     UploadsView(
-        store: Store(initialState: UploadsFeature.State(serverURL: URL(string: "https://example.com")!)) {
+        store: Store(initialState: UploadsFeature.State(serverURL: SampleServer.exampleURL)) {
             UploadsFeature()
         }
     )

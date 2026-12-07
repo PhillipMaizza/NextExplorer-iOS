@@ -274,7 +274,7 @@ private func previewFile(_ name: String, size: Int64) -> PickedFile {
         UploadReviewView(
             store: Store(
                 initialState: UploadReviewFeature.State(
-                    serverURL: URL(string: "https://example.com")!,
+                    serverURL: SampleServer.exampleURL,
                     files: [
                         previewFile(SampleName.beachJPG, size: 2_400_000),
                         previewFile("itinerary.pdf", size: 180_000),
@@ -292,7 +292,7 @@ private func previewFile(_ name: String, size: Int64) -> PickedFile {
         UploadReviewView(
             store: Store(
                 initialState: UploadReviewFeature.State(
-                    serverURL: URL(string: "https://example.com")!,
+                    serverURL: SampleServer.exampleURL,
                     startingDestination: "",
                     preparingCount: 3
                 )
@@ -307,7 +307,7 @@ private func previewFile(_ name: String, size: Int64) -> PickedFile {
             store: Store(
                 initialState: {
                     var state = UploadReviewFeature.State(
-                        serverURL: URL(string: "https://example.com")!,
+                        serverURL: SampleServer.exampleURL,
                         startingDestination: SampleName.documents
                     )
                     state.staging = .failed
