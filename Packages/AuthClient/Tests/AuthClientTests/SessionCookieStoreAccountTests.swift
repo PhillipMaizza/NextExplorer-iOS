@@ -89,6 +89,33 @@ struct SessionCookieStoreAccountTests: SessionCookieStoreSupport {
         #expect(cookieStorage.cookies(for: serverB)?.contains { $0.value == "bbb" } != true)
     }
 
+    @Test("a keychain write that fails stops a switch or a removal and leaves cookies and the stored set alone")
+    func failedSaveLeavesTheSetAlone() throws {
+        let inner = KeychainClient.inMemory()
+        let serverA = makeUniqueServerURL()
+        let serverB = makeUniqueServerURL()
+        let credsA = try credentials(
+            serverURL: serverA, value: SessionCookieConstants.firstCookieValue, username: TestAccount.username
+        )
+        let credsB = try credentials(
+            serverURL: serverB, value: SessionCookieConstants.secondCookieValue, username: TestUser.jane
+        )
+        let healthy = makeStore(keychainClient: inner)
+        try healthy.persist(credsA)
+        try healthy.persist(credsB)
+        var failing = inner
+        failing.save = { _, _ in throw CocoaError(.fileWriteUnknown) }
+        let store = makeStore(keychainClient: failing)
+
+        #expect(throws: (any Error).self) { try store.setActive(id: credsA.accountID) }
+        #expect(throws: (any Error).self) { try store.remove(id: credsB.accountID) }
+        #expect(throws: (any Error).self) { try store.clearActive() }
+
+        #expect(healthy.activeCredentials()?.accountID == credsB.accountID)
+        #expect(healthy.allSessions().count == 2)
+        #expect(cookieStorage.cookies(for: serverB)?.contains { $0.value == "bbb" } == true)
+    }
+
     @Test("remove edge case: removing the last account returns nil")
     func removeLastReturnsNil() throws {
         let store = makeStore(keychainClient: .inMemory())
