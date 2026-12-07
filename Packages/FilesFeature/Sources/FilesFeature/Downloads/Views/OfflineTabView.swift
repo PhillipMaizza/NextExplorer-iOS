@@ -6,8 +6,8 @@ import FilesClient
 import Localization
 import SwiftUI
 
-private enum Constants {
-    static let skeletonEntries = [
+enum OfflineTabSkeleton {
+    static let entries = [
         (8, 4, 7), (13, 5, 4), (6, 3, 9), (11, 4, 5), (16, 5, 6),
         (7, 3, 8), (10, 4, 4), (5, 4, 10), (12, 5, 5), (9, 3, 7),
     ].map { name, size, location in
@@ -19,9 +19,9 @@ private enum Constants {
 }
 
 #if os(macOS)
-    private typealias OfflineTable = MacOfflineTableView
+    typealias OfflineTable = MacOfflineTableView
 #else
-    private typealias OfflineTable = OfflinePadTable
+    typealias OfflineTable = OfflinePadTable
 #endif
 
 struct OfflineTabView: View {
@@ -30,21 +30,21 @@ struct OfflineTabView: View {
     /// Favorites, so a pinned favorite folder keeps its icon and color.
     var favorites: IdentifiedArrayOf<Favorite> = []
     /// The offline run's phase, kept here so the list updates per phase, not per progress tick.
-    @State private var offlinePhase = OfflineDownloadProgress.Phase.idle
+    @State var offlinePhase = OfflineDownloadProgress.Phase.idle
     /// The same list or grid choice as Browse and Favorites, so a folder opened from this tab keeps it.
-    @AppStorage(AppStorageKeys.browseViewMode) private var viewModeRaw = FileListViewMode.list.rawValue
+    @AppStorage(AppStorageKeys.browseViewMode) var viewModeRaw = FileListViewMode.list.rawValue
 
-    @State private var previewedDownload: LocalDownload?
-    @State private var isSortSheetPresented = false
+    @State var previewedDownload: LocalDownload?
+    @State var isSortSheetPresented = false
     /// Native `.zoom` open + swipe to dismiss morph between a kept file or download and its preview.
-    @Namespace private var previewTransition
-    @State private var sourceVisibility = PreviewSourceVisibility()
+    @Namespace var previewTransition
+    @State var sourceVisibility = PreviewSourceVisibility()
 
-    private var zoom: PreviewZoomContext {
+    var zoom: PreviewZoomContext {
         PreviewZoomContext(namespace: previewTransition, visibility: sourceVisibility)
     }
 
-    private var viewMode: FileListViewMode {
+    var viewMode: FileListViewMode {
         #if os(macOS)
             .list
         #else
@@ -52,13 +52,13 @@ struct OfflineTabView: View {
         #endif
     }
 
-    @Environment(\.isRegularLayout) private var isRegularLayout
+    @Environment(\.isRegularLayout) var isRegularLayout
 
-    private var isTable: Bool {
+    var isTable: Bool {
         isRegularLayout && viewMode != .grid
     }
 
-    private var isPadTable: Bool {
+    var isPadTable: Bool {
         #if os(iOS)
             isRegularLayout
         #else
@@ -67,7 +67,7 @@ struct OfflineTabView: View {
     }
 
     /// The pinned items to show: filtered by the search text and ordered like the downloads.
-    private var displayedPinned: [OfflinePinnedRootUsage] {
+    var displayedPinned: [OfflinePinnedRootUsage] {
         OfflineTabFeature.displayedPinned(
             offlineStore.usages,
             searchQuery: store.searchQuery,
@@ -77,145 +77,20 @@ struct OfflineTabView: View {
     }
 
     /// In select mode a pinned item is picked; otherwise a folder opens in place and a file in a preview.
-    private func pinnedTapped(_ root: OfflinePinnedRoot) {
+    func pinnedTapped(_ root: OfflinePinnedRoot) {
         store.send(store.isSelecting ? .pinnedSelectionToggled(path: root.path) : .pinnedItemTapped(root))
     }
 
     /// The one screen state, derived from the store: skeleton until the first response lands
     /// (`store.phase`), then error, empty, no results, or the list. `phase.errorMessage` is
     /// non nil only on a first load failure with nothing to show, so it needs no empty guard.
-    private var listPhase: ListPhase {
+    var listPhase: ListPhase {
         .derive(
             hasError: store.errorMessage != nil,
             hasLoaded: store.phase.hasLoaded,
             isEmpty: store.downloads.isEmpty && offlineStore.isEmpty,
             hasNoResults: !store.searchQuery.isEmpty && store.displayedDownloads.isEmpty && displayedPinned.isEmpty
         )
-    }
-
-    @ViewBuilder
-    private var downloadRows: some View {
-        let downloads = store.displayedDownloads
-        let firstID = downloads.first?.id
-        let lastID = downloads.last?.id
-        ForEach(downloads) { download in
-            DownloadListRow(
-                store: store,
-                download: download,
-                zoom: zoom,
-                isFirst: download.id == firstID,
-                isLast: download.id == lastID,
-                onPreview: { previewedDownload = download }
-            )
-        }
-    }
-
-    private var listContent: some View {
-        DSGroupedList {
-            if listPhase == .loading {
-                SkeletonFileRows(entries: Constants.skeletonEntries)
-            } else {
-                if isShowingPinned {
-                    OfflinePinnedSection(
-                        store: offlineStore,
-                        usages: displayedPinned,
-                        phase: offlinePhase,
-                        favorites: favorites,
-                        serverURL: store.serverURL,
-                        shouldShowThumbnails: store.preferences.shouldShowThumbnails,
-                        isSelecting: store.isSelecting,
-                        selectedPaths: store.selectedPinnedPaths,
-                        zoom: zoom,
-                        onOpen: pinnedTapped
-                    )
-                }
-                if isShowingPinned, !store.downloads.isEmpty {
-                    Section { downloadRows } header: { DSFieldLabel(L10n.Offline.sectionSavedEarlier) }
-                } else {
-                    downloadRows
-                }
-            }
-        }
-        .listStyle(.insetGrouped)
-        .scrollContentBackground(.hidden)
-        .modifier(OfflineTabDragToSelect(store: store, pinnedPaths: displayedPinned.map(\.root.path)))
-        .backgroundGradient()
-        .dismissKeyboardOnTap()
-    }
-
-    private var gridContent: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: FileGridMetrics.sectionSpacing) {
-                if listPhase == .loading {
-                    FileGrid {
-                        SkeletonGridCells(entries: Constants.skeletonEntries)
-                    }
-                } else {
-                    OfflinePinnedGrid(
-                        cells: OfflinePinnedGridCells(
-                            store: offlineStore,
-                            usages: displayedPinned,
-                            favorites: favorites,
-                            serverURL: store.serverURL,
-                            shouldShowThumbnails: store.preferences.shouldShowThumbnails,
-                            isSelecting: store.isSelecting,
-                            selectedPaths: store.selectedPinnedPaths,
-                            zoom: zoom,
-                            onOpen: pinnedTapped
-                        )
-                    ) {
-                        downloadCells
-                    }
-                }
-            }
-            .padding(FileGridMetrics.margin)
-            .animation(listPhase == .content ? DSMotion.listDiff : nil, value: store.displayedDownloads)
-        }
-        .modifier(OfflineTabDragToSelect(store: store, pinnedPaths: displayedPinned.map(\.root.path)))
-        .backgroundGradient()
-        .dismissKeyboardOnTap()
-    }
-
-    private var isShowingPinned: Bool {
-        !displayedPinned.isEmpty
-    }
-
-    private var downloadCells: some View {
-        ForEach(store.displayedDownloads) { download in
-            DownloadGridCell(
-                store: store,
-                download: download,
-                zoom: zoom,
-                onPreview: { previewedDownload = download }
-            )
-        }
-    }
-
-    private var stateOverlay: some View {
-        ListStateOverlay(
-            phase: listPhase,
-            loadPhase: store.phase,
-            emptyIcon: IconKit.availableOffline,
-            emptyMessage: L10n.Offline.tabEmpty,
-            noResultsMessage: L10n.EmptyState.noSearchMatches(store.searchQuery),
-            guide: .offline,
-            onRetry: { store.send(.refreshButtonTapped) }
-        )
-        .environment(\.showOffline, nil)
-    }
-
-    private var table: some View {
-        OfflineTable(
-            store: store,
-            offlineStore: offlineStore,
-            pinned: displayedPinned,
-            saved: store.displayedDownloads,
-            favorites: favorites,
-            onPreview: { previewedDownload = $0 }
-        )
-        #if os(iOS)
-        .previewZoom(zoom)
-        #endif
     }
 
     var body: some View {

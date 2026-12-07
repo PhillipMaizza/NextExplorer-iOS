@@ -10,59 +10,6 @@ import Localization
 /// the queue drains, the parent is told which folders changed so it can refetch just those.
 @Reducer
 public struct UploadsFeature {
-    public struct UploadJob: Equatable, Sendable, Identifiable {
-        public enum Status: Equatable, Sendable {
-            case queued, uploading, completed, failed(String)
-
-            var isTerminal: Bool {
-                switch self {
-                case .completed, .failed: true
-                case .queued, .uploading: false
-                }
-            }
-
-            var isFailed: Bool {
-                if case .failed = self {
-                    true
-                } else {
-                    false
-                }
-            }
-        }
-
-        public let id: UUID
-        public let fileURL: URL
-        public let fileName: String
-        public let destination: String
-        public var progress: Double
-        public var status: Status
-        /// When the job last entered `.uploading`. Used only to spot a job that has been
-        /// "uploading" implausibly long across a background/resume so it can be restarted.
-        public var startedAt: Date?
-        public var fractionPerSecond: Double?
-        public var size: Int64?
-        /// Whether the last failure was a transport one (offline, network) that a foreground retry can
-        /// fix. Server rejections, local errors and a timeout (the server may have stored the file, so
-        /// a retry could duplicate it) never are: those wait for a manual retry.
-        public var isTransportFailure = false
-        /// Automatic foreground requeues so far, capped so a job that keeps failing stops retrying.
-        public var autoRetryCount = 0
-
-        var estimatedSecondsRemaining: Double? {
-            guard status == .uploading, let fractionPerSecond, fractionPerSecond > 0 else { return nil }
-            return max(1 - progress, 0) / fractionPerSecond
-        }
-    }
-
-    /// Reported to the parent when the queue drains: what to toast, and which folders to
-    /// refetch (`changedPaths` is deduplicated destinations of everything that succeeded).
-    public struct FinishSummary: Equatable, Sendable {
-        public var uploadedCount: Int
-        public var failedCount: Int
-        public var lastDestination: String?
-        public var changedPaths: Set<String>
-    }
-
     @ObservableState
     public struct State: Equatable, Sendable {
         public var serverURL: URL
@@ -71,58 +18,6 @@ public struct UploadsFeature {
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
-        }
-
-        /// Anything still queued or uploading.
-        public var isActive: Bool {
-            jobs.contains { !$0.status.isTerminal }
-        }
-
-        public var failedCount: Int {
-            jobs.filter(\.status.isFailed).count
-        }
-
-        /// The bar stays up while uploads run *and* while failures are waiting to be retried
-        /// or dismissed.
-        public var isBarVisible: Bool {
-            isActive || failedCount > 0
-        }
-
-        var currentJob: UploadJob? {
-            jobs.first { $0.status == .uploading }
-        }
-
-        var completedCount: Int {
-            jobs.filter { $0.status == .completed }.count
-        }
-
-        var hasClearableJobs: Bool {
-            jobs.contains { $0.status.isTerminal }
-        }
-
-        var hasCompletedJobs: Bool {
-            jobs.contains { $0.status == .completed }
-        }
-
-        /// Files still waiting or in flight: the only count the bar shows, so it stays honest
-        /// even when a second batch is enqueued before the first drains.
-        var remainingCount: Int {
-            jobs.filter { !$0.status.isTerminal }.count
-        }
-
-        /// Share of the current queue that has landed, counting partial progress of the file in
-        /// flight. `nil` when nothing is queued.
-        var overallProgress: Double? {
-            guard !jobs.isEmpty else { return nil }
-            let inFlight = jobs.filter { $0.status == .uploading }.map(\.progress).reduce(0, +)
-            return (Double(completedCount) + inFlight) / Double(jobs.count)
-        }
-
-        var estimatedSecondsRemaining: Double? {
-            guard let current = currentJob, let fileSeconds = current.estimatedSecondsRemaining,
-                  let rate = current.fractionPerSecond else { return nil }
-            let queued = jobs.filter { $0.status == .queued }.count
-            return fileSeconds + Double(queued) / rate
         }
     }
 

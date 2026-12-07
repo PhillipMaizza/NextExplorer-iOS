@@ -8,7 +8,7 @@ import Localization
 import PhotosUI
 import SwiftUI
 
-private enum BrowseViewMode: String {
+enum BrowseViewMode: String {
     /// `table` is the Mac only sortable column view.
     case list, grid, table
 }
@@ -19,36 +19,36 @@ private enum BrowseViewMode: String {
 struct BrowseContentView: View {
     @Bindable var store: StoreOf<BrowseFeature>
     /// Observed only to refresh the offline badges when a download completes.
-    @AppStorage(AppStorageKeys.browseViewMode) private var viewModeRaw = BrowseViewMode.list.rawValue
-    @AppStorage(AppStorageKeys.keepClipboardAfterCopy) private var shouldKeepClipboardPreference = false
-    @State private var presented: Presented?
-    @State private var toastMessage: DSToastMessage?
+    @AppStorage(AppStorageKeys.browseViewMode) var viewModeRaw = BrowseViewMode.list.rawValue
+    @AppStorage(AppStorageKeys.keepClipboardAfterCopy) var shouldKeepClipboardPreference = false
+    @State var presented: Presented?
+    @State var toastMessage: DSToastMessage?
     /// Counts finished pulls to refresh, only as a `.hapticFeedback` trigger.
-    @State private var refreshCount = 0
-    @State private var photosSelection: [PhotosPickerItem] = []
+    @State var refreshCount = 0
+    @State var photosSelection: [PhotosPickerItem] = []
     /// Pairs each cell with the preview cover for the native `.zoom` open and swipe to dismiss.
-    @Namespace private var previewTransition
-    @State private var sourceVisibility = PreviewSourceVisibility()
+    @Namespace var previewTransition
+    @State var sourceVisibility = PreviewSourceVisibility()
     /// The image the gallery is currently showing (it swipes between siblings). Drives the
     /// cover's `.zoom` source and scrolls the matching cell into view, so dismissing after a
     /// swipe morphs back to the visible image instead of the one first tapped. `nil` until the
     /// gallery reports a page, then the tapped item's id is used.
-    @State private var galleryCurrentItemID: String?
-    @Environment(\.isSplitViewDetail) private var isSplitViewDetail
-    @Environment(\.isRegularLayout) private var isRegularLayout
+    @State var galleryCurrentItemID: String?
+    @Environment(\.isSplitViewDetail) var isSplitViewDetail
+    @Environment(\.isRegularLayout) var isRegularLayout
     /// The screen's bottom safe area (the home indicator), part of the path bar's clearance.
-    @State private var bottomSafeInset: CGFloat = 0
+    @State var bottomSafeInset: CGFloat = 0
     /// From the folder picker appearing until its sheet has fully closed.
-    @State private var isDestinationPickerOnScreen = false
-    @Shared(.inMemory(UploadBarChrome.visibilityKey)) private var isUploadBarVisible = false
-    @Shared(.inMemory(UploadBarChrome.heightKey)) private var uploadBarHeight = UploadBarChrome.fallbackHeight
+    @State var isDestinationPickerOnScreen = false
+    @Shared(.inMemory(UploadBarChrome.visibilityKey)) var isUploadBarVisible = false
+    @Shared(.inMemory(UploadBarChrome.heightKey)) var uploadBarHeight = UploadBarChrome.fallbackHeight
 
-    private var shareTarget: Binding<FileItem?> {
+    var shareTarget: Binding<FileItem?> {
         $store.shareTarget.sending(\.shareTargetChanged)
     }
 
     /// A Mac keeps a copied item on the clipboard after pasting, as Finder does; iOS asks.
-    private var shouldKeepClipboardAfterCopy: Bool {
+    var shouldKeepClipboardAfterCopy: Bool {
         #if os(macOS)
             true
         #else
@@ -56,7 +56,7 @@ struct BrowseContentView: View {
         #endif
     }
 
-    private var viewMode: BrowseViewMode {
+    var viewMode: BrowseViewMode {
         #if os(macOS)
             return .table
         #else
@@ -69,15 +69,15 @@ struct BrowseContentView: View {
     /// The root's title is rederived from `L10n` here rather than read from `store.title` (which
     /// captured it once at login) so it relocalizes live when the language changes. Pushed
     /// subfolders show their real folder name from `store.title`.
-    private var displayTitle: String {
+    var displayTitle: String {
         store.directoryPath.isEmpty ? L10n.Browse.navigationTitle : store.title
     }
 
-    private var previewSource: BrowsePreviewSource {
+    var previewSource: BrowsePreviewSource {
         BrowsePreviewSource(namespace: previewTransition, visibility: sourceVisibility)
     }
 
-    private func handleTap(_ item: FileItem) {
+    func handleTap(_ item: FileItem) {
         // A second tap while the row spinner is up cancels the in flight open (a slow fetch
         // has no other way out: the cover isn't presented yet).
         if previewSource.isOpening(item.id, in: store) {
@@ -142,7 +142,7 @@ struct BrowseContentView: View {
     }
 
     @ViewBuilder
-    private var loadingSkeleton: some View {
+    var loadingSkeleton: some View {
         if viewMode == .table {
             #if os(macOS)
                 MacBrowseTableSkeleton()
@@ -152,168 +152,7 @@ struct BrowseContentView: View {
         }
     }
 
-    private var browsingContent: some View {
-        Group {
-            if isInitialLoad {
-                BrowseDelayedSkeleton { loadingSkeleton }
-                    .transition(.opacity)
-            } else if viewMode == .table, isTableShown {
-                #if os(macOS)
-                    MacBrowseContentTable(
-                        store: store,
-                        shouldKeepClipboard: shouldKeepClipboardAfterCopy,
-                        isFilesPickerPresented: $presented.isPresenting(.filesPicker),
-                        onOpen: handleTap,
-                        isPeeking: $presented.isPresenting(.peek)
-                    ) { fileActionsMenu(for: $0) }
-                #else
-                    VStack(spacing: 0) {
-                        if store.isSearching {
-                            BrowseSearchPadTable(store: store)
-                        } else {
-                            BrowsePadTable(store: store, source: previewSource, onOpen: handleTap) {
-                                fileActionsMenu(for: $0)
-                            }
-                        }
-                    }
-                    .transition(.opacity)
-                #endif
-            } else if viewMode != .grid {
-                BrowseListContent(
-                    store: store,
-                    source: previewSource,
-                    shouldKeepClipboard: shouldKeepClipboardAfterCopy,
-                    bottomClearance: bottomChromeClearance,
-                    scrollTargetID: galleryCurrentItemID,
-                    onTap: handleTap
-                ) { fileActionsMenu(for: $0) }
-                    .transition(.opacity)
-            } else {
-                BrowseGridContent(
-                    store: store,
-                    source: previewSource,
-                    shouldKeepClipboard: shouldKeepClipboardAfterCopy,
-                    bottomClearance: bottomChromeClearance,
-                    scrollTargetID: galleryCurrentItemID,
-                    onTap: handleTap
-                ) { fileActionsMenu(for: $0) }
-                    .transition(.opacity)
-            }
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .animation(DSMotion.contentReveal, value: isInitialLoad)
-        .platformAccentTint()
-        .refreshable {
-            await store.send(.refreshButtonTapped).finish()
-            refreshCount += 1
-        }
-        #if os(macOS)
-        .toolbarRefresh(onRefresh: { await store.send(.refreshButtonTapped).finish() }) {
-            refreshCount += 1
-        }
-        .focusedSceneValue(
-            \.uploadToVisibleFolder,
-            !store.isSelecting && store.canUploadHere
-                ? UploadToVisibleFolderAction { presented = .filesPicker }
-                : nil
-        )
-        #endif
-        .focusedSceneValue(\.browseCreateAvailability, store.createAvailability)
-        .hapticFeedback(.success, trigger: refreshCount) { _, _ in store.phase.errorMessage == nil }
-        .hapticFeedback(.error, trigger: store.phase.errorMessage) { _, newValue in newValue != nil }
-        .overlay {
-            overlayStateContent
-                .id(overlayState)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                // Scoped to the overlay so an implicit animation can't catch sibling geometry
-                // settling on first appear (same fix as `SharedView`).
-                .animation(DSMotion.stateFade, value: overlayState)
-        }
-        .animation(DSMotion.stateFade, value: store.dataSource)
-        .safeAreaInset(edge: .top, spacing: 0) {
-            PinnedTitleSearchHeader(
-                title: displayTitle,
-                selectionTitle: store.isSelecting ? L10n.Common.selectedCount(store.selectedItems.count) : nil,
-                subtitle: store.headerSubtitle,
-                crumbs: store.headerCrumbs,
-                onCrumbTapped: { store.send(.delegate(.openPath(path: $0.path, title: $0.title))) },
-                searchText: $store.searchQuery.sending(\.searchQueryChanged),
-                shouldFadeIntoContent: viewMode != .table,
-                isSearchPending: store.isSearchPending,
-                inspector: store.inspectorToggle
-            ) {
-                BrowseSearchHeaderExtras(store: store)
-            }
-        }
-        .navigationBarTitleDisplayMode(.inline)
-        .navigationHistoryTitle(displayTitle)
-        #if os(iOS)
-            .modifier(PadBrowseChrome(
-                store: store,
-                shareTarget: shareTarget,
-                uploads: uploadBindings,
-                isGrid: .isGrid($viewModeRaw, grid: BrowseViewMode.grid.rawValue, list: BrowseViewMode.list.rawValue)
-            ))
-            .toolbar {
-                BrowseCompactToolbar(
-                    store: store,
-                    isGridView: viewMode == .grid,
-                    isTableView: viewMode == .table,
-                    showsTrash: store.shouldShowTrashButton && !isSplitViewDetail,
-                    shouldKeepClipboard: shouldKeepClipboardAfterCopy,
-                    uploads: uploadBindings,
-                    onToggleViewMode: {
-                        withAnimation(DSMotion.contentReveal) {
-                            viewModeRaw = (viewMode == .grid ? BrowseViewMode.list : .grid).rawValue
-                        }
-                    },
-                    onSort: { presented = .sort }
-                )
-            }
-        #endif
-            .modifier(UploadPickers(
-                isFilesPickerPresented: $presented.isPresenting(.filesPicker),
-                isPhotosPickerPresented: $presented.isPresenting(.photosPicker),
-                isCameraPresented: $presented.isPresenting(.camera),
-                isCameraDeniedAlertPresented: $presented.isPresenting(.cameraDenied),
-                photosSelection: $photosSelection,
-                onDocumentsPicked: { urls in
-                    guard !urls.isEmpty else { return }
-                    store.send(.beginUpload(.documents(urls)))
-                },
-                onPhotosPicked: { items in
-                    guard !items.isEmpty else { return }
-                    store.send(.beginUpload(.photos(items)))
-                    photosSelection = []
-                },
-                onCameraCaptured: { url in
-                    store.send(.beginUpload(.camera(url)))
-                }
-            ))
-        #if os(macOS)
-            .modifier(MacFinderDrop(
-                serverURL: store.serverURL,
-                scope: store.cacheScope,
-                isEnabled: store.canUploadHere && !store.isSelecting,
-                onDrop: { urls in store.send(.beginUpload(.documents(urls))) },
-                onDropItems: { items in
-                    guard !store.directoryPath.isEmpty else { return }
-                    store.send(.itemsDroppedFromOtherWindow(items, destination: store.directoryPath))
-                }
-            ))
-        #else
-            .modifier(IOSBrowseBackgroundDragDrop(store: store))
-        #endif
-            .selectModeChrome(isSelecting: store.isSelecting)
-            .prefersToolbarItemsInVerticalBar()
-            .toolbar { BrowseSelectionToolbar(store: store) { store.send(.shareTargetChanged($0)) } }
-            .modifier(BrowseListSheets(store: store, isSortSheetPresented: $presented.isPresenting(.sort)))
-        #if os(macOS)
-            .modifier(ArchivePeekPresenter(store: store))
-        #endif
-    }
-
-    private var previewPresentedBinding: Binding<Bool> {
+    var previewPresentedBinding: Binding<Bool> {
         Binding(
             get: { store.previewItem != nil && store.isPreviewContentReady && !store.isArchivePeek },
             set: {
@@ -324,7 +163,7 @@ struct BrowseContentView: View {
         )
     }
 
-    private var isTableShown: Bool {
+    var isTableShown: Bool {
         #if os(macOS)
             store.isSearching || !store.isSelecting
         #else
@@ -332,7 +171,7 @@ struct BrowseContentView: View {
         #endif
     }
 
-    private enum Presented {
+    enum Presented {
         case sort
         case peek
         case filesPicker
@@ -341,7 +180,7 @@ struct BrowseContentView: View {
         case cameraDenied
     }
 
-    private var uploadBindings: UploadPickerBindings {
+    var uploadBindings: UploadPickerBindings {
         UploadPickerBindings(
             files: $presented.isPresenting(.filesPicker),
             photos: $presented.isPresenting(.photosPicker),
@@ -350,7 +189,7 @@ struct BrowseContentView: View {
         )
     }
 
-    private func fileActionsMenu(for item: FileItem) -> some View {
+    func fileActionsMenu(for item: FileItem) -> some View {
         FileActionsMenu(
             store: store,
             item: item,
@@ -363,11 +202,11 @@ struct BrowseContentView: View {
     /// before `onAppear` starts it) or a retry after a failed first load. Drives the loading
     /// skeleton and suppresses the empty state so a fresh folder never flashes "folder is
     /// empty" for a frame.
-    private var overlayState: BrowseOverlayState {
+    var overlayState: BrowseOverlayState {
         BrowseOverlayState(store: store)
     }
 
-    private var overlayStateContent: some View {
+    var overlayStateContent: some View {
         BrowseOverlayContent(
             store: store,
             skeleton: { BrowseDelayedSkeleton { loadingSkeleton } },
@@ -375,18 +214,18 @@ struct BrowseContentView: View {
         )
     }
 
-    private var isInitialLoad: Bool {
+    var isInitialLoad: Bool {
         !store.isListingKnown && store.items.isEmpty && store.phase.errorMessage == nil
     }
 
-    private var bottomChromeClearance: CGFloat {
+    var bottomChromeClearance: CGFloat {
         let showsPathBar = !store.directoryPath.isEmpty && BrowseBreadcrumbBarMetrics
             .isShown(browseViewModeRaw: viewModeRaw)
         return (showsPathBar ? BrowseBreadcrumbBarMetrics.contentClearance + bottomSafeInset : 0)
             + (isUploadBarVisible ? uploadBarHeight + UploadBarChrome.gap : 0)
     }
 
-    private var emptyFolderActions: some View {
+    var emptyFolderActions: some View {
         BrowseEmptyFolderActions(
             store: store,
             title: displayTitle,

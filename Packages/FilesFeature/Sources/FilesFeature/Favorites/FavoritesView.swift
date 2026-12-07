@@ -6,28 +6,28 @@ import Localization
 import SwiftUI
 
 #if os(macOS)
-    private typealias FavoritesTable = MacFavoritesTableView
+    typealias FavoritesTable = MacFavoritesTableView
 #else
-    private typealias FavoritesTable = FavoritesPadTable
+    typealias FavoritesTable = FavoritesPadTable
 #endif
 
 struct FavoritesView: View {
     @Bindable var store: StoreOf<FavoritesFeature>
     /// One list or grid choice for Browse, Favorites and Offline, so switching it in one is switching it everywhere.
-    @AppStorage(AppStorageKeys.browseViewMode) private var viewModeRaw = FileListViewMode.list.rawValue
+    @AppStorage(AppStorageKeys.browseViewMode) var viewModeRaw = FileListViewMode.list.rawValue
 
     /// How far the list is pulled below rest, fed to the empty/error overlay so it follows the
     /// pull to refresh rubber band instead of staying pinned.
-    @State private var pullOffset: CGFloat = 0
+    @State var pullOffset: CGFloat = 0
     /// A file opened from a search hit grows from its row, as it does in Browse.
-    @Namespace private var previewTransition
-    @State private var sourceVisibility = PreviewSourceVisibility()
+    @Namespace var previewTransition
+    @State var sourceVisibility = PreviewSourceVisibility()
 
-    private var zoom: PreviewZoomContext {
+    var zoom: PreviewZoomContext {
         PreviewZoomContext(namespace: previewTransition, visibility: sourceVisibility)
     }
 
-    private var viewMode: FileListViewMode {
+    var viewMode: FileListViewMode {
         #if os(macOS)
             .list
         #else
@@ -35,13 +35,13 @@ struct FavoritesView: View {
         #endif
     }
 
-    @Environment(\.isRegularLayout) private var isRegularLayout
+    @Environment(\.isRegularLayout) var isRegularLayout
 
-    private var isTable: Bool {
+    var isTable: Bool {
         isRegularLayout && viewMode != .grid
     }
 
-    private var isPadTable: Bool {
+    var isPadTable: Bool {
         #if os(iOS)
             isRegularLayout
         #else
@@ -52,7 +52,7 @@ struct FavoritesView: View {
     /// The one screen state, derived from the store: skeleton until the first response lands
     /// (`store.phase`), then error / empty / no results / the list. `phase.errorMessage` is
     /// non nil only on a first load failure with nothing to show, so it needs no empty guard.
-    private var listPhase: ListPhase {
+    var listPhase: ListPhase {
         // The favorites list's own error / loading / empty precedence comes first (same shape as
         // every tab). Only once that resolves to `.content` while a query is active does the
         // screen follow the recursive search submachine instead: it shows file results across the
@@ -73,21 +73,21 @@ struct FavoritesView: View {
         return store.displayedSearchResults.isEmpty ? .noResults : .content
     }
 
-    private var overlayLoadPhase: DataPhase {
+    var overlayLoadPhase: DataPhase {
         store.isSearching ? store.searchPhase : store.phase
     }
 
-    private var bulkRemoveConfirmationBinding: Binding<Bool> {
+    var bulkRemoveConfirmationBinding: Binding<Bool> {
         // No op setter: the sheet is dismiss disabled and only closes through `DSAlertSheet`'s
         // own buttons, each driving the reducer directly.
         Binding(get: { store.bulkRemovePhase.isConfirming }, set: { _ in })
     }
 
-    private var bulkRemoveConfirmationTitle: String {
+    var bulkRemoveConfirmationTitle: String {
         L10n.Favorites.removeConfirm(store.selectedFavoriteIDs.count)
     }
 
-    private var stateOverlay: some View {
+    var stateOverlay: some View {
         ListStateOverlay(
             phase: listPhase,
             loadPhase: overlayLoadPhase,
@@ -118,7 +118,7 @@ struct FavoritesView: View {
             .instantPushOnMac(depth: store.path.count)
     }
 
-    private var rootContent: some View {
+    var rootContent: some View {
         Group {
             if store.isSearching {
                 FavoritesSearchResultsList(store: store, phase: listPhase, pullOffset: $pullOffset, zoom: zoom)
@@ -307,62 +307,6 @@ struct FavoritesView: View {
                     Task { @MainActor in store.send(.computeOfflineAvailability) }
                 }
             }
-    }
-
-    private var table: some View {
-        FavoritesTable(store: store, favorites: store.displayedFavorites)
-    }
-
-    private var listContent: some View {
-        // Bound once: the separator checks below would otherwise refilter the list per row.
-        let favorites = store.displayedFavorites
-        let firstID = favorites.first?.id
-        let lastID = favorites.last?.id
-        return DSGroupedList {
-            if listPhase == .loading {
-                SkeletonFileRows(entries: FavoritesSkeleton.entries)
-            } else {
-                ForEach(favorites) { favorite in
-                    FavoriteListRow(
-                        store: store,
-                        favorite: favorite,
-                        isFirst: favorite.id == firstID,
-                        isLast: favorite.id == lastID
-                    )
-                }
-                .onMove(perform: store.canReorder ? { store.send(.favoritesMoved($0, $1)) } : nil)
-            }
-        }
-        .listStyle(.insetGrouped)
-        .scrollContentBackground(.hidden)
-        .modifier(FavoritesDragToSelect(store: store))
-        .backgroundGradient()
-        .scrollPullOffset($pullOffset)
-        .dismissKeyboardOnTap()
-    }
-
-    private var gridContent: some View {
-        ScrollView {
-            FileGrid(.folders) {
-                if listPhase == .loading {
-                    SkeletonGridCells(entries: FavoritesSkeleton.entries)
-                } else {
-                    favoriteCells
-                }
-            }
-            .padding(FileGridMetrics.margin)
-            .animation(listPhase == .content ? DSMotion.listDiff : nil, value: store.displayedFavorites)
-        }
-        .modifier(FavoritesDragToSelect(store: store))
-        .backgroundGradient()
-        .scrollPullOffset($pullOffset)
-        .dismissKeyboardOnTap()
-    }
-
-    private var favoriteCells: some View {
-        ForEach(store.displayedFavorites) { favorite in
-            FavoriteGridCell(store: store, favorite: favorite)
-        }
     }
 }
 
