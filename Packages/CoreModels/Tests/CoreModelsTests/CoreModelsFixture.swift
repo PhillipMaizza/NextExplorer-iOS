@@ -205,6 +205,7 @@ enum CoreModelsFixture: String, FixtureFile {
     // MARK: two-factor
 
     case twoFactorEnabled = "two-factor/enabled"
+    case twoFactorMissingPending = "two-factor/missing-pending"
     case twoFactorMissingRequiredKeys = "two-factor/missing-required-keys"
     case twoFactorPendingNeverConfirmed = "two-factor/pending-never-confirmed"
     case twoFactorSetup = "two-factor/setup"

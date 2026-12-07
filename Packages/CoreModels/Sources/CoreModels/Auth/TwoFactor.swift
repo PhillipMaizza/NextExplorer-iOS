@@ -39,7 +39,7 @@ public struct TwoFactorStatus: Codable, Equatable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(
             isEnabled: container.decode(Bool.self, forKey: .isEnabled),
-            isPending: container.decodeIfPresent(Bool.self, forKey: .isPending) ?? false,
+            isPending: container.decode(Bool.self, forKey: .isPending),
             confirmedAt: container.decodeIfPresent(String.self, forKey: .confirmedAt),
             recoveryCodesLeft: container.decode(Int.self, forKey: .recoveryCodesLeft)
         )

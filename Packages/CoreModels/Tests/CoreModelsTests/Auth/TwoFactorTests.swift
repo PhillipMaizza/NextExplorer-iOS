@@ -35,6 +35,12 @@ struct TwoFactorTests {
         #expect(throws: DecodingError.self) { try JSONDecoder().decode(TwoFactorStatus.self, from: json) }
     }
 
+    @Test("edge case: a status without the pending key does not decode")
+    func missingPendingKeyFails() throws {
+        let json = try CoreModelsFixture.twoFactorMissingPending.data()
+        #expect(throws: DecodingError.self) { try JSONDecoder().decode(TwoFactorStatus.self, from: json) }
+    }
+
     @Test("decodes the setup the server draws")
     func decodesSetup() throws {
         let setup = try CoreModelsFixture.twoFactorSetup.decode(TwoFactorSetup.self)
