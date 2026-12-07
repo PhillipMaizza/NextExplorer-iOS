@@ -230,7 +230,7 @@ public extension ToggleOption where Detail == EmptyView {
             DSTextField("Label", text: .constant("Website"))
         }
         DialogField("Access Mode", hint: "People can open and download.") {
-            SegmentedPicker(
+            DSSegmentedControl(
                 "Access Mode",
                 options: ["Read Only", "Read & Write"],
                 selection: .constant("Read Only")
