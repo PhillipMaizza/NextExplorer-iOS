@@ -66,14 +66,7 @@ struct NextExplorerApp: App {
         AppFeature()
     }
 
-    /// Mirrors the same keys `SettingsView`'s Dark Mode toggle writes. Until the user
-    /// overrides it, no override is applied here and the app just follows the system.
-    @AppStorage(AppStorageKeys.appearanceOverrideSet) private var hasAppearanceOverride = false
-    @AppStorage(AppStorageKeys.prefersDarkMode) private var isDarkAppearanceOverride = false
-
-    private var appearanceMode: AppearanceMode {
-        AppearanceMode(hasOverride: hasAppearanceOverride, isDark: isDarkAppearanceOverride)
-    }
+    @AppStorage(AppStorageKeys.appearanceMode) private var appearanceMode = AppearanceMode.system
 
     @Environment(\.scenePhase) private var scenePhase
 
