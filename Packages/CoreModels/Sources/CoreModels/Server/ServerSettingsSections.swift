@@ -8,17 +8,31 @@ public struct UploadSettings: Equatable, Sendable, Codable {
     public static let fallbackMaxChunkSizeMiB = 512
     public static let defaultChunkSizeMiB = 8
 
-    public var isChunkedEnabled: Bool
-    public var isChunkedAutoFallback: Bool
+    public enum Chunking: Equatable, Sendable {
+        case off
+        case always
+        case autoFallback
+    }
+
+    public var chunking: Chunking
     public var chunkSizeBytes: Int
+
+    public var isChunkedEnabled: Bool {
+        get { chunking == .always }
+        set { chunking = newValue ? .always : (chunking == .always ? .off : chunking) }
+    }
+
+    public var isChunkedAutoFallback: Bool {
+        get { chunking == .autoFallback }
+        set { chunking = newValue ? .autoFallback : (chunking == .autoFallback ? .off : chunking) }
+    }
 
     public init(
         isChunkedEnabled: Bool = false,
         isChunkedAutoFallback: Bool = false,
         chunkSizeBytes: Int = defaultChunkSizeMiB * bytesPerMiB
     ) {
-        self.isChunkedEnabled = isChunkedEnabled
-        self.isChunkedAutoFallback = isChunkedAutoFallback
+        chunking = isChunkedEnabled ? .always : (isChunkedAutoFallback ? .autoFallback : .off)
         self.chunkSizeBytes = chunkSizeBytes
     }
 
@@ -29,9 +43,18 @@ public struct UploadSettings: Equatable, Sendable, Codable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let defaults = UploadSettings()
-        isChunkedEnabled = try container.value(.isChunkedEnabled, defaults.isChunkedEnabled)
-        isChunkedAutoFallback = try container.value(.isChunkedAutoFallback, defaults.isChunkedAutoFallback)
-        chunkSizeBytes = try container.value(.chunkSizeBytes, defaults.chunkSizeBytes)
+        try self.init(
+            isChunkedEnabled: container.value(.isChunkedEnabled, defaults.isChunkedEnabled),
+            isChunkedAutoFallback: container.value(.isChunkedAutoFallback, defaults.isChunkedAutoFallback),
+            chunkSizeBytes: container.value(.chunkSizeBytes, defaults.chunkSizeBytes)
+        )
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(isChunkedEnabled, forKey: .isChunkedEnabled)
+        try container.encode(isChunkedAutoFallback, forKey: .isChunkedAutoFallback)
+        try container.encode(chunkSizeBytes, forKey: .chunkSizeBytes)
     }
 
     /// The chunk size in whole MiB, kept within `1...maxMiB` the way the web page does.

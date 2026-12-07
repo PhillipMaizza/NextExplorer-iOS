@@ -201,6 +201,23 @@ struct ServerSettingsSectionsTests {
         #expect(try json(.init(ffprobePath: ""))["ffprobePath"] is NSNull)
         #expect(try json(.init()).isEmpty)
     }
+
+    @Test("Chunked uploads and the auto fallback exclude each other, and turning one off leaves the other alone")
+    func chunkingIsOneOfThreeStates() {
+        var settings = UploadSettings()
+        #expect(settings.chunking == .off)
+
+        settings.isChunkedEnabled = true
+        #expect(settings.chunking == .always)
+        settings.isChunkedAutoFallback = true
+        #expect(settings.chunking == .autoFallback)
+        #expect(!settings.isChunkedEnabled)
+
+        settings.isChunkedEnabled = false
+        #expect(settings.chunking == .autoFallback)
+        settings.isChunkedAutoFallback = false
+        #expect(settings.chunking == .off)
+    }
 }
 
 private enum Constants {
