@@ -94,8 +94,7 @@ struct TrashSettingsLoadingTests: TrashSettingsTestSupport {
             $0.zonesPhase = .loading
         }
         await store.receive(\.settingsResponse.success) {
-            $0.phase = .loaded
-            $0.isUnavailable = true
+            $0.phase = .unavailable
         }
         zonesGate.open()
         await store.receive(\.zonesResponse.success) { $0.zonesPhase = .loaded }
@@ -198,7 +197,7 @@ struct TrashSettingsLoadingTests: TrashSettingsTestSupport {
     @Test
     func aSaveInFlightIgnoresAnAppearingAgain() async {
         var state = loadedState()
-        state.isSaving = true
+        state.phase = .saving
         let store = store(state: state)
 
         await store.send(.onAppear)
@@ -210,7 +209,7 @@ struct TrashSettingsLoadingTests: TrashSettingsTestSupport {
     @Test
     func aReloadThatLandsDuringASaveIsIgnored() async {
         var state = loadedState()
-        state.isSaving = true
+        state.phase = .saving
         let store = store(state: state)
 
         await store.send(.settingsResponse(.success(SystemSettings(

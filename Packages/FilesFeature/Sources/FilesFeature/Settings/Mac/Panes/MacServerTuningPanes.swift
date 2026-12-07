@@ -246,7 +246,7 @@ struct RegularFolderSizeSettingsPane: View {
 
 #Preview("Uploads unavailable") {
     var state = UploadSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-    state.isUnavailable = true
+    state.phase = .unavailable
     return RegularUploadSettingsPane(store: Store(initialState: state) { EmptyReducer() })
 }
 

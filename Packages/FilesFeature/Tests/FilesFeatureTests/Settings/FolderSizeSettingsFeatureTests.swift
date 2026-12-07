@@ -96,7 +96,7 @@ struct FolderSizeSettingsFeatureTests {
         await store.receive(\.loadResponse.success) {
             $0.phase = .loaded
             $0.effectiveChoice = FolderSizeMode.off
-            $0.isUnavailable = true
+            $0.phase = .unavailable
         }
     }
 
@@ -171,7 +171,7 @@ struct FolderSizeSettingsFeatureTests {
     @Test
     func nothingReloadsWhileASaveIsInFlight() async {
         var state = loadedState(settings())
-        state.isSaving = true
+        state.phase = .saving
         let store = store(state: state)
 
         await store.send(.onAppear)
@@ -199,12 +199,12 @@ struct FolderSizeSettingsFeatureTests {
             SystemSettings(folderSize: FolderSizeSettings(mode: to, excluded: ExcludedPaths(paths: ["a"])))
         })
 
-        await store.send(.choiceChanged(to)) { $0.isSaving = true }
+        await store.send(.choiceChanged(to)) { $0.phase = .saving }
         await store.receive(.saveResponse(
             .success(FolderSizeSettings(mode: to, excluded: ExcludedPaths(paths: ["a"]))),
             replacesPaths: false
         )) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.loaded = FolderSizeSettings(mode: to, excluded: ExcludedPaths(paths: ["a"]))
             $0.effectiveChoice = to
         }
@@ -235,7 +235,7 @@ struct FolderSizeSettingsFeatureTests {
     @Test
     func aSecondModeChangeWhileSavingIsIgnored() async {
         var state = loadedState(settings(mode: .off))
-        state.isSaving = true
+        state.phase = .saving
         let store = store(state: state)
 
         await store.send(.choiceChanged(.full))
@@ -249,12 +249,12 @@ struct FolderSizeSettingsFeatureTests {
             throw FilesClientError.serverMessage(statusCode: 403, message: "Admin access required.")
         })
 
-        await store.send(.choiceChanged(.full)) { $0.isSaving = true }
+        await store.send(.choiceChanged(.full)) { $0.phase = .saving }
         await store.receive(.saveResponse(
             .failure(.serverMessage(statusCode: 403, message: "Admin access required.")),
             replacesPaths: false
         )) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.errorMessage = "Admin access required."
         }
 
@@ -268,9 +268,9 @@ struct FolderSizeSettingsFeatureTests {
         let echoed = settings(mode: .full, paths: ["a"])
         let store = store(state: state, update: { _ in SystemSettings(folderSize: echoed) })
 
-        await store.send(.choiceChanged(.full)) { $0.isSaving = true }
+        await store.send(.choiceChanged(.full)) { $0.phase = .saving }
         await store.receive(.saveResponse(.success(echoed), replacesPaths: false)) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.loaded = echoed
             $0.effectiveChoice = .full
         }

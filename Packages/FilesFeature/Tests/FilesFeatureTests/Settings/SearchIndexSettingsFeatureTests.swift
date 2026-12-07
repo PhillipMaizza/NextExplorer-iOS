@@ -112,7 +112,7 @@ struct SearchIndexSettingsFeatureTests {
         await store.receive(\.loadResponse.success) {
             $0.phase = .loaded
             $0.effectiveChoice = false
-            $0.isUnavailable = true
+            $0.phase = .unavailable
         }
     }
 
@@ -147,9 +147,9 @@ struct SearchIndexSettingsFeatureTests {
             update: { _ in SystemSettings(searchIndex: echoed) }
         )
 
-        await store.send(.choiceChanged(enabled)) { $0.isSaving = true }
+        await store.send(.choiceChanged(enabled)) { $0.phase = .saving }
         await store.receive(.saveResponse(.success(echoed), replacesPaths: false)) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.loaded = echoed
             $0.effectiveChoice = enabled
         }
@@ -181,9 +181,9 @@ struct SearchIndexSettingsFeatureTests {
             $0.draftPaths = ["raw"]
             $0.newPath = ""
         }
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveTapped) { $0.phase = .saving }
         await store.receive(.saveResponse(.success(echoed), replacesPaths: true)) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.loaded = echoed
             $0.draftPaths = ["normalised"]
         }
@@ -197,12 +197,12 @@ struct SearchIndexSettingsFeatureTests {
     func anEchoWithoutTheSearchIndexIsAFailedSave() async {
         let store = store(state: loadedState(settings()), update: { _ in SystemSettings() })
 
-        await store.send(.choiceChanged(true)) { $0.isSaving = true }
+        await store.send(.choiceChanged(true)) { $0.phase = .saving }
         await store.receive(.saveResponse(
             .failure(.decoding("Settings response carried no search index.")),
             replacesPaths: false
         )) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.errorMessage = L10n.Error.decoding
         }
     }

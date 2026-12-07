@@ -118,8 +118,7 @@ struct FolderSizeSettingsView: View {
     NavigationStack {
         FolderSizeSettingsView(store: Store(initialState: {
             var state = FolderSizeSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .loaded
-            state.isUnavailable = true
+            state.phase = .unavailable
             return state
         }()) { FolderSizeSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in SystemSettings() }

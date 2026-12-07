@@ -15,10 +15,15 @@ public struct UploadSettingsFeature {
         public var loaded: UploadSettings?
         public var draft = UploadSettings()
         public var maxChunkSizeMiB = UploadSettings.fallbackMaxChunkSizeMiB
-        public var phase: DataPhase = .idle
-        public var isSaving = false
+        var phase: SettingsFormPhase = .idle
+        var isSaving: Bool {
+            phase.isSaving
+        }
+
         public var errorMessage: String?
-        public var isUnavailable = false
+        var isUnavailable: Bool {
+            phase.isUnavailable
+        }
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
@@ -86,13 +91,12 @@ public struct UploadSettingsFeature {
 
             case let .loadResponse(.success(snapshot)):
                 state.phase = .loaded
-                state.isUnavailable = false
                 if let bytes = snapshot.features?.maxUploadChunkSizeBytes, bytes > 0 {
                     let mib = bytes / UploadSettings.bytesPerMiB
                     state.maxChunkSizeMiB = max(UploadSettings.minChunkSizeMiB, mib)
                 }
                 guard let uploads = snapshot.settings.uploads else {
-                    state.isUnavailable = true
+                    state.phase = .unavailable
                     return .none
                 }
                 let untouched = !state.isDirty
@@ -128,7 +132,7 @@ public struct UploadSettingsFeature {
 
             case .saveTapped:
                 guard state.isSaveEnabled else { return .none }
-                state.isSaving = true
+                state.phase = .saving
                 state.errorMessage = nil
                 var toSave = state.draft
                 if let loaded = state.loaded, state.chunkSizeMiB == loaded.chunkSizeMiB(maxMiB: state.maxChunkSizeMiB) {
@@ -150,13 +154,13 @@ public struct UploadSettingsFeature {
                 )
 
             case let .saveResponse(.success(uploads)):
-                state.isSaving = false
+                state.phase = .loaded
                 state.loaded = uploads
                 state.draft = uploads
                 return .send(.delegate(.saved))
 
             case let .saveResponse(.failure(error)):
-                state.isSaving = false
+                state.phase = .loaded
                 state.errorMessage = error.userMessage
                 return .none
 

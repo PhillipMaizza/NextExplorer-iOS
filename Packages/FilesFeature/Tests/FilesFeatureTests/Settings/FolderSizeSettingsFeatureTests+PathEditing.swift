@@ -15,9 +15,9 @@ extension FolderSizeSettingsFeatureTests {
         let echoed = settings(mode: .full)
         let store = store(state: state, update: { _ in SystemSettings(folderSize: echoed) })
 
-        await store.send(.choiceChanged(.full)) { $0.isSaving = true }
+        await store.send(.choiceChanged(.full)) { $0.phase = .saving }
         await store.receive(.saveResponse(.success(echoed), replacesPaths: false)) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.loaded = echoed
             $0.effectiveChoice = .full
         }
@@ -117,9 +117,9 @@ extension FolderSizeSettingsFeatureTests {
             $0.draftPaths = ["raw"]
             $0.newPath = ""
         }
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveTapped) { $0.phase = .saving }
         await store.receive(.saveResponse(.success(echoed), replacesPaths: true)) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.loaded = echoed
             $0.draftPaths = ["normalised"]
         }
@@ -151,9 +151,9 @@ extension FolderSizeSettingsFeatureTests {
             $0.draftPaths = ["a"]
             $0.newPath = ""
         }
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveTapped) { $0.phase = .saving }
         await store.receive(.saveResponse(.failure(.server(statusCode: 500)), replacesPaths: true)) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.errorMessage = L10n.Error.server(500)
         }
 
@@ -164,12 +164,12 @@ extension FolderSizeSettingsFeatureTests {
     func anEchoWithoutFolderSizeIsAFailedSave() async {
         let store = store(state: loadedState(settings()), update: { _ in SystemSettings() })
 
-        await store.send(.choiceChanged(.full)) { $0.isSaving = true }
+        await store.send(.choiceChanged(.full)) { $0.phase = .saving }
         await store.receive(.saveResponse(
             .failure(.decoding("Settings response carried no folder size.")),
             replacesPaths: false
         )) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.errorMessage = L10n.Error.decoding
         }
     }

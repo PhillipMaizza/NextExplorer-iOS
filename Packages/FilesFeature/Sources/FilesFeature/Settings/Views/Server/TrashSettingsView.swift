@@ -366,7 +366,6 @@ private func trashPreview(
 
 #Preview("Not an admin") {
     var state = TrashSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-    state.phase = .loaded
-    state.isUnavailable = true
+    state.phase = .unavailable
     return trashPreview(state, settings: SystemSettings())
 }

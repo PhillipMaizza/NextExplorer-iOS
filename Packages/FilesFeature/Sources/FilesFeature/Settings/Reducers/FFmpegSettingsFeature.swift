@@ -14,10 +14,15 @@ public struct FFmpegSettingsFeature {
         public let serverURL: URL
         public var loaded: FFmpegSettings?
         public var draft = FFmpegSettings()
-        public var phase: DataPhase = .idle
-        public var isSaving = false
+        var phase: SettingsFormPhase = .idle
+        var isSaving: Bool {
+            phase.isSaving
+        }
+
         public var errorMessage: String?
-        public var isUnavailable = false
+        var isUnavailable: Bool {
+            phase.isUnavailable
+        }
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
@@ -93,9 +98,8 @@ public struct FFmpegSettingsFeature {
 
             case let .loadResponse(.success(settings)):
                 state.phase = .loaded
-                state.isUnavailable = false
                 guard let ffmpeg = settings.ffmpeg else {
-                    state.isUnavailable = true
+                    state.phase = .unavailable
                     return .none
                 }
                 let untouched = !state.isDirty
@@ -125,7 +129,7 @@ public struct FFmpegSettingsFeature {
 
             case .saveTapped:
                 guard state.isSaveEnabled else { return .none }
-                state.isSaving = true
+                state.phase = .saving
                 state.errorMessage = nil
                 return .saveSettings(
                     filesClient,
@@ -141,13 +145,13 @@ public struct FFmpegSettingsFeature {
                 )
 
             case let .saveResponse(.success(ffmpeg)):
-                state.isSaving = false
+                state.phase = .loaded
                 state.loaded = ffmpeg
                 state.draft = ffmpeg
                 return .send(.delegate(.saved))
 
             case let .saveResponse(.failure(error)):
-                state.isSaving = false
+                state.phase = .loaded
                 state.errorMessage = error.userMessage
                 return .none
 

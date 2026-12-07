@@ -90,7 +90,7 @@ struct UploadSettingsView: View {
             state.loaded = uploads
             state.draft = uploads
             state.phase = .loaded
-            state.isSaving = true
+            state.phase = .saving
             return state
         }()) { UploadSettingsFeature() })
     }
@@ -112,8 +112,7 @@ struct UploadSettingsView: View {
     NavigationStack {
         UploadSettingsView(store: Store(initialState: {
             var state = UploadSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .loaded
-            state.isUnavailable = true
+            state.phase = .unavailable
             return state
         }()) { UploadSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in SystemSettings() }

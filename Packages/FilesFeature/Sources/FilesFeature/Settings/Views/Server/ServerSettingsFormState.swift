@@ -3,7 +3,7 @@ import SwiftUI
 
 protocol ServerSettingsFormState {
     var isUnavailable: Bool { get }
-    var phase: DataPhase { get }
+    var phase: SettingsFormPhase { get }
     var errorMessage: String? { get }
     var isSaving: Bool { get }
     var hasLoaded: Bool { get }

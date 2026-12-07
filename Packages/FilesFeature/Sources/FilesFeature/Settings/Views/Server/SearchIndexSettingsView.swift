@@ -115,8 +115,7 @@ struct SearchIndexSettingsView: View {
     NavigationStack {
         SearchIndexSettingsView(store: Store(initialState: {
             var state = SearchIndexSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .loaded
-            state.isUnavailable = true
+            state.phase = .unavailable
             return state
         }()) { SearchIndexSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in SystemSettings() }

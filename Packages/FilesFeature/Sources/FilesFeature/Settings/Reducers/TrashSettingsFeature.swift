@@ -17,10 +17,15 @@ public struct TrashSettingsFeature {
         public var loadedVersions: VersionsSettings?
         public var trashDraft = TrashDraft()
         public var versionsDraft = VersionsDraft()
-        public var phase: DataPhase = .idle
-        public var isSaving = false
+        var phase: SettingsFormPhase = .idle
+        var isSaving: Bool {
+            phase.isSaving
+        }
+
         public var errorMessage: String?
-        public var isUnavailable = false
+        var isUnavailable: Bool {
+            phase.isUnavailable
+        }
 
         public var zones: [TrashZone] = []
         public var zonesPhase: DataPhase = .idle
@@ -140,9 +145,8 @@ public struct TrashSettingsFeature {
 
             case let .settingsResponse(.success(settings)):
                 state.phase = .loaded
-                state.isUnavailable = false
                 guard let trash = settings.trash, let versions = settings.versions else {
-                    state.isUnavailable = true
+                    state.phase = .unavailable
                     return .none
                 }
                 if !state.isTrashDirty {
@@ -229,7 +233,7 @@ public struct TrashSettingsFeature {
                 if state.isVersionsDirty {
                     patch.versions = state.versionsDraft.parsed
                 }
-                state.isSaving = true
+                state.phase = .saving
                 state.errorMessage = nil
                 let sentTrash = patch.trash != nil
                 let sentVersions = patch.versions != nil
@@ -255,7 +259,7 @@ public struct TrashSettingsFeature {
                 return .merge(.cancel(id: CancelID.settings), saveEffect)
 
             case let .saveResponse(.success(saved)):
-                state.isSaving = false
+                state.phase = .loaded
                 if let trash = saved.trash {
                     state.loadedTrash = trash
                     state.trashDraft = TrashDraft(trash)
@@ -267,7 +271,7 @@ public struct TrashSettingsFeature {
                 return loadZones(&state)
 
             case let .saveResponse(.failure(error)):
-                state.isSaving = false
+                state.phase = .loaded
                 state.errorMessage = error.userMessage
                 return .none
 

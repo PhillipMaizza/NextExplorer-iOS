@@ -106,8 +106,7 @@ struct FFmpegSettingsView: View {
     NavigationStack {
         FFmpegSettingsView(store: Store(initialState: {
             var state = FFmpegSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .loaded
-            state.isUnavailable = true
+            state.phase = .unavailable
             return state
         }()) { FFmpegSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in SystemSettings() }
