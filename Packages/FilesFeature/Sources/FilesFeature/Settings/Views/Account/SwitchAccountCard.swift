@@ -175,7 +175,7 @@ private struct CardActionRow<Leading: View>: View {
 }
 
 #Preview("Switch account card") {
-    let serverURL = URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+    let serverURL = SampleServer.url
     SwitchAccountCard(
         accounts: [
             AccountSummary(id: "active", username: "Jane Doe", serverURL: serverURL, isActive: true, isAdmin: true),

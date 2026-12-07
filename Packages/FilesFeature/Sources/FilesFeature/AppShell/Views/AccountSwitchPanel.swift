@@ -333,7 +333,7 @@ private struct AccountRowFill: View {
 private func previewPanel(isAdmin: Bool) -> some View {
     AccountSwitchPanel(
         store: Store(initialState: SettingsFeature.State(
-            serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.url,
             user: isAdmin ? User.previewAdmin : User.preview
         )) { SettingsFeature() },
         width: 320,

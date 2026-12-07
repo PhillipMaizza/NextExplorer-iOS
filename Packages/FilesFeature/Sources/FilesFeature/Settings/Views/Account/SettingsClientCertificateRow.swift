@@ -1,5 +1,6 @@
 import ClientCertificateFeature
 import ComposableArchitecture
+import CoreModels
 import DesignSystem
 import Localization
 import SwiftUI
@@ -60,7 +61,7 @@ extension ClientCertificateFeature.Status {
 #Preview("Expiring soon") {
     List {
         SettingsClientCertificateRow(store: .settingsPreview(status: .installed(.init(
-            subject: "Example iPhone", expiresAt: Date().addingTimeInterval(3 * 24 * 60 * 60)
+            subject: "Example iPhone", expiresAt: Date().addingTimeInterval(3 * TimeInterval.day)
         ))))
     }
 }
@@ -68,7 +69,7 @@ extension ClientCertificateFeature.Status {
 #Preview("Expired") {
     List {
         SettingsClientCertificateRow(store: .settingsPreview(status: .installed(.init(
-            subject: "Example iPhone", expiresAt: Date().addingTimeInterval(-24 * 60 * 60)
+            subject: "Example iPhone", expiresAt: Date().addingTimeInterval(-TimeInterval.day)
         ))))
     }
 }

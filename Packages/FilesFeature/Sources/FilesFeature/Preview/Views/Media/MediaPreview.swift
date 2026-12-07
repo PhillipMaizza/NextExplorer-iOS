@@ -103,14 +103,14 @@ private struct MediaSources: Equatable {
             size: 1_048_576,
             kind: "mp4"
         ),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+        serverURL: SampleServer.url
     )
 }
 
 #Preview("Embedded audio") {
     MediaPreview(
         item: FileItem(name: "song.mp3", path: "Music", dateModified: .distantPast, size: 4_194_304, kind: "mp3"),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         isEmbedded: true
     )
 }

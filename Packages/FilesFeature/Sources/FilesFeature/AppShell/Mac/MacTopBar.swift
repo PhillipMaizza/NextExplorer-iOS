@@ -127,7 +127,7 @@
     #Preview("Top bar") {
         MacTopBar(
             store: Store(initialState: MainTabFeature.State(
-                serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+                serverURL: SampleServer.cloudURL,
                 user: User.preview
             )) { MainTabFeature() },
             sidebarWidth: SidebarWidth.ideal,

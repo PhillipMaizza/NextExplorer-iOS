@@ -100,7 +100,7 @@ struct SplitDetailBreadcrumb: View {
 }
 
 private enum PreviewSample {
-    static let serverURL = URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+    static let serverURL = SampleServer.url
 
     @MainActor
     static func store(tab: MainTabFeature.Tab, pushed: [(path: String, title: String)]) -> StoreOf<MainTabFeature> {

@@ -227,9 +227,9 @@ struct RegularTwoFactorSheet: View {
 }
 
 private enum PreviewFixtures {
-    static let serverURL = URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+    static let serverURL = SampleServer.url
     static let setup = TwoFactorSetup(
-        secret: "JBSWY3DPEHPK3PXP",
+        secret: SampleSecret.totp,
         uri: "otpauth://totp/NextExplorer:alice?secret=JBSWY3DPEHPK3PXP&issuer=NextExplorer"
     )
 
@@ -256,7 +256,7 @@ private enum PreviewFixtures {
 
 #Preview("Recovery codes") {
     PreviewFixtures.sheet(.showingRecoveryCodes([
-        "2HSMP-G9ZSJ", "K3QWE-7RTYU", "ABCDE-FGHJK", "MNPQR-STUVW",
+        SampleSecret.recoveryCode, "K3QWE-7RTYU", "ABCDE-FGHJK", "MNPQR-STUVW",
         "XY234-56789", "ZZ2AA-3BB44", "CC5DD-6EE77", "FF8GG-9HH22",
     ]))
 }

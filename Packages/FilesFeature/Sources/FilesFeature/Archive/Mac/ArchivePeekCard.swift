@@ -217,7 +217,7 @@
                         size: 10_200_000,
                         kind: "zip"
                     ),
-                    serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+                    serverURL: SampleServer.cloudURL
                 )
             ) {
                 ArchiveBrowserFeature()
@@ -233,7 +233,7 @@
     #Preview("Unreadable archive") {
         var state = ArchiveBrowserFeature.State(
             archive: FileItem(name: "old.rar", path: "Files", dateModified: .distantPast, size: 7, kind: "rar"),
-            serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+            serverURL: SampleServer.cloudURL
         )
         state.phase = .failed(L10n.Archive.unreadable)
         return ArchivePeekCard(

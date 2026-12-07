@@ -215,7 +215,7 @@ struct PermissionsSheet: View {
 
 // MARK: - Previews
 
-private let previewServerURL = URL(string: "https://cloud.example.com")!
+private let previewServerURL = SampleServer.cloudURL
 
 @MainActor
 private func permissionsPreview(
@@ -236,7 +236,7 @@ private func permissionsPreview(
 }
 
 private let previewFile = FileItem(
-    name: "report.pdf",
+    name: SampleName.reportPDF,
     path: SampleName.documents,
     dateModified: Date(),
     size: 1_024,

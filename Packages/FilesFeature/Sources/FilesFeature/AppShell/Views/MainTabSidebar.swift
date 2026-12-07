@@ -136,7 +136,7 @@ struct MainTabSidebar: View {
 @MainActor
 private func previewSidebar(selectedTab: MainTabFeature.Tab = .browse, isRail: Bool = false) -> some View {
     var state = MainTabFeature.State(
-        serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.cloudURL,
         user: User.preview
     )
     state.selectedTab = selectedTab

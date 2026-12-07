@@ -4,7 +4,7 @@ import SwiftUI
 private enum Constants {
     static let previewTileWidth: CGFloat = 110
     static let previewIconSize: CGFloat = 56
-    static let previewNames = [SampleName.photos, SampleName.documents, "notes.txt"]
+    static let previewNames = [SampleName.photos, SampleName.documents, SampleName.notesText]
 }
 
 /// What a grid tile's own content needs to draw select mode: the content decides where the accent

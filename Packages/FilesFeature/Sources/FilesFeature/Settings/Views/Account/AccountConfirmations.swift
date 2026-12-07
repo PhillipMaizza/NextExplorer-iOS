@@ -147,7 +147,7 @@ struct AccountConfirmations: ViewModifier {
 @MainActor
 private func confirmationsPreview(_ mutate: (inout SettingsFeature.State) -> Void) -> some View {
     var state = SettingsFeature.State(
-        serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.cloudURL,
         user: User.preview
     )
     mutate(&state)

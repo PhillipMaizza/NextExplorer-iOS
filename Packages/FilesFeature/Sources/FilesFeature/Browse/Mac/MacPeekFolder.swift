@@ -82,7 +82,7 @@
     }
 
     private enum PreviewFixture {
-        static let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+        static let serverURL = SampleServer.cloudURL
         static let folder = FileItem(
             name: "Contracts",
             path: SampleName.documents,

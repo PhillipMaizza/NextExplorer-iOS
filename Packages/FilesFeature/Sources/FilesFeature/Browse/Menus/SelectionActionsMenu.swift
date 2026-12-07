@@ -137,7 +137,13 @@ struct SelectionActionsMenu: View {
 
 @MainActor
 private enum PreviewSample {
-    static let report = FileItem(name: "report.pdf", path: "Docs", dateModified: .distantPast, size: 2_048, kind: "pdf")
+    static let report = FileItem(
+        name: SampleName.reportPDF,
+        path: "Docs",
+        dateModified: .distantPast,
+        size: 2_048,
+        kind: "pdf"
+    )
 
     static func menu(_ availability: SelectionActionsMenu.Availability) -> some View {
         SelectionActionsMenu(

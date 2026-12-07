@@ -33,7 +33,7 @@ struct BrowseFilterChipRow: View {
 @MainActor
 private func previewStore(kinds: [String], picked: Set<FileCategory> = []) -> StoreOf<BrowseFeature> {
     var state = BrowseFeature.State(
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         directoryPath: "",
         title: "Files"
     )

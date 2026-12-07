@@ -83,7 +83,7 @@ public struct CreateShareLinkFeature {
             self.isWritable = isWritable
             self.shouldCheckWritability = shouldCheckWritability
             label = itemName
-            expiresAt = now.addingTimeInterval(defaultExpiryDays * 24 * 60 * 60)
+            expiresAt = now.addingTimeInterval(defaultExpiryDays * TimeInterval.day)
         }
 
         /// Full logical path of the shared item: parent path plus name, matching the

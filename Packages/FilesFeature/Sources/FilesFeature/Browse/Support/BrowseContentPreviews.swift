@@ -13,7 +13,7 @@ extension BrowseFeature.State {
         mutate: (inout Self) -> Void = { _ in }
     ) -> Self {
         var state = Self(
-            serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.url,
             directoryPath: directoryPath,
             title: L10n.Browse.navigationTitle
         )

@@ -21,7 +21,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
     /// Every batch session's identifier starts with this, so the app knows which wake ups are its.
     static let identifierPrefix = "\(AppIdentity.bundleIdentifier).uploads."
     /// A day: room for big videos on a slow or interrupted link.
-    static let resourceTimeout: TimeInterval = 24 * 60 * 60
+    static let resourceTimeout: TimeInterval = .day
     /// A started batch with no live task and a staged one never started are leftovers after this.
     static let staleAge: TimeInterval = 60 * 60
     /// Another process (the extension) may still own a batch this young, so the app leaves it alone.
@@ -30,7 +30,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
     /// whatever its start date says.
     static let heartbeatAge: TimeInterval = 2 * 60
     /// How long the failed files of a finished batch stay on disk for a retry.
-    static let failedRetention: TimeInterval = 3 * 24 * 60 * 60
+    static let failedRetention: TimeInterval = 3 * TimeInterval.day
     /// After reconnecting, how long pending events get to arrive before a batch counts as abandoned.
     static let abandonGrace: TimeInterval = 30
     /// The system gives a wake up about 30 seconds; its completion handler is called before that.

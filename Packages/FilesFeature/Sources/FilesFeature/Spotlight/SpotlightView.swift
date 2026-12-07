@@ -293,7 +293,7 @@
 
     @MainActor
     private enum PreviewFixture {
-        static let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+        static let serverURL = SampleServer.cloudURL
 
         static func store(
             query: String,
@@ -312,13 +312,13 @@
         static let hits = [
             SearchResultItem(name: "Budgets", path: "", kind: SearchResultItem.directoryKind, isNameMatch: true),
             SearchResultItem(
-                name: "budget.xlsx",
+                name: SampleName.budgetXLSX,
                 path: SampleName.documents,
                 kind: SearchResultItem.fileKind,
                 isNameMatch: true
             ),
             SearchResultItem(
-                name: "notes.md", path: SampleName.documents, kind: SearchResultItem.fileKind,
+                name: SampleName.notesMarkdown, path: SampleName.documents, kind: SearchResultItem.fileKind,
                 matchLine: "budget for the trip", matchLineNumber: 12, isContentMatch: true
             ),
         ]

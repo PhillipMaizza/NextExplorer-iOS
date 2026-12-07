@@ -99,7 +99,7 @@
     }
 
     private enum PreviewSample {
-        static let serverURL = URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+        static let serverURL = SampleServer.url
 
         @MainActor
         static func page(_ name: String, kind: String, preload: GalleryPreload = GalleryPreload()) -> FileGalleryPage {

@@ -11,7 +11,7 @@
         static let wrongCodeMessage = "Invalid code"
         static let wrongPasswordMessage = "That password is not right."
         static let twoFactorSecret = UITestFixture.Credential.twoFactorSecret.rawValue
-        static let recoveryCodes = ["2HSMP-G9ZSJ", "K3QWE-7RTYU", "ABCDE-FGHJK", "MNPQR-STUVW"]
+        static let recoveryCodes = [SampleSecret.recoveryCode, "K3QWE-7RTYU", "ABCDE-FGHJK", "MNPQR-STUVW"]
 
         /// The signed in account's second factor and API tokens, kept in memory for one app launch so
         /// a UI test can turn two factor on and see it on, or make a token and see it listed.

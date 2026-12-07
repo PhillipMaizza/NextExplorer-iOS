@@ -84,7 +84,7 @@
         FavoritesPadTable(
             store: Store(
                 initialState: FavoritesFeature.State(
-                    serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+                    serverURL: SampleServer.url
                 )
             ) { FavoritesFeature() },
             favorites: FavoritePreviewData.favorites

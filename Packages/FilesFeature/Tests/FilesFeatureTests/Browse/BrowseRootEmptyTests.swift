@@ -64,7 +64,7 @@ struct BrowseRootEmptyTests {
 
     @Test("The Browse tab hands the account's admin role to its root")
     func browseTabPassesTheRoleToTheRoot() {
-        let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+        let serverURL = SampleServer.cloudURL
         #expect(BrowseTabFeature.State(serverURL: serverURL, isAdmin: true).root.isAdmin)
         #expect(!BrowseTabFeature.State(serverURL: serverURL).root.isAdmin)
     }

@@ -127,7 +127,7 @@ extension APIToken.Scope {
 private func createSheetPreview(isPasswordRequired: Bool, configure: (inout APITokensFeature.State) -> Void = { _ in
 }) -> some View {
     var state = APITokensFeature.State(
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         isPasswordRequired: isPasswordRequired,
         phase: .loaded
     )

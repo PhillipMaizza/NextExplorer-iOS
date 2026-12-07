@@ -10,7 +10,7 @@ extension AppFeature.State {
     static var previewSignedIn: Self {
         var state = Self()
         state.destination = .authenticated(AuthenticatedFeature.State(
-            serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.cloudURL,
             user: User.preview
         ))
         return state
@@ -21,7 +21,7 @@ extension AppFeature.State {
         state.destination = .locked(LockFeature.State(account: AccountSummary(
             id: "a",
             username: User.preview.username,
-            serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.cloudURL,
             isActive: true,
             requireSignIn: RequireSignIn(),
             isLocked: true

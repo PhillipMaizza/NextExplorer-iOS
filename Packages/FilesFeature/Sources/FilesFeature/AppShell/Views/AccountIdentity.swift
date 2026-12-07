@@ -68,7 +68,7 @@ struct AddAccountRing: View {
 }
 
 #Preview("Account identity") {
-    let serverURL = URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+    let serverURL = SampleServer.url
     VStack(alignment: .leading, spacing: .space16) {
         HStack {
             AccountIdentity(

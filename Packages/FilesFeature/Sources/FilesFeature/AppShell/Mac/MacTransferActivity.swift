@@ -157,7 +157,7 @@
     @MainActor
     private func transferPreviewStore() -> StoreOf<MainTabFeature> {
         Store(initialState: MainTabFeature.State(
-            serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.cloudURL,
             user: User.preview
         )) { MainTabFeature() } withDependencies: { $0.filesClient = .previewValue }
     }

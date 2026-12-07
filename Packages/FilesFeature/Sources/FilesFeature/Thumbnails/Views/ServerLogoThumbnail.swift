@@ -86,7 +86,7 @@ struct ServerLogoThumbnail: View {
 #Preview {
     ServerLogoThumbnail(
         branding: Branding(appName: Branding.defaultAppName, appLogoUrl: Branding.defaultLogoPath),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         size: .size48
     )
 }

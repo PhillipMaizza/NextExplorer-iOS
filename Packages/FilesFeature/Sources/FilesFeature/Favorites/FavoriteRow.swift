@@ -131,7 +131,7 @@ private extension Favorite {
 #Preview("List row") {
     let store = Store(
         initialState: FavoritesFeature.State(
-            serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+            serverURL: SampleServer.url
         )
     ) { FavoritesFeature() }
     return DSGroupedList {
@@ -144,7 +144,7 @@ private extension Favorite {
 #Preview("Grid cell") {
     let store = Store(
         initialState: FavoritesFeature.State(
-            serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+            serverURL: SampleServer.url
         )
     ) { FavoritesFeature() }
     return FavoriteGridCell(store: store, favorite: .preview)

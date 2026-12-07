@@ -1,3 +1,4 @@
+import CoreModels
 import DesignSystem
 import Foundation
 @preconcurrency import ImageIO
@@ -19,7 +20,7 @@ enum ProgressiveImageLoader {
         /// New bytes to accumulate before decoding another progressively sharper frame.
         static let emitThreshold = 96 * 1024
         /// Hard ceiling on the accumulated response, matching `NetworkClient`'s in memory cap.
-        static let maxResponseBytes = 32 * 1024 * 1024
+        static let maxResponseBytes = 32 * ByteSize.mebibyte
     }
 
     /// Emits successively sharper frames for `url`, then finishes. Finishing with no frames means the

@@ -126,7 +126,7 @@ private func previewStore(
     onDeviceIDs: Set<String> = []
 ) -> StoreOf<FavoritesFeature> {
     var state = FavoritesFeature
-        .State(serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"))
+        .State(serverURL: SampleServer.url)
     state.searchQuery = "budget"
     state.fileSearchResults = results.map { IdentifiedArray(uniqueElements: $0) }
     state.searchPhase = phase

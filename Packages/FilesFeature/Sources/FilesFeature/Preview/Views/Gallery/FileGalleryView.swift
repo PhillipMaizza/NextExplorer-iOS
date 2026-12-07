@@ -324,7 +324,7 @@ struct FileGalleryView: View {
 }
 
 @MainActor private enum PreviewSample {
-    static let serverURL = URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+    static let serverURL = SampleServer.url
     static let photo = FileItem(
         name: SampleName.vacationJPG,
         path: "",

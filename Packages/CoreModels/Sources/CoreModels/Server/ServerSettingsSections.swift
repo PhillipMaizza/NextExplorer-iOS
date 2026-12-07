@@ -3,7 +3,7 @@ import Foundation
 /// The `uploads` object of `GET /api/settings` (admin only). Mirrors `sanitizeUploads` in the
 /// backend's `settingsService.js`: chunked uploads and the auto fallback are mutually exclusive.
 public struct UploadSettings: Equatable, Sendable, Codable {
-    public static let bytesPerMiB = 1024 * 1024
+    public static let bytesPerMiB = ByteSize.mebibyte
     public static let minChunkSizeMiB = 1
     public static let fallbackMaxChunkSizeMiB = 512
     public static let defaultChunkSizeMiB = 8

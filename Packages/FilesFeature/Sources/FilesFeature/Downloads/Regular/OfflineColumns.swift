@@ -176,7 +176,7 @@ enum OfflinePreviewData {
     static let saved = [
         LocalDownload(
             url: URL(fileURLWithPath: "/tmp/report.pdf"),
-            fileName: "report.pdf",
+            fileName: SampleName.reportPDF,
             size: 1_200_000,
             modifiedDate: Date()
         ),

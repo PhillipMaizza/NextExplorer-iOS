@@ -197,7 +197,7 @@ struct InspectorPermissionsSection: View {
 #Preview("Sharing") {
     InspectorSharingSection(
         shares: [.previewCard(), .previewCard(target: .users, hasPassword: true)],
-        serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.cloudURL,
         onShare: {}
     )
     .padding(InspectorMetrics.padding)
@@ -208,7 +208,7 @@ struct InspectorPermissionsSection: View {
 #Preview("Not shared") {
     InspectorSharingSection(
         shares: [],
-        serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.cloudURL,
         onShare: {}
     )
     .padding(InspectorMetrics.padding)

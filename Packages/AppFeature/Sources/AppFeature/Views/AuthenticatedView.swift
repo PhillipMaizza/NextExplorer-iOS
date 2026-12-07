@@ -21,7 +21,7 @@ public struct AuthenticatedView: View {
     AuthenticatedView(
         store: Store(
             initialState: AuthenticatedFeature.State(
-                serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+                serverURL: SampleServer.url,
                 user: User.preview
             )
         ) {

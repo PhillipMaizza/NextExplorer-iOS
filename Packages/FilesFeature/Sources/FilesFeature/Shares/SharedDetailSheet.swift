@@ -132,7 +132,7 @@ extension Share {
 }
 
 /// The server every Shared preview pretends to talk to.
-let sharedPreviewServerURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+let sharedPreviewServerURL = SampleServer.cloudURL
 
 /// Shared state over the mock lists, loaded, with names resolved, for previews.
 @MainActor

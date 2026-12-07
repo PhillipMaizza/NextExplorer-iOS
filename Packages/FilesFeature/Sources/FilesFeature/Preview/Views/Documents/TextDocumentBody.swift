@@ -132,7 +132,7 @@ struct TextDocumentBody: View {
 #Preview("Code") {
     TextDocumentBody(
         item: FileItem(name: "config.json", path: "", dateModified: .distantPast, size: 24, kind: "json"),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         kind: "json",
         content: "{\n  \"key\": \"value\"\n}",
         text: .constant("{\n  \"key\": \"value\"\n}")
@@ -142,7 +142,7 @@ struct TextDocumentBody: View {
 #Preview("Editing") {
     TextDocumentBody(
         item: FileItem(name: SampleName.notesText, path: "", dateModified: .distantPast, size: 5, kind: "txt"),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         kind: "txt",
         content: "Hello",
         text: .constant("Hello, edited"),
@@ -153,7 +153,7 @@ struct TextDocumentBody: View {
 #Preview("Empty") {
     TextDocumentBody(
         item: FileItem(name: "empty.md", path: "", dateModified: .distantPast, size: 0, kind: "md"),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         kind: "md",
         content: "",
         text: .constant("")

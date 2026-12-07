@@ -1,3 +1,4 @@
+import CoreModels
 import Localization
 import SwiftUI
 
@@ -52,7 +53,7 @@ public struct CopyField: View {
 #Preview("Copy field") {
     VStack(spacing: .space16) {
         CopyField("https://cloud.example.com/share/k29fa", copyLabel: L10n.Common.copy) {}
-        CopyField("JBSWY3DPEHPK3PXP", copyLabel: L10n.Common.copy) {}
+        CopyField(SampleSecret.totp, copyLabel: L10n.Common.copy) {}
     }
     .padding(.space24)
     .previewCanvasWidth(.control)

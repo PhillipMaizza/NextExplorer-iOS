@@ -61,7 +61,7 @@ struct UnsupportedFilePreviewView: View {
         ),
         systemShare: .remote(
             FileItem(name: "invite.ics", path: SampleName.documents, dateModified: Date(), size: 2_048, kind: "ics"),
-            serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+            serverURL: SampleServer.cloudURL
         ),
         onDismiss: {},
         onShareLink: {},

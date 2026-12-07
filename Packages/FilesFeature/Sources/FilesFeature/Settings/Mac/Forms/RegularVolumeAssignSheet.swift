@@ -176,7 +176,7 @@ private struct BrowseRequest: Hashable {
 @MainActor
 private func volumeSheetPreview(editing volumeID: String? = nil, error: String? = nil) -> some View {
     var state = UserManagementFeature.State(
-        serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.cloudURL,
         currentUserID: "u1"
     )
     var sheet = UserManagementFeature.VolumeSheetState(userID: "u2", editingVolumeID: volumeID)

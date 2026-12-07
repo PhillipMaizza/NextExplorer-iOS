@@ -175,14 +175,14 @@
             Label { Text(folder.name) } icon: { IconKit.folderFill }
                 .modifier(MacFolderDropTarget(
                     folder: folder,
-                    serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+                    serverURL: SampleServer.cloudURL,
                     scope: "preview",
                     isEnabled: true
                 ) { _ in })
             Label { Text(file.name) } icon: { IconKit.document }
                 .modifier(MacFileDrag(
                     item: file,
-                    serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+                    serverURL: SampleServer.cloudURL,
                     scope: "preview",
                     isEnabled: true
                 ))

@@ -150,7 +150,7 @@ private struct UserManagementDialogs: ViewModifier {
 
 #Preview("Users") {
     var state = UserManagementFeature.State(
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         currentUserID: "u1"
     )
     state.users = IdentifiedArray(uniqueElements: User.previewManagedUsers)
@@ -163,7 +163,7 @@ private struct UserManagementDialogs: ViewModifier {
 
 #Preview("Users: grant admin alert") {
     var state = UserManagementFeature.State(
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         currentUserID: "u1"
     )
     state.users = IdentifiedArray(uniqueElements: User.previewManagedUsers)

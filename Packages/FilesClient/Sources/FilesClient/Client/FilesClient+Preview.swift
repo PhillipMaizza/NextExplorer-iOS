@@ -254,7 +254,7 @@ public extension FilesClient {
         fetchTwoFactorStatus: { _ in TwoFactorStatus(isEnabled: false) },
         beginTwoFactorSetup: { _ in
             TwoFactorSetup(
-                secret: "JBSWY3DPEHPK3PXP",
+                secret: SampleSecret.totp,
                 uri: "otpauth://totp/NextExplorer:preview?secret=JBSWY3DPEHPK3PXP&issuer=NextExplorer"
             )
         },

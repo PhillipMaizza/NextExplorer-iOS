@@ -11,7 +11,7 @@
     private enum Metrics {
         static let appIconSize: CGFloat = 16
         /// "View as Text" is for a quick look at the bytes, not for loading a disk image into memory.
-        static let rawTextByteLimit = 2 * 1024 * 1024
+        static let rawTextByteLimit = 2 * ByteSize.mebibyte
         /// Apps found for a type are reused this long, so a right click never waits on Launch
         /// Services, yet an app installed meanwhile soon shows up.
         static let appLookupLifetime: TimeInterval = 60
@@ -128,7 +128,7 @@
 
         /// A copy kept this long is assumed done with; older ones go the next time a file is
         /// opened elsewhere, so repeated opens never pile up on disk.
-        static let staleCopyLifetime: TimeInterval = 24 * 60 * 60
+        static let staleCopyLifetime: TimeInterval = .day
 
         static func removeStaleCopies(in root: URL, now: Date) {
             let fileManager = FileManager.default

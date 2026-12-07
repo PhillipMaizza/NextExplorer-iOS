@@ -3,7 +3,7 @@ import Foundation
 import NetworkClient
 
 extension FilesService {
-    static let maxLogoBytes = 2 * 1024 * 1024
+    static let maxLogoBytes = 2 * ByteSize.mebibyte
 
     func fetchPreferences(serverURL: URL) async throws -> UserPreferences {
         let url = serverURL.appendingPathComponent(APIPath.settings)
@@ -128,7 +128,8 @@ extension FilesService {
     /// rather than streamed from disk like `uploadFile`.
     func uploadServerLogo(serverURL: URL, jpegData: Data) async throws -> String {
         guard jpegData.count <= Self.maxLogoBytes else {
-            throw FilesClientError.decoding("Logo image exceeds the \(Self.maxLogoBytes / (1024 * 1024)) MB limit.")
+            throw FilesClientError
+                .decoding("Logo image exceeds the \(Self.maxLogoBytes / (ByteSize.mebibyte)) MB limit.")
         }
         let url = serverURL.appendingPathComponent(APIPath.uploadLogo)
         let boundary = "Boundary-\(UUID().uuidString)"

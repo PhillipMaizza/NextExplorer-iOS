@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import DesignSystem
 import Localization
 import SwiftUI
@@ -126,7 +127,7 @@ private extension LocalDownload {
     static var preview: LocalDownload {
         LocalDownload(
             url: URL(fileURLWithPath: "/tmp/Documents/Downloads/report.pdf"),
-            fileName: "report.pdf",
+            fileName: SampleName.reportPDF,
             size: 245_000,
             modifiedDate: Date()
         )

@@ -338,14 +338,14 @@ struct ImageGalleryPage: View {
             size: 2_400_000,
             kind: "jpg"
         ),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+        serverURL: SampleServer.url
     )
 }
 
 #Preview("Animated") {
     ImageGalleryPage(
         item: FileItem(name: "loop.gif", path: "", dateModified: .distantPast, size: 512_000, kind: "gif"),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+        serverURL: SampleServer.url
     )
 }
 
@@ -358,7 +358,7 @@ struct ImageGalleryPage: View {
             size: 2_400_000,
             kind: "jpg"
         ),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         isNear: false
     )
 }

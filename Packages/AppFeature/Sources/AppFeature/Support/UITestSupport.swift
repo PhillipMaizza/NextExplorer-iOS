@@ -249,7 +249,7 @@
             SessionCredentials(
                 serverBaseURL: serverURL,
                 authMode: .local,
-                cookieName: "connect.sid",
+                cookieName: AuthClientConfiguration.CookieName.local,
                 cookieValue: "uitest-cookie",
                 cookieDomain: serverURL.host ?? UITestFixture.Host.primary.rawValue,
                 cookiePath: "/",

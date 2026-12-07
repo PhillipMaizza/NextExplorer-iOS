@@ -47,7 +47,7 @@
                 size: 24_576,
                 kind: "xlsx"
             ),
-            serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.url,
             onDismiss: {}
         )
     }

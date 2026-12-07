@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import DesignSystem
 import FilesClient
 import SwiftUI
@@ -44,7 +45,7 @@ struct BrowseTabView: View {
     BrowseTabView(
         store: Store(
             initialState: BrowseTabFeature.State(
-                serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+                serverURL: SampleServer.url
             )
         ) {
             BrowseTabFeature()

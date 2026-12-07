@@ -169,7 +169,7 @@ struct RegularChangePasswordSheet: View {
 @MainActor
 private func userSheetsState() -> UserManagementFeature.State {
     UserManagementFeature.State(
-        serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.cloudURL,
         currentUserID: "u1"
     )
 }
@@ -208,7 +208,7 @@ private func userSheetsState() -> UserManagementFeature.State {
 #Preview("Change password") {
     RegularChangePasswordSheet(
         store: Store(initialState: ChangePasswordFeature
-            .State(serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")))
+            .State(serverURL: SampleServer.cloudURL))
         {
             ChangePasswordFeature()
         },

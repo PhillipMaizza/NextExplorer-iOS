@@ -302,7 +302,7 @@ struct RegularUserDetailForm: View {
 @MainActor
 private func userDetailPreview(_ tab: UserManagementFeature.DetailTab) -> some View {
     var state = UserManagementFeature.State(
-        serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.cloudURL,
         currentUserID: "u1"
     )
     state.users = IdentifiedArray(uniqueElements: User.previewManagedUsers)

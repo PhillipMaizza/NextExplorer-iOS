@@ -85,7 +85,7 @@ public struct QAHarness: View {
             file("Budget 2026.xlsx", "xlsx", 512_000, "2026-09-09", thumb: false),
             file("Proposal.docx", "docx", 340_000, "2026-09-07", thumb: false),
             file("Archive.zip", "zip", 6_700_000, "2026-09-06", thumb: false),
-            file("README.md", "md", 8_400, "2026-09-05", thumb: false),
+            file(SampleName.readme, "md", 8_400, "2026-09-05", thumb: false),
         ])
     }
 

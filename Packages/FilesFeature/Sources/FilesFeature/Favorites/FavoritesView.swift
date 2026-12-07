@@ -318,7 +318,7 @@ struct FavoritesView: View {
     FavoritesView(
         store: Store(
             initialState: FavoritesFeature.State(
-                serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+                serverURL: SampleServer.url
             )
         ) {
             FavoritesFeature()
@@ -332,7 +332,7 @@ struct FavoritesView: View {
     FavoritesView(
         store: Store(
             initialState: FavoritesFeature.State(
-                serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+                serverURL: SampleServer.url
             )
         ) {
             FavoritesFeature()

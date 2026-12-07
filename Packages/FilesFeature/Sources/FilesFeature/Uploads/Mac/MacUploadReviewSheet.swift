@@ -129,7 +129,7 @@
 
     #Preview("Ready") {
         uploadReviewPreview(UploadReviewFeature.State(
-            serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.cloudURL,
             files: [
                 PickedFile(
                     fileURL: URL(fileURLWithPath: "/tmp/beach.jpg"),
@@ -148,7 +148,7 @@
 
     #Preview("Preparing") {
         uploadReviewPreview(UploadReviewFeature.State(
-            serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.cloudURL,
             startingDestination: "",
             preparingCount: 3
         ))

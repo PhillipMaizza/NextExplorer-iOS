@@ -1,3 +1,4 @@
+import CoreModels
 import DesignSystem
 import Foundation
 
@@ -5,7 +6,7 @@ enum ThumbnailMemoryCache {
     nonisolated(unsafe) static let shared: NSCache<NSURL, PlatformImage> = {
         let cache = NSCache<NSURL, PlatformImage>()
         cache.countLimit = 400
-        cache.totalCostLimit = 96 * 1024 * 1024
+        cache.totalCostLimit = 96 * ByteSize.mebibyte
         return cache
     }()
 

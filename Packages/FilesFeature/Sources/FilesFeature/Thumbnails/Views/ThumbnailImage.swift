@@ -350,7 +350,7 @@ struct ThumbnailImage: View {
             $0.localThumbnailStore.thumbnail = { _, _, _ in PreviewSeed.jpeg }
         } operation: {
             ThumbnailImage(
-                serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+                serverURL: SampleServer.url,
                 path: "Photos/beach.jpg",
                 signature: "0|0",
                 fallbackIcon: IconKit.document,
@@ -366,7 +366,7 @@ struct ThumbnailImage: View {
 
 #Preview("Falls back to icon (previewValue has no thumbnails)") {
     ThumbnailImage(
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         path: "Photos/vacation.jpg",
         signature: "0|0",
         fallbackIcon: IconKit.document,

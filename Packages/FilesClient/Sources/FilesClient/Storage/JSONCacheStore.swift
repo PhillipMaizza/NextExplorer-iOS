@@ -71,8 +71,8 @@ extension JSONCacheStore: DependencyKey {
         static let directoryName = CacheLayout.listCacheName
         static let fileExtension = "json"
         static let maxEntries = 200
-        static let maxTotalBytes: Int64 = 8 * 1024 * 1024
-        static let maxEntryBytes = 2 * 1024 * 1024
+        static let maxTotalBytes: Int64 = .init(8 * ByteSize.mebibyte)
+        static let maxEntryBytes = 2 * ByteSize.mebibyte
     }
 
     final class Storage: @unchecked Sendable {

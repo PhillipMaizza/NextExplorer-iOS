@@ -165,7 +165,7 @@ struct OfflineSettingsSection: View {
 }
 
 private enum PreviewFixture {
-    static let serverURL = URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+    static let serverURL = SampleServer.url
     static let user = User.preview
     static let offlineSizeBytes: Int64 = 48_000_000
     static let filesTotal = 12
@@ -182,7 +182,7 @@ private func offlinePreviewStore(
         $0.filesTotal = PreviewFixture.filesTotal
         $0.filesDone = PreviewFixture.filesDone
         $0.unitsDone = Double(PreviewFixture.filesDone)
-        $0.currentName = "report.pdf"
+        $0.currentName = SampleName.reportPDF
     }
     var state = SettingsFeature.State(serverURL: PreviewFixture.serverURL, user: PreviewFixture.user)
     state.offlineSize = offlineSize

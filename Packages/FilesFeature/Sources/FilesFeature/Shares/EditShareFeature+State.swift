@@ -35,7 +35,7 @@ public extension EditShareFeature.State {
         openedExpiresAt = opened.date
     }
 
-    internal static let secondsPerDay: TimeInterval = 24 * 60 * 60
+    internal static let secondsPerDay: TimeInterval = .day
 
     var isExpiryEnabled: Bool {
         expiryPreset != .never

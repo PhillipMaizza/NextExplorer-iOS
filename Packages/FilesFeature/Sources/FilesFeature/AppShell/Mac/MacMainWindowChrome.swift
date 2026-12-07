@@ -62,7 +62,7 @@
         Text(verbatim: "Browse")
             .previewCanvas(.window)
             .modifier(MacMainWindowChrome(store: Store(initialState: MainTabFeature.State(
-                serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+                serverURL: SampleServer.cloudURL,
                 user: User.preview
             )) { MainTabFeature() } withDependencies: { $0.filesClient = .previewValue }))
     }

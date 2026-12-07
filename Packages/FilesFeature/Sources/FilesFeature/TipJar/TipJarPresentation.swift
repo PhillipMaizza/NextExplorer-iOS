@@ -85,7 +85,7 @@ private struct TipJarSheetHost: ViewModifier {
 
 #Preview("Tip jar") {
     var state = SettingsFeature.State(
-        serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.cloudURL,
         user: User.preview
     )
     state.tipJar = TipJarFeature.State()

@@ -152,7 +152,7 @@ private func previewDetailState(
     mutate: (inout UserManagementFeature.State) -> Void = { _ in }
 ) -> UserManagementFeature.State {
     var state = UserManagementFeature.State(
-        serverURL: URL(string: "https://nextexplorer.example.com")!,
+        serverURL: SampleServer.url,
         currentUserID: "u1"
     )
     state.users = IdentifiedArray(uniqueElements: User.previewManagedUsers)

@@ -203,7 +203,7 @@
     #Preview("Loading") {
         ArchiveBrowserView(
             item: FileItem(name: "bundle.zip", path: "", dateModified: Date(), size: 0, kind: "zip"),
-            serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.url,
             onDismiss: {}
         )
     }

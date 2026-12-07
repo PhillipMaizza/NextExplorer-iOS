@@ -236,7 +236,7 @@ struct TextFilePreviewView: View {
 #Preview("Loading") {
     TextFilePreviewView(
         item: FileItem(name: SampleName.notesText, path: "", dateModified: Date(), size: 0, kind: "txt"),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         fileName: SampleName.notesText,
         kind: "txt",
         content: nil,
@@ -254,7 +254,7 @@ struct TextFilePreviewView: View {
 #Preview("Reading") {
     TextFilePreviewView(
         item: FileItem(name: SampleName.readme, path: "", dateModified: Date(), size: 0, kind: "md"),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         fileName: SampleName.readme,
         kind: "md",
         content: "# NextExplorer\n\nA native iOS client for NextExplorer.",
@@ -272,7 +272,7 @@ struct TextFilePreviewView: View {
 #Preview("Saving") {
     TextFilePreviewView(
         item: FileItem(name: "config.json", path: "", dateModified: Date(), size: 0, kind: "json"),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         fileName: "config.json",
         kind: "json",
         content: "{\n  \"key\": \"value\"\n}",
@@ -290,7 +290,7 @@ struct TextFilePreviewView: View {
 #Preview("Error") {
     TextFilePreviewView(
         item: FileItem(name: SampleName.notesText, path: "", dateModified: Date(), size: 0, kind: "txt"),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         fileName: SampleName.notesText,
         kind: "txt",
         content: nil,

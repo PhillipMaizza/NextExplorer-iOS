@@ -74,7 +74,7 @@ extension StoreOf<FavoritesFeature> {
 
 @MainActor
 private enum PreviewData {
-    static let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+    static let serverURL = SampleServer.cloudURL
 
     static func store(phase: DataPhase, isOpen: Bool = true) -> StoreOf<FavoritesFeature> {
         var state = FavoritesFeature.State(serverURL: serverURL)

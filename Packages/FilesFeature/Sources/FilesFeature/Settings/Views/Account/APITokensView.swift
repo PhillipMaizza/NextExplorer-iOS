@@ -147,7 +147,7 @@ private struct APITokenRow: View {
 }
 
 private enum PreviewFixtures {
-    static let serverURL = URL(string: "https://nextexplorer.example.com")!
+    static let serverURL = SampleServer.url
     static let tokens = [
         APIToken(
             id: "t1",

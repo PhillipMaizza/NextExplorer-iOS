@@ -5,7 +5,7 @@ extension SettingsFeature.State {
     /// A signed in admin, for the Mac Settings tab previews.
     static var macPreview: Self {
         Self(
-            serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.url,
             user: User.previewAdmin
         )
     }

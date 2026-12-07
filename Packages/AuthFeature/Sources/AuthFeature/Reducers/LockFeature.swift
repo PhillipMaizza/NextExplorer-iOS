@@ -217,7 +217,7 @@ public struct LockFeature {
 
 public extension LockFeature.State {
     static func preview(authMode: AuthMode) -> Self {
-        let serverURL = URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+        let serverURL = SampleServer.url
         return Self(
             account: AccountSummary(
                 id: SessionCredentials.accountID(serverURL: serverURL, username: "alex"),

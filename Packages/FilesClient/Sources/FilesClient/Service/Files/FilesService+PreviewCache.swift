@@ -23,7 +23,7 @@ extension FilesService {
     /// rendered PDF first pages.
     static let flatScopedCacheSubdirectories = CacheLayout.flatScopedDirectories
 
-    static let previewCacheMaxBytes: Int64 = 512 * 1024 * 1024
+    static let previewCacheMaxBytes: Int64 = .init(512 * ByteSize.mebibyte)
 
     /// The on disk cache slot for `item`'s downloaded preview: the directory, the file
     /// itself, and its staleness sidecar. RAW formats always come back as a JPEG stream

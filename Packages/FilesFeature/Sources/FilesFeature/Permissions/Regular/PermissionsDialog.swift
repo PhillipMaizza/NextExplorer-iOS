@@ -123,14 +123,14 @@ private func permissionsPreview(
     ownerDraft: String? = nil
 ) -> some View {
     let item = FileItem(
-        name: isDirectory ? SampleName.projects : "report.pdf",
+        name: isDirectory ? SampleName.projects : SampleName.reportPDF,
         path: "Files/Developer",
         dateModified: Date(),
         size: 1_024,
         kind: isDirectory ? FileItem.directoryKind : "pdf"
     )
     var state = PermissionsFeature.State(
-        serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.cloudURL,
         item: item
     )
     if let permissions {

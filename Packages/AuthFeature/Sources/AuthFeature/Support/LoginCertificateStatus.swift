@@ -1,4 +1,5 @@
 import ClientCertificateFeature
+import CoreModels
 import DesignSystem
 import Localization
 import NetworkClient
@@ -76,7 +77,7 @@ struct LoginCertificateStatus: View {
 
 #Preview("Expiring soon") {
     LoginCertificateStatus(
-        summary: .init(subject: "Example iPhone", expiresAt: Date().addingTimeInterval(4 * 24 * 60 * 60)),
+        summary: .init(subject: "Example iPhone", expiresAt: Date().addingTimeInterval(4 * TimeInterval.day)),
         onChange: {}
     )
     .padding(.space24)

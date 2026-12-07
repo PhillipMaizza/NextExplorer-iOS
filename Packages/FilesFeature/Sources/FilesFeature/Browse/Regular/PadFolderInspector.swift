@@ -60,7 +60,7 @@
 
     #Preview("Inspector open") {
         var state = BrowseTabFeature
-            .State(serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"))
+            .State(serverURL: SampleServer.cloudURL)
         state.root = .preview(items: browsePreviewItems)
         state.root.infoItem = browsePreviewItems[1]
         return BrowseTabView(store: Store(initialState: state) { BrowseTabFeature() } withDependencies: {

@@ -48,7 +48,7 @@ extension ThumbnailCache: DependencyKey {
     /// `GET /api/preview?path=...`, i.e. a full size original, and a hostile or misconfigured
     /// server can point it anywhere, so an uncapped buffer here is an OOM vector per grid cell.
     /// Matches NetworkClient's own in memory response cap.
-    private static let maxResponseBytes = 32 * 1024 * 1024
+    private static let maxResponseBytes = 32 * ByteSize.mebibyte
 
     private static func hexDigest(of string: String) -> String {
         string.sha256Hex()

@@ -78,4 +78,4 @@ private let officePreviewItem = FileItem(
     kind: "docx"
 )
 
-private let officePreviewServer = URL(string: "https://cloud.example.com")!
+private let officePreviewServer = SampleServer.cloudURL

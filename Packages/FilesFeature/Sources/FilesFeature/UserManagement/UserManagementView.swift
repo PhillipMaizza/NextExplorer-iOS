@@ -181,7 +181,7 @@ struct LabeledField<Content: View>: View {
         UserManagementView(
             store: Store(
                 initialState: UserManagementFeature.State(
-                    serverURL: URL(string: "https://nextexplorer.example.com")!,
+                    serverURL: SampleServer.url,
                     currentUserID: "u1"
                 )
             ) {
@@ -198,7 +198,7 @@ struct LabeledField<Content: View>: View {
         UserManagementView(
             store: Store(
                 initialState: UserManagementFeature.State(
-                    serverURL: URL(string: "https://nextexplorer.example.com")!,
+                    serverURL: SampleServer.url,
                     currentUserID: "u1"
                 )
             ) {
@@ -215,7 +215,7 @@ func previewListState(
     _ mutate: (inout UserManagementFeature.State) -> Void
 ) -> UserManagementFeature.State {
     var state = UserManagementFeature.State(
-        serverURL: URL(string: "https://nextexplorer.example.com")!,
+        serverURL: SampleServer.url,
         currentUserID: "u1"
     )
     mutate(&state)

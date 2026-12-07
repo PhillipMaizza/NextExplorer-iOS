@@ -61,15 +61,21 @@ private enum PreviewFixture {
         size: 0,
         kind: FileItem.directoryKind
     )
-    static let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+    static let serverURL = SampleServer.cloudURL
     static let photo = FileItem(
-        name: "beach.jpg",
+        name: SampleName.beachJPG,
         path: "",
         dateModified: .distantPast,
         size: 2_400_000,
         kind: "jpg"
     )
-    static let file = FileItem(name: "report.pdf", path: "", dateModified: .distantPast, size: 182_000, kind: "pdf")
+    static let file = FileItem(
+        name: SampleName.reportPDF,
+        path: "",
+        dateModified: .distantPast,
+        size: 182_000,
+        kind: "pdf"
+    )
 }
 
 #Preview("Name cells") {

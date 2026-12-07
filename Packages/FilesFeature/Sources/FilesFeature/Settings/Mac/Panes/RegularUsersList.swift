@@ -192,7 +192,7 @@ private struct RegularUserListRow: View {
 @MainActor
 private func usersListPreview(_ mutate: (inout UserManagementFeature.State) -> Void) -> some View {
     var state = UserManagementFeature.State(
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         currentUserID: "u1"
     )
     mutate(&state)

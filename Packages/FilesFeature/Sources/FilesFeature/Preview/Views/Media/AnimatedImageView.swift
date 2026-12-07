@@ -1,3 +1,4 @@
+import CoreModels
 import DesignSystem
 import ImageIO
 import SwiftUI
@@ -15,7 +16,7 @@ private enum Constants {
     /// Ceiling on the total decoded bitmap held for playback (~4 bytes/px). A backstop against
     /// a huge or deliberately crafted "GIF": a real animated GIF is far under this. Frames
     /// are downsampled so `frameCount * dimension^2 * 4` stays within it.
-    static let maxDecodedBytes = 256 * 1024 * 1024
+    static let maxDecodedBytes = 256 * ByteSize.mebibyte
     static let fallbackFrameDelay: Double = 0.1
     static let minFrameDelay: Double = 0.02
 }

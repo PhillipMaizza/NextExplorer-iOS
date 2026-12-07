@@ -103,7 +103,7 @@ struct DocumentThumbnailImage<Fallback: View>: View {
 
 #Preview("Loading shows the type icon (previewValue never produces a render)") {
     DocumentThumbnailImage(
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         item: FileItem(
             name: SampleName.reportPDF,
             path: SampleName.documents,

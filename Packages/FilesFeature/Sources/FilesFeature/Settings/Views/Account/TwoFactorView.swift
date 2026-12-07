@@ -253,13 +253,13 @@ struct QRCodeView: View {
 }
 
 private enum PreviewFixtures {
-    static let serverURL = URL(string: "https://nextexplorer.example.com")!
+    static let serverURL = SampleServer.url
     static let setup = TwoFactorSetup(
-        secret: "JBSWY3DPEHPK3PXP",
+        secret: SampleSecret.totp,
         uri: "otpauth://totp/NextExplorer:alice?secret=JBSWY3DPEHPK3PXP&issuer=NextExplorer"
     )
     static let codes = [
-        "2HSMP-G9ZSJ",
+        SampleSecret.recoveryCode,
         "K3QWE-7RTYU",
         "ABCDE-FGHJK",
         "MNPQR-STUVW",

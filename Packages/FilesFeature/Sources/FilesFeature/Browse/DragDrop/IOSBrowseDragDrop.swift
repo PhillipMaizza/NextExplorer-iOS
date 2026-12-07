@@ -183,7 +183,7 @@
     }
 
     private enum PreviewFixture {
-        static let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+        static let serverURL = SampleServer.cloudURL
         static let scope = "preview"
         static let folder = FileItem(
             name: SampleName.projects,
@@ -192,7 +192,13 @@
             size: 0,
             kind: FileItem.directoryKind
         )
-        static let file = FileItem(name: "report.pdf", path: "", dateModified: .distantPast, size: 1_024, kind: "pdf")
+        static let file = FileItem(
+            name: SampleName.reportPDF,
+            path: "",
+            dateModified: .distantPast,
+            size: 1_024,
+            kind: "pdf"
+        )
     }
 
     @MainActor

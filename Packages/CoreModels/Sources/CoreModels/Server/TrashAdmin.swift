@@ -5,7 +5,7 @@ import Foundation
 public struct TrashSettings: Equatable, Sendable, Codable {
     public static let retentionRange = 1 ... 3650
     public static let maxPercentRange = 1 ... 90
-    public static let bytesPerGiB = 1024 * 1024 * 1024
+    public static let bytesPerGiB = ByteSize.gibibyte
 
     public var isEnabled: Bool
     public var retentionDays: Int

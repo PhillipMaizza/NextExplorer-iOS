@@ -119,7 +119,7 @@ struct ChangePasswordView: View {
     NavigationStack {
         ChangePasswordView(
             store: Store(initialState: ChangePasswordFeature.State(
-                serverURL: URL(string: "https://nextexplorer.example.com")!
+                serverURL: SampleServer.url
             )) {
                 ChangePasswordFeature()
             }
@@ -148,7 +148,7 @@ struct ChangePasswordView: View {
     NavigationStack {
         ChangePasswordView(
             store: Store(initialState: ChangePasswordFeature.State(
-                serverURL: URL(string: "https://nextexplorer.example.com")!,
+                serverURL: SampleServer.url,
                 mode: .add
             )) {
                 ChangePasswordFeature()

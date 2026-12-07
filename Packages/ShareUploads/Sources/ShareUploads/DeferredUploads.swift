@@ -28,7 +28,7 @@ public struct DeferredUpload: Equatable, Sendable {
 /// renamed when complete, so a reader never sees a half written one.
 public struct DeferredUploads: Sendable {
     /// Just under the 100 MB a Cloudflare tunnel accepts, so anything over it goes in pieces.
-    public static let thresholdBytes: Int64 = 90 * 1024 * 1024
+    public static let thresholdBytes: Int64 = .init(90 * ByteSize.mebibyte)
 
     private struct Meta: Codable {
         var accountID: String
@@ -43,7 +43,7 @@ public struct DeferredUploads: Sendable {
         static let partialPrefix = "."
         static let partialAge: TimeInterval = 60 * 60
         /// A kept file that never uploaded (a destination that is gone, a refused account) is dropped after this.
-        static let retention: TimeInterval = 7 * 24 * 60 * 60
+        static let retention: TimeInterval = 7 * TimeInterval.day
     }
 
     private static let limitKeyPrefix = "shareUploads.directLimitBytes."

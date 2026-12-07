@@ -1,3 +1,4 @@
+import CoreModels
 import Foundation
 import Unrar
 import ZIPFoundation
@@ -78,7 +79,7 @@ final class ArchiveSource: @unchecked Sendable {
         let fileHandle = try Self.openDestination(for: entry.uncompressedSize, at: destinationURL)
         defer { try? fileHandle.close() }
         var written: UInt64 = 0
-        _ = try archive.extract(entry, bufferSize: 1024 * 1024, skipCRC32: true) { chunk in
+        _ = try archive.extract(entry, bufferSize: ByteSize.mebibyte, skipCRC32: true) { chunk in
             written += UInt64(chunk.count)
             guard written <= ArchiveReader.maxEntrySize else { throw ArchiveReaderError.entryTooLarge }
             try fileHandle.write(contentsOf: chunk)
@@ -144,7 +145,7 @@ enum ArchiveReader {
     /// Hard ceiling on a single extracted entry. A crafted archive (a "zip bomb") can declare a
     /// tiny compressed size yet inflate to hundreds of gigabytes; without a cap the streaming
     /// writer would fill the device before the write ever failed.
-    static let maxEntrySize: UInt64 = 2 * 1024 * 1024 * 1024
+    static let maxEntrySize: UInt64 = .init(2 * ByteSize.gibibyte)
 
     static func open(fileURL: URL, kind: String) throws -> ArchiveSource {
         switch kind.lowercased() {

@@ -87,7 +87,7 @@ public struct SettingsFeature {
         @Shared(.inMemory(Branding.sharedKey)) public var branding = Branding()
         @Shared(.inMemory(LaunchFolder.sharedKey)) public var launchFolder: String?
         /// Shared with `BrowseFeature` under the same in memory key, so toggling
-        /// "Show Hidden Files" here is reflected immediately in an already open folder.
+        /// SampleName.showHiddenFiles here is reflected immediately in an already open folder.
         @Shared(.inMemory(UserPreferences.sharedKey)) public var preferences = UserPreferences()
         /// Current account's downloads scope, so the size/existence checks count only this
         /// account's files. Shared with `BrowseFeature`/`OfflineTabFeature` under one key.

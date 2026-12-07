@@ -304,7 +304,7 @@ public struct MainTabView: View {
     MainTabView(
         store: Store(
             initialState: MainTabFeature.State(
-                serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+                serverURL: SampleServer.url,
                 user: User.preview
             )
         ) {

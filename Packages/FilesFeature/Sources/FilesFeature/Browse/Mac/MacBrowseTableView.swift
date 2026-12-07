@@ -290,7 +290,7 @@
             favoriteItemIDs: [items[0].id, items[1].id],
             onOpen: { _ in },
             keyboardActions: .preview,
-            serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.cloudURL,
             scope: "preview",
             canDropOnFolders: true,
             onDropOnFolder: { _, _ in },

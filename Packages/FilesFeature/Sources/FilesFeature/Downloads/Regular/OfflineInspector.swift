@@ -187,7 +187,7 @@ extension StoreOf<OfflineTabFeature> {
 }
 
 private enum PreviewFixture {
-    static let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+    static let serverURL = SampleServer.cloudURL
     static let folder = OfflineTableRow.pinned(OfflinePinnedRootUsage(
         root: OfflinePinnedRoot(path: "Team Library", isDirectory: true),
         sizeBytes: 16_800_000
@@ -198,7 +198,7 @@ private enum PreviewFixture {
     ))
     static let saved = OfflineTableRow.saved(LocalDownload(
         url: URL(fileURLWithPath: "/nonexistent/report.pdf"),
-        fileName: "report.pdf",
+        fileName: SampleName.reportPDF,
         size: 2_400_000,
         modifiedDate: .distantPast
     ))

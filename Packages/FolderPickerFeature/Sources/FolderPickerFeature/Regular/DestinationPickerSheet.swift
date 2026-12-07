@@ -304,7 +304,7 @@ func previewStore(_ state: DestinationPickerFeature.State) -> StoreOf<Destinatio
     }
 }
 
-let previewServer = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+let previewServer = SampleServer.cloudURL
 
 #Preview("Move") {
     DestinationPickerSheet(

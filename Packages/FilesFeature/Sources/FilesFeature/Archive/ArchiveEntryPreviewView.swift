@@ -9,7 +9,7 @@
         static let statusSpacing: CGFloat = .space16
         /// A text/markdown entry is only ever read this far in for preview: an archive can hold a
         /// multi-gigabyte "text" file, and `String(contentsOf:)` would pull all of it into memory.
-        static let maxTextPreviewBytes = 5 * 1024 * 1024
+        static let maxTextPreviewBytes = 5 * ByteSize.mebibyte
     }
 
     /// Preview for a file extracted from inside an archive: deliberately mirrors, rather than

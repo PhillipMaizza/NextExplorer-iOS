@@ -136,7 +136,7 @@ extension BrowseFeature.State {
 
 #Preview("Preview host actions") {
     let host = Store(initialState: BrowseFeature.State(
-        serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.cloudURL,
         directoryPath: "Docs",
         title: "Docs"
     )) { BrowseFeature() } withDependencies: { $0.filesClient = .previewValue }
