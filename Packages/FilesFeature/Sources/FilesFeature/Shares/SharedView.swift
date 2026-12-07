@@ -158,13 +158,8 @@ struct SharedView: View {
             .dsSheet(isPresented: $isSortSheetPresented) {
                 SortSheet(
                     options: SharedFeature.SortOption.allCases,
-                    directions: BrowseFeature.SortDirection.allCases,
                     sortOption: store.sortOption,
                     sortDirection: store.sortDirection,
-                    optionIcon: { $0.icon },
-                    optionTitle: { $0.title },
-                    directionIcon: { $0.icon },
-                    directionTitle: { $0.title },
                     onSelectOption: { store.send(.sortOptionChanged($0)) },
                     onSelectDirection: { store.send(.sortDirectionChanged($0)) },
                     onDismiss: { isSortSheetPresented = false }

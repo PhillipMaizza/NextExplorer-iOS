@@ -47,13 +47,8 @@
             content.dsSheet(isPresented: $isPresented) {
                 SortSheet(
                     options: OfflineTabFeature.SortOption.allCases,
-                    directions: BrowseFeature.SortDirection.allCases,
                     sortOption: store.sortOption,
                     sortDirection: store.sortDirection,
-                    optionIcon: { $0.icon },
-                    optionTitle: { $0.title },
-                    directionIcon: { $0.icon },
-                    directionTitle: { $0.title },
                     onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
                     onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) },
                     onDismiss: { isPresented = false }

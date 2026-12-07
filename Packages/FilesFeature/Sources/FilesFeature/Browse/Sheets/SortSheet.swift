@@ -121,6 +121,43 @@ struct SortMenu<Option: Hashable, Direction: Hashable>: View {
 /// Generic "Sort by" sheet: a field picker and a direction picker as radio lists in a
 /// `DSDynamicHeightSheet`. Shared by Browse, Favorites, Downloads, Shared and User Management,
 /// generalized over whatever option and direction enum each screen sorts by.
+protocol SortChoice: Hashable {
+    var icon: Image { get }
+    var title: String { get }
+}
+
+extension BrowseFeature.SortOption: SortChoice {}
+extension BrowseFeature.SortDirection: SortChoice {}
+extension OfflineTabFeature.SortOption: SortChoice {}
+extension SharedFeature.SortOption: SortChoice {}
+extension UserManagementFeature.SortOption: SortChoice {}
+extension TrashSortOption: SortChoice {}
+
+extension SortSheet where Option: SortChoice, Direction == BrowseFeature.SortDirection {
+    init(
+        options: [Option],
+        sortOption: Option,
+        sortDirection: Direction,
+        onSelectOption: @escaping (Option) -> Void,
+        onSelectDirection: @escaping (Direction) -> Void,
+        onDismiss: @escaping () -> Void
+    ) {
+        self.init(
+            options: options,
+            directions: Direction.allCases,
+            sortOption: sortOption,
+            sortDirection: sortDirection,
+            optionIcon: { $0.icon },
+            optionTitle: { $0.title },
+            directionIcon: { $0.icon },
+            directionTitle: { $0.title },
+            onSelectOption: onSelectOption,
+            onSelectDirection: onSelectDirection,
+            onDismiss: onDismiss
+        )
+    }
+}
+
 struct SortSheet<Option: Hashable, Direction: Hashable>: View {
     let options: [Option]
     let directions: [Direction]
@@ -213,13 +250,8 @@ struct SortSheet<Option: Hashable, Direction: Hashable>: View {
         .sheet(isPresented: .constant(true)) {
             SortSheet(
                 options: BrowseFeature.SortOption.allCases,
-                directions: BrowseFeature.SortDirection.allCases,
                 sortOption: .name,
                 sortDirection: .ascending,
-                optionIcon: { $0.icon },
-                optionTitle: { $0.title },
-                directionIcon: { $0.icon },
-                directionTitle: { $0.title },
                 onSelectOption: { _ in },
                 onSelectDirection: { _ in },
                 onDismiss: {}
