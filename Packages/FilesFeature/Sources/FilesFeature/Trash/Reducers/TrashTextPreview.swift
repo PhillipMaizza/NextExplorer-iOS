@@ -52,15 +52,13 @@ public enum TrashTextPreview {
     /// Starts loading `path` inside `item` ("" for the item itself); callers check `canOpen` first.
     static func open(
         _ state: inout State,
-        name: String,
-        itemID: TrashItem.ID,
-        path: String,
+        opened: Opened,
         serverURL: URL,
         filesClient: FilesClient
     ) -> Effect<Result<TrashText, FilesClientError>> {
-        state = .loading(Opened(itemID: itemID, path: path, name: name))
+        state = .loading(opened)
         return .run { send in
-            try await send(apiResult { try await filesClient.fetchTrashText(serverURL, itemID, path) })
+            try await send(apiResult { try await filesClient.fetchTrashText(serverURL, opened.itemID, opened.path) })
         }
     }
 }

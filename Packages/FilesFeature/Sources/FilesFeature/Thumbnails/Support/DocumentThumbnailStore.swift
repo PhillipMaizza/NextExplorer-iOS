@@ -104,20 +104,31 @@ final class DocumentThumbnailStore {
         return entry
     }
 
+    struct Services {
+        let serverURL: URL
+        let filesClient: FilesClient
+        let cache: DocumentThumbnailCache
+        let localThumbnails: LocalThumbnailStore
+        let offlineFiles: OfflineFileStore
+    }
+
+    struct Conditions {
+        let now: Date
+        var isMetered = false
+        var scope = CacheAccountScope.current
+    }
+
     @discardableResult
     func load(
         entry: Entry,
         key: String,
         item: FileItem,
-        serverURL: URL,
-        filesClient: FilesClient,
-        cache: DocumentThumbnailCache,
-        localThumbnails: LocalThumbnailStore,
-        offlineFiles: OfflineFileStore,
-        now: Date,
-        isMetered: Bool = false,
-        scope: String = CacheAccountScope.current
+        services: Services,
+        conditions: Conditions
     ) -> Task<Void, Never>? {
+        let (serverURL, filesClient, cache) = (services.serverURL, services.filesClient, services.cache)
+        let (localThumbnails, offlineFiles) = (services.localThumbnails, services.offlineFiles)
+        let (now, isMetered, scope) = (conditions.now, conditions.isMetered, conditions.scope)
         switch entry.state {
         case .ready, .unavailable: return nil
         case .loading: break
@@ -153,7 +164,8 @@ final class DocumentThumbnailStore {
             // A PDF just shared into the app has its first page seeded from the local copy: the
             // same render, without downloading the file.
             let seeded = await SeededThumbnail.image(
-                from: localThumbnails, path: item.id, size: item.size, modified: item.dateModified,
+                from: localThumbnails,
+                file: .init(path: item.id, size: item.size, modified: item.dateModified),
                 maxPixel: Constants.renderPixel, priority: Constants.fetchPriority, now: now
             )
             if let seeded {

@@ -55,12 +55,14 @@
         static func send(_ drops: [BrowseDrop], onto folder: FileItem?, store: StoreOf<BrowseFeature>) -> Bool {
             let resolution = BrowseDropHandler.resolve(
                 drops: drops,
-                folder: folder,
                 listed: store.items.map(\.id),
-                directoryPath: store.directoryPath,
                 receiver: .current(serverURL: store.serverURL, scope: store.cacheScope),
-                canMove: store.canMoveHere,
-                canUpload: store.canUploadHere
+                target: .init(
+                    folder: folder,
+                    directoryPath: store.directoryPath,
+                    canMove: store.canMoveHere,
+                    canUpload: store.canUploadHere
+                )
             )
             BrowseDropHandler.discard(resolution.discardedFiles)
             for action in resolution.actions {

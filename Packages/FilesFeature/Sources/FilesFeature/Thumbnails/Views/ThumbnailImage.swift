@@ -252,7 +252,8 @@ struct ThumbnailImage: View {
     private func seededImage() async -> PlatformImage? {
         guard let fileSize, let modified else { return nil }
         return await SeededThumbnail.image(
-            from: localThumbnailStore, path: path, size: fileSize, modified: modified,
+            from: localThumbnailStore,
+            file: .init(path: path, size: fileSize, modified: modified),
             maxPixel: maxPixelDimension, priority: .userInitiated, now: date.now
         )
     }

@@ -41,10 +41,17 @@ struct DocumentThumbnailStoreTests {
     ) -> (entry: DocumentThumbnailStore.Entry, task: Task<Void, Never>?) {
         let entry = store.entry(forKey: key)
         let task = store.load(
-            entry: entry, key: key, item: item,
-            serverURL: URL(string: TestHost.exampleURLString)!, filesClient: client, cache: cache,
-            localThumbnails: localThumbnails, offlineFiles: offlineFiles, now: MockDate.date, isMetered: isMetered,
-            scope: scope
+            entry: entry,
+            key: key,
+            item: item,
+            services: .init(
+                serverURL: URL(string: TestHost.exampleURLString)!,
+                filesClient: client,
+                cache: cache,
+                localThumbnails: localThumbnails,
+                offlineFiles: offlineFiles
+            ),
+            conditions: .init(now: MockDate.date, isMetered: isMetered, scope: scope)
         )
         return (entry, task)
     }

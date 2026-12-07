@@ -55,11 +55,17 @@ struct DocumentThumbnailImage<Fallback: View>: View {
         .animation(Constants.revealAnimation, value: state.isReady)
         .task(id: ObjectIdentifier(entry)) {
             store.load(
-                entry: entry, key: cacheKey, item: item, serverURL: serverURL,
-                filesClient: filesClient, cache: documentThumbnailCache, localThumbnails: localThumbnailStore,
-                offlineFiles: offlineFileStore,
-                now: date.now,
-                isMetered: connectivity.isMetered()
+                entry: entry,
+                key: cacheKey,
+                item: item,
+                services: .init(
+                    serverURL: serverURL,
+                    filesClient: filesClient,
+                    cache: documentThumbnailCache,
+                    localThumbnails: localThumbnailStore,
+                    offlineFiles: offlineFileStore
+                ),
+                conditions: .init(now: date.now, isMetered: connectivity.isMetered())
             )
         }
     }

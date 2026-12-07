@@ -143,9 +143,7 @@ public struct TrashFolderFeature {
                 guard TrashTextPreview.canOpen(name: entry.name) else { return .none }
                 return TrashTextPreview.open(
                     &state.text,
-                    name: entry.name,
-                    itemID: state.item.id,
-                    path: entry.path(in: state.path),
+                    opened: .init(itemID: state.item.id, path: entry.path(in: state.path), name: entry.name),
                     serverURL: state.serverURL,
                     filesClient: filesClient
                 )

@@ -159,12 +159,9 @@ struct BrowseDropHandlerTests {
     ) -> BrowseDropHandler.Resolution {
         BrowseDropHandler.resolve(
             drops: files.map(BrowseDrop.file),
-            folder: folder,
             listed: [],
-            directoryPath: TestFolder.docs,
             receiver: receiver,
-            canMove: canMove,
-            canUpload: canUpload
+            target: .init(folder: folder, directoryPath: TestFolder.docs, canMove: canMove, canUpload: canUpload)
         )
     }
 
@@ -224,8 +221,9 @@ struct BrowseDropHandlerTests {
 
         let resolution = BrowseDropHandler.resolve(
             drops: [.items([foreign], origin: receiver), .file(staged)],
-            folder: folder, listed: [], directoryPath: TestFolder.docs, receiver: receiver, canMove: true,
-            canUpload: false
+            listed: [],
+            receiver: receiver,
+            target: .init(folder: folder, directoryPath: TestFolder.docs, canMove: true, canUpload: false)
         )
 
         #expect(resolution.actions == [.itemsDroppedFromOtherWindow([foreign], destination: folder.id)])
