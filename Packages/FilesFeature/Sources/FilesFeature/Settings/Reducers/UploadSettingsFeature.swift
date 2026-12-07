@@ -112,17 +112,11 @@ public struct UploadSettingsFeature {
 
             case let .chunkedChanged(isOn):
                 state.draft.isChunkedEnabled = isOn
-                if isOn {
-                    state.draft.isChunkedAutoFallback = false
-                }
                 state.errorMessage = nil
                 return .none
 
             case let .autoFallbackChanged(isOn):
                 state.draft.isChunkedAutoFallback = isOn
-                if isOn {
-                    state.draft.isChunkedEnabled = false
-                }
                 state.errorMessage = nil
                 return .none
 
