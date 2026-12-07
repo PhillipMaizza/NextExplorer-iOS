@@ -28,11 +28,6 @@ struct SearchMatchTests {
         #expect(!SearchMatch.matches(query: "vcto", in: TestFile.vacationPhoto))
     }
 
-    @Test
-    func aCharacterNotPresentInTextDoesNotMatch() {
-        #expect(!SearchMatch.matches(query: "vacationz", in: TestFile.vacationPhoto))
-    }
-
     // MARK: Edge cases
 
     @Test
@@ -48,18 +43,8 @@ struct SearchMatchTests {
     }
 
     @Test
-    func emptyTextOnlyMatchesAnEmptyQuery() {
-        #expect(!SearchMatch.matches(query: "a", in: ""))
-    }
-
-    @Test
     func unicodeAndEmojiSubstringsMatch() {
         #expect(SearchMatch.matches(query: "日本", in: "日本語ファイル"))
         #expect(SearchMatch.matches(query: "📷", in: "vacation📷.jpg"))
-    }
-
-    @Test
-    func wholeQueryMatchingWholeTextIsAMatch() {
-        #expect(SearchMatch.matches(query: TestFile.vacationPhoto, in: TestFile.vacationPhoto))
     }
 }

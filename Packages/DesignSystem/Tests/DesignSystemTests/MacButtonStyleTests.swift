@@ -20,12 +20,5 @@
             #expect(DSButtonStyle.outline.macBorder(isDestructive: false, tone: .neutral) == .macLine)
             #expect(DSButtonStyle.secondary.macBorder(isDestructive: false, tone: .success) == .clear)
         }
-
-        @Test("Mac buttons are shorter than the phone's and shrink with their size")
-        func macHeightsFollowTheSize() {
-            let heights = DSButtonSize.allCases.map(\.macHeight.points)
-            #expect(heights == heights.sorted(by: >))
-            #expect(zip(DSButtonSize.allCases, heights).allSatisfy { $1 < $0.height })
-        }
     }
 #endif

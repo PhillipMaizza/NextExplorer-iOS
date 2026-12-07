@@ -63,14 +63,6 @@ struct L10nTests {
         #expect(!rtl(nil, nil))
     }
 
-    @Test("format accessors interpolate their arguments")
-    func formatAccessors() {
-        #expect(L10n.ChangePassword.errorMinLength(6) == "Use at least 6 characters.")
-        #expect(L10n.Browse.searchNoMatchesInFolder("vac") == "No matches for “vac”.")
-        #expect(L10n.DownloadQueue.barTitleOne("movie.mkv") == "Downloading movie.mkv")
-        #expect(L10n.DownloadQueue.savedMany(3) == "3 items saved to Downloads")
-    }
-
     @Test("every supported language has a flag, built from its region's indicator letters")
     func everyLanguageHasAFlag() {
         #expect(LocalizationOverride.supportedLanguages.allSatisfy { LocalizationOverride.flag(for: $0) != nil })

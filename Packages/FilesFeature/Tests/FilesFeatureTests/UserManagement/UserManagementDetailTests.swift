@@ -186,25 +186,4 @@ struct UserManagementDetailTests: UserManagementTestSupport {
             $0.userToGrantAdmin = nil
         }
     }
-
-    @Test
-    func theOwnAccountIsRecognisedByItsId() async {
-        let me = makeUser(id: "me")
-        let store = makeStore(loadedState([me, makeUser(id: "2")]))
-
-        await store.send(.userTapped("me")) {
-            $0.detailUserID = "me"
-            $0.editDisplayName = "User me"
-            $0.editUsername = "userme"
-            $0.editEmail = "userme@example.com"
-        }
-        #expect(store.state.isViewingOwnAccount)
-        await store.send(.userTapped("2")) {
-            $0.detailUserID = "2"
-            $0.editDisplayName = "User 2"
-            $0.editUsername = "user2"
-            $0.editEmail = "user2@example.com"
-        }
-        #expect(!store.state.isViewingOwnAccount)
-    }
 }

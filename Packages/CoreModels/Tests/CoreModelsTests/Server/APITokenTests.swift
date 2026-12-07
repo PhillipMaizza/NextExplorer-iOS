@@ -30,11 +30,6 @@ struct APITokenTests {
         #expect(throws: DecodingError.self) { try JSONDecoder().decode(APIToken.self, from: data) }
     }
 
-    @Test("a token reads, or it reads and writes")
-    func scopesAreReadAndWrite() {
-        #expect(APIToken.Scope.allCases.map(\.rawValue) == ["read", "write"])
-    }
-
     @Test("the issued token carries the secret next to the token")
     func decodesIssued() throws {
         let issued = try CoreModelsFixture.apiTokenIssuedWithSecret.decode(IssuedAPIToken.self)

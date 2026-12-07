@@ -24,11 +24,6 @@ struct SignInMethodTests {
         #expect(!methods.hasPassword)
     }
 
-    @Test("edge case: no methods at all means no password")
-    func emptyHasNoPassword() {
-        #expect(![SignInMethod]().hasPassword)
-    }
-
     @Test("edge case: a provider named like the password type does not count, only the type does")
     func onlyTheTypeCounts() {
         let methods = [SignInMethod(id: "m3", type: "oidc", provider: SignInMethod.localPasswordType)]

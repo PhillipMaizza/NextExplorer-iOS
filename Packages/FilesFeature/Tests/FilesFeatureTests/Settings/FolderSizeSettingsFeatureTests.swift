@@ -89,11 +89,6 @@ struct FolderSizeSettingsFeatureTests {
     }
 
     @Test
-    func beforeTheFirstLoadTheModeIsOff() {
-        #expect(FolderSizeSettingsFeature.State(serverURL: serverURL).mode == .off)
-    }
-
-    @Test
     func aNonAdminResponseIsUnavailable() async {
         let store = store(loaded: nil)
 

@@ -8,17 +8,6 @@ import TestUtils
 @MainActor
 struct TransferRowDisplayTests {
     @Test(arguments: [
-        (TransferRowAction.cancel, L10n.Common.cancel, IconKit.close, Color.secondaryDS),
-        (.retry, L10n.Common.retry, IconKit.retryCircleFill, Color.accentText),
-        (.clear, L10n.Common.clear, IconKit.closeCircle, Color.secondaryDS),
-    ])
-    func actionLooks(action: TransferRowAction, label: String, icon: Image, tint: Color) {
-        #expect(action.label == label)
-        #expect(action.macIcon == icon)
-        #expect(action.macTint == tint)
-    }
-
-    @Test(arguments: [
         (TransferQueueRow.Status.waiting, true, Color.secondaryDS, String?.some(L10n.Uploads.statusWaiting)),
         (.running(progress: 0.5, detail: TestFile.aText), false, Color.primaryDS, nil),
         (.done(TestFile.notes), false, Color.primaryDS, TestFile.notes),

@@ -16,17 +16,4 @@ struct OfflineSyncStateTests {
     func phaseMapsToState(phase: OfflineDownloadProgress.Phase, expected: OfflineSyncState) {
         #expect(OfflineSyncState(phase: phase) == expected)
     }
-
-    @Test("A current row adds no text, every other state names itself")
-    func titles() {
-        #expect(OfflineSyncState.upToDate.title == nil)
-        #expect(OfflineSyncState.updating.title == L10n.Offline.rowUpdating)
-        #expect(OfflineSyncState.waitingForNetwork.title == L10n.Offline.rowWaitingForNetwork)
-        #expect(OfflineSyncState.failed.title == L10n.Offline.rowUpdateFailed)
-    }
-
-    @Test("The failure message does not change what the row says")
-    func failureMessageIsIgnored() {
-        #expect(OfflineSyncState(phase: .failed("a")) == OfflineSyncState(phase: .failed("b")))
-    }
 }

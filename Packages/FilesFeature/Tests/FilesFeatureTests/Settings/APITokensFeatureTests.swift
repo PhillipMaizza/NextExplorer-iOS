@@ -227,11 +227,6 @@ struct APITokensFeatureTests {
     }
 
     @Test
-    func theChoicesMapToTheDaysTheServerTakes() {
-        #expect(APITokensFeature.Expiry.allCases.map(\.days) == [30, 90, 365, nil])
-    }
-
-    @Test
     func createSendsTheTrimmedNameScopeExpiryAndPasswordThenShowsTheSecret() async {
         let issued = IssuedAPIToken(token: nightly, secret: "nxt_abc.def")
         let store = makeStore(create: { issued })

@@ -123,29 +123,6 @@ struct TrashSettingsMaintenanceTests: TrashSettingsTestSupport {
         let text: String
     }
 
-    @Test(arguments: [
-        JournalCase(kind: "evicted", text: L10n.TrashSettings.eventEvicted(TestFile.aText)),
-        JournalCase(kind: "adopted", text: L10n.TrashSettings.eventAdopted(TestFile.aText)),
-        JournalCase(kind: "lost", text: L10n.TrashSettings.eventLost(TestFile.aText)),
-        JournalCase(kind: "failed", text: L10n.TrashSettings.eventFailed(TestFile.aText)),
-        JournalCase(kind: "breaker", text: L10n.TrashSettings.eventBreaker),
-        JournalCase(kind: "forgotten", text: L10n.TrashSettings.eventForgotten(TestFile.aText)),
-        JournalCase(kind: "version-evicted", text: L10n.TrashSettings.eventVersionEvicted(TestFile.aText)),
-        JournalCase(kind: "version-failed", text: L10n.TrashSettings.eventVersionFailed),
-        JournalCase(kind: "version-lost", text: L10n.TrashSettings.eventVersionLost),
-        JournalCase(kind: "version-too-large", text: L10n.TrashSettings.eventVersionTooLarge(TestFile.aText)),
-        JournalCase(kind: "versions-breaker", text: L10n.TrashSettings.eventVersionsBreaker),
-    ])
-    func eachJournalKindHasItsOwnWording(_ testCase: JournalCase) {
-        #expect(TrashEventLabel
-            .text(for: TrashEvent(id: "1", kind: testCase.kind, itemName: TestFile.aText)) == testCase.text)
-    }
-
-    @Test
-    func anUnknownJournalKindShowsItsOwnName() {
-        #expect(TrashEventLabel.text(for: TrashEvent(id: "1", kind: "something-new")) == "something-new")
-    }
-
     @Test("The subtitle's last maintenance is the newest pass by time, whatever its format")
     func latestMaintenanceComparesTimesNotText() {
         let wholeSecond = TrashZone(

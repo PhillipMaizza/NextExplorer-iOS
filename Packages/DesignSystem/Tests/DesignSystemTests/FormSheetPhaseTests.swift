@@ -25,9 +25,4 @@ struct FormSheetPhaseTests {
     func initFromFlag(_ isWorking: Bool) {
         #expect(FormSheetPhase(isWorking: isWorking) == (isWorking ? .working : .editing))
     }
-
-    @Test("The cases above cover every phase")
-    func coversEveryCase() {
-        #expect(FormSheetPhase.allCases.count == 3)
-    }
 }

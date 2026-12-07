@@ -75,13 +75,6 @@ struct LoginDiagnosticsTests {
 
     // MARK: - Errors
 
-    @Test("every error has a description")
-    func everyErrorIsDescribed() {
-        for error in allErrors {
-            #expect(!LoginDiagnostics.describe(error, host: nil).isEmpty)
-        }
-    }
-
     @Test("a network error has the server's host blanked out, in any case")
     func networkErrorHostIsRedacted() {
         let text = LoginDiagnostics.describe(

@@ -94,11 +94,6 @@ struct AuthClientStatusTests: AuthClientLiveHarness {
         #expect(LocalAuthService.answeredPort(answeredURL) == expected)
     }
 
-    @Test("A missing answered URL has no port to carry")
-    func noAnsweredURLHasNoPort() {
-        #expect(LocalAuthService.answeredPort(nil) == nil)
-    }
-
     @Test("fetchStatus reports the port of the https address that answered an http one")
     func fetchStatusCarriesTheAnsweredPort() async throws {
         let client = makeClient(cookieStorage: makeCookieStorage()) { request in

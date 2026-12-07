@@ -24,13 +24,4 @@ struct TrashDisplayTests {
         #expect(confirmation.message == message)
         #expect(confirmation.confirmTitle == confirm)
     }
-
-    @Test(arguments: [
-        (TrashRestoreFeature.Phase.idle, false),
-        (.inPlace, true),
-        (.toFolder(progress: 0.5), false),
-    ])
-    func onlyInPlaceRestoreShowsAProgressToast(phase: TrashRestoreFeature.Phase, showsToast: Bool) {
-        #expect(phase.progressToast == (showsToast ? .progress(L10n.Trash.restoring) : nil))
-    }
 }

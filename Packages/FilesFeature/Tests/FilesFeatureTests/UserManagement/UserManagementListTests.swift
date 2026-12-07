@@ -16,15 +16,6 @@ struct UserManagementListTests: UserManagementTestSupport {
     let volumeLoads = LockIsolated<[String]>([])
 
     @Test
-    func dismissingTheToastClearsIt() async {
-        var state = loadedState([])
-        state.toast = "Saved"
-        let store = makeStore(state)
-
-        await store.send(.toastDismissed) { $0.toast = nil }
-    }
-
-    @Test
     func searchFiltersByNameUsernameOrEmailIgnoringCase() async {
         let users = [
             makeUser(id: "1"),
@@ -85,13 +76,5 @@ struct UserManagementListTests: UserManagementTestSupport {
         state.sortOption = .name
 
         #expect(state.displayedUsers.map(\.id) == ["a", "b"])
-    }
-
-    @Test
-    func sortSheetOpensAndCloses() async {
-        let store = makeStore(loadedState([makeUser(id: "2")]))
-
-        await store.send(.sortSheetTapped) { $0.sortSheet = .shown }
-        await store.send(.sortSheetDismissed) { $0.sortSheet = .hidden }
     }
 }

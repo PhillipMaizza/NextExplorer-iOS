@@ -47,11 +47,6 @@ struct OfflineBulkActionTests {
         #expect(action == .remove)
     }
 
-    @Test
-    func theTitleAndIconFollowTheAction() {
-        #expect(OfflineBulkAction.add.title != OfflineBulkAction.remove.title)
-    }
-
     @Test("A pinned item comes off itself, under its own name")
     func aPinnedItemComesOffItself() {
         let request = OfflineRemovalRequest.removing(

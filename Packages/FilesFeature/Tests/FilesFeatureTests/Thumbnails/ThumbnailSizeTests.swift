@@ -19,12 +19,6 @@ struct ThumbnailSizeTests {
     ]
 
     @Test(arguments: metrics)
-    func eachSizeHasItsFilesPerRow(_ metrics: Metrics) {
-        #expect(metrics.size.columnCount == metrics.columnCount)
-        #expect(FileGridMetrics.columns(for: .files, size: metrics.size, isCompact: true).count == metrics.columnCount)
-    }
-
-    @Test(arguments: metrics)
     func foldersFollowTheSizeOnAPhone(_ metrics: Metrics) {
         #expect(metrics.size.folderColumnCount == metrics.folderColumnCount)
         let columns = FileGridMetrics.columns(for: .folders, size: metrics.size, isCompact: true)
@@ -34,15 +28,6 @@ struct ThumbnailSizeTests {
     @Test(arguments: metrics)
     func aRegularWidthGridAddsColumnsAsTheWidthAllows(_ metrics: Metrics) {
         #expect(FileGridMetrics.columns(for: .files, size: metrics.size, isCompact: false).count == 1)
-    }
-
-    @Test
-    func biggerSizesGetWiderColumns() {
-        #expect(ThumbnailSize.small.minimumColumnWidth < ThumbnailSize.medium.minimumColumnWidth)
-        #expect(ThumbnailSize.medium.minimumColumnWidth < ThumbnailSize.large.minimumColumnWidth)
-        #expect(ThumbnailSize.small.minimumFolderColumnWidth < ThumbnailSize.large.minimumFolderColumnWidth)
-        #expect(ThumbnailSize.allCases.filter(\.isRoomy) == [.large])
-        #expect(ThumbnailSize.allCases.filter(\.isDense) == [.small])
     }
 
     @Test

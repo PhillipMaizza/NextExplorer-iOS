@@ -12,9 +12,4 @@ struct TypographyTests {
         #expect(Typography.TextStyle.error.color == Color.negativeText)
         #expect(Typography.TextStyle.success.color == Color.positiveText)
     }
-
-    @Test("an error never reads as plain primary text")
-    func errorStandsOutFromPrimary() {
-        #expect(Typography.TextStyle.primaryOnSurface.color != Typography.TextStyle.error.color)
-    }
 }

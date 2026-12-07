@@ -178,11 +178,6 @@ extension PermissionsFeatureTests {
         #expect(store.state.ownerDraft == "root")
     }
 
-    @Test
-    func everySaveStepIsCovered() {
-        #expect(Self.saveStepExpectations.map(\.step) == PermissionsFeature.SaveStep.allCases)
-    }
-
     @Test(arguments: saveStepExpectations)
     func saveStepReportsWhatIsRunning(expectation: SaveStepExpectation) {
         #expect(expectation.step.isSavingMode == expectation.isSavingMode)

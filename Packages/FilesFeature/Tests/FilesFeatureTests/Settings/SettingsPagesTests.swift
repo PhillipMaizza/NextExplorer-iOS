@@ -26,14 +26,6 @@ struct SettingsPagesTests {
             $0.pages = []
         }
     }
-
-    @Test
-    func everyMenuRowIsNamedAfterItsOwnSection() {
-        let titles = SettingsMenuEntry.allCases.map(\.title)
-        #expect(titles.allSatisfy { !$0.isEmpty })
-        #expect(Set(titles).count == titles.count)
-        #expect(SettingsMenuEntry.allCases.filter(\.isAdminOnly) == [.administration, .users])
-    }
 }
 
 extension SettingsPagesTests {

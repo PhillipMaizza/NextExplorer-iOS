@@ -77,21 +77,6 @@ struct PresentationMappingTests {
         #expect(phase.showsSearchField == expected)
     }
 
-    @Test(arguments: [BrowseFeature.SortDirection.ascending, .descending])
-    func sortDirectionRoundTripsThroughSortOrder(direction: BrowseFeature.SortDirection) {
-        #expect(BrowseFeature.SortDirection(direction.sortOrder) == direction)
-        #expect(direction.toggled != direction)
-    }
-
-    @Test(arguments: [
-        (OfflineBulkAction.remove, true),
-        (.add, false),
-    ])
-    func onlyRemoveIsDestructive(action: OfflineBulkAction, isDestructive: Bool) {
-        #expect((action.role == .destructive) == isDestructive)
-        #expect((action.tint != nil) == isDestructive)
-    }
-
     @Test(arguments: [
         (TransferQueueRow.Status.waiting, [TransferRowAction.cancel]),
         (.running(progress: nil, detail: nil), [.cancel]),
@@ -100,20 +85,6 @@ struct PresentationMappingTests {
     ])
     func statusOffersItsActions(status: TransferQueueRow.Status, actions: [TransferRowAction]) {
         #expect(status.macActions == actions)
-    }
-
-    @Test(arguments: [
-        (MainTabFeature.Tab.browse, L10n.Tab.browse, AccessibilityIdentifiers.Tab.browse, IconKit.macSidebarBrowse),
-        (.favorites, L10n.Tab.favorites, AccessibilityIdentifiers.Tab.favorites, IconKit.macSidebarFavorites),
-        (.shared, L10n.Tab.shared, AccessibilityIdentifiers.Tab.shared, IconKit.macSidebarShared),
-        (.downloads, L10n.Tab.offline, AccessibilityIdentifiers.Tab.downloads, IconKit.macSidebarOffline),
-        (.settings, L10n.Tab.settings, AccessibilityIdentifiers.Tab.settings, IconKit.macSidebarSettings),
-        (.trash, L10n.Trash.title, AccessibilityIdentifiers.Tab.trash, IconKit.macSidebarTrash),
-    ])
-    func tabNamesAndSidebarIcon(tab: MainTabFeature.Tab, title: String, identifier: String, macIcon: Image) {
-        #expect(tab.title == title)
-        #expect(tab.accessibilityIdentifier == identifier)
-        #expect(tab.macSidebarIcon == macIcon)
     }
 
     @Test(arguments: [

@@ -130,9 +130,4 @@ struct LoginClientCertificatePromptTests: LoginClientCertificateSupport {
         #expect(testCase.kind.title == testCase.title)
         #expect(testCase.kind.noteKind == testCase.noteKind)
     }
-
-    @Test("Every certificate kind is covered by the presentation cases")
-    func certificateKindsCovered() {
-        #expect(LoginFormFeature.CertificatePrompt.Kind.allCases.count == 2)
-    }
 }

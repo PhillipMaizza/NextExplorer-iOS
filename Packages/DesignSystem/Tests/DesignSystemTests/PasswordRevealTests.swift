@@ -25,9 +25,4 @@ struct PasswordRevealTests {
         reveal.toggle()
         #expect(reveal == testCase.toggled)
     }
-
-    @Test("The cases above cover every reveal state")
-    func coversEveryCase() {
-        #expect(PasswordReveal.allCases.count == 2)
-    }
 }

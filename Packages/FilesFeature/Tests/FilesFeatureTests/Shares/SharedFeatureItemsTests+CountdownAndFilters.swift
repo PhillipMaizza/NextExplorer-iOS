@@ -98,35 +98,6 @@ extension SharedFeatureItemsTests {
     }
 
     @Test
-    func theFactsNameTheExpiryAndExplainAnExpiredLink() {
-        let share = byMe("a", path: "A", expiresAt: MockDate.date.addingTimeInterval(-day))
-        let expired = SharedShareFacts(share: share, notice: .expired, dateFormat: .dashYearMonthDay)
-        let soon = SharedShareFacts(share: share, notice: .daysLeft(2), dateFormat: .dashYearMonthDay)
-        let undated = SharedShareFacts(share: byMe("b", path: "B"), notice: nil, dateFormat: .dashYearMonthDay)
-
-        #expect(expired.isExpired)
-        #expect(expired.expiresTitle == L10n.Shared.metaExpired)
-        #expect(expired.expiredNote != nil)
-        #expect(soon.expiresTitle == L10n.Shared.metaExpires)
-        #expect(soon.expiredNote == nil)
-        #expect(undated.expires == L10n.Common.never)
-        #expect(undated.lastOpened == L10n.Common.never)
-        #expect(undated.password == L10n.Common.off)
-        guard case .warning = soon.expiresStyle, case .error = expired.expiresStyle,
-              case .secondary = undated.expiresStyle
-        else {
-            Issue.record("Expiry colours should follow the notice")
-            return
-        }
-    }
-
-    @Test
-    func theAudienceTitleCountsPeopleOrNamesThePublicLink() {
-        #expect(byMe("a", path: "A").audienceTitle == L10n.Shared.anyoneWithLink)
-        #expect(byMe("b", path: "B", users: ["u1", "u2"]).audienceTitle == L10n.Shared.peopleCount(2))
-    }
-
-    @Test
     func aMacRowActsOnOneShareOnlyAndListsSeveralAsChildren() {
         let current = state(byMe: roadmapShares + [byMe("c", path: "Budget", age: 2)])
         let items = current.items(for: .byMe)

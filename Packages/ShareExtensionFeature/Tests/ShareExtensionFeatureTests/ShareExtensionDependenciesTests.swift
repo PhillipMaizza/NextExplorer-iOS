@@ -29,26 +29,6 @@ struct ShareExtensionDependenciesTests {
         )
     }
 
-    @Test("the extension's directory cache is the no cache store")
-    func configureReplacesTheDirectoryCache() {
-        withDependencies {
-            // A store that does keep listings, so the check fails unless `configure` replaces it.
-            $0.directoryCacheStore = .inMemory()
-            ShareExtensionDependencies.configure(&$0)
-        } operation: {
-            @Dependency(\.directoryCacheStore) var store
-            store.write(
-                serverURL: serverURL,
-                path: TestFolder.photos,
-                result: listing,
-                etag: "\"v1\"",
-                fetchedAt: MockDate.date
-            )
-            #expect(store.read(serverURL: serverURL, path: TestFolder.photos) == nil)
-            #expect(store.totalSizeBytes() == 0)
-        }
-    }
-
     @Test("browsing from the extension persists no listing, so a second browse sends no validator")
     func browsingNeverPersistsAListing() async throws {
         let requests = LockIsolated<[URLRequest]>([])

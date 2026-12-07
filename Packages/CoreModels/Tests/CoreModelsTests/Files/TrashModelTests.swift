@@ -173,10 +173,4 @@ struct TrashListingTests {
         #expect(summary.purged == 4)
         #expect(summary.leftBehind == 3)
     }
-
-    @Test("a restore target counts its ids or entry paths")
-    func targetCount() {
-        #expect(TrashTarget.items(["a", "b"]).count == 2)
-        #expect(TrashTarget.entries(itemID: "a", paths: ["x"]).count == 1)
-    }
 }

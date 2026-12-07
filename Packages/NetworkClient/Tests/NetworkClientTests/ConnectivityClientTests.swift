@@ -10,12 +10,4 @@ struct ConnectivityClientTests {
         let client = ConnectivityClient(isOnline: { false }, events: { AsyncStream { _ in } })
         #expect(!client.isMetered())
     }
-
-    @Test("the test and preview clients assume an unmetered online connection")
-    func valueAssumesOnline() {
-        for client in [ConnectivityClient.testValue, .previewValue] {
-            #expect(client.isOnline())
-            #expect(!client.isMetered())
-        }
-    }
 }

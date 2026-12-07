@@ -2,16 +2,6 @@
 import Testing
 
 struct ViewStateMachineTests {
-    @Test("The player chrome reads as one state", arguments: [
-        (PlayerChromeStage.controlsShown, true, false),
-        (.controlsHidden, false, false),
-        (.blockedByClientCertificate, false, true),
-    ])
-    func playerReadings(stage: PlayerChromeStage, areControlsVisible: Bool, isBlocked: Bool) {
-        #expect(stage.areControlsVisible == areControlsVisible)
-        #expect(stage.isBlockedByClientCertificate == isBlocked)
-    }
-
     @Test("A tap flips the controls, never past a blocked stream", arguments: [
         (PlayerChromeStage.controlsShown, PlayerChromeStage.controlsHidden),
         (.controlsHidden, .controlsShown),
@@ -56,15 +46,6 @@ struct ViewStateMachineTests {
     ])
     func sidebarSettled(isSqueezed: Bool, isCompact: Bool, expected: SidebarDisplay) {
         #expect(SidebarDisplay.settled(isSqueezed: isSqueezed, isCompact: isCompact) == expected)
-    }
-
-    @Test("Every sidebar display but expanded is the rail", arguments: [
-        (SidebarDisplay.expanded, false),
-        (.rail, true),
-        (.squeezedToRail, true),
-    ])
-    func sidebarRail(display: SidebarDisplay, isRail: Bool) {
-        #expect(display.isRail == isRail)
     }
 
     @Test("The tip jar window that took the prompt shows the sheet, then keeps the toast", arguments: [

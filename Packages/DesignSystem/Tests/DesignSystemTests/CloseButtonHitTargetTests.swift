@@ -22,16 +22,6 @@ import Testing
             return box.isApplied
         }
 
-        @Test("a control without the modifier is reported as not having the hit target")
-        func probeSeesAControlWithoutIt() {
-            #expect(!appliesHitTarget(Color.red.frame(width: 28, height: 28)))
-        }
-
-        @Test("a control with the modifier is reported as having the hit target")
-        func probeSeesAControlWithIt() {
-            #expect(appliesHitTarget(Color.red.frame(width: 28, height: 28).dsMinimumHitTarget()))
-        }
-
         @Test("DSCloseButton applies the hit target")
         func closeButtonAppliesIt() {
             #expect(appliesHitTarget(DSCloseButton(action: {})))

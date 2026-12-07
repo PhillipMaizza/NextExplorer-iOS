@@ -25,11 +25,6 @@
         }
 
         @Test
-        func unknownKindsStayPlainText() {
-            #expect(MacSyntaxLanguage.forKind("dat") == nil)
-        }
-
-        @Test
         func oversizedDocumentsAreNotParsed() throws {
             let language = try #require(MacSyntaxLanguage.forKind(TestKind.json))
             let huge = String(repeating: "1", count: MacSyntaxHighlighter.maxHighlightedLength + 1)

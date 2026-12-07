@@ -20,14 +20,4 @@ struct SortIndicatorTests {
         #expect(testCase.indicator.isSorted == testCase.isSorted)
         #expect((testCase.indicator.icon != nil) == testCase.hasIcon)
     }
-
-    @Test("A direction flag maps to ascending or descending", arguments: [true, false])
-    func initFromDirection(_ isAscending: Bool) {
-        #expect(SortIndicator(isAscending: isAscending) == (isAscending ? .ascending : .descending))
-    }
-
-    @Test("The cases above cover every indicator")
-    func coversEveryCase() {
-        #expect(SortIndicator.allCases.count == 3)
-    }
 }

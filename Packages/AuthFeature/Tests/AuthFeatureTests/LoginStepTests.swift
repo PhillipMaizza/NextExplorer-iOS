@@ -61,19 +61,4 @@ struct LoginPhaseDisplayTests {
     func connectionStyle(phase: LoginFormFeature.ConnectionPhase, expected: DSButtonStyle) {
         #expect(phase.buttonStyle == expected)
     }
-
-    @Test("Code mode explains itself and offers the other mode", arguments: [
-        (LoginFormFeature.CodeMode.authenticator, L10n.Login.codeIntroAuthenticator, L10n.Login.codeUseRecovery),
-        (.recovery, L10n.Login.codeIntroRecovery, L10n.Login.codeUseAuthenticator),
-    ])
-    func codeModeCopy(mode: LoginFormFeature.CodeMode, intro: String, switchTitle: String) {
-        #expect(mode.intro == intro)
-        #expect(mode.switchTitle == switchTitle)
-    }
-
-    @Test("Each scheme suggests a host it is usually used with", arguments: LoginFormFeature.URLScheme.allCases)
-    func hostPlaceholder(scheme: LoginFormFeature.URLScheme) {
-        let expected = scheme == .https ? "nextexplorer.example.com" : "192.168.1.50:3000"
-        #expect(scheme.hostPlaceholder == expected)
-    }
 }

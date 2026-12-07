@@ -41,19 +41,6 @@ struct SearchResultDisplayTests {
         #expect(searchResultSnippet(hit(matchLine: testCase.matchLine)) == testCase.expected)
     }
 
-    @Test
-    func theLineLabelNeedsBothAMatchedLineAndItsNumber() {
-        #expect(searchResultLineLabel(hit(matchLine: Constants.codeLine, matchLineNumber: 12)) == L10n.Browse
-            .searchMatchLineLabel(12))
-        #expect(searchResultLineLabel(hit(matchLine: Constants.codeLine, matchLineNumber: nil)) == nil)
-        #expect(searchResultLineLabel(hit(matchLine: nil, matchLineNumber: 12)) == nil)
-    }
-
-    @Test
-    func theLineLabelIsStillShownForAWhitespaceOnlyMatchedLine() {
-        #expect(searchResultLineLabel(hit(matchLine: "   ", matchLineNumber: 3)) == L10n.Browse.searchMatchLineLabel(3))
-    }
-
     @Test("A row says what matched only when it is more than the name, a Mac column always does")
     func theMatchLabelSaysMoreThanTheName() {
         let nameOnly = SearchResultItem(

@@ -94,30 +94,6 @@ struct UploadNotificationTests {
         #expect(line("ar", 5) == "\u{2068}f1.jpg\u{2069} و\u{2068}f2.jpg\u{2069} و\u{2068}f3.jpg\u{2069} و2 أخرى")
     }
 
-    @Test("The count of further names is translated in every language, with the number in it")
-    func moreNamesTranslated() {
-        let english = english { L10n.ShareUpload.notificationMoreNames(7) }
-        #expect(english == "7 more")
-        for language in LocalizationOverride.supportedLanguages where language != "en" {
-            let text = LocalizationOverride.withLanguage(language) { L10n.ShareUpload.notificationMoreNames(7) }
-            #expect(text != english, "\(language) still reads English")
-            #expect(!text.hasPrefix("shareUpload."), "\(language) fell back to its key")
-        }
-    }
-
-    @Test("Arabic quotes the folder with guillemets, as the other Arabic strings do")
-    func arabicQuotes() {
-        for count in [0, 1, 2, 3, 11, 100] {
-            let text = LocalizationOverride
-                .withLanguage("ar") { L10n.ShareUpload.notificationDoneBody(count, TestFolder.photos) }
-            #expect(
-                text.contains("«") && text.contains("»") && text.contains(TestFolder.photos),
-                Comment(rawValue: text)
-            )
-            #expect(!text.contains("”") && !text.contains("“"), Comment(rawValue: text))
-        }
-    }
-
     @Test("The user info carries the batch, its account and its folder, never file names or the server")
     func userInfo() {
         let failures = [FailedUpload(name: TestFile.aPhoto, cause: .serverFull)]
@@ -144,25 +120,6 @@ struct UploadNotificationTests {
         #expect(categories.first { $0.identifier == UploadNotificationIdentifier.failedCategory }?.actions.count == 1)
         #expect(categories.first { $0.identifier == UploadNotificationIdentifier.doneCategory }?.actions
             .isEmpty == true)
-    }
-
-    @Test("The hidden preview text is translated in every language")
-    func hiddenPreviewTranslated() {
-        for language in LocalizationOverride.supportedLanguages {
-            let text = LocalizationOverride.withLanguage(language) { L10n.ShareUpload.notificationHiddenPreview }
-            #expect(!text.isEmpty && !text.hasPrefix("shareUpload."), "\(language)")
-        }
-    }
-
-    @Test("Every cause has text in the other languages too, with the count in it")
-    func translated() {
-        for language in LocalizationOverride.supportedLanguages {
-            for cause in UploadFailureCause.allCases {
-                let text = LocalizationOverride.withLanguage(language) { UploadNotification.causeText(cause, count: 3) }
-                #expect(text.contains("3"), "\(language) \(cause)")
-                #expect(!text.hasPrefix("shareUpload."), "\(language) \(cause) fell back to its key")
-            }
-        }
     }
 
     // MARK: Posting

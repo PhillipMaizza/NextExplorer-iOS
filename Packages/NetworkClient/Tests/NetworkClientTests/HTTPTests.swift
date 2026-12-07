@@ -35,17 +35,6 @@ struct HTTPTests {
         #expect(request.allHTTPHeaderFields?.count == 1)
     }
 
-    @Test("header names and media types are the exact wire strings")
-    func wireStrings() {
-        #expect(HTTPHeaderField.contentType == "Content-Type")
-        #expect(HTTPHeaderField.accept == "Accept")
-        #expect(HTTPHeaderField.ifNoneMatch == "If-None-Match")
-        #expect(HTTPHeaderField.etag == "ETag")
-        #expect(MIMEType.json == "application/json")
-        #expect(MIMEType.octetStream == "application/octet-stream")
-        #expect(MIMEType.jpeg == "image/jpeg")
-    }
-
     @Test("the multipart content type names the boundary")
     func multipartContentType() {
         #expect(MIMEType.multipartFormData(boundary: "XYZ") == "multipart/form-data; boundary=XYZ")

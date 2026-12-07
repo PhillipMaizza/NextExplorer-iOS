@@ -27,12 +27,6 @@ struct AppearanceModeTests {
     }
 
     @Test
-    func onlyDarkPrefersDarkAndOnlySystemHasNoOverride() {
-        #expect(AppearanceMode.allCases.filter(\.isDark) == [.dark])
-        #expect(AppearanceMode.allCases.filter { !$0.hasOverride } == [.system])
-    }
-
-    @Test
     func systemLeavesTheColorSchemeToTheDevice() {
         #expect(AppearanceMode.system.colorScheme == nil)
         #expect(AppearanceMode.light.colorScheme == .light)

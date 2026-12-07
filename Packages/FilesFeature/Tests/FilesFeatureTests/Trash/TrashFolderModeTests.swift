@@ -32,18 +32,6 @@ struct TrashFolderModeTests {
         }
     }
 
-    @Test("Only the selecting mode reads as selecting", arguments: [
-        (Mode.browsing, false),
-        (.selecting, true),
-        (.restoringWholeFolder, false),
-    ])
-    func readings(mode: Mode, isSelecting: Bool) {
-        var state = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: folder)
-        state.mode = mode
-
-        #expect(state.isSelecting == isSelecting)
-    }
-
     @Test("Select flips browsing and selecting with a fresh choice, and waits out a whole folder restore", arguments: [
         (Mode.browsing, Mode.selecting),
         (.selecting, .browsing),

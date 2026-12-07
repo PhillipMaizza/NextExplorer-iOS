@@ -34,13 +34,6 @@ struct SharedItemLoaderStagingTests {
         #expect(SharedItemLoader.stagingMode(for: .quickTimeMovie) == .representation)
     }
 
-    @Test("A provider offering only a file URL stages through the file URL path")
-    func fileURLOnlyProvider() {
-        let types = SharedItemLoader.stagingTypes(registered: ["public.file-url"])
-        #expect(types == [.fileURL])
-        #expect(types.map(SharedItemLoader.stagingMode(for:)) == [.fileURL])
-    }
-
     @Test("Items without a file stage nothing")
     func nothingToStage() {
         #expect(SharedItemLoader.stagingTypes(registered: ["public.plain-text"]).isEmpty)

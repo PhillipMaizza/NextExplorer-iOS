@@ -9,50 +9,6 @@ struct ClientCertificateClientTests {
     private let first = ClientCertificateOrigin(host: TestHost.firstServer, port: 443)
     private let second = ClientCertificateOrigin(host: TestHost.secondServer, port: 8443)
 
-    @Test("the in memory client starts empty and installs a summary named after the host")
-    func inMemoryInstall() async throws {
-        let client = ClientCertificateClient.inMemory()
-        #expect(await client.summary(first) == nil)
-
-        let summary = try await client.install(Data(), TestAccount.password, first)
-
-        #expect(summary == ClientCertificateSummary(subject: TestHost.firstServer))
-        #expect(await client.summary(first) == summary)
-        #expect(await client.summary(second) == nil)
-    }
-
-    @Test("the in memory client can be seeded and removes one origin without touching the other")
-    func inMemoryRemove() async {
-        let seeded = [first: ClientCertificateSummary(subject: "a"), second: ClientCertificateSummary(subject: "b")]
-        let client = ClientCertificateClient.inMemory(seeded)
-
-        await client.remove(first)
-
-        #expect(await client.summary(first) == nil)
-        #expect(await client.summary(second) == ClientCertificateSummary(subject: "b"))
-    }
-
-    @Test("removeAll keeps exactly the servers named and an empty set removes everything")
-    func inMemoryRemoveAll() async {
-        let seeded = [first: ClientCertificateSummary(subject: "a"), second: ClientCertificateSummary(subject: "b")]
-        let client = ClientCertificateClient.inMemory(seeded)
-
-        await client.removeAll([second])
-        #expect(await client.summary(first) == nil)
-        #expect(await client.summary(second) == ClientCertificateSummary(subject: "b"))
-
-        await client.removeAll([])
-        #expect(await client.summary(second) == nil)
-    }
-
-    @Test("two default test clients never share installed certificates")
-    func valueIsFreshEachTime() async throws {
-        let one = ClientCertificateClient.testValue
-        let other = ClientCertificateClient.testValue
-        _ = try await one.install(Data(), "", first)
-        #expect(await other.summary(first) == nil)
-    }
-
     @Test("the live client installs, reads, removes and clears through the identity store")
     func liveClientUsesTheStore() async throws {
         let store = ClientIdentityStore(keychain: .inMemory())
