@@ -33,7 +33,7 @@ extension UserManagementFeature {
                 try await filesClient.listUsers(serverURL)
             }))
         }
-        .cancellable(id: CancelID.load, cancelInFlight: true)
+        .cancellable(id: CancelID.reload, cancelInFlight: true)
     }
 
     func loadVolumes(_ state: inout State, userID: String) -> Effect<Action> {

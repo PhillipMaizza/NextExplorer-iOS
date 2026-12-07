@@ -117,22 +117,24 @@ extension UserManagementFeature {
             let serverURL = state.serverURL
             let filesClient = filesClient
             return .run { send in
-                try await send(.removeVolumeResponse(volume.id, apiResult {
+                try await send(.removeVolumeResponse(volume, apiResult {
                     try await filesClient.removeUserVolume(serverURL, volume.userId, volume.id)
                     return true
                 }))
             }
             .cancellable(id: CancelID.volumeRemoval(volume.id))
 
-        case let .removeVolumeResponse(id, .success):
-            state.removingVolumeIDs.remove(id)
-            state.volumes.remove(id: id)
+        case let .removeVolumeResponse(volume, .success):
+            state.removingVolumeIDs.remove(volume.id)
+            state.volumes.remove(id: volume.id)
             state.toast = L10n.UserManagement.toastVolumeRemoved
             return .none
 
-        case let .removeVolumeResponse(id, .failure(error)):
-            state.removingVolumeIDs.remove(id)
-            state.detailErrorMessage = error.userMessage
+        case let .removeVolumeResponse(volume, .failure(error)):
+            state.removingVolumeIDs.remove(volume.id)
+            if state.detailUserID == volume.userId {
+                state.detailErrorMessage = error.userMessage
+            }
             return .none
 
         case .toastDismissed:

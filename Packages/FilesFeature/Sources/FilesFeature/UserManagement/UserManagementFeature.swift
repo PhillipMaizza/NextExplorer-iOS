@@ -19,6 +19,7 @@ public struct UserManagementFeature {
     enum CancelID: Hashable {
         /// User list and feature flag load. A new load supersedes any in flight one.
         case load
+        case reload
         /// Per user volume loads, so switching users mid fetch can't land stale volumes.
         case volumes
         /// Profile save for the open detail user. Its own id so it can't silently cancel a
@@ -343,7 +344,7 @@ public struct UserManagementFeature {
         case removeVolumeTapped(UserVolume)
         case removeVolumeConfirmed
         case removeVolumeCancelled
-        case removeVolumeResponse(UserVolume.ID, Result<Bool, FilesClientError>)
+        case removeVolumeResponse(UserVolume, Result<Bool, FilesClientError>)
 
         case toastDismissed
     }
