@@ -241,6 +241,13 @@ extension MainTabFeature {
             state.downloadToast = nil
             return .none
 
+        default:
+            return reduceNotices(&state, action)
+        }
+    }
+
+    func reduceNotices(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .accountsSignedOut(names):
             state.signedOutNotice = L10n.Error.accountsSignedOut(names.formatted(.list(type: .and)))
             return .none
@@ -249,8 +256,12 @@ extension MainTabFeature {
             state.signedOutNotice = nil
             return .none
 
-        case .saveFailed, .saveFailedNoticeDismissed:
-            state.saveFailedNotice = action == .saveFailed ? L10n.Common.saveFailed : nil
+        case .saveFailed:
+            state.saveFailedNotice = L10n.Common.saveFailed
+            return .none
+
+        case .saveFailedNoticeDismissed:
+            state.saveFailedNotice = nil
             return .none
 
         default:
