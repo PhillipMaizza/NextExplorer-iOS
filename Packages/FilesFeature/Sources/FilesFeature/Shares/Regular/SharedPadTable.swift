@@ -49,22 +49,7 @@
             .measuredTableWidth($width)
             .allowsHitTesting(!model.isLoading)
             .accessibilityHidden(model.isLoading)
-            .syncRefreshFeedback(errorMessage: model.phase.errorMessage, shouldSignalErrorHaptic: false) {
-                await store.send(.refreshRequested).finish()
-            }
-            .overlay {
-                ListStateOverlay(
-                    phase: model.listPhase,
-                    loadPhase: model.phase,
-                    emptyIcon: IconKit.link,
-                    emptyMessage: store.state.emptyMessage(for: segment),
-                    noResultsMessage: store.state.noResultsMessage(for: segment),
-                    pullOffset: 0,
-                    guide: segment.guide,
-                    onRetry: { store.send(.refreshRequested) }
-                )
-            }
-            .animation(DSMotion.contentReveal, value: model.listPhase)
+            .sharedListStates(store: store, model: model, segment: segment)
         }
 
         private static func width(of column: SharedTableColumns.Column) -> RegularTableWidth {
