@@ -91,16 +91,7 @@ extension RegularOfflineManagePane {
 
 #Preview("Items") {
     var state = OfflineManageFeature.State()
-    state.usages = [
-        OfflinePinnedRootUsage(
-            root: OfflinePinnedRoot(path: SampleName.documents, isDirectory: true),
-            sizeBytes: 45_000_000
-        ),
-        OfflinePinnedRootUsage(
-            root: OfflinePinnedRoot(path: "Photos/trip.jpg", isDirectory: false),
-            sizeBytes: 3_200_000
-        ),
-    ]
+    state.usages = IdentifiedArray(uniqueElements: OfflinePreviewData.pinned)
     return RegularOfflineManagePane(store: Store(initialState: state) { EmptyReducer() })
         .previewCanvas(.settingsPane)
 }
