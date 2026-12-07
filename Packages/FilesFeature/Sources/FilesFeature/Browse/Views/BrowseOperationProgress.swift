@@ -73,11 +73,11 @@ struct BrowseOperationProgress: ViewModifier {
                 run.title,
                 id: run.title,
                 icon: run.icon,
-                fraction: run.progress,
-                fileName: nil,
-                timeLeft: nil,
-                cancelTitle: L10n.Common.cancel,
-                cancel: { store.send(run.cancelAction) }
+                transfer: .init(
+                    .init(fraction: run.progress, fileName: nil, timeLeft: nil),
+                    cancelTitle: L10n.Common.cancel,
+                    cancel: { store.send(run.cancelAction) }
+                )
             )
         }
     #endif

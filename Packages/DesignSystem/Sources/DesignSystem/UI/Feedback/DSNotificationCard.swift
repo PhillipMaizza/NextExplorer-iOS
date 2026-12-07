@@ -160,13 +160,12 @@
             "Uploading 4 files",
             id: "uploads",
             icon: IconKit.uploadFill,
-            fraction: 0.45,
-            fileName: "brief-v2.pdf",
-            timeLeft: "12s left",
-            actionTitle: "Show All",
-            action: {},
-            cancelTitle: "Cancel all uploads",
-            cancel: {}
+            transfer: .init(
+                .init(fraction: 0.45, fileName: "brief-v2.pdf", timeLeft: "12s left"),
+                cancelTitle: "Cancel all uploads",
+                cancel: {}
+            ),
+            action: ("Show All", {})
         ))
     }
 

@@ -129,17 +129,23 @@ struct MainTabToasts: ViewModifier {
                     titles.uploadBarTitle,
                     id: queue.rawValue,
                     icon: queue.icon,
-                    fraction: store.uploads.overallProgress,
-                    fileName: store.uploads.currentJob?.fileName,
-                    timeLeft: DownloadProgressText.timeLeft(store.uploads.estimatedSecondsRemaining, locale: locale),
-                    hasFailures: store.uploads.failedCount > 0,
-                    actionTitle: L10n.Menu.showAll,
-                    action: {
+                    transfer: .init(
+                        .init(
+                            fraction: store.uploads.overallProgress,
+                            fileName: store.uploads.currentJob?.fileName,
+                            timeLeft: DownloadProgressText.timeLeft(
+                                store.uploads.estimatedSecondsRemaining,
+                                locale: locale
+                            ),
+                            hasFailures: store.uploads.failedCount > 0
+                        ),
+                        cancelTitle: queue.cancelTitle,
+                        cancel: { store.send(.uploads(.cancelAllTapped)) }
+                    ),
+                    action: (L10n.Menu.showAll, {
                         closedTransfers.remove(.uploads)
                         store.send(.uploads(.barTapped))
-                    },
-                    cancelTitle: queue.cancelTitle,
-                    cancel: { store.send(.uploads(.cancelAllTapped)) }
+                    })
                 )
             case .downloads:
                 guard isDownloadActivityShown else { return nil }
@@ -156,15 +162,16 @@ struct MainTabToasts: ViewModifier {
                     count == 1 ? L10n.Uploads.barFailedOne : L10n.Uploads.barFailedMany(count),
                     id: TransferQueue.uploads.rawValue,
                     icon: TransferQueue.uploads.icon,
-                    fraction: nil,
-                    fileName: nil,
-                    timeLeft: nil,
-                    hasFailures: true,
-                    phase: .finished,
-                    actionTitle: L10n.Common.retry,
-                    action: { store.send(.uploads(.retryAllFailedTapped), animation: DSMotion.stateFade) },
-                    cancelTitle: L10n.Common.clear,
-                    cancel: { store.send(.uploads(.clearFinishedTapped), animation: DSMotion.stateFade) }
+                    transfer: .init(
+                        .init(fraction: nil, fileName: nil, timeLeft: nil, hasFailures: true),
+                        phase: .finished,
+                        cancelTitle: L10n.Common.clear,
+                        cancel: { store.send(.uploads(.clearFinishedTapped), animation: DSMotion.stateFade) }
+                    ),
+                    action: (
+                        L10n.Common.retry,
+                        { store.send(.uploads(.retryAllFailedTapped), animation: DSMotion.stateFade) }
+                    )
                 )
             #else
                 return nil

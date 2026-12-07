@@ -32,6 +32,35 @@ public struct DSToastMessage: Equatable, Identifiable {
         public let hasFailures: Bool
         public let cancelTitle: String
         public let cancel: () -> Void
+
+        public struct Progress {
+            let fraction: Double?
+            let fileName: String?
+            let timeLeft: String?
+            let hasFailures: Bool
+
+            public init(fraction: Double?, fileName: String?, timeLeft: String?, hasFailures: Bool = false) {
+                self.fraction = fraction
+                self.fileName = fileName
+                self.timeLeft = timeLeft
+                self.hasFailures = hasFailures
+            }
+        }
+
+        public init(
+            _ progress: Progress,
+            phase: Phase = .running,
+            cancelTitle: String,
+            cancel: @escaping () -> Void
+        ) {
+            self.phase = phase
+            fraction = progress.fraction
+            fileName = progress.fileName
+            timeLeft = progress.timeLeft
+            hasFailures = progress.hasFailures
+            self.cancelTitle = cancelTitle
+            self.cancel = cancel
+        }
     }
 
     /// A brief, auto dismissing warning style toast.
@@ -94,31 +123,16 @@ public struct DSToastMessage: Equatable, Identifiable {
         _ text: String,
         id: String,
         icon: Image,
-        fraction: Double?,
-        fileName: String?,
-        timeLeft: String?,
-        hasFailures: Bool = false,
-        phase: Transfer.Phase = .running,
-        actionTitle: String? = nil,
-        action: (() -> Void)? = nil,
-        cancelTitle: String,
-        cancel: @escaping () -> Void
+        transfer: Transfer,
+        action: (title: String, run: () -> Void)? = nil
     ) -> DSToastMessage {
         DSToastMessage(
             transferText: text,
             id: id,
             icon: icon,
-            actionTitle: actionTitle,
-            action: action,
-            transfer: Transfer(
-                phase: phase,
-                fraction: fraction,
-                fileName: fileName,
-                timeLeft: timeLeft,
-                hasFailures: hasFailures,
-                cancelTitle: cancelTitle,
-                cancel: cancel
-            )
+            actionTitle: action?.title,
+            action: action?.run,
+            transfer: transfer
         )
     }
 

@@ -144,15 +144,13 @@
                 failureTitle,
                 id: TransferQueue.downloads.rawValue,
                 icon: TransferQueue.downloads.icon,
-                fraction: nil,
-                fileName: nil,
-                timeLeft: nil,
-                hasFailures: true,
-                phase: .finished,
-                actionTitle: L10n.Common.retry,
-                action: retry,
-                cancelTitle: L10n.Common.clear,
-                cancel: clear
+                transfer: .init(
+                    .init(fraction: nil, fileName: nil, timeLeft: nil, hasFailures: true),
+                    phase: .finished,
+                    cancelTitle: L10n.Common.clear,
+                    cancel: clear
+                ),
+                action: (L10n.Common.retry, retry)
             )
         }
 
@@ -162,17 +160,15 @@
                 title,
                 id: TransferQueue.downloads.rawValue,
                 icon: TransferQueue.downloads.icon,
-                fraction: fraction,
-                fileName: fileName,
-                timeLeft: timeLeft,
-                hasFailures: hasFailures,
-                actionTitle: L10n.Menu.showAll,
-                action: {
+                transfer: .init(
+                    .init(fraction: fraction, fileName: fileName, timeLeft: timeLeft, hasFailures: hasFailures),
+                    cancelTitle: TransferQueue.downloads.cancelTitle,
+                    cancel: cancel
+                ),
+                action: (L10n.Menu.showAll, {
                     onShowAll()
                     showAll()
-                },
-                cancelTitle: TransferQueue.downloads.cancelTitle,
-                cancel: cancel
+                })
             )
         }
     }
