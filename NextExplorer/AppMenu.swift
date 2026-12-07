@@ -7,18 +7,22 @@ import SwiftUI
 /// What the Mac menu bar and the iPad keyboard commands share: the sections ⌘1, ⌘2… switch to,
 /// and the way a command reaches the signed in session.
 enum AppMenu {
-    typealias Section = (tab: MainTabFeature.Tab, title: String, key: KeyEquivalent)
+    struct Section {
+        let tab: MainTabFeature.Tab
+        let title: String
+        let key: KeyEquivalent
+    }
 
     /// Computed, not stored: the titles must follow a language change. The Mac lists Offline in
     /// its sidebar only.
     static func sections(includingOffline: Bool) -> [Section] {
         var sections: [Section] = [
-            (.browse, L10n.Tab.browse, "1"),
-            (.favorites, L10n.Tab.favorites, "2"),
-            (.shared, L10n.Tab.shared, "3"),
+            Section(tab: .browse, title: L10n.Tab.browse, key: "1"),
+            Section(tab: .favorites, title: L10n.Tab.favorites, key: "2"),
+            Section(tab: .shared, title: L10n.Tab.shared, key: "3"),
         ]
         if includingOffline {
-            sections.append((.downloads, L10n.Tab.offline, "4"))
+            sections.append(Section(tab: .downloads, title: L10n.Tab.offline, key: "4"))
         }
         return sections
     }

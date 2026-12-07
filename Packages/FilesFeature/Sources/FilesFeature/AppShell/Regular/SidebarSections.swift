@@ -30,7 +30,7 @@ struct SidebarSections: View {
         #endif
     }
 
-    private func row(_ item: (tab: MainTabFeature.Tab, title: String, icon: Image)) -> some View {
+    private func row(_ item: MainTabSidebar.SectionItem) -> some View {
         let hasNewFiles = item.tab == .downloads && store.hasUnseenOfflineFiles
         let isSelected = store.selectedTab == item.tab
         return SidebarRow(
