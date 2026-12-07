@@ -202,4 +202,38 @@ struct ThumbnailSettingsFeatureTests {
 
         await store.send(.settingsResponse(.failure(.offline)))
     }
+
+    @Test
+    func aFailedReloadOverEditsKeepsTheFormAndShowsTheMessage() async {
+        let store = store(state: loadedState(draft: ThumbnailSettings(size: 123)))
+
+        await store.send(.settingsResponse(.failure(.offline))) {
+            $0.errorMessage = L10n.Error.offline
+        }
+    }
+
+    @Test
+    func startingASaveCancelsALoadStillInFlight() async {
+        let gate = AsyncGate()
+        let store = TestStore(initialState: loadedState()) {
+            ThumbnailSettingsFeature()
+        } withDependencies: {
+            $0.filesClient.fetchSystemSettings = { _ in
+                try await gate.wait()
+                return SystemSettings(thumbnails: ThumbnailSettings(size: 99))
+            }
+            $0.filesClient.updateThumbnailSettings = { _, settings in settings }
+        }
+
+        await store.send(.onAppear) { $0.phase = .loading }
+        await store.send(.qualityChanged(40)) { $0.draft.quality = 40 }
+        await store.send(.saveTapped) { $0.phase = .saving }
+        await store.receive(\.saveResponse.success) {
+            $0.phase = .loaded
+            $0.loaded = ThumbnailSettings(quality: 40)
+            $0.draft = ThumbnailSettings(quality: 40)
+        }
+        await store.receive(.delegate(.saved))
+        gate.open()
+    }
 }

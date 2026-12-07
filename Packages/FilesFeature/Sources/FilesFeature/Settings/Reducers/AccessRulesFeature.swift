@@ -106,7 +106,11 @@ public struct AccessRulesFeature {
                 return .none
 
             case let .settingsResponse(.failure(error)):
-                state.phase.loadFailed(error.userMessage)
+                if state.loaded == nil {
+                    state.phase.loadFailed(error.userMessage)
+                } else {
+                    state.errorMessage = error.userMessage
+                }
                 return .none
 
             case .addRuleTapped:
@@ -150,6 +154,7 @@ public struct AccessRulesFeature {
                     }))
                 }
                 .cancellable(id: CancelID.save, cancelInFlight: true)
+                .merge(with: .cancel(id: CancelID.load))
 
             case let .saveResponse(.success(rules)):
                 state.phase = .loaded
