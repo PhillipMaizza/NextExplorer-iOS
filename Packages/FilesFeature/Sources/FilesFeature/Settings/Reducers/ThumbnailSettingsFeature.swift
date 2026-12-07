@@ -65,14 +65,12 @@ public struct ThumbnailSettingsFeature {
             case .onAppear:
                 state.phase = .loading
                 state.errorMessage = nil
-                let serverURL = state.serverURL
-                let filesClient = filesClient
-                return .run { send in
-                    try await send(.settingsResponse(apiResult {
-                        try await filesClient.fetchSystemSettings(serverURL)
-                    }))
-                }
-                .cancellable(id: CancelID.load, cancelInFlight: true)
+                return .loadSettings(
+                    filesClient,
+                    serverURL: state.serverURL,
+                    cancelID: CancelID.load,
+                    response: { .settingsResponse($0) }
+                )
 
             case let .settingsResponse(.success(settings)):
                 state.phase = .loaded
