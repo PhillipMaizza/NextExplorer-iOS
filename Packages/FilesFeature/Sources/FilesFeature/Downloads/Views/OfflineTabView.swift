@@ -24,7 +24,7 @@ enum OfflineTabSkeleton {
     typealias OfflineTable = OfflinePadTable
 #endif
 
-struct OfflineTabView: View {
+struct OfflineTabView: FileListModeView {
     @Bindable var store: StoreOf<OfflineTabFeature>
     let offlineStore: StoreOf<OfflineManageFeature>
     /// Favorites, so a pinned favorite folder keeps its icon and color.
@@ -39,32 +39,7 @@ struct OfflineTabView: View {
     /// Native `.zoom` open + swipe to dismiss morph between a kept file or download and its preview.
     @Namespace var previewTransition
     @State var sourceVisibility = PreviewSourceVisibility()
-
-    var zoom: PreviewZoomContext {
-        PreviewZoomContext(namespace: previewTransition, visibility: sourceVisibility)
-    }
-
-    var viewMode: FileListViewMode {
-        #if os(macOS)
-            .list
-        #else
-            FileListViewMode(rawValue: viewModeRaw) ?? .list
-        #endif
-    }
-
     @Environment(\.isRegularLayout) var isRegularLayout
-
-    var isTable: Bool {
-        isRegularLayout && viewMode != .grid
-    }
-
-    var isPadTable: Bool {
-        #if os(iOS)
-            isRegularLayout
-        #else
-            false
-        #endif
-    }
 
     /// The pinned items to show: filtered by the search text and ordered like the downloads.
     var displayedPinned: [OfflinePinnedRootUsage] {
@@ -96,23 +71,14 @@ struct OfflineTabView: View {
     var body: some View {
         NavigationStack(path: $store.scope(state: \.path, action: \.path)) {
             Group {
-                if isTable {
-                    if listPhase == .loading {
-                        #if os(macOS)
-                            BrowseDelayedSkeleton { MacBrowseTableSkeleton() }
-                        #else
-                            DSSpinner()
-                        #endif
-                    } else {
-                        table
-                            .backgroundGradient()
-                            .transition(.opacity)
-                    }
-                } else if viewMode == .list {
-                    listContent
-                } else {
-                    gridContent
-                }
+                FileListModeContent(
+                    isTable: isTable,
+                    isLoading: listPhase == .loading,
+                    viewMode: viewMode,
+                    table: { table },
+                    list: { listContent },
+                    grid: { gridContent }
+                )
             }
             // Full bleed *before* `.overlay` below: without a frame fixed to the screen size
             // up front, the List's own intrinsic size can lag a frame behind on first

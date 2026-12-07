@@ -11,7 +11,7 @@ import SwiftUI
     typealias FavoritesTable = FavoritesPadTable
 #endif
 
-struct FavoritesView: View {
+struct FavoritesView: FileListModeView {
     @Bindable var store: StoreOf<FavoritesFeature>
     /// One list or grid choice for Browse, Favorites and Offline, so switching it in one is switching it everywhere.
     @AppStorage(AppStorageKeys.browseViewMode) var viewModeRaw = FileListViewMode.list.rawValue
@@ -22,32 +22,7 @@ struct FavoritesView: View {
     /// A file opened from a search hit grows from its row, as it does in Browse.
     @Namespace var previewTransition
     @State var sourceVisibility = PreviewSourceVisibility()
-
-    var zoom: PreviewZoomContext {
-        PreviewZoomContext(namespace: previewTransition, visibility: sourceVisibility)
-    }
-
-    var viewMode: FileListViewMode {
-        #if os(macOS)
-            .list
-        #else
-            FileListViewMode(rawValue: viewModeRaw) ?? .list
-        #endif
-    }
-
     @Environment(\.isRegularLayout) var isRegularLayout
-
-    var isTable: Bool {
-        isRegularLayout && viewMode != .grid
-    }
-
-    var isPadTable: Bool {
-        #if os(iOS)
-            isRegularLayout
-        #else
-            false
-        #endif
-    }
 
     /// The one screen state, derived from the store: skeleton until the first response lands
     /// (`store.phase`), then error / empty / no results / the list. `phase.errorMessage` is
@@ -122,22 +97,15 @@ struct FavoritesView: View {
         Group {
             if store.isSearching {
                 FavoritesSearchResultsList(store: store, phase: listPhase, pullOffset: $pullOffset, zoom: zoom)
-            } else if isTable {
-                if listPhase == .loading {
-                    #if os(macOS)
-                        BrowseDelayedSkeleton { MacBrowseTableSkeleton() }
-                    #else
-                        DSSpinner()
-                    #endif
-                } else {
-                    table
-                        .backgroundGradient()
-                        .transition(.opacity)
-                }
-            } else if viewMode == .list {
-                listContent
             } else {
-                gridContent
+                FileListModeContent(
+                    isTable: isTable,
+                    isLoading: listPhase == .loading,
+                    viewMode: viewMode,
+                    table: { table },
+                    list: { listContent },
+                    grid: { gridContent }
+                )
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
