@@ -1,4 +1,5 @@
 import CoreModels
+import Localization
 import SwiftUI
 
 private enum Constants {
@@ -65,11 +66,11 @@ public struct DSAlertSheet: View {
         title: String,
         message: String? = nil,
         confirmTitle: String,
-        dismissTitle: String = "Cancel",
+        dismissTitle: String = L10n.Common.cancel,
         neutralTitle: String? = nil,
         role: Role = .standard,
         isConfirmLoading: Bool = false,
-        closeAccessibilityLabel: String = "Close",
+        closeAccessibilityLabel: String = L10n.Common.close,
         onConfirm: @escaping () -> Void,
         onNeutral: (() -> Void)? = nil,
         onDismiss: @escaping () -> Void

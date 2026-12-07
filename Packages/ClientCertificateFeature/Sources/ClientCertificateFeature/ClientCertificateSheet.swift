@@ -46,9 +46,7 @@ public struct ClientCertificateSheet: View {
                     title: L10n.ClientCertificate.removeTitle,
                     message: L10n.ClientCertificate.removeMessage(store.serverName),
                     confirmTitle: L10n.ClientCertificate.removeConfirm,
-                    dismissTitle: L10n.Common.cancel,
                     role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
                     onConfirm: { store.send(.removeConfirmed) },
                     onDismiss: { store.send(.removeCancelled) }
                 )

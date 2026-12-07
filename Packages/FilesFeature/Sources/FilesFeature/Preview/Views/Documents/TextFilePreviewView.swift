@@ -103,9 +103,7 @@ struct TextFilePreviewView: View {
                     title: L10n.TextPreview.unsavedTitle(fileName),
                     message: L10n.TextPreview.unsavedMessage,
                     confirmTitle: L10n.Common.save,
-                    dismissTitle: L10n.Common.cancel,
                     neutralTitle: L10n.TextPreview.dontSave,
-                    closeAccessibilityLabel: L10n.Common.close,
                     onConfirm: { send(.saveAndClose(currentText)) },
                     onNeutral: { send(.discardAndClose) },
                     onDismiss: { send(.closeCancelled) }

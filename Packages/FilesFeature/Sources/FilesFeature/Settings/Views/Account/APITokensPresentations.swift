@@ -49,9 +49,7 @@ struct APITokensPresentations: ViewModifier {
             title: L10n.ApiTokens.revokeTitle,
             message: L10n.ApiTokens.revokeMessage(store.tokenPendingRevoke?.name ?? ""),
             confirmTitle: L10n.ApiTokens.revokeConfirm,
-            dismissTitle: L10n.Common.cancel,
             role: .destructive,
-            closeAccessibilityLabel: L10n.Common.close,
             onConfirm: { store.send(.revokeConfirmed) },
             onDismiss: { store.send(.revokeCancelled) }
         )

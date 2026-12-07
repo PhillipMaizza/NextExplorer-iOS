@@ -230,26 +230,45 @@ struct ImageGalleryPage: View {
         // Only load from a clean slate; a page already loaded (or mid stream) is left as is.
         guard case .loading = phase else { return }
 
-        // GIFs animate from a file (offline/cache aware); a decoded still would freeze on frame one.
         if item.kind.lowercased() == "gif" {
-            do {
-                let fileURL = try await filesClient.previewFile(serverURL, item)
-                if !Task.isCancelled {
-                    phase = .gif(fileURL)
-                }
-            } catch {
-                noteSessionExpiry(error)
-                if !Task.isCancelled {
-                    phase = .loadFailure(error)
-                }
-            }
+            await loadGIF()
             return
         }
-
         let target = maxPixelDimension
+        guard let source = await resolveSource() else { return }
+        switch source {
+        case let .local(localURL):
+            let decoded = await Task.detached(priority: .userInitiated) {
+                ImageDownsampling.image(from: localURL, maxPixelDimension: target)
+            }.value
+            if Task.isCancelled {
+                return
+            }
+            phase = decoded.map(GalleryImagePhase.loaded) ?? .decodeFailure
+        case .download:
+            await decodeViaPreviewFile(target: target)
+        case let .stream(streamURL):
+            await stream(streamURL, target: target)
+        }
+    }
 
-        // The offline store is read off the main thread: each lookup stats files on disk, and a fast
-        // swipe loads many pages.
+    @MainActor
+    private func loadGIF() async {
+        do {
+            let fileURL = try await filesClient.previewFile(serverURL, item)
+            if !Task.isCancelled {
+                phase = .gif(fileURL)
+            }
+        } catch {
+            noteSessionExpiry(error)
+            if !Task.isCancelled {
+                phase = .loadFailure(error)
+            }
+        }
+    }
+
+    @MainActor
+    private func resolveSource() async -> GalleryImageSource? {
         let item = item
         let serverURL = serverURL
         let store = offlineFileStore
@@ -263,28 +282,11 @@ struct ImageGalleryPage: View {
                 isOnline: isOnline
             )
         }.value
-        if Task.isCancelled {
-            return
-        }
-        let url: URL
-        switch source {
-        case let .local(localURL):
-            // A copy kept on the device decodes locally at final quality with no network.
-            let decoded = await Task.detached(priority: .userInitiated) {
-                ImageDownsampling.image(from: localURL, maxPixelDimension: target)
-            }.value
-            if Task.isCancelled {
-                return
-            }
-            phase = decoded.map(GalleryImagePhase.loaded) ?? .decodeFailure
-            return
-        case .download:
-            await decodeViaPreviewFile(target: target)
-            return
-        case let .stream(streamURL):
-            // Online: stream progressively so the image ramps from rough to sharp with no spinner.
-            url = streamURL
-        }
+        return Task.isCancelled ? nil : source
+    }
+
+    @MainActor
+    private func stream(_ url: URL, target: CGFloat) async {
         let cookies = HTTPCookieStorage.appSession.cookies(for: url) ?? []
         var lastFrame: PlatformImage?
         for await frame in ProgressiveImageLoader.frames(url: url, cookies: cookies, maxPixelDimension: target) {

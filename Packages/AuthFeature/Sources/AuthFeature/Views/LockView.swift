@@ -39,10 +39,8 @@ public struct LockView: View {
                 title: L10n.Settings.signOutAlertTitle,
                 message: L10n.Settings.signOutMessage,
                 confirmTitle: L10n.Settings.signOutButton,
-                dismissTitle: L10n.Common.cancel,
                 role: .destructive,
                 isConfirmLoading: store.signOut.isRunning,
-                closeAccessibilityLabel: L10n.Common.close,
                 onConfirm: { store.send(.signOutConfirmed) },
                 onDismiss: { store.send(.signOutCancelled) }
             )

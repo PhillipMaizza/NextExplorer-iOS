@@ -39,24 +39,33 @@ public struct QAHarness: View {
         }
 
         if screen == "search" {
-            state.browse.root.searchQuery = "waterfall"
-            state.browse.root.searchScope = .everywhere
-            state.browse.root.searchPhase = .loaded
-            state.browse.root.searchResults = IdentifiedArray(uniqueElements: [
-                result(
-                    "release-notes.md",
-                    SampleName.projects,
-                    "md",
-                    "Added the waterfall layout to the gallery grid.",
-                    12
-                ),
-                result("app-server.swift", "Projects/Server", "swift", "let waterfall = LayoutEngine(columns: 3)", 47),
-                result("design-spec.txt", SampleName.documents, "txt", "The waterfall view reflows on scroll.", 8),
-                result("waterfall.png", SampleName.photos, "png", nil, nil),
-            ])
+            seedSearch(&state)
         }
+        seedBrowse(&state)
+        seedFavorites(&state)
 
-        // Preseed the Browse root loaded so the hero shot has a rich tree with no skeleton flash.
+        return state
+    }
+
+    private static func seedSearch(_ state: inout MainTabFeature.State) {
+        state.browse.root.searchQuery = "waterfall"
+        state.browse.root.searchScope = .everywhere
+        state.browse.root.searchPhase = .loaded
+        state.browse.root.searchResults = IdentifiedArray(uniqueElements: [
+            result(
+                "release-notes.md",
+                SampleName.projects,
+                "md",
+                "Added the waterfall layout to the gallery grid.",
+                12
+            ),
+            result("app-server.swift", "Projects/Server", "swift", "let waterfall = LayoutEngine(columns: 3)", 47),
+            result("design-spec.txt", SampleName.documents, "txt", "The waterfall view reflows on scroll.", 8),
+            result("waterfall.png", SampleName.photos, "png", nil, nil),
+        ])
+    }
+
+    private static func seedBrowse(_ state: inout MainTabFeature.State) {
         state.browse.root.phase = .loaded
         state.browse.root.access = FileAccess(
             canRead: true,
@@ -78,7 +87,9 @@ public struct QAHarness: View {
             file("Archive.zip", "zip", 6_700_000, "2026-09-06", thumb: false),
             file("README.md", "md", 8_400, "2026-09-05", thumb: false),
         ])
+    }
 
+    private static func seedFavorites(_ state: inout MainTabFeature.State) {
         state.favorites.phase = .loaded
         state.favorites.favorites = IdentifiedArray(uniqueElements: [
             fav("1", SampleName.photos, SampleName.photos, 0),
@@ -87,8 +98,6 @@ public struct QAHarness: View {
             fav("4", "Music", "Music", 3),
             fav("5", "Projects/Design", "Design", 4),
         ])
-
-        return state
     }
 
     private static func result(

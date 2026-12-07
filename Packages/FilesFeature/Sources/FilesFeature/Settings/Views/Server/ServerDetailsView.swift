@@ -80,8 +80,6 @@ struct ServerDetailsView: View {
                     title: L10n.ServerDetails.cameraDeniedTitle,
                     message: L10n.ServerDetails.cameraDeniedMessage,
                     confirmTitle: L10n.Common.openSettings,
-                    dismissTitle: L10n.Common.cancel,
-                    closeAccessibilityLabel: L10n.Common.close,
                     onConfirm: {
                         isCameraDeniedAlertPresented = false
                         #if os(iOS)

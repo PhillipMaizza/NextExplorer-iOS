@@ -105,8 +105,6 @@
                 title: L10n.FileInfo.restoreTitle,
                 message: version.map { L10n.FileInfo.restoreMessage(VersionsModel.date($0.modifiedAt)) },
                 confirmTitle: L10n.FileInfo.restoreConfirm,
-                dismissTitle: L10n.Common.cancel,
-                closeAccessibilityLabel: L10n.Common.close,
                 onConfirm: {
                     if let version {
                         model.restoreConfirmed(version)
@@ -123,9 +121,7 @@
                 title: L10n.FileInfo.deleteTitle,
                 message: L10n.FileInfo.deleteMessage,
                 confirmTitle: L10n.Common.delete,
-                dismissTitle: L10n.Common.cancel,
                 role: .destructive,
-                closeAccessibilityLabel: L10n.Common.close,
                 onConfirm: {
                     if let version {
                         model.deleteConfirmed(version)

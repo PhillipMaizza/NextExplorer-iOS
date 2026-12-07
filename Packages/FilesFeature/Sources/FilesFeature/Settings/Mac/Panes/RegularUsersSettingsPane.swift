@@ -74,6 +74,42 @@ private struct UserManagementDialogs: ViewModifier {
     let store: StoreOf<UserManagementFeature>
     let isActive: Bool
 
+    private var removeVolumeSheet: DSAlertSheet {
+        DSAlertSheet(
+            icon: .drive,
+            title: L10n.UserDetail.removeVolumeTitle,
+            message: store.volumeToRemove.map { L10n.UserDetail.removeVolumeMessage($0.label) },
+            confirmTitle: L10n.Common.remove,
+            role: .destructive,
+            onConfirm: { store.send(.removeVolumeConfirmed) },
+            onDismiss: { store.send(.removeVolumeCancelled) }
+        )
+    }
+
+    private var grantAdminSheet: DSAlertSheet {
+        DSAlertSheet(
+            icon: .shield,
+            title: L10n.UserDetail.grantAdminTitle,
+            message: store.userToGrantAdmin.map { L10n.UserDetail.grantAdminMessage($0.displayLabel) },
+            confirmTitle: L10n.UserDetail.roleGrantAdmin,
+            role: .standard,
+            onConfirm: { store.send(.grantAdminConfirmed) },
+            onDismiss: { store.send(.grantAdminCancelled) }
+        )
+    }
+
+    private var deleteUserSheet: DSAlertSheet {
+        DSAlertSheet(
+            icon: .delete,
+            title: L10n.UserDetail.removeUserTitle,
+            message: store.userToDelete.map { L10n.UserDetail.removeUserMessage($0.displayLabel) },
+            confirmTitle: L10n.Common.remove,
+            role: .destructive,
+            onConfirm: { store.send(.deleteUserConfirmed) },
+            onDismiss: { store.send(.deleteUserCancelled) }
+        )
+    }
+
     func body(content: Content) -> some View {
         content
             .sheet(isPresented: Binding(get: { isActive && store.createSheet != nil }, set: {
@@ -98,46 +134,16 @@ private struct UserManagementDialogs: ViewModifier {
                 RegularVolumeAssignSheet(store: store)
             }
             .dsAlert(isPresented: Binding(get: { isActive && store.volumeToRemove != nil }, set: { _ in })) {
-                DSAlertSheet(
-                    icon: .drive,
-                    title: L10n.UserDetail.removeVolumeTitle,
-                    message: store.volumeToRemove.map { L10n.UserDetail.removeVolumeMessage($0.label) },
-                    confirmTitle: L10n.Common.remove,
-                    dismissTitle: L10n.Common.cancel,
-                    role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onConfirm: { store.send(.removeVolumeConfirmed) },
-                    onDismiss: { store.send(.removeVolumeCancelled) }
-                )
+                removeVolumeSheet
             }
             .dsAlert(isPresented: Binding(get: { isActive && store.userToGrantAdmin != nil }, set: { _ in })) {
-                DSAlertSheet(
-                    icon: .shield,
-                    title: L10n.UserDetail.grantAdminTitle,
-                    message: store.userToGrantAdmin.map { L10n.UserDetail.grantAdminMessage($0.displayLabel) },
-                    confirmTitle: L10n.UserDetail.roleGrantAdmin,
-                    dismissTitle: L10n.Common.cancel,
-                    role: .standard,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onConfirm: { store.send(.grantAdminConfirmed) },
-                    onDismiss: { store.send(.grantAdminCancelled) }
-                )
+                grantAdminSheet
             }
             .dsAlert(isPresented: Binding(get: { isActive && store.isConfirmingSecurityReset }, set: { _ in })) {
                 securityResetAlert(store: store)
             }
             .dsAlert(isPresented: Binding(get: { isActive && store.userToDelete != nil }, set: { _ in })) {
-                DSAlertSheet(
-                    icon: .delete,
-                    title: L10n.UserDetail.removeUserTitle,
-                    message: store.userToDelete.map { L10n.UserDetail.removeUserMessage($0.displayLabel) },
-                    confirmTitle: L10n.Common.remove,
-                    dismissTitle: L10n.Common.cancel,
-                    role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onConfirm: { store.send(.deleteUserConfirmed) },
-                    onDismiss: { store.send(.deleteUserCancelled) }
-                )
+                deleteUserSheet
             }
     }
 }

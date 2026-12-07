@@ -52,9 +52,7 @@ struct TrashRestorePrompts: ViewModifier {
             title: L10n.Trash.sharesChooseTitle,
             message: lines.joined(separator: "\n\n"),
             confirmTitle: L10n.Trash.sharesKeep,
-            dismissTitle: L10n.Common.cancel,
             neutralTitle: L10n.Trash.sharesDrop,
-            closeAccessibilityLabel: L10n.Common.close,
             onConfirm: { store.send(.shareChoiceMade(.restore)) },
             onNeutral: { store.send(.shareChoiceMade(.drop)) },
             onDismiss: { store.send(.shareChoiceDismissed) }

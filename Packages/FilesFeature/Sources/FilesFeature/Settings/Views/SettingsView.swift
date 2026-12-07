@@ -247,6 +247,42 @@ struct SettingsView: View {
         }
     }
 
+    private var removeAllDownloadsSheet: DSAlertSheet {
+        DSAlertSheet(
+            icon: .delete,
+            title: L10n.Settings.removeAllDownloadsTitle,
+            message: L10n.Settings.removeAllDownloadsMessage,
+            confirmTitle: L10n.Settings.removeAllDownloadsConfirm,
+            role: .destructive,
+            onConfirm: { store.send(.removeAllDownloadsConfirmed) },
+            onDismiss: { store.send(.removeAllDownloadsCancelled) }
+        )
+    }
+
+    private var clearCacheSheet: DSAlertSheet {
+        DSAlertSheet(
+            icon: .delete,
+            title: L10n.Settings.clearCacheTitle,
+            message: L10n.Settings.clearCacheMessage,
+            confirmTitle: L10n.Settings.clearCacheConfirm,
+            role: .destructive,
+            onConfirm: { store.send(.clearCacheConfirmed) },
+            onDismiss: { store.send(.clearCacheCancelled) }
+        )
+    }
+
+    private var removeOfflineSheet: DSAlertSheet {
+        DSAlertSheet(
+            icon: .delete,
+            title: L10n.Offline.removeConfirmTitle,
+            message: L10n.Offline.removeConfirmMessage,
+            confirmTitle: L10n.Offline.removeConfirm,
+            role: .destructive,
+            onConfirm: { store.send(.removeOfflineConfirmed) },
+            onDismiss: { store.send(.removeOfflineCancelled) }
+        )
+    }
+
     /// Confirmations, sheets and the load task, attached once around the whole Settings UI.
     private func windowChrome(_ content: some View) -> some View {
         content
@@ -257,30 +293,10 @@ struct SettingsView: View {
                 ClientCertificateSheet(store: certificateStore)
             }
             .dsAlert(isPresented: isConfirmingRemoveAllDownloads) {
-                DSAlertSheet(
-                    icon: .delete,
-                    title: L10n.Settings.removeAllDownloadsTitle,
-                    message: L10n.Settings.removeAllDownloadsMessage,
-                    confirmTitle: L10n.Settings.removeAllDownloadsConfirm,
-                    dismissTitle: L10n.Common.cancel,
-                    role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onConfirm: { store.send(.removeAllDownloadsConfirmed) },
-                    onDismiss: { store.send(.removeAllDownloadsCancelled) }
-                )
+                removeAllDownloadsSheet
             }
             .dsAlert(isPresented: isConfirmingClearCache) {
-                DSAlertSheet(
-                    icon: .delete,
-                    title: L10n.Settings.clearCacheTitle,
-                    message: L10n.Settings.clearCacheMessage,
-                    confirmTitle: L10n.Settings.clearCacheConfirm,
-                    dismissTitle: L10n.Common.cancel,
-                    role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onConfirm: { store.send(.clearCacheConfirmed) },
-                    onDismiss: { store.send(.clearCacheCancelled) }
-                )
+                clearCacheSheet
             }
             .modifier(TipJarPresentation(store: store, host: .settings))
             .modifier(SettingsSavedToast(store: store))
@@ -302,17 +318,7 @@ struct SettingsView: View {
                 }
             }
             .dsAlert(isPresented: isConfirmingRemoveOffline) {
-                DSAlertSheet(
-                    icon: .delete,
-                    title: L10n.Offline.removeConfirmTitle,
-                    message: L10n.Offline.removeConfirmMessage,
-                    confirmTitle: L10n.Offline.removeConfirm,
-                    dismissTitle: L10n.Common.cancel,
-                    role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onConfirm: { store.send(.removeOfflineConfirmed) },
-                    onDismiss: { store.send(.removeOfflineCancelled) }
-                )
+                removeOfflineSheet
             }
             .task {
                 store.send(.onAppear)

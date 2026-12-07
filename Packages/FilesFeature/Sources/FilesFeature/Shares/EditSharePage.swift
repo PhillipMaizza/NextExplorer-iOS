@@ -69,7 +69,6 @@
                     confirmTitle: L10n.EditShare.discard,
                     dismissTitle: L10n.EditShare.keepEditing,
                     role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
                     onConfirm: { store.send(.discardConfirmed) },
                     onDismiss: { store.send(.discardCancelled) }
                 )

@@ -52,8 +52,6 @@ struct UploadPickers: ViewModifier {
             title: L10n.Uploads.cameraDeniedTitle,
             message: L10n.Uploads.cameraDeniedMessage,
             confirmTitle: L10n.Common.openSettings,
-            dismissTitle: L10n.Common.cancel,
-            closeAccessibilityLabel: L10n.Common.close,
             onConfirm: {
                 isCameraDeniedAlertPresented = false
                 #if os(iOS)

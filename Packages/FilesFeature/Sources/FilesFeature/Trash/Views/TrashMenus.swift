@@ -120,10 +120,8 @@ enum TrashConfirmation {
             title: kind.title,
             message: kind.message,
             confirmTitle: kind.confirmTitle,
-            dismissTitle: L10n.Common.cancel,
             role: .destructive,
             isConfirmLoading: isRunning,
-            closeAccessibilityLabel: L10n.Common.close,
             onConfirm: onConfirm,
             onDismiss: onDismiss
         )

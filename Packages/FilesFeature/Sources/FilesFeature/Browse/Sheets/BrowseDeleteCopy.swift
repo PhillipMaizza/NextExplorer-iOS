@@ -47,10 +47,8 @@ enum BrowseDeleteCopy {
             title: title,
             message: message(check),
             confirmTitle: isTrashBound ? L10n.Trash.moveToTrash : L10n.Common.delete,
-            dismissTitle: L10n.Common.cancel,
             neutralTitle: isTrashBound ? L10n.Trash.deletePermanently : nil,
             role: .destructive,
-            closeAccessibilityLabel: L10n.Common.close,
             onConfirm: onConfirm,
             onNeutral: isTrashBound ? onDeletePermanently : nil,
             onDismiss: onDismiss
@@ -90,9 +88,7 @@ enum BrowseDeleteCopy {
             title: L10n.Trash.keptTitle,
             message: kept.map(keptLine).joined(separator: "\n"),
             confirmTitle: L10n.Trash.deletePermanently,
-            dismissTitle: L10n.Common.cancel,
             role: .destructive,
-            closeAccessibilityLabel: L10n.Common.close,
             onConfirm: onDeletePermanently,
             onDismiss: onDismiss
         )

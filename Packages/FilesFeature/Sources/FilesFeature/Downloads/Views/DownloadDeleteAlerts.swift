@@ -43,9 +43,7 @@ private struct DownloadDeleteAlerts: ViewModifier {
                     // deletes on the server: this one only ever touches the local copy.
                     message: L10n.Downloads.deleteSingleMessage,
                     confirmTitle: L10n.Common.delete,
-                    dismissTitle: L10n.Common.cancel,
                     role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
                     onConfirm: { store.send(.deleteConfirmed) },
                     onDismiss: { store.send(.deleteCancelled) }
                 )
@@ -56,9 +54,7 @@ private struct DownloadDeleteAlerts: ViewModifier {
                     title: bulkDeleteConfirmationTitle,
                     message: L10n.Downloads.deleteBulkMessage,
                     confirmTitle: L10n.Common.delete,
-                    dismissTitle: L10n.Common.cancel,
                     role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
                     onConfirm: { store.send(.bulkDeleteConfirmed) },
                     onDismiss: { store.send(.bulkDeleteCancelled) }
                 )

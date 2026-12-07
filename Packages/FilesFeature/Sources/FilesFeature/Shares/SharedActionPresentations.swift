@@ -44,9 +44,7 @@ struct SharedActionPresentations: ViewModifier {
                     title: L10n.Shared.deleteTitle,
                     message: L10n.Shared.deleteMessage,
                     confirmTitle: L10n.Common.delete,
-                    dismissTitle: L10n.Common.cancel,
                     role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
                     onConfirm: { store.send(.deleteConfirmed) },
                     onDismiss: { store.send(.deleteCancelled) }
                 )

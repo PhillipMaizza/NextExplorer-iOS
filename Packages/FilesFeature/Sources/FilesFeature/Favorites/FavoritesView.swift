@@ -275,9 +275,7 @@ struct FavoritesView: View {
                     title: bulkRemoveConfirmationTitle,
                     message: L10n.Favorites.removeMessage,
                     confirmTitle: L10n.Common.remove,
-                    dismissTitle: L10n.Common.cancel,
                     role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
                     onConfirm: { store.send(.bulkRemoveConfirmed) },
                     onDismiss: { store.send(.bulkRemoveCancelled) }
                 )

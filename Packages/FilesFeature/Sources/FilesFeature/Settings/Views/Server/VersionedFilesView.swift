@@ -304,9 +304,7 @@ extension View {
                 title: Self.versionedFilesConfirmationTitle(store),
                 message: L10n.VersionedFiles.confirmMessage,
                 confirmTitle: L10n.VersionedFiles.confirmDelete,
-                dismissTitle: L10n.Common.cancel,
                 role: .destructive,
-                closeAccessibilityLabel: L10n.Common.close,
                 onConfirm: { store.send(.confirmationConfirmed) },
                 onDismiss: { store.send(.confirmationCancelled) }
             )

@@ -78,9 +78,7 @@ extension View {
                 title: request?.title ?? "",
                 message: request?.message ?? L10n.Offline.removeItemMessage,
                 confirmTitle: L10n.Offline.removeConfirm,
-                dismissTitle: L10n.Common.cancel,
                 role: .destructive,
-                closeAccessibilityLabel: L10n.Common.close,
                 onConfirm: onConfirm,
                 onDismiss: onCancel
             )

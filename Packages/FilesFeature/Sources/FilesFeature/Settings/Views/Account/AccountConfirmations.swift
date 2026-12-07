@@ -81,10 +81,8 @@ struct AccountConfirmations: ViewModifier {
             title: L10n.Settings.signOutAlertTitle,
             message: L10n.Settings.signOutMessage,
             confirmTitle: L10n.Settings.signOutButton,
-            dismissTitle: L10n.Common.cancel,
             role: .destructive,
             isConfirmLoading: store.isSigningOut,
-            closeAccessibilityLabel: L10n.Common.close,
             onConfirm: { store.send(.confirmSignOutTapped) },
             onDismiss: { store.send(.cancelSignOutTapped) }
         )
@@ -96,9 +94,7 @@ struct AccountConfirmations: ViewModifier {
             title: L10n.Settings.accountSignOutTitle,
             message: L10n.Settings.accountSignOutMessage(store.accountPendingRemoval?.displayName ?? ""),
             confirmTitle: L10n.Settings.signOutButton,
-            dismissTitle: L10n.Common.cancel,
             role: .destructive,
-            closeAccessibilityLabel: L10n.Common.close,
             onConfirm: { store.send(.removeAccountConfirmed) },
             onDismiss: { store.send(.removeAccountCancelled) }
         )
@@ -112,7 +108,6 @@ struct AccountConfirmations: ViewModifier {
             confirmTitle: L10n.EditShare.discard,
             dismissTitle: L10n.EditShare.keepEditing,
             role: .destructive,
-            closeAccessibilityLabel: L10n.Common.close,
             onConfirm: { store.send(.switchDiscardingChangesConfirmed) },
             onDismiss: { store.send(.switchDiscardingChangesCancelled) }
         )

@@ -276,9 +276,7 @@ extension View {
                 title: L10n.ActivityLog.clearTitle,
                 message: L10n.ActivityLog.clearMessage,
                 confirmTitle: L10n.ActivityLog.clearConfirm,
-                dismissTitle: L10n.Common.cancel,
                 role: .destructive,
-                closeAccessibilityLabel: L10n.Common.close,
                 onConfirm: { store.send(.clearConfirmed) },
                 onDismiss: { store.send(.clearCancelled) }
             )

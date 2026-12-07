@@ -16,10 +16,8 @@ extension DSAlertSheet {
             title: L10n.Browse.transferConflictTitle,
             message: transferConflictMessage(conflict),
             confirmTitle: L10n.Browse.transferConflictReplace,
-            dismissTitle: L10n.Common.cancel,
             neutralTitle: L10n.Browse.transferConflictKeepBoth,
             role: .destructive,
-            closeAccessibilityLabel: L10n.Common.close,
             onConfirm: { onResolve(.replace) },
             onNeutral: { onResolve(.keepBoth) },
             onDismiss: { onResolve(nil) }

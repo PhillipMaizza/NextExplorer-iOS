@@ -227,9 +227,7 @@ struct UploadReviewView: View {
                     title: L10n.Uploads.discardTitle,
                     message: L10n.Uploads.discardMessage,
                     confirmTitle: L10n.Uploads.discardConfirm,
-                    dismissTitle: L10n.Common.cancel,
                     role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
                     onConfirm: { store.send(.confirmCancelTapped) },
                     onDismiss: { store.send(.cancelConfirmationDismissed) }
                 )

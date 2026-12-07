@@ -219,10 +219,8 @@ struct BrowsePreviewRouter: View {
                 title: L10n.TextPreview.conflictTitle(item.name),
                 message: L10n.TextPreview.conflictMessage,
                 confirmTitle: L10n.TextPreview.conflictOverwrite,
-                dismissTitle: L10n.Common.cancel,
                 neutralTitle: L10n.TextPreview.conflictReload,
                 role: .destructive,
-                closeAccessibilityLabel: L10n.Common.close,
                 onConfirm: { store.send(.textSaveOverwriteTapped) },
                 onNeutral: { store.send(.textSaveReloadTapped) },
                 onDismiss: { store.send(.textSaveConflictDismissed) }
