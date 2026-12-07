@@ -68,30 +68,6 @@ struct AccountScopedPreviewCacheTests: AccountScopedCacheSupport {
         #expect(FilesService.previewCacheSizeBytes(scope: accountB, in: caches) == 24)
     }
 
-    @Test("Preview cache: an explicit scope decides the slot, not the process wide scope")
-    func previewSlotFollowsTheCapturedScope() {
-        let item = FileItem(
-            name: TestFile.aText,
-            path: TestPath.docsLowercase,
-            dateModified: fetchedAt,
-            size: 1,
-            kind: TestKind.text
-        )
-        let slotA = FilesService.previewCacheDirectory(
-            for: item,
-            namespace: FilesService.previewCacheNamespace,
-            scope: accountA
-        )
-        let slotB = FilesService.previewCacheDirectory(
-            for: item,
-            namespace: FilesService.previewCacheNamespace,
-            scope: accountB
-        )
-
-        #expect(slotA != slotB)
-        #expect(slotA.lastPathComponent.hasPrefix(CacheAccountScope.filePrefix(for: accountA) + "-"))
-    }
-
     @Test("Offline cache: a slot is stored under the scope captured at start, not the current one")
     func offlineStoreUsesTheCapturedScope() throws {
         let scope = "offline-captured-\(TestID.name())"

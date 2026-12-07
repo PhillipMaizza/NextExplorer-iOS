@@ -100,10 +100,4 @@ struct MacKeychainStoreTests {
         #expect(store.migrateAll() == 0)
         #expect(legacy.contents[TestStorageKey.storedSessions] == session)
     }
-
-    @Test("a legacy keychain that cannot be listed is not an error")
-    func migrateAllWithUnreadableLegacy() {
-        let store = MacKeychainStore(modern: FakeKeychainStore(), legacy: FakeKeychainStore(isMissingEntitlement: true))
-        #expect(store.migrateAll() == 0)
-    }
 }

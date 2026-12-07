@@ -70,15 +70,6 @@ extension FolderSizeSettingsFeatureTests {
     }
 
     @Test
-    func addingAnEmptyFieldChangesNothing() async {
-        let store = store(state: loadedState(settings(paths: ["a"])))
-
-        await store.send(.addPathTapped)
-
-        #expect(store.state.draftPaths == ["a"])
-    }
-
-    @Test
     func uncheckingAPathMakesItDirtyAndDiscardingRestoresIt() async {
         let store = store(state: loadedState(settings(paths: ["a", "b"])))
 

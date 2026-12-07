@@ -53,8 +53,10 @@ struct DateDisplayFormatTests {
     func includeTimeAppendsATimeSuffixAfterTheDate() {
         let dateOnly = DateDisplayFormat.dashYearMonthDay.string(from: date)
         let withTime = DateDisplayFormat.dashYearMonthDay.string(from: date, includeTime: true)
+        let suffix = withTime.dropFirst(dateOnly.count)
         #expect(withTime.hasPrefix(dateOnly))
-        #expect(withTime != dateOnly)
+        #expect(suffix.hasPrefix(", "))
+        #expect(suffix.dropFirst(2).contains { $0.isNumber })
     }
 
     @Test

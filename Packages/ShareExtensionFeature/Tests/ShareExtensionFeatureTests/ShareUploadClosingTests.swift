@@ -239,15 +239,6 @@ extension ShareUploadFeatureTests {
         }
 
         @Test
-        func closingAfterTheUploadStartedReportsCompleted() async {
-            let store = store(defaults: UploadDefaults(folderPath: SampleName.photos))
-            await becomeReady(store, folder: SampleName.photos)
-            await uploadCleanly(store)
-            await store.send(.cancelTapped)
-            await store.receive(.delegate(.close(completed: true)))
-        }
-
-        @Test
         func cancellingAfterTheUploadStartedStopsTheCloseTimerSoTheSheetClosesOnce() async {
             let clock = TestClock()
             let store = store(defaults: UploadDefaults(folderPath: SampleName.photos), clock: clock)

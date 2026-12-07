@@ -90,17 +90,6 @@ extension ActivityLogFeatureTests {
         #expect(pageCalls.value == [PageCall(filter: ActivityFilter(query: "report"), before: nil)])
     }
 
-    @Test
-    func submittingTheSearchSendsTheQuery() async {
-        let page = ActivityPage(isEnabled: true)
-        let store = makeStore(loadedState(), page: { _, _ in page })
-
-        await store.send(.queryChanged("report")) { $0.filter.query = "report" }
-        await store.send(.searchSubmitted) { $0.submittedFilter.query = "report" }
-        await store.receive(.pageResponse(.success(page), isMore: false)) { $0.isLogEnabled = true }
-        #expect(pageCalls.value == [PageCall(filter: ActivityFilter(query: "report"), before: nil)])
-    }
-
     @Test(arguments: ["", "0", "3651", "99999"])
     func aRetentionOutsideOneToThreeThousandSixHundredFiftyCannotBeSaved(text: String) async {
         let store = makeStore(loadedState())

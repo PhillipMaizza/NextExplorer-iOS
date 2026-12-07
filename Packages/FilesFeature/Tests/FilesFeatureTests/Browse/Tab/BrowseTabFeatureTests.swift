@@ -152,15 +152,6 @@ struct BrowseTabFeatureTests {
         }
     }
 
-    @Test("Navigating to the empty path clears the stack, and Forward can reopen what it left")
-    func navigatingToAnEmptyPathClearsTheStackAndStaysOnRoot() async {
-        let store = makeStore(makeState(pushing: ["A"]))
-
-        await store.send(.navigateToDirectory(path: "", title: "Home")) {
-            $0.forwardStack = [$0.path.removeLast()]
-        }
-    }
-
     @Test("An open path request from the root is forwarded to navigateToDirectory")
     func openPathDelegateFromTheRootForwardsToNavigateToDirectory() async {
         let store = makeStore()

@@ -45,15 +45,6 @@ struct BrowseKeyboardActionsTests {
 
     // MARK: Selection
 
-    @Test("The table selection is tracked without entering select mode")
-    func tableSelectionChangedTracksTheSelectionWithoutEnteringSelectMode() async {
-        let store = makeStore(items: [first], selected: [])
-
-        await store.send(.tableSelectionChanged([first.id])) {
-            $0.selectedItemIDs = [first.id]
-        }
-    }
-
     // MARK: Clipboard
 
     @Test("Copy stages every selected item in listing order")

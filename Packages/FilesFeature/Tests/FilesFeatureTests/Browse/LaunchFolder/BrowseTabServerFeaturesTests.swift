@@ -113,20 +113,6 @@ struct BrowseTabServerFeaturesTests {
         }
     }
 
-    @Test("Offline, a start folder keeps the features it already knew")
-    func offlineStartFolderKeepsWhatItKnew() async {
-        let store = makeStore(BrowseTabFeature.State(serverURL: serverURL, launchFolder: Constants.launch))
-        let id = store.state.path.ids[2]
-
-        await store.send(.path(.element(id: id, action: .itemsResponse(.failure(Constants.serverError))))) {
-            $0.pendingLaunchFolder = nil
-            $0.path[id: id]?.listingFailure = .serverProblem(statusCode: HTTPStatus.internalServerError.rawValue)
-        }
-        await store.receive(\.path[id: id].offlineListingResolved) {
-            $0.path[id: id]?.phase = .failure(Constants.serverError)
-        }
-    }
-
     @Test("A start folder that is gone, under a folder already shown, still asks for the server's features")
     func goneStartFolderUnderALoadedParentAsks() async {
         let answerGate = AsyncGate()

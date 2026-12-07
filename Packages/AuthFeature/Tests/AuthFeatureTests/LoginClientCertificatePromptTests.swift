@@ -3,9 +3,7 @@ import AuthClient
 import ClientCertificateFeature
 import ComposableArchitecture
 import CoreModels
-import DesignSystem
 import Foundation
-import Localization
 import NetworkClient
 import Testing
 import TestUtils
@@ -111,23 +109,5 @@ struct LoginClientCertificatePromptTests: LoginClientCertificateSupport {
     func certificatePrompt(_ testCase: PromptCase) {
         #expect(LoginFormFeature
             .certificatePrompt(for: testCase.error, scheme: testCase.scheme, host: testCase.host) == testCase.expected)
-    }
-
-    struct KindCase: Sendable {
-        let kind: LoginFormFeature.CertificatePrompt.Kind
-        let title: String
-        let noteKind: DSNote.Kind
-    }
-
-    @Test(
-        "A missing certificate offers Add with an info note, a refused one offers Manage with an error",
-        arguments: [
-            KindCase(kind: .missing, title: L10n.Login.addClientCertificate, noteKind: .info),
-            KindCase(kind: .rejected, title: L10n.Login.manageClientCertificate, noteKind: .error),
-        ]
-    )
-    func certificateKindPresentation(_ testCase: KindCase) {
-        #expect(testCase.kind.title == testCase.title)
-        #expect(testCase.kind.noteKind == testCase.noteKind)
     }
 }

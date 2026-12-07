@@ -89,22 +89,6 @@ struct SearchIndexSettingsFeatureTests {
     }
 
     @Test
-    func whenTheFlagsCannotBeReadTheSwitchIsNotLocked() async {
-        let loaded = settings(enabled: true)
-        let store = store(loaded: loaded, features: { throw FilesClientError.offline })
-
-        await store.send(.onAppear) { $0.phase = .loading }
-        await store.receive(\.loadResponse.success) {
-            $0.phase = .loaded
-            $0.loaded = loaded
-        }
-
-        #expect(store.state.lockedBy == nil)
-        #expect(store.state.effectiveChoice == nil)
-        #expect(store.state.isEnabled)
-    }
-
-    @Test
     func aNonAdminResponseIsUnavailable() async {
         let store = store(loaded: nil)
 

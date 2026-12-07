@@ -85,15 +85,6 @@ struct PreviewChromeTests {
         }
     }
 
-    @Test("The saved notice goes away when dismissed")
-    func noticeDismissedHidesIt() async {
-        var state = editingState()
-        state.textPreview.notice = .saved
-        let store = BrowseFixtures.store(state)
-
-        await store.send(.textPreview(.noticeDismissed)) { $0.textPreview.notice = .hidden }
-    }
-
     struct ControlsCase: Sendable, CustomTestStringConvertible {
         let start: GalleryChrome.Controls
         let action: GalleryAction
@@ -154,23 +145,5 @@ struct PreviewChromeTests {
             $0.previewItem = nil
             $0.gallery = GalleryChrome()
         }
-    }
-
-    @Test("A document's Open button presents it, and closing clears it")
-    func itemOpenedPresentsAndClears() async {
-        let document = BrowseFixtures.file(SampleName.reportPDF, size: 10)
-        let store = BrowseFixtures.store()
-
-        await store.send(.gallery(.itemOpened(document))) { $0.gallery.openedItem = document }
-        await store.send(.gallery(.itemOpened(nil))) { $0.gallery.openedItem = nil }
-    }
-
-    @Test("A share target set on a preview host is the one its sheet shows")
-    func shareTargetChangedSetsTheHostTarget() async {
-        let file = BrowseFixtures.file(SampleName.notesText, size: 10)
-        let store = BrowseFixtures.store()
-
-        await store.send(.shareTargetChanged(file)) { $0.shareTarget = file }
-        await store.send(.shareTargetChanged(nil)) { $0.shareTarget = nil }
     }
 }

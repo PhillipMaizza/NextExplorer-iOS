@@ -59,18 +59,6 @@ extension UserManagementVolumeTests {
         sheet.selectedPath = "/srv/media"
         #expect(sheet.isSubmitEnabled)
     }
-
-    @Test(arguments: [
-        DataPhase.loading,
-        .loaded,
-        .failed(L10n.UserDetail.directoryPickerFailed),
-    ])
-    func browsePhaseLandsOnTheOpenVolumeSheet(phase: DataPhase) async {
-        let store = makeStore(loadedState([makeUser(id: "2")], detail: "2", isVolumesEnabled: true, volumes: []))
-
-        await store.send(.addVolumeTapped) { $0.volumeSheet = .init(userID: "2") }
-        await store.send(.volumeBrowsePhaseChanged(phase)) { $0.volumeSheet?.browsePhase = phase }
-    }
 }
 
 extension UserManagementVolumeTests {

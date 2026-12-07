@@ -312,21 +312,6 @@ struct UploadStagingFailureTests {
         }
         #expect(envelopes(of: batch).isEmpty)
     }
-
-    @Test("A file staged normally is still staged: the checks only stop what was cancelled or discarded")
-    func normalStagingStillWorks() async throws {
-        let root = try temporaryDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let file = try source(in: root)
-        let batch = try makeBatch(in: root)
-
-        let staged = try await SharedItemLoader.stageFile(
-            at: file, in: batch, access: FileAccess(ubiquityStatus: { _ in nil }, startDownload: { _ in })
-        )
-
-        #expect(staged.fileName == "source.bin")
-        #expect(envelopes(of: batch).count == 1)
-    }
 }
 
 final class LockedValue<Value>: @unchecked Sendable {

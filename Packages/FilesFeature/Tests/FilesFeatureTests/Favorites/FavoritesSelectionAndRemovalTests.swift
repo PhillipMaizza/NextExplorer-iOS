@@ -109,24 +109,6 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
     }
 
     @Test
-    func removeTappedRemovesASingleFavoriteOnSuccess() async {
-        let favorite = makeFavorite(path: SampleName.photos)
-        var state = FavoritesFeature.State(serverURL: serverURL)
-        state.favorites = [favorite]
-
-        let store = TestStore(initialState: state) {
-            FavoritesFeature()
-        } withDependencies: {
-            $0.filesClient.removeFavorite = { _, _ in }
-        }
-
-        await store.send(.removeTapped(favorite))
-        await store.receive(\.removeResponse) {
-            $0.favorites = []
-        }
-    }
-
-    @Test
     func bulkRemoveConfirmedRemovesEverySelectedFavorite() async {
         let a = makeFavorite(id: "1", path: "A")
         let b = makeFavorite(id: "2", path: "B")

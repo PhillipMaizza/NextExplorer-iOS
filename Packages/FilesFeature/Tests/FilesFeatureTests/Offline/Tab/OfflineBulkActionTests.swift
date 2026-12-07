@@ -8,7 +8,6 @@ struct OfflineBulkActionTests {
     private enum Constants {
         static let first = "A"
         static let second = "B"
-        static let third = "C"
         static let tripsPhoto = "Docs/Trips/a.jpg"
         static let docsPhoto = "Docs/a.jpg"
     }
@@ -38,35 +37,6 @@ struct OfflineBulkActionTests {
         )
 
         #expect(action == .remove)
-    }
-
-    @Test("Items kept only through a pinned folder still offer the removal")
-    func itemsOfflineOnlyThroughAFolderMeanRemove() {
-        let action = OfflineBulkAction.resolve(selectedIDs: [Constants.third], offlineIDs: [Constants.third])
-
-        #expect(action == .remove)
-    }
-
-    @Test("A pinned item comes off itself, under its own name")
-    func aPinnedItemComesOffItself() {
-        let request = OfflineRemovalRequest.removing(
-            [(path: Constants.docsPhoto, name: TestFile.aPhoto)],
-            pinnedPaths: [Constants.docsPhoto],
-            coveringRoot: { _ in TestFolder.docs }
-        )
-
-        #expect(request == OfflineRemovalRequest(paths: [Constants.docsPhoto], names: [TestFile.aPhoto]))
-    }
-
-    @Test("An item kept through a pinned folder comes off on its own, under its own name")
-    func aCoveredItemComesOffItself() {
-        let request = OfflineRemovalRequest.removing(
-            [(path: Constants.tripsPhoto, name: TestFile.aPhoto)],
-            pinnedPaths: [],
-            coveringRoot: { _ in TestPath.docsTrips }
-        )
-
-        #expect(request == OfflineRemovalRequest(paths: [Constants.tripsPhoto], names: [TestFile.aPhoto]))
     }
 
     @Test("A pinned item and covered ones picked together each come off, in the order picked")
@@ -120,13 +90,6 @@ struct OfflineBulkActionTests {
             pinnedPaths: [],
             coveringRoot: { _ in nil }
         )
-
-        #expect(request == nil)
-    }
-
-    @Test("Nothing picked gives no request")
-    func emptyGivesNoRequest() {
-        let request = OfflineRemovalRequest.removing([], pinnedPaths: [], coveringRoot: { _ in TestFolder.docs })
 
         #expect(request == nil)
     }

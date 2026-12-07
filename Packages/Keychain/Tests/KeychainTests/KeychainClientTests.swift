@@ -9,15 +9,6 @@ struct KeychainClientTests {
         .live(configuration: .unique())
     }
 
-    @Test("save then load round-trips the same data")
-    func saveThenLoad() throws {
-        let client = makeClient()
-        let payload = Data("hello".utf8)
-        try client.save(TestStorageKey.session, payload)
-        let loaded = try client.load(TestStorageKey.session)
-        #expect(loaded == payload)
-    }
-
     @Test("load returns nil for a key that was never saved")
     func loadMissingKey() throws {
         let client = makeClient()

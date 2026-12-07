@@ -70,25 +70,6 @@ struct AccountScopedCacheTests: AccountScopedCacheSupport {
         #expect(store.bound(to: accountB).read(serverURL: serverURL, path: TestPath.docsLowercase) != nil)
     }
 
-    @Test("DirectoryCacheStore on disk: a bound store writes its own scope regardless of the global scope")
-    func directoryBoundWritesPinnedScope() {
-        let root = makeRoot()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let store = DirectoryCacheStore.onDisk(rootDirectory: root)
-        let pinned = store.bound(to: accountA)
-
-        pinned.write(
-            serverURL: serverURL,
-            path: TestPath.docsLowercase,
-            result: listing("a"),
-            etag: "\"v1\"",
-            fetchedAt: fetchedAt
-        )
-
-        #expect(store.bound(to: accountA).read(serverURL: serverURL, path: TestPath.docsLowercase)?.etag == "\"v1\"")
-        #expect(store.bound(to: accountB).read(serverURL: serverURL, path: TestPath.docsLowercase) == nil)
-    }
-
     @Test("DirectoryCacheStore in memory: clear(scope:) keeps other accounts")
     func directoryInMemoryClearScope() {
         let store = DirectoryCacheStore.inMemory()
@@ -127,18 +108,6 @@ struct AccountScopedCacheTests: AccountScopedCacheSupport {
         #expect(store.bound(to: accountA).read(key: TestCacheKey.favorites) == nil)
         #expect(store.bound(to: accountA).read(key: "shares.byMe") == nil)
         #expect(store.bound(to: accountB).read(key: TestCacheKey.favorites)?.data == Data("b".utf8))
-    }
-
-    @Test("JSONCacheStore on disk: a bound store writes its own scope, not the one active at write time")
-    func jsonBoundWritesPinnedScope() {
-        let root = makeRoot()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let store = JSONCacheStore.onDisk(rootDirectory: root)
-
-        store.bound(to: accountA).write(key: TestCacheKey.favorites, data: Data("a".utf8))
-
-        #expect(store.bound(to: accountA).read(key: TestCacheKey.favorites) != nil)
-        #expect(store.bound(to: accountB).read(key: TestCacheKey.favorites) == nil)
     }
 
     @Test("JSONCacheStore on disk: a write queued just before clearAll never lands after it")

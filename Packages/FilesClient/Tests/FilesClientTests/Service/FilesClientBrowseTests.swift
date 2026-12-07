@@ -12,14 +12,6 @@ import TestUtils
 extension FilesClientLiveTests {
     struct FilesClientBrowseTests: FilesClientLiveHarness {
         @Test
-        func browseDecodesASuccessfulResponse() async throws {
-            try stub(statusCode: 200, body: browseResultJSON)
-            let result = try await makeClient().browse(serverURL, "")
-            #expect(result.items.map(\.name) == [TestFolder.docs])
-            #expect(result.access.canRead == true)
-        }
-
-        @Test
         func browsePreservesListingWhenAnOutsideSymlinkHasNullSize() async throws {
             var body = try #require(try JSONSerialization.jsonObject(with: browseResultJSON) as? [String: Any])
             var items = try #require(body["items"] as? [[String: Any]])

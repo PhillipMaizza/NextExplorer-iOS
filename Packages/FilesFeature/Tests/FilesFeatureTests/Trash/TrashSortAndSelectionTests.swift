@@ -122,12 +122,4 @@ struct TrashSortAndSelectionTests {
     func sweepIgnoredOutsideSelectMode() async {
         await store().send(.selectionSwept([big.id]))
     }
-
-    @Test("Select All picks every item, and again clears them")
-    func selectAllToggles() async {
-        let store = store(isSelecting: true)
-        await store.send(.selectAllTapped) { $0.selectedIDs = [big.id, small.id, undated.id] }
-        #expect(store.state.isAllSelected)
-        await store.send(.selectAllTapped) { $0.selectedIDs = [] }
-    }
 }

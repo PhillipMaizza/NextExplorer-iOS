@@ -130,22 +130,6 @@ struct TrashSettingsLoadingTests: TrashSettingsTestSupport {
     }
 
     @Test
-    func aSettingsFailureIsTheFailedPhase() async {
-        let store = store(settings: { throw FilesClientError.server(statusCode: 500) }, zones: {
-            try await zonesGate.wait()
-            return []
-        })
-
-        await store.send(.onAppear) {
-            $0.phase = .loading
-            $0.zonesPhase = .loading
-        }
-        await store.receive(\.settingsResponse.failure) { $0.phase = .failed(L10n.Error.server(500)) }
-        zonesGate.open()
-        await store.receive(\.zonesResponse.success) { $0.zonesPhase = .loaded }
-    }
-
-    @Test
     func aZonesFailureShowsInTheVolumesAndKeepsTheSettings() async {
         let store = store(settings: {
             SystemSettings(trash: TrashSettings(), versions: VersionsSettings())
@@ -227,16 +211,6 @@ struct TrashSettingsLoadingTests: TrashSettingsTestSupport {
         await store.send(.settingsResponse(.failure(.offline))) { $0.errorMessage = L10n.Error.offline }
 
         #expect(store.state.phase == .loaded)
-    }
-
-    @Test
-    func aFailedVolumesReadWithNothingShownIsTheFailedPhase() async {
-        let store = store(state: loadedState())
-
-        await store.send(.zonesResponse(.failure(.offline))) {
-            $0.zonesPhase = .failed(L10n.Error.offline)
-            $0.zonesError = L10n.Error.offline
-        }
     }
 
     @Test

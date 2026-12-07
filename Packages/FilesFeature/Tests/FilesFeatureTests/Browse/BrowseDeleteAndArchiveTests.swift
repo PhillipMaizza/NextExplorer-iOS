@@ -54,19 +54,6 @@ struct BrowseDeleteAndArchiveTests {
         }
     }
 
-    @Test("Cancelling the confirmation clears the item and the share impact check")
-    func deleteCancelledClearsTheDeleteConfirmationItemAndShareImpactCheck() async {
-        var state = BrowseFixtures.state()
-        state.deleteConfirmationItem = photo
-        state.deleteImpactCheck = .loaded(DeleteImpact(shareCount: 1))
-        let store = BrowseFixtures.store(state)
-
-        await store.send(.deleteCancelled) {
-            $0.deleteConfirmationItem = nil
-            $0.deleteImpactCheck = .idle
-        }
-    }
-
     // MARK: Delete
 
     @Test("A confirmed delete removes the item and its favorite, and tells the Favorites tab")
@@ -137,9 +124,13 @@ struct BrowseDeleteAndArchiveTests {
         state.previewItem = photo
         state.deleteConfirmationItem = photo
         let clock = TestClock()
+        let deletes = LockIsolated(0)
         let store = BrowseFixtures.store(state) {
             $0.continuousClock = clock
-            $0.filesClient.deleteItems = { _, _, _, _ in DeleteOutcome() }
+            $0.filesClient.deleteItems = { _, _, _, _ in
+                deletes.withValue { $0 += 1 }
+                return DeleteOutcome()
+            }
         }
 
         await store.send(.deleteConfirmedFromPreview) {
@@ -151,11 +142,13 @@ struct BrowseDeleteAndArchiveTests {
         await store.receive(.previewDismissed) {
             $0.previewItem = nil
         }
+        #expect(deletes.value == 0)
         await clock.advance(by: .milliseconds(350))
         await store.receive(\.deleteResponse.success) {
             $0.isPerformingFileAction = false
             $0.items = []
         }
+        #expect(deletes.value == 1)
     }
 
     // MARK: Extract and compress

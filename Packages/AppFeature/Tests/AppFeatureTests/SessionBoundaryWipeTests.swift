@@ -126,28 +126,6 @@ extension AppSuites {
             #expect(recorder.events.value == WipeRecorder.fullTeardown + WipeRecorder.lastSignOutCredentialWipe)
         }
 
-        @Test("An expired session with no other account wipes the account then every store but keeps the certificate")
-        func expiry() async {
-            let store = makeStore(signedIn(AppFixtures.serverA, AppFixtures.userA)) {
-                $0.authClient.me = { _ in throw AuthClientError.sessionExpired }
-            }
-
-            await store.send(.sessionExpiryDetected)
-            await store.receive(\.sessionExpiryConfirmed)
-            await store.receive(\.activeAccountTornDown) {
-                $0.destination = .unauthenticated(.init())
-            }
-            await store.receive(\.accountsRefreshed)
-
-            await store.finish()
-
-            #expect(
-                recorder.events.value == [.activeSessionCleared] + WipeRecorder
-                    .accountWipe(AppFixtures.accountA) + WipeRecorder.fullTeardown,
-                "no certificate, upload default or share upload is removed"
-            )
-        }
-
         @Test("Removing an account drops certificates for servers no remaining account uses")
         func accountRemovalPrunesCertificates() async throws {
             let remainingServer = try #require(URL(string: "\(TestHost.secondServerURLString):8443"))

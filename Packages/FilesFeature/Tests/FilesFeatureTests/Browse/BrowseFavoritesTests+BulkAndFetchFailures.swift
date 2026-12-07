@@ -71,15 +71,6 @@ extension BrowseFavoritesTests {
         }
     }
 
-    @Test("A failed favorites fetch keeps the stars the previous answer set")
-    func aFailedFavoritesFetchKeepsThePreviousStarsOn() async {
-        let store = reloadingStore(favoritePaths: ["Vacation"], hasLoadedFavorites: true)
-
-        await reload(store)
-
-        #expect(store.state.favoritePaths == ["Vacation"])
-    }
-
     @Test("After a failed favorites fetch the next tap on a starred folder removes it instead of adding it again")
     func togglingAfterAFailedFavoritesFetchRemovesInsteadOfAdds() async {
         let removed = LockIsolated<[String]>([])

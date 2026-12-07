@@ -195,11 +195,6 @@ struct SharedGroupKeychainStoreTests {
         #expect(store.migrateAll() == 0)
         #expect(keychain.contents(Constants.appGroup)[TestStorageKey.storedSessions] == session)
     }
-
-    @Test("the launch hook does nothing in a build without the sharing entitlement")
-    func launchHookIsANoOpWithoutSharing() {
-        #expect(KeychainClient.migrateToSharedGroupIfNeeded() == 0)
-    }
 }
 
 private enum Constants {

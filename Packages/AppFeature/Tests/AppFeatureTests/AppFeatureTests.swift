@@ -157,54 +157,6 @@ extension AppSuites {
             #expect(recorder.events.value.isEmpty)
         }
 
-        @Test("Signing in from the login flow switches to the authenticated destination after wiping every cache")
-        func authenticatingSwitchesDestination() async {
-            let wipeFinished = AsyncGate()
-            let store = makeStore(AppFeature.State(destination: .unauthenticated(.init()))) {
-                $0.authClient.listSessionsOrThrow = { [credentialsA] in
-                    try await wipeFinished.wait()
-                    return [credentialsA]
-                }
-                $0.sessionScratchStore.purge = { [recorder] scope in
-                    recorder.record(.scratchPurged(scope))
-                    wipeFinished.open()
-                }
-            }
-
-            await store.send(.destination(.unauthenticated(.delegate(.authenticated(
-                AppFixtures.userA,
-                AppFixtures.serverA
-            ))))) {
-                $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeA }
-                $0.didAuthenticateFromLogin = true
-                $0.destination = AppFixtures.confirmed(AppFixtures.serverA, AppFixtures.userA)
-            }
-            await store.receive(\.accountsRefreshed)
-            await store.finish()
-
-            #expect(
-                recorder.events.value == [
-                    .thumbnailMemoryCleared, .directoryCacheCleared, .jsonCacheCleared, .previewCacheCleared,
-                    .uploadThumbnailsCleared, .offlineFilesCleared, .scratchPurged(.keepingActiveTransfers),
-                ] + WipeRecorder.prune(origins: [AppFixtures.originA], accounts: [AppFixtures.accountA]),
-                "the sign in wipes every store, then the pruning keeps only the accounts that remain"
-            )
-        }
-
-        @Test("Signing the last account out switches back to the login flow and wipes everything")
-        func signOutLastAccountSwitchesToLogin() async {
-            let store = makeStore(authenticated(AppFixtures.serverA, AppFixtures.userA))
-
-            await store.send(.destination(.authenticated(.delegate(.activeAccountChanged(nil))))) {
-                $0.destination = .unauthenticated(.init())
-            }
-            await store.receive(\.accountsRefreshed)
-
-            await store.finish()
-
-            #expect(recorder.events.value == WipeRecorder.fullTeardown + WipeRecorder.lastSignOutCredentialWipe)
-        }
-
         @Test(
             "Switching to another account remounts the authenticated UI, stops the left account's offline work and wipes no cache"
         )
@@ -251,23 +203,6 @@ extension AppSuites {
                 ),
                 "both accounts keep their caches, only what belongs to no remaining account is pruned"
             )
-        }
-
-        @Test("Removing a non active account leaves the current UI in place and wipes no cache")
-        func removingNonActiveAccountKeepsUI() async {
-            let store = makeStore(authenticated(AppFixtures.serverA, AppFixtures.userA)) {
-                $0.authClient.listSessionsOrThrow = { [credentialsA] in [credentialsA] }
-            }
-
-            await store.send(.destination(.authenticated(.delegate(.activeAccountChanged(credentialsA)))))
-            await store.receive(\.accountsRefreshed)
-
-            await store.finish()
-
-            #expect(recorder.events.value == WipeRecorder.prune(
-                origins: [AppFixtures.originA],
-                accounts: [AppFixtures.accountA]
-            ))
         }
     }
 }

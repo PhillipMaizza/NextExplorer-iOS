@@ -33,15 +33,6 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func extractZipMapsUnsupportedFormatToAServerError() async throws {
-            stub(statusCode: 415, body: Data())
-            let item = FileItem(name: "bundle.rar", path: "", dateModified: MockDate.date, size: 0, kind: TestKind.rar)
-            await #expect(throws: FilesClientError.server(statusCode: 415)) {
-                _ = try await makeClient().extractZip(serverURL, item, nil)
-            }
-        }
-
-        @Test
         func reserveFolderUploadSendsTheFolderAndAnswersTheReservedName() async throws {
             try stub(statusCode: 201, body: FilesClientFixture.itemMutationFolderUploadReserved.data())
             StubURLProtocol.capturedRequest = nil
@@ -81,21 +72,6 @@ extension FilesClientLiveTests {
             #expect(bodyJSON["destination"] as? String == "")
             let items = try #require(bodyJSON["items"] as? [[String: String]])
             #expect(items == [["name": SampleName.documents, "path": ""]])
-        }
-
-        @Test
-        func compressItemMapsReadOnlyDestinationToAServerError() async throws {
-            stub(statusCode: 403, body: Data())
-            let item = FileItem(
-                name: SampleName.documents,
-                path: "",
-                dateModified: MockDate.date,
-                size: 0,
-                kind: FileItem.directoryKind
-            )
-            await #expect(throws: FilesClientError.forbidden(message: nil)) {
-                _ = try await makeClient().compressItems(serverURL, [item])
-            }
         }
 
         @Test

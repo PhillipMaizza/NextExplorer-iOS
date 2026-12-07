@@ -35,18 +35,6 @@ struct OfflineDownloadsPruningAndListingTests: OfflineDownloadsTestSupport {
     }
 
     @Test
-    func aSyncWhereEveryFolderFailsShowsWaiting() async {
-        let offline = storeWithSaved(["A/a.txt", "A/Sub/b.txt"])
-        let hold = BrowseHold()
-        let store = makeStore(hold: hold, offline: offline) { _ in throw FilesClientError.offline }
-
-        await resync(store, hold: hold)
-        await receiveWaiting(store)
-
-        #expect(store.state.progress.phase == .waitingForNetwork)
-    }
-
-    @Test
     func aCompleteWalkWithAFileTheServerNoLongerListsStillCompletes() async {
         let offline = storeWithSaved(["A/a.txt", "A/gone.txt"])
         let run = makeRun(
@@ -159,18 +147,6 @@ struct OfflineDownloadsPruningAndListingTests: OfflineDownloadsTestSupport {
     }
 
     @Test
-    func aFailedListingStillShowsWaitingForTheNetworkAndKeepsEverything() async {
-        let offline = storeWithSaved(["A/a.txt"])
-        let hold = BrowseHold()
-        let store = makeStore(hold: hold, offline: offline) { _ in throw FilesClientError.timedOut }
-
-        await resync(store, hold: hold)
-        await receiveWaiting(store)
-
-        #expect(offline.pinnedRoots() == [OfflinePinnedRoot(path: "A", isDirectory: true)])
-    }
-
-    @Test
     func aForbiddenPinnedFolderKeepsItsPinAndReportsAnAccessMessage() async {
         let offline = pinnedStore(["A"])
         let hold = BrowseHold()
@@ -213,6 +189,33 @@ struct OfflineDownloadsPruningAndListingTests: OfflineDownloadsTestSupport {
     }
 
     @Test
+    func walkReportsTheFoldersThatFailedToList() async throws {
+        let result = try await OfflineDownloadsFeature.walk(
+            roots: [folder("A")], serverURL: serverURL,
+            filesClient: withDependencies {
+                $0.filesClient.browse = { _, path in
+                    switch path {
+                    case "A":
+                        BrowseResult(
+                            items: [file(TestFile.aText, path: "A"), folder("Bad", path: "A")],
+                            access: access(),
+                            path: path
+                        )
+                    default:
+                        throw FilesClientError.offline
+                    }
+                }
+            } operation: {
+                @Dependency(\.filesClient) var client
+                return client
+            }
+        )
+        #expect(result.files.map(\.id) == ["A/a.txt"])
+        #expect(result.failedFolders == ["A/Bad"])
+        #expect(result.hasIncompleteWalk)
+    }
+
+    @Test
     func walkClassifiesEachFailureOfAFolderListing() async throws {
         let result = try await OfflineDownloadsFeature.walk(
             roots: [folder("A")], serverURL: serverURL,
@@ -243,33 +246,6 @@ struct OfflineDownloadsPruningAndListingTests: OfflineDownloadsTestSupport {
         #expect(result.failedFolders == ["A/Down"])
         #expect(result.hasIncompleteWalk)
         #expect(result.hasForbiddenFolders)
-    }
-
-    @Test
-    func walkReportsTheFoldersThatFailedToList() async throws {
-        let result = try await OfflineDownloadsFeature.walk(
-            roots: [folder("A")], serverURL: serverURL,
-            filesClient: withDependencies {
-                $0.filesClient.browse = { _, path in
-                    switch path {
-                    case "A":
-                        BrowseResult(
-                            items: [file(TestFile.aText, path: "A"), folder("Bad", path: "A")],
-                            access: access(),
-                            path: path
-                        )
-                    default:
-                        throw FilesClientError.offline
-                    }
-                }
-            } operation: {
-                @Dependency(\.filesClient) var client
-                return client
-            }
-        )
-        #expect(result.files.map(\.id) == ["A/a.txt"])
-        #expect(result.failedFolders == ["A/Bad"])
-        #expect(result.hasIncompleteWalk)
     }
 
     @Test

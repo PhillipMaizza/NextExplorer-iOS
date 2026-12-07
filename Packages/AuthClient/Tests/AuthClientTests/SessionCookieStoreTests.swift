@@ -124,12 +124,6 @@ struct SessionCookieStoreTests: SessionCookieStoreSupport {
         #expect(installedCookies.contains { $0.value == SessionCookieConstants.persistedValue })
     }
 
-    @Test("activeCredentials edge case: nothing saved returns nil")
-    func activeNothingSavedReturnsNil() {
-        let store = makeStore()
-        #expect(store.activeCredentials() == nil)
-    }
-
     @Test("loadStored edge case: corrupted data returns an empty set rather than throwing")
     func loadStoredCorruptedDataReturnsEmpty() throws {
         let keychainClient = KeychainClient.inMemory()

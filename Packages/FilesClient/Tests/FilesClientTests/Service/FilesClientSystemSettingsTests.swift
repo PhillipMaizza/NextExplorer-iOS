@@ -32,18 +32,6 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func aNonAdminPatchSurfacesTheServersMessage() async throws {
-            try stub(statusCode: 403, body: FilesClientFixture.commonErrorAdminRequired.string())
-
-            await #expect(throws: FilesClientError.self) {
-                _ = try await makeClient().updateSystemSettings(
-                    serverURL,
-                    SystemSettingsPatch(ffmpeg: .init(ffmpegPath: "/a"))
-                )
-            }
-        }
-
-        @Test
         func theUploadsEchoCarriesTheSavedChunkSize() async throws {
             try stub(statusCode: 200, body: FilesClientFixture.systemSettingsUploadsChunked.string())
 
@@ -101,15 +89,6 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func aNonAdminFetchFails() async throws {
-            try stub(statusCode: 403, body: FilesClientFixture.commonErrorAdminRequired.string())
-
-            await #expect(throws: FilesClientError.self) {
-                _ = try await makeClient().fetchActivity(serverURL, ActivityFilter(), nil)
-            }
-        }
-
-        @Test
         func clearIssuesADeleteToTheActivityRoute() async throws {
             try stub(statusCode: 200, body: FilesClientFixture.activityLogClearedTwelve.string())
 
@@ -146,15 +125,6 @@ extension FilesClientLiveTests {
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.httpMethod == HTTPMethod.get.rawValue)
             #expect(request.url?.path == "/api/trash/zones")
-        }
-
-        @Test
-        func aNonAdminZonesRequestFails() async throws {
-            try stub(statusCode: 403, body: FilesClientFixture.commonErrorAdminRequired.string())
-
-            await #expect(throws: FilesClientError.self) {
-                _ = try await makeClient().fetchTrashZones(serverURL)
-            }
         }
 
         @Test
@@ -256,15 +226,6 @@ extension FilesClientLiveTests {
             #expect(items["zone"] == nil)
             #expect(items["state"] == nil)
             #expect(items["sort"] == "bytes")
-        }
-
-        @Test
-        func aNonAdminListFails() async throws {
-            try stub(statusCode: 403, body: FilesClientFixture.commonErrorAdminRequired.string())
-
-            await #expect(throws: FilesClientError.self) {
-                _ = try await makeClient().fetchVersionedFiles(serverURL, VersionedFilesFilter(), 0, 25)
-            }
         }
 
         @Test

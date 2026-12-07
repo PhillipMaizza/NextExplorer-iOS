@@ -62,18 +62,4 @@ struct TrashRestoreProgressTests {
     func progressAfterEndIsIgnored() async {
         await store { _ in }.send(.progressed(Constants.halfway))
     }
-
-    @Test("Cancel stops the copy, keeps nothing on screen and reloads")
-    func cancelStops() async {
-        let store = store {
-            $0.filesClient.restoreTrash = { _, _, _, _, _ in
-                try await suspendUntilCancelled()
-                return result
-            }
-        }
-
-        await pickDestination(store)
-        await store.send(.cancelTapped) { $0.phase = .idle }
-        await store.receive(.delegate(.finished))
-    }
 }

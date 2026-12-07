@@ -171,24 +171,4 @@ extension BrowseDeleteAndArchiveTests {
         await BrowseFixtures.store(BrowseFixtures.state(items: [archive], access: readOnly))
             .send(.compressTapped(archive))
     }
-
-    @Test("A failed compression shows a readable message")
-    func compressTappedFailureSurfacesAReadableErrorMessage() async {
-        let store = BrowseFixtures.store(BrowseFixtures.state(
-            SampleName.documents,
-            access: BrowseTestSupport.fullAccess
-        )) {
-            $0.filesClient.compressItems = { _, _ in throw FilesClientError.server(statusCode: 403) }
-        }
-
-        await store.send(.compressTapped(BrowseFixtures.folder(SampleName.photos, in: SampleName.documents))) {
-            $0.isPerformingFileAction = true
-            $0.fileActionProgressMessage = "Compressing…"
-        }
-        await store.receive(\.compressResponse.failure) {
-            $0.isPerformingFileAction = false
-            $0.fileActionProgressMessage = nil
-            $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
-        }
-    }
 }

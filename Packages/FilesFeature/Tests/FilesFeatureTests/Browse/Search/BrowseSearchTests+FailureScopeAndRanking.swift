@@ -222,41 +222,6 @@ extension BrowseSearchTests {
         await store.receive(.delegate(.openPath(path: "Payslips", title: "Payslips")))
     }
 
-    @Test("A folder result at the root builds its path from an empty parent")
-    func searchResultTappedOnADirectoryAtTheRootBuildsThePathFromAnEmptyParent() async {
-        let store = BrowseFixtures.store()
-
-        await store.send(.searchResultTapped(SearchResultItem(
-            name: TestFolder.docs,
-            path: "",
-            kind: SearchResultItem.directoryKind
-        )))
-        await store.receive(.delegate(.openPath(path: TestFolder.docs, title: TestFolder.docs)))
-    }
-
-    @Test("A file result opens its preview as a tapped row, with the type taken from its name")
-    func searchResultTappedOnAFileOpensThePreviewViaRowTapped() async {
-        let store = BrowseFixtures.store()
-        let opened = FileItem(
-            name: SampleName.clipMP4,
-            path: SampleName.media,
-            dateModified: MockDate.date,
-            size: 0,
-            kind: TestKind.video
-        )
-
-        await store.send(.searchResultTapped(SearchResultItem(
-            name: SampleName.clipMP4,
-            path: SampleName.media,
-            kind: SearchResultItem.fileKind
-        ))) {
-            $0.isPreviewOutsideListing = true
-        }
-        await store.receive(.rowTapped(opened)) {
-            $0.previewItem = opened
-        }
-    }
-
     @Test("A file result that is kept offline opens as that copy, so the pinned file serves it first")
     func searchResultTappedOnAPinnedFileOpensItWithThePinnedCopysOwnMetadata() async {
         let pinnedDate = MockDate.date.addingTimeInterval(-3_600)

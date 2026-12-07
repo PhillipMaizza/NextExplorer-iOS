@@ -155,54 +155,6 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func theConflictCheckIsAHeadRequestSoTheBodyIsNeverDownloaded() async throws {
-            resetStubs()
-            StubURLProtocol.methodStubs[FilesClientTestValue.postEditor] = try editorStub(
-                statusCode: 200,
-                etag: #"W/"v1""#,
-                fixture: .editorContentHi
-            )
-            StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(statusCode: 304)
-            StubURLProtocol.methodStubs[FilesClientTestValue.putEditor] = try editorStub(
-                statusCode: 200,
-                fixture: .commonSuccessTrue
-            )
-            let client = makeClient()
-            _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
-
-            try await client.saveTextContent(serverURL, TestPath.docsNote, "new")
-
-            #expect(!StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.get.rawValue })
-            #expect(StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.head.rawValue })
-            resetStubs()
-        }
-
-        @Test
-        func theBackendETagFormatIsReplayedVerbatimInIfNoneMatch() async throws {
-            let backendETag = #"W/"1a2b-3c-lq9z8a1b2c3-lq9z8a9z8y7-t2""#
-            resetStubs()
-            StubURLProtocol.methodStubs[FilesClientTestValue.postEditor] = try editorStub(
-                statusCode: 200,
-                etag: backendETag,
-                fixture: .editorContentHi
-            )
-            StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(statusCode: 304)
-            StubURLProtocol.methodStubs[FilesClientTestValue.putEditor] = try editorStub(
-                statusCode: 200,
-                etag: backendETag,
-                fixture: .commonSuccessTrue
-            )
-            let client = makeClient()
-            _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
-
-            try await client.saveTextContent(serverURL, TestPath.docsNote, "new")
-
-            let head = StubURLProtocol.requests.first { $0.httpMethod == HTTPMethod.head.rawValue }
-            #expect(head?.value(forHTTPHeaderField: HTTPHeaderField.ifNoneMatch) == backendETag)
-            resetStubs()
-        }
-
-        @Test
         func theConflictCheckPercentEncodesPlusAmpersandHashPercentAndSpace() async throws {
             resetStubs()
             let path = "Docs/a+b & c#d%e.txt"

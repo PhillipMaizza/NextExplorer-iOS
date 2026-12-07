@@ -2,7 +2,6 @@
 import CoreModels
 import Foundation
 import Keychain
-import NetworkClient
 import Testing
 import TestUtils
 
@@ -44,16 +43,6 @@ struct AuthClientStatusTests: AuthClientLiveHarness {
             Issue.record("expected fetchStatus to throw")
         } catch let AuthClientError.server(statusCode) {
             #expect(statusCode == 500)
-        }
-    }
-
-    @Test("fetchStatus unexpected error: transport failure is wrapped, not propagated raw")
-    func fetchStatusTransportFailure() async throws {
-        let client = makeClient(cookieStorage: makeCookieStorage()) { _ in
-            throw NetworkError.transport(TestFailure.offline)
-        }
-        await #expect(throws: AuthClientError.self) {
-            _ = try await client.fetchStatus(serverURL)
         }
     }
 

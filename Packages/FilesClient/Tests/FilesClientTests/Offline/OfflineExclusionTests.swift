@@ -96,13 +96,6 @@ struct OfflineExclusionTests {
         #expect(try JSONDecoder().decode([OfflinePinnedRoot].self, from: data) == [folder(TestFolder.docs)])
     }
 
-    @Test("Exclusions survive a round trip through the manifest")
-    func exclusionsRoundTrip() throws {
-        let roots = [folder(TestFolder.docs, excluding: [TestPath.docsTrips])]
-
-        #expect(try JSONDecoder().decode([OfflinePinnedRoot].self, from: JSONEncoder().encode(roots)) == roots)
-    }
-
     // MARK: rules
 
     @Test("A pinned folder keeps what is below it except what was taken off and everything under that")

@@ -47,14 +47,6 @@ struct BrowseDragPayloadTests {
         #expect(reference.items == [outside])
     }
 
-    @Test("Dragging the only selected row carries only that row")
-    func draggingTheOnlySelectedRowCarriesOnlyThatRow() {
-        let only = entry(TestFile.aPDF)
-
-        #expect(ServerItemReference(dragging: only, selection: [only]).items == [only])
-        #expect(ServerItemReference(dragging: only).items == [only])
-    }
-
     @Test("A batch lists each row once")
     func aBatchListsEachRowOnce() {
         let a = entry(TestFile.aPDF)

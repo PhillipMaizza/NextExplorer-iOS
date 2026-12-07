@@ -10,8 +10,6 @@ enum CoreModelsFixture: String, FixtureFile {
     case activityLogNumericEventId = "activity-log/numeric-event-id"
     case activityLogPageWithEvents = "activity-log/page-with-events"
     case activityLogSystemSettingsWithActivity = "activity-log/system-settings-with-activity"
-    case activityLogTimestampWithFractionalSeconds = "activity-log/timestamp-with-fractional-seconds"
-    case activityLogTimestampWithoutFractionalSeconds = "activity-log/timestamp-without-fractional-seconds"
     case activityLogUnknownOutcome = "activity-log/unknown-outcome"
     case activityLogUnparseableTimestamp = "activity-log/unparseable-timestamp"
 
@@ -19,7 +17,6 @@ enum CoreModelsFixture: String, FixtureFile {
 
     case apiTokenFull = "api-token/full"
     case apiTokenIssuedWithSecret = "api-token/issued-with-secret"
-    case apiTokenIssuedWithShortSecret = "api-token/issued-with-short-secret"
     case apiTokenNeverExpiresNeverUsed = "api-token/never-expires-never-used"
     case apiTokenUnknownScope = "api-token/unknown-scope"
 

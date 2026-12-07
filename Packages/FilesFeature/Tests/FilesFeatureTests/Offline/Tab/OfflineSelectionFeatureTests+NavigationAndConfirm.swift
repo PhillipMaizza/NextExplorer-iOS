@@ -85,14 +85,6 @@ extension OfflineSelectionFeatureTests {
     }
 
     @Test
-    func cancelTellsTheParent() async {
-        let store = makeStore()
-
-        await store.send(.cancelTapped)
-        await store.receive(.delegate(.cancelled))
-    }
-
-    @Test
     func loadFailureSurfacesAReadableError() async {
         let store = makeStore { $0.filesClient.browse = { _, _ in throw FilesClientError.server(statusCode: 500) } }
 

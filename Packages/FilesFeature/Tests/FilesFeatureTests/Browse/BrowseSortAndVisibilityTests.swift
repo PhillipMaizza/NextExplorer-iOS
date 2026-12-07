@@ -120,18 +120,37 @@ struct BrowseSortAndVisibilityTests {
         #expect(state.displayedItems.map(\.name) == ["zzz", "aaa.txt"])
     }
 
-    @Test("Items of equal size sorted descending are neither lost nor duplicated")
+    @Test("Many items of equal size sorted descending are neither lost nor duplicated")
     func equalSizesDoNotCrashOrReorderUnpredictablyWhenDescending() {
         // Regression: negating a `<` comparator to build `>` breaks `sorted`'s strict weak ordering
         // exactly when two elements compare equal. Only the membership is asserted, not the tie order.
+        let names = (0 ..< 64).map { "file\($0).txt" }
         let state = makeState(
             sortOption: .size,
             sortDirection: .descending,
-            items: [BrowseFixtures.file(TestFile.aText, size: 100), BrowseFixtures.file(TestFile.bText, size: 100)]
+            items: names.map { BrowseFixtures.file($0, size: 100) }
         )
 
-        #expect(Set(state.displayedItems.map(\.name)) == [TestFile.aText, TestFile.bText])
-        #expect(state.displayedItems.count == 2)
+        #expect(state.displayedItems.count == names.count)
+        #expect(Set(state.displayedItems.map(\.name)) == Set(names))
+    }
+
+    @Test("A narrowed listing keeps reading, sharing and downloading and drops every write")
+    func narrowedAccessKeepsOnlyTheReadRights() {
+        #expect(
+            BrowseFeature.shownAccess(BrowseTestSupport.fullAccess, isNarrowed: true) == FileAccess(
+                canRead: true,
+                canWrite: false,
+                canUpload: false,
+                canDelete: false,
+                canShare: true,
+                canDownload: true,
+                canCreateFolder: false,
+                canCreateFile: false
+            )
+        )
+        #expect(BrowseFeature.shownAccess(BrowseTestSupport.fullAccess, isNarrowed: false) == BrowseTestSupport
+            .fullAccess)
     }
 
     // MARK: Hidden files

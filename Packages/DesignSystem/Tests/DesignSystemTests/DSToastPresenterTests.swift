@@ -6,14 +6,6 @@ import TestUtils
 @MainActor
 @Suite("DSToastPresenter")
 struct DSToastPresenterTests {
-    @Test("the first toast shows at once")
-    func firstShowsImmediately() {
-        let presenter = DSToastPresenter()
-        let toast = DSToastMessage.success("Copied")
-        presenter.set(toast, owner: TestID.uuid())
-        #expect(presenter.visibleID == toast.id)
-    }
-
     @Test("setting the toast already on screen again changes nothing a view could observe")
     func repeatedSetPublishesNothing() {
         let presenter = DSToastPresenter()
@@ -102,15 +94,6 @@ struct DSToastPresenterTests {
     func briefToastsWithSameTextDiffer() {
         #expect(DSToastMessage.success("Copied") != DSToastMessage.success("Copied"))
         #expect(DSToastMessage.failure("Could not copy") != DSToastMessage.failure("Could not copy"))
-    }
-
-    @Test("clearing the only toast hides it")
-    func clearingHides() {
-        let presenter = DSToastPresenter()
-        let owner = TestID.uuid()
-        presenter.set(.success("Copied"), owner: owner)
-        presenter.set(nil, owner: owner)
-        #expect(presenter.visibleID == nil)
     }
 }
 

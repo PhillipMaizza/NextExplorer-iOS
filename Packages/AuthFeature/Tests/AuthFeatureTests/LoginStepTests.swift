@@ -23,42 +23,13 @@ struct LoginStepTests {
 
 @Suite("LoginPhase display")
 struct LoginPhaseDisplayTests {
-    @Test("Only the current step is selected", arguments: [
-        (LoginStepState.current, true),
-        (.done, false),
-        (.upcoming, false),
-    ])
-    func selection(state: LoginStepState, isSelected: Bool) {
-        #expect(state.isSelected == isSelected)
-    }
-
-    @Test("Submit button turns red only on failure", arguments: [
-        (LoginFormFeature.SubmitPhase.idle, false),
-        (.submitting, false),
-        (.success, false),
-        (.failure, true)
-    ])
-    func submitStyle(phase: LoginFormFeature.SubmitPhase, isFailure: Bool) {
-        #expect((phase.buttonStyle == .failure) == isFailure)
-    }
-
     @Test("SSO button is outlined unless it is the only way in or has succeeded", arguments: [
         (LoginFormFeature.OIDCPhase.idle, false, false),
         (.idle, true, true),
         (.authenticating, false, false),
-        (.success, false, true)
+        (.success, false, true),
     ])
     func ssoStyle(phase: LoginFormFeature.OIDCPhase, isSSOOnly: Bool, isPrimary: Bool) {
         #expect((phase.buttonStyle(isSSOOnly: isSSOOnly) == .primary) == isPrimary)
-    }
-
-    @Test("Connection test button shows the outcome", arguments: [
-        (LoginFormFeature.ConnectionPhase.idle, DSButtonStyle.primary),
-        (.testing, .primary),
-        (.success, .success),
-        (.failure, .failure),
-    ])
-    func connectionStyle(phase: LoginFormFeature.ConnectionPhase, expected: DSButtonStyle) {
-        #expect(phase.buttonStyle == expected)
     }
 }

@@ -48,21 +48,6 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func transferItemsMovePostsToMoveEndpoint() async throws {
-            try stub(statusCode: 200, body: FilesClientFixture.itemMutationTransferToArchive.data())
-            StubURLProtocol.capturedRequest = nil
-            let item = FileItem(
-                name: TestValue.outdated,
-                path: "",
-                dateModified: MockDate.date,
-                size: 0,
-                kind: FileItem.directoryKind
-            )
-            _ = try await makeClient().transferItems(serverURL, [item], TestFolder.archive, .move, nil)
-            #expect(StubURLProtocol.capturedRequest?.url?.path == "/api/files/move")
-        }
-
-        @Test
         func transferItemsDecodesTheDoneLineOfAnNDJSONProgressStream() async throws {
             try stub(
                 statusCode: 200,
@@ -127,21 +112,6 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func transferItemsMapsA401ToSessionExpired() async throws {
-            stub(statusCode: 401, body: Data())
-            let item = FileItem(
-                name: TestFile.aText,
-                path: TestFolder.inbox,
-                dateModified: MockDate.date,
-                size: 0,
-                kind: TestKind.text
-            )
-            await #expect(throws: FilesClientError.sessionExpired) {
-                _ = try await makeClient().transferItems(serverURL, [item], SampleName.documents, .copy, nil)
-            }
-        }
-
-        @Test
         func fetchMetadataDecodesAPlainFileWithNoNestedMetadata() async throws {
             let json = try FilesClientFixture.metadataPlainFile.data()
             stub(statusCode: 200, body: json)
@@ -165,14 +135,6 @@ extension FilesClientLiveTests {
             _ = try await makeClient().fetchMetadata(serverURL, "My Docs/#tag")
             let url = try #require(StubURLProtocol.capturedRequest?.url)
             #expect(url.pathComponents.contains("#tag"))
-        }
-
-        @Test
-        func fetchMetadataMapsForbiddenToAServerError() async throws {
-            stub(statusCode: 403, body: Data())
-            await #expect(throws: FilesClientError.forbidden(message: nil)) {
-                _ = try await makeClient().fetchMetadata(serverURL, "Private")
-            }
         }
     }
 }

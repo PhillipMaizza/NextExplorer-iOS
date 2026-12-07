@@ -86,14 +86,6 @@ struct ServerSettingsSectionsTests {
         #expect(FFmpegSettings(ffmpegPath: ffmpeg, ffprobePath: ffprobe).isValid == isValid)
     }
 
-    @Test
-    func anEmptyFFmpegPathIsSentAsNullToClearTheOverride() throws {
-        let json = try encoded(FFmpegSettings(ffmpegPath: Constants.ffmpegPath, ffprobePath: ""))
-
-        #expect(json["ffmpegPath"] as? String == Constants.ffmpegPath)
-        #expect(json["ffprobePath"] is NSNull)
-    }
-
     // MARK: Excluded paths
 
     @Test

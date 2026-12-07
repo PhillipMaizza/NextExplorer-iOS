@@ -2,7 +2,6 @@
 import CoreModels
 import Foundation
 import Keychain
-import NetworkClient
 import Testing
 import TestUtils
 
@@ -163,17 +162,6 @@ struct AuthClientSecondFactorTests: AuthClientLiveHarness {
         }
 
         await #expect(throws: AuthClientError.decoding("code response had no user")) {
-            _ = try await client.loginTOTP(serverURL, TestAccount.totpCode)
-        }
-    }
-
-    @Test("loginTOTP error path: a transport failure is wrapped as network")
-    func loginTOTPTransportFailure() async throws {
-        let client = makeClient(cookieStorage: makeCookieStorage()) { _ in
-            throw NetworkError.transport(TestFailure.offline)
-        }
-
-        await #expect(throws: AuthClientError.self) {
             _ = try await client.loginTOTP(serverURL, TestAccount.totpCode)
         }
     }

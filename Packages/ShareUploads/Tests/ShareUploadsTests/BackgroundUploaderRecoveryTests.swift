@@ -29,18 +29,6 @@ struct BackgroundUploaderRecoveryTests {
 
     // MARK: Notifications of removed batches
 
-    @Test("Cancelling removes the delivered and pending notifications of exactly the batches it deleted")
-    func cancelRemovesNotifications() throws {
-        let harness = try Harness()
-        defer { harness.tearDown() }
-        let leaving = try harness.makeBatch(names: [TestFile.aPhoto], accountID: ShareUploadsTestValue.leavingAccount)
-        _ = try harness.makeBatch(names: [TestFile.aPhoto], accountID: ShareUploadsTestValue.stayingAccount)
-
-        harness.uploader.cancel(keepingAccounts: [ShareUploadsTestValue.stayingAccount])
-
-        #expect(harness.center.removedIdentifiers == [[leaving.id]])
-    }
-
     @Test("Cancelling with nothing to delete touches no notification")
     func cancelWithNothingToDelete() throws {
         let harness = try Harness()

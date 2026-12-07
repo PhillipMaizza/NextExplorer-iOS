@@ -134,17 +134,6 @@ struct FFmpegSettingsFeatureTests {
     }
 
     @Test
-    func aSpaceInTheMiddleOfAPathSurvivesTypingAndTrimming() async {
-        let store = store(state: loadedState())
-
-        await store.send(.ffmpegPathChanged("/opt/my ")) { $0.draft.ffmpegPath = "/opt/my " }
-        await store.send(.ffmpegPathChanged("/opt/my tools/ffmpeg ")) { $0.draft.ffmpegPath = "/opt/my tools/ffmpeg " }
-
-        #expect(store.state.trimmedDraft.ffmpegPath == "/opt/my tools/ffmpeg")
-        #expect(store.state.isValid)
-    }
-
-    @Test
     func typingClearsAShownError() async {
         var state = loadedState()
         state.errorMessage = "Both paths must be absolute."

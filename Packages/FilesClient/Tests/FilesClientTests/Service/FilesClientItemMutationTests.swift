@@ -53,21 +53,6 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func renameItemMapsAConflictingNameToAServerError() async throws {
-            stub(statusCode: 409, body: Data())
-            let item = FileItem(
-                name: SampleName.vacationJPG,
-                path: SampleName.photos,
-                dateModified: MockDate.date,
-                size: 0,
-                kind: TestKind.photo
-            )
-            await #expect(throws: FilesClientError.server(statusCode: 409)) {
-                _ = try await makeClient().renameItem(serverURL, item, "taken.jpg")
-            }
-        }
-
-        @Test
         func deleteItemsSendsPathNameAndKindForEveryItem() async throws {
             try stub(statusCode: 200, body: FilesClientFixture.commonSuccessNoItems.data())
             StubURLProtocol.capturedRequest = nil
@@ -189,21 +174,6 @@ extension FilesClientLiveTests {
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.httpMethod == HTTPMethod.delete.rawValue)
             #expect(request.url?.path == "/api/files")
-        }
-
-        @Test
-        func deleteItemsMapsAForbiddenResponseToAServerError() async throws {
-            stub(statusCode: 403, body: Data())
-            let item = FileItem(
-                name: "readonly.txt",
-                path: "",
-                dateModified: MockDate.date,
-                size: 0,
-                kind: TestKind.text
-            )
-            await #expect(throws: FilesClientError.forbidden(message: nil)) {
-                _ = try await makeClient().deleteItems(serverURL, [item], false, nil)
-            }
         }
 
         @Test

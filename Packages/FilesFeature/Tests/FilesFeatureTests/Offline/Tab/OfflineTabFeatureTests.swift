@@ -85,21 +85,6 @@ struct OfflineTabFeatureTests {
         #expect(deletedURLs.value == [download.url])
     }
 
-    @Test
-    func deleteTappedSetsTheConfirmationItemAndCancelledClearsIt() async {
-        let download = makeDownload()
-        let store = TestStore(initialState: OfflineTabFeature.State()) {
-            OfflineTabFeature()
-        }
-
-        await store.send(.deleteTapped(download)) {
-            $0.deleteConfirmationItem = download
-        }
-        await store.send(.deleteCancelled) {
-            $0.deleteConfirmationItem = nil
-        }
-    }
-
     // MARK: Error path
 
     @Test

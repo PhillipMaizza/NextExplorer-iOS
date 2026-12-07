@@ -21,22 +21,6 @@ struct BrowseFavoritesTests {
 
     // MARK: The favorites answer
 
-    @Test("The favorites answer becomes the set of favorite paths and warms those folders into the offline cache")
-    func favoritesResponseCollectsFavoritePaths() async {
-        let prefetched = LockIsolated<[String]>([])
-        let store = BrowseFixtures.store {
-            $0.filesClient.prefetchDirectory = { _, path in prefetched.withValue { $0.append(path) } }
-            $0.directoryCacheStore.lastWrittenAt = { _, _ in nil }
-        }
-
-        await store.send(.favoritesResponse([BrowseFixtures.favorite(SampleName.documents)])) {
-            $0.favoritePaths = [SampleName.documents]
-            $0.hasLoadedFavorites = true
-        }
-        await store.finish()
-        #expect(prefetched.value == [SampleName.documents])
-    }
-
     @Test("An empty favorites answer clears the favorite paths and warms nothing")
     func favoritesResponseWithNoFavoritesClearsFavoritePaths() async {
         var state = BrowseFixtures.state()

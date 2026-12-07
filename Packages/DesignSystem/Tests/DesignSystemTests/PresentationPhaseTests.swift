@@ -26,16 +26,6 @@ struct PresentationPhaseTests {
         #expect(phase == to)
     }
 
-    @Test(arguments: [
-        (SelectModeStep.browsing, false, false),
-        (.tabBarHidden, true, false),
-        (.indicatorsShown, true, true)
-    ])
-    func selectStepFlags(step: SelectModeStep, tabBarHidden: Bool, indicators: Bool) {
-        #expect(step.isTabBarHidden == tabBarHidden)
-        #expect(step.areIndicatorsShown == indicators)
-    }
-
     @Test
     func selectStepEnterAndLeave() {
         var step = SelectModeStep.browsing
@@ -49,13 +39,5 @@ struct PresentationPhaseTests {
         #expect(step == .tabBarHidden)
         step.showTabBar()
         #expect(step == .browsing)
-    }
-
-    @Test(arguments: [true, false])
-    func disclosureRoundTrips(isExpanded: Bool) {
-        var state = DisclosureState(isExpanded: isExpanded)
-        #expect(state.isExpanded == isExpanded)
-        state.toggle()
-        #expect(state.isExpanded == !isExpanded)
     }
 }

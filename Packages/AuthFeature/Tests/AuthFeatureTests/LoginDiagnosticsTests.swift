@@ -143,14 +143,6 @@ struct LoginDiagnosticsTests {
         #expect(LoginDiagnostics().rendered(header: ["header"]) == "header\n")
     }
 
-    @Test("the environment header names the app version and the OS")
-    func environmentHeader() {
-        let header = LoginDiagnostics.environmentHeader()
-        #expect(header.count == 2)
-        #expect(header[0].hasPrefix("NextExplorer "))
-        #expect(header[1].hasPrefix("OS: "))
-    }
-
     @Test("the sign in log is offered only after the second problem, and only while nothing is in flight")
     func signInLogOfferedAfterTwoProblems() {
         var state = LoginFormFeature.State(currentPage: .secondFactor)

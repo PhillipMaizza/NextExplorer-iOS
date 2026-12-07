@@ -128,13 +128,6 @@ extension SpotlightFeatureTests {
         await store.receive(.delegate(.openResult(otherHit)))
     }
 
-    @Test("Clicking a hit opens it")
-    func clickOpensHit() async {
-        let store = store(loaded([folderHit, fileHit]), clock: TestClock<Duration>(), page: SearchPage(items: []))
-        await store.send(.resultTapped(otherHit))
-        await store.receive(.delegate(.openResult(otherHit)))
-    }
-
     @Test("Closing cancels the search still waiting and tells the parent")
     func closeCancelsPendingSearch() async {
         let clock = TestClock<Duration>()

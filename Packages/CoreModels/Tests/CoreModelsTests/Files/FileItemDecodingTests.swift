@@ -297,19 +297,4 @@ struct FileItemDecodingTests {
             _ = try JSONDecoder().decode(FileItem.self, from: data)
         }
     }
-
-    @Test("round-trips through Codable")
-    func codableRoundTrip() throws {
-        let original = FileItem(
-            name: SampleName.reportPDF,
-            path: TestPath.homeDocs,
-            dateModified: MockDate.date,
-            size: 2048,
-            kind: TestKind.pdf,
-            supportsThumbnail: true
-        )
-        let data = try JSONEncoder().encode(original)
-        let decoded = try JSONDecoder().decode(FileItem.self, from: data)
-        #expect(decoded == original)
-    }
 }

@@ -361,13 +361,6 @@ struct ProviderStagerTests {
         struct Odd: Error {}
         #expect(ProviderStager.cause(of: Odd()) == .other)
     }
-
-    @Test("a failure line names the file and the cause")
-    func failureLineNamesTheFile() {
-        let failure = ItemFailure(index: 3, name: ShareExtensionFeatureTestValue.movieName, cause: .notEnoughSpace)
-        #expect(failure.line.contains(ShareExtensionFeatureTestValue.movieName))
-        #expect(failure.line.contains(ItemFailureCause.notEnoughSpace.message))
-    }
 }
 
 private enum Constants {

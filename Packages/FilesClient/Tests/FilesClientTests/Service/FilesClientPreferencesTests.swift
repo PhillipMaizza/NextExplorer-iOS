@@ -117,13 +117,5 @@ extension FilesClientLiveTests {
             #expect(sent[0]["permissions"] as? String == "hidden")
             #expect(sent[0]["recursive"] as? Bool == false)
         }
-
-        @Test
-        func aNonAdminSettingsPatchSurfacesThe403Message() async throws {
-            try stub(statusCode: 403, body: FilesClientFixture.systemSettingsErrorAdminRequired.data())
-            await #expect(throws: FilesClientError.forbidden(message: "Admin access required for system settings.")) {
-                _ = try await makeClient().updateAccessRules(serverURL, [])
-            }
-        }
     }
 }

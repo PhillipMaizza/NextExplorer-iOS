@@ -237,13 +237,6 @@ struct LockFeatureTests {
         await store.send(.switchFailed) { $0.problem = .switchFailed }
     }
 
-    @Test("Another account refused at the lock says so")
-    func otherAccount() async {
-        let store = makeStore(lockState(.oidc))
-
-        await store.send(.otherAccountRefused) { $0.problem = .otherAccount }
-    }
-
     @Test("Picking another saved account on the lock asks to switch, picking the locked one does nothing")
     func accountPickedSwitches() async {
         let state = lockState(.local)

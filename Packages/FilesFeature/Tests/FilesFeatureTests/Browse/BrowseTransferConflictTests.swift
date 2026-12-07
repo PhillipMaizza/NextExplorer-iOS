@@ -7,8 +7,7 @@ import Localization
 import Testing
 import TestUtils
 
-/// Pasting into a folder that already holds an item with the same name. The transfer answer writes
-/// the shared clipboard and undo stack, so the fakes hold it until the test has asserted the send.
+/// The transfer answer writes the shared clipboard and undo stack, so the fakes hold it until the send is asserted.
 @Suite(.isolatedDependencies)
 @MainActor
 struct BrowseTransferConflictTests {

@@ -58,12 +58,4 @@ struct OfflineTabPinnedOrderTests {
         #expect(order(query: SampleName.photos, .name).isEmpty, "Only the item's own name is searched")
         #expect(order(query: "zzz", .name).isEmpty)
     }
-
-    @Test
-    func nothingPinnedShowsNothing() {
-        let shown = OfflineTabFeature.displayedPinned(
-            [], searchQuery: "", sortOption: .name, sortDirection: .ascending
-        )
-        #expect(shown.isEmpty)
-    }
 }

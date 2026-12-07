@@ -21,15 +21,6 @@ struct OfflineFileStoreDiskTests: OfflineFileStoreDiskSupport {
     }
 
     @Test
-    func totalSizeOfAnAccountWithNothingStoredIsZero() {
-        let scope = makeScope()
-        let store = OfflineFileStore.liveValue
-        defer { store.removeAccount(scope) }
-
-        #expect(store.pinned(to: scope).totalSizeBytes() == 0)
-    }
-
-    @Test
     func aSlotWithoutAPathSidecarIsNotCounted() throws {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue

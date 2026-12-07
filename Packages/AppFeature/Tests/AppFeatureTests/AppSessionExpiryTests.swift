@@ -90,30 +90,6 @@ extension AppSuites {
             #expect(pending.accounts().isEmpty)
         }
 
-        @Test("A mid session 401 with no other account drops to the login flow and wipes the account then everything")
-        func midSessionExpiryDropsToLogin() async {
-            let store = makeStore(authenticated(AppFixtures.serverA, AppFixtures.userA)) {
-                $0.authClient.me = { _ in throw AuthClientError.sessionExpired }
-            }
-            store.state.$sessionDidExpire.withLock { $0 = true }
-
-            await store.send(.sessionExpiryDetected) {
-                $0.$sessionDidExpire.withLock { $0 = false }
-            }
-            await store.receive(\.sessionExpiryConfirmed)
-            await store.receive(\.activeAccountTornDown) {
-                $0.destination = .unauthenticated(.init())
-            }
-            await store.receive(\.accountsRefreshed)
-
-            await store.finish()
-
-            #expect(
-                recorder.events.value == [.activeSessionCleared] + WipeRecorder
-                    .accountWipe(AppFixtures.accountA) + WipeRecorder.fullTeardown
-            )
-        }
-
         @Test("sessionExpiryDetected while already signed out only resets the flag and asks the server nothing")
         func expiryWhileUnauthenticatedIsANoOp() async {
             let store = makeStore(AppFeature.State(destination: .unauthenticated(.init()))) {

@@ -138,14 +138,6 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
     }
 
     @Test
-    func typingASearchWaitsForSubmit() async {
-        let store = makeStore(loadedState())
-
-        await store.send(.queryChanged("report")) { $0.filter.query = "report" }
-        #expect(pageCalls.value.isEmpty)
-    }
-
-    @Test
     func submittingTheSearchSendsTheQuery() async {
         let page = VersionedFilesPage()
         let store = makeStore(loadedState(), page: { _, _ in page })

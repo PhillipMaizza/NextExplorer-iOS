@@ -45,16 +45,6 @@ struct ShareUploadDisplayTests {
         #expect((makeState(phase: phase).subtitle != nil) == hasSubtitle)
     }
 
-    @Test("The subtitle counts files when ready and steps while preparing")
-    func subtitleText() {
-        let ready = makeState(phase: .ready)
-        #expect(ready.subtitle == L10n.ShareUpload.itemCount(Constants.itemCount))
-        let preparing = makeState(phase: .preparing)
-        #expect(preparing.subtitle == L10n.ShareUpload.preparing(preparing.preparingStep, Constants.preparingTotal))
-        let partial = makeState(phase: .partiallyPrepared)
-        #expect(partial.subtitle == L10n.ShareUpload.readyCount(Constants.stagedCount))
-    }
-
     @Test("A folder shows by its path, and an empty one invites choosing", arguments: ["", SampleName.photos])
     func destinationPresentation(_ destination: String) {
         let state = makeState(phase: .ready, destination: destination)

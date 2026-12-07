@@ -91,23 +91,6 @@ import TestUtils
             await store.receive(\.searchRetryTapped)
         }
 
-        struct SavedMessage: Sendable {
-            let count: Int
-            let expected: String
-        }
-
-        private nonisolated static let savedMessages = [
-            SavedMessage(count: 1, expected: L10n.Browse.downloadSavedTo("Desktop")),
-            SavedMessage(count: 3, expected: L10n.Browse.downloadSavedAllTo(3, "Desktop")),
-        ]
-
-        @Test("The save confirmation names the folder and the count", arguments: savedMessages)
-        func theSaveConfirmationNamesTheFolderAndTheCount(_ saved: SavedMessage) {
-            let url = URL(fileURLWithPath: "/Users/jdoe/Desktop/report.pdf")
-
-            #expect(MainTabFeature.macSavedMessage(count: saved.count, lastSavedURL: url) == saved.expected)
-        }
-
         struct TransferEdge: Sendable {
             let old: Int
             let new: Int

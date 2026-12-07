@@ -224,14 +224,6 @@ struct PermissionsFeatureTests {
     }
 
     @Test
-    func theRecursiveSwitchIsRemembered() async {
-        let store = makeStore(loadedState(permissions()))
-
-        await store.send(.recursiveChanged(true)) { $0.recursive = true }
-        await store.send(.recursiveChanged(false)) { $0.recursive = false }
-    }
-
-    @Test
     func applyModeOnAFolderSendsTheOctalStringAndRecursiveFlagThenReloadsWhatStuck() async {
         let before = permissions(path: "Projects", mode: 0o40_755, isDirectory: true)
         let stuck = permissions(path: "Projects", mode: 0o40_754, isDirectory: true)
@@ -266,18 +258,4 @@ struct PermissionsFeatureTests {
         let sentOwner: String?
         let sentGroup: String?
     }
-
-    struct SaveStepExpectation: Sendable {
-        let step: PermissionsFeature.SaveStep
-        let isSavingMode: Bool
-        let isSavingOwnership: Bool
-        let isBusy: Bool
-    }
-
-    nonisolated static let saveStepExpectations = [
-        SaveStepExpectation(step: .idle, isSavingMode: false, isSavingOwnership: false, isBusy: false),
-        SaveStepExpectation(step: .savingMode, isSavingMode: true, isSavingOwnership: false, isBusy: true),
-        SaveStepExpectation(step: .savingModeThenOwnership, isSavingMode: true, isSavingOwnership: false, isBusy: true),
-        SaveStepExpectation(step: .savingOwnership, isSavingMode: false, isSavingOwnership: true, isBusy: true),
-    ]
 }

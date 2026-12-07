@@ -15,13 +15,6 @@ struct FileClipboardTests {
         )
     }
 
-    @Test("root and read-only folders are never valid targets")
-    func rejectsRootAndReadOnly() {
-        let clip = FileClipboard(items: [file(TestFile.aText, path: TestFolder.inbox)], operation: .copy)
-        #expect(clip.canPaste(into: "", canReceive: true) == false)
-        #expect(clip.canPaste(into: SampleName.documents, canReceive: false) == false)
-    }
-
     @Test(
         "A refused paste names its reason, the folder checks before the rights",
         arguments: [

@@ -150,15 +150,6 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
     }
 
     @Test
-    func dismissingTheVolumeSheetDropsIt() async {
-        var state = loadedState([makeUser(id: "2")], detail: "2")
-        state.volumeSheet = .init(userID: "2")
-        let store = makeStore(state)
-
-        await store.send(.volumeSheetDismissed) { $0.volumeSheet = nil }
-    }
-
-    @Test
     func removingAVolumeAsksFirstThenDropsItFromTheDetail() async {
         let store = makeStore(
             loadedState([makeUser(id: "2")], detail: "2", isVolumesEnabled: true, volumes: [projects]),

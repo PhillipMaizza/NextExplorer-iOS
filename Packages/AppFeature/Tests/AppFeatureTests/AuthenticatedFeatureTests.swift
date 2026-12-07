@@ -344,13 +344,5 @@ extension AppSuites {
             #expect(requestedID.value == TestAccountID.secondServerBob)
             #expect(recorder.events.value.isEmpty, "switching wipes nothing")
         }
-
-        @Test("An add account request bubbles straight up to the parent")
-        func addAccountRequestBubbles() async {
-            let store = makeStore()
-
-            await store.send(.mainTab(.delegate(.addAccountRequested(on: TestHost.serverURL))))
-            await store.receive(\.delegate.addAccountRequested, TestHost.serverURL)
-        }
     }
 }

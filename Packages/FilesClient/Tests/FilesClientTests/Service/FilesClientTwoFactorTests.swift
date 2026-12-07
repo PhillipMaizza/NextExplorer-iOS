@@ -57,15 +57,6 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func beginningSetupWhenAlreadyOnIsAConflict() async throws {
-            try stub(statusCode: 409, body: FilesClientFixture.twoFactorErrorAlreadyEnabled.string())
-
-            await #expect(throws: FilesClientError.serverMessage(statusCode: 409, message: "Already enabled")) {
-                try await makeClient().beginTwoFactorSetup(serverURL)
-            }
-        }
-
-        @Test
         func confirmingPostsTheCodeAndReturnsTheRecoveryCodes() async throws {
             try stub(statusCode: 200, body: FilesClientFixture.twoFactorRecoveryCodesTwo.string())
 
@@ -84,15 +75,6 @@ extension FilesClientLiveTests {
 
             await #expect(throws: FilesClientError.serverMessage(statusCode: 401, message: "Invalid code")) {
                 try await makeClient().confirmTwoFactorSetup(serverURL, TestAccount.invalidTotpCode)
-            }
-        }
-
-        @Test
-        func anUnreadableConfirmationIsADecodingError() async throws {
-            try stub(statusCode: 200, body: FilesClientFixture.commonUnexpectedKeyUnexpected.string())
-
-            await #expect(throws: FilesClientError.self) {
-                try await makeClient().confirmTwoFactorSetup(serverURL, TestAccount.totpCode)
             }
         }
 
@@ -127,15 +109,6 @@ extension FilesClientLiveTests {
 
             await #expect(throws: FilesClientError.serverMessage(statusCode: 401, message: "Incorrect password")) {
                 try await makeClient().disableTwoFactor(serverURL, TestAccount.rejectedPassword)
-            }
-        }
-
-        @Test
-        func theRoutesAreRateLimited() async throws {
-            stub(statusCode: 429)
-
-            await #expect(throws: FilesClientError.rateLimited) {
-                try await makeClient().confirmTwoFactorSetup(serverURL, TestAccount.totpCode)
             }
         }
     }

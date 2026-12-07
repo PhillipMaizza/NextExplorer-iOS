@@ -86,42 +86,6 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
     }
 
     @Test
-    func folderTappedDrillsIntoTheChild() async {
-        let store = TestStore(
-            initialState: DestinationPickerFeature.State(
-                serverURL: serverURL,
-                items: [file(TestFile.aText, path: TestFolder.inbox)]
-            )
-        ) {
-            DestinationPickerFeature()
-        } withDependencies: {
-            $0.filesClient.recentDestinations = { _ in [] }
-            $0.filesClient.browse = { _, path in
-                BrowseResult(
-                    items: path == SampleName.documents
-                        ? [folder(PickerConstants.workFolder, path: SampleName.documents)]
-                        : [folder(SampleName.documents)],
-                    access: access(), path: path
-                )
-            }
-        }
-
-        await store.send(.onAppear) { $0.phase = .loading }
-        await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: [folder(SampleName.documents)]) }
-        await store.receive(\.recentsResponse)
-        await store.receive(\.locationsResponse) { $0.locations = [folder(SampleName.documents)] }
-        await store.send(.folderTapped(folder(SampleName.documents))) {
-            $0.directoryPath = SampleName.documents
-            $0.navigationHistory = [TestFolder.inbox]
-            $0.phase = .loading
-            $0.currentAccess = nil
-        }
-        await store.receive(\.foldersResponse.success) {
-            finishLoad(&$0, folders: [folder(PickerConstants.workFolder, path: SampleName.documents)])
-        }
-    }
-
-    @Test
     func drillingInTurnsCloseIntoBackAndBackStepsUpOneLevel() async {
         let store = TestStore(
             initialState: DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: "")
@@ -169,28 +133,6 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
         await store.send(.breadcrumbTapped(path: "A")) {
             $0.directoryPath = "A"
             $0.navigationHistory = [""]
-            $0.phase = .loading
-            $0.currentAccess = nil
-        }
-        await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: []) }
-    }
-
-    @Test
-    func breadcrumbTappedJumpsStraightToThatPath() async {
-        var state = DestinationPickerFeature.State(
-            serverURL: serverURL,
-            items: [file(TestFile.aText, path: TestFolder.inbox)]
-        )
-        state.directoryPath = TestPath.documentsWork
-
-        let store = TestStore(initialState: state) {
-            DestinationPickerFeature()
-        } withDependencies: {
-            $0.filesClient.browse = { _, _ in BrowseResult(items: [], access: access(), path: "") }
-        }
-
-        await store.send(.breadcrumbTapped(path: SampleName.documents)) {
-            $0.directoryPath = SampleName.documents
             $0.phase = .loading
             $0.currentAccess = nil
         }

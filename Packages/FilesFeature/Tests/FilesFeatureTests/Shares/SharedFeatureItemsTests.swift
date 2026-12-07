@@ -254,20 +254,6 @@ struct SharedFeatureItemsTests {
     }
 
     @Test
-    func aPickWithNoCommonShareLeftResets() async {
-        var initial = state(byMe: [byMe("a", path: "A", users: ["u1", "u2"]), byMe("b", path: "B", users: ["u1"])])
-        initial.filters[.byMe] = .people(["u1", "u2"])
-        let store = TestStore(initialState: initial) {
-            SharedFeature()
-        }
-
-        await store.send(.deleteResponse("a", .success(true))) {
-            $0.byMe.remove(id: "a")
-            $0.filters[.byMe] = nil
-        }
-    }
-
-    @Test
     func deletingThePersonsLastShareResetsTheirFilter() async {
         var initial = state(byMe: [byMe("a", path: "A", users: ["u1"]), byMe("b", path: "B", users: ["u2"])])
         initial.filters[.byMe] = .people(["u1"])

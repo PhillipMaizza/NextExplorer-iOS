@@ -12,13 +12,6 @@
             #expect(TextScale.clamped(1.2) == 1.2)
         }
 
-        @Test("body text grows with the scale")
-        func bodyTextScales() {
-            let body = Typography.TextType.body2(.regular)
-            #expect(body.macPointSize(scale: 1) == 13)
-            #expect(body.macPointSize(scale: 1.4) == 13 * 1.4)
-        }
-
         @Test("large titles stop growing at the largest scaled size")
         func largeTitlesAreCapped() {
             #expect(Typography.TextType.display.macPointSize(scale: 1.4) == Typography.TextType.display

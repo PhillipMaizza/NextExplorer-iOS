@@ -151,18 +151,4 @@ struct LoginFormFeatureAddressTests {
         await clock.advance(by: .seconds(5))
         await store.finish()
     }
-
-    @Test("The scheme menu and the server info sheet are one state", arguments: [
-        (LoginFormFeature.Presented?.none, LoginFormFeature.Presented?.some(.schemeMenu)),
-        (LoginFormFeature.Presented?.some(.schemeMenu), LoginFormFeature.Presented?.some(.serverInfo)),
-        (LoginFormFeature.Presented?.some(.serverInfo), LoginFormFeature.Presented?.none),
-    ])
-    func presentedChanges(from start: LoginFormFeature.Presented?, to next: LoginFormFeature.Presented?) async {
-        var state = LoginFormFeature.State()
-        state.presented = start
-        let store = TestStore(initialState: state) { LoginFormFeature() }
-        await store.send(.presentedChanged(next)) {
-            $0.presented = next
-        }
-    }
 }

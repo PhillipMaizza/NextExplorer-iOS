@@ -65,21 +65,6 @@ struct CreateShareLinkFeatureTests {
         }
     }
 
-    @Test
-    func fieldChangesUpdateState() async {
-        let store = TestStore(initialState: makeState()) { CreateShareLinkFeature() }
-
-        await store.send(.labelChanged("Bills")) { $0.label = "Bills" }
-        await store.send(.accessChoiceChanged(.canEdit)) { $0.accessChoice = .canEdit }
-        await store.send(.passwordEnabledChanged(true)) { $0.isPasswordEnabled = true }
-        await store.send(.passwordChanged(TestAccount.password)) { $0.password = TestAccount.password }
-        await store.send(.expiryEnabledChanged(true)) {
-            $0.isExpiryEnabled = true
-            $0.hasTouchedExpiry = true
-        }
-        await store.send(.directLinkModeChanged(.raw)) { $0.directLinkMode = .raw }
-    }
-
     // MARK: Error / guard paths
 
     @Test

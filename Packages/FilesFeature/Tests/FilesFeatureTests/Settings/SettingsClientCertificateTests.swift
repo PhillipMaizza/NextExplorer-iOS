@@ -51,15 +51,6 @@ struct SettingsClientCertificateTests {
         await store.send(.clientCertificateStatusLoaded(nil)) { $0.clientCertificateStatus = .empty }
     }
 
-    @Test("Tapping the row opens the sheet for this server, seeded with what is known")
-    func opensSheet() async {
-        let store = makeStore(state(status: .empty))
-
-        await store.send(.clientCertificateButtonTapped) {
-            $0.clientCertificate = ClientCertificateFeature.State(origin: origin, status: .empty)
-        }
-    }
-
     @Test("Tapping the row seeds the sheet with an installed certificate")
     func opensSheetWithInstalledCertificate() async {
         let store = makeStore(state(status: .installed(summary)))

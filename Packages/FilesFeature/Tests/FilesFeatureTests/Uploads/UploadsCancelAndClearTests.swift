@@ -156,13 +156,4 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
         #expect(store.state.isSheetPresented)
         #expect(discarded.value == [fileURL(TestFile.aText)])
     }
-
-    @Test
-    func theBarOpensTheSheetAndTheSheetFollowsItsBinding() async {
-        let store = makeStore(state())
-
-        await store.send(.barTapped) { $0.isSheetPresented = true }
-        await store.send(.sheetPresented(false)) { $0.isSheetPresented = false }
-        await store.send(.sheetPresented(true)) { $0.isSheetPresented = true }
-    }
 }

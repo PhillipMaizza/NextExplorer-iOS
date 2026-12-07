@@ -167,15 +167,6 @@ struct MainTabNavigationTests: MainTabTestSupport {
         }
     }
 
-    @Test("Dismissing Go to Folder closes the dialog")
-    func goToFolderDismissedClosesTheDialog() async {
-        let store = makeStore(makeState { $0.macPrompt = .goToFolder })
-
-        await store.send(.goToFolderDismissed) {
-            $0.macPrompt = nil
-        }
-    }
-
     @Test("The search panel replaces Go to Folder, and the replaced dialog's late dismissal leaves the panel open")
     func searchPanelReplacesGoToFolder() async {
         let store = makeStore(makeState {

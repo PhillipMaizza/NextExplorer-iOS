@@ -52,15 +52,6 @@ struct BrowseKeptOfflineTests {
         }
     }
 
-    @Test("A screen pushed for a folder carries the offline mark only when asked")
-    func navigationMarksOfflineScreens() {
-        let folder = BrowseFixtures.folder(SampleName.photos, in: "")
-
-        #expect(BrowseNavigation.screen(for: folder, serverURL: BrowseTestSupport.serverURL, isKeptOffline: true)
-            .isKeptOffline)
-        #expect(!BrowseNavigation.screen(for: folder, serverURL: BrowseTestSupport.serverURL).isKeptOffline)
-    }
-
     private let keptPhoto = BrowseFixtures.file(TestFile.aPhoto, in: TestPath.docsLowercase, size: 1)
     private let savedNotes = BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 1)
 

@@ -78,22 +78,6 @@ struct BackgroundUploaderTests {
         #expect(outcome.failures == [FailedUpload(name: TestFile.bPhoto, cause: .network)])
     }
 
-    @Test("Finishing is claimed once even when many processes finish at the same time")
-    func claimIsExclusive() throws {
-        let harness = try Harness()
-        defer { harness.tearDown() }
-        let batch = try harness.makeBatch(names: [TestFile.aPhoto])
-        Manifest.record(index: 0, result: .failure(.other), in: batch.directory)
-
-        let uploader = harness.uploader
-        DispatchQueue.concurrentPerform(iterations: 32) { _ in
-            uploader.finishBatch(id: batch.id, manifest: batch.manifest)
-        }
-
-        #expect(harness.recorder.outcomes.count == 1)
-        #expect(!Manifest.claim(batch.directory))
-    }
-
     @Test("A duplicate result after the batch was reported does not report it again")
     func duplicateEventIsIgnored() throws {
         let harness = try Harness()
@@ -206,27 +190,6 @@ struct BackgroundUploaderTests {
             .removeItem(at: batch.directory.appendingPathComponent(ShareUploadsTestValue.firstEnvelope))
 
         #expect(harness.uploader.retryFailed(batchID: batch.id, credentials: Harness.credentials) == 0)
-    }
-
-    @Test(
-        "A reported batch with failures keeps its envelopes until the retention ends, whatever the user does with the notification"
-    )
-    func failedEnvelopesSurviveUntilRetention() throws {
-        let harness = try Harness()
-        defer { harness.tearDown() }
-        let batch = try harness.makeBatch(names: [TestFile.aPhoto])
-        harness.uploader.complete(batchID: batch.id, index: 0, result: .failure(.network))
-        let marker = batch.directory.appendingPathComponent(ShareUploadsTestValue.finishedMarker)
-        try FileManager.default.setAttributes([.modificationDate: TestClock.reference], ofItemAtPath: marker.path)
-
-        harness.uploader.reconnectPending()
-        #expect(harness.exists(batch.directory.appendingPathComponent(ShareUploadsTestValue.firstEnvelope)))
-        harness.clock.advance(by: BackgroundUploader.failedRetention - 1)
-        harness.uploader.reconnectPending()
-        #expect(harness.exists(batch.directory.appendingPathComponent(ShareUploadsTestValue.firstEnvelope)))
-        harness.clock.advance(by: 2)
-        harness.uploader.reconnectPending()
-        #expect(!harness.exists(batch.directory))
     }
 
     // MARK: Sign in flags

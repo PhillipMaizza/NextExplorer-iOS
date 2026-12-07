@@ -118,11 +118,6 @@ struct TrashSettingsMaintenanceTests: TrashSettingsTestSupport {
         #expect(maintenanceCalls.value == 0)
     }
 
-    struct JournalCase: Sendable {
-        let kind: String
-        let text: String
-    }
-
     @Test("The subtitle's last maintenance is the newest pass by time, whatever its format")
     func latestMaintenanceComparesTimesNotText() {
         let wholeSecond = TrashZone(

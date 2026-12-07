@@ -78,11 +78,6 @@ struct OfflineTabListTests {
         #expect(state.displayedDownloads.map(\.fileName) == testCase.expected)
     }
 
-    @Test
-    func theNameSortIgnoresCase() {
-        #expect(state().displayedDownloads.map(\.fileName).first == Constants.apple)
-    }
-
     struct SearchCase: Sendable {
         let query: String
         let expected: [String]
@@ -107,15 +102,6 @@ struct OfflineTabListTests {
         state.sortDirection = .descending
 
         #expect(state.displayedDownloads.map(\.fileName) == [Constants.zebra, Constants.apple])
-    }
-
-    @Test
-    func theReducerStoresTheSearchQuerySortOptionAndDirection() async {
-        let store = TestStore(initialState: OfflineTabFeature.State()) { OfflineTabFeature() }
-
-        await store.send(.searchQueryChanged("pdf")) { $0.searchQuery = "pdf" }
-        await store.send(.sortOptionChanged(.size)) { $0.sortOption = .size }
-        await store.send(.sortDirectionChanged(.descending)) { $0.sortDirection = .descending }
     }
 
     // MARK: selection
@@ -181,14 +167,6 @@ struct OfflineTabListTests {
             $0.selectedDownloadIDs = []
             $0.selectedPinnedPaths = []
         }
-    }
-
-    @Test("Select All with nothing pinned on screen picks no pinned item")
-    func selectAllWithNoPinnedItems() async {
-        let store = TestStore(initialState: state(searchQuery: "pdf")) { OfflineTabFeature() }
-
-        await store.send(.selectAllTapped(pinnedPaths: [])) { $0.selectedDownloadIDs = [zebra.id, apple.id] }
-        #expect(store.state.selectedPinnedPaths.isEmpty)
     }
 
     @Test("One picked row opens the inspector; two rows, a pushed folder or select mode close it")

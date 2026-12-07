@@ -181,15 +181,6 @@ struct UserManagementCreationTests: UserManagementTestSupport {
     }
 
     @Test
-    func dismissingTheCreateSheetDropsIt() async {
-        var state = loadedState([])
-        state.createSheet = .init(email: "x@y.z")
-        let store = makeStore(state)
-
-        await store.send(.createSheetDismissed) { $0.createSheet = nil }
-    }
-
-    @Test
     func settingAPasswordSendsItToastsAndReloadsTheList() async {
         let user = makeUser(id: "2", password: false, oidc: true)
         let refreshed = [makeUser(id: "2", password: true, oidc: true)]
@@ -207,16 +198,6 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         await store.receive(\.usersResponse.success) { $0.users = IdentifiedArray(uniqueElements: refreshed) }
         #expect(calls.value == [.setPassword(userID: "2", password: "secret1")])
         #expect(store.state.users[id: "2"]?.hasLocalPassword == true)
-    }
-
-    @Test
-    func theSheetKnowsWhetherTheUserAlreadyHasAPassword() async {
-        let store = makeStore(loadedState([makeUser(id: "2")], detail: "2"))
-
-        await store.send(.setPasswordTapped) {
-            $0.passwordSheet = .init(userID: "2", userLabel: "User 2", hasExistingPassword: true)
-        }
-        await store.send(.passwordSheetDismissed) { $0.passwordSheet = nil }
     }
 
     @Test

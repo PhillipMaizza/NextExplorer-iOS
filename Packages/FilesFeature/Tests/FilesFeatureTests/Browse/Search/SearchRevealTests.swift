@@ -30,8 +30,8 @@ struct SearchRevealTests {
         }
     }
 
-    @Test("Revealing the same item again scrolls again, the first scroll cleared")
-    func revealingTheSameItemTwiceScrollsAgain() async {
+    @Test("Showing the revealed row selects it, and the scroll target clears once scrolled")
+    func revealShownSelectsAndTheScrollTargetClears() async {
         var state = BrowseFixtures.loadedState(items: [folder])
         state.reveal = .select(folder.id)
         let store = BrowseFixtures.store(state)

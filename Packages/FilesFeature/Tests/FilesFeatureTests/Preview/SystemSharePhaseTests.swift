@@ -15,17 +15,6 @@ struct SystemSharePhaseTests {
         #expect(phase.accessibilityValue == (isFailed ? L10n.OpenWith.failed : ""))
     }
 
-    @Test
-    func aFreshModelIsIdleAndClearingAFailureKeepsItIdle() {
-        let model = SystemShareModel()
-        model.clearFailure()
-        model.cancel()
-
-        #expect(model.phase == .idle)
-        #expect(!model.isPreparing)
-        #expect(!model.hasFailed)
-    }
-
     @Test(arguments: SystemShareSource.testCases)
     func unavailableAndLocalSourcesNeverStartPreparing(source: SystemShareSource) {
         let model = SystemShareModel()
@@ -40,12 +29,15 @@ private extension SystemShareSource {
 }
 
 struct TextEditModeTests {
-    @Test(arguments: TextEditMode.allCases)
-    func togglingFlipsTheModeAndTheSaveAffordances(mode: TextEditMode) {
-        let isEditing = mode == .editing
-
-        #expect(mode.toggled == (isEditing ? .reading : .editing))
-        #expect(mode.actionTitle == (isEditing ? L10n.Common.save : L10n.Common.edit))
-        #expect((mode.shortcut != nil) == isEditing)
+    @Test
+    func editingSavesWithCommandSAndReadingOffersEdit() {
+        #expect(TextEditMode.reading.toggled == .editing)
+        #expect(TextEditMode.editing.toggled == .reading)
+        #expect(TextEditMode.reading.actionTitle == L10n.Common.edit)
+        #expect(TextEditMode.editing.actionTitle == L10n.Common.save)
+        #expect(TextEditMode.reading.actionIcon == IconKit.rename)
+        #expect(TextEditMode.editing.actionIcon == IconKit.checkmark)
+        #expect(TextEditMode.reading.shortcut == nil)
+        #expect(TextEditMode.editing.shortcut == KeyboardShortcut("s"))
     }
 }

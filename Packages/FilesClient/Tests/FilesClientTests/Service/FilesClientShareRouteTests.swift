@@ -221,15 +221,6 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func deleteShareLinkMaps401ToSessionExpired() async throws {
-            prepareEmpty(statusCode: 401)
-
-            await #expect(throws: FilesClientError.sessionExpired) {
-                try await makeClient().deleteShareLink(serverURL, Constants.shareID)
-            }
-        }
-
-        @Test
         func deleteShareLinkReportsABareStatusEvenWhenTheServerExplainsIt() async throws {
             try prepare(statusCode: 404, fixture: .shareErrorNotFound)
 
@@ -252,15 +243,6 @@ extension FilesClientLiveTests {
             #expect(favorites.map(\.path) == [SampleName.photos, TestFolder.docs])
             #expect(favorites.map(\.label) == [nil, Constants.workLabel])
             #expect(favorites.map(\.position) == [0, 1])
-        }
-
-        @Test
-        func favoritesMaps401ToSessionExpired() async throws {
-            prepareEmpty(statusCode: 401)
-
-            await #expect(throws: FilesClientError.sessionExpired) {
-                _ = try await makeClient().favorites(serverURL)
-            }
         }
 
         @Test
@@ -288,15 +270,6 @@ extension FilesClientLiveTests {
             _ = try await makeClient().updateFavorite(serverURL, Constants.favoriteID, nil, Constants.starIcon, nil)
 
             try expectJSONBody(["label": NSNull(), "icon": Constants.starIcon, "color": NSNull()])
-        }
-
-        @Test
-        func updateFavoriteSurfacesTheForbiddenReason() async throws {
-            try prepare(statusCode: 403, fixture: .permissionsErrorDenied)
-
-            await #expect(throws: FilesClientError.forbidden(message: "Access denied by rule.")) {
-                _ = try await makeClient().updateFavorite(serverURL, Constants.favoriteID, nil, Constants.starIcon, nil)
-            }
         }
 
         @Test

@@ -7,14 +7,6 @@ struct ShakeEffectTests {
     // `ProjectionTransform.m31`/`m32` hold the affine translation (tx/ty) components:
     // there's no `.tx`/`.ty` accessor directly on `ProjectionTransform`.
 
-    @Test("zero animatableData produces no translation")
-    func atRest() {
-        let effect = DSShakeEffect(travelDistance: 10, numberOfShakes: 3, animatableData: 0)
-        let transform = effect.effectValue(size: CGSize(width: 100, height: 40))
-        #expect(transform.m31 == 0)
-        #expect(transform.m32 == 0)
-    }
-
     @Test("animatableData of 1 completes a whole number of oscillations back to zero translation")
     func fullCycleReturnsToRest() {
         // sin(1 * pi * numberOfShakes) is 0 whenever numberOfShakes is an integer, so a

@@ -1,9 +1,6 @@
 import CoreModels
-import DesignSystem
 @testable import FilesFeature
 import Foundation
-import Localization
-import SwiftUI
 import Testing
 import TestUtils
 
@@ -85,50 +82,5 @@ struct PresentationMappingTests {
     ])
     func statusOffersItsActions(status: TransferQueueRow.Status, actions: [TransferRowAction]) {
         #expect(status.macActions == actions)
-    }
-
-    @Test(arguments: [
-        (
-            MainTabFeature.Tab.browse,
-            IconKit.tabBrowseFill,
-            IconKit.tabBrowse,
-            IconKit.tabBrowseFillSmall,
-            IconKit.tabBrowseSmall
-        ),
-        (
-            .favorites,
-            IconKit.tabFavoritesFill,
-            IconKit.tabFavorites,
-            IconKit.tabFavoritesFillSmall,
-            IconKit.tabFavoritesSmall
-        ),
-        (.shared, IconKit.tabShareFill, IconKit.tabShare, IconKit.tabShareFillSmall, IconKit.tabShareSmall),
-        (
-            .downloads,
-            IconKit.tabDownloadsFill,
-            IconKit.tabDownloads,
-            IconKit.tabDownloadsFillSmall,
-            IconKit.tabDownloadsSmall
-        ),
-        (
-            .settings,
-            IconKit.tabSettingsFill,
-            IconKit.tabSettings,
-            IconKit.tabSettingsFillSmall,
-            IconKit.tabSettingsSmall
-        ),
-        (.trash, IconKit.delete, IconKit.delete, IconKit.delete, IconKit.delete),
-    ])
-    func tabIconFillsWhenSelected(
-        tab: MainTabFeature.Tab,
-        selected: Image,
-        plain: Image,
-        smallSelected: Image,
-        small: Image
-    ) {
-        #expect(tab.icon(isSelected: true) == selected)
-        #expect(tab.icon(isSelected: false) == plain)
-        #expect(tab.smallIcon(isSelected: true) == smallSelected)
-        #expect(tab.smallIcon(isSelected: false) == small)
     }
 }

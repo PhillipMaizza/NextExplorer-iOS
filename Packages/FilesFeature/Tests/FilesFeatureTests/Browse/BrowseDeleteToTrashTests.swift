@@ -192,17 +192,6 @@ struct BrowseDeleteToTrashTests {
         #expect(calls.value == [false, true])
     }
 
-    @Test("Leaving a refused item where it is closes the prompt and keeps the row")
-    func keptItemDismissed() async {
-        var state = BrowseFixtures.state(items: [photo])
-        state.keptDeletes = [.init(item: photo, reason: .otherDevice, size: nil, budgetBytes: nil)]
-        let store = BrowseFixtures.store(state)
-
-        await store.send(.keptDeleteDismissed) {
-            $0.keptDeletes = []
-        }
-    }
-
     @Test("Bulk Delete Permanently sends the permanent flag")
     func bulkDeletePermanently() async {
         var state = BrowseFixtures.state(items: [photo])

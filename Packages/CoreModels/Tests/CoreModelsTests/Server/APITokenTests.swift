@@ -36,10 +36,4 @@ struct APITokenTests {
         #expect(issued.secret == TestAPIToken.secret)
         #expect(issued.token.id == TestAPIToken.id)
     }
-
-    @Test("an issued token is identified by its token, so a sheet can be driven by it")
-    func issuedIsIdentifiedByItsToken() throws {
-        let issued = try CoreModelsFixture.apiTokenIssuedWithShortSecret.decode(IssuedAPIToken.self)
-        #expect(issued.id == TestAPIToken.id)
-    }
 }

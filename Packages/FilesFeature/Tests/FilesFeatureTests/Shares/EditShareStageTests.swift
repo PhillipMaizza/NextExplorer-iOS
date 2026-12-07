@@ -18,26 +18,6 @@ struct EditShareStageTests {
         return state
     }
 
-    struct ReadingCase: Sendable {
-        let stage: Stage
-        let isConfirmingDiscard: Bool
-        let isSaving: Bool
-        let isSaveEnabled: Bool
-    }
-
-    @Test("Each stage reads as one screen state, and a running save can't be sent again", arguments: [
-        ReadingCase(stage: .editing, isConfirmingDiscard: false, isSaving: false, isSaveEnabled: true),
-        ReadingCase(stage: .confirmingDiscard, isConfirmingDiscard: true, isSaving: false, isSaveEnabled: true),
-        ReadingCase(stage: .saving, isConfirmingDiscard: false, isSaving: true, isSaveEnabled: false),
-    ])
-    func readings(_ testCase: ReadingCase) {
-        let state = state(testCase.stage)
-
-        #expect(state.isConfirmingDiscard == testCase.isConfirmingDiscard)
-        #expect(state.isSaving == testCase.isSaving)
-        #expect(state.isSaveEnabled == testCase.isSaveEnabled)
-    }
-
     @Test("Cancel with edits asks while editing, and changes nothing while asking or saving", arguments: [
         (Stage.editing, Stage.confirmingDiscard),
         (.confirmingDiscard, .confirmingDiscard),

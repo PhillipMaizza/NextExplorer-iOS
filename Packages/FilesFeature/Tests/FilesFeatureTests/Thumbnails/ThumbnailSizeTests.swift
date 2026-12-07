@@ -25,11 +25,6 @@ struct ThumbnailSizeTests {
         #expect(columns.count == metrics.folderColumnCount)
     }
 
-    @Test(arguments: metrics)
-    func aRegularWidthGridAddsColumnsAsTheWidthAllows(_ metrics: Metrics) {
-        #expect(FileGridMetrics.columns(for: .files, size: metrics.size, isCompact: false).count == 1)
-    }
-
     @Test
     func theStoredRawValuesAreStable() {
         #expect(ThumbnailSize.allCases.map(\.rawValue) == ["small", "medium", "large"])

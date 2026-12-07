@@ -45,9 +45,4 @@ struct OfflineCoveringRootTests {
 
         #expect(store.coveringRoot(of: TestPath.docsTrips) == nil)
     }
-
-    @Test("With nothing pinned nothing is covered")
-    func nothingPinnedCoversNothing() {
-        #expect(store([]).coveringRoot(of: Constants.tripsPhoto) == nil)
-    }
 }

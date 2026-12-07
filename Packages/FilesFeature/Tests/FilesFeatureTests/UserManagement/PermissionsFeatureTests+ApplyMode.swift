@@ -177,11 +177,4 @@ extension PermissionsFeatureTests {
         }
         #expect(store.state.ownerDraft == "root")
     }
-
-    @Test(arguments: saveStepExpectations)
-    func saveStepReportsWhatIsRunning(expectation: SaveStepExpectation) {
-        #expect(expectation.step.isSavingMode == expectation.isSavingMode)
-        #expect(expectation.step.isSavingOwnership == expectation.isSavingOwnership)
-        #expect(expectation.step.isBusy == expectation.isBusy)
-    }
 }

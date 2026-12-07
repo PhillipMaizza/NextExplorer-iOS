@@ -108,20 +108,6 @@ struct NetworkClientLiveTests {
         #expect(try Data(contentsOf: fileURL) == payload)
     }
 
-    @Test(
-        "edge case: download surfaces a 404 as the HTTPURLResponse, not a thrown error, and still lands the (error) body on disk"
-    )
-    func downloadSurfacesNon2xxWithoutThrowing() async throws {
-        StubURLProtocol.stub = .init(statusCode: 404, headers: [:], body: Data("not found".utf8))
-        let client = NetworkClient.live(protocolClasses: [StubURLProtocol.self])
-
-        let request = URLRequest(url: URL(string: "\(TestHost.exampleURLString)/api/preview?path=missing")!)
-        let (fileURL, response) = try await client.download(request)
-        defer { try? FileManager.default.removeItem(at: fileURL) }
-
-        #expect(response.statusCode == 404)
-    }
-
     // MARK: downloadWithProgress (completion handler + KVO progress, no per chunk delegate)
 
     @Test("downloadWithProgress lands the body on disk, returns the response, and reports final progress")

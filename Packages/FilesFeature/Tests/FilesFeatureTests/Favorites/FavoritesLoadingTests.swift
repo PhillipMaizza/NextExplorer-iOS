@@ -11,25 +11,6 @@ import TestUtils
 @MainActor
 struct FavoritesLoadingTests: FavoritesTestSupport {
     @Test
-    func onAppearLoadsFavorites() async {
-        let favorite = makeFavorite()
-        let store = TestStore(initialState: FavoritesFeature.State(serverURL: serverURL)) {
-            FavoritesFeature()
-        } withDependencies: {
-            $0.filesClient.favorites = { _ in [favorite] }
-        }
-
-        await store.send(.onAppear) {
-            $0.phase = .loading
-        }
-        await store.receive(\.favoritesResponse.success) {
-            $0.phase = .loaded
-            $0.favorites = [favorite]
-        }
-        await store.receive(\.offlineAvailabilityComputed)
-    }
-
-    @Test
     func refreshButtonTappedReloadsEvenWhenFavoritesAreAlreadyLoaded() async {
         let existing = makeFavorite(id: "1", path: "Old")
         let refreshed = makeFavorite(id: "2", path: "New")

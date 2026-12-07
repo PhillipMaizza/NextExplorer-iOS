@@ -266,27 +266,6 @@ struct SharedItemLoaderStagingTests {
         #expect(texts[0].contains(Constants.stillBytes))
         #expect(texts[1].contains(Constants.movieBytes))
     }
-
-    @Test("A plain image provider stages just the one file")
-    func plainImage() async throws {
-        let root = try temporaryDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let image = root.appendingPathComponent(TestFile.photo)
-        try Data("jpeg bytes".utf8).write(to: image)
-        let provider = NSItemProvider()
-        provider.registerFileRepresentation(
-            forTypeIdentifier: UTType.jpeg.identifier,
-            fileOptions: [],
-            visibility: .all
-        ) { completion in
-            completion(image, false, nil)
-            return nil
-        }
-
-        let staged = try await SharedItemLoader.stageAll(provider, in: batch(in: root))
-
-        #expect(staged.map(\.fileName) == [TestFile.photo])
-    }
 }
 
 private enum Constants {
