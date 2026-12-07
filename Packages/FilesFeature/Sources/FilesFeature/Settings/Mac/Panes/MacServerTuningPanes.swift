@@ -264,7 +264,10 @@ struct RegularFolderSizeSettingsPane: View {
 #Preview("Search index") {
     let value = SearchIndexSettings(
         isEnabled: true,
-        excluded: ExcludedPaths(paths: [SampleName.backups, "tmp/cache"], environmentPaths: ["node_modules"])
+        excluded: ExcludedPaths(
+            paths: [SampleName.backups, SampleName.tmpCache],
+            environmentPaths: [SampleName.nodeModules]
+        )
     )
     var state = SearchIndexSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
     state.loaded = value
@@ -294,7 +297,7 @@ struct RegularFolderSizeSettingsPane: View {
 #Preview("Folder sizes") {
     let value = FolderSizeSettings(
         mode: .shallow,
-        excluded: ExcludedPaths(paths: [SampleName.backups], environmentPaths: ["node_modules"])
+        excluded: ExcludedPaths(paths: [SampleName.backups], environmentPaths: [SampleName.nodeModules])
     )
     var state = FolderSizeSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
     state.loaded = value

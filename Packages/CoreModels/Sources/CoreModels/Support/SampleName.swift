@@ -20,5 +20,7 @@ public enum SampleName {
     public static let quarterlyReport = UITestFixture.File.quarterlyReport.rawValue
     public static let savedToDocuments = "Saved to Documents"
     public static let rivendellCloud = "Rivendell Cloud"
+    public static let nodeModules = "node_modules"
+    public static let tmpCache = "tmp/cache"
     public static let wrongPassword = "That password is not right."
 }

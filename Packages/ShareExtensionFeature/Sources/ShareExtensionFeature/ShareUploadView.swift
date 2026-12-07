@@ -1,3 +1,4 @@
+import AuthClient
 import ComposableArchitecture
 import CoreModels
 import Dependencies
@@ -194,7 +195,7 @@ extension StoreOf<ShareUploadFeature> {
 private enum PreviewConstants {
     static let firstHost = SampleServer.filesHost
     static let secondHost = "home.example.org"
-    static let cookieName = "connect.sid"
+    static let cookieName = AuthClientConfiguration.CookieName.local
     static let cookieValue = "preview"
     static let cookiePath = "/"
 }

@@ -70,7 +70,7 @@ struct FolderSizeSettingsView: View {
 #Preview("On, with folders") {
     let value = FolderSizeSettings(
         mode: .shallow,
-        excluded: ExcludedPaths(paths: [SampleName.backups], environmentPaths: ["node_modules"])
+        excluded: ExcludedPaths(paths: [SampleName.backups], environmentPaths: [SampleName.nodeModules])
     )
     return NavigationStack {
         FolderSizeSettingsView(store: Store(initialState: {
