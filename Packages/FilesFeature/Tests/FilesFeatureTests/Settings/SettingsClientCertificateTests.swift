@@ -39,8 +39,26 @@ struct SettingsClientCertificateTests {
     // origin the reducer derives and by delivering its answer, not by running `onAppear` end to end.
 
     @Test
-    func theRowLooksTheCertificateUpForThisServersHostAndPort() {
-        #expect(ClientCertificateOrigin(url: serverURL) == origin)
+    func theRowLooksTheCertificateUpForThisServersHostAndPort() async {
+        let asked = LockIsolated<[ClientCertificateOrigin]>([])
+        let store = TestStore(initialState: state(status: .loading)) {
+            Reduce<SettingsFeature.State, SettingsFeature.Action> { state, action in
+                switch action {
+                case .onAppear: SettingsFeature().clientCertificateLookup(state)
+                default: SettingsFeature().reduce(into: &state, action: action)
+                }
+            }
+        } withDependencies: {
+            $0.clientCertificateClient.summary = { origin in
+                asked.withValue { $0.append(origin) }
+                return summary
+            }
+        }
+
+        await store.send(.onAppear)
+        await store.receive(\.clientCertificateStatusLoaded) { $0.clientCertificateStatus = .installed(summary) }
+
+        #expect(asked.value == [origin])
     }
 
     @Test("The row shows the installed certificate for this server, or None when there is none")

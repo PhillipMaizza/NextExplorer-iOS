@@ -49,6 +49,15 @@ extension SettingsFeature {
         }
     }
 
+    func clientCertificateLookup(_ state: State) -> Effect<Action> {
+        let clientCertificateClient = clientCertificateClient
+        let certificateOrigin = ClientCertificateOrigin(url: state.serverURL)
+        return .run { send in
+            guard let certificateOrigin else { return }
+            await send(.clientCertificateStatusLoaded(clientCertificateClient.summary(certificateOrigin)))
+        }
+    }
+
     func startupChecks(_ state: State) -> Effect<Action> {
         let localDownloadStore = localDownloadStore
         let previewCacheStore = previewCacheStore
@@ -73,14 +82,14 @@ extension SettingsFeature {
         let checkOfflineSize = Effect<Action>.run { send in
             await send(.offlineSizeResponse(offlineFileStore.totalSizeBytes()))
         }
-        let clientCertificateClient = clientCertificateClient
-        let certificateOrigin = ClientCertificateOrigin(url: state.serverURL)
-        let checkClientCertificate = Effect<Action>.run { send in
-            guard let certificateOrigin else { return }
-            await send(.clientCertificateStatusLoaded(clientCertificateClient.summary(certificateOrigin)))
-        }
         let loadUploadDefaults = Effect<Action>.send(.uploadDefaults(.onAppear))
-        return .merge(checkDownloads, checkCacheSize, checkOfflineSize, checkClientCertificate, loadUploadDefaults)
+        return .merge(
+            checkDownloads,
+            checkCacheSize,
+            checkOfflineSize,
+            clientCertificateLookup(state),
+            loadUploadDefaults
+        )
     }
 
     func reduceOnAppear(_ state: inout State, _ action: Action) -> Effect<Action> {

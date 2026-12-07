@@ -40,4 +40,15 @@ struct SafeDestinationTests {
         let resolved = try #require(SafeDestination.within(base, ""))
         #expect(resolved.path == base.standardizedFileURL.path)
     }
+
+    @Test("a sibling folder that shares the base name as a prefix is rejected")
+    func siblingWithTheSamePrefixIsRejected() {
+        #expect(SafeDestination.within(base, "../\(base.lastPathComponent)-evil/x.txt") == nil)
+    }
+
+    @Test("an absolute path never resolves outside the base directory")
+    func absolutePathStaysInside() {
+        let resolved = SafeDestination.within(base, "/etc/passwd")
+        #expect(resolved == nil || resolved?.path.hasPrefix(base.standardizedFileURL.path + "/") == true)
+    }
 }
