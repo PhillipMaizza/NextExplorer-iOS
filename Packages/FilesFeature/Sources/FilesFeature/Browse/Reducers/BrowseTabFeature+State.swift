@@ -1,0 +1,45 @@
+import ComposableArchitecture
+import CoreModels
+import DesignSystem
+import FilesClient
+import Foundation
+import Localization
+
+extension BrowseTabFeature.State {
+    func isOpeningLaunchFolder(_ id: StackElementID) -> Bool {
+        pendingLaunchFolder != nil && path[id: id]?.directoryPath == pendingLaunchFolder
+    }
+
+    public var currentDirectoryPath: String {
+        visibleFolder.directoryPath
+    }
+
+    var canGoBackFromScreen: Bool {
+        trash != nil || canGoBack
+    }
+
+    var isInReceivedShare: Bool {
+        path.first.map { ReceivedShareSpace.shareRoot(of: $0.directoryPath) != nil } ?? false
+    }
+
+    var isAtReceivedShareRoot: Bool {
+        guard trash == nil, path.count == 1, let top = path.last else { return false }
+        return ReceivedShareSpace.shareRoot(of: top.directoryPath) == top.directoryPath
+    }
+
+    var visibleFolder: BrowseFeature.State {
+        path.last ?? root
+    }
+
+    var backDestinationPath: String {
+        path.ids.dropLast().last.flatMap { path[id: $0]?.directoryPath } ?? root.directoryPath
+    }
+
+    var visibleInspector: BrowseTabFeature.VisibleInspector {
+        BrowseTabFeature.VisibleInspector(
+            screenID: path.ids.last,
+            directoryPath: visibleFolder.directoryPath,
+            isOpen: visibleFolder.isInspectorOpen
+        )
+    }
+}
