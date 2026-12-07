@@ -1,22 +1,23 @@
 import Foundation
+import SampleData
 
 public enum TestHost {
-    public static let server = "files.example.com"
+    public static let server = SampleServer.filesHost
     public static let example = "example.com"
-    public static let exampleURLString = "https://example.com"
-    public static let serverURLString = "https://files.example.com"
+    public static let exampleURLString = SampleServer.exampleURL.absoluteString
+    public static let serverURLString = "https://\(server)"
     /// The default test server with an explicit port.
-    public static let serverWithPort = "files.example.com:8443"
+    public static let serverWithPort = "\(server):8443"
     public static let firstServer = "a.example.com"
     public static let firstServerURLString = "https://a.example.com"
     public static let secondServer = "b.example.com"
     public static let secondServerURLString = "https://b.example.com"
-    public static let nextExplorer = "nextexplorer.example.com"
-    public static let nextExplorerURLString = "https://nextexplorer.example.com"
+    public static let nextExplorer = SampleServer.host
+    public static let nextExplorerURLString = "https://\(nextExplorer)"
     /// A short host used where only the shape of the address matters.
     public static let shortHost = "a.com"
     /// A server address no test signs in to, for cross server checks.
-    public static let otherServerURLString = "https://other.example.com"
+    public static let otherServerURLString = "https://\(SampleServer.otherHost)"
 
     public static var serverURL: URL {
         httpsURL(server)

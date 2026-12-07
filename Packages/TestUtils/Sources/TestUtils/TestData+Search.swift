@@ -1,5 +1,3 @@
-import CoreModels
-
 /// Points in the 350 ms search debounce (`FilesClient.searchDebounce`), so a test proves the wait
 /// is exactly that long and that a keystroke inside it keeps or restarts it.
 public enum TestSearchTiming {

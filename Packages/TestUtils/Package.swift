@@ -8,6 +8,7 @@ let package = Package(
         .library(name: "TestUtils", targets: ["TestUtils"]),
     ],
     dependencies: [
+        .package(path: "../SampleData"),
         .package(url: "https://github.com/pointfreeco/swift-dependencies", from: "1.9.0"),
         .package(url: "https://github.com/pointfreeco/swift-sharing", from: "2.0.0"),
     ],
@@ -15,6 +16,7 @@ let package = Package(
         .target(
             name: "TestUtils",
             dependencies: [
+                "SampleData",
                 .product(name: "Dependencies", package: "swift-dependencies"),
                 .product(name: "Sharing", package: "swift-sharing"),
             ],
