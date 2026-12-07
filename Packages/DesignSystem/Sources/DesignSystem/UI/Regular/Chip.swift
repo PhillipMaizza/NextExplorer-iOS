@@ -149,20 +149,6 @@ public extension DSChip {
     }
 }
 
-public struct AdminMark: View {
-    public init() {}
-
-    public var body: some View {
-        IconKit.shield
-            .resizable()
-            .scaledToFit()
-            .macSquare(.iconXSmall)
-            .foregroundStyle(Color.macTagAmber)
-            .help(L10n.UserManagement.badgeAdmin)
-            .accessibilityLabel(L10n.UserManagement.badgeAdmin)
-    }
-}
-
 public struct IconChip: View {
     private typealias Size = DSChip.Size
     private let icon: Image
@@ -198,7 +184,6 @@ public struct IconChip: View {
         DSChip(text: L10n.ServerTools.notUsed, tone: .gray)
         DSChip(text: L10n.ServerTools.notUsed, tone: .amber, size: .small)
         DSChip.admin()
-        AdminMark()
         DSChip(text: L10n.UserManagement.badgeAdmin, tone: .amber)
         DSChip(text: L10n.Shared.anyoneWithLink, tone: .gray, icon: IconKit.web)
     }

@@ -4,7 +4,6 @@ public enum DSTableMetrics {
     public static let columnSpacing: CGFloat = .space12
     static let rowInset: CGFloat = .space12
     static let headerHeight: CGFloat = 30
-    static let sortGlyphSize: CGFloat = 9
     static let selectionOpacity: Double = .opacitySelection
     static let rowShape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
 }
@@ -57,37 +56,6 @@ public struct DSTableColumnTitle: View {
         Text(title)
             .type(.body3(.semibold))
             .foregroundStyle(Color.macChromeSecondary)
-    }
-}
-
-public struct DSTableSortHeader: View {
-    private let title: String
-    private let indicator: SortIndicator
-    private let action: () -> Void
-
-    public init(_ title: String, indicator: SortIndicator, action: @escaping () -> Void) {
-        self.title = title
-        self.indicator = indicator
-        self.action = action
-    }
-
-    public var body: some View {
-        Button(action: action) {
-            HStack(spacing: .space4) {
-                Text(title)
-                if let icon = indicator.icon {
-                    icon
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: DSTableMetrics.sortGlyphSize, height: DSTableMetrics.sortGlyphSize)
-                }
-            }
-            .type(.body3(.semibold))
-            .foregroundStyle(indicator.foreground)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(indicator.isSorted ? .isSelected : [])
     }
 }
 
@@ -206,7 +174,7 @@ public struct DSTableRowButton<Label: View>: View {
 #Preview("Table") {
     VStack(spacing: .zero) {
         DSTableHeader {
-            DSTableSortHeader("Name", indicator: .ascending) {}
+            DSTableColumnTitle("Name")
                 .frame(maxWidth: .infinity, alignment: .leading)
             DSTableColumnTitle("Email")
                 .frame(maxWidth: .infinity, alignment: .leading)
