@@ -7,10 +7,9 @@ import Foundation
 /// These are lightweight per device UI preferences only. Anything the server owns, or that
 /// must round trip through a reducer, belongs in TCA state, not here.
 public enum AppStorageKeys {
-    /// Whether the user has ever chosen a light/dark override; until then the app follows the system.
-    public static let appearanceOverrideSet = "hasSetAppearanceOverride"
-    /// The chosen override, meaningful only once `appearanceOverrideSet` is true.
-    public static let prefersDarkMode = "prefersDarkMode"
+    public static let appearanceMode = "appearanceMode"
+    public static let legacyAppearanceOverrideSet = "hasSetAppearanceOverride"
+    public static let legacyPrefersDarkMode = "prefersDarkMode"
 
     public static let dateDisplayFormat = "dateDisplayFormat"
     public static let includeTimeInDates = "includeTimeInDates"

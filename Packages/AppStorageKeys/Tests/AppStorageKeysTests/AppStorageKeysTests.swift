@@ -7,8 +7,9 @@ import Testing
 @Suite("AppStorageKeys")
 struct AppStorageKeysTests {
     @Test func keysMatchTheirPersistedStrings() {
-        #expect(AppStorageKeys.appearanceOverrideSet == "hasSetAppearanceOverride")
-        #expect(AppStorageKeys.prefersDarkMode == "prefersDarkMode")
+        #expect(AppStorageKeys.appearanceMode == "appearanceMode")
+        #expect(AppStorageKeys.legacyAppearanceOverrideSet == "hasSetAppearanceOverride")
+        #expect(AppStorageKeys.legacyPrefersDarkMode == "prefersDarkMode")
         #expect(AppStorageKeys.dateDisplayFormat == "dateDisplayFormat")
         #expect(AppStorageKeys.includeTimeInDates == "includeTimeInDates")
         #expect(AppStorageKeys.thumbnailSize == "thumbnailSize")
@@ -68,7 +69,7 @@ struct AppStorageKeysTests {
     ]
 
     private static let deviceLevelKeys = [
-        AppStorageKeys.appearanceOverrideSet, AppStorageKeys.prefersDarkMode, AppStorageKeys.hapticsEnabled,
+        AppStorageKeys.appearanceMode, AppStorageKeys.hapticsEnabled,
         AppStorageKeys.appLanguage, AppStorageKeys.macSidebarCompact, AppStorageKeys.macSidebarWidth,
         AppStorageKeys.macSettingsPane,
     ]
