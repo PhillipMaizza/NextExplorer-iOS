@@ -102,9 +102,8 @@ struct AccessRulesFeatureTests {
             fetch: { SystemSettings(thumbnails: ThumbnailSettings(), accessRules: [refreshed]) }
         )
 
-        await store.send(.onAppear) { $0.phase = .loading }
+        await store.send(.onAppear)
         await store.receive(\.settingsResponse.success) {
-            $0.phase = .loaded
             $0.loaded = [refreshed]
         }
         #expect(store.state.drafts == [edited])
@@ -153,9 +152,9 @@ struct AccessRulesFeatureTests {
             }
         )
 
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.success) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.loaded = echoed
             $0.drafts = IdentifiedArray(uniqueElements: echoed)
         }
@@ -175,9 +174,9 @@ struct AccessRulesFeatureTests {
         let failure = adminOnly
         let store = makeStore(loadedState(drafts: [rule("a", TestFolder.reports)]), update: { _ in throw failure })
 
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.failure) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.errorMessage = "Admin access required for system settings."
         }
         #expect(store.state.drafts == [rule("a", TestFolder.reports)])
@@ -201,8 +200,18 @@ struct AccessRulesFeatureTests {
 
         await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.settingsResponse.success) {
-            $0.phase = .loaded
-            $0.isUnavailable = true
+            $0.phase = .unavailable
         }
+    }
+
+    @Test
+    func aSaveInFlightIgnoresAReloadAndALateLoadAnswer() async {
+        var saving = loadedState()
+        saving.phase = .saving
+        let store = makeStore(saving)
+
+        await store.send(.onAppear)
+        await store.send(.settingsResponse(.success(SystemSettings(accessRules: [rule("a", "/x")]))))
+        await store.send(.settingsResponse(.failure(.offline)))
     }
 }
