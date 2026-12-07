@@ -227,29 +227,34 @@ extension JSONCacheStore: DependencyKey {
         }
 
         func read(scope: String, key: String) -> CachedPayload? {
-            lock.lock(); defer { lock.unlock() }
-            return entries[entryKey(scope, key)]
+            lock.withLock {
+                entries[entryKey(scope, key)]
+            }
         }
 
         func write(scope: String, key: String, data: Data) {
-            lock.lock(); defer { lock.unlock() }
-            entries[entryKey(scope, key)] = CachedPayload(data: data, fetchedAt: Date())
+            lock.withLock {
+                entries[entryKey(scope, key)] = CachedPayload(data: data, fetchedAt: Date())
+            }
         }
 
         func remove(scope: String, key: String) {
-            lock.lock(); defer { lock.unlock() }
-            entries[entryKey(scope, key)] = nil
+            lock.withLock {
+                entries[entryKey(scope, key)] = nil
+            }
         }
 
         func clear(scope: String) {
-            lock.lock(); defer { lock.unlock() }
-            let prefix = CacheLayout.keyPrefix(for: scope)
-            entries = entries.filter { !$0.key.hasPrefix(prefix) }
+            lock.withLock {
+                let prefix = CacheLayout.keyPrefix(for: scope)
+                entries = entries.filter { !$0.key.hasPrefix(prefix) }
+            }
         }
 
         func clearAll() {
-            lock.lock(); defer { lock.unlock() }
-            entries.removeAll()
+            lock.withLock {
+                entries.removeAll()
+            }
         }
     }
 }

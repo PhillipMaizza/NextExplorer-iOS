@@ -8,13 +8,15 @@
         private var rejected = false
 
         var isRejected: Bool {
-            lock.lock(); defer { lock.unlock() }
-            return rejected
+            lock.withLock {
+                rejected
+            }
         }
 
         func reject() {
-            lock.lock(); defer { lock.unlock() }
-            rejected = true
+            lock.withLock {
+                rejected = true
+            }
         }
     }
 
@@ -31,8 +33,7 @@
         }
 
         private func locked<T>(_ body: () -> T) -> T {
-            lock.lock(); defer { lock.unlock() }
-            return body()
+            lock.withLock(body)
         }
 
         func all() -> [SessionCredentials] {

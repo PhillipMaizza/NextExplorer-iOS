@@ -54,70 +54,71 @@
         let language: UnsafePointer<TSLanguage>?
         let queryURLs: [URL]
 
-        init(_ language: UnsafePointer<TSLanguage>?, _ queryURLs: URL...) {
+        init(_ language: UnsafePointer<TSLanguage>?, _ queryURLs: [URL]) {
             self.language = language
             self.queryURLs = queryURLs
         }
 
         static func forKind(_ kind: String) -> MacSyntaxLanguage? {
             guard let language = CodeLanguage(kind: kind) else { return nil }
-            return markupAndData(language) ?? programming(language)
+            return MacSyntaxLanguage(grammar(of: language), highlightQueries(of: language))
         }
 
-        private static func markupAndData(_ language: CodeLanguage) -> MacSyntaxLanguage? {
+        private static func grammar(of language: CodeLanguage) -> UnsafePointer<TSLanguage>? {
             switch language {
-            case .json: MacSyntaxLanguage(tree_sitter_json(), TreeSitterJSONQueries.Query.highlightsFileURL)
-            case .javaScript: MacSyntaxLanguage(
-                    tree_sitter_javascript(),
-                    TreeSitterJavaScriptQueries.Query.highlightsFileURL
-                )
-            case .typeScript: MacSyntaxLanguage(
-                    tree_sitter_typescript(),
-                    TreeSitterJavaScriptQueries.Query.highlightsFileURL,
-                    TreeSitterTypeScriptQueries.Query.highlightsFileURL
-                )
-            case .tsx: MacSyntaxLanguage(
-                    tree_sitter_tsx(),
-                    TreeSitterJavaScriptQueries.Query.highlightsFileURL,
-                    TreeSitterTypeScriptQueries.Query.highlightsFileURL,
-                    TreeSitterTSXQueries.Query.highlightsFileURL
-                )
-            case .html: MacSyntaxLanguage(tree_sitter_html(), TreeSitterHTMLQueries.Query.highlightsFileURL)
-            case .css: MacSyntaxLanguage(tree_sitter_css(), TreeSitterCSSQueries.Query.highlightsFileURL)
-            case .scss: MacSyntaxLanguage(
-                    tree_sitter_scss(),
-                    TreeSitterCSSQueries.Query.highlightsFileURL,
-                    TreeSitterSCSSQueries.Query.highlightsFileURL
-                )
-            case .yaml: MacSyntaxLanguage(tree_sitter_yaml(), TreeSitterYAMLQueries.Query.highlightsFileURL)
-            case .toml: MacSyntaxLanguage(tree_sitter_toml(), TreeSitterTOMLQueries.Query.highlightsFileURL)
-            case .markdown: MacSyntaxLanguage(
-                    tree_sitter_markdown(),
-                    TreeSitterMarkdownQueries.Query.highlightsFileURL
-                )
-            default: nil
+            case .json: tree_sitter_json()
+            case .javaScript: tree_sitter_javascript()
+            case .typeScript: tree_sitter_typescript()
+            case .tsx: tree_sitter_tsx()
+            case .html: tree_sitter_html()
+            case .css: tree_sitter_css()
+            case .scss: tree_sitter_scss()
+            case .python: tree_sitter_python()
+            case .ruby: tree_sitter_ruby()
+            case .php: tree_sitter_php()
+            case .go: tree_sitter_go()
+            case .rust: tree_sitter_rust()
+            case .java: tree_sitter_java()
+            case .c: tree_sitter_c()
+            case .cpp: tree_sitter_cpp()
+            case .cSharp: tree_sitter_c_sharp()
+            case .sql: tree_sitter_sql()
+            case .yaml: tree_sitter_yaml()
+            case .toml: tree_sitter_toml()
+            case .markdown: tree_sitter_markdown()
+            case .bash: tree_sitter_bash()
+            case .swift: tree_sitter_swift()
             }
         }
 
-        private static func programming(_ language: CodeLanguage) -> MacSyntaxLanguage? {
-            switch language {
-            case .python: MacSyntaxLanguage(tree_sitter_python(), TreeSitterPythonQueries.Query.highlightsFileURL)
-            case .ruby: MacSyntaxLanguage(tree_sitter_ruby(), TreeSitterRubyQueries.Query.highlightsFileURL)
-            case .php: MacSyntaxLanguage(tree_sitter_php(), TreeSitterPHPQueries.Query.highlightsFileURL)
-            case .go: MacSyntaxLanguage(tree_sitter_go(), TreeSitterGoQueries.Query.highlightsFileURL)
-            case .rust: MacSyntaxLanguage(tree_sitter_rust(), TreeSitterRustQueries.Query.highlightsFileURL)
-            case .java: MacSyntaxLanguage(tree_sitter_java(), TreeSitterJavaQueries.Query.highlightsFileURL)
-            case .c: MacSyntaxLanguage(tree_sitter_c(), TreeSitterCQueries.Query.highlightsFileURL)
-            case .cpp: MacSyntaxLanguage(
-                    tree_sitter_cpp(),
-                    TreeSitterCQueries.Query.highlightsFileURL,
-                    TreeSitterCPPQueries.Query.highlightsFileURL
-                )
-            case .cSharp: MacSyntaxLanguage(tree_sitter_c_sharp(), TreeSitterCSharpQueries.Query.highlightsFileURL)
-            case .sql: MacSyntaxLanguage(tree_sitter_sql(), TreeSitterSQLQueries.Query.highlightsFileURL)
-            case .bash: MacSyntaxLanguage(tree_sitter_bash(), TreeSitterBashQueries.Query.highlightsFileURL)
-            case .swift: MacSyntaxLanguage(tree_sitter_swift(), TreeSitterSwiftQueries.Query.highlightsFileURL)
-            default: nil
+        private static func highlightQueries(of language: CodeLanguage) -> [URL] {
+            let javaScript = TreeSitterJavaScriptQueries.Query.highlightsFileURL
+            let typeScript = TreeSitterTypeScriptQueries.Query.highlightsFileURL
+            let css = TreeSitterCSSQueries.Query.highlightsFileURL
+            let c = TreeSitterCQueries.Query.highlightsFileURL
+            return switch language {
+            case .json: [TreeSitterJSONQueries.Query.highlightsFileURL]
+            case .javaScript: [javaScript]
+            case .typeScript: [javaScript, typeScript]
+            case .tsx: [javaScript, typeScript, TreeSitterTSXQueries.Query.highlightsFileURL]
+            case .html: [TreeSitterHTMLQueries.Query.highlightsFileURL]
+            case .css: [css]
+            case .scss: [css, TreeSitterSCSSQueries.Query.highlightsFileURL]
+            case .python: [TreeSitterPythonQueries.Query.highlightsFileURL]
+            case .ruby: [TreeSitterRubyQueries.Query.highlightsFileURL]
+            case .php: [TreeSitterPHPQueries.Query.highlightsFileURL]
+            case .go: [TreeSitterGoQueries.Query.highlightsFileURL]
+            case .rust: [TreeSitterRustQueries.Query.highlightsFileURL]
+            case .java: [TreeSitterJavaQueries.Query.highlightsFileURL]
+            case .c: [c]
+            case .cpp: [c, TreeSitterCPPQueries.Query.highlightsFileURL]
+            case .cSharp: [TreeSitterCSharpQueries.Query.highlightsFileURL]
+            case .sql: [TreeSitterSQLQueries.Query.highlightsFileURL]
+            case .yaml: [TreeSitterYAMLQueries.Query.highlightsFileURL]
+            case .toml: [TreeSitterTOMLQueries.Query.highlightsFileURL]
+            case .markdown: [TreeSitterMarkdownQueries.Query.highlightsFileURL]
+            case .bash: [TreeSitterBashQueries.Query.highlightsFileURL]
+            case .swift: [TreeSitterSwiftQueries.Query.highlightsFileURL]
             }
         }
     }

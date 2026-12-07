@@ -42,8 +42,7 @@
             }
 
             private func locked<T>(_ body: () -> T) -> T {
-                lock.lock(); defer { lock.unlock() }
-                return body()
+                lock.withLock(body)
             }
 
             var twoFactorStatus: TwoFactorStatus {

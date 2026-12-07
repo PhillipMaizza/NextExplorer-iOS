@@ -65,16 +65,16 @@ public final class ClientIdentityStore: @unchecked Sendable {
     /// Also counts every origin this process has looked up, so a keychain that can't be read at
     /// that moment never hides a certificate from removal.
     public func installedOrigins() -> Set<ClientCertificateOrigin> {
-        lock.lock()
-        defer { lock.unlock() }
-        let known = entries.compactMap { origin, entry in
-            if case .stored = entry {
-                origin
-            } else {
-                nil
+        lock.withLock {
+            let known = entries.compactMap { origin, entry in
+                if case .stored = entry {
+                    origin
+                } else {
+                    nil
+                }
             }
+            return ((try? loadIndex()) ?? []).union(known)
         }
-        return ((try? loadIndex()) ?? []).union(known)
     }
 
     /// Removes every certificate except those for `keep`: the servers an account is still
@@ -109,23 +109,23 @@ public final class ClientIdentityStore: @unchecked Sendable {
     }
 
     private func updateIndex(_ change: (inout Set<ClientCertificateOrigin>) -> Void) throws {
-        lock.lock()
-        defer { lock.unlock() }
-        var origins = try loadIndex()
-        change(&origins)
-        if origins.isEmpty {
-            try keychain.delete(Self.indexKey)
-        } else {
-            try keychain.save(Self.indexKey, JSONEncoder().encode(origins))
+        try lock.withLock {
+            var origins = try loadIndex()
+            change(&origins)
+            if origins.isEmpty {
+                try keychain.delete(Self.indexKey)
+            } else {
+                try keychain.save(Self.indexKey, JSONEncoder().encode(origins))
+            }
         }
     }
 
     /// Called after a certificate is installed, replaced or removed. Sessions use it to drop
     /// their pooled connections, which stay authenticated with the identity they opened with.
     func addChangeObserver(_ observer: @escaping @Sendable (Change) -> Void) {
-        lock.lock()
-        changeObservers.append(observer)
-        lock.unlock()
+        lock.withLock {
+            changeObservers.append(observer)
+        }
     }
 
     private func notifyChange(_ change: Change) {
@@ -156,11 +156,11 @@ public final class ClientIdentityStore: @unchecked Sendable {
         guard let decoded = try? PKCS12Identity.decode(record.pkcs12, passphrase: record.passphrase) else {
             return nil
         }
-        lock.lock()
-        if case .stored(let current, nil) = entries[origin], current.pkcs12 == record.pkcs12 {
-            entries[origin] = .stored(record, decoded)
+        lock.withLock {
+            if case .stored(let current, nil) = entries[origin], current.pkcs12 == record.pkcs12 {
+                entries[origin] = .stored(record, decoded)
+            }
         }
-        lock.unlock()
         return decoded.credential
     }
 
@@ -202,9 +202,9 @@ public final class ClientIdentityStore: @unchecked Sendable {
     }
 
     private func setEntry(_ entry: Entry, for origin: ClientCertificateOrigin) {
-        lock.lock()
-        entries[origin] = entry
-        lock.unlock()
+        lock.withLock {
+            entries[origin] = entry
+        }
     }
 }
 

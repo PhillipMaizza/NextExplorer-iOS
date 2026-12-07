@@ -151,23 +151,23 @@ final class DownloadProgressCounter: @unchecked Sendable {
     /// Records a file's latest fractional progress (0...1, capped so a server over report can't push
     /// the bar past 100%). Returns `nil` for a late callback on an already completed file.
     func progress(key: Int, fileFraction: Double) -> (filesDone: Int, unitsDone: Double)? {
-        lock.lock()
-        defer { lock.unlock() }
-        guard !completedKeys.contains(key) else { return nil }
-        inflight[key] = min(max(fileFraction, 0), 1)
-        return (successFiles, currentUnits)
+        lock.withLock {
+            guard !completedKeys.contains(key) else { return nil }
+            inflight[key] = min(max(fileFraction, 0), 1)
+            return (successFiles, currentUnits)
+        }
     }
 
     /// Marks a file finished: drops its fractional partial and folds a whole unit into the total.
     func complete(key: Int, success: Bool) -> (filesDone: Int, unitsDone: Double) {
-        lock.lock()
-        defer { lock.unlock() }
-        inflight[key] = nil
-        completedKeys.insert(key)
-        completedUnits += 1
-        if success {
-            successFiles += 1
+        lock.withLock {
+            inflight[key] = nil
+            completedKeys.insert(key)
+            completedUnits += 1
+            if success {
+                successFiles += 1
+            }
+            return (successFiles, currentUnits)
         }
-        return (successFiles, currentUnits)
     }
 }

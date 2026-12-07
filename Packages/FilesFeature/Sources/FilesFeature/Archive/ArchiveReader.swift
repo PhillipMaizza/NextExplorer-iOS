@@ -44,16 +44,16 @@ final class ArchiveSource: @unchecked Sendable {
     }
 
     func entries() throws -> [ArchiveEntry] {
-        lock.lock()
-        defer { lock.unlock() }
-        switch kind {
-        case let .zip(archive):
-            return archive.map { entry in
-                ArchiveEntry(path: entry.path, isDirectory: entry.type == .directory, size: entry.uncompressedSize)
-            }
-        case .rar:
-            return try rarEntries().map { entry in
-                ArchiveEntry(path: entry.fileName, isDirectory: entry.directory, size: entry.uncompressedSize)
+        try lock.withLock {
+            switch kind {
+            case let .zip(archive):
+                archive.map { entry in
+                    ArchiveEntry(path: entry.path, isDirectory: entry.type == .directory, size: entry.uncompressedSize)
+                }
+            case .rar:
+                try rarEntries().map { entry in
+                    ArchiveEntry(path: entry.fileName, isDirectory: entry.directory, size: entry.uncompressedSize)
+                }
             }
         }
     }
@@ -64,13 +64,13 @@ final class ArchiveSource: @unchecked Sendable {
     /// count on the actual stream) so a crafted archive whose header understates the inflated
     /// size still can't fill the device.
     func extract(_ entryPath: String, to destinationURL: URL) throws {
-        lock.lock()
-        defer { lock.unlock() }
-        switch kind {
-        case let .zip(archive):
-            try extractZip(archive, entryPath, to: destinationURL)
-        case let .rar(archive):
-            try extractRar(archive, entryPath, to: destinationURL)
+        try lock.withLock {
+            switch kind {
+            case let .zip(archive):
+                try extractZip(archive, entryPath, to: destinationURL)
+            case let .rar(archive):
+                try extractRar(archive, entryPath, to: destinationURL)
+            }
         }
     }
 

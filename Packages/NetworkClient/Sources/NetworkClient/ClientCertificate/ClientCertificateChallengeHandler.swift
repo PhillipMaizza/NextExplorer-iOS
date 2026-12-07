@@ -103,22 +103,22 @@ public final class ClientCertificateChallengeHandler: @unchecked Sendable {
     /// outage (offline fallback applies), not the certificate.
     func recordResponse(for url: URL?) {
         guard let url, let origin = ClientCertificateOrigin(url: url) else { return }
-        lock.lock()
-        outcomes[origin] = nil
-        verified.insert(origin)
-        lock.unlock()
+        lock.withLock {
+            outcomes[origin] = nil
+            verified.insert(origin)
+        }
     }
 
     private func forgetVerified() {
-        lock.lock()
-        verified.removeAll()
-        lock.unlock()
+        lock.withLock {
+            verified.removeAll()
+        }
     }
 
     private func record(_ outcome: Outcome, for origin: ClientCertificateOrigin) {
-        lock.lock()
-        outcomes[origin] = (outcome, now())
-        lock.unlock()
+        lock.withLock {
+            outcomes[origin] = (outcome, now())
+        }
     }
 }
 

@@ -23,18 +23,18 @@ final class LineStreamDelegate: NSObject, URLSessionDataDelegate, @unchecked Sen
     }
 
     func urlSession(_: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
-        lock.lock()
-        defer { lock.unlock() }
-        guard !isTooLarge else { return }
-        body.append(data)
-        guard body.count <= maxBytes else {
-            isTooLarge = true
-            dataTask.cancel()
-            return
-        }
-        while let newline = body[lineStart...].firstIndex(of: UInt8(ascii: "\n")) {
-            onLine(Data(body[lineStart ..< newline]))
-            lineStart = newline + 1
+        lock.withLock {
+            guard !isTooLarge else { return }
+            body.append(data)
+            guard body.count <= maxBytes else {
+                isTooLarge = true
+                dataTask.cancel()
+                return
+            }
+            while let newline = body[lineStart...].firstIndex(of: UInt8(ascii: "\n")) {
+                onLine(Data(body[lineStart ..< newline]))
+                lineStart = newline + 1
+            }
         }
     }
 

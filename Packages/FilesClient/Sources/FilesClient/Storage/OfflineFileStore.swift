@@ -219,59 +219,70 @@ extension OfflineFileStore: DependencyKey {
         }
 
         func localURL(for path: String) -> URL? {
-            lock.lock(); defer { lock.unlock() }
-            return localURLs[path]
+            lock.withLock {
+                localURLs[path]
+            }
         }
 
         func pinnedRoots() -> [OfflinePinnedRoot] {
-            lock.lock(); defer { lock.unlock() }
-            return roots
+            lock.withLock {
+                roots
+            }
         }
 
         func setPinnedRoots(_ newRoots: [OfflinePinnedRoot]) {
-            lock.lock(); defer { lock.unlock() }
-            roots = newRoots
+            lock.withLock {
+                roots = newRoots
+            }
         }
 
         func removeRoot(path: String) {
-            lock.lock(); defer { lock.unlock() }
-            roots = roots.takingOff(path)
+            lock.withLock {
+                roots = roots.takingOff(path)
+            }
         }
 
         func saveListing(_ directory: CachedDirectory) {
-            lock.lock(); defer { lock.unlock() }
-            listings[directory.path] = directory
+            lock.withLock {
+                listings[directory.path] = directory
+            }
         }
 
         func listing(_ path: String) -> CachedDirectory? {
-            lock.lock(); defer { lock.unlock() }
-            return listings[path]
+            lock.withLock {
+                listings[path]
+            }
         }
 
         func removeAll() {
-            lock.lock(); defer { lock.unlock() }
-            roots = []
-            listings = [:]
+            lock.withLock {
+                roots = []
+                listings = [:]
+            }
         }
 
         func setInterrupted(_ value: Bool) {
-            lock.lock(); defer { lock.unlock() }
-            interrupted = value
+            lock.withLock {
+                interrupted = value
+            }
         }
 
         func wasInterrupted() -> Bool {
-            lock.lock(); defer { lock.unlock() }
-            return interrupted
+            lock.withLock {
+                interrupted
+            }
         }
 
         func lastAutoSyncAt() -> Date? {
-            lock.lock(); defer { lock.unlock() }
-            return lastSync
+            lock.withLock {
+                lastSync
+            }
         }
 
         func setLastAutoSyncAt(_ date: Date) {
-            lock.lock(); defer { lock.unlock() }
-            lastSync = date
+            lock.withLock {
+                lastSync = date
+            }
         }
     }
 }

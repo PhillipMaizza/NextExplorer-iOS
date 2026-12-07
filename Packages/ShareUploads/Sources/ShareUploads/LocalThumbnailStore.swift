@@ -126,54 +126,54 @@ extension LocalThumbnailStore {
         }
 
         func seed(_ entry: Entry, scope: String, path: String) {
-            lock.lock()
-            defer { lock.unlock() }
-            guard let url = fileURL(scope: scope, path: path), let data = try? JSONEncoder().encode(entry),
-                  data.count <= Constants.maxEntryBytes else { return }
-            try? cacheDirectory?.write(
-                data,
-                to: url,
-                maxEntries: Constants.maxEntries,
-                maxTotalBytes: Constants.maxTotalBytes
-            )
+            lock.withLock {
+                guard let url = fileURL(scope: scope, path: path), let data = try? JSONEncoder().encode(entry),
+                      data.count <= Constants.maxEntryBytes else { return }
+                try? cacheDirectory?.write(
+                    data,
+                    to: url,
+                    maxEntries: Constants.maxEntries,
+                    maxTotalBytes: Constants.maxTotalBytes
+                )
+            }
         }
 
         func thumbnail(scope: String, path: String, size: Int64, modified: Date) -> Data? {
-            lock.lock()
-            defer { lock.unlock() }
-            guard let url = fileURL(scope: scope, path: path), let data = try? Data(contentsOf: url),
-                  let entry = try? JSONDecoder().decode(Entry.self, from: data) else { return nil }
-            guard entry.matches(size: size, modified: modified, now: now()) else {
-                try? FileManager.default.removeItem(at: url)
-                return nil
+            lock.withLock {
+                guard let url = fileURL(scope: scope, path: path), let data = try? Data(contentsOf: url),
+                      let entry = try? JSONDecoder().decode(Entry.self, from: data) else { return nil }
+                guard entry.matches(size: size, modified: modified, now: now()) else {
+                    try? FileManager.default.removeItem(at: url)
+                    return nil
+                }
+                return entry.jpeg
             }
-            return entry.jpeg
         }
 
         func remove(scope: String, path: String) {
-            lock.lock()
-            defer { lock.unlock() }
-            guard let url = fileURL(scope: scope, path: path) else { return }
-            try? FileManager.default.removeItem(at: url)
+            lock.withLock {
+                guard let url = fileURL(scope: scope, path: path) else { return }
+                try? FileManager.default.removeItem(at: url)
+            }
         }
 
         func clearAll() {
-            lock.lock()
-            defer { lock.unlock() }
-            cacheDirectory?.removeAll()
+            lock.withLock {
+                cacheDirectory?.removeAll()
+            }
         }
 
         func clear(scope: String) {
-            lock.lock()
-            defer { lock.unlock() }
-            cacheDirectory?.removeEntries(withPrefix: CacheAccountScope.namePrefix(for: scope))
+            lock.withLock {
+                cacheDirectory?.removeEntries(withPrefix: CacheAccountScope.namePrefix(for: scope))
+            }
         }
 
         func totalSizeBytes() -> Int64 {
-            lock.lock()
-            defer { lock.unlock() }
-            return cacheDirectory?
-                .totalSizeBytes(withPrefix: CacheAccountScope.namePrefix(for: CacheAccountScope.current)) ?? 0
+            lock.withLock {
+                cacheDirectory?
+                    .totalSizeBytes(withPrefix: CacheAccountScope.namePrefix(for: CacheAccountScope.current)) ?? 0
+            }
         }
 
         func asStore() -> LocalThumbnailStore {

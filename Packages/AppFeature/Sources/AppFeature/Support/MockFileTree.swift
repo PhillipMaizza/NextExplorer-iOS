@@ -42,9 +42,7 @@
         }
 
         func locked<T>(_ body: () -> T) -> T {
-            lock.lock()
-            defer { lock.unlock() }
-            return body()
+            lock.withLock(body)
         }
 
         func list(_ path: String) -> [FileItem] {
