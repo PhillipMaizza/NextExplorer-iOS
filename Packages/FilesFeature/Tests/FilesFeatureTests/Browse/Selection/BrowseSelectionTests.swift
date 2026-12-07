@@ -70,7 +70,9 @@ struct BrowseSelectionTests {
         BrowseFeature.Action.bulkDeleteTapped, .bulkDownloadTapped,
     ])
     func bulkActionsWithAnEmptySelectionDoNothing(action: BrowseFeature.Action) async {
-        let store = BrowseFixtures.store(selectingState())
+        var state = selectingState()
+        state.access = BrowseTestSupport.fullAccess
+        let store = BrowseFixtures.store(state)
 
         await store.send(action)
     }

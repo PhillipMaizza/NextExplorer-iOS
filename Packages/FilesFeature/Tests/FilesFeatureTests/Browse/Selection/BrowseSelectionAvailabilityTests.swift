@@ -41,7 +41,11 @@ struct BrowseSelectionAvailabilityTests {
 
         #expect(!availability.canGetInfo)
         #expect(!availability.canShare)
-        #expect(availability.canShareKept == BrowseFeature.State.canShareKeptFiles)
+        #if os(iOS)
+            #expect(availability.canShareKept)
+        #else
+            #expect(!availability.canShareKept)
+        #endif
         #expect(!availability.canTransfer)
         #expect(!availability.canMove)
         #expect(!availability.canDelete)

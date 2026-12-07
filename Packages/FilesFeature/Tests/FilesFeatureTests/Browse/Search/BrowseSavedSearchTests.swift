@@ -20,7 +20,7 @@ struct BrowseSavedSearchTests {
         static let shortTermOtherCase = "V"
     }
 
-    private let photo = BrowseFixtures.file(SampleName.vacationJPG, in: TestFolder.docs)
+    private let photo = BrowseFixtures.file(SampleName.vacationJPG, in: TestFolder.docs, size: 4096)
     private let trips = BrowseFixtures.folder(TestFolder.trips, in: TestFolder.docs)
     private let unopened = BrowseFixtures.folder(Constants.unopened, in: TestFolder.docs)
     private let deepPhoto = BrowseFixtures.file(Constants.deepPhoto, in: TestPath.docsTrips)
