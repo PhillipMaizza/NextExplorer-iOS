@@ -35,6 +35,25 @@ struct PreviewHostActions: ViewModifier {
         Binding(get: { !host.keptDeletes.isEmpty }, set: { _ in })
     }
 
+    private func shareLinkSheet(for item: FileItem) -> some View {
+        CreateShareLinkSheet(
+            store: Store(
+                initialState: CreateShareLinkFeature.State(
+                    serverURL: host.serverURL,
+                    itemName: item.name,
+                    itemPath: item.path,
+                    isDirectory: item.isDirectory,
+                    isWritable: host.state.isWritable(item),
+                    shouldCheckWritability: item.isDirectory || item.path != host.state.directoryPath,
+                    now: date.now
+                )
+            ) {
+                CreateShareLinkFeature()
+            },
+            onViewShares: onViewShares
+        )
+    }
+
     func body(content: Content) -> some View {
         content
             .dsSheet(item: renameTarget) { item in
@@ -65,24 +84,7 @@ struct PreviewHostActions: ViewModifier {
                     onDismiss: { host.send(.keptDeleteDismissed) }
                 )
             }
-            .dsSheet(item: shareTarget) { item in
-                CreateShareLinkSheet(
-                    store: Store(
-                        initialState: CreateShareLinkFeature.State(
-                            serverURL: host.serverURL,
-                            itemName: item.name,
-                            itemPath: item.path,
-                            isDirectory: item.isDirectory,
-                            isWritable: host.state.isWritable(item),
-                            shouldCheckWritability: item.isDirectory || item.path != host.state.directoryPath,
-                            now: date.now
-                        )
-                    ) {
-                        CreateShareLinkFeature()
-                    },
-                    onViewShares: onViewShares
-                )
-            }
+            .dsSheet(item: shareTarget) { item in shareLinkSheet(for: item) }
             .featureToast(error: host.fileActionErrorMessage)
     }
 }

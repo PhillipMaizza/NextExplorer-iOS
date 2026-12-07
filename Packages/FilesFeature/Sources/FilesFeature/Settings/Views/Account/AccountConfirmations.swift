@@ -75,6 +75,49 @@ struct AccountConfirmations: ViewModifier {
         )
     }
 
+    private var signOutSheet: DSAlertSheet {
+        DSAlertSheet(
+            icon: .signOut,
+            title: L10n.Settings.signOutAlertTitle,
+            message: L10n.Settings.signOutMessage,
+            confirmTitle: L10n.Settings.signOutButton,
+            dismissTitle: L10n.Common.cancel,
+            role: .destructive,
+            isConfirmLoading: store.isSigningOut,
+            closeAccessibilityLabel: L10n.Common.close,
+            onConfirm: { store.send(.confirmSignOutTapped) },
+            onDismiss: { store.send(.cancelSignOutTapped) }
+        )
+    }
+
+    private var removeAccountSheet: DSAlertSheet {
+        DSAlertSheet(
+            icon: .signOut,
+            title: L10n.Settings.accountSignOutTitle,
+            message: L10n.Settings.accountSignOutMessage(store.accountPendingRemoval?.displayName ?? ""),
+            confirmTitle: L10n.Settings.signOutButton,
+            dismissTitle: L10n.Common.cancel,
+            role: .destructive,
+            closeAccessibilityLabel: L10n.Common.close,
+            onConfirm: { store.send(.removeAccountConfirmed) },
+            onDismiss: { store.send(.removeAccountCancelled) }
+        )
+    }
+
+    private var discardSwitchSheet: DSAlertSheet {
+        DSAlertSheet(
+            icon: .warning,
+            title: L10n.EditShare.discardTitle,
+            message: L10n.TextPreview.unsavedMessage,
+            confirmTitle: L10n.EditShare.discard,
+            dismissTitle: L10n.EditShare.keepEditing,
+            role: .destructive,
+            closeAccessibilityLabel: L10n.Common.close,
+            onConfirm: { store.send(.switchDiscardingChangesConfirmed) },
+            onDismiss: { store.send(.switchDiscardingChangesCancelled) }
+        )
+    }
+
     func body(content: Content) -> some View {
         content
             .sheet(item: twoFactorSheet) { twoFactorStore in
@@ -84,50 +127,19 @@ struct AccountConfirmations: ViewModifier {
                 RegularChangePasswordSheet(store: passwordStore) { store.send(.changePassword(.dismiss)) }
             }
             .dsAlert(isPresented: Binding(get: { shouldShowPrompts && store.isConfirmingSignOut }, set: { _ in })) {
-                DSAlertSheet(
-                    icon: .signOut,
-                    title: L10n.Settings.signOutAlertTitle,
-                    message: L10n.Settings.signOutMessage,
-                    confirmTitle: L10n.Settings.signOutButton,
-                    dismissTitle: L10n.Common.cancel,
-                    role: .destructive,
-                    isConfirmLoading: store.isSigningOut,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onConfirm: { store.send(.confirmSignOutTapped) },
-                    onDismiss: { store.send(.cancelSignOutTapped) }
-                )
+                signOutSheet
             }
             .dsAlert(isPresented: Binding(
                 get: { shouldShowPrompts && store.accountPendingRemoval != nil },
                 set: { _ in }
             )) {
-                DSAlertSheet(
-                    icon: .signOut,
-                    title: L10n.Settings.accountSignOutTitle,
-                    message: L10n.Settings.accountSignOutMessage(store.accountPendingRemoval?.displayName ?? ""),
-                    confirmTitle: L10n.Settings.signOutButton,
-                    dismissTitle: L10n.Common.cancel,
-                    role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onConfirm: { store.send(.removeAccountConfirmed) },
-                    onDismiss: { store.send(.removeAccountCancelled) }
-                )
+                removeAccountSheet
             }
             .dsAlert(isPresented: Binding(
                 get: { shouldShowPrompts && store.accountPendingSwitch != nil },
                 set: { _ in }
             )) {
-                DSAlertSheet(
-                    icon: .warning,
-                    title: L10n.EditShare.discardTitle,
-                    message: L10n.TextPreview.unsavedMessage,
-                    confirmTitle: L10n.EditShare.discard,
-                    dismissTitle: L10n.EditShare.keepEditing,
-                    role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onConfirm: { store.send(.switchDiscardingChangesConfirmed) },
-                    onDismiss: { store.send(.switchDiscardingChangesCancelled) }
-                )
+                discardSwitchSheet
             }
         #if os(macOS)
             .onWindowPromptChange(for: AccountConfirmations.self, of: isPromptPending) { _, isOwner in

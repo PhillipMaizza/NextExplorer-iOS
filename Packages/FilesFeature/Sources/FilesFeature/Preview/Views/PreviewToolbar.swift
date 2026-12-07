@@ -140,40 +140,7 @@ private struct PreviewChrome: ViewModifier {
                     fileActions(includesShare: !hasBottomBar, includesDelete: !hasBottomBar)
                 }
                 .tint(Color.primaryDS)
-                .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button { onClose() } label: { IconKit.close.foregroundStyle(Color.primaryDS) }
-                            .accessibilityLabelWithTooltip(L10n.PreviewToolbar.close)
-                    }
-                    if let onEdit {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            Button { onEdit() } label: { IconKit.rename.foregroundStyle(Color.primaryDS) }
-                                .accessibilityLabelWithTooltip(L10n.Common.edit)
-                        }
-                    }
-                    if let playbackSpeed {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            PlaybackSpeedMenu(speed: playbackSpeed)
-                                .foregroundStyle(Color.primaryDS)
-                        }
-                    }
-                    if shareModel.isPreparing {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            DSSpinner()
-                                .accessibilityLabel(L10n.Common.loading)
-                        }
-                    }
-                    if hasBottomBar {
-                        ToolbarItemGroup(placement: .bottomBar) {
-                            SystemShareButton(source: shareSource)
-                            if let onDelete {
-                                Spacer()
-                                Button { onDelete() } label: { IconKit.delete.foregroundStyle(Color.negative) }
-                                    .accessibilityLabelWithTooltip(L10n.PreviewToolbar.delete)
-                            }
-                        }
-                    }
-                }
+                .toolbar { navigationToolbar }
                 .systemShareSheet(shareModel)
                 .onDisappear { shareModel.cancel() }
                 .onChange(of: shareSource.fileID) { shareModel.cancel() }
@@ -186,12 +153,59 @@ private struct PreviewChrome: ViewModifier {
         #endif
     }
 
+    #if os(iOS)
+        @ToolbarContentBuilder
+        private var navigationToolbar: some ToolbarContent {
+            ToolbarItem(placement: .topBarLeading) {
+                Button { onClose() } label: { IconKit.close.foregroundStyle(Color.primaryDS) }
+                    .accessibilityLabelWithTooltip(L10n.PreviewToolbar.close)
+            }
+            if let onEdit {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { onEdit() } label: { IconKit.rename.foregroundStyle(Color.primaryDS) }
+                        .accessibilityLabelWithTooltip(L10n.Common.edit)
+                }
+            }
+            if let playbackSpeed {
+                ToolbarItem(placement: .topBarTrailing) {
+                    PlaybackSpeedMenu(speed: playbackSpeed)
+                        .foregroundStyle(Color.primaryDS)
+                }
+            }
+            if shareModel.isPreparing {
+                ToolbarItem(placement: .topBarTrailing) {
+                    DSSpinner()
+                        .accessibilityLabel(L10n.Common.loading)
+                }
+            }
+            if hasBottomBar {
+                ToolbarItemGroup(placement: .bottomBar) {
+                    SystemShareButton(source: shareSource)
+                    if let onDelete {
+                        Spacer()
+                        Button { onDelete() } label: { IconKit.delete.foregroundStyle(Color.negative) }
+                            .accessibilityLabelWithTooltip(L10n.PreviewToolbar.delete)
+                    }
+                }
+            }
+        }
+    #endif
+
     private var hasMenuOnlyActions: Bool {
         [onInfo, onRename, onMove, onCopy, onDownload, onDelete].contains { $0 != nil } || offlineAction != nil
     }
 
     /// The file's actions, grouped: about the file, sending it, keeping it, removing it. The
     /// title menu on iOS, the More menu on the Mac.
+    private func offlineButton(_ action: PreviewOfflineAction) -> some View {
+        RemovableMenuButton(
+            title: action.isOn ? L10n.Browse.actionRemoveFromOffline : L10n.Browse.actionAvailableOffline,
+            icon: IconKit.availableOffline,
+            isRemoval: action.isOn,
+            action: action.toggle
+        )
+    }
+
     @ViewBuilder
     private func fileActions(includesShare: Bool, includesShareLink: Bool = true, includesDelete: Bool) -> some View {
         Section {
@@ -217,16 +231,7 @@ private struct PreviewChrome: ViewModifier {
             menuButton(downloadTitle, icon: IconKit.download, action: onDownload)
         }
         if let offlineAction {
-            Section {
-                RemovableMenuButton(
-                    title: offlineAction.isOn
-                        ? L10n.Browse.actionRemoveFromOffline
-                        : L10n.Browse.actionAvailableOffline,
-                    icon: IconKit.availableOffline,
-                    isRemoval: offlineAction.isOn,
-                    action: offlineAction.toggle
-                )
-            }
+            Section { offlineButton(offlineAction) }
         }
         if includesDelete, let onDelete {
             Section {

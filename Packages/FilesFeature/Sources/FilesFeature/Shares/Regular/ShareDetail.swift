@@ -140,56 +140,66 @@ struct ShareDetail: View {
         }
     }
 
+    @ViewBuilder
+    private func editableAccess(_ facts: SharedShareFacts) -> some View {
+        InspectorControlRow(label: L10n.MacSettings.permission) {
+            DSPopup(
+                L10n.MacSettings.permission,
+                valueLabel: shownChoice.title,
+                selection: Binding(
+                    get: { shownChoice },
+                    set: { store.send(.accessChoiceChosen(share, $0)) }
+                )
+            ) {
+                ForEach(
+                    ShareAccessChoice.options(isDirectory: share.isDirectory, current: shownChoice),
+                    id: \.self
+                ) { Text($0.title).tag($0) }
+            }
+            .fixedSize()
+        }
+        if shownChoice == .custom {
+            ForEach(SharePermissionSwitch.options(isDirectory: share.isDirectory), id: \.self) { item in
+                InspectorPermissionRow(item: item, isOn: shownPermissions[keyPath: item.keyPath]) {
+                    var permissions = shownPermissions
+                    permissions[keyPath: item.keyPath] = $0
+                    store.send(.permissionsChosen(share, permissions))
+                }
+            }
+        }
+        editableRow(L10n.Common.password, value: facts.password, popover: .password) {
+            passwordPopover
+        }
+        editableRow(
+            facts.expiresTitle,
+            value: facts.expires,
+            color: expiresColor(facts),
+            popover: .expiry
+        ) {
+            expiryPopover
+        }
+    }
+
+    @ViewBuilder
+    private func readOnlyAccess(_ facts: SharedShareFacts) -> some View {
+        InspectorRow(L10n.MacSettings.permission, share.accessChoice.title)
+        if share.accessChoice == .custom {
+            ForEach(SharePermissionSwitch.options(isDirectory: share.isDirectory), id: \.self) { item in
+                InspectorPermissionRow(item: item, isOn: share.permissions[keyPath: item.keyPath])
+            }
+        }
+        InspectorRow(L10n.Common.password, facts.password)
+        InspectorRow(facts.expiresTitle, facts.expires, valueColor: expiresColor(facts))
+    }
+
     private func access(_ facts: SharedShareFacts) -> some View {
         VStack(alignment: .leading, spacing: .space12) {
             InspectorSectionHeader(title: L10n.Shared.metaAccess)
             InspectorGroup {
                 if canEdit {
-                    InspectorControlRow(label: L10n.MacSettings.permission) {
-                        DSPopup(
-                            L10n.MacSettings.permission,
-                            valueLabel: shownChoice.title,
-                            selection: Binding(
-                                get: { shownChoice },
-                                set: { store.send(.accessChoiceChosen(share, $0)) }
-                            )
-                        ) {
-                            ForEach(
-                                ShareAccessChoice.options(isDirectory: share.isDirectory, current: shownChoice),
-                                id: \.self
-                            ) { Text($0.title).tag($0) }
-                        }
-                        .fixedSize()
-                    }
-                    if shownChoice == .custom {
-                        ForEach(SharePermissionSwitch.options(isDirectory: share.isDirectory), id: \.self) { item in
-                            InspectorPermissionRow(item: item, isOn: shownPermissions[keyPath: item.keyPath]) {
-                                var permissions = shownPermissions
-                                permissions[keyPath: item.keyPath] = $0
-                                store.send(.permissionsChosen(share, permissions))
-                            }
-                        }
-                    }
-                    editableRow(L10n.Common.password, value: facts.password, popover: .password) {
-                        passwordPopover
-                    }
-                    editableRow(
-                        facts.expiresTitle,
-                        value: facts.expires,
-                        color: expiresColor(facts),
-                        popover: .expiry
-                    ) {
-                        expiryPopover
-                    }
+                    editableAccess(facts)
                 } else {
-                    InspectorRow(L10n.MacSettings.permission, share.accessChoice.title)
-                    if share.accessChoice == .custom {
-                        ForEach(SharePermissionSwitch.options(isDirectory: share.isDirectory), id: \.self) { item in
-                            InspectorPermissionRow(item: item, isOn: share.permissions[keyPath: item.keyPath])
-                        }
-                    }
-                    InspectorRow(L10n.Common.password, facts.password)
-                    InspectorRow(facts.expiresTitle, facts.expires, valueColor: expiresColor(facts))
+                    readOnlyAccess(facts)
                 }
             }
         }

@@ -99,24 +99,51 @@ struct VolumeAssignSheet: View {
         }
     }
 
+    private func listingHeader(_ listing: AdminDirectoryListing) -> some View {
+        HStack(spacing: .space8) {
+            Text(listing.current).type(.caption(.regular), style: .tertiary).lineLimit(1).truncationMode(.head)
+            Spacer()
+            if let parent = listing.parent {
+                Button {
+                    browsePath = parent
+                } label: {
+                    IconKit.levelUp.resizable().scaledToFit()
+                        .foregroundStyle(Color.accent)
+                        .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
+                }
+                .buttonStyle(DSPressableButtonStyle())
+                .accessibilityLabel(L10n.UserDetail.directoryPickerGoUp)
+            }
+        }
+    }
+
+    private func directoryRows(_ listing: AdminDirectoryListing, selectedPath: String) -> some View {
+        ForEach(listing.directories) { directory in
+            HStack(spacing: .space8) {
+                Button {
+                    store.send(.volumePathSelected(directory.path))
+                } label: {
+                    rowLabel(directory.name, isSelected: selectedPath == directory.path, icon: IconKit.folder)
+                }
+                .buttonStyle(DSPressableButtonStyle())
+                Spacer()
+                Button {
+                    browsePath = directory.path
+                } label: {
+                    IconKit.chevronRight.resizable().scaledToFit()
+                        .foregroundStyle(Color.tertiaryDS)
+                        .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
+                }
+                .buttonStyle(DSPressableButtonStyle())
+                .accessibilityLabel(L10n.UserDetail.directoryPickerOpen(directory.name))
+            }
+        }
+    }
+
     private func directoryBrowser(selectedPath: String) -> some View {
         VStack(alignment: .leading, spacing: .space8) {
             if let listing {
-                HStack(spacing: .space8) {
-                    Text(listing.current).type(.caption(.regular), style: .tertiary).lineLimit(1).truncationMode(.head)
-                    Spacer()
-                    if let parent = listing.parent {
-                        Button {
-                            browsePath = parent
-                        } label: {
-                            IconKit.levelUp.resizable().scaledToFit()
-                                .foregroundStyle(Color.accent)
-                                .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
-                        }
-                        .buttonStyle(DSPressableButtonStyle())
-                        .accessibilityLabel(L10n.UserDetail.directoryPickerGoUp)
-                    }
-                }
+                listingHeader(listing)
                 Button {
                     store.send(.volumePathSelected(listing.current))
                 } label: {
@@ -128,26 +155,7 @@ struct VolumeAssignSheet: View {
                 }
                 .buttonStyle(DSPressableButtonStyle())
 
-                ForEach(listing.directories) { directory in
-                    HStack(spacing: .space8) {
-                        Button {
-                            store.send(.volumePathSelected(directory.path))
-                        } label: {
-                            rowLabel(directory.name, isSelected: selectedPath == directory.path, icon: IconKit.folder)
-                        }
-                        .buttonStyle(DSPressableButtonStyle())
-                        Spacer()
-                        Button {
-                            browsePath = directory.path
-                        } label: {
-                            IconKit.chevronRight.resizable().scaledToFit()
-                                .foregroundStyle(Color.tertiaryDS)
-                                .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
-                        }
-                        .buttonStyle(DSPressableButtonStyle())
-                        .accessibilityLabel(L10n.UserDetail.directoryPickerOpen(directory.name))
-                    }
-                }
+                directoryRows(listing, selectedPath: selectedPath)
             } else if sheet?.browsePhase == .loading {
                 DSSpinner().frame(maxWidth: .infinity).padding(.vertical, .space8)
             } else if let browseError = sheet?.browsePhase.errorMessage {

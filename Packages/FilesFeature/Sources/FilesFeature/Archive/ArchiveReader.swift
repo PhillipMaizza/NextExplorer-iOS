@@ -67,55 +67,63 @@ final class ArchiveSource: @unchecked Sendable {
         defer { lock.unlock() }
         switch kind {
         case let .zip(archive):
-            guard let entry = archive[entryPath] else { throw ArchiveReaderError.entryNotFound }
-            try ArchiveReader.guardExtraction(uncompressedSize: entry.uncompressedSize, destination: destinationURL)
-            guard FileManager.default.createFile(atPath: destinationURL.path, contents: nil) else {
-                throw ArchiveReaderError.entryNotFound
-            }
-            let fileHandle = try FileHandle(forWritingTo: destinationURL)
-            defer { try? fileHandle.close() }
-            var written: UInt64 = 0
-            _ = try archive.extract(entry, bufferSize: 1024 * 1024, skipCRC32: true) { chunk in
-                written += UInt64(chunk.count)
-                guard written <= ArchiveReader.maxEntrySize else { throw ArchiveReaderError.entryTooLarge }
-                try fileHandle.write(contentsOf: chunk)
-            }
+            try extractZip(archive, entryPath, to: destinationURL)
         case let .rar(archive):
-            guard let entry = try rarEntries().first(where: { $0.fileName == entryPath }) else {
-                throw ArchiveReaderError.entryNotFound
+            try extractRar(archive, entryPath, to: destinationURL)
+        }
+    }
+
+    private func extractZip(_ archive: ZIPFoundation.Archive, _ entryPath: String, to destinationURL: URL) throws {
+        guard let entry = archive[entryPath] else { throw ArchiveReaderError.entryNotFound }
+        let fileHandle = try Self.openDestination(for: entry.uncompressedSize, at: destinationURL)
+        defer { try? fileHandle.close() }
+        var written: UInt64 = 0
+        _ = try archive.extract(entry, bufferSize: 1024 * 1024, skipCRC32: true) { chunk in
+            written += UInt64(chunk.count)
+            guard written <= ArchiveReader.maxEntrySize else { throw ArchiveReaderError.entryTooLarge }
+            try fileHandle.write(contentsOf: chunk)
+        }
+    }
+
+    private func extractRar(_ archive: Unrar.Archive, _ entryPath: String, to destinationURL: URL) throws {
+        guard let entry = try rarEntries().first(where: { $0.fileName == entryPath }) else {
+            throw ArchiveReaderError.entryNotFound
+        }
+        let fileHandle = try Self.openDestination(for: entry.uncompressedSize, at: destinationURL)
+        defer { try? fileHandle.close() }
+        var written: UInt64 = 0
+        var hasOverflowed = false
+        var writeError: (any Error)?
+        // `Unrar`'s handler can't throw, so once the running count passes the ceiling or a write
+        // fails (a full disk) we stop writing and report afterward: the decoder keeps running
+        // but nothing more hits disk.
+        try archive.extract(entry) { chunk, _ in
+            guard !hasOverflowed, writeError == nil else { return }
+            written += UInt64(chunk.count)
+            if written > ArchiveReader.maxEntrySize {
+                hasOverflowed = true
+                return
             }
-            try ArchiveReader.guardExtraction(uncompressedSize: entry.uncompressedSize, destination: destinationURL)
-            guard FileManager.default.createFile(atPath: destinationURL.path, contents: nil) else {
-                throw ArchiveReaderError.entryNotFound
-            }
-            let fileHandle = try FileHandle(forWritingTo: destinationURL)
-            defer { try? fileHandle.close() }
-            var written: UInt64 = 0
-            var hasOverflowed = false
-            var writeError: (any Error)?
-            // `Unrar`'s handler can't throw, so once the running count passes the ceiling or a write
-            // fails (a full disk) we stop writing and report afterward: the decoder keeps running
-            // but nothing more hits disk.
-            try archive.extract(entry) { chunk, _ in
-                guard !hasOverflowed, writeError == nil else { return }
-                written += UInt64(chunk.count)
-                if written > ArchiveReader.maxEntrySize {
-                    hasOverflowed = true
-                    return
-                }
-                do {
-                    try fileHandle.write(contentsOf: chunk)
-                } catch {
-                    writeError = error
-                }
-            }
-            if hasOverflowed {
-                throw ArchiveReaderError.entryTooLarge
-            }
-            if let writeError {
-                throw writeError
+            do {
+                try fileHandle.write(contentsOf: chunk)
+            } catch {
+                writeError = error
             }
         }
+        if hasOverflowed {
+            throw ArchiveReaderError.entryTooLarge
+        }
+        if let writeError {
+            throw writeError
+        }
+    }
+
+    private static func openDestination(for size: UInt64, at destinationURL: URL) throws -> FileHandle {
+        try ArchiveReader.guardExtraction(uncompressedSize: size, destination: destinationURL)
+        guard FileManager.default.createFile(atPath: destinationURL.path, contents: nil) else {
+            throw ArchiveReaderError.entryNotFound
+        }
+        return try FileHandle(forWritingTo: destinationURL)
     }
 
     private func rarEntries() throws -> [Unrar.Entry] {

@@ -57,35 +57,39 @@ struct TopBarSearch: View {
         #endif
     }
 
+    private func textField(_ text: Binding<String>) -> some View {
+        TextField(
+            L10n.Common.search,
+            text: Binding(
+                get: { text.wrappedValue },
+                set: {
+                    typedText = $0
+                    text.wrappedValue = $0
+                }
+            ),
+            prompt: Text(prompt)
+                .foregroundStyle(Color.macChromeSecondary)
+        )
+        .textFieldStyle(.plain)
+        .type(.body1(.regular))
+        .foregroundStyle(Color.macChromeText)
+        .tint(Color.accent)
+        .autocorrectionDisabled()
+        .focused($isFocused)
+        #if os(macOS)
+            .onExitCommand {
+                text.wrappedValue = ""
+                isFocused = false
+            }
+        #else
+            .submitLabel(.search)
+        #endif
+            .accessibilityIdentifier(AccessibilityIdentifiers.Search.field)
+    }
+
     private func field(_ text: Binding<String>) -> some View {
         pill(trailing: trailing(text)) {
-            TextField(
-                L10n.Common.search,
-                text: Binding(
-                    get: { text.wrappedValue },
-                    set: {
-                        typedText = $0
-                        text.wrappedValue = $0
-                    }
-                ),
-                prompt: Text(prompt)
-                    .foregroundStyle(Color.macChromeSecondary)
-            )
-            .textFieldStyle(.plain)
-            .type(.body1(.regular))
-            .foregroundStyle(Color.macChromeText)
-            .tint(Color.accent)
-            .autocorrectionDisabled()
-            .focused($isFocused)
-            #if os(macOS)
-                .onExitCommand {
-                    text.wrappedValue = ""
-                    isFocused = false
-                }
-            #else
-                .submitLabel(.search)
-            #endif
-                .accessibilityIdentifier(AccessibilityIdentifiers.Search.field)
+            textField(text)
         }
         .contentShape(Capsule())
         .onTapGesture { isFocused = true }

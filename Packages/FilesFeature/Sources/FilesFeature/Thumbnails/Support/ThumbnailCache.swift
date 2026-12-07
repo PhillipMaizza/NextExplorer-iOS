@@ -85,64 +85,74 @@ extension ThumbnailCache: DependencyKey {
         return live(networkClient: networkClient)
     }
 
+    private static func load(_ url: URL, networkClient: NetworkClient) async throws -> Data {
+        let fileURL = try cacheFileURL(for: url)
+        if let cached = try? Data(contentsOf: fileURL) {
+            return cached
+        }
+        // Stream to a temp file rather than buffering. `thumbnailURL` can fall back to a
+        // full size preview, so accumulating the response in memory (worse, byte by byte)
+        // burned seconds of CPU and stalled the UI. `NetworkClient`'s download session
+        // streams to disk, cancels cleanly when the owning view's `.task` is torn down, keeps
+        // no HTTP cache and presents the server's client certificate (mTLS). Not the low
+        // priority session: its two connection cap would fill a grid two at a time.
+        let (downloadedURL, httpResponse) = try await networkClient.download(URLRequest(url: url))
+        defer { try? FileManager.default.removeItem(at: downloadedURL) }
+        guard HTTPStatus.success ~= httpResponse.statusCode else {
+            throw URLError(.badServerResponse)
+        }
+        let downloadedSize = (try? downloadedURL.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
+        guard downloadedSize <= maxResponseBytes else {
+            throw URLError(.dataLengthExceedsMaximum)
+        }
+        try FileManager.default.createDirectory(
+            at: fileURL.deletingLastPathComponent(),
+            withIntermediateDirectories: true
+        )
+        try? FileManager.default.removeItem(at: fileURL)
+        try FileManager.default.moveItem(at: downloadedURL, to: fileURL)
+        CacheTrimSchedule.shared.recordWriteAndTrimIfDue()
+        return try Data(contentsOf: fileURL)
+    }
+
+    private static func resolution(
+        _ path: String,
+        signature: String,
+        resolve: () async throws -> URL?
+    ) async throws -> URL? {
+        let recordURL = try? resolutionRecordURL(for: path)
+        if let recordURL,
+           let record = try? String(contentsOf: recordURL, encoding: .utf8)
+        {
+            let parts = record.components(separatedBy: resolutionRecordSeparator)
+            if parts.count == 2, parts[0] == signature {
+                if !parts[1].isEmpty {
+                    return URL(string: parts[1])
+                }
+                let written = (try? recordURL.resourceValues(forKeys: [.contentModificationDateKey]))?
+                    .contentModificationDate ?? .distantPast
+                if Date().timeIntervalSince(written) < emptyRecordLifetime {
+                    return nil
+                }
+            }
+        }
+        let resolved = try await resolve()
+        if let recordURL {
+            try? FileManager.default.createDirectory(
+                at: recordURL.deletingLastPathComponent(),
+                withIntermediateDirectories: true
+            )
+            try? "\(signature)\(resolutionRecordSeparator)\(resolved?.absoluteString ?? "")"
+                .write(to: recordURL, atomically: true, encoding: .utf8)
+        }
+        return resolved
+    }
+
     static func live(networkClient: NetworkClient) -> ThumbnailCache {
         ThumbnailCache(
-            data: { url in
-                let fileURL = try cacheFileURL(for: url)
-                if let cached = try? Data(contentsOf: fileURL) {
-                    return cached
-                }
-                // Stream to a temp file rather than buffering. `thumbnailURL` can fall back to a
-                // full size preview, so accumulating the response in memory (worse, byte by byte)
-                // burned seconds of CPU and stalled the UI. `NetworkClient`'s download session
-                // streams to disk, cancels cleanly when the owning view's `.task` is torn down, keeps
-                // no HTTP cache and presents the server's client certificate (mTLS). Not the low
-                // priority session: its two connection cap would fill a grid two at a time.
-                let (downloadedURL, httpResponse) = try await networkClient.download(URLRequest(url: url))
-                defer { try? FileManager.default.removeItem(at: downloadedURL) }
-                guard HTTPStatus.success ~= httpResponse.statusCode else {
-                    throw URLError(.badServerResponse)
-                }
-                let downloadedSize = (try? downloadedURL.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
-                guard downloadedSize <= maxResponseBytes else {
-                    throw URLError(.dataLengthExceedsMaximum)
-                }
-                try FileManager.default.createDirectory(
-                    at: fileURL.deletingLastPathComponent(),
-                    withIntermediateDirectories: true
-                )
-                try? FileManager.default.removeItem(at: fileURL)
-                try FileManager.default.moveItem(at: downloadedURL, to: fileURL)
-                CacheTrimSchedule.shared.recordWriteAndTrimIfDue()
-                return try Data(contentsOf: fileURL)
-            },
+            data: { url in try await load(url, networkClient: networkClient) },
             resolvedURL: { path, signature, resolve in
-                let recordURL = try? resolutionRecordURL(for: path)
-                if let recordURL,
-                   let record = try? String(contentsOf: recordURL, encoding: .utf8)
-                {
-                    let parts = record.components(separatedBy: resolutionRecordSeparator)
-                    if parts.count == 2, parts[0] == signature {
-                        if !parts[1].isEmpty {
-                            return URL(string: parts[1])
-                        }
-                        let written = (try? recordURL.resourceValues(forKeys: [.contentModificationDateKey]))?
-                            .contentModificationDate ?? .distantPast
-                        if Date().timeIntervalSince(written) < emptyRecordLifetime {
-                            return nil
-                        }
-                    }
-                }
-                let resolved = try await resolve()
-                if let recordURL {
-                    try? FileManager.default.createDirectory(
-                        at: recordURL.deletingLastPathComponent(),
-                        withIntermediateDirectories: true
-                    )
-                    try? "\(signature)\(resolutionRecordSeparator)\(resolved?.absoluteString ?? "")"
-                        .write(to: recordURL, atomically: true, encoding: .utf8)
-                }
-                return resolved
+                try await resolution(path, signature: signature, resolve: resolve)
             },
             clearMemory: { ThumbnailMemoryCache.removeAll() }
         )

@@ -166,6 +166,38 @@ struct TrashSettingsView: View {
         }
     }
 
+    private func zoneProblems(_ zone: TrashZone) -> some View {
+        VStack(alignment: .leading, spacing: .space4) {
+            Text(L10n.TrashSettings.lastPass(Self.lastPass(for: zone)))
+                .type(.body3(.regular), style: .tertiary)
+            if let violations = store.verification?.first(where: { $0.zoneID == zone.id })?.violations,
+               !violations.isEmpty
+            {
+                DSNote(L10n.TrashSettings.zoneProblems(violations.count), kind: .error)
+                ForEach(
+                    Array(violations.filter { !$0.invariant.isEmpty }.enumerated()),
+                    id: \.offset
+                ) { _, violation in
+                    DSNote(L10n.TrashSettings.violation(violation.invariant, violation.detail), kind: .error)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func zoneJournal(_ zone: TrashZone) -> some View {
+        if !zone.events.isEmpty {
+            VStack(alignment: .leading, spacing: .space8) {
+                DSFieldLabel(L10n.TrashSettings.journalHeader)
+                VStack(alignment: .leading, spacing: .space4) {
+                    ForEach(zone.events) { event in
+                        Text(TrashEventLabel.text(for: event)).type(.body3(.regular), style: .secondary)
+                    }
+                }
+            }
+        }
+    }
+
     private func zoneCard(_ zone: TrashZone) -> some View {
         Card {
             VStack(alignment: .leading, spacing: .space4) {
@@ -188,31 +220,8 @@ struct TrashSettingsView: View {
                         .type(.body3(.regular), style: .tertiary)
                 }
             }
-            VStack(alignment: .leading, spacing: .space4) {
-                Text(L10n.TrashSettings.lastPass(Self.lastPass(for: zone)))
-                    .type(.body3(.regular), style: .tertiary)
-                if let violations = store.verification?.first(where: { $0.zoneID == zone.id })?.violations,
-                   !violations.isEmpty
-                {
-                    DSNote(L10n.TrashSettings.zoneProblems(violations.count), kind: .error)
-                    ForEach(
-                        Array(violations.filter { !$0.invariant.isEmpty }.enumerated()),
-                        id: \.offset
-                    ) { _, violation in
-                        DSNote(L10n.TrashSettings.violation(violation.invariant, violation.detail), kind: .error)
-                    }
-                }
-            }
-            if !zone.events.isEmpty {
-                VStack(alignment: .leading, spacing: .space8) {
-                    DSFieldLabel(L10n.TrashSettings.journalHeader)
-                    VStack(alignment: .leading, spacing: .space4) {
-                        ForEach(zone.events) { event in
-                            Text(TrashEventLabel.text(for: event)).type(.body3(.regular), style: .secondary)
-                        }
-                    }
-                }
-            }
+            zoneProblems(zone)
+            zoneJournal(zone)
         }
     }
 

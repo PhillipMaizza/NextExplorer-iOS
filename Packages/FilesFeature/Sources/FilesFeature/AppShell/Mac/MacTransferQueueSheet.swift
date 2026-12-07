@@ -195,6 +195,21 @@
                 .fixedSize()
         }
 
+        @ViewBuilder
+        private func statusDetail(_ status: TransferQueueRow.Status) -> some View {
+            switch status {
+            case let .running(progress, _):
+                RegularProgressBar(value: progress, tint: progressTint)
+                    .padding(.top, .space4)
+            case let .failed(message):
+                DSNote(message, kind: .error)
+                    .lineLimit(2)
+                    .help(message)
+            case .waiting, .done:
+                EmptyView()
+            }
+        }
+
         private func rowView(_ row: TransferQueueRow) -> some View {
             HStack(spacing: .space12) {
                 FileTypeIcon(kind: (row.name as NSString).pathExtension.lowercased())
@@ -219,17 +234,7 @@
                             .type(.body3(.regular), style: .secondary)
                             .monospacedDigit()
                     }
-                    switch row.status {
-                    case let .running(progress, _):
-                        RegularProgressBar(value: progress, tint: progressTint)
-                            .padding(.top, .space4)
-                    case let .failed(message):
-                        DSNote(message, kind: .error)
-                            .lineLimit(2)
-                            .help(message)
-                    case .waiting, .done:
-                        EmptyView()
-                    }
+                    statusDetail(row.status)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 trailingButton(row)

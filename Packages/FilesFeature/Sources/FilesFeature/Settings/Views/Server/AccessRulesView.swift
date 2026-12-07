@@ -74,20 +74,42 @@ struct AccessRulesView: View {
         .background(RoundedRectangle(cornerRadius: .radiusCard).fill(Color.backgroundSecondary))
     }
 
+    private func pathField(_ rule: AccessRule) -> some View {
+        VStack(alignment: .leading, spacing: .space4) {
+            DSFieldLabel(L10n.AccessRules.pathLabel, uppercased: false)
+            DSTextField(
+                L10n.AccessRules.pathPlaceholder,
+                text: Binding(
+                    get: { store.drafts[id: rule.id]?.path ?? "" },
+                    set: { store.send(.pathChanged(id: rule.id, $0)) }
+                )
+            )
+            .textInputAutocapitalization(.never)
+            .autocorrectionDisabled()
+        }
+    }
+
+    private func removeButton(_ rule: AccessRule) -> some View {
+        HStack {
+            Spacer()
+            Button(role: .destructive) {
+                store.send(.removeRule(id: rule.id), animation: DSMotion.listDiff)
+            } label: {
+                HStack(spacing: .space4) {
+                    IconKit.delete
+                        .resizable().scaledToFit()
+                        .frame(width: .iconXSmall, height: .iconXSmall)
+                    Text(L10n.AccessRules.remove).type(.body2(.semibold))
+                }
+                .foregroundStyle(Color.negative)
+            }
+            .buttonStyle(DSPressableButtonStyle())
+        }
+    }
+
     private func ruleCard(_ rule: AccessRule) -> some View {
         VStack(alignment: .leading, spacing: Metrics.ruleSpacing) {
-            VStack(alignment: .leading, spacing: .space4) {
-                DSFieldLabel(L10n.AccessRules.pathLabel, uppercased: false)
-                DSTextField(
-                    L10n.AccessRules.pathPlaceholder,
-                    text: Binding(
-                        get: { store.drafts[id: rule.id]?.path ?? "" },
-                        set: { store.send(.pathChanged(id: rule.id, $0)) }
-                    )
-                )
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-            }
+            pathField(rule)
 
             DSToggleRow(
                 title: L10n.AccessRules.recursive,
@@ -105,21 +127,7 @@ struct AccessRulesView: View {
                 onSelect: { store.send(.permissionChanged(id: rule.id, $0)) }
             )
 
-            HStack {
-                Spacer()
-                Button(role: .destructive) {
-                    store.send(.removeRule(id: rule.id), animation: DSMotion.listDiff)
-                } label: {
-                    HStack(spacing: .space4) {
-                        IconKit.delete
-                            .resizable().scaledToFit()
-                            .frame(width: .iconXSmall, height: .iconXSmall)
-                        Text(L10n.AccessRules.remove).type(.body2(.semibold))
-                    }
-                    .foregroundStyle(Color.negative)
-                }
-                .buttonStyle(DSPressableButtonStyle())
-            }
+            removeButton(rule)
         }
         .padding(.space16)
         .frame(maxWidth: .infinity, alignment: .leading)

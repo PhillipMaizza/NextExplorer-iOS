@@ -47,47 +47,39 @@ struct MainTabToasts: ViewModifier {
         #endif
     }
 
+    private func dismissable(
+        _ message: Binding<DSToastMessage?>,
+        onDismiss: @escaping () -> Void
+    ) -> Binding<DSToastMessage?> {
+        Binding(
+            get: { message.wrappedValue },
+            set: {
+                message.wrappedValue = $0
+                if $0 == nil {
+                    onDismiss()
+                }
+            }
+        )
+    }
+
     private func outcomes(_ content: Content) -> some View {
         content
             .dsToast(
-                Binding(
-                    get: { uploadMessage },
-                    set: {
-                        uploadMessage = $0
-                        if $0 == nil {
-                            store.send(.dismissUploadToast)
-                        }
-                    }
-                ),
+                dismissable($uploadMessage) { store.send(.dismissUploadToast) },
                 extraBottomInset: extraBottomInset
             )
             .dsToast(
-                Binding(
-                    get: { downloadMessage },
-                    set: {
-                        downloadMessage = $0
-                        if $0 == nil {
-                            store.send(.dismissDownloadToast)
-                        }
-                    }
-                ),
+                dismissable($downloadMessage) { store.send(.dismissDownloadToast) },
                 extraBottomInset: extraBottomInset
             )
             .onChange(of: store.uploadToast, initial: true) { _, toast in
                 uploadMessage = toast.map(uploadToastMessage)
             }
-            .dsToast(
-                Binding(
-                    get: { signedOutMessage },
-                    set: {
-                        signedOutMessage = $0
-                        if $0 == nil, store.signedOutNotice != nil {
-                            store.send(.signedOutNoticeDismissed)
-                        }
-                    }
-                ),
-                extraBottomInset: extraBottomInset
-            )
+            .dsToast(dismissable($signedOutMessage) {
+                if store.signedOutNotice != nil {
+                    store.send(.signedOutNoticeDismissed)
+                }
+            }, extraBottomInset: extraBottomInset)
             .onChange(of: store.downloadToast, initial: true) { _, message in
                 downloadMessage = message.map(downloadToastMessage)
             }

@@ -46,27 +46,29 @@ struct UploadPickers: ViewModifier {
     let onPhotosPicked: ([PhotosPickerItem]) -> Void
     let onCameraCaptured: (URL) -> Void
 
+    private var cameraDeniedSheet: DSAlertSheet {
+        DSAlertSheet(
+            icon: .camera,
+            title: L10n.Uploads.cameraDeniedTitle,
+            message: L10n.Uploads.cameraDeniedMessage,
+            confirmTitle: L10n.Common.openSettings,
+            dismissTitle: L10n.Common.cancel,
+            closeAccessibilityLabel: L10n.Common.close,
+            onConfirm: {
+                isCameraDeniedAlertPresented = false
+                #if os(iOS)
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        UIApplication.shared.open(url)
+                    }
+                #endif
+            },
+            onDismiss: { isCameraDeniedAlertPresented = false }
+        )
+    }
+
     func body(content: Content) -> some View {
         content
-            .dsAlert(isPresented: $isCameraDeniedAlertPresented) {
-                DSAlertSheet(
-                    icon: .camera,
-                    title: L10n.Uploads.cameraDeniedTitle,
-                    message: L10n.Uploads.cameraDeniedMessage,
-                    confirmTitle: L10n.Common.openSettings,
-                    dismissTitle: L10n.Common.cancel,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onConfirm: {
-                        isCameraDeniedAlertPresented = false
-                        #if os(iOS)
-                            if let url = URL(string: UIApplication.openSettingsURLString) {
-                                UIApplication.shared.open(url)
-                            }
-                        #endif
-                    },
-                    onDismiss: { isCameraDeniedAlertPresented = false }
-                )
-            }
+            .dsAlert(isPresented: $isCameraDeniedAlertPresented) { cameraDeniedSheet }
             .fileImporter(
                 isPresented: $isFilesPickerPresented,
                 allowedContentTypes: [.item],

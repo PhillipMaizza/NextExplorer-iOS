@@ -70,22 +70,38 @@ struct RegularVolumeAssignSheet: View {
         }
     }
 
+    private var browserHeader: some View {
+        HStack(spacing: .space8) {
+            Button { browsePath = listing?.parent } label: {
+                IconKit.back.foregroundStyle(Color.macChromeSecondary)
+            }
+            .buttonStyle(.plain)
+            .disabled(listing?.parent == nil)
+            .accessibilityLabelWithTooltip(L10n.UserDetail.directoryPickerGoUp)
+            Text(listing?.current ?? "")
+                .monospaced()
+                .lineLimit(1)
+                .truncationMode(.head)
+            Spacer(minLength: .zero)
+        }
+        .macListRow(isSelected: false)
+    }
+
+    private var browserFooter: some View {
+        HStack {
+            Spacer(minLength: .zero)
+            if let current = listing?.current {
+                Button(L10n.UserDetail.directoryPickerUseThis) { store.send(.volumePathSelected(current)) }
+                    .buttonStyle(.macDS(.secondary, size: .small))
+            }
+        }
+        .padding(.vertical, .space8)
+        .macListRow(isSelected: false)
+    }
+
     private func browser(selectedPath: String) -> some View {
         VStack(spacing: .zero) {
-            HStack(spacing: .space8) {
-                Button { browsePath = listing?.parent } label: {
-                    IconKit.back.foregroundStyle(Color.macChromeSecondary)
-                }
-                .buttonStyle(.plain)
-                .disabled(listing?.parent == nil)
-                .accessibilityLabelWithTooltip(L10n.UserDetail.directoryPickerGoUp)
-                Text(listing?.current ?? "")
-                    .monospaced()
-                    .lineLimit(1)
-                    .truncationMode(.head)
-                Spacer(minLength: .zero)
-            }
-            .macListRow(isSelected: false)
+            browserHeader
             Hairline()
             ScrollView {
                 LazyVStack(spacing: .zero) {
@@ -114,15 +130,7 @@ struct RegularVolumeAssignSheet: View {
                 }
             }
             Hairline()
-            HStack {
-                Spacer(minLength: .zero)
-                if let current = listing?.current {
-                    Button(L10n.UserDetail.directoryPickerUseThis) { store.send(.volumePathSelected(current)) }
-                        .buttonStyle(.macDS(.secondary, size: .small))
-                }
-            }
-            .padding(.vertical, .space8)
-            .macListRow(isSelected: false)
+            browserFooter
         }
         .macListBox()
     }
