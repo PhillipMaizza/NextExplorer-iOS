@@ -78,7 +78,7 @@ extension ShareUploadFeatureTests {
         func anErrorThatSaysNothingAboutTheFolderStillUploads(error: FilesClientError) async {
             let calls = Calls()
             let store = store(
-                defaults: UploadDefaults(folderPath: TestFolder.photos, shouldUploadWithoutAsking: true),
+                defaults: UploadDefaults(folderPath: SampleName.photos, shouldUploadWithoutAsking: true),
                 calls: calls,
                 browse: { _, _ in throw error }
             )
@@ -155,7 +155,7 @@ extension ShareUploadFeatureTests {
         func anExpiredSessionFoundWhileCheckingTheDefaultFolderShowsSignedOut() async {
             let calls = Calls()
             let store = store(
-                defaults: UploadDefaults(folderPath: TestFolder.photos, shouldUploadWithoutAsking: true),
+                defaults: UploadDefaults(folderPath: SampleName.photos, shouldUploadWithoutAsking: true),
                 calls: calls,
                 browse: { _, _ in throw FilesClientError.sessionExpired }
             )
@@ -168,13 +168,13 @@ extension ShareUploadFeatureTests {
         func aFolderPathIsNotCheckedWhenTheUploadWaitsForATap() async {
             let browsed = LockIsolated(0)
             let store = store(
-                defaults: UploadDefaults(folderPath: TestFolder.photos),
+                defaults: UploadDefaults(folderPath: SampleName.photos),
                 browse: { _, _ in
                     browsed.withValue { $0 += 1 }
                     return Self.listing()
                 }
             )
-            await becomeReady(store, folder: TestFolder.photos)
+            await becomeReady(store, folder: SampleName.photos)
             await store.finish()
             #expect(browsed.value == 0)
         }

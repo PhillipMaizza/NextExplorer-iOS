@@ -182,7 +182,11 @@ struct BrowseDropHandlerTests {
         let staged = try BrowseDropFixtures.stagedCopy()
         defer { BrowseDropFixtures.removeStagedCopy(staged) }
 
-        let resolution = resolve(folder: BrowseDropFixtures.entry(TestFile.report), files: [staged], canUpload: true)
+        let resolution = resolve(
+            folder: BrowseDropFixtures.entry(SampleName.reportPDF),
+            files: [staged],
+            canUpload: true
+        )
         BrowseDropHandler.discard(resolution.discardedFiles)
 
         #expect(resolution.actions.isEmpty)

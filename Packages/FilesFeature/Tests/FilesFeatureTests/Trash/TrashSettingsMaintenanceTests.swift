@@ -127,12 +127,12 @@ struct TrashSettingsMaintenanceTests: TrashSettingsTestSupport {
     func latestMaintenanceComparesTimesNotText() {
         let wholeSecond = TrashZone(
             id: "z1",
-            name: TestFolder.documents,
+            name: SampleName.documents,
             lastPass: TrashPass(at: ServerTimestamp.wholeSecondString(from: MockDate.date))
         )
         let halfSecondLater = TrashZone(
             id: "z2",
-            name: TestFolder.photos,
+            name: SampleName.photos,
             lastPass: TrashPass(at: ServerTimestamp.string(from: MockDate.date.addingTimeInterval(0.5)))
         )
         var state = loadedState()

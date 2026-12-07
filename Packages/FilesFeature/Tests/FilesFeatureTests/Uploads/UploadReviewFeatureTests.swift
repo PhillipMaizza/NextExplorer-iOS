@@ -79,7 +79,7 @@ struct UploadReviewFeatureTests {
         arguments: [
             GateCase(
                 fileSizes: [100, 25],
-                destination: TestFolder.documents,
+                destination: SampleName.documents,
                 preparingCount: 0,
                 canUpload: true,
                 totalSize: 125,
@@ -95,7 +95,7 @@ struct UploadReviewFeatureTests {
             ),
             GateCase(
                 fileSizes: [100],
-                destination: TestFolder.documents,
+                destination: SampleName.documents,
                 preparingCount: 1,
                 canUpload: false,
                 totalSize: 100,
@@ -103,7 +103,7 @@ struct UploadReviewFeatureTests {
             ),
             GateCase(
                 fileSizes: [],
-                destination: TestFolder.documents,
+                destination: SampleName.documents,
                 preparingCount: 0,
                 canUpload: false,
                 totalSize: 0,
@@ -111,7 +111,7 @@ struct UploadReviewFeatureTests {
             ),
             GateCase(
                 fileSizes: [],
-                destination: TestFolder.documents,
+                destination: SampleName.documents,
                 preparingCount: 3,
                 canUpload: false,
                 totalSize: 0,

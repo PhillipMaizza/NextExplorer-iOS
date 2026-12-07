@@ -1,3 +1,4 @@
+import CoreModels
 @testable import FilesClient
 import Foundation
 import Testing
@@ -80,7 +81,7 @@ struct UploadRequestTests {
 
     @Test("A quote cannot close the filename header early")
     func quoteIsReplacedInTheHeaderOnly() throws {
-        let parts = try parse(envelope(fileName: "my \"best\" photo.jpg", destination: TestFolder.photos))
+        let parts = try parse(envelope(fileName: "my \"best\" photo.jpg", destination: SampleName.photos))
         #expect(parts.header.contains("filename=\"my 'best' photo.jpg\""))
         #expect(parts.relativePath == "my \"best\" photo.jpg", "the stored name comes from the field, quotes intact")
     }
@@ -93,7 +94,7 @@ struct UploadRequestTests {
         try Data("x".utf8).write(to: source)
         let envelopeURL = directory.appendingPathComponent(Constants.envelopeName)
 
-        for (name, destination) in [("a\0b.jpg", TestFolder.photos), (TestFile.aPhoto, "Pho\0tos")] {
+        for (name, destination) in [("a\0b.jpg", SampleName.photos), (TestFile.aPhoto, "Pho\0tos")] {
             #expect(throws: UploadRequest.EnvelopeError.self) {
                 try UploadRequest.writeEnvelope(
                     to: envelopeURL,

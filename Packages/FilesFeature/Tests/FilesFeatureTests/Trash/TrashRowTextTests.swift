@@ -22,7 +22,7 @@ struct TrashRowTextTests {
     func ownFolderDeletedBySomeoneElse() {
         let item = TrashItem(
             id: "shared",
-            name: TestFile.notes,
+            name: SampleName.notesText,
             deletedBy: .init(label: "Ada", isYou: false),
             location: .init(isPersonal: true, name: "me", parent: "Shared Folder"),
             openPath: "\(PersonalSpace.rootPath)/Shared Folder"

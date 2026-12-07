@@ -31,7 +31,7 @@ struct UploadStagingFailureTests {
         let uploader = BackgroundUploader(
             root: root, notifier: UploadNotifier { _ in }, defaults: .standard, availableCapacity: { _ in capacity }
         )
-        return try uploader.makeBatch(credentials: Harness.credentials, destination: TestFolder.photos)
+        return try uploader.makeBatch(credentials: Harness.credentials, destination: SampleName.photos)
     }
 
     private func source(

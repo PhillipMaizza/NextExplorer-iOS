@@ -65,7 +65,7 @@ extension FilesClientLiveTests {
         @Test
         func thumbnailURLReturnsNilForAnEmptyThumbnailStringRatherThanAnError() async throws {
             try stub(statusCode: 200, body: FilesClientFixture.previewThumbnailEmpty.data())
-            let url = try await makeClient().thumbnailURL(serverURL, TestFile.notes)
+            let url = try await makeClient().thumbnailURL(serverURL, SampleName.notesText)
             #expect(url == nil)
         }
 
@@ -98,7 +98,7 @@ extension FilesClientLiveTests {
         func previewFileWritesTheResponseBodyToALocalFileNamedAfterTheItem() async throws {
             let body = Data("hello world".utf8)
             stub(statusCode: 200, body: body)
-            let item = uniquePreviewItem(name: TestFile.notes)
+            let item = uniquePreviewItem(name: SampleName.notesText)
 
             let fileURL = try await makeClient().previewFile(serverURL, item)
 
@@ -122,7 +122,7 @@ extension FilesClientLiveTests {
         func previewFileSendsTheFullPathAsAQueryParameter() async throws {
             stub(statusCode: 200, body: Data())
             StubURLProtocol.capturedRequest = nil
-            let item = uniquePreviewItem(name: TestFile.notes, path: TestFolder.docs)
+            let item = uniquePreviewItem(name: SampleName.notesText, path: TestFolder.docs)
 
             let fileURL = try await makeClient().previewFile(serverURL, item)
 
@@ -135,7 +135,7 @@ extension FilesClientLiveTests {
         @Test
         func previewFileReusesTheCachedFileForAnUnchangedItemWithoutHittingTheNetworkAgain() async throws {
             stub(statusCode: 200, body: Data("first".utf8))
-            let item = uniquePreviewItem(name: TestFile.notes)
+            let item = uniquePreviewItem(name: SampleName.notesText)
             let firstURL = try await makeClient().previewFile(serverURL, item)
 
             // A second stub with different content: if the cache weren't reused, the returned
@@ -151,7 +151,7 @@ extension FilesClientLiveTests {
         @Test
         func previewFileRedownloadsWhenDateModifiedChangesEvenAtTheSamePath() async throws {
             stub(statusCode: 200, body: Data("first".utf8))
-            let original = uniquePreviewItem(name: TestFile.notes)
+            let original = uniquePreviewItem(name: SampleName.notesText)
             let firstURL = try await makeClient().previewFile(serverURL, original)
 
             stub(statusCode: 200, body: Data("second".utf8))

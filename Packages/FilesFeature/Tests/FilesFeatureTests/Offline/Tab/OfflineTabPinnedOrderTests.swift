@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import FilesClient
 @testable import FilesFeature
 import Foundation
@@ -54,7 +55,7 @@ struct OfflineTabPinnedOrderTests {
     @Test
     func searchKeepsOnlyMatchingNamesAndNeverMatchesTheFolderPath() {
         #expect(order(query: "app", .name) == [Constants.apple])
-        #expect(order(query: TestFolder.photos, .name).isEmpty, "Only the item's own name is searched")
+        #expect(order(query: SampleName.photos, .name).isEmpty, "Only the item's own name is searched")
         #expect(order(query: "zzz", .name).isEmpty)
     }
 

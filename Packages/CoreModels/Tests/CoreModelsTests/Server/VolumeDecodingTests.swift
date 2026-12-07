@@ -8,7 +8,7 @@ struct VolumeDecodingTests {
     @Test("happy path: decodes name, path and accessMode")
     func decodesFullVolume() throws {
         let volume = try CoreModelsFixture.volumeWithAccessMode.decode(Volume.self)
-        #expect(volume.name == TestFolder.media)
+        #expect(volume.name == SampleName.media)
         #expect(volume.id == "/mnt/media")
         #expect(volume.accessMode == "readOnly")
     }

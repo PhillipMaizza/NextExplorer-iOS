@@ -12,7 +12,7 @@ import TestUtils
 struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
     @Test
     func rapidRemoveDoubleTapFiresASingleRequest() async {
-        let favorite = makeFavorite(id: "1", path: TestFolder.documents)
+        let favorite = makeFavorite(id: "1", path: SampleName.documents)
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [favorite]
         let gate = AsyncGate()
@@ -40,8 +40,8 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
     func offlineSelectionOnlyActsWhenEveryPickIsKept() {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [
-            makeFavorite(id: "1", path: TestFolder.documents),
-            makeFavorite(id: "2", path: TestFolder.photos),
+            makeFavorite(id: "1", path: SampleName.documents),
+            makeFavorite(id: "2", path: SampleName.photos),
         ]
         state.selectedFavoriteIDs = ["1"]
         #expect(state.canActOnSelection)
@@ -110,7 +110,7 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
 
     @Test
     func removeTappedRemovesASingleFavoriteOnSuccess() async {
-        let favorite = makeFavorite(path: TestFolder.photos)
+        let favorite = makeFavorite(path: SampleName.photos)
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [favorite]
 

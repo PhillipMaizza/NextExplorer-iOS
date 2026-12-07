@@ -116,7 +116,7 @@ extension FilesClientLiveTests {
             )
             StubURLProtocol.capturedRequest = nil
             let folder = FileItem(
-                name: TestFolder.photos,
+                name: SampleName.photos,
                 path: TestFolder.files,
                 dateModified: MockDate.date,
                 size: 0,
@@ -155,11 +155,11 @@ extension FilesClientLiveTests {
             let responseJSON = try FilesClientFixture.uploadRenamedNotesCopy.string()
             stub(statusCode: 200, body: Data(responseJSON.utf8))
             StubURLProtocol.capturedRequest = nil
-            let fileURL = try makeTempFile(TestFile.notes, contents: Constants.uploadBody)
+            let fileURL = try makeTempFile(SampleName.notesText, contents: Constants.uploadBody)
             defer { try? FileManager.default.removeItem(at: fileURL) }
 
             try await makeClient()
-                .uploadFile(serverURL, fileURL, TestFile.notes, TestFolder.inbox) { _ in }
+                .uploadFile(serverURL, fileURL, SampleName.notesText, TestFolder.inbox) { _ in }
 
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.httpMethod == HTTPMethod.post.rawValue)
@@ -199,11 +199,11 @@ extension FilesClientLiveTests {
         func uploadFileSurfacesTheServerMessageOnRejection() async throws {
             let errorJSON = try FilesClientFixture.uploadErrorForbidden.string()
             stub(statusCode: 403, body: Data(errorJSON.utf8))
-            let fileURL = try makeTempFile(TestFile.notes, contents: "x")
+            let fileURL = try makeTempFile(SampleName.notesText, contents: "x")
             defer { try? FileManager.default.removeItem(at: fileURL) }
 
             await #expect(throws: FilesClientError.forbidden(message: "Cannot upload files to this path.")) {
-                try await makeClient().uploadFile(serverURL, fileURL, TestFile.notes, TestFolder.inbox) { _ in }
+                try await makeClient().uploadFile(serverURL, fileURL, SampleName.notesText, TestFolder.inbox) { _ in }
             }
         }
     }

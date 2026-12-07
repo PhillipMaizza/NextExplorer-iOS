@@ -1,3 +1,4 @@
+import CoreModels
 #if os(macOS)
     import ComposableArchitecture
     import CoreModels
@@ -11,13 +12,13 @@
     @MainActor
     struct SearchElsewhereTests {
         private let elsewhereHit = SearchResultItem(
-            name: TestFile.vacationPhoto,
-            path: TestFolder.documents,
+            name: SampleName.vacationJPG,
+            path: SampleName.documents,
             kind: SearchResultItem.fileKind,
             isNameMatch: true
         )
         private let insideHit = SearchResultItem(
-            name: TestFile.vacationPhoto,
+            name: SampleName.vacationJPG,
             path: TestPath.photos2026,
             kind: SearchResultItem.fileKind,
             isNameMatch: true
@@ -27,7 +28,7 @@
             clock: TestClock<Duration>,
             elsewhere: @escaping @Sendable () async throws -> SearchPage
         ) -> TestStoreOf<BrowseFeature> {
-            let state = BrowseFixtures.state(TestFolder.photos, title: TestFolder.photos)
+            let state = BrowseFixtures.state(SampleName.photos, title: SampleName.photos)
             return BrowseFixtures.store(state) {
                 $0.continuousClock = clock
                 $0.filesClient.search = { _, path, _, _ in

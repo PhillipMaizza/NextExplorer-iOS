@@ -1,3 +1,4 @@
+import CoreModels
 import TestUtils
 #if os(macOS)
     import ComposableArchitecture
@@ -19,7 +20,7 @@ import TestUtils
             kind: TestKind.text
         )
         private let folder = FileItem(
-            name: TestFolder.photos,
+            name: SampleName.photos,
             path: TestFolder.docs,
             dateModified: MockDate.date,
             size: 0,

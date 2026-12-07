@@ -16,7 +16,7 @@ struct BrowseDeleteToTrashTests {
         static let budget: Int64 = 2_000_000_000
     }
 
-    private let photo = BrowseFixtures.file(TestFile.vacationPhoto, in: TestFolder.docs)
+    private let photo = BrowseFixtures.file(SampleName.vacationJPG, in: TestFolder.docs)
     private let notes = BrowseFixtures.file(TestFile.aText, in: TestFolder.docs)
 
     private var allToTrash: DeleteImpact {

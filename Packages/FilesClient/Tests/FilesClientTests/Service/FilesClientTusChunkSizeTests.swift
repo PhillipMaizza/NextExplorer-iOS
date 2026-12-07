@@ -18,7 +18,7 @@ extension FilesClientLiveTests {
             let fileURL = try makeSparseFile(bytes: size)
             defer { try? FileManager.default.removeItem(at: fileURL) }
 
-            try await makeClient().uploadFile(serverURL, fileURL, TestFile.notes, TestFolder.inbox) { _ in }
+            try await makeClient().uploadFile(serverURL, fileURL, SampleName.notesText, TestFolder.inbox) { _ in }
 
             #expect(StubURLProtocol.requests.map(\.httpMethod) == ["GET", "POST", "PATCH"])
             #expect(StubURLProtocol.requests[1].url?.path == tusPath)
@@ -45,7 +45,7 @@ extension FilesClientLiveTests {
             let fileURL = try makeSparseFile(bytes: size)
             defer { try? FileManager.default.removeItem(at: fileURL) }
 
-            try await makeClient().uploadFile(serverURL, fileURL, TestFile.notes, TestFolder.inbox) { _ in }
+            try await makeClient().uploadFile(serverURL, fileURL, SampleName.notesText, TestFolder.inbox) { _ in }
 
             #expect(StubURLProtocol.requests.map(\.httpMethod) == ["GET", "POST", "PATCH"])
         }
@@ -60,7 +60,7 @@ extension FilesClientLiveTests {
             let fileURL = try makeTempFile(contents: "abcd")
             defer { try? FileManager.default.removeItem(at: fileURL) }
 
-            try await makeClient().uploadFile(serverURL, fileURL, TestFile.notes, TestFolder.inbox) { _ in }
+            try await makeClient().uploadFile(serverURL, fileURL, SampleName.notesText, TestFolder.inbox) { _ in }
 
             #expect(StubURLProtocol.requests.map(\.httpMethod) == ["GET", "POST", "PATCH"])
         }
@@ -79,14 +79,14 @@ extension FilesClientLiveTests {
             let service = FilesService(networkClient: .live(protocolClasses: [StubURLProtocol.self]))
             let resume = try TusResumeMemory(
                 serverURL: serverURL, scope: service.activeScope(), destination: TestFolder.inbox,
-                fileName: TestFile.notes, fingerprint: TusResumeMemory.fingerprint(of: fileURL, size: 4)
+                fileName: SampleName.notesText, fingerprint: TusResumeMemory.fingerprint(of: fileURL, size: 4)
             )
             resume.uploadURL = TusUpload.uploadURL(serverURL: serverURL, location: uploadPath)
             defer { resume.uploadURL = nil }
 
             try await service.uploadChunked(
                 FilesService.TusJob(
-                    serverURL: serverURL, fileURL: fileURL, fileName: TestFile.notes,
+                    serverURL: serverURL, fileURL: fileURL, fileName: SampleName.notesText,
                     destination: TestFolder.inbox, chunkSizeBytes: 4
                 )
             ) { _ in }
@@ -113,7 +113,7 @@ extension FilesClientLiveTests {
 
             try await service.uploadChunked(
                 FilesService.TusJob(
-                    serverURL: serverURL, fileURL: fileURL, fileName: TestFile.notes,
+                    serverURL: serverURL, fileURL: fileURL, fileName: SampleName.notesText,
                     destination: TestFolder.inbox, chunkSizeBytes: 16 * UploadSettings.bytesPerMiB
                 )
             ) { _ in }
@@ -138,7 +138,7 @@ extension FilesClientLiveTests {
             let upload = Task {
                 try await service.uploadChunked(
                     FilesService.TusJob(
-                        serverURL: serverURL, fileURL: fileURL, fileName: TestFile.notes,
+                        serverURL: serverURL, fileURL: fileURL, fileName: SampleName.notesText,
                         destination: TestFolder.inbox, chunkSizeBytes: 4
                     )
                 ) { _ in }

@@ -73,10 +73,10 @@ extension ShareUploadFeatureTests {
                 $0.authClient.me = { _ in Self.user }
                 $0
                     .uploadDefaults =
-                    .inMemory([SessionCredentials.preview.accountID: UploadDefaults(folderPath: TestFolder.photos)])
+                    .inMemory([SessionCredentials.preview.accountID: UploadDefaults(folderPath: SampleName.photos)])
                 $0.continuousClock = TestClock()
             }
-            await becomeReady(store, count: 2, folder: TestFolder.photos)
+            await becomeReady(store, count: 2, folder: SampleName.photos)
             await store.send(.uploadTapped) {
                 $0.phase = .preparing
                 $0.preparingTotal = 2
@@ -99,11 +99,11 @@ extension ShareUploadFeatureTests {
             let calls = Calls()
             let failures = [ItemFailure(index: 1, name: "x", cause: .other)]
             let store = store(
-                defaults: UploadDefaults(folderPath: TestFolder.photos),
+                defaults: UploadDefaults(folderPath: SampleName.photos),
                 calls: calls,
                 report: PreparationReport(stagedCount: 1, failures: failures)
             )
-            await becomeReady(store, folder: TestFolder.photos)
+            await becomeReady(store, folder: SampleName.photos)
             await store.send(.uploadTapped) {
                 $0.phase = .preparing
                 $0.preparingTotal = 3
@@ -127,11 +127,11 @@ extension ShareUploadFeatureTests {
             let calls = Calls()
             let failures = [ItemFailure(index: 1, name: "x", cause: .other)]
             let store = store(
-                defaults: UploadDefaults(folderPath: TestFolder.photos),
+                defaults: UploadDefaults(folderPath: SampleName.photos),
                 calls: calls,
                 report: PreparationReport(stagedCount: 1, failures: failures)
             )
-            await becomeReady(store, folder: TestFolder.photos)
+            await becomeReady(store, folder: SampleName.photos)
             await store.send(.uploadTapped) {
                 $0.phase = .preparing
                 $0.preparingTotal = 3
@@ -226,8 +226,8 @@ extension ShareUploadFeatureTests {
         @Test
         func theSheetDisappearingAfterTheUploadStartedLeavesItAlone() async {
             let calls = Calls()
-            let store = store(defaults: UploadDefaults(folderPath: TestFolder.photos), calls: calls)
-            await becomeReady(store, folder: TestFolder.photos)
+            let store = store(defaults: UploadDefaults(folderPath: SampleName.photos), calls: calls)
+            await becomeReady(store, folder: SampleName.photos)
             await uploadCleanly(store)
 
             await store.send(.viewDisappeared)
@@ -240,8 +240,8 @@ extension ShareUploadFeatureTests {
 
         @Test
         func closingAfterTheUploadStartedReportsCompleted() async {
-            let store = store(defaults: UploadDefaults(folderPath: TestFolder.photos))
-            await becomeReady(store, folder: TestFolder.photos)
+            let store = store(defaults: UploadDefaults(folderPath: SampleName.photos))
+            await becomeReady(store, folder: SampleName.photos)
             await uploadCleanly(store)
             await store.send(.cancelTapped)
             await store.receive(.delegate(.close(completed: true)))
@@ -250,8 +250,8 @@ extension ShareUploadFeatureTests {
         @Test
         func cancellingAfterTheUploadStartedStopsTheCloseTimerSoTheSheetClosesOnce() async {
             let clock = TestClock()
-            let store = store(defaults: UploadDefaults(folderPath: TestFolder.photos), clock: clock)
-            await becomeReady(store, folder: TestFolder.photos)
+            let store = store(defaults: UploadDefaults(folderPath: SampleName.photos), clock: clock)
+            await becomeReady(store, folder: SampleName.photos)
             await uploadCleanly(store)
 
             await store.send(.cancelTapped)
@@ -263,8 +263,8 @@ extension ShareUploadFeatureTests {
         @Test
         func theSheetDisappearingAfterTheUploadStartedStopsTheCloseTimer() async {
             let clock = TestClock()
-            let store = store(defaults: UploadDefaults(folderPath: TestFolder.photos), clock: clock)
-            await becomeReady(store, folder: TestFolder.photos)
+            let store = store(defaults: UploadDefaults(folderPath: SampleName.photos), clock: clock)
+            await becomeReady(store, folder: SampleName.photos)
             await uploadCleanly(store)
 
             await store.send(.viewDisappeared)

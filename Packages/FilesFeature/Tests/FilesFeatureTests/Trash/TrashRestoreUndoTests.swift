@@ -17,7 +17,7 @@ struct TrashRestoreUndoTests {
     private let restored = TrashActionResult.Entry(
         key: "t3",
         status: .restored,
-        name: TestFile.notes,
+        name: SampleName.notesText,
         restoredName: Constants.restoredName,
         path: TestPath.filesDocuments,
         isRenamed: true
@@ -34,7 +34,8 @@ struct TrashRestoreUndoTests {
     }
 
     private var summary: String {
-        [L10n.Trash.restored(1), L10n.Trash.renamed(TestFile.notes, Constants.restoredName)].joined(separator: "\n")
+        [L10n.Trash.restored(1), L10n.Trash.renamed(SampleName.notesText, Constants.restoredName)]
+            .joined(separator: "\n")
     }
 
     @Test("Undo moves what the restore brought back, under its new name, to the trash again")
@@ -76,7 +77,7 @@ struct TrashRestoreUndoTests {
     func noFolderNoUndo() async {
         let store = store {
             $0.filesClient.restoreTrash = { _, _, _, _, _ in
-                TrashActionResult(items: [.init(key: "t3", status: .restored, name: TestFile.notes)])
+                TrashActionResult(items: [.init(key: "t3", status: .restored, name: SampleName.notesText)])
             }
         }
 

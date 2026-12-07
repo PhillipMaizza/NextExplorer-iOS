@@ -130,7 +130,7 @@ struct LocalThumbnailStoreTests {
         let root = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
         let pdf = try ThumbnailFixture.pdf(in: root)
-        let text = root.appendingPathComponent(TestFile.notes)
+        let text = root.appendingPathComponent(SampleName.notesText)
         try Data("notes".utf8).write(to: text)
         let store = store(in: root)
 
@@ -231,7 +231,7 @@ struct LocalThumbnailStoreTests {
             defaults: .standard,
             availableCapacity: { _ in nil }
         )
-        var batch = try uploader.makeBatch(credentials: Harness.credentials, destination: TestFolder.photos)
+        var batch = try uploader.makeBatch(credentials: Harness.credentials, destination: SampleName.photos)
         batch.now = { MockDate.date }
         batch.thumbnailStore.seed = { _, type, path, scope, startedAt in
             seeds.append("\(type?.identifier ?? "")|\(path)|\(scope)|\(startedAt == MockDate.date)")
@@ -254,7 +254,7 @@ struct LocalThumbnailStoreTests {
             defaults: .standard,
             availableCapacity: { _ in nil }
         )
-        var batch = try uploader.makeBatch(credentials: Harness.credentials, destination: TestFolder.photos)
+        var batch = try uploader.makeBatch(credentials: Harness.credentials, destination: SampleName.photos)
         batch.writeEnvelope = { _, _, _, _, _ in throw CocoaError(.fileWriteOutOfSpace) }
         batch.thumbnailStore.seed = { _, _, path, _, _ in seeds.append(path) }
 

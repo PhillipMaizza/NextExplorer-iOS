@@ -1,3 +1,4 @@
+import CoreModels
 #if os(iOS)
     import ComposableArchitecture
     import CoreModels
@@ -16,8 +17,8 @@
             case otherItem
         }
 
-        private let report = BrowseFixtures.file(TestFile.report, in: TestFolder.docs)
-        private let notes = BrowseFixtures.file(TestFile.notes, in: TestFolder.docs)
+        private let report = BrowseFixtures.file(SampleName.reportPDF, in: TestFolder.docs)
+        private let notes = BrowseFixtures.file(SampleName.notesText, in: TestFolder.docs)
 
         private func renaming(while inspected: Inspected) -> BrowseFeature.State {
             var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs, items: [report, notes])

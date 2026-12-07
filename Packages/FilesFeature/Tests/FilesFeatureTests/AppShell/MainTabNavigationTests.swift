@@ -200,10 +200,10 @@ struct MainTabNavigationTests: MainTabTestSupport {
     @Test(
         "A typed folder path loses its slashes and spaces, and nothing left means no folder",
         arguments: [
-            PathCase(typed: TestFolder.documents, expected: TestFolder.documents),
+            PathCase(typed: SampleName.documents, expected: SampleName.documents),
             PathCase(typed: " /Documents/Reports/ ", expected: TestPath.documentsReports),
-            PathCase(typed: "//Photos//", expected: TestFolder.photos),
-            PathCase(typed: "\n/Photos\n", expected: TestFolder.photos),
+            PathCase(typed: "//Photos//", expected: SampleName.photos),
+            PathCase(typed: "\n/Photos\n", expected: SampleName.photos),
             PathCase(typed: "My Files/Trip 2026", expected: "My Files/Trip 2026"),
             PathCase(typed: "", expected: nil),
             PathCase(typed: " / ", expected: nil),
@@ -218,13 +218,13 @@ struct MainTabNavigationTests: MainTabTestSupport {
     func openedFoldersFillRecentFoldersNewestFirstWithoutRepeats() async {
         let store = makeStore()
 
-        await store.send(.browse(.navigateToDirectory(path: TestFolder.documents, title: TestFolder.documents))) {
+        await store.send(.browse(.navigateToDirectory(path: SampleName.documents, title: SampleName.documents))) {
             $0.browse.path = StackState([BrowseFeature.State(
                 serverURL: serverURL,
-                directoryPath: TestFolder.documents,
-                title: TestFolder.documents
+                directoryPath: SampleName.documents,
+                title: SampleName.documents
             )])
-            $0.recentFolders = [TestFolder.documents]
+            $0.recentFolders = [SampleName.documents]
         }
         await store.send(.browse(.navigateToDirectory(path: "Photos/Trip", title: "Trip"))) {
             $0.browse.path = StackState([BrowseFeature.State(
@@ -232,15 +232,15 @@ struct MainTabNavigationTests: MainTabTestSupport {
                 directoryPath: "Photos/Trip",
                 title: "Trip"
             )])
-            $0.recentFolders = ["Photos/Trip", TestFolder.documents]
+            $0.recentFolders = ["Photos/Trip", SampleName.documents]
         }
-        await store.send(.browse(.navigateToDirectory(path: TestFolder.documents, title: TestFolder.documents))) {
+        await store.send(.browse(.navigateToDirectory(path: SampleName.documents, title: SampleName.documents))) {
             $0.browse.path = StackState([BrowseFeature.State(
                 serverURL: serverURL,
-                directoryPath: TestFolder.documents,
-                title: TestFolder.documents
+                directoryPath: SampleName.documents,
+                title: SampleName.documents
             )])
-            $0.recentFolders = [TestFolder.documents, "Photos/Trip"]
+            $0.recentFolders = [SampleName.documents, "Photos/Trip"]
         }
         await store.send(.recentFoldersCleared) {
             $0.recentFolders = []

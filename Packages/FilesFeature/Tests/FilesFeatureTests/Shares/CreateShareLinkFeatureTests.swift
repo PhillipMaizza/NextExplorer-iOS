@@ -17,7 +17,7 @@ struct CreateShareLinkFeatureTests {
         CreateShareLinkFeature.State(
             serverURL: serverURL,
             itemName: FilesFeatureTestValue.reportName,
-            itemPath: TestFolder.documents,
+            itemPath: SampleName.documents,
             isDirectory: false,
             now: now
         )
@@ -207,7 +207,7 @@ struct CreateShareLinkFeatureTests {
         state.accessChoice = .canEdit
         let locked = FileItem(
             name: FilesFeatureTestValue.reportName,
-            path: TestFolder.documents,
+            path: SampleName.documents,
             dateModified: now,
             size: 1,
             kind: TestKind.pdf,
@@ -218,7 +218,7 @@ struct CreateShareLinkFeatureTests {
         } withDependencies: {
             $0.filesClient.fetchPreferences = { _ in UserPreferences() }
             $0.filesClient.browse = { _, _ in
-                BrowseResult(items: [locked], access: BrowseTestSupport.fullAccess, path: TestFolder.documents)
+                BrowseResult(items: [locked], access: BrowseTestSupport.fullAccess, path: SampleName.documents)
             }
         }
 

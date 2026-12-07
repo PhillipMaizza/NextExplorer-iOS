@@ -28,7 +28,7 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
             $0.volumeSheet?.selectedPath = "/srv/media"
             $0.volumeSheet?.label = "media"
         }
-        await store.send(.volumeLabelChanged(TestFolder.media)) { $0.volumeSheet?.label = TestFolder.media }
+        await store.send(.volumeLabelChanged(SampleName.media)) { $0.volumeSheet?.label = SampleName.media }
         await store.send(.volumeAccessModeChanged(.readonly)) { $0.volumeSheet?.accessMode = .readonly }
         await store.send(.volumeSubmitTapped) { $0.volumeSheet?.isSubmitting = true }
         await store.receive(\.volumeResponse.success) {
@@ -38,7 +38,7 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
         }
         #expect(calls.value == [.addVolume(
             userID: "2",
-            request: AddUserVolumeRequest(label: TestFolder.media, path: "/srv/media", accessMode: .readonly)
+            request: AddUserVolumeRequest(label: SampleName.media, path: "/srv/media", accessMode: .readonly)
         )])
     }
 
@@ -62,10 +62,10 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
     @Test(
         "The volume sheet needs a label and a path and submits only once",
         arguments: [
-            VolumeSheetCase(label: TestFolder.media, path: "/srv/media", isSubmitting: false, isSubmitEnabled: true),
+            VolumeSheetCase(label: SampleName.media, path: "/srv/media", isSubmitting: false, isSubmitEnabled: true),
             VolumeSheetCase(label: "  ", path: "/srv/media", isSubmitting: false, isSubmitEnabled: false),
-            VolumeSheetCase(label: TestFolder.media, path: "  ", isSubmitting: false, isSubmitEnabled: false),
-            VolumeSheetCase(label: TestFolder.media, path: "/srv/media", isSubmitting: true, isSubmitEnabled: false),
+            VolumeSheetCase(label: SampleName.media, path: "  ", isSubmitting: false, isSubmitEnabled: false),
+            VolumeSheetCase(label: SampleName.media, path: "/srv/media", isSubmitting: true, isSubmitEnabled: false),
         ]
     )
     func volumeSheetValidation(_ testCase: VolumeSheetCase) async {

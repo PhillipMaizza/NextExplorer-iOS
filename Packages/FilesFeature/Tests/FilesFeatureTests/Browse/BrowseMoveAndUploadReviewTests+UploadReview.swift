@@ -13,7 +13,7 @@ extension BrowseMoveAndUploadReviewTests {
     func cancellingTheUploadReviewSheetClosesIt() async {
         var state = makeState()
         state.uploadReview = UploadReviewFeature.State(
-            serverURL: BrowseTestSupport.serverURL, startingDestination: TestFolder.documents, preparingCount: 1
+            serverURL: BrowseTestSupport.serverURL, startingDestination: SampleName.documents, preparingCount: 1
         )
         let store = BrowseFixtures.store(state)
 
@@ -29,7 +29,7 @@ extension BrowseMoveAndUploadReviewTests {
         state.uploadReview = UploadReviewFeature.State(
             serverURL: BrowseTestSupport.serverURL,
             files: files,
-            startingDestination: TestFolder.documents
+            startingDestination: SampleName.documents
         )
         let discarded = LockIsolated<[[URL]]>([])
         let store = BrowseFixtures.store(state) {
@@ -62,7 +62,7 @@ extension BrowseMoveAndUploadReviewTests {
             await store.send(.beginUpload(.documents(urls))) {
                 $0.uploadReview = UploadReviewFeature.State(
                     serverURL: BrowseTestSupport.serverURL,
-                    startingDestination: TestFolder.documents
+                    startingDestination: SampleName.documents
                 )
             }
             await store.receive(\.uploadReview.presented.stage) {

@@ -47,7 +47,7 @@ struct BrowseSortAndVisibilityTests {
     private nonisolated static let small = BrowseFixtures.file("small.txt", size: 10)
     private nonisolated static let large = BrowseFixtures.file("large.txt", size: 1_000)
     private nonisolated static let photo = BrowseFixtures.file(TestFile.photo)
-    private nonisolated static let notes = BrowseFixtures.file(TestFile.notes)
+    private nonisolated static let notes = BrowseFixtures.file(SampleName.notesText)
     private nonisolated static let fileA = BrowseFixtures.file(TestFile.aText)
     private nonisolated static let fileB = BrowseFixtures.file(TestFile.bText)
 
@@ -89,13 +89,13 @@ struct BrowseSortAndVisibilityTests {
                 option: .kind,
                 direction: .ascending,
                 items: [notes, photo],
-                expected: [TestFile.photo, TestFile.notes]
+                expected: [TestFile.photo, SampleName.notesText]
             ),
             SortCase(
                 option: .kind,
                 direction: .descending,
                 items: [photo, notes],
-                expected: [TestFile.notes, TestFile.photo]
+                expected: [SampleName.notesText, TestFile.photo]
             ),
         ]
     )

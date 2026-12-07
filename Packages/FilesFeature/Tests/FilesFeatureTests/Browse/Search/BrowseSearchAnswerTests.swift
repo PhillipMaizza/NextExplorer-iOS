@@ -21,22 +21,22 @@ struct BrowseSearchAnswerTests {
         static let refreshedName = "vacation-3.jpg"
     }
 
-    private let photo = BrowseFixtures.file(TestFile.vacationPhoto, in: TestFolder.photos)
+    private let photo = BrowseFixtures.file(SampleName.vacationJPG, in: SampleName.photos)
     private let deepHit = BrowseFixtures.deepSearchHit
     private let newerHit = SearchResultItem(
         name: Constants.refreshedName,
-        path: TestFolder.photos,
+        path: SampleName.photos,
         kind: SearchResultItem.fileKind,
         isNameMatch: true
     )
 
     private var photoMatch: SearchResultItem {
-        SearchResultItem(name: TestFile.vacationPhoto, path: TestFolder.photos, kind: SearchResultItem.fileKind)
+        SearchResultItem(name: SampleName.vacationJPG, path: SampleName.photos, kind: SearchResultItem.fileKind)
     }
 
     /// The photos folder, loaded with `photo`, showing the server's answer `deepHit` to `term`.
     private func answeredState(answer: [SearchResultItem]? = nil) -> BrowseFeature.State {
-        var state = BrowseFixtures.state(TestFolder.photos, title: TestFolder.photos, items: [photo])
+        var state = BrowseFixtures.state(SampleName.photos, title: SampleName.photos, items: [photo])
         state.phase = .loaded
         state.searchQuery = TestSearch.term
         state.searchResults = IdentifiedArray(uniqueElements: answer ?? [deepHit])
@@ -224,7 +224,7 @@ struct BrowseSearchAnswerTests {
             BrowseFixtures.file(TestSearch.rankContainsFile, in: path),
             BrowseFixtures.file(TestSearch.rankPrefixFile, in: path),
             BrowseFixtures.folder(TestSearch.rankPrefixFolder, in: path),
-            BrowseFixtures.file(TestFile.notes, in: path),
+            BrowseFixtures.file(SampleName.notesText, in: path),
         ])
         state.phase = .loaded
         state.searchScope = scope

@@ -15,7 +15,7 @@ struct MainTabSessionStartTests: MainTabTestSupport {
         let state = makeState {
             $0.$offlineProgress.withLock {
                 $0.phase = .downloading
-                $0.currentName = TestFile.report
+                $0.currentName = SampleName.reportPDF
                 $0.filesTotal = 3
             }
         }

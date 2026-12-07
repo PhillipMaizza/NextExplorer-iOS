@@ -25,7 +25,7 @@ struct ShareExtensionDependenciesTests {
                 canShare: true,
                 canDownload: true
             ),
-            path: TestFolder.photos
+            path: SampleName.photos
         )
     }
 
@@ -51,8 +51,8 @@ struct ShareExtensionDependenciesTests {
             return client
         }
 
-        _ = try await filesClient.browse(serverURL, TestFolder.photos)
-        _ = try await filesClient.browse(serverURL, TestFolder.photos)
+        _ = try await filesClient.browse(serverURL, SampleName.photos)
+        _ = try await filesClient.browse(serverURL, SampleName.photos)
 
         let validators = requests.value.map { $0.value(forHTTPHeaderField: HTTPHeaderField.ifNoneMatch) }
         #expect(validators == [nil, nil], "nothing was cached, so nothing is revalidated")

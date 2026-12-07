@@ -54,7 +54,7 @@ struct BrowseKeptOfflineTests {
 
     @Test("A screen pushed for a folder carries the offline mark only when asked")
     func navigationMarksOfflineScreens() {
-        let folder = BrowseFixtures.folder(TestFolder.photos, in: "")
+        let folder = BrowseFixtures.folder(SampleName.photos, in: "")
 
         #expect(BrowseNavigation.screen(for: folder, serverURL: BrowseTestSupport.serverURL, isKeptOffline: true)
             .isKeptOffline)
@@ -62,7 +62,7 @@ struct BrowseKeptOfflineTests {
     }
 
     private let keptPhoto = BrowseFixtures.file(TestFile.aPhoto, in: TestPath.docsLowercase, size: 1)
-    private let savedNotes = BrowseFixtures.file(TestFile.notes, in: TestPath.docsLowercase, size: 1)
+    private let savedNotes = BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 1)
 
     private func listing(_ items: [FileItem], access: FileAccess = BrowseTestSupport.fullAccess) -> CachedDirectory {
         CachedDirectory(path: TestPath.docsLowercase, items: items, access: access, fetchedAt: MockDate.date)
@@ -130,7 +130,7 @@ struct BrowseKeptOfflineTests {
     @Test("Share hands the kept copies of the picked files to the share sheet, leaving folders out")
     func shareHandsTheKeptCopiesOver() async {
         let copy = URL(fileURLWithPath: "/kept/\(TestFile.aPhoto)")
-        let folder = BrowseFixtures.folder(TestFolder.photos, in: TestPath.docsLowercase)
+        let folder = BrowseFixtures.folder(SampleName.photos, in: TestPath.docsLowercase)
         var state = BrowseFixtures.loadedState(TestPath.docsLowercase, items: [keptPhoto, folder])
         state.isSelecting = true
         state.selectedItemIDs = [keptPhoto.id, folder.id]
@@ -159,7 +159,7 @@ struct BrowseKeptOfflineTests {
     @Test("A saved listing and the kept one merge, the saved entry winning for a file in both")
     func mergingKeepsTheSavedEntry() {
         let saved = listing([savedNotes])
-        let kept = listing([keptPhoto, BrowseFixtures.file(TestFile.notes, in: TestPath.docsLowercase, size: 9)])
+        let kept = listing([keptPhoto, BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 9)])
 
         #expect(CachedDirectory.merging(saved: saved, kept: kept)?.items == [savedNotes, keptPhoto])
         #expect(CachedDirectory.merging(saved: saved, kept: nil) == saved)

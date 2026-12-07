@@ -1,3 +1,4 @@
+import CoreModels
 #if os(macOS)
     import ComposableArchitecture
     import CoreModels
@@ -12,7 +13,7 @@
     @MainActor
     struct BrowseTabInspectorCarryTests {
         private let serverURL = BrowseTestSupport.serverURL
-        private let photos = BrowseFixtures.folder(TestFolder.photos)
+        private let photos = BrowseFixtures.folder(SampleName.photos)
 
         private nonisolated func metadata(of item: FileItem) -> FileMetadata {
             FileMetadata(

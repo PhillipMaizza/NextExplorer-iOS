@@ -34,7 +34,7 @@ extension ShareUploadFeatureTests {
 
         /// A ready sheet over two named files whose staging pass records the renames it was given.
         private func readyStore(renames: LockIsolated<[[Int: String]]>) async -> Store {
-            let store = store(count: 2, defaults: UploadDefaults(folderPath: TestFolder.photos))
+            let store = store(count: 2, defaults: UploadDefaults(folderPath: SampleName.photos))
             let names = sharedNames
             store.dependencies.sharedItems.names = { names }
             store.dependencies.sharedItems.prepare = { _, _, _, passed, _ in
@@ -48,7 +48,7 @@ extension ShareUploadFeatureTests {
             await store.receive(\.accountsLoaded) { $0.accounts = [credentials] }
             await store.receive(\.sessionLoaded) {
                 $0.credentials = credentials
-                $0.destination = TestFolder.photos
+                $0.destination = SampleName.photos
                 $0.phase = .checking
             }
             await store.receive(\.connectionChecked) { $0.phase = .ready }

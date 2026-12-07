@@ -115,7 +115,7 @@ struct SearchTermTests {
         MatchCase(term: Constants.literalGlob, name: "aab.txt", matches: false),
         MatchCase(term: "(1)*", name: "(1) copy.txt", matches: true),
         // Text is looked for anywhere, case aside.
-        MatchCase(term: "VAC", name: TestFile.vacationPhoto, matches: true),
+        MatchCase(term: "VAC", name: SampleName.vacationJPG, matches: true),
         // The same letters spelled composed or decomposed are the same letters.
         MatchCase(term: "r\u{E9}sum\u{E9}", name: "Re\u{301}sume\u{301}.pdf", matches: true),
         MatchCase(term: "re\u{301}sume\u{301}", name: "R\u{E9}sum\u{E9}.pdf", matches: true),
@@ -235,7 +235,7 @@ struct SearchTermTests {
         isNameMatch: true
     )
     private static let notesResult = SearchResultItem(
-        name: TestFile.notes,
+        name: SampleName.notesText,
         path: TestFolder.docs,
         kind: SearchResultItem.fileKind,
         matchLine: TestSearch.rankTerm,

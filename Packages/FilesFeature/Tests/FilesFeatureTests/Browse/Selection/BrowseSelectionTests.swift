@@ -79,10 +79,10 @@ struct BrowseSelectionTests {
     func bulkDeleteTappedChecksShareImpactForEverySelectedItem() async {
         let checked = LockIsolated<[Set<String>]>([])
         let inFolder = [
-            BrowseFixtures.folder(folder.name, in: TestFolder.documents),
-            BrowseFixtures.file(file.name, in: TestFolder.documents),
+            BrowseFixtures.folder(folder.name, in: SampleName.documents),
+            BrowseFixtures.file(file.name, in: SampleName.documents),
         ]
-        var state = BrowseFixtures.state(TestFolder.documents, items: inFolder, access: BrowseTestSupport.fullAccess)
+        var state = BrowseFixtures.state(SampleName.documents, items: inFolder, access: BrowseTestSupport.fullAccess)
         state.isSelecting = true
         state.selectedItemIDs = Set(inFolder.map(\.id))
         let store = BrowseFixtures.store(state) {
@@ -274,8 +274,8 @@ struct BrowseSelectionTests {
 
         @Test("Bulk download queues the picked files in listing order and leaves select mode")
         func bulkDownloadTappedQueuesTheSelectionInListingOrderAndLeavesSelectMode() async {
-            let photos = BrowseFixtures.folder(TestFolder.photos, in: TestFolder.files)
-            let notes = BrowseFixtures.file(TestFile.notes, in: TestFolder.files, size: 1)
+            let photos = BrowseFixtures.folder(SampleName.photos, in: TestFolder.files)
+            let notes = BrowseFixtures.file(SampleName.notesText, in: TestFolder.files, size: 1)
             let report = BrowseFixtures.file("report.txt", in: TestFolder.files, size: 1)
             var state = BrowseFixtures.state(
                 TestFolder.files,
@@ -296,7 +296,7 @@ struct BrowseSelectionTests {
 
         @Test("Save to Device ignores a folder")
         func downloadTappedIgnoresAFolder() async {
-            let photos = BrowseFixtures.folder(TestFolder.photos, in: TestFolder.files)
+            let photos = BrowseFixtures.folder(SampleName.photos, in: TestFolder.files)
             let store = BrowseFixtures.store(BrowseFixtures.state(
                 TestFolder.files,
                 items: [photos],

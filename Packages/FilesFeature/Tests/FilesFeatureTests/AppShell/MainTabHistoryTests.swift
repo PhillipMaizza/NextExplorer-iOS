@@ -59,7 +59,7 @@ struct MainTabHistoryTests {
     func inspectorFollowsTheVisibleTab() async {
         var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)
         state.selectedTab = .favorites
-        state.favorites.infoItem = BrowseFixtures.file(TestFile.notes, in: TestPath.docsLowercase, size: 1)
+        state.favorites.infoItem = BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 1)
         state.favorites.infoPhase = .loaded
         #expect(state.isInspectorOpen)
 
@@ -81,7 +81,7 @@ struct MainTabHistoryTests {
         var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)
         state.selectedTab = .favorites
         var pushed = folder("docs")
-        pushed.infoItem = BrowseFixtures.file(TestFile.notes, in: TestPath.docsLowercase, size: 1)
+        pushed.infoItem = BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 1)
         pushed.infoPhase = .loaded
         state.favorites.path.append(pushed)
         #expect(state.isInspectorOpen)
@@ -100,7 +100,7 @@ struct MainTabHistoryTests {
         var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)
         state.selectedTab = .downloads
         state.downloads.serverURL = TestHost.serverURL
-        state.downloads.tableSelection = [TestFile.notes]
+        state.downloads.tableSelection = [SampleName.notesText]
         #expect(state.isInspectorOpen)
 
         let store = TestStore(initialState: state) { MainTabFeature() }
@@ -144,7 +144,7 @@ struct MainTabHistoryTests {
         state.selectedTab = .trash
         #expect(!state.canGoBack)
 
-        let deleted = TrashItem(id: "t2", name: TestFolder.photos, isDirectory: true)
+        let deleted = TrashItem(id: "t2", name: SampleName.photos, isDirectory: true)
         state.trash.folder = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: deleted)
         #expect(state.canGoBack)
         #expect(state.canGoUp)

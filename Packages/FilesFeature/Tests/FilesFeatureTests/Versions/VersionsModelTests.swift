@@ -154,7 +154,7 @@ struct VersionsModelTests {
         #expect(replaced.value.isEmpty)
 
         await model.replaceConfirmed(replacement)?.value
-        #expect(model.statusMessage == L10n.FileInfo.versionReplaced(TestFile.notes))
+        #expect(model.statusMessage == L10n.FileInfo.versionReplaced(SampleName.notesText))
         #expect(replaced.value == ["\(item.id)|\(version.id)|\(TestPath.docsNotes)"])
         #expect(model.replacement == nil)
         #expect(didChangeFiles.value)

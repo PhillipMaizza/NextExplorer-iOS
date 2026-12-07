@@ -13,7 +13,7 @@ struct TrashFolderModeTests {
         static let chosen: Set<TrashEntry.ID> = [TestFile.photo]
     }
 
-    private let folder = TrashItem(id: "t2", name: TestFolder.photos, isDirectory: true, shareCount: 1)
+    private let folder = TrashItem(id: "t2", name: SampleName.photos, isDirectory: true, shareCount: 1)
 
     private func store(_ mode: Mode, isRestoring: Bool = false) -> TestStoreOf<TrashFolderFeature> {
         var state = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: folder)

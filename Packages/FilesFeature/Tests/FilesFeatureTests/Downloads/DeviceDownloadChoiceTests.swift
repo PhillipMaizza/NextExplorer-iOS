@@ -1,3 +1,4 @@
+import CoreModels
 import TestUtils
 #if os(iOS)
     import ComposableArchitecture
@@ -17,7 +18,7 @@ import TestUtils
             kind: TestKind.text
         )
         private let folder = FileItem(
-            name: TestFolder.photos,
+            name: SampleName.photos,
             path: TestFolder.docs,
             dateModified: MockDate.date,
             size: 0,
@@ -118,7 +119,7 @@ import TestUtils
                 status: .queued,
                 saveTarget: .device(.share)
             )
-            #expect(job.fileName == "\(TestFolder.photos).\(TestKind.archive)")
+            #expect(job.fileName == "\(SampleName.photos).\(TestKind.archive)")
             #expect(job.deviceDestination == .share)
             job.saveTarget = nil
             #expect(job.deviceDestination == .files)

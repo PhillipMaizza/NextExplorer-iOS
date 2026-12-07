@@ -36,7 +36,7 @@ extension FilesClientLiveTests {
             let client = makeClient()
 
             await #expect(throws: FilesClientError.timedOut) {
-                _ = try await client.createFolder(serverURL, TestFolder.docs, TestFolder.photos)
+                _ = try await client.createFolder(serverURL, TestFolder.docs, SampleName.photos)
             }
             await #expect(throws: FilesClientError.timedOut) {
                 _ = try await client.createFile(serverURL, TestFolder.docs, TestFile.aText)

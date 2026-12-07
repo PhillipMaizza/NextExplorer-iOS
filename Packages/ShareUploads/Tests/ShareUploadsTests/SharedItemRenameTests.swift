@@ -1,3 +1,4 @@
+import CoreModels
 import Foundation
 @testable import ShareUploads
 import Testing
@@ -19,14 +20,14 @@ struct SharedItemRenameTests {
 
     @Test("A typed name replaces the part before the extension, trimmed, and keeps the extension")
     func renameKeepsTheExtension() {
-        #expect(SharedItemLoader.renamed(TestFile.report, to: Constants.paddedQuarterly) == Constants
+        #expect(SharedItemLoader.renamed(SampleName.reportPDF, to: Constants.paddedQuarterly) == Constants
             .quarterlyName)
         #expect(SharedItemLoader.renamed(Constants.photoBase, to: Constants.quarterly) == Constants.quarterly)
     }
 
     @Test("No name, or a blank one, keeps the item's own name", arguments: [nil, "", "   "])
     func blankKeepsTheName(base: String?) {
-        #expect(SharedItemLoader.renamed(TestFile.report, to: base) == TestFile.report)
+        #expect(SharedItemLoader.renamed(SampleName.reportPDF, to: base) == SampleName.reportPDF)
     }
 
     @Test("The editable part is the suggested name without its last extension")
@@ -49,10 +50,10 @@ struct SharedItemRenameTests {
             .appendingPathComponent("RenameTests-\(TestID.uuid().uuidString)")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
-        let file = root.appendingPathComponent(TestFile.report)
+        let file = root.appendingPathComponent(SampleName.reportPDF)
         try Data(Constants.bytes.utf8).write(to: file)
         let uploader = BackgroundUploader(root: root, notifier: UploadNotifier { _ in }, defaults: .standard)
-        let batch = try uploader.makeBatch(credentials: Harness.credentials, destination: TestFolder.photos)
+        let batch = try uploader.makeBatch(credentials: Harness.credentials, destination: SampleName.photos)
 
         let staged = try await SharedItemLoader.stageFile(
             at: file,

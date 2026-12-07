@@ -123,13 +123,13 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [
             makeFavorite(id: Constants.billsID, path: Constants.bills),
-            makeFavorite(id: Constants.photosID, path: TestFolder.photos),
+            makeFavorite(id: Constants.photosID, path: SampleName.photos),
         ]
 
         let billsHit = hit
         let photosHit = SearchResultItem(
             name: Constants.photosInternet,
-            path: TestFolder.photos,
+            path: SampleName.photos,
             kind: SearchResultItem.fileKind
         )
         let clock = TestClock()
@@ -143,7 +143,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
                 searchedPaths.withValue { _ = $0.insert(path) }
                 switch path {
                 case Constants.bills: return [billsHit]
-                case TestFolder.photos: return [photosHit]
+                case SampleName.photos: return [photosHit]
                 default: return []
                 }
             }
@@ -160,7 +160,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
             $0.searchPhase = .loaded
         }
 
-        #expect(searchedPaths.value == [Constants.bills, TestFolder.photos])
+        #expect(searchedPaths.value == [Constants.bills, SampleName.photos])
     }
 
     @Test

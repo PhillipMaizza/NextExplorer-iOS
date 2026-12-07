@@ -72,7 +72,7 @@ extension BrowseClipboardTests {
     func pasteIsANoOpWhenCopyingAFolderIntoASubdirectoryOfItself() async {
         let state = makeState("Media/Photos/2024")
         state.$clipboard.withLock { $0 = FileClipboard(
-            items: [BrowseFixtures.folder(TestFolder.photos, in: TestFolder.media)],
+            items: [BrowseFixtures.folder(SampleName.photos, in: SampleName.media)],
             operation: .copy
         ) }
         let store = BrowseFixtures.store(state)
@@ -82,7 +82,7 @@ extension BrowseClipboardTests {
 
     @Test("Duplicate copies the selection into its own folder and lets the server number the copy")
     func duplicateCopiesTheSelectionIntoItsOwnFolderLettingTheServerRename() async {
-        let original = BrowseFixtures.file(TestFile.aText, in: TestFolder.documents)
+        let original = BrowseFixtures.file(TestFile.aText, in: SampleName.documents)
         var state = makeState()
         state.items = [original]
         state.selectedItemIDs = [original.id]
@@ -103,14 +103,14 @@ extension BrowseClipboardTests {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
             $0.pendingTransferRetry = BrowseFeature.TransferRetry(
-                items: [original], destination: TestFolder.documents, operation: .copy, shouldClearClipboard: false,
+                items: [original], destination: SampleName.documents, operation: .copy, shouldClearClipboard: false,
                 resolution: .keepBoth
             )
         }
         gate.open()
         await BrowseFixtures.receiveCopyIntoOpenFolder(
             store,
-            listed: [BrowseFixtures.file("a 2.txt", in: TestFolder.documents)],
+            listed: [BrowseFixtures.file("a 2.txt", in: SampleName.documents)],
             message: L10n.Browse.transferCopied(1),
             clearsClipboard: false
         )
@@ -130,7 +130,7 @@ extension BrowseClipboardTests {
 
     @Test("Paste on a folder row checks that folder's listing for clashes, as the web's Paste on a folder does")
     func pasteIntoAFolderRowChecksThatFolder() async {
-        let photos = BrowseFixtures.folder(TestFolder.photos, in: TestFolder.documents)
+        let photos = BrowseFixtures.folder(SampleName.photos, in: SampleName.documents)
         let clash = BrowseFixtures.file(incoming.name, in: photos.id)
         let asked = LockIsolated<[String]>([])
         var state = makeState()

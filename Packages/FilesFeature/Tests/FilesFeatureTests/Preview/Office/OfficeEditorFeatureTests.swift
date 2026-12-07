@@ -24,7 +24,7 @@ struct OfficeEditorFeatureTests {
     private let serverURL = URL(string: TestHost.serverURLString)!
     private let item = FileItem(
         name: TestFile.letter,
-        path: TestFolder.documents,
+        path: SampleName.documents,
         dateModified: MockDate.date,
         size: 4096,
         kind: TestKind.word

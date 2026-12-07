@@ -16,7 +16,7 @@ struct SharedItemLoaderStagingTests {
 
     func batch(in root: URL) throws -> UploadBatch {
         let uploader = BackgroundUploader(root: root, notifier: UploadNotifier { _ in }, defaults: .standard)
-        return try uploader.makeBatch(credentials: Harness.credentials, destination: TestFolder.photos)
+        return try uploader.makeBatch(credentials: Harness.credentials, destination: SampleName.photos)
     }
 
     func envelopeText(_ file: UploadBatch.StagedFile) throws -> String {

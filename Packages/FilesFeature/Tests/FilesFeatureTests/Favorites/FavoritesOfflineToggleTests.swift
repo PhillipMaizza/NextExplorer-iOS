@@ -87,7 +87,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
     @Test
     func bulkOfflinePinsTheSelectedFavoritesThatAreNotOfflineYet() async {
         let first = makeFavorite(id: "A", path: Constants.nestedPath)
-        let second = makeFavorite(id: "B", path: TestFolder.photos, position: 1)
+        let second = makeFavorite(id: "B", path: SampleName.photos, position: 1)
         let store = store {
             $0.favorites = [first, second]
             $0.isSelecting = true

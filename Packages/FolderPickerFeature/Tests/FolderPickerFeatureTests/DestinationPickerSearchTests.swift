@@ -14,7 +14,7 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
     func searchRunsRecursivelyScopedToCurrentFolderAndClearsOnDrillDown() async {
         let clock = TestClock()
         let searchScope = LockIsolated<String?>(nil)
-        let mediaFolders = [folder(TestFolder.photos, path: TestFolder.media)]
+        let mediaFolders = [folder(SampleName.photos, path: SampleName.media)]
         let store = mediaBrowsingStore(clock: clock, searchScope: searchScope)
 
         await store.send(.onAppear) { $0.phase = .loading }
@@ -31,13 +31,13 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
             $0.searchPhase = .loaded
             $0.searchResults = [summerFolderResult(path: TestPath.mediaPhotos2024)]
         }
-        #expect(searchScope.value == TestFolder.media)
+        #expect(searchScope.value == SampleName.media)
 
         await store.send(.searchResultTapped(summerFolderResult(path: TestPath.mediaPhotos2024))) {
             $0.searchQuery = ""
             $0.searchResults = []
             $0.searchPhase = .idle
-            startLoading(&$0, at: "Media/Photos/2024/Summer", history: [TestFolder.media])
+            startLoading(&$0, at: "Media/Photos/2024/Summer", history: [SampleName.media])
         }
         await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: mediaFolders) }
     }
@@ -49,7 +49,7 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
         TestStore(
             initialState: DestinationPickerFeature.State(
                 serverURL: serverURL,
-                items: [file(TestFile.aText, path: TestFolder.media)]
+                items: [file(TestFile.aText, path: SampleName.media)]
             )
         ) {
             DestinationPickerFeature()
@@ -58,16 +58,16 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
             $0.continuousClock = clock
             $0.filesClient.browse = { _, _ in
                 BrowseResult(
-                    items: [folder(TestFolder.photos, path: TestFolder.media)],
+                    items: [folder(SampleName.photos, path: SampleName.media)],
                     access: access(),
-                    path: TestFolder.media
+                    path: SampleName.media
                 )
             }
             $0.filesClient.search = { _, path, _, _ in
                 searchScope.setValue(path)
                 return [
                     summerFolderResult(path: TestPath.mediaPhotos2024),
-                    SearchResultItem(name: TestFile.notes, path: TestPath.mediaPhotos, kind: TestKind.text),
+                    SearchResultItem(name: SampleName.notesText, path: TestPath.mediaPhotos, kind: TestKind.text),
                 ]
             }
         }
@@ -80,7 +80,7 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
         TestStore(
             initialState: DestinationPickerFeature.State(
                 serverURL: serverURL,
-                items: [file(TestFile.aText, path: TestFolder.media)]
+                items: [file(TestFile.aText, path: SampleName.media)]
             )
         ) {
             DestinationPickerFeature()
@@ -89,7 +89,7 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
             $0.continuousClock = clock
             $0.filesClient.search = { _, _, query, _ in
                 queries.withValue { $0.append(query) }
-                return [summerFolderResult(path: TestFolder.media)]
+                return [summerFolderResult(path: SampleName.media)]
             }
         }
     }
@@ -110,7 +110,7 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
         await clock.advance(by: TestSearchTiming.lastMoment)
         await store.receive(\.searchResultsResponse) {
             $0.searchPhase = .loaded
-            $0.searchResults = [summerFolderResult(path: TestFolder.media)]
+            $0.searchResults = [summerFolderResult(path: SampleName.media)]
         }
         #expect(queries.value == [PickerConstants.searchTerm])
     }
@@ -132,7 +132,7 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
         await clock.advance(by: TestSearchTiming.restOfDebounce)
         await store.receive(\.searchResultsResponse) {
             $0.searchPhase = .loaded
-            $0.searchResults = [summerFolderResult(path: TestFolder.media)]
+            $0.searchResults = [summerFolderResult(path: SampleName.media)]
         }
         #expect(queries.value == [PickerConstants.searchTerm])
     }
@@ -141,13 +141,13 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
     func aShortTermFiltersTheFoldersByName() async {
         var state = DestinationPickerFeature.State(
             serverURL: serverURL,
-            items: [file(TestFile.aText, path: TestFolder.media)]
+            items: [file(TestFile.aText, path: SampleName.media)]
         )
         finishLoad(
             &state,
             folders: [
-                folder(TestFolder.photos, path: TestFolder.media),
-                folder(PickerConstants.workFolder, path: TestFolder.media),
+                folder(SampleName.photos, path: SampleName.media),
+                folder(PickerConstants.workFolder, path: SampleName.media),
             ]
         )
         let clock = TestClock()
@@ -169,14 +169,14 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
 
         #expect(!store.state.showsSearchResults)
         #expect(store.state.isSearchTermTooShort)
-        #expect(store.state.displayedFolders.map(\.name) == [TestFolder.photos])
+        #expect(store.state.displayedFolders.map(\.name) == [SampleName.photos])
         #expect(queries.value.isEmpty)
     }
 
     @Test("An empty or blank term lists every folder, a searchable one shows the search instead")
     func theListingFollowsTheTerm() {
         var state = DestinationPickerFeature.State(serverURL: serverURL, items: [])
-        finishLoad(&state, folders: [folder(TestFolder.photos), folder(PickerConstants.workFolder)])
+        finishLoad(&state, folders: [folder(SampleName.photos), folder(PickerConstants.workFolder)])
 
         state.searchQuery = TestValue.blank
         #expect(state.displayedFolders.count == 2)
@@ -196,7 +196,7 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
         #expect(!state.isRefiningSearch)
         state.searchResults = []
         #expect(!state.isRefiningSearch)
-        state.searchResults = [summerFolderResult(path: TestFolder.media)]
+        state.searchResults = [summerFolderResult(path: SampleName.media)]
         #expect(state.isRefiningSearch)
         state.searchPhase = .loaded
         #expect(!state.isRefiningSearch)
@@ -230,7 +230,7 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
         await store.send(.searchResultsResponse(.success([]), term: PickerConstants.searchTerm))
         await store.receive(\.searchResultsResponse) {
             $0.searchPhase = .loaded
-            $0.searchResults = [summerFolderResult(path: TestFolder.media)]
+            $0.searchResults = [summerFolderResult(path: SampleName.media)]
         }
         #expect(queries.value == [PickerConstants.longerSearchTerm], "asked without waiting out the debounce")
     }

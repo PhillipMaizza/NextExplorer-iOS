@@ -89,7 +89,7 @@ struct BrowseDropReducerTests {
 
     @Test(
         "Dropping rows on a folder moves them all there in one request",
-        arguments: [[TestFile.report], [TestFile.aPDF, "b.pdf"]]
+        arguments: [[SampleName.reportPDF], [TestFile.aPDF, "b.pdf"]]
     )
     func droppingRowsOnAFolderMovesThemThere(names: [String]) async {
         let rows = names.map { BrowseDropFixtures.entry($0) }
@@ -135,7 +135,7 @@ struct BrowseDropReducerTests {
 
     @Test("Dropping rows from the same folder on the background moves nothing")
     func droppingRowsFromTheSameFolderOnTheBackgroundMovesNothing() async {
-        let report = BrowseDropFixtures.entry(TestFile.report)
+        let report = BrowseDropFixtures.entry(SampleName.reportPDF)
         let store = BrowseFixtures.store(state(items: [report]))
 
         await store.send(.itemsDroppedFromOtherWindow([report], destination: TestFolder.docs))
@@ -143,7 +143,7 @@ struct BrowseDropReducerTests {
 
     @Test("Moving rows onto a folder needs the right to delete from this one")
     func droppingOnAFolderNeedsDeleteAccess() async {
-        let report = BrowseDropFixtures.entry(TestFile.report)
+        let report = BrowseDropFixtures.entry(SampleName.reportPDF)
         let store = BrowseFixtures.store(state(items: [report, archive], access: access(canDelete: false)))
 
         await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive))
@@ -161,8 +161,8 @@ struct BrowseDropReducerTests {
 
     @Test("A name clash on the drop raises the transfer conflict prompt")
     func aNameClashOnTheDropRaisesTheTransferConflictPrompt() async {
-        let report = BrowseDropFixtures.entry(TestFile.report)
-        let clash = BrowseDropFixtures.entry(TestFile.report, in: "Docs/Archive")
+        let report = BrowseDropFixtures.entry(SampleName.reportPDF)
+        let clash = BrowseDropFixtures.entry(SampleName.reportPDF, in: "Docs/Archive")
         let store = BrowseFixtures.store(state(items: [report, archive])) {
             $0.filesClient.browse = { _, path in BrowseResult(
                 items: [clash],
@@ -188,7 +188,7 @@ struct BrowseDropReducerTests {
 
     @Test("Cancel while the drop still checks the destination ends the run and reads the folder again")
     func cancelDuringTheConflictCheckEndsTheRunAndReloads() async {
-        let report = BrowseDropFixtures.entry(TestFile.report)
+        let report = BrowseDropFixtures.entry(SampleName.reportPDF)
         let favorites = AsyncGate()
         let listings = LockIsolated(0)
         let store = BrowseFixtures.store(state(items: [report, archive])) {
@@ -228,7 +228,7 @@ struct BrowseDropReducerTests {
 
     @Test("A rejected move shows the server's message and keeps the row")
     func aRejectedMoveSurfacesTheServerMessage() async {
-        let report = BrowseDropFixtures.entry(TestFile.report)
+        let report = BrowseDropFixtures.entry(SampleName.reportPDF)
         let rejection = FilesClientError.forbidden(message: "Read only folder")
         let store = BrowseFixtures.store(state(items: [report, archive])) {
             $0.filesClient.browse = { _, path in BrowseResult(
@@ -288,7 +288,7 @@ struct BrowseDropReducerTests {
 
     @Test("Dropped files on a file row are ignored")
     func droppedFilesOnAFileRowAreIgnored() async {
-        let report = BrowseDropFixtures.entry(TestFile.report)
+        let report = BrowseDropFixtures.entry(SampleName.reportPDF)
         let store = BrowseFixtures.store(state(items: [report]))
 
         await store.send(.filesDroppedOnFolder([URL(fileURLWithPath: "/tmp/a.jpg")], folder: report))

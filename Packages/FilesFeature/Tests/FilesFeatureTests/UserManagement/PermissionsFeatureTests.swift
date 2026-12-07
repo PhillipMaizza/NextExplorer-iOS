@@ -29,8 +29,8 @@ struct PermissionsFeatureTests {
     let chownCalls = LockIsolated<[ChownCall]>([])
 
     func file(
-        _ name: String = TestFile.report,
-        path: String = TestFolder.documents,
+        _ name: String = SampleName.reportPDF,
+        path: String = SampleName.documents,
         kind: String = "pdf"
     ) -> FileItem {
         FileItem(name: name, path: path, dateModified: MockDate.date, size: 10, kind: kind)

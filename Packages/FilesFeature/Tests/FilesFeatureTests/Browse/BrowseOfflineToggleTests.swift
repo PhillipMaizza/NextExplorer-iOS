@@ -15,10 +15,10 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
         static let nested = "Nested"
     }
 
-    private let photo = BrowseFixtures.file(TestFile.vacationPhoto, in: TestFolder.docs)
+    private let photo = BrowseFixtures.file(SampleName.vacationJPG, in: TestFolder.docs)
     private let trips = BrowseFixtures.folder(TestFolder.trips, in: TestFolder.docs)
     private let other = BrowseFixtures.folder(Constants.other, in: TestFolder.docs)
-    private let tripsPhoto = BrowseFixtures.file(TestFile.vacationPhoto, in: TestPath.docsTrips)
+    private let tripsPhoto = BrowseFixtures.file(SampleName.vacationJPG, in: TestPath.docsTrips)
     private let nested = BrowseFixtures.folder(Constants.nested, in: TestPath.docsTrips)
 
     @Test

@@ -46,15 +46,15 @@ extension FilesClientLiveTests {
             try stub(statusCode: 201, body: FilesClientFixture.itemMutationFolderUploadReserved.data())
             StubURLProtocol.capturedRequest = nil
 
-            let name = try await makeClient().reserveFolderUpload(serverURL, TestFolder.inbox, TestFolder.documents)
+            let name = try await makeClient().reserveFolderUpload(serverURL, TestFolder.inbox, SampleName.documents)
 
-            #expect(name == "\(TestFolder.documents) (1)")
+            #expect(name == "\(SampleName.documents) (1)")
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.httpMethod == HTTPMethod.post.rawValue)
             #expect(request.url?.path == "/api/upload/folder-session")
             let body = try #require(StubURLProtocol.capturedRequestBody)
             let bodyJSON = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
-            #expect(bodyJSON == ["uploadTo": TestFolder.inbox, "sourceRoot": TestFolder.documents])
+            #expect(bodyJSON == ["uploadTo": TestFolder.inbox, "sourceRoot": SampleName.documents])
         }
 
         @Test
@@ -63,7 +63,7 @@ extension FilesClientLiveTests {
             stub(statusCode: 201, body: Data(json.utf8))
             StubURLProtocol.capturedRequest = nil
             let item = FileItem(
-                name: TestFolder.documents,
+                name: SampleName.documents,
                 path: "",
                 dateModified: MockDate.date,
                 size: 0,
@@ -80,14 +80,14 @@ extension FilesClientLiveTests {
             let bodyJSON = try #require(try JSONSerialization.jsonObject(with: body) as? [String: Any])
             #expect(bodyJSON["destination"] as? String == "")
             let items = try #require(bodyJSON["items"] as? [[String: String]])
-            #expect(items == [["name": TestFolder.documents, "path": ""]])
+            #expect(items == [["name": SampleName.documents, "path": ""]])
         }
 
         @Test
         func compressItemMapsReadOnlyDestinationToAServerError() async throws {
             stub(statusCode: 403, body: Data())
             let item = FileItem(
-                name: TestFolder.documents,
+                name: SampleName.documents,
                 path: "",
                 dateModified: MockDate.date,
                 size: 0,
@@ -106,7 +106,7 @@ extension FilesClientLiveTests {
                 headers: [HTTPHeaderField.contentType: "application/x-ndjson; charset=utf-8"]
             )
             let item = FileItem(
-                name: TestFolder.documents,
+                name: SampleName.documents,
                 path: "",
                 dateModified: MockDate.date,
                 size: 0,
@@ -127,7 +127,7 @@ extension FilesClientLiveTests {
                 headers: [HTTPHeaderField.contentType: "application/x-ndjson"]
             )
             let item = FileItem(
-                name: TestFolder.documents,
+                name: SampleName.documents,
                 path: "",
                 dateModified: MockDate.date,
                 size: 0,

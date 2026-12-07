@@ -41,7 +41,7 @@ extension UserManagementTestSupport {
     }
 
     var media: UserVolume {
-        UserVolume(id: "v9", userId: "2", label: TestFolder.media, path: "/srv/media", accessMode: .readonly)
+        UserVolume(id: "v9", userId: "2", label: SampleName.media, path: "/srv/media", accessMode: .readonly)
     }
 
     func makeUser(

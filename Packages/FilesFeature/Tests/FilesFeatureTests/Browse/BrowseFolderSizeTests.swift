@@ -10,7 +10,7 @@ import TestUtils
 @MainActor
 struct BrowseFolderSizeTests {
     private let docs = BrowseFixtures.folder(TestFolder.docs)
-    private let notesFile = BrowseFixtures.file(TestFile.notes, size: 7)
+    private let notesFile = BrowseFixtures.file(SampleName.notesText, size: 7)
 
     private func loadedState(mode: FolderSizeMode = .full) -> BrowseFeature.State {
         var state = BrowseFixtures.loadedState(items: [docs, notesFile])

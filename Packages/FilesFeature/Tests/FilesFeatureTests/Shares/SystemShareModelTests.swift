@@ -16,7 +16,7 @@ struct SystemShareModelTests {
         static let local = URL(fileURLWithPath: "/device/report.pdf")
     }
 
-    private let report = BrowseFixtures.file(TestFile.report, in: TestFolder.docs)
+    private let report = BrowseFixtures.file(SampleName.reportPDF, in: TestFolder.docs)
 
     private func model(download: @escaping @Sendable (URL, FileItem) async throws -> URL) -> SystemShareModel {
         withDependencies {

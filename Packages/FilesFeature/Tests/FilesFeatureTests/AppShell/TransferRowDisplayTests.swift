@@ -1,3 +1,4 @@
+import CoreModels
 import DesignSystem
 @testable import FilesFeature
 import Localization
@@ -10,7 +11,7 @@ struct TransferRowDisplayTests {
     @Test(arguments: [
         (TransferQueueRow.Status.waiting, true, Color.secondaryDS, String?.some(L10n.Uploads.statusWaiting)),
         (.running(progress: 0.5, detail: TestFile.aText), false, Color.primaryDS, nil),
-        (.done(TestFile.notes), false, Color.primaryDS, TestFile.notes),
+        (.done(SampleName.notesText), false, Color.primaryDS, SampleName.notesText),
         (.failed(TestFailure.offline), false, Color.primaryDS, TestFailure.offline),
     ])
     func onlyWaitingRowsDimTheirName(
@@ -27,7 +28,7 @@ struct TransferRowDisplayTests {
     @Test(arguments: [
         (TransferQueueRow.Status.waiting, nil, nil, nil),
         (.running(progress: nil, detail: nil), nil, nil, nil),
-        (.done(TestFile.notes), IconKit.checkmarkCircleFill, Color.positiveText, L10n.Common.done),
+        (.done(SampleName.notesText), IconKit.checkmarkCircleFill, Color.positiveText, L10n.Common.done),
         (.failed(TestFailure.offline), IconKit.errorFill, Color.negativeText, nil),
     ])
     func finishedRowsCarryABadge(status: TransferQueueRow.Status, icon: Image?, tint: Color?, label: String?) {
@@ -39,7 +40,7 @@ struct TransferRowDisplayTests {
     @Test(arguments: [
         (TransferQueueRow.Status.waiting, TransferRowAction?.some(.cancel), IconKit.closeCircle, Color.secondaryDS),
         (.running(progress: nil, detail: nil), .cancel, IconKit.closeCircle, Color.secondaryDS),
-        (.done(TestFile.notes), nil, IconKit.checkmarkCircleFill, Color.positive),
+        (.done(SampleName.notesText), nil, IconKit.checkmarkCircleFill, Color.positive),
         (.failed(TestFailure.offline), .retry, IconKit.retry, Color.accent),
     ])
     func phoneControlFollowsTheStatus(

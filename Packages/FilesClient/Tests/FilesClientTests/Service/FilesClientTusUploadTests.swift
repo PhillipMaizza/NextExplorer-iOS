@@ -42,7 +42,7 @@ extension FilesClientLiveTests {
 
             try await service.uploadChunked(
                 FilesService.TusJob(
-                    serverURL: serverURL, fileURL: fileURL, fileName: TestFile.notes,
+                    serverURL: serverURL, fileURL: fileURL, fileName: SampleName.notesText,
                     destination: TestFolder.inbox, chunkSizeBytes: 6
                 )
             ) { _ in }
@@ -71,7 +71,7 @@ extension FilesClientLiveTests {
 
             try await service.uploadChunked(
                 FilesService.TusJob(
-                    serverURL: serverURL, fileURL: fileURL, fileName: TestFile.notes,
+                    serverURL: serverURL, fileURL: fileURL, fileName: SampleName.notesText,
                     destination: TestFolder.inbox, chunkSizeBytes: 4
                 )
             ) { _ in }
@@ -97,7 +97,7 @@ extension FilesClientLiveTests {
             await #expect(throws: FilesClientError.serverMessage(statusCode: 500, message: reason)) {
                 try await service.uploadChunked(
                     FilesService.TusJob(
-                        serverURL: serverURL, fileURL: fileURL, fileName: TestFile.notes,
+                        serverURL: serverURL, fileURL: fileURL, fileName: SampleName.notesText,
                         destination: TestFolder.inbox, chunkSizeBytes: 4
                     )
                 ) { _ in }
@@ -119,7 +119,7 @@ extension FilesClientLiveTests {
 
             try await service.uploadChunked(
                 FilesService.TusJob(
-                    serverURL: serverURL, fileURL: fileURL, fileName: TestFile.notes,
+                    serverURL: serverURL, fileURL: fileURL, fileName: SampleName.notesText,
                     destination: TestFolder.inbox, chunkSizeBytes: 4
                 )
             ) { _ in }
@@ -137,7 +137,7 @@ extension FilesClientLiveTests {
 
             try await service.uploadChunked(
                 FilesService.TusJob(
-                    serverURL: serverURL, fileURL: fileURL, fileName: TestFile.notes,
+                    serverURL: serverURL, fileURL: fileURL, fileName: SampleName.notesText,
                     destination: TestFolder.inbox, chunkSizeBytes: 4
                 )
             ) { _ in }
@@ -170,7 +170,7 @@ extension FilesClientLiveTests {
             let fileURL = try makeTempFile(contents: "abcd")
             defer { try? FileManager.default.removeItem(at: fileURL) }
 
-            try await makeClient().uploadFile(serverURL, fileURL, TestFile.notes, TestFolder.inbox) { _ in }
+            try await makeClient().uploadFile(serverURL, fileURL, SampleName.notesText, TestFolder.inbox) { _ in }
 
             #expect(StubURLProtocol.requests.map(\.httpMethod) == ["GET", "POST", "GET", "POST", "PATCH"])
             #expect(memory.mebibytes == 96)
@@ -191,7 +191,7 @@ extension FilesClientLiveTests {
             defer { try? FileManager.default.removeItem(at: fileURL) }
 
             await #expect(throws: FilesClientError.serverMessage(statusCode: 413, message: "too big")) {
-                try await makeClient().uploadFile(serverURL, fileURL, TestFile.notes, TestFolder.inbox) { _ in }
+                try await makeClient().uploadFile(serverURL, fileURL, SampleName.notesText, TestFolder.inbox) { _ in }
             }
         }
 
@@ -212,7 +212,7 @@ extension FilesClientLiveTests {
 
             try await service.uploadChunked(
                 FilesService.TusJob(
-                    serverURL: serverURL, fileURL: fileURL, fileName: TestFile.notes,
+                    serverURL: serverURL, fileURL: fileURL, fileName: SampleName.notesText,
                     destination: TestFolder.inbox, chunkSizeBytes: 4
                 )
             ) { _ in }
@@ -235,7 +235,7 @@ extension FilesClientLiveTests {
             await #expect(throws: FilesClientError.server(statusCode: 502)) {
                 try await service.uploadChunked(
                     FilesService.TusJob(
-                        serverURL: serverURL, fileURL: fileURL, fileName: TestFile.notes,
+                        serverURL: serverURL, fileURL: fileURL, fileName: SampleName.notesText,
                         destination: TestFolder.inbox, chunkSizeBytes: 4
                     )
                 ) { _ in }
@@ -247,7 +247,7 @@ extension FilesClientLiveTests {
             await #expect(throws: FilesClientError.server(statusCode: 507)) {
                 try await service.uploadChunked(
                     FilesService.TusJob(
-                        serverURL: serverURL, fileURL: fileURL, fileName: TestFile.notes,
+                        serverURL: serverURL, fileURL: fileURL, fileName: SampleName.notesText,
                         destination: TestFolder.inbox, chunkSizeBytes: 4
                     )
                 ) { _ in }
@@ -267,7 +267,7 @@ extension FilesClientLiveTests {
             await #expect(throws: FilesClientError.server(statusCode: 404)) {
                 try await service.uploadChunked(
                     FilesService.TusJob(
-                        serverURL: serverURL, fileURL: fileURL, fileName: TestFile.notes,
+                        serverURL: serverURL, fileURL: fileURL, fileName: SampleName.notesText,
                         destination: TestFolder.inbox, chunkSizeBytes: 4
                     )
                 ) { _ in }

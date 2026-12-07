@@ -166,7 +166,7 @@ struct BrowseOfflineCacheTests {
 
     @Test("A successful browse warms the immediate subfolders only, not files")
     func aSuccessfulBrowsePrefetchesImmediateSubfoldersOnly() async {
-        let folder = BrowseFixtures.folder(TestFolder.photos, in: TestPath.docsLowercase)
+        let folder = BrowseFixtures.folder(SampleName.photos, in: TestPath.docsLowercase)
         let file = BrowseFixtures.file(TestFile.aText, in: TestPath.docsLowercase, size: 1)
         let favorites = AsyncGate()
         let prefetched = LockIsolated<[String]>([])

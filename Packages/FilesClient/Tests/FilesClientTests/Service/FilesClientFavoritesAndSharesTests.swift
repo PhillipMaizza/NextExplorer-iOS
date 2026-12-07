@@ -27,20 +27,20 @@ extension FilesClientLiveTests {
             let favoriteJSON = try FilesClientFixture.favoriteStar.data()
             stub(statusCode: 200, body: favoriteJSON)
             StubURLProtocol.capturedRequest = nil
-            let favorite = try await makeClient().addFavorite(serverURL, TestFolder.photos)
-            #expect(favorite.path == TestFolder.photos)
+            let favorite = try await makeClient().addFavorite(serverURL, SampleName.photos)
+            #expect(favorite.path == SampleName.photos)
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.httpMethod == HTTPMethod.post.rawValue)
             let body = try #require(StubURLProtocol.capturedRequestBody)
             let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
-            #expect(json["path"] == TestFolder.photos)
+            #expect(json["path"] == SampleName.photos)
         }
 
         @Test
         func addFavoriteMaps401ToSessionExpired() async throws {
             stub(statusCode: 401, body: Data())
             await #expect(throws: FilesClientError.sessionExpired) {
-                _ = try await makeClient().addFavorite(serverURL, TestFolder.photos)
+                _ = try await makeClient().addFavorite(serverURL, SampleName.photos)
             }
         }
 
@@ -48,19 +48,19 @@ extension FilesClientLiveTests {
         func removeFavoriteSendsThePathInTheDELETEBody() async throws {
             try stub(statusCode: 200, body: FilesClientFixture.commonEmptyArray.data())
             StubURLProtocol.capturedRequest = nil
-            try await makeClient().removeFavorite(serverURL, TestFolder.photos)
+            try await makeClient().removeFavorite(serverURL, SampleName.photos)
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.httpMethod == HTTPMethod.delete.rawValue)
             let body = try #require(StubURLProtocol.capturedRequestBody)
             let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
-            #expect(json["path"] == TestFolder.photos)
+            #expect(json["path"] == SampleName.photos)
         }
 
         @Test
         func removeFavoriteMaps500ToServerErrorWithStatusCode() async throws {
             stub(statusCode: 500, body: Data())
             await #expect(throws: FilesClientError.server(statusCode: 500)) {
-                try await makeClient().removeFavorite(serverURL, TestFolder.photos)
+                try await makeClient().removeFavorite(serverURL, SampleName.photos)
             }
         }
 

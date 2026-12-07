@@ -1,3 +1,4 @@
+import CoreModels
 import TestUtils
 #if os(macOS)
     import AppKit
@@ -18,7 +19,7 @@ import TestUtils
         @Test("An invalid name from an in place rename says why and asks nothing")
         func anInvalidNameFromAnInPlaceRenameSaysWhyAndAsksNothing() async {
             let item = FileItem(
-                name: TestFile.report,
+                name: SampleName.reportPDF,
                 path: TestFolder.docs,
                 dateModified: MockDate.date,
                 size: 1,

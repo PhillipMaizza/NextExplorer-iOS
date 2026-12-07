@@ -47,7 +47,7 @@ struct PresentationMappingTests {
     @Test(arguments: [
         (DownloadQueueFeature.DownloadJob.Status.queued, TransferQueueRow.Status.waiting),
         (.downloading, .running(progress: nil, detail: TestFile.bText)),
-        (.completed, .done(TestFile.notes)),
+        (.completed, .done(SampleName.notesText)),
         (.failed(TestFailure.serverDown), .failed(TestFailure.serverDown)),
     ])
     func downloadJobMapsToTransferStatus(
@@ -62,7 +62,7 @@ struct PresentationMappingTests {
             kind: TestKind.text
         )
         let job = DownloadQueueFeature.DownloadJob(id: TestID.uuid(), item: item, status: status)
-        #expect(job.transferStatus(detail: TestFile.bText, savedLabel: TestFile.notes) == expected)
+        #expect(job.transferStatus(detail: TestFile.bText, savedLabel: SampleName.notesText) == expected)
     }
 
     @Test(arguments: [

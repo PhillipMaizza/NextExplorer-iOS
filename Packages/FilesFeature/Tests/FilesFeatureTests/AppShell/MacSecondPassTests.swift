@@ -1,3 +1,4 @@
+import CoreModels
 import TestUtils
 #if os(macOS)
     import ComposableArchitecture
@@ -228,7 +229,7 @@ import TestUtils
             let copy = try await MacOpenWithCopy.make(from: source, named: "../report.pdf")
             defer { try? FileManager.default.removeItem(at: copy.deletingLastPathComponent()) }
 
-            #expect(copy.lastPathComponent == TestFile.report)
+            #expect(copy.lastPathComponent == SampleName.reportPDF)
             #expect(copy.path.contains("/PreviewCache/\(MacOpenWithCopy.directoryName)/"))
             #expect(!FileManager.default.isWritableFile(atPath: copy.path))
             #expect(FileManager.default.isWritableFile(atPath: source.path))

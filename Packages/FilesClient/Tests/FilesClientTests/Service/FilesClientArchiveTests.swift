@@ -29,7 +29,7 @@ extension FilesClientLiveTests {
 
             let listing = try await makeClient().listArchive(serverURL, archive, "")
 
-            #expect(listing.entries.map(\.name) == [TestFolder.photos, TestFile.notes, TestFile.photo])
+            #expect(listing.entries.map(\.name) == [SampleName.photos, SampleName.notesText, TestFile.photo])
             #expect(listing.entries[0].isDirectory)
             #expect(listing.entries[0].size == nil)
             #expect(listing.entries[1].isEncrypted)
@@ -62,22 +62,22 @@ extension FilesClientLiveTests {
 
         @Test
         func downloadArchiveEntryFetchesOnlyThatEntry() async throws {
-            stub(statusCode: 200, body: Data(TestFile.notes.utf8))
+            stub(statusCode: 200, body: Data(SampleName.notesText.utf8))
             StubURLProtocol.capturedRequest = nil
 
             let url = try await makeClient().downloadArchiveEntry(
                 serverURL,
                 archive,
-                "\(TestFolder.photos)/\(TestFile.photo)"
+                "\(SampleName.photos)/\(TestFile.photo)"
             )
             defer { try? FileManager.default.removeItem(at: url) }
 
-            #expect(try String(contentsOf: url, encoding: .utf8) == TestFile.notes)
+            #expect(try String(contentsOf: url, encoding: .utf8) == SampleName.notesText)
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.httpMethod == HTTPMethod.get.rawValue)
             #expect(request.url?.path == "/api/archive/entry")
             #expect(request.url?.query(percentEncoded: true)?
-                .contains("entry=\(TestFolder.photos)%2F\(TestFile.photo)") == true)
+                .contains("entry=\(SampleName.photos)%2F\(TestFile.photo)") == true)
         }
 
         @Test

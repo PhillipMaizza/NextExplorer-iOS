@@ -18,8 +18,8 @@ struct BrowseSearchTimingTests {
     }
 
     private let hit = SearchResultItem(
-        name: TestFile.vacationPhoto,
-        path: TestFolder.photos,
+        name: SampleName.vacationJPG,
+        path: SampleName.photos,
         kind: SearchResultItem.fileKind
     )
 
@@ -147,7 +147,7 @@ struct BrowseSearchTimingTests {
 
     @Test("Choosing the scope already in use changes nothing and asks nothing")
     func choosingTheSameScopeIsANoOp() async {
-        var state = BrowseFixtures.state(TestFolder.photos)
+        var state = BrowseFixtures.state(SampleName.photos)
         state.searchQuery = TestSearch.term
         state.searchResults = [hit]
         let clock = TestClock()

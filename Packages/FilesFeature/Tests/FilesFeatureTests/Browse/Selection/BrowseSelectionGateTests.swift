@@ -10,7 +10,7 @@ import TestUtils
 @MainActor
 struct BrowseSelectionGateTests {
     private let photo = BrowseFixtures.file(TestFile.aPhoto, in: TestPath.docsLowercase, size: 1)
-    private let notes = BrowseFixtures.file(TestFile.notes, in: TestPath.docsLowercase, size: 1)
+    private let notes = BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 1)
 
     @Test("A saved copy shown with no network offers select mode only when something in it is kept")
     func selectModeNeedsAKeptItemOffline() {

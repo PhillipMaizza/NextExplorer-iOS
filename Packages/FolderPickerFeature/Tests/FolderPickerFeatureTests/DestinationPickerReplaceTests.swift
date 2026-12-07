@@ -15,7 +15,7 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
 
     private func loadedState() -> DestinationPickerFeature.State {
         var state = DestinationPickerFeature.State(serverURL: serverURL, replacing: source())
-        finishLoad(&state, folders: [folder(TestFolder.documents), file(TestFile.bText, path: TestFolder.inbox)])
+        finishLoad(&state, folders: [folder(SampleName.documents), file(TestFile.bText, path: TestFolder.inbox)])
         return state
     }
 
@@ -37,7 +37,7 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
                     items: [
                         file(TestFile.bText, path: path),
                         file(TestFile.aText, path: path),
-                        folder(TestFolder.documents, path: path),
+                        folder(SampleName.documents, path: path),
                     ],
                     access: access(),
                     path: path
@@ -49,7 +49,7 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
         await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.foldersResponse.success) {
             finishLoad(&$0, folders: [
-                folder(TestFolder.documents, path: TestFolder.inbox),
+                folder(SampleName.documents, path: TestFolder.inbox),
                 file(TestFile.bText, path: TestFolder.inbox),
             ])
         }
@@ -65,7 +65,7 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
         await store.send(.rowSelected(picked.id)) { $0.selectedFilePath = picked.id }
         #expect(store.state.canConfirm)
 
-        await store.send(.rowSelected(folder(TestFolder.documents).id)) { $0.selectedFilePath = nil }
+        await store.send(.rowSelected(folder(SampleName.documents).id)) { $0.selectedFilePath = nil }
         #expect(!store.state.canConfirm)
     }
 
@@ -103,8 +103,8 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
             $0.filesClient.browse = { _, path in BrowseResult(items: [], access: access(), path: path) }
         }
 
-        await store.send(.folderTapped(folder(TestFolder.documents))) {
-            $0.directoryPath = TestFolder.documents
+        await store.send(.folderTapped(folder(SampleName.documents))) {
+            $0.directoryPath = SampleName.documents
             $0.navigationHistory = [TestFolder.inbox]
             $0.selectedFilePath = nil
             $0.phase = .loading
@@ -126,7 +126,7 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
         state.searchQuery = TestSearch.term
         state.searchPhase = .loading
         let store = TestStore(initialState: state) { DestinationPickerFeature() }
-        let hit = SearchResultItem(name: TestFile.bText, path: TestFolder.documents, kind: TestKind.text)
+        let hit = SearchResultItem(name: TestFile.bText, path: SampleName.documents, kind: TestKind.text)
         let sourceHit = SearchResultItem(name: TestFile.aText, path: TestFolder.inbox, kind: TestKind.text)
 
         await store.send(.searchResultsResponse(.success([hit, sourceHit]), term: TestSearch.term)) {
@@ -137,17 +137,17 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
 
     @Test
     func tappingAFileResultOpensItsFolderAndPicksIt() async {
-        let picked = file(TestFile.bText, path: TestFolder.documents)
+        let picked = file(TestFile.bText, path: SampleName.documents)
         var state = loadedState()
         state.searchQuery = "note"
-        state.searchResults = [SearchResultItem(name: TestFile.bText, path: TestFolder.documents, kind: TestKind.text)]
+        state.searchResults = [SearchResultItem(name: TestFile.bText, path: SampleName.documents, kind: TestKind.text)]
         let store = TestStore(initialState: state) { DestinationPickerFeature() } withDependencies: {
             $0.filesClient.browse = { _, path in BrowseResult(items: [picked], access: access(), path: path) }
         }
-        let hit = SearchResultItem(name: TestFile.bText, path: TestFolder.documents, kind: TestKind.text)
+        let hit = SearchResultItem(name: TestFile.bText, path: SampleName.documents, kind: TestKind.text)
 
         await store.send(.searchResultTapped(hit)) {
-            $0.directoryPath = TestFolder.documents
+            $0.directoryPath = SampleName.documents
             $0.navigationHistory = [TestFolder.inbox]
             $0.searchQuery = ""
             $0.searchResults = []

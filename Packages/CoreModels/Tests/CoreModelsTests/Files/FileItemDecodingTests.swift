@@ -26,7 +26,7 @@ struct FileItemDecodingTests {
     @Test("decodes a full directory listing entry")
     func decodesFullEntry() throws {
         let item = try CoreModelsFixture.fileItemDirectoryWithThumbnail.decode(FileItem.self)
-        #expect(item.name == TestFolder.photos)
+        #expect(item.name == SampleName.photos)
         #expect(item.isDirectory == true)
         #expect(item.supportsThumbnail == true)
     }
@@ -233,7 +233,7 @@ struct FileItemDecodingTests {
     )
     func directoryIsNotUnsupportedForPreview() {
         let item = FileItem(
-            name: TestFolder.documents,
+            name: SampleName.documents,
             path: "",
             dateModified: MockDate.date,
             size: 0,
@@ -301,7 +301,7 @@ struct FileItemDecodingTests {
     @Test("round-trips through Codable")
     func codableRoundTrip() throws {
         let original = FileItem(
-            name: TestFile.report,
+            name: SampleName.reportPDF,
             path: TestPath.homeDocs,
             dateModified: MockDate.date,
             size: 2048,

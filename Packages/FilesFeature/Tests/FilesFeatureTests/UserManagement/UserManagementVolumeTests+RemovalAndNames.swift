@@ -37,7 +37,7 @@ extension UserManagementVolumeTests {
         (" VOLUMES ", false),
         (TestPath.personalSpace, false),
         ("Shared", true),
-        (TestFolder.media, true)
+        (SampleName.media, true)
     ])
     func aLabelTheServerKeepsForItselfCannotBeAssigned(label: String, isAccepted: Bool) {
         var sheet = UserManagementFeature.VolumeSheetState(userID: "2")

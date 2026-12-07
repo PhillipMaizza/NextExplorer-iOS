@@ -249,7 +249,7 @@ extension FilesClientLiveTests {
             try expectRequest(.get, "/api/favorites")
             expectNoBody()
             #expect(favorites.map(\.id) == [Constants.firstFavoriteID, Constants.favoriteID])
-            #expect(favorites.map(\.path) == [TestFolder.photos, TestFolder.docs])
+            #expect(favorites.map(\.path) == [SampleName.photos, TestFolder.docs])
             #expect(favorites.map(\.label) == [nil, Constants.workLabel])
             #expect(favorites.map(\.position) == [0, 1])
         }

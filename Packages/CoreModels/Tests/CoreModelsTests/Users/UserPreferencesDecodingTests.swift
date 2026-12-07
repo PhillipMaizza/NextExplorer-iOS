@@ -49,7 +49,7 @@ struct UserPreferencesDecodingTests {
         #expect(prefs.folderSorts == [
             TestPath.documentsWork: work,
             TestPath.photos2026: photos,
-            TestFolder.media: media,
+            SampleName.media: media,
         ])
         #expect(prefs.folderSort(for: "/" + TestPath.photos2026) == photos)
     }

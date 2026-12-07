@@ -11,7 +11,7 @@ import TestUtils
 struct PreviewChromeTests {
     private func editingState() -> BrowseFeature.State {
         var state = BrowseFixtures.state(access: BrowseTestSupport.fullAccess)
-        state.previewItem = BrowseFixtures.file(TestFile.notes, size: 10)
+        state.previewItem = BrowseFixtures.file(SampleName.notesText, size: 10)
         state.textContent = "hello"
         return state
     }
@@ -52,7 +52,7 @@ struct PreviewChromeTests {
         }
 
         await store.send(.textPreview(.saveAndClose("hello world"))) { $0.textPreview.closeFlow = .savingThenClosing }
-        await store.receive(\.textSaveTapped) { $0.savingTexts = [TestFile.notes: "hello world"] }
+        await store.receive(\.textSaveTapped) { $0.savingTexts = [SampleName.notesText: "hello world"] }
         await store.receive(\.textSaveResponse) {
             $0.savingTexts = [:]
             $0.textContent = "hello world"
@@ -77,7 +77,7 @@ struct PreviewChromeTests {
         }
 
         await store.send(.textPreview(.saveAndClose("x"))) { $0.textPreview.closeFlow = .savingThenClosing }
-        await store.receive(\.textSaveTapped) { $0.savingTexts = [TestFile.notes: "x"] }
+        await store.receive(\.textSaveTapped) { $0.savingTexts = [SampleName.notesText: "x"] }
         await store.receive(\.textSaveResponse) {
             $0.savingTexts = [:]
             $0.textSaveError = FilesClientError.server(statusCode: 500).userMessage
@@ -128,7 +128,7 @@ struct PreviewChromeTests {
 
     @Test("The gallery starts playing the media file it opened on, and swiping away stops it")
     func galleryAutoplaysTheOpeningMediaFile() async {
-        let clip = BrowseFixtures.file(TestFile.clip, size: 10)
+        let clip = BrowseFixtures.file(SampleName.clipMP4, size: 10)
         let store = BrowseFixtures.store()
 
         await store.send(.gallery(.appeared(clip))) { $0.gallery.playingItemID = clip.id }
@@ -158,7 +158,7 @@ struct PreviewChromeTests {
 
     @Test("A document's Open button presents it, and closing clears it")
     func itemOpenedPresentsAndClears() async {
-        let document = BrowseFixtures.file(TestFile.report, size: 10)
+        let document = BrowseFixtures.file(SampleName.reportPDF, size: 10)
         let store = BrowseFixtures.store()
 
         await store.send(.gallery(.itemOpened(document))) { $0.gallery.openedItem = document }
@@ -167,7 +167,7 @@ struct PreviewChromeTests {
 
     @Test("A share target set on a preview host is the one its sheet shows")
     func shareTargetChangedSetsTheHostTarget() async {
-        let file = BrowseFixtures.file(TestFile.notes, size: 10)
+        let file = BrowseFixtures.file(SampleName.notesText, size: 10)
         let store = BrowseFixtures.store()
 
         await store.send(.shareTargetChanged(file)) { $0.shareTarget = file }

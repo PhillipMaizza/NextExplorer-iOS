@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import FilesClient
 @testable import FilesFeature
 import Foundation
@@ -9,7 +10,7 @@ import TestUtils
 @MainActor
 struct OfflineTabFeatureTests {
     private func makeDownload(
-        fileName: String = TestFile.report
+        fileName: String = SampleName.reportPDF
     ) -> LocalDownload {
         LocalDownload(
             url: URL(fileURLWithPath: "/tmp/SavedEarlier/\(fileName)"),

@@ -24,14 +24,14 @@ struct BrowseSearchTests {
         "Searching this folder fills in matches from the loaded items at once, then asks the server scoped to the folder"
     )
     func thisFolderSearchPreFillsFromLoadedItemsThenHitsTheBackendScopedToTheCurrentDirectory() async {
-        let loadedMatch = BrowseFixtures.file(TestFile.vacationPhoto, in: TestFolder.photos)
-        let loadedNonMatch = BrowseFixtures.file(TestFile.notes, in: TestFolder.photos)
+        let loadedMatch = BrowseFixtures.file(SampleName.vacationJPG, in: SampleName.photos)
+        let loadedNonMatch = BrowseFixtures.file(SampleName.notesText, in: SampleName.photos)
         let deepHit = BrowseFixtures.deepSearchHit
         let clock = TestClock()
         let scopePath = LockIsolated<[String]>([])
         let store = BrowseFixtures.store(BrowseFixtures.state(
-            TestFolder.photos,
-            title: TestFolder.photos,
+            SampleName.photos,
+            title: SampleName.photos,
             items: [loadedMatch, loadedNonMatch]
         )) {
             $0.continuousClock = clock
@@ -44,8 +44,8 @@ struct BrowseSearchTests {
         await store.send(.searchQueryChanged(TestSearch.term)) {
             $0.searchQuery = TestSearch.term
             $0.searchResults = [SearchResultItem(
-                name: TestFile.vacationPhoto,
-                path: TestFolder.photos,
+                name: SampleName.vacationJPG,
+                path: SampleName.photos,
                 kind: SearchResultItem.fileKind
             )]
             $0.searchPhase = .loading
@@ -56,7 +56,7 @@ struct BrowseSearchTests {
             $0.searchPhase = .loaded
             $0.searchResults = [deepHit]
         }
-        #expect(scopePath.value == [TestFolder.photos])
+        #expect(scopePath.value == [SampleName.photos])
     }
 
     @Test("A query shorter than the minimum keeps the instant matches and never asks the server")
@@ -93,7 +93,7 @@ struct BrowseSearchTests {
 
     @Test("Favorites matching the query show at once within the scope, before the server answers")
     func matchingFavoritesShowInstantlyWithinTheScope() async {
-        var state = BrowseFixtures.state(TestFolder.photos, title: TestFolder.photos)
+        var state = BrowseFixtures.state(SampleName.photos, title: SampleName.photos)
         state.favoritePaths = ["Photos/Trips/Vacation 2024", "Work/Vacation Plans", "Photos/Album"]
         let clock = TestClock()
         let store = BrowseFixtures.store(state) {
@@ -139,7 +139,7 @@ struct BrowseSearchTests {
         let deepHit = BrowseFixtures.deepSearchHit
         let clock = TestClock()
         let calls = LockIsolated(0)
-        let store = BrowseFixtures.store(BrowseFixtures.state(TestFolder.photos, title: TestFolder.photos)) {
+        let store = BrowseFixtures.store(BrowseFixtures.state(SampleName.photos, title: SampleName.photos)) {
             $0.continuousClock = clock
             $0.filesClient.search = { _, _, _, _ in
                 calls.withValue { $0 += 1 }
@@ -187,11 +187,11 @@ struct BrowseSearchTests {
 
     @Test("Searching everywhere asks the server from the root, whatever folder is open")
     func everywhereSearchHitsTheBackendFromTheRoot() async {
-        var state = BrowseFixtures.state(TestFolder.photos, title: TestFolder.photos)
+        var state = BrowseFixtures.state(SampleName.photos, title: SampleName.photos)
         state.searchScope = .everywhere
         let result = SearchResultItem(
-            name: TestFile.vacationPhoto,
-            path: TestFolder.photos,
+            name: SampleName.vacationJPG,
+            path: SampleName.photos,
             kind: SearchResultItem.fileKind
         )
         let clock = TestClock()
@@ -223,7 +223,7 @@ struct BrowseSearchTests {
     func clearingTheSearchQueryCancelsAnInFlightSearchAndClearsResults() async {
         let clock = TestClock()
         let calls = LockIsolated(0)
-        let store = BrowseFixtures.store(BrowseFixtures.state(items: [BrowseFixtures.file(TestFile.vacationPhoto)])) {
+        let store = BrowseFixtures.store(BrowseFixtures.state(items: [BrowseFixtures.file(SampleName.vacationJPG)])) {
             $0.continuousClock = clock
             $0.filesClient.search = { _, _, _, _ in
                 calls.withValue { $0 += 1 }
@@ -234,7 +234,7 @@ struct BrowseSearchTests {
         await store.send(.searchQueryChanged(TestSearch.term)) {
             $0.searchQuery = TestSearch.term
             $0.searchResults = [SearchResultItem(
-                name: TestFile.vacationPhoto,
+                name: SampleName.vacationJPG,
                 path: "",
                 kind: SearchResultItem.fileKind
             )]
@@ -256,7 +256,7 @@ struct BrowseSearchTests {
         let result = SearchResultItem(name: "vacation-2.jpg", path: TestFolder.trips, kind: SearchResultItem.fileKind)
         let clock = TestClock()
         let queries = LockIsolated<[String]>([])
-        let store = BrowseFixtures.store(BrowseFixtures.state(items: [BrowseFixtures.file(TestFile.vacationPhoto)])) {
+        let store = BrowseFixtures.store(BrowseFixtures.state(items: [BrowseFixtures.file(SampleName.vacationJPG)])) {
             $0.continuousClock = clock
             $0.filesClient.search = { _, _, query, _ in
                 queries.withValue { $0.append(query) }
@@ -268,7 +268,7 @@ struct BrowseSearchTests {
         await store.send(.searchQueryChanged(TestSearch.term)) {
             $0.searchQuery = TestSearch.term
             $0.searchResults = [SearchResultItem(
-                name: TestFile.vacationPhoto,
+                name: SampleName.vacationJPG,
                 path: "",
                 kind: SearchResultItem.fileKind
             )]

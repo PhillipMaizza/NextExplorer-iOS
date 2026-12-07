@@ -18,13 +18,13 @@ struct SelectionSweepTests: FavoritesTestSupport {
     }
 
     private let photo = BrowseFixtures.file(TestFile.aPhoto, in: TestPath.docsLowercase, size: 1)
-    private let notes = BrowseFixtures.file(TestFile.notes, in: TestPath.docsLowercase, size: 1)
-    private let report = BrowseFixtures.file(TestFile.report, in: TestPath.docsLowercase, size: 1)
+    private let notes = BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 1)
+    private let report = BrowseFixtures.file(SampleName.reportPDF, in: TestPath.docsLowercase, size: 1)
 
     private var savedReport: LocalDownload {
         LocalDownload(
-            url: URL(fileURLWithPath: Constants.savedFolder + TestFile.report),
-            fileName: TestFile.report,
+            url: URL(fileURLWithPath: Constants.savedFolder + SampleName.reportPDF),
+            fileName: SampleName.reportPDF,
             size: 1,
             modifiedDate: MockDate.date
         )
@@ -33,8 +33,8 @@ struct SelectionSweepTests: FavoritesTestSupport {
     private func favoritesState(isSelecting: Bool) -> FavoritesFeature.State {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [
-            makeFavorite(id: Constants.firstID, path: TestFolder.documents),
-            makeFavorite(id: Constants.secondID, path: TestFolder.photos, position: 1),
+            makeFavorite(id: Constants.firstID, path: SampleName.documents),
+            makeFavorite(id: Constants.secondID, path: SampleName.photos, position: 1),
         ]
         state.isSelecting = isSelecting
         return state
@@ -64,10 +64,10 @@ struct SelectionSweepTests: FavoritesTestSupport {
         let store = TestStore(initialState: state) { OfflineTabFeature() }
 
         await store.send(.selectionSwept(
-            pinnedPaths: [TestFolder.documents],
+            pinnedPaths: [SampleName.documents],
             downloadIDs: [savedReport.id, Constants.gonePath]
         )) {
-            $0.selectedPinnedPaths = [TestFolder.documents]
+            $0.selectedPinnedPaths = [SampleName.documents]
             $0.selectedDownloadIDs = [savedReport.id]
         }
     }
@@ -75,15 +75,15 @@ struct SelectionSweepTests: FavoritesTestSupport {
     @Test("The tab's slide ids keep pinned items and saved files apart and split back exactly")
     func offlineTabSweepIDsRoundTrip() {
         let ids: Set<String> = [
-            OfflineTabSweepID.pinned(TestFolder.documents),
+            OfflineTabSweepID.pinned(SampleName.documents),
             OfflineTabSweepID.download(savedReport.id),
         ]
 
         let split = OfflineTabSweepID.split(ids)
 
-        #expect(split.pinnedPaths == [TestFolder.documents])
+        #expect(split.pinnedPaths == [SampleName.documents])
         #expect(split.downloadIDs == [savedReport.id])
-        #expect(OfflineTabSweepID.pinned(TestFolder.documents) != OfflineTabSweepID.download(TestFolder.documents))
+        #expect(OfflineTabSweepID.pinned(SampleName.documents) != OfflineTabSweepID.download(SampleName.documents))
     }
 
     @Test("A slide over Browse sets the selection, keeping only what the listing still has")

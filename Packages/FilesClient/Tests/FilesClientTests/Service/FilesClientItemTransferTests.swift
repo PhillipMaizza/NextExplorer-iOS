@@ -20,15 +20,15 @@ extension FilesClientLiveTests {
                 size: 0,
                 kind: TestKind.text
             )
-            let result = try await makeClient().transferItems(serverURL, [item], TestFolder.documents, .copy, nil)
-            #expect(result.destination == TestFolder.documents)
+            let result = try await makeClient().transferItems(serverURL, [item], SampleName.documents, .copy, nil)
+            #expect(result.destination == SampleName.documents)
             #expect(result.movedCount == 1)
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.httpMethod == HTTPMethod.post.rawValue)
             #expect(request.url?.path == "/api/files/copy")
             let body = try #require(StubURLProtocol.capturedRequestBody)
             let object = try #require(try JSONSerialization.jsonObject(with: body) as? [String: Any])
-            #expect(object["destination"] as? String == TestFolder.documents)
+            #expect(object["destination"] as? String == SampleName.documents)
             let items = try #require(object["items"] as? [[String: String]])
             #expect(items.first?["path"] == TestFolder.inbox)
             #expect(items.first?["name"] == TestFile.aText)
@@ -41,7 +41,7 @@ extension FilesClientLiveTests {
 
             let paths = try await makeClient().recentDestinations(serverURL)
 
-            #expect(paths == [TestPath.documentsWork, TestFolder.media])
+            #expect(paths == [TestPath.documentsWork, SampleName.media])
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.httpMethod == "GET")
             #expect(request.url?.path == "/api/files/recent-destinations")
@@ -137,7 +137,7 @@ extension FilesClientLiveTests {
                 kind: TestKind.text
             )
             await #expect(throws: FilesClientError.sessionExpired) {
-                _ = try await makeClient().transferItems(serverURL, [item], TestFolder.documents, .copy, nil)
+                _ = try await makeClient().transferItems(serverURL, [item], SampleName.documents, .copy, nil)
             }
         }
 
@@ -146,7 +146,7 @@ extension FilesClientLiveTests {
             let json = try FilesClientFixture.metadataPlainFile.data()
             stub(statusCode: 200, body: json)
             let metadata = try await makeClient().fetchMetadata(serverURL, TestPath.docsNotes)
-            #expect(metadata.name == TestFile.notes)
+            #expect(metadata.name == SampleName.notesText)
             #expect(metadata.image == nil)
         }
 
@@ -154,7 +154,7 @@ extension FilesClientLiveTests {
         func fetchMetadataDecodesADirectorySummary() async throws {
             let json = try FilesClientFixture.metadataDirectorySummary.data()
             stub(statusCode: 200, body: json)
-            let metadata = try await makeClient().fetchMetadata(serverURL, TestFolder.photos)
+            let metadata = try await makeClient().fetchMetadata(serverURL, SampleName.photos)
             #expect(metadata.directory?.fileCount == 42)
         }
 

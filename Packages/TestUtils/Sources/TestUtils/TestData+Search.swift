@@ -1,3 +1,5 @@
+import CoreModels
+
 /// Points in the 350 ms search debounce (`FilesClient.searchDebounce`), so a test proves the wait
 /// is exactly that long and that a keystroke inside it keeps or restarts it.
 public enum TestSearchTiming {
@@ -12,7 +14,7 @@ public enum TestSearchTiming {
 
 /// Search terms and names the search tests share across packages.
 public enum TestSearch {
-    /// A term long enough for the server, matching `TestFile.vacationPhoto`.
+    /// A term long enough for the server, matching `SampleName.vacationJPG`.
     public static let term = "vac"
     /// `term` typed one letter further.
     public static let longerTerm = "vaca"

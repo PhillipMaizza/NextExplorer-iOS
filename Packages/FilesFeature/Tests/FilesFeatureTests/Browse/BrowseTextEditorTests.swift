@@ -11,7 +11,7 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct BrowseTextEditorTests {
-    private let notes = BrowseFixtures.file(TestFile.notes, in: TestFolder.docs)
+    private let notes = BrowseFixtures.file(SampleName.notesText, in: TestFolder.docs)
     private let other = BrowseFixtures.file("other.txt", in: TestFolder.docs)
 
     private func afterSave(_ item: FileItem, _ text: String) -> FileItem {

@@ -67,11 +67,11 @@ struct FileItemKindFlagsTests {
         )
         let later = MockDate.date.addingTimeInterval(60)
 
-        let changed = original.changing(path: TestFolder.photos, size: 9)
+        let changed = original.changing(path: SampleName.photos, size: 9)
 
         #expect(changed == FileItem(
             name: "a.jpg",
-            path: TestFolder.photos,
+            path: SampleName.photos,
             dateModified: MockDate.date,
             size: 9,
             kind: TestKind.photo,

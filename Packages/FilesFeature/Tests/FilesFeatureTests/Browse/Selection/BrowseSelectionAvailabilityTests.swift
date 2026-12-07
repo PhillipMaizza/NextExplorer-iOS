@@ -8,7 +8,7 @@ import TestUtils
 @MainActor
 struct BrowseSelectionAvailabilityTests {
     private let photo = BrowseFixtures.file(TestFile.aPhoto, in: TestFolder.docs)
-    private let notes = BrowseFixtures.file(TestFile.notes, in: TestFolder.docs)
+    private let notes = BrowseFixtures.file(SampleName.notesText, in: TestFolder.docs)
 
     private func state(isKeptOffline: Bool, kept: Set<String>) -> BrowseFeature.State {
         let access = BrowseFeature.shownAccess(BrowseTestSupport.fullAccess, isNarrowed: isKeptOffline)

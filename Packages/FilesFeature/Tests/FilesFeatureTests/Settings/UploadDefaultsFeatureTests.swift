@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 @testable import FilesFeature
 import FolderPickerFeature
 import Foundation
@@ -45,7 +46,7 @@ struct UploadDefaultsFeatureTests {
         let mine = UploadDefaults(folderPath: Constants.uploadFolder, shouldUploadWithoutAsking: true)
         let store = store(stored: [
             TestAccountID.alice: mine,
-            TestAccountID.bob: UploadDefaults(folderPath: TestFolder.photos),
+            TestAccountID.bob: UploadDefaults(folderPath: SampleName.photos),
         ])
 
         await store.send(.onAppear) { $0.defaults = mine }
@@ -69,8 +70,8 @@ struct UploadDefaultsFeatureTests {
 
     @Test
     func confirmingAFolderClosesThePickerAndSavesItKeepingTheUploadWithoutAskingChoice() async {
-        let store = store(defaults: UploadDefaults(folderPath: TestFolder.photos, shouldUploadWithoutAsking: true))
-        await store.send(.chooseFolderTapped) { $0.folderPicker = pickerState(startingAt: TestFolder.photos) }
+        let store = store(defaults: UploadDefaults(folderPath: SampleName.photos, shouldUploadWithoutAsking: true))
+        await store.send(.chooseFolderTapped) { $0.folderPicker = pickerState(startingAt: SampleName.photos) }
 
         await store.send(.folderPicker(.presented(.delegate(.confirmed(destination: Constants.uploadFolder))))) {
             $0.folderPicker = nil
@@ -85,8 +86,8 @@ struct UploadDefaultsFeatureTests {
 
     @Test
     func cancellingThePickerClosesItAndSavesNothing() async {
-        let store = store(defaults: UploadDefaults(folderPath: TestFolder.photos))
-        await store.send(.chooseFolderTapped) { $0.folderPicker = pickerState(startingAt: TestFolder.photos) }
+        let store = store(defaults: UploadDefaults(folderPath: SampleName.photos))
+        await store.send(.chooseFolderTapped) { $0.folderPicker = pickerState(startingAt: SampleName.photos) }
 
         await store.send(.folderPicker(.presented(.delegate(.cancelled)))) { $0.folderPicker = nil }
 

@@ -1,3 +1,4 @@
+import CoreModels
 #if os(macOS)
     import ComposableArchitecture
     import CoreModels
@@ -12,8 +13,8 @@
     @MainActor
     @Suite(.isolatedDependencies)
     struct InspectorSelectionTests {
-        private let report = BrowseFixtures.file(TestFile.report, in: TestFolder.docs)
-        private let notes = BrowseFixtures.file(TestFile.notes, in: TestFolder.docs)
+        private let report = BrowseFixtures.file(SampleName.reportPDF, in: TestFolder.docs)
+        private let notes = BrowseFixtures.file(SampleName.notesText, in: TestFolder.docs)
 
         private nonisolated func metadata(of item: FileItem) -> FileMetadata {
             FileMetadata(
@@ -139,7 +140,7 @@
         @Test("Favoriting the selected folders keeps the table selection and the selection inspector")
         func favoritingKeepsTheSelectionInspector() async {
             let invoices = BrowseFixtures.folder(TestFolder.archive, in: TestFolder.docs)
-            let photos = BrowseFixtures.folder(TestFolder.photos, in: TestFolder.docs)
+            let photos = BrowseFixtures.folder(SampleName.photos, in: TestFolder.docs)
             var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs, items: [invoices, photos])
             state.hasLoadedFavorites = true
             state.selectedItemIDs = [invoices.id, photos.id]

@@ -1,3 +1,4 @@
+import CoreModels
 @testable import FilesFeature
 import Foundation
 import Testing
@@ -34,7 +35,7 @@ struct LegacyDownloadStoreTests {
             .onDisk(SavedEarlierDisk(privateRoot: privateRoot, sharedRoots: [documents, caches]))
         }
 
-        func source(_ name: String = TestFile.report, contents: String = Constants.contents) throws -> URL {
+        func source(_ name: String = SampleName.reportPDF, contents: String = Constants.contents) throws -> URL {
             let folder = root.appendingPathComponent("source", isDirectory: true)
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             let url = folder.appendingPathComponent(name)
@@ -68,11 +69,11 @@ struct LegacyDownloadStoreTests {
         let sandbox = Sandbox()
         defer { sandbox.cleanUp() }
 
-        let saved = try sandbox.store.save(sandbox.source(), TestFile.report, Constants.scopeA)
+        let saved = try sandbox.store.save(sandbox.source(), SampleName.reportPDF, Constants.scopeA)
 
         #expect(saved.deletingLastPathComponent() == sandbox.privateRoot.appendingPathComponent(Constants.scopeA))
         let listed = try sandbox.store.list(Constants.scopeA)
-        #expect(listed.map(\.fileName) == [TestFile.report])
+        #expect(listed.map(\.fileName) == [SampleName.reportPDF])
         #expect(listed.map(\.size) == [5])
     }
 
@@ -80,7 +81,7 @@ struct LegacyDownloadStoreTests {
     func anotherAccountListsNothing() throws {
         let sandbox = Sandbox()
         defer { sandbox.cleanUp() }
-        _ = try sandbox.store.save(sandbox.source(), TestFile.report, Constants.scopeA)
+        _ = try sandbox.store.save(sandbox.source(), SampleName.reportPDF, Constants.scopeA)
 
         #expect(try sandbox.store.list(Constants.scopeB).isEmpty)
     }
@@ -89,11 +90,11 @@ struct LegacyDownloadStoreTests {
     func withoutAnAccountNothingIsListedNorSaved() throws {
         let sandbox = Sandbox()
         defer { sandbox.cleanUp() }
-        _ = try sandbox.store.save(sandbox.source(), TestFile.report, Constants.scopeA)
+        _ = try sandbox.store.save(sandbox.source(), SampleName.reportPDF, Constants.scopeA)
 
         #expect(try sandbox.store.list("").isEmpty)
         #expect(throws: CocoaError(.fileWriteNoPermission)) {
-            try sandbox.store.save(sandbox.source(), TestFile.report, "")
+            try sandbox.store.save(sandbox.source(), SampleName.reportPDF, "")
         }
     }
 
@@ -103,7 +104,7 @@ struct LegacyDownloadStoreTests {
         defer { sandbox.cleanUp() }
 
         #expect(throws: CocoaError(.fileWriteNoPermission)) {
-            try sandbox.store.save(sandbox.source(), TestFile.report, "../escape")
+            try sandbox.store.save(sandbox.source(), SampleName.reportPDF, "../escape")
         }
         #expect(try sandbox.store.list("..").isEmpty)
     }
@@ -113,8 +114,8 @@ struct LegacyDownloadStoreTests {
         let sandbox = Sandbox()
         defer { sandbox.cleanUp() }
 
-        let first = try sandbox.store.save(sandbox.source(contents: "first"), TestFile.report, Constants.scopeA)
-        let second = try sandbox.store.save(sandbox.source(contents: "second"), TestFile.report, Constants.scopeA)
+        let first = try sandbox.store.save(sandbox.source(contents: "first"), SampleName.reportPDF, Constants.scopeA)
+        let second = try sandbox.store.save(sandbox.source(contents: "second"), SampleName.reportPDF, Constants.scopeA)
 
         #expect(second.lastPathComponent == "report (1).pdf")
         #expect(try String(contentsOf: first, encoding: .utf8) == "first")
@@ -126,10 +127,10 @@ struct LegacyDownloadStoreTests {
         let sandbox = Sandbox()
         defer { sandbox.cleanUp() }
 
-        let saved = try sandbox.store.save(sandbox.source(), "../../../\(TestFile.report)", Constants.scopeA)
+        let saved = try sandbox.store.save(sandbox.source(), "../../../\(SampleName.reportPDF)", Constants.scopeA)
 
         #expect(saved.deletingLastPathComponent().lastPathComponent == Constants.scopeA)
-        #expect(saved.lastPathComponent == TestFile.report)
+        #expect(saved.lastPathComponent == SampleName.reportPDF)
     }
 
     @Test("A folder inside an account's folder is never listed as a file")
@@ -148,7 +149,7 @@ struct LegacyDownloadStoreTests {
     func renameStaysInPlace() throws {
         let sandbox = Sandbox()
         defer { sandbox.cleanUp() }
-        let saved = try sandbox.store.save(sandbox.source(), TestFile.report, Constants.scopeA)
+        let saved = try sandbox.store.save(sandbox.source(), SampleName.reportPDF, Constants.scopeA)
 
         #expect(throws: CocoaError(.fileWriteInvalidFileName)) { try sandbox.store.rename(saved, "../escaped.pdf") }
         let renamed = try sandbox.store.rename(saved, "renamed.pdf")
@@ -162,20 +163,20 @@ struct LegacyDownloadStoreTests {
     func renameHandlesCaseAndClashes() throws {
         let sandbox = Sandbox()
         defer { sandbox.cleanUp() }
-        let saved = try sandbox.store.save(sandbox.source(), TestFile.report, Constants.scopeA)
+        let saved = try sandbox.store.save(sandbox.source(), SampleName.reportPDF, Constants.scopeA)
         let other = try sandbox.store.save(
             sandbox.source(Constants.otherFileName),
             Constants.otherFileName,
             Constants.scopeA
         )
 
-        let upper = try sandbox.store.rename(saved, TestFile.report.uppercased())
+        let upper = try sandbox.store.rename(saved, SampleName.reportPDF.uppercased())
         let names = try sandbox.store.list(Constants.scopeA).map(\.fileName).sorted()
 
-        #expect(upper.lastPathComponent == TestFile.report.uppercased())
-        #expect(names == [Constants.otherFileName, TestFile.report.uppercased()].sorted())
+        #expect(upper.lastPathComponent == SampleName.reportPDF.uppercased())
+        #expect(names == [Constants.otherFileName, SampleName.reportPDF.uppercased()].sorted())
         #expect(throws: CocoaError(.fileWriteFileExists)) {
-            try sandbox.store.rename(other, TestFile.report.uppercased())
+            try sandbox.store.rename(other, SampleName.reportPDF.uppercased())
         }
     }
 
@@ -183,7 +184,7 @@ struct LegacyDownloadStoreTests {
     func deleteRemovesTheCopy() throws {
         let sandbox = Sandbox()
         defer { sandbox.cleanUp() }
-        let saved = try sandbox.store.save(sandbox.source(), TestFile.report, Constants.scopeA)
+        let saved = try sandbox.store.save(sandbox.source(), SampleName.reportPDF, Constants.scopeA)
 
         try sandbox.store.delete(saved)
 
@@ -197,14 +198,17 @@ struct LegacyDownloadStoreTests {
     func ownedFilesMovePrivate() throws {
         let sandbox = Sandbox()
         defer { sandbox.cleanUp() }
-        try sandbox.sharedFile(TestFile.report, in: sandbox.documents, folder: Constants.scopeA)
+        try sandbox.sharedFile(SampleName.reportPDF, in: sandbox.documents, folder: Constants.scopeA)
         try sandbox.sharedFile(TestFile.photo, in: sandbox.caches, folder: Constants.scopeA)
-        try sandbox.sharedFile(TestFile.notes, in: sandbox.documents, folder: Constants.scopeB)
+        try sandbox.sharedFile(SampleName.notesText, in: sandbox.documents, folder: Constants.scopeB)
 
         sandbox.store.moveSharedFilesToPrivateStorage()
 
-        #expect(try sandbox.store.list(Constants.scopeA).map(\.fileName).sorted() == [TestFile.photo, TestFile.report])
-        #expect(try sandbox.store.list(Constants.scopeB).map(\.fileName) == [TestFile.notes])
+        #expect(try sandbox.store.list(Constants.scopeA).map(\.fileName).sorted() == [
+            TestFile.photo,
+            SampleName.reportPDF,
+        ])
+        #expect(try sandbox.store.list(Constants.scopeB).map(\.fileName) == [SampleName.notesText])
         // The Files app no longer shows anything.
         #expect(!sandbox.exists(sandbox.documents))
         #expect(!sandbox.exists(sandbox.caches))
@@ -214,8 +218,8 @@ struct LegacyDownloadStoreTests {
     func unownedFilesAreDeleted() throws {
         let sandbox = Sandbox()
         defer { sandbox.cleanUp() }
-        let loose = try sandbox.sharedFile(TestFile.report, in: sandbox.documents)
-        let strayFolder = try sandbox.sharedFile(TestFile.notes, in: sandbox.documents, folder: "Not an account")
+        let loose = try sandbox.sharedFile(SampleName.reportPDF, in: sandbox.documents)
+        let strayFolder = try sandbox.sharedFile(SampleName.notesText, in: sandbox.documents, folder: "Not an account")
 
         sandbox.store.moveSharedFilesToPrivateStorage()
 
@@ -228,14 +232,14 @@ struct LegacyDownloadStoreTests {
     func movingKeepsBothOnAClash() throws {
         let sandbox = Sandbox()
         defer { sandbox.cleanUp() }
-        _ = try sandbox.store.save(sandbox.source(), TestFile.report, Constants.scopeA)
-        try sandbox.sharedFile(TestFile.report, in: sandbox.documents, folder: Constants.scopeA)
+        _ = try sandbox.store.save(sandbox.source(), SampleName.reportPDF, Constants.scopeA)
+        try sandbox.sharedFile(SampleName.reportPDF, in: sandbox.documents, folder: Constants.scopeA)
 
         sandbox.store.moveSharedFilesToPrivateStorage()
 
         #expect(try sandbox.store.list(Constants.scopeA).map(\.fileName).sorted() == [
             "report (1).pdf",
-            TestFile.report,
+            SampleName.reportPDF,
         ])
     }
 
@@ -243,12 +247,12 @@ struct LegacyDownloadStoreTests {
     func movingTwiceIsANoOp() throws {
         let sandbox = Sandbox()
         defer { sandbox.cleanUp() }
-        try sandbox.sharedFile(TestFile.report, in: sandbox.documents, folder: Constants.scopeA)
+        try sandbox.sharedFile(SampleName.reportPDF, in: sandbox.documents, folder: Constants.scopeA)
 
         sandbox.store.moveSharedFilesToPrivateStorage()
         sandbox.store.moveSharedFilesToPrivateStorage()
 
-        #expect(try sandbox.store.list(Constants.scopeA).map(\.fileName) == [TestFile.report])
+        #expect(try sandbox.store.list(Constants.scopeA).map(\.fileName) == [SampleName.reportPDF])
     }
 
     // MARK: Removal with the account
@@ -259,13 +263,13 @@ struct LegacyDownloadStoreTests {
         defer { sandbox.cleanUp() }
         sandbox.store.recordOwner(TestAccountID.alice, Constants.scopeA)
         sandbox.store.recordOwner(TestAccountID.bob, Constants.scopeB)
-        _ = try sandbox.store.save(sandbox.source(), TestFile.report, Constants.scopeA)
-        _ = try sandbox.store.save(sandbox.source(), TestFile.report, Constants.scopeB)
+        _ = try sandbox.store.save(sandbox.source(), SampleName.reportPDF, Constants.scopeA)
+        _ = try sandbox.store.save(sandbox.source(), SampleName.reportPDF, Constants.scopeB)
 
         sandbox.store.removeAccount(TestAccountID.alice)
 
         #expect(try sandbox.store.list(Constants.scopeA).isEmpty)
-        #expect(try sandbox.store.list(Constants.scopeB).map(\.fileName) == [TestFile.report])
+        #expect(try sandbox.store.list(Constants.scopeB).map(\.fileName) == [SampleName.reportPDF])
     }
 
     @Test("The folder recorded for an account reads back, for a launch with no connection")
@@ -286,11 +290,11 @@ struct LegacyDownloadStoreTests {
         let sandbox = Sandbox()
         defer { sandbox.cleanUp() }
         sandbox.store.recordOwner(TestAccountID.alice, Constants.scopeA)
-        _ = try sandbox.store.save(sandbox.source(), TestFile.report, Constants.scopeA)
+        _ = try sandbox.store.save(sandbox.source(), SampleName.reportPDF, Constants.scopeA)
 
         sandbox.store.removeAccount(TestAccountID.bob)
 
-        #expect(try sandbox.store.list(Constants.scopeA).map(\.fileName) == [TestFile.report])
+        #expect(try sandbox.store.list(Constants.scopeA).map(\.fileName) == [SampleName.reportPDF])
     }
 
     @Test("Signing everyone out removes every account's files")
@@ -298,8 +302,8 @@ struct LegacyDownloadStoreTests {
         let sandbox = Sandbox()
         defer { sandbox.cleanUp() }
         sandbox.store.recordOwner(TestAccountID.alice, Constants.scopeA)
-        _ = try sandbox.store.save(sandbox.source(), TestFile.report, Constants.scopeA)
-        _ = try sandbox.store.save(sandbox.source(), TestFile.report, Constants.scopeB)
+        _ = try sandbox.store.save(sandbox.source(), SampleName.reportPDF, Constants.scopeA)
+        _ = try sandbox.store.save(sandbox.source(), SampleName.reportPDF, Constants.scopeB)
 
         sandbox.store.removeAll()
 

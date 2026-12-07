@@ -51,14 +51,14 @@ struct TrashSortAndSelectionTests {
             name: "d.txt",
             expiresAt: Constants.later,
             deletedBy: TrashItem.DeletedBy(label: "Zoe", isYou: false),
-            location: TrashItem.Location(isPersonal: false, name: TestFolder.documents, parent: "")
+            location: TrashItem.Location(isPersonal: false, name: SampleName.documents, parent: "")
         )
         let photos = TrashItem(
             id: "p",
             name: "p.txt",
             expiresAt: Constants.earlier,
             deletedBy: TrashItem.DeletedBy(label: "Ada", isYou: false),
-            location: TrashItem.Location(isPersonal: false, name: TestFolder.photos, parent: "")
+            location: TrashItem.Location(isPersonal: false, name: SampleName.photos, parent: "")
         )
         let offline = TrashItem(
             id: "a",

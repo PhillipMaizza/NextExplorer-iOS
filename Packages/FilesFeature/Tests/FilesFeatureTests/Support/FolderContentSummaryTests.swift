@@ -1,3 +1,4 @@
+import CoreModels
 import DesignSystem
 @testable import FilesFeature
 import Localization
@@ -21,11 +22,11 @@ struct FolderContentSummaryTests {
         #expect(PathCrumb.trail(for: "").isEmpty)
         #expect(PathCrumb.trail(for: TestPath.filesDocuments) == [
             PathCrumb(title: "Files", path: "Files"),
-            PathCrumb(title: TestFolder.documents, path: TestPath.filesDocuments),
+            PathCrumb(title: SampleName.documents, path: TestPath.filesDocuments),
         ])
         #expect(PathCrumb.trail(for: "personal/Documents").map(\.title) == [
             L10n.Browse.myFiles,
-            TestFolder.documents,
+            SampleName.documents,
         ])
     }
 }

@@ -37,7 +37,7 @@ extension ShareUploadFeatureTests {
                 $0.authClient.listSessions = { [.preview] }
                 $0.authClient.me = { _ in throw error }
                 $0.uploadDefaults = .inMemory([SessionCredentials.preview.accountID: UploadDefaults(
-                    folderPath: TestFolder.photos,
+                    folderPath: SampleName.photos,
                     shouldUploadWithoutAsking: true
                 )])
             }
@@ -45,7 +45,7 @@ extension ShareUploadFeatureTests {
             await store.receive(\.accountsLoaded) { $0.accounts = [.preview] }
             await store.receive(\.sessionLoaded) {
                 $0.credentials = .preview
-                $0.destination = TestFolder.photos
+                $0.destination = SampleName.photos
                 $0.shouldUploadWithoutAsking = true
                 $0.phase = .checking
             }
@@ -122,7 +122,7 @@ extension ShareUploadFeatureTests {
                 $0.authClient.me = { _ in throw AuthClientError.network(TestFailure.offline) }
                 $0.filesClient.browse = { _, _ in throw FilesClientError.offline }
                 $0.uploadDefaults = .inMemory([SessionCredentials.preview.accountID: UploadDefaults(
-                    folderPath: TestFolder.photos,
+                    folderPath: SampleName.photos,
                     shouldUploadWithoutAsking: true
                 )])
                 $0.continuousClock = ImmediateClock()
@@ -139,7 +139,7 @@ extension ShareUploadFeatureTests {
             }
             await store.receive(\.uploadResponse.success) { $0.phase = .started }
             await store.receive(.delegate(.close(completed: true)))
-            #expect(calls.folders == [TestFolder.photos], "the background upload waits for the network")
+            #expect(calls.folders == [SampleName.photos], "the background upload waits for the network")
         }
 
         @Test
@@ -162,13 +162,13 @@ extension ShareUploadFeatureTests {
                 }
                 $0
                     .uploadDefaults =
-                    .inMemory([SessionCredentials.preview.accountID: UploadDefaults(folderPath: TestFolder.photos)])
+                    .inMemory([SessionCredentials.preview.accountID: UploadDefaults(folderPath: SampleName.photos)])
             }
             await store.send(.onAppear) { $0.itemCount = 1 }
             await store.receive(\.accountsLoaded) { $0.accounts = [.preview] }
             await store.receive(\.sessionLoaded) {
                 $0.credentials = .preview
-                $0.destination = TestFolder.photos
+                $0.destination = SampleName.photos
                 $0.phase = .checking
             }
             await store.send(.uploadTapped)

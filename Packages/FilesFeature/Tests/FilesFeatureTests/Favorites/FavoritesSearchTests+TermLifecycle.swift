@@ -88,7 +88,7 @@ extension FavoritesSearchTests {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [
             makeFavorite(id: Constants.billsID, path: Constants.bills),
-            makeFavorite(id: Constants.photosID, path: TestFolder.photos),
+            makeFavorite(id: Constants.photosID, path: SampleName.photos),
         ]
         state.phase = .loaded
         let queries = LockIsolated<[String]>([])
@@ -142,12 +142,12 @@ extension FavoritesSearchTests {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [
             makeFavorite(id: Constants.billsID, path: Constants.bills),
-            makeFavorite(id: Constants.photosID, path: TestFolder.photos),
+            makeFavorite(id: Constants.photosID, path: SampleName.photos),
         ]
         state.searchQuery = Constants.term
         let contains = SearchResultItem(
             name: Constants.photosInternet,
-            path: TestFolder.photos,
+            path: SampleName.photos,
             kind: SearchResultItem.fileKind,
             isNameMatch: true
         )

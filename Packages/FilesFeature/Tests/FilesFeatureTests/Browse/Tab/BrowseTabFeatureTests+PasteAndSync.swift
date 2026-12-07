@@ -176,9 +176,9 @@ extension BrowseTabFeatureTests {
 
     @Test("Syncing refreshes the root and every pushed subfolder")
     func syncPathStackRefreshesTheRootAndEveryPushedSubfolder() async {
-        let state = makeState(pushing: [TestFolder.photos, "Photos/Old"])
+        let state = makeState(pushing: [SampleName.photos, "Photos/Old"])
         let ids = state.path.ids
-        let gates = ["": AsyncGate(), TestFolder.photos: AsyncGate(), "Photos/Old": AsyncGate()]
+        let gates = ["": AsyncGate(), SampleName.photos: AsyncGate(), "Photos/Old": AsyncGate()]
         let store = makeStore(state) { $0.holdFolderListings(gates) }
 
         await store.send(.syncPathStack)
@@ -192,13 +192,13 @@ extension BrowseTabFeatureTests {
             $0.path[id: ids[1]]?.phase = .loading
         }
         await finishRootLoad(store, listing: gates[""] ?? AsyncGate())
-        await finishPathLoad(store, id: ids[0], listing: gates[TestFolder.photos] ?? AsyncGate())
+        await finishPathLoad(store, id: ids[0], listing: gates[SampleName.photos] ?? AsyncGate())
         await finishPathLoad(store, id: ids[1], listing: gates["Photos/Old"] ?? AsyncGate())
     }
 
     @Test("A root refresh that starts after a pushed folder's leaves that folder's listing running")
     func rootRefreshLeavesAPushedListingRunning() async throws {
-        let state = makeState(pushing: [TestFolder.photos])
+        let state = makeState(pushing: [SampleName.photos])
         let id = state.path.ids[0]
         let listings = NumberedCalls(capacity: 2)
         let store = makeStore(state) {
@@ -238,9 +238,9 @@ extension BrowseTabFeatureTests {
 
     @Test("A change reported by a pushed screen resyncs the whole stack")
     func directoryContentsChangedFromAPushedScreenReSyncsTheWholeStack() async {
-        let state = makeState(pushing: [TestFolder.photos])
+        let state = makeState(pushing: [SampleName.photos])
         let id = state.path.ids[0]
-        let gates = ["": AsyncGate(), TestFolder.photos: AsyncGate()]
+        let gates = ["": AsyncGate(), SampleName.photos: AsyncGate()]
         let store = makeStore(state) { $0.holdFolderListings(gates) }
 
         await store.send(.path(.element(id: id, action: .delegate(.directoryContentsChanged))))
@@ -252,14 +252,14 @@ extension BrowseTabFeatureTests {
             $0.path[id: id]?.phase = .loading
         }
         await finishRootLoad(store, listing: gates[""] ?? AsyncGate())
-        await finishPathLoad(store, id: id, listing: gates[TestFolder.photos] ?? AsyncGate())
+        await finishPathLoad(store, id: id, listing: gates[SampleName.photos] ?? AsyncGate())
     }
 
     @Test("A change reported by the root resyncs the whole stack")
     func directoryContentsChangedFromTheRootReSyncsTheWholeStack() async {
-        let state = makeState(pushing: [TestFolder.photos])
+        let state = makeState(pushing: [SampleName.photos])
         let id = state.path.ids[0]
-        let gates = ["": AsyncGate(), TestFolder.photos: AsyncGate()]
+        let gates = ["": AsyncGate(), SampleName.photos: AsyncGate()]
         let store = makeStore(state) { $0.holdFolderListings(gates) }
 
         await store.send(.root(.delegate(.directoryContentsChanged)))
@@ -271,21 +271,21 @@ extension BrowseTabFeatureTests {
             $0.path[id: id]?.phase = .loading
         }
         await finishRootLoad(store, listing: gates[""] ?? AsyncGate())
-        await finishPathLoad(store, id: id, listing: gates[TestFolder.photos] ?? AsyncGate())
+        await finishPathLoad(store, id: id, listing: gates[SampleName.photos] ?? AsyncGate())
     }
 
     @Test("Refreshing one path reloads only the screen showing it, and the empty path is the root")
     func refreshDirectoryReloadsOnlyTheScreensShowingThatPath() async {
-        let state = makeState(pushing: [TestFolder.photos, TestFolder.docs])
+        let state = makeState(pushing: [SampleName.photos, TestFolder.docs])
         let ids = state.path.ids
-        let gates = ["": AsyncGate(), TestFolder.photos: AsyncGate()]
+        let gates = ["": AsyncGate(), SampleName.photos: AsyncGate()]
         let store = makeStore(state) { $0.holdFolderListings(gates) }
 
-        await store.send(.refreshDirectory(path: TestFolder.photos))
+        await store.send(.refreshDirectory(path: SampleName.photos))
         await store.receive(\.path[id: ids[0]].refreshButtonTapped) {
             $0.path[id: ids[0]]?.phase = .loading
         }
-        await finishPathLoad(store, id: ids[0], listing: gates[TestFolder.photos] ?? AsyncGate())
+        await finishPathLoad(store, id: ids[0], listing: gates[SampleName.photos] ?? AsyncGate())
         await store.send(.refreshDirectory(path: ""))
         await store.receive(\.root.refreshButtonTapped) {
             $0.root.phase = .loading

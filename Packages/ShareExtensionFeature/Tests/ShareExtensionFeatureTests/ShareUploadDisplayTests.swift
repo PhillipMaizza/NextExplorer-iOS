@@ -1,3 +1,4 @@
+import CoreModels
 import Foundation
 import Localization
 @testable import ShareExtensionFeature
@@ -54,7 +55,7 @@ struct ShareUploadDisplayTests {
         #expect(partial.subtitle == L10n.ShareUpload.readyCount(Constants.stagedCount))
     }
 
-    @Test("A folder shows by its path, and an empty one invites choosing", arguments: ["", TestFolder.photos])
+    @Test("A folder shows by its path, and an empty one invites choosing", arguments: ["", SampleName.photos])
     func destinationPresentation(_ destination: String) {
         let state = makeState(phase: .ready, destination: destination)
         let isEmpty = destination.isEmpty

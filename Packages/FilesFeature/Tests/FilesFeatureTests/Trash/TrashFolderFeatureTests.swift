@@ -11,7 +11,7 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct TrashFolderFeatureTests {
-    private let folder = TrashItem(id: "t2", name: TestFolder.photos, isDirectory: true, shareCount: 1)
+    private let folder = TrashItem(id: "t2", name: SampleName.photos, isDirectory: true, shareCount: 1)
     private let summer = TrashEntry(name: "Summer", isDirectory: true, shareCount: 1)
     private let beach = TrashEntry(name: "beach.jpg")
     private let itinerary = TrashEntry(name: "itinerary.md")
@@ -64,7 +64,7 @@ struct TrashFolderFeatureTests {
             $0.phase = .loaded
             $0.entries = [summer]
         }
-        #expect(store.state.title == TestFolder.photos)
+        #expect(store.state.title == SampleName.photos)
     }
 
     @Test("Crumbs name the deleted folder and each subfolder, and a crumb jumps back to its level")
@@ -75,7 +75,7 @@ struct TrashFolderFeatureTests {
         state.path = "Summer/Day 1"
         state.phase = .loaded
         #expect(state.crumbs == [
-            PathCrumb(title: TestFolder.photos, path: ""),
+            PathCrumb(title: SampleName.photos, path: ""),
             PathCrumb(title: "Summer", path: "Summer"),
             PathCrumb(title: "Day 1", path: "Summer/Day 1"),
         ])

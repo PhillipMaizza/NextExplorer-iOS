@@ -1,3 +1,4 @@
+import CoreModels
 #if os(macOS)
     import ComposableArchitecture
     import CoreModels
@@ -145,9 +146,9 @@
             let tooLarge = MacPeekContent.Kind.byteLimit + 1
             let archive = BrowseFixtures.file(TestFile.archive, kind: TestKind.archive, size: 10)
             let binary = BrowseFixtures.file("backup.7z", kind: TestKind.sevenZip, size: 10)
-            let movie = BrowseFixtures.file(TestFile.clip, kind: TestKind.video, size: tooLarge)
+            let movie = BrowseFixtures.file(SampleName.clipMP4, kind: TestKind.video, size: tooLarge)
             let film = BrowseFixtures.file("film.mkv", kind: TestKind.mkv, size: tooLarge)
-            let report = BrowseFixtures.file(TestFile.report, kind: TestKind.pdf, size: tooLarge)
+            let report = BrowseFixtures.file(SampleName.reportPDF, kind: TestKind.pdf, size: tooLarge)
             let folder = FileItem(
                 name: TestFolder.docs, path: "", dateModified: MockDate.date, size: tooLarge,
                 kind: FileItem.directoryKind

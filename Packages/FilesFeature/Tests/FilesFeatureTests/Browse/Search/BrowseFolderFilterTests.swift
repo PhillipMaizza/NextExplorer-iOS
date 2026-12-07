@@ -10,9 +10,9 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct BrowseFolderFilterTests {
-    private let folder = BrowseFixtures.folder(TestFolder.photos)
+    private let folder = BrowseFixtures.folder(SampleName.photos)
     private let photo = BrowseFixtures.file(TestFile.photo)
-    private let report = BrowseFixtures.file(TestFile.report)
+    private let report = BrowseFixtures.file(SampleName.reportPDF)
 
     private func state(_ items: [FileItem]) -> BrowseFeature.State {
         BrowseFixtures.state("", title: TestFolder.files, items: items)

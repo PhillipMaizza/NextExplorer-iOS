@@ -32,7 +32,7 @@ struct BrowseTabLaunchFolderTests {
     @Test("The app opens on the launch folder with every folder above it under it")
     func opensOnTheLaunchFolder() {
         let state = BrowseTabFeature.State(serverURL: serverURL, launchFolder: Constants.launch)
-        #expect(state.path.map(\.directoryPath) == [TestFolder.media, TestPath.mediaPhotos, Constants.launch])
+        #expect(state.path.map(\.directoryPath) == [SampleName.media, TestPath.mediaPhotos, Constants.launch])
         #expect(state.pendingLaunchFolder == Constants.launch)
         #expect(BrowseTabFeature.State(serverURL: serverURL).path.isEmpty)
     }
@@ -50,7 +50,7 @@ struct BrowseTabLaunchFolderTests {
 
         await store.send(.path(.element(id: ids[1], action: .itemsResponse(.failure(Constants.notFound))))) {
             $0.path.removeLast()
-            $0.pendingLaunchFolder = TestFolder.media
+            $0.pendingLaunchFolder = SampleName.media
         }
         await store.receive(.delegate(.launchFolderMissing))
 
@@ -109,7 +109,7 @@ struct BrowseTabLaunchFolderTests {
         }
         await store.receive(\.path[id: ids[1]].itemsResponse) {
             $0.path.removeLast()
-            $0.pendingLaunchFolder = TestFolder.media
+            $0.pendingLaunchFolder = SampleName.media
         }
         await store.receive(.delegate(.launchFolderMissing))
     }

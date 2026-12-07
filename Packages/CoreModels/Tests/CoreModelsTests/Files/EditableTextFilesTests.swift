@@ -7,7 +7,7 @@ import TestUtils
 struct EditableTextFilesTests {
     @Test("Text and code files are editable, whatever the case")
     func editable() {
-        for name in [TestFile.notes, "README.md", "app.js", "config.YAML", "script.sh", ".env", "styles.scss"] {
+        for name in [SampleName.notesText, "README.md", "app.js", "config.YAML", "script.sh", ".env", "styles.scss"] {
             #expect(EditableTextFiles.isEditable(name: name), "\(name)")
         }
     }

@@ -108,10 +108,10 @@ struct DownloadQueueFeatureTests {
                 }
             }
 
-            await store.send(.enqueue([file("movie.mkv"), folder(TestFolder.photos)])) {
+            await store.send(.enqueue([file("movie.mkv"), folder(SampleName.photos)])) {
                 $0.jobs = [
                     Job(id: UUID(0), item: file("movie.mkv"), status: .queued),
-                    Job(id: UUID(1), item: folder(TestFolder.photos), status: .queued),
+                    Job(id: UUID(1), item: folder(SampleName.photos), status: .queued),
                 ]
             }
             await receiveStart(store, id: 0)
@@ -267,7 +267,7 @@ struct DownloadQueueFeatureTests {
 
     @Test
     func aStreamedFolderZipReportsBytesWithoutATotal() {
-        var job = DownloadQueueFeature.DownloadJob(id: UUID(0), item: folder(TestFolder.photos), status: .downloading)
+        var job = DownloadQueueFeature.DownloadJob(id: UUID(0), item: folder(SampleName.photos), status: .downloading)
         job.receivedBytes = 312_000_000
         job.bytesPerSecond = 1_000_000
         #expect(job.progress == nil)

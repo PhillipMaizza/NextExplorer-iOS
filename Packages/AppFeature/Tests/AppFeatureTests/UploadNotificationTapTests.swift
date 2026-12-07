@@ -70,9 +70,9 @@ extension AppSuites {
         func otherAccountIsSwitchedToThenOpens() async {
             let store = makeStore(signedIn(accounts: [AppFixtures.summaryA, AppFixtures.summaryB]))
 
-            await store.send(.uploadNotificationTapped(tap(AppFixtures.accountB, TestFolder.photos))) {
+            await store.send(.uploadNotificationTapped(tap(AppFixtures.accountB, SampleName.photos))) {
                 $0.pendingUploadFolder = AppFeature.PendingUploadFolder(
-                    tap: tap(AppFixtures.accountB, TestFolder.photos),
+                    tap: tap(AppFixtures.accountB, SampleName.photos),
                     hasRequestedSwitch: true
                 )
             }
@@ -87,7 +87,7 @@ extension AppSuites {
             await switched.send(.destination(.authenticated(.mainTab(.observeConnectivity)))) {
                 $0.pendingUploadFolder = nil
             }
-            await switched.receive(\.destination.authenticated.mainTab.goToFolderRequested, TestFolder.photos)
+            await switched.receive(\.destination.authenticated.mainTab.goToFolderRequested, SampleName.photos)
         }
 
         @Test("A switch that lands on another account gives up instead of switching again")
@@ -113,7 +113,7 @@ extension AppSuites {
         func signedOutAccountIsDropped() async {
             let store = makeStore(signedIn(accounts: [AppFixtures.summaryA]))
 
-            await store.send(.uploadNotificationTapped(tap(AppFixtures.accountB, TestFolder.photos)))
+            await store.send(.uploadNotificationTapped(tap(AppFixtures.accountB, SampleName.photos)))
         }
     }
 }

@@ -34,10 +34,10 @@ extension FilesClientLiveTests {
         func searchIncludesPathAndLimitWhenProvided() async throws {
             try stub(statusCode: 200, body: FilesClientFixture.commonItemsEmpty.data())
             StubURLProtocol.capturedRequest = nil
-            _ = try await makeClient().search(serverURL, TestFolder.photos, "vacation", 50)
+            _ = try await makeClient().search(serverURL, SampleName.photos, "vacation", 50)
             let url = try #require(StubURLProtocol.capturedRequest?.url)
             let queryItems = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
-            #expect(queryItems.contains(URLQueryItem(name: "path", value: TestFolder.photos)))
+            #expect(queryItems.contains(URLQueryItem(name: "path", value: SampleName.photos)))
             #expect(queryItems.contains(URLQueryItem(name: "limit", value: "50")))
         }
 

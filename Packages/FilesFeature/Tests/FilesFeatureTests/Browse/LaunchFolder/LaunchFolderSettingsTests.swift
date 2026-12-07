@@ -46,7 +46,7 @@ struct LaunchFolderSettingsTests {
         await store.send(.launchFolderChooseTapped) {
             $0.launchFolderPicker = DestinationPickerFeature.State(
                 serverURL: SettingsTestSupport.serverURL,
-                launchFolderStartingAt: TestFolder.media
+                launchFolderStartingAt: SampleName.media
             )
         }
         await store.send(.launchFolderPicker(.presented(.delegate(.confirmed(destination: TestFolder.docs))))) {
@@ -94,7 +94,7 @@ struct LaunchFolderSettingsTests {
 
         await store.send(.browse(.delegate(.launchFolderMissing))) {
             $0.$launchFolder.withLock { $0 = nil }
-            $0.launchFolderNotice = L10n.Browse.launchFolderMissing(TestFolder.photos)
+            $0.launchFolderNotice = L10n.Browse.launchFolderMissing(SampleName.photos)
         }
         await store.send(.browse(.delegate(.launchFolderMissing)))
         #expect(launchFolders.load("") == nil)

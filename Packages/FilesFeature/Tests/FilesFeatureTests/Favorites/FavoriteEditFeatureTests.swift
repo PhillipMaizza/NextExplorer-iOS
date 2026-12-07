@@ -15,7 +15,7 @@ struct FavoriteEditFeatureTests {
         label: String? = TestFolder.docs, icon: String = "outline:StarIcon", color: String? = nil
     ) -> Favorite {
         Favorite(
-            id: "f1", path: TestFolder.documents, label: label, icon: icon, color: color,
+            id: "f1", path: SampleName.documents, label: label, icon: icon, color: color,
             position: 0, createdAt: MockDate.date.addingTimeInterval(100_000_000), updatedAt: MockDate.date
         )
     }
@@ -71,7 +71,7 @@ struct FavoriteEditFeatureTests {
         initial.colorDraft = "#0bd336"
 
         let updated = Favorite(
-            id: "f1", path: TestFolder.documents, label: "Projects", icon: "BriefcaseIcon", color: "#0bd336",
+            id: "f1", path: SampleName.documents, label: "Projects", icon: "BriefcaseIcon", color: "#0bd336",
             position: 0, createdAt: initial.favorite.createdAt, updatedAt: MockDate.date
         )
         let store = TestStore(initialState: initial) {

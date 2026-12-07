@@ -19,7 +19,7 @@ struct OfflineTabPinnedFileTests {
     private var keptPhoto: FileItem {
         FileItem(
             name: TestFile.aPhoto,
-            path: TestFolder.photos,
+            path: SampleName.photos,
             dateModified: MockDate.date.addingTimeInterval(-600),
             size: Constants.keptSize,
             kind: TestKind.photo
@@ -46,7 +46,7 @@ struct OfflineTabPinnedFileTests {
             var host = BrowseFeature.State.previewHost(
                 for: keptPhoto,
                 serverURL: BrowseTestSupport.serverURL,
-                folderTitle: TestFolder.photos
+                folderTitle: SampleName.photos
             )
             host.offlineItemIDs = [TestPath.photosPhoto]
             host.offlinePinnedItemIDs = [TestPath.photosPhoto]
@@ -69,12 +69,12 @@ struct OfflineTabPinnedFileTests {
     func aPinnedFolderOpensInPlace() async {
         let store = makeStore()
 
-        await store.send(.pinnedItemTapped(OfflinePinnedRoot(path: TestFolder.photos, isDirectory: true)))
+        await store.send(.pinnedItemTapped(OfflinePinnedRoot(path: SampleName.photos, isDirectory: true)))
         await store.receive(\.openFolderTapped) {
             var screen = BrowseFeature.State(
                 serverURL: BrowseTestSupport.serverURL,
-                directoryPath: TestFolder.photos,
-                title: TestFolder.photos
+                directoryPath: SampleName.photos,
+                title: SampleName.photos
             )
             screen.isKeptOffline = true
             $0.path[id: 0] = screen

@@ -72,13 +72,13 @@ struct OfflineFileStoreDiskTests: OfflineFileStoreDiskSupport {
         try seed(TestFile.bText, in: OfflineDiskConstants.docsSub, bytes: 5, scope: scope)
         try seed(TestFile.cText, in: OfflineDiskConstants.docsSibling, bytes: 7, scope: scope)
         let pinned = store.pinned(to: scope)
-        pinned.setPinnedRoots([root(TestFolder.docs), root(OfflineDiskConstants.docsSibling), root(TestFolder.photos)])
+        pinned.setPinnedRoots([root(TestFolder.docs), root(OfflineDiskConstants.docsSibling), root(SampleName.photos)])
 
         let usages = pinned.pinnedRootUsages()
 
-        #expect(usages.map(\.root.path) == [TestFolder.docs, OfflineDiskConstants.docsSibling, TestFolder.photos])
+        #expect(usages.map(\.root.path) == [TestFolder.docs, OfflineDiskConstants.docsSibling, SampleName.photos])
         #expect(usages.map(\.sizeBytes) == [8, 7, 0])
-        #expect(usages.map(\.id) == [TestFolder.docs, OfflineDiskConstants.docsSibling, TestFolder.photos])
+        #expect(usages.map(\.id) == [TestFolder.docs, OfflineDiskConstants.docsSibling, SampleName.photos])
     }
 
     @Test
@@ -107,8 +107,8 @@ struct OfflineFileStoreDiskTests: OfflineFileStoreDiskSupport {
         pinned.setPinnedRoots(first)
         #expect(pinned.pinnedRoots() == first)
 
-        pinned.setPinnedRoots([root(TestFolder.photos)])
-        #expect(pinned.pinnedRoots() == [root(TestFolder.photos)])
+        pinned.setPinnedRoots([root(SampleName.photos)])
+        #expect(pinned.pinnedRoots() == [root(SampleName.photos)])
 
         pinned.setPinnedRoots([])
         #expect(pinned.pinnedRoots().isEmpty)
@@ -151,7 +151,7 @@ struct OfflineFileStoreDiskTests: OfflineFileStoreDiskSupport {
         defer { store.removeAccount(scope) }
         let kept = try seed(TestFile.aText, in: TestFolder.docs, bytes: 3, scope: scope)
         let sibling = try seed(TestFile.cText, in: OfflineDiskConstants.docsSibling, bytes: 7, scope: scope)
-        let orphan = try seed(TestFile.photo, in: TestFolder.photos, bytes: 5, scope: scope)
+        let orphan = try seed(TestFile.photo, in: SampleName.photos, bytes: 5, scope: scope)
         let pinned = store.pinned(to: scope)
         pinned.setPinnedRoots([root(TestFolder.docs)])
 

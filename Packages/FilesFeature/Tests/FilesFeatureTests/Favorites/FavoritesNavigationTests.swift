@@ -14,7 +14,7 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
     func openFolderDelegateFromAPushedScreenPushesAnotherLevel() async {
         let subfolder = FileItem(
             name: "2020",
-            path: TestFolder.photos,
+            path: SampleName.photos,
             dateModified: MockDate.date,
             size: 0,
             kind: FileItem.directoryKind
@@ -22,8 +22,8 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.path.append(BrowseFeature.State(
             serverURL: serverURL,
-            directoryPath: TestFolder.photos,
-            title: TestFolder.photos
+            directoryPath: SampleName.photos,
+            title: SampleName.photos
         ))
 
         let store = TestStore(initialState: state) {
@@ -40,8 +40,8 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.path.append(BrowseFeature.State(
             serverURL: serverURL,
-            directoryPath: TestFolder.photos,
-            title: TestFolder.photos
+            directoryPath: SampleName.photos,
+            title: SampleName.photos
         ))
 
         let store = TestStore(initialState: state) {
@@ -67,8 +67,8 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.path.append(BrowseFeature.State(
             serverURL: serverURL,
-            directoryPath: TestFolder.photos,
-            title: TestFolder.photos
+            directoryPath: SampleName.photos,
+            title: SampleName.photos
         ))
 
         let store = TestStore(initialState: state) {
@@ -122,8 +122,8 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.path.append(BrowseFeature.State(
             serverURL: serverURL,
-            directoryPath: TestFolder.photos,
-            title: TestFolder.photos
+            directoryPath: SampleName.photos,
+            title: SampleName.photos
         ))
         state.path.append(BrowseFeature.State(serverURL: serverURL, directoryPath: "Photos/2020", title: "2020"))
         return state
@@ -144,7 +144,7 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
         } withDependencies: {
             $0.filesClient.browse = { _, path in
                 browsed.withValue { $0.append(path) }
-                try await (path == TestFolder.photos ? firstGate : secondGate).wait()
+                try await (path == SampleName.photos ? firstGate : secondGate).wait()
                 return BrowseResult(items: [refreshed], access: access, path: path)
             }
             $0.filesClient.favorites = { _ in throw FilesClientError.offline }
@@ -169,7 +169,7 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
         }
         await store.finish()
 
-        #expect(Set(browsed.value) == [TestFolder.photos, "Photos/2020"])
+        #expect(Set(browsed.value) == [SampleName.photos, "Photos/2020"])
     }
 
     @Test
@@ -204,10 +204,10 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
 
     @Test("A file found by search opens in a preview of its own, its kept copy when there is one")
     func aFileResultOpensInAPreviewHost() async {
-        let result = SearchResultItem(name: TestFile.aPhoto, path: TestFolder.photos, kind: SearchResultItem.fileKind)
+        let result = SearchResultItem(name: TestFile.aPhoto, path: SampleName.photos, kind: SearchResultItem.fileKind)
         let kept = FileItem(
             name: TestFile.aPhoto,
-            path: TestFolder.photos,
+            path: SampleName.photos,
             dateModified: MockDate.date.addingTimeInterval(-600),
             size: 2_048,
             kind: TestKind.photo
@@ -222,7 +222,7 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
         }
 
         await store.send(.searchResultTapped(result)) {
-            $0.previewHost = .previewHost(for: kept, serverURL: serverURL, folderTitle: TestFolder.photos)
+            $0.previewHost = .previewHost(for: kept, serverURL: serverURL, folderTitle: SampleName.photos)
         }
         await store.receive(\.previewHost.rowTapped)
         await store.send(.previewHost(.presented(.previewDismissed))) {

@@ -34,8 +34,8 @@ extension BrowseSearchTests {
         var state = BrowseFixtures.state()
         state.searchQuery = TestSearch.term
         let result = SearchResultItem(
-            name: TestFile.vacationPhoto,
-            path: TestFolder.photos,
+            name: SampleName.vacationJPG,
+            path: SampleName.photos,
             kind: SearchResultItem.fileKind
         )
         let clock = TestClock()
@@ -163,8 +163,8 @@ extension BrowseSearchTests {
         var state = BrowseFixtures.state()
         state.searchScope = .everywhere
         let hit = SearchResultItem(
-            name: TestFile.vacationPhoto,
-            path: TestFolder.photos,
+            name: SampleName.vacationJPG,
+            path: SampleName.photos,
             kind: SearchResultItem.fileKind,
             isNameMatch: true
         )
@@ -238,16 +238,16 @@ extension BrowseSearchTests {
     func searchResultTappedOnAFileOpensThePreviewViaRowTapped() async {
         let store = BrowseFixtures.store()
         let opened = FileItem(
-            name: TestFile.clip,
-            path: TestFolder.media,
+            name: SampleName.clipMP4,
+            path: SampleName.media,
             dateModified: MockDate.date,
             size: 0,
             kind: TestKind.video
         )
 
         await store.send(.searchResultTapped(SearchResultItem(
-            name: TestFile.clip,
-            path: TestFolder.media,
+            name: SampleName.clipMP4,
+            path: SampleName.media,
             kind: SearchResultItem.fileKind
         ))) {
             $0.isPreviewOutsideListing = true
@@ -261,22 +261,22 @@ extension BrowseSearchTests {
     func searchResultTappedOnAPinnedFileOpensItWithThePinnedCopysOwnMetadata() async {
         let pinnedDate = MockDate.date.addingTimeInterval(-3_600)
         let pinnedSize: Int64 = 4_096
-        let pinnedPath = "\(TestFolder.media)/\(TestFile.clip)"
+        let pinnedPath = "\(SampleName.media)/\(SampleName.clipMP4)"
         let offline = OfflineFileStore.inMemory(
             copyMetadata: [pinnedPath: OfflineCopyMetadata(dateModified: pinnedDate, size: pinnedSize)]
         )
         let store = BrowseFixtures.store { $0.offlineFileStore = offline }
         let opened = FileItem(
-            name: TestFile.clip,
-            path: TestFolder.media,
+            name: SampleName.clipMP4,
+            path: SampleName.media,
             dateModified: pinnedDate,
             size: pinnedSize,
             kind: TestKind.video
         )
 
         await store.send(.searchResultTapped(SearchResultItem(
-            name: TestFile.clip,
-            path: TestFolder.media,
+            name: SampleName.clipMP4,
+            path: SampleName.media,
             kind: SearchResultItem.fileKind
         ))) {
             $0.isPreviewOutsideListing = true

@@ -16,8 +16,8 @@ extension TrashFeatureTests {
                 #expect(ids == ["t1", "t3"])
                 #expect(!forget)
                 return TrashActionResult(items: [
-                    .init(key: "t1", status: .purged, name: TestFile.report),
-                    .init(key: "t3", status: .busy, name: TestFile.notes),
+                    .init(key: "t1", status: .purged, name: SampleName.reportPDF),
+                    .init(key: "t3", status: .busy, name: SampleName.notesText),
                 ])
             }
             $0.filesClient.fetchTrash = { _ in Self.listing([notes]) }
@@ -117,8 +117,8 @@ extension TrashFeatureTests {
     @Test("Restoring a whole folder closes it and the list carries its result and Undo")
     func wholeFolderResultMovesToTheList() async {
         let restored = FileItem(
-            name: TestFolder.photos,
-            path: TestFolder.media,
+            name: SampleName.photos,
+            path: SampleName.media,
             dateModified: .distantPast,
             size: 0,
             kind: ""

@@ -1,3 +1,4 @@
+import CoreModels
 @testable import FilesFeature
 import Foundation
 import Testing
@@ -35,11 +36,11 @@ struct UploadStagingFolderTests {
     @Test
     func aSingleFileKeepsItsPlainName() throws {
         let folder = try temporaryFolder()
-        let file = folder.appendingPathComponent(TestFile.report)
+        let file = folder.appendingPathComponent(SampleName.reportPDF)
         try write("pdf", to: file)
 
         let files = try UploadStagingLocation.stage(file, into: temporaryFolder())
 
-        #expect(files.map(\.fileName) == [TestFile.report])
+        #expect(files.map(\.fileName) == [SampleName.reportPDF])
     }
 }

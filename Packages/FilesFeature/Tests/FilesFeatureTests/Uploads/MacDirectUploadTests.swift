@@ -1,3 +1,4 @@
+import CoreModels
 import TestUtils
 #if os(macOS)
     import ComposableArchitecture
@@ -41,7 +42,7 @@ import TestUtils
         @Test
         func droppedFilesUploadToTheFolderOnScreenWithoutTheReviewSheet() async {
             let files = [picked(TestFile.aPhoto, id: UUID(0)), picked(TestFile.bText, id: UUID(1))]
-            let store = TestStore(initialState: state(directoryPath: TestFolder.documents)) {
+            let store = TestStore(initialState: state(directoryPath: SampleName.documents)) {
                 BrowseFeature()
             } withDependencies: {
                 $0.uploadStaging = staging(files)
@@ -58,7 +59,7 @@ import TestUtils
 
         @Test("A dropped folder gets a folder of its own, as on the web: never merged into one of the same name")
         func droppedFolderUploadsIntoAReservedFolder() async {
-            let trip = TestFolder.documents
+            let trip = SampleName.documents
             let files = [
                 picked("\(trip)/a.jpg", id: UUID(0)),
                 picked("\(trip)/Day 1/b.jpg", id: UUID(1)),
@@ -92,18 +93,18 @@ import TestUtils
 
         @Test("The upload keeps every file, renamed under the reserved folder, and loose files as they are")
         func reservedFolderRenamesOnlyThatFolder() {
-            let file = picked("\(TestFolder.documents)/Day 1/b.jpg", id: UUID(0))
+            let file = picked("\(SampleName.documents)/Day 1/b.jpg", id: UUID(0))
             let loose = picked(TestFile.bText, id: UUID(1))
-            let reserved = [TestFolder.documents: "\(TestFolder.documents) (1)"]
+            let reserved = [SampleName.documents: "\(SampleName.documents) (1)"]
             #expect(UploadedFolder.renamed(file, reserved: reserved)
-                .fileName == "\(TestFolder.documents) (1)/Day 1/b.jpg")
+                .fileName == "\(SampleName.documents) (1)/Day 1/b.jpg")
             #expect(UploadedFolder.renamed(loose, reserved: reserved) == loose)
             #expect(UploadedFolder.root(of: TestFile.bText) == nil)
         }
 
         @Test
         func nothingStagedShowsTheStagingError() async {
-            let store = TestStore(initialState: state(directoryPath: TestFolder.documents)) {
+            let store = TestStore(initialState: state(directoryPath: SampleName.documents)) {
                 BrowseFeature()
             } withDependencies: {
                 $0.uploadStaging = staging([])

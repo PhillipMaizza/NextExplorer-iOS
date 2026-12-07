@@ -112,7 +112,7 @@ extension DownloadQueueFeatureTests {
 
     @Test("A file kept on the device is saved from that copy, with no download")
     func aKeptFileSavesFromItsCopy() async {
-        let kept = file(TestFile.notes)
+        let kept = file(SampleName.notesText)
         let downloads = LockIsolated(0)
         let store = makeStore {
             $0.offlineFileStore = .inMemory(localURLs: [kept.id: temporaryFile()])

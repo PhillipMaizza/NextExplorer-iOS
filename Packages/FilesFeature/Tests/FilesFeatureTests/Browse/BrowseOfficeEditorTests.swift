@@ -56,7 +56,7 @@ struct BrowseOfficeEditorTests {
 
     @Test("A PDF keeps its own viewer even when the server's editor lists it")
     func pdfKeepsViewer() async {
-        let report = BrowseFixtures.file(TestFile.report, size: 10)
+        let report = BrowseFixtures.file(SampleName.reportPDF, size: 10)
         let downloaded = downloaded
         var initial = state(officeExtensions: TestKind.officeEditorTypes)
         initial.items.append(report)
@@ -133,7 +133,7 @@ struct BrowseOfficeEditorTests {
     @Test("View in Shared from a Favorites preview closes the editor before the host goes")
     func viewSharesWaitsForEditorClose() async {
         let serverURL = BrowseTestSupport.serverURL
-        var host = BrowseFeature.State.previewHost(for: letter, serverURL: serverURL, folderTitle: TestFolder.documents)
+        var host = BrowseFeature.State.previewHost(for: letter, serverURL: serverURL, folderTitle: SampleName.documents)
         host.previewItem = letter
         host.officeEditor = OfficeEditorFeature.State(item: letter, serverURL: serverURL)
         var initial = FavoritesFeature.State(serverURL: serverURL)
@@ -177,7 +177,7 @@ struct BrowseOfficeEditorTests {
     @Test("A Favorites preview stays up until the editor has closed")
     func hostWaitsForEditorClose() async {
         let serverURL = BrowseTestSupport.serverURL
-        var host = BrowseFeature.State.previewHost(for: letter, serverURL: serverURL, folderTitle: TestFolder.documents)
+        var host = BrowseFeature.State.previewHost(for: letter, serverURL: serverURL, folderTitle: SampleName.documents)
         host.previewItem = letter
         host.officeEditor = OfficeEditorFeature.State(item: letter, serverURL: serverURL)
         var initial = FavoritesFeature.State(serverURL: serverURL)

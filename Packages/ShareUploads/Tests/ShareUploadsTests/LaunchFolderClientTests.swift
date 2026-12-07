@@ -1,3 +1,4 @@
+import CoreModels
 import Foundation
 @testable import ShareUploads
 import Testing
@@ -17,9 +18,9 @@ struct LaunchFolderClientTests {
         defer { defaults.removePersistentDomain(forName: suite) }
         let client = LaunchFolderClient.live(defaults: defaults)
 
-        client.save(Constants.firstAccount, TestFolder.photos)
+        client.save(Constants.firstAccount, SampleName.photos)
         client.save(Constants.secondAccount, TestFolder.docs)
-        #expect(client.load(Constants.firstAccount) == TestFolder.photos)
+        #expect(client.load(Constants.firstAccount) == SampleName.photos)
         #expect(client.load(Constants.secondAccount) == TestFolder.docs)
 
         client.save(Constants.firstAccount, nil)
@@ -34,7 +35,7 @@ struct LaunchFolderClientTests {
         defer { defaults.removePersistentDomain(forName: suite) }
         let client = LaunchFolderClient.live(defaults: defaults)
 
-        client.save(Constants.firstAccount, TestFolder.photos)
+        client.save(Constants.firstAccount, SampleName.photos)
         client.save(Constants.secondAccount, TestFolder.docs)
         client.retain([Constants.secondAccount])
         #expect(client.load(Constants.firstAccount) == nil)

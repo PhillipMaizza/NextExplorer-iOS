@@ -69,7 +69,7 @@ struct BrowseTabFeatureTests {
     @Test("Opening a folder from the root pushes it onto the path stack")
     func openingAFolderFromTheRootPushesItOntoThePathStack() async {
         let item = FileItem(
-            name: TestFolder.photos,
+            name: SampleName.photos,
             path: "",
             dateModified: MockDate.date,
             size: 0,
@@ -78,7 +78,7 @@ struct BrowseTabFeatureTests {
         let store = makeStore()
 
         await store.send(.root(.delegate(.openFolder(item)))) {
-            $0.path.append(screen(TestFolder.photos))
+            $0.path.append(screen(SampleName.photos))
         }
     }
 
@@ -86,12 +86,12 @@ struct BrowseTabFeatureTests {
     func openingAFolderFromAPushedScreenPushesAnotherLevel() async {
         let nested = FileItem(
             name: "Vacation",
-            path: TestFolder.photos,
+            path: SampleName.photos,
             dateModified: MockDate.date,
             size: 0,
             kind: FileItem.directoryKind
         )
-        let state = makeState(pushing: [TestFolder.photos])
+        let state = makeState(pushing: [SampleName.photos])
         let store = makeStore(state)
 
         await store.send(.path(.element(id: state.path.ids[0], action: .delegate(.openFolder(nested))))) {
@@ -104,7 +104,7 @@ struct BrowseTabFeatureTests {
         var state = makeState()
         state.forwardStack = [screen("Old")]
         let item = FileItem(
-            name: TestFolder.photos,
+            name: SampleName.photos,
             path: "",
             dateModified: MockDate.date,
             size: 0,
@@ -114,7 +114,7 @@ struct BrowseTabFeatureTests {
 
         await store.send(.root(.delegate(.openFolder(item)))) {
             $0.forwardStack = []
-            $0.path.append(screen(TestFolder.photos))
+            $0.path.append(screen(SampleName.photos))
         }
     }
 
@@ -122,10 +122,10 @@ struct BrowseTabFeatureTests {
     func navigatingToANonEmptyPathReplacesTheEntirePathStack() async {
         let store = makeStore(makeState(pushing: ["A", "A/B"]))
 
-        await store.send(.navigateToDirectory(path: TestFolder.photos, title: TestFolder.photos)) {
-            $0.path = StackState([screen(TestFolder.photos)])
+        await store.send(.navigateToDirectory(path: SampleName.photos, title: SampleName.photos)) {
+            $0.path = StackState([screen(SampleName.photos)])
         }
-        await store.send(.navigateToDirectory(path: TestFolder.photos, title: TestFolder.photos))
+        await store.send(.navigateToDirectory(path: SampleName.photos, title: SampleName.photos))
     }
 
     @Test("Navigating to a folder already open lower in the stack pops back to it, loaded as it was")
@@ -143,10 +143,10 @@ struct BrowseTabFeatureTests {
     func searchHitPushesOntoTheStack() async {
         let store = makeStore(makeState(pushing: ["A"]))
 
-        await store.send(.navigateToItem(folder: TestFolder.photos, title: TestFolder.photos, revealing: nil)) {
-            $0.path.append(screen(TestFolder.photos))
+        await store.send(.navigateToItem(folder: SampleName.photos, title: SampleName.photos, revealing: nil)) {
+            $0.path.append(screen(SampleName.photos))
         }
-        await store.send(.navigateToItem(folder: TestFolder.photos, title: TestFolder.photos, revealing: nil))
+        await store.send(.navigateToItem(folder: SampleName.photos, title: SampleName.photos, revealing: nil))
         await store.send(.navigateToItem(folder: "", title: "Home", revealing: nil)) {
             $0.path = StackState()
         }
@@ -165,9 +165,9 @@ struct BrowseTabFeatureTests {
     func openPathDelegateFromTheRootForwardsToNavigateToDirectory() async {
         let store = makeStore()
 
-        await store.send(.root(.delegate(.openPath(path: TestFolder.photos, title: TestFolder.photos))))
+        await store.send(.root(.delegate(.openPath(path: SampleName.photos, title: SampleName.photos))))
         await store.receive(\.navigateToDirectory) {
-            $0.path[id: 0] = screen(TestFolder.photos)
+            $0.path[id: 0] = screen(SampleName.photos)
         }
     }
 
@@ -214,7 +214,7 @@ struct BrowseTabFeatureTests {
         ]
     )
     func delegatesBubbleUp(_ bubble: Bubble) async {
-        let state = makeState(pushing: [TestFolder.photos])
+        let state = makeState(pushing: [SampleName.photos])
         let store = makeStore(state)
 
         await store.send(.root(.delegate(bubble.fromScreen)))

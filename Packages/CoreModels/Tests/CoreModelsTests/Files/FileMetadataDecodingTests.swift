@@ -8,7 +8,7 @@ struct FileMetadataDecodingTests {
     @Test("decodes a plain file with no image/video/directory payload")
     func decodesAPlainFile() throws {
         let metadata = try CoreModelsFixture.fileMetadataPlainFile.decode(FileMetadata.self)
-        #expect(metadata.name == TestFile.notes)
+        #expect(metadata.name == SampleName.notesText)
         #expect(metadata.isDirectory == false)
         #expect(metadata.directory == nil)
         #expect(metadata.image == nil)

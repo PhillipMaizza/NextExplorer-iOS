@@ -1,3 +1,4 @@
+import CoreModels
 #if os(iOS)
     import ComposableArchitecture
     import CoreModels
@@ -123,17 +124,17 @@
                 discarded: discarded
             )
 
-            await store.send(.enqueue([file(TestFile.report)])) {
-                $0.jobs = [Job(id: UUID(0), item: file(TestFile.report), status: .queued)]
+            await store.send(.enqueue([file(SampleName.reportPDF)])) {
+                $0.jobs = [Job(id: UUID(0), item: file(SampleName.reportPDF), status: .queued)]
             }
             await receiveStart(store, id: 0)
             await store.receive(\.downloadResponse) {
                 $0.jobs[id: UUID(0)]?.status = .completed
-                $0.jobs[id: UUID(0)]?.savedURL = staged(TestFile.report)
+                $0.jobs[id: UUID(0)]?.savedURL = staged(SampleName.reportPDF)
             }
             await store.receive(.delegate(.itemSaved))
             var summary = Summary(savedCount: 1, failedCount: 0)
-            summary.exportURLs = [staged(TestFile.report)]
+            summary.exportURLs = [staged(SampleName.reportPDF)]
             await store.receive(.delegate(.queueFinished(summary)))
 
             #expect(discarded.value.isEmpty)
@@ -143,10 +144,10 @@
         func aMixedBatchSplitsBetweenPhotosAndTheExportPanel() async {
             let store = makeStore()
 
-            await store.send(.enqueue([file(Constants.photoName), file(TestFile.notes)])) {
+            await store.send(.enqueue([file(Constants.photoName), file(SampleName.notesText)])) {
                 $0.jobs = [
                     Job(id: UUID(0), item: file(Constants.photoName), status: .queued),
-                    Job(id: UUID(1), item: file(TestFile.notes), status: .queued),
+                    Job(id: UUID(1), item: file(SampleName.notesText), status: .queued),
                 ]
             }
             await receiveStart(store, id: 0)
@@ -155,12 +156,12 @@
             await receiveStart(store, id: 1)
             await store.receive(\.downloadResponse) {
                 $0.jobs[id: UUID(1)]?.status = .completed
-                $0.jobs[id: UUID(1)]?.savedURL = staged(TestFile.notes)
+                $0.jobs[id: UUID(1)]?.savedURL = staged(SampleName.notesText)
             }
             await store.receive(.delegate(.itemSaved))
             var summary = Summary(savedCount: 2, failedCount: 0)
             summary.photosCount = 1
-            summary.exportURLs = [staged(TestFile.notes)]
+            summary.exportURLs = [staged(SampleName.notesText)]
             await store.receive(.delegate(.queueFinished(summary)))
         }
 
@@ -199,7 +200,7 @@
         func aFolderIsNotQueued() async {
             let store = makeStore()
             let folder = FileItem(
-                name: TestFolder.photos,
+                name: SampleName.photos,
                 path: TestFolder.files,
                 dateModified: MockDate.date,
                 size: 0,
@@ -213,15 +214,15 @@
         @Test
         func cancellingDropsTheStagedCopiesOfFinishedDocuments() async {
             let discarded = LockIsolated<[URL]>([])
-            var finished = Job(id: UUID(0), item: file(TestFile.report), status: .completed)
-            finished.savedURL = staged(TestFile.report)
+            var finished = Job(id: UUID(0), item: file(SampleName.reportPDF), status: .completed)
+            finished.savedURL = staged(SampleName.reportPDF)
             var state = DownloadQueueFeature.State(serverURL: serverURL)
             state.jobs = [finished]
             let store = makeStore(state: state, discarded: discarded)
 
             await store.send(.cancelAllTapped) { $0.jobs = [] }
 
-            #expect(discarded.value == [staged(TestFile.report)])
+            #expect(discarded.value == [staged(SampleName.reportPDF)])
         }
     }
 #endif

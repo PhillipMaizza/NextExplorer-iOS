@@ -106,11 +106,11 @@ extension ShareUploadFeatureTests {
             let announcements = LockIsolated<[String]>([])
             let clock = TestClock()
             let store = store(
-                defaults: UploadDefaults(folderPath: TestFolder.photos),
+                defaults: UploadDefaults(folderPath: SampleName.photos),
                 clock: clock,
                 announcements: announcements
             )
-            await becomeReady(store, folder: TestFolder.photos)
+            await becomeReady(store, folder: SampleName.photos)
             await uploadCleanly(store)
 
             #expect(announcements.value == [L10n.ShareUpload.started])
@@ -122,12 +122,12 @@ extension ShareUploadFeatureTests {
         func filesKeptForTheAppAreAnnouncedWithAnAskToOpenIt() async {
             let announcements = LockIsolated<[String]>([])
             let store = store(
-                defaults: UploadDefaults(folderPath: TestFolder.photos),
+                defaults: UploadDefaults(folderPath: SampleName.photos),
                 clock: ImmediateClock(),
                 deferredCount: 2,
                 announcements: announcements
             )
-            await becomeReady(store, folder: TestFolder.photos)
+            await becomeReady(store, folder: SampleName.photos)
             await uploadCleanly(store, deferred: 2)
 
             #expect(announcements.value == [L10n.ShareUpload.startedDeferred])
@@ -140,12 +140,12 @@ extension ShareUploadFeatureTests {
             let announcements = LockIsolated<[String]>([])
             let clock = TestClock()
             let store = store(
-                defaults: UploadDefaults(folderPath: TestFolder.photos),
+                defaults: UploadDefaults(folderPath: SampleName.photos),
                 clock: clock,
                 isAssistive: true,
                 announcements: announcements
             )
-            await becomeReady(store, folder: TestFolder.photos)
+            await becomeReady(store, folder: SampleName.photos)
             await uploadCleanly(store)
 
             await clock.advance(by: .seconds(2))

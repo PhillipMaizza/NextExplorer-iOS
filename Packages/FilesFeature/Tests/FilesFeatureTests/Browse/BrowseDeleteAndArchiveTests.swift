@@ -9,7 +9,7 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct BrowseDeleteAndArchiveTests {
-    let photo = BrowseFixtures.file(TestFile.vacationPhoto, in: TestFolder.documents)
+    let photo = BrowseFixtures.file(SampleName.vacationJPG, in: SampleName.documents)
 
     // MARK: Share impact of a delete
 
@@ -17,7 +17,7 @@ struct BrowseDeleteAndArchiveTests {
     func deleteTappedSetsTheDeleteConfirmationItemAndChecksShareImpact() async {
         let checked = LockIsolated<[[String]]>([])
         let store = BrowseFixtures.store(BrowseFixtures.state(
-            TestFolder.documents,
+            SampleName.documents,
             access: BrowseTestSupport.fullAccess
         )) {
             $0.filesClient.deleteImpact = { _, items in
@@ -33,13 +33,13 @@ struct BrowseDeleteAndArchiveTests {
         await store.receive(\.deleteImpactResponse.success) {
             $0.deleteImpactCheck = .loaded(DeleteImpact(shareCount: 2))
         }
-        #expect(checked.value == [[TestFile.vacationPhoto]])
+        #expect(checked.value == [[SampleName.vacationJPG]])
     }
 
     @Test("A failed share impact check is shown as unavailable and does not block the delete")
     func deleteTappedTreatsAFailedShareImpactCheckAsUnavailable() async {
         let store = BrowseFixtures.store(BrowseFixtures.state(
-            TestFolder.documents,
+            SampleName.documents,
             access: BrowseTestSupport.fullAccess
         )) {
             $0.filesClient.deleteImpact = { _, _ in throw FilesClientError.network(TestFailure.offline) }
@@ -71,7 +71,7 @@ struct BrowseDeleteAndArchiveTests {
 
     @Test("A confirmed delete removes the item and its favorite, and tells the Favorites tab")
     func deleteConfirmedRemovesTheItemAndItsFavoriteOnSuccess() async {
-        var state = BrowseFixtures.state(TestFolder.documents, items: [photo])
+        var state = BrowseFixtures.state(SampleName.documents, items: [photo])
         state.favoritePaths = [photo.id]
         state.deleteConfirmationItem = photo
         let deleted = LockIsolated<[[String]]>([])
@@ -97,7 +97,7 @@ struct BrowseDeleteAndArchiveTests {
 
     @Test("Deleting an item that is not a favorite does not tell the Favorites tab to refresh")
     func deleteConfirmedOfANonFavoritedItemDoesNotSignalTheFavoritesTabToRefresh() async {
-        var state = BrowseFixtures.state(TestFolder.documents, items: [photo])
+        var state = BrowseFixtures.state(SampleName.documents, items: [photo])
         state.deleteConfirmationItem = photo
         let store = BrowseFixtures.store(state) {
             $0.filesClient.deleteItems = { _, _, _, _ in DeleteOutcome() }
@@ -115,7 +115,7 @@ struct BrowseDeleteAndArchiveTests {
 
     @Test("A failed delete shows a readable message and keeps the item")
     func deleteConfirmedFailureSurfacesAReadableErrorMessageAndKeepsTheItem() async {
-        var state = BrowseFixtures.state(TestFolder.documents, items: [photo])
+        var state = BrowseFixtures.state(SampleName.documents, items: [photo])
         state.deleteConfirmationItem = photo
         let store = BrowseFixtures.store(state) {
             $0.filesClient.deleteItems = { _, _, _, _ in throw FilesClientError.server(statusCode: 403) }
@@ -133,7 +133,7 @@ struct BrowseDeleteAndArchiveTests {
 
     @Test("Deleting from the preview closes the cover at once and deletes after the settle delay")
     func deleteConfirmedFromPreviewDismissesTheCoverThenDeletesAfterASettle() async {
-        var state = BrowseFixtures.state(TestFolder.documents, items: [photo])
+        var state = BrowseFixtures.state(SampleName.documents, items: [photo])
         state.previewItem = photo
         state.deleteConfirmationItem = photo
         let clock = TestClock()
@@ -184,7 +184,7 @@ struct BrowseDeleteAndArchiveTests {
     @Test("Extract here puts every entry of the archive in the folder on screen")
     func extractHerePlacesEveryEntryInTheFolder() async {
         let archive = BrowseFixtures.file(FilesFeatureTestValue.bundleName)
-        let notes = BrowseFixtures.file(TestFile.notes)
+        let notes = BrowseFixtures.file(SampleName.notesText)
         let photo = BrowseFixtures.file(TestFile.aPhoto)
         let store = BrowseFixtures.store(BrowseFixtures.state(items: [archive], access: BrowseTestSupport.fullAccess)) {
             $0.filesClient.extractZipHere = { _, _, _ in [notes, photo] }
@@ -206,7 +206,7 @@ struct BrowseDeleteAndArchiveTests {
     @Test("Entries picked inside an archive come out beside it through the archive route")
     func pickedEntriesExtractBesideTheArchive() async {
         let archive = BrowseFixtures.file(FilesFeatureTestValue.bundleName)
-        let extracted = BrowseFixtures.file(TestFile.notes)
+        let extracted = BrowseFixtures.file(SampleName.notesText)
         let asked = LockIsolated<[String]>([])
         let store = BrowseFixtures.store(BrowseFixtures.state(items: [archive], access: BrowseTestSupport.fullAccess)) {
             $0.filesClient.extractArchiveEntries = { _, _, paths in
@@ -215,7 +215,7 @@ struct BrowseDeleteAndArchiveTests {
             }
         }
 
-        await store.send(.extractTapped(archive, entryPaths: [TestFile.notes])) {
+        await store.send(.extractTapped(archive, entryPaths: [SampleName.notesText])) {
             $0.isPerformingFileAction = true
             $0.fileActionProgressMessage = "Extracting…"
         }
@@ -226,7 +226,7 @@ struct BrowseDeleteAndArchiveTests {
             $0.selectedItemIDs = [extracted.id]
             $0.scrollTargetID = extracted.id
         }
-        #expect(asked.value == [TestFile.notes])
+        #expect(asked.value == [SampleName.notesText])
     }
 
     @Test("A failed extraction shows a readable message")

@@ -17,16 +17,16 @@ extension FilesClientLiveTests {
             let body = try FilesClientFixture.itemMutationCreatedNotesTxt.data()
             stub(statusCode: 201, body: body)
 
-            let item = try await makeClient().createFile(serverURL, TestFolder.docs, TestFile.notes)
+            let item = try await makeClient().createFile(serverURL, TestFolder.docs, SampleName.notesText)
 
-            #expect(item.name == TestFile.notes)
+            #expect(item.name == SampleName.notesText)
             #expect(item.path == TestFolder.docs)
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.httpMethod == HTTPMethod.post.rawValue)
             #expect(request.url?.path == "/api/files/file")
             let sent = try #require(StubURLProtocol.capturedRequestBody)
             let json = try #require(JSONSerialization.jsonObject(with: sent) as? [String: String])
-            #expect(json == ["path": TestFolder.docs, "name": TestFile.notes])
+            #expect(json == ["path": TestFolder.docs, "name": SampleName.notesText])
         }
 
         @Test
@@ -35,8 +35,8 @@ extension FilesClientLiveTests {
             stub(statusCode: 200, body: renameJSON)
             StubURLProtocol.capturedRequest = nil
             let item = FileItem(
-                name: TestFile.vacationPhoto,
-                path: TestFolder.photos,
+                name: SampleName.vacationJPG,
+                path: SampleName.photos,
                 dateModified: MockDate.date,
                 size: 1024,
                 kind: TestKind.photo
@@ -47,8 +47,8 @@ extension FilesClientLiveTests {
             #expect(request.httpMethod == HTTPMethod.post.rawValue)
             let body = try #require(StubURLProtocol.capturedRequestBody)
             let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
-            #expect(json["path"] == TestFolder.photos)
-            #expect(json["name"] == TestFile.vacationPhoto)
+            #expect(json["path"] == SampleName.photos)
+            #expect(json["name"] == SampleName.vacationJPG)
             #expect(json["newName"] == Constants.vacationFile)
         }
 
@@ -56,8 +56,8 @@ extension FilesClientLiveTests {
         func renameItemMapsAConflictingNameToAServerError() async throws {
             stub(statusCode: 409, body: Data())
             let item = FileItem(
-                name: TestFile.vacationPhoto,
-                path: TestFolder.photos,
+                name: SampleName.vacationJPG,
+                path: SampleName.photos,
                 dateModified: MockDate.date,
                 size: 0,
                 kind: TestKind.photo
@@ -79,7 +79,7 @@ extension FilesClientLiveTests {
                 kind: TestKind.text
             )
             let second = FileItem(
-                name: TestFolder.photos,
+                name: SampleName.photos,
                 path: "",
                 dateModified: MockDate.date,
                 size: 0,

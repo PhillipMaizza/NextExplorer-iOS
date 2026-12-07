@@ -17,7 +17,7 @@ private func entry(_ name: String, in path: String = TestFolder.docs) -> FileIte
 struct BrowseDragPayloadTests {
     @Test("A reference survives an encode and decode round trip with its batch and identity")
     func referenceSurvivesAnEncodeDecodeRoundTrip() throws {
-        let report = entry(TestFile.report)
+        let report = entry(SampleName.reportPDF)
         let reference = ServerItemReference(dragging: report, selection: [report, entry("b.pdf")], origin: receiver)
 
         let decoded = try JSONDecoder().decode(ServerItemReference.self, from: JSONEncoder().encode(reference))

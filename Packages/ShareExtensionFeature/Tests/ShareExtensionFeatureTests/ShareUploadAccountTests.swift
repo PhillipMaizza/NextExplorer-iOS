@@ -40,7 +40,7 @@ extension ShareUploadFeatureTests {
                 $0.filesClient.browse = browse
                 $0.uploadDefaults = .inMemory([
                     SessionCredentials.preview.accountID: UploadDefaults(
-                        folderPath: TestFolder.photos,
+                        folderPath: SampleName.photos,
                         shouldUploadWithoutAsking: true
                     ),
                     SessionCredentials.previewSecond.accountID: UploadDefaults(folderPath: Constants.familyFolder),
@@ -62,7 +62,7 @@ extension ShareUploadFeatureTests {
                 $0.authClient.listSessions = { [.preview, .previewSecond] }
                 $0.authClient.me = { _ in Self.user }
                 $0.uploadDefaults = .inMemory([
-                    SessionCredentials.preview.accountID: UploadDefaults(folderPath: TestFolder.photos),
+                    SessionCredentials.preview.accountID: UploadDefaults(folderPath: SampleName.photos),
                     SessionCredentials.previewSecond.accountID: UploadDefaults(
                         folderPath: Constants.familyFolder,
                         shouldUploadWithoutAsking: true
@@ -74,7 +74,7 @@ extension ShareUploadFeatureTests {
             await store.receive(\.accountsLoaded) { $0.accounts = [.preview, .previewSecond] }
             await store.receive(\.sessionLoaded) {
                 $0.credentials = .preview
-                $0.destination = TestFolder.photos
+                $0.destination = SampleName.photos
                 $0.phase = .checking
             }
             await store.receive(\.connectionChecked) { $0.phase = .ready }
@@ -148,7 +148,7 @@ extension ShareUploadFeatureTests {
             await store.receive(\.accountsLoaded) { $0.accounts = [.preview, .previewSecond] }
             await store.receive(\.sessionLoaded) {
                 $0.credentials = .preview
-                $0.destination = TestFolder.photos
+                $0.destination = SampleName.photos
                 $0.shouldUploadWithoutAsking = true
                 $0.phase = .checking
             }

@@ -17,7 +17,7 @@ extension FavoritesTestSupport {
 
     func makeFavorite(
         id: String = "1",
-        path: String = TestFolder.documents,
+        path: String = SampleName.documents,
         label: String? = nil,
         position: Int = 0
     ) -> Favorite {

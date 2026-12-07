@@ -20,13 +20,13 @@ struct BrowseSavedSearchTests {
         static let shortTermOtherCase = "V"
     }
 
-    private let photo = BrowseFixtures.file(TestFile.vacationPhoto, in: TestFolder.docs)
+    private let photo = BrowseFixtures.file(SampleName.vacationJPG, in: TestFolder.docs)
     private let trips = BrowseFixtures.folder(TestFolder.trips, in: TestFolder.docs)
     private let unopened = BrowseFixtures.folder(Constants.unopened, in: TestFolder.docs)
     private let deepPhoto = BrowseFixtures.file(Constants.deepPhoto, in: TestPath.docsTrips)
 
     private var photoMatch: SearchResultItem {
-        SearchResultItem(name: TestFile.vacationPhoto, path: TestFolder.docs, kind: SearchResultItem.fileKind)
+        SearchResultItem(name: SampleName.vacationJPG, path: TestFolder.docs, kind: SearchResultItem.fileKind)
     }
 
     private var deepMatch: SearchResultItem {

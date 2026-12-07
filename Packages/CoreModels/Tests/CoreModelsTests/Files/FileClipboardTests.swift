@@ -19,7 +19,7 @@ struct FileClipboardTests {
     func rejectsRootAndReadOnly() {
         let clip = FileClipboard(items: [file(TestFile.aText, path: TestFolder.inbox)], operation: .copy)
         #expect(clip.canPaste(into: "", canReceive: true) == false)
-        #expect(clip.canPaste(into: TestFolder.documents, canReceive: false) == false)
+        #expect(clip.canPaste(into: SampleName.documents, canReceive: false) == false)
     }
 
     @Test(
@@ -29,7 +29,7 @@ struct FileClipboardTests {
             (TestFolder.inbox, true, .alreadyThere),
             (TestFolder.inbox, false, .alreadyThere),
             ("\(TestFolder.inbox)/\(TestFile.aText)", true, .intoItself),
-            (TestFolder.documents, false, .noRights),
+            (SampleName.documents, false, .noRights),
         ]
     )
     func refusalReason(target: String, canReceive: Bool, expected: FileClipboard.Refusal) {
@@ -41,15 +41,15 @@ struct FileClipboardTests {
     func copyIsPermissive() {
         let clip = FileClipboard(items: [file(TestFile.aText, path: TestFolder.inbox)], operation: .copy)
         #expect(clip.canPaste(into: TestFolder.inbox, canReceive: true) == true)
-        #expect(clip.canPaste(into: TestFolder.documents, canReceive: true) == true)
+        #expect(clip.canPaste(into: SampleName.documents, canReceive: true) == true)
     }
 
     @Test("copy of a folder into itself or a subdirectory of itself is blocked (server EINVAL)")
     func copyIntoSelfIsBlocked() {
         let folder = FileClipboard(
             items: [FileItem(
-                name: TestFolder.photos,
-                path: TestFolder.media,
+                name: SampleName.photos,
+                path: SampleName.media,
                 dateModified: MockDate.date.addingTimeInterval(1),
                 size: 0,
                 kind: FileItem.directoryKind
@@ -66,12 +66,12 @@ struct FileClipboardTests {
     func moveGuards() {
         let file = FileClipboard(items: [file(TestFile.aText, path: TestFolder.inbox)], operation: .move)
         #expect(file.canPaste(into: TestFolder.inbox, canReceive: true) == false)
-        #expect(file.canPaste(into: TestFolder.documents, canReceive: true) == true)
+        #expect(file.canPaste(into: SampleName.documents, canReceive: true) == true)
 
         let folder = FileClipboard(
             items: [FileItem(
-                name: TestFolder.photos,
-                path: TestFolder.media,
+                name: SampleName.photos,
+                path: SampleName.media,
                 dateModified: MockDate.date.addingTimeInterval(1),
                 size: 0,
                 kind: FileItem.directoryKind

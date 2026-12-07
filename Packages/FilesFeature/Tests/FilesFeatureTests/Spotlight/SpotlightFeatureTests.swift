@@ -17,22 +17,22 @@ struct SpotlightFeatureTests {
     }
 
     let folderHit = SearchResultItem(
-        name: TestFolder.photos,
+        name: SampleName.photos,
         path: "",
         kind: SearchResultItem.directoryKind
     )
     let fileHit = SearchResultItem(
-        name: TestFile.vacationPhoto,
-        path: TestFolder.photos,
+        name: SampleName.vacationJPG,
+        path: SampleName.photos,
         kind: SearchResultItem.fileKind
     )
     let otherHit = SearchResultItem(
-        name: TestFile.notes,
-        path: TestFolder.documents,
+        name: SampleName.notesText,
+        path: SampleName.documents,
         kind: SearchResultItem.fileKind
     )
 
-    func state(basePath: String = TestFolder.documents) -> SpotlightFeature.State {
+    func state(basePath: String = SampleName.documents) -> SpotlightFeature.State {
         SpotlightFeature.State(serverURL: TestHost.serverURL, basePath: basePath)
     }
 
@@ -131,7 +131,7 @@ struct SpotlightFeatureTests {
             $0.phase = .loaded
         }
         await store.receive(\.onDeviceComputed)
-        #expect(Set(asked.value.map(\.path)) == ["", TestFolder.documents])
+        #expect(Set(asked.value.map(\.path)) == ["", SampleName.documents])
         #expect(asked.value.allSatisfy { $0.query == TestSearch.term && $0.limit == FilesClient.searchLimitSteps[0] })
     }
 
@@ -207,7 +207,7 @@ struct SpotlightFeatureTests {
 
     @Test("Offline matches keep the folder's first, in their ranked order")
     func folderFirstPartition() {
-        #expect(SpotlightFeature.folderFirst([folderHit, fileHit, otherHit], below: TestFolder.documents)
+        #expect(SpotlightFeature.folderFirst([folderHit, fileHit, otherHit], below: SampleName.documents)
             == [otherHit, folderHit, fileHit])
         #expect(SpotlightFeature.folderFirst([folderHit, fileHit], below: "") == [folderHit, fileHit])
     }

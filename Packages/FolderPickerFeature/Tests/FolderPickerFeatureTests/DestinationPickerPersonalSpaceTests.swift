@@ -13,12 +13,12 @@ import TestUtils
 struct DestinationPickerPersonalSpaceTests: DestinationPickerTestHelpers {
     private func rootStore(isPersonalEnabled: Bool) -> TestStoreOf<DestinationPickerFeature> {
         TestStore(
-            initialState: DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: TestFolder.documents)
+            initialState: DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: SampleName.documents)
         ) {
             DestinationPickerFeature()
         } withDependencies: {
             $0.filesClient.browse = { _, path in
-                BrowseResult(items: [folder(TestFolder.photos, path: path)], access: access(), path: path)
+                BrowseResult(items: [folder(SampleName.photos, path: path)], access: access(), path: path)
             }
             $0.filesClient.serverFeatures = { _ in ServerFeatures(isPersonalEnabled: isPersonalEnabled) }
         }
@@ -32,7 +32,7 @@ struct DestinationPickerPersonalSpaceTests: DestinationPickerTestHelpers {
             $0.directoryPath = ""
             $0.phase = .loading
         }
-        await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: [folder(TestFolder.photos)]) }
+        await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: [folder(SampleName.photos)]) }
         await store.receive(\.personalSpaceAvailable) {
             $0.folders.insert(DestinationPickerFeature.personalSpaceFolder, at: 0)
         }
@@ -47,7 +47,7 @@ struct DestinationPickerPersonalSpaceTests: DestinationPickerTestHelpers {
             $0.directoryPath = ""
             $0.phase = .loading
         }
-        await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: [folder(TestFolder.photos)]) }
+        await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: [folder(SampleName.photos)]) }
     }
 
     @Test("A failed root listing gets no My Files, so Try Again shows the spinner")
@@ -63,7 +63,7 @@ struct DestinationPickerPersonalSpaceTests: DestinationPickerTestHelpers {
     @Test("A short term finds My Files by the name it shows")
     func aShortTermMatchesTheShownName() {
         var state = DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: "")
-        state.folders = [DestinationPickerFeature.personalSpaceFolder, folder(TestFolder.photos)]
+        state.folders = [DestinationPickerFeature.personalSpaceFolder, folder(SampleName.photos)]
         state.searchQuery = String(L10n.Browse.myFiles.prefix(1))
 
         #expect(state.displayedFolders.map(\.id) == [PersonalSpace.rootPath])

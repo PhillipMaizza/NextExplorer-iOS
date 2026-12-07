@@ -11,7 +11,7 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct BrowseFileOperationsTests {
-    private let original = BrowseFixtures.file(TestFile.vacationPhoto)
+    private let original = BrowseFixtures.file(SampleName.vacationJPG)
     private let renamed = BrowseFixtures.file("beach.jpg")
 
     private func renamingState(previewing: Bool = false) -> BrowseFeature.State {
@@ -27,7 +27,7 @@ struct BrowseFileOperationsTests {
 
     @Test(
         "Confirming a blank or unchanged name closes the rename sheet without calling the server",
-        arguments: [TestValue.blank, TestFile.vacationPhoto]
+        arguments: [TestValue.blank, SampleName.vacationJPG]
     )
     func renameConfirmedWithNothingNewClearsTheSheetWithoutCallingTheServer(_ name: String) async {
         // No filesClient override: a rename request fails the test as unimplemented.
@@ -58,7 +58,7 @@ struct BrowseFileOperationsTests {
             $0.isPerformingFileAction = false
             $0.renameSheetItem = nil
             $0.items = [renamed]
-            $0.$undoStack.withLock { $0.record(FileUndoEntry(.renamed(renamed, previousName: TestFile.vacationPhoto))) }
+            $0.$undoStack.withLock { $0.record(FileUndoEntry(.renamed(renamed, previousName: SampleName.vacationJPG))) }
         }
         #expect(requested.value == ["vacation.jpg to beach.jpg"])
     }
@@ -100,7 +100,7 @@ struct BrowseFileOperationsTests {
             $0.renameSheetItem = nil
             $0.items = [renamed]
             $0.previewItem = renamed
-            $0.$undoStack.withLock { $0.record(FileUndoEntry(.renamed(renamed, previousName: TestFile.vacationPhoto))) }
+            $0.$undoStack.withLock { $0.record(FileUndoEntry(.renamed(renamed, previousName: SampleName.vacationJPG))) }
         }
     }
 
@@ -272,7 +272,7 @@ struct BrowseFileOperationsTests {
 
     @Test("A created file is listed, recorded for undo, and opened in the editor once the sheet has closed")
     func newFileConfirmedCreatesTheFileAndOpensIt() async {
-        let created = BrowseFixtures.file(TestFile.notes, in: TestFolder.docs)
+        let created = BrowseFixtures.file(SampleName.notesText, in: TestFolder.docs)
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)
         state.isNewFileSheetPresented = true
         let requested = LockIsolated<[String]>([])

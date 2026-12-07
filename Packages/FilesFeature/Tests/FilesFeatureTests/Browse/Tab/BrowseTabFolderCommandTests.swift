@@ -11,7 +11,7 @@ import TestUtils
 @MainActor
 struct BrowseTabFolderCommandTests: MainTabTestSupport {
     private let photo = BrowseFixtures.file(TestFile.aPhoto, in: TestPath.docsLowercase, size: 1)
-    private let notes = BrowseFixtures.file(TestFile.notes, in: TestPath.docsLowercase, size: 1)
+    private let notes = BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 1)
 
     private func tabState(root items: [FileItem], pushing pushed: BrowseFeature.State? = nil) -> BrowseTabFeature
         .State

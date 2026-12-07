@@ -16,9 +16,9 @@ struct TrashFeatureTests {
         static let destination = "Files/Restored"
     }
 
-    let report = TrashItem(id: "t1", name: TestFile.report, openPath: "personal/Reports", shareCount: 2)
-    let photos = TrashItem(id: "t2", name: TestFolder.photos, isDirectory: true, openPath: TestFolder.media)
-    let notes = TrashItem(id: "t3", name: TestFile.notes)
+    let report = TrashItem(id: "t1", name: SampleName.reportPDF, openPath: "personal/Reports", shareCount: 2)
+    let photos = TrashItem(id: "t2", name: SampleName.photos, isDirectory: true, openPath: SampleName.media)
+    let notes = TrashItem(id: "t3", name: SampleName.notesText)
     let gone = TrashItem(id: "t4", name: "gone.txt", isAvailable: false)
 
     nonisolated static func listing(_ items: [TrashItem], isEnabled: Bool = true) -> TrashListing {
@@ -98,7 +98,7 @@ struct TrashFeatureTests {
             $0.filesClient.fetchTrashText = { _, id, path in
                 #expect(id == "t3")
                 #expect(path.isEmpty)
-                return TrashText(name: TestFile.notes, content: "hi")
+                return TrashText(name: SampleName.notesText, content: "hi")
             }
         }
 
@@ -106,10 +106,10 @@ struct TrashFeatureTests {
             $0.folder = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: photos)
         }
         await store.send(.folder(.dismiss)) { $0.folder = nil }
-        let opened = TrashTextPreview.Opened(itemID: notes.id, path: "", name: TestFile.notes)
+        let opened = TrashTextPreview.Opened(itemID: notes.id, path: "", name: SampleName.notesText)
         await store.send(.itemTapped(notes)) { $0.text = .loading(opened) }
         await store.receive(\.textResponse.success) {
-            $0.text = .loaded(opened, TrashText(name: TestFile.notes, content: "hi"))
+            $0.text = .loaded(opened, TrashText(name: SampleName.notesText, content: "hi"))
         }
         await store.send(.textDismissed) { $0.text = .closed }
         await store.send(.itemTapped(gone))
@@ -117,9 +117,9 @@ struct TrashFeatureTests {
 
     @Test("The text page closes once its file leaves the trash, and stays while it is there", arguments: [true, false])
     func textPageClosesWhenItsFileLeaves(isStillThere: Bool) async {
-        let opened = TrashTextPreview.Opened(itemID: notes.id, path: "", name: TestFile.notes)
+        let opened = TrashTextPreview.Opened(itemID: notes.id, path: "", name: SampleName.notesText)
         var state = loadedState([report, notes])
-        state.text = .loaded(opened, TrashText(name: TestFile.notes, content: "hi"))
+        state.text = .loaded(opened, TrashText(name: SampleName.notesText, content: "hi"))
         let store = store(state)
 
         let reloaded = isStillThere ? [report, notes, photos] : [report]
@@ -145,7 +145,7 @@ struct TrashFeatureTests {
         await store.send(.openLocationTapped(report))
         await store.receive(.delegate(.openPath(path: "personal/Reports", title: TestFolder.reports)))
         await store.send(.openLocationTapped(photos))
-        await store.receive(.delegate(.openPath(path: TestFolder.media, title: TestFolder.media)))
+        await store.receive(.delegate(.openPath(path: SampleName.media, title: SampleName.media)))
     }
 
     // MARK: Restore
@@ -158,7 +158,7 @@ struct TrashFeatureTests {
                 #expect(target == .items(["t3"]))
                 #expect(destination == nil)
                 sent.withValue { $0.append(shares) }
-                return TrashActionResult(items: [.init(key: "t3", status: .restored, name: TestFile.notes)])
+                return TrashActionResult(items: [.init(key: "t3", status: .restored, name: SampleName.notesText)])
             }
             $0.filesClient.fetchTrash = { _ in Self.listing([]) }
         }
@@ -184,7 +184,7 @@ struct TrashFeatureTests {
                     .init(
                         key: "t1",
                         status: .restored,
-                        name: TestFile.report,
+                        name: SampleName.reportPDF,
                         restoredName: "report (1).pdf",
                         isRenamed: true,
                         sharesRestored: 2
@@ -207,7 +207,7 @@ struct TrashFeatureTests {
             $0.restore.notice = TrashNotice(
                 text: [
                     L10n.Trash.restored(1),
-                    L10n.Trash.renamed(TestFile.report, "report (1).pdf"),
+                    L10n.Trash.renamed(SampleName.reportPDF, "report (1).pdf"),
                     L10n.Trash.sharesRestored(2),
                 ]
                 .joined(separator: "\n"),
@@ -234,7 +234,11 @@ struct TrashFeatureTests {
         let store = store(loadedState([notes])) {
             $0.filesClient.restoreTrash = { _, _, destination, _, _ in
                 #expect(destination == Constants.destination)
-                return TrashActionResult(items: [.init(key: "t3", status: .destinationForbidden, name: TestFile.notes)])
+                return TrashActionResult(items: [.init(
+                    key: "t3",
+                    status: .destinationForbidden,
+                    name: SampleName.notesText
+                )])
             }
             $0.filesClient.fetchTrash = { _ in Self.listing([notes]) }
         }

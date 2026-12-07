@@ -16,7 +16,7 @@ struct BrowseTrashUndoTests {
         static let restoredName = "vacation 2.jpg"
     }
 
-    private let photo = BrowseFixtures.file(TestFile.vacationPhoto, in: TestFolder.docs)
+    private let photo = BrowseFixtures.file(SampleName.vacationJPG, in: TestFolder.docs)
     private let notes = BrowseFixtures.file(TestFile.aText, in: TestFolder.docs)
 
     func installTrashFakes(

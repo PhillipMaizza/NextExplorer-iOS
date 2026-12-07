@@ -1,3 +1,4 @@
+import CoreModels
 #if os(macOS)
     import ComposableArchitecture
     import CoreModels
@@ -46,7 +47,7 @@
 
         @Test(
             "A preset archive browser in any phase is driven by its own actions",
-            arguments: [DataPhase.failed(TestFile.report), .loaded]
+            arguments: [DataPhase.failed(SampleName.reportPDF), .loaded]
         )
         func presetPhaseRetries(phase: DataPhase) async {
             var browser = ArchiveBrowserFeature.State(archive: bundle, serverURL: BrowseTestSupport.serverURL)

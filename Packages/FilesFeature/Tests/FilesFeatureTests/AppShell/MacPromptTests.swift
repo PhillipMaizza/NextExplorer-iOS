@@ -85,10 +85,10 @@ struct MacPromptTests: MainTabTestSupport {
     }
 
     @Test("A picked hit closes search and opens in Browse: a folder itself, a file inside its folder", arguments: [
-        (SearchResultItem(name: TestFolder.photos, path: "", kind: SearchResultItem.directoryKind), String?.none),
+        (SearchResultItem(name: SampleName.photos, path: "", kind: SearchResultItem.directoryKind), String?.none),
         (
-            SearchResultItem(name: TestFile.vacationPhoto, path: TestFolder.photos, kind: SearchResultItem.fileKind),
-            TestFolder.photos + "/" + TestFile.vacationPhoto
+            SearchResultItem(name: SampleName.vacationJPG, path: SampleName.photos, kind: SearchResultItem.fileKind),
+            SampleName.photos + "/" + SampleName.vacationJPG
         ),
     ])
     func pickedHitOpensInBrowse(hit: SearchResultItem, opened: String?) async {
@@ -103,14 +103,14 @@ struct MacPromptTests: MainTabTestSupport {
         await store.receive(\.browse.navigateToItem) {
             var photos = BrowseFeature.State(
                 serverURL: serverURL,
-                directoryPath: TestFolder.photos,
-                title: TestFolder.photos
+                directoryPath: SampleName.photos,
+                title: SampleName.photos
             )
             if let opened {
                 photos.reveal = .open(opened)
             }
             $0.browse.path[id: 0] = photos
-            $0.recentFolders = [TestFolder.photos]
+            $0.recentFolders = [SampleName.photos]
         }
     }
 

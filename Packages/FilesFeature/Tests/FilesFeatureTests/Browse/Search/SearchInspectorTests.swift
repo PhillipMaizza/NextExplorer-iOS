@@ -10,7 +10,7 @@ import TestUtils
 @MainActor
 struct SearchInspectorTests {
     private let hit = SearchResultItem(
-        name: TestFile.report,
+        name: SampleName.reportPDF,
         path: TestFolder.docs,
         kind: SearchResultItem.fileKind,
         matchLine: TestSearch.term,
@@ -18,7 +18,7 @@ struct SearchInspectorTests {
         isNameMatch: true,
         isContentMatch: true
     )
-    private let report = BrowseFixtures.file(TestFile.report, in: TestFolder.docs, size: TestFile.byteCount)
+    private let report = BrowseFixtures.file(SampleName.reportPDF, in: TestFolder.docs, size: TestFile.byteCount)
 
     private func searching(in path: String = TestFolder.docs) -> BrowseFeature.State {
         var state = BrowseFixtures.state(path, title: path, items: [report])

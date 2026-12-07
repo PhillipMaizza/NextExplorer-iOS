@@ -10,20 +10,20 @@ import TestUtils
 @MainActor
 struct FavoritesInfoTests: FavoritesTestSupport {
     private let documents = FileItem(
-        name: TestFolder.documents,
+        name: SampleName.documents,
         path: "",
         dateModified: MockDate.date,
         size: 0,
         kind: FileItem.directoryKind
     )
     private let photos = FileItem(
-        name: TestFolder.photos,
+        name: SampleName.photos,
         path: "",
         dateModified: MockDate.date,
         size: 0,
         kind: FileItem.directoryKind
     )
-    private let usage = StorageUsage(path: TestFolder.documents, size: 40, free: 60, total: 100)
+    private let usage = StorageUsage(path: SampleName.documents, size: 40, free: 60, total: 100)
 
     private nonisolated func metadata(of path: String) -> FileMetadata {
         FileMetadata(
@@ -58,8 +58,8 @@ struct FavoritesInfoTests: FavoritesTestSupport {
     private func state(selecting ids: Set<Favorite.ID> = []) -> FavoritesFeature.State {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [
-            makeFavorite(id: "1", path: TestFolder.documents),
-            makeFavorite(id: "2", path: TestFolder.photos, position: 1),
+            makeFavorite(id: "1", path: SampleName.documents),
+            makeFavorite(id: "2", path: SampleName.photos, position: 1),
         ]
         state.tableSelection = ids
         return state
@@ -76,7 +76,7 @@ struct FavoritesInfoTests: FavoritesTestSupport {
         }
         await store.receive(\.infoMetadataResponse) {
             $0.infoPhase = .loaded
-            $0.infoMetadata = metadata(of: TestFolder.documents)
+            $0.infoMetadata = metadata(of: SampleName.documents)
         }
         usageGate.open()
         await store.receive(\.infoUsageResponse) {
@@ -105,7 +105,7 @@ struct FavoritesInfoTests: FavoritesTestSupport {
             throw FilesClientError.offline
         }
 
-        await store.send(.infoTapped(makeFavorite(id: "1", path: TestFolder.documents))) {
+        await store.send(.infoTapped(makeFavorite(id: "1", path: SampleName.documents))) {
             $0.infoItem = documents
             $0.infoPhase = .loading
         }
@@ -120,7 +120,7 @@ struct FavoritesInfoTests: FavoritesTestSupport {
     func theOpenInspectorFollowsTheSelection() async {
         var initial = state(selecting: ["1"])
         initial.infoItem = documents
-        initial.infoMetadata = metadata(of: TestFolder.documents)
+        initial.infoMetadata = metadata(of: SampleName.documents)
         initial.infoPhase = .loaded
         let usageGate = AsyncGate()
         let store = store(initial, usageGate: usageGate) { metadata(of: $0) }
@@ -136,7 +136,7 @@ struct FavoritesInfoTests: FavoritesTestSupport {
         }
         await store.receive(\.infoMetadataResponse) {
             $0.infoPhase = .loaded
-            $0.infoMetadata = metadata(of: TestFolder.photos)
+            $0.infoMetadata = metadata(of: SampleName.photos)
         }
         usageGate.open()
         await store.receive(\.infoUsageResponse) {
@@ -146,10 +146,10 @@ struct FavoritesInfoTests: FavoritesTestSupport {
 
     @Test("Removing the favorite the inspector shows closes it")
     func removingTheShownFavoriteClosesTheInspector() async {
-        let favorite = makeFavorite(id: "1", path: TestFolder.documents)
+        let favorite = makeFavorite(id: "1", path: SampleName.documents)
         var initial = state(selecting: ["1"])
         initial.infoItem = documents
-        initial.infoMetadata = metadata(of: TestFolder.documents)
+        initial.infoMetadata = metadata(of: SampleName.documents)
         initial.infoPhase = .loaded
         let store = store(initial) { metadata(of: $0) }
 

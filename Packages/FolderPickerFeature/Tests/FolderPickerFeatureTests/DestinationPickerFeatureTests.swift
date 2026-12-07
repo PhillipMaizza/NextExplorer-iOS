@@ -22,17 +22,17 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
         } withDependencies: {
             $0.filesClient.recentDestinations = { _ in [] }
             $0.filesClient.browse = { _, _ in
-                BrowseResult(items: [folder(TestFolder.documents), file("readme.txt")], access: access(), path: "")
+                BrowseResult(items: [folder(SampleName.documents), file("readme.txt")], access: access(), path: "")
             }
         }
 
         await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.foldersResponse.success) {
-            finishLoad(&$0, folders: [folder(TestFolder.documents)])
+            finishLoad(&$0, folders: [folder(SampleName.documents)])
             $0.files = [file("readme.txt")]
         }
         await store.receive(\.recentsResponse)
-        await store.receive(\.locationsResponse) { $0.locations = [folder(TestFolder.documents)] }
+        await store.receive(\.locationsResponse) { $0.locations = [folder(SampleName.documents)] }
     }
 
     @Test
@@ -41,8 +41,8 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
         #expect(atRoot.purpose == .upload)
         #expect(atRoot.canConfirm == false)
 
-        var inFolder = DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: TestFolder.documents)
-        #expect(inFolder.directoryPath == TestFolder.documents)
+        var inFolder = DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: SampleName.documents)
+        #expect(inFolder.directoryPath == SampleName.documents)
         #expect(inFolder.canConfirm == false) // access not loaded yet
 
         inFolder.currentAccess = FileAccess(
@@ -68,7 +68,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
 
     @Test
     func uploadModeConfirmEmitsTheChosenDestination() async {
-        var state = DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: TestFolder.documents)
+        var state = DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: SampleName.documents)
         state.directoryPath = PickerConstants.documentsReports
         state.currentAccess = FileAccess(
             canRead: true,
@@ -98,26 +98,26 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
             $0.filesClient.recentDestinations = { _ in [] }
             $0.filesClient.browse = { _, path in
                 BrowseResult(
-                    items: path == TestFolder.documents
-                        ? [folder(PickerConstants.workFolder, path: TestFolder.documents)]
-                        : [folder(TestFolder.documents)],
+                    items: path == SampleName.documents
+                        ? [folder(PickerConstants.workFolder, path: SampleName.documents)]
+                        : [folder(SampleName.documents)],
                     access: access(), path: path
                 )
             }
         }
 
         await store.send(.onAppear) { $0.phase = .loading }
-        await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: [folder(TestFolder.documents)]) }
+        await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: [folder(SampleName.documents)]) }
         await store.receive(\.recentsResponse)
-        await store.receive(\.locationsResponse) { $0.locations = [folder(TestFolder.documents)] }
-        await store.send(.folderTapped(folder(TestFolder.documents))) {
-            $0.directoryPath = TestFolder.documents
+        await store.receive(\.locationsResponse) { $0.locations = [folder(SampleName.documents)] }
+        await store.send(.folderTapped(folder(SampleName.documents))) {
+            $0.directoryPath = SampleName.documents
             $0.navigationHistory = [TestFolder.inbox]
             $0.phase = .loading
             $0.currentAccess = nil
         }
         await store.receive(\.foldersResponse.success) {
-            finishLoad(&$0, folders: [folder(PickerConstants.workFolder, path: TestFolder.documents)])
+            finishLoad(&$0, folders: [folder(PickerConstants.workFolder, path: SampleName.documents)])
         }
     }
 
@@ -135,19 +135,19 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
 
         #expect(store.state.canNavigateBack == false)
 
-        await store.send(.folderTapped(folder(TestFolder.documents))) {
-            startLoading(&$0, at: TestFolder.documents, history: [""])
+        await store.send(.folderTapped(folder(SampleName.documents))) {
+            startLoading(&$0, at: SampleName.documents, history: [""])
         }
-        await store.receive(\.foldersResponse.success) { finishLoadChild(&$0, of: TestFolder.documents) }
+        await store.receive(\.foldersResponse.success) { finishLoadChild(&$0, of: SampleName.documents) }
         #expect(store.state.canNavigateBack == true)
 
-        await store.send(.folderTapped(folder(TestFolder.reports, path: TestFolder.documents))) {
-            startLoading(&$0, at: PickerConstants.documentsReports, history: ["", TestFolder.documents])
+        await store.send(.folderTapped(folder(TestFolder.reports, path: SampleName.documents))) {
+            startLoading(&$0, at: PickerConstants.documentsReports, history: ["", SampleName.documents])
         }
         await store.receive(\.foldersResponse.success) { finishLoadChild(&$0, of: PickerConstants.documentsReports) }
 
-        await store.send(.backTapped) { startLoading(&$0, at: TestFolder.documents, history: [""]) }
-        await store.receive(\.foldersResponse.success) { finishLoadChild(&$0, of: TestFolder.documents) }
+        await store.send(.backTapped) { startLoading(&$0, at: SampleName.documents, history: [""]) }
+        await store.receive(\.foldersResponse.success) { finishLoadChild(&$0, of: SampleName.documents) }
 
         await store.send(.backTapped) { startLoading(&$0, at: "", history: []) }
         await store.receive(\.foldersResponse.success) { finishLoadChild(&$0, of: "") }
@@ -189,8 +189,8 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
             $0.filesClient.browse = { _, _ in BrowseResult(items: [], access: access(), path: "") }
         }
 
-        await store.send(.breadcrumbTapped(path: TestFolder.documents)) {
-            $0.directoryPath = TestFolder.documents
+        await store.send(.breadcrumbTapped(path: SampleName.documents)) {
+            $0.directoryPath = SampleName.documents
             $0.phase = .loading
             $0.currentAccess = nil
         }
@@ -229,7 +229,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
             serverURL: serverURL,
             items: [file(TestFile.aText, path: TestFolder.inbox)]
         )
-        state.directoryPath = TestFolder.documents
+        state.directoryPath = SampleName.documents
         state.currentAccess = FileAccess(
             canRead: true, canWrite: true, canUpload: true, canDelete: true, canShare: true, canDownload: true
         )
@@ -237,7 +237,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
         let store = TestStore(initialState: state) { DestinationPickerFeature() }
 
         await store.send(.confirmTapped)
-        await store.receive(.delegate(.confirmed(destination: TestFolder.documents)))
+        await store.receive(.delegate(.confirmed(destination: SampleName.documents)))
     }
 
     @Test
@@ -251,7 +251,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
 
         var intoItself = DestinationPickerFeature.State(
             serverURL: serverURL,
-            items: [folder(TestFolder.photos, path: TestFolder.media)]
+            items: [folder(SampleName.photos, path: SampleName.media)]
         )
         intoItself.directoryPath = TestPath.mediaPhotos2024
         #expect(intoItself.canConfirm == false)
@@ -260,7 +260,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
             serverURL: serverURL,
             items: [file(TestFile.aText, path: TestFolder.inbox)]
         )
-        ok.directoryPath = TestFolder.documents
+        ok.directoryPath = SampleName.documents
         ok.currentAccess = FileAccess(
             canRead: true, canWrite: true, canUpload: true, canDelete: true, canShare: true, canDownload: true
         )

@@ -161,7 +161,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
         offline.setPinnedRoots([OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true)])
         let root = makeFavorite(id: "A", path: TestFolder.docs, position: 0)
         let subfolder = makeFavorite(id: "B", path: "Docs/Reports", position: 1)
-        let unrelated = makeFavorite(id: "C", path: TestFolder.photos, position: 2)
+        let unrelated = makeFavorite(id: "C", path: SampleName.photos, position: 2)
 
         let store = TestStore(initialState: FavoritesFeature.State(serverURL: serverURL)) {
             FavoritesFeature()
@@ -186,7 +186,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
     @Test
     func aSuccessfulLoadWritesTheSavedCopyAndMarksLive() async throws {
         let cache = JSONCacheStore.inMemory()
-        let fav = makeFavorite(id: "9", path: TestFolder.photos)
+        let fav = makeFavorite(id: "9", path: SampleName.photos)
         let store = TestStore(initialState: FavoritesFeature.State(serverURL: serverURL)) {
             FavoritesFeature()
         } withDependencies: {

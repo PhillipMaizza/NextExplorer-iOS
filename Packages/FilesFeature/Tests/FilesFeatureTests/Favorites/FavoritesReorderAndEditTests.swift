@@ -101,7 +101,7 @@ struct FavoritesReorderAndEditTests: FavoritesTestSupport {
 
     @Test
     func editTappedPresentsTheSheetAndAnUpdateSwapsTheRow() async {
-        let favorite = makeFavorite(id: "f1", path: TestFolder.documents, label: TestFolder.docs)
+        let favorite = makeFavorite(id: "f1", path: SampleName.documents, label: TestFolder.docs)
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [favorite]
 
@@ -112,7 +112,7 @@ struct FavoritesReorderAndEditTests: FavoritesTestSupport {
         }
 
         let updated = Favorite(
-            id: "f1", path: TestFolder.documents, label: "Projects", icon: "solid:BriefcaseIcon", color: "#009cff",
+            id: "f1", path: SampleName.documents, label: "Projects", icon: "solid:BriefcaseIcon", color: "#009cff",
             position: 0, createdAt: favorite.createdAt, updatedAt: MockDate.date
         )
         await store.send(.editSheet(.presented(.delegate(.updated(updated))))) {

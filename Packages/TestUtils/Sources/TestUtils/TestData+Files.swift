@@ -1,10 +1,7 @@
 public enum TestFolder {
     public static let docs = "Docs"
-    public static let documents = "Documents"
-    public static let photos = "Photos"
     public static let inbox = "Inbox"
     public static let archive = "Archive"
-    public static let media = "Media"
     public static let files = "Files"
     public static let other = "other"
     public static let reports = "Reports"
@@ -16,16 +13,12 @@ public enum TestFile {
     public static let aText = "a.txt"
     public static let bText = "b.txt"
     public static let cText = "c.txt"
-    public static let notes = "notes.txt"
     public static let aPhoto = "a.jpg"
     public static let bPhoto = "b.jpg"
-    public static let vacationPhoto = "vacation.jpg"
     public static let photo = "photo.jpg"
-    public static let report = "report.pdf"
     public static let aPDF = "a.pdf"
     /// A third photo name next to a.jpg and b.jpg.
     public static let cPhoto = "c.jpg"
-    public static let clip = "clip.mp4"
     public static let byteCount: Int64 = 4_200_000
     public static let archive = "archive.zip"
     /// Photo and video names with the upper case extensions a camera writes, and a PNG.

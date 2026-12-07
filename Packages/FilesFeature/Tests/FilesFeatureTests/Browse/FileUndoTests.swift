@@ -182,9 +182,9 @@ struct FileUndoTests {
 
     @Test
     func undoingAMoveMovesTheItemsBackToWhereTheyCameFrom() async {
-        let report = file(TestFile.report, in: TestFolder.docs, size: 10, kind: TestKind.pdf)
+        let report = file(SampleName.reportPDF, in: TestFolder.docs, size: 10, kind: TestKind.pdf)
         let archive = folder(TestFolder.archive, in: TestFolder.docs)
-        let movedReport = file(TestFile.report, in: "Docs/Archive", size: 10, kind: TestKind.pdf)
+        let movedReport = file(SampleName.reportPDF, in: "Docs/Archive", size: 10, kind: TestKind.pdf)
         let movedEntry = FileUndoEntry(.moved([FileUndoEntry.MovedItem(
             item: movedReport,
             originalParent: TestFolder.docs
@@ -212,9 +212,9 @@ struct FileUndoTests {
 
     @Test
     func undoingARenameRestoresTheOldName() async {
-        let original = file(TestFile.vacationPhoto, in: TestFolder.photos, size: 0, kind: TestKind.photo)
-        let renamedItem = file("beach.jpg", in: TestFolder.photos, size: 0, kind: TestKind.photo)
-        var initial = state(TestFolder.photos, items: [original])
+        let original = file(SampleName.vacationJPG, in: SampleName.photos, size: 0, kind: TestKind.photo)
+        let renamedItem = file("beach.jpg", in: SampleName.photos, size: 0, kind: TestKind.photo)
+        var initial = state(SampleName.photos, items: [original])
         initial.renameSheetItem = original
         let renames = LockIsolated<[String]>([])
         let gate = AsyncGate()
@@ -233,13 +233,13 @@ struct FileUndoTests {
             $0.isPerformingFileAction = false
             $0.renameSheetItem = nil
             $0.items = IdentifiedArray(uniqueElements: [renamedItem])
-            $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedItem, previousName: TestFile.vacationPhoto))] }
+            $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedItem, previousName: SampleName.vacationJPG))] }
         }
 
         await sendUndo(store)
         await store.receive(\.undoResponse.success) {
             $0.isPerformingFileAction = false
-            $0.$redoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedItem, previousName: TestFile.vacationPhoto))] }
+            $0.$redoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedItem, previousName: SampleName.vacationJPG))] }
             $0.reveal = .select(original.id)
         }
         await store.receive(.delegate(.directoryContentsChanged))

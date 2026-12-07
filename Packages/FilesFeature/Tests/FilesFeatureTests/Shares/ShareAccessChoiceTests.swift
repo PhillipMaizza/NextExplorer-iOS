@@ -15,7 +15,7 @@ struct ShareAccessChoiceTests {
     private func folderState() -> CreateShareLinkFeature.State {
         CreateShareLinkFeature.State(
             serverURL: serverURL,
-            itemName: TestFolder.documents,
+            itemName: SampleName.documents,
             itemPath: "",
             isDirectory: true,
             now: now

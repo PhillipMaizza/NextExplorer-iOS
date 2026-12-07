@@ -14,10 +14,10 @@ import TestUtils
 @MainActor
 struct BrowseMoveAndUploadReviewTests {
     let incoming = BrowseFixtures.file(TestFile.aText, in: TestFolder.inbox)
-    let here = BrowseFixtures.file(TestFile.aText, in: TestFolder.documents)
+    let here = BrowseFixtures.file(TestFile.aText, in: SampleName.documents)
 
     func makeState() -> BrowseFeature.State {
-        BrowseFixtures.state(TestFolder.documents, title: TestFolder.docs, access: BrowseFixtures.writableAccess)
+        BrowseFixtures.state(SampleName.documents, title: TestFolder.docs, access: BrowseFixtures.writableAccess)
     }
 
     func picked(_ name: String, id: UUID) -> PickedFile {
@@ -92,8 +92,8 @@ struct BrowseMoveAndUploadReviewTests {
 
     @Test("Bulk move presents the picker with the selection in listing order and leaves select mode")
     func bulkMovePresentsThePickerWithTheSelectionAndExitsSelectMode() async {
-        let first = BrowseFixtures.file(TestFile.aText, in: TestFolder.documents)
-        let second = BrowseFixtures.file(TestFile.bText, in: TestFolder.documents)
+        let first = BrowseFixtures.file(TestFile.aText, in: SampleName.documents)
+        let second = BrowseFixtures.file(TestFile.bText, in: SampleName.documents)
         var state = makeState()
         state.items = [first, second]
         state.isSelecting = true
@@ -270,7 +270,7 @@ struct BrowseMoveAndUploadReviewTests {
         state.uploadReview = UploadReviewFeature.State(
             serverURL: BrowseTestSupport.serverURL,
             files: files,
-            startingDestination: TestFolder.documents
+            startingDestination: SampleName.documents
         )
         let store = BrowseFixtures.store(state)
 

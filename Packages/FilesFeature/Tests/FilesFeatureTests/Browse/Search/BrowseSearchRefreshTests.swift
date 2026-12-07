@@ -16,19 +16,19 @@ struct BrowseSearchRefreshTests {
         static let refreshedName = "vacation-3.jpg"
     }
 
-    private let photo = BrowseFixtures.file(TestFile.vacationPhoto, in: TestFolder.photos)
+    private let photo = BrowseFixtures.file(SampleName.vacationJPG, in: SampleName.photos)
     private let deepHit = BrowseFixtures.deepSearchHit
 
     private var photoMatch: SearchResultItem {
-        SearchResultItem(name: TestFile.vacationPhoto, path: TestFolder.photos, kind: SearchResultItem.fileKind)
+        SearchResultItem(name: SampleName.vacationJPG, path: SampleName.photos, kind: SearchResultItem.fileKind)
     }
 
     private func listed(_ items: [FileItem]) -> BrowseResult {
-        BrowseResult(items: items, access: BrowseTestSupport.readOnlyAccess, path: TestFolder.photos)
+        BrowseResult(items: items, access: BrowseTestSupport.readOnlyAccess, path: SampleName.photos)
     }
 
     private func loadedState() -> BrowseFeature.State {
-        var state = BrowseFixtures.state(TestFolder.photos, title: TestFolder.photos)
+        var state = BrowseFixtures.state(SampleName.photos, title: SampleName.photos)
         state.phase = .loaded
         return state
     }
@@ -121,14 +121,14 @@ struct BrowseSearchRefreshTests {
 
     @Test("A term too short for the server shows the saved copy's matches as soon as it paints")
     func aShortTermFollowsTheSavedCopy() async {
-        var state = BrowseFixtures.state(TestFolder.photos, title: TestFolder.photos)
+        var state = BrowseFixtures.state(SampleName.photos, title: SampleName.photos)
         state.phase = .loading
         state.searchQuery = TestSearch.shortTerm
         state.searchResults = []
         let store = BrowseFixtures.store(state)
 
         await store.send(.cachedListingPainted(CachedDirectory(
-            path: TestFolder.photos,
+            path: SampleName.photos,
             items: [photo],
             access: BrowseTestSupport.readOnlyAccess,
             fetchedAt: MockDate.date
@@ -142,7 +142,7 @@ struct BrowseSearchRefreshTests {
 
     @Test("A failure that clears an unconfirmed saved copy clears its matches for a short term too")
     func aShortTermLosesTheMatchesOfAClearedSavedCopy() async {
-        var state = BrowseFixtures.state(TestFolder.photos, title: TestFolder.photos, items: [photo])
+        var state = BrowseFixtures.state(SampleName.photos, title: SampleName.photos, items: [photo])
         state.phase = .loading
         state.isShowingCachePaint = true
         state.searchQuery = TestSearch.shortTerm
@@ -175,7 +175,7 @@ struct BrowseSearchRefreshTests {
         let state = answeredSearchState()
         let refreshed = SearchResultItem(
             name: Constants.refreshedName,
-            path: TestFolder.photos,
+            path: SampleName.photos,
             kind: SearchResultItem.fileKind
         )
         let search = AsyncGate()

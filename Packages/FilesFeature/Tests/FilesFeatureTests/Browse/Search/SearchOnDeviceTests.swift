@@ -24,12 +24,12 @@ struct SearchOnDeviceTests {
         let hasCopy: Bool
     }
 
-    let photo = BrowseFixtures.file(TestFile.vacationPhoto, in: TestFolder.docs)
+    let photo = BrowseFixtures.file(SampleName.vacationJPG, in: TestFolder.docs)
     let trips = BrowseFixtures.folder(TestFolder.trips, in: TestFolder.docs)
     let plan = BrowseFixtures.file(Constants.plan, in: TestPath.docsTrips)
 
     var photoHit: SearchResultItem {
-        SearchResultItem(name: TestFile.vacationPhoto, path: TestFolder.docs, kind: SearchResultItem.fileKind)
+        SearchResultItem(name: SampleName.vacationJPG, path: TestFolder.docs, kind: SearchResultItem.fileKind)
     }
 
     var tripsHit: SearchResultItem {
@@ -113,10 +113,10 @@ struct SearchOnDeviceTests {
         let entries = [
             Entry(id: TestPath.docsTrips, isDirectory: true, hasCopy: false),
             Entry(id: "\(TestPath.docsTrips)/\(Constants.plan)", isDirectory: false, hasCopy: false),
-            Entry(id: "\(TestFolder.docs)/\(TestFile.vacationPhoto)", isDirectory: false, hasCopy: true),
+            Entry(id: "\(TestFolder.docs)/\(SampleName.vacationJPG)", isDirectory: false, hasCopy: true),
             Entry(id: "\(Constants.lookalike)/\(Constants.plan)", isDirectory: false, hasCopy: false),
             Entry(id: "\(TestPath.docsTrips)Old", isDirectory: true, hasCopy: false),
-            Entry(id: TestFolder.photos, isDirectory: true, hasCopy: true),
+            Entry(id: SampleName.photos, isDirectory: true, hasCopy: true),
         ]
 
         let result = OfflineAvailability.classify(
@@ -130,7 +130,7 @@ struct SearchOnDeviceTests {
         #expect(result.all == [
             TestPath.docsTrips,
             "\(TestPath.docsTrips)/\(Constants.plan)",
-            "\(TestFolder.docs)/\(TestFile.vacationPhoto)",
+            "\(TestFolder.docs)/\(SampleName.vacationJPG)",
         ])
         #expect(result.pinned == [TestPath.docsTrips])
     }

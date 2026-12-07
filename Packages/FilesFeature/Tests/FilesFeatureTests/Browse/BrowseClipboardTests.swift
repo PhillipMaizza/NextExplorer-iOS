@@ -13,10 +13,10 @@ import TestUtils
 @MainActor
 struct BrowseClipboardTests {
     let incoming = BrowseFixtures.file(TestFile.aText, in: TestFolder.inbox)
-    let landed = BrowseFixtures.file(TestFile.aText, in: TestFolder.documents)
+    let landed = BrowseFixtures.file(TestFile.aText, in: SampleName.documents)
 
     func makeState(
-        _ path: String = TestFolder.documents,
+        _ path: String = SampleName.documents,
         access: FileAccess = BrowseFixtures.writableAccess
     ) -> BrowseFeature.State {
         BrowseFixtures.state(path, title: TestFolder.docs, access: access)
@@ -24,7 +24,7 @@ struct BrowseClipboardTests {
 
     func pasteRetry(shouldClearClipboard: Bool) -> BrowseFeature.TransferRetry {
         BrowseFeature.TransferRetry(
-            items: [incoming], destination: TestFolder.documents, operation: .copy,
+            items: [incoming], destination: SampleName.documents, operation: .copy,
             shouldClearClipboard: shouldClearClipboard,
             resolution: .keepBoth
         )
@@ -53,8 +53,8 @@ struct BrowseClipboardTests {
 
     @Test("Bulk copy stages the selection in listing order with a count toast and leaves select mode")
     func bulkCopyStagesTheSelectionWithACountToastAndExitsSelectMode() async {
-        let first = BrowseFixtures.file(TestFile.aText, in: TestFolder.documents)
-        let second = BrowseFixtures.file(TestFile.bText, in: TestFolder.documents)
+        let first = BrowseFixtures.file(TestFile.aText, in: SampleName.documents)
+        let second = BrowseFixtures.file(TestFile.bText, in: SampleName.documents)
         var state = makeState()
         state.items = [first, second]
         state.isSelecting = true
@@ -71,9 +71,9 @@ struct BrowseClipboardTests {
 
     @Test("Bulk copy of a single selected item names it instead of counting it")
     func bulkCopyOfOneItemNamesIt() async {
-        let only = BrowseFixtures.file(TestFile.aText, in: TestFolder.documents)
+        let only = BrowseFixtures.file(TestFile.aText, in: SampleName.documents)
         var state = makeState()
-        state.items = [only, BrowseFixtures.file(TestFile.bText, in: TestFolder.documents)]
+        state.items = [only, BrowseFixtures.file(TestFile.bText, in: SampleName.documents)]
         state.isSelecting = true
         state.selectedItemIDs = [only.id]
         let store = BrowseFixtures.store(state)
@@ -223,14 +223,14 @@ struct BrowseClipboardTests {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
             $0.pendingTransferRetry = BrowseFeature.TransferRetry(
-                items: [incoming, second, third], destination: TestFolder.documents, operation: .copy,
+                items: [incoming, second, third], destination: SampleName.documents, operation: .copy,
                 shouldClearClipboard: true, resolution: .keepBoth
             )
         }
         gate.open()
         await BrowseFixtures.receiveCopyIntoOpenFolder(
             store,
-            listed: [landed, BrowseFixtures.file(TestFile.bText, in: TestFolder.documents)],
+            listed: [landed, BrowseFixtures.file(TestFile.bText, in: SampleName.documents)],
             message: L10n.Browse.transferCopiedWithSkipped(2, 1),
             clearsClipboard: true
         )

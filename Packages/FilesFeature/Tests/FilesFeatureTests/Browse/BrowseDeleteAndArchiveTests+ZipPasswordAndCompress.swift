@@ -90,10 +90,10 @@ extension BrowseDeleteAndArchiveTests {
 
     @Test("Compressing adds the new archive, then reloads the listing so it carries the server's metadata")
     func compressTappedAddsTheNewArchiveOnSuccess() async {
-        let folder = BrowseFixtures.folder(TestFolder.photos, in: TestFolder.documents)
-        let archive = BrowseFixtures.file("Photos.zip", in: TestFolder.documents)
+        let folder = BrowseFixtures.folder(SampleName.photos, in: SampleName.documents)
+        let archive = BrowseFixtures.file("Photos.zip", in: SampleName.documents)
         let favorites = AsyncGate()
-        let state = BrowseFixtures.state(TestFolder.documents, items: [folder], access: BrowseTestSupport.fullAccess)
+        let state = BrowseFixtures.state(SampleName.documents, items: [folder], access: BrowseTestSupport.fullAccess)
         let store = BrowseFixtures.store(state) {
             $0.filesClient.compressItems = { _, _ in archive }
             $0.serveEmptyFolders()
@@ -127,11 +127,11 @@ extension BrowseDeleteAndArchiveTests {
     @Test("Compressing a selection sends every selected item in one request, as the web does")
     func compressSelectionSendsEverySelectedItem() async {
         let picked = [
-            BrowseFixtures.folder(TestFolder.photos, in: TestFolder.documents),
-            BrowseFixtures.file(TestFile.notes, in: TestFolder.documents),
+            BrowseFixtures.folder(SampleName.photos, in: SampleName.documents),
+            BrowseFixtures.file(SampleName.notesText, in: SampleName.documents),
         ]
         let sent = LockIsolated<[String]>([])
-        var state = BrowseFixtures.state(TestFolder.documents, items: picked, access: BrowseTestSupport.fullAccess)
+        var state = BrowseFixtures.state(SampleName.documents, items: picked, access: BrowseTestSupport.fullAccess)
         state.selectedItemIDs = Set(picked.map(\.id))
         let store = BrowseFixtures.store(state) {
             $0.filesClient.compressItems = { _, items in
@@ -175,13 +175,13 @@ extension BrowseDeleteAndArchiveTests {
     @Test("A failed compression shows a readable message")
     func compressTappedFailureSurfacesAReadableErrorMessage() async {
         let store = BrowseFixtures.store(BrowseFixtures.state(
-            TestFolder.documents,
+            SampleName.documents,
             access: BrowseTestSupport.fullAccess
         )) {
             $0.filesClient.compressItems = { _, _ in throw FilesClientError.server(statusCode: 403) }
         }
 
-        await store.send(.compressTapped(BrowseFixtures.folder(TestFolder.photos, in: TestFolder.documents))) {
+        await store.send(.compressTapped(BrowseFixtures.folder(SampleName.photos, in: SampleName.documents))) {
             $0.isPerformingFileAction = true
             $0.fileActionProgressMessage = "Compressing…"
         }

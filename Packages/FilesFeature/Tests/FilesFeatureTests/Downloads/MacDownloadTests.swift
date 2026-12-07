@@ -1,3 +1,4 @@
+import CoreModels
 import TestUtils
 #if os(macOS)
     import ComposableArchitecture
@@ -37,7 +38,7 @@ import TestUtils
         @Test("Cancelling the save panel queues nothing")
         func cancellingTheSavePanelQueuesNothing() async {
             let item = FileItem(
-                name: TestFile.report,
+                name: SampleName.reportPDF,
                 path: TestFolder.docs,
                 dateModified: MockDate.date,
                 size: 10,
@@ -56,13 +57,13 @@ import TestUtils
             await store.send(.downloadTapped(item))
             await store.finish()
 
-            #expect(suggested.value == [TestFile.report])
+            #expect(suggested.value == [SampleName.reportPDF])
         }
 
         @Test("A chosen place goes to the download queue without blocking file actions")
         func aChosenPlaceGoesToTheDownloadQueueWithoutBlockingFileActions() async throws {
             let item = FileItem(
-                name: TestFile.report,
+                name: SampleName.reportPDF,
                 path: TestFolder.docs,
                 dateModified: MockDate.date,
                 size: 10,

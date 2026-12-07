@@ -1,3 +1,4 @@
+import CoreModels
 @testable import FilesClient
 import Foundation
 import Testing
@@ -11,7 +12,7 @@ struct UploadResumeLinksTests {
         defer { defaults.removePersistentDomain(forName: suite) }
         let link = TusResumeMemory(
             serverURL: TestHost.serverURL, scope: TestAccountID.alice, destination: TestFolder.inbox,
-            fileName: TestFile.notes, fingerprint: TestETag.first, defaults: defaults
+            fileName: SampleName.notesText, fingerprint: TestETag.first, defaults: defaults
         )
         link.uploadURL = TestHost.serverURL
         defaults.set(true, forKey: TestFolder.other)
