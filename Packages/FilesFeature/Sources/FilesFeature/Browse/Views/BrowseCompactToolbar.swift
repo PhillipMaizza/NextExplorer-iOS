@@ -45,15 +45,18 @@
         var body: some ToolbarContent {
             if !isPadTable {
                 selectSortToolbar(
-                    isSelecting: store.isSelecting,
-                    isAllSelected: isAllSelected,
-                    menuItems: menuItems,
-                    isGridView: isGridView,
-                    onSelectModeToggled: { store.send(.selectModeToggled) },
-                    onSelectAllToggled: { store.send(isAllSelected ? .deselectAllTapped : .selectAllTapped) },
-                    onCancel: { store.send(.selectModeToggled) },
-                    onToggleViewMode: onToggleViewMode,
-                    onTrash: showsTrash ? { store.send(.trashTapped) } : nil,
+                    SelectSortState(
+                        isSelecting: store.isSelecting,
+                        isAllSelected: isAllSelected,
+                        menuItems: menuItems,
+                        isGridView: isGridView
+                    ),
+                    actions: SelectSortActions(
+                        toggleSelectMode: { store.send(.selectModeToggled) },
+                        toggleSelectAll: { store.send(isAllSelected ? .deselectAllTapped : .selectAllTapped) },
+                        toggleViewMode: onToggleViewMode,
+                        trash: showsTrash ? { store.send(.trashTapped) } : nil
+                    ),
                     clipboardMenu: {
                         BrowseClipboardMenu(store: store, shouldKeepClipboard: shouldKeepClipboard)
                     }

@@ -18,16 +18,19 @@
 
         var body: some ToolbarContent {
             selectSortToolbar(
-                isSelecting: store.isSelecting,
-                isAllSelected: isAllSelected,
-                menuItems: hasItems ? [.select, .sort, .viewMode] : [],
-                isGridView: isGridView,
-                onSelectModeToggled: { store.send(.selectModeToggled) },
-                onSelectAllToggled: {
-                    store.send(isAllSelected ? .deselectAllTapped : .selectAllTapped(pinnedPaths: pinnedPaths))
-                },
-                onCancel: { store.send(.selectModeToggled) },
-                onToggleViewMode: onToggleViewMode
+                SelectSortState(
+                    isSelecting: store.isSelecting,
+                    isAllSelected: isAllSelected,
+                    menuItems: hasItems ? [.select, .sort, .viewMode] : [],
+                    isGridView: isGridView
+                ),
+                actions: SelectSortActions(
+                    toggleSelectMode: { store.send(.selectModeToggled) },
+                    toggleSelectAll: {
+                        store.send(isAllSelected ? .deselectAllTapped : .selectAllTapped(pinnedPaths: pinnedPaths))
+                    },
+                    toggleViewMode: onToggleViewMode
+                )
             ) {
                 Button(action: onSort) {
                     Label { Text(L10n.Common.sort) } icon: { IconKit.sort }

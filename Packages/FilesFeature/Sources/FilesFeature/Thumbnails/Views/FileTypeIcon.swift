@@ -97,6 +97,10 @@ struct FileTypeIcon: View {
     /// media each get their own; anything else takes the plain document glyph.
     static func kindGlyph(forKind kind: String) -> Image? {
         let kind = kind.lowercased()
+        return mediaGlyph(kind) ?? fileGlyph(kind)
+    }
+
+    private static func mediaGlyph(_ kind: String) -> Image? {
         if FileItem.isArchiveKind(kind) || Constants.javaArchiveKinds.contains(kind) {
             return IconKit.kindArchive
         }
@@ -109,6 +113,10 @@ struct FileTypeIcon: View {
         if FileItem.isAudioKind(kind) {
             return IconKit.music
         }
+        return nil
+    }
+
+    private static func fileGlyph(_ kind: String) -> Image? {
         if Constants.installerKinds.contains(kind) {
             return IconKit.kindInstaller
         }

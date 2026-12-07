@@ -20,14 +20,15 @@ struct TrashToolbar: ToolbarContent {
                 }
             }
             selectSortToolbar(
-                isSelecting: store.isSelecting,
-                isAllSelected: store.isAllSelected,
-                menuItems: store.items.isEmpty ? [] : store.isBusy ? .sort : [.select, .sort],
-                isGridView: false,
-                onSelectModeToggled: { store.send(.selectModeToggled) },
-                onSelectAllToggled: { store.send(.selectAllTapped) },
-                onCancel: { store.send(.selectModeToggled) },
-                onToggleViewMode: {},
+                SelectSortState(
+                    isSelecting: store.isSelecting,
+                    isAllSelected: store.isAllSelected,
+                    menuItems: store.items.isEmpty ? [] : store.isBusy ? .sort : [.select, .sort]
+                ),
+                actions: SelectSortActions(
+                    toggleSelectMode: { store.send(.selectModeToggled) },
+                    toggleSelectAll: { store.send(.selectAllTapped) }
+                ),
                 extraMenuItems: {
                     Divider()
                     Button(role: .destructive) { store.send(.emptyTrashTapped) } label: {

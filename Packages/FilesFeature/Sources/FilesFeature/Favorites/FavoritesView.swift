@@ -202,18 +202,22 @@ struct FavoritesView: View {
             .toolbar {
                 if !isPadTable {
                     selectSortToolbar(
-                        isSelecting: store.isSelecting,
-                        isAllSelected: store.isAllSelected,
-                        menuItems: store.favorites.isEmpty ? [] : [.select, .viewMode],
-                        isGridView: viewMode == .grid,
-                        onSelectModeToggled: { store.send(.selectModeToggled) },
-                        onSelectAllToggled: { store.send(store.isAllSelected ? .deselectAllTapped : .selectAllTapped) },
-                        onCancel: { store.send(.selectModeToggled) },
-                        onToggleViewMode: {
-                            withAnimation(DSMotion.contentReveal) {
-                                viewModeRaw = viewMode.toggled.rawValue
+                        SelectSortState(
+                            isSelecting: store.isSelecting,
+                            isAllSelected: store.isAllSelected,
+                            menuItems: store.favorites.isEmpty ? [] : [.select, .viewMode],
+                            isGridView: viewMode == .grid
+                        ),
+                        actions: SelectSortActions(
+                            toggleSelectMode: { store.send(.selectModeToggled) },
+                            toggleSelectAll: { store.send(store.isAllSelected ? .deselectAllTapped : .selectAllTapped)
+                            },
+                            toggleViewMode: {
+                                withAnimation(DSMotion.contentReveal) {
+                                    viewModeRaw = viewMode.toggled.rawValue
+                                }
                             }
-                        },
+                        ),
                         sortMenu: { EmptyView() }
                     )
                 }
