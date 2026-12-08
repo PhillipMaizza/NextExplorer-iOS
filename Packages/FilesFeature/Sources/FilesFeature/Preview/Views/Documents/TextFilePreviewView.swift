@@ -14,9 +14,7 @@ struct TextFilePreviewView: View {
     let fileName: String
     let kind: String
     let content: String?
-    let errorMessage: String?
-    let isLoading: Bool
-    let isSaving: Bool
+    let load: TextLoadState
     let onSave: (String) -> Void
     let onRetry: () -> Void
     let onDismiss: () -> Void
@@ -33,6 +31,22 @@ struct TextFilePreviewView: View {
     /// content arrived after the editor mounted (a slow "Everywhere" search hit this every time).
     @State private var draft: String?
     @State private var mode = TextEditMode.reading
+
+    private var errorMessage: String? {
+        if case let .failed(message) = load {
+            message
+        } else {
+            nil
+        }
+    }
+
+    private var isLoading: Bool {
+        load == .loading
+    }
+
+    private var isSaving: Bool {
+        load == .saving
+    }
 
     private var isConfirmingClose: Binding<Bool> {
         Binding(get: { state.closeFlow == .confirming }, set: { isShown in
@@ -238,9 +252,7 @@ struct TextFilePreviewView: View {
         fileName: SampleName.notesText,
         kind: "txt",
         content: nil,
-        errorMessage: nil,
-        isLoading: true,
-        isSaving: false,
+        load: .loading,
         onSave: { _ in },
         onRetry: {},
         onDismiss: {},
@@ -256,9 +268,7 @@ struct TextFilePreviewView: View {
         fileName: SampleName.readme,
         kind: "md",
         content: "# NextExplorer\n\nA native iOS client for NextExplorer.",
-        errorMessage: nil,
-        isLoading: false,
-        isSaving: false,
+        load: .idle,
         onSave: { _ in },
         onRetry: {},
         onDismiss: {},
@@ -274,9 +284,7 @@ struct TextFilePreviewView: View {
         fileName: "config.json",
         kind: "json",
         content: "{\n  \"key\": \"value\"\n}",
-        errorMessage: nil,
-        isLoading: false,
-        isSaving: true,
+        load: .saving,
         onSave: { _ in },
         onRetry: {},
         onDismiss: {},
@@ -292,13 +300,18 @@ struct TextFilePreviewView: View {
         fileName: SampleName.notesText,
         kind: "txt",
         content: nil,
-        errorMessage: L10n.TextPreview.loadFailed,
-        isLoading: false,
-        isSaving: false,
+        load: .failed(L10n.TextPreview.loadFailed),
         onSave: { _ in },
         onRetry: {},
         onDismiss: {},
         state: TextPreviewState(),
         send: { _ in }
     )
+}
+
+enum TextLoadState: Equatable {
+    case idle
+    case loading
+    case saving
+    case failed(String)
 }

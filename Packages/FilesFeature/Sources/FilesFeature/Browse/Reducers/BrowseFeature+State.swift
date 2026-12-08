@@ -135,6 +135,16 @@ public extension BrowseFeature.State {
         textPhase.errorMessage ?? textSaveError
     }
 
+    internal var textLoad: TextLoadState {
+        if let message = textEditorErrorMessage {
+            return .failed(message)
+        }
+        if isLoadingTextContent {
+            return .loading
+        }
+        return isSavingTextContent ? .saving : .idle
+    }
+
     var isSearching: Bool {
         !SearchTerm(searchQuery).isEmpty
     }

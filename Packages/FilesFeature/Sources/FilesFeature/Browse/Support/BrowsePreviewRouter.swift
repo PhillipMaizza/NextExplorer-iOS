@@ -207,9 +207,7 @@ struct BrowsePreviewRouter: View {
             fileName: item.name,
             kind: item.kind,
             content: store.textContent,
-            errorMessage: store.textEditorErrorMessage,
-            isLoading: store.isLoadingTextContent,
-            isSaving: store.isSavingTextContent,
+            load: store.textLoad,
             onSave: { store.send(.textSaveTapped($0)) },
             onRetry: { store.send(.textContentRetryTapped) },
             // Opened from the gallery's Edit, closing goes back to the gallery on this file.
