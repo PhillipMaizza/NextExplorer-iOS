@@ -124,6 +124,14 @@ public struct LoginFormView: View {
         case identifier
         case identifierAndPassword
 
+        var isIdentifierInvalid: Bool {
+            self != .none
+        }
+
+        var isPasswordInvalid: Bool {
+            self == .identifierAndPassword
+        }
+
         init(scope: LoginFormFeature.InvalidFieldScope?) {
             switch scope {
             case .identifierAndPassword: self = .identifierAndPassword
@@ -154,8 +162,8 @@ public struct LoginFormView: View {
                 horizontalSizeClass: horizontalSizeClass,
                 identifierShakeTrigger: identifierShakeTrigger,
                 passwordShakeTrigger: passwordShakeTrigger,
-                isIdentifierFieldInvalid: invalidFields != .none,
-                isPasswordFieldInvalid: invalidFields == .identifierAndPassword,
+                isIdentifierFieldInvalid: invalidFields.isIdentifierInvalid,
+                isPasswordFieldInvalid: invalidFields.isPasswordInvalid,
                 displayedErrorMessage: displayedErrorMessage,
                 submitButtonRect: $submitButtonRect,
                 ssoButtonRect: $ssoButtonRect,
@@ -190,8 +198,8 @@ public struct LoginFormView: View {
                     horizontalSizeClass: horizontalSizeClass,
                     identifierShakeTrigger: identifierShakeTrigger,
                     passwordShakeTrigger: passwordShakeTrigger,
-                    isIdentifierFieldInvalid: invalidFields != .none,
-                    isPasswordFieldInvalid: invalidFields == .identifierAndPassword,
+                    isIdentifierFieldInvalid: invalidFields.isIdentifierInvalid,
+                    isPasswordFieldInvalid: invalidFields.isPasswordInvalid,
                     displayedErrorMessage: displayedErrorMessage,
                     submitButtonRect: $submitButtonRect,
                     ssoButtonRect: $ssoButtonRect,
