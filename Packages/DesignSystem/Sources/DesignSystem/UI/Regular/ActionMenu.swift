@@ -116,7 +116,7 @@ public struct ActionMenuRow: View {
     }
 
     private var labelColor: Color {
-        isDestructive ? Color.red : .primaryDS
+        isDestructive ? Color.negativeText : .primaryDS
     }
 
     #if os(iOS)

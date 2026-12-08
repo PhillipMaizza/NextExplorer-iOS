@@ -142,7 +142,7 @@
                 RemovableMenuButton(
                     title: favorite.title,
                     icon: favorite.icon,
-                    isRemoval: favorite.isRemoval
+                    isRemoval: false
                 ) {
                     store.send(.favoriteToggleButtonTapped(folder))
                 }
@@ -178,7 +178,7 @@
                 RemovableMenuButton(
                     title: favorite.title,
                     icon: favorite.icon,
-                    isRemoval: favorite.isRemoval
+                    isRemoval: false
                 ) {
                     store.send(.tableSelectionChanged(ids))
                     store.send(.bulkFavoriteTapped)

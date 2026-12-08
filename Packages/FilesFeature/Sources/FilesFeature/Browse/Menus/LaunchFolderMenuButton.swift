@@ -9,15 +9,11 @@ struct LaunchFolderMenuButton: View {
     let item: FileItem
 
     var body: some View {
-        let isLaunchFolder = store.launchFolder == item.id
+        let toggle = LaunchFolderToggle(isLaunchFolder: store.launchFolder == item.id)
         Button {
             store.send(.launchFolderToggled(item))
         } label: {
-            Label {
-                Text(isLaunchFolder ? L10n.Browse.actionStopOpeningAtLaunch : L10n.Browse.actionOpenAtLaunch)
-            } icon: {
-                isLaunchFolder ? IconKit.homeFill : IconKit.home
-            }
+            Label { Text(toggle.title) } icon: { toggle.icon }
         }
         .tint(.primaryDS)
     }
@@ -42,4 +38,27 @@ struct LaunchFolderMenuButton: View {
     }
     .padding()
     .background(Color.backgroundPrimary)
+}
+
+enum LaunchFolderToggle {
+    case add
+    case remove
+
+    init(isLaunchFolder: Bool) {
+        self = isLaunchFolder ? .remove : .add
+    }
+
+    var title: String {
+        switch self {
+        case .add: L10n.Browse.actionOpenAtLaunch
+        case .remove: L10n.Browse.actionStopOpeningAtLaunch
+        }
+    }
+
+    var icon: Image {
+        switch self {
+        case .add: IconKit.home
+        case .remove: IconKit.homeFill
+        }
+    }
 }

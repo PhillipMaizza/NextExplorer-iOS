@@ -31,10 +31,9 @@ struct TrashToolbar: ToolbarContent {
                 ),
                 extraMenuItems: {
                     Divider()
-                    Button(role: .destructive) { store.send(.emptyTrashTapped) } label: {
-                        Label { Text(L10n.Trash.emptyTrash) } icon: { IconKit.delete }
+                    RemovableMenuButton(title: L10n.Trash.emptyTrash, icon: IconKit.delete, isRemoval: true) {
+                        store.send(.emptyTrashTapped)
                     }
-                    .tint(.red)
                     .disabled(store.items.isEmpty || store.isBusy)
                 }
             ) {

@@ -199,7 +199,7 @@ private struct PreviewChrome: ViewModifier {
     /// title menu on iOS, the More menu on the Mac.
     private func offlineButton(_ action: PreviewOfflineAction) -> some View {
         RemovableMenuButton(
-            title: action.isOn ? L10n.Browse.actionRemoveFromOffline : L10n.Browse.actionAvailableOffline,
+            title: OfflineBulkAction(isKept: action.isOn).title,
             icon: IconKit.availableOffline,
             isRemoval: action.isOn,
             action: action.toggle

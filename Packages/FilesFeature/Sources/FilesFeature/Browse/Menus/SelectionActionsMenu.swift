@@ -101,7 +101,7 @@ struct SelectionActionsMenu: View {
                     RemovableMenuButton(
                         title: favorite.title,
                         icon: favorite.icon,
-                        isRemoval: favorite.isRemoval,
+                        isRemoval: false,
                         action: onFavorite
                     )
                     .disabled(!availability.hasLoadedFavorites)
@@ -109,10 +109,12 @@ struct SelectionActionsMenu: View {
             }
             if availability.canDelete {
                 Section {
-                    Button(role: .destructive, action: onDelete) {
-                        Label { Text(L10n.Browse.actionDelete) } icon: { MenuIcon.delete.image }
-                    }
-                    .tint(.red)
+                    RemovableMenuButton(
+                        title: L10n.Browse.actionDelete,
+                        icon: MenuIcon.delete.image,
+                        isRemoval: true,
+                        action: onDelete
+                    )
                 }
             }
         } label: {

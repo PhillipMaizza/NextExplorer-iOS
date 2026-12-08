@@ -231,7 +231,7 @@ struct FileActionsMenu: View {
         if isKept == removals, isKept || actions.canKeepOffline {
             // A file kept through a pinned folder removes that folder, after a confirmation naming it.
             RemovableMenuButton(
-                title: isKept ? L10n.Browse.actionRemoveFromOffline : L10n.Browse.actionAvailableOffline,
+                title: OfflineBulkAction(isKept: isKept).title,
                 icon: MenuIcon.keepOffline.image,
                 isRemoval: isKept
             ) {
@@ -244,7 +244,7 @@ struct FileActionsMenu: View {
             RemovableMenuButton(
                 title: favorite.title,
                 icon: favorite.icon,
-                isRemoval: favorite.isRemoval
+                isRemoval: false
             ) {
                 store.send(.favoriteToggleButtonTapped(item))
             }

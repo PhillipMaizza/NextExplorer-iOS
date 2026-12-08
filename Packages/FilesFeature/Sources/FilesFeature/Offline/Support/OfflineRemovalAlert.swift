@@ -47,6 +47,10 @@ enum OfflineBulkAction: Equatable {
     case add
     case remove
 
+    init(isKept: Bool) {
+        self = isKept ? .remove : .add
+    }
+
     static func resolve(selectedIDs: [String], offlineIDs: Set<String>) -> OfflineBulkAction? {
         guard !selectedIDs.isEmpty else { return nil }
         if selectedIDs.contains(where: { !offlineIDs.contains($0) }) {

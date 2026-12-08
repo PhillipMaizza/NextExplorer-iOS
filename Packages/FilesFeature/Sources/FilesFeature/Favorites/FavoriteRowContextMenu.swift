@@ -36,13 +36,13 @@ struct FavoriteRowContextMenu: View {
                 .tint(.primaryDS)
             }
         }
-        // Available Offline and Favorites, always their own group; taking the folder off either is red.
+        // Available Offline and Favorites, always their own group; taking the folder off Offline is red.
         Section {
             // A folder kept through a pinned parent removes that parent, after a confirmation naming it.
             let isKept = store.offlineFavoriteIDs.contains(favorite.id)
             if !isOffline || isKept {
                 RemovableMenuButton(
-                    title: isKept ? L10n.Browse.actionRemoveFromOffline : L10n.Browse.actionAvailableOffline,
+                    title: OfflineBulkAction(isKept: isKept).title,
                     icon: MenuIcon.keepOffline.image,
                     isRemoval: isKept
                 ) {
@@ -53,7 +53,7 @@ struct FavoriteRowContextMenu: View {
                 RemovableMenuButton(
                     title: L10n.Favorites.actionRemoveFromFavorites,
                     icon: MenuIcon.unfavorite.image,
-                    isRemoval: true
+                    isRemoval: false
                 ) {
                     store.send(.removeTapped(favorite))
                 }

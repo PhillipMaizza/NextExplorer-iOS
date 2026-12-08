@@ -10,10 +10,6 @@ enum FavoriteToggle: CaseIterable {
         self = isFavorite ? .remove : .add
     }
 
-    var isRemoval: Bool {
-        self == .remove
-    }
-
     var title: String {
         switch self {
         case .add: L10n.Browse.actionAddToFavorites
