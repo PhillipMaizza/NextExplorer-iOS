@@ -26,8 +26,6 @@
 
         @State private var store: StoreOf<ArchiveBrowserFeature>
         @State private var toastMessage: DSToastMessage?
-        @Dependency(\.filesClient) private var filesClient
-        @Dependency(\.archiveReader) private var archiveReader
 
         private var item: FileItem {
             store.archive
@@ -185,18 +183,10 @@
                 withIntermediateDirectories: true
             )
             try? FileManager.default.removeItem(at: destination)
-            switch store.source {
-            case .unresolved:
-                return nil
-            case .server:
-                guard let downloaded = try? await filesClient.downloadArchiveEntry(serverURL, item, entryPath),
-                      (try? FileManager.default.moveItem(at: downloaded, to: destination)) != nil else { return nil }
-                return destination
-            case let .local(url):
-                return await (try? archiveReader.extract(url, item.kind, entryPath, destination)) != nil
-                    ? destination
-                    : nil
-            }
+            let source = store.source
+            return await (try? source.write(entryPath, of: item, serverURL: serverURL, to: destination)) != nil
+                ? destination
+                : nil
         }
     }
 

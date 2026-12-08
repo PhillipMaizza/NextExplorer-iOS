@@ -237,20 +237,12 @@ public struct ArchiveBrowserFeature {
         let source = state.source
         let archive = state.archive
         let serverURL = state.serverURL
-        return .run { [filesClient, archiveReader] send in
+        return .run { send in
             await send(.entryResponse(path: file.path, Self.attempt {
                 guard let destination = SafeDestination.within(Self.scratchDirectory(for: archive), file.path) else {
                     throw Failure(message: L10n.Archive.openFailed)
                 }
-                switch source {
-                case .unresolved:
-                    throw Failure(message: L10n.Archive.openFailed)
-                case .server:
-                    let downloaded = try await filesClient.downloadArchiveEntry(serverURL, archive, file.path)
-                    try Self.move(downloaded, to: destination)
-                case let .local(url):
-                    try await archiveReader.extract(url, archive.kind, file.path, destination)
-                }
+                try await source.write(file.path, of: archive, serverURL: serverURL, to: destination)
                 return destination
             }))
         }
@@ -263,7 +255,7 @@ public struct ArchiveBrowserFeature {
             .appendingPathComponent(archive.id.replacingOccurrences(of: "/", with: "_"), isDirectory: true)
     }
 
-    private static func move(_ downloaded: URL, to destination: URL) throws {
+    fileprivate static func move(_ downloaded: URL, to destination: URL) throws {
         let manager = FileManager.default
         try manager.createDirectory(at: destination.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? manager.removeItem(at: destination)
@@ -314,5 +306,21 @@ extension ArchiveListingEntry {
             size: size ?? 0,
             kind: kind
         )
+    }
+}
+
+extension ArchiveBrowserFeature.Source {
+    func write(_ entryPath: String, of archive: FileItem, serverURL: URL, to destination: URL) async throws {
+        @Dependency(\.filesClient) var filesClient
+        @Dependency(\.archiveReader) var archiveReader
+        switch self {
+        case .unresolved:
+            throw ArchiveBrowserFeature.Failure(message: L10n.Archive.openFailed)
+        case .server:
+            let downloaded = try await filesClient.downloadArchiveEntry(serverURL, archive, entryPath)
+            try ArchiveBrowserFeature.move(downloaded, to: destination)
+        case let .local(url):
+            try await archiveReader.extract(url, archive.kind, entryPath, destination)
+        }
     }
 }
