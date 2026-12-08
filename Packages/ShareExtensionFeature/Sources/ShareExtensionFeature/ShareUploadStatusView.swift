@@ -39,30 +39,21 @@ struct ShareUploadStatus: View {
             switch store.phase {
             case .loading:
                 DSSpinner().frame(maxWidth: .infinity)
-            case .signedOut:
-                DSNote(L10n.ShareUpload.signedOut, kind: .error)
+            case .signedOut, .locked:
+                problemNote
                 if !openApp.isAvailable {
                     Text(L10n.ShareUpload.openAppInstructions).type(.body3(.regular), style: .secondary)
                 }
-            case .locked:
-                DSNote(L10n.ShareUpload.locked, kind: .error)
-                if !openApp.isAvailable {
-                    Text(L10n.ShareUpload.openAppInstructions).type(.body3(.regular), style: .secondary)
-                }
-            case .sessionUnreadable:
-                DSNote(L10n.ShareUpload.sessionUnreadable, kind: .error)
-            case .nothingToUpload:
-                DSNote(L10n.ShareUpload.nothingToUpload, kind: .error)
+            case .sessionUnreadable, .nothingToUpload:
+                problemNote
             case .failed:
-                DSNote(L10n.ShareUpload.failed, kind: .error)
+                problemNote
                 ShareUploadFailureList(failures: store.failures)
             case .partiallyPrepared:
                 Text(L10n.ShareUpload.readyCount(store.stagedCount)).type(.body2(.semibold))
                 ShareUploadFailureList(failures: store.failures)
-            case .certificateRequired:
-                DSNote(L10n.ShareUpload.certificateRequired, kind: .error)
-            case .certificateRejected:
-                DSNote(L10n.ShareUpload.certificateRejected, kind: .error)
+            case .certificateRequired, .certificateRejected:
+                problemNote
             case .checking:
                 Text(L10n.ShareUpload.itemCount(store.itemCount)).type(.body2(.regular), style: .secondary)
                 livePhotoNote
@@ -98,6 +89,13 @@ struct ShareUploadStatus: View {
 }
 
 private extension ShareUploadStatus {
+    @ViewBuilder
+    var problemNote: some View {
+        if let message = store.phase.problemMessage {
+            DSNote(message, kind: .error)
+        }
+    }
+
     @ViewBuilder
     var livePhotoNote: some View {
         if store.livePhotoCount > 0 {

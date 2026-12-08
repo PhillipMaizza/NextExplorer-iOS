@@ -249,14 +249,9 @@
         var macNotice: ShareUploadMacNotice.Notice? {
             switch phase {
             case .started: .done(startedMessage)
-            case .signedOut: .problem(L10n.ShareUpload.signedOut)
-            case .locked: .problem(L10n.ShareUpload.locked)
-            case .sessionUnreadable: .problem(L10n.ShareUpload.sessionUnreadable)
-            case .nothingToUpload: .problem(L10n.ShareUpload.nothingToUpload)
-            case .failed: .problem(L10n.ShareUpload.failed)
-            case .certificateRequired: .problem(L10n.ShareUpload.certificateRequired)
-            case .certificateRejected: .problem(L10n.ShareUpload.certificateRejected)
             case .ready where notice == .defaultFolderUnavailable: .problem(L10n.ShareUpload.defaultFolderUnavailable)
+            case .signedOut, .locked, .sessionUnreadable, .nothingToUpload, .failed, .certificateRequired,
+                 .certificateRejected: phase.problemMessage.map(ShareUploadMacNotice.Notice.problem)
             case .loading, .checking, .ready, .preparing, .handingOff, .partiallyPrepared: nil
             }
         }

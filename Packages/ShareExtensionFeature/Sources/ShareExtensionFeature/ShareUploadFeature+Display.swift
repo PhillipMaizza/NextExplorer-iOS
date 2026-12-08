@@ -5,6 +5,19 @@ extension ShareUploadFeature.Phase {
     var cancelTitle: String {
         self == .started ? L10n.Common.close : L10n.Common.cancel
     }
+
+    var problemMessage: String? {
+        switch self {
+        case .signedOut: L10n.ShareUpload.signedOut
+        case .locked: L10n.ShareUpload.locked
+        case .sessionUnreadable: L10n.ShareUpload.sessionUnreadable
+        case .nothingToUpload: L10n.ShareUpload.nothingToUpload
+        case .failed: L10n.ShareUpload.failed
+        case .certificateRequired: L10n.ShareUpload.certificateRequired
+        case .certificateRejected: L10n.ShareUpload.certificateRejected
+        case .loading, .checking, .ready, .preparing, .handingOff, .partiallyPrepared, .started: nil
+        }
+    }
 }
 
 extension ShareUploadFeature.State {

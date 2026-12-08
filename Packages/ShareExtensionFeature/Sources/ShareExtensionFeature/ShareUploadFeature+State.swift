@@ -13,7 +13,7 @@ public extension ShareUploadFeature.State {
     }
 
     var canEditNames: Bool {
-        [.checking, .ready].contains(phase)
+        phase.allowsNameEdit
     }
 
     var shouldShowNames: Bool {
@@ -35,8 +35,7 @@ public extension ShareUploadFeature.State {
     }
 
     var canChooseAccount: Bool {
-        accounts.count > 1 && [.checking, .ready, .signedOut, .locked, .certificateRequired, .certificateRejected]
-            .contains(phase)
+        accounts.count > 1 && phase.allowsAccountChoice
     }
 
     var preparationFraction: Double {
@@ -45,11 +44,11 @@ public extension ShareUploadFeature.State {
     }
 
     var shouldShowDetails: Bool {
-        [.checking, .ready, .preparing, .handingOff, .started, .partiallyPrepared, .failed].contains(phase)
+        phase.showsDetails
     }
 
     var isWorking: Bool {
-        [.checking, .preparing, .handingOff].contains(phase)
+        phase.isWorking
     }
 
     var preparingStep: Int {
@@ -86,5 +85,39 @@ public extension ShareUploadFeature.State {
             return host
         }
         return L10n.ShareUpload.accountSummary(name, host)
+    }
+}
+
+extension ShareUploadFeature.Phase {
+    var allowsNameEdit: Bool {
+        switch self {
+        case .checking, .ready: true
+        case .loading, .signedOut, .locked, .sessionUnreadable, .nothingToUpload, .preparing, .handingOff,
+             .partiallyPrepared, .started, .failed, .certificateRequired, .certificateRejected: false
+        }
+    }
+
+    var allowsAccountChoice: Bool {
+        switch self {
+        case .checking, .ready, .signedOut, .locked, .certificateRequired, .certificateRejected: true
+        case .loading, .sessionUnreadable, .nothingToUpload, .preparing, .handingOff, .partiallyPrepared,
+             .started, .failed: false
+        }
+    }
+
+    var showsDetails: Bool {
+        switch self {
+        case .checking, .ready, .preparing, .handingOff, .started, .partiallyPrepared, .failed: true
+        case .loading, .signedOut, .locked, .sessionUnreadable, .nothingToUpload, .certificateRequired,
+             .certificateRejected: false
+        }
+    }
+
+    var isWorking: Bool {
+        switch self {
+        case .checking, .preparing, .handingOff: true
+        case .loading, .signedOut, .locked, .sessionUnreadable, .nothingToUpload, .ready, .partiallyPrepared,
+             .started, .failed, .certificateRequired, .certificateRejected: false
+        }
     }
 }
