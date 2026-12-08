@@ -32,7 +32,7 @@ public struct UploadSettings: Equatable, Sendable, Codable {
         isChunkedAutoFallback: Bool = false,
         chunkSizeBytes: Int = defaultChunkSizeMiB * bytesPerMiB
     ) {
-        chunking = isChunkedEnabled ? .always : (isChunkedAutoFallback ? .autoFallback : .off)
+        chunking = isChunkedAutoFallback ? .autoFallback : (isChunkedEnabled ? .always : .off)
         self.chunkSizeBytes = chunkSizeBytes
     }
 

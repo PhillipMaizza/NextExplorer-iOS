@@ -140,6 +140,7 @@ enum CoreModelsFixture: String, FixtureFile {
     // MARK: server-settings
 
     case serverSettingsFolderSizeUnknownMode = "server-settings/folder-size-unknown-mode"
+    case serverSettingsUploadBothChunkingFlags = "server-settings/upload-both-chunking-flags"
     case serverSettingsServerFeaturesCeilingAndLocks = "server-settings/server-features-ceiling-and-locks"
     case serverSettingsSystemSettingsFourBackgroundSections = "server-settings/system-settings-four-background-sections"
     case serverSettingsSystemSettingsUserOnly = "server-settings/system-settings-user-only"

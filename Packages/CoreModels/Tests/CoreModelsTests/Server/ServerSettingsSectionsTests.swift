@@ -53,6 +53,13 @@ struct ServerSettingsSectionsTests {
         #expect(try CoreModelsFixture.emptyObject.decode(FolderSizeSettings.self) == FolderSizeSettings())
     }
 
+    @Test
+    func bothChunkingFlagsTrueDecodeAsAutoFallbackLikeTheServer() throws {
+        let uploads = try CoreModelsFixture.serverSettingsUploadBothChunkingFlags.decode(UploadSettings.self)
+
+        #expect(uploads.chunking == .autoFallback)
+    }
+
     // MARK: Chunk size
 
     @Test(arguments: [
