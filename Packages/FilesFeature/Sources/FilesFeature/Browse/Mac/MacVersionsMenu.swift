@@ -30,7 +30,7 @@
         }
 
         @ViewBuilder
-        private func entries(_ phase: VersionsMenuPhase, versions: VersionsModel) -> some View {
+        func entries(_ phase: VersionsMenuPhase, versions: VersionsModel) -> some View {
             switch phase {
             case .hidden, .unloaded:
                 EmptyView()

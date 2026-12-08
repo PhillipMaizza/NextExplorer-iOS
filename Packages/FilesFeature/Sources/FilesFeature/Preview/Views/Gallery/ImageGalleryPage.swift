@@ -19,7 +19,7 @@ private enum Constants {
 /// frame, the
 /// final `loaded` image, a `gif`, or a `failed` message. Not `Equatable` because `UIImage` isn't;
 /// the view animates off the derived `hasImage` / `isFinal` instead.
-private enum GalleryImagePhase {
+enum GalleryImagePhase {
     case loading
     case streaming(PlatformImage)
     case loaded(PlatformImage)
@@ -74,6 +74,10 @@ private enum FailureCopy {
     #endif
 }
 
+extension EnvironmentValues {
+    @Entry var galleryPhaseOverride: GalleryImagePhase?
+}
+
 struct ImageGalleryPage: View {
     let item: FileItem
     let serverURL: URL
@@ -92,6 +96,7 @@ struct ImageGalleryPage: View {
     @Dependency(\.connectivity) private var connectivity
 
     @Environment(\.displayScale) private var displayScale
+    @Environment(\.galleryPhaseOverride) private var phaseOverride
     #if os(macOS)
         @Environment(\.previewFallback) private var peekFallback
     #endif
@@ -216,6 +221,10 @@ struct ImageGalleryPage: View {
 
     @MainActor
     private func load() async {
+        if let phaseOverride {
+            phase = phaseOverride
+            return
+        }
         guard isNear else {
             // Outside the retain window: release the decoded bitmap (and any GIF handle) so it
             // stops counting against resident memory.
