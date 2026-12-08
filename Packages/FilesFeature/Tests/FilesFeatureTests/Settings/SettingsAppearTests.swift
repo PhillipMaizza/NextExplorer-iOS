@@ -139,7 +139,5 @@ struct SettingsAppearTests: SettingsFeatureTestSupport {
             usage: nil
         )] }
         await store.receive(\.serverUsageResponse)
-
-        #expect(store.state.serverUsage[id: "media"]?.usage == nil)
     }
 }

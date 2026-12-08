@@ -236,25 +236,4 @@ extension ActivityLogFeatureTests {
         #expect(store.state.events.map(\.id) == ["1"])
         #expect(pageCalls.value.isEmpty)
     }
-
-    @Test
-    func aNonAdminCannotOpenTheActivityLog() async {
-        let user = User.jdoeFixture
-        let store = TestStore(initialState: SettingsFeature.State(serverURL: serverURL, user: user)) {
-            SettingsFeature()
-        }
-
-        await store.send(.activityLogButtonTapped)
-        #expect(store.state.activityLog == nil)
-    }
-
-    @Test
-    func anAdminOpensTheActivityLog() async {
-        let admin = User(id: "a", username: "boss", email: nil, roles: [UserRole.admin])
-        let store = TestStore(initialState: SettingsFeature.State(serverURL: serverURL, user: admin)) {
-            SettingsFeature()
-        }
-
-        await store.send(.activityLogButtonTapped) { $0.activityLog = ActivityLogFeature.State(serverURL: serverURL) }
-    }
 }

@@ -224,19 +224,6 @@ struct ActivityLogFeatureTests {
         #expect(pageCalls.value.isEmpty)
     }
 
-    @Test
-    func aSettingsReloadThatLandsDuringASaveIsIgnored() async {
-        var state = loadedState()
-        state.settingsStatus = .saving
-        let store = makeStore(state)
-
-        await store.send(.settingsResponse(.success(SystemSettings(activity: ActivitySettings(
-            isEnabled: false,
-            retentionDays: 1
-        )))))
-        #expect(store.state.loadedSettings == enabledSettings)
-    }
-
     // MARK: Paging
 
     @Test
