@@ -303,7 +303,7 @@ public struct AppFeature {
             case .tipJar(.presented(.delegate(.tipped))):
                 state.tipJar = nil
                 guard case .authenticated = state.destination else { return .none }
-                return .send(.destination(.authenticated(.mainTab(.settings(.tipJar(.presented(.delegate(.tipped))))))))
+                return .send(.destination(.authenticated(.mainTab(.settings(.tipThanked)))))
 
             case .tipJar:
                 return .none

@@ -209,6 +209,7 @@ public struct SettingsFeature {
         case refreshOfflineSize
         case offlineSizeResponse(Int64)
         case tipJarButtonTapped
+        case tipThanked
         case tipJar(PresentationAction<TipJarFeature.Action>)
         case clientCertificateButtonTapped
         case clientCertificateStatusLoaded(ClientCertificateSummary?)

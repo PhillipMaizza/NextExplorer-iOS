@@ -112,7 +112,7 @@ extension SettingsFeature {
 
     func reduceTipJar(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .tipJar(.presented(.delegate(.tipped))):
+        case .tipJar(.presented(.delegate(.tipped))), .tipThanked:
             state.tipJar = nil
             state.tipToast = L10n.TipJar.toastThanks
             return .none
