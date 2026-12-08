@@ -10,6 +10,7 @@
         static let listHeight: CGFloat = 168
         static let tileSize: CGFloat = 22
         static let rowHeight: CGFloat = .size32
+        static let destinationTile: CGFloat = .size36
     }
 
     /// The upload review as a Mac sheet: where the files go and their total size, the files in a
@@ -31,28 +32,16 @@
                 confirmTitle: L10n.Uploads.reviewUploadButton,
                 isConfirmEnabled: store.canUpload,
                 errorMessage: store.isShowingStagingFailure ? L10n.Uploads.stagingFailed : nil,
+                footnote: L10n.Uploads.reviewTotal(FileSizeFormat.string(store.totalSize)),
+                layout: .stacked,
                 onCancel: { store.send(.cancelTapped) },
                 onConfirm: { store.send(.uploadTapped) }
             ) {
-                FormSheetRow(L10n.Uploads.reviewSectionPath) {
-                    RegularPathField(
-                        path: store.hasDestination ? PersonalSpace.trail(store.destination) : nil,
-                        placeholder: L10n.Uploads.reviewChooseFolder
-                    ) { store.send(.pathTapped) }
-                    if !store.hasDestination {
-                        DSNote(L10n.Uploads.reviewPickFolderHint, kind: .info)
-                            .macDialogReveal()
-                    }
-                }
-                FormSheetRow(L10n.Uploads.reviewSectionSize) {
-                    Text(FileSizeFormat.string(store.totalSize)).monospacedDigit()
-                }
-                FormSheetRow(L10n.Uploads.reviewSectionFiles) {
-                    filesBox
-                    Button(L10n.Uploads.reviewAddMore, action: onAddFiles)
-                        .buttonStyle(.macDS(.secondary, size: .small))
-                        .disabled(store.isPreparing)
-                }
+                destinationCard
+                filesBox
+                Button(L10n.Uploads.reviewAddMore, action: onAddFiles)
+                    .buttonStyle(.macDS(.tertiary, size: .small))
+                    .disabled(store.isPreparing)
             } below: {
                 if isServerConnectionInsecure {
                     hint(L10n.Uploads.reviewInsecureNetworkNotice)
@@ -62,6 +51,33 @@
                         .macDialogReveal()
                 }
             }
+        }
+
+        private var destinationCard: some View {
+            HStack(spacing: .space12) {
+                if store.hasDestination {
+                    ItemTile(kind: "", isDirectory: true, size: Metrics.destinationTile)
+                }
+                VStack(alignment: .leading, spacing: .space2) {
+                    Text(store.hasDestination
+                        ? PersonalSpace.folderTitle(store.destination)
+                        : L10n.Uploads.reviewChooseFolder)
+                        .type(.body2(.semibold), style: store.hasDestination ? .primaryOnSurface : .secondary)
+                        .lineLimit(1)
+                    Text(store.hasDestination
+                        ? PersonalSpace.trail(store.destination)
+                        : L10n.Uploads.reviewPickFolderHint)
+                        .type(.body3(.regular), style: .secondary)
+                        .lineLimit(1)
+                        .truncationMode(.head)
+                }
+                Spacer(minLength: .space8)
+                Button(store.hasDestination ? L10n.Common.change : L10n.MacSettings.choose) { store.send(.pathTapped) }
+                    .buttonStyle(.macDS(store.hasDestination ? .outline : .primary, size: .small))
+            }
+            .padding(.space12)
+            .background(Color.macRow, in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
+            .animation(DSMotion.stateFade, value: store.hasDestination)
         }
 
         private var filesBox: some View {

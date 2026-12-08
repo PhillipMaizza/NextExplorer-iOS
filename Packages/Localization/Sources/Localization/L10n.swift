@@ -1536,6 +1536,7 @@ public enum L10n {
         public static var reviewSectionSize: String { tr("uploads.reviewSectionSize") }  // "Total size"
         public static func reviewTitleMany(_ a0: CVarArg) -> String { tr("uploads.reviewTitleMany", a0) }
         public static var reviewTitleOne: String { tr("uploads.reviewTitleOne") }  // "Upload 1 file"
+        public static func reviewTotal(_ a0: CVarArg) -> String { tr("uploads.reviewTotal", a0) }
         public static var reviewUploadButton: String { tr("uploads.reviewUploadButton") }  // "Upload"
         public static var stagingFailed: String { tr("uploads.stagingFailed") }  // "Couldn't add those files. Try again."
         public static func stagingSkipped(_ a0: CVarArg) -> String { tr("uploads.stagingSkipped", a0) }

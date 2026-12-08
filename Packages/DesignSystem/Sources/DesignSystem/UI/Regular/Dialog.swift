@@ -54,6 +54,7 @@ public struct FormSheet<Content: View, Below: View>: View {
     /// An extra button left of Cancel, such as "View in Shared".
     var secondaryTitle: String?
     var onSecondary: () -> Void = {}
+    var footnote: String?
     var destructiveTitle: String?
     var onDestructive: () -> Void = {}
     var width: CGFloat = Metrics.width
@@ -75,6 +76,7 @@ public struct FormSheet<Content: View, Below: View>: View {
         cancelTitle: String? = L10n.Common.cancel,
         secondaryTitle: String? = nil,
         onSecondary: @escaping () -> Void = {},
+        footnote: String? = nil,
         destructiveTitle: String? = nil,
         onDestructive: @escaping () -> Void = {},
         width: CGFloat = FormSheetMetrics.width,
@@ -95,6 +97,7 @@ public struct FormSheet<Content: View, Below: View>: View {
         self.cancelTitle = cancelTitle
         self.secondaryTitle = secondaryTitle
         self.onSecondary = onSecondary
+        self.footnote = footnote
         self.destructiveTitle = destructiveTitle
         self.onDestructive = onDestructive
         self.width = width
@@ -140,6 +143,11 @@ public struct FormSheet<Content: View, Below: View>: View {
                     Button(destructiveTitle, role: .destructive, action: onDestructive)
                         .buttonStyle(.macDS(.secondary, size: Metrics.buttonSize))
                 }
+                if let footnote {
+                    Text(footnote)
+                        .type(.body3(.regular), style: .secondary)
+                        .monospacedDigit()
+                }
             }
         }
         .padding(Metrics.padding)
@@ -162,6 +170,7 @@ public extension FormSheet where Below == EmptyView {
         cancelTitle: String? = L10n.Common.cancel,
         secondaryTitle: String? = nil,
         onSecondary: @escaping () -> Void = {},
+        footnote: String? = nil,
         destructiveTitle: String? = nil,
         onDestructive: @escaping () -> Void = {},
         width: CGFloat = FormSheetMetrics.width,
@@ -181,6 +190,7 @@ public extension FormSheet where Below == EmptyView {
             cancelTitle: cancelTitle,
             secondaryTitle: secondaryTitle,
             onSecondary: onSecondary,
+            footnote: footnote,
             destructiveTitle: destructiveTitle,
             onDestructive: onDestructive,
             width: width,

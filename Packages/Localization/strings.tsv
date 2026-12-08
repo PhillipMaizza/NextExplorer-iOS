@@ -255,6 +255,7 @@ uploads.reviewChooseFolder	Choose a folder
 uploads.reviewUploadButton	Upload
 uploads.reviewPreparing	Preparing %lld…
 uploads.reviewAddMore	Add more files
+uploads.reviewTotal	Total %@
 uploads.reviewPreviewFile	Preview %@
 uploads.reviewInsecureNetworkNotice	Connected over http. If this server is only on your home network, uploads won't work while you're away from it.
 uploads.stagingFailed	Couldn't add those files. Try again.
