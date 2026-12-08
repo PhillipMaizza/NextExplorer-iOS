@@ -113,7 +113,7 @@ public extension DestinationPickerFeature {
         }
 
         public var canCreateFolder: Bool {
-            purpose != .replaceFile && !directoryPath.isEmpty && !showsSearchResults
+            !purpose.isPickingFile && !directoryPath.isEmpty && !showsSearchResults
                 && (currentAccess?.canCreateFolder ?? false)
         }
 

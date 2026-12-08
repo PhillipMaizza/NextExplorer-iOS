@@ -26,11 +26,7 @@ struct DestinationPickerSheet: View {
     }
 
     private var headerTitle: String {
-        switch store.purpose {
-        case .move where showsItems: L10n.Browse.destinationPickerMoveItems(store.items.count)
-        case .copy where showsItems: L10n.Browse.destinationPickerCopyItems(store.items.count)
-        default: title
-        }
+        store.purpose.headerTitle(itemCount: showsItems ? store.items.count : 0, fallback: title)
     }
 
     var body: some View {
@@ -38,7 +34,7 @@ struct DestinationPickerSheet: View {
             header
             Hairline()
             HStack(spacing: .zero) {
-                if store.purpose != .replaceFile {
+                if !store.purpose.isPickingFile {
                     PickerSidebar(
                         recents: store.sidebarRecents,
                         locations: store.locations,
@@ -144,7 +140,7 @@ struct DestinationPickerSheet: View {
             onCancel: { store.send(.cancelTapped) },
             onConfirm: { store.send(.confirmTapped) }
         ) {
-            if store.purpose != .replaceFile {
+            if !store.purpose.isPickingFile {
                 Button { store.send(.newFolderTapped) } label: {
                     Label { Text(L10n.Browse.newFolderTitle) } icon: {
                         IconKit.newFolder.iconFrame(ActionMenuMetrics.iconSize)
@@ -176,7 +172,7 @@ struct DestinationPickerSheet: View {
         if let refusalMessage = store.refusalMessage {
             return Text(refusalMessage)
         }
-        guard store.purpose != .replaceFile, store.phase == .loaded else { return nil }
+        guard !store.purpose.isPickingFile, store.phase == .loaded else { return nil }
         guard !store.transferDestination.isEmpty else {
             return Text(L10n.Browse.destinationPickerChooseFolder)
         }

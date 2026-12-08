@@ -29,7 +29,7 @@ extension DestinationPickerFeature {
     }
 
     func loadLocations(_ state: State) -> Effect<Action> {
-        guard state.purpose != .replaceFile else { return .none }
+        guard !state.purpose.isPickingFile else { return .none }
         let serverURL = state.serverURL
         let filesClient = filesClient
         return .run { send in
@@ -48,7 +48,7 @@ extension DestinationPickerFeature {
     }
 
     static func choices(from items: [FileItem], for state: State) -> [FileItem] {
-        guard state.purpose == .replaceFile else {
+        guard state.purpose.isPickingFile else {
             return items.filter(\.isDirectory).sorted(by: byName)
         }
         let source = state.items.first?.id

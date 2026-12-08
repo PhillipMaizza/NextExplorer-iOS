@@ -12,6 +12,14 @@ extension DestinationPickerFeature.Purpose {
         }
     }
 
+    func headerTitle(itemCount: Int, fallback: String) -> String {
+        switch self {
+        case .move where itemCount > 0: L10n.Browse.destinationPickerMoveItems(itemCount)
+        case .copy where itemCount > 0: L10n.Browse.destinationPickerCopyItems(itemCount)
+        case .move, .copy, .upload, .restore, .replaceFile, .launchFolder: fallback
+        }
+    }
+
     var confirmTitle: String {
         switch self {
         case .upload: L10n.Uploads.destinationConfirm

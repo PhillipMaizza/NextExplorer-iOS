@@ -15,7 +15,13 @@ public struct DestinationPickerFeature {
         static let searchLimit = 50
     }
 
-    public enum Purpose: Equatable, Sendable { case move, copy, upload, restore, replaceFile, launchFolder }
+    public enum Purpose: Equatable, Sendable {
+        case move, copy, upload, restore, replaceFile, launchFolder
+
+        var isPickingFile: Bool {
+            self == .replaceFile
+        }
+    }
 
     public enum Action: Equatable, Sendable {
         case onAppear
@@ -75,7 +81,7 @@ public struct DestinationPickerFeature {
                 state.currentAccess = result.access
                 state.shareName = result.shareInfo?.name
                 state.folders = IdentifiedArray(uniqueElements: Self.choices(from: result.items, for: state))
-                state.files = state.purpose == .replaceFile || state.purpose == .launchFolder || state.directoryPath
+                state.files = state.purpose.isPickingFile || state.purpose == .launchFolder || state.directoryPath
                     .isEmpty
                     ? []
                     : result.items.filter { !$0.isDirectory }.sorted(by: Self.byName)
@@ -85,7 +91,7 @@ public struct DestinationPickerFeature {
                 return .none
 
             case .personalSpaceAvailable:
-                guard state.phase == .loaded, state.directoryPath.isEmpty, state.purpose != .replaceFile,
+                guard state.phase == .loaded, state.directoryPath.isEmpty, !state.purpose.isPickingFile,
                       state.folders[id: PersonalSpace.rootPath] == nil else { return .none }
                 state.folders.insert(Self.personalSpaceFolder, at: 0)
                 return .none
@@ -111,10 +117,10 @@ public struct DestinationPickerFeature {
 
             case let .searchResultsResponse(.success(results), _):
                 state.searchPhase = .loaded
-                let source = state.purpose == .replaceFile ? state.items.first?.id : nil
+                let source = state.purpose.isPickingFile ? state.items.first?.id : nil
                 state.searchResults = IdentifiedArray(
                     uniqueElements: results
-                        .filter { ($0.isDirectory || state.purpose == .replaceFile) && $0.id != source }
+                        .filter { ($0.isDirectory || state.purpose.isPickingFile) && $0.id != source }
                         .sorted(by: Self.byName)
                 )
                 return .none
