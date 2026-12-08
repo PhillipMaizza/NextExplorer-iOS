@@ -10,24 +10,26 @@ final class CancellableLoad: @unchecked Sendable {
         static let percentSteps = 100.0
     }
 
+    private enum Phase {
+        case active, finished, cancelled
+    }
+
     private let lock = NSLock()
     private var continuation: CheckedContinuation<UploadBatch.StagedFile, any Error>?
     private var progress: Progress?
     private var observation: NSKeyValueObservation?
-    private var isCancelled = false
-    private var isFinished = false
+    private var phase = Phase.active
     private var lastStep = Constants.noStep
 
     /// Whether the result is still wanted (not finished, not cancelled).
     var isActive: Bool {
-        lock.withLock { !isFinished && !isCancelled }
+        lock.withLock { phase == .active }
     }
 
     /// `false` when the task was already cancelled: the continuation was resumed and nothing may start.
     func install(_ continuation: CheckedContinuation<UploadBatch.StagedFile, any Error>) -> Bool {
         let alreadyCancelled = lock.withLock {
-            if isCancelled {
-                isFinished = true
+            if phase == .cancelled {
                 return true
             }
             self.continuation = continuation
@@ -43,7 +45,7 @@ final class CancellableLoad: @unchecked Sendable {
         guard let progress else { return }
         let shouldCancel = lock.withLock {
             self.progress = progress
-            return isCancelled
+            return phase == .cancelled
         }
         if shouldCancel {
             progress.cancel()
@@ -69,7 +71,9 @@ final class CancellableLoad: @unchecked Sendable {
 
     func finish(_ result: Result<UploadBatch.StagedFile, any Error>) {
         let taken: CheckedContinuation<UploadBatch.StagedFile, any Error>? = lock.withLock {
-            isFinished = true
+            if phase == .active {
+                phase = .finished
+            }
             observation = nil
             defer { continuation = nil }
             return continuation
@@ -80,8 +84,7 @@ final class CancellableLoad: @unchecked Sendable {
     func cancel() {
         let (taken, activeProgress): (CheckedContinuation<UploadBatch.StagedFile, any Error>?, Progress?) = lock
             .withLock {
-                isCancelled = true
-                isFinished = true
+                phase = .cancelled
                 observation = nil
                 defer { continuation = nil }
                 return (continuation, progress)

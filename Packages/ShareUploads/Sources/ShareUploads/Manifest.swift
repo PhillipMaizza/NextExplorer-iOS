@@ -1,4 +1,5 @@
 import Foundation
+import Localization
 import NetworkClient
 
 /// Why an upload did not go through, as far as the user can act on it.
@@ -33,6 +34,17 @@ public enum UploadFailureCause: String, Codable, CaseIterable, Sendable {
             return .network
         }
         return .other
+    }
+
+    func text(count: Int) -> String {
+        switch self {
+        case .unauthorized: L10n.ShareUpload.failureUnauthorized(count)
+        case .forbidden: L10n.ShareUpload.failureForbidden(count)
+        case .serverFull: L10n.ShareUpload.failureServerFull(count)
+        case .tooLarge: L10n.ShareUpload.failureTooLarge(count)
+        case .network: L10n.ShareUpload.failureNetwork(count)
+        case .other: L10n.ShareUpload.failureOther(count)
+        }
     }
 }
 

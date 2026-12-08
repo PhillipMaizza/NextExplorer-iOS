@@ -68,7 +68,7 @@ extension UploadNotification {
     private static func failureBody(_ failures: [FailedUpload]) -> String {
         var lines: [String] = UploadFailureCause.allCases.compactMap { cause in
             let count = failures.filter { $0.cause == cause }.count
-            return count == 0 ? nil : causeText(cause, count: count)
+            return count == 0 ? nil : cause.text(count: count)
         }
         lines.append(namesLine(failures.map(\.name)))
         return lines.joined(separator: "\n")
@@ -83,17 +83,6 @@ extension UploadNotification {
         let formatter = ListFormatter()
         formatter.locale = LocalizationOverride.locale
         return formatter.string(from: items) ?? items.joined()
-    }
-
-    static func causeText(_ cause: UploadFailureCause, count: Int) -> String {
-        switch cause {
-        case .unauthorized: L10n.ShareUpload.failureUnauthorized(count)
-        case .forbidden: L10n.ShareUpload.failureForbidden(count)
-        case .serverFull: L10n.ShareUpload.failureServerFull(count)
-        case .tooLarge: L10n.ShareUpload.failureTooLarge(count)
-        case .network: L10n.ShareUpload.failureNetwork(count)
-        case .other: L10n.ShareUpload.failureOther(count)
-        }
     }
 }
 
@@ -197,10 +186,7 @@ struct UploadNotifier: Sendable {
     ) {
         let content = UNMutableNotificationContent()
         content.title = L10n.ShareUpload.retryFailedTitle
-        switch reason {
-        case .nothingToSend: content.body = L10n.ShareUpload.retryFailedBody
-        case .needsSignIn: content.body = L10n.ShareUpload.retrySignInBody
-        }
+        content.body = reason.body
         center.add(UNNotificationRequest(
             identifier: UploadNotificationIdentifier.retryFailureNotification, content: content, trigger: nil
         ))
@@ -259,5 +245,14 @@ public enum UploadNotifications {
         UploadNotificationHandler.retain(handler)
         UNUserNotificationCenter.current().delegate = handler
         UploadNotifier.registerCategories()
+    }
+}
+
+extension UploadNotifications.RetryFailure {
+    var body: String {
+        switch self {
+        case .nothingToSend: L10n.ShareUpload.retryFailedBody
+        case .needsSignIn: L10n.ShareUpload.retrySignInBody
+        }
     }
 }
