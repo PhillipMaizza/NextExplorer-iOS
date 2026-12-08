@@ -92,7 +92,7 @@ public struct UploadsFeature {
                 // still "uploading" long past any real transfer, which means it wedged.
                 let cutoff = date.now.addingTimeInterval(-Constants.wedgedUploadAge)
                 let stalled = state.jobs.filter { job in
-                    (job.status.isFailed && job.isTransportFailure)
+                    job.status.isInterrupted
                         || (job.status == .uploading && (job.startedAt ?? date.now) < cutoff)
                 }
                 guard !stalled.isEmpty else { return sweep }
@@ -104,11 +104,15 @@ public struct UploadsFeature {
                     guard job.autoRetryCount < Constants.maxAutoRetries, uploadStaging.sourceExists(job.fileURL) else {
                         // A failed job keeps the error it really failed with; only a wedged upload, which
                         // never produced one, gets the generic message.
-                        if !job.status.isFailed {
+                        switch job.status {
+                        case let .interrupted(message):
+                            state.jobs[id: job.id]?.status = .failed(message)
+                        case .failed:
+                            break
+                        case .queued, .uploading, .completed:
                             state.jobs[id: job.id]?.status = .failed(L10n.Uploads.failedGeneric)
                             hasNewlyFailed = true
                         }
-                        state.jobs[id: job.id]?.isTransportFailure = false
                         continue
                     }
                     state.jobs[id: job.id]?.status = .queued
@@ -154,8 +158,10 @@ public struct UploadsFeature {
                     state.jobs[id: id]?.progress = 1
                     discardEffect = discard([job.fileURL])
                 case let .failure(error):
-                    state.jobs[id: id]?.status = .failed(Self.message(for: error))
-                    state.jobs[id: id]?.isTransportFailure = Self.isTransportFailure(error)
+                    let message = Self.message(for: error)
+                    state.jobs[id: id]?.status = Self.isTransportFailure(error)
+                        ? .interrupted(message)
+                        : .failed(message)
                 }
 
                 if state.jobs.contains(where: { $0.status == .queued }) {
@@ -193,7 +199,7 @@ public struct UploadsFeature {
                 return .merge(cancels + [discard(stagedURLs), finished])
 
             case let .retryTapped(id):
-                guard case .failed = state.jobs[id: id]?.status else { return .none }
+                guard state.jobs[id: id]?.status.isFailed == true else { return .none }
                 state.jobs[id: id]?.status = .queued
                 state.jobs[id: id]?.progress = 0
                 state.jobs[id: id]?.autoRetryCount = 0

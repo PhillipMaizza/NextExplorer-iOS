@@ -7,7 +7,7 @@ extension UploadsFeature.UploadJob.Status {
         case .queued: .waiting
         case .uploading: .running(progress: progress, detail: timeLeft)
         case .completed: .done(Self.destinationLabel(destination))
-        case let .failed(message): .failed(message)
+        case let .failed(message), let .interrupted(message): .failed(message)
         }
     }
 

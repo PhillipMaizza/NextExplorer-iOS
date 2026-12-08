@@ -108,7 +108,7 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
     @Test
     func manualRetryResetsTheAutomaticRetryCounter() async {
         let store = makeStore(
-            state([job(TestFile.aText, 0, .failed(TestFailure.offline), isTransportFailure: true, autoRetryCount: 3)]),
+            state([job(TestFile.aText, 0, .interrupted(TestFailure.offline), autoRetryCount: 3)]),
             upload: { _, _ in
                 try await suspendUntilCancelled()
                 throw CancellationError()
@@ -219,7 +219,7 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
     func appResumedRequeuesFailedJobsAndLeavesActiveUploadsAlone() async {
         let store = makeStore(state([
             job(TestFile.aText, 0, .uploading),
-            job(TestFile.bText, 1, .failed("connection lost"), isTransportFailure: true),
+            job(TestFile.bText, 1, .interrupted("connection lost")),
             job(TestFile.cText, 2, .completed),
             job("d.txt", 3, .queued),
         ]))
@@ -270,11 +270,11 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
     @Test
     func appResumedDoesNotRequeueAJobWhoseSourceWasDeleted() async {
         let store = makeStore(
-            state([job("gone.txt", 0, .failed(TestFailure.offline), isTransportFailure: true)]),
+            state([job("gone.txt", 0, .interrupted(TestFailure.offline))]),
             isSourcePresent: false
         )
 
-        await store.send(.appResumed) { $0.jobs[id: UUID(0)]?.isTransportFailure = false }
+        await store.send(.appResumed) { markFailed(&$0, 0, TestFailure.offline) }
         await store.finish()
         #expect(store.state.jobs[id: UUID(0)]?.status == .failed(TestFailure.offline))
         #expect(uploadCalls.value.isEmpty)
@@ -329,10 +329,10 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
     @Test
     func aFailedJobAtTheRetryCapKeepsItsRealError() async {
         let store = makeStore(state([
-            job(TestFile.aText, 0, .failed("Quota exceeded"), isTransportFailure: true, autoRetryCount: 3),
+            job(TestFile.aText, 0, .interrupted("Quota exceeded"), autoRetryCount: 3),
         ]))
 
-        await store.send(.appResumed) { $0.jobs[id: UUID(0)]?.isTransportFailure = false }
+        await store.send(.appResumed) { markFailed(&$0, 0, "Quota exceeded") }
         await store.finish()
         #expect(store.state.jobs[id: UUID(0)]?.status == .failed("Quota exceeded"))
     }

@@ -7,17 +7,24 @@ import Localization
 public extension UploadsFeature {
     struct UploadJob: Equatable, Sendable, Identifiable {
         public enum Status: Equatable, Sendable {
-            case queued, uploading, completed, failed(String)
+            case queued, uploading, completed, failed(String), interrupted(String)
 
             var isTerminal: Bool {
                 switch self {
-                case .completed, .failed: true
+                case .completed, .failed, .interrupted: true
                 case .queued, .uploading: false
                 }
             }
 
             var isFailed: Bool {
-                if case .failed = self {
+                switch self {
+                case .failed, .interrupted: true
+                case .queued, .uploading, .completed: false
+                }
+            }
+
+            var isInterrupted: Bool {
+                if case .interrupted = self {
                     true
                 } else {
                     false
@@ -34,7 +41,6 @@ public extension UploadsFeature {
         public var startedAt: Date?
         public var fractionPerSecond: Double?
         public var size: Int64?
-        public var isTransportFailure = false
         public var autoRetryCount = 0
 
         var estimatedSecondsRemaining: Double? {

@@ -50,13 +50,13 @@ extension UploadsTestSupport {
 
     nonisolated func job(
         _ name: String, _ id: Int, _ status: Job.Status,
-        destination: String = TestFolder.inbox, isTransportFailure: Bool = false, autoRetryCount: Int = 0,
+        destination: String = TestFolder.inbox, autoRetryCount: Int = 0,
         startedAt: Date? = nil
     ) -> Job {
         Job(
             id: UUID(id), fileURL: URL(fileURLWithPath: "/staging/\(name)"), fileName: name,
             destination: destination, progress: status == .completed ? 1 : 0, status: status,
-            startedAt: startedAt, isTransportFailure: isTransportFailure, autoRetryCount: autoRetryCount
+            startedAt: startedAt, autoRetryCount: autoRetryCount
         )
     }
 
@@ -116,7 +116,6 @@ extension UploadsTestSupport {
     }
 
     func markFailed(_ state: inout State, _ id: Int, _ message: String, isTransportFailure: Bool = false) {
-        state.jobs[id: UUID(id)]?.status = .failed(message)
-        state.jobs[id: UUID(id)]?.isTransportFailure = isTransportFailure
+        state.jobs[id: UUID(id)]?.status = isTransportFailure ? .interrupted(message) : .failed(message)
     }
 }
