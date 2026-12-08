@@ -35,10 +35,15 @@ enum SystemShareSource {
 struct SystemShareButton: View {
     let source: SystemShareSource
 
-    @State private var model = SystemShareModel()
+    @State private var model: SystemShareModel
     #if os(macOS)
         @State private var anchor = MacViewAnchor()
     #endif
+
+    init(source: SystemShareSource, phase: SystemSharePhase = .idle) {
+        self.source = source
+        _model = State(initialValue: SystemShareModel(phase: phase))
+    }
 
     private var canShareFile: Bool {
         if case .unavailable = source {

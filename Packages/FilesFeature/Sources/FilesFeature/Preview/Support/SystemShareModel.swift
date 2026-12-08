@@ -17,7 +17,11 @@ enum SystemSharePhase: CaseIterable {
 final class SystemShareModel {
     /// The file to hand to the share sheet; set once it is on disk.
     var shareURL: IdentifiedURL?
-    private(set) var phase = SystemSharePhase.idle
+    private(set) var phase: SystemSharePhase
+
+    init(phase: SystemSharePhase = .idle) {
+        self.phase = phase
+    }
 
     var isPreparing: Bool {
         phase == .preparing
