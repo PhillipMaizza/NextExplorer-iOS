@@ -78,7 +78,7 @@
         private var searchField: some View {
             HStack(spacing: .space12) {
                 if store.phase == .loading {
-                    ProgressView().controlSize(.small)
+                    DSSpinner()
                         .frame(width: .iconMedium, height: .iconMedium)
                 } else {
                     IconKit.macToolbarSearch

@@ -244,6 +244,8 @@ uploads.cameraDeniedTitle	Camera access needed
 uploads.cameraDeniedMessage	Allow camera access in Settings to take a photo or video.
 uploads.destinationTitle	Upload To
 uploads.destinationConfirm	Upload Here
+uploads.reviewPickFolderHint	Pick a folder to upload these files into.
+uploads.destinationRootNotice	Files can't be uploaded to the root folder. Open a folder to upload into.
 uploads.reviewTitleOne	Upload 1 file
 uploads.reviewTitleMany	Upload %lld files
 uploads.reviewSectionFiles	Files

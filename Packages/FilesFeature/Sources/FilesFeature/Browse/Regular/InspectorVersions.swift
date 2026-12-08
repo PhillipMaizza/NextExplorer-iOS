@@ -77,6 +77,7 @@ struct InspectorVersionsSection: View {
                 guard !Task.isCancelled else { return }
                 withAnimation(DSMotion.fadeOut) { ringedID = nil }
             }
+            .padding(.bottom, .space16)
     }
 
     private var section: some View {

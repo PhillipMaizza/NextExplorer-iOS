@@ -21,7 +21,7 @@ struct ClientCertificateSummaryLines: View {
                 if let expiresAt = summary.expiresAt {
                     let formatted = expiresAt.formatted(date: .abbreviated, time: .omitted)
                     if summary.isExpired(now: now) {
-                        DSNote(L10n.ClientCertificate.expired(formatted), kind: .error)
+                        DSNote(L10n.ClientCertificate.expired(formatted), kind: .error, surface: .plain)
                     } else {
                         Text(L10n.ClientCertificate.expires(formatted))
                             .type(.body3(.regular), style: .secondary)

@@ -26,7 +26,7 @@
                         MacGuideButton(title: L10n.Menu.enclosingFolder, icon: IconKit.macToolbarUp) {
                             enclosingFolder()
                         }
-                        .buttonStyle(.macDS(.secondary))
+                        .buttonStyle(.macDS(.outline))
                     }
                 }
                 .padding(.top, .space8)
@@ -52,7 +52,7 @@
                     }
                     if let previousFolder {
                         MacGuideButton(title: L10n.EmptyGuide.goBack, icon: IconKit.macToolbarBack) { previousFolder() }
-                            .buttonStyle(.macDS(.secondary))
+                            .buttonStyle(.macDS(.outline))
                     }
                 }
                 .padding(.top, .space8)

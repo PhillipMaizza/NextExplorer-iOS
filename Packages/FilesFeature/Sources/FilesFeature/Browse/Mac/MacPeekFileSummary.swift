@@ -6,7 +6,6 @@
 
     private enum Metrics {
         static let pictureSize: CGFloat = 160
-        static let noticeIconSize: CGFloat = .size16
     }
 
     @MainActor
@@ -38,17 +37,7 @@
                     .type(.body3(.regular), style: .secondary)
                     .monospacedDigit()
                 if let notice = message {
-                    Label {
-                        Text(notice)
-                    } icon: {
-                        IconKit.warning
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: Metrics.noticeIconSize, height: Metrics.noticeIconSize)
-                            .foregroundStyle(Color.negative)
-                    }
-                    .type(.body3(.regular), style: .secondary)
-                    .multilineTextAlignment(.center)
+                    DSNote(notice, kind: .error, surface: .plain, alignment: .center)
                 }
                 actions
                     .padding(.top, .space8)
@@ -58,7 +47,7 @@
         }
 
         private var actions: some View {
-            HStack(spacing: .space12) {
+            HStack(alignment: .top, spacing: .space12) {
                 if let onRetry {
                     Button(L10n.Common.retry, action: onRetry)
                         .buttonStyle(.macDS(.outline))

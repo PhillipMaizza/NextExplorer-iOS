@@ -100,10 +100,7 @@ struct PinnedTitleSearchHeader<Accessory: View>: View {
         .background(Color.macCard)
         .overlay(alignment: .bottom) {
             if isSearchPending {
-                ProgressView()
-                    .progressViewStyle(.linear)
-                    .controlSize(.small)
-                    .tint(Color.accent)
+                RegularProgressBar(value: nil)
                     .accessibilityLabel(L10n.Common.loading)
                     .allowsHitTesting(false)
             }

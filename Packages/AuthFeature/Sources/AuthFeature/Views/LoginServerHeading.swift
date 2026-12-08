@@ -7,19 +7,15 @@ import SwiftUI
 
 private enum Constants {
     static let logoSize: CGFloat = .size56
-    static let changeHeight: CGFloat = .size32
     #if os(macOS)
         static var nameType: Typography.TextType {
             .headline2
         }
-
-        static let changeHitPadding: CGFloat = .zero
     #else
         static var nameType: Typography.TextType {
             .headline3
         }
 
-        static let changeHitPadding: CGFloat = .space8
     #endif
 }
 
@@ -64,22 +60,12 @@ struct LoginServerHeading: View {
     }
 
     private var changeButton: some View {
-        Button(action: onChange) {
-            Text(L10n.Common.change)
-                .type(.body3(.semibold))
-                .foregroundStyle(Color.primaryDS)
-                .padding(.horizontal, .space12)
-                .frame(minHeight: Constants.changeHeight)
-                .background(Capsule().fill(Color.macCard))
-                .padding(Constants.changeHitPadding)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(DSPressableButtonStyle())
-        .padding(.space12 - Constants.changeHitPadding)
-        .accessibilityLabel(L10n.Common.change)
-        .accessibilityValue(host)
-        .accessibilityIdentifier(AccessibilityIdentifiers.Login.backButton)
-        .keyboardShortcut(.cancelAction)
+        Button(L10n.Common.change, action: onChange)
+            .buttonStyle(.macDS(.outline, size: .small))
+            .padding(.space12)
+            .accessibilityValue(host)
+            .accessibilityIdentifier(AccessibilityIdentifiers.Login.backButton)
+            .keyboardShortcut(.cancelAction)
     }
 }
 

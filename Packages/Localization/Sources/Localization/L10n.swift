@@ -1514,6 +1514,7 @@ public enum L10n {
         public static var complete: String { tr("uploads.complete") }  // "Upload complete"
         public static func completeMany(_ a0: CVarArg) -> String { tr("uploads.completeMany", a0) }
         public static var destinationConfirm: String { tr("uploads.destinationConfirm") }  // "Upload Here"
+        public static var destinationRootNotice: String { tr("uploads.destinationRootNotice") }
         public static var destinationTitle: String { tr("uploads.destinationTitle") }  // "Upload To"
         public static var discardConfirm: String { tr("uploads.discardConfirm") }  // "Discard"
         public static var discardMessage: String { tr("uploads.discardMessage") }  // "The files you added won't be uploaded."
@@ -1527,6 +1528,7 @@ public enum L10n {
         public static var reviewAddMore: String { tr("uploads.reviewAddMore") }  // "Add more files"
         public static var reviewChooseFolder: String { tr("uploads.reviewChooseFolder") }  // "Choose a folder"
         public static var reviewInsecureNetworkNotice: String { tr("uploads.reviewInsecureNetworkNotice") }
+        public static var reviewPickFolderHint: String { tr("uploads.reviewPickFolderHint") }  // "Pick a folder to upload these files into."
         public static func reviewPreparing(_ a0: CVarArg) -> String { tr("uploads.reviewPreparing", a0) }
         public static func reviewPreviewFile(_ a0: CVarArg) -> String { tr("uploads.reviewPreviewFile", a0) }
         public static var reviewSectionFiles: String { tr("uploads.reviewSectionFiles") }  // "Files"

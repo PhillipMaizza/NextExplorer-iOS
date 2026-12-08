@@ -2,6 +2,7 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
+    import FolderPickerFeature
     import Localization
     import SwiftUI
 
@@ -19,9 +20,14 @@
         let isServerConnectionInsecure: Bool
         let onAddFiles: () -> Void
 
+        private var filesStack: AnyView? {
+            store.files.isEmpty ? nil : AnyView(PickerItemStack(items: store.files.map(\.pickerItem)))
+        }
+
         var body: some View {
             FormSheet(
                 title: title,
+                titleAccessory: filesStack,
                 confirmTitle: L10n.Uploads.reviewUploadButton,
                 isConfirmEnabled: store.canUpload,
                 errorMessage: store.isShowingStagingFailure ? L10n.Uploads.stagingFailed : nil,
@@ -33,6 +39,10 @@
                         path: store.hasDestination ? PersonalSpace.trail(store.destination) : nil,
                         placeholder: L10n.Uploads.reviewChooseFolder
                     ) { store.send(.pathTapped) }
+                    if !store.hasDestination {
+                        DSNote(L10n.Uploads.reviewPickFolderHint, kind: .info)
+                            .macDialogReveal()
+                    }
                 }
                 FormSheetRow(L10n.Uploads.reviewSectionSize) {
                     Text(FileSizeFormat.string(store.totalSize)).monospacedDigit()

@@ -28,7 +28,7 @@ enum BrowseDropRouter {
                 actions.append(.itemsDroppedFromOtherWindow(plan.foreignItems, destination: directoryPath))
             }
             if canUpload, !plan.fileURLs.isEmpty {
-                actions.append(.beginUpload(.documents(plan.fileURLs)))
+                actions.append(.filesDropped(plan.fileURLs))
             }
         }
         return actions
@@ -38,7 +38,7 @@ enum BrowseDropRouter {
     static func fileURLs(in actions: [BrowseFeature.Action]) -> [URL] {
         actions.flatMap { action -> [URL] in
             switch action {
-            case let .filesDroppedOnFolder(urls, _), let .beginUpload(.documents(urls)):
+            case let .filesDroppedOnFolder(urls, _), let .filesDropped(urls):
                 urls
             default:
                 []

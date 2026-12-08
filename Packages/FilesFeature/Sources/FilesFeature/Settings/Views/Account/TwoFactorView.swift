@@ -30,7 +30,7 @@ struct TwoFactorView: View {
             VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
                 switch store.phase {
                 case .loading:
-                    ProgressView().frame(maxWidth: .infinity)
+                    DSSpinner().frame(maxWidth: .infinity)
                 case let .failed(message):
                     DSNote(message, kind: .error)
                     RetryLinkButton { store.send(.retryTapped) }
@@ -224,7 +224,7 @@ struct QRCodeView: View {
                     .resizable()
                     .scaledToFit()
             } else {
-                ProgressView()
+                DSSpinner()
             }
         }
         .frame(width: size, height: size)

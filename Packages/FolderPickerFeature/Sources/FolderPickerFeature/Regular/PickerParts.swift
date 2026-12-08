@@ -24,7 +24,7 @@ public enum PickerMetrics {
         static let sidebarWidth: CGFloat = 190
         static let searchWidth: CGFloat = 200
         static let barHeight: CGFloat = .size40
-        public static let rowHeight: CGFloat = .size32
+        public static let rowHeight: CGFloat = .size40
     #else
         static let width: CGFloat = 860
         public static let bodyHeight: CGFloat? = nil
@@ -39,7 +39,7 @@ public enum PickerMetrics {
         static let barHeight: CGFloat = .size48
         public static let rowHeight: CGFloat = .size44
     #endif
-    public static let tileSize: CGFloat = 22
+    public static let tileSize: CGFloat = 28
     static let stackTile: CGFloat = .size32
     static let stackStep: CGFloat = .size16
     static let stackHeight: CGFloat = .size44
@@ -49,7 +49,7 @@ public enum PickerMetrics {
 
 private typealias Metrics = PickerMetrics
 
-struct PickerItemStack: View {
+public struct PickerItemStack: View {
     let items: [FileItem]
     @Environment(\.pickerItemTile) private var tile
 
@@ -57,7 +57,11 @@ struct PickerItemStack: View {
         Array(items.prefix(3))
     }
 
-    var body: some View {
+    public init(items: [FileItem]) {
+        self.items = items
+    }
+
+    public var body: some View {
         ZStack(alignment: .leading) {
             ForEach(Array(shown.enumerated()), id: \.element.id) { index, item in
                 let shape = RoundedRectangle(cornerRadius: Metrics.stackTile * .tileCornerRatio, style: .continuous)

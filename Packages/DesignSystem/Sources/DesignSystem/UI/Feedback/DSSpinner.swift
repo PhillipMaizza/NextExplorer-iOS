@@ -13,7 +13,7 @@ private enum Constants {
 
 /// The app's indeterminate activity indicator: a three quarter (270°) circular arc with rounded
 /// caps that spins continuously. Replaces the default `ProgressView()` everywhere an indeterminate
-/// spinner is shown. Determinate progress (`ProgressView(value:)`) keeps its own bar.
+/// spinner is shown, on the Mac too. Determinate progress (`ProgressView(value:)`) keeps its own bar.
 ///
 /// `color` defaults to `accent`; pass a contrasting color inside filled buttons (white on the
 /// primary accent fill, black on inverted). Sizes map to the three `controlSize` footprints used
@@ -48,18 +48,6 @@ public struct DSSpinner: View {
     }
 
     public var body: some View {
-        #if os(macOS)
-            // The Mac uses its own spinner one control size down: AppKit's regular spinner is
-            // 32pt, far bigger than the iOS ring it stands in for.
-            ProgressView()
-                .controlSize(size.macControlSize)
-                .accessibilityLabel(accessibilityLabel)
-        #else
-            ringSpinner
-        #endif
-    }
-
-    private var ringSpinner: some View {
         ZStack {
             Circle()
                 .stroke(color.opacity(Constants.trackOpacity), lineWidth: lineWidth)
@@ -96,16 +84,6 @@ extension DSSpinner.Size {
         case .large: Constants.largeLineWidth
         }
     }
-
-    #if os(macOS)
-        var macControlSize: ControlSize {
-            switch self {
-            case .small: .mini
-            case .regular: .small
-            case .large: .regular
-            }
-        }
-    #endif
 }
 
 #Preview("Sizes") {

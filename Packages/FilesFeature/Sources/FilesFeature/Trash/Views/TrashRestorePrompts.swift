@@ -19,7 +19,6 @@ struct TrashRestorePrompts: ViewModifier {
             .sheet(item: $store.scope(state: \.destinationPicker, action: \.destinationPicker)) { pickerStore in
                 DestinationPickerView(store: pickerStore)
             }
-            .safeAreaInset(edge: .bottom, spacing: 0) { folderProgressBar }
             .dsToast(progressBinding)
             .dsToast($toast)
             .onChange(of: store.notice) { _, notice in show(notice) }
@@ -57,27 +56,8 @@ struct TrashRestorePrompts: ViewModifier {
         )
     }
 
-    /// Read only: the restore clears it when it ends. A quick restore in place only says it runs.
     private var progressBinding: Binding<DSToastMessage?> {
-        Binding(get: { store.phase.progressToast }, set: { _ in })
-    }
-
-    /// A restore into a folder copies and can take a while: the transfer bar with how far it is and Cancel.
-    @ViewBuilder
-    private var folderProgressBar: some View {
-        if case let .toFolder(progress) = store.phase {
-            TransferProgressBar(
-                icon: IconKit.restoreTo,
-                title: L10n.Trash.restoring,
-                progress: progress,
-                cancelLabel: L10n.Common.cancel,
-                onTap: {},
-                onCancelAll: { store.send(.cancelTapped) }
-            )
-            .padding(.horizontal, .space16)
-            .padding(.bottom, .space16)
-            .transition(.move(edge: .bottom).combined(with: .opacity))
-        }
+        Binding(get: { store.phase.progressToast { store.send(.cancelTapped) } }, set: { _ in })
     }
 }
 

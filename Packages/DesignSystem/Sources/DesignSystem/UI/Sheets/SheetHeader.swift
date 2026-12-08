@@ -21,6 +21,7 @@ public struct DSSheetHeader: View {
     private let closeAccessibilityLabel: String
     private let onClose: () -> Void
     private let back: Back?
+    private let leading: AnyView?
 
     public struct Back {
         let accessibilityLabel: String
@@ -38,9 +39,11 @@ public struct DSSheetHeader: View {
         tint: Color = .accent,
         closeAccessibilityLabel: String = "Close",
         back: Back? = nil,
+        leading: AnyView? = nil,
         onClose: @escaping () -> Void
     ) {
         self.back = back
+        self.leading = leading
         self.icon = icon
         self.title = title
         self.tint = tint
@@ -53,6 +56,8 @@ public struct DSSheetHeader: View {
             HStack(spacing: .space8) {
                 if let back {
                     circleButton(IconKit.back, label: back.accessibilityLabel, action: back.action)
+                } else if let leading {
+                    leading
                 } else {
                     icon
                         .resizable()

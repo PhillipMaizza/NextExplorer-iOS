@@ -43,6 +43,7 @@ public struct FormSheet<Content: View, Below: View>: View {
     let title: String
     /// Explanatory text under the title, across the full width of the sheet.
     var message: String?
+    var titleAccessory: AnyView?
     let confirmTitle: String
     var isConfirmEnabled = true
     var phase = FormSheetPhase.editing
@@ -64,6 +65,7 @@ public struct FormSheet<Content: View, Below: View>: View {
     public init(
         title: String,
         message: String? = nil,
+        titleAccessory: AnyView? = nil,
         confirmTitle: String,
         isConfirmEnabled: Bool = true,
         phase: FormSheetPhase = .editing,
@@ -82,6 +84,7 @@ public struct FormSheet<Content: View, Below: View>: View {
     ) {
         self.title = title
         self.message = message
+        self.titleAccessory = titleAccessory
         self.confirmTitle = confirmTitle
         self.isConfirmEnabled = isConfirmEnabled
         self.phase = phase
@@ -110,6 +113,9 @@ public struct FormSheet<Content: View, Below: View>: View {
                         .background(Circle().fill(Color.positive))
                         .macDialogPop()
                         .accessibilityHidden(true)
+                }
+                if let titleAccessory {
+                    titleAccessory
                 }
                 DialogHeading(title: title, message: message)
             }
@@ -193,6 +199,7 @@ public struct DSFieldError: View {
     public var body: some View {
         if let message {
             DSNote(message, kind: .error)
+                .padding(.top, .space8)
                 .contentTransition(.opacity)
                 .animation(DSMotion.stateFade, value: message)
                 .macDialogReveal()
@@ -262,10 +269,6 @@ public struct DialogButtons<Leading: View>: View {
         HStack(spacing: .space8) {
             leading()
             Spacer()
-            if isWorking {
-                RegularSpinner()
-                    .macDialogPop()
-            }
             if let secondaryTitle {
                 Button(secondaryTitle, action: onSecondary)
                     .buttonStyle(.macDS(.outline, size: Metrics.buttonSize))
@@ -276,11 +279,20 @@ public struct DialogButtons<Leading: View>: View {
                     .keyboardShortcut(.cancelAction)
             }
             if let confirmTitle {
-                Button(confirmTitle, action: onConfirm)
-                    .buttonStyle(.macDS(.primary, size: Metrics.buttonSize))
-                    .keyboardShortcut(.defaultAction)
-                    .disabled(!isConfirmEnabled || isWorking)
-                    .accessibilityIdentifier(confirmIdentifier)
+                Button(action: onConfirm) {
+                    // The spinner takes the label's place, black like the label on the amber fill.
+                    Text(confirmTitle)
+                        .opacity(isWorking ? 0 : 1)
+                        .overlay {
+                            if isWorking {
+                                DSSpinner(size: .small, color: .black)
+                            }
+                        }
+                }
+                .buttonStyle(.macDS(.primary, size: Metrics.buttonSize))
+                .keyboardShortcut(.defaultAction)
+                .disabled(!isConfirmEnabled || isWorking)
+                .accessibilityIdentifier(confirmIdentifier)
             }
         }
         .animation(DSMotion.quickFade, value: isWorking)
@@ -313,15 +325,11 @@ public extension DialogButtons where Leading == EmptyView {
     }
 }
 
-/// The small native spinner Mac dialogs and panes show while they work, named for VoiceOver.
 public struct RegularSpinner: View {
     public init() {}
 
     public var body: some View {
-        ProgressView()
-            .controlSize(.small)
-            .frame(width: .size16, height: .size16)
-            .accessibilityLabel(L10n.Common.loading)
+        DSSpinner(size: .small)
     }
 }
 

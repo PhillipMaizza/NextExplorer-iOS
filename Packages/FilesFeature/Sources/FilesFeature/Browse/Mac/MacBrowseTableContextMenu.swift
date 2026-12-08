@@ -141,7 +141,7 @@
                 let favorite = FavoriteToggle(isFavorite: store.favoritePaths.contains(folder.id))
                 RemovableMenuButton(
                     title: favorite.title,
-                    icon: favorite.icon,
+                    icon: favorite.menuIcon,
                     isRemoval: false
                 ) {
                     store.send(.favoriteToggleButtonTapped(folder))
@@ -177,7 +177,7 @@
                 let favorite = FavoriteToggle(isFavorite: removals)
                 RemovableMenuButton(
                     title: favorite.title,
-                    icon: favorite.icon,
+                    icon: favorite.menuIcon,
                     isRemoval: false
                 ) {
                     store.send(.tableSelectionChanged(ids))

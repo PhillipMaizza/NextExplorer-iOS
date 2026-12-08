@@ -34,7 +34,7 @@ struct TrashFolderTable: View {
                 if entry.shareCount > 0 {
                     TableFolderIcon(
                         image: IconKit.link,
-                        tint: .accent,
+                        tint: .secondaryDS,
                         size: BrowseTableMetrics.badgeSize
                     )
                     .accessibilityLabel(L10n.Trash.sharesBadge)

@@ -197,6 +197,7 @@ struct LoginFormSignInTests {
                 message: L10n.Login.errorInvalidCredentials,
                 scope: .identifierAndPassword
             ),
+            LoginFailureCase(error: .sessionExpired, message: L10n.Login.errorSessionExpired, scope: .password),
             // A rate limit or a server fault says nothing about which field was wrong.
             LoginFailureCase(error: .rateLimited, message: L10n.Login.errorRateLimited, scope: nil),
             LoginFailureCase(error: .server(statusCode: 503), message: L10n.Login.errorServer(503), scope: nil),

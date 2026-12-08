@@ -20,6 +20,8 @@ extension View {
         #if os(macOS)
             .alternatingRowBackgrounds(.disabled)
             .background { MacTableFlatHeader() }
+            // Showing the header after rows arrive leaves the scroll inset stale: a new identity redoes it.
+            .id(showsHeaders)
         #else
             .tint(Color.macChromeText)
         #endif

@@ -243,7 +243,7 @@ struct FileActionsMenu: View {
             let favorite = FavoriteToggle(isFavorite: removals)
             RemovableMenuButton(
                 title: favorite.title,
-                icon: favorite.icon,
+                icon: favorite.menuIcon,
                 isRemoval: false
             ) {
                 store.send(.favoriteToggleButtonTapped(item))

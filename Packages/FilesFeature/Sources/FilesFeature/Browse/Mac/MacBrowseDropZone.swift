@@ -6,8 +6,9 @@
     private enum Metrics {
         static let dash: [CGFloat] = [6, 4]
         static let dashOpacity: Double = .opacityWash
-        static let tileWidth: CGFloat = 112
-        static let tileHeight: CGFloat = 80
+        static let tileWidth: CGFloat = 128
+        static let tileHeight: CGFloat = .size96
+        static let zoneMaxWidth: CGFloat = 480
     }
 
     struct MacBrowseDropZone: View {
@@ -36,7 +37,7 @@
                 }
                 .padding(.top, .space16)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .frame(maxWidth: Metrics.zoneMaxWidth)
             .multilineTextAlignment(.center)
             .padding(.horizontal, .space32)
             .padding(.vertical, .size56)
@@ -48,6 +49,7 @@
                     )
             }
             .padding(.space24)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
 
@@ -62,9 +64,9 @@
                     icon
                         .resizable()
                         .scaledToFit()
-                        .macSquare(.iconSmall)
+                        .macSquare(.iconMedium)
                     Text(title)
-                        .type(.body3(.semibold))
+                        .type(.body2(.semibold))
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                 }

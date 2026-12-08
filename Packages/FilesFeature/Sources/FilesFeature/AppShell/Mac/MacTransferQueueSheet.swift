@@ -97,7 +97,7 @@
                         Text(DownloadProgressText.separator)
                             .type(.body3(.regular), style: .secondary)
                     }
-                    DSNote(failure, kind: .error)
+                    DSNote(failure, kind: .error, surface: .plain)
                 }
                 if let timeLeft = summary.timeLeft {
                     Text(DownloadProgressText.separator + timeLeft)
@@ -202,7 +202,7 @@
                 RegularProgressBar(value: progress, tint: progressTint)
                     .padding(.top, .space4)
             case let .failed(message):
-                DSNote(message, kind: .error)
+                DSNote(message, kind: .error, surface: .plain)
                     .lineLimit(2)
                     .help(message)
             case .waiting, .done:

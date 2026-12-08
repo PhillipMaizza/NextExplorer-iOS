@@ -87,7 +87,7 @@ public struct AlertDialog<Accessory: View>: View {
                     ZStack {
                         Text(confirmTitle).opacity(isConfirmLoading ? 0 : 1)
                         if isConfirmLoading {
-                            RegularSpinner()
+                            DSSpinner(size: .small, color: isDestructive ? .white : .black)
                         }
                     }
                     .frame(maxWidth: .infinity, minHeight: .size32)

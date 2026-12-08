@@ -16,6 +16,8 @@ extension DestinationPickerFeature.Purpose {
         switch self {
         case .move where itemCount > 0: L10n.Browse.destinationPickerMoveItems(itemCount)
         case .copy where itemCount > 0: L10n.Browse.destinationPickerCopyItems(itemCount)
+        case .upload where itemCount == 1: L10n.Uploads.reviewTitleOne
+        case .upload where itemCount > 1: L10n.Uploads.reviewTitleMany(itemCount)
         case .move, .copy, .upload, .restore, .replaceFile, .launchFolder: fallback
         }
     }

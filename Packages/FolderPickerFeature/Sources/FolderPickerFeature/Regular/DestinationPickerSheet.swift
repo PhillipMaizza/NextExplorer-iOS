@@ -22,7 +22,11 @@ struct DestinationPickerSheet: View {
     @State private var selectedResultID: SearchResultItem.ID?
 
     private var showsItems: Bool {
-        (store.purpose == .move || store.purpose == .copy) && !store.items.isEmpty
+        (store.purpose == .move || store.purpose == .copy || store.purpose == .upload) && !store.items.isEmpty
+    }
+
+    private var showsRootNotice: Bool {
+        store.purpose == .upload && store.directoryPath.isEmpty && !store.showsSearchResults
     }
 
     private var headerTitle: String {
@@ -52,6 +56,11 @@ struct DestinationPickerSheet: View {
                         onCrumb: { store.send(.breadcrumbTapped(path: $0)) }
                     )
                     Hairline()
+                    if showsRootNotice {
+                        DSNote(L10n.Uploads.destinationRootNotice, kind: .info)
+                            .padding(.horizontal, .space12)
+                            .padding(.top, .space8)
+                    }
                     ZStack(alignment: .top) {
                         boxContent
                     }

@@ -5,9 +5,10 @@ import SwiftUI
 struct TableBadge: View {
     let image: Image
     let label: String
+    var tint = Color.accent
 
     var body: some View {
-        TableFolderIcon(image: image, tint: Color.accent, size: BrowseTableMetrics.badgeSize)
+        TableFolderIcon(image: image, tint: tint, size: BrowseTableMetrics.badgeSize)
             .accessibilityLabel(label)
     }
 }

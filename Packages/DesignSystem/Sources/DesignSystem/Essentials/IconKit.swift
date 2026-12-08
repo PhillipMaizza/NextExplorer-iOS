@@ -69,6 +69,7 @@ public enum IconKit {
     public static let folder = Image("folder", bundle: .module).renderingMode(.template)
     public static let folderFill = Image(systemName: "folder.fill")
     public static let document = Image("document", bundle: .module).renderingMode(.template)
+    public static let documentFill = Image("documentFill", bundle: .module).renderingMode(.template)
     public static let newFile = Image("newFile", bundle: .module).renderingMode(.template)
     public static let newFolder = Image("newFolder", bundle: .module).renderingMode(.template)
     public static let search = Image(systemName: "magnifyingglass")

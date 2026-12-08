@@ -10,6 +10,7 @@ private enum Constants {
     /// Colours for kinds with none of their own, kept clear of the photo, video, audio and archive colours.
     static let palette: [UInt32] = [0x14B8A6, 0xF43F5E, 0x0EA5E9, 0x84CC16, 0x6366F1, 0xEC4899]
     static let hashMultiplier = 31
+    static let plainTextKind = "txt"
     static let minLuminance: Double = 0.08
     static let redWeight: Double = 0.2126
     static let greenWeight: Double = 0.7152
@@ -33,15 +34,19 @@ struct FileTypeIcon: View {
 
     static let cornerFraction = Constants.chipCornerFraction
 
+    private var isPlainText: Bool {
+        kind.lowercased() == Constants.plainTextKind
+    }
+
     var body: some View {
         GeometryReader { proxy in
             let side = min(proxy.size.width, proxy.size.height)
-            let color = Self.color(forKind: kind)
+            let color = isPlainText ? Color.tertiaryDS : Self.color(forKind: kind)
             RoundedRectangle(cornerRadius: side * Constants.chipCornerFraction, style: .continuous)
                 .fill(color.opacity(colorScheme == .dark ? Constants.darkChipOpacity : Constants.lightChipOpacity))
                 .frame(width: side, height: side)
                 .overlay {
-                    (Self.kindGlyph(forKind: kind) ?? IconKit.document)
+                    (Self.kindGlyph(forKind: kind) ?? (isPlainText ? IconKit.documentFill : IconKit.document))
                         .resizable()
                         .scaledToFit()
                         .foregroundStyle(color)

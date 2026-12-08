@@ -134,7 +134,7 @@
                             settingsPane = .accessRules
                             openSettings()
                         }
-                        .buttonStyle(.macDS(.secondary))
+                        .buttonStyle(.macDS(.outline))
                     }
                 }
                 .padding(.top, .space8)

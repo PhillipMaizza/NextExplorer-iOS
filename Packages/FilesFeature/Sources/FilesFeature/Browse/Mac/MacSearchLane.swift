@@ -25,9 +25,7 @@
                             .buttonStyle(.macDS(.secondary, size: .small))
                     }
                 } else if lane.phase == .loading {
-                    ProgressView()
-                        .controlSize(.small)
-                        .accessibilityLabel(L10n.Common.loading)
+                    DSSpinner(size: .small)
                 } else if let onShowMore = lane.onShowMore {
                     Button(L10n.Browse.searchShowMore, action: onShowMore)
                         .buttonStyle(.macDS(.secondary, size: .small))

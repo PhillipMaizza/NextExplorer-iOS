@@ -37,7 +37,7 @@ struct TrashTableView: View {
                         Button(role: .destructive) { store.send(.emptyTrashTapped) } label: {
                             Label { Text(L10n.Trash.emptyTrash) } icon: { MenuIcon.delete.image }
                         }
-                        .buttonStyle(.macDS(.secondary))
+                        .buttonStyle(.macDS(.destructiveOutline))
                         .disabled(store.items.isEmpty || store.isBusy)
                     }
                 }

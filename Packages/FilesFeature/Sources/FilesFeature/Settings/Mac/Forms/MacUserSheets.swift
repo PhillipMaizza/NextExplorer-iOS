@@ -50,13 +50,24 @@ struct RegularCreateUserSheet: View {
         } below: {
             FormGroup(L10n.UserDetail.sectionRoles) {
                 RegularSwitchRow(
-                    L10n.UserManagement.createGrantAdminToggle,
-                    help: L10n.UserManagement.createGrantAdminSubtitle,
+                    title: L10n.UserManagement.createGrantAdminToggle,
                     isOn: Binding(
                         get: { store.createSheet?.isAdmin ?? false },
                         set: { store.send(.createIsAdminChanged($0)) }
                     )
-                )
+                ) {
+                    Label {
+                        FormRowTitle(
+                            title: L10n.UserManagement.createGrantAdminToggle,
+                            subtitle: L10n.UserManagement.createGrantAdminSubtitle
+                        )
+                    } icon: {
+                        IconKit.shield
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: .iconSmall, height: .iconSmall)
+                    }
+                }
                 .toggleStyle(.macSwitch)
             }
         }

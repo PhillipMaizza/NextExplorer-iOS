@@ -247,7 +247,7 @@ private struct MenuRowChrome: ViewModifier {
         #if os(iOS)
             .frame(minHeight: Metrics.rowHeight)
         #else
-            .macMinHeight(.small)
+            .macMinHeight(.medium)
         #endif
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(

@@ -146,7 +146,7 @@ extension BrowseContentView {
                 serverURL: store.serverURL,
                 scope: store.cacheScope,
                 isEnabled: store.canUploadHere && !store.isSelecting,
-                onDrop: { urls in store.send(.beginUpload(.documents(urls))) },
+                onDrop: { urls in store.send(.filesDropped(urls)) },
                 onDropItems: { items in
                     guard !store.directoryPath.isEmpty else { return }
                     store.send(.itemsDroppedFromOtherWindow(items, destination: store.directoryPath))

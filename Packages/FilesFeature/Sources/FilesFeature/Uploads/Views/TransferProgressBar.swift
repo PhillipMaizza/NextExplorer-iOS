@@ -98,14 +98,7 @@ struct TransferFailedBar: View {
 
     var body: some View {
         HStack(spacing: Constants.contentSpacing) {
-            IconKit.warning
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(Color.negative)
-                .frame(width: Constants.iconSize, height: Constants.iconSize)
-            Text(label)
-                .type(.body3(.semibold), style: .primaryOnSurface)
-                .lineLimit(1)
+            DSNote(label, kind: .error, surface: .plain)
             Spacer(minLength: Constants.contentSpacing)
             Button(action: onRetry) {
                 Text(L10n.Common.retry)

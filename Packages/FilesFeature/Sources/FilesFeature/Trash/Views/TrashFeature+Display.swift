@@ -25,7 +25,23 @@ extension TrashFeature.Confirmation {
 }
 
 extension TrashRestoreFeature.Phase {
-    var progressToast: DSToastMessage? {
-        self == .inPlace ? .progress(L10n.Trash.restoring) : nil
+    func progressToast(onCancel: @escaping () -> Void) -> DSToastMessage? {
+        switch self {
+        case .inPlace:
+            .progress(L10n.Trash.restoring)
+        case let .toFolder(progress):
+            .transfer(
+                L10n.Trash.restoring,
+                id: "trash-restore",
+                icon: IconKit.restoreTo,
+                transfer: .init(
+                    .init(fraction: progress, fileName: nil, timeLeft: nil),
+                    cancelTitle: L10n.Common.cancel,
+                    cancel: onCancel
+                )
+            )
+        default:
+            nil
+        }
     }
 }

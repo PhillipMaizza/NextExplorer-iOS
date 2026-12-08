@@ -112,7 +112,11 @@
         var body: some View {
             let apps = model.apps
             let others = apps.map { lookup in lookup.all.filter { $0.id != lookup.preferred?.id } } ?? []
-            VStack(spacing: Metrics.buttonSpacing) {
+            HStack(spacing: Metrics.buttonSpacing) {
+                if model.canViewAsText {
+                    Button(L10n.OpenWith.viewAsText) { model.viewAsText() }
+                        .buttonStyle(.macDS(.outline))
+                }
                 if let preferred = apps?.preferred {
                     if others.isEmpty {
                         Button { model.open(with: nil) } label: { openLabel(preferred) }
@@ -133,10 +137,6 @@
                 } else if apps != nil, !model.canViewAsText, let download {
                     Button(L10n.Common.download, action: download.perform)
                         .buttonStyle(.macDS(.primary))
-                }
-                if model.canViewAsText {
-                    Button(L10n.OpenWith.viewAsText) { model.viewAsText() }
-                        .buttonStyle(.macDS(.tertiary))
                 }
             }
             .disabled(model.isWorking)

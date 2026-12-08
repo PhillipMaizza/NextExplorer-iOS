@@ -101,7 +101,7 @@ struct TrashCell: View {
                 ItemTile(name: item.name, isDirectory: item.isDirectory)
                 FileNameText(name: item.name, isDirectory: item.isDirectory)
                 if item.shareCount > 0 {
-                    TableBadge(image: MenuIcon.shareLink.image, label: L10n.Trash.sharesBadge)
+                    TableBadge(image: MenuIcon.shareLink.image, label: L10n.Trash.sharesBadge, tint: .secondaryDS)
                 }
             }
             .opacity(item.isAvailable ? 1 : TrashColumnMetrics.unavailableOpacity)

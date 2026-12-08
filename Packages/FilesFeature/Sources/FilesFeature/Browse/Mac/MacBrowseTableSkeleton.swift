@@ -8,6 +8,7 @@
     /// `MacBrowseTableView`, with redacted, shimmering rows, so the loaded table fades in without
     /// a layout jump. Non interactive.
     struct MacBrowseTableSkeleton: View {
+        var showsHeaders = true
         @State private var width = CGFloat.infinity
 
         var body: some View {
@@ -44,7 +45,7 @@
                 }
             }
             .measuredTableWidth($width)
-            .boardTable()
+            .boardTable(showsHeaders: showsHeaders)
             // The table's scroll view otherwise draws its header material up under the pinned title.
             .clipped()
             .scrollDisabled(true)

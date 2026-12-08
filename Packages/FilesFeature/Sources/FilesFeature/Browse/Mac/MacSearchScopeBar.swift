@@ -77,10 +77,10 @@
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
                 .type(.label4)
-                .foregroundStyle(isSelected ? Color.onAccent : Color.macChromeText)
+                .foregroundStyle(isSelected ? Color.primaryInverted : Color.macChromeText)
                 .padding(.horizontal, .space12)
                 .frame(height: Metrics.chipHeight)
-                .background(Capsule().fill(isSelected ? Color.accent : Color.macCard))
+                .background(Capsule().fill(isSelected ? Color.primaryDS : Color.macCard))
                 .overlay(Capsule().strokeBorder(isSelected ? Color.clear : Color.macLine))
                 .opacity(configuration.isPressed ? Self.pressedOpacity : 1)
                 .contentShape(Capsule())

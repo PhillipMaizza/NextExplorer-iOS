@@ -222,7 +222,7 @@ struct BrowseDropRouterTests {
             canUpload: true
         )
 
-        #expect(actions == [.beginUpload(.documents([local]))])
+        #expect(actions == [.filesDropped([local])])
     }
 
     @Test("The background moves rows from another window into the folder on screen")

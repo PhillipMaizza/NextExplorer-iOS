@@ -23,4 +23,11 @@ enum FavoriteToggle: CaseIterable {
         case .remove: IconKit.starFill
         }
     }
+
+    var menuIcon: Image {
+        switch self {
+        case .add: IconKit.star
+        case .remove: IconKit.unfavorite
+        }
+    }
 }

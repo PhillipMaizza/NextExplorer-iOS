@@ -160,6 +160,7 @@ public struct UploadReviewFeature {
 
             case let .filePrepared(file):
                 state.files.append(file)
+                state.folderPicker?.items.append(file.pickerItem)
                 state.preparingCount = max(0, state.preparingCount - 1)
                 state.staging = .idle
                 return .none
@@ -185,7 +186,9 @@ public struct UploadReviewFeature {
 
             case .pathTapped:
                 state.folderPicker = DestinationPickerFeature.State(
-                    serverURL: state.serverURL, uploadStartingAt: state.destination
+                    serverURL: state.serverURL,
+                    uploadStartingAt: state.destination,
+                    files: state.files.map(\.pickerItem)
                 )
                 return .none
 

@@ -221,7 +221,7 @@ public struct InspectorQuickActions<More: View>: View {
                 .resizable()
                 .scaledToFit()
                 .macSquare(.iconSmall)
-                .foregroundStyle(isOn ? Color.accentText : Color.primaryDS)
+                .foregroundStyle(isOn ? Color.accent : Color.primaryDS)
             Text(title)
                 .type(.body3(.semibold))
                 .multilineTextAlignment(.center)

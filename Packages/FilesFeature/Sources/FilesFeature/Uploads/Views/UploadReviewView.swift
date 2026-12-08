@@ -26,6 +26,7 @@ struct UploadReviewView: View {
     @Bindable var store: StoreOf<UploadReviewFeature>
 
     @State private var photosSelection: [PhotosPickerItem] = []
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     private func rowIcon(_ image: Image) -> some View {
         image
@@ -78,6 +79,9 @@ struct UploadReviewView: View {
                 icon: IconKit.upload,
                 title: title,
                 closeAccessibilityLabel: L10n.Common.close,
+                leading: isRegularLayout && !store.files.isEmpty
+                    ? AnyView(PickerItemStack(items: store.files.map(\.pickerItem)))
+                    : nil,
                 onClose: { store.send(.cancelTapped) }
             )
             if isServerConnectionInsecure {
@@ -87,6 +91,9 @@ struct UploadReviewView: View {
                 DSNote(L10n.Uploads.stagingSkipped(store.skippedCount), kind: .warning)
             }
             pathAndSizeSection
+            if isRegularLayout, !store.hasDestination {
+                DSNote(L10n.Uploads.reviewPickFolderHint, kind: .info)
+            }
             filesSection
         }
         .padding(.horizontal, Constants.horizontalPadding)
@@ -216,6 +223,16 @@ struct UploadReviewView: View {
 
     var body: some View {
         sheetBody
+            .task {
+                #if os(macOS)
+                    let asksForFolderFirst = true
+                #else
+                    let asksForFolderFirst = isRegularLayout
+                #endif
+                if asksForFolderFirst, !store.hasDestination, store.folderPicker == nil {
+                    store.send(.pathTapped)
+                }
+            }
             .interactiveDismissDisabled(!store.files.isEmpty || store.isPreparing)
             .dsAlert(isPresented: isConfirmingCancel) {
                 DSAlertSheet(

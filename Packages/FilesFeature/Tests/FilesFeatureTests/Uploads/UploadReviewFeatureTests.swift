@@ -136,7 +136,11 @@ struct UploadReviewFeatureTests {
         let store = makeStore(state(files: [file(TestFile.aPhoto, id: 0, size: 1)], destination: ""))
 
         await store.send(.pathTapped) {
-            $0.folderPicker = DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: "")
+            $0.folderPicker = DestinationPickerFeature.State(
+                serverURL: serverURL,
+                uploadStartingAt: "",
+                files: [file(TestFile.aPhoto, id: 0, size: 1).pickerItem]
+            )
         }
         await store.send(.folderPicker(.presented(.delegate(.confirmed(destination: "Documents/Trips"))))) {
             $0.destination = "Documents/Trips"
@@ -150,10 +154,37 @@ struct UploadReviewFeatureTests {
         let store = makeStore(state(files: [file(TestFile.aPhoto, id: 0, size: 1)], destination: TestFolder.inbox))
 
         await store.send(.pathTapped) {
-            $0.folderPicker = DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: TestFolder.inbox)
+            $0.folderPicker = DestinationPickerFeature.State(
+                serverURL: serverURL,
+                uploadStartingAt: TestFolder.inbox,
+                files: [file(TestFile.aPhoto, id: 0, size: 1).pickerItem]
+            )
         }
         await store.send(.folderPicker(.presented(.delegate(.cancelled)))) { $0.folderPicker = nil }
         #expect(store.state.destination == TestFolder.inbox)
+    }
+
+    @Test("A file that finishes staging while the folder picker is open joins the stack in its header")
+    func filesPreparedWhileThePickerIsOpenJoinItsStack() async {
+        let store = makeStore(state(files: [], destination: ""))
+        let photo = file(TestFile.aPhoto, id: 0, size: 1)
+
+        await store.send(.pathTapped) {
+            $0.folderPicker = DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: "", files: [])
+        }
+        await store.send(.filePrepared(photo)) {
+            $0.files.append(photo)
+            $0.folderPicker?.items = [photo.pickerItem]
+        }
+    }
+
+    @Test("Two files with the same name stay two tiles: the picker items are keyed by the staged file")
+    func pickerItemsOfSameNamedFilesStayDistinct() {
+        let first = file(TestFile.aPhoto, id: 0, size: 1)
+        let second = file(TestFile.aPhoto, id: 1, size: 1)
+        #expect(first.pickerItem.id != second.pickerItem.id)
+        #expect(first.pickerItem.kind == "jpg")
+        #expect(PickedFile(fileURL: first.fileURL, fileName: "README", size: 1).pickerItem.kind == FileItem.unknownKind)
     }
 
     // MARK: Upload

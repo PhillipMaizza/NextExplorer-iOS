@@ -8,7 +8,7 @@ private enum Constants {
         static let rowHeight: CGFloat = .size44
     #endif
     static let stepBadgeSize: CGFloat = .size24
-    static let checkSize: CGFloat = .iconXSmall
+    static let checkSize: CGFloat = 10
 }
 
 struct LoginStepRow<Mark: View>: View {

@@ -13,7 +13,10 @@ struct LaunchFolderMenuButton: View {
         Button {
             store.send(.launchFolderToggled(item))
         } label: {
-            Label { Text(toggle.title) } icon: { toggle.icon }
+            Label { Text(toggle.title) } icon: {
+                // A bare SF Symbol draws larger than the SVG icons in the same row.
+                toggle.icon.resizable().scaledToFit().frame(width: .iconXSmall, height: .iconXSmall)
+            }
         }
         .tint(.primaryDS)
     }

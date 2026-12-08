@@ -159,6 +159,7 @@ public struct BrowseFeature {
         /// the user pinned. Items offline only through a parent folder are left alone.
         case bulkOfflineTapped
         case beginUpload(UploadReviewFeature.PickSource)
+        case filesDropped([URL])
         /// Files another app shared in: opens the upload review here, or adds them to one already open.
         case receiveSharedFiles([URL])
         /// Shared files that go through the review sheet, starting in Settings' default folder.

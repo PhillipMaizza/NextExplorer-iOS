@@ -132,7 +132,7 @@ struct ShareDirectLinkRow: View {
                         .id(link)
                         .transition(.opacity)
                 }
-                HStack(alignment: .firstTextBaseline, spacing: .space4) {
+                HStack(alignment: .center, spacing: .space4) {
                     IconKit.info
                         .iconFrame(.iconXSmall)
                         .accessibilityHidden(true)

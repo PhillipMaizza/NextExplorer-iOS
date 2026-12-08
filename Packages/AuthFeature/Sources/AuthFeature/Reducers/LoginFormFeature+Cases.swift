@@ -134,7 +134,11 @@ extension LoginFormFeature {
             state.code = ""
         }
         state.errorMessage = Self.message(for: error)
-        state.invalidFieldsScope = (error == .invalidCredentials) ? .identifierAndPassword : nil
+        switch error {
+        case .invalidCredentials: state.invalidFieldsScope = .identifierAndPassword
+        case .sessionExpired: state.invalidFieldsScope = .password
+        default: state.invalidFieldsScope = nil
+        }
         return Self.scheduleSubmitRevert(clock)
     }
 }

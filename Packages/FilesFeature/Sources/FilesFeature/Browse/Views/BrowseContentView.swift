@@ -145,7 +145,7 @@ struct BrowseContentView: View {
     var loadingSkeleton: some View {
         if viewMode == .table {
             #if os(macOS)
-                MacBrowseTableSkeleton()
+                MacBrowseTableSkeleton(showsHeaders: !store.isSearching)
             #endif
         } else {
             BrowseSkeletonView(isGridView: viewMode == .grid)

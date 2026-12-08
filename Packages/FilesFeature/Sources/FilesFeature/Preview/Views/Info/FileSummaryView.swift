@@ -63,9 +63,7 @@ struct FileSummaryView<Action: View>: View {
             }
 
             if let message {
-                Text(message)
-                    .type(.body2(.regular), style: .secondary)
-                    .multilineTextAlignment(.center)
+                DSNote(message, kind: .error, surface: .plain, alignment: .center)
             }
 
             action()

@@ -201,7 +201,7 @@ struct ListingFailedGuide: View {
                     }
                     .labelStyle(.titleAndIcon)
                 }
-                .buttonStyle(.macDS(.secondary, size: Metrics.buttonSize))
+                .buttonStyle(.macDS(.outline, size: Metrics.buttonSize))
             }
         }
     }

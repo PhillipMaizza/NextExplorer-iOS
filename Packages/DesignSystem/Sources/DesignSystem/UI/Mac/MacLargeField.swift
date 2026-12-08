@@ -18,7 +18,7 @@ public extension View {
             .overlay(
                 LargeFieldConstants.shape.strokeBorder(
                     macLargeFieldBorder(isFocused: isFocused, isInvalid: isInvalid),
-                    lineWidth: isFocused ? .borderWidthFocused : .borderWidthHairline
+                    lineWidth: isFocused || isInvalid ? .borderWidthFocused : .borderWidthHairline
                 )
             )
             .focusEffectDisabled()

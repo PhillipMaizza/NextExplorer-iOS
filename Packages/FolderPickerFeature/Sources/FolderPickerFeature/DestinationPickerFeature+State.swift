@@ -176,10 +176,10 @@ public extension DestinationPickerFeature {
             directoryPath = file.path
         }
 
-        public init(serverURL: URL, uploadStartingAt startPath: String) {
+        public init(serverURL: URL, uploadStartingAt startPath: String, files: [FileItem] = []) {
             self.serverURL = serverURL
             purpose = .upload
-            items = []
+            items = files
             directoryPath = startPath
         }
 

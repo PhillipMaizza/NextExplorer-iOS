@@ -44,36 +44,46 @@
                 .elevation(.level4)
         }
 
+        private var runningTransfer: DSToastMessage.Transfer? {
+            message.transfer?.phase == .running ? message.transfer : nil
+        }
+
         private var card: some View {
-            HStack(alignment: .firstTextBaseline, spacing: .space8) {
-                badge
-                VStack(alignment: .leading, spacing: .space2) {
-                    Text(message.text)
-                        .type(.body2(.semibold))
-                        .foregroundStyle(Color.primaryDS)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier(AccessibilityIdentifiers.Toast.message)
-                    if let detail = message.detail {
-                        Text(detail)
-                            .type(.body3(.regular))
-                            .foregroundStyle(Color.secondaryDS)
+            VStack(alignment: .leading, spacing: .zero) {
+                HStack(alignment: .firstTextBaseline, spacing: .space8) {
+                    badge
+                    VStack(alignment: .leading, spacing: .space2) {
+                        Text(message.text)
+                            .type(.body2(.semibold))
+                            .foregroundStyle(Color.primaryDS)
                             .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier(AccessibilityIdentifiers.Toast.message)
+                        if let detail = message.detail {
+                            Text(detail)
+                                .type(.body3(.regular))
+                                .foregroundStyle(Color.secondaryDS)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        if runningTransfer == nil {
+                            actions
+                        }
                     }
-                    if let transfer = message.transfer, transfer.phase == .running {
-                        RegularTransferStatus(
-                            fileName: transfer.fileName,
-                            timeLeft: transfer.timeLeft,
-                            fraction: transfer.fraction,
-                            tint: transfer.hasFailures ? .accent : .positive
-                        )
-                        .padding(.top, .space8)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    if isCloseable {
+                        closeButton.alignmentGuide(.firstTextBaseline) {
+                            $0[VerticalAlignment.center] + Metrics.glyphBaselineDrop
+                        }
                     }
-                    actions
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                if isCloseable {
-                    closeButton
-                        .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + Metrics.glyphBaselineDrop }
+                if let transfer = runningTransfer {
+                    RegularTransferStatus(
+                        fileName: transfer.fileName,
+                        timeLeft: transfer.timeLeft,
+                        fraction: transfer.fraction,
+                        tint: transfer.hasFailures ? .accent : .positive
+                    )
+                    .padding(.top, .space8)
+                    actions
                 }
             }
             .padding(.horizontal, .space16)

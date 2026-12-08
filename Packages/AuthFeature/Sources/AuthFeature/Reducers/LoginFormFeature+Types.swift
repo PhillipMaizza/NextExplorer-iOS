@@ -69,6 +69,7 @@ public extension LoginFormFeature {
 
     enum InvalidFieldScope: Equatable, Sendable {
         case identifierAndPassword
+        case password
     }
 
     enum Presented: Equatable, Hashable, Sendable {

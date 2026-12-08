@@ -26,7 +26,7 @@ struct FavoritesSearchResultsList: View {
     private var content: some View {
         #if os(macOS)
             if phase == .loading {
-                BrowseDelayedSkeleton { MacBrowseTableSkeleton() }
+                BrowseDelayedSkeleton { MacBrowseTableSkeleton(showsHeaders: false) }
             } else {
                 VStack(spacing: 0) {
                     MacSearchScopeBar(

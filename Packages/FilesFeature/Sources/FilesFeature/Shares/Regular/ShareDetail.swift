@@ -70,14 +70,12 @@ struct ShareDetail: View {
     @ViewBuilder
     private func link(_ facts: SharedShareFacts) -> some View {
         if isByMe, facts.isExpired {
-            VStack(alignment: .leading, spacing: .space8) {
-                if let note = facts.expiredNote {
-                    DSNote(note, kind: .error)
-                }
-                Button(L10n.Shared.setNewDate) { store.send(.editPopoverTapped(share, .renew)) }
-                    .buttonStyle(.macDS(.primary, size: .small))
-                    .dsPopover(isPresented: isPresenting(.renew), arrowEdge: .top) { expiryPopover }
-            }
+            DSNote(
+                facts.expiredNote ?? L10n.Shared.setNewDate,
+                kind: .error,
+                actionTitle: L10n.Shared.setNewDate
+            ) { store.send(.editPopoverTapped(share, .renew)) }
+                .dsPopover(isPresented: isPresenting(.renew), arrowEdge: .top) { expiryPopover }
         } else {
             ShareLinkField(
                 share: share,

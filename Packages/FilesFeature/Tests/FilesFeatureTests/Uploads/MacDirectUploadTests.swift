@@ -48,13 +48,65 @@ import TestUtils
                 $0.uploadStaging = staging(files)
             }
 
-            await store.send(.beginUpload(.documents([
+            await store.send(.filesDropped([
                 URL(fileURLWithPath: TestPath.tmpAPhoto),
                 URL(fileURLWithPath: TestPath.tmpBText),
-            ])))
+            ]))
             await store.receive(\.directUploadStaged)
             await store.receive(\.delegate)
             #expect(store.state.uploadReview == nil)
+        }
+
+        @Test("A drop at the root has no folder to ask about: it goes to the root, no review sheet")
+        func droppedFilesAtTheRootSkipTheReviewSheet() async {
+            let files = [picked(TestFile.aPhoto, id: UUID(0))]
+            let store = TestStore(initialState: state(directoryPath: "")) {
+                BrowseFeature()
+            } withDependencies: {
+                $0.uploadStaging = staging(files)
+            }
+
+            await store.send(.filesDropped([URL(fileURLWithPath: TestPath.tmpAPhoto)]))
+            await store.receive(\.directUploadStaged)
+            await store.receive(\.delegate)
+            #expect(store.state.uploadReview == nil)
+        }
+
+        @Test("The upload button in a folder uploads to that folder")
+        func uploadButtonInAFolderSkipsTheReviewSheet() async {
+            let files = [picked(TestFile.aPhoto, id: UUID(0))]
+            let store = TestStore(initialState: state(directoryPath: SampleName.documents)) {
+                BrowseFeature()
+            } withDependencies: {
+                $0.uploadStaging = staging(files)
+            }
+
+            await store.send(.beginUpload(.documents([URL(fileURLWithPath: TestPath.tmpAPhoto)])))
+            await store.receive(\.directUploadStaged)
+            await store.receive(\.delegate)
+            #expect(store.state.uploadReview == nil)
+        }
+
+        @Test("Only the upload button at the root asks where the files go")
+        func uploadButtonAtTheRootOpensTheReviewSheet() async {
+            let photo = picked(TestFile.aPhoto, id: UUID(0))
+            let store = TestStore(initialState: state(directoryPath: "")) {
+                BrowseFeature()
+            } withDependencies: {
+                $0.uploadStaging = staging([photo])
+            }
+
+            await store.send(.beginUpload(.documents([URL(fileURLWithPath: TestPath.tmpAPhoto)]))) {
+                $0.uploadReview = UploadReviewFeature.State(serverURL: serverURL, startingDestination: "")
+            }
+            await store.receive(\.uploadReview.presented.stage) {
+                $0.uploadReview?.preparingCount = 1
+            }
+            await store.receive(\.uploadReview.presented.filePrepared) {
+                $0.uploadReview?.files.append(photo)
+                $0.uploadReview?.preparingCount = 0
+            }
+            await store.receive(\.uploadReview.presented.stagingBatchFinished)
         }
 
         @Test("A dropped folder gets a folder of its own, as on the web: never merged into one of the same name")
@@ -76,7 +128,7 @@ import TestUtils
                 }
             }
 
-            await store.send(.beginUpload(.documents([URL(fileURLWithPath: "/tmp/\(trip)")])))
+            await store.send(.filesDropped([URL(fileURLWithPath: "/tmp/\(trip)")]))
             await store.receive(\.directUploadStaged)
             let names = ["\(trip) (1)/a.jpg", "\(trip) (1)/Day 1/b.jpg", TestFile.bText]
             await store.receive(.delegate(.uploadRequested(zip(files, names).map { file, name in
@@ -110,7 +162,7 @@ import TestUtils
                 $0.uploadStaging = staging([])
             }
 
-            await store.send(.beginUpload(.documents([URL(fileURLWithPath: "/tmp/gone.jpg")])))
+            await store.send(.filesDropped([URL(fileURLWithPath: "/tmp/gone.jpg")]))
             await store.receive(\.directUploadStaged) {
                 $0.fileActionErrorMessage = L10n.Uploads.stagingFailed
             }

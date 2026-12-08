@@ -88,8 +88,10 @@ public struct LoginFormView: View {
                 if store.currentPage == .server {
                     shakeTrigger += 1
                 } else {
-                    identifierShakeTrigger += 1
-                    if store.invalidFieldsScope == .identifierAndPassword {
+                    if store.invalidFieldsScope != .password {
+                        identifierShakeTrigger += 1
+                    }
+                    if store.invalidFieldsScope != nil {
                         passwordShakeTrigger += 1
                     }
                 }
@@ -122,19 +124,21 @@ public struct LoginFormView: View {
     private enum InvalidFields {
         case none
         case identifier
+        case password
         case identifierAndPassword
 
         var isIdentifierInvalid: Bool {
-            self != .none
+            self == .identifier || self == .identifierAndPassword
         }
 
         var isPasswordInvalid: Bool {
-            self == .identifierAndPassword
+            self == .password || self == .identifierAndPassword
         }
 
         init(scope: LoginFormFeature.InvalidFieldScope?) {
             switch scope {
             case .identifierAndPassword: self = .identifierAndPassword
+            case .password: self = .password
             case nil: self = .identifier
             }
         }

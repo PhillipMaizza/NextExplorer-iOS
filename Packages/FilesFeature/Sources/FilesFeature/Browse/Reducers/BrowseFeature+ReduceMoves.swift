@@ -14,8 +14,8 @@ extension BrowseFeature {
         case let .beginUpload(source):
             guard source.count > 0 else { return .none }
             #if os(macOS)
-                // A Mac drop or file pick already says where the files go (the folder on
-                // screen), so they upload straight away instead of through the review sheet.
+                // A file pick in a folder says where the files go (the folder on screen), so
+                // they upload straight away. Only the upload button at the root asks.
                 if case let .documents(urls) = source, !state.directoryPath.isEmpty {
                     return stageDirectUpload(urls, destination: state.directoryPath)
                 }
@@ -54,8 +54,20 @@ extension BrowseFeature {
         }
     }
 
+    func dropFiles(_ urls: [URL], state: inout State) -> Effect<Action> {
+        guard !urls.isEmpty else { return .none }
+        #if os(macOS)
+            return stageDirectUpload(urls, destination: state.directoryPath)
+        #else
+            return openUploadReview(.documents(urls), state: &state)
+        #endif
+    }
+
     func reduceUploadReview(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
+        case let .filesDropped(urls):
+            return dropFiles(urls, state: &state)
+
         case let .directUploadStaged(files, destination, _):
             guard !files.isEmpty else {
                 state.fileActionErrorMessage = L10n.Uploads.stagingFailed

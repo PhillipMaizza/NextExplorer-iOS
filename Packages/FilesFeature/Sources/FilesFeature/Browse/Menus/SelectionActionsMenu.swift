@@ -100,7 +100,7 @@ struct SelectionActionsMenu: View {
                     let favorite = FavoriteToggle(isFavorite: availability.isAllFavorite)
                     RemovableMenuButton(
                         title: favorite.title,
-                        icon: favorite.icon,
+                        icon: favorite.menuIcon,
                         isRemoval: false,
                         action: onFavorite
                     )
