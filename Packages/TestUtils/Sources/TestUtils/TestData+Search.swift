@@ -21,7 +21,6 @@ public enum TestSearch {
     /// A plain term the server alone refuses, sent as `twoLetterQuery`.
     public static let twoLetterTerm = "AI"
     public static let twoLetterQuery = "*AI*"
-    /// A shape for every PDF.
     public static let pdfGlob = "*.pdf"
     /// The server's hit below the photos folder that no local listing holds.
     public static let deepHitName = "vacation-2.jpg"

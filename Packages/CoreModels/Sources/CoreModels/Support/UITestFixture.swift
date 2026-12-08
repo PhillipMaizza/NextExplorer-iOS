@@ -21,7 +21,6 @@
             /// Enough photos to scroll well past one screen.
             case cameraRoll = "Camera Roll"
             case photos2024 = "2024"
-            /// Nothing in it.
             case drafts = "Drafts"
             case website = "Website"
             /// The first of four folders nested one inside the next.
@@ -76,7 +75,6 @@
             case resume = "Résumé Zoë Müller.pdf"
             case teamSheet = "Team Sheet.gsheet"
             case logo = "logo.svg"
-            /// Zero bytes.
             case empty = "empty.txt"
             /// A kind nothing on the device opens, with a date the server could not read.
             case export = "export.bin"

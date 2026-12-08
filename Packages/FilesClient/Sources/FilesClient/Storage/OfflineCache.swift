@@ -289,7 +289,6 @@ enum OfflineCache {
         }
     }
 
-    /// Total offline bytes for each pinned root, for the manage screen.
     static func pinnedRootUsages() -> [OfflinePinnedRootUsage] {
         let roots = pinnedRoots()
         let entries = slotEntries()

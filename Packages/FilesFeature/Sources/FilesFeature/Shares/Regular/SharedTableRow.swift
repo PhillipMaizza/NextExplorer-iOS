@@ -61,7 +61,6 @@ struct SharedTableRow: Identifiable {
         shares.reduce(0) { $0 + ($1.permittedUserIds?.count ?? 0) }
     }
 
-    /// No expiry sorts after every date.
     var expirySortDate: Date {
         expiringShare?.expiresAt ?? .distantFuture
     }
@@ -73,7 +72,6 @@ struct SharedTableRow: Identifiable {
         return item.lastOpenedAt
     }
 
-    /// Never opened sorts before every date.
     var lastOpenedSortDate: Date {
         lastOpenedAt ?? .distantPast
     }

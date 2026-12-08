@@ -64,7 +64,6 @@ public enum DSMotion {
         .spring(response: 0.35, dampingFraction: 0.9)
     }
 
-    /// A card sheet or alert leaving.
     public static var sheetDismiss: Animation {
         .easeIn(duration: stateFadeDuration)
     }
@@ -95,7 +94,6 @@ public enum DSMotion {
         .easeInOut(duration: duration)
     }
 
-    /// The launch flourish leaving.
     public static func splashExit(duration: Double) -> Animation {
         .easeIn(duration: duration)
     }

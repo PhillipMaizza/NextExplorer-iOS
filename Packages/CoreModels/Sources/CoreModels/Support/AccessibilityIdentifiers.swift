@@ -41,7 +41,6 @@ public enum AccessibilityIdentifiers {
 
     public enum Search {
         public static let field = "search.field"
-        /// The Mac search panel's text field.
         public static let spotlightField = "search.spotlightField"
     }
 
@@ -59,7 +58,6 @@ public enum AccessibilityIdentifiers {
     }
 
     public enum Offline {
-        /// The select mode bar's Remove from Offline button.
         public static let removeSelection = "offline.removeSelection"
     }
 

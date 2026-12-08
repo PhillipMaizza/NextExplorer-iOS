@@ -16,7 +16,6 @@ public struct OfflineFileStore: Sendable {
     public var pinnedRoots: @Sendable () -> [OfflinePinnedRoot]
     public var setPinnedRoots: @Sendable (_ roots: [OfflinePinnedRoot]) -> Void
     public var totalSizeBytes: @Sendable () -> Int64
-    /// Per-root offline usage, for the manage screen.
     public var pinnedRootUsages: @Sendable () -> [OfflinePinnedRootUsage]
     /// Takes one path off the device (manifest + its slots): a pin comes off, and a file or folder kept
     /// through a pinned folder is left out of it while the folder stays pinned.

@@ -162,7 +162,6 @@ public struct SharedFeature {
                 case .dateShared:
                     lhs.createdAt < rhs.createdAt
                 case .expiration:
-                    // No expiry sorts after any real date.
                     (lhs.expiresAt ?? .distantFuture) < (rhs.expiresAt ?? .distantFuture)
                 }
             }

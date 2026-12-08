@@ -17,7 +17,6 @@ public enum UITestLaunchKey: String, CaseIterable, Sendable {
     /// A comma list of `UITestArea`s whose routes answer with nothing in them.
     case emptyAreas = "UITEST_EMPTY"
 
-    /// The value that switches a flag key on.
     public static let on = "1"
     /// The `orientation` value that rotates the window.
     public static let landscape = "landscape"

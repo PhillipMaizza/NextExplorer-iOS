@@ -5,7 +5,6 @@ import Localization
 import SwiftUI
 
 private enum Constants {
-    /// Height of the fade tail under the header.
     static let fadeHeight: CGFloat = .space8
 }
 

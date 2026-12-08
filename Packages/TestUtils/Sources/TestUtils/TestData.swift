@@ -2,7 +2,6 @@
 // Only strings and URLs live here: TestUtils must not depend on the app's models.
 
 public enum TestValue {
-    /// A stale value a test replaces.
     public static let outdated = "old"
     /// A string of spaces that counts as empty after trimming.
     public static let blank = "   "

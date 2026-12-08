@@ -5,12 +5,9 @@ public enum TestAccount {
     public static let email = "phillip@example.com"
     public static let fullName = "Phillip Example"
     public static let password = "hunter2"
-    /// A six digit authenticator code.
     public static let totpCode = "123456"
-    /// A password the server rejects.
     public static let wrongPassword = "wrong"
     public static let rejectedPassword = "nope"
-    /// A six digit code the server rejects.
     public static let invalidTotpCode = "000000"
 }
 

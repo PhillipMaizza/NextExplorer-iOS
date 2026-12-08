@@ -6,7 +6,6 @@ public enum TestHost {
     public static let example = "example.com"
     public static let exampleURLString = SampleServer.exampleURL.absoluteString
     public static let serverURLString = "https://\(server)"
-    /// The default test server with an explicit port.
     public static let serverWithPort = "\(server):8443"
     public static let firstServer = "a.example.com"
     public static let firstServerURLString = "https://a.example.com"

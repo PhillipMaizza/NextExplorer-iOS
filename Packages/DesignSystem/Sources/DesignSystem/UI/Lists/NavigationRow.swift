@@ -26,7 +26,6 @@ public struct DSNavigationRow: View {
         case standard
         /// Accent tinted title and icon: a soft destructive action (clear cache, ...).
         case accent
-        /// Error red title and icon.
         case destructive
     }
 

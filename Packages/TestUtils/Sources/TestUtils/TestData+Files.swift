@@ -17,7 +17,6 @@ public enum TestFile {
     public static let bPhoto = "b.jpg"
     public static let photo = "photo.jpg"
     public static let aPDF = "a.pdf"
-    /// A third photo name next to a.jpg and b.jpg.
     public static let cPhoto = "c.jpg"
     public static let byteCount: Int64 = 4_200_000
     public static let archive = "archive.zip"
@@ -31,25 +30,19 @@ public enum TestFile {
 
 public enum TestPath {
     public static let root = ""
-    /// A folder two levels below the root.
     public static let filesDocuments = "Files/Documents"
-    /// The Docs folder as a lowercase cache path.
     public static let docsLowercase = "docs"
     /// A photo inside Photos, pinned on its own in the Offline tab tests.
     public static let photosPhoto = "Photos/a.jpg"
     public static let docsNote = "Docs/n.txt"
     public static let docsNotes = "Docs/notes.txt"
-    /// A file inside Docs that does not exist yet.
     public static let docsNew = "Docs/new.txt"
-    /// A nested photo folder.
     public static let photos2026 = "Photos/2026"
     /// A folder three levels deep.
     public static let mediaPhotos2024 = "Media/Photos/2024"
     /// A folder two levels deep.
     public static let mediaPhotos = "Media/Photos"
-    /// A sibling folder under Documents.
     public static let documentsWork = "Documents/Work"
-    /// A Docs folder under a Home root.
     public static let homeDocs = "Home/Docs"
     public static let documentsReports = "Documents/Reports"
     public static let docsTrips = "Docs/Trips"

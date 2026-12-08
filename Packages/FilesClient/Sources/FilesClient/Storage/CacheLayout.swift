@@ -8,7 +8,6 @@ public enum CacheLayout {
     /// Thumbnails of files shared into the app, made from the local copy at upload time; in the
     /// App Group container, since the share extension writes them.
     public static let uploadThumbnailsName = "UploadThumbnails"
-    /// Under Caches.
     public static let previewCacheName = "PreviewCache"
     /// Per item slot directories inside `previewCacheName`.
     public static let previewNamespaceName = "preview"
