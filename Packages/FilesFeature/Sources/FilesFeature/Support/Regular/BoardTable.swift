@@ -19,6 +19,7 @@ extension View {
             .type(.body2(.regular))
         #if os(macOS)
             .alternatingRowBackgrounds(.disabled)
+            .background { MacTableFlatHeader() }
         #else
             .tint(Color.macChromeText)
         #endif
