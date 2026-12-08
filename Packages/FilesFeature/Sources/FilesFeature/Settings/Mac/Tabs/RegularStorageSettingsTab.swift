@@ -216,7 +216,7 @@ private struct RegularOfflineProgress: View {
     var body: some View {
         VStack(alignment: .leading, spacing: .space8) {
             HStack(alignment: .firstTextBaseline, spacing: .space16) {
-                Text(status)
+                Text(progress.barTitle)
                     .lineLimit(1)
                     .truncationMode(.middle)
                 Spacer(minLength: .zero)
@@ -234,13 +234,6 @@ private struct RegularOfflineProgress: View {
                     .buttonStyle(.macDS(.secondary, size: .small))
             }
         }
-    }
-
-    private var status: String {
-        if progress.phase == .downloading, !progress.currentName.isEmpty {
-            return L10n.Offline.downloadingName(progress.currentName)
-        }
-        return L10n.Offline.preparing
     }
 }
 

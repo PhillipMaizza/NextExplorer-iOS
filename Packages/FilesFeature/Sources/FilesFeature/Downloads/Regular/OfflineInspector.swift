@@ -222,19 +222,3 @@ private enum PreviewFixture {
 #Preview("Saved earlier") {
     PreviewFixture.inspector(PreviewFixture.saved)
 }
-
-extension OfflineTableRow {
-    var removeTitle: String {
-        switch self {
-        case .pinned: L10n.Common.remove
-        case .saved: L10n.Common.delete
-        }
-    }
-
-    var locationText: String {
-        switch self {
-        case let .pinned(usage): InspectorLocation.trail(parent: usage.parentPath)
-        case .saved: L10n.Offline.sectionSavedEarlier
-        }
-    }
-}

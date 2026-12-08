@@ -55,6 +55,22 @@ enum OfflineTableRow: Identifiable, Equatable {
     }
 }
 
+extension OfflineTableRow {
+    var removeTitle: String {
+        switch self {
+        case .pinned: L10n.Common.remove
+        case .saved: L10n.Common.delete
+        }
+    }
+
+    var locationText: String {
+        switch self {
+        case let .pinned(usage): InspectorLocation.trail(parent: usage.parentPath)
+        case .saved: L10n.Offline.sectionSavedEarlier
+        }
+    }
+}
+
 enum OfflineColumn: Hashable {
     case name, location, size
 
@@ -123,7 +139,7 @@ struct OfflineCell: View {
                 }
             }
         case .location:
-            Text(location)
+            Text(row.locationText)
                 .lineLimit(1)
                 .truncationMode(.head)
                 .foregroundStyle(.secondary)
@@ -131,13 +147,6 @@ struct OfflineCell: View {
             Text(FileSizeFormat.string(row.sortSize))
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
-        }
-    }
-
-    private var location: String {
-        switch row {
-        case let .pinned(usage): InspectorLocation.trail(parent: usage.parentPath)
-        case .saved: L10n.Offline.sectionSavedEarlier
         }
     }
 

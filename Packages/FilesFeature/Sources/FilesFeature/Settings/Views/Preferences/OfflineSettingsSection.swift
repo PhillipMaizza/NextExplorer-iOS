@@ -114,7 +114,7 @@ struct OfflineSettingsSection: View {
 
     private var progressRow: some View {
         VStack(alignment: .leading, spacing: Constants.progressSpacing) {
-            Text(statusText)
+            Text(progress.barTitle)
                 .type(.body3(.regular), style: .secondary)
                 .lineLimit(1)
                 // A slow breathing fade while a sync runs, so the row reads as actively working.
@@ -150,17 +150,6 @@ struct OfflineSettingsSection: View {
             }
         }
         .padding(.vertical, .space4)
-    }
-
-    private var statusText: String {
-        switch progress.phase {
-        case .preparing:
-            L10n.Offline.preparing
-        case .downloading where !progress.currentName.isEmpty:
-            L10n.Offline.downloadingName(progress.currentName)
-        default:
-            L10n.Offline.preparing
-        }
     }
 }
 
