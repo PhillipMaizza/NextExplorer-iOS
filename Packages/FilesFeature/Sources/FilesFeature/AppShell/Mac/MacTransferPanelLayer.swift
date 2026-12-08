@@ -44,7 +44,7 @@
         }
 
         private var isShown: Bool {
-            store.uploads.isSheetPresented || store.downloadQueue.isSheetPresented
+            store.transferSheet != nil
         }
 
         var body: some View {
@@ -57,18 +57,23 @@
                             .accessibilityHidden(true)
                             .transition(.opacity)
                     }
-                    if store.uploads.isSheetPresented {
+                    switch store.transferSheet {
+                    case .uploads:
                         UploadsView(
                             store: store.scope(state: \.uploads, action: \.uploads),
+                            close: dismiss,
                             onUploadMore: uploadHere.map { upload in { upload() } }
                         )
                         .transition(transition(.uploads, isActive: store.uploads.isActive, in: proxy))
-                    } else if store.downloadQueue.isSheetPresented {
+                    case .downloads:
                         DownloadQueueView(
                             store: store.scope(state: \.downloadQueue, action: \.downloadQueue),
+                            close: dismiss,
                             activity: activity
                         )
                         .transition(transition(.downloads, isActive: activity.isActive, in: proxy))
+                    case nil:
+                        EmptyView()
                     }
                 }
                 .frame(width: proxy.size.width, height: proxy.size.height)
@@ -78,11 +83,7 @@
         }
 
         private func dismiss() {
-            if store.uploads.isSheetPresented {
-                store.send(.uploads(.sheetPresented(false)))
-            } else {
-                store.send(.downloadQueue(.sheetPresented(false)))
-            }
+            store.send(.transferSheetPresented(nil))
         }
 
         private func transition(_ queue: TransferQueue, isActive: Bool, in proxy: GeometryProxy) -> AnyTransition {
@@ -125,7 +126,7 @@
             serverURL: SampleServer.cloudURL,
             user: User.preview
         )
-        state.uploads.isSheetPresented = true
+        state.transferSheet = .uploads
         return Color.macChrome
             .overlay {
                 MacTransferPanelLayer(

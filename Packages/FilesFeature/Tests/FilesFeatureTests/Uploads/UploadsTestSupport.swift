@@ -69,10 +69,9 @@ extension UploadsTestSupport {
         )
     }
 
-    func state(_ jobs: [Job] = [], isSheetPresented: Bool = false) -> State {
+    func state(_ jobs: [Job] = []) -> State {
         var state = State(serverURL: serverURL)
         state.jobs = IdentifiedArray(uniqueElements: jobs)
-        state.isSheetPresented = isSheetPresented
         return state
     }
 

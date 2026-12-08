@@ -16,7 +16,6 @@ public struct DownloadQueueFeature {
     public struct State: Equatable, Sendable {
         public var serverURL: URL
         public var jobs: IdentifiedArrayOf<DownloadJob> = []
-        public var isSheetPresented = false
         @Shared(.inMemory(DownloadAccountScope.sharedKey)) public var downloadScope = ""
 
         public init(serverURL: URL) {
@@ -39,8 +38,6 @@ public struct DownloadQueueFeature {
         case retryAllFailedTapped
         case clearFinishedTapped
         case clearCompletedTapped
-        case sheetPresented(Bool)
-        case barTapped
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -150,9 +147,6 @@ public struct DownloadQueueFeature {
                 discardStaged(state.jobs[id: id].map { [$0] } ?? [])
                 let wasPending = state.jobs[id: id].map { !$0.status.isTerminal } ?? false
                 state.jobs.remove(id: id)
-                if state.jobs.isEmpty {
-                    state.isSheetPresented = false
-                }
                 // Cancelling the last pending job means no download response will announce the
                 // drain, so items that already landed still need their confirmation and refresh.
                 let finished: Effect<Action> = wasPending && !state.isActive && state.savedCount > 0
@@ -167,7 +161,6 @@ public struct DownloadQueueFeature {
                     ? .send(.delegate(.queueFinished(state.finishSummary)))
                     : .none
                 state.jobs.removeAll()
-                state.isSheetPresented = false
                 return .merge(cancels + [finished])
 
             case .accountLeft:
@@ -191,24 +184,10 @@ public struct DownloadQueueFeature {
 
             case .clearFinishedTapped:
                 state.jobs.removeAll { $0.status.isTerminal }
-                if state.jobs.isEmpty {
-                    state.isSheetPresented = false
-                }
                 return .none
 
             case .clearCompletedTapped:
                 state.jobs.removeAll { $0.status == .completed }
-                if state.jobs.isEmpty {
-                    state.isSheetPresented = false
-                }
-                return .none
-
-            case let .sheetPresented(isPresented):
-                state.isSheetPresented = isPresented
-                return .none
-
-            case .barTapped:
-                state.isSheetPresented = true
                 return .none
 
             case .delegate:

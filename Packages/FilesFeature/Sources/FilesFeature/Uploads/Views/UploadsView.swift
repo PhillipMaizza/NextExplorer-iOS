@@ -8,6 +8,7 @@ import SwiftUI
 /// live progress, a cancel button while it runs, and retry on failure.
 struct UploadsView: View {
     @Bindable var store: StoreOf<UploadsFeature>
+    let close: () -> Void
     var onUploadMore: (() -> Void)?
     #if os(macOS)
         @Environment(\.locale) private var locale
@@ -104,16 +105,13 @@ struct UploadsView: View {
         guard store.isActive else { return nil }
         return close
     }
-
-    private func close() {
-        store.send(.sheetPresented(false))
-    }
 }
 
 #Preview {
     UploadsView(
         store: Store(initialState: UploadsFeature.State(serverURL: SampleServer.exampleURL)) {
             UploadsFeature()
-        }
+        },
+        close: {}
     )
 }

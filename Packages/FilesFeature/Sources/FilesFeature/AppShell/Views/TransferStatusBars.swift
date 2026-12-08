@@ -59,7 +59,7 @@ struct TransferStatusBars: View {
                 title: uploadBarTitle,
                 progress: store.uploads.currentJob?.progress ?? 0,
                 cancelLabel: L10n.Uploads.cancelAll,
-                onTap: { store.send(.uploads(.barTapped)) },
+                onTap: { store.send(.transferSheetPresented(.uploads)) },
                 onCancelAll: { store.send(.uploads(.cancelAllTapped), animation: DSMotion.stateFade) }
             )
         } else {
@@ -68,7 +68,7 @@ struct TransferStatusBars: View {
                 label: count == 1 ? L10n.Uploads.barFailedOne : L10n.Uploads.barFailedMany(count),
                 onRetry: { store.send(.uploads(.retryAllFailedTapped), animation: DSMotion.stateFade) },
                 onDismiss: { store.send(.uploads(.clearFinishedTapped), animation: DSMotion.stateFade) },
-                onTap: { store.send(.uploads(.barTapped)) }
+                onTap: { store.send(.transferSheetPresented(.uploads)) }
             )
         }
     }
@@ -83,7 +83,7 @@ struct TransferStatusBars: View {
                 progress: queue.currentJob?.progress,
                 detail: queue.currentJob.flatMap { DownloadProgressText.detail(for: $0, locale: locale) },
                 cancelLabel: L10n.DownloadQueue.cancelAll,
-                onTap: { store.send(.downloadQueue(.barTapped)) },
+                onTap: { store.send(.transferSheetPresented(.downloads)) },
                 onCancelAll: { store.send(.downloadQueue(.cancelAllTapped), animation: DSMotion.stateFade) }
             )
         } else {
@@ -94,7 +94,7 @@ struct TransferStatusBars: View {
                         .barFailedMany(queue.failedCount),
                 onRetry: { store.send(.downloadQueue(.retryAllFailedTapped), animation: DSMotion.stateFade) },
                 onDismiss: { store.send(.downloadQueue(.clearFinishedTapped), animation: DSMotion.stateFade) },
-                onTap: { store.send(.downloadQueue(.barTapped)) }
+                onTap: { store.send(.transferSheetPresented(.downloads)) }
             )
         }
     }

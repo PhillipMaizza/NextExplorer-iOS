@@ -102,17 +102,22 @@ public struct MainTabView: View {
                 )
             }
         #else
-            .sheet(isPresented: Binding(
-                get: { store.uploads.isSheetPresented },
-                set: { store.send(.uploads(.sheetPresented($0))) }
-            )) {
-                UploadsView(store: store.scope(state: \.uploads, action: \.uploads))
-            }
-            .sheet(isPresented: Binding(
-                get: { store.downloadQueue.isSheetPresented },
-                set: { store.send(.downloadQueue(.sheetPresented($0))) }
-            )) {
-                DownloadQueueView(store: store.scope(state: \.downloadQueue, action: \.downloadQueue))
+            .sheet(item: Binding(
+                get: { store.transferSheet },
+                set: { store.send(.transferSheetPresented($0)) }
+            )) { queue in
+                switch queue {
+                case .uploads:
+                    UploadsView(
+                        store: store.scope(state: \.uploads, action: \.uploads),
+                        close: { store.send(.transferSheetPresented(nil)) }
+                    )
+                case .downloads:
+                    DownloadQueueView(
+                        store: store.scope(state: \.downloadQueue, action: \.downloadQueue),
+                        close: { store.send(.transferSheetPresented(nil)) }
+                    )
+                }
             }
         #endif
         #if os(iOS)

@@ -124,7 +124,7 @@ struct MainTabToasts: ViewModifier {
             let titles = TransferStatusBars(store: store)
             switch queue {
             case .uploads:
-                guard !store.uploads.isSheetPresented else { return nil }
+                guard store.transferSheet != .uploads else { return nil }
                 guard store.uploads.isActive else { return finishedUploads }
                 return .transfer(
                     titles.uploadBarTitle,
@@ -145,7 +145,7 @@ struct MainTabToasts: ViewModifier {
                     ),
                     action: (L10n.Menu.showAll, {
                         closedTransfers.remove(.uploads)
-                        store.send(.uploads(.barTapped))
+                        store.send(.transferSheetPresented(.uploads))
                     })
                 )
             case .downloads:

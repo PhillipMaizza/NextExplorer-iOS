@@ -8,6 +8,7 @@ import SwiftUI
 /// cancel while it runs, retry on failure, and a shortcut to the Downloads tab.
 struct DownloadQueueView: View {
     @Bindable var store: StoreOf<DownloadQueueFeature>
+    let close: () -> Void
     #if os(macOS)
         var activity: DownloadActivity?
     #endif
@@ -112,10 +113,6 @@ struct DownloadQueueView: View {
         return close
     }
 
-    private func close() {
-        store.send(.sheetPresented(false))
-    }
-
     private func savedLabel(_ job: DownloadQueueFeature.DownloadJob) -> String {
         guard job.receivedBytes > 0 else { return L10n.DownloadQueue.statusSaved }
         return L10n.DownloadQueue.statusSaved + " · " + DownloadProgressText.bytes(job.receivedBytes, locale: locale)
@@ -161,7 +158,8 @@ private func previewJob(
             previewJob("Big.iso", kind: "iso", status: .failed(SampleName.serverUnreachable)),
         ])) {
             DownloadQueueFeature()
-        }
+        },
+        close: {}
     )
 }
 
@@ -169,6 +167,7 @@ private func previewJob(
     DownloadQueueView(
         store: Store(initialState: DownloadQueueFeature.State.preview([DownloadQueueFeature.DownloadJob]())) {
             DownloadQueueFeature()
-        }
+        },
+        close: {}
     )
 }

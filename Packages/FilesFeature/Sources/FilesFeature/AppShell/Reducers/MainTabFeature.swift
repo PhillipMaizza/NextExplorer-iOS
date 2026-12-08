@@ -44,6 +44,7 @@ public struct MainTabFeature {
         /// The trash as a sidebar section (iPad, Mac). Kept in memory only, so it ends with the session.
         public var trash: TrashFeature.State
         public var uploads: UploadsFeature.State
+        public var transferSheet: TransferQueue?
         public var downloadQueue: DownloadQueueFeature.State
         /// The offline download engine, a session lifetime sibling so its long running download
         /// effect survives the user leaving the Settings screen that started it.
@@ -172,6 +173,7 @@ public struct MainTabFeature {
         case openUploadedLocation(String)
         case dismissUploadToast
         case openDownloadsTab
+        case transferSheetPresented(TransferQueue?)
         case dismissDownloadToast
         case accountsSignedOut([String])
         case signedOutNoticeDismissed

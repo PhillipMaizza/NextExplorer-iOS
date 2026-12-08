@@ -14,7 +14,6 @@ public struct UploadsFeature {
     public struct State: Equatable, Sendable {
         public var serverURL: URL
         public var jobs: IdentifiedArrayOf<UploadJob> = []
-        public var isSheetPresented = false
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
@@ -40,8 +39,6 @@ public struct UploadsFeature {
         case retryAllFailedTapped
         case clearFinishedTapped
         case clearCompletedTapped
-        case sheetPresented(Bool)
-        case barTapped
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -173,9 +170,6 @@ public struct UploadsFeature {
                 let stagedURL = state.jobs[id: id]?.fileURL
                 let wasPending = state.jobs[id: id].map { !$0.status.isTerminal } ?? false
                 state.jobs.remove(id: id)
-                if state.jobs.isEmpty {
-                    state.isSheetPresented = false
-                }
                 // Cancelling the last pending job means no upload response will announce the
                 // drain, so files that already landed still need their folder refresh and toast.
                 let finished: Effect<Action> = wasPending && !state.isActive && state.completedCount > 0
@@ -195,7 +189,6 @@ public struct UploadsFeature {
                     ? .send(.delegate(.queueFinished(state.finishSummary)))
                     : .none
                 state.jobs.removeAll()
-                state.isSheetPresented = false
                 return .merge(cancels + [discard(stagedURLs), finished])
 
             case let .retryTapped(id):
@@ -221,14 +214,6 @@ public struct UploadsFeature {
             case .clearCompletedTapped:
                 return clear(&state) { $0 == .completed }
 
-            case let .sheetPresented(isPresented):
-                state.isSheetPresented = isPresented
-                return .none
-
-            case .barTapped:
-                state.isSheetPresented = true
-                return .none
-
             case .delegate:
                 return .none
             }
@@ -240,9 +225,6 @@ public struct UploadsFeature {
     private func clear(_ state: inout State, where shouldClear: (UploadJob.Status) -> Bool) -> Effect<Action> {
         let stagedURLs = state.jobs.filter { shouldClear($0.status) }.map(\.fileURL)
         state.jobs.removeAll { shouldClear($0.status) }
-        if state.jobs.isEmpty {
-            state.isSheetPresented = false
-        }
         return discard(stagedURLs)
     }
 

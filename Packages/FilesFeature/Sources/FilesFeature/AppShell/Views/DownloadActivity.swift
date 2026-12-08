@@ -135,11 +135,11 @@
         }
 
         func showAll() {
-            store.send(.downloadQueue(.barTapped))
+            store.send(.transferSheetPresented(.downloads))
         }
 
         func finishedNotification() -> DSToastMessage? {
-            guard !isActive, hasFailures, !store.downloadQueue.isSheetPresented else { return nil }
+            guard !isActive, hasFailures, store.transferSheet != .downloads else { return nil }
             return .transfer(
                 failureTitle,
                 id: TransferQueue.downloads.rawValue,
@@ -155,7 +155,7 @@
         }
 
         func notification(onShowAll: @escaping () -> Void) -> DSToastMessage? {
-            guard isActive, !store.downloadQueue.isSheetPresented else { return nil }
+            guard isActive, store.transferSheet != .downloads else { return nil }
             return .transfer(
                 title,
                 id: TransferQueue.downloads.rawValue,

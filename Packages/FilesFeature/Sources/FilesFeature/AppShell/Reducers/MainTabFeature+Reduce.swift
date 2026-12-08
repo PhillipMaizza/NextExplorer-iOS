@@ -233,12 +233,39 @@ extension MainTabFeature {
 
         case .openDownloadsTab:
             state.downloadToast = nil
-            state.downloadQueue.isSheetPresented = false
+            if state.transferSheet == .downloads {
+                state.transferSheet = nil
+            }
             state.selectedTab = .downloads
             return .send(.downloads(.refreshButtonTapped))
 
         case .dismissDownloadToast:
             state.downloadToast = nil
+            return .none
+
+        default:
+            return reduceTransferSheet(&state, action)
+        }
+    }
+
+    func reduceTransferSheet(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case let .transferSheetPresented(queue):
+            state.transferSheet = queue
+            return .none
+
+        case .uploads(.cancelJobTapped), .uploads(.cancelAllTapped), .uploads(.clearFinishedTapped),
+             .uploads(.clearCompletedTapped):
+            if state.uploads.jobs.isEmpty, state.transferSheet == .uploads {
+                state.transferSheet = nil
+            }
+            return .none
+
+        case .downloadQueue(.cancelJobTapped), .downloadQueue(.cancelAllTapped),
+             .downloadQueue(.clearFinishedTapped), .downloadQueue(.clearCompletedTapped):
+            if state.downloadQueue.jobs.isEmpty, state.transferSheet == .downloads {
+                state.transferSheet = nil
+            }
             return .none
 
         default:

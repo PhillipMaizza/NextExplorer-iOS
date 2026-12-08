@@ -2,7 +2,11 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-enum TransferQueue: String {
+public enum TransferQueue: String, Equatable, Sendable, Identifiable {
+    public var id: String {
+        rawValue
+    }
+
     case uploads
     case downloads
 

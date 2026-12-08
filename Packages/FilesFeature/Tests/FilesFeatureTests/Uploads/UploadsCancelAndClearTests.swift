@@ -35,15 +35,13 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
     }
 
     @Test
-    func cancellingTheOnlyJobClosesTheSheet() async {
+    func cancellingTheOnlyJob() async {
         let store = makeStore(state(
-            [job(TestFile.aText, 0, .failed(TestAccount.rejectedPassword))],
-            isSheetPresented: true
+            [job(TestFile.aText, 0, .failed(TestAccount.rejectedPassword))]
         ))
 
         await store.send(.cancelJobTapped(id: UUID(0))) {
             $0.jobs = []
-            $0.isSheetPresented = false
         }
         await store.receive(\.startNextIfIdle)
         await store.finish()
@@ -90,11 +88,10 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
     func cancelAllWithFinishedFilesReportsThemToTheParent() async {
         let store = makeStore(state([
             job(TestFile.aText, 0, .completed), job(TestFile.bText, 1, .uploading), job(TestFile.cText, 2, .queued),
-        ], isSheetPresented: true))
+        ]))
 
         await store.send(.cancelAllTapped) {
             $0.jobs = []
-            $0.isSheetPresented = false
         }
         await store.receive(.delegate(.queueFinished(
             summary(uploaded: 1, failed: 0, lastDestination: TestFolder.inbox, changedPaths: [TestFolder.inbox])
@@ -121,15 +118,13 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
     }
 
     @Test
-    func clearRemovesFinishedJobsDiscardsTheirFilesAndClosesAnEmptySheet() async {
+    func clearRemovesFinishedJobsDiscardsTheirFiles() async {
         let store = makeStore(state(
-            [job(TestFile.aText, 0, .completed), job(TestFile.bText, 1, .failed(TestAccount.rejectedPassword))],
-            isSheetPresented: true
+            [job(TestFile.aText, 0, .completed), job(TestFile.bText, 1, .failed(TestAccount.rejectedPassword))]
         ))
 
         await store.send(.clearFinishedTapped) {
             $0.jobs = []
-            $0.isSheetPresented = false
         }
         await store.finish()
         #expect(Set(discarded.value) == [fileURL(TestFile.aText), fileURL(TestFile.bText)])
@@ -138,22 +133,20 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
     @Test
     func clearCompletedKeepsFailedJobsAndTheirFiles() async {
         let failed = job(TestFile.bText, 1, .failed(TestAccount.rejectedPassword))
-        let store = makeStore(state([job(TestFile.aText, 0, .completed), failed], isSheetPresented: true))
+        let store = makeStore(state([job(TestFile.aText, 0, .completed), failed]))
 
         await store.send(.clearCompletedTapped) { $0.jobs = [failed] }
         await store.finish()
-        #expect(store.state.isSheetPresented)
         #expect(discarded.value == [fileURL(TestFile.aText)])
     }
 
     @Test
-    func clearKeepsJobsThatAreStillRunningAndTheSheetOpen() async {
+    func clearKeepsJobsThatAreStillRunning() async {
         let running = job(TestFile.bText, 1, .uploading)
-        let store = makeStore(state([job(TestFile.aText, 0, .completed), running], isSheetPresented: true))
+        let store = makeStore(state([job(TestFile.aText, 0, .completed), running]))
 
         await store.send(.clearFinishedTapped) { $0.jobs = [running] }
         await store.finish()
-        #expect(store.state.isSheetPresented)
         #expect(discarded.value == [fileURL(TestFile.aText)])
     }
 }
