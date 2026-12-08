@@ -162,7 +162,7 @@ public struct TrashFolderFeature {
 
             case let .textResponse(result):
                 if let error = state.text.receive(result) {
-                    state.notice = .after(state.notice, text: error.userMessage, isFailure: true)
+                    state.notice = .after(state.notice, text: error.userMessage, kind: .failure)
                 }
                 return .none
 

@@ -33,7 +33,7 @@ extension TrashFeatureTests {
             $0.confirmation = nil
             $0.notice = TrashNotice(
                 text: L10n.Trash.deletedPermanently(1) + "\n" + L10n.Trash.notDeleted(1) + " " + L10n.Trash.failureBusy,
-                isFailure: false,
+                kind: .success,
                 sequence: 1
             )
         }
@@ -58,7 +58,7 @@ extension TrashFeatureTests {
         await store.receive(\.purgeResponse.success) {
             $0.confirmPhase = .idle
             $0.confirmation = nil
-            $0.notice = TrashNotice(text: L10n.Trash.deletedPermanently(1), isFailure: false, sequence: 1)
+            $0.notice = TrashNotice(text: L10n.Trash.deletedPermanently(1), kind: .success, sequence: 1)
         }
         await store.receive(\.loadResponse.success) { $0.items = [] }
     }
@@ -81,7 +81,7 @@ extension TrashFeatureTests {
             $0.confirmation = nil
             $0.notice = TrashNotice(
                 text: L10n.Trash.emptied(1) + "\n" + L10n.Trash.leftBehind(1),
-                isFailure: false,
+                kind: .success,
                 sequence: 1
             )
         }
@@ -123,7 +123,7 @@ extension TrashFeatureTests {
             size: 0,
             kind: ""
         )
-        let notice = TrashNotice(text: L10n.Trash.restored(1), isFailure: false, isUndoable: true, sequence: 1)
+        let notice = TrashNotice(text: L10n.Trash.restored(1), kind: .undoable, sequence: 1)
         var state = loadedState([photos])
         var folder = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: photos)
         folder.restore.notice = notice

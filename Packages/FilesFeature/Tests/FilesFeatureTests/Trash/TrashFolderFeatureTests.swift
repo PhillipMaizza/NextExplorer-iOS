@@ -166,7 +166,7 @@ struct TrashFolderFeatureTests {
         await store.receive(\.restore.restore) { $0.restore.phase = .inPlace }
         await store.receive(\.restore.response.success) {
             $0.restore.phase = .idle
-            $0.restore.notice = TrashNotice(text: L10n.Trash.restored(2), isFailure: false, sequence: 1)
+            $0.restore.notice = TrashNotice(text: L10n.Trash.restored(2), kind: .success, sequence: 1)
         }
         await store.receive(.restore(.delegate(.finished))) {
             $0.phase = .loading
@@ -200,7 +200,7 @@ struct TrashFolderFeatureTests {
         }
         await store.receive(\.restore.response.success) {
             $0.restore.phase = .idle
-            $0.restore.notice = TrashNotice(text: L10n.Trash.restored(1), isFailure: false, sequence: 1)
+            $0.restore.notice = TrashNotice(text: L10n.Trash.restored(1), kind: .success, sequence: 1)
         }
         await store.receive(.restore(.delegate(.finished))) { $0.mode = .browsing }
         await store.receive(.delegate(.restored(isWholeFolder: true)))
@@ -243,7 +243,7 @@ struct TrashFolderFeatureTests {
         }
         await store.receive(\.textResponse.failure) {
             $0.text = .closed
-            $0.notice = TrashNotice(text: "Too large", isFailure: true, sequence: 1)
+            $0.notice = TrashNotice(text: "Too large", kind: .failure, sequence: 1)
         }
     }
 

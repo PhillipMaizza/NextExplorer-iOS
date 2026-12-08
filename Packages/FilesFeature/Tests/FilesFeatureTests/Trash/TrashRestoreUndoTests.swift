@@ -60,13 +60,13 @@ struct TrashRestoreUndoTests {
                 size: 0,
                 kind: ""
             )]
-            $0.notice = TrashNotice(text: summary, isFailure: false, isUndoable: true, sequence: 1)
+            $0.notice = TrashNotice(text: summary, kind: .undoable, sequence: 1)
         }
         await store.receive(.delegate(.finished))
 
         await store.send(.undoTapped) { $0.undoable = [] }
         await store.receive(\.undoResponse.success) {
-            $0.notice = TrashNotice(text: L10n.Trash.movedToTrash(1), isFailure: false, sequence: 2)
+            $0.notice = TrashNotice(text: L10n.Trash.movedToTrash(1), kind: .success, sequence: 2)
         }
         await store.receive(.delegate(.finished))
         #expect(sent.value.map(\.name) == [Constants.restoredName])
@@ -84,7 +84,7 @@ struct TrashRestoreUndoTests {
         await store.send(.restore(.items(["t3"]), shareCount: 0)) { $0.phase = .inPlace }
         await store.receive(\.response.success) {
             $0.phase = .idle
-            $0.notice = TrashNotice(text: L10n.Trash.restored(1), isFailure: false, sequence: 1)
+            $0.notice = TrashNotice(text: L10n.Trash.restored(1), kind: .success, sequence: 1)
         }
         await store.receive(.delegate(.finished))
         await store.send(.undoTapped)
@@ -101,12 +101,12 @@ struct TrashRestoreUndoTests {
         await store.receive(\.response.success) {
             $0.phase = .idle
             $0.undoable = TrashRestoreFeature.restoredItems(in: TrashActionResult(items: [restored]))
-            $0.notice = TrashNotice(text: summary, isFailure: false, isUndoable: true, sequence: 1)
+            $0.notice = TrashNotice(text: summary, kind: .undoable, sequence: 1)
         }
         await store.receive(.delegate(.finished))
         await store.send(.undoTapped) { $0.undoable = [] }
         await store.receive(\.undoResponse.failure) {
-            $0.notice = TrashNotice(text: FilesClientError.offline.userMessage, isFailure: true, sequence: 2)
+            $0.notice = TrashNotice(text: FilesClientError.offline.userMessage, kind: .failure, sequence: 2)
         }
         await store.receive(.delegate(.finished))
     }

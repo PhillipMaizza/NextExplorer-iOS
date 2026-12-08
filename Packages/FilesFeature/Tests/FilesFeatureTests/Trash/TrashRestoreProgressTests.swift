@@ -53,7 +53,7 @@ struct TrashRestoreProgressTests {
         await store.receive(\.progressed) { $0.phase = .toFolder(progress: Constants.halfway) }
         await store.receive(\.response.success) {
             $0.phase = .idle
-            $0.notice = TrashNotice(text: L10n.Trash.restored(1), isFailure: false, sequence: 1)
+            $0.notice = TrashNotice(text: L10n.Trash.restored(1), kind: .success, sequence: 1)
         }
         await store.receive(.delegate(.finished))
     }
