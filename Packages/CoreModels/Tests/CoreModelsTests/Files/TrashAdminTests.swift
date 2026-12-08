@@ -110,7 +110,7 @@ struct TrashAdminTests {
 
         #expect(zone.kind == .userVolume)
         #expect(!zone.isAvailable)
-        #expect(zone.reason == "replaced")
+        #expect(zone.reason == .replaced)
         #expect(zone.budgetBytes == nil)
         #expect(zone.usedFraction == 0)
     }

@@ -161,7 +161,7 @@
                     lastPass: pass
                 )
             case .backupDisk:
-                TrashZone(id: "zone-\(zone)", name: zone.rawValue, isAvailable: false, reason: "missing")
+                TrashZone(id: "zone-\(zone)", name: zone.rawValue, isAvailable: false, reason: .missing)
             }
         }
     }

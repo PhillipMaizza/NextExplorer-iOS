@@ -181,12 +181,17 @@ public struct TrashZone: Equatable, Sendable, Decodable, Identifiable {
         case userVolume = "user-volume"
     }
 
+    public enum Reason: String, Sendable {
+        case missing
+        case replaced
+        case unreadable
+    }
+
     public let id: String
     public let kind: Kind
     public let name: String
     public let isAvailable: Bool
-    /// Why it is unavailable: `missing`, `replaced` or `unreadable`.
-    public let reason: String?
+    public let reason: Reason?
     public let itemCount: Int
     public let usedBytes: Int
     public let versionCount: Int
@@ -202,7 +207,7 @@ public struct TrashZone: Equatable, Sendable, Decodable, Identifiable {
         kind: Kind = .volume,
         name: String,
         isAvailable: Bool = true,
-        reason: String? = nil,
+        reason: Reason? = nil,
         itemCount: Int = 0,
         usedBytes: Int = 0,
         versionCount: Int = 0,
@@ -240,7 +245,7 @@ public struct TrashZone: Equatable, Sendable, Decodable, Identifiable {
         kind = rawKind.flatMap(Kind.init(rawValue:)) ?? .volume
         name = try container.value(.name, "")
         isAvailable = try container.value(.available, true)
-        reason = try container.decodeIfPresent(String.self, forKey: .reason)
+        reason = try container.decodeIfPresent(String.self, forKey: .reason).flatMap(Reason.init(rawValue:))
         itemCount = try container.value(.itemCount, 0)
         usedBytes = try container.value(.usedBytes, 0)
         versionCount = try container.value(.versionCount, 0)

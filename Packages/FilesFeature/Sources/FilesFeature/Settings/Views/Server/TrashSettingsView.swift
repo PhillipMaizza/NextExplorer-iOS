@@ -197,7 +197,10 @@ struct TrashSettingsView: View {
     private func zoneCard(_ zone: TrashZone) -> some View {
         Card {
             VStack(alignment: .leading, spacing: .space4) {
-                Text(Self.label(for: zone)).type(.body2(.semibold), style: .primaryOnSurface)
+                Text(zone.kind.label(name: zone.name, ownerName: zone.ownerName)).type(
+                    .body2(.semibold),
+                    style: .primaryOnSurface
+                )
                 Text(Self.state(for: zone))
                     .type(.body3(.regular), style: zone.isAvailable ? .secondary : .error)
             }
@@ -221,20 +224,12 @@ struct TrashSettingsView: View {
         }
     }
 
-    static func label(for zone: TrashZone) -> String {
-        switch zone.kind {
-        case .personal: L10n.TrashSettings.zoneKindPersonal(zone.ownerName ?? zone.name)
-        case .userVolume: L10n.TrashSettings.zoneKindUserVolume(zone.name)
-        case .volume: zone.name
-        }
-    }
-
     static func state(for zone: TrashZone) -> String {
         guard !zone.isAvailable else { return L10n.TrashSettings.available }
         switch zone.reason {
-        case "replaced": return L10n.TrashSettings.unavailableReplaced
-        case "unreadable": return L10n.TrashSettings.unavailableUnreadable
-        default: return L10n.TrashSettings.unavailableMissing
+        case .replaced: return L10n.TrashSettings.unavailableReplaced
+        case .unreadable: return L10n.TrashSettings.unavailableUnreadable
+        case .missing, nil: return L10n.TrashSettings.unavailableMissing
         }
     }
 
@@ -313,7 +308,7 @@ enum PreviewZones {
         kind: .personal,
         name: "alice",
         isAvailable: false,
-        reason: "missing",
+        reason: .missing,
         itemCount: 1,
         usedBytes: 4_000
     )

@@ -66,7 +66,7 @@ struct RegularTrashZoneRow: View {
         VStack(alignment: .leading, spacing: .zero) {
             FormRow {
                 VStack(alignment: .leading, spacing: .space2) {
-                    Text(TrashSettingsView.label(for: zone))
+                    Text(zone.kind.label(name: zone.name, ownerName: zone.ownerName))
                     if zone.isAvailable {
                         Text(counts).type(.body3(.regular), style: .secondary)
                     }
