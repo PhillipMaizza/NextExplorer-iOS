@@ -36,7 +36,7 @@ struct VLCPlayerView: View {
         /// reaches it, while the arrow keys still bubble up to the router.
         @FocusState private var isKeyboardFocused: Bool
     #endif
-    @State private var stage = PlayerChromeStage.controlsShown
+    @State private var stage: PlayerChromeStage
 
     init(
         item: FileItem,
@@ -44,8 +44,10 @@ struct VLCPlayerView: View {
         serverURL: URL,
         onDismiss: @escaping () -> Void,
         actions: PreviewItemActions = PreviewItemActions(),
-        isEmbedded: Bool = false
+        isEmbedded: Bool = false,
+        stage: PlayerChromeStage = .controlsShown
     ) {
+        _stage = State(initialValue: stage)
         self.item = item
         self.url = url
         self.serverURL = serverURL
@@ -147,7 +149,8 @@ struct VLCPlayerView: View {
                     OrientationLock.shared.unlock()
                 }
                 // Checked once here, not in init: SwiftUI rebuilds the struct on every parent update.
-                let isBlocked = !url.isFileURL && ClientIdentityStore.shared.hasCertificate(for: url)
+                let isBlocked = stage.isBlockedByClientCertificate
+                    || !url.isFileURL && ClientIdentityStore.shared.hasCertificate(for: url)
                 stage.streamChecked(isBlocked: isBlocked)
                 guard !isBlocked else { return }
                 controller.start(url: url)
