@@ -3,6 +3,13 @@ import DesignSystem
 import Localization
 import SwiftUI
 
+private enum Constants {
+    static let badgeSize: CGFloat = .size16
+    static let badgeGlyph: CGFloat = 9
+    static let badgeRing: CGFloat = 1.5
+    static let badgeOffset: CGFloat = .space4
+}
+
 struct BrowseNameCell: View {
     let item: FileItem
     let title: String
@@ -21,6 +28,11 @@ struct BrowseNameCell: View {
         HStack(spacing: .space8) {
             FileTile(item: item, serverURL: serverURL, glyph: glyph)
                 .previewMatchedSource(matchedSource)
+                .overlay(alignment: .bottomTrailing) {
+                    if isLaunchFolder {
+                        launchBadge
+                    }
+                }
             #if os(macOS)
                 if isRenaming {
                     InlineRenameField(
@@ -35,9 +47,6 @@ struct BrowseNameCell: View {
             #else
                 name
             #endif
-            if isLaunchFolder {
-                TableBadge(image: IconKit.homeFill, label: L10n.Settings.rowOpensAtLaunch)
-            }
             if isOffline {
                 TableBadge(image: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
             }
@@ -45,6 +54,21 @@ struct BrowseNameCell: View {
                 TableBadge(image: IconKit.starFill, label: L10n.Favorites.accessibilityBadge)
             }
         }
+    }
+
+    private var launchBadge: some View {
+        Circle()
+            .fill(Color.accent)
+            .frame(width: Constants.badgeSize, height: Constants.badgeSize)
+            .overlay {
+                IconKit.homeFill
+                    .iconFrame(Constants.badgeGlyph)
+                    .foregroundStyle(Color.white)
+            }
+            .overlay(Circle().strokeBorder(Color.macCard, lineWidth: Constants.badgeRing))
+            .offset(x: Constants.badgeOffset, y: Constants.badgeOffset)
+            .accessibilityElement()
+            .accessibilityLabel(L10n.Settings.rowOpensAtLaunch)
     }
 
     private var name: some View {

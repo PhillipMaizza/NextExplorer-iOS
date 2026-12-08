@@ -63,7 +63,7 @@ struct FileSummaryView<Action: View>: View {
             }
 
             if let message {
-                DSNote(message, kind: .error, surface: .plain, alignment: .center)
+                DSNote(message, kind: .error, surface: .text, alignment: .center)
             }
 
             action()

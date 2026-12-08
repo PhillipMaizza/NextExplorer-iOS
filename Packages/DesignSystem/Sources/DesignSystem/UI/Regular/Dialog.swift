@@ -48,6 +48,7 @@ public struct FormSheet<Content: View, Below: View>: View {
     var isConfirmEnabled = true
     var phase = FormSheetPhase.editing
     var errorMessage: String?
+    var onRetry: (() -> Void)?
     /// `nil` hides Cancel, for a sheet whose only way out is its confirm button.
     var cancelTitle: String? = L10n.Common.cancel
     /// An extra button left of Cancel, such as "View in Shared".
@@ -70,6 +71,7 @@ public struct FormSheet<Content: View, Below: View>: View {
         isConfirmEnabled: Bool = true,
         phase: FormSheetPhase = .editing,
         errorMessage: String? = nil,
+        onRetry: (() -> Void)? = nil,
         cancelTitle: String? = L10n.Common.cancel,
         secondaryTitle: String? = nil,
         onSecondary: @escaping () -> Void = {},
@@ -89,6 +91,7 @@ public struct FormSheet<Content: View, Below: View>: View {
         self.isConfirmEnabled = isConfirmEnabled
         self.phase = phase
         self.errorMessage = errorMessage
+        self.onRetry = onRetry
         self.cancelTitle = cancelTitle
         self.secondaryTitle = secondaryTitle
         self.onSecondary = onSecondary
@@ -122,7 +125,7 @@ public struct FormSheet<Content: View, Below: View>: View {
             .animation(DSMotion.pop, value: phase.isSuccess)
             FormSheetFields(layout: layout, content: content)
             below()
-            DSFieldError(message: errorMessage)
+            DSFieldError(message: errorMessage, onRetry: onRetry)
             DialogButtons(
                 confirmTitle: confirmTitle,
                 isConfirmEnabled: isConfirmEnabled,
@@ -155,6 +158,7 @@ public extension FormSheet where Below == EmptyView {
         isConfirmEnabled: Bool = true,
         phase: FormSheetPhase = .editing,
         errorMessage: String? = nil,
+        onRetry: (() -> Void)? = nil,
         cancelTitle: String? = L10n.Common.cancel,
         secondaryTitle: String? = nil,
         onSecondary: @escaping () -> Void = {},
@@ -173,6 +177,7 @@ public extension FormSheet where Below == EmptyView {
             isConfirmEnabled: isConfirmEnabled,
             phase: phase,
             errorMessage: errorMessage,
+            onRetry: onRetry,
             cancelTitle: cancelTitle,
             secondaryTitle: secondaryTitle,
             onSecondary: onSecondary,
@@ -191,14 +196,16 @@ public extension FormSheet where Below == EmptyView {
 /// A field with its error underneath, for the rows of a `FormSheet`.
 public struct DSFieldError: View {
     let message: String?
+    let onRetry: (() -> Void)?
 
-    public init(message: String?) {
+    public init(message: String?, onRetry: (() -> Void)? = nil) {
         self.message = message
+        self.onRetry = onRetry
     }
 
     public var body: some View {
         if let message {
-            DSNote(message, kind: .error)
+            DSNote(message, kind: .error, actionTitle: onRetry == nil ? nil : L10n.Common.retry, action: onRetry ?? {})
                 .padding(.top, .space8)
                 .contentTransition(.opacity)
                 .animation(DSMotion.stateFade, value: message)

@@ -15,18 +15,17 @@ public struct RegularTransferStatus: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: .space8) {
-            HStack(alignment: .firstTextBaseline, spacing: .space16) {
-                if let fileName {
-                    Text(fileName)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-                }
-                Spacer(minLength: .zero)
+            if let fileName {
+                Text(fileName)
+                    .type(.body3(.regular))
+                    .foregroundStyle(Color.secondaryDS)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+            }
+            RegularProgressBar(value: fraction, tint: tint)
+            if timeLeft != nil || fraction != nil {
                 RegularTransferProgressLabel(timeLeft: timeLeft, fraction: fraction)
             }
-            .type(.body3(.regular))
-            .foregroundStyle(Color.secondaryDS)
-            RegularProgressBar(value: fraction, tint: tint)
         }
     }
 }

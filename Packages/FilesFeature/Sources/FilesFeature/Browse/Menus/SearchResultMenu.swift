@@ -25,7 +25,7 @@ struct SearchResultLocationMenu: View {
 
     var body: some View {
         Button(action: onShowInFolder) {
-            Label { Text(L10n.Browse.showInEnclosingFolder) } icon: { IconKit.folderFill }
+            Label { Text(L10n.Browse.showInEnclosingFolder) } icon: { IconKit.folder }
         }
         Button { PlatformPasteboard.copy(result.id) } label: {
             Label { Text(L10n.Menu.copyPath) } icon: { IconKit.copy }

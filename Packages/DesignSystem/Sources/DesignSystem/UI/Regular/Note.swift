@@ -10,6 +10,10 @@ public extension View {
     }
 }
 
+enum DSGlyphAlignment {
+    static let baselineDrop: CGFloat = 5
+}
+
 public struct DSNote: View {
     public enum Kind: Sendable {
         case error
@@ -20,6 +24,7 @@ public struct DSNote: View {
     public enum Surface: Sendable {
         case tinted
         case plain
+        case text
     }
 
     public enum Alignment: Sendable {
@@ -88,10 +93,11 @@ public struct DSNote: View {
             alignment: title == nil && (action == nil || placement == .trailing) ? .center : .firstTextBaseline,
             spacing: .space8
         ) {
-            if alignment == .leading {
+            if alignment == .leading, surface != .text {
                 (icon ?? kind.icon)
                     .iconFrame(.iconSmall)
                     .foregroundStyle(kind.tint)
+                    .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + DSGlyphAlignment.baselineDrop }
                     .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: .space4) {
@@ -99,7 +105,7 @@ public struct DSNote: View {
                     Text(title).type(.body2(.semibold))
                 }
                 Text(text)
-                    .type(.body3(.regular), style: title == nil ? .primaryOnSurface : .secondary)
+                    .type(.body3(.regular), style: textStyle)
                     .multilineTextAlignment(alignment == .center ? .center : .leading)
                     .fixedSize(horizontal: placement == .trailing, vertical: true)
                 if let action, placement == .below {
@@ -116,6 +122,13 @@ public struct DSNote: View {
         .frame(maxWidth: .infinity, alignment: alignment == .center ? .center : .leading)
     }
 
+    private var textStyle: Typography.TextStyle {
+        switch surface {
+        case .text: .custom(kind.textTint)
+        case .tinted, .plain: title == nil ? .primaryOnSurface : .secondary
+        }
+    }
+
     private func actionButton(_ action: (title: String, run: () -> Void)) -> some View {
         Button(action.title, action: action.run)
             .buttonStyle(.macDS(.primary, size: .small))
@@ -129,6 +142,13 @@ extension DSNote.Kind {
         case .error: IconKit.errorFill
         case .warning: IconKit.warningFill
         case .info: IconKit.infoFill
+        }
+    }
+
+    var textTint: Color {
+        switch self {
+        case .error: .negativeText
+        case .warning, .info: tint
         }
     }
 

@@ -64,16 +64,7 @@ struct LoginServerPage: View {
             }
             message
             certificate
-            if canAddCertificate {
-                Button {
-                    isHostFocused = false
-                    store.send(.changeClientCertificateTapped)
-                } label: {
-                    Label { Text(L10n.Login.addClientCertificate) } icon: { IconKit.lock }
-                }
-                .buttonStyle(.macDS(.tertiary, size: .small))
-                .transition(.opacity)
-            }
+            inlineCertificate
             DialogButtons(
                 confirmTitle: L10n.Login.continueButton,
                 isConfirmEnabled: !store.host.isEmpty,

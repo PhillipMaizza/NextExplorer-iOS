@@ -5,7 +5,6 @@
 
     private enum Metrics {
         static let width: CGFloat = 360
-        static let glyphBaselineDrop: CGFloat = 5
     }
 
     struct DSNotificationCard: View {
@@ -71,7 +70,7 @@
                     .frame(maxWidth: .infinity, alignment: .leading)
                     if isCloseable {
                         closeButton.alignmentGuide(.firstTextBaseline) {
-                            $0[VerticalAlignment.center] + Metrics.glyphBaselineDrop
+                            $0[VerticalAlignment.center] + DSGlyphAlignment.baselineDrop
                         }
                     }
                 }
@@ -94,14 +93,14 @@
         private var actions: some View {
             if message.actionTitle != nil && message.action != nil || message.transfer != nil {
                 HStack(spacing: .space8) {
+                    Spacer(minLength: .zero)
+                    if let transfer = message.transfer {
+                        Button(transfer.cancelTitle, action: transfer.cancel)
+                            .buttonStyle(.macDS(.outline, size: .small))
+                    }
                     if let actionTitle = message.actionTitle, message.action != nil {
                         Button(actionTitle, action: onAction)
                             .buttonStyle(.macDS(.primary, size: .small))
-                    }
-                    if let transfer = message.transfer {
-                        Spacer(minLength: .zero)
-                        Button(transfer.cancelTitle, action: transfer.cancel)
-                            .buttonStyle(.macDS(.outline, size: .small))
                     }
                 }
                 .padding(.top, .space16)
@@ -117,7 +116,7 @@
                     .accessibilityHidden(true)
             } else {
                 DSSpinner(size: .small)
-                    .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + Metrics.glyphBaselineDrop }
+                    .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + DSGlyphAlignment.baselineDrop }
             }
         }
 

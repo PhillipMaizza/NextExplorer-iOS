@@ -176,16 +176,24 @@ public extension FormRow where Label == Text {
 public struct FormRowTitle: View {
     private let title: String
     private let subtitle: String
+    private let icon: Image?
 
-    public init(title: String, subtitle: String) {
+    public init(title: String, subtitle: String, icon: Image? = nil) {
         self.title = title
         self.subtitle = subtitle
+        self.icon = icon
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: .space2) {
-            Text(title)
-            Text(subtitle).type(.body3(.regular), style: .secondary)
+        HStack(spacing: .space12) {
+            if let icon {
+                icon.iconFrame(.iconSmall)
+                    .accessibilityHidden(true)
+            }
+            VStack(alignment: .leading, spacing: .space2) {
+                Text(title)
+                Text(subtitle).type(.body3(.regular), style: .secondary)
+            }
         }
     }
 }

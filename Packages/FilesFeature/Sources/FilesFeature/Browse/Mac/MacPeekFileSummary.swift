@@ -37,7 +37,7 @@
                     .type(.body3(.regular), style: .secondary)
                     .monospacedDigit()
                 if let notice = message {
-                    DSNote(notice, kind: .error, surface: .plain, alignment: .center)
+                    DSNote(notice, kind: .error, surface: .text, alignment: .center)
                 }
                 actions
                     .padding(.top, .space8)

@@ -120,9 +120,9 @@ struct RegularTwoFactorSheet: View {
             HStack(spacing: .space8) {
                 Spacer()
                 Button(L10n.TwoFactor.copyCodesButton) { PlatformPasteboard.copySecret(text) }
-                    .buttonStyle(.macDS(.secondary, size: FormSheetMetrics.buttonSize))
+                    .buttonStyle(.macDS(.outline, size: FormSheetMetrics.buttonSize))
                 ShareLink(item: text) { Text(L10n.TwoFactor.shareCodesButton) }
-                    .buttonStyle(.macDS(.secondary, size: FormSheetMetrics.buttonSize))
+                    .buttonStyle(.macDS(.outline, size: FormSheetMetrics.buttonSize))
                 Button(L10n.TwoFactor.recoveryDoneButton) { store.send(.recoveryCodesDoneTapped) }
                     .buttonStyle(.macDS(.primary, size: FormSheetMetrics.buttonSize))
                     .keyboardShortcut(.defaultAction)
@@ -174,7 +174,8 @@ struct RegularTwoFactorSheet: View {
                 length: TwoFactorFeature.State.codeLength,
                 isInvalid: store.errorMessage != nil,
                 accessibilityLabel: L10n.TwoFactor.codeAccessibilityLabel,
-                accessibilityIdentifier: AccessibilityIdentifiers.Settings.twoFactorCodeField
+                accessibilityIdentifier: AccessibilityIdentifiers.Settings.twoFactorCodeField,
+                alignment: .center
             )
             .onAppear { isCodeFocused = true }
         }

@@ -8,7 +8,6 @@ private enum Metrics {
     static let avatarSize: CGFloat = .size56
     static let fieldWidth: CGFloat = 300
     static let tallRowHeight: CGFloat = .size64
-    static let accountActionWidth: CGFloat = 140
 }
 
 struct RegularUserDetailForm: View {
@@ -104,16 +103,15 @@ struct RegularUserDetailForm: View {
         FormRow {
             FormRowTitle(
                 title: L10n.UserDetail.roleAdmin,
-                subtitle: user.isAdmin ? L10n.UserDetail.roleAdminLocked : L10n.UserDetail.roleAdminSubtitle
+                subtitle: user.isAdmin ? L10n.UserDetail.roleAdminLocked : L10n.UserDetail.roleAdminSubtitle,
+                icon: IconKit.shield
             )
         } control: {
             if store.isUpdatingRoles {
                 RegularSpinner()
             } else if !user.isAdmin {
-                Button { store.send(.grantAdminTapped) } label: {
-                    accountActionLabel(L10n.UserDetail.roleGrantAdmin, icon: IconKit.shield)
-                }
-                .buttonStyle(.macDS(.secondary, size: .small))
+                Button(L10n.UserDetail.roleGrantAdmin) { store.send(.grantAdminTapped) }
+                    .buttonStyle(.macDS(.secondary, size: .small))
             }
         }
         .frame(minHeight: Metrics.tallRowHeight)
@@ -130,23 +128,18 @@ struct RegularUserDetailForm: View {
                 FormRow {
                     FormRowTitle(
                         title: L10n.UserDetail.dangerZoneRemoveUser,
-                        subtitle: L10n.UserDetail.dangerZoneSubtitle
+                        subtitle: L10n.UserDetail.dangerZoneSubtitle,
+                        icon: IconKit.delete
                     )
                 } control: {
-                    Button(role: .destructive) { store.send(.deleteUserTapped(user)) } label: {
-                        accountActionLabel(L10n.UserDetail.dangerZoneRemoveUser, icon: IconKit.delete)
+                    Button(L10n.UserDetail.dangerZoneRemoveUser, role: .destructive) {
+                        store.send(.deleteUserTapped(user))
                     }
                     .buttonStyle(.macDS(.outline, size: .small))
                 }
                 .frame(minHeight: Metrics.tallRowHeight)
             }
         }
-    }
-
-    private func accountActionLabel(_ title: String, icon: Image) -> some View {
-        Label { Text(title) } icon: { icon }
-            .labelStyle(.titleAndIcon)
-            .frame(minWidth: Metrics.accountActionWidth)
     }
 
     private var securityTab: some View {

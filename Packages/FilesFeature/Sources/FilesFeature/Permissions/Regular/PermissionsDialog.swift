@@ -22,6 +22,7 @@ struct PermissionsDialog: View {
             isConfirmEnabled: store.isDirty,
             phase: FormSheetPhase(isWorking: store.saveStep.isBusy),
             errorMessage: store.actionError ?? store.phase.errorMessage,
+            onRetry: store.permissions == nil && store.phase.errorMessage != nil ? { store.send(.onAppear) } : nil,
             layout: .stacked,
             onCancel: { dismiss() },
             onConfirm: { store.send(.saveTapped) }
@@ -29,8 +30,7 @@ struct PermissionsDialog: View {
             if store.phase == .loading, store.permissions == nil {
                 RegularSpinner().frame(maxWidth: .infinity)
             } else if store.permissions == nil, store.phase.errorMessage != nil {
-                Button(L10n.Common.retry) { store.send(.onAppear) }
-                    .buttonStyle(.macDS(.secondary))
+                EmptyView()
             } else {
                 ownership
                 accessGrid

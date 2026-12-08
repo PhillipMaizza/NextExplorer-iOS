@@ -92,7 +92,7 @@ public struct CopyBox: View {
                 }
                 withAnimation(DSMotion.listDiff) { isCopied = true }
             }
-            .buttonStyle(.macDS(isCopied ? .success : .primary, size: .small))
+            .buttonStyle(.macDS(isCopied ? .success : (isProminent ? .secondary : .primary), size: .small))
             .fixedSize()
         }
         .padding(.leading, isProminent ? .space16 : .space12)

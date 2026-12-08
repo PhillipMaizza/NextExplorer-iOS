@@ -26,7 +26,7 @@ enum TransferRowAction: Hashable {
     var macTint: Color {
         switch self {
         case .cancel, .clear: Color.secondaryDS
-        case .retry: Color.accentText
+        case .retry: Color.accent
         }
     }
 }
