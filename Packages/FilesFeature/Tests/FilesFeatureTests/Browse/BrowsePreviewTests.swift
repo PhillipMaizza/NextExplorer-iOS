@@ -35,7 +35,7 @@ struct BrowsePreviewTests {
             ViewerCase(name: "installer.exe", reason: "a known binary format"),
             ViewerCase(name: "clip.webm", reason: "streamable but not natively playable"),
             ViewerCase(name: "bundle.7z", reason: "an archive the app cannot list"),
-            ViewerCase(name: "clip.mp4", reason: "streamable media plays live"),
+            ViewerCase(name: SampleName.clipMP4, reason: "streamable media plays live"),
             ViewerCase(name: FilesFeatureTestValue.bundleName, reason: "a browsable archive lists itself"),
         ]
     )
@@ -58,7 +58,7 @@ struct BrowsePreviewTests {
     func rowTappedOnATextFileFetchesItsContentAndEmitsNoDelegate() async {
         let file = BrowseFixtures.file(SampleName.notesText, size: 10)
         let store = BrowseFixtures.store {
-            $0.filesClient.fetchTextContent = { _, _ in "hello world" }
+            $0.filesClient.fetchTextContent = { _, _ in TestValue.helloWorld }
         }
 
         await store.send(.rowTapped(file)) {
@@ -67,7 +67,7 @@ struct BrowsePreviewTests {
         }
         await store.receive(\.textContentResponse.success) {
             $0.textPhase = .loaded
-            $0.textContent = "hello world"
+            $0.textContent = TestValue.helloWorld
         }
     }
 
@@ -196,7 +196,7 @@ struct BrowsePreviewTests {
     func rowTappedOnAnUnreadableGoogleDriveStubFallsBackToTheTextViewer() async {
         let stub = BrowseFixtures.file("broken.gdoc", size: 5)
         let store = BrowseFixtures.store {
-            $0.filesClient.fetchTextContent = { _, _ in "not json" }
+            $0.filesClient.fetchTextContent = { _, _ in TestFailure.notJSON }
             $0.openURL = .init { url in
                 Issue.record("Opened \(url) for a stub without a link")
                 return false
@@ -210,13 +210,13 @@ struct BrowsePreviewTests {
         }
         await store.receive(\.textContentResponse.success) {
             $0.textPhase = .loaded
-            $0.textContent = "not json"
+            $0.textContent = TestFailure.notJSON
         }
     }
 
     @Test("Open in Safari hands the raw file URL of an HTML page to the system")
     func openInBrowserHandsTheRawFileURLToSafari() async {
-        let page = BrowseFixtures.file("index.html", in: "site", size: 40)
+        let page = BrowseFixtures.file(TestFile.indexHTML, in: "site", size: 40)
         let opened = LockIsolated<[URL]>([])
         let store = BrowseFixtures.store(BrowseFixtures.state("site")) {
             $0.openURL = .init { url in
@@ -249,21 +249,21 @@ struct BrowsePreviewTests {
     func textSaveTappedSavesContentAndUpdatesState() async {
         var state = BrowseFixtures.state(access: BrowseTestSupport.fullAccess)
         state.previewItem = BrowseFixtures.file(SampleName.notesText, size: 10)
-        state.textContent = "hello"
+        state.textContent = TestValue.hello
         let saved = LockIsolated<[String]>([])
         let store = BrowseFixtures.store(state) {
             $0.filesClient
                 .saveTextContent = { _, path, content in saved.withValue { $0.append("\(path): \(content)") } }
         }
 
-        await store.send(.textSaveTapped("hello world")) {
-            $0.savingTexts = [SampleName.notesText: "hello world"]
+        await store.send(.textSaveTapped(TestValue.helloWorld)) {
+            $0.savingTexts = [SampleName.notesText: TestValue.helloWorld]
         }
         await store.receive(\.textSaveResponse) {
             $0.savingTexts = [:]
-            $0.textContent = "hello world"
+            $0.textContent = TestValue.helloWorld
             $0.previewItem = BrowseFixtures.file(SampleName.notesText, size: 10)
-                .changing(dateModified: MockDate.date, size: Int64("hello world".utf8.count))
+                .changing(dateModified: MockDate.date, size: Int64(TestValue.helloWorld.utf8.count))
             $0.textPreview.notice = .saved
         }
         #expect(saved.value == ["notes.txt: hello world"])
@@ -273,7 +273,7 @@ struct BrowsePreviewTests {
     func savingTextWithoutWriteAccessSendsNothing() async {
         var state = BrowseFixtures.state(access: BrowseTestSupport.readOnlyAccess)
         state.previewItem = BrowseFixtures.file(SampleName.notesText, size: 10)
-        state.textContent = "hello"
+        state.textContent = TestValue.hello
         let store = BrowseFixtures.store(state)
 
         await store.send(.textSaveTapped("changed"))
@@ -283,13 +283,13 @@ struct BrowsePreviewTests {
     func textSaveTappedFailureSurfacesAReadableErrorMessage() async {
         var state = BrowseFixtures.state(access: BrowseTestSupport.fullAccess)
         state.previewItem = BrowseFixtures.file(SampleName.notesText, size: 10)
-        state.textContent = "hello"
+        state.textContent = TestValue.hello
         let store = BrowseFixtures.store(state) {
             $0.filesClient.saveTextContent = { _, _, _ in throw FilesClientError.server(statusCode: 500) }
         }
 
-        await store.send(.textSaveTapped("hello world")) {
-            $0.savingTexts = [SampleName.notesText: "hello world"]
+        await store.send(.textSaveTapped(TestValue.helloWorld)) {
+            $0.savingTexts = [SampleName.notesText: TestValue.helloWorld]
         }
         await store.receive(\.textSaveResponse) {
             $0.savingTexts = [:]

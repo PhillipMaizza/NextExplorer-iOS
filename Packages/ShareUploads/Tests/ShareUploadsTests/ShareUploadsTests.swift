@@ -57,7 +57,7 @@ struct ShareUploadsTests {
     func preferredType() {
         #expect(SharedItemLoader.preferredType(registered: ["public.heic", "public.jpeg"]) == .heic)
         #expect(SharedItemLoader
-            .preferredType(registered: ["com.apple.quicktime-movie", "public.jpeg"]) == .quickTimeMovie)
+            .preferredType(registered: [TestKind.quickTimeUTI, "public.jpeg"]) == .quickTimeMovie)
         #expect(SharedItemLoader.preferredType(registered: ["com.adobe.pdf"]) == .pdf)
         #expect(SharedItemLoader.preferredType(registered: ["public.url"]) == nil, "a link is no file")
         #expect(SharedItemLoader.preferredType(registered: ["public.plain-text"]) == nil)

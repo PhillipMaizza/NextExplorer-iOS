@@ -1,10 +1,11 @@
 @testable import CoreModels
 import Testing
+import TestUtils
 
 struct AccessRulePathTests {
     @Test(arguments: [
-        ("Files/Photos", "Files/Photos"),
-        ("/Files/Photos", "Files/Photos"),
+        (TestPath.filesPhotos, TestPath.filesPhotos),
+        ("/Files/Photos", TestPath.filesPhotos),
         ("/../Files/zz", "Files/zz"),
         ("Files//a/./b/", "Files/a/b/"),
         ("Files\\a", "Files/a"),
@@ -18,13 +19,13 @@ struct AccessRulePathTests {
         #expect(AccessRule.normalizedRelativePath(raw) == expected)
     }
 
-    @Test(arguments: ["..", "../x", "a/../..", "a/../../b"])
+    @Test(arguments: ["..", TestPath.parentEscape, "a/../..", "a/../../b"])
     func refusesATraversal(raw: String) {
         #expect(AccessRule.normalizedRelativePath(raw) == nil)
     }
 
     @Test(arguments: [
-        ("Files/Photos", true),
+        (TestPath.filesPhotos, true),
         (" zz ", true),
         ("./", true),
         ("/", false),

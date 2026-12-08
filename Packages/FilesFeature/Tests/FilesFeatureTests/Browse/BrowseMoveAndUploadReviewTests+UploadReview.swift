@@ -40,13 +40,16 @@ extension BrowseMoveAndUploadReviewTests {
             $0.uploadReview = nil
         }
         await store.finish()
-        #expect(discarded.value == [[URL(fileURLWithPath: "/tmp/a.jpg"), URL(fileURLWithPath: "/tmp/b.txt")]])
+        #expect(discarded.value == [[
+            URL(fileURLWithPath: TestPath.tmpAPhoto),
+            URL(fileURLWithPath: TestPath.tmpBText),
+        ]])
     }
 
     #if os(iOS)
         @Test("Beginning an upload opens the review sheet and stages every file into it")
         func beginningUploadOpensTheReviewSheetAndStartsStaging() async {
-            let urls = [URL(fileURLWithPath: "/tmp/a.jpg"), URL(fileURLWithPath: "/tmp/b.jpg")]
+            let urls = [URL(fileURLWithPath: TestPath.tmpAPhoto), URL(fileURLWithPath: "/tmp/b.jpg")]
             let first = picked(TestFile.aPhoto, id: UUID(0))
             let second = picked(TestFile.bPhoto, id: UUID(1))
             let store = BrowseFixtures.store(makeState()) {

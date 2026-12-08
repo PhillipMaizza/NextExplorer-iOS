@@ -166,14 +166,14 @@ struct BrowseSortAndVisibilityTests {
 
     private nonisolated static let hiddenCases = [
         HiddenCase(shouldShowHiddenFiles: false, expected: ["visible.txt"]),
-        HiddenCase(shouldShowHiddenFiles: true, expected: ["visible.txt", ".hidden"]),
+        HiddenCase(shouldShowHiddenFiles: true, expected: ["visible.txt", TestFile.hiddenFile]),
     ]
 
     @Test("Hidden files show only when the preference is on", arguments: hiddenCases)
     func hiddenFilesFollowThePreference(_ hidden: HiddenCase) {
         let state = makeState(
             shouldShowHiddenFiles: hidden.shouldShowHiddenFiles,
-            items: [BrowseFixtures.file("visible.txt"), BrowseFixtures.file(".hidden", kind: TestKind.text)]
+            items: [BrowseFixtures.file("visible.txt"), BrowseFixtures.file(TestFile.hiddenFile, kind: TestKind.text)]
         )
 
         #expect(Set(state.displayedItems.map(\.name)) == hidden.expected)
@@ -185,7 +185,7 @@ struct BrowseSortAndVisibilityTests {
         var state = makeState(shouldShowHiddenFiles: hidden.shouldShowHiddenFiles)
         state.searchResults = [
             SearchResultItem(name: "visible.txt", path: "", kind: TestKind.text),
-            SearchResultItem(name: ".hidden", path: "", kind: TestKind.text),
+            SearchResultItem(name: TestFile.hiddenFile, path: "", kind: TestKind.text),
         ]
 
         #expect(Set(state.displayedSearchResults?.map(\.name) ?? []) == hidden.expected)

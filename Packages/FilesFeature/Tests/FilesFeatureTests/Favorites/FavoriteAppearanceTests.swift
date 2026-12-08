@@ -1,11 +1,12 @@
 @testable import FilesFeature
 import SwiftUI
 import Testing
+import TestUtils
 
 struct FavoriteAppearanceTests {
     @Test
     func hexStringParsesWithAndWithoutHash() {
-        #expect(Color(hexString: "#009cff") != nil)
+        #expect(Color(hexString: TestValue.accentHex) != nil)
         #expect(Color(hexString: "009CFF") != nil)
         #expect(Color(hexString: "  #009cff  ") != nil)
     }
@@ -44,7 +45,7 @@ struct FavoriteAppearanceTests {
         #expect(!FavoriteIcon.isFilled("outline:StarIcon"))
         #expect(!FavoriteIcon.isFilled("StarIcon"))
         #expect(FavoriteIcon.token(name: "StarIcon", filled: true) == "solid:StarIcon")
-        #expect(FavoriteIcon.symbolName(for: "outline:FolderIcon") == "folder")
-        #expect(FavoriteIcon.symbolName(for: "Unknown") == "star") // fallback
+        #expect(FavoriteIcon.symbolName(for: "outline:FolderIcon") == TestValue.folder)
+        #expect(FavoriteIcon.symbolName(for: "Unknown") == TestValue.starIcon) // fallback
     }
 }

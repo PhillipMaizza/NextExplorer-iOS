@@ -118,7 +118,7 @@ struct BackgroundUploadEventsTests {
         })
 
         await BackgroundUploadEvents.checkRefusedSessions(
-            shareUploads: shareUploads(flagged: ["someone|else"], cleared: LockIsolated([])),
+            shareUploads: shareUploads(flagged: [TestAccountID.someoneElse], cleared: LockIsolated([])),
             authClient: client,
             expireSession: { expired.withValue { $0 += 1 } }
         )

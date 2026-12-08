@@ -11,7 +11,7 @@ import TestUtils
 @MainActor
 struct BrowseTabServerFeaturesTests {
     private enum Constants {
-        static let launch = "Media/Photos/2024"
+        static let launch = TestPath.mediaPhotos2024
         static let office = [TestKind.word]
         static let archives = [TestKind.archive]
         static let serverError = FilesClientError.server(statusCode: HTTPStatus.internalServerError.rawValue)

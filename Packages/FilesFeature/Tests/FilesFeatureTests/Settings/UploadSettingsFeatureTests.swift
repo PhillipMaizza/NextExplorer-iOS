@@ -296,14 +296,14 @@ struct UploadSettingsFeatureTests {
     @Test
     func aFailedSaveKeepsTheDraftAndShowsTheMessage() async {
         let store = store(state: loadedState(), update: { _ in
-            throw FilesClientError.serverMessage(statusCode: 403, message: "Admin access required.")
+            throw FilesClientError.serverMessage(statusCode: 403, message: TestFailure.adminRequired)
         })
 
         await store.send(.chunkedChanged(true)) { $0.draft.isChunkedEnabled = true }
         await store.send(.saveTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.failure) {
             $0.phase = .loaded
-            $0.errorMessage = "Admin access required."
+            $0.errorMessage = TestFailure.adminRequired
         }
 
         #expect(store.state.isDirty)

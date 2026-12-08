@@ -11,7 +11,7 @@ extension OfflineSelectionFeatureTests {
     @Test
     func openingAFolderLoadsItAndBackReturnsToTheParent() async {
         let docs = folder(TestFolder.docs)
-        let note = file("n.txt", path: TestFolder.docs)
+        let note = file(TestFile.nText, path: TestFolder.docs)
         let browsed = LockIsolated<[String]>([])
         let store = makeStore {
             $0.filesClient.browse = { _, path in
@@ -45,8 +45,8 @@ extension OfflineSelectionFeatureTests {
     @Test
     func aSidebarLocationOpensAndBecomesActive() async {
         let docs = folder(TestFolder.docs)
-        let other = folder("Other")
-        let note = file("n.txt", path: other.id)
+        let other = folder(TestFolder.capitalOther)
+        let note = file(TestFile.nText, path: other.id)
         var state = OfflineSelectionFeature.State(serverURL: serverURL)
         state.locations = [docs, other]
         state.directoryPath = TestFolder.docs

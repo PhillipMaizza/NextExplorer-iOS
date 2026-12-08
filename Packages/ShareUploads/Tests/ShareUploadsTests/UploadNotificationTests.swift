@@ -188,7 +188,7 @@ struct UploadNotificationTests {
             actionIdentifier: UNNotificationDismissActionIdentifier,
             userInfo: info
         ) == .ignore)
-        #expect(UploadNotificationHandler.decision(actionIdentifier: "other", userInfo: info) == .ignore)
+        #expect(UploadNotificationHandler.decision(actionIdentifier: TestValue.other, userInfo: info) == .ignore)
     }
 
     @Test("A notification posted before folders were included only opens the app")

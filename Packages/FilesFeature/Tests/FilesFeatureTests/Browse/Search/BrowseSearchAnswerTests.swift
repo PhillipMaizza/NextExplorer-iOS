@@ -16,7 +16,7 @@ struct BrowseSearchAnswerTests {
     private enum Constants {
         static let serverError = 500
         static let docsPDFGlob = "Docs/*.pdf"
-        static let docsPDF = "Docs/a.pdf"
+        static let docsPDF = TestPath.docsAPDF
         static let lookalikePDF = "Docsy/a.pdf"
         static let refreshedName = "vacation-3.jpg"
     }
@@ -266,7 +266,7 @@ struct BrowseSearchAnswerTests {
     @Test("A path below a folder is what follows it, and the whole path below the root")
     func aPathBelowAFolder() {
         #expect(BrowseFeature.relativePath(Constants.docsPDF, below: TestFolder.docs) == "a.pdf")
-        #expect(BrowseFeature.relativePath(Constants.docsPDF, below: "") == "Docs/a.pdf")
+        #expect(BrowseFeature.relativePath(Constants.docsPDF, below: "") == TestPath.docsAPDF)
         #expect(BrowseFeature.relativePath(Constants.lookalikePDF, below: TestFolder.docs) == "Docsy/a.pdf")
     }
 }

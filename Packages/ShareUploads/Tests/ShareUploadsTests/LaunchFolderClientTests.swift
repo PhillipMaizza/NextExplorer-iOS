@@ -7,8 +7,8 @@ import TestUtils
 @Suite("Launch folder")
 struct LaunchFolderClientTests {
     private enum Constants {
-        static let firstAccount = "first"
-        static let secondAccount = "second"
+        static let firstAccount = TestValue.first
+        static let secondAccount = TestValue.second
     }
 
     @Test("Each account keeps its own folder, cleared by saving none")

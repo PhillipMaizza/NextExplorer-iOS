@@ -113,7 +113,7 @@ struct BrowseFolderSizeTests {
 
     @Test("A refused rescan does not stop the read of another folder's rescan")
     func refusedRescanKeepsTheOthersPolling() async {
-        let other = BrowseFixtures.folder("Other")
+        let other = BrowseFixtures.folder(TestFolder.capitalOther)
         var state = loadedState()
         state.items.append(other)
         state.refreshingFolderSizeIDs = [docs.id]

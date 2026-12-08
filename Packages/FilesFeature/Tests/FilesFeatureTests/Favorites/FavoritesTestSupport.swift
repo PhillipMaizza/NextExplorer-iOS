@@ -25,7 +25,7 @@ extension FavoritesTestSupport {
             id: id,
             path: path,
             label: label,
-            icon: "folder",
+            icon: TestValue.folder,
             color: nil,
             position: position,
             createdAt: MockDate.date,

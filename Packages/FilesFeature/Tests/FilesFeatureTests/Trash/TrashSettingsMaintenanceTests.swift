@@ -71,7 +71,7 @@ struct TrashSettingsMaintenanceTests: TrashSettingsTestSupport {
             zoneID: "z1",
             violations: [.init(invariant: "I1", detail: "content missing")]
         )]
-        let fresh = TrashZone(id: "z9", name: "fresh")
+        let fresh = TrashZone(id: "z9", name: TestValue.fresh)
         let store = store(state: state, zones: { [fresh] })
 
         await store.send(.maintenanceTapped) { $0.isMaintaining = true }

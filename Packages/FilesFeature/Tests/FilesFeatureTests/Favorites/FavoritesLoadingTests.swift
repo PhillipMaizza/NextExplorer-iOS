@@ -35,7 +35,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
 
     @Test
     func rowTappedPushesTheFavoritedFolderOntoTheOwnPathStackWithoutLeavingTheTab() async {
-        let favorite = makeFavorite(path: "Photos/Vacation", label: "My Trip")
+        let favorite = makeFavorite(path: TestPath.photosVacation, label: "My Trip")
         let store = TestStore(initialState: FavoritesFeature.State(serverURL: serverURL)) {
             FavoritesFeature()
         }
@@ -43,7 +43,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
         await store.send(.rowTapped(favorite)) {
             $0.path.append(BrowseFeature.State(
                 serverURL: serverURL,
-                directoryPath: "Photos/Vacation",
+                directoryPath: TestPath.photosVacation,
                 title: "My Trip"
             ))
         }
@@ -51,7 +51,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
 
     @Test
     func rowTappedWithNoCustomLabelFallsBackToTheLastPathComponent() async {
-        let favorite = makeFavorite(path: "Photos/Vacation", label: nil)
+        let favorite = makeFavorite(path: TestPath.photosVacation, label: nil)
         let store = TestStore(initialState: FavoritesFeature.State(serverURL: serverURL)) {
             FavoritesFeature()
         }
@@ -59,8 +59,8 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
         await store.send(.rowTapped(favorite)) {
             $0.path.append(BrowseFeature.State(
                 serverURL: serverURL,
-                directoryPath: "Photos/Vacation",
-                title: "Vacation"
+                directoryPath: TestPath.photosVacation,
+                title: TestFolder.vacation
             ))
         }
     }
@@ -141,7 +141,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
         let offline = OfflineFileStore.inMemory()
         offline.setPinnedRoots([OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true)])
         let root = makeFavorite(id: "A", path: TestFolder.docs, position: 0)
-        let subfolder = makeFavorite(id: "B", path: "Docs/Reports", position: 1)
+        let subfolder = makeFavorite(id: "B", path: TestPath.docsReports, position: 1)
         let unrelated = makeFavorite(id: "C", path: SampleName.photos, position: 2)
 
         let store = TestStore(initialState: FavoritesFeature.State(serverURL: serverURL)) {

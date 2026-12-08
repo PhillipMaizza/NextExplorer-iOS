@@ -246,16 +246,16 @@ struct FolderSizeSettingsFeatureTests {
     @Test
     func aFailedModeSaveLeavesTheModeWhereItWasAndShowsTheMessage() async {
         let store = store(state: loadedState(settings(mode: .off)), update: { _ in
-            throw FilesClientError.serverMessage(statusCode: 403, message: "Admin access required.")
+            throw FilesClientError.serverMessage(statusCode: 403, message: TestFailure.adminRequired)
         })
 
         await store.send(.choiceChanged(.full)) { $0.phase = .saving }
         await store.receive(.saveResponse(
-            .failure(.serverMessage(statusCode: 403, message: "Admin access required.")),
+            .failure(.serverMessage(statusCode: 403, message: TestFailure.adminRequired)),
             replacesPaths: false
         )) {
             $0.phase = .loaded
-            $0.errorMessage = "Admin access required."
+            $0.errorMessage = TestFailure.adminRequired
         }
 
         #expect(store.state.mode == .off)

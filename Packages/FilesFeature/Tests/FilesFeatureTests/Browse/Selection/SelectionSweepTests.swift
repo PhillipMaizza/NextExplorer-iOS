@@ -13,7 +13,7 @@ struct SelectionSweepTests: FavoritesTestSupport {
         static let firstID = "1"
         static let secondID = "2"
         static let goneID = "9"
-        static let savedFolder = "/tmp/Downloads/"
+        static let savedFolder = TestPath.tmpDownloads
         static let gonePath = "/tmp/Downloads/gone.pdf"
     }
 

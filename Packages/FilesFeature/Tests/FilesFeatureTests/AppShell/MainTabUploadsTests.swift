@@ -15,7 +15,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
     func uploadRequestedFromBrowseEnqueuesIntoTheAppWideQueue() async throws {
         let file = PendingUpload(
             id: UUID(0),
-            fileURL: URL(fileURLWithPath: "/tmp/a.txt"),
+            fileURL: URL(fileURLWithPath: TestPath.tmpAText),
             fileName: TestFile.aText,
             destination: TestFolder.inbox
         )
@@ -33,7 +33,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
         await store.send(.browse(.delegate(.uploadRequested([file]))))
         await store.receive(\.uploads.enqueue) {
             $0.uploads.jobs = [UploadsFeature.UploadJob(
-                id: UUID(0), fileURL: URL(fileURLWithPath: "/tmp/a.txt"), fileName: TestFile.aText,
+                id: UUID(0), fileURL: URL(fileURLWithPath: TestPath.tmpAText), fileName: TestFile.aText,
                 destination: TestFolder.inbox, progress: 0, status: .queued
             )]
         }

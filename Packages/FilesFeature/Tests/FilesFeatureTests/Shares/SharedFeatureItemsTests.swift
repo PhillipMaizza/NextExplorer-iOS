@@ -91,9 +91,9 @@ struct SharedFeatureItemsTests {
 
         let items = state(byMe: [link, people, lapsed, solo]).items(for: .byMe)
 
-        #expect(items.map(\.name) == ["Roadmap", "Keynote.key", "invoice.pdf"])
+        #expect(items.map(\.name) == [TestFolder.roadmap, "Keynote.key", "invoice.pdf"])
         #expect(items[0].shares.map(\.id) == ["b", "a"])
-        #expect(items[0].location == "Work")
+        #expect(items[0].location == TestFolder.work)
         #expect(items[1].location == nil)
         #expect(items[2].isExpired)
         #expect(items[2].badges.first?.expiry == .expired)
@@ -109,8 +109,8 @@ struct SharedFeatureItemsTests {
 
     @Test
     func withMeKeepsEveryShareApartAndNamesTheSharer() {
-        let first = withMe("w1", owner: "u1", name: "Report.pdf", age: 10)
-        let second = withMe("w2", owner: "u9", name: "Report.pdf")
+        let first = withMe("w1", owner: "u1", name: TestFile.capitalReportPDF, age: 10)
+        let second = withMe("w2", owner: "u9", name: TestFile.capitalReportPDF)
 
         let items = state(withMe: [first, second]).items(for: .withMe)
 
@@ -122,14 +122,14 @@ struct SharedFeatureItemsTests {
 
     @Test("A received share is titled by its owner's label, as the web names it, and keeps its file name")
     func withMeTitlesAShareByItsLabel() throws {
-        let labelled = withMe("w1", owner: "u1", name: "Report.pdf", label: "Night notes")
+        let labelled = withMe("w1", owner: "u1", name: TestFile.capitalReportPDF, label: "Night notes")
         let plain = withMe("w2", owner: "u1", name: "Notes.txt")
 
         let items = state(withMe: [labelled, plain]).items(for: .withMe)
         let titled = try #require(items.first { $0.id == "w1" })
         let untitled = try #require(items.first { $0.id == "w2" })
         #expect(titled.title == "Night notes")
-        #expect(titled.name == "Report.pdf")
+        #expect(titled.name == TestFile.capitalReportPDF)
         #expect(untitled.title == "Notes.txt")
     }
 
@@ -157,8 +157,8 @@ struct SharedFeatureItemsTests {
     @Test
     func filterOptionsCountItemsPerPersonMostSharedFirst() {
         let shares = [
-            byMe("a", path: "Roadmap", age: 40),
-            byMe("b", path: "Roadmap", users: ["u2", "u1"], age: 30),
+            byMe("a", path: TestFolder.roadmap, age: 40),
+            byMe("b", path: TestFolder.roadmap, users: ["u2", "u1"], age: 30),
             byMe("c", path: "Budget.xlsx", users: ["u2"], age: 20),
             byMe("d", path: "Logo.png", users: ["u3", "u99"], age: 10),
         ]
@@ -193,8 +193,8 @@ struct SharedFeatureItemsTests {
     @Test
     func choosingAFilterNarrowsTheListAndAllClearsIt() async {
         let shares = [
-            byMe("a", path: "Roadmap", age: 30),
-            byMe("b", path: "Roadmap", users: ["u1"], age: 20),
+            byMe("a", path: TestFolder.roadmap, age: 30),
+            byMe("b", path: TestFolder.roadmap, users: ["u1"], age: 20),
             byMe("c", path: "Budget.xlsx", users: ["u2"], age: 10),
         ]
         let store = TestStore(initialState: state(byMe: shares)) {
@@ -216,7 +216,7 @@ struct SharedFeatureItemsTests {
     @Test
     func peopleWithASharedItemJoinThePickAndOthersStartANewOne() async {
         let shares = [
-            byMe("a", path: "Roadmap", users: ["u1", "u2"], age: 30),
+            byMe("a", path: TestFolder.roadmap, users: ["u1", "u2"], age: 30),
             byMe("b", path: "Budget.xlsx", users: ["u1"], age: 20),
             byMe("c", path: "Notes.md", users: ["u3"], age: 10),
         ]
@@ -229,7 +229,7 @@ struct SharedFeatureItemsTests {
         #expect(dimmed == ["u3"])
 
         await store.send(.filterChanged(.byMe, .people(["u2"]))) { $0.filters[.byMe] = .people(["u1", "u2"]) }
-        #expect(store.state.items(for: .byMe).map(\.name) == ["Roadmap"])
+        #expect(store.state.items(for: .byMe).map(\.name) == [TestFolder.roadmap])
 
         await store.send(.filterChanged(.byMe, .people(["u1"]))) { $0.filters[.byMe] = .people(["u2"]) }
         await store.send(.filterChanged(.byMe, .people(["u3"]))) { $0.filters[.byMe] = .people(["u3"]) }
@@ -272,8 +272,8 @@ struct SharedFeatureItemsTests {
     /// One item with two shares: a link opened once, and a people share downloaded more.
     var roadmapShares: [Share] {
         [
-            byMe("a", path: "Roadmap", downloads: 4, openedAt: MockDate.date),
-            byMe("b", path: "Roadmap", users: ["u1", "u2"], downloads: 6, age: 1),
+            byMe("a", path: TestFolder.roadmap, downloads: 4, openedAt: MockDate.date),
+            byMe("b", path: TestFolder.roadmap, users: ["u1", "u2"], downloads: 6, age: 1),
         ]
     }
 }

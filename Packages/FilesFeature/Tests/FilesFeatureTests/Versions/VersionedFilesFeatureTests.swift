@@ -142,11 +142,11 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
         let page = VersionedFilesPage()
         let store = makeStore(loadedState(), page: { _, _ in page })
 
-        await store.send(.queryChanged("report")) { $0.filter.query = "report" }
+        await store.send(.queryChanged(TestValue.report)) { $0.filter.query = TestValue.report }
         await store.send(.searchSubmitted) { $0.isReloading = true }
         await receivePage(store, page)
         #expect(pageCalls.value == [VersionedFilesPageCall(
-            filter: VersionedFilesFilter(query: "report"),
+            filter: VersionedFilesFilter(query: TestValue.report),
             offset: 0,
             limit: 25
         )])
@@ -260,7 +260,7 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
 
     @Test
     func anAdminOpensTheVersionsList() async {
-        let admin = User(id: "a", username: "boss", email: nil, roles: [UserRole.admin])
+        let admin = User(id: "a", username: TestUser.boss, email: nil, roles: [UserRole.admin])
         let store = TestStore(initialState: SettingsFeature.State(serverURL: serverURL, user: admin)) {
             SettingsFeature()
         }

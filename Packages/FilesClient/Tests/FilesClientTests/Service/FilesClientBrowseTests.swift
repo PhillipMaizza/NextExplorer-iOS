@@ -17,7 +17,7 @@ extension FilesClientLiveTests {
             var items = try #require(body["items"] as? [[String: Any]])
             var entry = try #require(items.first)
             entry["name"] = "outside-link"
-            entry["kind"] = "unknown"
+            entry["kind"] = TestValue.unknown
             entry["size"] = NSNull()
             entry["link"] = "outside"
             items.append(entry)
@@ -66,7 +66,7 @@ extension FilesClientLiveTests {
 
         @Test
         func browseMapsMalformedJSONToADecodingError() async throws {
-            stub(statusCode: 200, body: Data("not json".utf8))
+            stub(statusCode: 200, body: Data(TestFailure.notJSON.utf8))
             await #expect(throws: FilesClientError.self) {
                 _ = try await makeClient().browse(serverURL, "")
             }

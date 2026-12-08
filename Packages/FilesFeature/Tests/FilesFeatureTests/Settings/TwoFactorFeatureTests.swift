@@ -19,7 +19,7 @@ struct TwoFactorFeatureTests {
     )
     let codes = ["2HSMP-G9ZSJ", "K3QWE-7RTYU"]
     let wrongCode = FilesClientError.serverMessage(statusCode: 401, message: "Invalid code")
-    let wrongPassword = FilesClientError.serverMessage(statusCode: 401, message: "Incorrect password")
+    let wrongPassword = FilesClientError.serverMessage(statusCode: 401, message: TestFailure.incorrectPassword)
     let confirmCalls = LockIsolated<[String]>([])
     let replaceCalls = LockIsolated<[String]>([])
     let disableCalls = LockIsolated<[String]>([])
@@ -160,8 +160,8 @@ struct TwoFactorFeatureTests {
     @Test(
         "The code keeps only ASCII digits and at most six",
         arguments: [
-            CodeCase(typed: "12 34-5", kept: "12345"),
-            CodeCase(typed: "12a3b4c5", kept: "12345"),
+            CodeCase(typed: "12 34-5", kept: TestValue.shortCode),
+            CodeCase(typed: "12a3b4c5", kept: TestValue.shortCode),
             CodeCase(typed: "abc", kept: ""),
             CodeCase(typed: "١٢٣٤٥٦", kept: ""),
             CodeCase(typed: "", kept: ""),
@@ -178,7 +178,7 @@ struct TwoFactorFeatureTests {
     func fiveDigitsDoNotConfirmEvenWhenTheButtonIsTapped() async {
         let store = makeStore(phase: .enrolling(setup))
 
-        await store.send(.codeChanged("12345")) { $0.code = "12345" }
+        await store.send(.codeChanged(TestValue.shortCode)) { $0.code = TestValue.shortCode }
         await store.send(.confirmTapped)
         #expect(confirmCalls.value.isEmpty)
     }

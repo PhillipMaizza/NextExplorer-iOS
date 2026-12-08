@@ -132,7 +132,7 @@ struct SharedItemsClientLiveTests {
     @Test("progress reports the finished items and ends complete")
     func progressEndsComplete() async throws {
         let seen = LockIsolated<[PreparationProgress]>([])
-        let client = try client([readableProvider(named: TestFile.aPDF), readableProvider(named: "b.pdf")])
+        let client = try client([readableProvider(named: TestFile.aPDF), readableProvider(named: TestFile.bPDF)])
 
         _ = try await client.prepare(credentials, SampleName.photos, nil, [:]) { progress in
             seen.withValue { $0.append(progress) }
@@ -366,6 +366,6 @@ struct ProviderStagerTests {
 private enum Constants {
     static let brokenName = "broken.pdf"
     static let flakyName = "flaky.pdf"
-    static let goneName = "gone.txt"
+    static let goneName = TestFile.goneText
     static let holidayFolder = "Holiday"
 }

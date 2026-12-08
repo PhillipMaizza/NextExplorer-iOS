@@ -17,7 +17,7 @@ struct LoginFormSignInTests {
 
     @Test("Tapping the SSO button runs the web flow, shows the success beat and delegates authentication")
     func ssoButtonAuthenticates() async throws {
-        let ssoUser = User(id: "sso-1", username: "ssouser", email: "sso@example.com", roles: ["user"])
+        let ssoUser = User(id: "sso-1", username: "ssouser", email: TestUser.ssoEmail, roles: ["user"])
         let clock = TestClock()
         let requested = LockIsolated<[String]>([])
         let store = Support.makeStore(
@@ -52,7 +52,7 @@ struct LoginFormSignInTests {
         "A dismissed web sheet leaves no error banner, a failed web flow shows the SSO error",
         arguments: [
             SSOFailureCase(error: .oidcCancelled, message: nil),
-            SSOFailureCase(error: .oidcFailed("boom"), message: L10n.Login.errorSso),
+            SSOFailureCase(error: .oidcFailed(TestFailure.boom), message: L10n.Login.errorSso),
         ]
     )
     func ssoButtonFailure(_ testCase: SSOFailureCase) async {

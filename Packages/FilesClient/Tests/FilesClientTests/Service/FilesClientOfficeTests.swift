@@ -16,7 +16,7 @@ extension FilesClientLiveTests {
             try expectRequest(.post, "/api/onlyoffice/config")
             try expectJSONBody(["path": Constants.path, "mode": "edit", "theme": "dark"])
             #expect(launch.documentServerURL == URL(string: "https://office.example.com/"))
-            #expect(launch.sessionID == "session-1")
+            #expect(launch.sessionID == TestSession.firstID)
             #expect(launch.canEdit)
             let config = try #require(try JSONSerialization.jsonObject(with: launch.config) as? [String: Any])
             #expect(config["token"] as? String == "signed.config.token")
@@ -65,5 +65,5 @@ extension FilesClientLiveTests {
 
 private enum Constants {
     static let path = "Files/Documents/letter.docx"
-    static let session = "session-1"
+    static let session = TestSession.firstID
 }

@@ -58,7 +58,7 @@ struct FileItemKindFlagsTests {
     @Test("changing keeps every field it is not given")
     func changingKeepsTheRest() {
         let original = FileItem(
-            name: "a.jpg",
+            name: TestFile.aPhoto,
             path: TestFolder.docs,
             dateModified: MockDate.date,
             size: 3,
@@ -70,7 +70,7 @@ struct FileItemKindFlagsTests {
         let changed = original.changing(path: SampleName.photos, size: 9)
 
         #expect(changed == FileItem(
-            name: "a.jpg",
+            name: TestFile.aPhoto,
             path: SampleName.photos,
             dateModified: MockDate.date,
             size: 9,

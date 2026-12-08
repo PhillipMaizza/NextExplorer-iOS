@@ -33,11 +33,11 @@ extension FolderSizeSettingsFeatureTests {
 
     @Test
     func addingAPathNormalisesSortsAndClearsTheField() async {
-        let store = store(state: loadedState(settings(paths: ["Zeta"])))
+        let store = store(state: loadedState(settings(paths: [TestFolder.zeta])))
 
         await store.send(.newPathChanged("/Stacks/docker")) { $0.newPath = "/Stacks/docker" }
         await store.send(.addPathTapped) {
-            $0.draftPaths = ["Stacks/docker", "Zeta"]
+            $0.draftPaths = ["Stacks/docker", TestFolder.zeta]
             $0.newPath = ""
         }
 

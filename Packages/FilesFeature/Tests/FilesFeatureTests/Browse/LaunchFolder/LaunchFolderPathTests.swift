@@ -8,15 +8,15 @@ import TestUtils
 @Suite("Launch folder paths")
 struct LaunchFolderPathTests {
     private enum Constants {
-        static let year = "2024"
-        static let deep = "Media/Photos/2024"
-        static let personalDocs = "personal/Docs"
+        static let year = TestFolder.year2024
+        static let deep = TestPath.mediaPhotos2024
+        static let personalDocs = TestPath.personalDocs
     }
 
     @Test("Every folder on the way gets its own screen, so Back walks up")
     func screensWalkUp() {
         let screens = LaunchFolder.screens(for: Constants.deep, serverURL: BrowseTestSupport.serverURL)
-        #expect(screens.map(\.directoryPath) == [SampleName.media, TestPath.mediaPhotos, "Media/Photos/2024"])
+        #expect(screens.map(\.directoryPath) == [SampleName.media, TestPath.mediaPhotos, TestPath.mediaPhotos2024])
         #expect(screens.map(\.title) == [SampleName.media, SampleName.photos, Constants.year])
     }
 

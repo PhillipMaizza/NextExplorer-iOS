@@ -133,7 +133,8 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
     func syncPathStackRefreshesEveryPushedSubfolder() async {
         let state = pushedPhotosState()
         let pathIDs = state.path.ids
-        let refreshed = FileItem(name: "New.txt", path: "", dateModified: MockDate.date, size: 0, kind: TestKind.text)
+        let name = TestFile.capitalNewText
+        let refreshed = FileItem(name: name, path: "", dateModified: MockDate.date, size: 0, kind: TestKind.text)
         let access = readOnlyAccess
         let firstGate = AsyncGate()
         let secondGate = AsyncGate()

@@ -49,7 +49,7 @@ struct FFmpegSettingsFeatureTests {
 
     @Test
     func loadingSeedsTheDraft() async {
-        let ffmpeg = FFmpegSettings(ffmpegPath: Constants.ffmpegPath, ffprobePath: "/usr/bin/ffprobe")
+        let ffmpeg = FFmpegSettings(ffmpegPath: Constants.ffmpegPath, ffprobePath: TestPath.ffprobe)
         let store = store(settings: { SystemSettings(ffmpeg: ffmpeg) })
 
         await store.send(.onAppear) { $0.phase = .loading }
@@ -129,7 +129,7 @@ struct FFmpegSettingsFeatureTests {
 
         #expect(store.state.trimmedDraft == FFmpegSettings(
             ffmpegPath: Constants.ffmpegPath,
-            ffprobePath: "/usr/bin/ffprobe"
+            ffprobePath: TestPath.ffprobe
         ))
     }
 
@@ -264,7 +264,7 @@ struct FFmpegSettingsFeatureTests {
 
     @Test(arguments: [
         PatchCase(
-            loaded: FFmpegSettings(ffmpegPath: "/gone/ffmpeg", ffprobePath: "/usr/bin/ffprobe"),
+            loaded: FFmpegSettings(ffmpegPath: "/gone/ffmpeg", ffprobePath: TestPath.ffprobe),
             draft: FFmpegSettings(ffmpegPath: "/gone/ffmpeg", ffprobePath: "/opt/ffprobe"),
             patch: SystemSettingsPatch.FFmpegPatch(ffprobePath: "/opt/ffprobe")
         ),
@@ -283,5 +283,5 @@ struct FFmpegSettingsFeatureTests {
 }
 
 private enum Constants {
-    static let ffmpegPath = "/usr/bin/ffmpeg"
+    static let ffmpegPath = TestPath.ffmpeg
 }

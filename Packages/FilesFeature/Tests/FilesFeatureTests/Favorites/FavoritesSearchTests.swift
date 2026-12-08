@@ -13,7 +13,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
     enum Constants {
         static let term = "internet"
         static let earlierTerm = "inter"
-        static let bills = "Bills"
+        static let bills = TestFolder.bills
         static let internetPDF = "internet.pdf"
         static let photosInternet = "photos-internet.png"
         static let billsID = "1"
@@ -90,7 +90,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
 
     @Test
     func searchQueryChangedFiltersDisplayedFavorites() async {
-        let vacation = makeFavorite(id: "1", path: "Photos/Vacation")
+        let vacation = makeFavorite(id: "1", path: TestPath.photosVacation)
         let work = makeFavorite(id: "2", path: TestPath.documentsWork)
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [vacation, work]
@@ -120,7 +120,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
 
     @Test
     func removingFavoritesWhileSearchingSearchesAgainWithTheOnesLeft() async {
-        let vacation = makeFavorite(id: "1", path: "Photos/Vacation")
+        let vacation = makeFavorite(id: "1", path: TestPath.photosVacation)
         let work = makeFavorite(id: "2", path: TestPath.documentsWork)
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [vacation, work]

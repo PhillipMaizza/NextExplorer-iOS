@@ -129,10 +129,10 @@ struct BrowseOfflineCacheTests {
 
     @Test("A saved copy shows at once without the offline banner, and fresh data replaces it")
     func cacheFirstPaintShowsSavedItemsWithoutTheOfflineBannerThenFreshDataReplacesThem() async {
-        let fresh = BrowseFixtures.file("New.txt", in: TestPath.docsLowercase, size: 2)
+        let fresh = BrowseFixtures.file(TestFile.capitalNewText, in: TestPath.docsLowercase, size: 2)
         let browse = AsyncGate()
         let favorites = AsyncGate()
-        let cached = cachedListing([BrowseFixtures.file("Old.txt", in: TestPath.docsLowercase, size: 1)])
+        let cached = cachedListing([BrowseFixtures.file(TestFile.capitalOldText, in: TestPath.docsLowercase, size: 1)])
         let store = docsStore {
             $0.serveEmptyFolders()
             $0.filesClient.browse = { _, path in
@@ -147,7 +147,7 @@ struct BrowseOfflineCacheTests {
             $0.phase = .loading
         }
         await store.receive(\.cachedListingPainted) {
-            $0.items = [BrowseFixtures.file("Old.txt", in: TestPath.docsLowercase, size: 1)]
+            $0.items = [BrowseFixtures.file(TestFile.capitalOldText, in: TestPath.docsLowercase, size: 1)]
             $0.access = access
             $0.isShowingCachePaint = true
         }

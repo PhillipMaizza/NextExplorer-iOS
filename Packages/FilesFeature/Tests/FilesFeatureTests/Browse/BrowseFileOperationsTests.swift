@@ -12,7 +12,7 @@ import TestUtils
 @MainActor
 struct BrowseFileOperationsTests {
     private let original = BrowseFixtures.file(SampleName.vacationJPG)
-    private let renamed = BrowseFixtures.file("beach.jpg")
+    private let renamed = BrowseFixtures.file(SampleName.beachJPG)
 
     private func renamingState(previewing: Bool = false) -> BrowseFeature.State {
         var state = BrowseFixtures.state(items: [original])
@@ -50,7 +50,7 @@ struct BrowseFileOperationsTests {
             }
         }
 
-        await store.send(.renameConfirmed("beach.jpg")) {
+        await store.send(.renameConfirmed(SampleName.beachJPG)) {
             $0.isPerformingFileAction = true
         }
         gate.open()
@@ -91,7 +91,7 @@ struct BrowseFileOperationsTests {
             }
         }
 
-        await store.send(.renameConfirmed("beach.jpg")) {
+        await store.send(.renameConfirmed(SampleName.beachJPG)) {
             $0.isPerformingFileAction = true
         }
         gate.open()
@@ -119,7 +119,7 @@ struct BrowseFileOperationsTests {
 
     @Test("A created folder is appended to the listing, written through to the cache, and recorded for undo")
     func newFolderConfirmedAppendsTheCreatedFolderOnSuccess() async {
-        let existing = BrowseFixtures.file("old.txt", in: TestFolder.docs)
+        let existing = BrowseFixtures.file(TestFile.oldText, in: TestFolder.docs)
         let created = BrowseFixtures.folder(TestFolder.reports, in: TestFolder.docs)
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs, items: [existing])
         state.isNewFolderSheetPresented = true
@@ -146,7 +146,7 @@ struct BrowseFileOperationsTests {
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(created))) }
             $0.createdFolderIDs = [created.id]
         }
-        #expect(requested.value == ["Docs/Reports"])
+        #expect(requested.value == [TestPath.docsReports])
     }
 
     @Test("A failed folder creation shows a readable message and keeps the sheet open for another try")
@@ -169,7 +169,7 @@ struct BrowseFileOperationsTests {
     @Test("An in place change writes the corrected listing through to the cache, with no etag")
     func anInPlaceMutationWritesTheCorrectedListingThroughToTheCache() async {
         let cache = DirectoryCacheStore.inMemory()
-        let existing = BrowseFixtures.file("Old.txt", in: TestFolder.docs)
+        let existing = BrowseFixtures.file(TestFile.capitalOldText, in: TestFolder.docs)
         let newFolder = BrowseFixtures.folder(TestFolder.reports, in: TestFolder.docs)
         let state = BrowseFixtures.state(
             TestFolder.docs,
@@ -317,7 +317,7 @@ struct BrowseFileOperationsTests {
 
     @Test(
         "A file name the editor cannot open is refused without calling the server",
-        arguments: [TestFile.photo, "Makefile"]
+        arguments: [TestFile.photo, TestFile.makefile]
     )
     func newFileConfirmedRefusesAFileTheEditorCannotOpen(_ name: String) async {
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)

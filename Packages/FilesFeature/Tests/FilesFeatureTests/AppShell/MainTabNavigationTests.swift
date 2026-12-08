@@ -217,11 +217,11 @@ struct MainTabNavigationTests: MainTabTestSupport {
             )])
             $0.recentFolders = [SampleName.documents]
         }
-        await store.send(.browse(.navigateToDirectory(path: "Photos/Trip", title: "Trip"))) {
+        await store.send(.browse(.navigateToDirectory(path: "Photos/Trip", title: TestFolder.trip))) {
             $0.browse.path = StackState([BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: "Photos/Trip",
-                title: "Trip"
+                title: TestFolder.trip
             )])
             $0.recentFolders = ["Photos/Trip", SampleName.documents]
         }

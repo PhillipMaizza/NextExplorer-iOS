@@ -13,7 +13,7 @@ extension FilesClientLiveTests {
     struct FilesClientTextContentTests: FilesClientLiveHarness {
         func pinnedTextClient(scope: String, bytes: Data) throws -> FilesClient {
             let pinned = FileItem(
-                name: "n.txt",
+                name: TestFile.nText,
                 path: TestFolder.docs,
                 dateModified: MockDate.date,
                 size: Int64(bytes.count),

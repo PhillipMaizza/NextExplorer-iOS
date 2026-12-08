@@ -11,7 +11,7 @@ import TestUtils
 @MainActor
 struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
     private enum Constants {
-        static let other = "Other"
+        static let other = TestFolder.capitalOther
         static let nested = "Nested"
     }
 

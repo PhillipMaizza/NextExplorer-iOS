@@ -11,7 +11,7 @@ import TestUtils
 @MainActor
 struct BrowseTabLaunchFolderTests {
     private enum Constants {
-        static let launch = "Media/Photos/2024"
+        static let launch = TestPath.mediaPhotos2024
         static let notFound = FilesClientError.server(statusCode: HTTPStatus.notFound.rawValue)
         static let serverError = FilesClientError.server(statusCode: HTTPStatus.internalServerError.rawValue)
     }

@@ -16,7 +16,7 @@ struct SharedFeatureTests {
         Share(
             id: id,
             shareToken: "tok\(id)",
-            ownerId: byMe ? "me" : "other",
+            ownerId: byMe ? "me" : TestValue.other,
             sourcePath: byMe ? "Documents/Report.pdf" : nil,
             sourceName: byMe ? nil : FilesFeatureTestValue.reportName,
             isDirectory: false,
@@ -215,7 +215,7 @@ struct SharedFeatureTests {
             id: "s1", shareToken: share.shareToken, ownerId: "me",
             sourcePath: "Documents/Report.pdf", isDirectory: false,
             accessMode: .readwrite, sharingType: .anyone, hasPassword: true,
-            expiresAt: nil, label: "Q3 Report", createdAt: share.createdAt, updatedAt: MockDate.date
+            expiresAt: nil, label: TestFolder.q3Report, createdAt: share.createdAt, updatedAt: MockDate.date
         )
         await store.send(.editSheet(.presented(.delegate(.updated(updated))))) {
             $0.byMe[id: "s1"] = updated
@@ -275,9 +275,9 @@ struct SharedFeatureTests {
     @Test
     func sortOptionAndDirectionReorderTheList() async {
         let alpha = Share(
-            id: "a", shareToken: "a", ownerId: "me", sourcePath: "Alpha", sourceName: nil,
+            id: "a", shareToken: "a", ownerId: "me", sourcePath: TestFolder.alpha, sourceName: nil,
             isDirectory: true, accessMode: .readonly, sharingType: .anyone, hasPassword: false,
-            label: "Alpha", createdAt: MockDate.date.addingTimeInterval(100), updatedAt: MockDate.date
+            label: TestFolder.alpha, createdAt: MockDate.date.addingTimeInterval(100), updatedAt: MockDate.date
         )
         let zulu = Share(
             id: "z", shareToken: "z", ownerId: "me", sourcePath: "Zulu", sourceName: nil,

@@ -36,7 +36,7 @@ struct BrowseTextEditorTests {
     }
 
     /// Saves `text` and lets the server answer that the file changed since the editor opened it.
-    private func saveIntoAConflict(_ store: TestStoreOf<BrowseFeature>, text: String = "mine") async {
+    private func saveIntoAConflict(_ store: TestStoreOf<BrowseFeature>, text: String = TestValue.mine) async {
         await store.send(.textSaveTapped(text)) {
             $0.savingTexts[notes.id] = text
         }
@@ -148,7 +148,7 @@ struct BrowseTextEditorTests {
                 try await gate.wait()
             }
         }
-        deps.filesClient.fetchTextContent = { _, _ in "other" }
+        deps.filesClient.fetchTextContent = { _, _ in TestValue.other }
     }
 
     @Test("A second file can be saved while the first save is still answering")
@@ -173,7 +173,7 @@ struct BrowseTextEditorTests {
         }
         await store.receive(\.textContentResponse.success) {
             $0.textPhase = .loaded
-            $0.textContent = "other"
+            $0.textContent = TestValue.other
         }
         await store.send(.textSaveTapped("two")) {
             $0.savingTexts[other.id] = "two"
@@ -203,7 +203,7 @@ struct BrowseTextEditorTests {
                 try await gate.wait()
                 finished.setValue(true)
             }
-            $0.filesClient.fetchTextContent = { _, _ in "other" }
+            $0.filesClient.fetchTextContent = { _, _ in TestValue.other }
         }
 
         await store.send(.textSaveTapped("one")) {
@@ -216,7 +216,7 @@ struct BrowseTextEditorTests {
         }
         await store.receive(\.textContentResponse.success) {
             $0.textPhase = .loaded
-            $0.textContent = "other"
+            $0.textContent = TestValue.other
         }
         gate.open()
         await store.receive(\.textSaveResponse) {
@@ -257,16 +257,16 @@ struct BrowseTextEditorTests {
         await store.send(.textSaveOverwriteTapped) {
             $0.textSaveConflict = nil
             $0.textSaveError = nil
-            $0.savingTexts[notes.id] = "mine"
+            $0.savingTexts[notes.id] = TestValue.mine
         }
         await store.receive(\.textSaveResponse) {
-            $0.items[id: notes.id] = afterSave(notes, "mine")
-            $0.previewItem = afterSave(notes, "mine")
+            $0.items[id: notes.id] = afterSave(notes, TestValue.mine)
+            $0.previewItem = afterSave(notes, TestValue.mine)
             $0.savingTexts = [:]
-            $0.textContent = "mine"
+            $0.textContent = TestValue.mine
             $0.textPreview.notice = .saved
         }
-        #expect(sent.value == ["mine", "mine"])
+        #expect(sent.value == [TestValue.mine, TestValue.mine])
     }
 
     @Test("Cancelling the conflict prompt asks again on the next save without touching the server")

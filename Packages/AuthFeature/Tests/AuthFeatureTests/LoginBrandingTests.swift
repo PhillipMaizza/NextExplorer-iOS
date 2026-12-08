@@ -52,7 +52,7 @@ struct LoginBrandingTests {
     func stockOrFailedBrandingIsIgnored() async {
         for fetch in [
             { @Sendable (_: URL) async throws -> Branding in Branding() },
-            { @Sendable (_: URL) async throws -> Branding in throw AuthClientError.network("offline") },
+            { @Sendable (_: URL) async throws -> Branding in throw AuthClientError.network(TestFailure.offline) },
         ] {
             let clock = TestClock()
             let store = makeStore(clock: clock, fetchBranding: fetch)

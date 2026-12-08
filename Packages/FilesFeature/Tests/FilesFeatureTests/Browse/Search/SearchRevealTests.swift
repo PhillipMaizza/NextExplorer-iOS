@@ -10,7 +10,7 @@ import TestUtils
 @MainActor
 struct SearchRevealTests {
     private enum Constants {
-        static let reportTerm = "report"
+        static let reportTerm = TestValue.report
     }
 
     private let folder = BrowseFixtures.folder(SampleName.photos)

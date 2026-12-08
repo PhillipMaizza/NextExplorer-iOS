@@ -29,7 +29,7 @@ struct ActivityLogFeatureTests {
 
     func event(
         _ id: String,
-        at: String = "2026-11-11T07:00:00.000Z",
+        at: String = TestValue.timestampNov11,
         action: String = "sign-in"
     ) -> ActivityEvent {
         ActivityEvent(id: id, at: at, action: action, actor: TestAccount.username)

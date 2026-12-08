@@ -167,9 +167,9 @@ struct LocalThumbnailStoreTests {
 
     @Test("A file's server path joins the folder and the name, the root being empty")
     func pathJoinsFolderAndName() {
-        #expect(LocalThumbnailStore.path(of: "a.jpg", in: "") == "a.jpg")
-        #expect(LocalThumbnailStore.path(of: "a.jpg", in: "Photos/2026/") == "Photos/2026/a.jpg")
-        #expect(LocalThumbnailStore.path(of: "a.jpg", in: "/Photos") == TestPath.photosPhoto)
+        #expect(LocalThumbnailStore.path(of: TestFile.aPhoto, in: "") == TestFile.aPhoto)
+        #expect(LocalThumbnailStore.path(of: TestFile.aPhoto, in: "Photos/2026/") == "Photos/2026/a.jpg")
+        #expect(LocalThumbnailStore.path(of: TestFile.aPhoto, in: "/Photos") == TestPath.photosPhoto)
     }
 
     // MARK: Accounts and session boundaries

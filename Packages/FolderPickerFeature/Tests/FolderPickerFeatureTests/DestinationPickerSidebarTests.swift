@@ -196,7 +196,7 @@ struct DestinationPickerSidebarTests: DestinationPickerTestHelpers {
         #expect(state.destinationTrail == PathTrail.text("\(L10n.Shared.sharedWithMe)/Team/Reports/Q3"))
         #expect(state.destinationName == "Q3")
         state.selectedFolderPath = nil
-        state.directoryPath = "share/tok"
+        state.directoryPath = TestPath.shareToken
         #expect(state.destinationName == "Team")
     }
 

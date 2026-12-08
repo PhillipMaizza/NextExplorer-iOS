@@ -70,7 +70,7 @@ extension BrowseClipboardTests {
 
     @Test("Pasting a folder into a subdirectory of itself does nothing, instead of sending a doomed request")
     func pasteIsANoOpWhenCopyingAFolderIntoASubdirectoryOfItself() async {
-        let state = makeState("Media/Photos/2024")
+        let state = makeState(TestPath.mediaPhotos2024)
         state.$clipboard.withLock { $0 = FileClipboard(
             items: [BrowseFixtures.folder(SampleName.photos, in: SampleName.media)],
             operation: .copy
@@ -95,7 +95,11 @@ extension BrowseClipboardTests {
                         $0.append("\(items.map(\.id).joined(separator: ",")) to \(destination) as \(operation)")
                     }
                 try await gate.wait()
-                return BrowseFixtures.transferResult(items, to: destination, renamedTo: [TestFile.aText: "a 2.txt"])
+                return BrowseFixtures.transferResult(
+                    items,
+                    to: destination,
+                    renamedTo: [TestFile.aText: TestFile.spacedText]
+                )
             }
         }
 
@@ -110,7 +114,7 @@ extension BrowseClipboardTests {
         gate.open()
         await BrowseFixtures.receiveCopyIntoOpenFolder(
             store,
-            listed: [BrowseFixtures.file("a 2.txt", in: SampleName.documents)],
+            listed: [BrowseFixtures.file(TestFile.spacedText, in: SampleName.documents)],
             message: L10n.Browse.transferCopied(1),
             clearsClipboard: false
         )
@@ -151,7 +155,7 @@ extension BrowseClipboardTests {
         )
 
         await store.send(.pasteIntoTapped(
-            BrowseFixtures.folder("Elsewhere", in: TestFolder.inbox),
+            BrowseFixtures.folder(TestFolder.elsewhere, in: TestFolder.inbox),
             keepItemsAfterCopy: true
         ))
         await store.send(.pasteIntoTapped(photos, keepItemsAfterCopy: true)) {

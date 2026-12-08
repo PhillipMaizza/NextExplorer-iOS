@@ -87,7 +87,7 @@ extension SharedFeatureItemsTests {
     @Test
     func aSearchThatTheFilterEmptiesCountsAsNoResults() {
         var current = state(byMe: [
-            byMe("a", path: "Roadmap", users: ["u1"]),
+            byMe("a", path: TestFolder.roadmap, users: ["u1"]),
             byMe("b", path: "Budget", users: ["u2"], age: 1),
         ])
         current.searchQuery = "Budget"
@@ -137,23 +137,26 @@ extension SharedFeatureItemsTests {
     func sharedTableSortsByItsColumns() {
         typealias Column = SharedTableColumns.Column
         let current = state(
-            byMe: [byMe("a", path: "Zeta", downloads: 1), byMe("b", path: "Alpha", downloads: 9, age: 1)],
+            byMe: [
+                byMe("a", path: TestFolder.zeta, downloads: 1),
+                byMe("b", path: TestFolder.alpha, downloads: 9, age: 1),
+            ],
             withMe: [withMe("c", owner: "u1", name: "Old"), withMe("d", owner: "u2", name: "New", age: 5)]
         )
         let mine = SharedTableModel(state: current, segment: .byMe)
         let received = SharedTableModel(state: current, segment: .withMe)
 
         #expect(mine.rows(placeholders: [], sortOrder: Column.defaultSortOrder(isByMe: true)).map(\.name) == [
-            "Alpha",
-            "Zeta",
+            TestFolder.alpha,
+            TestFolder.zeta,
         ])
         #expect(received.rows(placeholders: [], sortOrder: Column.defaultSortOrder(isByMe: false)).map(\.name) == [
             "New",
             "Old",
         ])
         #expect(mine.rows(placeholders: [], sortOrder: [Column.downloads.comparator(.forward)]).map(\.name) == [
-            "Zeta",
-            "Alpha",
+            TestFolder.zeta,
+            TestFolder.alpha,
         ])
         #expect(SharedTableColumns(width: 0, isByMe: true).visible == [.name])
     }

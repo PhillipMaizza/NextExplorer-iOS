@@ -11,7 +11,7 @@ struct TwoFactorTests {
         #expect(status == TwoFactorStatus(
             isEnabled: true,
             isPending: false,
-            confirmedAt: "2026-11-10T07:00:00.000Z",
+            confirmedAt: TestValue.timestampNov10,
             recoveryCodesLeft: 8
         ))
     }

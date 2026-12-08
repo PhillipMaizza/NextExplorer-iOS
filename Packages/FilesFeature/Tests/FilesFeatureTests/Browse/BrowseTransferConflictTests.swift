@@ -123,7 +123,11 @@ struct BrowseTransferConflictTests {
             }
             $0.filesClient.transferItems = { _, items, destination, _, _ in
                 try await gate.wait()
-                return BrowseFixtures.transferResult(items, to: destination, renamedTo: [TestFile.aText: "a 2.txt"])
+                return BrowseFixtures.transferResult(
+                    items,
+                    to: destination,
+                    renamedTo: [TestFile.aText: TestFile.spacedText]
+                )
             }
         }
 
@@ -140,7 +144,7 @@ struct BrowseTransferConflictTests {
         gate.open()
         await BrowseFixtures.receiveCopyIntoOpenFolder(
             store,
-            listed: [BrowseFixtures.file("a 2.txt", in: SampleName.documents)],
+            listed: [BrowseFixtures.file(TestFile.spacedText, in: SampleName.documents)],
             message: L10n.Browse.transferCopied(1),
             clearsClipboard: true
         )
@@ -163,7 +167,11 @@ struct BrowseTransferConflictTests {
         let store = BrowseFixtures.store(conflictState(clipboard: [existing])) {
             $0.filesClient.transferItems = { _, items, destination, _, _ in
                 try await gate.wait()
-                return BrowseFixtures.transferResult(items, to: destination, renamedTo: [TestFile.aText: "a 2.txt"])
+                return BrowseFixtures.transferResult(
+                    items,
+                    to: destination,
+                    renamedTo: [TestFile.aText: TestFile.spacedText]
+                )
             }
         }
 
@@ -178,7 +186,7 @@ struct BrowseTransferConflictTests {
         gate.open()
         await BrowseFixtures.receiveCopyIntoOpenFolder(
             store,
-            listed: [BrowseFixtures.file("a 2.txt", in: SampleName.documents)],
+            listed: [BrowseFixtures.file(TestFile.spacedText, in: SampleName.documents)],
             message: L10n.Browse.transferCopied(1),
             clearsClipboard: false
         )

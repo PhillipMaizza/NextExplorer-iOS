@@ -12,9 +12,9 @@ extension ShareUploadFeatureTests {
     @Suite(.isolatedDependencies)
     struct ShareUploadNamingTests: ShareUploadHarness {
         private enum Constants {
-            static let reportBase = "report"
+            static let reportBase = TestValue.report
             static let reportExtension = "pdf"
-            static let photoBase = "IMG_0042"
+            static let photoBase = TestFile.cameraRollName
             static let newName = "Quarterly report"
             static let paddedNewName = "  Quarterly report  "
             static let separatorName = "2026/report"

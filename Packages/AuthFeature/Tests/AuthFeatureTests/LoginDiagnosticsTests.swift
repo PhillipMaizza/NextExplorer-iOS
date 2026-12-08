@@ -60,7 +60,7 @@ struct LoginDiagnosticsTests {
     func codeShapes() {
         #expect(LoginDiagnostics.describe(code: TestAccount.totpCode) == "6 digits")
         #expect(LoginDiagnostics.describe(code: " 123456 ") == "6 digits")
-        #expect(LoginDiagnostics.describe(code: "12345") == "other, 5 characters")
+        #expect(LoginDiagnostics.describe(code: TestValue.shortCode) == "other, 5 characters")
         #expect(LoginDiagnostics.describe(code: SampleSecret.recoveryCode) == "other, 11 characters")
         #expect(!LoginDiagnostics.describe(code: SampleSecret.recoveryCode).contains("2HSMP"))
     }

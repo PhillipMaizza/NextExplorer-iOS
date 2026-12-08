@@ -123,7 +123,7 @@ import TestUtils
         @Test("A file lands at the chosen place, replacing what was there")
         func aFileLandsAtTheChosenPlaceReplacingWhatWasThere() async throws {
             let item = FileItem(
-                name: "report.txt",
+                name: TestFile.reportText,
                 path: TestFolder.docs,
                 dateModified: MockDate.date,
                 size: 5,
@@ -131,20 +131,21 @@ import TestUtils
             )
             let target = try temporaryFolder().appendingPathComponent("Saved report.txt")
             try Data(TestValue.outdated.utf8).write(to: target)
-            let client = FilesClient().with { $0.downloadItem = { _, _, _ in try Self.downloadedFile("hello") } }
+            let client = FilesClient()
+                .with { $0.downloadItem = { _, _, _ in try Self.downloadedFile(TestValue.hello) } }
 
             let saved = try await MacDownloadSaving.save(
                 DownloadSaveRequest(item: item, target: .replacing(target)), serverURL: serverURL, filesClient: client
             ) { _ in }
 
             #expect(saved == target)
-            #expect(try String(contentsOf: target, encoding: .utf8) == "hello")
+            #expect(try String(contentsOf: target, encoding: .utf8) == TestValue.hello)
         }
 
         @Test("Saving into a folder never overwrites and never escapes it")
         func intoAFolderNeverOverwritesAndNeverEscapesIt() async throws {
             let folder = try temporaryFolder()
-            try Data("mine".utf8).write(to: folder.appendingPathComponent(TestFile.aText))
+            try Data(TestValue.mine.utf8).write(to: folder.appendingPathComponent(TestFile.aText))
             let clashing = FileItem(
                 name: TestFile.aText,
                 path: TestFolder.docs,
@@ -168,31 +169,32 @@ import TestUtils
                 DownloadSaveRequest(item: hostile, target: .into(folder)), serverURL: serverURL, filesClient: client
             ) { _ in }
 
-            #expect(renamed.lastPathComponent == "a 2.txt")
-            #expect(try String(contentsOf: folder.appendingPathComponent(TestFile.aText), encoding: .utf8) == "mine")
+            #expect(renamed.lastPathComponent == TestFile.spacedText)
+            #expect(try String(contentsOf: folder.appendingPathComponent(TestFile.aText), encoding: .utf8) == TestValue
+                .mine)
             #expect(contained.deletingLastPathComponent().standardizedFileURL == folder.standardizedFileURL)
             #expect(contained.lastPathComponent == "escape.txt")
         }
 
         @Test("A folder is recreated as a real folder tree with byte progress")
         func aFolderIsRecreatedAsARealFolderTreeWithByteProgress() async throws {
-            let folder = BrowseFixtures.folder("Trip")
-            let photo = BrowseFixtures.file(TestFile.aPhoto, in: "Trip", kind: TestKind.photo, size: 6)
-            let nested = BrowseFixtures.folder("Day1", in: "Trip")
+            let folder = BrowseFixtures.folder(TestFolder.trip)
+            let photo = BrowseFixtures.file(TestFile.aPhoto, in: TestFolder.trip, kind: TestKind.photo, size: 6)
+            let nested = BrowseFixtures.folder("Day1", in: TestFolder.trip)
             let note = BrowseFixtures.file("note.txt", in: "Trip/Day1", kind: TestKind.text, size: 4)
-            let target = try temporaryFolder().appendingPathComponent("Trip")
+            let target = try temporaryFolder().appendingPathComponent(TestFolder.trip)
             let access = access
             let client = FilesClient().with {
                 $0.browse = { _, path in
                     switch path {
-                    case "Trip": BrowseResult(items: [photo, nested], access: access, path: path)
+                    case TestFolder.trip: BrowseResult(items: [photo, nested], access: access, path: path)
                     case "Trip/Day1": BrowseResult(items: [note], access: access, path: path)
                     default: BrowseResult(items: [], access: access, path: path)
                     }
                 }
                 $0
                     .downloadItem = { _, item, _ in
-                        try Self.downloadedFile(item.name == TestFile.aPhoto ? "photo" : "note")
+                        try Self.downloadedFile(item.name == TestFile.aPhoto ? TestValue.photo : "note")
                     }
             }
             let reported = LockIsolated<[TransferProgress]>([])
@@ -201,16 +203,17 @@ import TestUtils
                 DownloadSaveRequest(item: folder, target: .replacing(target)), serverURL: serverURL, filesClient: client
             ) { update in reported.withValue { $0.append(update) } }
 
-            #expect(try String(contentsOf: target.appendingPathComponent(TestFile.aPhoto), encoding: .utf8) == "photo")
+            #expect(try String(contentsOf: target.appendingPathComponent(TestFile.aPhoto), encoding: .utf8) == TestValue
+                .photo)
             #expect(try String(contentsOf: target.appendingPathComponent("Day1/note.txt"), encoding: .utf8) == "note")
             #expect(reported.value.last == TransferProgress(receivedBytes: 10, expectedBytes: 10))
         }
 
         @Test("A failed folder save keeps the folder already there")
         func aFailedFolderSaveKeepsTheFolderAlreadyThere() async throws {
-            let folder = BrowseFixtures.folder("Trip")
-            let photo = BrowseFixtures.file(TestFile.aPhoto, in: "Trip", kind: TestKind.photo, size: 1)
-            let target = try temporaryFolder().appendingPathComponent("Trip")
+            let folder = BrowseFixtures.folder(TestFolder.trip)
+            let photo = BrowseFixtures.file(TestFile.aPhoto, in: TestFolder.trip, kind: TestKind.photo, size: 1)
+            let target = try temporaryFolder().appendingPathComponent(TestFolder.trip)
             try FileManager.default.createDirectory(at: target, withIntermediateDirectories: true)
             let kept = target.appendingPathComponent("keep.txt")
             try Data("keep".utf8).write(to: kept)

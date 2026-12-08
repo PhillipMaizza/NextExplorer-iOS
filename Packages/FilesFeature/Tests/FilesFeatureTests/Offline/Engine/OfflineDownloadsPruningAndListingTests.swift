@@ -23,7 +23,7 @@ struct OfflineDownloadsPruningAndListingTests: OfflineDownloadsTestSupport {
 
     @Test
     func aSyncWithOneFailedSubfolderWaitsForTheNetwork() async {
-        let offline = storeWithSaved(["A/a.txt", "A/Slow/b.txt"])
+        let offline = storeWithSaved([TestPath.upperAAText, "A/Slow/b.txt"])
         let hold = BrowseHold()
         let store = makeStore(hold: hold, offline: offline) { [self] path in
             guard path == "A" else { throw FilesClientError.offline }
@@ -36,7 +36,7 @@ struct OfflineDownloadsPruningAndListingTests: OfflineDownloadsTestSupport {
 
     @Test
     func aCompleteWalkWithAFileTheServerNoLongerListsStillCompletes() async {
-        let offline = storeWithSaved(["A/a.txt", "A/gone.txt"])
+        let offline = storeWithSaved([TestPath.upperAAText, "A/gone.txt"])
         let run = makeRun(
             offline: offline,
             browse: { [self] path in listing([file(TestFile.aText, path: "A")], path: path) }
@@ -83,7 +83,7 @@ struct OfflineDownloadsPruningAndListingTests: OfflineDownloadsTestSupport {
         .serverMessage(statusCode: 404, message: "Path not found."),
     ])
     func aPinnedFolderDeletedOnTheServerKeepsItsPinAndItsFiles(rootError: FilesClientError) async {
-        let offline = storeWithSaved(["A/a.txt", "A/Sub/b.txt"])
+        let offline = storeWithSaved([TestPath.upperAAText, "A/Sub/b.txt"])
         let run = goneRun(offline: offline, rootError: rootError) { [self] in listing([folder("B")]) }
 
         await run.store.send(.resyncTapped).finish()
@@ -94,7 +94,7 @@ struct OfflineDownloadsPruningAndListingTests: OfflineDownloadsTestSupport {
 
     @Test
     func aFolderStaysPinnedHoweverManySyncsFindItGone() async {
-        let offline = storeWithSaved(["A/a.txt"])
+        let offline = storeWithSaved([TestPath.upperAAText])
         let run = goneRun(offline: offline, rootError: .server(statusCode: 404)) { [self] in listing([]) }
 
         for _ in 0 ..< 4 {
@@ -128,13 +128,13 @@ struct OfflineDownloadsPruningAndListingTests: OfflineDownloadsTestSupport {
         isGone.setValue(false)
         await run.store.send(.resyncTapped).finish()
 
-        #expect(downloaded.value == ["A/a.txt"])
+        #expect(downloaded.value == [TestPath.upperAAText])
         #expect(offline.pinnedRoots() == [OfflinePinnedRoot(path: "A", isDirectory: true)])
     }
 
     @Test
     func aSubfolderDeletedOnTheServerKeepsItsFilesWhileTheRestSyncs() async {
-        let offline = storeWithSaved(["A/a.txt", "A/Gone/b.txt"])
+        let offline = storeWithSaved([TestPath.upperAAText, "A/Gone/b.txt"])
         let run = makeRun(offline: offline) { [self] path in
             guard path == "A" else { throw FilesClientError.server(statusCode: 404) }
             return listing([file(TestFile.aText, path: "A"), folder(Constants.missingFolder, path: "A")], path: path)
@@ -210,7 +210,7 @@ struct OfflineDownloadsPruningAndListingTests: OfflineDownloadsTestSupport {
                 return client
             }
         )
-        #expect(result.files.map(\.id) == ["A/a.txt"])
+        #expect(result.files.map(\.id) == [TestPath.upperAAText])
         #expect(result.failedFolders == ["A/Bad"])
         #expect(result.hasIncompleteWalk)
     }

@@ -74,7 +74,7 @@ extension BrowseFavoritesTests {
     @Test("After a failed favorites fetch the next tap on a starred folder removes it instead of adding it again")
     func togglingAfterAFailedFavoritesFetchRemovesInsteadOfAdds() async {
         let removed = LockIsolated<[String]>([])
-        let store = reloadingStore(favoritePaths: ["Vacation"], hasLoadedFavorites: true) {
+        let store = reloadingStore(favoritePaths: [TestFolder.vacation], hasLoadedFavorites: true) {
             $0.filesClient.removeFavorite = { _, path in removed.withValue { $0.append(path) } }
         }
 
@@ -84,7 +84,7 @@ extension BrowseFavoritesTests {
             $0.favoritePaths = []
         }
         await store.receive(.delegate(.favoritesChanged))
-        #expect(removed.value == ["Vacation"])
+        #expect(removed.value == [TestFolder.vacation])
     }
 
     @Test("When the first favorites fetch fails the stars stay disabled, so a starred folder is never added again")

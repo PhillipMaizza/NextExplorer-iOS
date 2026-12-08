@@ -37,7 +37,7 @@ struct ClientCertificateAssetLoaderTests {
         #expect(ClientCertificateAssetLoader
             .contentType(mimeType: "video/mp4", fileExtension: "bin") == "public.mpeg-4")
         #expect(ClientCertificateAssetLoader
-            .contentType(mimeType: "application/octet-stream", fileExtension: "mov") == "com.apple.quicktime-movie")
+            .contentType(mimeType: "application/octet-stream", fileExtension: "mov") == TestKind.quickTimeUTI)
         #expect(ClientCertificateAssetLoader.contentType(mimeType: nil, fileExtension: "mp3") == "public.mp3")
     }
 

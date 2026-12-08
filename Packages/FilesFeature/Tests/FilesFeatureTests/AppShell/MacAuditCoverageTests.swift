@@ -183,7 +183,7 @@ import TestUtils
 
         @Test("Leaving an admin pane releases it so it loads fresh next time")
         func leavingAnAdminPaneReleasesItSoItLoadsFreshNextTime() async {
-            let admin = User(id: "1", username: "admin", email: nil, displayName: nil, roles: [UserRole.admin])
+            let admin = User(id: "1", username: TestRole.admin, email: nil, displayName: nil, roles: [UserRole.admin])
             var state = SettingsFeature.State(serverURL: serverURL, user: admin)
             state.userManagement = UserManagementFeature.State(serverURL: serverURL, currentUserID: "1")
             state.serverDetails = ServerDetailsFeature.State(serverURL: serverURL, branding: Branding())
@@ -209,7 +209,7 @@ import TestUtils
                 size: 1,
                 kind: TestKind.text
             )
-            let request = DownloadSaveRequest(item: item, target: .into(URL(fileURLWithPath: "/tmp")))
+            let request = DownloadSaveRequest(item: item, target: .into(URL(fileURLWithPath: TestPath.tmp)))
             let store = TestStore(initialState: searchPreview()) { FavoritesFeature() }
 
             await store.send(.previewHost(.presented(.delegate(.saveRequested([request])))))

@@ -216,7 +216,7 @@ struct BrowseInfoAndPermissionsTests {
     func permissionsNeedAnAdminOutsideShares() async {
         #expect(permissionsState(isAdmin: true).actions(for: Self.report).canEditPermissions)
         #expect(!permissionsState(isAdmin: false).actions(for: Self.report).canEditPermissions)
-        let shared = permissionsState(isAdmin: true, in: "share/tok")
+        let shared = permissionsState(isAdmin: true, in: TestPath.shareToken)
         #expect(!shared.actions(for: shared.items[0]).canEditPermissions)
 
         let store = BrowseFixtures.store(permissionsState(isAdmin: false))

@@ -13,7 +13,7 @@ import TestUtils
 struct TrashFolderFeatureTests {
     private let folder = TrashItem(id: "t2", name: SampleName.photos, isDirectory: true, shareCount: 1)
     private let summer = TrashEntry(name: "Summer", isDirectory: true, shareCount: 1)
-    private let beach = TrashEntry(name: "beach.jpg")
+    private let beach = TrashEntry(name: SampleName.beachJPG)
     private let itinerary = TrashEntry(name: "itinerary.md")
 
     private func store(configure: (inout DependencyValues) -> Void = { _ in }) -> TestStoreOf<TrashFolderFeature> {

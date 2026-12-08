@@ -12,7 +12,7 @@ import TestUtils
 struct FavoritesReorderAndEditTests: FavoritesTestSupport {
     @Test
     func loadOrdersFavoritesByPositionRegardlessOfResponseOrder() async {
-        let first = makeFavorite(id: "1", path: "Alpha", position: 0)
+        let first = makeFavorite(id: "1", path: TestFolder.alpha, position: 0)
         let second = makeFavorite(id: "2", path: "Beta", position: 1)
         let store = TestStore(initialState: FavoritesFeature.State(serverURL: serverURL)) {
             FavoritesFeature()
@@ -112,7 +112,8 @@ struct FavoritesReorderAndEditTests: FavoritesTestSupport {
         }
 
         let updated = Favorite(
-            id: "f1", path: SampleName.documents, label: "Projects", icon: "solid:BriefcaseIcon", color: "#009cff",
+            id: "f1", path: SampleName.documents, label: TestFolder.projects, icon: "solid:BriefcaseIcon",
+            color: TestValue.accentHex,
             position: 0, createdAt: favorite.createdAt, updatedAt: MockDate.date
         )
         await store.send(.editSheet(.presented(.delegate(.updated(updated))))) {

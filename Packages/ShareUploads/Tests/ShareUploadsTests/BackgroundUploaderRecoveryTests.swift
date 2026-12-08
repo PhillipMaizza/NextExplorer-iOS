@@ -285,7 +285,7 @@ struct BackgroundUploaderRecoveryTests {
         defer { harness.tearDown() }
         let running = try harness.makeBatch(names: [TestFile.aPhoto, TestFile.bPhoto])
         Manifest.record(index: 0, result: .failure(.unauthorized), in: running.directory)
-        let other = try harness.makeBatch(names: [TestFile.aPhoto], accountID: "someone|else")
+        let other = try harness.makeBatch(names: [TestFile.aPhoto], accountID: TestAccountID.someoneElse)
         harness.uploader.complete(batchID: other.id, index: 0, result: .failure(.unauthorized))
 
         #expect(harness.uploader.retryRefused(credentials: Harness.credentials) == 0)

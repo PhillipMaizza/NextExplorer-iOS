@@ -87,12 +87,12 @@ struct UploadsQueueTests: UploadsTestSupport {
     @Test
     func aFreshBatchDropsTheFinishedRowsOfThePreviousOne() async {
         let store = makeStore(state([
-            job("old.txt", 0, .completed),
+            job(TestFile.oldText, 0, .completed),
             job("bad.txt", 1, .failed(TestAccount.rejectedPassword)),
         ]))
 
-        await store.send(.enqueue([pending("new.txt", 2)])) {
-            $0.jobs = [job("new.txt", 2, .queued)]
+        await store.send(.enqueue([pending(TestFile.newText, 2)])) {
+            $0.jobs = [job(TestFile.newText, 2, .queued)]
         }
         await store.receive(\.startNextIfIdle) { markUploading(&$0, 2) }
         await store.receive(\.uploadResponse) { markCompleted(&$0, 2) }
@@ -200,7 +200,7 @@ struct UploadsQueueTests: UploadsTestSupport {
             job(TestFile.aText, 0, .completed),
             inFlight,
             job(TestFile.cText, 2, .queued),
-            job("d.txt", 3, .queued),
+            job(TestFile.dText, 3, .queued),
         ]
 
         #expect(queue.overallProgress == 0.375)

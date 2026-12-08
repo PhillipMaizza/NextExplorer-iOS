@@ -24,9 +24,9 @@ extension DownloadQueueFeatureTests {
             }
         }
 
-        await store.send(.enqueue([file("movie.mkv"), file("other.mkv")])) {
+        await store.send(.enqueue([file(TestFile.movie), file("other.mkv")])) {
             $0.jobs = [
-                Job(id: UUID(0), item: file("movie.mkv"), status: .queued),
+                Job(id: UUID(0), item: file(TestFile.movie), status: .queued),
                 Job(id: UUID(1), item: file("other.mkv"), status: .queued),
             ]
         }
@@ -43,8 +43,8 @@ extension DownloadQueueFeatureTests {
     func cancellingTheLastPendingDownloadAfterSomeSavedStillReportsTheSavedItems() async {
         var state = DownloadQueueFeature.State(serverURL: serverURL)
         state.jobs = [
-            Job(id: UUID(0), item: file("a.mkv"), status: .completed),
-            Job(id: UUID(1), item: file("b.mkv"), status: .downloading),
+            Job(id: UUID(0), item: file(TestFile.aMKV), status: .completed),
+            Job(id: UUID(1), item: file(TestFile.bMKV), status: .downloading),
         ]
         let store = makeStore(state)
 
@@ -57,8 +57,8 @@ extension DownloadQueueFeatureTests {
     func cancellingADownloadWhileOthersAreStillQueuedDoesNotAnnounceTheQueueFinished() async {
         var state = DownloadQueueFeature.State(serverURL: serverURL)
         state.jobs = [
-            Job(id: UUID(0), item: file("a.mkv"), status: .completed),
-            Job(id: UUID(1), item: file("b.mkv"), status: .downloading),
+            Job(id: UUID(0), item: file(TestFile.aMKV), status: .completed),
+            Job(id: UUID(1), item: file(TestFile.bMKV), status: .downloading),
             Job(id: UUID(2), item: file("c.mkv"), status: .queued),
         ]
         let store = makeStore(state) {
@@ -78,8 +78,8 @@ extension DownloadQueueFeatureTests {
     @Test
     func clearCompletedKeepsFailedDownloads() async {
         var state = DownloadQueueFeature.State(serverURL: serverURL)
-        let failed = Job(id: UUID(1), item: file("b.mkv"), status: .failed("boom"))
-        state.jobs = [Job(id: UUID(0), item: file("a.mkv"), status: .completed), failed]
+        let failed = Job(id: UUID(1), item: file(TestFile.bMKV), status: .failed(TestFailure.boom))
+        state.jobs = [Job(id: UUID(0), item: file(TestFile.aMKV), status: .completed), failed]
         let store = makeStore(state)
 
         await store.send(.clearCompletedTapped) { $0.jobs = [failed] }
@@ -89,8 +89,8 @@ extension DownloadQueueFeatureTests {
     func cancelAllAfterSomeSavedReportsThemButClearingAFinishedQueueDoesNot() async {
         var state = DownloadQueueFeature.State(serverURL: serverURL)
         state.jobs = [
-            Job(id: UUID(0), item: file("a.mkv"), status: .completed),
-            Job(id: UUID(1), item: file("b.mkv"), status: .downloading),
+            Job(id: UUID(0), item: file(TestFile.aMKV), status: .completed),
+            Job(id: UUID(1), item: file(TestFile.bMKV), status: .downloading),
         ]
         let store = makeStore(state)
         await store.send(.cancelAllTapped) { $0.jobs = [] }
@@ -106,8 +106,8 @@ extension DownloadQueueFeatureTests {
     func aFolderIsSavedAsAZipNamedAfterIt() {
         let job = DownloadQueueFeature.DownloadJob(id: UUID(0), item: folder("Holiday 2026"), status: .queued)
         #expect(job.fileName == "Holiday 2026.zip")
-        let fileJob = DownloadQueueFeature.DownloadJob(id: UUID(1), item: file("clip.mp4"), status: .queued)
-        #expect(fileJob.fileName == "clip.mp4")
+        let fileJob = DownloadQueueFeature.DownloadJob(id: UUID(1), item: file(SampleName.clipMP4), status: .queued)
+        #expect(fileJob.fileName == SampleName.clipMP4)
     }
 
     @Test("A file kept on the device is saved from that copy, with no download")

@@ -14,7 +14,7 @@ struct EditShareFeatureTests {
     private let fixedNow = MockDate.date.addingTimeInterval(100_000_000)
 
     private nonisolated func share(
-        label: String? = "Report",
+        label: String? = TestFolder.report,
         accessMode: ShareAccessMode = .readonly,
         target: ShareTarget = .anyone,
         hasPassword: Bool = false,
@@ -37,7 +37,7 @@ struct EditShareFeatureTests {
         let state = EditShareFeature.State(
             serverURL: serverURL,
             share: share(
-                label: "Bills",
+                label: TestFolder.bills,
                 accessMode: .readwrite,
                 target: .users,
                 hasPassword: true,
@@ -46,7 +46,7 @@ struct EditShareFeatureTests {
             ),
             now: fixedNow
         )
-        #expect(state.label == "Bills")
+        #expect(state.label == TestFolder.bills)
         #expect(state.accessMode == .readwrite)
         #expect(state.target == .users)
         #expect(state.isPasswordEnabled)
@@ -115,9 +115,9 @@ struct EditShareFeatureTests {
     func saveSendsAnUpdateRequestMatchingTheFormAndPublishesTheResult() async {
         var initial = EditShareFeature.State(serverURL: serverURL, share: share(), now: fixedNow)
         initial.$shareLinksRevision.withLock { $0 = 0 }
-        initial.label = "Renamed"
+        initial.label = TestValue.renamed
         initial.accessChoice = .canEdit
-        let updated = share(label: "Renamed", accessMode: .readwrite)
+        let updated = share(label: TestValue.renamed, accessMode: .readwrite)
 
         let recorded = LockIsolated<UpdateShareRequest?>(nil)
         let gate = AsyncGate()
@@ -142,7 +142,7 @@ struct EditShareFeatureTests {
         await store.receive(.delegate(.updated(updated)))
 
         let request = recorded.value
-        #expect(request?.label == "Renamed")
+        #expect(request?.label == TestValue.renamed)
         #expect(request?.accessMode == .readwrite)
         #expect(request?.expiresAt == nil)
         #expect(request?.password == .keep)

@@ -85,7 +85,7 @@ struct BrowseTabFeatureTests {
     @Test("Opening a folder from a pushed screen pushes another level")
     func openingAFolderFromAPushedScreenPushesAnotherLevel() async {
         let nested = FileItem(
-            name: "Vacation",
+            name: TestFolder.vacation,
             path: SampleName.photos,
             dateModified: MockDate.date,
             size: 0,
@@ -95,7 +95,7 @@ struct BrowseTabFeatureTests {
         let store = makeStore(state)
 
         await store.send(.path(.element(id: state.path.ids[0], action: .delegate(.openFolder(nested))))) {
-            $0.path.append(screen("Photos/Vacation"))
+            $0.path.append(screen(TestPath.photosVacation))
         }
     }
 

@@ -275,7 +275,7 @@ extension FilesClientLiveTests {
             try stub(statusCode: 404, body: FilesClientFixture.versionsErrorHistoryMissing.string())
 
             await #expect(throws: FilesClientError.self) {
-                _ = try await makeClient().deleteVersionsOfFile(serverURL, "gone", nil)
+                _ = try await makeClient().deleteVersionsOfFile(serverURL, TestValue.gone, nil)
             }
         }
 

@@ -157,13 +157,13 @@ struct ThumbnailSettingsFeatureTests {
     @Test
     func aSaveFailureSurfacesTheMessageAndKeepsTheDraft() async {
         let store = store(state: loadedState(draft: ThumbnailSettings(quality: 30)), update: { _ in
-            throw FilesClientError.serverMessage(statusCode: 403, message: "Admin access required for system settings.")
+            throw FilesClientError.serverMessage(statusCode: 403, message: TestFailure.adminRequiredForSystemSettings)
         })
 
         await store.send(.saveTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.failure) {
             $0.phase = .loaded
-            $0.errorMessage = "Admin access required for system settings."
+            $0.errorMessage = TestFailure.adminRequiredForSystemSettings
         }
 
         #expect(store.state.draft == ThumbnailSettings(quality: 30))

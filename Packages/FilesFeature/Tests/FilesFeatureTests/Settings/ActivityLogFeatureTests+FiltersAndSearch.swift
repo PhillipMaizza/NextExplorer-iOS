@@ -14,7 +14,7 @@ extension ActivityLogFeatureTests {
         state.nextBefore = "cursor"
         state.events = [event("1")]
         state.filter.query = "typed but not submitted"
-        let second = ActivityEvent(id: "2", at: "2026-11-10T07:00:00.000Z", action: "sign-in")
+        let second = ActivityEvent(id: "2", at: TestValue.timestampNov10, action: "sign-in")
         let page = ActivityPage(events: [second], isEnabled: true)
         let store = makeStore(state, page: { _, _ in page })
 
@@ -32,8 +32,8 @@ extension ActivityLogFeatureTests {
     func changingFiltersReloadsFromTheTopWithThatFilter() async {
         var state = loadedState()
         state.events = [event(TestValue.outdated)]
-        state.nextBefore = "stale"
-        let fresh = ActivityEvent(id: "new", at: "2026-11-11T07:00:00.000Z", action: "file.delete")
+        state.nextBefore = TestValue.stale
+        let fresh = ActivityEvent(id: "new", at: TestValue.timestampNov11, action: "file.delete")
         let page = ActivityPage(events: [fresh], isEnabled: true)
         let store = makeStore(state, page: { _, _ in page })
 
@@ -81,13 +81,13 @@ extension ActivityLogFeatureTests {
 
         await store.send(.queryChanged("rep")) { $0.filter.query = "rep" }
         await clock.advance(by: FilesClient.searchDebounce / 2)
-        await store.send(.queryChanged("report")) { $0.filter.query = "report" }
+        await store.send(.queryChanged(TestValue.report)) { $0.filter.query = TestValue.report }
         await clock.advance(by: FilesClient.searchDebounce / 2)
         #expect(pageCalls.value.isEmpty)
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchSubmitted) { $0.submittedFilter.query = "report" }
+        await store.receive(\.searchSubmitted) { $0.submittedFilter.query = TestValue.report }
         await store.receive(.pageResponse(.success(page), isMore: false)) { $0.isLogEnabled = true }
-        #expect(pageCalls.value == [PageCall(filter: ActivityFilter(query: "report"), before: nil)])
+        #expect(pageCalls.value == [PageCall(filter: ActivityFilter(query: TestValue.report), before: nil)])
     }
 
     @Test(arguments: ["", "0", "3651", "99999"])
@@ -143,7 +143,7 @@ extension ActivityLogFeatureTests {
     @Test
     func savingSendsBothFieldsAndReloadsTheLog() async {
         let echoed = ActivitySettings(isEnabled: false, retentionDays: 14)
-        let reloaded = ActivityPage(events: [event("fresh")], isEnabled: false)
+        let reloaded = ActivityPage(events: [event(TestValue.fresh)], isEnabled: false)
         let store = makeStore(
             loadedState(),
             page: { _, _ in reloaded },
@@ -157,7 +157,7 @@ extension ActivityLogFeatureTests {
             $0.settingsStatus = .ready
             $0.loadedSettings = echoed
         }
-        await store.receive(.pageResponse(.success(reloaded), isMore: false)) { $0.events = [event("fresh")] }
+        await store.receive(.pageResponse(.success(reloaded), isMore: false)) { $0.events = [event(TestValue.fresh)] }
 
         #expect(patches.value == [SystemSettingsPatch(activity: ActivitySettings(isEnabled: false, retentionDays: 14))])
         #expect(!store.state.isSettingsDirty)

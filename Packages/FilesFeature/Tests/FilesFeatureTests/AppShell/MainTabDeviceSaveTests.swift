@@ -21,11 +21,11 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
         "A pin requested from either screen starts the offline download",
         arguments: [
             Source(
-                name: "from Browse",
+                name: TestValue.fromBrowse,
                 action: .browse(.delegate(.offlinePinRequested([BrowseFixtures.folder(TestFolder.docs)])))
             ),
             Source(
-                name: "from Favorites",
+                name: TestValue.fromFavorites,
                 action: .favorites(.delegate(.offlinePinRequested([BrowseFixtures.folder(TestFolder.docs)])))
             ),
         ]
@@ -50,9 +50,12 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
     @Test(
         "An unpin requested from either screen removes the pin",
         arguments: [
-            Source(name: "from Browse", action: .browse(.delegate(.offlineUnpinRequested(path: TestFolder.docs)))),
             Source(
-                name: "from Favorites",
+                name: TestValue.fromBrowse,
+                action: .browse(.delegate(.offlineUnpinRequested(path: TestFolder.docs)))
+            ),
+            Source(
+                name: TestValue.fromFavorites,
                 action: .favorites(.delegate(.offlineUnpinRequested(path: TestFolder.docs)))
             ),
         ]

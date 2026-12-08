@@ -48,7 +48,7 @@ struct SharedItemLoaderStagingTests {
                 "com.apple.live-photo",
                 "public.heic",
                 "public.jpeg",
-                "com.apple.quicktime-movie",
+                TestKind.quickTimeUTI,
             ])
                 == [.heic, .quickTimeMovie]
         )
@@ -57,9 +57,9 @@ struct SharedItemLoaderStagingTests {
             "no movie offered, nothing to pair"
         )
         #expect(SharedItemLoader
-            .stagingTypes(registered: ["com.apple.live-photo", "com.apple.quicktime-movie"]) == [.quickTimeMovie])
+            .stagingTypes(registered: ["com.apple.live-photo", TestKind.quickTimeUTI]) == [.quickTimeMovie])
         #expect(
-            SharedItemLoader.stagingTypes(registered: ["public.heic", "com.apple.quicktime-movie"]) == [.heic],
+            SharedItemLoader.stagingTypes(registered: ["public.heic", TestKind.quickTimeUTI]) == [.heic],
             "an image next to a video is not a pair"
         )
     }

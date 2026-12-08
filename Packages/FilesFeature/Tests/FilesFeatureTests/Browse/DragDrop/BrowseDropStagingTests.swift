@@ -18,7 +18,7 @@ struct BrowseDropStagingTests {
 
     @Test("Copying a dropped file keeps its own name and its contents")
     func stagingCopiesADroppedFileUnderItsOwnName() throws {
-        let source = try temporaryFile("drop", contents: "hello")
+        let source = try temporaryFile("drop", contents: TestValue.hello)
         defer { try? FileManager.default.removeItem(at: source) }
 
         let copy = try DroppedFileStaging.copy(source)
@@ -26,7 +26,7 @@ struct BrowseDropStagingTests {
 
         #expect(copy.lastPathComponent == source.lastPathComponent)
         #expect(copy != source)
-        #expect(try String(contentsOf: copy, encoding: .utf8) == "hello")
+        #expect(try String(contentsOf: copy, encoding: .utf8) == TestValue.hello)
     }
 
     @Test("Copying a missing file throws")
@@ -113,7 +113,7 @@ struct BrowseDropStagingTests {
         )
         defer { try? FileManager.default.removeItem(at: root) }
         let old = root.appendingPathComponent(TestValue.outdated, isDirectory: true)
-        let fresh = root.appendingPathComponent("fresh", isDirectory: true)
+        let fresh = root.appendingPathComponent(TestValue.fresh, isDirectory: true)
         for url in [old, fresh] {
             try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         }
@@ -221,7 +221,7 @@ struct BrowseDropHandlerTests {
     func onlyTheFilesNoActionTookOverAreDiscarded() throws {
         let staged = try BrowseDropFixtures.stagedCopy()
         defer { BrowseDropFixtures.removeStagedCopy(staged) }
-        let foreign = BrowseDropFixtures.entry("z.pdf", in: TestFolder.other)
+        let foreign = BrowseDropFixtures.entry(TestFile.zPDF, in: TestFolder.other)
 
         let resolution = BrowseDropHandler.resolve(
             drops: [.items([foreign], origin: receiver), .file(staged)],

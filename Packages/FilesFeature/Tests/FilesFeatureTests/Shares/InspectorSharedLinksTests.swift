@@ -17,7 +17,7 @@ struct InspectorSharedLinksTests {
     @Test
     func aFolderInMyFilesShowsItsOwnLinksAndAVolumeFolderItsOwn() {
         let all = [
-            share("mine", space: TestPath.personalSpace, path: "QA mine"),
+            share(TestValue.mine, space: TestPath.personalSpace, path: "QA mine"),
             share("volume", space: "volume", path: "/Files/QA mine/"),
         ]
         let personal = FileItem(
@@ -29,13 +29,13 @@ struct InspectorSharedLinksTests {
         )
         let onVolume = FileItem(
             name: "QA mine",
-            path: "Files",
+            path: TestFolder.files,
             dateModified: MockDate.date,
             size: 0,
             kind: FileItem.directoryKind
         )
 
-        #expect(InspectorSharedLinks.links(all, for: personal)?.map(\.id) == ["mine"])
+        #expect(InspectorSharedLinks.links(all, for: personal)?.map(\.id) == [TestValue.mine])
         #expect(InspectorSharedLinks.links(all, for: onVolume)?.map(\.id) == ["volume"])
     }
 }

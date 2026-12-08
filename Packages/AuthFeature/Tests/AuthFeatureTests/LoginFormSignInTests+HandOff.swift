@@ -9,7 +9,7 @@ import TestUtils
 extension LoginFormSignInTests {
     @Test("Editing the host during the SSO success beat drops the hand off to the abandoned server")
     func editingTheHostDuringTheSSOHandOffDropsIt() async {
-        let ssoUser = User(id: "sso-1", username: "ssouser", email: "sso@example.com", roles: ["user"])
+        let ssoUser = User(id: "sso-1", username: "ssouser", email: TestUser.ssoEmail, roles: ["user"])
         let clock = TestClock()
         let store = LoginFormTestSupport.makeStore(
             LoginFormFeature.State(

@@ -143,7 +143,8 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
                 resultLog: "code: server answered 429, too many attempts or account locked"
             ),
             CodeFailureCase(
-                mode: .authenticator, code: "123456", error: .network("offline"), message: L10n.Login.errorUnreachable,
+                mode: .authenticator, code: "123456", error: .network(TestFailure.offline),
+                message: L10n.Login.errorUnreachable,
                 page: .secondFactor, expectedCode: TestAccount.totpCode, expectedMode: .authenticator,
                 sendingLog: "code: sending, 6 digits", resultLog: "code: network error: offline"
             ),
@@ -235,7 +236,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
         arguments: [
             CodeInput(mode: .authenticator, typed: "12a", expected: "12"),
             CodeInput(mode: .authenticator, typed: "12 34", expected: "1234"),
-            CodeInput(mode: .authenticator, typed: "123-45", expected: "12345"),
+            CodeInput(mode: .authenticator, typed: "123-45", expected: TestValue.shortCode),
             CodeInput(mode: .authenticator, typed: "abc", expected: ""),
             CodeInput(mode: .authenticator, typed: "\u{0663}\u{0664}5", expected: "5"),
             CodeInput(mode: .authenticator, typed: String(repeating: "1", count: 500), expected: "111111"),

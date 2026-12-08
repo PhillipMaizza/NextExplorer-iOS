@@ -55,7 +55,7 @@ struct DeleteToTrashModelTests {
     func keptPairsByPosition() throws {
         let outcome = try CoreModelsFixture.deleteOutcomeEachStatus.decode(DeleteOutcome.self)
         let requested = [TestFile.aText, TestFile.bText, TestFile.cText, "big", "e.txt"].map {
-            FileItem(name: $0, path: "Files", dateModified: MockDate.date, size: 0, kind: TestKind.text)
+            FileItem(name: $0, path: TestFolder.files, dateModified: MockDate.date, size: 0, kind: TestKind.text)
         }
         #expect(outcome.kept(of: requested).map(\.name) == ["big"])
     }
@@ -64,7 +64,7 @@ struct DeleteToTrashModelTests {
     func trashedPairsByPosition() throws {
         let outcome = try CoreModelsFixture.deleteOutcomeEachStatus.decode(DeleteOutcome.self)
         let requested = [TestFile.aText, TestFile.bText, TestFile.cText, "big", "e.txt"].map {
-            FileItem(name: $0, path: "Files", dateModified: MockDate.date, size: 0, kind: TestKind.text)
+            FileItem(name: $0, path: TestFolder.files, dateModified: MockDate.date, size: 0, kind: TestKind.text)
         }
         #expect(outcome.trashed(of: requested) == [.init(item: requested[0], trashID: "t1")])
     }
@@ -148,7 +148,7 @@ struct TrashListingTests {
         #expect(listing.entries[0].shareCount == 1)
         #expect(listing.entries[1].size == 1024)
         #expect(listing.entries[1].path(in: listing.path) == "2026/beach.jpg")
-        #expect(listing.entries[1].path(in: "") == "beach.jpg")
+        #expect(listing.entries[1].path(in: "") == SampleName.beachJPG)
     }
 
     @Test("action results map every status, reason refinements and unknown values")

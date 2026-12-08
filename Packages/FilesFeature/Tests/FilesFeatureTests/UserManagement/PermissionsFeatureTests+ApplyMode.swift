@@ -120,10 +120,10 @@ extension PermissionsFeatureTests {
     @Test(
         "Ownership sends only the fields that changed, trimmed",
         arguments: [
-            OwnershipCase(owner: "root", group: "staff", sentOwner: "root", sentGroup: nil),
+            OwnershipCase(owner: "root", group: TestUser.staff, sentOwner: "root", sentGroup: nil),
             OwnershipCase(owner: TestAccount.username, group: "wheel", sentOwner: nil, sentGroup: "wheel"),
             OwnershipCase(owner: "root", group: "wheel", sentOwner: "root", sentGroup: "wheel"),
-            OwnershipCase(owner: "  root  ", group: "staff", sentOwner: "root", sentGroup: nil),
+            OwnershipCase(owner: "  root  ", group: TestUser.staff, sentOwner: "root", sentGroup: nil),
             OwnershipCase(owner: "", group: "wheel", sentOwner: nil, sentGroup: "wheel"),
         ]
     )
@@ -139,7 +139,7 @@ extension PermissionsFeatureTests {
         await store.receive(\.permissionsResponse.success) {
             $0.phase = .loaded
             $0.ownerDraft = TestAccount.username
-            $0.groupDraft = "staff"
+            $0.groupDraft = TestUser.staff
         }
 
         #expect(chownCalls.value == [ChownCall(
@@ -151,7 +151,12 @@ extension PermissionsFeatureTests {
 
     @Test(
         "Ownership does nothing when no draft differs from the file",
-        arguments: [(TestAccount.username, "staff"), ("  phillip ", "staff"), ("", ""), (TestValue.blank, "staff")]
+        arguments: [
+            (TestAccount.username, TestUser.staff),
+            ("  phillip ", TestUser.staff),
+            ("", ""),
+            (TestValue.blank, TestUser.staff)
+        ]
     )
     func applyOwnershipIsANoOpWhenNeitherDraftChanged(owner: String, group: String) async {
         var state = loadedState(permissions())

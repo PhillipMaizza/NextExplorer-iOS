@@ -21,7 +21,7 @@ struct FolderContentSummaryTests {
     func crumbsNameEveryFolderOnThePathAndThePersonalRoot() {
         #expect(PathCrumb.trail(for: "").isEmpty)
         #expect(PathCrumb.trail(for: TestPath.filesDocuments) == [
-            PathCrumb(title: "Files", path: "Files"),
+            PathCrumb(title: TestFolder.files, path: TestFolder.files),
             PathCrumb(title: SampleName.documents, path: TestPath.filesDocuments),
         ])
         #expect(PathCrumb.trail(for: "personal/Documents").map(\.title) == [

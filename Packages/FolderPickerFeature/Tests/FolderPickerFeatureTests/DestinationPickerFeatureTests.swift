@@ -22,14 +22,18 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
         } withDependencies: {
             $0.filesClient.recentDestinations = { _ in [] }
             $0.filesClient.browse = { _, _ in
-                BrowseResult(items: [folder(SampleName.documents), file("readme.txt")], access: access(), path: "")
+                BrowseResult(
+                    items: [folder(SampleName.documents), file(TestFile.readmeText)],
+                    access: access(),
+                    path: ""
+                )
             }
         }
 
         await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.foldersResponse.success) {
             finishLoad(&$0, folders: [folder(SampleName.documents)])
-            $0.files = [file("readme.txt")]
+            $0.files = [file(TestFile.readmeText)]
         }
         await store.receive(\.recentsResponse)
         await store.receive(\.locationsResponse) { $0.locations = [folder(SampleName.documents)] }

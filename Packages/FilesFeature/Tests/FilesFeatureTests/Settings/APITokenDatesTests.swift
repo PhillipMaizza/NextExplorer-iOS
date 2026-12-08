@@ -1,6 +1,7 @@
 @testable import FilesFeature
 import Foundation
 import Testing
+import TestUtils
 
 struct APITokenDatesTests {
     private let utc = TimeZone(identifier: "UTC") ?? .gmt
@@ -25,7 +26,7 @@ struct APITokenDatesTests {
 
     @Test
     func aTokenIsExpiredFromTheMomentItsExpiryPasses() {
-        let expiry = "2026-11-10T07:00:00.000Z"
+        let expiry = TestValue.timestampNov10
         let at = ISO8601DateFormatter().date(from: "2026-11-10T07:00:00Z") ?? .distantPast
         #expect(!APITokenDates.isExpired(expiry, now: at.addingTimeInterval(-1)))
         #expect(APITokenDates.isExpired(expiry, now: at))

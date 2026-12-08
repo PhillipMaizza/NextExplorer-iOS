@@ -57,7 +57,7 @@ struct MacKeychainStoreTests {
     @Test("an item already in the data protection keychain never touches the legacy one")
     func modernItemWins() throws {
         let modern = FakeKeychainStore(items: [TestStorageKey.session: session])
-        let legacy = FakeKeychainStore(items: [TestStorageKey.session: Data("stale".utf8)])
+        let legacy = FakeKeychainStore(items: [TestStorageKey.session: Data(TestValue.stale.utf8)])
         let store = MacKeychainStore(modern: modern, legacy: legacy)
 
         #expect(try store.load(key: TestStorageKey.session) == session)
@@ -82,7 +82,7 @@ struct MacKeychainStoreTests {
 
     @Test("eager migration never overwrites a newer data protection item")
     func migrateAllKeepsNewerItem() {
-        let newer = Data("newer".utf8)
+        let newer = Data(TestValue.newer.utf8)
         let modern = FakeKeychainStore(items: [TestStorageKey.storedSessions: newer])
         let legacy = FakeKeychainStore(items: [TestStorageKey.storedSessions: session])
 

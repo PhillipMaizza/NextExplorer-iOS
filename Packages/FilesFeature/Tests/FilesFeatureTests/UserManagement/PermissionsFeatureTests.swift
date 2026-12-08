@@ -41,7 +41,7 @@ struct PermissionsFeatureTests {
         path: String = "Documents/report.pdf",
         mode: Int = 0o100_755,
         owner: String = TestAccount.username,
-        group: String = "staff",
+        group: String = TestUser.staff,
         isDirectory: Bool = false
     ) -> FilePermissions {
         FilePermissions(path: path, mode: mode, owner: owner, group: group, uid: 501, gid: 20, isDirectory: isDirectory)
@@ -95,7 +95,7 @@ struct PermissionsFeatureTests {
             $0.grid = [.owner: [.read, .write, .execute], .group: [.read, .execute], .others: [.read, .execute]]
             $0.numericDraft = "755"
             $0.ownerDraft = TestAccount.username
-            $0.groupDraft = "staff"
+            $0.groupDraft = TestUser.staff
         }
         #expect(store.state.octalString == "755")
         #expect(!store.state.isModeDirty)
@@ -175,7 +175,7 @@ struct PermissionsFeatureTests {
         ("_svc.1", true),
         ("John Doe", false),
         ("-root", false),
-        (".hidden", false),
+        (TestFile.hiddenFile, false),
         ("caf\u{E9}", false)
     ])
     func anOwnerTheServerRefusesTurnsSaveOff(name: String, isAccepted: Bool) async {
@@ -225,9 +225,9 @@ struct PermissionsFeatureTests {
 
     @Test
     func applyModeOnAFolderSendsTheOctalStringAndRecursiveFlagThenReloadsWhatStuck() async {
-        let before = permissions(path: "Projects", mode: 0o40_755, isDirectory: true)
-        let stuck = permissions(path: "Projects", mode: 0o40_754, isDirectory: true)
-        var state = loadedState(before, item: file("Projects", path: "", kind: FileItem.directoryKind))
+        let before = permissions(path: TestFolder.projects, mode: 0o40_755, isDirectory: true)
+        let stuck = permissions(path: TestFolder.projects, mode: 0o40_754, isDirectory: true)
+        var state = loadedState(before, item: file(TestFolder.projects, path: "", kind: FileItem.directoryKind))
         state.recursive = true
         let store = makeStore(state, fetch: { stuck }, chmod: {})
 
@@ -246,7 +246,7 @@ struct PermissionsFeatureTests {
             $0.recursive = false
         }
 
-        #expect(chmodCalls.value == [ChmodCall(path: "Projects", mode: "757", isRecursive: true)])
+        #expect(chmodCalls.value == [ChmodCall(path: TestFolder.projects, mode: "757", isRecursive: true)])
         #expect(!store.state.isModeDirty)
     }
 

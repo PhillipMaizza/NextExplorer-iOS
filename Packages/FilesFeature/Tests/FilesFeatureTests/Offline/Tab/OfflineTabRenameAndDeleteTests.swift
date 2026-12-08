@@ -13,7 +13,7 @@ struct OfflineTabRenameAndDeleteTests {
     private enum Constants {
         static let oldName = "old.pdf"
         static let newName = "new.pdf"
-        static let folderPath = "/tmp/Downloads/"
+        static let folderPath = TestPath.tmpDownloads
     }
 
     private func download(_ name: String) -> LocalDownload {

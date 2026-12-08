@@ -145,7 +145,7 @@ struct SharedGroupKeychainStoreTests {
     @Test("eager migration never overwrites a newer item in the shared group")
     func migrateAllKeepsNewerSharedItem() {
         let keychain = FakeKeychain()
-        let newer = Data("newer".utf8)
+        let newer = Data(TestValue.newer.utf8)
         keychain.groups = [
             Constants.sharedGroup: [TestStorageKey.storedSessions: newer],
             Constants.appGroup: [TestStorageKey.storedSessions: session],

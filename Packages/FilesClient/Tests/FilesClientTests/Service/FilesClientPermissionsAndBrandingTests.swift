@@ -14,7 +14,7 @@ extension FilesClientLiveTests {
             static let logoPath = "/uploads/logo.png"
             static let logoBytes = "JPEGBYTES"
             static let ownerName = "alice"
-            static let groupName = "staff"
+            static let groupName = TestUser.staff
             static let maxLogoBytes = 2 * 1024 * 1024
             static let defaultRequestTimeout = URLRequest(url: URL(fileURLWithPath: "/")).timeoutInterval
         }
@@ -184,7 +184,7 @@ extension FilesClientLiveTests {
         func updateBrandingSurfacesTheAdminRequiredReason() async throws {
             try prepare(statusCode: 403, fixture: .systemSettingsErrorAdminRequired)
 
-            await #expect(throws: FilesClientError.forbidden(message: "Admin access required for system settings.")) {
+            await #expect(throws: FilesClientError.forbidden(message: TestFailure.adminRequiredForSystemSettings)) {
                 _ = try await makeClient().updateBranding(serverURL, Constants.appName, Constants.logoPath)
             }
         }

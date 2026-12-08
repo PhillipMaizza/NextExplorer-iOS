@@ -8,13 +8,13 @@ import TestUtils
 struct SharedItemRenameTests {
     private enum Constants {
         static let quarterlyName = "Quarterly.pdf"
-        static let quarterly = "Quarterly"
+        static let quarterly = TestFolder.quarterly
         static let paddedQuarterly = "  Quarterly "
-        static let photoBase = "IMG_0042"
+        static let photoBase = TestFile.cameraRollName
         static let archiveName = "backup.tar.gz"
         static let archiveBase = "backup.tar"
         static let archiveExtension = "gz"
-        static let dotFile = ".env"
+        static let dotFile = TestFile.dotFile
         static let bytes = "file bytes"
     }
 

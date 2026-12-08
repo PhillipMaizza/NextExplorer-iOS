@@ -10,7 +10,7 @@ struct FavoriteTests {
             id: "1",
             path: path,
             label: label,
-            icon: "folder",
+            icon: TestValue.folder,
             color: nil,
             position: 0,
             createdAt: MockDate.date,

@@ -64,7 +64,7 @@ struct AccountScopedCacheTests: AccountScopedCacheSupport {
             fetchedAt: fetchedAt
         )
 
-        store.clear(scope: "unknown")
+        store.clear(scope: TestValue.unknown)
         store.clear(scope: "")
 
         #expect(store.bound(to: accountB).read(serverURL: serverURL, path: TestPath.docsLowercase) != nil)

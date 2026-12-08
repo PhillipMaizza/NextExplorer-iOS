@@ -13,9 +13,12 @@ struct MainTabOfflineTabTests: MainTabTestSupport {
     @Test(
         "A download requested from either screen is queued app wide and fetched through the client",
         arguments: [
-            Source(name: "from Browse", action: .browse(.delegate(.downloadRequested([MainTabOfflineTabTests.movie])))),
             Source(
-                name: "from Favorites",
+                name: TestValue.fromBrowse,
+                action: .browse(.delegate(.downloadRequested([MainTabOfflineTabTests.movie])))
+            ),
+            Source(
+                name: TestValue.fromFavorites,
                 action: .favorites(.delegate(.downloadRequested([MainTabOfflineTabTests.movie])))
             ),
             Source(
@@ -62,7 +65,7 @@ struct MainTabOfflineTabTests: MainTabTestSupport {
     }
 
     private nonisolated static let movie = FileItem(
-        name: "movie.mkv",
+        name: TestFile.movie,
         path: TestFolder.files,
         dateModified: MockDate.date,
         size: 1,

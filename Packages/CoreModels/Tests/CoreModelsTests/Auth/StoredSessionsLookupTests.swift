@@ -39,7 +39,7 @@ struct StoredSessionsLookupTests {
     func staleActiveIDFallsBack() {
         let first = credentials(host: TestHost.firstServer, username: TestAccount.username)
         let second = credentials(host: TestHost.secondServer, username: TestAccount.username)
-        let stored = StoredSessions(sessions: [first, second], activeID: "gone")
+        let stored = StoredSessions(sessions: [first, second], activeID: TestValue.gone)
         #expect(stored.active == first)
     }
 

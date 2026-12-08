@@ -110,9 +110,9 @@ extension FilesClientLiveTests {
             try stub(statusCode: 200, body: FilesClientFixture.shareInfoQ3Report.data())
             StubURLProtocol.capturedRequest = nil
 
-            let info = try await makeClient().resolveShareLink(serverURL, "AbC123xyz0")
+            let info = try await makeClient().resolveShareLink(serverURL, TestValue.linkToken)
 
-            #expect(info.label == "Q3 Report")
+            #expect(info.label == TestFolder.q3Report)
             #expect(info.isDirectory)
             #expect(info.sharingType == .anyone)
             let request = try #require(StubURLProtocol.capturedRequest)

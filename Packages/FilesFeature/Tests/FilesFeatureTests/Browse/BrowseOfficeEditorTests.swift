@@ -237,5 +237,5 @@ struct BrowseOfficeEditorTests {
 }
 
 private enum Constants {
-    static let session = "session-1"
+    static let session = TestSession.firstID
 }

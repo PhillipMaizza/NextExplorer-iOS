@@ -7,7 +7,7 @@ struct FileNameDisplayTests {
     @Test func hiddenExtensionComesBackOnRename() {
         let shown = displayFileName(SampleName.reportPDF, isDirectory: false, showExtension: false)
         let hidden = hiddenFileExtension(SampleName.reportPDF, isDirectory: false, showExtension: false)
-        #expect(shown == "report")
+        #expect(shown == TestValue.report)
         #expect(shown + hidden == SampleName.reportPDF)
         #expect("summary" + hidden == "summary.pdf")
     }

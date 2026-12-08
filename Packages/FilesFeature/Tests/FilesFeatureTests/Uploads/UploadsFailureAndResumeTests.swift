@@ -221,7 +221,7 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
             job(TestFile.aText, 0, .uploading),
             job(TestFile.bText, 1, .interrupted("connection lost")),
             job(TestFile.cText, 2, .completed),
-            job("d.txt", 3, .queued),
+            job(TestFile.dText, 3, .queued),
         ]))
 
         await store.send(.appResumed) {
@@ -270,7 +270,7 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
     @Test
     func appResumedDoesNotRequeueAJobWhoseSourceWasDeleted() async {
         let store = makeStore(
-            state([job("gone.txt", 0, .interrupted(TestFailure.offline))]),
+            state([job(TestFile.goneText, 0, .interrupted(TestFailure.offline))]),
             isSourcePresent: false
         )
 

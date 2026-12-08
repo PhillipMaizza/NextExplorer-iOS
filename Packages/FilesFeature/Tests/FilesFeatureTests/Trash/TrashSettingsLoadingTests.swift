@@ -105,7 +105,7 @@ struct TrashSettingsLoadingTests: TrashSettingsTestSupport {
     @Test
     func aPersonalVolumeIsNamedAfterItsOwner() async {
         let personal = TrashZone(id: "p", kind: .personal, name: "u1")
-        let shared = TrashZone(id: "v", name: "Files")
+        let shared = TrashZone(id: "v", name: TestFolder.files)
         let store = store(
             settings: { throw FilesClientError.server(statusCode: 500) },
             zones: {

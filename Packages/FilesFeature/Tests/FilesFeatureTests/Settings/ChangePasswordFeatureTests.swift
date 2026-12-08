@@ -126,7 +126,7 @@ struct ChangePasswordFeatureTests {
         arguments: [
             LengthCase(password: "", error: nil, isSubmittable: false),
             LengthCase(password: "a", error: .tooShort(minimum: 6), isSubmittable: false),
-            LengthCase(password: "12345", error: .tooShort(minimum: 6), isSubmittable: false),
+            LengthCase(password: TestValue.shortCode, error: .tooShort(minimum: 6), isSubmittable: false),
             LengthCase(password: TestAccount.totpCode, error: nil, isSubmittable: true),
             LengthCase(password: "a much longer passphrase", error: nil, isSubmittable: true),
         ]

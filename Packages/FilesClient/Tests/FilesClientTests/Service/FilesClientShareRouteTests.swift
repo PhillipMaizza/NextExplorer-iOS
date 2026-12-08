@@ -11,15 +11,15 @@ extension FilesClientLiveTests {
     struct FilesClientShareRouteTests: FilesClientLiveHarness {
         private enum Constants {
             static let firstFavoriteID = "f1"
-            static let workLabel = "Work"
+            static let workLabel = TestFolder.work
             static let redColor = "red"
-            static let starIcon = "star"
+            static let starIcon = TestValue.starIcon
             static let recipientID = "u2"
             static let expiryText = "2023-11-14T22:13:20Z"
             static let readonlyMode = "readonly"
             static let anyoneTarget = "anyone"
             static let shareID = "s1"
-            static let shareLabel = "Quarterly"
+            static let shareLabel = TestFolder.quarterly
             static let sharePassword = "open-sesame"
             static let favoriteID = "f2"
         }
@@ -43,7 +43,7 @@ extension FilesClientLiveTests {
                 "userIds": [String](),
             ])
             #expect(created.share.id == Constants.shareID)
-            #expect(created.share.shareToken == "AbC123xyz0")
+            #expect(created.share.shareToken == TestValue.linkToken)
             #expect(created.shareUrl.absoluteString == "\(TestHost.exampleURLString)/share/AbC123xyz0")
             #expect(created.directFileUrl.absoluteString == "\(TestHost.exampleURLString)/api/share/AbC123xyz0/file")
         }
@@ -162,7 +162,7 @@ extension FilesClientLiveTests {
 
             try expectRequest(.get, "/api/shares")
             #expect(shares.map(\.id) == ["s1", "s2"])
-            #expect(shares[0].sourcePath == "Docs/Report")
+            #expect(shares[0].sourcePath == TestPath.docsReport)
             #expect(shares[0].sharingType == .anyone)
         }
 
@@ -253,12 +253,12 @@ extension FilesClientLiveTests {
                 serverURL,
                 Constants.favoriteID,
                 Constants.workLabel,
-                "folder",
+                TestValue.folder,
                 Constants.redColor
             )
 
             try expectRequest(.patch, "/api/favorites/f2")
-            try expectJSONBody(["label": Constants.workLabel, "icon": "folder", "color": Constants.redColor])
+            try expectJSONBody(["label": Constants.workLabel, "icon": TestValue.folder, "color": Constants.redColor])
             #expect(favorite.id == Constants.favoriteID)
             #expect(favorite.color == Constants.redColor)
         }

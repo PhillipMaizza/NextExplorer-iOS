@@ -12,7 +12,7 @@ struct PreviewChromeTests {
     private func editingState() -> BrowseFeature.State {
         var state = BrowseFixtures.state(access: BrowseTestSupport.fullAccess)
         state.previewItem = BrowseFixtures.file(SampleName.notesText, size: 10)
-        state.textContent = "hello"
+        state.textContent = TestValue.hello
         return state
     }
 
@@ -51,14 +51,15 @@ struct PreviewChromeTests {
             $0.filesClient.saveTextContent = { _, _, _ in }
         }
 
-        await store.send(.textPreview(.saveAndClose("hello world"))) { $0.textPreview.closeFlow = .savingThenClosing }
-        await store.receive(\.textSaveTapped) { $0.savingTexts = [SampleName.notesText: "hello world"] }
+        await store
+            .send(.textPreview(.saveAndClose(TestValue.helloWorld))) { $0.textPreview.closeFlow = .savingThenClosing }
+        await store.receive(\.textSaveTapped) { $0.savingTexts = [SampleName.notesText: TestValue.helloWorld] }
         await store.receive(\.textSaveResponse) {
             $0.savingTexts = [:]
-            $0.textContent = "hello world"
+            $0.textContent = TestValue.helloWorld
             $0.previewItem = $0.previewItem?.changing(
                 dateModified: MockDate.date,
-                size: Int64("hello world".utf8.count)
+                size: Int64(TestValue.helloWorld.utf8.count)
             )
             $0.textPreview.closeFlow = .idle
             $0.textPreview.notice = .saved
@@ -101,7 +102,7 @@ struct PreviewChromeTests {
             ControlsCase(start: .shown, action: .controlsToggled, end: .hidden),
             ControlsCase(start: .hidden, action: .controlsToggled, end: .shown),
             ControlsCase(start: .hidden, action: .controlsRevealed, end: .shown),
-            ControlsCase(start: .hidden, action: .playTapped("clip.mp4"), end: .shown),
+            ControlsCase(start: .hidden, action: .playTapped(SampleName.clipMP4), end: .shown),
         ]
     )
     func galleryControls(_ testCase: ControlsCase) async {

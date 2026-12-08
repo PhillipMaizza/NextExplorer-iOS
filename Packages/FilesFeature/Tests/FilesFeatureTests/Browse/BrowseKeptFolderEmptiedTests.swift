@@ -12,7 +12,7 @@ import TestUtils
 @MainActor
 struct BrowseKeptFolderEmptiedTests {
     private enum Constants {
-        static let hiddenName = ".hidden"
+        static let hiddenName = TestFile.hiddenFile
     }
 
     private let photo = BrowseFixtures.file(TestFile.aPhoto, in: TestPath.docsLowercase, size: 1)

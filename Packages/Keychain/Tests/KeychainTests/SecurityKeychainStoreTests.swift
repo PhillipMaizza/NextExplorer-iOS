@@ -44,9 +44,9 @@ struct SecurityKeychainStoreTests {
 }
 
 private enum Constants {
-    static let firstKey = "first"
-    static let secondKey = "second"
-    static let otherKey = "other"
+    static let firstKey = TestValue.first
+    static let secondKey = TestValue.second
+    static let otherKey = TestValue.other
     static let firstPayload = Data("1".utf8)
     static let secondPayload = Data("2".utf8)
     static let otherPayload = Data("3".utf8)

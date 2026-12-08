@@ -9,10 +9,10 @@ struct SearchResultDisplayTests {
     private enum Constants {
         static let kind = "file"
         static let codeLine = "func run() {}"
-        static let noExtension = "Makefile"
+        static let noExtension = TestFile.makefile
         static let folderKind = "dir"
-        static let unknownKind = "unknown"
-        static let video = "clip.mp4"
+        static let unknownKind = TestValue.unknown
+        static let video = SampleName.clipMP4
         static let serverWords = "You cannot search this folder."
     }
 

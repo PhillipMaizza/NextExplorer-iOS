@@ -29,7 +29,7 @@ extension FilesClientLiveTests {
 
             _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
             try await client.saveTextContent(serverURL, TestPath.docsNote, "new")
-            try await client.saveTextContent(serverURL, TestPath.docsNote, "newer")
+            try await client.saveTextContent(serverURL, TestPath.docsNote, TestValue.newer)
 
             let checks = StubURLProtocol.requests.filter { $0.httpMethod == HTTPMethod.head.rawValue }
             #expect(checks.map { $0.value(forHTTPHeaderField: HTTPHeaderField.ifNoneMatch) } == [
@@ -204,7 +204,7 @@ extension FilesClientLiveTests {
         @Test
         func renamingMovingOrDeletingForgetsTheStoredETag() async throws {
             let item = FileItem(
-                name: "n.txt",
+                name: TestFile.nText,
                 path: TestFolder.docs,
                 dateModified: MockDate.date,
                 size: 1,
@@ -213,7 +213,7 @@ extension FilesClientLiveTests {
             let serverURL = serverURL
             let cases: [(String, @Sendable (FilesClient) async throws -> Void)] = [
                 ("rename", { _ = try await $0.renameItem(serverURL, item, "m.txt") }),
-                ("move", { _ = try await $0.transferItems(serverURL, [item], "Other", .move, nil) }),
+                ("move", { _ = try await $0.transferItems(serverURL, [item], TestFolder.capitalOther, .move, nil) }),
                 ("delete", { _ = try await $0.deleteItems(serverURL, [item], false, nil) }),
             ]
             for (name, operation) in cases {

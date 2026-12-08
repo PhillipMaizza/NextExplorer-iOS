@@ -79,7 +79,7 @@ struct SharedDetailTests {
 
         let item = state.item(for: SharedFeature.Detail(segment: .byMe, id: Constants.itemID))
 
-        #expect(item?.name == "Roadmap")
+        #expect(item?.name == TestFolder.roadmap)
         #expect(item?.shares.map(\.id) == ["a", "b"])
     }
 
@@ -154,7 +154,8 @@ struct SharedDetailTests {
     @Test
     func aReloadWithoutTheItemClosesTheSheet() async {
         let elsewhere = Share(
-            id: "z", shareToken: "tokz", ownerId: "me", sourcePath: "Other", sourceSpace: TestPath.personalSpace,
+            id: "z", shareToken: "tokz", ownerId: "me", sourcePath: TestFolder.capitalOther,
+            sourceSpace: TestPath.personalSpace,
             isDirectory: true, accessMode: .readonly, sharingType: .anyone, hasPassword: false,
             createdAt: MockDate.date, updatedAt: MockDate.date
         )

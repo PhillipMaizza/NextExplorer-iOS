@@ -79,7 +79,7 @@ struct DownloadQueueFeatureTests {
         func overallProgressCountsSavedItemsAndTheOneInFlight() {
             var state = DownloadQueueFeature.State(serverURL: serverURL)
             #expect(state.overallProgress == nil)
-            var running = Job(id: UUID(1), item: file("movie.mkv"), status: .downloading)
+            var running = Job(id: UUID(1), item: file(TestFile.movie), status: .downloading)
             running.receivedBytes = 5
             running.expectedBytes = 10
             state.jobs = [
@@ -108,9 +108,9 @@ struct DownloadQueueFeatureTests {
                 }
             }
 
-            await store.send(.enqueue([file("movie.mkv"), folder(SampleName.photos)])) {
+            await store.send(.enqueue([file(TestFile.movie), folder(SampleName.photos)])) {
                 $0.jobs = [
-                    Job(id: UUID(0), item: file("movie.mkv"), status: .queued),
+                    Job(id: UUID(0), item: file(TestFile.movie), status: .queued),
                     Job(id: UUID(1), item: folder(SampleName.photos), status: .queued),
                 ]
             }
@@ -122,8 +122,8 @@ struct DownloadQueueFeatureTests {
             await store.receive(.delegate(.itemSaved))
             await store.receive(.delegate(.queueFinished(Summary(savedCount: 2, failedCount: 0))))
 
-            #expect(requested.value == ["Files/movie.mkv", "Files/Photos"])
-            #expect(saved.value == ["movie.mkv", "Photos.zip"])
+            #expect(requested.value == ["Files/movie.mkv", TestPath.filesPhotos])
+            #expect(saved.value == [TestFile.movie, "Photos.zip"])
             #expect(flushes.value == 2)
             #expect(store.state.isActive == false)
             #expect(store.state.isBarVisible == false)
@@ -193,10 +193,10 @@ struct DownloadQueueFeatureTests {
 
     @Test
     func retryingASingleFailedItemRequeuesOnlyThatOne() async {
-        var failed = Job(id: UUID(0), item: file("a.mkv"), status: .failed("boom"))
+        var failed = Job(id: UUID(0), item: file(TestFile.aMKV), status: .failed(TestFailure.boom))
         failed.startedAt = MockDate.date
         var state = DownloadQueueFeature.State(serverURL: serverURL)
-        state.jobs = [failed, Job(id: UUID(1), item: file("b.mkv"), status: .failed("boom"))]
+        state.jobs = [failed, Job(id: UUID(1), item: file(TestFile.bMKV), status: .failed(TestFailure.boom))]
         let store = makeStore(state) {
             $0.filesClient.downloadItem = { _, _, _ in
                 try await suspendUntilCancelled()
@@ -212,13 +212,13 @@ struct DownloadQueueFeatureTests {
         await store.send(.cancelJobTapped(id: UUID(0))) { $0.jobs.remove(id: UUID(0)) }
         await store.receive(\.startNextIfIdle)
         await store.finish()
-        #expect(store.state.jobs[id: UUID(1)]?.status == .failed("boom"))
+        #expect(store.state.jobs[id: UUID(1)]?.status == .failed(TestFailure.boom))
     }
 
     @Test
     func retryingAnItemThatDidNotFailDoesNothing() async {
         var state = DownloadQueueFeature.State(serverURL: serverURL)
-        state.jobs = [Job(id: UUID(0), item: file("a.mkv"), status: .completed)]
+        state.jobs = [Job(id: UUID(0), item: file(TestFile.aMKV), status: .completed)]
         let store = makeStore(state)
 
         await store.send(.retryTapped(id: UUID(0)))
@@ -229,10 +229,13 @@ struct DownloadQueueFeatureTests {
     func progressTracksBytesAndDerivesARateAndTimeLeft() async {
         let start = MockDate.date
         let now = LockIsolated(start)
-        var running = DownloadQueueFeature.DownloadJob(id: UUID(0), item: file("a.mkv"), status: .downloading)
+        var running = DownloadQueueFeature.DownloadJob(id: UUID(0), item: file(TestFile.aMKV), status: .downloading)
         running.startedAt = start
         var state = DownloadQueueFeature.State(serverURL: serverURL)
-        state.jobs = [running, DownloadQueueFeature.DownloadJob(id: UUID(1), item: file("b.mkv"), status: .queued)]
+        state.jobs = [
+            running,
+            DownloadQueueFeature.DownloadJob(id: UUID(1), item: file(TestFile.bMKV), status: .queued),
+        ]
         let store = TestStore(initialState: state) {
             DownloadQueueFeature()
         } withDependencies: {
@@ -277,7 +280,7 @@ struct DownloadQueueFeatureTests {
 
     @Test
     func progressTextShowsSizesAndTimeLeft() {
-        var job = DownloadQueueFeature.DownloadJob(id: UUID(0), item: file("movie.mkv"), status: .downloading)
+        var job = DownloadQueueFeature.DownloadJob(id: UUID(0), item: file(TestFile.movie), status: .downloading)
         job.receivedBytes = 400_000_000
         job.expectedBytes = 1_600_000_000
         job.bytesPerSecond = 10_000_000

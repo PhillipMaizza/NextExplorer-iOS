@@ -22,7 +22,7 @@ private enum Fixture {
         Share(
             id: id,
             shareToken: token,
-            ownerId: "other",
+            ownerId: TestValue.other,
             sourceName: isDirectory ? folderName : fileName,
             isDirectory: isDirectory,
             accessMode: .readonly,
@@ -197,14 +197,14 @@ struct ReceivedShareBrowseTests: MainTabTestSupport {
         let store = makeStore(makeState { $0.selectedTab = .shared })
         await openShare(store)
 
-        await store.send(.sharedBrowse(.navigateToDirectory(path: "personal/Docs", title: TestFolder.docs)))
+        await store.send(.sharedBrowse(.navigateToDirectory(path: TestPath.personalDocs, title: TestFolder.docs)))
         await store.receive(\.sharedBrowse.delegate) {
             $0.selectedTab = .browse
         }
         await store.receive(\.browse.navigateToDirectory) {
-            $0.recentFolders = ["personal/Docs"]
+            $0.recentFolders = [TestPath.personalDocs]
             $0.browse.path[id: 1] = BrowseFeature.State(
-                serverURL: serverURL, directoryPath: "personal/Docs", title: TestFolder.docs
+                serverURL: serverURL, directoryPath: TestPath.personalDocs, title: TestFolder.docs
             )
         }
     }

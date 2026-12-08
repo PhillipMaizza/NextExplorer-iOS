@@ -26,7 +26,7 @@ struct UserVolumeTests {
         #expect(listing.parent == nil)
         #expect(listing.directories == [
             AdminDirectory(name: "archive", path: "/mnt/archive"),
-            AdminDirectory(name: "media", path: "/mnt/media"),
+            AdminDirectory(name: "media", path: TestPath.mntMedia),
         ])
     }
 }

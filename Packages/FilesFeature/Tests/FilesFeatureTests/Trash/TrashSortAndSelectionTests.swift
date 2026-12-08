@@ -48,7 +48,7 @@ struct TrashSortAndSelectionTests {
         state.phase = .loaded
         let documents = TrashItem(
             id: "d",
-            name: "d.txt",
+            name: TestFile.dText,
             expiresAt: Constants.later,
             deletedBy: TrashItem.DeletedBy(label: "Zoe", isYou: false),
             location: TrashItem.Location(isPersonal: false, name: SampleName.documents, parent: "")

@@ -142,7 +142,7 @@ struct OfflineManageFeatureTests {
     func removingAPathThatIsNotListedAsksNothing() async {
         let store = loadedStore(offline: offlineStore())
 
-        await store.send(.removeTapped(path: "Elsewhere"))
+        await store.send(.removeTapped(path: TestFolder.elsewhere))
         await store.send(.removeConfirmed)
     }
 }

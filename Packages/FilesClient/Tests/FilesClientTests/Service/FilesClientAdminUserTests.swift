@@ -12,11 +12,11 @@ extension FilesClientLiveTests {
         private enum Constants {
             static let volumeID = "v1"
             static let archiveVolumeID = "v2"
-            static let volumeLabel = "Projects"
-            static let volumePath = "/srv/projects"
+            static let volumeLabel = TestFolder.projects
+            static let volumePath = TestPath.srvProjects
             static let serverRoot = "/srv"
             static let userID = "u1"
-            static let newEmail = "new@example.com"
+            static let newEmail = TestUser.newEmail
             static let newPassword = "s3cret-pass"
             static let displayName = "Alice A"
         }
@@ -58,7 +58,7 @@ extension FilesClientLiveTests {
         func listUsersSurfacesTheAdminRequiredReasonOnA403() async throws {
             try prepare(statusCode: 403, fixture: .commonErrorAdminRequired)
 
-            await #expect(throws: FilesClientError.forbidden(message: "Admin access required.")) {
+            await #expect(throws: FilesClientError.forbidden(message: TestFailure.adminRequired)) {
                 _ = try await makeClient().listUsers(serverURL)
             }
         }
@@ -116,7 +116,7 @@ extension FilesClientLiveTests {
         func createUserSurfacesTheServersValidationMessageOnA409() async throws {
             try prepare(statusCode: 409, fixture: .adminUsersErrorEmailInUse)
 
-            await #expect(throws: FilesClientError.serverMessage(statusCode: 409, message: "Email already in use.")) {
+            await #expect(throws: FilesClientError.serverMessage(statusCode: 409, message: TestFailure.emailInUse)) {
                 _ = try await makeClient().createUser(
                     serverURL, CreateUserRequest(email: Constants.newEmail, password: Constants.newPassword)
                 )
@@ -160,7 +160,7 @@ extension FilesClientLiveTests {
         func updateUserSurfacesTheServersMessageOnA409() async throws {
             try prepare(statusCode: 409, fixture: .adminUsersErrorEmailInUse)
 
-            await #expect(throws: FilesClientError.serverMessage(statusCode: 409, message: "Email already in use.")) {
+            await #expect(throws: FilesClientError.serverMessage(statusCode: 409, message: TestFailure.emailInUse)) {
                 _ = try await makeClient().updateUser(
                     serverURL,
                     Constants.userID,
@@ -293,12 +293,12 @@ extension FilesClientLiveTests {
                 serverURL,
                 Constants.userID,
                 Constants.volumeID,
-                "Renamed",
+                TestValue.renamed,
                 .readonly
             )
 
             try expectRequest(.patch, "/api/users/u1/volumes/v1")
-            try expectJSONBody(["label": "Renamed", "accessMode": "readonly"])
+            try expectJSONBody(["label": TestValue.renamed, "accessMode": "readonly"])
         }
 
         @Test
@@ -330,7 +330,7 @@ extension FilesClientLiveTests {
         func removeUserVolumeSurfacesTheAdminRequiredReasonOnA403() async throws {
             try prepare(statusCode: 403, fixture: .commonErrorAdminRequired)
 
-            await #expect(throws: FilesClientError.forbidden(message: "Admin access required.")) {
+            await #expect(throws: FilesClientError.forbidden(message: TestFailure.adminRequired)) {
                 try await makeClient().removeUserVolume(serverURL, Constants.userID, Constants.archiveVolumeID)
             }
         }

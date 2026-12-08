@@ -102,11 +102,11 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
 
     @Test
     func cancelAllWithNothingFinishedStaysQuiet() async {
-        let store = makeStore(state([job("d.txt", 0, .uploading)]))
+        let store = makeStore(state([job(TestFile.dText, 0, .uploading)]))
 
         await store.send(.cancelAllTapped) { $0.jobs = [] }
         await store.finish()
-        #expect(discarded.value == [fileURL("d.txt")])
+        #expect(discarded.value == [fileURL(TestFile.dText)])
     }
 
     @Test

@@ -1,6 +1,7 @@
 @testable import AuthClient
 import NetworkClient
 import Testing
+import TestUtils
 
 @Suite("Auth client error")
 struct AuthClientErrorTests {
@@ -12,7 +13,7 @@ struct AuthClientErrorTests {
             (error: AuthClientError.invalidCredentials, rejected: true),
             (error: AuthClientError.server(statusCode: HTTPStatus.unauthorized.rawValue), rejected: true),
             (error: AuthClientError.server(statusCode: HTTPStatus.internalServerError.rawValue), rejected: false),
-            (error: AuthClientError.network("offline"), rejected: false),
+            (error: AuthClientError.network(TestFailure.offline), rejected: false),
             (error: AuthClientError.rateLimited, rejected: false),
         ]
     )

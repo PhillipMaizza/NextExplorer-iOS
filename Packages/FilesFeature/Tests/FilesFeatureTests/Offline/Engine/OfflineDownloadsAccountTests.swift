@@ -51,7 +51,7 @@ struct OfflineDownloadsAccountTests: OfflineDownloadsTestSupport {
             },
             download: { _ in
                 seen.withValue { _ = $0.insert(CacheAccountScope.current) }
-                return URL(fileURLWithPath: "/tmp/a.txt")
+                return URL(fileURLWithPath: TestPath.tmpAText)
             },
             configure: { $0.cacheScope = CacheScopeSource(current: { box.value }) }
         )

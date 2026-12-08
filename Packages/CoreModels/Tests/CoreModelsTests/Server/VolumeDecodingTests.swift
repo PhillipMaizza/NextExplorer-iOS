@@ -9,7 +9,7 @@ struct VolumeDecodingTests {
     func decodesFullVolume() throws {
         let volume = try CoreModelsFixture.volumeWithAccessMode.decode(Volume.self)
         #expect(volume.name == SampleName.media)
-        #expect(volume.id == "/mnt/media")
+        #expect(volume.id == TestPath.mntMedia)
         #expect(volume.accessMode == "readOnly")
     }
 

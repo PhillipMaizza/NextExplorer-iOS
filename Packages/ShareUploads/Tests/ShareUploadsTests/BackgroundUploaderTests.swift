@@ -110,7 +110,7 @@ struct BackgroundUploaderTests {
         let harness = try Harness()
         defer { harness.tearDown() }
         let source = harness.root.appendingPathComponent(ShareUploadsTestValue.sourcePhoto)
-        try Data("photo".utf8).write(to: source)
+        try Data(TestValue.photo.utf8).write(to: source)
         var batch = try harness.uploader.makeBatch(credentials: Harness.credentials, destination: SampleName.photos)
         try batch.add(batch.envelope(for: source, fileName: ShareUploadsTestValue.firstPhoto))
         try batch.add(batch.envelope(for: source, fileName: Constants.secondPhoto))

@@ -21,7 +21,11 @@ struct UploadRequestTests {
         return url
     }
 
-    private func envelope(fileName: String, destination: String, bytes: Data = Data("payload".utf8)) throws -> Data {
+    private func envelope(
+        fileName: String,
+        destination: String,
+        bytes: Data = Data(TestValue.payload.utf8)
+    ) throws -> Data {
         let directory = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
         let source = directory.appendingPathComponent(Constants.sourceName)

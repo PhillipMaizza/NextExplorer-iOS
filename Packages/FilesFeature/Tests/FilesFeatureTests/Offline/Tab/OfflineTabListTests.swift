@@ -14,7 +14,7 @@ struct OfflineTabListTests {
         static let zebra = "zebra.pdf"
         static let apple = "Apple.pdf"
         static let mango = "mango.txt"
-        static let folderPath = "/tmp/Downloads/"
+        static let folderPath = TestPath.tmpDownloads
     }
 
     private func download(_ name: String, size: Int64, modifiedOffset: TimeInterval) -> LocalDownload {

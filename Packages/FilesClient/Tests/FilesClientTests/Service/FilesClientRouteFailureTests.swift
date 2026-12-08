@@ -86,7 +86,7 @@ extension FilesClientLiveTests {
                 case .shareableUsers: _ = try await client.shareableUsers(serverURL)
                 case .deleteShareLink: try await client.deleteShareLink(serverURL, "s1")
                 case .favorites: _ = try await client.favorites(serverURL)
-                case .updateFavorite: _ = try await client.updateFavorite(serverURL, "f1", nil, "star", nil)
+                case .updateFavorite: _ = try await client.updateFavorite(serverURL, "f1", nil, TestValue.starIcon, nil)
                 case .reorderFavorites: _ = try await client.reorderFavorites(serverURL, [])
                 case .fetchBranding: _ = try await client.fetchBranding(serverURL)
                 case .updateBranding: _ = try await client.updateBranding(serverURL, "App", "/logo.svg")

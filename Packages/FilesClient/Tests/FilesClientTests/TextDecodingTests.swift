@@ -113,7 +113,7 @@ struct TextDecodingTests {
 }
 
 private enum Constants {
-    static let greeting = "hello world"
+    static let greeting = TestValue.helloWorld
     static let accentedText = "héllo"
     static let chinese = "你好世界，这是一个没有字节顺序标记的测试文件"
     static let russian = "Привет, мир! Это тестовый файл без метки порядка байтов."

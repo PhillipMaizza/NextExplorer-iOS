@@ -140,7 +140,7 @@ private struct KeyListingUnsupportedStore: KeychainStore {
 
 private enum Constants {
     static let locked = KeychainError.unexpectedStatus(errSecInteractionNotAllowed)
-    static let firstKey = "first"
-    static let secondKey = "second"
-    static let otherKey = "other"
+    static let firstKey = TestValue.first
+    static let secondKey = TestValue.second
+    static let otherKey = TestValue.other
 }

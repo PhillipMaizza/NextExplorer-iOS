@@ -47,7 +47,7 @@ extension TwoFactorFeatureTests {
         await store.send(.passwordPromptConfirmed) { $0.isWorking = true }
         await store.receive(\.recoveryCodesResponse.failure) {
             $0.isWorking = false
-            $0.errorMessage = "Incorrect password"
+            $0.errorMessage = TestFailure.incorrectPassword
         }
         #expect(store.state.passwordPrompt?.password == TestAccount.rejectedPassword)
         #expect(store.state.phase == .on(recoveryCodesLeft: 1))
@@ -82,7 +82,7 @@ extension TwoFactorFeatureTests {
         await store.send(.passwordPromptConfirmed) { $0.isWorking = true }
         await store.receive(\.disableResponse.failure) {
             $0.isWorking = false
-            $0.errorMessage = "Incorrect password"
+            $0.errorMessage = TestFailure.incorrectPassword
         }
         #expect(store.state.phase == .on(recoveryCodesLeft: 4))
     }

@@ -227,7 +227,7 @@ struct OfflineSelectionFeatureTests {
 
     @Test
     func loadMarksFilesAlreadyDownloadedForOffline() async {
-        let cachedURL = URL(fileURLWithPath: "/tmp/a.txt")
+        let cachedURL = URL(fileURLWithPath: TestPath.tmpAText)
         let first = file(TestFile.aText)
         let second = file(TestFile.bText)
         let result = listing([first, second])
@@ -249,7 +249,7 @@ struct OfflineSelectionFeatureTests {
         let offline = OfflineFileStore.inMemory()
         offline.setPinnedRoots([OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true)])
         let inside = folder("Sub", path: TestFolder.docs)
-        let outside = folder("Other", path: "Docs2")
+        let outside = folder(TestFolder.capitalOther, path: TestFolder.docs2)
         let result = listing([inside, outside], path: TestFolder.docs)
         let store = makeStore {
             $0.filesClient.browse = { _, _ in result }
@@ -270,7 +270,7 @@ struct OfflineSelectionFeatureTests {
         let offline = OfflineFileStore.inMemory()
         offline.setPinnedRoots([OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true)])
         let docs = folder(TestFolder.docs)
-        let other = folder("Other")
+        let other = folder(TestFolder.capitalOther)
         let result = listing([docs, other])
         let store = makeStore {
             $0.filesClient.browse = { _, _ in result }

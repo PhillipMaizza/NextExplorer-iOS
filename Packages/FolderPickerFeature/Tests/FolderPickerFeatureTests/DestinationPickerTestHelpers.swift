@@ -55,7 +55,7 @@ enum PickerConstants {
     static let longerSearchTerm = "summ"
     static let searchTermWithSpace = "sum "
     static let summerFolder = "Summer"
-    static let workFolder = "Work"
+    static let workFolder = TestFolder.work
     static let childFolder = "Child"
     static let documentsReports = "Documents/Reports"
 }

@@ -13,10 +13,10 @@ import TestUtils
 @MainActor
 struct FileRedoTests {
     private enum Constants {
-        static let archivePath = "Docs/Archive"
+        static let archivePath = TestPath.docsArchive
         static let newFolderName = "Untitled Folder"
         static let newFolderTakenName = "Untitled Folder 2"
-        static let renamedName = "beach.jpg"
+        static let renamedName = SampleName.beachJPG
     }
 
     private let serverURL = URL(fileURLWithPath: "/")

@@ -47,7 +47,7 @@ struct UserManagementListTests: UserManagementTestSupport {
     func theListSortsByTypeThenNameByDefaultAndFollowsTheSortSheet() async {
         let users = [
             User(id: "1", username: "amy", email: "zed@corp.com", displayName: "Amy"),
-            User(id: "2", username: "mia", email: "bob@corp.com", displayName: "Mia", roles: ["admin"]),
+            User(id: "2", username: "mia", email: "bob@corp.com", displayName: "Mia", roles: [TestRole.admin]),
             User(id: "3", username: "zoe", email: "amy@corp.com", displayName: "Zoe"),
         ]
         let store = makeStore(loadedState(users))

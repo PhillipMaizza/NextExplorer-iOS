@@ -7,14 +7,22 @@ import TestUtils
 struct EditableTextFilesTests {
     @Test("Text and code files are editable, whatever the case")
     func editable() {
-        for name in [SampleName.notesText, "README.md", "app.js", "config.YAML", "script.sh", ".env", "styles.scss"] {
+        for name in [
+            SampleName.notesText,
+            "README.md",
+            "app.js",
+            "config.YAML",
+            "script.sh",
+            TestFile.dotFile,
+            "styles.scss",
+        ] {
             #expect(EditableTextFiles.isEditable(name: name), "\(name)")
         }
     }
 
     @Test("Images, office files, archives and names without an extension are not")
     func notEditable() {
-        for name in [TestFile.photo, "report.docx", "backup.zip", "Makefile", "notes.", "movie.mp4"] {
+        for name in [TestFile.photo, "report.docx", "backup.zip", TestFile.makefile, "notes.", "movie.mp4"] {
             #expect(!EditableTextFiles.isEditable(name: name), "\(name)")
         }
     }

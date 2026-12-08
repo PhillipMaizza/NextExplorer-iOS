@@ -132,7 +132,7 @@ extension FilesClientLiveTests {
 
             let extracted = try await makeClient().extractZipHere(serverURL, archive, nil)
 
-            #expect(extracted.map(\.name) == ["a.jpg", "b.jpg"])
+            #expect(extracted.map(\.name) == [TestFile.aPhoto, "b.jpg"])
             let body = try #require(StubURLProtocol.capturedRequestBody)
             let bodyJSON = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
             #expect(bodyJSON == ["path": archive.id, "destination": "current"])

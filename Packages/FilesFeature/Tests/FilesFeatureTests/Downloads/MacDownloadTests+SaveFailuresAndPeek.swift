@@ -14,7 +14,7 @@ import CoreModels
         @Test("An unreadable subfolder fails the save instead of leaving files out")
         func anUnreadableSubfolderFailsTheSaveInsteadOfLeavingFilesOut() async throws {
             let folder = FileItem(
-                name: "Trip",
+                name: TestFolder.trip,
                 path: "",
                 dateModified: MockDate.date,
                 size: 0,
@@ -22,16 +22,16 @@ import CoreModels
             )
             let nested = FileItem(
                 name: "Locked",
-                path: "Trip",
+                path: TestFolder.trip,
                 dateModified: MockDate.date,
                 size: 0,
                 kind: FileItem.directoryKind
             )
-            let target = try temporaryFolder().appendingPathComponent("Trip")
+            let target = try temporaryFolder().appendingPathComponent(TestFolder.trip)
             let access = access
             let client = FilesClient().with {
                 $0.browse = { _, path in
-                    guard path == "Trip" else { throw FilesClientError.forbidden(message: nil) }
+                    guard path == TestFolder.trip else { throw FilesClientError.forbidden(message: nil) }
                     return BrowseResult(items: [nested], access: access, path: path)
                 }
             }
@@ -51,14 +51,14 @@ import CoreModels
             deps.filesClient.flushDownloadConnections = {}
             deps.filesClient.downloadItem = { _, _, onProgress in
                 onProgress(TransferProgress(receivedBytes: 5, expectedBytes: 5))
-                return try Self.downloadedFile("hello")
+                return try Self.downloadedFile(TestValue.hello)
             }
         }
 
         @Test("The queue saves in Finder, reports byte progress and remembers where the file landed")
         func theQueueSavesInFinderAndRemembersWhere() async throws {
-            let item = BrowseFixtures.file("report.txt", in: TestFolder.docs, kind: TestKind.text, size: 5)
-            let target = try temporaryFolder().appendingPathComponent("report.txt")
+            let item = BrowseFixtures.file(TestFile.reportText, in: TestFolder.docs, kind: TestKind.text, size: 5)
+            let target = try temporaryFolder().appendingPathComponent(TestFile.reportText)
             let jobID = UUID(0)
             let store = TestStore(initialState: DownloadQueueFeature.State(serverURL: serverURL)) {
                 DownloadQueueFeature()
@@ -93,7 +93,7 @@ import CoreModels
                 lastSavedURL: target
             ))))
 
-            #expect(try String(contentsOf: target, encoding: .utf8) == "hello")
+            #expect(try String(contentsOf: target, encoding: .utf8) == TestValue.hello)
         }
 
         @Test("A disk failure during a save reads as a local problem, not a network one")
@@ -123,7 +123,7 @@ import CoreModels
         @Test("A saved folder keeps its own name in the queue, a zip download gets the zip name")
         func aSavedFolderKeepsItsOwnNameInTheQueue() {
             let folder = FileItem(
-                name: "Trip",
+                name: TestFolder.trip,
                 path: "",
                 dateModified: MockDate.date,
                 size: 0,
@@ -133,11 +133,11 @@ import CoreModels
                 id: UUID(0),
                 item: folder,
                 status: .queued,
-                saveTarget: .into(URL(fileURLWithPath: "/tmp"))
+                saveTarget: .into(URL(fileURLWithPath: TestPath.tmp))
             )
             let zip = DownloadQueueFeature.DownloadJob(id: UUID(1), item: folder, status: .queued)
 
-            #expect(save.fileName == "Trip")
+            #expect(save.fileName == TestFolder.trip)
             #expect(zip.fileName == "Trip.zip")
         }
 

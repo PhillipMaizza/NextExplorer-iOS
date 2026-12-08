@@ -107,7 +107,10 @@ extension FilesClientLiveTests {
         func aWrongPasswordWhenDisablingSurfacesTheMessage() async throws {
             try stub(statusCode: 401, body: FilesClientFixture.twoFactorErrorIncorrectPassword.string())
 
-            await #expect(throws: FilesClientError.serverMessage(statusCode: 401, message: "Incorrect password")) {
+            await #expect(throws: FilesClientError.serverMessage(
+                statusCode: 401,
+                message: TestFailure.incorrectPassword
+            )) {
                 try await makeClient().disableTwoFactor(serverURL, TestAccount.rejectedPassword)
             }
         }

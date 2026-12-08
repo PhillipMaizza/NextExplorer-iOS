@@ -156,14 +156,14 @@ extension FilesClientLiveTests {
             #expect(request.url?.path == "/api/download")
             let body = try #require(StubURLProtocol.capturedRequestBody)
             let bodyJSON = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
-            #expect(bodyJSON == ["path": "Files/Photos"])
+            #expect(bodyJSON == ["path": TestPath.filesPhotos])
         }
 
         @Test
         func downloadItemMapsAServerErrorAndLeavesNoFileBehind() async throws {
             stub(statusCode: 500, body: Data())
             let item = FileItem(
-                name: "movie.mkv",
+                name: TestFile.movie,
                 path: TestFolder.files,
                 dateModified: MockDate.date,
                 size: 0,

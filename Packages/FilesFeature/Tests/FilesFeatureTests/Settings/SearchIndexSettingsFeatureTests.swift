@@ -146,10 +146,10 @@ struct SearchIndexSettingsFeatureTests {
 
     @Test
     func displayedPathsMergeServerAndDraftSorted() {
-        var state = loadedState(settings(paths: ["Zeta", Constants.alphaPath]))
+        var state = loadedState(settings(paths: [TestFolder.zeta, Constants.alphaPath]))
         state.draftPaths = [Constants.alphaPath, "Mid"]
 
-        #expect(state.displayedPaths == [Constants.alphaPath, "Mid", "Zeta"])
+        #expect(state.displayedPaths == [Constants.alphaPath, "Mid", TestFolder.zeta])
     }
 
     @Test

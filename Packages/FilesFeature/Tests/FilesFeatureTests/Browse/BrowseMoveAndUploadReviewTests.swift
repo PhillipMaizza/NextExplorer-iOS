@@ -283,14 +283,14 @@ struct BrowseMoveAndUploadReviewTests {
         await store.receive(.delegate(.uploadRequested([
             PendingUpload(
                 id: UUID(0),
-                fileURL: URL(fileURLWithPath: "/tmp/a.jpg"),
+                fileURL: URL(fileURLWithPath: TestPath.tmpAPhoto),
                 fileName: TestFile.aPhoto,
                 destination: "Documents/Trips",
                 size: files[0].size
             ),
             PendingUpload(
                 id: UUID(1),
-                fileURL: URL(fileURLWithPath: "/tmp/b.txt"),
+                fileURL: URL(fileURLWithPath: TestPath.tmpBText),
                 fileName: TestFile.bText,
                 destination: "Documents/Trips",
                 size: files[1].size

@@ -10,7 +10,7 @@ struct APITokenTests {
         let token = try CoreModelsFixture.apiTokenFull.decode(APIToken.self)
         #expect(token == APIToken(
             id: TestAPIToken.id, name: "backup script", scope: .write,
-            createdAt: "2026-11-10T07:00:00.000Z", expiresAt: "2027-01-01T00:00:00.000Z",
+            createdAt: TestValue.timestampNov10, expiresAt: "2027-01-01T00:00:00.000Z",
             lastUsedAt: "2026-11-11T08:00:00.000Z", lastUsedIp: "10.0.0.5"
         ))
     }

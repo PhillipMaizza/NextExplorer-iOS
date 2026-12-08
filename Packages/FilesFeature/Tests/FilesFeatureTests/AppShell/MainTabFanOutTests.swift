@@ -11,7 +11,8 @@ import TestUtils
 @MainActor
 struct MainTabFanOutTests: MainTabTestSupport {
     private nonisolated static let favorite = Favorite(
-        id: "1", path: SampleName.photos, label: nil, icon: "star", color: nil, position: 0, createdAt: MockDate.date,
+        id: "1", path: SampleName.photos, label: nil, icon: TestValue.starIcon, color: nil, position: 0,
+        createdAt: MockDate.date,
         updatedAt: MockDate.date
     )
 
@@ -149,8 +150,8 @@ struct MainTabFanOutTests: MainTabTestSupport {
     @Test(
         "A favorite changed on either screen refreshes the Favorites tab",
         arguments: [
-            Source(name: "from Browse", action: .browse(.delegate(.favoritesChanged))),
-            Source(name: "from Favorites", action: .favorites(.delegate(.favoritesChanged))),
+            Source(name: TestValue.fromBrowse, action: .browse(.delegate(.favoritesChanged))),
+            Source(name: TestValue.fromFavorites, action: .favorites(.delegate(.favoritesChanged))),
         ]
     )
     func favoritesChangedRefreshesTheFavoritesTab(_ source: Source) async {
@@ -170,8 +171,8 @@ struct MainTabFanOutTests: MainTabTestSupport {
     @Test(
         "Open Downloads from either screen switches to the Downloads tab and refreshes it",
         arguments: [
-            Source(name: "from Browse", action: .browse(.delegate(.openDownloadsTapped))),
-            Source(name: "from Favorites", action: .favorites(.delegate(.openDownloadsTapped))),
+            Source(name: TestValue.fromBrowse, action: .browse(.delegate(.openDownloadsTapped))),
+            Source(name: TestValue.fromFavorites, action: .favorites(.delegate(.openDownloadsTapped))),
         ]
     )
     func openDownloadsTappedSwitchesToTheDownloadsTabAndRefreshesIt(_ source: Source) async {
@@ -192,8 +193,8 @@ struct MainTabFanOutTests: MainTabTestSupport {
     @Test(
         "View in Shared from either screen opens Shared on the links I made and refreshes it",
         arguments: [
-            Source(name: "from Browse", action: .browse(.delegate(.goToSharedTab))),
-            Source(name: "from Favorites", action: .favorites(.delegate(.goToSharedTab))),
+            Source(name: TestValue.fromBrowse, action: .browse(.delegate(.goToSharedTab))),
+            Source(name: TestValue.fromFavorites, action: .favorites(.delegate(.goToSharedTab))),
         ]
     )
     func goToSharedTabSwitchesTabs(_ source: Source) async {

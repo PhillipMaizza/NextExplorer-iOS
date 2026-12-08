@@ -29,13 +29,13 @@ struct APITokensFeatureTests {
         id: APITokensFeatureConstants.id,
         name: "backup",
         scope: .read,
-        createdAt: "2026-11-10T07:00:00.000Z"
+        createdAt: TestValue.timestampNov10
     )
     let nightly = APIToken(
         id: "t2",
         name: APITokensFeatureConstants.nightlyTokenName,
         scope: .write,
-        createdAt: "2026-11-11T07:00:00.000Z",
+        createdAt: TestValue.timestampNov11,
         expiresAt: "2027-01-01T00:00:00.000Z"
     )
     let wrongPassword = FilesClientError.serverMessage(statusCode: 401, message: "That password is not right.")

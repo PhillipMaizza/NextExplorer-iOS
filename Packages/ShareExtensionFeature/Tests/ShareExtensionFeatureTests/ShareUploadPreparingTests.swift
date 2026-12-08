@@ -140,7 +140,7 @@ extension ShareUploadFeatureTests {
             let calls = Calls()
             let failures = [
                 ItemFailure(index: 1, name: "a.mov", cause: .cannotRead),
-                ItemFailure(index: 4, name: "b.pdf", cause: .notEnoughSpace),
+                ItemFailure(index: 4, name: TestFile.bPDF, cause: .notEnoughSpace),
             ]
             let report = PreparationReport(stagedCount: 4, failures: failures)
             let store = store(

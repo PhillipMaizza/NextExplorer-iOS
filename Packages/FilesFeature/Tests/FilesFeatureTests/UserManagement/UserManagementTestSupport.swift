@@ -37,11 +37,17 @@ extension UserManagementTestSupport {
     }
 
     var projects: UserVolume {
-        UserVolume(id: TestETag.first, userId: "2", label: "Projects", path: "/srv/projects", accessMode: .readwrite)
+        UserVolume(
+            id: TestETag.first,
+            userId: "2",
+            label: TestFolder.projects,
+            path: TestPath.srvProjects,
+            accessMode: .readwrite
+        )
     }
 
     var media: UserVolume {
-        UserVolume(id: "v9", userId: "2", label: SampleName.media, path: "/srv/media", accessMode: .readonly)
+        UserVolume(id: "v9", userId: "2", label: SampleName.media, path: TestPath.srvMedia, accessMode: .readonly)
     }
 
     func makeUser(
@@ -64,7 +70,7 @@ extension UserManagementTestSupport {
             username: "user\(id)",
             email: "user\(id)@example.com",
             displayName: "User \(id)",
-            roles: admin ? ["admin"] : [],
+            roles: admin ? [TestRole.admin] : [],
             authMethods: methods,
             lockedUntil: lockedUntil,
             isTwoFactorEnabled: twoFactor

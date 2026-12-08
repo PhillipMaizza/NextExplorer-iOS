@@ -16,7 +16,7 @@ import CoreModels
     struct DeviceSaveQueueTests {
         private enum Constants {
             static let stagedFolder = "/staged/"
-            static let photoName = "beach.jpg"
+            static let photoName = SampleName.beachJPG
             static let videoName = "clip.mov"
         }
 

@@ -23,7 +23,7 @@ struct CacheScopeCaptureTests {
 
     private func favorite() -> Favorite {
         Favorite(
-            id: "f1", path: TestFolder.docs, label: nil, icon: "folder", color: nil, position: 0,
+            id: "f1", path: TestFolder.docs, label: nil, icon: TestValue.folder, color: nil, position: 0,
             createdAt: Fixture.timestamp, updatedAt: Fixture.timestamp
         )
     }

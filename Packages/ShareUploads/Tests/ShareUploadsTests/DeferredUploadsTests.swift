@@ -9,7 +9,7 @@ struct DeferredUploadsTests {
     private enum Value {
         static let bigName = "Holiday.mov"
         static let bytes = "0123456789"
-        static let otherAccount = "someone|else"
+        static let otherAccount = TestAccountID.someoneElse
     }
 
     private struct StagingFiles {
@@ -45,7 +45,7 @@ struct DeferredUploadsTests {
         #expect(first.map(\.destination) == [TestPath.photos2026])
         #expect(first.first.flatMap { try? String(contentsOf: $0.fileURL, encoding: .utf8) } == Value.bytes)
 
-        try FileManager.default.removeItem(at: folder.appendingPathComponent("payload"))
+        try FileManager.default.removeItem(at: folder.appendingPathComponent(TestValue.payload))
         #expect(store.pending(accountID: Harness.credentials.accountID).isEmpty)
         #expect(store.isEmpty, "the upload deleted its file, so its folder goes")
     }

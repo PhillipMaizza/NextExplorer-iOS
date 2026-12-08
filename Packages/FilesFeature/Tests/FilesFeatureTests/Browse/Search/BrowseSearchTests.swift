@@ -11,7 +11,7 @@ import TestUtils
 @MainActor
 struct BrowseSearchTests {
     enum Constants {
-        static let reportTerm = "report"
+        static let reportTerm = TestValue.report
         static let payslips = "Payslips"
         static let vacation2024 = "Vacation 2024"
         static let zeta = "zeta"

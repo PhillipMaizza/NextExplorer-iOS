@@ -46,7 +46,7 @@ extension OfflineDownloadsRunTests {
             download: { _ in
                 startedStream.continuation.yield()
                 try await suspendUntilCancelled()
-                return URL(fileURLWithPath: "/tmp/a.txt")
+                return URL(fileURLWithPath: TestPath.tmpAText)
             }
         )
 
@@ -88,7 +88,7 @@ extension OfflineDownloadsRunTests {
         await run.store.send(.startDownload([folder("A")])).finish()
 
         #expect(run.phase == .completed)
-        #expect(downloaded.value == ["A/a.txt"])
+        #expect(downloaded.value == [TestPath.upperAAText])
     }
 
     @Test

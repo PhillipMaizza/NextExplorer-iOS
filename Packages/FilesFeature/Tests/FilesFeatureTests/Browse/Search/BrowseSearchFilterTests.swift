@@ -12,7 +12,7 @@ import TestUtils
 @MainActor
 struct BrowseSearchFilterTests {
     private enum Constants {
-        static let clip = "clip.mp4"
+        static let clip = SampleName.clipMP4
         static let clipTerm = "clip"
         static let letterTerm = "a"
     }

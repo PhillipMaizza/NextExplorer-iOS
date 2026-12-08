@@ -157,7 +157,7 @@ struct FileUndoTests {
         recording movedEntry: FileUndoEntry
     ) async {
         let retry = BrowseFeature.TransferRetry(
-            items: [report], destination: "Docs/Archive", operation: .move, shouldClearClipboard: false
+            items: [report], destination: TestPath.docsArchive, operation: .move, shouldClearClipboard: false
         )
 
         await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive)) {
@@ -184,7 +184,7 @@ struct FileUndoTests {
     func undoingAMoveMovesTheItemsBackToWhereTheyCameFrom() async {
         let report = file(SampleName.reportPDF, in: TestFolder.docs, size: 10, kind: TestKind.pdf)
         let archive = folder(TestFolder.archive, in: TestFolder.docs)
-        let movedReport = file(SampleName.reportPDF, in: "Docs/Archive", size: 10, kind: TestKind.pdf)
+        let movedReport = file(SampleName.reportPDF, in: TestPath.docsArchive, size: 10, kind: TestKind.pdf)
         let movedEntry = FileUndoEntry(.moved([FileUndoEntry.MovedItem(
             item: movedReport,
             originalParent: TestFolder.docs
@@ -206,14 +206,14 @@ struct FileUndoTests {
         await store.receive(.delegate(.directoryContentsChanged))
         await store.finish()
 
-        #expect(moves.value == [["Docs/report.pdf"], ["Docs/Archive/report.pdf"]])
-        #expect(destinations.value == ["Docs/Archive", TestFolder.docs])
+        #expect(moves.value == [[TestPath.docsReportPDF], ["Docs/Archive/report.pdf"]])
+        #expect(destinations.value == [TestPath.docsArchive, TestFolder.docs])
     }
 
     @Test
     func undoingARenameRestoresTheOldName() async {
         let original = file(SampleName.vacationJPG, in: SampleName.photos, size: 0, kind: TestKind.photo)
-        let renamedItem = file("beach.jpg", in: SampleName.photos, size: 0, kind: TestKind.photo)
+        let renamedItem = file(SampleName.beachJPG, in: SampleName.photos, size: 0, kind: TestKind.photo)
         var initial = state(SampleName.photos, items: [original])
         initial.renameSheetItem = original
         let renames = LockIsolated<[String]>([])
@@ -227,7 +227,7 @@ struct FileUndoTests {
             }
         }
 
-        await store.send(.renameConfirmed("beach.jpg")) { $0.isPerformingFileAction = true }
+        await store.send(.renameConfirmed(SampleName.beachJPG)) { $0.isPerformingFileAction = true }
         gate.open()
         await store.receive(\.renameResponse.success) {
             $0.isPerformingFileAction = false

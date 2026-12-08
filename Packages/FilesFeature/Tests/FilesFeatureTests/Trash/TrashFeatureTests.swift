@@ -13,13 +13,13 @@ import TestUtils
 struct TrashFeatureTests {
     enum Constants {
         static let retentionDays = 30
-        static let destination = "Files/Restored"
+        static let destination = TestPath.filesRestored
     }
 
     let report = TrashItem(id: "t1", name: SampleName.reportPDF, openPath: "personal/Reports", shareCount: 2)
     let photos = TrashItem(id: "t2", name: SampleName.photos, isDirectory: true, openPath: SampleName.media)
     let notes = TrashItem(id: "t3", name: SampleName.notesText)
-    let gone = TrashItem(id: "t4", name: "gone.txt", isAvailable: false)
+    let gone = TrashItem(id: "t4", name: TestFile.goneText, isAvailable: false)
 
     nonisolated static func listing(_ items: [TrashItem], isEnabled: Bool = true) -> TrashListing {
         TrashListing(isEnabled: isEnabled, retentionDays: Constants.retentionDays, items: items)

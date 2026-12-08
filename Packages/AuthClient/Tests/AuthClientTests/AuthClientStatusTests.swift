@@ -25,7 +25,7 @@ struct AuthClientStatusTests: AuthClientLiveHarness {
     func fetchStatusMalformedBody() async throws {
         let client = makeClient(cookieStorage: makeCookieStorage()) { request in
             let url = try #require(request.url)
-            return try (Data("not json".utf8), response(statusCode: 200, url: url))
+            return try (Data(TestFailure.notJSON.utf8), response(statusCode: 200, url: url))
         }
         await #expect(throws: AuthClientError.self) {
             _ = try await client.fetchStatus(serverURL)

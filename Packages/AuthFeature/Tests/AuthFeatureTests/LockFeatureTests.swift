@@ -242,15 +242,15 @@ struct LockFeatureTests {
         let state = lockState(.local)
         @Shared(.inMemory(AccountSummary.sharedKey)) var accounts: [AccountSummary] = []
         var other = state.account
-        other.id = "other"
+        other.id = TestValue.other
         other.isLocked = false
         $accounts.withLock { $0 = [state.account, other] }
         let store = makeStore(state)
 
-        #expect(store.state.switchableAccounts.map(\.id) == [state.account.id, "other"])
+        #expect(store.state.switchableAccounts.map(\.id) == [state.account.id, TestValue.other])
         await store.send(.accountTapped(state.account.id))
-        await store.send(.accountTapped("other"))
-        await store.receive(\.delegate, .switchAccount("other"))
+        await store.send(.accountTapped(TestValue.other))
+        await store.receive(\.delegate, .switchAccount(TestValue.other))
     }
 
     @Test("A single saved account: no switcher on the phone lock, the sidebar still lists it")

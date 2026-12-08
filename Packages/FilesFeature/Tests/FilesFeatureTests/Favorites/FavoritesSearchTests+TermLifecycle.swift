@@ -152,7 +152,7 @@ extension FavoritesSearchTests {
             isNameMatch: true
         )
         let content = SearchResultItem(
-            name: "readme.txt",
+            name: TestFile.readmeText,
             path: Constants.bills,
             kind: SearchResultItem.fileKind,
             matchLine: Constants.term,

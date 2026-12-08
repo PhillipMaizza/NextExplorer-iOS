@@ -42,7 +42,7 @@ struct BrowseSelectionGateTests {
     @Test("A folder that failed to load offers nothing to add, since its access never landed")
     func aFailedFolderOffersNothingToAdd() {
         var state = BrowseFixtures.state(TestPath.docsLowercase)
-        state.phase = .failed("gone")
+        state.phase = .failed(TestValue.gone)
         #expect(!state.canAddHere)
         #expect(!state.canUploadHere)
     }

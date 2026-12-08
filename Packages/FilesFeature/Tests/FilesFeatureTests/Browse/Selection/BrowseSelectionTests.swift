@@ -140,7 +140,7 @@ struct BrowseSelectionTests {
 
     @Test("A pick hidden since it was selected is left out of a bulk delete and its count")
     func bulkDeleteLeavesOutAPickHiddenFilesNowHide() async {
-        let dotfile = BrowseFixtures.file(".env")
+        let dotfile = BrowseFixtures.file(TestFile.dotFile)
         var state = BrowseFixtures.state(items: [folder, file, dotfile])
         state.isSelecting = true
         state.selectedItemIDs = [folder.id, file.id, dotfile.id]
@@ -173,7 +173,7 @@ struct BrowseSelectionTests {
 
     @Test("A selection a setting has since hidden offers no actions and asks no delete")
     func aSelectionOnlyHiddenPicksMakeOffersNothing() async {
-        let dotfile = BrowseFixtures.file(".env")
+        let dotfile = BrowseFixtures.file(TestFile.dotFile)
         var state = BrowseFixtures.state(items: [folder, file, dotfile])
         state.isSelecting = true
         state.selectedItemIDs = [dotfile.id]
@@ -246,7 +246,7 @@ struct BrowseSelectionTests {
     #if os(iOS)
         @Test("Downloading hands the item to the app download queue")
         func downloadTappedHandsTheItemToTheAppDownloadQueue() async {
-            let item = BrowseFixtures.file("movie.mkv", in: TestFolder.files, size: 1_600_000_000)
+            let item = BrowseFixtures.file(TestFile.movie, in: TestFolder.files, size: 1_600_000_000)
             let store = BrowseFixtures.store(BrowseFixtures.state(
                 TestFolder.files,
                 title: TestFolder.files,
@@ -259,7 +259,7 @@ struct BrowseSelectionTests {
 
         @Test("Downloading from a preview also confirms with a toast")
         func downloadTappedFromAPreviewAlsoConfirmsWithAToast() async {
-            let item = BrowseFixtures.file("movie.mkv", in: TestFolder.files)
+            let item = BrowseFixtures.file(TestFile.movie, in: TestFolder.files)
             var state = BrowseFixtures.state(
                 TestFolder.files,
                 title: TestFolder.files,
@@ -278,7 +278,7 @@ struct BrowseSelectionTests {
         func bulkDownloadTappedQueuesTheSelectionInListingOrderAndLeavesSelectMode() async {
             let photos = BrowseFixtures.folder(SampleName.photos, in: TestFolder.files)
             let notes = BrowseFixtures.file(SampleName.notesText, in: TestFolder.files, size: 1)
-            let report = BrowseFixtures.file("report.txt", in: TestFolder.files, size: 1)
+            let report = BrowseFixtures.file(TestFile.reportText, in: TestFolder.files, size: 1)
             var state = BrowseFixtures.state(
                 TestFolder.files,
                 title: TestFolder.files,

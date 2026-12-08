@@ -5,7 +5,7 @@ import TestUtils
 
 struct UserDisplayLabelTests {
     private func user(displayName: String?) -> User {
-        User(id: "u1", username: TestUser.jdoe, email: "jane@example.com", displayName: displayName)
+        User(id: "u1", username: TestUser.jdoe, email: TestUser.janeEmail, displayName: displayName)
     }
 
     @Test(arguments: ["", " ", "\n\t "])

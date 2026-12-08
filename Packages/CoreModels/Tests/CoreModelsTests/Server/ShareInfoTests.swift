@@ -17,8 +17,8 @@ struct ShareInfoTests {
         }
         let info = try decoder.decode(ShareInfo.self, from: json)
 
-        #expect(info.shareToken == "AbC123xyz0")
-        #expect(info.label == "Q3 Report")
+        #expect(info.shareToken == TestValue.linkToken)
+        #expect(info.label == TestFolder.q3Report)
         #expect(info.isDirectory)
         #expect(info.sharingType == .anyone)
         #expect(info.expiresAt != nil)

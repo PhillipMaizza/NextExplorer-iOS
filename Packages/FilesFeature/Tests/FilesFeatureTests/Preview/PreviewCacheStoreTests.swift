@@ -39,7 +39,7 @@ struct PreviewCacheStoreTests {
 
         _ = try writeFile(
             named: TestFile.aText,
-            contents: "12345",
+            contents: TestValue.shortCode,
             in: slot(CacheLayout.previewNamespaceName, TestAccountID.alice)
         )
         _ = try writeFile(
@@ -59,7 +59,7 @@ struct PreviewCacheStoreTests {
 
     @Test
     func clearRemovesTheWholeCacheDirectory() throws {
-        _ = try writeFile(named: TestFile.aText, contents: "hello", in: "preview/one")
+        _ = try writeFile(named: TestFile.aText, contents: TestValue.hello, in: "preview/one")
 
         try store.clear()
 

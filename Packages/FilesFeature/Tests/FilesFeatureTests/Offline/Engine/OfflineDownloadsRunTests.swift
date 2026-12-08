@@ -96,7 +96,7 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
         #expect(run.progress.wrappedValue.filesDone == 2)
         #expect(run.progress.wrappedValue.fractionComplete == 1)
         #expect(run.progress.wrappedValue.currentName == "")
-        #expect(downloaded.value == ["A/a.txt", "A/B/b.txt"])
+        #expect(downloaded.value == [TestPath.upperAAText, "A/B/b.txt"])
         #expect(flushes.value == 1)
         #expect(offline.pinnedRoots() == [OfflinePinnedRoot(path: "A", isDirectory: true)])
         #expect(offline.wasInterrupted() == false)
@@ -118,10 +118,10 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
 
         await run.store.send(.startDownload([folder("A")])).finish()
 
-        #expect(offline.listing("A")?.items.map(\.id) == ["A/a.txt", "A/B"])
+        #expect(offline.listing("A")?.items.map(\.id) == [TestPath.upperAAText, "A/B"])
         #expect(offline.listing("A/B")?.items.map(\.id) == ["A/B/b.txt"])
         #expect(offline.listing("A")?.fetchedAt == MockDate.date)
-        #expect(offline.listing("Other") == nil)
+        #expect(offline.listing(TestFolder.capitalOther) == nil)
     }
 
     @Test
@@ -142,7 +142,7 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
         await run.store.send(.resyncTapped).finish()
 
         #expect(run.phase == .completed)
-        #expect(downloaded.value == ["A/a.txt"])
+        #expect(downloaded.value == [TestPath.upperAAText])
         #expect(offline.lastAutoSyncAt() == MockDate.date)
     }
 
@@ -154,7 +154,10 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
         let run = makeRun(
             offline: offline,
             browse: { [self] path in
-                listing(path == "A" ? [file("old.txt", path: "A"), file("new.txt", path: "A")] : [], path: path)
+                listing(
+                    path == "A" ? [file(TestFile.oldText, path: "A"), file(TestFile.newText, path: "A")] : [],
+                    path: path
+                )
             },
             download: { item in
                 downloaded.withValue { $0.append(item.id) }
@@ -176,7 +179,7 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
         let downloaded = LockIsolated<[String]>([])
         let run = makeRun(
             offline: offline,
-            browse: { [self] path in listing(path == "A" ? [file("new.txt", path: "A")] : [], path: path) },
+            browse: { [self] path in listing(path == "A" ? [file(TestFile.newText, path: "A")] : [], path: path) },
             download: { item in
                 downloaded.withValue { $0.append(item.id) }
                 return URL(fileURLWithPath: "/tmp/\(item.name)")
@@ -201,7 +204,7 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
         offline.setLastAutoSyncAt(MockDate.date)
         let run = makeRun(
             offline: offline,
-            browse: { [self] path in listing(path == "A" ? [file("new.txt", path: "A")] : [], path: path) },
+            browse: { [self] path in listing(path == "A" ? [file(TestFile.newText, path: "A")] : [], path: path) },
             configure: { $0.date = .constant(MockDate.date.addingTimeInterval(301)) }
         )
 
@@ -222,7 +225,7 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
             download: { _ in
                 startedStream.continuation.yield()
                 try await downloadGate.wait()
-                return URL(fileURLWithPath: "/tmp/a.txt")
+                return URL(fileURLWithPath: TestPath.tmpAText)
             }
         )
 
@@ -269,7 +272,8 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
 
     @Test
     func autoSyncStaysSilentWhenNothingIsNew() async {
-        let offline = OfflineFileStore.inMemory(localURLs: ["A/a.txt": URL(fileURLWithPath: "/tmp/a.txt")])
+        let offline = OfflineFileStore
+            .inMemory(localURLs: [TestPath.upperAAText: URL(fileURLWithPath: TestPath.tmpAText)])
         offline.setPinnedRoots([OfflinePinnedRoot(path: "A", isDirectory: true)])
         let run = makeRun(
             offline: offline,

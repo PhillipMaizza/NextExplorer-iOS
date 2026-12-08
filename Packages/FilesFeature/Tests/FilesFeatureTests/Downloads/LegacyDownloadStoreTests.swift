@@ -11,7 +11,7 @@ struct LegacyDownloadStoreTests {
         /// Account folders are named by `DownloadAccountScope.identifier`: 32 lowercase hex characters.
         static let scopeA = "0123456789abcdef0123456789abcdef"
         static let scopeB = "fedcba9876543210fedcba9876543210"
-        static let contents = "hello"
+        static let contents = TestValue.hello
         static let otherFileName = "notes.pdf"
     }
 
@@ -114,12 +114,20 @@ struct LegacyDownloadStoreTests {
         let sandbox = Sandbox()
         defer { sandbox.cleanUp() }
 
-        let first = try sandbox.store.save(sandbox.source(contents: "first"), SampleName.reportPDF, Constants.scopeA)
-        let second = try sandbox.store.save(sandbox.source(contents: "second"), SampleName.reportPDF, Constants.scopeA)
+        let first = try sandbox.store.save(
+            sandbox.source(contents: TestValue.first),
+            SampleName.reportPDF,
+            Constants.scopeA
+        )
+        let second = try sandbox.store.save(
+            sandbox.source(contents: TestValue.second),
+            SampleName.reportPDF,
+            Constants.scopeA
+        )
 
         #expect(second.lastPathComponent == "report (1).pdf")
-        #expect(try String(contentsOf: first, encoding: .utf8) == "first")
-        #expect(try String(contentsOf: second, encoding: .utf8) == "second")
+        #expect(try String(contentsOf: first, encoding: .utf8) == TestValue.first)
+        #expect(try String(contentsOf: second, encoding: .utf8) == TestValue.second)
     }
 
     @Test("A server name with ../ stays inside the account's folder")

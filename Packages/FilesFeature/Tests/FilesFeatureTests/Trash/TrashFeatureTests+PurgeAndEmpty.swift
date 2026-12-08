@@ -45,7 +45,7 @@ extension TrashFeatureTests {
         let store = store(loadedState([gone])) {
             $0.filesClient.purgeTrash = { _, _, forget in
                 #expect(forget)
-                return TrashActionResult(items: [.init(key: "t4", status: .forgotten, name: "gone.txt")])
+                return TrashActionResult(items: [.init(key: "t4", status: .forgotten, name: TestFile.goneText)])
             }
             $0.filesClient.fetchTrash = { _ in Self.listing([]) }
         }

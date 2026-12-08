@@ -12,7 +12,7 @@ import TestUtils
 @MainActor
 struct TrashRestoreProgressTests {
     private enum Constants {
-        static let destination = "Files/Restored"
+        static let destination = TestPath.filesRestored
         static let halfway = 0.5
     }
 

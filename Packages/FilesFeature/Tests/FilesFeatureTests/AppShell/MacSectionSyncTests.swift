@@ -251,7 +251,7 @@ import TestUtils
                 size: 1,
                 kind: TestKind.text
             )
-            let target = URL(fileURLWithPath: "/tmp")
+            let target = URL(fileURLWithPath: TestPath.tmp)
             let started = AsyncGate()
             let flushed = LockIsolated(0)
             let store = makeStore(configure: {

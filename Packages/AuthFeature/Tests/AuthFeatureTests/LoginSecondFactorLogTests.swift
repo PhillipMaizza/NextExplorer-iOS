@@ -24,7 +24,7 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             }
         }
 
-        await store.send(.codeChanged("12345")) { $0.code = "12345" }
+        await store.send(.codeChanged(TestValue.shortCode)) { $0.code = TestValue.shortCode }
         #expect(calls.value.isEmpty)
 
         await store.send(.codeChanged(TestAccount.totpCode)) { $0.code = TestAccount.totpCode }

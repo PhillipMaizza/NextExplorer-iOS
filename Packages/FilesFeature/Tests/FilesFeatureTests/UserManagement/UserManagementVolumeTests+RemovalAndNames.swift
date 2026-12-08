@@ -42,7 +42,7 @@ extension UserManagementVolumeTests {
     func aLabelTheServerKeepsForItselfCannotBeAssigned(label: String, isAccepted: Bool) {
         var sheet = UserManagementFeature.VolumeSheetState(userID: "2")
         sheet.label = label
-        sheet.selectedPath = "/mnt/media"
+        sheet.selectedPath = TestPath.mntMedia
         #expect(sheet.isSubmitEnabled == isAccepted)
         #expect((sheet.labelError == nil) == isAccepted)
     }
@@ -56,7 +56,7 @@ extension UserManagementVolumeTests {
         #expect(sheet.pathError == L10n.UserDetail.volumeErrorPathTaken)
         #expect(!sheet.isSubmitEnabled)
         sheet.label = "projects"
-        sheet.selectedPath = "/srv/media"
+        sheet.selectedPath = TestPath.srvMedia
         #expect(sheet.isSubmitEnabled)
     }
 }

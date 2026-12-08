@@ -10,7 +10,7 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct BrowseFavoritesTests {
-    let vacation = BrowseFixtures.folder("Vacation")
+    let vacation = BrowseFixtures.folder(TestFolder.vacation)
 
     func favoritesLoadedState(_ favoritePaths: Set<String> = []) -> BrowseFeature.State {
         var state = BrowseFixtures.state()
@@ -94,7 +94,7 @@ struct BrowseFavoritesTests {
         await store.send(.favoriteToggleButtonTapped(vacation))
         gate.open()
         await store.receive(\.favoriteToggleResponse.success) {
-            $0.favoritePaths = ["Vacation"]
+            $0.favoritePaths = [TestFolder.vacation]
         }
         await store.receive(.delegate(.favoritesChanged))
         await store.finish()
@@ -129,16 +129,16 @@ struct BrowseFavoritesTests {
 
         await store.send(.favoriteToggleButtonTapped(vacation))
         await store.receive(\.favoriteToggleResponse.success) {
-            $0.favoritePaths = ["Vacation"]
+            $0.favoritePaths = [TestFolder.vacation]
         }
         await store.receive(.delegate(.favoritesChanged))
-        #expect(added.value == ["Vacation"])
+        #expect(added.value == [TestFolder.vacation])
     }
 
     @Test("Tapping the star of a favorite removes it and tells the Favorites tab")
     func favoriteToggleRemovesAnExistingFavorite() async {
         let removed = LockIsolated<[String]>([])
-        let store = BrowseFixtures.store(favoritesLoadedState(["Vacation"])) {
+        let store = BrowseFixtures.store(favoritesLoadedState([TestFolder.vacation])) {
             $0.filesClient.removeFavorite = { _, path in removed.withValue { $0.append(path) } }
         }
 
@@ -147,7 +147,7 @@ struct BrowseFavoritesTests {
             $0.favoritePaths = []
         }
         await store.receive(.delegate(.favoritesChanged))
-        #expect(removed.value == ["Vacation"])
+        #expect(removed.value == [TestFolder.vacation])
     }
 
     @Test("A failed toggle shows a readable message and keeps the favorites as they were")
@@ -199,7 +199,7 @@ struct BrowseFavoritesTests {
 
     @Test("Bulk favorite sends its requests in listing order, whatever the order of the selection")
     func bulkFavoriteFollowsTheListingOrder() async {
-        let folders = ["Alpha", "Bravo", "Charlie", "Delta", "Echo"].map { BrowseFixtures.folder($0) }
+        let folders = [TestFolder.alpha, "Bravo", "Charlie", "Delta", "Echo"].map { BrowseFixtures.folder($0) }
         var state = favoritesLoadedState([])
         state.items = IdentifiedArray(uniqueElements: folders)
         state.isSelecting = true

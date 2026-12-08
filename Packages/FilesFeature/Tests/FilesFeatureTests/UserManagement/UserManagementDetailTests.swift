@@ -26,9 +26,9 @@ struct UserManagementDetailTests: UserManagementTestSupport {
             $0.detailUserID = "2"
             $0.detailTab = .profile
             $0.detailErrorMessage = nil
-            $0.editDisplayName = "User 2"
-            $0.editUsername = "user2"
-            $0.editEmail = "user2@example.com"
+            $0.editDisplayName = TestUser.user2Name
+            $0.editUsername = TestUser.user2
+            $0.editEmail = TestUser.user2Email
         }
         #expect(volumeLoads.value.isEmpty)
         #expect(featureCalls.value == 0)
@@ -49,9 +49,9 @@ struct UserManagementDetailTests: UserManagementTestSupport {
 
         await store.send(.userTapped("2")) {
             $0.detailUserID = "2"
-            $0.editDisplayName = "User 2"
-            $0.editUsername = "user2"
-            $0.editEmail = "user2@example.com"
+            $0.editDisplayName = TestUser.user2Name
+            $0.editUsername = TestUser.user2
+            $0.editEmail = TestUser.user2Email
         }
         await store.receive(\.featuresResponse) {
             $0.featuresPhase = .loaded
@@ -69,9 +69,9 @@ struct UserManagementDetailTests: UserManagementTestSupport {
 
         await store.send(.userTapped("2")) {
             $0.detailUserID = "2"
-            $0.editDisplayName = "User 2"
-            $0.editUsername = "user2"
-            $0.editEmail = "user2@example.com"
+            $0.editDisplayName = TestUser.user2Name
+            $0.editUsername = TestUser.user2
+            $0.editEmail = TestUser.user2Email
             $0.volumesPhase = .loading
         }
         await store.receive(\.volumesResponse.success) {
@@ -143,9 +143,9 @@ struct UserManagementDetailTests: UserManagementTestSupport {
 
         await store.send(.userTapped("2")) {
             $0.detailUserID = "2"
-            $0.editDisplayName = "User 2"
-            $0.editUsername = "user2"
-            $0.editEmail = "user2@example.com"
+            $0.editDisplayName = TestUser.user2Name
+            $0.editUsername = TestUser.user2
+            $0.editEmail = TestUser.user2Email
             $0.volumesPhase = .loading
         }
         await store.send(.detailDismissed) {
@@ -165,7 +165,7 @@ struct UserManagementDetailTests: UserManagementTestSupport {
             return unchanged
         })
 
-        await store.send(.editDisplayNameChanged("Renamed")) { $0.editDisplayName = "Renamed" }
+        await store.send(.editDisplayNameChanged(TestValue.renamed)) { $0.editDisplayName = TestValue.renamed }
         await store.send(.saveProfileTapped) { $0.isSavingProfile = true }
         await store.send(.detailDismissed) {
             $0.detailUserID = nil

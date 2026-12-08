@@ -49,8 +49,8 @@ import TestUtils
             }
 
             await store.send(.beginUpload(.documents([
-                URL(fileURLWithPath: "/tmp/a.jpg"),
-                URL(fileURLWithPath: "/tmp/b.txt"),
+                URL(fileURLWithPath: TestPath.tmpAPhoto),
+                URL(fileURLWithPath: TestPath.tmpBText),
             ])))
             await store.receive(\.directUploadStaged)
             await store.receive(\.delegate)

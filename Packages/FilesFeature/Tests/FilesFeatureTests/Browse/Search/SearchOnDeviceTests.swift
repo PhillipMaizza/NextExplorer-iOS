@@ -44,7 +44,7 @@ struct SearchOnDeviceTests {
         id: "1",
         path: TestFolder.docs,
         label: nil,
-        icon: "folder",
+        icon: TestValue.folder,
         color: nil,
         position: 0,
         createdAt: MockDate.date,

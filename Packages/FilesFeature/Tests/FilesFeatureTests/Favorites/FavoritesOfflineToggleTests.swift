@@ -11,7 +11,7 @@ import TestUtils
 @MainActor
 struct FavoritesOfflineToggleTests: FavoritesTestSupport {
     private enum Constants {
-        static let nestedPath = "Docs/Reports"
+        static let nestedPath = TestPath.docsReports
     }
 
     private var pinnedFolder: FileItem {

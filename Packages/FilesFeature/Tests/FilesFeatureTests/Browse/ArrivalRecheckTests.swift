@@ -78,7 +78,7 @@ struct ArrivalRecheckTests {
 
     @Test
     func aCopyTheServerListsLateIsRefetchedUntilItAppears() async {
-        let report = file("report.txt")
+        let report = file(TestFile.reportText)
         let copy = file("report (2).txt")
         let listing = LockIsolated([report])
         let fetches = LockIsolated(0)
@@ -104,7 +104,7 @@ struct ArrivalRecheckTests {
 
     @Test
     func theRefetchingStopsOnceTheRechecksRunOut() async {
-        let report = file("report.txt")
+        let report = file(TestFile.reportText)
         let listing = LockIsolated([report])
         let fetches = LockIsolated(0)
         let clock = TestClock<Duration>()
@@ -125,7 +125,7 @@ struct ArrivalRecheckTests {
 
     @Test
     func nothingIsRefetchedWhenTheCopyIsAlreadyListed() async {
-        let report = file("report.txt")
+        let report = file(TestFile.reportText)
         let copy = file("report (2).txt")
         let fetches = LockIsolated(0)
         let clock = TestClock<Duration>()
