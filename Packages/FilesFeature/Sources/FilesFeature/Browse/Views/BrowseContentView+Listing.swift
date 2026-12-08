@@ -19,7 +19,7 @@ extension BrowseContentView {
                     MacBrowseContentTable(
                         store: store,
                         shouldKeepClipboard: shouldKeepClipboardAfterCopy,
-                        isFilesPickerPresented: $presented.isPresenting(.filesPicker),
+                        isFilesPickerPresented: $presented.isPresenting(.upload(.files)),
                         onOpen: handleTap,
                         isPeeking: $presented.isPresenting(.peek)
                     ) { fileActionsMenu(for: $0) }
@@ -71,7 +71,7 @@ extension BrowseContentView {
         .focusedSceneValue(
             \.uploadToVisibleFolder,
             !store.isSelecting && store.canUploadHere
-                ? UploadToVisibleFolderAction { presented = .filesPicker }
+                ? UploadToVisibleFolderAction { presented = .upload(.files) }
                 : nil
         )
         #endif
@@ -106,17 +106,16 @@ extension BrowseContentView {
             .modifier(PadBrowseChrome(
                 store: store,
                 shareTarget: shareTarget,
-                uploads: uploadBindings,
+                uploads: uploadPicker,
                 isGrid: .isGrid($viewModeRaw, grid: BrowseViewMode.grid.rawValue, list: BrowseViewMode.list.rawValue)
             ))
             .toolbar {
                 BrowseCompactToolbar(
                     store: store,
-                    isGridView: viewMode == .grid,
-                    isTableView: viewMode == .table,
+                    viewMode: viewMode,
                     showsTrash: store.shouldShowTrashButton && !isSplitViewDetail,
                     shouldKeepClipboard: shouldKeepClipboardAfterCopy,
-                    uploads: uploadBindings,
+                    uploads: uploadPicker,
                     onToggleViewMode: {
                         withAnimation(DSMotion.contentReveal) {
                             viewModeRaw = (viewMode == .grid ? BrowseViewMode.list : .grid).rawValue
@@ -127,10 +126,7 @@ extension BrowseContentView {
             }
         #endif
             .modifier(UploadPickers(
-                isFilesPickerPresented: $presented.isPresenting(.filesPicker),
-                isPhotosPickerPresented: $presented.isPresenting(.photosPicker),
-                isCameraPresented: $presented.isPresenting(.camera),
-                isCameraDeniedAlertPresented: $presented.isPresenting(.cameraDenied),
+                picker: uploadPicker,
                 photosSelection: $photosSelection,
                 onDocumentsPicked: { urls in
                     guard !urls.isEmpty else { return }

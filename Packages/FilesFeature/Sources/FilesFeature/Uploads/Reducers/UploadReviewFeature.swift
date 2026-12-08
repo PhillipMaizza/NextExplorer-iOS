@@ -35,7 +35,7 @@ public struct UploadReviewFeature {
         case failed
     }
 
-    public enum Picker: Equatable, Sendable {
+    public enum Picker: Equatable, Hashable, Sendable {
         case files
         case photos
         case camera

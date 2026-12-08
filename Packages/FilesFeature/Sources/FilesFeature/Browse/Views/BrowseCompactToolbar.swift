@@ -7,11 +7,10 @@
 
     struct BrowseCompactToolbar: ToolbarContent {
         let store: StoreOf<BrowseFeature>
-        let isGridView: Bool
-        let isTableView: Bool
+        let viewMode: BrowseViewMode
         let showsTrash: Bool
         let shouldKeepClipboard: Bool
-        let uploads: UploadPickerBindings
+        let uploads: Binding<UploadPicker?>
         let onToggleViewMode: () -> Void
         let onSort: () -> Void
 
@@ -33,10 +32,10 @@
             var items: MoreMenuItems = store.clipboard != nil && !store.directoryPath.isEmpty ? .clipboard : []
             guard !store.items.isEmpty else { return items }
             items.insert(.viewMode)
-            if !isTableView {
+            if viewMode != .table {
                 items.insert(.sort)
             }
-            if !store.isSearching, store.canSelectItems, !isTableView {
+            if !store.isSearching, store.canSelectItems, viewMode != .table {
                 items.insert(.select)
             }
             return items
@@ -49,7 +48,7 @@
                         isSelecting: store.isSelecting,
                         isAllSelected: isAllSelected,
                         menuItems: menuItems,
-                        isGridView: isGridView
+                        isGridView: viewMode == .grid
                     ),
                     actions: SelectSortActions(
                         toggleSelectMode: { store.send(.selectModeToggled) },
@@ -73,10 +72,7 @@
                 ToolbarItem(placement: .topBarTrailing) {
                     BrowseUploadMenu(
                         store: store,
-                        isFilesPickerPresented: uploads.files,
-                        isPhotosPickerPresented: uploads.photos,
-                        isCameraPresented: uploads.camera,
-                        isCameraDeniedAlertPresented: uploads.cameraDenied
+                        picker: uploads
                     )
                 }
             }

@@ -171,21 +171,28 @@ struct BrowseContentView: View {
         #endif
     }
 
-    enum Presented {
+    enum Presented: Hashable, Sendable {
         case sort
         case peek
-        case filesPicker
-        case photosPicker
-        case camera
-        case cameraDenied
+        case upload(UploadPicker)
     }
 
-    var uploadBindings: UploadPickerBindings {
-        UploadPickerBindings(
-            files: $presented.isPresenting(.filesPicker),
-            photos: $presented.isPresenting(.photosPicker),
-            camera: $presented.isPresenting(.camera),
-            cameraDenied: $presented.isPresenting(.cameraDenied)
+    var uploadPicker: Binding<UploadPicker?> {
+        Binding(
+            get: {
+                if case let .upload(picker) = presented {
+                    picker
+                } else {
+                    nil
+                }
+            },
+            set: { picker in
+                if let picker {
+                    presented = .upload(picker)
+                } else if case .upload = presented {
+                    presented = nil
+                }
+            }
         )
     }
 
@@ -230,10 +237,7 @@ struct BrowseContentView: View {
             store: store,
             title: displayTitle,
             shouldKeepClipboard: shouldKeepClipboardAfterCopy,
-            isFilesPickerPresented: $presented.isPresenting(.filesPicker),
-            isPhotosPickerPresented: $presented.isPresenting(.photosPicker),
-            isCameraPresented: $presented.isPresenting(.camera),
-            isCameraDeniedAlertPresented: $presented.isPresenting(.cameraDenied)
+            picker: uploadPicker
         )
     }
 }

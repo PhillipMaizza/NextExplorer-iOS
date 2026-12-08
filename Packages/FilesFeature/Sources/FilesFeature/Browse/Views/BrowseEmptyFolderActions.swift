@@ -11,10 +11,7 @@ struct BrowseEmptyFolderActions: View {
     let store: StoreOf<BrowseFeature>
     let title: String
     let shouldKeepClipboard: Bool
-    @Binding var isFilesPickerPresented: Bool
-    @Binding var isPhotosPickerPresented: Bool
-    @Binding var isCameraPresented: Bool
-    @Binding var isCameraDeniedAlertPresented: Bool
+    @Binding var picker: UploadPicker?
 
     #if os(iOS)
         @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -29,7 +26,7 @@ struct BrowseEmptyFolderActions: View {
                 MacBrowseDropZone(
                     canCreateFolder: store.createAvailability.canCreateFolder,
                     onCreateFolder: { store.send(.newFolderTapped) },
-                    onUpload: { isFilesPickerPresented = true }
+                    onUpload: { picker = .files }
                 )
             } else if let guide = store.readOnlyEmptyGuide {
                 MacListGuideView(guide: guide)
@@ -174,10 +171,7 @@ struct BrowseEmptyFolderActions: View {
     private func uploadMenu(@ViewBuilder label: @escaping () -> some View) -> some View {
         UploadSourceMenu(
             label: label,
-            isFilesPickerPresented: $isFilesPickerPresented,
-            isPhotosPickerPresented: $isPhotosPickerPresented,
-            isCameraPresented: $isCameraPresented,
-            isCameraDeniedAlertPresented: $isCameraDeniedAlertPresented
+            picker: $picker
         )
         .accessibilityLabelWithTooltip(L10n.Uploads.menuTitle)
     }
@@ -271,10 +265,7 @@ private func emptyFolderPreview(
         store: store,
         title: SampleName.projects,
         shouldKeepClipboard: false,
-        isFilesPickerPresented: .constant(false),
-        isPhotosPickerPresented: .constant(false),
-        isCameraPresented: .constant(false),
-        isCameraDeniedAlertPresented: .constant(false)
+        picker: .constant(nil)
     )
 }
 

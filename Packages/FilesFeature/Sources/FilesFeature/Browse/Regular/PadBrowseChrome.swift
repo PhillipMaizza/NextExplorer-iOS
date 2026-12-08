@@ -7,7 +7,7 @@
     struct PadBrowseChrome: ViewModifier {
         let store: StoreOf<BrowseFeature>
         @Binding var shareTarget: FileItem?
-        let uploads: UploadPickerBindings
+        let uploads: Binding<UploadPicker?>
         @Binding var isGrid: Bool
         @Environment(\.isRegularLayout) private var isRegularLayout
 

@@ -42,10 +42,7 @@ struct UploadReviewView: View {
     private var addMoreButton: some View {
         UploadSourceMenu(
             label: { UploadDashedLabel(title: L10n.Uploads.reviewAddMore) },
-            isFilesPickerPresented: $store.picker.sending(\.pickerChanged).isPresenting(.files),
-            isPhotosPickerPresented: $store.picker.sending(\.pickerChanged).isPresenting(.photos),
-            isCameraPresented: $store.picker.sending(\.pickerChanged).isPresenting(.camera),
-            isCameraDeniedAlertPresented: $store.picker.sending(\.pickerChanged).isPresenting(.cameraDenied)
+            picker: $store.picker.sending(\.pickerChanged)
         )
         .disabled(store.isPreparing)
         .opacity(store.isPreparing ? Constants.disabledOpacity : Constants.enabledOpacity)
@@ -243,10 +240,7 @@ struct UploadReviewView: View {
                 )
             }
             .modifier(UploadPickers(
-                isFilesPickerPresented: $store.picker.sending(\.pickerChanged).isPresenting(.files),
-                isPhotosPickerPresented: $store.picker.sending(\.pickerChanged).isPresenting(.photos),
-                isCameraPresented: $store.picker.sending(\.pickerChanged).isPresenting(.camera),
-                isCameraDeniedAlertPresented: $store.picker.sending(\.pickerChanged).isPresenting(.cameraDenied),
+                picker: $store.picker.sending(\.pickerChanged),
                 photosSelection: $photosSelection,
                 onDocumentsPicked: { urls in
                     guard !urls.isEmpty else { return }

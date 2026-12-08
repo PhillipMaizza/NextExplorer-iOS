@@ -29,18 +29,10 @@ enum CameraAccess {
     }
 }
 
-struct UploadPickerBindings {
-    let files: Binding<Bool>
-    let photos: Binding<Bool>
-    let camera: Binding<Bool>
-    let cameraDenied: Binding<Bool>
-}
+typealias UploadPicker = UploadReviewFeature.Picker
 
 struct UploadPickers: ViewModifier {
-    @Binding var isFilesPickerPresented: Bool
-    @Binding var isPhotosPickerPresented: Bool
-    @Binding var isCameraPresented: Bool
-    @Binding var isCameraDeniedAlertPresented: Bool
+    @Binding var picker: UploadPicker?
     @Binding var photosSelection: [PhotosPickerItem]
     let onDocumentsPicked: ([URL]) -> Void
     let onPhotosPicked: ([PhotosPickerItem]) -> Void
@@ -53,22 +45,22 @@ struct UploadPickers: ViewModifier {
             message: L10n.Uploads.cameraDeniedMessage,
             confirmTitle: L10n.Common.openSettings,
             onConfirm: {
-                isCameraDeniedAlertPresented = false
+                picker = nil
                 #if os(iOS)
                     if let url = URL(string: UIApplication.openSettingsURLString) {
                         UIApplication.shared.open(url)
                     }
                 #endif
             },
-            onDismiss: { isCameraDeniedAlertPresented = false }
+            onDismiss: { picker = nil }
         )
     }
 
     func body(content: Content) -> some View {
         content
-            .dsAlert(isPresented: $isCameraDeniedAlertPresented) { cameraDeniedSheet }
+            .dsAlert(isPresented: $picker.isPresenting(.cameraDenied)) { cameraDeniedSheet }
             .fileImporter(
-                isPresented: $isFilesPickerPresented,
+                isPresented: $picker.isPresenting(.files),
                 allowedContentTypes: [.item],
                 allowsMultipleSelection: true
             ) { result in
@@ -77,7 +69,7 @@ struct UploadPickers: ViewModifier {
                 }
             }
             .photosPicker(
-                isPresented: $isPhotosPickerPresented,
+                isPresented: $picker.isPresenting(.photos),
                 selection: $photosSelection,
                 maxSelectionCount: Constants.maxPhotoUploads,
                 matching: .any(of: [.images, .videos])
@@ -87,9 +79,9 @@ struct UploadPickers: ViewModifier {
                 onPhotosPicked(items)
             }
         #if os(iOS)
-            .fullScreenCover(isPresented: $isCameraPresented) {
+            .fullScreenCover(isPresented: $picker.isPresenting(.camera)) {
                 CameraPicker { url in
-                    isCameraPresented = false
+                    picker = nil
                     if let url {
                         onCameraCaptured(url)
                     }
@@ -110,34 +102,25 @@ struct UploadSourceMenu<MenuLabel: View, LeadingActions: View>: View {
     /// `false` in a folder that allows creating files or folders but not uploading: the menu
     /// then offers only the leading actions.
     private let shouldIncludeUploadSources: Bool
-    @Binding private var isFilesPickerPresented: Bool
-    @Binding private var isPhotosPickerPresented: Bool
-    @Binding private var isCameraPresented: Bool
-    @Binding private var isCameraDeniedAlertPresented: Bool
+    @Binding private var picker: UploadPicker?
 
     init(
         @ViewBuilder label: @escaping () -> MenuLabel,
         @ViewBuilder leadingActions: @escaping () -> LeadingActions,
         shouldIncludeUploadSources: Bool = true,
-        isFilesPickerPresented: Binding<Bool>,
-        isPhotosPickerPresented: Binding<Bool>,
-        isCameraPresented: Binding<Bool>,
-        isCameraDeniedAlertPresented: Binding<Bool>
+        picker: Binding<UploadPicker?>
     ) {
         self.label = label
         self.leadingActions = leadingActions
         self.shouldIncludeUploadSources = shouldIncludeUploadSources
-        _isFilesPickerPresented = isFilesPickerPresented
-        _isPhotosPickerPresented = isPhotosPickerPresented
-        _isCameraPresented = isCameraPresented
-        _isCameraDeniedAlertPresented = isCameraDeniedAlertPresented
+        _picker = picker
     }
 
     var body: some View {
         #if os(macOS)
             // The Mac uploads from Finder only (a drop, or this file picker), so there is no
             // menu to choose a source from; the leading actions are an iOS toolbar concern.
-            Button { isFilesPickerPresented = true } label: {
+            Button { picker = .files } label: {
                 label()
             }
             .buttonStyle(.plain)
@@ -169,9 +152,9 @@ struct UploadSourceMenu<MenuLabel: View, LeadingActions: View>: View {
                 Button {
                     Task {
                         if await CameraAccess.resolve() {
-                            isCameraPresented = true
+                            picker = .camera
                         } else {
-                            isCameraDeniedAlertPresented = true
+                            picker = .cameraDenied
                         }
                     }
                 } label: {
@@ -180,12 +163,12 @@ struct UploadSourceMenu<MenuLabel: View, LeadingActions: View>: View {
             }
         #endif
         Button {
-            isPhotosPickerPresented = true
+            picker = .photos
         } label: {
             Label { Text(L10n.Uploads.actionUploadFromPhotos) } icon: { IconKit.photo }
         }
         Button {
-            isFilesPickerPresented = true
+            picker = .files
         } label: {
             Label { Text(L10n.Uploads.actionUploadFromFiles) } icon: { IconKit.folder }
         }
@@ -229,18 +212,12 @@ struct UploadDashedLabel: View {
 extension UploadSourceMenu where LeadingActions == EmptyView {
     init(
         @ViewBuilder label: @escaping () -> MenuLabel,
-        isFilesPickerPresented: Binding<Bool>,
-        isPhotosPickerPresented: Binding<Bool>,
-        isCameraPresented: Binding<Bool>,
-        isCameraDeniedAlertPresented: Binding<Bool>
+        picker: Binding<UploadPicker?>
     ) {
         self.init(
             label: label,
             leadingActions: { EmptyView() },
-            isFilesPickerPresented: isFilesPickerPresented,
-            isPhotosPickerPresented: isPhotosPickerPresented,
-            isCameraPresented: isCameraPresented,
-            isCameraDeniedAlertPresented: isCameraDeniedAlertPresented
+            picker: picker
         )
     }
 }

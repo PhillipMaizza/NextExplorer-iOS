@@ -7,7 +7,7 @@
 
     struct RegularBrowseToolbar: ToolbarContent {
         let store: StoreOf<BrowseFeature>
-        let uploads: UploadPickerBindings
+        let uploads: Binding<UploadPicker?>
         @Binding var isGrid: Bool
 
         private var isAllSelected: Bool {
@@ -45,10 +45,7 @@
                         UploadSourceMenu(
                             label: { Label { Text(L10n.Uploads.menuTitle) } icon: { IconKit.upload } },
                             leadingActions: { EmptyView() },
-                            isFilesPickerPresented: uploads.files,
-                            isPhotosPickerPresented: uploads.photos,
-                            isCameraPresented: uploads.camera,
-                            isCameraDeniedAlertPresented: uploads.cameraDenied
+                            picker: uploads
                         )
                         .accessibilityIdentifier(AccessibilityIdentifiers.Browse.uploadMenu)
                         .tint(Color.macChromeText)
