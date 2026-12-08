@@ -9,15 +9,26 @@ public struct DSToastMessage: Equatable, Identifiable {
     public let text: String
     public let detail: String?
     public let tint: Color
-    public let isPersistent: Bool
-    /// Distinguishes a success confirmation from a warning: both are brief and
-    /// auto dismissing, but only one should play a success haptic instead of an error one.
-    let isSuccess: Bool
+    /// Progress and transfer toasts stay until their owner clears them; a success plays a success
+    /// haptic where a warning or failure plays an error one.
+    let kind: Kind
     /// An optional trailing action button (e.g. "Open"). Not part of `Equatable`, so a closure
     /// here doesn't need to conform.
     public let actionTitle: String?
     public let action: (() -> Void)?
     public let transfer: Transfer?
+
+    enum Kind {
+        case warning, success, failure, progress, transfer
+    }
+
+    public var isPersistent: Bool {
+        kind == .progress || kind == .transfer
+    }
+
+    var isSuccess: Bool {
+        kind == .success
+    }
 
     public struct Transfer {
         public enum Phase: Equatable {
@@ -75,8 +86,7 @@ public struct DSToastMessage: Equatable, Identifiable {
         self.text = text
         detail = nil
         tint = .negativeText
-        isPersistent = false
-        isSuccess = false
+        kind = .warning
         actionTitle = nil
         action = nil
         transfer = nil
@@ -144,8 +154,7 @@ public struct DSToastMessage: Equatable, Identifiable {
         text = progressText
         detail = nil
         tint = .tertiaryDS
-        isPersistent = true
-        isSuccess = false
+        kind = .progress
         actionTitle = nil
         action = nil
         transfer = nil
@@ -164,8 +173,7 @@ public struct DSToastMessage: Equatable, Identifiable {
         text = transferText
         detail = nil
         tint = .accentText
-        isPersistent = true
-        isSuccess = false
+        kind = .transfer
         self.actionTitle = actionTitle
         self.action = action
         self.transfer = transfer
@@ -177,8 +185,7 @@ public struct DSToastMessage: Equatable, Identifiable {
         text = successText
         self.detail = detail
         tint = .positiveText
-        isPersistent = false
-        isSuccess = true
+        kind = .success
         self.actionTitle = actionTitle
         self.action = action
         transfer = nil
@@ -190,8 +197,7 @@ public struct DSToastMessage: Equatable, Identifiable {
         text = failureText
         detail = nil
         tint = .negativeText
-        isPersistent = false
-        isSuccess = false
+        kind = .failure
         self.actionTitle = actionTitle
         self.action = action
         transfer = nil
