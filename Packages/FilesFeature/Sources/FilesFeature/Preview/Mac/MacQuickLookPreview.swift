@@ -49,24 +49,31 @@
     private struct SVGItemView: View {
         let url: URL
 
-        @State private var image: NSImage?
-        @State private var isLoaded = false
+        private enum Load {
+            case loading
+            case image(NSImage)
+            case unrenderable
+        }
+
+        @State private var load = Load.loading
 
         var body: some View {
             ZStack {
                 Color.clear
-                if let image {
+                switch load {
+                case .loading:
+                    EmptyView()
+                case let .image(image):
                     Image(nsImage: image)
                         .resizable()
                         .scaledToFit()
                         .padding(.space16)
-                } else if isLoaded {
+                case .unrenderable:
                     QuickLookItemView(url: url)
                 }
             }
             .task(id: url) {
-                image = NSImage(contentsOf: url)
-                isLoaded = true
+                load = NSImage(contentsOf: url).map(Load.image) ?? .unrenderable
             }
         }
     }
@@ -88,7 +95,9 @@
         }
 
         static func dismantleNSView(_ view: QLPreviewView, coordinator _: ()) {
-            view.close()
+            if view.window != nil {
+                view.close()
+            }
         }
     }
 
