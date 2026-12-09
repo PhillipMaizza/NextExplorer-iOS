@@ -46,7 +46,7 @@ public struct LockView: View {
             )
         }
         #if os(iOS)
-        .environment(\.isRegularLayout, horizontalSizeClass == .regular)
+        .resolvingScreen()
         #endif
     }
 

@@ -14,7 +14,7 @@ struct BrowseEmptyFolderActions: View {
     @Binding var picker: UploadPicker?
 
     #if os(iOS)
-        @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+        @Environment(\.screen) private var screen
         @State private var hasKeyboard = GCKeyboard.coalesced != nil
     #endif
 
@@ -121,7 +121,7 @@ struct BrowseEmptyFolderActions: View {
 
     private var isCompact: Bool {
         #if os(iOS)
-            horizontalSizeClass == .compact
+            !screen.isRegular
         #else
             false
         #endif

@@ -1,14 +1,12 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import FilesClient
 import FolderPickerFeature
 import Foundation
 import Localization
 import ShareUploads
 import SwiftUI
-#if os(iOS)
-    import UIKit
-#endif
 
 extension BrowseFeature {
     /// Uploads, drops, copy, move, paste, undo and the transfer conflict flow.
@@ -61,11 +59,7 @@ extension BrowseFeature {
     }
 
     static var shouldUploadDirectlyIntoFolder: Bool {
-        #if os(macOS)
-            true
-        #else
-            UIDevice.current.userInterfaceIdiom != .phone
-        #endif
+        !Device.isPhone
     }
 
     func reduceUploadReview(_ state: inout State, _ action: Action) -> Effect<Action> {

@@ -106,7 +106,7 @@
         ListGuideView(guide: .trash(retentionDays: 30))
             .frame(width: 1000, height: 600)
             .background(Color.regularCard)
-            .environment(\.isRegularLayout, true)
+            .environment(\.screen, .padLandscape)
             .preferredColorScheme(.dark)
     }
 

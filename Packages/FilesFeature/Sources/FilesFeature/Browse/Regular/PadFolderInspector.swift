@@ -66,7 +66,7 @@
         return BrowseTabView(store: Store(initialState: state) { BrowseTabFeature() } withDependencies: {
             $0.filesClient = .previewValue
         })
-        .environment(\.isRegularLayout, true)
+        .forcingRegularScreen()
         .regularPalette()
     }
 #endif

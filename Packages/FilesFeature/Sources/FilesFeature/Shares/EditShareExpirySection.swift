@@ -20,7 +20,7 @@
         @Bindable var store: StoreOf<EditShareFeature>
         @Binding var calendar: DisclosureState
 
-        @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+        @Environment(\.screen) private var screen
         @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
 
         private static let timeStyle = Date.FormatStyle(date: .omitted, time: .shortened)
@@ -55,7 +55,7 @@
 
         /// Two by two on iPhone so every language has room; one row where the sheet is wide.
         private var presets: some View {
-            presetGrid(columns: horizontalSizeClass == .regular
+            presetGrid(columns: screen.isRegular
                 ? EditShareFeature.ExpiryPreset.allCases.count
                 : Constants.compactColumns)
         }

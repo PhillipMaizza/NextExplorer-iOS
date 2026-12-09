@@ -279,7 +279,7 @@
 
     #Preview("iPad tiles") {
         editSharePreview(.previewCard(target: .users))
-            .environment(\.horizontalSizeClass, .regular)
+            .environment(\.screen, .padLandscape)
     }
 
     #Preview("Large type") {

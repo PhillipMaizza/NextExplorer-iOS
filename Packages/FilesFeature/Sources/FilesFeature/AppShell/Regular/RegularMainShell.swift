@@ -102,7 +102,7 @@
         }
         return RegularMainShell(store: store)
             .environment(\.layoutSize, size)
-            .environment(\.isRegularLayout, true)
+            .environment(\.screen, .padLandscape)
             .frame(width: size.width, height: size.height)
     }
 

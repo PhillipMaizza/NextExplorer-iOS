@@ -92,6 +92,6 @@
             ],
             phase: .loaded
         ))
-        .environment(\.isRegularLayout, true)
+        .environment(\.screen, .padLandscape)
     }
 #endif

@@ -42,6 +42,7 @@ public struct DSNote: View {
     private let alignment: Alignment
     private let title: String?
     private let icon: Image?
+    @Environment(\.screen) private var screen
     private let action: (title: String, run: () -> Void)?
 
     public init(
@@ -88,9 +89,16 @@ public struct DSNote: View {
         .accessibilityElement(children: action == nil ? .combine : .contain)
     }
 
+    private func isCentred(_ placement: ActionPlacement) -> Bool {
+        if title == nil, action == nil || placement == .trailing {
+            return true
+        }
+        return screen.usesPadDesign && placement == .trailing
+    }
+
     private func content(placement: ActionPlacement) -> some View {
         HStack(
-            alignment: placement == .trailing || (title == nil && action == nil) ? .center : .firstTextBaseline,
+            alignment: isCentred(placement) ? .center : .firstTextBaseline,
             spacing: .space8
         ) {
             if alignment == .leading, surface != .text {
@@ -109,11 +117,16 @@ public struct DSNote: View {
                     .multilineTextAlignment(alignment == .center ? .center : .leading)
                     .fixedSize(horizontal: placement == .trailing, vertical: true)
                 if let action, placement == .below {
-                    HStack(spacing: .zero) {
-                        Spacer(minLength: .zero)
+                    if screen.usesPadDesign {
+                        HStack(spacing: .zero) {
+                            Spacer(minLength: .zero)
+                            actionButton(action)
+                        }
+                        .padding(.top, .space12)
+                    } else {
                         actionButton(action)
+                            .padding(.top, .space4)
                     }
-                    .padding(.top, .space12)
                 }
             }
             .frame(maxWidth: placement == .trailing || alignment == .center ? nil : .infinity, alignment: .leading)

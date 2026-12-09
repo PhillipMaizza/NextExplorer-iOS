@@ -31,7 +31,7 @@ struct BrowseOfflineFooter: View {
 
 #Preview("Saved copy") {
     BrowseOfflineFooter(dataSource: .cached(fetchedAt: .now.addingTimeInterval(-3600)))
-        .environment(\.isRegularLayout, false)
+        .environment(\.screen, .phone)
 }
 
 #Preview("Live") {

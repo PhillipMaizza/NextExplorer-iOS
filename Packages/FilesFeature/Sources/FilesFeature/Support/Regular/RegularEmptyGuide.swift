@@ -65,7 +65,7 @@
     @MainActor
     private func previewGuide(_ guide: ListGuide, size: CGSize) -> some View {
         ListGuideView(guide: guide)
-            .environment(\.isRegularLayout, true)
+            .environment(\.screen, .padLandscape)
             .environment(\.showBrowse, SectionOpener {})
             .frame(width: size.width, height: size.height)
             .background(Color.regularCard)

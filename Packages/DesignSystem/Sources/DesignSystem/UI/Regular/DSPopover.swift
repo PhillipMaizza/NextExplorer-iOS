@@ -33,7 +33,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
         @Environment(\.dynamicTypeSize) private var dynamicTypeSize
         @Environment(\.layoutDirection) private var layoutDirection
         @Environment(\.locale) private var locale
-        @Environment(\.isRegularLayout) private var isRegularLayout
+        @Environment(\.screen) private var screen
     #endif
 
     func body(content: Content) -> some View {
@@ -95,7 +95,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
             .environment(\.dynamicTypeSize, dynamicTypeSize)
             .environment(\.layoutDirection, layoutDirection)
             .environment(\.locale, locale)
-            .environment(\.isRegularLayout, isRegularLayout)
+            .environment(\.screen, screen)
         }
 
         private func setCover(_ isShown: Bool) {

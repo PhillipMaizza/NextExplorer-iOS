@@ -107,7 +107,7 @@ private enum Constants {
         BrowseNoResultsState(store: Store(initialState: .preview(mutate: { $0.searchQuery = "invoice" })) {
             BrowseFeature()
         })
-        .environment(\.isRegularLayout, true)
+        .environment(\.screen, .padLandscape)
         .frame(width: 1000, height: 700)
         .background(Color.regularCard)
         .regularPalette()
@@ -119,7 +119,7 @@ private enum Constants {
             state.elsewherePhase = .loaded
         }
         BrowseNoResultsState(store: Store(initialState: state) { BrowseFeature() })
-            .environment(\.isRegularLayout, true)
+            .environment(\.screen, .padLandscape)
             .frame(width: 760, height: 1000)
             .background(Color.regularCard)
             .regularPalette()

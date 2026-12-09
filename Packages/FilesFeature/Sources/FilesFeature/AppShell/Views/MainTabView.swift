@@ -56,7 +56,7 @@ public struct MainTabView: View {
 
     public var body: some View {
         shell
-            .environment(\.isRegularLayout, horizontalSizeClass == .regular)
+            .resolvingScreen()
             .environment(\.layoutSize, layoutSize)
             .onGeometryChange(for: CGSize.self) { $0.size } action: { layoutSize = $0 }
         #if os(macOS)
@@ -151,7 +151,7 @@ public struct MainTabView: View {
             extraBottomInset: Constants.toastTabBarClearance
         )
         .environment(\.routesToastsToPane, true)
-        .environment(\.isRegularLayout, horizontalSizeClass == .regular)
+        .resolvingScreen()
         .onChange(of: store.selectedTab, initial: true) { _, tab in
             visitedTabs.insert(tab)
         }

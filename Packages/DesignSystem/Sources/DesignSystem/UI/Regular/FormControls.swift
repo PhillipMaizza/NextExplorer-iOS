@@ -31,7 +31,7 @@ public enum FieldSize: Sendable {
 
     static var platform: FieldSize {
         #if os(iOS)
-            UIDevice.current.userInterfaceIdiom == .phone ? .touch : .regular
+            Device.isPhone ? .touch : .regular
         #else
             .regular
         #endif

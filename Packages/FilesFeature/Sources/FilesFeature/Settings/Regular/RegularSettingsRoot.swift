@@ -124,7 +124,7 @@
         })
         .regularChromeBackground()
         .regularPalette()
-        .environment(\.isRegularLayout, true)
+        .forcingRegularScreen()
         .frame(width: 900, height: 700)
     }
 #endif

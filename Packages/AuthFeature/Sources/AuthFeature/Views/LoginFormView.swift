@@ -69,7 +69,7 @@ public struct LoginFormView: View {
         .modifier(LoginHapticsModifier(errorMessage: store.errorMessage, connectionPhase: store.connectionPhase))
         .dsSheet(item: $store.scope(state: \.clientCertificate, action: \.clientCertificate)) { certificateStore in
             ClientCertificateSheet(store: certificateStore)
-                .environment(\.isRegularLayout, horizontalSizeClass == .regular)
+                .resolvingScreen()
         }
         .dsSheet(isPresented: Binding(
             get: { store.presented == .serverInfo },
@@ -80,7 +80,7 @@ public struct LoginFormView: View {
             }
         )) {
             ServerInfoSheet(onClose: { store.send(.presentedChanged(nil)) })
-                .environment(\.isRegularLayout, horizontalSizeClass == .regular)
+                .resolvingScreen()
         }
         .onChange(of: store.errorMessage) { _, newValue in
             guard newValue != nil else { return }

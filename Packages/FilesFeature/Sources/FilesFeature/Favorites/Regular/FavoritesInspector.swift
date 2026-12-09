@@ -119,7 +119,7 @@ private enum PreviewData {
     static func preview(_ store: StoreOf<FavoritesFeature>) -> some View {
         PreviewTable(store: store, favorites: FavoritePreviewData.favorites)
             .modifier(FavoritesInspector(store: store))
-            .environment(\.isRegularLayout, true)
+            .environment(\.screen, .padLandscape)
             .previewCanvas(.table)
     }
 }
