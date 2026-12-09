@@ -107,6 +107,9 @@ struct RegularVolumeAssignSheet: View {
                 LazyVStack(spacing: .zero) {
                     ForEach(listing?.directories ?? [], id: \.path) { directory in
                         directoryRow(directory, isSelected: directory.path == selectedPath)
+                        #if os(iOS)
+                            Hairline()
+                        #endif
                     }
                     if let browseError = browsePhase.errorMessage {
                         DSNote(
@@ -146,11 +149,14 @@ struct RegularVolumeAssignSheet: View {
         }
         .foregroundStyle(Color.regularChromeText)
         .regularListRow(isSelected: isSelected)
-        .regularSelectable(
-            isSelected: isSelected,
-            onSelect: { store.send(.volumePathSelected(directory.path)) },
-            open: (L10n.UserDetail.directoryPickerOpen(directory.name), { browsePath = directory.path })
-        )
+        #if os(iOS)
+            .regularMinHeight(.xxLarge)
+        #endif
+            .regularSelectable(
+                isSelected: isSelected,
+                onSelect: { store.send(.volumePathSelected(directory.path)) },
+                open: (L10n.UserDetail.directoryPickerOpen(directory.name), { browsePath = directory.path })
+            )
     }
 
     private func loadDirectories(path: String?) async {

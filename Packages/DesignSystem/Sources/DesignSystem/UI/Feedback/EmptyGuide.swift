@@ -24,12 +24,26 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
         self.detail = detail
     }
 
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
+
     public var body: some View {
         #if os(macOS)
             wide
         #elseif os(iOS)
             if isWide {
                 wide
+            } else if isRegularLayout {
+                VStack(spacing: .space24) {
+                    art()
+                    textBlock(alignment: .center)
+                }
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: Metrics.phoneTextWidth)
+                .padding(.horizontal, .space32)
+                .padding(.bottom, .size96)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 VStack(alignment: .leading, spacing: .space24) {
                     art()
@@ -52,7 +66,11 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
     }
 
     private var text: some View {
-        VStack(alignment: .leading, spacing: .space12) {
+        textBlock(alignment: .leading)
+    }
+
+    private func textBlock(alignment: HorizontalAlignment) -> some View {
+        VStack(alignment: alignment, spacing: .space12) {
             Text(title)
                 .type(.headline2)
                 .foregroundStyle(Color.primaryDS)

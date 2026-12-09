@@ -40,7 +40,7 @@
         func body(content: Content) -> some View {
             content
                 .ignoresSafeArea(.keyboard)
-                .frame(width: size.width, height: size.height)
+                .frame(maxWidth: size.width, maxHeight: size.height)
                 .regularPalette()
                 .regularSheetSurface()
                 .presentationSizing(CardSizing(size: size))

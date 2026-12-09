@@ -61,95 +61,101 @@ struct LoginDiagnosticsSheet: View {
         static let macWidth: CGFloat = 440
     }
 
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
+
     var body: some View {
         #if os(macOS)
             macBody
         #else
-            iosBody
+            if isRegularLayout {
+                macBody
+            } else {
+                iosBody
+            }
         #endif
     }
 
-    #if os(macOS)
-        private var macBody: some View {
-            VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
-                HStack {
-                    Text(L10n.Login.diagnosticsTitle).type(.headline4)
-                    Spacer(minLength: .zero)
-                    DSCloseButton(style: .dialog, action: onClose)
-                }
-                console
-                Text(L10n.Login.diagnosticsIntro)
-                    .type(.body2(.regular), style: .secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                HStack(spacing: .space8) {
-                    ShareLink(item: text) {
-                        Label {
-                            Text(L10n.Common.share)
-                        } icon: {
-                            IconKit.share
-                        }
-                        .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.regularDS(.outline, size: FormSheetMetrics.buttonSize))
-                    Button {
-                        PlatformPasteboard.copy(text)
-                    } label: {
-                        Label {
-                            Text(L10n.Common.copy)
-                        } icon: {
-                            IconKit.copy
-                        }
-                        .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.regularDS(.primary, size: FormSheetMetrics.buttonSize))
-                    .keyboardShortcut(.defaultAction)
-                }
+    private var macBody: some View {
+        VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
+            HStack {
+                Text(L10n.Login.diagnosticsTitle).type(.headline4)
+                Spacer(minLength: .zero)
+                DSCloseButton(style: .dialog, action: onClose)
             }
-            .padding(.space24)
-            .frame(width: Constants.macWidth)
-            .fittedSheetHeight()
-            .regularSheetSurface()
-            .presentationSizing(.fitted)
+            console
+            Text(L10n.Login.diagnosticsIntro)
+                .type(.body2(.regular), style: .secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            HStack(spacing: .space8) {
+                ShareLink(item: text) {
+                    Label {
+                        Text(L10n.Common.share)
+                    } icon: {
+                        IconKit.share
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.regularDS(.outline, size: FormSheetMetrics.buttonSize))
+                Button {
+                    PlatformPasteboard.copy(text)
+                } label: {
+                    Label {
+                        Text(L10n.Common.copy)
+                    } icon: {
+                        IconKit.copy
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.regularDS(.primary, size: FormSheetMetrics.buttonSize))
+                .keyboardShortcut(.defaultAction)
+            }
         }
+        .padding(.space24)
+        .frame(width: Constants.macWidth)
+        .fittedSheetHeight()
+        .regularSheetSurface()
+        .presentationSizing(.fitted)
+    }
 
-        private var console: some View {
-            VStack(alignment: .leading, spacing: .space12) {
-                HStack {
-                    ForEach(header, id: \.self) { line in
-                        Text(verbatim: line)
-                        if line != header.last {
-                            Spacer(minLength: .space8)
-                        }
+    private var console: some View {
+        VStack(alignment: .leading, spacing: .space12) {
+            HStack {
+                ForEach(header, id: \.self) { line in
+                    Text(verbatim: line)
+                    if line != header.last {
+                        Spacer(minLength: .space8)
                     }
                 }
-                .type(.caption(.regular), style: .secondary)
-                VStack(alignment: .leading, spacing: .space8) {
-                    ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
-                        HStack(alignment: .firstTextBaseline, spacing: .space12) {
-                            Circle()
-                                .fill(entry.isProblem ? Color.negative : Color.positive)
-                                .frame(width: .size6, height: .size6)
-                            Text(verbatim: entry.text)
-                                .foregroundStyle(entry.isProblem ? Color.negative : Color.regularChromeText)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                            Text(entry.timestamp, format: .dateTime.hour().minute().second())
-                                .foregroundStyle(Color.regularChromeSecondary)
-                        }
-                    }
-                }
-                .font(.system(.footnote, design: .monospaced))
-                .textSelection(.enabled)
             }
-            .padding(.space16)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                    .fill(Color.regularChrome)
-            )
-            .environment(\.colorScheme, .dark)
+            .type(.caption(.regular), style: .secondary)
+            VStack(alignment: .leading, spacing: .space8) {
+                ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
+                    HStack(alignment: .firstTextBaseline, spacing: .space12) {
+                        Circle()
+                            .fill(entry.isProblem ? Color.negative : Color.positive)
+                            .frame(width: .size6, height: .size6)
+                        Text(verbatim: entry.text)
+                            .foregroundStyle(entry.isProblem ? Color.negative : Color.regularChromeText)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Text(entry.timestamp, format: .dateTime.hour().minute().second())
+                            .foregroundStyle(Color.regularChromeSecondary)
+                    }
+                }
+            }
+            .font(.system(.footnote, design: .monospaced))
+            .textSelection(.enabled)
         }
-    #endif
+        .padding(.space16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
+                .fill(Color.regularChrome)
+        )
+        .environment(\.colorScheme, .dark)
+    }
 
     #if os(iOS)
         private var iosBody: some View {

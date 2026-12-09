@@ -50,8 +50,7 @@
             if !selectedPinned.isEmpty {
                 PadSelectionBarItem(
                     OfflineBulkAction.remove.title,
-                    OfflineBulkAction.remove.icon,
-                    role: .destructive
+                    OfflineBulkAction.remove.icon
                 ) {
                     offlineStore.send(.removeSelectionTapped(paths: selectedPinned))
                 }

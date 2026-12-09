@@ -6,7 +6,7 @@ import SwiftUI
 private enum Constants {
     static let badgeSize: CGFloat = .size16
     static let badgeGlyph: CGFloat = 9
-    static let badgeRing: CGFloat = 1.5
+    static let badgeRing: CGFloat = 3
     static let badgeOffset: CGFloat = .space4
 }
 
@@ -63,9 +63,9 @@ struct BrowseNameCell: View {
             .overlay {
                 IconKit.homeFill
                     .iconFrame(Constants.badgeGlyph)
-                    .foregroundStyle(Color.white)
+                    .foregroundStyle(Color.regularCard)
             }
-            .overlay(Circle().strokeBorder(Color.regularCard, lineWidth: Constants.badgeRing))
+            .background(Circle().fill(Color.regularCard).padding(-Constants.badgeRing))
             .offset(x: Constants.badgeOffset, y: Constants.badgeOffset)
             .accessibilityElement()
             .accessibilityLabel(L10n.Settings.rowOpensAtLaunch)

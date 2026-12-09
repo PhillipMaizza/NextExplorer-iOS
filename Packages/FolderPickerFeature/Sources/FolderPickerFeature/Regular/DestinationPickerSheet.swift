@@ -122,7 +122,7 @@ struct DestinationPickerSheet: View {
             }
             VStack(alignment: .leading, spacing: .space2) {
                 Text(headerTitle).type(.headline4).lineLimit(1)
-                if showsItems {
+                if showsItems, store.purpose != .upload {
                     Text(store.items.map(\.name).formatted(.list(type: .and)))
                         .type(.body3(.regular), style: .secondary)
                         .lineLimit(1)

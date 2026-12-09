@@ -49,6 +49,7 @@ struct ClientCertificateMacForm: View {
                 }
             }
             .regularGroupedRows()
+            .padding(.bottom, .space16)
             if let file = store.pendingFile {
                 VStack(alignment: .leading, spacing: .space16) {
                     VStack(alignment: .leading, spacing: .zero) {

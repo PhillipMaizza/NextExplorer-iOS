@@ -26,7 +26,7 @@ public enum PickerMetrics {
         static let barHeight: CGFloat = .size40
         public static let rowHeight: CGFloat = .size40
     #else
-        static let width: CGFloat = 860
+        static let width: CGFloat = 960
         public static let bodyHeight: CGFloat? = nil
         public static let sheetWidth: CGFloat? = nil
         static let portraitHeight: CGFloat = 980
@@ -217,7 +217,7 @@ public struct PickerPathBar: View {
     }
 
     public var body: some View {
-        HStack(spacing: .space4) {
+        HStack(spacing: .space8) {
             Button { onCrumb("") } label: {
                 IconKit.home
                     .foregroundStyle(crumbs.isEmpty ? Color.regularChromeText : Color.regularChromeSecondary)
@@ -228,6 +228,7 @@ public struct PickerPathBar: View {
             ForEach(Array(crumbs.enumerated()), id: \.element.path) { index, crumb in
                 IconKit.chevronRight
                     .imageScale(.small)
+                    .fontWeight(.black)
                     .foregroundStyle(Color.regularChromeSecondary)
                     .accessibilityHidden(true)
                 if index == crumbs.count - 1 {

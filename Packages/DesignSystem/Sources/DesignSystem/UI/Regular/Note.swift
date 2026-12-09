@@ -90,7 +90,7 @@ public struct DSNote: View {
 
     private func content(placement: ActionPlacement) -> some View {
         HStack(
-            alignment: title == nil && (action == nil || placement == .trailing) ? .center : .firstTextBaseline,
+            alignment: placement == .trailing || (title == nil && action == nil) ? .center : .firstTextBaseline,
             spacing: .space8
         ) {
             if alignment == .leading, surface != .text {
@@ -109,8 +109,11 @@ public struct DSNote: View {
                     .multilineTextAlignment(alignment == .center ? .center : .leading)
                     .fixedSize(horizontal: placement == .trailing, vertical: true)
                 if let action, placement == .below {
-                    actionButton(action)
-                        .padding(.top, .space4)
+                    HStack(spacing: .zero) {
+                        Spacer(minLength: .zero)
+                        actionButton(action)
+                    }
+                    .padding(.top, .space12)
                 }
             }
             .frame(maxWidth: placement == .trailing || alignment == .center ? nil : .infinity, alignment: .leading)
