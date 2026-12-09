@@ -1,6 +1,10 @@
 import Localization
 import SwiftUI
 
+extension EnvironmentValues {
+    @Entry var isOnRaisedSurface = false
+}
+
 private enum Constants {
     static let hoverOpacity: Double = 0.06
     static let hoverBorderOpacity: Double = 0.2
@@ -78,7 +82,7 @@ extension DSButtonStyle {
         }
     }
 
-    func regularBorder(isDestructive: Bool, tone: ButtonTone) -> Color {
+    func regularBorder(isDestructive: Bool, tone: ButtonTone, isOnRaisedSurface: Bool = false) -> Color {
         if self == .destructiveOutline {
             return borderColor
         }
@@ -87,7 +91,9 @@ extension DSButtonStyle {
         #else
             guard self == .outline else { return .clear }
         #endif
-        return Self.destructive(isDestructive, else: tone.outlineColor ?? .regularLine)
+        return Self.destructive(isDestructive, else: tone.outlineColor ?? (isOnRaisedSurface
+                ? .regularRaisedLine
+                : .regularLine))
     }
 
     private static func destructive(_ isDestructive: Bool, else color: Color) -> Color {
@@ -136,6 +142,7 @@ private struct RegularButtonBody<Label: View>: View {
     let size: DSButtonSize
     let tone: ButtonTone
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.isOnRaisedSurface) private var isOnRaisedSurface
 
     var body: some View {
         label
@@ -158,7 +165,7 @@ private struct RegularButtonBody<Label: View>: View {
             }
             .overlay(
                 ButtonShape.pill.strokeBorder(
-                    style.regularBorder(isDestructive: isDestructive, tone: tone),
+                    style.regularBorder(isDestructive: isDestructive, tone: tone, isOnRaisedSurface: isOnRaisedSurface),
                     lineWidth: .borderWidthHairline
                 )
             )

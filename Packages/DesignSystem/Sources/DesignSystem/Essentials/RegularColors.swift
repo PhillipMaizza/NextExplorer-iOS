@@ -18,6 +18,7 @@ public extension Color {
     static let regularMenuHover = Color.regularChromeText.opacity(ChromeConstants.menuHoverOpacity)
     static let regularCard = Color("RegularCard", bundle: .module)
     static let regularLine = Color("RegularLine", bundle: .module)
+    static let regularRaisedLine = Color("RegularRaisedLine", bundle: .module)
     static let regularSegment = Color("RegularSegment", bundle: .module)
     static let regularField = Color("RegularField", bundle: .module)
     static let regularCardShadow = Color.black.opacity(ChromeConstants.hairlineShadowOpacity)

@@ -3,6 +3,10 @@
     import Localization
     import SwiftUI
 
+    private enum Constants {
+        static let spinnerScale: CGFloat = 0.75
+    }
+
     private enum Metrics {
         static let width: CGFloat = 360
     }
@@ -47,9 +51,22 @@
             message.transfer?.phase == .running ? message.transfer : nil
         }
 
+        private var isPlain: Bool {
+            runningTransfer != nil || (message.transfer == nil && message.action == nil)
+        }
+
+        private func isPercentInActions(_ transfer: DSToastMessage.Transfer) -> Bool {
+            transfer.fileName == nil && message.action == nil
+        }
+
         private var card: some View {
             VStack(alignment: .leading, spacing: .zero) {
-                HStack(alignment: .firstTextBaseline, spacing: .space8) {
+                HStack(
+                    alignment: isPlain ? .center : .firstTextBaseline,
+                    spacing: message.icon == nil
+                        ? .space12
+                        : .space8
+                ) {
                     badge
                     VStack(alignment: .leading, spacing: .space2) {
                         Text(message.text)
@@ -79,9 +96,11 @@
                         fileName: transfer.fileName,
                         timeLeft: transfer.timeLeft,
                         fraction: transfer.fraction,
-                        tint: transfer.hasFailures ? .accent : .positive
+                        tint: transfer.hasFailures ? .accent : .positive,
+                        showsLabel: !isPercentInActions(transfer)
                     )
-                    .padding(.top, .space8)
+                    .padding(.top, .space12)
+                    .padding(.bottom, .space4)
                     actions
                 }
             }
@@ -98,12 +117,18 @@
                             .buttonStyle(.regularDS(.outline, size: .small))
                     }
                     Spacer(minLength: .zero)
+                    if let transfer = runningTransfer, isPercentInActions(transfer) {
+                        RegularTransferProgressLabel(timeLeft: transfer.timeLeft, fraction: transfer.fraction)
+                    }
                     if let actionTitle = message.actionTitle, message.action != nil {
                         Button(actionTitle, action: onAction)
-                            .buttonStyle(.regularDS(.primary, size: .small))
+                            .buttonStyle(message.transfer == nil
+                                ? .regularDS(.primary, size: .small)
+                                : .regularDS(.outline, size: .small, tone: .accent))
                     }
                 }
                 .padding(.top, .space16)
+                .environment(\.isOnRaisedSurface, true)
             }
         }
 
@@ -116,6 +141,8 @@
                     .accessibilityHidden(true)
             } else {
                 DSSpinner(size: .small)
+                    .scaleEffect(Constants.spinnerScale)
+                    .frame(width: .iconSmall * Constants.spinnerScale, height: .iconSmall * Constants.spinnerScale)
                     .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + DSGlyphAlignment.baselineDrop }
             }
         }

@@ -5,25 +5,39 @@ public struct RegularTransferStatus: View {
     let timeLeft: String?
     let fraction: Double?
     let tint: Color
+    let showsLabel: Bool
 
-    public init(fileName: String?, timeLeft: String?, fraction: Double?, tint: Color = .positive) {
+    public init(
+        fileName: String?,
+        timeLeft: String?,
+        fraction: Double?,
+        tint: Color = .positive,
+        showsLabel: Bool = true
+    ) {
         self.fileName = fileName
         self.timeLeft = timeLeft
         self.fraction = fraction
         self.tint = tint
+        self.showsLabel = showsLabel
     }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: .space8) {
             if let fileName {
-                Text(fileName)
-                    .type(.body3(.regular))
-                    .foregroundStyle(Color.secondaryDS)
-                    .lineLimit(1)
-                    .truncationMode(.middle)
+                HStack(alignment: .firstTextBaseline, spacing: .space12) {
+                    Text(fileName)
+                        .type(.body3(.regular))
+                        .foregroundStyle(Color.secondaryDS)
+                        .lineLimit(2)
+                        .truncationMode(.middle)
+                    Spacer(minLength: .zero)
+                    if showsLabel, timeLeft != nil || fraction != nil {
+                        RegularTransferProgressLabel(timeLeft: timeLeft, fraction: fraction)
+                    }
+                }
             }
             RegularProgressBar(value: fraction, tint: tint)
-            if timeLeft != nil || fraction != nil {
+            if fileName == nil, showsLabel, timeLeft != nil || fraction != nil {
                 RegularTransferProgressLabel(timeLeft: timeLeft, fraction: fraction)
             }
         }

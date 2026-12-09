@@ -52,6 +52,7 @@ struct BrowseOperationProgress: ViewModifier {
     /// Only the frontmost surface shows it, the list or the preview cover over it.
     let isEnabled: Bool
     @State private var reveal = Reveal.hidden
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     private enum Reveal {
         case hidden
@@ -67,20 +68,29 @@ struct BrowseOperationProgress: ViewModifier {
         isEnabled && reveal == .shown ? running : nil
     }
 
-    #if os(macOS)
-        private func toastMessage(_ run: BrowseRunningOperation) -> DSToastMessage {
-            .transfer(
-                run.title,
-                id: run.title,
-                icon: run.icon,
-                transfer: .init(
-                    .init(fraction: run.progress, fileName: nil, timeLeft: nil),
-                    cancelTitle: L10n.Common.cancel,
-                    cancel: { store.send(run.cancelAction) }
-                )
+    private func toastMessage(_ run: BrowseRunningOperation) -> DSToastMessage {
+        .transfer(
+            run.title,
+            id: run.title,
+            icon: run.icon,
+            transfer: .init(
+                .init(fraction: run.progress, fileName: nil, timeLeft: nil),
+                cancelTitle: L10n.Common.cancel,
+                cancel: { store.send(run.cancelAction) }
             )
-        }
-    #endif
+        )
+    }
+
+    private var toastBinding: Binding<DSToastMessage?> {
+        Binding(
+            get: { visibleRun.map(toastMessage) },
+            set: {
+                if $0 == nil {
+                    reveal = .closed
+                }
+            }
+        )
+    }
 
     func body(content: Content) -> some View {
         placed(content)
@@ -98,6 +108,18 @@ struct BrowseOperationProgress: ViewModifier {
     @ViewBuilder
     private func placed(_ content: Content) -> some View {
         #if os(iOS)
+            if isRegularLayout {
+                content.dsToast(toastBinding, extraBottomInset: bottomInset)
+            } else {
+                pillPlaced(content)
+            }
+        #elseif os(macOS)
+            content.dsToast(toastBinding, extraBottomInset: bottomInset)
+        #endif
+    }
+
+    #if os(iOS)
+        private func pillPlaced(_ content: Content) -> some View {
             content
                 .overlay(alignment: .bottom) {
                     if let run = visibleRun {
@@ -108,21 +130,8 @@ struct BrowseOperationProgress: ViewModifier {
                     }
                 }
                 .animation(DSMotion.stateFade, value: visibleRun != nil)
-        #elseif os(macOS)
-            content
-                .dsToast(
-                    Binding(
-                        get: { visibleRun.map(toastMessage) },
-                        set: {
-                            if $0 == nil {
-                                reveal = .closed
-                            }
-                        }
-                    ),
-                    extraBottomInset: bottomInset
-                )
-        #endif
-    }
+        }
+    #endif
 }
 
 #if os(iOS)

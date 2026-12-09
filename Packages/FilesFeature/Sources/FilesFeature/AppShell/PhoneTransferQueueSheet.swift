@@ -27,6 +27,14 @@
         @Environment(\.isRegularLayout) private var isRegularLayout
 
         var body: some View {
+            if isRegularLayout {
+                stack.presentationBackground(Color.regularCard)
+            } else {
+                stack
+            }
+        }
+
+        private var stack: some View {
             NavigationStack {
                 content
                     .navigationTitle(title)
@@ -60,7 +68,7 @@
                 DSGroupedList(rows) { row($0) }
                     .listStyle(.insetGrouped)
                     .scrollContentBackground(.hidden)
-                    .background(Color.backgroundPrimary)
+                    .background(isRegularLayout ? Color.regularCard : Color.backgroundPrimary)
             }
         }
 
@@ -87,7 +95,7 @@
                 VStack(alignment: .leading, spacing: Constants.textSpacing) {
                     Text(row.name)
                         .type(.body2(.regular), style: .primaryOnSurface)
-                        .lineLimit(1)
+                        .lineLimit(isRegularLayout ? 2 : 1)
                         .truncationMode(.middle)
                     subtitle(row.status)
                 }
@@ -121,7 +129,8 @@
                             IndeterminateProgressBar()
                         }
                     }
-                    .frame(width: Constants.progressWidth)
+                    .frame(width: isRegularLayout ? nil : Constants.progressWidth)
+                    .padding(.top, isRegularLayout ? .space8 : .zero)
                     if let detail {
                         Text(detail)
                             .type(.body3(.regular), style: .secondary)
