@@ -259,6 +259,7 @@ struct DestinationPickerSheet: View {
             if store.searchQuery.isEmpty {
                 ForEach(store.files) { file in
                     PickerRow(name: file.name, detail: nil, isDirectory: false, showsChevron: false)
+                        .modifier(PadRowSeparator())
                         .padding(.horizontal, Metrics.rowInset)
                         .opacity(.opacityHalf)
                         .accessibilityAddTraits(.isStaticText)

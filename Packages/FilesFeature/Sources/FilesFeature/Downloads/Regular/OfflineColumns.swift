@@ -127,12 +127,7 @@ struct OfflineCell: View {
                 icon
                 FileNameText(name: row.sortName, isDirectory: row.pinned?.root.isDirectory == true)
                 if row.pinned != nil {
-                    TableFolderIcon(
-                        image: MenuIcon.keepOffline.image,
-                        tint: Color.accent,
-                        size: BrowseTableMetrics.badgeSize
-                    )
-                    .accessibilityLabel(L10n.Offline.badgeAvailable)
+                    TableBadge(image: IconKit.downloadFill, label: L10n.Offline.badgeAvailable, tint: .tertiaryDS)
                     if let title = OfflineSyncState(phase: phase).title {
                         Text(title).type(.body3(.regular)).foregroundStyle(.secondary)
                     }

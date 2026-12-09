@@ -67,11 +67,11 @@ extension PickerList where Footer == EmptyView {
     }
 }
 
-private struct PadRowSeparator: ViewModifier {
+struct PadRowSeparator: ViewModifier {
     func body(content: Content) -> some View {
         #if os(iOS)
             content
-                .padding(.vertical, .space4)
+                .padding(.vertical, .space8)
                 .overlay(alignment: .bottom) {
                     Rectangle()
                         .fill(Color.regularLine)

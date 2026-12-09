@@ -137,9 +137,15 @@
             let glyph = icon(row.status.phoneControlIcon, color: row.status.phoneControlTint)
             switch row.status.phoneAction {
             case .cancel:
-                Button { onCancel(row.id) } label: { glyph }
-                    .buttonStyle(DSPressableButtonStyle())
-                    .accessibilityLabel(TransferRowAction.cancel.label)
+                Button { onCancel(row.id) } label: {
+                    icon(
+                        row.status.phoneControlIcon,
+                        color: row.status.phoneControlTint,
+                        size: Constants.controlSize + .space8
+                    )
+                }
+                .buttonStyle(DSPressableButtonStyle())
+                .accessibilityLabel(TransferRowAction.cancel.label)
             case .retry:
                 Button { onRetry(row.id) } label: {
                     IconKit.retry
@@ -156,11 +162,11 @@
             }
         }
 
-        private func icon(_ image: Image, color: Color) -> some View {
+        private func icon(_ image: Image, color: Color, size: CGFloat = Constants.controlSize) -> some View {
             image
                 .resizable().scaledToFit()
                 .foregroundStyle(color)
-                .frame(width: Constants.controlSize, height: Constants.controlSize)
+                .frame(width: size, height: size)
         }
     }
 

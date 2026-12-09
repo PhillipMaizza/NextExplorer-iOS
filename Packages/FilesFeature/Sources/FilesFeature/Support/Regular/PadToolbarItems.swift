@@ -33,10 +33,10 @@
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Picker(selection: controls.isGrid.animation(DSMotion.contentReveal)) {
-                    IconKit.regularToolbarList
+                    IconKit.listBullet
                         .accessibilityLabel(L10n.Select.listView)
                         .tag(false)
-                    IconKit.regularToolbarGrid
+                    IconKit.squareGrid
                         .accessibilityLabel(L10n.Select.gridView)
                         .tag(true)
                 } label: {
