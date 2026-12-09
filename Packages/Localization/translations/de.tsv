@@ -2,6 +2,7 @@
 common.cancel	Abbrechen
 common.save	Sichern
 common.edit	Bearbeiten
+common.create	Erstellen
 common.retry	Erneut versuchen
 common.delete	Löschen
 common.remove	Entfernen
@@ -837,7 +838,6 @@ fileInfo.restoreMessage	Die Datei wird auf den Stand vom %@ zurückgesetzt. Der 
 fileInfo.restoreConfirm	Wiederherstellen
 fileInfo.sectionSharing	Freigabe
 fileInfo.notShared	Keine Freigabelinks
-fileInfo.createLink	Link erstellen
 fileInfo.newLink	Neuer Link
 fileInfo.versionCurrent	Aktuell
 fileInfo.quickFavorite	Favorit

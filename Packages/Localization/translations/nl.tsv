@@ -2,6 +2,7 @@
 common.cancel	Annuleren
 common.save	Bewaren
 common.edit	Wijzigen
+common.create	Maken
 common.retry	Opnieuw proberen
 common.delete	Verwijderen
 common.remove	Verwijderen
@@ -837,7 +838,6 @@ fileInfo.restoreMessage	Het bestand gaat terug naar hoe het was op %@. De huidig
 fileInfo.restoreConfirm	Zet terug
 fileInfo.sectionSharing	Delen
 fileInfo.notShared	Geen deellinks
-fileInfo.createLink	Link maken
 fileInfo.newLink	Nieuwe link
 fileInfo.versionCurrent	Huidig
 fileInfo.quickFavorite	Favoriet

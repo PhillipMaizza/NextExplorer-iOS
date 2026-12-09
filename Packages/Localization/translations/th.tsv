@@ -2,6 +2,7 @@
 common.cancel	ยกเลิก
 common.save	บันทึก
 common.edit	แก้ไข
+common.create	สร้าง
 common.retry	ลองอีกครั้ง
 common.delete	ลบ
 common.remove	นำออก
@@ -1070,7 +1071,6 @@ fileInfo.restoreMessage	ไฟล์จะกลับไปเป็นเห�
 fileInfo.restoreConfirm	กู้คืน
 fileInfo.sectionSharing	การแชร์
 fileInfo.notShared	ไม่มีลิงก์แชร์
-fileInfo.createLink	สร้างลิงก์
 fileInfo.newLink	ลิงก์ใหม่
 fileInfo.versionCurrent	ปัจจุบัน
 fileInfo.quickFavorite	รายการโปรด

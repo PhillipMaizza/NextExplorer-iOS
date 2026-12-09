@@ -2,6 +2,7 @@
 common.cancel	Annuller
 common.save	Gem
 common.edit	Rediger
+common.create	Opret
 common.retry	Prøv igen
 common.delete	Slet
 common.remove	Fjern
@@ -1084,7 +1085,6 @@ fileInfo.restoreMessage	Filen vender tilbage til, som den var %@. Det, den indeh
 fileInfo.restoreConfirm	Gendan
 fileInfo.sectionSharing	Deling
 fileInfo.notShared	Ingen delingslinks
-fileInfo.createLink	Opret link
 fileInfo.newLink	Nyt link
 fileInfo.versionCurrent	Aktuel
 fileInfo.quickFavorite	Favorit

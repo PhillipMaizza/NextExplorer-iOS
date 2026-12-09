@@ -2,6 +2,7 @@
 common.cancel	ביטול
 common.save	שמירה
 common.edit	עריכה
+common.create	יצירה
 common.retry	נסה שוב
 common.delete	מחיקה
 common.remove	הסרה
@@ -1098,7 +1099,6 @@ fileInfo.restoreMessage	הקובץ חוזר למצבו ב-%@. מה שהוא מכ
 fileInfo.restoreConfirm	שחזור
 fileInfo.sectionSharing	שיתוף
 fileInfo.notShared	אין קישורי שיתוף
-fileInfo.createLink	יצירת קישור
 fileInfo.newLink	קישור חדש
 fileInfo.versionCurrent	נוכחית
 fileInfo.quickFavorite	מועדף

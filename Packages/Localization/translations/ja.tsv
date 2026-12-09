@@ -2,6 +2,7 @@
 common.cancel	キャンセル
 common.save	保存
 common.edit	編集
+common.create	作成
 common.retry	再試行
 common.delete	削除
 common.remove	取り除く
@@ -823,7 +824,6 @@ fileInfo.restoreMessage	ファイルは %@ の状態に戻ります。現在の�
 fileInfo.restoreConfirm	復元
 fileInfo.sectionSharing	共有
 fileInfo.notShared	共有リンクはありません
-fileInfo.createLink	リンクを作成
 fileInfo.newLink	新規リンク
 fileInfo.versionCurrent	現在
 fileInfo.quickFavorite	お気に入り

@@ -2,6 +2,7 @@
 common.cancel	रद्द करें
 common.save	सहेजें
 common.edit	संपादित करें
+common.create	बनाएं
 common.retry	पुनः प्रयास करें
 common.delete	हटाएं
 common.remove	निकालें
@@ -837,7 +838,6 @@ fileInfo.restoreMessage	फ़ाइल %@ की स्थिति में �
 fileInfo.restoreConfirm	पुनर्स्थापित करें
 fileInfo.sectionSharing	साझाकरण
 fileInfo.notShared	कोई साझा लिंक नहीं
-fileInfo.createLink	लिंक बनाएं
 fileInfo.newLink	नया लिंक
 fileInfo.versionCurrent	वर्तमान
 fileInfo.quickFavorite	पसंदीदा

@@ -2,6 +2,7 @@
 common.cancel	Annulla
 common.save	Salva
 common.edit	Modifica
+common.create	Crea
 common.retry	Riprova
 common.delete	Elimina
 common.remove	Rimuovi
@@ -837,7 +838,6 @@ fileInfo.restoreMessage	Il file torna com'era il %@. Il contenuto attuale viene 
 fileInfo.restoreConfirm	Ripristina
 fileInfo.sectionSharing	Condivisione
 fileInfo.notShared	Nessun link di condivisione
-fileInfo.createLink	Crea link
 fileInfo.newLink	Nuovo link
 fileInfo.versionCurrent	Attuale
 fileInfo.quickFavorite	Preferito

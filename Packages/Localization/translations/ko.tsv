@@ -2,6 +2,7 @@
 common.cancel	취소
 common.save	저장
 common.edit	편집
+common.create	만들기
 common.retry	다시 시도
 common.delete	삭제
 common.remove	제거
@@ -823,7 +824,6 @@ fileInfo.restoreMessage	파일이 %@의 상태로 돌아갑니다. 현재 내용
 fileInfo.restoreConfirm	복원
 fileInfo.sectionSharing	공유
 fileInfo.notShared	공유 링크 없음
-fileInfo.createLink	링크 만들기
 fileInfo.newLink	새 링크
 fileInfo.versionCurrent	현재
 fileInfo.quickFavorite	즐겨찾기

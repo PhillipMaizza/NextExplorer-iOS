@@ -8,6 +8,7 @@ common.increase	Increase
 common.save	Save
 common.saveFailed	Couldn't save. Try again.
 common.edit	Edit
+common.create	Create
 common.retry	Try Again
 common.delete	Delete
 common.remove	Remove
@@ -1303,7 +1304,6 @@ fileInfo.restoreMessage	The file goes back to how it was on %@. What it holds no
 fileInfo.restoreConfirm	Restore
 fileInfo.sectionSharing	Sharing
 fileInfo.notShared	No share links
-fileInfo.createLink	Create Link
 fileInfo.newLink	New Link
 fileInfo.versionCurrent	Current
 fileInfo.quickFavorite	Favorite

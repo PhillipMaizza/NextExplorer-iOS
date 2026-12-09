@@ -2,6 +2,7 @@
 common.cancel	Zrušit
 common.save	Uložit
 common.edit	Upravit
+common.create	Vytvořit
 common.retry	Zkusit znovu
 common.delete	Smazat
 common.remove	Odebrat
@@ -1111,7 +1112,6 @@ fileInfo.restoreMessage	Soubor se vrátí do stavu z %@. To, co obsahuje nyní, 
 fileInfo.restoreConfirm	Obnovit
 fileInfo.sectionSharing	Sdílení
 fileInfo.notShared	Žádné odkazy ke sdílení
-fileInfo.createLink	Vytvořit odkaz
 fileInfo.newLink	Nový odkaz
 fileInfo.versionCurrent	Aktuální
 fileInfo.quickFavorite	Oblíbené

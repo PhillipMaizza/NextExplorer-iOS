@@ -320,6 +320,7 @@ public enum L10n {
         public static var close: String { tr("common.close") }  // "Close"
         public static var copied: String { tr("common.copied") }  // "Copied"
         public static var copy: String { tr("common.copy") }  // "Copy"
+        public static var create: String { tr("common.create") }  // "Create"
         public static var decrease: String { tr("common.decrease") }  // "Decrease"
         public static var delete: String { tr("common.delete") }  // "Delete"
         public static var deselect: String { tr("common.deselect") }  // "Deselect"
@@ -570,7 +571,6 @@ public enum L10n {
         public static var unavailable: String { tr("ffmpegSettings.unavailable") }  // "FFmpeg settings are only available to administrators."
     }
     public enum FileInfo {
-        public static var createLink: String { tr("fileInfo.createLink") }  // "Create Link"
         public static func dateRange(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("fileInfo.dateRange", a0, a1) }
         public static var deleteAll: String { tr("fileInfo.deleteAll") }  // "Delete All Versions"
         public static var deleteAllTitle: String { tr("fileInfo.deleteAllTitle") }  // "Delete all versions?"

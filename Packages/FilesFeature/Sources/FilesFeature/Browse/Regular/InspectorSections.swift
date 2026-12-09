@@ -43,7 +43,7 @@ struct InspectorSharingSection: View {
             InspectorSectionHeader(
                 title: L10n.FileInfo.sectionSharing,
                 count: shares.isEmpty ? nil : shares.count,
-                actionTitle: shares.isEmpty ? nil : L10n.FileInfo.newLink,
+                actionTitle: shares.isEmpty ? L10n.Common.create : L10n.FileInfo.newLink,
                 action: onShare
             )
             if shares.isEmpty {
@@ -51,11 +51,6 @@ struct InspectorSharingSection: View {
                     InspectorTile(icon: IconKit.link)
                     Text(L10n.FileInfo.notShared).type(.body3(.regular), style: .secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    if let onShare {
-                        Button(L10n.FileInfo.createLink, action: onShare)
-                            .buttonStyle(.regularDS(.outline, size: .small))
-                            .fixedSize()
-                    }
                 }
                 .padding(.horizontal, .space16)
                 .padding(.vertical, .space12)

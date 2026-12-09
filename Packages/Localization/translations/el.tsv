@@ -2,6 +2,7 @@
 common.cancel	Ακύρωση
 common.save	Αποθήκευση
 common.edit	Επεξεργασία
+common.create	Δημιουργία
 common.retry	Δοκιμάστε ξανά
 common.delete	Διαγραφή
 common.remove	Αφαίρεση
@@ -1084,7 +1085,6 @@ fileInfo.restoreMessage	Το αρχείο επιστρέφει στην κατά
 fileInfo.restoreConfirm	Επαναφορά
 fileInfo.sectionSharing	Κοινοποίηση
 fileInfo.notShared	Κανένας σύνδεσμος κοινοποίησης
-fileInfo.createLink	Δημιουργία συνδέσμου
 fileInfo.newLink	Νέος σύνδεσμος
 fileInfo.versionCurrent	Τρέχουσα
 fileInfo.quickFavorite	Αγαπημένο

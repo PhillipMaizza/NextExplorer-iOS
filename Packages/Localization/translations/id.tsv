@@ -2,6 +2,7 @@
 common.cancel	Batal
 common.save	Simpan
 common.edit	Ubah
+common.create	Buat
 common.retry	Coba Lagi
 common.delete	Hapus
 common.remove	Buang
@@ -1070,7 +1071,6 @@ fileInfo.restoreMessage	File kembali seperti pada %@. Isinya saat ini disimpan s
 fileInfo.restoreConfirm	Pulihkan
 fileInfo.sectionSharing	Berbagi
 fileInfo.notShared	Tidak ada tautan berbagi
-fileInfo.createLink	Buat Tautan
 fileInfo.newLink	Tautan Baru
 fileInfo.versionCurrent	Saat ini
 fileInfo.quickFavorite	Favorit

@@ -2,6 +2,7 @@
 common.cancel	Hủy
 common.save	Lưu
 common.edit	Sửa
+common.create	Tạo
 common.retry	Thử lại
 common.delete	Xóa
 common.remove	Gỡ
@@ -1070,7 +1071,6 @@ fileInfo.restoreMessage	Tệp sẽ quay về như lúc %@. Nội dung hiện t�
 fileInfo.restoreConfirm	Khôi phục
 fileInfo.sectionSharing	Chia sẻ
 fileInfo.notShared	Không có liên kết chia sẻ
-fileInfo.createLink	Tạo liên kết
 fileInfo.newLink	Liên kết mới
 fileInfo.versionCurrent	Hiện tại
 fileInfo.quickFavorite	Yêu thích

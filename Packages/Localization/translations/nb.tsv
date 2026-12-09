@@ -2,6 +2,7 @@
 common.cancel	Avbryt
 common.save	Lagre
 common.edit	Rediger
+common.create	Opprett
 common.retry	Prøv igjen
 common.delete	Slett
 common.remove	Fjern
@@ -1084,7 +1085,6 @@ fileInfo.restoreMessage	Filen går tilbake til slik den var %@. Det den innehold
 fileInfo.restoreConfirm	Gjenopprett
 fileInfo.sectionSharing	Deling
 fileInfo.notShared	Ingen delingslenker
-fileInfo.createLink	Opprett lenke
 fileInfo.newLink	Ny lenke
 fileInfo.versionCurrent	Gjeldende
 fileInfo.quickFavorite	Favoritt

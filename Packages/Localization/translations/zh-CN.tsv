@@ -2,6 +2,7 @@
 common.cancel	取消
 common.save	保存
 common.edit	编辑
+common.create	创建
 common.retry	重试
 common.delete	删除
 common.remove	移除
@@ -823,7 +824,6 @@ fileInfo.restoreMessage	文件将恢复到 %@ 时的状态。当前内容会保�
 fileInfo.restoreConfirm	恢复
 fileInfo.sectionSharing	共享
 fileInfo.notShared	没有共享链接
-fileInfo.createLink	创建链接
 fileInfo.newLink	新链接
 fileInfo.versionCurrent	当前
 fileInfo.quickFavorite	收藏

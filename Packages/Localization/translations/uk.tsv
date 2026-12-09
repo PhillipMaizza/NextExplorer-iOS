@@ -2,6 +2,7 @@
 common.cancel	Скасувати
 common.save	Зберегти
 common.edit	Змінити
+common.create	Створити
 common.retry	Спробувати ще раз
 common.delete	Видалити
 common.remove	Вилучити
@@ -1112,7 +1113,6 @@ fileInfo.restoreMessage	Файл повернеться до стану на %@.
 fileInfo.restoreConfirm	Відновити
 fileInfo.sectionSharing	Спільний доступ
 fileInfo.notShared	Немає посилань для спільного доступу
-fileInfo.createLink	Створити посилання
 fileInfo.newLink	Нове посилання
 fileInfo.versionCurrent	Поточна
 fileInfo.quickFavorite	Обране

@@ -2,6 +2,7 @@
 common.cancel	Anuluj
 common.save	Zapisz
 common.edit	Edytuj
+common.create	Utwórz
 common.retry	Spróbuj ponownie
 common.delete	Usuń
 common.remove	Usuń
@@ -865,7 +866,6 @@ fileInfo.restoreMessage	Plik wróci do stanu z %@. Jego obecna zawartość zosta
 fileInfo.restoreConfirm	Przywróć
 fileInfo.sectionSharing	Udostępnianie
 fileInfo.notShared	Brak linków udostępniania
-fileInfo.createLink	Utwórz link
 fileInfo.newLink	Nowy link
 fileInfo.versionCurrent	Bieżąca
 fileInfo.quickFavorite	Ulubione

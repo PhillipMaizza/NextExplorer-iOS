@@ -2,6 +2,7 @@
 common.cancel	İptal
 common.save	Kaydet
 common.edit	Düzenle
+common.create	Oluştur
 common.retry	Tekrar Dene
 common.delete	Sil
 common.remove	Kaldır
@@ -1084,7 +1085,6 @@ fileInfo.restoreMessage	Dosya, %@ tarihindeki haline döner. Şu anda içerdiği
 fileInfo.restoreConfirm	Geri Yükle
 fileInfo.sectionSharing	Paylaşım
 fileInfo.notShared	Paylaşım bağlantısı yok
-fileInfo.createLink	Bağlantı Oluştur
 fileInfo.newLink	Yeni Bağlantı
 fileInfo.versionCurrent	Geçerli
 fileInfo.quickFavorite	Favori

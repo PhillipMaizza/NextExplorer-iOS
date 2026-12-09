@@ -2,6 +2,7 @@
 common.cancel	Peruuta
 common.save	Tallenna
 common.edit	Muokkaa
+common.create	Luo
 common.retry	Yritä uudelleen
 common.delete	Poista
 common.remove	Poista
@@ -1084,7 +1085,6 @@ fileInfo.restoreMessage	Tiedosto palautuu sellaiseksi kuin se oli %@. Sen nykyin
 fileInfo.restoreConfirm	Palauta
 fileInfo.sectionSharing	Jakaminen
 fileInfo.notShared	Ei jakolinkkejä
-fileInfo.createLink	Luo linkki
 fileInfo.newLink	Uusi linkki
 fileInfo.versionCurrent	Nykyinen
 fileInfo.quickFavorite	Suosikki

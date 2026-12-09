@@ -7,13 +7,14 @@ struct FavoritesInspector: ViewModifier {
     let store: StoreOf<FavoritesFeature>
 
     @State private var sharedLinks: [Share]?
+    @State private var shareTarget: FileItem?
     @Environment(\.isRegularLayout) private var isRegularLayout
 
     func body(content: Content) -> some View {
         if isRegularLayout {
             content
                 .inspectorPane(
-                    isOpen: store.infoItem != nil,
+                    isOpen: store.isInspectorShown,
                     onOpen: store.tableSelection.count == 1 ? { store.send(.infoSelectionTapped) } : nil,
                     onClose: { store.send(.infoDismissed) }
                 ) {
@@ -22,10 +23,17 @@ struct FavoritesInspector: ViewModifier {
                     }
                 }
                 .modifier(InspectorSharedLinks(
-                    isOpen: store.infoItem != nil,
+                    isOpen: store.isInspectorShown,
                     serverURL: store.serverURL,
                     links: $sharedLinks
                 ))
+                .dsSheet(item: $shareTarget) { item in
+                    ItemShareLinkSheet(
+                        serverURL: store.serverURL,
+                        item: item,
+                        onViewShares: { store.send(.viewSharesFromPreviewTapped) }
+                    )
+                }
         } else {
             content
         }
@@ -44,6 +52,7 @@ struct FavoritesInspector: ViewModifier {
                 store.send(.removeTapped(favorite))
             },
             shares: InspectorSharedLinks.links(sharedLinks, for: item),
+            onShare: store.infoMetadata == nil ? nil : { shareTarget = item },
             onOpen: {
                 guard let favorite = store.infoFavorite else { return }
                 store.send(.rowTapped(favorite))
@@ -60,8 +69,12 @@ struct FavoritesInspector: ViewModifier {
 }
 
 extension StoreOf<FavoritesFeature> {
+    var isInspectorShown: Bool {
+        state.infoItem != nil && state.path.isEmpty
+    }
+
     var inspectorToggle: InspectorToggle {
-        let isOpen = state.infoItem != nil
+        let isOpen = isInspectorShown
         return InspectorToggle(isShown: isOpen, isOpen: isOpen) { [self] in send(.infoDismissed) }
     }
 }

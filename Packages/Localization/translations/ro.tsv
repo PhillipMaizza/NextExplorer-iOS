@@ -2,6 +2,7 @@
 common.cancel	Anulează
 common.save	Salvează
 common.edit	Editează
+common.create	Creează
 common.retry	Reîncearcă
 common.delete	Șterge
 common.remove	Elimină
@@ -851,7 +852,6 @@ fileInfo.restoreMessage	Fișierul revine la starea din %@. Conținutul actual es
 fileInfo.restoreConfirm	Restaurează
 fileInfo.sectionSharing	Partajare
 fileInfo.notShared	Niciun link de partajare
-fileInfo.createLink	Creează link
 fileInfo.newLink	Link nou
 fileInfo.versionCurrent	Curentă
 fileInfo.quickFavorite	Favorit

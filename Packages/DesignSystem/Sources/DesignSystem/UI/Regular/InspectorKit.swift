@@ -239,16 +239,54 @@ private struct QuickActionsLayout<Content: View>: View {
 
     var body: some View {
         #if os(iOS)
-            LazyVGrid(
-                columns: Array(repeating: GridItem(.flexible(), spacing: .space8), count: 2),
-                spacing: .space8,
-                content: content
-            )
+            QuickActionsGrid { content() }
         #else
             HStack(spacing: .space8, content: content)
         #endif
     }
 }
+
+#if os(iOS)
+    private struct QuickActionsGrid: Layout {
+        func rows(_ count: Int) -> [Range<Int>] {
+            stride(from: 0, to: count, by: 2).map { $0 ..< min($0 + 2, count) }
+        }
+
+        func tileWidth(_ row: Range<Int>, in total: CGFloat) -> CGFloat {
+            (total - CGFloat(row.count - 1) * .space8) / CGFloat(row.count)
+        }
+
+        func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache _: inout ()) -> CGSize {
+            let total = proposal.width ?? .zero
+            let heights = rows(subviews.count).map { row in
+                row
+                    .map {
+                        subviews[$0].sizeThatFits(ProposedViewSize(width: tileWidth(row, in: total), height: nil))
+                            .height
+                    }
+                    .max() ?? .zero
+            }
+            return CGSize(width: total, height: heights.reduce(.zero, +) + CGFloat(max(heights.count - 1, 0)) * .space8)
+        }
+
+        func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) {
+            var y = bounds.minY
+            for row in rows(subviews.count) {
+                let width = tileWidth(row, in: bounds.width)
+                let height = row.map {
+                    subviews[$0].sizeThatFits(ProposedViewSize(width: width, height: nil)).height
+                }.max() ?? .zero
+                for (column, index) in row.enumerated() {
+                    subviews[index].place(
+                        at: CGPoint(x: bounds.minX + CGFloat(column) * (width + .space8), y: y),
+                        proposal: ProposedViewSize(width: width, height: height)
+                    )
+                }
+                y += height + .space8
+            }
+        }
+    }
+#endif
 
 public extension InspectorQuickActions where More == EmptyView {
     init(actions: [InspectorQuickAction]) {

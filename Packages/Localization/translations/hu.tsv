@@ -2,6 +2,7 @@
 common.cancel	Mégse
 common.save	Mentés
 common.edit	Szerkesztés
+common.create	Létrehozás
 common.retry	Próbálja újra
 common.delete	Törlés
 common.remove	Eltávolítás
@@ -1084,7 +1085,6 @@ fileInfo.restoreMessage	A fájl visszaáll arra az állapotra, amilyen ekkor vol
 fileInfo.restoreConfirm	Visszaállítás
 fileInfo.sectionSharing	Megosztás
 fileInfo.notShared	Nincsenek megosztási hivatkozások
-fileInfo.createLink	Hivatkozás létrehozása
 fileInfo.newLink	Új hivatkozás
 fileInfo.versionCurrent	Jelenlegi
 fileInfo.quickFavorite	Kedvenc
