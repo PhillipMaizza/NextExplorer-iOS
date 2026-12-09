@@ -79,7 +79,9 @@ struct FavoritesView: FileListModeView {
     var body: some View {
         NavigationStack(path: $store.scope(state: \.path, action: \.path)) {
             rootContent
+            #if os(macOS)
                 .modifier(FavoritesInspector(store: store))
+            #endif
                 .paneContentInset()
         } destination: { store in
             BrowseContentView(store: store)
@@ -87,6 +89,7 @@ struct FavoritesView: FileListModeView {
         }
         .platformAccentTint()
         #if os(iOS)
+            .modifier(FavoritesInspector(store: store))
             .modifier(PadFolderInspector(screen: store.visibleFolder))
         #endif
             .instantPushOnMac(depth: store.path.count)
@@ -102,6 +105,10 @@ struct FavoritesView: FileListModeView {
                     isLoading: listPhase == .loading,
                     viewMode: viewMode,
                     table: { table },
+                    skeleton: { ColumnsTableSkeleton(
+                        columns: SkeletonColumn.favorites,
+                        items: SkeletonColumn.folderItems
+                    ) },
                     list: { listContent },
                     grid: { gridContent }
                 )

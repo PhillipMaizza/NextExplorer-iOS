@@ -112,6 +112,7 @@ struct TrashTableView: View {
             phase: store.phase,
             isEmpty: store.items.isEmpty,
             searchMiss: store.searchMiss,
+            showsTableSkeleton: true,
             onRetry: { store.send(.retryTapped) }
         ) {
             emptyGuide

@@ -36,22 +36,19 @@ extension FileListModeView {
     }
 }
 
-struct FileListModeContent<Table: View, ListBody: View, Grid: View>: View {
+struct FileListModeContent<Table: View, Skeleton: View, ListBody: View, Grid: View>: View {
     let isTable: Bool
     let isLoading: Bool
     let viewMode: FileListViewMode
     @ViewBuilder let table: Table
+    @ViewBuilder let skeleton: Skeleton
     @ViewBuilder let list: ListBody
     @ViewBuilder let grid: Grid
 
     var body: some View {
         if isTable {
             if isLoading {
-                #if os(macOS)
-                    BrowseDelayedSkeleton { MacBrowseTableSkeleton() }
-                #else
-                    DSSpinner()
-                #endif
+                BrowseDelayedSkeleton { skeleton }
             } else {
                 table
                     .backgroundGradient()
@@ -71,6 +68,7 @@ struct FileListModeContent<Table: View, ListBody: View, Grid: View>: View {
         isLoading: false,
         viewMode: .list,
         table: { Text(verbatim: "Table") },
+        skeleton: { Text(verbatim: "Skeleton") },
         list: { Text(verbatim: "List") },
         grid: { Text(verbatim: "Grid") }
     )

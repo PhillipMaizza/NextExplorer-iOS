@@ -9,6 +9,7 @@ struct TrashPhaseContent<Empty: View, Loaded: View>: View {
     let phase: DataPhase
     let isEmpty: Bool
     var searchMiss: String?
+    var showsTableSkeleton = false
     let onRetry: () -> Void
     @ViewBuilder let empty: () -> Empty
     @ViewBuilder let loaded: () -> Loaded
@@ -17,8 +18,12 @@ struct TrashPhaseContent<Empty: View, Loaded: View>: View {
         if isEmpty {
             switch phase {
             case .idle, .loading:
-                DSSpinner()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                if showsTableSkeleton {
+                    BrowseDelayedSkeleton { ColumnsTableSkeleton(columns: SkeletonColumn.trash) }
+                } else {
+                    DSSpinner()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
             case let .failed(message, reason):
                 ListingFailedGuide(message: message, reason: reason, onRetry: onRetry)
             case .loaded:

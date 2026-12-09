@@ -74,6 +74,7 @@ struct OfflineTabView: FileListModeView {
                     isLoading: listPhase == .loading,
                     viewMode: viewMode,
                     table: { table },
+                    skeleton: { ColumnsTableSkeleton(columns: SkeletonColumn.offline) },
                     list: { listContent },
                     grid: { gridContent }
                 )

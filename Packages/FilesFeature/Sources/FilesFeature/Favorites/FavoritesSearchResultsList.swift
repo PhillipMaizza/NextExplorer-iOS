@@ -14,6 +14,9 @@ struct FavoritesSearchResultsList: View {
     @Binding var pullOffset: CGFloat
     /// The screen's preview zoom, so an opened hit grows from its row.
     var zoom: PreviewZoomContext?
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
 
     var body: some View {
         content
@@ -26,7 +29,7 @@ struct FavoritesSearchResultsList: View {
     private var content: some View {
         #if os(macOS)
             if phase == .loading {
-                BrowseDelayedSkeleton { MacBrowseTableSkeleton(showsHeaders: false) }
+                BrowseDelayedSkeleton { ColumnsTableSkeleton(columns: SkeletonColumn.search) }
             } else {
                 VStack(spacing: 0) {
                     MacSearchScopeBar(
@@ -53,7 +56,15 @@ struct FavoritesSearchResultsList: View {
                 .backgroundGradient()
             }
         #elseif os(iOS)
-            list
+            if isRegularLayout {
+                if phase == .loading {
+                    BrowseDelayedSkeleton { ColumnsTableSkeleton(columns: SkeletonColumn.search) }
+                } else {
+                    FavoritesSearchPadTable(store: store)
+                }
+            } else {
+                list
+            }
         #endif
     }
 
@@ -61,7 +72,7 @@ struct FavoritesSearchResultsList: View {
         let sections = store.searchResultSections
         return DSGroupedList {
             if phase == .loading {
-                SkeletonFileRows(entries: FavoritesSkeleton.entries)
+                SkeletonFileRows(entries: FavoritesSkeleton.searchEntries)
             } else if sections.isSplit {
                 Section {
                     rows(sections.onDevice)
@@ -112,6 +123,11 @@ struct FavoritesSearchResultsList: View {
 }
 
 enum FavoritesSkeleton {
+    static let searchEntries = [6, 12, 4, 9, 15, 7, 11, 5, 13, 8].map { SkeletonEntry(
+        name: SkeletonEntry.text($0),
+        subtitle: SkeletonEntry.text(18)
+    ) }
+
     static let entries = [6, 12, 4, 9, 15, 7, 11, 5, 13, 8].map { SkeletonEntry(
         name: SkeletonEntry.text($0),
         isDirectory: true
@@ -119,7 +135,7 @@ enum FavoritesSkeleton {
 }
 
 @MainActor
-private func previewStore(
+func previewStore(
     results: [SearchResultItem]?,
     phase: DataPhase,
     onDeviceIDs: Set<String> = []

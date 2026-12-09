@@ -17,6 +17,8 @@ enum BrowseTableMetrics {
     static let dateColumnWidth: CGFloat = 160
     static let sizeColumnWidth: CGFloat = 90
     static let kindColumnWidth: CGFloat = 90
+    static let searchNameColumnMinWidth: CGFloat = 260
+    static let searchLocationColumnMinWidth: CGFloat = 160
 }
 
 struct BrowseTableColumns: Equatable {

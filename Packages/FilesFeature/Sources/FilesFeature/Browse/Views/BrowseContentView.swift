@@ -143,10 +143,10 @@ struct BrowseContentView: View {
 
     @ViewBuilder
     var loadingSkeleton: some View {
-        if viewMode == .table {
-            #if os(macOS)
-                MacBrowseTableSkeleton(showsHeaders: !store.isSearching)
-            #endif
+        if viewMode == .table, store.isSearching {
+            ColumnsTableSkeleton(columns: SkeletonColumn.search)
+        } else if viewMode == .table {
+            ColumnsTableSkeleton(columns: SkeletonColumn.browse)
         } else {
             BrowseSkeletonView(isGridView: viewMode == .grid)
         }

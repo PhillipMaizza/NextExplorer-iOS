@@ -5,11 +5,6 @@
     import Localization
     import SwiftUI
 
-    private enum Metrics {
-        static let nameMinWidth: CGFloat = 260
-        static let locationMinWidth: CGFloat = 160
-    }
-
     struct BrowseSearchPadTable: View {
         let store: StoreOf<BrowseFeature>
 
@@ -34,12 +29,12 @@
                     RegularTableColumn(
                         id: Column.name,
                         title: L10n.Sort.name,
-                        width: .flexible(min: Metrics.nameMinWidth)
+                        width: .flexible(min: BrowseTableMetrics.searchNameColumnMinWidth)
                     ),
                     RegularTableColumn(
                         id: Column.location,
                         title: L10n.FileInfo.rowLocation,
-                        width: .flexible(min: Metrics.locationMinWidth)
+                        width: .flexible(min: BrowseTableMetrics.searchLocationColumnMinWidth)
                     ),
                 ],
                 inspectedID: store.inspectedSearchResult?.id,
