@@ -12,6 +12,7 @@ public enum IconKit {
     public static let close = Image(systemName: "xmark")
     public static let closeCircle = Image(systemName: "xmark.circle.fill")
     public static let sidebarToggle = Image(systemName: "sidebar.left")
+    public static let inspectorToggle = Image(systemName: "sidebar.right")
     // `.backward`, not `.left`: the semantic variant auto mirrors under a right to left layout
     // (Arabic), so a back control points the correct way. `.left` is absolute and never flips.
     public static let back = Image(systemName: "chevron.backward")

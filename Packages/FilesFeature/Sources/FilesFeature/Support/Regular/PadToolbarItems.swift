@@ -82,14 +82,9 @@
             if toggle.isShown {
                 PadToolbarSpacer()
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(action: toggle.onToggle) {
-                        Label {
-                            Text(toggle.isOpen ? L10n.Menu.hideInspector : L10n.Browse.actionGetInfo)
-                        } icon: {
-                            IconKit.regularToolbarInspector
-                        }
-                    }
-                    .tint(toggle.isOpen ? Color.accent : Color.regularChromeText)
+                    Button(action: toggle.onToggle) { IconKit.inspectorToggle }
+                        .accessibilityLabel(toggle.isOpen ? L10n.Menu.hideInspector : L10n.Browse.actionGetInfo)
+                        .tint(toggle.isOpen ? Color.accent : Color.regularChromeText)
                 }
             }
         }
