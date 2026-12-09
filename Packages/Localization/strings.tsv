@@ -274,6 +274,8 @@ uploads.completeMany	%lld files uploaded
 uploads.failedGeneric	Couldn't upload this file.
 uploads.clear	Clear
 uploads.emptyList	No uploads yet.
+uploads.emptyTitle	No uploads yet
+uploads.emptyHint	Files you upload show up here with live progress.
 uploads.cancelAll	Cancel all uploads
 
 # ---- shared ----
@@ -1245,6 +1247,8 @@ browse.today	Today
 browse.yesterday	Yesterday
 downloadQueue.navigationTitle	Download Queue
 downloadQueue.emptyList	No downloads in progress.
+downloadQueue.emptyTitle	No downloads yet
+downloadQueue.emptyHint	Files you download show up here with live progress.
 downloadQueue.statusSaved	Saved
 downloadQueue.cancelAll	Cancel all downloads
 downloadQueue.barFailedOne	1 download failed

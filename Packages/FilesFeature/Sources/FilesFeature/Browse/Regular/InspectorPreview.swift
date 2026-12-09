@@ -135,9 +135,9 @@ struct InspectorPreview: View {
         )
         return page()
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.macCard)
+            .background(Color.regularCard)
             .clipShape(shape)
-            .shadow(color: .macCardShadow, radius: Metrics.paperShadowRadius, y: Metrics.paperShadowOffset)
+            .shadow(color: .regularCardShadow, radius: Metrics.paperShadowRadius, y: Metrics.paperShadowOffset)
             .padding(.top, Metrics.paperTopInset)
             .padding(.horizontal, Metrics.paperSideInset)
     }
@@ -161,10 +161,10 @@ private enum PreviewFixture {
             width: InspectorMetrics.width - 2 * InspectorMetrics.padding,
             height: InspectorMetrics.pictureHeight
         )
-        .background(Color.macRow)
+        .background(Color.regularRow)
         .clipShape(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous))
         .padding(InspectorMetrics.padding)
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 }
 

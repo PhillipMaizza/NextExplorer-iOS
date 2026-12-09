@@ -37,7 +37,7 @@
                         directionTitle: { $0.title },
                         onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
                         onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) },
-                        icon: IconKit.macToolbarSort
+                        icon: IconKit.regularToolbarSort
                     )
                 )
             ) { selectionBar })

@@ -46,7 +46,7 @@
             }
             .padding(.space24)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.macCard.ignoresSafeArea())
+            .background(Color.regularCard.ignoresSafeArea())
         }
     }
 

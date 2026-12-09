@@ -132,7 +132,7 @@ enum RegularTableMetrics {
             }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
-            .tint(Color.macChromeText)
+            .tint(Color.regularChromeText)
             .environment(\.defaultMinListRowHeight, .zero)
             .safeAreaInset(edge: .top, spacing: .zero) {
                 if hasRows {
@@ -170,7 +170,7 @@ enum RegularTableMetrics {
                 .swipeActions(edge: .trailing) { swipeActions(item) }
                 .listRowInsets(EdgeInsets())
                 .listRowBackground(Color.clear)
-                .listRowSeparatorTint(Color.macLine)
+                .listRowSeparatorTint(Color.regularLine)
                 .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] + Metrics.rowInset }
                 .alignmentGuide(.listRowSeparatorTrailing) { $0[.trailing] - Metrics.rowInset }
             }
@@ -189,11 +189,11 @@ enum RegularTableMetrics {
             .frame(height: Metrics.headerHeight)
             .overlay(alignment: .bottom) {
                 Rectangle()
-                    .fill(Color.macLine)
+                    .fill(Color.regularLine)
                     .frame(height: .borderWidthHairline)
                     .padding(.horizontal, Metrics.rowInset)
             }
-            .background(Color.macCard)
+            .background(Color.regularCard)
         }
 
         private var headerColumns: some View {
@@ -203,7 +203,7 @@ enum RegularTableMetrics {
                         .overlay(alignment: .leading) {
                             if index > 0 {
                                 Rectangle()
-                                    .fill(Color.macLine)
+                                    .fill(Color.regularLine)
                                     .frame(width: .borderWidthHairline, height: Metrics.dividerHeight)
                                     .padding(.leading, -Metrics.columnSpacing / 2)
                                     .accessibilityHidden(true)
@@ -220,13 +220,13 @@ enum RegularTableMetrics {
             let label = HStack(spacing: .space4) {
                 Text(column.title)
                     .type(.body2(isSorted ? .semibold : .regular))
-                    .foregroundStyle(Color.macChromeText)
+                    .foregroundStyle(Color.regularChromeText)
                     .lineLimit(1)
                 Spacer(minLength: .zero)
                 if let icon = indicator.icon {
                     icon
                         .iconFrame(Metrics.sortGlyph)
-                        .foregroundStyle(Color.macChromeSecondary)
+                        .foregroundStyle(Color.regularChromeSecondary)
                         .accessibilityHidden(true)
                 }
             }
@@ -248,15 +248,15 @@ enum RegularTableMetrics {
 
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
-                .foregroundStyle(Color.macChromeText)
+                .foregroundStyle(Color.regularChromeText)
                 .background(Metrics.rowShape.fill(fill(isPressed: configuration.isPressed)))
         }
 
         private func fill(isPressed: Bool) -> Color {
             if isInspected {
-                return .macSelection
+                return .regularSelection
             }
-            return isPressed ? .macRow : .clear
+            return isPressed ? .regularRow : .clear
         }
     }
 
@@ -292,8 +292,8 @@ enum RegularTableMetrics {
         ) { column, row in
             switch column {
             case .name: Text(verbatim: row.name)
-            case .place: Text(verbatim: row.place).foregroundStyle(Color.macChromeSecondary)
-            case .size: Text(verbatim: row.size).foregroundStyle(Color.macChromeSecondary)
+            case .place: Text(verbatim: row.place).foregroundStyle(Color.regularChromeSecondary)
+            case .size: Text(verbatim: row.size).foregroundStyle(Color.regularChromeSecondary)
             }
         } menu: { _ in
             Button(action: {}) { Text(verbatim: "Restore") }
@@ -301,7 +301,7 @@ enum RegularTableMetrics {
             Button(action: {}) { Text(verbatim: "Restore") }
         }
         .frame(width: 700, height: 300)
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 
     #Preview("Table") {

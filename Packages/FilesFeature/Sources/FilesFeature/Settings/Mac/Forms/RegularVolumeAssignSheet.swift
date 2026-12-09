@@ -57,7 +57,7 @@ struct RegularVolumeAssignSheet: View {
                 if isEditing {
                     Text(sheet?.selectedPath ?? "")
                         .monospaced()
-                        .foregroundStyle(Color.macChromeSecondary)
+                        .foregroundStyle(Color.regularChromeSecondary)
                         .textSelection(.enabled)
                 } else {
                     browser(selectedPath: sheet?.selectedPath ?? "")
@@ -73,7 +73,7 @@ struct RegularVolumeAssignSheet: View {
     private var browserHeader: some View {
         HStack(spacing: .space8) {
             Button { browsePath = listing?.parent } label: {
-                IconKit.back.foregroundStyle(Color.macChromeSecondary)
+                IconKit.back.foregroundStyle(Color.regularChromeSecondary)
             }
             .buttonStyle(.plain)
             .disabled(listing?.parent == nil)
@@ -84,7 +84,7 @@ struct RegularVolumeAssignSheet: View {
                 .truncationMode(.head)
             Spacer(minLength: .zero)
         }
-        .macListRow(isSelected: false)
+        .regularListRow(isSelected: false)
     }
 
     private var browserFooter: some View {
@@ -92,11 +92,11 @@ struct RegularVolumeAssignSheet: View {
             Spacer(minLength: .zero)
             if let current = listing?.current {
                 Button(L10n.UserDetail.directoryPickerUseThis) { store.send(.volumePathSelected(current)) }
-                    .buttonStyle(.macDS(.secondary, size: .small))
+                    .buttonStyle(.regularDS(.secondary, size: .small))
             }
         }
         .padding(.vertical, .space8)
-        .macListRow(isSelected: false)
+        .regularListRow(isSelected: false)
     }
 
     private func browser(selectedPath: String) -> some View {
@@ -115,8 +115,8 @@ struct RegularVolumeAssignSheet: View {
                             actionTitle: L10n.Common.retry,
                             action: { browseAttempt += 1 }
                         )
-                        .macListRow(isSelected: false)
-                        .macDialogReveal()
+                        .regularListRow(isSelected: false)
+                        .regularDialogReveal()
                     }
                 }
                 .animation(DSMotion.stateFade, value: listing?.current)
@@ -126,13 +126,13 @@ struct RegularVolumeAssignSheet: View {
             .overlay {
                 if browsePhase == .loading, listing == nil {
                     RegularSpinner()
-                        .macDialogReveal()
+                        .regularDialogReveal()
                 }
             }
             Hairline()
             browserFooter
         }
-        .macListBox()
+        .regularListBox()
     }
 
     private func directoryRow(_ directory: AdminDirectory, isSelected: Bool) -> some View {
@@ -142,11 +142,11 @@ struct RegularVolumeAssignSheet: View {
             Spacer(minLength: .zero)
             IconKit.chevronRight
                 .imageScale(.small)
-                .foregroundStyle(Color.macChromeSecondary)
+                .foregroundStyle(Color.regularChromeSecondary)
         }
-        .foregroundStyle(Color.macChromeText)
-        .macListRow(isSelected: isSelected)
-        .macSelectable(
+        .foregroundStyle(Color.regularChromeText)
+        .regularListRow(isSelected: isSelected)
+        .regularSelectable(
             isSelected: isSelected,
             onSelect: { store.send(.volumePathSelected(directory.path)) },
             open: (L10n.UserDetail.directoryPickerOpen(directory.name), { browsePath = directory.path })

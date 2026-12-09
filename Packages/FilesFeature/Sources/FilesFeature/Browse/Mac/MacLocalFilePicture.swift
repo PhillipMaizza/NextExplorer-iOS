@@ -54,6 +54,6 @@
             )
         )
         .frame(width: InspectorMetrics.width, height: InspectorMetrics.pictureHeight)
-        .background(Color.macRow)
+        .background(Color.regularRow)
     }
 #endif

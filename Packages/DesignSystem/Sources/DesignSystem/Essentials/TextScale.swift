@@ -58,28 +58,28 @@ public enum ControlHeight: CaseIterable, Sendable {
 }
 
 public extension EnvironmentValues {
-    @Entry var macTextScale: CGFloat = 1
+    @Entry var regularTextScale: CGFloat = 1
 }
 
 public extension View {
-    func macTextScale(_ scale: CGFloat) -> some View {
-        environment(\.macTextScale, TextScale.clamped(scale))
+    func regularTextScale(_ scale: CGFloat) -> some View {
+        environment(\.regularTextScale, TextScale.clamped(scale))
             .controlSize(TextScale.controlSize(scale))
     }
 
-    func macMinHeight(_ height: ControlHeight) -> some View {
+    func regularMinHeight(_ height: ControlHeight) -> some View {
         modifier(ScaledFrame(base: height.points, shape: .minHeight))
     }
 
-    func macMinHeight(points: CGFloat) -> some View {
+    func regularMinHeight(points: CGFloat) -> some View {
         modifier(ScaledFrame(base: points, shape: .minHeight))
     }
 
-    func macHeight(points: CGFloat) -> some View {
+    func regularHeight(points: CGFloat) -> some View {
         modifier(ScaledFrame(base: points, shape: .height))
     }
 
-    func macSquare(_ side: CGFloat) -> some View {
+    func regularSquare(_ side: CGFloat) -> some View {
         modifier(ScaledFrame(base: side, shape: .square))
     }
 }
@@ -93,7 +93,7 @@ private struct ScaledFrame: ViewModifier {
 
     let base: CGFloat
     let shape: Shape
-    @Environment(\.macTextScale) private var scale
+    @Environment(\.regularTextScale) private var scale
 
     func body(content: Content) -> some View {
         let side = base * TextScale.clamped(scale)

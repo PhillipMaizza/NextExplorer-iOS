@@ -20,7 +20,7 @@ struct RegularSettingsHeaderTools: View {
                         .accessibilityHidden(true)
                 }
             }
-            .buttonStyle(.macDS(.secondary))
+            .buttonStyle(.regularDS(.secondary))
             .fixedSize()
             .disabled(store.isSigningOut)
         case .apiTokens:
@@ -51,7 +51,7 @@ struct RegularSettingsHeaderTools: View {
             {
                 HStack(spacing: .space8) {
                     Button(L10n.AccessRules.addRule) { rules.send(.addRuleTapped, animation: DSMotion.listDiff) }
-                        .buttonStyle(.macDS(.secondary))
+                        .buttonStyle(.regularDS(.secondary))
                         .disabled(rules.isSaving)
                     RegularPaneSaveButton(
                         title: L10n.AccessRules.saveButton,
@@ -110,7 +110,7 @@ struct RegularSettingsHeaderTools: View {
                     Label { Text(L10n.UserManagement.createUser) } icon: { IconKit.plus }
                         .labelStyle(.titleAndIcon)
                 }
-                .buttonStyle(.macDS(.primary))
+                .buttonStyle(.regularDS(.primary))
             }
         case .trash:
             if let trash = store.scope(state: \.trashSettings, action: \.trashSettings.presented),
@@ -130,7 +130,7 @@ struct RegularSettingsHeaderTools: View {
     ) -> some View {
         HStack(spacing: .space8) {
             Button(discardTitle) { store.send(.discardTapped) }
-                .buttonStyle(.macDS(.secondary))
+                .buttonStyle(.regularDS(.secondary))
                 .disabled(!store.isDirty || store.isSaving)
             RegularPaneSaveButton(
                 title: saveTitle,
@@ -148,5 +148,5 @@ struct RegularSettingsHeaderTools: View {
         RegularSettingsHeaderTools(store: store, category: .appearance)
     }
     .padding()
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

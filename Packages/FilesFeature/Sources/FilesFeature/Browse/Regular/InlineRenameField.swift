@@ -88,12 +88,12 @@ struct InlineRenameField: View {
         case .tableCell:
             field
                 .padding(.horizontal, .space8)
-                .macFieldChrome(isFocused: isFocused, size: .compact)
+                .regularFieldChrome(isFocused: isFocused, size: .compact)
         case .inspectorTitle:
             field
                 .type(.headline4)
                 .padding(.horizontal, .space4)
-                .macFieldChrome(isFocused: isFocused, size: .flexible)
+                .regularFieldChrome(isFocused: isFocused, size: .flexible)
                 .padding(.horizontal, -.space4)
         }
     }

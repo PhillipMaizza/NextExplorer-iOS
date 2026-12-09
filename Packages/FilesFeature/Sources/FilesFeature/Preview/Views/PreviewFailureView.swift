@@ -79,11 +79,11 @@ extension EnvironmentValues {
                     HStack(spacing: .space8) {
                         if let onRetry {
                             Button(L10n.Common.retry, action: onRetry)
-                                .buttonStyle(.macDS(.primary))
+                                .buttonStyle(.regularDS(.primary))
                         }
                         if let onDownload {
                             Button(L10n.Browse.actionDownload, action: onDownload)
-                                .buttonStyle(.macDS(.outline))
+                                .buttonStyle(.regularDS(.outline))
                         }
                     }
                     .padding(.top, .space8)

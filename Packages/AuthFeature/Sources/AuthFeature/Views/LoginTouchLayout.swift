@@ -21,7 +21,7 @@
                     }
                 }
             }
-            .background(Color.macChrome.ignoresSafeArea())
+            .background(Color.regularChrome.ignoresSafeArea())
             .tracksLoginWidth($width)
         }
 
@@ -37,7 +37,7 @@
                         }
                 }
             }
-            .environment(\.macInsetFill, .macSegment)
+            .environment(\.regularInsetFill, .regularSegment)
             .environment(\.loginPageGlow, onClose == nil ? .accent : .none)
         }
 
@@ -60,7 +60,7 @@
             store: Store(initialState: LoginFormFeature.State()) { LoginFormFeature() },
             onClose: nil
         ) {
-            Color.macCard
+            Color.regularCard
         }
     }
 
@@ -69,7 +69,7 @@
             store: Store(initialState: LoginFormFeature.State()) { LoginFormFeature() },
             onClose: {}
         ) {
-            Color.macCard
+            Color.regularCard
         }
     }
 #endif

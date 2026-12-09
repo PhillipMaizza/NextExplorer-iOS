@@ -53,17 +53,17 @@ struct ShareEditPopover<Content: View>: View {
             HStack(spacing: .space8) {
                 Spacer()
                 Button(L10n.Common.cancel, action: onCancel)
-                    .buttonStyle(.macDS(.secondary, size: Metrics.buttonSize))
+                    .buttonStyle(.regularDS(.secondary, size: Metrics.buttonSize))
                     .keyboardShortcut(.cancelAction)
                 Button(L10n.Common.save, action: onSave)
-                    .buttonStyle(.macDS(.primary, size: Metrics.buttonSize))
+                    .buttonStyle(.regularDS(.primary, size: Metrics.buttonSize))
                     .keyboardShortcut(.defaultAction)
                     .disabled(!(isSaveEnabled ?? store.isSaveEnabled))
             }
         }
         .padding(.space16)
         .frame(width: Metrics.width)
-        .presentationBackground(Color.macCard)
+        .presentationBackground(Color.regularCard)
         .disabled(store.isSaving)
         .task { store.send(.task) }
     }
@@ -94,11 +94,11 @@ struct ShareExpiryPopover: View {
                     .type(.body2(.bold))
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .toggleStyle(.macSwitch)
+            .toggleStyle(.regularSwitch)
             HStack(spacing: .space8) {
                 ForEach(ExpiryShortcut.allCases, id: \.self) { shortcut in
                     Button(shortcut.title) { store.send(.expiryDaysTapped(shortcut.rawValue)) }
-                        .buttonStyle(.macDS(.secondary, size: Metrics.buttonSize))
+                        .buttonStyle(.regularDS(.secondary, size: Metrics.buttonSize))
                 }
             }
             MonthCalendar(selection: $store.expiresAt.sending(\.expiresAtChanged), minimum: earliestDay)
@@ -155,7 +155,7 @@ struct SharePasswordPopover: View {
                     .type(.body2(.bold))
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .toggleStyle(.macSwitch)
+            .toggleStyle(.regularSwitch)
             if store.isPasswordEnabled {
                 DSSecureField(
                     L10n.Common.password,

@@ -125,7 +125,7 @@ struct NextExplorerApp: App {
                 .commands { NextExplorerCommands(store: Self.store) }
             Window(L10n.Menu.about, id: RegularAboutView.windowID) {
                 RegularAboutView(onTip: { Self.openTipJar() })
-                    .containerBackground(Color.macCard, for: .window)
+                    .containerBackground(Color.regularCard, for: .window)
                     .followsAppLanguage()
                     .appAppearance(appearanceMode)
             }
@@ -159,7 +159,7 @@ struct NextExplorerApp: App {
             // A Mac window always gets the regular width sidebar layout, never the phone tab bar.
             .environment(\.horizontalSizeClass, .regular)
             .frame(minWidth: MacWindow.minWidth, minHeight: MacWindow.minHeight)
-            .macFrostedWindow()
+            .regularFrostedWindow()
             .handlesExternalEvents(preferring: MacWindow.externalEvents, allowing: MacWindow.externalEvents)
         #endif
         #if DEBUG

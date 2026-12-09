@@ -38,7 +38,7 @@ public struct FormSheetFields<Content: View>: View {
             VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
                 content()
             }
-            .toggleStyle(.macSwitch)
+            .toggleStyle(.regularSwitch)
             .environment(\.formSheetLayout, .stacked)
             .environment(\.fieldSize, FieldSize.stackedDialog)
         }

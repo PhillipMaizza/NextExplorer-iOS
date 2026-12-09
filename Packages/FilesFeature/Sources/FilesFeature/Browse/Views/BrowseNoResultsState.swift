@@ -109,8 +109,8 @@ private enum Constants {
         })
         .environment(\.isRegularLayout, true)
         .frame(width: 1000, height: 700)
-        .background(Color.macCard)
-        .macPalette()
+        .background(Color.regularCard)
+        .regularPalette()
     }
 
     #Preview("iPad, portrait, dark, anywhere") {
@@ -121,8 +121,8 @@ private enum Constants {
         BrowseNoResultsState(store: Store(initialState: state) { BrowseFeature() })
             .environment(\.isRegularLayout, true)
             .frame(width: 760, height: 1000)
-            .background(Color.macCard)
-            .macPalette()
+            .background(Color.regularCard)
+            .regularPalette()
             .preferredColorScheme(.dark)
     }
 #endif

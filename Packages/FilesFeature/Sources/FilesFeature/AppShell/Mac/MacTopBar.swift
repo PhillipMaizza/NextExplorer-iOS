@@ -52,12 +52,12 @@
         var body: some View {
             HStack(spacing: ToolbarMetrics.gap) {
                 HStack(spacing: ToolbarMetrics.gap) {
-                    button(IconKit.macToolbarSidebar, label: L10n.Menu.toggleSidebar, action: toggleSidebar)
-                    button(IconKit.macToolbarBack, label: L10n.Common.back) { store.send(.backRequested) }
+                    button(IconKit.regularToolbarSidebar, label: L10n.Menu.toggleSidebar, action: toggleSidebar)
+                    button(IconKit.regularToolbarBack, label: L10n.Common.back) { store.send(.backRequested) }
                         .disabled(!store.canGoBack)
-                    button(IconKit.macToolbarForward, label: L10n.Menu.forward) { store.send(.forwardRequested) }
+                    button(IconKit.regularToolbarForward, label: L10n.Menu.forward) { store.send(.forwardRequested) }
                         .disabled(!store.canGoForward)
-                    button(IconKit.macToolbarUp, label: L10n.Menu.enclosingFolder) {
+                    button(IconKit.regularToolbarUp, label: L10n.Menu.enclosingFolder) {
                         store.send(.enclosingFolderRequested)
                     }
                     .disabled(!store.canGoUp)
@@ -137,6 +137,6 @@
             actions: MacWindowActions(upload: nil, refresh: nil, isShared: false, openInspector: nil)
         )
         .frame(width: 1400, height: 52)
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
     }
 #endif

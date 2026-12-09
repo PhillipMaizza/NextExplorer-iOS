@@ -5,16 +5,16 @@ private enum LargeFieldConstants {
 }
 
 public extension View {
-    func macLargeField(isFocused: Bool, isInvalid: Bool = false) -> some View {
+    func regularLargeField(isFocused: Bool, isInvalid: Bool = false) -> some View {
         textFieldStyle(.plain)
             .type(.body1(.regular))
             .padding(.horizontal, .space16)
         #if os(macOS)
-            .macMinHeight(.xxLarge)
+            .regularMinHeight(.xxLarge)
         #else
             .frame(minHeight: .size48)
         #endif
-            .background(LargeFieldConstants.shape.fill(Color.macField))
+            .background(LargeFieldConstants.shape.fill(Color.regularField))
             .overlay(
                 LargeFieldConstants.shape.strokeBorder(
                     macLargeFieldBorder(isFocused: isFocused, isInvalid: isInvalid),
@@ -31,5 +31,5 @@ private func macLargeFieldBorder(isFocused: Bool, isInvalid: Bool) -> Color {
     if isInvalid {
         return .negative
     }
-    return isFocused ? .accentText : .macLine
+    return isFocused ? .accentText : .regularLine
 }

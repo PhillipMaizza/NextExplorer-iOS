@@ -33,7 +33,7 @@ struct FileActionsMenu: View {
                 MenuAction(L10n.Browse.open, MenuIcon.open(isDirectory: item.isDirectory).image) {
                     store.send(.rowTapped(item))
                 }
-                .macMenuShortcut("o")
+                .regularMenuShortcut("o")
                 previewAction
                 if !item.isDirectory, actions.canExport {
                     MacOpenWithMenuItems(item: item, serverURL: store.serverURL, onFailure: onOpenWithFailed)
@@ -64,7 +64,7 @@ struct FileActionsMenu: View {
                 RemovableMenuButton(title: L10n.Browse.actionDelete, icon: MenuIcon.delete.image, isRemoval: true) {
                     store.send(.deleteTapped(item))
                 }
-                .macMenuShortcut(.delete)
+                .regularMenuShortcut(.delete)
             }
         }
     }
@@ -87,7 +87,7 @@ struct FileActionsMenu: View {
             MenuAction(L10n.Browse.actionGetInfo, MenuIcon.getInfo.image) {
                 store.send(.infoTapped(item))
             }
-            .macMenuShortcut("i")
+            .regularMenuShortcut("i")
             #if os(macOS)
                 MacVersionsMenu(store: store, item: item)
                     .tint(.primaryDS)
@@ -131,21 +131,21 @@ struct FileActionsMenu: View {
             MenuAction(L10n.Browse.actionCopy, MenuIcon.copy.image) {
                 store.send(.copyTapped(item), animation: DSMotion.listDiff)
             }
-            .macMenuShortcut("c")
+            .regularMenuShortcut("c")
             #if os(macOS)
                 if actions.canDuplicate {
                     MenuAction(L10n.Browse.actionDuplicate, MenuIcon.duplicate.image) {
                         store.send(.tableSelectionChanged([item.id]))
                         store.send(.duplicateSelectionTapped, animation: DSMotion.listDiff)
                     }
-                    .macMenuShortcut("d")
+                    .regularMenuShortcut("d")
                 }
                 if actions.canMove, isInListing {
                     MenuAction(L10n.Browse.actionCut, MenuIcon.cut.image) {
                         store.send(.tableSelectionChanged([item.id]))
                         store.send(.cutSelectionTapped, animation: DSMotion.listDiff)
                     }
-                    .macMenuShortcut("x")
+                    .regularMenuShortcut("x")
                 }
             #endif
             if actions.canMove {
@@ -299,9 +299,9 @@ private enum PreviewSample {
 }
 
 extension View {
-    func macMenuShortcut(_ key: KeyEquivalent, modifiers: EventModifiers = .command) -> some View {
+    func regularMenuShortcut(_ key: KeyEquivalent, modifiers: EventModifiers = .command) -> some View {
         #if os(macOS)
-            macMenuShortcut(KeyboardShortcut(key, modifiers: modifiers))
+            regularMenuShortcut(KeyboardShortcut(key, modifiers: modifiers))
         #elseif os(iOS)
             self
         #endif

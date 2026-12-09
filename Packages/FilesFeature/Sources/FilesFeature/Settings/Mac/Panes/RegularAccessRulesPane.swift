@@ -69,7 +69,7 @@ struct RegularAccessRulesPane: View {
                 text: L10n.EmptyGuide.accessRulesHidden(L10n.AccessRules.permissionHidden)
             )
             Button(L10n.AccessRules.addRule) { store.send(.addRuleTapped, animation: DSMotion.listDiff) }
-                .buttonStyle(.macDS(.primary))
+                .buttonStyle(.regularDS(.primary))
                 .padding(.top, .space4)
         }
     }
@@ -126,7 +126,7 @@ struct RegularAccessRulesPane: View {
                 get: { store.drafts[id: rule.id]?.isRecursive ?? false },
                 set: { store.send(.recursiveToggled(id: rule.id, $0)) }
             ))
-            .toggleStyle(.macCheckbox)
+            .toggleStyle(.regularCheckbox)
             .fixedSize()
             #if os(iOS)
                 Spacer(minLength: .zero)
@@ -134,7 +134,7 @@ struct RegularAccessRulesPane: View {
             Button(L10n.AccessRules.remove, role: .destructive) {
                 store.send(.removeRule(id: rule.id), animation: DSMotion.listDiff)
             }
-            .buttonStyle(.macDS(.secondary, size: .small))
+            .buttonStyle(.regularDS(.secondary, size: .small))
             .fixedSize()
         }
     }

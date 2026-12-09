@@ -25,7 +25,7 @@ public struct FormPage<Content: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .type(.body2(.regular))
-        .toggleStyle(.macSwitch)
+        .toggleStyle(.regularSwitch)
     }
 }
 
@@ -83,7 +83,7 @@ public struct FormGroup<Content: View>: View {
                 }
             }
             FormRows(content: content)
-                .background(Constants.groupShape.fill(Color.macRow))
+                .background(Constants.groupShape.fill(Color.regularRow))
                 .clipShape(Constants.groupShape)
         }
     }
@@ -102,7 +102,7 @@ public struct FormRows<Content: View>: View {
                 ForEach(Array(subviews.enumerated()), id: \.element.id) { index, subview in
                     if index > 0 {
                         Rectangle()
-                            .fill(Color.macLine)
+                            .fill(Color.regularLine)
                             .frame(height: .borderWidthHairline)
                     }
                     subview
@@ -163,7 +163,7 @@ public struct FormRow<Label: View, Control: View>: View {
         }
         .padding(.horizontal, .space16)
         .padding(.vertical, .space16)
-        .macMinHeight(.formRow)
+        .regularMinHeight(.formRow)
     }
 }
 
@@ -252,12 +252,12 @@ public struct ControlNote: View {
                 Toggle(SampleName.showHiddenFiles, isOn: .constant(true)).labelsHidden()
             }
             FormRow("Language") {
-                Text(verbatim: "System Default").foregroundStyle(Color.macChromeSecondary)
+                Text(verbatim: "System Default").foregroundStyle(Color.regularChromeSecondary)
             }
         }
         FormFootnote("Applies to every window.", "Changes take effect at once.")
     }
-    .background(Color.macCard)
+    .background(Color.regularCard)
     .previewCanvas(.settingsPane)
 }
 
@@ -274,5 +274,5 @@ public struct ControlNote: View {
     .formStyle(.columns)
     .padding()
     .previewCanvasWidth(.dialog)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

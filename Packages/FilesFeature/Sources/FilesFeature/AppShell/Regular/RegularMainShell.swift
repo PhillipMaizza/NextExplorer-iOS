@@ -75,8 +75,8 @@
                 .notificationPane()
                 .padding(.top, PaneBarMetrics.top)
             }
-            .macChromeBackground()
-            .macPalette()
+            .regularChromeBackground()
+            .regularPalette()
             .ignoresSafeArea(.keyboard, edges: .bottom)
             .modifier(TipJarPresentation(store: store.scope(state: \.settings, action: \.settings)))
             .animation(DSMotion.paneResize, value: isRail)

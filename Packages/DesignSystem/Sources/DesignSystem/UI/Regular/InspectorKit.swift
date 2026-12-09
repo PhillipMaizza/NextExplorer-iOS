@@ -29,7 +29,7 @@ public extension View {
         frame(width: InspectorMetrics.width)
             .frame(maxHeight: .infinity, alignment: .top)
             .background(
-                Color.macCard,
+                Color.regularCard,
                 in: RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
             )
             .padding(.leading, PaneInset.section + InspectorMetrics.gap)
@@ -52,7 +52,7 @@ public struct InspectorGroup<Content: View>: View {
                     rows[index]
                     if index < rows.count - 1 {
                         Rectangle()
-                            .fill(Color.macLine)
+                            .fill(Color.regularLine)
                             .frame(height: .borderWidthHairline)
                     }
                 }
@@ -60,7 +60,7 @@ public struct InspectorGroup<Content: View>: View {
         }
         .padding(.horizontal, .space16)
         .padding(.vertical, .space2)
-        .macGroupedRows()
+        .regularGroupedRows()
     }
 }
 
@@ -103,7 +103,7 @@ public struct InspectorRow: View {
                 .textSelection(.enabled)
         }
         .padding(.vertical, valueLineLimit > 1 ? .space8 : .zero)
-        .macMinHeight(points: InspectorMetrics.rowHeight)
+        .regularMinHeight(points: InspectorMetrics.rowHeight)
         .accessibilityElement(children: .combine)
     }
 }
@@ -187,7 +187,7 @@ public struct InspectorQuickActions<More: View>: View {
     }
 
     public var body: some View {
-        HStack(spacing: .space8) {
+        QuickActionsLayout {
             ForEach(actions, id: \.title) { action in
                 Button(action: action.action) {
                     tile(icon: action.icon, title: action.title, isOn: action.isOn)
@@ -220,7 +220,7 @@ public struct InspectorQuickActions<More: View>: View {
             icon
                 .resizable()
                 .scaledToFit()
-                .macSquare(.iconSmall)
+                .regularSquare(.iconSmall)
                 .foregroundStyle(isOn ? Color.accent : Color.primaryDS)
             Text(title)
                 .type(.body3(.semibold))
@@ -228,9 +228,25 @@ public struct InspectorQuickActions<More: View>: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity)
-        .macMinHeight(points: InspectorMetrics.tileHeight)
-        .macGroupedRows()
+        .regularMinHeight(points: InspectorMetrics.tileHeight)
+        .regularGroupedRows()
         .contentShape(Rectangle())
+    }
+}
+
+private struct QuickActionsLayout<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        #if os(iOS)
+            LazyVGrid(
+                columns: Array(repeating: GridItem(.flexible(), spacing: .space8), count: 2),
+                spacing: .space8,
+                content: content
+            )
+        #else
+            HStack(spacing: .space8, content: content)
+        #endif
     }
 }
 
@@ -265,7 +281,7 @@ public extension InspectorQuickActions where More == EmptyView {
     }
     .padding(InspectorMetrics.padding)
     .frame(width: InspectorMetrics.width)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }
 
 #Preview("Inspector kit, largest text") {
@@ -275,6 +291,6 @@ public extension InspectorQuickActions where More == EmptyView {
     }
     .padding(InspectorMetrics.padding)
     .frame(width: InspectorMetrics.width)
-    .background(Color.macCard)
-    .macTextScale(TextScale.range.upperBound)
+    .background(Color.regularCard)
+    .regularTextScale(TextScale.range.upperBound)
 }

@@ -19,14 +19,16 @@
                     .type(.body1(.regular), style: .secondary)
                 HStack(spacing: .space8) {
                     if let previousFolder {
-                        MacGuideButton(title: L10n.EmptyGuide.goBack, icon: IconKit.macToolbarBack) { previousFolder() }
-                            .buttonStyle(.macDS(.primary))
+                        MacGuideButton(title: L10n.EmptyGuide.goBack, icon: IconKit.regularToolbarBack) {
+                            previousFolder()
+                        }
+                        .buttonStyle(.regularDS(.primary))
                     }
                     if let enclosingFolder {
-                        MacGuideButton(title: L10n.Menu.enclosingFolder, icon: IconKit.macToolbarUp) {
+                        MacGuideButton(title: L10n.Menu.enclosingFolder, icon: IconKit.regularToolbarUp) {
                             enclosingFolder()
                         }
-                        .buttonStyle(.macDS(.outline))
+                        .buttonStyle(.regularDS(.outline))
                     }
                 }
                 .padding(.top, .space8)
@@ -48,11 +50,13 @@
                 HStack(spacing: .space8) {
                     if let retry {
                         MacGuideButton(title: L10n.Common.retry, icon: IconKit.toolbarRefresh) { retry() }
-                            .buttonStyle(.macDS(.primary))
+                            .buttonStyle(.regularDS(.primary))
                     }
                     if let previousFolder {
-                        MacGuideButton(title: L10n.EmptyGuide.goBack, icon: IconKit.macToolbarBack) { previousFolder() }
-                            .buttonStyle(.macDS(.outline))
+                        MacGuideButton(title: L10n.EmptyGuide.goBack, icon: IconKit.regularToolbarBack) {
+                            previousFolder()
+                        }
+                        .buttonStyle(.regularDS(.outline))
                     }
                 }
                 .padding(.top, .space8)

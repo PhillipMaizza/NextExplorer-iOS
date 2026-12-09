@@ -43,8 +43,8 @@
             .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(.hidden)
             .safeAreaInset(edge: .top, spacing: .zero) { strip }
-            .background(Color.macCard.ignoresSafeArea())
-            .environment(\.macInsetFill, .macSegment)
+            .background(Color.regularCard.ignoresSafeArea())
+            .environment(\.regularInsetFill, .regularSegment)
         }
 
         private var identity: some View {
@@ -82,7 +82,7 @@
             }
             .padding(.horizontal, .space12)
             .frame(minHeight: .size32)
-            .background(Capsule().fill(Color.macRow))
+            .background(Capsule().fill(Color.regularRow))
         }
 
         @ViewBuilder
@@ -107,7 +107,7 @@
                     .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
                     Divider()
                 }
-                .background(Color.macCard)
+                .background(Color.regularCard)
                 .disabled(store.isBusy)
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel(L10n.Settings.sectionAccounts)

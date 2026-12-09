@@ -35,9 +35,9 @@ private struct RegularCheckbox: View {
 
     private func box(_ outline: some InsettableShape) -> some View {
         outline
-            .fill(configuration.isOn ? Color.accent : Color.macField)
+            .fill(configuration.isOn ? Color.accent : Color.regularField)
             .overlay(outline.strokeBorder(
-                configuration.isOn ? Color.clear : Color.macLine,
+                configuration.isOn ? Color.clear : Color.regularLine,
                 lineWidth: .borderWidthHairline
             ))
             .overlay {
@@ -61,12 +61,12 @@ private struct RegularCheckbox: View {
                 box
                 configuration.label
                     .type(.body2(.regular))
-                    .foregroundStyle(Color.macChromeText)
+                    .foregroundStyle(Color.regularChromeText)
             }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .macDisabledDim()
+        .regularDisabledDim()
         .accessibilityRepresentation {
             Toggle(isOn: configuration.$isOn) { configuration.label }
         }
@@ -74,11 +74,11 @@ private struct RegularCheckbox: View {
 }
 
 public extension ToggleStyle where Self == RegularCheckboxToggleStyle {
-    static var macCheckbox: Self {
+    static var regularCheckbox: Self {
         RegularCheckboxToggleStyle()
     }
 
-    static var macRoundCheckbox: Self {
+    static var regularRoundCheckbox: Self {
         RegularCheckboxToggleStyle(shape: .round)
     }
 }
@@ -89,9 +89,9 @@ public extension ToggleStyle where Self == RegularCheckboxToggleStyle {
         Toggle("Apply to Subfolders", isOn: $isOn)
         Toggle("Apply to Subfolders", isOn: .constant(false))
         Toggle("Apply to Subfolders", isOn: .constant(true)).disabled(true)
-        Toggle("Round", isOn: .constant(true)).toggleStyle(.macRoundCheckbox)
+        Toggle("Round", isOn: .constant(true)).toggleStyle(.regularRoundCheckbox)
     }
-    .toggleStyle(.macCheckbox)
+    .toggleStyle(.regularCheckbox)
     .padding(.space24)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

@@ -52,19 +52,19 @@ public struct DSChip: View {
 
         var text: Color {
             switch self {
-            case .green: .macTagGreen
-            case .red: .macTagRed
-            case .gray: .macTagGray
-            case .amber: .macTagAmber
+            case .green: .regularTagGreen
+            case .red: .regularTagRed
+            case .gray: .regularTagGray
+            case .amber: .regularTagAmber
             }
         }
 
         var fill: Color {
             switch self {
-            case .green: .macTagGreenFill
-            case .red: .macTagRedFill
-            case .gray: .macTagGrayFill
-            case .amber: .macTagAmberFill
+            case .green: .regularTagGreenFill
+            case .red: .regularTagRedFill
+            case .gray: .regularTagGrayFill
+            case .amber: .regularTagAmberFill
             }
         }
     }
@@ -95,7 +95,7 @@ public struct DSChip: View {
                 icon
                     .resizable()
                     .scaledToFit()
-                    .macSquare(.iconXSmall)
+                    .regularSquare(.iconXSmall)
                     .accessibilityHidden(true)
             }
             Text(text)
@@ -104,7 +104,7 @@ public struct DSChip: View {
         }
         .padding(.horizontal, size.horizontalPadding)
         .padding(.vertical, size.verticalPadding)
-        .macMinHeight(points: size.minHeight)
+        .regularMinHeight(points: size.minHeight)
     }
 
     public init(text: String, tone: Tone, size: Size = .regular, icon: Image? = nil) {
@@ -165,9 +165,9 @@ public struct IconChip: View {
         icon
             .resizable()
             .scaledToFit()
-            .macSquare(ActionMenuMetrics.iconSize)
+            .regularSquare(ActionMenuMetrics.iconSize)
             .foregroundStyle(tone.text)
-            .macSquare(Size.regular.minHeight)
+            .regularSquare(Size.regular.minHeight)
             .background(Circle().fill(tone.fill))
             .contentShape(Circle())
             .help(help)
@@ -206,5 +206,5 @@ public struct IconChip: View {
         DSChip(text: L10n.Common.remove, tint: .negative, style: .error, kind: .pill)
     }
     .padding()
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

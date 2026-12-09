@@ -19,7 +19,7 @@ public struct DSTableEmptyLine: View {
         Text(text)
             .type(.body2(.regular), style: .secondary)
             .padding(.horizontal, DSTableMetrics.rowInset)
-            .macMinHeight(.large)
+            .regularMinHeight(.large)
     }
 }
 
@@ -35,10 +35,10 @@ public struct DSTableHeader<Content: View>: View {
             content()
         }
         .padding(.horizontal, DSTableMetrics.rowInset)
-        .macMinHeight(points: DSTableMetrics.headerHeight)
+        .regularMinHeight(points: DSTableMetrics.headerHeight)
         .overlay(alignment: .bottom) {
             Rectangle()
-                .fill(Color.macLine)
+                .fill(Color.regularLine)
                 .frame(height: .borderWidthHairline)
         }
         .padding(.bottom, .space4)
@@ -55,38 +55,38 @@ public struct DSTableColumnTitle: View {
     public var body: some View {
         Text(title)
             .type(.body3(.semibold))
-            .foregroundStyle(Color.macChromeSecondary)
+            .foregroundStyle(Color.regularChromeSecondary)
     }
 }
 
 public extension View {
-    func macTableRow(isShaded: Bool, isSelected: Bool = false) -> some View {
+    func regularTableRow(isShaded: Bool, isSelected: Bool = false) -> some View {
         padding(.horizontal, DSTableMetrics.rowInset)
-            .macMinHeight(.large)
+            .regularMinHeight(.large)
             .background(
                 DSTableMetrics.rowShape
                     .fill(isSelected
                         ? Color.accent.opacity(DSTableMetrics.selectionOpacity)
-                        : isShaded ? Color.macRow : .clear)
+                        : isShaded ? Color.regularRow : .clear)
             )
             .contentShape(DSTableMetrics.rowShape)
     }
 
-    func macListBox() -> some View {
+    func regularListBox() -> some View {
         let shape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
-        return background(shape.fill(Color.macField))
+        return background(shape.fill(Color.regularField))
             .clipShape(shape)
-            .overlay(shape.strokeBorder(Color.macLine, lineWidth: .borderWidthHairline))
+            .overlay(shape.strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline))
     }
 
-    func macListRow(isSelected: Bool) -> some View {
+    func regularListRow(isSelected: Bool) -> some View {
         padding(.horizontal, DSTableMetrics.rowInset)
-            .macMinHeight(.regular)
+            .regularMinHeight(.regular)
             .background(isSelected ? Color.accent.opacity(DSTableMetrics.selectionOpacity) : .clear)
             .contentShape(Rectangle())
     }
 
-    func macSelectable(
+    func regularSelectable(
         isSelected: Bool,
         onSelect: @escaping () -> Void,
         open: (label: String, action: () -> Void)? = nil
@@ -152,8 +152,8 @@ public struct DSTableRowButton<Label: View>: View {
         Button(action: action) {
             label()
                 .lineLimit(1)
-                .foregroundStyle(Color.macChromeText)
-                .macTableRow(isShaded: isShaded, isSelected: isSelected)
+                .foregroundStyle(Color.regularChromeText)
+                .regularTableRow(isShaded: isShaded, isSelected: isSelected)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
@@ -184,13 +184,13 @@ public struct DSTableRowButton<Label: View>: View {
                 Text(verbatim: "Row \(index + 1)")
                 Spacer()
             }
-            .foregroundStyle(Color.macChromeText)
-            .macTableRow(isShaded: index.isMultiple(of: 2), isSelected: index == 1)
+            .foregroundStyle(Color.regularChromeText)
+            .regularTableRow(isShaded: index.isMultiple(of: 2), isSelected: index == 1)
         }
     }
     .padding()
     .previewCanvasWidth(.dialog)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }
 
 #Preview("List box") {
@@ -200,13 +200,13 @@ public struct DSTableRowButton<Label: View>: View {
                 Text(verbatim: name)
                 Spacer()
             }
-            .foregroundStyle(Color.macChromeText)
-            .macListRow(isSelected: name == "projects")
-            .macSelectable(isSelected: name == "projects", onSelect: {}, open: (name, {}))
+            .foregroundStyle(Color.regularChromeText)
+            .regularListRow(isSelected: name == "projects")
+            .regularSelectable(isSelected: name == "projects", onSelect: {}, open: (name, {}))
         }
     }
-    .background(Color.macField)
+    .background(Color.regularField)
     .padding()
     .previewCanvasWidth(.control)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

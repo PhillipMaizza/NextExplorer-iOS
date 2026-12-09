@@ -83,9 +83,9 @@ extension View {
         @State var isOpen: Bool
 
         var body: some View {
-            Color.macChrome
+            Color.regularChrome
                 .inspectorPane(isOpen: isOpen, onOpen: { isOpen = true }, onClose: { isOpen = false }) {
-                    Color.macCard
+                    Color.regularCard
                 }
                 .padding(.space24)
                 .frame(width: MacPeekMetrics.previewWidth, height: MacPeekMetrics.previewHeight)

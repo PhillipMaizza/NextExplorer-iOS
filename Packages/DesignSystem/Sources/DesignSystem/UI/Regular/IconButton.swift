@@ -93,12 +93,12 @@ public struct IconGlyph: View {
             .resizable()
             .scaledToFit()
             .fontWeight(size.weight)
-            .macSquare(size.glyph)
-            .foregroundStyle(isEnabled ? tint : Color.macChromeDisabled)
-            .macSquare(size.side)
+            .regularSquare(size.glyph)
+            .foregroundStyle(isEnabled ? tint : Color.regularChromeDisabled)
+            .regularSquare(size.side)
             .background {
                 if isFilled {
-                    Circle().fill(Color.macButtonRaised)
+                    Circle().fill(Color.regularButtonRaised)
                         .elevation(.level1)
                 }
             }
@@ -116,5 +116,5 @@ public struct IconGlyph: View {
         DSIconButton(IconKit.close, label: L10n.Common.remove, size: .tiny, tint: .secondaryDS) {}
     }
     .padding(.space16)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

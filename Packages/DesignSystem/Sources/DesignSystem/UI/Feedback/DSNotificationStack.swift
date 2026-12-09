@@ -146,6 +146,6 @@
         return DSNotificationStack(center: center)
             .padding(.space40)
             .frame(width: 480, height: 320, alignment: .bottomTrailing)
-            .background(Color.macChrome)
+            .background(Color.regularChrome)
     }
 #endif

@@ -40,7 +40,7 @@
         var body: some View {
             VStack(spacing: .space8) {
                 RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                    .fill(Color.macSegment)
+                    .fill(Color.regularSegment)
                     .aspectRatio(MacPeekMetrics.tileAspect, contentMode: .fit)
                     .overlay {
                         if let thumbnail {
@@ -112,6 +112,6 @@
             onOpen: { _ in }
         )
         .frame(width: MacPeekMetrics.previewWidth, height: MacPeekMetrics.previewHeight)
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 #endif

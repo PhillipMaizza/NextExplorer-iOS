@@ -72,7 +72,7 @@ struct LoginStepList: View {
             .background {
                 if state.isSelected {
                     RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
-                        .fill(Color.macSelection)
+                        .fill(Color.regularSelection)
                         .elevation(.level1)
                 }
             }
@@ -91,7 +91,7 @@ struct LoginStepList: View {
             }
         )
         .frame(height: 900)
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
     }
 
     #Preview("Rail, Code, dark") {
@@ -104,7 +104,7 @@ struct LoginStepList: View {
             }
         )
         .frame(height: 900)
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
         .environment(\.colorScheme, .dark)
     }
 #endif

@@ -80,7 +80,7 @@ public enum DSButtonStyle: CaseIterable, Hashable, Sendable {
 
     private static var hairline: Color {
         #if os(macOS)
-            .macLine
+            .regularLine
         #else
             .borderPrimary
         #endif

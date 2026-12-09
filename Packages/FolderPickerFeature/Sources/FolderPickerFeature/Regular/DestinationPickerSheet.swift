@@ -66,7 +66,7 @@ struct DestinationPickerSheet: View {
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                 }
-                .background(Color.macField)
+                .background(Color.regularField)
             }
             .frame(height: PickerMetrics.bodyHeight)
             Hairline()
@@ -155,7 +155,7 @@ struct DestinationPickerSheet: View {
                         IconKit.newFolder.iconFrame(ActionMenuMetrics.iconSize)
                     }
                 }
-                .buttonStyle(.macDS(.secondary, size: .small))
+                .buttonStyle(.regularDS(.secondary, size: .small))
                 .disabled(!store.canCreateFolder)
             }
             (status ?? Text(verbatim: ""))
@@ -194,34 +194,34 @@ struct DestinationPickerSheet: View {
             if store.searchPhase == .loading, store.searchResults.isEmpty {
                 RegularSpinner()
                     .frame(maxHeight: .infinity)
-                    .macDialogReveal()
+                    .regularDialogReveal()
             } else if let errorMessage = store.searchPhase.errorMessage {
                 messageRow(errorMessage, isError: true)
-                    .macDialogReveal()
+                    .regularDialogReveal()
             } else if store.searchResults.isEmpty {
                 messageRow(L10n.EmptyState.noSearchMatches(store.searchQuery))
-                    .macDialogReveal()
+                    .regularDialogReveal()
             } else {
                 searchResultsList
-                    .macDialogReveal()
+                    .regularDialogReveal()
             }
         } else if store.phase == .loading, store.folders.isEmpty {
             RegularSpinner()
                 .frame(maxHeight: .infinity)
-                .macDialogReveal()
+                .regularDialogReveal()
         } else if let errorMessage = store.phase.errorMessage {
             messageRow(errorMessage, isError: true) { store.send(.retryTapped) }
-                .macDialogReveal()
+                .regularDialogReveal()
         } else if store.folders.isEmpty, store.files.isEmpty {
             messageRow(L10n.Browse.destinationPickerNoFolders)
-                .macDialogReveal()
+                .regularDialogReveal()
         } else if store.displayedFolders.isEmpty, !store.searchQuery.isEmpty {
             messageRow(L10n.EmptyState.noSearchMatches(store.searchQuery))
-                .macDialogReveal()
+                .regularDialogReveal()
         } else {
             foldersList
                 .id(store.directoryPath)
-                .macDialogReveal()
+                .regularDialogReveal()
         }
     }
 
@@ -284,7 +284,7 @@ struct DestinationPickerSheet: View {
             Spacer(minLength: .zero)
             if let retry {
                 Button(L10n.Common.retry, action: retry)
-                    .buttonStyle(.macDS(.secondary, size: .small))
+                    .buttonStyle(.regularDS(.secondary, size: .small))
             }
         }
         .padding(.horizontal, Metrics.rowInset)

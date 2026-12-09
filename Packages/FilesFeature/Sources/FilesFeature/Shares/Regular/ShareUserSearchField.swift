@@ -17,12 +17,12 @@ struct ShareUserSearchField: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: Metrics.searchIcon, height: Metrics.searchIcon)
-                .foregroundStyle(Color.macChromeSecondary)
+                .foregroundStyle(Color.regularChromeSecondary)
                 .accessibilityHidden(true)
             TextField(
                 L10n.CreateShare.addPeople,
                 text: $query,
-                prompt: Text(L10n.Common.search).foregroundStyle(Color.macChromeSecondary)
+                prompt: Text(L10n.Common.search).foregroundStyle(Color.regularChromeSecondary)
             )
             .textFieldStyle(.plain)
             .labelsHidden()
@@ -30,7 +30,7 @@ struct ShareUserSearchField: View {
             .focused(isFocused)
         }
         .padding(.horizontal, .space8)
-        .macFieldChrome(isFocused: isFocused.wrappedValue)
+        .regularFieldChrome(isFocused: isFocused.wrappedValue)
     }
 }
 

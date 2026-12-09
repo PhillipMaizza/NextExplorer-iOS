@@ -409,7 +409,9 @@ public enum L10n {
         public static func barTitleOne(_ a0: CVarArg) -> String { tr("downloadQueue.barTitleOne", a0) }
         public static func bytesOf(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("downloadQueue.bytesOf", a0, a1) }
         public static var cancelAll: String { tr("downloadQueue.cancelAll") }  // "Cancel all downloads"
+        public static var emptyHint: String { tr("downloadQueue.emptyHint") }  // "Files you download show up here with live progress."
         public static var emptyList: String { tr("downloadQueue.emptyList") }  // "No downloads in progress."
+        public static var emptyTitle: String { tr("downloadQueue.emptyTitle") }  // "No downloads yet"
         public static var navigationTitle: String { tr("downloadQueue.navigationTitle") }  // "Download Queue"
         public static var notifyDone: String { tr("downloadQueue.notifyDone") }  // "Downloads finished"
         public static var photosAccessDenied: String { tr("downloadQueue.photosAccessDenied") }  // "Allow Photos access in Settings to save pictures and videos."
@@ -1519,7 +1521,9 @@ public enum L10n {
         public static var discardConfirm: String { tr("uploads.discardConfirm") }  // "Discard"
         public static var discardMessage: String { tr("uploads.discardMessage") }  // "The files you added won't be uploaded."
         public static var discardTitle: String { tr("uploads.discardTitle") }  // "Discard upload?"
+        public static var emptyHint: String { tr("uploads.emptyHint") }  // "Files you upload show up here with live progress."
         public static var emptyList: String { tr("uploads.emptyList") }  // "No uploads yet."
+        public static var emptyTitle: String { tr("uploads.emptyTitle") }  // "No uploads yet"
         public static var failedGeneric: String { tr("uploads.failedGeneric") }  // "Couldn't upload this file."
         public static var menuTitle: String { tr("uploads.menuTitle") }  // "Upload"
         public static var navigationTitle: String { tr("uploads.navigationTitle") }  // "Uploads"

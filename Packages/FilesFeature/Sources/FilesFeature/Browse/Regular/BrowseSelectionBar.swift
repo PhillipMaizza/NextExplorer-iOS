@@ -50,7 +50,7 @@
         state.selectedItemIDs = [browsePreviewItems[1].id, browsePreviewItems[2].id]
         return BrowseSelectionBar(store: Store(initialState: state) { BrowseFeature() }, onShareLink: { _ in })
             .padding()
-            .background(Color.macChrome)
-            .macPalette()
+            .background(Color.regularChrome)
+            .regularPalette()
     }
 #endif

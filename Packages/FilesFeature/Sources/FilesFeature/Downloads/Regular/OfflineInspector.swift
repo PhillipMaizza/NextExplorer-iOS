@@ -207,7 +207,7 @@ private enum PreviewFixture {
     static func inspector(_ row: OfflineTableRow) -> some View {
         OfflineInspector(row: row, serverURL: serverURL, onOpen: {}, onRemove: {}, onClose: {})
             .frame(width: InspectorMetrics.width)
-            .background(Color.macCard)
+            .background(Color.regularCard)
     }
 }
 

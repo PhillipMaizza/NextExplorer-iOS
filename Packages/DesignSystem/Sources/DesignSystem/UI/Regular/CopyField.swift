@@ -34,9 +34,9 @@ public struct CopyField: View {
                 IconKit.copy
                     .resizable()
                     .scaledToFit()
-                    .macSquare(.iconSmall)
+                    .regularSquare(.iconSmall)
                     .foregroundStyle(Color.primaryDS)
-                    .macSquare(.size24)
+                    .regularSquare(.size24)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -45,8 +45,8 @@ public struct CopyField: View {
         .padding(.leading, .space12)
         .padding(.trailing, .space8)
         .padding(.vertical, .space12)
-        .background(Metrics.shape.fill(Color.macField))
-        .overlay(Metrics.shape.strokeBorder(Color.macLine, lineWidth: .borderWidthHairline))
+        .background(Metrics.shape.fill(Color.regularField))
+        .overlay(Metrics.shape.strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline))
     }
 }
 
@@ -57,5 +57,5 @@ public struct CopyField: View {
     }
     .padding(.space24)
     .previewCanvasWidth(.control)
-    .macCard()
+    .regularCard()
 }

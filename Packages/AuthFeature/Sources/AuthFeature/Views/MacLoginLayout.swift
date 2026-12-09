@@ -47,17 +47,17 @@ struct MacLoginShell<Sidebar: View, Content: View>: View {
         HStack(spacing: .zero) {
             sidebar()
             content()
-                .macCard()
+                .regularCard()
                 .padding(Constants.windowPadding)
                 .ignoresSafeArea(cardKeyboard.ignoredRegions)
         }
         #if os(macOS)
         .ignoresSafeArea(edges: .top)
-        .background(Color.macChrome.ignoresSafeArea())
+        .background(Color.regularChrome.ignoresSafeArea())
         .toolbar(removing: .title)
         .toolbarBackground(.hidden, for: .windowToolbar)
         #else
-        .background(Color.macChrome.ignoresSafeArea())
+        .background(Color.regularChrome.ignoresSafeArea())
         #endif
     }
 }

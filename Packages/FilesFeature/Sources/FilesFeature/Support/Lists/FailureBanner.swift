@@ -11,14 +11,15 @@ struct FailureBanner: View {
 
     var body: some View {
         DSNote(
-            [title, detail].compactMap { $0 }.joined(separator: "\n"),
+            detail ?? title,
             kind: .error,
+            title: detail == nil ? nil : title,
             actionTitle: L10n.Common.retry,
             action: onRetry
         )
         .padding(.horizontal, inset)
         .padding(.vertical, .space8)
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 }
 
@@ -43,22 +44,22 @@ struct SavedCopyBanner: View {
 #Preview("Search failed") {
     FailureBanner(title: L10n.EmptyGuide.searchFailedBanner) {}
         .frame(width: 900)
-        .background(Color.macCard)
-        .macPalette()
+        .background(Color.regularCard)
+        .regularPalette()
 }
 
 #Preview("Saved copy, server problem") {
     SavedCopyBanner(fetchedAt: .now.addingTimeInterval(-3600), reason: .serverProblem) {}
         .frame(width: 900)
-        .background(Color.macCard)
-        .macPalette()
+        .background(Color.regularCard)
+        .regularPalette()
 }
 
 #Preview("Saved copy, offline, dark") {
     SavedCopyBanner(fetchedAt: .now.addingTimeInterval(-3600)) {}
         .environment(\.deviceNetwork, .disconnected)
         .frame(width: 900)
-        .background(Color.macCard)
-        .macPalette()
+        .background(Color.regularCard)
+        .regularPalette()
         .preferredColorScheme(.dark)
 }

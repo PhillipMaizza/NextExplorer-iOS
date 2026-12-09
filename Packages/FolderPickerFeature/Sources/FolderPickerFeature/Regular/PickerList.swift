@@ -32,7 +32,8 @@ struct PickerList<Row: Identifiable, RowLabel: View, Footer: View>: View {
     private func rowView(_ row: Row) -> some View {
         let isSelected = row.id == selection
         return label(row)
-            .macListRow(isSelected: isSelected)
+            .regularListRow(isSelected: isSelected)
+            .modifier(PadRowSeparator())
             .id(row.id)
             .onTapGesture(count: 2) { onOpen(row) }
             .simultaneousGesture(TapGesture().onEnded {
@@ -66,6 +67,24 @@ extension PickerList where Footer == EmptyView {
     }
 }
 
+private struct PadRowSeparator: ViewModifier {
+    func body(content: Content) -> some View {
+        #if os(iOS)
+            content
+                .padding(.vertical, .space4)
+                .overlay(alignment: .bottom) {
+                    Rectangle()
+                        .fill(Color.regularLine)
+                        .frame(height: .borderWidthHairline)
+                        .padding(.leading, .space12 + PickerMetrics.tileSize + .space8)
+                        .padding(.trailing, .space16)
+                }
+        #else
+            content
+        #endif
+    }
+}
+
 private struct PreviewRow: Identifiable {
     let id: String
 }
@@ -80,6 +99,6 @@ private struct PreviewRow: Identifiable {
         Text(row.id).frame(maxWidth: .infinity, alignment: .leading)
     }
     .frame(width: 320, height: 160)
-    .macListBox()
+    .regularListBox()
     .padding()
 }

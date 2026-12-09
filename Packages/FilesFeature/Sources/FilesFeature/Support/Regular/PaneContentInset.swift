@@ -18,7 +18,7 @@ extension View {
         func body(content: Content) -> some View {
             content
                 .padding(.horizontal, isRegularLayout ? PaneInset.section : .zero)
-                .background(isRegularLayout ? Color.macCard : .clear)
+                .background(isRegularLayout ? Color.regularCard : .clear)
         }
     }
 #endif

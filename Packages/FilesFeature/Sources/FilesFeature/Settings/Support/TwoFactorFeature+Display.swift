@@ -46,15 +46,15 @@ extension TwoFactorFeature.Phase {
             Status(
                 title: L10n.TwoFactor.offTitle,
                 detail: L10n.TwoFactor.offIntro,
-                fill: .macTagGrayFill,
-                tint: .macTagGray
+                fill: .regularTagGrayFill,
+                tint: .regularTagGray
             )
         case let .on(recoveryCodesLeft):
             Status(
                 title: L10n.TwoFactor.onTitle,
                 detail: L10n.TwoFactor.recoveryCodesLeft(recoveryCodesLeft),
-                fill: .macTagGreenFill,
-                tint: .macTagGreen
+                fill: .regularTagGreenFill,
+                tint: .regularTagGreen
             )
         case .loading, .failed, .enrolling, .showingRecoveryCodes:
             nil

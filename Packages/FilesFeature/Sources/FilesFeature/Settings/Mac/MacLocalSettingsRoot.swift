@@ -152,11 +152,11 @@
                     VStack(alignment: .leading, spacing: .zero) {
                         Text(account.displayName)
                             .type(.body1(isSelected ? .semibold : .regular))
-                            .foregroundStyle(Color.macChromeText)
+                            .foregroundStyle(Color.regularChromeText)
                             .lineLimit(1)
                         Text(L10n.Lock.status)
                             .type(.body3(.regular))
-                            .foregroundStyle(Color.macChromeSecondary)
+                            .foregroundStyle(Color.regularChromeSecondary)
                     }
                     Spacer(minLength: .zero)
                 }
@@ -201,9 +201,9 @@
                 }
                 HStack(spacing: .space8) {
                     Button(L10n.LockedSettings.showLockScreen, action: onShowLockScreen)
-                        .buttonStyle(.macDS(.primary))
+                        .buttonStyle(.regularDS(.primary))
                     Button(L10n.MacSettings.signOut, role: .destructive, action: onSignOut)
-                        .buttonStyle(.macDS(.secondary))
+                        .buttonStyle(.regularDS(.secondary))
                 }
             }
         }
@@ -221,9 +221,9 @@
                         .scaledToFit()
                         .bold()
                         .frame(width: Metrics.badgeGlyphSize, height: Metrics.badgeGlyphSize)
-                        .foregroundStyle(Color.macChromeText)
+                        .foregroundStyle(Color.regularChromeText)
                         .frame(width: Metrics.badgeSize, height: Metrics.badgeSize)
-                        .background(Circle().fill(Color.macChrome))
+                        .background(Circle().fill(Color.regularChrome))
                         .offset(x: Metrics.badgeOffset, y: Metrics.badgeOffset)
                 }
                 .accessibilityHidden(true)

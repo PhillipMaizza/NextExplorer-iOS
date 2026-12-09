@@ -45,7 +45,7 @@ public struct ActionMenuPanel<Content: View>: View {
         .padding(Metrics.padding)
         .frame(width: Metrics.width)
         .buttonStyle(.plain)
-        .presentationBackground(Color.macCard)
+        .presentationBackground(Color.regularCard)
     }
 }
 
@@ -64,7 +64,7 @@ extension Array {
 
 extension ContainerValues {
     @Entry var isMacActionMenuDivider = false
-    @Entry var macActionMenuItem: ActionMenuItem?
+    @Entry var regularActionMenuItem: ActionMenuItem?
 }
 
 public struct ActionMenuRow: View {
@@ -90,7 +90,7 @@ public struct ActionMenuRow: View {
             icon
                 .resizable()
                 .scaledToFit()
-                .macSquare(Metrics.rowIconSize)
+                .regularSquare(Metrics.rowIconSize)
                 .foregroundStyle(labelColor)
             Text(title)
                 .type(Self.titleType)
@@ -107,11 +107,11 @@ public struct ActionMenuRow: View {
                 IconKit.chevronRight
                     .resizable()
                     .scaledToFit()
-                    .macSquare(Metrics.chevronSize)
-                    .foregroundStyle(Color.macChromeSecondary)
+                    .regularSquare(Metrics.chevronSize)
+                    .foregroundStyle(Color.regularChromeSecondary)
             }
         }
-        .macContextMenuRow(isHighlighted: isHovered)
+        .regularContextMenuRow(isHighlighted: isHovered)
         .onHover { isHovered = $0 }
     }
 
@@ -156,7 +156,7 @@ public struct ActionMenuButton: View {
             ActionMenuRow(title, icon: icon, accessory: accessory, isDestructive: isDestructive)
         }
         .buttonStyle(.plain)
-        .containerValue(\.macActionMenuItem, ActionMenuItem(title: title, icon: icon, action: action))
+        .containerValue(\.regularActionMenuItem, ActionMenuItem(title: title, icon: icon, action: action))
     }
 
     private func close() {
@@ -195,7 +195,7 @@ public struct ActionMenuSoleItem<Content: View, Single: View, Many: View>: View 
     public var body: some View {
         Group(subviews: content()) { subviews in
             let rows = subviews.filter { !$0.containerValues.isMacActionMenuDivider }
-            if rows.count == 1, let item = rows[0].containerValues.macActionMenuItem {
+            if rows.count == 1, let item = rows[0].containerValues.regularActionMenuItem {
                 single(item)
             } else {
                 many()
@@ -209,7 +209,7 @@ public struct ActionMenuDivider: View {
 
     public var body: some View {
         Rectangle()
-            .fill(Color.macLine)
+            .fill(Color.regularLine)
             .frame(height: .borderWidthHairline)
             .padding(.horizontal, Metrics.dividerInset)
             .padding(.vertical, Metrics.dividerSpacing)
@@ -234,7 +234,7 @@ public struct ActionMenuDivider: View {
             isDestructive: true
         ) {}
     }
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }
 
 private struct MenuRowChrome: ViewModifier {
@@ -247,12 +247,12 @@ private struct MenuRowChrome: ViewModifier {
         #if os(iOS)
             .frame(minHeight: Metrics.rowHeight)
         #else
-            .macMinHeight(.medium)
+            .regularMinHeight(.medium)
         #endif
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: Metrics.rowRadius, style: .continuous)
-                    .fill(isHighlighted && isEnabled ? Color.macMenuHover : Color.clear)
+                    .fill(isHighlighted && isEnabled ? Color.regularMenuHover : Color.clear)
             )
             .contentShape(Rectangle())
             .opacity(isEnabled ? 1 : DSOpacity.disabled)
@@ -260,7 +260,7 @@ private struct MenuRowChrome: ViewModifier {
 }
 
 extension View {
-    func macContextMenuRow(isHighlighted: Bool) -> some View {
+    func regularContextMenuRow(isHighlighted: Bool) -> some View {
         modifier(MenuRowChrome(isHighlighted: isHighlighted))
     }
 }

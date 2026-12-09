@@ -76,7 +76,7 @@ private struct AccessFieldPreview: View {
         }
         .padding(.space24)
         .previewCanvasWidth(.sheet)
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 }
 

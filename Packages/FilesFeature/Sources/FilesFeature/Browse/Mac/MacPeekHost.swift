@@ -73,10 +73,10 @@
                 message: nil
             )
             .frame(maxWidth: MacPeekMetrics.maxWidth, maxHeight: MacPeekMetrics.previewHeight)
-            .background(Color.macCard),
+            .background(Color.regularCard),
             owner: ObjectIdentifier(host)
         ) {}
-        return Color.macChrome
+        return Color.regularChrome
             .overlay { MacPeekLayer(host: host) }
             .frame(width: MacPeekMetrics.maxWidth, height: MacPeekMetrics.maxHeight)
     }

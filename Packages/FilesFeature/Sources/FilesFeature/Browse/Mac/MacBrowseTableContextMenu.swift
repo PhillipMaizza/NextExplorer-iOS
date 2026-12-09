@@ -27,14 +27,14 @@
                         Label { Text(L10n.Browse.actionNewFolder) } icon: { MenuIcon.newFolder.image }
                     }
                     .tint(.primaryDS)
-                    .macMenuShortcut(BrowseShortcut.newFolder)
+                    .regularMenuShortcut(BrowseShortcut.newFolder)
                 }
                 if !store.directoryPath.isEmpty, store.canCreateFileHere {
                     Button { store.send(.newFileTapped) } label: {
                         Label { Text(L10n.Browse.actionNewFile) } icon: { MenuIcon.newFile.image }
                     }
                     .tint(.primaryDS)
-                    .macMenuShortcut(BrowseShortcut.newFile)
+                    .regularMenuShortcut(BrowseShortcut.newFile)
                 }
                 if store.canUploadHere {
                     Button { isFilesPickerPresented = true } label: {
@@ -59,21 +59,21 @@
                             store.send(.tableSelectionChanged(ids))
                             store.send(.copySelectionTapped, animation: DSMotion.listDiff)
                         }
-                        .macMenuShortcut(KeyboardShortcut("c"))
+                        .regularMenuShortcut(KeyboardShortcut("c"))
                     }
                     if actions(items).canDuplicate {
                         MenuAction(L10n.Browse.actionDuplicate, MenuIcon.duplicate.image) {
                             store.send(.tableSelectionChanged(ids))
                             store.send(.duplicateSelectionTapped, animation: DSMotion.listDiff)
                         }
-                        .macMenuShortcut(KeyboardShortcut("d"))
+                        .regularMenuShortcut(KeyboardShortcut("d"))
                     }
                     if actions(items).canMove {
                         MenuAction(L10n.Browse.actionCut, MenuIcon.cut.image) {
                             store.send(.tableSelectionChanged(ids))
                             store.send(.cutSelectionTapped, animation: DSMotion.listDiff)
                         }
-                        .macMenuShortcut(KeyboardShortcut("x"))
+                        .regularMenuShortcut(KeyboardShortcut("x"))
                     }
                     if actions(items).canMove {
                         MenuAction(L10n.Browse.actionMoveTo, MenuIcon.move.image) {
@@ -117,7 +117,7 @@
                             store.send(.tableSelectionChanged(ids))
                             store.send(.deleteSelectionTapped)
                         }
-                        .macMenuShortcut(KeyboardShortcut(.delete))
+                        .regularMenuShortcut(KeyboardShortcut(.delete))
                     }
                 }
             }

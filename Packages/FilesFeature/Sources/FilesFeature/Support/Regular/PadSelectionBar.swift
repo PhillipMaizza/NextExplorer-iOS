@@ -17,10 +17,10 @@
             .padding(.space12)
             .background(
                 Capsule()
-                    .fill(Color.macCard)
-                    .shadow(color: .macCardShadow, radius: Metrics.shadowRadius)
+                    .fill(Color.regularCard)
+                    .shadow(color: .regularCardShadow, radius: Metrics.shadowRadius)
             )
-            .overlay(Capsule().strokeBorder(Color.macLine, lineWidth: .borderWidthHairline))
+            .overlay(Capsule().strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline))
             .padding(.bottom, .space24)
             .transition(.move(edge: .bottom).combined(with: .opacity))
         }
@@ -65,7 +65,7 @@
                     .lineLimit(1)
                     .fixedSize()
             }
-            .foregroundStyle(isDestructive ? Color.negative : Color.macChromeText)
+            .foregroundStyle(isDestructive ? Color.negative : Color.regularChromeText)
             .padding(.horizontal, .space8)
             .frame(minWidth: PadSelectionBarItem.width)
             .contentShape(Rectangle())
@@ -78,7 +78,7 @@
             PadSelectionBarItem("Delete", IconKit.delete, role: .destructive) {}
         }
         .padding()
-        .background(Color.macChrome)
-        .macPalette()
+        .background(Color.regularChrome)
+        .regularPalette()
     }
 #endif

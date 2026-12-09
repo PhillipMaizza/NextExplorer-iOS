@@ -111,7 +111,7 @@ struct RegularUserDetailForm: View {
                 RegularSpinner()
             } else if !user.isAdmin {
                 Button(L10n.UserDetail.roleGrantAdmin) { store.send(.grantAdminTapped) }
-                    .buttonStyle(.macDS(.secondary, size: .small))
+                    .buttonStyle(.regularDS(.secondary, size: .small))
             }
         }
         .frame(minHeight: Metrics.tallRowHeight)
@@ -135,7 +135,7 @@ struct RegularUserDetailForm: View {
                     Button(L10n.UserDetail.dangerZoneRemoveUser, role: .destructive) {
                         store.send(.deleteUserTapped(user))
                     }
-                    .buttonStyle(.macDS(.outline, size: .small))
+                    .buttonStyle(.regularDS(.outline, size: .small))
                 }
                 .frame(minHeight: Metrics.tallRowHeight)
             }
@@ -155,7 +155,7 @@ struct RegularUserDetailForm: View {
                     {
                         store.send(.setPasswordTapped)
                     }
-                    .buttonStyle(.macDS(.secondary, size: .small))
+                    .buttonStyle(.regularDS(.secondary, size: .small))
                 }
             }
             let recoveryRows = store.isViewingOwnAccount ? [] : UserRecoveryRow.rows(for: user)
@@ -173,7 +173,7 @@ struct RegularUserDetailForm: View {
                             ) {
                                 store.send(.securityResetTapped(row.reset))
                             }
-                            .buttonStyle(.macDS(.secondary, size: .small))
+                            .buttonStyle(.regularDS(.secondary, size: .small))
                             .disabled(store.isResettingSecurity)
                         }
                         .frame(minHeight: Metrics.tallRowHeight)
@@ -209,7 +209,7 @@ struct RegularUserDetailForm: View {
                     }
                 } else if store.volumes.isEmpty {
                     FormRow {
-                        Text(L10n.UserDetail.volumesNone).foregroundStyle(Color.macChromeSecondary)
+                        Text(L10n.UserDetail.volumesNone).foregroundStyle(Color.regularChromeSecondary)
                     } control: {
                         EmptyView()
                     }
@@ -220,7 +220,7 @@ struct RegularUserDetailForm: View {
             }
             FormFootnote(L10n.UserDetail.volumesFootnote)
             Button(L10n.UserDetail.volumesAssign) { store.send(.addVolumeTapped) }
-                .buttonStyle(.macDS(.primary, size: .small))
+                .buttonStyle(.regularDS(.primary, size: .small))
                 .padding(.top, .space8)
         }
     }
@@ -245,10 +245,10 @@ struct RegularUserDetailForm: View {
                     tone: volume.accessMode.chipTone
                 )
                 Button(L10n.Common.edit) { store.send(.editVolumeTapped(volume)) }
-                    .buttonStyle(.macDS(.ghost, size: .small))
+                    .buttonStyle(.regularDS(.ghost, size: .small))
                     .accessibilityLabel(L10n.UserDetail.volumeEditAccessibility(volume.label))
                 Button(L10n.Common.remove, role: .destructive) { store.send(.removeVolumeTapped(volume)) }
-                    .buttonStyle(.macDS(.destructiveText, size: .small))
+                    .buttonStyle(.regularDS(.destructiveText, size: .small))
                     .accessibilityLabel(L10n.UserDetail.volumeRemoveAccessibility(volume.label))
             }
         }
@@ -317,7 +317,7 @@ private func userDetailPreview(_ tab: UserManagementFeature.DetailTab) -> some V
     return RegularUserDetailForm(store: Store(initialState: state) { EmptyReducer() }, user: user)
         .padding(.space32)
         .previewCanvasWidth(.table)
-        .background(Color.macCard)
+        .background(Color.regularCard)
 }
 
 #Preview("Profile") {

@@ -9,7 +9,7 @@ public struct Hairline: View {
 
     public var body: some View {
         Rectangle()
-            .fill(Color.macLine)
+            .fill(Color.regularLine)
             .frame(
                 width: axis == .vertical ? .borderWidthHairline : nil,
                 height: axis == .horizontal ? .borderWidthHairline : nil

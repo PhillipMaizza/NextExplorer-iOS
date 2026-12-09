@@ -54,7 +54,7 @@ struct AddAccountRing: View {
 
     var body: some View {
         Circle()
-            .strokeBorder(Color.macChromeTertiary, style: .addAccountRing)
+            .strokeBorder(Color.regularChromeTertiary, style: .addAccountRing)
             .frame(width: size, height: size)
             .overlay {
                 IconKit.plus

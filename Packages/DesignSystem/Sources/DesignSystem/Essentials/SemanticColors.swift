@@ -21,9 +21,9 @@ public extension Color {
     /// derived tone rather than a third hand tuned light/dark pair to maintain.
     static let tertiaryDS = Color.secondaryDS.opacity(Constants.tertiaryOpacity)
     #if os(macOS)
-        static let secondaryText = Color.macChromeSecondary
-        static let tertiaryText = Color.macChromeTertiary
-        static let disabledText = Color.macChromeDisabled
+        static let secondaryText = Color.regularChromeSecondary
+        static let tertiaryText = Color.regularChromeTertiary
+        static let disabledText = Color.regularChromeDisabled
     #else
         static let secondaryText = Color.secondaryDS
         static let tertiaryText = Color.tertiaryDS

@@ -50,10 +50,10 @@
                     .environment(\.isSidebarRail, isRailShown)
                     .frame(width: sidebarWidth)
                     .frame(maxHeight: .infinity)
-                    .macChromeBackground()
+                    .regularChromeBackground()
                     .overlay(alignment: .trailing) { resizeHandle }
             }
-            .macChromeBackground()
+            .regularChromeBackground()
             .onKeyPress(.escape) {
                 guard store.settings.accountPanel.isOpen else { return .ignored }
                 closeAccountPanel()

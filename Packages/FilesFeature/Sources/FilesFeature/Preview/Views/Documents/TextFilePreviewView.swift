@@ -140,7 +140,7 @@ struct TextFilePreviewView: View {
             // A Mac sheet has no navigation toolbar: Close, Edit and Save sit in the preview bar,
             // and ⌘S saves while editing, like any Mac editor.
             editorBody
-                .background(Color.macCard.ignoresSafeArea())
+                .background(Color.regularCard.ignoresSafeArea())
                 .macPreviewBar(title: fileName, file: item, onClose: requestClose) {
                     macEditButton
                     macMoreButton
@@ -173,7 +173,7 @@ struct TextFilePreviewView: View {
                 DSSpinner(size: .small)
             } else if content != nil, canEdit {
                 Button(mode.actionTitle, action: toggleEditing)
-                    .buttonStyle(.macDS(.primary))
+                    .buttonStyle(.regularDS(.primary))
                     .keyboardShortcut(mode.shortcut)
             }
         }

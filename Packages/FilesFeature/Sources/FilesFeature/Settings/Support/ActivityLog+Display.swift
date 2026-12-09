@@ -34,11 +34,11 @@ extension ActivityLogFeature.RefreshPhase {
     }
 
     var foreground: Color {
-        self == .done ? .white : .macChromeText
+        self == .done ? .white : .regularChromeText
     }
 
     var fill: Color {
-        self == .done ? .positive : .macButtonRaised
+        self == .done ? .positive : .regularButtonRaised
     }
 
     var horizontalPadding: CGFloat {

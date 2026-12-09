@@ -92,10 +92,10 @@ struct RegularLaunchFolderRow: View {
             } control: {
                 HStack(spacing: .space8) {
                     Button(L10n.MacSettings.choose, action: onChoose)
-                        .buttonStyle(.macDS(.secondary, size: .small))
+                        .buttonStyle(.regularDS(.secondary, size: .small))
                     if path != nil {
                         Button(L10n.Settings.launchFolderClear, action: onClear)
-                            .buttonStyle(.macDS(.secondary, size: .small))
+                            .buttonStyle(.regularDS(.secondary, size: .small))
                     }
                 }
             }
@@ -114,7 +114,7 @@ struct RegularLaunchFolderRow: View {
                 }
                 .padding(.horizontal, .space12)
                 .padding(.vertical, .space8)
-                .background(Color.macChrome, in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
+                .background(Color.regularChrome, in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)

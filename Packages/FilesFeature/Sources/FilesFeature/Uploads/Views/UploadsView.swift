@@ -39,6 +39,8 @@ struct UploadsView: View {
                 rows: rows,
                 emptyIcon: IconKit.upload,
                 emptyMessage: L10n.Uploads.emptyList,
+                emptyTitle: L10n.Uploads.emptyTitle,
+                emptyHint: L10n.Uploads.emptyHint,
                 canClear: store.hasClearableJobs,
                 onCancel: cancel,
                 onRetry: retry,

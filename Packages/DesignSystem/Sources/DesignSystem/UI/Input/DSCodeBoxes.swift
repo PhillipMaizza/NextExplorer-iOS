@@ -39,26 +39,26 @@ public struct DSCodeBoxes: View {
     #endif
 
     private enum Constants {
-        static let macHiddenFieldOpacity: Double = 0.01
+        static let regularHiddenFieldOpacity: Double = 0.01
         static let idleBorderWidth: CGFloat = 1
         static let activeBorderWidth: CGFloat = 2
         static let staggerStep: Double = 0.04
         static let hiddenScale: CGFloat = 0.85
         #if os(macOS)
             static var boxFill: Color {
-                .macField
+                .regularField
             }
 
             static var idleBorder: Color {
-                .macLine
+                .regularLine
             }
         #else
             static var boxFill: Color {
-                .macField
+                .regularField
             }
 
             static var idleBorder: Color {
-                .macLine
+                .regularLine
             }
         #endif
     }
@@ -92,7 +92,7 @@ public struct DSCodeBoxes: View {
             .foregroundStyle(Color.clear)
             .tint(Color.clear)
             #if os(macOS)
-                .opacity(Constants.macHiddenFieldOpacity)
+                .opacity(Constants.regularHiddenFieldOpacity)
             #endif
                 .textContentType(.oneTimeCode)
                 .autocorrectionDisabled()

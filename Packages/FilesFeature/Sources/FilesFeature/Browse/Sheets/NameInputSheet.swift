@@ -129,7 +129,7 @@ struct NameInputSheet: View {
                         .type(.body3(.regular), style: validationError == nil ? .secondary : .error)
                         .contentTransition(.opacity)
                         .animation(DSMotion.stateFade, value: line)
-                        .macDialogReveal()
+                        .regularDialogReveal()
                 }
             }
         }

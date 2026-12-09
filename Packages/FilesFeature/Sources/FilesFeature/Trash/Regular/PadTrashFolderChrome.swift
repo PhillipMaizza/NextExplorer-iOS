@@ -41,7 +41,7 @@
                                 Button { store.send(.upTapped) } label: {
                                     Label { Text(L10n.Common.back) } icon: { IconKit.levelUp }
                                 }
-                                .tint(Color.macChromeText)
+                                .tint(Color.regularChromeText)
                             }
                         }
                     }

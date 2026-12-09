@@ -68,11 +68,15 @@ struct RegularAboutContent: View {
                             RegularFormIconLabel(L10n.Settings.creditsLikeApp, icon: IconKit.coffee)
                         } control: {
                             Button(L10n.Settings.creditsBuyCoffee, action: onTip)
-                                .buttonStyle(.macDS(.primary, size: .small))
+                                .buttonStyle(.regularDS(.primary, size: .small))
                         }
                     }
                     RegularFormLinkRow(L10n.Settings.rowRateApp, icon: IconKit.star) { requestReview() }
-                    RegularFormLinkRow(L10n.MacSettings.support, icon: IconKit.macSidebarHelp, destination: .external) {
+                    RegularFormLinkRow(
+                        L10n.MacSettings.support,
+                        icon: IconKit.regularSidebarHelp,
+                        destination: .external
+                    ) {
                         openURL(AppLinks.supportMail)
                     }
                 }
@@ -134,5 +138,5 @@ struct RegularAboutContent: View {
 #Preview("Settings Info") {
     RegularSettingsInfoPane(onTip: {}, onLicenses: {})
         .previewCanvas(.settingsWindow)
-        .background(Color.macCard)
+        .background(Color.regularCard)
 }

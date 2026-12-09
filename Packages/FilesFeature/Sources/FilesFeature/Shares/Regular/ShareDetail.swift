@@ -282,5 +282,5 @@ struct EditPopoverHost<Content: View>: View {
     )
     .padding(InspectorMetrics.padding)
     .frame(width: InspectorMetrics.width)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

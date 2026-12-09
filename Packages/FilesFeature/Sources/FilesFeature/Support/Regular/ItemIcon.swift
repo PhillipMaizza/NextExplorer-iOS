@@ -42,7 +42,7 @@ struct ItemTile: View {
             } else {
                 FileTypeIcon(kind: kind)
                     .background(
-                        prominence == .increased ? Color.macCard : .clear,
+                        prominence == .increased ? Color.regularCard : .clear,
                         in: RoundedRectangle(
                             cornerRadius: size * FileTypeIcon.cornerFraction,
                             style: .continuous
@@ -68,7 +68,7 @@ extension ItemTile {
         ItemTile(kind: FileItem.directoryKind, isDirectory: true, size: .size64)
     }
     .padding()
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }
 
 #Preview("Folder and file") {
@@ -78,5 +78,5 @@ extension ItemTile {
         ItemIcon(name: SampleName.vacationJPG, isDirectory: false)
     }
     .padding()
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

@@ -28,7 +28,7 @@
                 footer
             }
             .macPeekCardChrome()
-            .macKeyFocus($focusedKey, equals: focusKey)
+            .regularKeyFocus($focusedKey, equals: focusKey)
             .onAppear {
                 focusedKey = focusKey
                 store.send(.task)
@@ -62,7 +62,7 @@
                 .frame(maxWidth: .infinity, alignment: .leading)
                 if let onExtract, store.canExtract, store.phase == .loaded {
                     Button(L10n.Browse.actionExtract) { onExtract(store.extractPaths) }
-                        .buttonStyle(.macDS(.primary))
+                        .buttonStyle(.regularDS(.primary))
                 }
                 DSIconButton(IconKit.close, label: L10n.Common.close, action: onClose)
             }
@@ -227,7 +227,7 @@
         )
         .padding(MacPeekMetrics.margin)
         .frame(width: 960, height: 820)
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
     }
 
     #Preview("Unreadable archive") {
@@ -243,6 +243,6 @@
         )
         .padding(MacPeekMetrics.margin)
         .frame(width: 960, height: 820)
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
     }
 #endif

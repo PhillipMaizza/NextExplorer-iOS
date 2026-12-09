@@ -50,7 +50,7 @@
             HStack(alignment: .top, spacing: .space12) {
                 if let onRetry {
                     Button(L10n.Common.retry, action: onRetry)
-                        .buttonStyle(.macDS(.outline))
+                        .buttonStyle(.regularDS(.outline))
                 }
                 MacOpenWithSplitButton(source: .remote(item, serverURL: serverURL))
             }
@@ -68,7 +68,7 @@
         static func summary(_ item: FileItem, message: String? = nil, onRetry: (() -> Void)? = nil) -> some View {
             MacPeekFileSummary(item: item, serverURL: serverURL, message: message, onRetry: onRetry)
                 .frame(width: MacPeekMetrics.previewWidth, height: MacPeekMetrics.previewHeight)
-                .background(Color.macCard)
+                .background(Color.regularCard)
         }
     }
 

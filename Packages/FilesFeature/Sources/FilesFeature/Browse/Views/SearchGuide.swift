@@ -85,7 +85,7 @@ struct SearchGuideButton: View {
                 Text(title)
             }
         }
-        .buttonStyle(.macDS(isPrimary ? .primary : .secondary, size: Metrics.buttonSize))
+        .buttonStyle(.regularDS(isPrimary ? .primary : .secondary, size: Metrics.buttonSize))
     }
 }
 
@@ -98,8 +98,8 @@ struct SearchGuideButton: View {
         SearchGuideButton(title: L10n.Browse.searchEverywhere, icon: IconKit.search) {}
     }
     .frame(width: 900, height: 600)
-    .background(Color.macCard)
-    .macPalette()
+    .background(Color.regularCard)
+    .regularPalette()
 }
 
 #Preview("Failed, dark") {
@@ -113,7 +113,7 @@ struct SearchGuideButton: View {
         SearchGuideButton(title: L10n.EmptyGuide.clearSearch, isPrimary: false) {}
     }
     .frame(width: 900, height: 600)
-    .background(Color.macCard)
-    .macPalette()
+    .background(Color.regularCard)
+    .regularPalette()
     .preferredColorScheme(.dark)
 }

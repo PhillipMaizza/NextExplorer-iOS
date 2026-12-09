@@ -25,7 +25,7 @@ struct LoginPageSurface: View {
     var body: some View {
         #if os(iOS)
             if horizontalSizeClass == .compact, glow == .accent {
-                Color.macCard
+                Color.regularCard
                     .overlay {
                         EllipticalGradient(
                             colors: [Color.accent.opacity(.opacityWash), Color.accent.opacity(.zero)],
@@ -35,11 +35,11 @@ struct LoginPageSurface: View {
                     }
                     .ignoresSafeArea()
             } else {
-                Color.macCard
+                Color.regularCard
                     .ignoresSafeArea()
             }
         #else
-            Color.macCard
+            Color.regularCard
         #endif
     }
 }
@@ -47,9 +47,9 @@ struct LoginPageSurface: View {
 #Preview("Card") {
     LoginPageSurface()
         .frame(width: 320, height: 420)
-        .macCard()
+        .regularCard()
         .padding(.space24)
-        .macChromeBackground()
+        .regularChromeBackground()
 }
 
 #Preview("iPhone") {

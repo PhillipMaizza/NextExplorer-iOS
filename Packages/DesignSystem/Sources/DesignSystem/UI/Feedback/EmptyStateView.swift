@@ -85,7 +85,7 @@ public struct EmptyStateView: View {
             }
             if let retry {
                 Button(L10n.Common.retry, action: retry)
-                    .buttonStyle(.macDS(.primary))
+                    .buttonStyle(.regularDS(.primary))
                     .padding(.top, .space16)
             }
         }

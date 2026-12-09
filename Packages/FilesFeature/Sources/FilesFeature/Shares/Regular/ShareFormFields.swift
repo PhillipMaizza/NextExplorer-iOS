@@ -156,7 +156,7 @@ private func shareFieldsPreview(target: ShareTarget, usersPhase: DataPhase = .lo
     }
     .padding(.space24)
     .frame(width: ShareFormMetrics.sheetWidth)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }
 
 #Preview("Anyone") {

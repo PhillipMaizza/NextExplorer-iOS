@@ -18,7 +18,7 @@ struct RegularPaneSaveButton: View {
                 RegularSpinner()
             }
             Button(title, action: action)
-                .buttonStyle(.macDS(.primary))
+                .buttonStyle(.regularDS(.primary))
                 .keyboardShortcut(.defaultAction)
                 .disabled(!isEnabled)
         }
@@ -32,5 +32,5 @@ struct RegularPaneSaveButton: View {
         RegularPaneSaveButton(title: L10n.Common.save, isSaving: true, isEnabled: false) {}
     }
     .padding(.space24)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

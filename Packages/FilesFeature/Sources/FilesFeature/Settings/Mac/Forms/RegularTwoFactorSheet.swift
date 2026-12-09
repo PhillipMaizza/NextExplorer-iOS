@@ -32,14 +32,14 @@ struct RegularTwoFactorSheet: View {
             }
             if let error = store.errorMessage {
                 DSNote(error, kind: .error)
-                    .macDialogReveal()
+                    .regularDialogReveal()
             }
             buttons
         }
         .padding(.space24)
         .frame(width: FormSheetMetrics.width)
         .fittedSheetHeight()
-        .macSheetSurface()
+        .regularSheetSurface()
         .presentationSizing(.fitted)
         .animation(DSMotion.stateFade, value: store.phase)
         .animation(DSMotion.stateFade, value: store.passwordPrompt?.action)
@@ -105,7 +105,7 @@ struct RegularTwoFactorSheet: View {
                     onConfirm: onClose
                 ) {
                     Button(L10n.TwoFactor.turnOffButton, role: .destructive) { store.send(.turnOffTapped) }
-                        .buttonStyle(.macDS(.secondary, size: FormSheetMetrics.buttonSize))
+                        .buttonStyle(.regularDS(.secondary, size: FormSheetMetrics.buttonSize))
                 }
             }
         case .enrolling:
@@ -120,11 +120,11 @@ struct RegularTwoFactorSheet: View {
             HStack(spacing: .space8) {
                 Spacer()
                 Button(L10n.TwoFactor.copyCodesButton) { PlatformPasteboard.copySecret(text) }
-                    .buttonStyle(.macDS(.outline, size: FormSheetMetrics.buttonSize))
+                    .buttonStyle(.regularDS(.outline, size: FormSheetMetrics.buttonSize))
                 ShareLink(item: text) { Text(L10n.TwoFactor.shareCodesButton) }
-                    .buttonStyle(.macDS(.outline, size: FormSheetMetrics.buttonSize))
+                    .buttonStyle(.regularDS(.outline, size: FormSheetMetrics.buttonSize))
                 Button(L10n.TwoFactor.recoveryDoneButton) { store.send(.recoveryCodesDoneTapped) }
-                    .buttonStyle(.macDS(.primary, size: FormSheetMetrics.buttonSize))
+                    .buttonStyle(.regularDS(.primary, size: FormSheetMetrics.buttonSize))
                     .keyboardShortcut(.defaultAction)
             }
         }
@@ -217,10 +217,10 @@ struct RegularTwoFactorSheet: View {
                 RegularSpinner()
             }
             Button(L10n.Common.cancel) { store.send(.passwordPromptCancelled) }
-                .buttonStyle(.macDS(.secondary, size: FormSheetMetrics.buttonSize))
+                .buttonStyle(.regularDS(.secondary, size: FormSheetMetrics.buttonSize))
                 .keyboardShortcut(.cancelAction)
             Button(L10n.TwoFactor.passwordConfirmButton) { store.send(.passwordPromptConfirmed) }
-                .buttonStyle(.macDS(prompt.action.confirmStyle, size: FormSheetMetrics.buttonSize))
+                .buttonStyle(.regularDS(prompt.action.confirmStyle, size: FormSheetMetrics.buttonSize))
                 .keyboardShortcut(.defaultAction)
                 .disabled(!store.isPasswordPromptConfirmEnabled || store.isWorking)
         }
@@ -242,7 +242,7 @@ private enum PreviewFixtures {
         var state = TwoFactorFeature.State(serverURL: serverURL, phase: phase)
         edit(&state)
         return RegularTwoFactorSheet(store: Store(initialState: state) { EmptyReducer() }, onClose: {})
-            .background(Color.macCard)
+            .background(Color.regularCard)
     }
 }
 

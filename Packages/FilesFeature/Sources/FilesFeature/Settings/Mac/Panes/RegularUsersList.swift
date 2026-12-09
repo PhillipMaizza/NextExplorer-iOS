@@ -18,7 +18,7 @@ private enum Metrics {
             if isGrouped {
                 content
                     .padding(.space8)
-                    .macGroupedRows()
+                    .regularGroupedRows()
             } else {
                 content
             }
@@ -68,7 +68,7 @@ struct RegularUsersList: View {
                     EmptyGuideTile(icon: IconKit.search)
                 } detail: {
                     Button(L10n.UserManagement.clearSearch) { store.send(.searchQueryChanged("")) }
-                        .buttonStyle(.macDS(.primary))
+                        .buttonStyle(.regularDS(.primary))
                         .padding(.top, .space16)
                 }
             } else if store.users.isEmpty, store.phase.errorMessage == nil, store.phase != .loading {
@@ -76,7 +76,7 @@ struct RegularUsersList: View {
                     EmptyGuideTile(icon: IconKit.plus)
                 } detail: {
                     Button(L10n.UserManagement.createUser) { store.send(.createUserTapped) }
-                        .buttonStyle(.macDS(.primary))
+                        .buttonStyle(.regularDS(.primary))
                         .padding(.top, .space16)
                 }
             }
@@ -100,7 +100,7 @@ struct RegularUsersList: View {
         if store.phase == .loading, store.users.isEmpty {
             RegularSpinner()
                 .frame(maxWidth: .infinity)
-                .macMinHeight(.large)
+                .regularMinHeight(.large)
         } else if let error = store.phase.errorMessage, store.users.isEmpty {
             DSNote(error, kind: .error, actionTitle: L10n.Common.retry) { store.send(.refreshRequested) }
                 .padding(.horizontal, .space4)
@@ -119,7 +119,7 @@ struct RegularUsersList: View {
                 }
                 if index < users.count - 1 {
                     Rectangle()
-                        .fill(Color.macLine)
+                        .fill(Color.regularLine)
                         .frame(height: .borderWidthHairline)
                         .padding(.leading, Metrics.separatorInset)
                         .padding(.trailing, .space12)
@@ -154,17 +154,17 @@ private struct RegularUserListRow: View {
                 }
                 #if os(iOS)
                     IconKit.chevronRight
-                        .foregroundStyle(Color.macChromeSecondary)
+                        .foregroundStyle(Color.regularChromeSecondary)
                         .accessibilityHidden(true)
                 #endif
             }
-            .foregroundStyle(Color.macChromeText)
+            .foregroundStyle(Color.regularChromeText)
             .padding(.horizontal, .space12)
             .frame(maxWidth: .infinity, minHeight: Metrics.rowHeight, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
                     .fill(fill)
-                    .cardShadow(color: isSelected ? .macCardShadow : .clear)
+                    .cardShadow(color: isSelected ? .regularCardShadow : .clear)
             )
             .contentShape(RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous))
         }
@@ -177,9 +177,9 @@ private struct RegularUserListRow: View {
 
     private var fill: Color {
         if isSelected {
-            return .macSelection
+            return .regularSelection
         }
-        return isHovered ? .macChromeHover : .clear
+        return isHovered ? .regularChromeHover : .clear
     }
 }
 
@@ -192,7 +192,7 @@ private func usersListPreview(_ mutate: (inout UserManagementFeature.State) -> V
     mutate(&state)
     return RegularUsersList(store: Store(initialState: state) { EmptyReducer() })
         .frame(width: RegularUsersList.width)
-        .background(Color.macRow)
+        .background(Color.regularRow)
 }
 
 #Preview("Users list") {

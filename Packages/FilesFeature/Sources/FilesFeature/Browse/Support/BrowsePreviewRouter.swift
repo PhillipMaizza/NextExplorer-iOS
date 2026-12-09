@@ -28,7 +28,7 @@ struct BrowsePreviewRouter: View {
             // the preview for the new file, so the image gallery starts on it too.
             routed
                 .id(item.id)
-                .macKeyFocus($focusedItemID, equals: item.id)
+                .regularKeyFocus($focusedItemID, equals: item.id)
                 .onAppear { focusedItemID = item.id }
                 .onChange(of: item.id) { focusedItemID = item.id }
                 .onKeyPress(.leftArrow) { step(by: -1) }

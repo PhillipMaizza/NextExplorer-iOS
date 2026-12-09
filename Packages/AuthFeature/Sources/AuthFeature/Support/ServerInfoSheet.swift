@@ -59,7 +59,7 @@ struct ServerInfoSheet: View {
         .padding(.space24)
         .frame(width: Constants.macWidth)
         .fittedSheetHeight()
-        .macSheetSurface()
+        .regularSheetSurface()
         .presentationSizing(.fitted)
     }
 
@@ -85,13 +85,13 @@ struct ServerInfoSheet: View {
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: .zero)
             Button(button.title, action: action)
-                .buttonStyle(.macDS(button.style, size: FormSheetMetrics.buttonSize))
+                .buttonStyle(.regularDS(button.style, size: FormSheetMetrics.buttonSize))
         }
         .padding(.space16)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .overlay(
             RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                .strokeBorder(Color.macLine)
+                .strokeBorder(Color.regularLine)
         )
     }
 

@@ -63,7 +63,7 @@ struct SelectionInspector: View {
                                 cornerRadius: Metrics.stackTile * Metrics.stackCornerFraction + Metrics.stackRing,
                                 style: .continuous
                             )
-                            .fill(Color.macCard)
+                            .fill(Color.regularCard)
                             .padding(-Metrics.stackRing)
                         )
                         .offset(x: CGFloat(index) * Metrics.stackStep, y: CGFloat(index) * Metrics.stackStep)
@@ -301,7 +301,7 @@ private enum PreviewFixture {
     ) -> some View {
         SelectionInspector(store: store(items, folderSizes: folderSizes, access: access)) {}
             .frame(width: InspectorMetrics.width, height: 880)
-            .background(Color.macCard)
+            .background(Color.regularCard)
     }
 }
 
@@ -359,7 +359,7 @@ private enum PreviewFixture {
             PreviewFixture.file("draft.txt", kind: "txt", size: 2_000, daysAgo: 1),
         ]))
     }
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }
 
 #Preview("Read only") {

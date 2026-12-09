@@ -56,7 +56,7 @@
                 case .location:
                     Text(InspectorLocation.trail(parent: result.path, shareNames: store.receivedShareNames))
                         .truncationMode(.head)
-                        .foregroundStyle(Color.macChromeSecondary)
+                        .foregroundStyle(Color.regularChromeSecondary)
                 }
             } menu: { result in
                 MacSearchHitMenu(
@@ -143,8 +143,8 @@
         }
         BrowseSearchPadTable(store: Store(initialState: state) { BrowseFeature() })
             .frame(width: 900, height: 500)
-            .background(Color.macCard)
-            .macPalette()
+            .background(Color.regularCard)
+            .regularPalette()
     }
 
     #Preview("Results, dark, inspecting") {
@@ -161,8 +161,8 @@
         }
         BrowseSearchPadTable(store: Store(initialState: state) { BrowseFeature() })
             .frame(width: 620, height: 500)
-            .background(Color.macCard)
-            .macPalette()
+            .background(Color.regularCard)
+            .regularPalette()
             .preferredColorScheme(.dark)
     }
 #endif

@@ -94,7 +94,7 @@ struct SharePeoplePopover: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
-                    .fill(isHighlighted ? Color.macSegment : .clear)
+                    .fill(isHighlighted ? Color.regularSegment : .clear)
             )
             .contentShape(Rectangle())
         }

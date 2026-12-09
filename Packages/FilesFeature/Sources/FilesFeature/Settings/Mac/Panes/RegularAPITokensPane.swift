@@ -99,7 +99,7 @@ private struct RegularAPITokenRow: View {
 
     private var keyTile: some View {
         RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-            .fill(Color.macSegment)
+            .fill(Color.regularSegment)
             .frame(width: Metrics.tileSize, height: Metrics.tileSize)
             .overlay {
                 IconKit.keyHorizontal
@@ -107,7 +107,7 @@ private struct RegularAPITokenRow: View {
                     .scaledToFit()
                     .frame(width: Metrics.tileGlyph, height: Metrics.tileGlyph)
                     .rotationEffect(.degrees(Metrics.keyAngle))
-                    .foregroundStyle(Color.macChromeSecondary)
+                    .foregroundStyle(Color.regularChromeSecondary)
             }
             .accessibilityHidden(true)
     }
@@ -121,9 +121,9 @@ private struct RegularAPITokenRow: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: Metrics.menuGlyph, height: Metrics.menuGlyph)
-                .foregroundStyle(Color.macChromeSecondary)
+                .foregroundStyle(Color.regularChromeSecondary)
                 .frame(width: Metrics.menuSize, height: Metrics.menuSize)
-                .background(Circle().fill(Color.macSegment))
+                .background(Circle().fill(Color.regularSegment))
                 .contentShape(Circle())
         }
         .menuStyle(.button)
@@ -158,7 +158,7 @@ struct RegularAPITokensNewButton: View {
                 IconKit.plus
             }
         }
-        .buttonStyle(.macDS(.primary))
+        .buttonStyle(.regularDS(.primary))
         .disabled(store.phase != .loaded || store.hasReachedLimit || store.isWorking)
     }
 }
@@ -193,7 +193,7 @@ private enum PreviewFixtures {
         } tools: {
             RegularAPITokensNewButton(store: store)
         }
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
         .previewCanvas(.settingsPane)
     }
 }

@@ -94,7 +94,7 @@ struct FavoriteEditDialog: View {
                 }
             }
             Rectangle()
-                .fill(Color.macLine)
+                .fill(Color.regularLine)
                 .frame(height: .borderWidthHairline)
             HStack(spacing: .space12) {
                 sectionTitle(L10n.Favorites.editColorLabel)
@@ -102,8 +102,8 @@ struct FavoriteEditDialog: View {
             }
         }
         .padding(.space16)
-        .background(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous).fill(Color.macField))
-        .overlay(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous).strokeBorder(Color.macLine))
+        .background(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous).fill(Color.regularField))
+        .overlay(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous).strokeBorder(Color.regularLine))
     }
 
     private func sectionTitle(_ title: String) -> some View {

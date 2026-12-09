@@ -39,10 +39,10 @@
                     .multilineTextAlignment(.center)
                 HStack(spacing: .space12) {
                     Button(L10n.Common.retry, action: onRetry)
-                        .buttonStyle(.macDS(.primary))
+                        .buttonStyle(.regularDS(.primary))
                     if let download {
                         Button(L10n.Common.download, action: download.perform)
-                            .buttonStyle(.macDS(.outline))
+                            .buttonStyle(.regularDS(.outline))
                     }
                 }
                 .padding(.top, .space8)
@@ -80,7 +80,7 @@
         )
         .environment(\.macPreviewDownload, MacPreviewDownload {})
         .frame(width: 640, height: 440)
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 
     #Preview("Damaged, no download") {
@@ -90,6 +90,6 @@
             onRetry: {}
         )
         .frame(width: 640, height: 440)
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 #endif

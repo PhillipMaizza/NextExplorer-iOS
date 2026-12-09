@@ -46,7 +46,7 @@ struct MainTabSidebar: View {
             #endif
             sidebarFooter
         }
-        .macChromeBackground()
+        .regularChromeBackground()
         #if os(iOS)
             .ignoresSafeArea(.keyboard, edges: .bottom)
         #endif
@@ -54,8 +54,8 @@ struct MainTabSidebar: View {
 
     private var sidebarFooter: some View {
         VStack(alignment: .leading, spacing: 0) {
-            SidebarRow(title: L10n.TipJar.title, icon: IconKit.macSidebarCoffee, size: .regular, action: openTipJar)
-            SidebarRow(title: L10n.Settings.rowSupport, icon: IconKit.macSidebarHelp, size: .regular) {
+            SidebarRow(title: L10n.TipJar.title, icon: IconKit.regularSidebarCoffee, size: .regular, action: openTipJar)
+            SidebarRow(title: L10n.Settings.rowSupport, icon: IconKit.regularSidebarHelp, size: .regular) {
                 openURL(AppLinks.supportMail)
             }
             settingsRow
@@ -70,7 +70,7 @@ struct MainTabSidebar: View {
         #if os(macOS)
             SidebarRow(
                 title: L10n.Tab.settings,
-                icon: IconKit.macSidebarSettings,
+                icon: IconKit.regularSidebarSettings,
                 size: .regular,
                 shortcut: MacShortcutHint.settings
             ) {
@@ -79,7 +79,7 @@ struct MainTabSidebar: View {
         #else
             SidebarRow(
                 title: L10n.Tab.settings,
-                icon: IconKit.macSidebarSettings,
+                icon: IconKit.regularSidebarSettings,
                 isSelected: store.selectedTab == .settings,
                 size: .regular
             ) {

@@ -105,7 +105,7 @@
     #Preview("Trash, iPad landscape, dark") {
         ListGuideView(guide: .trash(retentionDays: 30))
             .frame(width: 1000, height: 600)
-            .background(Color.macCard)
+            .background(Color.regularCard)
             .environment(\.isRegularLayout, true)
             .preferredColorScheme(.dark)
     }

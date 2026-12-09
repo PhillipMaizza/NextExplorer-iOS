@@ -49,7 +49,7 @@ struct ShareLinkField: View {
         }
         .padding(.horizontal, .space12)
         .padding(.vertical, .space16)
-        .macGroupedRows()
+        .regularGroupedRows()
     }
 
     private var disclosure: some View {
@@ -115,5 +115,5 @@ struct ShareLinkField: View {
     }
     .padding(InspectorMetrics.padding)
     .frame(width: InspectorMetrics.width)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

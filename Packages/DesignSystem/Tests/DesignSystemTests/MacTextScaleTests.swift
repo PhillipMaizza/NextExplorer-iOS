@@ -14,9 +14,9 @@
 
         @Test("large titles stop growing at the largest scaled size")
         func largeTitlesAreCapped() {
-            #expect(Typography.TextType.display.macPointSize(scale: 1.4) == Typography.TextType.display
-                .macPointSize(scale: 1))
-            #expect(Typography.TextType.headline1.macPointSize(scale: 1.4) == TextScale.largestScaledPointSize)
+            #expect(Typography.TextType.display.regularPointSize(scale: 1.4) == Typography.TextType.display
+                .regularPointSize(scale: 1))
+            #expect(Typography.TextType.headline1.regularPointSize(scale: 1.4) == TextScale.largestScaledPointSize)
         }
 
         @Test("native controls step up in size as the text grows")

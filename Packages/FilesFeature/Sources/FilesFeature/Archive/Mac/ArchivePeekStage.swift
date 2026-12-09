@@ -30,7 +30,7 @@
                 }
             }
             .padding(.space24)
-            .background(Color.macChrome)
+            .background(Color.regularChrome)
         }
 
         @ViewBuilder
@@ -98,7 +98,7 @@
                     if let text {
                         CodeEditorView(kind: item.kind, text: .constant(text), isEditable: false)
                             .background(
-                                Color.macCard,
+                                Color.regularCard,
                                 in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
                             )
                     } else {

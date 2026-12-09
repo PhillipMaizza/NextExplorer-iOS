@@ -38,7 +38,7 @@ public struct DialogChoiceRow: View {
                     .frame(width: Metrics.glyph, height: Metrics.glyph)
                     .foregroundStyle(Color.primaryDS)
                     .frame(width: .size32, height: .size32)
-                    .background(Metrics.tileShape.fill(Color.macSegment))
+                    .background(Metrics.tileShape.fill(Color.regularSegment))
                 VStack(alignment: .leading, spacing: .zero) {
                     Text(title).type(.body2(.semibold))
                     if let subtitle {
@@ -53,7 +53,7 @@ public struct DialogChoiceRow: View {
                     .accessibilityHidden(true)
             }
             .padding(.vertical, .space8)
-            .macMinHeight(points: Metrics.minHeight)
+            .regularMinHeight(points: Metrics.minHeight)
             .padding(.horizontal, .space16)
             .background(Color.accent.opacity(isSelected ? .opacityFaint : .zero))
             .contentShape(Rectangle())

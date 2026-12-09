@@ -115,12 +115,12 @@
             HStack(spacing: Metrics.buttonSpacing) {
                 if model.canViewAsText {
                     Button(L10n.OpenWith.viewAsText) { model.viewAsText() }
-                        .buttonStyle(.macDS(.outline))
+                        .buttonStyle(.regularDS(.outline))
                 }
                 if let preferred = apps?.preferred {
                     if others.isEmpty {
                         Button { model.open(with: nil) } label: { openLabel(preferred) }
-                            .buttonStyle(.macDS(.primary))
+                            .buttonStyle(.regularDS(.primary))
                     } else {
                         MacSplitButton(menuLabel: L10n.OpenWith.openWith) {
                             model.open(with: nil)
@@ -136,7 +136,7 @@
                     }
                 } else if apps != nil, !model.canViewAsText, let download {
                     Button(L10n.Common.download, action: download.perform)
-                        .buttonStyle(.macDS(.primary))
+                        .buttonStyle(.regularDS(.primary))
                 }
             }
             .disabled(model.isWorking)

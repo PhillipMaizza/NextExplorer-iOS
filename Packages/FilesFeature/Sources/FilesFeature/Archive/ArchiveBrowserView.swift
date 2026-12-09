@@ -147,7 +147,7 @@
                     EmptyGuideTile(icon: IconKit.archiveDocument)
                 } detail: {
                     Button(L10n.Common.close) { onDismiss() }
-                        .buttonStyle(.macDS(.secondary))
+                        .buttonStyle(.regularDS(.secondary))
                         .padding(.top, .space8)
                 }
             } else {

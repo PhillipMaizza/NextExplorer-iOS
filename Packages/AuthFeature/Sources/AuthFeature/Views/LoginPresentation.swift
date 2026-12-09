@@ -47,7 +47,7 @@ extension View {
         padding(LoginDialogMetrics.padding)
             .frame(width: LoginDialogMetrics.width)
             .fittedSheetHeight()
-            .macSheetSurface()
+            .regularSheetSurface()
             .presentationSizing(.fitted)
     }
 }

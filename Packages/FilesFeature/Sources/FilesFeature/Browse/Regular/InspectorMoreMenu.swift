@@ -302,5 +302,5 @@ struct DeleteMenuButton: View {
     return ActionMenuPanel {
         InspectorMoreMenu(store: Store(initialState: state) { BrowseFeature() }, item: item) { _ in }
     }
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

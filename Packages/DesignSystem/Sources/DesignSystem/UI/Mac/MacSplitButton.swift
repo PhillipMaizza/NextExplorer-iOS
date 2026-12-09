@@ -23,7 +23,7 @@
         public var body: some View {
             HStack(spacing: .borderWidthHairline) {
                 Button(action: action) { label }
-                    .buttonStyle(MacSplitHalfStyle(padding: DSButtonSize.medium.macPadding))
+                    .buttonStyle(MacSplitHalfStyle(padding: DSButtonSize.medium.regularPadding))
                 Menu(content: items) {
                     IconKit.chevronDown
                         .imageScale(.small)
@@ -36,7 +36,7 @@
                 .accessibilityLabelWithTooltip(menuLabel)
             }
             .clipShape(ButtonShape.pill)
-            .macDisabledDim()
+            .regularDisabledDim()
         }
     }
 
@@ -45,12 +45,12 @@
 
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
-                .type(DSButtonSize.medium.macTextType)
+                .type(DSButtonSize.medium.regularTextType)
                 .lineLimit(1)
-                .foregroundStyle(DSButtonStyle.primary.macForeground(isDestructive: false, tone: .neutral))
+                .foregroundStyle(DSButtonStyle.primary.regularForeground(isDestructive: false, tone: .neutral))
                 .padding(.horizontal, padding)
-                .macMinHeight(DSButtonSize.medium.macHeight)
-                .background(DSButtonStyle.primary.macFill)
+                .regularMinHeight(DSButtonSize.medium.regularHeight)
+                .background(DSButtonStyle.primary.regularFill)
                 .modifier(ButtonInteraction(shape: Rectangle(), isPressed: configuration.isPressed))
         }
     }
@@ -70,6 +70,6 @@
             .disabled(true)
         }
         .padding(.space24)
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 #endif

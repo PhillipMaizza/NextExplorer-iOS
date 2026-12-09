@@ -2,7 +2,7 @@ import CoreModels
 import SwiftUI
 
 public extension View {
-    func cardShadow(color: Color = .macCardShadow) -> some View {
+    func cardShadow(color: Color = .regularCardShadow) -> some View {
         shadow(color: color, radius: 1.5, y: 1)
     }
 }
@@ -119,7 +119,7 @@ public struct PaneCrumbs: View {
                     IconKit.chevronRight
                         .resizable()
                         .scaledToFit()
-                        .macSquare(Metrics.crumbGlyph)
+                        .regularSquare(Metrics.crumbGlyph)
                         .accessibilityHidden(true)
                 }
                 if index == crumbs.count - 1 {
@@ -180,7 +180,7 @@ public struct PaneCard<Content: View, Tools: View>: View {
         .clipShape(SplitCardShape(reserve: reserve))
         .background(
             SplitCardShape(reserve: reserve)
-                .fill(Color.macCard)
+                .fill(Color.regularCard)
                 .cardShadow()
         )
         .padding([.trailing, .bottom], PaneInset.card)
@@ -242,9 +242,9 @@ private struct SplitCardShape: Shape {
                 }
             }
         } tools: {
-            Button(SampleName.saveChanges) {}.buttonStyle(.macDS(.primary))
+            Button(SampleName.saveChanges) {}.buttonStyle(.regularDS(.primary))
         }
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
         .previewCanvas(.settingsPane)
     }
 
@@ -258,7 +258,7 @@ private struct SplitCardShape: Shape {
                 }
             }
         }
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
         .previewCanvas(.settingsPane)
     }
 
@@ -267,7 +267,7 @@ private struct SplitCardShape: Shape {
             DSSegmentedControl("Shared", options: ["By me", "With me"], selection: .constant("By me")) { $0 }
         }
         .frame(width: 700)
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 #endif
 
@@ -283,6 +283,6 @@ private struct SplitCardShape: Shape {
         bottom: PaneInset.listGap
     )
     .frame(width: 700)
-    .background(Color.macCard)
-    .macTextScale(TextScale.range.upperBound)
+    .background(Color.regularCard)
+    .regularTextScale(TextScale.range.upperBound)
 }

@@ -56,7 +56,7 @@ struct LoginFloodCircle: View {
 }
 
 #Preview("Flood") {
-    Color.macCard
+    Color.regularCard
         .overlay {
             LoginFloodCircle(seed: CGRect(x: 180, y: 400, width: 200, height: 48))
         }

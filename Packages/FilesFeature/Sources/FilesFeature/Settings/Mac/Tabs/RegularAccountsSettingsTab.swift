@@ -84,12 +84,12 @@ struct RegularAccountsSettingsTab: View {
         HStack(spacing: .space8) {
             if !account.isActive {
                 Button(L10n.MacSettings.switchAccount) { store.send(.switchAccountTapped(account.id)) }
-                    .buttonStyle(.macDS(.primary))
+                    .buttonStyle(.regularDS(.primary))
             }
             Button(L10n.MacSettings.signOut, role: .destructive) {
                 store.send(account.isActive ? .signOutButtonTapped : .removeAccountTapped(account))
             }
-            .buttonStyle(.macDS(.secondary))
+            .buttonStyle(.regularDS(.secondary))
         }
         .disabled(store.isSigningOut)
     }
@@ -127,7 +127,7 @@ private struct RegularAccountRow: View {
                 DSChip(text: L10n.Settings.badgeActive, tone: .green)
             } else if !isSelected {
                 Button(L10n.MacSettings.switchAccount) { store.send(.switchAccountTapped(account.id)) }
-                    .buttonStyle(.macDS(.secondary, size: .small))
+                    .buttonStyle(.regularDS(.secondary, size: .small))
                     .fixedSize()
             }
         }
@@ -135,12 +135,12 @@ private struct RegularAccountRow: View {
         .background {
             if isSelected {
                 RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                    .fill(Color.macSelection)
+                    .fill(Color.regularSelection)
                     .elevation(.level1)
                     .padding(.space4)
             }
         }
-        .macSelectable(isSelected: isSelected, onSelect: onSelect)
+        .regularSelectable(isSelected: isSelected, onSelect: onSelect)
         .accessibilityLabel(account.isActive
             ? L10n.Settings.accountActiveLabel(account.displayName, account.serverHost)
             : L10n.Common.pair(account.displayName, account.serverHost))

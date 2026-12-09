@@ -23,8 +23,8 @@ public struct InfoButton: View {
             IconKit.info
                 .resizable()
                 .scaledToFit()
-                .macSquare(Constants.iconSize)
-                .foregroundStyle(Color.macChromeSecondary)
+                .regularSquare(Constants.iconSize)
+                .foregroundStyle(Color.regularChromeSecondary)
                 .padding(.space2)
                 .contentShape(Rectangle())
         }
@@ -69,5 +69,5 @@ public struct InfoLabel: View {
     }
     .padding()
     .previewCanvas(.control)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

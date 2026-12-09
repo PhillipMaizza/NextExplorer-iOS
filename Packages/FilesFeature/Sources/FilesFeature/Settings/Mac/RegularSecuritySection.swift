@@ -66,7 +66,7 @@ struct RegularSecuritySection: View {
 
     private func actionButton(_ title: String, action: @escaping () -> Void) -> some View {
         Button(title, action: action)
-            .buttonStyle(.macDS(.secondary, size: .small))
+            .buttonStyle(.regularDS(.secondary, size: .small))
             .fixedSize()
     }
 }
@@ -76,7 +76,7 @@ struct RegularSecuritySection: View {
         RegularSecuritySection(store: Store(initialState: .preview) { SettingsFeature() })
     }
     .previewCanvas(.settingsPane)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }
 
 #Preview("On") {
@@ -84,5 +84,5 @@ struct RegularSecuritySection: View {
         RegularSecuritySection(store: Store(initialState: .previewRequiringSignIn) { SettingsFeature() })
     }
     .previewCanvas(.settingsPane)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

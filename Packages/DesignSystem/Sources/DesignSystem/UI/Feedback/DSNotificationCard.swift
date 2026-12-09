@@ -39,7 +39,7 @@
 
         private var surface: some View {
             shape
-                .fill(Color.macRaisedSurface)
+                .fill(Color.regularRaisedSurface)
                 .elevation(.level4)
         }
 
@@ -93,14 +93,14 @@
         private var actions: some View {
             if message.actionTitle != nil && message.action != nil || message.transfer != nil {
                 HStack(spacing: .space8) {
-                    Spacer(minLength: .zero)
                     if let transfer = message.transfer {
                         Button(transfer.cancelTitle, action: transfer.cancel)
-                            .buttonStyle(.macDS(.outline, size: .small))
+                            .buttonStyle(.regularDS(.outline, size: .small))
                     }
+                    Spacer(minLength: .zero)
                     if let actionTitle = message.actionTitle, message.action != nil {
                         Button(actionTitle, action: onAction)
-                            .buttonStyle(.macDS(.primary, size: .small))
+                            .buttonStyle(.regularDS(.primary, size: .small))
                     }
                 }
                 .padding(.top, .space16)
@@ -136,7 +136,7 @@
                 onClose: {}
             )
             .padding(.space40)
-            .background(Color.macChrome)
+            .background(Color.regularChrome)
         }
     }
 

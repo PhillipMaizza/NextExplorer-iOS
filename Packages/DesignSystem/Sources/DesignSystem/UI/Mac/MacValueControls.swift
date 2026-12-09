@@ -36,7 +36,7 @@ public struct RegularSlider: View {
             let travel = proxy.size.width
             let knobX = travel * fraction
             ZStack(alignment: .leading) {
-                Capsule().fill(Color.macSegment).frame(height: .size6)
+                Capsule().fill(Color.regularSegment).frame(height: .size6)
                 Capsule().fill(Color.accent).frame(width: knobX, height: .size6)
                 Circle()
                     .fill(Color.white)
@@ -56,7 +56,7 @@ public struct RegularSlider: View {
         }
         .frame(width: Constants.sliderWidth, height: .size18)
         .environment(\.layoutDirection, .leftToRight)
-        .macDisabledDim()
+        .regularDisabledDim()
         .accessibilityRepresentation {
             Slider(
                 value: Binding(get: { Double(value) }, set: { onChange(Int($0.rounded())) }),
@@ -148,16 +148,16 @@ public struct RegularStepper: View {
                 onChange(min(value + step, range.upperBound))
             }
         }
-        .macMinHeight(.regular)
-        .background(Constants.stepperShape.fill(Color.macField))
+        .regularMinHeight(.regular)
+        .background(Constants.stepperShape.fill(Color.regularField))
         .overlay(
             Constants.stepperShape.strokeBorder(
-                isValueFocused ? Color.accent : Color.macLine,
+                isValueFocused ? Color.accent : Color.regularLine,
                 lineWidth: .borderWidthHairline
             )
         )
         .clipShape(Constants.stepperShape)
-        .macDisabledDim()
+        .regularDisabledDim()
         .accessibilityElement(children: .contain)
         .accessibilityLabel(label)
     }
@@ -184,10 +184,10 @@ public struct RegularStepper: View {
             icon
                 .resizable()
                 .scaledToFit()
-                .macSquare(Constants.stepperGlyph)
-                .foregroundStyle(Color.macChromeText)
+                .regularSquare(Constants.stepperGlyph)
+                .foregroundStyle(Color.regularChromeText)
                 .frame(width: Constants.stepperButtonWidth)
-                .macMinHeight(.regular)
+                .regularMinHeight(.regular)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -209,5 +209,5 @@ public struct RegularStepper: View {
             .disabled(true)
     }
     .padding(.space24)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

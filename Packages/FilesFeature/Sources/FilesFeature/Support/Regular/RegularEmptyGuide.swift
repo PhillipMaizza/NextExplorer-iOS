@@ -53,7 +53,7 @@
                 .accessibilityElement(children: .combine)
                 if showsBrowse, let showBrowse {
                     Button(L10n.EmptyGuide.goToBrowse) { showBrowse() }
-                        .buttonStyle(.macDS(.primary, size: .large))
+                        .buttonStyle(.regularDS(.primary, size: .large))
                         .padding(.top, Metrics.buttonTopGap)
                 }
             }
@@ -68,8 +68,8 @@
             .environment(\.isRegularLayout, true)
             .environment(\.showBrowse, SectionOpener {})
             .frame(width: size.width, height: size.height)
-            .background(Color.macCard)
-            .macPalette()
+            .background(Color.regularCard)
+            .regularPalette()
     }
 
     #Preview("Favorites, landscape") {

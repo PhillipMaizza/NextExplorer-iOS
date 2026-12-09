@@ -28,7 +28,7 @@ struct RegularOfflineManagePane: View {
                 FormGroup {
                     if store.isEmpty {
                         FormRow {
-                            Text(L10n.Offline.manageEmpty).foregroundStyle(Color.macChromeSecondary)
+                            Text(L10n.Offline.manageEmpty).foregroundStyle(Color.regularChromeSecondary)
                         } control: {
                             EmptyView()
                         }
@@ -44,7 +44,7 @@ struct RegularOfflineManagePane: View {
                     Label { Text(L10n.Settings.sectionStorage) } icon: { IconKit.back }
                         .labelStyle(.titleAndIcon)
                 })
-                .buttonStyle(.macDS(.secondary))
+                .buttonStyle(.regularDS(.secondary))
             #endif
         }
         .navigationTitle(L10n.Offline.manageTitle)
@@ -71,12 +71,12 @@ struct RegularOfflineManagePane: View {
         } control: {
             HStack(spacing: .space16) {
                 Text(FileSizeFormat.string(usage.sizeBytes))
-                    .foregroundStyle(Color.macChromeSecondary)
+                    .foregroundStyle(Color.regularChromeSecondary)
                     .monospacedDigit()
                 Button(L10n.Common.remove, role: .destructive) {
                     store.send(.removeTapped(path: usage.root.path))
                 }
-                .buttonStyle(.macDS(.secondary, size: .small))
+                .buttonStyle(.regularDS(.secondary, size: .small))
             }
         }
     }

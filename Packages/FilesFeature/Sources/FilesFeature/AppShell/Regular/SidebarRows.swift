@@ -52,7 +52,7 @@ extension EnvironmentValues {
         var body: some View {
             Button { toggle() } label: {
                 IconKit.sidebarToggle
-                    .foregroundStyle(Color.macChromeText)
+                    .foregroundStyle(Color.regularChromeText)
                     .frame(width: Constants.brandHeight, height: Constants.brandHeight)
                     .contentShape(Circle())
             }
@@ -118,7 +118,7 @@ struct SidebarIdentity: View {
                 #if os(macOS)
                     Text(AppIdentity.name)
                         .type(.headline4)
-                        .foregroundStyle(Color.macChromeText)
+                        .foregroundStyle(Color.regularChromeText)
                         .lineLimit(1)
                 #endif
                 Spacer(minLength: .zero)
@@ -132,7 +132,7 @@ struct SidebarIdentity: View {
                 cornerRadius: isRail ? Constants.railRadius : Constants.rowRadius,
                 style: .continuous
             )
-            .fill(isHovered ? Color.macChromeHover : .clear)
+            .fill(isHovered ? Color.regularChromeHover : .clear)
         )
         .contentShape(Rectangle())
     }
@@ -205,12 +205,12 @@ struct SidebarRow<Trailing: View>: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: size.iconSize, height: size.iconSize)
-                    .foregroundStyle(isSelected ? Color.accent : Color.macChromeSecondary)
+                    .foregroundStyle(isSelected ? Color.accent : Color.regularChromeSecondary)
                     .accessibilityHidden(true)
                 if !isRail {
                     Text(title)
                         .type(size.textType(isSelected: isSelected))
-                        .foregroundStyle(Color.macChromeText)
+                        .foregroundStyle(Color.regularChromeText)
                         .lineLimit(1)
                     Spacer(minLength: .zero)
                     if hasDot {
@@ -219,7 +219,7 @@ struct SidebarRow<Trailing: View>: View {
                     }
                     #if os(macOS)
                         if let shortcut {
-                            MacKeyHint(shortcut, isHighlighted: isSelected)
+                            RegularKeyHint(shortcut, isHighlighted: isSelected)
                         }
                     #endif
                     trailing()
@@ -277,14 +277,14 @@ extension View {
         return background {
             if isSelected {
                 shape
-                    .fill(Color.macSelection)
+                    .fill(Color.regularSelection)
                     .shadow(
-                        color: .macCardShadow,
+                        color: .regularCardShadow,
                         radius: Constants.selectionShadowRadius,
                         y: Constants.selectionShadowOffset
                     )
             } else if isHovered {
-                shape.fill(Color.macChromeHover)
+                shape.fill(Color.regularChromeHover)
             }
         }
         .contentShape(Rectangle())
@@ -332,7 +332,7 @@ enum MacShortcutHint {
     VStack(spacing: 0) {
         SidebarRow(
             title: L10n.Tab.browse,
-            icon: IconKit.macSidebarBrowse,
+            icon: IconKit.regularSidebarBrowse,
             isSelected: true,
             size: .regular,
             shortcut: MacShortcutHint.tab(1),
@@ -340,13 +340,13 @@ enum MacShortcutHint {
         )
         SidebarRow(
             title: L10n.Tab.offline,
-            icon: IconKit.macSidebarOffline,
+            icon: IconKit.regularSidebarOffline,
             size: .regular,
             shortcut: MacShortcutHint.tab(4),
             hasDot: true,
             action: {}
         )
-        SidebarRow(title: L10n.Tab.settings, icon: IconKit.macSidebarSettings, size: .regular, action: {})
+        SidebarRow(title: L10n.Tab.settings, icon: IconKit.regularSidebarSettings, size: .regular, action: {})
     }
     .padding()
     .frame(width: SidebarWidth.ideal)

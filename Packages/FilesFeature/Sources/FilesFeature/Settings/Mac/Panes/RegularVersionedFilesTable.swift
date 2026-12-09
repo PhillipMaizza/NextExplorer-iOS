@@ -26,7 +26,7 @@ struct RegularVersionedFilesTable: View {
                 Text(L10n.VersionedFiles.none)
                     .type(.body2(.regular), style: .secondary)
                     .padding(.horizontal, .space12)
-                    .macMinHeight(.large)
+                    .regularMinHeight(.large)
             }
             ForEach(Array(store.files.enumerated()), id: \.element.id) { index, file in
                 let isExpanded = store.expanded.contains(file.id)
@@ -82,7 +82,7 @@ private struct RegularVersionedFileRow: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Text(L10n.VersionedFiles.rowSummary(file.versions, TrashSettingsView.bytes(file.bytes)))
                     .type(.body2(.regular))
-                    .foregroundStyle(Color.macChromeSecondary)
+                    .foregroundStyle(Color.regularChromeSecondary)
                     .frame(width: Metrics.versionsWidth, alignment: .leading)
                 DSChip(text: VersionedFileWords.state(file.state), tone: file.state.tone)
                     .frame(width: Metrics.stateWidth, alignment: .trailing)
@@ -101,7 +101,7 @@ private struct RegularVersionedFileRow: View {
     return RegularVersionedFilesTable(store: Store(initialState: state) { EmptyReducer() })
         .padding(.space32)
         .previewCanvasWidth(.table)
-        .background(Color.macCard)
+        .background(Color.regularCard)
 }
 
 #Preview("Table, empty") {
@@ -111,5 +111,5 @@ private struct RegularVersionedFileRow: View {
     return RegularVersionedFilesTable(store: Store(initialState: state) { EmptyReducer() })
         .padding(.space32)
         .previewCanvasWidth(.table)
-        .background(Color.macCard)
+        .background(Color.regularCard)
 }

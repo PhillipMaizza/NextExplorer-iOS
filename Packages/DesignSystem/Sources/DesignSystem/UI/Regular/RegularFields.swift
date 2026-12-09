@@ -49,8 +49,8 @@ public struct DSSecureField: View {
                 reveal.icon
                     .resizable()
                     .scaledToFit()
-                    .foregroundStyle(Color.macChromeSecondary)
-                    .macSquare(.size20)
+                    .foregroundStyle(Color.regularChromeSecondary)
+                    .regularSquare(.size20)
             }
             .buttonStyle(.borderless)
             .dsMinimumHitTarget()
@@ -59,8 +59,8 @@ public struct DSSecureField: View {
         }
         .padding(.leading, .space12)
         .padding(.trailing, .space8)
-        .macFieldChrome(isFocused: isFocused, isInvalid: isInvalid, size: fieldSize)
-        .macAccentCaret(isFocused: isFocused, isRevealed: reveal.isRevealed)
+        .regularFieldChrome(isFocused: isFocused, isInvalid: isInvalid, size: fieldSize)
+        .regularAccentCaret(isFocused: isFocused, isRevealed: reveal.isRevealed)
     }
 
     private var revealLabel: String {
@@ -105,13 +105,13 @@ public struct RegularPathField: View {
                 .truncationMode(.head)
             Spacer(minLength: .space8)
             Button(L10n.MacSettings.choose, action: onChoose)
-                .buttonStyle(.macDS(.secondary, size: .small))
+                .buttonStyle(.regularDS(.secondary, size: .small))
         }
     }
 }
 
 public extension View {
-    func macAccentCaret(isFocused: Bool, isRevealed: Bool) -> some View {
+    func regularAccentCaret(isFocused: Bool, isRevealed: Bool) -> some View {
         #if os(macOS)
             background(RegularAccentCaret(isFocused: isFocused, isRevealed: isRevealed))
         #else
@@ -147,13 +147,13 @@ public extension View {
 
 #Preview("Large field") {
     VStack(spacing: .space12) {
-        TextField("", text: .constant(""), prompt: Text(L10n.Login.identifierField)).macLargeField(isFocused: false)
-        TextField("", text: .constant("phillip")).macLargeField(isFocused: true)
-        TextField("", text: .constant("phillip")).macLargeField(isFocused: false, isInvalid: true)
+        TextField("", text: .constant(""), prompt: Text(L10n.Login.identifierField)).regularLargeField(isFocused: false)
+        TextField("", text: .constant("phillip")).regularLargeField(isFocused: true)
+        TextField("", text: .constant("phillip")).regularLargeField(isFocused: false, isInvalid: true)
     }
     .padding(.space24)
     .frame(width: FormSheetMetrics.width)
-    .macCard()
+    .regularCard()
 }
 
 #Preview("Path field") {

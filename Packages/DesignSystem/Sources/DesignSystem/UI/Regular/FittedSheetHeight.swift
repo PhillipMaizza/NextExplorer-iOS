@@ -99,5 +99,5 @@ private struct FittedSheetHeight: ViewModifier {
     .padding(.space24)
     .fittedSheetHeight()
     .frame(width: FormSheetMetrics.width)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

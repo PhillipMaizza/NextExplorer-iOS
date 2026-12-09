@@ -138,7 +138,7 @@ public struct EmptyGuideBullet: View {
 private extension View {
     var guideBulletSquare: some View {
         #if os(macOS)
-            macSquare(.iconSmall)
+            regularSquare(.iconSmall)
         #elseif os(iOS)
             frame(width: .iconSmall, height: .iconSmall)
         #endif
@@ -153,20 +153,20 @@ private extension View {
             EmptyGuideBullet(icon: IconKit.time, text: "Items stay here for 30 days.")
             EmptyGuideBullet(icon: IconKit.restore, text: "Restore puts an item back where it was.")
         }
-        .background(Color.macCard)
+        .background(Color.regularCard)
         .previewCanvas(.settingsPane)
     }
 
     #Preview("Empty guide, largest text, dark") {
         EmptyGuide(title: "Nothing shared with you") {
-            EmptyGuideTile(icon: IconKit.macSidebarShared)
+            EmptyGuideTile(icon: IconKit.regularSidebarShared)
         } detail: {
             Text(verbatim: "Files people share with you show up here.")
                 .type(.body1(.regular), style: .secondary)
         }
-        .background(Color.macCard)
+        .background(Color.regularCard)
         .previewCanvas(.settingsPane)
-        .macTextScale(TextScale.range.upperBound)
+        .regularTextScale(TextScale.range.upperBound)
         .environment(\.colorScheme, .dark)
     }
 #elseif os(iOS)

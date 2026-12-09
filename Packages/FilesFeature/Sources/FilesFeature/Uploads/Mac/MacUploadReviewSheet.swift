@@ -47,7 +47,7 @@
                 }
                 if store.skippedCount > 0 {
                     DSNote(L10n.Uploads.stagingSkipped(store.skippedCount), kind: .warning, surface: .plain)
-                        .macDialogReveal()
+                        .regularDialogReveal()
                 }
             }
         }
@@ -72,10 +72,10 @@
                 }
                 Spacer(minLength: .space8)
                 Button(store.hasDestination ? L10n.Common.change : L10n.MacSettings.choose) { store.send(.pathTapped) }
-                    .buttonStyle(.macDS(store.hasDestination ? .outline : .primary, size: .small))
+                    .buttonStyle(.regularDS(store.hasDestination ? .outline : .primary, size: .small))
             }
             .padding(.space12)
-            .background(Color.macRow, in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
+            .background(Color.regularRow, in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
             .animation(DSMotion.stateFade, value: store.hasDestination)
         }
 
@@ -101,8 +101,8 @@
                                 Spacer(minLength: .zero)
                             }
                             .frame(minHeight: Metrics.rowContent)
-                            .macListRow(isSelected: false)
-                            .macDialogReveal()
+                            .regularListRow(isSelected: false)
+                            .regularDialogReveal()
                         }
                     }
                     .animation(DSMotion.stateFade, value: store.files.count)
@@ -118,11 +118,11 @@
                     Label { Text(L10n.Uploads.reviewAddMore) } icon: { IconKit.plus }
                         .frame(maxWidth: .infinity, minHeight: Metrics.rowContent, alignment: .leading)
                 }
-                .buttonStyle(.macDS(.tertiary, size: .small))
+                .buttonStyle(.regularDS(.tertiary, size: .small))
                 .padding(.horizontal, .space12)
                 .disabled(store.isPreparing)
             }
-            .background(Color.macRow, in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
+            .background(Color.regularRow, in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
         }
 
         private func fileRow(_ file: PickedFile) -> some View {
@@ -144,10 +144,10 @@
                     store.send(.removeFileTapped(id: file.id), animation: DSMotion.listDiff)
                 }
             }
-            .foregroundStyle(Color.macChromeText)
+            .foregroundStyle(Color.regularChromeText)
             .padding(.vertical, Metrics.rowPadding)
             .frame(minHeight: Metrics.rowHeight)
-            .macListRow(isSelected: false)
+            .regularListRow(isSelected: false)
         }
 
         private func hint(_ text: String) -> some View {

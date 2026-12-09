@@ -117,7 +117,7 @@ struct RegularStorageSettingsTab: View {
                 Spacer(minLength: .zero)
             } control: {
                 Button(L10n.Settings.rowClearCache) { store.send(.clearCacheTapped) }
-                    .buttonStyle(.macDS(.secondary, size: .small))
+                    .buttonStyle(.regularDS(.secondary, size: .small))
                     .disabled(store.clearCachePhase.isRunning || store.cacheSize == 0)
             }
         }
@@ -141,7 +141,7 @@ struct RegularStorageSettingsTab: View {
                     }
                 } control: {
                     Button(L10n.Offline.settingsRow) { store.send(.offlineDownloadButtonTapped) }
-                        .buttonStyle(.macDS(.secondary, size: .small))
+                        .buttonStyle(.regularDS(.secondary, size: .small))
                 }
             }
             if !progress.isActive, store.offlineSize > 0 {
@@ -149,7 +149,7 @@ struct RegularStorageSettingsTab: View {
                     FormRow(L10n.Offline.manageRow) {
                         IconKit.chevronRight
                             .imageScale(.small)
-                            .foregroundStyle(Color.macChromeSecondary)
+                            .foregroundStyle(Color.regularChromeSecondary)
                     }
                     .contentShape(Rectangle())
                 }
@@ -182,11 +182,11 @@ struct RegularStorageSettingsTab: View {
                 FormRow {
                     HStack(spacing: .space8) {
                         Button(L10n.Offline.resyncRow) { store.send(.resyncOfflineTapped) }
-                            .buttonStyle(.macDS(.secondary, size: .small))
+                            .buttonStyle(.regularDS(.secondary, size: .small))
                         Button(L10n.Offline.removeRow, role: .destructive) {
                             store.send(.removeOfflineTapped)
                         }
-                        .buttonStyle(.macDS(.secondary, size: .small))
+                        .buttonStyle(.regularDS(.secondary, size: .small))
                     }
                 } control: {
                     EmptyView()
@@ -229,9 +229,9 @@ private struct RegularOfflineProgress: View {
                     .monospacedDigit()
                 Spacer()
                 Button(L10n.Menu.showAll, action: onShowAll)
-                    .buttonStyle(.macDS(.secondary, size: .small))
+                    .buttonStyle(.regularDS(.secondary, size: .small))
                 Button(L10n.Common.cancel, action: onCancel)
-                    .buttonStyle(.macDS(.secondary, size: .small))
+                    .buttonStyle(.regularDS(.secondary, size: .small))
             }
         }
     }

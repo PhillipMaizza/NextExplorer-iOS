@@ -64,7 +64,7 @@ public struct MonthCalendar: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .macDisabledDim()
+        .regularDisabledDim()
     }
 
     private func cell(_ day: Date) -> some View {

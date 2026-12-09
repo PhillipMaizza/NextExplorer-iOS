@@ -37,7 +37,7 @@ public enum PickerMetrics {
         static let sidebarWidth: CGFloat = 240
         static let searchWidth: CGFloat = 260
         static let barHeight: CGFloat = .size48
-        public static let rowHeight: CGFloat = .size44
+        public static let rowHeight: CGFloat = .size40
     #endif
     public static let tileSize: CGFloat = 28
     static let stackTile: CGFloat = .size32
@@ -67,9 +67,9 @@ public struct PickerItemStack: View {
                 let shape = RoundedRectangle(cornerRadius: Metrics.stackTile * .tileCornerRatio, style: .continuous)
                 tileView(item)
                     .frame(width: Metrics.stackTile, height: Metrics.stackTile)
-                    .background(Color.macCard, in: shape)
+                    .background(Color.regularCard, in: shape)
                     .clipShape(shape)
-                    .overlay(shape.strokeBorder(Color.macCard, lineWidth: Metrics.stackRing))
+                    .overlay(shape.strokeBorder(Color.regularCard, lineWidth: Metrics.stackRing))
                     .rotationEffect(.degrees(tilt(index)))
                     .offset(x: CGFloat(index) * Metrics.stackStep)
             }
@@ -160,7 +160,7 @@ public struct PickerSidebar: View {
             .padding(.space8)
         }
         .frame(width: Metrics.sidebarWidth)
-        .background(Color.macRow)
+        .background(Color.regularRow)
     }
 
     private func heading(_ title: String) -> some View {
@@ -192,7 +192,7 @@ public struct PickerSidebar: View {
             .frame(height: rowHeight)
             .background(
                 RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
-                    .fill(isActive ? Color.macSelection : .clear)
+                    .fill(isActive ? Color.regularSelection : .clear)
             )
             .contentShape(Rectangle())
         }
@@ -220,7 +220,7 @@ public struct PickerPathBar: View {
         HStack(spacing: .space4) {
             Button { onCrumb("") } label: {
                 IconKit.home
-                    .foregroundStyle(crumbs.isEmpty ? Color.macChromeText : Color.macChromeSecondary)
+                    .foregroundStyle(crumbs.isEmpty ? Color.regularChromeText : Color.regularChromeSecondary)
             }
             .buttonStyle(.plain)
             .disabled(crumbs.isEmpty)
@@ -228,7 +228,7 @@ public struct PickerPathBar: View {
             ForEach(Array(crumbs.enumerated()), id: \.element.path) { index, crumb in
                 IconKit.chevronRight
                     .imageScale(.small)
-                    .foregroundStyle(Color.macChromeSecondary)
+                    .foregroundStyle(Color.regularChromeSecondary)
                     .accessibilityHidden(true)
                 if index == crumbs.count - 1 {
                     Text(crumb.title)
@@ -247,10 +247,10 @@ public struct PickerPathBar: View {
             Spacer(minLength: .zero)
             if isRefining {
                 DSSpinner(size: .small)
-                    .macDialogReveal()
+                    .regularDialogReveal()
             }
         }
-        .foregroundStyle(Color.macChromeText)
+        .foregroundStyle(Color.regularChromeText)
         .padding(.horizontal, .space8)
         .frame(height: Metrics.barHeight)
     }
@@ -286,7 +286,7 @@ struct PickerNewFolderDialog: View {
                 .onSubmit { store.send(.newFolderConfirmed) }
                 if let problem = draft.problem {
                     DSNote(problem, kind: .error)
-                        .macDialogReveal()
+                        .regularDialogReveal()
                 }
             }
         }
@@ -334,7 +334,7 @@ public struct PickerRow: View {
             } else {
                 IconKit.document
                     .iconFrame(tileSize)
-                    .foregroundStyle(Color.macChromeSecondary)
+                    .foregroundStyle(Color.regularChromeSecondary)
                     .accessibilityHidden(true)
             }
             Text(name)
@@ -351,11 +351,11 @@ public struct PickerRow: View {
             if showsChevron {
                 IconKit.chevronRight
                     .imageScale(.small)
-                    .foregroundStyle(Color.macChromeSecondary)
+                    .foregroundStyle(Color.regularChromeSecondary)
                     .accessibilityHidden(true)
             }
         }
-        .foregroundStyle(Color.macChromeText)
+        .foregroundStyle(Color.regularChromeText)
         .frame(minHeight: Metrics.rowHeight)
         .accessibilityElement(children: .combine)
     }
@@ -394,5 +394,5 @@ public struct PickerRow: View {
     }
     .padding()
     .frame(width: 420)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

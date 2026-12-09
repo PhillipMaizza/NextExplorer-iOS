@@ -15,9 +15,9 @@ private struct RowBubble: View {
     var body: some View {
         icon
             .iconFrame(.iconSmall)
-            .foregroundStyle(Color.macChromeSecondary)
+            .foregroundStyle(Color.regularChromeSecondary)
             .frame(width: Metrics.bubble, height: Metrics.bubble)
-            .background(Circle().fill(Color.macSegment))
+            .background(Circle().fill(Color.regularSegment))
             .accessibilityHidden(true)
     }
 }
@@ -54,14 +54,14 @@ struct ShareAudienceRow: View {
     var body: some View {
         if target == .users, !recipients.isEmpty {
             DSFlowLayout(horizontalSpacing: .space8, verticalSpacing: .space8) {
-                ForEach(recipients.prefix(recipients.count - hiddenCount)) { pill($0).macDialogPop() }
+                ForEach(recipients.prefix(recipients.count - hiddenCount)) { pill($0).regularDialogPop() }
                 if recipients.count > Metrics.collapsedLimit {
                     toggle
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.space12)
-            .background(Metrics.shape.fill(Color.macRow))
+            .background(Metrics.shape.fill(Color.regularRow))
         } else {
             HStack(spacing: .space12) {
                 RowBubble(icon: target.icon)
@@ -72,7 +72,7 @@ struct ShareAudienceRow: View {
             }
             .padding(.horizontal, .space16)
             .padding(.vertical, .space12)
-            .background(Metrics.shape.fill(Color.macRow))
+            .background(Metrics.shape.fill(Color.regularRow))
         }
     }
 
@@ -90,7 +90,7 @@ struct ShareAudienceRow: View {
             .padding(.horizontal, .space12)
             .frame(minHeight: Metrics.bubble)
             .padding(.vertical, .space4)
-            .background(Capsule().strokeBorder(Color.macLine, lineWidth: .borderWidthHairline))
+            .background(Capsule().strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline))
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
@@ -106,7 +106,7 @@ struct ShareAudienceRow: View {
         .padding(.leading, .space4)
         .padding(.trailing, .space12)
         .padding(.vertical, .space4)
-        .background(Capsule().fill(Color.macSegment))
+        .background(Capsule().fill(Color.regularSegment))
     }
 }
 
@@ -178,7 +178,7 @@ struct ShareSettingsChips: View {
     }
     .padding(InspectorMetrics.padding)
     .frame(width: FormSheetMetrics.width)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }
 
 #Preview("Settings chips") {
@@ -192,7 +192,7 @@ struct ShareSettingsChips: View {
     }
     .padding(InspectorMetrics.padding)
     .frame(width: FormSheetMetrics.width)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }
 
 #Preview("Direct link row") {
@@ -203,5 +203,5 @@ struct ShareSettingsChips: View {
     )
     .padding(InspectorMetrics.padding)
     .frame(width: FormSheetMetrics.width)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

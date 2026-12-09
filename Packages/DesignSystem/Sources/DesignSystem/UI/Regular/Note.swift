@@ -1,12 +1,12 @@
 import SwiftUI
 
 public extension EnvironmentValues {
-    @Entry var macInsetFill = Color.macRow
+    @Entry var regularInsetFill = Color.regularRow
 }
 
 public extension View {
-    func macSheetSurface() -> some View {
-        presentationBackground(Color.macCard)
+    func regularSheetSurface() -> some View {
+        presentationBackground(Color.regularCard)
     }
 }
 
@@ -131,7 +131,7 @@ public struct DSNote: View {
 
     private func actionButton(_ action: (title: String, run: () -> Void)) -> some View {
         Button(action.title, action: action.run)
-            .buttonStyle(.macDS(.primary, size: .small))
+            .buttonStyle(.regularDS(.primary, size: .small))
             .fixedSize()
     }
 }
@@ -156,7 +156,7 @@ extension DSNote.Kind {
         switch self {
         case .error: .negative
         case .warning: .attention
-        case .info: .macTagBlue
+        case .info: .regularTagBlue
         }
     }
 }
@@ -186,13 +186,13 @@ extension DSNote.Kind {
     }
     .padding(.space24)
     .frame(width: FormSheetMetrics.width)
-    .macCard()
+    .regularCard()
 }
 
 #Preview("Notes in a sheet") {
     DSNote("That code is not right.", kind: .error)
         .padding(.space24)
         .frame(width: FormSheetMetrics.width)
-        .macSheetSurface()
-        .background(Color.macRow)
+        .regularSheetSurface()
+        .background(Color.regularRow)
 }

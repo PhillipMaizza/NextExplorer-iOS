@@ -106,7 +106,7 @@
             MacLocalFileMenuItems { nil }
         }
         .padding()
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 
     #Preview("Panel") {
@@ -114,6 +114,6 @@
             MacLocalFilePanelRows { nil }
         }
         .padding()
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 #endif

@@ -45,5 +45,5 @@ enum FavoritePreviewData {
         ForEach(FavoritePreviewData.favorites) { FavoriteTile(favorite: $0) }
     }
     .padding()
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

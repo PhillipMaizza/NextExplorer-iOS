@@ -23,7 +23,7 @@ struct TrashTextPage: View {
     var body: some View {
         content
             .padding(Metrics.editorInset)
-            .macGroupedRows()
+            .regularGroupedRows()
             .padding(.horizontal, PaneInset.sectionHeader)
             .padding(.bottom, PaneInset.card)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -98,14 +98,14 @@ struct TrashTextPage: View {
             Button(action: onRestore) {
                 Label { Text(L10n.Trash.restore) } icon: { IconKit.restore }
             }
-            .buttonStyle(.macDS(.secondary))
+            .buttonStyle(.regularDS(.secondary))
             .disabled(isBusy)
         }
         if let onDelete {
             Button(role: .destructive, action: onDelete) {
                 Label { Text(L10n.Trash.deletePermanently) } icon: { MenuIcon.delete.image }
             }
-            .buttonStyle(.macDS(.secondary))
+            .buttonStyle(.regularDS(.secondary))
             .disabled(isBusy)
         }
     }

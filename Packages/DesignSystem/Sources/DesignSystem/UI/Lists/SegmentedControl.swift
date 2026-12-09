@@ -44,15 +44,15 @@ public struct DSSegmentedControl<Value: Hashable>: View {
             }
         }
         .padding(Constants.inset)
-        .background(Capsule().fill(Color.macSegment))
+        .background(Capsule().fill(Color.regularSegment))
         .fixedSize(horizontal: !isFullWidth, vertical: true)
-        .macDisabledDim()
+        .regularDisabledDim()
         .accessibilityElement(children: .contain)
         .accessibilityLabel(title)
     }
 
     private var pillFill: Color {
-        colorScheme == .dark ? Color.macChromeText.opacity(.opacitySelection) : .macCard
+        colorScheme == .dark ? Color.regularChromeText.opacity(.opacitySelection) : .regularCard
     }
 
     private func segment(_ option: Value) -> some View {
@@ -63,10 +63,10 @@ public struct DSSegmentedControl<Value: Hashable>: View {
             Text(label(option))
                 .type(.body3(isSelected ? .semibold : .regular))
                 .lineLimit(1)
-                .foregroundStyle(Color.macChromeText)
+                .foregroundStyle(Color.regularChromeText)
                 .padding(.horizontal, .space12)
                 .frame(maxWidth: isFullWidth ? .infinity : nil)
-                .macMinHeight(.regular)
+                .regularMinHeight(.regular)
                 .background {
                     if isSelected {
                         Capsule()
@@ -99,5 +99,5 @@ public struct DSSegmentedControl<Value: Hashable>: View {
         }
     }
     .padding(.space24)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

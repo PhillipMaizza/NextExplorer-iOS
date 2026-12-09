@@ -154,7 +154,7 @@ struct MacLockView<Actions: View>: View {
         VStack(alignment: .leading, spacing: .space4) {
             Text(L10n.Settings.sectionAccounts)
                 .type(.caption(.semibold))
-                .foregroundStyle(Color.macChromeSecondary)
+                .foregroundStyle(Color.regularChromeSecondary)
                 .padding(.horizontal, .space12)
                 .padding(.bottom, .space4)
                 .accessibilityAddTraits(.isHeader)
@@ -194,7 +194,7 @@ struct MacLockView<Actions: View>: View {
         }
         .padding(.horizontal, .space12)
         .lockMinHeight(.size32)
-        .background(Capsule().fill(Color.macRow))
+        .background(Capsule().fill(Color.regularRow))
     }
 }
 
@@ -213,11 +213,11 @@ private struct MacLockAccountRow: View {
                 VStack(alignment: .leading, spacing: .zero) {
                     Text(account.displayName)
                         .type(.body2(isCurrent ? .semibold : .regular))
-                        .foregroundStyle(Color.macChromeText)
+                        .foregroundStyle(Color.regularChromeText)
                         .lineLimit(1)
                     Text(account.serverHost)
                         .type(.caption(.regular))
-                        .foregroundStyle(Color.macChromeSecondary)
+                        .foregroundStyle(Color.regularChromeSecondary)
                         .lineLimit(1)
                         .truncationMode(.middle)
                 }
@@ -239,11 +239,11 @@ private struct MacLockAccountRow: View {
             .background {
                 if isCurrent {
                     RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                        .fill(Color.macSelection)
+                        .fill(Color.regularSelection)
                         .elevation(.level1)
                 } else if isHovered {
                     RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                        .fill(Color.macChromeHover)
+                        .fill(Color.regularChromeHover)
                 }
             }
             .contentShape(Rectangle())
@@ -262,17 +262,17 @@ private struct MacLockAddAccountLabel: View {
         HStack(spacing: .space12) {
             IconKit.plus
                 .iconFrame(.iconXSmall)
-                .foregroundStyle(Color.macChromeSecondary)
+                .foregroundStyle(Color.regularChromeSecondary)
                 .frame(width: Constants.accountAvatarSize, height: Constants.accountAvatarSize)
-                .background(Circle().strokeBorder(Color.macChromeSecondary, style: .addAccountRing))
+                .background(Circle().strokeBorder(Color.regularChromeSecondary, style: .addAccountRing))
                 .accessibilityHidden(true)
             Text(L10n.Settings.addAccount)
                 .type(.body2(.regular))
-                .foregroundStyle(Color.macChromeText)
+                .foregroundStyle(Color.regularChromeText)
             Spacer(minLength: .zero)
             IconKit.chevronRight
                 .iconFrame(.iconXSmall)
-                .foregroundStyle(Color.macChromeSecondary)
+                .foregroundStyle(Color.regularChromeSecondary)
                 .accessibilityHidden(true)
         }
         .padding(.horizontal, .space12)
@@ -280,7 +280,7 @@ private struct MacLockAddAccountLabel: View {
         .background {
             if isHovered {
                 RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                    .fill(Color.macChromeHover)
+                    .fill(Color.regularChromeHover)
             }
         }
         .contentShape(Rectangle())
@@ -291,7 +291,7 @@ private struct MacLockAddAccountLabel: View {
 private extension View {
     func lockMinHeight(_ points: CGFloat) -> some View {
         #if os(macOS)
-            macMinHeight(points: points)
+            regularMinHeight(points: points)
         #else
             frame(minHeight: points)
         #endif

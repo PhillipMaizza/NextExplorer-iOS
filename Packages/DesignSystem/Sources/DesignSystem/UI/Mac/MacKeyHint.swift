@@ -1,7 +1,7 @@
 #if os(macOS)
     import SwiftUI
 
-    public struct MacKeyHint: View {
+    public struct RegularKeyHint: View {
         private let text: String
         private let isHighlighted: Bool
 
@@ -14,23 +14,23 @@
             Text(text)
                 .type(.caption(.semibold))
                 .monospacedDigit()
-                .foregroundStyle(isHighlighted ? Color.accent : Color.macChromeSecondary)
+                .foregroundStyle(isHighlighted ? Color.accent : Color.regularChromeSecondary)
                 .padding(.horizontal, .space8)
                 .padding(.vertical, .space2)
                 .background(
                     RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
-                        .fill(Color.macChromeButton)
+                        .fill(Color.regularChromeButton)
                 )
         }
     }
 
     #Preview("Key hints") {
         HStack(spacing: .space8) {
-            MacKeyHint("\u{2318}1", isHighlighted: true)
-            MacKeyHint("\u{2318}2")
-            MacKeyHint("\u{2318},")
+            RegularKeyHint("\u{2318}1", isHighlighted: true)
+            RegularKeyHint("\u{2318}2")
+            RegularKeyHint("\u{2318},")
         }
         .padding()
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
     }
 #endif

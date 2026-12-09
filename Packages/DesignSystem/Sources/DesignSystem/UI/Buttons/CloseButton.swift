@@ -102,9 +102,9 @@ public struct DSCloseButton: View {
             .accessibilityLabel(accessibilityLabel)
         case .dialog:
             Button(action: action) {
-                glyph(Color.macChromeSecondary)
+                glyph(Color.regularChromeSecondary)
                     .frame(width: .size32, height: .size32)
-                    .background(Circle().fill(Color.macChromeButton))
+                    .background(Circle().fill(Color.regularChromeButton))
             }
             .buttonStyle(.plain)
             .keyboardShortcut(.cancelAction)
@@ -112,8 +112,8 @@ public struct DSCloseButton: View {
         case .inspector:
             Button(action: action) {
                 glyph(Color.secondaryDS)
-                    .macSquare(InspectorMetrics.closeSize)
-                    .background(Circle().fill(Color.macRow))
+                    .regularSquare(InspectorMetrics.closeSize)
+                    .background(Circle().fill(Color.regularRow))
                     .contentShape(Circle())
             }
             .buttonStyle(.plain)
@@ -121,7 +121,7 @@ public struct DSCloseButton: View {
         case .onPicture:
             Button(action: action) {
                 glyph(Color.white)
-                    .macSquare(InspectorMetrics.closeSize)
+                    .regularSquare(InspectorMetrics.closeSize)
                     .background(Circle().fill(Color.black.opacity(InspectorMetrics.pictureScrimOpacity)))
                     .contentShape(Circle())
             }

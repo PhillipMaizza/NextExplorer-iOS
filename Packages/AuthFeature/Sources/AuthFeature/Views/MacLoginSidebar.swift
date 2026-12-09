@@ -100,7 +100,7 @@ struct MacLoginSidebarFrame<Rows: View, Footer: View>: View {
             Text(AppIdentity.name)
                 .accessibilityAddTraits(.isHeader)
                 .type(Constants.titleType)
-                .foregroundStyle(Color.macChromeText)
+                .foregroundStyle(Color.regularChromeText)
                 .padding(.top, .space24)
             VStack(alignment: .leading, spacing: .space4) {
                 rows()
@@ -137,7 +137,7 @@ struct MacLoginFooterLinks: View {
 
     @ViewBuilder
     private var rows: some View {
-        MacLoginFooterLink(title: L10n.Login.serverInfoTitle, icon: IconKit.macSidebarHelp) {
+        MacLoginFooterLink(title: L10n.Login.serverInfoTitle, icon: IconKit.regularSidebarHelp) {
             store.send(.presentedChanged(.serverInfo))
         }
         .accessibilityHint(L10n.Login.serverInfoAccessibility)
@@ -170,7 +170,7 @@ struct MacLoginFooterLink: View {
                 )
                 .background(
                     RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                        .fill(isHovered ? Color.macChromeHover : .clear)
+                        .fill(isHovered ? Color.regularChromeHover : .clear)
                 )
                 .contentShape(Rectangle())
         }
@@ -198,9 +198,9 @@ struct MacLoginFooterLink: View {
 
     private var foreground: Color {
         #if os(macOS)
-            .macChromeText
+            .regularChromeText
         #else
-            isEnabled ? .macChromeText : .macChromeSecondary
+            isEnabled ? .regularChromeText : .regularChromeSecondary
         #endif
     }
 }
@@ -208,7 +208,7 @@ struct MacLoginFooterLink: View {
 #Preview("Server step") {
     MacLoginSidebar(store: Store(initialState: LoginFormFeature.State()) { LoginFormFeature() })
         .frame(height: 640)
-        .macChromeBackground()
+        .regularChromeBackground()
 }
 
 #Preview("Footer links") {
@@ -217,14 +217,14 @@ struct MacLoginFooterLink: View {
     })
     .padding(.space24)
     .frame(width: 360)
-    .macCard()
+    .regularCard()
 }
 
 #Preview("Footer links, icons") {
     MacLoginFooterLinks(store: Store(initialState: LoginFormFeature.State()) { LoginFormFeature() })
         .environment(\.loginFooterStyle, .icons)
         .padding(.space24)
-        .macCard()
+        .regularCard()
 }
 
 #Preview("Code step, dark") {
@@ -237,6 +237,6 @@ struct MacLoginFooterLink: View {
         }
     )
     .frame(height: 640)
-    .macChromeBackground()
+    .regularChromeBackground()
     .environment(\.colorScheme, .dark)
 }

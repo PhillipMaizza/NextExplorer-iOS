@@ -67,6 +67,6 @@
             $0.filesClient = .previewValue
         })
         .environment(\.isRegularLayout, true)
-        .macPalette()
+        .regularPalette()
     }
 #endif

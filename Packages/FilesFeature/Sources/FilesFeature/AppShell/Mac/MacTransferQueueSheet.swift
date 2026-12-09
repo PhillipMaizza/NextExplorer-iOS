@@ -49,15 +49,15 @@
             }
             .padding(.space24)
             .frame(width: MacTransferQueueMetrics.width)
-            .background(Color.macField, in: panelShape)
+            .background(Color.regularField, in: panelShape)
             .clipShape(panelShape)
-            .overlay(panelShape.strokeBorder(Color.macLine))
+            .overlay(panelShape.strokeBorder(Color.regularLine))
             .shadow(
                 color: .black.opacity(MacPeekMetrics.shadowOpacity),
                 radius: MacPeekMetrics.shadowRadius,
                 y: MacPeekMetrics.shadowOffset
             )
-            .macKeyFocus($isFocused)
+            .regularKeyFocus($isFocused)
             .onAppear { isFocused = true }
             .onExitCommand(perform: onMinimize ?? onClose)
             .accessibilityElement(children: .contain)
@@ -121,7 +121,7 @@
                             rowView(row)
                                 .overlay(alignment: .top) {
                                     if row.id != rows.first?.id {
-                                        Divider().overlay(Color.macLine)
+                                        Divider().overlay(Color.regularLine)
                                     }
                                 }
                         }
@@ -134,8 +134,8 @@
                 .scrollIndicators(.hidden)
                 .scrollBounceBehavior(.basedOnSize)
                 .frame(height: min(contentHeight, Metrics.listMaxHeight))
-                .background(Color.macChromeButton, in: listShape)
-                .overlay(listShape.strokeBorder(Color.macLine, lineWidth: .borderWidthHairline))
+                .background(Color.regularChromeButton, in: listShape)
+                .overlay(listShape.strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline))
             }
         }
 
@@ -173,12 +173,12 @@
                         Text(L10n.Uploads.uploadMore)
                     }
                 }
-                .buttonStyle(.macDS(.outline))
+                .buttonStyle(.regularDS(.outline))
                 .fixedSize()
             }
             if canRetryFailed {
                 Button(L10n.Common.retryFailed, action: onRetryFailed)
-                    .buttonStyle(.macDS(.outline))
+                    .buttonStyle(.regularDS(.outline))
                     .fixedSize()
             }
         }
@@ -186,11 +186,11 @@
         @ViewBuilder
         private var trailingButtons: some View {
             Button(L10n.Common.clearFinished, action: onClear)
-                .buttonStyle(.macDS(.outline))
+                .buttonStyle(.regularDS(.outline))
                 .disabled(!canClear)
                 .fixedSize()
             Button(L10n.Common.done, action: onMinimize ?? onClose)
-                .buttonStyle(.macDS(.primary))
+                .buttonStyle(.regularDS(.primary))
                 .keyboardShortcut(.defaultAction)
                 .fixedSize()
         }

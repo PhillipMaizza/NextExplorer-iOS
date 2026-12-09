@@ -58,11 +58,11 @@ struct BrowseEmptyFolderActions: View {
                     if store.canUploadHere {
                         uploadMenu { Text(L10n.Uploads.menuTitle) }
                             .menuStyle(.button)
-                            .buttonStyle(.macDS(.primary))
+                            .buttonStyle(.regularDS(.primary))
                     }
                     ForEach(createActions.filter(\.isEnabled)) { action in
                         Button(action.title, action: action.perform)
-                            .buttonStyle(.macDS(.outline))
+                            .buttonStyle(.regularDS(.outline))
                     }
                 }
                 .padding(.top, .space8)

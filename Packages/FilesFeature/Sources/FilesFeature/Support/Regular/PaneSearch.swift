@@ -42,9 +42,9 @@ extension View {
 
         private var button: some View {
             Button { setExpanded(true) } label: {
-                Label { Text(L10n.Common.search) } icon: { IconKit.macToolbarSearch }
+                Label { Text(L10n.Common.search) } icon: { IconKit.regularToolbarSearch }
             }
-            .tint(Color.macChromeText)
+            .tint(Color.regularChromeText)
         }
 
         private func setExpanded(_ expanded: Bool) {

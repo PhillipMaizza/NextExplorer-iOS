@@ -41,8 +41,8 @@
             content
                 .ignoresSafeArea(.keyboard)
                 .frame(width: size.width, height: size.height)
-                .macPalette()
-                .macSheetSurface()
+                .regularPalette()
+                .regularSheetSurface()
                 .presentationSizing(CardSizing(size: size))
         }
     }

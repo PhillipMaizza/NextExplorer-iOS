@@ -133,7 +133,7 @@ struct RegularActivityLogHeaderButtons: View {
         if !store.isUnavailable, store.phase.errorMessage == nil {
             HStack(spacing: .space8) {
                 Button(L10n.ActivityLog.clear, role: .destructive) { store.send(.clearTapped) }
-                    .buttonStyle(.macDS(.secondary))
+                    .buttonStyle(.regularDS(.secondary))
                     .disabled(store.clearPhase.isRunning || store.events.isEmpty && store
                         .submittedFilter == ActivityFilter())
                 RegularPaneSaveButton(
@@ -149,7 +149,7 @@ struct RegularActivityLogHeaderButtons: View {
 private struct RegularRefreshButton: View {
     let phase: ActivityLogFeature.RefreshPhase
     let action: () -> Void
-    @Environment(\.macTextScale) private var scale
+    @Environment(\.regularTextScale) private var scale
 
     var body: some View {
         let side = ControlHeight.small.points(scale: scale)
@@ -242,7 +242,7 @@ private struct RegularActivityEventRow: View {
         }
         .lineLimit(1)
         .frame(minHeight: Metrics.rowMinHeight)
-        .macTableRow(isShaded: isShaded)
+        .regularTableRow(isShaded: isShaded)
         .accessibilityElement(children: .combine)
     }
 }

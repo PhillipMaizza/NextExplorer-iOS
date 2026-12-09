@@ -13,15 +13,15 @@ struct RegularUsersSettingsPane: View {
                 RegularUsersList(store: store)
                     .frame(width: RegularUsersList.width)
                     .frame(maxHeight: .infinity)
-                    .background(Color.macRow)
+                    .background(Color.regularRow)
                 Rectangle()
-                    .fill(Color.macLine)
+                    .fill(Color.regularLine)
                     .frame(width: .borderWidthHairline)
                 detailForm
             }
             .overlay(alignment: .top) {
                 Rectangle()
-                    .fill(Color.macLine)
+                    .fill(Color.regularLine)
                     .frame(height: .borderWidthHairline)
             }
             .padding(.top, .space16)

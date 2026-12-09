@@ -33,23 +33,23 @@
                 header
                 if store.shouldShowNames {
                     ShareUploadNameFields(store: store)
-                        .macDialogReveal()
+                        .regularDialogReveal()
                 }
                 if store.credentials != nil, store.canChooseAccount || store.shouldShowDetails {
                     details
-                        .macDialogReveal()
+                        .regularDialogReveal()
                 }
                 if let notice = store.macNotice {
                     ShareUploadMacNotice(notice: notice)
-                        .macDialogReveal()
+                        .regularDialogReveal()
                 }
                 if store.phase == .preparing || store.phase == .handingOff {
                     preparingProgress
-                        .macDialogReveal()
+                        .regularDialogReveal()
                 }
                 if !store.failures.isEmpty, store.phase == .partiallyPrepared || store.phase == .failed {
                     failureList
-                        .macDialogReveal()
+                        .regularDialogReveal()
                 }
                 buttons
             }

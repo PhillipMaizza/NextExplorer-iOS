@@ -37,7 +37,7 @@ public struct DialogField<Content: View>: View {
 public struct CopyBox: View {
     let value: String
     var icon: Image?
-    @Environment(\.macInsetFill) private var fill
+    @Environment(\.regularInsetFill) private var fill
     @State private var isCopied = false
     var isProminent = false
     var isMonospaced = false
@@ -92,12 +92,12 @@ public struct CopyBox: View {
                 }
                 withAnimation(DSMotion.listDiff) { isCopied = true }
             }
-            .buttonStyle(.macDS(isCopied ? .success : (isProminent ? .secondary : .primary), size: .small))
+            .buttonStyle(.regularDS(isCopied ? .success : (isProminent ? .secondary : .primary), size: .small))
             .fixedSize()
         }
         .padding(.leading, isProminent ? .space16 : .space12)
         .padding(.trailing, .space8)
-        .macMinHeight(points: isProminent ? .size48 : Metrics.boxHeight)
+        .regularMinHeight(points: isProminent ? .size48 : Metrics.boxHeight)
         .background(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous).fill(fill))
         .onChange(of: value) { isCopied = false }
         .task(id: isCopied) {
@@ -151,9 +151,9 @@ public struct ToggleOption<Detail: View>: View {
                 }
                 Toggle(title, isOn: isOn)
                     .labelsHidden()
-                    .toggleStyle(.macSwitch)
+                    .toggleStyle(.regularSwitch)
             }
-            .macMinHeight(points: Metrics.optionMinHeight)
+            .regularMinHeight(points: Metrics.optionMinHeight)
             if !isDetailTrailing, isOn.wrappedValue {
                 detail()
                     .padding(.bottom, .space12)
@@ -168,7 +168,7 @@ public struct ToggleOption<Detail: View>: View {
             .resizable()
             .scaledToFit()
             .frame(width: Metrics.optionIcon, height: Metrics.optionIcon)
-            .foregroundStyle(Color.macChromeSecondary)
+            .foregroundStyle(Color.regularChromeSecondary)
             .accessibilityHidden(true)
     }
 
@@ -241,6 +241,6 @@ public extension ToggleOption where Detail == EmptyView {
 #Preview("Copy box in a sheet") {
     CopyBox("nxt_3f9a0c1e7b2d4a8f9c0e1d2b3a4f5e6d", isProminent: true, isMonospaced: true)
         .padding(.space24)
-        .macSheetSurface()
+        .regularSheetSurface()
         .previewCanvasWidth(.sheet)
 }

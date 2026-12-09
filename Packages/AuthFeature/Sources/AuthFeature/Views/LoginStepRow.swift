@@ -34,7 +34,7 @@ struct LoginStepRow<Mark: View>: View {
         .background {
             if state.isSelected {
                 RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                    .fill(Color.macSelection)
+                    .fill(Color.regularSelection)
                     .elevation(.level1)
             }
         }
@@ -77,5 +77,5 @@ struct LoginStepMark: View {
         LoginStepRow(step: .code, state: .upcoming)
     }
     .padding(.space24)
-    .background(Color.macChrome)
+    .background(Color.regularChrome)
 }

@@ -97,7 +97,7 @@
                     .plainToolbarItem()
                 }
                 .toolbar(removing: .title)
-                .toolbarBackground(Color.macChrome, for: .windowToolbar)
+                .toolbarBackground(Color.regularChrome, for: .windowToolbar)
                 .toolbarBackground(isFullScreen ? .visible : .hidden, for: .windowToolbar)
         }
 

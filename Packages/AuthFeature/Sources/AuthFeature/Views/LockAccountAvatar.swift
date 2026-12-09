@@ -15,7 +15,7 @@
     struct LockBadge: View {
         let size: CGFloat
         let iconSize: CGFloat
-        var ring: Color = .macCard
+        var ring: Color = .regularCard
 
         var body: some View {
             IconKit.lock
@@ -32,7 +32,7 @@
 
     struct LockAccountAvatar: View {
         let account: AccountSummary
-        var ring: Color = .macCard
+        var ring: Color = .regularCard
 
         var body: some View {
             AvatarView.person(account.displayName, size: Constants.avatarSize)
@@ -69,13 +69,13 @@
             LockBadge(size: .size32, iconSize: .iconXSmall)
         }
         .padding(.space24)
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 
     #Preview("On chrome, dark") {
-        LockAccountAvatar(account: LockFeature.State.preview(authMode: .local).account, ring: .macChrome)
+        LockAccountAvatar(account: LockFeature.State.preview(authMode: .local).account, ring: .regularChrome)
             .padding(.space24)
-            .background(Color.macChrome)
+            .background(Color.regularChrome)
             .environment(\.colorScheme, .dark)
     }
 #endif

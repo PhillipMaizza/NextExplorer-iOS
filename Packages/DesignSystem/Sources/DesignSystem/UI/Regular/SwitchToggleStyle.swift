@@ -15,12 +15,12 @@ private struct DSSwitch: View {
         Toggle(configuration)
             .toggleStyle(.switch)
             .tint(Color.accent)
-            .macDisabledDim()
+            .regularDisabledDim()
     }
 }
 
 public extension ToggleStyle where Self == DSSwitchToggleStyle {
-    static var macSwitch: Self {
+    static var regularSwitch: Self {
         DSSwitchToggleStyle()
     }
 }
@@ -31,6 +31,6 @@ public extension ToggleStyle where Self == DSSwitchToggleStyle {
         Toggle("Off", isOn: .constant(false))
         Toggle("Disabled", isOn: .constant(false)).disabled(true)
     }
-    .toggleStyle(.macSwitch)
+    .toggleStyle(.regularSwitch)
     .padding()
 }

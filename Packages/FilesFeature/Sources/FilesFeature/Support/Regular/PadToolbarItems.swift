@@ -22,21 +22,21 @@
                 if let sort = controls.sort {
                     ToolbarItem(placement: .topBarTrailing) {
                         sort
-                            .tint(Color.macChromeText)
+                            .tint(Color.regularChromeText)
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     PadGridSettingsButton(onToggle: controls.onToggle)
-                        .tint(Color.macChromeText)
+                        .tint(Color.regularChromeText)
                 }
                 PadToolbarSpacer()
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Picker(selection: controls.isGrid.animation(DSMotion.contentReveal)) {
-                    IconKit.macToolbarList
+                    IconKit.regularToolbarList
                         .accessibilityLabel(L10n.Select.listView)
                         .tag(false)
-                    IconKit.macToolbarGrid
+                    IconKit.regularToolbarGrid
                         .accessibilityLabel(L10n.Select.gridView)
                         .tag(true)
                 } label: {
@@ -60,7 +60,7 @@
             if isSelecting {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(isAllSelected ? L10n.Select.deselectAll : L10n.Select.selectAll, action: onSelectAll)
-                        .tint(Color.macChromeText)
+                        .tint(Color.regularChromeText)
                 }
                 PadToolbarSpacer(placement: .confirmationAction)
                 ToolbarItem(placement: .confirmationAction) {
@@ -69,7 +69,7 @@
             } else if canSelect {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(L10n.Common.select, action: onToggle)
-                        .tint(Color.macChromeText)
+                        .tint(Color.regularChromeText)
                 }
             }
         }
@@ -86,10 +86,10 @@
                         Label {
                             Text(toggle.isOpen ? L10n.Menu.hideInspector : L10n.Browse.actionGetInfo)
                         } icon: {
-                            IconKit.macToolbarInspector
+                            IconKit.regularToolbarInspector
                         }
                     }
-                    .tint(toggle.isOpen ? Color.accent : Color.macChromeText)
+                    .tint(toggle.isOpen ? Color.accent : Color.regularChromeText)
                 }
             }
         }

@@ -59,7 +59,7 @@
                     invalidAttempts: 1
                 )
             )
-            .background(Color.macCard)
+            .background(Color.regularCard)
         }
     #endif
 #endif

@@ -2,7 +2,7 @@ import SwiftUI
 
 #if os(macOS)
     private enum Constants {
-        static let macDisplaySize: CGFloat = 34
+        static let regularDisplaySize: CGFloat = 34
     }
 #endif
 
@@ -125,7 +125,7 @@ public enum Typography {
         #if os(macOS)
             /// The Mac's own text style for each tier. Its system sizes run smaller than the
             /// phone's (body is 13pt), so the tiers follow them instead of the iOS point sizes.
-            private var macTextStyle: Font.TextStyle {
+            private var regularTextStyle: Font.TextStyle {
                 switch self {
                 case .display, .headline1: .largeTitle
                 case .headline2: .title
@@ -137,11 +137,11 @@ public enum Typography {
                 }
             }
 
-            private var macSize: CGFloat {
+            private var regularSize: CGFloat {
                 if case .display = self {
-                    return Constants.macDisplaySize
+                    return Constants.regularDisplaySize
                 }
-                return switch macTextStyle {
+                return switch regularTextStyle {
                 case .largeTitle: 26
                 case .title: 22
                 case .title2: 17
@@ -154,13 +154,13 @@ public enum Typography {
         #endif
 
         #if os(macOS)
-            func macPointSize(scale: CGFloat) -> CGFloat {
-                TextScale.pointSize(macSize, scale: scale)
+            func regularPointSize(scale: CGFloat) -> CGFloat {
+                TextScale.pointSize(regularSize, scale: scale)
             }
 
             public func font(scale: CGFloat) -> Font {
                 _ = Self.fontsRegistered
-                return .custom(DesignSystemFonts.familyName, fixedSize: macPointSize(scale: scale))
+                return .custom(DesignSystemFonts.familyName, fixedSize: regularPointSize(scale: scale))
             }
         #endif
 
@@ -222,7 +222,7 @@ public extension View {
         modifier(DSTextTypeModifier(type: type)).modifier(DSTextStyleModifier(style: style))
     }
 
-    func macPalette() -> some View {
+    func regularPalette() -> some View {
         environment(\.usesMacPalette, true)
     }
 }
@@ -240,16 +240,16 @@ private struct DSTextStyleModifier: ViewModifier {
     @Environment(\.usesMacPalette) private var usesMacPalette
 
     func body(content: Content) -> some View {
-        content.foregroundColor(usesMacPalette ? style.macColor : style.color)
+        content.foregroundColor(usesMacPalette ? style.regularColor : style.color)
     }
 }
 
 private extension Typography.TextStyle {
-    var macColor: Color {
+    var regularColor: Color {
         switch self {
-        case .secondary: .macChromeSecondary
-        case .tertiary: .macChromeTertiary
-        case .disabled: .macChromeDisabled
+        case .secondary: .regularChromeSecondary
+        case .tertiary: .regularChromeTertiary
+        case .disabled: .regularChromeDisabled
         default: color
         }
     }
@@ -261,13 +261,13 @@ private struct DSTextTypeModifier: ViewModifier {
     let type: Typography.TextType
     @Environment(\.legibilityWeight) private var legibilityWeight
     #if os(macOS)
-        @Environment(\.macTextScale) private var macTextScale
+        @Environment(\.regularTextScale) private var regularTextScale
     #endif
 
     func body(content: Content) -> some View {
         #if os(macOS)
             content
-                .font(type.font(scale: macTextScale))
+                .font(type.font(scale: regularTextScale))
                 .fontWeight(type.weight(boldText: legibilityWeight == .bold))
         #else
             content

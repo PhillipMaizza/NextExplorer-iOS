@@ -49,7 +49,7 @@ struct RegularTrashZoneRow: View {
     private var details: some View {
         VStack(alignment: .leading, spacing: .space8) {
             Rectangle()
-                .fill(Color.macLine)
+                .fill(Color.regularLine)
                 .frame(height: .borderWidthHairline)
             ForEach(info, id: \.self) { line in
                 Text(line)
@@ -98,5 +98,5 @@ struct RegularTrashZoneRow: View {
     }
     .padding()
     .previewCanvasWidth(.dialog)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

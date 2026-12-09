@@ -64,9 +64,9 @@ public struct AlertDialog<Accessory: View>: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: .size24, height: .size24)
-                .foregroundStyle(isDestructive ? Color.macTagRed : Color.macTagBlue)
+                .foregroundStyle(isDestructive ? Color.regularTagRed : Color.regularTagBlue)
                 .frame(width: .size56, height: .size56)
-                .background(isDestructive ? Color.macTagRedFill : Color.macTagBlueFill)
+                .background(isDestructive ? Color.regularTagRedFill : Color.regularTagBlueFill)
                 .clipShape(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous))
                 .padding(.bottom, .space4)
                 .accessibilityHidden(true)
@@ -92,7 +92,7 @@ public struct AlertDialog<Accessory: View>: View {
                     }
                     .frame(maxWidth: .infinity, minHeight: .size32)
                 }
-                .buttonStyle(.macDS(isDestructive ? .failure : .primary, size: .small))
+                .buttonStyle(.regularDS(isDestructive ? .failure : .primary, size: .small))
                 .keyboardShortcut(isDestructive ? nil : .defaultAction)
                 .disabled(isConfirmDisabled)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Alert.confirm)
@@ -116,7 +116,8 @@ public struct AlertDialog<Accessory: View>: View {
         .frame(width: Constants.width)
         .interactiveDismissDisabled()
         #if os(iOS)
-            .macSheetSurface()
+            .fittedSheetHeight()
+            .regularSheetSurface()
             .presentationSizing(.fitted)
         #endif
     }
@@ -129,7 +130,7 @@ public struct AlertDialog<Accessory: View>: View {
         Button(action: action) {
             Text(title).frame(maxWidth: .infinity, minHeight: .size32)
         }
-        .buttonStyle(.macDS(style, size: .small))
+        .buttonStyle(.regularDS(style, size: .small))
     }
 }
 
@@ -173,7 +174,7 @@ public extension AlertDialog where Accessory == EmptyView {
         onConfirm: {},
         onCancel: {}
     )
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }
 
 #Preview("Alert with a third choice") {
@@ -187,7 +188,7 @@ public extension AlertDialog where Accessory == EmptyView {
         onNeutral: {},
         onCancel: {}
     )
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }
 
 #Preview("Alert working") {
@@ -200,7 +201,7 @@ public extension AlertDialog where Accessory == EmptyView {
         onConfirm: {},
         onCancel: {}
     )
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }
 
 #if os(macOS)
@@ -221,6 +222,6 @@ public extension AlertDialog where Accessory == EmptyView {
                 }
             }
         )
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 #endif

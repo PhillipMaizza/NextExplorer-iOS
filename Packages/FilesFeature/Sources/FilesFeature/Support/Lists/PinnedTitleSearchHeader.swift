@@ -97,7 +97,7 @@ struct PinnedTitleSearchHeader<Accessory: View>: View {
             accessory()
         }
         .frame(maxWidth: .infinity)
-        .background(Color.macCard)
+        .background(Color.regularCard)
         .overlay(alignment: .bottom) {
             if isSearchPending {
                 RegularProgressBar(value: nil)

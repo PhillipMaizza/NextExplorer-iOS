@@ -31,6 +31,6 @@
             Spacer()
         }
         .frame(height: 600)
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
     }
 #endif

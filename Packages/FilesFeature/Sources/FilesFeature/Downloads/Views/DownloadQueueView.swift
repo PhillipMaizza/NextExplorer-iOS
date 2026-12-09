@@ -56,6 +56,8 @@ struct DownloadQueueView: View {
                 rows: rows,
                 emptyIcon: IconKit.download,
                 emptyMessage: L10n.DownloadQueue.emptyList,
+                emptyTitle: L10n.DownloadQueue.emptyTitle,
+                emptyHint: L10n.DownloadQueue.emptyHint,
                 canClear: store.hasClearableJobs,
                 onCancel: cancel,
                 onRetry: retry,

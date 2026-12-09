@@ -54,14 +54,14 @@ struct LoginServerHeading: View {
         .padding(.horizontal, .space48)
         .background(
             RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous)
-                .fill(Color.macRow)
+                .fill(Color.regularRow)
         )
         .overlay(alignment: .topTrailing) { changeButton }
     }
 
     private var changeButton: some View {
         Button(L10n.Common.change, action: onChange)
-            .buttonStyle(.macDS(.outline, size: .small))
+            .buttonStyle(.regularDS(.outline, size: .small))
             .padding(.space12)
             .accessibilityValue(host)
             .accessibilityIdentifier(AccessibilityIdentifiers.Login.backButton)
@@ -77,13 +77,13 @@ struct LoginServerHeading: View {
         onChange: {}
     )
     .padding(.space24)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }
 
 #Preview("Default server") {
     LoginServerHeading(branding: nil, host: SampleServer.filesHost, serverURL: nil, onChange: {})
         .padding(.space24)
-        .background(Color.macCard)
+        .background(Color.regularCard)
 }
 
 private extension LoginServerHeading {

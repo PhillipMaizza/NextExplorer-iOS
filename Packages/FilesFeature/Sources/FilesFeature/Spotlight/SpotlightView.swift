@@ -63,9 +63,9 @@
                 footer
             }
             .frame(width: Constants.panelWidth)
-            .background(Color.macCard, in: panelShape)
+            .background(Color.regularCard, in: panelShape)
             .clipShape(panelShape)
-            .overlay(panelShape.strokeBorder(Color.macLine))
+            .overlay(panelShape.strokeBorder(Color.regularLine))
             .shadow(
                 color: .black.opacity(Constants.shadowOpacity),
                 radius: Constants.shadowRadius,
@@ -81,7 +81,7 @@
                     DSSpinner()
                         .frame(width: .iconMedium, height: .iconMedium)
                 } else {
-                    IconKit.macToolbarSearch
+                    IconKit.regularToolbarSearch
                         .resizable()
                         .scaledToFit()
                         .foregroundStyle(Color.secondaryDS)
@@ -107,7 +107,7 @@
                     }
             }
             .padding(.horizontal, .space24)
-            .macMinHeight(points: Constants.fieldHeight)
+            .regularMinHeight(points: Constants.fieldHeight)
             // Focus lands once the field is in the window; setting it during the first layout is dropped.
             .task {
                 await Task.yield()
@@ -138,7 +138,7 @@
 
         private var separator: some View {
             Rectangle()
-                .fill(Color.macLine)
+                .fill(Color.regularLine)
                 .frame(height: .borderWidthHairline)
         }
 
@@ -158,7 +158,7 @@
 
         private func footerHint(_ key: String, _ title: String) -> some View {
             HStack(spacing: .space4) {
-                MacKeyHint(key)
+                RegularKeyHint(key)
                 Text(title).type(.caption(.regular), style: .secondary)
             }
             .accessibilityElement(children: .combine)
@@ -273,7 +273,7 @@
                         shouldShowThumbnails: shouldShowThumbnails
                     )
                     if isActive {
-                        MacKeyHint(MacShortcutHint.enter)
+                        RegularKeyHint(MacShortcutHint.enter)
                             .accessibilityHidden(true)
                     }
                 }
@@ -281,7 +281,7 @@
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(
                     RoundedRectangle(cornerRadius: Constants.rowRadius, style: .continuous)
-                        .fill(isActive ? Color.macRow : .clear)
+                        .fill(isActive ? Color.regularRow : .clear)
                 )
                 .contentShape(Rectangle())
             }

@@ -100,6 +100,6 @@
             showsHiddenFiles: false
         )
         .frame(width: MacPeekMetrics.previewWidth, height: MacPeekMetrics.previewHeight)
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 #endif

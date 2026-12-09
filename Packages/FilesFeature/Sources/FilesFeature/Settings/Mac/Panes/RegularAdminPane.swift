@@ -66,7 +66,7 @@ struct RegularExcludedPathsGroups: View {
         FormGroup(environmentTitle) {
             if environmentPaths.isEmpty {
                 FormRow {
-                    Text(emptyTitle).foregroundStyle(Color.macChromeSecondary)
+                    Text(emptyTitle).foregroundStyle(Color.regularChromeSecondary)
                 } control: {
                     EmptyView()
                 }
@@ -89,7 +89,7 @@ struct RegularExcludedPathsGroups: View {
                     .onSubmit(onAdd)
             } control: {
                 Button(addTitle, action: onAdd)
-                    .buttonStyle(.macDS(.secondary, size: .small))
+                    .buttonStyle(.regularDS(.secondary, size: .small))
                     .disabled(!isAddEnabled)
             }
         }
@@ -101,14 +101,14 @@ struct RegularExcludedPathsGroups: View {
             Text(path)
                 .monospaced()
                 .strikethrough(!isExcluded)
-                .foregroundStyle(isExcluded ? Color.macChromeText : .macChromeSecondary)
+                .foregroundStyle(isExcluded ? Color.regularChromeText : .regularChromeSecondary)
         } control: {
             if isExcluded {
                 Button(L10n.Common.remove, role: .destructive) { onToggle(path) }
-                    .buttonStyle(.macDS(.secondary, size: .small))
+                    .buttonStyle(.regularDS(.secondary, size: .small))
             } else {
                 Button(addTitle) { onToggle(path) }
-                    .buttonStyle(.macDS(.secondary, size: .small))
+                    .buttonStyle(.regularDS(.secondary, size: .small))
             }
         }
     }

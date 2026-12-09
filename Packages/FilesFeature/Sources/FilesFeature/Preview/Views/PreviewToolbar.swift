@@ -263,8 +263,8 @@ private struct PreviewChrome: ViewModifier {
                             PlaybackSpeedGlyph(speed: speed)
                                 .foregroundStyle(Color.primaryDS)
                                 .padding(.horizontal, .space8)
-                                .macHeight(points: ControlHeight.large.points)
-                                .background(Capsule().fill(Color.macButtonRaised).elevation(.level1))
+                                .regularHeight(points: ControlHeight.large.points)
+                                .background(Capsule().fill(Color.regularButtonRaised).elevation(.level1))
                         }
                     }
                     .fixedSize()

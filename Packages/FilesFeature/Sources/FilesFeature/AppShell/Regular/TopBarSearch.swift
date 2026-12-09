@@ -33,7 +33,7 @@ struct TopBarSearch: View {
                 field(text)
             } else {
                 #if os(macOS)
-                    Button(action: openSpotlight) { pill(trailing: MacKeyHint(MacShortcutHint.search)) {
+                    Button(action: openSpotlight) { pill(trailing: RegularKeyHint(MacShortcutHint.search)) {
                         Text(L10n.Spotlight.placeholder)
                             .type(.body1(.regular))
                             .lineLimit(1)
@@ -68,11 +68,11 @@ struct TopBarSearch: View {
                 }
             ),
             prompt: Text(prompt)
-                .foregroundStyle(Color.macChromeSecondary)
+                .foregroundStyle(Color.regularChromeSecondary)
         )
         .textFieldStyle(.plain)
         .type(.body1(.regular))
-        .foregroundStyle(Color.macChromeText)
+        .foregroundStyle(Color.regularChromeText)
         .tint(Color.accent)
         .autocorrectionDisabled()
         .focused($isFocused)
@@ -129,7 +129,7 @@ struct TopBarSearch: View {
                 onDismiss?()
             } label: {
                 IconKit.closeCircle
-                    .foregroundStyle(Color.macChromeSecondary)
+                    .foregroundStyle(Color.regularChromeSecondary)
                     .frame(width: Metrics.clearSize, height: Metrics.clearSize)
                     .contentShape(Rectangle())
             }
@@ -138,7 +138,7 @@ struct TopBarSearch: View {
             .transition(.opacity)
         } else {
             #if os(macOS)
-                MacKeyHint(isFocused ? MacShortcutHint.escape : MacShortcutHint.find)
+                RegularKeyHint(isFocused ? MacShortcutHint.escape : MacShortcutHint.find)
                     .accessibilityHidden(true)
             #endif
         }
@@ -149,15 +149,15 @@ struct TopBarSearch: View {
         @ViewBuilder content: () -> some View
     ) -> some View {
         HStack(spacing: .space8) {
-            IconKit.macToolbarSearch.toolbarGlyph()
+            IconKit.regularToolbarSearch.toolbarGlyph()
             content()
             trailing
         }
-        .foregroundStyle(Color.macChromeSecondary)
+        .foregroundStyle(Color.regularChromeSecondary)
         .padding(.leading, .space16)
         .padding(.trailing, .space8)
         .frame(maxWidth: .infinity, minHeight: Metrics.height)
-        .background(Capsule().fill(Color.macChromeButton))
+        .background(Capsule().fill(Color.regularChromeButton))
         .contentShape(Capsule())
     }
 }
@@ -170,26 +170,26 @@ public extension FocusedValues {
     TopBarSearch(text: .constant("")) {}
         .padding()
         .previewCanvasWidth(.dialog)
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
 }
 
 #Preview("Search, typed") {
     TopBarSearch(text: .constant("notes")) {}
         .padding()
         .previewCanvasWidth(.dialog)
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
 }
 
 #Preview("Search, shares") {
     TopBarSearch(text: .constant(""), prompt: L10n.Shared.searchPrompt) {}
         .padding()
         .previewCanvasWidth(.dialog)
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
 }
 
 #Preview("Search, no field") {
     TopBarSearch(text: nil) {}
         .padding()
         .previewCanvasWidth(.dialog)
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
 }

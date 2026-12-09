@@ -76,7 +76,7 @@
                     preferenceToggle(L10n.Settings.toggleShowHiddenFiles, .showHiddenFiles)
                 }
                 .type(.body2(.regular), style: .primaryOnSurface)
-                .toggleStyle(.macSwitch)
+                .toggleStyle(.regularSwitch)
             }
             .padding(Constants.padding)
             .frame(width: Constants.width)
@@ -89,12 +89,12 @@
 
     #Preview("Grid settings") {
         GridSettingsCard { _, _ in }
-            .background(Color.macCard)
+            .background(Color.regularCard)
     }
 
     #Preview("Grid settings, dark") {
         GridSettingsCard { _, _ in }
-            .background(Color.macCard)
+            .background(Color.regularCard)
             .preferredColorScheme(.dark)
     }
 #endif

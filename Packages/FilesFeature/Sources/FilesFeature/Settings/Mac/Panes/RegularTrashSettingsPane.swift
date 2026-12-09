@@ -128,7 +128,7 @@ struct RegularTrashSettingsPane: View {
             FormGroup(L10n.TrashSettings.zonesHeader, info: [L10n.TrashSettings.zonesSubtitle]) {
                 if store.zones.isEmpty, store.zonesPhase == .loaded {
                     FormRow {
-                        Text(L10n.TrashSettings.zonesEmpty).foregroundStyle(Color.macChromeSecondary)
+                        Text(L10n.TrashSettings.zonesEmpty).foregroundStyle(Color.regularChromeSecondary)
                     } control: {
                         EmptyView()
                     }
@@ -152,7 +152,7 @@ struct RegularTrashSettingsPane: View {
             if !store.zones.isEmpty {
                 HStack(spacing: .space8) {
                     Button(L10n.TrashSettings.verify) { store.send(.verifyTapped) }
-                        .buttonStyle(.macDS(.secondary, size: .small))
+                        .buttonStyle(.regularDS(.secondary, size: .small))
                         .disabled(store.isVerifying)
                     if store.isVerifying {
                         RegularSpinner()
@@ -221,7 +221,7 @@ struct RegularTrashSettingsTools: View {
                 RegularSpinner()
             }
             Button(L10n.TrashSettings.runMaintenance) { store.send(.maintenanceTapped) }
-                .buttonStyle(.macDS(.secondary))
+                .buttonStyle(.regularDS(.secondary))
                 .disabled(store.isMaintaining || store.zones.isEmpty)
             RegularPaneSaveButton(
                 title: L10n.TrashSettings.saveButton,
@@ -243,7 +243,7 @@ private func trashPanePreview(_ state: TrashSettingsFeature.State) -> some View 
         RegularTrashSettingsTools(store: store)
     }
     .previewCanvas(.settingsWindow)
-    .background(Color.macChrome)
+    .background(Color.regularChrome)
 }
 
 #Preview("Volumes") {

@@ -23,7 +23,7 @@
                     .frame(width: Constants.tileSize, height: Constants.tileSize)
                     .background(
                         RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                            .fill(Color.macSelection)
+                            .fill(Color.regularSelection)
                             .elevation(.level1)
                     )
                     .accessibilityElement()
@@ -68,12 +68,12 @@
 
         var body: some View {
             Button(action: action) {
-                LockAccountAvatar(account: account, ring: .macChrome)
+                LockAccountAvatar(account: account, ring: .regularChrome)
                     .padding(.space4)
                     .background {
                         if isCurrent {
                             RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
-                                .fill(Color.macSelection)
+                                .fill(Color.regularSelection)
                                 .elevation(.level1)
                         }
                     }
@@ -87,6 +87,6 @@
     #Preview("Rail, several accounts") {
         LockRail(store: Store(initialState: .previewSeveralAccounts()) { LockFeature() })
             .frame(height: 900)
-            .background(Color.macChrome)
+            .background(Color.regularChrome)
     }
 #endif

@@ -74,7 +74,7 @@ struct CreateShareLinkDialog: View {
             HStack(spacing: .space8) {
                 CopyBox(shareLink.absoluteString, icon: IconKit.link, isProminent: true)
                 ShareLink(item: shareLink) { IconKit.share }
-                    .buttonStyle(.macDS(.secondary))
+                    .buttonStyle(.regularDS(.secondary))
                     .accessibilityLabel(L10n.Common.share)
             }
             ShareSettingsChips(share: created.share)

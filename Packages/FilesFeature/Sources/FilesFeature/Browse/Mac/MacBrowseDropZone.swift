@@ -64,7 +64,7 @@
                     icon
                         .resizable()
                         .scaledToFit()
-                        .macSquare(.iconMedium)
+                        .regularSquare(.iconMedium)
                     Text(title)
                         .type(.body2(.semibold))
                         .multilineTextAlignment(.center)
@@ -73,7 +73,7 @@
                 .foregroundStyle(Color.primaryDS)
                 .frame(minWidth: Metrics.tileWidth, minHeight: Metrics.tileHeight)
                 .padding(.horizontal, .space16)
-                .macGroupedRows()
+                .regularGroupedRows()
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -83,13 +83,13 @@
     #Preview("Drop zone") {
         MacBrowseDropZone(canCreateFolder: true, onCreateFolder: {}, onUpload: {})
             .frame(width: 860, height: 520)
-            .background(Color.macCard)
+            .background(Color.regularCard)
     }
 
     #Preview("Drop zone, upload only, light") {
         MacBrowseDropZone(canCreateFolder: false, onCreateFolder: {}, onUpload: {})
             .frame(width: 600, height: 480)
-            .background(Color.macCard)
+            .background(Color.regularCard)
             .preferredColorScheme(.light)
     }
 #endif

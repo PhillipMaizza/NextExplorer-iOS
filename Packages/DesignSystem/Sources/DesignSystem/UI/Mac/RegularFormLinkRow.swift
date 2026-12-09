@@ -14,7 +14,7 @@ public struct RegularFormIconLabel: View {
             icon
                 .resizable()
                 .scaledToFit()
-                .macSquare(.iconSmall)
+                .regularSquare(.iconSmall)
                 .foregroundStyle(Color.primaryDS)
                 .accessibilityHidden(true)
             Text(title)
@@ -60,11 +60,11 @@ public struct RegularFormLinkRow: View {
                 destination.accessory
                     .resizable()
                     .scaledToFit()
-                    .macSquare(.iconXSmall)
-                    .foregroundStyle(Color.macChromeSecondary)
+                    .regularSquare(.iconXSmall)
+                    .foregroundStyle(Color.regularChromeSecondary)
                     .accessibilityHidden(true)
             }
-            .foregroundStyle(Color.macChromeText)
+            .foregroundStyle(Color.regularChromeText)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -80,5 +80,5 @@ public struct RegularFormLinkRow: View {
         }
     }
     .previewCanvas(.settingsPane)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

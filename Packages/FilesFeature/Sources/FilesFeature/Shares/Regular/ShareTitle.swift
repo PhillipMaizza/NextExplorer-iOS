@@ -34,7 +34,7 @@ struct ShareTitle: View {
             .type(.headline4)
             .focused($isFieldFocused)
             .padding(.horizontal, Metrics.hoverInset)
-            .macFieldChrome(isFocused: isFieldFocused, size: .flexible)
+            .regularFieldChrome(isFocused: isFieldFocused, size: .flexible)
             .padding(.horizontal, -Metrics.hoverInset)
             .disabled(editStore.isSaving)
             .onAppear {
@@ -59,7 +59,7 @@ struct ShareTitle: View {
                 .padding(.horizontal, Metrics.hoverInset)
                 .background(
                     RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
-                        .fill(isHovering ? Color.macRow : Color.clear)
+                        .fill(isHovering ? Color.regularRow : Color.clear)
                 )
                 .padding(.horizontal, -Metrics.hoverInset)
                 .contentShape(Rectangle())
@@ -71,7 +71,7 @@ struct ShareTitle: View {
             Text(name)
                 .type(.headline4)
                 .lineLimit(3)
-                .macTextSelection()
+                .regularTextSelection()
         }
     }
 }

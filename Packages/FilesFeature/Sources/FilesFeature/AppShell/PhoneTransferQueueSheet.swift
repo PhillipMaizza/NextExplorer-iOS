@@ -17,11 +17,14 @@
         let rows: [TransferQueueRow]
         let emptyIcon: Image
         let emptyMessage: String
+        let emptyTitle: String
+        let emptyHint: String
         let canClear: Bool
         let onCancel: (UUID) -> Void
         let onRetry: (UUID) -> Void
         let onClear: () -> Void
         let onClose: () -> Void
+        @Environment(\.isRegularLayout) private var isRegularLayout
 
         var body: some View {
             NavigationStack {
@@ -47,14 +50,34 @@
         @ViewBuilder
         private var content: some View {
             if rows.isEmpty {
-                EmptyStateView(icon: emptyIcon, message: emptyMessage)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                if isRegularLayout {
+                    padEmptyState
+                } else {
+                    EmptyStateView(icon: emptyIcon, message: emptyMessage)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
             } else {
                 DSGroupedList(rows) { row($0) }
                     .listStyle(.insetGrouped)
                     .scrollContentBackground(.hidden)
                     .background(Color.backgroundPrimary)
             }
+        }
+
+        private var padEmptyState: some View {
+            VStack(spacing: .space12) {
+                EmptyGuideTile(icon: emptyIcon, tone: .accent)
+                Text(emptyTitle)
+                    .type(.headline4)
+                Text(emptyHint)
+                    .type(.body2(.regular), style: .secondary)
+                    .multilineTextAlignment(.center)
+                Button(L10n.Tab.browse, action: onClose)
+                    .buttonStyle(.regularDS(.primary))
+                    .padding(.top, .space8)
+            }
+            .padding(.horizontal, .space32)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
 
         private func row(_ row: TransferQueueRow) -> some View {
@@ -74,12 +97,20 @@
             .accessibilityElement(children: .combine)
         }
 
+        private func textStyle(_ status: TransferQueueRow.Status) -> Typography.TextStyle {
+            if case .failed = status {
+                .error
+            } else {
+                .secondary
+            }
+        }
+
         @ViewBuilder
         private func subtitle(_ status: TransferQueueRow.Status) -> some View {
             switch status {
             case .waiting, .done, .failed:
                 if let text = status.captionText {
-                    Text(text).type(.body3(.regular), style: .secondary).lineLimit(1)
+                    Text(text).type(.body3(.regular), style: textStyle(status)).lineLimit(1)
                 }
             case let .running(progress, detail):
                 VStack(alignment: .leading, spacing: Constants.textSpacing) {
@@ -110,9 +141,16 @@
                     .buttonStyle(DSPressableButtonStyle())
                     .accessibilityLabel(TransferRowAction.cancel.label)
             case .retry:
-                Button { onRetry(row.id) } label: { glyph }
-                    .buttonStyle(DSPressableButtonStyle())
-                    .accessibilityLabel(TransferRowAction.retry.label)
+                Button { onRetry(row.id) } label: {
+                    IconKit.retry
+                        .resizable().scaledToFit()
+                        .foregroundStyle(Color.onAccent)
+                        .padding(.space4)
+                        .frame(width: Constants.controlSize + .space8, height: Constants.controlSize + .space8)
+                        .background(Circle().fill(Color.accent))
+                }
+                .buttonStyle(DSPressableButtonStyle())
+                .accessibilityLabel(TransferRowAction.retry.label)
             case .clear, nil:
                 glyph
             }
@@ -133,6 +171,8 @@
             rows: rows,
             emptyIcon: IconKit.upload,
             emptyMessage: L10n.Uploads.emptyList,
+            emptyTitle: L10n.Uploads.emptyTitle,
+            emptyHint: L10n.Uploads.emptyHint,
             canClear: !rows.isEmpty,
             onCancel: { _ in },
             onRetry: { _ in },

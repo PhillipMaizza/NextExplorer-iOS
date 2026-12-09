@@ -91,7 +91,7 @@ struct LoginDiagnosticsSheet: View {
                         }
                         .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.macDS(.outline, size: FormSheetMetrics.buttonSize))
+                    .buttonStyle(.regularDS(.outline, size: FormSheetMetrics.buttonSize))
                     Button {
                         PlatformPasteboard.copy(text)
                     } label: {
@@ -102,14 +102,14 @@ struct LoginDiagnosticsSheet: View {
                         }
                         .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.macDS(.primary, size: FormSheetMetrics.buttonSize))
+                    .buttonStyle(.regularDS(.primary, size: FormSheetMetrics.buttonSize))
                     .keyboardShortcut(.defaultAction)
                 }
             }
             .padding(.space24)
             .frame(width: Constants.macWidth)
             .fittedSheetHeight()
-            .macSheetSurface()
+            .regularSheetSurface()
             .presentationSizing(.fitted)
         }
 
@@ -131,10 +131,10 @@ struct LoginDiagnosticsSheet: View {
                                 .fill(entry.isProblem ? Color.negative : Color.positive)
                                 .frame(width: .size6, height: .size6)
                             Text(verbatim: entry.text)
-                                .foregroundStyle(entry.isProblem ? Color.negative : Color.macChromeText)
+                                .foregroundStyle(entry.isProblem ? Color.negative : Color.regularChromeText)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             Text(entry.timestamp, format: .dateTime.hour().minute().second())
-                                .foregroundStyle(Color.macChromeSecondary)
+                                .foregroundStyle(Color.regularChromeSecondary)
                         }
                     }
                 }
@@ -145,7 +145,7 @@ struct LoginDiagnosticsSheet: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                    .fill(Color.macChrome)
+                    .fill(Color.regularChrome)
             )
             .environment(\.colorScheme, .dark)
         }
@@ -184,7 +184,7 @@ struct LoginDiagnosticsSheet: View {
                             Text(L10n.Common.share)
                                 .frame(maxWidth: .infinity, minHeight: .size48)
                         }
-                        .buttonStyle(.macDS(.outline))
+                        .buttonStyle(.regularDS(.outline))
                     }
                 }
             }

@@ -6,10 +6,14 @@ import SwiftUI
 private enum Metrics {
     static let factIndent: CGFloat = .space16 + .size24 + .space12
     static let factIconSize: CGFloat = .size24
+    #if os(iOS)
+        /// Three buttons (Remove, Close, Replace) truncate at the default 480.
+        static let width: CGFloat = 600
+    #else
+        static let width = FormSheetMetrics.width
+    #endif
 }
 
-/// The Mac and iPad dialog: server, current certificate and, once a file is chosen, its password.
-/// Return installs (or opens the file picker), Esc closes, Remove sits left of Cancel.
 struct ClientCertificateMacForm: View {
     @Bindable var store: StoreOf<ClientCertificateFeature>
 
@@ -26,6 +30,7 @@ struct ClientCertificateMacForm: View {
                 ? L10n.ClientCertificate.remove
                 : nil,
             onDestructive: { store.send(.removeTapped) },
+            width: Metrics.width,
             onCancel: { store.send(.closeTapped) },
             onConfirm: confirmAction
         ) {
@@ -43,7 +48,7 @@ struct ClientCertificateMacForm: View {
                     }
                 }
             }
-            .macGroupedRows()
+            .regularGroupedRows()
             if let file = store.pendingFile {
                 VStack(alignment: .leading, spacing: .space16) {
                     VStack(alignment: .leading, spacing: .zero) {
@@ -55,11 +60,11 @@ struct ClientCertificateMacForm: View {
                                     .truncationMode(.middle)
                                 Spacer(minLength: .zero)
                                 Button(L10n.ClientCertificate.chooseAnother) { store.send(.chooseFileTapped) }
-                                    .buttonStyle(.macDS(.primary, size: .small))
+                                    .buttonStyle(.regularDS(.primary, size: .small))
                             }
                         }
                     }
-                    .macGroupedRows()
+                    .regularGroupedRows()
                     VStack(alignment: .leading, spacing: .space8) {
                         Text(L10n.ClientCertificate.passwordLabel)
                             .type(.body3(.semibold), style: .secondary)
@@ -70,12 +75,12 @@ struct ClientCertificateMacForm: View {
                         )
                     }
                 }
-                .macDialogReveal()
+                .regularDialogReveal()
             }
         } below: {
             if store.failure == .removal {
                 DSNote(ClientCertificateFeature.Failure.removal.message, kind: .error)
-                    .macDialogReveal()
+                    .regularDialogReveal()
             }
         }
     }

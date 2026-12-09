@@ -186,7 +186,7 @@ struct AccountPanelSurface: View {
 
     var body: some View {
         RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
-            .fill(Color.macRaisedSurface)
+            .fill(Color.regularRaisedSurface)
             .shadow(color: .black.opacity(Shadow.opacity), radius: Shadow.radius, y: Shadow.y)
     }
 }
@@ -310,7 +310,7 @@ private struct PanelDivider: View {
             Divider()
         #else
             Rectangle()
-                .fill(Color.macLine)
+                .fill(Color.regularLine)
                 .frame(
                     width: axis == .vertical ? .borderWidthHairline : nil,
                     height: axis == .horizontal ? .borderWidthHairline : nil
@@ -325,7 +325,7 @@ private struct AccountRowFill: View {
 
     var body: some View {
         RoundedRectangle(cornerRadius: Metrics.rowRadius, style: .continuous)
-            .fill(isShown ? Color.macRow : .clear)
+            .fill(isShown ? Color.regularRow : .clear)
     }
 }
 
@@ -342,7 +342,7 @@ private func previewPanel(isAdmin: Bool) -> some View {
     )
     .background(AccountPanelSurface())
     .padding(.space32)
-    .background(Color.macChrome)
+    .background(Color.regularChrome)
 }
 
 #Preview("Account panel") { previewPanel(isAdmin: false) }

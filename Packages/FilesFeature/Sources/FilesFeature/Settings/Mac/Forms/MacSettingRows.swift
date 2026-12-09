@@ -75,5 +75,5 @@ extension RegularStepperRow where Label == FormRowTitle {
         }
     }
     .previewCanvas(.settingsPane)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

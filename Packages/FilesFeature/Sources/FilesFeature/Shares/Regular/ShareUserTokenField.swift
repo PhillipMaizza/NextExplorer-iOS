@@ -55,7 +55,7 @@ struct ShareUserTokenField: View {
                 }
             }
         }
-        .macFieldChrome(isFocused: isPickerOpen, size: .flexible)
+        .regularFieldChrome(isFocused: isPickerOpen, size: .flexible)
         .contentShape(Rectangle())
         .onTapGesture {
             if canAddMore {
@@ -86,9 +86,9 @@ struct ShareUserTokenField: View {
                     .scaledToFit()
                     .frame(width: Metrics.addIcon, height: Metrics.addIcon)
             }
-            .foregroundStyle(Color.macChromeSecondary)
+            .foregroundStyle(Color.regularChromeSecondary)
             .padding(.horizontal, .space8)
-            .macMinHeight(points: Metrics.chipHeight)
+            .regularMinHeight(points: Metrics.chipHeight)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -107,7 +107,7 @@ struct ShareUserTokenField: View {
                     .scaledToFit()
                     .fontWeight(.semibold)
                     .frame(width: Metrics.removeGlyph, height: Metrics.removeGlyph)
-                    .foregroundStyle(Color.macChromeSecondary)
+                    .foregroundStyle(Color.regularChromeSecondary)
                     .frame(width: Metrics.chipAvatar, height: Metrics.chipAvatar)
                     .contentShape(Circle())
             }
@@ -116,11 +116,11 @@ struct ShareUserTokenField: View {
         }
         .padding(.leading, .space4)
         .padding(.trailing, .space4)
-        .macMinHeight(points: Metrics.chipHeight)
-        .background(Capsule().fill(Color.macSegment))
+        .regularMinHeight(points: Metrics.chipHeight)
+        .background(Capsule().fill(Color.regularSegment))
         .accessibilityElement(children: .contain)
         .accessibilityLabel(name)
-        .macDialogReveal()
+        .regularDialogReveal()
     }
 }
 

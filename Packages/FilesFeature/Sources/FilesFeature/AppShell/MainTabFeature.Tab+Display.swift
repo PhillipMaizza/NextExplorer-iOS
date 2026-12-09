@@ -28,12 +28,12 @@ extension MainTabFeature.Tab {
 
     var macSidebarIcon: Image {
         switch self {
-        case .browse: IconKit.macSidebarBrowse
-        case .favorites: IconKit.macSidebarFavorites
-        case .shared: IconKit.macSidebarShared
-        case .downloads: IconKit.macSidebarOffline
-        case .settings: IconKit.macSidebarSettings
-        case .trash: IconKit.macSidebarTrash
+        case .browse: IconKit.regularSidebarBrowse
+        case .favorites: IconKit.regularSidebarFavorites
+        case .shared: IconKit.regularSidebarShared
+        case .downloads: IconKit.regularSidebarOffline
+        case .settings: IconKit.regularSidebarSettings
+        case .trash: IconKit.regularSidebarTrash
         }
     }
 

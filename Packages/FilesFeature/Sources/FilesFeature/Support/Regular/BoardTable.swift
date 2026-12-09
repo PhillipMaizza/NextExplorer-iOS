@@ -23,7 +23,7 @@ extension View {
             // Showing the header after rows arrive leaves the scroll inset stale: a new identity redoes it.
             .id(showsHeaders)
         #else
-            .tint(Color.macChromeText)
+            .tint(Color.regularChromeText)
         #endif
     }
 }
@@ -48,7 +48,7 @@ private struct PreviewTable: View {
         .boardTable()
         .padding()
         .frame(width: 520, height: 420)
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 }
 

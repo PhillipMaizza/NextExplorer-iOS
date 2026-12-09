@@ -65,7 +65,7 @@
                         } else {
                             openInspector?()
                         }
-                    } label: { IconKit.macToolbarInspector.toolbarGlyph() }
+                    } label: { IconKit.regularToolbarInspector.toolbarGlyph() }
                         .buttonStyle(.toolbarCircle)
                         .accessibilityLabelWithTooltip(
                             closeInspector == nil ? L10n.Browse.actionGetInfo : L10n.Menu.hideInspector

@@ -78,7 +78,7 @@ struct LoginServerPage: View {
                 } label: {
                     Label { Text(L10n.Login.serverInfoTitle) } icon: { IconKit.help }
                 }
-                .buttonStyle(.macDS(.tertiary, size: FormSheetMetrics.buttonSize))
+                .buttonStyle(.regularDS(.tertiary, size: FormSheetMetrics.buttonSize))
                 .accessibilityHint(L10n.Login.serverInfoAccessibility)
             }
         }
@@ -208,7 +208,7 @@ struct LoginServerPage: View {
                 label: \.displayName
             )
             hostTextField
-                .macLargeField(isFocused: isHostFocused)
+                .regularLargeField(isFocused: isHostFocused)
                 .shake(trigger: shakeTrigger)
             message
             certificate

@@ -61,7 +61,7 @@
                 footer
             }
             .macPeekCardChrome()
-            .macKeyFocus($isFocused)
+            .regularKeyFocus($isFocused)
             .onAppear { isFocused = true }
             .onKeyPress(.space) {
                 onClose()
@@ -108,7 +108,7 @@
                 .frame(maxWidth: .infinity, alignment: .leading)
                 if let onOpen {
                     Button(L10n.Browse.open, action: onOpen)
-                        .buttonStyle(.macDS(.primary))
+                        .buttonStyle(.regularDS(.primary))
                 }
                 if let onShare {
                     DSIconButton(IconKit.link, label: L10n.Common.share, action: onShare)
@@ -153,7 +153,7 @@
 
         var body: some View {
             HStack(spacing: .space4) {
-                MacKeyHint(key)
+                RegularKeyHint(key)
                 Text(title).type(.caption(.regular), style: .secondary)
             }
             .accessibilityElement(children: .combine)
@@ -168,9 +168,9 @@
         func body(content: Content) -> some View {
             content
                 .frame(maxWidth: MacPeekMetrics.maxWidth, maxHeight: MacPeekMetrics.maxHeight)
-                .background(Color.macCard, in: shape)
+                .background(Color.regularCard, in: shape)
                 .clipShape(shape)
-                .overlay(shape.strokeBorder(Color.macLine))
+                .overlay(shape.strokeBorder(Color.regularLine))
                 .shadow(
                     color: .black.opacity(MacPeekMetrics.shadowOpacity),
                     radius: MacPeekMetrics.shadowRadius,
@@ -221,7 +221,7 @@
             }
             .padding(MacPeekMetrics.margin)
             .frame(width: 960, height: 820)
-            .background(Color.macChrome)
+            .background(Color.regularChrome)
         }
     }
 

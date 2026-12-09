@@ -27,7 +27,7 @@ public struct DSFieldContainer<Content: View>: View {
 
     public var body: some View {
         content
-            .macLargeField(isFocused: isFocused, isInvalid: isInvalid)
+            .regularLargeField(isFocused: isFocused, isInvalid: isInvalid)
         #if os(macOS)
             .accessibilityLabel(label)
         #endif
@@ -107,7 +107,7 @@ public struct DSTextField: View {
     ) {
         self.title = title
         _text = text
-        self.prompt = prompt.map { $0.foregroundStyle(Color.macChromeSecondary) }
+        self.prompt = prompt.map { $0.foregroundStyle(Color.regularChromeSecondary) }
         self.isInvalid = isInvalid
         self.focus = focus
     }
@@ -123,7 +123,7 @@ public struct DSTextField: View {
             .type(.body2(.regular))
             .foregroundStyle(Color.primaryDS)
             .padding(.horizontal, .space12)
-            .macFieldChrome(isFocused: focus?.wrappedValue ?? isOwnFocused, isInvalid: isInvalid, size: fieldSize)
+            .regularFieldChrome(isFocused: focus?.wrappedValue ?? isOwnFocused, isInvalid: isInvalid, size: fieldSize)
     }
 
     @ViewBuilder

@@ -47,8 +47,8 @@ extension ListGuide {
 
     var macIcon: Image {
         switch self {
-        case .sharedWithMe: IconKit.macSidebarShared
-        case .browseRootUnassigned, .browseRootNoVolumes: IconKit.macSidebarBrowse
+        case .sharedWithMe: IconKit.regularSidebarShared
+        case .browseRootUnassigned, .browseRootNoVolumes: IconKit.regularSidebarBrowse
         default: icon
         }
     }
@@ -72,7 +72,7 @@ extension ListGuide {
                 ListGuideBullet(icon: IconKit.restore, macIcon: IconKit.restore, text: L10n.EmptyGuide.trashRestore),
                 ListGuideBullet(
                     icon: IconKit.link,
-                    macIcon: IconKit.macSidebarShared,
+                    macIcon: IconKit.regularSidebarShared,
                     text: L10n.EmptyGuide.trashShareLinks
                 ),
             ]
@@ -80,7 +80,7 @@ extension ListGuide {
             [
                 ListGuideBullet(
                     icon: IconKit.folder,
-                    macIcon: IconKit.macSidebarBrowse,
+                    macIcon: IconKit.regularSidebarBrowse,
                     text: L10n.EmptyGuide.browseRootVolumeFolders
                 ),
                 ListGuideBullet(

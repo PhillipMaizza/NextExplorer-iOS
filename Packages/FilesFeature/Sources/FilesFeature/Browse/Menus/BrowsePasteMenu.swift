@@ -19,7 +19,7 @@ struct BrowsePasteMenu: View {
             }
             .disabled(!Self.canPaste(store))
             #if os(macOS)
-                .macMenuShortcut(BrowseShortcut.paste)
+                .regularMenuShortcut(BrowseShortcut.paste)
             #endif
             Button {
                 store.send(.clipboardCleared, animation: DSMotion.listDiff)

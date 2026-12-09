@@ -38,7 +38,7 @@ private extension View {
         #elseif os(iOS)
             padding(.horizontal, .space16)
                 .padding(.vertical, .space12)
-                .background(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous).fill(Color.macRow))
+                .background(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous).fill(Color.regularRow))
         #endif
     }
 }

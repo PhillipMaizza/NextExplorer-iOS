@@ -34,14 +34,14 @@ struct SearchInspectorPlaceholder: View {
 #Preview("Placeholder") {
     SearchInspectorPlaceholder {}
         .frame(width: 320, height: 600)
-        .background(Color.macCard)
-        .macPalette()
+        .background(Color.regularCard)
+        .regularPalette()
 }
 
 #Preview("Placeholder, dark") {
     SearchInspectorPlaceholder {}
         .frame(width: 320, height: 600)
-        .background(Color.macCard)
-        .macPalette()
+        .background(Color.regularCard)
+        .regularPalette()
         .preferredColorScheme(.dark)
 }

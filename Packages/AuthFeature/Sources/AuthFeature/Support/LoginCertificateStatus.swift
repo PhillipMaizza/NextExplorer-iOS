@@ -29,12 +29,12 @@ struct LoginCertificateStatus: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityElement(children: .combine)
                     Button(L10n.Login.changeClientCertificate, action: onChange)
-                        .buttonStyle(.macDS(.secondary, size: .small))
+                        .buttonStyle(.regularDS(.secondary, size: .small))
                 }
                 .padding(.space12)
                 .background(
                     RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                        .fill(Color.macRow)
+                        .fill(Color.regularRow)
                 )
                 ClientCertificateExpiryWarning(summary: summary)
             }
@@ -61,7 +61,7 @@ struct LoginCertificateStatus: View {
                 .padding(.space12)
                 .background(
                     RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                        .fill(Color.macRow)
+                        .fill(Color.regularRow)
                 )
                 ClientCertificateExpiryWarning(summary: summary)
             }

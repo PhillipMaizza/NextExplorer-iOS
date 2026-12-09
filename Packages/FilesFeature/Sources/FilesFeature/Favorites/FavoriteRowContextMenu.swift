@@ -26,7 +26,7 @@ struct FavoriteRowContextMenu: View {
                         Label { Text(L10n.Browse.actionGetInfo) } icon: { MenuIcon.getInfo.image }
                     }
                     .tint(.primaryDS)
-                    .macMenuShortcut("i")
+                    .regularMenuShortcut("i")
                 }
                 Button {
                     store.send(.editTapped(favorite))

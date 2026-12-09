@@ -53,7 +53,7 @@ struct RegularOfflineSelectionSheet: View {
                     Hairline()
                     list
                 }
-                .background(Color.macField)
+                .background(Color.regularField)
             }
             .frame(height: PickerMetrics.bodyHeight)
             Hairline()
@@ -90,7 +90,7 @@ struct RegularOfflineSelectionSheet: View {
             )) {
                 EmptyView()
             }
-            .toggleStyle(.macCheckbox)
+            .toggleStyle(.regularCheckbox)
             .disabled(isOffline)
             .accessibilityLabel(item.name)
             Button {
@@ -120,14 +120,14 @@ struct RegularOfflineSelectionSheet: View {
         }
         .frame(minHeight: Metrics.rowHeight)
         .opacity(isOffline ? Metrics.alreadyOfflineOpacity : 1)
-        .macListRow(isSelected: false)
+        .regularListRow(isSelected: false)
     }
 
     private var footer: some View {
         VStack(alignment: .leading, spacing: .space8) {
             if isOverFreeSpace {
                 DSNote(L10n.Offline.selectionInsufficientSpace, kind: .error)
-                    .macDialogReveal()
+                    .regularDialogReveal()
             }
             DialogButtons(
                 confirmTitle: L10n.Offline.selectionDownload,
@@ -146,14 +146,14 @@ struct RegularOfflineSelectionSheet: View {
     private var overlay: some View {
         if store.phase == .loading, store.items.isEmpty {
             RegularSpinner()
-                .macDialogReveal()
+                .regularDialogReveal()
         } else if let errorMessage = store.phase.errorMessage {
             DSNote(errorMessage, kind: .error, actionTitle: L10n.Common.retry) { store.send(.retryTapped) }
-                .macDialogReveal()
+                .regularDialogReveal()
         } else if store.items.isEmpty, store.phase == .loaded {
             Text(L10n.Offline.selectionEmpty)
-                .foregroundStyle(Color.macChromeSecondary)
-                .macDialogReveal()
+                .foregroundStyle(Color.regularChromeSecondary)
+                .regularDialogReveal()
         }
     }
 
@@ -161,10 +161,10 @@ struct RegularOfflineSelectionSheet: View {
         HStack(spacing: .space4) {
             Text(L10n.Offline.selectionEstimate)
                 .type(.body3(.regular))
-                .foregroundStyle(Color.macChromeSecondary)
+                .foregroundStyle(Color.regularChromeSecondary)
             Text(estimateText)
                 .type(.body3(.semibold))
-                .foregroundStyle(Color.macChromeText)
+                .foregroundStyle(Color.regularChromeText)
                 .monospacedDigit()
         }
     }

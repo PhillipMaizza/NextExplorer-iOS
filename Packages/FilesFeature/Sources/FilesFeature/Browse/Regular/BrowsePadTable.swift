@@ -113,8 +113,8 @@
                 fileActions: { _ in EmptyView() }
             )
             .frame(width: width, height: 500)
-            .background(Color.macCard)
-            .macPalette()
+            .background(Color.regularCard)
+            .regularPalette()
         }
     }
 

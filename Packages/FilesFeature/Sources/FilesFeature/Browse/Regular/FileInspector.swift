@@ -277,7 +277,7 @@ struct FileInspector<More: View>: View {
                     .type(.body3(.regular), style: .secondary)
             }
             .padding(.space16)
-            .macGroupedRows()
+            .regularGroupedRows()
         }
     }
 

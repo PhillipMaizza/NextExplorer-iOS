@@ -40,7 +40,7 @@
             .padding(.leading, .space24)
             .padding(.trailing, .space16)
             .padding(.vertical, .space16)
-            .background(Color.macCard)
+            .background(Color.regularCard)
         }
     }
 
@@ -73,7 +73,7 @@
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .macPreviewBar(title: SampleName.notesText, onClose: {}) {
                 Button(L10n.Common.edit) {}
-                    .buttonStyle(.macDS(.primary))
+                    .buttonStyle(.regularDS(.primary))
             }
             .previewCanvas(.dialog)
     }

@@ -53,7 +53,7 @@ struct InspectorHeader: View {
                 picture
                     .frame(maxWidth: .infinity)
                     .frame(height: InspectorMetrics.pictureHeight)
-                    .background(Color.macRow)
+                    .background(Color.regularRow)
                     .clipShape(RoundedRectangle(cornerRadius: Metrics.pictureRadius, style: .continuous))
                     .overlay(alignment: .topTrailing) {
                         DSCloseButton(style: .onPicture, action: onClose)
@@ -96,7 +96,7 @@ struct InspectorHeader: View {
                 Text(title ?? PersonalSpace.displayName(forSegment: item.name, isFirstSegment: item.path.isEmpty))
                     .type(.headline4)
                     .lineLimit(3)
-                    .macTextSelection()
+                    .regularTextSelection()
             }
             Text(subtitle)
                 .type(.body3(.regular), style: .secondary)
@@ -140,14 +140,14 @@ private enum PreviewFixture {
     InspectorHeader(item: PreviewFixture.folder, subtitle: "Folder", serverURL: PreviewFixture.serverURL) {}
         .padding(InspectorMetrics.padding)
         .frame(width: InspectorMetrics.width)
-        .background(Color.macCard)
+        .background(Color.regularCard)
 }
 
 #Preview("File") {
     InspectorHeader(item: PreviewFixture.file, subtitle: "ZIP · 2.4 MB", serverURL: PreviewFixture.serverURL) {}
         .padding(InspectorMetrics.padding)
         .frame(width: InspectorMetrics.width)
-        .background(Color.macCard)
+        .background(Color.regularCard)
 }
 
 #Preview("Picture") {
@@ -159,7 +159,7 @@ private enum PreviewFixture {
     ) {}
         .padding(InspectorMetrics.padding)
         .frame(width: InspectorMetrics.width)
-        .background(Color.macCard)
+        .background(Color.regularCard)
 }
 
 #Preview("Renaming") {
@@ -171,5 +171,5 @@ private enum PreviewFixture {
     ) {}
         .padding(InspectorMetrics.padding)
         .frame(width: InspectorMetrics.width)
-        .background(Color.macCard)
+        .background(Color.regularCard)
 }

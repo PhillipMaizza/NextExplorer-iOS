@@ -25,7 +25,7 @@
             var icon: Image {
                 switch self {
                 case .open: IconKit.open
-                case .share: IconKit.macSidebarShared
+                case .share: IconKit.regularSidebarShared
                 case .offline: IconKit.download
                 case .favorite: IconKit.star
                 case .delete: IconKit.delete
@@ -50,10 +50,10 @@
             }
             .padding(.space4)
             .frame(width: Metrics.menuWidth)
-            .background(Color.macCard, in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
+            .background(Color.regularCard, in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                    .strokeBorder(Color.macLine, lineWidth: .borderWidthHairline)
+                    .strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline)
             )
             .allowsHitTesting(false)
             .accessibilityHidden(true)
@@ -63,13 +63,13 @@
     #Preview("Menu") {
         EmptyGuideMenu(highlighted: .offline)
             .padding()
-            .background(Color.macCard)
+            .background(Color.regularCard)
     }
 
     #Preview("Menu, dark") {
         EmptyGuideMenu(highlighted: .share)
             .padding()
-            .background(Color.macCard)
+            .background(Color.regularCard)
             .preferredColorScheme(.dark)
     }
 #endif

@@ -77,19 +77,19 @@
     #Preview("iPad table") {
         TrashPadTable(store: TrashPreviewData.trash(), width: .constant(1000))
             .frame(width: 1000, height: 400)
-            .macPalette()
+            .regularPalette()
     }
 
     #Preview("iPad table, portrait, dark") {
         TrashPadTable(store: TrashPreviewData.trash(), width: .constant(680))
             .frame(width: 680, height: 400)
-            .macPalette()
+            .regularPalette()
             .preferredColorScheme(.dark)
     }
 
     #Preview("iPad table, busy") {
         TrashPadTable(store: TrashPreviewData.trash { $0.restore.phase = .inPlace }, width: .constant(1000))
             .frame(width: 1000, height: 400)
-            .macPalette()
+            .regularPalette()
     }
 #endif

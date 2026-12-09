@@ -114,12 +114,12 @@
             .frame(height: Metrics.liftHeight)
             .background {
                 RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous)
-                    .fill(Color.macCard)
+                    .fill(Color.regularCard)
                     .elevation(.level16)
             }
             .overlay {
                 RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous)
-                    .strokeBorder(Color.macLine, lineWidth: .borderWidthHairline)
+                    .strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline)
             }
             .overlay(alignment: .trailing) {
                 Circle()
@@ -135,18 +135,18 @@
                 ForEach(Array(slice.enumerated()), id: \.offset) { index, entry in
                     switch entry {
                     case .gap:
-                        Color.macLine.frame(height: Metrics.sectionGap)
+                        Color.regularLine.frame(height: Metrics.sectionGap)
                     case let .action(action):
                         row(action)
                             .overlay(alignment: .top) {
                                 if index > 0, slice[index - 1] != .gap {
-                                    Color.macLine.frame(height: .borderWidthHairline)
+                                    Color.regularLine.frame(height: .borderWidthHairline)
                                 }
                             }
                     }
                 }
             }
-            .background(Color.macRaisedSurface)
+            .background(Color.regularRaisedSurface)
             .clipShape(RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous))
             .mask {
                 LinearGradient(
@@ -188,15 +188,15 @@
             TouchMenuArt(lit: .offline)
         }
         .padding(.space48)
-        .background(Color.macCard)
-        .macPalette()
+        .background(Color.regularCard)
+        .regularPalette()
     }
 
     #Preview("Touch menu art, dark") {
         TouchMenuArt(lit: .favorite)
             .padding(.space48)
-            .background(Color.macCard)
-            .macPalette()
+            .background(Color.regularCard)
+            .regularPalette()
             .preferredColorScheme(.dark)
     }
 #endif

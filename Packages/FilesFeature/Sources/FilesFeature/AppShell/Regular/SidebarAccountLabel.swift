@@ -34,12 +34,12 @@ struct SidebarAccountLabel: View {
             VStack(alignment: .leading, spacing: .space2) {
                 Text(displayName)
                     .type(.body2(.semibold))
-                    .foregroundStyle(Color.macChromeText)
+                    .foregroundStyle(Color.regularChromeText)
                     .lineLimit(1)
                 if let server {
                     Text(server)
                         .type(.body3(.regular))
-                        .foregroundStyle(Color.macChromeSecondary)
+                        .foregroundStyle(Color.regularChromeSecondary)
                         .lineLimit(1)
                         .minimumScaleFactor(Metrics.serverMinimumScale)
                         .truncationMode(.middle)
@@ -50,14 +50,17 @@ struct SidebarAccountLabel: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: Metrics.chevronSize, height: Metrics.chevronSize)
-                .foregroundStyle(Color.macChromeSecondary)
+                .foregroundStyle(Color.regularChromeSecondary)
                 .accessibilityHidden(true)
         }
         .padding(.horizontal, .space12)
         .padding(.vertical, .space8)
         .background(
             RoundedRectangle(cornerRadius: Metrics.rowRadius, style: .continuous)
-                .fill(isOpen ? Color.macSelection : isHovered ? Color.macChromeButton : Color.macChromeHover)
+                .fill(isOpen
+                    ? Color.regularSelection
+                    : isHovered ? Color.regularChromeButton : Color
+                        .regularChromeHover)
         )
         .contentShape(Rectangle())
         .onHover { isHovered = $0 }
@@ -72,12 +75,12 @@ struct SidebarAccountLabel: View {
     }
     .padding()
     .frame(width: SidebarWidth.ideal)
-    .background(Color.macChrome)
+    .background(Color.regularChrome)
 }
 
 #Preview("Account, rail") {
     SidebarAccountLabel(displayName: "Phillip Maizza", server: "nextexplorer.example.com")
         .environment(\.isSidebarRail, true)
         .padding()
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
 }

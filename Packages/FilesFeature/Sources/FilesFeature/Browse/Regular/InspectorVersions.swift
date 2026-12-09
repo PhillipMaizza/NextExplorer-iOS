@@ -157,8 +157,8 @@ struct InspectorVersionsSection: View {
     ) -> some View {
         HStack(alignment: .top, spacing: Metrics.dotGap) {
             Circle()
-                .strokeBorder(isCurrent ? Color.accent : Color.macLine, lineWidth: Metrics.dotStroke)
-                .background(Circle().fill(isCurrent ? Color.accent : Color.macCard))
+                .strokeBorder(isCurrent ? Color.accent : Color.regularLine, lineWidth: Metrics.dotStroke)
+                .background(Circle().fill(isCurrent ? Color.accent : Color.regularCard))
                 .frame(width: Metrics.dotSize, height: Metrics.dotSize)
                 .padding(.top, .space2)
                 .accessibilityHidden(true)
@@ -171,7 +171,7 @@ struct InspectorVersionsSection: View {
         .background(alignment: .topLeading) {
             if !isLast {
                 Rectangle()
-                    .fill(Color.macLine)
+                    .fill(Color.regularLine)
                     .frame(width: Metrics.lineWidth)
                     .padding(.top, Metrics.dotSize + .space2)
                     .padding(.leading, (Metrics.dotSize - Metrics.lineWidth) / 2)
@@ -271,7 +271,7 @@ struct InspectorVersionsSection: View {
     )
     .padding(InspectorMetrics.padding)
     .frame(width: InspectorMetrics.width)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }
 
 #Preview("Versions, collapsed") {
@@ -302,5 +302,5 @@ struct InspectorVersionsSection: View {
     )
     .padding(InspectorMetrics.padding)
     .frame(width: InspectorMetrics.width)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

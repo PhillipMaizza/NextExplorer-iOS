@@ -142,8 +142,8 @@
             onPreview: { _ in }
         )
         .frame(width: width, height: 400)
-        .background(Color.macCard)
-        .macPalette()
+        .background(Color.regularCard)
+        .regularPalette()
     }
 
     #Preview("iPad table") {

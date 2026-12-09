@@ -65,7 +65,7 @@ struct BrowseNameCell: View {
                     .iconFrame(Constants.badgeGlyph)
                     .foregroundStyle(Color.white)
             }
-            .overlay(Circle().strokeBorder(Color.macCard, lineWidth: Constants.badgeRing))
+            .overlay(Circle().strokeBorder(Color.regularCard, lineWidth: Constants.badgeRing))
             .offset(x: Constants.badgeOffset, y: Constants.badgeOffset)
             .accessibilityElement()
             .accessibilityLabel(L10n.Settings.rowOpensAtLaunch)
@@ -122,5 +122,5 @@ private enum PreviewFixture {
     }
     .padding()
     .previewCanvasWidth(.dialog)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

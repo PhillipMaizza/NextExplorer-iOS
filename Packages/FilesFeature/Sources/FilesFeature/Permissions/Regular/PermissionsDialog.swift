@@ -37,7 +37,7 @@ struct PermissionsDialog: View {
                 numericRow
                 if store.item.isDirectory {
                     Toggle(L10n.Permissions.applyToEnclosed, isOn: $store.recursive.sending(\.recursiveChanged))
-                        .toggleStyle(.macRoundCheckbox)
+                        .toggleStyle(.regularRoundCheckbox)
                 }
             }
         }
@@ -64,7 +64,7 @@ struct PermissionsDialog: View {
                             get: { store.grid[scope]?.contains(right) ?? false },
                             set: { _ in store.send(.toggle(scope, right)) }
                         )) { EmptyView() }
-                            .toggleStyle(.macRoundCheckbox)
+                            .toggleStyle(.regularRoundCheckbox)
                             .frame(width: Metrics.gridColumnWidth)
                             .accessibilityLabel(L10n.Common.pair(
                                 scope.macTitle,
@@ -76,7 +76,7 @@ struct PermissionsDialog: View {
         }
         .padding(.horizontal, .space16)
         .padding(.vertical, .space12)
-        .macGroupedRows()
+        .regularGroupedRows()
     }
 
     private var numericRow: some View {

@@ -291,7 +291,10 @@ struct LoginCredentialsPage: View {
                 .textInputAutocapitalization(.never)
                 .focused($focusedField, equals: .password)
                 #if os(macOS)
-                    .macAccentCaret(isFocused: focusedField == .password, isRevealed: store.passwordReveal.isRevealed)
+                    .regularAccentCaret(
+                        isFocused: focusedField == .password,
+                        isRevealed: store.passwordReveal.isRevealed
+                    )
                 #endif
                     .submitLabel(.go)
                     .onSubmit {

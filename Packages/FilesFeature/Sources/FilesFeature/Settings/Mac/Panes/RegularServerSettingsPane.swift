@@ -32,7 +32,7 @@ struct RegularServerSettingsPane: View {
                     }
                 } control: {
                     Button(L10n.ServerDetails.changeLogo) { isChoosingIcon = true }
-                        .buttonStyle(.macDS(.secondary, size: .small))
+                        .buttonStyle(.regularDS(.secondary, size: .small))
                 }
                 .frame(minHeight: Metrics.iconRowHeight)
                 FormRow(L10n.ServerDetails.nameLabel) {

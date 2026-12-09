@@ -51,12 +51,12 @@ public extension EnvironmentValues {
 }
 
 public extension View {
-    func macFieldChrome(isFocused: Bool, isInvalid: Bool = false, size: FieldSize = .regular) -> some View {
+    func regularFieldChrome(isFocused: Bool, isInvalid: Bool = false, size: FieldSize = .regular) -> some View {
         let ring = isInvalid ? Color.negative : Color.accentText
         return tint(Color.accent)
             .padding(.vertical, size.verticalPadding)
-            .macMinHeight(points: size.height?.points ?? .zero)
-            .background(Constants.shape.fill(Color.macField))
+            .regularMinHeight(points: size.height?.points ?? .zero)
+            .background(Constants.shape.fill(Color.regularField))
             .background(
                 Constants.shape
                     .stroke(
@@ -67,12 +67,12 @@ public extension View {
             )
             .overlay(
                 Constants.shape.strokeBorder(
-                    isInvalid || isFocused ? ring : .macLine,
+                    isInvalid || isFocused ? ring : .regularLine,
                     lineWidth: .borderWidthHairline
                 )
             )
             .focusEffectDisabled()
-            .macDisabledDim()
+            .regularDisabledDim()
     }
 }
 
@@ -142,7 +142,7 @@ public struct PopupMenu<Items: View>: View {
         .buttonStyle(.plain)
         .menuIndicator(.hidden)
         .fixedSize(horizontal: !shouldFillWidth, vertical: true)
-        .macDisabledDim()
+        .regularDisabledDim()
         .accessibilityLabel(title)
         .accessibilityValue(valueLabel)
     }
@@ -212,14 +212,14 @@ private struct PopupLabel: View {
                 .frame(maxWidth: shouldFillWidth ? .infinity : nil, alignment: .leading)
             IconKit.chevronUpDown
                 .imageScale(.small)
-                .foregroundStyle(Color.macChromeSecondary)
+                .foregroundStyle(Color.regularChromeSecondary)
                 .accessibilityHidden(true)
         }
         .padding(.leading, isRegularLayout ? .space16 : .space12)
         .padding(.trailing, isRegularLayout ? .space12 : .space8)
-        .macMinHeight(.regular)
-        .background(Constants.shape.fill(Color.macField))
-        .overlay(Constants.shape.strokeBorder(Color.macLine, lineWidth: .borderWidthHairline))
+        .regularMinHeight(.regular)
+        .background(Constants.shape.fill(Color.regularField))
+        .overlay(Constants.shape.strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline))
         .contentShape(Constants.shape)
     }
 }
@@ -247,5 +247,5 @@ private struct PopupLabel: View {
         .disabled(true)
     }
     .padding()
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

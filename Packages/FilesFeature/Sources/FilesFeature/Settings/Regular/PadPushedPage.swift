@@ -42,7 +42,7 @@
                     Button(action: onBack) {
                         Label { Text(L10n.Common.back) } icon: { IconKit.back }
                     }
-                    .buttonStyle(.macToolbar)
+                    .buttonStyle(.regularToolbar)
                     Spacer(minLength: .zero)
                     tools()
                         .fixedSize(horizontal: true, vertical: false)
@@ -52,12 +52,16 @@
                 PaneHeader(title: title, subtitle: subtitle, bottom: .zero)
                 content()
                     .overlay(alignment: .top) {
-                        LinearGradient(colors: [.macCard, .macCard.opacity(0)], startPoint: .top, endPoint: .bottom)
-                            .frame(height: Metrics.headerFade)
-                            .allowsHitTesting(false)
+                        LinearGradient(
+                            colors: [.regularCard, .regularCard.opacity(0)],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                        .frame(height: Metrics.headerFade)
+                        .allowsHitTesting(false)
                     }
             }
-            .background(Color.macCard)
+            .background(Color.regularCard)
             .navigationBarBackButtonHidden()
             .toolbar(.hidden, for: .navigationBar)
             .background(SwipeBackEnabler(canGoBack: canGoBack, onBlocked: onBlocked))
@@ -78,7 +82,7 @@
     #Preview("Pushed page") {
         NavigationStack {
             PadPushedPage(title: "Morgan Diaz", subtitle: "morgan@example.com", onBack: {}) {
-                Button(SampleName.saveChanges) {}.buttonStyle(.macDS(.primary))
+                Button(SampleName.saveChanges) {}.buttonStyle(.regularDS(.primary))
             } content: {
                 FormPage {
                     FormGroup("General Info") {
@@ -87,7 +91,7 @@
                 }
             }
         }
-        .macPalette()
+        .regularPalette()
         .frame(width: 900, height: 700)
     }
 #endif

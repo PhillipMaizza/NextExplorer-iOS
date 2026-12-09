@@ -24,7 +24,7 @@
                             inset: PaneInset.sectionHeader,
                             bottom: PaneInset.listGap
                         )
-                        .background(Color.macCard)
+                        .background(Color.regularCard)
                     }
                     .paneContentInset()
                     .navigationDestination(for: SettingsCategory.self) { category in
@@ -122,8 +122,8 @@
         } withDependencies: {
             $0.filesClient = .previewValue
         })
-        .macChromeBackground()
-        .macPalette()
+        .regularChromeBackground()
+        .regularPalette()
         .environment(\.isRegularLayout, true)
         .frame(width: 900, height: 700)
     }

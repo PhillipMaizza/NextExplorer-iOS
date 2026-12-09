@@ -16,7 +16,7 @@ private enum Metrics {
 struct InspectorTile: View {
     let icon: Image
     var tint = Color.secondaryDS
-    var fill = Color.macSegment
+    var fill = Color.regularSegment
 
     var body: some View {
         RoundedRectangle(cornerRadius: Metrics.tileRadius, style: .continuous)
@@ -53,13 +53,13 @@ struct InspectorSharingSection: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                     if let onShare {
                         Button(L10n.FileInfo.createLink, action: onShare)
-                            .buttonStyle(.macDS(.outline, size: .small))
+                            .buttonStyle(.regularDS(.outline, size: .small))
                             .fixedSize()
                     }
                 }
                 .padding(.horizontal, .space16)
                 .padding(.vertical, .space12)
-                .macGroupedRows()
+                .regularGroupedRows()
             }
             ForEach(shares) { share in
                 HStack(spacing: .space12) {
@@ -82,7 +82,7 @@ struct InspectorSharingSection: View {
                 }
                 .padding(.horizontal, .space16)
                 .padding(.vertical, .space12)
-                .macGroupedRows()
+                .regularGroupedRows()
             }
         }
     }
@@ -140,7 +140,7 @@ struct InspectorPermissionsSection: View {
             }
             ForEach(PermissionScope.allCases, id: \.self) { scope in
                 Rectangle()
-                    .fill(Color.macLine)
+                    .fill(Color.regularLine)
                     .frame(height: .borderWidthHairline)
                     .gridCellUnsizedAxes(.horizontal)
                 GridRow {
@@ -171,7 +171,7 @@ struct InspectorPermissionsSection: View {
             .padding(.vertical, .space8)
             .overlay(alignment: .leading) {
                 Rectangle()
-                    .fill(Color.macLine)
+                    .fill(Color.regularLine)
                     .frame(width: .borderWidthHairline)
             }
     }
@@ -187,7 +187,7 @@ struct InspectorPermissionsSection: View {
                     .foregroundStyle(Color.accent)
             } else {
                 IconKit.minus
-                    .foregroundStyle(Color.macLine)
+                    .foregroundStyle(Color.regularLine)
             }
         }
         .frame(width: Metrics.markSize, height: Metrics.markSize)
@@ -202,7 +202,7 @@ struct InspectorPermissionsSection: View {
     )
     .padding(InspectorMetrics.padding)
     .frame(width: InspectorMetrics.width)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }
 
 #Preview("Not shared") {
@@ -213,5 +213,5 @@ struct InspectorPermissionsSection: View {
     )
     .padding(InspectorMetrics.padding)
     .frame(width: InspectorMetrics.width)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

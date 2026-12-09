@@ -89,7 +89,7 @@ struct SharedTableCell: View {
             SharedAudienceBadgeRow(
                 badges: model.badges(for: row),
                 ringColor: Color.backgroundPrimary,
-                linkFill: Color.macSegment
+                linkFill: Color.regularSegment
             )
         case .sharer:
             SharedSharerCell(name: row.sharer)

@@ -30,7 +30,7 @@ struct RegularAppearanceTiles: View {
                     .clipShape(Metrics.shape)
                     .overlay(
                         Metrics.shape.strokeBorder(
-                            isSelected ? Color.accent : .macLine,
+                            isSelected ? Color.accent : .regularLine,
                             lineWidth: isSelected ? Metrics.selectedBorder : .borderWidthHairline
                         )
                     )
@@ -48,15 +48,15 @@ struct RegularAppearanceTiles: View {
         switch mode {
         case .system:
             HStack(spacing: .zero) {
-                Color.macChrome.environment(\.colorScheme, .light)
-                Color.macChrome.environment(\.colorScheme, .dark)
+                Color.regularChrome.environment(\.colorScheme, .light)
+                Color.regularChrome.environment(\.colorScheme, .dark)
             }
         case .light, .dark:
             GeometryReader { proxy in
                 HStack(spacing: .zero) {
-                    Color.macChrome
+                    Color.regularChrome
                         .frame(width: proxy.size.width * Metrics.sidebarFraction)
-                    Color.macCard
+                    Color.regularCard
                 }
             }
             .environment(\.colorScheme, mode.swatchScheme)
@@ -68,6 +68,6 @@ struct RegularAppearanceTiles: View {
     @Previewable @State var mode = AppearanceMode.system
     RegularAppearanceTiles(selection: $mode)
         .padding()
-        .background(Color.macCard)
+        .background(Color.regularCard)
         .previewCanvas(.settingsPane)
 }

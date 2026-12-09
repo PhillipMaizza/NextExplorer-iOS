@@ -58,7 +58,7 @@ struct SharedInspector: View {
                         }
                         .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.macDS(.primary))
+                    .buttonStyle(.regularDS(.primary))
                     .accessibilityIdentifier(AccessibilityIdentifiers.Shared.openShare)
                 }
                 if let share {
@@ -93,7 +93,7 @@ struct SharedInspector: View {
                     .disabled(store.deletingIDs.contains(share.id))
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(InspectorMetrics.padding)
-                    .background(Color.macCard)
+                    .background(Color.regularCard)
                     .accessibilityIdentifier(AccessibilityIdentifiers.Shared.deleteShare)
             }
         }
@@ -107,7 +107,7 @@ struct SharedInspector: View {
                     InspectorPreview(item: previewItem, kind: kind, serverURL: store.serverURL)
                         .frame(maxWidth: .infinity)
                         .frame(height: InspectorMetrics.pictureHeight)
-                        .background(Color.macRow)
+                        .background(Color.regularRow)
                         .clipShape(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous))
                     HStack(alignment: .top, spacing: .space16) {
                         titles
@@ -149,7 +149,7 @@ struct SharedInspector: View {
                     .iconFrame(.iconSmall)
                     .foregroundStyle(Color.primaryDS)
                     .frame(width: Metrics.shareButtonSize, height: Metrics.shareButtonSize)
-                    .background(Circle().fill(Color.macRow))
+                    .background(Circle().fill(Color.regularRow))
                     .contentShape(Circle())
             }
             .buttonStyle(.plain)
@@ -165,7 +165,7 @@ struct SharedInspector: View {
                     Button { onSelectShare(share.id) } label: {
                         HStack(spacing: .space12) {
                             share.audienceIcon
-                                .foregroundStyle(Color.macChromeSecondary)
+                                .foregroundStyle(Color.regularChromeSecondary)
                                 .frame(width: Metrics.audienceIconWidth)
                                 .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: .space2) {
@@ -180,7 +180,7 @@ struct SharedInspector: View {
                             }
                             Spacer(minLength: .space8)
                             IconKit.chevronRight
-                                .foregroundStyle(Color.macChromeSecondary)
+                                .foregroundStyle(Color.regularChromeSecondary)
                                 .accessibilityHidden(true)
                         }
                         .frame(minHeight: InspectorMetrics.rowHeight)
@@ -223,7 +223,7 @@ private func inspectorPreview(
                 onToast: { _ in }
             )
             .frame(width: InspectorMetrics.width)
-            .background(Color.macCard)
+            .background(Color.regularCard)
         }
     }
     .frame(height: PreviewCanvas.window.size.height)

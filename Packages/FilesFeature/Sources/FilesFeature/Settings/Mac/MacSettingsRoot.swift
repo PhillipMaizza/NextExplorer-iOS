@@ -22,7 +22,7 @@
                     .frame(width: Metrics.sidebarWidth)
                 detail()
             }
-            .containerBackground(Color.macChrome, for: .window)
+            .containerBackground(Color.regularChrome, for: .window)
             .toolbarBackground(.hidden, for: .windowToolbar)
             .toolbar(removing: .title)
         }

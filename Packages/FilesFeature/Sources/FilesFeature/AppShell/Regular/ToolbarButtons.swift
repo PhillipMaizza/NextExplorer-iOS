@@ -19,11 +19,11 @@ enum ToolbarMetrics {
 struct ToolbarCircleButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .foregroundStyle(Color.macChromeText)
+            .foregroundStyle(Color.regularChromeText)
             .frame(width: Constants.buttonSize, height: Constants.buttonSize)
-            .background(Circle().fill(configuration.isPressed ? Color.macChromeHover : Color.macChromeButton))
+            .background(Circle().fill(configuration.isPressed ? Color.regularChromeHover : Color.regularChromeButton))
             .contentShape(Circle())
-            .macDisabledDim()
+            .regularDisabledDim()
     }
 }
 
@@ -52,11 +52,11 @@ extension Image {
 
 #Preview("Toolbar buttons") {
     HStack(spacing: ToolbarMetrics.gap) {
-        Button {} label: { IconKit.macToolbarBack.toolbarGlyph() }
-        Button {} label: { IconKit.macToolbarForward.toolbarGlyph() }
+        Button {} label: { IconKit.regularToolbarBack.toolbarGlyph() }
+        Button {} label: { IconKit.regularToolbarForward.toolbarGlyph() }
             .disabled(true)
     }
     .buttonStyle(.toolbarCircle)
     .padding()
-    .background(Color.macChrome)
+    .background(Color.regularChrome)
 }

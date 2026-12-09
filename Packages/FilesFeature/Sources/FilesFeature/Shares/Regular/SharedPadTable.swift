@@ -76,8 +76,8 @@
     ) -> some View {
         SharedPadTable(store: sharedPreviewStore(mutate: mutate), segment: segment)
             .frame(width: width, height: 500)
-            .background(Color.macCard)
-            .macPalette()
+            .background(Color.regularCard)
+            .regularPalette()
     }
 
     #Preview("By me") {

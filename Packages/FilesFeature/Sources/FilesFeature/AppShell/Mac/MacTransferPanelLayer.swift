@@ -127,7 +127,7 @@
             user: User.preview
         )
         state.transferSheet = .uploads
-        return Color.macChrome
+        return Color.regularChrome
             .overlay {
                 MacTransferPanelLayer(
                     store: Store(initialState: state) { MainTabFeature() },

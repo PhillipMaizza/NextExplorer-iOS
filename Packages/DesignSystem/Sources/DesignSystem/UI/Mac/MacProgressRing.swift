@@ -17,7 +17,7 @@
         public var body: some View {
             ZStack {
                 Circle()
-                    .stroke(Color.macChromeText.opacity(.opacityWash), lineWidth: lineWidth)
+                    .stroke(Color.regularChromeText.opacity(.opacityWash), lineWidth: lineWidth)
                 Circle()
                     .trim(from: 0, to: min(max(progress, 0), 1))
                     .stroke(Color.accent, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
@@ -35,6 +35,6 @@
             }
         }
         .padding(.space24)
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
     }
 #endif

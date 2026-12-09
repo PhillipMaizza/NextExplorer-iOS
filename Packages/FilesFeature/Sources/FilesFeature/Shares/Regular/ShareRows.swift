@@ -71,7 +71,7 @@ struct ShareStatTile: View {
             alignment: .topLeading
         )
         .padding(.horizontal, .space12)
-        .macGroupedRows()
+        .regularGroupedRows()
         .accessibilityElement(children: .combine)
     }
 }
@@ -158,7 +158,7 @@ struct InspectorPermissionRow: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: ActionMenuMetrics.iconSize, height: ActionMenuMetrics.iconSize)
-                .foregroundStyle(Color.macChromeSecondary)
+                .foregroundStyle(Color.regularChromeSecondary)
                 .accessibilityHidden(true)
             Text(item.title)
                 .type(.body3(.regular), style: .secondary)
@@ -167,7 +167,7 @@ struct InspectorPermissionRow: View {
             if let onChange {
                 Toggle(item.title, isOn: Binding(get: { isOn }, set: onChange))
                     .labelsHidden()
-                    .toggleStyle(.macSwitch)
+                    .toggleStyle(.regularSwitch)
             } else {
                 Text(isOn ? L10n.Common.on : L10n.Common.off).type(.body3(.regular))
             }
@@ -195,7 +195,7 @@ struct InspectorPermissionRow: View {
     }
     .padding(InspectorMetrics.padding)
     .frame(width: InspectorMetrics.width)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }
 
 #Preview("Control row, short and stacked") {
@@ -209,5 +209,5 @@ struct InspectorPermissionRow: View {
     }
     .padding(InspectorMetrics.padding)
     .frame(width: InspectorMetrics.width)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

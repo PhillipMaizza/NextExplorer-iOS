@@ -61,5 +61,5 @@ struct SearchResultNameCell: View {
         )
     }
     .padding()
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

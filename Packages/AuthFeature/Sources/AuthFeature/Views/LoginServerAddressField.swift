@@ -107,5 +107,5 @@ extension View {
     }
     .padding(.space24)
     .frame(width: LoginDialogMetrics.width)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

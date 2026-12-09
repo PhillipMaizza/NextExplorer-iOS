@@ -44,7 +44,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
                     if isPresented {
                         popover()
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(Color.macRow, in: Metrics.innerShape)
+                            .background(Color.regularRow, in: Metrics.innerShape)
                             .transition(.opacity)
                     }
                 }
@@ -175,8 +175,8 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
 
         private var panel: some View {
             content()
-                .background(Color.macCard, in: Metrics.shape)
-                .overlay(Metrics.shape.strokeBorder(Color.macLine))
+                .background(Color.regularCard, in: Metrics.shape)
+                .overlay(Metrics.shape.strokeBorder(Color.regularLine))
                 .clipShape(Metrics.shape)
                 .shadow(
                     color: .black.opacity(Metrics.shadowOpacity),
@@ -373,7 +373,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
             }
             .padding(.space48)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.macChrome)
+            .background(Color.regularChrome)
         }
     }
 

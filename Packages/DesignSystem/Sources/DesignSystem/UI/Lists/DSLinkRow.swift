@@ -11,7 +11,7 @@ public struct DSLinkRow: View {
     private let icon: Image
     private let style: Style
     private let action: () -> Void
-    @Environment(\.macInsetFill) private var insetFill
+    @Environment(\.regularInsetFill) private var insetFill
 
     public init(
         _ title: String,
@@ -65,7 +65,7 @@ public struct DSLinkRow: View {
         case .filled:
             shape.fill(insetFill)
         case .outlined:
-            shape.strokeBorder(Color.macLine, lineWidth: .borderWidthHairline)
+            shape.strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline)
         }
     }
 }
@@ -82,5 +82,5 @@ public struct DSLinkRow: View {
         DSLinkRow("No subtitle", icon: IconKit.help) {}
     }
     .padding(.space24)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }

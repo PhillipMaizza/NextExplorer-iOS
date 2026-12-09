@@ -36,7 +36,7 @@
                         directionTitle: { $0.title },
                         onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
                         onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) },
-                        icon: IconKit.macToolbarSort
+                        icon: IconKit.regularToolbarSort
                     )
                 ))
                 if store.canUploadHere {
@@ -48,14 +48,14 @@
                             picker: uploads
                         )
                         .accessibilityIdentifier(AccessibilityIdentifiers.Browse.uploadMenu)
-                        .tint(Color.macChromeText)
+                        .tint(Color.regularChromeText)
                     }
                 }
                 if store.createAvailability.canCreateFolder || store.createAvailability.canCreateFile {
                     PadToolbarSpacer()
                     ToolbarItem(placement: .topBarTrailing) {
                         newMenu
-                            .tint(Color.macChromeText)
+                            .tint(Color.regularChromeText)
                     }
                 }
             }

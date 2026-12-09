@@ -98,7 +98,7 @@ private struct AccountHeroRow: View {
                 .type(.body3(.semibold), style: .primaryOnSurface)
                 .padding(.horizontal, Constants.chipHorizontalPadding)
                 .padding(.vertical, Constants.chipVerticalPadding)
-                .background(Color.macRow, in: Capsule())
+                .background(Color.regularRow, in: Capsule())
                 .buttonStyle(.plain)
         }
     }

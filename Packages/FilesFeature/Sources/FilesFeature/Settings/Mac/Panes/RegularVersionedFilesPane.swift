@@ -99,10 +99,10 @@ struct RegularVersionedFilesPane: View {
                     .type(.body2(.regular), style: .secondary)
                 Spacer(minLength: .zero)
                 Button(L10n.VersionedFiles.previous) { store.send(.previousPageTapped) }
-                    .buttonStyle(.macDS(.secondary, size: .small))
+                    .buttonStyle(.regularDS(.secondary, size: .small))
                     .disabled(!page.hasPrevious || store.isReloading)
                 Button(L10n.VersionedFiles.next) { store.send(.nextPageTapped) }
-                    .buttonStyle(.macDS(.secondary, size: .small))
+                    .buttonStyle(.regularDS(.secondary, size: .small))
                     .disabled(!page.hasNext || store.isReloading)
             }
         }
@@ -129,12 +129,12 @@ struct RegularVersionedFileDetail: View {
                     {
                         store.send(.deleteSelectedTapped(fileID: file.id))
                     }
-                    .buttonStyle(.macDS(.secondary, size: .small))
+                    .buttonStyle(.regularDS(.secondary, size: .small))
                     .disabled(selectedCount == 0 || store.isWorking)
                     Button(L10n.VersionedFiles.deleteAll, role: .destructive) {
                         store.send(.deleteAllTapped(fileID: file.id))
                     }
-                    .buttonStyle(.macDS(.secondary, size: .small))
+                    .buttonStyle(.regularDS(.secondary, size: .small))
                     .disabled(store.isWorking)
                 }
                 .fixedSize()
@@ -172,10 +172,10 @@ struct RegularVersionedFileDetail: View {
                     }
                 }
             }
-            .toggleStyle(.macCheckbox)
+            .toggleStyle(.regularCheckbox)
         } control: {
             Text(TrashSettingsView.bytes(Int(version.size)))
-                .foregroundStyle(Color.macChromeSecondary)
+                .foregroundStyle(Color.regularChromeSecondary)
                 .monospacedDigit()
         }
     }
@@ -189,7 +189,7 @@ struct RegularVersionedFileDetail: View {
     state.details = ["f1": PreviewVersions.detail]
     return RegularVersionedFilesPane(store: Store(initialState: state) { EmptyReducer() })
         .previewCanvas(.settingsWindow)
-        .background(Color.macCard)
+        .background(Color.regularCard)
 }
 
 #Preview("Empty") {
@@ -198,5 +198,5 @@ struct RegularVersionedFileDetail: View {
     state.phase = .loaded
     return RegularVersionedFilesPane(store: Store(initialState: state) { EmptyReducer() })
         .previewCanvas(.window)
-        .background(Color.macCard)
+        .background(Color.regularCard)
 }

@@ -55,7 +55,7 @@ enum ListingFailedVariant {
 
     var icon: Image {
         switch self {
-        case .offline: IconKit.macSidebarOffline
+        case .offline: IconKit.regularSidebarOffline
         case .noAccess: IconKit.lock
         case .folderMissing: IconKit.folder
         case .unreachable, .serverProblem, .other: IconKit.warning
@@ -186,7 +186,7 @@ struct ListingFailedGuide: View {
     private var buttons: some View {
         HStack(spacing: .space12) {
             Button(L10n.Common.retry, action: onRetry)
-                .buttonStyle(.macDS(.primary, size: Metrics.buttonSize))
+                .buttonStyle(.regularDS(.primary, size: Metrics.buttonSize))
             if variant.shouldOfferOffline, let showOffline {
                 Button {
                     showOffline()
@@ -194,14 +194,14 @@ struct ListingFailedGuide: View {
                     Label {
                         Text(L10n.EmptyGuide.openOffline)
                     } icon: {
-                        IconKit.macSidebarOffline
+                        IconKit.regularSidebarOffline
                             .resizable()
                             .scaledToFit()
                             .frame(width: Metrics.buttonIconSize, height: Metrics.buttonIconSize)
                     }
                     .labelStyle(.titleAndIcon)
                 }
-                .buttonStyle(.macDS(.outline, size: Metrics.buttonSize))
+                .buttonStyle(.regularDS(.outline, size: Metrics.buttonSize))
             }
         }
     }
@@ -219,8 +219,8 @@ private struct GuidePreview: View {
             .environment(\.showOffline, SectionOpener {})
             .environment(\.deviceNetwork, network)
             .frame(width: 900, height: 600)
-            .background(Color.macCard)
-            .macPalette()
+            .background(Color.regularCard)
+            .regularPalette()
     }
 }
 

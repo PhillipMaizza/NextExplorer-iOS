@@ -95,10 +95,10 @@
             .labelStyle(MacContextMenuLabelStyle())
             .menuStyle(MacContextSubmenuStyle())
             .environment(\.macContextMenuDepth, depth)
-            .background(Color.macCard, in: RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous))
+            .background(Color.regularCard, in: RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
-                    .strokeBorder(Color.macLine)
+                    .strokeBorder(Color.regularLine)
             }
         }
     }
@@ -112,7 +112,7 @@
     private struct MacContextMenuButtonRow: View {
         let configuration: PrimitiveButtonStyleConfiguration
         @Environment(\.macContextMenuDepth) private var depth
-        @Environment(\.macMenuShortcut) private var shortcut
+        @Environment(\.regularMenuShortcut) private var shortcut
 
         var body: some View {
             Button(role: configuration.role, action: activate) {
@@ -121,7 +121,7 @@
                     if let shortcut {
                         Text(shortcut.glyphs)
                             .type(.body3(.regular))
-                            .foregroundStyle(Color.macChromeSecondary)
+                            .foregroundStyle(Color.regularChromeSecondary)
                     }
                 }
                 .foregroundStyle(configuration.role.menuTextColor)
@@ -156,7 +156,7 @@
 
         func body(content: Content) -> some View {
             content
-                .macContextMenuRow(isHighlighted: isHighlighted)
+                .regularContextMenuRow(isHighlighted: isHighlighted)
                 .onHover { isOver in
                     isHovered = isOver
                     if let index {
@@ -225,7 +225,7 @@
 
         var body: some View {
             MacSubmenuRowContent(label: label)
-                .macContextMenuRow(isHighlighted: isHovered)
+                .regularContextMenuRow(isHighlighted: isHovered)
                 .onHover { isHovered = $0 }
         }
     }
@@ -239,7 +239,7 @@
                 Spacer(minLength: .space12)
                 IconKit.chevronRight
                     .iconFrame(Metrics.chevronSize)
-                    .foregroundStyle(Color.macChromeSecondary)
+                    .foregroundStyle(Color.regularChromeSecondary)
             }
             .foregroundStyle(Color.primaryDS)
         }
@@ -249,9 +249,9 @@
         MacContextMenuPanel {
             Section {
                 Button {} label: { Label { Text(verbatim: "Open") } icon: { IconKit.open } }
-                    .macMenuShortcut(KeyboardShortcut("o"))
+                    .regularMenuShortcut(KeyboardShortcut("o"))
                 Button {} label: { Label { Text(verbatim: "Get Info") } icon: { IconKit.info } }
-                    .macMenuShortcut(KeyboardShortcut("i"))
+                    .regularMenuShortcut(KeyboardShortcut("i"))
             }
             Section {
                 Menu {
@@ -269,7 +269,7 @@
             }
             Section {
                 Button(role: .destructive) {} label: { Label { Text(verbatim: "Delete") } icon: { IconKit.delete } }
-                    .macMenuShortcut(KeyboardShortcut(.delete))
+                    .regularMenuShortcut(KeyboardShortcut(.delete))
             }
         }
         .padding(.space24)

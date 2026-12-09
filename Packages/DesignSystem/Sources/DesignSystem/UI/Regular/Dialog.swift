@@ -117,7 +117,7 @@ public struct FormSheet<Content: View, Below: View>: View {
                         .foregroundStyle(Color.white)
                         .frame(width: Metrics.successBadgeSize, height: Metrics.successBadgeSize)
                         .background(Circle().fill(Color.positive))
-                        .macDialogPop()
+                        .regularDialogPop()
                         .accessibilityHidden(true)
                 }
                 if let titleAccessory {
@@ -141,7 +141,7 @@ public struct FormSheet<Content: View, Below: View>: View {
             ) {
                 if let destructiveTitle {
                     Button(destructiveTitle, role: .destructive, action: onDestructive)
-                        .buttonStyle(.macDS(.secondary, size: Metrics.buttonSize))
+                        .buttonStyle(.regularDS(.secondary, size: Metrics.buttonSize))
                 }
                 if let footnote {
                     Text(footnote)
@@ -153,7 +153,7 @@ public struct FormSheet<Content: View, Below: View>: View {
         .padding(Metrics.padding)
         .frame(width: width)
         .fittedSheetHeight()
-        .macSheetSurface()
+        .regularSheetSurface()
         .presentationSizing(.fitted)
     }
 }
@@ -219,17 +219,17 @@ public struct DSFieldError: View {
                 .padding(.top, .space8)
                 .contentTransition(.opacity)
                 .animation(DSMotion.stateFade, value: message)
-                .macDialogReveal()
+                .regularDialogReveal()
         }
     }
 }
 
 public extension View {
-    func macDialogReveal() -> some View {
+    func regularDialogReveal() -> some View {
         transition(.opacity.animation(DSMotion.stateFade))
     }
 
-    func macDialogPop() -> some View {
+    func regularDialogPop() -> some View {
         modifier(DialogPop())
     }
 }
@@ -288,11 +288,11 @@ public struct DialogButtons<Leading: View>: View {
             Spacer()
             if let secondaryTitle {
                 Button(secondaryTitle, action: onSecondary)
-                    .buttonStyle(.macDS(.outline, size: Metrics.buttonSize))
+                    .buttonStyle(.regularDS(.outline, size: Metrics.buttonSize))
             }
             if let cancelTitle {
                 Button(cancelTitle, action: onCancel)
-                    .buttonStyle(.macDS(.outline, size: Metrics.buttonSize))
+                    .buttonStyle(.regularDS(.outline, size: Metrics.buttonSize))
                     .keyboardShortcut(.cancelAction)
             }
             if let confirmTitle {
@@ -306,7 +306,7 @@ public struct DialogButtons<Leading: View>: View {
                             }
                         }
                 }
-                .buttonStyle(.macDS(.primary, size: Metrics.buttonSize))
+                .buttonStyle(.regularDS(.primary, size: Metrics.buttonSize))
                 .keyboardShortcut(.defaultAction)
                 .disabled(!isConfirmEnabled || isWorking)
                 .accessibilityIdentifier(confirmIdentifier)

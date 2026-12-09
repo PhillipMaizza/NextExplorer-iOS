@@ -68,7 +68,7 @@ struct RegularCreateUserSheet: View {
                             .frame(width: .iconSmall, height: .iconSmall)
                     }
                 }
-                .toggleStyle(.macSwitch)
+                .toggleStyle(.regularSwitch)
             }
         }
     }
@@ -161,7 +161,7 @@ struct RegularChangePasswordSheet: View {
             if store.hasSucceeded {
                 Text(L10n.ChangePassword.success)
                     .foregroundStyle(Color.positiveText)
-                    .macDialogReveal()
+                    .regularDialogReveal()
             }
         }
     }

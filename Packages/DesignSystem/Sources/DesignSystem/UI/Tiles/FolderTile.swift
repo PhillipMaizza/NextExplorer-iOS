@@ -19,7 +19,7 @@ public struct FolderTile: View {
 
     private var raisedBackground: Color {
         #if os(macOS)
-            prominence == .increased ? Color.macCard : .clear
+            prominence == .increased ? Color.regularCard : .clear
         #else
             .clear
         #endif

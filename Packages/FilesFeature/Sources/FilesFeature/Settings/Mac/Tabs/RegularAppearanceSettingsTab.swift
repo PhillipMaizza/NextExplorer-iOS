@@ -39,7 +39,7 @@ struct RegularAppearanceSettingsTab<Notice: View>: View {
                 FormRows {
                     languageRow(L10n.Language.systemDefault, code: "") {
                         IconKit.web.iconFrame(ActionMenuMetrics.iconSize)
-                            .foregroundStyle(Color.macChromeSecondary)
+                            .foregroundStyle(Color.regularChromeSecondary)
                     }
                     ForEach(LocalizationOverride.supportedLanguages, id: \.self) { code in
                         languageRow(LocalizationOverride.displayName(for: code), code: code) {
@@ -48,7 +48,7 @@ struct RegularAppearanceSettingsTab<Notice: View>: View {
                     }
                 }
             }
-            .macHeight(points: ControlHeight.formRow.points(ofRows: Metrics.visibleLanguageRows))
+            .regularHeight(points: ControlHeight.formRow.points(ofRows: Metrics.visibleLanguageRows))
             .onAppear { proxy.scrollTo(appLanguage, anchor: .center) }
         }
         .accessibilityIdentifier(AccessibilityIdentifiers.Settings.languagePicker)

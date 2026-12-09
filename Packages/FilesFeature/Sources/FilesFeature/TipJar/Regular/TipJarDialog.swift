@@ -47,7 +47,7 @@ struct TipJarDialog: View {
         .padding(.space24)
         .frame(width: Metrics.width)
         .fittedSheetHeight()
-        .macSheetSurface()
+        .regularSheetSurface()
         .presentationSizing(.fitted)
         .task { store.send(.task) }
     }
@@ -58,7 +58,7 @@ struct TipJarDialog: View {
         case .idle, .loading:
             RegularSpinner()
                 .frame(maxWidth: .infinity)
-                .macMinHeight(points: ControlHeight.formRow.points(ofRows: TipProductID.all.count))
+                .regularMinHeight(points: ControlHeight.formRow.points(ofRows: TipProductID.all.count))
         case let .failed(message, _):
             TipLoadFailure(message: message) { store.send(.task) }
         case .loaded:
@@ -83,7 +83,7 @@ struct TipJarDialog: View {
                     }
                     Text(Self.note(for: product.id))
                         .type(.body3(.regular))
-                        .foregroundStyle(Color.macChromeSecondary)
+                        .foregroundStyle(Color.regularChromeSecondary)
                 }
             }
             .padding(.vertical, .space8)
@@ -92,7 +92,7 @@ struct TipJarDialog: View {
                 RegularSpinner()
             } else {
                 Button(product.displayPrice) { store.send(.tipTapped(product.id)) }
-                    .buttonStyle(.macDS(.primary, size: .small))
+                    .buttonStyle(.regularDS(.primary, size: .small))
                     .disabled(store.purchasingID != nil)
                     .accessibilityLabel(L10n.Common.pair(product.displayName, product.displayPrice))
             }

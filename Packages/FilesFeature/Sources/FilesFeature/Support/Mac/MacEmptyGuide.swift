@@ -70,7 +70,7 @@
                 .type(.body1(.regular), style: .secondary)
             if let destination, let open = opener(for: destination) {
                 Button(destination.title) { open() }
-                    .buttonStyle(.macDS(.primary))
+                    .buttonStyle(.regularDS(.primary))
                     .padding(.top, .space4)
             }
         }
@@ -121,20 +121,20 @@
                             Label {
                                 Text(L10n.Menu.enclosingFolder)
                             } icon: {
-                                IconKit.macToolbarUp
+                                IconKit.regularToolbarUp
                                     .resizable()
                                     .scaledToFit()
                                     .frame(width: Metrics.bulletIconSize, height: Metrics.bulletIconSize)
                             }
                         }
-                        .buttonStyle(.macDS(.primary))
+                        .buttonStyle(.regularDS(.primary))
                     }
                     if canOpenAccessRules {
                         Button(L10n.EmptyGuide.openAccessRules(L10n.AccessRules.navigationTitle)) {
                             settingsPane = .accessRules
                             openSettings()
                         }
-                        .buttonStyle(.macDS(.outline))
+                        .buttonStyle(.regularDS(.outline))
                     }
                 }
                 .padding(.top, .space8)
@@ -202,21 +202,21 @@
     #Preview("Shared with me") {
         MacListGuideView(guide: .sharedWithMe)
             .frame(width: 900, height: 500)
-            .background(Color.macCard)
+            .background(Color.regularCard)
     }
 
     #Preview("Menu guide") {
         MacListGuideView(guide: .favorites)
             .environment(\.showBrowse, SectionOpener {})
             .frame(width: 900, height: 500)
-            .background(Color.macCard)
+            .background(Color.regularCard)
     }
 
     #Preview("Menu guide, narrow, dark") {
         MacListGuideView(guide: .offline)
             .environment(\.showBrowse, SectionOpener {})
             .frame(width: 520, height: 560)
-            .background(Color.macCard)
+            .background(Color.regularCard)
             .preferredColorScheme(.dark)
     }
 
@@ -224,19 +224,19 @@
         MacListGuideView(guide: .browseRootUnassigned)
             .environment(\.showMacSharedWithMe, SectionOpener {})
             .frame(width: 900, height: 500)
-            .background(Color.macCard)
+            .background(Color.regularCard)
     }
 
     #Preview("Browse root, no volumes, dark") {
         MacListGuideView(guide: .browseRootNoVolumes)
             .frame(width: 900, height: 500)
-            .background(Color.macCard)
+            .background(Color.regularCard)
             .preferredColorScheme(.dark)
     }
 
     #Preview("Trash") {
         MacListGuideView(guide: .trash(retentionDays: 30))
             .frame(width: 900, height: 500)
-            .background(Color.macCard)
+            .background(Color.regularCard)
     }
 #endif

@@ -61,7 +61,7 @@ public struct RegularTransferProgressLabel: View {
     RegularTransferStatus(fileName: "brief-v2.pdf", timeLeft: "12s left", fraction: 0.45)
         .frame(width: 300)
         .padding(.space40)
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
 }
 
 #Preview("Long name, no estimate yet") {
@@ -72,12 +72,12 @@ public struct RegularTransferProgressLabel: View {
     )
     .frame(width: 300)
     .padding(.space40)
-    .background(Color.macChrome)
+    .background(Color.regularChrome)
 }
 
 #Preview("Preparing") {
     RegularTransferStatus(fileName: nil, timeLeft: nil, fraction: nil)
         .frame(width: 300)
         .padding(.space40)
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
 }

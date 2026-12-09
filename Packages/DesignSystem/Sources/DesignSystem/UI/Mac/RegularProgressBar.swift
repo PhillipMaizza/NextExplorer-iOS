@@ -12,7 +12,7 @@ public struct RegularProgressBar: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isSliding = false
 
-    public init(value: Double?, tint: Color = .accent, track: Color = .macSegment) {
+    public init(value: Double?, tint: Color = .accent, track: Color = .regularSegment) {
         self.value = value
         self.tint = tint
         self.track = track
@@ -65,5 +65,5 @@ public struct RegularProgressBar: View {
     }
     .padding(.space24)
     .frame(width: 320)
-    .background(Color.macCard)
+    .background(Color.regularCard)
 }
