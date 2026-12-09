@@ -814,7 +814,6 @@ downloadQueue.timeLeft	%@ rămase
 browse.sectionPersonal	Personal
 browse.downloadSavedTo	Salvat în %@
 browse.downloadSavedAllTo	Salvate %1$lld elemente în %2$@
-macSettings.labelFormat	%@:
 macSettings.addAccount	Adaugă cont
 macSettings.accountSettings	Setări cont
 macSettings.switchAccountHeader	Schimbă contul
@@ -1322,7 +1321,6 @@ search.onDevice	Pe dispozitiv
 search.remote	La distanță
 search.inOtherFolders	În alte dosare
 search.volumes	Volume
-search.noMatchesAnywhere	Niciun rezultat nicăieri pentru „%@”.
 search.nothingInThisFolder	Nimic din acest dosar nu se numește și nu conține „%@”.
 search.showAllEverywhere	Afișează toate rezultatele de peste tot
 offline.tabEmpty	Încă nu este nimic disponibil offline. Alege „Disponibil offline” pentru un fișier sau un dosar.

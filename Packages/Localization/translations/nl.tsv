@@ -801,7 +801,6 @@ downloadQueue.timeLeft	nog %@
 browse.sectionPersonal	Persoonlijk
 browse.downloadSavedTo	Bewaard in %@
 browse.downloadSavedAllTo	%1$lld items bewaard in %2$@
-macSettings.labelFormat	%@:
 macSettings.addAccount	Account toevoegen
 macSettings.accountSettings	Accountinstellingen
 macSettings.switchAccountHeader	Wissel van account
@@ -1302,7 +1301,6 @@ search.onDevice	Op apparaat
 search.remote	Extern
 search.inOtherFolders	In andere mappen
 search.volumes	Volumes
-search.noMatchesAnywhere	Nergens resultaten voor ‘%@’.
 search.nothingInThisFolder	Niets in deze map heet of bevat ‘%@’.
 search.showAllEverywhere	Alle resultaten overal tonen
 offline.tabEmpty	Er is nog niets offline beschikbaar. Kies ‘Offline beschikbaar’ bij een bestand of map.

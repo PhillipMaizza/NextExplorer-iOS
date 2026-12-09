@@ -801,7 +801,6 @@ downloadQueue.timeLeft	%@ kvar
 browse.sectionPersonal	Personligt
 browse.downloadSavedTo	Sparad i %@
 browse.downloadSavedAllTo	Sparade %1$lld objekt i %2$@
-macSettings.labelFormat	%@:
 macSettings.addAccount	Lägg till konto
 macSettings.accountSettings	Kontoinställningar
 macSettings.switchAccountHeader	Byt konto
@@ -1302,7 +1301,6 @@ search.onDevice	På enheten
 search.remote	Fjärr
 search.inOtherFolders	I andra mappar
 search.volumes	Volymer
-search.noMatchesAnywhere	Inga träffar någonstans för ”%@”.
 search.nothingInThisFolder	Inget i den här mappen heter eller innehåller ”%@”.
 search.showAllEverywhere	Visa alla resultat överallt
 offline.tabEmpty	Inget är tillgängligt offline än. Välj ”Tillgängligt offline” för en fil eller mapp.

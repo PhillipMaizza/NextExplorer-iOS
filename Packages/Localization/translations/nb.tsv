@@ -1251,7 +1251,6 @@ search.onDevice	På enheten
 search.remote	Eksternt
 search.inOtherFolders	I andre mapper
 search.volumes	Volumer
-search.noMatchesAnywhere	Ingen treff noe sted for «%@».
 search.nothingInThisFolder	Ingenting i denne mappen heter eller inneholder «%@».
 search.showAllEverywhere	Vis alle resultater overalt
 offline.tabEmpty	Ingenting er tilgjengelig uten nett ennå. Velg «Tilgjengelig frakoblet» på en fil eller mappe.

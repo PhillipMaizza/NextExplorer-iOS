@@ -801,7 +801,6 @@ downloadQueue.timeLeft	%@ restantes
 browse.sectionPersonal	Personnel
 browse.downloadSavedTo	Enregistré dans %@
 browse.downloadSavedAllTo	%1$lld éléments enregistrés dans %2$@
-macSettings.labelFormat	%@ :
 macSettings.addAccount	Ajouter un compte
 macSettings.accountSettings	Réglages du compte
 macSettings.switchAccountHeader	Changer de compte
@@ -1302,7 +1301,6 @@ search.onDevice	Sur l'appareil
 search.remote	À distance
 search.inOtherFolders	Dans d’autres dossiers
 search.volumes	Volumes
-search.noMatchesAnywhere	Aucun résultat nulle part pour « %@ ».
 search.nothingInThisFolder	Rien dans ce dossier ne s’appelle ou ne contient « %@ ».
 search.showAllEverywhere	Afficher tous les résultats partout
 offline.tabEmpty	Rien n’est encore disponible hors connexion. Choisissez « Disponible hors ligne » sur un fichier ou un dossier.

@@ -1290,7 +1290,6 @@ search.onDevice	V zařízení
 search.remote	Vzdálené
 search.inOtherFolders	V jiných složkách
 search.volumes	Svazky
-search.noMatchesAnywhere	Nikde žádné výsledky pro „%@“.
 search.nothingInThisFolder	V této složce nic nemá v názvu ani neobsahuje „%@“.
 search.showAllEverywhere	Zobrazit všechny výsledky všude
 offline.tabEmpty	Zatím není nic dostupné offline. U souboru nebo složky zvolte „Dostupné offline“.

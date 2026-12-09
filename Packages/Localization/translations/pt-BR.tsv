@@ -999,7 +999,6 @@ downloadQueue.savedMany	%lld itens salvos em Downloads
 downloadQueue.bytesOf	%1$@ de %2$@
 downloadQueue.timeLeft	faltam %@
 browse.sectionPersonal	Pessoal
-macSettings.labelFormat	%@:
 macSettings.addAccount	Adicionar conta
 macSettings.accountSettings	Configurações da conta
 macSettings.switchAccountHeader	Trocar de conta
@@ -1297,7 +1296,6 @@ search.onDevice	No dispositivo
 search.remote	Remoto
 search.inOtherFolders	Em outras pastas
 search.volumes	Volumes
-search.noMatchesAnywhere	Nenhum resultado em lugar nenhum para “%@”.
 search.nothingInThisFolder	Nada nesta pasta se chama ou contém “%@”.
 search.showAllEverywhere	Mostrar todos os resultados em todos os lugares
 offline.tabEmpty	Ainda não há nada disponível offline. Escolha “Disponível offline” em um arquivo ou pasta.

@@ -788,7 +788,6 @@ downloadQueue.timeLeft	残り %@
 browse.sectionPersonal	個人
 browse.downloadSavedTo	%@ に保存しました
 browse.downloadSavedAllTo	%1$lld 件を %2$@ に保存しました
-macSettings.labelFormat	%@：
 macSettings.addAccount	アカウントを追加
 macSettings.accountSettings	アカウント設定
 macSettings.switchAccountHeader	アカウントを切り替える
@@ -1282,7 +1281,6 @@ search.onDevice	このデバイス上
 search.remote	リモート
 search.inOtherFolders	ほかのフォルダ
 search.volumes	ボリューム
-search.noMatchesAnywhere	どこにも「%@」の結果がありません。
 search.nothingInThisFolder	このフォルダには「%@」という名前のもの、または含むものはありません。
 search.showAllEverywhere	すべての場所の結果を表示
 offline.tabEmpty	オフラインで利用できる項目はまだありません。ファイルまたはフォルダで「オフラインで利用可能」を選択してください。

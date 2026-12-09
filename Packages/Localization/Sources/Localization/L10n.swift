@@ -780,7 +780,6 @@ public enum L10n {
         public static var choose: String { tr("macSettings.choose") }  // "Choose"
         public static var email: String { tr("macSettings.email") }  // "Email"
         public static var icon: String { tr("macSettings.icon") }  // "Icon"
-        public static func labelFormat(_ a0: CVarArg) -> String { tr("macSettings.labelFormat", a0) }
         public static var permission: String { tr("macSettings.permission") }  // "Permission"
         public static var role: String { tr("macSettings.role") }  // "Role"
         public static var roleAdmin: String { tr("macSettings.roleAdmin") }  // "Administrator"
@@ -937,7 +936,6 @@ public enum L10n {
     }
     public enum Search {
         public static var inOtherFolders: String { tr("search.inOtherFolders") }  // "In other folders"
-        public static func noMatchesAnywhere(_ a0: CVarArg) -> String { tr("search.noMatchesAnywhere", a0) }
         public static func nothingInThisFolder(_ a0: CVarArg) -> String { tr("search.nothingInThisFolder", a0) }
         public static var onDevice: String { tr("search.onDevice") }  // "On device"
         public static var remote: String { tr("search.remote") }  // "Remote"

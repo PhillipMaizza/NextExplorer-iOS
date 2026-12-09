@@ -788,7 +788,6 @@ downloadQueue.timeLeft	剩餘 %@
 browse.sectionPersonal	個人
 browse.downloadSavedTo	已儲存到 %@
 browse.downloadSavedAllTo	已將 %1$lld 個項目儲存到 %2$@
-macSettings.labelFormat	%@：
 macSettings.addAccount	新增帳號
 macSettings.accountSettings	帳號設定
 macSettings.switchAccountHeader	切換帳號
@@ -1282,7 +1281,6 @@ search.onDevice	在此裝置上
 search.remote	遠端
 search.inOtherFolders	在其他資料夾中
 search.volumes	卷宗
-search.noMatchesAnywhere	任何位置都沒有「%@」的結果。
 search.nothingInThisFolder	此資料夾中沒有名稱為或包含「%@」的項目。
 search.showAllEverywhere	顯示所有位置的結果
 offline.tabEmpty	目前還沒有可離線使用的項目。請在檔案或檔案夾上選擇「可離線使用」。

@@ -1251,7 +1251,6 @@ search.onDevice	Az eszközön
 search.remote	Távoli
 search.inOtherFolders	Más mappákban
 search.volumes	Kötetek
-search.noMatchesAnywhere	Sehol nincs találat erre: „%@”.
 search.nothingInThisFolder	Ebben a mappában semmi sem ezt a nevet viseli, és nem is tartalmazza: „%@”.
 search.showAllEverywhere	Összes találat mindenhonnan
 offline.tabEmpty	Még semmi sem érhető el offline. Válassza a(z) „Elérhető offline” lehetőséget egy fájlnál vagy mappánál.

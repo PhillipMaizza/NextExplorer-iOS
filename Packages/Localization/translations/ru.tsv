@@ -827,7 +827,6 @@ downloadQueue.timeLeft	осталось %@
 browse.sectionPersonal	Личное
 browse.downloadSavedTo	Сохранено в %@
 browse.downloadSavedAllTo	Сохранено объектов: %1$lld в %2$@
-macSettings.labelFormat	%@:
 macSettings.addAccount	Добавить аккаунт
 macSettings.accountSettings	Настройки аккаунта
 macSettings.switchAccountHeader	Сменить аккаунт
@@ -1342,7 +1341,6 @@ search.onDevice	На устройстве
 search.remote	Удалённо
 search.inOtherFolders	В других папках
 search.volumes	Тома
-search.noMatchesAnywhere	Нигде нет результатов для «%@».
 search.nothingInThisFolder	В этой папке нет ничего с именем или содержимым «%@».
 search.showAllEverywhere	Показать все результаты отовсюду
 offline.tabEmpty	Пока нет ничего, что доступно офлайн. Выберите «Доступно офлайн» для файла или папки.

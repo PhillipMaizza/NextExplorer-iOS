@@ -1199,7 +1199,6 @@ search.onDevice	On device
 search.remote	Remote
 search.inOtherFolders	In other folders
 search.volumes	Volumes
-search.noMatchesAnywhere	No matches anywhere for “%@”.
 search.nothingInThisFolder	Nothing named or containing “%@” in this folder.
 search.showAllEverywhere	Show all results everywhere
 offline.tabEmpty	Nothing is available offline yet. Choose Available Offline on a file or folder.
@@ -1264,7 +1263,6 @@ downloadQueue.photosSaveFailed	Couldn't add this to Photos.
 downloadQueue.bytesOf	%1$@ of %2$@
 downloadQueue.timeLeft	%@ left
 browse.sectionPersonal	Personal
-macSettings.labelFormat	%@:
 macSettings.addAccount	Add Account
 macSettings.accountSettings	Account Settings
 macSettings.switchAccountHeader	Switch Account

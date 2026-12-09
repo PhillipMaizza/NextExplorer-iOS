@@ -827,7 +827,6 @@ downloadQueue.timeLeft	pozostało %@
 browse.sectionPersonal	Osobiste
 browse.downloadSavedTo	Zapisano w %@
 browse.downloadSavedAllTo	Zapisano %1$lld elementów w %2$@
-macSettings.labelFormat	%@:
 macSettings.addAccount	Dodaj konto
 macSettings.accountSettings	Ustawienia konta
 macSettings.switchAccountHeader	Przełącz konto
@@ -1342,7 +1341,6 @@ search.onDevice	Na urządzeniu
 search.remote	Zdalne
 search.inOtherFolders	W innych folderach
 search.volumes	Woluminy
-search.noMatchesAnywhere	Nigdzie brak wyników dla „%@”.
 search.nothingInThisFolder	Nic w tym folderze nie nazywa się ani nie zawiera „%@”.
 search.showAllEverywhere	Pokaż wszystkie wyniki ze wszystkich miejsc
 offline.tabEmpty	Nic nie jest jeszcze dostępne offline. Wybierz „Dostępne offline” przy pliku lub folderze.
