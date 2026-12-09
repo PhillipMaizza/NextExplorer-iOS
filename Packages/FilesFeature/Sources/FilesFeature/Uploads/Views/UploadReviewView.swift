@@ -193,21 +193,30 @@ struct UploadReviewView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
+    @ViewBuilder
     private var sheetBody: some View {
         #if os(macOS)
-            MacUploadReviewSheet(
-                store: store,
-                title: title,
-                isServerConnectionInsecure: isServerConnectionInsecure,
-                onAddFiles: { store.send(.pickerChanged(.files)) }
-            )
+            regularSheet
         #else
-            DSDynamicHeightSheet(maxHeightFraction: Constants.maxHeightFraction) {
-                content
-            } footer: {
-                footer
+            if isRegularLayout {
+                regularSheet
+            } else {
+                DSDynamicHeightSheet(maxHeightFraction: Constants.maxHeightFraction) {
+                    content
+                } footer: {
+                    footer
+                }
             }
         #endif
+    }
+
+    private var regularSheet: some View {
+        RegularUploadReviewSheet(
+            store: store,
+            title: title,
+            isServerConnectionInsecure: isServerConnectionInsecure,
+            onAddFiles: { store.send(.pickerChanged(.files)) }
+        )
     }
 
     private var isPreviewing: Binding<Bool> {

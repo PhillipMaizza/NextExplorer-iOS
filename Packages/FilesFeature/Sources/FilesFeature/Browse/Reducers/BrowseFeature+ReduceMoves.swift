@@ -6,6 +6,9 @@ import Foundation
 import Localization
 import ShareUploads
 import SwiftUI
+#if os(iOS)
+    import UIKit
+#endif
 
 extension BrowseFeature {
     /// Uploads, drops, copy, move, paste, undo and the transfer conflict flow.
@@ -13,13 +16,9 @@ extension BrowseFeature {
         switch action {
         case let .beginUpload(source):
             guard source.count > 0 else { return .none }
-            #if os(macOS)
-                // A file pick in a folder says where the files go (the folder on screen), so
-                // they upload straight away. Only the upload button at the root asks.
-                if case let .documents(urls) = source, !state.directoryPath.isEmpty {
-                    return stageDirectUpload(urls, destination: state.directoryPath)
-                }
-            #endif
+            if Self.shouldUploadDirectlyIntoFolder, case let .documents(urls) = source, !state.directoryPath.isEmpty {
+                return stageDirectUpload(urls, destination: state.directoryPath)
+            }
             return openUploadReview(source, state: &state)
 
         case let .searchResultEnclosingFolderTapped(result):
@@ -56,10 +55,16 @@ extension BrowseFeature {
 
     func dropFiles(_ urls: [URL], state: inout State) -> Effect<Action> {
         guard !urls.isEmpty else { return .none }
+        return Self.shouldUploadDirectlyIntoFolder
+            ? stageDirectUpload(urls, destination: state.directoryPath)
+            : openUploadReview(.documents(urls), state: &state)
+    }
+
+    static var shouldUploadDirectlyIntoFolder: Bool {
         #if os(macOS)
-            return stageDirectUpload(urls, destination: state.directoryPath)
+            true
         #else
-            return openUploadReview(.documents(urls), state: &state)
+            UIDevice.current.userInterfaceIdiom != .phone
         #endif
     }
 

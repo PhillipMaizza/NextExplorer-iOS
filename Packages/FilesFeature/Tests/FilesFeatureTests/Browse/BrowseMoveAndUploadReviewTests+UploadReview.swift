@@ -47,7 +47,10 @@ extension BrowseMoveAndUploadReviewTests {
     }
 
     #if os(iOS)
-        @Test("Beginning an upload opens the review sheet and stages every file into it")
+        @Test(
+            "Beginning an upload opens the review sheet and stages every file into it",
+            .enabled(if: !BrowseFeature.shouldUploadDirectlyIntoFolder)
+        )
         func beginningUploadOpensTheReviewSheetAndStartsStaging() async {
             let urls = [URL(fileURLWithPath: TestPath.tmpAPhoto), URL(fileURLWithPath: "/tmp/b.jpg")]
             let first = picked(TestFile.aPhoto, id: UUID(0))
