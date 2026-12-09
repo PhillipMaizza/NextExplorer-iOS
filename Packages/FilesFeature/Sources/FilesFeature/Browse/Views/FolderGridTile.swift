@@ -85,7 +85,7 @@ struct FolderGridTile<Icon: View>: View {
                     GridTileMark(icon: IconKit.homeFill, label: L10n.Settings.rowOpensAtLaunch)
                 }
                 if isAvailableOffline {
-                    GridTileMark(icon: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
+                    GridTileMark(icon: IconKit.downloadFill, label: L10n.Offline.badgeAvailable, tint: .tertiaryDS)
                 }
                 if isOpening {
                     DSSpinner()

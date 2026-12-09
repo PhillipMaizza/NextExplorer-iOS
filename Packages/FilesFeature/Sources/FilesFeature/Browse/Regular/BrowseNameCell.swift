@@ -48,7 +48,7 @@ struct BrowseNameCell: View {
                 name
             #endif
             if isOffline {
-                TableBadge(image: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
+                TableBadge(image: IconKit.downloadFill, label: L10n.Offline.badgeAvailable, tint: .tertiaryDS)
             }
             if isFavorite {
                 TableBadge(image: IconKit.starFill, label: L10n.Favorites.accessibilityBadge)

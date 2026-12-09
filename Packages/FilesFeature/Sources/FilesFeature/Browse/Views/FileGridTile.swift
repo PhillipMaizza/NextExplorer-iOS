@@ -82,7 +82,7 @@ struct FileGridTile<Picture: View>: View {
             .previewMatchedSource(matchedSource)
             .overlay(alignment: .topTrailing) {
                 if isAvailableOffline {
-                    GridTileMark(icon: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
+                    GridTileMark(icon: IconKit.downloadFill, label: L10n.Offline.badgeAvailable, tint: .tertiaryDS)
                         .padding(Constants.overlayInset)
                 }
             }

@@ -128,8 +128,8 @@ public enum IconKit {
     public static let haptics = Image(systemName: "waveform")
     /// Copies a file out of the app (Save to Device, Mac Download).
     public static let download = Image("download", bundle: .module).renderingMode(.template)
-    /// Available Offline: one glyph for the badge beside a file, the actions, the pill and the empty
-    /// state. Whether an item is offline shows in the label and the tint, never in a second glyph.
+    /// Available Offline: one glyph for the actions, the pill and the empty state. The badge beside
+    /// a file is `downloadFill` in the tertiary tone, so it reads as a quiet status, not an action.
     public static let availableOffline = Image("availableOffline", bundle: .module).renderingMode(.template)
     public static let upload = Image("upload", bundle: .module).renderingMode(.template)
     public static let uploadFill = Image(systemName: "arrow.up.circle.fill")

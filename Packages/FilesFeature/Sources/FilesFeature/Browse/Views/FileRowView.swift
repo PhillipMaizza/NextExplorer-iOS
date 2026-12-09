@@ -214,10 +214,10 @@ struct FileRowView: View {
             }
 
             if isAvailableOffline {
-                IconKit.availableOffline
+                IconKit.downloadFill
                     .resizable()
                     .scaledToFit()
-                    .foregroundStyle(Color.accent)
+                    .foregroundStyle(Color.tertiaryDS)
                     .frame(width: .iconSmall, height: .iconSmall)
                     .symbolEffect(.bounce, value: isAvailableOffline)
                     .transition(.scale.combined(with: .opacity))

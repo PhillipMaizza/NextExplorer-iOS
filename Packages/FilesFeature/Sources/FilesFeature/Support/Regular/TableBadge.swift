@@ -16,7 +16,7 @@ struct TableBadge: View {
 #Preview("Badges") {
     HStack {
         TableBadge(image: IconKit.homeFill, label: L10n.Settings.rowOpensAtLaunch)
-        TableBadge(image: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
+        TableBadge(image: IconKit.downloadFill, label: L10n.Offline.badgeAvailable, tint: .tertiaryDS)
         TableBadge(image: IconKit.starFill, label: L10n.Favorites.accessibilityBadge)
     }
     .padding()

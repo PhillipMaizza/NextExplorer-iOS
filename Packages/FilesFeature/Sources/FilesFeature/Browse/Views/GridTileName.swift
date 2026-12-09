@@ -11,12 +11,13 @@ private enum Constants {
 struct GridTileMark: View {
     let icon: Image
     let label: String
+    var tint = Color.accent
 
     var body: some View {
         icon
             .resizable()
             .scaledToFit()
-            .foregroundStyle(Color.accent)
+            .foregroundStyle(tint)
             .frame(width: Constants.glyphSize, height: Constants.glyphSize)
             .elevation(.level1)
             .transition(.scale.combined(with: .opacity))
@@ -78,7 +79,7 @@ struct GridTileName: View {
 }
 
 #Preview("Offline mark, dark") {
-    GridTileMark(icon: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
+    GridTileMark(icon: IconKit.downloadFill, label: L10n.Offline.badgeAvailable, tint: .tertiaryDS)
         .padding(.space16)
         .background(Color.backgroundPrimary)
         .preferredColorScheme(.dark)
