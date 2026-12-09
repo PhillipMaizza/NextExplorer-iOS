@@ -17,9 +17,8 @@ enum TransferRowAction: Hashable {
 
     var macIcon: Image {
         switch self {
-        case .cancel: IconKit.close
+        case .cancel, .clear: IconKit.close
         case .retry: IconKit.retryCircleFill
-        case .clear: IconKit.closeCircle
         }
     }
 

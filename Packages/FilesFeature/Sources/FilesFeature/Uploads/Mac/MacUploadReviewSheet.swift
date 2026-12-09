@@ -7,14 +7,16 @@
     import SwiftUI
 
     private enum Metrics {
-        static let listHeight: CGFloat = 168
-        static let tileSize: CGFloat = 22
-        static let rowHeight: CGFloat = .size32
+        static let tileSize: CGFloat = .size24
+        static let rowHeight: CGFloat = .size40
+        static let rowPadding: CGFloat = .space16
+        static let rowContent = tileSize + 2 * rowPadding
+        static let scrollHintRows: CGFloat = 3.5
         static let destinationTile: CGFloat = .size36
     }
 
     /// The upload review as a Mac sheet: where the files go and their total size, the files in a
-    /// list box (each with its remove button), Add more files, then Cancel and Upload.
+    /// card (each with its remove button) with Add more files at its foot, then Cancel and Upload.
     struct MacUploadReviewSheet: View {
         let store: StoreOf<UploadReviewFeature>
         let title: String
@@ -39,15 +41,12 @@
             ) {
                 destinationCard
                 filesBox
-                Button(L10n.Uploads.reviewAddMore, action: onAddFiles)
-                    .buttonStyle(.macDS(.tertiary, size: .small))
-                    .disabled(store.isPreparing)
             } below: {
                 if isServerConnectionInsecure {
                     hint(L10n.Uploads.reviewInsecureNetworkNotice)
                 }
                 if store.skippedCount > 0 {
-                    hint(L10n.Uploads.stagingSkipped(store.skippedCount))
+                    DSNote(L10n.Uploads.stagingSkipped(store.skippedCount), kind: .warning, surface: .plain)
                         .macDialogReveal()
                 }
             }
@@ -81,35 +80,49 @@
         }
 
         private var filesBox: some View {
-            VStack(spacing: .zero) {
-                HStack {
-                    Text(L10n.Sort.name)
-                    Spacer(minLength: .space8)
-                    Text(L10n.Sort.size)
-                }
-                .type(.caption(.semibold), style: .secondary)
-                .macListRow(isSelected: false)
+            let rows = store.files.count + (store.isPreparing ? 1 : 0)
+            return VStack(spacing: .zero) {
                 ScrollView {
                     LazyVStack(spacing: .zero) {
-                        ForEach(store.files) { file in
+                        ForEach(Array(store.files.enumerated()), id: \.element.id) { index, file in
+                            if index > 0 {
+                                Divider().padding(.horizontal, .space12)
+                            }
                             fileRow(file)
                         }
                         if store.isPreparing {
+                            if !store.files.isEmpty {
+                                Divider().padding(.horizontal, .space12)
+                            }
                             HStack(spacing: .space8) {
                                 DSSpinner(size: .small)
                                 Text(L10n.Uploads.reviewPreparing(store.preparingCount))
                                     .type(.body2(.regular), style: .secondary)
                                 Spacer(minLength: .zero)
                             }
+                            .frame(minHeight: Metrics.rowContent)
                             .macListRow(isSelected: false)
                             .macDialogReveal()
                         }
                     }
                     .animation(DSMotion.stateFade, value: store.files.count)
                 }
+                .frame(height: min(
+                    CGFloat(rows) * Metrics.rowContent + CGFloat(max(rows - 1, 0)),
+                    Metrics.rowContent * Metrics.scrollHintRows
+                ))
+                if rows > 0 {
+                    Divider().padding(.horizontal, .space12)
+                }
+                Button(action: onAddFiles) {
+                    Label { Text(L10n.Uploads.reviewAddMore) } icon: { IconKit.plus }
+                        .frame(maxWidth: .infinity, minHeight: Metrics.rowContent, alignment: .leading)
+                }
+                .buttonStyle(.macDS(.tertiary, size: .small))
+                .padding(.horizontal, .space12)
+                .disabled(store.isPreparing)
             }
-            .frame(height: Metrics.listHeight, alignment: .top)
-            .macListBox()
+            .background(Color.macRow, in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
         }
 
         private func fileRow(_ file: PickedFile) -> some View {
@@ -127,11 +140,12 @@
                 Text(FileSizeFormat.string(file.size))
                     .type(.body3(.regular), style: .secondary)
                     .monospacedDigit()
-                MacRowRemoveButton(label: L10n.Common.remove) {
+                DSIconButton(IconKit.close, label: L10n.Common.remove, size: .tiny, tint: .secondaryDS) {
                     store.send(.removeFileTapped(id: file.id), animation: DSMotion.listDiff)
                 }
             }
             .foregroundStyle(Color.macChromeText)
+            .padding(.vertical, Metrics.rowPadding)
             .frame(minHeight: Metrics.rowHeight)
             .macListRow(isSelected: false)
         }

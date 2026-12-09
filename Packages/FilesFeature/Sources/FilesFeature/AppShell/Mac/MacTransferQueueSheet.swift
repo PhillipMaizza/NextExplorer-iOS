@@ -266,17 +266,13 @@
         @ViewBuilder
         private func actionButton(_ action: TransferRowAction, row: TransferQueueRow) -> some View {
             switch action {
-            case .cancel:
-                DSIconButton(action.macIcon, label: action.label, size: .mini, tint: action.macTint) {
+            case .cancel, .clear:
+                DSIconButton(action.macIcon, label: action.label, size: .tiny, tint: action.macTint) {
                     onCancel(row.id)
                 }
             case .retry:
                 rowCircleButton(action.macIcon, tint: action.macTint, label: action.label) {
                     onRetry(row.id)
-                }
-            case .clear:
-                rowCircleButton(action.macIcon, tint: action.macTint, label: action.label) {
-                    onCancel(row.id)
                 }
             }
         }

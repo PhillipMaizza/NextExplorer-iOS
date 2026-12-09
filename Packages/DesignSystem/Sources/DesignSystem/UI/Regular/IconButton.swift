@@ -4,18 +4,22 @@ import SwiftUI
 public struct DSIconButton: View {
     private enum Metrics {
         static let miniGlyph: CGFloat = 9
+        static let tinySide: CGFloat = .size20
+        static let tinyGlyph: CGFloat = .space8
     }
 
     public enum Size {
         case regular
         case compact
         case mini
+        case tiny
 
         var side: CGFloat {
             switch self {
             case .regular: ControlHeight.large.points
             case .compact: ControlHeight.regular.points
             case .mini: ControlHeight.mini.points
+            case .tiny: Metrics.tinySide
             }
         }
 
@@ -24,11 +28,12 @@ public struct DSIconButton: View {
             case .regular: .iconSmall
             case .compact: .iconXSmall
             case .mini: Metrics.miniGlyph
+            case .tiny: Metrics.tinyGlyph
             }
         }
 
         var weight: Font.Weight {
-            self == .mini ? .bold : .regular
+            self == .mini || self == .tiny ? .bold : .regular
         }
     }
 
@@ -108,6 +113,7 @@ public struct IconGlyph: View {
         DSIconButton(IconKit.close, label: L10n.Common.close, size: .compact) {}
         DSIconButton(IconKit.retry, label: L10n.Common.retry, size: .mini, tint: .accentText) {}
         DSIconButton(IconKit.close, label: L10n.Common.close, size: .mini, tint: .secondaryDS) {}
+        DSIconButton(IconKit.close, label: L10n.Common.remove, size: .tiny, tint: .secondaryDS) {}
     }
     .padding(.space16)
     .background(Color.macCard)
