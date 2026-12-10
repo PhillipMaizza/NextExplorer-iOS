@@ -2,6 +2,7 @@ import ComposableArchitecture
 import DesignSystem
 import FolderPickerFeature
 import Foundation
+import Localization
 import PhotosUI
 import SwiftUI
 
@@ -94,6 +95,17 @@ public struct UploadReviewFeature {
 
         public var hasDestination: Bool {
             !destination.isEmpty
+        }
+
+        var title: String {
+            totalCount == 1 ? L10n.Uploads.reviewTitleOne : L10n.Uploads.reviewTitleMany(totalCount)
+        }
+
+        /// `http` server: reachable only where the box is (typically the user's LAN), so an
+        /// upload started away from that network just fails. The plaintext security angle is
+        /// already covered on the login screen; this is the "won't work from the coffee shop" heads up.
+        var isServerConnectionInsecure: Bool {
+            serverURL.scheme?.lowercased() == "http"
         }
     }
 

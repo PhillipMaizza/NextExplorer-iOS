@@ -65,7 +65,7 @@
                         }
                     }
                 PaneCard(title: nil, subtitle: nil, reserve: store.isInspectorOpen ? InspectorMetrics.reserve : .zero) {
-                    MainTabSection(store: store)
+                    MainTabSection(store: store, tab: store.selectedTab)
                         .environment(\.isSplitViewDetail, true)
                         .environment(\.showBrowse, browseOpener)
                         .environment(\.showOffline, offlineOpener)

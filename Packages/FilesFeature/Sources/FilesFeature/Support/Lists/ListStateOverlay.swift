@@ -20,11 +20,7 @@ enum ListPhase: Equatable {
         self == .error || self == .empty || self == .noResults
     }
 
-    var showsFootnote: Bool {
-        self != .empty
-    }
-
-    var showsSearchField: Bool {
+    var showsChrome: Bool {
         self != .empty
     }
 
@@ -93,19 +89,15 @@ struct ListStateOverlay: View {
 
     @ViewBuilder
     private var emptyState: some View {
-        #if os(macOS)
-            if let guide {
+        if let guide {
+            #if os(macOS)
                 Color.clear.macEmptyGuide(phase == .empty ? guide : nil)
-            } else {
-                EmptyStateView(icon: emptyIcon, message: emptyMessage)
-            }
-        #elseif os(iOS)
-            if let guide {
+            #else
                 ListGuideView(guide: guide)
-            } else {
-                EmptyStateView(icon: emptyIcon, message: emptyMessage)
-            }
-        #endif
+            #endif
+        } else {
+            EmptyStateView(icon: emptyIcon, message: emptyMessage)
+        }
     }
 }
 

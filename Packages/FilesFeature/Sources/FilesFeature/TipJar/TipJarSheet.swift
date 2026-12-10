@@ -35,12 +35,12 @@ struct TipJarSheet: View {
                     .type(.body2(.regular), style: .secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                if let error = store.errorMessage {
+                if case let .failed(error) = store.purchase {
                     DSNote(error, kind: .error)
                 }
 
-                if let notice = store.noticeMessage {
-                    Text(notice)
+                if store.purchase == .pending {
+                    Text(L10n.TipJar.pending)
                         .type(.body2(.regular), style: .secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -136,7 +136,7 @@ enum PreviewTips {
     tipJarPreview {
         $0.productsPhase = .loaded
         $0.products = PreviewTips.products
-        $0.purchasingID = TipProductID.cake
+        $0.purchase = .purchasing(TipProductID.cake)
     }
 }
 
@@ -144,7 +144,7 @@ enum PreviewTips {
     tipJarPreview {
         $0.productsPhase = .loaded
         $0.products = PreviewTips.products
-        $0.errorMessage = "Purchase failed. Please try again."
+        $0.purchase = .failed("Purchase failed. Please try again.")
     }
 }
 

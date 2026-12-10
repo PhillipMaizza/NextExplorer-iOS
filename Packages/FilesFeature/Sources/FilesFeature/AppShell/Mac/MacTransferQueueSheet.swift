@@ -31,7 +31,7 @@
         let onUploadMore: (() -> Void)?
         let onRetryFailed: () -> Void
         let onClear: () -> Void
-        let onMinimize: (() -> Void)?
+        let isMinimizable: Bool
         let onClose: () -> Void
 
         @State private var contentHeight: CGFloat = .zero
@@ -59,7 +59,7 @@
             )
             .regularKeyFocus($isFocused)
             .onAppear { isFocused = true }
-            .onExitCommand(perform: onMinimize ?? onClose)
+            .onExitCommand(perform: onClose)
             .accessibilityElement(children: .contain)
             .accessibilityAddTraits(.isModal)
             .accessibilityLabel(title)
@@ -76,11 +76,12 @@
                         }
                     }
                     Spacer(minLength: .zero)
-                    if let onMinimize {
-                        DSIconButton(IconKit.minimize, label: L10n.Common.minimize, size: .compact, action: onMinimize)
-                    } else {
-                        DSIconButton(IconKit.close, label: L10n.Common.close, size: .compact, action: onClose)
-                    }
+                    DSIconButton(
+                        isMinimizable ? IconKit.minimize : IconKit.close,
+                        label: isMinimizable ? L10n.Common.minimize : L10n.Common.close,
+                        size: .compact,
+                        action: onClose
+                    )
                 }
                 if let progress {
                     RegularProgressBar(value: progress, tint: progressTint)
@@ -189,7 +190,7 @@
                 .buttonStyle(.regularDS(.outline))
                 .disabled(!canClear)
                 .fixedSize()
-            Button(L10n.Common.done, action: onMinimize ?? onClose)
+            Button(L10n.Common.done, action: onClose)
                 .buttonStyle(.regularDS(.primary))
                 .keyboardShortcut(.defaultAction)
                 .fixedSize()
@@ -314,7 +315,7 @@
             onUploadMore: {},
             onRetryFailed: {},
             onClear: {},
-            onMinimize: rows.isEmpty ? nil : {},
+            isMinimizable: !rows.isEmpty,
             onClose: {}
         )
         .padding(.space40)

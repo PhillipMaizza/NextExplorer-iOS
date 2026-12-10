@@ -28,11 +28,11 @@
 
         var body: some View {
             if store.selectedTab == .settings {
-                MainTabSection(store: store)
+                MainTabSection(store: store, tab: store.selectedTab)
                     .notificationPane()
             } else {
                 PaneCard(title: nil, subtitle: nil, reserve: inspectorReserve) {
-                    MainTabSection(store: store).padding(.horizontal, PaneInset.section)
+                    MainTabSection(store: store, tab: store.selectedTab).padding(.horizontal, PaneInset.section)
                 }
                 .macFailureGuide(store.visibleFailureGuide)
                 .macEmptyGuideOverlay()

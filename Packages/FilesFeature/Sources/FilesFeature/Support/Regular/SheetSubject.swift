@@ -11,11 +11,7 @@ struct SheetSubject: View {
 
     var body: some View {
         HStack(spacing: .space12) {
-            ItemTile(
-                kind: (name as NSString).pathExtension.lowercased(),
-                isDirectory: isDirectory,
-                size: .size40
-            )
+            ItemTile(name: name, isDirectory: isDirectory, size: .size40)
             VStack(alignment: .leading, spacing: .space4) {
                 DSTextField(L10n.CreateShare.sectionLabel, text: label, prompt: name)
                 if !location.isEmpty {

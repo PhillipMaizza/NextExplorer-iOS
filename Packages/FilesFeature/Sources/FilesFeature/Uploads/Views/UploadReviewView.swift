@@ -57,19 +57,6 @@ struct UploadReviewView: View {
         Binding(get: { store.isConfirmingCancel }, set: { _ in })
     }
 
-    private var title: String {
-        store.totalCount == 1
-            ? L10n.Uploads.reviewTitleOne
-            : L10n.Uploads.reviewTitleMany(store.totalCount)
-    }
-
-    /// `http` server: reachable only where the box is (typically the user's LAN), so an
-    /// upload started away from that network just fails. The plaintext security angle is
-    /// already covered on the login screen; this is the "won't work from the coffee shop" heads up.
-    private var isServerConnectionInsecure: Bool {
-        store.serverURL.scheme?.lowercased() == "http"
-    }
-
     /// The whole sheet as one measured stack (header, the destination + size rows, the file
     /// list, then the two buttons) so `DSDynamicHeightSheet` sizes to exactly this: no
     /// per piece height guesses.
@@ -77,14 +64,14 @@ struct UploadReviewView: View {
         VStack(alignment: .leading, spacing: Constants.contentSpacing) {
             DSSheetHeader(
                 icon: IconKit.upload,
-                title: title,
+                title: store.title,
                 closeAccessibilityLabel: L10n.Common.close,
                 leading: isRegularLayout && !store.files.isEmpty
                     ? AnyView(PickerItemStack(items: store.files.map(\.pickerItem)))
                     : nil,
                 onClose: { store.send(.cancelTapped) }
             )
-            if isServerConnectionInsecure {
+            if store.isServerConnectionInsecure {
                 DSNote(L10n.Uploads.reviewInsecureNetworkNotice, kind: .warning)
             }
             if store.skippedCount > 0 {
@@ -215,8 +202,6 @@ struct UploadReviewView: View {
     private var regularSheet: some View {
         RegularUploadReviewSheet(
             store: store,
-            title: title,
-            isServerConnectionInsecure: isServerConnectionInsecure,
             onAddFiles: { store.send(.pickerChanged(.files)) }
         )
     }

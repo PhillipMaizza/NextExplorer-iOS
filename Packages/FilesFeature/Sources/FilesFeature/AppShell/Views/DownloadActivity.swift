@@ -24,10 +24,6 @@
         let store: StoreOf<MainTabFeature>
         let locale: Locale
 
-        private var titles: TransferStatusBars {
-            TransferStatusBars(store: store)
-        }
-
         var isActive: Bool {
             store.downloadQueue.isActive || store.offlineProgress.isActive
         }
@@ -43,9 +39,9 @@
 
         var title: String {
             if store.downloadQueue.isActive {
-                return titles.downloadBarTitle
+                return store.downloadQueue.barTitle
             }
-            return store.offlineProgress.isActive ? titles.offlineBarTitle : failureTitle
+            return store.offlineProgress.isActive ? store.offlineProgress.barTitle : failureTitle
         }
 
         var failureTitle: String {
@@ -62,7 +58,7 @@
         }
 
         var fraction: Double? {
-            store.downloadQueue.isActive ? store.downloadQueue.currentJob?.progress : titles.offlineBarProgress
+            store.downloadQueue.isActive ? store.downloadQueue.currentJob?.progress : store.offlineProgress.barProgress
         }
 
         var timeLeft: String? {
@@ -84,7 +80,7 @@
             else { return nil }
             return TransferQueueRow(
                 id: Self.offlineRowID,
-                name: titles.offlineBarTitle,
+                name: store.offlineProgress.barTitle,
                 status: store.offlineProgress.transferStatus(timeLeft: offlineTimeLeft),
                 subtitle: store.offlineProgress.rowSubtitle
             )
@@ -140,18 +136,7 @@
 
         func finishedNotification() -> DSToastMessage? {
             guard !isActive, hasFailures, store.transferSheet != .downloads else { return nil }
-            return .transfer(
-                failureTitle,
-                id: TransferQueue.downloads.rawValue,
-                icon: TransferQueue.downloads.icon,
-                transfer: .init(
-                    .init(fraction: nil, fileName: nil, timeLeft: nil, hasFailures: true),
-                    phase: .finished,
-                    cancelTitle: L10n.Common.clear,
-                    cancel: clear
-                ),
-                action: (L10n.Common.retry, retry)
-            )
+            return TransferQueue.downloads.finishedToast(failureTitle, clear: clear, retry: retry)
         }
 
         func notification(onShowAll: @escaping () -> Void) -> DSToastMessage? {

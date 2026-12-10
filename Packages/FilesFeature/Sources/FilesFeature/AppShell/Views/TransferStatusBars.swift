@@ -39,8 +39,8 @@ struct TransferStatusBars: View {
         } else {
             TransferProgressBar(
                 icon: IconKit.availableOffline,
-                title: offlineBarTitle,
-                progress: offlineBarProgress,
+                title: progress.barTitle,
+                progress: progress.barProgress,
                 detail: progress.phase == .downloading
                     ? L10n.Offline.progressCount(progress.currentFileNumber, progress.filesTotal)
                     : nil,
@@ -56,16 +56,15 @@ struct TransferStatusBars: View {
         if store.uploads.isActive {
             TransferProgressBar(
                 icon: IconKit.upload,
-                title: uploadBarTitle,
+                title: store.uploads.barTitle,
                 progress: store.uploads.currentJob?.progress ?? 0,
                 cancelLabel: L10n.Uploads.cancelAll,
                 onTap: { store.send(.transferSheetPresented(.uploads)) },
                 onCancelAll: { store.send(.uploads(.cancelAllTapped), animation: DSMotion.stateFade) }
             )
         } else {
-            let count = store.uploads.failedCount
             TransferFailedBar(
-                label: count == 1 ? L10n.Uploads.barFailedOne : L10n.Uploads.barFailedMany(count),
+                label: TransferFailureText.uploads(store.uploads.failedCount),
                 onRetry: { store.send(.uploads(.retryAllFailedTapped), animation: DSMotion.stateFade) },
                 onDismiss: { store.send(.uploads(.clearFinishedTapped), animation: DSMotion.stateFade) },
                 onTap: { store.send(.transferSheetPresented(.uploads)) }
@@ -79,7 +78,7 @@ struct TransferStatusBars: View {
         if queue.isActive {
             TransferProgressBar(
                 icon: IconKit.download,
-                title: downloadBarTitle,
+                title: queue.barTitle,
                 progress: queue.currentJob?.progress,
                 detail: queue.currentJob.flatMap { DownloadProgressText.detail(for: $0, locale: locale) },
                 cancelLabel: L10n.DownloadQueue.cancelAll,
@@ -88,40 +87,11 @@ struct TransferStatusBars: View {
             )
         } else {
             TransferFailedBar(
-                label: queue.failedCount == 1
-                    ? L10n.DownloadQueue.barFailedOne
-                    : L10n.DownloadQueue
-                        .barFailedMany(queue.failedCount),
+                label: TransferFailureText.downloads(queue.failedCount),
                 onRetry: { store.send(.downloadQueue(.retryAllFailedTapped), animation: DSMotion.stateFade) },
                 onDismiss: { store.send(.downloadQueue(.clearFinishedTapped), animation: DSMotion.stateFade) },
                 onTap: { store.send(.transferSheetPresented(.downloads)) }
             )
         }
-    }
-
-    /// The file an offline run is fetching, or that it is still working out what to fetch.
-    var offlineBarTitle: String {
-        store.offlineProgress.barTitle
-    }
-
-    /// `nil` while the run prepares, so the bar shows an indeterminate progress.
-    var offlineBarProgress: Double? {
-        store.offlineProgress.barProgress
-    }
-
-    var downloadBarTitle: String {
-        let queue = store.downloadQueue
-        if queue.remainingCount <= 1, let name = queue.currentJob?.fileName {
-            return L10n.DownloadQueue.barTitleOne(name)
-        }
-        return L10n.DownloadQueue.barTitleMany(queue.remainingCount)
-    }
-
-    var uploadBarTitle: String {
-        let uploads = store.uploads
-        if uploads.remainingCount <= 1, let name = uploads.currentJob?.fileName {
-            return L10n.Uploads.barTitleOne(name)
-        }
-        return L10n.Uploads.barTitleMany(uploads.remainingCount)
     }
 }

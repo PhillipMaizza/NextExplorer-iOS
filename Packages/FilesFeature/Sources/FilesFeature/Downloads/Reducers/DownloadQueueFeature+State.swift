@@ -39,6 +39,13 @@ extension DownloadQueueFeature.State {
         jobs.filter { $0.status == .completed }.count
     }
 
+    var barTitle: String {
+        if remainingCount <= 1, let name = currentJob?.fileName {
+            return L10n.DownloadQueue.barTitleOne(name)
+        }
+        return L10n.DownloadQueue.barTitleMany(remainingCount)
+    }
+
     var overallProgress: Double? {
         guard !jobs.isEmpty else { return nil }
         return (Double(savedCount) + (currentJob?.progress ?? .zero)) / Double(jobs.count)

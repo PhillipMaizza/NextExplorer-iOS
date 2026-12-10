@@ -4,16 +4,6 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-/// Size subtitle for a local download. The `ByteCountFormatter` is shared across
-/// the list row and grid cell, so its holder is `@MainActor` (a bare module level static is not
-/// concurrency safe, rule #10 §17).
-@MainActor
-enum DownloadFormatting {
-    static func subtitle(for download: LocalDownload) -> String {
-        FileSizeFormat.string(download.size)
-    }
-}
-
 /// One local download in the Downloads list, built on the shared `SelectableListRow` shell. Tap
 /// toggles selection while selecting, otherwise hands back through `onPreview` so the host drives
 /// the `.zoom` cover; delete / rename / share hang off the trailing swipe and the shared menu.
@@ -37,7 +27,7 @@ struct DownloadListRow: View {
             FileRowView(
                 name: download.fileName,
                 isDirectory: false,
-                subtitle: DownloadFormatting.subtitle(for: download),
+                subtitle: FileSizeFormat.string(download.size),
                 kind: (download.fileName as NSString).pathExtension,
                 matchedSource: zoom.source(for: download.id)
             )

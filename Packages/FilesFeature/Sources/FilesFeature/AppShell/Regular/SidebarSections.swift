@@ -11,7 +11,7 @@ struct SidebarSections: View {
     #endif
 
     private static func shortcutHint(for tab: MainTabFeature.Tab) -> String? {
-        guard let index = MainTabSidebar.sectionItems(showsTrash: true).firstIndex(where: { $0.tab == tab })
+        guard let index = MainTabSidebar.sections(showsTrash: true).firstIndex(of: tab)
         else { return nil }
         return MacShortcutHint.tab(index + 1)
     }
@@ -30,34 +30,31 @@ struct SidebarSections: View {
         #endif
     }
 
-    private func row(_ item: MainTabSidebar.SectionItem) -> some View {
-        let hasNewFiles = item.tab == .downloads && store.hasUnseenOfflineFiles
-        let isSelected = store.selectedTab == item.tab
+    private func row(_ tab: MainTabFeature.Tab) -> some View {
+        let hasNewFiles = tab == .downloads && store.hasUnseenOfflineFiles
+        let isSelected = store.selectedTab == tab
         return SidebarRow(
-            title: item.title,
-            icon: item.tab.macSidebarIcon,
+            title: tab.title,
+            icon: tab.macSidebarIcon,
             isSelected: isSelected,
             size: .regular,
-            shortcut: Self.shortcutHint(for: item.tab),
+            shortcut: Self.shortcutHint(for: tab),
             hasDot: hasNewFiles
         ) {
-            store.send(.tabSelected(item.tab))
+            store.send(.tabSelected(tab))
         }
         .listRowInsets(EdgeInsets())
         .listRowBackground(Color.clear)
         .listRowSeparator(.hidden)
         .accessibilityValue(hasNewFiles ? L10n.Offline.newFilesBadge : "")
-        .accessibilityIdentifier(item.tab.accessibilityIdentifier)
+        .accessibilityIdentifier(tab.accessibilityIdentifier)
     }
 
     var body: some View {
         List {
             identity
-            ForEach(
-                MainTabSidebar.sectionItems(showsTrash: store.browse.root.isTrashAvailable),
-                id: \.tab
-            ) { item in
-                row(item)
+            ForEach(MainTabSidebar.sections(showsTrash: store.browse.root.isTrashAvailable), id: \.self) { tab in
+                row(tab)
             }
         }
         #if os(macOS)

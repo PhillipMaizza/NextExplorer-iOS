@@ -42,7 +42,7 @@ struct DownloadQueueView: View {
                 onUploadMore: nil,
                 onRetryFailed: { store.send(.retryAllFailedTapped, animation: DSMotion.listDiff) },
                 onClear: { store.send(.clearCompletedTapped, animation: DSMotion.listDiff) },
-                onMinimize: minimize,
+                isMinimizable: store.isActive || activity?.isActive == true,
                 onClose: close
             )
             .onChange(of: activity?.isActive) { wasActive, isActive in
@@ -104,15 +104,6 @@ struct DownloadQueueView: View {
 
     private func clear() {
         store.send(.clearFinishedTapped, animation: DSMotion.listDiff)
-    }
-
-    private var minimize: (() -> Void)? {
-        #if os(macOS)
-            guard store.isActive || activity?.isActive == true else { return nil }
-        #else
-            guard store.isActive else { return nil }
-        #endif
-        return close
     }
 
     private func savedLabel(_ job: DownloadQueueFeature.DownloadJob) -> String {

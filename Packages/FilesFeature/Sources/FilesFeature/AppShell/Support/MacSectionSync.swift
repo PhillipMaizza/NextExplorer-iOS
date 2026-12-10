@@ -8,6 +8,17 @@
         case everything
     }
 
+    extension FolderContentsChange {
+        func refresh<Action>(directory: (String) -> Action, everything: Action) -> Effect<Action> {
+            switch self {
+            case let .folders(paths):
+                .merge(paths.map { .send(directory($0)) })
+            case .everything:
+                .send(everything)
+            }
+        }
+    }
+
     extension BrowseFeature {
         static func folderContentsChange(after action: Action, directoryPath: String) -> FolderContentsChange? {
             switch action {
@@ -37,15 +48,6 @@
                 nil
             }
         }
-
-        static func refresh(for change: FolderContentsChange) -> Effect<Action> {
-            switch change {
-            case let .folders(paths):
-                .merge(paths.map { .send(.refreshDirectory(path: $0)) })
-            case .everything:
-                .send(.syncPathStack)
-            }
-        }
     }
 
     extension MainTabFeature {
@@ -60,12 +62,14 @@
             if case let .browse(browseAction) = action,
                let change = BrowseTabFeature.folderContentsChange(after: browseAction, in: state.browse)
             {
-                return FavoritesFeature.refresh(for: change).map(Action.favorites)
+                return change.refresh(directory: FavoritesFeature.Action.refreshDirectory, everything: .syncPathStack)
+                    .map(Action.favorites)
             }
             if case let .favorites(favoritesAction) = action,
                let change = FavoritesFeature.folderContentsChange(after: favoritesAction, in: state.favorites)
             {
-                return BrowseTabFeature.refresh(for: change).map(Action.browse)
+                return change.refresh(directory: BrowseTabFeature.Action.refreshDirectory, everything: .syncPathStack)
+                    .map(Action.browse)
             }
             return .none
         }
@@ -76,15 +80,6 @@
             guard case let .path(.element(id, screenAction)) = action,
                   let screen = state.path[id: id] else { return nil }
             return BrowseFeature.folderContentsChange(after: screenAction, directoryPath: screen.directoryPath)
-        }
-
-        static func refresh(for change: FolderContentsChange) -> Effect<Action> {
-            switch change {
-            case let .folders(paths):
-                .merge(paths.map { .send(.refreshDirectory(path: $0)) })
-            case .everything:
-                .send(.syncPathStack)
-            }
         }
     }
 #endif

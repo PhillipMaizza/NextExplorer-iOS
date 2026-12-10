@@ -8,30 +8,34 @@ import Localization
 /// finished the moment it completes (see `StoreKitTipClient`).
 @Reducer
 public struct TipJarFeature {
+    public enum Purchase: Equatable, Sendable {
+        case idle
+        /// The tier whose purchase is in flight, so only its price swaps to a spinner.
+        case purchasing(String)
+        case failed(String)
+        /// A neutral note (not an error): shown when a purchase is deferred for approval
+        /// (Ask to Buy), so the user isn't left with a spinner that silently vanishes.
+        case pending
+    }
+
     @ObservableState
     public struct State: Equatable {
         public var productsPhase: DataPhase
         public var products: [TipProduct]
-        /// The tier whose purchase is in flight, so only its price swaps to a spinner. A lone
-        /// mutation flag, not a load lifecycle (architecture rule #8).
-        public var purchasingID: String?
-        public var errorMessage: String?
-        /// A neutral note (not an error): shown when a purchase is deferred for approval
-        /// (Ask to Buy), so the user isn't left with a spinner that silently vanishes.
-        public var noticeMessage: String?
+        public var purchase: Purchase
 
-        public init(
-            productsPhase: DataPhase = .idle,
-            products: [TipProduct] = [],
-            purchasingID: String? = nil,
-            errorMessage: String? = nil,
-            noticeMessage: String? = nil
-        ) {
+        var purchasingID: String? {
+            if case let .purchasing(id) = purchase {
+                id
+            } else {
+                nil
+            }
+        }
+
+        public init(productsPhase: DataPhase = .idle, products: [TipProduct] = [], purchase: Purchase = .idle) {
             self.productsPhase = productsPhase
             self.products = products
-            self.purchasingID = purchasingID
-            self.errorMessage = errorMessage
-            self.noticeMessage = noticeMessage
+            self.purchase = purchase
         }
     }
 
@@ -80,9 +84,7 @@ public struct TipJarFeature {
 
             case let .tipTapped(id):
                 guard state.purchasingID == nil else { return .none }
-                state.purchasingID = id
-                state.errorMessage = nil
-                state.noticeMessage = nil
+                state.purchase = .purchasing(id)
                 let client = client
                 return .run { send in
                     do {
@@ -93,20 +95,11 @@ public struct TipJarFeature {
                 }
 
             case let .purchaseResponse(outcome):
-                state.purchasingID = nil
-                switch outcome {
-                case .success:
-                    return .send(.delegate(.tipped))
-                case .pending:
-                    state.noticeMessage = L10n.TipJar.pending
-                    return .none
-                case .userCancelled:
-                    return .none
-                }
+                state.purchase = outcome == .pending ? .pending : .idle
+                return outcome == .success ? .send(.delegate(.tipped)) : .none
 
             case let .purchaseFailed(message):
-                state.purchasingID = nil
-                state.errorMessage = message
+                state.purchase = .failed(message)
                 return .none
 
             case .delegate:
