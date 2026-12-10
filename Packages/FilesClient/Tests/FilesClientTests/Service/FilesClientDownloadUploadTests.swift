@@ -25,8 +25,9 @@ extension FilesClientLiveTests {
             // every zip/rar/doc/docx preview until caught by live testing, not this test suite).
             stub(statusCode: 200, body: Data("raw file bytes".utf8))
             StubURLProtocol.capturedRequest = nil
+            let name = "\(TestID.name()).\(TestKind.archive)"
             let item = FileItem(
-                name: FilesClientTestValue.bundleName,
+                name: name,
                 path: "Archives",
                 dateModified: MockDate.date,
                 size: 0,
@@ -40,7 +41,7 @@ extension FilesClientLiveTests {
             #expect(request.url?.path == "/api/download")
             let body = try #require(StubURLProtocol.capturedRequestBody)
             let bodyJSON = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
-            #expect(bodyJSON["path"] == "Archives/bundle.zip")
+            #expect(bodyJSON["path"] == "Archives/\(name)")
         }
 
         @Test
