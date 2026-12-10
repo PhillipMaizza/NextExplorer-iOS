@@ -15,17 +15,11 @@
         static let sheetMaxHeightFraction: CGFloat = 0.9
     }
 
-    private enum AddAccountSource {
-        case lockScreen
-        case accountList
-    }
-
     struct LockPhoneView<Unlock: View, SignOut: View>: View {
         let store: StoreOf<LockFeature>
         @ViewBuilder let unlock: () -> Unlock
         @ViewBuilder let signOut: () -> SignOut
         @State private var addAccountCard = AddAccountCardPhase.hidden
-        @State private var addAccountSource = AddAccountSource.lockScreen
 
         var body: some View {
             LoginBandPage {
@@ -55,7 +49,7 @@
             .addAccountCard(
                 $addAccountCard,
                 servers: store.listedAccounts.servers,
-                back: addAccountSource == .accountList ? { store.send(.accountListTapped) } : nil,
+                back: store.accountList == .leftForAdd ? { store.send(.accountListTapped) } : nil,
                 add: { store.send(.addAccountTapped(on: $0)) }
             )
             .dsSheet(
@@ -70,7 +64,6 @@
                 onDismiss: {
                     if store.accountList == .closingToAdd {
                         store.send(.accountListDismissed)
-                        addAccountSource = .accountList
                         addAccountCard = .shown
                     }
                 }
@@ -131,7 +124,7 @@
                         Divider()
                     }
                     LockPhoneAddAccountRow {
-                        addAccountSource = .lockScreen
+                        store.send(.addAccountRowTapped)
                         addAccountCard = .shown
                     }
                 }
@@ -191,11 +184,7 @@
 
         var body: some View {
             VStack(spacing: .zero, content: rows)
-                .background(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous).fill(Color.regularRow))
-                .overlay(
-                    RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
-                        .strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline)
-                )
+                .regularOutlinedRows(radius: .radiusMedium)
         }
     }
 

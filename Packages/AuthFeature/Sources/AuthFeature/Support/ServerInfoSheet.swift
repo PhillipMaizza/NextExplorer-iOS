@@ -215,14 +215,7 @@ struct ServerInfoSheet: View {
             .padding(.space16)
             .frame(maxHeight: .infinity, alignment: .top)
             .containerRelativeFrame(.horizontal, alignment: .leading) { width, _ in width - Constants.peek }
-            .background(
-                RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous)
-                    .fill(Color.regularRow)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous)
-                    .strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline)
-            )
+            .regularOutlinedRows(radius: .radiusLarge)
         }
 
         private func need(_ icon: Image, _ title: String, _ detail: String) -> some View {

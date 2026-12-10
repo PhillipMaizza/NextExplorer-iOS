@@ -16,6 +16,12 @@ public extension View {
             )
     }
 
+    func regularOutlinedRows(radius: CGFloat) -> some View {
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        return background(shape.fill(Color.regularRow))
+            .overlay(shape.strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline))
+    }
+
     func regularChromeBackground() -> some View {
         background(Color.regularChrome.ignoresSafeArea())
     }

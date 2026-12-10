@@ -14,6 +14,7 @@ public struct LockFeature {
         case closed
         case open
         case closingToAdd
+        case leftForAdd
     }
 
     @ObservableState
@@ -89,6 +90,7 @@ public struct LockFeature {
         case accountTapped(String)
         case accountListTapped
         case accountListAddTapped
+        case addAccountRowTapped
         case accountListDismissed
         case hoverChanged(Hovered?)
         case addAccountTapped(on: URL?)
@@ -214,6 +216,10 @@ public struct LockFeature {
                 return .none
 
             case .accountListDismissed:
+                state.accountList = state.accountList == .closingToAdd ? .leftForAdd : .closed
+                return .none
+
+            case .addAccountRowTapped:
                 state.accountList = .closed
                 return .none
 

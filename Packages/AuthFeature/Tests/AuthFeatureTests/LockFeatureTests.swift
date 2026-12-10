@@ -271,7 +271,8 @@ struct LockFeatureTests {
 
         await store.send(.accountListTapped) { $0.accountList = .open }
         await store.send(.accountListAddTapped) { $0.accountList = .closingToAdd }
-        await store.send(.accountListDismissed) { $0.accountList = .closed }
+        await store.send(.accountListDismissed) { $0.accountList = .leftForAdd }
+        await store.send(.addAccountRowTapped) { $0.accountList = .closed }
         await store.send(.accountListTapped) { $0.accountList = .open }
         await store.send(.accountTapped(store.state.account.id)) { $0.accountList = .closed }
     }
