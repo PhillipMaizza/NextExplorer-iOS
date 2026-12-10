@@ -3,7 +3,6 @@
     import CoreModels
     import FilesClient
     import Foundation
-    import NetworkClient
 
     extension UITestSupport {
         private typealias Person = UITestFixture.ManagedUser
@@ -90,7 +89,6 @@
             now: Date
         ) {
             let nextUser = LockIsolated(1)
-            let notFound = FilesClientError.server(statusCode: HTTPStatus.notFound.rawValue)
             client.listUsers = { _ in users.value }
             client.createUser = { _, request in
                 let id = nextUser.withValue { next in
@@ -180,7 +178,6 @@
             volumes: LockIsolated<[String: [UserVolume]]>,
             now: Date
         ) {
-            let notFound = FilesClientError.server(statusCode: HTTPStatus.notFound.rawValue)
             client.updateUserVolume = { _, userID, volumeID, label, accessMode in
                 try volumes.withValue { all in
                     var list = all[userID] ?? seededVolumes(userID, now: now)
@@ -239,7 +236,7 @@
             client.clearActivity = { _ in events.setValue([]) }
         }
 
-        private static let versionSize: Int64 = 24 * 1024
+        private static let versionSize: Int64 = .init(24 * ByteSize.kibibyte)
 
         private static let versionedZones = Fixture.TrashZoneName.allCases.map {
             VersionedZone(id: "zone-\($0)", name: $0.rawValue)

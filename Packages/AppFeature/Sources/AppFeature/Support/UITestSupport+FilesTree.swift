@@ -87,13 +87,13 @@
             client.fetchTrash = { _ in store.trashListing() }
             client.fetchTrashEntries = { _, itemID, path in
                 guard let listing = store.trashEntries(itemID, path: path) else {
-                    throw FilesClientError.server(statusCode: HTTPStatus.notFound.rawValue)
+                    throw Self.notFound
                 }
                 return listing
             }
             client.fetchTrashText = { _, itemID, path in
                 guard let text = store.trashText(itemID, path: path) else {
-                    throw FilesClientError.server(statusCode: HTTPStatus.notFound.rawValue)
+                    throw Self.notFound
                 }
                 return text
             }

@@ -79,15 +79,20 @@
             return url
         }
 
+        private static let galleryPhotoSize = CGSize(width: 1_600, height: 1_067)
+        private static let galleryPageBounds = CGRect(x: 0, y: 0, width: 612, height: 792)
+        private static let galleryParagraph = "The gallery pages through every file in a folder. "
+            + "Photos decode in place, documents open in Quick Look, text reads back with highlighting, "
+            + "videos play in their page, and a zip offers to open the archive browser."
+
         #if os(iOS)
 
             /// A landscape picture: a sky gradient, a sun and the file's name.
             private static func galleryPhoto(named name: String) -> Data {
-                let size = CGSize(width: 1_600, height: 1_067)
                 let isSunset = name.hasPrefix("sunset")
                 let top = isSunset ? UIColor.systemIndigo : UIColor.systemTeal
                 let bottom = isSunset ? UIColor.systemOrange : UIColor.systemGreen
-                let image = UIGraphicsImageRenderer(size: size).image { context in
+                let image = UIGraphicsImageRenderer(size: galleryPhotoSize).image { context in
                     let colors = [top.cgColor, bottom.cgColor] as CFArray
                     if let gradient = CGGradient(
                         colorsSpace: CGColorSpaceCreateDeviceRGB(),
@@ -97,7 +102,7 @@
                         context.cgContext.drawLinearGradient(
                             gradient,
                             start: .zero,
-                            end: CGPoint(x: 0, y: size.height),
+                            end: CGPoint(x: 0, y: galleryPhotoSize.height),
                             options: []
                         )
                     }
@@ -114,26 +119,21 @@
 
             /// A two page report with a title and a few paragraphs on each page.
             private static func galleryPDF(title: String) -> Data {
-                let page = CGRect(x: 0, y: 0, width: 612, height: 792)
-                let paragraph = "The gallery pages through every file in a folder. "
-                    + "Photos decode in place, documents open in Quick Look, text reads back with highlighting, "
-                    + "videos play in their page, and a zip offers to open the archive browser."
-                return UIGraphicsPDFRenderer(bounds: page).pdfData { context in
+                UIGraphicsPDFRenderer(bounds: galleryPageBounds).pdfData { context in
                     for number in 1 ... 2 {
                         context.beginPage()
                         let heading: [NSAttributedString.Key: Any] = [.font: UIFont.boldSystemFont(ofSize: 30)]
                         ("\(title) page \(number)" as NSString).draw(at: CGPoint(x: 56, y: 64), withAttributes: heading)
                         let body: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 16)]
-                        let text = Array(repeating: paragraph, count: 4).joined(separator: "\n\n")
-                        (text as NSString).draw(in: page.insetBy(dx: 56, dy: 130), withAttributes: body)
+                        let text = Array(repeating: galleryParagraph, count: 4).joined(separator: "\n\n")
+                        (text as NSString).draw(in: galleryPageBounds.insetBy(dx: 56, dy: 130), withAttributes: body)
                     }
                 }
             }
         #elseif os(macOS)
             private static func galleryPhoto(named name: String) -> Data {
-                let size = NSSize(width: 1_600, height: 1_067)
                 let isSunset = name.hasPrefix("sunset")
-                let image = NSImage(size: size, flipped: false) { rect in
+                let image = NSImage(size: galleryPhotoSize, flipped: false) { rect in
                     let top = isSunset ? NSColor.systemIndigo : NSColor.systemTeal
                     let bottom = isSunset ? NSColor.systemOrange : NSColor.systemGreen
                     NSGradient(starting: bottom, ending: top)?.draw(in: rect, angle: 90)
@@ -152,10 +152,7 @@
             }
 
             private static func galleryPDF(title: String) -> Data {
-                var page = CGRect(x: 0, y: 0, width: 612, height: 792)
-                let paragraph = "The gallery pages through every file in a folder. "
-                    + "Photos decode in place, documents open in Quick Look, text reads back with highlighting, "
-                    + "videos play in their page, and a zip offers to open the archive browser."
+                var page = galleryPageBounds
                 let data = NSMutableData()
                 guard let consumer = CGDataConsumer(data: data as CFMutableData),
                       let context = CGContext(consumer: consumer, mediaBox: &page, nil) else { return Data() }
@@ -166,7 +163,7 @@
                     let heading: [NSAttributedString.Key: Any] = [.font: NSFont.boldSystemFont(ofSize: 30)]
                     ("\(title) page \(number)" as NSString).draw(at: CGPoint(x: 56, y: 698), withAttributes: heading)
                     let body: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 16)]
-                    let text = Array(repeating: paragraph, count: 4).joined(separator: "\n\n")
+                    let text = Array(repeating: galleryParagraph, count: 4).joined(separator: "\n\n")
                     (text as NSString).draw(in: page.insetBy(dx: 56, dy: 130), withAttributes: body)
                     NSGraphicsContext.restoreGraphicsState()
                     context.endPDFPage()

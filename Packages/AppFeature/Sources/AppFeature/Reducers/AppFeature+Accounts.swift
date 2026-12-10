@@ -17,6 +17,12 @@ extension AppFeature.State {
             $sessionDidExpire.withLock { $0 = false }
         }
     }
+
+    mutating func show(_ destination: AppFeature.Destination.State) {
+        withAnimation(DSMotion.contentReveal) {
+            self.destination = destination
+        }
+    }
 }
 
 extension AppFeature {
@@ -189,9 +195,7 @@ extension AppFeature {
         state.didAuthenticateFromLogin = false
         state.addAccount = nil
         state.pendingAddedAccount = nil
-        withAnimation(DSMotion.contentReveal) {
-            state.destination = .unauthenticated(.init())
-        }
+        state.show(.unauthenticated(.init()))
         return wipeEverything(removesClientCertificates: removesClientCertificates)
     }
 

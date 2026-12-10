@@ -18,16 +18,12 @@ extension AppFeature {
         recordedScope: String?
     ) -> Effect<Action> {
         guard let credentials else {
-            withAnimation(DSMotion.contentReveal) {
-                state.destination = .unauthenticated(.init())
-            }
+            state.show(.unauthenticated(.init()))
             return refreshAccounts
         }
         if credentials.isLocked {
             let account = AccountSummary(credentials, isActive: true)
-            withAnimation(DSMotion.contentReveal) {
-                state.destination = .locked(LockFeature.State(account: account))
-            }
+            state.show(.locked(LockFeature.State(account: account)))
             return refreshAccounts
         }
 
@@ -78,13 +74,11 @@ extension AppFeature {
             }
             return .merge(accounts, recordOwner, announceExpiredAccounts(&state))
         }
-        withAnimation(DSMotion.contentReveal) {
-            state.destination = authenticatedDestination(
-                serverURL: credentials.serverBaseURL,
-                user: user,
-                accountID: credentials.accountID
-            )
-        }
+        state.show(authenticatedDestination(
+            serverURL: credentials.serverBaseURL,
+            user: user,
+            accountID: credentials.accountID
+        ))
         return .merge(accounts, recordOwner, announceExpiredAccounts(&state))
     }
 
@@ -106,13 +100,11 @@ extension AppFeature {
         thumbnailCache.clearMemory()
         state.$downloadScope.withLock { $0 = "" }
         state.didAuthenticateFromLogin = false
-        withAnimation(DSMotion.contentReveal) {
-            state.destination = authenticatedDestination(
-                serverURL: credentials.serverBaseURL,
-                user: User(id: "", username: credentials.username ?? "", email: nil),
-                accountID: credentials.accountID
-            )
-        }
+        state.show(authenticatedDestination(
+            serverURL: credentials.serverBaseURL,
+            user: User(id: "", username: credentials.username ?? "", email: nil),
+            accountID: credentials.accountID
+        ))
         return .merge(
             stopOfflineWork(leaving: leavingAccountID),
             .concatenate(loadRecordedDownloadScope(credentials.accountID), refreshAccounts),
@@ -159,9 +151,7 @@ extension AppFeature {
             userID: user.id
         )
         state.didAuthenticateFromLogin = false
-        withAnimation(DSMotion.contentReveal) {
-            state.destination = authenticatedDestination(serverURL: serverURL, user: user, accountID: accountID)
-        }
+        state.show(authenticatedDestination(serverURL: serverURL, user: user, accountID: accountID))
         return .merge(
             stopOfflineWork(leaving: leavingAccountID),
             refreshAccounts,

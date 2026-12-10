@@ -252,10 +252,6 @@ public struct AppFeature {
                 // mount the new account without clearing caches, so both accounts' caches survive.
                 return .merge(.send(.activateAccount(credentials)), prune)
 
-            case .uploadNotificationTapped:
-                // UploadFolderRouting opens the folder.
-                return .none
-
             case let .destination(.authenticated(.mainTab(.delegate(.requireSignInChanged(accountID, requireSignIn))))):
                 let authClient = authClient
                 return .concatenate(
@@ -272,9 +268,6 @@ public struct AppFeature {
             case .appLeft, .appReturned, .lockShown, .accountsLocked, .lockedAccountSignedOut,
                  .destination(.locked(.delegate)):
                 return reduceLock(into: &state, action: action)
-
-            case .destination:
-                return .none
 
             case let .addAccount(.presented(.delegate(.authenticated(user, serverURL)))):
                 let accountID = SessionCredentials.accountID(serverURL: serverURL, username: user.username)
@@ -305,13 +298,11 @@ public struct AppFeature {
                 guard case .authenticated = state.destination else { return .none }
                 return .send(.destination(.authenticated(.mainTab(.settings(.tipThanked)))))
 
-            case .tipJar:
-                return .none
-
             case .addAccountSheetDismissed:
                 return adoptAddedAccount(&state)
 
-            case .addAccount:
+            // UploadFolderRouting opens the folder of a tapped notification.
+            case .uploadNotificationTapped, .destination, .tipJar, .addAccount:
                 return .none
             }
         }

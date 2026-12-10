@@ -1,6 +1,7 @@
 #if DEBUG
     import ComposableArchitecture
     import CoreModels
+    import DesignSystem
     import FilesClient
     import Foundation
     import SwiftUI
@@ -11,22 +12,23 @@
     public extension AppFeature {
         static func prepareUITestDependencies(from environment: [String: String] = ProcessInfo.processInfo.environment)
         {
-            guard environment[UITestSupport.mockFlag] == UITestLaunchKey.on else { return }
+            guard environment[UITestEnvironment.mockKey] == UITestLaunchKey.on else { return }
             if let bundleID = Bundle.main.bundleIdentifier {
                 for key in (UserDefaults.standard.persistentDomain(forName: bundleID) ?? [:]).keys {
                     UserDefaults.standard.removeObject(forKey: key)
                 }
             }
-            if environment[UITestSupport.disableAnimationsFlag] == UITestLaunchKey.on {
+            if environment[UITestEnvironment.disableAnimationsKey] == UITestLaunchKey.on {
                 #if os(iOS)
                     MainActor.assumeIsolated {
                         UIView.setAnimationsEnabled(false)
                     }
                 #endif
             }
-            let auth = UITestSupport.Auth(rawValue: environment[UITestSupport.authKey] ?? "") ?? .loggedOut
-            let scenario = UITestSupport.Scenario(rawValue: environment[UITestSupport.scenarioKey] ?? "") ?? .normal
-            let expiry = MockSessionExpiry()
+            let auth = UITestSupport.Auth(rawValue: environment[UITestLaunchKey.auth.rawValue] ?? "") ?? .loggedOut
+            let scenario = UITestSupport
+                .Scenario(rawValue: environment[UITestLaunchKey.scenario.rawValue] ?? "") ?? .normal
+            let expiry = LockIsolated(false)
             prepareDependencies {
                 $0.authClient = UITestSupport.authClient(auth, expiry: expiry)
                 $0.filesClient = UITestSupport.filesClient(scenario, expiry: expiry)
@@ -44,7 +46,7 @@
                 as: UITestFailure(rawValue: environment[UITestLaunchKey.failure.rawValue] ?? "") ?? .network,
                 in: &client
             )
-            if environment[searchOfflineKey] == UITestLaunchKey.on {
+            if environment[UITestLaunchKey.searchOffline.rawValue] == UITestLaunchKey.on {
                 client.search = { _, _, _, _ in throw FilesClientError.offline }
             }
         }
@@ -55,14 +57,14 @@
             dependencies.previewCacheStore = .testValue
             dependencies.thumbnailCache = .testValue
             dependencies.offlineFileStore = .inMemory()
-            if environment[legacyDownloadsKey] == UITestLaunchKey.on {
+            if environment[UITestLaunchKey.legacyDownloads.rawValue] == UITestLaunchKey.on {
                 dependencies.localDownloadStore = legacyDownloadStore()
             }
             if environment[UITestLaunchKey.offlineSeed.rawValue] == UITestLaunchKey.on {
                 dependencies.offlineFileStore = seededOfflineStore()
                 dependencies.localDownloadStore = legacyDownloadStore()
             }
-            if environment[offlineLaunchKey] == UITestLaunchKey.on {
+            if environment[UITestLaunchKey.offlineLaunch.rawValue] == UITestLaunchKey.on {
                 startOffline(&dependencies)
             }
         }

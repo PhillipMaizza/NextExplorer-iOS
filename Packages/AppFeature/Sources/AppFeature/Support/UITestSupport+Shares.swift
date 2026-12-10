@@ -3,7 +3,6 @@
     import CoreModels
     import FilesClient
     import Foundation
-    import NetworkClient
 
     extension UITestSupport {
         /// The signed in account's share links, kept in memory for one app launch so a new link, an
@@ -20,7 +19,7 @@
             client.updateShareLink = { _, shareID, request in
                 try shares.withValue { list in
                     guard let index = list.firstIndex(where: { $0.id == shareID }) else {
-                        throw FilesClientError.server(statusCode: HTTPStatus.notFound.rawValue)
+                        throw notFound
                     }
                     list[index] = list[index].applying(request, at: Date())
                     return list[index]
