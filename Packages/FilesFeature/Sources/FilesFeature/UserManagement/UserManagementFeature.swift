@@ -85,7 +85,7 @@ public struct UserManagementFeature {
     public struct PasswordSheetState: Equatable, Sendable {
         public var userID: String
         public var userLabel: String
-        public var hasExistingPassword: Bool
+        public let hasExistingPassword: Bool
         public var password = ""
         public var isSubmitting = false
         public var errorMessage: String?

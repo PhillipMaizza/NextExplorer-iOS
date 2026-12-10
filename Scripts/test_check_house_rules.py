@@ -133,6 +133,19 @@ def flags_in(source, added):
     return check.check_flag_clusters(SOURCE, lines, source)
 
 
+class WholeTreeFlagTests(unittest.TestCase):
+    CLUSTER = "struct Model {\n    var isBusy = false\n    var isOpen = false\n}\n"
+    SOURCE_PATH = "Packages/A/Sources/A/Model.swift"
+
+    def test_a_cluster_that_is_not_allowed_is_found(self):
+        findings = check.check_all_flags({self.SOURCE_PATH: self.CLUSTER})
+        self.assertEqual(len([f for f in findings if "holds isBusy, isOpen" in f]), 1)
+
+    def test_an_allowance_nothing_uses_is_found(self):
+        findings = check.check_all_flags({})
+        self.assertEqual(len(findings), len(check.INDEPENDENT_FLAGS))
+
+
 class FlagClusterTests(unittest.TestCase):
     STATE = "struct State {\n    var isSaving = false\n    var isDone: Bool\n    var name: String\n}\n"
     VIEW = "struct Row: View {\n    @State private var isOpen = false\n    @State private var isHovered = false\n    var body: some View { EmptyView() }\n}\n"
