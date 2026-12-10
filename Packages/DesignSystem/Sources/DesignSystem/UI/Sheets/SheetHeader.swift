@@ -9,8 +9,7 @@ private enum Constants {
 /// optional `.headline3` title underneath in the primary text color; only the icon takes `tint`.
 ///
 /// Place it as the first child of the sheet's content stack; the stack's own spacing then
-/// separates the header from the first field. Full screen covers over media use
-/// `DSCloseButton` (frosted) instead: this is for opaque card sheets only.
+/// separates the header from the first field.
 ///
 /// `closeAccessibilityLabel` defaults to the English "Close"; localized call sites pass
 /// their own `L10n` string so DesignSystem stays free of an app copy dependency.
@@ -19,7 +18,6 @@ public struct DSSheetHeader: View {
     private let title: String?
     private let tint: Color
     private let closeAccessibilityLabel: String
-    private let closeStyle: DSCloseButton.Style
     private let onClose: () -> Void
     private let back: Back?
     private let leading: AnyView?
@@ -39,7 +37,6 @@ public struct DSSheetHeader: View {
         title: String? = nil,
         tint: Color = .accent,
         closeAccessibilityLabel: String = "Close",
-        closeStyle: DSCloseButton.Style = .sheet,
         back: Back? = nil,
         leading: AnyView? = nil,
         onClose: @escaping () -> Void
@@ -50,7 +47,6 @@ public struct DSSheetHeader: View {
         self.title = title
         self.tint = tint
         self.closeAccessibilityLabel = closeAccessibilityLabel
-        self.closeStyle = closeStyle
         self.onClose = onClose
     }
 
@@ -60,7 +56,6 @@ public struct DSSheetHeader: View {
                 if let back {
                     DSCloseButton(
                         icon: IconKit.back,
-                        style: closeStyle,
                         accessibilityLabel: back.accessibilityLabel,
                         action: back.action
                     )
@@ -76,7 +71,7 @@ public struct DSSheetHeader: View {
 
                 Spacer(minLength: .space8)
 
-                DSCloseButton(style: closeStyle, accessibilityLabel: closeAccessibilityLabel, action: onClose)
+                DSCloseButton(accessibilityLabel: closeAccessibilityLabel, action: onClose)
             }
 
             if let title {

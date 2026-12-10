@@ -149,8 +149,7 @@
                         icon: IconKit.person,
                         title: L10n.Settings.sectionAccounts,
                         tint: .primaryDS,
-                        closeAccessibilityLabel: L10n.Common.close,
-                        closeStyle: .glass
+                        closeAccessibilityLabel: L10n.Common.close
                     ) {
                         store.send(.accountListDismissed)
                     }

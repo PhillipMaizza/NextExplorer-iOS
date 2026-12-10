@@ -60,7 +60,6 @@ enum DSHitTarget {
 public struct DSCloseButton: View {
     public enum Style: Sendable {
         case glass
-        case sheet
         case dialog
     }
 
@@ -88,15 +87,6 @@ public struct DSCloseButton: View {
                 glyph(Color.primaryDS)
                     .padding(.space8)
                     .dsGlass(isInteractive: true, in: Circle())
-                    .dsMinimumHitTarget()
-            }
-            .buttonStyle(DSPressableButtonStyle())
-            .accessibilityLabel(accessibilityLabel)
-        case .sheet:
-            Button(action: action) {
-                glyph(Color.primaryDS)
-                    .padding(.space8)
-                    .background(Circle().fill(Color.backgroundSecondary))
                     .dsMinimumHitTarget()
             }
             .buttonStyle(DSPressableButtonStyle())
@@ -131,7 +121,6 @@ public struct DSCloseButton: View {
 
 #Preview("Styles") {
     HStack(spacing: .space16) {
-        DSCloseButton(style: .sheet) {}
         DSCloseButton(style: .dialog) {}
     }
     .padding(.space24)
