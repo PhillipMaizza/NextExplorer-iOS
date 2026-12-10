@@ -1537,7 +1537,6 @@ emptyGuide.listFailedVPN	VPN 已連線（若伺服器需要）
 emptyGuide.listFailedServer	伺服器正在 %@ 上執行
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	打開離線
-emptyGuide.details	詳細資訊
 emptyGuide.listFailedOfflineTitle	你目前離線
 emptyGuide.listFailedServerBody	伺服器可能正忙碌或正在重新啟動，再試一次通常就能成功。
 emptyGuide.listFailedNoAccessTitle	你沒有存取權

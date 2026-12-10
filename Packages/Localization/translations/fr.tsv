@@ -1577,7 +1577,6 @@ emptyGuide.listFailedVPN	Le VPN est connecté, si le serveur en a besoin
 emptyGuide.listFailedServer	Le serveur fonctionne à l’adresse %@
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	Ouvrir Hors ligne
-emptyGuide.details	Détails
 emptyGuide.listFailedOfflineTitle	Vous êtes hors ligne
 emptyGuide.listFailedServerBody	Il est peut-être occupé ou en cours de redémarrage, réessayer fonctionne généralement.
 emptyGuide.listFailedNoAccessTitle	Vous n’avez pas accès

@@ -103,6 +103,7 @@
                 control(row)
             }
             .accessibilityElement(children: .combine)
+            .listRowBackground(isRegularLayout ? Color.regularRow : nil)
         }
 
         private func textStyle(_ status: TransferQueueRow.Status) -> Typography.TextStyle {
@@ -146,15 +147,9 @@
             let glyph = icon(row.status.phoneControlIcon, color: row.status.phoneControlTint)
             switch row.status.phoneAction {
             case .cancel:
-                Button { onCancel(row.id) } label: {
-                    icon(
-                        row.status.phoneControlIcon,
-                        color: row.status.phoneControlTint,
-                        size: Constants.controlSize + .space8
-                    )
+                DSIconButton(IconKit.close, label: TransferRowAction.cancel.label, size: .mini, tint: .secondaryDS) {
+                    onCancel(row.id)
                 }
-                .buttonStyle(DSPressableButtonStyle())
-                .accessibilityLabel(TransferRowAction.cancel.label)
             case .retry:
                 Button { onRetry(row.id) } label: {
                     IconKit.retry

@@ -1508,7 +1508,6 @@ emptyGuide.listFailedVPN	VPN on yhdistetty, jos palvelin tarvitsee sitä
 emptyGuide.listFailedServer	Palvelin on käynnissä osoitteessa %@
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	Avaa Offline
-emptyGuide.details	Lisätiedot
 emptyGuide.listFailedOfflineTitle	Olet offline-tilassa
 emptyGuide.listFailedServerBody	Se voi olla kiireinen tai käynnistymässä uudelleen, joten uusi yritys yleensä onnistuu.
 emptyGuide.listFailedNoAccessTitle	Sinulla ei ole käyttöoikeutta

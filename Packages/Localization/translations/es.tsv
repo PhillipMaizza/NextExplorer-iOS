@@ -1577,7 +1577,6 @@ emptyGuide.listFailedVPN	La VPN está conectada, si el servidor la necesita
 emptyGuide.listFailedServer	El servidor está funcionando en %@
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	Abrir Sin conexión
-emptyGuide.details	Detalles
 emptyGuide.listFailedOfflineTitle	No tienes conexión
 emptyGuide.listFailedServerBody	Puede estar ocupado o reiniciándose, así que volver a intentarlo suele funcionar.
 emptyGuide.listFailedNoAccessTitle	No tienes acceso

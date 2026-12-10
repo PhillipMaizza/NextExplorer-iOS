@@ -1617,7 +1617,6 @@ emptyGuide.listFailedVPN	VPN-ul este conectat, dacă serverul are nevoie de el
 emptyGuide.listFailedServer	Serverul rulează la %@
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	Deschide Offline
-emptyGuide.details	Detalii
 emptyGuide.listFailedOfflineTitle	Ești offline
 emptyGuide.listFailedServerBody	Poate fi ocupat sau în curs de repornire, așa că o nouă încercare reușește de obicei.
 emptyGuide.listFailedNoAccessTitle	Nu ai acces

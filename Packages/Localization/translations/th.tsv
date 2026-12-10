@@ -1470,7 +1470,6 @@ emptyGuide.listFailedVPN	VPN เชื่อมต่ออยู่ หาก�
 emptyGuide.listFailedServer	เซิร์ฟเวอร์ทำงานอยู่ที่ %@
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	เปิดออฟไลน์
-emptyGuide.details	รายละเอียด
 emptyGuide.listFailedOfflineTitle	คุณออฟไลน์อยู่
 emptyGuide.listFailedServerBody	เซิร์ฟเวอร์อาจไม่ว่างหรือกำลังรีสตาร์ต การลองอีกครั้งมักจะได้ผล
 emptyGuide.listFailedNoAccessTitle	คุณไม่มีสิทธิ์เข้าถึง

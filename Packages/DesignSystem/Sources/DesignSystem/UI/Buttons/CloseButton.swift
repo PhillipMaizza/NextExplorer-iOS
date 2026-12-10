@@ -62,8 +62,6 @@ public struct DSCloseButton: View {
         case glass
         case sheet
         case dialog
-        case inspector
-        case onPicture
     }
 
     private let style: Style
@@ -109,24 +107,6 @@ public struct DSCloseButton: View {
             .buttonStyle(.plain)
             .keyboardShortcut(.cancelAction)
             .accessibilityLabel(accessibilityLabel)
-        case .inspector:
-            Button(action: action) {
-                glyph(Color.secondaryDS)
-                    .regularSquare(InspectorMetrics.closeSize)
-                    .background(Circle().fill(Color.regularRow))
-                    .contentShape(Circle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabelWithTooltip(accessibilityLabel)
-        case .onPicture:
-            Button(action: action) {
-                glyph(Color.white)
-                    .regularSquare(InspectorMetrics.closeSize)
-                    .background(Circle().fill(Color.black.opacity(InspectorMetrics.pictureScrimOpacity)))
-                    .contentShape(Circle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabelWithTooltip(accessibilityLabel)
         }
     }
 
@@ -150,9 +130,6 @@ public struct DSCloseButton: View {
     HStack(spacing: .space16) {
         DSCloseButton(style: .sheet) {}
         DSCloseButton(style: .dialog) {}
-        DSCloseButton(style: .inspector) {}
-        DSCloseButton(style: .onPicture) {}
-            .background(Color.gray)
     }
     .padding(.space24)
 }

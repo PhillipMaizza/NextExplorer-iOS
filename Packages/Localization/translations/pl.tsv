@@ -1657,7 +1657,6 @@ emptyGuide.listFailedVPN	VPN jest połączony, jeśli serwer go wymaga
 emptyGuide.listFailedServer	Serwer działa pod adresem %@
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	Otwórz Offline
-emptyGuide.details	Szczegóły
 emptyGuide.listFailedOfflineTitle	Jesteś offline
 emptyGuide.listFailedServerBody	Może być zajęty lub się restartować, więc ponowna próba zwykle pomaga.
 emptyGuide.listFailedNoAccessTitle	Nie masz dostępu

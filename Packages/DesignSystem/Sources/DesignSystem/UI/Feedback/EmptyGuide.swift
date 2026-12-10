@@ -37,7 +37,7 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
             } else if isRegularLayout {
                 VStack(spacing: .space24) {
                     art()
-                    textBlock(alignment: .center)
+                    textBlock(alignment: .center).frame(maxWidth: .infinity)
                 }
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: Metrics.phoneTextWidth)

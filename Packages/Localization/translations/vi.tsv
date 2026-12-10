@@ -1470,7 +1470,6 @@ emptyGuide.listFailedVPN	VPN đã kết nối, nếu máy chủ cần
 emptyGuide.listFailedServer	Máy chủ đang chạy tại %@
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	Mở Ngoại tuyến
-emptyGuide.details	Chi tiết
 emptyGuide.listFailedOfflineTitle	Bạn đang ngoại tuyến
 emptyGuide.listFailedServerBody	Máy chủ có thể đang bận hoặc đang khởi động lại, nên thử lại thường sẽ được.
 emptyGuide.listFailedNoAccessTitle	Bạn không có quyền truy cập

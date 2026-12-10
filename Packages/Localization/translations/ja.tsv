@@ -1537,7 +1537,6 @@ emptyGuide.listFailedVPN	サーバに必要な場合はVPNが接続済み
 emptyGuide.listFailedServer	サーバが%@で稼働中
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	オフラインを開く
-emptyGuide.details	詳細
 emptyGuide.listFailedOfflineTitle	オフラインです
 emptyGuide.listFailedServerBody	混雑しているか再起動中の可能性があるため、もう一度試すと通常は成功します。
 emptyGuide.listFailedNoAccessTitle	アクセス権がありません

@@ -62,7 +62,6 @@ struct FavoritesInspector: ViewModifier {
                 store.send(.infoTapped(favorite))
             },
             shouldShowThumbnails: store.preferences.shouldShowThumbnails,
-            onClose: { store.send(.infoDismissed) },
             more: { EmptyView() }
         )
     }

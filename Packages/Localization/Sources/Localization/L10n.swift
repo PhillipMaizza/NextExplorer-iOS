@@ -460,7 +460,6 @@ public enum L10n {
         public static var browseRootUnassignedTitle: String { tr("emptyGuide.browseRootUnassignedTitle") }  // "No volumes assigned."
         public static var browseRootVolumeFolders: String { tr("emptyGuide.browseRootVolumeFolders") }
         public static var clearSearch: String { tr("emptyGuide.clearSearch") }  // "Clear Search"
-        public static var details: String { tr("emptyGuide.details") }  // "Details"
         public static func errorCode(_ a0: CVarArg) -> String { tr("emptyGuide.errorCode", a0) }
         public static func favoritesBody(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("emptyGuide.favoritesBody", a0, a1) }
         public static func favoritesBodyTouch(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("emptyGuide.favoritesBodyTouch", a0, a1) }

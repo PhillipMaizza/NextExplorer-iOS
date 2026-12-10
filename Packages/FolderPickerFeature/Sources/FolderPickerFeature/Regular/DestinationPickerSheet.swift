@@ -119,6 +119,8 @@ struct DestinationPickerSheet: View {
         HStack(spacing: .space12) {
             if showsItems {
                 PickerItemStack(items: store.items)
+            } else if store.purpose == .restore {
+                EmptyGuideTile(icon: IconKit.restore, size: .size32)
             }
             VStack(alignment: .leading, spacing: .space2) {
                 Text(headerTitle).type(.headline4).lineLimit(1)

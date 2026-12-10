@@ -38,7 +38,6 @@ struct FileInspector<More: View>: View {
     var folderTitle: String?
     var canSaveVersionCopy = true
     var versions: VersionsModel?
-    let onClose: () -> Void
     @ViewBuilder let more: () -> More
 
     @Dependency(\.filesClient) private var filesClient
@@ -67,8 +66,7 @@ struct FileInspector<More: View>: View {
                     badge: pictureBadge,
                     shouldShowThumbnails: shouldShowThumbnails,
                     title: title,
-                    rename: rename,
-                    onClose: onClose
+                    rename: rename
                 )
                 InspectorQuickActions(actions: quickActions, showsMore: showsMore, more: more)
                 if let errorMessage {
@@ -299,7 +297,7 @@ private struct PermissionsLoad: Hashable {
     FileInspector(
         item: FileItem(name: SampleName.reportPDF, path: "Docs", dateModified: Date(), size: 2_400_000, kind: "pdf"),
         metadata: nil, usage: nil, errorMessage: nil,
-        serverURL: URL(fileURLWithPath: "/"), onEditPermissions: {}, onClose: {}, more: { EmptyView() }
+        serverURL: URL(fileURLWithPath: "/"), onEditPermissions: {}, more: { EmptyView() }
     )
 }
 
@@ -311,7 +309,7 @@ private struct PermissionsLoad: Hashable {
             dateModified: Date(), dateCreated: Date().addingTimeInterval(-86_400)
         ),
         usage: nil, errorMessage: nil,
-        serverURL: URL(fileURLWithPath: "/"), onEditPermissions: {}, onClose: {}, more: { EmptyView() }
+        serverURL: URL(fileURLWithPath: "/"), onEditPermissions: {}, more: { EmptyView() }
     )
 }
 
@@ -325,6 +323,6 @@ private struct PermissionsLoad: Hashable {
             kind: FileItem.directoryKind
         ),
         metadata: nil, usage: nil, errorMessage: SampleName.serverUnreachable,
-        serverURL: URL(fileURLWithPath: "/"), onEditPermissions: {}, onClose: {}, more: { EmptyView() }
+        serverURL: URL(fileURLWithPath: "/"), onEditPermissions: {}, more: { EmptyView() }
     )
 }

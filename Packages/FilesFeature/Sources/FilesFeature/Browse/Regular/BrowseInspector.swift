@@ -31,9 +31,9 @@ struct BrowseInspector<More: View>: ViewModifier {
                 if let item = screen.infoItem {
                     inspector(item)
                 } else if screen.isInfoShowingSelection {
-                    SelectionInspector(store: screen) { screen.send(.infoDismissed) }
+                    SelectionInspector(store: screen)
                 } else if screen.isInfoAwaitingResult {
-                    SearchInspectorPlaceholder { screen.send(.infoDismissed) }
+                    SearchInspectorPlaceholder()
                 }
             }
             .modifier(InspectorSharedLinks(
@@ -79,7 +79,6 @@ struct BrowseInspector<More: View>: ViewModifier {
             folderTitle: folderTitle(of: item),
             canSaveVersionCopy: screen.canCreateFileHere,
             versions: versions,
-            onClose: { screen.send(.infoDismissed) },
             more: { more(item) }
         )
     }

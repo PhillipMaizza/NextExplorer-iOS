@@ -1686,7 +1686,6 @@ emptyGuide.listFailedVPN	VPN is connected, if the server needs one
 emptyGuide.listFailedServer	The server is running at %@
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	Open Offline
-emptyGuide.details	Details
 emptyGuide.listFailedOfflineTitle	You're offline
 emptyGuide.listFailedServerBody	It may be busy or restarting, so trying again usually works.
 emptyGuide.listFailedNoAccessTitle	You don't have access

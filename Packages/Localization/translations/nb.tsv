@@ -1508,7 +1508,6 @@ emptyGuide.listFailedVPN	VPN er tilkoblet, hvis serveren trenger det
 emptyGuide.listFailedServer	Serveren kjører på %@
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	Åpne Offline
-emptyGuide.details	Detaljer
 emptyGuide.listFailedOfflineTitle	Du er frakoblet
 emptyGuide.listFailedServerBody	Den kan være opptatt eller holde på å starte på nytt, så et nytt forsøk fungerer som regel.
 emptyGuide.listFailedNoAccessTitle	Du har ikke tilgang

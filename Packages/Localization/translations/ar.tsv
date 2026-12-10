@@ -1737,7 +1737,6 @@ emptyGuide.listFailedVPN	شبكة VPN متصلة، إذا كان الخادم ي
 emptyGuide.listFailedServer	الخادم يعمل على %@
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	فتح دون اتصال
-emptyGuide.details	التفاصيل
 emptyGuide.listFailedOfflineTitle	أنت غير متصل
 emptyGuide.listFailedServerBody	قد يكون مشغولًا أو يُعاد تشغيله، لذا تنجح إعادة المحاولة عادةً.
 emptyGuide.listFailedNoAccessTitle	ليس لديك صلاحية الوصول

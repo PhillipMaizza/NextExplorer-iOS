@@ -1508,7 +1508,6 @@ emptyGuide.listFailedVPN	Sunucu gerektiriyorsa VPN bağlı
 emptyGuide.listFailedServer	Sunucu %@ adresinde çalışıyor
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	Çevrimdışı'nı Aç
-emptyGuide.details	Ayrıntılar
 emptyGuide.listFailedOfflineTitle	Çevrimdışısınız
 emptyGuide.listFailedServerBody	Sunucu meşgul olabilir veya yeniden başlıyor olabilir, bu yüzden yeniden denemek genelde işe yarar.
 emptyGuide.listFailedNoAccessTitle	Erişiminiz yok

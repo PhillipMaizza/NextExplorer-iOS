@@ -54,7 +54,7 @@ struct BrowseEmptyFolderActions: View {
                     Text(dropHint)
                         .type(.body1(.regular), style: .secondary)
                 }
-                DSFlowLayout(horizontalSpacing: .space8, verticalSpacing: .space8) {
+                DSFlowLayout(horizontalSpacing: .space8, verticalSpacing: .space8, isRowCentered: true) {
                     if store.canUploadHere {
                         uploadMenu { Text(L10n.Uploads.menuTitle) }
                             .menuStyle(.button)

@@ -1657,7 +1657,6 @@ emptyGuide.listFailedVPN	VPN подключён, если он нужен сер
 emptyGuide.listFailedServer	Сервер работает по адресу %@
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	Открыть Офлайн
-emptyGuide.details	Подробности
 emptyGuide.listFailedOfflineTitle	Нет подключения к сети
 emptyGuide.listFailedServerBody	Возможно, он занят или перезапускается, поэтому повторная попытка обычно помогает.
 emptyGuide.listFailedNoAccessTitle	У вас нет доступа

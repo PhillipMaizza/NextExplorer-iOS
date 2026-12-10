@@ -9,7 +9,6 @@ public enum InspectorMetrics {
     public static let sectionSpacing: CGFloat = .space24
     public static let rowHeight: CGFloat = ControlHeight.xLarge.points
     public static let tileHeight: CGFloat = 62
-    public static let closeSize: CGFloat = 30
     public static let pictureScrimOpacity: Double = 0.55
     public static let pictureHeight: CGFloat = 250
     public static let followDelay: Duration = .milliseconds(200)
@@ -310,12 +309,6 @@ public extension InspectorQuickActions where More == EmptyView {
             InspectorRow("Where", "personal/Documents/Reports/2026", valueLineLimit: 2)
         }
         InspectorSectionHeader(title: "Versions", count: 2, actionTitle: "Delete All", isDestructive: true) {}
-        HStack {
-            DSCloseButton(style: .inspector) {}
-            DSCloseButton(style: .onPicture) {}
-                .padding(.space8)
-                .background(Color.gray)
-        }
     }
     .padding(InspectorMetrics.padding)
     .frame(width: InspectorMetrics.width)

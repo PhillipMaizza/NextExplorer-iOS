@@ -12,6 +12,7 @@ private enum Metrics {
     static let rowContent = tileSize + 2 * rowPadding
     static let scrollHintRows: CGFloat = 3.5
     static let destinationTile: CGFloat = .size36
+    static let sheetWidth: CGFloat = 600
 }
 
 struct RegularUploadReviewSheet: View {
@@ -32,6 +33,7 @@ struct RegularUploadReviewSheet: View {
             isConfirmEnabled: store.canUpload,
             errorMessage: store.isShowingStagingFailure ? L10n.Uploads.stagingFailed : nil,
             footnote: L10n.Uploads.reviewTotal(FileSizeFormat.string(store.totalSize)),
+            width: Metrics.sheetWidth,
             layout: .stacked,
             onCancel: { store.send(.cancelTapped) },
             onConfirm: { store.send(.uploadTapped) }

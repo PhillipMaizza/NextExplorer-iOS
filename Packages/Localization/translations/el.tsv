@@ -1508,7 +1508,6 @@ emptyGuide.listFailedVPN	Το VPN είναι συνδεδεμένο, αν το �
 emptyGuide.listFailedServer	Ο διακομιστής λειτουργεί στο %@
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	Άνοιγμα εκτός σύνδεσης
-emptyGuide.details	Λεπτομέρειες
 emptyGuide.listFailedOfflineTitle	Είστε εκτός σύνδεσης
 emptyGuide.listFailedServerBody	Μπορεί να είναι απασχολημένος ή να επανεκκινείται, οπότε μια νέα προσπάθεια συνήθως πετυχαίνει.
 emptyGuide.listFailedNoAccessTitle	Δεν έχετε πρόσβαση

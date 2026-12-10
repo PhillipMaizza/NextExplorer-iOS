@@ -1591,7 +1591,6 @@ emptyGuide.listFailedVPN	VPN je připojená, pokud ji server vyžaduje
 emptyGuide.listFailedServer	Server běží na adrese %@
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	Otevřít offline
-emptyGuide.details	Podrobnosti
 emptyGuide.listFailedOfflineTitle	Jste offline
 emptyGuide.listFailedServerBody	Může být zaneprázdněný nebo se restartuje, takže další pokus obvykle pomůže.
 emptyGuide.listFailedNoAccessTitle	Nemáte přístup

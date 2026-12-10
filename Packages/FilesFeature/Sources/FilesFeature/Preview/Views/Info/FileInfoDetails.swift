@@ -23,6 +23,7 @@ struct FileInfoDetails: View {
     /// for both on one line.
     var shouldStackValues = false
 
+    @Environment(\.screen) private var screen
     @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
     @AppStorage(AppStorageKeys.includeTimeInDates) private var shouldIncludeTime = false
 
@@ -40,18 +41,17 @@ struct FileInfoDetails: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.cardSpacing) {
-            card {
-                row(L10n.FileInfo.rowKind, kindTitle(for: metadata))
-                row(L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
-                row(L10n.FileInfo.rowLocation, metadata.path)
-                row(
-                    L10n.FileInfo.rowDateModified,
-                    dateFormat.string(from: metadata.dateModified, includeTime: shouldIncludeTime)
-                )
-                row(
-                    L10n.FileInfo.rowDateCreated,
-                    dateFormat.string(from: metadata.dateCreated, includeTime: shouldIncludeTime)
-                )
+            if showsFacts {
+                facts
+                card { row(L10n.FileInfo.rowLocation, metadata.path) }
+            } else {
+                card {
+                    row(L10n.FileInfo.rowKind, kindTitle(for: metadata))
+                    row(L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
+                    row(L10n.FileInfo.rowLocation, metadata.path)
+                    row(L10n.FileInfo.rowDateModified, formatted(metadata.dateModified))
+                    row(L10n.FileInfo.rowDateCreated, formatted(metadata.dateCreated))
+                }
             }
 
             if let directory = metadata.directory {
@@ -116,6 +116,43 @@ struct FileInfoDetails: View {
                 }
             }
         }
+    }
+
+    private var showsFacts: Bool {
+        #if os(iOS)
+            screen.isRegular && !shouldStackValues
+        #else
+            false
+        #endif
+    }
+
+    private func formatted(_ date: Date) -> String {
+        dateFormat.string(from: date, includeTime: shouldIncludeTime)
+    }
+
+    private var facts: some View {
+        LazyVGrid(
+            columns: Array(repeating: GridItem(.flexible(), spacing: Constants.cardSpacing), count: 2),
+            spacing: Constants.cardSpacing
+        ) {
+            fact(L10n.FileInfo.rowKind, kindTitle(for: metadata))
+            fact(L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
+            fact(L10n.FileInfo.rowDateModified, formatted(metadata.dateModified))
+            fact(L10n.FileInfo.rowDateCreated, formatted(metadata.dateCreated))
+        }
+    }
+
+    private func fact(_ label: String, _ value: String) -> some View {
+        VStack(alignment: .leading, spacing: .space2) {
+            Text(label)
+                .type(.body3(.regular), style: .secondary)
+            Text(value)
+                .type(.label3, style: .primaryOnSurface)
+                .lineLimit(1)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Constants.cardPadding)
+        .background(Color.backgroundSecondary, in: RoundedRectangle(cornerRadius: .radiusCard))
     }
 
     /// A grouped card; in the stacked Mac panel, a plain group flush with the panel's header,

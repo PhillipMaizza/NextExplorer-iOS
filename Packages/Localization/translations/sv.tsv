@@ -1577,7 +1577,6 @@ emptyGuide.listFailedVPN	VPN är anslutet, om servern kräver det
 emptyGuide.listFailedServer	Servern körs på %@
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	Öppna Offline
-emptyGuide.details	Detaljer
 emptyGuide.listFailedOfflineTitle	Du är offline
 emptyGuide.listFailedServerBody	Den kan vara upptagen eller starta om, så ett nytt försök brukar fungera.
 emptyGuide.listFailedNoAccessTitle	Du har inte åtkomst

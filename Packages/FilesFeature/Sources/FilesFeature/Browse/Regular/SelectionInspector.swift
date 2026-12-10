@@ -18,7 +18,6 @@ private enum Metrics {
 
 struct SelectionInspector: View {
     let store: StoreOf<BrowseFeature>
-    let onClose: () -> Void
 
     @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
 
@@ -79,7 +78,6 @@ struct SelectionInspector: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.top, .space4)
-            DSCloseButton(style: .inspector, action: onClose)
         }
     }
 
@@ -299,7 +297,7 @@ private enum PreviewFixture {
         folderSizes: [FileItem.ID: Int64] = [:],
         access: FileAccess = access
     ) -> some View {
-        SelectionInspector(store: store(items, folderSizes: folderSizes, access: access)) {}
+        SelectionInspector(store: store(items, folderSizes: folderSizes, access: access))
             .frame(width: InspectorMetrics.width, height: 880)
             .background(Color.regularCard)
     }

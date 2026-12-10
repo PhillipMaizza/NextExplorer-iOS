@@ -7,14 +7,8 @@ private enum Metrics {
 }
 
 struct SearchInspectorPlaceholder: View {
-    let onClose: () -> Void
-
     var body: some View {
         VStack(spacing: .zero) {
-            HStack {
-                Spacer(minLength: .zero)
-                DSCloseButton(style: .inspector, action: onClose)
-            }
             Spacer(minLength: .zero)
             VStack(spacing: .space12) {
                 EmptyGuideTile(icon: IconKit.search, size: Metrics.tileSize)
@@ -32,14 +26,14 @@ struct SearchInspectorPlaceholder: View {
 }
 
 #Preview("Placeholder") {
-    SearchInspectorPlaceholder {}
+    SearchInspectorPlaceholder()
         .frame(width: 320, height: 600)
         .background(Color.regularCard)
         .regularPalette()
 }
 
 #Preview("Placeholder, dark") {
-    SearchInspectorPlaceholder {}
+    SearchInspectorPlaceholder()
         .frame(width: 320, height: 600)
         .background(Color.regularCard)
         .regularPalette()

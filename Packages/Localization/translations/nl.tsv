@@ -1577,7 +1577,6 @@ emptyGuide.listFailedVPN	VPN is verbonden, als de server dat nodig heeft
 emptyGuide.listFailedServer	De server draait op %@
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	Open Offline
-emptyGuide.details	Details
 emptyGuide.listFailedOfflineTitle	Je bent offline
 emptyGuide.listFailedServerBody	Hij is misschien druk of start opnieuw op, dus opnieuw proberen werkt meestal.
 emptyGuide.listFailedNoAccessTitle	Je hebt geen toegang

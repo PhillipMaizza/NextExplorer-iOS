@@ -11,7 +11,6 @@ struct OfflineInspector: View {
     let serverURL: URL
     let onOpen: () -> Void
     let onRemove: () -> Void
-    let onClose: () -> Void
 
     @Dependency(\.offlineFileStore) private var offlineFileStore
     @State private var localFile: URL?
@@ -77,8 +76,7 @@ struct OfflineInspector: View {
                     item: item,
                     subtitle: subtitle,
                     serverURL: serverURL,
-                    localFile: localFile,
-                    onClose: onClose
+                    localFile: localFile
                 )
                 InspectorQuickActions(actions: quickActions, showsMore: showsLocalFileRows) {
                     #if os(macOS)
@@ -143,8 +141,7 @@ struct OfflineInspectorPane: ViewModifier {
                             row: row,
                             serverURL: serverURL,
                             onOpen: { open(row) },
-                            onRemove: { remove(row) },
-                            onClose: close
+                            onRemove: { remove(row) }
                         )
                     }
                 }
@@ -205,7 +202,7 @@ private enum PreviewFixture {
 
     @MainActor
     static func inspector(_ row: OfflineTableRow) -> some View {
-        OfflineInspector(row: row, serverURL: serverURL, onOpen: {}, onRemove: {}, onClose: {})
+        OfflineInspector(row: row, serverURL: serverURL, onOpen: {}, onRemove: {})
             .frame(width: InspectorMetrics.width)
             .background(Color.regularCard)
     }

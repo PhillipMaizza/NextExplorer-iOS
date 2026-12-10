@@ -1470,7 +1470,6 @@ emptyGuide.listFailedVPN	VPN tersambung, jika server memerlukannya
 emptyGuide.listFailedServer	Server berjalan di %@
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	Buka Offline
-emptyGuide.details	Detail
 emptyGuide.listFailedOfflineTitle	Anda sedang offline
 emptyGuide.listFailedServerBody	Server mungkin sedang sibuk atau memulai ulang, jadi mencoba lagi biasanya berhasil.
 emptyGuide.listFailedNoAccessTitle	Anda tidak punya akses

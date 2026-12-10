@@ -1552,7 +1552,6 @@ emptyGuide.listFailedVPN	VPN מחובר, אם השרת דורש זאת
 emptyGuide.listFailedServer	השרת פועל בכתובת %@
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	פתיחת לא מקוון
-emptyGuide.details	פרטים
 emptyGuide.listFailedOfflineTitle	אין חיבור לאינטרנט
 emptyGuide.listFailedServerBody	ייתכן שהוא עמוס או מופעל מחדש, ולכן ניסיון נוסף בדרך כלל מצליח.
 emptyGuide.listFailedNoAccessTitle	אין לך גישה

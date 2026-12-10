@@ -1537,7 +1537,6 @@ emptyGuide.listFailedVPN	VPN 已连接（如服务器需要）
 emptyGuide.listFailedServer	服务器正在 %@ 上运行
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	打开离线
-emptyGuide.details	详细信息
 emptyGuide.listFailedOfflineTitle	你已离线
 emptyGuide.listFailedServerBody	服务器可能正忙或正在重启，重试通常可以解决。
 emptyGuide.listFailedNoAccessTitle	你没有访问权限

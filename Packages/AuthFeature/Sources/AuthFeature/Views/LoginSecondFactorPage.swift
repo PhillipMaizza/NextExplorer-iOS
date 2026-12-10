@@ -231,6 +231,7 @@ struct LoginSecondFactorPage: View {
                     EmptyView()
                 }
                 .textFieldStyle(.plain)
+                .multilineTextAlignment(.center)
                 .type(.body1(.regular))
                 .tint(Color.accent)
                 .autocorrectionDisabled()

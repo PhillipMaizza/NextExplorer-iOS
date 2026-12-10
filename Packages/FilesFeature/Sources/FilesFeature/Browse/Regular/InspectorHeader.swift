@@ -22,7 +22,6 @@ struct InspectorHeader: View {
     var localFile: URL?
     var title: String?
     var rename: InspectorRename?
-    let onClose: () -> Void
 
     private var previewKind: InspectorPreview.Kind? {
         shouldShowThumbnails ? InspectorPreview.Kind(item) : nil
@@ -55,10 +54,6 @@ struct InspectorHeader: View {
                     .frame(height: InspectorMetrics.pictureHeight)
                     .background(Color.regularRow)
                     .clipShape(RoundedRectangle(cornerRadius: Metrics.pictureRadius, style: .continuous))
-                    .overlay(alignment: .topTrailing) {
-                        DSCloseButton(style: .onPicture, action: onClose)
-                            .padding(Metrics.pictureInset)
-                    }
                     .overlay(alignment: .bottomLeading) {
                         if let badge {
                             Text(badge)
@@ -77,7 +72,6 @@ struct InspectorHeader: View {
             HStack(alignment: .top, spacing: .space16) {
                 icon
                 titles
-                DSCloseButton(style: .inspector, action: onClose)
             }
         }
     }
@@ -137,14 +131,14 @@ private enum PreviewFixture {
 }
 
 #Preview("Folder") {
-    InspectorHeader(item: PreviewFixture.folder, subtitle: "Folder", serverURL: PreviewFixture.serverURL) {}
+    InspectorHeader(item: PreviewFixture.folder, subtitle: "Folder", serverURL: PreviewFixture.serverURL)
         .padding(InspectorMetrics.padding)
         .frame(width: InspectorMetrics.width)
         .background(Color.regularCard)
 }
 
 #Preview("File") {
-    InspectorHeader(item: PreviewFixture.file, subtitle: "ZIP · 2.4 MB", serverURL: PreviewFixture.serverURL) {}
+    InspectorHeader(item: PreviewFixture.file, subtitle: "ZIP · 2.4 MB", serverURL: PreviewFixture.serverURL)
         .padding(InspectorMetrics.padding)
         .frame(width: InspectorMetrics.width)
         .background(Color.regularCard)
@@ -156,10 +150,10 @@ private enum PreviewFixture {
         subtitle: "JPG · 2.4 MB",
         serverURL: PreviewFixture.serverURL,
         badge: "4000 × 6000"
-    ) {}
-        .padding(InspectorMetrics.padding)
-        .frame(width: InspectorMetrics.width)
-        .background(Color.regularCard)
+    )
+    .padding(InspectorMetrics.padding)
+    .frame(width: InspectorMetrics.width)
+    .background(Color.regularCard)
 }
 
 #Preview("Renaming") {
@@ -168,8 +162,8 @@ private enum PreviewFixture {
         subtitle: "ZIP · 2.4 MB",
         serverURL: PreviewFixture.serverURL,
         rename: InspectorRename(onCommit: { _ in }, onCancel: {})
-    ) {}
-        .padding(InspectorMetrics.padding)
-        .frame(width: InspectorMetrics.width)
-        .background(Color.regularCard)
+    )
+    .padding(InspectorMetrics.padding)
+    .frame(width: InspectorMetrics.width)
+    .background(Color.regularCard)
 }

@@ -1577,7 +1577,6 @@ emptyGuide.listFailedVPN	VPN ist verbunden, falls der Server eines braucht
 emptyGuide.listFailedServer	Der Server läuft unter %@
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	Offline öffnen
-emptyGuide.details	Details
 emptyGuide.listFailedOfflineTitle	Du bist offline
 emptyGuide.listFailedServerBody	Er ist vielleicht ausgelastet oder startet neu, ein neuer Versuch klappt meist.
 emptyGuide.listFailedNoAccessTitle	Du hast keinen Zugriff

@@ -154,21 +154,33 @@ struct ListingFailedGuide: View {
             .accessibilityElement(children: .combine)
             buttons
                 .padding(.top, .space4)
-            Divider()
-            HStack(alignment: .firstTextBaseline, spacing: .space12) {
-                Text(L10n.EmptyGuide.details)
-                Spacer(minLength: .space12)
-                Text(message)
-                    .multilineTextAlignment(.trailing)
-            }
-            .type(Metrics.detailType, style: .secondary)
-            .accessibilityElement(children: .combine)
+            details
         }
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: Metrics.maxWidth, alignment: .leading)
         .padding(.horizontal, .space32)
         .padding(.vertical, .space24)
         .animation(DSMotion.stateFade, value: network)
+    }
+
+    private static let statusCodePattern = /\s*\((\d{3})\)/
+
+    @ViewBuilder
+    private var details: some View {
+        if let code = message.firstMatch(of: Self.statusCodePattern) {
+            HStack(spacing: .space12) {
+                DSChip(text: String(code.1), tone: .red)
+                Text(message.replacing(Self.statusCodePattern, with: ""))
+                    .type(.body2(.semibold), style: .primaryOnSurface)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding(.horizontal, .space16)
+            .padding(.vertical, .space16)
+            .background(Color.regularRow, in: RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous))
+            .accessibilityElement(children: .combine)
+        } else {
+            DSNote(message, kind: .error)
+        }
     }
 
     private var checkList: some View {

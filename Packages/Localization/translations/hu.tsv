@@ -1508,7 +1508,6 @@ emptyGuide.listFailedVPN	A VPN csatlakoztatva van, ha a szervernek kell
 emptyGuide.listFailedServer	A szerver fut itt: %@
 emptyGuide.listFailedStep	%lld.
 emptyGuide.openOffline	Offline megnyitása
-emptyGuide.details	Részletek
 emptyGuide.listFailedOfflineTitle	Offline vagy
 emptyGuide.listFailedServerBody	Lehet, hogy leterhelt vagy újraindul, ezért egy újabb próba általában sikerül.
 emptyGuide.listFailedNoAccessTitle	Nincs hozzáférésed

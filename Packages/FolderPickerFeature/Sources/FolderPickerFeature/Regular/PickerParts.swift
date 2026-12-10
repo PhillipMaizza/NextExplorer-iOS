@@ -26,12 +26,12 @@ public enum PickerMetrics {
         static let barHeight: CGFloat = .size40
         public static let rowHeight: CGFloat = .size40
     #else
-        static let width: CGFloat = 960
+        static let width: CGFloat = 1080
         public static let bodyHeight: CGFloat? = nil
         public static let sheetWidth: CGFloat? = nil
-        static let portraitHeight: CGFloat = 980
-        static let landscapeHeight: CGFloat = 860
-        static let landscapeWidth: CGFloat = 1100
+        static let portraitHeight: CGFloat = 1100
+        static let landscapeHeight: CGFloat = 960
+        static let landscapeWidth: CGFloat = 1240
         static let minimumHeight: CGFloat = 360
         static let screenMargin: CGFloat = .space40
         static let sidebarWidth: CGFloat = 240
