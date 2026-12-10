@@ -18,7 +18,7 @@ extension FilesClientLiveTests {
             try stub(
                 statusCode: 200,
                 body: fixture.data(),
-                headers: [HTTPHeaderField.contentType: "application/x-ndjson"]
+                headers: [HTTPHeaderField.contentType: TestMIME.ndjson]
             )
             let archive = FileItem(
                 name: "photos.zip",

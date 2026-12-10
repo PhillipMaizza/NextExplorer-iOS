@@ -38,7 +38,7 @@ struct ShareExtensionDependenciesTests {
             requests.withValue { $0.append(request) }
             let url = try #require(request.url)
             let response = try #require(HTTPURLResponse(
-                url: url, statusCode: 200, httpVersion: nil, headerFields: [HTTPHeaderField.etag: "\"v1\""]
+                url: url, statusCode: 200, httpVersion: nil, headerFields: [HTTPHeaderField.etag: TestETag.quotedFirst]
             ))
             return (body, response)
         }

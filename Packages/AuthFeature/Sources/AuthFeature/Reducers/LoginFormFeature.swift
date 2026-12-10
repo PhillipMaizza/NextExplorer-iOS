@@ -88,10 +88,6 @@ public struct LoginFormFeature {
 
     public init() {}
 
-    /// The length of an authenticator app code, which the six boxes and the auto submit follow.
-    static let authenticatorCodeLength = 6
-    static let asciiDigits: Set<Character> = Set("0123456789")
-
     var now: Date {
         logDate()
     }

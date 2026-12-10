@@ -23,7 +23,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
     /// A day: room for big videos on a slow or interrupted link.
     static let resourceTimeout: TimeInterval = .day
     /// A started batch with no live task and a staged one never started are leftovers after this.
-    static let staleAge: TimeInterval = 60 * 60
+    static let staleAge: TimeInterval = .hour
     /// Another process (the extension) may still own a batch this young, so the app leaves it alone.
     static let youngAge: TimeInterval = 5 * 60
     /// The extension touches the manifest while it starts tasks: one touched this recently is young

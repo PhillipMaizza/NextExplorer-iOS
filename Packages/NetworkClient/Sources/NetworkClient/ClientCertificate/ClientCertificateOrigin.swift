@@ -14,7 +14,7 @@ public struct ClientCertificateOrigin: Hashable, Sendable, Codable {
 
     public init?(url: URL) {
         guard let host = url.host(percentEncoded: false), !host.isEmpty else { return nil }
-        let defaultPort = url.scheme?.lowercased() == "http" ? 80 : 443
+        let defaultPort = url.scheme?.lowercased() == "http" ? DefaultPort.http : DefaultPort.https
         self.init(host: host, port: url.port ?? defaultPort)
     }
 

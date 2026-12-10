@@ -89,19 +89,11 @@ public enum KeychainSharing {
     static let sharedGroupSuffix = "\(AppIdentity.bundleIdentifier).shared"
     static let appGroupSuffix = AppIdentity.bundleIdentifier
 
-    static var appIdentifierPrefix: String? {
-        guard
-            let prefix = Bundle.main.object(forInfoDictionaryKey: "AppIdentifierPrefix") as? String,
-            !prefix.isEmpty, !prefix.hasPrefix("$(")
-        else { return nil }
-        return prefix
-    }
-
     public static var sharedAccessGroup: String? {
-        appIdentifierPrefix.map { $0 + sharedGroupSuffix }
+        AppIdentity.appIdentifierPrefix.map { $0 + sharedGroupSuffix }
     }
 
     static var previousAccessGroup: String? {
-        appIdentifierPrefix.map { $0 + appGroupSuffix }
+        AppIdentity.appIdentifierPrefix.map { $0 + appGroupSuffix }
     }
 }

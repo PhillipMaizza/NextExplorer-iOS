@@ -87,20 +87,3 @@ final class Recorded<Value>: @unchecked Sendable {
         lock.withLock { stored.append(value) }
     }
 }
-
-final class LockedBox<Value>: @unchecked Sendable {
-    private let lock = NSLock()
-    private var stored: Value
-
-    init(_ value: Value) {
-        stored = value
-    }
-
-    var value: Value {
-        lock.withLock { stored }
-    }
-
-    func set(_ value: Value) {
-        lock.withLock { stored = value }
-    }
-}

@@ -10,8 +10,6 @@ import ImageIO
 /// (`ThumbnailMisses`); a failed download (offline, refused) is not, so the next appearance asks again.
 struct ThumbnailContentLoader {
     private enum Constants {
-        /// How much of a text file is read; a thumbnail shows a few lines of it.
-        static let textBytes = 4096
         /// A picture of more pixels than this is not decoded for a thumbnail: it could need gigabytes.
         static let maxSourcePixels = 100_000_000
         static let versionQueryName = "v"
@@ -70,7 +68,7 @@ struct ThumbnailContentLoader {
         let bytes: Data
         if let local = await keptCopy() {
             let head = await Task.detached(priority: .utility) {
-                try? FileHandle(forReadingFrom: local).read(upToCount: Constants.textBytes)
+                try? FileHandle(forReadingFrom: local).read(upToCount: TextSnippet.sampleBytes)
             }.value
             guard let head else { return nil }
             bytes = head

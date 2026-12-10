@@ -142,14 +142,8 @@ struct GridCellView: View {
     }
 
     private var isEligibleForThumbnail: Bool {
-        !isDirectory && (supportsThumbnail || shouldReadOwnContent) && shouldShowThumbnails && serverURL != nil &&
-            itemID !=
-            nil
-    }
-
-    /// Audio (cover art) and text (its first lines) have no server thumbnail: the app draws their own.
-    private var shouldReadOwnContent: Bool {
-        kind.map(ThumbnailImage.shouldReadOwnContent) ?? false
+        !isDirectory && ThumbnailImage.canPicture(kind: kind, hasServerThumbnail: supportsThumbnail) &&
+            shouldShowThumbnails && serverURL != nil && itemID != nil
     }
 
     private var isEligibleForDocumentThumbnail: Bool {

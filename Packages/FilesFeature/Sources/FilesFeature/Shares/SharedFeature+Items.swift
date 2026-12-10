@@ -2,7 +2,6 @@ import CoreModels
 import Foundation
 
 private enum Constants {
-    static let secondsPerDay: TimeInterval = 86_400
     /// A link expiring within this many days shows its countdown on the row.
     static let expiryWarningDays = 7
     /// Below this many entries besides All the people row would filter nothing useful.
@@ -104,7 +103,7 @@ public extension SharedFeature {
     /// Every instant a share's row text changes: the expiry itself and each whole day before
     /// it inside the warning window.
     static func expiryBoundaries(of expiresAt: Date) -> [Date] {
-        (0 ... Constants.expiryWarningDays).map { expiresAt.addingTimeInterval(-Double($0) * Constants.secondsPerDay) }
+        (0 ... Constants.expiryWarningDays).map { expiresAt.addingTimeInterval(-Double($0) * TimeInterval.day) }
     }
 }
 
@@ -128,7 +127,7 @@ public extension SharedFeature.State {
         if expiresAt <= now {
             return .expired
         }
-        let days = Int((expiresAt.timeIntervalSince(now) / Constants.secondsPerDay).rounded(.up))
+        let days = Int((expiresAt.timeIntervalSince(now) / .day).rounded(.up))
         return days <= Constants.expiryWarningDays ? .daysLeft(days) : nil
     }
 

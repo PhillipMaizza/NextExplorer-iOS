@@ -4,8 +4,8 @@ import Testing
 import TestUtils
 
 struct APITokenDatesTests {
-    private let utc = TimeZone(identifier: "UTC") ?? .gmt
-    private let english = Locale(identifier: "en_US")
+    private let utc = MockDate.utc
+    private let english = MockDate.english
 
     @Test(arguments: ["2026-11-10T07:00:00.000Z", "2026-11-10T07:00:00Z"])
     func aServerTimestampWithOrWithoutFractionalSecondsIsFormatted(timestamp: String) {

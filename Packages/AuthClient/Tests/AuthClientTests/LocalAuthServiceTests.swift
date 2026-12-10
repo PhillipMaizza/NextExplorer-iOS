@@ -1,5 +1,6 @@
 @testable import AuthClient
 import CoreModels
+import Dependencies
 import Foundation
 import NetworkClient
 import Testing
@@ -26,9 +27,9 @@ struct LocalAuthServiceTests {
 
     @Test("the exchange posts the one time code and the verifier to the exchange route and returns the user")
     func exchangeSendsCodeAndVerifier() async throws {
-        let captured = LockedBox<URLRequest?>(nil)
+        let captured = LockIsolated<URLRequest?>(nil)
         let service = makeService { request in
-            captured.set(request)
+            captured.setValue(request)
             return try answer(request, status: 200, body: AuthClientFixture.sessionUserAdmin.data())
         }
 
@@ -41,7 +42,7 @@ struct LocalAuthServiceTests {
         #expect(signedIn.user.username == TestAccount.username)
         let request = try #require(captured.value)
         #expect(request.url?.absoluteString == "\(TestHost.serverURLString)/api/auth/oidc/exchange")
-        #expect(request.httpMethod == "POST")
+        #expect(request.httpMethod == HTTPMethod.post.rawValue)
         #expect(request.value(forHTTPHeaderField: "Content-Type") == "application/json")
         #expect(request.value(forHTTPHeaderField: "Accept") == "application/json")
         let body = try #require(request.httpBody)

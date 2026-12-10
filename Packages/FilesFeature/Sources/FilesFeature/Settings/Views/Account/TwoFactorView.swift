@@ -106,7 +106,7 @@ struct TwoFactorView: View {
             DSCodeBoxes(
                 code: $store.code.sending(\.codeChanged),
                 isFocused: $isCodeFocused,
-                length: TwoFactorFeature.State.codeLength,
+                length: CredentialRules.authenticatorCodeLength,
                 isInvalid: store.errorMessage != nil,
                 accessibilityLabel: L10n.TwoFactor.codeAccessibilityLabel,
                 accessibilityIdentifier: AccessibilityIdentifiers.Settings.twoFactorCodeField
@@ -115,7 +115,7 @@ struct TwoFactorView: View {
             DSButton(L10n.TwoFactor.confirmButton, style: .primary, isLoading: store.isWorking) {
                 store.send(.confirmTapped)
             }
-            .disabled(store.code.count != TwoFactorFeature.State.codeLength)
+            .disabled(store.code.count != CredentialRules.authenticatorCodeLength)
             .formActionAlignment()
             DSButton(L10n.Common.cancel, style: .tertiary) {
                 store.send(.cancelSetupTapped)

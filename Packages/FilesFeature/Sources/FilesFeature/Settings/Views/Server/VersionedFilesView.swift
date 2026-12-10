@@ -206,7 +206,7 @@ struct VersionedFilesView: View {
     // MARK: Words
 
     private func versionTitle(_ version: FileVersion) -> String {
-        "\(version.modifiedAt.formatted(date: .abbreviated, time: .shortened)) · \(TrashSettingsView.bytes(Int(version.size)))"
+        "\(version.modifiedAt.formatted(date: .abbreviated, time: .shortened))\(InspectorMetrics.separator)\(TrashSettingsView.bytes(Int(version.size)))"
     }
 }
 

@@ -46,12 +46,10 @@ struct LocalAuthService: Sendable {
         }
     }
 
-    private static let defaultHTTPSPort = 443
-
     /// The port to keep when the server answered from https: the one it answered on, or `nil` for
     /// the default, so a redirect from `http://host:8080` to `https://host` does not keep `:8080`.
     static func answeredPort(_ answered: URL?) -> Int? {
-        guard let port = answered?.port, port != defaultHTTPSPort else { return nil }
+        guard let port = answered?.port, port != DefaultPort.https else { return nil }
         return port
     }
 

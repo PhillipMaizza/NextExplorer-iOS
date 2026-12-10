@@ -21,7 +21,6 @@
         static let scrimDarkOpacity: Double = 0.55
         static let scrimLightOpacity: Double = 0.28
         static let zoomScale: CGFloat = 0.94
-        static let separator = " \u{00B7} "
 
         static func scrimOpacity(for colorScheme: ColorScheme) -> Double {
             colorScheme == .dark ? scrimDarkOpacity : scrimLightOpacity
@@ -132,7 +131,7 @@
 
         private var footer: some View {
             HStack(spacing: .space16) {
-                Text([position, folderSummary].compactMap(\.self).joined(separator: " · "))
+                Text([position, folderSummary].compactMap(\.self).joined(separator: InspectorMetrics.separator))
                     .type(.caption(.regular), style: .secondary)
                     .monospacedDigit()
                 Spacer(minLength: .zero)

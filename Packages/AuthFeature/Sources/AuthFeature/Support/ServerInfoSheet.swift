@@ -13,7 +13,6 @@ struct ServerInfoSheet: View {
     #endif
 
     private enum Constants {
-        static let maxHeightFraction: CGFloat = 0.9
         static let peek: CGFloat = .space32
         static let macWidth: CGFloat = 600
         static let setupGuide = URL(string: "https://explorer.nxz.ai/quick-launch/overview.html")
@@ -119,7 +118,7 @@ struct ServerInfoSheet: View {
 
     #if os(iOS)
         private var iosBody: some View {
-            DSDynamicHeightSheet(maxHeightFraction: Constants.maxHeightFraction, dragIndicator: .hidden) {
+            DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction, dragIndicator: .hidden) {
                 VStack(alignment: .leading, spacing: .space16) {
                     VStack(alignment: .leading, spacing: .space16) {
                         HStack(alignment: .top) {

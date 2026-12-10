@@ -1,51 +1,54 @@
 import Foundation
 
-/// Local copy of `NetworkClientTests`' stub: test targets can't import another target's
-/// test only sources, so this intentionally mirrors `NetworkClient/Tests/.../StubURLProtocol.swift`.
-///
-/// Safe only because `FilesClientLiveTests` (the only suite that touches these statics) is
-/// declared `@Suite(.serialized)`: tests never run concurrently against this shared state.
-final class StubURLProtocol: URLProtocol {
-    struct Stub {
+/// Safe only because every suite that sets these statics is declared `@Suite(.serialized)`: tests never run
+/// concurrently against this shared state.
+public final class StubURLProtocol: URLProtocol {
+    public struct Stub {
         let statusCode: Int
         let headers: [String: String]
         let body: Data
+
+        public init(statusCode: Int, headers: [String: String], body: Data) {
+            self.statusCode = statusCode
+            self.headers = headers
+            self.body = body
+        }
     }
 
-    nonisolated(unsafe) static var stub: Stub?
+    public nonisolated(unsafe) static var stub: Stub?
     /// Per URL path answers that win over `stub`, for flows that make more than one request.
-    nonisolated(unsafe) static var pathStubs: [String: Stub] = [:]
+    public nonisolated(unsafe) static var pathStubs: [String: Stub] = [:]
     /// Per `"METHOD /path"` answers that win over `pathStubs`, for flows that read and write one URL.
-    nonisolated(unsafe) static var methodStubs: [String: Stub] = [:]
+    public nonisolated(unsafe) static var methodStubs: [String: Stub] = [:]
     /// Per `"METHOD /path"` answers handed out one per request, in order, before `methodStubs` takes over.
-    nonisolated(unsafe) static var methodSequences: [String: [Stub]] = [:]
+    public nonisolated(unsafe) static var methodSequences: [String: [Stub]] = [:]
     /// `"METHOD /path"` keys whose requests are recorded and then left unanswered until cancelled.
-    nonisolated(unsafe) static var heldMethodKeys: Set<String> = []
+    public nonisolated(unsafe) static var heldMethodKeys: Set<String> = []
     /// Every intercepted request in order, for tests asserting on a multi request flow.
     /// Guarded by a lock: URLSession appends from its own thread while tests poll for requests.
     private nonisolated(unsafe) static var recordedRequests: [URLRequest] = []
     private static let requestsLock = NSLock()
-    static var requests: [URLRequest] {
+    public static var requests: [URLRequest] {
         get { requestsLock.withLock { recordedRequests } }
         set { requestsLock.withLock { recordedRequests = newValue } }
     }
 
-    nonisolated(unsafe) static var failure: URLError?
+    public nonisolated(unsafe) static var failure: URLError?
     /// Runs as each request arrives, for tests that change app state while a transfer is in flight.
-    nonisolated(unsafe) static var onRequest: (@Sendable () -> Void)?
+    public nonisolated(unsafe) static var onRequest: (@Sendable () -> Void)?
     /// Last intercepted request, for tests asserting on URL/method/body construction.
-    nonisolated(unsafe) static var capturedRequest: URLRequest?
-    nonisolated(unsafe) static var capturedRequestBody: Data?
+    public nonisolated(unsafe) static var capturedRequest: URLRequest?
+    public nonisolated(unsafe) static var capturedRequestBody: Data?
 
-    override class func canInit(with _: URLRequest) -> Bool {
+    override public class func canInit(with _: URLRequest) -> Bool {
         true
     }
 
-    override class func canonicalRequest(for request: URLRequest) -> URLRequest {
+    override public class func canonicalRequest(for request: URLRequest) -> URLRequest {
         request
     }
 
-    override func startLoading() {
+    override public func startLoading() {
         Self.capturedRequest = request
         Self.requestsLock.withLock { Self.recordedRequests.append(request) }
         Self.capturedRequestBody = request.httpBody ?? request.httpBodyStream.map(Self.readBody)
@@ -76,7 +79,7 @@ final class StubURLProtocol: URLProtocol {
         client?.urlProtocolDidFinishLoading(self)
     }
 
-    override func stopLoading() {}
+    override public func stopLoading() {}
 
     private static func readBody(_ stream: InputStream) -> Data {
         stream.open()

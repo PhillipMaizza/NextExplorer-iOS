@@ -1,3 +1,4 @@
+import Dependencies
 import Foundation
 @testable import NetworkClient
 import Testing
@@ -8,7 +9,7 @@ struct NetworkClientLiveTests {
     init() {
         StubURLProtocol.stub = nil
         StubURLProtocol.failure = nil
-        StubURLProtocol.lastRequest = nil
+        StubURLProtocol.capturedRequest = nil
     }
 
     @Test("returns the response body and HTTPURLResponse on success")
@@ -120,7 +121,7 @@ struct NetworkClientLiveTests {
         )
         let client = NetworkClient.live(protocolClasses: [StubURLProtocol.self])
 
-        let reports = LockIsolatedBox<[TransferProgress]>([])
+        let reports = LockIsolated<[TransferProgress]>([])
         let request = URLRequest(url: URL(string: "\(TestHost.exampleURLString)/api/download")!)
         let (fileURL, response) = try await client.downloadWithProgress(request) { progress in
             reports.withValue { $0.append(progress) }

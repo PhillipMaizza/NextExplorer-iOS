@@ -12,7 +12,6 @@
         static let stackOverlap: CGFloat = -.space12
         static let stackedAccounts = 2
         static let rowMinHeight: CGFloat = .size56
-        static let sheetMaxHeightFraction: CGFloat = 0.9
     }
 
     struct LockPhoneView<Unlock: View, SignOut: View>: View {
@@ -136,7 +135,7 @@
         let store: StoreOf<LockFeature>
 
         var body: some View {
-            DSDynamicHeightSheet(maxHeightFraction: Constants.sheetMaxHeightFraction, dragIndicator: .hidden) {
+            DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction, dragIndicator: .hidden) {
                 VStack(alignment: .leading, spacing: .space16) {
                     DSSheetHeader(
                         icon: IconKit.person,

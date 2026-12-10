@@ -57,7 +57,6 @@ struct LoginDiagnosticsSheet: View {
     }
 
     private enum Constants {
-        static let maxHeightFraction: CGFloat = 0.9
         static let macWidth: CGFloat = 440
     }
 
@@ -159,7 +158,7 @@ struct LoginDiagnosticsSheet: View {
 
     #if os(iOS)
         private var iosBody: some View {
-            DSDynamicHeightSheet(maxHeightFraction: Constants.maxHeightFraction) {
+            DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
                 VStack(alignment: .leading, spacing: .space24) {
                     DSSheetHeader(
                         icon: IconKit.document,

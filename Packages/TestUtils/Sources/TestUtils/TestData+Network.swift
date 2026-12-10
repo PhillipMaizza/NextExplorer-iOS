@@ -7,6 +7,7 @@ public enum TestHost {
     public static let exampleURLString = SampleServer.exampleURL.absoluteString
     public static let serverURLString = "https://\(server)"
     public static let serverWithPort = "\(server):8443"
+    public static let serverWithPortURLString = "https://\(serverWithPort)"
     public static let firstServer = "a.example.com"
     public static let firstServerURLString = "https://a.example.com"
     public static let secondServer = "b.example.com"
@@ -36,6 +37,7 @@ public enum TestHTTP {
 }
 
 public enum TestETag {
+    public static let quotedFirst = "\"\(first)\""
     public static let first = "v1"
     public static let second = "v2"
 }
@@ -50,4 +52,13 @@ public enum TestFailure {
     public static let offline = "offline"
     public static let serverDown = "Server is down."
     public static let badResponse = "unexpected body"
+}
+
+public enum TestMIME {
+    public static let ndjson = "application/x-ndjson"
+    public static let ndjsonUTF8 = "\(ndjson); charset=utf-8"
+}
+
+public enum TestActivity {
+    public static let fileDelete = "file.delete"
 }

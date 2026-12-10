@@ -89,7 +89,7 @@ public struct DownloadSaveRequest: Equatable, Sendable {
             let fileManager = FileManager.default
             let staging = fileManager.temporaryDirectory
                 .appendingPathComponent(
-                    "\(NetworkClient.downloadTemporaryFilePrefix)\(UUID().uuidString)",
+                    NetworkClient.temporaryDownloadName(),
                     isDirectory: true
                 )
             defer { try? fileManager.removeItem(at: staging) }

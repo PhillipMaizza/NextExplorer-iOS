@@ -2,6 +2,7 @@
 import AuthClient
 import ComposableArchitecture
 import CoreModels
+import Dependencies
 import FilesClient
 import FilesFeature
 import Foundation

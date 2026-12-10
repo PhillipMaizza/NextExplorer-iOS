@@ -14,11 +14,7 @@ extension FilesClientLiveTests {
         @Test
         func savingAnUnchangedFileRevalidatesWithTheOpenETagThenWrites() async throws {
             resetStubs()
-            StubURLProtocol.methodStubs[FilesClientTestValue.postEditor] = try editorStub(
-                statusCode: 200,
-                etag: #"W/"v1""#,
-                fixture: .editorContentHi
-            )
+            try stubEditorOpen()
             StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(statusCode: 304)
             StubURLProtocol.methodStubs[FilesClientTestValue.putEditor] = try editorStub(
                 statusCode: 200,
@@ -44,11 +40,7 @@ extension FilesClientLiveTests {
         @Test
         func savingAFileChangedOnTheServerThrowsOnceThenOverwrites() async throws {
             resetStubs()
-            StubURLProtocol.methodStubs[FilesClientTestValue.postEditor] = try editorStub(
-                statusCode: 200,
-                etag: #"W/"v1""#,
-                fixture: .editorContentHi
-            )
+            try stubEditorOpen()
             StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(
                 statusCode: 200,
                 etag: #"W/"other""#,
@@ -74,11 +66,7 @@ extension FilesClientLiveTests {
         @Test
         func aFileDeletedOrRenamedOnTheServerIsAConflictThenOverwrites() async throws {
             resetStubs()
-            StubURLProtocol.methodStubs[FilesClientTestValue.postEditor] = try editorStub(
-                statusCode: 200,
-                etag: #"W/"v1""#,
-                fixture: .editorContentHi
-            )
+            try stubEditorOpen()
             StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(statusCode: 404)
             StubURLProtocol.methodStubs[FilesClientTestValue.putEditor] = try editorStub(
                 statusCode: 200,
@@ -100,11 +88,7 @@ extension FilesClientLiveTests {
         @Test(arguments: [400, 413, 415, 422])
         func aClientErrorOnTheHeadPreflightIsInconclusiveSoItPromptsInsteadOfOverwriting(status: Int) async throws {
             resetStubs()
-            StubURLProtocol.methodStubs[FilesClientTestValue.postEditor] = try editorStub(
-                statusCode: 200,
-                etag: #"W/"v1""#,
-                fixture: .editorContentHi
-            )
+            try stubEditorOpen()
             StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(statusCode: status)
             StubURLProtocol.methodStubs[FilesClientTestValue.putEditor] = try editorStub(
                 statusCode: 200,
@@ -123,11 +107,7 @@ extension FilesClientLiveTests {
         @Test
         func aSessionExpiredOnTheHeadPreflightSurfacesAsSessionExpiredNotAConflict() async throws {
             resetStubs()
-            StubURLProtocol.methodStubs[FilesClientTestValue.postEditor] = try editorStub(
-                statusCode: 200,
-                etag: #"W/"v1""#,
-                fixture: .editorContentHi
-            )
+            try stubEditorOpen()
             StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(statusCode: 401)
             let client = makeClient()
             _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
@@ -158,11 +138,7 @@ extension FilesClientLiveTests {
         func theConflictCheckPercentEncodesPlusAmpersandHashPercentAndSpace() async throws {
             resetStubs()
             let path = "Docs/a+b & c#d%e.txt"
-            StubURLProtocol.methodStubs[FilesClientTestValue.postEditor] = try editorStub(
-                statusCode: 200,
-                etag: #"W/"v1""#,
-                fixture: .editorContentHi
-            )
+            try stubEditorOpen()
             StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(statusCode: 304)
             StubURLProtocol.methodStubs[FilesClientTestValue.putEditor] = try editorStub(
                 statusCode: 200,
@@ -181,11 +157,7 @@ extension FilesClientLiveTests {
         @Test
         func aSaveWithoutAnETagInTheAnswerLeavesTheNextSaveUnchecked() async throws {
             resetStubs()
-            StubURLProtocol.methodStubs[FilesClientTestValue.postEditor] = try editorStub(
-                statusCode: 200,
-                etag: #"W/"v1""#,
-                fixture: .editorContentHi
-            )
+            try stubEditorOpen()
             StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(statusCode: 304)
             StubURLProtocol.methodStubs[FilesClientTestValue.putEditor] = try editorStub(
                 statusCode: 200,
@@ -233,12 +205,16 @@ extension FilesClientLiveTests {
             resetStubs()
         }
 
-        private func stubRenameMoveDeleteRoutes() throws {
+        private func stubEditorOpen() throws {
             StubURLProtocol.methodStubs[FilesClientTestValue.postEditor] = try editorStub(
                 statusCode: 200,
                 etag: #"W/"v1""#,
                 fixture: .editorContentHi
             )
+        }
+
+        private func stubRenameMoveDeleteRoutes() throws {
+            try stubEditorOpen()
             StubURLProtocol.methodStubs["POST /api/files/rename"] = try editorStub(
                 statusCode: 200,
                 fixture: .itemMutationRenameMTxt
@@ -269,11 +245,7 @@ extension FilesClientLiveTests {
                 textEditorETags: store,
                 activeScope: { scopeBox.value }
             )
-            StubURLProtocol.methodStubs[FilesClientTestValue.postEditor] = try editorStub(
-                statusCode: 200,
-                etag: #"W/"v1""#,
-                fixture: .editorContentHi
-            )
+            try stubEditorOpen()
             _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
 
             let keyA = TextEditorETagStore.key(scope: "scope-a", serverURL: serverURL, path: TestPath.docsNote)

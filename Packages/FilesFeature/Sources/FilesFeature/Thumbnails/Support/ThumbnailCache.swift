@@ -68,7 +68,7 @@ extension ThumbnailCache: DependencyKey {
     private static let resolutionRecordSeparator = "\u{0}"
     /// How long "this file has no thumbnail" is believed. Older releases wrote that verdict for a
     /// thumbnail the server had only not made yet, so it is checked again after this.
-    static let emptyRecordLifetime: TimeInterval = 3600
+    static let emptyRecordLifetime: TimeInterval = .hour
 
     public static var liveValue: ThumbnailCache {
         @Dependency(\.networkClient) var networkClient

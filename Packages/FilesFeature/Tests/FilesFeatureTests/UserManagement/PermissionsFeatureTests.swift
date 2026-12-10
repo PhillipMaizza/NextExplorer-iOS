@@ -93,11 +93,11 @@ struct PermissionsFeatureTests {
             $0.phase = .loaded
             $0.permissions = perms
             $0.grid = [.owner: [.read, .write, .execute], .group: [.read, .execute], .others: [.read, .execute]]
-            $0.numericDraft = "755"
+            $0.numericDraft = TestMode.standardDirectory
             $0.ownerDraft = TestAccount.username
             $0.groupDraft = TestUser.staff
         }
-        #expect(store.state.octalString == "755")
+        #expect(store.state.octalString == TestMode.standardDirectory)
         #expect(!store.state.isModeDirty)
         #expect(!store.state.isOwnershipDirty)
     }
@@ -129,9 +129,9 @@ struct PermissionsFeatureTests {
 
         await store.send(.toggle(.group, .execute)) {
             $0.grid[.group] = [.read, .execute]
-            $0.numericDraft = "755"
+            $0.numericDraft = TestMode.standardDirectory
         }
-        #expect(store.state.octalString == "755")
+        #expect(store.state.octalString == TestMode.standardDirectory)
         #expect(!store.state.isModeDirty)
     }
 
@@ -154,7 +154,7 @@ struct PermissionsFeatureTests {
 
         await store.send(.numericChanged("798")) { $0.numericDraft = "798" }
         await store.send(.numericChanged("7555")) { $0.numericDraft = "7555" }
-        #expect(store.state.octalString == "755")
+        #expect(store.state.octalString == TestMode.standardDirectory)
     }
 
     @Test

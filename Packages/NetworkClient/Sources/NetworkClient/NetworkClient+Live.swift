@@ -21,6 +21,10 @@ public extension NetworkClient {
 
     static let downloadTemporaryFilePrefix = "download-"
 
+    static func temporaryDownloadName() -> String {
+        "\(downloadTemporaryFilePrefix)\(UUID().uuidString)"
+    }
+
     /// The first few kilobytes of a downloaded body, enough to recognize a proxy's error page.
     internal static func prefix(of fileURL: URL) -> Data {
         guard let handle = try? FileHandle(forReadingFrom: fileURL) else { return Data() }

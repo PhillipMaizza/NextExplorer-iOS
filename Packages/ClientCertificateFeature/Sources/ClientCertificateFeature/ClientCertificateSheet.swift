@@ -11,7 +11,6 @@ private enum Metrics {
     static let verticalPadding: CGFloat = .space24
     static let footerSpacing: CGFloat = .space12
     static let passwordPlaceholder = "••••••"
-    static let maxHeightFraction: CGFloat = 0.9
 }
 
 /// Installs, replaces or removes the client certificate for one server. A native form sheet on
@@ -68,7 +67,7 @@ public struct ClientCertificateSheet: View {
     }
 
     private var phoneBody: some View {
-        DSDynamicHeightSheet(maxHeightFraction: Metrics.maxHeightFraction, dragIndicator: .hidden) {
+        DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction, dragIndicator: .hidden) {
             phoneForm
         } footer: {
             DSSheetFooter {

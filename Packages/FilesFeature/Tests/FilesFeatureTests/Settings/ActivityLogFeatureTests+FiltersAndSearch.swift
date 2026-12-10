@@ -33,13 +33,13 @@ extension ActivityLogFeatureTests {
         var state = loadedState()
         state.events = [event(TestValue.outdated)]
         state.nextBefore = TestValue.stale
-        let fresh = ActivityEvent(id: "new", at: TestValue.timestampNov11, action: "file.delete")
+        let fresh = ActivityEvent(id: "new", at: TestValue.timestampNov11, action: TestActivity.fileDelete)
         let page = ActivityPage(events: [fresh], isEnabled: true)
         let store = makeStore(state, page: { _, _ in page })
 
-        await store.send(.actionFilterChanged("file.delete")) {
-            $0.filter.action = "file.delete"
-            $0.submittedFilter.action = "file.delete"
+        await store.send(.actionFilterChanged(TestActivity.fileDelete)) {
+            $0.filter.action = TestActivity.fileDelete
+            $0.submittedFilter.action = TestActivity.fileDelete
             $0.nextBefore = nil
         }
         await store.receive(.pageResponse(.success(page), isMore: false)) {
@@ -53,15 +53,15 @@ extension ActivityLogFeatureTests {
         await store.receive(.pageResponse(.success(page), isMore: false))
 
         #expect(pageCalls.value == [
-            PageCall(filter: ActivityFilter(action: "file.delete"), before: nil),
-            PageCall(filter: ActivityFilter(action: "file.delete", outcome: .refused), before: nil),
+            PageCall(filter: ActivityFilter(action: TestActivity.fileDelete), before: nil),
+            PageCall(filter: ActivityFilter(action: TestActivity.fileDelete, outcome: .refused), before: nil),
         ])
     }
 
     @Test
     func choosingAnyActionDropsTheActionFilter() async {
         var state = loadedState()
-        state.filter = ActivityFilter(action: "file.delete", outcome: .ok)
+        state.filter = ActivityFilter(action: TestActivity.fileDelete, outcome: .ok)
         state.submittedFilter = state.filter
         let page = ActivityPage(isEnabled: true)
         let store = makeStore(state, page: { _, _ in page })

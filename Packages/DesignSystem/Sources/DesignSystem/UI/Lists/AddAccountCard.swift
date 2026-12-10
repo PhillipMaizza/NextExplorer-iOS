@@ -3,7 +3,6 @@ import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let maxHeightFraction: CGFloat = 0.9
     static let rowHeight: CGFloat = 60
 }
 
@@ -39,7 +38,7 @@ public extension View {
                 phase.wrappedValue = .hidden
             }
         ) {
-            DSDynamicHeightSheet(maxHeightFraction: Metrics.maxHeightFraction, dragIndicator: .hidden) {
+            DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction, dragIndicator: .hidden) {
                 VStack(spacing: .space16) {
                     DSSheetHeader(
                         icon: IconKit.plus,

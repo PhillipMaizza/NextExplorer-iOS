@@ -33,7 +33,7 @@ extension EnvironmentValues {
         private var facts: String {
             [item.previewTypeText, item.size > .zero ? FileSizeFormat.string(item.size) : nil]
                 .compactMap(\.self)
-                .joined(separator: " · ")
+                .joined(separator: InspectorMetrics.separator)
         }
 
         private var hasThumbnail: Bool {

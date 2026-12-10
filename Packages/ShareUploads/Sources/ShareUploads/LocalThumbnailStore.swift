@@ -52,14 +52,14 @@ extension LocalThumbnailStore {
         static let jpegQuality: CGFloat = 0.8
         static let maxEntries = 500
         static let maxTotalBytes: Int64 = .init(32 * ByteSize.mebibyte)
-        static let maxEntryBytes = 512 * 1024
+        static let maxEntryBytes = 512 * ByteSize.kibibyte
         /// Larger originals are not seeded: decoding them would cost the share extension time and
         /// memory it does not have.
         static let maxSourceBytes: Int64 = .init(64 * ByteSize.mebibyte)
         static let maxAge: TimeInterval = 7 * TimeInterval.day
         /// The phone's and the server's clocks can disagree: a file modified up to this long
         /// before the upload started still counts as the uploaded one.
-        static let clockTolerance: TimeInterval = 60 * 60
+        static let clockTolerance: TimeInterval = .hour
     }
 
     struct Entry: Codable, Equatable {

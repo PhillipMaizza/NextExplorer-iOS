@@ -82,23 +82,7 @@
                     playback = .playing
                 }
             case .text:
-                GalleryFetchedPage(
-                    isNear: true,
-                    failureMessage: L10n.TextPreview.loadFailed,
-                    fetch: { [filesClient, serverURL, path = item.id] in
-                        try await filesClient.fetchTextContent(serverURL, path)
-                    },
-                    content: { text in
-                        TextDocumentBody(
-                            item: item,
-                            serverURL: serverURL,
-                            kind: item.kind,
-                            content: text,
-                            text: .constant(text)
-                        )
-                        .padding(.space16)
-                    }
-                )
+                RemoteTextPreview(item: item, serverURL: serverURL, inset: .space16)
             case .document:
                 GalleryFetchedPage(
                     isNear: true,

@@ -57,14 +57,16 @@ struct OfflineWalkTests: OfflineDownloadsTestSupport {
         let viewOnly = FileAccess(
             canRead: true, canWrite: false, canUpload: false, canDelete: false, canShare: false, canDownload: false
         )
-        let result = try await walk(access: { $0 == "A/B" ? viewOnly : BrowseTestSupport.readOnlyAccess }) { path in
-            path == "A"
-                ? [file(TestFile.aText, path: "A"), folder("B", path: "A")]
-                : [file(TestFile.bText, path: "A/B")]
-        }
+        let result =
+            try await walk(access: { $0 == TestPath.nestedLetters ? viewOnly : BrowseTestSupport.readOnlyAccess
+            }) { path in
+                path == "A"
+                    ? [file(TestFile.aText, path: "A"), folder("B", path: "A")]
+                    : [file(TestFile.bText, path: TestPath.nestedLetters)]
+            }
 
         #expect(result.files.map(\.id) == ["A/\(TestFile.aText)"])
-        #expect(result.forbiddenFolders == ["A/B"])
+        #expect(result.forbiddenFolders == [TestPath.nestedLetters])
     }
 
     @Test("A folder reached twice is listed once")
@@ -75,13 +77,17 @@ struct OfflineWalkTests: OfflineDownloadsTestSupport {
             return path == "A" ? [folder("B", path: "A"), folder("B", path: "A")] : []
         }
 
-        #expect(listed.value.sorted() == ["A", "A/B"])
+        #expect(listed.value.sorted() == ["A", TestPath.nestedLetters])
         #expect(result.files.isEmpty)
     }
 
     @Test("What was taken off inside the folder is left out, with everything below it, and never listed")
     func whatWasTakenOffIsLeftOut() async throws {
-        let roots = [OfflinePinnedRoot(path: "A", isDirectory: true, excludedPaths: ["A/B", "A/\(TestFile.bText)"])]
+        let roots = [OfflinePinnedRoot(
+            path: "A",
+            isDirectory: true,
+            excludedPaths: [TestPath.nestedLetters, "A/\(TestFile.bText)"]
+        )]
         let listed = LockIsolated<[String]>([])
         let result = try await walk(keeps: { roots.keeps($0) }) { path in
             listed.withValue { $0.append(path) }

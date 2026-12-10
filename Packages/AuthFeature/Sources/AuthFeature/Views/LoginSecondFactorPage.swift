@@ -191,7 +191,7 @@ struct LoginSecondFactorPage: View {
             DSCodeBoxes(
                 code: codeBinding,
                 isFocused: $isCodeFocused,
-                length: LoginFormFeature.authenticatorCodeLength,
+                length: CredentialRules.authenticatorCodeLength,
                 isInvalid: store.errorMessage != nil,
                 accessibilityLabel: L10n.Login.codeField,
                 accessibilityIdentifier: AccessibilityIdentifiers.Login.codeField,

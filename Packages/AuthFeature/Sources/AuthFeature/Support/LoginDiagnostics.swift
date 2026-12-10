@@ -93,7 +93,7 @@ struct LoginDiagnostics: Equatable, Sendable {
 
     static func describe(code raw: String) -> String {
         let trimmed = raw.trimmed
-        let isSixDigits = trimmed.count == LoginFormFeature.authenticatorCodeLength && trimmed.allSatisfy(\.isNumber)
+        let isSixDigits = trimmed.count == CredentialRules.authenticatorCodeLength && trimmed.allSatisfy(\.isNumber)
         return isSixDigits ? "6 digits" : "other, \(trimmed.count) characters"
     }
 

@@ -88,7 +88,9 @@ extension FilesService {
     private enum EditorPreflight {
         static let notModifiedStatus = 304
         /// Answers the shared validation turns into their own errors instead of a conflict prompt.
-        static let reportedStatuses: Set<Int> = [401, 403, 429]
+        static let reportedStatuses = Set(
+            [HTTPStatus.unauthorized, .forbidden, .tooManyRequests].map(\.rawValue)
+        )
     }
 
     private func fetchTextContentFromServer(serverURL: URL, path: String) async throws -> String {

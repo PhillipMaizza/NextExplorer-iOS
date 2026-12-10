@@ -20,7 +20,7 @@ struct DownloadAccountScopeTests {
         ),
         Case(serverURL: TestHost.serverURLString, userID: TestUser.alice, expected: "ca3a7aa61f638c98c6cf60832296a577"),
         Case(
-            serverURL: "https://\(TestHost.serverWithPort)",
+            serverURL: TestHost.serverWithPortURLString,
             userID: TestAccount.username,
             expected: "9327c2349c43308461afad3979a060f9"
         ),

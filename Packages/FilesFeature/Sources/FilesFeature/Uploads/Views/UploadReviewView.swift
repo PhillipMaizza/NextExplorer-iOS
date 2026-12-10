@@ -17,9 +17,6 @@ private enum Constants {
     static let verticalPadding: CGFloat = .space24
     static let enabledOpacity: Double = 1
     static let disabledOpacity: Double = .opacityDim
-    /// The sheet fits its content but never exceeds this fraction of the screen: past that
-    /// the file list scrolls and `.large` is a drag away.
-    static let maxHeightFraction: CGFloat = 0.9
 }
 
 struct UploadReviewView: View {
@@ -190,7 +187,9 @@ struct UploadReviewView: View {
             if isRegularLayout {
                 regularSheet
             } else {
-                DSDynamicHeightSheet(maxHeightFraction: Constants.maxHeightFraction) {
+                // The sheet fits its content but never exceeds this fraction of the screen: past that
+                // the file list scrolls and `.large` is a drag away.
+                DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
                     content
                 } footer: {
                     footer

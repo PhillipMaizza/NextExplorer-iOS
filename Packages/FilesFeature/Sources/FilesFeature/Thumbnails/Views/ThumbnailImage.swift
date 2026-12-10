@@ -84,6 +84,10 @@ struct ThumbnailImage: View {
         FileItem.isAudioKind(kind) || TextSnippet.isTextKind(kind)
     }
 
+    nonisolated static func canPicture(kind: String?, hasServerThumbnail: Bool) -> Bool {
+        hasServerThumbnail || kind.map(shouldReadOwnContent) == true
+    }
+
     var body: some View {
         Group {
             if let snippet = thumb.snippet, isGridWell {

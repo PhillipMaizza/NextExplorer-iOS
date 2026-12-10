@@ -198,20 +198,20 @@ struct DirectoryCacheStoreTests {
         defer { cleanUp(root) }
         store.write(
             serverURL: serverURL, path: TestPath.docsLowercase,
-            result: result(path: TestPath.docsLowercase, itemNames: ["a", "b"]), etag: "\"v1\"",
+            result: result(path: TestPath.docsLowercase, itemNames: ["a", "b"]), etag: TestETag.quotedFirst,
             fetchedAt: MockDate.date.addingTimeInterval(100)
         )
 
         store.touch(
             serverURL: serverURL,
             path: TestPath.docsLowercase,
-            expectedETag: "\"v1\"",
+            expectedETag: TestETag.quotedFirst,
             fetchedAt: MockDate.date.addingTimeInterval(500)
         )
 
         let cached = store.read(serverURL: serverURL, path: TestPath.docsLowercase)
         #expect(cached?.fetchedAt == MockDate.date.addingTimeInterval(500))
-        #expect(cached?.etag == "\"v1\"")
+        #expect(cached?.etag == TestETag.quotedFirst)
         #expect(cached?.items.map(\.name) == ["a", "b"])
     }
 
@@ -230,7 +230,7 @@ struct DirectoryCacheStoreTests {
         store.touch(
             serverURL: serverURL,
             path: TestPath.docsLowercase,
-            expectedETag: "\"v1\"",
+            expectedETag: TestETag.quotedFirst,
             fetchedAt: MockDate.date.addingTimeInterval(999)
         )
 

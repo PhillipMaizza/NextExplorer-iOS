@@ -25,8 +25,8 @@ extension NetworkClientLiveTests {
             #expect(response.statusCode == 201)
             #expect(String(decoding: data, as: UTF8.self) == Constants.uploadAnswer)
         }
-        #expect(StubURLProtocol.lastRequest?.httpMethod == "PUT")
-        #expect(StubURLProtocol.lastRequest?.url == uploadURL)
+        #expect(StubURLProtocol.capturedRequest?.httpMethod == HTTPMethod.put.rawValue)
+        #expect(StubURLProtocol.capturedRequest?.url == uploadURL)
     }
 
     @Test("an upload failure that is not a timeout maps like any other transport failure")

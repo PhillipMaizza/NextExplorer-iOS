@@ -111,7 +111,7 @@ struct RegularTwoFactorSheet: View {
         case .enrolling:
             DialogButtons(
                 confirmTitle: L10n.TwoFactor.confirmButton,
-                isConfirmEnabled: store.code.count == TwoFactorFeature.State.codeLength,
+                isConfirmEnabled: store.code.count == CredentialRules.authenticatorCodeLength,
                 isWorking: store.isWorking,
                 onCancel: { store.send(.cancelSetupTapped) }
             ) { store.send(.confirmTapped) }
@@ -171,7 +171,7 @@ struct RegularTwoFactorSheet: View {
             DSCodeBoxes(
                 code: $store.code.sending(\.codeChanged),
                 isFocused: $isCodeFocused,
-                length: TwoFactorFeature.State.codeLength,
+                length: CredentialRules.authenticatorCodeLength,
                 isInvalid: store.errorMessage != nil,
                 accessibilityLabel: L10n.TwoFactor.codeAccessibilityLabel,
                 accessibilityIdentifier: AccessibilityIdentifiers.Settings.twoFactorCodeField,

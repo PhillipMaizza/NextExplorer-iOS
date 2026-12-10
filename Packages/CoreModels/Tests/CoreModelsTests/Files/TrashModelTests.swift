@@ -125,9 +125,9 @@ struct TrashListingTests {
     }
 
     @Test("days until removal count calendar days and never go below zero")
-    func daysUntilRemoval() throws {
+    func daysUntilRemoval() {
         var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = try #require(TimeZone(identifier: "UTC"))
+        calendar.timeZone = MockDate.utc
         let soon = TrashItem(
             id: "a",
             name: "a",

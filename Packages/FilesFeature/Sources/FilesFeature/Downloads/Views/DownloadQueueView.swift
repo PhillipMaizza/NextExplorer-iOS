@@ -108,7 +108,10 @@ struct DownloadQueueView: View {
 
     private func savedLabel(_ job: DownloadQueueFeature.DownloadJob) -> String {
         guard job.receivedBytes > 0 else { return L10n.DownloadQueue.statusSaved }
-        return L10n.DownloadQueue.statusSaved + " · " + DownloadProgressText.bytes(job.receivedBytes, locale: locale)
+        return L10n.DownloadQueue.statusSaved + InspectorMetrics.separator + DownloadProgressText.bytes(
+            job.receivedBytes,
+            locale: locale
+        )
     }
 }
 

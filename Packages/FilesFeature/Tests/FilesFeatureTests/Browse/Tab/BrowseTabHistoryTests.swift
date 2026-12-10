@@ -30,11 +30,11 @@ struct BrowseTabHistoryTests {
 
     @Test("Enclosing Folder pops the visible folder when the folder above is the screen under it")
     func goToEnclosingFolderPopsTheVisibleFolder() async {
-        let store = makeStore(pushing: ["A", "A/B"])
+        let store = makeStore(pushing: ["A", TestPath.nestedLetters])
 
         await store.send(.goToEnclosingFolder) {
             $0.path.removeLast()
-            $0.forwardStack = [screen("A/B")]
+            $0.forwardStack = [screen(TestPath.nestedLetters)]
         }
     }
 
@@ -69,20 +69,20 @@ struct BrowseTabHistoryTests {
 
     @Test("A breadcrumb to an open folder goes back to it, and Forward reopens the folders it left")
     func aBreadcrumbToAnOpenFolderKeepsForward() async {
-        let store = makeStore(pushing: ["A", "A/B", "A/B/C"])
+        let store = makeStore(pushing: ["A", TestPath.nestedLetters, "A/B/C"])
 
         await store.send(.navigateToDirectory(path: "A", title: "A")) {
             $0.path.removeLast(2)
-            $0.forwardStack = [screen("A/B/C"), screen("A/B")]
+            $0.forwardStack = [screen("A/B/C"), screen(TestPath.nestedLetters)]
         }
         await store.send(.goForward) {
             $0.forwardStack = [screen("A/B/C")]
-            $0.path.append(screen("A/B"))
+            $0.path.append(screen(TestPath.nestedLetters))
         }
-        await store.send(.navigateToDirectory(path: "A/B", title: "B"))
+        await store.send(.navigateToDirectory(path: TestPath.nestedLetters, title: "B"))
         await store.send(.navigateToDirectory(path: "", title: "")) {
             $0.path.removeAll()
-            $0.forwardStack = [screen("A/B/C"), screen("A/B"), screen("A")]
+            $0.forwardStack = [screen("A/B/C"), screen(TestPath.nestedLetters), screen("A")]
         }
     }
 
@@ -119,7 +119,7 @@ struct BrowseTabHistoryTests {
 
         await store.send(.goToEnclosingFolder) {
             $0.path.removeLast()
-            $0.path.append(screen("A/B"))
+            $0.path.append(screen(TestPath.nestedLetters))
             $0.forwardStack = []
         }
     }

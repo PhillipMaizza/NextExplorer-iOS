@@ -95,13 +95,13 @@
                     .type(.body3(.regular), style: .secondary)
                 if let failure = summary.failure {
                     if !summary.done.isEmpty {
-                        Text(DownloadProgressText.separator)
+                        Text(InspectorMetrics.separator)
                             .type(.body3(.regular), style: .secondary)
                     }
                     DSNote(failure, kind: .error, surface: .text)
                 }
                 if let timeLeft = summary.timeLeft {
-                    Text(DownloadProgressText.separator + timeLeft)
+                    Text(InspectorMetrics.separator + timeLeft)
                         .type(.body3(.regular), style: .secondary)
                 }
             }

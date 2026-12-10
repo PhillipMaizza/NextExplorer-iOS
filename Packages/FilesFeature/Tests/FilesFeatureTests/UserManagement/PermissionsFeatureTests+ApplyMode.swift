@@ -24,7 +24,7 @@ extension PermissionsFeatureTests {
         }
         await store.send(.toggle(.others, .execute)) {
             $0.grid[.others] = [.read]
-            $0.numericDraft = "644"
+            $0.numericDraft = TestMode.standardFile
         }
         await store.send(.applyModeTapped) { $0.saveStep = .savingMode }
         await store.receive(\.modeResponse.success) { $0.saveStep = .idle }
@@ -33,11 +33,15 @@ extension PermissionsFeatureTests {
             $0.phase = .loaded
             $0.permissions = permissions(mode: 0o100_644)
             $0.grid = [.owner: [.read, .write], .group: [.read], .others: [.read]]
-            $0.numericDraft = "644"
+            $0.numericDraft = TestMode.standardFile
             $0.recursive = false
         }
 
-        #expect(chmodCalls.value == [ChmodCall(path: "Documents/report.pdf", mode: "644", isRecursive: false)])
+        #expect(chmodCalls.value == [ChmodCall(
+            path: "Documents/report.pdf",
+            mode: TestMode.standardFile,
+            isRecursive: false
+        )])
     }
 
     @Test

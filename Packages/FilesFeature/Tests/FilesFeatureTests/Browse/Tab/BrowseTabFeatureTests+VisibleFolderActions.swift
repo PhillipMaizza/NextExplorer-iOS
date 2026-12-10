@@ -10,10 +10,10 @@ import TestUtils
 extension BrowseTabFeatureTests {
     @Test("Refresh reloads the top pushed folder and leaves the folders under it alone")
     func refreshVisibleFolderRefreshesTheTopPushedFolder() async {
-        let state = makeState(pushing: ["A", "A/B"])
+        let state = makeState(pushing: ["A", TestPath.nestedLetters])
         let id = state.path.ids[1]
         let listing = AsyncGate()
-        let store = makeStore(state) { $0.holdFolderListings(["A/B": listing]) }
+        let store = makeStore(state) { $0.holdFolderListings([TestPath.nestedLetters: listing]) }
 
         await store.send(.refreshVisibleFolder)
         await store.receive(\.path[id: id].refreshButtonTapped) {

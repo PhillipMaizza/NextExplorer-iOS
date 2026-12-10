@@ -16,7 +16,6 @@ enum UserDetailMetrics {
     static let rowIconSize: CGFloat = .iconSmall
     static let lockedInfoIconSize: CGFloat = .iconXSmall
     static let volumeSheetSpacing: CGFloat = .space24
-    static let volumeSheetMaxHeightFraction: CGFloat = 0.9
     static let badgeHorizontalPadding: CGFloat = .space8
     static let badgeVerticalPadding: CGFloat = .space2
 }

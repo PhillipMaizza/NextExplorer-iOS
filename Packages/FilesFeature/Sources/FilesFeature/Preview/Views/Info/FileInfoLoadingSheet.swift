@@ -1,13 +1,8 @@
 import CoreModels
 import DesignSystem
-import Localization
 import SwiftUI
 
 private enum Constants {
-    static let contentSpacing: CGFloat = .space24
-    static let horizontalPadding: CGFloat = .space24
-    static let topPadding: CGFloat = .space24
-    static let bottomPadding: CGFloat = .space24
     static let progressVerticalPadding: CGFloat = .space24
 }
 
@@ -23,27 +18,11 @@ struct FileInfoLoadingSheet: View {
     let onDismiss: () -> Void
 
     var body: some View {
-        DSDynamicHeightSheet {
-            content
-        }
-    }
-
-    private var content: some View {
-        VStack(alignment: .leading, spacing: Constants.contentSpacing) {
-            DSSheetHeader(
-                icon: item.typeIcon,
-                title: item.name,
-                closeAccessibilityLabel: L10n.Common.close,
-                onClose: onDismiss
-            )
-
+        FileInfoSheet(item: item, metadata: nil, errorMessage: nil, onDismiss: onDismiss) {
             DSSpinner()
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, Constants.progressVerticalPadding)
         }
-        .padding(.horizontal, Constants.horizontalPadding)
-        .padding(.top, Constants.topPadding)
-        .padding(.bottom, Constants.bottomPadding)
     }
 }
 

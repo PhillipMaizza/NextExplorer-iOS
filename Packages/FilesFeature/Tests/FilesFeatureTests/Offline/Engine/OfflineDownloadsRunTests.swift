@@ -78,7 +78,10 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
             browse: { [self] path in
                 switch path {
                 case "A": listing([file(TestFile.aText, path: "A", size: 10), folder("B", path: "A")], path: path)
-                case "A/B": listing([file(TestFile.bText, path: "A/B", size: 20)], path: path)
+                case TestPath.nestedLetters: listing(
+                        [file(TestFile.bText, path: TestPath.nestedLetters, size: 20)],
+                        path: path
+                    )
                 default: listing([], path: path)
                 }
             },
@@ -110,7 +113,10 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
             browse: { [self] path in
                 switch path {
                 case "A": listing([file(TestFile.aText, path: "A", size: 10), folder("B", path: "A")], path: path)
-                case "A/B": listing([file(TestFile.bText, path: "A/B", size: 20)], path: path)
+                case TestPath.nestedLetters: listing(
+                        [file(TestFile.bText, path: TestPath.nestedLetters, size: 20)],
+                        path: path
+                    )
                 default: listing([], path: path)
                 }
             }
@@ -118,8 +124,8 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
 
         await run.store.send(.startDownload([folder("A")])).finish()
 
-        #expect(offline.listing("A")?.items.map(\.id) == [TestPath.upperAAText, "A/B"])
-        #expect(offline.listing("A/B")?.items.map(\.id) == ["A/B/b.txt"])
+        #expect(offline.listing("A")?.items.map(\.id) == [TestPath.upperAAText, TestPath.nestedLetters])
+        #expect(offline.listing(TestPath.nestedLetters)?.items.map(\.id) == ["A/B/b.txt"])
         #expect(offline.listing("A")?.fetchedAt == MockDate.date)
         #expect(offline.listing(TestFolder.capitalOther) == nil)
     }

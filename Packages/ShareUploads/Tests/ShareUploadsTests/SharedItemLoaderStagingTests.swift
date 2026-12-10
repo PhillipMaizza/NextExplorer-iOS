@@ -233,31 +233,7 @@ struct SharedItemLoaderStagingTests {
         let movie = root.appendingPathComponent("0F3A.mov")
         try Data(Constants.stillBytes.utf8).write(to: still)
         try Data(Constants.movieBytes.utf8).write(to: movie)
-        let provider = NSItemProvider()
-        provider.registerFileRepresentation(
-            forTypeIdentifier: UTType.heic.identifier,
-            fileOptions: [],
-            visibility: .all
-        ) { completion in
-            completion(still, false, nil)
-            return nil
-        }
-        provider
-            .registerDataRepresentation(
-                forTypeIdentifier: UTType.livePhoto.identifier,
-                visibility: .all
-            ) { completion in
-                completion(Data(), nil)
-                return nil
-            }
-        provider.registerFileRepresentation(
-            forTypeIdentifier: UTType.quickTimeMovie.identifier,
-            fileOptions: [],
-            visibility: .all
-        ) { completion in
-            completion(movie, false, nil)
-            return nil
-        }
+        let provider = livePhotoProvider(still: still, movie: movie)
 
         let staged = try await SharedItemLoader.stageAll(provider, in: batch(in: root))
 

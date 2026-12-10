@@ -13,7 +13,7 @@
         var macPeekFacts: String {
             [previewTypeText, size > .zero ? FileSizeFormat.string(size) : nil]
                 .compactMap(\.self)
-                .joined(separator: MacPeekMetrics.separator)
+                .joined(separator: InspectorMetrics.separator)
         }
     }
 

@@ -10,32 +10,11 @@ import TestUtils
     @MainActor
     @Suite(.isolatedDependencies)
     struct DeviceDownloadChoiceTests {
-        private let file = FileItem(
-            name: TestFile.aText,
-            path: TestFolder.docs,
-            dateModified: MockDate.date,
-            size: 1,
-            kind: TestKind.text
-        )
-        private let folder = FileItem(
-            name: SampleName.photos,
-            path: TestFolder.docs,
-            dateModified: MockDate.date,
-            size: 0,
-            kind: FileItem.directoryKind
-        )
+        private let file = BrowseTestSupport.choiceFile
+        private let folder = BrowseTestSupport.choiceFolder
 
         private func store(selecting items: [FileItem]) -> TestStoreOf<BrowseFeature> {
-            var state = BrowseFeature.State(
-                serverURL: BrowseTestSupport.serverURL,
-                directoryPath: TestFolder.docs,
-                title: TestFolder.docs
-            )
-            state.access = BrowseTestSupport.fullAccess
-            state.items = IdentifiedArray(uniqueElements: items)
-            state.isSelecting = true
-            state.selectedItemIDs = Set(items.map(\.id))
-            return TestStore(initialState: state) {
+            TestStore(initialState: BrowseTestSupport.selectingState(items)) {
                 BrowseFeature()
             } withDependencies: {
                 $0.date.now = MockDate.date

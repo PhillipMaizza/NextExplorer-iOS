@@ -1,3 +1,4 @@
+import Dependencies
 import Foundation
 @testable import Keychain
 import Testing

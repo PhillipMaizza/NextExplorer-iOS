@@ -16,7 +16,7 @@ struct ActivityLogTests {
         #expect(page.events[1].ip == nil)
         #expect(page.nextBefore == "2026-11-11T07:10:00.000Z")
         #expect(page.isEnabled)
-        #expect(page.actions == ["sign-in", "file.delete"])
+        #expect(page.actions == ["sign-in", TestActivity.fileDelete])
     }
 
     @Test

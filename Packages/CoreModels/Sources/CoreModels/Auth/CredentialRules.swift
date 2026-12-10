@@ -4,6 +4,15 @@ public enum CredentialRules {
     /// The backend rejects anything shorter with `VALIDATION_PASSWORD_TOO_SHORT`.
     public static let minimumPasswordLength = 6
 
+    /// The length of an authenticator app code, which the six boxes and the auto submit follow.
+    public static let authenticatorCodeLength = 6
+
+    private static let asciiDigits: Set<Character> = Set("0123456789")
+
+    public static func authenticatorCode(_ text: String) -> String {
+        String(text.filter { asciiDigits.contains($0) }.prefix(authenticatorCodeLength))
+    }
+
     /// An `x@y` shape, as the web form's email field accepts; the server only needs one.
     public static func isEmailShaped(_ text: String) -> Bool {
         let trimmed = text.trimmed

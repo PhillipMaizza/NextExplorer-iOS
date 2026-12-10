@@ -107,7 +107,7 @@ extension FilesClientLiveTests {
             try stub(
                 statusCode: 200,
                 body: FilesClientFixture.itemMutationNdjsonDeleteDone.data(),
-                headers: [HTTPHeaderField.contentType: "application/x-ndjson; charset=utf-8"]
+                headers: [HTTPHeaderField.contentType: TestMIME.ndjsonUTF8]
             )
             let item = FileItem(
                 name: TestFile.aText,
@@ -134,7 +134,7 @@ extension FilesClientLiveTests {
             try stub(
                 statusCode: 200,
                 body: FilesClientFixture.itemMutationNdjsonMoveDone.data(),
-                headers: [HTTPHeaderField.contentType: "application/x-ndjson; charset=utf-8"]
+                headers: [HTTPHeaderField.contentType: TestMIME.ndjsonUTF8]
             )
             let item = FileItem(
                 name: TestValue.outdated,

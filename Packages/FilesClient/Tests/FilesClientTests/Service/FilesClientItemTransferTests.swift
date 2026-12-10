@@ -43,7 +43,7 @@ extension FilesClientLiveTests {
 
             #expect(paths == [TestPath.documentsWork, SampleName.media])
             let request = try #require(StubURLProtocol.capturedRequest)
-            #expect(request.httpMethod == "GET")
+            #expect(request.httpMethod == HTTPMethod.get.rawValue)
             #expect(request.url?.path == "/api/files/recent-destinations")
         }
 
@@ -52,7 +52,7 @@ extension FilesClientLiveTests {
             try stub(
                 statusCode: 200,
                 body: FilesClientFixture.itemMutationNdjsonMoveDone.data(),
-                headers: [HTTPHeaderField.contentType: "application/x-ndjson; charset=utf-8"]
+                headers: [HTTPHeaderField.contentType: TestMIME.ndjsonUTF8]
             )
             let folder = FileItem(
                 name: Constants.testsFolder,
@@ -73,7 +73,7 @@ extension FilesClientLiveTests {
             try stub(
                 statusCode: 200,
                 body: FilesClientFixture.itemMutationNdjsonMoveError.data(),
-                headers: [HTTPHeaderField.contentType: "application/x-ndjson"]
+                headers: [HTTPHeaderField.contentType: TestMIME.ndjson]
             )
             let folder = FileItem(
                 name: Constants.testsFolder,

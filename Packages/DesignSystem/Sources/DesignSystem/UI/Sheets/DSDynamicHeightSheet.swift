@@ -5,6 +5,10 @@ import SwiftUI
     import AppKit
 #endif
 
+public enum DSSheetHeight {
+    public static let tallFraction: CGFloat = 0.9
+}
+
 /// Wraps `content` in a `ScrollView` and self measures it to drive `presentationDetents`:
 /// measuring and feeding a height into
 /// `presentationDetents` *after* a sheet is already presented doesn't reliably resize it, so

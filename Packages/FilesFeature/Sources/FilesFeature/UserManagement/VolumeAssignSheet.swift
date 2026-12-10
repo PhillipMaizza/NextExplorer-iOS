@@ -23,7 +23,7 @@ struct VolumeAssignSheet: View {
     }
 
     var body: some View {
-        DSDynamicHeightSheet(maxHeightFraction: Metrics.volumeSheetMaxHeightFraction) {
+        DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
             VStack(alignment: .leading, spacing: Metrics.volumeSheetSpacing) {
                 DSSheetHeader(
                     icon: IconKit.drive,

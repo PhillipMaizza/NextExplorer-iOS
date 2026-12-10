@@ -1,7 +1,9 @@
 @testable import AuthClient
 import CoreModels
+import Dependencies
 import Foundation
 import Keychain
+import NetworkClient
 import Testing
 import TestUtils
 
@@ -57,7 +59,7 @@ struct AuthClientSecondFactorTests: AuthClientLiveHarness {
         let client = makeClient(cookieStorage: cookieStorage, keychainClient: keychainClient) { request in
             let url = try #require(request.url)
             #expect(url.path == "/api/auth/login/totp")
-            #expect(request.httpMethod == "POST")
+            #expect(request.httpMethod == HTTPMethod.post.rawValue)
             let body = try #require(request.httpBody)
             let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
             #expect(json == ["code": TestAccount.totpCode])
@@ -177,7 +179,7 @@ struct AuthClientSecondFactorTests: AuthClientLiveHarness {
             .domain: host,
             .path: "/",
         ])))
-        let sent = LockedBox<URLRequest?>(nil)
+        let sent = LockIsolated<URLRequest?>(nil)
         let client = makeClient(cookieStorage: cookieStorage, keychainClient: keychainClient) { request in
             let url = try #require(request.url)
             guard url.path.hasSuffix(AuthPath.loginTOTP) else {
@@ -186,7 +188,7 @@ struct AuthClientSecondFactorTests: AuthClientLiveHarness {
                     signInResponse(url: url, cookieValue: TestSession.loginCookieValue)
                 )
             }
-            sent.set(request)
+            sent.setValue(request)
             return try (
                 AuthClientFixture.secondFactorLoginAdminRecoveryUnused.data(),
                 response(statusCode: 200, url: url)

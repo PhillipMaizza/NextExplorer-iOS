@@ -1,5 +1,6 @@
 @testable import AuthClient
 import CoreModels
+import Dependencies
 import Foundation
 import Keychain
 import NetworkClient
@@ -134,9 +135,9 @@ struct AuthClientLoginTests: AuthClientLiveHarness {
             .domain: host,
             .path: "/",
         ])))
-        let sent = LockedBox<URLRequest?>(nil)
+        let sent = LockIsolated<URLRequest?>(nil)
         let client = makeClient(cookieStorage: cookieStorage) { request in
-            sent.set(request)
+            sent.setValue(request)
             let url = try #require(request.url)
             return try (
                 AuthClientFixture.sessionUserAdmin.data(),

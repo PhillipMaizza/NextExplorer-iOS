@@ -250,7 +250,7 @@ struct CreateShareLinkFeatureTests {
     @Test
     func onAppearAppliesTheUsersDefaultShareExpiration() async {
         var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(identifier: "UTC")!
+        calendar.timeZone = MockDate.utc
 
         let store = TestStore(initialState: makeState()) {
             CreateShareLinkFeature()
