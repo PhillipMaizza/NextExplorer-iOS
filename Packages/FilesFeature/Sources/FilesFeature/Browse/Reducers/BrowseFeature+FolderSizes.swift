@@ -53,29 +53,37 @@ extension BrowseFeature {
         .cancellable(id: state.cancelID(.folderSizes), cancelInFlight: true)
     }
 
+    private func applyFolderSizes(
+        _ state: inout State,
+        attempt: Int,
+        sizes: [FileItem.ID: FolderSize]
+    ) -> Effect<Action> {
+        for (id, entry) in sizes {
+            state.folderSizes[id] = entry.shownBytes
+            if entry.isExcluded {
+                state.excludedFolderSizeIDs.insert(id)
+            } else {
+                state.excludedFolderSizeIDs.remove(id)
+            }
+        }
+        let isSettling = sizes.values.contains(where: \.isDirty) || !state.refreshingFolderSizeIDs.isEmpty
+        guard isSettling, attempt < Self.folderSizeRetryDelays.count else {
+            state.refreshingFolderSizeIDs = []
+            return .none
+        }
+        let delay = Self.folderSizeRetryDelays[attempt]
+        let clock = clock
+        return .run { send in
+            try await clock.sleep(for: delay)
+            await send(.folderSizesDue(attempt: attempt + 1))
+        }
+        .cancellable(id: state.cancelID(.folderSizes), cancelInFlight: true)
+    }
+
     func reduceFolderSizes(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .folderSizesResponse(attempt, sizes):
-            for (id, entry) in sizes {
-                state.folderSizes[id] = entry.shownBytes
-                if entry.isExcluded {
-                    state.excludedFolderSizeIDs.insert(id)
-                } else {
-                    state.excludedFolderSizeIDs.remove(id)
-                }
-            }
-            let isSettling = sizes.values.contains(where: \.isDirty) || !state.refreshingFolderSizeIDs.isEmpty
-            guard isSettling, attempt < Self.folderSizeRetryDelays.count else {
-                state.refreshingFolderSizeIDs = []
-                return .none
-            }
-            let delay = Self.folderSizeRetryDelays[attempt]
-            let clock = clock
-            return .run { send in
-                try await clock.sleep(for: delay)
-                await send(.folderSizesDue(attempt: attempt + 1))
-            }
-            .cancellable(id: state.cancelID(.folderSizes), cancelInFlight: true)
+            return applyFolderSizes(&state, attempt: attempt, sizes: sizes)
 
         case let .folderSizesDue(attempt):
             return loadFolderSizes(state, attempt: attempt)

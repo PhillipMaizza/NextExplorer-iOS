@@ -10,8 +10,8 @@ private enum Constants {
     static let shadowY: CGFloat = 1
     static let textOpacity: Double = 0.78
     /// The text is drawn at this share of the page's width, so a row icon and a grid tile read the same.
-    static let fontShareOfWidth: CGFloat = 0.13
-    static let insetShareOfWidth: CGFloat = 0.13
+    static let fontShareOfWidth: CGFloat = 0.085
+    static let insetShareOfWidth: CGFloat = 0.09
 }
 
 /// A text or code file drawn as a small white page of its own first lines, like a document's first

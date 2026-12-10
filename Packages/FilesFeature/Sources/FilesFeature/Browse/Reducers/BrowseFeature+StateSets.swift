@@ -1,0 +1,136 @@
+import DesignSystem
+import Foundation
+
+public extension BrowseFeature.State {
+    struct ServerCapabilities: OptionSet, Equatable, Sendable {
+        public let rawValue: Int
+
+        public init(rawValue: Int) {
+            self.rawValue = rawValue
+        }
+
+        /// Personal folders are on (`features.personal.enabled`). Only the root screen asks, since
+        /// the root volume listing never includes the account's own folder.
+        public static let personalSpace = Self(rawValue: 1 << 0)
+        /// A trash (any server since mid September 2026): the root offers a Trash row.
+        public static let trash = Self(rawValue: 1 << 1)
+        public static let userVolumes = Self(rawValue: 1 << 2)
+        public static let versions = Self(rawValue: 1 << 3)
+    }
+
+    struct ListingFacts: OptionSet, Equatable, Sendable {
+        public let rawValue: Int
+
+        public init(rawValue: Int) {
+            self.rawValue = rawValue
+        }
+
+        /// A favorites answer has landed. Until then `favoritePaths` says nothing, and toggling a star
+        /// would re add a folder that is already a favorite, resetting its label, icon and color.
+        public static let favoritesLoaded = Self(rawValue: 1 << 0)
+        /// The items on screen are the cache first paint of a load that has not answered yet, not
+        /// something a live load confirmed: a real server error must not keep them (rule #11). Not
+        /// derivable from `phase` and `dataSource`: a refresh over live items is also `.loading` and
+        /// `.live`, and only this tells those items apart from an unconfirmed saved copy.
+        public static let cachePaint = Self(rawValue: 1 << 1)
+        /// Pushed from the Offline tab: the screen offers only what works on files kept on the device
+        /// (copy, share, save, remove from offline), so its access is narrowed when it lands.
+        public static let keptOffline = Self(rawValue: 1 << 2)
+    }
+
+    enum NameSheet: Equatable, Sendable {
+        case newFolder
+        case newFile
+    }
+
+    struct InFlightWork: OptionSet, Equatable, Sendable {
+        public let rawValue: Int
+
+        public init(rawValue: Int) {
+            self.rawValue = rawValue
+        }
+
+        public static let fileAction = Self(rawValue: 1 << 0)
+        public static let bulkAction = Self(rawValue: 1 << 1)
+    }
+
+    struct PreviewTraits: OptionSet, Equatable, Sendable {
+        public let rawValue: Int
+
+        public init(rawValue: Int) {
+            self.rawValue = rawValue
+        }
+
+        /// The open file came from a search hit, not this folder's listing: it can live in another
+        /// folder or be hidden here, so its gallery holds it alone.
+        public static let outsideListing = Self(rawValue: 1 << 0)
+        /// The gallery handed a text file to the editor (its Edit button): the cover shows the editor
+        /// for `previewItem` until it closes back to the gallery.
+        public static let editing = Self(rawValue: 1 << 1)
+    }
+
+    var isPersonalSpaceEnabled: Bool {
+        get { serverFeatures.contains(.personalSpace) }
+        set { serverFeatures.set(.personalSpace, to: newValue) }
+    }
+
+    var isTrashAvailable: Bool {
+        get { serverFeatures.contains(.trash) }
+        set { serverFeatures.set(.trash, to: newValue) }
+    }
+
+    var isUserVolumesEnabled: Bool {
+        get { serverFeatures.contains(.userVolumes) }
+        set { serverFeatures.set(.userVolumes, to: newValue) }
+    }
+
+    internal var isVersionsEnabled: Bool {
+        get { serverFeatures.contains(.versions) }
+        set { serverFeatures.set(.versions, to: newValue) }
+    }
+
+    var hasLoadedFavorites: Bool {
+        get { listingFacts.contains(.favoritesLoaded) }
+        set { listingFacts.set(.favoritesLoaded, to: newValue) }
+    }
+
+    var isShowingCachePaint: Bool {
+        get { listingFacts.contains(.cachePaint) }
+        set { listingFacts.set(.cachePaint, to: newValue) }
+    }
+
+    var isKeptOffline: Bool {
+        get { listingFacts.contains(.keptOffline) }
+        set { listingFacts.set(.keptOffline, to: newValue) }
+    }
+
+    var isNewFolderSheetPresented: Bool {
+        get { nameSheet[presenting: .newFolder] }
+        set { nameSheet[presenting: .newFolder] = newValue }
+    }
+
+    var isNewFileSheetPresented: Bool {
+        get { nameSheet[presenting: .newFile] }
+        set { nameSheet[presenting: .newFile] = newValue }
+    }
+
+    var isPerformingFileAction: Bool {
+        get { inFlight.contains(.fileAction) }
+        set { inFlight.set(.fileAction, to: newValue) }
+    }
+
+    var isBulkActionInFlight: Bool {
+        get { inFlight.contains(.bulkAction) }
+        set { inFlight.set(.bulkAction, to: newValue) }
+    }
+
+    internal var isPreviewOutsideListing: Bool {
+        get { previewTraits.contains(.outsideListing) }
+        set { previewTraits.set(.outsideListing, to: newValue) }
+    }
+
+    var isPreviewEditing: Bool {
+        get { previewTraits.contains(.editing) }
+        set { previewTraits.set(.editing, to: newValue) }
+    }
+}

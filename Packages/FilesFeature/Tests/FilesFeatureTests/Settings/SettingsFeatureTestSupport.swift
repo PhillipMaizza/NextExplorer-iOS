@@ -23,7 +23,7 @@ extension SettingsFeatureTestSupport {
     }
 
     var admin: User {
-        User(id: "admin-1", username: "boss", email: "boss@example.com", roles: [UserRole.admin])
+        User(id: "admin-1", username: TestUser.boss, email: "boss@example.com", roles: [UserRole.admin])
     }
 
     func makeState(user: User? = nil) -> SettingsFeature.State {

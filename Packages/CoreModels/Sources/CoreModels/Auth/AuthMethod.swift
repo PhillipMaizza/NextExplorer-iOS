@@ -13,7 +13,7 @@ public struct AuthMethod: Codable, Equatable, Sendable, Hashable {
     }
 
     public var isPassword: Bool {
-        method == "local_password"
+        method == SignInMethod.localPasswordType
     }
 
     public var isOIDC: Bool {

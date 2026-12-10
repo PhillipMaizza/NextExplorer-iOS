@@ -1,7 +1,6 @@
 import CoreModels
 import Foundation
 
-/// Wire types for the Browse/search endpoints. See `FilesService+Browse.swift`.
 extension FilesService {
     struct FolderSizeBatchBody: Encodable { let paths: [String] }
 

@@ -1,3 +1,4 @@
+import CoreModels
 import NetworkClient
 
 public enum FilesClientError: Error, Equatable, Sendable {
@@ -50,6 +51,16 @@ public extension FilesClientError {
 
     var isBadRequest: Bool {
         statusCode == HTTPStatus.badRequest.rawValue
+    }
+
+    var loadFailure: LoadFailure {
+        switch self {
+        case .offline, .network, .timedOut: .unreachable
+        case .forbidden: .noAccess
+        case let .server(statusCode), let .serverMessage(statusCode, _):
+            HTTPStatus.serverError.contains(statusCode) ? .serverProblem : .other
+        default: .other
+        }
     }
 }
 

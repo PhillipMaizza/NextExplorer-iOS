@@ -14,7 +14,7 @@ private enum Constants {
 }
 
 /// The body of "Get Info": everything `GET /api/metadata/*` returns, as grouped cards. Shared by
-/// the iOS sheet (`FileInfoSheet`) and the Mac inspector (`MacFileInspector`).
+/// the iOS sheet (`FileInfoSheet`) and the Mac inspector (`FileInspector`).
 struct FileInfoDetails: View {
     let metadata: FileMetadata
     /// Server disk figures for a directory, when the server reported them.
@@ -23,6 +23,7 @@ struct FileInfoDetails: View {
     /// for both on one line.
     var shouldStackValues = false
 
+    @Environment(\.screen) private var screen
     @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
     @AppStorage(AppStorageKeys.includeTimeInDates) private var shouldIncludeTime = false
 
@@ -40,18 +41,17 @@ struct FileInfoDetails: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.cardSpacing) {
-            card {
-                row(L10n.FileInfo.rowKind, kindTitle(for: metadata))
-                row(L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
-                row(L10n.FileInfo.rowLocation, metadata.path)
-                row(
-                    L10n.FileInfo.rowDateModified,
-                    dateFormat.string(from: metadata.dateModified, includeTime: shouldIncludeTime)
-                )
-                row(
-                    L10n.FileInfo.rowDateCreated,
-                    dateFormat.string(from: metadata.dateCreated, includeTime: shouldIncludeTime)
-                )
+            if showsFacts {
+                facts
+                card { row(L10n.FileInfo.rowLocation, metadata.path) }
+            } else {
+                card {
+                    row(L10n.FileInfo.rowKind, kindTitle(for: metadata))
+                    row(L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
+                    row(L10n.FileInfo.rowLocation, metadata.path)
+                    row(L10n.FileInfo.rowDateModified, formatted(metadata.dateModified))
+                    row(L10n.FileInfo.rowDateCreated, formatted(metadata.dateCreated))
+                }
             }
 
             if let directory = metadata.directory {
@@ -118,6 +118,43 @@ struct FileInfoDetails: View {
         }
     }
 
+    private var showsFacts: Bool {
+        #if os(iOS)
+            screen.isRegular && !shouldStackValues
+        #else
+            false
+        #endif
+    }
+
+    private func formatted(_ date: Date) -> String {
+        dateFormat.string(from: date, includeTime: shouldIncludeTime)
+    }
+
+    private var facts: some View {
+        LazyVGrid(
+            columns: Array(repeating: GridItem(.flexible(), spacing: Constants.cardSpacing), count: 2),
+            spacing: Constants.cardSpacing
+        ) {
+            fact(L10n.FileInfo.rowKind, kindTitle(for: metadata))
+            fact(L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
+            fact(L10n.FileInfo.rowDateModified, formatted(metadata.dateModified))
+            fact(L10n.FileInfo.rowDateCreated, formatted(metadata.dateCreated))
+        }
+    }
+
+    private func fact(_ label: String, _ value: String) -> some View {
+        VStack(alignment: .leading, spacing: .space2) {
+            Text(label)
+                .type(.body3(.regular), style: .secondary)
+            Text(value)
+                .type(.label3, style: .primaryOnSurface)
+                .lineLimit(1)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Constants.cardPadding)
+        .background(Color.backgroundSecondary, in: RoundedRectangle(cornerRadius: .radiusCard))
+    }
+
     /// A grouped card; in the stacked Mac panel, a plain group flush with the panel's header,
     /// since the panel already has the card's fill.
     @ViewBuilder
@@ -179,7 +216,7 @@ struct FileInfoDetails: View {
     ScrollView {
         FileInfoDetails(metadata: FileMetadata(
             path: "Docs/report.pdf",
-            name: "report.pdf",
+            name: SampleName.reportPDF,
             kind: "pdf",
             size: 2_400_000,
             dateModified: Date(),
@@ -190,24 +227,15 @@ struct FileInfoDetails: View {
 }
 
 #Preview("Folder with disk usage") {
-    ScrollView {
-        FileInfoDetails(
-            metadata: FileMetadata(
-                path: "Media",
-                name: "Media",
-                kind: "directory",
-                size: 4_096,
-                dateModified: Date(),
-                dateCreated: Date().addingTimeInterval(-86_400 * 120),
-                directory: FileMetadata.DirectorySummary(
-                    totalSize: 41_000_000_000,
-                    fileCount: 1_200,
-                    dirCount: 60,
-                    isTruncated: true
-                )
-            ),
-            usage: StorageUsage(path: "Media", size: 41_000_000_000, free: 59_000_000_000, total: 100_000_000_000)
-        )
-        .padding()
+    let sample = FolderInfoSample(
+        name: SampleName.media,
+        usedBytes: 41 * Int64(ByteSize.gibibyte),
+        fileCount: 1_200,
+        dirCount: 60,
+        isTruncated: true
+    )
+    return ScrollView {
+        FileInfoDetails(metadata: sample.metadata, usage: sample.usage)
+            .padding()
     }
 }

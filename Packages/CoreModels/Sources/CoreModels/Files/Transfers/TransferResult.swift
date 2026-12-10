@@ -23,7 +23,7 @@ public struct TransferResult: Codable, Equatable, Sendable {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             from = try container.decode(String.self, forKey: .from)
             to = try container.decode(String.self, forKey: .to)
-            isSkipped = try container.decodeIfPresent(Bool.self, forKey: .isSkipped) ?? false
+            isSkipped = try container.value(.isSkipped, false)
         }
     }
 

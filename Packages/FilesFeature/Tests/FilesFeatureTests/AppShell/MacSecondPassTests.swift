@@ -1,3 +1,4 @@
+import CoreModels
 import TestUtils
 #if os(macOS)
     import ComposableArchitecture
@@ -32,53 +33,38 @@ import TestUtils
             return state
         }
 
+        func installRecordedTransfer(
+            _ deps: inout DependencyValues,
+            transferred: LockIsolated<[String]>,
+            transfer: AsyncGate
+        ) {
+            deps.filesClient.transferItems = { _, items, destination, operation, _ in
+                transferred
+                    .withValue {
+                        $0.append("\(items.map(\.id).joined(separator: ",")) \(destination) \(operation)")
+                    }
+                try await transfer.wait()
+                return TransferResult(
+                    destination: destination,
+                    items: [.init(from: "Other/a.txt", to: TestPath.docsAText)]
+                )
+            }
+        }
+
         @Test("Rows from another window move into this folder, but rows already here or the folder itself do not")
         func rowsFromAnotherWindowMoveHereButNotOntoThemselves() async {
-            let elsewhere = FileItem(
-                name: TestFile.aText,
-                path: "Other",
-                dateModified: MockDate.date,
-                size: 1,
-                kind: TestKind.text
-            )
-            let alreadyHere = FileItem(
-                name: TestFile.bText,
-                path: TestFolder.docs,
-                dateModified: MockDate.date,
-                size: 1,
-                kind: TestKind.text
-            )
-            let parent = FileItem(
-                name: TestFolder.docs,
-                path: "",
-                dateModified: MockDate.date,
-                size: 0,
-                kind: FileItem.directoryKind
-            )
-            let moved = FileItem(
-                name: TestFile.aText,
-                path: TestFolder.docs,
-                dateModified: MockDate.date,
-                size: 1,
-                kind: TestKind.text
-            )
+            let other = TestFolder.capitalOther
+            let elsewhere = BrowseFixtures.file(TestFile.aText, in: other, kind: TestKind.text, size: 1)
+            let alreadyHere = BrowseFixtures.file(TestFile.bText, in: TestFolder.docs, kind: TestKind.text, size: 1)
+            let parent = BrowseFixtures.folder(TestFolder.docs)
+            let moved = BrowseFixtures.file(TestFile.aText, in: TestFolder.docs, kind: TestKind.text, size: 1)
             let transferred = LockIsolated<[String]>([])
             let transfer = AsyncGate()
             let state = dropTarget()
             let store = TestStore(initialState: state) {
                 BrowseFeature()
             } withDependencies: {
-                $0.filesClient.transferItems = { _, items, destination, operation, _ in
-                    transferred
-                        .withValue {
-                            $0.append("\(items.map(\.id).joined(separator: ",")) \(destination) \(operation)")
-                        }
-                    try await transfer.wait()
-                    return TransferResult(
-                        destination: destination,
-                        items: [.init(from: "Other/a.txt", to: "Docs/a.txt")]
-                    )
-                }
+                installRecordedTransfer(&$0, transferred: transferred, transfer: transfer)
             }
 
             await store.send(.itemsDroppedFromOtherWindow(
@@ -101,9 +87,9 @@ import TestUtils
                 $0.selectedItemIDs = [moved.id]
                 $0.scrollTargetID = moved.id
                 $0.$undoStack.withLock {
-                    $0 = [FileUndoEntry(.moved([FileUndoEntry.MovedItem(item: moved, originalParent: "Other")]))]
+                    $0 = [FileUndoEntry(.moved([FileUndoEntry.MovedItem(item: moved, originalParent: other)]))]
                 }
-                $0.awaitedArrivalIDs = ["Docs/a.txt"]
+                $0.awaitedArrivalIDs = [TestPath.docsAText]
                 $0.arrivalChecksLeft = 3
             }
             await store.receive(.delegate(.directoryContentsChanged))
@@ -162,7 +148,7 @@ import TestUtils
                     name: "a folder that is not writable",
                     dropped: [FileItem(
                         name: TestFile.aText,
-                        path: "Other",
+                        path: TestFolder.capitalOther,
                         dateModified: MockDate.date,
                         size: 1,
                         kind: TestKind.text
@@ -208,8 +194,8 @@ import TestUtils
         @Test("Open With copies older than a day are removed, newer ones stay")
         func openWithCopiesOlderThanADayAreRemoved() throws {
             let root = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name(), isDirectory: true)
-            let fresh = root.appendingPathComponent("fresh", isDirectory: true)
-            let stale = root.appendingPathComponent("stale", isDirectory: true)
+            let fresh = root.appendingPathComponent(TestValue.fresh, isDirectory: true)
+            let stale = root.appendingPathComponent(TestValue.stale, isDirectory: true)
             try FileManager.default.createDirectory(at: fresh, withIntermediateDirectories: true)
             try FileManager.default.createDirectory(at: stale, withIntermediateDirectories: true)
             defer { try? FileManager.default.removeItem(at: root) }
@@ -239,16 +225,16 @@ import TestUtils
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             defer { try? FileManager.default.removeItem(at: folder) }
             let source = folder.appendingPathComponent("hash-named-blob")
-            try Data("hello".utf8).write(to: source)
+            try Data(TestValue.hello.utf8).write(to: source)
 
             let copy = try await MacOpenWithCopy.make(from: source, named: "../report.pdf")
             defer { try? FileManager.default.removeItem(at: copy.deletingLastPathComponent()) }
 
-            #expect(copy.lastPathComponent == TestFile.report)
+            #expect(copy.lastPathComponent == SampleName.reportPDF)
             #expect(copy.path.contains("/PreviewCache/\(MacOpenWithCopy.directoryName)/"))
             #expect(!FileManager.default.isWritableFile(atPath: copy.path))
             #expect(FileManager.default.isWritableFile(atPath: source.path))
-            #expect(try String(contentsOf: copy, encoding: .utf8) == "hello")
+            #expect(try String(contentsOf: copy, encoding: .utf8) == TestValue.hello)
         }
     }
 #endif

@@ -15,9 +15,6 @@ struct ArchiveThumbnailLoader: Sendable {
     let serverURL: URL
     let source: ArchiveBrowserFeature.Source
 
-    @Dependency(\.filesClient) private var filesClient
-    @Dependency(\.archiveReader) private var archiveReader
-
     init?(archive: FileItem, serverURL: URL, source: ArchiveBrowserFeature.Source) {
         guard archive.isZip, source != .unresolved else { return nil }
         self.archive = archive
@@ -40,16 +37,8 @@ struct ArchiveThumbnailLoader: Sendable {
               )
         else { return nil }
         do {
-            switch source {
-            case .unresolved:
-                return nil
-            case .server:
-                let downloaded = try await filesClient.downloadArchiveEntry(serverURL, archive, entry.path)
-                return await Self.decode(downloaded)
-            case let .local(url):
-                try await archiveReader.extract(url, archive.kind, entry.path, destination)
-                return await Self.decode(destination)
-            }
+            try await source.write(entry.path, of: archive, serverURL: serverURL, to: destination)
+            return await Self.decode(destination)
         } catch {
             return nil
         }

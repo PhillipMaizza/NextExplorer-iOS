@@ -1,0 +1,102 @@
+import ComposableArchitecture
+import CoreModels
+import DesignSystem
+import Localization
+import SwiftUI
+import UniformTypeIdentifiers
+
+private enum Metrics {
+    static let logoSize: CGFloat = .size56
+    static let iconRowHeight: CGFloat = 92
+    static let nameFieldWidth: CGFloat = 280
+}
+
+/// The Server pane: the server's name and icon, edited in place and saved from the header.
+/// The address is fixed for the session.
+struct RegularServerSettingsPane: View {
+    @Bindable var store: StoreOf<ServerDetailsFeature>
+    @State private var isChoosingIcon = false
+
+    var body: some View {
+        FormPage {
+            FormGroup {
+                FormRow {
+                    HStack(spacing: .space16) {
+                        ServerLogoThumbnail(
+                            branding: store.branding,
+                            serverURL: store.serverURL,
+                            size: Metrics.logoSize,
+                            overrideImageData: store.pendingLogoData
+                        )
+                        Text(L10n.MacSettings.icon)
+                    }
+                } control: {
+                    Button(L10n.ServerDetails.changeLogo) { isChoosingIcon = true }
+                        .buttonStyle(.regularDS(.secondary, size: .small))
+                }
+                .frame(minHeight: Metrics.iconRowHeight)
+                FormRow(L10n.ServerDetails.nameLabel) {
+                    DSTextField(
+                        L10n.ServerDetails.nameLabel,
+                        text: $store.nameDraft.sending(\.nameChanged),
+                        prompt: L10n.ServerDetails.namePlaceholder
+                    )
+                    .frame(width: Metrics.nameFieldWidth)
+                    .onSubmit { store.send(.updateTapped) }
+                }
+                if let nameError = store.nameError {
+                    DSNote(nameError.message, kind: .error)
+                }
+            }
+            VStack(alignment: .leading, spacing: .space8) {
+                FormGroup {
+                    FormRow(L10n.ServerDetails.urlLabel) {
+                        Text(store.serverURL.absoluteString)
+                            .type(.body2(.regular), style: .secondary)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                            .textSelection(.enabled)
+                    }
+                }
+                FormFootnote(L10n.ServerDetails.urlFootnote)
+            }
+            if let error = store.errorMessage {
+                DSNote(error, kind: .error)
+            }
+        }
+        .disabled(store.isSaving)
+        .fileImporter(isPresented: $isChoosingIcon, allowedContentTypes: [.image]) { result in
+            guard case let .success(url) = result else { return }
+            loadIcon(at: url)
+        }
+        .onAppear { store.send(.onAppear) }
+    }
+
+    private func loadIcon(at url: URL) {
+        Task {
+            let data = await Task.detached(priority: .userInitiated) { () -> Data? in
+                let scoped = url.startAccessingSecurityScopedResource()
+                defer {
+                    if scoped {
+                        url.stopAccessingSecurityScopedResource()
+                    }
+                }
+                return (try? Data(contentsOf: url)).flatMap(PlatformImage.init(data:))
+                    .flatMap(ServerDetailsView.prepareLogo)
+            }.value
+            if let data {
+                store.send(.logoPicked(data))
+            } else {
+                store.send(.logoPickFailed)
+            }
+        }
+    }
+}
+
+#Preview("Server") {
+    RegularServerSettingsPane(store: Store(initialState: ServerDetailsFeature.State(
+        serverURL: SampleServer.cloudURL,
+        branding: Branding(appName: SampleName.rivendellCloud, appLogoUrl: Branding.defaultLogoPath)
+    )) { ServerDetailsFeature() } withDependencies: { $0.filesClient = .previewValue })
+        .previewCanvas(.settingsWindow)
+}

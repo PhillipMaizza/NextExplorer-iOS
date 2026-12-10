@@ -18,13 +18,22 @@ public struct TrashFolderFeature {
         public var path = ""
         public var phase: DataPhase = .idle
         public var entries: IdentifiedArrayOf<TrashEntry> = []
-        public var isSelecting = false
+        public var mode = Mode.browsing
         public var selectedNames: Set<TrashEntry.ID> = []
         public var restore: TrashRestoreFeature.State
         public var text: TrashTextPreview.State = .closed
         public var notice: TrashNotice?
-        /// Restore Whole Folder is running: once it ends the folder is no longer in the trash.
-        public var isRestoringWholeFolder = false
+
+        public enum Mode: Equatable, Sendable {
+            case browsing
+            case selecting
+            /// Restore Whole Folder is running: once it ends the folder is no longer in the trash.
+            case restoringWholeFolder
+        }
+
+        public var isSelecting: Bool {
+            mode == .selecting
+        }
 
         public init(serverURL: URL, item: TrashItem) {
             self.serverURL = serverURL
@@ -48,8 +57,17 @@ public struct TrashFolderFeature {
             }
         }
 
+        public var openedEntry: TrashEntry? {
+            guard let opened = text.opened else { return nil }
+            return entries.first { $0.path(in: path) == opened.path }
+        }
+
         public var selectedEntries: [TrashEntry] {
             entries.filter { selectedNames.contains($0.id) }
+        }
+
+        var isAllSelected: Bool {
+            !entries.isEmpty && selectedNames.count == entries.count
         }
     }
 
@@ -62,6 +80,7 @@ public struct TrashFolderFeature {
         case crumbTapped(path: String)
         case selectModeToggled
         case selectionToggled(TrashEntry.ID)
+        case selectAllTapped
         case restoreTapped([TrashEntry])
         case restoreToTapped([TrashEntry])
         case restoreFolderTapped
@@ -101,12 +120,16 @@ public struct TrashFolderFeature {
                 guard path == state.path else { return .none }
                 state.phase = .loaded
                 state.item = listing.item
-                state.entries = IdentifiedArray(listing.entries, uniquingIDsWith: { first, _ in first })
+                state.entries = IdentifiedArrayOf.firstWins(listing.entries)
+                if state.text.opened != nil, state.openedEntry == nil {
+                    state.text = .closed
+                    return .cancel(id: CancelID.text)
+                }
                 return .none
 
             case let .loadResponse(path, .failure(error)):
                 guard path == state.path else { return .none }
-                state.phase = .failed(error == .offline ? error.userMessage : L10n.Trash.folderLoadFailed)
+                state.phase = .failure(error, message: error == .offline ? nil : L10n.Trash.folderLoadFailed)
                 return .none
 
             case let .entryTapped(entry):
@@ -120,9 +143,7 @@ public struct TrashFolderFeature {
                 guard TrashTextPreview.canOpen(name: entry.name) else { return .none }
                 return TrashTextPreview.open(
                     &state.text,
-                    name: entry.name,
-                    itemID: state.item.id,
-                    path: entry.path(in: state.path),
+                    opened: .init(itemID: state.item.id, path: entry.path(in: state.path), name: entry.name),
                     serverURL: state.serverURL,
                     filesClient: filesClient
                 )
@@ -141,7 +162,7 @@ public struct TrashFolderFeature {
 
             case let .textResponse(result):
                 if let error = state.text.receive(result) {
-                    state.notice = .after(state.notice, text: error.userMessage, isFailure: true)
+                    state.notice = .after(state.notice, text: error.userMessage, kind: .failure)
                 }
                 return .none
 
@@ -150,7 +171,8 @@ public struct TrashFolderFeature {
                 return .cancel(id: CancelID.text)
 
             case .selectModeToggled:
-                state.isSelecting.toggle()
+                guard state.mode != .restoringWholeFolder else { return .none }
+                state.mode = state.mode == .selecting ? .browsing : .selecting
                 state.selectedNames = []
                 return .none
 
@@ -160,6 +182,10 @@ public struct TrashFolderFeature {
                 } else {
                     state.selectedNames.insert(name)
                 }
+                return .none
+
+            case .selectAllTapped:
+                state.selectedNames = state.isAllSelected ? [] : Set(state.entries.map(\.id))
                 return .none
 
             case let .restoreTapped(entries):
@@ -172,17 +198,23 @@ public struct TrashFolderFeature {
 
             case .restoreFolderTapped:
                 guard !state.restore.isRestoring else { return .none }
-                state.isRestoringWholeFolder = true
+                state.mode = .restoringWholeFolder
                 return .send(.restore(.restore(.items([state.item.id]), shareCount: state.item.shareCount)))
 
             case .restore(.delegate(.finished)):
-                state.isSelecting = false
+                let wasWholeFolder = state.mode == .restoringWholeFolder
+                state.mode = .browsing
                 state.selectedNames = []
-                guard !state.isRestoringWholeFolder else {
-                    state.isRestoringWholeFolder = false
+                guard !wasWholeFolder else {
                     return .send(.delegate(.restored(isWholeFolder: true)))
                 }
                 return .merge(load(&state), .send(.delegate(.restored(isWholeFolder: false))))
+
+            case .restore(.shareChoiceDismissed):
+                if state.mode == .restoringWholeFolder {
+                    state.mode = .browsing
+                }
+                return .none
 
             case .restore, .delegate:
                 return .none

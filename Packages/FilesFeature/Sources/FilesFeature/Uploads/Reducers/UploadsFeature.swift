@@ -10,119 +10,13 @@ import Localization
 /// the queue drains, the parent is told which folders changed so it can refetch just those.
 @Reducer
 public struct UploadsFeature {
-    public struct UploadJob: Equatable, Sendable, Identifiable {
-        public enum Status: Equatable, Sendable {
-            case queued, uploading, completed, failed(String)
-
-            var isTerminal: Bool {
-                switch self {
-                case .completed, .failed: true
-                case .queued, .uploading: false
-                }
-            }
-
-            var isFailed: Bool {
-                if case .failed = self {
-                    true
-                } else {
-                    false
-                }
-            }
-        }
-
-        public let id: UUID
-        public let fileURL: URL
-        public let fileName: String
-        public let destination: String
-        public var progress: Double
-        public var status: Status
-        /// When the job last entered `.uploading`. Used only to spot a job that has been
-        /// "uploading" implausibly long across a background/resume so it can be restarted.
-        public var startedAt: Date?
-        public var fractionPerSecond: Double?
-        public var size: Int64?
-        /// Whether the last failure was a transport one (offline, network) that a foreground retry can
-        /// fix. Server rejections, local errors and a timeout (the server may have stored the file, so
-        /// a retry could duplicate it) never are: those wait for a manual retry.
-        public var isTransportFailure = false
-        /// Automatic foreground requeues so far, capped so a job that keeps failing stops retrying.
-        public var autoRetryCount = 0
-
-        var estimatedSecondsRemaining: Double? {
-            guard status == .uploading, let fractionPerSecond, fractionPerSecond > 0 else { return nil }
-            return max(1 - progress, 0) / fractionPerSecond
-        }
-    }
-
-    /// Reported to the parent when the queue drains: what to toast, and which folders to
-    /// refetch (`changedPaths` is deduplicated destinations of everything that succeeded).
-    public struct FinishSummary: Equatable, Sendable {
-        public var uploadedCount: Int
-        public var failedCount: Int
-        public var lastDestination: String?
-        public var changedPaths: Set<String>
-    }
-
     @ObservableState
     public struct State: Equatable, Sendable {
         public var serverURL: URL
         public var jobs: IdentifiedArrayOf<UploadJob> = []
-        public var isSheetPresented = false
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
-        }
-
-        /// Anything still queued or uploading.
-        public var isActive: Bool {
-            jobs.contains { !$0.status.isTerminal }
-        }
-
-        public var failedCount: Int {
-            jobs.filter(\.status.isFailed).count
-        }
-
-        /// The bar stays up while uploads run *and* while failures are waiting to be retried
-        /// or dismissed.
-        public var isBarVisible: Bool {
-            isActive || failedCount > 0
-        }
-
-        var currentJob: UploadJob? {
-            jobs.first { $0.status == .uploading }
-        }
-
-        var completedCount: Int {
-            jobs.filter { $0.status == .completed }.count
-        }
-
-        var hasClearableJobs: Bool {
-            jobs.contains { $0.status.isTerminal }
-        }
-
-        var hasCompletedJobs: Bool {
-            jobs.contains { $0.status == .completed }
-        }
-
-        /// Files still waiting or in flight: the only count the bar shows, so it stays honest
-        /// even when a second batch is enqueued before the first drains.
-        var remainingCount: Int {
-            jobs.filter { !$0.status.isTerminal }.count
-        }
-
-        /// Share of the current queue that has landed, counting partial progress of the file in
-        /// flight. `nil` when nothing is queued.
-        var overallProgress: Double? {
-            guard !jobs.isEmpty else { return nil }
-            let inFlight = jobs.filter { $0.status == .uploading }.map(\.progress).reduce(0, +)
-            return (Double(completedCount) + inFlight) / Double(jobs.count)
-        }
-
-        var estimatedSecondsRemaining: Double? {
-            guard let current = currentJob, let fileSeconds = current.estimatedSecondsRemaining,
-                  let rate = current.fractionPerSecond else { return nil }
-            let queued = jobs.filter { $0.status == .queued }.count
-            return fileSeconds + Double(queued) / rate
         }
     }
 
@@ -145,8 +39,6 @@ public struct UploadsFeature {
         case retryAllFailedTapped
         case clearFinishedTapped
         case clearCompletedTapped
-        case sheetPresented(Bool)
-        case barTapped
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -197,7 +89,7 @@ public struct UploadsFeature {
                 // still "uploading" long past any real transfer, which means it wedged.
                 let cutoff = date.now.addingTimeInterval(-Constants.wedgedUploadAge)
                 let stalled = state.jobs.filter { job in
-                    (job.status.isFailed && job.isTransportFailure)
+                    job.status.isInterrupted
                         || (job.status == .uploading && (job.startedAt ?? date.now) < cutoff)
                 }
                 guard !stalled.isEmpty else { return sweep }
@@ -209,11 +101,15 @@ public struct UploadsFeature {
                     guard job.autoRetryCount < Constants.maxAutoRetries, uploadStaging.sourceExists(job.fileURL) else {
                         // A failed job keeps the error it really failed with; only a wedged upload, which
                         // never produced one, gets the generic message.
-                        if !job.status.isFailed {
+                        switch job.status {
+                        case let .interrupted(message):
+                            state.jobs[id: job.id]?.status = .failed(message)
+                        case .failed:
+                            break
+                        case .queued, .uploading, .completed:
                             state.jobs[id: job.id]?.status = .failed(L10n.Uploads.failedGeneric)
                             hasNewlyFailed = true
                         }
-                        state.jobs[id: job.id]?.isTransportFailure = false
                         continue
                     }
                     state.jobs[id: job.id]?.status = .queued
@@ -259,8 +155,10 @@ public struct UploadsFeature {
                     state.jobs[id: id]?.progress = 1
                     discardEffect = discard([job.fileURL])
                 case let .failure(error):
-                    state.jobs[id: id]?.status = .failed(Self.message(for: error))
-                    state.jobs[id: id]?.isTransportFailure = Self.isTransportFailure(error)
+                    let message = Self.message(for: error)
+                    state.jobs[id: id]?.status = Self.isTransportFailure(error)
+                        ? .interrupted(message)
+                        : .failed(message)
                 }
 
                 if state.jobs.contains(where: { $0.status == .queued }) {
@@ -272,9 +170,6 @@ public struct UploadsFeature {
                 let stagedURL = state.jobs[id: id]?.fileURL
                 let wasPending = state.jobs[id: id].map { !$0.status.isTerminal } ?? false
                 state.jobs.remove(id: id)
-                if state.jobs.isEmpty {
-                    state.isSheetPresented = false
-                }
                 // Cancelling the last pending job means no upload response will announce the
                 // drain, so files that already landed still need their folder refresh and toast.
                 let finished: Effect<Action> = wasPending && !state.isActive && state.completedCount > 0
@@ -294,11 +189,10 @@ public struct UploadsFeature {
                     ? .send(.delegate(.queueFinished(state.finishSummary)))
                     : .none
                 state.jobs.removeAll()
-                state.isSheetPresented = false
                 return .merge(cancels + [discard(stagedURLs), finished])
 
             case let .retryTapped(id):
-                guard case .failed = state.jobs[id: id]?.status else { return .none }
+                guard state.jobs[id: id]?.status.isFailed == true else { return .none }
                 state.jobs[id: id]?.status = .queued
                 state.jobs[id: id]?.progress = 0
                 state.jobs[id: id]?.autoRetryCount = 0
@@ -320,14 +214,6 @@ public struct UploadsFeature {
             case .clearCompletedTapped:
                 return clear(&state) { $0 == .completed }
 
-            case let .sheetPresented(isPresented):
-                state.isSheetPresented = isPresented
-                return .none
-
-            case .barTapped:
-                state.isSheetPresented = true
-                return .none
-
             case .delegate:
                 return .none
             }
@@ -339,9 +225,6 @@ public struct UploadsFeature {
     private func clear(_ state: inout State, where shouldClear: (UploadJob.Status) -> Bool) -> Effect<Action> {
         let stagedURLs = state.jobs.filter { shouldClear($0.status) }.map(\.fileURL)
         state.jobs.removeAll { shouldClear($0.status) }
-        if state.jobs.isEmpty {
-            state.isSheetPresented = false
-        }
         return discard(stagedURLs)
     }
 

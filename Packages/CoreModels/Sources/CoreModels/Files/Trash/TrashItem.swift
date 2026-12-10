@@ -19,9 +19,9 @@ public struct TrashListing: Decodable, Equatable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        isEnabled = try container.decodeIfPresent(Bool.self, forKey: .enabled) ?? false
+        isEnabled = try container.value(.enabled, false)
         retentionDays = try container.decodeIfPresent(Int.self, forKey: .retentionDays)
-        items = try container.decodeIfPresent([TrashItem].self, forKey: .items) ?? []
+        items = try container.value(.items, [])
     }
 }
 
@@ -76,18 +76,15 @@ public struct TrashItem: Decodable, Equatable, Identifiable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decode(String.self, forKey: .id)
         name = try container.decode(String.self, forKey: .name)
-        isDirectory = try container.decodeIfPresent(String.self, forKey: .kind) == TrashEntry.directoryKind
+        isDirectory = try container.decodeIfPresent(String.self, forKey: .kind) == FileItem.directoryKind
         size = try container.decodeIfPresent(Int64.self, forKey: .size)
         deletedAt = try container.decodeIfPresent(String.self, forKey: .deletedAt).flatMap(ServerTimestamp.date(from:))
         expiresAt = try container.decodeIfPresent(String.self, forKey: .expiresAt).flatMap(ServerTimestamp.date(from:))
-        deletedBy = try container.decodeIfPresent(DeletedBy.self, forKey: .deletedBy) ?? DeletedBy(
-            label: nil,
-            isYou: false
-        )
+        deletedBy = try container.value(.deletedBy, DeletedBy(label: nil, isYou: false))
         location = try container.decodeIfPresent(Location.self, forKey: .location)
         openPath = try container.decodeIfPresent(String.self, forKey: .openPath)
-        isAvailable = try container.decodeIfPresent(Bool.self, forKey: .available) ?? true
-        shareCount = try container.decodeIfPresent(Int.self, forKey: .shareCount) ?? 0
+        isAvailable = try container.value(.available, true)
+        shareCount = try container.value(.shareCount, 0)
     }
 
     /// Whole days left before the server removes it for good, never negative; `nil` when unknown.
@@ -120,7 +117,7 @@ public struct TrashItem: Decodable, Equatable, Identifiable, Sendable {
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             label = try container.decodeIfPresent(String.self, forKey: .label)
-            isYou = try container.decodeIfPresent(Bool.self, forKey: .isYou) ?? false
+            isYou = try container.value(.isYou, false)
         }
     }
 
@@ -144,7 +141,7 @@ public struct TrashItem: Decodable, Equatable, Identifiable, Sendable {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             isPersonal = try container.decodeIfPresent(String.self, forKey: .kind) == "personal"
             name = try container.decodeIfPresent(String.self, forKey: .name)
-            parent = try container.decodeIfPresent(String.self, forKey: .parent) ?? ""
+            parent = try container.value(.parent, "")
         }
     }
 }
@@ -163,8 +160,6 @@ public struct TrashFolderListing: Decodable, Equatable, Sendable {
 }
 
 public struct TrashEntry: Decodable, Equatable, Identifiable, Sendable {
-    static let directoryKind = "directory"
-
     public let name: String
     public let isDirectory: Bool
     public let size: Int64?
@@ -196,11 +191,11 @@ public struct TrashEntry: Decodable, Equatable, Identifiable, Sendable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
-        isDirectory = try container.decodeIfPresent(String.self, forKey: .kind) == Self.directoryKind
+        isDirectory = try container.decodeIfPresent(String.self, forKey: .kind) == FileItem.directoryKind
         size = try container.decodeIfPresent(Int64.self, forKey: .size)
         modifiedAt = try container.decodeIfPresent(String.self, forKey: .modifiedAt)
             .flatMap(ServerTimestamp.date(from:))
-        shareCount = try container.decodeIfPresent(Int.self, forKey: .shareCount) ?? 0
+        shareCount = try container.value(.shareCount, 0)
     }
 
     /// The path of this entry inside the deleted folder, given the folder path being shown.
@@ -230,7 +225,7 @@ public struct TrashActionResult: Decodable, Equatable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        items = try container.decodeIfPresent([Entry].self, forKey: .items) ?? []
+        items = try container.value(.items, [])
     }
 
     public var succeeded: [Entry] {
@@ -288,17 +283,16 @@ public struct TrashActionResult: Decodable, Equatable, Sendable {
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             key = try container.decodeIfPresent(String.self, forKey: .id)
-                ?? container.decodeIfPresent(String.self, forKey: .entry)
-                ?? ""
-            let status = try container.decodeIfPresent(String.self, forKey: .status) ?? ""
+                ?? container.decodeIfPresent(String.self, forKey: .entry) ?? ""
+            let status = try container.value(.status, "")
             let reason = try container.decodeIfPresent(String.self, forKey: .reason)
             self.status = Status(serverValue: status, reason: reason)
             name = try container.decodeIfPresent(String.self, forKey: .name)
             restoredName = try container.decodeIfPresent(String.self, forKey: .restoredName)
             path = try container.decodeIfPresent(String.self, forKey: .path)
-            isRenamed = try container.decodeIfPresent(Bool.self, forKey: .renamed) ?? false
-            sharesRestored = try container.decodeIfPresent(Int.self, forKey: .sharesRestored) ?? 0
-            sharesDropped = try container.decodeIfPresent(Int.self, forKey: .sharesDropped) ?? 0
+            isRenamed = try container.value(.renamed, false)
+            sharesRestored = try container.value(.sharesRestored, 0)
+            sharesDropped = try container.value(.sharesDropped, 0)
         }
     }
 

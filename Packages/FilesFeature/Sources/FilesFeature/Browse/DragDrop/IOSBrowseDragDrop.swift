@@ -183,16 +183,28 @@
     }
 
     private enum PreviewFixture {
-        static let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+        static let serverURL = SampleServer.cloudURL
         static let scope = "preview"
-        static let folder = FileItem(name: "Projects", path: "", dateModified: .distantPast, size: 0, kind: "directory")
-        static let file = FileItem(name: "report.pdf", path: "", dateModified: .distantPast, size: 1_024, kind: "pdf")
+        static let folder = FileItem(
+            name: SampleName.projects,
+            path: "",
+            dateModified: .distantPast,
+            size: 0,
+            kind: FileItem.directoryKind
+        )
+        static let file = FileItem(
+            name: SampleName.reportPDF,
+            path: "",
+            dateModified: .distantPast,
+            size: 1_024,
+            kind: "pdf"
+        )
     }
 
     @MainActor
     private func previewRow(_ item: FileItem, canMove: Bool, canUpload: Bool) -> some View {
         Label { Text(item.name) } icon: {
-            (item.isDirectory ? IconKit.folderFill : IconKit.document).iconFrame(.iconSmall)
+            item.typeIcon.iconFrame(.iconSmall)
         }
         .modifier(IOSRowDragDrop(
             item: item, serverURL: PreviewFixture.serverURL, scope: PreviewFixture.scope,

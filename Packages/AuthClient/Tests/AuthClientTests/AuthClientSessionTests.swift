@@ -209,7 +209,7 @@ struct AuthClientSessionTests: AuthClientLiveHarness {
     @Test("loadSession throws when the stored blob can't be decoded")
     func loadSessionCorruptBlob() async throws {
         let keychain = KeychainClient.inMemory()
-        try keychain.save(TestStorageKey.storedSessions, Data("not json".utf8))
+        try keychain.save(TestStorageKey.storedSessions, Data(TestFailure.notJSON.utf8))
         let client = makeClient(cookieStorage: makeCookieStorage(), keychainClient: keychain, handler: okHandler())
 
         await #expect(throws: AuthClientError.self) {

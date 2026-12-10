@@ -15,20 +15,20 @@ struct SearchHitActionsTests {
     }
 
     private let hit = SearchResultItem(
-        name: TestFile.report,
+        name: SampleName.reportPDF,
         path: TestFolder.docs,
         kind: SearchResultItem.fileKind,
         isNameMatch: true
     )
     private let folderHit = SearchResultItem(
-        name: TestFolder.photos,
+        name: SampleName.photos,
         path: TestFolder.docs,
         kind: SearchResultItem.directoryKind,
         isNameMatch: true
     )
 
     private func searching() -> BrowseFeature.State {
-        var state = BrowseFixtures.loadedState(TestFolder.documents)
+        var state = BrowseFixtures.loadedState(SampleName.documents)
         state.searchQuery = TestSearch.term
         state.searchResults = [hit, folderHit]
         state.searchAnsweredTerm = TestSearch.term
@@ -58,7 +58,7 @@ struct SearchHitActionsTests {
 
         await store.send(.renameResponse(.success(.init(originalID: hit.id, renamed: renamed)))) {
             $0.searchResults = [renamedHit, folderHit]
-            $0.$undoStack.withLock { $0.record(FileUndoEntry(.renamed(renamed, previousName: TestFile.report))) }
+            $0.$undoStack.withLock { $0.record(FileUndoEntry(.renamed(renamed, previousName: SampleName.reportPDF))) }
         }
     }
 

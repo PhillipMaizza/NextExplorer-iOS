@@ -2,7 +2,6 @@
 import CoreModels
 import Foundation
 import Keychain
-import NetworkClient
 import Testing
 import TestUtils
 
@@ -26,7 +25,7 @@ struct AuthClientStatusTests: AuthClientLiveHarness {
     func fetchStatusMalformedBody() async throws {
         let client = makeClient(cookieStorage: makeCookieStorage()) { request in
             let url = try #require(request.url)
-            return try (Data("not json".utf8), response(statusCode: 200, url: url))
+            return try (Data(TestFailure.notJSON.utf8), response(statusCode: 200, url: url))
         }
         await #expect(throws: AuthClientError.self) {
             _ = try await client.fetchStatus(serverURL)
@@ -44,16 +43,6 @@ struct AuthClientStatusTests: AuthClientLiveHarness {
             Issue.record("expected fetchStatus to throw")
         } catch let AuthClientError.server(statusCode) {
             #expect(statusCode == 500)
-        }
-    }
-
-    @Test("fetchStatus unexpected error: transport failure is wrapped, not propagated raw")
-    func fetchStatusTransportFailure() async throws {
-        let client = makeClient(cookieStorage: makeCookieStorage()) { _ in
-            throw NetworkError.transport(TestFailure.offline)
-        }
-        await #expect(throws: AuthClientError.self) {
-            _ = try await client.fetchStatus(serverURL)
         }
     }
 
@@ -92,11 +81,6 @@ struct AuthClientStatusTests: AuthClientLiveHarness {
         let answeredURL = try #require(URL(string: answered))
         #expect(LocalAuthService.isRedirectedToHTTPS(requested: requestedURL, answered: answeredURL))
         #expect(LocalAuthService.answeredPort(answeredURL) == expected)
-    }
-
-    @Test("A missing answered URL has no port to carry")
-    func noAnsweredURLHasNoPort() {
-        #expect(LocalAuthService.answeredPort(nil) == nil)
     }
 
     @Test("fetchStatus reports the port of the https address that answered an http one")

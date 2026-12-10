@@ -22,6 +22,10 @@
         static let scrimLightOpacity: Double = 0.28
         static let zoomScale: CGFloat = 0.94
         static let separator = " \u{00B7} "
+
+        static func scrimOpacity(for colorScheme: ColorScheme) -> Double {
+            colorScheme == .dark ? scrimDarkOpacity : scrimLightOpacity
+        }
     }
 
     struct MacPeekCard<More: View>: View {
@@ -57,7 +61,7 @@
                 footer
             }
             .macPeekCardChrome()
-            .macKeyFocus($isFocused)
+            .regularKeyFocus($isFocused)
             .onAppear { isFocused = true }
             .onKeyPress(.space) {
                 onClose()
@@ -91,7 +95,7 @@
 
         private var header: some View {
             HStack(spacing: .space12) {
-                MacFileTile(item: item, size: MacPeekMetrics.iconSize, shouldShowPlayBadge: false)
+                FileTile(item: item, size: MacPeekMetrics.iconSize, shouldShowPlayBadge: false)
                 VStack(alignment: .leading, spacing: .space2) {
                     Text(item.name)
                         .type(.subtitle2)
@@ -104,22 +108,22 @@
                 .frame(maxWidth: .infinity, alignment: .leading)
                 if let onOpen {
                     Button(L10n.Browse.open, action: onOpen)
-                        .buttonStyle(.macDS(.primary))
+                        .buttonStyle(.regularDS(.primary))
                 }
                 if let onShare {
-                    MacIconButton(IconKit.link, label: L10n.Common.share, action: onShare)
+                    DSIconButton(IconKit.link, label: L10n.Common.share, action: onShare)
                 }
                 if showsMore {
-                    MacActionMenuSoleItem(content: more) { item in
-                        MacIconButton(item.icon, label: item.title, action: item.action)
+                    ActionMenuSoleItem(content: more) { item in
+                        DSIconButton(item.icon, label: item.title, action: item.action)
                     } many: {
-                        MacIconButton(IconKit.ellipsis, label: L10n.Common.more) { isMoreOpen.toggle() }
+                        DSIconButton(IconKit.ellipsis, label: L10n.Common.more) { isMoreOpen.toggle() }
                             .popover(isPresented: $isMoreOpen, arrowEdge: .bottom) {
-                                MacActionMenuPanel(content: more)
+                                ActionMenuPanel(content: more)
                             }
                     }
                 }
-                MacIconButton(IconKit.close, label: L10n.Common.close, action: onClose)
+                DSIconButton(IconKit.close, label: L10n.Common.close, action: onClose)
             }
             .padding(.leading, .space24)
             .padding(.trailing, .space16)
@@ -149,7 +153,7 @@
 
         var body: some View {
             HStack(spacing: .space4) {
-                MacKeyHint(key)
+                RegularKeyHint(key)
                 Text(title).type(.caption(.regular), style: .secondary)
             }
             .accessibilityElement(children: .combine)
@@ -164,9 +168,9 @@
         func body(content: Content) -> some View {
             content
                 .frame(maxWidth: MacPeekMetrics.maxWidth, maxHeight: MacPeekMetrics.maxHeight)
-                .background(Color.macCard, in: shape)
+                .background(Color.regularCard, in: shape)
                 .clipShape(shape)
-                .overlay(shape.strokeBorder(Color.macLine))
+                .overlay(shape.strokeBorder(Color.regularLine))
                 .shadow(
                     color: .black.opacity(MacPeekMetrics.shadowOpacity),
                     radius: MacPeekMetrics.shadowRadius,
@@ -182,20 +186,20 @@
     }
 
     private enum PreviewFixture {
-        static let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+        static let serverURL = SampleServer.cloudURL
         static let file = FileItem(
             name: "Product Brochure.pdf",
-            path: "Documents",
+            path: SampleName.documents,
             dateModified: .distantPast,
             size: 1_200_000,
             kind: "pdf"
         )
         static let folder = FileItem(
             name: "Contracts",
-            path: "Documents",
+            path: SampleName.documents,
             dateModified: .distantPast,
             size: 0,
-            kind: "directory"
+            kind: FileItem.directoryKind
         )
 
         @MainActor
@@ -213,11 +217,11 @@
                 onStep: { _ in },
                 onClose: {}
             ) {
-                MacActionMenuButton(L10n.Common.share, icon: IconKit.link) {}
+                ActionMenuButton(L10n.Common.share, icon: IconKit.link) {}
             }
             .padding(MacPeekMetrics.margin)
             .frame(width: 960, height: 820)
-            .background(Color.macChrome)
+            .background(Color.regularChrome)
         }
     }
 

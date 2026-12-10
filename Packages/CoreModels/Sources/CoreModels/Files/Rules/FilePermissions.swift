@@ -1,6 +1,5 @@
 import Foundation
 
-/// One of the three POSIX permission scopes.
 public enum PermissionScope: CaseIterable, Hashable, Sendable {
     case owner
     case group
@@ -80,17 +79,18 @@ public struct FilePermissions: Decodable, Equatable, Sendable {
         return String(repeating: "0", count: max(0, 3 - raw.count)) + raw
     }
 
-    /// Whether `scope` currently holds `right`.
     public func can(_ scope: PermissionScope, _ right: PermissionRight) -> Bool {
         permissionBits & (right.bit << scope.shift) != 0
     }
 
     public var grid: [PermissionScope: Set<PermissionRight>] {
-        var result: [PermissionScope: Set<PermissionRight>] = [:]
-        for scope in PermissionScope.allCases {
-            result[scope] = Set(PermissionRight.allCases.filter { can(scope, $0) })
-        }
-        return result
+        Self.grid(bits: permissionBits)
+    }
+
+    private static func grid(bits: Int) -> [PermissionScope: Set<PermissionRight>] {
+        Dictionary(uniqueKeysWithValues: PermissionScope.allCases.map { scope in
+            (scope, Set(PermissionRight.allCases.filter { bits & ($0.bit << scope.shift) != 0 }))
+        })
     }
 
     /// The three digit octal string a grid of rights maps to, for POSTing back to `chmod`.
@@ -105,11 +105,7 @@ public struct FilePermissions: Decodable, Equatable, Sendable {
         guard text.count == 3, text.allSatisfy({ ("0" ... "7").contains($0) }), let bits = Int(text, radix: 8) else {
             return nil
         }
-        var result: [PermissionScope: Set<PermissionRight>] = [:]
-        for scope in PermissionScope.allCases {
-            result[scope] = Set(PermissionRight.allCases.filter { bits & ($0.bit << scope.shift) != 0 })
-        }
-        return result
+        return grid(bits: bits)
     }
 
     public static func symbolicString(from grid: [PermissionScope: Set<PermissionRight>]) -> String {

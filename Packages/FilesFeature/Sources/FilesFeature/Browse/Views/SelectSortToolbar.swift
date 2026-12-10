@@ -3,107 +3,136 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-/// The "Select / Sort / Grid List" toolbar chrome shared by Browse, Favorites, and Downloads:
-/// the ellipsis menu with a "Select" entry, the top left Select All/Deselect All button plus
-/// trailing Cancel once selecting, the grid/list toggle, the grid settings button in grid mode, and
-/// the Trash button when the caller passes `onTrash`. What differs per screen: the sort menu's actual options, and what
-/// shows in the bottom bar while selecting: stays with
-/// each caller rather than being forced into this shared shape.
-@MainActor
-@ToolbarContentBuilder
-func selectSortToolbar(
-    isSelecting: Bool,
-    isAllSelected: Bool,
-    isSelectAvailable: Bool,
-    isGridView: Bool,
-    isViewModeAvailable: Bool = true,
-    onSelectModeToggled: @escaping () -> Void,
-    onSelectAllToggled: @escaping () -> Void,
-    onCancel: @escaping () -> Void,
-    onToggleViewMode: @escaping () -> Void,
-    onTrash: (() -> Void)? = nil,
-    @ViewBuilder extraMenuItems: () -> some View = { EmptyView() },
-    @ViewBuilder clipboardMenu: () -> some View = { EmptyView() },
-    @ViewBuilder sortMenu: () -> some View
-) -> some ToolbarContent {
-    #if os(macOS)
-        // Mac file lists are tables that select natively, so there is no select mode and
-        // no view toggle; the toolbar keeps only sort.
-        ToolbarItemGroup(placement: .navigation) {
-            sortMenu()
-                .labelStyle(.iconOnly)
-        }
-    #else
-        if isSelecting {
+struct MoreMenuItems: OptionSet {
+    let rawValue: Int
+
+    static let select = MoreMenuItems(rawValue: 1 << 0)
+    static let sort = MoreMenuItems(rawValue: 1 << 1)
+    static let viewMode = MoreMenuItems(rawValue: 1 << 2)
+    static let clipboard = MoreMenuItems(rawValue: 1 << 3)
+}
+
+#if os(iOS)
+    struct SelectSortState {
+        let isSelecting: Bool
+        let isAllSelected: Bool
+        let menuItems: MoreMenuItems
+        var isGridView = false
+    }
+
+    struct SelectSortActions {
+        let toggleSelectMode: () -> Void
+        let toggleSelectAll: () -> Void
+        var toggleViewMode: () -> Void = {}
+        var trash: (() -> Void)?
+    }
+
+    @MainActor
+    @ToolbarContentBuilder
+    func selectSortToolbar(
+        _ state: SelectSortState,
+        actions: SelectSortActions,
+        @ViewBuilder extraMenuItems: () -> some View = { EmptyView() },
+        @ViewBuilder clipboardMenu: () -> some View = { EmptyView() },
+        @ViewBuilder sortMenu: () -> some View
+    ) -> some ToolbarContent {
+        if state.isSelecting {
             ToolbarItem(placement: .topBarLeading) {
-                Button(action: onSelectAllToggled) {
+                Button(action: actions.toggleSelectAll) {
                     IconKit.selectAll
                 }
                 .buttonStyle(DSPressableButtonStyle())
-                .accessibilityLabelWithTooltip(isAllSelected ? L10n.Select.deselectAll : L10n.Select.selectAll)
+                .accessibilityLabelWithTooltip(state.isAllSelected ? L10n.Select.deselectAll : L10n.Select.selectAll)
             }
             ToolbarItem(placement: .primaryAction) {
-                SelectModeCancelButton(action: onCancel)
+                SelectModeCancelButton(action: actions.toggleSelectMode)
             }
         } else {
-            if let onTrash {
+            leadingTools(state, actions: actions)
+            if !state.menuItems.isEmpty {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(action: onTrash) {
-                        IconKit.delete
-                    }
-                    .buttonStyle(DSPressableButtonStyle())
-                    .accessibilityLabelWithTooltip(L10n.Trash.title)
-                    .accessibilityIdentifier(AccessibilityIdentifiers.Browse.trashButton)
+                    moreMenu(
+                        state,
+                        actions: actions,
+                        extraMenuItems: extraMenuItems,
+                        clipboardMenu: clipboardMenu,
+                        sortMenu: sortMenu
+                    )
                 }
-                if #available(iOS 26.0, *) {
-                    ToolbarSpacer(.fixed, placement: .topBarTrailing)
-                }
-            }
-            if isGridView, isViewModeAvailable {
-                ToolbarItem(placement: .topBarTrailing) {
-                    GridSettingsButton()
-                }
-                if #available(iOS 26.0, *) {
-                    ToolbarSpacer(.fixed, placement: .topBarTrailing)
-                }
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                Menu {
-                    clipboardMenu()
-                    if isSelectAvailable {
-                        Button {
-                            // Select mode swaps this menu's button for Cancel, so it waits for the
-                            // menu to close into its button first; swapped at once, the menu popped off.
-                            Task {
-                                try? await DSMotion.waitForStep(DSMotion.menuCloseDuration)
-                                onSelectModeToggled()
-                            }
-                        } label: {
-                            Label { Text(L10n.Common.select) } icon: { IconKit.select }
-                        }
-                    }
-                    sortMenu()
-                    if isViewModeAvailable {
-                        Button(action: onToggleViewMode) {
-                            Label {
-                                Text(isGridView ? L10n.Select.listView : L10n.Select.gridView)
-                            } icon: {
-                                isGridView ? IconKit.listBullet : IconKit.squareGrid
-                            }
-                        }
-                    }
-                    extraMenuItems()
-                } label: {
-                    IconKit.moreOptions.foregroundStyle(Color.primaryDS)
-                }
-                // Menu glyphs follow the tint: primary like the system's own menus, not the accent.
-                .tint(Color.primaryDS)
-                .accessibilityLabelWithTooltip(L10n.Common.more)
-                .accessibilityIdentifier(AccessibilityIdentifiers.Browse.moreMenu)
             }
         }
-    #endif
-}
+    }
+
+    @MainActor
+    @ToolbarContentBuilder
+    private func leadingTools(_ state: SelectSortState, actions: SelectSortActions) -> some ToolbarContent {
+        if let trash = actions.trash {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(action: trash) {
+                    IconKit.delete
+                }
+                .buttonStyle(DSPressableButtonStyle())
+                .accessibilityLabelWithTooltip(L10n.Trash.title)
+                .accessibilityIdentifier(AccessibilityIdentifiers.Browse.trashButton)
+            }
+            if #available(iOS 26.0, *) {
+                ToolbarSpacer(.fixed, placement: .topBarTrailing)
+            }
+        }
+        if state.isGridView, state.menuItems.contains(.viewMode) {
+            ToolbarItem(placement: .topBarTrailing) {
+                GridSettingsButton()
+            }
+            if #available(iOS 26.0, *) {
+                ToolbarSpacer(.fixed, placement: .topBarTrailing)
+            }
+        }
+    }
+
+    @MainActor
+    private func moreMenu(
+        _ state: SelectSortState,
+        actions: SelectSortActions,
+        @ViewBuilder extraMenuItems: () -> some View,
+        @ViewBuilder clipboardMenu: () -> some View,
+        @ViewBuilder sortMenu: () -> some View
+    ) -> some View {
+        Menu {
+            if state.menuItems.contains(.clipboard) {
+                clipboardMenu()
+            }
+            if state.menuItems.contains(.select) {
+                Button {
+                    let toggleSelectMode = actions.toggleSelectMode
+                    Task {
+                        try? await DSMotion.waitForStep(DSMotion.menuCloseDuration)
+                        toggleSelectMode()
+                    }
+                } label: {
+                    Label { Text(L10n.Common.select) } icon: { IconKit.select }
+                }
+            }
+            if state.menuItems.contains(.sort) {
+                sortMenu()
+            }
+            if state.menuItems.contains(.viewMode) {
+                Button(action: actions.toggleViewMode) {
+                    Label {
+                        Text(state.isGridView ? L10n.Select.listView : L10n.Select.gridView)
+                    } icon: {
+                        state.isGridView ? IconKit.listBullet : IconKit.squareGrid
+                    }
+                }
+            }
+            extraMenuItems()
+        } label: {
+            IconKit.moreOptions.foregroundStyle(Color.primaryDS)
+        }
+        .tint(Color.primaryDS)
+        .accessibilityLabelWithTooltip(L10n.Common.more)
+        .accessibilityIdentifier(AccessibilityIdentifiers.Browse.moreMenu)
+    }
+#endif
 
 /// Cancel while selecting: hides the circles first through the screen's `selectModeChrome`, then
 /// ends select mode; with no chrome around it, it ends select mode at once.

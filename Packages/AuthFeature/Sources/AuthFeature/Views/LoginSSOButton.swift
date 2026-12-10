@@ -17,7 +17,7 @@ struct LoginSSOButton: View {
         DSAnimatedButton(
             phase: phase,
             isCollapsed: isCollapsed,
-            style: phase == .success || isSSOOnly ? .primary : .outline,
+            style: phase.buttonStyle(isSSOOnly: isSSOOnly),
             size: .medium,
             isHitEnabled: !isCollapsed,
             action: action

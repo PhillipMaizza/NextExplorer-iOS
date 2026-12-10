@@ -21,9 +21,9 @@ public extension Color {
     /// derived tone rather than a third hand tuned light/dark pair to maintain.
     static let tertiaryDS = Color.secondaryDS.opacity(Constants.tertiaryOpacity)
     #if os(macOS)
-        static let secondaryText = Color.macChromeSecondary
-        static let tertiaryText = Color.macChromeTertiary
-        static let disabledText = Color.macChromeDisabled
+        static let secondaryText = Color.regularChromeSecondary
+        static let tertiaryText = Color.regularChromeTertiary
+        static let disabledText = Color.regularChromeDisabled
     #else
         static let secondaryText = Color.secondaryDS
         static let tertiaryText = Color.tertiaryDS
@@ -31,7 +31,6 @@ public extension Color {
     #endif
     static let positive = Color("Success", bundle: .module)
     static let attention = Color("Warning", bundle: .module)
-    /// Negative/error feedback.
     static let negative = Color("Danger", bundle: .module)
     /// Danger/success tuned for use AS TEXT: lighter in dark mode so error/success copy stays
     /// AA legible on the elevated dark `backgroundSecondary` surface, where the saturated fill
@@ -39,7 +38,6 @@ public extension Color {
     /// which must keep white on fill contrast.
     static let negativeText = Color("DangerText", bundle: .module)
     static let positiveText = Color("SuccessText", bundle: .module)
-    /// Default screen background.
     static let backgroundPrimary = Color("Background", bundle: .module)
     static let backgroundSecondary = Color("Surface", bundle: .module)
     /// Default element divider/border (input fields, dividers).

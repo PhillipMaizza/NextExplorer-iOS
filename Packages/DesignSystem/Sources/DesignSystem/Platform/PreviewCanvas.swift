@@ -3,12 +3,9 @@ import SwiftUI
 /// Canvas sizes for `#Preview`s, so every preview of the same kind of screen uses one named size
 /// instead of picking its own numbers.
 public enum PreviewCanvas {
-    /// A main or Browse window.
     case window
-    /// The Mac Settings window, sidebar included.
     case settingsWindow
     case settingsPane
-    /// A file table on its own.
     case table
     /// The Get Info inspector column.
     case inspector
@@ -16,7 +13,6 @@ public enum PreviewCanvas {
     case sheet
     /// A small dialog, popover or preview surface.
     case dialog
-    /// A single control or row.
     case control
 
     public var size: CGSize {

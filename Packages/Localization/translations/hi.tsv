@@ -2,6 +2,7 @@
 common.cancel	रद्द करें
 common.save	सहेजें
 common.edit	संपादित करें
+common.create	बनाएं
 common.retry	पुनः प्रयास करें
 common.delete	हटाएं
 common.remove	निकालें
@@ -69,14 +70,14 @@ browse.actionRefreshSize	आकार रीफ़्रेश करें
 browse.actionExtract	निकालें
 browse.actionExtractHere	यहाँ निकालें
 browse.actionVersions	संस्करण
-browse.actionShowAllVersions	सभी संस्करण दिखाएँ…
+browse.actionShowAllVersions	सभी संस्करण दिखाएँ
 browse.downloadAsTitle	%lld आइटम इस रूप में डाउनलोड करें
 browse.downloadOneArchive	एक संग्रह
 browse.downloadSeparateFiles	अलग फ़ाइलें
 browse.downloadSeparateFilesHint	हर फ़ोल्डर अपनी अलग ZIP के रूप में आता है।
 browse.downloadSaveTo	यहाँ सहेजें
 browse.downloadToFilesApp	फ़ाइलें
-browse.downloadToShareSheet	साझा करें…
+browse.downloadToShareSheet	साझा करें
 browse.actionCompress	संपीड़ित करें
 browse.actionDownload	डाउनलोड करें
 browse.actionAddToFavorites	पसंदीदा में जोड़ें
@@ -112,8 +113,8 @@ browse.destinationPickerMoveTitle	यहां ले जाएं
 browse.destinationPickerConfirmMove	यहां ले जाएं
 browse.destinationPickerCopyTitle	यहां कॉपी करें
 browse.destinationPickerConfirmCopy	यहां कॉपी करें
-browse.actionMoveTo	यहां ले जाएं…
-browse.actionCopyTo	यहां कॉपी करें…
+browse.actionMoveTo	यहां ले जाएं
+browse.actionCopyTo	यहां कॉपी करें
 browse.destinationPickerNoFolders	यहां कोई फ़ोल्डर नहीं
 browse.destinationPickerLoadFailed	फ़ोल्डर लोड नहीं कर सके।
 browse.destinationPickerRecent	हाल के
@@ -442,6 +443,8 @@ settings.clearCacheMessage	यह इस खाते के ऑफ़लाइ�
 settings.signOutAlertTitle	साइन आउट करें?
 settings.signOutMessage	अपनी फ़ाइलों तक पहुंचने के लिए आपको फिर से साइन इन करना होगा।
 settings.signOutButton	साइन आउट करें
+settings.switchAccountButton	बदलें
+settings.signOutOfAccount	%@ से साइन आउट करें
 settings.signingOut	साइन आउट हो रहा है…
 settings.dateFormatNavigationTitle	तिथि प्रारूप
 settings.dateFormatShowTime	समय दिखाएं
@@ -670,7 +673,6 @@ browse.searchTooShort	सबफ़ोल्डर में खोजने क�
 browse.searchStoppedEarly	खोज अपनी समय सीमा पर रुक गई। अब तक मिले परिणाम ये हैं।
 browse.searchFirstOnly	पहले %lld परिणाम। और देखने के लिए खोज सीमित करें।
 browse.searchShowMore	और दिखाएँ
-browse.searchMatchColumn	मिलान
 browse.searchMatchedByName	नाम
 browse.searchMatchedByContent	सामग्री
 browse.searchMatchedByBoth	नाम और सामग्री
@@ -755,7 +757,7 @@ offline.preferOfflineToggle	डाउनलोड की गई कॉपी च
 offline.preferOfflineSubtitle	उपलब्ध होने पर स्ट्रीम करने के बजाय डाउनलोड किया गया वीडियो उपयोग करें।
 offline.tunnelSpeedNote	किसी रिमोट टनल के ज़रिए अपने सर्वर तक पहुँचने से डाउनलोड धीमे हो सकते हैं। बड़ी फ़ाइलों के लिए, उसी नेटवर्क से कनेक्ट करें और अपने सर्वर का लोकल पता इस्तेमाल करें।
 menu.about	NextExplorer के बारे में
-menu.rateApp	NextExplorer को रेट करें…
+menu.rateApp	NextExplorer को रेट करें
 menu.support	NextExplorer सहायता
 menu.redo	फिर से करें
 menu.undo	पहले जैसा करें
@@ -773,7 +775,7 @@ browse.clipboardCutOne	%@ ले जाने के लिए तैयार
 browse.clipboardCutMany	%lld आइटम ले जाने के लिए तैयार
 menu.enclosingFolder	मूल फ़ोल्डर
 common.more	और
-openWith.print	प्रिंट करें…
+openWith.print	प्रिंट करें
 select.slideTipTitle	चुनने के लिए स्लाइड करें
 select.slideTipMessage	एक साथ कई आइटम चुनने के लिए उन पर उंगली को बगल की ओर स्लाइड करें।
 settings.rowAppearance	रूप-रंग
@@ -800,12 +802,11 @@ downloadQueue.timeLeft	%@ बाकी
 browse.sectionPersonal	व्यक्तिगत
 browse.downloadSavedTo	%@ में सहेजा गया
 browse.downloadSavedAllTo	%1$lld आइटम %2$@ में सहेजे गए
-macSettings.labelFormat	%@:
-macSettings.addAccount	खाता जोड़ें…
+macSettings.addAccount	खाता जोड़ें
 macSettings.accountSettings	खाता सेटिंग्स
 macSettings.switchAccountHeader	खाता बदलें
-macSettings.changePassword	पासवर्ड बदलें…
-macSettings.signOut	साइन आउट करें…
+macSettings.changePassword	पासवर्ड बदलें
+macSettings.signOut	साइन आउट करें
 macSettings.switchAccount	इस खाते पर स्विच करें
 macSettings.username	उपयोगकर्ता नाम
 macSettings.email	ईमेल
@@ -816,7 +817,7 @@ macSettings.status	स्थिति
 macSettings.statusSignedIn	साइन इन है
 macSettings.cache	कैश
 macSettings.cachedFiles	कैश की गई फ़ाइलें
-macSettings.support	सहायता और समर्थन…
+macSettings.support	सहायता और समर्थन
 macSettings.permission	अनुमति
 macSettings.icon	आइकन
 menu.go	जाएँ
@@ -831,13 +832,12 @@ fileInfo.rowSoftware	सॉफ़्टवेयर
 fileInfo.sectionVersions	संस्करण
 fileInfo.versionsNone	कोई पिछला संस्करण नहीं
 fileInfo.versionsLoadFailed	संस्करण लोड नहीं हो सके। कनेक्शन जाँचें और फिर से कोशिश करें।
-fileInfo.versionRestore	पुनर्स्थापित करें…
+fileInfo.versionRestore	पुनर्स्थापित करें
 fileInfo.restoreTitle	यह संस्करण पुनर्स्थापित करें?
 fileInfo.restoreMessage	फ़ाइल %@ की स्थिति में लौट आएगी। इसकी मौजूदा सामग्री एक संस्करण के रूप में रखी जाएगी।
 fileInfo.restoreConfirm	पुनर्स्थापित करें
 fileInfo.sectionSharing	साझाकरण
 fileInfo.notShared	कोई साझा लिंक नहीं
-fileInfo.createLink	लिंक बनाएं
 fileInfo.newLink	नया लिंक
 fileInfo.versionCurrent	वर्तमान
 fileInfo.quickFavorite	पसंदीदा
@@ -845,10 +845,11 @@ fileInfo.versionActions	संस्करण कार्रवाइयाँ
 fileInfo.versionViewText	टेक्स्ट देखें
 fileInfo.versionTextTruncated	इस संस्करण का केवल शुरुआती हिस्सा दिखाया जा रहा है।
 fileInfo.versionReplaced	%@ बदल दिया गया।
-fileInfo.versionDownload	डाउनलोड करें…
+fileInfo.versionRestored	%@ का पिछला संस्करण पुनर्स्थापित किया गया।
+fileInfo.versionDownload	डाउनलोड करें
 fileInfo.versionSaveCopy	प्रति के रूप में सहेजें
-fileInfo.versionRename	नाम बदलें…
-fileInfo.versionReplace	दूसरी फ़ाइल बदलें…
+fileInfo.versionRename	नाम बदलें
+fileInfo.versionReplace	दूसरी फ़ाइल बदलें
 fileInfo.replaceTitle	यह फ़ाइल बदलें?
 fileInfo.replaceMessage	%1$@ को %2$@ के संस्करण से बदला जाएगा। इसकी मौजूदा सामग्री एक संस्करण के रूप में रखी जाएगी।
 fileInfo.renameTitle	संस्करण का नाम बदलें
@@ -856,14 +857,14 @@ fileInfo.renamePlaceholder	संस्करण का नाम
 fileInfo.versionPin	यह संस्करण रखें
 fileInfo.versionUnpin	यह संस्करण रखना बंद करें
 fileInfo.versionKept	रखा गया
-fileInfo.versionDelete	हटाएँ…
+fileInfo.versionDelete	हटाएँ
 fileInfo.deleteTitle	यह संस्करण हटाएँ?
-fileInfo.deleteAll	सभी संस्करण हटाएँ…
+fileInfo.deleteAll	सभी संस्करण हटाएँ
 fileInfo.deleteAllTitle	सभी संस्करण हटाएँ?
 fileInfo.deleteMessage	हटाए गए संस्करण हमेशा के लिए चले जाते हैं। फ़ाइल वैसी ही रहती है।
-macSettings.choose	चुनें…
+macSettings.choose	चुनें
 menu.forward	आगे
-menu.goToFolder	फ़ोल्डर पर जाएँ…
+menu.goToFolder	फ़ोल्डर पर जाएँ
 menu.goToFolderTitle	फ़ोल्डर पर जाएँ:
 menu.copyPath	पथ कॉपी करें
 menu.recentFolders	हाल के फ़ोल्डर
@@ -1180,7 +1181,7 @@ versionedFiles.newest	नवीनतम: %@
 versionedFiles.versionPinned	पिन किया
 versionedFiles.versionUnavailable	उपलब्ध नहीं
 versionedFiles.versionBy	%@ द्वारा
-versionedFiles.deleteSelectedNone	हटाने के लिए संस्करण चुनें
+versionedFiles.deleteSelectedNone	चुने हुए हटाएँ
 versionedFiles.deleteSelected	चुने हुए हटाएँ (%lld)
 versionedFiles.deleteAll	सभी संस्करण हटाएँ
 versionedFiles.confirmAllTitle	"%@" के सभी संस्करण हटाएँ?
@@ -1266,7 +1267,7 @@ twoFactor.copyCodesButton	कोड कॉपी करें
 twoFactor.copyKeyAccessibilityLabel	सेटअप कुंजी कॉपी करें
 twoFactor.enrollIntro	इस QR कोड को अपने ऑथेंटिकेटर ऐप से स्कैन करें, या कुंजी हाथ से टाइप करें। फिर ऐप में दिखने वाला 6 अंकों का कोड दर्ज करें।
 twoFactor.keyLabel	सेटअप कुंजी
-twoFactor.manageButton	प्रबंधित करें…
+twoFactor.manageButton	प्रबंधित करें
 twoFactor.navigationTitle	दो-चरणीय प्रमाणीकरण
 twoFactor.newCodesButton	नए रिकवरी कोड पाएं
 twoFactor.offIntro	साइन इन में दूसरा चरण जोड़ें। पासवर्ड के बाद आप ऑथेंटिकेटर ऐप से एक कोड दर्ज करेंगे।
@@ -1300,7 +1301,6 @@ search.onDevice	डिवाइस पर
 search.remote	रिमोट
 search.inOtherFolders	अन्य फ़ोल्डरों में
 search.volumes	वॉल्यूम
-search.noMatchesAnywhere	“%@” के लिए कहीं कोई परिणाम नहीं।
 search.nothingInThisFolder	इस फ़ोल्डर में “%@” नाम वाला या उसे शामिल करने वाला कुछ नहीं है।
 search.showAllEverywhere	हर जगह के सभी परिणाम दिखाएँ
 offline.tabEmpty	अभी कुछ भी ऑफ़लाइन उपलब्ध नहीं है। किसी फ़ाइल या फ़ोल्डर पर “ऑफ़लाइन उपलब्ध” चुनें।
@@ -1362,7 +1362,7 @@ trash.deletedByShareLink	शेयर लिंक
 trash.deletedByUnknown	अज्ञात
 trash.deletedBy	%@ द्वारा हटाया गया
 trash.restore	पुनर्स्थापित करें
-trash.restoreTo	कहीं और पुनर्स्थापित करें…
+trash.restoreTo	कहीं और पुनर्स्थापित करें
 trash.restoreToTitle	कहीं और पुनर्स्थापित करें
 trash.restoreHere	यहाँ पुनर्स्थापित करें
 trash.restoreFolder	पूरा फ़ोल्डर पुनर्स्थापित करें
@@ -1499,6 +1499,7 @@ requireSignIn.toggle	साइन इन ज़रूरी करें
 # Mac empty state guides.
 emptyGuide.goToBrowse	ब्राउज़ करें पर जाएँ
 emptyGuide.favoritesTitle	फ़ोल्डर बस एक क्लिक दूर
+emptyGuide.favoritesTitleTouch	फ़ोल्डर बस एक टैप दूर
 emptyGuide.favoritesBody	ब्राउज़ करें में किसी फ़ोल्डर पर राइट क्लिक करें और “%1$@” चुनें।\nवह यहाँ दिखेगा, और “%2$@” से उसे अपना नाम, रंग और आइकन मिलता है।
 emptyGuide.favoritesBodyTouch	ब्राउज़ करें में किसी फ़ोल्डर को दबाकर रखें और “%1$@” चुनें।\nवह यहाँ दिखेगा, और “%2$@” से उसे अपना नाम, रंग और आइकन मिलता है।
 emptyGuide.sharedTitle	लिंक से शेयर करें
@@ -1538,7 +1539,12 @@ emptyGuide.serverProblemTitle	सर्वर में समस्या आ�
 emptyGuide.serverProblemBody	यह फ़ोल्डर अभी नहीं खुल सका। सर्वर व्यस्त हो सकता है या फिर से शुरू हो रहा हो, इसलिए दोबारा कोशिश करना आमतौर पर काम करता है।
 emptyGuide.goBack	वापस जाएँ
 emptyGuide.errorCode	त्रुटि %lld
-browse.serverProblemFooter	सर्वर में समस्या आई।
+emptyGuide.searchNoMatchesTitle	“%@” के लिए कोई परिणाम नहीं
+emptyGuide.searchNoMatchesTip	वर्तनी जाँचें, या सभी फ़ोल्डरों में खोजें।
+emptyGuide.searchNoMatchesAnywhereTip	वर्तनी जाँचें, या नाम का कोई हिस्सा आज़माएँ।
+emptyGuide.searchFailedTitle	खोज पूरी नहीं हुई
+emptyGuide.clearSearch	खोज साफ़ करें
+emptyGuide.searchFailedBanner	सर्वर पर खोज पूरी नहीं हुई।
 settings.sectionFolders	फ़ोल्डर
 browse.actionOpenAtLaunch	लॉन्च पर खोलें
 browse.actionStopOpeningAtLaunch	लॉन्च पर खोलना बंद करें
@@ -1548,7 +1554,8 @@ settings.rowOpensAtLaunch	लॉन्च पर खुलता है
 settings.launchFolderTopLevel	सबसे ऊपरी स्तर
 settings.launchFolderClear	साफ़ करें
 settings.launchFolderFooter	बदलने के लिए किसी फ़ोल्डर को देर तक दबाएँ और लॉन्च पर खोलें चुनें, या ऊपर के फ़ोल्डर पर टैप करें। इस सर्वर पर सिर्फ़ %@ के लिए।
-settings.launchFolderFooterMac	बदलने के लिए किसी फ़ोल्डर पर राइट क्लिक करें और लॉन्च पर खोलें चुनें, या चुनें… पर क्लिक करें।
+settings.launchFolderFooterMac	बदलने के लिए किसी फ़ोल्डर पर राइट क्लिक करें और लॉन्च पर खोलें चुनें, या चुनें पर क्लिक करें।
+settings.launchFolderFooterTouch	बदलने के लिए किसी फ़ोल्डर को दबाकर रखें और लॉन्च पर खोलें चुनें, या चुनें पर टैप करें।
 settings.launchFolderAccount	इस सर्वर पर %@ के लिए
 media.playbackSpeed	प्लेबैक गति
 media.speedValue	%@×
@@ -1558,3 +1565,26 @@ officeEditor.saving	सहेजा जा रहा है…
 officeEditor.saved	सभी बदलाव सहेजे गए
 officeEditor.viewOnly	केवल देखने के लिए
 browse.actionPreview	पूर्वावलोकन
+browse.searchInspectorTitle	कोई परिणाम नहीं चुना गया
+browse.searchInspectorTip	कोई परिणाम चुनें ताकि देख सकें कि वह कहाँ है और कैसे मेल खाया।
+fileInfo.rowMatched	मिलान
+fileInfo.rowLine	पंक्ति
+fileInfo.quickShowInFolder	फ़ोल्डर में दिखाएँ
+emptyGuide.listFailedTitle	सर्वर तक नहीं पहुँच सके
+emptyGuide.listFailedChecks	इन्हें जाँचें, फिर दोबारा कोशिश करें:
+emptyGuide.listFailedNetwork	वाई-फ़ाई या कोई अन्य नेटवर्क चालू है
+emptyGuide.listFailedVPN	VPN कनेक्ट है, अगर सर्वर को इसकी ज़रूरत है
+emptyGuide.listFailedServer	सर्वर %@ पर चल रहा है
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	ऑफ़लाइन खोलें
+emptyGuide.listFailedOfflineTitle	आप ऑफ़लाइन हैं
+emptyGuide.listFailedServerBody	हो सकता है वह व्यस्त हो या रीस्टार्ट हो रहा हो, इसलिए दोबारा कोशिश करना आमतौर पर काम करता है।
+emptyGuide.listFailedNoAccessTitle	आपके पास ऐक्सेस नहीं है
+emptyGuide.listFailedNoAccessBody	सर्वर के एडमिन से अपने खाते को ऐक्सेस देने को कहें।
+emptyGuide.listFailedOtherTitle	यह सूची लोड नहीं हो सकी
+emptyGuide.listFailedOtherBody	थोड़ी देर में फिर से कोशिश करें। अगर यह बार-बार हो, तो नीचे दिए विवरण सर्वर के एडमिन की मदद करते हैं।
+macSettings.addAccountOnHeader	इस पर खाता जोड़ें
+macSettings.anotherServer	दूसरा सर्वर
+macSettings.anotherServerDetail	सर्वर पता दर्ज करें
+login.errorAccountAlreadyAdded	आप पहले से %@ के रूप में साइन इन हैं। इसके बजाय उस खाते पर जाएँ।
+common.saveFailed	सहेजा नहीं जा सका। फिर से कोशिश करें।

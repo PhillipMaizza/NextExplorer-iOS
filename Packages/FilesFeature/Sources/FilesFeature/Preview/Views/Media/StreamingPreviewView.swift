@@ -19,10 +19,7 @@ struct StreamingPreviewView: View {
     /// Called once if AVFoundation fails to load/decode this URL, so `VideoPlayerHost` can swap in
     /// `VLCPlayerView` for the same file. `nil` when there is no fallback (the error is shown here).
     private let onPlaybackFailed: (() -> Void)?
-    private let onShare: (() -> Void)?
-    private let onRename: (() -> Void)?
-    private let onDownload: (() -> Void)?
-    private let onDelete: (() -> Void)?
+    private let actions: PreviewItemActions
     /// Inside the gallery: the gallery draws the bars and owns rotation, so the player shows only
     /// the video.
     private let isEmbedded: Bool
@@ -39,10 +36,7 @@ struct StreamingPreviewView: View {
         serverURL: URL,
         onDismiss: @escaping () -> Void,
         onPlaybackFailed: (() -> Void)? = nil,
-        onShare: (() -> Void)? = nil,
-        onRename: (() -> Void)? = nil,
-        onDownload: (() -> Void)? = nil,
-        onDelete: (() -> Void)? = nil,
+        actions: PreviewItemActions = PreviewItemActions(),
         isEmbedded: Bool = false
     ) {
         self.item = item
@@ -50,20 +44,13 @@ struct StreamingPreviewView: View {
         self.serverURL = serverURL
         self.onDismiss = onDismiss
         self.onPlaybackFailed = onPlaybackFailed
-        self.onShare = onShare
-        self.onRename = onRename
-        self.onDownload = onDownload
-        self.onDelete = onDelete
+        self.actions = actions
         self.isEmbedded = isEmbedded
         // Only describes what to play: the player itself is built once, by the view SwiftUI keeps.
         _playback = State(initialValue: StreamingPlayback(
             url: url,
             fileExtension: (item.name as NSString).pathExtension
         ))
-    }
-
-    private var player: AVPlayer {
-        playback.player
     }
 
     /// The spinner shows while the player is waiting to fill its buffer, and before the first frame
@@ -75,26 +62,26 @@ struct StreamingPreviewView: View {
 
     var body: some View {
         chrome
-            .onReceive(player.publisher(for: \.rate)) { rate in
+            .onReceive(playback.player.publisher(for: \.rate)) { rate in
                 if rate != 0 {
                     hasStartedPlaying = true
                 }
             }
-            .onReceive(player.publisher(for: \.defaultRate)) { rate in
+            .onReceive(playback.player.publisher(for: \.defaultRate)) { rate in
                 if let chosen = PlaybackSpeed(rawValue: rate), chosen != speed {
                     speed = chosen
                 }
             }
             .onChange(of: speed) { _, speed in
-                player.defaultRate = speed.rawValue
-                if player.rate != 0 {
-                    player.rate = speed.rawValue
+                playback.player.defaultRate = speed.rawValue
+                if playback.player.rate != 0 {
+                    playback.player.rate = speed.rawValue
                 }
             }
-            .onReceive(player.publisher(for: \.timeControlStatus)) { status in
+            .onReceive(playback.player.publisher(for: \.timeControlStatus)) { status in
                 timeControlStatus = status
             }
-            .onReceive(player.publisher(for: \.status)) { status in
+            .onReceive(playback.player.publisher(for: \.status)) { status in
                 if status == .failed {
                     reportFailureOnce()
                 }
@@ -115,13 +102,13 @@ struct StreamingPreviewView: View {
                         try? AVAudioSession.sharedInstance().setCategory(.playback)
                     }
                 #endif
-                player.play()
+                playback.player.play()
             }
             .onDisappear {
                 if item.isVideo, !isEmbedded {
                     OrientationLock.shared.lock()
                 }
-                player.pause()
+                playback.player.pause()
                 playback.tearDown()
                 #if os(iOS)
                     Task.detached(priority: .userInitiated) {
@@ -138,10 +125,7 @@ struct StreamingPreviewView: View {
             isEmbedded: isEmbedded,
             playbackSpeed: hasSystemSpeedButton ? nil : $speed,
             onDismiss: onDismiss,
-            onShare: onShare,
-            onRename: onRename,
-            onDownload: onDownload,
-            onDelete: onDelete
+            actions: actions
         ) {
             playerStack
         }
@@ -149,7 +133,7 @@ struct StreamingPreviewView: View {
 
     private var playerStack: some View {
         ZStack {
-            VideoPlayer(player: player)
+            VideoPlayer(player: playback.player)
                 .ignoresSafeArea()
 
             // A poster frame before playback starts, matching the web client's `<video poster>`,
@@ -190,7 +174,7 @@ struct StreamingPreviewView: View {
     private func reportFailureOnce() {
         guard !hasReportedFailure, let onPlaybackFailed else { return }
         hasReportedFailure = true
-        player.pause()
+        playback.player.pause()
         onPlaybackFailed()
     }
 }

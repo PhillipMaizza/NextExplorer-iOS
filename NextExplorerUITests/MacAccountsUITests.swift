@@ -45,6 +45,9 @@
             let addAccount = app.buttons[L10n.MacSettings.addAccount].firstMatch
             openAccountPanel(in: app, until: addAccount)
             addAccount.click()
+            let anotherServer = accountRow(L10n.MacSettings.anotherServer, in: app)
+            XCTAssertTrue(anotherServer.waitToAppear(), "Add Account lists the servers, then Another Server")
+            anotherServer.click()
 
             let login = LoginScreen(app: app)
             XCTAssertTrue(login.hostField.waitToAppear(), "Add Account opens the sign in sheet")

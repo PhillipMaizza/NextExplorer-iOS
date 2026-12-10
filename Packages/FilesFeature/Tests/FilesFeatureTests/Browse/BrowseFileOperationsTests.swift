@@ -11,8 +11,8 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct BrowseFileOperationsTests {
-    private let original = BrowseFixtures.file(TestFile.vacationPhoto)
-    private let renamed = BrowseFixtures.file("beach.jpg")
+    private let original = BrowseFixtures.file(SampleName.vacationJPG)
+    private let renamed = BrowseFixtures.file(SampleName.beachJPG)
 
     private func renamingState(previewing: Bool = false) -> BrowseFeature.State {
         var state = BrowseFixtures.state(items: [original])
@@ -27,7 +27,7 @@ struct BrowseFileOperationsTests {
 
     @Test(
         "Confirming a blank or unchanged name closes the rename sheet without calling the server",
-        arguments: [TestValue.blank, TestFile.vacationPhoto]
+        arguments: [TestValue.blank, SampleName.vacationJPG]
     )
     func renameConfirmedWithNothingNewClearsTheSheetWithoutCallingTheServer(_ name: String) async {
         // No filesClient override: a rename request fails the test as unimplemented.
@@ -50,7 +50,7 @@ struct BrowseFileOperationsTests {
             }
         }
 
-        await store.send(.renameConfirmed("beach.jpg")) {
+        await store.send(.renameConfirmed(SampleName.beachJPG)) {
             $0.isPerformingFileAction = true
         }
         gate.open()
@@ -58,7 +58,7 @@ struct BrowseFileOperationsTests {
             $0.isPerformingFileAction = false
             $0.renameSheetItem = nil
             $0.items = [renamed]
-            $0.$undoStack.withLock { $0.record(FileUndoEntry(.renamed(renamed, previousName: TestFile.vacationPhoto))) }
+            $0.$undoStack.withLock { $0.record(FileUndoEntry(.renamed(renamed, previousName: SampleName.vacationJPG))) }
         }
         #expect(requested.value == ["vacation.jpg to beach.jpg"])
     }
@@ -91,7 +91,7 @@ struct BrowseFileOperationsTests {
             }
         }
 
-        await store.send(.renameConfirmed("beach.jpg")) {
+        await store.send(.renameConfirmed(SampleName.beachJPG)) {
             $0.isPerformingFileAction = true
         }
         gate.open()
@@ -100,7 +100,7 @@ struct BrowseFileOperationsTests {
             $0.renameSheetItem = nil
             $0.items = [renamed]
             $0.previewItem = renamed
-            $0.$undoStack.withLock { $0.record(FileUndoEntry(.renamed(renamed, previousName: TestFile.vacationPhoto))) }
+            $0.$undoStack.withLock { $0.record(FileUndoEntry(.renamed(renamed, previousName: SampleName.vacationJPG))) }
         }
     }
 
@@ -119,8 +119,8 @@ struct BrowseFileOperationsTests {
 
     @Test("A created folder is appended to the listing, written through to the cache, and recorded for undo")
     func newFolderConfirmedAppendsTheCreatedFolderOnSuccess() async {
-        let existing = BrowseFixtures.file("old.txt", in: TestFolder.docs)
-        let created = BrowseFixtures.folder("Reports", in: TestFolder.docs)
+        let existing = BrowseFixtures.file(TestFile.oldText, in: TestFolder.docs)
+        let created = BrowseFixtures.folder(TestFolder.reports, in: TestFolder.docs)
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs, items: [existing])
         state.isNewFolderSheetPresented = true
         let gate = AsyncGate()
@@ -146,7 +146,7 @@ struct BrowseFileOperationsTests {
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(created))) }
             $0.createdFolderIDs = [created.id]
         }
-        #expect(requested.value == ["Docs/Reports"])
+        #expect(requested.value == [TestPath.docsReports])
     }
 
     @Test("A failed folder creation shows a readable message and keeps the sheet open for another try")
@@ -157,7 +157,7 @@ struct BrowseFileOperationsTests {
             $0.filesClient.createFolder = { _, _, _ in throw FilesClientError.server(statusCode: 403) }
         }
 
-        await store.send(.newFolderConfirmed("Reports")) {
+        await store.send(.newFolderConfirmed(TestFolder.reports)) {
             $0.isPerformingFileAction = true
         }
         await store.receive(\.newFolderResponse.failure) {
@@ -169,8 +169,8 @@ struct BrowseFileOperationsTests {
     @Test("An in place change writes the corrected listing through to the cache, with no etag")
     func anInPlaceMutationWritesTheCorrectedListingThroughToTheCache() async {
         let cache = DirectoryCacheStore.inMemory()
-        let existing = BrowseFixtures.file("Old.txt", in: TestFolder.docs)
-        let newFolder = BrowseFixtures.folder("Reports", in: TestFolder.docs)
+        let existing = BrowseFixtures.file(TestFile.capitalOldText, in: TestFolder.docs)
+        let newFolder = BrowseFixtures.folder(TestFolder.reports, in: TestFolder.docs)
         let state = BrowseFixtures.state(
             TestFolder.docs,
             title: TestFolder.docs,
@@ -198,7 +198,7 @@ struct BrowseFileOperationsTests {
 
     @Test("A folder just made opens on its empty state, with no loading skeleton")
     func aFolderJustMadeOpensKnownEmpty() {
-        let folder = BrowseFixtures.folder("Reports", in: TestFolder.docs)
+        let folder = BrowseFixtures.folder(TestFolder.reports, in: TestFolder.docs)
         var opener = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)
         opener.createdFolderIDs = [folder.id]
         let screen = BrowseNavigation.screen(for: folder, serverURL: BrowseTestSupport.serverURL, openedFrom: opener)
@@ -256,9 +256,23 @@ struct BrowseFileOperationsTests {
         await store.send(.newFolderTapped)
     }
 
+    func installGatedCreateFile(
+        _ deps: inout DependencyValues,
+        created: FileItem,
+        requested: LockIsolated<[String]>,
+        gate: AsyncGate
+    ) {
+        deps.filesClient.createFile = { _, path, name in
+            requested.withValue { $0.append("\(path)/\(name)") }
+            try await gate.wait()
+            return created
+        }
+        deps.filesClient.fetchTextContent = { _, _ in "" }
+    }
+
     @Test("A created file is listed, recorded for undo, and opened in the editor once the sheet has closed")
     func newFileConfirmedCreatesTheFileAndOpensIt() async {
-        let created = BrowseFixtures.file(TestFile.notes, in: TestFolder.docs)
+        let created = BrowseFixtures.file(SampleName.notesText, in: TestFolder.docs)
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)
         state.isNewFileSheetPresented = true
         let requested = LockIsolated<[String]>([])
@@ -266,17 +280,10 @@ struct BrowseFileOperationsTests {
         let clock = TestClock()
         let store = BrowseFixtures.store(state) {
             $0.continuousClock = clock
-            $0.filesClient.createFile = { _, path, name in
-                requested.withValue { $0.append("\(path)/\(name)") }
-                try await gate.wait()
-                return created
-            }
-            $0.filesClient.fetchTextContent = { _, _ in "" }
+            installGatedCreateFile(&$0, created: created, requested: requested, gate: gate)
         }
 
-        await store.send(.newFileConfirmed("  notes.txt  ")) {
-            $0.isPerformingFileAction = true
-        }
+        await store.send(.newFileConfirmed("  notes.txt  ")) { $0.isPerformingFileAction = true }
         gate.open()
         await store.receive(\.newFileResponse.success) {
             $0.isPerformingFileAction = false
@@ -287,8 +294,10 @@ struct BrowseFileOperationsTests {
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(created))) }
             $0.newlyCreatedFileID = created.id
         }
-        // Opens only once the New File sheet has finished closing.
-        await clock.advance(by: .milliseconds(350))
+        // Opens only once the New File sheet has finished closing; an early open fails the send below.
+        await clock.advance(by: .milliseconds(349))
+        await store.send(.scrollTargetShown) { $0.scrollTargetID = nil }
+        await clock.advance(by: .milliseconds(1))
         await store.receive(.rowTapped(created)) {
             $0.previewItem = created
             $0.textPhase = .loading
@@ -308,7 +317,7 @@ struct BrowseFileOperationsTests {
 
     @Test(
         "A file name the editor cannot open is refused without calling the server",
-        arguments: ["photo.jpg", "Makefile"]
+        arguments: [TestFile.photo, TestFile.makefile]
     )
     func newFileConfirmedRefusesAFileTheEditorCannotOpen(_ name: String) async {
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)

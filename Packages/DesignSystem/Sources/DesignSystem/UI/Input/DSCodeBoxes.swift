@@ -10,6 +10,7 @@ public struct DSCodeBoxes: View {
     private let isInvalid: Bool
     private let accessibilityLabel: String
     private let accessibilityIdentifier: String
+    private let alignment: Alignment
     @State private var isShown = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -19,7 +20,8 @@ public struct DSCodeBoxes: View {
         length: Int,
         isInvalid: Bool,
         accessibilityLabel: String,
-        accessibilityIdentifier: String
+        accessibilityIdentifier: String,
+        alignment: Alignment = DSCodeBoxes.platformAlignment
     ) {
         _code = code
         self.isFocused = isFocused
@@ -27,33 +29,36 @@ public struct DSCodeBoxes: View {
         self.isInvalid = isInvalid
         self.accessibilityLabel = accessibilityLabel
         self.accessibilityIdentifier = accessibilityIdentifier
+        self.alignment = alignment
     }
 
+    #if os(macOS)
+        public static let platformAlignment = Alignment.leading
+    #else
+        public static let platformAlignment = Alignment.center
+    #endif
+
     private enum Constants {
-        static let boxWidth: CGFloat = .size48
-        static let boxHeight: CGFloat = .size56
-        static let macHiddenFieldOpacity: Double = 0.01
+        static let regularHiddenFieldOpacity: Double = 0.01
         static let idleBorderWidth: CGFloat = 1
         static let activeBorderWidth: CGFloat = 2
         static let staggerStep: Double = 0.04
         static let hiddenScale: CGFloat = 0.85
         #if os(macOS)
-            static let alignment: Alignment = .leading
             static var boxFill: Color {
-                .macField
+                .regularField
             }
 
             static var idleBorder: Color {
-                .macLine
+                .regularLine
             }
         #else
-            static let alignment: Alignment = .center
             static var boxFill: Color {
-                .macField
+                .regularField
             }
 
             static var idleBorder: Color {
-                .macLine
+                .regularLine
             }
         #endif
     }
@@ -73,7 +78,7 @@ public struct DSCodeBoxes: View {
             }
         }
         .onAppear { isShown = true }
-        .frame(maxWidth: .infinity, alignment: Constants.alignment)
+        .frame(maxWidth: .infinity, alignment: alignment)
         // The hidden field is only as tall as one line of text, so a tap on the rest of a box
         // would miss it. The boxes take the tap themselves and hand focus to the field.
         .contentShape(Rectangle())
@@ -87,7 +92,7 @@ public struct DSCodeBoxes: View {
             .foregroundStyle(Color.clear)
             .tint(Color.clear)
             #if os(macOS)
-                .opacity(Constants.macHiddenFieldOpacity)
+                .opacity(Constants.regularHiddenFieldOpacity)
             #endif
                 .textContentType(.oneTimeCode)
                 .autocorrectionDisabled()
@@ -104,29 +109,41 @@ public struct DSCodeBoxes: View {
 
     private func box(at index: Int) -> some View {
         let digits = Array(code)
-        let isActive = isFocused.wrappedValue && index == activeIndex
+        let state = BoxState(isActive: isFocused.wrappedValue && index == activeIndex, isInvalid: isInvalid)
         return Text(verbatim: index < digits.count ? String(digits[index]) : "")
             .type(.headline3)
-            .frame(width: Constants.boxWidth, height: Constants.boxHeight)
+            .frame(width: .size48, height: .size56)
             .background(
                 Constants.boxFill,
                 in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
             )
             .overlay {
                 RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                    .strokeBorder(
-                        borderColor(isActive: isActive),
-                        lineWidth: isActive || isInvalid ? Constants.activeBorderWidth : Constants.idleBorderWidth
-                    )
+                    .strokeBorder(state.borderColor, lineWidth: state.lineWidth)
             }
             .accessibilityHidden(true)
     }
 
-    private func borderColor(isActive: Bool) -> Color {
-        if isInvalid {
-            return .negative
+    private enum BoxState {
+        case idle
+        case active
+        case invalid
+
+        init(isActive: Bool, isInvalid: Bool) {
+            self = isInvalid ? .invalid : isActive ? .active : .idle
         }
-        return isActive ? .accent : Constants.idleBorder
+
+        var borderColor: Color {
+            switch self {
+            case .idle: Constants.idleBorder
+            case .active: .accent
+            case .invalid: .negative
+            }
+        }
+
+        var lineWidth: CGFloat {
+            self == .idle ? Constants.idleBorderWidth : Constants.activeBorderWidth
+        }
     }
 }
 

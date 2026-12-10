@@ -12,10 +12,7 @@ import TestUtils
 @Suite("Account cache wipe")
 struct AccountCacheWipeTests {
     private enum Fixture {
-        static let account = TestAccountID.alice
-        static let otherAccount = TestAccountID.bob
         static let server = URL(fileURLWithPath: "/")
-        static let path = TestFolder.docs
         static let fetchedAt = MockDate.date
         static let defaultsSuitePrefix = "account-cache-wipe-"
     }
@@ -73,16 +70,16 @@ struct AccountCacheWipeTests {
     @Test("wiping an account clears its disk entries, the thumbnails in memory and lists it as pending")
     func wipeClearsEverythingAndListsThePendingAccount() {
         let directory = DirectoryCacheStore.inMemory()
-        directory.bound(to: Fixture.account).write(
+        directory.bound(to: TestAccountID.alice).write(
             serverURL: Fixture.server,
-            path: Fixture.path,
+            path: TestFolder.docs,
             result: AppFixtures.readOnlyListing(),
             etag: nil,
             fetchedAt: Fixture.fetchedAt
         )
-        directory.bound(to: Fixture.otherAccount).write(
+        directory.bound(to: TestAccountID.bob).write(
             serverURL: Fixture.server,
-            path: Fixture.path,
+            path: TestFolder.docs,
             result: AppFixtures.readOnlyListing(),
             etag: nil,
             fetchedAt: Fixture.fetchedAt
@@ -90,17 +87,17 @@ struct AccountCacheWipeTests {
         let pending = PendingAccountWipes.inMemory()
         let counters = Counters()
 
-        makeWipe(directory: directory, pending: pending, counters: counters)(Fixture.account)
+        makeWipe(directory: directory, pending: pending, counters: counters)(TestAccountID.alice)
 
-        #expect(directory.bound(to: Fixture.account).read(serverURL: Fixture.server, path: Fixture.path) == nil)
-        #expect(directory.bound(to: Fixture.otherAccount).read(serverURL: Fixture.server, path: Fixture.path) != nil)
+        #expect(directory.bound(to: TestAccountID.alice).read(serverURL: Fixture.server, path: TestFolder.docs) == nil)
+        #expect(directory.bound(to: TestAccountID.bob).read(serverURL: Fixture.server, path: TestFolder.docs) != nil)
         #expect(counters.thumbnailClears.value == 1)
-        #expect(counters.previewClears.value == [Fixture.account])
-        #expect(counters.offlineRemovals.value == [Fixture.account])
-        #expect(counters.savedEarlierRemovals.value == [Fixture.account])
-        #expect(counters.uploadThumbnailClears.value == [Fixture.account])
+        #expect(counters.previewClears.value == [TestAccountID.alice])
+        #expect(counters.offlineRemovals.value == [TestAccountID.alice])
+        #expect(counters.savedEarlierRemovals.value == [TestAccountID.alice])
+        #expect(counters.uploadThumbnailClears.value == [TestAccountID.alice])
         #expect(counters.stagedDiscards.value == 1)
-        #expect(pending.accounts() == [Fixture.account])
+        #expect(pending.accounts() == [TestAccountID.alice])
     }
 
     @Test("an account left pending by a killed run is wiped by the next launch's pass")
@@ -109,20 +106,20 @@ struct AccountCacheWipeTests {
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let directory = DirectoryCacheStore.inMemory()
-        makeWipe(directory: directory, pending: .persisted(in: defaults))(Fixture.account)
-        directory.bound(to: Fixture.account).write(
+        makeWipe(directory: directory, pending: .persisted(in: defaults))(TestAccountID.alice)
+        directory.bound(to: TestAccountID.alice).write(
             serverURL: Fixture.server,
-            path: Fixture.path,
+            path: TestFolder.docs,
             result: AppFixtures.readOnlyListing(),
             etag: nil,
             fetchedAt: Fixture.fetchedAt
         )
 
         let relaunched = PendingAccountWipes.persisted(in: defaults)
-        #expect(relaunched.accounts() == [Fixture.account])
+        #expect(relaunched.accounts() == [TestAccountID.alice])
         makeWipe(directory: directory, pending: relaunched).finishPending(liveAccountIDs: [])
 
-        #expect(directory.bound(to: Fixture.account).read(serverURL: Fixture.server, path: Fixture.path) == nil)
+        #expect(directory.bound(to: TestAccountID.alice).read(serverURL: Fixture.server, path: TestFolder.docs) == nil)
         #expect(PendingAccountWipes.persisted(in: defaults).accounts().isEmpty)
     }
 
@@ -132,42 +129,42 @@ struct AccountCacheWipeTests {
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let pending = PendingAccountWipes.persisted(in: defaults)
-        pending.add(Fixture.account)
-        pending.add(Fixture.account)
-        pending.add(Fixture.otherAccount)
+        pending.add(TestAccountID.alice)
+        pending.add(TestAccountID.alice)
+        pending.add(TestAccountID.bob)
 
-        #expect(pending.accounts() == [Fixture.account, Fixture.otherAccount])
+        #expect(pending.accounts() == [TestAccountID.alice, TestAccountID.bob])
     }
 
     @Test("a pending account that has a stored session again is unlisted and never wiped")
     func liveAccountIsUnlistedWithoutAWipe() {
         let directory = DirectoryCacheStore.inMemory()
-        directory.bound(to: Fixture.account).write(
+        directory.bound(to: TestAccountID.alice).write(
             serverURL: Fixture.server,
-            path: Fixture.path,
+            path: TestFolder.docs,
             result: AppFixtures.readOnlyListing(),
             etag: nil,
             fetchedAt: Fixture.fetchedAt
         )
-        directory.bound(to: Fixture.otherAccount).write(
+        directory.bound(to: TestAccountID.bob).write(
             serverURL: Fixture.server,
-            path: Fixture.path,
+            path: TestFolder.docs,
             result: AppFixtures.readOnlyListing(),
             etag: nil,
             fetchedAt: Fixture.fetchedAt
         )
         let pending = PendingAccountWipes.inMemory()
-        pending.add(Fixture.account)
-        pending.add(Fixture.otherAccount)
+        pending.add(TestAccountID.alice)
+        pending.add(TestAccountID.bob)
         let counters = Counters()
 
         makeWipe(directory: directory, pending: pending, counters: counters)
-            .finishPending(liveAccountIDs: [Fixture.account])
+            .finishPending(liveAccountIDs: [TestAccountID.alice])
 
-        #expect(directory.bound(to: Fixture.account).read(serverURL: Fixture.server, path: Fixture.path) != nil)
-        #expect(directory.bound(to: Fixture.otherAccount).read(serverURL: Fixture.server, path: Fixture.path) == nil)
-        #expect(counters.offlineRemovals.value == [Fixture.otherAccount])
-        #expect(counters.savedEarlierRemovals.value == [Fixture.otherAccount])
+        #expect(directory.bound(to: TestAccountID.alice).read(serverURL: Fixture.server, path: TestFolder.docs) != nil)
+        #expect(directory.bound(to: TestAccountID.bob).read(serverURL: Fixture.server, path: TestFolder.docs) == nil)
+        #expect(counters.offlineRemovals.value == [TestAccountID.bob])
+        #expect(counters.savedEarlierRemovals.value == [TestAccountID.bob])
         #expect(pending.accounts().isEmpty)
     }
 
@@ -175,50 +172,50 @@ struct AccountCacheWipeTests {
     func unreadableKeychainWipesNothing() async {
         struct KeychainFailure: Error {}
         let directory = DirectoryCacheStore.inMemory()
-        directory.bound(to: Fixture.account).write(
+        directory.bound(to: TestAccountID.alice).write(
             serverURL: Fixture.server,
-            path: Fixture.path,
+            path: TestFolder.docs,
             result: AppFixtures.readOnlyListing(),
             etag: nil,
             fetchedAt: Fixture.fetchedAt
         )
         let pending = PendingAccountWipes.inMemory()
-        pending.add(Fixture.account)
+        pending.add(TestAccountID.alice)
         var authClient = AuthClient.previewValue
         authClient.listSessionsOrThrow = { throw AuthClientError.keychain(String(describing: KeychainFailure())) }
 
         await makeWipe(directory: directory, pending: pending).finishPending(authClient: authClient)
 
-        #expect(directory.bound(to: Fixture.account).read(serverURL: Fixture.server, path: Fixture.path) != nil)
-        #expect(pending.accounts() == [Fixture.account])
+        #expect(directory.bound(to: TestAccountID.alice).read(serverURL: Fixture.server, path: TestFolder.docs) != nil)
+        #expect(pending.accounts() == [TestAccountID.alice])
     }
 
     @Test("the launch pass wipes a signed out account's leftovers but never a re added live account")
     func launchRecoverySparesLiveAccounts() async {
         let directory = DirectoryCacheStore.inMemory()
-        for account in [Fixture.account, Fixture.otherAccount] {
+        for account in [TestAccountID.alice, TestAccountID.bob] {
             directory.bound(to: account).write(
                 serverURL: Fixture.server,
-                path: Fixture.path,
+                path: TestFolder.docs,
                 result: AppFixtures.readOnlyListing(),
                 etag: nil,
                 fetchedAt: Fixture.fetchedAt
             )
         }
         let pending = PendingAccountWipes.inMemory()
-        pending.add(Fixture.account)
-        pending.add(Fixture.otherAccount)
+        pending.add(TestAccountID.alice)
+        pending.add(TestAccountID.bob)
 
         await withDependencies {
             $0.directoryCacheStore = directory
             $0.pendingAccountWipes = pending
-            $0.authClient.listSessionsOrThrow = { [Self.session(Fixture.account)] }
+            $0.authClient.listSessionsOrThrow = { [Self.session(TestAccountID.alice)] }
         } operation: {
             await PendingAccountWipeRecovery.runAtLaunch()
         }
 
-        #expect(directory.bound(to: Fixture.account).read(serverURL: Fixture.server, path: Fixture.path) != nil)
-        #expect(directory.bound(to: Fixture.otherAccount).read(serverURL: Fixture.server, path: Fixture.path) == nil)
+        #expect(directory.bound(to: TestAccountID.alice).read(serverURL: Fixture.server, path: TestFolder.docs) != nil)
+        #expect(directory.bound(to: TestAccountID.bob).read(serverURL: Fixture.server, path: TestFolder.docs) == nil)
         #expect(pending.accounts().isEmpty)
     }
 

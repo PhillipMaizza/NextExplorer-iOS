@@ -7,20 +7,22 @@ struct ThumbnailPendingDelayTests {
         #expect(ThumbnailImage.pendingDelay(asked: nil) == .seconds(2))
     }
 
-    @Test("What the server asks for is used when it is reasonable")
-    func usesWhatTheServerAsked() {
-        #expect(ThumbnailImage.pendingDelay(asked: .milliseconds(1500)) == .milliseconds(1500))
+    @Test("What the server asks for is used when it is reasonable, both bounds included", arguments: [
+        Duration.milliseconds(500), .milliseconds(1500), .seconds(10),
+    ])
+    func usesWhatTheServerAsked(asked: Duration) {
+        #expect(ThumbnailImage.pendingDelay(asked: asked) == asked)
     }
 
-    @Test("A zero or negative wait cannot make the app ask in a tight loop", arguments: [
-        Duration.zero, .milliseconds(-1), .seconds(-60),
+    @Test("A short, zero or negative wait cannot make the app ask in a tight loop", arguments: [
+        Duration.milliseconds(499), .zero, .milliseconds(-1), .seconds(-60),
     ])
     func neverBelowHalfASecond(asked: Duration) {
         #expect(ThumbnailImage.pendingDelay(asked: asked) == .milliseconds(500))
     }
 
-    @Test("A huge wait cannot park the thumbnail for good")
-    func neverAboveTenSeconds() {
-        #expect(ThumbnailImage.pendingDelay(asked: .seconds(86400)) == .seconds(10))
+    @Test("A huge wait cannot park the thumbnail for good", arguments: [Duration.milliseconds(10001), .seconds(86400)])
+    func neverAboveTenSeconds(asked: Duration) {
+        #expect(ThumbnailImage.pendingDelay(asked: asked) == .seconds(10))
     }
 }

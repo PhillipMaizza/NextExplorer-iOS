@@ -16,34 +16,14 @@ extension AppSuites {
     /// session goes.
     @MainActor
     @Suite("Account boundary", .isolatedDependencies)
-    struct AccountBoundaryTests {
-        private typealias Store = TestStore<AppFeature.State, AppFeature.Action>
+    struct AccountBoundaryTests: AccountBoundarySuite {
         private typealias AuthenticatedStore = TestStore<AuthenticatedFeature.State, AuthenticatedFeature.Action>
 
         private enum Fixture {
-            static let path = TestFolder.docs
             static let keychainFailure = "keychain unreadable"
         }
 
-        private let credentialsA = AppFixtures.credentials(AppFixtures.serverA, TestUser.alice)
-        private let credentialsB = AppFixtures.credentials(AppFixtures.serverB, TestUser.bob)
-        private let recorder = WipeRecorder()
-
-        private func activeState(_ serverURL: URL, _ user: User) -> AppFeature.State {
-            AppFeature.State(destination: .authenticated(AuthenticatedFeature.State(serverURL: serverURL, user: user)))
-        }
-
-        private func makeStore(
-            _ state: AppFeature.State,
-            configure: (inout DependencyValues) -> Void = { _ in }
-        ) -> Store {
-            TestStore(initialState: state) {
-                AppFeature()
-            } withDependencies: {
-                recorder.install(into: &$0)
-                configure(&$0)
-            }
-        }
+        let recorder = WipeRecorder()
 
         private func makeAuthenticatedStore(
             _ serverURL: URL,
@@ -226,9 +206,11 @@ extension AppSuites {
             let store = makeAuthenticatedStore(AppFixtures.serverA, AppFixtures.userA, clock: clock)
 
             await store.send(.mainTab(.delegate(.signOutButtonTapped))) {
-                $0.mainTab.settings.isSigningOut = true
+                $0.mainTab.settings.accountChange = .signingOut
             }
-            await store.receive(\.accountChangeResolved, nil)
+            await store.receive(\.accountChangeResolved, nil) {
+                $0.mainTab.settings.accountChange = .leaving
+            }
             await clock.advance(by: .seconds(0.4))
             await store.receive(\.delegate.activeAccountChanged, nil)
 
@@ -255,265 +237,6 @@ extension AppSuites {
             #expect(
                 recorder.events.value == [.pendingAdded(AppFixtures.accountB), .accountRemoved(AppFixtures.accountB)]
                     + WipeRecorder.accountWipe(AppFixtures.accountB)
-            )
-        }
-
-        // MARK: The pending list drains
-
-        @Test(
-            "An expiry that falls through to another account finishes its second pass, wipes what a late writer left and drains the list"
-        )
-        func fallThroughDrainsThePendingList() async {
-            let pending = PendingAccountWipes.inMemory()
-            let directory = DirectoryCacheStore.inMemory()
-            let secondPass = AsyncGate()
-            let confirmation = AsyncGate()
-            let accountList = AsyncGate()
-            let store = makeStore(activeState(AppFixtures.serverA, AppFixtures.userA)) {
-                $0.pendingAccountWipes = pending
-                $0.directoryCacheStore = directory
-                $0.authClient.me = { [userB = AppFixtures.userB] url in
-                    if url == AppFixtures.serverA {
-                        throw AuthClientError.sessionExpired
-                    }
-                    try await confirmation.wait()
-                    return userB
-                }
-                $0.authClient.clearActiveSession = { [recorder, credentialsB] in
-                    recorder.record(.activeSessionCleared)
-                    return credentialsB
-                }
-                $0.authClient.listSessions = { [credentialsB] in
-                    try? await accountList.wait()
-                    return [credentialsB]
-                }
-                $0.authClient.listSessionsOrThrow = { [credentialsB] in
-                    try await secondPass.wait()
-                    return [credentialsB]
-                }
-                $0.authClient.activeAccountID = { AppFixtures.accountB }
-            }
-
-            await store.send(.sessionExpiryDetected)
-            await store.receive(\.sessionExpiryConfirmed)
-            await store.receive(\.activeAccountTornDown)
-            await store.receive(\.activateAccount) {
-                $0.returnAccountID = AppFixtures.accountA
-                $0.destination = AppFixtures.optimistic(AppFixtures.serverB, username: TestUser.bob)
-            }
-            await store.receive(\.destination.authenticated.mainTab.offline.accountDeactivated, AppFixtures.accountA)
-            await store.receive(\.destination.authenticated.mainTab.downloadQueue.accountLeft)
-            accountList.open()
-            await store.receive(\.accountsRefreshed) {
-                $0.$accounts.withLock { $0 = [AppFixtures.summaryB] }
-            }
-
-            directory.bound(to: AppFixtures.accountA).write(
-                serverURL: AppFixtures.serverA, path: Fixture.path, result: AppFixtures.readOnlyListing(), etag: nil,
-                fetchedAt: MockDate.date
-            )
-            secondPass.open()
-            confirmation.open()
-            await store.receive(\.sessionValidationResponse) {
-                $0.returnAccountID = nil
-                $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeB }
-                $0.destination = AppFixtures.confirmed(AppFixtures.serverB, AppFixtures.userB)
-            }
-            await store.receive(\.accountsRefreshed)
-            await store.finish()
-
-            #expect(pending.accounts().isEmpty, "the second pass never ran for \(pending.accounts())")
-            #expect(
-                directory.bound(to: AppFixtures.accountA)
-                    .read(serverURL: AppFixtures.serverA, path: Fixture.path) == nil,
-                "an entry written after the first wipe is removed by the second pass"
-            )
-            let accountWipeWithoutDirectory: [WipeRecorder.Event] = [
-                .thumbnailMemoryCleared,
-                .jsonAccountCleared(AppFixtures.accountA),
-                .previewAccountCleared(AppFixtures.accountA),
-                .offlineAccountCleared(AppFixtures.accountA),
-                .uploadThumbnailsAccountCleared(AppFixtures.accountA),
-            ]
-            #expect(
-                recorder.events
-                    .value == [.activeSessionCleared] + accountWipeWithoutDirectory + [.thumbnailMemoryCleared]
-                    + accountWipeWithoutDirectory,
-                "wiped once on expiry and once more by the second pass"
-            )
-        }
-
-        @Test("Activating an account unlists its stale pending entry and drops the last one's preferences")
-        func activatingAnAccountDropsItsStalePendingEntry() async {
-            let pending = PendingAccountWipes.inMemory()
-            pending.add(AppFixtures.accountA)
-            let directory = DirectoryCacheStore.inMemory()
-            directory.bound(to: AppFixtures.accountA).write(
-                serverURL: AppFixtures.serverA, path: Fixture.path, result: AppFixtures.readOnlyListing(), etag: nil,
-                fetchedAt: MockDate.date
-            )
-            let confirmation = AsyncGate()
-            let accountList = AsyncGate()
-            let leaving = activeState(AppFixtures.serverB, AppFixtures.userB)
-            leaving.$preferences.withLock { $0.shouldShowHiddenFiles = true }
-            let store = makeStore(leaving) {
-                $0.pendingAccountWipes = pending
-                $0.directoryCacheStore = directory
-                $0.authClient.me = { _ in
-                    try await confirmation.wait()
-                    return AppFixtures.userA
-                }
-                $0.authClient.listSessions = { [credentialsA] in
-                    try? await accountList.wait()
-                    return [credentialsA]
-                }
-                $0.authClient.listSessionsOrThrow = { [] }
-                $0.authClient.activeAccountID = { AppFixtures.accountA }
-            }
-
-            await store.send(.activateAccount(credentialsA)) {
-                $0.returnAccountID = AppFixtures.accountB
-                $0.$preferences.withLock { $0 = UserPreferences() }
-                $0.destination = AppFixtures.optimistic(AppFixtures.serverA, username: TestUser.alice)
-            }
-            await store.receive(\.destination.authenticated.mainTab.offline.accountDeactivated, AppFixtures.accountB)
-            await store.receive(\.destination.authenticated.mainTab.downloadQueue.accountLeft)
-            accountList.open()
-            await store.receive(\.accountsRefreshed) {
-                $0.$accounts.withLock { $0 = [AppFixtures.summaryA] }
-            }
-            confirmation.open()
-            await store.receive(\.sessionValidationResponse) {
-                $0.returnAccountID = nil
-                $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeA }
-                $0.destination = AppFixtures.confirmed(AppFixtures.serverA, AppFixtures.userA)
-            }
-            await store.receive(\.accountsRefreshed)
-            await store.finish()
-
-            #expect(pending.accounts().isEmpty)
-            #expect(directory.bound(to: AppFixtures.accountA)
-                .read(serverURL: AppFixtures.serverA, path: Fixture.path) != nil)
-            #expect(
-                recorder.events.value == [.thumbnailMemoryCleared],
-                "the account was signed back in, so only the decoded thumbnails shared by every account go"
-            )
-        }
-
-        @Test("Restoring a session at launch unlists a stale pending entry for it, so it is never wiped")
-        func restoringAnAccountDropsItsStalePendingEntry() async {
-            let pending = PendingAccountWipes.inMemory()
-            pending.add(AppFixtures.accountA)
-            let directory = DirectoryCacheStore.inMemory()
-            directory.bound(to: AppFixtures.accountA).write(
-                serverURL: AppFixtures.serverA, path: Fixture.path, result: AppFixtures.readOnlyListing(), etag: nil,
-                fetchedAt: MockDate.date
-            )
-            let confirmation = AsyncGate()
-            let accountList = AsyncGate()
-            let store = makeStore(AppFeature.State()) {
-                $0.pendingAccountWipes = pending
-                $0.directoryCacheStore = directory
-                $0.authClient.me = { _ in
-                    try await confirmation.wait()
-                    return AppFixtures.userA
-                }
-                $0.authClient.listSessions = { [credentialsA] in
-                    try? await accountList.wait()
-                    return [credentialsA]
-                }
-                $0.authClient.listSessionsOrThrow = { [] }
-                $0.authClient.activeAccountID = { AppFixtures.accountA }
-            }
-
-            await store.send(.sessionRestoreResponse(credentialsA)) {
-                $0.destination = AppFixtures.optimistic(AppFixtures.serverA, username: TestUser.alice)
-            }
-            accountList.open()
-            await store.receive(\.accountsRefreshed) {
-                $0.$accounts.withLock { $0 = [AppFixtures.summaryA] }
-            }
-            confirmation.open()
-            await store.receive(\.sessionValidationResponse) {
-                $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeA }
-                $0.destination = AppFixtures.confirmed(AppFixtures.serverA, AppFixtures.userA)
-            }
-            await store.receive(\.accountsRefreshed)
-            await store.finish()
-
-            #expect(pending.accounts().isEmpty)
-            #expect(directory.bound(to: AppFixtures.accountA)
-                .read(serverURL: AppFixtures.serverA, path: Fixture.path) != nil)
-            #expect(recorder.events.value.isEmpty, "the account has a session again, so nothing is wiped")
-        }
-
-        @Test("Signing in again at the login screen unlists a stale pending entry for the account")
-        func signingInAgainDropsTheStalePendingEntry() async {
-            let pending = PendingAccountWipes.inMemory()
-            pending.add(AppFixtures.accountA)
-            let store = makeStore(AppFeature.State(destination: .unauthenticated(.init()))) {
-                $0.pendingAccountWipes = pending
-            }
-
-            await store.send(.destination(.unauthenticated(.delegate(.authenticated(
-                AppFixtures.userA,
-                AppFixtures.serverA
-            ))))) {
-                $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeA }
-                $0.didAuthenticateFromLogin = true
-                $0.destination = AppFixtures.confirmed(AppFixtures.serverA, AppFixtures.userA)
-            }
-            await store.receive(\.accountsRefreshed)
-            await store.finish()
-
-            #expect(pending.accounts().isEmpty)
-        }
-
-        @Test("Adding an account unlists a stale pending entry for it and finishes the other wipes")
-        func addingAnAccountDropsItsStalePendingEntry() async {
-            let pending = PendingAccountWipes.inMemory()
-            pending.add(AppFixtures.accountB)
-            let directory = DirectoryCacheStore.inMemory()
-            directory.bound(to: AppFixtures.accountB).write(
-                serverURL: AppFixtures.serverB, path: Fixture.path, result: AppFixtures.readOnlyListing(), etag: nil,
-                fetchedAt: MockDate.date
-            )
-            var state = activeState(AppFixtures.serverA, AppFixtures.userA)
-            state.pendingAddedAccount = AppFeature.AddedAccount(user: AppFixtures.userB, serverURL: AppFixtures.serverB)
-            let accountList = AsyncGate()
-            let store = makeStore(state) {
-                $0.pendingAccountWipes = pending
-                $0.directoryCacheStore = directory
-                $0.authClient.listSessions = { [credentialsB] in
-                    try? await accountList.wait()
-                    return [credentialsB]
-                }
-                $0.authClient.listSessionsOrThrow = { [] }
-                $0.authClient.activeAccountID = { AppFixtures.accountB }
-            }
-
-            await store.send(.addAccountSheetDismissed) {
-                $0.pendingAddedAccount = nil
-                $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeB }
-                $0.destination = AppFixtures.confirmed(AppFixtures.serverB, AppFixtures.userB)
-            }
-            await store.receive(\.destination.authenticated.mainTab.offline.accountDeactivated, AppFixtures.accountA)
-            await store.receive(\.destination.authenticated.mainTab.downloadQueue.accountLeft)
-            accountList.open()
-            await store.receive(\.accountsRefreshed) {
-                $0.$accounts.withLock { $0 = [AppFixtures.summaryB] }
-            }
-            await store.finish()
-
-            #expect(pending.accounts().isEmpty)
-            #expect(directory.bound(to: AppFixtures.accountB)
-                .read(serverURL: AppFixtures.serverB, path: Fixture.path) != nil)
-            #expect(
-                recorder.events.value == [.thumbnailMemoryCleared] + WipeRecorder.prune(
-                    origins: [AppFixtures.originB],
-                    accounts: []
-                ),
-                "the account that was added is not wiped, and the stored list is empty here on purpose so the pending entry can only be saved by unlisting"
             )
         }
 

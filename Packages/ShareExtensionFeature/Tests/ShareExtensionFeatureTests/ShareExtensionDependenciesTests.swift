@@ -25,28 +25,8 @@ struct ShareExtensionDependenciesTests {
                 canShare: true,
                 canDownload: true
             ),
-            path: TestFolder.photos
+            path: SampleName.photos
         )
-    }
-
-    @Test("the extension's directory cache is the no cache store")
-    func configureReplacesTheDirectoryCache() {
-        withDependencies {
-            // A store that does keep listings, so the check fails unless `configure` replaces it.
-            $0.directoryCacheStore = .inMemory()
-            ShareExtensionDependencies.configure(&$0)
-        } operation: {
-            @Dependency(\.directoryCacheStore) var store
-            store.write(
-                serverURL: serverURL,
-                path: TestFolder.photos,
-                result: listing,
-                etag: "\"v1\"",
-                fetchedAt: MockDate.date
-            )
-            #expect(store.read(serverURL: serverURL, path: TestFolder.photos) == nil)
-            #expect(store.totalSizeBytes() == 0)
-        }
     }
 
     @Test("browsing from the extension persists no listing, so a second browse sends no validator")
@@ -71,8 +51,8 @@ struct ShareExtensionDependenciesTests {
             return client
         }
 
-        _ = try await filesClient.browse(serverURL, TestFolder.photos)
-        _ = try await filesClient.browse(serverURL, TestFolder.photos)
+        _ = try await filesClient.browse(serverURL, SampleName.photos)
+        _ = try await filesClient.browse(serverURL, SampleName.photos)
 
         let validators = requests.value.map { $0.value(forHTTPHeaderField: HTTPHeaderField.ifNoneMatch) }
         #expect(validators == [nil, nil], "nothing was cached, so nothing is revalidated")

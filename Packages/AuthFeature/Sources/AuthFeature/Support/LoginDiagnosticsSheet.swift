@@ -9,14 +9,16 @@ struct LoginDiagnosticsButton: View {
     /// Plain values rather than the log itself: the log compares equal whatever it holds, so
     /// SwiftUI would see an unchanged input and never redraw the button once a failure lands.
     let hasProblem: Bool
-    let text: String
+    let header: [String]
+    let entries: [LoginDiagnostics.Entry]
     let isRow: Bool
     @State private var isPresented = false
 
     init(diagnostics: LoginDiagnostics, isRow: Bool = false) {
         self.isRow = isRow
         hasProblem = diagnostics.hasProblem
-        text = diagnostics.hasProblem ? diagnostics.rendered(header: LoginDiagnostics.environmentHeader()) : ""
+        header = LoginDiagnostics.environmentHeader()
+        entries = diagnostics.hasProblem ? diagnostics.entries : []
     }
 
     var body: some View {
@@ -24,7 +26,7 @@ struct LoginDiagnosticsButton: View {
             diagnosticsButton
                 .accessibilityIdentifier(AccessibilityIdentifiers.Login.diagnosticsButton)
                 .dsSheet(isPresented: $isPresented) {
-                    LoginDiagnosticsSheet(text: text, onClose: { isPresented = false })
+                    LoginDiagnosticsSheet(header: header, entries: entries, onClose: { isPresented = false })
                 }
         }
     }
@@ -46,71 +48,154 @@ private extension LoginDiagnosticsButton {
 }
 
 struct LoginDiagnosticsSheet: View {
-    let text: String
+    let header: [String]
+    let entries: [LoginDiagnostics.Entry]
     let onClose: () -> Void
+
+    private var text: String {
+        LoginDiagnostics.render(header: header, entries: entries)
+    }
 
     private enum Constants {
         static let maxHeightFraction: CGFloat = 0.9
+        static let macWidth: CGFloat = 440
     }
+
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
 
     var body: some View {
-        DSDynamicHeightSheet(maxHeightFraction: Constants.maxHeightFraction) {
-            VStack(alignment: .leading, spacing: .space24) {
-                DSSheetHeader(
-                    icon: IconKit.document,
-                    title: L10n.Login.diagnosticsTitle,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onClose: onClose
-                )
-                Text(L10n.Login.diagnosticsIntro)
-                    .type(.body2(.regular), style: .secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Text(verbatim: text)
-                    .font(.system(.footnote, design: .monospaced))
-                    .foregroundStyle(Color.primaryDS)
-                    .textSelection(.enabled)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .dsCard()
+        #if os(macOS)
+            macBody
+        #else
+            if isRegularLayout {
+                macBody
+            } else {
+                iosBody
             }
-            .padding(.horizontal, .space24)
-            .padding(.vertical, .space24)
-        } footer: {
-            DSSheetFooter {
-                #if os(iOS)
+        #endif
+    }
+
+    private var macBody: some View {
+        VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
+            HStack {
+                Text(L10n.Login.diagnosticsTitle).type(.headline4)
+                Spacer(minLength: .zero)
+                DSCloseButton(style: .dialog, action: onClose)
+            }
+            console
+            Text(L10n.Login.diagnosticsIntro)
+                .type(.body2(.regular), style: .secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            HStack(spacing: .space8) {
+                ShareLink(item: text) {
+                    Label {
+                        Text(L10n.Common.share)
+                    } icon: {
+                        IconKit.share
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.regularDS(.outline, size: FormSheetMetrics.buttonSize))
+                Button {
+                    PlatformPasteboard.copy(text)
+                } label: {
+                    Label {
+                        Text(L10n.Common.copy)
+                    } icon: {
+                        IconKit.copy
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.regularDS(.primary, size: FormSheetMetrics.buttonSize))
+                .keyboardShortcut(.defaultAction)
+            }
+        }
+        .padding(.space24)
+        .frame(width: Constants.macWidth)
+        .fittedSheetHeight()
+        .regularSheetSurface()
+        .presentationSizing(.fitted)
+    }
+
+    private var console: some View {
+        VStack(alignment: .leading, spacing: .space12) {
+            HStack {
+                ForEach(header, id: \.self) { line in
+                    Text(verbatim: line)
+                    if line != header.last {
+                        Spacer(minLength: .space8)
+                    }
+                }
+            }
+            .type(.caption(.regular), style: .secondary)
+            VStack(alignment: .leading, spacing: .space8) {
+                ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
+                    HStack(alignment: .firstTextBaseline, spacing: .space12) {
+                        Circle()
+                            .fill(entry.isProblem ? Color.negative : Color.positive)
+                            .frame(width: .size6, height: .size6)
+                        Text(verbatim: entry.text)
+                            .foregroundStyle(entry.isProblem ? Color.negative : Color.regularChromeText)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Text(entry.timestamp, format: .dateTime.hour().minute().second())
+                            .foregroundStyle(Color.regularChromeSecondary)
+                    }
+                }
+            }
+            .font(.system(.footnote, design: .monospaced))
+            .textSelection(.enabled)
+        }
+        .padding(.space16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
+                .fill(Color.regularChrome)
+        )
+        .environment(\.colorScheme, .dark)
+    }
+
+    #if os(iOS)
+        private var iosBody: some View {
+            DSDynamicHeightSheet(maxHeightFraction: Constants.maxHeightFraction) {
+                VStack(alignment: .leading, spacing: .space24) {
+                    DSSheetHeader(
+                        icon: IconKit.document,
+                        title: L10n.Login.diagnosticsTitle,
+                        closeAccessibilityLabel: L10n.Common.close,
+                        onClose: onClose
+                    )
+                    Text(L10n.Login.diagnosticsIntro)
+                        .type(.body2(.regular), style: .secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Text(verbatim: text)
+                        .font(.system(.footnote, design: .monospaced))
+                        .foregroundStyle(Color.primaryDS)
+                        .textSelection(.enabled)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .dsCard()
+                }
+                .padding(.horizontal, .space24)
+                .padding(.vertical, .space24)
+            } footer: {
+                DSSheetFooter {
                     VStack(spacing: .space12) {
-                        shareButton
-                        copyButton
+                        DSButton(L10n.Common.copy, icon: IconKit.copy, style: .primary) {
+                            PlatformPasteboard.copy(text)
+                        }
+                        ShareLink(item: text) {
+                            Text(L10n.Common.share)
+                                .frame(maxWidth: .infinity, minHeight: .size48)
+                        }
+                        .buttonStyle(.regularDS(.outline))
                     }
-                #else
-                    HStack(spacing: .space12) {
-                        copyButton
-                        shareButton
-                    }
-                #endif
+                }
             }
         }
-    }
-
-    private var copyButton: some View {
-        DSButton(L10n.Common.copy, icon: IconKit.copy, style: .outline) {
-            PlatformPasteboard.copy(text)
-        }
-    }
-
-    private var shareButton: some View {
-        ShareLink(item: text) {
-            Text(L10n.Common.share)
-                .type(.label3)
-                .foregroundStyle(Color.onAccent)
-                .frame(maxWidth: .infinity)
-                .frame(height: .size48)
-                .background(
-                    Color.accent,
-                    in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                )
-        }
-    }
+    #endif
 }
 
 #if DEBUG
@@ -137,7 +222,7 @@ struct LoginDiagnosticsSheet: View {
         Color.backgroundPrimary
             .ignoresSafeArea()
             .sheet(isPresented: .constant(true)) {
-                LoginDiagnosticsSheet(text: previewDiagnostics.rendered(header: PreviewConstants.header), onClose: {})
+                LoginDiagnosticsSheet(header: PreviewConstants.header, entries: previewDiagnostics.entries, onClose: {})
             }
     }
 
@@ -145,7 +230,7 @@ struct LoginDiagnosticsSheet: View {
         Color.backgroundPrimary
             .ignoresSafeArea()
             .sheet(isPresented: .constant(true)) {
-                LoginDiagnosticsSheet(text: LoginDiagnostics().rendered(header: PreviewConstants.header), onClose: {})
+                LoginDiagnosticsSheet(header: PreviewConstants.header, entries: [], onClose: {})
             }
     }
 

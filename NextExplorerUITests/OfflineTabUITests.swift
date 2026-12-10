@@ -7,7 +7,6 @@
     final class OfflineTabUITests: UITestCase {
         private let legacyName = "legacy-report.pdf"
 
-        /// Makes `name` available offline from its context menu in Browse.
         private func pin(_ name: String, in app: XCUIApplication) {
             let browse = BrowseScreen(app: app)
             XCTAssertTrue(browse.item(name).waitToAppear())
@@ -15,8 +14,6 @@
             browse.availableOfflineAction.tap()
         }
 
-        /// A pinned file lists above files an earlier version saved; each kind leaves the tab its own
-        /// way, asking first, until the tab is empty.
         func testPinnedAndEarlierFilesListTogetherAndEachLeavesTheTab() {
             let app = launchApp(auth: .loggedIn, scenario: .normal, legacyDownloads: true)
             pin(Fixture.file, in: app)
@@ -43,8 +40,6 @@
             XCTAssertTrue(offline.emptyMessage.waitToAppear(), "With nothing left the tab shows its empty state")
         }
 
-        /// A new pin marks the tab until it is opened; the file opens its preview from there, and
-        /// removing it in the preview closes the preview and takes it off the tab.
         func testAPinnedFileMarksTheTabOpensFromItAndLeavesFromItsPreview() {
             let app = launchApp(auth: .loggedIn, scenario: .normal)
             let browse = BrowseScreen(app: app)
@@ -76,8 +71,6 @@
             XCTAssertTrue(offline.row(Fixture.file).waitToVanish(), "The file is no longer listed as offline")
         }
 
-        /// The context menus in Browse: a file offers Save to Device next to Available Offline, which
-        /// turns into a removal that asks first and keeps the pin when cancelled; a folder only pins.
         func testContextMenusOfferTheRightOfflineActions() {
             let app = launchApp(auth: .loggedIn, scenario: .normal)
             let browse = BrowseScreen(app: app)
@@ -110,9 +103,6 @@
             XCTAssertFalse(browse.saveToDeviceAction.exists, "Save to Device takes files only")
         }
 
-        /// A pinned folder opens from the tab and goes back; a file found inside it can take the whole
-        /// folder off the device from its preview. The file is reached through search, whose hits sit
-        /// under Documents.
         func testAPinnedFolderOpensFromTheTabAndComesOffThroughAFileInside() {
             let app = launchApp(auth: .loggedIn, scenario: .normal)
             let browse = BrowseScreen(app: app)

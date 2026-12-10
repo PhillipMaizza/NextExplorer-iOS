@@ -8,8 +8,8 @@ struct GoogleDocsPointerTests {
         #expect(GoogleDocsPointer.isPointerKind("gsheet"))
         #expect(GoogleDocsPointer.isPointerKind("GDOC"))
         #expect(GoogleDocsPointer.isPointerKind("gslides"))
-        #expect(!GoogleDocsPointer.isPointerKind("txt"))
-        #expect(!GoogleDocsPointer.isPointerKind("xlsx"))
+        #expect(!GoogleDocsPointer.isPointerKind(TestKind.text))
+        #expect(!GoogleDocsPointer.isPointerKind(TestKind.xlsx))
     }
 
     @Test func pullsTheHTTPSLinkOutOfAStub() throws {

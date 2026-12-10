@@ -1,0 +1,17 @@
+import Localization
+
+extension OfficeEditorFeature.SaveState {
+    var title: String {
+        switch self {
+        case .saved: L10n.OfficeEditor.saved
+        case .saving: L10n.OfficeEditor.saving
+        }
+    }
+}
+
+extension OfficeEditorFeature.State {
+    var statusSubtitle: String? {
+        guard launch != nil else { return nil }
+        return isViewOnly ? L10n.OfficeEditor.viewOnly : saveState.title
+    }
+}

@@ -11,7 +11,7 @@
     private enum Metrics {
         static let appIconSize: CGFloat = 16
         /// "View as Text" is for a quick look at the bytes, not for loading a disk image into memory.
-        static let rawTextByteLimit = 2 * 1024 * 1024
+        static let rawTextByteLimit = 2 * ByteSize.mebibyte
         /// Apps found for a type are reused this long, so a right click never waits on Launch
         /// Services, yet an app installed meanwhile soon shows up.
         static let appLookupLifetime: TimeInterval = 60
@@ -128,7 +128,7 @@
 
         /// A copy kept this long is assumed done with; older ones go the next time a file is
         /// opened elsewhere, so repeated opens never pile up on disk.
-        static let staleCopyLifetime: TimeInterval = 24 * 60 * 60
+        static let staleCopyLifetime: TimeInterval = .day
 
         static func removeStaleCopies(in root: URL, now: Date) {
             let fileManager = FileManager.default
@@ -222,47 +222,49 @@
             fileName.flatMap(MacPrintKind.init(fileName:))
         }
 
+        private static func printOperation(for kind: MacPrintKind, at url: URL) async throws -> NSPrintOperation {
+            let printInfo = NSPrintInfo.shared
+            switch kind {
+            case .pdf:
+                let box = try await Task.detached(priority: .userInitiated) {
+                    guard let document = PDFDocument(url: url) else { throw CocoaError(.fileReadCorruptFile) }
+                    return PDFBox(document: document)
+                }.value
+                guard let pdfOperation = box.document.printOperation(
+                    for: printInfo,
+                    scalingMode: .pageScaleToFit,
+                    autoRotate: true
+                ) else {
+                    throw CocoaError(.fileReadUnknown)
+                }
+                return pdfOperation
+            case .image:
+                let image = try await Task.detached(priority: .userInitiated) {
+                    guard let image = try NSImage(data: Data(contentsOf: url)) else {
+                        throw CocoaError(.fileReadCorruptFile)
+                    }
+                    return image
+                }.value
+                let imageView = NSImageView(frame: NSRect(origin: .zero, size: printInfo.imageablePageBounds.size))
+                imageView.image = image
+                imageView.imageScaling = .scaleProportionallyUpOrDown
+                return NSPrintOperation(view: imageView, printInfo: printInfo)
+            case .text:
+                let text = try await Self.readText(at: url)
+                let textView = NSTextView(frame: NSRect(origin: .zero, size: printInfo.imageablePageBounds.size))
+                textView.font = .monospacedSystemFont(ofSize: NSFont.smallSystemFontSize, weight: .regular)
+                textView.string = text
+                textView.isVerticallyResizable = true
+                textView.sizeToFit()
+                return NSPrintOperation(view: textView, printInfo: printInfo)
+            }
+        }
+
         /// Loads the file off the main actor, then shows the system print panel as a sheet.
         func print() {
             guard let kind = printKind else { return }
             run { url in
-                let printInfo = NSPrintInfo.shared
-                let operation: NSPrintOperation
-                switch kind {
-                case .pdf:
-                    let box = try await Task.detached(priority: .userInitiated) {
-                        guard let document = PDFDocument(url: url) else { throw CocoaError(.fileReadCorruptFile) }
-                        return PDFBox(document: document)
-                    }.value
-                    guard let pdfOperation = box.document.printOperation(
-                        for: printInfo,
-                        scalingMode: .pageScaleToFit,
-                        autoRotate: true
-                    ) else {
-                        throw CocoaError(.fileReadUnknown)
-                    }
-                    operation = pdfOperation
-                case .image:
-                    let image = try await Task.detached(priority: .userInitiated) {
-                        guard let image = try NSImage(data: Data(contentsOf: url)) else {
-                            throw CocoaError(.fileReadCorruptFile)
-                        }
-                        return image
-                    }.value
-                    let imageView = NSImageView(frame: NSRect(origin: .zero, size: printInfo.imageablePageBounds.size))
-                    imageView.image = image
-                    imageView.imageScaling = .scaleProportionallyUpOrDown
-                    operation = NSPrintOperation(view: imageView, printInfo: printInfo)
-                case .text:
-                    let text = try await Self.readText(at: url)
-                    let textView = NSTextView(frame: NSRect(origin: .zero, size: printInfo.imageablePageBounds.size))
-                    textView.font = .monospacedSystemFont(ofSize: NSFont.smallSystemFontSize, weight: .regular)
-                    textView.string = text
-                    // Sized to the whole document so the print operation paginates all of it.
-                    textView.isVerticallyResizable = true
-                    textView.sizeToFit()
-                    operation = NSPrintOperation(view: textView, printInfo: printInfo)
-                }
+                let operation = try await Self.printOperation(for: kind, at: url)
                 if let window = NSApp.keyWindow {
                     operation.runModal(for: window, delegate: nil, didRun: nil, contextInfo: nil)
                 } else {

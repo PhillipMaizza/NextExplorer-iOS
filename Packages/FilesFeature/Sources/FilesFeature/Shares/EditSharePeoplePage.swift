@@ -18,7 +18,7 @@
         @State private var query = ""
 
         private var shownUsers: [User] {
-            let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+            let trimmed = query.trimmed
             guard !trimmed.isEmpty else { return Array(store.shareableUsers) }
             return store.shareableUsers.filter { user in
                 [user.displayName, user.username, user.email]
@@ -47,7 +47,7 @@
                     Text(L10n.CreateShare.loadingUsers).type(.body3(.regular), style: .secondary)
                 }
             } else if let errorMessage = store.usersPhase.errorMessage {
-                Text(errorMessage).type(.body3(.regular), style: .error)
+                DSNote(errorMessage, kind: .error)
             } else if shownUsers.isEmpty {
                 Text(L10n.CreateShare.noOtherUsers).type(.body3(.regular), style: .secondary)
             } else {

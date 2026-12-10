@@ -1,6 +1,7 @@
 @testable import CoreModels
 import Foundation
 import Testing
+import TestUtils
 
 @Suite("FFmpegSettings encoding")
 struct FFmpegSettingsEncodingTests {
@@ -13,13 +14,13 @@ struct FFmpegSettingsEncodingTests {
 
     private static let cases = [
         Case(ffmpeg: "", ffprobe: "", expectedFFmpeg: nil, expectedFFprobe: nil),
-        Case(ffmpeg: "", ffprobe: "/usr/bin/ffprobe", expectedFFmpeg: nil, expectedFFprobe: "/usr/bin/ffprobe"),
-        Case(ffmpeg: "/usr/bin/ffmpeg", ffprobe: "", expectedFFmpeg: "/usr/bin/ffmpeg", expectedFFprobe: nil),
+        Case(ffmpeg: "", ffprobe: TestPath.ffprobe, expectedFFmpeg: nil, expectedFFprobe: TestPath.ffprobe),
+        Case(ffmpeg: TestPath.ffmpeg, ffprobe: "", expectedFFmpeg: TestPath.ffmpeg, expectedFFprobe: nil),
         Case(
-            ffmpeg: "/usr/bin/ffmpeg",
-            ffprobe: "/usr/bin/ffprobe",
-            expectedFFmpeg: "/usr/bin/ffmpeg",
-            expectedFFprobe: "/usr/bin/ffprobe"
+            ffmpeg: TestPath.ffmpeg,
+            ffprobe: TestPath.ffprobe,
+            expectedFFmpeg: TestPath.ffmpeg,
+            expectedFFprobe: TestPath.ffprobe
         ),
     ]
 

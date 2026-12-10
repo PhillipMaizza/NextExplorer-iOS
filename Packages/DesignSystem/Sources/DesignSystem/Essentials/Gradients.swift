@@ -35,9 +35,23 @@ public extension View {
         #if os(macOS)
             // Each screen paints its own card surface: a navigation stack keeps the screens below
             // the one on show alive, and a see through screen would show them.
-            background(Color.macCard.ignoresSafeArea())
+            background(Color.regularCard.ignoresSafeArea())
         #else
-            background(LinearGradient.backgroundPrimary.ignoresSafeArea())
+            modifier(ScreenBackground())
         #endif
     }
 }
+
+#if os(iOS)
+    private struct ScreenBackground: ViewModifier {
+        @Environment(\.usesMacPalette) private var usesMacPalette
+
+        func body(content: Content) -> some View {
+            if usesMacPalette {
+                content.background(Color.regularCard.ignoresSafeArea())
+            } else {
+                content.background(LinearGradient.backgroundPrimary.ignoresSafeArea())
+            }
+        }
+    }
+#endif

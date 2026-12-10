@@ -16,7 +16,7 @@ struct LoginServerLogo: View {
 
     var body: some View {
         RoundedRectangle(cornerRadius: radius, style: .continuous)
-            .fill(Color.macCard)
+            .fill(Color.regularCard)
             .overlay {
                 if let logo {
                     Image(platformImage: logo).resizable().scaledToFill()
@@ -61,5 +61,5 @@ struct LoginServerLogo: View {
         LoginServerLogo(branding: nil, serverURL: nil, size: .size40, radius: .radiusSmall)
     }
     .padding(.space24)
-    .background(Color.macRow)
+    .background(Color.regularRow)
 }

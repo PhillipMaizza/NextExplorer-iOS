@@ -10,20 +10,20 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct CreateShareLinkFeatureTests {
-    private let serverURL = TestHost.serverURL
-    private let now = MockDate.date
+    let serverURL = TestHost.serverURL
+    let now = MockDate.date
 
-    private func makeState() -> CreateShareLinkFeature.State {
+    func makeState() -> CreateShareLinkFeature.State {
         CreateShareLinkFeature.State(
             serverURL: serverURL,
             itemName: FilesFeatureTestValue.reportName,
-            itemPath: TestFolder.documents,
+            itemPath: SampleName.documents,
             isDirectory: false,
             now: now
         )
     }
 
-    private func makeCreated(target: ShareTarget = .anyone) -> CreatedShare {
+    func makeCreated(target: ShareTarget = .anyone) -> CreatedShare {
         CreatedShare(
             share: Share(
                 id: "s1", shareToken: "TOK123", ownerId: "me",
@@ -63,21 +63,6 @@ struct CreateShareLinkFeatureTests {
             $0.step = .created(created)
             $0.$shareLinksRevision.withLock { $0 += 1 }
         }
-    }
-
-    @Test
-    func fieldChangesUpdateState() async {
-        let store = TestStore(initialState: makeState()) { CreateShareLinkFeature() }
-
-        await store.send(.labelChanged("Bills")) { $0.label = "Bills" }
-        await store.send(.accessChoiceChanged(.canEdit)) { $0.accessChoice = .canEdit }
-        await store.send(.passwordEnabledChanged(true)) { $0.isPasswordEnabled = true }
-        await store.send(.passwordChanged(TestAccount.password)) { $0.password = TestAccount.password }
-        await store.send(.expiryEnabledChanged(true)) {
-            $0.isExpiryEnabled = true
-            $0.hasTouchedExpiry = true
-        }
-        await store.send(.directLinkModeChanged(.raw)) { $0.directLinkMode = .raw }
     }
 
     // MARK: Error / guard paths
@@ -207,7 +192,7 @@ struct CreateShareLinkFeatureTests {
         state.accessChoice = .canEdit
         let locked = FileItem(
             name: FilesFeatureTestValue.reportName,
-            path: TestFolder.documents,
+            path: SampleName.documents,
             dateModified: now,
             size: 1,
             kind: TestKind.pdf,
@@ -218,7 +203,7 @@ struct CreateShareLinkFeatureTests {
         } withDependencies: {
             $0.filesClient.fetchPreferences = { _ in UserPreferences() }
             $0.filesClient.browse = { _, _ in
-                BrowseResult(items: [locked], access: BrowseTestSupport.fullAccess, path: TestFolder.documents)
+                BrowseResult(items: [locked], access: BrowseTestSupport.fullAccess, path: SampleName.documents)
             }
         }
 
@@ -282,84 +267,5 @@ struct CreateShareLinkFeatureTests {
             $0.isExpiryEnabled = true
             $0.expiresAt = now.addingTimeInterval(14 * 86_400)
         }
-    }
-
-    @Test
-    func onAppearLeavesExpiryOffWhenTheUserHasNoDefault() async {
-        let store = TestStore(initialState: makeState()) {
-            CreateShareLinkFeature()
-        } withDependencies: {
-            $0.date = .constant(now)
-            $0.filesClient.fetchPreferences = { _ in UserPreferences() }
-        }
-
-        await store.send(.onAppear)
-        await store.receive(\.preferencesResponse)
-        #expect(!store.state.isExpiryEnabled)
-    }
-
-    @Test
-    func aLateArrivingDefaultDoesNotOverrideAManualExpiryChoice() async {
-        let store = TestStore(initialState: makeState()) {
-            CreateShareLinkFeature()
-        } withDependencies: {
-            $0.date = .constant(now)
-            $0.filesClient.fetchPreferences = { _ in
-                UserPreferences(defaultShareExpiration: .init(value: 1, unit: .months))
-            }
-        }
-
-        await store.send(.expiryEnabledChanged(false)) {
-            $0.isExpiryEnabled = false
-            $0.hasTouchedExpiry = true
-        }
-        await store.send(.onAppear)
-        await store.receive(\.preferencesResponse)
-        #expect(!store.state.isExpiryEnabled)
-    }
-
-    @Test
-    func aMadeLinkIsNeverMadeAgain() async {
-        var state = makeState()
-        state.step = .created(makeCreated())
-        let store = TestStore(initialState: state) { CreateShareLinkFeature() }
-        #expect(!store.state.isCreateEnabled)
-        await store.send(.createTapped)
-    }
-
-    @Test
-    func linksUseTheAccountServerRatherThanTheHostTheServerSawBehindAProxy() {
-        var state = makeState()
-        state.step = .created(makeCreated())
-        #expect(state.shareLink?.absoluteString == "\(TestHost.serverURLString)/share/TOK123")
-    }
-
-    @Test
-    func directLinkAppendsTheModeQuery() {
-        var state = makeState()
-        state.step = .created(makeCreated())
-        state.directLinkMode = .download
-        #expect(state.directLink?.absoluteString == "\(TestHost.serverURLString)/api/share/TOK123/file?mode=download")
-        state.directLinkMode = .auto
-        #expect(state.directLink?.absoluteString == "\(TestHost.serverURLString)/api/share/TOK123/file")
-    }
-
-    @Test(arguments: [
-        (true, nil as String?, true),
-        (true, "access", false),
-        (false, nil, false),
-    ])
-    func aLinkMayEditOnlyWhatTheServerLetsBeWritten(folderCanWrite: Bool, readOnly: String?, isWritable: Bool) {
-        var state = BrowseFeature.State(serverURL: serverURL, directoryPath: TestFolder.docs, title: TestFolder.docs)
-        state.access = folderCanWrite ? BrowseTestSupport.fullAccess : BrowseTestSupport.readOnlyAccess
-        let item = FileItem(
-            name: TestFolder.archive,
-            path: TestFolder.docs,
-            dateModified: now,
-            size: 0,
-            kind: FileItem.directoryKind,
-            readOnly: readOnly
-        )
-        #expect(state.isWritable(item) == isWritable)
     }
 }

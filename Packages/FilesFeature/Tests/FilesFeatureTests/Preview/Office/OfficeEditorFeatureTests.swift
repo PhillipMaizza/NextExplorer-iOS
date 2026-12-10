@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 @testable import FilesFeature
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -23,10 +24,10 @@ struct OfficeEditorFeatureTests {
     private let serverURL = URL(string: TestHost.serverURLString)!
     private let item = FileItem(
         name: TestFile.letter,
-        path: TestFolder.documents,
+        path: SampleName.documents,
         dateModified: MockDate.date,
         size: 4096,
-        kind: "docx"
+        kind: TestKind.word
     )
 
     private nonisolated static func launch(sessionID: String?) -> OfficeLaunch {
@@ -168,10 +169,28 @@ struct OfficeEditorFeatureTests {
         }
         #expect(Set(calls.value) == [.end(Constants.session), .open(.edit, .light)])
     }
+
+    @Test("The title bar says view only, or how saving is going, once the editor has launched", arguments: [
+        (false, String?.none, OfficeEditorFeature.SaveState.saved, String?.none),
+        (true, nil, .saving, L10n.OfficeEditor.viewOnly),
+        (true, Constants.session, .saved, L10n.OfficeEditor.saved),
+        (true, Constants.session, .saving, L10n.OfficeEditor.saving),
+    ])
+    func statusSubtitle(
+        isLaunched: Bool,
+        sessionID: String?,
+        saveState: OfficeEditorFeature.SaveState,
+        expected: String?
+    ) {
+        var state = State(item: item, serverURL: serverURL)
+        state.launch = isLaunched ? Self.launch(sessionID: sessionID) : nil
+        state.saveState = saveState
+        #expect(state.statusSubtitle == expected)
+    }
 }
 
 private enum Constants {
-    static let session = "session-1"
+    static let session = TestSession.firstID
     static let nextSession = "session-2"
     static let documentServer = "https://office.example.com/"
     static let config = "signed-config"

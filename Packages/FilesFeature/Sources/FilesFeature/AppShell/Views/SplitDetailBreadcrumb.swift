@@ -45,7 +45,7 @@ struct SplitDetailBreadcrumb: View {
     @AppStorage(AppStorageKeys.browseViewMode) private var browseViewModeRaw = FileListViewMode.list.rawValue
 
     private var directoryPath: String? {
-        guard BrowseBreadcrumbBarMetrics.isShown(browseViewModeRaw: browseViewModeRaw, isSplitViewDetail: true) else {
+        guard BrowseBreadcrumbBarMetrics.isShown(browseViewModeRaw: browseViewModeRaw) else {
             return nil
         }
         return store.splitBreadcrumbPath
@@ -73,7 +73,7 @@ struct SplitDetailBreadcrumb: View {
                 rootTitle: store.favorites.path.first?.title ?? "",
                 rootPath: store.favorites.path.first?.directoryPath ?? "",
                 rootIcon: IconKit.folderFill,
-                containerCrumb: (L10n.Favorites.navigationTitle, "", IconKit.starFill)
+                containerCrumb: .init(title: L10n.Favorites.navigationTitle, icon: IconKit.starFill)
             ) { path, title in
                 store.send(.favorites(.navigateToDirectory(path: path, title: title)))
             }
@@ -83,7 +83,7 @@ struct SplitDetailBreadcrumb: View {
                 rootTitle: store.state.receivedShareTitle(root: shareRoot),
                 rootPath: shareRoot,
                 rootIcon: IconKit.folderFill,
-                containerCrumb: (L10n.Shared.sharedWithMe, "", IconKit.link)
+                containerCrumb: .init(title: L10n.Shared.sharedWithMe, icon: IconKit.link)
             ) { path, title in
                 if path.isEmpty {
                     store.send(.sharedWithMeRequested)
@@ -100,7 +100,7 @@ struct SplitDetailBreadcrumb: View {
 }
 
 private enum PreviewSample {
-    static let serverURL = URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+    static let serverURL = SampleServer.url
 
     @MainActor
     static func store(tab: MainTabFeature.Tab, pushed: [(path: String, title: String)]) -> StoreOf<MainTabFeature> {
@@ -124,7 +124,7 @@ private enum PreviewSample {
 #Preview("Browse, nested folder") {
     SplitDetailBreadcrumb(store: PreviewSample.store(
         tab: .browse,
-        pushed: [("Photos", "Photos"), ("Photos/Vacation", "Vacation")]
+        pushed: [(SampleName.photos, SampleName.photos), ("Photos/Vacation", "Vacation")]
     ))
     .frame(maxHeight: .infinity, alignment: .bottom)
 }
@@ -140,7 +140,7 @@ private enum PreviewSample {
 #Preview("Inside a favorite") {
     SplitDetailBreadcrumb(store: PreviewSample.store(
         tab: .favorites,
-        pushed: [("Media/Photos", "Photos"), ("Media/Photos/2024", "2024")]
+        pushed: [("Media/Photos", SampleName.photos), ("Media/Photos/2024", "2024")]
     ))
     .frame(maxHeight: .infinity, alignment: .bottom)
 }

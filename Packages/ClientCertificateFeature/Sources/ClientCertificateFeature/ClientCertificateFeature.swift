@@ -52,6 +52,11 @@ public struct ClientCertificateFeature {
         }
     }
 
+    public enum Presentation: Equatable, Sendable {
+        case fileImporter
+        case removalConfirmation
+    }
+
     @ObservableState
     public struct State: Equatable {
         public let origin: ClientCertificateOrigin
@@ -59,8 +64,7 @@ public struct ClientCertificateFeature {
         public var pendingFile: PendingFile?
         public var passphrase: String
         public var importPhase: ImportPhase
-        public var isFileImporterPresented: Bool
-        public var isConfirmingRemoval: Bool
+        public var presentation: Presentation?
 
         public init(
             origin: ClientCertificateOrigin,
@@ -68,16 +72,14 @@ public struct ClientCertificateFeature {
             pendingFile: PendingFile? = nil,
             passphrase: String = "",
             importPhase: ImportPhase = .idle,
-            isFileImporterPresented: Bool = false,
-            isConfirmingRemoval: Bool = false
+            presentation: Presentation? = nil
         ) {
             self.origin = origin
             self.status = status
             self.pendingFile = pendingFile
             self.passphrase = passphrase
             self.importPhase = importPhase
-            self.isFileImporterPresented = isFileImporterPresented
-            self.isConfirmingRemoval = isConfirmingRemoval
+            self.presentation = presentation
         }
 
         public var serverName: String {
@@ -100,6 +102,12 @@ public struct ClientCertificateFeature {
 
         public var canInstall: Bool {
             pendingFile != nil && !isImporting
+        }
+
+        mutating func clearPending() {
+            pendingFile = nil
+            passphrase = ""
+            importPhase = .idle
         }
     }
 
@@ -152,15 +160,19 @@ public struct ClientCertificateFeature {
 
             case .chooseFileTapped:
                 guard !state.isImporting else { return .none }
-                state.isFileImporterPresented = true
+                state.presentation = .fileImporter
                 return .none
 
             case let .fileImporterPresentationChanged(isPresented):
-                state.isFileImporterPresented = isPresented
+                if isPresented {
+                    state.presentation = .fileImporter
+                } else if state.presentation == .fileImporter {
+                    state.presentation = nil
+                }
                 return .none
 
             case let .filePicked(url):
-                state.isFileImporterPresented = false
+                state.presentation = nil
                 return .run { send in
                     await send(.fileLoaded(Self.readFile(at: url)))
                 }
@@ -171,9 +183,8 @@ public struct ClientCertificateFeature {
                     state.importPhase = .failed(.unreadable)
                     return .none
                 }
+                state.clearPending()
                 state.pendingFile = file
-                state.passphrase = ""
-                state.importPhase = .idle
                 return .none
 
             case let .passphraseChanged(passphrase):
@@ -187,9 +198,7 @@ public struct ClientCertificateFeature {
                 // An import in flight finishes in the keychain whatever happens here, so the sheet
                 // waits for it rather than pretending it was abandoned.
                 guard !state.isImporting else { return .none }
-                state.pendingFile = nil
-                state.passphrase = ""
-                state.importPhase = .idle
+                state.clearPending()
                 return .cancel(id: CancelID.install)
 
             case .installTapped:
@@ -211,9 +220,7 @@ public struct ClientCertificateFeature {
 
             case let .installResponse(.success(summary)):
                 state.status = .installed(summary)
-                state.pendingFile = nil
-                state.passphrase = ""
-                state.importPhase = .idle
+                state.clearPending()
                 return .send(.delegate(.installed(summary)))
 
             case let .installResponse(.failure(error)):
@@ -221,15 +228,15 @@ public struct ClientCertificateFeature {
                 return .none
 
             case .removeTapped:
-                state.isConfirmingRemoval = true
+                state.presentation = .removalConfirmation
                 return .none
 
             case .removeCancelled:
-                state.isConfirmingRemoval = false
+                state.presentation = nil
                 return .none
 
             case .removeConfirmed:
-                state.isConfirmingRemoval = false
+                state.presentation = nil
                 let origin = state.origin
                 return .run { [client = clientCertificateClient] send in
                     await client.remove(origin)

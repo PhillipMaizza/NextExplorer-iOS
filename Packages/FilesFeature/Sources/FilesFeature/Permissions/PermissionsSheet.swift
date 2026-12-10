@@ -23,13 +23,14 @@ private enum Constants {
 struct PermissionsSheet: View {
     @Bindable var store: StoreOf<PermissionsFeature>
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     var body: some View {
-        #if os(macOS)
-            MacPermissionsSheet(store: store)
-        #else
+        if isRegularLayout {
+            PermissionsDialog(store: store)
+        } else {
             phoneBody
-        #endif
+        }
     }
 
     private var phoneBody: some View {
@@ -56,7 +57,7 @@ struct PermissionsSheet: View {
     private var content: some View {
         VStack(alignment: .leading, spacing: Constants.contentSpacing) {
             if let loadError = store.phase.errorMessage {
-                DSErrorCard(loadError)
+                DSNote(loadError, kind: .error)
                 DSButton(L10n.Common.retry, style: .secondary) {
                     store.send(.onAppear)
                 }
@@ -82,17 +83,21 @@ struct PermissionsSheet: View {
         DSSheetFooter {
             VStack(spacing: .space8) {
                 if let actionError = store.actionError {
-                    DSErrorCard(actionError)
+                    DSNote(actionError, kind: .error)
                 }
-                DSButton(L10n.Permissions.applyOwnership, style: .secondary, isLoading: store.isSavingOwnership) {
+                DSButton(
+                    L10n.Permissions.applyOwnership,
+                    style: .secondary,
+                    isLoading: store.saveStep.isSavingOwnership
+                ) {
                     store.send(.applyOwnershipTapped)
                 }
-                .disabled(!store.isOwnershipDirty)
+                .disabled(!store.isOwnershipDirty || store.saveStep.isSavingMode)
 
-                DSButton(L10n.Permissions.applyPermissions, style: .primary, isLoading: store.isSavingMode) {
+                DSButton(L10n.Permissions.applyPermissions, style: .primary, isLoading: store.saveStep.isSavingMode) {
                     store.send(.applyModeTapped)
                 }
-                .disabled(!store.isModeDirty)
+                .disabled(!store.isModeDirty || store.saveStep.isSavingOwnership)
             }
         }
     }
@@ -191,7 +196,7 @@ struct PermissionsSheet: View {
             }
 
             if let error = store.ownershipError {
-                Text(error).type(.body3(.regular), style: .error)
+                DSNote(error, kind: .error)
             }
             Text(L10n.Permissions.ownershipNote).type(.body3(.regular), style: .tertiary)
         }
@@ -210,7 +215,7 @@ struct PermissionsSheet: View {
 
 // MARK: - Previews
 
-private let previewServerURL = URL(string: "https://cloud.example.com")!
+private let previewServerURL = SampleServer.cloudURL
 
 @MainActor
 private func permissionsPreview(
@@ -231,13 +236,19 @@ private func permissionsPreview(
 }
 
 private let previewFile = FileItem(
-    name: "report.pdf",
-    path: "Documents",
+    name: SampleName.reportPDF,
+    path: SampleName.documents,
     dateModified: Date(),
     size: 1_024,
     kind: "pdf"
 )
-private let previewFolder = FileItem(name: "Projects", path: "", dateModified: Date(), size: 0, kind: "directory")
+private let previewFolder = FileItem(
+    name: SampleName.projects,
+    path: "",
+    dateModified: Date(),
+    size: 0,
+    kind: FileItem.directoryKind
+)
 
 private func previewState(
     item: FileItem = previewFile,
@@ -264,7 +275,7 @@ private let filePermissions = FilePermissions(
     isDirectory: false
 )
 private let folderPermissions = FilePermissions(
-    path: "Projects", mode: 0o40_755, owner: "phillip", group: "staff", uid: 501, gid: 20, isDirectory: true
+    path: SampleName.projects, mode: 0o40_755, owner: "phillip", group: "staff", uid: 501, gid: 20, isDirectory: true
 )
 
 #Preview("File") {

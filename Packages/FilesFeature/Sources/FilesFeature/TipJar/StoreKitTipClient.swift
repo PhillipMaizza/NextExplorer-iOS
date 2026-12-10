@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import DependenciesMacros
 import Foundation
 import StoreKit
@@ -6,9 +7,9 @@ import StoreKit
 /// The three consumable tip products. IDs must match the App Store Connect products and the
 /// bundled `TipJar.storekit` config used on the simulator.
 public enum TipProductID {
-    public static let coffee = "com.phillipmaizza.nextexplorer.tip.coffee"
-    public static let cake = "com.phillipmaizza.nextexplorer.tip.cake"
-    public static let generous = "com.phillipmaizza.nextexplorer.tip.generous"
+    public static let coffee = "\(AppIdentity.bundleIdentifier).tip.coffee"
+    public static let cake = "\(AppIdentity.bundleIdentifier).tip.cake"
+    public static let generous = "\(AppIdentity.bundleIdentifier).tip.generous"
     public static let all = [coffee, cake, generous]
     static let featured = cake
 

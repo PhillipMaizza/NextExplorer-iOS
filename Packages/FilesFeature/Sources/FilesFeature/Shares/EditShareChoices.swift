@@ -33,10 +33,10 @@
         let icon: (Option) -> Image
         let onSelect: (Option) -> Void
 
-        @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+        @Environment(\.screen) private var screen
 
         var body: some View {
-            if horizontalSizeClass == .regular {
+            if screen.isRegular {
                 HStack(spacing: Constants.tileSpacing) {
                     ForEach(options, id: \.self) { option in
                         EditShareChoiceTile(
@@ -197,7 +197,7 @@
 
     #Preview("Tiles, dark") {
         ChoicesPreview()
-            .environment(\.horizontalSizeClass, .regular)
+            .environment(\.screen, .padLandscape)
             .preferredColorScheme(.dark)
     }
 

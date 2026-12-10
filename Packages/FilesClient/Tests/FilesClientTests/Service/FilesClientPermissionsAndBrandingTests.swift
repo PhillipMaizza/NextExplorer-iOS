@@ -14,7 +14,7 @@ extension FilesClientLiveTests {
             static let logoPath = "/uploads/logo.png"
             static let logoBytes = "JPEGBYTES"
             static let ownerName = "alice"
-            static let groupName = "staff"
+            static let groupName = TestUser.staff
             static let maxLogoBytes = 2 * 1024 * 1024
             static let defaultRequestTimeout = URLRequest(url: URL(fileURLWithPath: "/")).timeoutInterval
         }
@@ -28,7 +28,7 @@ extension FilesClientLiveTests {
             let permissions = try await makeClient().fetchPermissions(serverURL, TestPath.docsNote)
 
             try expectRequest(.get, "/api/permissions/Docs/n.txt")
-            #expect(permissions.path == "Docs/a.txt")
+            #expect(permissions.path == TestPath.docsAText)
             #expect(permissions.octalString == "644")
             #expect(permissions.owner == Constants.ownerName)
             #expect(permissions.group == Constants.groupName)
@@ -39,24 +39,16 @@ extension FilesClientLiveTests {
             #expect(!permissions.can(.others, .write))
         }
 
-        @Test
-        func fetchPermissionsEncodesEachSegmentOfAnAwkwardPath() async throws {
+        @Test(arguments: [
+            ("Docs/My File #1.txt", "/api/permissions/Docs/My%20File%20%231.txt"),
+            ("", "/api/permissions/"),
+        ])
+        func fetchPermissionsEncodesEachSegmentAndKeepsTheRootsTrailingSlash(path: String, route: String) async throws {
             try prepare(statusCode: 200, fixture: .permissionsFile644)
 
-            _ = try await makeClient().fetchPermissions(serverURL, "Docs/My File #1.txt")
+            _ = try await makeClient().fetchPermissions(serverURL, path)
 
-            #expect(StubURLProtocol.capturedRequest?.url?
-                .absoluteString == "\(TestHost.exampleURLString)/api/permissions/Docs/My%20File%20%231.txt")
-        }
-
-        @Test
-        func fetchPermissionsOfTheRootKeepsATrailingSlash() async throws {
-            try prepare(statusCode: 200, fixture: .permissionsFile644)
-
-            _ = try await makeClient().fetchPermissions(serverURL, "")
-
-            #expect(StubURLProtocol.capturedRequest?.url?
-                .absoluteString == "\(TestHost.exampleURLString)/api/permissions/")
+            #expect(StubURLProtocol.capturedRequest?.url?.absoluteString == TestHost.exampleURLString + route)
         }
 
         @Test
@@ -192,7 +184,7 @@ extension FilesClientLiveTests {
         func updateBrandingSurfacesTheAdminRequiredReason() async throws {
             try prepare(statusCode: 403, fixture: .systemSettingsErrorAdminRequired)
 
-            await #expect(throws: FilesClientError.forbidden(message: "Admin access required for system settings.")) {
+            await #expect(throws: FilesClientError.forbidden(message: TestFailure.adminRequiredForSystemSettings)) {
                 _ = try await makeClient().updateBranding(serverURL, Constants.appName, Constants.logoPath)
             }
         }

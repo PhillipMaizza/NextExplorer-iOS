@@ -2,9 +2,7 @@ import SwiftUI
 
 public struct FolderTile: View {
     private enum Metrics {
-        static let cornerFraction: CGFloat = .tileCornerRatio
         static let glyphFraction: CGFloat = 0.52
-        static let fillOpacity: Double = .opacityWash
     }
 
     let size: CGFloat
@@ -21,18 +19,18 @@ public struct FolderTile: View {
 
     private var raisedBackground: Color {
         #if os(macOS)
-            prominence == .increased ? Color.macCard : .clear
+            prominence == .increased ? Color.regularCard : .clear
         #else
             .clear
         #endif
     }
 
     public var body: some View {
-        RoundedRectangle(cornerRadius: size * Metrics.cornerFraction, style: .continuous)
-            .fill(tint.opacity(Metrics.fillOpacity))
+        RoundedRectangle(cornerRadius: size * .tileCornerRatio, style: .continuous)
+            .fill(tint.opacity(.opacityWash))
             .background(
                 raisedBackground,
-                in: RoundedRectangle(cornerRadius: size * Metrics.cornerFraction, style: .continuous)
+                in: RoundedRectangle(cornerRadius: size * .tileCornerRatio, style: .continuous)
             )
             .overlay {
                 glyph

@@ -12,13 +12,13 @@ import TestUtils
 @MainActor
 struct BrowseSearchFilterTests {
     private enum Constants {
-        static let clip = "clip.mp4"
+        static let clip = SampleName.clipMP4
         static let clipTerm = "clip"
         static let letterTerm = "a"
     }
 
     private let image = SearchResultItem(name: TestFile.photo, path: "", kind: SearchResultItem.fileKind)
-    private let document = SearchResultItem(name: TestFile.report, path: "", kind: SearchResultItem.fileKind)
+    private let document = SearchResultItem(name: SampleName.reportPDF, path: "", kind: SearchResultItem.fileKind)
     private let video = SearchResultItem(name: Constants.clip, path: "", kind: SearchResultItem.fileKind)
 
     private func searchingState(_ results: [SearchResultItem]) -> BrowseFeature.State {
@@ -98,9 +98,9 @@ struct BrowseSearchFilterTests {
             kind: SearchResultItem.fileKind
         )
         var state = BrowseFixtures.state(
-            TestFolder.photos,
-            title: TestFolder.photos,
-            items: [BrowseFixtures.file(TestFile.report, in: TestFolder.photos)]
+            SampleName.photos,
+            title: SampleName.photos,
+            items: [BrowseFixtures.file(SampleName.reportPDF, in: SampleName.photos)]
         )
         state.selectedSearchCategories = [.video]
         let clock = TestClock()

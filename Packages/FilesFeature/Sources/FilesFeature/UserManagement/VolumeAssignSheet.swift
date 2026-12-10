@@ -15,7 +15,6 @@ struct VolumeAssignSheet: View {
     @Dependency(\.filesClient) private var filesClient
 
     @State private var listing: AdminDirectoryListing?
-    @State private var browsePhase: DataPhase = .idle
     /// The directory currently being listed; `nil` is the server's volume root. Bound to a
     /// `.task(id:)` so drilling in or out cancels any in flight listing before the next one,
     /// since rapid taps otherwise race and the slower one wins.
@@ -39,7 +38,7 @@ struct VolumeAssignSheet: View {
 
                 if let sheet {
                     if let error = sheet.errorMessage ?? sheet.labelError ?? sheet.pathError {
-                        DSErrorCard(error)
+                        DSNote(error, kind: .error)
                     }
 
                     LabeledField(L10n.UserDetail.volumeSheetLabelField, uppercased: false) {
@@ -100,24 +99,51 @@ struct VolumeAssignSheet: View {
         }
     }
 
+    private func listingHeader(_ listing: AdminDirectoryListing) -> some View {
+        HStack(spacing: .space8) {
+            Text(listing.current).type(.caption(.regular), style: .tertiary).lineLimit(1).truncationMode(.head)
+            Spacer()
+            if let parent = listing.parent {
+                Button {
+                    browsePath = parent
+                } label: {
+                    IconKit.levelUp.resizable().scaledToFit()
+                        .foregroundStyle(Color.accent)
+                        .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
+                }
+                .buttonStyle(DSPressableButtonStyle())
+                .accessibilityLabel(L10n.UserDetail.directoryPickerGoUp)
+            }
+        }
+    }
+
+    private func directoryRows(_ listing: AdminDirectoryListing, selectedPath: String) -> some View {
+        ForEach(listing.directories) { directory in
+            HStack(spacing: .space8) {
+                Button {
+                    store.send(.volumePathSelected(directory.path))
+                } label: {
+                    rowLabel(directory.name, isSelected: selectedPath == directory.path, icon: IconKit.folder)
+                }
+                .buttonStyle(DSPressableButtonStyle())
+                Spacer()
+                Button {
+                    browsePath = directory.path
+                } label: {
+                    IconKit.chevronRight.resizable().scaledToFit()
+                        .foregroundStyle(Color.tertiaryDS)
+                        .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
+                }
+                .buttonStyle(DSPressableButtonStyle())
+                .accessibilityLabel(L10n.UserDetail.directoryPickerOpen(directory.name))
+            }
+        }
+    }
+
     private func directoryBrowser(selectedPath: String) -> some View {
         VStack(alignment: .leading, spacing: .space8) {
             if let listing {
-                HStack(spacing: .space8) {
-                    Text(listing.current).type(.caption(.regular), style: .tertiary).lineLimit(1).truncationMode(.head)
-                    Spacer()
-                    if let parent = listing.parent {
-                        Button {
-                            browsePath = parent
-                        } label: {
-                            IconKit.levelUp.resizable().scaledToFit()
-                                .foregroundStyle(Color.accent)
-                                .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
-                        }
-                        .buttonStyle(DSPressableButtonStyle())
-                        .accessibilityLabel(L10n.UserDetail.directoryPickerGoUp)
-                    }
-                }
+                listingHeader(listing)
                 Button {
                     store.send(.volumePathSelected(listing.current))
                 } label: {
@@ -129,30 +155,11 @@ struct VolumeAssignSheet: View {
                 }
                 .buttonStyle(DSPressableButtonStyle())
 
-                ForEach(listing.directories) { directory in
-                    HStack(spacing: .space8) {
-                        Button {
-                            store.send(.volumePathSelected(directory.path))
-                        } label: {
-                            rowLabel(directory.name, isSelected: selectedPath == directory.path, icon: IconKit.folder)
-                        }
-                        .buttonStyle(DSPressableButtonStyle())
-                        Spacer()
-                        Button {
-                            browsePath = directory.path
-                        } label: {
-                            IconKit.chevronRight.resizable().scaledToFit()
-                                .foregroundStyle(Color.tertiaryDS)
-                                .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
-                        }
-                        .buttonStyle(DSPressableButtonStyle())
-                        .accessibilityLabel(L10n.UserDetail.directoryPickerOpen(directory.name))
-                    }
-                }
-            } else if browsePhase == .loading {
+                directoryRows(listing, selectedPath: selectedPath)
+            } else if sheet?.browsePhase == .loading {
                 DSSpinner().frame(maxWidth: .infinity).padding(.vertical, .space8)
-            } else if let browseError = browsePhase.errorMessage {
-                Text(browseError).type(.body3(.semibold), style: .error)
+            } else if let browseError = sheet?.browsePhase.errorMessage {
+                DSNote(browseError, kind: .error)
             }
         }
         .padding(Metrics.cardPadding)
@@ -173,15 +180,17 @@ struct VolumeAssignSheet: View {
     }
 
     private func loadDirectories(path: String?) async {
-        browsePhase = .loading
+        store.send(.volumeBrowsePhaseChanged(.loading))
         do {
             let next = try await filesClient.browseAdminDirectories(store.serverURL, path)
             guard !Task.isCancelled else { return }
             listing = next
-            browsePhase = .loaded
+            store.send(.volumeBrowsePhaseChanged(.loaded))
         } catch {
             guard !Task.isCancelled else { return }
-            browsePhase = .failed((error as? FilesClientError)?.userMessage ?? L10n.UserDetail.directoryPickerFailed)
+            store
+                .send(.volumeBrowsePhaseChanged(.failed((error as? FilesClientError)?.userMessage ?? L10n.UserDetail
+                        .directoryPickerFailed)))
         }
     }
 }

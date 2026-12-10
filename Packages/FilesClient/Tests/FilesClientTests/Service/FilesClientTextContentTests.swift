@@ -13,7 +13,7 @@ extension FilesClientLiveTests {
     struct FilesClientTextContentTests: FilesClientLiveHarness {
         func pinnedTextClient(scope: String, bytes: Data) throws -> FilesClient {
             let pinned = FileItem(
-                name: "n.txt",
+                name: TestFile.nText,
                 path: TestFolder.docs,
                 dateModified: MockDate.date,
                 size: Int64(bytes.count),
@@ -45,19 +45,11 @@ extension FilesClientLiveTests {
             #expect(json["path"] == Constants.docsMarkdown)
         }
 
-        @Test
-        func fetchTextContentMapsTooLargeOrBinaryValidationErrorsToAServerError() async throws {
-            stub(statusCode: 400, body: Data())
-            await #expect(throws: FilesClientError.server(statusCode: 400)) {
-                _ = try await makeClient().fetchTextContent(serverURL, "movie.mp4")
-            }
-        }
-
-        @Test
-        func fetchTextContentMapsUnsupportedMediaTypeToAServerError() async throws {
-            stub(statusCode: 415, body: Data())
-            await #expect(throws: FilesClientError.server(statusCode: 415)) {
-                _ = try await makeClient().fetchTextContent(serverURL, "binary.dat")
+        @Test(arguments: [(400, "movie.mp4"), (415, "binary.dat")])
+        func fetchTextContentMapsTooLargeBinaryOrUnsupportedToAServerError(status: Int, name: String) async throws {
+            stub(statusCode: status, body: Data())
+            await #expect(throws: FilesClientError.server(statusCode: status)) {
+                _ = try await makeClient().fetchTextContent(serverURL, name)
             }
         }
 

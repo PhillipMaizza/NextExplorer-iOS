@@ -15,11 +15,7 @@ struct UploadSettingsView: View {
             title: L10n.UploadSettings.navigationTitle,
             subtitle: L10n.UploadSettings.subtitle,
             unavailableMessage: L10n.UploadSettings.unavailable,
-            isUnavailable: store.isUnavailable,
-            failureMessage: store.phase.errorMessage,
-            errorMessage: store.errorMessage,
-            isLoadingFirstTime: store.phase == .loading && store.loaded == nil && !store.isUnavailable,
-            isBusy: store.isSaving,
+            form: store.withState { $0 },
             onAppear: { store.send(.onAppear) }
         ) {
             Card {
@@ -49,7 +45,7 @@ struct UploadSettingsView: View {
                         .type(.body3(.regular), style: .tertiary)
                 }
             }
-            .opacity(store.draft.isChunkedEnabled ? 1 : ServerSettingsMetrics.disabledOpacity)
+            .settingsDimmed(!store.draft.isChunkedEnabled)
             .disabled(!store.draft.isChunkedEnabled)
 
             Card {
@@ -94,7 +90,7 @@ struct UploadSettingsView: View {
             state.loaded = uploads
             state.draft = uploads
             state.phase = .loaded
-            state.isSaving = true
+            state.phase = .saving
             return state
         }()) { UploadSettingsFeature() })
     }
@@ -116,8 +112,7 @@ struct UploadSettingsView: View {
     NavigationStack {
         UploadSettingsView(store: Store(initialState: {
             var state = UploadSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .loaded
-            state.isUnavailable = true
+            state.phase = .unavailable
             return state
         }()) { UploadSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in SystemSettings() }

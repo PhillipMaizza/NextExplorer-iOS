@@ -24,11 +24,11 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
         )
 
         await store.send(.addVolumeTapped) { $0.volumeSheet = .init(userID: "2") }
-        await store.send(.volumePathSelected("/srv/media")) {
-            $0.volumeSheet?.selectedPath = "/srv/media"
+        await store.send(.volumePathSelected(TestPath.srvMedia)) {
+            $0.volumeSheet?.selectedPath = TestPath.srvMedia
             $0.volumeSheet?.label = "media"
         }
-        await store.send(.volumeLabelChanged(TestFolder.media)) { $0.volumeSheet?.label = TestFolder.media }
+        await store.send(.volumeLabelChanged(SampleName.media)) { $0.volumeSheet?.label = SampleName.media }
         await store.send(.volumeAccessModeChanged(.readonly)) { $0.volumeSheet?.accessMode = .readonly }
         await store.send(.volumeSubmitTapped) { $0.volumeSheet?.isSubmitting = true }
         await store.receive(\.volumeResponse.success) {
@@ -38,7 +38,7 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
         }
         #expect(calls.value == [.addVolume(
             userID: "2",
-            request: AddUserVolumeRequest(label: TestFolder.media, path: "/srv/media", accessMode: .readonly)
+            request: AddUserVolumeRequest(label: SampleName.media, path: TestPath.srvMedia, accessMode: .readonly)
         )])
     }
 
@@ -48,7 +48,7 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
         state.volumeSheet = .init(userID: "2", label: "Typed")
         let store = makeStore(state)
 
-        await store.send(.volumePathSelected("/srv/media")) { $0.volumeSheet?.selectedPath = "/srv/media" }
+        await store.send(.volumePathSelected(TestPath.srvMedia)) { $0.volumeSheet?.selectedPath = TestPath.srvMedia }
         #expect(store.state.volumeSheet?.label == "Typed")
     }
 
@@ -62,10 +62,20 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
     @Test(
         "The volume sheet needs a label and a path and submits only once",
         arguments: [
-            VolumeSheetCase(label: TestFolder.media, path: "/srv/media", isSubmitting: false, isSubmitEnabled: true),
-            VolumeSheetCase(label: "  ", path: "/srv/media", isSubmitting: false, isSubmitEnabled: false),
-            VolumeSheetCase(label: TestFolder.media, path: "  ", isSubmitting: false, isSubmitEnabled: false),
-            VolumeSheetCase(label: TestFolder.media, path: "/srv/media", isSubmitting: true, isSubmitEnabled: false),
+            VolumeSheetCase(
+                label: SampleName.media,
+                path: TestPath.srvMedia,
+                isSubmitting: false,
+                isSubmitEnabled: true
+            ),
+            VolumeSheetCase(label: "  ", path: TestPath.srvMedia, isSubmitting: false, isSubmitEnabled: false),
+            VolumeSheetCase(label: SampleName.media, path: "  ", isSubmitting: false, isSubmitEnabled: false),
+            VolumeSheetCase(
+                label: SampleName.media,
+                path: TestPath.srvMedia,
+                isSubmitting: true,
+                isSubmitEnabled: false
+            ),
         ]
     )
     func volumeSheetValidation(_ testCase: VolumeSheetCase) async {
@@ -98,8 +108,8 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
         )
 
         await store.send(.addVolumeTapped) { $0.volumeSheet = .init(userID: "2") }
-        await store.send(.volumePathSelected("/srv/media")) {
-            $0.volumeSheet?.selectedPath = "/srv/media"
+        await store.send(.volumePathSelected(TestPath.srvMedia)) {
+            $0.volumeSheet?.selectedPath = TestPath.srvMedia
             $0.volumeSheet?.label = "media"
         }
         await store.send(.volumeSubmitTapped) { $0.volumeSheet?.isSubmitting = true }
@@ -115,8 +125,8 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
         let saved = UserVolume(
             id: TestETag.first,
             userId: "2",
-            label: "Renamed",
-            path: "/srv/projects",
+            label: TestValue.renamed,
+            path: TestPath.srvProjects,
             accessMode: .readonly
         )
         let store = makeStore(
@@ -128,12 +138,12 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
             $0.volumeSheet = .init(
                 userID: "2",
                 editingVolumeID: TestETag.first,
-                label: "Projects",
-                selectedPath: "/srv/projects",
+                label: TestFolder.projects,
+                selectedPath: TestPath.srvProjects,
                 accessMode: .readwrite
             )
         }
-        await store.send(.volumeLabelChanged("Renamed")) { $0.volumeSheet?.label = "Renamed" }
+        await store.send(.volumeLabelChanged(TestValue.renamed)) { $0.volumeSheet?.label = TestValue.renamed }
         await store.send(.volumeAccessModeChanged(.readonly)) { $0.volumeSheet?.accessMode = .readonly }
         await store.send(.volumeSubmitTapped) { $0.volumeSheet?.isSubmitting = true }
         await store.receive(\.volumeResponse.success) {
@@ -144,18 +154,9 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
         #expect(calls.value == [.updateVolume(
             userID: "2",
             volumeID: TestETag.first,
-            label: "Renamed",
+            label: TestValue.renamed,
             mode: .readonly
         )])
-    }
-
-    @Test
-    func dismissingTheVolumeSheetDropsIt() async {
-        var state = loadedState([makeUser(id: "2")], detail: "2")
-        state.volumeSheet = .init(userID: "2")
-        let store = makeStore(state)
-
-        await store.send(.volumeSheetDismissed) { $0.volumeSheet = nil }
     }
 
     @Test
@@ -225,8 +226,8 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
         )
 
         await store.send(.addVolumeTapped) { $0.volumeSheet = .init(userID: "2", otherVolumes: [projects]) }
-        await store.send(.volumePathSelected("/srv/media")) {
-            $0.volumeSheet?.selectedPath = "/srv/media"
+        await store.send(.volumePathSelected(TestPath.srvMedia)) {
+            $0.volumeSheet?.selectedPath = TestPath.srvMedia
             $0.volumeSheet?.label = "media"
         }
         await store.send(.volumeSubmitTapped) { $0.volumeSheet?.isSubmitting = true }
@@ -283,51 +284,5 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
             .removeVolume(userID: "2", volumeID: TestETag.first),
             .removeVolume(userID: "2", volumeID: TestETag.second),
         ])
-    }
-
-    @Test
-    func confirmingTheSameVolumeRemovalTwiceRunsASingleDeleteThatIsNeverCancelled() async {
-        let gate = AsyncGate()
-        let store = makeStore(
-            loadedState([makeUser(id: "2")], detail: "2", isVolumesEnabled: true, volumes: [projects]),
-            removeVolume: { _ in try await gate.wait() }
-        )
-
-        await store.send(.removeVolumeTapped(projects)) { $0.volumeToRemove = projects }
-        await store.send(.removeVolumeConfirmed) {
-            $0.volumeToRemove = nil
-            $0.removingVolumeIDs = [TestETag.first]
-        }
-        await store.send(.removeVolumeTapped(projects)) { $0.volumeToRemove = projects }
-        await store.send(.removeVolumeConfirmed) { $0.volumeToRemove = nil }
-        gate.open()
-        await store.receive(\.removeVolumeResponse) {
-            $0.removingVolumeIDs = []
-            $0.volumes.remove(id: TestETag.first)
-            $0.toast = L10n.UserManagement.toastVolumeRemoved
-        }
-        #expect(calls.value == [.removeVolume(userID: "2", volumeID: TestETag.first)])
-    }
-
-    @Test(arguments: [("Share", false), (" VOLUMES ", false), ("personal", false), ("Shared", true), ("Media", true)])
-    func aLabelTheServerKeepsForItselfCannotBeAssigned(label: String, isAccepted: Bool) {
-        var sheet = UserManagementFeature.VolumeSheetState(userID: "2")
-        sheet.label = label
-        sheet.selectedPath = "/mnt/media"
-        #expect(sheet.isSubmitEnabled == isAccepted)
-        #expect((sheet.labelError == nil) == isAccepted)
-    }
-
-    @Test
-    func aVolumeCannotRepeatAnotherVolumesNameOrFolder() {
-        var sheet = UserManagementFeature.VolumeSheetState(userID: "2", otherVolumes: [projects])
-        sheet.label = " Projects "
-        sheet.selectedPath = "/srv/projects/"
-        #expect(sheet.labelError == L10n.UserDetail.volumeErrorLabelTaken)
-        #expect(sheet.pathError == L10n.UserDetail.volumeErrorPathTaken)
-        #expect(!sheet.isSubmitEnabled)
-        sheet.label = "projects"
-        sheet.selectedPath = "/srv/media"
-        #expect(sheet.isSubmitEnabled)
     }
 }

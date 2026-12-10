@@ -1,3 +1,4 @@
+import CoreModels
 #if os(macOS)
     import ComposableArchitecture
     import CoreModels
@@ -12,7 +13,7 @@
     @MainActor
     struct BrowseTabInspectorCarryTests {
         private let serverURL = BrowseTestSupport.serverURL
-        private let photos = BrowseFixtures.folder(TestFolder.photos)
+        private let photos = BrowseFixtures.folder(SampleName.photos)
 
         private nonisolated func metadata(of item: FileItem) -> FileMetadata {
             FileMetadata(
@@ -168,12 +169,12 @@
             var state = BrowseTabFeature.State(serverURL: serverURL)
             state.root.items = [photos]
             var pushed = BrowseNavigation.screen(for: photos, serverURL: serverURL)
-            pushed.isInfoShowingSelection = true
+            pushed.infoSource = .selection
             state.path.append(pushed)
             let clock = TestClock()
             let store = store(state, metadataGate: AsyncGate(), usageGate: AsyncGate(), clock: clock)
             var closed = pushed
-            closed.isInfoShowingSelection = false
+            closed.infoSource = .browse
 
             await store.send(.goBack)
             await store.receive(\.path[id: 0].infoDismissed) {

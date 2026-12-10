@@ -49,7 +49,7 @@ struct UserPreferencesDecodingTests {
         #expect(prefs.folderSorts == [
             TestPath.documentsWork: work,
             TestPath.photos2026: photos,
-            TestFolder.media: media,
+            SampleName.media: media,
         ])
         #expect(prefs.folderSort(for: "/" + TestPath.photos2026) == photos)
     }
@@ -129,7 +129,14 @@ struct UserPreferencesDecodingTests {
             from: now,
             calendar: calendar
         )
-        #expect(inOneMonth == now.addingTimeInterval(30 * 86_400)) // November has 30 days
+        #expect(inOneMonth == now.addingTimeInterval(30 * 86_400))
+
+        let december = now.addingTimeInterval(30 * 86_400)
+        let decemberToJanuary = UserPreferences.ShareExpiration(value: 1, unit: .months).expirationDate(
+            from: december,
+            calendar: calendar
+        )
+        #expect(decemberToJanuary == december.addingTimeInterval(31 * 86_400))
 
         #expect(UserPreferences.ShareExpiration(value: 0, unit: .days)
             .expirationDate(from: now, calendar: calendar) == nil)

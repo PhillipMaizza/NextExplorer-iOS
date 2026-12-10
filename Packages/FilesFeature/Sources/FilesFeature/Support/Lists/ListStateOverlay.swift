@@ -1,4 +1,6 @@
+import CoreModels
 import DesignSystem
+import Localization
 import SwiftUI
 
 enum ListGuide: Equatable {
@@ -16,6 +18,14 @@ enum ListPhase: Equatable {
     /// The non content, non loading states that show a placeholder instead of rows.
     var isPlaceholder: Bool {
         self == .error || self == .empty || self == .noResults
+    }
+
+    var showsFootnote: Bool {
+        self != .empty
+    }
+
+    var showsSearchField: Bool {
+        self != .empty
     }
 
     /// The one screen state precedence every listing tab shares: a first load error wins, then
@@ -49,7 +59,7 @@ enum ListPhase: Equatable {
 /// (`.animation(_:value: listPhase)` around the `Group { list }.overlay { … }`).
 struct ListStateOverlay: View {
     let phase: ListPhase
-    let errorMessage: String?
+    let loadPhase: DataPhase
     let emptyIcon: Image
     let emptyMessage: String
     let noResultsMessage: String
@@ -61,12 +71,12 @@ struct ListStateOverlay: View {
         ZStack {
             // Each state stays mounted so the swap crossfades; a hidden one is also hidden from
             // VoiceOver, which otherwise reads every message over the loaded list.
-            EmptyStateView(
-                icon: IconKit.warning,
-                message: errorMessage ?? "",
-                retry: onRetry
+            ListingFailedGuide(
+                message: loadPhase.errorMessage ?? "",
+                reason: loadPhase.failure ?? .other,
+                onRetry: onRetry
             )
-            .shown(phase == .error && errorMessage != nil)
+            .shown(phase == .error && loadPhase.errorMessage != nil)
 
             emptyState
                 .shown(phase == .empty)
@@ -131,7 +141,7 @@ extension View {
 #Preview("Error") {
     Color.backgroundPrimary.overlay {
         ListStateOverlay(
-            phase: .error, errorMessage: "Couldn't reach the server.",
+            phase: .error, loadPhase: .failed(L10n.Error.network, reason: .unreachable),
             emptyIcon: IconKit.star, emptyMessage: "", noResultsMessage: "", onRetry: {}
         )
     }
@@ -140,7 +150,7 @@ extension View {
 #Preview("Empty") {
     Color.backgroundPrimary.overlay {
         ListStateOverlay(
-            phase: .empty, errorMessage: nil,
+            phase: .empty, loadPhase: .loaded,
             emptyIcon: IconKit.star, emptyMessage: "Star folders in Browse to see them here.",
             noResultsMessage: "", onRetry: {}
         )

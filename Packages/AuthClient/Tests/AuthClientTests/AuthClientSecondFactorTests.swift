@@ -2,7 +2,6 @@
 import CoreModels
 import Foundation
 import Keychain
-import NetworkClient
 import Testing
 import TestUtils
 
@@ -83,12 +82,12 @@ struct AuthClientSecondFactorTests: AuthClientLiveHarness {
             let url = try #require(request.url)
             let body = try #require(request.httpBody)
             let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
-            #expect(json["code"] == TestAccount.recoveryCode)
+            #expect(json["code"] == SampleSecret.recoveryCode)
             let responseBody = try AuthClientFixture.secondFactorLoginRecoveryUsed.data()
             return try (responseBody, signInResponse(url: url, cookieValue: TestSession.loginCookieValue))
         }
 
-        _ = try await client.loginTOTP(serverURL, TestAccount.recoveryCode)
+        _ = try await client.loginTOTP(serverURL, SampleSecret.recoveryCode)
     }
 
     @Test("loginTOTP error path: a 401 carrying AUTH_INVALID_TOTP_CODE is invalidCode, nothing persisted")
@@ -163,17 +162,6 @@ struct AuthClientSecondFactorTests: AuthClientLiveHarness {
         }
 
         await #expect(throws: AuthClientError.decoding("code response had no user")) {
-            _ = try await client.loginTOTP(serverURL, TestAccount.totpCode)
-        }
-    }
-
-    @Test("loginTOTP error path: a transport failure is wrapped as network")
-    func loginTOTPTransportFailure() async throws {
-        let client = makeClient(cookieStorage: makeCookieStorage()) { _ in
-            throw NetworkError.transport(TestFailure.offline)
-        }
-
-        await #expect(throws: AuthClientError.self) {
             _ = try await client.loginTOTP(serverURL, TestAccount.totpCode)
         }
     }

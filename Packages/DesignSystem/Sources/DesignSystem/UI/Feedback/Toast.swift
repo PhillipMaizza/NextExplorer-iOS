@@ -2,16 +2,7 @@ import CoreModels
 import SwiftUI
 
 private enum Constants {
-    static let horizontalPadding: CGFloat = .space16
-    static let verticalPadding: CGFloat = .space12
-    static let spacing: CGFloat = .space8
-    static let actionHorizontalPadding: CGFloat = .space12
-    static let actionVerticalPadding: CGFloat = .space4
-    static let actionFillOpacity: Double = .opacityFaint
     static let borderOpacity: Double = 0.25
-    static let darkBorderOpacity: Double = .opacityFaint
-    static let iconSize: CGFloat = .iconSmall
-    static let bottomInset: CGFloat = .space16
     // How much of the surface color sits over the frosted glass: enough to keep the text legible,
     // little enough to let the glass through. Solid on the Mac, whose windows are already frosted.
     #if os(macOS)
@@ -61,15 +52,22 @@ private struct DSToastModifier: ViewModifier {
     /// (e.g. a breadcrumb bar) at the bottom via `safeAreaInset`, which this overlay would
     /// otherwise sit on top of rather than above.
     var extraBottomInset: CGFloat = 0
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
 
     func body(content: Content) -> some View {
         #if os(macOS)
             content.overlay(alignment: .bottomTrailing) {
-                MacToastHost(message: $message, extraBottomInset: extraBottomInset)
+                DSNotificationHost(message: $message, extraBottomInset: extraBottomInset)
             }
         #else
-            content.overlay(alignment: .bottom) {
-                DSToastOverlay(message: $message, extraBottomInset: extraBottomInset)
+            content.overlay(alignment: isRegularLayout ? .bottomTrailing : .bottom) {
+                if isRegularLayout {
+                    DSNotificationHost(message: $message, extraBottomInset: extraBottomInset)
+                } else {
+                    DSToastOverlay(message: $message, extraBottomInset: extraBottomInset)
+                }
             }
         #endif
     }
@@ -115,7 +113,7 @@ private struct DSToastOverlay: View {
 
     private func toast(_ message: DSToastMessage) -> some View {
         capsule(message)
-            .padding(.bottom, Constants.bottomInset + extraBottomInset)
+            .padding(.bottom, .space16 + extraBottomInset)
             .transition(.move(edge: .bottom).combined(with: .opacity))
             .accessibilityElement(children: message.action == nil ? .combine : .contain)
             .accessibilityAddTraits(message.action == nil ? .isStaticText : [])
@@ -134,12 +132,12 @@ private struct DSToastOverlay: View {
     }
 
     private func capsule(_ message: DSToastMessage) -> some View {
-        HStack(spacing: Constants.spacing) {
+        HStack(spacing: .space8) {
             if let icon = message.icon {
                 icon
                     .resizable()
                     .scaledToFit()
-                    .frame(width: Constants.iconSize, height: Constants.iconSize)
+                    .frame(width: .iconSmall, height: .iconSmall)
                     .foregroundStyle(message.tint)
             } else {
                 DSSpinner()
@@ -154,20 +152,20 @@ private struct DSToastOverlay: View {
                     .type(.body3(.bold))
                     .foregroundStyle(Color.accentText)
                     .textCase(.uppercase)
-                    .padding(.horizontal, Constants.actionHorizontalPadding)
-                    .padding(.vertical, Constants.actionVerticalPadding)
-                    .background(Capsule().fill(Color.accent.opacity(Constants.actionFillOpacity)))
+                    .padding(.horizontal, .space12)
+                    .padding(.vertical, .space4)
+                    .background(Capsule().fill(Color.accent.opacity(.opacityFaint)))
             }
         }
         .foregroundStyle(Color.primaryDS)
-        .padding(.horizontal, Constants.horizontalPadding)
-        .padding(.vertical, Constants.verticalPadding)
+        .padding(.horizontal, .space16)
+        .padding(.vertical, .space12)
         .background {
             DSFrostedTint(Capsule(), tint: .backgroundSecondary, tintOpacity: Constants.tintOpacity)
                 .overlay {
                     Capsule().stroke(
                         Color.borderPrimary.opacity(
-                            colorScheme == .dark ? Constants.darkBorderOpacity : Constants.borderOpacity
+                            colorScheme == .dark ? .opacityFaint : Constants.borderOpacity
                         ),
                         lineWidth: .borderWidthHairline
                     )
@@ -208,7 +206,7 @@ public extension View {
 }
 
 #Preview("Success") {
-    @Previewable @State var message: DSToastMessage? = .success("Saved to Documents")
+    @Previewable @State var message: DSToastMessage? = .success(SampleName.savedToDocuments)
 
     Color.backgroundPrimary
         .ignoresSafeArea()

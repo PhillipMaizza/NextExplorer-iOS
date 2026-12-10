@@ -4,7 +4,6 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-/// One trashed item's actions, for the iOS context menu and the Mac table alike.
 struct TrashItemMenu: View {
     let item: TrashItem
     let store: StoreOf<TrashFeature>
@@ -114,21 +113,14 @@ enum TrashConfirmation {
         onConfirm: @escaping () -> Void,
         onDismiss: @escaping () -> Void
     ) -> DSAlertSheet {
-        let isEmpty = confirmation == .empty
-        let count: Int = if case let .purge(ids, _) = confirmation {
-            ids.count
-        } else {
-            0
-        }
+        let kind = confirmation ?? .purge(ids: [], forget: false)
         return DSAlertSheet(
             icon: .delete,
-            title: isEmpty ? L10n.Trash.confirmEmptyTitle : L10n.Trash.confirmDeleteTitle,
-            message: isEmpty ? L10n.Trash.confirmEmptyMessage : L10n.Trash.confirmDeleteMessage(count),
-            confirmTitle: isEmpty ? L10n.Trash.emptyTrash : L10n.Trash.deletePermanently,
-            dismissTitle: L10n.Common.cancel,
+            title: kind.title,
+            message: kind.message,
+            confirmTitle: kind.confirmTitle,
             role: .destructive,
             isConfirmLoading: isRunning,
-            closeAccessibilityLabel: L10n.Common.close,
             onConfirm: onConfirm,
             onDismiss: onDismiss
         )

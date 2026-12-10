@@ -64,15 +64,14 @@ struct ActivityLogView: View {
                 title: L10n.ActivityLog.enabled,
                 subtitle: L10n.ActivityLog.enabledHelp,
                 icon: IconKit.time,
-                isOn: $store.isEnabledDraft.sending(\.enabledChanged)
+                isOn: $store.draft.isEnabled.sending(\.enabledChanged)
             )
             VStack(alignment: .leading, spacing: ServerSettingsMetrics.rowSpacing) {
                 DSFieldLabel(L10n.ActivityLog.retention)
-                DSTextField(L10n.ActivityLog.retention, text: $store.retentionText.sending(\.retentionChanged))
+                DSTextField(L10n.ActivityLog.retention, text: $store.draft.retentionText.sending(\.retentionChanged))
                     .keyboardType(.numberPad)
                 if !store.isRetentionValid {
-                    Text(L10n.ActivityLog.retentionInvalid)
-                        .type(.body3(.regular), style: .error)
+                    DSNote(L10n.ActivityLog.retentionInvalid, kind: .error)
                 }
             }
             .padding(.top, ServerSettingsMetrics.fieldGroupInset)
@@ -100,7 +99,7 @@ struct ActivityLogView: View {
         Card(L10n.ActivityLog.filterOutcome) {
             ChoiceRowList(
                 items: [ActivityOutcome?.none, .some(.ok), .some(.refused)],
-                title: outcomeTitle,
+                title: \.filterTitle,
                 isSelected: { store.filter.outcome == $0 },
                 edges: .both,
                 onSelect: { store.send(.outcomeFilterChanged($0)) }
@@ -125,11 +124,11 @@ struct ActivityLogView: View {
     @ViewBuilder
     private var eventsCard: some View {
         if !store.isLogEnabled, store.phase == .loaded {
-            DSInfoCard(L10n.ActivityLog.off)
+            DSNote(L10n.ActivityLog.off, kind: .warning)
         }
         if store.events.isEmpty {
             if store.isLogEnabled, store.phase == .loaded {
-                DSInfoCard(L10n.ActivityLog.none)
+                DSNote(L10n.ActivityLog.none, kind: .warning)
             }
         } else {
             Card {
@@ -181,14 +180,6 @@ struct ActivityLogView: View {
         .padding(.vertical, ServerSettingsMetrics.choiceRowVerticalPadding)
     }
 
-    private func outcomeTitle(_ outcome: ActivityOutcome?) -> String {
-        switch outcome {
-        case .none: L10n.ActivityLog.anyOutcome
-        case .ok: L10n.ActivityLog.outcomeOk
-        case .refused: L10n.ActivityLog.outcomeRefused
-        }
-    }
-
     private var clearButton: some View {
         DSButton(L10n.ActivityLog.clear, icon: IconKit.delete, style: .failure, isLoading: store.clearPhase.isRunning) {
             store.send(.clearTapped)
@@ -231,13 +222,13 @@ private func activityPreview(
         ActivityLogView(store: Store(initialState: {
             var state = ActivityLogFeature.State(serverURL: ServerSettingsPreview.serverURL)
             state.loadedSettings = settings
-            state.isEnabledDraft = settings.isEnabled
+            state.draft.isEnabled = settings.isEnabled
             state.events = events
             state.actions = ["sign-in", "file.delete"]
             state.isLogEnabled = isLogEnabled
             state.nextBefore = nextBefore
             state.phase = phase
-            state.isUnavailable = unavailable
+            state.settingsStatus = unavailable ? .unavailable : .ready
             return state
         }()) { ActivityLogFeature() } withDependencies: {
             $0.filesClient
@@ -270,7 +261,7 @@ private func activityPreview(
 }
 
 #Preview("Failed") {
-    activityPreview(events: [], nextBefore: nil, phase: .failed("The server could not be reached."))
+    activityPreview(events: [], nextBefore: nil, phase: .failed(ServerSettingsPreview.errorMessage))
 }
 
 #Preview("Not an admin") {
@@ -285,9 +276,7 @@ extension View {
                 title: L10n.ActivityLog.clearTitle,
                 message: L10n.ActivityLog.clearMessage,
                 confirmTitle: L10n.ActivityLog.clearConfirm,
-                dismissTitle: L10n.Common.cancel,
                 role: .destructive,
-                closeAccessibilityLabel: L10n.Common.close,
                 onConfirm: { store.send(.clearConfirmed) },
                 onDismiss: { store.send(.clearCancelled) }
             )

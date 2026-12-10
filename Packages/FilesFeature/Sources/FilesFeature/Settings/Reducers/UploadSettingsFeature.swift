@@ -15,10 +15,15 @@ public struct UploadSettingsFeature {
         public var loaded: UploadSettings?
         public var draft = UploadSettings()
         public var maxChunkSizeMiB = UploadSettings.fallbackMaxChunkSizeMiB
-        public var phase: DataPhase = .idle
-        public var isSaving = false
+        var phase: SettingsFormPhase = .idle
+        var isSaving: Bool {
+            phase.isSaving
+        }
+
         public var errorMessage: String?
-        public var isUnavailable = false
+        var isUnavailable: Bool {
+            phase.isUnavailable
+        }
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
@@ -86,13 +91,12 @@ public struct UploadSettingsFeature {
 
             case let .loadResponse(.success(snapshot)):
                 state.phase = .loaded
-                state.isUnavailable = false
                 if let bytes = snapshot.features?.maxUploadChunkSizeBytes, bytes > 0 {
                     let mib = bytes / UploadSettings.bytesPerMiB
                     state.maxChunkSizeMiB = max(UploadSettings.minChunkSizeMiB, mib)
                 }
                 guard let uploads = snapshot.settings.uploads else {
-                    state.isUnavailable = true
+                    state.phase = .unavailable
                     return .none
                 }
                 let untouched = !state.isDirty
@@ -104,7 +108,7 @@ public struct UploadSettingsFeature {
 
             case let .loadResponse(.failure(error)):
                 if state.loaded == nil {
-                    state.phase = .failed(error.userMessage)
+                    state.phase.loadFailed(error.userMessage)
                 } else {
                     state.errorMessage = error.userMessage
                 }
@@ -112,17 +116,11 @@ public struct UploadSettingsFeature {
 
             case let .chunkedChanged(isOn):
                 state.draft.isChunkedEnabled = isOn
-                if isOn {
-                    state.draft.isChunkedAutoFallback = false
-                }
                 state.errorMessage = nil
                 return .none
 
             case let .autoFallbackChanged(isOn):
                 state.draft.isChunkedAutoFallback = isOn
-                if isOn {
-                    state.draft.isChunkedEnabled = false
-                }
                 state.errorMessage = nil
                 return .none
 
@@ -134,7 +132,7 @@ public struct UploadSettingsFeature {
 
             case .saveTapped:
                 guard state.isSaveEnabled else { return .none }
-                state.isSaving = true
+                state.phase = .saving
                 state.errorMessage = nil
                 var toSave = state.draft
                 if let loaded = state.loaded, state.chunkSizeMiB == loaded.chunkSizeMiB(maxMiB: state.maxChunkSizeMiB) {
@@ -145,22 +143,24 @@ public struct UploadSettingsFeature {
                 return .saveSettings(
                     filesClient,
                     serverURL: state.serverURL,
-                    patch: SystemSettingsPatch(uploads: toSave),
-                    section: \.uploads,
-                    missingMessage: "Settings response carried no uploads.",
-                    cancelLoad: CancelID.load,
-                    cancelID: CancelID.save,
+                    save: .init(
+                        patch: SystemSettingsPatch(uploads: toSave),
+                        section: \.uploads,
+                        missingMessage: "Settings response carried no uploads.",
+                        cancelLoad: CancelID.load,
+                        cancelSave: CancelID.save
+                    ),
                     response: { .saveResponse($0) }
                 )
 
             case let .saveResponse(.success(uploads)):
-                state.isSaving = false
+                state.phase = .loaded
                 state.loaded = uploads
                 state.draft = uploads
                 return .send(.delegate(.saved))
 
             case let .saveResponse(.failure(error)):
-                state.isSaving = false
+                state.phase = .loaded
                 state.errorMessage = error.userMessage
                 return .none
 
@@ -168,5 +168,11 @@ public struct UploadSettingsFeature {
                 return .none
             }
         }
+    }
+}
+
+extension UploadSettingsFeature.State: ServerSettingsFormState {
+    var hasLoaded: Bool {
+        loaded != nil
     }
 }

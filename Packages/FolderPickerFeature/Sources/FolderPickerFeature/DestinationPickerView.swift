@@ -17,42 +17,25 @@ private enum Constants {
 /// Browse uses.
 public struct DestinationPickerView: View {
     @Bindable var store: StoreOf<DestinationPickerFeature>
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     public init(store: StoreOf<DestinationPickerFeature>) {
         self.store = store
     }
 
     private var navigationTitle: String {
-        store.directoryPath.isEmpty ? purposeTitle : (store.directoryPath as NSString).lastPathComponent
-    }
-
-    private var purposeTitle: String {
-        switch store.purpose {
-        case .upload: L10n.Uploads.destinationTitle
-        case .move: L10n.Browse.destinationPickerMoveTitle
-        case .copy: L10n.Browse.destinationPickerCopyTitle
-        case .restore: L10n.Trash.restoreToTitle
-        case .replaceFile: L10n.Browse.destinationPickerReplaceTitle
-        case .launchFolder: L10n.Browse.actionOpenAtLaunch
-        }
-    }
-
-    private var confirmLabel: String {
-        switch store.purpose {
-        case .upload: L10n.Uploads.destinationConfirm
-        case .move: L10n.Browse.destinationPickerConfirmMove
-        case .copy: L10n.Browse.destinationPickerConfirmCopy
-        case .restore: L10n.Trash.restoreHere
-        case .replaceFile: L10n.Browse.transferConflictReplace
-        case .launchFolder: L10n.Common.select
-        }
+        store.directoryPath.isEmpty ? store.purpose.title : (store.directoryPath as NSString).lastPathComponent
     }
 
     public var body: some View {
         #if os(macOS)
-            MacDestinationPickerSheet(store: store, title: purposeTitle, confirmTitle: confirmLabel)
+            DestinationPickerSheet(store: store, title: store.purpose.title, confirmTitle: store.purpose.confirmTitle)
         #else
-            NavigationStack { pickerBody }
+            if isRegularLayout {
+                RegularPickerCard(store: store, title: store.purpose.title, confirmTitle: store.purpose.confirmTitle)
+            } else {
+                NavigationStack { pickerBody }
+            }
         #endif
     }
 
@@ -93,7 +76,7 @@ public struct DestinationPickerView: View {
                             toolbarIcon(IconKit.checkmark, color: store.canConfirm ? Color.accent : Color.tertiaryDS)
                         }
                         .disabled(!store.canConfirm)
-                        .accessibilityLabel(confirmLabel)
+                        .accessibilityLabel(store.purpose.confirmTitle)
                     }
                 }
                 .searchable(
@@ -285,78 +268,71 @@ public struct DestinationPickerView: View {
     #endif
 }
 
-#Preview("Short term filters by name") {
-    var state = DestinationPickerFeature.State(
-        serverURL: URL(string: "https://example.com")!,
-        items: [FileItem(name: "report.pdf", path: "Documents", dateModified: .now, size: 0, kind: "pdf")]
-    )
-    state.searchQuery = "P"
-    return DestinationPickerView(
-        store: Store(initialState: state) {
-            DestinationPickerFeature()
-        } withDependencies: {
-            $0.filesClient = .previewValue
-        }
-    )
-}
+#if DEBUG
+    #Preview("Short term filters by name") {
+        var state = DestinationPickerFeature.State.previewSample()
+        state.searchQuery = "P"
+        return DestinationPickerView(
+            store: Store(initialState: state) {
+                DestinationPickerFeature()
+            } withDependencies: {
+                $0.filesClient = .previewValue
+            }
+        )
+    }
 
-#Preview("Refining a search") {
-    var state = DestinationPickerFeature.State(
-        serverURL: URL(string: "https://example.com")!,
-        items: [FileItem(name: "report.pdf", path: "Documents", dateModified: .now, size: 0, kind: "pdf")]
-    )
-    state.searchQuery = "Pho"
-    state.searchPhase = .loading
-    state.searchResults = [SearchResultItem(name: "Photos", path: "Media", kind: "dir")]
-    return DestinationPickerView(store: Store(initialState: state) { EmptyReducer() })
-}
+    #Preview("Refining a search") {
+        var state = DestinationPickerFeature.State.previewSample()
+        state.searchQuery = "Pho"
+        state.searchPhase = .loading
+        state.searchResults = [SearchResultItem(name: SampleName.photos, path: "Media", kind: "dir")]
+        return DestinationPickerView(store: Store(initialState: state) { EmptyReducer() })
+    }
 
-#Preview("Searching") {
-    var state = DestinationPickerFeature.State(
-        serverURL: URL(string: "https://example.com")!,
-        items: [FileItem(name: "report.pdf", path: "Documents", dateModified: .now, size: 0, kind: "pdf")]
-    )
-    state.searchQuery = "Pho"
-    state.searchPhase = .loading
-    return DestinationPickerView(store: Store(initialState: state) { EmptyReducer() })
-}
+    #Preview("Searching") {
+        var state = DestinationPickerFeature.State.previewSample()
+        state.searchQuery = "Pho"
+        state.searchPhase = .loading
+        return DestinationPickerView(store: Store(initialState: state) { EmptyReducer() })
+    }
 
-#Preview("Search failed") {
-    var state = DestinationPickerFeature.State(
-        serverURL: URL(string: "https://example.com")!,
-        items: [FileItem(name: "report.pdf", path: "Documents", dateModified: .now, size: 0, kind: "pdf")]
-    )
-    state.searchQuery = "Pho"
-    state.searchPhase = .failed(L10n.Browse.searchFailed)
-    return DestinationPickerView(store: Store(initialState: state) { EmptyReducer() })
-}
+    #Preview("Search failed") {
+        var state = DestinationPickerFeature.State.previewSample()
+        state.searchQuery = "Pho"
+        state.searchPhase = .failed(L10n.Browse.searchFailed)
+        return DestinationPickerView(store: Store(initialState: state) { EmptyReducer() })
+    }
 
-#Preview("Recent destinations") {
-    var state = DestinationPickerFeature.State(
-        serverURL: URL(string: "https://example.com")!,
-        items: [FileItem(name: "report.pdf", path: "Documents", dateModified: .now, size: 0, kind: "pdf")]
-    )
-    state.recents = ["Documents/Projects", "Media/Photos"]
-    return DestinationPickerView(
-        store: Store(initialState: state) {
-            DestinationPickerFeature()
-        } withDependencies: {
-            $0.filesClient = .previewValue
-        }
-    )
-}
+    #Preview("Recent destinations") {
+        var state = DestinationPickerFeature.State.previewSample()
+        state.recents = ["Documents/Projects", "Media/Photos"]
+        return DestinationPickerView(
+            store: Store(initialState: state) {
+                DestinationPickerFeature()
+            } withDependencies: {
+                $0.filesClient = .previewValue
+            }
+        )
+    }
 
-#Preview("Folders") {
-    DestinationPickerView(
-        store: Store(
-            initialState: DestinationPickerFeature.State(
-                serverURL: URL(string: "https://example.com")!,
-                items: [FileItem(name: "report.pdf", path: "Documents", dateModified: .now, size: 0, kind: "pdf")]
-            )
-        ) {
-            DestinationPickerFeature()
-        } withDependencies: {
-            $0.filesClient = .previewValue
-        }
-    )
-}
+    #Preview("Folders") {
+        DestinationPickerView(
+            store: Store(
+                initialState: DestinationPickerFeature.State(
+                    serverURL: SampleServer.exampleURL,
+                    items: [FileItem(
+                        name: SampleName.reportPDF,
+                        path: SampleName.documents,
+                        dateModified: .now,
+                        size: 0,
+                        kind: "pdf"
+                    )]
+                )
+            ) {
+                DestinationPickerFeature()
+            } withDependencies: {
+                $0.filesClient = .previewValue
+            }
+        )
+    }
+#endif

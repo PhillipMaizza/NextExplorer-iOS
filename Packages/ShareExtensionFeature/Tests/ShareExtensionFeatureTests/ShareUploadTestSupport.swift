@@ -52,7 +52,6 @@ struct ShareUploadFeatureTests {
     }
 }
 
-/// Shared fixtures and store builders for the suites nested in `ShareUploadFeatureTests`.
 @MainActor
 protocol ShareUploadHarness {}
 
@@ -68,7 +67,7 @@ extension ShareUploadHarness {
                 canRead: true, canWrite: canUpload, canUpload: canUpload, canDelete: false,
                 canShare: false, canDownload: true
             ),
-            path: TestFolder.photos
+            path: SampleName.photos
         )
     }
 
@@ -137,7 +136,7 @@ extension ShareUploadHarness {
     func startAutomatic(
         _ store: ShareUploadFeatureTests.Store,
         count: Int = 3,
-        folder: String = TestFolder.photos
+        folder: String = SampleName.photos
     ) async {
         await store.send(.onAppear) { $0.itemCount = count }
         await store.receive(\.accountsLoaded) { $0.accounts = [credentials] }

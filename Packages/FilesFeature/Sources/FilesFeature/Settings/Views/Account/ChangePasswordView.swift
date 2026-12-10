@@ -30,13 +30,13 @@ struct ChangePasswordView: View {
                             .foregroundStyle(Color.secondaryDS)
                             .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
                             .padding(.top, .space2)
-                        Text(store.mode == .add ? L10n.ChangePassword.addIntro : L10n.ChangePassword.intro)
+                        Text(store.mode.intro)
                             .type(.body3(.regular), style: .secondary)
                     }
                 }
 
                 if let error = store.errorMessage {
-                    DSErrorCard(error)
+                    DSNote(error, kind: .error)
                 }
                 if store.hasSucceeded {
                     successBanner(L10n.ChangePassword.success)
@@ -78,7 +78,7 @@ struct ChangePasswordView: View {
                 }
 
                 DSButton(
-                    store.mode == .add ? L10n.ChangePassword.addSubmitButton : L10n.ChangePassword.submitButton,
+                    store.mode.submitTitle,
                     style: .primary,
                     isLoading: store.isSubmitting
                 ) {
@@ -92,25 +92,17 @@ struct ChangePasswordView: View {
             .padding(.vertical, Metrics.contentSpacing)
         }
         .backgroundGradient()
-        .navigationTitle(store.mode == .add
-            ? L10n.ChangePassword.addNavigationTitle
-            : L10n.ChangePassword.navigationTitle)
-            .navigationBarTitleDisplayMode(.inline)
-            .scrollDismissesKeyboard(.interactively)
+        .navigationTitle(store.mode.title)
+        .navigationBarTitleDisplayMode(.inline)
+        .scrollDismissesKeyboard(.interactively)
     }
 
     private var newPasswordErrorText: String? {
-        guard let error = store.newPasswordError else { return nil }
-        switch error {
-        case let .tooShort(minimum): return L10n.ChangePassword.errorMinLength(minimum)
-        }
+        store.newPasswordError?.message
     }
 
     private var confirmErrorText: String? {
-        guard let error = store.confirmError else { return nil }
-        switch error {
-        case .mismatch: return L10n.ChangePassword.errorMismatch
-        }
+        store.confirmError?.message
     }
 
     private func successBanner(_ text: String) -> some View {
@@ -127,7 +119,7 @@ struct ChangePasswordView: View {
     NavigationStack {
         ChangePasswordView(
             store: Store(initialState: ChangePasswordFeature.State(
-                serverURL: URL(string: "https://nextexplorer.example.com")!
+                serverURL: SampleServer.url
             )) {
                 ChangePasswordFeature()
             }
@@ -156,7 +148,7 @@ struct ChangePasswordView: View {
     NavigationStack {
         ChangePasswordView(
             store: Store(initialState: ChangePasswordFeature.State(
-                serverURL: URL(string: "https://nextexplorer.example.com")!,
+                serverURL: SampleServer.url,
                 mode: .add
             )) {
                 ChangePasswordFeature()

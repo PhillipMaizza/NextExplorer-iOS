@@ -12,7 +12,7 @@ struct SafeFileNameTests {
     @Test func directoryPortionsAreStripped() {
         #expect(SafeFileName.component("../../x.jpg") == "x.jpg")
         #expect(SafeFileName.component("../../../../Library/Preferences/evil.plist") == "evil.plist")
-        #expect(SafeFileName.component("a/b/c/d.txt") == "d.txt")
+        #expect(SafeFileName.component("a/b/c/d.txt") == TestFile.dText)
         #expect(SafeFileName.component("/etc/passwd") == "passwd")
     }
 

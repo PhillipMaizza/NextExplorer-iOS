@@ -2,6 +2,7 @@
 common.cancel	Cancelar
 common.save	Guardar
 common.edit	Editar
+common.create	Crear
 common.retry	Reintentar
 common.delete	Eliminar
 common.remove	Quitar
@@ -69,14 +70,14 @@ browse.actionRefreshSize	Actualizar tamaño
 browse.actionExtract	Extraer
 browse.actionExtractHere	Extraer aquí
 browse.actionVersions	Versiones
-browse.actionShowAllVersions	Mostrar todas las versiones…
+browse.actionShowAllVersions	Mostrar todas las versiones
 browse.downloadAsTitle	Descargar %lld elementos como
 browse.downloadOneArchive	Un archivo comprimido
 browse.downloadSeparateFiles	Archivos separados
 browse.downloadSeparateFilesHint	Cada carpeta llega como su propio ZIP.
 browse.downloadSaveTo	Guardar en
 browse.downloadToFilesApp	Archivos
-browse.downloadToShareSheet	Compartir…
+browse.downloadToShareSheet	Compartir
 browse.actionCompress	Comprimir
 browse.actionDownload	Descargar
 browse.actionAddToFavorites	Añadir a Favoritos
@@ -112,8 +113,8 @@ browse.destinationPickerMoveTitle	Mover a
 browse.destinationPickerConfirmMove	Mover aquí
 browse.destinationPickerCopyTitle	Copiar a
 browse.destinationPickerConfirmCopy	Copiar aquí
-browse.actionMoveTo	Mover a…
-browse.actionCopyTo	Copiar a…
+browse.actionMoveTo	Mover a
+browse.actionCopyTo	Copiar a
 browse.destinationPickerNoFolders	No hay carpetas aquí
 browse.destinationPickerLoadFailed	No se pudieron cargar las carpetas.
 browse.destinationPickerRecent	Recientes
@@ -441,6 +442,8 @@ settings.clearCacheMessage	Esto borra las vistas previas, miniaturas y listados 
 settings.signOutAlertTitle	¿Cerrar sesión?
 settings.signOutMessage	Deberás iniciar sesión de nuevo para acceder a tus archivos.
 settings.signOutButton	Cerrar sesión
+settings.switchAccountButton	Cambiar
+settings.signOutOfAccount	Cerrar sesión de %@
 settings.signingOut	Cerrando sesión…
 settings.dateFormatNavigationTitle	Formato de fecha
 settings.dateFormatShowTime	Mostrar hora
@@ -669,7 +672,6 @@ browse.searchTooShort	Escribe al menos %lld caracteres para buscar en subcarpeta
 browse.searchStoppedEarly	La búsqueda se detuvo al alcanzar su límite de tiempo. Estos son los resultados encontrados hasta ahora.
 browse.searchFirstOnly	Primeros %lld resultados. Acota la búsqueda para ver más.
 browse.searchShowMore	Mostrar más
-browse.searchMatchColumn	Coincidencia
 browse.searchMatchedByName	Nombre
 browse.searchMatchedByContent	Contenido
 browse.searchMatchedByBoth	Nombre y contenido
@@ -755,7 +757,7 @@ offline.preferOfflineToggle	Reproducir copias descargadas
 offline.preferOfflineSubtitle	Usar un vídeo descargado en lugar de transmitirlo cuando esté disponible.
 offline.tunnelSpeedNote	Acceder a tu servidor a través de un túnel remoto puede ralentizar las descargas. Para archivos grandes, conéctate a la misma red y usa la dirección local de tu servidor.
 menu.about	Acerca de NextExplorer
-menu.rateApp	Valorar NextExplorer…
+menu.rateApp	Valorar NextExplorer
 menu.support	Soporte de NextExplorer
 menu.redo	Rehacer
 menu.undo	Deshacer
@@ -773,7 +775,7 @@ browse.clipboardCutOne	%@ listo para mover
 browse.clipboardCutMany	%lld elementos listos para mover
 menu.enclosingFolder	Carpeta contenedora
 common.more	Más
-openWith.print	Imprimir…
+openWith.print	Imprimir
 select.slideTipTitle	Desliza para seleccionar
 select.slideTipMessage	Desliza un dedo de lado sobre los elementos para seleccionar varios a la vez.
 settings.rowAppearance	Apariencia
@@ -800,12 +802,11 @@ downloadQueue.timeLeft	quedan %@
 browse.sectionPersonal	Personal
 browse.downloadSavedTo	Guardado en %@
 browse.downloadSavedAllTo	Se guardaron %1$lld elementos en %2$@
-macSettings.labelFormat	%@:
-macSettings.addAccount	Añadir cuenta…
+macSettings.addAccount	Añadir cuenta
 macSettings.accountSettings	Ajustes de la cuenta
 macSettings.switchAccountHeader	Cambiar de cuenta
-macSettings.changePassword	Cambiar contraseña…
-macSettings.signOut	Cerrar sesión…
+macSettings.changePassword	Cambiar contraseña
+macSettings.signOut	Cerrar sesión
 macSettings.switchAccount	Cambiar a esta cuenta
 macSettings.username	Nombre de usuario
 macSettings.email	Correo electrónico
@@ -816,7 +817,7 @@ macSettings.status	Estado
 macSettings.statusSignedIn	Sesión iniciada
 macSettings.cache	Caché
 macSettings.cachedFiles	Archivos en caché
-macSettings.support	Ayuda y soporte…
+macSettings.support	Ayuda y soporte
 macSettings.permission	Permiso
 macSettings.icon	Icono
 menu.go	Ir
@@ -831,13 +832,12 @@ fileInfo.rowSoftware	Software
 fileInfo.sectionVersions	Versiones
 fileInfo.versionsNone	No hay versiones anteriores
 fileInfo.versionsLoadFailed	No se pudieron cargar las versiones. Comprueba la conexión e inténtalo de nuevo.
-fileInfo.versionRestore	Restaurar…
+fileInfo.versionRestore	Restaurar
 fileInfo.restoreTitle	¿Restaurar esta versión?
 fileInfo.restoreMessage	El archivo vuelve a como estaba el %@. Su contenido actual se guarda como una versión.
 fileInfo.restoreConfirm	Restaurar
 fileInfo.sectionSharing	Compartir
 fileInfo.notShared	No hay enlaces compartidos
-fileInfo.createLink	Crear enlace
 fileInfo.newLink	Nuevo enlace
 fileInfo.versionCurrent	Actual
 fileInfo.quickFavorite	Favorito
@@ -845,10 +845,11 @@ fileInfo.versionActions	Acciones de versión
 fileInfo.versionViewText	Ver texto
 fileInfo.versionTextTruncated	Se muestra solo el principio de esta versión.
 fileInfo.versionReplaced	%@ reemplazado.
-fileInfo.versionDownload	Descargar…
+fileInfo.versionRestored	Se restauró una versión anterior de %@.
+fileInfo.versionDownload	Descargar
 fileInfo.versionSaveCopy	Guardar como copia
-fileInfo.versionRename	Renombrar…
-fileInfo.versionReplace	Reemplazar otro archivo…
+fileInfo.versionRename	Renombrar
+fileInfo.versionReplace	Reemplazar otro archivo
 fileInfo.replaceTitle	¿Reemplazar este archivo?
 fileInfo.replaceMessage	%1$@ se reemplaza por la versión del %2$@. Lo que contiene ahora se conserva como versión.
 fileInfo.renameTitle	Renombrar versión
@@ -856,14 +857,14 @@ fileInfo.renamePlaceholder	Nombre de la versión
 fileInfo.versionPin	Conservar esta versión
 fileInfo.versionUnpin	Dejar de conservar esta versión
 fileInfo.versionKept	Conservada
-fileInfo.versionDelete	Eliminar…
+fileInfo.versionDelete	Eliminar
 fileInfo.deleteTitle	¿Eliminar esta versión?
-fileInfo.deleteAll	Eliminar todas las versiones…
+fileInfo.deleteAll	Eliminar todas las versiones
 fileInfo.deleteAllTitle	¿Eliminar todas las versiones?
 fileInfo.deleteMessage	Las versiones eliminadas desaparecen para siempre. El archivo se queda como está.
-macSettings.choose	Elegir…
+macSettings.choose	Elegir
 menu.forward	Adelante
-menu.goToFolder	Ir a la carpeta…
+menu.goToFolder	Ir a la carpeta
 menu.goToFolderTitle	Ir a la carpeta:
 menu.copyPath	Copiar ruta
 menu.recentFolders	Carpetas recientes
@@ -1180,7 +1181,7 @@ versionedFiles.newest	Última: %@
 versionedFiles.versionPinned	Fijada
 versionedFiles.versionUnavailable	No disponible
 versionedFiles.versionBy	Por %@
-versionedFiles.deleteSelectedNone	Marca las versiones que quieras eliminar
+versionedFiles.deleteSelectedNone	Eliminar la selección
 versionedFiles.deleteSelected	Eliminar la selección (%lld)
 versionedFiles.deleteAll	Eliminar todas las versiones
 versionedFiles.confirmAllTitle	¿Eliminar todas las versiones de «%@»?
@@ -1266,7 +1267,7 @@ twoFactor.copyCodesButton	Copiar códigos
 twoFactor.copyKeyAccessibilityLabel	Copiar clave de configuración
 twoFactor.enrollIntro	Escanea este código QR con tu app de autenticación, o escribe la clave a mano. Después introduce el código de 6 dígitos que muestra la app.
 twoFactor.keyLabel	Clave de configuración
-twoFactor.manageButton	Gestionar…
+twoFactor.manageButton	Gestionar
 twoFactor.navigationTitle	Autenticación en dos pasos
 twoFactor.newCodesButton	Obtener nuevos códigos de recuperación
 twoFactor.offIntro	Añade un segundo paso al inicio de sesión. Después de tu contraseña, introducirás un código de una app de autenticación.
@@ -1300,7 +1301,6 @@ search.onDevice	En el dispositivo
 search.remote	Remoto
 search.inOtherFolders	En otras carpetas
 search.volumes	Volúmenes
-search.noMatchesAnywhere	No hay resultados en ningún sitio para «%@».
 search.nothingInThisFolder	Nada en esta carpeta se llama ni contiene «%@».
 search.showAllEverywhere	Mostrar todos los resultados en todas partes
 offline.tabEmpty	Todavía no hay nada disponible sin conexión. Elige «Disponible sin conexión» en un archivo o carpeta.
@@ -1362,7 +1362,7 @@ trash.deletedByShareLink	Enlace compartido
 trash.deletedByUnknown	Desconocido
 trash.deletedBy	Eliminado por %@
 trash.restore	Restaurar
-trash.restoreTo	Restaurar en…
+trash.restoreTo	Restaurar en
 trash.restoreToTitle	Restaurar en
 trash.restoreHere	Restaurar aquí
 trash.restoreFolder	Restaurar la carpeta entera
@@ -1499,6 +1499,7 @@ requireSignIn.toggle	Exigir inicio de sesión
 # Mac empty state guides.
 emptyGuide.goToBrowse	Ir a Explorar
 emptyGuide.favoritesTitle	Tus carpetas a un clic
+emptyGuide.favoritesTitleTouch	Tus carpetas a un toque
 emptyGuide.favoritesBody	Haz clic derecho en una carpeta en Explorar y elige «%1$@».\nAparece aquí, y «%2$@» le da su propio nombre, color e icono.
 emptyGuide.favoritesBodyTouch	Mantén pulsada una carpeta en Explorar y elige «%1$@».\nAparece aquí, y «%2$@» le da su propio nombre, color e icono.
 emptyGuide.sharedTitle	Compartir con un enlace
@@ -1538,7 +1539,12 @@ emptyGuide.serverProblemTitle	El servidor ha tenido un problema
 emptyGuide.serverProblemBody	No se ha podido abrir esta carpeta ahora. Puede que el servidor esté ocupado o reiniciándose, así que volver a intentarlo suele funcionar.
 emptyGuide.goBack	Volver
 emptyGuide.errorCode	Error %lld
-browse.serverProblemFooter	El servidor ha tenido un problema.
+emptyGuide.searchNoMatchesTitle	Sin resultados para “%@”
+emptyGuide.searchNoMatchesTip	Revisa la ortografía o busca en todas las carpetas.
+emptyGuide.searchNoMatchesAnywhereTip	Revisa la ortografía o prueba con parte del nombre.
+emptyGuide.searchFailedTitle	La búsqueda no terminó
+emptyGuide.clearSearch	Borrar búsqueda
+emptyGuide.searchFailedBanner	La búsqueda en el servidor no terminó.
 settings.sectionFolders	Carpetas
 browse.actionOpenAtLaunch	Abrir al iniciar
 browse.actionStopOpeningAtLaunch	Dejar de abrir al iniciar
@@ -1548,7 +1554,8 @@ settings.rowOpensAtLaunch	Se abre al iniciar
 settings.launchFolderTopLevel	Nivel superior
 settings.launchFolderClear	Borrar
 settings.launchFolderFooter	Mantén pulsada una carpeta y elige Abrir al iniciar, o toca la carpeta de arriba, para cambiarla. Solo para %@ en este servidor.
-settings.launchFolderFooterMac	Haz clic derecho en una carpeta y elige Abrir al iniciar, o haz clic en Elegir…, para cambiarla.
+settings.launchFolderFooterMac	Haz clic derecho en una carpeta y elige Abrir al iniciar, o haz clic en Elegir, para cambiarla.
+settings.launchFolderFooterTouch	Mantén pulsada una carpeta y elige Abrir al iniciar, o toca Elegir, para cambiarla.
 settings.launchFolderAccount	Para %@ en este servidor
 media.playbackSpeed	Velocidad de reproducción
 media.speedValue	%@×
@@ -1558,3 +1565,26 @@ officeEditor.saving	Guardando…
 officeEditor.saved	Todos los cambios guardados
 officeEditor.viewOnly	Solo lectura
 browse.actionPreview	Vista previa
+browse.searchInspectorTitle	Ningún resultado seleccionado
+browse.searchInspectorTip	Selecciona un resultado para ver dónde está y por qué coincide.
+fileInfo.rowMatched	Coincidencia
+fileInfo.rowLine	Línea
+fileInfo.quickShowInFolder	Mostrar en carpeta
+emptyGuide.listFailedTitle	No se pudo conectar con el servidor
+emptyGuide.listFailedChecks	Comprueba esto y vuelve a intentarlo:
+emptyGuide.listFailedNetwork	El Wi-Fi u otra red está activado
+emptyGuide.listFailedVPN	La VPN está conectada, si el servidor la necesita
+emptyGuide.listFailedServer	El servidor está funcionando en %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Abrir Sin conexión
+emptyGuide.listFailedOfflineTitle	No tienes conexión
+emptyGuide.listFailedServerBody	Puede estar ocupado o reiniciándose, así que volver a intentarlo suele funcionar.
+emptyGuide.listFailedNoAccessTitle	No tienes acceso
+emptyGuide.listFailedNoAccessBody	Pide al administrador del servidor que dé acceso a tu cuenta.
+emptyGuide.listFailedOtherTitle	No se pudo cargar esta lista
+emptyGuide.listFailedOtherBody	Vuelve a intentarlo en un momento. Si sigue pasando, los detalles de abajo ayudan al administrador del servidor.
+macSettings.addAccountOnHeader	Añadir una cuenta en
+macSettings.anotherServer	Otro servidor
+macSettings.anotherServerDetail	Introduce la dirección de un servidor
+login.errorAccountAlreadyAdded	Ya has iniciado sesión como %@. Cambia a esa cuenta.
+common.saveFailed	No se pudo guardar. Inténtalo de nuevo.

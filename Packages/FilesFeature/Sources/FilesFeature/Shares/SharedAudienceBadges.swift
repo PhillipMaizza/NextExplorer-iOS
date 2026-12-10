@@ -9,7 +9,6 @@ private enum Constants {
     static let avatarRing: CGFloat = .size2
     static let maxAvatars = 3
     static let globeSize: CGFloat = .iconXSmall
-    static let expiredOpacity: Double = .opacityDim
 }
 
 /// Who an item's shares reach: its public link as a globe circle, live first, then each people
@@ -17,6 +16,7 @@ private enum Constants {
 struct SharedAudienceBadgeRow: View {
     let badges: [SharedFeature.ShareBadge]
     var ringColor = Color.backgroundSecondary
+    var linkFill = Color.backgroundPrimary
 
     private var linkBadge: SharedFeature.ShareBadge? {
         let links = badges.filter(\.isAnyone)
@@ -26,7 +26,7 @@ struct SharedAudienceBadgeRow: View {
     var body: some View {
         HStack(spacing: .space4) {
             if let linkBadge {
-                SharedLinkCircle(isExpired: linkBadge.expiry == .expired)
+                SharedLinkCircle(expiry: linkBadge.expiry, fill: linkFill)
             }
             ForEach(badges.filter { !$0.isAnyone }) { SharedPeopleStack(badge: $0, ringColor: ringColor) }
         }
@@ -34,25 +34,23 @@ struct SharedAudienceBadgeRow: View {
     }
 }
 
-/// A public link as a circle the size of an avatar, red when it has expired.
 private struct SharedLinkCircle: View {
-    let isExpired: Bool
+    let expiry: SharedFeature.ExpiryNotice?
+    let fill: Color
 
     var body: some View {
         IconKit.web
             .resizable().scaledToFit()
             .fontWeight(.semibold)
-            .foregroundStyle(isExpired ? Color.negative : Color.secondaryDS)
+            .foregroundStyle(expiry.linkTint)
             .frame(width: Constants.globeSize, height: Constants.globeSize)
             .frame(width: Constants.avatarSize, height: Constants.avatarSize)
-            .background(Circle().fill(Color.backgroundPrimary))
-            .opacity(isExpired ? Constants.expiredOpacity : 1)
+            .background(Circle().fill(fill))
+            .opacity(expiry.badgeOpacity)
             .accessibilityLabel(L10n.Shared.anyoneWithLink)
     }
 }
 
-/// The recipients of one share as overlapping avatars, with a `+N` for the rest.
-/// Overlapping avatars for one share's people, with a grey `+N` past the first few.
 struct SharedPeopleStack: View {
     let badge: SharedFeature.ShareBadge
     /// The surface behind the row, drawn as a ring so overlapping avatars read apart.
@@ -68,7 +66,7 @@ struct SharedPeopleStack: View {
 
     var body: some View {
         avatars
-            .opacity(badge.expiry == .expired ? Constants.expiredOpacity : 1)
+            .opacity(badge.expiry.badgeOpacity)
             .accessibilityElement(children: .combine)
     }
 

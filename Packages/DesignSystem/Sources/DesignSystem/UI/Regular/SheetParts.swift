@@ -1,0 +1,246 @@
+import Localization
+import SwiftUI
+
+private enum Metrics {
+    static let boxHeight: CGFloat = 42
+    static let compactBoxIconSize: CGFloat = 14
+    static let copiedHold: Duration = .milliseconds(1500)
+    static let optionMinHeight: CGFloat = 46
+    static let optionIcon: CGFloat = ActionMenuMetrics.iconSize
+}
+
+public struct DialogField<Content: View>: View {
+    let title: String
+    var hint: String?
+    @ViewBuilder let content: () -> Content
+
+    public init(_ title: String, hint: String? = nil, @ViewBuilder content: @escaping () -> Content) {
+        self.title = title
+        self.hint = hint
+        self.content = content
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: .space8) {
+            Text(title).type(.caption(.semibold), style: .secondary)
+            content()
+            if let hint {
+                Text(hint)
+                    .type(.caption(.regular), style: .secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+public struct CopyBox: View {
+    let value: String
+    var icon: Image?
+    @Environment(\.regularInsetFill) private var fill
+    @State private var isCopied = false
+    var isProminent = false
+    var isMonospaced = false
+    var copyTitle = L10n.Common.copy
+    var copiedTitle = L10n.Common.copied
+    var isSecret = false
+
+    public init(
+        _ value: String,
+        icon: Image? = nil,
+        isProminent: Bool = false,
+        isMonospaced: Bool = false,
+        copyTitle: String = L10n.Common.copy,
+        copiedTitle: String = L10n.Common.copied,
+        isSecret: Bool = false
+    ) {
+        self.value = value
+        self.icon = icon
+        self.isProminent = isProminent
+        self.isMonospaced = isMonospaced
+        self.copyTitle = copyTitle
+        self.copiedTitle = copiedTitle
+        self.isSecret = isSecret
+    }
+
+    public var body: some View {
+        HStack(spacing: .space8) {
+            if let icon {
+                icon
+                    .resizable()
+                    .scaledToFit()
+                    .frame(
+                        width: isProminent ? .size16 : Metrics.compactBoxIconSize,
+                        height: isProminent ? .size16 : Metrics.compactBoxIconSize
+                    )
+                    .foregroundStyle(Color.secondaryText)
+                    .accessibilityHidden(true)
+            }
+            Text(value)
+                .type(isProminent ? .body1(.regular) : .body2(.regular))
+                .monospaced(isMonospaced)
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .environment(\.layoutDirection, .leftToRight)
+            Button(isCopied ? copiedTitle : copyTitle) {
+                if isSecret {
+                    PlatformPasteboard.copySecret(value)
+                } else {
+                    PlatformPasteboard.copy(value)
+                }
+                withAnimation(DSMotion.listDiff) { isCopied = true }
+            }
+            .buttonStyle(.regularDS(isCopied ? .success : (isProminent ? .secondary : .primary), size: .small))
+            .fixedSize()
+        }
+        .padding(.leading, isProminent ? .space16 : .space12)
+        .padding(.trailing, .space8)
+        .regularMinHeight(points: isProminent ? .size48 : Metrics.boxHeight)
+        .background(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous).fill(fill))
+        .onChange(of: value) { isCopied = false }
+        .task(id: isCopied) {
+            guard isCopied, await (try? DSMotion.waitForStep(Metrics.copiedHold)) != nil else { return }
+            withAnimation(DSMotion.listDiff) { isCopied = false }
+        }
+    }
+}
+
+public struct ToggleOption<Detail: View>: View {
+    let title: String
+    var subtitle: String?
+    var icon: Image?
+    var info: String?
+    var isDetailTrailing = false
+    let isOn: Binding<Bool>
+    @ViewBuilder let detail: () -> Detail
+
+    public init(
+        _ title: String,
+        subtitle: String? = nil,
+        icon: Image? = nil,
+        info: String? = nil,
+        isDetailTrailing: Bool = false,
+        isOn: Binding<Bool>,
+        @ViewBuilder detail: @escaping () -> Detail
+    ) {
+        self.title = title
+        self.subtitle = subtitle
+        self.icon = icon
+        self.info = info
+        self.isDetailTrailing = isDetailTrailing
+        self.isOn = isOn
+        self.detail = detail
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: .zero) {
+            HStack(spacing: .space12) {
+                if let icon {
+                    HStack(spacing: .space8) {
+                        iconView(icon)
+                        titleBlock
+                    }
+                } else {
+                    titleBlock
+                }
+                if isDetailTrailing, isOn.wrappedValue {
+                    detail()
+                        .fixedSize()
+                }
+                Toggle(title, isOn: isOn)
+                    .labelsHidden()
+                    .toggleStyle(.regularSwitch)
+            }
+            .regularMinHeight(points: Metrics.optionMinHeight)
+            if !isDetailTrailing, isOn.wrappedValue {
+                detail()
+                    .padding(.bottom, .space12)
+            }
+        }
+        .padding(.horizontal, .space16)
+        .clipped()
+    }
+
+    private func iconView(_ icon: Image) -> some View {
+        icon
+            .resizable()
+            .scaledToFit()
+            .frame(width: Metrics.optionIcon, height: Metrics.optionIcon)
+            .foregroundStyle(Color.regularChromeSecondary)
+            .accessibilityHidden(true)
+    }
+
+    private var titleBlock: some View {
+        VStack(alignment: .leading, spacing: .zero) {
+            HStack(spacing: .space4) {
+                Text(title).type(.body2(icon == nil ? .semibold : .regular))
+                if let info {
+                    InfoButton(info)
+                }
+            }
+            if let subtitle {
+                Text(subtitle).type(.caption(.regular), style: .secondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+public extension ToggleOption where Detail == EmptyView {
+    init(
+        _ title: String,
+        subtitle: String? = nil,
+        icon: Image? = nil,
+        info: String? = nil,
+        isOn: Binding<Bool>
+    ) {
+        self.init(title, subtitle: subtitle, icon: icon, info: info, isOn: isOn) { EmptyView() }
+    }
+}
+
+#Preview("Labeled field") {
+    VStack(alignment: .leading, spacing: .space16) {
+        DialogField("Label") {
+            DSTextField("Label", text: .constant("Website"))
+        }
+        DialogField("Access Mode", hint: "People can open and download.") {
+            DSSegmentedControl(
+                "Access Mode",
+                options: ["Read Only", "Read & Write"],
+                selection: .constant("Read Only")
+            ) { $0 }
+        }
+    }
+    .padding(.space24)
+    .previewCanvasWidth(.sheet)
+}
+
+#Preview("Toggle options") {
+    FormGroup {
+        ToggleOption("Password protect", isOn: .constant(true)) {
+            SecureField("Password", text: .constant(""))
+        }
+        ToggleOption("Expires", subtitle: "Works until you delete it.", isOn: .constant(false))
+    }
+    .padding(.space24)
+    .previewCanvasWidth(.sheet)
+}
+
+#Preview("Copy box") {
+    VStack(spacing: .space16) {
+        CopyBox("https://cloud.example.com/share/toks5", icon: IconKit.link, isProminent: true)
+        CopyBox("https://cloud.example.com/share/k29fa", icon: IconKit.link)
+        CopyBox("nxt_3f9a0c1e7b2d4a8f9c0e1d2b3a4f5e6d", isMonospaced: true)
+    }
+    .padding(.space24)
+    .previewCanvasWidth(.sheet)
+}
+
+#Preview("Copy box in a sheet") {
+    CopyBox("nxt_3f9a0c1e7b2d4a8f9c0e1d2b3a4f5e6d", isProminent: true, isMonospaced: true)
+        .padding(.space24)
+        .regularSheetSurface()
+        .previewCanvasWidth(.sheet)
+}

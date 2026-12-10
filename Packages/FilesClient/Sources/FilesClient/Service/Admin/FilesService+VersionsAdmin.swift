@@ -24,23 +24,22 @@ extension FilesService {
             ?? serverURL.appendingPathComponent(APIPath.versionsAdminFiles)
     }
 
-    /// `GET /api/versions/admin/files`.
     func fetchVersionedFiles(
         serverURL: URL,
         filter: VersionedFilesFilter,
         offset: Int,
         limit: Int
     ) async throws -> VersionedFilesPage {
-        var items: [(String, String)] = [("sort", filter.sort.rawValue), ("limit", String(limit))]
+        var items: [(String, String)] = [("sort", filter.sort.rawValue), (QueryKey.limit, String(limit))]
         if let zoneID = filter.zoneID, !zoneID.isEmpty {
             items.append(("zone", zoneID))
         }
         if let state = filter.state {
             items.append(("state", state.rawValue))
         }
-        let query = filter.query.trimmingCharacters(in: .whitespacesAndNewlines)
+        let query = filter.query.trimmed
         if !query.isEmpty {
-            items.append(("q", query))
+            items.append((QueryKey.query, query))
         }
         if offset > 0 {
             items.append(("offset", String(offset)))
@@ -51,7 +50,6 @@ extension FilesService {
         return try await sendReportingMessage(request, decoding: VersionedFilesPage.self)
     }
 
-    /// `GET /api/versions/admin/files/:id`.
     func fetchVersionedFile(serverURL: URL, id: String) async throws -> VersionedFileDetail {
         let url = Self.versionsAdminURL(serverURL, id: id)
         let request = Self.makeRequest(url: url, method: .get)

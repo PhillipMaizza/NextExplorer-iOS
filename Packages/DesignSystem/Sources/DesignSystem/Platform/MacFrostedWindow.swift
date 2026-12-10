@@ -7,7 +7,7 @@
         /// in light and dark alike, the way Finder's sidebar does. Content that paints its own
         /// background (the file list) stays solid on top. Reduce Transparency turns the blur into
         /// the system's opaque fill on its own.
-        func macFrostedWindow() -> some View {
+        func regularFrostedWindow() -> some View {
             background(MacFrostedWindowBackground().ignoresSafeArea())
         }
     }
@@ -38,6 +38,6 @@
     #Preview("Frosted window") {
         Text(verbatim: "Content over the window's frost")
             .padding(48)
-            .macFrostedWindow()
+            .regularFrostedWindow()
     }
 #endif

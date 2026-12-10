@@ -1,3 +1,4 @@
+import CoreModels
 @testable import FilesFeature
 import Foundation
 import Testing
@@ -21,8 +22,8 @@ struct UploadStagingClientTests {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
-        let old = directory.appendingPathComponent(TestFile.notes)
-        let fresh = directory.appendingPathComponent(TestFile.report)
+        let old = directory.appendingPathComponent(SampleName.notesText)
+        let fresh = directory.appendingPathComponent(SampleName.reportPDF)
         try Data("x".utf8).write(to: old)
         try Data("x".utf8).write(to: fresh)
         try FileManager.default.setAttributes(

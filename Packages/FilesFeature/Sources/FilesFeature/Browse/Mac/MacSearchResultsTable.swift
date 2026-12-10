@@ -6,7 +6,6 @@
 
     private enum Metrics {
         static let locationColumnMinWidth: CGFloat = 200
-        static let matchColumnMinWidth: CGFloat = 90
     }
 
     /// Browse search results as a Mac table, like the folder it searches: the name with the
@@ -19,6 +18,9 @@
         var lanes: [SearchLane] = []
         let favoritePaths: Set<String>
         var serverURL: URL?
+        var shareNames: [String: String] = [:]
+        var isInspecting = false
+        var onInspect: (SearchResultItem) -> Void = { _ in }
         let onOpen: (SearchResultItem) -> Void
         @ViewBuilder var fileActions: (SearchResultItem) -> FileActions
 
@@ -33,38 +35,22 @@
         var body: some View {
             Table(of: SearchResultItem.self, selection: $selection, sortOrder: $sortOrder) {
                 TableColumn(L10n.Sort.name, value: \.name) { result in
-                    HStack(spacing: .space8) {
-                        icon(for: result)
-                        VStack(alignment: .leading, spacing: .space2) {
-                            MacFileNameText(name: result.name, isDirectory: result.isDirectory)
-                            if let snippet = searchResultSnippet(result) {
-                                Text(snippet)
-                                    .font(.callout)
-                                    .foregroundStyle(.secondary)
-                                    .lineLimit(1)
-                            }
-                        }
-                        if favoritePaths.contains(result.id) {
-                            MacTableBadge(image: IconKit.starFill, label: L10n.Favorites.accessibilityBadge)
-                        }
-                    }
-                    .macBoardTableCell()
-                    .macRowTag(result.id)
+                    SearchResultNameCell(
+                        result: result,
+                        isFavorite: favoritePaths.contains(result.id),
+                        serverURL: serverURL
+                    )
+                    .frame(height: BoardTableMetrics.cellHeight + .space4)
+                    .rowTag(result.id)
                 }
-                .width(min: MacBrowseTableMetrics.nameColumnMinWidth)
+                .width(min: BrowseTableMetrics.nameColumnMinWidth)
                 TableColumn(L10n.FileInfo.rowLocation, value: \.path) { result in
-                    Text(MacInspectorLocation.trail(parent: result.path))
+                    Text(InspectorLocation.trail(parent: result.path, shareNames: shareNames))
                         .lineLimit(1)
                         .truncationMode(.head)
                         .foregroundStyle(.secondary)
                 }
                 .width(min: Metrics.locationColumnMinWidth)
-                TableColumn(L10n.Browse.searchMatchColumn) { result in
-                    Text(searchResultMatchDescription(result) ?? "")
-                        .lineLimit(1)
-                        .foregroundStyle(.secondary)
-                }
-                .width(min: Metrics.matchColumnMinWidth)
             } rows: {
                 if !lanes.isEmpty {
                     ForEach(lanes.filter(\.isShown)) { lane in
@@ -94,7 +80,7 @@
                     }
                 }
             }
-            .macTableContextMenu(selection: selection, menu: { ids in
+            .tableContextMenu(selection: selection, menu: { ids in
                 // Finder's search results menu: open the hit, show where it lives, copy its path.
                 if ids.count == 1, let result = results.first(where: { $0.id == ids.first }) {
                     fileActions(result)
@@ -102,9 +88,17 @@
             }, primaryAction: { ids in
                 open(ids)
             })
-            .macBoardTable()
+            .boardTable()
+            .onChange(of: selection) { inspectSelection() }
+            .onChange(of: isInspecting) { inspectSelection() }
             .focused($isFocused)
-            .macOpenShortcut(isEnabled: isFocused) { open(selection) }
+            .openShortcut(isEnabled: isFocused) { open(selection) }
+        }
+
+        private func inspectSelection() {
+            guard isInspecting, selection.count == 1,
+                  let result = results.first(where: { $0.id == selection.first }) else { return }
+            onInspect(result)
         }
 
         private func open(_ ids: Set<SearchResultItem.ID>) {
@@ -115,21 +109,12 @@
         private func sorted(_ results: [SearchResultItem]) -> [SearchResultItem] {
             sortOrder.isEmpty ? results : results.sorted(using: sortOrder)
         }
-
-        @ViewBuilder
-        private func icon(for result: SearchResultItem) -> some View {
-            if let file = result.thumbnailFile {
-                MacFileTile(item: file, serverURL: serverURL)
-            } else {
-                MacItemTile(name: result.name, isDirectory: result.isDirectory)
-            }
-        }
     }
 
     #Preview("Results, one on the device") {
         MacSearchResultsTable(
             sections: SearchResultSections([
-                SearchResultItem(name: "Trips", path: "Photos", kind: "dir", isNameMatch: true),
+                SearchResultItem(name: "Trips", path: SampleName.photos, kind: "dir", isNameMatch: true),
                 SearchResultItem(
                     name: "Beach.jpg",
                     path: "Photos/Trips",
@@ -138,12 +123,12 @@
                     isContentMatch: true
                 ),
                 SearchResultItem(
-                    name: "Quarterly Report.txt", path: "Documents", kind: "file",
+                    name: SampleName.quarterlyReport, path: SampleName.documents, kind: "file",
                     matchLine: "    vacation budget", matchLineNumber: 12, isNameMatch: false, isContentMatch: true
                 ),
             ], onDeviceIDs: ["Photos/Trips/Beach.jpg"]),
             favoritePaths: ["Photos/Trips"],
-            serverURL: URL(string: "https://cloud.example.com"),
+            serverURL: SampleServer.cloudURL,
             onOpen: { _ in },
             fileActions: { _ in EmptyView() }
         )

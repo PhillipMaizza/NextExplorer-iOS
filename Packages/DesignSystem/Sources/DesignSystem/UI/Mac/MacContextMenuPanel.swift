@@ -3,7 +3,7 @@
     import CoreModels
     import SwiftUI
 
-    private typealias Metrics = MacActionMenuMetrics
+    private typealias Metrics = ActionMenuMetrics
 
     public extension EnvironmentValues {
         @Entry var macContextMenuDepth: Int?
@@ -234,6 +234,10 @@
 
     private final class MacContextMenuHost: NSHostingView<AnyView> {
         var onResize: (() -> Void)?
+
+        override func acceptsFirstMouse(for _: NSEvent?) -> Bool {
+            true
+        }
 
         override func invalidateIntrinsicContentSize() {
             super.invalidateIntrinsicContentSize()

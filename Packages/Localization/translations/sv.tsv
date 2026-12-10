@@ -2,6 +2,7 @@
 common.cancel	Avbryt
 common.save	Spara
 common.edit	Redigera
+common.create	Skapa
 common.retry	Försök igen
 common.delete	Radera
 common.remove	Ta bort
@@ -69,14 +70,14 @@ browse.actionRefreshSize	Uppdatera storlek
 browse.actionExtract	Extrahera
 browse.actionExtractHere	Extrahera här
 browse.actionVersions	Versioner
-browse.actionShowAllVersions	Visa alla versioner…
+browse.actionShowAllVersions	Visa alla versioner
 browse.downloadAsTitle	Ladda ner %lld objekt som
 browse.downloadOneArchive	Ett arkiv
 browse.downloadSeparateFiles	Separata filer
 browse.downloadSeparateFilesHint	Varje mapp kommer som en egen ZIP.
 browse.downloadSaveTo	Spara i
 browse.downloadToFilesApp	Filer
-browse.downloadToShareSheet	Dela…
+browse.downloadToShareSheet	Dela
 browse.actionCompress	Komprimera
 browse.actionDownload	Ladda ner
 browse.actionAddToFavorites	Lägg till i favoriter
@@ -112,8 +113,8 @@ browse.destinationPickerMoveTitle	Flytta till
 browse.destinationPickerConfirmMove	Flytta hit
 browse.destinationPickerCopyTitle	Kopiera till
 browse.destinationPickerConfirmCopy	Kopiera hit
-browse.actionMoveTo	Flytta till…
-browse.actionCopyTo	Kopiera till…
+browse.actionMoveTo	Flytta till
+browse.actionCopyTo	Kopiera till
 browse.destinationPickerNoFolders	Inga mappar här
 browse.destinationPickerLoadFailed	Det gick inte att läsa in mapparna.
 browse.destinationPickerRecent	Senaste
@@ -442,6 +443,8 @@ settings.clearCacheMessage	Detta rensar det här kontots cachade förhandsvisnin
 settings.signOutAlertTitle	Logga ut?
 settings.signOutMessage	Du måste logga in igen för att komma åt dina filer.
 settings.signOutButton	Logga ut
+settings.switchAccountButton	Byt
+settings.signOutOfAccount	Logga ut %@
 settings.signingOut	Loggar ut…
 settings.dateFormatNavigationTitle	Datumformat
 settings.dateFormatShowTime	Visa tid
@@ -670,7 +673,6 @@ browse.searchTooShort	Skriv minst %lld tecken för att söka i undermappar.
 browse.searchStoppedEarly	Sökningen stoppades vid tidsgränsen. Det här är resultaten som hittats hittills.
 browse.searchFirstOnly	Första %lld resultaten. Begränsa sökningen för att se fler.
 browse.searchShowMore	Visa fler
-browse.searchMatchColumn	Träff
 browse.searchMatchedByName	Namn
 browse.searchMatchedByContent	Innehåll
 browse.searchMatchedByBoth	Namn och innehåll
@@ -755,7 +757,7 @@ offline.preferOfflineToggle	Spela upp hämtade kopior
 offline.preferOfflineSubtitle	Använd en hämtad video i stället för att strömma när den finns.
 offline.tunnelSpeedNote	Att nå servern via en fjärrtunnel kan göra nedladdningar långsamma. Anslut till samma nätverk och använd serverns lokala adress för stora filer.
 menu.about	Om NextExplorer
-menu.rateApp	Betygsätt NextExplorer…
+menu.rateApp	Betygsätt NextExplorer
 menu.support	NextExplorer-support
 menu.redo	Gör om
 menu.undo	Ångra
@@ -773,7 +775,7 @@ browse.clipboardCutOne	%@ redo att flyttas
 browse.clipboardCutMany	%lld objekt redo att flyttas
 menu.enclosingFolder	Omslutande mapp
 common.more	Mer
-openWith.print	Skriv ut …
+openWith.print	Skriv ut
 select.slideTipTitle	Svep för att välja
 select.slideTipMessage	Svep med ett finger i sidled över objekt för att välja flera på en gång.
 settings.rowAppearance	Utseende
@@ -800,12 +802,11 @@ downloadQueue.timeLeft	%@ kvar
 browse.sectionPersonal	Personligt
 browse.downloadSavedTo	Sparad i %@
 browse.downloadSavedAllTo	Sparade %1$lld objekt i %2$@
-macSettings.labelFormat	%@:
-macSettings.addAccount	Lägg till konto…
+macSettings.addAccount	Lägg till konto
 macSettings.accountSettings	Kontoinställningar
 macSettings.switchAccountHeader	Byt konto
-macSettings.changePassword	Ändra lösenord…
-macSettings.signOut	Logga ut…
+macSettings.changePassword	Ändra lösenord
+macSettings.signOut	Logga ut
 macSettings.switchAccount	Byt till det här kontot
 macSettings.username	Användarnamn
 macSettings.email	E-post
@@ -816,7 +817,7 @@ macSettings.status	Status
 macSettings.statusSignedIn	Inloggad
 macSettings.cache	Cache
 macSettings.cachedFiles	Cachelagrade filer
-macSettings.support	Hjälp och support…
+macSettings.support	Hjälp och support
 macSettings.permission	Behörighet
 macSettings.icon	Symbol
 menu.go	Gå
@@ -831,13 +832,12 @@ fileInfo.rowSoftware	Programvara
 fileInfo.sectionVersions	Versioner
 fileInfo.versionsNone	Inga tidigare versioner
 fileInfo.versionsLoadFailed	Det gick inte att läsa in versionerna. Kontrollera anslutningen och försök igen.
-fileInfo.versionRestore	Återställ…
+fileInfo.versionRestore	Återställ
 fileInfo.restoreTitle	Återställa den här versionen?
 fileInfo.restoreMessage	Filen återgår till hur den var %@. Det nuvarande innehållet sparas som en version.
 fileInfo.restoreConfirm	Återställ
 fileInfo.sectionSharing	Delning
 fileInfo.notShared	Inga delningslänkar
-fileInfo.createLink	Skapa länk
 fileInfo.newLink	Ny länk
 fileInfo.versionCurrent	Aktuell
 fileInfo.quickFavorite	Favorit
@@ -845,10 +845,11 @@ fileInfo.versionActions	Versionsåtgärder
 fileInfo.versionViewText	Visa text
 fileInfo.versionTextTruncated	Bara början av den här versionen visas.
 fileInfo.versionReplaced	%@ ersatt.
-fileInfo.versionDownload	Hämta…
+fileInfo.versionRestored	En tidigare version av %@ har återställts.
+fileInfo.versionDownload	Hämta
 fileInfo.versionSaveCopy	Spara som kopia
-fileInfo.versionRename	Byt namn…
-fileInfo.versionReplace	Ersätt en annan fil…
+fileInfo.versionRename	Byt namn
+fileInfo.versionReplace	Ersätt en annan fil
 fileInfo.replaceTitle	Ersätta den här filen?
 fileInfo.replaceMessage	%1$@ ersätts med versionen från %2$@. Det nuvarande innehållet sparas som en version.
 fileInfo.renameTitle	Byt namn på version
@@ -856,14 +857,14 @@ fileInfo.renamePlaceholder	Versionsnamn
 fileInfo.versionPin	Behåll den här versionen
 fileInfo.versionUnpin	Sluta behålla den här versionen
 fileInfo.versionKept	Behålls
-fileInfo.versionDelete	Radera…
+fileInfo.versionDelete	Radera
 fileInfo.deleteTitle	Radera den här versionen?
-fileInfo.deleteAll	Radera alla versioner…
+fileInfo.deleteAll	Radera alla versioner
 fileInfo.deleteAllTitle	Radera alla versioner?
 fileInfo.deleteMessage	Raderade versioner försvinner för gott. Själva filen förblir som den är.
-macSettings.choose	Välj…
+macSettings.choose	Välj
 menu.forward	Framåt
-menu.goToFolder	Gå till mapp…
+menu.goToFolder	Gå till mapp
 menu.goToFolderTitle	Gå till mappen:
 menu.copyPath	Kopiera sökväg
 menu.recentFolders	Senaste mappar
@@ -1180,7 +1181,7 @@ versionedFiles.newest	Senaste: %@
 versionedFiles.versionPinned	Fäst
 versionedFiles.versionUnavailable	Inte tillgänglig
 versionedFiles.versionBy	Av %@
-versionedFiles.deleteSelectedNone	Markera versioner att ta bort
+versionedFiles.deleteSelectedNone	Ta bort markerade
 versionedFiles.deleteSelected	Ta bort markerade (%lld)
 versionedFiles.deleteAll	Radera alla versioner
 versionedFiles.confirmAllTitle	Radera varje version av ”%@”?
@@ -1266,7 +1267,7 @@ twoFactor.copyCodesButton	Kopiera koder
 twoFactor.copyKeyAccessibilityLabel	Kopiera installationsnyckel
 twoFactor.enrollIntro	Skanna den här QR-koden med din autentiseringsapp eller skriv in nyckeln för hand. Ange sedan den sexsiffriga koden som appen visar.
 twoFactor.keyLabel	Installationsnyckel
-twoFactor.manageButton	Hantera…
+twoFactor.manageButton	Hantera
 twoFactor.navigationTitle	Tvåfaktorsautentisering
 twoFactor.newCodesButton	Hämta nya återställningskoder
 twoFactor.offIntro	Lägg till ett andra steg vid inloggning. Efter lösenordet anger du en kod från en autentiseringsapp.
@@ -1300,7 +1301,6 @@ search.onDevice	På enheten
 search.remote	Fjärr
 search.inOtherFolders	I andra mappar
 search.volumes	Volymer
-search.noMatchesAnywhere	Inga träffar någonstans för ”%@”.
 search.nothingInThisFolder	Inget i den här mappen heter eller innehåller ”%@”.
 search.showAllEverywhere	Visa alla resultat överallt
 offline.tabEmpty	Inget är tillgängligt offline än. Välj ”Tillgängligt offline” för en fil eller mapp.
@@ -1362,7 +1362,7 @@ trash.deletedByShareLink	Delningslänk
 trash.deletedByUnknown	Okänd
 trash.deletedBy	Raderat av %@
 trash.restore	Återställ
-trash.restoreTo	Återställ till…
+trash.restoreTo	Återställ till
 trash.restoreToTitle	Återställ till
 trash.restoreHere	Återställ här
 trash.restoreFolder	Återställ hela mappen
@@ -1499,6 +1499,7 @@ requireSignIn.toggle	Kräv inloggning
 # Mac empty state guides.
 emptyGuide.goToBrowse	Gå till Bläddra
 emptyGuide.favoritesTitle	Mappar ett klick bort
+emptyGuide.favoritesTitleTouch	Mappar ett tryck bort
 emptyGuide.favoritesBody	Högerklicka på en mapp i Bläddra och välj ”%1$@”.\nDen visas här, och med ”%2$@” ger du den ett eget namn, en färg och en symbol.
 emptyGuide.favoritesBodyTouch	Håll fingret på en mapp i Bläddra och välj ”%1$@”.\nDen visas här, och med ”%2$@” ger du den ett eget namn, en färg och en symbol.
 emptyGuide.sharedTitle	Dela med en länk
@@ -1538,7 +1539,12 @@ emptyGuide.serverProblemTitle	Servern stötte på ett problem
 emptyGuide.serverProblemBody	Mappen gick inte att öppna just nu. Servern kan vara upptagen eller starta om, så ett nytt försök brukar fungera.
 emptyGuide.goBack	Gå tillbaka
 emptyGuide.errorCode	Fel %lld
-browse.serverProblemFooter	Servern stötte på ett problem.
+emptyGuide.searchNoMatchesTitle	Inga träffar för ”%@”
+emptyGuide.searchNoMatchesTip	Kontrollera stavningen eller sök i alla mappar.
+emptyGuide.searchNoMatchesAnywhereTip	Kontrollera stavningen eller försök med en del av namnet.
+emptyGuide.searchFailedTitle	Sökningen blev inte klar
+emptyGuide.clearSearch	Rensa sökning
+emptyGuide.searchFailedBanner	Sökningen på servern blev inte klar.
 settings.sectionFolders	Mappar
 browse.actionOpenAtLaunch	Öppna vid start
 browse.actionStopOpeningAtLaunch	Sluta öppna vid start
@@ -1548,7 +1554,8 @@ settings.rowOpensAtLaunch	Öppnas vid start
 settings.launchFolderTopLevel	Översta nivån
 settings.launchFolderClear	Rensa
 settings.launchFolderFooter	Håll ned en mapp och välj Öppna vid start, eller tryck på mappen ovan, för att ändra. Bara för %@ på den här servern.
-settings.launchFolderFooterMac	Högerklicka på en mapp och välj Öppna vid start, eller klicka på Välj …, för att ändra.
+settings.launchFolderFooterMac	Högerklicka på en mapp och välj Öppna vid start, eller klicka på Välj, för att ändra.
+settings.launchFolderFooterTouch	Håll fingret på en mapp och välj Öppna vid start, eller tryck på Välj, för att ändra.
 settings.launchFolderAccount	För %@ på den här servern
 media.playbackSpeed	Uppspelningshastighet
 media.speedValue	%@×
@@ -1558,3 +1565,26 @@ officeEditor.saving	Sparar…
 officeEditor.saved	Alla ändringar har sparats
 officeEditor.viewOnly	Endast läsning
 browse.actionPreview	Förhandsvisa
+browse.searchInspectorTitle	Inget resultat valt
+browse.searchInspectorTip	Välj ett resultat för att se var det finns och hur det matchade.
+fileInfo.rowMatched	Träff
+fileInfo.rowLine	Rad
+fileInfo.quickShowInFolder	Visa i mapp
+emptyGuide.listFailedTitle	Kunde inte nå servern
+emptyGuide.listFailedChecks	Kontrollera detta och försök igen:
+emptyGuide.listFailedNetwork	Wi-Fi eller ett annat nätverk är på
+emptyGuide.listFailedVPN	VPN är anslutet, om servern kräver det
+emptyGuide.listFailedServer	Servern körs på %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Öppna Offline
+emptyGuide.listFailedOfflineTitle	Du är offline
+emptyGuide.listFailedServerBody	Den kan vara upptagen eller starta om, så ett nytt försök brukar fungera.
+emptyGuide.listFailedNoAccessTitle	Du har inte åtkomst
+emptyGuide.listFailedNoAccessBody	Be serverns administratör att ge ditt konto åtkomst.
+emptyGuide.listFailedOtherTitle	Det gick inte att läsa in listan
+emptyGuide.listFailedOtherBody	Försök igen om en stund. Om det fortsätter hjälper informationen nedan serverns administratör.
+macSettings.addAccountOnHeader	Lägg till ett konto på
+macSettings.anotherServer	En annan server
+macSettings.anotherServerDetail	Ange en serveradress
+login.errorAccountAlreadyAdded	Du är redan inloggad som %@. Byt till det kontot i stället.
+common.saveFailed	Det gick inte att spara. Försök igen.

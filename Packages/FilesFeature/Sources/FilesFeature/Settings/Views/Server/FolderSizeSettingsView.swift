@@ -15,11 +15,7 @@ struct FolderSizeSettingsView: View {
             title: L10n.FolderSizeSettings.navigationTitle,
             subtitle: L10n.FolderSizeSettings.subtitle,
             unavailableMessage: L10n.FolderSizeSettings.unavailable,
-            isUnavailable: store.isUnavailable,
-            failureMessage: store.phase.errorMessage,
-            errorMessage: store.errorMessage,
-            isLoadingFirstTime: store.phase == .loading && store.loaded == nil && !store.isUnavailable,
-            isBusy: store.isSaving,
+            form: store.withState { $0 },
             onAppear: { store.send(.onAppear) }
         ) {
             Card(L10n.FolderSizeSettings.running) {
@@ -31,7 +27,7 @@ struct FolderSizeSettingsView: View {
                 }
                 ChoiceRowList(
                     items: FolderSizeMode.allCases,
-                    title: { label(for: $0) },
+                    title: \.title,
                     isSelected: { store.mode == $0 },
                     isDisabled: store.isChoiceLocked,
                     edges: .bottom,
@@ -69,20 +65,12 @@ struct FolderSizeSettingsView: View {
             )
         }
     }
-
-    private func label(for mode: FolderSizeMode) -> String {
-        switch mode {
-        case .off: L10n.FolderSizeSettings.modeOff
-        case .shallow: L10n.FolderSizeSettings.modeShallow
-        case .full: L10n.FolderSizeSettings.modeFull
-        }
-    }
 }
 
 #Preview("On, with folders") {
     let value = FolderSizeSettings(
         mode: .shallow,
-        excluded: ExcludedPaths(paths: ["Backups"], environmentPaths: ["node_modules"])
+        excluded: ExcludedPaths(paths: [SampleName.backups], environmentPaths: [SampleName.nodeModules])
     )
     return NavigationStack {
         FolderSizeSettingsView(store: Store(initialState: {
@@ -99,7 +87,7 @@ struct FolderSizeSettingsView: View {
 }
 
 #Preview("Off") {
-    let value = FolderSizeSettings(mode: .off, excluded: ExcludedPaths(paths: ["Backups"]))
+    let value = FolderSizeSettings(mode: .off, excluded: ExcludedPaths(paths: [SampleName.backups]))
     return NavigationStack {
         FolderSizeSettingsView(store: Store(initialState: {
             var state = FolderSizeSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
@@ -118,7 +106,7 @@ struct FolderSizeSettingsView: View {
     NavigationStack {
         FolderSizeSettingsView(store: Store(initialState: {
             var state = FolderSizeSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .failed("The server could not be reached.")
+            state.phase = .failed(ServerSettingsPreview.errorMessage)
             return state
         }()) { FolderSizeSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in throw FilesClientError.offline }
@@ -130,8 +118,7 @@ struct FolderSizeSettingsView: View {
     NavigationStack {
         FolderSizeSettingsView(store: Store(initialState: {
             var state = FolderSizeSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .loaded
-            state.isUnavailable = true
+            state.phase = .unavailable
             return state
         }()) { FolderSizeSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in SystemSettings() }

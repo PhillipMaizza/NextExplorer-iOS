@@ -19,14 +19,14 @@
         @FocusedValue(\.focusSearchField) private var focusSearchField
         /// Present while the file table has focus; otherwise the Edit menu edits text as usual.
         @FocusedValue(\.browseKeyboardActions) private var fileActions
-        @FocusedValue(\.openMacInspector) private var openMacInspector
+        @FocusedValue(\.openInspector) private var openInspector
         @FocusedValue(\.duplicateBrowseSelection) private var duplicateSelection
         @FocusedValue(\.archiveFolderBack) private var archiveFolderBack
         @FocusedValue(\.printPreview) private var printPreview
         /// The visible section's toolbar refresh, so ⌘R spins and toasts like clicking it.
         @FocusedValue(\.refreshVisibleScreen) private var refreshVisibleScreen
         @FocusedValue(\.toggleMacSidebar) private var toggleMacSidebar
-        @FocusedValue(\.closeMacInspector) private var closeMacInspector
+        @FocusedValue(\.closeInspector) private var closeInspector
         @FocusedValue(\.browseViewOptions) private var viewOptions
         /// Present while an image preview is on screen.
         @FocusedValue(\.previewZoom) private var previewZoom
@@ -45,9 +45,8 @@
                     .keyboardShortcut("s", modifiers: [.command, .control])
                     .disabled(toggleMacSidebar == nil)
             }
-            // About NextExplorer opens the app's own About window (credits and links).
             CommandGroup(replacing: .appInfo) {
-                Button(L10n.Menu.about) { openWindow(id: MacAboutView.windowID) }
+                Button(L10n.Menu.about) { openWindow(id: RegularAboutView.windowID) }
                     // Reading the language here rebuilds every menu in a newly chosen one.
                     .id(appLanguage)
             }
@@ -78,14 +77,14 @@
                     if let fileActions {
                         fileActions.getInfo()
                     } else {
-                        openMacInspector?()
+                        openInspector?()
                     }
                 }
                 .keyboardShortcut("i")
-                .disabled(fileActions == nil && openMacInspector == nil)
-                Button(L10n.Menu.hideInspector) { closeMacInspector?() }
+                .disabled(fileActions == nil && openInspector == nil)
+                Button(L10n.Menu.hideInspector) { closeInspector?() }
                     .keyboardShortcut("i", modifiers: [.command, .control])
-                    .disabled(closeMacInspector == nil)
+                    .disabled(closeInspector == nil)
             }
             CommandGroup(replacing: .printItem) {
                 Button(L10n.OpenWith.print) { printPreview?() }
@@ -159,7 +158,6 @@
                     .disabled(previewZoom == nil)
                 Divider()
             }
-            // Finder's Go menu: up a level, back, and the sidebar sections.
             CommandMenu(L10n.Menu.go) {
                 Button(L10n.Common.back) {
                     if let archiveFolderBack {
@@ -193,7 +191,6 @@
             return session.mainTab.recentFolders
         }
 
-        /// Finder's Go ▸ Recent Folders: the folders opened in Browse this session.
         private var recentFoldersMenu: some View {
             Menu(L10n.Menu.recentFolders) {
                 if !recentFolders.isEmpty {
@@ -207,7 +204,6 @@
             }
         }
 
-        /// Sort By for the visible Browse screen, with a checkmark on the current choice.
         private var sortMenu: some View {
             Menu(L10n.Sort.sheetTitle) {
                 Picker(L10n.Sort.sheetTitle, selection: Binding(
@@ -230,7 +226,6 @@
             .disabled(viewOptions == nil)
         }
 
-        /// The signed in account's Show Hidden Files preference, the same one Settings edits.
         private var shouldShowHiddenFiles: Binding<Bool> {
             Binding(
                 get: {

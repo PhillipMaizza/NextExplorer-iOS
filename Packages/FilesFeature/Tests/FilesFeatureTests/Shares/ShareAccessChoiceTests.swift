@@ -15,7 +15,7 @@ struct ShareAccessChoiceTests {
     private func folderState() -> CreateShareLinkFeature.State {
         CreateShareLinkFeature.State(
             serverURL: serverURL,
-            itemName: TestFolder.documents,
+            itemName: SampleName.documents,
             itemPath: "",
             isDirectory: true,
             now: now
@@ -24,10 +24,10 @@ struct ShareAccessChoiceTests {
 
     private func share(accessMode: ShareAccessMode, permissions: SharePermissions) -> Share {
         Share(
-            id: "s1", shareToken: "AbC123xyz0", ownerId: "u1",
-            sourcePath: "Docs/Report", isDirectory: true,
+            id: "s1", shareToken: TestValue.linkToken, ownerId: "u1",
+            sourcePath: TestPath.docsReport, isDirectory: true,
             accessMode: accessMode, sharingType: .anyone, hasPassword: false,
-            permissions: permissions, label: "Report",
+            permissions: permissions, label: TestFolder.report,
             createdAt: now, updatedAt: now
         )
     }

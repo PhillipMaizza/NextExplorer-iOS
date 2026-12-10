@@ -1,0 +1,154 @@
+import CoreModels
+import DesignSystem
+import Localization
+import SwiftUI
+
+private enum Metrics {
+    static let audienceGlyphSize: CGFloat = .iconXSmall
+    static let sharerAvatarSize: CGFloat = .size20
+}
+
+struct SharedNameCell: View {
+    let row: SharedTableRow
+    var serverURL: URL?
+    var sizedFile: FileItem?
+    var onNeedsSize: () -> Void = {}
+    let isExpired: Bool
+
+    var body: some View {
+        HStack(spacing: .space8) {
+            if let share = row.child {
+                TableFolderIcon(
+                    image: share.audienceIcon,
+                    tint: Color.secondaryDS,
+                    isFilled: false,
+                    size: Metrics.audienceGlyphSize
+                )
+                .frame(width: BrowseTableMetrics.iconSize)
+                .accessibilityHidden(true)
+                Text(share.audienceTitle)
+                    .fontWeight(.medium)
+                    .lineLimit(1)
+                if let label = share.trimmedLabel {
+                    Text(label)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+            } else {
+                icon
+                Text(row.item.title)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+            }
+        }
+        .dimmedWhenExpired(isExpired)
+    }
+
+    @ViewBuilder
+    private var icon: some View {
+        if let serverURL {
+            ShareFileTile(
+                share: row.item.shares[0],
+                name: row.item.name,
+                serverURL: serverURL,
+                sizedItem: sizedFile,
+                onNeedsSize: onNeedsSize
+            )
+        } else {
+            ItemTile(name: row.item.name, isDirectory: row.item.shares[0].isDirectory)
+        }
+    }
+}
+
+struct SharedExpiryCell: View {
+    let expiresAt: Date?
+    let notice: SharedFeature.ExpiryNotice?
+    let dateFormat: DateDisplayFormat
+
+    @Environment(\.backgroundProminence) private var prominence
+
+    private var text: String {
+        notice?.cellText ?? expiresAt.map { dateFormat.string(from: $0) } ?? L10n.Common.never
+    }
+
+    var body: some View {
+        Text(text)
+            .lineLimit(1)
+            .fontWeight(notice == nil ? .regular : .semibold)
+            .foregroundStyle(
+                prominence == .increased
+                    ? AnyShapeStyle(.primary)
+                    : AnyShapeStyle(SharedShareFacts.style(for: notice).color)
+            )
+    }
+}
+
+struct SharedSharerCell: View {
+    let name: String
+
+    var body: some View {
+        HStack(spacing: .space8) {
+            AvatarView.person(name, size: Metrics.sharerAvatarSize)
+                .accessibilityHidden(true)
+            Text(name).lineLimit(1)
+        }
+    }
+}
+
+struct SharedPlaceholderCell: ViewModifier {
+    let isActive: Bool
+
+    func body(content: Content) -> some View {
+        if isActive {
+            content
+                .redacted(reason: .placeholder)
+                .shimmering()
+        } else {
+            content
+        }
+    }
+}
+
+private let previewItem = SharedFeature.Item(
+    id: "personal:Work/Team Roadmap",
+    name: "Team Roadmap",
+    location: "Work",
+    shares: [
+        .previewCard(isDirectory: true, target: .users, sourcePath: "Work/Team Roadmap"),
+        .previewCard(isDirectory: true, sourcePath: "Work/Team Roadmap"),
+    ],
+    badges: [],
+    isExpired: false
+)
+
+#Preview("Cells") {
+    VStack(alignment: .leading, spacing: .space12) {
+        SharedNameCell(row: SharedTableRow(item: previewItem, expiringShare: nil), isExpired: false)
+        SharedNameCell(
+            row: SharedTableRow(item: previewItem, child: previewItem.shares[0], expiringShare: nil),
+            isExpired: false
+        )
+        SharedNameCell(
+            row: SharedTableRow(item: previewItem, child: previewItem.shares[1], expiringShare: nil),
+            isExpired: true
+        )
+        SharedExpiryCell(expiresAt: nil, notice: nil, dateFormat: .system)
+        SharedExpiryCell(expiresAt: Date(), notice: .daysLeft(3), dateFormat: .system)
+        SharedExpiryCell(expiresAt: Date(), notice: .expired, dateFormat: .system)
+        SharedSharerCell(name: "Anna Moreau")
+    }
+    .padding()
+    .previewCanvas(.control)
+}
+
+#Preview("Cells: dark") {
+    VStack(alignment: .leading, spacing: .space12) {
+        SharedNameCell(row: SharedTableRow(item: previewItem, expiringShare: nil), isExpired: false)
+        SharedExpiryCell(expiresAt: Date(), notice: .daysLeft(1), dateFormat: .system)
+        SharedSharerCell(name: "Jonas Keller")
+    }
+    .padding()
+    .background(Color.backgroundPrimary)
+    .previewCanvas(.control)
+    .preferredColorScheme(.dark)
+}

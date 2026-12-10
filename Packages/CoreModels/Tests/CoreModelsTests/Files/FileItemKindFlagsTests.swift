@@ -18,11 +18,11 @@ struct FileItemKindFlagsTests {
     }
 
     private static let cases = [
-        Case(kind: "svg", isSVG: true, isPDF: false, isHTML: false, isGoogleDocsPointer: false),
-        Case(kind: "SVG", isSVG: true, isPDF: false, isHTML: false, isGoogleDocsPointer: false),
-        Case(kind: "pdf", isSVG: false, isPDF: true, isHTML: false, isGoogleDocsPointer: false),
-        Case(kind: "PDF", isSVG: false, isPDF: true, isHTML: false, isGoogleDocsPointer: false),
-        Case(kind: "html", isSVG: false, isPDF: false, isHTML: true, isGoogleDocsPointer: false),
+        Case(kind: TestKind.svg, isSVG: true, isPDF: false, isHTML: false, isGoogleDocsPointer: false),
+        Case(kind: TestKind.svg.uppercased(), isSVG: true, isPDF: false, isHTML: false, isGoogleDocsPointer: false),
+        Case(kind: TestKind.pdf, isSVG: false, isPDF: true, isHTML: false, isGoogleDocsPointer: false),
+        Case(kind: TestKind.pdf.uppercased(), isSVG: false, isPDF: true, isHTML: false, isGoogleDocsPointer: false),
+        Case(kind: TestKind.html, isSVG: false, isPDF: false, isHTML: true, isGoogleDocsPointer: false),
         Case(kind: "HTM", isSVG: false, isPDF: false, isHTML: true, isGoogleDocsPointer: false),
         Case(kind: "gsheet", isSVG: false, isPDF: false, isHTML: false, isGoogleDocsPointer: true),
         Case(kind: "GDOC", isSVG: false, isPDF: false, isHTML: false, isGoogleDocsPointer: true),
@@ -58,7 +58,7 @@ struct FileItemKindFlagsTests {
     @Test("changing keeps every field it is not given")
     func changingKeepsTheRest() {
         let original = FileItem(
-            name: "a.jpg",
+            name: TestFile.aPhoto,
             path: TestFolder.docs,
             dateModified: MockDate.date,
             size: 3,
@@ -67,11 +67,11 @@ struct FileItemKindFlagsTests {
         )
         let later = MockDate.date.addingTimeInterval(60)
 
-        let changed = original.changing(path: TestFolder.photos, size: 9)
+        let changed = original.changing(path: SampleName.photos, size: 9)
 
         #expect(changed == FileItem(
-            name: "a.jpg",
-            path: TestFolder.photos,
+            name: TestFile.aPhoto,
+            path: SampleName.photos,
             dateModified: MockDate.date,
             size: 9,
             kind: TestKind.photo,

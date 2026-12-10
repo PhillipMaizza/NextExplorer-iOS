@@ -22,26 +22,35 @@
     }
 
     struct ArchiveBrowserView: View {
-        let item: FileItem
-        let serverURL: URL
         let onDismiss: () -> Void
 
         @State private var store: StoreOf<ArchiveBrowserFeature>
         @State private var toastMessage: DSToastMessage?
-        @Dependency(\.filesClient) private var filesClient
-        @Dependency(\.archiveReader) private var archiveReader
+
+        private var item: FileItem {
+            store.archive
+        }
+
+        private var serverURL: URL {
+            store.serverURL
+        }
+
+        init(store: StoreOf<ArchiveBrowserFeature>, onDismiss: @escaping () -> Void) {
+            self.onDismiss = onDismiss
+            _store = State(initialValue: store)
+        }
 
         init(item: FileItem, serverURL: URL, localFileURL: URL? = nil, onDismiss: @escaping () -> Void) {
-            self.item = item
-            self.serverURL = serverURL
-            self.onDismiss = onDismiss
-            _store = State(initialValue: Store(
-                initialState: ArchiveBrowserFeature.State(
-                    archive: item,
-                    serverURL: serverURL,
-                    localFileURL: localFileURL
-                )
-            ) { ArchiveBrowserFeature() })
+            self.init(
+                store: Store(
+                    initialState: ArchiveBrowserFeature.State(
+                        archive: item,
+                        serverURL: serverURL,
+                        localFileURL: localFileURL
+                    )
+                ) { ArchiveBrowserFeature() },
+                onDismiss: onDismiss
+            )
         }
 
         private var openedPreview: Binding<ArchiveEntryPreview?> {
@@ -134,8 +143,13 @@
                 DSSpinner()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if store.entries.isEmpty {
-                EmptyStateView(icon: IconKit.folderFill, message: L10n.Archive.emptyFolder)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                EmptyGuide(title: L10n.Archive.emptyArchive) {
+                    EmptyGuideTile(icon: IconKit.archiveDocument)
+                } detail: {
+                    Button(L10n.Common.close) { onDismiss() }
+                        .buttonStyle(.regularDS(.secondary))
+                        .padding(.top, .space8)
+                }
             } else {
                 ScrollView {
                     FileGrid {
@@ -169,25 +183,17 @@
                 withIntermediateDirectories: true
             )
             try? FileManager.default.removeItem(at: destination)
-            switch store.source {
-            case .unresolved:
-                return nil
-            case .server:
-                guard let downloaded = try? await filesClient.downloadArchiveEntry(serverURL, item, entryPath),
-                      (try? FileManager.default.moveItem(at: downloaded, to: destination)) != nil else { return nil }
-                return destination
-            case let .local(url):
-                return await (try? archiveReader.extract(url, item.kind, entryPath, destination)) != nil
-                    ? destination
-                    : nil
-            }
+            let source = store.source
+            return await (try? source.write(entryPath, of: item, serverURL: serverURL, to: destination)) != nil
+                ? destination
+                : nil
         }
     }
 
     #Preview("Loading") {
         ArchiveBrowserView(
             item: FileItem(name: "bundle.zip", path: "", dateModified: Date(), size: 0, kind: "zip"),
-            serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.url,
             onDismiss: {}
         )
     }

@@ -12,9 +12,7 @@ struct PreviewErrorView: View {
     let message: String
     var onRetry: (() -> Void)?
 
-    #if os(macOS)
-        @Environment(\.macPeekFallback) private var peekFallback
-    #endif
+    @Environment(\.previewFallback) private var peekFallback
 
     var body: some View {
         #if os(macOS)
@@ -29,24 +27,26 @@ struct PreviewErrorView: View {
                 notice
             }
         #elseif os(iOS)
-            notice
+            if let peekFallback {
+                PreviewFailureView(
+                    item: peekFallback.item,
+                    serverURL: peekFallback.serverURL,
+                    message: message,
+                    onRetry: onRetry
+                )
+            } else {
+                notice
+            }
         #endif
     }
 
     private var notice: some View {
-        VStack(spacing: Constants.spacing) {
-            IconKit.warning
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(Color.negative)
-                .frame(width: .iconMedium, height: .iconMedium)
-            Text(message)
-                .type(.body1(.regular), style: .secondary)
-                .multilineTextAlignment(.center)
-            if let onRetry {
-                RetryLinkButton(action: onRetry)
-            }
-        }
+        DSNote(
+            message,
+            kind: .error,
+            actionTitle: onRetry == nil ? nil : L10n.Common.retry,
+            action: { onRetry?() }
+        )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.horizontal, .space16)
     }

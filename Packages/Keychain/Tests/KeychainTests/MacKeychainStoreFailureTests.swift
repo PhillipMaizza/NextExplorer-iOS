@@ -128,6 +128,6 @@ struct MacKeychainStoreFailureTests {
 
 private enum Constants {
     static let locked = KeychainError.unexpectedStatus(errSecInteractionNotAllowed)
-    static let firstKey = "first"
-    static let secondKey = "second"
+    static let firstKey = TestValue.first
+    static let secondKey = TestValue.second
 }

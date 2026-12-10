@@ -3,7 +3,6 @@ import Foundation
 import Testing
 import TestUtils
 
-/// The disk hygiene every cache store shares: a protected folder evicted oldest first.
 @Suite("Protected cache directory")
 struct ProtectedCacheDirectoryTests {
     private enum Constants {
@@ -69,7 +68,7 @@ struct ProtectedCacheDirectoryTests {
         ))
         try write("new", in: directory, age: 20)
         try write("old", in: directory, age: 10)
-        try write("other", in: directory, age: 0, extension: Constants.otherExtension)
+        try write(TestValue.other, in: directory, age: 0, extension: Constants.otherExtension)
 
         #expect(names(in: directory) == ["old", "new"])
         #expect(directory.totalSizeBytes(withPrefix: "") == 200)
@@ -196,7 +195,7 @@ struct ProtectedCacheDirectoryTests {
             fileExtension: Constants.fileExtension
         ))
         try write("a", in: directory, age: 0)
-        try write("other", in: directory, age: 0, extension: Constants.otherExtension)
+        try write(TestValue.other, in: directory, age: 0, extension: Constants.otherExtension)
 
         directory.removeAll()
 

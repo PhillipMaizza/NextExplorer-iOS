@@ -25,8 +25,64 @@ struct FileUndoTests {
         static let access = "access"
     }
 
-    private func folder(_ name: String, in path: String) -> FileItem {
-        FileItem(name: name, path: path, dateModified: MockDate.date, size: 0, kind: FileItem.directoryKind)
+    private func folder(
+        _ name: String,
+        in path: String,
+        modified: Date = MockDate.date,
+        readOnly: String? = nil
+    ) -> FileItem {
+        FileItem(
+            name: name,
+            path: path,
+            dateModified: modified,
+            size: 0,
+            kind: FileItem.directoryKind,
+            readOnly: readOnly
+        )
+    }
+
+    private func file(_ name: String, in path: String, size: Int64, kind: String) -> FileItem {
+        FileItem(name: name, path: path, dateModified: now, size: size, kind: kind)
+    }
+
+    private func installDuplicateFakes(
+        _ deps: inout DependencyValues,
+        gate: AsyncGate,
+        deleted: LockIsolated<[FileItem]>
+    ) {
+        deps.filesClient.transferItems = { _, _, destination, _, _ in
+            try await gate.wait()
+            return TransferResult(destination: destination, items: [.init(from: "Docs/Misc", to: "Docs/Misc (2)")])
+        }
+        deps.filesClient.deleteItems = { _, items, _, _ in
+            deleted.setValue(items)
+            return DeleteOutcome()
+        }
+    }
+
+    private func installMoveFakes(
+        _ deps: inout DependencyValues,
+        gate: AsyncGate,
+        moves: LockIsolated<[[String]]>,
+        destinations: LockIsolated<[String]>
+    ) {
+        let access = access
+        deps.filesClient.browse = { _, path in BrowseResult(items: [], access: access, path: path) }
+        deps.filesClient.transferItems = { _, items, destination, _, _ in
+            try await gate.wait()
+            moves.withValue { $0.append(items.map(\.id)) }
+            destinations.withValue { $0.append(destination) }
+            return TransferResult(destination: destination, items: items.map {
+                .init(from: $0.id, to: "\(destination)/\($0.name)")
+            })
+        }
+    }
+
+    private func sendUndo(_ store: TestStoreOf<BrowseFeature>) async {
+        await store.send(.undoTapped) {
+            $0.$undoStack.withLock { $0 = [] }
+            $0.isPerformingFileAction = true
+        }
     }
 
     private func state(_ path: String, items: [FileItem]) -> BrowseFeature.State {
@@ -53,36 +109,14 @@ struct FileUndoTests {
     /// until the test has asserted the send that started them.
     @Test(arguments: [nil, AccessRuleSource.access])
     func aDuplicateShowsInTheListingAtOnceAndUndoDeletesIt(sourceRule: String?) async {
-        let misc = FileItem(
-            name: "Misc",
-            path: TestFolder.docs,
-            dateModified: MockDate.date,
-            size: 0,
-            kind: FileItem.directoryKind,
-            readOnly: sourceRule
-        )
+        let misc = folder("Misc", in: TestFolder.docs, readOnly: sourceRule)
         var initial = state(TestFolder.docs, items: [misc])
         initial.selectedItemIDs = [misc.id]
-        let copy = FileItem(
-            name: "Misc (2)",
-            path: TestFolder.docs,
-            dateModified: now,
-            size: 0,
-            kind: FileItem.directoryKind
-        )
+        let copy = folder("Misc (2)", in: TestFolder.docs, modified: now)
         let deleted = LockIsolated<[FileItem]>([])
         let gate = AsyncGate()
 
-        let store = store(initial) {
-            $0.filesClient.transferItems = { _, _, destination, _, _ in
-                try await gate.wait()
-                return TransferResult(destination: destination, items: [.init(from: "Docs/Misc", to: "Docs/Misc (2)")])
-            }
-            $0.filesClient.deleteItems = { _, items, _, _ in
-                deleted.setValue(items)
-                return DeleteOutcome()
-            }
-        }
+        let store = store(initial) { installDuplicateFakes(&$0, gate: gate, deleted: deleted) }
 
         await store.send(.duplicateSelectionTapped) {
             $0.isPerformingFileAction = true
@@ -107,10 +141,7 @@ struct FileUndoTests {
         }
         await store.receive(.delegate(.directoryContentsChanged))
 
-        await store.send(.undoTapped) {
-            $0.$undoStack.withLock { $0 = [] }
-            $0.isPerformingFileAction = true
-        }
+        await sendUndo(store)
         await store.receive(\.undoResponse.success) { $0.isPerformingFileAction = false }
         await store.receive(.delegate(.directoryContentsChanged))
         await store.finish()
@@ -118,41 +149,15 @@ struct FileUndoTests {
         #expect(deleted.value.map(\.id) == ["Docs/Misc (2)"])
     }
 
-    @Test
-    func undoingAMoveMovesTheItemsBackToWhereTheyCameFrom() async {
-        let report = FileItem(
-            name: TestFile.report,
-            path: TestFolder.docs,
-            dateModified: now,
-            size: 10,
-            kind: TestKind.pdf
-        )
-        let archive = folder(TestFolder.archive, in: TestFolder.docs)
-        let movedReport = FileItem(
-            name: TestFile.report,
-            path: "Docs/Archive",
-            dateModified: now,
-            size: 10,
-            kind: TestKind.pdf
-        )
-        let moves = LockIsolated<[[String]]>([])
-        let destinations = LockIsolated<[String]>([])
-        let gate = AsyncGate()
-        let access = access
-
-        let store = store(state(TestFolder.docs, items: [report, archive])) {
-            $0.filesClient.browse = { _, path in BrowseResult(items: [], access: access, path: path) }
-            $0.filesClient.transferItems = { _, items, destination, _, _ in
-                try await gate.wait()
-                moves.withValue { $0.append(items.map(\.id)) }
-                destinations.withValue { $0.append(destination) }
-                return TransferResult(destination: destination, items: items.map {
-                    .init(from: $0.id, to: "\(destination)/\($0.name)")
-                })
-            }
-        }
+    private func dropReport(
+        _ report: FileItem,
+        on archive: FileItem,
+        store: TestStoreOf<BrowseFeature>,
+        gate: AsyncGate,
+        recording movedEntry: FileUndoEntry
+    ) async {
         let retry = BrowseFeature.TransferRetry(
-            items: [report], destination: "Docs/Archive", operation: .move, shouldClearClipboard: false
+            items: [report], destination: TestPath.docsArchive, operation: .move, shouldClearClipboard: false
         )
 
         await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive)) {
@@ -170,52 +175,46 @@ struct FileUndoTests {
             $0.pendingTransferRetry = nil
             $0.transferSuccessMessage = L10n.Browse.transferMoved(1)
             $0.items = IdentifiedArray(uniqueElements: [archive])
-            $0.$undoStack.withLock {
-                $0 = [FileUndoEntry(.moved([FileUndoEntry.MovedItem(
-                    item: movedReport,
-                    originalParent: TestFolder.docs
-                )]))]
-            }
+            $0.$undoStack.withLock { $0 = [movedEntry] }
         }
         await store.receive(.delegate(.directoryContentsChanged))
+    }
 
-        await store.send(.undoTapped) {
-            $0.$undoStack.withLock { $0 = [] }
-            $0.isPerformingFileAction = true
+    @Test
+    func undoingAMoveMovesTheItemsBackToWhereTheyCameFrom() async {
+        let report = file(SampleName.reportPDF, in: TestFolder.docs, size: 10, kind: TestKind.pdf)
+        let archive = folder(TestFolder.archive, in: TestFolder.docs)
+        let movedReport = file(SampleName.reportPDF, in: TestPath.docsArchive, size: 10, kind: TestKind.pdf)
+        let movedEntry = FileUndoEntry(.moved([FileUndoEntry.MovedItem(
+            item: movedReport,
+            originalParent: TestFolder.docs
+        )]))
+        let moves = LockIsolated<[[String]]>([])
+        let destinations = LockIsolated<[String]>([])
+        let gate = AsyncGate()
+
+        let store = store(state(TestFolder.docs, items: [report, archive])) {
+            installMoveFakes(&$0, gate: gate, moves: moves, destinations: destinations)
         }
+        await dropReport(report, on: archive, store: store, gate: gate, recording: movedEntry)
+
+        await sendUndo(store)
         await store.receive(\.undoResponse.success) {
             $0.isPerformingFileAction = false
-            $0.$redoStack.withLock {
-                $0 = [FileUndoEntry(.moved([FileUndoEntry.MovedItem(
-                    item: movedReport,
-                    originalParent: TestFolder.docs
-                )]))]
-            }
+            $0.$redoStack.withLock { $0 = [movedEntry] }
         }
         await store.receive(.delegate(.directoryContentsChanged))
         await store.finish()
 
-        #expect(moves.value == [["Docs/report.pdf"], ["Docs/Archive/report.pdf"]])
-        #expect(destinations.value == ["Docs/Archive", TestFolder.docs])
+        #expect(moves.value == [[TestPath.docsReportPDF], ["Docs/Archive/report.pdf"]])
+        #expect(destinations.value == [TestPath.docsArchive, TestFolder.docs])
     }
 
     @Test
     func undoingARenameRestoresTheOldName() async {
-        let original = FileItem(
-            name: TestFile.vacationPhoto,
-            path: TestFolder.photos,
-            dateModified: now,
-            size: 0,
-            kind: TestKind.photo
-        )
-        let renamedItem = FileItem(
-            name: "beach.jpg",
-            path: TestFolder.photos,
-            dateModified: now,
-            size: 0,
-            kind: TestKind.photo
-        )
-        var initial = state(TestFolder.photos, items: [original])
+        let original = file(SampleName.vacationJPG, in: SampleName.photos, size: 0, kind: TestKind.photo)
+        let renamedItem = file(SampleName.beachJPG, in: SampleName.photos, size: 0, kind: TestKind.photo)
+        var initial = state(SampleName.photos, items: [original])
         initial.renameSheetItem = original
         let renames = LockIsolated<[String]>([])
         let gate = AsyncGate()
@@ -228,22 +227,19 @@ struct FileUndoTests {
             }
         }
 
-        await store.send(.renameConfirmed("beach.jpg")) { $0.isPerformingFileAction = true }
+        await store.send(.renameConfirmed(SampleName.beachJPG)) { $0.isPerformingFileAction = true }
         gate.open()
         await store.receive(\.renameResponse.success) {
             $0.isPerformingFileAction = false
             $0.renameSheetItem = nil
             $0.items = IdentifiedArray(uniqueElements: [renamedItem])
-            $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedItem, previousName: TestFile.vacationPhoto))] }
+            $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedItem, previousName: SampleName.vacationJPG))] }
         }
 
-        await store.send(.undoTapped) {
-            $0.$undoStack.withLock { $0 = [] }
-            $0.isPerformingFileAction = true
-        }
+        await sendUndo(store)
         await store.receive(\.undoResponse.success) {
             $0.isPerformingFileAction = false
-            $0.$redoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedItem, previousName: TestFile.vacationPhoto))] }
+            $0.$redoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedItem, previousName: SampleName.vacationJPG))] }
             $0.reveal = .select(original.id)
         }
         await store.receive(.delegate(.directoryContentsChanged))

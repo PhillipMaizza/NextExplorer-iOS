@@ -6,25 +6,7 @@ import DesignSystem
 import SwiftUI
 
 private enum Constants {
-    /// How long after a failed Test Connection (once the button has morphed into the red X
-    /// and the field has shaken) the error text waits before fading in.
-    static let errorRevealDelay: Duration = .seconds(0.4)
-    /// How long the email and password fields stay red bordered after a login failure.
     static let invalidFieldsDuration: Duration = .seconds(2)
-    /// Named coordinate space the submit button's rect is measured in, so the flood circle
-    /// positions against the same origin regardless of scroll offset.
-    static let rootSpace = LoginCoordinateSpace.root
-    /// How long the collapsed submit button's accent circle takes to flood the screen.
-    static let submitFloodDuration: Double = 0.34
-    /// Scale that circle reaches: a `.size48` button circle blown up past the far corner of
-    /// any phone from wherever the button sits.
-    static let submitFloodScale: CGFloat = 34
-}
-
-/// The named space the sign in flood is positioned in, shared so each page's submit button can
-/// report its rect in the space the overlay draws in.
-enum LoginCoordinateSpace {
-    static let root = "loginRoot"
 }
 
 public struct LoginFormView: View {
@@ -32,20 +14,12 @@ public struct LoginFormView: View {
     /// `false` while the launch splash still covers the screen: auto focusing the host field
     /// then would slide the keyboard up over the splash.
     private let shouldAutoFocus: Bool
-    /// Whether a successful sign in floods the screen with accent into the app. Off where the
-    /// form is a dialog (the Mac Add Account sheet), which simply closes instead.
-    private let shouldFloodIntoApp: Bool
-    private let hasStepsSidebar: Bool
-    private let onClose: (() -> Void)?
+    private let presentation: LoginPresentation
+    private let locked: LockedSignIn?
     /// Submit button's rect in this view's own space: the seed for the sign in circle that
     /// floods the screen with accent, scaling the button itself.
     @State private var submitButtonRect: CGRect = .zero
-    /// Scale of that flooding circle: 1 == exactly the collapsed button, grows to cover.
-    @State private var submitFloodScale: CGFloat = 1
-    /// SSO button's rect + its own flood circle scale, so an SSO sign in floods from the SSO
-    /// button the same way a password one floods from the submit button.
     @State private var ssoButtonRect: CGRect = .zero
-    @State private var ssoFloodScale: CGFloat = 1
     /// When Reduce Motion is on, the full screen accent flood (a large scaling animation) is
     /// suppressed; `AppView` already hands sign in an instant, motion free reveal instead.
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -57,82 +31,56 @@ public struct LoginFormView: View {
     @State private var displayedErrorMessage: String?
     /// Red borders the email/password fields for a couple seconds after a login failure; which
     /// field(s) light up follows `store.invalidFieldsScope`.
-    @State private var isIdentifierFieldInvalid = false
-    @State private var isPasswordFieldInvalid = false
+    @State private var invalidFields = InvalidFields.none
 
     public init(
         store: StoreOf<LoginFormFeature>,
         shouldAutoFocus: Bool = true,
-        shouldFloodIntoApp: Bool = true,
-        hasStepsSidebar: Bool = true,
-        onClose: (() -> Void)? = nil
+        presentation: LoginPresentation = .firstLaunch,
+        locked: LockedSignIn? = nil
     ) {
         self.store = store
         self.shouldAutoFocus = shouldAutoFocus
-        self.shouldFloodIntoApp = shouldFloodIntoApp
-        self.hasStepsSidebar = hasStepsSidebar
-        self.onClose = onClose
+        self.presentation = presentation
+        self.locked = locked
     }
 
     public var body: some View {
         ZStack {
-            #if os(macOS)
-                MacLoginLayout(store: store, hasStepsSidebar: hasStepsSidebar) { pages }
-            #else
-                LoginTouchLayout(store: store, onClose: onClose) { pages }
-            #endif
+            if let locked {
+                lockedPages(locked)
+            } else if presentation.dialogCancel(horizontalSizeClass) != nil {
+                pages.loginDialogSurface()
+            } else {
+                #if os(macOS)
+                    MacLoginLayout(store: store) { pages }
+                #else
+                    LoginTouchLayout(store: store, onClose: presentation.onClose) { pages }
+                #endif
+            }
         }
-        .coordinateSpace(.named(Constants.rootSpace))
+        .coordinateSpace(.named(locked == nil ? LoginCoordinateSpace.root : LoginCoordinateSpace.lockedForm))
         .overlay {
-            if shouldFloodIntoApp, !reduceMotion, store.submitPhase == .success, submitButtonRect != .zero {
-                Circle()
-                    .fill(Color.accent)
-                    .frame(width: submitButtonRect.height, height: submitButtonRect.height)
-                    .scaleEffect(submitFloodScale, anchor: .center)
-                    // No `.ignoresSafeArea()`: `submitButtonRect` is measured in this view's
-                    // safe area inset `loginRoot` space, so `.position` must resolve in that
-                    // same space. Adding `.ignoresSafeArea()` here shifted the circle up by
-                    // the top inset, so the flood started above the button. `.scaleEffect`
-                    // alone blows it well past every screen edge.
-                    .position(x: submitButtonRect.midX, y: submitButtonRect.midY)
-                    .allowsHitTesting(false)
-            }
-            if shouldFloodIntoApp, !reduceMotion, store.oidcPhase == .success, ssoButtonRect != .zero {
-                // The same flood, seeded from the SSO button so an SSO sign in grows into the
-                // app exactly like a password one, rather than snapping in.
-                Circle()
-                    .fill(Color.accent)
-                    .frame(width: ssoButtonRect.height, height: ssoButtonRect.height)
-                    .scaleEffect(ssoFloodScale, anchor: .center)
-                    .position(x: ssoButtonRect.midX, y: ssoButtonRect.midY)
-                    .allowsHitTesting(false)
+            if locked == nil, let floodSeed {
+                LoginFloodCircle(seed: floodSeed)
             }
         }
-        .onChange(of: store.submitPhase) { _, phase in
-            switch phase {
-            case .success:
-                submitFloodScale = 1
-                withAnimation(.timingCurve(0.9, 0.0, 1, 0.1, duration: Constants.submitFloodDuration)) {
-                    submitFloodScale = Constants.submitFloodScale
-                }
-            case .idle, .submitting, .failure:
-                submitFloodScale = 1
-            }
-        }
-        .onChange(of: store.oidcPhase) { _, phase in
-            switch phase {
-            case .success:
-                ssoFloodScale = 1
-                withAnimation(.timingCurve(0.9, 0.0, 1, 0.1, duration: Constants.submitFloodDuration)) {
-                    ssoFloodScale = Constants.submitFloodScale
-                }
-            case .idle, .authenticating:
-                ssoFloodScale = 1
-            }
-        }
+        .preference(key: LoginFloodSeedKey.self, value: locked == nil ? nil : floodSeed)
         .modifier(LoginHapticsModifier(errorMessage: store.errorMessage, connectionPhase: store.connectionPhase))
         .dsSheet(item: $store.scope(state: \.clientCertificate, action: \.clientCertificate)) { certificateStore in
             ClientCertificateSheet(store: certificateStore)
+                .resolvingScreen()
+        }
+        .dsSheet(isPresented: Binding(
+            get: { store.presented == .serverInfo },
+            set: {
+                if !$0, store.presented == .serverInfo {
+                    store.send(.presentedChanged(nil))
+                }
+            }
+        )) {
+            ServerInfoSheet(onClose: { store.send(.presentedChanged(nil)) })
+                .resolvingScreen()
         }
         .onChange(of: store.errorMessage) { _, newValue in
             guard newValue != nil else { return }
@@ -140,8 +88,10 @@ public struct LoginFormView: View {
                 if store.currentPage == .server {
                     shakeTrigger += 1
                 } else {
-                    identifierShakeTrigger += 1
-                    if store.invalidFieldsScope == .identifierAndPassword {
+                    if store.invalidFieldsScope != .password {
+                        identifierShakeTrigger += 1
+                    }
+                    if store.invalidFieldsScope != nil {
                         passwordShakeTrigger += 1
                     }
                 }
@@ -151,26 +101,86 @@ public struct LoginFormView: View {
             guard let message = store.errorMessage, !message.isEmpty else {
                 withAnimation(DSMotion.contentReveal) {
                     displayedErrorMessage = nil
-                    isIdentifierFieldInvalid = false
-                    isPasswordFieldInvalid = false
+                    invalidFields = .none
                 }
                 return
             }
-            try? await DSMotion.waitForStep(Constants.errorRevealDelay)
+            try? await DSMotion.waitForStep(LoginFormConstants.pageSettleDelay)
             guard !Task.isCancelled else { return }
             withAnimation(DSMotion.contentReveal) {
                 displayedErrorMessage = message
             }
 
             guard store.currentPage == .credentials else { return }
-            isIdentifierFieldInvalid = true
-            isPasswordFieldInvalid = store.invalidFieldsScope == .identifierAndPassword
+            invalidFields = InvalidFields(scope: store.invalidFieldsScope)
             try? await Task.sleep(for: Constants.invalidFieldsDuration)
             guard !Task.isCancelled else { return }
             withAnimation(DSMotion.contentReveal) {
-                isIdentifierFieldInvalid = false
-                isPasswordFieldInvalid = false
+                invalidFields = .none
             }
+        }
+    }
+
+    private enum InvalidFields {
+        case none
+        case identifier
+        case password
+        case identifierAndPassword
+
+        var isIdentifierInvalid: Bool {
+            self == .identifier || self == .identifierAndPassword
+        }
+
+        var isPasswordInvalid: Bool {
+            self == .password || self == .identifierAndPassword
+        }
+
+        init(scope: LoginFormFeature.InvalidFieldScope?) {
+            switch scope {
+            case .identifierAndPassword: self = .identifierAndPassword
+            case .password: self = .password
+            case nil: self = .identifier
+            }
+        }
+    }
+
+    private var floodSeed: CGRect? {
+        guard presentation.shouldFloodIntoApp, !reduceMotion else { return nil }
+        if store.submitPhase == .success, submitButtonRect != .zero {
+            return submitButtonRect
+        }
+        if store.oidcPhase == .success, ssoButtonRect != .zero {
+            return ssoButtonRect
+        }
+        return nil
+    }
+
+    @ViewBuilder
+    private func lockedPages(_ locked: LockedSignIn) -> some View {
+        switch store.currentPage {
+        case .server:
+            LockSignInConnecting(locked: locked, store: store, errorMessage: displayedErrorMessage)
+        case .credentials:
+            LoginCredentialsPage(
+                store: store,
+                horizontalSizeClass: horizontalSizeClass,
+                identifierShakeTrigger: identifierShakeTrigger,
+                passwordShakeTrigger: passwordShakeTrigger,
+                isIdentifierFieldInvalid: invalidFields.isIdentifierInvalid,
+                isPasswordFieldInvalid: invalidFields.isPasswordInvalid,
+                displayedErrorMessage: displayedErrorMessage,
+                submitButtonRect: $submitButtonRect,
+                ssoButtonRect: $ssoButtonRect,
+                locked: locked
+            )
+        case .secondFactor:
+            LoginSecondFactorPage(
+                store: store,
+                horizontalSizeClass: horizontalSizeClass,
+                displayedErrorMessage: displayedErrorMessage,
+                submitButtonRect: $submitButtonRect,
+                isEmbedded: true
+            )
         }
     }
 
@@ -182,39 +192,33 @@ public struct LoginFormView: View {
                     shouldAutoFocus: shouldAutoFocus,
                     horizontalSizeClass: horizontalSizeClass,
                     shakeTrigger: shakeTrigger,
-                    displayedErrorMessage: displayedErrorMessage
+                    displayedErrorMessage: displayedErrorMessage,
+                    presentation: presentation
                 )
-                .transition(.asymmetric(
-                    insertion: .move(edge: .leading).combined(with: .opacity),
-                    removal: .move(edge: .leading).combined(with: .opacity)
-                ))
+                .transition(.move(edge: .leading).combined(with: .opacity))
             } else if store.currentPage == .credentials {
                 LoginCredentialsPage(
                     store: store,
                     horizontalSizeClass: horizontalSizeClass,
                     identifierShakeTrigger: identifierShakeTrigger,
                     passwordShakeTrigger: passwordShakeTrigger,
-                    isIdentifierFieldInvalid: isIdentifierFieldInvalid,
-                    isPasswordFieldInvalid: isPasswordFieldInvalid,
+                    isIdentifierFieldInvalid: invalidFields.isIdentifierInvalid,
+                    isPasswordFieldInvalid: invalidFields.isPasswordInvalid,
                     displayedErrorMessage: displayedErrorMessage,
                     submitButtonRect: $submitButtonRect,
-                    ssoButtonRect: $ssoButtonRect
+                    ssoButtonRect: $ssoButtonRect,
+                    presentation: presentation
                 )
-                .transition(.asymmetric(
-                    insertion: .move(edge: .trailing).combined(with: .opacity),
-                    removal: .move(edge: .trailing).combined(with: .opacity)
-                ))
+                .transition(.move(edge: .trailing).combined(with: .opacity))
             } else {
                 LoginSecondFactorPage(
                     store: store,
                     horizontalSizeClass: horizontalSizeClass,
                     displayedErrorMessage: displayedErrorMessage,
-                    submitButtonRect: $submitButtonRect
+                    submitButtonRect: $submitButtonRect,
+                    presentation: presentation
                 )
-                .transition(.asymmetric(
-                    insertion: .move(edge: .trailing).combined(with: .opacity),
-                    removal: .move(edge: .trailing).combined(with: .opacity)
-                ))
+                .transition(.move(edge: .trailing).combined(with: .opacity))
             }
         }
         .animation(
@@ -240,7 +244,7 @@ public struct LoginFormView: View {
             initialState: LoginFormFeature.State(
                 currentPage: .credentials,
                 connectionPhase: .success,
-                host: "nextexplorer.example.com",
+                host: SampleServer.host,
                 authStatus: AuthStatus(localEnabled: true, oidcEnabled: false)
             )
         ) {
@@ -257,7 +261,7 @@ public struct LoginFormView: View {
             initialState: LoginFormFeature.State(
                 currentPage: .credentials,
                 connectionPhase: .success,
-                host: "nextexplorer.example.com",
+                host: SampleServer.host,
                 authStatus: AuthStatus(localEnabled: true, oidcEnabled: true)
             )
         ) {
@@ -302,7 +306,7 @@ public struct LoginFormView: View {
             initialState: LoginFormFeature.State(
                 currentPage: .credentials,
                 connectionPhase: .success,
-                host: "nextexplorer.example.com",
+                host: SampleServer.host,
                 authStatus: AuthStatus(localEnabled: true, oidcEnabled: true)
             )
         ) {
@@ -310,6 +314,38 @@ public struct LoginFormView: View {
         } withDependencies: {
             $0.authClient = .previewValue
         }
+    )
+    .environment(\.horizontalSizeClass, .regular)
+}
+
+#Preview("Add Account dialog · Server") {
+    LoginFormView(
+        store: Store(initialState: LoginFormFeature.State(host: SampleServer.otherHost)) {
+            LoginFormFeature()
+        } withDependencies: {
+            $0.authClient = .previewValue
+        },
+        shouldAutoFocus: false,
+        presentation: .addAccount(onClose: {})
+    )
+    .environment(\.horizontalSizeClass, .regular)
+}
+
+#Preview("Add Account dialog · Log In") {
+    LoginFormView(
+        store: Store(
+            initialState: LoginFormFeature.State(
+                currentPage: .credentials,
+                connectionPhase: .success,
+                host: SampleServer.otherHost,
+                authStatus: AuthStatus(localEnabled: true, oidcEnabled: true)
+            )
+        ) {
+            LoginFormFeature()
+        } withDependencies: {
+            $0.authClient = .previewValue
+        },
+        presentation: .addAccount(onClose: {})
     )
     .environment(\.horizontalSizeClass, .regular)
 }

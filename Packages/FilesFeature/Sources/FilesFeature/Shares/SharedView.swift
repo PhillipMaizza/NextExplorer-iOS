@@ -18,6 +18,7 @@ struct SharedView: View {
     var folders: StoreOf<BrowseTabFeature>?
     @State private var toastMessage: DSToastMessage?
     @State private var isSortSheetPresented = false
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     /// Drives both the segmented control and the paged `TabView`. A tap on the control and a
     /// swipe between pages land on the same reducer action; `withAnimation` gives the tap the
@@ -27,22 +28,10 @@ struct SharedView: View {
         Binding(
             get: { store.segment },
             set: { newValue in
-                #if os(iOS)
-                    withAnimation(DSMotion.disclosure) { _ = store.send(.segmentChanged(newValue)) }
-                #elseif os(macOS)
+                if isRegularLayout {
                     withTransaction(\.disablesAnimations, true) { _ = store.send(.segmentChanged(newValue)) }
-                #endif
-            }
-        )
-    }
-
-    /// The item sheet. Only the reducer closes it: a swipe down arrives here as `nil`.
-    private var detailBinding: Binding<SharedFeature.Detail?> {
-        Binding(
-            get: { store.detail },
-            set: { newValue in
-                if newValue == nil, store.detail != nil {
-                    store.send(.detailDismissed)
+                } else {
+                    withAnimation(DSMotion.disclosure) { _ = store.send(.segmentChanged(newValue)) }
                 }
             }
         )
@@ -50,55 +39,67 @@ struct SharedView: View {
 
     var body: some View {
         stack
+        #if os(iOS)
+            .modifier(SharedDetailPresentation(
+                store: store,
+                toast: $toastMessage,
+                isRootVisible: folders?.path.isEmpty ?? true
+            ))
+        #endif
             .tint(Color.accent)
+    }
+
+    private var paneHeader: some View {
+        PaneHeader(
+            title: L10n.Shared.navigationTitle,
+            inset: PaneInset.sectionHeader,
+            bottom: PaneInset.listGap
+        ) {
+            DSSegmentedControl(
+                L10n.Shared.navigationTitle,
+                options: SharedFeature.Segment.allCases,
+                selection: segment,
+                label: { $0.title }
+            )
+        }
     }
 
     @ViewBuilder
     private var stack: some View {
         if let folders {
-            SharedFolderStack(store: folders) { page }
+            SharedFolderStack(store: folders) { page.paneContentInset() }
         } else {
-            NavigationStack { page }
+            NavigationStack { page.paneContentInset() }
         }
     }
 
     private var page: some View {
         VStack(spacing: 0) {
-            // The Mac picks the segment in its pane header instead.
-            #if os(iOS)
-                DSSegmentedControl(
-                    options: SharedFeature.Segment.allCases,
-                    selection: segment,
-                    label: { $0.title }
-                )
-                .padding(.horizontal, Constants.segmentedControlHorizontalPadding)
-                .padding(.top, Constants.segmentedControlTopPadding)
-                .padding(.bottom, Constants.segmentedControlBottomPadding)
-            #endif
-
             #if os(macOS)
-                MacSharedContent(store: store, onToast: { toastMessage = $0 }) {
-                    MacPaneHeader(
-                        title: L10n.Shared.navigationTitle,
-                        inset: MacPaneInset.sectionHeader,
-                        bottom: MacPaneInset.listGap
-                    ) {
-                        MacSegmentedPicker(
-                            L10n.Shared.navigationTitle,
-                            options: SharedFeature.Segment.allCases,
-                            selection: segment,
-                            label: { $0.title }
-                        )
-                    }
-                }
+                MacSharedContent(store: store, onToast: { toastMessage = $0 }) { paneHeader }
             #else
-                TabView(selection: segment) {
-                    ForEach(SharedFeature.Segment.allCases, id: \.self) { pageSegment in
-                        SharedSegmentList(store: store, segment: pageSegment)
-                            .tag(pageSegment)
+                if isRegularLayout {
+                    paneHeader
+                    SharedFilterStrip(store: store, segment: store.segment)
+                    SharedPadTable(store: store, segment: store.segment)
+                        .id(store.segment)
+                } else {
+                    DSSegmentedControl(
+                        options: SharedFeature.Segment.allCases,
+                        selection: segment,
+                        label: { $0.title }
+                    )
+                    .padding(.horizontal, Constants.segmentedControlHorizontalPadding)
+                    .padding(.top, Constants.segmentedControlTopPadding)
+                    .padding(.bottom, Constants.segmentedControlBottomPadding)
+                    TabView(selection: segment) {
+                        ForEach(SharedFeature.Segment.allCases, id: \.self) { pageSegment in
+                            SharedSegmentList(store: store, segment: pageSegment)
+                                .tag(pageSegment)
+                        }
                     }
+                    .tabViewStyle(.page(indexDisplayMode: .never))
                 }
-                .tabViewStyle(.page(indexDisplayMode: .never))
             #endif
         }
         .backgroundGradient()
@@ -108,17 +109,32 @@ struct SharedView: View {
         .navigationBarTitleDisplayMode(.inline)
         #if os(iOS)
             .safeAreaInset(edge: .top, spacing: 0) {
-                PinnedTitleSearchHeader(
-                    title: L10n.Shared.navigationTitle,
-                    searchText: $store.searchQuery.sending(\.searchQueryChanged)
-                )
+                if !isRegularLayout {
+                    PinnedTitleSearchHeader(
+                        title: L10n.Shared.navigationTitle,
+                        searchText: $store.searchQuery.sending(\.searchQueryChanged)
+                    )
+                }
             }
-        #elseif os(macOS)
-            .focusedSceneValue(\.macSearchText, $store.searchQuery.sending(\.searchQueryChanged))
         #endif
+            .paneSearch(
+                store.isCurrentSegmentEmpty && store.searchQuery.isEmpty
+                    ? nil
+                    : $store.searchQuery.sending(\.searchQueryChanged),
+                prompt: L10n.Shared.searchPrompt,
+                inspector: InspectorToggle(isShown: store.isInspectorOpen, isOpen: store.isInspectorOpen) {
+                    store.send(.detailDismissed)
+                }
+            )
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if isRegularLayout, case let .cached(fetchedAt) = store.dataSources[store.segment] ?? .live {
+                    SavedCopyBanner(fetchedAt: fetchedAt) { store.send(.refreshRequested) }
+                        .transition(.opacity)
+                }
+            }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                if case let .cached(fetchedAt) = store.dataSources[store.segment] ?? .live {
-                    DSInfoCard(L10n.Browse.offlineBannerDetail(OfflineRelativeTime.string(from: fetchedAt)))
+                if !isRegularLayout, case let .cached(fetchedAt) = store.dataSources[store.segment] ?? .live {
+                    DSNote(L10n.Browse.offlineBannerDetail(OfflineRelativeTime.string(from: fetchedAt)), kind: .warning)
                         .padding(.horizontal, .space16)
                         .padding(.vertical, .space8)
                         .background(Color.backgroundPrimary, ignoresSafeAreaEdges: .bottom)
@@ -127,26 +143,23 @@ struct SharedView: View {
             }
             .animation(DSMotion.stateFade, value: store.dataSources[store.segment])
             .prefersToolbarItemsInVerticalBar()
-        // The Mac table sorts from its column headers instead.
         #if os(iOS)
             .toolbar {
-                ToolbarItem(placement: .sortControl) {
-                    SortToolbarButton(isDisabled: store.isCurrentSegmentEmpty) { isSortSheetPresented = true }
+                if !isRegularLayout {
+                    ToolbarItem(placement: .sortControl) {
+                        SortToolbarButton(isDisabled: store.isCurrentSegmentEmpty) { isSortSheetPresented = true }
+                    }
                 }
             }
+            .toolbarBackground(isRegularLayout ? .hidden : .automatic, for: .navigationBar)
         #elseif os(macOS)
             .focusedSceneValue(\.sharedSegment, segment)
         #endif
             .dsSheet(isPresented: $isSortSheetPresented) {
                 SortSheet(
                     options: SharedFeature.SortOption.allCases,
-                    directions: BrowseFeature.SortDirection.allCases,
                     sortOption: store.sortOption,
                     sortDirection: store.sortDirection,
-                    optionIcon: { $0.icon },
-                    optionTitle: { $0.title },
-                    directionIcon: { $0.icon },
-                    directionTitle: { $0.title },
                     onSelectOption: { store.send(.sortOptionChanged($0)) },
                     onSelectDirection: { store.send(.sortDirectionChanged($0)) },
                     onDismiss: { isSortSheetPresented = false }
@@ -154,11 +167,6 @@ struct SharedView: View {
             }
         #if os(macOS)
             .modifier(SharedActionPresentations(store: store, toast: $toastMessage))
-        #else
-            .sheet(item: detailBinding) { detail in
-                SharedDetailSheet(store: store, presented: detail)
-            }
-            .sharedActionToast(store: store, toast: $toastMessage, isActive: store.detail == nil)
         #endif
             .dsToast($toastMessage)
             .task { store.send(.onAppear) }
@@ -185,6 +193,9 @@ private struct SharedFolderStack<Root: View>: View {
         }
         .platformAccentTint()
         .instantPushOnMac(depth: store.path.count)
+        #if os(iOS)
+            .modifier(PadFolderInspector(screen: store.pushedFolder))
+        #endif
     }
 }
 

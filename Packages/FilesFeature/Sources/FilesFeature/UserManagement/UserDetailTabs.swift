@@ -99,7 +99,7 @@ struct ProfileTabView: View {
 
     private var dangerZone: some View {
         VStack(alignment: .leading, spacing: Metrics.cardSpacing) {
-            Text(L10n.UserDetail.dangerZoneTitle).type(.body2(.semibold), style: .error)
+            DSNote(L10n.UserDetail.dangerZoneTitle, kind: .error)
             Text(L10n.UserDetail.dangerZoneSubtitle)
                 .type(.body3(.regular), style: .secondary)
             DSButton(L10n.UserDetail.dangerZoneRemoveUser, icon: IconKit.delete, style: .failure) {

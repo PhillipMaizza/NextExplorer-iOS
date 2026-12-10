@@ -46,7 +46,7 @@ struct OfflineWalkTests: OfflineDownloadsTestSupport {
     @Test("Items a listing reports outside its folder are not kept with it")
     func itemsOutsideTheFolderAreIgnored() async throws {
         let result = try await walk { path in
-            path == "A" ? [file(TestFile.aText, path: "A"), file(TestFile.bText), folder("Elsewhere")] : []
+            path == "A" ? [file(TestFile.aText, path: "A"), file(TestFile.bText), folder(TestFolder.elsewhere)] : []
         }
 
         #expect(result.files.map(\.id) == ["A/\(TestFile.aText)"])

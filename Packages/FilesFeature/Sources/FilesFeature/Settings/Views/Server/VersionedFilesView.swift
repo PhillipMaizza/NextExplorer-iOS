@@ -38,11 +38,11 @@ struct VersionedFilesView: View {
     @ViewBuilder
     private var summary: some View {
         if let page = store.page {
-            DSInfoCard(L10n.VersionedFiles.summary(
+            DSNote(L10n.VersionedFiles.summary(
                 page.total,
                 page.totalVersions,
                 TrashSettingsView.bytes(page.totalBytes)
-            ))
+            ), kind: .warning)
         }
     }
 
@@ -98,7 +98,7 @@ struct VersionedFilesView: View {
     @ViewBuilder
     private var filesList: some View {
         if store.files.isEmpty, store.phase == .loaded {
-            DSInfoCard(L10n.VersionedFiles.none)
+            DSNote(L10n.VersionedFiles.none, kind: .warning)
         }
         ForEach(store.files) { file in
             fileCard(file)
@@ -117,7 +117,7 @@ struct VersionedFilesView: View {
                         Text(VersionedFileWords.zone(file.zone)).type(.body3(.regular), style: .secondary)
                         Text(VersionedFileWords.state(file.state)).type(
                             .body3(.semibold),
-                            style: stateStyle(file.state)
+                            style: file.state.textStyle
                         )
                         Text(L10n.VersionedFiles.rowSummary(file.versions, TrashSettingsView.bytes(file.bytes)))
                             .type(.body3(.regular), style: .tertiary)
@@ -148,7 +148,7 @@ struct VersionedFilesView: View {
     private func detail(_ file: VersionedFile) -> some View {
         Divider()
         if let message = store.detailErrors[file.id] {
-            Text(message).type(.body3(.regular), style: .error)
+            DSNote(message, kind: .error)
         } else if let detail = store.details[file.id] {
             let byID = Dictionary(detail.versions.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
             ChoiceRowList(
@@ -203,14 +203,6 @@ struct VersionedFilesView: View {
 
     // MARK: Words
 
-    private func stateStyle(_ state: VersionedFileState) -> Typography.TextStyle {
-        switch state {
-        case .live: .secondary
-        case .trashed: .secondary
-        case .orphaned: .error
-        }
-    }
-
     private func versionTitle(_ version: FileVersion) -> String {
         "\(version.modifiedAt.formatted(date: .abbreviated, time: .shortened)) · \(TrashSettingsView.bytes(Int(version.size)))"
     }
@@ -221,7 +213,7 @@ struct VersionedFilesView: View {
 }
 
 enum PreviewVersions {
-    static let zone = VersionedZone(id: "z1", name: "Photos")
+    static let zone = VersionedZone(id: "z1", name: SampleName.photos)
     static let files = [
         VersionedFile(
             id: "f1",
@@ -301,7 +293,7 @@ private func versionsPreview(
 }
 
 #Preview("Failed") {
-    versionsPreview(page: nil, phase: .failed("The server could not be reached."))
+    versionsPreview(page: nil, phase: .failed(ServerSettingsPreview.errorMessage))
 }
 
 extension View {
@@ -312,9 +304,7 @@ extension View {
                 title: Self.versionedFilesConfirmationTitle(store),
                 message: L10n.VersionedFiles.confirmMessage,
                 confirmTitle: L10n.VersionedFiles.confirmDelete,
-                dismissTitle: L10n.Common.cancel,
                 role: .destructive,
-                closeAccessibilityLabel: L10n.Common.close,
                 onConfirm: { store.send(.confirmationConfirmed) },
                 onDismiss: { store.send(.confirmationCancelled) }
             )

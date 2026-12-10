@@ -17,12 +17,17 @@ public struct ThumbnailSettingsFeature {
         /// first load succeeds (or stays nil if the session isn't actually an admin).
         public var loaded: ThumbnailSettings?
         public var draft = ThumbnailSettings()
-        public var phase: DataPhase = .idle
-        public var isSaving = false
+        var phase: SettingsFormPhase = .idle
         /// Save failures only; a load failure lives in `phase`.
         public var errorMessage: String?
-        /// Set when the load came back without a `thumbnails` object, i.e. not an admin.
-        public var isUnavailable = false
+        var isSaving: Bool {
+            phase.isSaving
+        }
+
+        /// True when the load came back without a `thumbnails` object, i.e. not an admin.
+        var isUnavailable: Bool {
+            phase.isUnavailable
+        }
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
@@ -63,16 +68,18 @@ public struct ThumbnailSettingsFeature {
         Reduce { state, action in
             switch action {
             case .onAppear:
-                state.phase = .loading
+                guard !state.isSaving else { return .none }
+                state.phase.beginReload()
                 state.errorMessage = nil
-                let serverURL = state.serverURL
-                let filesClient = filesClient
-                return .run { send in
-                    try await send(.settingsResponse(apiResult {
-                        try await filesClient.fetchSystemSettings(serverURL)
-                    }))
-                }
-                .cancellable(id: CancelID.load, cancelInFlight: true)
+                return .loadSettings(
+                    filesClient,
+                    serverURL: state.serverURL,
+                    cancelID: CancelID.load,
+                    response: { .settingsResponse($0) }
+                )
+
+            case .settingsResponse where state.isSaving:
+                return .none
 
             case let .settingsResponse(.success(settings)):
                 state.phase = .loaded
@@ -83,12 +90,16 @@ public struct ThumbnailSettingsFeature {
                         state.draft = thumbnails
                     }
                 } else {
-                    state.isUnavailable = true
+                    state.phase = .unavailable
                 }
                 return .none
 
             case let .settingsResponse(.failure(error)):
-                state.phase = .failed(error.userMessage)
+                if state.loaded == nil {
+                    state.phase.loadFailed(error.userMessage)
+                } else {
+                    state.errorMessage = error.userMessage
+                }
                 return .none
 
             case let .enabledChanged(value):
@@ -113,7 +124,7 @@ public struct ThumbnailSettingsFeature {
 
             case .saveTapped:
                 guard state.isSaveEnabled else { return .none }
-                state.isSaving = true
+                state.phase = .saving
                 state.errorMessage = nil
                 let serverURL = state.serverURL
                 let draft = state.draft
@@ -124,15 +135,16 @@ public struct ThumbnailSettingsFeature {
                     }))
                 }
                 .cancellable(id: CancelID.save, cancelInFlight: true)
+                .merge(with: .cancel(id: CancelID.load))
 
             case let .saveResponse(.success(thumbnails)):
-                state.isSaving = false
+                state.phase = .loaded
                 state.loaded = thumbnails
                 state.draft = thumbnails
                 return .send(.delegate(.saved))
 
             case let .saveResponse(.failure(error)):
-                state.isSaving = false
+                state.phase = .loaded
                 state.errorMessage = error.userMessage
                 return .none
 

@@ -53,17 +53,13 @@ struct Card<Content: View>: View {
 struct AccessModeBadge: View {
     let mode: ShareAccessMode
 
-    private var tint: Color {
-        mode == .readonly ? .attention : .positive
-    }
-
     var body: some View {
-        Text(mode == .readonly ? L10n.AccessMode.readonly : L10n.AccessMode.readwrite)
+        Text(mode.title)
             .type(.caption(.semibold))
-            .foregroundStyle(tint)
+            .foregroundStyle(mode.badgeTint)
             .padding(.horizontal, Metrics.badgeHorizontalPadding)
             .padding(.vertical, Metrics.badgeVerticalPadding)
-            .background(Capsule().fill(tint.opacity(.opacityWash)))
+            .background(Capsule().fill(mode.badgeTint.opacity(.opacityWash)))
     }
 }
 

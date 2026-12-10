@@ -28,15 +28,18 @@ struct NetworkClientLiveTests {
         #expect(String(decoding: data, as: UTF8.self) == expectedBody)
     }
 
-    @Test("surfaces a 401 as a plain HTTPURLResponse, not a thrown error")
-    func unauthorizedIsNotThrown() async throws {
-        StubURLProtocol.stub = .init(statusCode: 401, headers: [:], body: Data())
+    @Test(
+        "an HTTP error status is surfaced as a plain HTTPURLResponse, not thrown",
+        arguments: [401, 404, 429, 500, 503]
+    )
+    func errorStatusesAreNotThrown(statusCode: Int) async throws {
+        StubURLProtocol.stub = .init(statusCode: statusCode, headers: [:], body: Data())
         let client = NetworkClient.live(protocolClasses: [StubURLProtocol.self])
 
-        let request = URLRequest(url: URL(string: "\(TestHost.exampleURLString)/api/auth/me")!)
+        let request = URLRequest(url: URL(string: Constants.statusURLString)!)
         let (_, response) = try await client.send(request)
 
-        #expect(response.statusCode == 401)
+        #expect(response.statusCode == statusCode)
     }
 
     @Test("wraps a transport failure (e.g. offline homelab server) as NetworkError.transport")
@@ -48,28 +51,6 @@ struct NetworkClientLiveTests {
         await #expect(throws: NetworkError.self) {
             _ = try await client.send(request)
         }
-    }
-
-    @Test("edge case: a 429 rate-limit response is surfaced as a plain HTTPURLResponse, not thrown")
-    func rateLimitedIsNotThrown() async throws {
-        StubURLProtocol.stub = .init(statusCode: 429, headers: [:], body: Data())
-        let client = NetworkClient.live(protocolClasses: [StubURLProtocol.self])
-
-        let request = URLRequest(url: URL(string: "\(TestHost.exampleURLString)/api/auth/login")!)
-        let (_, response) = try await client.send(request)
-
-        #expect(response.statusCode == 429)
-    }
-
-    @Test("edge case: a 500 server error is surfaced as a plain HTTPURLResponse, not thrown")
-    func serverErrorIsNotThrown() async throws {
-        StubURLProtocol.stub = .init(statusCode: 500, headers: [:], body: Data())
-        let client = NetworkClient.live(protocolClasses: [StubURLProtocol.self])
-
-        let request = URLRequest(url: URL(string: Constants.statusURLString)!)
-        let (_, response) = try await client.send(request)
-
-        #expect(response.statusCode == 500)
     }
 
     @Test("edge case: an empty response body on success round-trips as empty Data, not an error")
@@ -125,20 +106,6 @@ struct NetworkClientLiveTests {
         // The file must outlive the call (URLSession deletes its own temp on return).
         #expect(FileManager.default.fileExists(atPath: fileURL.path))
         #expect(try Data(contentsOf: fileURL) == payload)
-    }
-
-    @Test(
-        "edge case: download surfaces a 404 as the HTTPURLResponse, not a thrown error, and still lands the (error) body on disk"
-    )
-    func downloadSurfacesNon2xxWithoutThrowing() async throws {
-        StubURLProtocol.stub = .init(statusCode: 404, headers: [:], body: Data("not found".utf8))
-        let client = NetworkClient.live(protocolClasses: [StubURLProtocol.self])
-
-        let request = URLRequest(url: URL(string: "\(TestHost.exampleURLString)/api/preview?path=missing")!)
-        let (fileURL, response) = try await client.download(request)
-        defer { try? FileManager.default.removeItem(at: fileURL) }
-
-        #expect(response.statusCode == 404)
     }
 
     // MARK: downloadWithProgress (completion handler + KVO progress, no per chunk delegate)

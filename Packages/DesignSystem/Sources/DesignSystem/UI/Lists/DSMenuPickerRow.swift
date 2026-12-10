@@ -1,10 +1,5 @@
 import SwiftUI
 
-private enum Metrics {
-    static let valueSpacing: CGFloat = .space4
-    static let chevronSize: CGFloat = .iconXSmall
-}
-
 /// A grouped list row with a menu picker: label on the leading side, current value on the
 /// trailing side. On iOS it is exactly a menu style `Picker`, which a `List` already lays out
 /// that way; a Mac grouped list is a plain stack, so the Mac draws the row itself, with the
@@ -43,13 +38,13 @@ public struct DSMenuPickerRow<Selection: Hashable, Options: View, RowLabel: View
                 HStack {
                     label
                     Spacer(minLength: .space16)
-                    HStack(spacing: Metrics.valueSpacing) {
+                    HStack(spacing: .space4) {
                         Text(value).type(.body2(.regular), style: .secondary)
                         IconKit.chevronUpDown
                             .resizable()
                             .scaledToFit()
                             .fontWeight(.semibold)
-                            .frame(width: Metrics.chevronSize, height: Metrics.chevronSize)
+                            .frame(width: .iconXSmall, height: .iconXSmall)
                             .foregroundStyle(Color.secondaryDS)
                     }
                 }

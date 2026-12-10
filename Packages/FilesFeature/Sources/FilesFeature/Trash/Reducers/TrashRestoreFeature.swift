@@ -126,8 +126,7 @@ public struct TrashRestoreFeature {
                 state.notice = TrashNotice.after(
                     state.notice,
                     text: Self.summary(of: result),
-                    isFailure: result.succeeded.isEmpty,
-                    isUndoable: !state.undoable.isEmpty
+                    kind: result.succeeded.isEmpty ? .failure : (state.undoable.isEmpty ? .success : .undoable)
                 )
                 return .send(.delegate(.finished))
 
@@ -149,18 +148,18 @@ public struct TrashRestoreFeature {
                 state.notice = TrashNotice.after(
                     state.notice,
                     text: moved > 0 ? L10n.Trash.movedToTrash(moved) : L10n.Trash.failureUnknown,
-                    isFailure: moved == 0
+                    kind: moved == 0 ? .failure : .success
                 )
                 return .send(.delegate(.finished))
 
             case let .undoResponse(.failure(error)):
-                state.notice = TrashNotice.after(state.notice, text: error.userMessage, isFailure: true)
+                state.notice = TrashNotice.after(state.notice, text: error.userMessage, kind: .failure)
                 return .send(.delegate(.finished))
 
             case let .response(.failure(error)):
                 state.phase = .idle
                 state.undoable = []
-                state.notice = TrashNotice.after(state.notice, text: error.userMessage, isFailure: true)
+                state.notice = TrashNotice.after(state.notice, text: error.userMessage, kind: .failure)
                 return .send(.delegate(.finished))
 
             case .delegate:
@@ -236,19 +235,16 @@ public struct TrashRestoreFeature {
 
 /// A result to show once as a toast: `sequence` makes a repeat of the same text show again.
 public struct TrashNotice: Equatable, Sendable {
+    public enum Kind: Equatable, Sendable {
+        case success, undoable, failure
+    }
+
     public let text: String
-    public let isFailure: Bool
-    /// A restore the toast offers to undo.
-    public var isUndoable = false
+    public let kind: Kind
     public let sequence: Int
 
-    static func after(
-        _ previous: TrashNotice?,
-        text: String,
-        isFailure: Bool,
-        isUndoable: Bool = false
-    ) -> TrashNotice {
-        TrashNotice(text: text, isFailure: isFailure, isUndoable: isUndoable, sequence: (previous?.sequence ?? 0) + 1)
+    static func after(_ previous: TrashNotice?, text: String, kind: Kind) -> TrashNotice {
+        TrashNotice(text: text, kind: kind, sequence: (previous?.sequence ?? 0) + 1)
     }
 }
 

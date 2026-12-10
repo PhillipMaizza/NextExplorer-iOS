@@ -105,10 +105,6 @@ private struct PreviewChrome: ViewModifier {
         #endif
     }
 
-    private var downloadIcon: Image {
-        IconKit.download
-    }
-
     /// A title menu glyph in the primary color, not the accent.
     private func menuIcon(_ image: Image) -> some View {
         image.foregroundStyle(Color.primaryDS)
@@ -144,40 +140,7 @@ private struct PreviewChrome: ViewModifier {
                     fileActions(includesShare: !hasBottomBar, includesDelete: !hasBottomBar)
                 }
                 .tint(Color.primaryDS)
-                .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button { onClose() } label: { IconKit.close.foregroundStyle(Color.primaryDS) }
-                            .accessibilityLabelWithTooltip(L10n.PreviewToolbar.close)
-                    }
-                    if let onEdit {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            Button { onEdit() } label: { IconKit.rename.foregroundStyle(Color.primaryDS) }
-                                .accessibilityLabelWithTooltip(L10n.Common.edit)
-                        }
-                    }
-                    if let playbackSpeed {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            PlaybackSpeedMenu(speed: playbackSpeed)
-                                .foregroundStyle(Color.primaryDS)
-                        }
-                    }
-                    if shareModel.isPreparing {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            DSSpinner()
-                                .accessibilityLabel(L10n.Common.loading)
-                        }
-                    }
-                    if hasBottomBar {
-                        ToolbarItemGroup(placement: .bottomBar) {
-                            SystemShareButton(source: shareSource)
-                            if let onDelete {
-                                Spacer()
-                                Button { onDelete() } label: { IconKit.delete.foregroundStyle(Color.negative) }
-                                    .accessibilityLabelWithTooltip(L10n.PreviewToolbar.delete)
-                            }
-                        }
-                    }
-                }
+                .toolbar { navigationToolbar }
                 .systemShareSheet(shareModel)
                 .onDisappear { shareModel.cancel() }
                 .onChange(of: shareSource.fileID) { shareModel.cancel() }
@@ -190,12 +153,59 @@ private struct PreviewChrome: ViewModifier {
         #endif
     }
 
+    #if os(iOS)
+        @ToolbarContentBuilder
+        private var navigationToolbar: some ToolbarContent {
+            ToolbarItem(placement: .topBarLeading) {
+                Button { onClose() } label: { IconKit.close.foregroundStyle(Color.primaryDS) }
+                    .accessibilityLabelWithTooltip(L10n.PreviewToolbar.close)
+            }
+            if let onEdit {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { onEdit() } label: { IconKit.rename.foregroundStyle(Color.primaryDS) }
+                        .accessibilityLabelWithTooltip(L10n.Common.edit)
+                }
+            }
+            if let playbackSpeed {
+                ToolbarItem(placement: .topBarTrailing) {
+                    PlaybackSpeedMenu(speed: playbackSpeed)
+                        .foregroundStyle(Color.primaryDS)
+                }
+            }
+            if shareModel.isPreparing {
+                ToolbarItem(placement: .topBarTrailing) {
+                    DSSpinner()
+                        .accessibilityLabel(L10n.Common.loading)
+                }
+            }
+            if hasBottomBar {
+                ToolbarItemGroup(placement: .bottomBar) {
+                    SystemShareButton(source: shareSource)
+                    if let onDelete {
+                        Spacer()
+                        Button { onDelete() } label: { IconKit.delete.foregroundStyle(Color.negative) }
+                            .accessibilityLabelWithTooltip(L10n.PreviewToolbar.delete)
+                    }
+                }
+            }
+        }
+    #endif
+
     private var hasMenuOnlyActions: Bool {
         [onInfo, onRename, onMove, onCopy, onDownload, onDelete].contains { $0 != nil } || offlineAction != nil
     }
 
     /// The file's actions, grouped: about the file, sending it, keeping it, removing it. The
     /// title menu on iOS, the More menu on the Mac.
+    private func offlineButton(_ action: PreviewOfflineAction) -> some View {
+        RemovableMenuButton(
+            title: OfflineBulkAction(isKept: action.isOn).title,
+            icon: IconKit.availableOffline,
+            isRemoval: action.isOn,
+            action: action.toggle
+        )
+    }
+
     @ViewBuilder
     private func fileActions(includesShare: Bool, includesShareLink: Bool = true, includesDelete: Bool) -> some View {
         Section {
@@ -218,19 +228,10 @@ private struct PreviewChrome: ViewModifier {
                 }
                 .disabled(shareModel.isPreparing)
             }
-            menuButton(downloadTitle, icon: downloadIcon, action: onDownload)
+            menuButton(downloadTitle, icon: IconKit.download, action: onDownload)
         }
         if let offlineAction {
-            Section {
-                RemovableMenuButton(
-                    title: offlineAction.isOn
-                        ? L10n.Browse.actionRemoveFromOffline
-                        : L10n.Browse.actionAvailableOffline,
-                    icon: IconKit.availableOffline,
-                    isRemoval: offlineAction.isOn,
-                    action: offlineAction.toggle
-                )
-            }
+            Section { offlineButton(offlineAction) }
         }
         if includesDelete, let onDelete {
             Section {
@@ -257,19 +258,19 @@ private struct PreviewChrome: ViewModifier {
                 if let playbackSpeed {
                     PlaybackSpeedMenu(speed: playbackSpeed) { speed in
                         if speed == .normal {
-                            MacIconGlyph(IconKit.speed)
+                            IconGlyph(IconKit.speed)
                         } else {
                             PlaybackSpeedGlyph(speed: speed)
                                 .foregroundStyle(Color.primaryDS)
                                 .padding(.horizontal, .space8)
-                                .macHeight(points: MacControlHeight.large.points)
-                                .background(Capsule().fill(Color.macButtonRaised).elevation(.level1))
+                                .regularHeight(points: ControlHeight.large.points)
+                                .background(Capsule().fill(Color.regularButtonRaised).elevation(.level1))
                         }
                     }
                     .fixedSize()
                 }
                 if let onEdit {
-                    MacIconButton(IconKit.rename, label: L10n.Common.edit, action: onEdit)
+                    DSIconButton(IconKit.rename, label: L10n.Common.edit, action: onEdit)
                 }
                 if hasSystemShare {
                     if file?.isUnsupportedForPreview != true, !hasOpenWithPage {
@@ -278,13 +279,13 @@ private struct PreviewChrome: ViewModifier {
                     SystemShareButton(source: shareSource)
                 }
                 if let onShareLink {
-                    MacIconButton(IconKit.link, label: L10n.PreviewToolbar.createShareLink, action: onShareLink)
+                    DSIconButton(IconKit.link, label: L10n.PreviewToolbar.createShareLink, action: onShareLink)
                 }
                 if hasMenuOnlyActions {
                     Menu {
                         fileActions(includesShare: false, includesShareLink: false, includesDelete: true)
                     } label: {
-                        MacIconGlyph(IconKit.ellipsis)
+                        IconGlyph(IconKit.ellipsis)
                     }
                     .menuStyle(.button)
                     .buttonStyle(.plain)

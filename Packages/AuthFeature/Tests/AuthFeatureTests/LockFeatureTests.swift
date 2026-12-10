@@ -3,6 +3,7 @@ import AuthClient
 import ComposableArchitecture
 import CoreModels
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -148,6 +149,72 @@ struct LockFeatureTests {
         await store.receive(\.delegate.signedIn)
     }
 
+    @Test("Sign in inside the lock screen hands the user up at once, so its flood runs into the app")
+    func inlineSignInHandsUpAtOnce() async {
+        var state = lockState(.local)
+        state.signIn = LoginFormFeature.State(host: TestHost.nextExplorer)
+        state.signInHost = .inline
+        let store = makeStore(state)
+
+        await store.send(.signIn(.presented(.delegate(.authenticated(user, serverURL)))))
+        await store.receive(\.delegate.signedIn)
+    }
+
+    @Test("Inline sign in starts on the locked server, and another account refused starts it over")
+    func inlineSignInRestartsAfterOtherAccount() async {
+        let store = makeStore(lockState(.local)) {
+            $0.authClient.fetchStatus = { _ in
+                try await suspendUntilCancelled()
+                return LoginFormTestSupport.passwordOnly
+            }
+        }
+        let url = serverURL
+        var login = LoginFormFeature.State(
+            scheme: .https,
+            host: TestHost.nextExplorer,
+            identifier: TestAccount.username
+        )
+        login.browserSession = .ephemeral
+
+        await store.send(.inlineSignInStarted) { [login] in
+            $0.signInHost = .inline
+            $0.signIn = login
+        }
+        await store.receive(\.signIn.presented.testConnectionButtonTapped) {
+            $0.signIn?.connectionPhase = .testing
+            $0.signIn?.diagnostics.record(
+                "connecting: \(LoginDiagnostics.describe(server: url))",
+                at: MockDate.date
+            )
+        }
+        await store.send(.otherAccountRefused) { [login] in
+            $0.signIn = login
+            $0.problem = .otherAccount
+        }
+        await store.receive(\.signIn.presented.testConnectionButtonTapped) {
+            $0.signIn?.connectionPhase = .testing
+            $0.signIn?.diagnostics.record(
+                "connecting: \(LoginDiagnostics.describe(server: url))",
+                at: MockDate.date
+            )
+        }
+        await store.send(.signIn(.dismiss)) { $0.signIn = nil }
+    }
+
+    @Test("Change beside the server asks to add an account, but not while signing out")
+    func changeServer() async {
+        let store = makeStore(lockState(.local))
+
+        await store.send(.changeServerTapped)
+        await store.receive(\.delegate.addAccountRequested, nil)
+        await store.send(.addAccountTapped(on: TestHost.serverURL))
+        await store.receive(\.delegate.addAccountRequested, TestHost.serverURL)
+        await store.send(.signOutButtonTapped) { $0.signOut = .confirming }
+        await store.send(.signOutConfirmed) { $0.signOut = .running }
+        await store.receive(\.delegate.signOutRequested)
+        await store.send(.changeServerTapped)
+    }
+
     @Test("Sign out asks first, then hands the request up, and a failure shows the problem")
     func signOut() async {
         let store = makeStore(lockState(.local))
@@ -163,11 +230,11 @@ struct LockFeatureTests {
         }
     }
 
-    @Test("Another account refused at the lock says so")
-    func otherAccount() async {
-        let store = makeStore(lockState(.oidc))
+    @Test("A switch the keychain refuses is reported on the lock")
+    func switchFailed() async {
+        let store = makeStore(lockState(.local))
 
-        await store.send(.otherAccountRefused) { $0.problem = .otherAccount }
+        await store.send(.switchFailed) { $0.problem = .switchFailed }
     }
 
     @Test("Picking another saved account on the lock asks to switch, picking the locked one does nothing")
@@ -175,23 +242,24 @@ struct LockFeatureTests {
         let state = lockState(.local)
         @Shared(.inMemory(AccountSummary.sharedKey)) var accounts: [AccountSummary] = []
         var other = state.account
-        other.id = "other"
+        other.id = TestValue.other
         other.isLocked = false
         $accounts.withLock { $0 = [state.account, other] }
         let store = makeStore(state)
 
-        #expect(store.state.switchableAccounts.map(\.id) == [state.account.id, "other"])
+        #expect(store.state.switchableAccounts.map(\.id) == [state.account.id, TestValue.other])
         await store.send(.accountTapped(state.account.id))
-        await store.send(.accountTapped("other"))
-        await store.receive(\.delegate, .switchAccount("other"))
+        await store.send(.accountTapped(TestValue.other))
+        await store.receive(\.delegate, .switchAccount(TestValue.other))
     }
 
-    @Test("A single saved account shows no account list on the lock")
+    @Test("A single saved account: no switcher on the phone lock, the sidebar still lists it")
     func singleAccountHidesList() {
         let state = lockState(.local)
         @Shared(.inMemory(AccountSummary.sharedKey)) var accounts: [AccountSummary] = []
         $accounts.withLock { $0 = [state.account] }
 
         #expect(state.switchableAccounts.isEmpty)
+        #expect(state.listedAccounts == [state.account])
     }
 }

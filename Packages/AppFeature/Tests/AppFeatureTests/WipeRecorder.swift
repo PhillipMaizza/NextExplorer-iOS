@@ -15,6 +15,7 @@ import TestUtils
 final class WipeRecorder: Sendable {
     enum Event: Equatable, Sendable {
         case sessionsCleared
+        case sessionsListed
         case directoryCacheCleared
         case jsonCacheCleared
         case previewCacheCleared
@@ -36,7 +37,6 @@ final class WipeRecorder: Sendable {
         case pendingRemoved(String)
     }
 
-    /// What dropping one account wipes while other accounts stay signed in.
     static func accountWipe(_ accountID: String) -> [Event] {
         [
             .thumbnailMemoryCleared,
@@ -48,7 +48,6 @@ final class WipeRecorder: Sendable {
         ]
     }
 
-    /// What signing the last account out also removes from the device.
     static let lastSignOutCredentialWipe: [Event] = prune(origins: [], accounts: [])
 
     /// What the full teardown to the login screen wipes, in order.

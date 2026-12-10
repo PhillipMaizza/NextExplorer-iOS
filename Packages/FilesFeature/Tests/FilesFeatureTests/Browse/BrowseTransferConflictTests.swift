@@ -7,17 +7,16 @@ import Localization
 import Testing
 import TestUtils
 
-/// Pasting into a folder that already holds an item with the same name. The transfer answer writes
-/// the shared clipboard and undo stack, so the fakes hold it until the test has asserted the send.
+/// The transfer answer writes the shared clipboard and undo stack, so the fakes hold it until the send is asserted.
 @Suite(.isolatedDependencies)
 @MainActor
 struct BrowseTransferConflictTests {
     private let incoming = BrowseFixtures.file(TestFile.aText, in: TestFolder.inbox)
-    private let existing = BrowseFixtures.file(TestFile.aText, in: TestFolder.documents)
+    private let existing = BrowseFixtures.file(TestFile.aText, in: SampleName.documents)
 
     private func conflictState(clipboard: [FileItem]? = nil) -> BrowseFeature.State {
         let state = BrowseFixtures.state(
-            TestFolder.documents,
+            SampleName.documents,
             title: TestFolder.docs,
             items: [existing],
             access: BrowseFixtures.writableAccess
@@ -29,7 +28,7 @@ struct BrowseTransferConflictTests {
     private var askRetry: BrowseFeature.TransferRetry {
         BrowseFeature.TransferRetry(
             items: [incoming],
-            destination: TestFolder.documents,
+            destination: SampleName.documents,
             operation: .copy,
             shouldClearClipboard: true
         )
@@ -72,7 +71,7 @@ struct BrowseTransferConflictTests {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
             $0.pendingTransferRetry = BrowseFeature.TransferRetry(
-                items: [incoming], destination: TestFolder.documents, operation: .copy, shouldClearClipboard: true,
+                items: [incoming], destination: SampleName.documents, operation: .copy, shouldClearClipboard: true,
                 resolution: .replace, itemsToReplace: [existing]
             )
         }
@@ -93,7 +92,7 @@ struct BrowseTransferConflictTests {
             }
             $0.filesClient.transferItems = { _, _, _, _, _ in
                 Issue.record("Transferred over an item that is still there")
-                return BrowseFixtures.transferResult([], to: TestFolder.documents)
+                return BrowseFixtures.transferResult([], to: SampleName.documents)
             }
         }
 
@@ -103,7 +102,7 @@ struct BrowseTransferConflictTests {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
             $0.pendingTransferRetry = BrowseFeature.TransferRetry(
-                items: [incoming], destination: TestFolder.documents, operation: .copy, shouldClearClipboard: true,
+                items: [incoming], destination: SampleName.documents, operation: .copy, shouldClearClipboard: true,
                 resolution: .replace, itemsToReplace: [existing]
             )
         }
@@ -124,7 +123,11 @@ struct BrowseTransferConflictTests {
             }
             $0.filesClient.transferItems = { _, items, destination, _, _ in
                 try await gate.wait()
-                return BrowseFixtures.transferResult(items, to: destination, renamedTo: [TestFile.aText: "a 2.txt"])
+                return BrowseFixtures.transferResult(
+                    items,
+                    to: destination,
+                    renamedTo: [TestFile.aText: TestFile.spacedText]
+                )
             }
         }
 
@@ -134,14 +137,14 @@ struct BrowseTransferConflictTests {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
             $0.pendingTransferRetry = BrowseFeature.TransferRetry(
-                items: [incoming], destination: TestFolder.documents, operation: .copy, shouldClearClipboard: true,
+                items: [incoming], destination: SampleName.documents, operation: .copy, shouldClearClipboard: true,
                 resolution: .keepBoth
             )
         }
         gate.open()
         await BrowseFixtures.receiveCopyIntoOpenFolder(
             store,
-            listed: [BrowseFixtures.file("a 2.txt", in: TestFolder.documents)],
+            listed: [BrowseFixtures.file(TestFile.spacedText, in: SampleName.documents)],
             message: L10n.Browse.transferCopied(1),
             clearsClipboard: true
         )
@@ -164,7 +167,11 @@ struct BrowseTransferConflictTests {
         let store = BrowseFixtures.store(conflictState(clipboard: [existing])) {
             $0.filesClient.transferItems = { _, items, destination, _, _ in
                 try await gate.wait()
-                return BrowseFixtures.transferResult(items, to: destination, renamedTo: [TestFile.aText: "a 2.txt"])
+                return BrowseFixtures.transferResult(
+                    items,
+                    to: destination,
+                    renamedTo: [TestFile.aText: TestFile.spacedText]
+                )
             }
         }
 
@@ -172,14 +179,14 @@ struct BrowseTransferConflictTests {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
             $0.pendingTransferRetry = BrowseFeature.TransferRetry(
-                items: [existing], destination: TestFolder.documents, operation: .copy, shouldClearClipboard: false,
+                items: [existing], destination: SampleName.documents, operation: .copy, shouldClearClipboard: false,
                 resolution: .keepBoth
             )
         }
         gate.open()
         await BrowseFixtures.receiveCopyIntoOpenFolder(
             store,
-            listed: [BrowseFixtures.file("a 2.txt", in: TestFolder.documents)],
+            listed: [BrowseFixtures.file(TestFile.spacedText, in: SampleName.documents)],
             message: L10n.Browse.transferCopied(1),
             clearsClipboard: false
         )

@@ -41,3 +41,27 @@ public struct CachedDirectory: Codable, Equatable, Sendable {
         self.schemaVersion = schemaVersion
     }
 }
+
+public extension CachedDirectory {
+    init(_ result: BrowseResult, etag: String?, fetchedAt: Date) {
+        self.init(
+            path: result.path,
+            items: result.items,
+            access: result.access,
+            fetchedAt: fetchedAt,
+            etag: etag,
+            shareInfo: result.shareInfo
+        )
+    }
+
+    func refreshed(at fetchedAt: Date) -> CachedDirectory {
+        CachedDirectory(
+            path: path,
+            items: items,
+            access: access,
+            fetchedAt: fetchedAt,
+            etag: etag,
+            shareInfo: shareInfo
+        )
+    }
+}

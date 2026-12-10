@@ -91,9 +91,7 @@ func securityResetAlert(store: StoreOf<UserManagementFeature>) -> DSAlertSheet {
         title: reset?.confirmTitle ?? "",
         message: reset.flatMap { $0.confirmMessage(for: store.detailUser?.displayLabel ?? "") },
         confirmTitle: reset?.actionTitle ?? "",
-        dismissTitle: L10n.Common.cancel,
         role: .destructive,
-        closeAccessibilityLabel: L10n.Common.close,
         onConfirm: { store.send(.securityResetConfirmed) },
         onDismiss: { store.send(.securityResetCancelled) }
     )

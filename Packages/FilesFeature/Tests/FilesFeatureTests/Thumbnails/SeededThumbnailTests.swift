@@ -43,8 +43,12 @@ struct SeededThumbnailTests {
     func aRecentFileShowsItsSeed() async throws {
         let lookups = LockIsolated(0)
         let image = try await SeededThumbnail.image(
-            from: store(answering: jpeg(), lookups: lookups), path: Constants.path, size: Constants.size,
-            modified: MockDate.date, maxPixel: Constants.maxPixel, priority: .userInitiated, now: MockDate.date
+            from: store(answering: jpeg(), lookups: lookups), file: .init(
+                path: Constants.path,
+                size: Constants.size,
+                modified: MockDate.date
+            ),
+            maxPixel: Constants.maxPixel, priority: .userInitiated, now: MockDate.date
         )
 
         #expect(image != nil)
@@ -55,8 +59,12 @@ struct SeededThumbnailTests {
     func aRecentFileWithoutASeedHasNone() async {
         let lookups = LockIsolated(0)
         let image = await SeededThumbnail.image(
-            from: store(answering: nil, lookups: lookups), path: Constants.path, size: Constants.size,
-            modified: MockDate.date, maxPixel: Constants.maxPixel, priority: .userInitiated, now: MockDate.date
+            from: store(answering: nil, lookups: lookups), file: .init(
+                path: Constants.path,
+                size: Constants.size,
+                modified: MockDate.date
+            ),
+            maxPixel: Constants.maxPixel, priority: .userInitiated, now: MockDate.date
         )
 
         #expect(image == nil)
@@ -67,8 +75,12 @@ struct SeededThumbnailTests {
     func anOldFileSkipsTheLookup() async throws {
         let lookups = LockIsolated(0)
         let image = try await SeededThumbnail.image(
-            from: store(answering: jpeg(), lookups: lookups), path: Constants.path, size: Constants.size,
-            modified: MockDate.date, maxPixel: Constants.maxPixel, priority: .userInitiated,
+            from: store(answering: jpeg(), lookups: lookups), file: .init(
+                path: Constants.path,
+                size: Constants.size,
+                modified: MockDate.date
+            ),
+            maxPixel: Constants.maxPixel, priority: .userInitiated,
             now: MockDate.date.addingTimeInterval(Constants.eightDays)
         )
 

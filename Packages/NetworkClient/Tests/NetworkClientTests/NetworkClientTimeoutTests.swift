@@ -7,19 +7,17 @@ import TestUtils
 struct NetworkClientTimeoutTests {
     private let url = URL(string: Constants.transferURLString) ?? URL(filePath: "/")
 
-    @Test
-    func aTimedOutMarkedMutationIsNotMappedToOffline() {
-        #expect(NetworkError.from(URLError(.timedOut), url: url, isMutation: true) == .timedOut)
-    }
-
-    @Test
-    func aTimedOutRequestThatIsNotAMutationStaysOffline() {
-        #expect(NetworkError.from(URLError(.timedOut), url: url) == .offline)
-    }
-
-    @Test
-    func otherConnectivityFailuresOnAMutationStayOffline() {
-        #expect(NetworkError.from(URLError(.notConnectedToInternet), url: url, isMutation: true) == .offline)
+    @Test(
+        "only a timeout on a marked mutation is a timeout, every other connectivity failure is offline",
+        arguments: [
+            (URLError.Code.timedOut, true, NetworkError.timedOut),
+            (.timedOut, false, .offline),
+            (.notConnectedToInternet, true, .offline),
+            (.notConnectedToInternet, false, .offline),
+        ]
+    )
+    func connectivityFailuresMapByMutation(code: URLError.Code, isMutation: Bool, error: NetworkError) {
+        #expect(NetworkError.from(URLError(code), url: url, isMutation: isMutation) == error)
     }
 
     @Test

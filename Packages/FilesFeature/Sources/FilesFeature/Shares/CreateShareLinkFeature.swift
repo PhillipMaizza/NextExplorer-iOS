@@ -14,15 +14,21 @@ public struct CreateShareLinkFeature {
     /// Days ahead the expiration date defaults to when the user first enables it.
     static let defaultExpiryDays: Double = 7
 
-    /// The sheet's progress: the form being filled in, the link being made, then the made link.
     public enum Step: Equatable, Sendable {
         case form
         case creating
         case created(CreatedShare)
     }
 
+    public enum CopiedField: Equatable, Sendable {
+        case shareLink
+        case directLink
+    }
+
+    static let copyFeedbackSeconds: Double = 2
+
     @ObservableState
-    public struct State: Equatable {
+    public struct State: Equatable, ShareRecipientsState {
         public var serverURL: URL
         public var itemName: String
         public var itemPath: String
@@ -47,6 +53,7 @@ public struct CreateShareLinkFeature {
         /// load, or the server refusing the link. Several sources, so it lives beside `step`.
         public var errorMessage: String?
         public var directLinkMode: DirectLinkMode = .auto
+        public var copied: CopiedField?
 
         /// Shareable users list, loaded the first time "Specific users" is chosen.
         public var shareableUsers: IdentifiedArrayOf<User> = []
@@ -75,7 +82,7 @@ public struct CreateShareLinkFeature {
             self.isWritable = isWritable
             self.shouldCheckWritability = shouldCheckWritability
             label = itemName
-            expiresAt = now.addingTimeInterval(defaultExpiryDays * 24 * 60 * 60)
+            expiresAt = now.addingTimeInterval(defaultExpiryDays * TimeInterval.day)
         }
 
         /// Full logical path of the shared item: parent path plus name, matching the
@@ -128,6 +135,8 @@ public struct CreateShareLinkFeature {
         case directLinkModeChanged(DirectLinkMode)
         case userToggled(User.ID)
         case shareableUsersResponse(Result<[User], FilesClientError>)
+        case copyTapped(CopiedField)
+        case copyFeedbackExpired
         case createTapped
         case createResponse(Result<CreatedShare, FilesClientError>)
     }
@@ -135,6 +144,9 @@ public struct CreateShareLinkFeature {
     @Dependency(\.filesClient) var filesClient
     @Dependency(\.date) var date
     @Dependency(\.calendar) var calendar
+    @Dependency(\.continuousClock) var clock
+
+    private enum CancelID { case copyFeedback }
 
     public init() {}
 
@@ -216,21 +228,12 @@ public struct CreateShareLinkFeature {
                     }))
                 }
 
-            case let .shareableUsersResponse(.success(users)):
-                state.usersPhase = .loaded
-                state.shareableUsers = IdentifiedArray(users, id: \.id, uniquingIDsWith: { first, _ in first })
-                return .none
-
-            case let .shareableUsersResponse(.failure(error)):
-                state.usersPhase = .failed(error.userMessage)
+            case let .shareableUsersResponse(result):
+                state.apply(shareableUsers: result)
                 return .none
 
             case let .userToggled(id):
-                if state.selectedUserIDs.contains(id) {
-                    state.selectedUserIDs.remove(id)
-                } else {
-                    state.selectedUserIDs.insert(id)
-                }
+                state.toggleUser(id)
                 return .none
 
             case let .passwordEnabledChanged(isEnabled):
@@ -259,6 +262,19 @@ public struct CreateShareLinkFeature {
                 state.directLinkMode = mode
                 return .none
 
+            case let .copyTapped(field):
+                state.copied = field
+                let clock = clock
+                return .run { send in
+                    try await clock.sleep(for: .seconds(Self.copyFeedbackSeconds))
+                    await send(.copyFeedbackExpired, animation: DSMotion.quickFade)
+                }
+                .cancellable(id: CancelID.copyFeedback, cancelInFlight: true)
+
+            case .copyFeedbackExpired:
+                state.copied = nil
+                return .none
+
             case .createTapped:
                 guard state.isCreateEnabled else { return .none }
                 // Turning protection on but leaving the field blank would otherwise send no
@@ -275,9 +291,9 @@ public struct CreateShareLinkFeature {
                 state.errorMessage = nil
                 let request = CreateShareLinkRequest(
                     sourcePath: state.sourcePath,
-                    label: state.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    label: state.label.trimmed.isEmpty
                         ? nil
-                        : state.label.trimmingCharacters(in: .whitespacesAndNewlines),
+                        : state.label.trimmed,
                     accessMode: state.accessMode,
                     target: state.target,
                     password: state.target == .anyone && state.isPasswordEnabled && !state.password.isEmpty

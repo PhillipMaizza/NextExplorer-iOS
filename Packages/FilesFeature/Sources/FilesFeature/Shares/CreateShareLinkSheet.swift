@@ -18,7 +18,6 @@ private enum Constants {
     static let fieldHorizontalPadding: CGFloat = .space12
     static let copyButtonWidth: CGFloat = .size48
     static let copyIconSize: CGFloat = .iconSmall
-    static let copyFeedbackSeconds: Double = 2
     static let maxHeightFraction: CGFloat = 0.9
     /// Password / expiration fields fade in and out under their toggle. Opacity only: a
     /// height interpolating transition (`.move`/`.scale`) makes the capped `DSDynamicHeightSheet`
@@ -39,16 +38,15 @@ struct CreateShareLinkSheet: View {
     /// (the caller dismisses the preview / switches to the Shared tab).
     var onViewShares: (() -> Void)?
     @Environment(\.dismiss) private var dismiss
-    @State private var copiedField: CopiedField?
-
-    private enum CopiedField: Equatable { case shareLink, directLink }
+    @Environment(\.isRegularLayout) private var isRegularLayout
+    private typealias CopiedField = CreateShareLinkFeature.CopiedField
 
     var body: some View {
-        #if os(macOS)
-            MacCreateShareLinkSheet(store: store, onViewShares: onViewShares)
-        #else
+        if isRegularLayout {
+            CreateShareLinkDialog(store: store, onViewShares: onViewShares)
+        } else {
             phoneBody
-        #endif
+        }
     }
 
     private var phoneBody: some View {
@@ -105,7 +103,7 @@ struct CreateShareLinkSheet: View {
     private var formContent: some View {
         VStack(alignment: .leading, spacing: Constants.contentSpacing) {
             if let errorMessage = store.errorMessage ?? store.usersPhase.errorMessage {
-                DSErrorCard(errorMessage)
+                DSNote(errorMessage, kind: .error)
             }
 
             sourceCard
@@ -261,7 +259,7 @@ struct CreateShareLinkSheet: View {
             summaryRow(
                 created.share.audienceIcon,
                 L10n.CreateShare.summarySharedWith,
-                created.share.sharingType == .anyone ? L10n.Shared.anyoneWithLink : recipientNames
+                created.share.sharingType.audienceTitle(people: recipientNames)
             )
             if created.share.hasPassword {
                 summaryRow(IconKit.lock, L10n.Common.password, L10n.CreateShare.summaryPasswordProtected)
@@ -312,31 +310,23 @@ struct CreateShareLinkSheet: View {
                 .background(RoundedRectangle(cornerRadius: .radiusControl).fill(Color.backgroundSecondary))
 
             Button(action: action) {
-                (copiedField == field ? IconKit.checkmark : IconKit.copy)
+                (store.copied == field ? IconKit.checkmark : IconKit.copy)
                     .resizable()
                     .scaledToFit()
                     .foregroundStyle(.white)
                     .frame(width: Constants.copyIconSize, height: Constants.copyIconSize)
                     .frame(width: Constants.copyButtonWidth, height: Constants.fieldHeight)
                     .background(RoundedRectangle(cornerRadius: .radiusControl)
-                        .fill(copiedField == field ? Color.positive : Color.accent))
+                        .fill(store.copied == field ? Color.positive : Color.accent))
             }
             .buttonStyle(DSPressableButtonStyle())
-            .accessibilityLabel(copiedField == field ? L10n.Common.copied : L10n.Common.copy)
+            .accessibilityLabel(store.copied == field ? L10n.Common.copied : L10n.Common.copy)
         }
     }
 
     private func copy(_ string: String, as field: CopiedField) {
         PlatformPasteboard.copy(string)
-        withAnimation(DSMotion.quickFade) { copiedField = field }
-        Task {
-            try? await Task.sleep(for: .seconds(Constants.copyFeedbackSeconds))
-            withAnimation(DSMotion.quickFade) {
-                if copiedField == field {
-                    copiedField = nil
-                }
-            }
-        }
+        store.send(.copyTapped(field), animation: DSMotion.quickFade)
     }
 
     private static let summaryDateFormatter: DateFormatter = {

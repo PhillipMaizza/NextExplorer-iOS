@@ -2,6 +2,7 @@
 common.cancel	Avbryt
 common.save	Lagre
 common.edit	Rediger
+common.create	Opprett
 common.retry	Prøv igjen
 common.delete	Slett
 common.remove	Fjern
@@ -72,14 +73,14 @@ browse.actionRename	Gi nytt navn
 browse.actionExtract	Pakk ut
 browse.actionExtractHere	Pakk ut her
 browse.actionVersions	Versjoner
-browse.actionShowAllVersions	Vis alle versjoner…
+browse.actionShowAllVersions	Vis alle versjoner
 browse.downloadAsTitle	Last ned %lld elementer som
 browse.downloadOneArchive	Ett arkiv
 browse.downloadSeparateFiles	Separate filer
 browse.downloadSeparateFilesHint	Hver mappe kommer som sin egen ZIP.
 browse.downloadSaveTo	Lagre i
 browse.downloadToFilesApp	Filer
-browse.downloadToShareSheet	Del…
+browse.downloadToShareSheet	Del
 browse.actionCompress	Komprimer
 browse.actionDownload	Last ned
 browse.actionAddToFavorites	Legg til i favoritter
@@ -118,8 +119,8 @@ browse.destinationPickerMoveTitle	Flytt til
 browse.destinationPickerConfirmMove	Flytt hit
 browse.destinationPickerCopyTitle	Kopier til
 browse.destinationPickerConfirmCopy	Kopier hit
-browse.actionMoveTo	Flytt til…
-browse.actionCopyTo	Kopier til…
+browse.actionMoveTo	Flytt til
+browse.actionCopyTo	Kopier til
 browse.destinationPickerNoFolders	Ingen mapper her
 browse.destinationPickerLoadFailed	Kunne ikke laste mappene.
 browse.destinationPickerMoveItems#one	Flytt %lld element
@@ -560,7 +561,7 @@ versionedFiles.newest	Siste: %@
 versionedFiles.versionPinned	Festet
 versionedFiles.versionUnavailable	Utilgjengelig
 versionedFiles.versionBy	Av %@
-versionedFiles.deleteSelectedNone	Merk versjoner som skal slettes
+versionedFiles.deleteSelectedNone	Slett valgte
 versionedFiles.deleteSelected	Slett valgte (%lld)
 versionedFiles.deleteAll	Slett alle versjoner
 versionedFiles.confirmAllTitle	Slette alle versjoner av «%@»?
@@ -633,6 +634,8 @@ settings.clearCacheMessage	Dette tømmer denne kontoens bufrede forhåndsvisning
 settings.signOutAlertTitle	Logge ut?
 settings.signOutMessage	Du må logge inn igjen for å få tilgang til filene dine. Bufrede forhåndsvisninger, miniatyrbilder og lagrede mappelister på denne enheten tømmes.
 settings.signOutButton	Logg ut
+settings.switchAccountButton	Bytt
+settings.signOutOfAccount	Logg ut %@
 settings.signingOut	Logger ut…
 settings.sectionAccounts	Kontoer
 settings.addAccount	Legg til konto
@@ -871,7 +874,7 @@ twoFactor.passwordNewCodesIntro	Skriv inn passordet ditt for å erstatte gjenopp
 twoFactor.passwordTurnOffIntro	Skriv inn passordet ditt for å slå av tofaktorautentisering.
 twoFactor.passwordField	Passord
 twoFactor.passwordConfirmButton	Bekreft
-twoFactor.manageButton	Administrer…
+twoFactor.manageButton	Administrer
 apiTokens.navigationTitle	API-tokens
 apiTokens.intro	API-tokens lar skript og andre verktøy bruke kontoen din uten passordet ditt. Et token gjør bare det tilgangen tillater, og du kan trekke det tilbake når som helst.
 apiTokens.emptyTitle	Ingen API-tokens
@@ -947,7 +950,6 @@ browse.searchTooShort	Skriv minst %lld tegn for å søke i undermapper.
 browse.searchStoppedEarly	Søket stoppet ved tidsgrensen. Dette er resultatene som er funnet så langt.
 browse.searchFirstOnly	De første %lld resultatene. Begrens søket for å se flere.
 browse.searchShowMore	Vis mer
-browse.searchMatchColumn	Treff
 browse.searchMatchedByName	Navn
 browse.searchMatchedByContent	Innhold
 browse.searchMatchedByBoth	Navn og innhold
@@ -1001,7 +1003,7 @@ offline.preferOfflineToggle	Spill av nedlastede kopier
 offline.preferOfflineSubtitle	Bruk en nedlastet video i stedet for strømming når den er tilgjengelig.
 offline.tunnelSpeedNote	Å nå serveren din via en ekstern tunnel kan gjøre nedlastinger tregere. For store filer bør du koble til samme nettverk og bruke serverens lokale adresse.
 menu.about	Om NextExplorer
-menu.rateApp	Vurder NextExplorer…
+menu.rateApp	Vurder NextExplorer
 menu.support	NextExplorer-støtte
 menu.redo	Gjør om
 menu.undo	Angre
@@ -1022,7 +1024,7 @@ browse.clipboardCutOne	%@ er klar til å flyttes
 browse.clipboardCutMany	%lld elementer er klare til å flyttes
 menu.enclosingFolder	Overordnet mappe
 common.more	Mer
-openWith.print	Skriv ut…
+openWith.print	Skriv ut
 select.slideTipTitle	Sveip for å velge
 select.slideTipMessage	Sveip en finger sidelengs over objekter for å velge flere samtidig.
 settings.rowAppearance	Utseende
@@ -1047,11 +1049,11 @@ downloadQueue.savedMany	%lld elementer lagret i Nedlastinger
 downloadQueue.bytesOf	%1$@ av %2$@
 downloadQueue.timeLeft	%@ igjen
 browse.sectionPersonal	Personlig
-macSettings.addAccount	Legg til konto…
+macSettings.addAccount	Legg til konto
 macSettings.accountSettings	Kontoinnstillinger
 macSettings.switchAccountHeader	Bytt konto
-macSettings.changePassword	Endre passord…
-macSettings.signOut	Logg ut…
+macSettings.changePassword	Endre passord
+macSettings.signOut	Logg ut
 macSettings.switchAccount	Bytt til denne kontoen
 macSettings.username	Brukernavn
 macSettings.email	E-post
@@ -1062,7 +1064,7 @@ macSettings.status	Status
 macSettings.statusSignedIn	Logget inn
 macSettings.cache	Hurtigbuffer
 macSettings.cachedFiles	Bufrede filer
-macSettings.support	Hjelp og støtte…
+macSettings.support	Hjelp og støtte
 macSettings.permission	Tillatelse
 macSettings.icon	Symbol
 menu.go	Gå
@@ -1077,33 +1079,33 @@ fileInfo.rowSoftware	Programvare
 fileInfo.sectionVersions	Versjoner
 fileInfo.versionsNone	Ingen tidligere versjoner
 fileInfo.versionsLoadFailed	Kunne ikke laste inn versjonene. Sjekk tilkoblingen og prøv igjen.
-fileInfo.versionRestore	Gjenopprett…
+fileInfo.versionRestore	Gjenopprett
 fileInfo.restoreTitle	Gjenopprette denne versjonen?
 fileInfo.restoreMessage	Filen går tilbake til slik den var %@. Det den inneholder nå, beholdes som en versjon.
 fileInfo.restoreConfirm	Gjenopprett
 fileInfo.sectionSharing	Deling
 fileInfo.notShared	Ingen delingslenker
-fileInfo.createLink	Opprett lenke
 fileInfo.newLink	Ny lenke
 fileInfo.versionCurrent	Gjeldende
 fileInfo.quickFavorite	Favoritt
 fileInfo.versionActions	Versjonshandlinger
-fileInfo.versionDownload	Last ned…
+fileInfo.versionDownload	Last ned
 fileInfo.versionSaveCopy	Lagre som kopi
-fileInfo.versionRename	Gi nytt navn…
+fileInfo.versionRename	Gi nytt navn
 fileInfo.renameTitle	Gi versjonen nytt navn
 fileInfo.renamePlaceholder	Versjonsnavn
 fileInfo.versionPin	Behold denne versjonen
 fileInfo.versionUnpin	Slutt å beholde denne versjonen
 fileInfo.versionKept	Beholdt
-fileInfo.versionDelete	Slett…
+fileInfo.versionDelete	Slett
+fileInfo.versionRestored	En tidligere versjon av %@ er gjenopprettet.
 fileInfo.deleteTitle	Slette denne versjonen?
-fileInfo.deleteAll	Slett alle versjoner…
+fileInfo.deleteAll	Slett alle versjoner
 fileInfo.deleteAllTitle	Slette alle versjoner?
 fileInfo.deleteMessage	Slettede versjoner er borte for godt. Selve filen forblir som den er.
-macSettings.choose	Velg…
+macSettings.choose	Velg
 menu.forward	Frem
-menu.goToFolder	Gå til mappe…
+menu.goToFolder	Gå til mappe
 menu.goToFolderTitle	Gå til mappen:
 menu.copyPath	Kopier sti
 menu.recentFolders	Nylige mapper
@@ -1249,7 +1251,6 @@ search.onDevice	På enheten
 search.remote	Eksternt
 search.inOtherFolders	I andre mapper
 search.volumes	Volumer
-search.noMatchesAnywhere	Ingen treff noe sted for «%@».
 search.nothingInThisFolder	Ingenting i denne mappen heter eller inneholder «%@».
 search.showAllEverywhere	Vis alle resultater overalt
 offline.tabEmpty	Ingenting er tilgjengelig uten nett ennå. Velg «Tilgjengelig frakoblet» på en fil eller mappe.
@@ -1311,7 +1312,7 @@ trash.deletedByShareLink	Delingslenke
 trash.deletedByUnknown	Ukjent
 trash.deletedBy	Slettet av %@
 trash.restore	Gjenopprett
-trash.restoreTo	Gjenopprett til…
+trash.restoreTo	Gjenopprett til
 trash.restoreToTitle	Gjenopprett til
 trash.restoreHere	Gjenopprett her
 trash.restoreFolder	Gjenopprett hele mappen
@@ -1429,6 +1430,7 @@ requireSignIn.toggle	Krev pålogging
 # Mac empty state guides.
 emptyGuide.goToBrowse	Gå til Utforsk
 emptyGuide.favoritesTitle	Mapper ett klikk unna
+emptyGuide.favoritesTitleTouch	Mapper ett trykk unna
 emptyGuide.favoritesBody	Høyreklikk på en mappe i Utforsk og velg «%1$@».\nDen vises her, og med «%2$@» gir du den eget navn, farge og symbol.
 emptyGuide.favoritesBodyTouch	Hold fingeren på en mappe i Utforsk og velg «%1$@».\nDen vises her, og med «%2$@» gir du den eget navn, farge og symbol.
 emptyGuide.sharedTitle	Del med en lenke
@@ -1468,7 +1470,12 @@ emptyGuide.serverProblemTitle	Serveren fikk et problem
 emptyGuide.serverProblemBody	Mappen kunne ikke åpnes akkurat nå. Serveren kan være opptatt eller starte på nytt, så det fungerer som regel å prøve igjen.
 emptyGuide.goBack	Gå tilbake
 emptyGuide.errorCode	Feil %lld
-browse.serverProblemFooter	Serveren fikk et problem.
+emptyGuide.searchNoMatchesTitle	Ingen treff for «%@»
+emptyGuide.searchNoMatchesTip	Sjekk stavemåten, eller søk i alle mapper.
+emptyGuide.searchNoMatchesAnywhereTip	Sjekk stavemåten, eller prøv en del av navnet.
+emptyGuide.searchFailedTitle	Søket ble ikke fullført
+emptyGuide.clearSearch	Tøm søk
+emptyGuide.searchFailedBanner	Søket på serveren ble ikke fullført.
 settings.sectionFolders	Mapper
 browse.actionOpenAtLaunch	Åpne ved oppstart
 browse.actionStopOpeningAtLaunch	Slutt å åpne ved oppstart
@@ -1478,7 +1485,8 @@ settings.rowOpensAtLaunch	Åpnes ved oppstart
 settings.launchFolderTopLevel	Øverste nivå
 settings.launchFolderClear	Tøm
 settings.launchFolderFooter	Hold fingeren på en mappe og velg Åpne ved oppstart, eller trykk på mappen over, for å endre det. Bare for %@ på denne serveren.
-settings.launchFolderFooterMac	Høyreklikk på en mappe og velg Åpne ved oppstart, eller klikk på Velg …, for å endre det.
+settings.launchFolderFooterMac	Høyreklikk på en mappe og velg Åpne ved oppstart, eller klikk på Velg, for å endre det.
+settings.launchFolderFooterTouch	Hold inne på en mappe og velg Åpne ved oppstart, eller trykk på Velg, for å endre det.
 settings.launchFolderAccount	For %@ på denne serveren
 media.playbackSpeed	Avspillingshastighet
 media.speedValue	%@×
@@ -1488,3 +1496,26 @@ officeEditor.saving	Lagrer…
 officeEditor.saved	Alle endringer er lagret
 officeEditor.viewOnly	Kun visning
 browse.actionPreview	Forhåndsvis
+browse.searchInspectorTitle	Ingen treff valgt
+browse.searchInspectorTip	Velg et treff for å se hvor det ligger og hvordan det samsvarte.
+fileInfo.rowMatched	Treff
+fileInfo.rowLine	Linje
+fileInfo.quickShowInFolder	Vis i mappe
+emptyGuide.listFailedTitle	Fikk ikke kontakt med serveren
+emptyGuide.listFailedChecks	Sjekk dette, og prøv igjen:
+emptyGuide.listFailedNetwork	Wi-Fi eller et annet nettverk er på
+emptyGuide.listFailedVPN	VPN er tilkoblet, hvis serveren trenger det
+emptyGuide.listFailedServer	Serveren kjører på %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Åpne Offline
+emptyGuide.listFailedOfflineTitle	Du er frakoblet
+emptyGuide.listFailedServerBody	Den kan være opptatt eller holde på å starte på nytt, så et nytt forsøk fungerer som regel.
+emptyGuide.listFailedNoAccessTitle	Du har ikke tilgang
+emptyGuide.listFailedNoAccessBody	Be serverens administrator om å gi kontoen din tilgang.
+emptyGuide.listFailedOtherTitle	Kunne ikke laste inn listen
+emptyGuide.listFailedOtherBody	Prøv igjen om litt. Hvis det fortsetter, hjelper detaljene nedenfor serverens administrator.
+macSettings.addAccountOnHeader	Legg til en konto på
+macSettings.anotherServer	En annen server
+macSettings.anotherServerDetail	Skriv inn en serveradresse
+login.errorAccountAlreadyAdded	Du er allerede logget på som %@. Bytt til den kontoen i stedet.
+common.saveFailed	Kunne ikke lagre. Prøv igjen.

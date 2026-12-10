@@ -12,13 +12,13 @@ extension BrowseFeature {
         state.infoMetadata = nil
         state.infoUsage = nil
         state.infoPhase = .idle
-        state.isInfoShowingSelection = false
+        state.infoSource = .browse
         return .cancel(id: state.cancelID(.info))
     }
 
     func showSelectionInfo(_ state: inout State) -> Effect<Action> {
         let effect = closeInfo(&state)
-        state.isInfoShowingSelection = true
+        state.infoSource = .selection
         return effect
     }
 
@@ -37,7 +37,7 @@ extension BrowseFeature {
     }
 
     func loadInfo(_ state: inout State, item: FileItem, settle: Duration? = nil) -> Effect<Action> {
-        state.isInfoShowingSelection = false
+        state.infoSource = state.previewItem != nil ? .preview : .browse
         state.infoItem = item
         state.infoMetadata = nil
         state.infoUsage = nil
@@ -201,6 +201,10 @@ extension BrowseFeature.State {
     func galleryItems(startingAt item: FileItem) -> [FileItem] {
         guard phase != .idle, !isPreviewOutsideListing else { return [item] }
         return Array(displayedItems.filter { !$0.isDirectory && !$0.isGoogleDocsPointer })
+    }
+
+    var archivePeekID: String? {
+        isArchivePeek ? previewItem?.id : nil
     }
 
     var isArchivePeek: Bool {

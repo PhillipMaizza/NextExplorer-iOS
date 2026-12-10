@@ -233,8 +233,8 @@ struct GridCellView: View {
 
 #Preview("Folders") {
     HStack(alignment: .top, spacing: .space12) {
-        GridCellView(name: "Photos", isDirectory: true, size: 2_400_000_000)
-        GridCellView(name: "Documents", isDirectory: true, isFavorite: true, isAvailableOffline: true)
+        GridCellView(name: SampleName.photos, isDirectory: true, size: 2_400_000_000)
+        GridCellView(name: SampleName.documents, isDirectory: true, isFavorite: true, isAvailableOffline: true)
     }
     .frame(width: Constants.previewFolderWidth * 2 + .space12)
     .padding(.space16)
@@ -243,7 +243,7 @@ struct GridCellView: View {
 
 #Preview("Folder in a well") {
     GridCellView(
-        item: FileItem(name: "Invoices", path: "", dateModified: .distantPast, size: 0, kind: "directory"),
+        item: FileItem(name: "Invoices", path: "", dateModified: .distantPast, size: 0, kind: FileItem.directoryKind),
         isFolderWell: true
     )
     .frame(width: Constants.previewFolderWidth)
@@ -253,8 +253,8 @@ struct GridCellView: View {
 
 #Preview("Files") {
     HStack(alignment: .top, spacing: .space12) {
-        GridCellView(name: "vacation.jpg", isDirectory: false, kind: "jpg", size: 2_400_000)
-        GridCellView(name: "report.pdf", isDirectory: false, isFavorite: true, kind: "pdf", size: 180_000)
+        GridCellView(name: SampleName.vacationJPG, isDirectory: false, kind: "jpg", size: 2_400_000)
+        GridCellView(name: SampleName.reportPDF, isDirectory: false, isFavorite: true, kind: "pdf", size: 180_000)
         GridCellView(name: "A very long file name that should wrap.zip", isDirectory: false, kind: "zip")
     }
     .frame(width: Constants.previewWidth * 3 + .space12 * 2)
@@ -278,14 +278,14 @@ struct GridCellView: View {
     // on a neutral well: it documents the code path rather than showing a picture.
     GridCellView(
         item: FileItem(
-            name: "vacation.jpg",
+            name: SampleName.vacationJPG,
             path: "",
             dateModified: Date(),
             size: 2_400_000,
             kind: "jpg",
             supportsThumbnail: true
         ),
-        serverURL: URL(string: "https://nextexplorer.example.com"),
+        serverURL: SampleServer.url,
         shouldShowThumbnails: true
     )
     .frame(width: Constants.previewWidth)
@@ -294,10 +294,10 @@ struct GridCellView: View {
 
 #Preview("Select mode tiles") {
     HStack(alignment: .top, spacing: .space12) {
-        GridCellView(name: "Photos", isDirectory: true)
+        GridCellView(name: SampleName.photos, isDirectory: true)
             .dsGridTile(isSelecting: true, isSelected: false)
             .frame(width: Constants.previewFolderWidth)
-        GridCellView(name: "vacation.jpg", isDirectory: false, kind: "jpg")
+        GridCellView(name: SampleName.vacationJPG, isDirectory: false, kind: "jpg")
             .dsGridTile(isSelecting: true, isSelected: true)
             .frame(width: Constants.previewWidth)
     }

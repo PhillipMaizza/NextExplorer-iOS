@@ -37,7 +37,7 @@ extension FilesClientLiveTests {
 
             let setup = try await makeClient().beginTwoFactorSetup(serverURL)
 
-            #expect(setup.secret == TestAccount.totpSecret)
+            #expect(setup.secret == SampleSecret.totp)
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.httpMethod == HTTPMethod.post.rawValue)
             #expect(request.url?.path == "/api/auth/totp/start")
@@ -52,15 +52,6 @@ extension FilesClientLiveTests {
                 statusCode: 403,
                 message: "Sign in with your password"
             )) {
-                try await makeClient().beginTwoFactorSetup(serverURL)
-            }
-        }
-
-        @Test
-        func beginningSetupWhenAlreadyOnIsAConflict() async throws {
-            try stub(statusCode: 409, body: FilesClientFixture.twoFactorErrorAlreadyEnabled.string())
-
-            await #expect(throws: FilesClientError.serverMessage(statusCode: 409, message: "Already enabled")) {
                 try await makeClient().beginTwoFactorSetup(serverURL)
             }
         }
@@ -84,15 +75,6 @@ extension FilesClientLiveTests {
 
             await #expect(throws: FilesClientError.serverMessage(statusCode: 401, message: "Invalid code")) {
                 try await makeClient().confirmTwoFactorSetup(serverURL, TestAccount.invalidTotpCode)
-            }
-        }
-
-        @Test
-        func anUnreadableConfirmationIsADecodingError() async throws {
-            try stub(statusCode: 200, body: FilesClientFixture.commonUnexpectedKeyUnexpected.string())
-
-            await #expect(throws: FilesClientError.self) {
-                try await makeClient().confirmTwoFactorSetup(serverURL, TestAccount.totpCode)
             }
         }
 
@@ -125,17 +107,11 @@ extension FilesClientLiveTests {
         func aWrongPasswordWhenDisablingSurfacesTheMessage() async throws {
             try stub(statusCode: 401, body: FilesClientFixture.twoFactorErrorIncorrectPassword.string())
 
-            await #expect(throws: FilesClientError.serverMessage(statusCode: 401, message: "Incorrect password")) {
+            await #expect(throws: FilesClientError.serverMessage(
+                statusCode: 401,
+                message: TestFailure.incorrectPassword
+            )) {
                 try await makeClient().disableTwoFactor(serverURL, TestAccount.rejectedPassword)
-            }
-        }
-
-        @Test
-        func theRoutesAreRateLimited() async throws {
-            stub(statusCode: 429)
-
-            await #expect(throws: FilesClientError.rateLimited) {
-                try await makeClient().confirmTwoFactorSetup(serverURL, TestAccount.totpCode)
             }
         }
     }

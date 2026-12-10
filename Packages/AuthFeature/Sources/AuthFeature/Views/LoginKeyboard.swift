@@ -17,7 +17,6 @@ enum LoginKeyboard {
         #endif
     }
 
-    /// Sends `action` now, or once the keyboard is down when a field had focus.
     @MainActor
     static func send(
         _ action: LoginFormFeature.Action,

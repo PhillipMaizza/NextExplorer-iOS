@@ -12,7 +12,11 @@
     }
 
     struct MacLicensesView: View {
-        @State private var selection: OpenSourceLicense.ID? = OpenSourceLicense.all.first?.id
+        @State private var selection: OpenSourceLicense.ID?
+
+        init(selection: OpenSourceLicense.ID? = OpenSourceLicense.all.first?.id) {
+            _selection = State(initialValue: selection)
+        }
 
         private var selected: OpenSourceLicense? {
             OpenSourceLicense.all.first { $0.id == selection }
@@ -37,7 +41,7 @@
                 .padding(.space4)
             }
             .frame(width: Metrics.listWidth)
-            .background(Metrics.cardShape.fill(Color.macRow))
+            .background(Metrics.cardShape.fill(Color.regularRow))
             .clipShape(Metrics.cardShape)
         }
 
@@ -47,15 +51,15 @@
                 VStack(alignment: .leading, spacing: .space2) {
                     Text(license.name)
                         .type(.body2(.semibold))
-                        .foregroundStyle(Color.macChromeText)
+                        .foregroundStyle(Color.regularChromeText)
                         .lineLimit(1)
                     Text(license.licenseName)
                         .type(.body3(.regular))
-                        .foregroundStyle(Color.macChromeSecondary)
+                        .foregroundStyle(Color.regularChromeSecondary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, .space4)
-                .macListRow(isSelected: isSelected)
+                .regularListRow(isSelected: isSelected)
                 .clipShape(Metrics.rowShape)
             }
             .buttonStyle(.plain)
@@ -66,40 +70,41 @@
             VStack(alignment: .leading, spacing: .space12) {
                 HStack(spacing: .space8) {
                     Text(license.name).type(.headline4)
-                    MacChip(text: license.licenseName, tone: .gray)
+                    DSChip(text: license.licenseName, tone: .gray)
                 }
                 ScrollView([.vertical, .horizontal]) {
                     Text(license.text)
                         .type(.body3(.regular))
                         .monospaced()
-                        .foregroundStyle(Color.macChromeSecondary)
+                        .foregroundStyle(Color.regularChromeSecondary)
                         .textSelection(.enabled)
                         .fixedSize()
                         .padding(.space16)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .background(Metrics.cardShape.fill(Color.macRow))
+                .background(Metrics.cardShape.fill(Color.regularRow))
                 .clipShape(Metrics.cardShape)
             }
         }
     }
 
-    private struct MacLicensesSheet: View {
+    struct MacLicensesSheet: View {
+        var selection: OpenSourceLicense.ID? = OpenSourceLicense.all.first?.id
         let onClose: () -> Void
 
         var body: some View {
             VStack(alignment: .leading, spacing: .space16) {
                 Text(L10n.Licenses.navigationTitle).type(.headline4)
-                MacLicensesView()
+                MacLicensesView(selection: selection)
                 HStack {
                     Spacer(minLength: .zero)
                     Button(L10n.Common.close, action: onClose)
-                        .buttonStyle(.macDS(.primary))
+                        .buttonStyle(.regularDS(.primary))
                         .keyboardShortcut(.defaultAction)
                 }
             }
             .padding(.space24)
-            .background(Color.macCard)
+            .background(Color.regularCard)
             .onExitCommand(perform: onClose)
         }
     }
@@ -122,6 +127,6 @@
         MacLicensesView()
             .padding(.space24)
             .previewCanvas(.window)
-            .background(Color.macCard)
+            .background(Color.regularCard)
     }
 #endif

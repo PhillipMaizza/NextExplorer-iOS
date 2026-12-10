@@ -16,7 +16,6 @@ private enum Constants {
     /// Thumbnails don't need lossless; JPEG is far cheaper to encode and decode and a
     /// fraction of the disk footprint.
     static let renderJPEGQuality: CGFloat = 0.8
-    /// Separates the file id from its content signature in a cache key.
     static let keyFieldSeparator = "\u{0}"
     static let pdfExtension = "pdf"
     /// Quick Look draws at points times this scale; the store already asks in pixels.
@@ -61,7 +60,6 @@ extension DocumentThumbnailCache {
         string.sha256Hex()
     }
 
-    /// The production render cache directory, under the shared `PreviewCache` root.
     static var defaultRenderCacheDirectory: URL? {
         guard let cachesDirectory = try? FileManager.default.url(
             for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: true

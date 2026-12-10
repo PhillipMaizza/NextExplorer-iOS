@@ -7,7 +7,7 @@ import Localization
 /// trimmed off (code lines are indented, which would otherwise push the text far right under a
 /// big blank gap). `nil` for a filename only hit or an all whitespace line.
 func searchResultSnippet(_ result: SearchResultItem) -> String? {
-    guard let line = result.matchLine?.trimmingCharacters(in: .whitespacesAndNewlines),
+    guard let line = result.matchLine?.trimmed,
           !line.isEmpty else { return nil }
     return line
 }
@@ -43,7 +43,13 @@ func searchResultMatchDescription(_ result: SearchResultItem) -> String? {
 /// The label under a list row's snippet: the match when the hit is not just its name, where the
 /// name itself already says why it is there.
 func searchResultRowLabel(_ result: SearchResultItem) -> String? {
-    result.matchKind == .name ? nil : searchResultMatchDescription(result)
+    result.matchKind?.shouldHideRowLabel == true ? nil : searchResultMatchDescription(result)
+}
+
+extension SearchMatchKind {
+    var shouldHideRowLabel: Bool {
+        self == .name
+    }
 }
 
 private enum ThumbnailPlaceholder {

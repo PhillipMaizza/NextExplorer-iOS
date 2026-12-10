@@ -8,7 +8,6 @@
             app.textFields[AccessibilityIdentifiers.Search.spotlightField]
         }
 
-        /// ⌘F focuses the top bar field, not the panel; typing searches in place and Escape clears it.
         func testFindFocusesTheTopBarFieldAndSearchesInPlace() {
             let app = launchApp()
             XCTAssertTrue(text(Fixture.folder, in: app).waitToAppear())
@@ -24,8 +23,6 @@
             XCTAssertTrue(searchHit(in: app).waitToVanish(), "Escape should clear the search")
         }
 
-        /// ⌘K focuses the panel; typing, letting the search run between keys, keeps every keystroke,
-        /// and a folder found opens and loads like one opened from the table.
         func testSpotlightTypesIntoThePanelAndOpensAFolderFound() {
             let app = launchApp()
             XCTAssertTrue(text(Fixture.folder, in: app).waitToAppear())
@@ -54,8 +51,6 @@
             )
         }
 
-        /// A file found by search from another folder opens the folder that holds it, loaded, and ⌘R
-        /// there refreshes it quietly.
         func testAFileFoundOpensItsFolderAndRefreshesQuietly() {
             let app = launchApp()
             openDocuments(in: app)

@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import DesignSystem
 import FolderPickerFeature
 import Foundation
@@ -12,7 +13,6 @@ private enum Constants {
     static let cellVerticalPadding: CGFloat = .space16
     static let cellHorizontalPadding: CGFloat = .space16
     static let rowSpacing: CGFloat = .space12
-    static let rowTextSpacing: CGFloat = .space2
     static let horizontalPadding: CGFloat = .space24
     static let verticalPadding: CGFloat = .space24
     static let enabledOpacity: Double = 1
@@ -22,22 +22,11 @@ private enum Constants {
     static let maxHeightFraction: CGFloat = 0.9
 }
 
-/// The review sheet: what's about to upload, where to, how big, and the Upload button.
 struct UploadReviewView: View {
     @Bindable var store: StoreOf<UploadReviewFeature>
 
-    @State private var isFilesPickerPresented = false
-    @State private var isPhotosPickerPresented = false
-    @State private var isCameraPresented = false
-    @State private var isCameraDeniedAlertPresented = false
     @State private var photosSelection: [PhotosPickerItem] = []
-    @State private var previewSelection: PreviewSelection?
-
-    /// The staged file whose full screen QuickLook preview is open; `id` is the row's
-    /// `PickedFile.ID` so the preview can open on it and still swipe across the whole list.
-    private struct PreviewSelection: Identifiable, Equatable {
-        let id: PickedFile.ID
-    }
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     private func rowIcon(_ image: Image) -> some View {
         image
@@ -54,10 +43,7 @@ struct UploadReviewView: View {
     private var addMoreButton: some View {
         UploadSourceMenu(
             label: { UploadDashedLabel(title: L10n.Uploads.reviewAddMore) },
-            isFilesPickerPresented: $isFilesPickerPresented,
-            isPhotosPickerPresented: $isPhotosPickerPresented,
-            isCameraPresented: $isCameraPresented,
-            isCameraDeniedAlertPresented: $isCameraDeniedAlertPresented
+            picker: $store.picker.sending(\.pickerChanged)
         )
         .disabled(store.isPreparing)
         .opacity(store.isPreparing ? Constants.disabledOpacity : Constants.enabledOpacity)
@@ -93,15 +79,21 @@ struct UploadReviewView: View {
                 icon: IconKit.upload,
                 title: title,
                 closeAccessibilityLabel: L10n.Common.close,
+                leading: isRegularLayout && !store.files.isEmpty
+                    ? AnyView(PickerItemStack(items: store.files.map(\.pickerItem)))
+                    : nil,
                 onClose: { store.send(.cancelTapped) }
             )
             if isServerConnectionInsecure {
-                DSInfoCard(L10n.Uploads.reviewInsecureNetworkNotice)
+                DSNote(L10n.Uploads.reviewInsecureNetworkNotice, kind: .warning)
             }
             if store.skippedCount > 0 {
-                DSInfoCard(L10n.Uploads.stagingSkipped(store.skippedCount))
+                DSNote(L10n.Uploads.stagingSkipped(store.skippedCount), kind: .warning)
             }
             pathAndSizeSection
+            if isRegularLayout, !store.hasDestination {
+                DSNote(L10n.Uploads.reviewPickFolderHint, kind: .info)
+            }
             filesSection
         }
         .padding(.horizontal, Constants.horizontalPadding)
@@ -178,7 +170,7 @@ struct UploadReviewView: View {
             ForEach(Array(store.files.enumerated()), id: \.element.id) { index, file in
                 UploadFileRow(
                     file: file,
-                    onPreview: { previewSelection = PreviewSelection(id: file.id) },
+                    onPreview: { store.send(.previewChanged(file.id)) },
                     onRemove: { store.send(.removeFileTapped(id: file.id), animation: DSMotion.listDiff) }
                 )
                 if index < store.files.count - 1 {
@@ -193,41 +185,63 @@ struct UploadReviewView: View {
                 }
                 .padding(.vertical, .space4)
             }
-            if store.hasStagingFailed, store.files.isEmpty {
-                HStack(spacing: Constants.rowTextSpacing * 2) {
-                    IconKit.warning
-                        .resizable()
-                        .scaledToFit()
-                        .foregroundStyle(Color.negative)
-                        .frame(width: .iconXSmall, height: .iconXSmall)
-                    Text(L10n.Uploads.stagingFailed)
-                        .type(.body3(.semibold), style: .error)
-                }
+            if store.isShowingStagingFailure {
+                DSNote(L10n.Uploads.stagingFailed, kind: .error)
             }
         }
         .padding(.top, .space8)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
+    @ViewBuilder
     private var sheetBody: some View {
         #if os(macOS)
-            MacUploadReviewSheet(
-                store: store,
-                title: title,
-                isServerConnectionInsecure: isServerConnectionInsecure,
-                onAddFiles: { isFilesPickerPresented = true }
-            )
+            regularSheet
         #else
-            DSDynamicHeightSheet(maxHeightFraction: Constants.maxHeightFraction) {
-                content
-            } footer: {
-                footer
+            if isRegularLayout {
+                regularSheet
+            } else {
+                DSDynamicHeightSheet(maxHeightFraction: Constants.maxHeightFraction) {
+                    content
+                } footer: {
+                    footer
+                }
             }
         #endif
     }
 
+    private var regularSheet: some View {
+        RegularUploadReviewSheet(
+            store: store,
+            title: title,
+            isServerConnectionInsecure: isServerConnectionInsecure,
+            onAddFiles: { store.send(.pickerChanged(.files)) }
+        )
+    }
+
+    private var isPreviewing: Binding<Bool> {
+        Binding(
+            get: { store.previewedFileID != nil },
+            set: {
+                if !$0 {
+                    store.send(.previewChanged(nil))
+                }
+            }
+        )
+    }
+
     var body: some View {
         sheetBody
+            .task {
+                #if os(macOS)
+                    let asksForFolderFirst = true
+                #else
+                    let asksForFolderFirst = isRegularLayout
+                #endif
+                if asksForFolderFirst, !store.hasDestination, store.folderPicker == nil {
+                    store.send(.pathTapped)
+                }
+            }
             .interactiveDismissDisabled(!store.files.isEmpty || store.isPreparing)
             .dsAlert(isPresented: isConfirmingCancel) {
                 DSAlertSheet(
@@ -235,9 +249,7 @@ struct UploadReviewView: View {
                     title: L10n.Uploads.discardTitle,
                     message: L10n.Uploads.discardMessage,
                     confirmTitle: L10n.Uploads.discardConfirm,
-                    dismissTitle: L10n.Common.cancel,
                     role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
                     onConfirm: { store.send(.confirmCancelTapped) },
                     onDismiss: { store.send(.cancelConfirmationDismissed) }
                 )
@@ -245,19 +257,16 @@ struct UploadReviewView: View {
             .sheet(item: $store.scope(state: \.folderPicker, action: \.folderPicker)) { pickerStore in
                 DestinationPickerView(store: pickerStore)
             }
-            .fullScreenCover(item: $previewSelection) { selection in
+            .fullScreenCover(isPresented: isPreviewing) {
                 PickedFilePreview(
                     urls: store.files.map(\.fileURL),
                     names: store.files.map(\.fileName),
-                    initialIndex: store.files.firstIndex(where: { $0.id == selection.id }) ?? 0,
-                    onClose: { previewSelection = nil }
+                    initialIndex: store.files.firstIndex(where: { $0.id == store.previewedFileID }) ?? 0,
+                    onClose: { store.send(.previewChanged(nil)) }
                 )
             }
             .modifier(UploadPickers(
-                isFilesPickerPresented: $isFilesPickerPresented,
-                isPhotosPickerPresented: $isPhotosPickerPresented,
-                isCameraPresented: $isCameraPresented,
-                isCameraDeniedAlertPresented: $isCameraDeniedAlertPresented,
+                picker: $store.picker.sending(\.pickerChanged),
                 photosSelection: $photosSelection,
                 onDocumentsPicked: { urls in
                     guard !urls.isEmpty else { return }
@@ -284,11 +293,11 @@ private func previewFile(_ name: String, size: Int64) -> PickedFile {
         UploadReviewView(
             store: Store(
                 initialState: UploadReviewFeature.State(
-                    serverURL: URL(string: "https://example.com")!,
+                    serverURL: SampleServer.exampleURL,
                     files: [
-                        previewFile("beach.jpg", size: 2_400_000),
+                        previewFile(SampleName.beachJPG, size: 2_400_000),
                         previewFile("itinerary.pdf", size: 180_000),
-                        previewFile("notes.txt", size: 1_200),
+                        previewFile(SampleName.notesText, size: 1_200),
                     ],
                     startingDestination: "Documents/Trips"
                 )
@@ -302,7 +311,7 @@ private func previewFile(_ name: String, size: Int64) -> PickedFile {
         UploadReviewView(
             store: Store(
                 initialState: UploadReviewFeature.State(
-                    serverURL: URL(string: "https://example.com")!,
+                    serverURL: SampleServer.exampleURL,
                     startingDestination: "",
                     preparingCount: 3
                 )
@@ -317,10 +326,10 @@ private func previewFile(_ name: String, size: Int64) -> PickedFile {
             store: Store(
                 initialState: {
                     var state = UploadReviewFeature.State(
-                        serverURL: URL(string: "https://example.com")!,
-                        startingDestination: "Documents"
+                        serverURL: SampleServer.exampleURL,
+                        startingDestination: SampleName.documents
                     )
-                    state.hasStagingFailed = true
+                    state.staging = .failed
                     return state
                 }()
             ) { UploadReviewFeature() }
@@ -335,8 +344,8 @@ private func previewFile(_ name: String, size: Int64) -> PickedFile {
                 initialState: UploadReviewFeature.State(
                     serverURL: URL(string: "http://192.168.1.50:3000")!,
                     files: [
-                        previewFile("beach.jpg", size: 2_400_000),
-                        previewFile("notes.txt", size: 1_200),
+                        previewFile(SampleName.beachJPG, size: 2_400_000),
+                        previewFile(SampleName.notesText, size: 1_200),
                     ],
                     startingDestination: "Documents/Trips"
                 )

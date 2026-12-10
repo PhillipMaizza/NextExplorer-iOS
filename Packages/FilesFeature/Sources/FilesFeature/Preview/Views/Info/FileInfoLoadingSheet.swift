@@ -31,7 +31,7 @@ struct FileInfoLoadingSheet: View {
     private var content: some View {
         VStack(alignment: .leading, spacing: Constants.contentSpacing) {
             DSSheetHeader(
-                icon: item.isDirectory ? IconKit.folderFill : IconKit.document,
+                icon: item.typeIcon,
                 title: item.name,
                 closeAccessibilityLabel: L10n.Common.close,
                 onClose: onDismiss
@@ -51,7 +51,13 @@ struct FileInfoLoadingSheet: View {
     Color.clear
         .sheet(isPresented: .constant(true)) {
             FileInfoLoadingSheet(
-                item: FileItem(name: "Photos", path: "", dateModified: Date(), size: 0, kind: "directory"),
+                item: FileItem(
+                    name: SampleName.photos,
+                    path: "",
+                    dateModified: Date(),
+                    size: 0,
+                    kind: FileItem.directoryKind
+                ),
                 onDismiss: {}
             )
         }

@@ -3,43 +3,57 @@ import Foundation
 /// The `uploads` object of `GET /api/settings` (admin only). Mirrors `sanitizeUploads` in the
 /// backend's `settingsService.js`: chunked uploads and the auto fallback are mutually exclusive.
 public struct UploadSettings: Equatable, Sendable, Codable {
-    public static let bytesPerMiB = 1024 * 1024
+    public static let bytesPerMiB = ByteSize.mebibyte
     public static let minChunkSizeMiB = 1
     public static let fallbackMaxChunkSizeMiB = 512
     public static let defaultChunkSizeMiB = 8
 
-    public var isChunkedEnabled: Bool
-    public var isChunkedAutoFallback: Bool
+    public enum Chunking: Equatable, Sendable {
+        case off
+        case always
+        case autoFallback
+    }
+
+    public var chunking: Chunking
     public var chunkSizeBytes: Int
+
+    public var isChunkedEnabled: Bool {
+        get { chunking == .always }
+        set { chunking = newValue ? .always : (chunking == .always ? .off : chunking) }
+    }
+
+    public var isChunkedAutoFallback: Bool {
+        get { chunking == .autoFallback }
+        set { chunking = newValue ? .autoFallback : (chunking == .autoFallback ? .off : chunking) }
+    }
 
     public init(
         isChunkedEnabled: Bool = false,
         isChunkedAutoFallback: Bool = false,
         chunkSizeBytes: Int = defaultChunkSizeMiB * bytesPerMiB
     ) {
-        self.isChunkedEnabled = isChunkedEnabled
-        self.isChunkedAutoFallback = isChunkedAutoFallback
+        chunking = isChunkedAutoFallback ? .autoFallback : (isChunkedEnabled ? .always : .off)
         self.chunkSizeBytes = chunkSizeBytes
     }
 
     private enum CodingKeys: String, CodingKey {
-        case chunkedEnabled, chunkedAutoFallback, chunkSizeBytes
+        case isChunkedEnabled = "chunkedEnabled", isChunkedAutoFallback = "chunkedAutoFallback", chunkSizeBytes
     }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let defaults = UploadSettings()
-        isChunkedEnabled = try container.decodeIfPresent(Bool.self, forKey: .chunkedEnabled)
-            ?? defaults.isChunkedEnabled
-        isChunkedAutoFallback = try container.decodeIfPresent(Bool.self, forKey: .chunkedAutoFallback)
-            ?? defaults.isChunkedAutoFallback
-        chunkSizeBytes = try container.decodeIfPresent(Int.self, forKey: .chunkSizeBytes) ?? defaults.chunkSizeBytes
+        try self.init(
+            isChunkedEnabled: container.value(.isChunkedEnabled, defaults.isChunkedEnabled),
+            isChunkedAutoFallback: container.value(.isChunkedAutoFallback, defaults.isChunkedAutoFallback),
+            chunkSizeBytes: container.value(.chunkSizeBytes, defaults.chunkSizeBytes)
+        )
     }
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(isChunkedEnabled, forKey: .chunkedEnabled)
-        try container.encode(isChunkedAutoFallback, forKey: .chunkedAutoFallback)
+        try container.encode(isChunkedEnabled, forKey: .isChunkedEnabled)
+        try container.encode(isChunkedAutoFallback, forKey: .isChunkedAutoFallback)
         try container.encode(chunkSizeBytes, forKey: .chunkSizeBytes)
     }
 
@@ -67,14 +81,14 @@ public struct FFmpegSettings: Equatable, Sendable, Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        ffmpegPath = try container.decodeIfPresent(String.self, forKey: .ffmpegPath) ?? ""
-        ffprobePath = try container.decodeIfPresent(String.self, forKey: .ffprobePath) ?? ""
+        ffmpegPath = try container.value(.ffmpegPath, "")
+        ffprobePath = try container.value(.ffprobePath, "")
     }
 
     /// The server only accepts absolute paths; an empty field is allowed and clears the override.
     public var isValid: Bool {
         [ffmpegPath, ffprobePath].allSatisfy {
-            $0.isEmpty || $0.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("/")
+            $0.isEmpty || $0.trimmed.hasPrefix("/")
         }
     }
 
@@ -117,12 +131,12 @@ public struct ExcludedPaths: Equatable, Sendable, Decodable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        paths = try container.decodeIfPresent([String].self, forKey: .excludedPaths) ?? []
-        environmentPaths = try container.decodeIfPresent([String].self, forKey: .environmentExcludedPaths) ?? []
+        paths = try container.value(.excludedPaths, [])
+        environmentPaths = try container.value(.environmentExcludedPaths, [])
     }
 
     public static func normalized(_ rawPath: String) -> String? {
-        AccessRule.normalizedRelativePath(rawPath.trimmingCharacters(in: .whitespacesAndNewlines))
+        AccessRule.normalizedRelativePath(rawPath.trimmed)
     }
 
     /// Adds a path the way the server stores it: normalized, blanks and duplicates (including
@@ -150,7 +164,7 @@ public struct SearchIndexSettings: Equatable, Sendable, Decodable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        isEnabled = try container.decodeIfPresent(Bool.self, forKey: .enabled) ?? false
+        isEnabled = try container.value(.enabled, false)
         excluded = try ExcludedPaths(from: decoder)
     }
 }

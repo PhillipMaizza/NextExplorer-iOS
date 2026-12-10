@@ -24,7 +24,6 @@ struct LoginDiagnostics: Equatable, Sendable {
         static let maxEntries = 200
         static let maxDetailLength = 160
         static let redactedHost = "<server>"
-        static let sixDigitCodeLength = 6
         static let problemMarker = "PROBLEM "
         static let unknown = "unknown"
     }
@@ -49,6 +48,10 @@ struct LoginDiagnostics: Equatable, Sendable {
     }
 
     func rendered(header: [String]) -> String {
+        Self.render(header: header, entries: entries)
+    }
+
+    static func render(header: [String], entries: [Entry]) -> String {
         let lines = entries
             .map {
                 "\(ServerTimestamp.string(from: $0.timestamp)) \($0.isProblem ? Constants.problemMarker : "")\($0.text)"
@@ -71,7 +74,7 @@ struct LoginDiagnostics: Equatable, Sendable {
     }
 
     static func describe(identifier raw: String) -> String {
-        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmed = raw.trimmed
         let shape = trimmed.contains("@") ? "email shaped" : "username shaped"
         var notes: [String] = []
         if trimmed.count != raw.count {
@@ -89,8 +92,8 @@ struct LoginDiagnostics: Equatable, Sendable {
     }
 
     static func describe(code raw: String) -> String {
-        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        let isSixDigits = trimmed.count == Constants.sixDigitCodeLength && trimmed.allSatisfy(\.isNumber)
+        let trimmed = raw.trimmed
+        let isSixDigits = trimmed.count == LoginFormFeature.authenticatorCodeLength && trimmed.allSatisfy(\.isNumber)
         return isSixDigits ? "6 digits" : "other, \(trimmed.count) characters"
     }
 

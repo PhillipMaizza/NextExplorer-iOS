@@ -23,7 +23,7 @@ struct AccessRulesView: View {
                     .type(.body3(.regular), style: .secondary)
 
                 if store.isUnavailable {
-                    DSErrorCard(L10n.AccessRules.unavailable)
+                    DSNote(L10n.AccessRules.unavailable, kind: .error)
                 } else {
                     if store.drafts.isEmpty {
                         emptyState
@@ -38,7 +38,7 @@ struct AccessRulesView: View {
                     }
 
                     if let error = store.errorMessage ?? store.pathError ?? store.phase.errorMessage {
-                        DSErrorCard(error)
+                        DSNote(error, kind: .error)
                     }
 
                     DSButton(L10n.AccessRules.saveButton, style: .primary, isLoading: store.isSaving) {
@@ -74,20 +74,42 @@ struct AccessRulesView: View {
         .background(RoundedRectangle(cornerRadius: .radiusCard).fill(Color.backgroundSecondary))
     }
 
+    private func pathField(_ rule: AccessRule) -> some View {
+        VStack(alignment: .leading, spacing: .space4) {
+            DSFieldLabel(L10n.AccessRules.pathLabel, uppercased: false)
+            DSTextField(
+                L10n.AccessRules.pathPlaceholder,
+                text: Binding(
+                    get: { store.drafts[id: rule.id]?.path ?? "" },
+                    set: { store.send(.pathChanged(id: rule.id, $0)) }
+                )
+            )
+            .textInputAutocapitalization(.never)
+            .autocorrectionDisabled()
+        }
+    }
+
+    private func removeButton(_ rule: AccessRule) -> some View {
+        HStack {
+            Spacer()
+            Button(role: .destructive) {
+                store.send(.removeRule(id: rule.id), animation: DSMotion.listDiff)
+            } label: {
+                HStack(spacing: .space4) {
+                    IconKit.delete
+                        .resizable().scaledToFit()
+                        .frame(width: .iconXSmall, height: .iconXSmall)
+                    Text(L10n.AccessRules.remove).type(.body2(.semibold))
+                }
+                .foregroundStyle(Color.negative)
+            }
+            .buttonStyle(DSPressableButtonStyle())
+        }
+    }
+
     private func ruleCard(_ rule: AccessRule) -> some View {
         VStack(alignment: .leading, spacing: Metrics.ruleSpacing) {
-            VStack(alignment: .leading, spacing: .space4) {
-                DSFieldLabel(L10n.AccessRules.pathLabel, uppercased: false)
-                DSTextField(
-                    L10n.AccessRules.pathPlaceholder,
-                    text: Binding(
-                        get: { store.drafts[id: rule.id]?.path ?? "" },
-                        set: { store.send(.pathChanged(id: rule.id, $0)) }
-                    )
-                )
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-            }
+            pathField(rule)
 
             DSToggleRow(
                 title: L10n.AccessRules.recursive,
@@ -100,38 +122,16 @@ struct AccessRulesView: View {
 
             ChoiceRowList(
                 items: AccessRule.Permission.allCases,
-                title: Self.permissionLabel,
+                title: \.title,
                 isSelected: { (store.drafts[id: rule.id]?.permission ?? .readWrite) == $0 },
                 onSelect: { store.send(.permissionChanged(id: rule.id, $0)) }
             )
 
-            HStack {
-                Spacer()
-                Button(role: .destructive) {
-                    store.send(.removeRule(id: rule.id), animation: DSMotion.listDiff)
-                } label: {
-                    HStack(spacing: .space4) {
-                        IconKit.delete
-                            .resizable().scaledToFit()
-                            .frame(width: .iconXSmall, height: .iconXSmall)
-                        Text(L10n.AccessRules.remove).type(.body2(.semibold))
-                    }
-                    .foregroundStyle(Color.negative)
-                }
-                .buttonStyle(DSPressableButtonStyle())
-            }
+            removeButton(rule)
         }
         .padding(.space16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: .radiusCard).fill(Color.backgroundSecondary))
-    }
-
-    private static func permissionLabel(_ permission: AccessRule.Permission) -> String {
-        switch permission {
-        case .readWrite: L10n.AccessRules.permissionReadWrite
-        case .readOnly: L10n.AccessRules.permissionReadOnly
-        case .hidden: L10n.AccessRules.permissionHidden
-        }
     }
 }
 
@@ -141,7 +141,7 @@ private extension AccessRulesFeature.State {
         loaded: Bool = true,
         error: String? = nil
     ) -> Self {
-        var state = AccessRulesFeature.State(serverURL: URL(string: "https://files.example.com")!)
+        var state = AccessRulesFeature.State(serverURL: ServerSettingsPreview.serverURL)
         if loaded {
             state.loaded = rules
         }

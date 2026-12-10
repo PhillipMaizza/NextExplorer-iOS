@@ -37,6 +37,10 @@
                         action(false, false)
                     }
                 }
+                .onAppear {
+                    guard isPending, claim() else { return }
+                    action(true, true)
+                }
                 .onChange(of: appearsActive) { _, active in
                     guard active, isPending, !isOwner, claim() else { return }
                     action(true, true)

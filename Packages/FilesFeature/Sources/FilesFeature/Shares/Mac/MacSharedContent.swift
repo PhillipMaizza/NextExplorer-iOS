@@ -13,15 +13,11 @@
         let onToast: (DSToastMessage) -> Void
         @ViewBuilder let header: () -> Header
 
-        @State private var selection: Set<MacSharedRow.ID> = []
+        @State private var selection: Set<SharedTableRow.ID> = []
         @State private var isPeeking = false
 
         private var segment: SharedFeature.Segment {
             store.segment
-        }
-
-        private var isRailShown: Bool {
-            store.state.phase(for: segment).hasLoaded && store.state.isFilterRowVisible(for: segment)
         }
 
         /// The selected item with every share on it, read live so edits and deletes show at once.
@@ -42,16 +38,7 @@
             let item = inspectedItem
             VStack(spacing: 0) {
                 header()
-                if isRailShown {
-                    SharedPeopleRail(
-                        options: store.state.filterOptions(for: segment),
-                        selection: store.state.filter(for: segment),
-                        onSelect: { store.send(.filterChanged(segment, $0)) },
-                        isCompact: true
-                    )
-                    .padding(.vertical, .space12)
-                    Divider()
-                }
+                SharedFilterStrip(store: store, segment: segment)
                 MacSharedTable(
                     store: store,
                     segment: segment,
@@ -62,9 +49,9 @@
                 )
                 .id(segment)
             }
-            .macInspectorPane(isOpen: item != nil, onClose: { selection = [] }) {
+            .inspectorPane(isOpen: item != nil, onClose: { selection = [] }) {
                 if let item {
-                    MacSharedInspector(
+                    SharedInspector(
                         store: store,
                         segment: segment,
                         item: item,
@@ -110,28 +97,14 @@
         var token: Any?
     }
 
-    /// A Shared store over the mock lists, for the Mac previews.
-    @MainActor
-    func macSharedPreview(
-        _ segment: SharedFeature.Segment,
-        mutate: (inout SharedFeature.State) -> Void = { _ in },
-        @ViewBuilder content: (StoreOf<SharedFeature>) -> some View
-    ) -> some View {
-        content(sharedPreviewStore { state in
-            state.segment = segment
-            mutate(&state)
-        })
-        .backgroundGradient()
-    }
-
     @MainActor
     private func contentPreview(
         _ segment: SharedFeature.Segment,
         mutate: (inout SharedFeature.State) -> Void = { _ in }
     ) -> some View {
-        macSharedPreview(segment, mutate: mutate) { store in
+        sharedPanePreview(segment, mutate: mutate) { store in
             MacSharedContent(store: store, onToast: { _ in }) {
-                MacPaneHeader(title: L10n.Shared.navigationTitle, inset: MacPaneInset.sectionHeader)
+                PaneHeader(title: L10n.Shared.navigationTitle, inset: PaneInset.sectionHeader)
             }
         }
         .previewCanvas(.window)

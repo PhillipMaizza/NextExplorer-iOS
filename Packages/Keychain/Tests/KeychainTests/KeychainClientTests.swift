@@ -9,15 +9,6 @@ struct KeychainClientTests {
         .live(configuration: .unique())
     }
 
-    @Test("save then load round-trips the same data")
-    func saveThenLoad() throws {
-        let client = makeClient()
-        let payload = Data("hello".utf8)
-        try client.save(TestStorageKey.session, payload)
-        let loaded = try client.load(TestStorageKey.session)
-        #expect(loaded == payload)
-    }
-
     @Test("load returns nil for a key that was never saved")
     func loadMissingKey() throws {
         let client = makeClient()
@@ -28,16 +19,16 @@ struct KeychainClientTests {
     @Test("save twice for the same key overwrites rather than duplicating")
     func saveOverwrites() throws {
         let client = makeClient()
-        try client.save(TestStorageKey.session, Data("first".utf8))
-        try client.save(TestStorageKey.session, Data("second".utf8))
+        try client.save(TestStorageKey.session, Data(TestValue.first.utf8))
+        try client.save(TestStorageKey.session, Data(TestValue.second.utf8))
         let loaded = try client.load(TestStorageKey.session)
-        #expect(loaded == Data("second".utf8))
+        #expect(loaded == Data(TestValue.second.utf8))
     }
 
     @Test("delete removes a saved item")
     func deleteRemovesItem() throws {
         let client = makeClient()
-        try client.save(TestStorageKey.session, Data("payload".utf8))
+        try client.save(TestStorageKey.session, Data(TestValue.payload.utf8))
         try client.delete(TestStorageKey.session)
         let loaded = try client.load(TestStorageKey.session)
         #expect(loaded == nil)

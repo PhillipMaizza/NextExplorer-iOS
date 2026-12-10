@@ -15,11 +15,7 @@ struct SearchIndexSettingsView: View {
             title: L10n.SearchIndexSettings.navigationTitle,
             subtitle: L10n.SearchIndexSettings.subtitle,
             unavailableMessage: L10n.SearchIndexSettings.unavailable,
-            isUnavailable: store.isUnavailable,
-            failureMessage: store.phase.errorMessage,
-            errorMessage: store.errorMessage,
-            isLoadingFirstTime: store.phase == .loading && store.loaded == nil && !store.isUnavailable,
-            isBusy: store.isSaving,
+            form: store.withState { $0 },
             onAppear: { store.send(.onAppear) }
         ) {
             Card {
@@ -71,7 +67,10 @@ struct SearchIndexSettingsView: View {
 #Preview("On, with folders") {
     let value = SearchIndexSettings(
         isEnabled: true,
-        excluded: ExcludedPaths(paths: ["Backups", "tmp/cache"], environmentPaths: ["node_modules"])
+        excluded: ExcludedPaths(
+            paths: [SampleName.backups, SampleName.tmpCache],
+            environmentPaths: [SampleName.nodeModules]
+        )
     )
     return NavigationStack {
         SearchIndexSettingsView(store: Store(initialState: {
@@ -88,7 +87,7 @@ struct SearchIndexSettingsView: View {
 }
 
 #Preview("Off") {
-    let value = SearchIndexSettings(isEnabled: false, excluded: ExcludedPaths(paths: ["Backups"]))
+    let value = SearchIndexSettings(isEnabled: false, excluded: ExcludedPaths(paths: [SampleName.backups]))
     return NavigationStack {
         SearchIndexSettingsView(store: Store(initialState: {
             var state = SearchIndexSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
@@ -107,7 +106,7 @@ struct SearchIndexSettingsView: View {
     NavigationStack {
         SearchIndexSettingsView(store: Store(initialState: {
             var state = SearchIndexSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .failed("The server could not be reached.")
+            state.phase = .failed(ServerSettingsPreview.errorMessage)
             return state
         }()) { SearchIndexSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in throw FilesClientError.offline }
@@ -119,8 +118,7 @@ struct SearchIndexSettingsView: View {
     NavigationStack {
         SearchIndexSettingsView(store: Store(initialState: {
             var state = SearchIndexSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .loaded
-            state.isUnavailable = true
+            state.phase = .unavailable
             return state
         }()) { SearchIndexSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in SystemSettings() }

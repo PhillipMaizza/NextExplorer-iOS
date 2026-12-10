@@ -125,15 +125,20 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
         var uploadThumbnails = LocalThumbnailStore.testValue
         uploadThumbnails.totalSizeBytes = { Constants.uploadThumbnailBytes }
 
+        var directories = DirectoryCacheStore.inMemory()
+        directories.totalSizeBytes = { 64 }
+        var lists = JSONCacheStore.inMemory()
+        lists.totalSizeBytes = { 8 }
+
         let size = SettingsFeature.cacheSizeBytes(
             scope: Constants.accountA,
             preview: PreviewCacheStore(size: { _ in Constants.previewBytes }, clear: {}, clearAccount: { _ in }),
-            directories: .inMemory(),
-            lists: .inMemory(),
+            directories: directories,
+            lists: lists,
             uploadThumbnails: uploadThumbnails
         )
 
-        #expect(size == 1536)
+        #expect(size == Constants.previewBytes + Constants.uploadThumbnailBytes + 64 + 8)
     }
 
     @Test

@@ -11,7 +11,6 @@ struct SearchTermTests {
         static let imageGlob = "IMG_????.jpg"
         static let literalGlob = "a+b*"
         static let photos = "photos"
-        static let archive = "Archive"
         static let z = "Z"
         static let pathGlob = "Stacks/*.log"
         static let stacks = "Stacks"
@@ -72,7 +71,7 @@ struct SearchTermTests {
         let term = SearchTerm(TestSearch.twoLetterTerm)
         let shape = SearchTerm(TestSearch.twoLetterQuery)
 
-        for name in ["AI", "ai", "Maintenance", "Docs"] {
+        for name in ["AI", "ai", "Maintenance", TestFolder.docs] {
             #expect(term.matches(name) == shape.matches(name))
         }
     }
@@ -116,7 +115,7 @@ struct SearchTermTests {
         MatchCase(term: Constants.literalGlob, name: "aab.txt", matches: false),
         MatchCase(term: "(1)*", name: "(1) copy.txt", matches: true),
         // Text is looked for anywhere, case aside.
-        MatchCase(term: "VAC", name: "vacation.jpg", matches: true),
+        MatchCase(term: "VAC", name: SampleName.vacationJPG, matches: true),
         // The same letters spelled composed or decomposed are the same letters.
         MatchCase(term: "r\u{E9}sum\u{E9}", name: "Re\u{301}sume\u{301}.pdf", matches: true),
         MatchCase(term: "re\u{301}sume\u{301}", name: "R\u{E9}sum\u{E9}.pdf", matches: true),
@@ -152,47 +151,13 @@ struct SearchTermTests {
 
     @Test("Results are ordered as the server orders them: names closest and shortest first, then contents by path")
     func resultsAreOrderedLikeTheServer() {
-        let annex = SearchResultItem(
-            name: "vieux-rapport-2019-annexe.pdf",
-            path: "",
-            kind: SearchResultItem.fileKind,
-            isNameMatch: true
-        )
-        let pdf = SearchResultItem(
-            name: TestSearch.rankPrefixFile,
-            path: TestFolder.docs,
-            kind: SearchResultItem.fileKind,
-            isNameMatch: true
-        )
-        let folder = SearchResultItem(
-            name: TestSearch.rankPrefixFolder,
-            path: "",
-            kind: SearchResultItem.directoryKind,
-            isNameMatch: true
-        )
+        let annex = Self.annexResult
+        let pdf = Self.pdfResult
+        let folder = Self.folderResult
         let exact = SearchResultItem(name: TestSearch.rankTerm, path: Constants.z, kind: SearchResultItem.fileKind)
-        let copy = SearchResultItem(
-            name: TestSearch.rankPrefixFile,
-            path: Constants.archive,
-            kind: SearchResultItem.fileKind,
-            isNameMatch: true
-        )
-        let notes = SearchResultItem(
-            name: "notes.txt",
-            path: TestFolder.docs,
-            kind: SearchResultItem.fileKind,
-            matchLine: TestSearch.rankTerm,
-            matchLineNumber: 2,
-            isNameMatch: false,
-            isContentMatch: true
-        )
-        let memo = SearchResultItem(
-            name: "memo.txt",
-            path: "A",
-            kind: SearchResultItem.fileKind,
-            isNameMatch: false,
-            isContentMatch: true
-        )
+        let copy = Self.copyResult
+        let notes = Self.notesResult
+        let memo = Self.memoResult
 
         let ranked = SearchTerm(TestSearch.rankTerm).ranked([notes, annex, pdf, memo, folder, exact, copy])
 
@@ -203,7 +168,7 @@ struct SearchTermTests {
             "Docs/rapport.pdf",
             "vieux-rapport-2019-annexe.pdf",
             "A/memo.txt",
-            "Docs/notes.txt",
+            TestPath.docsNotes,
         ])
     }
 
@@ -244,4 +209,45 @@ struct SearchTermTests {
         #expect(!merged.isComplete)
         #expect(merged.limit == 50)
     }
+
+    private static let annexResult = SearchResultItem(
+        name: "vieux-rapport-2019-annexe.pdf",
+        path: "",
+        kind: SearchResultItem.fileKind,
+        isNameMatch: true
+    )
+    private static let pdfResult = SearchResultItem(
+        name: TestSearch.rankPrefixFile,
+        path: TestFolder.docs,
+        kind: SearchResultItem.fileKind,
+        isNameMatch: true
+    )
+    private static let folderResult = SearchResultItem(
+        name: TestSearch.rankPrefixFolder,
+        path: "",
+        kind: SearchResultItem.directoryKind,
+        isNameMatch: true
+    )
+    private static let copyResult = SearchResultItem(
+        name: TestSearch.rankPrefixFile,
+        path: TestFolder.archive,
+        kind: SearchResultItem.fileKind,
+        isNameMatch: true
+    )
+    private static let notesResult = SearchResultItem(
+        name: SampleName.notesText,
+        path: TestFolder.docs,
+        kind: SearchResultItem.fileKind,
+        matchLine: TestSearch.rankTerm,
+        matchLineNumber: 2,
+        isNameMatch: false,
+        isContentMatch: true
+    )
+    private static let memoResult = SearchResultItem(
+        name: "memo.txt",
+        path: "A",
+        kind: SearchResultItem.fileKind,
+        isNameMatch: false,
+        isContentMatch: true
+    )
 }

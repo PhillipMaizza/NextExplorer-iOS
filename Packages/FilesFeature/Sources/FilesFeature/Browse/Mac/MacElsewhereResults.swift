@@ -8,7 +8,7 @@
 
     struct MacElsewhereResults<FileActions: View>: View {
         let store: StoreOf<BrowseFeature>
-        @Environment(\.macTextScale) var macTextScale
+        @Environment(\.regularTextScale) var regularTextScale
         @ViewBuilder let fileActions: (SearchResultItem) -> FileActions
 
         var body: some View {
@@ -19,13 +19,14 @@
                     elsewhereNote: note,
                     favoritePaths: store.favoritePaths,
                     serverURL: store.preferences.shouldShowThumbnails ? store.serverURL : nil,
+                    shareNames: store.receivedShareNames,
                     onOpen: { store.send(.searchResultTapped($0)) },
                     fileActions: fileActions
                 )
                 HStack {
                     Spacer(minLength: .space8)
                     Button(L10n.Search.showAllEverywhere) { store.send(.searchScopeChanged(.everywhere)) }
-                        .buttonStyle(.macDS(.secondary, size: .small))
+                        .buttonStyle(.regularDS(.secondary, size: .small))
                 }
                 .padding(.horizontal, .space12)
                 .padding(.vertical, .space8)
@@ -38,7 +39,7 @@
             var note = AttributedString(L10n.Search.nothingInThisFolder(term))
             if let range = note.range(of: term) {
                 note[range].foregroundColor = Color.primaryDS
-                note[range].font = Typography.TextType.body3(.bold).font(scale: macTextScale).weight(.bold)
+                note[range].font = Typography.TextType.body3(.bold).font(scale: regularTextScale).weight(.bold)
             }
             return note
         }

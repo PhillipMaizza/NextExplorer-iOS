@@ -31,14 +31,13 @@ enum FavoriteColor {
     /// The colour a favorite's icon is tinted with. `nil` when no colour is set: the caller
     /// falls back to `Color.accent`.
     static func resolve(_ hex: String?) -> Color? {
-        guard let hex = hex?.trimmingCharacters(in: .whitespacesAndNewlines), !hex.isEmpty else { return nil }
+        guard let hex = hex?.trimmed, !hex.isEmpty else { return nil }
         if let swatch = palette.first(where: { $0.hex.caseInsensitiveCompare(hex) == .orderedSame }) {
             return swatch.color
         }
         return Color(hexString: hex)
     }
 
-    /// Whether `stored` refers to the same swatch as `hex` (case insensitive, both optional).
     static func matches(_ stored: String?, _ hex: String?) -> Bool {
         switch (stored?.lowercased(), hex?.lowercased()) {
         case (nil, nil): true

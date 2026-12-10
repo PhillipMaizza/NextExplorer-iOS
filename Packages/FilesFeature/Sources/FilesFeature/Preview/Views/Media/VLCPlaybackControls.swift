@@ -77,13 +77,13 @@ struct VLCPlaybackControls<Artwork: View>: View {
             Button {
                 controller.togglePlayPause()
             } label: {
-                (controller.isPlaying ? IconKit.pause : IconKit.play)
+                controller.playPauseIcon
                     .font(.system(size: .size24, weight: .bold))
                     .frame(width: .size64, height: .size64)
                     .glassCircle()
             }
             .buttonStyle(.plain)
-            .accessibilityLabelWithTooltip(controller.isPlaying ? L10n.Media.pause : L10n.Media.play)
+            .accessibilityLabelWithTooltip(controller.playPauseLabel)
         }
     }
 

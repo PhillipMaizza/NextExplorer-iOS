@@ -23,7 +23,7 @@
                         .scaledToFit()
                         .padding(.space16)
                 } else {
-                    MacItemTile(kind: item.kind, isDirectory: item.isDirectory, size: Metrics.iconSize)
+                    ItemTile(kind: item.kind, isDirectory: item.isDirectory, size: Metrics.iconSize)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -31,7 +31,7 @@
             .task(id: url) {
                 let request = QLThumbnailGenerator.Request(
                     fileAt: url,
-                    size: CGSize(width: MacInspectorMetrics.width, height: MacInspectorMetrics.pictureHeight),
+                    size: CGSize(width: InspectorMetrics.width, height: InspectorMetrics.pictureHeight),
                     scale: displayScale,
                     representationTypes: .thumbnail
                 )
@@ -45,9 +45,15 @@
     #Preview("No thumbnail") {
         MacLocalFilePicture(
             url: URL(fileURLWithPath: "/nonexistent/report.pdf"),
-            item: FileItem(name: "report.pdf", path: "", dateModified: .distantPast, size: 2_400_000, kind: "pdf")
+            item: FileItem(
+                name: SampleName.reportPDF,
+                path: "",
+                dateModified: .distantPast,
+                size: 2_400_000,
+                kind: "pdf"
+            )
         )
-        .frame(width: MacInspectorMetrics.width, height: MacInspectorMetrics.pictureHeight)
-        .background(Color.macRow)
+        .frame(width: InspectorMetrics.width, height: InspectorMetrics.pictureHeight)
+        .background(Color.regularRow)
     }
 #endif

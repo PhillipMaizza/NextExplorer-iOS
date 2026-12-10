@@ -27,6 +27,9 @@ class CountTests(unittest.TestCase):
         counts = check.count_in("try await Task.sleep(for: .seconds(1))\nThread.sleep(forTimeInterval: 1)\nusleep(5)\n")
         self.assertEqual(counts, {"Task.sleep": 1, "Thread.sleep": 2})
 
+    def test_a_yield_spin_wait_is_found(self):
+        self.assertEqual(check.count_in("while !done {\n    await Task.yield()\n}\n"), {"Task.yield": 1})
+
     def test_a_clock_sleep_is_found_too(self):
         self.assertEqual(check.count_in("try await clock.sleep(for: .seconds(1))\n"), {"clock.sleep": 1})
 
@@ -51,6 +54,12 @@ class CountTests(unittest.TestCase):
     def test_system_randomness_is_found_but_a_seeded_generator_is_not(self):
         self.assertEqual(check.count_in("Int.random(in: 0..<3)\nitems.shuffled()\nFuzzStrings.random(using: &rng, maxLength: 4)\n"), {"random": 2})
 
+    def test_an_extension_of_an_isolated_suite_is_covered_but_other_extensions_are_not(self):
+        body = "extension Tests {\n    @Test func a() { _ = TestStore(initialState: 1) {} }\n}\n"
+        isolated = check.isolated_suites(["@Suite(.isolatedDependencies)\n@MainActor\nstruct Tests {}\n"])
+        self.assertEqual(check.count_in(body, isolated), {})
+        self.assertIn(check.ISOLATION, check.count_in(body))
+
     def test_a_comment_is_not_code(self):
         self.assertEqual(check.count_in("// Date() is not used here\nlet x = 1 // UUID()\n"), {})
 
@@ -73,6 +82,10 @@ class UITestTests(unittest.TestCase):
             check.count_patterns(text, check.UI_PATTERNS),
             {"Thread.sleep": 2, "Task.sleep": 1},
         )
+
+    def test_a_ui_test_pause_on_an_unfulfilled_expectation_is_found(self):
+        text = '_ = XCTWaiter.wait(for: [XCTestExpectation(description: "pause")], timeout: 2)\n'
+        self.assertEqual(check.count_patterns(text, check.UI_PATTERNS), {"unfulfilled expectation": 1})
 
     def test_a_ui_test_may_wait_on_a_condition(self):
         text = "let ok = waitUntil(predicate, on: element)\nlet now = Date()\nXCTWaiter().wait(for: [e], timeout: 3)\n"

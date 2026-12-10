@@ -1,4 +1,5 @@
 #if os(macOS)
+    import CoreModels
     import DesignSystem
     import Localization
     import SwiftUI
@@ -48,15 +49,15 @@
             }
             .padding(.space24)
             .frame(width: MacTransferQueueMetrics.width)
-            .background(Color.macField, in: panelShape)
+            .background(Color.regularField, in: panelShape)
             .clipShape(panelShape)
-            .overlay(panelShape.strokeBorder(Color.macLine))
+            .overlay(panelShape.strokeBorder(Color.regularLine))
             .shadow(
                 color: .black.opacity(MacPeekMetrics.shadowOpacity),
                 radius: MacPeekMetrics.shadowRadius,
                 y: MacPeekMetrics.shadowOffset
             )
-            .macKeyFocus($isFocused)
+            .regularKeyFocus($isFocused)
             .onAppear { isFocused = true }
             .onExitCommand(perform: onMinimize ?? onClose)
             .accessibilityElement(children: .contain)
@@ -76,13 +77,13 @@
                     }
                     Spacer(minLength: .zero)
                     if let onMinimize {
-                        MacIconButton(IconKit.minimize, label: L10n.Common.minimize, size: .compact, action: onMinimize)
+                        DSIconButton(IconKit.minimize, label: L10n.Common.minimize, size: .compact, action: onMinimize)
                     } else {
-                        MacIconButton(IconKit.close, label: L10n.Common.close, size: .compact, action: onClose)
+                        DSIconButton(IconKit.close, label: L10n.Common.close, size: .compact, action: onClose)
                     }
                 }
                 if let progress {
-                    MacProgressBar(value: progress, tint: progressTint)
+                    RegularProgressBar(value: progress, tint: progressTint)
                 }
             }
         }
@@ -96,8 +97,7 @@
                         Text(DownloadProgressText.separator)
                             .type(.body3(.regular), style: .secondary)
                     }
-                    Text(failure)
-                        .type(.body3(.semibold), style: .error)
+                    DSNote(failure, kind: .error, surface: .text)
                 }
                 if let timeLeft = summary.timeLeft {
                     Text(DownloadProgressText.separator + timeLeft)
@@ -121,7 +121,7 @@
                             rowView(row)
                                 .overlay(alignment: .top) {
                                     if row.id != rows.first?.id {
-                                        Divider().overlay(Color.macLine)
+                                        Divider().overlay(Color.regularLine)
                                     }
                                 }
                         }
@@ -134,8 +134,8 @@
                 .scrollIndicators(.hidden)
                 .scrollBounceBehavior(.basedOnSize)
                 .frame(height: min(contentHeight, Metrics.listMaxHeight))
-                .background(Color.macChromeButton, in: listShape)
-                .overlay(listShape.strokeBorder(Color.macLine, lineWidth: .borderWidthHairline))
+                .background(Color.regularChromeButton, in: listShape)
+                .overlay(listShape.strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline))
             }
         }
 
@@ -169,16 +169,16 @@
             if let onUploadMore {
                 Button(action: onUploadMore) {
                     HStack(spacing: .space4) {
-                        IconKit.upload.iconFrame(MacActionMenuMetrics.iconSize)
+                        IconKit.upload.iconFrame(ActionMenuMetrics.iconSize)
                         Text(L10n.Uploads.uploadMore)
                     }
                 }
-                .buttonStyle(.macDS(.primary))
+                .buttonStyle(.regularDS(.outline))
                 .fixedSize()
             }
             if canRetryFailed {
                 Button(L10n.Common.retryFailed, action: onRetryFailed)
-                    .buttonStyle(.macDS(.secondary))
+                    .buttonStyle(.regularDS(.outline))
                     .fixedSize()
             }
         }
@@ -186,13 +186,28 @@
         @ViewBuilder
         private var trailingButtons: some View {
             Button(L10n.Common.clearFinished, action: onClear)
-                .buttonStyle(.macDS(.secondary))
+                .buttonStyle(.regularDS(.outline))
                 .disabled(!canClear)
                 .fixedSize()
             Button(L10n.Common.done, action: onMinimize ?? onClose)
-                .buttonStyle(.macDS(.secondary))
+                .buttonStyle(.regularDS(.primary))
                 .keyboardShortcut(.defaultAction)
                 .fixedSize()
+        }
+
+        @ViewBuilder
+        private func statusDetail(_ status: TransferQueueRow.Status) -> some View {
+            switch status {
+            case let .running(progress, _):
+                RegularProgressBar(value: progress, tint: progressTint)
+                    .padding(.top, .space4)
+            case let .failed(message):
+                DSNote(message, kind: .error, surface: .text)
+                    .lineLimit(2)
+                    .help(message)
+            case .waiting, .done:
+                EmptyView()
+            }
         }
 
         private func rowView(_ row: TransferQueueRow) -> some View {
@@ -204,14 +219,14 @@
                         HStack(alignment: .firstTextBaseline, spacing: .space4) {
                             Text(row.name)
                                 .type(.body2(.semibold))
-                                .foregroundStyle(isWaiting(row) ? Color.secondaryDS : Color.primaryDS)
+                                .foregroundStyle(row.status.nameTint)
                                 .lineLimit(2)
                                 .truncationMode(.middle)
                             statusBadge(row.status)
                         }
                         if case let .running(progress, detail) = row.status {
                             Spacer(minLength: .zero)
-                            MacTransferProgressLabel(timeLeft: detail, fraction: progress)
+                            RegularTransferProgressLabel(timeLeft: detail, fraction: progress)
                         }
                     }
                     if let subtitle = row.subtitle {
@@ -219,18 +234,7 @@
                             .type(.body3(.regular), style: .secondary)
                             .monospacedDigit()
                     }
-                    switch row.status {
-                    case let .running(progress, _):
-                        MacProgressBar(value: progress, tint: progressTint)
-                            .padding(.top, .space4)
-                    case let .failed(message):
-                        Text(message)
-                            .type(.body3(.semibold), style: .error)
-                            .lineLimit(2)
-                            .help(message)
-                    case .waiting, .done:
-                        EmptyView()
-                    }
+                    statusDetail(row.status)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 trailingButton(row)
@@ -242,49 +246,33 @@
 
         @ViewBuilder
         private func statusBadge(_ status: TransferQueueRow.Status) -> some View {
-            switch status {
-            case .done:
-                Text(IconKit.checkmarkCircleFill)
+            if let badge = status.badge {
+                Text(badge.icon)
                     .type(.body3(.regular))
-                    .foregroundStyle(Color.positiveText)
-                    .accessibilityLabel(L10n.Common.done)
-            case .failed:
-                Text(IconKit.errorFill)
-                    .type(.body3(.regular))
-                    .foregroundStyle(Color.negativeText)
-                    .accessibilityHidden(true)
-            case .waiting, .running:
-                EmptyView()
+                    .foregroundStyle(badge.tint)
+                    .accessibilityLabel(badge.label ?? "")
+                    .accessibilityHidden(badge.label == nil)
             }
         }
 
-        private func isWaiting(_ row: TransferQueueRow) -> Bool {
-            if case .waiting = row.status {
-                true
-            } else {
-                false
+        private func trailingButton(_ row: TransferQueueRow) -> some View {
+            HStack(spacing: .space4) {
+                ForEach(row.status.macActions, id: \.self) { action in
+                    actionButton(action, row: row)
+                }
             }
         }
 
         @ViewBuilder
-        private func trailingButton(_ row: TransferQueueRow) -> some View {
-            switch row.status {
-            case .waiting, .running:
-                MacIconButton(IconKit.close, label: L10n.Common.cancel, size: .mini, tint: .secondaryDS) {
+        private func actionButton(_ action: TransferRowAction, row: TransferQueueRow) -> some View {
+            switch action {
+            case .cancel, .clear:
+                DSIconButton(action.macIcon, label: action.label, size: .tiny, tint: action.macTint) {
                     onCancel(row.id)
                 }
-            case .done:
-                rowCircleButton(IconKit.closeCircle, tint: .secondaryDS, label: L10n.Common.clear) {
-                    onCancel(row.id)
-                }
-            case .failed:
-                HStack(spacing: .space4) {
-                    rowCircleButton(IconKit.retryCircleFill, tint: .accentText, label: L10n.Common.retry) {
-                        onRetry(row.id)
-                    }
-                    rowCircleButton(IconKit.closeCircle, tint: .secondaryDS, label: L10n.Common.clear) {
-                        onCancel(row.id)
-                    }
+            case .retry:
+                rowCircleButton(action.macIcon, tint: action.macTint, label: action.label) {
+                    onRetry(row.id)
                 }
             }
         }
@@ -334,10 +322,15 @@
 
     #Preview("Queue") {
         queuePreview([
-            TransferQueueRow(id: UUID(), name: "notes.txt", status: .done("Projects"), subtitle: "2 KB"),
             TransferQueueRow(
                 id: UUID(),
-                name: "beach.jpg",
+                name: SampleName.notesText,
+                status: .done(SampleName.projects),
+                subtitle: "2 KB"
+            ),
+            TransferQueueRow(
+                id: UUID(),
+                name: SampleName.beachJPG,
                 status: .running(progress: 0.42, detail: "12s left"),
                 subtitle: "4.2 MB"
             ),
@@ -352,7 +345,7 @@
 
     #Preview("Light, no failures") {
         queuePreview([
-            TransferQueueRow(id: UUID(), name: "budget.xlsx", status: .done("Projects")),
+            TransferQueueRow(id: UUID(), name: SampleName.budgetXLSX, status: .done(SampleName.projects)),
             TransferQueueRow(
                 id: UUID(),
                 name: "logo-final.png",

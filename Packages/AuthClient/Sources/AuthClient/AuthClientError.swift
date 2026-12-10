@@ -1,3 +1,5 @@
+import NetworkClient
+
 public enum AuthClientError: Error, Equatable, Sendable {
     case invalidCredentials
     case sessionExpired
@@ -28,4 +30,18 @@ public enum AuthClientError: Error, Equatable, Sendable {
     case clientCertificateRequired
     /// The installed client certificate was refused by the server.
     case clientCertificateRejected
+}
+
+public extension AuthClientError {
+    var isSessionRejection: Bool {
+        switch self {
+        case .sessionExpired, .sessionCookieMissing, .invalidCredentials,
+             .server(statusCode: HTTPStatus.unauthorized.rawValue):
+            true
+        case .server, .network, .decoding, .keychain, .noAuthMethodsEnabled, .oidcCancelled, .oidcFailed,
+             .secondFactorRequired, .invalidCode, .secondFactorExpired, .rateLimited,
+             .clientCertificateRequired, .clientCertificateRejected:
+            false
+        }
+    }
 }

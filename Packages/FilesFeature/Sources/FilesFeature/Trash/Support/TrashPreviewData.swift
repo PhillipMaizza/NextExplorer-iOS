@@ -2,7 +2,6 @@ import ComposableArchitecture
 import CoreModels
 import Foundation
 
-/// Fixed trash contents for previews: one of each kind of row the screens draw.
 @MainActor
 enum TrashPreviewData {
     private enum Constants {
@@ -11,7 +10,7 @@ enum TrashPreviewData {
         static let retentionDays = 30
     }
 
-    static let serverURL = URL(string: "https://files.example.com")!
+    static let serverURL = ServerSettingsPreview.serverURL
 
     static let items: [TrashItem] = [
         TrashItem(
@@ -38,7 +37,7 @@ enum TrashPreviewData {
         ),
         TrashItem(
             id: "t3",
-            name: "notes.txt",
+            name: SampleName.notesText,
             size: 512,
             deletedAt: Constants.deletedAt,
             expiresAt: Constants.deletedAt,
@@ -50,7 +49,7 @@ enum TrashPreviewData {
 
     static let entries: [TrashEntry] = [
         TrashEntry(name: "Summer", isDirectory: true, shareCount: 1),
-        TrashEntry(name: "beach.jpg", size: 1_024_000, modifiedAt: Constants.deletedAt),
+        TrashEntry(name: SampleName.beachJPG, size: 1_024_000, modifiedAt: Constants.deletedAt),
         TrashEntry(name: "itinerary.md", size: 2048, modifiedAt: Constants.deletedAt),
     ]
 

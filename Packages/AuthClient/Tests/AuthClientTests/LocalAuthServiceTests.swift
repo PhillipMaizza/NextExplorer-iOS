@@ -139,7 +139,7 @@ struct LocalAuthServiceTests {
     private static let transportCases = [
         TransportCase(networkError: .clientCertificateRequired, expected: .clientCertificateRequired),
         TransportCase(networkError: .clientCertificateRejected, expected: .clientCertificateRejected),
-        TransportCase(networkError: .offline, expected: .network("offline")),
+        TransportCase(networkError: .offline, expected: .network(TestFailure.offline)),
         TransportCase(networkError: .timedOut, expected: .network("timedOut")),
         TransportCase(networkError: .transport(TestFailure.offline), expected: .network("transport(\"offline\")")),
     ]

@@ -51,12 +51,12 @@ extension LocalThumbnailStore {
         static let maxPixel: CGFloat = 320
         static let jpegQuality: CGFloat = 0.8
         static let maxEntries = 500
-        static let maxTotalBytes: Int64 = 32 * 1024 * 1024
+        static let maxTotalBytes: Int64 = .init(32 * ByteSize.mebibyte)
         static let maxEntryBytes = 512 * 1024
         /// Larger originals are not seeded: decoding them would cost the share extension time and
         /// memory it does not have.
-        static let maxSourceBytes: Int64 = 64 * 1024 * 1024
-        static let maxAge: TimeInterval = 7 * 24 * 60 * 60
+        static let maxSourceBytes: Int64 = .init(64 * ByteSize.mebibyte)
+        static let maxAge: TimeInterval = 7 * TimeInterval.day
         /// The phone's and the server's clocks can disagree: a file modified up to this long
         /// before the upload started still counts as the uploaded one.
         static let clockTolerance: TimeInterval = 60 * 60
@@ -126,61 +126,60 @@ extension LocalThumbnailStore {
         }
 
         func seed(_ entry: Entry, scope: String, path: String) {
-            lock.lock()
-            defer { lock.unlock() }
-            guard let url = fileURL(scope: scope, path: path), let data = try? JSONEncoder().encode(entry),
-                  data.count <= Constants.maxEntryBytes else { return }
-            try? cacheDirectory?.write(
-                data,
-                to: url,
-                maxEntries: Constants.maxEntries,
-                maxTotalBytes: Constants.maxTotalBytes
-            )
+            lock.withLock {
+                guard let url = fileURL(scope: scope, path: path), let data = try? JSONEncoder().encode(entry),
+                      data.count <= Constants.maxEntryBytes else { return }
+                try? cacheDirectory?.write(
+                    data,
+                    to: url,
+                    maxEntries: Constants.maxEntries,
+                    maxTotalBytes: Constants.maxTotalBytes
+                )
+            }
         }
 
         func thumbnail(scope: String, path: String, size: Int64, modified: Date) -> Data? {
-            lock.lock()
-            defer { lock.unlock() }
-            guard let url = fileURL(scope: scope, path: path), let data = try? Data(contentsOf: url),
-                  let entry = try? JSONDecoder().decode(Entry.self, from: data) else { return nil }
-            guard entry.matches(size: size, modified: modified, now: now()) else {
-                try? FileManager.default.removeItem(at: url)
-                return nil
+            lock.withLock {
+                guard let url = fileURL(scope: scope, path: path), let data = try? Data(contentsOf: url),
+                      let entry = try? JSONDecoder().decode(Entry.self, from: data) else { return nil }
+                guard entry.matches(size: size, modified: modified, now: now()) else {
+                    try? FileManager.default.removeItem(at: url)
+                    return nil
+                }
+                return entry.jpeg
             }
-            return entry.jpeg
         }
 
         func remove(scope: String, path: String) {
-            lock.lock()
-            defer { lock.unlock() }
-            guard let url = fileURL(scope: scope, path: path) else { return }
-            try? FileManager.default.removeItem(at: url)
+            lock.withLock {
+                guard let url = fileURL(scope: scope, path: path) else { return }
+                try? FileManager.default.removeItem(at: url)
+            }
         }
 
         func clearAll() {
-            lock.lock()
-            defer { lock.unlock() }
-            cacheDirectory?.removeAll()
+            lock.withLock {
+                cacheDirectory?.removeAll()
+            }
         }
 
         func clear(scope: String) {
-            lock.lock()
-            defer { lock.unlock() }
-            cacheDirectory?.removeEntries(withPrefix: CacheAccountScope.namePrefix(for: scope))
+            lock.withLock {
+                cacheDirectory?.removeEntries(withPrefix: CacheAccountScope.namePrefix(for: scope))
+            }
         }
 
         func totalSizeBytes() -> Int64 {
-            lock.lock()
-            defer { lock.unlock() }
-            return cacheDirectory?
-                .totalSizeBytes(withPrefix: CacheAccountScope.namePrefix(for: CacheAccountScope.current)) ?? 0
+            lock.withLock {
+                cacheDirectory?
+                    .totalSizeBytes(withPrefix: CacheAccountScope.namePrefix(for: CacheAccountScope.current)) ?? 0
+            }
         }
 
         func asStore() -> LocalThumbnailStore {
             LocalThumbnailStore(
                 seed: { fileURL, type, path, scope, startedAt in
-                    let size = (try? fileURL.resourceValues(forKeys: [.fileSizeKey]).fileSize)
-                        .flatMap { Int64($0) } ?? 0
+                    let size = DiskSpace.size(of: fileURL)
                     guard let jpeg = LocalThumbnailStore.jpeg(for: fileURL, type: type, size: size) else { return }
                     self.seed(Entry(size: size, startedAt: startedAt, jpeg: jpeg), scope: scope, path: path)
                 },

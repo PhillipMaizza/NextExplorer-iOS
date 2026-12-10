@@ -33,21 +33,19 @@ enum FavoriteIcon {
 
     /// Drops an `"outline:"` / `"solid:"` prefix, returning the bare Heroicon name.
     static func bareName(_ token: String?) -> String? {
-        guard let token = token?.trimmingCharacters(in: .whitespacesAndNewlines), !token.isEmpty else { return nil }
+        guard let token = token?.trimmed, !token.isEmpty else { return nil }
         if let colon = token.firstIndex(of: ":") {
             return String(token[token.index(after: colon)...])
         }
         return token
     }
 
-    /// `true` when the stored token asks for the filled (solid) weight.
     static func isFilled(_ token: String?) -> Bool {
-        guard let token = token?.trimmingCharacters(in: .whitespacesAndNewlines),
+        guard let token = token?.trimmed,
               let colon = token.firstIndex(of: ":") else { return false }
         return token[..<colon].lowercased() == "solid"
     }
 
-    /// The token to persist for a bare name + weight.
     static func token(name: String, filled: Bool) -> String {
         "\(filled ? "solid" : "outline"):\(name)"
     }

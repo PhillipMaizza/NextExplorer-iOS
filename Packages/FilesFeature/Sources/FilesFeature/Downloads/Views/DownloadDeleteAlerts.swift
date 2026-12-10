@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import DesignSystem
 import Localization
 import SwiftUI
@@ -42,9 +43,7 @@ private struct DownloadDeleteAlerts: ViewModifier {
                     // deletes on the server: this one only ever touches the local copy.
                     message: L10n.Downloads.deleteSingleMessage,
                     confirmTitle: L10n.Common.delete,
-                    dismissTitle: L10n.Common.cancel,
                     role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
                     onConfirm: { store.send(.deleteConfirmed) },
                     onDismiss: { store.send(.deleteCancelled) }
                 )
@@ -55,9 +54,7 @@ private struct DownloadDeleteAlerts: ViewModifier {
                     title: bulkDeleteConfirmationTitle,
                     message: L10n.Downloads.deleteBulkMessage,
                     confirmTitle: L10n.Common.delete,
-                    dismissTitle: L10n.Common.cancel,
                     role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
                     onConfirm: { store.send(.bulkDeleteConfirmed) },
                     onDismiss: { store.send(.bulkDeleteCancelled) }
                 )
@@ -75,7 +72,7 @@ extension View {
     var state = OfflineTabFeature.State()
     state.deleteConfirmationItem = LocalDownload(
         url: URL(fileURLWithPath: "/tmp/report.pdf"),
-        fileName: "report.pdf",
+        fileName: SampleName.reportPDF,
         size: 1_200_000,
         modifiedDate: Date()
     )

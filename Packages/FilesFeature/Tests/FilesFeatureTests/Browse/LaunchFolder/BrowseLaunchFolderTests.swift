@@ -17,8 +17,8 @@ struct BrowseLaunchFolderTests {
 
     private let launchFolders = LaunchFolderClient.inMemory()
     private let folder = FileItem(
-        name: TestFolder.photos,
-        path: TestFolder.media,
+        name: SampleName.photos,
+        path: SampleName.media,
         dateModified: MockDate.date,
         size: 0,
         kind: FileItem.directoryKind
@@ -30,8 +30,8 @@ struct BrowseLaunchFolderTests {
         } operation: {
             BrowseFeature.State(
                 serverURL: BrowseTestSupport.serverURL,
-                directoryPath: TestFolder.media,
-                title: TestFolder.media
+                directoryPath: SampleName.media,
+                title: SampleName.media
             )
         }
         return TestStore(initialState: state) {
@@ -47,7 +47,7 @@ struct BrowseLaunchFolderTests {
 
         await store.send(.launchFolderToggled(folder)) {
             $0.$launchFolder.withLock { $0 = folder.id }
-            $0.launchFolderNotice = L10n.Browse.launchFolderSet(TestFolder.photos)
+            $0.launchFolderNotice = L10n.Browse.launchFolderSet(SampleName.photos)
         }
         #expect(launchFolders.load(Constants.account) == folder.id)
 
@@ -63,11 +63,11 @@ struct BrowseLaunchFolderTests {
         let store = makeStore()
         await store.send(.launchFolderToggled(folder)) {
             $0.$launchFolder.withLock { $0 = folder.id }
-            $0.launchFolderNotice = L10n.Browse.launchFolderSet(TestFolder.photos)
+            $0.launchFolderNotice = L10n.Browse.launchFolderSet(SampleName.photos)
         }
         let renamed = FileItem(
             name: Constants.renamedPhotos,
-            path: TestFolder.media,
+            path: SampleName.media,
             dateModified: MockDate.date,
             size: 0,
             kind: FileItem.directoryKind
@@ -77,12 +77,12 @@ struct BrowseLaunchFolderTests {
             originalID: folder.id,
             renamed: renamed
         )))) {
-            $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamed, previousName: TestFolder.photos))] }
+            $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamed, previousName: SampleName.photos))] }
             $0.$launchFolder.withLock { $0 = renamed.id }
         }
         #expect(launchFolders.load(Constants.account) == renamed.id)
 
-        let entry = FileUndoEntry(.renamed(renamed, previousName: TestFolder.photos))
+        let entry = FileUndoEntry(.renamed(renamed, previousName: SampleName.photos))
         await store.send(.undoResponse(.success(entry))) {
             $0.$redoStack.withLock { $0 = [entry] }
             $0.$launchFolder.withLock { $0 = folder.id }
@@ -107,12 +107,12 @@ struct BrowseLaunchFolderTests {
         let store = makeStore()
         await store.send(.launchFolderToggled(folder)) {
             $0.$launchFolder.withLock { $0 = folder.id }
-            $0.launchFolderNotice = L10n.Browse.launchFolderSet(TestFolder.photos)
+            $0.launchFolderNotice = L10n.Browse.launchFolderSet(SampleName.photos)
         }
         let outcome = BrowseFeature.TransferOutcome(
             result: TransferResult(
                 destination: TestFolder.archive,
-                items: [TransferResult.Entry(from: TestFolder.media, to: "Archive/Media")]
+                items: [TransferResult.Entry(from: SampleName.media, to: "Archive/Media")]
             ),
             operation: .move,
             shouldClearClipboard: false
@@ -129,7 +129,7 @@ struct BrowseLaunchFolderTests {
     @Test("Undoing a move of a folder above the launch folder carries it back")
     func followsAnUndoneMove() {
         let moved = FileItem(
-            name: TestFolder.media,
+            name: SampleName.media,
             path: TestFolder.archive,
             dateModified: MockDate.date,
             size: 0,
@@ -138,7 +138,7 @@ struct BrowseLaunchFolderTests {
         let moves = BrowseFeature.launchFolderMoves(of: FileUndoEntry(.moved([
             FileUndoEntry.MovedItem(item: moved, originalParent: ""),
         ])))
-        #expect(moves.map(\.from) == [TestFolder.media])
+        #expect(moves.map(\.from) == [SampleName.media])
         #expect(moves.map(\.to) == ["Archive/Media"])
     }
 }

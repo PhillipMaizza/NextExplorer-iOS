@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import FilesClient
 import Foundation
 import PhotosUI
@@ -197,7 +198,7 @@ extension UploadStagingClient: DependencyKey {
 
     /// Files older than this in `UploadStagingLocation` cannot belong to a live upload or an
     /// open review sheet, so `sweepStale` deletes them.
-    private static let staleStagingAge: TimeInterval = 24 * 60 * 60
+    private static let staleStagingAge: TimeInterval = .day
 
     /// Benign no op default: staging yields nothing, `discard` / `sweepStale` are no ops.
     /// Suites that exercise staging behaviour override `stageDocuments` / `stagePhotos` with a

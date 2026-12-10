@@ -64,6 +64,22 @@ public struct DownloadSaveRequest: Equatable, Sendable {
                 try local { try move(temporary, to: destination) }
                 return destination
             }
+            return try await saveFolder(
+                item,
+                to: destination,
+                serverURL: serverURL,
+                filesClient: filesClient,
+                onProgress: onProgress
+            )
+        }
+
+        private static func saveFolder(
+            _ item: FileItem,
+            to destination: URL,
+            serverURL: URL,
+            filesClient: FilesClient,
+            onProgress: @escaping @Sendable (TransferProgress) -> Void
+        ) async throws -> URL {
             // Strict: a subfolder that can't be listed fails the save instead of leaving it out.
             let files = try await OfflineDownloadsFeature.enumerate(
                 roots: [item], serverURL: serverURL, filesClient: filesClient, skipsUnreadableFolders: false

@@ -1,4 +1,5 @@
 import Foundation
+import Localization
 import NetworkClient
 
 /// Why an upload did not go through, as far as the user can act on it.
@@ -33,6 +34,17 @@ public enum UploadFailureCause: String, Codable, CaseIterable, Sendable {
             return .network
         }
         return .other
+    }
+
+    func text(count: Int) -> String {
+        switch self {
+        case .unauthorized: L10n.ShareUpload.failureUnauthorized(count)
+        case .forbidden: L10n.ShareUpload.failureForbidden(count)
+        case .serverFull: L10n.ShareUpload.failureServerFull(count)
+        case .tooLarge: L10n.ShareUpload.failureTooLarge(count)
+        case .network: L10n.ShareUpload.failureNetwork(count)
+        case .other: L10n.ShareUpload.failureOther(count)
+        }
     }
 }
 
@@ -144,16 +156,13 @@ struct Manifest: Codable, Equatable {
     }
 
     static func touchedAt(_ directory: URL) -> Date? {
-        let values = try? directory.appendingPathComponent(fileName)
-            .resourceValues(forKeys: [.contentModificationDateKey])
-        return values?.contentModificationDate
+        directory.appendingPathComponent(fileName).modifiedAt
     }
 
     static func results(in directory: URL) -> [Int: UploadResult] {
         let folder = directory.appendingPathComponent(resultsFolder, isDirectory: true)
-        let names = (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
         var results: [Int: UploadResult] = [:]
-        for name in names {
+        for name in FileManager.default.names(in: folder) {
             guard
                 let index = Int(name),
                 let data = try? Data(contentsOf: folder.appendingPathComponent(name)),
@@ -187,8 +196,7 @@ struct Manifest: Codable, Equatable {
 
     /// When the batch was finished, or `nil` while it has not been.
     static func claimedAt(_ directory: URL) -> Date? {
-        let values = try? markerURL(directory).resourceValues(forKeys: [.contentModificationDateKey])
-        return values?.contentModificationDate
+        markerURL(directory).modifiedAt
     }
 
     private static func markerURL(_ directory: URL) -> URL {
@@ -196,7 +204,6 @@ struct Manifest: Codable, Equatable {
     }
 }
 
-/// One file that did not go through.
 public struct FailedUpload: Equatable, Sendable {
     public var name: String
     public var cause: UploadFailureCause

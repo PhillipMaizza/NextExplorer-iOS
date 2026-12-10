@@ -63,8 +63,7 @@ struct ThumbnailSettingsFeatureTests {
 
         await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.settingsResponse.success) {
-            $0.phase = .loaded
-            $0.isUnavailable = true
+            $0.phase = .unavailable
         }
     }
 
@@ -100,9 +99,9 @@ struct ThumbnailSettingsFeatureTests {
         await store.send(.qualityChanged(40)) { $0.draft.quality = 40 }
         #expect(store.state.isDirty)
 
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.success) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.loaded = echoed
             $0.draft = echoed
         }
@@ -158,16 +157,83 @@ struct ThumbnailSettingsFeatureTests {
     @Test
     func aSaveFailureSurfacesTheMessageAndKeepsTheDraft() async {
         let store = store(state: loadedState(draft: ThumbnailSettings(quality: 30)), update: { _ in
-            throw FilesClientError.serverMessage(statusCode: 403, message: "Admin access required for system settings.")
+            throw FilesClientError.serverMessage(statusCode: 403, message: TestFailure.adminRequiredForSystemSettings)
         })
 
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.failure) {
-            $0.isSaving = false
-            $0.errorMessage = "Admin access required for system settings."
+            $0.phase = .loaded
+            $0.errorMessage = TestFailure.adminRequiredForSystemSettings
         }
 
         #expect(store.state.draft == ThumbnailSettings(quality: 30))
         #expect(store.state.isDirty)
+    }
+
+    @Test
+    func aSaveInFlightIgnoresAReloadAndALateLoadAnswer() async {
+        var saving = loadedState()
+        saving.phase = .saving
+        let store = store(state: saving)
+
+        await store.send(.onAppear)
+        await store.send(.settingsResponse(.success(SystemSettings(thumbnails: ThumbnailSettings(size: 99)))))
+        await store.send(.settingsResponse(.failure(.offline)))
+    }
+
+    @Test
+    func aLaterLoadWithThumbnailsLeavesTheUnavailableState() async {
+        var unavailable = ThumbnailSettingsFeature.State(serverURL: serverURL)
+        unavailable.phase = .unavailable
+        let store = store(state: unavailable)
+
+        await store.send(.onAppear)
+        await store.receive(\.settingsResponse.success) {
+            $0.phase = .loaded
+            $0.loaded = ThumbnailSettings()
+        }
+    }
+
+    @Test
+    func aFailedReloadKeepsTheNotAnAdminState() async {
+        var unavailable = ThumbnailSettingsFeature.State(serverURL: serverURL)
+        unavailable.phase = .unavailable
+        let store = store(state: unavailable)
+
+        await store.send(.settingsResponse(.failure(.offline)))
+    }
+
+    @Test
+    func aFailedReloadOverEditsKeepsTheFormAndShowsTheMessage() async {
+        let store = store(state: loadedState(draft: ThumbnailSettings(size: 123)))
+
+        await store.send(.settingsResponse(.failure(.offline))) {
+            $0.errorMessage = L10n.Error.offline
+        }
+    }
+
+    @Test
+    func startingASaveCancelsALoadStillInFlight() async {
+        let gate = AsyncGate()
+        let store = TestStore(initialState: loadedState()) {
+            ThumbnailSettingsFeature()
+        } withDependencies: {
+            $0.filesClient.fetchSystemSettings = { _ in
+                try await gate.wait()
+                return SystemSettings(thumbnails: ThumbnailSettings(size: 99))
+            }
+            $0.filesClient.updateThumbnailSettings = { _, settings in settings }
+        }
+
+        await store.send(.onAppear) { $0.phase = .loading }
+        await store.send(.qualityChanged(40)) { $0.draft.quality = 40 }
+        await store.send(.saveTapped) { $0.phase = .saving }
+        await store.receive(\.saveResponse.success) {
+            $0.phase = .loaded
+            $0.loaded = ThumbnailSettings(quality: 40)
+            $0.draft = ThumbnailSettings(quality: 40)
+        }
+        await store.receive(.delegate(.saved))
+        gate.open()
     }
 }

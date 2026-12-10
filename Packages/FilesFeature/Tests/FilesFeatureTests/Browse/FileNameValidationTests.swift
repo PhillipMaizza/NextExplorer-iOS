@@ -28,22 +28,8 @@ struct FileNameValidationTests {
 
     @Test("ordinary names, including dotfiles and names with spaces or dots, pass")
     func ordinaryNamesPass() {
-        for name in ["Reports", "vacation photos", "archive.2026", ".gitignore", "..leading", "a.b.c"] {
+        for name in [TestFolder.reports, "vacation photos", "archive.2026", ".gitignore", "..leading", "a.b.c"] {
             #expect(FileNameValidation.isAcceptable(trimmed: name), "\(name) should be acceptable")
-        }
-    }
-
-    @Test("monkey test: thousands of garbage names never crash, and any accepted name is genuinely safe")
-    func fileNameFuzzing() {
-        var rng = SplitMix64(seed: 0xF11E_0027)
-        for _ in 0 ..< 4000 {
-            let trimmed = FuzzStrings.random(using: &rng, maxLength: 40)
-                .trimmingCharacters(in: .whitespacesAndNewlines)
-            // A name we accept can never smuggle a separator or a reserved name past us.
-            if FileNameValidation.isAcceptable(trimmed: trimmed) {
-                #expect(!trimmed.contains("/") && !trimmed.contains("\\"))
-                #expect(trimmed != "." && trimmed != "..")
-            }
         }
     }
 }

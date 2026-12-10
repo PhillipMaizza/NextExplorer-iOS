@@ -1,25 +1,12 @@
 import CoreModels
 import Testing
+import TestUtils
 
 struct ServerFeaturesOfficeTests {
     @Test("ServerFeatures reads the file types ONLYOFFICE opens, lowercased")
     func decodesOfficeExtensions() throws {
         let features = try CoreModelsFixture.serverFeaturesOnlyOfficeEnabled.decode(ServerFeatures.self)
-        #expect(features.officeExtensions == [
-            "doc",
-            "docx",
-            "xls",
-            "xlsx",
-            "ppt",
-            "pptx",
-            "odt",
-            "ods",
-            "odp",
-            "rtf",
-            "txt",
-            "pdf",
-            "csv",
-        ])
+        #expect(features.officeExtensions == TestKind.officeEditorTypes)
     }
 
     @Test("ONLYOFFICE on with no ONLYOFFICE_FILE_EXTENSIONS opens the web app's default types", arguments: [

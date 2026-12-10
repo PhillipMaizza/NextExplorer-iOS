@@ -30,7 +30,7 @@ extension FilesClientLiveTests {
                 path: "Archives",
                 dateModified: MockDate.date,
                 size: 0,
-                kind: "zip"
+                kind: TestKind.archive
             )
 
             _ = try await makeClient().downloadRawFile(serverURL, item)
@@ -41,6 +41,30 @@ extension FilesClientLiveTests {
             let body = try #require(StubURLProtocol.capturedRequestBody)
             let bodyJSON = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
             #expect(bodyJSON["path"] == "Archives/bundle.zip")
+        }
+
+        @Test
+        func anOfflineDownloadFinishingAfterTheAccountChangedStoresNothing() async throws {
+            stub(statusCode: 200, body: Data("offline bytes".utf8))
+            let startScope = "offline-scope-a-\(TestID.name())"
+            let scope = LockIsolated(startScope)
+            StubURLProtocol.onRequest = { scope.setValue("offline-scope-b-\(TestID.name())") }
+            defer { StubURLProtocol.onRequest = nil }
+            let service = FilesService(
+                networkClient: .live(protocolClasses: [StubURLProtocol.self]),
+                activeScope: { scope.value }
+            )
+            let item = FileItem(
+                name: "\(TestID.name()).\(TestKind.text)", path: TestFolder.docs,
+                dateModified: MockDate.date, size: 13, kind: TestKind.text
+            )
+            defer { OfflineFileStore.liveValue.removeAccount(startScope) }
+
+            await #expect(throws: CancellationError.self) {
+                _ = try await service.offlineDownloadFile(serverURL: serverURL, item: item)
+            }
+
+            #expect(OfflineCache.localURL(for: item, scope: startScope) == nil)
         }
 
         @Test
@@ -95,7 +119,13 @@ extension FilesClientLiveTests {
         @Test
         func downloadRawFileMapsAccessDeniedToAServerError() async throws {
             stub(statusCode: 403, body: Data())
-            let item = FileItem(name: "secret.docx", path: "", dateModified: MockDate.date, size: 0, kind: "docx")
+            let item = FileItem(
+                name: "secret.docx",
+                path: "",
+                dateModified: MockDate.date,
+                size: 0,
+                kind: TestKind.word
+            )
             await #expect(throws: FilesClientError.forbidden(message: nil)) {
                 _ = try await makeClient().downloadRawFile(serverURL, item)
             }
@@ -110,7 +140,7 @@ extension FilesClientLiveTests {
             )
             StubURLProtocol.capturedRequest = nil
             let folder = FileItem(
-                name: TestFolder.photos,
+                name: SampleName.photos,
                 path: TestFolder.files,
                 dateModified: MockDate.date,
                 size: 0,
@@ -126,18 +156,18 @@ extension FilesClientLiveTests {
             #expect(request.url?.path == "/api/download")
             let body = try #require(StubURLProtocol.capturedRequestBody)
             let bodyJSON = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
-            #expect(bodyJSON == ["path": "Files/Photos"])
+            #expect(bodyJSON == ["path": TestPath.filesPhotos])
         }
 
         @Test
         func downloadItemMapsAServerErrorAndLeavesNoFileBehind() async throws {
             stub(statusCode: 500, body: Data())
             let item = FileItem(
-                name: "movie.mkv",
+                name: TestFile.movie,
                 path: TestFolder.files,
                 dateModified: MockDate.date,
                 size: 0,
-                kind: "mkv"
+                kind: TestKind.mkv
             )
             await #expect(throws: FilesClientError.server(statusCode: 500)) {
                 _ = try await makeClient().downloadItem(serverURL, item) { _ in }
@@ -149,11 +179,11 @@ extension FilesClientLiveTests {
             let responseJSON = try FilesClientFixture.uploadRenamedNotesCopy.string()
             stub(statusCode: 200, body: Data(responseJSON.utf8))
             StubURLProtocol.capturedRequest = nil
-            let fileURL = try makeTempFile(TestFile.notes, contents: Constants.uploadBody)
+            let fileURL = try makeTempFile(SampleName.notesText, contents: Constants.uploadBody)
             defer { try? FileManager.default.removeItem(at: fileURL) }
 
             try await makeClient()
-                .uploadFile(serverURL, fileURL, TestFile.notes, TestFolder.inbox) { _ in }
+                .uploadFile(serverURL, fileURL, SampleName.notesText, TestFolder.inbox) { _ in }
 
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.httpMethod == HTTPMethod.post.rawValue)
@@ -193,11 +223,11 @@ extension FilesClientLiveTests {
         func uploadFileSurfacesTheServerMessageOnRejection() async throws {
             let errorJSON = try FilesClientFixture.uploadErrorForbidden.string()
             stub(statusCode: 403, body: Data(errorJSON.utf8))
-            let fileURL = try makeTempFile(TestFile.notes, contents: "x")
+            let fileURL = try makeTempFile(SampleName.notesText, contents: "x")
             defer { try? FileManager.default.removeItem(at: fileURL) }
 
             await #expect(throws: FilesClientError.forbidden(message: "Cannot upload files to this path.")) {
-                try await makeClient().uploadFile(serverURL, fileURL, TestFile.notes, TestFolder.inbox) { _ in }
+                try await makeClient().uploadFile(serverURL, fileURL, SampleName.notesText, TestFolder.inbox) { _ in }
             }
         }
     }

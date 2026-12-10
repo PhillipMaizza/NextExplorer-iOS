@@ -6,16 +6,6 @@
 
     private enum Metrics {
         static let pictureSize: CGFloat = 160
-        static let noticeIconSize: CGFloat = .size16
-    }
-
-    struct MacPeekFallback: Equatable {
-        let item: FileItem
-        let serverURL: URL
-    }
-
-    extension EnvironmentValues {
-        @Entry var macPeekFallback: MacPeekFallback?
     }
 
     @MainActor
@@ -35,7 +25,7 @@
 
         var body: some View {
             VStack(spacing: .space12) {
-                MacFileTile(item: item, serverURL: serverURL, size: Metrics.pictureSize, shouldShowPlayBadge: false)
+                FileTile(item: item, serverURL: serverURL, size: Metrics.pictureSize, shouldShowPlayBadge: false)
                     .accessibilityHidden(true)
                 Text(item.name)
                     .type(.subtitle1)
@@ -47,17 +37,7 @@
                     .type(.body3(.regular), style: .secondary)
                     .monospacedDigit()
                 if let notice = message {
-                    Label {
-                        Text(notice)
-                    } icon: {
-                        IconKit.warning
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: Metrics.noticeIconSize, height: Metrics.noticeIconSize)
-                            .foregroundStyle(Color.negative)
-                    }
-                    .type(.body3(.regular), style: .secondary)
-                    .multilineTextAlignment(.center)
+                    DSNote(notice, kind: .error, surface: .text, alignment: .center)
                 }
                 actions
                     .padding(.top, .space8)
@@ -67,10 +47,10 @@
         }
 
         private var actions: some View {
-            HStack(spacing: .space12) {
+            HStack(alignment: .top, spacing: .space12) {
                 if let onRetry {
                     Button(L10n.Common.retry, action: onRetry)
-                        .buttonStyle(.macDS(.secondary))
+                        .buttonStyle(.regularDS(.outline))
                 }
                 MacOpenWithSplitButton(source: .remote(item, serverURL: serverURL))
             }
@@ -78,17 +58,17 @@
     }
 
     private enum PreviewFixture {
-        static let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+        static let serverURL = SampleServer.cloudURL
 
         static func item(_ name: String, kind: String, size: Int64 = 3_100_000) -> FileItem {
-            FileItem(name: name, path: "Documents", dateModified: .distantPast, size: size, kind: kind)
+            FileItem(name: name, path: SampleName.documents, dateModified: .distantPast, size: size, kind: kind)
         }
 
         @MainActor
         static func summary(_ item: FileItem, message: String? = nil, onRetry: (() -> Void)? = nil) -> some View {
             MacPeekFileSummary(item: item, serverURL: serverURL, message: message, onRetry: onRetry)
                 .frame(width: MacPeekMetrics.previewWidth, height: MacPeekMetrics.previewHeight)
-                .background(Color.macCard)
+                .background(Color.regularCard)
         }
     }
 

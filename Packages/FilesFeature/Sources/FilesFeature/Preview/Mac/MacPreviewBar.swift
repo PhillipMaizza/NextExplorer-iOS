@@ -14,7 +14,7 @@
         var body: some View {
             HStack(spacing: .space12) {
                 if let file {
-                    MacFileTile(item: file, size: MacPeekMetrics.iconSize, shouldShowPlayBadge: false)
+                    FileTile(item: file, size: MacPeekMetrics.iconSize, shouldShowPlayBadge: false)
                         .accessibilityHidden(true)
                 }
                 VStack(alignment: .leading, spacing: .space2) {
@@ -33,14 +33,14 @@
                 .frame(maxWidth: .infinity, alignment: .leading)
                 HStack(spacing: .space8) {
                     trailing()
-                    MacIconButton(IconKit.close, label: L10n.PreviewToolbar.close, action: onClose)
+                    DSIconButton(IconKit.close, label: L10n.PreviewToolbar.close, action: onClose)
                         .keyboardShortcut(.cancelAction)
                 }
             }
             .padding(.leading, .space24)
             .padding(.trailing, .space16)
             .padding(.vertical, .space16)
-            .background(Color.macCard)
+            .background(Color.regularCard)
         }
     }
 
@@ -62,18 +62,18 @@
             opacity(isWorking ? .zero : 1)
                 .overlay {
                     if isWorking {
-                        MacSpinner()
+                        RegularSpinner()
                     }
                 }
         }
     }
 
     #Preview("Name only") {
-        Text(verbatim: "notes.txt")
+        Text(verbatim: SampleName.notesText)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .macPreviewBar(title: "notes.txt", onClose: {}) {
+            .macPreviewBar(title: SampleName.notesText, onClose: {}) {
                 Button(L10n.Common.edit) {}
-                    .buttonStyle(.macDS(.primary))
+                    .buttonStyle(.regularDS(.primary))
             }
             .previewCanvas(.dialog)
     }
@@ -83,8 +83,8 @@
         Text(verbatim: file.name)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .macPreviewBar(title: file.name, file: file, onClose: {}) {
-                MacIconButton(IconKit.link, label: L10n.PreviewToolbar.createShareLink) {}
-                MacIconButton(IconKit.ellipsis, label: L10n.Common.more) {}
+                DSIconButton(IconKit.link, label: L10n.PreviewToolbar.createShareLink) {}
+                DSIconButton(IconKit.ellipsis, label: L10n.Common.more) {}
             }
             .previewCanvas(.dialog)
     }

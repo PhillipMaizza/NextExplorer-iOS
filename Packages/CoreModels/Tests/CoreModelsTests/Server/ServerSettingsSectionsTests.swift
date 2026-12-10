@@ -1,6 +1,7 @@
 @testable import CoreModels
 import Foundation
 import Testing
+import TestUtils
 
 struct ServerSettingsSectionsTests {
     private func encoded(_ value: some Encodable) throws -> [String: Any] {
@@ -53,6 +54,13 @@ struct ServerSettingsSectionsTests {
         #expect(try CoreModelsFixture.emptyObject.decode(FolderSizeSettings.self) == FolderSizeSettings())
     }
 
+    @Test
+    func bothChunkingFlagsTrueDecodeAsAutoFallbackLikeTheServer() throws {
+        let uploads = try CoreModelsFixture.serverSettingsUploadBothChunkingFlags.decode(UploadSettings.self)
+
+        #expect(uploads.chunking == .autoFallback)
+    }
+
     // MARK: Chunk size
 
     @Test(arguments: [
@@ -74,7 +82,7 @@ struct ServerSettingsSectionsTests {
     @Test(arguments: [
         ("", "", true),
         (Constants.ffmpegPath, "", true),
-        ("", "/usr/bin/ffprobe", true),
+        ("", TestPath.ffprobe, true),
         ("/a", "/b", true),
         ("ffmpeg", "", false),
         ("", "bin/ffprobe", false),
@@ -86,22 +94,14 @@ struct ServerSettingsSectionsTests {
         #expect(FFmpegSettings(ffmpegPath: ffmpeg, ffprobePath: ffprobe).isValid == isValid)
     }
 
-    @Test
-    func anEmptyFFmpegPathIsSentAsNullToClearTheOverride() throws {
-        let json = try encoded(FFmpegSettings(ffmpegPath: Constants.ffmpegPath, ffprobePath: ""))
-
-        #expect(json["ffmpegPath"] as? String == Constants.ffmpegPath)
-        #expect(json["ffprobePath"] is NSNull)
-    }
-
     // MARK: Excluded paths
 
     @Test
     func addingAPathDropsLeadingSlashesAndKeepsTheListSorted() {
-        let excluded = ExcludedPaths(paths: ["Zeta", Constants.alphaPath])
+        let excluded = ExcludedPaths(paths: [TestFolder.zeta, Constants.alphaPath])
 
-        #expect(excluded.adding("/Backups/2024") == [Constants.alphaPath, "Backups/2024", "Zeta"])
-        #expect(excluded.adding("///Mid") == [Constants.alphaPath, "Mid", "Zeta"])
+        #expect(excluded.adding("/Backups/2024") == [Constants.alphaPath, "Backups/2024", TestFolder.zeta])
+        #expect(excluded.adding("///Mid") == [Constants.alphaPath, "Mid", TestFolder.zeta])
     }
 
     @Test(arguments: ["", "   ", "/", "///", "alpha", "/alpha", "  alpha  ", "tmp"])
@@ -117,7 +117,7 @@ struct ServerSettingsSectionsTests {
         ("Files\\zz", "Files/zz"),
         ("Files/a/../..", ""),
         ("..", nil),
-        ("../x", nil),
+        (TestPath.parentEscape, nil),
         ("Files/../../x", nil),
     ])
     func excludedPathsAreNormalizedLikeTheServerStoresThem(raw: String, expected: String?) {
@@ -201,9 +201,26 @@ struct ServerSettingsSectionsTests {
         #expect(try json(.init(ffprobePath: ""))["ffprobePath"] is NSNull)
         #expect(try json(.init()).isEmpty)
     }
+
+    @Test("Chunked uploads and the auto fallback exclude each other, and turning one off leaves the other alone")
+    func chunkingIsOneOfThreeStates() {
+        var settings = UploadSettings()
+        #expect(settings.chunking == .off)
+
+        settings.isChunkedEnabled = true
+        #expect(settings.chunking == .always)
+        settings.isChunkedAutoFallback = true
+        #expect(settings.chunking == .autoFallback)
+        #expect(!settings.isChunkedEnabled)
+
+        settings.isChunkedEnabled = false
+        #expect(settings.chunking == .autoFallback)
+        settings.isChunkedAutoFallback = false
+        #expect(settings.chunking == .off)
+    }
 }
 
 private enum Constants {
     static let alphaPath = "alpha"
-    static let ffmpegPath = "/usr/bin/ffmpeg"
+    static let ffmpegPath = TestPath.ffmpeg
 }

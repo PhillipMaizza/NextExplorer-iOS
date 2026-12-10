@@ -28,15 +28,15 @@ struct SearchStatusFooter: View {
                 Spacer(minLength: .space8)
                 if canShowMore {
                     Button(L10n.Browse.searchShowMore, action: onShowMore)
-                        .buttonStyle(.macDS(.secondary, size: .small))
+                        .buttonStyle(.regularDS(.secondary, size: .small))
                 }
                 if let onSearchEverywhere {
                     Button(L10n.Browse.searchEverywhere, action: onSearchEverywhere)
-                        .buttonStyle(.macDS(.secondary, size: .small))
+                        .buttonStyle(.regularDS(.secondary, size: .small))
                 }
                 if let onRetry {
                     Button(L10n.Common.retry, action: onRetry)
-                        .buttonStyle(.macDS(.secondary, size: .small))
+                        .buttonStyle(.regularDS(.secondary, size: .small))
                 }
             }
             .padding(.horizontal, .space12)
@@ -78,15 +78,20 @@ struct SearchStatusFooter: View {
         if isTooShort {
             return tooShortMessage
         }
-        switch shortfall {
-        case .stoppedEarly: return L10n.Browse.searchStoppedEarly
-        case let .firstOnly(count): return L10n.Browse.searchFirstOnly(count)
-        case nil: return nil
-        }
+        return shortfall?.message
     }
 
     static var tooShortMessage: String {
         SearchHint.tooShort
+    }
+}
+
+extension SearchShortfall {
+    var message: String {
+        switch self {
+        case .stoppedEarly: L10n.Browse.searchStoppedEarly
+        case let .firstOnly(count): L10n.Browse.searchFirstOnly(count)
+        }
     }
 }
 

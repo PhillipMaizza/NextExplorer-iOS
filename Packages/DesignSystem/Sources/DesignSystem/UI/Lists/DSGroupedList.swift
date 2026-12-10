@@ -1,13 +1,8 @@
+import CoreModels
 import SwiftUI
 
 #if os(macOS)
     private enum Metrics {
-        static let sectionSpacing: CGFloat = .space24
-        static let headerSpacing: CGFloat = .space8
-        static let rowHorizontalPadding: CGFloat = .space16
-        static let rowVerticalPadding: CGFloat = .space12
-        static let contentPadding: CGFloat = .space16
-        static let cornerRadius: CGFloat = .radiusLarge
         static let hoverOpacity: Double = 0.06
     }
 
@@ -48,12 +43,12 @@ import SwiftUI
 
         private var cardList: some View {
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
+                LazyVStack(alignment: .leading, spacing: .space24) {
                     ForEach(sections: content) { section in
                         sectionCard(section)
                     }
                 }
-                .padding(Metrics.contentPadding)
+                .padding(.space16)
             }
             // Row defaults matching an iOS list: navigation rows and buttons read as rows rather
             // than bezeled push buttons, and toggles are switches rather than checkboxes. An
@@ -63,35 +58,35 @@ import SwiftUI
         }
 
         private func sectionCard(_ section: SectionConfiguration) -> some View {
-            VStack(alignment: .leading, spacing: Metrics.headerSpacing) {
+            VStack(alignment: .leading, spacing: .space8) {
                 if !section.header.isEmpty {
                     section.header
                         .type(.body2(.semibold), style: .secondary)
-                        .padding(.horizontal, Metrics.rowHorizontalPadding)
+                        .padding(.horizontal, .space16)
                 }
                 if !section.content.isEmpty {
                     LazyVStack(spacing: 0) {
                         ForEach(subviews: section.content) { row in
                             row
-                                .padding(.horizontal, Metrics.rowHorizontalPadding)
-                                .padding(.vertical, rowVerticalPadding ?? Metrics.rowVerticalPadding)
+                                .padding(.horizontal, .space16)
+                                .padding(.vertical, rowVerticalPadding ?? .space12)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .modifier(RowHover(isEnabled: isRowHoverEnabled))
                             if row.id != section.content.last?.id {
-                                Divider().padding(.leading, Metrics.rowHorizontalPadding)
+                                Divider().padding(.leading, .space16)
                             }
                         }
                     }
                     .background(
                         Color.backgroundSecondary,
-                        in: RoundedRectangle(cornerRadius: Metrics.cornerRadius, style: .continuous)
+                        in: RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous)
                     )
-                    .clipShape(RoundedRectangle(cornerRadius: Metrics.cornerRadius, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous))
                 }
                 if !section.footer.isEmpty {
                     section.footer
                         .type(.body3(.regular), style: .secondary)
-                        .padding(.horizontal, Metrics.rowHorizontalPadding)
+                        .padding(.horizontal, .space16)
                 }
             }
         }
@@ -147,11 +142,11 @@ public extension View {
 #Preview("Grouped list") {
     DSGroupedList {
         Section("Folders") {
-            ForEach(["Files", "Photos", "Music"], id: \.self) { name in
+            ForEach(["Files", SampleName.photos, "Music"], id: \.self) { name in
                 Label { Text(name) } icon: { IconKit.folderFill }
             }
         }
-        Section("Documents") {
+        Section(SampleName.documents) {
             ForEach(["Report.pdf", "Notes.txt"], id: \.self) { name in
                 Label { Text(name) } icon: { IconKit.document.iconFrame(.iconSmall) }
             }

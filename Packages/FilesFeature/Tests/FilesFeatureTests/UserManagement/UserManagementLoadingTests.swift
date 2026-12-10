@@ -70,7 +70,7 @@ struct UserManagementLoadingTests: UserManagementTestSupport {
     @Test
     func aServerAnswerWithDuplicateIdsKeepsTheFirstOfEach() async {
         let first = makeUser(id: "1")
-        let duplicate = User(id: "1", username: "other", email: "other@example.com", roles: [])
+        let duplicate = User(id: "1", username: TestValue.other, email: "other@example.com", roles: [])
         let store = makeStore(
             State(serverURL: serverURL, currentUserID: "me"),
             users: { [first, duplicate] },

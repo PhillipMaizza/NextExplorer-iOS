@@ -1,9 +1,10 @@
+import CoreModels
 import SwiftUI
 
 private enum Constants {
     static let previewTileWidth: CGFloat = 110
     static let previewIconSize: CGFloat = 56
-    static let previewNames = ["Photos", "Documents", "notes.txt"]
+    static let previewNames = [SampleName.photos, SampleName.documents, SampleName.notesText]
 }
 
 /// What a grid tile's own content needs to draw select mode: the content decides where the accent
@@ -19,6 +20,14 @@ public struct GridTileSelection: Equatable, Sendable {
 
     public var isHighlighted: Bool {
         isSelecting && isSelected
+    }
+
+    var titleStyle: Typography.TextStyle {
+        isHighlighted ? .link : .primaryOnSurface
+    }
+
+    var accessibilityTraits: AccessibilityTraits {
+        isHighlighted ? .isSelected : []
     }
 }
 
@@ -38,7 +47,7 @@ public extension View {
         #if os(iOS)
             .contentShape(.contextMenuPreview, shape)
         #endif
-            .accessibilityAddTraits(selection.isHighlighted ? .isSelected : [])
+            .accessibilityAddTraits(selection.accessibilityTraits)
     }
 }
 
@@ -54,7 +63,7 @@ private struct PreviewTile: View {
                 .foregroundStyle(Color.accent)
                 .frame(width: Constants.previewIconSize, height: Constants.previewIconSize)
             Text(name)
-                .type(.body2(.semibold), style: selection.isHighlighted ? .link : .primaryOnSurface)
+                .type(.body2(.semibold), style: selection.titleStyle)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity)
         }

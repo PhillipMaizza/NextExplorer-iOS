@@ -1,27 +1,9 @@
+import AppStorageKeys
 import Localization
 import SwiftUI
 
-/// The app's color scheme preference. Persisted as the two existing keys
-/// (`AppStorageKeys.appearanceOverrideSet` + `prefersDarkMode`) so installs that already picked
-/// light or dark keep their choice; `system` is simply "no override".
-public enum AppearanceMode: String, CaseIterable, Identifiable, Sendable {
-    case system
-    case light
-    case dark
-
-    public var id: String {
-        rawValue
-    }
-
-    public init(hasOverride: Bool, isDark: Bool) {
-        if hasOverride {
-            self = isDark ? .dark : .light
-        } else {
-            self = .system
-        }
-    }
-
-    public var title: String {
+public extension AppearanceMode {
+    var title: String {
         switch self {
         case .system: L10n.Appearance.system
         case .light: L10n.Appearance.light
@@ -29,15 +11,7 @@ public enum AppearanceMode: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    public var hasOverride: Bool {
-        self != .system
-    }
-
-    public var isDark: Bool {
-        self == .dark
-    }
-
-    public var colorScheme: ColorScheme? {
+    var colorScheme: ColorScheme? {
         switch self {
         case .system: nil
         case .light: .light

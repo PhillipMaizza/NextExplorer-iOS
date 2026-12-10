@@ -8,6 +8,12 @@ import TestUtils
 @MainActor
 @Suite("ClientCertificateFeature", .isolatedDependencies)
 struct ClientCertificateFeatureTests {
+    private struct InstallCall: Sendable {
+        let data: Data
+        let passphrase: String
+        let origin: ClientCertificateOrigin
+    }
+
     private let origin = ClientCertificateOrigin(host: TestHost.server, port: 8443)
     private let summary = ClientCertificateSummary(subject: TestCertificate.subject, issuer: "Dev CA", expiresAt: nil)
     private let file = ClientCertificateFeature.PendingFile(name: Constants.certificateFileName, data: Data([1, 2, 3]))
@@ -42,18 +48,18 @@ struct ClientCertificateFeatureTests {
 
     @Test("A picked file asks for its password, and installing reports to the parent")
     func installFlow() async {
-        let installed = LockIsolated<(Data, String, ClientCertificateOrigin)?>(nil)
+        let installed = LockIsolated<InstallCall?>(nil)
         let store = TestStore(initialState: ClientCertificateFeature.State(origin: origin, status: .empty)) {
             ClientCertificateFeature()
         } withDependencies: { [summary] in
             $0.clientCertificateClient.install = { data, passphrase, origin in
-                installed.setValue((data, passphrase, origin))
+                installed.setValue(InstallCall(data: data, passphrase: passphrase, origin: origin))
                 return summary
             }
         }
 
         await store.send(.chooseFileTapped) {
-            $0.isFileImporterPresented = true
+            $0.presentation = .fileImporter
         }
         await store.send(.fileLoaded(file)) {
             $0.pendingFile = file
@@ -71,9 +77,9 @@ struct ClientCertificateFeatureTests {
             $0.importPhase = .idle
         }
         await store.receive(\.delegate, .installed(summary))
-        #expect(installed.value?.0 == file.data)
-        #expect(installed.value?.1 == Constants.passphrase)
-        #expect(installed.value?.2 == origin)
+        #expect(installed.value?.data == file.data)
+        #expect(installed.value?.passphrase == Constants.passphrase)
+        #expect(installed.value?.origin == origin)
     }
 
     @Test("A wrong password keeps the file and clears once the user edits it")
@@ -152,6 +158,21 @@ struct ClientCertificateFeatureTests {
         await store.send(.installTapped)
     }
 
+    @Test("Dismissing the file importer leaves a pending removal confirmation alone")
+    func importerDismissalKeepsConfirmation() async {
+        let store = TestStore(
+            initialState: ClientCertificateFeature.State(
+                origin: origin,
+                status: .installed(summary),
+                presentation: .removalConfirmation
+            )
+        ) {
+            ClientCertificateFeature()
+        }
+
+        await store.send(.fileImporterPresentationChanged(false))
+    }
+
     @Test("Removing asks first, then clears the certificate")
     func removeFlow() async {
         let removed = LockIsolated<ClientCertificateOrigin?>(nil)
@@ -164,16 +185,16 @@ struct ClientCertificateFeatureTests {
         }
 
         await store.send(.removeTapped) {
-            $0.isConfirmingRemoval = true
+            $0.presentation = .removalConfirmation
         }
         await store.send(.removeCancelled) {
-            $0.isConfirmingRemoval = false
+            $0.presentation = nil
         }
         await store.send(.removeTapped) {
-            $0.isConfirmingRemoval = true
+            $0.presentation = .removalConfirmation
         }
         await store.send(.removeConfirmed) {
-            $0.isConfirmingRemoval = false
+            $0.presentation = nil
         }
         await store.receive(\.removeFinished) {
             $0.status = .empty
@@ -188,7 +209,7 @@ struct ClientCertificateFeatureTests {
             initialState: ClientCertificateFeature.State(
                 origin: origin,
                 status: .installed(summary),
-                isConfirmingRemoval: true
+                presentation: .removalConfirmation
             )
         ) {
             ClientCertificateFeature()
@@ -198,7 +219,7 @@ struct ClientCertificateFeatureTests {
         }
 
         await store.send(.removeConfirmed) {
-            $0.isConfirmingRemoval = false
+            $0.presentation = nil
         }
         await store.receive(\.removeFinished) {
             $0.importPhase = .failed(.removal)

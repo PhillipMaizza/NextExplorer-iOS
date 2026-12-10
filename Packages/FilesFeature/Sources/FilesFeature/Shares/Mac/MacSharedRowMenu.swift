@@ -32,7 +32,6 @@
                 Label { Text(L10n.Common.copy) } icon: { MenuIcon.copy.image }
             }
             .tint(.primaryDS)
-            // The system share menu: AirDrop, Messages, Mail and the rest.
             if let url = URL(string: share.shareLink(serverURL: store.serverURL)) {
                 MacShareMenuItem(item: url) {
                     Label { Text(L10n.Common.share) } icon: { MenuIcon.systemShare.image }
@@ -93,7 +92,7 @@
     }
 
     #Preview("Row menu") {
-        macSharedPreview(.byMe) { store in
+        sharedPanePreview(.byMe) { store in
             Menu(L10n.Common.copy) {
                 MacSharedRowMenu(
                     share: Share.previewSharedByMe[0],

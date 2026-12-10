@@ -5,7 +5,6 @@ import FilesClient
 import Localization
 import SwiftUI
 
-/// A folder or its search results as a grouped list.
 struct BrowseListContent<Menu: View>: View {
     let store: StoreOf<BrowseFeature>
     let source: BrowsePreviewSource
@@ -14,6 +13,11 @@ struct BrowseListContent<Menu: View>: View {
     let scrollTargetID: String?
     let onTap: (FileItem) -> Void
     @ViewBuilder let menu: (FileItem) -> Menu
+    @Environment(\.isRegularLayout) private var isRegularLayout
+
+    private var isFailureBannerShown: Bool {
+        isRegularLayout && store.searchFailureMessage != nil
+    }
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -34,14 +38,18 @@ struct BrowseListContent<Menu: View>: View {
                             Section {
                                 BrowseSearchResultRows(store: store, results: lane.rows, source: source)
                             } header: {
-                                BrowseSearchLaneHeader(lane: lane)
+                                if !isFailureBannerShown {
+                                    BrowseSearchLaneHeader(lane: lane)
+                                }
                             }
                         }
                     } else if sections.isSplit {
                         Section {
                             BrowseSearchResultRows(store: store, results: sections.onDevice, source: source)
                         } header: {
-                            BrowseRootSectionHeader(title: L10n.Search.onDevice)
+                            if !isFailureBannerShown {
+                                BrowseRootSectionHeader(title: L10n.Search.onDevice)
+                            }
                         }
                         if !sections.remote.isEmpty {
                             Section {
@@ -62,8 +70,8 @@ struct BrowseListContent<Menu: View>: View {
                         }
                     }
                 }
-                if store.isSearching, BrowseSearchFooter.isShown(store) {
-                    BrowseSearchFooter(store: store)
+                if store.isSearching, BrowseSearchFooter.isShown(store, isRegular: isRegularLayout) {
+                    BrowseSearchFooter(store: store, isRegular: isRegularLayout)
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
@@ -95,6 +103,7 @@ struct BrowseGridContent<Menu: View>: View {
     let scrollTargetID: String?
     let onTap: (FileItem) -> Void
     @ViewBuilder let menu: (FileItem) -> Menu
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     var body: some View {
         // Bind once: `store.displayedItems` filters + localized sorts on every read, and this
@@ -142,8 +151,8 @@ struct BrowseGridContent<Menu: View>: View {
                     DSMotion.listDiff,
                     value: store.displayedSearchResults
                 )
-                if store.isSearching, BrowseSearchFooter.isShown(store) {
-                    BrowseSearchFooter(store: store)
+                if store.isSearching, BrowseSearchFooter.isShown(store, isRegular: isRegularLayout) {
+                    BrowseSearchFooter(store: store, isRegular: isRegularLayout)
                 }
                 BrowseOfflineFooter(dataSource: store.dataSource)
                 BrowsePasteTarget(store: store, shouldKeepClipboard: shouldKeepClipboard)

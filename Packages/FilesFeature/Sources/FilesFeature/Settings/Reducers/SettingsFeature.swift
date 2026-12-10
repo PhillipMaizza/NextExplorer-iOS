@@ -13,60 +13,42 @@ import ShareUploads
 /// built (`showHiddenFiles`, `showThumbnails`, see `UserPreferences`), and sign out.
 /// The sign out network call itself is owned by the parent (`AuthenticatedFeature`,
 /// which already holds `authClient`); this only surfaces the confirmed tap and
-/// displays whatever `isSigningOut` the parent drives back down.
+/// displays whatever `accountChange` the parent drives back down.
 @Reducer
 public struct SettingsFeature {
-    /// Whether the account can use the password rows: a single sign on account has no password
-    /// until it adds one.
-    public enum PasswordStatus: Equatable, Sendable {
-        /// Not answered yet.
-        case unknown
-        case present
-        case absent
-        /// Asked, but the server gave no answer: the rows stay, since the account may well have one.
-        case unconfirmed
-    }
-
-    /// Whether the server lets accounts sign in with a password, from `GET /api/auth/status`.
-    public enum LocalSignInStatus: Equatable, Sendable {
-        /// Not answered yet.
-        case unknown
-        case enabled
-        case disabled
-        /// Asked, but the server gave no answer: the rows stay, since the server may well allow it.
-        case unconfirmed
-    }
-
     @ObservableState
     public struct State: Equatable {
         public var serverURL: URL
         public var user: User
-        public var isSigningOut = false
-        /// Set by the parent when a sign out, removal or switch could not read the stored accounts,
-        /// so the screen says why nothing happened; cleared when the next one starts.
-        public var hasAccountChangeFailed = false
-        public var isConfirmingSignOut = false
+        public var accountChange = AccountChange.idle
+        public var accountPanel = AccountPanel.closed
+
+        public enum AccountPanel: Equatable, Sendable {
+            case closed
+            case accounts
+            case addAccount
+
+            var isOpen: Bool {
+                self != .closed
+            }
+        }
+
+        public enum AccountChange: Equatable, Sendable {
+            case idle
+            case confirmingSignOut
+            case signingOut
+            case leaving
+            /// Set by the parent when a sign out, removal or switch could not read the stored
+            /// accounts, so the screen says why nothing happened; cleared when the next one starts.
+            case failed
+            case signOutFailed
+        }
+
         /// Whether the account has a password, from `GET /api/auth/methods`.
         public var passwordStatus: PasswordStatus = .unknown
         /// Whether the server allows password sign in, from `GET /api/auth/status`.
         public var localSignInStatus: LocalSignInStatus = .unknown
-
-        /// A password does nothing on a server that has password sign in off (`AUTH_MODE=oidc`).
-        /// Hidden until the server answers, so a row the account cannot use never shows for a moment.
-        public var shouldShowPasswordRow: Bool {
-            localSignInStatus == .enabled || localSignInStatus == .unconfirmed
-        }
-
-        /// The second factor guards the password sign in, so it needs both the server to allow
-        /// that sign in and the account to have a password. The web app hides it the same way.
-        public var shouldShowTwoFactorRow: Bool {
-            shouldShowPasswordRow && (passwordStatus == .present || passwordStatus == .unconfirmed)
-        }
-
-        /// Both answers are in, so asking again would change nothing.
-        var isSignInStatusSettled: Bool {
-            [.present, .absent].contains(passwordStatus) && [.enabled, .disabled].contains(localSignInStatus)
-        }
+        public var pendingSelection: SettingsCategory?
 
         /// Held by the feature, not created inline in the view: a `Store` built in a
         /// `NavigationLink`'s destination builder is torn down and rebuilt empty on any
@@ -92,9 +74,7 @@ public struct SettingsFeature {
         @Presents public var offlineManage: OfflineManageFeature.State?
         @Presents public var tipJar: TipJarFeature.State?
         @Presents public var clientCertificate: ClientCertificateFeature.State?
-        /// The client certificate presented to this account's server, shown on its Settings row.
         public var clientCertificateStatus: ClientCertificateFeature.Status = .loading
-        /// Where files shared from other apps go for this account.
         public var uploadDefaults: UploadDefaultsFeature.State
         /// One shot signal: set when a tip completes so the view can raise the thank you toast,
         /// cleared by `tipToastShown`.
@@ -105,7 +85,7 @@ public struct SettingsFeature {
         @Shared(.inMemory(Branding.sharedKey)) public var branding = Branding()
         @Shared(.inMemory(LaunchFolder.sharedKey)) public var launchFolder: String?
         /// Shared with `BrowseFeature` under the same in memory key, so toggling
-        /// "Show Hidden Files" here is reflected immediately in an already open folder.
+        /// SampleName.showHiddenFiles here is reflected immediately in an already open folder.
         @Shared(.inMemory(UserPreferences.sharedKey)) public var preferences = UserPreferences()
         /// Current account's downloads scope, so the size/existence checks count only this
         /// account's files. Shared with `BrowseFeature`/`OfflineTabFeature` under one key.
@@ -129,6 +109,7 @@ public struct SettingsFeature {
         /// The section pages open over the root (General, Display, ...). Held here rather than in
         /// the view so the open page survives the tab bar rebuilding its views.
         public var pages: [SettingsPage] = []
+        var categoryPath: [SettingsCategory] = []
 
         /// Offline is one row (Download Files for Offline Use) until something is downloaded or a
         /// run is showing its progress; only then does it earn a page of its own. Until then its
@@ -167,49 +148,6 @@ public struct SettingsFeature {
                 accountID: Self.accountID(serverURL: serverURL, username: user.username)
             )
         }
-
-        var hasUnsavedAdminChanges: Bool {
-            AdminPane.allCases.contains(where: hasUnsavedChanges(in:))
-        }
-
-        func hasUnsavedChanges(in pane: AdminPane) -> Bool {
-            switch pane {
-            case .server: serverDetails?.isDirty == true
-            case .thumbnails: thumbnailSettings?.isDirty == true
-            case .accessRules: accessRules?.isDirty == true
-            case .uploads: uploadSettings?.isDirty == true
-            case .searchIndex: searchIndexSettings?.isDirty == true
-            case .folderSize: folderSizeSettings?.isDirty == true
-            case .ffmpeg: ffmpegSettings?.isDirty == true
-            case .activity: activityLog?.isSettingsDirty == true
-            case .trash: trashSettings?.isDirty == true
-            case .users: userManagement?.isProfileDirty == true
-            case .versions, .serverTools: false
-            }
-        }
-
-        var accountID: String {
-            Self.accountID(serverURL: serverURL, username: user.username)
-        }
-
-        private static func accountID(serverURL: URL, username: String) -> String {
-            serverURL.absoluteString + "|" + username
-        }
-    }
-
-    public struct VolumeUsage: Equatable, Identifiable, Sendable {
-        public let volume: Volume
-        public var usage: StorageUsage?
-
-        public var id: String {
-            volume.path
-        }
-    }
-
-    /// The admin pages the Mac Settings window shows as panes of their own.
-    public enum AdminPane: Equatable, Sendable, CaseIterable {
-        case server, users, thumbnails, accessRules
-        case uploads, searchIndex, folderSize, ffmpeg, activity, trash, versions, serverTools
     }
 
     public enum Action: Sendable {
@@ -221,6 +159,9 @@ public struct SettingsFeature {
         case userManagement(PresentationAction<UserManagementFeature.Action>)
         case changePasswordButtonTapped
         case twoFactorButtonTapped
+        case accountSettingsTapped
+        case categoryPathChanged([SettingsCategory])
+        case accountPanelChanged(State.AccountPanel)
         case requireSignInChanged(RequireSignIn?)
         case apiTokensButtonTapped
         case authMethodsResponse(Result<[SignInMethod], FilesClientError>)
@@ -254,6 +195,7 @@ public struct SettingsFeature {
         /// The Mac Settings window left an admin pane (another category, or the window closed):
         /// it is released so coming back loads it fresh.
         case adminPaneLeft(AdminPane)
+        case pendingSelectionChanged(SettingsCategory?)
         case offlineDownloadButtonTapped
         case offlineSelection(PresentationAction<OfflineSelectionFeature.Action>)
         case offlineManageButtonTapped
@@ -267,6 +209,7 @@ public struct SettingsFeature {
         case refreshOfflineSize
         case offlineSizeResponse(Int64)
         case tipJarButtonTapped
+        case tipThanked
         case tipJar(PresentationAction<TipJarFeature.Action>)
         case clientCertificateButtonTapped
         case clientCertificateStatusLoaded(ClientCertificateSummary?)
@@ -284,12 +227,11 @@ public struct SettingsFeature {
         case preferencesResponse(Result<UserPreferences, FilesClientError>)
         case setShowHiddenFiles(Bool)
         case setShowThumbnails(Bool)
-        case updatePreferenceResponse(Result<Void, FilesClientError>)
         case signOutButtonTapped
         case cancelSignOutTapped
         case confirmSignOutTapped
         case switchAccountTapped(String)
-        case addAccountTapped
+        case addAccountTapped(on: URL?)
         case removeAccountTapped(AccountSummary)
         case removeAccountCancelled
         case switchDiscardingChangesConfirmed
@@ -318,7 +260,7 @@ public struct SettingsFeature {
             /// Multiserver switcher intent, handled upstream where `authClient` lives.
             case switchAccount(String)
             case removeAccount(String)
-            case addAccountRequested
+            case addAccountRequested(on: URL?)
             case requireSignInChanged(accountID: String, RequireSignIn?)
             /// Offline download intent, handled by the session lifetime `OfflineDownloadsFeature`
             /// engine that `MainTabFeature` owns (Settings is torn down on a tab switch; the engine
@@ -338,619 +280,22 @@ public struct SettingsFeature {
     @Dependency(\.jsonCacheStore) var jsonCacheStore
     @Dependency(\.localThumbnailStore) var localThumbnailStore
 
-    /// What "Clear Cache" frees: previews and downloads in the preview cache, the saved folder and
-    /// list copies, and the thumbnails seeded for files shared into the app.
-    static func cacheSizeBytes(
-        scope: String,
-        preview: PreviewCacheStore,
-        directories: DirectoryCacheStore,
-        lists: JSONCacheStore,
-        uploadThumbnails: LocalThumbnailStore
-    ) -> Int64 {
-        CacheAccountScope.withPinned(scope) {
-            preview.size(scope) + directories.totalSizeBytes() + lists.totalSizeBytes() + uploadThumbnails
-                .totalSizeBytes()
-        }
-    }
-
     @Dependency(\.offlineFileStore) var offlineFileStore
     @Dependency(\.clientCertificateClient) var clientCertificateClient
     @Dependency(\.cacheScope) var cacheScope
     @Dependency(\.launchFolders) var launchFolders
 
-    private enum CancelID: Hashable { case serverUsage, volumeUsage, preference(UserPreferenceKey), offlineSize,
-                                           authMethods, authStatus, preferences
+    enum CancelID: Hashable { case serverUsage, volumeUsage, offlineSize,
+                                   authMethods, authStatus, preferences
     }
 
     public init() {}
-
-    /// Which sign in rows the account gets. The rows arrive in the list's own motion.
-    private func loadSignInStatus(serverURL: URL) -> Effect<Action> {
-        let filesClient = filesClient
-        return .merge(
-            .run { send in
-                try await send(
-                    .authMethodsResponse(apiResult { try await filesClient.fetchAuthMethods(serverURL) }),
-                    animation: DSMotion.listDiff
-                )
-            }
-            .cancellable(id: CancelID.authMethods, cancelInFlight: true),
-            .run { send in
-                try await send(
-                    .authStatusResponse(apiResult { try await filesClient.fetchAuthStatus(serverURL) }),
-                    animation: DSMotion.listDiff
-                )
-            }
-            .cancellable(id: CancelID.authStatus, cancelInFlight: true)
-        )
-    }
-
-    private func core(into state: inout State, action: Action) -> Effect<Action> {
-        switch action {
-        case .userManagementButtonTapped:
-            state.userManagement = UserManagementFeature.State(
-                serverURL: state.serverURL,
-                currentUserID: state.user.id
-            )
-            return .none
-
-        case .userManagement:
-            return .none
-
-        case .changePasswordButtonTapped:
-            state.changePassword = ChangePasswordFeature.State(
-                serverURL: state.serverURL,
-                mode: state.passwordStatus == .absent ? .add : .change
-            )
-            return .none
-
-        case let .authMethodsResponse(.success(methods)):
-            state.passwordStatus = methods.hasPassword ? .present : .absent
-            return .none
-
-        case .authMethodsResponse(.failure):
-            if state.passwordStatus == .unknown {
-                state.passwordStatus = .unconfirmed
-            }
-            return .none
-
-        case let .authStatusResponse(.success(status)):
-            state.localSignInStatus = status.isLocalEnabled ? .enabled : .disabled
-            return .none
-
-        case .authStatusResponse(.failure):
-            if state.localSignInStatus == .unknown {
-                state.localSignInStatus = .unconfirmed
-            }
-            return .none
-
-        case .signInStatusRequested:
-            guard !state.isSignInStatusSettled else { return .none }
-            return loadSignInStatus(serverURL: state.serverURL)
-
-        case .changePassword(.presented(.delegate(.passwordAdded))):
-            state.passwordStatus = .present
-            state.changePassword = nil
-            return .none
-
-        case .changePassword:
-            return .none
-
-        case let .requireSignInChanged(requireSignIn):
-            let accountID = state.activeAccount.id
-            state.$accounts.withLock { accounts in
-                guard let index = accounts.firstIndex(where: { $0.id == accountID }) else { return }
-                accounts[index].requireSignIn = requireSignIn
-            }
-            return .send(.delegate(.requireSignInChanged(accountID: accountID, requireSignIn)))
-
-        case .twoFactorButtonTapped:
-            state.twoFactor = TwoFactorFeature.State(serverURL: state.serverURL)
-            return .none
-
-        case .twoFactor:
-            return .none
-
-        case .apiTokensButtonTapped:
-            state.apiTokens = APITokensFeature.State(
-                serverURL: state.serverURL,
-                isPasswordRequired: state.passwordStatus != .absent
-            )
-            return .none
-
-        case .apiTokens:
-            return .none
-
-        case .serverDetailsButtonTapped:
-            guard state.user.isAdmin else { return .none }
-            state.serverDetails = ServerDetailsFeature.State(
-                serverURL: state.serverURL,
-                branding: state.branding
-            )
-            return .none
-
-        case .serverDetails:
-            return .none
-
-        case .thumbnailSettings(.presented(.delegate(.saved))),
-             .accessRules(.presented(.delegate(.saved))),
-             .uploadSettings(.presented(.delegate(.saved))),
-             .ffmpegSettings(.presented(.delegate(.saved))),
-             .searchIndexSettings(.presented(.delegate(.saved))),
-             .folderSizeSettings(.presented(.delegate(.saved))),
-             .activityLog(.presented(.saveSettingsResponse(.success))),
-             .trashSettings(.presented(.saveResponse(.success))):
-            state.savedToast = L10n.Settings.changesSaved
-            return .none
-
-        case .savedToastShown:
-            state.savedToast = nil
-            return .none
-
-        case .thumbnailSettingsButtonTapped:
-            guard state.user.isAdmin else { return .none }
-            state.thumbnailSettings = ThumbnailSettingsFeature.State(serverURL: state.serverURL)
-            return .none
-
-        case .thumbnailSettings:
-            return .none
-
-        case .accessRulesButtonTapped:
-            guard state.user.isAdmin else { return .none }
-            state.accessRules = AccessRulesFeature.State(serverURL: state.serverURL)
-            return .none
-
-        case .accessRules:
-            return .none
-
-        case .uploadSettingsButtonTapped:
-            guard state.user.isAdmin else { return .none }
-            state.uploadSettings = UploadSettingsFeature.State(serverURL: state.serverURL)
-            return .none
-
-        case .uploadSettings:
-            return .none
-
-        case .serverToolsButtonTapped:
-            guard state.user.isAdmin else { return .none }
-            state.serverTools = ServerToolsFeature.State(serverURL: state.serverURL)
-            return .none
-
-        case .serverTools:
-            return .none
-
-        case .ffmpegSettingsButtonTapped:
-            guard state.user.isAdmin else { return .none }
-            state.ffmpegSettings = FFmpegSettingsFeature.State(serverURL: state.serverURL)
-            return .none
-
-        case .ffmpegSettings:
-            return .none
-
-        case .searchIndexSettingsButtonTapped:
-            guard state.user.isAdmin else { return .none }
-            state.searchIndexSettings = SearchIndexSettingsFeature.State(serverURL: state.serverURL)
-            return .none
-
-        case .searchIndexSettings:
-            return .none
-
-        case .folderSizeSettingsButtonTapped:
-            guard state.user.isAdmin else { return .none }
-            state.folderSizeSettings = FolderSizeSettingsFeature.State(serverURL: state.serverURL)
-            return .none
-
-        case .folderSizeSettings:
-            return .none
-
-        case .activityLogButtonTapped:
-            guard state.user.isAdmin else { return .none }
-            state.activityLog = ActivityLogFeature.State(serverURL: state.serverURL)
-            return .none
-
-        case .activityLog:
-            return .none
-
-        case .trashSettingsButtonTapped:
-            guard state.user.isAdmin else { return .none }
-            state.trashSettings = TrashSettingsFeature.State(serverURL: state.serverURL)
-            return .none
-
-        case .trashSettings:
-            return .none
-
-        case .versionedFilesButtonTapped:
-            guard state.user.isAdmin else { return .none }
-            state.versionedFiles = VersionedFilesFeature.State(serverURL: state.serverURL)
-            return .none
-
-        case .versionedFiles:
-            return .none
-
-        case let .adminPaneLeft(pane):
-            switch pane {
-            case .server: state.serverDetails = nil
-            case .users: state.userManagement = nil
-            case .thumbnails: state.thumbnailSettings = nil
-            case .accessRules: state.accessRules = nil
-            case .uploads: state.uploadSettings = nil
-            case .searchIndex: state.searchIndexSettings = nil
-            case .folderSize: state.folderSizeSettings = nil
-            case .ffmpeg: state.ffmpegSettings = nil
-            case .activity: state.activityLog = nil
-            case .trash: state.trashSettings = nil
-            case .versions: state.versionedFiles = nil
-            case .serverTools: state.serverTools = nil
-            }
-            return .none
-
-        case .offlineDownloadButtonTapped:
-            state.offlineSelection = OfflineSelectionFeature.State(serverURL: state.serverURL)
-            return .none
-
-        case let .offlineSelection(.presented(.delegate(.confirmed(items)))):
-            state.offlineSelection = nil
-            return .send(.delegate(.startOfflineDownload(items)))
-
-        case .offlineSelection(.presented(.delegate(.cancelled))):
-            state.offlineSelection = nil
-            return .none
-
-        case .offlineSelection:
-            return .none
-
-        case .offlineManageButtonTapped:
-            state.offlineManage = OfflineManageFeature.State()
-            return .none
-
-        case .offlineManage(.presented(.delegate(.changed))):
-            return .merge(.send(.refreshOfflineSize), .send(.delegate(.offlineRootsRemoved)))
-
-        case .offlineManage:
-            return .none
-
-        case .cancelOfflineDownloadTapped:
-            return .send(.delegate(.cancelOfflineDownload))
-
-        case .openDownloadQueueTapped:
-            return .send(.delegate(.openDownloadQueue))
-
-        case .resyncOfflineTapped:
-            return .send(.delegate(.resyncOffline))
-
-        case .removeOfflineTapped:
-            state.removeOfflinePhase = .confirming
-            return .none
-
-        case .removeOfflineCancelled:
-            state.removeOfflinePhase = .idle
-            return .none
-
-        case .removeOfflineConfirmed:
-            state.removeOfflinePhase = .idle
-            state.offlineSize = 0
-            return .send(.delegate(.removeOfflineFiles))
-
-        case .refreshOfflineSize:
-            let offlineFileStore = offlineFileStore
-            return .run { send in
-                await send(.offlineSizeResponse(offlineFileStore.totalSizeBytes()))
-            }
-            .cancellable(id: CancelID.offlineSize, cancelInFlight: true)
-
-        case let .offlineSizeResponse(size):
-            state.offlineSize = size
-            return .none
-
-        case .tipJarButtonTapped:
-            state.tipJar = TipJarFeature.State()
-            return .none
-
-        case let .pagesChanged(pages):
-            state.pages = pages
-            return .none
-
-        case .tipJar(.presented(.delegate(.tipped))):
-            state.tipJar = nil
-            state.tipToast = L10n.TipJar.toastThanks
-            return .none
-
-        case .tipJar:
-            return .none
-
-        case .clientCertificateButtonTapped:
-            guard let origin = ClientCertificateOrigin(url: state.serverURL) else { return .none }
-            state.clientCertificate = ClientCertificateFeature.State(
-                origin: origin,
-                status: state.clientCertificateStatus
-            )
-            return .none
-
-        case let .clientCertificateStatusLoaded(summary):
-            state.clientCertificateStatus = summary.map(ClientCertificateFeature.Status.installed) ?? .empty
-            return .none
-
-        case let .clientCertificate(.presented(.delegate(.installed(summary)))):
-            state.clientCertificateStatus = .installed(summary)
-            return .none
-
-        case .clientCertificate(.presented(.delegate(.removed))):
-            state.clientCertificateStatus = .empty
-            return .none
-
-        case .clientCertificate, .uploadDefaults:
-            return .none
-
-        case .tipToastShown:
-            state.tipToast = nil
-            return .none
-
-        case let .brandingResponse(.success(branding)):
-            state.$branding.withLock { $0 = branding }
-            return .none
-
-        case .brandingResponse(.failure):
-            return .none
-
-        case let .serverFeaturesResponse(features):
-            state.features = features
-            guard features.isVolumeUsageEnabled else { return .none }
-            let serverURL = state.serverURL
-            let filesClient = filesClient
-            return .run { send in
-                guard let volumes = try? await filesClient.volumes(serverURL) else { return }
-                await send(.volumesResponse(volumes))
-            }
-            .cancellable(id: CancelID.serverUsage, cancelInFlight: true)
-
-        case let .volumesResponse(volumes):
-            state.serverUsage = IdentifiedArray(
-                volumes.map { VolumeUsage(volume: $0, usage: nil) },
-                id: \.id, uniquingIDsWith: { first, _ in first }
-            )
-            let serverURL = state.serverURL
-            let filesClient = filesClient
-            return .merge(volumes.map { volume in
-                .run { send in
-                    try await send(.serverUsageResponse(
-                        path: volume.path,
-                        apiResult { try await filesClient.fetchUsage(serverURL, volume.path) }
-                    ))
-                }
-            })
-            .cancellable(id: CancelID.volumeUsage, cancelInFlight: false)
-
-        case let .serverUsageResponse(path, .success(usage)):
-            state.serverUsage[id: path]?.usage = usage
-            return .none
-
-        case .serverUsageResponse(_, .failure):
-            return .none
-
-        case .onAppear:
-            let localDownloadStore = localDownloadStore
-            let previewCacheStore = previewCacheStore
-            let downloadScope = state.downloadScope
-            let checkDownloads = Effect<Action>.run { send in
-                let downloads = (try? localDownloadStore.list(downloadScope)) ?? []
-                await send(.hasDownloadsResponse(!downloads.isEmpty))
-                await send(.downloadsSizeResponse(downloads.reduce(0) { $0 + $1.size }))
-            }
-            let directoryCacheStore = directoryCacheStore
-            let jsonCacheStore = jsonCacheStore
-            let localThumbnailStore = localThumbnailStore
-            let sizeScope = cacheScope.current()
-            let checkCacheSize = Effect<Action>.run { send in
-                await send(.cacheSizeResponse(Self.cacheSizeBytes(
-                    scope: sizeScope, preview: previewCacheStore, directories: directoryCacheStore,
-                    lists: jsonCacheStore,
-                    uploadThumbnails: localThumbnailStore
-                )))
-            }
-            let offlineFileStore = offlineFileStore
-            let checkOfflineSize = Effect<Action>.run { send in
-                await send(.offlineSizeResponse(offlineFileStore.totalSizeBytes()))
-            }
-            let clientCertificateClient = clientCertificateClient
-            let certificateOrigin = ClientCertificateOrigin(url: state.serverURL)
-            let checkClientCertificate = Effect<Action>.run { send in
-                guard let certificateOrigin else { return }
-                await send(.clientCertificateStatusLoaded(clientCertificateClient.summary(certificateOrigin)))
-            }
-            let loadUploadDefaults = Effect<Action>.send(.uploadDefaults(.onAppear))
-            guard state.preferencesPhase != .loading else {
-                return .merge(
-                    checkDownloads,
-                    checkCacheSize,
-                    checkOfflineSize,
-                    checkClientCertificate,
-                    loadUploadDefaults
-                )
-            }
-            state.preferencesPhase = .loading
-            let serverURL = state.serverURL
-            let filesClient = filesClient
-            return .merge(
-                loadSignInStatus(serverURL: serverURL),
-                checkDownloads,
-                checkCacheSize,
-                checkOfflineSize,
-                checkClientCertificate,
-                loadUploadDefaults,
-                .run { send in
-                    try await send(.brandingResponse(apiResult { try await filesClient.fetchBranding(serverURL) }))
-                },
-                .run { send in
-                    guard let features = try? await filesClient.serverFeatures(serverURL) else { return }
-                    await send(.serverFeaturesResponse(features))
-                },
-                fetchPreferences(serverURL: serverURL)
-            )
-
-        case .loadPreferences:
-            return fetchPreferences(serverURL: state.serverURL)
-
-        case .launchFolderClearTapped:
-            return saveLaunchFolder(&state, nil)
-
-        case .launchFolderChooseTapped:
-            state.launchFolderPicker = DestinationPickerFeature.State(
-                serverURL: state.serverURL,
-                launchFolderStartingAt: state.launchFolder.map { ($0 as NSString).deletingLastPathComponent } ?? ""
-            )
-            return .none
-
-        case let .launchFolderPicker(.presented(.delegate(.confirmed(path)))):
-            state.launchFolderPicker = nil
-            return saveLaunchFolder(&state, path)
-
-        case .launchFolderPicker(.presented(.delegate(.cancelled))):
-            state.launchFolderPicker = nil
-            return .none
-
-        case .launchFolderPicker:
-            return .none
-
-        case let .preferencesResponse(.success(preferences)):
-            state.preferencesPhase = .loaded
-            state.$preferences.withLock { $0.adopt(preferences) }
-            return .none
-
-        case let .preferencesResponse(.failure(error)):
-            state.preferencesPhase = .failed(error.userMessage)
-            return .none
-
-        case let .setShowHiddenFiles(value):
-            state.$preferences.withLock { $0.shouldShowHiddenFiles = value }
-            return updatePreference(.showHiddenFiles, value, state: &state)
-
-        case let .setShowThumbnails(value):
-            state.$preferences.withLock { $0.shouldShowThumbnails = value }
-            return updatePreference(.showThumbnails, value, state: &state)
-
-        case .updatePreferenceResponse:
-            return .none
-
-        case .signOutButtonTapped:
-            state.isConfirmingSignOut = true
-            return .none
-
-        case .cancelSignOutTapped:
-            state.isConfirmingSignOut = false
-            return .none
-
-        case .confirmSignOutTapped:
-            // Keep the confirmation sheet up: the parent flips `isSigningOut`, which drives
-            // the sheet's confirm spinner, and the whole authenticated scope (this sheet
-            // with it) is torn down once sign out finishes.
-            return .send(.delegate(.signOutButtonTapped))
-
-        case let .switchAccountTapped(id):
-            // Tapping the already active account is a no op.
-            guard state.accounts.first(where: { $0.id == id })?.isActive != true else { return .none }
-            guard !state.hasUnsavedAdminChanges else {
-                state.accountPendingSwitch = id
-                return .none
-            }
-            return .send(.delegate(.switchAccount(id)))
-
-        case .switchDiscardingChangesConfirmed:
-            guard let id = state.accountPendingSwitch else { return .none }
-            state.accountPendingSwitch = nil
-            return .send(.delegate(.switchAccount(id)))
-
-        case .switchDiscardingChangesCancelled:
-            state.accountPendingSwitch = nil
-            return .none
-
-        case .addAccountTapped:
-            return .send(.delegate(.addAccountRequested))
-
-        case let .removeAccountTapped(account):
-            state.accountPendingRemoval = account
-            return .none
-
-        case .removeAccountCancelled:
-            state.accountPendingRemoval = nil
-            return .none
-
-        case .removeAccountConfirmed:
-            guard let id = state.accountPendingRemoval?.id else { return .none }
-            state.accountPendingRemoval = nil
-            return .send(.delegate(.removeAccount(id)))
-
-        case .removeAllDownloadsTapped:
-            state.removeAllDownloadsPhase.ask()
-            return .none
-
-        case .removeAllDownloadsCancelled:
-            state.removeAllDownloadsPhase.cancel()
-            return .none
-
-        case .removeAllDownloadsConfirmed:
-            state.removeAllDownloadsPhase = .running
-            let localDownloadStore = localDownloadStore
-            let downloadScope = state.downloadScope
-            return .run { send in
-                // Best effort, matching the sign out flow's philosophy: one file
-                // refusing to delete shouldn't block clearing the rest.
-                let downloads = (try? localDownloadStore.list(downloadScope)) ?? []
-                for download in downloads {
-                    try? localDownloadStore.delete(download.url)
-                }
-                await send(.removeAllDownloadsResponse)
-            }
-
-        case .removeAllDownloadsResponse:
-            state.removeAllDownloadsPhase = .idle
-            state.hasDownloads = false
-            state.downloadsSize = 0
-            return .send(.delegate(.allDownloadsRemoved))
-
-        case let .hasDownloadsResponse(hasDownloads):
-            state.hasDownloads = hasDownloads
-            return .none
-
-        case let .downloadsSizeResponse(size):
-            state.downloadsSize = size
-            return .none
-
-        case let .cacheSizeResponse(size):
-            state.cacheSize = size
-            return .none
-
-        case .clearCacheTapped:
-            state.clearCachePhase.ask()
-            return .none
-
-        case .clearCacheCancelled:
-            state.clearCachePhase.cancel()
-            return .none
-
-        case .clearCacheConfirmed:
-            state.clearCachePhase = .running
-            let caches = RebuildableCaches.fromDependencies
-            let scope = cacheScope.current()
-            return .run { send in
-                caches.clearAccount(scope)
-                await send(.clearCacheResponse)
-            }
-
-        case .clearCacheResponse:
-            state.clearCachePhase = .idle
-            state.cacheSize = 0
-            return .none
-
-        case .delegate:
-            return .none
-        }
-    }
 
     public var body: some ReducerOf<Self> {
         Scope(state: \.uploadDefaults, action: \.uploadDefaults) {
             UploadDefaultsFeature()
         }
-        Reduce(core(into:action:))
+        Reduce(reduceSettings)
             .ifLet(\.$launchFolderPicker, action: \.launchFolderPicker) {
                 DestinationPickerFeature()
             }
@@ -987,7 +332,6 @@ public struct SettingsFeature {
             .ifLet(\.$tipJar, action: \.tipJar) {
                 TipJarFeature()
             }
-        // Its own chain: one more `ifLet` on the one above is too much for the type checker.
         EmptyReducer()
             .ifLet(\.$uploadSettings, action: \.uploadSettings) {
                 UploadSettingsFeature()
@@ -1014,33 +358,6 @@ public struct SettingsFeature {
             .ifLet(\.$versionedFiles, action: \.versionedFiles) {
                 VersionedFilesFeature()
             }
-    }
-
-    private func fetchPreferences(serverURL: URL) -> Effect<Action> {
-        let filesClient = filesClient
-        let cacheScope = cacheScope
-        let askingScope = cacheScope.current()
-        return .run { send in
-            let result = try await apiResult { try await filesClient.fetchPreferences(serverURL) }
-            guard cacheScope.current() == askingScope else { return }
-            await send(.preferencesResponse(result))
-        }
-        .cancellable(id: CancelID.preferences, cancelInFlight: true)
-    }
-
-    /// Fire and forget: the toggle already updated optimistically, so a failed PATCH just
-    /// means the server falls out of sync with the switch until the next successful one.
-    private func updatePreference(_ key: UserPreferenceKey, _ value: Bool, state: inout State) -> Effect<Action> {
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        return .run { send in
-            try await send(.updatePreferenceResponse(apiResult {
-                try await filesClient.updatePreference(serverURL, key, value)
-            }))
-        }
-        // Per key, so hammering one toggle converges the server on the latest value instead of
-        // letting an earlier PATCH land last and leave the server out of sync with the switch.
-        .cancellable(id: CancelID.preference(key), cancelInFlight: true)
     }
 }
 

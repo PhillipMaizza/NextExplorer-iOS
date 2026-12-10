@@ -7,10 +7,7 @@ import SwiftUI
 /// The toolbar's `+` menu: a new folder or file here, then the camera, Photos and Files uploads.
 struct BrowseUploadMenu: View {
     let store: StoreOf<BrowseFeature>
-    @Binding var isFilesPickerPresented: Bool
-    @Binding var isPhotosPickerPresented: Bool
-    @Binding var isCameraPresented: Bool
-    @Binding var isCameraDeniedAlertPresented: Bool
+    @Binding var picker: UploadPicker?
 
     var body: some View {
         UploadSourceMenu(
@@ -30,10 +27,7 @@ struct BrowseUploadMenu: View {
                 }
             },
             shouldIncludeUploadSources: store.canUploadHere,
-            isFilesPickerPresented: $isFilesPickerPresented,
-            isPhotosPickerPresented: $isPhotosPickerPresented,
-            isCameraPresented: $isCameraPresented,
-            isCameraDeniedAlertPresented: $isCameraDeniedAlertPresented
+            picker: $picker
         )
         .accessibilityLabelWithTooltip(L10n.Uploads.menuTitle)
         .accessibilityIdentifier(AccessibilityIdentifiers.Browse.uploadMenu)
@@ -43,9 +37,6 @@ struct BrowseUploadMenu: View {
 #Preview {
     BrowseUploadMenu(
         store: Store(initialState: .preview(items: browsePreviewItems)) { BrowseFeature() },
-        isFilesPickerPresented: .constant(false),
-        isPhotosPickerPresented: .constant(false),
-        isCameraPresented: .constant(false),
-        isCameraDeniedAlertPresented: .constant(false)
+        picker: .constant(nil)
     )
 }

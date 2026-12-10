@@ -15,7 +15,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
     func uploadRequestedFromBrowseEnqueuesIntoTheAppWideQueue() async throws {
         let file = PendingUpload(
             id: UUID(0),
-            fileURL: URL(fileURLWithPath: "/tmp/a.txt"),
+            fileURL: URL(fileURLWithPath: TestPath.tmpAText),
             fileName: TestFile.aText,
             destination: TestFolder.inbox
         )
@@ -33,7 +33,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
         await store.send(.browse(.delegate(.uploadRequested([file]))))
         await store.receive(\.uploads.enqueue) {
             $0.uploads.jobs = [UploadsFeature.UploadJob(
-                id: UUID(0), fileURL: URL(fileURLWithPath: "/tmp/a.txt"), fileName: TestFile.aText,
+                id: UUID(0), fileURL: URL(fileURLWithPath: TestPath.tmpAText), fileName: TestFile.aText,
                 destination: TestFolder.inbox, progress: 0, status: .queued
             )]
         }
@@ -75,7 +75,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
             $0.browse.path[id: 0] = BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: TestPath.documentsReports,
-                title: "Reports"
+                title: TestFolder.reports
             )
             $0.recentFolders = [TestPath.documentsReports]
         }
@@ -137,6 +137,36 @@ struct MainTabUploadsTests: MainTabTestSupport {
         await store.receive(\.offline.uploadsLanded)
     }
 
+    func installKeptUploadDependencies(
+        _ deps: inout DependencyValues,
+        kept: DeferredUpload,
+        asked: LockIsolated<[String]>,
+        started: AsyncGate
+    ) {
+        deps.shareUploads.pendingDeferred = { accountID in
+            asked.withValue { $0.append(accountID) }
+            return [kept]
+        }
+        deps.filesClient.uploadFile = { _, _, _, _, _ in
+            started.open()
+            try await suspendUntilCancelled()
+            throw CancellationError()
+        }
+    }
+
+    func receiveResumeRefreshTail(_ store: TestStoreOf<MainTabFeature>) async {
+        await store.receive(\.settings.preferencesResponse.success) {
+            $0.settings.preferencesPhase = .loaded
+        }
+        await store.receive(\.browse.root.itemsResponse.success) {
+            $0.browse.root.phase = .loaded
+            $0.browse.root.access = BrowseTestSupport.readOnlyAccess
+        }
+        await store.receive(\.browse.root.favoritesResponse) {
+            $0.browse.root.hasLoadedFavorites = true
+        }
+    }
+
     @Test("Big files the Share Extension kept are queued when the app comes forward")
     func appBecameActiveQueuesTheFilesTheExtensionKept() async throws {
         let kept = DeferredUpload(
@@ -147,15 +177,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
         let started = AsyncGate()
         let store = makeStore {
             $0.serveEmptyFolders()
-            $0.shareUploads.pendingDeferred = { accountID in
-                asked.withValue { $0.append(accountID) }
-                return [kept]
-            }
-            $0.filesClient.uploadFile = { _, _, _, _, _ in
-                started.open()
-                try await suspendUntilCancelled()
-                throw CancellationError()
-            }
+            installKeptUploadDependencies(&$0, kept: kept, asked: asked, started: started)
         }
 
         await store.send(.appBecameActive)
@@ -178,16 +200,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
             $0.uploads.jobs[id: UUID(0)]?.status = .uploading
             $0.uploads.jobs[id: UUID(0)]?.startedAt = MockDate.date
         }
-        await store.receive(\.settings.preferencesResponse.success) {
-            $0.settings.preferencesPhase = .loaded
-        }
-        await store.receive(\.browse.root.itemsResponse.success) {
-            $0.browse.root.phase = .loaded
-            $0.browse.root.access = BrowseTestSupport.readOnlyAccess
-        }
-        await store.receive(\.browse.root.favoritesResponse) {
-            $0.browse.root.hasLoadedFavorites = true
-        }
+        await receiveResumeRefreshTail(store)
         try await started.wait()
         await store.send(.uploads(.cancelAllTapped)) {
             $0.uploads.jobs = []

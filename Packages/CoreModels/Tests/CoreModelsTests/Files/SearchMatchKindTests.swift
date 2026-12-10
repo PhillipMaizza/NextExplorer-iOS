@@ -30,7 +30,7 @@ struct SearchMatchKindTests {
     @Test("the match half is derived from the server flags and the presence of a match line", arguments: cases)
     private func derivesMatchKind(_ testCase: Case) {
         let item = SearchResultItem(
-            name: TestFile.notes,
+            name: SampleName.notesText,
             path: TestFolder.docs,
             kind: TestKind.text,
             matchLine: testCase.matchLine,

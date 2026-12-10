@@ -22,10 +22,10 @@ public struct StorageUsage: Codable, Equatable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        path = try container.decodeIfPresent(String.self, forKey: .path) ?? ""
-        size = try container.decodeIfPresent(Int64.self, forKey: .size) ?? 0
-        free = try container.decodeIfPresent(Int64.self, forKey: .free) ?? 0
-        total = try container.decodeIfPresent(Int64.self, forKey: .total) ?? 0
+        path = try container.value(.path, "")
+        size = try container.value(.size, 0)
+        free = try container.value(.free, 0)
+        total = try container.value(.total, 0)
     }
 
     /// Bytes actually filled on the volume: capacity minus `df` free space. Not `size` (the

@@ -2,6 +2,7 @@
 common.cancel	Zrušit
 common.save	Uložit
 common.edit	Upravit
+common.create	Vytvořit
 common.retry	Zkusit znovu
 common.delete	Smazat
 common.remove	Odebrat
@@ -72,14 +73,14 @@ browse.actionRename	Přejmenovat
 browse.actionExtract	Rozbalit
 browse.actionExtractHere	Rozbalit sem
 browse.actionVersions	Verze
-browse.actionShowAllVersions	Zobrazit všechny verze…
+browse.actionShowAllVersions	Zobrazit všechny verze
 browse.downloadAsTitle	Stáhnout položky (%lld) jako
 browse.downloadOneArchive	Jeden archiv
 browse.downloadSeparateFiles	Samostatné soubory
 browse.downloadSeparateFilesHint	Každá složka přijde jako vlastní ZIP.
 browse.downloadSaveTo	Uložit do
 browse.downloadToFilesApp	Soubory
-browse.downloadToShareSheet	Sdílet…
+browse.downloadToShareSheet	Sdílet
 browse.actionCompress	Komprimovat
 browse.actionDownload	Stáhnout
 browse.actionAddToFavorites	Přidat do oblíbených
@@ -118,8 +119,8 @@ browse.destinationPickerMoveTitle	Přesunout do
 browse.destinationPickerConfirmMove	Přesunout sem
 browse.destinationPickerCopyTitle	Kopírovat do
 browse.destinationPickerConfirmCopy	Kopírovat sem
-browse.actionMoveTo	Přesunout do…
-browse.actionCopyTo	Kopírovat do…
+browse.actionMoveTo	Přesunout do
+browse.actionCopyTo	Kopírovat do
 browse.destinationPickerNoFolders	Žádné složky
 browse.destinationPickerLoadFailed	Složky se nepodařilo načíst.
 browse.destinationPickerMoveItems#one	Přesunout %lld položku
@@ -586,7 +587,7 @@ versionedFiles.newest	Poslední: %@
 versionedFiles.versionPinned	Připnuto
 versionedFiles.versionUnavailable	Nedostupné
 versionedFiles.versionBy	Autor: %@
-versionedFiles.deleteSelectedNone	Zaškrtněte verze ke smazání
+versionedFiles.deleteSelectedNone	Smazat vybrané
 versionedFiles.deleteSelected	Smazat vybrané (%lld)
 versionedFiles.deleteAll	Smazat všechny verze
 versionedFiles.confirmAllTitle	Smazat všechny verze „%@“?
@@ -659,6 +660,8 @@ settings.clearCacheMessage	Tím se vymažou uložené náhledy, miniatury a ulo�
 settings.signOutAlertTitle	Odhlásit se?
 settings.signOutMessage	Pro přístup k souborům se budete muset znovu přihlásit. Uložené náhledy, miniatury a výpisy složek na tomto zařízení budou vymazány.
 settings.signOutButton	Odhlásit se
+settings.switchAccountButton	Přepnout
+settings.signOutOfAccount	Odhlásit %@
 settings.signingOut	Odhlašování…
 settings.sectionAccounts	Účty
 settings.addAccount	Přidat účet
@@ -897,7 +900,7 @@ twoFactor.passwordNewCodesIntro	Zadejte heslo, abyste nahradili záložní kódy
 twoFactor.passwordTurnOffIntro	Zadejte heslo, abyste vypnuli dvoufázové ověření.
 twoFactor.passwordField	Heslo
 twoFactor.passwordConfirmButton	Potvrdit
-twoFactor.manageButton	Spravovat…
+twoFactor.manageButton	Spravovat
 apiTokens.navigationTitle	Tokeny API
 apiTokens.intro	Tokeny API umožňují skriptům a dalším nástrojům používat váš účet bez hesla. Token dělá jen to, co povoluje jeho přístup, a můžete ho kdykoli odvolat.
 apiTokens.emptyTitle	Žádné tokeny API
@@ -973,7 +976,6 @@ browse.searchTooShort	Pro hledání v podsložkách zadejte alespoň znaků: %ll
 browse.searchStoppedEarly	Hledání se zastavilo na časovém limitu. Toto jsou dosud nalezené výsledky.
 browse.searchFirstOnly	Prvních výsledků: %lld. Zúžte hledání, abyste viděli další.
 browse.searchShowMore	Zobrazit další
-browse.searchMatchColumn	Shoda
 browse.searchMatchedByName	Název
 browse.searchMatchedByContent	Obsah
 browse.searchMatchedByBoth	Název a obsah
@@ -1027,7 +1029,7 @@ offline.preferOfflineToggle	Přehrávat stažené kopie
 offline.preferOfflineSubtitle	Použít stažené video místo streamování, když je k dispozici.
 offline.tunnelSpeedNote	Připojení k serveru přes vzdálený tunel může stahování zpomalit. U velkých souborů se připojte ke stejné síti a použijte místní adresu serveru.
 menu.about	O aplikaci NextExplorer
-menu.rateApp	Ohodnotit NextExplorer…
+menu.rateApp	Ohodnotit NextExplorer
 menu.support	Podpora NextExploreru
 menu.redo	Znovu
 menu.undo	Zpět
@@ -1048,7 +1050,7 @@ browse.clipboardCutOne	%@ je připraveno k přesunu
 browse.clipboardCutMany	Položky připravené k přesunu: %lld
 menu.enclosingFolder	Nadřazená složka
 common.more	Více
-openWith.print	Tisk…
+openWith.print	Tisk
 select.slideTipTitle	Výběr tažením
 select.slideTipMessage	Přejeďte prstem do strany přes položky a vyberete jich několik najednou.
 settings.rowAppearance	Vzhled
@@ -1073,11 +1075,11 @@ downloadQueue.savedMany	Položky uložené do Stažených: %lld
 downloadQueue.bytesOf	%1$@ z %2$@
 downloadQueue.timeLeft	Zbývá: %@
 browse.sectionPersonal	Osobní
-macSettings.addAccount	Přidat účet…
+macSettings.addAccount	Přidat účet
 macSettings.accountSettings	Nastavení účtu
 macSettings.switchAccountHeader	Přepnout účet
-macSettings.changePassword	Změnit heslo…
-macSettings.signOut	Odhlásit se…
+macSettings.changePassword	Změnit heslo
+macSettings.signOut	Odhlásit se
 macSettings.switchAccount	Přepnout na tento účet
 macSettings.username	Uživatelské jméno
 macSettings.email	E-mail
@@ -1088,7 +1090,7 @@ macSettings.status	Stav
 macSettings.statusSignedIn	Přihlášeno
 macSettings.cache	Mezipaměť
 macSettings.cachedFiles	Soubory v mezipaměti
-macSettings.support	Nápověda a podpora…
+macSettings.support	Nápověda a podpora
 macSettings.permission	Oprávnění
 macSettings.icon	Ikona
 menu.go	Přejít
@@ -1104,33 +1106,33 @@ downloadQueue.notifyDone	Stahování dokončeno
 fileInfo.sectionVersions	Verze
 fileInfo.versionsNone	Žádné dřívější verze
 fileInfo.versionsLoadFailed	Verze se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.
-fileInfo.versionRestore	Obnovit…
+fileInfo.versionRestore	Obnovit
 fileInfo.restoreTitle	Obnovit tuto verzi?
 fileInfo.restoreMessage	Soubor se vrátí do stavu z %@. To, co obsahuje nyní, se uchová jako verze.
 fileInfo.restoreConfirm	Obnovit
 fileInfo.sectionSharing	Sdílení
 fileInfo.notShared	Žádné odkazy ke sdílení
-fileInfo.createLink	Vytvořit odkaz
 fileInfo.newLink	Nový odkaz
 fileInfo.versionCurrent	Aktuální
 fileInfo.quickFavorite	Oblíbené
 fileInfo.versionActions	Akce s verzí
-fileInfo.versionDownload	Stáhnout…
+fileInfo.versionDownload	Stáhnout
 fileInfo.versionSaveCopy	Uložit jako kopii
-fileInfo.versionRename	Přejmenovat…
+fileInfo.versionRename	Přejmenovat
 fileInfo.renameTitle	Přejmenovat verzi
 fileInfo.renamePlaceholder	Název verze
 fileInfo.versionPin	Ponechat tuto verzi
 fileInfo.versionUnpin	Přestat ponechávat tuto verzi
 fileInfo.versionKept	Ponechána
-fileInfo.versionDelete	Smazat…
+fileInfo.versionDelete	Smazat
+fileInfo.versionRestored	Obnovena dřívější verze souboru %@.
 fileInfo.deleteTitle	Smazat tuto verzi?
-fileInfo.deleteAll	Smazat všechny verze…
+fileInfo.deleteAll	Smazat všechny verze
 fileInfo.deleteAllTitle	Smazat všechny verze?
 fileInfo.deleteMessage	Smazané verze jsou nenávratně pryč. Samotný soubor zůstane, jak je.
-macSettings.choose	Vybrat…
+macSettings.choose	Vybrat
 menu.forward	Vpřed
-menu.goToFolder	Přejít do složky…
+menu.goToFolder	Přejít do složky
 menu.goToFolderTitle	Přejít do složky:
 menu.copyPath	Kopírovat cestu
 menu.recentFolders	Nedávné složky
@@ -1288,7 +1290,6 @@ search.onDevice	V zařízení
 search.remote	Vzdálené
 search.inOtherFolders	V jiných složkách
 search.volumes	Svazky
-search.noMatchesAnywhere	Nikde žádné výsledky pro „%@“.
 search.nothingInThisFolder	V této složce nic nemá v názvu ani neobsahuje „%@“.
 search.showAllEverywhere	Zobrazit všechny výsledky všude
 offline.tabEmpty	Zatím není nic dostupné offline. U souboru nebo složky zvolte „Dostupné offline“.
@@ -1362,7 +1363,7 @@ trash.deletedByShareLink	Sdílený odkaz
 trash.deletedByUnknown	Neznámý
 trash.deletedBy	Smazal(a): %@
 trash.restore	Obnovit
-trash.restoreTo	Obnovit do…
+trash.restoreTo	Obnovit do
 trash.restoreToTitle	Obnovit do
 trash.restoreHere	Obnovit sem
 trash.restoreFolder	Obnovit celou složku
@@ -1512,6 +1513,7 @@ requireSignIn.toggle	Vyžadovat přihlášení
 # Mac empty state guides.
 emptyGuide.goToBrowse	Přejít do sekce Procházet
 emptyGuide.favoritesTitle	Složky na jedno kliknutí
+emptyGuide.favoritesTitleTouch	Složky na jedno klepnutí
 emptyGuide.favoritesBody	Klikněte pravým tlačítkem na složku v sekci Procházet a vyberte „%1$@“.\nObjeví se tady a pomocí „%2$@“ jí dáte vlastní název, barvu a ikonu.
 emptyGuide.favoritesBodyTouch	Podržte prst na složce v sekci Procházet a vyberte „%1$@“.\nObjeví se tady a pomocí „%2$@“ jí dáte vlastní název, barvu a ikonu.
 emptyGuide.sharedTitle	Sdílet odkazem
@@ -1551,7 +1553,12 @@ emptyGuide.serverProblemTitle	Server narazil na problém
 emptyGuide.serverProblemBody	Tuto složku teď nešlo otevřít. Server může být vytížený nebo se restartuje, takže další pokus obvykle pomůže.
 emptyGuide.goBack	Zpět
 emptyGuide.errorCode	Chyba %lld
-browse.serverProblemFooter	Server narazil na problém.
+emptyGuide.searchNoMatchesTitle	Žádné shody pro „%@“
+emptyGuide.searchNoMatchesTip	Zkontrolujte pravopis, nebo hledejte ve všech složkách.
+emptyGuide.searchNoMatchesAnywhereTip	Zkontrolujte pravopis, nebo zkuste jen část názvu.
+emptyGuide.searchFailedTitle	Hledání se nedokončilo
+emptyGuide.clearSearch	Vymazat hledání
+emptyGuide.searchFailedBanner	Hledání na serveru se nedokončilo.
 settings.sectionFolders	Složky
 browse.actionOpenAtLaunch	Otevřít při spuštění
 browse.actionStopOpeningAtLaunch	Neotevírat při spuštění
@@ -1561,7 +1568,8 @@ settings.rowOpensAtLaunch	Otevře se při spuštění
 settings.launchFolderTopLevel	Nejvyšší úroveň
 settings.launchFolderClear	Vymazat
 settings.launchFolderFooter	Podržte prst na libovolné složce a zvolte Otevřít při spuštění, nebo klepněte na složku výše. Jen pro %@ na tomto serveru.
-settings.launchFolderFooterMac	Klikněte pravým tlačítkem na složku a zvolte Otevřít při spuštění, nebo klikněte na Vybrat…
+settings.launchFolderFooterMac	Klikněte pravým tlačítkem na složku a zvolte Otevřít při spuštění, nebo klikněte na Vybrat
+settings.launchFolderFooterTouch	Podržte prst na složce a zvolte Otevřít při spuštění, nebo klepněte na Vybrat, abyste ji změnili.
 settings.launchFolderAccount	Pro %@ na tomto serveru
 media.playbackSpeed	Rychlost přehrávání
 media.speedValue	%@×
@@ -1571,3 +1579,26 @@ officeEditor.saving	Ukládání…
 officeEditor.saved	Všechny změny uloženy
 officeEditor.viewOnly	Jen pro čtení
 browse.actionPreview	Náhled
+browse.searchInspectorTitle	Není vybrán žádný výsledek
+browse.searchInspectorTip	Vyberte výsledek a uvidíte, kde je a v čem se shoduje.
+fileInfo.rowMatched	Shoda
+fileInfo.rowLine	Řádek
+fileInfo.quickShowInFolder	Ukázat ve složce
+emptyGuide.listFailedTitle	Server se nepodařilo zastihnout
+emptyGuide.listFailedChecks	Zkontrolujte tyto body a zkuste to znovu:
+emptyGuide.listFailedNetwork	Wi-Fi nebo jiná síť je zapnutá
+emptyGuide.listFailedVPN	VPN je připojená, pokud ji server vyžaduje
+emptyGuide.listFailedServer	Server běží na adrese %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Otevřít offline
+emptyGuide.listFailedOfflineTitle	Jste offline
+emptyGuide.listFailedServerBody	Může být zaneprázdněný nebo se restartuje, takže další pokus obvykle pomůže.
+emptyGuide.listFailedNoAccessTitle	Nemáte přístup
+emptyGuide.listFailedNoAccessBody	Požádejte správce serveru, aby vašemu účtu udělil přístup.
+emptyGuide.listFailedOtherTitle	Tento seznam se nepodařilo načíst
+emptyGuide.listFailedOtherBody	Zkuste to za chvíli znovu. Pokud se to opakuje, podrobnosti níže pomohou správci serveru.
+macSettings.addAccountOnHeader	Přidat účet na
+macSettings.anotherServer	Jiný server
+macSettings.anotherServerDetail	Zadejte adresu serveru
+login.errorAccountAlreadyAdded	Už jste přihlášeni jako %@. Přepněte raději na tento účet.
+common.saveFailed	Nepodařilo se uložit. Zkuste to znovu.

@@ -22,7 +22,7 @@ private enum Fixture {
         Share(
             id: id,
             shareToken: token,
-            ownerId: "other",
+            ownerId: TestValue.other,
             sourceName: isDirectory ? folderName : fileName,
             isDirectory: isDirectory,
             accessMode: .readonly,
@@ -42,7 +42,7 @@ private enum Fixture {
             shareToken: token,
             ownerId: "me",
             sourcePath: folderName,
-            sourceSpace: "personal",
+            sourceSpace: TestPath.personalSpace,
             isDirectory: true,
             accessMode: .readonly,
             sharingType: .anyone,
@@ -179,11 +179,11 @@ struct ReceivedShareBrowseTests: MainTabTestSupport {
 
     @Test("Go to Folder with a share path opens it under Shared")
     func goToFolderWithASharePathOpensUnderShared() async {
-        let store = makeStore(makeState { $0.isGoToFolderPresented = true })
+        let store = makeStore(makeState { $0.macPrompt = .goToFolder })
 
         await store.send(.goToFolderRequested(Fixture.shareRoot)) {
             $0.selectedTab = .shared
-            $0.isGoToFolderPresented = false
+            $0.macPrompt = nil
         }
         await store.receive(\.sharedBrowse.navigateToDirectory) {
             $0.sharedBrowse.path[id: 0] = BrowseFeature.State(
@@ -197,14 +197,14 @@ struct ReceivedShareBrowseTests: MainTabTestSupport {
         let store = makeStore(makeState { $0.selectedTab = .shared })
         await openShare(store)
 
-        await store.send(.sharedBrowse(.navigateToDirectory(path: "personal/Docs", title: "Docs")))
+        await store.send(.sharedBrowse(.navigateToDirectory(path: TestPath.personalDocs, title: TestFolder.docs)))
         await store.receive(\.sharedBrowse.delegate) {
             $0.selectedTab = .browse
         }
         await store.receive(\.browse.navigateToDirectory) {
-            $0.recentFolders = ["personal/Docs"]
+            $0.recentFolders = [TestPath.personalDocs]
             $0.browse.path[id: 1] = BrowseFeature.State(
-                serverURL: serverURL, directoryPath: "personal/Docs", title: "Docs"
+                serverURL: serverURL, directoryPath: TestPath.personalDocs, title: TestFolder.docs
             )
         }
     }

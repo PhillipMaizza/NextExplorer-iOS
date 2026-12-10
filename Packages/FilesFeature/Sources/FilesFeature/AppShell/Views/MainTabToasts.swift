@@ -13,7 +13,11 @@ struct MainTabToasts: ViewModifier {
     @State private var uploadMessage: DSToastMessage?
     @State private var downloadMessage: DSToastMessage?
     @State private var signedOutMessage: DSToastMessage?
-    #if os(macOS)
+    @State private var saveFailedMessage: DSToastMessage?
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
+    #if os(macOS) || os(iOS)
         @Environment(\.locale) private var locale
         @State private var uploadTransfer: DSToastMessage?
         @State private var downloadTransfer: DSToastMessage?
@@ -22,7 +26,7 @@ struct MainTabToasts: ViewModifier {
     #endif
 
     func body(content: Content) -> some View {
-        #if os(macOS)
+        #if os(macOS) || os(iOS)
             outcomes(content)
                 .dsToast(transferBinding(.uploads, $uploadTransfer), extraBottomInset: extraBottomInset)
                 .dsToast(transferBinding(.downloads, $downloadTransfer), extraBottomInset: extraBottomInset)
@@ -32,63 +36,59 @@ struct MainTabToasts: ViewModifier {
                 .onChange(of: transferMessage(.downloads), initial: true) { _, message in
                     downloadTransfer = closedTransfers.contains(.downloads) ? nil : message
                 }
-                .onChange(of: store.uploads.isActive) { _, isActive in
-                    if !isActive {
-                        closedTransfers.remove(.uploads)
-                    }
+                .onChange(of: store.uploads.isActive) { _, _ in
+                    closedTransfers.remove(.uploads)
                 }
-                .onChange(of: store.downloadQueue.isActive || store.offlineProgress.isActive) { _, isActive in
-                    if !isActive {
-                        closedTransfers.remove(.downloads)
-                    }
+                .onChange(of: store.downloadQueue.isActive || store.offlineProgress.isActive) { _, _ in
+                    closedTransfers.remove(.downloads)
                 }
-                .macDownloadActivityVisible(store, isVisible: $isDownloadActivityShown)
+                .downloadActivityVisible(store, isVisible: $isDownloadActivityShown)
         #else
             outcomes(content)
         #endif
     }
 
+    private func dismissable(
+        _ message: Binding<DSToastMessage?>,
+        onDismiss: @escaping () -> Void
+    ) -> Binding<DSToastMessage?> {
+        Binding(
+            get: { message.wrappedValue },
+            set: {
+                message.wrappedValue = $0
+                if $0 == nil {
+                    onDismiss()
+                }
+            }
+        )
+    }
+
     private func outcomes(_ content: Content) -> some View {
         content
             .dsToast(
-                Binding(
-                    get: { uploadMessage },
-                    set: {
-                        uploadMessage = $0
-                        if $0 == nil {
-                            store.send(.dismissUploadToast)
-                        }
-                    }
-                ),
+                dismissable($uploadMessage) { store.send(.dismissUploadToast) },
                 extraBottomInset: extraBottomInset
             )
             .dsToast(
-                Binding(
-                    get: { downloadMessage },
-                    set: {
-                        downloadMessage = $0
-                        if $0 == nil {
-                            store.send(.dismissDownloadToast)
-                        }
-                    }
-                ),
+                dismissable($downloadMessage) { store.send(.dismissDownloadToast) },
                 extraBottomInset: extraBottomInset
             )
             .onChange(of: store.uploadToast, initial: true) { _, toast in
                 uploadMessage = toast.map(uploadToastMessage)
             }
-            .dsToast(
-                Binding(
-                    get: { signedOutMessage },
-                    set: {
-                        signedOutMessage = $0
-                        if $0 == nil, store.signedOutNotice != nil {
-                            store.send(.signedOutNoticeDismissed)
-                        }
-                    }
-                ),
-                extraBottomInset: extraBottomInset
-            )
+            .dsToast(dismissable($signedOutMessage) {
+                if store.signedOutNotice != nil {
+                    store.send(.signedOutNoticeDismissed)
+                }
+            }, extraBottomInset: extraBottomInset)
+            .dsToast(dismissable($saveFailedMessage) {
+                if store.saveFailedNotice != nil {
+                    store.send(.saveFailedNoticeDismissed)
+                }
+            }, extraBottomInset: extraBottomInset)
+            .onChange(of: store.saveFailedNotice, initial: true) { _, notice in
+                saveFailedMessage = notice.map { DSToastMessage(icon: IconKit.errorFill, text: $0) }
+            }
             .onChange(of: store.downloadToast, initial: true) { _, message in
                 downloadMessage = message.map(downloadToastMessage)
             }
@@ -101,7 +101,7 @@ struct MainTabToasts: ViewModifier {
             }
     }
 
-    #if os(macOS)
+    #if os(macOS) || os(iOS)
         private func transferBinding(
             _ queue: TransferQueue,
             _ message: Binding<DSToastMessage?>
@@ -118,32 +118,73 @@ struct MainTabToasts: ViewModifier {
         }
 
         private func transferMessage(_ queue: TransferQueue) -> DSToastMessage? {
+            #if os(iOS)
+                guard isRegularLayout else { return nil }
+            #endif
             let titles = TransferStatusBars(store: store)
             switch queue {
             case .uploads:
-                guard store.uploads.isActive, !store.uploads.isSheetPresented else { return nil }
+                guard store.transferSheet != .uploads else { return nil }
+                guard store.uploads.isActive else { return finishedUploads }
                 return .transfer(
                     titles.uploadBarTitle,
                     id: queue.rawValue,
-                    icon: IconKit.uploadFill,
-                    fraction: store.uploads.overallProgress,
-                    fileName: store.uploads.currentJob?.fileName,
-                    timeLeft: DownloadProgressText.timeLeft(store.uploads.estimatedSecondsRemaining, locale: locale),
-                    hasFailures: store.uploads.failedCount > 0,
-                    actionTitle: L10n.Menu.showAll,
-                    action: {
+                    icon: queue.icon,
+                    transfer: .init(
+                        .init(
+                            fraction: store.uploads.overallProgress,
+                            fileName: store.uploads.currentJob?.fileName,
+                            timeLeft: DownloadProgressText.timeLeft(
+                                store.uploads.estimatedSecondsRemaining,
+                                locale: locale
+                            ),
+                            hasFailures: store.uploads.failedCount > 0
+                        ),
+                        cancelTitle: queue.cancelTitle,
+                        cancel: { store.send(.uploads(.cancelAllTapped)) }
+                    ),
+                    action: (L10n.Menu.showAll, {
                         closedTransfers.remove(.uploads)
-                        store.send(.uploads(.barTapped))
-                    },
-                    cancelTitle: L10n.Uploads.cancelAll,
-                    cancel: { store.send(.uploads(.cancelAllTapped)) }
+                        store.send(.transferSheetPresented(.uploads))
+                    })
                 )
             case .downloads:
                 guard isDownloadActivityShown else { return nil }
-                return MacDownloadActivity(store: store, locale: locale).notification {
-                    closedTransfers.remove(.downloads)
-                }
+                let activity = DownloadActivity(store: store, locale: locale)
+                return activity.notification { closedTransfers.remove(.downloads) } ?? finishedDownloads(activity)
             }
+        }
+
+        private var finishedUploads: DSToastMessage? {
+            #if os(iOS)
+                let count = store.uploads.failedCount
+                guard count > 0 else { return nil }
+                return .transfer(
+                    count == 1 ? L10n.Uploads.barFailedOne : L10n.Uploads.barFailedMany(count),
+                    id: TransferQueue.uploads.rawValue,
+                    icon: TransferQueue.uploads.icon,
+                    transfer: .init(
+                        .init(fraction: nil, fileName: nil, timeLeft: nil, hasFailures: true),
+                        phase: .finished,
+                        cancelTitle: L10n.Common.clear,
+                        cancel: { store.send(.uploads(.clearFinishedTapped), animation: DSMotion.stateFade) }
+                    ),
+                    action: (
+                        L10n.Common.retry,
+                        { store.send(.uploads(.retryAllFailedTapped), animation: DSMotion.stateFade) }
+                    )
+                )
+            #else
+                return nil
+            #endif
+        }
+
+        private func finishedDownloads(_ activity: DownloadActivity) -> DSToastMessage? {
+            #if os(iOS)
+                activity.finishedNotification()
+            #else
+                nil
+            #endif
         }
     #endif
 

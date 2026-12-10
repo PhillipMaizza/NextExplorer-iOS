@@ -8,7 +8,6 @@ import SwiftUI
 /// onto the same navigation stack.
 struct UserManagementView: View {
     @Bindable var store: StoreOf<UserManagementFeature>
-    @State private var isSortSheetPresented = false
 
     var body: some View {
         DSGroupedList {
@@ -42,7 +41,7 @@ struct UserManagementView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 #if os(macOS)
-                    MacSortMenu(
+                    SortMenu(
                         options: UserManagementFeature.SortOption.allCases,
                         directions: BrowseFeature.SortDirection.allCases,
                         sortOption: store.sortOption,
@@ -54,7 +53,7 @@ struct UserManagementView: View {
                         isDisabled: store.users.isEmpty
                     )
                 #else
-                    SortToolbarButton(isDisabled: store.users.isEmpty) { isSortSheetPresented = true }
+                    SortToolbarButton(isDisabled: store.users.isEmpty) { store.send(.sortSheetTapped) }
                 #endif
             }
             if #available(iOS 26.0, macOS 26.0, *) {
@@ -78,19 +77,14 @@ struct UserManagementView: View {
         .dsSheet(isPresented: passwordSheetPresented) {
             SetPasswordSheet(store: store)
         }
-        .dsSheet(isPresented: $isSortSheetPresented) {
+        .dsSheet(isPresented: sortSheetPresented) {
             SortSheet(
                 options: UserManagementFeature.SortOption.allCases,
-                directions: BrowseFeature.SortDirection.allCases,
                 sortOption: store.sortOption,
                 sortDirection: store.sortDirection,
-                optionIcon: { $0.icon },
-                optionTitle: { $0.title },
-                directionIcon: { $0.icon },
-                directionTitle: { $0.title },
                 onSelectOption: { store.send(.sortOptionChanged($0)) },
                 onSelectDirection: { store.send(.sortDirectionChanged($0)) },
-                onDismiss: { isSortSheetPresented = false }
+                onDismiss: { store.send(.sortSheetDismissed) }
             )
         }
         .task { store.send(.onAppear) }
@@ -120,6 +114,14 @@ struct UserManagementView: View {
         Binding(get: { store.detailUserID != nil }, set: {
             if !$0 {
                 store.send(.detailDismissed)
+            }
+        })
+    }
+
+    private var sortSheetPresented: Binding<Bool> {
+        Binding(get: { store.sortSheet == .shown }, set: {
+            if !$0 {
+                store.send(.sortSheetDismissed)
             }
         })
     }
@@ -163,7 +165,7 @@ struct LabeledField<Content: View>: View {
             DSFieldLabel(title, uppercased: isUppercased)
             content
             if let error {
-                Text(error).type(.body3(.semibold), style: .error)
+                DSNote(error, kind: .error)
             }
         }
     }
@@ -174,7 +176,7 @@ struct LabeledField<Content: View>: View {
         UserManagementView(
             store: Store(
                 initialState: UserManagementFeature.State(
-                    serverURL: URL(string: "https://nextexplorer.example.com")!,
+                    serverURL: SampleServer.url,
                     currentUserID: "u1"
                 )
             ) {
@@ -191,7 +193,7 @@ struct LabeledField<Content: View>: View {
         UserManagementView(
             store: Store(
                 initialState: UserManagementFeature.State(
-                    serverURL: URL(string: "https://nextexplorer.example.com")!,
+                    serverURL: SampleServer.url,
                     currentUserID: "u1"
                 )
             ) {
@@ -208,7 +210,7 @@ func previewListState(
     _ mutate: (inout UserManagementFeature.State) -> Void
 ) -> UserManagementFeature.State {
     var state = UserManagementFeature.State(
-        serverURL: URL(string: "https://nextexplorer.example.com")!,
+        serverURL: SampleServer.url,
         currentUserID: "u1"
     )
     mutate(&state)
@@ -226,7 +228,7 @@ func previewListState(
 #Preview("Load error") {
     NavigationStack {
         UserManagementView(store: Store(
-            initialState: previewListState { $0.phase = .failed("Couldn't reach the server.") }
+            initialState: previewListState { $0.phase = .failed(SampleName.serverUnreachable) }
         ) { UserManagementFeature() } withDependencies: { $0.filesClient = .previewValue })
     }
 }

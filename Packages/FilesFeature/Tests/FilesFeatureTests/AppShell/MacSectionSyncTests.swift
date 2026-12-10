@@ -50,7 +50,7 @@ import TestUtils
         )
         private nonisolated static let transferred = TransferResult(
             destination: TestFolder.docs,
-            items: [.init(from: "Other/a.txt", to: "Docs/a.txt")]
+            items: [.init(from: "Other/a.txt", to: TestPath.docsAText)]
         )
 
         @Test(
@@ -73,12 +73,12 @@ import TestUtils
                 ),
                 ChangeCase(
                     name: "delete",
-                    action: .deleteResponse(.success(.init(removedIDs: ["Docs/a.txt"]))),
+                    action: .deleteResponse(.success(.init(removedIDs: [TestPath.docsAText]))),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(
                     name: "bulk delete",
-                    action: .bulkDeleteResponse(.success(.init(removedIDs: ["Docs/a.txt"]))),
+                    action: .bulkDeleteResponse(.success(.init(removedIDs: [TestPath.docsAText]))),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(
@@ -93,7 +93,7 @@ import TestUtils
                 ),
                 ChangeCase(
                     name: "text save",
-                    action: .textSaveResponse(path: "Docs/a.txt", result: .success("etag")),
+                    action: .textSaveResponse(path: TestPath.docsAText, result: .success("etag")),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(
@@ -122,7 +122,7 @@ import TestUtils
                 ChangeCase(name: "redo failure", action: .redoResponse(.failure(.offline)), expected: nil),
                 ChangeCase(
                     name: "text save failure",
-                    action: .textSaveResponse(path: "Docs/a.txt", result: .failure(.offline)),
+                    action: .textSaveResponse(path: TestPath.docsAText, result: .failure(.offline)),
                     expected: nil
                 ),
                 ChangeCase(name: "a refresh", action: .refreshButtonTapped, expected: nil),
@@ -169,26 +169,17 @@ import TestUtils
 
         @Test("A change in a pushed Favorites folder reloads the Browse screens showing that folder")
         func aChangeInAFavoritesFolderReloadsBrowse() async {
-            let folder = FileItem(
-                name: "New",
-                path: TestFolder.docs,
-                dateModified: MockDate.date,
-                size: 0,
-                kind: FileItem.directoryKind
+            let folder = BrowseFixtures.folder("New", in: TestFolder.docs)
+            let pushed = BrowseFeature.State(
+                serverURL: serverURL,
+                directoryPath: TestFolder.docs,
+                title: TestFolder.docs
             )
             var pushedID = StackElementID(0)
             let listing = AsyncGate()
             let store = makeStore {
-                $0.favorites.path.append(BrowseFeature.State(
-                    serverURL: serverURL,
-                    directoryPath: TestFolder.docs,
-                    title: TestFolder.docs
-                ))
-                $0.browse.path.append(BrowseFeature.State(
-                    serverURL: serverURL,
-                    directoryPath: TestFolder.docs,
-                    title: TestFolder.docs
-                ))
+                $0.favorites.path.append(pushed)
+                $0.browse.path.append(pushed)
                 pushedID = $0.favorites.path.ids[0]
             } configure: {
                 $0.holdFolderListings([TestFolder.docs: listing])
@@ -228,7 +219,7 @@ import TestUtils
             ))))) {
                 $0.uploadToast = MainTabFeature.UploadToast(
                     message: L10n.Uploads.completeMany(2),
-                    openDestination: "Docs"
+                    openDestination: TestFolder.docs
                 )
             }
             await store.receive(\.browse.refreshDirectory)
@@ -260,7 +251,7 @@ import TestUtils
                 size: 1,
                 kind: TestKind.text
             )
-            let target = URL(fileURLWithPath: "/tmp")
+            let target = URL(fileURLWithPath: TestPath.tmp)
             let started = AsyncGate()
             let flushed = LockIsolated(0)
             let store = makeStore(configure: {

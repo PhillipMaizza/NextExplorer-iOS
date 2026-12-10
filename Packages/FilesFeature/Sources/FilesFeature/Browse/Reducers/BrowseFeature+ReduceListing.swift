@@ -56,6 +56,13 @@ extension BrowseFeature {
             state.offlineRemoval = nil
             return .none
 
+        default:
+            return reduceOfflineRemoval(&state, action)
+        }
+    }
+
+    func reduceOfflineRemoval(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case .offlineRemovalConfirmed:
             guard let request = state.offlineRemoval else { return .none }
             state.offlineRemoval = nil
@@ -91,6 +98,13 @@ extension BrowseFeature {
             listingChanged(&state)
             return .none
 
+        default:
+            return reduceOfflineToggle(&state, action)
+        }
+    }
+
+    func reduceOfflineToggle(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .offlineToggleTapped(item):
             if state.offlineItemIDs.contains(item.id) || state.searchOnDeviceIDs.contains(item.id) {
                 state.offlineRemoval = offlineRemoval(of: [item], state: state)
@@ -104,15 +118,18 @@ extension BrowseFeature {
             }
             return .send(.delegate(.offlinePinRequested([item])))
 
+        default:
+            return reduceItemsResponse(&state, action)
+        }
+    }
+
+    func reduceItemsResponse(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .itemsResponse(.success(result)):
             state.phase = .loaded
             state.dataSource = .live
             state.isShowingCachePaint = false
-            state.items = IdentifiedArray(
-                Self.sortedAlphabetically(result.items),
-                id: \.id,
-                uniquingIDsWith: { first, _ in first }
-            )
+            state.items = IdentifiedArrayOf.firstWins(Self.sortedAlphabetically(result.items))
             state.access = Self.shownAccess(result.access, isNarrowed: state.isKeptOffline)
             state.refusedFolderSizeRefreshIDs = []
             state.shareName = result.shareInfo?.name
@@ -136,6 +153,13 @@ extension BrowseFeature {
                 )
             )
 
+        default:
+            return reduceItemsResponseFailure(&state, action)
+        }
+    }
+
+    func reduceItemsResponseFailure(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .itemsResponse(.failure(error)):
             state.listingFailure = ListingFailure(error)
             guard error == .offline || state.listingFailure?.shouldKeepSavedCopy == true else {
@@ -157,6 +181,13 @@ extension BrowseFeature {
             }
             .cancellable(id: state.cancelID(.load))
 
+        default:
+            return reduceResolvedListings(&state, action)
+        }
+    }
+
+    func reduceResolvedListings(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .offlineListingResolved(cached, error):
             // Offline (server unreachable) with a copy to show: keep it on screen under the
             // "saved copy" banner rather than a blocking error overlay. Prefer the disk copy for its
@@ -166,11 +197,7 @@ extension BrowseFeature {
             state.isShowingCachePaint = false
             if let cached {
                 state.phase = .loaded
-                state.items = IdentifiedArray(
-                    Self.sortedAlphabetically(cached.items),
-                    id: \.id,
-                    uniquingIDsWith: { first, _ in first }
-                )
+                state.items = IdentifiedArrayOf.firstWins(Self.sortedAlphabetically(cached.items))
                 state.access = Self.shownAccess(cached.access, isNarrowed: true)
                 state.dataSource = .cached(fetchedAt: cached.fetchedAt)
                 listingChanged(&state)
@@ -188,15 +215,18 @@ extension BrowseFeature {
             guard let kept else { return load(&state, fromDevice: false) }
             state.phase = .loaded
             state.isShowingCachePaint = false
-            state.items = IdentifiedArray(
-                Self.sortedAlphabetically(kept.items),
-                id: \.id,
-                uniquingIDsWith: { first, _ in first }
-            )
+            state.items = IdentifiedArrayOf.firstWins(Self.sortedAlphabetically(kept.items))
             state.access = Self.shownAccess(kept.access, isNarrowed: true)
             listingChanged(&state)
             return computeOfflineAvailability(&state)
 
+        default:
+            return reduceCachedListingPaint(&state, action)
+        }
+    }
+
+    func reduceCachedListingPaint(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .cachedListingPainted(cached):
             guard state.phase == .loading, state.items.isEmpty else { return .none }
             state.items = IdentifiedArray(uniqueElements: Self.sortedAlphabetically(cached.items))
@@ -205,52 +235,23 @@ extension BrowseFeature {
             listingChanged(&state)
             return .none
 
-        case let .serverFeaturesResponse(features):
-            state.isPersonalSpaceEnabled = features.isPersonalEnabled
-            state.isTrashAvailable = features.trash != nil
-            state.isUserVolumesEnabled = features.isUserVolumesEnabled
-            state.isVersionsEnabled = features.isVersionsEnabled
-            state.adoptExtensions(from: features)
-            let archiveExtensions = state.archiveExtensions
-            let modeSaved = rememberFolderSizeMode(&state, features.folderSizeMode)
-            let jsonCacheStore = jsonCacheStore
-            let serverURL = state.serverURL
-            let cacheScope = state.cacheScope
-            return .merge(
-                .run { _ in
-                    ListCache.save(
-                        jsonCacheStore,
-                        Self.personalSpaceCacheNamespace,
-                        serverURL: serverURL,
-                        scope: cacheScope,
-                        value: features.isPersonalEnabled
-                    )
-                    ListCache.save(
-                        jsonCacheStore,
-                        Self.userVolumesCacheNamespace,
-                        serverURL: serverURL,
-                        scope: cacheScope,
-                        value: features.isUserVolumesEnabled
-                    )
-                    ListCache.save(
-                        jsonCacheStore,
-                        Self.archiveExtensionsCacheNamespace,
-                        serverURL: serverURL,
-                        scope: cacheScope,
-                        value: archiveExtensions
-                    )
-                    ListCache.save(
-                        jsonCacheStore,
-                        Self.officeExtensionsCacheNamespace,
-                        serverURL: serverURL,
-                        scope: cacheScope,
-                        value: features.officeExtensions
-                    )
-                },
-                modeSaved,
-                loadFolderSizes(state)
-            )
+        default:
+            return reduceServerFeatures(&state, action)
+        }
+    }
 
+    func reduceServerFeatures(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case let .serverFeaturesResponse(features):
+            applyServerFeatures(&state, features)
+
+        default:
+            reduceSpaceShortcuts(&state, action)
+        }
+    }
+
+    func reduceSpaceShortcuts(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case .personalSpaceTapped:
             return .send(.delegate(.openPath(path: PersonalSpace.rootPath, title: L10n.Browse.myFiles)))
 
@@ -273,5 +274,31 @@ extension BrowseFeature {
         default:
             return .none
         }
+    }
+
+    func applyServerFeatures(_ state: inout State, _ features: ServerFeatures) -> Effect<Action> {
+        state.isPersonalSpaceEnabled = features.isPersonalEnabled
+        state.isTrashAvailable = features.trash != nil
+        state.isUserVolumesEnabled = features.isUserVolumesEnabled
+        state.isVersionsEnabled = features.isVersionsEnabled
+        state.adoptExtensions(from: features)
+        let archiveExtensions = state.archiveExtensions
+        let modeSaved = rememberFolderSizeMode(&state, features.folderSizeMode)
+        let jsonCacheStore = jsonCacheStore
+        let serverURL = state.serverURL
+        let cacheScope = state.cacheScope
+        return .merge(
+            .run { _ in
+                func save(_ namespace: String, _ value: some Encodable) {
+                    ListCache.save(jsonCacheStore, namespace, serverURL: serverURL, scope: cacheScope, value: value)
+                }
+                save(Self.personalSpaceCacheNamespace, features.isPersonalEnabled)
+                save(Self.userVolumesCacheNamespace, features.isUserVolumesEnabled)
+                save(Self.archiveExtensionsCacheNamespace, archiveExtensions)
+                save(Self.officeExtensionsCacheNamespace, features.officeExtensions)
+            },
+            modeSaved,
+            loadFolderSizes(state)
+        )
     }
 }

@@ -9,25 +9,31 @@ struct DeferredUploadsTests {
     private enum Value {
         static let bigName = "Holiday.mov"
         static let bytes = "0123456789"
-        static let otherAccount = "someone|else"
+        static let otherAccount = TestAccountID.someoneElse
     }
 
-    private func makeStore() throws -> (store: DeferredUploads, root: URL, source: URL) {
+    private struct StagingFiles {
+        let root: URL
+        let source: URL
+    }
+
+    private func makeStore() throws -> (store: DeferredUploads, files: StagingFiles) {
         let root = FileManager.default.temporaryDirectory
             .appendingPathComponent("DeferredUploadsTests-\(TestID.uuid().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         let source = root.appendingPathComponent("source.mov")
         try Data(Value.bytes.utf8).write(to: source)
         try FileManager.default.setAttributes([.modificationDate: MockDate.date], ofItemAtPath: source.path)
-        return (DeferredUploads(root: root.appendingPathComponent("Deferred", isDirectory: true)), root, source)
+        let store = DeferredUploads(root: root.appendingPathComponent("Deferred", isDirectory: true))
+        return (store, StagingFiles(root: root, source: source))
     }
 
     @Test("Pending lists the file in place with its name and destination, and drops folders whose file is gone")
     func pendingListsFilesInPlace() throws {
-        let (store, root, source) = try makeStore()
-        defer { try? FileManager.default.removeItem(at: root) }
+        let (store, files) = try makeStore()
+        defer { try? FileManager.default.removeItem(at: files.root) }
         let folder = try store.stage(
-            copying: source, fileName: Value.bigName, accountID: Harness.credentials.accountID,
+            copying: files.source, fileName: Value.bigName, accountID: Harness.credentials.accountID,
             destination: TestPath.photos2026
         )
 
@@ -39,17 +45,17 @@ struct DeferredUploadsTests {
         #expect(first.map(\.destination) == [TestPath.photos2026])
         #expect(first.first.flatMap { try? String(contentsOf: $0.fileURL, encoding: .utf8) } == Value.bytes)
 
-        try FileManager.default.removeItem(at: folder.appendingPathComponent("payload"))
+        try FileManager.default.removeItem(at: folder.appendingPathComponent(TestValue.payload))
         #expect(store.pending(accountID: Harness.credentials.accountID).isEmpty)
         #expect(store.isEmpty, "the upload deleted its file, so its folder goes")
     }
 
     @Test("A kept file that never uploaded is dropped after a week, so a failing one cannot fill the disk")
     func pendingDropsWeekOldFiles() throws {
-        let (store, root, source) = try makeStore()
-        defer { try? FileManager.default.removeItem(at: root) }
+        let (store, files) = try makeStore()
+        defer { try? FileManager.default.removeItem(at: files.root) }
         let folder = try store.stage(
-            copying: source, fileName: Value.bigName, accountID: Harness.credentials.accountID, destination: ""
+            copying: files.source, fileName: Value.bigName, accountID: Harness.credentials.accountID, destination: ""
         )
         try FileManager.default.setAttributes(
             [.modificationDate: TestClock.reference], ofItemAtPath: folder.appendingPathComponent("meta.json").path
@@ -63,9 +69,14 @@ struct DeferredUploadsTests {
 
     @Test("Another account's files are not listed")
     func pendingIsPerAccount() throws {
-        let (store, root, source) = try makeStore()
-        defer { try? FileManager.default.removeItem(at: root) }
-        _ = try store.stage(copying: source, fileName: Value.bigName, accountID: Value.otherAccount, destination: "")
+        let (store, files) = try makeStore()
+        defer { try? FileManager.default.removeItem(at: files.root) }
+        _ = try store.stage(
+            copying: files.source,
+            fileName: Value.bigName,
+            accountID: Value.otherAccount,
+            destination: ""
+        )
 
         #expect(store.pending(accountID: Harness.credentials.accountID).isEmpty)
         #expect(!store.isEmpty)
@@ -73,10 +84,10 @@ struct DeferredUploadsTests {
 
     @Test("A name that tries to leave the destination folder is cut to its last component")
     func pendingCutsTraversalNames() throws {
-        let (store, root, source) = try makeStore()
-        defer { try? FileManager.default.removeItem(at: root) }
+        let (store, files) = try makeStore()
+        defer { try? FileManager.default.removeItem(at: files.root) }
         _ = try store.stage(
-            copying: source, fileName: "../../evil.mov", accountID: Harness.credentials.accountID, destination: ""
+            copying: files.source, fileName: "../../evil.mov", accountID: Harness.credentials.accountID, destination: ""
         )
 
         #expect(store.pending(accountID: Harness.credentials.accountID).map(\.fileName) == ["evil.mov"])
@@ -84,11 +95,16 @@ struct DeferredUploadsTests {
 
     @Test("Signing out deletes the files of accounts that left and keeps the others")
     func discardKeepsStayingAccounts() throws {
-        let (store, root, source) = try makeStore()
-        defer { try? FileManager.default.removeItem(at: root) }
-        _ = try store.stage(copying: source, fileName: Value.bigName, accountID: Value.otherAccount, destination: "")
+        let (store, files) = try makeStore()
+        defer { try? FileManager.default.removeItem(at: files.root) }
         _ = try store.stage(
-            copying: source, fileName: Value.bigName, accountID: Harness.credentials.accountID, destination: ""
+            copying: files.source,
+            fileName: Value.bigName,
+            accountID: Value.otherAccount,
+            destination: ""
+        )
+        _ = try store.stage(
+            copying: files.source, fileName: Value.bigName, accountID: Harness.credentials.accountID, destination: ""
         )
 
         store.discard(keepingAccounts: [Harness.credentials.accountID])
@@ -101,8 +117,8 @@ struct DeferredUploadsTests {
 
     @Test("A half written folder is never claimed, and goes once it is old")
     func partialFoldersAreIgnored() throws {
-        let (store, root, _) = try makeStore()
-        defer { try? FileManager.default.removeItem(at: root) }
+        let (store, files) = try makeStore()
+        defer { try? FileManager.default.removeItem(at: files.root) }
         let partial = store.root.appendingPathComponent(".half", isDirectory: true)
         try FileManager.default.createDirectory(at: partial, withIntermediateDirectories: true)
         try FileManager.default.setAttributes([.modificationDate: TestClock.reference], ofItemAtPath: partial.path)
@@ -116,16 +132,16 @@ struct DeferredUploadsTests {
 
     @Test("A file over the limit is kept whole for the app and an under limit one still gets an envelope")
     func batchDefersOnlyBigFiles() throws {
-        let (store, root, source) = try makeStore()
-        defer { try? FileManager.default.removeItem(at: root) }
+        let (store, files) = try makeStore()
+        defer { try? FileManager.default.removeItem(at: files.root) }
         let harness = try Harness(deferredUploads: store)
         defer { harness.tearDown() }
         var batch = try harness.uploader.makeBatch(credentials: Harness.credentials, destination: TestPath.photos2026)
         batch.deferralBytes = Int64(Value.bytes.utf8.count) - 1
 
-        try batch.add(batch.envelope(for: source, fileName: Value.bigName))
+        try batch.add(batch.envelope(for: files.source, fileName: Value.bigName))
         batch.deferralBytes = Int64(Value.bytes.utf8.count)
-        try batch.add(batch.envelope(for: source, fileName: ShareUploadsTestValue.reportName))
+        try batch.add(batch.envelope(for: files.source, fileName: ShareUploadsTestValue.reportName))
 
         #expect(batch.count == 2)
         #expect(batch.staged.map(\.fileName) == [ShareUploadsTestValue.reportName])
@@ -134,13 +150,13 @@ struct DeferredUploadsTests {
 
     @Test("A batch of only big files sends nothing, tells the user and leaves no batch folder")
     func startWithOnlyDeferredFiles() throws {
-        let (store, root, source) = try makeStore()
-        defer { try? FileManager.default.removeItem(at: root) }
+        let (store, files) = try makeStore()
+        defer { try? FileManager.default.removeItem(at: files.root) }
         let harness = try Harness(deferredUploads: store)
         defer { harness.tearDown() }
         var batch = try harness.uploader.makeBatch(credentials: Harness.credentials, destination: TestPath.photos2026)
         batch.deferralBytes = 1
-        try batch.add(batch.envelope(for: source, fileName: Value.bigName))
+        try batch.add(batch.envelope(for: files.source, fileName: Value.bigName))
 
         try harness.uploader.start(batch)
 
@@ -151,13 +167,13 @@ struct DeferredUploadsTests {
 
     @Test("Cancelling the share takes the files kept for the app out too")
     func discardingABatchDeletesItsKeptFiles() throws {
-        let (store, root, source) = try makeStore()
-        defer { try? FileManager.default.removeItem(at: root) }
+        let (store, files) = try makeStore()
+        defer { try? FileManager.default.removeItem(at: files.root) }
         let harness = try Harness(deferredUploads: store)
         defer { harness.tearDown() }
         var batch = try harness.uploader.makeBatch(credentials: Harness.credentials, destination: TestPath.photos2026)
         batch.deferralBytes = 1
-        try batch.add(batch.envelope(for: source, fileName: Value.bigName))
+        try batch.add(batch.envelope(for: files.source, fileName: Value.bigName))
         #expect(!store.isEmpty)
 
         harness.uploader.discard(batch)
@@ -167,12 +183,12 @@ struct DeferredUploadsTests {
 
     @Test("Signing out also deletes the files kept for the app")
     func cancelDiscardsDeferredFiles() throws {
-        let (store, root, source) = try makeStore()
-        defer { try? FileManager.default.removeItem(at: root) }
+        let (store, files) = try makeStore()
+        defer { try? FileManager.default.removeItem(at: files.root) }
         let harness = try Harness(deferredUploads: store)
         defer { harness.tearDown() }
         _ = try store.stage(
-            copying: source, fileName: Value.bigName, accountID: Harness.credentials.accountID, destination: ""
+            copying: files.source, fileName: Value.bigName, accountID: Harness.credentials.accountID, destination: ""
         )
 
         harness.uploader.cancel(keepingAccounts: [])

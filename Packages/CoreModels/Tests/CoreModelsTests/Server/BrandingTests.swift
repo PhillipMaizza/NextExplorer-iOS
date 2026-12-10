@@ -10,7 +10,7 @@ struct BrandingTests {
     @Test("decodes a full branding object")
     func decodesFullObject() throws {
         let branding = try CoreModelsFixture.brandingFullObject.decode(Branding.self)
-        #expect(branding.appName == "Rivendell")
+        #expect(branding.appName == TestFolder.rivendell)
         #expect(branding.appLogoUrl == Constants.customLogoPath)
     }
 

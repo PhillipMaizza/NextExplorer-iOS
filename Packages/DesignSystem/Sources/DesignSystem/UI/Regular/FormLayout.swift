@@ -1,0 +1,278 @@
+import CoreModels
+import SwiftUI
+
+private enum Constants {
+    static let groupShape = RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
+}
+
+public struct FormPage<Content: View>: View {
+    private let spacing: CGFloat
+    private let content: () -> Content
+
+    public init(spacing: CGFloat = .space24, @ViewBuilder content: @escaping () -> Content) {
+        self.spacing = spacing
+        self.content = content
+    }
+
+    public var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: spacing) {
+                content()
+            }
+            .padding(.horizontal, .space40)
+            .padding(.top, .space24)
+            .padding(.bottom, .space32)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .type(.body2(.regular))
+        .toggleStyle(.regularSwitch)
+    }
+}
+
+public struct FormColumns<Leading: View, Trailing: View>: View {
+    private let spacing: CGFloat
+    private let minColumnWidth: CGFloat
+    private let leading: () -> Leading
+    private let trailing: () -> Trailing
+
+    public init(
+        spacing: CGFloat = .space24,
+        minColumnWidth: CGFloat = 340,
+        @ViewBuilder leading: @escaping () -> Leading,
+        @ViewBuilder trailing: @escaping () -> Trailing
+    ) {
+        self.spacing = spacing
+        self.minColumnWidth = minColumnWidth
+        self.leading = leading
+        self.trailing = trailing
+    }
+
+    public var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .top, spacing: spacing) {
+                leading().frame(minWidth: minColumnWidth, maxWidth: .infinity, alignment: .topLeading)
+                trailing().frame(minWidth: minColumnWidth, maxWidth: .infinity, alignment: .topLeading)
+            }
+            VStack(alignment: .leading, spacing: spacing) {
+                leading().frame(maxWidth: .infinity, alignment: .topLeading)
+                trailing().frame(maxWidth: .infinity, alignment: .topLeading)
+            }
+        }
+    }
+}
+
+public struct FormGroup<Content: View>: View {
+    private let title: String?
+    private let info: [String]
+    private let content: () -> Content
+
+    public init(_ title: String? = nil, info: [String] = [], @ViewBuilder content: @escaping () -> Content) {
+        self.title = title
+        self.info = info
+        self.content = content
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: .space8) {
+            if let title {
+                HStack(spacing: .zero) {
+                    FormGroupTitle(title)
+                    if !info.isEmpty {
+                        InfoButton(lines: info)
+                    }
+                }
+            }
+            FormRows(content: content)
+                .background(Constants.groupShape.fill(Color.regularRow))
+                .clipShape(Constants.groupShape)
+        }
+    }
+}
+
+public struct FormRows<Content: View>: View {
+    private let content: () -> Content
+
+    public init(@ViewBuilder content: @escaping () -> Content) {
+        self.content = content
+    }
+
+    public var body: some View {
+        VStack(spacing: .zero) {
+            Group(subviews: content()) { subviews in
+                ForEach(Array(subviews.enumerated()), id: \.element.id) { index, subview in
+                    if index > 0 {
+                        Rectangle()
+                            .fill(Color.regularLine)
+                            .frame(height: .borderWidthHairline)
+                    }
+                    subview
+                }
+            }
+        }
+    }
+}
+
+public struct FormGroupTitle: View {
+    private let title: String
+
+    public init(_ title: String) {
+        self.title = title
+    }
+
+    public var body: some View {
+        Text(title)
+            .type(.body2(.semibold), style: .secondary)
+            .padding(.horizontal, .space4)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+public struct FormFootnote: View {
+    private let lines: [String]
+
+    public init(_ lines: String...) {
+        self.lines = lines
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: .space4) {
+            ForEach(lines, id: \.self) { line in
+                Text(line)
+                    .type(.body3(.regular), style: .secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.horizontal, .space4)
+    }
+}
+
+public struct FormRow<Label: View, Control: View>: View {
+    private let label: () -> Label
+    private let control: () -> Control
+
+    public init(@ViewBuilder label: @escaping () -> Label, @ViewBuilder control: @escaping () -> Control) {
+        self.label = label
+        self.control = control
+    }
+
+    public var body: some View {
+        HStack(spacing: .space12) {
+            label()
+                .frame(maxWidth: .infinity, alignment: .leading)
+            control()
+        }
+        .padding(.horizontal, .space16)
+        .padding(.vertical, .space16)
+        .regularMinHeight(.formRow)
+    }
+}
+
+public extension FormRow where Label == Text {
+    init(_ title: String, @ViewBuilder control: @escaping () -> Control) {
+        self.init(label: { Text(title) }, control: control)
+    }
+}
+
+public struct FormRowTitle: View {
+    private let title: String
+    private let subtitle: String
+    private let icon: Image?
+
+    public init(title: String, subtitle: String, icon: Image? = nil) {
+        self.title = title
+        self.subtitle = subtitle
+        self.icon = icon
+    }
+
+    public var body: some View {
+        HStack(spacing: .space12) {
+            if let icon {
+                icon.iconFrame(.iconSmall)
+                    .accessibilityHidden(true)
+            }
+            VStack(alignment: .leading, spacing: .space2) {
+                Text(title)
+                Text(subtitle).type(.body3(.regular), style: .secondary)
+            }
+        }
+    }
+}
+
+public struct FormSheetRow<Content: View>: View {
+    private let title: String
+    private let content: () -> Content
+    @Environment(\.formSheetLayout) private var layout
+
+    public init(_ title: String, @ViewBuilder content: @escaping () -> Content) {
+        self.title = title
+        self.content = content
+    }
+
+    public var body: some View {
+        switch layout {
+        case .columns:
+            LabeledContent(title) {
+                fields
+            }
+            .padding(.bottom, .space8)
+        case .stacked:
+            VStack(alignment: .leading, spacing: .space8) {
+                Text(title).type(.body3(.semibold), style: .secondary)
+                fields
+            }
+        }
+    }
+
+    private var fields: some View {
+        VStack(alignment: .leading, spacing: .space8) {
+            content()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+public struct ControlNote: View {
+    private let lines: [String]
+
+    public init(_ lines: String...) {
+        self.lines = lines
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: .space2) {
+            ForEach(lines, id: \.self) { Text($0).type(.body3(.regular), style: .secondary) }
+        }
+    }
+}
+
+#Preview("Form page") {
+    FormPage {
+        FormGroup("General") {
+            FormRow(SampleName.showHiddenFiles) {
+                Toggle(SampleName.showHiddenFiles, isOn: .constant(true)).labelsHidden()
+            }
+            FormRow("Language") {
+                Text(verbatim: "System Default").foregroundStyle(Color.regularChromeSecondary)
+            }
+        }
+        FormFootnote("Applies to every window.", "Changes take effect at once.")
+    }
+    .background(Color.regularCard)
+    .previewCanvas(.settingsPane)
+}
+
+#Preview("Sheet rows") {
+    Form {
+        FormSheetRow("Name") {
+            DSTextField("Name", text: .constant(""), prompt: "A name")
+            ControlNote("Shown to everyone with the link.")
+        }
+        FormSheetRow("Expiry") {
+            FormRowTitle(title: "90 days", subtitle: "Renew any time.")
+        }
+    }
+    .formStyle(.columns)
+    .padding()
+    .previewCanvasWidth(.dialog)
+    .background(Color.regularCard)
+}

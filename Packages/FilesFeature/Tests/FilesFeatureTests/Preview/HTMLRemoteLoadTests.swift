@@ -11,7 +11,7 @@ import WebKit
 struct HTMLRemoteLoadTests {
     private enum Constants {
         static let scheme = "probe"
-        static let pageName = "index.html"
+        static let pageName = TestFile.indexHTML
         static let directoryPrefix = "html-remote-"
         static let page = """
         <html><head><link rel="stylesheet" href="probe://tracker.example/style.css"></head>

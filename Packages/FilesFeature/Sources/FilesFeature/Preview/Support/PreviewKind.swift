@@ -8,7 +8,6 @@ enum PreviewKind: Equatable {
     case unsupported
     /// Video or audio, streamed.
     case media
-    /// A zip or rar the archive browser lists.
     case archive
     /// A photo or RAW image, decoded in the gallery.
     case image

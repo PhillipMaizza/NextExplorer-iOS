@@ -16,11 +16,11 @@ struct BrowseDropPlanTests {
     @Test("Listed rows move by id and rows of another window move by value")
     func listedRowsMoveByIDAndOthersByValue() {
         let listed = entry(TestFile.aPDF)
-        let foreign = entry("z.pdf", in: TestFolder.other)
+        let foreign = entry(TestFile.zPDF, in: TestFolder.other)
         let plan = BrowseDropPlan(
             drops: [.items([listed, foreign], origin: receiver)],
             listed: [listed.id],
-            destination: "Docs/Archive",
+            destination: TestPath.docsArchive,
             receiver: receiver
         )
 
@@ -61,7 +61,7 @@ struct BrowseDropPlanTests {
         let plan = BrowseDropPlan(
             drops: [.items([folder], origin: receiver)],
             listed: [folder.id],
-            destination: "Docs/Archive",
+            destination: TestPath.docsArchive,
             receiver: receiver
         )
 
@@ -70,11 +70,11 @@ struct BrowseDropPlanTests {
 
     @Test("Rows already in the destination are a no op")
     func rowsAlreadyInTheDestinationAreANoOp() {
-        let inside = entry(TestFile.aPDF, in: "Docs/Archive")
+        let inside = entry(TestFile.aPDF, in: TestPath.docsArchive)
         let plan = BrowseDropPlan(
             drops: [.items([inside], origin: receiver)],
             listed: [],
-            destination: "Docs/Archive",
+            destination: TestPath.docsArchive,
             receiver: receiver
         )
 
@@ -87,7 +87,7 @@ struct BrowseDropPlanTests {
         let plan = BrowseDropPlan(
             drops: [.items([a], origin: receiver), .items([a], origin: receiver)],
             listed: [a.id],
-            destination: "Docs/Archive",
+            destination: TestPath.docsArchive,
             receiver: receiver
         )
 
@@ -96,7 +96,7 @@ struct BrowseDropPlanTests {
 
     @Test("Only file URLs are uploaded")
     func onlyFileURLsAreUploaded() throws {
-        let local = URL(fileURLWithPath: "/tmp/a.jpg")
+        let local = URL(fileURLWithPath: TestPath.tmpAPhoto)
         let remote = try #require(URL(string: "\(TestHost.exampleURLString)/a.jpg"))
         let plan = BrowseDropPlan(
             drops: [.file(local), .file(remote)],
@@ -115,7 +115,8 @@ struct BrowseDropPlanTests {
     func rowsDraggedFromAnotherAccountOrServerAreRefused(origin: DragOrigin) {
         let same = entry(TestFile.aPDF)
         let plan = BrowseDropPlan(
-            drops: [.items([same], origin: origin)], listed: [same.id], destination: "Docs/Archive", receiver: receiver
+            drops: [.items([same], origin: origin)], listed: [same.id], destination: TestPath.docsArchive,
+            receiver: receiver
         )
 
         #expect(plan.isEmpty)
@@ -123,7 +124,7 @@ struct BrowseDropPlanTests {
 
     @Test("Rows without an identity are refused")
     func rowsWithoutAnIdentityAreRefused() {
-        let foreign = entry("z.pdf", in: TestFolder.other)
+        let foreign = entry(TestFile.zPDF, in: TestFolder.other)
         let plan = BrowseDropPlan(
             drops: [.items([foreign], origin: nil)], listed: [], destination: TestFolder.docs, receiver: receiver
         )
@@ -138,7 +139,7 @@ struct BrowseDropPlanTests {
         let plan = BrowseDropPlan(
             drops: [.items([theirs], origin: BrowseDropFixtures.otherAccount), .items([mine], origin: receiver)],
             listed: [],
-            destination: "Elsewhere",
+            destination: TestFolder.elsewhere,
             receiver: receiver
         )
 
@@ -150,14 +151,14 @@ struct BrowseDropPlanTests {
 @Suite(.isolatedDependencies)
 struct BrowseDropRouterTests {
     private let folder = entry(TestFolder.archive, isFolder: true)
-    private let local = URL(fileURLWithPath: "/tmp/a.jpg")
+    private let local = URL(fileURLWithPath: TestPath.tmpAPhoto)
 
     @Test("A folder drop sends the moves and the uploads to the folder")
     func aFolderDropSendsMovesAndUploadsToTheFolder() {
-        let foreign = entry("z.pdf", in: TestFolder.other)
+        let foreign = entry(TestFile.zPDF, in: TestFolder.other)
         let plan = BrowseDropPlan(
             drops: [.items([entry(TestFile.aPDF), foreign], origin: receiver), .file(local)],
-            listed: ["Docs/a.pdf"],
+            listed: [TestPath.docsAPDF],
             destination: folder.id,
             receiver: receiver
         )
@@ -171,7 +172,7 @@ struct BrowseDropRouterTests {
         )
 
         #expect(actions == [
-            .itemsDroppedOnFolder(ids: ["Docs/a.pdf"], folder: folder),
+            .itemsDroppedOnFolder(ids: [TestPath.docsAPDF], folder: folder),
             .itemsDroppedFromOtherWindow([foreign], destination: folder.id),
             .filesDroppedOnFolder([local], folder: folder),
         ])
@@ -181,7 +182,7 @@ struct BrowseDropRouterTests {
     func withoutRightsNothingIsSent() {
         let plan = BrowseDropPlan(
             drops: [.items([entry(TestFile.aPDF)], origin: receiver), .file(local)],
-            listed: ["Docs/a.pdf"],
+            listed: [TestPath.docsAPDF],
             destination: folder.id,
             receiver: receiver
         )
@@ -221,12 +222,12 @@ struct BrowseDropRouterTests {
             canUpload: true
         )
 
-        #expect(actions == [.beginUpload(.documents([local]))])
+        #expect(actions == [.filesDropped([local])])
     }
 
     @Test("The background moves rows from another window into the folder on screen")
     func theBackgroundMovesRowsFromAnotherWindowIntoTheFolderOnScreen() {
-        let foreign = entry("z.pdf", in: TestFolder.other)
+        let foreign = entry(TestFile.zPDF, in: TestFolder.other)
         let plan = BrowseDropPlan(
             drops: [.items([foreign], origin: receiver)],
             listed: [],
@@ -249,7 +250,7 @@ struct BrowseDropRouterTests {
     func theBackgroundIgnoresRowsFromTheSameFolder() {
         let plan = BrowseDropPlan(
             drops: [.items([entry(TestFile.aPDF)], origin: receiver)],
-            listed: ["Docs/a.pdf"],
+            listed: [TestPath.docsAPDF],
             destination: TestFolder.docs,
             receiver: receiver
         )
@@ -265,7 +266,7 @@ struct BrowseDropRouterTests {
 
     @Test("The root listing takes no moved rows")
     func theRootListingTakesNoMovedRows() {
-        let foreign = entry("z.pdf", in: TestFolder.other)
+        let foreign = entry(TestFile.zPDF, in: TestFolder.other)
         let plan = BrowseDropPlan(
             drops: [.items([foreign], origin: receiver)],
             listed: [],
@@ -321,7 +322,7 @@ struct BrowseDropAcceptanceTests {
 
     @Test("A folder dragged over its own descendant is refused")
     func aFolderDraggedOverItsOwnDescendantIsRefused() {
-        let inside = entry("2024", in: folder.id, isFolder: true)
+        let inside = entry(TestFolder.year2024, in: folder.id, isFolder: true)
         #expect(!canAccept(destination: inside.id, dragged: [folder]))
     }
 
@@ -349,7 +350,7 @@ struct BrowseDropUntrustedPayloadTests {
         BrowseDropPlan(
             drops: [.items([item], origin: receiver)],
             listed: [],
-            destination: "Docs/Archive",
+            destination: TestPath.docsArchive,
             receiver: receiver
         )
     }
@@ -376,9 +377,12 @@ struct BrowseDropUntrustedPayloadTests {
     @Test("An unsafe row is rejected but its safe neighbour still moves")
     func anUnsafeRowIsRejectedButItsSafeNeighbourStillMoves() {
         let drop = BrowseDropPlan(
-            drops: [.items([entry(TestFile.aPDF, in: "../x"), entry("b.pdf", in: TestFolder.other)], origin: receiver)],
-            listed: [], destination: "Docs/Archive", receiver: receiver
+            drops: [.items(
+                [entry(TestFile.aPDF, in: TestPath.parentEscape), entry(TestFile.bPDF, in: TestFolder.other)],
+                origin: receiver
+            )],
+            listed: [], destination: TestPath.docsArchive, receiver: receiver
         )
-        #expect(drop.foreignItems.map(\.name) == ["b.pdf"])
+        #expect(drop.foreignItems.map(\.name) == [TestFile.bPDF])
     }
 }

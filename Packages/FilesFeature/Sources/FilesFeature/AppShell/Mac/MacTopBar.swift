@@ -50,14 +50,14 @@
         }
 
         var body: some View {
-            HStack(spacing: MacToolbarMetrics.gap) {
-                HStack(spacing: MacToolbarMetrics.gap) {
-                    button(IconKit.macToolbarSidebar, label: L10n.Menu.toggleSidebar, action: toggleSidebar)
-                    button(IconKit.macToolbarBack, label: L10n.Common.back) { store.send(.backRequested) }
+            HStack(spacing: ToolbarMetrics.gap) {
+                HStack(spacing: ToolbarMetrics.gap) {
+                    button(IconKit.regularToolbarSidebar, label: L10n.Menu.toggleSidebar, action: toggleSidebar)
+                    button(IconKit.regularToolbarBack, label: L10n.Common.back) { store.send(.backRequested) }
                         .disabled(!store.canGoBack)
-                    button(IconKit.macToolbarForward, label: L10n.Menu.forward) { store.send(.forwardRequested) }
+                    button(IconKit.regularToolbarForward, label: L10n.Menu.forward) { store.send(.forwardRequested) }
                         .disabled(!store.canGoForward)
-                    button(IconKit.macToolbarUp, label: L10n.Menu.enclosingFolder) {
+                    button(IconKit.regularToolbarUp, label: L10n.Menu.enclosingFolder) {
                         store.send(.enclosingFolderRequested)
                     }
                     .disabled(!store.canGoUp)
@@ -66,23 +66,23 @@
                             .transition(MacWindowActions.buttonTransition)
                     }
                 }
-                .animation(DSMotion.controlMorph, value: refresh != nil)
+                .animation(DSMotion.listDiff, value: refresh != nil)
                 .padding(.leading, max(.zero, sidebarWidth - leadingInset))
-                .animation(DSMotion.controlMorph, value: isSidebarCompact)
-                MacTopBarSearch(
+                .animation(DSMotion.listDiff, value: isSidebarCompact)
+                TopBarSearch(
                     text: searchText,
                     prompt: searchPrompt
                 ) { store.send(.spotlightOpened) }
-                HStack(spacing: MacToolbarMetrics.gap) {
+                HStack(spacing: ToolbarMetrics.gap) {
                     if isDownloadsButtonVisible {
                         MacTransferActivityButton(store: store)
-                            .buttonStyle(.macToolbarCircle)
+                            .buttonStyle(.toolbarCircle)
                             .macTransferButtonAnchor(.downloads)
                             .transition(MacWindowActions.buttonTransition)
                     }
                     actions
                 }
-                .animation(DSMotion.controlMorph, value: isDownloadsButtonVisible)
+                .animation(DSMotion.listDiff, value: isDownloadsButtonVisible)
             }
             .padding(.leading, leadingInset)
             .padding(.trailing, trailingInset)
@@ -94,7 +94,7 @@
                     .simultaneousGesture(TapGesture(count: 2).onEnded { TitleBarDoubleClick.perform() })
             }
             .accessibilityElement(children: .contain)
-            .macDownloadActivityVisible(store, isVisible: $isDownloadsButtonVisible)
+            .downloadActivityVisible(store, isVisible: $isDownloadsButtonVisible)
         }
 
         static func fullScreenWidth(window: CGFloat) -> CGFloat {
@@ -118,8 +118,8 @@
         }
 
         private func button(_ icon: Image, label: String, action: @escaping () -> Void) -> some View {
-            Button(action: action) { icon.macToolbarGlyph() }
-                .buttonStyle(.macToolbarCircle)
+            Button(action: action) { icon.toolbarGlyph() }
+                .buttonStyle(.toolbarCircle)
                 .accessibilityLabelWithTooltip(label)
         }
     }
@@ -127,16 +127,16 @@
     #Preview("Top bar") {
         MacTopBar(
             store: Store(initialState: MainTabFeature.State(
-                serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+                serverURL: SampleServer.cloudURL,
                 user: User.preview
             )) { MainTabFeature() },
-            sidebarWidth: MacSidebarWidth.ideal,
+            sidebarWidth: SidebarWidth.ideal,
             toggleSidebar: {},
             refresh: RefreshScreenAction(isRefreshing: false) {},
             searchText: .constant(""),
             actions: MacWindowActions(upload: nil, refresh: nil, isShared: false, openInspector: nil)
         )
         .frame(width: 1400, height: 52)
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
     }
 #endif

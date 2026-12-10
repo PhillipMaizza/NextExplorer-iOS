@@ -10,8 +10,8 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct BrowseQuickActionTests {
-    private let photos = BrowseFixtures.folder(TestFolder.photos, in: TestPath.docsLowercase)
-    private let notes = BrowseFixtures.file(TestFile.notes, in: TestPath.docsLowercase, size: 1)
+    private let photos = BrowseFixtures.folder(SampleName.photos, in: TestPath.docsLowercase)
+    private let notes = BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 1)
 
     private func titles(_ item: FileItem, _ state: BrowseFeature.State) -> [String] {
         let store = Store(initialState: state) { EmptyReducer<BrowseFeature.State, BrowseFeature.Action>() }

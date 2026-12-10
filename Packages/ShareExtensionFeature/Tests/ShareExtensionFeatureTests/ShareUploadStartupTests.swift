@@ -19,13 +19,13 @@ extension ShareUploadFeatureTests {
         @Test
         func startsInTheDefaultFolderAndWaitsForUpload() async {
             let calls = Calls()
-            let store = store(defaults: UploadDefaults(folderPath: TestFolder.photos), calls: calls)
+            let store = store(defaults: UploadDefaults(folderPath: SampleName.photos), calls: calls)
 
             await store.send(.onAppear) { $0.itemCount = 3 }
             await store.receive(\.accountsLoaded) { $0.accounts = [credentials] }
             await store.receive(\.sessionLoaded) {
                 $0.credentials = credentials
-                $0.destination = TestFolder.photos
+                $0.destination = SampleName.photos
                 $0.phase = .checking
             }
             #expect(!store.state.canUpload, "no upload before the server has answered")
@@ -40,7 +40,7 @@ extension ShareUploadFeatureTests {
             let calls = Calls()
             let clock = TestClock()
             let store = store(
-                defaults: UploadDefaults(folderPath: TestFolder.photos, shouldUploadWithoutAsking: true),
+                defaults: UploadDefaults(folderPath: SampleName.photos, shouldUploadWithoutAsking: true),
                 calls: calls,
                 clock: clock
             )
@@ -59,7 +59,7 @@ extension ShareUploadFeatureTests {
             await clock.advance(by: .seconds(2))
             await store.receive(.delegate(.close(completed: true)))
             #expect(calls.all == ["prepare", "start"])
-            #expect(calls.folders == [TestFolder.photos])
+            #expect(calls.folders == [SampleName.photos])
         }
 
         @Test

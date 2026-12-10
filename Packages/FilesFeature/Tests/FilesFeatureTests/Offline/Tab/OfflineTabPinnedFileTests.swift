@@ -12,7 +12,6 @@ import TestUtils
 @MainActor
 struct OfflineTabPinnedFileTests {
     private enum Constants {
-        static let filePath = "Photos/a.jpg"
         static let keptSize: Int64 = 2_048
     }
 
@@ -20,7 +19,7 @@ struct OfflineTabPinnedFileTests {
     private var keptPhoto: FileItem {
         FileItem(
             name: TestFile.aPhoto,
-            path: TestFolder.photos,
+            path: SampleName.photos,
             dateModified: MockDate.date.addingTimeInterval(-600),
             size: Constants.keptSize,
             kind: TestKind.photo
@@ -33,7 +32,7 @@ struct OfflineTabPinnedFileTests {
         } withDependencies: {
             $0.date = .constant(MockDate.date)
             $0.offlineFileStore = .inMemory(copyMetadata: [
-                Constants.filePath: OfflineCopyMetadata(
+                TestPath.photosPhoto: OfflineCopyMetadata(
                     dateModified: MockDate.date.addingTimeInterval(-600),
                     size: Constants.keptSize
                 ),
@@ -42,15 +41,15 @@ struct OfflineTabPinnedFileTests {
     }
 
     private func openPhoto(_ store: TestStoreOf<OfflineTabFeature>) async {
-        await store.send(.pinnedItemTapped(OfflinePinnedRoot(path: Constants.filePath, isDirectory: false)))
+        await store.send(.pinnedItemTapped(OfflinePinnedRoot(path: TestPath.photosPhoto, isDirectory: false)))
         await store.receive(\.pinnedFileTapped) {
             var host = BrowseFeature.State.previewHost(
                 for: keptPhoto,
                 serverURL: BrowseTestSupport.serverURL,
-                folderTitle: TestFolder.photos
+                folderTitle: SampleName.photos
             )
-            host.offlineItemIDs = [Constants.filePath]
-            host.offlinePinnedItemIDs = [Constants.filePath]
+            host.offlineItemIDs = [TestPath.photosPhoto]
+            host.offlinePinnedItemIDs = [TestPath.photosPhoto]
             $0.previewHost = host
         }
         await store.receive(\.previewHost.rowTapped)
@@ -70,12 +69,12 @@ struct OfflineTabPinnedFileTests {
     func aPinnedFolderOpensInPlace() async {
         let store = makeStore()
 
-        await store.send(.pinnedItemTapped(OfflinePinnedRoot(path: TestFolder.photos, isDirectory: true)))
+        await store.send(.pinnedItemTapped(OfflinePinnedRoot(path: SampleName.photos, isDirectory: true)))
         await store.receive(\.openFolderTapped) {
             var screen = BrowseFeature.State(
                 serverURL: BrowseTestSupport.serverURL,
-                directoryPath: TestFolder.photos,
-                title: TestFolder.photos
+                directoryPath: SampleName.photos,
+                title: SampleName.photos
             )
             screen.isKeptOffline = true
             $0.path[id: 0] = screen
@@ -121,10 +120,10 @@ struct OfflineTabPinnedFileTests {
         await store.send(.previewHost(.presented(.offlineToggleTapped(keptPhoto)))) {
             $0.previewHost?.offlineRemoval = OfflineRemovalRequest(paths: [keptPhoto.id], names: [keptPhoto.name])
         }
-        await store.send(.previewHost(.presented(.delegate(.offlineUnpinRequested(path: Constants.filePath))))) {
+        await store.send(.previewHost(.presented(.delegate(.offlineUnpinRequested(path: TestPath.photosPhoto))))) {
             $0.previewHost = nil
         }
-        await store.receive(.delegate(.offlineUnpinRequested(path: Constants.filePath)))
+        await store.receive(.delegate(.offlineUnpinRequested(path: TestPath.photosPhoto)))
     }
 
     @Test("Downloading or saving it from the preview goes up to the shell")
@@ -142,7 +141,7 @@ struct OfflineTabPinnedFileTests {
     func withoutAServerNothingOpens() async {
         let store = makeStore(OfflineTabFeature.State(serverURL: nil))
 
-        await store.send(.pinnedItemTapped(OfflinePinnedRoot(path: Constants.filePath, isDirectory: false)))
+        await store.send(.pinnedItemTapped(OfflinePinnedRoot(path: TestPath.photosPhoto, isDirectory: false)))
         await store.receive(\.pinnedFileTapped)
     }
 }

@@ -4,8 +4,6 @@
     /// Critical path: the authentication lifecycle against the mocked auth client. Cold launch
     /// without a session, a rejected restore and sign out are also covered by the app reducer's tests.
     final class AuthFlowUITests: UITestCase {
-        /// A restored session lands in the app and signs out to login; signing back in offers the
-        /// sign in log only once sign ins keep failing, and the right password then reveals the app.
         func testASessionSignsOutAndSignsBackInAfterAFailure() {
             let app = launchApp(auth: .loggedIn)
             let settings = SettingsScreen(app: app)

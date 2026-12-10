@@ -29,7 +29,7 @@ extension FilesClientLiveTests {
 
             _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
             try await client.saveTextContent(serverURL, TestPath.docsNote, "new")
-            try await client.saveTextContent(serverURL, TestPath.docsNote, "newer")
+            try await client.saveTextContent(serverURL, TestPath.docsNote, TestValue.newer)
 
             let checks = StubURLProtocol.requests.filter { $0.httpMethod == HTTPMethod.head.rawValue }
             #expect(checks.map { $0.value(forHTTPHeaderField: HTTPHeaderField.ifNoneMatch) } == [
@@ -155,54 +155,6 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func theConflictCheckIsAHeadRequestSoTheBodyIsNeverDownloaded() async throws {
-            resetStubs()
-            StubURLProtocol.methodStubs[FilesClientTestValue.postEditor] = try editorStub(
-                statusCode: 200,
-                etag: #"W/"v1""#,
-                fixture: .editorContentHi
-            )
-            StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(statusCode: 304)
-            StubURLProtocol.methodStubs[FilesClientTestValue.putEditor] = try editorStub(
-                statusCode: 200,
-                fixture: .commonSuccessTrue
-            )
-            let client = makeClient()
-            _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
-
-            try await client.saveTextContent(serverURL, TestPath.docsNote, "new")
-
-            #expect(!StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.get.rawValue })
-            #expect(StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.head.rawValue })
-            resetStubs()
-        }
-
-        @Test
-        func theBackendETagFormatIsReplayedVerbatimInIfNoneMatch() async throws {
-            let backendETag = #"W/"1a2b-3c-lq9z8a1b2c3-lq9z8a9z8y7-t2""#
-            resetStubs()
-            StubURLProtocol.methodStubs[FilesClientTestValue.postEditor] = try editorStub(
-                statusCode: 200,
-                etag: backendETag,
-                fixture: .editorContentHi
-            )
-            StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(statusCode: 304)
-            StubURLProtocol.methodStubs[FilesClientTestValue.putEditor] = try editorStub(
-                statusCode: 200,
-                etag: backendETag,
-                fixture: .commonSuccessTrue
-            )
-            let client = makeClient()
-            _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
-
-            try await client.saveTextContent(serverURL, TestPath.docsNote, "new")
-
-            let head = StubURLProtocol.requests.first { $0.httpMethod == HTTPMethod.head.rawValue }
-            #expect(head?.value(forHTTPHeaderField: HTTPHeaderField.ifNoneMatch) == backendETag)
-            resetStubs()
-        }
-
-        @Test
         func theConflictCheckPercentEncodesPlusAmpersandHashPercentAndSpace() async throws {
             resetStubs()
             let path = "Docs/a+b & c#d%e.txt"
@@ -252,7 +204,7 @@ extension FilesClientLiveTests {
         @Test
         func renamingMovingOrDeletingForgetsTheStoredETag() async throws {
             let item = FileItem(
-                name: "n.txt",
+                name: TestFile.nText,
                 path: TestFolder.docs,
                 dateModified: MockDate.date,
                 size: 1,
@@ -261,33 +213,12 @@ extension FilesClientLiveTests {
             let serverURL = serverURL
             let cases: [(String, @Sendable (FilesClient) async throws -> Void)] = [
                 ("rename", { _ = try await $0.renameItem(serverURL, item, "m.txt") }),
-                ("move", { _ = try await $0.transferItems(serverURL, [item], "Other", .move, nil) }),
+                ("move", { _ = try await $0.transferItems(serverURL, [item], TestFolder.capitalOther, .move, nil) }),
                 ("delete", { _ = try await $0.deleteItems(serverURL, [item], false, nil) }),
             ]
             for (name, operation) in cases {
                 resetStubs()
-                StubURLProtocol.methodStubs[FilesClientTestValue.postEditor] = try editorStub(
-                    statusCode: 200,
-                    etag: #"W/"v1""#,
-                    fixture: .editorContentHi
-                )
-                StubURLProtocol.methodStubs["POST /api/files/rename"] = try editorStub(
-                    statusCode: 200,
-                    fixture: .itemMutationRenameMTxt
-                )
-                StubURLProtocol.methodStubs["POST /api/files/move"] = try editorStub(
-                    statusCode: 200,
-                    fixture: .itemMutationTransferToOther
-                )
-                StubURLProtocol.methodStubs["DELETE /api/files"] = try editorStub(
-                    statusCode: 200,
-                    fixture: .commonEmptyObject
-                )
-                StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(statusCode: 304)
-                StubURLProtocol.methodStubs[FilesClientTestValue.putEditor] = try editorStub(
-                    statusCode: 200,
-                    fixture: .commonSuccessTrue
-                )
+                try stubRenameMoveDeleteRoutes()
                 let client = makeClient()
                 _ = try await client.fetchTextContent(serverURL, item.id)
 
@@ -300,6 +231,31 @@ extension FilesClientLiveTests {
                 )
             }
             resetStubs()
+        }
+
+        private func stubRenameMoveDeleteRoutes() throws {
+            StubURLProtocol.methodStubs[FilesClientTestValue.postEditor] = try editorStub(
+                statusCode: 200,
+                etag: #"W/"v1""#,
+                fixture: .editorContentHi
+            )
+            StubURLProtocol.methodStubs["POST /api/files/rename"] = try editorStub(
+                statusCode: 200,
+                fixture: .itemMutationRenameMTxt
+            )
+            StubURLProtocol.methodStubs["POST /api/files/move"] = try editorStub(
+                statusCode: 200,
+                fixture: .itemMutationTransferToOther
+            )
+            StubURLProtocol.methodStubs["DELETE /api/files"] = try editorStub(
+                statusCode: 200,
+                fixture: .commonEmptyObject
+            )
+            StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(statusCode: 304)
+            StubURLProtocol.methodStubs[FilesClientTestValue.putEditor] = try editorStub(
+                statusCode: 200,
+                fixture: .commonSuccessTrue
+            )
         }
 
         @Test

@@ -19,7 +19,7 @@ struct BrowsePasteMenu: View {
             }
             .disabled(!Self.canPaste(store))
             #if os(macOS)
-                .macMenuShortcut(BrowseShortcut.paste)
+                .regularMenuShortcut(BrowseShortcut.paste)
             #endif
             Button {
                 store.send(.clipboardCleared, animation: DSMotion.listDiff)
@@ -29,7 +29,6 @@ struct BrowsePasteMenu: View {
         }
     }
 
-    /// Whether the current folder is a legitimate paste target for the staged clipboard.
     static func canPaste(_ store: StoreOf<BrowseFeature>) -> Bool {
         store.state.canPaste(into: store.directoryPath)
     }

@@ -71,8 +71,8 @@ struct MainTabMenuCommandsTests: MainTabTestSupport {
             var state = makeState()
             state.browse.path.append(BrowseFeature.State(
                 serverURL: serverURL,
-                directoryPath: TestFolder.documents,
-                title: TestFolder.documents
+                directoryPath: SampleName.documents,
+                title: SampleName.documents
             ))
             state.selectedTab = .shared
             let id = state.browse.path.ids[0]
@@ -86,8 +86,8 @@ struct MainTabMenuCommandsTests: MainTabTestSupport {
             var state = makeState()
             let documents = BrowseFeature.State(
                 serverURL: serverURL,
-                directoryPath: TestFolder.documents,
-                title: TestFolder.documents
+                directoryPath: SampleName.documents,
+                title: SampleName.documents
             )
             state.browse.path.append(documents)
             let id = state.browse.path.ids[0]

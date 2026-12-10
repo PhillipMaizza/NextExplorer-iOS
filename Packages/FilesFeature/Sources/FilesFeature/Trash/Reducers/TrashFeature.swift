@@ -36,34 +36,6 @@ public struct TrashFeature {
             self.serverURL = serverURL
             restore = TrashRestoreFeature.State(serverURL: serverURL)
         }
-
-        public var isBusy: Bool {
-            confirmPhase.isRunning || restore.isRestoring
-        }
-
-        public var selectedItems: [TrashItem] {
-            items.filter { selectedIDs.contains($0.id) }
-        }
-
-        /// The items in the order the list shows them.
-        public var displayedItems: [TrashItem] {
-            let term = searchQuery.trimmingCharacters(in: .whitespaces)
-            let matches = term.isEmpty
-                ? items.elements
-                : items.elements.filter { $0.name.localizedStandardContains(term) }
-            return matches.sorted(by: sortOption, sortDirection)
-        }
-
-        public var searchMiss: String? {
-            searchQuery.trimmingCharacters(in: .whitespaces).isEmpty || !displayedItems.isEmpty
-                ? nil
-                : L10n.EmptyState.noSearchMatches(searchQuery)
-        }
-
-        public var isAllSelected: Bool {
-            let shown = displayedItems
-            return !shown.isEmpty && selectedIDs.count == shown.count
-        }
     }
 
     public enum Confirmation: Equatable, Sendable {
@@ -102,7 +74,6 @@ public struct TrashFeature {
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
-            /// Open Original Location: the folder an item was deleted from.
             case openPath(path: String, title: String)
             /// Items went back into folders: listings on screen read them again.
             case restored
@@ -143,8 +114,7 @@ public struct TrashFeature {
                         state.restore.notice = TrashNotice.after(
                             state.restore.notice,
                             text: notice.text,
-                            isFailure: notice.isFailure,
-                            isUndoable: notice.isUndoable
+                            kind: notice.kind
                         )
                     }
                     state.folder = nil
@@ -153,19 +123,23 @@ public struct TrashFeature {
 
             case let .loadResponse(.success(listing)):
                 state.phase = .loaded
-                state.items = IdentifiedArray(listing.items, uniquingIDsWith: { first, _ in first })
+                state.items = IdentifiedArrayOf.firstWins(listing.items)
                 state.isEnabled = listing.isEnabled
                 state.retentionDays = listing.retentionDays
                 state.selectedIDs.formIntersection(state.items.ids)
+                if let opened = state.text.opened, state.items[id: opened.itemID] == nil {
+                    state.text = .closed
+                    return .cancel(id: CancelID.text)
+                }
                 return .none
 
             case let .loadResponse(.failure(error)):
                 // A reload over a list on screen keeps it and says why in a toast.
                 if state.items.isEmpty {
-                    state.phase = .failed(error == .offline ? error.userMessage : L10n.Trash.loadFailed)
+                    state.phase = .failure(error, message: error == .offline ? nil : L10n.Trash.loadFailed)
                 } else {
                     state.phase = .loaded
-                    state.notice = TrashNotice.after(state.notice, text: error.userMessage, isFailure: true)
+                    state.notice = TrashNotice.after(state.notice, text: error.userMessage, kind: .failure)
                 }
                 return .none
 
@@ -186,9 +160,7 @@ public struct TrashFeature {
                 guard TrashTextPreview.canOpen(name: item.name) else { return .none }
                 return TrashTextPreview.open(
                     &state.text,
-                    name: item.name,
-                    itemID: item.id,
-                    path: "",
+                    opened: .init(itemID: item.id, path: "", name: item.name),
                     serverURL: state.serverURL,
                     filesClient: filesClient
                 )
@@ -197,7 +169,7 @@ public struct TrashFeature {
 
             case let .textResponse(result):
                 if let error = state.text.receive(result) {
-                    state.notice = .after(state.notice, text: error.userMessage, isFailure: true)
+                    state.notice = .after(state.notice, text: error.userMessage, kind: .failure)
                 }
                 return .none
 
@@ -347,9 +319,15 @@ public struct TrashFeature {
             if let failure = result.failed.first {
                 lines.append(L10n.Trash.notDeleted(result.failed.count) + " " + failure.status.reason)
             }
-            return .after(previous, text: lines.joined(separator: "\n"), isFailure: result.succeeded.isEmpty)
+            return .after(
+                previous,
+                text: lines.joined(separator: "\n"),
+                kind: result.succeeded.isEmpty
+                    ? .failure
+                    : .success
+            )
         case let .failure(error):
-            return .after(previous, text: error.userMessage, isFailure: true)
+            return .after(previous, text: error.userMessage, kind: .failure)
         }
     }
 
@@ -366,10 +344,10 @@ public struct TrashFeature {
             return .after(
                 previous,
                 text: lines.joined(separator: "\n"),
-                isFailure: summary.leftBehind > 0 && summary.purged == 0
+                kind: summary.leftBehind > 0 && summary.purged == 0 ? .failure : .success
             )
         case let .failure(error):
-            return .after(previous, text: error.userMessage, isFailure: true)
+            return .after(previous, text: error.userMessage, kind: .failure)
         }
     }
 }

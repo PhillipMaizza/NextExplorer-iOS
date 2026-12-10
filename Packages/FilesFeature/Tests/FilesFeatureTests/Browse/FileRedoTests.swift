@@ -13,15 +13,15 @@ import TestUtils
 @MainActor
 struct FileRedoTests {
     private enum Constants {
-        static let archivePath = "Docs/Archive"
+        static let archivePath = TestPath.docsArchive
         static let newFolderName = "Untitled Folder"
         static let newFolderTakenName = "Untitled Folder 2"
-        static let renamedName = "beach.jpg"
+        static let renamedName = SampleName.beachJPG
     }
 
     private let serverURL = URL(fileURLWithPath: "/")
     private let movedReport = FileItem(
-        name: TestFile.report,
+        name: SampleName.reportPDF,
         path: Constants.archivePath,
         dateModified: MockDate.date,
         size: 10,
@@ -29,7 +29,7 @@ struct FileRedoTests {
     )
     private let renamedPhoto = FileItem(
         name: Constants.renamedName,
-        path: TestFolder.photos,
+        path: SampleName.photos,
         dateModified: MockDate.date,
         size: 0,
         kind: TestKind.photo
@@ -83,7 +83,7 @@ struct FileRedoTests {
 
     @Test
     func redoingAnUndoneRenameRenamesItAgain() async {
-        let entry = FileUndoEntry(.renamed(renamedPhoto, previousName: TestFile.vacationPhoto))
+        let entry = FileUndoEntry(.renamed(renamedPhoto, previousName: SampleName.vacationJPG))
         let renames = LockIsolated<[String]>([])
         let store = store(redo: [entry]) {
             $0.filesClient.renameItem = { _, item, newName in
@@ -107,8 +107,8 @@ struct FileRedoTests {
 
     @Test("Redoing a rename in the folder on screen selects the renamed item")
     func redoingARenameOnScreenSelectsIt() async {
-        let entry = FileUndoEntry(.renamed(renamedPhoto, previousName: TestFile.vacationPhoto))
-        let store = store(redo: [entry], folder: TestFolder.photos) {
+        let entry = FileUndoEntry(.renamed(renamedPhoto, previousName: SampleName.vacationJPG))
+        let store = store(redo: [entry], folder: SampleName.photos) {
             $0.filesClient.renameItem = { _, item, _ in item }
         }
 
@@ -184,7 +184,7 @@ struct FileRedoTests {
     @Test
     func aNewOperationEndsTheRedoHistory() async {
         let made = folder(Constants.newFolderName)
-        let pending = FileUndoEntry(.renamed(renamedPhoto, previousName: TestFile.vacationPhoto))
+        let pending = FileUndoEntry(.renamed(renamedPhoto, previousName: SampleName.vacationJPG))
         let store = store(redo: [pending]) { $0.directoryCacheStore = .inMemory() }
 
         await store.send(.newFolderResponse(.success(made))) {
@@ -199,7 +199,7 @@ struct FileRedoTests {
 
     @Test
     func aFailedRedoSaysWhyAndKeepsNothingToUndo() async {
-        let entry = FileUndoEntry(.renamed(renamedPhoto, previousName: TestFile.vacationPhoto))
+        let entry = FileUndoEntry(.renamed(renamedPhoto, previousName: SampleName.vacationJPG))
         let store = store(redo: [entry]) {
             $0.filesClient.renameItem = { _, _, _ in throw FilesClientError.offline }
         }

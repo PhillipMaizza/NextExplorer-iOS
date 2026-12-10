@@ -9,8 +9,6 @@
     /// which reliably crosses the refresh threshold, and asserts on the "Sync completed" toast the
     /// refresh raises rather than on the gesture itself.
     final class BrowseToolbarUITests: UITestCase {
-        /// Sort descending flips the folders, grid view keeps the items, and pull to refresh keeps the
-        /// listing without a toast.
         func testSortGridAndRefreshKeepTheListing() {
             let app = launchApp(auth: .loggedIn, scenario: .normal)
             let browse = BrowseScreen(app: app)
@@ -21,7 +19,6 @@
             XCTAssertTrue(documents.waitToAppear())
             XCTAssertTrue(photos.waitToAppear())
 
-            // Default sort is name ascending with folders first: Documents before Photos.
             XCTAssertTrue(
                 precedesInReadingOrder(documents, photos),
                 "Name ascending should place Documents before Photos"
@@ -34,7 +31,6 @@
             browse.sortSheetClose.tap()
             XCTAssertTrue(browse.sortSheetTitle.waitToVanish(), "Sort sheet should close")
 
-            // Name descending flips the folder group: Photos now before Documents.
             XCTAssertTrue(photos.waitToAppear())
             XCTAssertTrue(
                 precedesInReadingOrder(photos, documents),
@@ -43,7 +39,6 @@
 
             openMenu({ browse.moreMenu.tap() }, until: browse.gridViewToggle)
             browse.gridViewToggle.tap()
-            // Switching to grid lays out again the same items; they should still be on screen.
             XCTAssertTrue(browse.item(Fixture.folder).waitToAppear(), "Grid view should still render the items")
             XCTAssertTrue(browse.item(Fixture.file).exists)
 

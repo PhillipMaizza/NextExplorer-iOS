@@ -5,18 +5,15 @@ import Foundation
 import ShareUploads
 import UniformTypeIdentifiers
 
-/// Why one shared item could not be staged.
 public enum ItemFailureCause: Hashable, Sendable {
     case cannotRead
     case notEnoughSpace
-    /// A folder was shared: only files can be uploaded.
     case folder
     case other
 }
 
 /// One shared item that could not be prepared, named so the user knows which file to share again.
 public struct ItemFailure: Equatable, Sendable, Identifiable {
-    /// The item's position among everything shared.
     public let index: Int
     public let name: String
     public let cause: ItemFailureCause
@@ -76,7 +73,6 @@ public struct SharedItemName: Equatable, Sendable {
 @DependencyClient
 public struct SharedItemsClient: Sendable {
     public var count: @Sendable () -> Int = { 0 }
-    /// How many of the items are Live Photos, which upload as the still and its motion video.
     public var livePhotoCount: @Sendable () -> Int = { 0 }
     /// Each item's name, in order, for the share sheet to offer for editing.
     public var names: @Sendable () -> [SharedItemName] = { [] }
@@ -131,50 +127,11 @@ public extension SharedItemsClient {
                         ?? SharedItemName(base: ProviderStager.displayName(of: provider, index: index))
                 }
             },
-            prepare: { credentials, destination, indexes, renames, onProgress in
-                // Quiet permission for the "upload finished" notification, asked before anything goes out.
-                await requestNotificationPermission()
-                let uploader = BackgroundUploader.shared
-                var batch = try pending.batch ?? uploader.makeBatch(credentials: credentials, destination: destination)
-                pending.batch = batch
-                let targets = indexes ?? Array(box.providers.indices)
-                var failures: [ItemFailure] = []
-                do {
-                    for (position, index) in targets.enumerated() where box.providers.indices.contains(index) {
-                        try Task.checkCancellation()
-                        onProgress(PreparationProgress(completed: position))
-                        let provider = box.providers[index]
-                        do {
-                            let staged = try await SharedItemLoader.stageAll(
-                                provider,
-                                in: batch,
-                                renamedTo: renames[index]
-                            ) { fraction in
-                                onProgress(PreparationProgress(completed: position, fraction: fraction))
-                            }
-                            for file in staged {
-                                batch.add(file)
-                            }
-                            pending.batch = batch
-                        } catch is CancellationError {
-                            throw CancellationError()
-                        } catch {
-                            try Task.checkCancellation()
-                            failures.append(ItemFailure(
-                                index: index,
-                                name: ProviderStager.displayName(of: provider, index: index),
-                                cause: ProviderStager.cause(of: error)
-                            ))
-                        }
-                    }
-                    onProgress(PreparationProgress(completed: targets.count))
-                    return PreparationReport(stagedCount: batch.count, failures: failures)
-                } catch {
-                    uploader.discard(batch)
-                    pending.batch = nil
-                    throw error
-                }
-            },
+            prepare: BatchPreparer(
+                box: box,
+                pending: pending,
+                requestNotificationPermission: requestNotificationPermission
+            ).prepare,
             deferredCount: { pending.batch?.deferredCount ?? 0 },
             start: {
                 guard let batch = pending.take() else { throw CocoaError(.fileNoSuchFile) }
@@ -191,6 +148,71 @@ public extension SharedItemsClient {
                 BackgroundUploader.shared.discard(batch)
             }
         )
+    }
+}
+
+private struct BatchPreparer: Sendable {
+    let box: ProviderBox
+    let pending: PendingBatch
+    let requestNotificationPermission: @Sendable () async -> Void
+
+    func prepare(
+        credentials: SessionCredentials,
+        destination: String,
+        indexes: [Int]?,
+        renames: [Int: String],
+        onProgress: @Sendable @escaping (PreparationProgress) -> Void
+    ) async throws -> PreparationReport {
+        // Quiet permission for the "upload finished" notification, asked before anything goes out.
+        await requestNotificationPermission()
+        let uploader = BackgroundUploader.shared
+        var batch = try pending.batch ?? uploader.makeBatch(credentials: credentials, destination: destination)
+        pending.batch = batch
+        let targets = indexes ?? Array(box.providers.indices)
+        var failures: [ItemFailure] = []
+        do {
+            for (position, index) in targets.enumerated() where box.providers.indices.contains(index) {
+                try Task.checkCancellation()
+                onProgress(PreparationProgress(completed: position))
+                let failure = try await stage(index, at: position, renamedTo: renames[index], into: &batch, onProgress)
+                failures.append(contentsOf: failure)
+            }
+            onProgress(PreparationProgress(completed: targets.count))
+            return PreparationReport(stagedCount: batch.count, failures: failures)
+        } catch {
+            uploader.discard(batch)
+            pending.batch = nil
+            throw error
+        }
+    }
+
+    private func stage(
+        _ index: Int,
+        at position: Int,
+        renamedTo name: String?,
+        into batch: inout UploadBatch,
+        _ onProgress: @Sendable @escaping (PreparationProgress) -> Void
+    ) async throws -> [ItemFailure] {
+        let provider = box.providers[index]
+        do {
+            let staged = try await SharedItemLoader.stageAll(provider, in: batch, renamedTo: name) { fraction in
+                onProgress(PreparationProgress(completed: position, fraction: fraction))
+            }
+            for file in staged {
+                batch.add(file)
+            }
+            pending.batch = batch
+            return []
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch {
+            try Task.checkCancellation()
+            return [ItemFailure(
+                index: index,
+                name: ProviderStager.displayName(of: provider, index: index),
+                cause: ProviderStager.cause(of: error)
+            )]
+        }
     }
 }
 

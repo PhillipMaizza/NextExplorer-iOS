@@ -19,9 +19,9 @@ final class ReplaceableSession: @unchecked Sendable {
     }
 
     var current: URLSession {
-        lock.lock()
-        defer { lock.unlock() }
-        return session
+        lock.withLock {
+            session
+        }
     }
 
     /// Requests already running finish on the old session; signing out (`cancelsRunningTasks`)

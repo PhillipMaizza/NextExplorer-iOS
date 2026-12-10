@@ -13,7 +13,7 @@ struct SearchResultMenu: View {
 
     var body: some View {
         Button(action: onOpen) {
-            Label { Text(L10n.Browse.open) } icon: { result.isDirectory ? IconKit.folder : IconKit.document }
+            Label { Text(L10n.Browse.open) } icon: { result.outlineIcon }
         }
         SearchResultLocationMenu(result: result, onShowInFolder: onShowInFolder)
     }
@@ -25,7 +25,7 @@ struct SearchResultLocationMenu: View {
 
     var body: some View {
         Button(action: onShowInFolder) {
-            Label { Text(L10n.Browse.showInEnclosingFolder) } icon: { IconKit.folderFill }
+            Label { Text(L10n.Browse.showInEnclosingFolder) } icon: { IconKit.folder }
         }
         Button { PlatformPasteboard.copy(result.id) } label: {
             Label { Text(L10n.Menu.copyPath) } icon: { IconKit.copy }
@@ -46,7 +46,7 @@ struct MacSearchHitMenu<FileActions: View>: View {
             fileActions()
         } else {
             Button(action: onOpen) {
-                Label { Text(L10n.Browse.open) } icon: { result.isDirectory ? IconKit.folder : IconKit.document }
+                Label { Text(L10n.Browse.open) } icon: { result.outlineIcon }
             }
             Button(action: onInfo) {
                 Label { Text(L10n.Browse.actionGetInfo) } icon: { IconKit.info }
@@ -68,7 +68,7 @@ extension SearchResultItem {
 #Preview("File") {
     List {
         SearchResultMenu(
-            result: SearchResultItem(name: "budget.xlsx", path: "Documents/Finance", kind: "file"),
+            result: SearchResultItem(name: SampleName.budgetXLSX, path: "Documents/Finance", kind: "file"),
             onOpen: {},
             onShowInFolder: {}
         )
@@ -78,7 +78,7 @@ extension SearchResultItem {
 #Preview("Folder") {
     List {
         SearchResultMenu(
-            result: SearchResultItem(name: "Trips", path: "Photos", kind: "dir"),
+            result: SearchResultItem(name: "Trips", path: SampleName.photos, kind: "dir"),
             onOpen: {},
             onShowInFolder: {}
         )

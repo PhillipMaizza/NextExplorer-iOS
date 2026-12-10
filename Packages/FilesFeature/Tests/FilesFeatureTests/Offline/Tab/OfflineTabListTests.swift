@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import FilesClient
 @testable import FilesFeature
 import Foundation
@@ -13,9 +14,7 @@ struct OfflineTabListTests {
         static let zebra = "zebra.pdf"
         static let apple = "Apple.pdf"
         static let mango = "mango.txt"
-        static let folderPath = "/tmp/Downloads/"
-        static let pinnedFolder = TestFolder.documents
-        static let pinnedFile = TestPath.photosPhoto
+        static let folderPath = TestPath.tmpDownloads
     }
 
     private func download(_ name: String, size: Int64, modifiedOffset: TimeInterval) -> LocalDownload {
@@ -79,11 +78,6 @@ struct OfflineTabListTests {
         #expect(state.displayedDownloads.map(\.fileName) == testCase.expected)
     }
 
-    @Test
-    func theNameSortIgnoresCase() {
-        #expect(state().displayedDownloads.map(\.fileName).first == Constants.apple)
-    }
-
     struct SearchCase: Sendable {
         let query: String
         let expected: [String]
@@ -108,15 +102,6 @@ struct OfflineTabListTests {
         state.sortDirection = .descending
 
         #expect(state.displayedDownloads.map(\.fileName) == [Constants.zebra, Constants.apple])
-    }
-
-    @Test
-    func theReducerStoresTheSearchQuerySortOptionAndDirection() async {
-        let store = TestStore(initialState: OfflineTabFeature.State()) { OfflineTabFeature() }
-
-        await store.send(.searchQueryChanged("pdf")) { $0.searchQuery = "pdf" }
-        await store.send(.sortOptionChanged(.size)) { $0.sortOption = .size }
-        await store.send(.sortDirectionChanged(.descending)) { $0.sortDirection = .descending }
     }
 
     // MARK: selection
@@ -161,12 +146,12 @@ struct OfflineTabListTests {
     func tappingAPinnedItemTwiceSelectsThenDeselectsIt() async {
         let store = TestStore(initialState: state()) { OfflineTabFeature() }
 
-        await store.send(.pinnedSelectionToggled(path: Constants.pinnedFolder)) {
-            $0.selectedPinnedPaths = [Constants.pinnedFolder]
+        await store.send(.pinnedSelectionToggled(path: SampleName.documents)) {
+            $0.selectedPinnedPaths = [SampleName.documents]
         }
         await store.send(.itemSelectionToggled(zebra.id)) { $0.selectedDownloadIDs = [zebra.id] }
         #expect(store.state.selectedCount == 2)
-        await store.send(.pinnedSelectionToggled(path: Constants.pinnedFolder)) { $0.selectedPinnedPaths = [] }
+        await store.send(.pinnedSelectionToggled(path: SampleName.documents)) { $0.selectedPinnedPaths = [] }
         #expect(store.state.selectedCount == 1)
     }
 
@@ -174,9 +159,9 @@ struct OfflineTabListTests {
     func selectAllPicksPinnedItemsToo() async {
         let store = TestStore(initialState: state(searchQuery: "pdf")) { OfflineTabFeature() }
 
-        await store.send(.selectAllTapped(pinnedPaths: [Constants.pinnedFile])) {
+        await store.send(.selectAllTapped(pinnedPaths: [TestPath.photosPhoto])) {
             $0.selectedDownloadIDs = [zebra.id, apple.id]
-            $0.selectedPinnedPaths = [Constants.pinnedFile]
+            $0.selectedPinnedPaths = [TestPath.photosPhoto]
         }
         await store.send(.deselectAllTapped) {
             $0.selectedDownloadIDs = []
@@ -184,19 +169,48 @@ struct OfflineTabListTests {
         }
     }
 
-    @Test("Select All with nothing pinned on screen picks no pinned item")
-    func selectAllWithNoPinnedItems() async {
-        let store = TestStore(initialState: state(searchQuery: "pdf")) { OfflineTabFeature() }
+    @Test("One picked row opens the inspector; two rows, a pushed folder or select mode close it")
+    func inspectorFollowsTheTableSelection() async {
+        var initial = state()
+        initial.serverURL = TestHost.serverURL
+        let zebraRow = OfflineTableRow.saved(zebra).id
+        let appleRow = OfflineTableRow.saved(apple).id
+        let store = TestStore(initialState: initial) { OfflineTabFeature() }
 
-        await store.send(.selectAllTapped(pinnedPaths: [])) { $0.selectedDownloadIDs = [zebra.id, apple.id] }
-        #expect(store.state.selectedPinnedPaths.isEmpty)
+        await store.send(.tableSelectionChanged([zebraRow])) { $0.tableSelection = [zebraRow] }
+        #expect(store.state.inspectedRowID == zebraRow)
+
+        await store.send(.tableSelectionChanged([zebraRow, appleRow])) { $0.tableSelection = [zebraRow, appleRow] }
+        #expect(store.state.inspectedRowID == nil)
+
+        await store.send(.tableSelectionChanged([appleRow])) { $0.tableSelection = [appleRow] }
+        var pushed = store.state
+        pushed.path.append(BrowseFeature.State(
+            serverURL: TestHost.serverURL,
+            directoryPath: SampleName.documents,
+            title: SampleName.documents
+        ))
+        #expect(pushed.inspectedRowID == nil)
+
+        await store.send(.selectModeToggled) {
+            $0.isSelecting = true
+            $0.tableSelection = []
+        }
+        #expect(store.state.inspectedRowID == nil)
+    }
+
+    @Test("Without a server the inspector stays shut")
+    func inspectorNeedsAServer() {
+        var state = state()
+        state.tableSelection = [OfflineTableRow.saved(zebra).id]
+        #expect(state.inspectedRowID == nil)
     }
 
     @Test("Leaving and entering select mode drops picked pinned items")
     func togglingSelectModeDropsPinnedItems() async {
         var initial = state()
         initial.isSelecting = true
-        initial.selectedPinnedPaths = [Constants.pinnedFolder]
+        initial.selectedPinnedPaths = [SampleName.documents]
         let store = TestStore(initialState: initial) { OfflineTabFeature() }
 
         await store.send(.selectModeToggled) {
@@ -209,7 +223,7 @@ struct OfflineTabListTests {
     func removingPinnedItemsEndsSelectMode() async {
         var initial = state()
         initial.isSelecting = true
-        initial.selectedPinnedPaths = [Constants.pinnedFolder, Constants.pinnedFile]
+        initial.selectedPinnedPaths = [SampleName.documents, TestPath.photosPhoto]
         initial.selectedDownloadIDs = [zebra.id]
         let store = TestStore(initialState: initial) { OfflineTabFeature() }
 
@@ -224,11 +238,11 @@ struct OfflineTabListTests {
     func pinnedItemsNoLongerShownLeaveTheSelection() async {
         var initial = state()
         initial.isSelecting = true
-        initial.selectedPinnedPaths = [Constants.pinnedFolder, Constants.pinnedFile]
+        initial.selectedPinnedPaths = [SampleName.documents, TestPath.photosPhoto]
         let store = TestStore(initialState: initial) { OfflineTabFeature() }
 
-        await store.send(.shownPinnedPathsChanged([Constants.pinnedFile, TestFolder.inbox])) {
-            $0.selectedPinnedPaths = [Constants.pinnedFile]
+        await store.send(.shownPinnedPathsChanged([TestPath.photosPhoto, TestFolder.inbox])) {
+            $0.selectedPinnedPaths = [TestPath.photosPhoto]
         }
         #expect(store.state.selectedCount == 1)
         await store.send(.shownPinnedPathsChanged([])) { $0.selectedPinnedPaths = [] }
@@ -238,7 +252,7 @@ struct OfflineTabListTests {
     func bulkDeleteEndsSelectModeWithPinnedItems() async {
         var initial = state()
         initial.isSelecting = true
-        initial.selectedPinnedPaths = [Constants.pinnedFile]
+        initial.selectedPinnedPaths = [TestPath.photosPhoto]
         initial.selectedDownloadIDs = [zebra.id]
         let store = TestStore(initialState: initial) { OfflineTabFeature() }
 

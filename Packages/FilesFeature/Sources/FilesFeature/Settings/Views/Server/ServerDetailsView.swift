@@ -28,9 +28,11 @@ private enum Metrics {
 struct ServerDetailsView: View {
     @Bindable var store: StoreOf<ServerDetailsFeature>
 
-    @State private var isCameraPresented = false
-    @State private var isCameraDeniedAlertPresented = false
-    @State private var isGalleryPickerPresented = false
+    private enum Picker {
+        case camera, cameraDenied, gallery
+    }
+
+    @State private var picker: Picker?
     @State private var gallerySelection: PhotosPickerItem?
 
     var body: some View {
@@ -39,7 +41,7 @@ struct ServerDetailsView: View {
                 detailsCard
 
                 if let error = store.errorMessage {
-                    DSErrorCard(error)
+                    DSNote(error, kind: .error)
                 }
 
                 DSButton(L10n.ServerDetails.updateButton, style: .primary, isLoading: store.isSaving) {
@@ -58,9 +60,9 @@ struct ServerDetailsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
         #if os(iOS)
-            .fullScreenCover(isPresented: $isCameraPresented) {
+            .fullScreenCover(isPresented: isShowing(.camera)) {
                 PhotoCapturePicker { image in
-                    isCameraPresented = false
+                    picker = nil
                     if let image {
                         handlePicked(image)
                     }
@@ -68,29 +70,27 @@ struct ServerDetailsView: View {
                 .ignoresSafeArea()
             }
         #endif
-            .photosPicker(isPresented: $isGalleryPickerPresented, selection: $gallerySelection, matching: .images)
+            .photosPicker(isPresented: isShowing(.gallery), selection: $gallerySelection, matching: .images)
             .onChange(of: gallerySelection) { _, item in
                 guard let item else { return }
                 gallerySelection = nil
                 Task { await loadGalleryImage(item) }
             }
-            .dsAlert(isPresented: $isCameraDeniedAlertPresented) {
+            .dsAlert(isPresented: isShowing(.cameraDenied)) {
                 DSAlertSheet(
                     icon: .camera,
                     title: L10n.ServerDetails.cameraDeniedTitle,
                     message: L10n.ServerDetails.cameraDeniedMessage,
                     confirmTitle: L10n.Common.openSettings,
-                    dismissTitle: L10n.Common.cancel,
-                    closeAccessibilityLabel: L10n.Common.close,
                     onConfirm: {
-                        isCameraDeniedAlertPresented = false
+                        picker = nil
                         #if os(iOS)
                             if let url = URL(string: UIApplication.openSettingsURLString) {
                                 UIApplication.shared.open(url)
                             }
                         #endif
                     },
-                    onDismiss: { isCameraDeniedAlertPresented = false }
+                    onDismiss: { picker = nil }
                 )
             }
             .onAppear { store.send(.onAppear) }
@@ -101,7 +101,7 @@ struct ServerDetailsView: View {
     private var detailsCard: some View {
         Card {
             VStack(spacing: Metrics.sectionSpacing) {
-                section(L10n.ServerDetails.nameLabel, error: nameErrorText) {
+                section(L10n.ServerDetails.nameLabel, error: store.nameError?.message) {
                     DSTextField(
                         L10n.ServerDetails.namePlaceholder,
                         text: $store.nameDraft.sending(\.nameChanged)
@@ -136,17 +136,10 @@ struct ServerDetailsView: View {
             DSFieldLabel(title, uppercased: false)
             content()
             if let error {
-                Text(error).type(.body3(.semibold), style: .error)
+                DSNote(error, kind: .error)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private var nameErrorText: String? {
-        switch store.nameError {
-        case .empty: L10n.ServerDetails.nameErrorEmpty
-        case nil: nil
-        }
     }
 
     /// Tapping the logo opens the source menu directly: no separate button.
@@ -157,7 +150,7 @@ struct ServerDetailsView: View {
                     Label { Text(L10n.ServerDetails.takePhoto) } icon: { IconKit.camera }
                 }
             #endif
-            Button { isGalleryPickerPresented = true } label: {
+            Button { picker = .gallery } label: {
                 Label { Text(L10n.ServerDetails.chooseFromGallery) } icon: { IconKit.photoLibrary }
             }
         } label: {
@@ -185,12 +178,23 @@ struct ServerDetailsView: View {
 
     // MARK: Pickers
 
+    private func isShowing(_ shown: Picker) -> Binding<Bool> {
+        Binding(
+            get: { picker == shown },
+            set: {
+                if !$0, picker == shown {
+                    picker = nil
+                }
+            }
+        )
+    }
+
     private func requestCamera() {
         Task {
             if await CameraAccess.resolve() {
-                isCameraPresented = true
+                picker = .camera
             } else {
-                isCameraDeniedAlertPresented = true
+                picker = .cameraDenied
             }
         }
     }
@@ -254,7 +258,7 @@ struct ServerDetailsView: View {
 
 @MainActor
 private func previewStore(
-    branding: Branding = Branding(appName: "Rivendell Cloud", appLogoUrl: Branding.defaultLogoPath),
+    branding: Branding = Branding(appName: SampleName.rivendellCloud, appLogoUrl: Branding.defaultLogoPath),
     _ mutate: @Sendable (inout ServerDetailsFeature.State) -> Void = { _ in }
 ) -> StoreOf<ServerDetailsFeature> {
     var state = ServerDetailsFeature.State(
@@ -310,7 +314,7 @@ private let previewLogoData: Data = {
 #Preview("Photo picked: dirty") {
     NavigationStack {
         ServerDetailsView(store: previewStore {
-            $0.nameDraft = "Rivendell Cloud"
+            $0.nameDraft = SampleName.rivendellCloud
             $0.pendingLogoData = previewLogoData
         })
     }

@@ -1,3 +1,4 @@
+import CoreModels
 import Foundation
 import os
 import StoreKit
@@ -16,7 +17,7 @@ extension Transaction: TipSettleable {}
 /// finished so StoreKit stops redelivering it on every launch.
 enum TipTransactionSettler {
     private enum Constants {
-        static let subsystem = "com.phillipmaizza.nextexplorer"
+        static let subsystem = AppIdentity.bundleIdentifier
         static let category = "TipJar"
     }
 

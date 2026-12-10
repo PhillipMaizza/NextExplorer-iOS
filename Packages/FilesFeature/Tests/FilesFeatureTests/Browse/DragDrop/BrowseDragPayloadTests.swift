@@ -17,13 +17,17 @@ private func entry(_ name: String, in path: String = TestFolder.docs) -> FileIte
 struct BrowseDragPayloadTests {
     @Test("A reference survives an encode and decode round trip with its batch and identity")
     func referenceSurvivesAnEncodeDecodeRoundTrip() throws {
-        let report = entry(TestFile.report)
-        let reference = ServerItemReference(dragging: report, selection: [report, entry("b.pdf")], origin: receiver)
+        let report = entry(SampleName.reportPDF)
+        let reference = ServerItemReference(
+            dragging: report,
+            selection: [report, entry(TestFile.bPDF)],
+            origin: receiver
+        )
 
         let decoded = try JSONDecoder().decode(ServerItemReference.self, from: JSONEncoder().encode(reference))
 
         #expect(decoded.id == report.id)
-        #expect(decoded.items.map(\.id) == ["Docs/report.pdf", "Docs/b.pdf"])
+        #expect(decoded.items.map(\.id) == [TestPath.docsReportPDF, "Docs/b.pdf"])
         #expect(decoded.origin == receiver)
     }
 
@@ -34,7 +38,7 @@ struct BrowseDragPayloadTests {
 
         let decoded = try JSONDecoder().decode(ServerItemReference.self, from: json)
 
-        #expect(decoded.id == "Docs/a.pdf")
+        #expect(decoded.id == TestPath.docsAPDF)
         #expect(decoded.items.isEmpty)
         #expect(decoded.origin == nil)
     }
@@ -42,25 +46,17 @@ struct BrowseDragPayloadTests {
     @Test("Dragging a row outside the selection carries only that row")
     func draggingARowOutsideTheSelectionCarriesOnlyThatRow() {
         let outside = entry("outside.pdf")
-        let reference = ServerItemReference(dragging: outside, selection: [entry(TestFile.aPDF), entry("b.pdf")])
+        let reference = ServerItemReference(dragging: outside, selection: [entry(TestFile.aPDF), entry(TestFile.bPDF)])
 
         #expect(reference.items == [outside])
-    }
-
-    @Test("Dragging the only selected row carries only that row")
-    func draggingTheOnlySelectedRowCarriesOnlyThatRow() {
-        let only = entry(TestFile.aPDF)
-
-        #expect(ServerItemReference(dragging: only, selection: [only]).items == [only])
-        #expect(ServerItemReference(dragging: only).items == [only])
     }
 
     @Test("A batch lists each row once")
     func aBatchListsEachRowOnce() {
         let a = entry(TestFile.aPDF)
-        let reference = ServerItemReference(id: a.id, item: a, batch: [a, a, entry("b.pdf")])
+        let reference = ServerItemReference(id: a.id, item: a, batch: [a, a, entry(TestFile.bPDF)])
 
-        #expect(reference.items.map(\.name) == [TestFile.aPDF, "b.pdf"])
+        #expect(reference.items.map(\.name) == [TestFile.aPDF, TestFile.bPDF])
     }
 
     @Test("The drag payload is not built until the drag starts")

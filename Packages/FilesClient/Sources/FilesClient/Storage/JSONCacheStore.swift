@@ -69,10 +69,10 @@ extension JSONCacheStore: DependencyKey {
 
     private enum Constants {
         static let directoryName = CacheLayout.listCacheName
-        static let fileExtension = "json"
+        static let fileExtension = CacheLayout.jsonFileExtension
         static let maxEntries = 200
-        static let maxTotalBytes: Int64 = 8 * 1024 * 1024
-        static let maxEntryBytes = 2 * 1024 * 1024
+        static let maxTotalBytes: Int64 = .init(8 * ByteSize.mebibyte)
+        static let maxEntryBytes = 2 * ByteSize.mebibyte
     }
 
     final class Storage: @unchecked Sendable {
@@ -227,29 +227,34 @@ extension JSONCacheStore: DependencyKey {
         }
 
         func read(scope: String, key: String) -> CachedPayload? {
-            lock.lock(); defer { lock.unlock() }
-            return entries[entryKey(scope, key)]
+            lock.withLock {
+                entries[entryKey(scope, key)]
+            }
         }
 
         func write(scope: String, key: String, data: Data) {
-            lock.lock(); defer { lock.unlock() }
-            entries[entryKey(scope, key)] = CachedPayload(data: data, fetchedAt: Date())
+            lock.withLock {
+                entries[entryKey(scope, key)] = CachedPayload(data: data, fetchedAt: Date())
+            }
         }
 
         func remove(scope: String, key: String) {
-            lock.lock(); defer { lock.unlock() }
-            entries[entryKey(scope, key)] = nil
+            lock.withLock {
+                entries[entryKey(scope, key)] = nil
+            }
         }
 
         func clear(scope: String) {
-            lock.lock(); defer { lock.unlock() }
-            let prefix = CacheLayout.keyPrefix(for: scope)
-            entries = entries.filter { !$0.key.hasPrefix(prefix) }
+            lock.withLock {
+                let prefix = CacheLayout.keyPrefix(for: scope)
+                entries = entries.filter { !$0.key.hasPrefix(prefix) }
+            }
         }
 
         func clearAll() {
-            lock.lock(); defer { lock.unlock() }
-            entries.removeAll()
+            lock.withLock {
+                entries.removeAll()
+            }
         }
     }
 }

@@ -11,7 +11,7 @@ struct TwoFactorTests {
         #expect(status == TwoFactorStatus(
             isEnabled: true,
             isPending: false,
-            confirmedAt: "2026-11-10T07:00:00.000Z",
+            confirmedAt: TestValue.timestampNov10,
             recoveryCodesLeft: 8
         ))
     }
@@ -35,10 +35,16 @@ struct TwoFactorTests {
         #expect(throws: DecodingError.self) { try JSONDecoder().decode(TwoFactorStatus.self, from: json) }
     }
 
+    @Test("edge case: a status without the pending key does not decode")
+    func missingPendingKeyFails() throws {
+        let json = try CoreModelsFixture.twoFactorMissingPending.data()
+        #expect(throws: DecodingError.self) { try JSONDecoder().decode(TwoFactorStatus.self, from: json) }
+    }
+
     @Test("decodes the setup the server draws")
     func decodesSetup() throws {
         let setup = try CoreModelsFixture.twoFactorSetup.decode(TwoFactorSetup.self)
-        #expect(setup.secret == TestAccount.totpSecret)
+        #expect(setup.secret == SampleSecret.totp)
         #expect(setup.uri.hasPrefix("otpauth://"))
     }
 }

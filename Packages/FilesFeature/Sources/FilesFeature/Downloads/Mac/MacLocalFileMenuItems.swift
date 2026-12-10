@@ -94,7 +94,7 @@
 
         var body: some View {
             ForEach(MacLocalFileAction.allCases, id: \.self) { action in
-                MacActionMenuButton(action.title, icon: action.panelIcon) {
+                ActionMenuButton(action.title, icon: action.panelIcon) {
                     action.perform(resolve: resolve)
                 }
             }
@@ -106,14 +106,14 @@
             MacLocalFileMenuItems { nil }
         }
         .padding()
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 
     #Preview("Panel") {
-        MacActionMenuPanel {
+        ActionMenuPanel {
             MacLocalFilePanelRows { nil }
         }
         .padding()
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 #endif

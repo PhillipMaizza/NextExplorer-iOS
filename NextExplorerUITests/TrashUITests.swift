@@ -14,9 +14,6 @@
             return browse
         }
 
-        /// A file deleted in Browse is restored from the trash; the seeded trash shows one row per
-        /// state, a deleted folder opens to what it held, and Empty Trash asks first and clears it
-        /// all, with the restored file back in its folder.
         func testADeletedFileIsRestoredAndTheSeededTrashOpensAFolderAndEmpties() {
             let app = launchApp()
             let browse = BrowseScreen(app: app)
@@ -28,13 +25,21 @@
             browse.deleteConfirmButton.tap()
             XCTAssertTrue(browse.item(Fixture.file).waitToVanish(), "A confirmed delete should remove the row")
             app.navigationBars.buttons.firstMatch.tap()
+            restoreFromTrash(app, browse)
+            checkSeededEntries(app, browse)
+            openDeletedFolderAndEmpty(app, browse)
+        }
 
+        private func restoreFromTrash(_ app: XCUIApplication, _ browse: BrowseScreen) {
             _ = openTrash(app)
             XCTAssertTrue(browse.item(Fixture.file).waitToAppear(), "The deleted file should be in the trash")
             let restore = app.labeledButton(L10n.Trash.restore)
             openMenu({ browse.row(Fixture.file).longPress() }, until: restore)
             restore.tap()
             XCTAssertTrue(browse.item(Fixture.file).waitToVanish(), "The restored file should leave the trash")
+        }
+
+        private func checkSeededEntries(_ app: XCUIApplication, _ browse: BrowseScreen) {
             for entry in Entry.allCases {
                 XCTAssertTrue(scrollTo(browse.item(entry.name), in: app), "\(entry) is in the trash")
             }
@@ -49,7 +54,9 @@
                 "One was deleted by someone else"
             )
             XCTAssertTrue(app.staticTexts.showingPart(L10n.Trash.sharesBadge).exists, "One had share links")
+        }
 
+        private func openDeletedFolderAndEmpty(_ app: XCUIApplication, _ browse: BrowseScreen) {
             XCTAssertTrue(scrollTo(browse.item(Entry.oldPhotos.name), in: app))
             let inside = browse.item(UITestFixture.TrashedPhotosEntry.shotList.name)
             openMenu({ browse.item(Entry.oldPhotos.name).tap() }, until: inside)

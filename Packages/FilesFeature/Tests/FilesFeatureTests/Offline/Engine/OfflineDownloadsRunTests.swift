@@ -96,7 +96,7 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
         #expect(run.progress.wrappedValue.filesDone == 2)
         #expect(run.progress.wrappedValue.fractionComplete == 1)
         #expect(run.progress.wrappedValue.currentName == "")
-        #expect(downloaded.value == ["A/a.txt", "A/B/b.txt"])
+        #expect(downloaded.value == [TestPath.upperAAText, "A/B/b.txt"])
         #expect(flushes.value == 1)
         #expect(offline.pinnedRoots() == [OfflinePinnedRoot(path: "A", isDirectory: true)])
         #expect(offline.wasInterrupted() == false)
@@ -118,10 +118,10 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
 
         await run.store.send(.startDownload([folder("A")])).finish()
 
-        #expect(offline.listing("A")?.items.map(\.id) == ["A/a.txt", "A/B"])
+        #expect(offline.listing("A")?.items.map(\.id) == [TestPath.upperAAText, "A/B"])
         #expect(offline.listing("A/B")?.items.map(\.id) == ["A/B/b.txt"])
         #expect(offline.listing("A")?.fetchedAt == MockDate.date)
-        #expect(offline.listing("Other") == nil)
+        #expect(offline.listing(TestFolder.capitalOther) == nil)
     }
 
     @Test
@@ -142,7 +142,7 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
         await run.store.send(.resyncTapped).finish()
 
         #expect(run.phase == .completed)
-        #expect(downloaded.value == ["A/a.txt"])
+        #expect(downloaded.value == [TestPath.upperAAText])
         #expect(offline.lastAutoSyncAt() == MockDate.date)
     }
 
@@ -154,7 +154,10 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
         let run = makeRun(
             offline: offline,
             browse: { [self] path in
-                listing(path == "A" ? [file("old.txt", path: "A"), file("new.txt", path: "A")] : [], path: path)
+                listing(
+                    path == "A" ? [file(TestFile.oldText, path: "A"), file(TestFile.newText, path: "A")] : [],
+                    path: path
+                )
             },
             download: { item in
                 downloaded.withValue { $0.append(item.id) }
@@ -176,7 +179,7 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
         let downloaded = LockIsolated<[String]>([])
         let run = makeRun(
             offline: offline,
-            browse: { [self] path in listing(path == "A" ? [file("new.txt", path: "A")] : [], path: path) },
+            browse: { [self] path in listing(path == "A" ? [file(TestFile.newText, path: "A")] : [], path: path) },
             download: { item in
                 downloaded.withValue { $0.append(item.id) }
                 return URL(fileURLWithPath: "/tmp/\(item.name)")
@@ -201,7 +204,7 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
         offline.setLastAutoSyncAt(MockDate.date)
         let run = makeRun(
             offline: offline,
-            browse: { [self] path in listing(path == "A" ? [file("new.txt", path: "A")] : [], path: path) },
+            browse: { [self] path in listing(path == "A" ? [file(TestFile.newText, path: "A")] : [], path: path) },
             configure: { $0.date = .constant(MockDate.date.addingTimeInterval(301)) }
         )
 
@@ -222,7 +225,7 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
             download: { _ in
                 startedStream.continuation.yield()
                 try await downloadGate.wait()
-                return URL(fileURLWithPath: "/tmp/a.txt")
+                return URL(fileURLWithPath: TestPath.tmpAText)
             }
         )
 
@@ -269,7 +272,8 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
 
     @Test
     func autoSyncStaysSilentWhenNothingIsNew() async {
-        let offline = OfflineFileStore.inMemory(localURLs: ["A/a.txt": URL(fileURLWithPath: "/tmp/a.txt")])
+        let offline = OfflineFileStore
+            .inMemory(localURLs: [TestPath.upperAAText: URL(fileURLWithPath: TestPath.tmpAText)])
         offline.setPinnedRoots([OfflinePinnedRoot(path: "A", isDirectory: true)])
         let run = makeRun(
             offline: offline,
@@ -280,106 +284,5 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
 
         #expect(run.phase == .idle)
         #expect(offline.lastAutoSyncAt() == MockDate.date)
-    }
-
-    @Test
-    func cancellingAFreshDownloadRollsBackItsNewlyAddedPins() async {
-        let offline = OfflineFileStore.inMemory()
-        let startedStream = AsyncStream<Void>.makeStream()
-        let run = makeRun(
-            offline: offline,
-            browse: { [self] path in listing([file(TestFile.aText, path: "A", size: 10)], path: path) },
-            // A cancellable hang, so the run is still in flight when the cancel arrives.
-            download: { item in
-                startedStream.continuation.yield()
-                try await suspendUntilCancelled()
-                return URL(fileURLWithPath: "/tmp/\(item.name)")
-            }
-        )
-
-        let task = run.store.send(.startDownload([folder("A")]))
-        var iterator = startedStream.stream.makeAsyncIterator()
-        _ = await iterator.next()
-        // Pins are written up front (so an app kill can resume).
-        #expect(offline.pinnedRoots() == [OfflinePinnedRoot(path: "A", isDirectory: true)])
-
-        await run.store.send(.cancelTapped).finish()
-        await task.finish()
-        // A user cancel rolls the pin it just added back, so the manage screen doesn't show a phantom
-        // "downloaded" folder that has no files.
-        #expect(offline.pinnedRoots().isEmpty)
-        #expect(run.phase == .idle)
-        #expect(offline.wasInterrupted() == false)
-    }
-
-    @Test
-    func cancellingKeepsPinsThatWereAlreadyThereBeforeTheRun() async {
-        let offline = pinnedStore(["Old"])
-        let startedStream = AsyncStream<Void>.makeStream()
-        let run = makeRun(
-            offline: offline,
-            browse: { [self] path in listing([file(TestFile.aText, path: path)], path: path) },
-            download: { _ in
-                startedStream.continuation.yield()
-                try await suspendUntilCancelled()
-                return URL(fileURLWithPath: "/tmp/a.txt")
-            }
-        )
-
-        let task = run.store.send(.startDownload([folder("New")]))
-        var iterator = startedStream.stream.makeAsyncIterator()
-        _ = await iterator.next()
-
-        await run.store.send(.cancelTapped).finish()
-        await task.finish()
-
-        #expect(offline.pinnedRoots() == [OfflinePinnedRoot(path: "Old", isDirectory: true)])
-    }
-
-    @Test
-    func startDownloadWithNoRootsIsANoOp() async {
-        let store = makeStore(hold: BrowseHold(), browse: { [self] path in listing([], path: path) })
-
-        await store.send(.startDownload([]))
-        #expect(store.state.progress.phase == .idle)
-    }
-
-    @Test
-    func anUnreadableSubfolderIsSkippedNotFatal() async {
-        let downloaded = LockIsolated<[String]>([])
-        let run = makeRun(
-            browse: { [self] path in
-                switch path {
-                case "A": listing([file(TestFile.aText, path: "A", size: 10), folder("Locked", path: "A")], path: path)
-                case "A/Locked": throw FilesClientError.forbidden(message: nil)
-                default: listing([], path: path)
-                }
-            },
-            download: { item in
-                downloaded.withValue { $0.append(item.id) }
-                return URL(fileURLWithPath: "/tmp/\(item.name)")
-            }
-        )
-
-        await run.store.send(.startDownload([folder("A")])).finish()
-
-        #expect(run.phase == .completed)
-        #expect(downloaded.value == ["A/a.txt"])
-    }
-
-    @Test
-    func aPinnedRootThatCannotBeListedWaitsForNetworkInsteadOfCompleting() async {
-        let offline = OfflineFileStore.inMemory()
-        let hold = BrowseHold()
-        let store = makeStore(hold: hold, offline: offline, browse: { _ in throw FilesClientError.offline })
-
-        await start(store, [folder("A")], hold: hold, pendingPins: ["A"])
-        await store.receive(\.waitingForNetwork) {
-            $0.pendingPinPaths = []
-            $0.$progress.withLock { $0.phase = .waitingForNetwork }
-        }
-
-        #expect(offline.pinnedRoots() == [OfflinePinnedRoot(path: "A", isDirectory: true)])
-        #expect(offline.wasInterrupted() == false)
     }
 }

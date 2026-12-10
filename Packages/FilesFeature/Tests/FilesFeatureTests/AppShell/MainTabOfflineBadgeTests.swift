@@ -31,25 +31,22 @@ struct MainTabOfflineBadgeTests: MainTabTestSupport {
         await store.receive(\.offlineManage.usagesLoaded)
     }
 
-    @Test("A run that kept files while another section was open puts a dot on Offline")
-    func aFinishedRunElsewhereShowsTheDot() async {
-        let store = makeStore(downloadingState(on: .browse, filesDone: 2))
+    @Test(
+        "Only a run that kept files while another section was open puts a dot on Offline",
+        arguments: [
+            (MainTabFeature.Tab.browse, 2, true),
+            (.downloads, 2, false),
+            (.browse, 0, false),
+        ]
+    )
+    func aFinishedRunShowsTheDotOnlyWhenNewFilesLandedElsewhere(
+        tab: MainTabFeature.Tab,
+        filesDone: Int,
+        showsDot: Bool
+    ) async {
+        let store = makeStore(downloadingState(on: tab, filesDone: filesDone))
 
-        await finish(store, showsDot: true)
-    }
-
-    @Test("A run finished while Offline is open shows no dot")
-    func aFinishedRunOnOfflineShowsNoDot() async {
-        let store = makeStore(downloadingState(on: .downloads, filesDone: 2))
-
-        await finish(store, showsDot: false)
-    }
-
-    @Test("A run that stored nothing new shows no dot")
-    func aRunWithNothingNewShowsNoDot() async {
-        let store = makeStore(downloadingState(on: .browse, filesDone: 0))
-
-        await finish(store, showsDot: false)
+        await finish(store, showsDot: showsDot)
     }
 
     @Test("Opening Offline clears the dot")

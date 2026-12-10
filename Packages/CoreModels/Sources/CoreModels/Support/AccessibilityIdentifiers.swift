@@ -36,11 +36,11 @@ public enum AccessibilityIdentifiers {
         public static let unlockButton = "lock.unlockButton"
         public static let signOutButton = "lock.signOutButton"
         public static let problem = "lock.problem"
+        public static let changeServerButton = "lock.changeServerButton"
     }
 
     public enum Search {
         public static let field = "search.field"
-        /// The Mac search panel's text field.
         public static let spotlightField = "search.spotlightField"
     }
 
@@ -58,7 +58,6 @@ public enum AccessibilityIdentifiers {
     }
 
     public enum Offline {
-        /// The select mode bar's Remove from Offline button.
         public static let removeSelection = "offline.removeSelection"
     }
 
@@ -85,8 +84,10 @@ public enum AccessibilityIdentifiers {
 
     public enum Browse {
         public static let uploadMenu = "browse.uploadMenu"
+        public static let savedCopyBanner = "browse.savedCopyBanner"
         public static let moreMenu = "browse.moreMenu"
         public static let gridSettingsButton = "browse.gridSettingsButton"
+        public static let viewModeSwitch = "browse.viewModeSwitch"
         public static let trashButton = "browse.trashButton"
         public static let peekCard = "browse.peekCard"
         /// Every type chip over a folder or search results, so row lookups can skip a chip named like a folder.
@@ -96,6 +97,7 @@ public enum AccessibilityIdentifiers {
     public enum Settings {
         /// The active account row, which expands to reveal Change Password / Sign Out.
         public static let activeAccount = "settings.activeAccount"
+        public static let categoryList = "settings.categoryList"
         public static let languagePicker = "settings.languagePicker"
         public static let twoFactorRow = "settings.twoFactorRow"
         public static let requireSignInRow = "settings.requireSignInRow"

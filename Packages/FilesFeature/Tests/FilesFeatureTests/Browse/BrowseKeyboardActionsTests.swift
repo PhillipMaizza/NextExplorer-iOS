@@ -14,7 +14,7 @@ import TestUtils
 struct BrowseKeyboardActionsTests {
     private let first = BrowseFixtures.file(TestFile.aText, in: TestFolder.docs)
     private let second = BrowseFixtures.file(TestFile.bText, in: TestFolder.docs)
-    private let third = BrowseFixtures.file("c.txt", in: TestFolder.docs)
+    private let third = BrowseFixtures.file(TestFile.cText, in: TestFolder.docs)
 
     private func access(canWrite: Bool = true, canDelete: Bool = true) -> FileAccess {
         FileAccess(
@@ -45,15 +45,6 @@ struct BrowseKeyboardActionsTests {
 
     // MARK: Selection
 
-    @Test("The table selection is tracked without entering select mode")
-    func tableSelectionChangedTracksTheSelectionWithoutEnteringSelectMode() async {
-        let store = makeStore(items: [first], selected: [])
-
-        await store.send(.tableSelectionChanged([first.id])) {
-            $0.selectedItemIDs = [first.id]
-        }
-    }
-
     // MARK: Clipboard
 
     @Test("Copy stages every selected item in listing order")
@@ -76,11 +67,13 @@ struct BrowseKeyboardActionsTests {
         }
     }
 
-    @Test("Cut is ignored without the right to delete")
-    func cutSelectionIsIgnoredWithoutDeletePermission() async {
+    @Test("Cut and Delete are ignored without the right to delete", arguments: [
+        BrowseFeature.Action.cutSelectionTapped, .deleteSelectionTapped,
+    ])
+    func cutAndDeleteAreIgnoredWithoutDeletePermission(action: BrowseFeature.Action) async {
         let store = makeStore(items: [first], selected: [first], access: access(canDelete: false))
 
-        await store.send(.cutSelectionTapped)
+        await store.send(action)
     }
 
     // MARK: Delete and rename
@@ -115,13 +108,6 @@ struct BrowseKeyboardActionsTests {
         await store.receive(\.deleteImpactResponse.success) {
             $0.deleteImpactCheck = .loaded(DeleteImpact(shareCount: 0))
         }
-    }
-
-    @Test("Delete is ignored without the right to delete")
-    func deleteSelectionIsIgnoredWithoutDeletePermission() async {
-        let store = makeStore(items: [first], selected: [first], access: access(canDelete: false))
-
-        await store.send(.deleteSelectionTapped)
     }
 
     @Test("Rename needs exactly one selected item and the right to write")

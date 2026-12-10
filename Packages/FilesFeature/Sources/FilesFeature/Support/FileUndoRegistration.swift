@@ -43,18 +43,7 @@
                     Task { @MainActor in register() }
                 }
             }
-            undoManager.setActionName(Self.actionName(entry))
-        }
-
-        /// The name the system shows after "Undo"; created items cover copies and new folders
-        /// alike, so they read as a plain Undo.
-        private static func actionName(_ entry: FileUndoEntry) -> String {
-            switch entry.kind {
-            case .moved: L10n.Browse.actionMove
-            case .renamed: L10n.Browse.actionRename
-            case .trashed: L10n.Trash.moveToTrash
-            case .created, .madeNew: ""
-            }
+            undoManager.setActionName(entry.kind.actionName)
         }
     }
 

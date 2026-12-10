@@ -40,8 +40,14 @@
 
     #Preview("Document") {
         QuickLookCover(
-            item: FileItem(name: "budget.xlsx", path: "", dateModified: .distantPast, size: 24_576, kind: "xlsx"),
-            serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+            item: FileItem(
+                name: SampleName.budgetXLSX,
+                path: "",
+                dateModified: .distantPast,
+                size: 24_576,
+                kind: "xlsx"
+            ),
+            serverURL: SampleServer.url,
             onDismiss: {}
         )
     }

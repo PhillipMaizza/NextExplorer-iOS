@@ -1,4 +1,5 @@
 import ClientCertificateFeature
+import CoreModels
 import DesignSystem
 import Localization
 import NetworkClient
@@ -15,7 +16,7 @@ struct LoginCertificateStatus: View {
             VStack(alignment: .leading, spacing: .space8) {
                 HStack(spacing: .space12) {
                     IconKit.accessRules
-                        .foregroundStyle(Color.accentText)
+                        .foregroundStyle(Color.accent)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: .space2) {
                         Text(L10n.Login.clientCertificateAdded)
@@ -28,12 +29,12 @@ struct LoginCertificateStatus: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityElement(children: .combine)
                     Button(L10n.Login.changeClientCertificate, action: onChange)
-                        .buttonStyle(.macDS(.secondary, size: .small))
+                        .buttonStyle(.regularDS(.secondary, size: .small))
                 }
                 .padding(.space12)
                 .background(
                     RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                        .fill(Color.macRow)
+                        .fill(Color.regularRow)
                 )
                 ClientCertificateExpiryWarning(summary: summary)
             }
@@ -47,7 +48,7 @@ struct LoginCertificateStatus: View {
             VStack(alignment: .leading, spacing: .space8) {
                 HStack(spacing: .space8) {
                     IconKit.accessRules
-                        .foregroundStyle(Color.accentText)
+                        .foregroundStyle(Color.accent)
                         .accessibilityHidden(true)
                     Text(L10n.Login.usingClientCertificate(summary.subject))
                         .type(.body3(.regular), style: .primaryOnSurface)
@@ -60,7 +61,7 @@ struct LoginCertificateStatus: View {
                 .padding(.space12)
                 .background(
                     RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                        .fill(Color.macRow)
+                        .fill(Color.regularRow)
                 )
                 ClientCertificateExpiryWarning(summary: summary)
             }
@@ -70,13 +71,13 @@ struct LoginCertificateStatus: View {
 }
 
 #Preview("In use") {
-    LoginCertificateStatus(summary: .init(subject: "Example iPhone"), onChange: {})
+    LoginCertificateStatus(summary: .init(subject: SampleName.exampleIPhone), onChange: {})
         .padding(.space24)
 }
 
 #Preview("Expiring soon") {
     LoginCertificateStatus(
-        summary: .init(subject: "Example iPhone", expiresAt: Date().addingTimeInterval(4 * 24 * 60 * 60)),
+        summary: .init(subject: SampleName.exampleIPhone, expiresAt: Date().addingTimeInterval(4 * TimeInterval.day)),
         onChange: {}
     )
     .padding(.space24)

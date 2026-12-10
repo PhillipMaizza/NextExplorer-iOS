@@ -1,6 +1,5 @@
 import Foundation
 
-/// Wire types for the Favorites endpoints. See `FilesService+Favorites.swift`.
 extension FilesService {
     struct FavoritePathBody: Encodable {
         let path: String

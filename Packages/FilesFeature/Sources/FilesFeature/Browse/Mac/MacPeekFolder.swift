@@ -82,13 +82,13 @@
     }
 
     private enum PreviewFixture {
-        static let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+        static let serverURL = SampleServer.cloudURL
         static let folder = FileItem(
             name: "Contracts",
-            path: "Documents",
+            path: SampleName.documents,
             dateModified: .distantPast,
             size: 0,
-            kind: "directory"
+            kind: FileItem.directoryKind
         )
     }
 
@@ -100,6 +100,6 @@
             showsHiddenFiles: false
         )
         .frame(width: MacPeekMetrics.previewWidth, height: MacPeekMetrics.previewHeight)
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 #endif

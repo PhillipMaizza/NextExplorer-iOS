@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import Localization
 import SwiftUI
 
 /// Which branch of `BrowseOverlayContent` is currently showing: a plain discriminant so the
@@ -38,6 +39,9 @@ struct BrowseOverlayContent<Skeleton: View, EmptyFolder: View>: View {
     let store: StoreOf<BrowseFeature>
     @ViewBuilder let skeleton: () -> Skeleton
     @ViewBuilder let emptyFolder: () -> EmptyFolder
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
 
     var body: some View {
         switch BrowseOverlayState(store: store) {
@@ -59,10 +63,8 @@ struct BrowseOverlayContent<Skeleton: View, EmptyFolder: View>: View {
                 .transition(.opacity)
         case .searchFailed:
             if let message = store.searchFailureMessage {
-                EmptyStateView(icon: IconKit.warning, message: message) {
-                    store.send(.searchRetryTapped)
-                }
-                .transition(.opacity)
+                searchFailed(message)
+                    .transition(.opacity)
             }
         case .noResults:
             BrowseNoResultsState(store: store)
@@ -73,11 +75,43 @@ struct BrowseOverlayContent<Skeleton: View, EmptyFolder: View>: View {
     }
 
     @ViewBuilder
+    private func searchFailed(_ message: String) -> some View {
+        #if os(iOS)
+            if !isRegularLayout {
+                EmptyStateView(icon: IconKit.warning, message: message) {
+                    store.send(.searchRetryTapped)
+                }
+            } else {
+                searchFailedGuide(message)
+            }
+        #else
+            searchFailedGuide(message)
+        #endif
+    }
+
+    private func searchFailedGuide(_ message: String) -> some View {
+        SearchGuide(
+            icon: IconKit.warning,
+            tone: .negative,
+            title: L10n.EmptyGuide.searchFailedTitle,
+            tip: message
+        ) {
+            SearchGuideButton(title: L10n.Common.retry) {
+                store.send(.searchRetryTapped)
+            }
+            SearchGuideButton(title: L10n.EmptyGuide.clearSearch, isPrimary: false) {
+                store.send(.searchQueryChanged(""))
+            }
+        }
+    }
+
+    @ViewBuilder
     private var errorState: some View {
         if let errorMessage = store.phase.errorMessage {
-            EmptyStateView(
-                icon: IconKit.warning,
-                message: errorMessage
+            ListingFailedGuide(
+                message: errorMessage,
+                reason: store.phase.failure ?? .other,
+                failureGuide: store.failureGuide
             ) {
                 store.send(.refreshButtonTapped)
             }

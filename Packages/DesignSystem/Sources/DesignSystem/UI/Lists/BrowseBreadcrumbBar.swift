@@ -1,17 +1,11 @@
+import CoreModels
 import Foundation
 import Localization
 import SwiftUI
 
 private enum Constants {
-    static let segmentSpacing: CGFloat = .space4
-    static let chevronSize: CGFloat = .iconXSmall
     static let fullOpacity: Double = 1.0
-    static let barHeight: CGFloat = .size40
-    /// Room inside the capsule on both ends, so the current folder never sits against its edge.
-    static let innerHorizontalPadding: CGFloat = .space24
-    static let outerHorizontalMargin: CGFloat = .space16
-    static let bottomMargin: CGFloat = .space8
-    static let contentGap: CGFloat = .space16
+    // Room inside the capsule on both ends, so the current folder never sits against its edge.
 }
 
 /// `BrowseBreadcrumbBar`'s total rendered height (the capsule plus its bottom margin), shared with
@@ -21,9 +15,9 @@ private enum Constants {
 /// behind the bar, so `BrowseContentView` reserves this same height directly on its own
 /// scrollable content instead of trusting that propagation.
 public enum BrowseBreadcrumbBarMetrics {
-    public static let height: CGFloat = Constants.barHeight + Constants.bottomMargin
+    public static let height: CGFloat = .size40 + .space8
     /// What a list reserves under its last row for the bar: its height plus a gap above it.
-    public static let contentClearance: CGFloat = height + Constants.contentGap
+    public static let contentClearance: CGFloat = height + .space16
 }
 
 /// Mirrors the web client's own path breadcrumb ("Location"): tapping any earlier segment
@@ -42,11 +36,23 @@ public enum BrowseBreadcrumbBarMetrics {
 /// tab's own list screen ("Favorites", `path` ""), so there's always a crumb that leaves the
 /// favorited folder entirely instead of the leftmost tap just reopening that same folder.
 public struct BrowseBreadcrumbBar: View {
+    public struct Crumb {
+        public let title: String
+        public let path: String
+        public let icon: Image?
+
+        public init(title: String, path: String = "", icon: Image?) {
+            self.title = title
+            self.path = path
+            self.icon = icon
+        }
+    }
+
     let directoryPath: String
     var rootTitle: String = L10n.Browse.locations
     var rootPath: String = ""
     var rootIcon: Image? = IconKit.drive
-    var containerCrumb: (title: String, path: String, icon: Image?)?
+    var containerCrumb: Crumb?
     let onSegmentTapped: (_ path: String, _ title: String) -> Void
     /// The segments' natural width: the capsule shrinks to it when the path is short.
     @State private var contentWidth: CGFloat?
@@ -60,7 +66,7 @@ public struct BrowseBreadcrumbBar: View {
         rootTitle: String = L10n.Browse.locations,
         rootPath: String = "",
         rootIcon: Image? = IconKit.drive,
-        containerCrumb: (title: String, path: String, icon: Image?)? = nil,
+        containerCrumb: Crumb? = nil,
         onSegmentTapped: @escaping (_ path: String, _ title: String) -> Void
     ) {
         self.directoryPath = directoryPath
@@ -127,7 +133,7 @@ public struct BrowseBreadcrumbBar: View {
     private var bar: some View {
         ScrollViewReader { proxy in
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: Constants.segmentSpacing) {
+                HStack(spacing: .space4) {
                     if let containerCrumb {
                         segment(title: containerCrumb.title, path: containerCrumb.path, icon: containerCrumb.icon)
                         chevron
@@ -136,7 +142,7 @@ public struct BrowseBreadcrumbBar: View {
                     // Keyed by each level's path, so a level pushed or popped slides in or out
                     // on its own while the ones before it stay put.
                     ForEach(pathSegments.indices.map { cumulativePath(through: $0) }, id: \.self) { path in
-                        HStack(spacing: Constants.segmentSpacing) {
+                        HStack(spacing: .space4) {
                             chevron
                             segment(title: levelTitle(for: path), path: path, icon: nil)
                         }
@@ -146,8 +152,8 @@ public struct BrowseBreadcrumbBar: View {
                     // segments at all.
                     Color.clear.frame(width: 0, height: 1).id(Self.trailingAnchorID)
                 }
-                .padding(.horizontal, Constants.innerHorizontalPadding)
-                .frame(height: Constants.barHeight)
+                .padding(.horizontal, .space24)
+                .frame(height: .size40)
                 .animation(levelAnimation, value: directoryPath)
                 .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width in
                     // The capsule grows and shrinks with the levels; only its first size lands at once.
@@ -160,15 +166,15 @@ public struct BrowseBreadcrumbBar: View {
             }
             .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
             .frame(maxWidth: contentWidth ?? .infinity)
-            .frame(height: Constants.barHeight)
+            .frame(height: .size40)
             // A rotation or the sidebar showing narrows the bar: bring the current folder back.
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { _ in
                 proxy.scrollTo(Self.trailingAnchorID, anchor: .trailing)
             }
             .clipShape(Capsule())
             .dsGlass(in: Capsule())
-            .padding(.horizontal, Constants.outerHorizontalMargin)
-            .padding(.bottom, Constants.bottomMargin)
+            .padding(.horizontal, .space16)
+            .padding(.bottom, .space8)
             .frame(maxWidth: .infinity)
             // The path is always visible at the trailing edge: deep breadcrumbs otherwise
             // stay scrolled to "Home" after navigating into a new folder, hiding exactly the
@@ -187,7 +193,7 @@ public struct BrowseBreadcrumbBar: View {
             .resizable()
             .scaledToFit()
             .foregroundStyle(Color.secondaryDS)
-            .frame(width: Constants.chevronSize, height: Constants.chevronSize)
+            .frame(width: .iconXSmall, height: .iconXSmall)
     }
 
     private func segment(title: String, path: String, icon: Image?) -> some View {
@@ -200,13 +206,13 @@ public struct BrowseBreadcrumbBar: View {
             guard !isCurrent else { return }
             onSegmentTapped(path, title)
         } label: {
-            HStack(spacing: Constants.segmentSpacing) {
+            HStack(spacing: .space4) {
                 if let icon {
                     icon
                         .resizable()
                         .scaledToFit()
                         .foregroundStyle(Color.accent)
-                        .frame(width: Constants.chevronSize, height: Constants.chevronSize)
+                        .frame(width: .iconXSmall, height: .iconXSmall)
                 }
                 Text(title)
                     .type(.body3(trait), style: style)
@@ -229,7 +235,7 @@ public struct BrowseBreadcrumbBar: View {
 }
 
 #Preview("One level deep") {
-    BrowseBreadcrumbBar(directoryPath: "Photos") { _, _ in }
+    BrowseBreadcrumbBar(directoryPath: SampleName.photos) { _, _ in }
 }
 
 #Preview("Deeply nested") {
@@ -239,10 +245,10 @@ public struct BrowseBreadcrumbBar: View {
 #Preview("Favorites: container crumb") {
     BrowseBreadcrumbBar(
         directoryPath: "Media/Photos/Vacation/2024",
-        rootTitle: "Photos",
+        rootTitle: SampleName.photos,
         rootPath: "Media/Photos",
         rootIcon: IconKit.folderFill,
-        containerCrumb: ("Favorites", "", IconKit.starFill)
+        containerCrumb: .init(title: "Favorites", icon: IconKit.starFill)
     ) { _, _ in }
 }
 
@@ -264,18 +270,18 @@ public enum PersonalSpace {
         isFirstSegment && segment == rootPath ? L10n.Browse.myFiles : segment
     }
 
-    public static func folderTitle(_ path: String) -> String {
-        names(path).last ?? L10n.Browse.navigationTitle
+    public static func folderTitle(_ path: String, shareNames: [String: String] = [:]) -> String {
+        names(path, shareNames: shareNames).last ?? L10n.Browse.navigationTitle
     }
 
-    public static func trail(_ path: String) -> String {
-        PathTrail.text(names(path).joined(separator: "/"))
+    public static func trail(_ path: String, shareNames: [String: String] = [:]) -> String {
+        PathTrail.text(names(path, shareNames: shareNames).joined(separator: "/"))
     }
 
-    private static func names(_ path: String) -> [String] {
+    private static func names(_ path: String, shareNames: [String: String]) -> [String] {
         let segments = path.split(separator: "/").map(String.init)
-        if segments.count >= 2, segments[0] == receivedSharesRootPath {
-            return [L10n.Shared.sharedWithMe] + segments.dropFirst(2)
+        if let root = receivedShareRoot(of: path) {
+            return [L10n.Shared.sharedWithMe] + [shareNames[root]].compactMap(\.self) + segments.dropFirst(2)
         }
         return segments.enumerated().map { index, segment in
             displayName(forSegment: segment, isFirstSegment: index == 0)

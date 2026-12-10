@@ -87,8 +87,8 @@ struct BrowseLoadingTests {
 
     @Test("The refresh button reloads even when items are already loaded")
     func refreshButtonTappedReloadsEvenWhenItemsAreAlreadyLoaded() async {
-        let refreshed = BrowseFixtures.file("New.txt")
-        var state = BrowseFixtures.state(items: [BrowseFixtures.file("Old.txt")])
+        let refreshed = BrowseFixtures.file(TestFile.capitalNewText)
+        var state = BrowseFixtures.state(items: [BrowseFixtures.file(TestFile.capitalOldText)])
         state.phase = .loaded
         let favorites = AsyncGate()
         let store = BrowseFixtures.store(state) {
@@ -242,12 +242,12 @@ struct BrowseLoadingTests {
         let store = BrowseFixtures.store()
 
         await store.send(.personalSpaceTapped)
-        await store.receive(.delegate(.openPath(path: "personal", title: L10n.Browse.myFiles)))
+        await store.receive(.delegate(.openPath(path: TestPath.personalSpace, title: L10n.Browse.myFiles)))
     }
 
     @Test(
         "A share opened by its path is titled by its name at the root only",
-        arguments: [("share/tok", "04 Documents"), ("share/tok/sub", "sub")]
+        arguments: [(TestPath.shareToken, "04 Documents"), ("share/tok/sub", "sub")]
     )
     func shareRootTakesTheShareName(path: String, title: String) async {
         let shareInfo = BrowseResult.ShareInfo(label: nil, sourceFolderName: "04 Documents")

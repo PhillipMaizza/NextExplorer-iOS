@@ -18,49 +18,115 @@ struct MacLockView<Actions: View>: View {
     @ViewBuilder let actions: () -> Actions
 
     #if os(iOS)
-        @State private var isWide = true
+        @State private var width = LoginWidth.roomForSidebar
     #endif
 
     var body: some View {
-        MacLoginShell {
+        MacLoginShell(cardKeyboard: .staysPut) {
             sidebar
         } content: {
-            ScrollView {
-                VStack(alignment: .leading, spacing: .space24) {
-                    hostChip
-                    VStack(alignment: .leading, spacing: .space8) {
-                        Text(L10n.Lock.title)
-                            .type(.headline1)
-                            .accessibilityAddTraits(.isHeader)
-                        Text(L10n.Lock.subtitle)
-                            .type(.body2(.regular), style: .secondary)
-                    }
-                    LockAccountCard(account: store.account)
-                    if let problem = store.problem {
-                        MacNote(LockView.message(for: problem, account: store.account), kind: .error)
-                            .accessibilityIdentifier(AccessibilityIdentifiers.Lock.problem)
-                    }
-                    actions()
-                }
-                .padding(.vertical, .space40)
-                .containerRelativeFrame(.vertical, alignment: .center)
+            if !store.shouldUnlockWithSSO {
+                inlineSignIn
+            } else {
+                lockedSummary
             }
-            .scrollBounceBehavior(.basedOnSize)
-            .scrollIndicators(.hidden)
-            .macLoginColumn()
+        }
+        .task(id: store.account.id) {
+            guard !store.shouldUnlockWithSSO, store.signIn == nil else { return }
+            store.send(.inlineSignInStarted)
+        }
+        .onChange(of: store.signIn == nil) { _, isClosed in
+            if isClosed {
+                store.send(.signInSheetDismissed)
+            }
+        }
+        .coordinateSpace(.named(LoginCoordinateSpace.root))
+        .overlayPreferenceValue(LoginFloodSeedKey.self) { seed in
+            if let seed {
+                LoginFloodCircle(seed: seed)
+            }
         }
         #if os(iOS)
-        .onGeometryChange(for: Bool.self, of: { $0.size.width > $0.size.height }) { isWide = $0 }
+        .tracksLoginWidth($width)
         #endif
+    }
+
+    private var inlineSignIn: some View {
+        GeometryReader { proxy in
+            ScrollView {
+                inlineSignInColumn
+                    .frame(minHeight: proxy.size.height)
+            }
+            .scrollIndicators(.hidden)
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollDismissesKeyboard(.interactively)
+        }
+        .macLoginColumn()
+    }
+
+    private var inlineSignInColumn: some View {
+        VStack(spacing: .space16) {
+            Spacer(minLength: .zero)
+            if let signIn = store.scope(state: \.signIn, action: \.signIn.presented) {
+                LoginFormView(
+                    store: signIn,
+                    shouldAutoFocus: true,
+                    locked: locked
+                )
+            } else {
+                LockSignInHeader(locked: locked)
+                    .padding(.top, .space32)
+            }
+            Spacer(minLength: .zero)
+            if let problem = store.problem {
+                DSNote(problem.message(account: store.account), kind: .error)
+                    .accessibilityIdentifier(AccessibilityIdentifiers.Lock.problem)
+            }
+            DSButton(L10n.Settings.signOutButton, style: .ghost) {
+                store.send(.signOutButtonTapped)
+            }
+            .accessibilityIdentifier(AccessibilityIdentifiers.Lock.signOutButton)
+            .disabled(store.isBusy)
+            .padding(.bottom, .space24)
+        }
+    }
+
+    private var locked: LockedSignIn {
+        LockedSignIn(account: store.account) { store.send(.changeServerTapped) }
+    }
+
+    private var lockedSummary: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: .space24) {
+                hostChip
+                VStack(alignment: .leading, spacing: .space8) {
+                    Text(L10n.Lock.title)
+                        .type(.headline1)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(L10n.Lock.subtitle)
+                        .type(.body1(.regular), style: .secondary)
+                }
+                LockAccountCard(account: store.account)
+                if let problem = store.problem {
+                    DSNote(problem.message(account: store.account), kind: .error)
+                        .accessibilityIdentifier(AccessibilityIdentifiers.Lock.problem)
+                }
+                actions()
+            }
+            .padding(.vertical, .space40)
+            .containerRelativeFrame(.vertical, alignment: .center)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollIndicators(.hidden)
+        .macLoginColumn()
     }
 
     @ViewBuilder
     private var sidebar: some View {
         #if os(iOS)
-            if isWide {
-                sidebarFrame
-            } else {
-                LockRail(store: store)
+            switch width {
+            case .roomForSidebar: sidebarFrame
+            case .narrow: LockRail(store: store)
             }
         #else
             sidebarFrame
@@ -84,23 +150,34 @@ struct MacLockView<Actions: View>: View {
 
     @ViewBuilder
     private var accountList: some View {
-        let accounts = store.switchableAccounts
-        if !accounts.isEmpty {
-            VStack(alignment: .leading, spacing: .space4) {
-                Text(L10n.Settings.sectionAccounts)
-                    .type(.caption(.semibold))
-                    .foregroundStyle(Color.macChromeSecondary)
-                    .padding(.horizontal, .space12)
-                    .padding(.bottom, .space4)
-                    .accessibilityAddTraits(.isHeader)
-                ForEach(accounts) { account in
-                    MacLockAccountRow(account: account, isCurrent: account.id == store.account.id) {
-                        store.send(.accountTapped(account.id))
-                    }
+        let accounts = store.listedAccounts
+        VStack(alignment: .leading, spacing: .space4) {
+            Text(L10n.Settings.sectionAccounts)
+                .type(.caption(.semibold))
+                .foregroundStyle(Color.regularChromeSecondary)
+                .padding(.horizontal, .space12)
+                .padding(.bottom, .space4)
+                .accessibilityAddTraits(.isHeader)
+            ForEach(accounts) { account in
+                MacLockAccountRow(
+                    account: account,
+                    isCurrent: account.id == store.account.id,
+                    isHovered: store.hovered == .account(account.id),
+                    onHover: { store.send(.hoverChanged($0 ? .account(account.id) : nil)) }
+                ) {
+                    store.send(.accountTapped(account.id))
                 }
             }
-            .disabled(store.isBusy)
+            AddAccountChooser(servers: accounts.servers, arrowEdge: .leading) {
+                store.send(.addAccountTapped(on: $0))
+            } label: {
+                MacLockAddAccountLabel(isHovered: store.hovered == .addAccount) {
+                    store.send(.hoverChanged($0 ? .addAccount : nil))
+                }
+            }
+            .buttonStyle(.plain)
         }
+        .disabled(store.isBusy)
     }
 
     private var hostChip: some View {
@@ -117,15 +194,16 @@ struct MacLockView<Actions: View>: View {
         }
         .padding(.horizontal, .space12)
         .lockMinHeight(.size32)
-        .background(Capsule().fill(Color.macRow))
+        .background(Capsule().fill(Color.regularRow))
     }
 }
 
 private struct MacLockAccountRow: View {
     let account: AccountSummary
     let isCurrent: Bool
+    let isHovered: Bool
+    let onHover: (Bool) -> Void
     let action: () -> Void
-    @State private var isHovered = false
 
     var body: some View {
         Button(action: action) {
@@ -135,11 +213,11 @@ private struct MacLockAccountRow: View {
                 VStack(alignment: .leading, spacing: .zero) {
                     Text(account.displayName)
                         .type(.body2(isCurrent ? .semibold : .regular))
-                        .foregroundStyle(Color.macChromeText)
+                        .foregroundStyle(Color.regularChromeText)
                         .lineLimit(1)
                     Text(account.serverHost)
                         .type(.caption(.regular))
-                        .foregroundStyle(Color.macChromeSecondary)
+                        .foregroundStyle(Color.regularChromeSecondary)
                         .lineLimit(1)
                         .truncationMode(.middle)
                 }
@@ -150,7 +228,7 @@ private struct MacLockAccountRow: View {
                         .scaledToFit()
                         .bold()
                         .frame(width: Constants.chipIconSize, height: Constants.chipIconSize)
-                        .foregroundStyle(Color.accentText)
+                        .foregroundStyle(Color.accent)
                         .frame(width: Constants.lockBadgeSize, height: Constants.lockBadgeSize)
                         .background(Circle().fill(Color.accent.opacity(Constants.lockBadgeFillOpacity)))
                         .accessibilityLabel(L10n.Lock.status)
@@ -161,25 +239,59 @@ private struct MacLockAccountRow: View {
             .background {
                 if isCurrent {
                     RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                        .fill(Color.macSelection)
+                        .fill(Color.regularSelection)
                         .elevation(.level1)
                 } else if isHovered {
                     RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                        .fill(Color.macChromeHover)
+                        .fill(Color.regularChromeHover)
                 }
             }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .onHover { isHovered = $0 }
+        .onHover(perform: onHover)
         .accessibilityAddTraits(isCurrent ? .isSelected : [])
+    }
+}
+
+private struct MacLockAddAccountLabel: View {
+    let isHovered: Bool
+    let onHover: (Bool) -> Void
+
+    var body: some View {
+        HStack(spacing: .space12) {
+            IconKit.plus
+                .iconFrame(.iconXSmall)
+                .foregroundStyle(Color.regularChromeSecondary)
+                .frame(width: Constants.accountAvatarSize, height: Constants.accountAvatarSize)
+                .background(Circle().strokeBorder(Color.regularChromeSecondary, style: .addAccountRing))
+                .accessibilityHidden(true)
+            Text(L10n.Settings.addAccount)
+                .type(.body2(.regular))
+                .foregroundStyle(Color.regularChromeText)
+            Spacer(minLength: .zero)
+            IconKit.chevronRight
+                .iconFrame(.iconXSmall)
+                .foregroundStyle(Color.regularChromeSecondary)
+                .accessibilityHidden(true)
+        }
+        .padding(.horizontal, .space12)
+        .lockMinHeight(Constants.accountRowHeight)
+        .background {
+            if isHovered {
+                RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
+                    .fill(Color.regularChromeHover)
+            }
+        }
+        .contentShape(Rectangle())
+        .onHover(perform: onHover)
     }
 }
 
 private extension View {
     func lockMinHeight(_ points: CGFloat) -> some View {
         #if os(macOS)
-            macMinHeight(points: points)
+            regularMinHeight(points: points)
         #else
             frame(minHeight: points)
         #endif

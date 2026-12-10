@@ -63,9 +63,9 @@
                 footer
             }
             .frame(width: Constants.panelWidth)
-            .background(Color.macCard, in: panelShape)
+            .background(Color.regularCard, in: panelShape)
             .clipShape(panelShape)
-            .overlay(panelShape.strokeBorder(Color.macLine))
+            .overlay(panelShape.strokeBorder(Color.regularLine))
             .shadow(
                 color: .black.opacity(Constants.shadowOpacity),
                 radius: Constants.shadowRadius,
@@ -78,10 +78,10 @@
         private var searchField: some View {
             HStack(spacing: .space12) {
                 if store.phase == .loading {
-                    ProgressView().controlSize(.small)
+                    DSSpinner()
                         .frame(width: .iconMedium, height: .iconMedium)
                 } else {
-                    IconKit.macToolbarSearch
+                    IconKit.regularToolbarSearch
                         .resizable()
                         .scaledToFit()
                         .foregroundStyle(Color.secondaryDS)
@@ -107,7 +107,7 @@
                     }
             }
             .padding(.horizontal, .space24)
-            .macMinHeight(points: Constants.fieldHeight)
+            .regularMinHeight(points: Constants.fieldHeight)
             // Focus lands once the field is in the window; setting it during the first layout is dropped.
             .task {
                 await Task.yield()
@@ -127,19 +127,18 @@
             switch store.phase {
             case .idle: return nil
             case .loading: return store.results.isEmpty ? L10n.Common.loading : nil
-            case let .failed(message): return message
+            case let .failed(message, _): return message
             case .loaded:
-                switch store.shortfall {
-                case .stoppedEarly: return L10n.Browse.searchStoppedEarly
-                case let .firstOnly(count): return L10n.Browse.searchFirstOnly(count)
-                case nil: return store.results.isEmpty ? L10n.Browse.searchNoMatchesInFolder(store.query) : nil
+                if let shortfall = store.shortfall {
+                    return shortfall.message
                 }
+                return store.results.isEmpty ? L10n.Browse.searchNoMatchesInFolder(store.query) : nil
             }
         }
 
         private var separator: some View {
             Rectangle()
-                .fill(Color.macLine)
+                .fill(Color.regularLine)
                 .frame(height: .borderWidthHairline)
         }
 
@@ -159,7 +158,7 @@
 
         private func footerHint(_ key: String, _ title: String) -> some View {
             HStack(spacing: .space4) {
-                MacKeyHint(key)
+                RegularKeyHint(key)
                 Text(title).type(.caption(.regular), style: .secondary)
             }
             .accessibilityElement(children: .combine)
@@ -274,7 +273,7 @@
                         shouldShowThumbnails: shouldShowThumbnails
                     )
                     if isActive {
-                        MacKeyHint(MacShortcutHint.enter)
+                        RegularKeyHint(MacShortcutHint.enter)
                             .accessibilityHidden(true)
                     }
                 }
@@ -282,7 +281,7 @@
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(
                     RoundedRectangle(cornerRadius: Constants.rowRadius, style: .continuous)
-                        .fill(isActive ? Color.macRow : .clear)
+                        .fill(isActive ? Color.regularRow : .clear)
                 )
                 .contentShape(Rectangle())
             }
@@ -294,7 +293,7 @@
 
     @MainActor
     private enum PreviewFixture {
-        static let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+        static let serverURL = SampleServer.cloudURL
 
         static func store(
             query: String,
@@ -305,7 +304,7 @@
             var state = SpotlightFeature.State(serverURL: serverURL, basePath: "")
             state.query = query
             state.phase = phase
-            state.results = IdentifiedArray(results, uniquingIDsWith: { first, _ in first })
+            state.results = IdentifiedArrayOf.firstWins(results)
             state.shortfall = shortfall
             return Store(initialState: state) { SpotlightFeature() }
         }
@@ -313,13 +312,13 @@
         static let hits = [
             SearchResultItem(name: "Budgets", path: "", kind: SearchResultItem.directoryKind, isNameMatch: true),
             SearchResultItem(
-                name: "budget.xlsx",
-                path: "Documents",
+                name: SampleName.budgetXLSX,
+                path: SampleName.documents,
                 kind: SearchResultItem.fileKind,
                 isNameMatch: true
             ),
             SearchResultItem(
-                name: "notes.md", path: "Documents", kind: SearchResultItem.fileKind,
+                name: SampleName.notesMarkdown, path: SampleName.documents, kind: SearchResultItem.fileKind,
                 matchLine: "budget for the trip", matchLineNumber: 12, isContentMatch: true
             ),
         ]

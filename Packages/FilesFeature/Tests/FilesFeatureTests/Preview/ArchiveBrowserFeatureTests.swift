@@ -16,26 +16,31 @@ struct ArchiveBrowserFeatureTests {
         path: TestFolder.files,
         dateModified: MockDate.date,
         size: 0,
-        kind: "zip"
+        kind: TestKind.archive
     )
     private let photos = ArchiveListingEntry(
-        path: TestFolder.photos,
-        name: TestFolder.photos,
+        path: SampleName.photos,
+        name: SampleName.photos,
         isDirectory: true,
         size: nil
     )
-    private let notes = ArchiveListingEntry(path: TestFile.notes, name: TestFile.notes, isDirectory: false, size: 71)
+    private let notes = ArchiveListingEntry(
+        path: SampleName.notesText,
+        name: SampleName.notesText,
+        isDirectory: false,
+        size: 71
+    )
     private let photo = ArchiveListingEntry(path: TestFile.photo, name: TestFile.photo, isDirectory: false, size: 10264)
     private let locked = ArchiveListingEntry(
-        path: TestFile.report,
-        name: TestFile.report,
+        path: SampleName.reportPDF,
+        name: SampleName.reportPDF,
         isDirectory: false,
         size: 640,
         isEncrypted: true
     )
     private var inPhotos: ArchiveListingEntry {
         ArchiveListingEntry(
-            path: "\(TestFolder.photos)/\(TestFile.aPhoto)",
+            path: "\(SampleName.photos)/\(TestFile.aPhoto)",
             name: TestFile.aPhoto,
             isDirectory: false,
             size: 2048
@@ -103,16 +108,16 @@ struct ArchiveBrowserFeatureTests {
         let store = store()
         await openRoot(store)
 
-        await store.send(.folderOpened(TestFolder.photos)) {
-            $0.path = [TestFolder.photos]
+        await store.send(.folderOpened(SampleName.photos)) {
+            $0.path = [SampleName.photos]
             $0.phase = .loading
         }
         await store.receive(\.levelResponse) {
-            $0.levels[TestFolder.photos] = [inPhotos]
+            $0.levels[SampleName.photos] = [inPhotos]
             $0.phase = .loaded
         }
         await store.send(.crumbTapped(0)) { $0.path = [] }
-        await store.send(.folderOpened(TestFolder.photos)) { $0.path = [TestFolder.photos] }
+        await store.send(.folderOpened(SampleName.photos)) { $0.path = [SampleName.photos] }
     }
 
     @Test("Going back before a folder answers drops the late answer for that folder")
@@ -127,8 +132,8 @@ struct ArchiveBrowserFeatureTests {
         }
         await openRoot(store)
 
-        await store.send(.folderOpened(TestFolder.photos)) {
-            $0.path = [TestFolder.photos]
+        await store.send(.folderOpened(SampleName.photos)) {
+            $0.path = [SampleName.photos]
             $0.phase = .loading
         }
         await store.send(.backTapped) {
@@ -143,7 +148,7 @@ struct ArchiveBrowserFeatureTests {
         await openRoot(store)
 
         await store.send(.fileOpened(locked)) {
-            $0.entry = .init(path: TestFile.report, phase: .failed(L10n.Archive.entryEncrypted))
+            $0.entry = .init(path: SampleName.reportPDF, phase: .failed(L10n.Archive.entryEncrypted))
         }
         #expect(!store.state.canExtract)
     }
@@ -161,12 +166,12 @@ struct ArchiveBrowserFeatureTests {
         }
         await openRoot(store)
 
-        await store.send(.fileOpened(notes)) { $0.entry = .init(path: TestFile.notes, phase: .loading) }
+        await store.send(.fileOpened(notes)) { $0.entry = .init(path: SampleName.notesText, phase: .loading) }
         await store.receive(\.entryResponse) {
-            $0.entry?.phase = .loaded(scratch.appendingPathComponent(TestFile.notes))
+            $0.entry?.phase = .loaded(scratch.appendingPathComponent(SampleName.notesText))
         }
-        #expect(try String(contentsOf: scratch.appendingPathComponent(TestFile.notes), encoding: .utf8) == TestFile
-            .notes)
+        #expect(try String(contentsOf: scratch.appendingPathComponent(SampleName.notesText), encoding: .utf8) ==
+            SampleName.notesText)
 
         await store.send(.stepped(1))
         await store.receive(\.fileOpened) { $0.entry = .init(path: TestFile.photo, phase: .loading) }
@@ -194,8 +199,8 @@ struct ArchiveBrowserFeatureTests {
     func extractPathsFollowWhereYouAre() {
         var state = ArchiveBrowserFeature.State(archive: archive, serverURL: TestHost.serverURL)
         #expect(state.extractPaths == nil)
-        state.path = [TestFolder.photos]
-        #expect(state.extractPaths == [TestFolder.photos])
+        state.path = [SampleName.photos]
+        #expect(state.extractPaths == [SampleName.photos])
         state.entry = .init(path: inPhotos.path, phase: .loading)
         #expect(state.extractPaths == [inPhotos.path])
     }
@@ -203,8 +208,8 @@ struct ArchiveBrowserFeatureTests {
     @Test("Crumbs name the archive, each folder, and the open file")
     func crumbsNameEveryLevel() {
         var state = ArchiveBrowserFeature.State(archive: archive, serverURL: TestHost.serverURL)
-        state.path = [TestFolder.photos]
+        state.path = [SampleName.photos]
         state.entry = .init(path: inPhotos.path, phase: .loading)
-        #expect(state.crumbs == [FilesFeatureTestValue.bundleName, TestFolder.photos, TestFile.aPhoto])
+        #expect(state.crumbs == [FilesFeatureTestValue.bundleName, SampleName.photos, TestFile.aPhoto])
     }
 }

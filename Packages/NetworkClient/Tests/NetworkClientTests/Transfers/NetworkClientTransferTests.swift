@@ -112,7 +112,7 @@ struct NetworkClientCancellationTests {
 
 private enum Constants {
     static let uploadURLString = "\(TestHost.exampleURLString)/api/upload"
-    static let uploadBody = "payload"
+    static let uploadBody = TestValue.payload
     static let uploadAnswer = "stored"
     static let badRequestBody = "400 Bad Request"
 }

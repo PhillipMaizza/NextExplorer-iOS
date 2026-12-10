@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Shared style/size vocabulary for every button in the design system:
 /// `DSButton` and `DSAnimatedButton` both key off these.
-public enum DSButtonStyle: CaseIterable, Hashable {
+public enum DSButtonStyle: CaseIterable, Hashable, Sendable {
     /// Filled accent background: primary call to action.
     case primary
     /// Filled surface background: secondary action.
@@ -23,12 +23,19 @@ public enum DSButtonStyle: CaseIterable, Hashable {
     /// distinct, high contrast brand element in both light and dark mode, rather than
     /// flipping to whichever color currently contrasts with the background.
     case inverted
+    case destructiveOutline
+    case destructiveText
 
     var backgroundColor: Color {
         switch self {
         case .primary: .accent
-        case .secondary: .backgroundSecondary
-        case .tertiary, .ghost, .outline: .clear
+        case .secondary:
+            #if os(iOS)
+                .clear
+            #else
+                .backgroundSecondary
+            #endif
+        case .tertiary, .ghost, .outline, .destructiveOutline, .destructiveText: .clear
         case .success: .positive
         case .failure: .negative
         case .inverted: Color(white: Constants.invertedFillWhite)
@@ -44,42 +51,61 @@ public enum DSButtonStyle: CaseIterable, Hashable {
         case .secondary, .outline: .primaryDS
         case .ghost: .secondaryDS
         case .tertiary: .accentText
+        case .destructiveOutline, .destructiveText: .negativeText
         }
     }
 
     var borderColor: Color {
-        self == .secondary || self == .outline ? Self.hairline : .clear
+        switch self {
+        case .outline: Self.hairline
+        #if os(iOS)
+            case .secondary: Self.hairline
+        #endif
+        case .destructiveOutline: Color.negative.opacity(Constants.destructiveBorderOpacity)
+        default: .clear
+        }
+    }
+
+    private static var outlined: Set<DSButtonStyle> {
+        #if os(iOS)
+            [.secondary, .outline, .destructiveOutline]
+        #else
+            [.outline, .destructiveOutline]
+        #endif
+    }
+
+    var borderLineWidth: CGFloat {
+        Self.outlined.contains(self) ? .borderWidthHairline : 0
     }
 
     private static var hairline: Color {
         #if os(macOS)
-            .macLine
+            .regularLine
         #else
             .borderPrimary
         #endif
     }
 }
 
-public enum DSButtonSize: CaseIterable, Hashable {
+public enum DSButtonSize: CaseIterable, Hashable, Sendable {
     case large
     case medium
     case small
 
     var height: CGFloat {
         switch self {
-        case .large: .size56
-        case .medium: .size48
-        case .small: .size40
+        case .large: .size48
+        case .medium: .size44
+        case .small: .size36
         }
     }
 }
 
 private enum Constants {
     static let loadingOpacity: Double = 0.7
-    static let disabledOpacity: Double = .opacityDim
+    static let destructiveBorderOpacity: Double = 0.5
     /// Fixed dark charcoal fill for `.inverted`, deliberately not theme adaptive.
     static let invertedFillWhite: Double = 0.15
-    /// Press down feedback: a subtle scale down over this duration.
     static let pressedScale: CGFloat = 0.97
 }
 
@@ -164,23 +190,20 @@ public struct DSButton: View {
             .overlay(
                 chromeShape.stroke(
                     style.borderColor,
-                    lineWidth: style == .secondary || style == .outline ? .borderWidthHairline : 0
+                    lineWidth: style.borderLineWidth
                 )
             )
-            .contentShape(chromeShape)
+            .frame(minHeight: .size44)
+            .contentShape(Rectangle())
         }
         .buttonStyle(DSPressableButtonStyle())
         .allowsHitTesting(isEnabled && !isLoading)
-        .opacity(!isEnabled ? Constants.disabledOpacity : isLoading ? Constants.loadingOpacity : 1)
+        .opacity(!isEnabled ? .opacityDim : isLoading ? Constants.loadingOpacity : 1)
         .animation(DSMotion.quickFade, value: isLoading)
     }
 
     private var chromeShape: AnyShape {
-        #if os(macOS)
-            AnyShape(Capsule())
-        #else
-            AnyShape(RoundedRectangle(cornerRadius: .radiusControl))
-        #endif
+        AnyShape(Capsule())
     }
 }
 
@@ -229,7 +252,7 @@ public struct DSAnimatedButton<Content: View, Phase: Equatable>: View {
             }
             .buttonStyle(DSPressableButtonStyle())
             .allowsHitTesting(isHitEnabled && isEnabled)
-            .opacity(isEnabled ? 1 : Constants.disabledOpacity)
+            .opacity(isEnabled ? 1 : .opacityDim)
             .animation(DSMotion.quickFade, value: isEnabled)
             .modifier(
                 MorphingButtonChrome(
@@ -242,7 +265,7 @@ public struct DSAnimatedButton<Content: View, Phase: Equatable>: View {
             )
             .frame(maxWidth: .infinity)
             .animation(
-                DSMotion.controlMorph,
+                DSMotion.listDiff,
                 value: isCollapsed
             )
         }

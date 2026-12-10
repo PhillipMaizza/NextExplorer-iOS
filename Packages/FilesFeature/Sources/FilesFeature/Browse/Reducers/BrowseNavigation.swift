@@ -161,3 +161,4 @@ extension BrowseHistoryState {
 
 extension BrowseTabFeature.State: BrowseHistoryState {}
 extension FavoritesFeature.State: BrowseHistoryState {}
+extension OfflineTabFeature.State: BrowseHistoryState {}

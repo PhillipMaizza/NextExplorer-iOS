@@ -51,6 +51,12 @@ enum ListCache {
         return (value, payload.fetchedAt)
     }
 
+    static func reader<T: Decodable & Sendable>(
+        _ store: JSONCacheStore, _ namespace: String, serverURL: URL, scope: String, as type: T.Type
+    ) -> @Sendable () -> (value: T, fetchedAt: Date)? {
+        { load(store, namespace, serverURL: serverURL, scope: scope, as: type) }
+    }
+
     static func save(
         _ store: JSONCacheStore,
         _ namespace: String,

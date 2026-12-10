@@ -13,24 +13,22 @@ import TestUtils
 @MainActor
 struct BrowseSearchRefreshTests {
     private enum Constants {
-        static let term = TestSearch.term
-        static let shortTerm = TestSearch.shortTerm
         static let refreshedName = "vacation-3.jpg"
     }
 
-    private let photo = BrowseFixtures.file(TestFile.vacationPhoto, in: TestFolder.photos)
+    private let photo = BrowseFixtures.file(SampleName.vacationJPG, in: SampleName.photos)
     private let deepHit = BrowseFixtures.deepSearchHit
 
     private var photoMatch: SearchResultItem {
-        SearchResultItem(name: TestFile.vacationPhoto, path: TestFolder.photos, kind: SearchResultItem.fileKind)
+        SearchResultItem(name: SampleName.vacationJPG, path: SampleName.photos, kind: SearchResultItem.fileKind)
     }
 
     private func listed(_ items: [FileItem]) -> BrowseResult {
-        BrowseResult(items: items, access: BrowseTestSupport.readOnlyAccess, path: TestFolder.photos)
+        BrowseResult(items: items, access: BrowseTestSupport.readOnlyAccess, path: SampleName.photos)
     }
 
     private func loadedState() -> BrowseFeature.State {
-        var state = BrowseFixtures.state(TestFolder.photos, title: TestFolder.photos)
+        var state = BrowseFixtures.state(SampleName.photos, title: SampleName.photos)
         state.phase = .loaded
         return state
     }
@@ -57,8 +55,8 @@ struct BrowseSearchRefreshTests {
         let queries = LockIsolated<[String]>([])
         let store = searchingStore(loadedState(), clock: clock, queries: queries)
 
-        await store.send(.searchQueryChanged(Constants.term)) {
-            $0.searchQuery = Constants.term
+        await store.send(.searchQueryChanged(TestSearch.term)) {
+            $0.searchQuery = TestSearch.term
             $0.searchResults = []
             $0.searchPhase = .loading
         }
@@ -71,19 +69,19 @@ struct BrowseSearchRefreshTests {
         await store.receive(\.offlineAvailabilityComputed)
         await clock.advance(by: TestSearchTiming.restOfDebounce)
         await store.receive(\.searchResultsResponse) {
-            $0.searchAnsweredTerm = Constants.term
+            $0.searchAnsweredTerm = TestSearch.term
             $0.searchPhase = .loaded
             $0.searchResults = [deepHit]
         }
-        #expect(queries.value == [Constants.term])
+        #expect(queries.value == [TestSearch.term])
     }
 
     @Test("A listing that lands after the server answered keeps its results and asks nothing")
     func aListingAfterTheAnswerKeepsTheResults() async {
         var state = loadedState()
-        state.searchQuery = Constants.term
+        state.searchQuery = TestSearch.term
         state.searchResults = [deepHit]
-        state.searchAnsweredTerm = Constants.term
+        state.searchAnsweredTerm = TestSearch.term
         state.searchPhase = .loaded
         let clock = TestClock()
         let queries = LockIsolated<[String]>([])
@@ -105,8 +103,8 @@ struct BrowseSearchRefreshTests {
         let queries = LockIsolated<[String]>([])
         let store = searchingStore(loadedState(), clock: clock, queries: queries)
 
-        await store.send(.searchQueryChanged(Constants.shortTerm)) {
-            $0.searchQuery = Constants.shortTerm
+        await store.send(.searchQueryChanged(TestSearch.shortTerm)) {
+            $0.searchQuery = TestSearch.shortTerm
             $0.searchResults = []
         }
         await store.receive(\.searchSavedItemsLoaded) {
@@ -123,14 +121,14 @@ struct BrowseSearchRefreshTests {
 
     @Test("A term too short for the server shows the saved copy's matches as soon as it paints")
     func aShortTermFollowsTheSavedCopy() async {
-        var state = BrowseFixtures.state(TestFolder.photos, title: TestFolder.photos)
+        var state = BrowseFixtures.state(SampleName.photos, title: SampleName.photos)
         state.phase = .loading
-        state.searchQuery = Constants.shortTerm
+        state.searchQuery = TestSearch.shortTerm
         state.searchResults = []
         let store = BrowseFixtures.store(state)
 
         await store.send(.cachedListingPainted(CachedDirectory(
-            path: TestFolder.photos,
+            path: SampleName.photos,
             items: [photo],
             access: BrowseTestSupport.readOnlyAccess,
             fetchedAt: MockDate.date
@@ -144,10 +142,10 @@ struct BrowseSearchRefreshTests {
 
     @Test("A failure that clears an unconfirmed saved copy clears its matches for a short term too")
     func aShortTermLosesTheMatchesOfAClearedSavedCopy() async {
-        var state = BrowseFixtures.state(TestFolder.photos, title: TestFolder.photos, items: [photo])
+        var state = BrowseFixtures.state(SampleName.photos, title: SampleName.photos, items: [photo])
         state.phase = .loading
         state.isShowingCachePaint = true
-        state.searchQuery = Constants.shortTerm
+        state.searchQuery = TestSearch.shortTerm
         state.searchResults = [photoMatch]
         let error = FilesClientError.server(statusCode: 404)
         let store = BrowseFixtures.store(state)
@@ -162,17 +160,22 @@ struct BrowseSearchRefreshTests {
         }
     }
 
-    @Test("Refreshing while searching refreshes the results at once and keeps them on screen meanwhile")
-    func refreshingWhileSearchingRefreshesTheResults() async {
+    func answeredSearchState() -> BrowseFeature.State {
         var state = loadedState()
         state.items = [photo]
-        state.searchQuery = Constants.term
+        state.searchQuery = TestSearch.term
         state.searchResults = [deepHit]
-        state.searchAnsweredTerm = Constants.term
+        state.searchAnsweredTerm = TestSearch.term
         state.searchPhase = .loaded
+        return state
+    }
+
+    @Test("Refreshing while searching refreshes the results at once and keeps them on screen meanwhile")
+    func refreshingWhileSearchingRefreshesTheResults() async {
+        let state = answeredSearchState()
         let refreshed = SearchResultItem(
             name: Constants.refreshedName,
-            path: TestFolder.photos,
+            path: SampleName.photos,
             kind: SearchResultItem.fileKind
         )
         let search = AsyncGate()
@@ -208,6 +211,6 @@ struct BrowseSearchRefreshTests {
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
         }
-        #expect(queries.value == [Constants.term])
+        #expect(queries.value == [TestSearch.term])
     }
 }

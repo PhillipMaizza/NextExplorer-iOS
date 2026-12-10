@@ -1,3 +1,4 @@
+import CoreModels
 import Foundation
 
 /// A file the user picked (document picker / Photos / camera), already copied to an app owned
@@ -14,6 +15,17 @@ public struct PickedFile: Equatable, Sendable, Identifiable {
         self.fileURL = fileURL
         self.fileName = fileName
         self.size = size
+    }
+
+    public var pickerItem: FileItem {
+        let kind = (fileName as NSString).pathExtension.lowercased()
+        return FileItem(
+            name: fileName,
+            path: id.uuidString,
+            dateModified: FileItem.unknownDate,
+            size: size,
+            kind: kind.isEmpty ? FileItem.unknownKind : kind
+        )
     }
 }
 

@@ -13,20 +13,25 @@ import TestUtils
 struct SearchMyFilesAndVolumesTests {
     private enum Constants {
         static let query = "plan"
-        static let myFilesFolder = "personal/Docs"
+        static let myFilesFolder = TestPath.personalDocs
         static let volumeFolder = "Files/Docs"
     }
 
-    private let myHit = SearchResultItem(name: "Trip plan.txt", path: "personal", kind: "file", isNameMatch: true)
+    private let myHit = SearchResultItem(
+        name: "Trip plan.txt",
+        path: TestPath.personalSpace,
+        kind: "file",
+        isNameMatch: true
+    )
     private let volumeHit = SearchResultItem(
         name: "Project plan.pdf",
-        path: "Files",
+        path: TestFolder.files,
         kind: "file",
         isNameMatch: true
     )
     private let volumeFolderHit = SearchResultItem(
         name: "Floor plans",
-        path: "Files",
+        path: TestFolder.files,
         kind: "dir",
         isNameMatch: true
     )

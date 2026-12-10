@@ -30,6 +30,18 @@ public struct UploadReviewFeature {
         }
     }
 
+    public enum StagingPhase: Equatable, Sendable, CaseIterable {
+        case idle
+        case failed
+    }
+
+    public enum Picker: Equatable, Hashable, Sendable {
+        case files
+        case photos
+        case camera
+        case cameraDenied
+    }
+
     @ObservableState
     public struct State: Equatable, Sendable {
         public var serverURL: URL
@@ -38,7 +50,7 @@ public struct UploadReviewFeature {
         public var preparingCount: Int
         /// `true` when the last staging batch produced nothing and there's nothing else
         /// pending: the sheet stays open showing an error rather than vanishing.
-        public var hasStagingFailed = false
+        public var staging = StagingPhase.idle
         /// How many picked items failed to copy out of the picker across this session. Surfaced
         /// as a warning so the user knows fewer files arrived than they selected.
         public var skippedCount = 0
@@ -48,6 +60,8 @@ public struct UploadReviewFeature {
         /// Drives the "Discard upload?" confirmation: raised when the user tries to close the
         /// sheet while it still holds staged files.
         public var isConfirmingCancel = false
+        public var picker: Picker?
+        public var previewedFileID: PickedFile.ID?
         @Presents public var folderPicker: DestinationPickerFeature.State?
 
         public init(serverURL: URL, files: [PickedFile] = [], startingDestination: String, preparingCount: Int = 0) {
@@ -55,6 +69,10 @@ public struct UploadReviewFeature {
             self.files = IdentifiedArray(uniqueElements: files)
             destination = startingDestination
             self.preparingCount = preparingCount
+        }
+
+        public var isShowingStagingFailure: Bool {
+            staging == .failed && files.isEmpty
         }
 
         public var isPreparing: Bool {
@@ -86,6 +104,8 @@ public struct UploadReviewFeature {
         case filePrepared(PickedFile)
         /// One `stage` batch drained: `requested` items asked for, `staged` actually copied.
         case stagingBatchFinished(requested: Int, staged: Int)
+        case pickerChanged(Picker?)
+        case previewChanged(PickedFile.ID?)
         case pathTapped
         case folderPicker(PresentationAction<DestinationPickerFeature.Action>)
         case removeFileTapped(id: PickedFile.ID)
@@ -112,7 +132,7 @@ public struct UploadReviewFeature {
             case let .stage(source):
                 let requested = source.count
                 guard requested > 0 else { return .none }
-                state.hasStagingFailed = false
+                state.staging = .idle
                 state.preparingCount += requested
                 let uploadStaging = uploadStaging
                 return .run { send in
@@ -140,8 +160,9 @@ public struct UploadReviewFeature {
 
             case let .filePrepared(file):
                 state.files.append(file)
+                state.folderPicker?.items.append(file.pickerItem)
                 state.preparingCount = max(0, state.preparingCount - 1)
-                state.hasStagingFailed = false
+                state.staging = .idle
                 return .none
 
             case let .stagingBatchFinished(requested, staged):
@@ -150,14 +171,24 @@ public struct UploadReviewFeature {
                 state.preparingCount = max(0, state.preparingCount - max(0, requested - staged))
                 guard state.files.isEmpty, state.preparingCount == 0 else { return .none }
                 if staged == 0, requested > 0 {
-                    state.hasStagingFailed = true
+                    state.staging = .failed
                     return .none
                 }
                 return .send(.delegate(.cancelled))
 
+            case let .pickerChanged(picker):
+                state.picker = picker
+                return .none
+
+            case let .previewChanged(id):
+                state.previewedFileID = id
+                return .none
+
             case .pathTapped:
                 state.folderPicker = DestinationPickerFeature.State(
-                    serverURL: state.serverURL, uploadStartingAt: state.destination
+                    serverURL: state.serverURL,
+                    uploadStartingAt: state.destination,
+                    files: state.files.map(\.pickerItem)
                 )
                 return .none
 

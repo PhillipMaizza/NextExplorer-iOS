@@ -15,7 +15,6 @@ extension BrowseFeature.State {
         return selected.count == 1 ? selected.first : nil
     }
 
-    /// What the selection menu offers for the items picked now.
     var selectionAvailability: SelectionActionsMenu.Availability {
         // Device content offers only what works on kept files, and only once every pick is kept.
         let isDevice = shouldShowDeviceContent

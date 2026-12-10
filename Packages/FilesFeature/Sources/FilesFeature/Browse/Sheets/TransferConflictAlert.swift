@@ -16,10 +16,8 @@ extension DSAlertSheet {
             title: L10n.Browse.transferConflictTitle,
             message: transferConflictMessage(conflict),
             confirmTitle: L10n.Browse.transferConflictReplace,
-            dismissTitle: L10n.Common.cancel,
             neutralTitle: L10n.Browse.transferConflictKeepBoth,
             role: .destructive,
-            closeAccessibilityLabel: L10n.Common.close,
             onConfirm: { onResolve(.replace) },
             onNeutral: { onResolve(.keepBoth) },
             onDismiss: { onResolve(nil) }
@@ -50,9 +48,9 @@ private enum PreviewSample {
 }
 
 #Preview("One name clashes") {
-    DSAlertSheet.transferConflict(PreviewSample.conflict(["report.pdf"])) { _ in }
+    DSAlertSheet.transferConflict(PreviewSample.conflict([SampleName.reportPDF])) { _ in }
 }
 
 #Preview("Several names clash") {
-    DSAlertSheet.transferConflict(PreviewSample.conflict(["report.pdf", "notes.pdf", "plan.pdf"])) { _ in }
+    DSAlertSheet.transferConflict(PreviewSample.conflict([SampleName.reportPDF, "notes.pdf", "plan.pdf"])) { _ in }
 }

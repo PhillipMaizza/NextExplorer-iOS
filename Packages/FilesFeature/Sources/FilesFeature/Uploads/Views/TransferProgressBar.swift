@@ -4,7 +4,6 @@ import SwiftUI
 
 private enum Constants {
     static let iconSize: CGFloat = .iconSmall
-    static let cancelSize: CGFloat = .iconSmall
     static let contentSpacing: CGFloat = .space12
     static let textSpacing: CGFloat = .space4
     static let horizontalPadding: CGFloat = .space16
@@ -64,15 +63,7 @@ struct TransferProgressBar: View {
                         .monospacedDigit()
                 }
             }
-            Button(action: onCancelAll) {
-                IconKit.closeCircle
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(Color.secondaryDS)
-                    .frame(width: Constants.cancelSize, height: Constants.cancelSize)
-            }
-            .buttonStyle(DSPressableButtonStyle())
-            .accessibilityLabel(cancelLabel)
+            DSIconButton(IconKit.close, label: cancelLabel, size: .mini, tint: .secondaryDS, action: onCancelAll)
         }
         .padding(.horizontal, Constants.horizontalPadding)
         .padding(.vertical, Constants.verticalPadding)
@@ -98,29 +89,14 @@ struct TransferFailedBar: View {
 
     var body: some View {
         HStack(spacing: Constants.contentSpacing) {
-            IconKit.warning
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(Color.negative)
-                .frame(width: Constants.iconSize, height: Constants.iconSize)
-            Text(label)
-                .type(.body3(.semibold), style: .primaryOnSurface)
-                .lineLimit(1)
+            DSNote(label, kind: .error, surface: .plain)
             Spacer(minLength: Constants.contentSpacing)
             Button(action: onRetry) {
                 Text(L10n.Common.retry)
                     .type(.body3(.semibold), style: .link)
             }
             .buttonStyle(DSPressableButtonStyle())
-            Button(action: onDismiss) {
-                IconKit.closeCircle
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(Color.secondaryDS)
-                    .frame(width: Constants.cancelSize, height: Constants.cancelSize)
-            }
-            .buttonStyle(DSPressableButtonStyle())
-            .accessibilityLabel(L10n.Common.close)
+            DSIconButton(IconKit.close, label: L10n.Common.close, size: .mini, tint: .secondaryDS, action: onDismiss)
         }
         .padding(.horizontal, Constants.horizontalPadding)
         .padding(.vertical, Constants.verticalPadding)

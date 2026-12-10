@@ -1,7 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The Favorites list or grid swept by a finger in select mode, in the order it shows them.
 struct FavoritesDragToSelect: ViewModifier {
     let store: StoreOf<FavoritesFeature>
 

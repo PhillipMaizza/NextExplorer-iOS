@@ -11,13 +11,10 @@ struct BrowseEmptyFolderActions: View {
     let store: StoreOf<BrowseFeature>
     let title: String
     let shouldKeepClipboard: Bool
-    @Binding var isFilesPickerPresented: Bool
-    @Binding var isPhotosPickerPresented: Bool
-    @Binding var isCameraPresented: Bool
-    @Binding var isCameraDeniedAlertPresented: Bool
+    @Binding var picker: UploadPicker?
 
     #if os(iOS)
-        @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+        @Environment(\.screen) private var screen
         @State private var hasKeyboard = GCKeyboard.coalesced != nil
     #endif
 
@@ -25,11 +22,11 @@ struct BrowseEmptyFolderActions: View {
         #if os(macOS)
             if let guide = store.rootEmptyGuide {
                 Color.clear.macEmptyGuide(guide)
-            } else if canUpload, !store.isSelecting {
+            } else if store.canUploadHere, !store.isSelecting {
                 MacBrowseDropZone(
-                    canCreateFolder: canCreateFolder,
+                    canCreateFolder: store.createAvailability.canCreateFolder,
                     onCreateFolder: { store.send(.newFolderTapped) },
-                    onUpload: { isFilesPickerPresented = true }
+                    onUpload: { picker = .files }
                 )
             } else if let guide = store.readOnlyEmptyGuide {
                 MacListGuideView(guide: guide)
@@ -40,11 +37,38 @@ struct BrowseEmptyFolderActions: View {
         #elseif os(iOS)
             if let guide = store.rootEmptyGuide ?? store.readOnlyEmptyGuide {
                 ListGuideView(guide: guide)
+            } else if !isCompact, hasAnyAction {
+                regularGuide
             } else {
                 actions
             }
         #endif
     }
+
+    #if os(iOS)
+        private var regularGuide: some View {
+            EmptyGuide(title: L10n.EmptyState.folderEmpty) {
+                EmptyGuideTile(icon: IconKit.folderFill)
+            } detail: {
+                if let dropHint {
+                    Text(dropHint)
+                        .type(.body1(.regular), style: .secondary)
+                }
+                DSFlowLayout(horizontalSpacing: .space8, verticalSpacing: .space8, isRowCentered: true) {
+                    if store.canUploadHere {
+                        uploadMenu { Text(L10n.Uploads.menuTitle) }
+                            .menuStyle(.button)
+                            .buttonStyle(.regularDS(.primary))
+                    }
+                    ForEach(createActions.filter(\.isEnabled)) { action in
+                        Button(action.title, action: action.perform)
+                            .buttonStyle(.regularDS(.outline))
+                    }
+                }
+                .padding(.top, .space8)
+            }
+        }
+    #endif
 
     @ViewBuilder
     private var actions: some View {
@@ -85,29 +109,19 @@ struct BrowseEmptyFolderActions: View {
         }
     }
 
-    private var canUpload: Bool {
-        store.canUploadHere
-    }
-
-    private var canCreateFolder: Bool {
+    private var showsPaste: Bool {
         store.createAvailability.canCreateFolder
     }
 
-    private var canCreateFile: Bool {
-        store.createAvailability.canCreateFile
-    }
-
-    private var showsPaste: Bool {
-        canCreateFolder
-    }
-
     private var hasAnyAction: Bool {
-        !store.isSelecting && (canUpload || canCreateFolder || canCreateFile)
+        !store
+            .isSelecting &&
+            (store.canUploadHere || store.createAvailability.canCreateFolder || store.createAvailability.canCreateFile)
     }
 
     private var isCompact: Bool {
         #if os(iOS)
-            horizontalSizeClass == .compact
+            !screen.isRegular
         #else
             false
         #endif
@@ -123,22 +137,22 @@ struct BrowseEmptyFolderActions: View {
 
     private var maxWidth: CGFloat {
         #if os(iOS)
-            isCompact ? Constants.compactMaxWidth : Constants.padMaxWidth
+            isCompact ? EmptyFolderMetrics.compactMaxWidth : EmptyFolderMetrics.padMaxWidth
         #else
-            Constants.macMaxWidth
+            EmptyFolderMetrics.macMaxWidth
         #endif
     }
 
     private var columnCount: Int {
         #if os(iOS)
-            Constants.padColumns
+            EmptyFolderMetrics.padColumns
         #else
-            Constants.macColumns
+            EmptyFolderMetrics.macColumns
         #endif
     }
 
     private var dropHint: String? {
-        guard canUpload else { return nil }
+        guard store.canUploadHere else { return nil }
         #if os(iOS)
             return isCompact ? nil : L10n.EmptyState.dropHintFiles
         #else
@@ -157,10 +171,7 @@ struct BrowseEmptyFolderActions: View {
     private func uploadMenu(@ViewBuilder label: @escaping () -> some View) -> some View {
         UploadSourceMenu(
             label: label,
-            isFilesPickerPresented: $isFilesPickerPresented,
-            isPhotosPickerPresented: $isPhotosPickerPresented,
-            isCameraPresented: $isCameraPresented,
-            isCameraDeniedAlertPresented: $isCameraDeniedAlertPresented
+            picker: $picker
         )
         .accessibilityLabelWithTooltip(L10n.Uploads.menuTitle)
     }
@@ -170,7 +181,7 @@ struct BrowseEmptyFolderActions: View {
             columns: Array(repeating: GridItem(.flexible(), spacing: .space8), count: columnCount),
             spacing: .space8
         ) {
-            if canUpload {
+            if store.canUploadHere {
                 uploadMenu {
                     EmptyFolderTile(title: L10n.Uploads.menuTitle, icon: IconKit.upload, shortcut: nil)
                 }
@@ -191,7 +202,7 @@ struct BrowseEmptyFolderActions: View {
 
     private var compactActions: some View {
         VStack(spacing: .space12) {
-            if canUpload {
+            if store.canUploadHere {
                 uploadMenu { EmptyFolderUploadLabel() }
             }
             DSFlowLayout(horizontalSpacing: .space8, verticalSpacing: .space8, isRowCentered: true) {
@@ -208,7 +219,7 @@ struct BrowseEmptyFolderActions: View {
 
     private var createActions: [EmptyFolderAction] {
         var actions: [EmptyFolderAction] = []
-        if canCreateFolder {
+        if store.createAvailability.canCreateFolder {
             actions.append(EmptyFolderAction(
                 title: L10n.Browse.actionNewFolder,
                 icon: IconKit.newFolder,
@@ -216,7 +227,7 @@ struct BrowseEmptyFolderActions: View {
                 perform: { store.send(.newFolderTapped) }
             ))
         }
-        if canCreateFile {
+        if store.createAvailability.canCreateFile {
             actions.append(EmptyFolderAction(
                 title: L10n.Browse.actionNewFile,
                 icon: IconKit.newFile,
@@ -237,112 +248,6 @@ struct BrowseEmptyFolderActions: View {
     }
 }
 
-private struct EmptyFolderAction: Identifiable {
-    let title: String
-    let icon: Image
-    let shortcut: KeyboardShortcut
-    var isEnabled = true
-    let perform: () -> Void
-
-    var id: String {
-        title
-    }
-}
-
-private struct EmptyFolderTile: View {
-    let title: String
-    let icon: Image
-    let shortcut: String?
-
-    @Environment(\.isEnabled) private var isEnabled
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: .space8) {
-            HStack(spacing: .space4) {
-                icon
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: Constants.tileIconSize, height: Constants.tileIconSize)
-                    .foregroundStyle(Color.accentText)
-                Spacer(minLength: .space4)
-                if let shortcut {
-                    Text(shortcut)
-                        .type(.caption(.regular), style: .secondary)
-                        .monospacedDigit()
-                }
-            }
-            Text(title)
-                .type(.label4)
-                .foregroundStyle(Color.primaryDS)
-                .multilineTextAlignment(.leading)
-                .lineLimit(2)
-        }
-        .padding(.space12)
-        .frame(maxWidth: .infinity, minHeight: Constants.tileMinHeight, alignment: .topLeading)
-        .background(RoundedRectangle(cornerRadius: .radiusControl).fill(Color.backgroundSecondary))
-        .overlay(
-            RoundedRectangle(cornerRadius: .radiusControl)
-                .stroke(Color.borderPrimary, lineWidth: .borderWidthHairline)
-        )
-        .contentShape(RoundedRectangle(cornerRadius: .radiusControl))
-        .opacity(isEnabled ? 1 : Constants.disabledOpacity)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(title)
-        .accessibilityAddTraits(.isButton)
-    }
-}
-
-private struct EmptyFolderUploadLabel: View {
-    var body: some View {
-        HStack(spacing: .space8) {
-            IconKit.upload.iconFrame(.iconSmall)
-            Text(L10n.Uploads.menuTitle)
-        }
-        .type(.label3)
-        .foregroundStyle(Color.onAccent)
-        .padding(.horizontal, .space24)
-        .frame(minHeight: .size40)
-        .background(RoundedRectangle(cornerRadius: .radiusControl).fill(Color.accent))
-        .contentShape(RoundedRectangle(cornerRadius: .radiusControl))
-    }
-}
-
-private struct EmptyFolderPill: View {
-    let title: String
-    let icon: Image
-
-    @Environment(\.isEnabled) private var isEnabled
-
-    var body: some View {
-        HStack(spacing: .space8) {
-            icon
-                .iconFrame(.iconSmall)
-                .foregroundStyle(Color.accentText)
-            Text(title)
-                .type(.label4)
-                .foregroundStyle(Color.primaryDS)
-                .lineLimit(1)
-        }
-        .padding(.horizontal, .space12)
-        .frame(minHeight: Constants.pillMinHeight)
-        .background(Capsule().fill(Color.backgroundSecondary))
-        .contentShape(Capsule())
-        .opacity(isEnabled ? 1 : Constants.disabledOpacity)
-    }
-}
-
-private enum Constants {
-    static let compactMaxWidth: CGFloat = 360
-    static let padMaxWidth: CGFloat = 560
-    static let macMaxWidth: CGFloat = 400
-    static let padColumns = 4
-    static let macColumns = 2
-    static let tileMinHeight: CGFloat = .size72
-    static let tileIconSize: CGFloat = 20
-    static let pillMinHeight: CGFloat = .size36
-    static let disabledOpacity: Double = .opacityDim
-}
-
 @MainActor
 private func emptyFolderPreview(
     access: FileAccess = FileAccess(
@@ -358,12 +263,9 @@ private func emptyFolderPreview(
     }
     return BrowseEmptyFolderActions(
         store: store,
-        title: "Projects",
+        title: SampleName.projects,
         shouldKeepClipboard: false,
-        isFilesPickerPresented: .constant(false),
-        isPhotosPickerPresented: .constant(false),
-        isCameraPresented: .constant(false),
-        isCameraDeniedAlertPresented: .constant(false)
+        picker: .constant(nil)
     )
 }
 
@@ -374,9 +276,9 @@ private func emptyFolderPreview(
 #Preview("Empty folder: three items to paste") {
     emptyFolderPreview(clipboard: FileClipboard(
         items: [
-            FileItem(name: "a.pdf", path: "Documents", dateModified: Date(), size: 1_024, kind: "pdf"),
-            FileItem(name: "b.pdf", path: "Documents", dateModified: Date(), size: 1_024, kind: "pdf"),
-            FileItem(name: "c.pdf", path: "Documents", dateModified: Date(), size: 1_024, kind: "pdf"),
+            FileItem(name: "a.pdf", path: SampleName.documents, dateModified: Date(), size: 1_024, kind: "pdf"),
+            FileItem(name: "b.pdf", path: SampleName.documents, dateModified: Date(), size: 1_024, kind: "pdf"),
+            FileItem(name: "c.pdf", path: SampleName.documents, dateModified: Date(), size: 1_024, kind: "pdf"),
         ],
         operation: .copy
     ))

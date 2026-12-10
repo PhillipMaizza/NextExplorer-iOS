@@ -52,8 +52,10 @@
                 } header: {
                     DSFieldLabel(item.name)
                 } footer: {
-                    if let message = model.errorMessage ?? model.statusMessage {
-                        Text(message).type(.body3(.regular), style: model.errorMessage == nil ? .secondary : .error)
+                    if let message = model.errorMessage {
+                        DSNote(message, kind: .error)
+                    } else if let message = model.statusMessage {
+                        Text(message).type(.body3(.regular), style: .secondary)
                     } else if history.versions.isEmpty {
                         Text(L10n.FileInfo.versionsNone).type(.body3(.regular), style: .secondary)
                     }
@@ -77,7 +79,7 @@
                 VersionRow(
                     title: version.rowTitle,
                     subtitle: version.rowSubtitle,
-                    badge: version.isPinned ? L10n.FileInfo.versionKept : nil
+                    badge: version.keptBadge
                 )
                 if rights.hasVersionActions {
                     Menu {

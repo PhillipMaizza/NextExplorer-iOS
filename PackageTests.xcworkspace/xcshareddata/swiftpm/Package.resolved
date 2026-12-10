@@ -1,5 +1,5 @@
 {
-  "originHash" : "8e2731a6f02d149ed630ff72f71c627af05f7c7e846f884688212eb4884a2f48",
+  "originHash" : "db4d41f2c327a7a5064daaa72f4dcc6e57cdc7d69ac878635d28291756ea0e28",
   "pins" : [
     {
       "identity" : "combine-schedulers",
@@ -51,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-collections",
       "state" : {
-        "revision" : "88754449ab766a739610b660e117762115fabc9c",
-        "version" : "1.7.6"
+        "revision" : "1fafba0208bc3daf47ecd707fc41d2f40c4337e7",
+        "version" : "1.7.7"
       }
     },
     {

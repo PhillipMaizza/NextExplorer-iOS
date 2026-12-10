@@ -3,7 +3,7 @@ import Foundation
 import NetworkClient
 
 extension FilesService {
-    static let maxLogoBytes = 2 * 1024 * 1024
+    static let maxLogoBytes = 2 * ByteSize.mebibyte
 
     func fetchPreferences(serverURL: URL) async throws -> UserPreferences {
         let url = serverURL.appendingPathComponent(APIPath.settings)
@@ -14,11 +14,12 @@ extension FilesService {
 
     func updatePreference(serverURL: URL, key: UserPreferenceKey, value: Bool) async throws {
         let url = serverURL.appendingPathComponent(APIPath.settings)
-        var request = Self.makeRequest(url: url, method: .patch)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(PatchPreferencesBody(user: [key.rawValue: value]))
-        let (_, response) = try await performSend(request)
-        try Self.validate(response)
+        let request = try Self.jsonRequest(
+            url: url,
+            method: .patch,
+            body: PatchPreferencesBody(user: [key.rawValue: value])
+        )
+        try await sendDiscarding(request)
     }
 
     func saveFolderSort(serverURL: URL, path: String, sort: FolderSort) async throws -> FolderSort? {
@@ -127,10 +128,11 @@ extension FilesService {
     /// rather than streamed from disk like `uploadFile`.
     func uploadServerLogo(serverURL: URL, jpegData: Data) async throws -> String {
         guard jpegData.count <= Self.maxLogoBytes else {
-            throw FilesClientError.decoding("Logo image exceeds the \(Self.maxLogoBytes / (1024 * 1024)) MB limit.")
+            throw FilesClientError
+                .decoding("Logo image exceeds the \(Self.maxLogoBytes / (ByteSize.mebibyte)) MB limit.")
         }
         let url = serverURL.appendingPathComponent(APIPath.uploadLogo)
-        let boundary = "Boundary-\(UUID().uuidString)"
+        let boundary = UploadRequest.makeBoundary()
         var request = Self.makeRequest(url: url, method: .post)
         request.setValue(
             MIMEType.multipartFormData(boundary: boundary),

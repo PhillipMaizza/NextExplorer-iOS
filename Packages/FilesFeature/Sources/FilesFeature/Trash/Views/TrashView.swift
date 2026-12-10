@@ -106,7 +106,7 @@ struct TrashView: View {
     @ViewBuilder
     private var footer: some View {
         if !store.isEnabled {
-            DSInfoCard(L10n.Trash.disabledNotice)
+            DSNote(L10n.Trash.disabledNotice, kind: .warning)
         }
     }
 
@@ -144,14 +144,9 @@ struct TrashView: View {
 
     private var sortSheet: some View {
         SortSheet(
-            options: TrashSortOption.allCases,
-            directions: BrowseFeature.SortDirection.allCases,
+            options: TrashSortOption.sheetOptions,
             sortOption: store.sortOption,
             sortDirection: store.sortDirection,
-            optionIcon: { $0.icon },
-            optionTitle: { $0.title },
-            directionIcon: { $0.icon },
-            directionTitle: { $0.title },
             onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
             onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) },
             onDismiss: { isSortSheetPresented = false }

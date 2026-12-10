@@ -3,7 +3,6 @@
     import Localization
     import SwiftUI
 
-    /// Go ▸ Go to Folder… (⇧⌘G): type a server path, like Finder's dialog, and Browse opens it.
     struct MacGoToFolderSheet: View {
         let onGo: (String) -> Void
         let onCancel: () -> Void
@@ -11,7 +10,7 @@
         @FocusState private var isFocused: Bool
 
         var body: some View {
-            MacFormSheet(
+            FormSheet(
                 title: L10n.Menu.goToFolderTitle,
                 confirmTitle: L10n.Menu.go,
                 isConfirmEnabled: !path.trimmingCharacters(in: .whitespaces).isEmpty,
@@ -19,7 +18,7 @@
                 onCancel: onCancel,
                 onConfirm: { onGo(path) }
             ) {
-                MacTextField(L10n.Menu.goToFolderTitle, text: $path, prompt: L10n.Menu.goToFolderPlaceholder)
+                DSTextField(L10n.Menu.goToFolderTitle, text: $path, prompt: L10n.Menu.goToFolderPlaceholder)
                     .monospaced()
                     .autocorrectionDisabled()
                     .focused($isFocused)

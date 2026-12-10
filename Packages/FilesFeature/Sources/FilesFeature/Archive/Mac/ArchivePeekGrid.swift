@@ -40,7 +40,7 @@
         var body: some View {
             VStack(spacing: .space8) {
                 RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                    .fill(Color.macSegment)
+                    .fill(Color.regularSegment)
                     .aspectRatio(MacPeekMetrics.tileAspect, contentMode: .fit)
                     .overlay {
                         if let thumbnail {
@@ -52,7 +52,7 @@
                                 .iconFrame(.iconMedium)
                                 .foregroundStyle(Color.secondaryText)
                         } else {
-                            MacItemTile(kind: entry.kind, isDirectory: entry.isDirectory, size: MacPeekMetrics.iconSize)
+                            ItemTile(kind: entry.kind, isDirectory: entry.isDirectory, size: MacPeekMetrics.iconSize)
                         }
                     }
                     .clipShape(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
@@ -82,7 +82,12 @@
     #Preview("Archive grid") {
         ArchivePeekGrid(
             entries: [
-                ArchiveListingEntry(path: "Photos", name: "Photos", isDirectory: true, size: nil),
+                ArchiveListingEntry(
+                    path: SampleName.photos,
+                    name: SampleName.photos,
+                    isDirectory: true,
+                    size: nil
+                ),
                 ArchiveListingEntry(path: "cover.jpg", name: "cover.jpg", isDirectory: false, size: 820_000),
                 ArchiveListingEntry(
                     path: "Guidelines.pdf",
@@ -97,11 +102,16 @@
                     size: 640_000,
                     isEncrypted: true
                 ),
-                ArchiveListingEntry(path: "README.md", name: "README.md", isDirectory: false, size: 3_000),
+                ArchiveListingEntry(
+                    path: SampleName.readme,
+                    name: SampleName.readme,
+                    isDirectory: false,
+                    size: 3_000
+                ),
             ],
             onOpen: { _ in }
         )
         .frame(width: MacPeekMetrics.previewWidth, height: MacPeekMetrics.previewHeight)
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 #endif

@@ -12,11 +12,11 @@ import TestUtils
 @MainActor
 struct BrowseKeptFolderEmptiedTests {
     private enum Constants {
-        static let hiddenName = ".hidden"
+        static let hiddenName = TestFile.hiddenFile
     }
 
     private let photo = BrowseFixtures.file(TestFile.aPhoto, in: TestPath.docsLowercase, size: 1)
-    private let notes = BrowseFixtures.file(TestFile.notes, in: TestPath.docsLowercase, size: 1)
+    private let notes = BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 1)
     private let hidden = BrowseFixtures.file(Constants.hiddenName, in: TestPath.docsLowercase, size: 1)
 
     private func keptScreen(_ items: [FileItem], isKeptOffline: Bool = true) -> BrowseFeature.State {

@@ -42,8 +42,7 @@
                         .submitLabel(.go)
                         .onSubmit(submit)
                         if prompt.isInvalid {
-                            Text(L10n.Browse.archivePasswordInvalid)
-                                .type(.body2(.semibold), style: .error)
+                            DSNote(L10n.Browse.archivePasswordInvalid, kind: .error)
                                 .transition(.opacity)
                         }
                     }

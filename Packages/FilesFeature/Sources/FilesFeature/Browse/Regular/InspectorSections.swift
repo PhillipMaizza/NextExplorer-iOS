@@ -1,0 +1,212 @@
+import CoreModels
+import DesignSystem
+import Localization
+import SwiftUI
+
+private enum Metrics {
+    static let tileSize: CGFloat = .size36
+    static let tileRadius: CGFloat = .radiusSmall
+    static let tileGlyph: CGFloat = .iconSmall
+    static let tileFillOpacity: Double = .opacityWash
+    static let headerSpacing: CGFloat = .space8
+    static let markSize: CGFloat = .size16
+    static let permissionColumn: CGFloat = .size56
+}
+
+struct InspectorTile: View {
+    let icon: Image
+    var tint = Color.secondaryDS
+    var fill = Color.regularSegment
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: Metrics.tileRadius, style: .continuous)
+            .fill(fill)
+            .overlay {
+                icon
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: Metrics.tileGlyph, height: Metrics.tileGlyph)
+                    .foregroundStyle(tint)
+            }
+            .frame(width: Metrics.tileSize, height: Metrics.tileSize)
+            .accessibilityHidden(true)
+    }
+}
+
+struct InspectorSharingSection: View {
+    let shares: [Share]
+    let serverURL: URL
+    var onShare: (() -> Void)?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Metrics.headerSpacing) {
+            InspectorSectionHeader(
+                title: L10n.FileInfo.sectionSharing,
+                count: shares.isEmpty ? nil : shares.count,
+                actionTitle: shares.isEmpty ? L10n.Common.create : L10n.FileInfo.newLink,
+                action: onShare
+            )
+            if shares.isEmpty {
+                HStack(spacing: .space12) {
+                    InspectorTile(icon: IconKit.link)
+                    Text(L10n.FileInfo.notShared).type(.body3(.regular), style: .secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .padding(.horizontal, .space16)
+                .padding(.vertical, .space12)
+                .regularGroupedRows()
+            }
+            ForEach(shares) { share in
+                HStack(spacing: .space12) {
+                    InspectorTile(
+                        icon: IconKit.link,
+                        tint: Color.accent,
+                        fill: Color.accent.opacity(Metrics.tileFillOpacity)
+                    )
+                    VStack(alignment: .leading, spacing: .space2) {
+                        Text(share.label ?? share.displayName).type(.body3(.regular)).lineLimit(1)
+                        Text(subtitle(for: share)).type(.caption(.regular), style: .secondary).lineLimit(1)
+                    }
+                    Spacer(minLength: .zero)
+                    DSIconButton(
+                        IconKit.copy,
+                        label: L10n.Shared.copyLink,
+                        size: .compact,
+                        tint: .secondaryDS
+                    ) { PlatformPasteboard.copy(share.shareLink(serverURL: serverURL)) }
+                }
+                .padding(.horizontal, .space16)
+                .padding(.vertical, .space12)
+                .regularGroupedRows()
+            }
+        }
+    }
+
+    private func subtitle(for share: Share) -> String {
+        var parts = [share.accessChoice.title]
+        if let expiresAt = share.expiresAt {
+            parts.append(expiresAt <= Date()
+                ? L10n.Shared.badgeExpired
+                : expiresAt.formatted(date: .abbreviated, time: .omitted))
+        }
+        return parts.joined(separator: " \u{00B7} ")
+    }
+}
+
+struct InspectorPermissionsSection: View {
+    let permissions: FilePermissions
+    let isDirectory: Bool
+    var onEdit: (() -> Void)?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Metrics.headerSpacing) {
+            InspectorSectionHeader(
+                title: L10n.Permissions.title,
+                actionTitle: L10n.Common.edit,
+                action: onEdit
+            )
+            InspectorGroup {
+                InspectorRow(L10n.Permissions.fieldOwner, permissions.owner)
+                InspectorRow(L10n.Permissions.fieldGroup, permissions.group)
+                VStack(alignment: .trailing, spacing: .space12) {
+                    permissionsGrid
+                    Text(modeText)
+                        .type(.caption(.semibold), style: .secondary)
+                        .monospaced()
+                        .lineLimit(1)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, .space12)
+            }
+        }
+    }
+
+    private var permissionsGrid: some View {
+        Grid(horizontalSpacing: .zero, verticalSpacing: .zero) {
+            GridRow {
+                Color.clear
+                    .gridCellUnsizedAxes([.horizontal, .vertical])
+                    .gridColumnAlignment(.leading)
+                ForEach(PermissionRight.allCases, id: \.self) { right in
+                    gridCell {
+                        Text(right.macTitle(isDirectory: isDirectory)).type(.caption(.semibold), style: .secondary)
+                    }
+                }
+            }
+            ForEach(PermissionScope.allCases, id: \.self) { scope in
+                Rectangle()
+                    .fill(Color.regularLine)
+                    .frame(height: .borderWidthHairline)
+                    .gridCellUnsizedAxes(.horizontal)
+                GridRow {
+                    Text(scope.macTitle)
+                        .type(.body3(.regular))
+                        .lineLimit(1)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.trailing, .space8)
+                    ForEach(PermissionRight.allCases, id: \.self) { right in
+                        gridCell {
+                            mark(permissions.can(scope, right))
+                        }
+                        .accessibilityLabel(L10n.Common.pair(
+                            scope.macTitle,
+                            right.macTitle(isDirectory: isDirectory)
+                        ))
+                        .accessibilityHidden(!permissions.can(scope, right))
+                    }
+                }
+            }
+        }
+    }
+
+    private func gridCell(@ViewBuilder _ content: () -> some View) -> some View {
+        content()
+            .frame(minWidth: Metrics.permissionColumn)
+            .fixedSize(horizontal: true, vertical: false)
+            .padding(.vertical, .space8)
+            .overlay(alignment: .leading) {
+                Rectangle()
+                    .fill(Color.regularLine)
+                    .frame(width: .borderWidthHairline)
+            }
+    }
+
+    private var modeText: String {
+        "\(FilePermissions.symbolicString(from: permissions.grid)) \u{00B7} \(permissions.octalString)"
+    }
+
+    private func mark(_ isAllowed: Bool) -> some View {
+        Group {
+            if isAllowed {
+                IconKit.checkmarkCircleFill
+                    .foregroundStyle(Color.accent)
+            } else {
+                IconKit.minus
+                    .foregroundStyle(Color.regularLine)
+            }
+        }
+        .frame(width: Metrics.markSize, height: Metrics.markSize)
+    }
+}
+
+#Preview("Sharing") {
+    InspectorSharingSection(
+        shares: [.previewCard(), .previewCard(target: .users, hasPassword: true)],
+        serverURL: SampleServer.cloudURL,
+        onShare: {}
+    )
+    .padding(InspectorMetrics.padding)
+    .frame(width: InspectorMetrics.width)
+    .background(Color.regularCard)
+}
+
+#Preview("Not shared") {
+    InspectorSharingSection(
+        shares: [],
+        serverURL: SampleServer.cloudURL,
+        onShare: {}
+    )
+    .padding(InspectorMetrics.padding)
+    .frame(width: InspectorMetrics.width)
+    .background(Color.regularCard)
+}

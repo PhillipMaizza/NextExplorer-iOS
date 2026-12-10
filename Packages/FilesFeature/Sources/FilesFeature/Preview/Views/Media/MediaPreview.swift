@@ -13,10 +13,7 @@ struct MediaPreview: View {
     let serverURL: URL
     var isEmbedded = false
     var onDismiss: () -> Void = {}
-    var onShare: (() -> Void)?
-    var onRename: (() -> Void)?
-    var onDownload: (() -> Void)?
-    var onDelete: (() -> Void)?
+    var actions = PreviewItemActions()
 
     @Dependency(\.offlineFileStore) private var offlineFileStore
     /// When on, a fully downloaded copy plays locally even online; off streams when online and uses
@@ -64,16 +61,12 @@ struct MediaPreview: View {
             shouldPreferNative: item.isNativelyPlayable,
             offlineFallbackURL: offlineFallbackURL,
             onDismiss: onDismiss,
-            onShare: onShare,
-            onRename: onRename,
-            onDownload: onDownload,
-            onDelete: onDelete,
+            actions: actions,
             isEmbedded: isEmbedded
         )
     }
 }
 
-/// A media file's playback source and its fallback.
 private struct MediaSources: Equatable {
     /// A pinned copy whose `dateModified|size` staleness key proves it complete and current plays
     /// locally even online when preferred; otherwise online playback streams the fresh file.
@@ -96,15 +89,21 @@ private struct MediaSources: Equatable {
 
 #Preview("Video") {
     MediaPreview(
-        item: FileItem(name: "clip.mp4", path: "Videos", dateModified: .distantPast, size: 1_048_576, kind: "mp4"),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+        item: FileItem(
+            name: SampleName.clipMP4,
+            path: "Videos",
+            dateModified: .distantPast,
+            size: 1_048_576,
+            kind: "mp4"
+        ),
+        serverURL: SampleServer.url
     )
 }
 
 #Preview("Embedded audio") {
     MediaPreview(
         item: FileItem(name: "song.mp3", path: "Music", dateModified: .distantPast, size: 4_194_304, kind: "mp3"),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         isEmbedded: true
     )
 }

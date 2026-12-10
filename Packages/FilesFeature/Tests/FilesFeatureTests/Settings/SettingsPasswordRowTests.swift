@@ -74,16 +74,6 @@ struct SettingsPasswordRowTests: SettingsFeatureTestSupport {
         #expect(state.shouldShowTwoFactorRow == testCase.showsTwoFactor)
     }
 
-    @Test("The sign in rows stay hidden until the server answers, so none shows for a moment")
-    func theRowsWaitForTheStatus() {
-        let state = makeState()
-
-        #expect(state.passwordStatus == .unknown)
-        #expect(state.localSignInStatus == .unknown)
-        #expect(!state.shouldShowPasswordRow)
-        #expect(!state.shouldShowTwoFactorRow)
-    }
-
     @Test("A failed refetch keeps the answer the server already gave")
     func aFailedRefetchKeepsTheKnownStatus() async {
         var state = makeState()

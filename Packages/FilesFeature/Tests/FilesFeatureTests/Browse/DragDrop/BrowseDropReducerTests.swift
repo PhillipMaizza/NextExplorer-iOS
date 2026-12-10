@@ -78,7 +78,7 @@ struct BrowseDropReducerTests {
             $0.$undoStack.withLock {
                 $0.record(FileUndoEntry(.moved(moved.map {
                     FileUndoEntry.MovedItem(
-                        item: BrowseDropFixtures.entry($0.name, in: "Docs/Archive"),
+                        item: BrowseDropFixtures.entry($0.name, in: TestPath.docsArchive),
                         originalParent: TestFolder.docs
                     )
                 })))
@@ -89,7 +89,7 @@ struct BrowseDropReducerTests {
 
     @Test(
         "Dropping rows on a folder moves them all there in one request",
-        arguments: [[TestFile.report], [TestFile.aPDF, "b.pdf"]]
+        arguments: [[SampleName.reportPDF], [TestFile.aPDF, TestFile.bPDF]]
     )
     func droppingRowsOnAFolderMovesThemThere(names: [String]) async {
         let rows = names.map { BrowseDropFixtures.entry($0) }
@@ -111,7 +111,7 @@ struct BrowseDropReducerTests {
         await store.send(.itemsDroppedOnFolder(ids: rows.map(\.id), folder: archive)) {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
-            $0.pendingTransferRetry = movingRetry(rows, to: "Docs/Archive")
+            $0.pendingTransferRetry = movingRetry(rows, to: TestPath.docsArchive)
         }
         await receiveMoveIntoArchive(store, moved: rows, remaining: [archive], gate: gate)
         #expect(requests.value == ["move \(rows.map(\.id)) to Docs/Archive"])
@@ -127,7 +127,7 @@ struct BrowseDropReducerTests {
 
     @Test("Dropping a folder on its own descendant moves nothing")
     func droppingAFolderOnItsOwnDescendantMovesNothing() async {
-        let nested = BrowseDropFixtures.entry("2024", in: "Docs/Archive", isFolder: true)
+        let nested = BrowseDropFixtures.entry(TestFolder.year2024, in: TestPath.docsArchive, isFolder: true)
         let store = BrowseFixtures.store(state(items: [archive]))
 
         await store.send(.itemsDroppedOnFolder(ids: [archive.id], folder: nested))
@@ -135,7 +135,7 @@ struct BrowseDropReducerTests {
 
     @Test("Dropping rows from the same folder on the background moves nothing")
     func droppingRowsFromTheSameFolderOnTheBackgroundMovesNothing() async {
-        let report = BrowseDropFixtures.entry(TestFile.report)
+        let report = BrowseDropFixtures.entry(SampleName.reportPDF)
         let store = BrowseFixtures.store(state(items: [report]))
 
         await store.send(.itemsDroppedFromOtherWindow([report], destination: TestFolder.docs))
@@ -143,7 +143,7 @@ struct BrowseDropReducerTests {
 
     @Test("Moving rows onto a folder needs the right to delete from this one")
     func droppingOnAFolderNeedsDeleteAccess() async {
-        let report = BrowseDropFixtures.entry(TestFile.report)
+        let report = BrowseDropFixtures.entry(SampleName.reportPDF)
         let store = BrowseFixtures.store(state(items: [report, archive], access: access(canDelete: false)))
 
         await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive))
@@ -154,15 +154,15 @@ struct BrowseDropReducerTests {
         let store = BrowseFixtures.store(state(items: [], access: access(canUpload: false)))
 
         await store.send(.itemsDroppedFromOtherWindow(
-            [BrowseDropFixtures.entry("z.pdf", in: TestFolder.other)],
+            [BrowseDropFixtures.entry(TestFile.zPDF, in: TestFolder.other)],
             destination: TestFolder.docs
         ))
     }
 
     @Test("A name clash on the drop raises the transfer conflict prompt")
     func aNameClashOnTheDropRaisesTheTransferConflictPrompt() async {
-        let report = BrowseDropFixtures.entry(TestFile.report)
-        let clash = BrowseDropFixtures.entry(TestFile.report, in: "Docs/Archive")
+        let report = BrowseDropFixtures.entry(SampleName.reportPDF)
+        let clash = BrowseDropFixtures.entry(SampleName.reportPDF, in: TestPath.docsArchive)
         let store = BrowseFixtures.store(state(items: [report, archive])) {
             $0.filesClient.browse = { _, path in BrowseResult(
                 items: [clash],
@@ -174,13 +174,13 @@ struct BrowseDropReducerTests {
         await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive)) {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
-            $0.pendingTransferRetry = movingRetry([report], to: "Docs/Archive")
+            $0.pendingTransferRetry = movingRetry([report], to: TestPath.docsArchive)
         }
         await store.receive(\.transferConflictCheckResponse) {
             $0.isPerformingFileAction = false
             $0.transferProgress = nil
             $0.transferConflict = BrowseFeature.TransferConflict(
-                retry: movingRetry([report], to: "Docs/Archive"),
+                retry: movingRetry([report], to: TestPath.docsArchive),
                 collidingItems: [clash]
             )
         }
@@ -188,7 +188,7 @@ struct BrowseDropReducerTests {
 
     @Test("Cancel while the drop still checks the destination ends the run and reads the folder again")
     func cancelDuringTheConflictCheckEndsTheRunAndReloads() async {
-        let report = BrowseDropFixtures.entry(TestFile.report)
+        let report = BrowseDropFixtures.entry(SampleName.reportPDF)
         let favorites = AsyncGate()
         let listings = LockIsolated(0)
         let store = BrowseFixtures.store(state(items: [report, archive])) {
@@ -206,7 +206,7 @@ struct BrowseDropReducerTests {
         await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive)) {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
-            $0.pendingTransferRetry = movingRetry([report], to: "Docs/Archive")
+            $0.pendingTransferRetry = movingRetry([report], to: TestPath.docsArchive)
         }
         await store.send(.transferCancelTapped) {
             $0.isPerformingFileAction = false
@@ -228,7 +228,7 @@ struct BrowseDropReducerTests {
 
     @Test("A rejected move shows the server's message and keeps the row")
     func aRejectedMoveSurfacesTheServerMessage() async {
-        let report = BrowseDropFixtures.entry(TestFile.report)
+        let report = BrowseDropFixtures.entry(SampleName.reportPDF)
         let rejection = FilesClientError.forbidden(message: "Read only folder")
         let store = BrowseFixtures.store(state(items: [report, archive])) {
             $0.filesClient.browse = { _, path in BrowseResult(
@@ -242,7 +242,7 @@ struct BrowseDropReducerTests {
         await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive)) {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
-            $0.pendingTransferRetry = movingRetry([report], to: "Docs/Archive")
+            $0.pendingTransferRetry = movingRetry([report], to: TestPath.docsArchive)
         }
         await store.receive(\.transferConflictCheckResponse) {
             $0.pendingTransferRetry?.resolution = .keepBoth
@@ -256,7 +256,7 @@ struct BrowseDropReducerTests {
 
     @Test("Dropped files upload into the target folder")
     func droppedFilesUploadIntoTheTargetFolder() async {
-        let url = URL(fileURLWithPath: "/tmp/a.jpg")
+        let url = URL(fileURLWithPath: TestPath.tmpAPhoto)
         let store = BrowseFixtures.store(state(items: [archive])) {
             $0.uploadStaging = staging([stagedFile(TestFile.aPhoto)])
         }
@@ -266,9 +266,9 @@ struct BrowseDropReducerTests {
         await store.receive(.delegate(.uploadRequested([
             PendingUpload(
                 id: UUID(0),
-                fileURL: URL(fileURLWithPath: "/tmp/a.jpg"),
+                fileURL: URL(fileURLWithPath: TestPath.tmpAPhoto),
                 fileName: TestFile.aPhoto,
-                destination: "Docs/Archive",
+                destination: TestPath.docsArchive,
                 size: stagedFile(TestFile.aPhoto).size
             ),
         ])))
@@ -288,9 +288,9 @@ struct BrowseDropReducerTests {
 
     @Test("Dropped files on a file row are ignored")
     func droppedFilesOnAFileRowAreIgnored() async {
-        let report = BrowseDropFixtures.entry(TestFile.report)
+        let report = BrowseDropFixtures.entry(SampleName.reportPDF)
         let store = BrowseFixtures.store(state(items: [report]))
 
-        await store.send(.filesDroppedOnFolder([URL(fileURLWithPath: "/tmp/a.jpg")], folder: report))
+        await store.send(.filesDroppedOnFolder([URL(fileURLWithPath: TestPath.tmpAPhoto)], folder: report))
     }
 }

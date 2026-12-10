@@ -90,7 +90,7 @@ struct AuthClientLoginTests: AuthClientLiveHarness {
     func loginMalformedBody() async throws {
         let client = makeClient(cookieStorage: makeCookieStorage()) { request in
             let url = try #require(request.url)
-            return try (Data("not json".utf8), response(statusCode: 200, url: url))
+            return try (Data(TestFailure.notJSON.utf8), response(statusCode: 200, url: url))
         }
         await #expect(throws: AuthClientError.self) {
             _ = try await client.login(serverURL, TestAccount.username, TestAccount.password)
@@ -117,7 +117,10 @@ struct AuthClientLoginTests: AuthClientLiveHarness {
             _ = try await client.login(serverURL, TestAccount.username, TestAccount.password)
             Issue.record("expected login to throw")
         } catch AuthClientError.keychain {
-            // expected
+            #expect(
+                cookieStorage.cookies(for: serverURL)?.isEmpty ?? true,
+                "a session that was never stored must not stay live"
+            )
         }
     }
 

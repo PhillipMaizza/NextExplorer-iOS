@@ -112,8 +112,7 @@ struct UploadSettingsFeatureTests {
 
         await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.loadResponse.success) {
-            $0.phase = .loaded
-            $0.isUnavailable = true
+            $0.phase = .unavailable
         }
 
         #expect(store.state.loaded == nil)
@@ -154,7 +153,7 @@ struct UploadSettingsFeatureTests {
     @Test
     func nothingReloadsWhileASaveIsInFlight() async {
         var state = loadedState()
-        state.isSaving = true
+        state.phase = .saving
         let store = store(state: state, settings: {
             Issue.record("A save in flight must not trigger a reload")
             return SystemSettings()
@@ -245,9 +244,9 @@ struct UploadSettingsFeatureTests {
 
         await store.send(.chunkedChanged(true)) { $0.draft.isChunkedEnabled = true }
         await store.send(.chunkSizeChanged(24)) { $0.draft.chunkSizeBytes = 24 * 1_048_576 }
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.success) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.loaded = echoed
             $0.draft = echoed
         }
@@ -266,9 +265,9 @@ struct UploadSettingsFeatureTests {
         let sizeAtCeiling = UploadSettings(isChunkedEnabled: true, chunkSizeBytes: 16 * mib)
         let store = store(state: state, update: { _ in SystemSettings(uploads: sizeAtCeiling) })
 
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.success) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.loaded = sizeAtCeiling
             $0.draft = sizeAtCeiling
         }
@@ -284,9 +283,9 @@ struct UploadSettingsFeatureTests {
         let store = store(state: loadedState(held), update: { _ in SystemSettings(uploads: echoed) })
 
         await store.send(.chunkedChanged(true)) { $0.draft.isChunkedEnabled = true }
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.success) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.loaded = echoed
         }
         await store.receive(.delegate(.saved))
@@ -297,14 +296,14 @@ struct UploadSettingsFeatureTests {
     @Test
     func aFailedSaveKeepsTheDraftAndShowsTheMessage() async {
         let store = store(state: loadedState(), update: { _ in
-            throw FilesClientError.serverMessage(statusCode: 403, message: "Admin access required.")
+            throw FilesClientError.serverMessage(statusCode: 403, message: TestFailure.adminRequired)
         })
 
         await store.send(.chunkedChanged(true)) { $0.draft.isChunkedEnabled = true }
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.failure) {
-            $0.isSaving = false
-            $0.errorMessage = "Admin access required."
+            $0.phase = .loaded
+            $0.errorMessage = TestFailure.adminRequired
         }
 
         #expect(store.state.isDirty)
@@ -315,9 +314,9 @@ struct UploadSettingsFeatureTests {
         let store = store(state: loadedState(), update: { _ in SystemSettings() })
 
         await store.send(.chunkedChanged(true)) { $0.draft.isChunkedEnabled = true }
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.failure) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.errorMessage = L10n.Error.decoding
         }
     }

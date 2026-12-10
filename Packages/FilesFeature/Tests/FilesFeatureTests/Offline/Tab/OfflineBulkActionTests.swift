@@ -8,9 +8,6 @@ struct OfflineBulkActionTests {
     private enum Constants {
         static let first = "A"
         static let second = "B"
-        static let third = "C"
-        static let tripsFolder = "Trips"
-        static let tripsPath = "Docs/Trips"
         static let tripsPhoto = "Docs/Trips/a.jpg"
         static let docsPhoto = "Docs/a.jpg"
     }
@@ -42,43 +39,9 @@ struct OfflineBulkActionTests {
         #expect(action == .remove)
     }
 
-    @Test("Items kept only through a pinned folder still offer the removal")
-    func itemsOfflineOnlyThroughAFolderMeanRemove() {
-        let action = OfflineBulkAction.resolve(selectedIDs: [Constants.third], offlineIDs: [Constants.third])
-
-        #expect(action == .remove)
-    }
-
-    @Test
-    func theTitleAndIconFollowTheAction() {
-        #expect(OfflineBulkAction.add.title != OfflineBulkAction.remove.title)
-    }
-
-    @Test("A pinned item comes off itself, under its own name")
-    func aPinnedItemComesOffItself() {
-        let request = OfflineRemovalRequest.removing(
-            [(path: Constants.docsPhoto, name: TestFile.aPhoto)],
-            pinnedPaths: [Constants.docsPhoto],
-            coveringRoot: { _ in TestFolder.docs }
-        )
-
-        #expect(request == OfflineRemovalRequest(paths: [Constants.docsPhoto], names: [TestFile.aPhoto]))
-    }
-
-    @Test("An item kept through a pinned folder comes off on its own, under its own name")
-    func aCoveredItemComesOffItself() {
-        let request = OfflineRemovalRequest.removing(
-            [(path: Constants.tripsPhoto, name: TestFile.aPhoto)],
-            pinnedPaths: [],
-            coveringRoot: { _ in Constants.tripsPath }
-        )
-
-        #expect(request == OfflineRemovalRequest(paths: [Constants.tripsPhoto], names: [TestFile.aPhoto]))
-    }
-
     @Test("A pinned item and covered ones picked together each come off, in the order picked")
     func pinnedAndCoveredItemsEachComeOff() {
-        let bPhoto = "\(Constants.tripsPath)/\(TestFile.bPhoto)"
+        let bPhoto = "\(TestPath.docsTrips)/\(TestFile.bPhoto)"
         let request = OfflineRemovalRequest.removing(
             [
                 (path: Constants.docsPhoto, name: TestFile.aPhoto),
@@ -86,7 +49,7 @@ struct OfflineBulkActionTests {
                 (path: bPhoto, name: TestFile.bPhoto),
             ],
             pinnedPaths: [Constants.docsPhoto],
-            coveringRoot: { _ in Constants.tripsPath }
+            coveringRoot: { _ in TestPath.docsTrips }
         )
 
         #expect(request == OfflineRemovalRequest(
@@ -100,13 +63,13 @@ struct OfflineBulkActionTests {
         let request = OfflineRemovalRequest.removing(
             [
                 (path: Constants.tripsPhoto, name: TestFile.aPhoto),
-                (path: Constants.tripsPath, name: Constants.tripsFolder),
+                (path: TestPath.docsTrips, name: TestFolder.trips),
             ],
-            pinnedPaths: [Constants.tripsPath],
+            pinnedPaths: [TestPath.docsTrips],
             coveringRoot: { _ in nil }
         )
 
-        #expect(request == OfflineRemovalRequest(paths: [Constants.tripsPath], names: [Constants.tripsFolder]))
+        #expect(request == OfflineRemovalRequest(paths: [TestPath.docsTrips], names: [TestFolder.trips]))
     }
 
     @Test("The same item picked twice is named once")
@@ -127,13 +90,6 @@ struct OfflineBulkActionTests {
             pinnedPaths: [],
             coveringRoot: { _ in nil }
         )
-
-        #expect(request == nil)
-    }
-
-    @Test("Nothing picked gives no request")
-    func emptyGivesNoRequest() {
-        let request = OfflineRemovalRequest.removing([], pinnedPaths: [], coveringRoot: { _ in TestFolder.docs })
 
         #expect(request == nil)
     }

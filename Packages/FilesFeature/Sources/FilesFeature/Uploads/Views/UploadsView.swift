@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import DesignSystem
 import Localization
 import SwiftUI
@@ -7,6 +8,7 @@ import SwiftUI
 /// live progress, a cancel button while it runs, and retry on failure.
 struct UploadsView: View {
     @Bindable var store: StoreOf<UploadsFeature>
+    let close: () -> Void
     var onUploadMore: (() -> Void)?
     #if os(macOS)
         @Environment(\.locale) private var locale
@@ -37,6 +39,8 @@ struct UploadsView: View {
                 rows: rows,
                 emptyIcon: IconKit.upload,
                 emptyMessage: L10n.Uploads.emptyList,
+                emptyTitle: L10n.Uploads.emptyTitle,
+                emptyHint: L10n.Uploads.emptyHint,
                 canClear: store.hasClearableJobs,
                 onCancel: cancel,
                 onRetry: retry,
@@ -48,14 +52,16 @@ struct UploadsView: View {
 
     private var rows: [TransferQueueRow] {
         store.jobs.map { job in
-            TransferQueueRow(id: job.id, name: job.fileName, status: {
-                switch job.status {
-                case .queued: .waiting
-                case .uploading: .running(progress: job.progress, detail: timeLeft(job))
-                case .completed: .done(destinationLabel(job.destination))
-                case let .failed(message): .failed(message)
-                }
-            }(), subtitle: size(job))
+            TransferQueueRow(
+                id: job.id,
+                name: job.fileName,
+                status: job.status.queueStatus(
+                    progress: job.progress,
+                    timeLeft: timeLeft(job),
+                    destination: job.destination
+                ),
+                subtitle: size(job)
+            )
         }
     }
 
@@ -101,20 +107,13 @@ struct UploadsView: View {
         guard store.isActive else { return nil }
         return close
     }
-
-    private func close() {
-        store.send(.sheetPresented(false))
-    }
-
-    private func destinationLabel(_ path: String) -> String {
-        path.isEmpty ? L10n.Browse.locations : (path as NSString).lastPathComponent
-    }
 }
 
 #Preview {
     UploadsView(
-        store: Store(initialState: UploadsFeature.State(serverURL: URL(string: "https://example.com")!)) {
+        store: Store(initialState: UploadsFeature.State(serverURL: SampleServer.exampleURL)) {
             UploadsFeature()
-        }
+        },
+        close: {}
     )
 }

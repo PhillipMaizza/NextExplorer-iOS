@@ -24,7 +24,7 @@ struct FavoritesFollowFolderTests {
         kind: FileItem.directoryKind
     )
     private let documents = FileItem(
-        name: TestFolder.documents,
+        name: SampleName.documents,
         path: TestFolder.files,
         dateModified: MockDate.date,
         size: 0,
@@ -32,7 +32,7 @@ struct FavoritesFollowFolderTests {
     )
 
     private var nestedFavorite: String {
-        "\(docs.id)/\(TestFolder.photos)"
+        "\(docs.id)/\(SampleName.photos)"
     }
 
     private func makeStore(favorites: Set<String>) -> TestStoreOf<BrowseFeature> {
@@ -60,7 +60,7 @@ struct FavoritesFollowFolderTests {
         )))) {
             $0.items = [renamedDocs, documents]
             $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedDocs, previousName: TestFolder.docs))] }
-            $0.favoritePaths = [renamedDocs.id, "\(renamedDocs.id)/\(TestFolder.photos)", documents.id]
+            $0.favoritePaths = [renamedDocs.id, "\(renamedDocs.id)/\(SampleName.photos)", documents.id]
         }
         await store.receive(.delegate(.favoritesChanged))
     }

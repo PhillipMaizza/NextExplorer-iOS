@@ -7,8 +7,7 @@ import TestUtils
 @Suite("Legacy cache cleanup")
 struct LegacyCacheCleanupTests {
     private enum Fixture {
-        static let account = TestAccountID.alice
-        static let scopedName = CacheAccountScope.scopedFileName("payload.json", scope: account)
+        static let scopedName = CacheAccountScope.scopedFileName("payload.json", scope: TestAccountID.alice)
         static let legacyName = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json"
         static let rootPrefix = "legacy-cleanup-"
         static let suitePrefix = "legacy-cleanup-defaults-"
@@ -116,7 +115,7 @@ struct LegacyCacheCleanupTests {
 
     @Test("the names the stores write count as account prefixed, and older unprefixed ones do not")
     func prefixRecognition() {
-        let prefix = CacheAccountScope.namePrefix(for: Fixture.account)
+        let prefix = CacheAccountScope.namePrefix(for: TestAccountID.alice)
         #expect(CacheAccountScope.hasAccountPrefix(Fixture.scopedName))
         #expect(!CacheAccountScope.hasAccountPrefix(Fixture.legacyName))
         #expect(!CacheAccountScope.hasAccountPrefix(String(prefix.replacingOccurrences(of: "a", with: "g")) + "x"))

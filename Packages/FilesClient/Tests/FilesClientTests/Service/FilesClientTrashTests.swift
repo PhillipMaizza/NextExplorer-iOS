@@ -14,7 +14,7 @@ extension FilesClientLiveTests {
         private enum Constants {
             static let itemID = "t1"
             static let slashedID = "a/b"
-            static let destination = "Files/Restored"
+            static let destination = TestPath.filesRestored
             static let entryPath = "2026/beach.jpg"
         }
 
@@ -45,7 +45,7 @@ extension FilesClientLiveTests {
 
             let text = try await makeClient().fetchTrashText(serverURL, Constants.itemID, "")
 
-            #expect(text == TrashText(name: "notes.txt", content: "hello"))
+            #expect(text == TrashText(name: SampleName.notesText, content: TestValue.hello))
             let url = try #require(StubURLProtocol.capturedRequest?.url?.absoluteString)
             #expect(url.hasSuffix("/api/trash/items/t1/text?path="))
         }

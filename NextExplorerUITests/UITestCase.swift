@@ -32,18 +32,15 @@ class UITestCase: XCTestCase {
         /// A sign in name the mocked login answers with "send a code", the code and recovery code
         /// it then accepts.
         static let secondFactorIdentifier = Credential.secondFactorUser.rawValue
-        /// A sign in name the mocked login refuses as wrong credentials.
         static let rejectedIdentifier = Credential.rejectedUser.rawValue
         static let validCode = Credential.validCode.rawValue
         static let wrongCode = Credential.wrongCode.rawValue
         static let validRecoveryCode = Credential.recoveryCode.rawValue
-        /// The password the mocked account routes accept.
         static let accountPassword = Credential.password.rawValue
         static let wrongPassword = Credential.wrongPassword.rawValue
         /// The server address and sign in name the mocked login accepts.
         static let serverHost = UITestFixture.Host.primary.rawValue
         static let accountIdentifier = UITestFixture.SignedInAccount.email.rawValue
-        /// A second server, for adding another account.
         static let otherServerHost = UITestFixture.Host.other.rawValue
     }
 
@@ -51,6 +48,7 @@ class UITestCase: XCTestCase {
         case loggedOut
         case loggedIn
         case expired
+        case locked
     }
 
     enum Scenario: String {
@@ -63,7 +61,6 @@ class UITestCase: XCTestCase {
     }
 
     #if os(macOS)
-        /// Puts back the keyboard layout `KeyboardLayout.useUS` replaced for this test.
         private var restoreKeyboardLayout: (() -> Void)?
     #endif
 
@@ -243,7 +240,6 @@ class UITestCase: XCTestCase {
             origin.withOffset(from).press(forDuration: UITestTimeout.dragPress, thenDragTo: origin.withOffset(to))
         }
 
-        /// Drags the container up by a point in its middle, clear of a bar floating at the bottom.
         private func swipeUp(in container: XCUIElement) {
             let start = container.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
             let end = container.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2))
@@ -283,11 +279,13 @@ class UITestCase: XCTestCase {
         searchOffline: Bool = false,
         offlineLaunch: Bool = false,
         failing: Set<UITestArea> = [],
+        failure: UITestFailure = .network,
         empty: Set<UITestArea> = []
     ) -> XCUIApplication {
         let app = XCUIApplication()
         if !failing.isEmpty {
             app.launchEnvironment[UITestLaunchKey.failingAreas.rawValue] = UITestArea.launchValue(failing)
+            app.launchEnvironment[UITestLaunchKey.failure.rawValue] = failure.rawValue
         }
         if !empty.isEmpty {
             app.launchEnvironment[UITestLaunchKey.emptyAreas.rawValue] = UITestArea.launchValue(empty)
@@ -334,145 +332,3 @@ class UITestCase: XCTestCase {
         return app
     }
 }
-
-/// Shared wait budgets so every test uses the same timeouts rather than sprinkling literals.
-enum UITestTimeout {
-    /// The normal budget for something to appear once an action has kicked off an async load.
-    static let standard: TimeInterval = 10
-    /// A tighter budget used when asserting something should NOT appear, so a negative check
-    /// doesn't stall the suite.
-    static let short: TimeInterval = 3
-    /// How often `appears(within:)` looks again.
-    static let pollInterval: TimeInterval = 0.25
-    /// Taps `selectTab` tries before its final wait.
-    static let tabTapAttempts = 3
-    /// How long a scroll drag holds before it moves: short enough to read as a swipe, not a long press.
-    static let dragPress: TimeInterval = 0.05
-    static let revealSwipes = 4
-    static let menuDragShare: CGFloat = 0.6
-    static let menuWidthShare: CGFloat = 0.8
-}
-
-/// Waits until `predicate` holds for `object` (an element or a query) and returns whether it did,
-/// without asserting. Waits on a condition, never for a fixed time.
-/// The note over a listing shown from a saved copy ("Showing a saved copy from …"), matched on its fixed part.
-func savedCopyNote(in app: XCUIApplication) -> XCUIElement {
-    let fixedPart = L10n.Browse.offlineBannerDetail("").trimmingCharacters(in: .whitespaces)
-    // A Mac text exposes its words as the value, an iPhone one as the label.
-    return app.staticTexts
-        .matching(NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", fixedPart, fixedPart))
-        .firstMatch
-}
-
-func waitUntil(_ predicate: NSPredicate, on object: Any, timeout: TimeInterval = UITestTimeout.standard) -> Bool {
-    XCTWaiter()
-        .wait(for: [XCTNSPredicateExpectation(predicate: predicate, object: object)], timeout: timeout) == .completed
-}
-
-extension XCUIElement {
-    /// Waits for the element to exist, failing the test with a clear message otherwise.
-    @discardableResult
-    func waitToAppear(
-        _ timeout: TimeInterval = UITestTimeout.standard,
-        _ message: String = "",
-        file: StaticString = #filePath,
-        line: UInt = #line
-    ) -> Bool {
-        let appeared = waitForExistence(timeout: timeout)
-        XCTAssertTrue(appeared, message.isEmpty ? "Expected \(self) to appear" : message, file: file, line: line)
-        return appeared
-    }
-
-    /// Returns whether the element exists within the budget, without asserting. Use for negative
-    /// checks (`XCTAssertFalse(element.appears(within:))`).
-    func appears(within timeout: TimeInterval = UITestTimeout.short) -> Bool {
-        // Polled rather than `waitForExistence`: a timed out wait makes XCTest collect failure
-        // triage diagnostics (about 20 s on a CI runner) even when not appearing is the answer.
-        let deadline = Date().addingTimeInterval(timeout)
-        while Date() < deadline {
-            if exists {
-                return true
-            }
-            RunLoop.current.run(until: Date().addingTimeInterval(UITestTimeout.pollInterval))
-        }
-        return exists
-    }
-
-    /// Waits for the element to stop existing (e.g. a sheet dismissing on success).
-    @discardableResult
-    func waitToVanish(_ timeout: TimeInterval = UITestTimeout.standard) -> Bool {
-        waitUntil(NSPredicate(format: "exists == false"), on: self, timeout: timeout)
-    }
-
-    /// Returns whether the element has keyboard focus within the budget, without asserting.
-    func isFocused(within timeout: TimeInterval = UITestTimeout.standard) -> Bool {
-        waitUntil(NSPredicate(format: "hasKeyboardFocus == true"), on: self, timeout: timeout)
-    }
-
-    /// Returns whether the element is enabled within the budget, without asserting.
-    func isEnabled(within timeout: TimeInterval = UITestTimeout.standard) -> Bool {
-        waitUntil(NSPredicate(format: "isEnabled == true"), on: self, timeout: timeout)
-    }
-
-    /// Waits until the element is hittable and its frame stays the same between two checks, so a
-    /// tap does not land while it is still sliding in (a system sheet animates even with the
-    /// app's animations off). Returns whether it settled, without asserting.
-    @discardableResult
-    func waitForFrameToSettle(_ timeout: TimeInterval = UITestTimeout.standard) -> Bool {
-        var lastFrame = CGRect.null
-        let settled = NSPredicate { object, _ in
-            guard let element = object as? XCUIElement, element.exists, element.isHittable else {
-                lastFrame = .null
-                return false
-            }
-            defer { lastFrame = element.frame }
-            return element.frame == lastFrame
-        }
-        return waitUntil(settled, on: self, timeout: timeout)
-    }
-
-    /// Waits for the element to become hittable, failing otherwise.
-    @discardableResult
-    func waitToBeHittable(
-        _ timeout: TimeInterval = UITestTimeout.standard,
-        file: StaticString = #filePath,
-        line: UInt = #line
-    ) -> Bool {
-        let ok = waitUntil(NSPredicate(format: "isHittable == true"), on: self, timeout: timeout)
-        XCTAssertTrue(ok, "Expected \(self) to be hittable", file: file, line: line)
-        return ok
-    }
-
-    /// Long presses to surface a row's context menu.
-    func longPress(_ duration: TimeInterval = 1.1) {
-        press(forDuration: duration)
-    }
-
-    /// Clears any existing text then types the given string. Assumes the field is tappable.
-    func clearAndType(_ text: String) {
-        tap()
-        // An already focused field keeps the caret where the tap landed, possibly mid text, which
-        // left a tail behind the deletes ("__uitest_fail__2"). Park it at the trailing edge first.
-        coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
-        if let existing = value as? String, !existing.isEmpty {
-            let deletes = String(repeating: XCUIKeyboardKey.delete.rawValue, count: existing.count)
-            typeText(deletes)
-        }
-        typeText(text)
-    }
-}
-
-#if os(macOS)
-    /// The Mac clicks where iOS taps, so the shared helpers and screens read the same on both.
-    extension XCUIElement {
-        func tap() {
-            click()
-        }
-    }
-
-    extension XCUICoordinate {
-        func tap() {
-            click()
-        }
-    }
-#endif

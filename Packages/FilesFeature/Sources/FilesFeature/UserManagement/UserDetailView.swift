@@ -24,7 +24,7 @@ struct UserDetailView: View {
                     header(user)
 
                     if let error = store.detailErrorMessage {
-                        DSErrorCard(error)
+                        DSNote(error, kind: .error)
                     }
 
                     DSSegmentedControl(
@@ -61,9 +61,7 @@ struct UserDetailView: View {
                 title: L10n.UserDetail.removeVolumeTitle,
                 message: store.volumeToRemove.map { L10n.UserDetail.removeVolumeMessage($0.label) },
                 confirmTitle: L10n.Common.remove,
-                dismissTitle: L10n.Common.cancel,
                 role: .destructive,
-                closeAccessibilityLabel: L10n.Common.close,
                 onConfirm: { store.send(.removeVolumeConfirmed) },
                 onDismiss: { store.send(.removeVolumeCancelled) }
             )
@@ -74,9 +72,7 @@ struct UserDetailView: View {
                 title: L10n.UserDetail.grantAdminTitle,
                 message: store.userToGrantAdmin.map { L10n.UserDetail.grantAdminMessage($0.displayLabel) },
                 confirmTitle: L10n.UserDetail.roleGrantAdmin,
-                dismissTitle: L10n.Common.cancel,
                 role: .destructive,
-                closeAccessibilityLabel: L10n.Common.close,
                 onConfirm: { store.send(.grantAdminConfirmed) },
                 onDismiss: { store.send(.grantAdminCancelled) }
             )
@@ -90,9 +86,7 @@ struct UserDetailView: View {
                 title: L10n.UserDetail.removeUserTitle,
                 message: store.userToDelete.map { L10n.UserDetail.removeUserMessage($0.displayLabel) },
                 confirmTitle: L10n.Common.remove,
-                dismissTitle: L10n.Common.cancel,
                 role: .destructive,
-                closeAccessibilityLabel: L10n.Common.close,
                 onConfirm: { store.send(.deleteUserConfirmed) },
                 onDismiss: { store.send(.deleteUserCancelled) }
             )
@@ -158,7 +152,7 @@ private func previewDetailState(
     mutate: (inout UserManagementFeature.State) -> Void = { _ in }
 ) -> UserManagementFeature.State {
     var state = UserManagementFeature.State(
-        serverURL: URL(string: "https://nextexplorer.example.com")!,
+        serverURL: SampleServer.url,
         currentUserID: "u1"
     )
     state.users = IdentifiedArray(uniqueElements: User.previewManagedUsers)

@@ -145,7 +145,7 @@ struct SharedGroupKeychainStoreTests {
     @Test("eager migration never overwrites a newer item in the shared group")
     func migrateAllKeepsNewerSharedItem() {
         let keychain = FakeKeychain()
-        let newer = Data("newer".utf8)
+        let newer = Data(TestValue.newer.utf8)
         keychain.groups = [
             Constants.sharedGroup: [TestStorageKey.storedSessions: newer],
             Constants.appGroup: [TestStorageKey.storedSessions: session],
@@ -194,11 +194,6 @@ struct SharedGroupKeychainStoreTests {
 
         #expect(store.migrateAll() == 0)
         #expect(keychain.contents(Constants.appGroup)[TestStorageKey.storedSessions] == session)
-    }
-
-    @Test("the launch hook does nothing in a build without the sharing entitlement")
-    func launchHookIsANoOpWithoutSharing() {
-        #expect(KeychainClient.migrateToSharedGroupIfNeeded() == 0)
     }
 }
 

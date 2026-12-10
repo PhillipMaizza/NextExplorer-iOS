@@ -9,66 +9,46 @@
     struct MacTabDetail: View {
         let store: StoreOf<MainTabFeature>
         @State private var inspectorReserve: CGFloat = .zero
-        @State private var browseOpener: MacSectionOpener
-        @State private var sharedWithMeOpener: MacSectionOpener
-        @State private var enclosingFolderOpener: MacSectionOpener
-        @State private var previousFolderOpener: MacSectionOpener
-        @State private var retryFolderOpener: MacSectionOpener
+        @State private var browseOpener: SectionOpener
+        @State private var offlineOpener: SectionOpener
+        @State private var sharedWithMeOpener: SectionOpener
+        @State private var enclosingFolderOpener: SectionOpener
+        @State private var previousFolderOpener: SectionOpener
+        @State private var retryFolderOpener: SectionOpener
 
         init(store: StoreOf<MainTabFeature>) {
             self.store = store
-            _browseOpener = State(initialValue: MacSectionOpener { store.send(.tabSelected(.browse)) })
-            _sharedWithMeOpener = State(initialValue: MacSectionOpener { store.send(.sharedWithMeRequested) })
-            _enclosingFolderOpener = State(initialValue: MacSectionOpener { store.send(.enclosingFolderRequested) })
-            _previousFolderOpener = State(initialValue: MacSectionOpener { store.send(.backRequested) })
-            _retryFolderOpener = State(initialValue: MacSectionOpener { store.send(.refreshSelectedTab) })
+            _browseOpener = State(initialValue: SectionOpener { store.send(.tabSelected(.browse)) })
+            _offlineOpener = State(initialValue: SectionOpener { store.send(.tabSelected(.downloads)) })
+            _sharedWithMeOpener = State(initialValue: SectionOpener { store.send(.sharedWithMeRequested) })
+            _enclosingFolderOpener = State(initialValue: SectionOpener { store.send(.enclosingFolderRequested) })
+            _previousFolderOpener = State(initialValue: SectionOpener { store.send(.backRequested) })
+            _retryFolderOpener = State(initialValue: SectionOpener { store.send(.refreshSelectedTab) })
         }
 
         var body: some View {
             if store.selectedTab == .settings {
-                section
-                    .macToastPane()
+                MainTabSection(store: store)
+                    .notificationPane()
             } else {
-                MacPaneCard(title: nil, subtitle: nil, reserve: inspectorReserve) {
-                    section.padding(.horizontal, MacPaneInset.section)
+                PaneCard(title: nil, subtitle: nil, reserve: inspectorReserve) {
+                    MainTabSection(store: store).padding(.horizontal, PaneInset.section)
                 }
                 .macFailureGuide(store.visibleFailureGuide)
                 .macEmptyGuideOverlay()
-                .macToastPane()
-                .environment(\.showMacBrowse, browseOpener)
+                .notificationPane()
+                .environment(\.showBrowse, browseOpener)
+                .environment(\.showOffline, offlineOpener)
+                .environment(\.serverHost, store.browse.root.serverURL.host())
+                .monitorsDeviceNetwork()
                 .environment(\.showMacSharedWithMe, sharedWithMeOpener)
                 .environment(\.showMacEnclosingFolder, enclosingFolderOpener)
                 .environment(\.showMacPreviousFolder, previousFolderOpener)
                 .environment(\.retryMacFolder, retryFolderOpener)
                 .environment(\.canOpenMacAccessRules, store.browse.root.isAdmin)
-                .onPreferenceChange(MacInspectorReserveKey.self) { reserve in
+                .onPreferenceChange(InspectorReserveKey.self) { reserve in
                     withAnimation(DSMotion.stateFade) { inspectorReserve = reserve }
                 }
-            }
-        }
-
-        @ViewBuilder
-        private var section: some View {
-            switch store.selectedTab {
-            case .browse:
-                BrowseTabView(store: store.scope(state: \.browse, action: \.browse))
-            case .favorites:
-                FavoritesView(store: store.scope(state: \.favorites, action: \.favorites))
-            case .shared:
-                SharedView(
-                    store: store.scope(state: \.shared, action: \.shared),
-                    folders: store.scope(state: \.sharedBrowse, action: \.sharedBrowse)
-                )
-            case .downloads:
-                OfflineTabView(
-                    store: store.scope(state: \.downloads, action: \.downloads),
-                    offlineStore: store.scope(state: \.offlineManage, action: \.offlineManage),
-                    favorites: store.favorites.favorites
-                )
-            case .settings:
-                SettingsView(store: store.scope(state: \.settings, action: \.settings))
-            case .trash:
-                MacTrashView(store: store.scope(state: \.trash, action: \.trash))
             }
         }
     }
@@ -88,9 +68,9 @@
         @FocusedValue(\.uploadToVisibleFolder) private var upload
         @FocusedValue(\.refreshVisibleScreen) private var refresh
         @FocusedValue(\.sharedSegment) private var sharedSegment
-        @FocusedValue(\.openMacInspector) private var openInspector
-        @FocusedValue(\.macSearchText) private var searchText
-        @FocusedValue(\.closeMacInspector) private var closeInspector
+        @FocusedValue(\.openInspector) private var openInspector
+        @FocusedValue(\.topBarSearchText) private var searchText
+        @FocusedValue(\.closeInspector) private var closeInspector
 
         func body(content: Content) -> some View {
             content
@@ -114,10 +94,10 @@
                                 .accessibilityHidden(true)
                         }
                     }
-                    .macPlainToolbarItem()
+                    .plainToolbarItem()
                 }
                 .toolbar(removing: .title)
-                .toolbarBackground(Color.macChrome, for: .windowToolbar)
+                .toolbarBackground(Color.regularChrome, for: .windowToolbar)
                 .toolbarBackground(isFullScreen ? .visible : .hidden, for: .windowToolbar)
         }
 
@@ -140,7 +120,7 @@
                         ? MacUploadsActivity(
                             progress: store.uploads.isActive ? store.uploads.overallProgress ?? .zero : nil,
                             failedCount: store.uploads.failedCount,
-                            open: { store.send(.uploads(.barTapped)) }
+                            open: { store.send(.transferSheetPresented(.uploads)) }
                         )
                         : nil
                 )
@@ -155,17 +135,17 @@
         }
         .modifier(MacSplitChrome(
             store: Store(initialState: MainTabFeature.State(
-                serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+                serverURL: SampleServer.cloudURL,
                 user: User.preview
             )) { MainTabFeature() },
-            sidebarWidth: MacSidebarWidth.ideal,
+            sidebarWidth: SidebarWidth.ideal,
             toggleSidebar: {}
         ))
     }
 
     #Preview("Browse") {
         MacTabDetail(store: Store(initialState: MainTabFeature.State(
-            serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.cloudURL,
             user: User.preview
         )) { MainTabFeature() } withDependencies: {
             $0.filesClient = .previewValue

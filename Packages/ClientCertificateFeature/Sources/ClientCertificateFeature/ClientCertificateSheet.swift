@@ -14,9 +14,12 @@ private enum Metrics {
 }
 
 /// Installs, replaces or removes the client certificate for one server. A native form sheet on
-/// the Mac, a design system card sheet everywhere else.
+/// the Mac and iPad, a design system card sheet on iPhone.
 public struct ClientCertificateSheet: View {
     @Bindable var store: StoreOf<ClientCertificateFeature>
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
 
     public init(store: StoreOf<ClientCertificateFeature>) {
         self.store = store
@@ -27,33 +30,39 @@ public struct ClientCertificateSheet: View {
             .interactiveDismissDisabled(store.isImporting)
             .onAppear { store.send(.onAppear) }
             .fileImporter(
-                isPresented: $store.isFileImporterPresented.sending(\.fileImporterPresentationChanged),
+                isPresented: Binding(
+                    get: { store.presentation == .fileImporter },
+                    set: { store.send(.fileImporterPresentationChanged($0)) }
+                ),
                 allowedContentTypes: [.pkcs12]
             ) { result in
                 if case let .success(url) = result {
                     store.send(.filePicked(url))
                 }
             }
-            .dsAlert(isPresented: Binding(get: { store.isConfirmingRemoval }, set: { _ in })) {
+            .dsAlert(isPresented: Binding(get: { store.presentation == .removalConfirmation }, set: { _ in })) {
                 DSAlertSheet(
                     icon: .delete,
                     title: L10n.ClientCertificate.removeTitle,
                     message: L10n.ClientCertificate.removeMessage(store.serverName),
                     confirmTitle: L10n.ClientCertificate.removeConfirm,
-                    dismissTitle: L10n.Common.cancel,
                     role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
                     onConfirm: { store.send(.removeConfirmed) },
                     onDismiss: { store.send(.removeCancelled) }
                 )
             }
     }
 
+    @ViewBuilder
     private var content: some View {
         #if os(macOS)
             ClientCertificateMacForm(store: store)
         #else
-            phoneBody
+            if isRegularLayout {
+                ClientCertificateMacForm(store: store)
+            } else {
+                phoneBody
+            }
         #endif
     }
 
@@ -72,7 +81,7 @@ public struct ClientCertificateSheet: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 if let failure = store.failure, store.pendingFile == nil || failure != .wrongPassword {
-                    DSErrorCard(failure.message)
+                    DSNote(failure.message, kind: .error)
                 }
 
                 DSFieldSection(L10n.ClientCertificate.serverLabel) {
@@ -94,14 +103,14 @@ public struct ClientCertificateSheet: View {
                         Label {
                             Text(file.name).type(.body2(.regular)).lineLimit(1).truncationMode(.middle)
                         } icon: {
-                            IconKit.document.iconFrame(.iconSmall).foregroundStyle(Color.accentText)
+                            IconKit.document.iconFrame(.iconSmall).foregroundStyle(Color.accent)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .dsCard()
                     }
                     DSFieldSection(
                         L10n.ClientCertificate.passwordLabel,
-                        error: store.failure == .wrongPassword ? store.failure?.message : nil
+                        error: store.failure?.passwordFieldError
                     ) {
                         DSSecureField(
                             L10n.ClientCertificate.passwordLabel,

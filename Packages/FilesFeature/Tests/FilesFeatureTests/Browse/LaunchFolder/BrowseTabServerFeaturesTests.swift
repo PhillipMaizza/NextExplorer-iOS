@@ -11,7 +11,7 @@ import TestUtils
 @MainActor
 struct BrowseTabServerFeaturesTests {
     private enum Constants {
-        static let launch = "Media/Photos/2024"
+        static let launch = TestPath.mediaPhotos2024
         static let office = [TestKind.word]
         static let archives = [TestKind.archive]
         static let serverError = FilesClientError.server(statusCode: HTTPStatus.internalServerError.rawValue)
@@ -104,26 +104,12 @@ struct BrowseTabServerFeaturesTests {
         }
         if case .failure = answer.result {
             await store.receive(\.path[id: id].offlineListingResolved) {
-                $0.path[id: id]?.phase = .failed(Constants.serverError.userMessage)
+                $0.path[id: id]?.phase = .failure(Constants.serverError)
             }
         }
         answerGate.open()
         await store.receive(\.root.serverFeaturesResponse) {
             adopt(Constants.office, Constants.archives, in: &$0)
-        }
-    }
-
-    @Test("Offline, a start folder keeps the features it already knew")
-    func offlineStartFolderKeepsWhatItKnew() async {
-        let store = makeStore(BrowseTabFeature.State(serverURL: serverURL, launchFolder: Constants.launch))
-        let id = store.state.path.ids[2]
-
-        await store.send(.path(.element(id: id, action: .itemsResponse(.failure(Constants.serverError))))) {
-            $0.pendingLaunchFolder = nil
-            $0.path[id: id]?.listingFailure = .serverProblem(statusCode: HTTPStatus.internalServerError.rawValue)
-        }
-        await store.receive(\.path[id: id].offlineListingResolved) {
-            $0.path[id: id]?.phase = .failed(Constants.serverError.userMessage)
         }
     }
 

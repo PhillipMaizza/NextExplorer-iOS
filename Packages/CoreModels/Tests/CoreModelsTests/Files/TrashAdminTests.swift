@@ -32,6 +32,14 @@ struct TrashAdminTests {
     }
 
     @Test
+    func versionsSettingsEncodeUnderTheServerKeys() throws {
+        let json = try encoded(VersionsSettings(isEnabled: false, maxPerFile: 7))
+        #expect(json["enabled"] as? Bool == false)
+        #expect(json["maxPerFile"] as? Int == 7)
+        #expect(json["isEnabled"] == nil)
+    }
+
+    @Test
     func emptySectionsTakeTheServersDefaults() throws {
         #expect(try CoreModelsFixture.emptyObject.decode(TrashSettings.self) == TrashSettings())
         #expect(try CoreModelsFixture.emptyObject.decode(VersionsSettings.self) == VersionsSettings())
@@ -102,7 +110,7 @@ struct TrashAdminTests {
 
         #expect(zone.kind == .userVolume)
         #expect(!zone.isAvailable)
-        #expect(zone.reason == "replaced")
+        #expect(zone.reason == .replaced)
         #expect(zone.budgetBytes == nil)
         #expect(zone.usedFraction == 0)
     }
@@ -115,11 +123,6 @@ struct TrashAdminTests {
     @Test(arguments: [(0, 1000, 0.0), (500, 1000, 0.5), (1000, 1000, 1.0), (5000, 1000, 1.0)])
     func theUsedShareIsCappedAtTheWholeBudget(held: Int, budget: Int, fraction: Double) {
         #expect(TrashZone(id: "z", name: "x", usedBytes: held, budgetBytes: budget).usedFraction == fraction)
-    }
-
-    @Test
-    func aZeroBudgetIsNoShare() {
-        #expect(TrashZone(id: "z", name: "x", usedBytes: 100, budgetBytes: 0).usedFraction == 0)
     }
 
     // MARK: Verification
@@ -154,11 +157,6 @@ struct TrashAdminTests {
 }
 
 extension TrashAdminTests {
-    @Test(arguments: [(0, 1000, 0.0), (500, 1000, 0.5), (1000, 1000, 1.0), (5000, 1000, 1.0)])
-    func theUsedFractionIsCappedAtOne(held: Int, budget: Int, fraction: Double) {
-        #expect(TrashZone(id: "z", name: "x", usedBytes: held, budgetBytes: budget).usedFraction == fraction)
-    }
-
     @Test
     func noBudgetMeansNoFraction() {
         #expect(TrashZone(id: "z", name: "x", usedBytes: 100).usedFraction == 0)

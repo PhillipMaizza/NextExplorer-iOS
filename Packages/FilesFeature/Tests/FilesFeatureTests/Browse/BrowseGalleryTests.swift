@@ -18,10 +18,10 @@ struct BrowseGalleryTests {
     }
 
     private let photo = BrowseFixtures.file(TestFile.aPhoto, in: TestFolder.docs)
-    private let notes = BrowseFixtures.file(TestFile.notes, in: TestFolder.docs)
-    private let report = BrowseFixtures.file(TestFile.report, in: TestFolder.docs)
+    private let notes = BrowseFixtures.file(SampleName.notesText, in: TestFolder.docs)
+    private let report = BrowseFixtures.file(SampleName.reportPDF, in: TestFolder.docs)
     private let pointer = BrowseFixtures.file(Constants.pointer, in: TestFolder.docs)
-    private let folder = BrowseFixtures.folder(TestFolder.photos, in: TestFolder.docs)
+    private let folder = BrowseFixtures.folder(SampleName.photos, in: TestFolder.docs)
 
     private func galleryState(previewing item: FileItem) -> BrowseFeature.State {
         var state = BrowseFixtures.loadedState(TestFolder.docs, items: [folder, photo, notes, pointer, report])
@@ -36,8 +36,8 @@ struct BrowseGalleryTests {
         let state = galleryState(previewing: report)
         #expect(state.galleryItems(startingAt: report).map(\.name) == [
             TestFile.aPhoto,
-            TestFile.notes,
-            TestFile.report,
+            SampleName.notesText,
+            SampleName.reportPDF,
         ])
     }
 
@@ -48,14 +48,14 @@ struct BrowseGalleryTests {
             serverURL: BrowseTestSupport.serverURL,
             folderTitle: TestFolder.docs
         )
-        #expect(state.galleryItems(startingAt: report).map(\.name) == [TestFile.report])
+        #expect(state.galleryItems(startingAt: report).map(\.name) == [SampleName.reportPDF])
     }
 
     @Test("A search hit from another folder pages alone, not through the folder on screen")
     func aSearchHitPagesAlone() async {
         let hit = FileItem(
-            name: TestFile.vacationPhoto,
-            path: TestFolder.photos,
+            name: SampleName.vacationJPG,
+            path: SampleName.photos,
             dateModified: MockDate.date,
             size: 0,
             kind: TestKind.photo
@@ -69,13 +69,13 @@ struct BrowseGalleryTests {
         }
         await store.send(.searchResultTapped(SearchResultItem(
             name: hit.name,
-            path: TestFolder.photos,
+            path: SampleName.photos,
             kind: SearchResultItem.fileKind
         ))) {
             $0.isPreviewOutsideListing = true
         }
         await store.receive(.rowTapped(hit)) { $0.previewItem = hit }
-        #expect(store.state.galleryItems(startingAt: hit).map(\.name) == [TestFile.vacationPhoto])
+        #expect(store.state.galleryItems(startingAt: hit).map(\.name) == [SampleName.vacationJPG])
 
         await store.send(.previewDismissed) {
             $0.previewItem = nil
@@ -83,8 +83,8 @@ struct BrowseGalleryTests {
         }
         #expect(store.state.galleryItems(startingAt: report).map(\.name) == [
             TestFile.aPhoto,
-            TestFile.notes,
-            TestFile.report,
+            SampleName.notesText,
+            SampleName.reportPDF,
         ])
     }
 
@@ -92,7 +92,7 @@ struct BrowseGalleryTests {
     func aDeletedFileLeavesTheGallery() {
         var state = galleryState(previewing: notes)
         state.items.remove(id: notes.id)
-        #expect(state.galleryItems(startingAt: notes).map(\.name) == [TestFile.aPhoto, TestFile.report])
+        #expect(state.galleryItems(startingAt: notes).map(\.name) == [TestFile.aPhoto, SampleName.reportPDF])
         state.items.removeAll()
         #expect(state.galleryItems(startingAt: notes).isEmpty)
     }
@@ -102,7 +102,7 @@ struct BrowseGalleryTests {
         #expect(PreviewKind(photo) == .image)
         #expect(PreviewKind(report) == .document)
         #expect(PreviewKind(notes) == .text)
-        #expect(PreviewKind(BrowseFixtures.file(TestFile.clip)) == .media)
+        #expect(PreviewKind(BrowseFixtures.file(SampleName.clipMP4)) == .media)
         #expect(PreviewKind(BrowseFixtures.file(TestFile.archive)) == .archive)
         #expect(PreviewKind(BrowseFixtures.file(Constants.installer)) == .unsupported)
     }
@@ -113,7 +113,7 @@ struct BrowseGalleryTests {
     func aDocumentHoldsTheCoverUntilItsFileIsFetched() {
         var state = galleryState(previewing: report)
         #expect(!state.isPreviewContentReady)
-        state.previewFileURL = URL(fileURLWithPath: TestFile.report)
+        state.previewFileURL = URL(fileURLWithPath: SampleName.reportPDF)
         #expect(state.isPreviewContentReady)
         #expect(galleryState(previewing: photo).isPreviewContentReady)
     }

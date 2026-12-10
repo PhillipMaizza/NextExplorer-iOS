@@ -20,6 +20,16 @@
             case files
             case folders
             case about
+
+            func headerTitle(account: AccountSummary?) -> String? {
+                switch self {
+                case .account: account?.displayName
+                case .appearance: SettingsCategory.appearance.headerTitle
+                case .files: SettingsCategory.files.headerTitle
+                case .folders: SettingsCategory.folders.headerTitle
+                case .about: SettingsCategory.about.headerTitle
+                }
+            }
         }
 
         let lockedAccount: AccountSummary?
@@ -63,13 +73,7 @@
         }
 
         private var title: String? {
-            switch visibleSelection {
-            case .account: lockedAccount?.displayName
-            case .appearance: MacSettingsCategory.appearance.headerTitle
-            case .files: MacSettingsCategory.files.headerTitle
-            case .folders: MacSettingsCategory.folders.headerTitle
-            case .about: MacSettingsCategory.about.headerTitle
-            }
+            visibleSelection.headerTitle(account: lockedAccount)
         }
 
         public var body: some View {
@@ -89,15 +93,15 @@
                     categoryRow(.about, pane: .about)
                 }
             } detail: {
-                MacPaneCard(title: title, subtitle: nil) {
+                PaneCard(title: title, subtitle: nil) {
                     pane
                 }
             }
             .macLicensesSheet(isPresented: $isShowingLicenses)
         }
 
-        private func categoryRow(_ category: MacSettingsCategory, pane: Pane) -> some View {
-            MacSidebarRow(title: category.title, icon: category.icon, isSelected: visibleSelection == pane) {
+        private func categoryRow(_ category: SettingsCategory, pane: Pane) -> some View {
+            SidebarRow(title: category.title, icon: category.icon, isSelected: visibleSelection == pane) {
                 selection = pane
             }
             .macSettingsSidebarRow()
@@ -115,22 +119,22 @@
                     )
                 }
             case .appearance:
-                MacAppearanceSettingsTab {
+                RegularAppearanceSettingsTab {
                     if let lockedAccount {
-                        HStack(spacing: .space12) {
-                            MacNote(L10n.LockedSettings.note(lockedAccount.displayName), kind: .warning)
-                            Button(L10n.LockedSettings.showLockScreen, action: onShowLockScreen)
-                                .buttonStyle(.macDS(.primary, size: .small))
-                                .fixedSize()
-                        }
+                        DSNote(
+                            L10n.LockedSettings.note(lockedAccount.displayName),
+                            kind: .warning,
+                            actionTitle: L10n.LockedSettings.showLockScreen,
+                            action: onShowLockScreen
+                        )
                     }
                 }
             case .files:
-                MacFilesSettingsTab(showHiddenFiles: nil, isOfficeEditorAvailable: false)
+                RegularFilesSettingsTab(showHiddenFiles: nil, isOfficeEditorAvailable: false)
             case .folders:
-                MacFoldersSettingsTab()
+                RegularFoldersSettingsTab()
             case .about:
-                MacSettingsInfoPane(onTip: onTip) { isShowingLicenses = true }
+                RegularSettingsInfoPane(onTip: onTip) { isShowingLicenses = true }
             }
         }
     }
@@ -148,17 +152,17 @@
                     VStack(alignment: .leading, spacing: .zero) {
                         Text(account.displayName)
                             .type(.body1(isSelected ? .semibold : .regular))
-                            .foregroundStyle(Color.macChromeText)
+                            .foregroundStyle(Color.regularChromeText)
                             .lineLimit(1)
                         Text(L10n.Lock.status)
                             .type(.body3(.regular))
-                            .foregroundStyle(Color.macChromeSecondary)
+                            .foregroundStyle(Color.regularChromeSecondary)
                     }
                     Spacer(minLength: .zero)
                 }
                 .padding(.horizontal, .space12)
-                .macSidebarItemFrame(isRail: false, height: Metrics.sidebarRowHeight)
-                .macSidebarSelection(isSelected: isSelected, isHovered: isHovered)
+                .sidebarItemFrame(isRail: false, height: Metrics.sidebarRowHeight)
+                .sidebarSelection(isSelected: isSelected, isHovered: isHovered)
             }
             .buttonStyle(.plain)
             .frame(maxWidth: .infinity)
@@ -174,32 +178,32 @@
         let onSignOut: () -> Void
 
         var body: some View {
-            MacFormPage {
+            FormPage {
                 VStack(alignment: .leading, spacing: .space8) {
-                    MacFormGroup {
-                        MacFormRow {
+                    FormGroup {
+                        FormRow {
                             HStack(spacing: .space12) {
                                 MacLockedAvatar(name: account.displayName, size: Metrics.paneAvatarSize)
-                                MacFormRowTitle(title: account.displayName, subtitle: account.serverHost)
+                                FormRowTitle(title: account.displayName, subtitle: account.serverHost)
                             }
                         } control: {
-                            MacChip(text: L10n.Lock.status, tone: .amber)
+                            DSChip(text: L10n.Lock.status, tone: .amber)
                         }
                         if let policy = account.requireSignIn {
-                            MacValueRow(L10n.RequireSignIn.sectionLock, policy.lockAfter.title)
-                            MacValueRow(
+                            RegularValueRow(L10n.RequireSignIn.sectionLock, policy.lockAfter.title)
+                            RegularValueRow(
                                 L10n.RequireSignIn.keepOfflineFiles,
                                 policy.shouldKeepOfflineFiles ? L10n.Common.on : L10n.Common.off
                             )
                         }
                     }
-                    MacFormFootnote(L10n.LockedSettings.accountFooter)
+                    FormFootnote(L10n.LockedSettings.accountFooter)
                 }
                 HStack(spacing: .space8) {
                     Button(L10n.LockedSettings.showLockScreen, action: onShowLockScreen)
-                        .buttonStyle(.macDS(.primary))
+                        .buttonStyle(.regularDS(.primary))
                     Button(L10n.MacSettings.signOut, role: .destructive, action: onSignOut)
-                        .buttonStyle(.macDS(.secondary))
+                        .buttonStyle(.regularDS(.secondary))
                 }
             }
         }
@@ -217,9 +221,9 @@
                         .scaledToFit()
                         .bold()
                         .frame(width: Metrics.badgeGlyphSize, height: Metrics.badgeGlyphSize)
-                        .foregroundStyle(Color.macChromeText)
+                        .foregroundStyle(Color.regularChromeText)
                         .frame(width: Metrics.badgeSize, height: Metrics.badgeSize)
-                        .background(Circle().fill(Color.macChrome))
+                        .background(Circle().fill(Color.regularChrome))
                         .offset(x: Metrics.badgeOffset, y: Metrics.badgeOffset)
                 }
                 .accessibilityHidden(true)
@@ -280,7 +284,7 @@
         static let lockedPreview = AccountSummary(
             id: "a",
             username: User.preview.username,
-            serverURL: URL(string: "https://files.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: ServerSettingsPreview.serverURL,
             isActive: false,
             requireSignIn: RequireSignIn(),
             isLocked: true

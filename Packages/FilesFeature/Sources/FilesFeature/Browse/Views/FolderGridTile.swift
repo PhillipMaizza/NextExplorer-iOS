@@ -1,4 +1,5 @@
 import AppStorageKeys
+import CoreModels
 import DesignSystem
 import Localization
 import SwiftUI
@@ -18,7 +19,7 @@ private enum Constants {
     static let cornerInset: CGFloat = .space12
     static let trailingSpacing: CGFloat = .space4
     static let selectionSize: CGFloat = .size24
-    static let selectionRingWidth: CGFloat = 3
+    static let selectionRingWidth: CGFloat = .borderWidthStrong
     static let hiddenOpacity: Double = .opacityHalf
     static let fullOpacity: Double = 1
     static let previewWidth: CGFloat = 180
@@ -37,6 +38,7 @@ struct FolderGridTile<Icon: View>: View {
     var matchedSource: PreviewMatchedSource?
     @ViewBuilder let icon: () -> Icon
     @Environment(\.gridTileSelection) private var selection
+    @Environment(\.colorScheme) private var colorScheme
     @AppStorage(AppStorageKeys.thumbnailSize) private var thumbnailSizeRaw = ThumbnailSize.medium.rawValue
 
     private var size: ThumbnailSize {
@@ -64,7 +66,7 @@ struct FolderGridTile<Icon: View>: View {
                 GridTileName(
                     name: name,
                     type: size.isDense ? .body3(.semibold) : .body2(.semibold),
-                    style: selection.isHighlighted ? .link : isHidden ? .tertiary : .primaryOnSurface,
+                    style: selection.nameStyle(isHidden: isHidden),
                     isFavorite: isFavorite
                 )
                 if let sizeText {
@@ -76,14 +78,14 @@ struct FolderGridTile<Icon: View>: View {
         }
         .padding(size.isDense ? Constants.densePadding : Constants.padding)
         .frame(maxWidth: .infinity, minHeight: minimumHeight, alignment: .topLeading)
-        .background(Color.backgroundSecondary, in: shape)
+        .background(colorScheme.cardFill, in: shape)
         .overlay(alignment: .topTrailing) {
             HStack(spacing: Constants.trailingSpacing) {
                 if isLaunchFolder {
                     GridTileMark(icon: IconKit.homeFill, label: L10n.Settings.rowOpensAtLaunch)
                 }
                 if isAvailableOffline {
-                    GridTileMark(icon: IconKit.availableOffline, label: L10n.Offline.badgeAvailable)
+                    GridTileMark(icon: IconKit.downloadFill, label: L10n.Offline.badgeAvailable, tint: .tertiaryDS)
                 }
                 if isOpening {
                     DSSpinner()
@@ -130,8 +132,8 @@ private func previewFolder(
 #Preview("States") {
     VStack(spacing: .space12) {
         HStack(alignment: .top, spacing: .space12) {
-            previewFolder("Documents")
-            previewFolder("Photos", isFavorite: true, isAvailableOffline: true)
+            previewFolder(SampleName.documents)
+            previewFolder(SampleName.photos, isFavorite: true, isAvailableOffline: true)
         }
         HStack(alignment: .top, spacing: .space12) {
             previewFolder("A folder with a name long enough to wrap", sizeText: nil)
@@ -146,7 +148,7 @@ private func previewFolder(
     HStack(alignment: .top, spacing: .space12) {
         previewFolder("Music")
             .dsGridTile(isSelecting: true, isSelected: false)
-        previewFolder("Projects", isFavorite: true)
+        previewFolder(SampleName.projects, isFavorite: true)
             .dsGridTile(isSelecting: true, isSelected: true)
     }
     .padding(.space16)

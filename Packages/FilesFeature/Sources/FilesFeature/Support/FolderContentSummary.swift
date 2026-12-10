@@ -4,6 +4,8 @@ import Foundation
 import Localization
 
 enum FolderContentSummary {
+    static let minimumCrumbs = 2
+
     static func text(folders: Int, files: Int) -> String? {
         switch (folders, files) {
         case (0, 0): nil
@@ -29,10 +31,7 @@ extension BrowseFeature.State {
     }
 
     var headerCrumbs: [PathCrumb] {
-        #if os(macOS)
-            PathCrumb.trail(for: directoryPath, title: title, shareName: shareName)
-        #else
-            []
-        #endif
+        let trail = PathCrumb.trail(for: directoryPath, title: title, shareName: shareName)
+        return trail.count >= FolderContentSummary.minimumCrumbs ? trail : []
     }
 }

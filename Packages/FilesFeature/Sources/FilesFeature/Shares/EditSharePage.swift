@@ -16,12 +16,12 @@
     /// scrolled to Expires with the calendar open.
     struct EditSharePage: View {
         @Bindable var store: StoreOf<EditShareFeature>
-        @State private var isCalendarShown: Bool
+        @State private var calendar: DisclosureState
         @State private var isShowingPeople = false
 
         init(store: StoreOf<EditShareFeature>) {
             self.store = store
-            _isCalendarShown = State(initialValue: store.isExpired)
+            _calendar = State(initialValue: DisclosureState(isExpanded: store.isExpired))
         }
 
         private var discardBinding: Binding<Bool> {
@@ -33,7 +33,7 @@
             ScrollViewReader { proxy in
                 DSGroupedList {
                     if let errorMessage = store.errorMessage ?? store.usersPhase.errorMessage {
-                        Section { DSErrorCard(errorMessage).clearRow() }
+                        Section { DSNote(errorMessage, kind: .error).clearRow() }
                     }
                     labelSection
                     audienceSection
@@ -41,7 +41,7 @@
                     if store.target == .anyone {
                         passwordSection
                     }
-                    EditShareExpirySection(store: store, isCalendarShown: $isCalendarShown)
+                    EditShareExpirySection(store: store, calendar: $calendar)
                         .id(Constants.expiryAnchor)
                 }
                 .sharedSheetList()
@@ -69,7 +69,6 @@
                     confirmTitle: L10n.EditShare.discard,
                     dismissTitle: L10n.EditShare.keepEditing,
                     role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
                     onConfirm: { store.send(.discardConfirmed) },
                     onDismiss: { store.send(.discardCancelled) }
                 )
@@ -205,7 +204,7 @@
                     SecureField(
                         L10n.Common.password,
                         text: $store.newPassword.sending(\.newPasswordChanged),
-                        prompt: Text(store.share.hasPassword ? L10n.EditShare.passwordKeepHint : L10n.Common.password)
+                        prompt: Text(store.share.passwordPrompt)
                     )
                     .type(.body2(.regular), style: .primaryOnSurface)
                     .textContentType(.newPassword)
@@ -214,13 +213,12 @@
                 DSFieldLabel(L10n.Common.password)
             } footer: {
                 if let error = store.fieldError, error == .passwordRequired {
-                    Text(error.message).type(.body3(.regular), style: .error)
+                    DSNote(error.message, kind: .error)
                 }
             }
         }
     }
 
-    /// An edit store for a share over the mock services, for the edit pages' previews.
     @MainActor
     func editSharePreviewStore(
         _ share: Share,
@@ -233,7 +231,6 @@
         }
     }
 
-    /// The edit page over the mock services, opened inside a navigation stack like the sheet does.
     @MainActor
     private func editSharePreview(
         _ share: Share,
@@ -269,7 +266,7 @@
     #Preview("Saving") {
         editSharePreview(.previewCard()) {
             $0.label = "Renamed"
-            $0.isSaving = true
+            $0.stage = .saving
         }
     }
 
@@ -282,7 +279,7 @@
 
     #Preview("iPad tiles") {
         editSharePreview(.previewCard(target: .users))
-            .environment(\.horizontalSizeClass, .regular)
+            .environment(\.screen, .padLandscape)
     }
 
     #Preview("Large type") {

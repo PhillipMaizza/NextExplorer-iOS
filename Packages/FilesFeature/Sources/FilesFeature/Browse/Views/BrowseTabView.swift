@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import DesignSystem
 import FilesClient
 import SwiftUI
@@ -21,12 +22,15 @@ struct BrowseTabView: View {
         }
         .platformAccentTint()
         .instantPushOnMac(depth: store.path.count)
+        #if os(iOS)
+            .modifier(PadFolderInspector(screen: store.visibleScreen))
+        #endif
         #if os(macOS)
-            .transformPreference(MacEmptyGuideKey.self) { guide in
-                if !isRootVisible {
-                    guide = nil
-                }
+        .transformPreference(MacEmptyGuideKey.self) { guide in
+            if !isRootVisible {
+                guide = nil
             }
+        }
         #endif
     }
 
@@ -41,7 +45,7 @@ struct BrowseTabView: View {
     BrowseTabView(
         store: Store(
             initialState: BrowseTabFeature.State(
-                serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+                serverURL: SampleServer.url
             )
         ) {
             BrowseTabFeature()

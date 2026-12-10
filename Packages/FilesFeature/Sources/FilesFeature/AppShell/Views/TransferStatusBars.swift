@@ -26,7 +26,6 @@ struct TransferStatusBars: View {
         }
     }
 
-    /// The same pill the downloads use, for a run that makes files available offline.
     @ViewBuilder
     private var offlineStatusBar: some View {
         let progress = store.offlineProgress
@@ -60,7 +59,7 @@ struct TransferStatusBars: View {
                 title: uploadBarTitle,
                 progress: store.uploads.currentJob?.progress ?? 0,
                 cancelLabel: L10n.Uploads.cancelAll,
-                onTap: { store.send(.uploads(.barTapped)) },
+                onTap: { store.send(.transferSheetPresented(.uploads)) },
                 onCancelAll: { store.send(.uploads(.cancelAllTapped), animation: DSMotion.stateFade) }
             )
         } else {
@@ -69,7 +68,7 @@ struct TransferStatusBars: View {
                 label: count == 1 ? L10n.Uploads.barFailedOne : L10n.Uploads.barFailedMany(count),
                 onRetry: { store.send(.uploads(.retryAllFailedTapped), animation: DSMotion.stateFade) },
                 onDismiss: { store.send(.uploads(.clearFinishedTapped), animation: DSMotion.stateFade) },
-                onTap: { store.send(.uploads(.barTapped)) }
+                onTap: { store.send(.transferSheetPresented(.uploads)) }
             )
         }
     }
@@ -84,7 +83,7 @@ struct TransferStatusBars: View {
                 progress: queue.currentJob?.progress,
                 detail: queue.currentJob.flatMap { DownloadProgressText.detail(for: $0, locale: locale) },
                 cancelLabel: L10n.DownloadQueue.cancelAll,
-                onTap: { store.send(.downloadQueue(.barTapped)) },
+                onTap: { store.send(.transferSheetPresented(.downloads)) },
                 onCancelAll: { store.send(.downloadQueue(.cancelAllTapped), animation: DSMotion.stateFade) }
             )
         } else {
@@ -95,22 +94,19 @@ struct TransferStatusBars: View {
                         .barFailedMany(queue.failedCount),
                 onRetry: { store.send(.downloadQueue(.retryAllFailedTapped), animation: DSMotion.stateFade) },
                 onDismiss: { store.send(.downloadQueue(.clearFinishedTapped), animation: DSMotion.stateFade) },
-                onTap: { store.send(.downloadQueue(.barTapped)) }
+                onTap: { store.send(.transferSheetPresented(.downloads)) }
             )
         }
     }
 
     /// The file an offline run is fetching, or that it is still working out what to fetch.
     var offlineBarTitle: String {
-        let progress = store.offlineProgress
-        return progress.phase == .downloading && !progress.currentName.isEmpty
-            ? L10n.Offline.downloadingName(progress.currentName)
-            : L10n.Offline.preparing
+        store.offlineProgress.barTitle
     }
 
     /// `nil` while the run prepares, so the bar shows an indeterminate progress.
     var offlineBarProgress: Double? {
-        store.offlineProgress.phase == .downloading ? store.offlineProgress.fractionComplete : nil
+        store.offlineProgress.barProgress
     }
 
     var downloadBarTitle: String {

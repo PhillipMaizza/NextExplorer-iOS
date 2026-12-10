@@ -1,4 +1,5 @@
 import AVFoundation
+import CoreModels
 import DesignSystem
 import Foundation
 import NetworkClient
@@ -9,7 +10,7 @@ import NetworkClient
 enum AudioArtwork {
     private enum Constants {
         /// A tag can hold art of any size; more than this is not loaded for a thumbnail.
-        static let maxArtworkBytes = 16 * 1024 * 1024
+        static let maxArtworkBytes = 16 * ByteSize.mebibyte
     }
 
     /// The art of the file at `url`, decoded to at most `maxPixel`; `nil` when it has none.

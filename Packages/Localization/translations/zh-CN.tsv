@@ -2,6 +2,7 @@
 common.cancel	取消
 common.save	保存
 common.edit	编辑
+common.create	创建
 common.retry	重试
 common.delete	删除
 common.remove	移除
@@ -69,14 +70,14 @@ browse.actionRefreshSize	刷新大小
 browse.actionExtract	解压
 browse.actionExtractHere	解压到此处
 browse.actionVersions	版本
-browse.actionShowAllVersions	显示所有版本…
+browse.actionShowAllVersions	显示所有版本
 browse.downloadAsTitle	将 %lld 个项目下载为
 browse.downloadOneArchive	一个压缩包
 browse.downloadSeparateFiles	单独的文件
 browse.downloadSeparateFilesHint	每个文件夹各自成为一个 ZIP。
 browse.downloadSaveTo	存储到
 browse.downloadToFilesApp	文件
-browse.downloadToShareSheet	共享…
+browse.downloadToShareSheet	共享
 browse.actionCompress	压缩
 browse.actionDownload	下载
 browse.actionAddToFavorites	添加到收藏
@@ -112,8 +113,8 @@ browse.destinationPickerMoveTitle	移动到
 browse.destinationPickerConfirmMove	移动到此处
 browse.destinationPickerCopyTitle	拷贝到
 browse.destinationPickerConfirmCopy	拷贝到此处
-browse.actionMoveTo	移动到…
-browse.actionCopyTo	拷贝到…
+browse.actionMoveTo	移动到
+browse.actionCopyTo	拷贝到
 browse.destinationPickerNoFolders	此处没有文件夹
 browse.destinationPickerLoadFailed	无法加载文件夹。
 browse.destinationPickerRecent	最近使用
@@ -429,6 +430,8 @@ settings.clearCacheMessage	这会清除此账户用于离线的缓存预览、�
 settings.signOutAlertTitle	退出登录？
 settings.signOutMessage	您需要重新登录才能访问您的文件。
 settings.signOutButton	退出登录
+settings.switchAccountButton	切换
+settings.signOutOfAccount	退出 %@
 settings.signingOut	正在退出登录…
 settings.dateFormatNavigationTitle	日期格式
 settings.dateFormatShowTime	显示时间
@@ -657,7 +660,6 @@ browse.searchTooShort	至少输入 %lld 个字符以搜索子文件夹。
 browse.searchStoppedEarly	搜索已达到时间限制而停止。以下是目前找到的结果。
 browse.searchFirstOnly	前 %lld 个结果。缩小搜索范围以查看更多。
 browse.searchShowMore	显示更多
-browse.searchMatchColumn	匹配
 browse.searchMatchedByName	名称
 browse.searchMatchedByContent	内容
 browse.searchMatchedByBoth	名称和内容
@@ -742,7 +744,7 @@ offline.preferOfflineToggle	播放已下载的副本
 offline.preferOfflineSubtitle	可用时使用已下载的视频而非流式播放。
 offline.tunnelSpeedNote	通过远程隧道访问服务器可能会降低下载速度。下载大文件时，请连接到同一网络并使用服务器的本地地址。
 menu.about	关于 NextExplorer
-menu.rateApp	为 NextExplorer 评分…
+menu.rateApp	为 NextExplorer 评分
 menu.support	NextExplorer 支持
 menu.redo	重做
 menu.undo	撤销
@@ -760,7 +762,7 @@ browse.clipboardCutOne	%@ 已准备移动
 browse.clipboardCutMany	%lld 个项目已准备移动
 menu.enclosingFolder	上层文件夹
 common.more	更多
-openWith.print	打印…
+openWith.print	打印
 select.slideTipTitle	滑动选择
 select.slideTipMessage	用手指横向滑过项目，即可一次选择多个。
 settings.rowAppearance	外观
@@ -787,12 +789,11 @@ downloadQueue.timeLeft	剩余 %@
 browse.sectionPersonal	个人
 browse.downloadSavedTo	已保存到 %@
 browse.downloadSavedAllTo	已将 %1$lld 项保存到 %2$@
-macSettings.labelFormat	%@：
-macSettings.addAccount	添加账户…
+macSettings.addAccount	添加账户
 macSettings.accountSettings	账户设置
 macSettings.switchAccountHeader	切换账户
-macSettings.changePassword	更改密码…
-macSettings.signOut	退出登录…
+macSettings.changePassword	更改密码
+macSettings.signOut	退出登录
 macSettings.switchAccount	切换到此账户
 macSettings.username	用户名
 macSettings.email	电子邮件
@@ -803,7 +804,7 @@ macSettings.status	状态
 macSettings.statusSignedIn	已登录
 macSettings.cache	缓存
 macSettings.cachedFiles	缓存的文件
-macSettings.support	帮助与支持…
+macSettings.support	帮助与支持
 macSettings.permission	权限
 macSettings.icon	图标
 menu.go	前往
@@ -817,13 +818,12 @@ fileInfo.rowSoftware	软件
 fileInfo.sectionVersions	版本
 fileInfo.versionsNone	没有更早的版本
 fileInfo.versionsLoadFailed	无法载入版本。请检查连接后重试。
-fileInfo.versionRestore	恢复…
+fileInfo.versionRestore	恢复
 fileInfo.restoreTitle	恢复此版本？
 fileInfo.restoreMessage	文件将恢复到 %@ 时的状态。当前内容会保留为一个版本。
 fileInfo.restoreConfirm	恢复
 fileInfo.sectionSharing	共享
 fileInfo.notShared	没有共享链接
-fileInfo.createLink	创建链接
 fileInfo.newLink	新链接
 fileInfo.versionCurrent	当前
 fileInfo.quickFavorite	收藏
@@ -831,10 +831,11 @@ fileInfo.versionActions	版本操作
 fileInfo.versionViewText	查看文本
 fileInfo.versionTextTruncated	仅显示此版本的开头部分。
 fileInfo.versionReplaced	已替换 %@。
-fileInfo.versionDownload	下载…
+fileInfo.versionRestored	已恢复 %@ 的早期版本。
+fileInfo.versionDownload	下载
 fileInfo.versionSaveCopy	存储为副本
-fileInfo.versionRename	重新命名…
-fileInfo.versionReplace	替换其他文件…
+fileInfo.versionRename	重新命名
+fileInfo.versionReplace	替换其他文件
 fileInfo.replaceTitle	替换此文件？
 fileInfo.replaceMessage	%1$@ 将被 %2$@ 的版本替换，其当前内容会保留为一个版本。
 fileInfo.renameTitle	重新命名版本
@@ -842,14 +843,14 @@ fileInfo.renamePlaceholder	版本名称
 fileInfo.versionPin	保留此版本
 fileInfo.versionUnpin	不再保留此版本
 fileInfo.versionKept	已保留
-fileInfo.versionDelete	删除…
+fileInfo.versionDelete	删除
 fileInfo.deleteTitle	删除此版本？
-fileInfo.deleteAll	删除所有版本…
+fileInfo.deleteAll	删除所有版本
 fileInfo.deleteAllTitle	删除所有版本？
 fileInfo.deleteMessage	删除的版本无法恢复。文件本身保持不变。
-macSettings.choose	选取…
+macSettings.choose	选取
 menu.forward	前进
-menu.goToFolder	前往文件夹…
+menu.goToFolder	前往文件夹
 menu.goToFolderTitle	前往文件夹：
 menu.copyPath	拷贝路径
 menu.recentFolders	最近使用的文件夹
@@ -1160,7 +1161,7 @@ versionedFiles.newest	最新：%@
 versionedFiles.versionPinned	已固定
 versionedFiles.versionUnavailable	不可用
 versionedFiles.versionBy	作者：%@
-versionedFiles.deleteSelectedNone	勾选要删除的版本
+versionedFiles.deleteSelectedNone	删除所选
 versionedFiles.deleteSelected	删除所选（%lld）
 versionedFiles.deleteAll	删除所有版本
 versionedFiles.confirmAllTitle	删除“%@”的所有版本？
@@ -1246,7 +1247,7 @@ twoFactor.copyCodesButton	拷贝恢复码
 twoFactor.copyKeyAccessibilityLabel	拷贝设置密钥
 twoFactor.enrollIntro	使用验证器 App 扫描此二维码，或手动输入密钥。然后输入 App 显示的 6 位验证码。
 twoFactor.keyLabel	设置密钥
-twoFactor.manageButton	管理…
+twoFactor.manageButton	管理
 twoFactor.navigationTitle	双重认证
 twoFactor.newCodesButton	获取新的恢复码
 twoFactor.offIntro	为登录添加第二步验证。输入密码后，您还需要输入验证器 App 中的验证码。
@@ -1280,7 +1281,6 @@ search.onDevice	在此设备上
 search.remote	远程
 search.inOtherFolders	在其他文件夹中
 search.volumes	卷
-search.noMatchesAnywhere	任何位置都没有“%@”的结果。
 search.nothingInThisFolder	此文件夹中没有名称为或包含“%@”的内容。
 search.showAllEverywhere	显示所有位置的结果
 offline.tabEmpty	目前还没有可离线使用的内容。请在文件或文件夹上选择“可离线使用”。
@@ -1336,7 +1336,7 @@ trash.deletedByShareLink	共享链接
 trash.deletedByUnknown	未知
 trash.deletedBy	删除者：%@
 trash.restore	还原
-trash.restoreTo	还原到…
+trash.restoreTo	还原到
 trash.restoreToTitle	还原到
 trash.restoreHere	恢复到此处
 trash.restoreFolder	还原整个文件夹
@@ -1459,6 +1459,7 @@ requireSignIn.toggle	要求登录
 # Mac empty state guides.
 emptyGuide.goToBrowse	前往浏览
 emptyGuide.favoritesTitle	一键直达文件夹
+emptyGuide.favoritesTitleTouch	轻点一下直达文件夹
 emptyGuide.favoritesBody	在“浏览”中右键点按文件夹并选择“%1$@”。\n它会显示在这里，用“%2$@”可为它设置名称、颜色和图标。
 emptyGuide.favoritesBodyTouch	在“浏览”中按住文件夹并选择“%1$@”。\n它会显示在这里，用“%2$@”可为它设置名称、颜色和图标。
 emptyGuide.sharedTitle	通过链接共享
@@ -1498,7 +1499,12 @@ emptyGuide.serverProblemTitle	服务器遇到了问题
 emptyGuide.serverProblemBody	现在无法打开此文件夹。服务器可能繁忙或正在重启，通常再试一次就可以。
 emptyGuide.goBack	返回
 emptyGuide.errorCode	错误 %lld
-browse.serverProblemFooter	服务器遇到了问题。
+emptyGuide.searchNoMatchesTitle	没有“%@”的结果
+emptyGuide.searchNoMatchesTip	请检查拼写，或在所有文件夹中搜索。
+emptyGuide.searchNoMatchesAnywhereTip	请检查拼写，或尝试输入名称的一部分。
+emptyGuide.searchFailedTitle	搜索未完成
+emptyGuide.clearSearch	清除搜索
+emptyGuide.searchFailedBanner	服务器搜索未完成。
 settings.sectionFolders	文件夹
 browse.actionOpenAtLaunch	启动时打开
 browse.actionStopOpeningAtLaunch	停止启动时打开
@@ -1508,7 +1514,8 @@ settings.rowOpensAtLaunch	启动时打开
 settings.launchFolderTopLevel	顶层
 settings.launchFolderClear	清除
 settings.launchFolderFooter	长按任意文件夹并选择“启动时打开”，或轻点上方的文件夹即可更改。仅限此服务器上的 %@。
-settings.launchFolderFooterMac	右键点按文件夹并选择“启动时打开”，或点按“选择…”即可更改。
+settings.launchFolderFooterMac	右键点按文件夹并选择“启动时打开”，或点按“选择”即可更改。
+settings.launchFolderFooterTouch	按住文件夹并选择“启动时打开”，或轻点“选择”即可更改。
 settings.launchFolderAccount	此服务器上的 %@
 media.playbackSpeed	播放速度
 media.speedValue	%@×
@@ -1518,3 +1525,26 @@ officeEditor.saving	正在保存…
 officeEditor.saved	已保存所有更改
 officeEditor.viewOnly	仅查看
 browse.actionPreview	预览
+browse.searchInspectorTitle	未选择结果
+browse.searchInspectorTip	选择一个结果，查看它的位置和匹配方式。
+fileInfo.rowMatched	匹配
+fileInfo.rowLine	行
+fileInfo.quickShowInFolder	在文件夹中显示
+emptyGuide.listFailedTitle	无法连接服务器
+emptyGuide.listFailedChecks	请检查以下几项，然后重试：
+emptyGuide.listFailedNetwork	Wi-Fi 或其他网络已打开
+emptyGuide.listFailedVPN	VPN 已连接（如服务器需要）
+emptyGuide.listFailedServer	服务器正在 %@ 上运行
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	打开离线
+emptyGuide.listFailedOfflineTitle	你已离线
+emptyGuide.listFailedServerBody	服务器可能正忙或正在重启，重试通常可以解决。
+emptyGuide.listFailedNoAccessTitle	你没有访问权限
+emptyGuide.listFailedNoAccessBody	请让服务器管理员为你的账户授予访问权限。
+emptyGuide.listFailedOtherTitle	无法载入此列表
+emptyGuide.listFailedOtherBody	请稍后重试。如果反复出现，下方的详细信息可以帮助服务器管理员。
+macSettings.addAccountOnHeader	添加账户到
+macSettings.anotherServer	其他服务器
+macSettings.anotherServerDetail	输入服务器地址
+login.errorAccountAlreadyAdded	你已以 %@ 的身份登录。请改为切换到该账户。
+common.saveFailed	无法存储。请重试。

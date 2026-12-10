@@ -9,7 +9,7 @@ public struct SearchTerm: Equatable, Sendable {
     private let words: Glob?
 
     public init(_ query: String) {
-        text = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        text = query.trimmed
         needle = Self.folded(text)
         glob = Glob(text)
         words = glob == nil ? Self.wordsPattern(text).flatMap(Glob.init) : nil

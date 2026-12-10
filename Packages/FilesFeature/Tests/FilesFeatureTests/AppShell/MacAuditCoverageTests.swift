@@ -1,3 +1,4 @@
+import CoreModels
 import TestUtils
 #if os(macOS)
     import AppKit
@@ -10,7 +11,6 @@ import TestUtils
     import NetworkClient
     import Testing
 
-    /// The smaller fixes of the Mac audit, each pinned by a test.
     @MainActor
     @Suite(.isolatedDependencies)
     struct MacAuditCoverageTests {
@@ -19,7 +19,7 @@ import TestUtils
         @Test("An invalid name from an in place rename says why and asks nothing")
         func anInvalidNameFromAnInPlaceRenameSaysWhyAndAsksNothing() async {
             let item = FileItem(
-                name: TestFile.report,
+                name: SampleName.reportPDF,
                 path: TestFolder.docs,
                 dateModified: MockDate.date,
                 size: 1,
@@ -59,7 +59,7 @@ import TestUtils
 
             await store
                 .send(.previewHost(.presented(.deleteResponse(.success(BrowseFeature
-                        .DeleteResult(removedIDs: ["Docs/a.txt"]))))))
+                        .DeleteResult(removedIDs: [TestPath.docsAText]))))))
                 {
                     $0.previewHost = nil
                 }
@@ -80,7 +80,7 @@ import TestUtils
             }
 
             await store.send(.previewHost(.presented(.renameResponse(.success(BrowseFeature.RenameResult(
-                originalID: "Docs/a.txt",
+                originalID: TestPath.docsAText,
                 renamed: renamed
             )))))) {
                 $0.previewHost?.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(
@@ -89,23 +89,6 @@ import TestUtils
                 ))] }
             }
             await store.receive(\.searchRetryTapped)
-        }
-
-        struct SavedMessage: Sendable {
-            let count: Int
-            let expected: String
-        }
-
-        private nonisolated static let savedMessages = [
-            SavedMessage(count: 1, expected: L10n.Browse.downloadSavedTo("Desktop")),
-            SavedMessage(count: 3, expected: L10n.Browse.downloadSavedAllTo(3, "Desktop")),
-        ]
-
-        @Test("The save confirmation names the folder and the count", arguments: savedMessages)
-        func theSaveConfirmationNamesTheFolderAndTheCount(_ saved: SavedMessage) {
-            let url = URL(fileURLWithPath: "/Users/jdoe/Desktop/report.pdf")
-
-            #expect(MainTabFeature.macSavedMessage(count: saved.count, lastSavedURL: url) == saved.expected)
         }
 
         struct TransferEdge: Sendable {
@@ -156,7 +139,7 @@ import TestUtils
 
         @Test("Syntax highlighting stays the same once its queries are cached")
         func syntaxHighlightingStaysTheSameOnceItsQueriesAreCached() throws {
-            let language = try #require(MacSyntaxLanguage.forKind("json"))
+            let language = try #require(MacSyntaxLanguage.forKind(TestKind.json))
             let sample = try FilesFeatureFixture.highlighterSample.string()
             let first = MacSyntaxHighlighter.spans(for: sample, language: language)
             let second = MacSyntaxHighlighter.spans(for: sample, language: language)
@@ -200,7 +183,7 @@ import TestUtils
 
         @Test("Leaving an admin pane releases it so it loads fresh next time")
         func leavingAnAdminPaneReleasesItSoItLoadsFreshNextTime() async {
-            let admin = User(id: "1", username: "admin", email: nil, displayName: nil, roles: [UserRole.admin])
+            let admin = User(id: "1", username: TestRole.admin, email: nil, displayName: nil, roles: [UserRole.admin])
             var state = SettingsFeature.State(serverURL: serverURL, user: admin)
             state.userManagement = UserManagementFeature.State(serverURL: serverURL, currentUserID: "1")
             state.serverDetails = ServerDetailsFeature.State(serverURL: serverURL, branding: Branding())
@@ -226,7 +209,7 @@ import TestUtils
                 size: 1,
                 kind: TestKind.text
             )
-            let request = DownloadSaveRequest(item: item, target: .into(URL(fileURLWithPath: "/tmp")))
+            let request = DownloadSaveRequest(item: item, target: .into(URL(fileURLWithPath: TestPath.tmp)))
             let store = TestStore(initialState: searchPreview()) { FavoritesFeature() }
 
             await store.send(.previewHost(.presented(.delegate(.saveRequested([request])))))

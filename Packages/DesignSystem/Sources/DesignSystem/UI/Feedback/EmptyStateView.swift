@@ -10,6 +10,32 @@ private enum Constants {
     static let pulseDuration: Double = 2.4
 }
 
+private enum EntrancePhase {
+    case entering
+    case settled
+
+    var iconScale: CGFloat {
+        switch self {
+        case .entering: 1
+        case .settled: Constants.pulseScale
+        }
+    }
+
+    var contentOpacity: Double {
+        switch self {
+        case .entering: 0
+        case .settled: 1
+        }
+    }
+
+    var contentOffset: CGFloat {
+        switch self {
+        case .entering: .space8
+        case .settled: 0
+        }
+    }
+}
+
 /// The icon and message placeholder shown across the app for load error, empty and no
 /// search results states. Pass `retry` for the error case, since an empty error list often
 /// can't be pulled to refresh and needs its own button. `BrowseContentView`'s no search
@@ -26,22 +52,49 @@ public struct EmptyStateView: View {
     }
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var isPulsing = false
-    @State private var hasAppeared = false
+    @State private var phase = EntrancePhase.entering
+
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
 
     public var body: some View {
         #if os(macOS)
-            // The Mac's own empty state, with Retry as a button under the message.
-            ContentUnavailableView {
-                Label { Text(message) } icon: { icon }
-            } actions: {
-                if let retry {
-                    Button(L10n.Common.retry, action: retry)
-                }
-            }
+            guide
         #else
-            phoneBody
+            if isRegularLayout {
+                guide
+            } else {
+                phoneBody
+            }
         #endif
+    }
+
+    private var contentPhase: EntrancePhase {
+        reduceMotion ? .settled : phase
+    }
+
+    private var guide: some View {
+        let parts = Self.headlineAndDetail(message)
+        return EmptyGuide(title: parts.headline) {
+            EmptyGuideTile(icon: icon, tone: retry == nil ? .accent : .negative)
+        } detail: {
+            if let detail = parts.detail {
+                Text(detail)
+                    .type(.body1(.regular), style: .secondary)
+            }
+            if let retry {
+                Button(L10n.Common.retry, action: retry)
+                    .buttonStyle(.regularDS(.primary))
+                    .padding(.top, .space16)
+            }
+        }
+    }
+
+    static func headlineAndDetail(_ message: String) -> (headline: String, detail: String?) {
+        guard let end = message.range(of: ". ") else { return (message, nil) }
+        let detail = message[end.upperBound...].trimmingCharacters(in: .whitespaces)
+        return (String(message[..<end.lowerBound]) + ".", detail.isEmpty ? nil : detail)
     }
 
     private var phoneBody: some View {
@@ -55,7 +108,7 @@ public struct EmptyStateView: View {
                     ? nil
                     : DSMotion.pulse(duration: Constants.pulseDuration))
                 {
-                    $0.scaleEffect(isPulsing ? Constants.pulseScale : 1)
+                    $0.scaleEffect(phase.iconScale)
                 }
             Text(message).type(.body1(.regular), style: .secondary)
             if let retry {
@@ -68,12 +121,11 @@ public struct EmptyStateView: View {
         // (not value based) so the view's first layout is never animated along with them.
         .animation(DSMotion.appear) {
             $0
-                .opacity(hasAppeared || reduceMotion ? 1 : 0)
-                .offset(y: hasAppeared || reduceMotion ? 0 : .space8)
+                .opacity(contentPhase.contentOpacity)
+                .offset(y: contentPhase.contentOffset)
         }
         .onAppear {
-            hasAppeared = true
-            isPulsing = true
+            phase = .settled
         }
     }
 }

@@ -15,11 +15,7 @@ struct FFmpegSettingsView: View {
             title: L10n.FfmpegSettings.navigationTitle,
             subtitle: L10n.FfmpegSettings.subtitle,
             unavailableMessage: L10n.FfmpegSettings.unavailable,
-            isUnavailable: store.isUnavailable,
-            failureMessage: store.phase.errorMessage,
-            errorMessage: store.errorMessage,
-            isLoadingFirstTime: store.phase == .loading && store.loaded == nil && !store.isUnavailable,
-            isBusy: store.isSaving,
+            form: store.withState { $0 },
             onAppear: { store.send(.onAppear) }
         ) {
             Card {
@@ -38,8 +34,7 @@ struct FFmpegSettingsView: View {
                     )
                 }
                 if !store.isValid {
-                    Text(L10n.FfmpegSettings.invalid)
-                        .type(.body3(.regular), style: .error)
+                    DSNote(L10n.FfmpegSettings.invalid, kind: .error)
                 }
                 Text(L10n.FfmpegSettings.defaultHelp)
                     .type(.body3(.regular), style: .tertiary)
@@ -99,7 +94,7 @@ struct FFmpegSettingsView: View {
     NavigationStack {
         FFmpegSettingsView(store: Store(initialState: {
             var state = FFmpegSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .failed("The server could not be reached.")
+            state.phase = .failed(ServerSettingsPreview.errorMessage)
             return state
         }()) { FFmpegSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in throw FilesClientError.offline }
@@ -111,8 +106,7 @@ struct FFmpegSettingsView: View {
     NavigationStack {
         FFmpegSettingsView(store: Store(initialState: {
             var state = FFmpegSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .loaded
-            state.isUnavailable = true
+            state.phase = .unavailable
             return state
         }()) { FFmpegSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in SystemSettings() }

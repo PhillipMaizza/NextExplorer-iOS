@@ -22,7 +22,7 @@ struct ServerDetailsFeatureTests {
 
     @Test
     func onAppearRefreshesBrandingAndFollowsTheUntouchedNameDraft() async {
-        let fetched = Branding(appName: "Rivendell", appLogoUrl: "/static/logos/custom-logo.png")
+        let fetched = Branding(appName: TestFolder.rivendell, appLogoUrl: "/static/logos/custom-logo.png")
         let gate = AsyncGate()
         let store = TestStore(initialState: makeState()) {
             ServerDetailsFeature()
@@ -37,7 +37,7 @@ struct ServerDetailsFeatureTests {
         gate.open()
         await store.receive(\.brandingResponse.success) {
             $0.branding = fetched
-            $0.nameDraft = "Rivendell"
+            $0.nameDraft = TestFolder.rivendell
             $0.$sharedBranding.withLock { $0 = fetched }
         }
     }
@@ -46,7 +46,7 @@ struct ServerDetailsFeatureTests {
     func onAppearKeepsAnEditedNameDraftEvenWhenBrandingRefreshes() async {
         var state = makeState()
         state.nameDraft = "My Server"
-        let fetched = Branding(appName: "Rivendell", appLogoUrl: Branding.defaultLogoPath)
+        let fetched = Branding(appName: TestFolder.rivendell, appLogoUrl: Branding.defaultLogoPath)
         let gate = AsyncGate()
         let store = TestStore(initialState: state) {
             ServerDetailsFeature()
@@ -71,8 +71,8 @@ struct ServerDetailsFeatureTests {
     func nameChangesAreClampedToTheServerLimitAndMarkTheFormDirty() async {
         let store = TestStore(initialState: makeState()) { ServerDetailsFeature() }
 
-        await store.send(.nameChanged("Rivendell")) {
-            $0.nameDraft = "Rivendell"
+        await store.send(.nameChanged(TestFolder.rivendell)) {
+            $0.nameDraft = TestFolder.rivendell
         }
         #expect(store.state.isDirty)
 
@@ -85,8 +85,8 @@ struct ServerDetailsFeatureTests {
     @Test
     func aNameOnlyUpdateSkipsTheLogoUploadAndPublishesTheResult() async {
         var state = makeState()
-        state.nameDraft = "Rivendell"
-        let saved = Branding(appName: "Rivendell", appLogoUrl: Branding.defaultLogoPath)
+        state.nameDraft = TestFolder.rivendell
+        let saved = Branding(appName: TestFolder.rivendell, appLogoUrl: Branding.defaultLogoPath)
         let gate = AsyncGate()
         let store = TestStore(initialState: state) {
             ServerDetailsFeature()
@@ -96,7 +96,7 @@ struct ServerDetailsFeatureTests {
                 return ""
             }
             $0.filesClient.updateBranding = { _, name, logoPath in
-                #expect(name == "Rivendell")
+                #expect(name == TestFolder.rivendell)
                 #expect(logoPath == Branding.defaultLogoPath)
                 try await gate.wait()
                 return saved
@@ -108,7 +108,7 @@ struct ServerDetailsFeatureTests {
         await store.receive(\.saveResponse.success) {
             $0.isSaving = false
             $0.branding = saved
-            $0.nameDraft = "Rivendell"
+            $0.nameDraft = TestFolder.rivendell
             $0.$sharedBranding.withLock { $0 = saved }
         }
         await store.receive(\.delegate)
@@ -148,7 +148,7 @@ struct ServerDetailsFeatureTests {
     @Test
     func aSaveFailureSurfacesAMessageAndLeavesTheSharedBrandingUntouched() async {
         var state = makeState()
-        state.nameDraft = "Rivendell"
+        state.nameDraft = TestFolder.rivendell
         let store = TestStore(initialState: state) {
             ServerDetailsFeature()
         } withDependencies: {
@@ -165,7 +165,7 @@ struct ServerDetailsFeatureTests {
 
     @Test
     func clearingTheNameBlocksSavingAndFlagsAnError() async {
-        var state = makeState(branding: Branding(appName: "Rivendell", appLogoUrl: Branding.defaultLogoPath))
+        var state = makeState(branding: Branding(appName: TestFolder.rivendell, appLogoUrl: Branding.defaultLogoPath))
         state.pendingLogoData = Data([0xFF, 0xD8, 0xFF]) // dirty, so only the name gates the save
         let store = TestStore(initialState: state) { ServerDetailsFeature() }
 

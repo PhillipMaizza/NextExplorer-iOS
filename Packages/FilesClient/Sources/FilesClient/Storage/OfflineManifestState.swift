@@ -55,7 +55,6 @@ final class OfflineManifestState: @unchecked Sendable {
         }
     }
 
-    /// Waits for every queued write.
     func flush() {
         writes.sync {}
     }

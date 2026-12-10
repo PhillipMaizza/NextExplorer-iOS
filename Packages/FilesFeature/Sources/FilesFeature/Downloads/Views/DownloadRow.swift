@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import DesignSystem
 import Localization
 import SwiftUI
@@ -84,8 +85,6 @@ struct DownloadListRow: View {
     }
 }
 
-/// One local download as a grid tile: the same behavior as `DownloadListRow` on the shared
-/// `SelectableGridCell` shell.
 struct DownloadGridCell: View {
     let store: StoreOf<OfflineTabFeature>
     let download: LocalDownload
@@ -126,7 +125,7 @@ private extension LocalDownload {
     static var preview: LocalDownload {
         LocalDownload(
             url: URL(fileURLWithPath: "/tmp/Documents/Downloads/report.pdf"),
-            fileName: "report.pdf",
+            fileName: SampleName.reportPDF,
             size: 245_000,
             modifiedDate: Date()
         )

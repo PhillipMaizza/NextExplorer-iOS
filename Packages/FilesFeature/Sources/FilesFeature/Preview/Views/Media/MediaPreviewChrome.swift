@@ -8,10 +8,7 @@ struct MediaPreviewChrome<Content: View>: View {
     var hasOpenWithPage = false
     var playbackSpeed: Binding<PlaybackSpeed>?
     let onDismiss: () -> Void
-    var onShare: (() -> Void)?
-    var onRename: (() -> Void)?
-    var onDownload: (() -> Void)?
-    var onDelete: (() -> Void)?
+    var actions = PreviewItemActions()
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -23,10 +20,10 @@ struct MediaPreviewChrome<Content: View>: View {
                     .previewChrome(
                         title: item.name,
                         systemShare: .remote(item, serverURL: serverURL),
-                        onShareLink: onShare,
-                        onRename: onRename,
-                        onDownload: onDownload,
-                        onDelete: onDelete,
+                        onShareLink: actions.share,
+                        onRename: actions.rename,
+                        onDownload: actions.download,
+                        onDelete: actions.delete,
                         file: item,
                         hasOpenWithPage: hasOpenWithPage,
                         playbackSpeed: playbackSpeed,

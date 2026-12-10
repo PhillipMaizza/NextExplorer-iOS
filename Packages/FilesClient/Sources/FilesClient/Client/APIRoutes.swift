@@ -1,4 +1,5 @@
 import Foundation
+import NetworkClient
 
 /// Every server route this client talks to, relative to the server base URL. Kept in one
 /// place so a path typo is a compile error, not a 404 at runtime, and so the backend
@@ -21,7 +22,7 @@ enum APIPath {
     static let trashRestoreTo = "api/trash/restore-to"
     static let trashDelete = "api/trash/delete"
     static let trashEmpty = "api/trash/empty"
-    static let branding = "api/branding"
+    static let branding = ServerPath.branding
     static let uploadLogo = "api/settings/upload-logo"
     static let features = "api/features"
     static let onlyOfficeConfig = "api/onlyoffice/config"
@@ -47,7 +48,7 @@ enum APIPath {
     static let changeOwnPassword = "api/auth/password"
     static let addOwnPassword = "api/auth/password/add"
     static let authMethods = "api/auth/methods"
-    static let authStatus = "api/auth/status"
+    static let authStatus = ServerPath.authStatus
     static let twoFactor = "api/auth/totp"
     static let twoFactorStart = "api/auth/totp/start"
     static let twoFactorConfirm = "api/auth/totp/confirm"
@@ -92,7 +93,6 @@ enum APIPath {
     }
 }
 
-/// URL query item names.
 enum QueryKey {
     static let query = "q"
     static let path = "path"
@@ -101,7 +101,6 @@ enum QueryKey {
     static let entry = "entry"
 }
 
-/// `multipart/form-data` field names.
 enum MultipartField {
     static let uploadDestination = "uploadTo"
     static let relativePath = "relativePath"

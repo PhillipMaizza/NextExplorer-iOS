@@ -13,10 +13,9 @@ public struct EditableItemName: Equatable, Sendable {
     }
 
     var trimmed: String {
-        text.trimmingCharacters(in: .whitespacesAndNewlines)
+        text.trimmed
     }
 
-    /// Changed from the name the item came with, so it uploads under the new one.
     var isEdited: Bool {
         trimmed != original.base
     }

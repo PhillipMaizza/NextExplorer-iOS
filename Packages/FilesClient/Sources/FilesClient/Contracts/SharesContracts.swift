@@ -1,7 +1,6 @@
 import CoreModels
 import Foundation
 
-/// Wire types for the Shares endpoints. See `FilesService+Shares.swift`.
 extension FilesService {
     struct CreateShareBody: Encodable {
         let sourcePath: String

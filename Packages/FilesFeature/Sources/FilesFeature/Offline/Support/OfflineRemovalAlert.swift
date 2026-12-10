@@ -47,6 +47,10 @@ enum OfflineBulkAction: Equatable {
     case add
     case remove
 
+    init(isKept: Bool) {
+        self = isKept ? .remove : .add
+    }
+
     static func resolve(selectedIDs: [String], offlineIDs: Set<String>) -> OfflineBulkAction? {
         guard !selectedIDs.isEmpty else { return nil }
         if selectedIDs.contains(where: { !offlineIDs.contains($0) }) {
@@ -78,9 +82,7 @@ extension View {
                 title: request?.title ?? "",
                 message: request?.message ?? L10n.Offline.removeItemMessage,
                 confirmTitle: L10n.Offline.removeConfirm,
-                dismissTitle: L10n.Common.cancel,
                 role: .destructive,
-                closeAccessibilityLabel: L10n.Common.close,
                 onConfirm: onConfirm,
                 onDismiss: onCancel
             )

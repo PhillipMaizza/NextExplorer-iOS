@@ -6,19 +6,18 @@ import NetworkClient
 import Testing
 import TestUtils
 
-/// Folder size reads and rescans through `FilesClient.live` against a stubbed `URLSession`.
 extension FilesClientLiveTests {
     struct FilesClientFolderSizeTests: FilesClientLiveHarness {
         @Test
         func batchPostsThePathsAndKeysTheAnswerByTheRequestedPath() async throws {
             try prepare(statusCode: 200, fixture: .folderSizeBatch)
 
-            let sizes = try await makeClient().folderSizes(serverURL, ["Docs", "Photos"])
+            let sizes = try await makeClient().folderSizes(serverURL, [TestFolder.docs, SampleName.photos])
 
             try expectRequest(.post, "/api/folder-size/batch")
-            try expectJSONBody(["paths": ["Docs", "Photos"]])
-            #expect(sizes["Docs"]?.sizeBytes == 4096)
-            #expect(sizes["Photos"]?.shownBytes == nil)
+            try expectJSONBody(["paths": [TestFolder.docs, SampleName.photos]])
+            #expect(sizes[TestFolder.docs]?.sizeBytes == 4096)
+            #expect(sizes[SampleName.photos]?.shownBytes == nil)
         }
 
         @Test

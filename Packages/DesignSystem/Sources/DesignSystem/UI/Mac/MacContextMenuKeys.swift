@@ -2,7 +2,7 @@
     import SwiftUI
 
     public extension EnvironmentValues {
-        @Entry var macMenuShortcut: KeyboardShortcut?
+        @Entry var regularMenuShortcut: KeyboardShortcut?
     }
 
     extension EnvironmentValues {
@@ -10,8 +10,8 @@
     }
 
     public extension View {
-        func macMenuShortcut(_ shortcut: KeyboardShortcut) -> some View {
-            keyboardShortcut(shortcut).environment(\.macMenuShortcut, shortcut)
+        func regularMenuShortcut(_ shortcut: KeyboardShortcut) -> some View {
+            keyboardShortcut(shortcut).environment(\.regularMenuShortcut, shortcut)
         }
     }
 

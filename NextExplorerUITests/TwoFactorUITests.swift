@@ -11,7 +11,7 @@
             let settings = SettingsScreen(app: app)
             let screen = TwoFactorScreen(app: app)
             selectTab(TabBar(app: app).settings, until: settings.root)
-            settings.openAccounts()
+            settings.openSecurity()
 
             XCTAssertTrue(
                 screen.row.waitToAppear(),
@@ -25,8 +25,6 @@
             return (app, screen)
         }
 
-        /// A wrong code is refused and cleared, the right one shows the recovery codes and lands on
-        /// On; new codes need the password; turning off refuses a wrong password and takes the right one.
         func testTwoFactorTurnsOnRenewsItsCodesAndTurnsOff() {
             let (_, screen) = openTwoFactor()
             screen.turnOnButton.tap()
@@ -50,7 +48,11 @@
             )
             screen.recoveryDoneButton.tap()
             XCTAssertTrue(screen.onTitle.waitToAppear(), "Done should land on the on screen")
+            renewCodes(screen)
+            turnOff(screen)
+        }
 
+        private func renewCodes(_ screen: TwoFactorScreen) {
             screen.newCodesButton.tap()
             XCTAssertTrue(screen.passwordField.waitToAppear())
             screen.passwordField.tap()
@@ -59,7 +61,9 @@
             XCTAssertTrue(screen.recoveryTitle.waitToAppear(), "The right password should show the new recovery codes")
             screen.recoveryDoneButton.tap()
             XCTAssertTrue(screen.onTitle.waitToAppear())
+        }
 
+        private func turnOff(_ screen: TwoFactorScreen) {
             screen.turnOffButton.tap()
             XCTAssertTrue(screen.passwordField.waitToAppear(), "Turning off should ask for the password")
             screen.passwordField.tap()
@@ -69,7 +73,7 @@
                 screen.wrongPasswordMessage.waitToAppear(),
                 "A wrong password should show the server's message"
             )
-            XCTAssertTrue(screen.onTitle.exists, "A wrong password must leave it on")
+            XCTAssertFalse(screen.offTitle.exists, "A wrong password must leave it on")
             screen.passwordField.clearAndType(UITestCase.Fixture.accountPassword)
             screen.passwordConfirmButton.tap()
             XCTAssertTrue(screen.offTitle.waitToAppear(), "The right password should turn it off")

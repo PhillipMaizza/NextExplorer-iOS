@@ -10,27 +10,31 @@ enum BrowseDropHandler {
         var discardedFiles: [URL]
     }
 
+    struct Target {
+        let folder: FileItem?
+        let directoryPath: String
+        let canMove: Bool
+        let canUpload: Bool
+    }
+
     static func resolve(
         drops: [BrowseDrop],
-        folder: FileItem?,
         listed: [FileItem.ID],
-        directoryPath: String,
         receiver: DragOrigin,
-        canMove: Bool,
-        canUpload: Bool
+        target: Target
     ) -> Resolution {
         let plan = BrowseDropPlan(
             drops: drops,
             listed: listed,
-            destination: folder?.id ?? directoryPath,
+            destination: target.folder?.id ?? target.directoryPath,
             receiver: receiver
         )
         let actions = BrowseDropRouter.actions(
             for: plan,
-            folder: folder,
-            directoryPath: directoryPath,
-            canMove: canMove,
-            canUpload: canUpload
+            folder: target.folder,
+            directoryPath: target.directoryPath,
+            canMove: target.canMove,
+            canUpload: target.canUpload
         )
         let taken = Set(BrowseDropRouter.fileURLs(in: actions))
         return Resolution(actions: actions, discardedFiles: plan.fileURLs.filter { !taken.contains($0) })

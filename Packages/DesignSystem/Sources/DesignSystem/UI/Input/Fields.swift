@@ -27,7 +27,7 @@ public struct DSFieldContainer<Content: View>: View {
 
     public var body: some View {
         content
-            .macLargeField(isFocused: isFocused, isInvalid: isInvalid)
+            .regularLargeField(isFocused: isFocused, isInvalid: isInvalid)
         #if os(macOS)
             .accessibilityLabel(label)
         #endif
@@ -77,15 +77,15 @@ public struct DSFieldSection<Content: View>: View {
             DSFieldLabel(title)
             content
             if let error {
-                Text(error).type(.body3(.semibold), style: .error)
+                DSNote(error, kind: .error)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
-/// The standard single line text field: `.body2` text in `primaryDS` inside the shared
-/// `roundedFieldStyle()` box (border, `.radiusControl`, 48pt). Keyboard type,
+/// The standard single line text field, shared by every platform: the Mac field chrome (focus
+/// glow, red border while `isInvalid`), sized by the `fieldSize` environment. Keyboard type,
 /// autocapitalization, submit label, content type and the rest still propagate from the call
 /// site through the environment; pass `focused:` for a focus binding, which has to reach the
 /// field directly.
@@ -93,26 +93,37 @@ public struct DSTextField: View {
     private let title: String
     @Binding private var text: String
     private let prompt: Text?
+    private let isInvalid: Bool
     private let focus: FocusState<Bool>.Binding?
+    @FocusState private var isOwnFocused: Bool
+    @Environment(\.fieldSize) private var fieldSize
 
     public init(
         _ title: String,
         text: Binding<String>,
         prompt: Text? = nil,
+        isInvalid: Bool = false,
         focused focus: FocusState<Bool>.Binding? = nil
     ) {
         self.title = title
         _text = text
-        self.prompt = prompt
+        self.prompt = prompt.map { $0.foregroundStyle(Color.regularChromeSecondary) }
+        self.isInvalid = isInvalid
         self.focus = focus
+    }
+
+    public init(_ title: String, text: Binding<String>, prompt: String, isInvalid: Bool = false) {
+        self.init(title, text: text, prompt: Text(prompt), isInvalid: isInvalid)
     }
 
     public var body: some View {
         field
+            .textFieldStyle(.plain)
+            .labelsHidden()
             .type(.body2(.regular))
             .foregroundStyle(Color.primaryDS)
-            .tint(Color.accent)
-            .roundedFieldStyle()
+            .padding(.horizontal, .space12)
+            .regularFieldChrome(isFocused: focus?.wrappedValue ?? isOwnFocused, isInvalid: isInvalid, size: fieldSize)
     }
 
     @ViewBuilder
@@ -120,29 +131,8 @@ public struct DSTextField: View {
         if let focus {
             TextField(title, text: $text, prompt: prompt).focused(focus)
         } else {
-            TextField(title, text: $text, prompt: prompt)
+            TextField(title, text: $text, prompt: prompt).focused($isOwnFocused)
         }
-    }
-}
-
-/// `DSTextField` for secret entry: same box and text treatment over a `SecureField`.
-public struct DSSecureField: View {
-    private let title: String
-    @Binding private var text: String
-    private let prompt: Text?
-
-    public init(_ title: String, text: Binding<String>, prompt: Text? = nil) {
-        self.title = title
-        _text = text
-        self.prompt = prompt
-    }
-
-    public var body: some View {
-        SecureField(title, text: $text, prompt: prompt)
-            .type(.body2(.regular))
-            .foregroundStyle(Color.primaryDS)
-            .tint(Color.accent)
-            .roundedFieldStyle()
     }
 }
 

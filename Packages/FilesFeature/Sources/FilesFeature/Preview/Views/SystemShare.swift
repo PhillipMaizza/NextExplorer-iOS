@@ -35,10 +35,15 @@ enum SystemShareSource {
 struct SystemShareButton: View {
     let source: SystemShareSource
 
-    @State private var model = SystemShareModel()
+    @State private var model: SystemShareModel
     #if os(macOS)
         @State private var anchor = MacViewAnchor()
     #endif
+
+    init(source: SystemShareSource, phase: SystemSharePhase = .idle) {
+        self.source = source
+        _model = State(initialValue: SystemShareModel(phase: phase))
+    }
 
     private var canShareFile: Bool {
         if case .unavailable = source {
@@ -53,7 +58,7 @@ struct SystemShareButton: View {
             if model.isPreparing {
                 DSSpinner()
             } else {
-                IconKit.share.foregroundStyle(model.hasFailed ? Color.negative : Color.primaryDS)
+                IconKit.share.foregroundStyle(model.phase.tint)
             }
         }
     #endif
@@ -71,13 +76,13 @@ struct SystemShareButton: View {
     var body: some View {
         #if os(macOS)
             Button { model.prepare(source) } label: {
-                MacIconGlyph(IconKit.share, tint: model.hasFailed ? Color.negativeText : Color.primaryDS)
+                IconGlyph(IconKit.share, tint: model.phase.glyphTint)
                     .macWorking(model.isPreparing)
             }
             .buttonStyle(.plain)
             .accessibilityLabelWithTooltip(L10n.PreviewToolbar.share)
             // The red glyph alone says the file couldn't be fetched; VoiceOver hears it too.
-            .accessibilityValue(model.hasFailed ? L10n.OpenWith.failed : "")
+            .accessibilityValue(model.phase.accessibilityValue)
             .disabled(isDisabled)
             .background(MacViewAnchorView(anchor: anchor))
             .onChange(of: model.shareURL?.id) { _, _ in
@@ -95,7 +100,7 @@ struct SystemShareButton: View {
                 }
             }
             .accessibilityLabelWithTooltip(L10n.PreviewToolbar.share)
-            .accessibilityValue(model.hasFailed ? L10n.OpenWith.failed : "")
+            .accessibilityValue(model.phase.accessibilityValue)
             .systemShareSheet(model)
             .onDisappear { model.cancel() }
             .onChange(of: source.fileID) { model.cancel() }
@@ -172,7 +177,7 @@ struct IdentifiedURL: Identifiable {
 
 #Preview("Server file") {
     SystemShareButton(source: .remote(
-        FileItem(name: "report.pdf", path: "Docs", dateModified: .distantPast, size: 2_048, kind: "pdf"),
+        FileItem(name: SampleName.reportPDF, path: "Docs", dateModified: .distantPast, size: 2_048, kind: "pdf"),
         serverURL: URL(fileURLWithPath: "/")
     ))
 }

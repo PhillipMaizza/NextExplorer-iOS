@@ -9,11 +9,6 @@
         private typealias Person = UITestFixture.ManagedUser
         private typealias Fixture = UITestFixture
 
-        private enum Age {
-            static let hour: TimeInterval = 3600
-            static let day: TimeInterval = 86400
-        }
-
         /// What an admin manages, kept in memory for one app launch so each change shows in the next
         /// listing: people (one locked, one with two factor, one single sign on only), their volumes,
         /// the activity log, files with a version history and the access rules.
@@ -22,128 +17,99 @@
             installActivityMocks(into: &client, now: now)
             installVersionedFileMocks(into: &client, now: now)
             installServerSettingsMocks(into: &client)
+            installTrashZoneMocks(into: &client, now: now)
+        }
+
+        private static func oidcMethod(_ provider: Fixture.IdentityProvider) -> AuthMethod {
+            AuthMethod(method: Fixture.SignInMethod.oidc.rawValue, provider: provider.rawValue)
         }
 
         private static func managedUser(_ person: Person, now: Date) -> User {
             let password = AuthMethod(method: Fixture.SignInMethod.password.rawValue)
-            let base = (id: person.id, username: person.username, email: person.email, name: person.displayName)
-            switch person {
+            func user(
+                createdDaysAgo: Double,
+                roles: [String] = [],
+                isVerified: Bool = true,
+                methods: [AuthMethod],
+                lockedUntil: Date? = nil,
+                isTwoFactorEnabled: Bool = false
+            ) -> User {
+                User(
+                    id: person.id,
+                    username: person.username,
+                    email: person.email,
+                    displayName: person.displayName,
+                    roles: roles,
+                    isEmailVerified: isVerified,
+                    createdAt: now.addingTimeInterval(-createdDaysAgo * TimeInterval.day),
+                    updatedAt: now,
+                    authMethods: methods,
+                    lockedUntil: lockedUntil,
+                    isTwoFactorEnabled: isTwoFactorEnabled
+                )
+            }
+            return switch person {
             case .jamie:
-                return User(
-                    id: base.id,
-                    username: base.username,
-                    email: base.email,
-                    displayName: base.name,
-                    isEmailVerified: true,
-                    createdAt: now.addingTimeInterval(-30 * Age.day),
-                    updatedAt: now,
-                    authMethods: [
-                        password,
-                        AuthMethod(
-                            method: Fixture.SignInMethod.oidc.rawValue,
-                            provider: Fixture.IdentityProvider.authentik.rawValue
-                        ),
-                    ]
-                )
+                user(createdDaysAgo: 30, methods: [
+                    password,
+                    oidcMethod(.authentik),
+                ])
             case .sam:
-                return User(
-                    id: base.id,
-                    username: base.username,
-                    email: base.email,
-                    displayName: base.name,
-                    createdAt: now.addingTimeInterval(-5 * Age.day),
-                    updatedAt: now,
-                    authMethods: [AuthMethod(
-                        method: Fixture.SignInMethod.oidc.rawValue,
-                        provider: Fixture.IdentityProvider.google.rawValue
-                    )]
-                )
+                user(createdDaysAgo: 5, isVerified: false, methods: [oidcMethod(.google)])
             case .riley:
-                return User(
-                    id: base.id,
-                    username: base.username,
-                    email: base.email,
-                    displayName: base.name,
-                    isEmailVerified: true,
-                    createdAt: now.addingTimeInterval(-60 * Age.day),
-                    updatedAt: now,
-                    authMethods: [password],
-                    lockedUntil: now.addingTimeInterval(Age.hour)
-                )
+                user(createdDaysAgo: 60, methods: [password], lockedUntil: now.addingTimeInterval(TimeInterval.hour))
             case .morgan:
-                return User(
-                    id: base.id,
-                    username: base.username,
-                    email: base.email,
-                    displayName: base.name,
-                    roles: [UserRole.admin],
-                    isEmailVerified: true,
-                    createdAt: now.addingTimeInterval(-120 * Age.day),
-                    updatedAt: now,
-                    authMethods: [password],
-                    isTwoFactorEnabled: true
-                )
+                user(createdDaysAgo: 120, roles: [UserRole.admin], methods: [password], isTwoFactorEnabled: true)
             }
         }
 
         private static func installUserMocks(into client: inout FilesClient, now: Date) {
             let users = LockIsolated([UITestSupport.user] + Person.allCases.map { managedUser($0, now: now) })
-            let nextUser = LockIsolated(1)
             let volumes = LockIsolated([String: [UserVolume]]())
-            let nextVolume = LockIsolated(1)
+            installUserEditMocks(into: &client, users: users, volumes: volumes, now: now)
+            installVolumeMocks(into: &client, volumes: volumes, now: now)
+        }
+
+        private static func createdUser(_ request: CreateUserRequest, id: String, now: Date) -> User {
+            User(
+                id: id,
+                username: request.username ?? request.email.components(separatedBy: "@").first ?? request.email,
+                email: request.email,
+                displayName: request.displayName,
+                roles: request.isAdmin ? [UserRole.admin] : [],
+                createdAt: now,
+                updatedAt: now,
+                authMethods: [AuthMethod(method: Fixture.SignInMethod.password.rawValue)]
+            )
+        }
+
+        private static func installUserEditMocks(
+            into client: inout FilesClient,
+            users: LockIsolated<[User]>,
+            volumes: LockIsolated<[String: [UserVolume]]>,
+            now: Date
+        ) {
+            let nextUser = LockIsolated(1)
             let notFound = FilesClientError.server(statusCode: HTTPStatus.notFound.rawValue)
-
-            @Sendable func seededVolumes(_ userID: String) -> [UserVolume] {
-                Fixture.ManagedVolume.allCases.map { volume in
-                    UserVolume(
-                        id: "\(userID)-\(volume)",
-                        userId: userID,
-                        label: volume.rawValue,
-                        path: volume.path,
-                        accessMode: volume == .archive ? .readonly : .readwrite,
-                        createdAt: now,
-                        updatedAt: now
-                    )
-                }
-            }
-
             client.listUsers = { _ in users.value }
             client.createUser = { _, request in
                 let id = nextUser.withValue { next in
                     defer { next += 1 }
                     return "user-added-\(next)"
                 }
-                let user = User(
-                    id: id,
-                    username: request.username ?? request.email.components(separatedBy: "@").first ?? request.email,
-                    email: request.email,
-                    displayName: request.displayName,
-                    roles: request.isAdmin ? [UserRole.admin] : [],
-                    createdAt: now,
-                    updatedAt: now,
-                    authMethods: [AuthMethod(method: Fixture.SignInMethod.password.rawValue)]
-                )
+                let user = createdUser(request, id: id, now: now)
                 users.withValue { $0.append(user) }
                 return user
             }
             client.updateUser = { _, userID, request in
-                try users.withValue { list in
-                    guard let index = list.firstIndex(where: { $0.id == userID }) else { throw notFound }
-                    let old = list[index]
-                    list[index] = User(
-                        id: old.id,
-                        username: request.username ?? old.username,
-                        email: request.email ?? old.email,
-                        displayName: request.displayName ?? old.displayName,
-                        roles: request.roles ?? old.roles,
-                        isEmailVerified: old.isEmailVerified,
-                        createdAt: old.createdAt,
-                        updatedAt: now,
-                        authMethods: old.authMethods,
-                        lockedUntil: old.lockedUntil,
-                        isTwoFactorEnabled: old.isTwoFactorEnabled
+                try users.replace(userID, orThrow: notFound) { old in
+                    old.rebuilt(
+                        now: now,
+                        username: request.username,
+                        email: request.email,
+                        displayName: request.displayName,
+                        roles: request.roles
                     )
-                    return list[index]
                 }
             }
             client.setUserPassword = { _, userID, _ in
@@ -154,26 +120,38 @@
                 volumes.withValue { $0[userID] = nil }
             }
             client.resetUserSecurity = { _, userID, reset in
-                try users.withValue { list in
-                    guard let index = list.firstIndex(where: { $0.id == userID }) else { throw notFound }
-                    let old = list[index]
-                    list[index] = User(
-                        id: old.id,
-                        username: old.username,
-                        email: old.email,
-                        displayName: old.displayName,
-                        roles: old.roles,
-                        isEmailVerified: old.isEmailVerified,
-                        createdAt: old.createdAt,
-                        updatedAt: now,
-                        authMethods: old.authMethods,
-                        lockedUntil: reset == .lock ? nil : old.lockedUntil,
-                        isTwoFactorEnabled: reset == .twoFactor ? false : old.isTwoFactorEnabled
+                _ = try users.replace(userID, orThrow: notFound) { old in
+                    old.rebuilt(
+                        now: now,
+                        clearsLock: reset == .lock,
+                        isTwoFactorEnabled: reset == .twoFactor ? false : nil
                     )
                 }
             }
+        }
+
+        private static func seededVolumes(_ userID: String, now: Date) -> [UserVolume] {
+            Fixture.ManagedVolume.allCases.map { volume in
+                UserVolume(
+                    id: "\(userID)-\(volume)",
+                    userId: userID,
+                    label: volume.rawValue,
+                    path: volume.path,
+                    accessMode: volume == .archive ? .readonly : .readwrite,
+                    createdAt: now,
+                    updatedAt: now
+                )
+            }
+        }
+
+        private static func installVolumeMocks(
+            into client: inout FilesClient,
+            volumes: LockIsolated<[String: [UserVolume]]>,
+            now: Date
+        ) {
+            let nextVolume = LockIsolated(1)
             client.userVolumes = { _, userID in
-                volumes.withValue { $0[userID, default: seededVolumes(userID)] }
+                volumes.withValue { $0[userID, default: seededVolumes(userID, now: now)] }
             }
             client.addUserVolume = { _, userID, request in
                 let id = nextVolume.withValue { next in
@@ -190,14 +168,22 @@
                     updatedAt: now
                 )
                 volumes.withValue { all in
-                    let current = all[userID] ?? seededVolumes(userID)
-                    all[userID] = current + [volume]
+                    all[userID] = (all[userID] ?? seededVolumes(userID, now: now)) + [volume]
                 }
                 return volume
             }
+            installVolumeEditMocks(into: &client, volumes: volumes, now: now)
+        }
+
+        private static func installVolumeEditMocks(
+            into client: inout FilesClient,
+            volumes: LockIsolated<[String: [UserVolume]]>,
+            now: Date
+        ) {
+            let notFound = FilesClientError.server(statusCode: HTTPStatus.notFound.rawValue)
             client.updateUserVolume = { _, userID, volumeID, label, accessMode in
                 try volumes.withValue { all in
-                    var list = all[userID] ?? seededVolumes(userID)
+                    var list = all[userID] ?? seededVolumes(userID, now: now)
                     guard let index = list.firstIndex(where: { $0.id == volumeID }) else { throw notFound }
                     let old = list[index]
                     list[index] = UserVolume(
@@ -215,7 +201,7 @@
             }
             client.removeUserVolume = { _, userID, volumeID in
                 volumes.withValue { all in
-                    let current = all[userID] ?? seededVolumes(userID)
+                    let current = all[userID] ?? seededVolumes(userID, now: now)
                     all[userID] = current.filter { $0.id != volumeID }
                 }
             }
@@ -227,7 +213,7 @@
             let seed = Action.allCases.enumerated().flatMap { index, action in
                 [ActivityOutcome.ok, .refused].map { outcome in
                     let person = actors[index % actors.count]
-                    let age = Double(index * 2 + (outcome == .ok ? 0 : 1)) * Age.hour
+                    let age = Double(index * 2 + (outcome == .ok ? 0 : 1)) * TimeInterval.hour
                     return ActivityEvent(
                         id: "activity-\(action)-\(outcome.rawValue)",
                         at: ServerTimestamp.string(from: now.addingTimeInterval(-age)),
@@ -253,47 +239,75 @@
             client.clearActivity = { _ in events.setValue([]) }
         }
 
-        private static func installVersionedFileMocks(into client: inout FilesClient, now: Date) {
-            typealias Versioned = Fixture.VersionedFile
-            let versionSize: Int64 = 24 * 1024
-            @Sendable func history(_ file: Versioned) -> [FileVersion] {
-                (0 ..< file.versionCount).map { step in
-                    let captured = now.addingTimeInterval(-Double(step + 1) * Age.day)
-                    return FileVersion(
-                        id: "\(file)-v\(step)",
-                        size: versionSize,
-                        modifiedAt: captured,
-                        capturedAt: captured,
-                        author: FileVersion.Author(label: Person.allCases[step % Person.allCases.count].displayName),
-                        label: step == 0 && file == .notes ? Fixture.VersionLabel.approved.rawValue : nil,
-                        isPinned: step == 0 && file == .notes
-                    )
+        private static let versionSize: Int64 = 24 * 1024
+
+        private static let versionedZones = Fixture.TrashZoneName.allCases.map {
+            VersionedZone(id: "zone-\($0)", name: $0.rawValue)
+        }
+
+        private static func versionHistory(_ file: Fixture.VersionedFile, now: Date) -> [FileVersion] {
+            (0 ..< file.versionCount).map { step in
+                let captured = now.addingTimeInterval(-Double(step + 1) * TimeInterval.day)
+                return FileVersion(
+                    id: "\(file)-v\(step)",
+                    size: versionSize,
+                    modifiedAt: captured,
+                    capturedAt: captured,
+                    author: FileVersion.Author(label: Person.allCases[step % Person.allCases.count].displayName),
+                    label: step == 0 && file == .notes ? Fixture.VersionLabel.approved.rawValue : nil,
+                    isPinned: step == 0 && file == .notes
+                )
+            }
+        }
+
+        private static func versionedFiles(
+            _ histories: [String: [FileVersion]],
+            filter: VersionedFilesFilter
+        ) -> [VersionedFile] {
+            let query = filter.query.trimmingCharacters(in: .whitespaces).lowercased()
+            return Fixture.VersionedFile.allCases.compactMap { file -> VersionedFile? in
+                guard let versions = histories["\(file)"], !versions.isEmpty else { return nil }
+                return VersionedFile(
+                    id: "\(file)",
+                    name: file.file.name,
+                    relativePath: "\(file.folder)/\(file.file.name)",
+                    folder: file.folder,
+                    state: file == .roadmap ? .trashed : .live,
+                    versions: versions.count,
+                    bytes: Int(versionSize) * versions.count,
+                    newest: versions.first.map { ServerTimestamp.string(from: $0.capturedAt) },
+                    zone: versionedZones.first { $0.name == file.zone.rawValue }
+                )
+            }
+            .filter { file in
+                (query.isEmpty || file.relativePath.lowercased().contains(query))
+                    && (filter.state.map { $0 == file.state } ?? true)
+                    && (filter.zoneID.map { $0 == file.zone?.id } ?? true)
+            }
+            .sorted { lhs, rhs in
+                switch filter.sort {
+                case .bytes: lhs.bytes > rhs.bytes
+                case .versions: lhs.versions > rhs.versions
+                case .newest: (lhs.newest ?? "") > (rhs.newest ?? "")
+                case .path: lhs.relativePath.localizedStandardCompare(rhs.relativePath) == .orderedAscending
                 }
             }
-            let histories =
-                LockIsolated(Dictionary(uniqueKeysWithValues: Versioned.allCases.map { ("\($0)", history($0)) }))
+        }
 
-            @Sendable func page() -> VersionedFilesPage {
-                let all = histories.value
-                let files = Versioned.allCases.compactMap { file -> VersionedFile? in
-                    guard let versions = all["\(file)"], !versions.isEmpty else { return nil }
-                    return VersionedFile(
-                        id: "\(file)",
-                        name: file.file.name,
-                        state: file == .roadmap ? .trashed : .live,
-                        versions: versions.count,
-                        bytes: Int(versionSize) * versions.count,
-                        newest: versions.first.map { ServerTimestamp.string(from: $0.capturedAt) }
-                    )
-                }
+        private static func installVersionedFileMocks(into client: inout FilesClient, now: Date) {
+            let histories = LockIsolated(Dictionary(
+                uniqueKeysWithValues: Fixture.VersionedFile.allCases.map { ("\($0)", versionHistory($0, now: now)) }
+            ))
+            client.fetchVersionedFiles = { _, filter, _, _ in
+                let files = versionedFiles(histories.value, filter: filter)
                 return VersionedFilesPage(
                     files: files,
                     total: files.count,
                     totalBytes: files.reduce(0) { $0 + $1.bytes },
-                    totalVersions: files.reduce(0) { $0 + $1.versions }
+                    totalVersions: files.reduce(0) { $0 + $1.versions },
+                    zones: versionedZones
                 )
             }
-            client.fetchVersionedFiles = { _, _, _, _ in page() }
             client.fetchVersionedFile = { _, id in
                 let versions = histories.value[id] ?? []
                 return VersionedFileDetail(versions: versions, totalBytes: versionSize * Int64(versions.count))
@@ -307,45 +321,41 @@
                 }
             }
         }
+    }
 
-        /// The server settings an admin reads and saves: the activity log on, and the access rules.
-        /// A save keeps its sections, so the page shows what was saved.
-        private static func installServerSettingsMocks(into client: inout FilesClient) {
-            typealias Rule = Fixture.AccessRulePath
-            let rules = Rule.allCases.map { rule in
-                AccessRule(id: rule.id, path: rule.rawValue, isRecursive: rule.isRecursive, permission: rule.permission)
+    private extension LockIsolated where Value == [User] {
+        func replace(_ id: String, orThrow notFound: Error, _ change: @Sendable (User) -> User) throws -> User {
+            try withValue { list in
+                guard let index = list.firstIndex(where: { $0.id == id }) else { throw notFound }
+                list[index] = change(list[index])
+                return list[index]
             }
-            let base = client.fetchSystemSettings
-            let saved = LockIsolated<SystemSettings?>(nil)
-            @Sendable func current(_ serverURL: URL) async throws -> SystemSettings {
-                if let settings = saved.value {
-                    return settings
-                }
-                var settings = try await base(serverURL)
-                settings.accessRules = rules
-                settings.activity = ActivitySettings(isEnabled: true)
-                let kept = settings
-                saved.setValue(kept)
-                return settings
-            }
-            client.fetchSystemSettings = { serverURL in try await current(serverURL) }
-            client.updateSystemSettings = { serverURL, patch in
-                var settings = try await current(serverURL)
-                settings.uploads = patch.uploads ?? settings.uploads
-                settings.activity = patch.activity ?? settings.activity
-                settings.trash = patch.trash ?? settings.trash
-                settings.versions = patch.versions ?? settings.versions
-                let kept = settings
-                saved.setValue(kept)
-                return settings
-            }
-            client.updateAccessRules = { serverURL, updated in
-                var settings = try await current(serverURL)
-                settings.accessRules = updated
-                let kept = settings
-                saved.setValue(kept)
-                return updated
-            }
+        }
+    }
+
+    private extension User {
+        func rebuilt(
+            now: Date,
+            username: String? = nil,
+            email: String? = nil,
+            displayName: String? = nil,
+            roles: [String]? = nil,
+            clearsLock: Bool = false,
+            isTwoFactorEnabled: Bool? = nil
+        ) -> User {
+            User(
+                id: id,
+                username: username ?? self.username,
+                email: email ?? self.email,
+                displayName: displayName ?? self.displayName,
+                roles: roles ?? self.roles,
+                isEmailVerified: isEmailVerified,
+                createdAt: createdAt,
+                updatedAt: now,
+                authMethods: authMethods,
+                lockedUntil: clearsLock ? nil : lockedUntil,
+                isTwoFactorEnabled: isTwoFactorEnabled ?? self.isTwoFactorEnabled
+            )
         }
     }
 #endif

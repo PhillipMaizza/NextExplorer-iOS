@@ -1,0 +1,53 @@
+import Foundation
+import SampleData
+
+public enum TestHost {
+    public static let server = SampleServer.filesHost
+    public static let example = "example.com"
+    public static let exampleURLString = SampleServer.exampleURL.absoluteString
+    public static let serverURLString = "https://\(server)"
+    public static let serverWithPort = "\(server):8443"
+    public static let firstServer = "a.example.com"
+    public static let firstServerURLString = "https://a.example.com"
+    public static let secondServer = "b.example.com"
+    public static let secondServerURLString = "https://b.example.com"
+    public static let nextExplorer = SampleServer.host
+    public static let nextExplorerURLString = "https://\(nextExplorer)"
+    /// A short host used where only the shape of the address matters.
+    public static let shortHost = "a.com"
+    /// A server address no test signs in to, for cross server checks.
+    public static let otherServerURLString = "https://\(SampleServer.otherHost)"
+
+    public static var serverURL: URL {
+        httpsURL(server)
+    }
+
+    private static func httpsURL(_ host: String) -> URL {
+        var components = URLComponents()
+        components.scheme = "https"
+        components.host = host
+        return components.url ?? URL(fileURLWithPath: "/")
+    }
+}
+
+public enum TestHTTP {
+    public static let cookie = "Cookie"
+    public static let setCookie = "Set-Cookie"
+}
+
+public enum TestETag {
+    public static let first = "v1"
+    public static let second = "v2"
+}
+
+public enum TestCacheKey {
+    /// The cache key the favorites list is stored under.
+    public static let favorites = "favorites"
+}
+
+public enum TestFailure {
+    /// The message a simulated transport failure carries.
+    public static let offline = "offline"
+    public static let serverDown = "Server is down."
+    public static let badResponse = "unexpected body"
+}

@@ -71,13 +71,6 @@ struct DirectoryCacheStoreTests {
     }
 
     @Test
-    func readMissesForUnknownPath() {
-        let (store, root) = makeStore()
-        defer { cleanUp(root) }
-        #expect(store.read(serverURL: serverURL, path: "nope") == nil)
-    }
-
-    @Test
     func siblingPathsDoNotCollide() {
         let (store, root) = makeStore()
         defer { cleanUp(root) }

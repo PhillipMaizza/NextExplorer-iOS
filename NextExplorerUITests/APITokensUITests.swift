@@ -9,16 +9,17 @@
         private static let renamedName = "nightly"
 
         private func openTokens() -> APITokensScreen {
-            let app = launchApp(auth: .loggedIn)
+            let app = launchApp(auth: .loggedIn, empty: [.apiTokens])
             let settings = SettingsScreen(app: app)
             let screen = APITokensScreen(app: app)
             selectTab(TabBar(app: app).settings, until: settings.root)
+            let row = settings.listsCategories ? settings.category(L10n.ApiTokens.navigationTitle) : screen.row
 
             XCTAssertTrue(
-                scrollTo(screen.row, in: app),
+                scrollTo(row, in: app),
                 "API Tokens should be its own row in Settings, not hidden in the account"
             )
-            screen.row.tap()
+            row.tap()
             XCTAssertTrue(screen.emptyTitle.waitToAppear(), "An account with no tokens should open on the empty state")
             return screen
         }
@@ -35,8 +36,6 @@
             screen.createButton.tap()
         }
 
-        /// A wrong password makes nothing; the right one shows the secret once and lists the token,
-        /// which then renames, and revoking it asks first and brings back the empty state.
         func testATokenIsMadeRenamedAndRevoked() {
             let screen = openTokens()
             makeToken(screen, password: UITestCase.Fixture.wrongPassword)
@@ -56,7 +55,7 @@
 
             screen.menu(for: Self.tokenName).tap()
             screen.renameAction.tap()
-            XCTAssertTrue(screen.renameField.waitToAppear(), "Rename should ask for a new name")
+            XCTAssertTrue(screen.renameSaveButton.waitToAppear(), "Rename should ask for a new name")
             screen.renameField.clearAndType(Self.renamedName)
             screen.renameSaveButton.tap()
             XCTAssertTrue(screen.token(named: Self.renamedName).waitToAppear(), "The token should show its new name")

@@ -1,19 +1,107 @@
 import ComposableArchitecture
+import CoreModels
 @testable import FilesFeature
+import Foundation
 import Localization
 import Testing
+import TestUtils
 
+@Suite(.isolatedDependencies)
 @MainActor
 struct SettingsSavedToastTests: SettingsFeatureTestSupport {
-    @Test("Saving a server settings pane confirms it once, then the toast is cleared")
-    func savingAPaneConfirmsIt() async {
+    @Test(
+        "Saving any server settings pane confirms it once, then the toast is cleared",
+        arguments: [
+            SavedPane(
+                open: { $0.thumbnailSettings = ThumbnailSettingsFeature.State(serverURL: $1) },
+                saved: .thumbnailSettings(.presented(.delegate(.saved)))
+            ),
+            SavedPane(
+                open: { $0.accessRules = AccessRulesFeature.State(serverURL: $1) },
+                saved: .accessRules(.presented(.delegate(.saved)))
+            ),
+            SavedPane(
+                open: { $0.uploadSettings = UploadSettingsFeature.State(serverURL: $1) },
+                saved: .uploadSettings(.presented(.delegate(.saved)))
+            ),
+            SavedPane(
+                open: { $0.ffmpegSettings = FFmpegSettingsFeature.State(serverURL: $1) },
+                saved: .ffmpegSettings(.presented(.delegate(.saved)))
+            ),
+            SavedPane(
+                open: { $0.searchIndexSettings = SearchIndexSettingsFeature.State(serverURL: $1) },
+                saved: .searchIndexSettings(.presented(.delegate(.saved)))
+            ),
+            SavedPane(
+                open: { $0.folderSizeSettings = FolderSizeSettingsFeature.State(serverURL: $1) },
+                saved: .folderSizeSettings(.presented(.delegate(.saved)))
+            ),
+        ]
+    )
+    func savingAPaneConfirmsIt(_ pane: SavedPane) async {
         var state = makeState()
-        state.accessRules = AccessRulesFeature.State(serverURL: serverURL)
+        pane.open(&state, serverURL)
         let store = makeStore(state: state)
 
-        await store.send(.accessRules(.presented(.delegate(.saved)))) {
+        await store.send(pane.saved) {
             $0.savedToast = L10n.Settings.changesSaved
         }
         await store.send(.savedToastShown) { $0.savedToast = nil }
+    }
+
+    @Test("Saving the trash settings confirms it once")
+    func savingTrashSettingsConfirmsIt() async {
+        var state = makeState()
+        state.trashSettings = TrashSettingsFeature.State(serverURL: serverURL)
+        let store = TestStore(initialState: state) {
+            SettingsFeature()
+        } withDependencies: {
+            $0.filesClient.fetchTrashZones = { _ in [] }
+            $0.filesClient.listUsers = { _ in [] }
+        }
+
+        await store.send(.trashSettings(.presented(.saveResponse(.success(
+            TrashSettingsFeature.SavedSettings(trash: nil, versions: nil)
+        ))))) {
+            $0.savedToast = L10n.Settings.changesSaved
+            $0.trashSettings?.phase = .loaded
+            $0.trashSettings?.zonesPhase = .loading
+        }
+        await store.receive(\.trashSettings.presented.zonesResponse.success) {
+            $0.trashSettings?.zonesPhase = .loaded
+        }
+    }
+
+    @Test("Saving the activity log settings confirms it once")
+    func savingActivityLogSettingsConfirmsIt() async {
+        var state = makeState()
+        state.activityLog = ActivityLogFeature.State(serverURL: serverURL)
+        let store = TestStore(initialState: state) {
+            SettingsFeature()
+        } withDependencies: {
+            $0.filesClient.fetchActivity = { _, _, _ in ActivityPage(events: [], nextBefore: nil) }
+        }
+
+        await store.send(.activityLog(.presented(.saveSettingsResponse(.success(
+            ActivitySettings(isEnabled: true, retentionDays: 30)
+        ))))) {
+            $0.savedToast = L10n.Settings.changesSaved
+            $0.activityLog?.loadedSettings = ActivitySettings(isEnabled: true, retentionDays: 30)
+            $0.activityLog?.draft.isEnabled = true
+            $0.activityLog?.draft.retentionText = "30"
+            $0.activityLog?.phase = .loading
+        }
+        await store.receive(\.activityLog.presented.pageResponse) {
+            $0.activityLog?.phase = .loaded
+        }
+    }
+
+    struct SavedPane: Sendable, CustomTestStringConvertible {
+        let open: @Sendable (inout SettingsFeature.State, URL) -> Void
+        let saved: SettingsFeature.Action
+
+        var testDescription: String {
+            "\(saved)"
+        }
     }
 }

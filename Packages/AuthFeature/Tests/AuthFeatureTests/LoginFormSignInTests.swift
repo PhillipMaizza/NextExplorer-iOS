@@ -17,7 +17,7 @@ struct LoginFormSignInTests {
 
     @Test("Tapping the SSO button runs the web flow, shows the success beat and delegates authentication")
     func ssoButtonAuthenticates() async throws {
-        let ssoUser = User(id: "sso-1", username: "ssouser", email: "sso@example.com", roles: ["user"])
+        let ssoUser = User(id: "sso-1", username: "ssouser", email: TestUser.ssoEmail, roles: ["user"])
         let clock = TestClock()
         let requested = LockIsolated<[String]>([])
         let store = Support.makeStore(
@@ -52,7 +52,7 @@ struct LoginFormSignInTests {
         "A dismissed web sheet leaves no error banner, a failed web flow shows the SSO error",
         arguments: [
             SSOFailureCase(error: .oidcCancelled, message: nil),
-            SSOFailureCase(error: .oidcFailed("boom"), message: L10n.Login.errorSso),
+            SSOFailureCase(error: .oidcFailed(TestFailure.boom), message: L10n.Login.errorSso),
         ]
     )
     func ssoButtonFailure(_ testCase: SSOFailureCase) async {
@@ -197,6 +197,7 @@ struct LoginFormSignInTests {
                 message: L10n.Login.errorInvalidCredentials,
                 scope: .identifierAndPassword
             ),
+            LoginFailureCase(error: .sessionExpired, message: L10n.Login.errorSessionExpired, scope: .password),
             // A rate limit or a server fault says nothing about which field was wrong.
             LoginFailureCase(error: .rateLimited, message: L10n.Login.errorRateLimited, scope: nil),
             LoginFailureCase(error: .server(statusCode: 503), message: L10n.Login.errorServer(503), scope: nil),
@@ -253,6 +254,20 @@ struct LoginFormSignInTests {
         await store.finish()
     }
 
+    @Test("Continue during the hand off after a successful sign in sends nothing")
+    func continueDuringTheHandOffIsIgnored() async {
+        var state = Support.credentialsState(identifier: LoginFormConstants.phillipEmail)
+        state.submitPhase = .success
+        let store = Support.makeStore(state, clock: TestClock()) {
+            $0.authClient.login = { _, _, _ in
+                Issue.record("a second login was sent")
+                return Support.user
+            }
+        }
+
+        await store.send(.continueButtonTapped)
+    }
+
     @Test("A second Continue while the first sign in is in flight cancels it, so only the second call completes")
     func doubleSubmitCancelsFirstInFlightLogin() async throws {
         let clock = TestClock()
@@ -275,7 +290,6 @@ struct LoginFormSignInTests {
         }
 
         await store.send(.continueButtonTapped) { $0.submitPhase = .submitting }
-        // The first call is now parked on the gate.
         await clock.advance(by: .seconds(0.25))
 
         await store.send(.continueButtonTapped)

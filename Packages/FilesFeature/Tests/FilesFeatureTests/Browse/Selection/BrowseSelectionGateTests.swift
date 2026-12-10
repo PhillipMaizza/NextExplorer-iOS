@@ -10,7 +10,7 @@ import TestUtils
 @MainActor
 struct BrowseSelectionGateTests {
     private let photo = BrowseFixtures.file(TestFile.aPhoto, in: TestPath.docsLowercase, size: 1)
-    private let notes = BrowseFixtures.file(TestFile.notes, in: TestPath.docsLowercase, size: 1)
+    private let notes = BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 1)
 
     @Test("A saved copy shown with no network offers select mode only when something in it is kept")
     func selectModeNeedsAKeptItemOffline() {
@@ -42,7 +42,7 @@ struct BrowseSelectionGateTests {
     @Test("A folder that failed to load offers nothing to add, since its access never landed")
     func aFailedFolderOffersNothingToAdd() {
         var state = BrowseFixtures.state(TestPath.docsLowercase)
-        state.phase = .failed("gone")
+        state.phase = .failed(TestValue.gone)
         #expect(!state.canAddHere)
         #expect(!state.canUploadHere)
     }

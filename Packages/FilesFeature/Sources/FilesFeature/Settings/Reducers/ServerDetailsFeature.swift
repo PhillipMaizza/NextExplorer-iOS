@@ -15,7 +15,7 @@ public struct ServerDetailsFeature {
     /// The largest an app name the server will store (`sanitizeBranding` truncates at 100).
     static let maxNameLength = 100
     /// The server rejects a logo over 2 MB; the client enforces the same before uploading.
-    static let maxLogoBytes = 2 * 1024 * 1024
+    static let maxLogoBytes = 2 * ByteSize.mebibyte
 
     /// Semantic name field error; the view maps it to `L10n`.
     public enum NameError: Equatable, Sendable {
@@ -41,7 +41,7 @@ public struct ServerDetailsFeature {
         }
 
         var trimmedName: String {
-            nameDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+            nameDraft.trimmed
         }
 
         var isNameValid: Bool {

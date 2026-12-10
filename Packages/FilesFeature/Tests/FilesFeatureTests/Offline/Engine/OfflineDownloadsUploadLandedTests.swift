@@ -17,7 +17,7 @@ struct OfflineDownloadsUploadLandedTests: OfflineDownloadsTestSupport {
         static let keptSubfolder = "A/Sub"
         static let other = "B"
         static let notPinned = "C"
-        static let uploaded = "new.txt"
+        static let uploaded = TestFile.newText
         static let excludedSubfolder = "A/Skip"
     }
 

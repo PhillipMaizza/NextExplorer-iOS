@@ -5,8 +5,6 @@
     /// mocked createFolder endpoint. The new folder sheet stays open on failure and dismisses on
     /// success, so the field disappearing is the success signal.
     final class MutationUITests: UITestCase {
-        /// One New Folder sheet: a name with a separator is refused inline, a name the server rejects
-        /// keeps the sheet open, and a good name closes it and lists the folder.
         func testNewFolderRefusesBadNamesAndCreatesAGoodOne() {
             let app = launchApp(auth: .loggedIn, scenario: .normal)
             let browse = BrowseScreen(app: app)
@@ -31,7 +29,6 @@
 
             browse.newFolderNameField.clearAndType("Reports")
             browse.newFolderConfirm.tap()
-            // The stateful mock adds the folder, so the refreshed listing shows it.
             XCTAssertTrue(browse.item("Reports").waitToAppear(), "A created folder should appear in the listing")
         }
     }

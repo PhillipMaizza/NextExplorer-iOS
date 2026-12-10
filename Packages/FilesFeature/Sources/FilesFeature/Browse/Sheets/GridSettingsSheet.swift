@@ -47,14 +47,6 @@
     /// preference, so the sheet writes it directly.
     struct GridSettingsSheet: View {
         let onDismiss: () -> Void
-        @AppStorage(AppStorageKeys.thumbnailSize) private var thumbnailSizeRaw = ThumbnailSize.medium.rawValue
-
-        /// Biggest first, as the tiles read from roomy to dense.
-        private static let sizes: [ThumbnailSize] = [.large, .medium, .small]
-
-        private var selectedSize: ThumbnailSize {
-            ThumbnailSize(rawValue: thumbnailSizeRaw) ?? .medium
-        }
 
         var body: some View {
             DSDynamicHeightSheet {
@@ -67,15 +59,30 @@
                     )
                     VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
                         DSFieldLabel(L10n.Grid.sizeTitle)
-                        HStack(alignment: .top, spacing: Constants.sizeSpacing) {
-                            ForEach(Self.sizes) { size in
-                                sizeCard(size)
-                            }
-                        }
+                        GridSizeTiles()
                     }
                 }
                 .padding(.horizontal, Constants.horizontalPadding)
                 .padding(.vertical, Constants.verticalPadding)
+            }
+        }
+    }
+
+    struct GridSizeTiles: View {
+        @AppStorage(AppStorageKeys.thumbnailSize) private var thumbnailSizeRaw = ThumbnailSize.medium.rawValue
+
+        /// Biggest first, as the tiles read from roomy to dense.
+        private static let sizes: [ThumbnailSize] = [.large, .medium, .small]
+
+        private var selectedSize: ThumbnailSize {
+            ThumbnailSize(rawValue: thumbnailSizeRaw) ?? .medium
+        }
+
+        var body: some View {
+            HStack(alignment: .top, spacing: Constants.sizeSpacing) {
+                ForEach(Self.sizes) { size in
+                    sizeCard(size)
+                }
             }
             .hapticFeedback(.selection, trigger: thumbnailSizeRaw)
         }

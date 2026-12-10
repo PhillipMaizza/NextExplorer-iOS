@@ -92,7 +92,7 @@ struct APITokensScreen {
     }
 
     var issuedTitle: XCUIElement {
-        app.navigationBars[L10n.ApiTokens.issuedTitle]
+        app.descendants(matching: .any).titled(L10n.ApiTokens.issuedTitle)
     }
 
     var copyButton: XCUIElement {
@@ -107,7 +107,6 @@ struct APITokensScreen {
         app.staticTexts[name].firstMatch
     }
 
-    /// The overflow menu of a token row, found by its accessibility label.
     func menu(for name: String) -> XCUIElement {
         app.buttons[L10n.ApiTokens.menuAccessibilityLabel(name)].firstMatch
     }
@@ -121,11 +120,12 @@ struct APITokensScreen {
     }
 
     var renameField: XCUIElement {
-        app.alerts.textFields.firstMatch
+        let alertField = app.alerts.textFields.firstMatch
+        return alertField.exists ? alertField : nameField
     }
 
     var renameSaveButton: XCUIElement {
-        app.alerts.buttons[L10n.ApiTokens.renameSave].firstMatch
+        app.buttons[L10n.ApiTokens.renameSave].firstMatch
     }
 
     var revokeConfirmButton: XCUIElement {
@@ -159,33 +159,60 @@ struct SettingsScreen {
         app.descendants(matching: .any)
             .matching(NSPredicate(
                 format: "identifier IN %@",
-                [AccessibilityIdentifiers.Settings.page(.general), AccessibilityIdentifiers.Settings.activeAccount]
+                [
+                    AccessibilityIdentifiers.Settings.page(.general),
+                    AccessibilityIdentifiers.Settings.activeAccount,
+                    AccessibilityIdentifiers.Settings.categoryList,
+                ]
             ))
             .firstMatch
     }
 
-    /// iPad keeps the accounts in the sidebar's account popover; iPhone lists them in Settings.
-    private var keepsAccountsInSidebar: Bool {
-        app.collectionViews["Sidebar"].exists
+    var categoryList: XCUIElement {
+        app.descendants(matching: .any)[AccessibilityIdentifiers.Settings.categoryList].firstMatch
     }
 
-    /// Brings the account list on screen: opens the sidebar's account popover on iPad, nothing to
-    /// do on iPhone, where Settings lists them.
+    var listsCategories: Bool {
+        categoryList.exists
+    }
+
+    func category(_ title: String) -> XCUIElement {
+        categoryList.buttons[title].firstMatch
+    }
+
+    var back: XCUIElement {
+        let paneBack = app.buttons[L10n.Common.back].firstMatch
+        return paneBack.exists ? paneBack : app.navigationBars.buttons.firstMatch
+    }
+
+    /// iPad keeps the accounts in the sidebar's account popover; iPhone lists them in Settings.
+    var keepsAccountsInSidebar: Bool {
+        app.buttons[L10n.Settings.sectionAccounts].exists
+    }
+
+    /// Brings the account list on screen: the sidebar's account popover on iPad, the Switch card
+    /// from the account row in Settings on iPhone.
     func openAccounts() {
-        guard keepsAccountsInSidebar else { return }
-        app.buttons[L10n.Settings.sectionAccounts].firstMatch.tap()
+        let opener = keepsAccountsInSidebar
+            ? app.buttons[L10n.Settings.sectionAccounts].firstMatch
+            : app.buttons[L10n.Settings.switchAccountButton].firstMatch
+        opener.tap()
         _ = addAccountRow.waitToAppear()
     }
 
-    /// Brings Sign Out on screen: in the account popover on iPad; on iPhone it always shows under
-    /// the active account.
     func revealSignOut() {
         if keepsAccountsInSidebar {
             openAccounts()
         }
     }
 
-    /// The DSAlertSheet's destructive confirm button.
+    /// Brings the security rows on screen: the Accounts category on iPad; iPhone lists them in Settings.
+    func openSecurity() {
+        if listsCategories {
+            category(L10n.Settings.sectionAccounts).tap()
+        }
+    }
+
     var confirmSignOut: XCUIElement {
         app.buttons[AccessibilityIdentifiers.Alert.confirm].firstMatch
     }
@@ -209,7 +236,6 @@ struct SettingsScreen {
             .firstMatch
     }
 
-    /// Admin section row that pushes the thumbnail settings screen.
     var thumbnailsRow: XCUIElement {
         app.staticTexts[L10n.Settings.rowThumbnails]
     }
@@ -228,13 +254,11 @@ struct SettingsScreen {
         app.staticTexts[L10n.TipJar.title]
     }
 
-    /// The Offline section row that opens the file/folder chooser.
     var offlineDownloadRow: XCUIElement {
         app.staticTexts[L10n.Offline.settingsRow]
     }
 }
 
-/// The "Download for Offline" selection sheet presented from Settings.
 struct OfflineSelectionScreen {
     let app: XCUIApplication
 
@@ -243,7 +267,7 @@ struct OfflineSelectionScreen {
     }
 
     func itemRow(_ name: String) -> XCUIElement {
-        app.staticTexts[name].firstMatch
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
     }
 
     var downloadButton: XCUIElement {

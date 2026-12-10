@@ -1,7 +1,9 @@
+import CoreModels
 import DesignSystem
 @testable import FilesFeature
 import Localization
 import Testing
+import TestUtils
 
 struct FolderContentSummaryTests {
     @Test
@@ -18,13 +20,13 @@ struct FolderContentSummaryTests {
     @Test
     func crumbsNameEveryFolderOnThePathAndThePersonalRoot() {
         #expect(PathCrumb.trail(for: "").isEmpty)
-        #expect(PathCrumb.trail(for: "Files/Documents") == [
-            PathCrumb(title: "Files", path: "Files"),
-            PathCrumb(title: "Documents", path: "Files/Documents"),
+        #expect(PathCrumb.trail(for: TestPath.filesDocuments) == [
+            PathCrumb(title: TestFolder.files, path: TestFolder.files),
+            PathCrumb(title: SampleName.documents, path: TestPath.filesDocuments),
         ])
         #expect(PathCrumb.trail(for: "personal/Documents").map(\.title) == [
             L10n.Browse.myFiles,
-            "Documents",
+            SampleName.documents,
         ])
     }
 }

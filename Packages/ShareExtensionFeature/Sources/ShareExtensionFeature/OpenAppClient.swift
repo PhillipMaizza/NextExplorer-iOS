@@ -1,3 +1,4 @@
+import CoreModels
 import Dependencies
 import Foundation
 #if os(macOS)
@@ -20,7 +21,7 @@ public struct OpenAppClient: Sendable {
 }
 
 extension OpenAppClient: DependencyKey {
-    static let appBundleIdentifier = "com.phillipmaizza.nextexplorer"
+    static let appBundleIdentifier = AppIdentity.bundleIdentifier
 
     public static var liveValue: OpenAppClient {
         #if os(macOS)

@@ -1,7 +1,6 @@
 import CoreModels
 import Foundation
 
-/// Wire types for the admin user/volume endpoints. See `FilesService+Admin.swift`.
 extension FilesService {
     struct UsersEnvelope: Decodable { let users: [User] }
     struct UserEnvelope: Decodable { let user: User }

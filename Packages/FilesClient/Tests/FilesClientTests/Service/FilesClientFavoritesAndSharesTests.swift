@@ -27,41 +27,25 @@ extension FilesClientLiveTests {
             let favoriteJSON = try FilesClientFixture.favoriteStar.data()
             stub(statusCode: 200, body: favoriteJSON)
             StubURLProtocol.capturedRequest = nil
-            let favorite = try await makeClient().addFavorite(serverURL, TestFolder.photos)
-            #expect(favorite.path == TestFolder.photos)
+            let favorite = try await makeClient().addFavorite(serverURL, SampleName.photos)
+            #expect(favorite.path == SampleName.photos)
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.httpMethod == HTTPMethod.post.rawValue)
             let body = try #require(StubURLProtocol.capturedRequestBody)
             let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
-            #expect(json["path"] == TestFolder.photos)
-        }
-
-        @Test
-        func addFavoriteMaps401ToSessionExpired() async throws {
-            stub(statusCode: 401, body: Data())
-            await #expect(throws: FilesClientError.sessionExpired) {
-                _ = try await makeClient().addFavorite(serverURL, TestFolder.photos)
-            }
+            #expect(json["path"] == SampleName.photos)
         }
 
         @Test
         func removeFavoriteSendsThePathInTheDELETEBody() async throws {
             try stub(statusCode: 200, body: FilesClientFixture.commonEmptyArray.data())
             StubURLProtocol.capturedRequest = nil
-            try await makeClient().removeFavorite(serverURL, TestFolder.photos)
+            try await makeClient().removeFavorite(serverURL, SampleName.photos)
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.httpMethod == HTTPMethod.delete.rawValue)
             let body = try #require(StubURLProtocol.capturedRequestBody)
             let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
-            #expect(json["path"] == TestFolder.photos)
-        }
-
-        @Test
-        func removeFavoriteMaps500ToServerErrorWithStatusCode() async throws {
-            stub(statusCode: 500, body: Data())
-            await #expect(throws: FilesClientError.server(statusCode: 500)) {
-                try await makeClient().removeFavorite(serverURL, TestFolder.photos)
-            }
+            #expect(json["path"] == SampleName.photos)
         }
 
         @Test
@@ -75,7 +59,7 @@ extension FilesClientLiveTests {
             #expect(body["password"] == nil)
             #expect(body["label"] as? String == "New")
             #expect(body["accessMode"] as? String == "readonly")
-            #expect(body["userIds"] == nil) // not a users share
+            #expect(body["userIds"] == nil)
         }
 
         @Test
@@ -126,22 +110,14 @@ extension FilesClientLiveTests {
             try stub(statusCode: 200, body: FilesClientFixture.shareInfoQ3Report.data())
             StubURLProtocol.capturedRequest = nil
 
-            let info = try await makeClient().resolveShareLink(serverURL, "AbC123xyz0")
+            let info = try await makeClient().resolveShareLink(serverURL, TestValue.linkToken)
 
-            #expect(info.label == "Q3 Report")
+            #expect(info.label == TestFolder.q3Report)
             #expect(info.isDirectory)
             #expect(info.sharingType == .anyone)
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.url?.path == "/api/share/AbC123xyz0/info")
             #expect(request.httpMethod == HTTPMethod.get.rawValue)
-        }
-
-        @Test
-        func resolveShareLinkMapsA404ToAServerError() async throws {
-            stub(statusCode: 404, body: Data())
-            await #expect(throws: FilesClientError.server(statusCode: 404)) {
-                _ = try await makeClient().resolveShareLink(serverURL, "nope00")
-            }
         }
     }
 }

@@ -1,6 +1,7 @@
 @testable import FilesFeature
 import Foundation
 import Testing
+import TestUtils
 
 /// `SafeDestination.within` is the guard that stops a crafted archive entry name or HTML
 /// `src`/`href` value (both attacker influenced) from writing outside its sandbox folder.
@@ -30,7 +31,7 @@ struct SafeDestinationTests {
     @Test("a traversal that lands back inside after normalising is allowed")
     func traversalNettingBackInsideIsAllowed() throws {
         let resolved = try #require(SafeDestination.within(base, "a/b/../c.txt"))
-        #expect(resolved.lastPathComponent == "c.txt")
+        #expect(resolved.lastPathComponent == TestFile.cText)
         #expect(resolved.path.hasPrefix(base.standardizedFileURL.path + "/"))
     }
 
@@ -38,5 +39,16 @@ struct SafeDestinationTests {
     func baseItselfIsAllowed() throws {
         let resolved = try #require(SafeDestination.within(base, ""))
         #expect(resolved.path == base.standardizedFileURL.path)
+    }
+
+    @Test("a sibling folder that shares the base name as a prefix is rejected")
+    func siblingWithTheSamePrefixIsRejected() {
+        #expect(SafeDestination.within(base, "../\(base.lastPathComponent)-evil/x.txt") == nil)
+    }
+
+    @Test("an absolute path never resolves outside the base directory")
+    func absolutePathStaysInside() {
+        let resolved = SafeDestination.within(base, "/etc/passwd")
+        #expect(resolved == nil || resolved?.path.hasPrefix(base.standardizedFileURL.path + "/") == true)
     }
 }

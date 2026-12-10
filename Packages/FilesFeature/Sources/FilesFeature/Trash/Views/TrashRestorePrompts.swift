@@ -19,7 +19,6 @@ struct TrashRestorePrompts: ViewModifier {
             .sheet(item: $store.scope(state: \.destinationPicker, action: \.destinationPicker)) { pickerStore in
                 DestinationPickerView(store: pickerStore)
             }
-            .safeAreaInset(edge: .bottom, spacing: 0) { folderProgressBar }
             .dsToast(progressBinding)
             .dsToast($toast)
             .onChange(of: store.notice) { _, notice in show(notice) }
@@ -28,12 +27,10 @@ struct TrashRestorePrompts: ViewModifier {
 
     private func show(_ notice: TrashNotice?) {
         guard let notice else { return }
-        if notice.isFailure {
-            toast = .failure(notice.text)
-        } else if notice.isUndoable {
-            toast = .success(notice.text, actionTitle: L10n.Menu.undo) { store.send(.undoTapped) }
-        } else {
-            toast = .success(notice.text)
+        switch notice.kind {
+        case .failure: toast = .failure(notice.text)
+        case .undoable: toast = .success(notice.text, actionTitle: L10n.Menu.undo) { store.send(.undoTapped) }
+        case .success: toast = .success(notice.text)
         }
     }
 
@@ -52,40 +49,18 @@ struct TrashRestorePrompts: ViewModifier {
             title: L10n.Trash.sharesChooseTitle,
             message: lines.joined(separator: "\n\n"),
             confirmTitle: L10n.Trash.sharesKeep,
-            dismissTitle: L10n.Common.cancel,
             neutralTitle: L10n.Trash.sharesDrop,
-            closeAccessibilityLabel: L10n.Common.close,
             onConfirm: { store.send(.shareChoiceMade(.restore)) },
             onNeutral: { store.send(.shareChoiceMade(.drop)) },
             onDismiss: { store.send(.shareChoiceDismissed) }
         )
     }
 
-    /// Read only: the restore clears it when it ends. A quick restore in place only says it runs.
     private var progressBinding: Binding<DSToastMessage?> {
-        Binding(get: { store.phase == .inPlace ? .progress(L10n.Trash.restoring) : nil }, set: { _ in })
-    }
-
-    /// A restore into a folder copies and can take a while: the transfer bar with how far it is and Cancel.
-    @ViewBuilder
-    private var folderProgressBar: some View {
-        if case let .toFolder(progress) = store.phase {
-            TransferProgressBar(
-                icon: IconKit.restoreTo,
-                title: L10n.Trash.restoring,
-                progress: progress,
-                cancelLabel: L10n.Common.cancel,
-                onTap: {},
-                onCancelAll: { store.send(.cancelTapped) }
-            )
-            .padding(.horizontal, .space16)
-            .padding(.bottom, .space16)
-            .transition(.move(edge: .bottom).combined(with: .opacity))
-        }
+        Binding(get: { store.phase.progressToast { store.send(.cancelTapped) } }, set: { _ in })
     }
 }
 
-/// A text file from the trash, read only.
 struct TrashTextSheet: View {
     let state: TrashTextPreview.State
     let onClose: () -> Void
@@ -94,7 +69,7 @@ struct TrashTextSheet: View {
         NavigationStack {
             Group {
                 switch state {
-                case let .loaded(text):
+                case let .loaded(_, text):
                     CodeEditorView(
                         kind: TrashRowText.kind(text.name, isDirectory: false),
                         text: .constant(text.content),
@@ -106,7 +81,7 @@ struct TrashTextSheet: View {
                 }
             }
             .background(Color.backgroundPrimary)
-            .navigationTitle(title)
+            .navigationTitle(state.opened?.name ?? "")
             #if os(iOS)
                 .navigationBarTitleDisplayMode(.inline)
             #endif
@@ -115,14 +90,6 @@ struct TrashTextSheet: View {
                         Button(L10n.Common.close, action: onClose)
                     }
                 }
-        }
-    }
-
-    private var title: String {
-        switch state {
-        case let .loaded(text): text.name
-        case let .loading(name): name
-        case .closed: ""
         }
     }
 }
@@ -177,10 +144,19 @@ struct TrashTextSheet: View {
 }
 
 #Preview("Text file") {
-    TrashTextSheet(state: .loaded(TrashText(name: "notes.md", content: "# Notes\nKept for later.")), onClose: {})
+    TrashTextSheet(
+        state: .loaded(
+            TrashTextPreview.Opened(itemID: "t1", path: "", name: SampleName.notesMarkdown),
+            TrashText(name: SampleName.notesMarkdown, content: "# Notes\nKept for later.")
+        ),
+        onClose: {}
+    )
 }
 
 #Preview("Text file loading, dark") {
-    TrashTextSheet(state: .loading(name: "notes.md"), onClose: {})
-        .preferredColorScheme(.dark)
+    TrashTextSheet(
+        state: .loading(TrashTextPreview.Opened(itemID: "t1", path: "", name: SampleName.notesMarkdown)),
+        onClose: {}
+    )
+    .preferredColorScheme(.dark)
 }

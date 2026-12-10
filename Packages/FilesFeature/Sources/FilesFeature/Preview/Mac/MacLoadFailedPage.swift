@@ -27,7 +27,7 @@
 
         var body: some View {
             VStack(spacing: .space12) {
-                MacFileTile(item: item, size: Metrics.tileSize, shouldShowPlayBadge: false)
+                FileTile(item: item, size: Metrics.tileSize, shouldShowPlayBadge: false)
                     .overlay(alignment: .bottomTrailing) { badge }
                     .accessibilityHidden(true)
                 Text(L10n.Gallery.loadFailedTitle(item.name))
@@ -39,10 +39,10 @@
                     .multilineTextAlignment(.center)
                 HStack(spacing: .space12) {
                     Button(L10n.Common.retry, action: onRetry)
-                        .buttonStyle(.macDS(.primary))
+                        .buttonStyle(.regularDS(.primary))
                     if let download {
                         Button(L10n.Common.download, action: download.perform)
-                            .buttonStyle(.macDS(.secondary))
+                            .buttonStyle(.regularDS(.outline))
                     }
                 }
                 .padding(.top, .space8)
@@ -68,13 +68,19 @@
 
     #Preview("Server error") {
         MacLoadFailedPage(
-            item: FileItem(name: "vacation.jpg", path: "", dateModified: .distantPast, size: 2_400_000, kind: "jpg"),
+            item: FileItem(
+                name: SampleName.vacationJPG,
+                path: "",
+                dateModified: .distantPast,
+                size: 2_400_000,
+                kind: "jpg"
+            ),
             message: L10n.Gallery.checkConnection,
             onRetry: {}
         )
         .environment(\.macPreviewDownload, MacPreviewDownload {})
         .frame(width: 640, height: 440)
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 
     #Preview("Damaged, no download") {
@@ -84,6 +90,6 @@
             onRetry: {}
         )
         .frame(width: 640, height: 440)
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 #endif

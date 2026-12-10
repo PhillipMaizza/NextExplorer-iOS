@@ -2,6 +2,7 @@
 common.cancel	Batal
 common.save	Simpan
 common.edit	Ubah
+common.create	Buat
 common.retry	Coba Lagi
 common.delete	Hapus
 common.remove	Buang
@@ -72,14 +73,14 @@ browse.actionRename	Ganti Nama
 browse.actionExtract	Ekstrak
 browse.actionExtractHere	Ekstrak di sini
 browse.actionVersions	Versi
-browse.actionShowAllVersions	Tampilkan Semua Versi…
+browse.actionShowAllVersions	Tampilkan Semua Versi
 browse.downloadAsTitle	Unduh %lld item sebagai
 browse.downloadOneArchive	Satu Arsip
 browse.downloadSeparateFiles	File Terpisah
 browse.downloadSeparateFilesHint	Setiap folder datang sebagai ZIP tersendiri.
 browse.downloadSaveTo	Simpan ke
 browse.downloadToFilesApp	File
-browse.downloadToShareSheet	Bagikan…
+browse.downloadToShareSheet	Bagikan
 browse.actionCompress	Kompres
 browse.actionDownload	Unduh
 browse.actionAddToFavorites	Tambahkan ke Favorit
@@ -118,8 +119,8 @@ browse.destinationPickerMoveTitle	Pindahkan ke
 browse.destinationPickerConfirmMove	Pindahkan ke Sini
 browse.destinationPickerCopyTitle	Salin ke
 browse.destinationPickerConfirmCopy	Salin ke Sini
-browse.actionMoveTo	Pindahkan ke…
-browse.actionCopyTo	Salin ke…
+browse.actionMoveTo	Pindahkan ke
+browse.actionCopyTo	Salin ke
 browse.destinationPickerNoFolders	Tidak ada folder di sini
 browse.destinationPickerLoadFailed	Tidak dapat memuat folder.
 browse.destinationPickerMoveItems#other	Pindahkan %lld Item
@@ -547,7 +548,7 @@ versionedFiles.newest	Terbaru: %@
 versionedFiles.versionPinned	Disematkan
 versionedFiles.versionUnavailable	Tidak tersedia
 versionedFiles.versionBy	Oleh %@
-versionedFiles.deleteSelectedNone	Centang versi yang akan dihapus
+versionedFiles.deleteSelectedNone	Hapus yang Dipilih
 versionedFiles.deleteSelected	Hapus yang Dipilih (%lld)
 versionedFiles.deleteAll	Hapus Semua Versi
 versionedFiles.confirmAllTitle	Hapus semua versi "%@"?
@@ -620,6 +621,8 @@ settings.clearCacheMessage	Ini membersihkan pratinjau, gambar mini, dan daftar f
 settings.signOutAlertTitle	Keluar?
 settings.signOutMessage	Anda perlu masuk lagi untuk mengakses file. Pratinjau, gambar mini, dan daftar folder tersimpan di perangkat ini akan dibersihkan.
 settings.signOutButton	Keluar
+settings.switchAccountButton	Ganti
+settings.signOutOfAccount	Keluar dari %@
 settings.signingOut	Sedang Keluar…
 settings.sectionAccounts	Akun
 settings.addAccount	Tambah Akun
@@ -858,7 +861,7 @@ twoFactor.passwordNewCodesIntro	Masukkan kata sandi Anda untuk mengganti kode pe
 twoFactor.passwordTurnOffIntro	Masukkan kata sandi Anda untuk mematikan autentikasi dua faktor.
 twoFactor.passwordField	Kata Sandi
 twoFactor.passwordConfirmButton	Konfirmasi
-twoFactor.manageButton	Kelola…
+twoFactor.manageButton	Kelola
 apiTokens.navigationTitle	Token API
 apiTokens.intro	Token API memungkinkan skrip dan alat lain memakai akun Anda tanpa kata sandi. Token hanya melakukan apa yang diizinkan aksesnya, dan Anda dapat mencabutnya kapan saja.
 apiTokens.emptyTitle	Tidak ada token API
@@ -934,7 +937,6 @@ browse.searchTooShort	Ketik minimal %lld karakter untuk mencari di subfolder.
 browse.searchStoppedEarly	Pencarian berhenti pada batas waktunya. Ini hasil yang ditemukan sejauh ini.
 browse.searchFirstOnly	%lld hasil pertama. Persempit pencarian untuk melihat lebih banyak.
 browse.searchShowMore	Tampilkan Lebih Banyak
-browse.searchMatchColumn	Kecocokan
 browse.searchMatchedByName	Nama
 browse.searchMatchedByContent	Isi
 browse.searchMatchedByBoth	Nama dan Isi
@@ -988,7 +990,7 @@ offline.preferOfflineToggle	Putar Salinan yang Diunduh
 offline.preferOfflineSubtitle	Gunakan video yang diunduh alih-alih streaming bila tersedia.
 offline.tunnelSpeedNote	Menjangkau server melalui terowongan jarak jauh dapat memperlambat unduhan. Untuk file besar, hubungkan ke jaringan yang sama dan gunakan alamat lokal server Anda.
 menu.about	Tentang NextExplorer
-menu.rateApp	Beri Peringkat NextExplorer…
+menu.rateApp	Beri Peringkat NextExplorer
 menu.support	Dukungan NextExplorer
 menu.redo	Ulangi
 menu.undo	Urungkan
@@ -1009,7 +1011,7 @@ browse.clipboardCutOne	%@ siap dipindahkan
 browse.clipboardCutMany	%lld item siap dipindahkan
 menu.enclosingFolder	Folder Induk
 common.more	Lainnya
-openWith.print	Cetak…
+openWith.print	Cetak
 select.slideTipTitle	Geser untuk Memilih
 select.slideTipMessage	Geser jari ke samping melintasi item untuk memilih beberapa sekaligus.
 settings.rowAppearance	Tampilan
@@ -1034,11 +1036,11 @@ downloadQueue.savedMany	%lld item disimpan ke Unduhan
 downloadQueue.bytesOf	%1$@ dari %2$@
 downloadQueue.timeLeft	%@ lagi
 browse.sectionPersonal	Pribadi
-macSettings.addAccount	Tambah Akun…
+macSettings.addAccount	Tambah Akun
 macSettings.accountSettings	Pengaturan Akun
 macSettings.switchAccountHeader	Ganti Akun
-macSettings.changePassword	Ubah Kata Sandi…
-macSettings.signOut	Keluar…
+macSettings.changePassword	Ubah Kata Sandi
+macSettings.signOut	Keluar
 macSettings.switchAccount	Beralih ke Akun Ini
 macSettings.username	Nama pengguna
 macSettings.email	Email
@@ -1049,7 +1051,7 @@ macSettings.status	Status
 macSettings.statusSignedIn	Sudah Masuk
 macSettings.cache	Cache
 macSettings.cachedFiles	File dalam cache
-macSettings.support	Bantuan & Dukungan…
+macSettings.support	Bantuan & Dukungan
 macSettings.permission	Izin
 macSettings.icon	Ikon
 menu.go	Pergi
@@ -1063,33 +1065,33 @@ fileInfo.rowSoftware	Perangkat Lunak
 fileInfo.sectionVersions	Versi
 fileInfo.versionsNone	Tidak ada versi sebelumnya
 fileInfo.versionsLoadFailed	Tidak dapat memuat versi. Periksa koneksi lalu coba lagi.
-fileInfo.versionRestore	Pulihkan…
+fileInfo.versionRestore	Pulihkan
 fileInfo.restoreTitle	Pulihkan versi ini?
 fileInfo.restoreMessage	File kembali seperti pada %@. Isinya saat ini disimpan sebagai versi.
 fileInfo.restoreConfirm	Pulihkan
 fileInfo.sectionSharing	Berbagi
 fileInfo.notShared	Tidak ada tautan berbagi
-fileInfo.createLink	Buat Tautan
 fileInfo.newLink	Tautan Baru
 fileInfo.versionCurrent	Saat ini
 fileInfo.quickFavorite	Favorit
 fileInfo.versionActions	Tindakan versi
-fileInfo.versionDownload	Unduh…
+fileInfo.versionDownload	Unduh
 fileInfo.versionSaveCopy	Simpan sebagai Salinan
-fileInfo.versionRename	Ganti Nama…
+fileInfo.versionRename	Ganti Nama
 fileInfo.renameTitle	Ganti Nama Versi
 fileInfo.renamePlaceholder	Nama versi
 fileInfo.versionPin	Pertahankan Versi Ini
 fileInfo.versionUnpin	Berhenti Mempertahankan Versi Ini
 fileInfo.versionKept	Dipertahankan
-fileInfo.versionDelete	Hapus…
+fileInfo.versionDelete	Hapus
+fileInfo.versionRestored	Versi sebelumnya dari %@ dipulihkan.
 fileInfo.deleteTitle	Hapus versi ini?
-fileInfo.deleteAll	Hapus Semua Versi…
+fileInfo.deleteAll	Hapus Semua Versi
 fileInfo.deleteAllTitle	Hapus semua versi?
 fileInfo.deleteMessage	Versi yang dihapus hilang selamanya. File itu sendiri tetap seperti adanya.
-macSettings.choose	Pilih…
+macSettings.choose	Pilih
 menu.forward	Maju
-menu.goToFolder	Pergi ke Folder…
+menu.goToFolder	Pergi ke Folder
 menu.goToFolderTitle	Pergi ke folder:
 menu.copyPath	Salin Jalur
 menu.recentFolders	Folder Terbaru
@@ -1229,7 +1231,6 @@ search.onDevice	Di perangkat
 search.remote	Jarak jauh
 search.inOtherFolders	Di folder lain
 search.volumes	Volume
-search.noMatchesAnywhere	Tidak ada hasil di mana pun untuk “%@”.
 search.nothingInThisFolder	Tidak ada yang bernama atau berisi “%@” di folder ini.
 search.showAllEverywhere	Tampilkan semua hasil di mana saja
 offline.tabEmpty	Belum ada yang tersedia secara offline. Pilih “Tersedia offline” pada file atau folder.
@@ -1285,7 +1286,7 @@ trash.deletedByShareLink	Tautan berbagi
 trash.deletedByUnknown	Tidak diketahui
 trash.deletedBy	Dihapus oleh %@
 trash.restore	Pulihkan
-trash.restoreTo	Pulihkan ke…
+trash.restoreTo	Pulihkan ke
 trash.restoreToTitle	Pulihkan ke
 trash.restoreHere	Pulihkan di Sini
 trash.restoreFolder	Pulihkan Seluruh Folder
@@ -1391,6 +1392,7 @@ requireSignIn.toggle	Wajibkan Masuk
 # Mac empty state guides.
 emptyGuide.goToBrowse	Buka Jelajahi
 emptyGuide.favoritesTitle	Folder hanya sekali klik
+emptyGuide.favoritesTitleTouch	Folder hanya sekali ketuk
 emptyGuide.favoritesBody	Klik kanan folder di Jelajahi lalu pilih “%1$@”.\nFolder akan muncul di sini, dan “%2$@” memberinya nama, warna, dan ikon sendiri.
 emptyGuide.favoritesBodyTouch	Sentuh lama folder di Jelajahi lalu pilih “%1$@”.\nFolder akan muncul di sini, dan “%2$@” memberinya nama, warna, dan ikon sendiri.
 emptyGuide.sharedTitle	Bagikan dengan tautan
@@ -1430,7 +1432,12 @@ emptyGuide.serverProblemTitle	Server mengalami masalah
 emptyGuide.serverProblemBody	Folder ini tidak bisa dibuka sekarang. Server mungkin sibuk atau sedang dimulai ulang, jadi mencoba lagi biasanya berhasil.
 emptyGuide.goBack	Kembali
 emptyGuide.errorCode	Kesalahan %lld
-browse.serverProblemFooter	Server mengalami masalah.
+emptyGuide.searchNoMatchesTitle	Tidak ada hasil untuk “%@”
+emptyGuide.searchNoMatchesTip	Periksa ejaannya, atau cari di semua folder.
+emptyGuide.searchNoMatchesAnywhereTip	Periksa ejaannya, atau coba sebagian nama.
+emptyGuide.searchFailedTitle	Pencarian tidak selesai
+emptyGuide.clearSearch	Bersihkan Pencarian
+emptyGuide.searchFailedBanner	Pencarian di server tidak selesai.
 settings.sectionFolders	Folder
 browse.actionOpenAtLaunch	Buka saat Diluncurkan
 browse.actionStopOpeningAtLaunch	Berhenti Membuka saat Diluncurkan
@@ -1440,7 +1447,8 @@ settings.rowOpensAtLaunch	Dibuka saat Diluncurkan
 settings.launchFolderTopLevel	Tingkat Teratas
 settings.launchFolderClear	Hapus
 settings.launchFolderFooter	Tekan lama folder mana pun lalu pilih Buka saat Diluncurkan, atau ketuk folder di atas, untuk mengubahnya. Hanya untuk %@ di server ini.
-settings.launchFolderFooterMac	Klik kanan folder lalu pilih Buka saat Diluncurkan, atau klik Pilih…, untuk mengubahnya.
+settings.launchFolderFooterMac	Klik kanan folder lalu pilih Buka saat Diluncurkan, atau klik Pilih, untuk mengubahnya.
+settings.launchFolderFooterTouch	Sentuh lama folder lalu pilih Buka saat Diluncurkan, atau ketuk Pilih, untuk mengubahnya.
 settings.launchFolderAccount	Untuk %@ di server ini
 media.playbackSpeed	Kecepatan Putar
 media.speedValue	%@×
@@ -1450,3 +1458,26 @@ officeEditor.saving	Menyimpan…
 officeEditor.saved	Semua perubahan tersimpan
 officeEditor.viewOnly	Hanya lihat
 browse.actionPreview	Pratinjau
+browse.searchInspectorTitle	Tidak ada hasil dipilih
+browse.searchInspectorTip	Pilih hasil untuk melihat lokasinya dan bagaimana hasil itu cocok.
+fileInfo.rowMatched	Cocok
+fileInfo.rowLine	Baris
+fileInfo.quickShowInFolder	Tampilkan di Folder
+emptyGuide.listFailedTitle	Tidak dapat menjangkau server
+emptyGuide.listFailedChecks	Periksa hal berikut, lalu coba lagi:
+emptyGuide.listFailedNetwork	Wi-Fi atau jaringan lain aktif
+emptyGuide.listFailedVPN	VPN tersambung, jika server memerlukannya
+emptyGuide.listFailedServer	Server berjalan di %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Buka Offline
+emptyGuide.listFailedOfflineTitle	Anda sedang offline
+emptyGuide.listFailedServerBody	Server mungkin sedang sibuk atau memulai ulang, jadi mencoba lagi biasanya berhasil.
+emptyGuide.listFailedNoAccessTitle	Anda tidak punya akses
+emptyGuide.listFailedNoAccessBody	Minta admin server memberi akses ke akun Anda.
+emptyGuide.listFailedOtherTitle	Tidak dapat memuat daftar ini
+emptyGuide.listFailedOtherBody	Coba lagi sebentar lagi. Jika terus terjadi, detail di bawah membantu admin server.
+macSettings.addAccountOnHeader	Tambahkan Akun di
+macSettings.anotherServer	Server Lain
+macSettings.anotherServerDetail	Masukkan alamat server
+login.errorAccountAlreadyAdded	Anda sudah masuk sebagai %@. Beralihlah ke akun itu.
+common.saveFailed	Tidak dapat menyimpan. Coba lagi.

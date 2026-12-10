@@ -11,17 +11,15 @@ import TestUtils
 @MainActor
 struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
     private enum Constants {
-        static let trips = "Trips"
-        static let tripsPath = "Docs/Trips"
-        static let other = "Other"
+        static let other = TestFolder.capitalOther
         static let nested = "Nested"
     }
 
-    private let photo = BrowseFixtures.file(TestFile.vacationPhoto, in: TestFolder.docs)
-    private let trips = BrowseFixtures.folder(Constants.trips, in: TestFolder.docs)
+    private let photo = BrowseFixtures.file(SampleName.vacationJPG, in: TestFolder.docs)
+    private let trips = BrowseFixtures.folder(TestFolder.trips, in: TestFolder.docs)
     private let other = BrowseFixtures.folder(Constants.other, in: TestFolder.docs)
-    private let tripsPhoto = BrowseFixtures.file(TestFile.vacationPhoto, in: Constants.tripsPath)
-    private let nested = BrowseFixtures.folder(Constants.nested, in: Constants.tripsPath)
+    private let tripsPhoto = BrowseFixtures.file(SampleName.vacationJPG, in: TestPath.docsTrips)
+    private let nested = BrowseFixtures.folder(Constants.nested, in: TestPath.docsTrips)
 
     @Test
     func togglingAnItemThatIsNotOfflinePinsIt() async {
@@ -42,7 +40,7 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
         let store = BrowseFixtures.store(state)
 
         await store.send(.offlineToggleTapped(trips)) {
-            $0.offlineRemoval = OfflineRemovalRequest(paths: [trips.id], names: [Constants.trips])
+            $0.offlineRemoval = OfflineRemovalRequest(paths: [trips.id], names: [TestFolder.trips])
         }
     }
 
@@ -51,12 +49,12 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
         var state = BrowseFixtures.loadedState(TestFolder.docs, items: [trips])
         state.offlineItemIDs = [trips.id]
         state.offlinePinnedItemIDs = [trips.id]
-        state.offlineRemoval = OfflineRemovalRequest(paths: [trips.id], names: [Constants.trips])
+        state.offlineRemoval = OfflineRemovalRequest(paths: [trips.id], names: [TestFolder.trips])
         let store = BrowseFixtures.store(state)
 
         await store.send(.offlineRemovalCancelled) { $0.offlineRemoval = nil }
         await store.send(.offlineToggleTapped(trips)) {
-            $0.offlineRemoval = OfflineRemovalRequest(paths: [trips.id], names: [Constants.trips])
+            $0.offlineRemoval = OfflineRemovalRequest(paths: [trips.id], names: [TestFolder.trips])
         }
         await store.send(.offlineRemovalConfirmed) {
             $0.offlineRemoval = nil
@@ -75,10 +73,10 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
 
     @Test("A file kept through its folder comes off on its own, the folder staying pinned")
     func togglingAnItemOfflineOnlyThroughItsFolderTakesItOffAlone() async {
-        var state = BrowseFixtures.loadedState(Constants.tripsPath, items: [tripsPhoto, nested])
+        var state = BrowseFixtures.loadedState(TestPath.docsTrips, items: [tripsPhoto, nested])
         state.offlineItemIDs = [tripsPhoto.id, nested.id]
         let store = BrowseFixtures.store(state) {
-            $0.offlineFileStore = pinnedStore([TestFolder.docs, Constants.tripsPath])
+            $0.offlineFileStore = pinnedStore([TestFolder.docs, TestPath.docsTrips])
         }
         let request = OfflineRemovalRequest(paths: [tripsPhoto.id], names: [tripsPhoto.name])
 
@@ -92,7 +90,7 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
 
     @Test("On a screen listing the device, what comes off leaves the list")
     func anOfflineScreenDropsWhatCameOff() async {
-        var state = BrowseFixtures.loadedState(Constants.tripsPath, items: [tripsPhoto, nested])
+        var state = BrowseFixtures.loadedState(TestPath.docsTrips, items: [tripsPhoto, nested])
         state.isKeptOffline = true
         state.offlineItemIDs = [tripsPhoto.id, nested.id]
         state.offlineRemoval = OfflineRemovalRequest(paths: [tripsPhoto.id], names: [tripsPhoto.name])
@@ -108,22 +106,22 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
 
     @Test("Taking a folder off keeps the mark on a file inside it that is pinned on its own")
     func removingAFolderKeepsAFilePinnedOnItsOwn() async {
-        var state = BrowseFixtures.loadedState(Constants.tripsPath, items: [tripsPhoto, nested])
+        var state = BrowseFixtures.loadedState(TestPath.docsTrips, items: [tripsPhoto, nested])
         state.offlineItemIDs = [tripsPhoto.id, nested.id]
         state.offlinePinnedItemIDs = [tripsPhoto.id]
-        state.offlineRemoval = OfflineRemovalRequest(paths: [Constants.tripsPath], names: [Constants.trips])
+        state.offlineRemoval = OfflineRemovalRequest(paths: [TestPath.docsTrips], names: [TestFolder.trips])
         let store = BrowseFixtures.store(state)
 
         await store.send(.offlineRemovalConfirmed) {
             $0.offlineRemoval = nil
             $0.offlineItemIDs = [tripsPhoto.id]
         }
-        await store.receive(.delegate(.offlineUnpinRequested(path: Constants.tripsPath)))
+        await store.receive(.delegate(.offlineUnpinRequested(path: TestPath.docsTrips)))
     }
 
     @Test("A file offline with no pinned folder found asks nothing")
     func togglingACoveredItemWithNoPinnedFolderDoesNothing() async {
-        var state = BrowseFixtures.loadedState(Constants.tripsPath, items: [tripsPhoto])
+        var state = BrowseFixtures.loadedState(TestPath.docsTrips, items: [tripsPhoto])
         state.offlineItemIDs = [tripsPhoto.id]
         let store = BrowseFixtures.store(state)
 
@@ -132,9 +130,9 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
 
     @Test
     func aPinnedFolderMakesEverythingBelowItAvailableButNotAPinnedRoot() async {
-        let offline = pinnedStore([Constants.tripsPath])
+        let offline = pinnedStore([TestPath.docsTrips])
         let store = BrowseFixtures.store(
-            BrowseFixtures.loadedState(Constants.tripsPath, items: [tripsPhoto, nested])
+            BrowseFixtures.loadedState(TestPath.docsTrips, items: [tripsPhoto, nested])
         ) {
             $0.offlineFileStore = offline
         }
@@ -148,7 +146,7 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
 
     @Test
     func theFolderYouPinnedIsAvailableAndPinnedWhileItsSiblingIsNot() async {
-        let offline = pinnedStore([Constants.tripsPath])
+        let offline = pinnedStore([TestPath.docsTrips])
         let store = BrowseFixtures.store(
             BrowseFixtures.loadedState(TestFolder.docs, items: [trips, other, photo])
         ) {
@@ -165,7 +163,7 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
     @Test
     func aFolderNamedLikeAPinnedFoldersPrefixIsNotCovered() async {
         let lookalike = BrowseFixtures.folder("Trips2", in: TestFolder.docs)
-        let offline = pinnedStore([Constants.tripsPath])
+        let offline = pinnedStore([TestPath.docsTrips])
         let store = BrowseFixtures.store(BrowseFixtures.loadedState(TestFolder.docs, items: [lookalike])) {
             $0.offlineFileStore = offline
         }
@@ -178,7 +176,7 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
 
     @Test
     func unpinningDropsTheRootFromTheManifest() async {
-        let offline = pinnedStore([Constants.tripsPath, TestFolder.docs])
+        let offline = pinnedStore([TestPath.docsTrips, TestFolder.docs])
         let store = makeStore(
             freshState(),
             hold: BrowseHold(),
@@ -186,7 +184,7 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
             browse: { _ in BrowseResult(items: [], access: BrowseTestSupport.fullAccess, path: "") }
         )
 
-        await store.send(.unpinTapped(path: Constants.tripsPath))
+        await store.send(.unpinTapped(path: TestPath.docsTrips))
         await store.receive(\.unpinFinished)
         #expect(offline.pinnedRoots().map(\.path) == [TestFolder.docs])
     }
@@ -201,14 +199,14 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
             browse: { _ in BrowseResult(items: [], access: BrowseTestSupport.fullAccess, path: "") }
         )
 
-        await store.send(.unpinTapped(path: Constants.tripsPath))
+        await store.send(.unpinTapped(path: TestPath.docsTrips))
         await store.receive(\.unpinFinished)
         #expect(offline.pinnedRoots().map(\.path) == [TestFolder.docs])
     }
 
     @Test("Taking off a file inside a pinned folder leaves it out of the folder, which stays pinned")
     func unpinningAPathInsideAPinnedFolderExcludesIt() async {
-        let offline = pinnedStore([Constants.tripsPath])
+        let offline = pinnedStore([TestPath.docsTrips])
         let store = makeStore(
             freshState(),
             hold: BrowseHold(),
@@ -219,7 +217,7 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
         await store.send(.unpinTapped(path: tripsPhoto.id))
         await store.receive(\.unpinFinished)
         #expect(offline.pinnedRoots() == [
-            OfflinePinnedRoot(path: Constants.tripsPath, isDirectory: true, excludedPaths: [tripsPhoto.id]),
+            OfflinePinnedRoot(path: TestPath.docsTrips, isDirectory: true, excludedPaths: [tripsPhoto.id]),
         ])
     }
 
@@ -253,7 +251,7 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
         await store.send(.bulkOfflineTapped) {
             $0.isSelecting = false
             $0.selectedItemIDs = []
-            $0.offlineRemoval = OfflineRemovalRequest(paths: [trips.id], names: [Constants.trips])
+            $0.offlineRemoval = OfflineRemovalRequest(paths: [trips.id], names: [TestFolder.trips])
         }
         await store.send(.offlineRemovalConfirmed) {
             $0.offlineRemoval = nil
@@ -265,11 +263,11 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
 
     @Test("Items kept only through a pinned folder come off on their own, each named")
     func bulkOfflineOnItemsOfflineOnlyThroughAFolderTakesThemOff() async {
-        var state = BrowseFixtures.loadedState(Constants.tripsPath, items: [tripsPhoto, nested])
+        var state = BrowseFixtures.loadedState(TestPath.docsTrips, items: [tripsPhoto, nested])
         state.isSelecting = true
         state.selectedItemIDs = [tripsPhoto.id, nested.id]
         state.offlineItemIDs = [tripsPhoto.id, nested.id]
-        let store = BrowseFixtures.store(state) { $0.offlineFileStore = pinnedStore([Constants.tripsPath]) }
+        let store = BrowseFixtures.store(state) { $0.offlineFileStore = pinnedStore([TestPath.docsTrips]) }
 
         await store.send(.bulkOfflineTapped) {
             $0.isSelecting = false
@@ -283,7 +281,7 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
 
     @Test("Items offline with no pinned folder found ask nothing")
     func bulkOfflineOnItemsWithNoPinnedFolderAsksNothing() async {
-        var state = BrowseFixtures.loadedState(Constants.tripsPath, items: [tripsPhoto])
+        var state = BrowseFixtures.loadedState(TestPath.docsTrips, items: [tripsPhoto])
         state.isSelecting = true
         state.selectedItemIDs = [tripsPhoto.id]
         state.offlineItemIDs = [tripsPhoto.id]

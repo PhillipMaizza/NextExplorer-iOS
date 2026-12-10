@@ -31,7 +31,7 @@ struct UploadStagingFailureTests {
         let uploader = BackgroundUploader(
             root: root, notifier: UploadNotifier { _ in }, defaults: .standard, availableCapacity: { _ in capacity }
         )
-        return try uploader.makeBatch(credentials: Harness.credentials, destination: TestFolder.photos)
+        return try uploader.makeBatch(credentials: Harness.credentials, destination: SampleName.photos)
     }
 
     private func source(
@@ -108,12 +108,7 @@ struct UploadStagingFailureTests {
         #expect(ShareUploadError.isOutOfSpace(NSError(domain: NSPOSIXErrorDomain, code: Int(ENOSPC))))
     }
 
-    @Test("A Live Photo whose movie cannot be staged takes the already staged still back out")
-    func livePhotoMovieFailureDeletesTheStill() async throws {
-        let root = try temporaryDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let still = try source(in: root, name: ShareUploadsTestValue.heicName)
-        let movie = try source(in: root, name: "0F3A.mov")
+    private func livePhotoProvider(still: URL, movie: URL) -> NSItemProvider {
         let provider = NSItemProvider()
         provider.registerFileRepresentation(
             forTypeIdentifier: UTType.heic.identifier,
@@ -139,6 +134,16 @@ struct UploadStagingFailureTests {
             completion(movie, false, nil)
             return nil
         }
+        return provider
+    }
+
+    @Test("A Live Photo whose movie cannot be staged takes the already staged still back out")
+    func livePhotoMovieFailureDeletesTheStill() async throws {
+        let root = try temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let still = try source(in: root, name: ShareUploadsTestValue.heicName)
+        let movie = try source(in: root, name: "0F3A.mov")
+        let provider = livePhotoProvider(still: still, movie: movie)
         var batch = try makeBatch(in: root)
         let write = batch.writeEnvelope
         let failure = failingWriter(CocoaError(.fileWriteOutOfSpace))
@@ -306,21 +311,6 @@ struct UploadStagingFailureTests {
             try await task.value
         }
         #expect(envelopes(of: batch).isEmpty)
-    }
-
-    @Test("A file staged normally is still staged: the checks only stop what was cancelled or discarded")
-    func normalStagingStillWorks() async throws {
-        let root = try temporaryDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let file = try source(in: root)
-        let batch = try makeBatch(in: root)
-
-        let staged = try await SharedItemLoader.stageFile(
-            at: file, in: batch, access: FileAccess(ubiquityStatus: { _ in nil }, startDownload: { _ in })
-        )
-
-        #expect(staged.fileName == "source.bin")
-        #expect(envelopes(of: batch).count == 1)
     }
 }
 

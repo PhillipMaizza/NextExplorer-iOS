@@ -10,8 +10,6 @@ import SwiftUI
 struct PreviewHostActions: ViewModifier {
     @Dependency(\.date) private var date
     let host: StoreOf<BrowseFeature>
-    /// Set by the preview's Create Share Link button.
-    @Binding var shareTarget: FileItem?
     let onViewShares: () -> Void
 
     private var renameTarget: Binding<FileItem?> {
@@ -20,6 +18,10 @@ struct PreviewHostActions: ViewModifier {
                 host.send(.renameCancelled)
             }
         })
+    }
+
+    private var shareTarget: Binding<FileItem?> {
+        Binding(get: { host.shareTarget }, set: { host.send(.shareTargetChanged($0)) })
     }
 
     private var isConfirmingDelete: Binding<Bool> {
@@ -31,6 +33,25 @@ struct PreviewHostActions: ViewModifier {
 
     private var isShowingKept: Binding<Bool> {
         Binding(get: { !host.keptDeletes.isEmpty }, set: { _ in })
+    }
+
+    private func shareLinkSheet(for item: FileItem) -> some View {
+        CreateShareLinkSheet(
+            store: Store(
+                initialState: CreateShareLinkFeature.State(
+                    serverURL: host.serverURL,
+                    itemName: item.name,
+                    itemPath: item.path,
+                    isDirectory: item.isDirectory,
+                    isWritable: host.state.isWritable(item),
+                    shouldCheckWritability: item.isDirectory || item.path != host.state.directoryPath,
+                    now: date.now
+                )
+            ) {
+                CreateShareLinkFeature()
+            },
+            onViewShares: onViewShares
+        )
     }
 
     func body(content: Content) -> some View {
@@ -63,24 +84,7 @@ struct PreviewHostActions: ViewModifier {
                     onDismiss: { host.send(.keptDeleteDismissed) }
                 )
             }
-            .dsSheet(item: $shareTarget) { item in
-                CreateShareLinkSheet(
-                    store: Store(
-                        initialState: CreateShareLinkFeature.State(
-                            serverURL: host.serverURL,
-                            itemName: item.name,
-                            itemPath: item.path,
-                            isDirectory: item.isDirectory,
-                            isWritable: host.state.isWritable(item),
-                            shouldCheckWritability: item.isDirectory || item.path != host.state.directoryPath,
-                            now: date.now
-                        )
-                    ) {
-                        CreateShareLinkFeature()
-                    },
-                    onViewShares: onViewShares
-                )
-            }
+            .dsSheet(item: shareTarget) { item in shareLinkSheet(for: item) }
             .featureToast(error: host.fileActionErrorMessage)
     }
 }
@@ -92,7 +96,6 @@ struct PreviewHostCover: ViewModifier {
     @Binding var host: StoreOf<BrowseFeature>?
     var zoom: PreviewZoomContext?
     let onViewShares: () -> Void
-    @State private var shareTarget: FileItem?
     /// The page the gallery shows, so closing it zooms back to that file's row.
     @State private var galleryItemID: String?
 
@@ -102,7 +105,7 @@ struct PreviewHostCover: ViewModifier {
                 let router = BrowsePreviewRouter(
                     store: hostStore,
                     item: previewItem,
-                    onShareTarget: { shareTarget = $0 },
+                    onShareTarget: { hostStore.send(.shareTargetChanged($0)) },
                     onGalleryItemChange: { galleryItemID = $0.id }
                 )
                 Group {
@@ -114,7 +117,6 @@ struct PreviewHostCover: ViewModifier {
                 }
                 .modifier(PreviewHostActions(
                     host: hostStore,
-                    shareTarget: $shareTarget,
                     onViewShares: onViewShares
                 ))
             }
@@ -134,10 +136,10 @@ extension BrowseFeature.State {
 
 #Preview("Preview host actions") {
     let host = Store(initialState: BrowseFeature.State(
-        serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.cloudURL,
         directoryPath: "Docs",
         title: "Docs"
     )) { BrowseFeature() } withDependencies: { $0.filesClient = .previewValue }
-    return Text(verbatim: "report.pdf")
-        .modifier(PreviewHostActions(host: host, shareTarget: .constant(nil), onViewShares: {}))
+    return Text(verbatim: SampleName.reportPDF)
+        .modifier(PreviewHostActions(host: host, onViewShares: {}))
 }

@@ -17,20 +17,29 @@
                     backButton
                         .transition(.opacity)
                 }
-                MacProgressBar(
-                    value: Double(step.rawValue) / Double(count),
-                    track: Color.primaryDS.opacity(.opacityFaint)
-                )
-                .animation(DSMotion.pageTransition, value: step)
-                Text(L10n.Login.stepProgress(step.rawValue, count))
-                    .type(.body3(.semibold), style: .secondary)
-                    .monospacedDigit()
-                    .accessibilityHidden(true)
                 if let onClose {
-                    DSCloseButton(action: onClose, accessibilityLabel: L10n.Common.close)
+                    DSCloseButton(action: onClose)
+                    Spacer(minLength: .zero)
+                } else {
+                    RegularProgressBar(
+                        value: Double(step.rawValue) / Double(count),
+                        track: Color.primaryDS.opacity(.opacityFaint)
+                    )
+                    .animation(DSMotion.pageTransition, value: step)
+                    Text(L10n.Login.stepProgress(step.rawValue, count))
+                        .type(.body3(.semibold), style: .secondary)
+                        .monospacedDigit()
+                        .accessibilityHidden(true)
                 }
             }
             .frame(minHeight: .size44)
+            .overlay {
+                if onClose != nil {
+                    Text(L10n.Settings.addAccount)
+                        .type(.body1(.semibold))
+                        .accessibilityAddTraits(.isHeader)
+                }
+            }
             .padding(.horizontal, .space16)
             .padding(.vertical, .space8)
             .animation(DSMotion.pageTransition, value: store.currentPage)

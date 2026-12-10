@@ -43,11 +43,11 @@ public struct ServerCapability: Equatable, Sendable, Decodable, Identifiable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
-        isAvailable = try container.decodeIfPresent(Bool.self, forKey: .available) ?? false
+        isAvailable = try container.value(.available, false)
         version = try container.decodeIfPresent(String.self, forKey: .version)
-        isUsed = try container.decodeIfPresent(Bool.self, forKey: .used) ?? true
+        isUsed = try container.value(.used, true)
         installPackage = try container.decodeIfPresent(String.self, forKey: .install)
-        missingFormats = try container.decodeIfPresent([String].self, forKey: .missingFormats) ?? []
+        missingFormats = try container.value(.missingFormats, [])
     }
 }
 

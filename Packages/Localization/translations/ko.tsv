@@ -2,6 +2,7 @@
 common.cancel	취소
 common.save	저장
 common.edit	편집
+common.create	만들기
 common.retry	다시 시도
 common.delete	삭제
 common.remove	제거
@@ -69,14 +70,14 @@ browse.actionRefreshSize	크기 새로 고침
 browse.actionExtract	압축 풀기
 browse.actionExtractHere	여기에 압축 풀기
 browse.actionVersions	버전
-browse.actionShowAllVersions	모든 버전 보기…
+browse.actionShowAllVersions	모든 버전 보기
 browse.downloadAsTitle	%lld개 항목 다운로드 방식
 browse.downloadOneArchive	하나의 압축 파일
 browse.downloadSeparateFiles	개별 파일
 browse.downloadSeparateFilesHint	각 폴더는 개별 ZIP으로 받아집니다.
 browse.downloadSaveTo	저장 위치
 browse.downloadToFilesApp	파일
-browse.downloadToShareSheet	공유…
+browse.downloadToShareSheet	공유
 browse.actionCompress	압축
 browse.actionDownload	다운로드
 browse.actionAddToFavorites	즐겨찾기에 추가
@@ -112,8 +113,8 @@ browse.destinationPickerMoveTitle	이동할 위치
 browse.destinationPickerConfirmMove	여기로 이동
 browse.destinationPickerCopyTitle	복사할 위치
 browse.destinationPickerConfirmCopy	여기로 복사
-browse.actionMoveTo	이동할 위치…
-browse.actionCopyTo	복사할 위치…
+browse.actionMoveTo	이동할 위치
+browse.actionCopyTo	복사할 위치
 browse.destinationPickerNoFolders	여기에 폴더가 없습니다
 browse.destinationPickerLoadFailed	폴더를 불러올 수 없습니다.
 browse.destinationPickerRecent	최근 항목
@@ -429,6 +430,8 @@ settings.clearCacheMessage	이 계정이 오프라인에서 사용하는 캐시�
 settings.signOutAlertTitle	로그아웃할까요?
 settings.signOutMessage	파일에 접근하려면 다시 로그인해야 합니다.
 settings.signOutButton	로그아웃
+settings.switchAccountButton	전환
+settings.signOutOfAccount	%@ 로그아웃
 settings.signingOut	로그아웃 중…
 settings.dateFormatNavigationTitle	날짜 형식
 settings.dateFormatShowTime	시간 표시
@@ -657,7 +660,6 @@ browse.searchTooShort	하위 폴더를 검색하려면 %lld자 이상 입력하�
 browse.searchStoppedEarly	검색이 시간 제한에 도달해 중단되었습니다. 지금까지 찾은 결과입니다.
 browse.searchFirstOnly	처음 %lld개 결과입니다. 더 보려면 검색 범위를 좁히세요.
 browse.searchShowMore	더 보기
-browse.searchMatchColumn	일치
 browse.searchMatchedByName	이름
 browse.searchMatchedByContent	내용
 browse.searchMatchedByBoth	이름 및 내용
@@ -742,7 +744,7 @@ offline.preferOfflineToggle	다운로드한 사본 재생
 offline.preferOfflineSubtitle	사용 가능할 때 스트리밍 대신 다운로드한 동영상을 사용합니다.
 offline.tunnelSpeedNote	원격 터널을 통해 서버에 연결하면 다운로드가 느려질 수 있습니다. 큰 파일은 같은 네트워크에 연결한 뒤 서버의 로컬 주소를 사용하세요.
 menu.about	NextExplorer에 관하여
-menu.rateApp	NextExplorer 평가하기…
+menu.rateApp	NextExplorer 평가하기
 menu.support	NextExplorer 지원
 menu.redo	실행 복귀
 menu.undo	실행 취소
@@ -760,7 +762,7 @@ browse.clipboardCutOne	%@ 이동 준비됨
 browse.clipboardCutMany	%lld개 항목 이동 준비됨
 menu.enclosingFolder	상위 폴더
 common.more	더 보기
-openWith.print	프린트…
+openWith.print	프린트
 select.slideTipTitle	밀어서 선택
 select.slideTipMessage	항목 위로 손가락을 옆으로 밀면 여러 항목을 한 번에 선택할 수 있습니다.
 settings.rowAppearance	화면 모드
@@ -787,12 +789,11 @@ downloadQueue.timeLeft	%@ 남음
 browse.sectionPersonal	개인
 browse.downloadSavedTo	%@에 저장됨
 browse.downloadSavedAllTo	%1$lld개 항목을 %2$@에 저장함
-macSettings.labelFormat	%@:
-macSettings.addAccount	계정 추가…
+macSettings.addAccount	계정 추가
 macSettings.accountSettings	계정 설정
 macSettings.switchAccountHeader	계정 전환
-macSettings.changePassword	암호 변경…
-macSettings.signOut	로그아웃…
+macSettings.changePassword	암호 변경
+macSettings.signOut	로그아웃
 macSettings.switchAccount	이 계정으로 전환
 macSettings.username	사용자 이름
 macSettings.email	이메일
@@ -803,7 +804,7 @@ macSettings.status	상태
 macSettings.statusSignedIn	로그인됨
 macSettings.cache	캐시
 macSettings.cachedFiles	캐시된 파일
-macSettings.support	도움말 및 지원…
+macSettings.support	도움말 및 지원
 macSettings.permission	권한
 macSettings.icon	아이콘
 menu.go	이동
@@ -817,13 +818,12 @@ fileInfo.rowSoftware	소프트웨어
 fileInfo.sectionVersions	버전
 fileInfo.versionsNone	이전 버전 없음
 fileInfo.versionsLoadFailed	버전을 불러올 수 없습니다. 연결을 확인하고 다시 시도하세요.
-fileInfo.versionRestore	복원…
+fileInfo.versionRestore	복원
 fileInfo.restoreTitle	이 버전을 복원할까요?
 fileInfo.restoreMessage	파일이 %@의 상태로 돌아갑니다. 현재 내용은 버전으로 보관됩니다.
 fileInfo.restoreConfirm	복원
 fileInfo.sectionSharing	공유
 fileInfo.notShared	공유 링크 없음
-fileInfo.createLink	링크 만들기
 fileInfo.newLink	새 링크
 fileInfo.versionCurrent	현재
 fileInfo.quickFavorite	즐겨찾기
@@ -831,10 +831,11 @@ fileInfo.versionActions	버전 작업
 fileInfo.versionViewText	텍스트 보기
 fileInfo.versionTextTruncated	이 버전의 앞부분만 표시합니다.
 fileInfo.versionReplaced	%@ 파일을 바꿨습니다.
-fileInfo.versionDownload	다운로드…
+fileInfo.versionRestored	%@의 이전 버전을 복원했습니다.
+fileInfo.versionDownload	다운로드
 fileInfo.versionSaveCopy	사본으로 저장
-fileInfo.versionRename	이름 변경…
-fileInfo.versionReplace	다른 파일 바꾸기…
+fileInfo.versionRename	이름 변경
+fileInfo.versionReplace	다른 파일 바꾸기
 fileInfo.replaceTitle	이 파일을 바꿀까요?
 fileInfo.replaceMessage	%1$@ 파일이 %2$@ 버전으로 바뀝니다. 현재 내용은 버전으로 보관됩니다.
 fileInfo.renameTitle	버전 이름 변경
@@ -842,14 +843,14 @@ fileInfo.renamePlaceholder	버전 이름
 fileInfo.versionPin	이 버전 보관
 fileInfo.versionUnpin	이 버전 보관 중지
 fileInfo.versionKept	보관됨
-fileInfo.versionDelete	삭제…
+fileInfo.versionDelete	삭제
 fileInfo.deleteTitle	이 버전을 삭제할까요?
-fileInfo.deleteAll	모든 버전 삭제…
+fileInfo.deleteAll	모든 버전 삭제
 fileInfo.deleteAllTitle	모든 버전을 삭제할까요?
 fileInfo.deleteMessage	삭제한 버전은 영구히 사라집니다. 파일 자체는 그대로 유지됩니다.
-macSettings.choose	선택…
+macSettings.choose	선택
 menu.forward	앞으로
-menu.goToFolder	폴더로 이동…
+menu.goToFolder	폴더로 이동
 menu.goToFolderTitle	폴더로 이동:
 menu.copyPath	경로 복사
 menu.recentFolders	최근 폴더
@@ -1160,7 +1161,7 @@ versionedFiles.newest	최신: %@
 versionedFiles.versionPinned	고정됨
 versionedFiles.versionUnavailable	사용 불가
 versionedFiles.versionBy	작성자: %@
-versionedFiles.deleteSelectedNone	삭제할 버전을 선택하세요
+versionedFiles.deleteSelectedNone	선택 항목 삭제
 versionedFiles.deleteSelected	선택 항목 삭제 (%lld)
 versionedFiles.deleteAll	모든 버전 삭제
 versionedFiles.confirmAllTitle	"%@"의 모든 버전을 삭제할까요?
@@ -1246,7 +1247,7 @@ twoFactor.copyCodesButton	코드 복사
 twoFactor.copyKeyAccessibilityLabel	설정 키 복사
 twoFactor.enrollIntro	인증 앱으로 이 QR 코드를 스캔하거나 키를 직접 입력하세요. 그런 다음 앱에 표시되는 6자리 코드를 입력하세요.
 twoFactor.keyLabel	설정 키
-twoFactor.manageButton	관리…
+twoFactor.manageButton	관리
 twoFactor.navigationTitle	2단계 인증
 twoFactor.newCodesButton	새 복구 코드 받기
 twoFactor.offIntro	로그인에 두 번째 단계를 추가합니다. 비밀번호 다음에 인증 앱의 코드를 입력하게 됩니다.
@@ -1280,7 +1281,6 @@ search.onDevice	기기에 있음
 search.remote	원격
 search.inOtherFolders	다른 폴더
 search.volumes	볼륨
-search.noMatchesAnywhere	어디에도 “%@”에 대한 결과가 없습니다.
 search.nothingInThisFolder	이 폴더에는 “%@” 이름이거나 이를 포함하는 항목이 없습니다.
 search.showAllEverywhere	모든 위치의 결과 보기
 offline.tabEmpty	오프라인으로 사용할 수 있는 항목이 아직 없습니다. 파일이나 폴더에서 “오프라인 사용 가능”을(를) 선택하세요.
@@ -1336,7 +1336,7 @@ trash.deletedByShareLink	공유 링크
 trash.deletedByUnknown	알 수 없음
 trash.deletedBy	삭제한 사람: %@
 trash.restore	복원
-trash.restoreTo	다른 위치에 복원…
+trash.restoreTo	다른 위치에 복원
 trash.restoreToTitle	다른 위치에 복원
 trash.restoreHere	여기에 복원
 trash.restoreFolder	폴더 전체 복원
@@ -1459,6 +1459,7 @@ requireSignIn.toggle	로그인 요구
 # Mac empty state guides.
 emptyGuide.goToBrowse	탐색으로 이동
 emptyGuide.favoritesTitle	클릭 한 번으로 폴더 열기
+emptyGuide.favoritesTitleTouch	탭 한 번으로 폴더 열기
 emptyGuide.favoritesBody	탐색에서 폴더를 오른쪽 클릭하고 ‘%1$@’를 선택하세요.\n여기에 표시되며, ‘%2$@’로 이름, 색상, 아이콘을 지정할 수 있습니다.
 emptyGuide.favoritesBodyTouch	탐색에서 폴더를 길게 누르고 ‘%1$@’를 선택하세요.\n여기에 표시되며, ‘%2$@’로 이름, 색상, 아이콘을 지정할 수 있습니다.
 emptyGuide.sharedTitle	링크로 공유
@@ -1498,7 +1499,12 @@ emptyGuide.serverProblemTitle	서버에 문제가 발생했습니다
 emptyGuide.serverProblemBody	지금은 이 폴더를 열 수 없습니다. 서버가 바쁘거나 다시 시작하는 중일 수 있으니 다시 시도하면 보통 열립니다.
 emptyGuide.goBack	뒤로
 emptyGuide.errorCode	오류 %lld
-browse.serverProblemFooter	서버에 문제가 발생했습니다.
+emptyGuide.searchNoMatchesTitle	“%@”에 대한 결과가 없습니다
+emptyGuide.searchNoMatchesTip	철자를 확인하거나 모든 폴더에서 검색하세요.
+emptyGuide.searchNoMatchesAnywhereTip	철자를 확인하거나 이름의 일부로 검색해 보세요.
+emptyGuide.searchFailedTitle	검색을 완료하지 못했습니다
+emptyGuide.clearSearch	검색 지우기
+emptyGuide.searchFailedBanner	서버 검색을 완료하지 못했습니다.
 settings.sectionFolders	폴더
 browse.actionOpenAtLaunch	실행 시 열기
 browse.actionStopOpeningAtLaunch	실행 시 열지 않기
@@ -1508,7 +1514,8 @@ settings.rowOpensAtLaunch	실행 시 열림
 settings.launchFolderTopLevel	최상위
 settings.launchFolderClear	지우기
 settings.launchFolderFooter	폴더를 길게 누르고 실행 시 열기를 선택하거나 위의 폴더를 탭하여 변경하세요. 이 서버의 %@에게만 적용됩니다.
-settings.launchFolderFooterMac	폴더를 오른쪽 클릭하고 실행 시 열기를 선택하거나 선택…을 클릭하여 변경하세요.
+settings.launchFolderFooterMac	폴더를 오른쪽 클릭하고 실행 시 열기를 선택하거나 선택을 클릭하여 변경하세요.
+settings.launchFolderFooterTouch	폴더를 길게 누르고 실행 시 열기를 선택하거나 선택을 탭하여 변경하세요.
 settings.launchFolderAccount	이 서버의 %@
 media.playbackSpeed	재생 속도
 media.speedValue	%@×
@@ -1518,3 +1525,26 @@ officeEditor.saving	저장 중…
 officeEditor.saved	모든 변경 사항 저장됨
 officeEditor.viewOnly	보기 전용
 browse.actionPreview	미리보기
+browse.searchInspectorTitle	선택한 결과 없음
+browse.searchInspectorTip	결과를 선택하면 위치와 일치한 내용을 볼 수 있습니다.
+fileInfo.rowMatched	일치
+fileInfo.rowLine	줄
+fileInfo.quickShowInFolder	폴더에서 보기
+emptyGuide.listFailedTitle	서버에 연결할 수 없음
+emptyGuide.listFailedChecks	다음을 확인한 후 다시 시도하세요:
+emptyGuide.listFailedNetwork	Wi-Fi 또는 다른 네트워크가 켜져 있음
+emptyGuide.listFailedVPN	서버에 필요한 경우 VPN이 연결되어 있음
+emptyGuide.listFailedServer	서버가 %@에서 실행 중임
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	오프라인 열기
+emptyGuide.listFailedOfflineTitle	오프라인 상태입니다
+emptyGuide.listFailedServerBody	서버가 바쁘거나 다시 시작 중일 수 있으므로 다시 시도하면 대개 해결됩니다.
+emptyGuide.listFailedNoAccessTitle	접근 권한이 없습니다
+emptyGuide.listFailedNoAccessBody	서버 관리자에게 계정 접근 권한을 요청하세요.
+emptyGuide.listFailedOtherTitle	이 목록을 불러올 수 없음
+emptyGuide.listFailedOtherBody	잠시 후 다시 시도하세요. 계속 발생하면 아래 세부사항이 서버 관리자에게 도움이 됩니다.
+macSettings.addAccountOnHeader	계정 추가 위치
+macSettings.anotherServer	다른 서버
+macSettings.anotherServerDetail	서버 주소 입력
+login.errorAccountAlreadyAdded	이미 %@(으)로 로그인되어 있습니다. 해당 계정으로 전환하세요.
+common.saveFailed	저장할 수 없습니다. 다시 시도해 주세요.

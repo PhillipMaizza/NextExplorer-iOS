@@ -37,6 +37,7 @@ struct NameInputSheet: View {
     private let isRenaming: Bool
     @State private var name: String
     @FocusState private var isFieldFocused: Bool
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     init(
         icon: Image,
@@ -68,7 +69,7 @@ struct NameInputSheet: View {
     }
 
     private var trimmedName: String {
-        name.trimmingCharacters(in: .whitespacesAndNewlines)
+        name.trimmed
     }
 
     /// Inline reason the current name can't be used (a path separator, a reserved name), or `nil`.
@@ -96,41 +97,44 @@ struct NameInputSheet: View {
     }
 
     var body: some View {
-        #if os(macOS)
-            macBody
-        #else
+        if isRegularLayout {
+            dialogBody
+        } else {
             phoneBody
-        #endif
+        }
     }
 
-    #if os(macOS)
-        /// A native Mac dialog: the field, its error, then Cancel and the confirm button.
-        private var macBody: some View {
-            MacFormSheet(
-                title: title,
-                confirmTitle: confirmTitle,
-                isConfirmEnabled: canSubmit,
-                isWorking: isBusy,
-                onCancel: onCancel,
-                onConfirm: submit
-            ) {
-                MacFormSheetRow(L10n.Browse.renameNamePlaceholder) {
-                    MacTextField(placeholder, text: nameBinding, prompt: placeholder, isInvalid: validationError != nil)
-                        .focused($isFieldFocused)
-                        .autocorrectionDisabled()
-                        .onSubmit(submit)
-                    if let line = validationError ?? hint {
-                        Text(line)
-                            .type(.body3(.regular), style: validationError == nil ? .secondary : .error)
-                            .contentTransition(.opacity)
-                            .animation(DSMotion.stateFade, value: line)
-                            .macDialogReveal()
-                    }
+    /// The Mac dialog, also on iPad: the field, its error, then Cancel and the confirm button.
+    private var dialogBody: some View {
+        FormSheet(
+            title: title,
+            confirmTitle: confirmTitle,
+            isConfirmEnabled: canSubmit,
+            phase: FormSheetPhase(isWorking: isBusy),
+            onCancel: onCancel,
+            onConfirm: submit
+        ) {
+            FormSheetRow(L10n.Browse.renameNamePlaceholder) {
+                DSTextField(
+                    placeholder,
+                    text: nameBinding,
+                    prompt: placeholder,
+                    isInvalid: validationError != nil
+                )
+                .focused($isFieldFocused)
+                .autocorrectionDisabled()
+                .onSubmit(submit)
+                if let line = validationError ?? hint {
+                    Text(line)
+                        .type(.body3(.regular), style: validationError == nil ? .secondary : .error)
+                        .contentTransition(.opacity)
+                        .animation(DSMotion.stateFade, value: line)
+                        .regularDialogReveal()
                 }
             }
-            .task { isFieldFocused = true }
         }
-    #endif
+        .task { isFieldFocused = true }
+    }
 
     private var phoneBody: some View {
         DSDynamicHeightSheet {
@@ -143,8 +147,7 @@ struct NameInputSheet: View {
                         .submitLabel(.done)
                         .onSubmit(submit)
                     if let validationError {
-                        Text(validationError)
-                            .type(.body2(.semibold), style: .error)
+                        DSNote(validationError, kind: .error)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .transition(.opacity)
                     }
@@ -184,7 +187,7 @@ struct NameInputSheet: View {
         NameInputSheet(
             icon: IconKit.newFile,
             title: "New File",
-            placeholder: "notes.txt",
+            placeholder: SampleName.notesText,
             confirmTitle: "Create",
             initialName: "photo.jpg",
             isBusy: false,
@@ -206,7 +209,7 @@ struct NameInputSheet: View {
             title: "Rename",
             placeholder: "Name",
             confirmTitle: "Save",
-            initialName: "vacation.jpg",
+            initialName: SampleName.vacationJPG,
             isBusy: false,
             onConfirm: { _ in },
             onCancel: {}

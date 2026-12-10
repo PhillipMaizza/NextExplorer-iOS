@@ -15,7 +15,6 @@ enum OfflineTabSweepID {
         downloadPrefix + id
     }
 
-    /// Splits a swept selection back into pinned paths and saved file ids.
     static func split(_ ids: Set<String>) -> (pinnedPaths: Set<String>, downloadIDs: Set<LocalDownload.ID>) {
         (
             Set(ids.compactMap { $0.hasPrefix(pinnedPrefix) ? String($0.dropFirst(pinnedPrefix.count)) : nil }),
@@ -24,7 +23,6 @@ enum OfflineTabSweepID {
     }
 }
 
-/// The Offline tab swept by a finger in select mode: the pinned items, then the saved files, as shown.
 struct OfflineTabDragToSelect: ViewModifier {
     let store: StoreOf<OfflineTabFeature>
     let pinnedPaths: [String]

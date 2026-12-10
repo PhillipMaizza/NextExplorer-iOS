@@ -25,10 +25,7 @@ struct VLCPlayerView: View {
     let url: URL
     let serverURL: URL
     let onDismiss: () -> Void
-    private let onShare: (() -> Void)?
-    private let onRename: (() -> Void)?
-    private let onDownload: (() -> Void)?
-    private let onDelete: (() -> Void)?
+    private let actions: PreviewItemActions
     /// Inside the gallery: the gallery draws the bars and owns rotation, so the player shows only
     /// the video and its playback controls.
     private let isEmbedded: Bool
@@ -39,30 +36,23 @@ struct VLCPlayerView: View {
         /// reaches it, while the arrow keys still bubble up to the router.
         @FocusState private var isKeyboardFocused: Bool
     #endif
-    @State private var areControlsVisible = true
-    /// libvlc runs its own HTTP stack, which can't present a TLS client certificate, so a server
-    /// behind mTLS would just drop the stream. Say so up front instead of a generic failure.
-    @State private var isBlockedByClientCertificate = false
+    @State private var stage: PlayerChromeStage
 
     init(
         item: FileItem,
         url: URL,
         serverURL: URL,
         onDismiss: @escaping () -> Void,
-        onShare: (() -> Void)? = nil,
-        onRename: (() -> Void)? = nil,
-        onDownload: (() -> Void)? = nil,
-        onDelete: (() -> Void)? = nil,
-        isEmbedded: Bool = false
+        actions: PreviewItemActions = PreviewItemActions(),
+        isEmbedded: Bool = false,
+        stage: PlayerChromeStage = .controlsShown
     ) {
+        _stage = State(initialValue: stage)
         self.item = item
         self.url = url
         self.serverURL = serverURL
         self.onDismiss = onDismiss
-        self.onShare = onShare
-        self.onRename = onRename
-        self.onDownload = onDownload
-        self.onDelete = onDelete
+        self.actions = actions
         self.isEmbedded = isEmbedded
     }
 
@@ -72,10 +62,7 @@ struct VLCPlayerView: View {
             serverURL: serverURL,
             isEmbedded: isEmbedded,
             onDismiss: onDismiss,
-            onShare: onShare,
-            onRename: onRename,
-            onDownload: onDownload,
-            onDelete: onDelete
+            actions: actions
         ) {
             playerStack
         }
@@ -96,30 +83,30 @@ struct VLCPlayerView: View {
                 .onTapGesture { toggleControls() }
                 .ignoresSafeArea()
 
-            if controller.hasError || isBlockedByClientCertificate {
+            if controller.hasError || stage.isBlockedByClientCertificate {
                 VStack(spacing: .space12) {
                     IconKit.warning
                         .iconFrame(.size44)
                         .foregroundStyle(.white)
-                    Text(isBlockedByClientCertificate
+                    Text(stage.isBlockedByClientCertificate
                         ? L10n.Media.clientCertificateUnsupported
                         : L10n.Archive.openFailed)
                         .type(.body2(.regular))
                         .foregroundStyle(.white)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, .space24)
-                    if isBlockedByClientCertificate, let onDownload {
+                    if stage.isBlockedByClientCertificate, let onDownload = actions.download {
                         DSButton(L10n.Common.download, icon: IconKit.download, style: .primary, action: onDownload)
                             .fixedSize()
                     }
                 }
             } else {
                 VLCPlaybackControls(controller: controller) { audioTile }
-                    .opacity(areControlsVisible || hasAudioTile ? 1 : 0)
-                    .allowsHitTesting(areControlsVisible || hasAudioTile)
+                    .opacity(stage.areControlsVisible || hasAudioTile ? 1 : 0)
+                    .allowsHitTesting(stage.areControlsVisible || hasAudioTile)
                     .animation(
                         DSMotion.galleryFade,
-                        value: areControlsVisible
+                        value: stage.areControlsVisible
                     )
             }
         }
@@ -137,7 +124,7 @@ struct VLCPlayerView: View {
     private var audioTile: some View {
         #if os(macOS)
             if hasAudioTile {
-                MacFileTile(item: item, serverURL: serverURL, size: .size64)
+                FileTile(item: item, serverURL: serverURL, size: .size64)
             }
         #endif
     }
@@ -146,11 +133,11 @@ struct VLCPlayerView: View {
         chrome
             // Every play start shows the controls, and they stay until a tap hides them.
             .onChange(of: controller.isPlaying) { _, _ in
-                areControlsVisible = true
+                stage.playbackChanged()
             }
         #if os(macOS)
             // Space plays and pauses, as a Mac player does; the arrows keep stepping through the folder.
-            .macKeyFocus($isKeyboardFocused)
+            .regularKeyFocus($isKeyboardFocused)
             .task { isKeyboardFocused = true }
             .onKeyPress(.space) {
                 controller.togglePlayPause()
@@ -162,8 +149,10 @@ struct VLCPlayerView: View {
                     OrientationLock.shared.unlock()
                 }
                 // Checked once here, not in init: SwiftUI rebuilds the struct on every parent update.
-                isBlockedByClientCertificate = !url.isFileURL && ClientIdentityStore.shared.hasCertificate(for: url)
-                guard !isBlockedByClientCertificate else { return }
+                let isBlocked = stage.isBlockedByClientCertificate
+                    || !url.isFileURL && ClientIdentityStore.shared.hasCertificate(for: url)
+                stage.streamChecked(isBlocked: isBlocked)
+                guard !isBlocked else { return }
                 controller.start(url: url)
             }
             .onDisappear {
@@ -175,7 +164,7 @@ struct VLCPlayerView: View {
     }
 
     private func toggleControls() {
-        areControlsVisible.toggle()
+        stage.toggleControls()
     }
 }
 

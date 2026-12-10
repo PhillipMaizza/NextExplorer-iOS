@@ -3,6 +3,7 @@ import AuthClient
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesFeature
 import Foundation
 import Testing
 import TestUtils
@@ -45,14 +46,14 @@ extension AppSuites {
         func lastAccountSignOutDismissesThePromptBeforeHandingOff() async {
             let clock = TestClock()
             var state = AuthenticatedFeature.State(serverURL: AppFixtures.serverA, user: AppFixtures.userA)
-            state.mainTab.settings.isConfirmingSignOut = true
+            state.mainTab.settings.accountChange = .confirmingSignOut
             let store = makeStore(state, clock: clock)
 
             await store.send(.mainTab(.delegate(.signOutButtonTapped))) {
-                $0.mainTab.settings.isSigningOut = true
+                $0.mainTab.settings.accountChange = .signingOut
             }
             await store.receive(\.accountChangeResolved) {
-                $0.mainTab.settings.isConfirmingSignOut = false
+                $0.mainTab.settings.accountChange = .leaving
             }
             await clock.advance(by: Constants.promptDismissDuration)
             await store.receive(\.delegate.activeAccountChanged, nil)
@@ -73,6 +74,64 @@ extension AppSuites {
             await store.receive(\.delegate.activeAccountChanged, nil)
         }
 
+        @Test(
+            "The last account gone leaves a running sign out disabled while its prompt closes, and any other state at rest",
+            arguments: [
+                (SettingsFeature.State.AccountChange.idle, SettingsFeature.State.AccountChange.idle),
+                (.confirmingSignOut, .idle),
+                (.signingOut, .leaving),
+                (.leaving, .leaving),
+                (.failed, .idle),
+                (.signOutFailed, .idle),
+            ]
+        )
+        func lastAccountGoneFromEachState(
+            from: SettingsFeature.State.AccountChange,
+            expected: SettingsFeature.State.AccountChange
+        ) async {
+            let clock = TestClock()
+            var state = AuthenticatedFeature.State(serverURL: AppFixtures.serverA, user: AppFixtures.userA)
+            state.mainTab.settings.accountChange = from
+            let store = makeStore(state, clock: clock)
+
+            if from == expected {
+                await store.send(.accountChangeResolved(nil))
+            } else {
+                await store.send(.accountChangeResolved(nil)) { $0.mainTab.settings.accountChange = expected }
+            }
+            await clock.advance(by: Constants.promptDismissDuration)
+            await store.receive(\.delegate.activeAccountChanged, nil)
+        }
+
+        @Test(
+            "A failure keeps a failed sign out's question up, and another account taking over lands every state at rest",
+            arguments: [
+                (SettingsFeature.State.AccountChange.idle, SettingsFeature.State.AccountChange.failed),
+                (.confirmingSignOut, .failed),
+                (.signingOut, .signOutFailed),
+                (.leaving, .failed),
+                (.failed, .failed),
+                (.signOutFailed, .failed),
+            ]
+        )
+        func handOffAndFailureFromEachState(
+            from: SettingsFeature.State.AccountChange,
+            failed: SettingsFeature.State.AccountChange
+        ) async {
+            var state = AuthenticatedFeature.State(serverURL: AppFixtures.serverA, user: AppFixtures.userA)
+            state.mainTab.settings.accountChange = from
+            let store = makeStore(state)
+            let credentialsB = credentialsB
+
+            if from == failed {
+                await store.send(.accountChangeFailed)
+            } else {
+                await store.send(.accountChangeFailed) { $0.mainTab.settings.accountChange = failed }
+            }
+            await store.send(.accountChangeResolved(credentialsB)) { $0.mainTab.settings.accountChange = .idle }
+            await store.receive(\.delegate.activeAccountChanged, credentialsB)
+        }
+
         // MARK: Another account remains
 
         @Test("Signing out with another account left hands off at once, with no wait for a prompt to close")
@@ -82,10 +141,10 @@ extension AppSuites {
             }
 
             await store.send(.mainTab(.delegate(.signOutButtonTapped))) {
-                $0.mainTab.settings.isSigningOut = true
+                $0.mainTab.settings.accountChange = .signingOut
             }
             await store.receive(\.accountChangeResolved, credentialsB) {
-                $0.mainTab.settings.isSigningOut = false
+                $0.mainTab.settings.accountChange = .idle
             }
             await store.receive(\.delegate.activeAccountChanged, credentialsB)
         }
@@ -100,13 +159,7 @@ extension AppSuites {
             DropTrigger(action: .mainTab(.delegate(.removeAccount(AppFixtures.accountA))), isSignOut: false),
         ]
 
-        @Test(
-            "Dropping the active account clears only that account's caches and keeps the next one's",
-            arguments: dropTriggers
-        )
-        func droppingTheActiveAccountClearsOnlyItsCaches(_ trigger: DropTrigger) async {
-            let directory = DirectoryCacheStore.inMemory()
-            let json = JSONCacheStore.inMemory()
+        func seedAccountCaches(directory: DirectoryCacheStore, json: JSONCacheStore) {
             let browse = BrowseResult(
                 items: [],
                 access: FileAccess(
@@ -129,6 +182,16 @@ extension AppSuites {
                 )
                 json.bound(to: id).write(key: TestCacheKey.favorites, data: Data(id.utf8))
             }
+        }
+
+        @Test(
+            "Dropping the active account clears only that account's caches and keeps the next one's",
+            arguments: dropTriggers
+        )
+        func droppingTheActiveAccountClearsOnlyItsCaches(_ trigger: DropTrigger) async {
+            let directory = DirectoryCacheStore.inMemory()
+            let json = JSONCacheStore.inMemory()
+            seedAccountCaches(directory: directory, json: json)
             let store = makeStore {
                 $0.authClient.removeAccount = { [recorder, credentialsB] id in
                     recorder.record(.accountRemoved(id))
@@ -138,10 +201,10 @@ extension AppSuites {
                 $0.jsonCacheStore = json
             }
             let markSigningOut: ((inout AuthenticatedFeature.State) -> Void)? = trigger.isSignOut
-                ? { $0.mainTab.settings.isSigningOut = true }
+                ? { $0.mainTab.settings.accountChange = .signingOut }
                 : nil
             let markSignedOut: ((inout AuthenticatedFeature.State) -> Void)? = trigger.isSignOut
-                ? { $0.mainTab.settings.isSigningOut = false }
+                ? { $0.mainTab.settings.accountChange = .idle }
                 : nil
 
             await store.send(trigger.action, assert: markSigningOut)
@@ -177,13 +240,12 @@ extension AppSuites {
                 $0.authClient.removeAccount = { _ in throw AuthClientError.keychain(Constants.keychainFailure) }
             }
             let markSigningOut: ((inout AuthenticatedFeature.State) -> Void)? = trigger.isSignOut
-                ? { $0.mainTab.settings.isSigningOut = true }
+                ? { $0.mainTab.settings.accountChange = .signingOut }
                 : nil
 
             await store.send(trigger.action, assert: markSigningOut)
             await store.receive(\.accountChangeFailed) {
-                $0.mainTab.settings.isSigningOut = false
-                $0.mainTab.settings.hasAccountChangeFailed = true
+                $0.mainTab.settings.accountChange = trigger.isSignOut ? .signOutFailed : .failed
             }
 
             #expect(pending.accounts().isEmpty)
@@ -205,14 +267,62 @@ extension AppSuites {
 
             await store.send(.mainTab(.delegate(.switchAccount(AppFixtures.accountB))))
             await store.receive(\.accountChangeFailed) {
-                $0.mainTab.settings.hasAccountChangeFailed = true
+                $0.mainTab.settings.accountChange = .failed
             }
             await store.send(.mainTab(.delegate(.switchAccount(Constants.unknownAccountID)))) {
-                $0.mainTab.settings.hasAccountChangeFailed = false
+                $0.mainTab.settings.accountChange = .idle
             }
             await store.finish()
 
             #expect(recorder.events.value.isEmpty)
+        }
+
+        struct AccountChangeCase: Sendable {
+            let from: SettingsFeature.State.AccountChange
+            let expected: SettingsFeature.State.AccountChange
+            let failed: SettingsFeature.State.AccountChange
+        }
+
+        enum AccountIntent: Sendable, CaseIterable {
+            case switchTo
+            case remove
+
+            var action: AuthenticatedFeature.Action {
+                switch self {
+                case .switchTo: .mainTab(.delegate(.switchAccount(AppFixtures.accountB)))
+                case .remove: .mainTab(.delegate(.removeAccount(AppFixtures.accountB)))
+                }
+            }
+        }
+
+        @Test(
+            "Switching or removing an account clears only an earlier failure, never a sign out under way",
+            arguments: AccountIntent.allCases,
+            [
+                AccountChangeCase(from: .idle, expected: .idle, failed: .failed),
+                AccountChangeCase(from: .confirmingSignOut, expected: .confirmingSignOut, failed: .failed),
+                AccountChangeCase(from: .signingOut, expected: .signingOut, failed: .signOutFailed),
+                AccountChangeCase(from: .leaving, expected: .leaving, failed: .failed),
+                AccountChangeCase(from: .failed, expected: .idle, failed: .failed),
+                AccountChangeCase(from: .signOutFailed, expected: .confirmingSignOut, failed: .failed),
+            ]
+        )
+        func switchOrRemoveClearsOnlyAFailure(intent: AccountIntent, change: AccountChangeCase) async {
+            var state = AuthenticatedFeature.State(serverURL: AppFixtures.serverA, user: AppFixtures.userA)
+            state.mainTab.settings.accountChange = change.from
+            let store = makeStore(state) {
+                $0.authClient.switchAccount = { _ in throw AuthClientError.keychain(Constants.keychainFailure) }
+                $0.authClient.removeAccount = { _ in throw AuthClientError.keychain(Constants.keychainFailure) }
+            }
+
+            if change.from == change.expected {
+                await store.send(intent.action)
+            } else {
+                await store.send(intent.action) { $0.mainTab.settings.accountChange = change.expected }
+            }
+            await store.receive(\.accountChangeFailed) {
+                $0.mainTab.settings.accountChange = change.failed
+            }
         }
 
         // MARK: Switching and adding
@@ -233,14 +343,6 @@ extension AppSuites {
 
             #expect(requestedID.value == TestAccountID.secondServerBob)
             #expect(recorder.events.value.isEmpty, "switching wipes nothing")
-        }
-
-        @Test("An add account request bubbles straight up to the parent")
-        func addAccountRequestBubbles() async {
-            let store = makeStore()
-
-            await store.send(.mainTab(.delegate(.addAccountRequested)))
-            await store.receive(\.delegate.addAccountRequested)
         }
     }
 }

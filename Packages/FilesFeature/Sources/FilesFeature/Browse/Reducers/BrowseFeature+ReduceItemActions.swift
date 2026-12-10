@@ -46,6 +46,13 @@ extension BrowseFeature {
         case let .renameConfirmed(newName):
             return confirmRename(&state, newName: newName)
 
+        default:
+            return reducePreviewShortcuts(&state, action)
+        }
+    }
+
+    func reducePreviewShortcuts(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case .openDownloadsFromPreview:
             let clock = clock
             return .merge(
@@ -56,6 +63,10 @@ extension BrowseFeature {
                 }
                 .cancellable(id: state.cancelID(.previewDeferredAction), cancelInFlight: true)
             )
+
+        case let .shareTargetChanged(item):
+            state.shareTarget = item
+            return .none
 
         case .goToSharedTabFromPreview:
             let clock = clock
@@ -68,6 +79,13 @@ extension BrowseFeature {
                 .cancellable(id: state.cancelID(.previewDeferredAction), cancelInFlight: true)
             )
 
+        default:
+            return reduceRenameResponse(&state, action)
+        }
+    }
+
+    func reduceRenameResponse(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .renameResponse(.success(result)):
             state.isPerformingFileAction = false
             state.renameSheetItem = nil
@@ -101,12 +119,19 @@ extension BrowseFeature {
 
         case let .renameResponse(.failure(error)):
             state.isPerformingFileAction = false
-            if state.shouldRenameInTable {
+            if state.renameSurface != .sheet {
                 state.renameSheetItem = nil
             }
             state.fileActionErrorMessage = error.userMessage
             return refetchAfterAmbiguousFailure(&state, error)
 
+        default:
+            return reduceNewFolder(&state, action)
+        }
+    }
+
+    func reduceNewFolder(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case .newFolderTapped:
             // The menu hides it where the folder refuses new folders; a keyboard shortcut
             // must not get past that either.
@@ -139,6 +164,13 @@ extension BrowseFeature {
             state.fileActionErrorMessage = error.userMessage
             return .none
 
+        default:
+            return reduceNewFileStart(&state, action)
+        }
+    }
+
+    func reduceNewFileStart(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case .newFileTapped:
             guard state.canCreateFileHere else { return .none }
             state.isNewFileSheetPresented = true
@@ -164,196 +196,12 @@ extension BrowseFeature {
         case let .newFileConfirmed(name):
             return confirmNewFile(&state, name: name)
 
-        case let .newFileResponse(.success(file)):
-            state.isPerformingFileAction = false
-            state.isNewFileSheetPresented = false
-            state.items.append(file)
-            state.selectedItemIDs = [file.id]
-            state.scrollTargetID = file.id
-            recordUndo(&state, FileUndoEntry(.madeNew(file)))
-            syncListingCache(state)
-            // Straight into the editor: an empty file is only ever made to be written in. After
-            // the sheet has gone, since a cover presented mid dismissal can be dropped on iOS.
-            state.newlyCreatedFileID = file.id
-            let clock = clock
-            return .run { send in
-                try await clock.sleep(for: Constants.previewActionSettleDelay)
-                await send(.rowTapped(file))
-            }
-            .cancellable(id: state.cancelID(.previewDeferredAction), cancelInFlight: true)
-
-        case let .newFileResponse(.failure(error)):
-            state.isPerformingFileAction = false
-            // The sheet stays open with the typed name, as for a new folder.
-            state.fileActionErrorMessage = error.userMessage
-            return .none
-
-        case .deleteCancelled:
-            state.deleteConfirmationItem = nil
-            state.deleteImpactCheck = .idle
-            return .cancel(id: state.cancelID(.deleteImpact))
-
-        case let .deleteImpactResponse(.success(impact)):
-            state.deleteImpactCheck = .loaded(impact)
-            return .none
-
-        case .deleteImpactResponse(.failure):
-            state.deleteImpactCheck = .unavailable
-            return .none
-
-        case .deleteConfirmed:
-            return confirmDelete(&state)
-
-        case .deleteConfirmedFromPreview:
-            return .merge(
-                .send(.previewDismissed),
-                confirmDelete(&state, deferred: true)
-            )
-
-        case let .deletePermanentlyConfirmed(fromPreview):
-            guard fromPreview else { return confirmDelete(&state, permanent: true) }
-            return .merge(
-                .send(.previewDismissed),
-                confirmDelete(&state, deferred: true, permanent: true)
-            )
-
-        case .keptDeletePermanentlyConfirmed:
-            return deleteKeptPermanently(&state)
-
-        case .keptDeleteDismissed:
-            state.keptDeletes = []
-            return .none
-
-        case let .deleteResponse(.success(result)):
-            state.isPerformingFileAction = false
-            return applyDeleteResult(&state, result)
-
-        case let .deleteResponse(.failure(error)):
-            state.isPerformingFileAction = false
-            state.fileActionErrorMessage = error.userMessage
-            return refetchAfterAmbiguousFailure(&state, error)
-
-        case let .extractTapped(item, entryPaths):
-            guard let entryPaths else {
-                return extractZip(&state, ArchivePasswordPrompt(item: item, destination: .newFolder), password: nil)
-            }
-            return extract(&state, item) { filesClient, serverURL in
-                try await filesClient.extractArchiveEntries(serverURL, item, entryPaths)
-            }
-
-        case let .extractHereTapped(item):
-            return extractZip(&state, ArchivePasswordPrompt(item: item, destination: .currentFolder), password: nil)
-
-        case var .archivePasswordRequired(prompt):
-            state.isPerformingFileAction = false
-            state.fileActionProgressMessage = nil
-            if let shown = state.archivePasswordPrompt, shown.item == prompt.item,
-               shown.destination == prompt.destination
-            {
-                prompt = shown
-                prompt.invalidAttempts += 1
-            }
-            state.archivePasswordPrompt = prompt
-            return .none
-
-        case let .archivePasswordSubmitted(password):
-            guard let prompt = state.archivePasswordPrompt, !password.isEmpty else { return .none }
-            return extractZip(&state, prompt, password: password)
-
-        case .archivePasswordCancelled:
-            guard !state.isPerformingFileAction else { return .none }
-            state.archivePasswordPrompt = nil
-            return .none
-
-        case let .extractResponse(.success(extracted)):
-            state.isPerformingFileAction = false
-            state.fileActionProgressMessage = nil
-            state.archivePasswordPrompt = nil
-            let here = extracted.filter { $0.path == state.directoryPath }
-            guard !here.isEmpty else { return refreshSearch(&state) }
-            for item in here where state.items[id: item.id] == nil {
-                state.items.append(item)
-            }
-            state.selectedItemIDs = Set(here.map(\.id))
-            state.scrollTargetID = here.first?.id
-            syncListingCache(state)
-            return .none
-
-        case let .extractResponse(.failure(error)):
-            state.isPerformingFileAction = false
-            state.fileActionProgressMessage = nil
-            state.archivePasswordPrompt = nil
-            state.fileActionErrorMessage = error.userMessage
-            return refetchAfterAmbiguousFailure(&state, error)
-
-        case let .compressTapped(item):
-            return compress(&state, items: [item])
-
-        case .compressSelectionTapped:
-            return compress(&state, items: state.selectedItems)
-
-        case let .compressResponse(.success(compressed)):
-            state.isPerformingFileAction = false
-            state.fileActionProgressMessage = nil
-            guard compressed.path == state.directoryPath else { return refreshSearch(&state) }
-            state.items.append(compressed)
-            state.selectedItemIDs = [compressed.id]
-            state.scrollTargetID = compressed.id
-            syncListingCache(state)
-            // Refetch so the new archive carries the same server metadata a normal listing
-            // entry does and is browsable straight away, not only after a manual refresh.
-            return load(&state)
-
-        case let .compressResponse(.failure(error)):
-            state.isPerformingFileAction = false
-            state.fileActionProgressMessage = nil
-            state.fileActionErrorMessage = error.userMessage
-            return refetchAfterAmbiguousFailure(&state, error)
-
-        case let .keptShareTapped(items):
-            // Cleared so a second tap that finds nothing again shows its message again.
-            state.fileActionErrorMessage = nil
-            let files = items.filter { !$0.isDirectory }
-            let store = offlineFileStore.pinned(to: state.cacheScope)
-            return .run { send in
-                await send(.keptShareResolved(files.compactMap { store.localURLIgnoringStaleness($0) }))
-            }
-
-        case let .keptShareResolved(urls):
-            // Select mode ends only once the sheet opens; files still downloading keep the
-            // selection and say why nothing opened.
-            guard !urls.isEmpty else {
-                state.fileActionErrorMessage = L10n.Offline.shareNotKept
-                return .none
-            }
-            state.isSelecting = false
-            state.selectedItemIDs = []
-            state.keptShare = KeptFilesShare(urls: urls)
-            return .none
-
-        case .keptShareDismissed:
-            state.keptShare = nil
-            return .none
-
-        case let .downloadTapped(item):
-            guard state.actions(for: item).canDownload else { return .none }
-            #if os(macOS)
-                // A Mac saves where the user says, through the save panel, then the queue saves it there.
-                return startDownload(&state, item: item)
-            #else
-                guard !item.isDirectory else { return .none }
-                if state.previewItem != nil {
-                    state.downloadSuccessMessage = L10n.DownloadQueue.barTitleOne(item.name)
-                }
-                return .send(.delegate(.downloadRequested([item])))
-            #endif
-
         default:
-            return .none
+            return reduceNewFileFinishAndDelete(&state, action)
         }
     }
 
-    private func extract(
+    func extract(
         _ state: inout State,
         _ item: FileItem,
         operation: @escaping @Sendable (FilesClient, URL) async throws -> [FileItem]
@@ -368,7 +216,7 @@ extension BrowseFeature {
         }
     }
 
-    private func extractZip(
+    func extractZip(
         _ state: inout State,
         _ prompt: ArchivePasswordPrompt,
         password: String?
@@ -395,7 +243,7 @@ extension BrowseFeature {
         }
     }
 
-    private func compress(_ state: inout State, items: [FileItem]) -> Effect<Action> {
+    func compress(_ state: inout State, items: [FileItem]) -> Effect<Action> {
         guard !state.isPerformingFileAction, state.actions(for: items).canCompress else { return .none }
         state.isPerformingFileAction = true
         state.fileActionProgressMessage = L10n.Browse.progressCompressing

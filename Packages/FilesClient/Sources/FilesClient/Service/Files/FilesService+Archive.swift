@@ -38,9 +38,12 @@ extension FilesService {
 
     func extractArchiveEntries(serverURL: URL, archive: FileItem, entryPaths: [String]) async throws -> [FileItem] {
         let url = serverURL.appendingPathComponent(APIPath.archiveExtract)
-        var request = Self.makeRequest(url: url, method: .post, isMutation: true)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(ArchiveExtractBody(path: archive.id, entries: entryPaths))
+        let request = try Self.jsonRequest(
+            url: url,
+            method: .post,
+            isMutation: true,
+            body: ArchiveExtractBody(path: archive.id, entries: entryPaths)
+        )
         return try await sendStreamedOperation(request, decoding: ArchiveExtractEnvelope.self).items
     }
 }

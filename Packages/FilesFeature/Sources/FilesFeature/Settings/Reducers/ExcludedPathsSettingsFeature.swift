@@ -28,10 +28,16 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
         public var draftPaths: [String] = []
         public var newPath = ""
         public var lockedBy: String?
-        public var phase: DataPhase = .idle
-        public var isSaving = false
+        var phase: SettingsFormPhase = .idle
+        var isSaving: Bool {
+            phase.isSaving
+        }
+
         public var errorMessage: String?
-        public var isUnavailable = false
+        var isUnavailable: Bool {
+            phase.isUnavailable
+        }
+
         public var effectiveChoice: Section.Choice?
 
         public init(serverURL: URL) {
@@ -75,16 +81,18 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
     public init() {}
 
     private func save(_ state: inout State, patch: SystemSettingsPatch, replacesPaths: Bool) -> Effect<Action> {
-        state.isSaving = true
+        state.phase = .saving
         state.errorMessage = nil
         return .saveSettings(
             filesClient,
             serverURL: state.serverURL,
-            patch: patch,
-            section: { Section.section(of: $0) },
-            missingMessage: Section.missingMessage,
-            cancelLoad: CancelID.load,
-            cancelID: CancelID.save,
+            save: .init(
+                patch: patch,
+                section: { Section.section(of: $0) },
+                missingMessage: Section.missingMessage,
+                cancelLoad: CancelID.load,
+                cancelSave: CancelID.save
+            ),
             response: { .saveResponse($0, replacesPaths: replacesPaths) }
         )
     }
@@ -108,13 +116,12 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
 
             case let .loadResponse(.success(snapshot)):
                 state.phase = .loaded
-                state.isUnavailable = false
                 if let features = snapshot.features {
                     state.lockedBy = Section.lockedBy(features)
                     state.effectiveChoice = Section.effectiveChoice(features)
                 }
                 guard let settings = Section.section(of: snapshot.settings) else {
-                    state.isUnavailable = true
+                    state.phase = .unavailable
                     return .none
                 }
                 let keepsEdits = state.isDirty
@@ -124,7 +131,7 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
 
             case let .loadResponse(.failure(error)):
                 if state.loaded == nil {
-                    state.phase = .failed(error.userMessage)
+                    state.phase.loadFailed(error.userMessage)
                 } else {
                     state.errorMessage = error.userMessage
                 }
@@ -155,7 +162,7 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
                 return save(&state, patch: Section.patch(excludedPaths: state.draftPaths), replacesPaths: true)
 
             case let .saveResponse(.success(settings), replacesPaths):
-                state.isSaving = false
+                state.phase = .loaded
                 let keepsEdits = state.keepsUnsavedEdits(whenReplacing: replacesPaths)
                 state.loaded = settings
                 if !replacesPaths {
@@ -165,7 +172,7 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
                 return .send(.delegate(.saved))
 
             case let .saveResponse(.failure(error), _):
-                state.isSaving = false
+                state.phase = .loaded
                 state.errorMessage = error.userMessage
                 return .none
 
@@ -173,5 +180,11 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
                 return .none
             }
         }
+    }
+}
+
+extension ExcludedPathsSettingsFeature.State: ServerSettingsFormState {
+    var hasLoaded: Bool {
+        loaded != nil
     }
 }

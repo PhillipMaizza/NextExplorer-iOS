@@ -27,7 +27,7 @@ struct SessionScratchStoreTests {
         try Data("keep".utf8).write(to: unrelated)
         let html = root.appendingPathComponent(SessionScratchLocation.htmlPreview).appendingPathComponent("doc")
         try fileManager.createDirectory(at: html, withIntermediateDirectories: true)
-        try Data(Constants.scratchContent.utf8).write(to: html.appendingPathComponent("index.html"))
+        try Data(Constants.scratchContent.utf8).write(to: html.appendingPathComponent(TestFile.indexHTML))
         let envelope = root.appendingPathComponent("\(SessionScratchLocation.uploadEnvelopePrefix)x.multipart")
         try Data(Constants.scratchContent.utf8).write(to: envelope)
         let staged = root.appendingPathComponent(SessionScratchLocation.deviceSaveStaging)

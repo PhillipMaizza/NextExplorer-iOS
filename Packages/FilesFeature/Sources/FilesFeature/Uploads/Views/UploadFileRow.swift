@@ -13,7 +13,6 @@ struct UploadFileRow: View {
 
     private enum Metrics {
         static let thumbnailSize: CGFloat = .iconLarge
-        static let removeButtonSize: CGFloat = .iconSmall
         static let rowSpacing: CGFloat = .space12
         static let rowTextSpacing: CGFloat = .space2
     }
@@ -34,15 +33,7 @@ struct UploadFileRow: View {
                     .type(.body3(.regular), style: .secondary)
             }
             Spacer(minLength: Metrics.rowSpacing)
-            Button(action: onRemove) {
-                IconKit.closeCircle
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(Color.secondaryDS)
-                    .frame(width: Metrics.removeButtonSize, height: Metrics.removeButtonSize)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(L10n.Common.remove)
+            DSIconButton(IconKit.close, label: L10n.Common.remove, size: .mini, tint: .secondaryDS, action: onRemove)
         }
         .padding(.vertical, .space4)
     }

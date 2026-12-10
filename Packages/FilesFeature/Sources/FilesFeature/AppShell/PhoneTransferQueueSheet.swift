@@ -1,4 +1,5 @@
 #if os(iOS)
+    import CoreModels
     import DesignSystem
     import Localization
     import SwiftUI
@@ -16,13 +17,24 @@
         let rows: [TransferQueueRow]
         let emptyIcon: Image
         let emptyMessage: String
+        let emptyTitle: String
+        let emptyHint: String
         let canClear: Bool
         let onCancel: (UUID) -> Void
         let onRetry: (UUID) -> Void
         let onClear: () -> Void
         let onClose: () -> Void
+        @Environment(\.isRegularLayout) private var isRegularLayout
 
         var body: some View {
+            if isRegularLayout {
+                stack.presentationBackground(Color.regularCard)
+            } else {
+                stack
+            }
+        }
+
+        private var stack: some View {
             NavigationStack {
                 content
                     .navigationTitle(title)
@@ -36,6 +48,7 @@
                         }
                         ToolbarItem(placement: .topBarTrailing) {
                             Button(L10n.Uploads.clear, action: onClear)
+                                .tint(Color.primaryDS)
                                 .disabled(!canClear)
                         }
                     }
@@ -45,14 +58,34 @@
         @ViewBuilder
         private var content: some View {
             if rows.isEmpty {
-                EmptyStateView(icon: emptyIcon, message: emptyMessage)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                if isRegularLayout {
+                    padEmptyState
+                } else {
+                    EmptyStateView(icon: emptyIcon, message: emptyMessage)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
             } else {
                 DSGroupedList(rows) { row($0) }
                     .listStyle(.insetGrouped)
                     .scrollContentBackground(.hidden)
-                    .background(Color.backgroundPrimary)
+                    .background(isRegularLayout ? Color.regularCard : Color.backgroundPrimary)
             }
+        }
+
+        private var padEmptyState: some View {
+            VStack(spacing: .space12) {
+                EmptyGuideTile(icon: emptyIcon, tone: .accent)
+                Text(emptyTitle)
+                    .type(.headline4)
+                Text(emptyHint)
+                    .type(.body2(.regular), style: .secondary)
+                    .multilineTextAlignment(.center)
+                Button(L10n.Tab.browse, action: onClose)
+                    .buttonStyle(.regularDS(.primary))
+                    .padding(.top, .space8)
+            }
+            .padding(.horizontal, .space32)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
 
         private func row(_ row: TransferQueueRow) -> some View {
@@ -62,7 +95,7 @@
                 VStack(alignment: .leading, spacing: Constants.textSpacing) {
                     Text(row.name)
                         .type(.body2(.regular), style: .primaryOnSurface)
-                        .lineLimit(1)
+                        .lineLimit(isRegularLayout ? 2 : 1)
                         .truncationMode(.middle)
                     subtitle(row.status)
                 }
@@ -70,13 +103,24 @@
                 control(row)
             }
             .accessibilityElement(children: .combine)
+            .listRowBackground(isRegularLayout ? Color.regularRow : nil)
+        }
+
+        private func textStyle(_ status: TransferQueueRow.Status) -> Typography.TextStyle {
+            if case .failed = status {
+                .error
+            } else {
+                .secondary
+            }
         }
 
         @ViewBuilder
         private func subtitle(_ status: TransferQueueRow.Status) -> some View {
             switch status {
-            case .waiting:
-                Text(L10n.Uploads.statusWaiting).type(.body3(.regular), style: .secondary)
+            case .waiting, .done, .failed:
+                if let text = status.captionText {
+                    Text(text).type(.body3(.regular), style: textStyle(status)).lineLimit(1)
+                }
             case let .running(progress, detail):
                 VStack(alignment: .leading, spacing: Constants.textSpacing) {
                     Group {
@@ -86,7 +130,8 @@
                             IndeterminateProgressBar()
                         }
                     }
-                    .frame(width: Constants.progressWidth)
+                    .frame(width: isRegularLayout ? nil : Constants.progressWidth)
+                    .padding(.top, isRegularLayout ? .space8 : .zero)
                     if let detail {
                         Text(detail)
                             .type(.body3(.regular), style: .secondary)
@@ -94,38 +139,38 @@
                             .monospacedDigit()
                     }
                 }
-            case let .done(text):
-                Text(text).type(.body3(.regular), style: .secondary).lineLimit(1)
-            case let .failed(message):
-                Text(message).type(.body3(.regular), style: .secondary).lineLimit(1)
             }
         }
 
         @ViewBuilder
         private func control(_ row: TransferQueueRow) -> some View {
-            switch row.status {
-            case .waiting, .running:
-                Button { onCancel(row.id) } label: {
-                    icon(IconKit.closeCircle, color: Color.secondaryDS)
+            let glyph = icon(row.status.phoneControlIcon, color: row.status.phoneControlTint)
+            switch row.status.phoneAction {
+            case .cancel:
+                DSIconButton(IconKit.close, label: TransferRowAction.cancel.label, size: .mini, tint: .secondaryDS) {
+                    onCancel(row.id)
                 }
-                .buttonStyle(DSPressableButtonStyle())
-                .accessibilityLabel(L10n.Common.cancel)
-            case .done:
-                icon(IconKit.checkmarkCircleFill, color: Color.positive)
-            case .failed:
+            case .retry:
                 Button { onRetry(row.id) } label: {
-                    icon(IconKit.retry, color: Color.accent)
+                    IconKit.retry
+                        .resizable().scaledToFit()
+                        .foregroundStyle(Color.onAccent)
+                        .padding(.space4)
+                        .frame(width: Constants.controlSize + .space8, height: Constants.controlSize + .space8)
+                        .background(Circle().fill(Color.accent))
                 }
                 .buttonStyle(DSPressableButtonStyle())
-                .accessibilityLabel(L10n.Common.retry)
+                .accessibilityLabel(TransferRowAction.retry.label)
+            case .clear, nil:
+                glyph
             }
         }
 
-        private func icon(_ image: Image, color: Color) -> some View {
+        private func icon(_ image: Image, color: Color, size: CGFloat = Constants.controlSize) -> some View {
             image
                 .resizable().scaledToFit()
                 .foregroundStyle(color)
-                .frame(width: Constants.controlSize, height: Constants.controlSize)
+                .frame(width: size, height: size)
         }
     }
 
@@ -136,6 +181,8 @@
             rows: rows,
             emptyIcon: IconKit.upload,
             emptyMessage: L10n.Uploads.emptyList,
+            emptyTitle: L10n.Uploads.emptyTitle,
+            emptyHint: L10n.Uploads.emptyHint,
             canClear: !rows.isEmpty,
             onCancel: { _ in },
             onRetry: { _ in },
@@ -148,12 +195,12 @@
         queuePreview([
             TransferQueueRow(
                 id: UUID(),
-                name: "beach.jpg",
+                name: SampleName.beachJPG,
                 status: .running(progress: 0.42, detail: "1.2 MB of 2.8 MB")
             ),
-            TransferQueueRow(id: UUID(), name: "Photos", status: .running(progress: nil, detail: "312 MB")),
+            TransferQueueRow(id: UUID(), name: SampleName.photos, status: .running(progress: nil, detail: "312 MB")),
             TransferQueueRow(id: UUID(), name: "itinerary.pdf", status: .waiting),
-            TransferQueueRow(id: UUID(), name: "notes.txt", status: .done("Uploaded")),
+            TransferQueueRow(id: UUID(), name: SampleName.notesText, status: .done("Uploaded")),
             TransferQueueRow(id: UUID(), name: "movie.mkv", status: .failed("The connection was lost.")),
         ])
     }

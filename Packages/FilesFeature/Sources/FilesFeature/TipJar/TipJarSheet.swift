@@ -36,7 +36,7 @@ struct TipJarSheet: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
 
                 if let error = store.errorMessage {
-                    DSErrorCard(error)
+                    DSNote(error, kind: .error)
                 }
 
                 if let notice = store.noticeMessage {

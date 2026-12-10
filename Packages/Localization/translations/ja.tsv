@@ -2,6 +2,7 @@
 common.cancel	キャンセル
 common.save	保存
 common.edit	編集
+common.create	作成
 common.retry	再試行
 common.delete	削除
 common.remove	取り除く
@@ -69,14 +70,14 @@ browse.actionRefreshSize	サイズを更新
 browse.actionExtract	展開
 browse.actionExtractHere	ここに展開
 browse.actionVersions	バージョン
-browse.actionShowAllVersions	すべてのバージョンを表示…
+browse.actionShowAllVersions	すべてのバージョンを表示
 browse.downloadAsTitle	%lld 項目のダウンロード方法
 browse.downloadOneArchive	1つのアーカイブ
 browse.downloadSeparateFiles	個別のファイル
 browse.downloadSeparateFilesHint	フォルダはそれぞれ個別のZIPになります。
 browse.downloadSaveTo	保存先
 browse.downloadToFilesApp	ファイル
-browse.downloadToShareSheet	共有…
+browse.downloadToShareSheet	共有
 browse.actionCompress	圧縮
 browse.actionDownload	ダウンロード
 browse.actionAddToFavorites	お気に入りに追加
@@ -112,8 +113,8 @@ browse.destinationPickerMoveTitle	移動先
 browse.destinationPickerConfirmMove	ここに移動
 browse.destinationPickerCopyTitle	コピー先
 browse.destinationPickerConfirmCopy	ここにコピー
-browse.actionMoveTo	移動先…
-browse.actionCopyTo	コピー先…
+browse.actionMoveTo	移動先
+browse.actionCopyTo	コピー先
 browse.destinationPickerNoFolders	ここにフォルダはありません
 browse.destinationPickerLoadFailed	フォルダを読み込めませんでした。
 browse.destinationPickerRecent	最近使った項目
@@ -429,6 +430,8 @@ settings.clearCacheMessage	このアカウントのオフラインで使用す�
 settings.signOutAlertTitle	サインアウトしますか？
 settings.signOutMessage	ファイルにアクセスするには再度サインインする必要があります。
 settings.signOutButton	サインアウト
+settings.switchAccountButton	切り替え
+settings.signOutOfAccount	%@ からサインアウト
 settings.signingOut	サインアウト中…
 settings.dateFormatNavigationTitle	日付形式
 settings.dateFormatShowTime	時刻を表示
@@ -657,7 +660,6 @@ browse.searchTooShort	サブフォルダを検索するには、%lld 文字以�
 browse.searchStoppedEarly	検索は制限時間で停止しました。これまでに見つかった結果です。
 browse.searchFirstOnly	最初の %lld 件の結果です。さらに表示するには検索を絞り込んでください。
 browse.searchShowMore	さらに表示
-browse.searchMatchColumn	一致
 browse.searchMatchedByName	名前
 browse.searchMatchedByContent	内容
 browse.searchMatchedByBoth	名前と内容
@@ -742,7 +744,7 @@ offline.preferOfflineToggle	ダウンロードしたコピーを再生
 offline.preferOfflineSubtitle	利用可能な場合はストリーミングの代わりにダウンロードした動画を使用します。
 offline.tunnelSpeedNote	リモートトンネル経由でサーバーに接続するとダウンロードが遅くなることがあります。大きなファイルの場合は、同じネットワークに接続してサーバーのローカルアドレスを使用してください。
 menu.about	NextExplorerについて
-menu.rateApp	NextExplorerを評価…
+menu.rateApp	NextExplorerを評価
 menu.support	NextExplorerサポート
 menu.redo	やり直す
 menu.undo	取り消す
@@ -760,7 +762,7 @@ browse.clipboardCutOne	%@を移動する準備ができました
 browse.clipboardCutMany	%lld項目を移動する準備ができました
 menu.enclosingFolder	内包しているフォルダ
 common.more	その他
-openWith.print	プリント…
+openWith.print	プリント
 select.slideTipTitle	スライドして選択
 select.slideTipMessage	項目の上で指を横にスライドすると、まとめて選択できます。
 settings.rowAppearance	外観
@@ -787,12 +789,11 @@ downloadQueue.timeLeft	残り %@
 browse.sectionPersonal	個人
 browse.downloadSavedTo	%@ に保存しました
 browse.downloadSavedAllTo	%1$lld 件を %2$@ に保存しました
-macSettings.labelFormat	%@：
-macSettings.addAccount	アカウントを追加…
+macSettings.addAccount	アカウントを追加
 macSettings.accountSettings	アカウント設定
 macSettings.switchAccountHeader	アカウントを切り替える
-macSettings.changePassword	パスワードを変更…
-macSettings.signOut	サインアウト…
+macSettings.changePassword	パスワードを変更
+macSettings.signOut	サインアウト
 macSettings.switchAccount	このアカウントに切り替える
 macSettings.username	ユーザー名
 macSettings.email	メール
@@ -803,7 +804,7 @@ macSettings.status	状態
 macSettings.statusSignedIn	サインイン済み
 macSettings.cache	キャッシュ
 macSettings.cachedFiles	キャッシュ済みファイル
-macSettings.support	ヘルプとサポート…
+macSettings.support	ヘルプとサポート
 macSettings.permission	アクセス権
 macSettings.icon	アイコン
 menu.go	移動
@@ -817,13 +818,12 @@ fileInfo.rowSoftware	ソフトウェア
 fileInfo.sectionVersions	バージョン
 fileInfo.versionsNone	以前のバージョンはありません
 fileInfo.versionsLoadFailed	バージョンを読み込めませんでした。接続を確認してもう一度お試しください。
-fileInfo.versionRestore	復元…
+fileInfo.versionRestore	復元
 fileInfo.restoreTitle	このバージョンを復元しますか？
 fileInfo.restoreMessage	ファイルは %@ の状態に戻ります。現在の内容はバージョンとして保持されます。
 fileInfo.restoreConfirm	復元
 fileInfo.sectionSharing	共有
 fileInfo.notShared	共有リンクはありません
-fileInfo.createLink	リンクを作成
 fileInfo.newLink	新規リンク
 fileInfo.versionCurrent	現在
 fileInfo.quickFavorite	お気に入り
@@ -831,10 +831,11 @@ fileInfo.versionActions	バージョンの操作
 fileInfo.versionViewText	テキストを表示
 fileInfo.versionTextTruncated	このバージョンの先頭部分のみ表示しています。
 fileInfo.versionReplaced	%@ を置き換えました。
-fileInfo.versionDownload	ダウンロード…
+fileInfo.versionRestored	%@ を以前のバージョンに戻しました。
+fileInfo.versionDownload	ダウンロード
 fileInfo.versionSaveCopy	コピーとして保存
-fileInfo.versionRename	名前を変更…
-fileInfo.versionReplace	別のファイルを置き換える…
+fileInfo.versionRename	名前を変更
+fileInfo.versionReplace	別のファイルを置き換える
 fileInfo.replaceTitle	このファイルを置き換えますか?
 fileInfo.replaceMessage	%1$@ を %2$@ のバージョンで置き換えます。現在の内容はバージョンとして保持されます。
 fileInfo.renameTitle	バージョン名を変更
@@ -842,14 +843,14 @@ fileInfo.renamePlaceholder	バージョン名
 fileInfo.versionPin	このバージョンを保持
 fileInfo.versionUnpin	このバージョンの保持をやめる
 fileInfo.versionKept	保持
-fileInfo.versionDelete	削除…
+fileInfo.versionDelete	削除
 fileInfo.deleteTitle	このバージョンを削除しますか？
-fileInfo.deleteAll	すべてのバージョンを削除…
+fileInfo.deleteAll	すべてのバージョンを削除
 fileInfo.deleteAllTitle	すべてのバージョンを削除しますか？
 fileInfo.deleteMessage	削除したバージョンは元に戻せません。ファイル自体はそのままです。
-macSettings.choose	選択…
+macSettings.choose	選択
 menu.forward	進む
-menu.goToFolder	フォルダへ移動…
+menu.goToFolder	フォルダへ移動
 menu.goToFolderTitle	フォルダへ移動:
 menu.copyPath	パスをコピー
 menu.recentFolders	最近使ったフォルダ
@@ -1160,7 +1161,7 @@ versionedFiles.newest	最新: %@
 versionedFiles.versionPinned	ピン留め
 versionedFiles.versionUnavailable	利用不可
 versionedFiles.versionBy	作成者: %@
-versionedFiles.deleteSelectedNone	削除するバージョンを選択
+versionedFiles.deleteSelectedNone	選択したものを削除
 versionedFiles.deleteSelected	選択したものを削除（%lld）
 versionedFiles.deleteAll	すべてのバージョンを削除
 versionedFiles.confirmAllTitle	「%@」のすべてのバージョンを削除しますか？
@@ -1246,7 +1247,7 @@ twoFactor.copyCodesButton	コードをコピー
 twoFactor.copyKeyAccessibilityLabel	セットアップキーをコピー
 twoFactor.enrollIntro	認証アプリでこの QR コードをスキャンするか、キーを手動で入力してください。その後、アプリに表示される 6 桁のコードを入力します。
 twoFactor.keyLabel	セットアップキー
-twoFactor.manageButton	管理…
+twoFactor.manageButton	管理
 twoFactor.navigationTitle	2 要素認証
 twoFactor.newCodesButton	新しいリカバリーコードを取得
 twoFactor.offIntro	サインインに2段階目を追加します。パスワードの後に、認証アプリのコードを入力します。
@@ -1280,7 +1281,6 @@ search.onDevice	このデバイス上
 search.remote	リモート
 search.inOtherFolders	ほかのフォルダ
 search.volumes	ボリューム
-search.noMatchesAnywhere	どこにも「%@」の結果がありません。
 search.nothingInThisFolder	このフォルダには「%@」という名前のもの、または含むものはありません。
 search.showAllEverywhere	すべての場所の結果を表示
 offline.tabEmpty	オフラインで利用できる項目はまだありません。ファイルまたはフォルダで「オフラインで利用可能」を選択してください。
@@ -1336,7 +1336,7 @@ trash.deletedByShareLink	共有リンク
 trash.deletedByUnknown	不明
 trash.deletedBy	削除したユーザ：%@
 trash.restore	復元
-trash.restoreTo	復元先を選択…
+trash.restoreTo	復元先を選択
 trash.restoreToTitle	復元先を選択
 trash.restoreHere	ここに復元
 trash.restoreFolder	フォルダ全体を復元
@@ -1459,6 +1459,7 @@ requireSignIn.toggle	サインインを要求
 # Mac empty state guides.
 emptyGuide.goToBrowse	ブラウズへ移動
 emptyGuide.favoritesTitle	フォルダにワンクリックで
+emptyGuide.favoritesTitleTouch	フォルダにワンタップで
 emptyGuide.favoritesBody	ブラウズでフォルダを右クリックして「%1$@」を選択します。\nここに表示され、「%2$@」で名前、色、アイコンを設定できます。
 emptyGuide.favoritesBodyTouch	ブラウズでフォルダを長押しして「%1$@」を選択します。\nここに表示され、「%2$@」で名前、色、アイコンを設定できます。
 emptyGuide.sharedTitle	リンクで共有
@@ -1498,7 +1499,12 @@ emptyGuide.serverProblemTitle	サーバで問題が発生しました
 emptyGuide.serverProblemBody	いまこのフォルダを開けませんでした。サーバが混雑しているか再起動中の可能性があるため、もう一度試すと通常は開けます。
 emptyGuide.goBack	戻る
 emptyGuide.errorCode	エラー %lld
-browse.serverProblemFooter	サーバで問題が発生しました。
+emptyGuide.searchNoMatchesTitle	「%@」の結果がありません
+emptyGuide.searchNoMatchesTip	綴りを確認するか、すべてのフォルダを検索してください。
+emptyGuide.searchNoMatchesAnywhereTip	綴りを確認するか、名前の一部で試してください。
+emptyGuide.searchFailedTitle	検索を完了できませんでした
+emptyGuide.clearSearch	検索を消去
+emptyGuide.searchFailedBanner	サーバでの検索を完了できませんでした。
 settings.sectionFolders	フォルダ
 browse.actionOpenAtLaunch	起動時に開く
 browse.actionStopOpeningAtLaunch	起動時に開くのをやめる
@@ -1508,7 +1514,8 @@ settings.rowOpensAtLaunch	起動時に開く
 settings.launchFolderTopLevel	最上位
 settings.launchFolderClear	クリア
 settings.launchFolderFooter	変更するには、フォルダを長押しして「起動時に開く」を選ぶか、上のフォルダをタップします。このサーバの %@ のみ。
-settings.launchFolderFooterMac	変更するには、フォルダを右クリックして「起動時に開く」を選ぶか、「選択…」をクリックします。
+settings.launchFolderFooterMac	変更するには、フォルダを右クリックして「起動時に開く」を選ぶか、「選択」をクリックします。
+settings.launchFolderFooterTouch	変更するには、フォルダを長押しして「起動時に開く」を選ぶか、「選択」をタップします。
 settings.launchFolderAccount	このサーバの %@
 media.playbackSpeed	再生速度
 media.speedValue	%@×
@@ -1518,3 +1525,26 @@ officeEditor.saving	保存中…
 officeEditor.saved	すべての変更を保存しました
 officeEditor.viewOnly	閲覧のみ
 browse.actionPreview	プレビュー
+browse.searchInspectorTitle	結果が選択されていません
+browse.searchInspectorTip	結果を選択すると、場所と一致した内容が表示されます。
+fileInfo.rowMatched	一致
+fileInfo.rowLine	行
+fileInfo.quickShowInFolder	フォルダで表示
+emptyGuide.listFailedTitle	サーバに接続できませんでした
+emptyGuide.listFailedChecks	次を確認してから、もう一度お試しください:
+emptyGuide.listFailedNetwork	Wi-Fiまたは他のネットワークがオン
+emptyGuide.listFailedVPN	サーバに必要な場合はVPNが接続済み
+emptyGuide.listFailedServer	サーバが%@で稼働中
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	オフラインを開く
+emptyGuide.listFailedOfflineTitle	オフラインです
+emptyGuide.listFailedServerBody	混雑しているか再起動中の可能性があるため、もう一度試すと通常は成功します。
+emptyGuide.listFailedNoAccessTitle	アクセス権がありません
+emptyGuide.listFailedNoAccessBody	サーバの管理者にアカウントへのアクセス権の付与を依頼してください。
+emptyGuide.listFailedOtherTitle	このリストを読み込めませんでした
+emptyGuide.listFailedOtherBody	しばらくしてからもう一度お試しください。繰り返し起きる場合は、下の詳細がサーバの管理者の役に立ちます。
+macSettings.addAccountOnHeader	アカウントを追加するサーバ
+macSettings.anotherServer	ほかのサーバ
+macSettings.anotherServerDetail	サーバのアドレスを入力
+login.errorAccountAlreadyAdded	すでに %@ としてサインインしています。そのアカウントに切り替えてください。
+common.saveFailed	保存できませんでした。もう一度お試しください。

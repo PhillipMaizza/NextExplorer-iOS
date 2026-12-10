@@ -6,7 +6,6 @@ import Foundation
 public struct DeferredUpload: Equatable, Sendable {
     public let id: String
     public let accountID: String
-    /// Where the file's bytes are, inside the App Group.
     public let fileURL: URL
     public let fileName: String
     public let destination: String
@@ -28,7 +27,7 @@ public struct DeferredUpload: Equatable, Sendable {
 /// renamed when complete, so a reader never sees a half written one.
 public struct DeferredUploads: Sendable {
     /// Just under the 100 MB a Cloudflare tunnel accepts, so anything over it goes in pieces.
-    public static let thresholdBytes: Int64 = 90 * 1024 * 1024
+    public static let thresholdBytes: Int64 = .init(90 * ByteSize.mebibyte)
 
     private struct Meta: Codable {
         var accountID: String
@@ -43,7 +42,7 @@ public struct DeferredUploads: Sendable {
         static let partialPrefix = "."
         static let partialAge: TimeInterval = 60 * 60
         /// A kept file that never uploaded (a destination that is gone, a refused account) is dropped after this.
-        static let retention: TimeInterval = 7 * 24 * 60 * 60
+        static let retention: TimeInterval = 7 * TimeInterval.day
     }
 
     private static let limitKeyPrefix = "shareUploads.directLimitBytes."
@@ -110,8 +109,7 @@ public struct DeferredUploads: Sendable {
                 meta.accountID == accountID
             else { continue }
             let payload = folder.appendingPathComponent(Constants.payload)
-            let stagedAt = (try? folder.appendingPathComponent(Constants.metaFile)
-                .resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
+            let stagedAt = folder.appendingPathComponent(Constants.metaFile).modifiedAt
             let isExpired = stagedAt.map { now.timeIntervalSince($0) > Constants.retention } ?? false
             guard !isExpired, FileManager.default.fileExists(atPath: payload.path) else {
                 try? FileManager.default.removeItem(at: folder)
@@ -129,13 +127,10 @@ public struct DeferredUploads: Sendable {
     /// Signing out: deletes the files of every account not in `accountIDs`, and any half written
     /// folder an hour old (a younger one may still be filling in the extension).
     public func discard(keepingAccounts accountIDs: Set<String>, now: Date = Date()) {
-        let all = (try? FileManager.default.contentsOfDirectory(atPath: root.path)) ?? []
-        for name in all {
+        for name in FileManager.default.names(in: root) {
             let folder = root.appendingPathComponent(name, isDirectory: true)
             if name.hasPrefix(Constants.partialPrefix) {
-                let touched = (try? folder.resourceValues(forKeys: [.contentModificationDateKey]))?
-                    .contentModificationDate
-                if let touched, now.timeIntervalSince(touched) > Constants.partialAge {
+                if let touched = folder.modifiedAt, now.timeIntervalSince(touched) > Constants.partialAge {
                     try? FileManager.default.removeItem(at: folder)
                 }
                 continue
@@ -154,8 +149,7 @@ public struct DeferredUploads: Sendable {
     }
 
     private func folders() -> [URL] {
-        let names = (try? FileManager.default.contentsOfDirectory(atPath: root.path)) ?? []
-        return names.filter { !$0.hasPrefix(Constants.partialPrefix) }
+        FileManager.default.names(in: root).filter { !$0.hasPrefix(Constants.partialPrefix) }
             .map { root.appendingPathComponent($0, isDirectory: true) }
     }
 }

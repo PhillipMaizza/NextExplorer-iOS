@@ -27,7 +27,7 @@ struct OfflinePinnedThumbnailTests {
 
     @Test("A folder has no thumbnail file")
     func folderHasNone() {
-        #expect(usage(TestFolder.photos, isDirectory: true).thumbnailFile == nil)
+        #expect(usage(SampleName.photos, isDirectory: true).thumbnailFile == nil)
     }
 
     @Test("A kept file carries the copy's date and size, so its signature follows the kept copy")
@@ -35,7 +35,7 @@ struct OfflinePinnedThumbnailTests {
         let file = try #require(usage(TestPath.photosPhoto, copy: kept).thumbnailFile)
         #expect(file.id == TestPath.photosPhoto)
         #expect(file.name == TestFile.aPhoto)
-        #expect(file.path == TestFolder.photos)
+        #expect(file.path == SampleName.photos)
         #expect(file.dateModified == MockDate.date)
         #expect(file.size == Constants.keptSize)
     }
@@ -49,10 +49,10 @@ struct OfflinePinnedThumbnailTests {
 
     @Test(
         "Pictures and videos take the thumbnail path, whatever the case of their extension",
-        arguments: [TestFile.aPhoto, TestFile.cameraPhoto, TestFile.screenshot, TestFile.clip, TestFile.cameraClip]
+        arguments: [TestFile.aPhoto, TestFile.cameraPhoto, TestFile.screenshot, SampleName.clipMP4, TestFile.cameraClip]
     )
     func picturesAndVideosSupportThumbnails(name: String) throws {
-        let file = try #require(usage("\(TestFolder.media)/\(name)", copy: kept).thumbnailFile)
+        let file = try #require(usage("\(SampleName.media)/\(name)", copy: kept).thumbnailFile)
         #expect(file.supportsThumbnail)
     }
 

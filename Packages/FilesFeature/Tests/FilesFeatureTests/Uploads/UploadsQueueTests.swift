@@ -87,12 +87,12 @@ struct UploadsQueueTests: UploadsTestSupport {
     @Test
     func aFreshBatchDropsTheFinishedRowsOfThePreviousOne() async {
         let store = makeStore(state([
-            job("old.txt", 0, .completed),
+            job(TestFile.oldText, 0, .completed),
             job("bad.txt", 1, .failed(TestAccount.rejectedPassword)),
         ]))
 
-        await store.send(.enqueue([pending("new.txt", 2)])) {
-            $0.jobs = [job("new.txt", 2, .queued)]
+        await store.send(.enqueue([pending(TestFile.newText, 2)])) {
+            $0.jobs = [job(TestFile.newText, 2, .queued)]
         }
         await store.receive(\.startNextIfIdle) { markUploading(&$0, 2) }
         await store.receive(\.uploadResponse) { markCompleted(&$0, 2) }
@@ -164,12 +164,12 @@ struct UploadsQueueTests: UploadsTestSupport {
         await store.send(.enqueue([
             pending(TestFile.aText, 0, destination: TestFolder.inbox),
             pending(TestFile.bText, 1, destination: TestFolder.inbox),
-            pending("c.txt", 2, destination: TestFolder.archive),
+            pending(TestFile.cText, 2, destination: TestFolder.archive),
         ])) {
             $0.jobs = [
                 job(TestFile.aText, 0, .queued, destination: TestFolder.inbox),
                 job(TestFile.bText, 1, .queued, destination: TestFolder.inbox),
-                job("c.txt", 2, .queued, destination: TestFolder.archive),
+                job(TestFile.cText, 2, .queued, destination: TestFolder.archive),
             ]
         }
         await store.receive(\.startNextIfIdle) { markUploading(&$0, 0) }
@@ -196,7 +196,12 @@ struct UploadsQueueTests: UploadsTestSupport {
 
         var inFlight = job(TestFile.bText, 1, .uploading)
         inFlight.progress = 0.5
-        queue.jobs = [job(TestFile.aText, 0, .completed), inFlight, job("c.txt", 2, .queued), job("d.txt", 3, .queued)]
+        queue.jobs = [
+            job(TestFile.aText, 0, .completed),
+            inFlight,
+            job(TestFile.cText, 2, .queued),
+            job(TestFile.dText, 3, .queued),
+        ]
 
         #expect(queue.overallProgress == 0.375)
         #expect(queue.remainingCount == 3)

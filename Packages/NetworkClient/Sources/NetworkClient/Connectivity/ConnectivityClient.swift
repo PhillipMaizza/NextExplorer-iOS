@@ -70,13 +70,15 @@ extension ConnectivityClient: DependencyKey {
         }
 
         var isCurrentlyOnline: Bool {
-            lock.lock(); defer { lock.unlock() }
-            return isOnline
+            lock.withLock {
+                isOnline
+            }
         }
 
         var isCurrentlyMetered: Bool {
-            lock.lock(); defer { lock.unlock() }
-            return isMetered
+            lock.withLock {
+                isMetered
+            }
         }
 
         func stream() -> AsyncStream<Bool> {
@@ -89,9 +91,9 @@ extension ConnectivityClient: DependencyKey {
                 continuation.yield(current)
                 continuation.onTermination = { [weak self] _ in
                     guard let self else { return }
-                    lock.lock()
-                    continuations[id] = nil
-                    lock.unlock()
+                    lock.withLock {
+                        continuations[id] = nil
+                    }
                 }
             }
         }

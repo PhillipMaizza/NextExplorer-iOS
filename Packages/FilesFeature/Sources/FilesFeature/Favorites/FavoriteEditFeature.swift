@@ -45,14 +45,13 @@ public struct FavoriteEditFeature {
         }
 
         var trimmedName: String {
-            nameDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+            nameDraft.trimmed
         }
 
         var nameError: NameError? {
             trimmedName.isEmpty ? .empty : nil
         }
 
-        /// The `"<style>:<name>"` token this edit would persist.
         var iconToken: String {
             FavoriteIcon.token(name: iconDraft, filled: iconStyleDraft == .solid)
         }

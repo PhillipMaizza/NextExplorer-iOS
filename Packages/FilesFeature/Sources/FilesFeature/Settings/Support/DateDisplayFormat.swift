@@ -90,20 +90,20 @@ public enum DateDisplayFormat: String, CaseIterable, Identifiable, Sendable {
         }()
 
         func dateFormatter(for format: DateDisplayFormat) -> DateFormatter {
-            lock.lock()
-            defer { lock.unlock() }
-            if let existing = formatters[format] {
-                return existing
+            lock.withLock {
+                if let existing = formatters[format] {
+                    return existing
+                }
+                let formatter = DateFormatter()
+                if let pattern = format.dateFormatPattern {
+                    formatter.dateFormat = pattern
+                } else {
+                    formatter.dateStyle = .medium
+                    formatter.timeStyle = .none
+                }
+                formatters[format] = formatter
+                return formatter
             }
-            let formatter = DateFormatter()
-            if let pattern = format.dateFormatPattern {
-                formatter.dateFormat = pattern
-            } else {
-                formatter.dateStyle = .medium
-                formatter.timeStyle = .none
-            }
-            formatters[format] = formatter
-            return formatter
         }
     }
 }

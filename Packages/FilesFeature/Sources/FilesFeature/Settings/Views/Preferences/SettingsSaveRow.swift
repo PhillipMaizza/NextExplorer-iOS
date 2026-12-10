@@ -1,3 +1,4 @@
+import CoreModels
 import DesignSystem
 import SwiftUI
 
@@ -27,7 +28,7 @@ struct SettingsSaveRow: View {
 
 #Preview("Unsaved changes") {
     SettingsSaveRow(
-        saveTitle: "Save Changes",
+        saveTitle: SampleName.saveChanges,
         discardTitle: "Discard",
         isSaving: false,
         isSaveEnabled: true,
@@ -40,7 +41,7 @@ struct SettingsSaveRow: View {
 
 #Preview("Nothing to save") {
     SettingsSaveRow(
-        saveTitle: "Save Changes",
+        saveTitle: SampleName.saveChanges,
         discardTitle: "Discard",
         isSaving: false,
         isSaveEnabled: false,
@@ -53,7 +54,7 @@ struct SettingsSaveRow: View {
 
 #Preview("Saving") {
     SettingsSaveRow(
-        saveTitle: "Save Changes",
+        saveTitle: SampleName.saveChanges,
         discardTitle: "Discard",
         isSaving: true,
         isSaveEnabled: false,

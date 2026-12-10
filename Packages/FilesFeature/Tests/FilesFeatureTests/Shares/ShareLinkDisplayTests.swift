@@ -6,7 +6,7 @@ import TestUtils
 
 struct ShareLinkDisplayTests {
     private enum Constants {
-        static let token = "AbC123xyz0"
+        static let token = TestValue.linkToken
     }
 
     private func share(

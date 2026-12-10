@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import DesignSystem
 import Localization
 import SwiftUI
@@ -19,10 +20,10 @@ struct BrowseRunningOperation {
                 cancelAction: .bulkDeleteCancelTapped
             )
         } else if let progress = state.transferProgress {
-            let isMove = state.pendingTransferRetry?.operation == .move
+            let operation = state.pendingTransferRetry?.operation ?? .copy
             self.init(
-                title: isMove ? L10n.Browse.progressMoving : L10n.Browse.progressCopying,
-                icon: isMove ? IconKit.move : IconKit.copy,
+                title: operation.progressTitle,
+                icon: operation.progressIcon,
                 progress: progress,
                 cancelAction: .transferCancelTapped
             )
@@ -40,7 +41,7 @@ struct BrowseRunningOperation {
 }
 
 /// The running bulk delete, copy or move, shown the way downloads are: a floating pill above the tab bar
-/// on iOS, a status bar along the bottom of the content on the Mac, each with Cancel.
+/// on iOS, a toast card on the Mac, each with Cancel.
 struct BrowseOperationProgress: ViewModifier {
     /// An operation shorter than this never shows the bar, so a quick one does not flash it.
     private static let showDelay: Duration = .milliseconds(700)
@@ -50,32 +51,75 @@ struct BrowseOperationProgress: ViewModifier {
     let bottomInset: CGFloat
     /// Only the frontmost surface shows it, the list or the preview cover over it.
     let isEnabled: Bool
-    @State private var isRunShown = false
+    @State private var reveal = Reveal.hidden
+    @Environment(\.isRegularLayout) private var isRegularLayout
+
+    private enum Reveal {
+        case hidden
+        case shown
+        case closed
+    }
 
     private var running: BrowseRunningOperation? {
         BrowseRunningOperation(store.state)
     }
 
     private var visibleRun: BrowseRunningOperation? {
-        isEnabled && isRunShown ? running : nil
+        isEnabled && reveal == .shown ? running : nil
+    }
+
+    private func toastMessage(_ run: BrowseRunningOperation) -> DSToastMessage {
+        .transfer(
+            run.title,
+            id: run.title,
+            icon: run.icon,
+            transfer: .init(
+                .init(fraction: run.progress, fileName: nil, timeLeft: nil),
+                cancelTitle: L10n.Common.cancel,
+                cancel: { store.send(run.cancelAction) }
+            )
+        )
+    }
+
+    private var toastBinding: Binding<DSToastMessage?> {
+        Binding(
+            get: { visibleRun.map(toastMessage) },
+            set: {
+                if $0 == nil {
+                    reveal = .closed
+                }
+            }
+        )
     }
 
     func body(content: Content) -> some View {
         placed(content)
             .task(id: running != nil) {
                 guard running != nil else {
-                    isRunShown = false
+                    reveal = .hidden
                     return
                 }
                 try? await Task.sleep(for: Self.showDelay)
                 guard !Task.isCancelled, running != nil else { return }
-                isRunShown = true
+                reveal = .shown
             }
     }
 
     @ViewBuilder
     private func placed(_ content: Content) -> some View {
         #if os(iOS)
+            if isRegularLayout {
+                content.dsToast(toastBinding, extraBottomInset: bottomInset)
+            } else {
+                pillPlaced(content)
+            }
+        #elseif os(macOS)
+            content.dsToast(toastBinding, extraBottomInset: bottomInset)
+        #endif
+    }
+
+    #if os(iOS)
+        private func pillPlaced(_ content: Content) -> some View {
             content
                 .overlay(alignment: .bottom) {
                     if let run = visibleRun {
@@ -86,17 +130,8 @@ struct BrowseOperationProgress: ViewModifier {
                     }
                 }
                 .animation(DSMotion.stateFade, value: visibleRun != nil)
-        #elseif os(macOS)
-            content
-                .safeAreaInset(edge: .bottom, spacing: 0) {
-                    if let run = visibleRun {
-                        BrowseOperationStatusBar(run: run) { store.send(run.cancelAction) }
-                            .transition(.move(edge: .bottom).combined(with: .opacity))
-                    }
-                }
-                .animation(DSMotion.stateFade, value: visibleRun != nil)
-        #endif
-    }
+        }
+    #endif
 }
 
 #if os(iOS)
@@ -130,54 +165,6 @@ struct BrowseOperationProgress: ViewModifier {
     #Preview("Move pill, running") {
         BrowseOperationPill(run: .previewMove(0.7)) {}
             .padding()
-    }
-#endif
-
-#if os(macOS)
-    struct BrowseOperationStatusBar: View {
-        private static let progressWidth: CGFloat = 180
-
-        let run: BrowseRunningOperation
-        let onCancel: () -> Void
-
-        var body: some View {
-            VStack(spacing: 0) {
-                Divider()
-                HStack(spacing: .space12) {
-                    run.icon.foregroundStyle(Color.accent)
-                    Text(run.title).lineLimit(1)
-                    Spacer()
-                    Text(run.progress.formatted(.percent.precision(.fractionLength(0))))
-                        .foregroundStyle(Color.secondaryDS)
-                        .monospacedDigit()
-                    ProgressView(value: run.progress)
-                        .tint(Color.accent)
-                        .accessibilityLabel(run.title)
-                        .frame(width: Self.progressWidth)
-                    Button(L10n.Common.cancel, action: onCancel)
-                }
-                .controlSize(.small)
-                .padding(.horizontal, .space16)
-                .padding(.vertical, .space8)
-            }
-            .background(.bar)
-            .accessibilityElement(children: .contain)
-        }
-    }
-
-    #Preview("Delete bar, running") {
-        BrowseOperationStatusBar(run: .previewDelete(0.4)) {}
-            .frame(width: 640)
-    }
-
-    #Preview("Copy bar, starting") {
-        BrowseOperationStatusBar(run: .previewCopy(0)) {}
-            .frame(width: 640)
-    }
-
-    #Preview("Move bar, running") {
-        BrowseOperationStatusBar(run: .previewMove(0.7)) {}
-            .frame(width: 640)
     }
 #endif
 

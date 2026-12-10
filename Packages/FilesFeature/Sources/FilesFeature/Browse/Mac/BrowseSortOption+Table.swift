@@ -2,7 +2,6 @@
     import CoreModels
     import Foundation
 
-    /// The Mac file table's column sort, as the Browse sort it stands for.
     extension BrowseFeature.SortOption {
         func tableComparator(_ direction: BrowseFeature.SortDirection) -> KeyPathComparator<FileItem> {
             let order: SortOrder = direction == .ascending ? .forward : .reverse

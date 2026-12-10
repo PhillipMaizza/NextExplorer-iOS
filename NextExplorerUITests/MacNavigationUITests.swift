@@ -5,8 +5,6 @@
 
     /// The Mac window's sidebar, folder navigation, the Go menu and keyboard shortcuts.
     final class MacNavigationUITests: MacUITestCase {
-        /// Shared, ⌘2 Favorites and ⌘1 Browse switch sections, and Browse comes back on the folder it
-        /// had open, without the pushed path trapping.
         func testSectionsSwitchAndBrowseKeepsTheOpenFolder() {
             let app = launchApp()
             openDocuments(in: app)
@@ -40,13 +38,13 @@
                 "Back should return to the root, which has no Back button"
             )
 
-            app.typeKey("]", modifierFlags: .command)
+            pressGoShortcut("]", menuItem: L10n.Menu.forward, in: app)
             XCTAssertTrue(
                 enabledEnclosingFolder(in: app).waitToAppear(),
                 "⌘] should reopen the folder left by going back"
             )
             XCTAssertTrue(text(Fixture.file, in: app).waitToAppear(), "The reopened folder should list its files")
-            app.typeKey("[", modifierFlags: .command)
+            pressGoShortcut("[", menuItem: L10n.Common.back, in: app)
             XCTAssertTrue(enabledEnclosingFolder(in: app).waitToVanish(), "⌘[ should return to the root")
 
             goMenuItem(L10n.Menu.forward, in: app).click()
@@ -59,8 +57,6 @@
             XCTAssertTrue(enabledEnclosingFolder(in: app).waitToVanish(), "Back should return to the root")
         }
 
-        /// ⌘↓ opens the selected folder and ⌘↑ leaves it; after Go to Folder jumps to a nested
-        /// folder, ⌘↑ opens its parent rather than dropping back to the root.
         func testCommandDownAndUpWalkFoldersAfterGoToFolder() {
             let app = launchApp()
             let folder = text(Fixture.folder, in: app)
@@ -87,8 +83,6 @@
             XCTAssertTrue(enabledEnclosingFolder(in: app).exists, "The parent is a folder too")
         }
 
-        /// Space on a folder opens Get Info beside the table, as in Finder, and the View menu's zoom
-        /// items come alive while an image preview is open.
         func testSpaceOpensGetInfoAndZoomWorksInAnImagePreview() {
             let app = launchApp()
             let folder = text(Fixture.folder, in: app)

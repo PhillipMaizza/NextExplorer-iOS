@@ -3,7 +3,6 @@ import SwiftUI
 /// Shadow tiers for surfaces that should read as raised above the background: two stacked
 /// shadow layers on a dark navy base color, a tight, discreet lift rather than a broad, soft glow.
 public enum Elevation: CaseIterable {
-    /// No shadow.
     case level0
     /// Subtlest lift: floating buttons.
     case level1

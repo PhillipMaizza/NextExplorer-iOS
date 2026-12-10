@@ -8,7 +8,7 @@ struct CredentialRulesTests {
 
     @Test("accepts a plain address")
     func acceptsPlainAddress() {
-        #expect(CredentialRules.isEmailShaped("jane@example.com"))
+        #expect(CredentialRules.isEmailShaped(TestUser.janeEmail))
         #expect(CredentialRules.isEmailShaped("a@b.co"))
         #expect(CredentialRules.isEmailShaped("first.last+tag@sub.example.co.uk"))
     }
@@ -37,7 +37,7 @@ struct CredentialRulesTests {
     func passwordMinimum() {
         #expect(CredentialRules.minimumPasswordLength == 6)
         #expect(!CredentialRules.isPasswordLongEnough(""))
-        #expect(!CredentialRules.isPasswordLongEnough("12345"))
+        #expect(!CredentialRules.isPasswordLongEnough(TestValue.shortCode))
         #expect(CredentialRules.isPasswordLongEnough(TestAccount.totpCode))
         #expect(CredentialRules.isPasswordLongEnough("a much longer passphrase"))
     }

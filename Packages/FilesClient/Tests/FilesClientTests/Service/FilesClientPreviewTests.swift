@@ -65,7 +65,7 @@ extension FilesClientLiveTests {
         @Test
         func thumbnailURLReturnsNilForAnEmptyThumbnailStringRatherThanAnError() async throws {
             try stub(statusCode: 200, body: FilesClientFixture.previewThumbnailEmpty.data())
-            let url = try await makeClient().thumbnailURL(serverURL, TestFile.notes)
+            let url = try await makeClient().thumbnailURL(serverURL, SampleName.notesText)
             #expect(url == nil)
         }
 
@@ -96,9 +96,9 @@ extension FilesClientLiveTests {
 
         @Test
         func previewFileWritesTheResponseBodyToALocalFileNamedAfterTheItem() async throws {
-            let body = Data("hello world".utf8)
+            let body = Data(TestValue.helloWorld.utf8)
             stub(statusCode: 200, body: body)
-            let item = uniquePreviewItem(name: TestFile.notes)
+            let item = uniquePreviewItem(name: SampleName.notesText)
 
             let fileURL = try await makeClient().previewFile(serverURL, item)
 
@@ -110,7 +110,7 @@ extension FilesClientLiveTests {
         @Test
         func previewFileNamesRawImagesWithAJPEGExtensionSinceTheServerAlwaysConvertsThem() async throws {
             stub(statusCode: 200, body: Data("jpeg bytes".utf8))
-            let item = uniquePreviewItem(name: "photo.nef", kind: "nef")
+            let item = uniquePreviewItem(name: "photo.nef", kind: TestKind.nef)
 
             let fileURL = try await makeClient().previewFile(serverURL, item)
 
@@ -122,7 +122,7 @@ extension FilesClientLiveTests {
         func previewFileSendsTheFullPathAsAQueryParameter() async throws {
             stub(statusCode: 200, body: Data())
             StubURLProtocol.capturedRequest = nil
-            let item = uniquePreviewItem(name: TestFile.notes, path: TestFolder.docs)
+            let item = uniquePreviewItem(name: SampleName.notesText, path: TestFolder.docs)
 
             let fileURL = try await makeClient().previewFile(serverURL, item)
 
@@ -134,27 +134,27 @@ extension FilesClientLiveTests {
 
         @Test
         func previewFileReusesTheCachedFileForAnUnchangedItemWithoutHittingTheNetworkAgain() async throws {
-            stub(statusCode: 200, body: Data("first".utf8))
-            let item = uniquePreviewItem(name: TestFile.notes)
+            stub(statusCode: 200, body: Data(TestValue.first.utf8))
+            let item = uniquePreviewItem(name: SampleName.notesText)
             let firstURL = try await makeClient().previewFile(serverURL, item)
 
             // A second stub with different content: if the cache weren't reused, the returned
             // file would contain "second" instead.
-            stub(statusCode: 200, body: Data("second".utf8))
+            stub(statusCode: 200, body: Data(TestValue.second.utf8))
             let secondURL = try await makeClient().previewFile(serverURL, item)
 
             #expect(firstURL == secondURL)
-            #expect(try Data(contentsOf: secondURL) == Data("first".utf8))
+            #expect(try Data(contentsOf: secondURL) == Data(TestValue.first.utf8))
             try? FileManager.default.removeItem(at: firstURL.deletingLastPathComponent())
         }
 
         @Test
         func previewFileRedownloadsWhenDateModifiedChangesEvenAtTheSamePath() async throws {
-            stub(statusCode: 200, body: Data("first".utf8))
-            let original = uniquePreviewItem(name: TestFile.notes)
+            stub(statusCode: 200, body: Data(TestValue.first.utf8))
+            let original = uniquePreviewItem(name: SampleName.notesText)
             let firstURL = try await makeClient().previewFile(serverURL, original)
 
-            stub(statusCode: 200, body: Data("second".utf8))
+            stub(statusCode: 200, body: Data(TestValue.second.utf8))
             let changed = FileItem(
                 name: original.name, path: original.path,
                 dateModified: original.dateModified.addingTimeInterval(60), size: original.size, kind: original.kind
@@ -162,7 +162,7 @@ extension FilesClientLiveTests {
             let secondURL = try await makeClient().previewFile(serverURL, changed)
 
             #expect(firstURL == secondURL) // same cache slot (same item path)...
-            #expect(try Data(contentsOf: secondURL) == Data("second".utf8)) // ...but redownloaded
+            #expect(try Data(contentsOf: secondURL) == Data(TestValue.second.utf8)) // ...but redownloaded
             try? FileManager.default.removeItem(at: firstURL.deletingLastPathComponent())
         }
 
@@ -177,7 +177,7 @@ extension FilesClientLiveTests {
 
         @Test
         func previewFileKeepsATraversingServerNameInsideThePreviewCache() async throws {
-            stub(statusCode: 200, body: Data("payload".utf8))
+            stub(statusCode: 200, body: Data(TestValue.payload.utf8))
             // A hostile directory listing returns a name that would climb out of the cache dir.
             let item = FileItem(
                 name: "../../../../\(TestID.name())-escape.txt",
@@ -197,7 +197,7 @@ extension FilesClientLiveTests {
 
         @Test
         func downloadRawFileKeepsATraversingServerNameInsideThePreviewCache() async throws {
-            stub(statusCode: 200, body: Data("payload".utf8))
+            stub(statusCode: 200, body: Data(TestValue.payload.utf8))
             let item = FileItem(
                 name: "../../../../\(TestID.name())-escape.bin",
                 path: "Docs/\(TestID.name())", dateModified: MockDate.date, size: 0, kind: "bin"
@@ -220,7 +220,7 @@ extension FilesClientLiveTests {
                 path: "Evict",
                 dateModified: MockDate.date,
                 size: 600_000_000,
-                kind: "mkv"
+                kind: TestKind.mkv
             )
             let slot = FilesService.previewCacheDirectory(for: item, namespace: FilesService.rawDownloadCacheNamespace)
             try FileManager.default.createDirectory(at: slot, withIntermediateDirectories: true)

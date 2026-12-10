@@ -43,17 +43,17 @@ struct SearchResultRow: View {
 #Preview("Matches") {
     List {
         SearchResultRow(result: SearchResultItem(
-            name: "budget.xlsx",
-            path: "Documents",
+            name: SampleName.budgetXLSX,
+            path: SampleName.documents,
             kind: "file",
             isNameMatch: true
         ))
         SearchResultRow(result: SearchResultItem(
-            name: "notes.md", path: "Documents", kind: "file",
+            name: SampleName.notesMarkdown, path: SampleName.documents, kind: "file",
             matchLine: "    budget for the trip", matchLineNumber: 12, isContentMatch: true
         ))
         SearchResultRow(result: SearchResultItem(
-            name: "budget-plan.md", path: "Documents", kind: "file",
+            name: "budget-plan.md", path: SampleName.documents, kind: "file",
             matchLine: "budget", matchLineNumber: 1, isNameMatch: true, isContentMatch: true
         ))
         SearchResultRow(
@@ -65,16 +65,26 @@ struct SearchResultRow: View {
 
 #Preview("Instant match") {
     List {
-        SearchResultRow(result: SearchResultItem(name: "budget.xlsx", path: "Documents", kind: "file"))
+        SearchResultRow(result: SearchResultItem(
+            name: SampleName.budgetXLSX,
+            path: SampleName.documents,
+            kind: "file"
+        ))
     }
 }
 
 #Preview("In the folder on screen") {
     List {
         SearchResultRow(
-            result: SearchResultItem(name: "budget.xlsx", path: "Documents", kind: "file"),
-            knownItem: FileItem(name: "budget.xlsx", path: "Documents", dateModified: .now, size: 48_000, kind: "xlsx"),
-            currentFolder: "Documents"
+            result: SearchResultItem(name: SampleName.budgetXLSX, path: SampleName.documents, kind: "file"),
+            knownItem: FileItem(
+                name: SampleName.budgetXLSX,
+                path: SampleName.documents,
+                dateModified: .now,
+                size: 48_000,
+                kind: "xlsx"
+            ),
+            currentFolder: SampleName.documents
         )
     }
 }

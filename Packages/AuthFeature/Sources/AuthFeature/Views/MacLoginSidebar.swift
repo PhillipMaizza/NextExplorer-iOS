@@ -7,6 +7,7 @@ import SwiftUI
 private enum Constants {
     static let stepRowHeight: CGFloat = .size40
     static let linkIconSize: CGFloat = .size18
+    static let iconLinkSize: CGFloat = .size44
     static let topPadding: CGFloat = .space48
     #if os(macOS)
         static let width: CGFloat = 360
@@ -23,8 +24,55 @@ private enum Constants {
     #endif
 }
 
+enum LoginFooterStyle {
+    case rows
+    case icons
+
+    var horizontalPadding: CGFloat {
+        switch self {
+        case .rows: .space12
+        case .icons: .zero
+        }
+    }
+
+    var minWidth: CGFloat? {
+        switch self {
+        case .rows: nil
+        case .icons: Constants.iconLinkSize
+        }
+    }
+
+    var maxWidth: CGFloat? {
+        switch self {
+        case .rows: .infinity
+        case .icons: nil
+        }
+    }
+
+    var minHeight: CGFloat {
+        switch self {
+        case .rows: Constants.stepRowHeight
+        case .icons: Constants.iconLinkSize
+        }
+    }
+
+    var alignment: Alignment {
+        switch self {
+        case .rows: .leading
+        case .icons: .center
+        }
+    }
+
+    func tooltip(_ title: String) -> String {
+        switch self {
+        case .rows: ""
+        case .icons: title
+        }
+    }
+}
+
 extension EnvironmentValues {
-    @Entry var loginFooterAxis: Axis = .vertical
+    @Entry var loginFooterStyle = LoginFooterStyle.rows
 }
 
 struct MacLoginSidebar: View {
@@ -52,7 +100,7 @@ struct MacLoginSidebarFrame<Rows: View, Footer: View>: View {
             Text(AppIdentity.name)
                 .accessibilityAddTraits(.isHeader)
                 .type(Constants.titleType)
-                .foregroundStyle(Color.macChromeText)
+                .foregroundStyle(Color.regularChromeText)
                 .padding(.top, .space24)
             VStack(alignment: .leading, spacing: .space4) {
                 rows()
@@ -71,49 +119,31 @@ struct MacLoginSidebarFrame<Rows: View, Footer: View>: View {
 
 struct MacLoginFooterLinks: View {
     let store: StoreOf<LoginFormFeature>
-    @Environment(\.loginFooterAxis) private var axis
-    @State private var isServerInfoPresented = false
+    @Environment(\.loginFooterStyle) private var style
 
     var body: some View {
         links
-            .dsSheet(isPresented: $isServerInfoPresented) {
-                ServerInfoSheet(onClose: { isServerInfoPresented = false })
-            }
     }
 
     @ViewBuilder
     private var links: some View {
-        switch axis {
-        case .vertical:
+        switch style {
+        case .rows:
             VStack(alignment: .leading, spacing: .space2) { rows }
-        case .horizontal:
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: .space4) { rows }
-                VStack(spacing: .space2) { rows }
-            }
-            .frame(maxWidth: .infinity)
+        case .icons:
+            VStack(spacing: .space4) { rows }
         }
     }
 
     @ViewBuilder
     private var rows: some View {
-        MacLoginFooterLink(title: L10n.Login.serverInfoTitle, icon: IconKit.macSidebarHelp) {
-            isServerInfoPresented = true
+        MacLoginFooterLink(title: L10n.Login.serverInfoTitle, icon: IconKit.regularSidebarHelp) {
+            store.send(.presentedChanged(.serverInfo))
         }
         .accessibilityHint(L10n.Login.serverInfoAccessibility)
-        MacLoginFooterLink(title: certificateTitle, icon: IconKit.lock) {
-            store.send(.changeClientCertificateTapped)
+        if store.isSignInLogOffered {
+            LoginDiagnosticsButton(diagnostics: store.diagnostics)
         }
-        .disabled(!canManageCertificate)
-        LoginDiagnosticsButton(diagnostics: store.diagnostics)
-    }
-
-    private var certificateTitle: String {
-        store.certificateInUse == nil ? L10n.Login.addClientCertificate : L10n.Login.manageClientCertificate
-    }
-
-    private var canManageCertificate: Bool {
-        LoginFormFeature.normalizedURL(scheme: store.scheme, host: store.host) != nil
     }
 }
 
@@ -121,7 +151,7 @@ struct MacLoginFooterLink: View {
     let title: String
     let icon: Image
     let action: () -> Void
-    @Environment(\.loginFooterAxis) private var axis
+    @Environment(\.loginFooterStyle) private var style
     #if os(iOS)
         @Environment(\.isEnabled) private var isEnabled
     #endif
@@ -129,40 +159,48 @@ struct MacLoginFooterLink: View {
 
     var body: some View {
         Button(action: action) {
-            Label {
-                Text(title).type(.body2(.regular))
-            } icon: {
-                icon
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: Constants.linkIconSize, height: Constants.linkIconSize)
-            }
-            .foregroundStyle(foreground)
-            .padding(.horizontal, .space12)
-            .frame(
-                maxWidth: axis == .vertical ? .infinity : nil,
-                minHeight: Constants.stepRowHeight,
-                alignment: .leading
-            )
-            .background(
-                RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                    .fill(isHovered ? Color.macChromeHover : .clear)
-            )
-            .contentShape(Rectangle())
+            label
+                .foregroundStyle(foreground)
+                .padding(.horizontal, style.horizontalPadding)
+                .frame(
+                    minWidth: style.minWidth,
+                    maxWidth: style.maxWidth,
+                    minHeight: style.minHeight,
+                    alignment: style.alignment
+                )
+                .background(
+                    RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
+                        .fill(isHovered ? Color.regularChromeHover : .clear)
+                )
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .help(style.tooltip(title))
         .onHover { isHovered = $0 }
         .animation(DSMotion.quickFade, value: isHovered)
     }
 
+    @ViewBuilder
+    private var label: some View {
+        let label = Label {
+            Text(title).type(.body2(.regular))
+        } icon: {
+            icon
+                .resizable()
+                .scaledToFit()
+                .frame(width: Constants.linkIconSize, height: Constants.linkIconSize)
+        }
+        switch style {
+        case .rows: label
+        case .icons: label.labelStyle(.iconOnly)
+        }
+    }
+
     private var foreground: Color {
         #if os(macOS)
-            .macChromeText
+            .regularChromeText
         #else
-            switch axis {
-            case .horizontal: isEnabled ? .secondaryText : .tertiaryText
-            case .vertical: isEnabled ? .macChromeText : .macChromeSecondary
-            }
+            isEnabled ? .regularChromeText : .regularChromeSecondary
         #endif
     }
 }
@@ -170,35 +208,35 @@ struct MacLoginFooterLink: View {
 #Preview("Server step") {
     MacLoginSidebar(store: Store(initialState: LoginFormFeature.State()) { LoginFormFeature() })
         .frame(height: 640)
-        .macChromeBackground()
+        .regularChromeBackground()
 }
 
 #Preview("Footer links") {
-    MacLoginFooterLinks(store: Store(initialState: LoginFormFeature.State(host: "nextexplorer.example.com")) {
+    MacLoginFooterLinks(store: Store(initialState: LoginFormFeature.State(host: SampleServer.host)) {
         LoginFormFeature()
     })
     .padding(.space24)
     .frame(width: 360)
-    .macCard()
+    .regularCard()
 }
 
-#Preview("Footer links, row") {
+#Preview("Footer links, icons") {
     MacLoginFooterLinks(store: Store(initialState: LoginFormFeature.State()) { LoginFormFeature() })
-        .environment(\.loginFooterAxis, .horizontal)
+        .environment(\.loginFooterStyle, .icons)
         .padding(.space24)
-        .macCard()
+        .regularCard()
 }
 
 #Preview("Code step, dark") {
     MacLoginSidebar(
         store: Store(initialState: LoginFormFeature.State(
             currentPage: .secondFactor,
-            host: "nextexplorer.example.com"
+            host: SampleServer.host
         )) {
             LoginFormFeature()
         }
     )
     .frame(height: 640)
-    .macChromeBackground()
+    .regularChromeBackground()
     .environment(\.colorScheme, .dark)
 }

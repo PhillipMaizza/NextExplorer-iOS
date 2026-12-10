@@ -13,8 +13,7 @@ struct OfflineTabRenameAndDeleteTests {
     private enum Constants {
         static let oldName = "old.pdf"
         static let newName = "new.pdf"
-        static let folderPath = "/tmp/Downloads/"
-        static let scope = TestAccountID.alice
+        static let folderPath = TestPath.tmpDownloads
     }
 
     private func download(_ name: String) -> LocalDownload {
@@ -51,7 +50,7 @@ struct OfflineTabRenameAndDeleteTests {
         let renames = LockIsolated<[String]>([])
         let listedScopes = LockIsolated<[String]>([])
         let initial = state(downloads: [item], renameItem: item)
-        initial.$downloadScope.withLock { $0 = Constants.scope }
+        initial.$downloadScope.withLock { $0 = TestAccountID.alice }
         let store = TestStore(initialState: initial) {
             OfflineTabFeature()
         } withDependencies: {
@@ -72,7 +71,7 @@ struct OfflineTabRenameAndDeleteTests {
         }
 
         #expect(renames.value == ["\(Constants.oldName)>\(Constants.newName)"])
-        #expect(listedScopes.value == [Constants.scope])
+        #expect(listedScopes.value == [TestAccountID.alice])
     }
 
     @Test(arguments: ["", "   \n", Constants.oldName, "  \(Constants.oldName) "])
@@ -165,7 +164,7 @@ struct OfflineTabRenameAndDeleteTests {
     }
 
     @Test
-    func confirmedBulkDeleteRemovesOnlyTheFilesThatWereActuallyDeleted() async {
+    func confirmedBulkDeleteRemovesOnlyTheFilesThatWereActuallyDeletedAndKeepsTheOthersSelected() async {
         let first = download(Constants.oldName)
         let stuck = download("locked.pdf")
         let last = download(Constants.newName)
@@ -188,8 +187,7 @@ struct OfflineTabRenameAndDeleteTests {
         await store.send(.bulkDeleteConfirmed) { $0.bulkDeletePhase = .idle }
         await store.receive(\.bulkDeleteResponse) {
             $0.downloads = [stuck]
-            $0.isSelecting = false
-            $0.selectedDownloadIDs = []
+            $0.selectedDownloadIDs = [stuck.id]
         }
 
         #expect(deleted.value == [first.url, stuck.url, last.url])

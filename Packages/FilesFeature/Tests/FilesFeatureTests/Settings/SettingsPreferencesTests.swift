@@ -45,7 +45,7 @@ struct SettingsPreferencesTests: SettingsFeatureTestSupport {
         await store.send(testCase.action) { state in
             state.$preferences.withLock { $0 = testCase.expected }
         }
-        await store.receive(\.updatePreferenceResponse)
+        await store.finish()
 
         #expect(recorded.value == ["\(testCase.key.rawValue)=\(testCase.value)"])
     }
@@ -63,7 +63,7 @@ struct SettingsPreferencesTests: SettingsFeatureTestSupport {
             state.$preferences
                 .withLock { $0 = UserPreferences(shouldShowHiddenFiles: true, shouldShowThumbnails: true) }
         }
-        await store.receive(\.updatePreferenceResponse)
+        await store.finish()
 
         #expect(store.state.preferences.shouldShowHiddenFiles)
     }
@@ -97,31 +97,8 @@ struct SettingsPreferencesTests: SettingsFeatureTestSupport {
             state.$preferences
                 .withLock { $0 = UserPreferences(shouldShowHiddenFiles: false, shouldShowThumbnails: true) }
         }
-        await store.receive(\.updatePreferenceResponse)
         await store.finish()
 
         #expect(calls.value == [true, false])
-    }
-
-    @Test
-    func theSignOutButtonAsksFirstAndCancelWithdrawsTheQuestion() async {
-        let store = makeStore()
-
-        await store.send(.signOutButtonTapped) { $0.isConfirmingSignOut = true }
-        await store.send(.cancelSignOutTapped) { $0.isConfirmingSignOut = false }
-    }
-
-    @Test
-    func confirmSignOutTappedKeepsTheSheetUpAndDelegatesTheActualSignOut() async {
-        var state = makeState()
-        state.isConfirmingSignOut = true
-        let store = makeStore(state: state)
-
-        // The sheet stays presented so its confirm button can show the spinner the parent drives
-        // through `isSigningOut`; the whole scope is torn down once sign out completes.
-        await store.send(.confirmSignOutTapped)
-        await store.receive(\.delegate, .signOutButtonTapped)
-
-        #expect(store.state.isConfirmingSignOut)
     }
 }

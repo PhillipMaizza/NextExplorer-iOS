@@ -15,7 +15,7 @@ struct AccessRulesFeatureTests {
     private let serverURL = SettingsTestSupport.serverURL
     private let adminOnly = FilesClientError.serverMessage(
         statusCode: 403,
-        message: "Admin access required for system settings."
+        message: TestFailure.adminRequiredForSystemSettings
     )
 
     private func rule(_ id: String, _ path: String, _ permission: AccessRule.Permission = .readOnly) -> AccessRule {
@@ -70,14 +70,14 @@ struct AccessRulesFeatureTests {
 
         await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.settingsResponse.failure) {
-            $0.phase = .failed("Admin access required for system settings.")
+            $0.phase = .failed(TestFailure.adminRequiredForSystemSettings)
         }
     }
 
     @Test
     func aServerAnswerWithDuplicateIdsKeepsTheFirstOfEach() async {
         let first = rule("1", TestFolder.docs)
-        let duplicate = rule("1", "Other", .hidden)
+        let duplicate = rule("1", TestFolder.capitalOther, .hidden)
         let store = makeStore(
             AccessRulesFeature.State(serverURL: serverURL),
             fetch: { SystemSettings(thumbnails: ThumbnailSettings(), accessRules: [first, duplicate]) }
@@ -102,9 +102,8 @@ struct AccessRulesFeatureTests {
             fetch: { SystemSettings(thumbnails: ThumbnailSettings(), accessRules: [refreshed]) }
         )
 
-        await store.send(.onAppear) { $0.phase = .loading }
+        await store.send(.onAppear)
         await store.receive(\.settingsResponse.success) {
-            $0.phase = .loaded
             $0.loaded = [refreshed]
         }
         #expect(store.state.drafts == [edited])
@@ -119,7 +118,7 @@ struct AccessRulesFeatureTests {
             $0.drafts = [AccessRule(id: id, path: "", isRecursive: true, permission: .readOnly)]
         }
         #expect(store.state.isDirty)
-        await store.send(.pathChanged(id: id, "Reports")) { $0.drafts[id: id]?.path = "Reports" }
+        await store.send(.pathChanged(id: id, TestFolder.reports)) { $0.drafts[id: id]?.path = TestFolder.reports }
         await store.send(.recursiveToggled(id: id, false)) { $0.drafts[id: id]?.isRecursive = false }
         await store.send(.permissionChanged(id: id, .hidden)) { $0.drafts[id: id]?.permission = .hidden }
         await store.send(.removeRule(id: id)) { $0.drafts = [] }
@@ -132,8 +131,8 @@ struct AccessRulesFeatureTests {
         state.errorMessage = TestValue.outdated
         let store = makeStore(state)
 
-        await store.send(.pathChanged(id: "1", "Docs2")) {
-            $0.drafts[id: "1"]?.path = "Docs2"
+        await store.send(.pathChanged(id: "1", TestFolder.docs2)) {
+            $0.drafts[id: "1"]?.path = TestFolder.docs2
             $0.errorMessage = nil
         }
     }
@@ -141,7 +140,7 @@ struct AccessRulesFeatureTests {
     @Test
     func saveDropsBlankRowsAndSendsTheRestAsWrittenLikeTheServerKeepsThem() async {
         let sent = LockIsolated<[[AccessRule]]>([])
-        let echoed = [rule("srv-a", "Reports")]
+        let echoed = [rule("srv-a", TestFolder.reports)]
         let store = makeStore(
             loadedState(drafts: [
                 AccessRule(id: "a", path: "  Reports  ", isRecursive: true, permission: .readOnly),
@@ -153,9 +152,9 @@ struct AccessRulesFeatureTests {
             }
         )
 
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.success) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.loaded = echoed
             $0.drafts = IdentifiedArray(uniqueElements: echoed)
         }
@@ -163,7 +162,7 @@ struct AccessRulesFeatureTests {
         #expect(sent.value == [[AccessRule(id: "a", path: "  Reports  ", isRecursive: true, permission: .readOnly)]])
     }
 
-    @Test(arguments: ["/", "..", "../x", "a/../.."])
+    @Test(arguments: ["/", "..", TestPath.parentEscape, "a/../.."])
     func aPathTheServerRefusesTurnsSaveOffAndSaysWhy(path: String) {
         let state = loadedState(drafts: [rule("a", path)])
         #expect(!state.isSaveEnabled)
@@ -173,14 +172,14 @@ struct AccessRulesFeatureTests {
     @Test
     func aSaveFailureSurfacesTheMessageAndKeepsTheDrafts() async {
         let failure = adminOnly
-        let store = makeStore(loadedState(drafts: [rule("a", "Reports")]), update: { _ in throw failure })
+        let store = makeStore(loadedState(drafts: [rule("a", TestFolder.reports)]), update: { _ in throw failure })
 
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.failure) {
-            $0.isSaving = false
-            $0.errorMessage = "Admin access required for system settings."
+            $0.phase = .loaded
+            $0.errorMessage = TestFailure.adminRequiredForSystemSettings
         }
-        #expect(store.state.drafts == [rule("a", "Reports")])
+        #expect(store.state.drafts == [rule("a", TestFolder.reports)])
     }
 
     @Test
@@ -201,8 +200,18 @@ struct AccessRulesFeatureTests {
 
         await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.settingsResponse.success) {
-            $0.phase = .loaded
-            $0.isUnavailable = true
+            $0.phase = .unavailable
         }
+    }
+
+    @Test
+    func aSaveInFlightIgnoresAReloadAndALateLoadAnswer() async {
+        var saving = loadedState()
+        saving.phase = .saving
+        let store = makeStore(saving)
+
+        await store.send(.onAppear)
+        await store.send(.settingsResponse(.success(SystemSettings(accessRules: [rule("a", "/x")]))))
+        await store.send(.settingsResponse(.failure(.offline)))
     }
 }

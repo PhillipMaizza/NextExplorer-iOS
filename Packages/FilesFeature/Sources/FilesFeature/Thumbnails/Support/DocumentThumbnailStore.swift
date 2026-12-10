@@ -11,9 +11,9 @@ import ShareUploads
 private enum Constants {
     /// Don't fetch or rasterize page one of PDFs past this size: a huge scanned document
     /// isn't worth the bandwidth or the render cost for a list thumbnail.
-    static let maxPDFBytes: Int64 = 40 * 1_024 * 1_024
+    static let maxPDFBytes: Int64 = .init(40 * ByteSize.mebibyte)
     /// Other documents are downloaded whole for Quick Look to draw, so they get a tighter cap.
-    static let maxQuickLookBytes: Int64 = 10 * 1_024 * 1_024
+    static let maxQuickLookBytes: Int64 = .init(10 * ByteSize.mebibyte)
     /// Kinds Quick Look draws beside the Office documents the app opens.
     static let quickLookKinds: Set<String> = ["pages", "numbers", "epub", "usdz", "ttf", "otf"]
     /// Longest side of the render, in pixels. Sized for the biggest grid cell at ~3x, no
@@ -104,19 +104,77 @@ final class DocumentThumbnailStore {
         return entry
     }
 
+    struct Services {
+        let serverURL: URL
+        let filesClient: FilesClient
+        let cache: DocumentThumbnailCache
+        let localThumbnails: LocalThumbnailStore
+        let offlineFiles: OfflineFileStore
+    }
+
+    struct Conditions {
+        let now: Date
+        var isMetered = false
+        var scope = CacheAccountScope.current
+    }
+
+    struct LoadContext: Sendable {
+        let key: String
+        let item: FileItem
+        let services: Services
+        let conditions: Conditions
+        let wipeStamp: Int
+
+        var isStale: Bool {
+            CacheAccountScope.current != conditions.scope
+                || CacheAccountScope.wipeStamp(conditions.scope) != wipeStamp
+        }
+
+        func draw(_ fileURL: URL?) async -> PlatformImage? {
+            await CacheAccountScope.withPinned(conditions.scope) {
+                await services.cache.firstPageImage(key, Constants.renderPixel, fileURL)
+            }
+        }
+
+        func outcome() async -> State? {
+            let seeded = await SeededThumbnail.image(
+                from: services.localThumbnails,
+                file: .init(path: item.id, size: item.size, modified: item.dateModified),
+                maxPixel: Constants.renderPixel, priority: Constants.fetchPriority, now: conditions.now
+            )
+            if let seeded {
+                return .ready(seeded)
+            }
+            return conditions.isMetered ? await keptOutcome() : await downloadedOutcome()
+        }
+
+        private func keptOutcome() async -> State? {
+            let offlineFiles = services.offlineFiles
+            let item = item
+            let kept = await Task.detached(priority: Constants.fetchPriority) { offlineFiles.localURL(item) }.value
+            guard !isStale else { return nil }
+            if let image = await draw(kept) {
+                return .ready(image)
+            }
+            return kept != nil ? .unavailable : nil
+        }
+
+        private func downloadedOutcome() async -> State? {
+            guard !isStale else { return nil }
+            let filesClient = services.filesClient
+            let fetch = item.isPDF ? filesClient.previewFileLowPriority : filesClient.downloadRawFileLowPriority
+            guard let fileURL = try? await fetch(services.serverURL, item), !isStale else { return nil }
+            return await draw(fileURL).map(State.ready) ?? .unavailable
+        }
+    }
+
     @discardableResult
     func load(
         entry: Entry,
         key: String,
         item: FileItem,
-        serverURL: URL,
-        filesClient: FilesClient,
-        cache: DocumentThumbnailCache,
-        localThumbnails: LocalThumbnailStore,
-        offlineFiles: OfflineFileStore,
-        now: Date,
-        isMetered: Bool = false,
-        scope: String = CacheAccountScope.current
+        services: Services,
+        conditions: Conditions
     ) -> Task<Void, Never>? {
         switch entry.state {
         case .ready, .unavailable: return nil
@@ -130,69 +188,21 @@ final class DocumentThumbnailStore {
         }
         // Read as the load starts: after a wipe or an account switch it neither fetches with the next
         // account's session nor draws into the cache.
-        let wipeStamp = CacheAccountScope.wipeStamp(scope)
+        let context = LoadContext(
+            key: key,
+            item: item,
+            services: services,
+            conditions: conditions,
+            wipeStamp: CacheAccountScope.wipeStamp(conditions.scope)
+        )
         let task = Task(priority: Constants.fetchPriority) { [weak self] in
-            // A cancelled load was already dropped by `removeAll`, and a newer one may hold its key.
             defer {
                 if !Task.isCancelled {
                     self?.tasks[key] = nil
                 }
             }
-            // An entry dropped past the cap and taken again by its cell gets the result, not the dropped box.
-            @MainActor func publish(_ state: State) {
-                (self?.entries[key] ?? entry).state = state
-            }
-            func isStale() -> Bool {
-                CacheAccountScope.current != scope || CacheAccountScope.wipeStamp(scope) != wipeStamp
-            }
-            func draw(_ fileURL: URL?) async -> PlatformImage? {
-                await CacheAccountScope.withPinned(scope) {
-                    await cache.firstPageImage(key, Constants.renderPixel, fileURL)
-                }
-            }
-            // A PDF just shared into the app has its first page seeded from the local copy: the
-            // same render, without downloading the file.
-            let seeded = await SeededThumbnail.image(
-                from: localThumbnails, path: item.id, size: item.size, modified: item.dateModified,
-                maxPixel: Constants.renderPixel, priority: Constants.fetchPriority, now: now
-            )
-            if let seeded {
-                publish(.ready(seeded))
-                return
-            }
-            // On mobile data nothing is downloaded just to draw a thumbnail: a kept copy is drawn
-            // from disk, anything else shows only a page drawn before.
-            if isMetered {
-                let kept = await Task.detached(priority: Constants.fetchPriority) { offlineFiles.localURL(item) }.value
-                guard !isStale() else {
-                    return
-                }
-                if let image = await draw(kept) {
-                    publish(.ready(image))
-                } else if kept != nil {
-                    publish(.unavailable)
-                }
-                return
-            }
-            guard !isStale() else {
-                return
-            }
-            // The server previews only media and PDFs; any other document comes down raw.
-            let fetch = item.isPDF ? filesClient.previewFileLowPriority : filesClient.downloadRawFileLowPriority
-            guard let fileURL = try? await fetch(serverURL, item) else {
-                // Cancelled or a transient network failure: leave the entry in `loading` so
-                // the next appearance of a cell with this key tries again.
-                return
-            }
-            guard !isStale() else {
-                return
-            }
-            if let image = await draw(fileURL) {
-                publish(.ready(image))
-            } else {
-                // Downloaded, but nothing could draw it: it won't get better on a retry.
-                publish(.unavailable)
-            }
+            guard let state = await context.outcome() else { return }
+            (self?.entries[key] ?? entry).state = state
         }
         tasks[key] = task
         return task

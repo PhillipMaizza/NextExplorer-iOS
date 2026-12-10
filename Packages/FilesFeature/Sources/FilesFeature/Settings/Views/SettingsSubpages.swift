@@ -193,7 +193,6 @@ struct SettingsMenuSection<Footer: View>: View {
     }
 }
 
-/// One section page: the grouped list, the gradient, and the page title.
 struct SettingsSubpage<Content: View>: View {
     let title: String
     @ViewBuilder let content: Content
@@ -203,6 +202,7 @@ struct SettingsSubpage<Content: View>: View {
             content
         }
         .scrollContentBackground(.hidden)
+        .settingsSectionSpacing()
         .backgroundGradient()
         .environment(\.isSettingsSubpage, true)
         .navigationTitle(title)
@@ -241,16 +241,36 @@ struct SettingsSubpage<Content: View>: View {
 private extension StoreOf<SettingsFeature> {
     static func settingsMenuPreview(isAdmin: Bool) -> StoreOf<SettingsFeature> {
         Store(initialState: SettingsFeature.State(
-            serverURL: URL(string: "https://example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.exampleURL,
             user: User(
                 id: "1",
                 username: "demo",
                 email: "demo@example.com",
                 displayName: "Demo",
-                roles: isAdmin ? ["admin"] : []
+                roles: isAdmin ? [UserRole.admin] : []
             )
         )) {
             SettingsFeature()
         }
     }
 }
+
+extension View {
+    func settingsSectionSpacing() -> some View {
+        #if os(iOS)
+            modifier(SettingsSectionSpacing())
+        #else
+            self
+        #endif
+    }
+}
+
+#if os(iOS)
+    private struct SettingsSectionSpacing: ViewModifier {
+        @Environment(\.isRegularLayout) private var isRegularLayout
+
+        func body(content: Content) -> some View {
+            content.listSectionSpacing(isRegularLayout ? .custom(.space40) : .default)
+        }
+    }
+#endif

@@ -2,6 +2,7 @@
 common.cancel	Anuluj
 common.save	Zapisz
 common.edit	Edytuj
+common.create	Utwórz
 common.retry	Spróbuj ponownie
 common.delete	Usuń
 common.remove	Usuń
@@ -69,14 +70,14 @@ browse.actionRefreshSize	Odśwież rozmiar
 browse.actionExtract	Wypakuj
 browse.actionExtractHere	Wypakuj tutaj
 browse.actionVersions	Wersje
-browse.actionShowAllVersions	Pokaż wszystkie wersje…
+browse.actionShowAllVersions	Pokaż wszystkie wersje
 browse.downloadAsTitle	Pobierz elementy (%lld) jako
 browse.downloadOneArchive	Jedno archiwum
 browse.downloadSeparateFiles	Osobne pliki
 browse.downloadSeparateFilesHint	Każdy folder trafia jako osobny ZIP.
 browse.downloadSaveTo	Zapisz w
 browse.downloadToFilesApp	Pliki
-browse.downloadToShareSheet	Udostępnij…
+browse.downloadToShareSheet	Udostępnij
 browse.actionCompress	Skompresuj
 browse.actionDownload	Pobierz
 browse.actionAddToFavorites	Dodaj do ulubionych
@@ -112,8 +113,8 @@ browse.destinationPickerMoveTitle	Przenieś do
 browse.destinationPickerConfirmMove	Przenieś tutaj
 browse.destinationPickerCopyTitle	Kopiuj do
 browse.destinationPickerConfirmCopy	Kopiuj tutaj
-browse.actionMoveTo	Przenieś do…
-browse.actionCopyTo	Kopiuj do…
+browse.actionMoveTo	Przenieś do
+browse.actionCopyTo	Kopiuj do
 browse.destinationPickerNoFolders	Brak folderów tutaj
 browse.destinationPickerLoadFailed	Nie można wczytać folderów.
 browse.destinationPickerRecent	Ostatnie
@@ -468,6 +469,8 @@ settings.clearCacheMessage	Spowoduje to wyczyszczenie podglądów, miniatur i za
 settings.signOutAlertTitle	Wylogować się?
 settings.signOutMessage	Aby uzyskać dostęp do plików, musisz zalogować się ponownie.
 settings.signOutButton	Wyloguj się
+settings.switchAccountButton	Przełącz
+settings.signOutOfAccount	Wyloguj %@
 settings.signingOut	Wylogowywanie…
 settings.dateFormatNavigationTitle	Format daty
 settings.dateFormatShowTime	Pokaż godzinę
@@ -696,7 +699,6 @@ browse.searchTooShort	Wpisz co najmniej %lld znaki, aby przeszukać podfoldery.
 browse.searchStoppedEarly	Wyszukiwanie zatrzymało się na limicie czasu. Oto wyniki znalezione do tej pory.
 browse.searchFirstOnly	Pierwsze wyniki: %lld. Zawęź wyszukiwanie, aby zobaczyć więcej.
 browse.searchShowMore	Pokaż więcej
-browse.searchMatchColumn	Dopasowanie
 browse.searchMatchedByName	Nazwa
 browse.searchMatchedByContent	Zawartość
 browse.searchMatchedByBoth	Nazwa i zawartość
@@ -781,7 +783,7 @@ offline.preferOfflineToggle	Odtwarzaj pobrane kopie
 offline.preferOfflineSubtitle	Używaj pobranego wideo zamiast strumieniowania, gdy jest dostępne.
 offline.tunnelSpeedNote	Łączenie się z serwerem przez zdalny tunel może spowalniać pobieranie. W przypadku dużych plików połącz się z tą samą siecią i użyj lokalnego adresu serwera.
 menu.about	O programie NextExplorer
-menu.rateApp	Oceń NextExplorer…
+menu.rateApp	Oceń NextExplorer
 menu.support	Pomoc NextExplorer
 menu.redo	Ponów
 menu.undo	Cofnij
@@ -799,7 +801,7 @@ browse.clipboardCutOne	%@ gotowe do przeniesienia
 browse.clipboardCutMany	%lld elementów gotowych do przeniesienia
 menu.enclosingFolder	Folder nadrzędny
 common.more	Więcej
-openWith.print	Drukuj…
+openWith.print	Drukuj
 select.slideTipTitle	Przesuń, aby zaznaczyć
 select.slideTipMessage	Przesuń palcem w bok po elementach, aby zaznaczyć kilka naraz.
 settings.rowAppearance	Wygląd
@@ -826,12 +828,11 @@ downloadQueue.timeLeft	pozostało %@
 browse.sectionPersonal	Osobiste
 browse.downloadSavedTo	Zapisano w %@
 browse.downloadSavedAllTo	Zapisano %1$lld elementów w %2$@
-macSettings.labelFormat	%@:
-macSettings.addAccount	Dodaj konto…
+macSettings.addAccount	Dodaj konto
 macSettings.accountSettings	Ustawienia konta
 macSettings.switchAccountHeader	Przełącz konto
-macSettings.changePassword	Zmień hasło…
-macSettings.signOut	Wyloguj…
+macSettings.changePassword	Zmień hasło
+macSettings.signOut	Wyloguj
 macSettings.switchAccount	Przełącz na to konto
 macSettings.username	Nazwa użytkownika
 macSettings.email	E-mail
@@ -842,7 +843,7 @@ macSettings.status	Stan
 macSettings.statusSignedIn	Zalogowano
 macSettings.cache	Pamięć podręczna
 macSettings.cachedFiles	Pliki w pamięci podręcznej
-macSettings.support	Pomoc i wsparcie…
+macSettings.support	Pomoc i wsparcie
 macSettings.permission	Uprawnienie
 macSettings.icon	Ikona
 menu.go	Idź
@@ -859,13 +860,12 @@ fileInfo.rowSoftware	Oprogramowanie
 fileInfo.sectionVersions	Wersje
 fileInfo.versionsNone	Brak wcześniejszych wersji
 fileInfo.versionsLoadFailed	Nie można wczytać wersji. Sprawdź połączenie i spróbuj ponownie.
-fileInfo.versionRestore	Przywróć…
+fileInfo.versionRestore	Przywróć
 fileInfo.restoreTitle	Przywrócić tę wersję?
 fileInfo.restoreMessage	Plik wróci do stanu z %@. Jego obecna zawartość zostanie zachowana jako wersja.
 fileInfo.restoreConfirm	Przywróć
 fileInfo.sectionSharing	Udostępnianie
 fileInfo.notShared	Brak linków udostępniania
-fileInfo.createLink	Utwórz link
 fileInfo.newLink	Nowy link
 fileInfo.versionCurrent	Bieżąca
 fileInfo.quickFavorite	Ulubione
@@ -873,10 +873,11 @@ fileInfo.versionActions	Działania wersji
 fileInfo.versionViewText	Pokaż tekst
 fileInfo.versionTextTruncated	Wyświetlono tylko początek tej wersji.
 fileInfo.versionReplaced	Zastąpiono %@.
-fileInfo.versionDownload	Pobierz…
+fileInfo.versionRestored	Przywrócono wcześniejszą wersję pliku %@.
+fileInfo.versionDownload	Pobierz
 fileInfo.versionSaveCopy	Zapisz jako kopię
-fileInfo.versionRename	Zmień nazwę…
-fileInfo.versionReplace	Zastąp inny plik…
+fileInfo.versionRename	Zmień nazwę
+fileInfo.versionReplace	Zastąp inny plik
 fileInfo.replaceTitle	Zastąpić ten plik?
 fileInfo.replaceMessage	Plik %1$@ zostanie zastąpiony wersją z %2$@. Obecna zawartość zostanie zachowana jako wersja.
 fileInfo.renameTitle	Zmień nazwę wersji
@@ -884,14 +885,14 @@ fileInfo.renamePlaceholder	Nazwa wersji
 fileInfo.versionPin	Zachowaj tę wersję
 fileInfo.versionUnpin	Przestań zachowywać tę wersję
 fileInfo.versionKept	Zachowana
-fileInfo.versionDelete	Usuń…
+fileInfo.versionDelete	Usuń
 fileInfo.deleteTitle	Usunąć tę wersję?
-fileInfo.deleteAll	Usuń wszystkie wersje…
+fileInfo.deleteAll	Usuń wszystkie wersje
 fileInfo.deleteAllTitle	Usunąć wszystkie wersje?
 fileInfo.deleteMessage	Usunięte wersje znikają na zawsze. Sam plik pozostaje bez zmian.
-macSettings.choose	Wybierz…
+macSettings.choose	Wybierz
 menu.forward	Dalej
-menu.goToFolder	Idź do folderu…
+menu.goToFolder	Idź do folderu
 menu.goToFolderTitle	Idź do folderu:
 menu.copyPath	Kopiuj ścieżkę
 menu.recentFolders	Ostatnie foldery
@@ -1220,7 +1221,7 @@ versionedFiles.newest	Ostatnia: %@
 versionedFiles.versionPinned	Przypięta
 versionedFiles.versionUnavailable	Niedostępna
 versionedFiles.versionBy	Przez %@
-versionedFiles.deleteSelectedNone	Zaznacz wersje do usunięcia
+versionedFiles.deleteSelectedNone	Usuń zaznaczone
 versionedFiles.deleteSelected	Usuń zaznaczone (%lld)
 versionedFiles.deleteAll	Usuń wszystkie wersje
 versionedFiles.confirmAllTitle	Usunąć każdą wersję „%@”?
@@ -1306,7 +1307,7 @@ twoFactor.copyCodesButton	Kopiuj kody
 twoFactor.copyKeyAccessibilityLabel	Kopiuj klucz konfiguracji
 twoFactor.enrollIntro	Zeskanuj ten kod QR aplikacją uwierzytelniającą lub wpisz klucz ręcznie. Następnie wpisz 6-cyfrowy kod pokazany w aplikacji.
 twoFactor.keyLabel	Klucz konfiguracji
-twoFactor.manageButton	Zarządzaj…
+twoFactor.manageButton	Zarządzaj
 twoFactor.navigationTitle	Uwierzytelnianie dwuskładnikowe
 twoFactor.newCodesButton	Pobierz nowe kody odzyskiwania
 twoFactor.offIntro	Dodaj drugi krok do logowania. Po wpisaniu hasła podasz kod z aplikacji uwierzytelniającej.
@@ -1340,7 +1341,6 @@ search.onDevice	Na urządzeniu
 search.remote	Zdalne
 search.inOtherFolders	W innych folderach
 search.volumes	Woluminy
-search.noMatchesAnywhere	Nigdzie brak wyników dla „%@”.
 search.nothingInThisFolder	Nic w tym folderze nie nazywa się ani nie zawiera „%@”.
 search.showAllEverywhere	Pokaż wszystkie wyniki ze wszystkich miejsc
 offline.tabEmpty	Nic nie jest jeszcze dostępne offline. Wybierz „Dostępne offline” przy pliku lub folderze.
@@ -1414,7 +1414,7 @@ trash.deletedByShareLink	Link udostępniania
 trash.deletedByUnknown	Nieznany
 trash.deletedBy	Usunięte przez: %@
 trash.restore	Przywróć
-trash.restoreTo	Przywróć do…
+trash.restoreTo	Przywróć do
 trash.restoreToTitle	Przywróć do
 trash.restoreHere	Przywróć tutaj
 trash.restoreFolder	Przywróć cały folder
@@ -1579,6 +1579,7 @@ requireSignIn.toggle	Wymagaj logowania
 # Mac empty state guides.
 emptyGuide.goToBrowse	Przejdź do sekcji Przeglądaj
 emptyGuide.favoritesTitle	Foldery na jedno kliknięcie
+emptyGuide.favoritesTitleTouch	Foldery na jedno stuknięcie
 emptyGuide.favoritesBody	Kliknij prawym przyciskiem folder w sekcji Przeglądaj i wybierz „%1$@”.\nPojawi się tutaj, a „%2$@” nada mu własną nazwę, kolor i ikonę.
 emptyGuide.favoritesBodyTouch	Przytrzymaj folder w sekcji Przeglądaj i wybierz „%1$@”.\nPojawi się tutaj, a „%2$@” nada mu własną nazwę, kolor i ikonę.
 emptyGuide.sharedTitle	Udostępnij przez link
@@ -1618,7 +1619,12 @@ emptyGuide.serverProblemTitle	Na serwerze wystąpił problem
 emptyGuide.serverProblemBody	Nie udało się teraz otworzyć tego folderu. Serwer może być zajęty lub uruchamiać się ponownie, więc kolejna próba zwykle się udaje.
 emptyGuide.goBack	Wróć
 emptyGuide.errorCode	Błąd %lld
-browse.serverProblemFooter	Na serwerze wystąpił problem.
+emptyGuide.searchNoMatchesTitle	Brak wyników dla „%@”
+emptyGuide.searchNoMatchesTip	Sprawdź pisownię albo szukaj we wszystkich folderach.
+emptyGuide.searchNoMatchesAnywhereTip	Sprawdź pisownię albo spróbuj części nazwy.
+emptyGuide.searchFailedTitle	Wyszukiwanie nie zostało ukończone
+emptyGuide.clearSearch	Wyczyść wyszukiwanie
+emptyGuide.searchFailedBanner	Wyszukiwanie na serwerze nie zostało ukończone.
 settings.sectionFolders	Foldery
 browse.actionOpenAtLaunch	Otwieraj przy uruchomieniu
 browse.actionStopOpeningAtLaunch	Nie otwieraj przy uruchomieniu
@@ -1628,7 +1634,8 @@ settings.rowOpensAtLaunch	Otwiera się przy uruchomieniu
 settings.launchFolderTopLevel	Najwyższy poziom
 settings.launchFolderClear	Wyczyść
 settings.launchFolderFooter	Przytrzymaj folder i wybierz Otwieraj przy uruchomieniu albo stuknij folder powyżej, aby to zmienić. Tylko dla %@ na tym serwerze.
-settings.launchFolderFooterMac	Kliknij folder prawym przyciskiem i wybierz Otwieraj przy uruchomieniu albo kliknij Wybierz…, aby to zmienić.
+settings.launchFolderFooterMac	Kliknij folder prawym przyciskiem i wybierz Otwieraj przy uruchomieniu albo kliknij Wybierz, aby to zmienić.
+settings.launchFolderFooterTouch	Przytrzymaj folder i wybierz Otwieraj przy uruchomieniu albo stuknij Wybierz, aby to zmienić.
 settings.launchFolderAccount	Dla %@ na tym serwerze
 media.playbackSpeed	Szybkość odtwarzania
 media.speedValue	%@×
@@ -1638,3 +1645,26 @@ officeEditor.saving	Zapisywanie…
 officeEditor.saved	Wszystkie zmiany zapisane
 officeEditor.viewOnly	Tylko do odczytu
 browse.actionPreview	Podgląd
+browse.searchInspectorTitle	Nie wybrano wyniku
+browse.searchInspectorTip	Wybierz wynik, aby zobaczyć, gdzie się znajduje i co pasuje.
+fileInfo.rowMatched	Dopasowanie
+fileInfo.rowLine	Wiersz
+fileInfo.quickShowInFolder	Pokaż w folderze
+emptyGuide.listFailedTitle	Nie można połączyć się z serwerem
+emptyGuide.listFailedChecks	Sprawdź poniższe i spróbuj ponownie:
+emptyGuide.listFailedNetwork	Wi-Fi lub inna sieć jest włączona
+emptyGuide.listFailedVPN	VPN jest połączony, jeśli serwer go wymaga
+emptyGuide.listFailedServer	Serwer działa pod adresem %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Otwórz Offline
+emptyGuide.listFailedOfflineTitle	Jesteś offline
+emptyGuide.listFailedServerBody	Może być zajęty lub się restartować, więc ponowna próba zwykle pomaga.
+emptyGuide.listFailedNoAccessTitle	Nie masz dostępu
+emptyGuide.listFailedNoAccessBody	Poproś administratora serwera o nadanie dostępu Twojemu kontu.
+emptyGuide.listFailedOtherTitle	Nie można wczytać tej listy
+emptyGuide.listFailedOtherBody	Spróbuj ponownie za chwilę. Jeśli to się powtarza, szczegóły poniżej pomogą administratorowi serwera.
+macSettings.addAccountOnHeader	Dodaj konto na
+macSettings.anotherServer	Inny serwer
+macSettings.anotherServerDetail	Wpisz adres serwera
+login.errorAccountAlreadyAdded	Jesteś już zalogowany jako %@. Przełącz się na to konto.
+common.saveFailed	Nie udało się zapisać. Spróbuj ponownie.

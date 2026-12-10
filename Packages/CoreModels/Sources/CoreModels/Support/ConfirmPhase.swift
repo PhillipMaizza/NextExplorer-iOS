@@ -8,7 +8,6 @@ public enum ConfirmPhase: Equatable, Sendable {
     case confirming
     case running
 
-    /// Whether the confirmation is on screen.
     public var isConfirming: Bool {
         self == .confirming
     }

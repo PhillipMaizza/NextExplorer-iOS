@@ -10,10 +10,10 @@ import TestUtils
 @MainActor
 struct SearchRevealTests {
     private enum Constants {
-        static let reportTerm = "report"
+        static let reportTerm = TestValue.report
     }
 
-    private let folder = BrowseFixtures.folder(TestFolder.photos)
+    private let folder = BrowseFixtures.folder(SampleName.photos)
 
     @Test("Show in Enclosing Folder selects and scrolls to the item without opening it")
     func selectRevealSelectsWithoutOpening() async {
@@ -30,8 +30,8 @@ struct SearchRevealTests {
         }
     }
 
-    @Test("Revealing the same item again scrolls again, the first scroll cleared")
-    func revealingTheSameItemTwiceScrollsAgain() async {
+    @Test("Showing the revealed row selects it, and the scroll target clears once scrolled")
+    func revealShownSelectsAndTheScrollTargetClears() async {
         var state = BrowseFixtures.loadedState(items: [folder])
         state.reveal = .select(folder.id)
         let store = BrowseFixtures.store(state)
@@ -68,8 +68,8 @@ struct SearchRevealTests {
         var state = BrowseTabFeature.State(serverURL: BrowseTestSupport.serverURL)
         state.path.append(BrowseFeature.State(
             serverURL: BrowseTestSupport.serverURL,
-            directoryPath: TestFolder.photos,
-            title: TestFolder.photos
+            directoryPath: SampleName.photos,
+            title: SampleName.photos
         ))
         let screenID = state.path.ids[0]
         let store = TestStore(initialState: state) {
@@ -79,12 +79,12 @@ struct SearchRevealTests {
         await store.send(.path(.element(
             id: screenID,
             action: .delegate(.revealInFolder(
-                path: TestFolder.photos,
-                title: TestFolder.photos,
-                itemID: TestFile.report
+                path: SampleName.photos,
+                title: SampleName.photos,
+                itemID: SampleName.reportPDF
             ))
         ))) {
-            $0.path[id: screenID]?.reveal = .select(TestFile.report)
+            $0.path[id: screenID]?.reveal = .select(SampleName.reportPDF)
         }
     }
 
@@ -93,8 +93,8 @@ struct SearchRevealTests {
         var state = BrowseTabFeature.State(serverURL: BrowseTestSupport.serverURL)
         state.path.append(BrowseFeature.State(
             serverURL: BrowseTestSupport.serverURL,
-            directoryPath: TestFolder.photos,
-            title: TestFolder.photos
+            directoryPath: SampleName.photos,
+            title: SampleName.photos
         ))
         let screenID = state.path.ids[0]
         let store = TestStore(initialState: state) {
@@ -104,17 +104,17 @@ struct SearchRevealTests {
         await store.send(.path(.element(
             id: screenID,
             action: .delegate(.revealInFolder(
-                path: TestFolder.documents,
-                title: TestFolder.documents,
-                itemID: TestFile.report
+                path: SampleName.documents,
+                title: SampleName.documents,
+                itemID: SampleName.reportPDF
             ))
         ))) {
             var documents = BrowseFeature.State(
                 serverURL: BrowseTestSupport.serverURL,
-                directoryPath: TestFolder.documents,
-                title: TestFolder.documents
+                directoryPath: SampleName.documents,
+                title: SampleName.documents
             )
-            documents.reveal = .select(TestFile.report)
+            documents.reveal = .select(SampleName.reportPDF)
             $0.path.append(documents)
         }
     }
@@ -127,10 +127,10 @@ struct SearchRevealTests {
 
         await store.send(.root(.delegate(.revealInFolder(
             path: "",
-            title: TestFolder.photos,
-            itemID: TestFile.report
+            title: SampleName.photos,
+            itemID: SampleName.reportPDF
         )))) {
-            $0.root.reveal = .select(TestFile.report)
+            $0.root.reveal = .select(SampleName.reportPDF)
         }
     }
 
@@ -139,7 +139,7 @@ struct SearchRevealTests {
         var state = BrowseFixtures.state(TestPath.documentsWork)
         state.searchQuery = Constants.reportTerm
         let result = SearchResultItem(
-            name: TestFile.report,
+            name: SampleName.reportPDF,
             path: TestPath.documentsWork,
             kind: SearchResultItem.fileKind,
             isNameMatch: true
@@ -161,7 +161,7 @@ struct SearchRevealTests {
         var state = BrowseFixtures.state()
         state.searchQuery = Constants.reportTerm
         let result = SearchResultItem(
-            name: TestFile.report,
+            name: SampleName.reportPDF,
             path: TestPath.documentsWork,
             kind: SearchResultItem.fileKind,
             isNameMatch: true
@@ -178,11 +178,11 @@ struct SearchRevealTests {
 
     @Test("Show in Enclosing Folder on a hit at the top opens the root under its own title")
     func showInEnclosingFolderAtTheTopOpensTheRoot() async {
-        var state = BrowseFixtures.state(TestFolder.photos)
+        var state = BrowseFixtures.state(SampleName.photos)
         state.searchQuery = Constants.reportTerm
         state.searchScope = .everywhere
         let result = SearchResultItem(
-            name: TestFile.report,
+            name: SampleName.reportPDF,
             path: "",
             kind: SearchResultItem.fileKind,
             isNameMatch: true
@@ -196,7 +196,7 @@ struct SearchRevealTests {
     @Test("Get Info on a search hit opens the inspector on it, wherever it lives")
     func getInfoOnASearchHitOpensTheInspector() async {
         let hit = SearchResultItem(
-            name: TestFile.report,
+            name: SampleName.reportPDF,
             path: TestFolder.docs,
             kind: SearchResultItem.fileKind,
             isNameMatch: true

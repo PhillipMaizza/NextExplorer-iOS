@@ -7,7 +7,7 @@
         let branding: Branding?
         let host: String
         let serverURL: URL?
-        @Environment(\.macInsetFill) private var insetFill
+        @Environment(\.regularInsetFill) private var insetFill
 
         var body: some View {
             HStack(spacing: .space12) {
@@ -50,10 +50,10 @@
 
     #Preview("Server cards") {
         VStack(spacing: .space16) {
-            LoginServerCard(branding: Branding(appName: "Family Cloud"), host: "files.example.com", serverURL: nil)
+            LoginServerCard(branding: Branding(appName: "Family Cloud"), host: SampleServer.filesHost, serverURL: nil)
             LoginServerCard(branding: nil, host: "nextexplorer-storage.family-home.example.com", serverURL: nil)
         }
         .padding(.space24)
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 #endif

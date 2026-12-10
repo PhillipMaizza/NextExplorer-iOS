@@ -1,0 +1,132 @@
+import DesignSystem
+import Localization
+import SwiftUI
+
+public enum SettingsCategory: String, CaseIterable, Identifiable, Sendable {
+    case accounts
+    case appearance
+    case files
+    case folders
+    case storage
+    case apiTokens
+    case server
+    case users
+    case thumbnails
+    case accessRules
+    case uploads
+    case searchIndex
+    case folderSize
+    case ffmpeg
+    case activity
+    case serverTools
+    case trash
+    case versions
+    case about
+
+    public var id: String {
+        rawValue
+    }
+
+    var adminPane: SettingsFeature.AdminPane? {
+        switch self {
+        case .server: .server
+        case .users: .users
+        case .thumbnails: .thumbnails
+        case .accessRules: .accessRules
+        case .uploads: .uploads
+        case .searchIndex: .searchIndex
+        case .folderSize: .folderSize
+        case .ffmpeg: .ffmpeg
+        case .activity: .activity
+        case .serverTools: .serverTools
+        case .trash: .trash
+        case .versions: .versions
+        case .accounts, .appearance, .files, .folders, .storage, .apiTokens, .about: nil
+        }
+    }
+
+    static let everyone: [Self] = [.accounts, .appearance, .files, .folders, .storage, .apiTokens]
+    static let admin: [Self] = [
+        .server,
+        .users,
+        .thumbnails,
+        .accessRules,
+        .uploads,
+        .searchIndex,
+        .folderSize,
+        .ffmpeg,
+        .trash,
+        .versions,
+        .activity,
+        .serverTools,
+    ]
+    static let app: [Self] = [.about]
+
+    var headerTitle: String? {
+        self == .about ? nil : title
+    }
+
+    var subtitle: String? {
+        switch self {
+        case .thumbnails: L10n.ThumbnailSettings.subtitle
+        case .accessRules: L10n.AccessRules.subtitle
+        case .uploads: L10n.UploadSettings.subtitle
+        case .searchIndex: L10n.SearchIndexSettings.subtitle
+        case .folderSize: L10n.FolderSizeSettings.subtitle
+        case .ffmpeg: L10n.FfmpegSettings.subtitle
+        case .activity: L10n.ActivityLog.subtitle
+        case .serverTools: L10n.ServerTools.subtitle
+        case .apiTokens: L10n.ApiTokens.intro
+        case .accounts, .appearance, .files, .folders, .storage, .server, .users, .trash,
+             .versions, .about: nil
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .accounts: L10n.Settings.sectionAccounts
+        case .appearance: L10n.Settings.rowAppearance
+        case .files: L10n.Settings.sectionFiles
+        case .folders: L10n.Settings.sectionFolders
+        case .storage: L10n.Settings.sectionStorage
+        case .apiTokens: L10n.ApiTokens.navigationTitle
+        case .server: L10n.Settings.rowServer
+        case .users: L10n.Settings.rowUserManagement
+        case .thumbnails: L10n.Settings.rowThumbnails
+        case .accessRules: L10n.Settings.rowAccessRules
+        case .uploads: L10n.UploadSettings.navigationTitle
+        case .searchIndex: L10n.SearchIndexSettings.navigationTitle
+        case .folderSize: L10n.FolderSizeSettings.navigationTitle
+        case .ffmpeg: L10n.FfmpegSettings.navigationTitle
+        case .activity: L10n.ActivityLog.navigationTitle
+        case .serverTools: L10n.ServerTools.navigationTitle
+        case .trash: L10n.TrashSettings.navigationTitle
+        case .versions: L10n.VersionedFiles.navigationTitle
+        case .about: L10n.Settings.sectionInfo
+        }
+    }
+
+    var icon: Image {
+        switch self {
+        case .accounts: IconKit.account
+        case .appearance: IconKit.appearance
+        case .files: IconKit.folder
+        case .folders: IconKit.home
+        case .storage: IconKit.storage
+        case .apiTokens: IconKit.key
+        case .server: IconKit.serverRack
+        case .users: IconKit.people
+        case .thumbnails: IconKit.photo
+        case .accessRules: IconKit.accessRules
+        case .uploads: IconKit.upload
+        case .searchIndex: IconKit.search
+        case .folderSize: IconKit.folder
+        case .ffmpeg: IconKit.film
+        case .activity: IconKit.time
+        case .serverTools: IconKit.gearshape
+        case .trash: IconKit.delete
+        case .versions: IconKit.archiveDocument
+        case .about: IconKit.info
+        }
+    }
+}

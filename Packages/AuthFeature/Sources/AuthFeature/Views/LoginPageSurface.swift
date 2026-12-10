@@ -5,17 +5,27 @@ private enum Constants {
     static let glowEndFraction: CGFloat = 0.9
 }
 
+enum LoginPageGlow {
+    case accent
+    case none
+}
+
+extension EnvironmentValues {
+    @Entry var loginPageGlow = LoginPageGlow.accent
+}
+
 /// A login page's own surface, the card colour. Each page carries one, so the outgoing page never
 /// shows through mid slide.
 struct LoginPageSurface: View {
     #if os(iOS)
         @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+        @Environment(\.loginPageGlow) private var glow
     #endif
 
     var body: some View {
         #if os(iOS)
-            if horizontalSizeClass == .compact {
-                Color.macCard
+            if horizontalSizeClass == .compact, glow == .accent {
+                Color.regularCard
                     .overlay {
                         EllipticalGradient(
                             colors: [Color.accent.opacity(.opacityWash), Color.accent.opacity(.zero)],
@@ -25,10 +35,11 @@ struct LoginPageSurface: View {
                     }
                     .ignoresSafeArea()
             } else {
-                Color.macCard
+                Color.regularCard
+                    .ignoresSafeArea()
             }
         #else
-            Color.macCard
+            Color.regularCard
         #endif
     }
 }
@@ -36,9 +47,9 @@ struct LoginPageSurface: View {
 #Preview("Card") {
     LoginPageSurface()
         .frame(width: 320, height: 420)
-        .macCard()
+        .regularCard()
         .padding(.space24)
-        .macChromeBackground()
+        .regularChromeBackground()
 }
 
 #Preview("iPhone") {

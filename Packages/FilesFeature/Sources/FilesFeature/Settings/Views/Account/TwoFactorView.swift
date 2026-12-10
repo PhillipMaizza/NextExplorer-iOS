@@ -30,9 +30,9 @@ struct TwoFactorView: View {
             VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
                 switch store.phase {
                 case .loading:
-                    ProgressView().frame(maxWidth: .infinity)
+                    DSSpinner().frame(maxWidth: .infinity)
                 case let .failed(message):
-                    DSErrorCard(message)
+                    DSNote(message, kind: .error)
                     RetryLinkButton { store.send(.retryTapped) }
                 case .off:
                     offSection
@@ -157,7 +157,7 @@ struct TwoFactorView: View {
 
     private func passwordPrompt(_ prompt: TwoFactorFeature.PasswordPrompt) -> some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
-            Text(prompt.action == .turnOff ? L10n.TwoFactor.passwordTurnOffIntro : L10n.TwoFactor.passwordNewCodesIntro)
+            Text(prompt.action.message)
                 .type(.body3(.regular), style: .secondary)
             LabeledField(L10n.TwoFactor.passwordField, uppercased: false) {
                 DSSecureField(
@@ -168,7 +168,7 @@ struct TwoFactorView: View {
             }
             DSButton(
                 L10n.TwoFactor.passwordConfirmButton,
-                style: prompt.action == .turnOff ? .secondary : .primary,
+                style: prompt.action.touchConfirmStyle,
                 isLoading: store.isWorking
             ) {
                 store.send(.passwordPromptConfirmed)
@@ -187,7 +187,7 @@ struct TwoFactorView: View {
     @ViewBuilder
     private var errorCard: some View {
         if let message = store.errorMessage {
-            DSErrorCard(message)
+            DSNote(message, kind: .error)
         }
     }
 
@@ -224,7 +224,7 @@ struct QRCodeView: View {
                     .resizable()
                     .scaledToFit()
             } else {
-                ProgressView()
+                DSSpinner()
             }
         }
         .frame(width: size, height: size)
@@ -253,13 +253,13 @@ struct QRCodeView: View {
 }
 
 private enum PreviewFixtures {
-    static let serverURL = URL(string: "https://nextexplorer.example.com")!
+    static let serverURL = SampleServer.url
     static let setup = TwoFactorSetup(
-        secret: "JBSWY3DPEHPK3PXP",
+        secret: SampleSecret.totp,
         uri: "otpauth://totp/NextExplorer:alice?secret=JBSWY3DPEHPK3PXP&issuer=NextExplorer"
     )
     static let codes = [
-        "2HSMP-G9ZSJ",
+        SampleSecret.recoveryCode,
         "K3QWE-7RTYU",
         "ABCDE-FGHJK",
         "MNPQR-STUVW",
@@ -280,7 +280,7 @@ private enum PreviewFixtures {
 #Preview("Loading") { PreviewFixtures.view(.init(serverURL: PreviewFixtures.serverURL, phase: .loading)) }
 #Preview("Failed") { PreviewFixtures.view(.init(
     serverURL: PreviewFixtures.serverURL,
-    phase: .failed("Couldn't reach the server.")
+    phase: .failed(SampleName.serverUnreachable)
 )) }
 #Preview("Off") { PreviewFixtures.view(.init(serverURL: PreviewFixtures.serverURL, phase: .off)) }
 #Preview("On") { PreviewFixtures.view(.init(serverURL: PreviewFixtures.serverURL, phase: .on(recoveryCodesLeft: 8))) }

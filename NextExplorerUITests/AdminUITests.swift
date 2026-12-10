@@ -12,41 +12,46 @@
             let app = launchApp()
             let settings = SettingsScreen(app: app)
             let admin = AdminScreen(app: app)
-            let back = app.navigationBars.buttons.firstMatch
 
             selectTab(TabBar(app: app).settings, until: settings.root)
-            XCTAssertTrue(scrollTo(settings.pageRow(.users), in: app))
-            settings.pageRow(.users).tap()
+            let usersRow = settings.listsCategories
+                ? settings.category(L10n.Settings.rowUserManagement)
+                : settings.pageRow(.users)
+            XCTAssertTrue(scrollTo(usersRow, in: app))
+            usersRow.tap()
             for person in Person.allCases {
                 XCTAssertTrue(scrollTo(app.staticTexts.showingPart(person.displayName), in: app), "\(person) is listed")
             }
-            back.tap()
+            settings.back.tap()
 
-            XCTAssertTrue(scrollTo(settings.pageRow(.administration), in: app))
-            settings.pageRow(.administration).tap()
+            if !settings.listsCategories {
+                XCTAssertTrue(scrollTo(settings.pageRow(.administration), in: app))
+                settings.pageRow(.administration).tap()
+            }
 
-            open(L10n.ActivityLog.navigationTitle, on: admin, in: app)
+            open(L10n.ActivityLog.navigationTitle, on: admin, in: settings)
             XCTAssertTrue(
                 scrollTo(app.staticTexts.showingPart(Person.jamie.username), in: app),
                 "The newest activity line names who acted"
             )
-            back.tap()
+            settings.back.tap()
 
-            open(L10n.VersionedFiles.navigationTitle, on: admin, in: app)
+            open(L10n.VersionedFiles.navigationTitle, on: admin, in: settings)
             for file in UITestFixture.VersionedFile.allCases {
                 XCTAssertTrue(scrollTo(app.staticTexts.showingPart(file.file.name), in: app), "\(file) is listed")
             }
-            back.tap()
+            settings.back.tap()
 
-            open(L10n.Settings.rowAccessRules, on: admin, in: app)
+            open(L10n.Settings.rowAccessRules, on: admin, in: settings)
             for rule in UITestFixture.AccessRulePath.allCases {
                 XCTAssertTrue(scrollTo(app.textFields.showingPart(rule.rawValue), in: app), "\(rule) is listed")
             }
         }
 
-        private func open(_ title: String, on admin: AdminScreen, in app: XCUIApplication) {
-            XCTAssertTrue(scrollTo(admin.row(title), in: app), "The Admin page lists \(title)")
-            admin.row(title).tap()
+        private func open(_ title: String, on admin: AdminScreen, in settings: SettingsScreen) {
+            let row = settings.listsCategories ? settings.category(title) : admin.row(title)
+            XCTAssertTrue(scrollTo(row, in: settings.app), "Settings lists \(title)")
+            row.tap()
         }
     }
 #endif

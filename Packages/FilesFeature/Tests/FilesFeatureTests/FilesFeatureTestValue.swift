@@ -1,7 +1,8 @@
-/// Literals shared by several FilesFeature test files, defined once.
+import TestUtils
+
 enum FilesFeatureTestValue {
-    static let bundleName = "bundle.zip"
+    static let bundleName = TestFile.bundleZip
     static let documentsReports = "Documents/Reports"
-    static let reportName = "Report.pdf"
-    static let workFolder = "Work"
+    static let reportName = TestFile.capitalReportPDF
+    static let workFolder = TestFolder.work
 }

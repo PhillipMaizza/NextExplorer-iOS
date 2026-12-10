@@ -16,13 +16,10 @@ struct BackgroundUploaderRecoveryTests {
         return url
     }
 
-    /// A batch nobody has heard from for longer than the stale age.
     private func oldBatch(
         in harness: Harness,
         names: [String] = [TestFile.aPhoto, TestFile.bPhoto]
-    ) throws
-        -> (id: String, directory: URL, manifest: Manifest)
-    {
+    ) throws -> StartedBatch {
         let batch = try harness.makeBatch(
             names: names, startedAt: TestClock.reference.addingTimeInterval(-BackgroundUploader.staleAge - 60)
         )
@@ -31,18 +28,6 @@ struct BackgroundUploaderRecoveryTests {
     }
 
     // MARK: Notifications of removed batches
-
-    @Test("Cancelling removes the delivered and pending notifications of exactly the batches it deleted")
-    func cancelRemovesNotifications() throws {
-        let harness = try Harness()
-        defer { harness.tearDown() }
-        let leaving = try harness.makeBatch(names: [TestFile.aPhoto], accountID: ShareUploadsTestValue.leavingAccount)
-        _ = try harness.makeBatch(names: [TestFile.aPhoto], accountID: ShareUploadsTestValue.stayingAccount)
-
-        harness.uploader.cancel(keepingAccounts: [ShareUploadsTestValue.stayingAccount])
-
-        #expect(harness.center.removedIdentifiers == [[leaving.id]])
-    }
 
     @Test("Cancelling with nothing to delete touches no notification")
     func cancelWithNothingToDelete() throws {
@@ -300,7 +285,7 @@ struct BackgroundUploaderRecoveryTests {
         defer { harness.tearDown() }
         let running = try harness.makeBatch(names: [TestFile.aPhoto, TestFile.bPhoto])
         Manifest.record(index: 0, result: .failure(.unauthorized), in: running.directory)
-        let other = try harness.makeBatch(names: [TestFile.aPhoto], accountID: "someone|else")
+        let other = try harness.makeBatch(names: [TestFile.aPhoto], accountID: TestAccountID.someoneElse)
         harness.uploader.complete(batchID: other.id, index: 0, result: .failure(.unauthorized))
 
         #expect(harness.uploader.retryRefused(credentials: Harness.credentials) == 0)

@@ -1,23 +1,14 @@
 @testable import DesignSystem
+import Foundation
 import Testing
 
 @Suite("MorphingButtonChrome")
 struct MorphingButtonChromeTests {
-    @Test("progress 0 is the fully expanded capsule")
-    func expanded() {
-        let width = MorphingButtonChrome.width(progress: 0, expandedWidth: 300, height: 56)
-        #expect(width == 300)
-    }
-
-    @Test("progress 1 is the fully collapsed circle")
-    func collapsed() {
-        let width = MorphingButtonChrome.width(progress: 1, expandedWidth: 300, height: 56)
-        #expect(width == 56)
-    }
-
-    @Test("intermediate progress interpolates linearly between the two extremes")
-    func midpoint() {
-        let width = MorphingButtonChrome.width(progress: 0.5, expandedWidth: 300, height: 56)
-        #expect(width == 178)
+    @Test(
+        "progress runs linearly from the expanded capsule at 0 to the collapsed circle at 1",
+        arguments: [(0, 300), (0.25, 239), (0.5, 178), (1, 56)] as [(CGFloat, CGFloat)]
+    )
+    func interpolatesTheWidth(progress: CGFloat, expected: CGFloat) {
+        #expect(MorphingButtonChrome.width(progress: progress, expandedWidth: 300, height: 56) == expected)
     }
 }

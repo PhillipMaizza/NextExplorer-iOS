@@ -5,15 +5,22 @@ import Foundation
 
 @Reducer
 public struct LockFeature {
+    public enum Hovered: Equatable, Sendable {
+        case account(String)
+        case addAccount
+    }
+
     @ObservableState
     public struct State: Equatable {
         public var account: AccountSummary
         public var ssoPhase: SSOPhase = .idle
         public var problem: Problem?
+        public var hovered: Hovered?
         public var signOut: ConfirmPhase = .idle
         @Presents public var signIn: LoginFormFeature.State?
         @SharedReader(.inMemory(AccountSummary.sharedKey)) public var accounts: [AccountSummary] = []
         var pendingSignIn: SignedIn?
+        var signInHost: SignInHost = .sheet
 
         public init(account: AccountSummary) {
             self.account = account
@@ -27,6 +34,10 @@ public struct LockFeature {
             accounts.count > 1 ? accounts : []
         }
 
+        public var listedAccounts: [AccountSummary] {
+            accounts.isEmpty ? [account] : accounts
+        }
+
         public var isBusy: Bool {
             ssoPhase == .signingIn || signOut.isRunning
         }
@@ -37,10 +48,16 @@ public struct LockFeature {
         case signingIn
     }
 
+    public enum SignInHost: Equatable, Sendable {
+        case sheet
+        case inline
+    }
+
     public enum Problem: Equatable, Sendable {
         case signInFailed(AuthClientError)
         case otherAccount
         case signOutFailed
+        case switchFailed
     }
 
     public struct SignedIn: Equatable, Sendable {
@@ -52,6 +69,8 @@ public struct LockFeature {
         case ssoButtonTapped
         case ssoResponse(Result<User, AuthClientError>)
         case signInButtonTapped
+        case inlineSignInStarted
+        case changeServerTapped
         case signIn(PresentationAction<LoginFormFeature.Action>)
         case signInSheetDismissed
         case signOutButtonTapped
@@ -59,7 +78,10 @@ public struct LockFeature {
         case signOutConfirmed
         case otherAccountRefused
         case signOutFailed
+        case switchFailed
         case accountTapped(String)
+        case hoverChanged(Hovered?)
+        case addAccountTapped(on: URL?)
         case delegate(Delegate)
     }
 
@@ -68,6 +90,7 @@ public struct LockFeature {
         case signedIn(User, URL)
         case signOutRequested
         case switchAccount(String)
+        case addAccountRequested(on: URL?)
     }
 
     private enum CancelID {
@@ -88,11 +111,9 @@ public struct LockFeature {
                 let authClient = authClient
                 let serverURL = state.account.serverURL
                 return .run { send in
-                    let result = await LoginFormFeature.loginOIDCResult(
-                        authClient,
-                        serverURL,
-                        browserSession: .ephemeral
-                    )
+                    let result = await LoginFormFeature.result {
+                        try await authClient.loginOIDC(serverURL, .ephemeral)
+                    }
                     await send(.ssoResponse(result))
                 }
                 .cancellable(id: CancelID.sso, cancelInFlight: true)
@@ -109,20 +130,23 @@ public struct LockFeature {
                 return .none
 
             case .signInButtonTapped:
+                return startSignIn(&state, host: .sheet)
+
+            case .inlineSignInStarted:
+                return startSignIn(&state, host: .inline)
+
+            case .changeServerTapped:
                 guard !state.isBusy else { return .none }
-                state.problem = nil
-                var login = LoginFormFeature.State(
-                    scheme: state.account.serverURL.scheme == LoginFormFeature.URLScheme.http.rawValue ? .http : .https,
-                    host: state.account.serverHost,
-                    identifier: [state.account.email, state.account.username]
-                        .compactMap(\.self)
-                        .first { !$0.isEmpty } ?? ""
-                )
-                login.browserSession = .ephemeral
-                state.signIn = login
-                return .send(.signIn(.presented(.testConnectionButtonTapped)))
+                return .send(.delegate(.addAccountRequested(on: nil)))
+
+            case let .addAccountTapped(serverURL):
+                guard !state.isBusy else { return .none }
+                return .send(.delegate(.addAccountRequested(on: serverURL)))
 
             case let .signIn(.presented(.delegate(.authenticated(user, serverURL)))):
+                guard state.signInHost == .sheet else {
+                    return .send(.delegate(.signedIn(user, serverURL)))
+                }
                 state.pendingSignIn = SignedIn(user: user, serverURL: serverURL)
                 state.signIn = nil
                 return .none
@@ -149,12 +173,25 @@ public struct LockFeature {
 
             case .otherAccountRefused:
                 state.ssoPhase = .idle
+                guard state.signInHost == .inline, state.signIn != nil else {
+                    state.problem = .otherAccount
+                    return .none
+                }
+                let restart = startSignIn(&state, host: .inline)
                 state.problem = .otherAccount
-                return .none
+                return restart
 
             case .signOutFailed:
                 state.signOut = .idle
                 state.problem = .signOutFailed
+                return .none
+
+            case .switchFailed:
+                state.problem = .switchFailed
+                return .none
+
+            case let .hoverChanged(hovered):
+                state.hovered = hovered
                 return .none
 
             case let .accountTapped(accountID):
@@ -169,11 +206,24 @@ public struct LockFeature {
             LoginFormFeature()
         }
     }
+
+    private func startSignIn(_ state: inout State, host: SignInHost) -> Effect<Action> {
+        guard !state.isBusy else { return .none }
+        state.problem = nil
+        state.signInHost = host
+        state.signIn = LoginFormFeature.State(
+            knownServer: state.account.serverURL,
+            identifier: [state.account.email, state.account.username]
+                .compactMap(\.self)
+                .first { !$0.isEmpty } ?? ""
+        )
+        return .send(.signIn(.presented(.testConnectionButtonTapped)))
+    }
 }
 
 public extension LockFeature.State {
     static func preview(authMode: AuthMode) -> Self {
-        let serverURL = URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+        let serverURL = SampleServer.url
         return Self(
             account: AccountSummary(
                 id: SessionCredentials.accountID(serverURL: serverURL, username: "alex"),

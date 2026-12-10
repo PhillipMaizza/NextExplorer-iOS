@@ -18,7 +18,7 @@ struct BrowseDropStagingTests {
 
     @Test("Copying a dropped file keeps its own name and its contents")
     func stagingCopiesADroppedFileUnderItsOwnName() throws {
-        let source = try temporaryFile("drop", contents: "hello")
+        let source = try temporaryFile("drop", contents: TestValue.hello)
         defer { try? FileManager.default.removeItem(at: source) }
 
         let copy = try DroppedFileStaging.copy(source)
@@ -26,14 +26,14 @@ struct BrowseDropStagingTests {
 
         #expect(copy.lastPathComponent == source.lastPathComponent)
         #expect(copy != source)
-        #expect(try String(contentsOf: copy, encoding: .utf8) == "hello")
+        #expect(try String(contentsOf: copy, encoding: .utf8) == TestValue.hello)
     }
 
     @Test("Copying a missing file throws")
     func stagingAMissingFileThrows() {
         let missing = FileManager.default.temporaryDirectory.appendingPathComponent("missing-\(TestID.name())")
 
-        #expect(throws: (any Error).self) {
+        #expect(throws: CocoaError.self) {
             _ = try DroppedFileStaging.copy(missing)
         }
     }
@@ -72,7 +72,7 @@ struct BrowseDropStagingTests {
         let isolated = IsolatedTemporaryFileManager(root: root)
         let missing = root.appendingPathComponent("missing.txt")
 
-        #expect(throws: (any Error).self) { try DroppedFileStaging.stage(
+        #expect(throws: CocoaError.self) { try DroppedFileStaging.stage(
             missing,
             isOriginal: false,
             fileManager: isolated
@@ -113,7 +113,7 @@ struct BrowseDropStagingTests {
         )
         defer { try? FileManager.default.removeItem(at: root) }
         let old = root.appendingPathComponent(TestValue.outdated, isDirectory: true)
-        let fresh = root.appendingPathComponent("fresh", isDirectory: true)
+        let fresh = root.appendingPathComponent(TestValue.fresh, isDirectory: true)
         for url in [old, fresh] {
             try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         }
@@ -159,12 +159,9 @@ struct BrowseDropHandlerTests {
     ) -> BrowseDropHandler.Resolution {
         BrowseDropHandler.resolve(
             drops: files.map(BrowseDrop.file),
-            folder: folder,
             listed: [],
-            directoryPath: TestFolder.docs,
             receiver: receiver,
-            canMove: canMove,
-            canUpload: canUpload
+            target: .init(folder: folder, directoryPath: TestFolder.docs, canMove: canMove, canUpload: canUpload)
         )
     }
 
@@ -185,7 +182,11 @@ struct BrowseDropHandlerTests {
         let staged = try BrowseDropFixtures.stagedCopy()
         defer { BrowseDropFixtures.removeStagedCopy(staged) }
 
-        let resolution = resolve(folder: BrowseDropFixtures.entry(TestFile.report), files: [staged], canUpload: true)
+        let resolution = resolve(
+            folder: BrowseDropFixtures.entry(SampleName.reportPDF),
+            files: [staged],
+            canUpload: true
+        )
         BrowseDropHandler.discard(resolution.discardedFiles)
 
         #expect(resolution.actions.isEmpty)
@@ -220,12 +221,13 @@ struct BrowseDropHandlerTests {
     func onlyTheFilesNoActionTookOverAreDiscarded() throws {
         let staged = try BrowseDropFixtures.stagedCopy()
         defer { BrowseDropFixtures.removeStagedCopy(staged) }
-        let foreign = BrowseDropFixtures.entry("z.pdf", in: TestFolder.other)
+        let foreign = BrowseDropFixtures.entry(TestFile.zPDF, in: TestFolder.other)
 
         let resolution = BrowseDropHandler.resolve(
             drops: [.items([foreign], origin: receiver), .file(staged)],
-            folder: folder, listed: [], directoryPath: TestFolder.docs, receiver: receiver, canMove: true,
-            canUpload: false
+            listed: [],
+            receiver: receiver,
+            target: .init(folder: folder, directoryPath: TestFolder.docs, canMove: true, canUpload: false)
         )
 
         #expect(resolution.actions == [.itemsDroppedFromOtherWindow([foreign], destination: folder.id)])

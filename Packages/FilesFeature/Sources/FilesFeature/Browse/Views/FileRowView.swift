@@ -214,10 +214,10 @@ struct FileRowView: View {
             }
 
             if isAvailableOffline {
-                IconKit.availableOffline
+                IconKit.downloadFill
                     .resizable()
                     .scaledToFit()
-                    .foregroundStyle(Color.accent)
+                    .foregroundStyle(Color.tertiaryDS)
                     .frame(width: .iconSmall, height: .iconSmall)
                     .symbolEffect(.bounce, value: isAvailableOffline)
                     .transition(.scale.combined(with: .opacity))
@@ -358,14 +358,14 @@ func isHiddenFileName(_ name: String) -> Bool {
     // showing an actual image.
     FileRowView(
         item: FileItem(
-            name: "vacation.jpg",
+            name: SampleName.vacationJPG,
             path: "",
             dateModified: Date(),
             size: 2_400_000,
             kind: "jpg",
             supportsThumbnail: true
         ),
-        serverURL: URL(string: "https://nextexplorer.example.com"),
+        serverURL: SampleServer.url,
         shouldShowThumbnails: true
     )
     .padding(.space16)
@@ -374,14 +374,14 @@ func isHiddenFileName(_ name: String) -> Bool {
 #Preview("Thumbnails off (with fallback)") {
     FileRowView(
         item: FileItem(
-            name: "vacation.jpg",
+            name: SampleName.vacationJPG,
             path: "",
             dateModified: Date(),
             size: 2_400_000,
             kind: "jpg",
             supportsThumbnail: true
         ),
-        serverURL: URL(string: "https://nextexplorer.example.com"),
+        serverURL: SampleServer.url,
         shouldShowThumbnails: false
     )
     .padding(.space16)

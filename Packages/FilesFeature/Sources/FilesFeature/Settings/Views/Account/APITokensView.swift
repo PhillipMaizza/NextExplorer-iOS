@@ -34,7 +34,6 @@ enum APITokenDates {
     }
 }
 
-/// The signed in account's API tokens. Mirrors the web client's token settings.
 struct APITokensView: View {
     @Bindable var store: StoreOf<APITokensFeature>
 
@@ -43,9 +42,9 @@ struct APITokensView: View {
             VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
                 switch store.phase {
                 case .loading:
-                    ProgressView().frame(maxWidth: .infinity)
+                    DSSpinner().frame(maxWidth: .infinity)
                 case let .failed(message):
-                    DSErrorCard(message)
+                    DSNote(message, kind: .error)
                     RetryLinkButton { store.send(.retryTapped) }
                 case .loaded:
                     loadedContent
@@ -76,7 +75,7 @@ struct APITokensView: View {
             }
         }
         if let message = store.errorMessage, store.createForm == nil {
-            DSErrorCard(message)
+            DSNote(message, kind: .error)
         }
         if store.tokens.isEmpty {
             VStack(spacing: .space4) {
@@ -147,7 +146,7 @@ private struct APITokenRow: View {
 }
 
 private enum PreviewFixtures {
-    static let serverURL = URL(string: "https://nextexplorer.example.com")!
+    static let serverURL = SampleServer.url
     static let tokens = [
         APIToken(
             id: "t1",
@@ -220,7 +219,7 @@ private enum PreviewFixtures {
             tokens: PreviewFixtures.tokens
         )
         state.createForm = .init(name: "ci runner")
-        state.errorMessage = "That password is not right."
+        state.errorMessage = SampleName.wrongPassword
         return state
     }())
 }

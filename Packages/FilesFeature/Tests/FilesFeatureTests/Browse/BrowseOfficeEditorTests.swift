@@ -21,7 +21,7 @@ struct BrowseOfficeEditorTests {
 
     @Test("An office file the server's editor opens goes straight into the editor")
     func officeFileOpensEditor() async {
-        let store = BrowseFixtures.store(state(officeExtensions: Constants.serverTypes))
+        let store = BrowseFixtures.store(state(officeExtensions: TestKind.officeEditorTypes))
 
         await store.send(.rowTapped(letter)) {
             $0.previewItem = letter
@@ -34,7 +34,7 @@ struct BrowseOfficeEditorTests {
         "Without the editor on the server, or with it switched off in Settings, an office file previews",
         arguments: [
             (officeExtensions: [String](), opensInEditor: true),
-            (officeExtensions: Constants.serverTypes, opensInEditor: false),
+            (officeExtensions: TestKind.officeEditorTypes, opensInEditor: false),
             (officeExtensions: [String](), opensInEditor: false),
         ]
     )
@@ -56,9 +56,9 @@ struct BrowseOfficeEditorTests {
 
     @Test("A PDF keeps its own viewer even when the server's editor lists it")
     func pdfKeepsViewer() async {
-        let report = BrowseFixtures.file(TestFile.report, size: 10)
+        let report = BrowseFixtures.file(SampleName.reportPDF, size: 10)
         let downloaded = downloaded
-        var initial = state(officeExtensions: Constants.serverTypes)
+        var initial = state(officeExtensions: TestKind.officeEditorTypes)
         initial.items.append(report)
         let store = BrowseFixtures.store(initial) {
             $0.filesClient.previewFile = { _, _ in downloaded }
@@ -76,7 +76,7 @@ struct BrowseOfficeEditorTests {
 
     @Test("Closing the editor closes the preview")
     func editorClosedDismisses() async {
-        var initial = state(officeExtensions: Constants.serverTypes)
+        var initial = state(officeExtensions: TestKind.officeEditorTypes)
         initial.previewItem = letter
         initial.officeEditor = OfficeEditorFeature.State(item: letter, serverURL: BrowseTestSupport.serverURL)
         initial.officeEditor?.isClosing = true
@@ -92,7 +92,7 @@ struct BrowseOfficeEditorTests {
     @Test("Closing after editing reloads the folder so the row shows the saved file")
     func closeAfterEditingReloads() async {
         let favorites = AsyncGate()
-        var initial = state(officeExtensions: Constants.serverTypes)
+        var initial = state(officeExtensions: TestKind.officeEditorTypes)
         initial.previewItem = letter
         var editor = OfficeEditorFeature.State(item: letter, serverURL: BrowseTestSupport.serverURL)
         editor.launch = OfficeLaunch(
@@ -133,7 +133,7 @@ struct BrowseOfficeEditorTests {
     @Test("View in Shared from a Favorites preview closes the editor before the host goes")
     func viewSharesWaitsForEditorClose() async {
         let serverURL = BrowseTestSupport.serverURL
-        var host = BrowseFeature.State.previewHost(for: letter, serverURL: serverURL, folderTitle: TestFolder.documents)
+        var host = BrowseFeature.State.previewHost(for: letter, serverURL: serverURL, folderTitle: SampleName.documents)
         host.previewItem = letter
         host.officeEditor = OfficeEditorFeature.State(item: letter, serverURL: serverURL)
         var initial = FavoritesFeature.State(serverURL: serverURL)
@@ -158,7 +158,7 @@ struct BrowseOfficeEditorTests {
 
     @Test("Any other way of closing the preview runs the editor's close first")
     func dismissWaitsForEditorClose() async {
-        var initial = state(officeExtensions: Constants.serverTypes)
+        var initial = state(officeExtensions: TestKind.officeEditorTypes)
         initial.previewItem = letter
         initial.officeEditor = OfficeEditorFeature.State(item: letter, serverURL: BrowseTestSupport.serverURL)
         let store = BrowseFixtures.store(initial)
@@ -177,7 +177,7 @@ struct BrowseOfficeEditorTests {
     @Test("A Favorites preview stays up until the editor has closed")
     func hostWaitsForEditorClose() async {
         let serverURL = BrowseTestSupport.serverURL
-        var host = BrowseFeature.State.previewHost(for: letter, serverURL: serverURL, folderTitle: TestFolder.documents)
+        var host = BrowseFeature.State.previewHost(for: letter, serverURL: serverURL, folderTitle: SampleName.documents)
         host.previewItem = letter
         host.officeEditor = OfficeEditorFeature.State(item: letter, serverURL: serverURL)
         var initial = FavoritesFeature.State(serverURL: serverURL)
@@ -201,7 +201,7 @@ struct BrowseOfficeEditorTests {
     @Test("Offline, the editor steps aside for the preview")
     func offlineFallsBackToPreview() async {
         let downloaded = downloaded
-        var initial = state(officeExtensions: Constants.serverTypes)
+        var initial = state(officeExtensions: TestKind.officeEditorTypes)
         initial.previewItem = letter
         initial.officeEditor = OfficeEditorFeature.State(item: letter, serverURL: BrowseTestSupport.serverURL)
         let store = BrowseFixtures.store(initial) {
@@ -221,7 +221,7 @@ struct BrowseOfficeEditorTests {
     @Test("Preview in the menu opens the read only preview, not the editor")
     func previewMenuSkipsEditor() async {
         let downloaded = downloaded
-        let store = BrowseFixtures.store(state(officeExtensions: Constants.serverTypes)) {
+        let store = BrowseFixtures.store(state(officeExtensions: TestKind.officeEditorTypes)) {
             $0.filesClient.downloadRawFile = { _, _ in downloaded }
         }
 
@@ -237,20 +237,5 @@ struct BrowseOfficeEditorTests {
 }
 
 private enum Constants {
-    static let session = "session-1"
-    static let serverTypes = [
-        "doc",
-        "docx",
-        "xls",
-        "xlsx",
-        "ppt",
-        "pptx",
-        "odt",
-        "ods",
-        "odp",
-        "rtf",
-        "txt",
-        "pdf",
-        "csv",
-    ]
+    static let session = TestSession.firstID
 }

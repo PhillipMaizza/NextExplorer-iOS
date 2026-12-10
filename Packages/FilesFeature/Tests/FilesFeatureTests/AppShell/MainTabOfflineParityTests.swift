@@ -9,7 +9,7 @@ import TestUtils
 private enum Fixture {
     static let docs = BrowseFixtures.folder(TestFolder.docs)
     static let photo = BrowseFixtures.file(TestFile.aPhoto, in: TestFolder.docs)
-    static let report = BrowseFixtures.file(TestFile.report, in: TestFolder.docs)
+    static let report = BrowseFixtures.file(SampleName.reportPDF, in: TestFolder.docs)
     static let offlineFolder = "/offline"
 }
 

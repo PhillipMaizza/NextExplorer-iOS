@@ -49,12 +49,21 @@ extension BrowseFeature {
             // `search` would reset results to the local prefill and refetch, flashing the
             // list. Only a new term searches again; the pending one keeps its debounce.
             let isNewTerm = SearchTerm(query) != SearchTerm(state.searchQuery)
+            let wasSearching = state.isSearching
             state.searchQuery = query
             guard isNewTerm else { return .none }
             state.searchLimit = FilesClient.searchLimitSteps[0]
             state.volumeSearch.limit = FilesClient.searchLimitSteps[0]
-            return search(&state)
+            guard !wasSearching, state.isInspectorOpen else { return search(&state) }
+            return .merge(closeInfo(&state), search(&state))
 
+        default:
+            return reduceSearchScope(&state, action)
+        }
+    }
+
+    func reduceSearchScope(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .searchScopeChanged(scope):
             guard scope != state.searchScope else { return .none }
             state.searchScope = scope
@@ -87,11 +96,18 @@ extension BrowseFeature {
         case let .searchVolumesResponse(.success(page), _):
             state.volumeSearch.phase = .loaded
             state.volumeSearch.results = Array(
-                IdentifiedArray(page.items, id: \.id, uniquingIDsWith: { first, _ in first })
+                IdentifiedArrayOf.firstWins(page.items)
             )
             state.volumeSearch.shortfall = SearchShortfall(page)
             return .none
 
+        default:
+            return reduceSearchFilters(&state, action)
+        }
+    }
+
+    func reduceSearchFilters(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .searchVolumesResponse(.failure(error), _):
             state.volumeSearch.results = []
             state.volumeSearch.shortfall = nil
@@ -128,6 +144,19 @@ extension BrowseFeature {
             state.selectedFolderCategories = []
             return .none
 
+        case let .searchResultInspected(result):
+            guard state.isSearching else { return .none }
+            let load = loadInfo(&state, item: result.actionItem)
+            state.infoSource = .search(result)
+            return load
+
+        default:
+            return reduceSearchResults(&state, action)
+        }
+    }
+
+    func reduceSearchResults(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .searchResultTapped(result):
             guard !result.isDirectory else {
                 // Opening a folder ends the search, as in Finder, so the search never carries
@@ -160,7 +189,7 @@ extension BrowseFeature {
             state.searchPhase = .loaded
             state.elsewherePhase = .idle
             state.elsewhereResults = []
-            state.searchResults = IdentifiedArray(page.items, id: \.id, uniquingIDsWith: { first, _ in first })
+            state.searchResults = IdentifiedArrayOf.firstWins(page.items)
             state.searchAnsweredTerm = term
             state.searchShortfall = SearchShortfall(page)
             // Drop any selected category the new results no longer contain, so the filter
@@ -172,6 +201,13 @@ extension BrowseFeature {
             where term != SearchTerm(state.searchQuery).text || state.elsewherePhase != .loading:
             return .none
 
+        default:
+            return reduceElsewhereAndSort(&state, action)
+        }
+    }
+
+    func reduceElsewhereAndSort(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .searchElsewhereResponse(.success(page), _):
             let folderPrefix = state.directoryPath + "/"
             state.elsewhereResults = page.items.filter { !$0.id.hasPrefix(folderPrefix) }

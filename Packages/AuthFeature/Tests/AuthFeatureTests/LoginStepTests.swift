@@ -1,4 +1,6 @@
 @testable import AuthFeature
+import DesignSystem
+import Localization
 import Testing
 
 @Suite("LoginStep")
@@ -16,5 +18,18 @@ struct LoginStepTests {
         #expect(LoginStep.server.state(current: current) == .done)
         #expect(LoginStep.logIn.state(current: current) == .current)
         #expect(LoginStep.code.state(current: current) == .upcoming)
+    }
+}
+
+@Suite("LoginPhase display")
+struct LoginPhaseDisplayTests {
+    @Test("SSO button is outlined unless it is the only way in or has succeeded", arguments: [
+        (LoginFormFeature.OIDCPhase.idle, false, false),
+        (.idle, true, true),
+        (.authenticating, false, false),
+        (.success, false, true),
+    ])
+    func ssoStyle(phase: LoginFormFeature.OIDCPhase, isSSOOnly: Bool, isPrimary: Bool) {
+        #expect((phase.buttonStyle(isSSOOnly: isSSOOnly) == .primary) == isPrimary)
     }
 }

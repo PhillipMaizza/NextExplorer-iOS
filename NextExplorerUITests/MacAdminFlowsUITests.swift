@@ -11,12 +11,14 @@
 
         private static let tokenName = "backup script"
 
-        func testTwoFactorTurnsOnFromTheAccountPanel() {
+        func testTwoFactorTurnsOnFromSettings() {
             let app = launchApp()
             XCTAssertTrue(text(Fixture.folder, in: app).waitToAppear())
-            let row = app.descendants(matching: .any)[AccessibilityIdentifiers.Settings.twoFactorRow].firstMatch
-            openAccountPanel(in: app, until: row)
-            row.click()
+            let manage = app.labeledButton(L10n.TwoFactor.manageButton)
+            openSettingsWindow(in: app, until: settingsWindow(in: app))
+            settingsWindow(in: app).buttons.labeled(L10n.Settings.sectionAccounts).click()
+            XCTAssertTrue(manage.waitToAppear(), "Accounts lists Two-Factor Authentication")
+            manage.click()
 
             let turnOn = app.labeledButton(L10n.TwoFactor.turnOnButton)
             XCTAssertTrue(turnOn.waitToAppear(), "2FA opens on the off state")
@@ -34,15 +36,14 @@
         }
 
         func testAnAPITokenIsMadeAndRevokedInSettings() {
-            let app = launchApp()
+            let app = launchApp(empty: [.apiTokens])
             XCTAssertTrue(text(Fixture.folder, in: app).waitToAppear())
-            let tokensRow = app.labeledButton(L10n.ApiTokens.navigationTitle)
-            openAccountPanel(in: app, until: tokensRow)
-            tokensRow.click()
+            openSettingsWindow(in: app, until: settingsWindow(in: app))
+            selectSettingsPane(L10n.ApiTokens.navigationTitle, in: app)
 
             let empty = text(L10n.ApiTokens.emptyTitle, in: app)
             XCTAssertTrue(empty.waitToAppear(), "An account with no tokens says so")
-            app.labeledButton(L10n.ellipsized(L10n.ApiTokens.newButton)).click()
+            app.labeledButton(L10n.ApiTokens.newButton).click()
             let name = app.textFields[AccessibilityIdentifiers.Settings.apiTokenNameField].firstMatch
             XCTAssertTrue(name.waitToAppear(), "New Token opens the form")
             name.click()
@@ -59,7 +60,7 @@
             XCTAssertTrue(text(Self.tokenName, in: app).waitToAppear(), "The token is listed")
 
             let menu = app.menuButtons.titled(L10n.ApiTokens.menuAccessibilityLabel(Self.tokenName))
-            let revoke = app.menuItems[L10n.ellipsized(L10n.ApiTokens.revokeAction)]
+            let revoke = app.menuItems[L10n.ApiTokens.revokeAction]
             openMenu({ menu.click() }, until: revoke)
             revoke.click()
             let confirm = app.buttons[AccessibilityIdentifiers.Alert.confirm].firstMatch
@@ -86,7 +87,9 @@
             let password = sheet.secureTextFields[L10n.Common.password].firstMatch
             password.click()
             password.typeText(Fixture.accountPassword)
-            sheet.buttons.labeled(L10n.UserManagement.createSubmit).click()
+            let create = sheet.buttons.labeled(L10n.UserManagement.createSubmit)
+            create.waitForFrameToSettle()
+            create.click()
 
             XCTAssertTrue(sheet.waitToVanish(), "Creating closes the form")
             XCTAssertTrue(app.buttons.containing(NewUser.email).waitToAppear(), "The new user is listed")

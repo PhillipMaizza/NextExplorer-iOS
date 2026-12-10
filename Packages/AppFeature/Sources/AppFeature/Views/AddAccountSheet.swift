@@ -1,17 +1,7 @@
 import AuthFeature
 import ComposableArchitecture
 import DesignSystem
-import Localization
 import SwiftUI
-
-#if os(macOS)
-    private enum Metrics {
-        static let width: CGFloat = 520
-        static let height: CGFloat = 640
-        static let cancelTrailing: CGFloat = .space32
-        static let cancelBottom: CGFloat = .space24
-    }
-#endif
 
 /// The login sheet for adding another server while signed in. On the Mac both the main
 /// window and the Settings window host it, and the one that was active when Add Account was
@@ -21,6 +11,8 @@ struct AddAccountSheet: ViewModifier {
 
     #if os(macOS)
         @State private var isSheetOwner = false
+    #else
+        @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     #endif
 
     private var shouldShowSheet: Bool {
@@ -28,24 +20,6 @@ struct AddAccountSheet: ViewModifier {
             isSheetOwner
         #else
             true
-        #endif
-    }
-
-    /// The Mac adds an account in a dialog sized sheet, where the accent flood into the app has
-    /// nothing to reveal.
-    private var shouldAddAccountInDialog: Bool {
-        #if os(macOS)
-            true
-        #else
-            false
-        #endif
-    }
-
-    private var closeAction: (() -> Void)? {
-        #if os(iOS)
-            { store.send(.addAccount(.dismiss)) }
-        #else
-            nil
         #endif
     }
 
@@ -66,21 +40,10 @@ struct AddAccountSheet: ViewModifier {
                 LoginFormView(
                     store: addAccountStore,
                     shouldAutoFocus: true,
-                    shouldFloodIntoApp: !shouldAddAccountInDialog,
-                    hasStepsSidebar: false,
-                    onClose: closeAction
+                    presentation: .addAccount(onClose: { store.send(.addAccount(.dismiss)) })
                 )
-                #if os(macOS)
-                // A Mac sheet sizes to its content's ideal size, which the flexible login
-                // layout collapses to nothing; and there is no swipe down, so it needs Cancel.
-                .frame(width: Metrics.width, height: Metrics.height)
-                .overlay(alignment: .bottomTrailing) {
-                    Button(L10n.Common.cancel) { store.send(.addAccount(.dismiss)) }
-                        .buttonStyle(.macDS(.secondary, size: .small))
-                        .keyboardShortcut(.cancelAction)
-                        .padding(.trailing, Metrics.cancelTrailing)
-                        .padding(.bottom, Metrics.cancelBottom)
-                }
+                #if os(iOS)
+                .environment(\.horizontalSizeClass, horizontalSizeClass)
                 #endif
             }
         #if os(macOS)

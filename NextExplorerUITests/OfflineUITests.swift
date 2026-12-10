@@ -1,4 +1,5 @@
 #if os(iOS)
+    import Localization
     import XCTest
 
     /// Critical path for offline downloads: the Settings row opens the chooser, selecting a file enables
@@ -10,9 +11,8 @@
             let settings = SettingsScreen(app: app)
             selectTab(TabBar(app: app).settings, until: settings.root)
 
-            // With nothing downloaded yet Offline is a single item, so its Settings row opens the picker.
-            XCTAssertTrue(scrollTo(settings.pageRow(.offline), in: app))
-            settings.pageRow(.offline).tap()
+            let entry = downloadEntry(in: settings, app: app)
+            entry.tap()
 
             let picker = OfflineSelectionScreen(app: app)
             XCTAssertTrue(picker.itemRow("vacation.jpg").waitToAppear())
@@ -23,9 +23,20 @@
 
             picker.downloadButton.tap()
             XCTAssertTrue(
-                settings.pageRow(.offline).waitToAppear(),
+                entry.waitToAppear(),
                 "Confirming should dismiss the picker back to Settings"
             )
+        }
+
+        private func downloadEntry(in settings: SettingsScreen, app: XCUIApplication) -> XCUIElement {
+            guard settings.listsCategories else {
+                XCTAssertTrue(scrollTo(settings.pageRow(.offline), in: app))
+                return settings.pageRow(.offline)
+            }
+            settings.category(L10n.Settings.sectionStorage).tap()
+            let button = app.buttons[L10n.Offline.settingsRow].firstMatch
+            XCTAssertTrue(scrollTo(button, in: app))
+            return button
         }
     }
 #endif

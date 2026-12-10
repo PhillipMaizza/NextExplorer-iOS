@@ -1,3 +1,4 @@
+import CoreModels
 @testable import FilesFeature
 import Foundation
 import Testing
@@ -17,7 +18,7 @@ struct UploadStagingFolderTests {
 
     @Test
     func aDroppedFolderExpandsIntoItsFilesWithRelativeNames() throws {
-        let source = try temporaryFolder().appendingPathComponent("Trip", isDirectory: true)
+        let source = try temporaryFolder().appendingPathComponent(TestFolder.trip, isDirectory: true)
         try write("a", to: source.appendingPathComponent(TestFile.aText))
         try write("b", to: source.appendingPathComponent("Day 1/b.txt"))
         try write("hidden", to: source.appendingPathComponent(".DS_Store"))
@@ -35,11 +36,11 @@ struct UploadStagingFolderTests {
     @Test
     func aSingleFileKeepsItsPlainName() throws {
         let folder = try temporaryFolder()
-        let file = folder.appendingPathComponent(TestFile.report)
+        let file = folder.appendingPathComponent(SampleName.reportPDF)
         try write("pdf", to: file)
 
         let files = try UploadStagingLocation.stage(file, into: temporaryFolder())
 
-        #expect(files.map(\.fileName) == [TestFile.report])
+        #expect(files.map(\.fileName) == [SampleName.reportPDF])
     }
 }

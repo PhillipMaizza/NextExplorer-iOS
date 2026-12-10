@@ -30,7 +30,7 @@ enum BrowseFixtures {
     /// What a screen hands the app shell, for the tests that follow requests upward.
     static let upload = PendingUpload(
         id: UUID(0),
-        fileURL: URL(fileURLWithPath: "/tmp/a.txt"),
+        fileURL: URL(fileURLWithPath: TestPath.tmpAText),
         fileName: TestFile.aText,
         destination: TestFolder.docs
     )
@@ -42,7 +42,7 @@ enum BrowseFixtures {
         kind: TestKind.text
     )
     #if os(macOS)
-        static let saveRequest = DownloadSaveRequest(item: textFile, target: .into(URL(fileURLWithPath: "/tmp")))
+        static let saveRequest = DownloadSaveRequest(item: textFile, target: .into(URL(fileURLWithPath: TestPath.tmp)))
     #else
         static let saveRequest = DownloadSaveRequest(item: textFile, target: .device(.files))
     #endif

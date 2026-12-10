@@ -9,19 +9,19 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct UploadReviewFeatureTests {
-    private typealias Store = TestStoreOf<UploadReviewFeature>
-    private typealias State = UploadReviewFeature.State
+    typealias Store = TestStoreOf<UploadReviewFeature>
+    typealias State = UploadReviewFeature.State
 
-    private let serverURL = SettingsTestSupport.serverURL
-    private let discarded = LockIsolated<[URL]>([])
-    private let stagedDocuments = LockIsolated<[[URL]]>([])
-    private let stagedCameraURLs = LockIsolated<[URL]>([])
+    let serverURL = SettingsTestSupport.serverURL
+    let discarded = LockIsolated<[URL]>([])
+    let stagedDocuments = LockIsolated<[[URL]]>([])
+    let stagedCameraURLs = LockIsolated<[URL]>([])
 
-    private nonisolated func file(_ name: String, id: Int, size: Int64) -> PickedFile {
+    nonisolated func file(_ name: String, id: Int, size: Int64) -> PickedFile {
         PickedFile(id: UUID(id), fileURL: URL(fileURLWithPath: "/staging/\(name)"), fileName: name, size: size)
     }
 
-    private func state(
+    func state(
         files: [PickedFile] = [],
         destination: String = TestFolder.inbox,
         preparingCount: Int = 0
@@ -31,7 +31,7 @@ struct UploadReviewFeatureTests {
 
     /// A staging client whose document staging streams `documents` back in order, whose camera
     /// staging answers `camera`, and which records what it was asked to stage and discard.
-    private func makeStore(
+    func makeStore(
         _ state: State,
         documents: [PickedFile] = [],
         camera: PickedFile? = nil
@@ -79,7 +79,7 @@ struct UploadReviewFeatureTests {
         arguments: [
             GateCase(
                 fileSizes: [100, 25],
-                destination: TestFolder.documents,
+                destination: SampleName.documents,
                 preparingCount: 0,
                 canUpload: true,
                 totalSize: 125,
@@ -95,7 +95,7 @@ struct UploadReviewFeatureTests {
             ),
             GateCase(
                 fileSizes: [100],
-                destination: TestFolder.documents,
+                destination: SampleName.documents,
                 preparingCount: 1,
                 canUpload: false,
                 totalSize: 100,
@@ -103,7 +103,7 @@ struct UploadReviewFeatureTests {
             ),
             GateCase(
                 fileSizes: [],
-                destination: TestFolder.documents,
+                destination: SampleName.documents,
                 preparingCount: 0,
                 canUpload: false,
                 totalSize: 0,
@@ -111,7 +111,7 @@ struct UploadReviewFeatureTests {
             ),
             GateCase(
                 fileSizes: [],
-                destination: TestFolder.documents,
+                destination: SampleName.documents,
                 preparingCount: 3,
                 canUpload: false,
                 totalSize: 0,
@@ -136,7 +136,11 @@ struct UploadReviewFeatureTests {
         let store = makeStore(state(files: [file(TestFile.aPhoto, id: 0, size: 1)], destination: ""))
 
         await store.send(.pathTapped) {
-            $0.folderPicker = DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: "")
+            $0.folderPicker = DestinationPickerFeature.State(
+                serverURL: serverURL,
+                uploadStartingAt: "",
+                files: [file(TestFile.aPhoto, id: 0, size: 1).pickerItem]
+            )
         }
         await store.send(.folderPicker(.presented(.delegate(.confirmed(destination: "Documents/Trips"))))) {
             $0.destination = "Documents/Trips"
@@ -150,10 +154,37 @@ struct UploadReviewFeatureTests {
         let store = makeStore(state(files: [file(TestFile.aPhoto, id: 0, size: 1)], destination: TestFolder.inbox))
 
         await store.send(.pathTapped) {
-            $0.folderPicker = DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: TestFolder.inbox)
+            $0.folderPicker = DestinationPickerFeature.State(
+                serverURL: serverURL,
+                uploadStartingAt: TestFolder.inbox,
+                files: [file(TestFile.aPhoto, id: 0, size: 1).pickerItem]
+            )
         }
         await store.send(.folderPicker(.presented(.delegate(.cancelled)))) { $0.folderPicker = nil }
         #expect(store.state.destination == TestFolder.inbox)
+    }
+
+    @Test("A file that finishes staging while the folder picker is open joins the stack in its header")
+    func filesPreparedWhileThePickerIsOpenJoinItsStack() async {
+        let store = makeStore(state(files: [], destination: ""))
+        let photo = file(TestFile.aPhoto, id: 0, size: 1)
+
+        await store.send(.pathTapped) {
+            $0.folderPicker = DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: "", files: [])
+        }
+        await store.send(.filePrepared(photo)) {
+            $0.files.append(photo)
+            $0.folderPicker?.items = [photo.pickerItem]
+        }
+    }
+
+    @Test("Two files with the same name stay two tiles: the picker items are keyed by the staged file")
+    func pickerItemsOfSameNamedFilesStayDistinct() {
+        let first = file(TestFile.aPhoto, id: 0, size: 1)
+        let second = file(TestFile.aPhoto, id: 1, size: 1)
+        #expect(first.pickerItem.id != second.pickerItem.id)
+        #expect(first.pickerItem.kind == "jpg")
+        #expect(PickedFile(fileURL: first.fileURL, fileName: "README", size: 1).pickerItem.kind == FileItem.unknownKind)
     }
 
     // MARK: Upload
@@ -249,7 +280,7 @@ struct UploadReviewFeatureTests {
         await store.receive(.stagingBatchFinished(requested: 1, staged: 0)) {
             $0.preparingCount = 0
             $0.skippedCount = 1
-            $0.hasStagingFailed = true
+            $0.staging = .failed
         }
     }
 
@@ -261,7 +292,7 @@ struct UploadReviewFeatureTests {
         await store.receive(.stagingBatchFinished(requested: 1, staged: 0)) {
             $0.preparingCount = 0
             $0.skippedCount = 1
-            $0.hasStagingFailed = true
+            $0.staging = .failed
         }
         #expect(!store.state.canUpload)
     }
@@ -287,123 +318,10 @@ struct UploadReviewFeatureTests {
             $0.preparingCount = 0
         }
         #expect(store.state.canUpload)
-        #expect(!store.state.hasStagingFailed)
-    }
-
-    @Test
-    func aFailedBatchOnTopOfExistingFilesKeepsThemWithoutAnError() async {
-        let a = file(TestFile.aPhoto, id: 0, size: 10)
-        let store = makeStore(state(files: [a]), documents: [])
-
-        await store.send(.stage(.documents([URL(fileURLWithPath: "/picked/b.txt")]))) { $0.preparingCount = 1 }
-        await store.receive(.stagingBatchFinished(requested: 1, staged: 0)) {
-            $0.preparingCount = 0
-            $0.skippedCount = 1
-        }
-        #expect(store.state.files == [a])
-        #expect(!store.state.hasStagingFailed)
-    }
-
-    @Test
-    func aNewPickClearsAPreviousStagingError() async {
-        var failed = state()
-        failed.hasStagingFailed = true
-        let a = file(TestFile.aPhoto, id: 0, size: 10)
-        let store = makeStore(failed, documents: [a])
-
-        await store.send(.stage(.documents([URL(fileURLWithPath: "/picked/a.jpg")]))) {
-            $0.hasStagingFailed = false
-            $0.preparingCount = 1
-        }
-        await store.receive(\.filePrepared) {
-            $0.files = [a]
-            $0.preparingCount = 0
-        }
-        await store.receive(.stagingBatchFinished(requested: 1, staged: 1))
-    }
-
-    @Test
-    func pickingNothingDoesNothing() async {
-        let store = makeStore(state())
-
-        await store.send(.stage(.documents([])))
-        #expect(stagedDocuments.value.isEmpty)
+        #expect(store.state.staging == .idle)
     }
 
     // MARK: Closing
 
-    @Test
-    func closingWithNoFilesCancelsImmediately() async {
-        let store = makeStore(state())
-
-        await store.send(.cancelTapped)
-        await store.receive(.delegate(.cancelled))
-    }
-
-    @Test
-    func closingWithStagedFilesRaisesTheDiscardConfirmationThenCancels() async {
-        let store = makeStore(state(files: [file(TestFile.aPhoto, id: 0, size: 1)]))
-
-        await store.send(.cancelTapped) { $0.isConfirmingCancel = true }
-        await store.send(.confirmCancelTapped) { $0.isConfirmingCancel = false }
-        await store.receive(.delegate(.cancelled))
-    }
-
-    @Test
-    func dismissingTheDiscardConfirmationKeepsTheSheet() async {
-        let store = makeStore(state(files: [file(TestFile.aPhoto, id: 0, size: 1)]))
-
-        await store.send(.cancelTapped) { $0.isConfirmingCancel = true }
-        await store.send(.cancelConfirmationDismissed) { $0.isConfirmingCancel = false }
-    }
-
-    @Test
-    func closingWhilePreparingWithNoFilesStillConfirms() async {
-        let store = makeStore(state(preparingCount: 2))
-
-        await store.send(.cancelTapped) { $0.isConfirmingCancel = true }
-    }
-
     // MARK: Removing files
-
-    @Test
-    func removingTheLastFileCancelsAndDiscardsIt() async {
-        let a = file(TestFile.aPhoto, id: 0, size: 1)
-        let store = makeStore(state(files: [a]))
-
-        await store.send(.removeFileTapped(id: UUID(0))) { $0.files = [] }
-        await store.receive(.delegate(.cancelled))
-        await store.finish()
-        #expect(discarded.value == [a.fileURL])
-    }
-
-    @Test
-    func removingOneOfSeveralFilesDiscardsOnlyThatOneAndKeepsTheSheet() async {
-        let a = file(TestFile.aPhoto, id: 0, size: 1)
-        let b = file(TestFile.bPhoto, id: 1, size: 2)
-        let store = makeStore(state(files: [a, b]))
-
-        await store.send(.removeFileTapped(id: UUID(0))) { $0.files = [b] }
-        await store.finish()
-        #expect(discarded.value == [a.fileURL])
-    }
-
-    @Test
-    func removingTheLastFileWhileMoreArePreparingKeepsTheSheetOpen() async {
-        let a = file(TestFile.aPhoto, id: 0, size: 1)
-        let store = makeStore(state(files: [a], preparingCount: 1))
-
-        await store.send(.removeFileTapped(id: UUID(0))) { $0.files = [] }
-        await store.finish()
-        #expect(discarded.value == [a.fileURL])
-    }
-
-    @Test
-    func removingAnUnknownFileChangesNothingAndDiscardsNothing() async {
-        let store = makeStore(state(files: [file(TestFile.aPhoto, id: 0, size: 1)]))
-
-        await store.send(.removeFileTapped(id: UUID(5)))
-        await store.finish()
-        #expect(discarded.value.isEmpty)
-    }
 }

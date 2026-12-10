@@ -2,6 +2,7 @@
 common.cancel	Anulează
 common.save	Salvează
 common.edit	Editează
+common.create	Creează
 common.retry	Reîncearcă
 common.delete	Șterge
 common.remove	Elimină
@@ -69,14 +70,14 @@ browse.actionRefreshSize	Reîmprospătează dimensiunea
 browse.actionExtract	Extrage
 browse.actionExtractHere	Extrage aici
 browse.actionVersions	Versiuni
-browse.actionShowAllVersions	Afișează toate versiunile…
+browse.actionShowAllVersions	Afișează toate versiunile
 browse.downloadAsTitle	Descarcă %lld elemente ca
 browse.downloadOneArchive	O arhivă
 browse.downloadSeparateFiles	Fișiere separate
 browse.downloadSeparateFilesHint	Fiecare dosar vine ca ZIP separat.
 browse.downloadSaveTo	Salvează în
 browse.downloadToFilesApp	Fișiere
-browse.downloadToShareSheet	Partajează…
+browse.downloadToShareSheet	Partajează
 browse.actionCompress	Comprimă
 browse.actionDownload	Descarcă
 browse.actionAddToFavorites	Adaugă la favorite
@@ -112,8 +113,8 @@ browse.destinationPickerMoveTitle	Mută în
 browse.destinationPickerConfirmMove	Mută aici
 browse.destinationPickerCopyTitle	Copiază în
 browse.destinationPickerConfirmCopy	Copiază aici
-browse.actionMoveTo	Mută în…
-browse.actionCopyTo	Copiază în…
+browse.actionMoveTo	Mută în
+browse.actionCopyTo	Copiază în
 browse.destinationPickerNoFolders	Niciun dosar aici
 browse.destinationPickerLoadFailed	Nu s-au putut încărca dosarele.
 browse.destinationPickerRecent	Recente
@@ -455,6 +456,8 @@ settings.clearCacheMessage	Aceasta golește previzualizările, miniaturile și l
 settings.signOutAlertTitle	Te deconectezi?
 settings.signOutMessage	Va trebui să te conectezi din nou pentru a-ți accesa fișierele.
 settings.signOutButton	Deconectează-te
+settings.switchAccountButton	Schimbă
+settings.signOutOfAccount	Deconectează %@
 settings.signingOut	Se deconectează…
 settings.dateFormatNavigationTitle	Format dată
 settings.dateFormatShowTime	Afișează ora
@@ -683,7 +686,6 @@ browse.searchTooShort	Tastează cel puțin %lld caractere pentru a căuta în su
 browse.searchStoppedEarly	Căutarea s-a oprit la limita de timp. Acestea sunt rezultatele găsite până acum.
 browse.searchFirstOnly	Primele %lld rezultate. Restrânge căutarea pentru a vedea mai multe.
 browse.searchShowMore	Afișează mai multe
-browse.searchMatchColumn	Potrivire
 browse.searchMatchedByName	Nume
 browse.searchMatchedByContent	Conținut
 browse.searchMatchedByBoth	Nume și conținut
@@ -768,7 +770,7 @@ offline.preferOfflineToggle	Redă copiile descărcate
 offline.preferOfflineSubtitle	Folosește un videoclip descărcat în loc de streaming când este disponibil.
 offline.tunnelSpeedNote	Accesarea serverului printr-un tunel la distanță poate încetini descărcările. Pentru fișiere mari, conectează-te la aceeași rețea și folosește adresa locală a serverului.
 menu.about	Despre NextExplorer
-menu.rateApp	Evaluează NextExplorer…
+menu.rateApp	Evaluează NextExplorer
 menu.support	Asistență NextExplorer
 menu.redo	Refă
 menu.undo	Anulează
@@ -786,7 +788,7 @@ browse.clipboardCutOne	%@ gata de mutat
 browse.clipboardCutMany	%lld elemente gata de mutat
 menu.enclosingFolder	Dosarul părinte
 common.more	Mai multe
-openWith.print	Tipărește…
+openWith.print	Tipărește
 select.slideTipTitle	Glisează pentru a selecta
 select.slideTipMessage	Glisează un deget lateral peste elemente pentru a selecta mai multe deodată.
 settings.rowAppearance	Aspect
@@ -813,12 +815,11 @@ downloadQueue.timeLeft	%@ rămase
 browse.sectionPersonal	Personal
 browse.downloadSavedTo	Salvat în %@
 browse.downloadSavedAllTo	Salvate %1$lld elemente în %2$@
-macSettings.labelFormat	%@:
-macSettings.addAccount	Adaugă cont…
+macSettings.addAccount	Adaugă cont
 macSettings.accountSettings	Setări cont
 macSettings.switchAccountHeader	Schimbă contul
-macSettings.changePassword	Schimbă parola…
-macSettings.signOut	Deconectare…
+macSettings.changePassword	Schimbă parola
+macSettings.signOut	Deconectare
 macSettings.switchAccount	Comută la acest cont
 macSettings.username	Nume de utilizator
 macSettings.email	E-mail
@@ -829,7 +830,7 @@ macSettings.status	Stare
 macSettings.statusSignedIn	Conectat
 macSettings.cache	Cache
 macSettings.cachedFiles	Fișiere din cache
-macSettings.support	Ajutor și asistență…
+macSettings.support	Ajutor și asistență
 macSettings.permission	Permisiune
 macSettings.icon	Pictogramă
 menu.go	Mergi
@@ -845,13 +846,12 @@ fileInfo.rowSoftware	Software
 fileInfo.sectionVersions	Versiuni
 fileInfo.versionsNone	Nicio versiune anterioară
 fileInfo.versionsLoadFailed	Versiunile nu au putut fi încărcate. Verifică conexiunea și încearcă din nou.
-fileInfo.versionRestore	Restaurează…
+fileInfo.versionRestore	Restaurează
 fileInfo.restoreTitle	Restaurezi această versiune?
 fileInfo.restoreMessage	Fișierul revine la starea din %@. Conținutul actual este păstrat ca versiune.
 fileInfo.restoreConfirm	Restaurează
 fileInfo.sectionSharing	Partajare
 fileInfo.notShared	Niciun link de partajare
-fileInfo.createLink	Creează link
 fileInfo.newLink	Link nou
 fileInfo.versionCurrent	Curentă
 fileInfo.quickFavorite	Favorit
@@ -859,10 +859,11 @@ fileInfo.versionActions	Acțiuni versiune
 fileInfo.versionViewText	Vezi textul
 fileInfo.versionTextTruncated	Se afișează doar începutul acestei versiuni.
 fileInfo.versionReplaced	%@ a fost înlocuit.
-fileInfo.versionDownload	Descarcă…
+fileInfo.versionRestored	A fost restaurată o versiune anterioară a %@.
+fileInfo.versionDownload	Descarcă
 fileInfo.versionSaveCopy	Salvează ca copie
-fileInfo.versionRename	Redenumește…
-fileInfo.versionReplace	Înlocuiește alt fișier…
+fileInfo.versionRename	Redenumește
+fileInfo.versionReplace	Înlocuiește alt fișier
 fileInfo.replaceTitle	Înlocuiești acest fișier?
 fileInfo.replaceMessage	%1$@ este înlocuit cu versiunea din %2$@. Conținutul actual este păstrat ca versiune.
 fileInfo.renameTitle	Redenumește versiunea
@@ -870,14 +871,14 @@ fileInfo.renamePlaceholder	Numele versiunii
 fileInfo.versionPin	Păstrează această versiune
 fileInfo.versionUnpin	Nu mai păstra această versiune
 fileInfo.versionKept	Păstrată
-fileInfo.versionDelete	Șterge…
+fileInfo.versionDelete	Șterge
 fileInfo.deleteTitle	Ștergi această versiune?
-fileInfo.deleteAll	Șterge toate versiunile…
+fileInfo.deleteAll	Șterge toate versiunile
 fileInfo.deleteAllTitle	Ștergi toate versiunile?
 fileInfo.deleteMessage	Versiunile șterse dispar definitiv. Fișierul rămâne neschimbat.
-macSettings.choose	Alege…
+macSettings.choose	Alege
 menu.forward	Înainte
-menu.goToFolder	Mergi la dosar…
+menu.goToFolder	Mergi la dosar
 menu.goToFolderTitle	Mergi la dosarul:
 menu.copyPath	Copiază calea
 menu.recentFolders	Dosare recente
@@ -1200,7 +1201,7 @@ versionedFiles.newest	Ultima: %@
 versionedFiles.versionPinned	Fixată
 versionedFiles.versionUnavailable	Indisponibilă
 versionedFiles.versionBy	De %@
-versionedFiles.deleteSelectedNone	Bifează versiunile de șters
+versionedFiles.deleteSelectedNone	Ștergeți selecția
 versionedFiles.deleteSelected	Ștergeți selecția (%lld)
 versionedFiles.deleteAll	Șterge toate versiunile
 versionedFiles.confirmAllTitle	Ștergi fiecare versiune a lui „%@”?
@@ -1286,7 +1287,7 @@ twoFactor.copyCodesButton	Copiază codurile
 twoFactor.copyKeyAccessibilityLabel	Copiază cheia de configurare
 twoFactor.enrollIntro	Scanează acest cod QR cu aplicația ta de autentificare sau introdu cheia manual. Apoi introdu codul din 6 cifre afișat de aplicație.
 twoFactor.keyLabel	Cheie de configurare
-twoFactor.manageButton	Gestionează…
+twoFactor.manageButton	Gestionează
 twoFactor.navigationTitle	Autentificare în doi pași
 twoFactor.newCodesButton	Obține coduri de recuperare noi
 twoFactor.offIntro	Adaugă un al doilea pas la conectare. După parolă, vei introduce un cod dintr-o aplicație de autentificare.
@@ -1320,7 +1321,6 @@ search.onDevice	Pe dispozitiv
 search.remote	La distanță
 search.inOtherFolders	În alte dosare
 search.volumes	Volume
-search.noMatchesAnywhere	Niciun rezultat nicăieri pentru „%@”.
 search.nothingInThisFolder	Nimic din acest dosar nu se numește și nu conține „%@”.
 search.showAllEverywhere	Afișează toate rezultatele de peste tot
 offline.tabEmpty	Încă nu este nimic disponibil offline. Alege „Disponibil offline” pentru un fișier sau un dosar.
@@ -1388,7 +1388,7 @@ trash.deletedByShareLink	Link de partajare
 trash.deletedByUnknown	Necunoscut
 trash.deletedBy	Șters de %@
 trash.restore	Restaurează
-trash.restoreTo	Restaurează în…
+trash.restoreTo	Restaurează în
 trash.restoreToTitle	Restaurează în
 trash.restoreHere	Restaurează aici
 trash.restoreFolder	Restaurează tot dosarul
@@ -1539,6 +1539,7 @@ requireSignIn.toggle	Solicită autentificarea
 # Mac empty state guides.
 emptyGuide.goToBrowse	Mergi la Explorează
 emptyGuide.favoritesTitle	Dosarele la un clic distanță
+emptyGuide.favoritesTitleTouch	Dosarele la o atingere distanță
 emptyGuide.favoritesBody	Fă clic dreapta pe un dosar în Explorează și alege „%1$@”.\nApare aici, iar „%2$@” îi dă un nume, o culoare și o pictogramă proprii.
 emptyGuide.favoritesBodyTouch	Ține apăsat pe un dosar în Explorează și alege „%1$@”.\nApare aici, iar „%2$@” îi dă un nume, o culoare și o pictogramă proprii.
 emptyGuide.sharedTitle	Partajează cu un link
@@ -1578,7 +1579,12 @@ emptyGuide.serverProblemTitle	Serverul a întâmpinat o problemă
 emptyGuide.serverProblemBody	Dosarul nu a putut fi deschis acum. Serverul poate fi ocupat sau în curs de repornire, așa că o nouă încercare de obicei reușește.
 emptyGuide.goBack	Înapoi
 emptyGuide.errorCode	Eroare %lld
-browse.serverProblemFooter	Serverul a întâmpinat o problemă.
+emptyGuide.searchNoMatchesTitle	Niciun rezultat pentru „%@”
+emptyGuide.searchNoMatchesTip	Verifică ortografia sau caută în toate dosarele.
+emptyGuide.searchNoMatchesAnywhereTip	Verifică ortografia sau încearcă o parte din nume.
+emptyGuide.searchFailedTitle	Căutarea nu s-a terminat
+emptyGuide.clearSearch	Golește căutarea
+emptyGuide.searchFailedBanner	Căutarea pe server nu s-a terminat.
 settings.sectionFolders	Dosare
 browse.actionOpenAtLaunch	Deschide la pornire
 browse.actionStopOpeningAtLaunch	Nu mai deschide la pornire
@@ -1588,7 +1594,8 @@ settings.rowOpensAtLaunch	Se deschide la pornire
 settings.launchFolderTopLevel	Nivel superior
 settings.launchFolderClear	Șterge
 settings.launchFolderFooter	Ține apăsat pe un dosar și alege Deschide la pornire, sau atinge dosarul de mai sus, pentru a schimba. Doar pentru %@ pe acest server.
-settings.launchFolderFooterMac	Fă clic dreapta pe un dosar și alege Deschide la pornire, sau fă clic pe Alege…, pentru a schimba.
+settings.launchFolderFooterMac	Fă clic dreapta pe un dosar și alege Deschide la pornire, sau fă clic pe Alege, pentru a schimba.
+settings.launchFolderFooterTouch	Ține apăsat pe un dosar și alege Deschide la pornire, sau atinge Alege, pentru a schimba.
 settings.launchFolderAccount	Pentru %@ pe acest server
 media.playbackSpeed	Viteză de redare
 media.speedValue	%@×
@@ -1598,3 +1605,26 @@ officeEditor.saving	Se salvează…
 officeEditor.saved	Toate modificările au fost salvate
 officeEditor.viewOnly	Doar citire
 browse.actionPreview	Previzualizare
+browse.searchInspectorTitle	Niciun rezultat selectat
+browse.searchInspectorTip	Selectează un rezultat pentru a vedea unde se află și ce s-a potrivit.
+fileInfo.rowMatched	Potrivire
+fileInfo.rowLine	Rândul
+fileInfo.quickShowInFolder	Afișează în dosar
+emptyGuide.listFailedTitle	Serverul nu a putut fi contactat
+emptyGuide.listFailedChecks	Verifică aceste lucruri, apoi încearcă din nou:
+emptyGuide.listFailedNetwork	Wi-Fi sau altă rețea este activă
+emptyGuide.listFailedVPN	VPN-ul este conectat, dacă serverul are nevoie de el
+emptyGuide.listFailedServer	Serverul rulează la %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Deschide Offline
+emptyGuide.listFailedOfflineTitle	Ești offline
+emptyGuide.listFailedServerBody	Poate fi ocupat sau în curs de repornire, așa că o nouă încercare reușește de obicei.
+emptyGuide.listFailedNoAccessTitle	Nu ai acces
+emptyGuide.listFailedNoAccessBody	Cere administratorului serverului să dea acces contului tău.
+emptyGuide.listFailedOtherTitle	Lista nu a putut fi încărcată
+emptyGuide.listFailedOtherBody	Încearcă din nou peste puțin timp. Dacă se repetă, detaliile de mai jos ajută administratorul serverului.
+macSettings.addAccountOnHeader	Adaugă un cont pe
+macSettings.anotherServer	Alt server
+macSettings.anotherServerDetail	Introdu adresa unui server
+login.errorAccountAlreadyAdded	Ești deja conectat ca %@. Comută la acel cont.
+common.saveFailed	Nu s-a putut salva. Încearcă din nou.

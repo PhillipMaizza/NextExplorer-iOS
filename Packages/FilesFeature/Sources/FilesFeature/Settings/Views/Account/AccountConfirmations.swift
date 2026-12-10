@@ -10,14 +10,10 @@ import SwiftUI
 /// each sheet is dismiss disabled and only closes through `DSAlertSheet`'s own buttons, which
 /// drive the reducer directly. Sign out tears down the whole authenticated scope on confirm, so
 /// a SwiftUI initiated dismiss would land in a dead store.
-private enum Metrics {
-    static let sheetMinWidth: CGFloat = 440
-    static let sheetMinHeight: CGFloat = 520
-}
-
 struct AccountConfirmations: ViewModifier {
     let store: StoreOf<SettingsFeature>
     var isEnabled = true
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     #if os(macOS)
         /// The main window and the Settings window both host these; the one that was active when
@@ -46,11 +42,15 @@ struct AccountConfirmations: ViewModifier {
         #endif
     }
 
-    /// Only the Mac window host presents Change Password; iOS pushes it inside Settings.
+    private var shouldHostSheets: Bool {
+        Self.isHostedByWindow || isRegularLayout
+    }
+
+    /// The Mac window and the iPad Settings present Change Password as a sheet; the iPhone pushes it inside Settings.
     private var changePasswordSheet: Binding<StoreOf<ChangePasswordFeature>?> {
         Binding(
             get: {
-                guard shouldShowPrompts, Self.isHostedByWindow else { return nil }
+                guard shouldShowPrompts, shouldHostSheets else { return nil }
                 return store.scope(state: \.changePassword, action: \.changePassword.presented)
             },
             set: { newValue in
@@ -64,7 +64,7 @@ struct AccountConfirmations: ViewModifier {
     private var twoFactorSheet: Binding<StoreOf<TwoFactorFeature>?> {
         Binding(
             get: {
-                guard shouldShowPrompts, Self.isHostedByWindow else { return nil }
+                guard shouldShowPrompts, shouldHostSheets else { return nil }
                 return store.scope(state: \.twoFactor, action: \.twoFactor.presented)
             },
             set: { newValue in
@@ -75,78 +75,66 @@ struct AccountConfirmations: ViewModifier {
         )
     }
 
+    private var signOutSheet: DSAlertSheet {
+        DSAlertSheet(
+            icon: .signOut,
+            title: L10n.Settings.signOutAlertTitle,
+            message: L10n.Settings.signOutMessage,
+            confirmTitle: L10n.Settings.signOutButton,
+            role: .destructive,
+            isConfirmLoading: store.isSigningOut,
+            onConfirm: { store.send(.confirmSignOutTapped) },
+            onDismiss: { store.send(.cancelSignOutTapped) }
+        )
+    }
+
+    private var removeAccountSheet: DSAlertSheet {
+        DSAlertSheet(
+            icon: .signOut,
+            title: L10n.Settings.accountSignOutTitle,
+            message: L10n.Settings.accountSignOutMessage(store.accountPendingRemoval?.displayName ?? ""),
+            confirmTitle: L10n.Settings.signOutButton,
+            role: .destructive,
+            onConfirm: { store.send(.removeAccountConfirmed) },
+            onDismiss: { store.send(.removeAccountCancelled) }
+        )
+    }
+
+    private var discardSwitchSheet: DSAlertSheet {
+        DSAlertSheet(
+            icon: .warning,
+            title: L10n.EditShare.discardTitle,
+            message: L10n.TextPreview.unsavedMessage,
+            confirmTitle: L10n.EditShare.discard,
+            dismissTitle: L10n.EditShare.keepEditing,
+            role: .destructive,
+            onConfirm: { store.send(.switchDiscardingChangesConfirmed) },
+            onDismiss: { store.send(.switchDiscardingChangesCancelled) }
+        )
+    }
+
     func body(content: Content) -> some View {
         content
             .sheet(item: twoFactorSheet) { twoFactorStore in
-                #if os(macOS)
-                    MacTwoFactorSheet(store: twoFactorStore) { store.send(.twoFactor(.dismiss)) }
-                #else
-                    NavigationStack {
-                        TwoFactorView(store: twoFactorStore)
-                            .toolbar {
-                                ToolbarItem(placement: .cancellationAction) {
-                                    Button(L10n.Common.done) { store.send(.twoFactor(.dismiss)) }
-                                }
-                            }
-                    }
-                    .frame(minWidth: Metrics.sheetMinWidth, minHeight: Metrics.sheetMinHeight)
-                #endif
+                RegularTwoFactorSheet(store: twoFactorStore) { store.send(.twoFactor(.dismiss)) }
             }
             .sheet(item: changePasswordSheet) { passwordStore in
-                #if os(macOS)
-                    MacChangePasswordSheet(store: passwordStore) { store.send(.changePassword(.dismiss)) }
-                #else
-                    NavigationStack {
-                        ChangePasswordView(store: passwordStore)
-                    }
-                    .frame(minWidth: Metrics.sheetMinWidth, minHeight: Metrics.sheetMinHeight)
-                #endif
+                RegularChangePasswordSheet(store: passwordStore) { store.send(.changePassword(.dismiss)) }
             }
             .dsAlert(isPresented: Binding(get: { shouldShowPrompts && store.isConfirmingSignOut }, set: { _ in })) {
-                DSAlertSheet(
-                    icon: .signOut,
-                    title: L10n.Settings.signOutAlertTitle,
-                    message: L10n.Settings.signOutMessage,
-                    confirmTitle: L10n.Settings.signOutButton,
-                    dismissTitle: L10n.Common.cancel,
-                    role: .destructive,
-                    isConfirmLoading: store.isSigningOut,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onConfirm: { store.send(.confirmSignOutTapped) },
-                    onDismiss: { store.send(.cancelSignOutTapped) }
-                )
+                signOutSheet
             }
             .dsAlert(isPresented: Binding(
                 get: { shouldShowPrompts && store.accountPendingRemoval != nil },
                 set: { _ in }
             )) {
-                DSAlertSheet(
-                    icon: .signOut,
-                    title: L10n.Settings.accountSignOutTitle,
-                    message: L10n.Settings.accountSignOutMessage(store.accountPendingRemoval?.displayName ?? ""),
-                    confirmTitle: L10n.Settings.signOutButton,
-                    dismissTitle: L10n.Common.cancel,
-                    role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onConfirm: { store.send(.removeAccountConfirmed) },
-                    onDismiss: { store.send(.removeAccountCancelled) }
-                )
+                removeAccountSheet
             }
             .dsAlert(isPresented: Binding(
                 get: { shouldShowPrompts && store.accountPendingSwitch != nil },
                 set: { _ in }
             )) {
-                DSAlertSheet(
-                    icon: .warning,
-                    title: L10n.EditShare.discardTitle,
-                    message: L10n.TextPreview.unsavedMessage,
-                    confirmTitle: L10n.EditShare.discard,
-                    dismissTitle: L10n.EditShare.keepEditing,
-                    role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onConfirm: { store.send(.switchDiscardingChangesConfirmed) },
-                    onDismiss: { store.send(.switchDiscardingChangesCancelled) }
-                )
+                discardSwitchSheet
             }
         #if os(macOS)
             .onWindowPromptChange(for: AccountConfirmations.self, of: isPromptPending) { _, isOwner in
@@ -159,7 +147,7 @@ struct AccountConfirmations: ViewModifier {
 @MainActor
 private func confirmationsPreview(_ mutate: (inout SettingsFeature.State) -> Void) -> some View {
     var state = SettingsFeature.State(
-        serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.cloudURL,
         user: User.preview
     )
     mutate(&state)
@@ -171,7 +159,11 @@ private func confirmationsPreview(_ mutate: (inout SettingsFeature.State) -> Voi
 }
 
 #Preview("Sign out") {
-    confirmationsPreview { $0.isConfirmingSignOut = true }
+    confirmationsPreview { $0.accountChange = .confirmingSignOut }
+}
+
+#Preview("Sign out failed") {
+    confirmationsPreview { $0.accountChange = .signOutFailed }
 }
 
 #Preview("Change password") {

@@ -47,7 +47,7 @@ struct BrowseSortAndVisibilityTests {
     private nonisolated static let small = BrowseFixtures.file("small.txt", size: 10)
     private nonisolated static let large = BrowseFixtures.file("large.txt", size: 1_000)
     private nonisolated static let photo = BrowseFixtures.file(TestFile.photo)
-    private nonisolated static let notes = BrowseFixtures.file(TestFile.notes)
+    private nonisolated static let notes = BrowseFixtures.file(SampleName.notesText)
     private nonisolated static let fileA = BrowseFixtures.file(TestFile.aText)
     private nonisolated static let fileB = BrowseFixtures.file(TestFile.bText)
 
@@ -89,13 +89,13 @@ struct BrowseSortAndVisibilityTests {
                 option: .kind,
                 direction: .ascending,
                 items: [notes, photo],
-                expected: [TestFile.photo, TestFile.notes]
+                expected: [TestFile.photo, SampleName.notesText]
             ),
             SortCase(
                 option: .kind,
                 direction: .descending,
                 items: [photo, notes],
-                expected: [TestFile.notes, TestFile.photo]
+                expected: [SampleName.notesText, TestFile.photo]
             ),
         ]
     )
@@ -120,18 +120,37 @@ struct BrowseSortAndVisibilityTests {
         #expect(state.displayedItems.map(\.name) == ["zzz", "aaa.txt"])
     }
 
-    @Test("Items of equal size sorted descending are neither lost nor duplicated")
+    @Test("Many items of equal size sorted descending are neither lost nor duplicated")
     func equalSizesDoNotCrashOrReorderUnpredictablyWhenDescending() {
         // Regression: negating a `<` comparator to build `>` breaks `sorted`'s strict weak ordering
         // exactly when two elements compare equal. Only the membership is asserted, not the tie order.
+        let names = (0 ..< 64).map { "file\($0).txt" }
         let state = makeState(
             sortOption: .size,
             sortDirection: .descending,
-            items: [BrowseFixtures.file(TestFile.aText, size: 100), BrowseFixtures.file(TestFile.bText, size: 100)]
+            items: names.map { BrowseFixtures.file($0, size: 100) }
         )
 
-        #expect(Set(state.displayedItems.map(\.name)) == [TestFile.aText, TestFile.bText])
-        #expect(state.displayedItems.count == 2)
+        #expect(state.displayedItems.count == names.count)
+        #expect(Set(state.displayedItems.map(\.name)) == Set(names))
+    }
+
+    @Test("A narrowed listing keeps reading, sharing and downloading and drops every write")
+    func narrowedAccessKeepsOnlyTheReadRights() {
+        #expect(
+            BrowseFeature.shownAccess(BrowseTestSupport.fullAccess, isNarrowed: true) == FileAccess(
+                canRead: true,
+                canWrite: false,
+                canUpload: false,
+                canDelete: false,
+                canShare: true,
+                canDownload: true,
+                canCreateFolder: false,
+                canCreateFile: false
+            )
+        )
+        #expect(BrowseFeature.shownAccess(BrowseTestSupport.fullAccess, isNarrowed: false) == BrowseTestSupport
+            .fullAccess)
     }
 
     // MARK: Hidden files
@@ -147,14 +166,14 @@ struct BrowseSortAndVisibilityTests {
 
     private nonisolated static let hiddenCases = [
         HiddenCase(shouldShowHiddenFiles: false, expected: ["visible.txt"]),
-        HiddenCase(shouldShowHiddenFiles: true, expected: ["visible.txt", ".hidden"]),
+        HiddenCase(shouldShowHiddenFiles: true, expected: ["visible.txt", TestFile.hiddenFile]),
     ]
 
     @Test("Hidden files show only when the preference is on", arguments: hiddenCases)
     func hiddenFilesFollowThePreference(_ hidden: HiddenCase) {
         let state = makeState(
             shouldShowHiddenFiles: hidden.shouldShowHiddenFiles,
-            items: [BrowseFixtures.file("visible.txt"), BrowseFixtures.file(".hidden", kind: TestKind.text)]
+            items: [BrowseFixtures.file("visible.txt"), BrowseFixtures.file(TestFile.hiddenFile, kind: TestKind.text)]
         )
 
         #expect(Set(state.displayedItems.map(\.name)) == hidden.expected)
@@ -166,7 +185,7 @@ struct BrowseSortAndVisibilityTests {
         var state = makeState(shouldShowHiddenFiles: hidden.shouldShowHiddenFiles)
         state.searchResults = [
             SearchResultItem(name: "visible.txt", path: "", kind: TestKind.text),
-            SearchResultItem(name: ".hidden", path: "", kind: TestKind.text),
+            SearchResultItem(name: TestFile.hiddenFile, path: "", kind: TestKind.text),
         ]
 
         #expect(Set(state.displayedSearchResults?.map(\.name) ?? []) == hidden.expected)

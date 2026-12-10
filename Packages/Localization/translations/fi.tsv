@@ -2,6 +2,7 @@
 common.cancel	Peruuta
 common.save	Tallenna
 common.edit	Muokkaa
+common.create	Luo
 common.retry	Yritä uudelleen
 common.delete	Poista
 common.remove	Poista
@@ -72,14 +73,14 @@ browse.actionRename	Nimeä uudelleen
 browse.actionExtract	Pura
 browse.actionExtractHere	Pura tähän
 browse.actionVersions	Versiot
-browse.actionShowAllVersions	Näytä kaikki versiot…
+browse.actionShowAllVersions	Näytä kaikki versiot
 browse.downloadAsTitle	Lataa %lld kohdetta muodossa
 browse.downloadOneArchive	Yksi arkisto
 browse.downloadSeparateFiles	Erilliset tiedostot
 browse.downloadSeparateFilesHint	Jokainen kansio tulee omana ZIP-tiedostonaan.
 browse.downloadSaveTo	Tallenna kohteeseen
 browse.downloadToFilesApp	Tiedostot
-browse.downloadToShareSheet	Jaa…
+browse.downloadToShareSheet	Jaa
 browse.actionCompress	Pakkaa
 browse.actionDownload	Lataa
 browse.actionAddToFavorites	Lisää suosikkeihin
@@ -118,8 +119,8 @@ browse.destinationPickerMoveTitle	Siirrä kohteeseen
 browse.destinationPickerConfirmMove	Siirrä tänne
 browse.destinationPickerCopyTitle	Kopioi kohteeseen
 browse.destinationPickerConfirmCopy	Kopioi tänne
-browse.actionMoveTo	Siirrä kohteeseen…
-browse.actionCopyTo	Kopioi kohteeseen…
+browse.actionMoveTo	Siirrä kohteeseen
+browse.actionCopyTo	Kopioi kohteeseen
 browse.destinationPickerNoFolders	Ei kansioita täällä
 browse.destinationPickerLoadFailed	Kansioita ei voitu ladata.
 browse.destinationPickerMoveItems#one	Siirrä %lld kohde
@@ -560,7 +561,7 @@ versionedFiles.newest	Viimeisin: %@
 versionedFiles.versionPinned	Kiinnitetty
 versionedFiles.versionUnavailable	Ei saatavilla
 versionedFiles.versionBy	Tekijä: %@
-versionedFiles.deleteSelectedNone	Rastita poistettavat versiot
+versionedFiles.deleteSelectedNone	Poista valitut
 versionedFiles.deleteSelected	Poista valitut (%lld)
 versionedFiles.deleteAll	Poista kaikki versiot
 versionedFiles.confirmAllTitle	Poistetaanko kaikki kohteen "%@" versiot?
@@ -633,6 +634,8 @@ settings.clearCacheMessage	Tämä tyhjentää tämän tilin offline-käytössä 
 settings.signOutAlertTitle	Kirjaudutaanko ulos?
 settings.signOutMessage	Sinun on kirjauduttava uudelleen sisään päästäksesi tiedostoihisi. Tämän laitteen välimuistissa olevat esikatselut, pikkukuvat ja tallennetut kansioluettelot tyhjennetään.
 settings.signOutButton	Kirjaudu ulos
+settings.switchAccountButton	Vaihda
+settings.signOutOfAccount	Kirjaa ulos %@
 settings.signingOut	Kirjaudutaan ulos…
 settings.sectionAccounts	Tilit
 settings.addAccount	Lisää tili
@@ -871,7 +874,7 @@ twoFactor.passwordNewCodesIntro	Syötä salasanasi korvataksesi palautuskoodisi.
 twoFactor.passwordTurnOffIntro	Syötä salasanasi poistaaksesi kaksivaiheisen tunnistautumisen käytöstä.
 twoFactor.passwordField	Salasana
 twoFactor.passwordConfirmButton	Vahvista
-twoFactor.manageButton	Hallinnoi…
+twoFactor.manageButton	Hallinnoi
 apiTokens.navigationTitle	API-tunnukset
 apiTokens.intro	API-tunnusten avulla komentosarjat ja muut työkalut voivat käyttää tiliäsi ilman salasanaasi. Tunnus tekee vain sen, minkä sen käyttöoikeus sallii, ja voit perua sen milloin tahansa.
 apiTokens.emptyTitle	Ei API-tunnuksia
@@ -947,7 +950,6 @@ browse.searchTooShort	Kirjoita vähintään %lld merkkiä hakeaksesi alikansiois
 browse.searchStoppedEarly	Haku pysähtyi aikarajaansa. Nämä ovat toistaiseksi löydetyt tulokset.
 browse.searchFirstOnly	Ensimmäiset %lld tulosta. Rajaa hakua nähdäksesi lisää.
 browse.searchShowMore	Näytä lisää
-browse.searchMatchColumn	Osuma
 browse.searchMatchedByName	Nimi
 browse.searchMatchedByContent	Sisältö
 browse.searchMatchedByBoth	Nimi ja sisältö
@@ -1001,7 +1003,7 @@ offline.preferOfflineToggle	Toista ladatut kopiot
 offline.preferOfflineSubtitle	Käytä ladattua videota suoratoiston sijaan, kun se on saatavilla.
 offline.tunnelSpeedNote	Palvelimeen pääsy etätunnelin kautta voi hidastaa latauksia. Suurille tiedostoille yhdistä samaan verkkoon ja käytä palvelimen paikallista osoitetta.
 menu.about	Tietoja: NextExplorer
-menu.rateApp	Arvioi NextExplorer…
+menu.rateApp	Arvioi NextExplorer
 menu.support	NextExplorerin tuki
 menu.redo	Tee uudelleen
 menu.undo	Kumoa
@@ -1022,7 +1024,7 @@ browse.clipboardCutOne	%@ on valmis siirrettäväksi
 browse.clipboardCutMany	%lld kohdetta on valmiina siirrettäväksi
 menu.enclosingFolder	Sisältävä kansio
 common.more	Lisää
-openWith.print	Tulosta…
+openWith.print	Tulosta
 select.slideTipTitle	Valitse pyyhkäisemällä
 select.slideTipMessage	Pyyhkäise sormella sivuttain kohteiden yli valitaksesi useita kerralla.
 settings.rowAppearance	Ulkoasu
@@ -1047,11 +1049,11 @@ downloadQueue.savedMany	%lld kohdetta tallennettu Latauksiin
 downloadQueue.bytesOf	%1$@ / %2$@
 downloadQueue.timeLeft	%@ jäljellä
 browse.sectionPersonal	Henkilökohtainen
-macSettings.addAccount	Lisää tili…
+macSettings.addAccount	Lisää tili
 macSettings.accountSettings	Tilin asetukset
 macSettings.switchAccountHeader	Vaihda tiliä
-macSettings.changePassword	Vaihda salasana…
-macSettings.signOut	Kirjaudu ulos…
+macSettings.changePassword	Vaihda salasana
+macSettings.signOut	Kirjaudu ulos
 macSettings.switchAccount	Vaihda tähän tiliin
 macSettings.username	Käyttäjänimi
 macSettings.email	Sähköposti
@@ -1062,7 +1064,7 @@ macSettings.status	Tila
 macSettings.statusSignedIn	Kirjauduttu sisään
 macSettings.cache	Välimuisti
 macSettings.cachedFiles	Välimuistin tiedostot
-macSettings.support	Ohje ja tuki…
+macSettings.support	Ohje ja tuki
 macSettings.permission	Käyttöoikeus
 macSettings.icon	Kuvake
 menu.go	Siirry
@@ -1077,33 +1079,33 @@ fileInfo.rowSoftware	Ohjelmisto
 fileInfo.sectionVersions	Versiot
 fileInfo.versionsNone	Ei aiempia versioita
 fileInfo.versionsLoadFailed	Versioita ei voitu ladata. Tarkista yhteys ja yritä uudelleen.
-fileInfo.versionRestore	Palauta…
+fileInfo.versionRestore	Palauta
 fileInfo.restoreTitle	Palautetaanko tämä versio?
 fileInfo.restoreMessage	Tiedosto palautuu sellaiseksi kuin se oli %@. Sen nykyinen sisältö säilytetään versiona.
 fileInfo.restoreConfirm	Palauta
 fileInfo.sectionSharing	Jakaminen
 fileInfo.notShared	Ei jakolinkkejä
-fileInfo.createLink	Luo linkki
 fileInfo.newLink	Uusi linkki
 fileInfo.versionCurrent	Nykyinen
 fileInfo.quickFavorite	Suosikki
 fileInfo.versionActions	Version toiminnot
-fileInfo.versionDownload	Lataa…
+fileInfo.versionDownload	Lataa
 fileInfo.versionSaveCopy	Tallenna kopiona
-fileInfo.versionRename	Nimeä uudelleen…
+fileInfo.versionRename	Nimeä uudelleen
 fileInfo.renameTitle	Nimeä versio uudelleen
 fileInfo.renamePlaceholder	Version nimi
 fileInfo.versionPin	Säilytä tämä versio
 fileInfo.versionUnpin	Lopeta tämän version säilyttäminen
 fileInfo.versionKept	Säilytetty
-fileInfo.versionDelete	Poista…
+fileInfo.versionDelete	Poista
+fileInfo.versionRestored	Kohteen %@ aiempi versio palautettiin.
 fileInfo.deleteTitle	Poistetaanko tämä versio?
-fileInfo.deleteAll	Poista kaikki versiot…
+fileInfo.deleteAll	Poista kaikki versiot
 fileInfo.deleteAllTitle	Poistetaanko kaikki versiot?
 fileInfo.deleteMessage	Poistetut versiot ovat poissa lopullisesti. Itse tiedosto säilyy sellaisenaan.
-macSettings.choose	Valitse…
+macSettings.choose	Valitse
 menu.forward	Eteenpäin
-menu.goToFolder	Siirry kansioon…
+menu.goToFolder	Siirry kansioon
 menu.goToFolderTitle	Siirry kansioon:
 menu.copyPath	Kopioi polku
 menu.recentFolders	Viimeisimmät kansiot
@@ -1249,7 +1251,6 @@ search.onDevice	Laitteella
 search.remote	Etänä
 search.inOtherFolders	Muissa kansioissa
 search.volumes	Taltiot
-search.noMatchesAnywhere	Ei tuloksia mistään haulle ”%@”.
 search.nothingInThisFolder	Tässä kansiossa mikään ei ole nimeltään tai sisällä ”%@”.
 search.showAllEverywhere	Näytä kaikki tulokset kaikkialta
 offline.tabEmpty	Mitään ei ole vielä saatavilla offline-tilassa. Valitse tiedostolle tai kansiolle “Saatavilla offline-tilassa”.
@@ -1311,7 +1312,7 @@ trash.deletedByShareLink	Jakolinkki
 trash.deletedByUnknown	Tuntematon
 trash.deletedBy	Poistaja: %@
 trash.restore	Palauta
-trash.restoreTo	Palauta kohteeseen…
+trash.restoreTo	Palauta kohteeseen
 trash.restoreToTitle	Palauta kohteeseen
 trash.restoreHere	Palauta tähän
 trash.restoreFolder	Palauta koko kansio
@@ -1429,6 +1430,7 @@ requireSignIn.toggle	Vaadi kirjautuminen
 # Mac empty state guides.
 emptyGuide.goToBrowse	Siirry Selaa-näkymään
 emptyGuide.favoritesTitle	Kansiot yhden klikkauksen päässä
+emptyGuide.favoritesTitleTouch	Kansiot yhden napautuksen päässä
 emptyGuide.favoritesBody	Napsauta kansiota hiiren oikealla painikkeella Selaa-näkymässä ja valitse ”%1$@”.\nSe näkyy täällä, ja ”%2$@” antaa sille oman nimen, värin ja kuvakkeen.
 emptyGuide.favoritesBodyTouch	Paina pitkään kansiota Selaa-näkymässä ja valitse ”%1$@”.\nSe näkyy täällä, ja ”%2$@” antaa sille oman nimen, värin ja kuvakkeen.
 emptyGuide.sharedTitle	Jaa linkillä
@@ -1468,7 +1470,12 @@ emptyGuide.serverProblemTitle	Palvelimella ilmeni ongelma
 emptyGuide.serverProblemBody	Kansiota ei voitu avata juuri nyt. Palvelin voi olla kiireinen tai käynnistymässä uudelleen, joten uusi yritys yleensä onnistuu.
 emptyGuide.goBack	Takaisin
 emptyGuide.errorCode	Virhe %lld
-browse.serverProblemFooter	Palvelimella ilmeni ongelma.
+emptyGuide.searchNoMatchesTitle	Ei tuloksia haulle “%@”
+emptyGuide.searchNoMatchesTip	Tarkista kirjoitusasu tai hae kaikista kansioista.
+emptyGuide.searchNoMatchesAnywhereTip	Tarkista kirjoitusasu tai kokeile osaa nimestä.
+emptyGuide.searchFailedTitle	Haku ei valmistunut
+emptyGuide.clearSearch	Tyhjennä haku
+emptyGuide.searchFailedBanner	Palvelinhaku ei valmistunut.
 settings.sectionFolders	Kansiot
 browse.actionOpenAtLaunch	Avaa käynnistyksessä
 browse.actionStopOpeningAtLaunch	Älä avaa käynnistyksessä
@@ -1478,7 +1485,8 @@ settings.rowOpensAtLaunch	Avautuu käynnistyksessä
 settings.launchFolderTopLevel	Ylin taso
 settings.launchFolderClear	Tyhjennä
 settings.launchFolderFooter	Paina kansiota pitkään ja valitse Avaa käynnistyksessä tai napauta yllä olevaa kansiota vaihtaaksesi. Vain käyttäjälle %@ tällä palvelimella.
-settings.launchFolderFooterMac	Napsauta kansiota hiiren oikealla ja valitse Avaa käynnistyksessä tai napsauta Valitse… vaihtaaksesi.
+settings.launchFolderFooterMac	Napsauta kansiota hiiren oikealla ja valitse Avaa käynnistyksessä tai napsauta Valitse vaihtaaksesi.
+settings.launchFolderFooterTouch	Pidä kansiota painettuna ja valitse Avaa käynnistyksessä tai napauta Valitse vaihtaaksesi.
 settings.launchFolderAccount	Käyttäjälle %@ tällä palvelimella
 media.playbackSpeed	Toistonopeus
 media.speedValue	%@×
@@ -1488,3 +1496,26 @@ officeEditor.saving	Tallennetaan…
 officeEditor.saved	Kaikki muutokset tallennettu
 officeEditor.viewOnly	Vain luku
 browse.actionPreview	Esikatselu
+browse.searchInspectorTitle	Tulosta ei ole valittu
+browse.searchInspectorTip	Valitse tulos nähdäksesi, missä se on ja miten se osui.
+fileInfo.rowMatched	Osuma
+fileInfo.rowLine	Rivi
+fileInfo.quickShowInFolder	Näytä kansiossa
+emptyGuide.listFailedTitle	Palvelimeen ei saatu yhteyttä
+emptyGuide.listFailedChecks	Tarkista nämä ja yritä uudelleen:
+emptyGuide.listFailedNetwork	Wi-Fi tai muu verkko on päällä
+emptyGuide.listFailedVPN	VPN on yhdistetty, jos palvelin tarvitsee sitä
+emptyGuide.listFailedServer	Palvelin on käynnissä osoitteessa %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Avaa Offline
+emptyGuide.listFailedOfflineTitle	Olet offline-tilassa
+emptyGuide.listFailedServerBody	Se voi olla kiireinen tai käynnistymässä uudelleen, joten uusi yritys yleensä onnistuu.
+emptyGuide.listFailedNoAccessTitle	Sinulla ei ole käyttöoikeutta
+emptyGuide.listFailedNoAccessBody	Pyydä palvelimen ylläpitäjää antamaan tilillesi käyttöoikeus.
+emptyGuide.listFailedOtherTitle	Luetteloa ei voitu ladata
+emptyGuide.listFailedOtherBody	Yritä hetken päästä uudelleen. Jos tämä toistuu, alla olevat tiedot auttavat palvelimen ylläpitäjää.
+macSettings.addAccountOnHeader	Lisää tili palvelimelle
+macSettings.anotherServer	Muu palvelin
+macSettings.anotherServerDetail	Anna palvelimen osoite
+login.errorAccountAlreadyAdded	Olet jo kirjautunut tilillä %@. Vaihda siihen tiliin.
+common.saveFailed	Tallennus epäonnistui. Yritä uudelleen.

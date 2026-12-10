@@ -46,7 +46,7 @@ struct SharedCopyLinkButton: View {
                 }
                 Button(action: copyDirectLink) {
                     Label {
-                        Text(share.isDirectory ? L10n.Shared.copyFolderLink : L10n.Shared.copyFileLink)
+                        Text(share.copyLinkTitle)
                     } icon: {
                         IconKit.copy
                     }
@@ -70,7 +70,7 @@ struct SharedCopyLinkButton: View {
     private func glyph(_ image: Image, size: CGFloat) -> some View {
         image
             .resizable().scaledToFit()
-            .foregroundStyle(Color.accentText)
+            .foregroundStyle(Color.accent)
             .frame(width: size, height: size)
     }
 

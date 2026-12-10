@@ -126,7 +126,7 @@ struct SessionCookieStore: Sendable {
         var stored = try loadForChange()
         guard let target = stored.session(id: id) else { return nil }
         stored.activeID = id
-        try? saveStored(stored)
+        try saveStored(stored)
         install(target)
         return target
     }
@@ -139,11 +139,11 @@ struct SessionCookieStore: Sendable {
         try remove(id: id, from: loadForChange())
     }
 
-    private func remove(id: String, from stored: StoredSessions) -> SessionCredentials? {
+    private func remove(id: String, from stored: StoredSessions) throws -> SessionCredentials? {
         var stored = stored
         let removed = stored.session(id: id)
         stored.remove(id: id)
-        try? saveStored(stored)
+        try saveStored(stored)
         if let removed {
             deleteCookies(serverURL: removed.serverBaseURL)
         }
@@ -190,7 +190,7 @@ struct SessionCookieStore: Sendable {
             clearAll()
             return nil
         }
-        return remove(id: active.accountID, from: stored)
+        return try remove(id: active.accountID, from: stored)
     }
 
     /// Full teardown: every account signed out (or a hard reset). Clears the Keychain set and all
@@ -224,6 +224,13 @@ struct SessionCookieStore: Sendable {
         }
         for cookie in cookies {
             cookieStorage.setCookie(cookie)
+        }
+    }
+
+    func discardUnstoredSession(serverURL: URL) {
+        deleteCookies(serverURL: serverURL)
+        if let active = activeCredentials() {
+            install(active)
         }
     }
 

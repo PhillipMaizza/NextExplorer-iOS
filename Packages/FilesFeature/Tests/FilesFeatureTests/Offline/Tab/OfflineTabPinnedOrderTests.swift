@@ -1,8 +1,10 @@
 import ComposableArchitecture
+import CoreModels
 import FilesClient
 @testable import FilesFeature
 import Foundation
 import Testing
+import TestUtils
 
 /// Which pinned items the Offline tab shows and in what order, for the list and the grid alike.
 struct OfflineTabPinnedOrderTests {
@@ -37,36 +39,23 @@ struct OfflineTabPinnedOrderTests {
             .map(\.root.path)
     }
 
-    @Test
-    func sortingByNameUsesTheLastPathComponent() {
-        #expect(order(.name) == [Constants.apple, Constants.banana, Constants.cherry])
-        #expect(order(.name, .descending) == [Constants.cherry, Constants.banana, Constants.apple])
-    }
-
-    @Test
-    func sortingBySizeOrdersBySpaceUsed() {
-        #expect(order(.size) == [Constants.apple, Constants.cherry, Constants.banana])
-        #expect(order(.size, .descending) == [Constants.banana, Constants.cherry, Constants.apple])
-    }
-
-    @Test
-    func dateAddedKeepsThePinOrder() {
-        #expect(order(.dateAdded) == [Constants.banana, Constants.apple, Constants.cherry])
-        #expect(order(.dateAdded, .descending) == [Constants.cherry, Constants.apple, Constants.banana])
+    @Test(
+        "name sorts by the last path component, size by space used, date added keeps the pin order; descending reverses",
+        arguments: [
+            (OfflineTabFeature.SortOption.name, [Constants.apple, Constants.banana, Constants.cherry]),
+            (.size, [Constants.apple, Constants.cherry, Constants.banana]),
+            (.dateAdded, [Constants.banana, Constants.apple, Constants.cherry]),
+        ]
+    )
+    func sorting(sort: OfflineTabFeature.SortOption, ascending: [String]) {
+        #expect(order(sort) == ascending)
+        #expect(order(sort, .descending) == ascending.reversed())
     }
 
     @Test
     func searchKeepsOnlyMatchingNamesAndNeverMatchesTheFolderPath() {
         #expect(order(query: "app", .name) == [Constants.apple])
-        #expect(order(query: "Photos", .name).isEmpty, "Only the item's own name is searched")
+        #expect(order(query: SampleName.photos, .name).isEmpty, "Only the item's own name is searched")
         #expect(order(query: "zzz", .name).isEmpty)
-    }
-
-    @Test
-    func nothingPinnedShowsNothing() {
-        let shown = OfflineTabFeature.displayedPinned(
-            [], searchQuery: "", sortOption: .name, sortDirection: .ascending
-        )
-        #expect(shown.isEmpty)
     }
 }

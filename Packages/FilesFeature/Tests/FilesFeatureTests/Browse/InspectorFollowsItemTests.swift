@@ -11,14 +11,14 @@ import TestUtils
 struct InspectorFollowsItemTests {
     private let serverURL = URL(fileURLWithPath: "/")
     private let report = FileItem(
-        name: TestFile.report,
+        name: SampleName.reportPDF,
         path: TestFolder.docs,
         dateModified: MockDate.date,
         size: 1,
         kind: TestKind.pdf
     )
     private let notes = FileItem(
-        name: TestFile.notes,
+        name: SampleName.notesText,
         path: TestFolder.docs,
         dateModified: MockDate.date,
         size: 1,
@@ -60,7 +60,7 @@ struct InspectorFollowsItemTests {
     func deletingTheInspectedItemClosesTheInspector() async {
         let store = makeStore(showing: report, among: [report, notes])
 
-        await store.send(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: ["Docs/report.pdf"])))) {
+        await store.send(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [TestPath.docsReportPDF])))) {
             $0.items = [notes]
             $0.infoItem = nil
             $0.infoPhase = .idle
@@ -95,11 +95,11 @@ struct InspectorFollowsItemTests {
         }
 
         await store.send(.renameResponse(.success(BrowseFeature.RenameResult(
-            originalID: "Docs/report.pdf",
+            originalID: TestPath.docsReportPDF,
             renamed: renamed
         )))) {
             $0.items = [renamed]
-            $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamed, previousName: TestFile.report))] }
+            $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamed, previousName: SampleName.reportPDF))] }
             $0.infoItem = renamed
             $0.infoPhase = .loading
         }
@@ -119,7 +119,7 @@ struct InspectorFollowsItemTests {
             renamed: renamedNotes
         )))) {
             $0.items = [report, renamedNotes]
-            $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedNotes, previousName: TestFile.notes))] }
+            $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedNotes, previousName: SampleName.notesText))] }
         }
     }
 
@@ -136,7 +136,7 @@ struct InspectorFollowsItemTests {
         )))) {
             $0.items = [report, renamedNotes]
             $0.selectedItemIDs = [report.id, renamedNotes.id]
-            $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedNotes, previousName: TestFile.notes))] }
+            $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedNotes, previousName: SampleName.notesText))] }
         }
     }
 

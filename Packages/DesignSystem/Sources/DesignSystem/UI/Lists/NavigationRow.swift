@@ -1,9 +1,6 @@
 import SwiftUI
 
 private enum Constants {
-    static let iconSize: CGFloat = .iconSmall
-    static let chevronSize: CGFloat = .iconXSmall
-    static let rowSpacing: CGFloat = .space8
     /// A trailing detail (e.g. a server host:port) stays on one line and shrinks to fit the
     /// space the title leaves before it would truncate.
     static let detailMinScale: CGFloat = 0.6
@@ -29,7 +26,6 @@ public struct DSNavigationRow: View {
         case standard
         /// Accent tinted title and icon: a soft destructive action (clear cache, ...).
         case accent
-        /// Error red title and icon.
         case destructive
     }
 
@@ -57,31 +53,9 @@ public struct DSNavigationRow: View {
         self.action = action
     }
 
-    private var titleStyle: Typography.TextStyle {
-        switch role {
-        case .standard: .primaryOnSurface
-        case .accent: .link
-        case .destructive: .error
-        }
-    }
-
-    /// Navigation rows read as list items (regular); accent/destructive rows are actions and
-    /// carry the weight of a button.
-    private var titleTrait: Typography.Trait {
-        role == .standard ? .regular : .semibold
-    }
-
-    private var iconColor: Color {
-        switch role {
-        case .standard: .secondaryDS
-        case .accent: .accentText
-        case .destructive: .negative
-        }
-    }
-
     public var body: some View {
         if let action {
-            Button(role: role == .destructive ? .destructive : nil, action: action) {
+            Button(role: role.buttonRole, action: action) {
                 rowLabel
             }
             .buttonStyle(DSPressableButtonStyle())
@@ -93,22 +67,22 @@ public struct DSNavigationRow: View {
 
     private var rowLabel: some View {
         Label {
-            HStack(spacing: Constants.rowSpacing) {
-                Text(title).type(.body2(titleTrait), style: titleStyle)
-                Spacer(minLength: Constants.rowSpacing)
+            HStack(spacing: .space8) {
+                Text(title).type(.body2(role.titleTrait), style: role.titleStyle)
+                Spacer(minLength: .space8)
                 accessoryView
             }
         } icon: {
             if isLoading {
                 DSSpinner()
-                    .tint(iconColor)
-                    .frame(width: Constants.iconSize, height: Constants.iconSize)
+                    .tint(role.iconColor)
+                    .frame(width: .iconSmall, height: .iconSmall)
             } else {
                 icon
                     .resizable()
                     .scaledToFit()
-                    .foregroundStyle(iconColor)
-                    .frame(width: Constants.iconSize, height: Constants.iconSize)
+                    .foregroundStyle(role.iconColor)
+                    .frame(width: .iconSmall, height: .iconSmall)
             }
         }
         .fullRowHitArea()
@@ -123,7 +97,7 @@ public struct DSNavigationRow: View {
                 .resizable()
                 .scaledToFit()
                 .foregroundStyle(Color.tertiaryDS)
-                .frame(width: Constants.chevronSize, height: Constants.chevronSize)
+                .frame(width: .iconXSmall, height: .iconXSmall)
         case let .detail(text):
             // A numeric text transition so a changing value (a cache/offline size after a clear)
             // rolls over instead of snapping.
@@ -137,6 +111,32 @@ public struct DSNavigationRow: View {
         case .none:
             EmptyView()
         }
+    }
+}
+
+extension DSNavigationRow.Role {
+    var titleStyle: Typography.TextStyle {
+        switch self {
+        case .standard: .primaryOnSurface
+        case .accent: .link
+        case .destructive: .error
+        }
+    }
+
+    var titleTrait: Typography.Trait {
+        self == .standard ? .regular : .semibold
+    }
+
+    var iconColor: Color {
+        switch self {
+        case .standard: .secondaryDS
+        case .accent: .accentText
+        case .destructive: .negativeText
+        }
+    }
+
+    var buttonRole: ButtonRole? {
+        self == .destructive ? .destructive : nil
     }
 }
 

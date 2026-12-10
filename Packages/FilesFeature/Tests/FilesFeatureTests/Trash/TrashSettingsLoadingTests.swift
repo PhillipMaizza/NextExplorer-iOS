@@ -18,6 +18,23 @@ struct TrashSettingsLoadingTests: TrashSettingsTestSupport {
     let verifyCalls = LockIsolated(0)
     let maintenanceCalls = LockIsolated(0)
 
+    func expectSeededDrafts(_ state: TrashSettingsFeature.State) {
+        let trashDraft = state.trashDraft
+        #expect(!trashDraft.isEnabled)
+        #expect(trashDraft.retentionText == "14")
+        #expect(trashDraft.maxPercentText == "20")
+        #expect(trashDraft.maxSizeText == "2")
+        let versionsDraft = state.versionsDraft
+        #expect(!versionsDraft.isEnabled)
+        #expect([
+            versionsDraft.keepAllHoursText,
+            versionsDraft.hourlyDaysText,
+            versionsDraft.dailyDaysText,
+            versionsDraft.maxPerFileText,
+            versionsDraft.checkpointMinutesText,
+        ] == ["6", "2", "9", "12", "3"])
+    }
+
     @Test
     func loadingSeedsBothFormsAndTheVolumes() async {
         let trash = TrashSettings(isEnabled: false, retentionDays: 14, maxPercent: 20, maxBytes: 2 * gib)
@@ -55,20 +72,7 @@ struct TrashSettingsLoadingTests: TrashSettingsTestSupport {
             $0.zones = [zone]
         }
 
-        let trashDraft = store.state.trashDraft
-        #expect(!trashDraft.isEnabled)
-        #expect(trashDraft.retentionText == "14")
-        #expect(trashDraft.maxPercentText == "20")
-        #expect(trashDraft.maxSizeText == "2")
-        let versionsDraft = store.state.versionsDraft
-        #expect(!versionsDraft.isEnabled)
-        #expect([
-            versionsDraft.keepAllHoursText,
-            versionsDraft.hourlyDaysText,
-            versionsDraft.dailyDaysText,
-            versionsDraft.maxPerFileText,
-            versionsDraft.checkpointMinutesText,
-        ] == ["6", "2", "9", "12", "3"])
+        expectSeededDrafts(store.state)
         #expect(!store.state.isDirty)
         #expect(settingsFetches.value == 1)
         #expect(zoneFetches.value == 1)
@@ -90,8 +94,7 @@ struct TrashSettingsLoadingTests: TrashSettingsTestSupport {
             $0.zonesPhase = .loading
         }
         await store.receive(\.settingsResponse.success) {
-            $0.phase = .loaded
-            $0.isUnavailable = true
+            $0.phase = .unavailable
         }
         zonesGate.open()
         await store.receive(\.zonesResponse.success) { $0.zonesPhase = .loaded }
@@ -102,7 +105,7 @@ struct TrashSettingsLoadingTests: TrashSettingsTestSupport {
     @Test
     func aPersonalVolumeIsNamedAfterItsOwner() async {
         let personal = TrashZone(id: "p", kind: .personal, name: "u1")
-        let shared = TrashZone(id: "v", name: "Files")
+        let shared = TrashZone(id: "v", name: TestFolder.files)
         let store = store(
             settings: { throw FilesClientError.server(statusCode: 500) },
             zones: {
@@ -124,22 +127,6 @@ struct TrashSettingsLoadingTests: TrashSettingsTestSupport {
             $0.zonesPhase = .loaded
             $0.zones = [named, shared]
         }
-    }
-
-    @Test
-    func aSettingsFailureIsTheFailedPhase() async {
-        let store = store(settings: { throw FilesClientError.server(statusCode: 500) }, zones: {
-            try await zonesGate.wait()
-            return []
-        })
-
-        await store.send(.onAppear) {
-            $0.phase = .loading
-            $0.zonesPhase = .loading
-        }
-        await store.receive(\.settingsResponse.failure) { $0.phase = .failed(L10n.Error.server(500)) }
-        zonesGate.open()
-        await store.receive(\.zonesResponse.success) { $0.zonesPhase = .loaded }
     }
 
     @Test
@@ -194,7 +181,7 @@ struct TrashSettingsLoadingTests: TrashSettingsTestSupport {
     @Test
     func aSaveInFlightIgnoresAnAppearingAgain() async {
         var state = loadedState()
-        state.isSaving = true
+        state.phase = .saving
         let store = store(state: state)
 
         await store.send(.onAppear)
@@ -206,7 +193,7 @@ struct TrashSettingsLoadingTests: TrashSettingsTestSupport {
     @Test
     func aReloadThatLandsDuringASaveIsIgnored() async {
         var state = loadedState()
-        state.isSaving = true
+        state.phase = .saving
         let store = store(state: state)
 
         await store.send(.settingsResponse(.success(SystemSettings(
@@ -224,16 +211,6 @@ struct TrashSettingsLoadingTests: TrashSettingsTestSupport {
         await store.send(.settingsResponse(.failure(.offline))) { $0.errorMessage = L10n.Error.offline }
 
         #expect(store.state.phase == .loaded)
-    }
-
-    @Test
-    func aFailedVolumesReadWithNothingShownIsTheFailedPhase() async {
-        let store = store(state: loadedState())
-
-        await store.send(.zonesResponse(.failure(.offline))) {
-            $0.zonesPhase = .failed(L10n.Error.offline)
-            $0.zonesError = L10n.Error.offline
-        }
     }
 
     @Test

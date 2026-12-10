@@ -1,24 +1,30 @@
-#if os(iOS)
-    import DesignSystem
-    import SwiftUI
+import DesignSystem
+import SwiftUI
 
-    struct LoginLinkButton: View {
-        let title: String
-        let action: () -> Void
+private enum Metrics {
+    #if os(macOS)
+        static let minHeight: CGFloat = .zero
+    #else
+        static let minHeight: CGFloat = .size44
+    #endif
+}
 
-        var body: some View {
-            Button(action: action) {
-                Text(title)
-                    .type(.body2(.semibold), style: .custom(.accentText))
-                    .frame(minHeight: .size44)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(DSPressableButtonStyle())
+struct LoginLinkButton: View {
+    let title: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .type(.body2(.semibold), style: .custom(.accentText))
+                .frame(minHeight: Metrics.minHeight)
+                .contentShape(Rectangle())
         }
+        .buttonStyle(DSPressableButtonStyle())
     }
+}
 
-    #Preview {
-        LoginLinkButton(title: "What is a server?", action: {})
-            .padding(.space24)
-    }
-#endif
+#Preview {
+    LoginLinkButton(title: "What is a server?", action: {})
+        .padding(.space24)
+}

@@ -2,9 +2,9 @@ import CoreModels
 import FilesClient
 import Foundation
 import Localization
+import NetworkClient
 import UniformTypeIdentifiers
 
-/// Why a shared item could not be prepared for upload.
 public enum ShareUploadError: Error, Equatable, LocalizedError {
     /// The device cannot hold the staged copy of a file (the envelope doubles its size on disk).
     case insufficientSpace
@@ -38,13 +38,8 @@ public enum ShareUploadError: Error, Equatable, LocalizedError {
 }
 
 enum DiskSpace {
-    private enum Constants {
-        static let bytesPerMebibyte: Int64 = 1_048_576
-        static let reservedMebibytes: Int64 = 256
-    }
-
     /// Left free on top of the file so staging never fills the device completely.
-    static let reservedBytes: Int64 = Constants.reservedMebibytes * Constants.bytesPerMebibyte
+    static let reservedBytes: Int64 = 256 * Int64(UploadSettings.bytesPerMiB)
 
     static func hasRoom(forBytes required: Int64, available: Int64?) -> Bool {
         guard let available else { return true }
@@ -94,7 +89,6 @@ typealias EnvelopeWriter = @Sendable (
 ) throws -> URLRequest
 
 private enum EnvelopeConstants {
-    static let contentTypeHeader = "Content-Type"
     static let envelopeExtension = "multipart"
 }
 
@@ -116,7 +110,7 @@ public struct UploadBatch: Sendable {
         }
 
         var contentType: String {
-            request.value(forHTTPHeaderField: EnvelopeConstants.contentTypeHeader) ?? ""
+            request.value(forHTTPHeaderField: HTTPHeaderField.contentType) ?? ""
         }
     }
 

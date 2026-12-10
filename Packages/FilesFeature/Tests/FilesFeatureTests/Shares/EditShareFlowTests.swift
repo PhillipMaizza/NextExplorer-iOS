@@ -79,19 +79,19 @@ struct EditShareFlowTests {
     @Test
     func theLabelOpensFilledWithTheNameAndAnUntouchedNameStaysUnlabeled() {
         var unlabeled = state(.editFixture(label: nil))
-        #expect(unlabeled.label == "Report")
+        #expect(unlabeled.label == TestFolder.report)
         #expect(unlabeled.savedLabel == nil)
         #expect(!unlabeled.hasChanges)
 
         unlabeled.label = "  Quarterly  "
-        #expect(unlabeled.savedLabel == "Quarterly")
+        #expect(unlabeled.savedLabel == TestFolder.quarterly)
         #expect(unlabeled.isSaveEnabled)
 
         unlabeled.label = "   "
         #expect(unlabeled.hasChanges)
         #expect(!unlabeled.isSaveEnabled)
 
-        #expect(state(.editFixture(label: "Bills")).label == "Bills")
+        #expect(state(.editFixture(label: TestFolder.bills)).label == TestFolder.bills)
     }
 
     @Test
@@ -102,9 +102,9 @@ struct EditShareFlowTests {
 
         draft.label = "Report "
         #expect(!draft.hasChanges)
-        draft.label = "Bills"
+        draft.label = TestFolder.bills
         #expect(draft.hasChanges)
-        draft.label = "Report"
+        draft.label = TestFolder.report
 
         draft.selectedUserIDs = ["u2", "u3"]
         #expect(draft.hasChanges)
@@ -165,16 +165,16 @@ struct EditShareFlowTests {
     func cancelWithChangesAsksBeforeThrowingThemAway() async {
         let dismissals = LockIsolated(0)
         var initial = state()
-        initial.label = "Bills"
+        initial.label = TestFolder.bills
         let store = TestStore(initialState: initial) { EditShareFeature() } withDependencies: {
             $0.dismiss = DismissEffect { dismissals.withValue { $0 += 1 } }
         }
 
-        await store.send(.cancelTapped) { $0.isConfirmingDiscard = true }
-        await store.send(.discardCancelled) { $0.isConfirmingDiscard = false }
+        await store.send(.cancelTapped) { $0.stage = .confirmingDiscard }
+        await store.send(.discardCancelled) { $0.stage = .editing }
         #expect(dismissals.value == 0)
-        await store.send(.cancelTapped) { $0.isConfirmingDiscard = true }
-        await store.send(.discardConfirmed) { $0.isConfirmingDiscard = false }
+        await store.send(.cancelTapped) { $0.stage = .confirmingDiscard }
+        await store.send(.discardConfirmed) { $0.stage = .editing }
         #expect(dismissals.value == 1)
     }
 

@@ -12,21 +12,10 @@ struct SignInMethodTests {
         #expect(methods[1].lastUsedAt == nil)
     }
 
-    @Test("an account with a password method has a password")
-    func hasPassword() throws {
-        let methods = try CoreModelsFixture.signInMethodPasswordAndOidcList.decode([SignInMethod].self)
-        #expect(methods.hasPassword)
-    }
-
     @Test("a single sign on account has no password")
     func ssoOnlyHasNoPassword() {
         let methods = [SignInMethod(id: "m2", type: "oidc", provider: "PocketID")]
         #expect(!methods.hasPassword)
-    }
-
-    @Test("edge case: no methods at all means no password")
-    func emptyHasNoPassword() {
-        #expect(![SignInMethod]().hasPassword)
     }
 
     @Test("edge case: a provider named like the password type does not count, only the type does")

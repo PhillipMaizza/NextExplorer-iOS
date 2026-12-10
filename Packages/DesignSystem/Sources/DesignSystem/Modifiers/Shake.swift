@@ -4,7 +4,6 @@ import SwiftUI
 /// damped sine wave, so incrementing a `@State` counter under `withAnimation` triggers exactly
 /// one shake burst. Use via `.shake(trigger:)` below rather than the raw modifier.
 public struct DSShakeEffect: GeometryEffect {
-    /// Default number of shake oscillations for one burst.
     public static let defaultShakeCount: CGFloat = 3
 
     public var travelDistance: CGFloat

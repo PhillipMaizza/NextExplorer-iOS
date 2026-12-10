@@ -20,6 +20,19 @@ struct BrowsePreviewSource {
 }
 
 extension BrowseFeature.State {
+    var isSearchFailedBannerShown: Bool {
+        searchFailureMessage != nil && !isEverySearchLaneEmpty
+    }
+
+    var savedCopyFailure: LoadFailure {
+        listingFailure?.shouldKeepSavedCopy == true ? .serverProblem : .unreachable
+    }
+
+    var receivedShareNames: [String: String] {
+        guard let shareName, let root = PersonalSpace.receivedShareRoot(of: directoryPath) else { return [:] }
+        return [root: shareName]
+    }
+
     /// Root only, outside search and select mode: the account's private folder is not a volume,
     /// so it is not something a bulk action over the listing should touch.
     var shouldShowPersonalSpace: Bool {
@@ -40,7 +53,8 @@ extension BrowseFeature.State {
     }
 
     var failureGuide: ListGuide? {
-        switch listingFailure {
+        guard phase.errorMessage != nil else { return nil }
+        return switch listingFailure {
         case .folderMissing: .folderMissing
         case let .serverProblem(statusCode): .serverProblem(statusCode: statusCode)
         case nil: nil
@@ -63,12 +77,18 @@ extension BrowseFeature.State {
         #endif
     }
 
-    /// The Mac folder table renames in place; search results and previews keep the sheet.
-    var shouldRenameInTable: Bool {
+    /// The Mac table and an inspector showing the item rename in place; search and previews use the sheet.
+    var renameSurface: RenameSurface {
         #if os(macOS)
-            previewItem == nil && !isSearching
+            previewItem == nil && !isSearching ? .table : .sheet
         #else
-            false
+            renameSheetItem != nil && renameSheetItem?.id == infoItem?.id && previewItem == nil ? .inspector : .sheet
         #endif
     }
+}
+
+enum RenameSurface {
+    case sheet
+    case table
+    case inspector
 }

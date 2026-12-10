@@ -130,7 +130,7 @@ struct LocalThumbnailStoreTests {
         let root = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
         let pdf = try ThumbnailFixture.pdf(in: root)
-        let text = root.appendingPathComponent("notes.txt")
+        let text = root.appendingPathComponent(SampleName.notesText)
         try Data("notes".utf8).write(to: text)
         let store = store(in: root)
 
@@ -167,9 +167,9 @@ struct LocalThumbnailStoreTests {
 
     @Test("A file's server path joins the folder and the name, the root being empty")
     func pathJoinsFolderAndName() {
-        #expect(LocalThumbnailStore.path(of: "a.jpg", in: "") == "a.jpg")
-        #expect(LocalThumbnailStore.path(of: "a.jpg", in: "Photos/2026/") == "Photos/2026/a.jpg")
-        #expect(LocalThumbnailStore.path(of: "a.jpg", in: "/Photos") == "Photos/a.jpg")
+        #expect(LocalThumbnailStore.path(of: TestFile.aPhoto, in: "") == TestFile.aPhoto)
+        #expect(LocalThumbnailStore.path(of: TestFile.aPhoto, in: "Photos/2026/") == "Photos/2026/a.jpg")
+        #expect(LocalThumbnailStore.path(of: TestFile.aPhoto, in: "/Photos") == TestPath.photosPhoto)
     }
 
     // MARK: Accounts and session boundaries
@@ -231,7 +231,7 @@ struct LocalThumbnailStoreTests {
             defaults: .standard,
             availableCapacity: { _ in nil }
         )
-        var batch = try uploader.makeBatch(credentials: Harness.credentials, destination: TestFolder.photos)
+        var batch = try uploader.makeBatch(credentials: Harness.credentials, destination: SampleName.photos)
         batch.now = { MockDate.date }
         batch.thumbnailStore.seed = { _, type, path, scope, startedAt in
             seeds.append("\(type?.identifier ?? "")|\(path)|\(scope)|\(startedAt == MockDate.date)")
@@ -254,7 +254,7 @@ struct LocalThumbnailStoreTests {
             defaults: .standard,
             availableCapacity: { _ in nil }
         )
-        var batch = try uploader.makeBatch(credentials: Harness.credentials, destination: TestFolder.photos)
+        var batch = try uploader.makeBatch(credentials: Harness.credentials, destination: SampleName.photos)
         batch.writeEnvelope = { _, _, _, _, _ in throw CocoaError(.fileWriteOutOfSpace) }
         batch.thumbnailStore.seed = { _, _, path, _, _ in seeds.append(path) }
 

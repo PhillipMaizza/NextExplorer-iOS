@@ -12,13 +12,17 @@ import TestUtils
 @MainActor
 struct BrowseSearchHitOfflineTests {
     private let opened = FileItem(
-        name: TestFile.clip,
-        path: TestFolder.media,
+        name: SampleName.clipMP4,
+        path: SampleName.media,
         dateModified: MockDate.date,
         size: 0,
         kind: TestKind.video
     )
-    private let hit = SearchResultItem(name: TestFile.clip, path: TestFolder.media, kind: SearchResultItem.fileKind)
+    private let hit = SearchResultItem(
+        name: SampleName.clipMP4,
+        path: SampleName.media,
+        kind: SearchResultItem.fileKind
+    )
 
     private func store(pinning roots: [OfflinePinnedRoot]) -> TestStoreOf<BrowseFeature> {
         let offline = OfflineFileStore.inMemory()
@@ -28,7 +32,7 @@ struct BrowseSearchHitOfflineTests {
 
     @Test("A file result inside a pinned folder opens marked as kept, so its preview offers the removal")
     func searchResultTappedInsideAPinnedFolderMarksItKept() async {
-        let store = store(pinning: [OfflinePinnedRoot(path: TestFolder.media, isDirectory: true)])
+        let store = store(pinning: [OfflinePinnedRoot(path: SampleName.media, isDirectory: true)])
 
         await store.send(.searchResultTapped(hit)) {
             $0.isPreviewOutsideListing = true
@@ -55,7 +59,7 @@ struct BrowseSearchHitOfflineTests {
 
     @Test("A file result a pinned folder only shares a name prefix with stays unmarked")
     func searchResultTappedBesideAPinnedFolderStaysUnmarked() async {
-        let store = store(pinning: [OfflinePinnedRoot(path: String(TestFolder.media.dropLast()), isDirectory: true)])
+        let store = store(pinning: [OfflinePinnedRoot(path: String(SampleName.media.dropLast()), isDirectory: true)])
 
         await store.send(.searchResultTapped(hit)) {
             $0.isPreviewOutsideListing = true

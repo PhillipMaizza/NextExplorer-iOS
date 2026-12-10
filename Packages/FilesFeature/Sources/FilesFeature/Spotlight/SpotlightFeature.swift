@@ -46,7 +46,6 @@ public struct SpotlightFeature {
             SearchResultSections(Array(results), onDeviceIDs: onDeviceIDs)
         }
 
-        /// The hits in the order they are listed: on the device first, then the rest.
         var displayed: [SearchResultItem] {
             sections.onDevice + sections.remote
         }
@@ -116,7 +115,7 @@ public struct SpotlightFeature {
                 return state.phase == .loading ? search(state, isDebounced: false) : .none
 
             case let .searchResponse(.success(page), _):
-                state.results = IdentifiedArray(page.items, uniquingIDsWith: { first, _ in first })
+                state.results = IdentifiedArrayOf.firstWins(page.items)
                 state.shortfall = SearchShortfall(page)
                 state.activeIndex = nil
                 state.phase = .loaded
@@ -130,7 +129,7 @@ public struct SpotlightFeature {
                 return savedMatches(state)
 
             case let .savedMatchesLoaded(matches):
-                state.results = IdentifiedArray(matches, uniquingIDsWith: { first, _ in first })
+                state.results = IdentifiedArrayOf.firstWins(matches)
                 state.activeIndex = nil
                 state.phase = .loaded
                 return findOnDevice(&state)

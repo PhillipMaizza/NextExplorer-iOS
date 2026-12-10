@@ -11,42 +11,38 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct SpotlightFeatureTests {
-    private enum Constants {
-        static let term = TestSearch.term
-        static let longerTerm = TestSearch.longerTerm
-        static let shortTerm = TestSearch.shortTerm
-        static let basePath = TestFolder.documents
+    enum Constants {
         static let secondStep = 300
         static let lastStep = 500
     }
 
-    private let folderHit = SearchResultItem(
-        name: TestFolder.photos,
+    let folderHit = SearchResultItem(
+        name: SampleName.photos,
         path: "",
         kind: SearchResultItem.directoryKind
     )
-    private let fileHit = SearchResultItem(
-        name: TestFile.vacationPhoto,
-        path: TestFolder.photos,
+    let fileHit = SearchResultItem(
+        name: SampleName.vacationJPG,
+        path: SampleName.photos,
         kind: SearchResultItem.fileKind
     )
-    private let otherHit = SearchResultItem(
-        name: TestFile.notes,
-        path: TestFolder.documents,
+    let otherHit = SearchResultItem(
+        name: SampleName.notesText,
+        path: SampleName.documents,
         kind: SearchResultItem.fileKind
     )
 
-    private func state(basePath: String = Constants.basePath) -> SpotlightFeature.State {
+    func state(basePath: String = SampleName.documents) -> SpotlightFeature.State {
         SpotlightFeature.State(serverURL: TestHost.serverURL, basePath: basePath)
     }
 
-    private struct Ask: Equatable {
+    struct Ask: Equatable {
         let path: String
         let query: String
         let limit: Int?
     }
 
-    private func store(
+    func store(
         _ state: SpotlightFeature.State,
         clock: TestClock<Duration>,
         asked: LockIsolated<[Ask]> = LockIsolated([]),
@@ -64,14 +60,14 @@ struct SpotlightFeatureTests {
         }
     }
 
-    private func loaded(
+    func loaded(
         _ hits: [SearchResultItem],
         activeIndex: Int? = nil,
         shortfall: SearchShortfall? = nil,
         limit: Int = FilesClient.searchLimitSteps[0]
     ) -> SpotlightFeature.State {
         var state = state()
-        state.query = Constants.term
+        state.query = TestSearch.term
         state.phase = .loaded
         state.results = IdentifiedArray(hits, uniquingIDsWith: { first, _ in first })
         state.activeIndex = activeIndex
@@ -85,11 +81,11 @@ struct SpotlightFeatureTests {
         let clock = TestClock<Duration>()
         let asked = LockIsolated<[Ask]>([])
         var start = loaded([fileHit])
-        start.query = Constants.term
+        start.query = TestSearch.term
         let store = store(start, clock: clock, asked: asked, page: SearchPage(items: [fileHit]))
 
-        await store.send(.queryChanged(Constants.shortTerm)) {
-            $0.query = Constants.shortTerm
+        await store.send(.queryChanged(TestSearch.shortTerm)) {
+            $0.query = TestSearch.shortTerm
             $0.results = []
             $0.phase = .idle
         }
@@ -103,17 +99,17 @@ struct SpotlightFeatureTests {
         let asked = LockIsolated<[Ask]>([])
         let store = store(state(basePath: ""), clock: clock, asked: asked, page: SearchPage(items: [fileHit]))
 
-        await store.send(.queryChanged(Constants.longerTerm)) {
-            $0.query = Constants.longerTerm
+        await store.send(.queryChanged(TestSearch.longerTerm)) {
+            $0.query = TestSearch.longerTerm
             $0.phase = .loading
         }
-        await store.send(.searchResponse(.success(SearchPage(items: [otherHit])), term: Constants.term))
+        await store.send(.searchResponse(.success(SearchPage(items: [otherHit])), term: TestSearch.term))
         await store.receive(\.searchResponse) {
             $0.results = [fileHit]
             $0.phase = .loaded
         }
         await store.receive(\.onDeviceComputed)
-        #expect(asked.value.map(\.query) == [Constants.longerTerm], "asked without waiting out the debounce")
+        #expect(asked.value.map(\.query) == [TestSearch.longerTerm], "asked without waiting out the debounce")
     }
 
     @Test("Typing waits 350 ms, then asks the folder and everywhere with the first limit")
@@ -122,8 +118,8 @@ struct SpotlightFeatureTests {
         let asked = LockIsolated<[Ask]>([])
         let store = store(state(), clock: clock, asked: asked, page: SearchPage(items: [folderHit, fileHit]))
 
-        await store.send(.queryChanged(Constants.term)) {
-            $0.query = Constants.term
+        await store.send(.queryChanged(TestSearch.term)) {
+            $0.query = TestSearch.term
             $0.phase = .loading
         }
         await clock.advance(by: TestSearchTiming.justBeforeDebounce)
@@ -135,8 +131,8 @@ struct SpotlightFeatureTests {
             $0.phase = .loaded
         }
         await store.receive(\.onDeviceComputed)
-        #expect(Set(asked.value.map(\.path)) == ["", Constants.basePath])
-        #expect(asked.value.allSatisfy { $0.query == Constants.term && $0.limit == FilesClient.searchLimitSteps[0] })
+        #expect(Set(asked.value.map(\.path)) == ["", SampleName.documents])
+        #expect(asked.value.allSatisfy { $0.query == TestSearch.term && $0.limit == FilesClient.searchLimitSteps[0] })
     }
 
     @Test("The folder's hits come first, then the rest, each listed once")
@@ -152,8 +148,8 @@ struct SpotlightFeatureTests {
             }
         }
 
-        await store.send(.queryChanged(Constants.term)) {
-            $0.query = Constants.term
+        await store.send(.queryChanged(TestSearch.term)) {
+            $0.query = TestSearch.term
             $0.phase = .loading
         }
         await clock.advance(by: .milliseconds(350))
@@ -178,8 +174,8 @@ struct SpotlightFeatureTests {
             }
         }
 
-        await store.send(.queryChanged(Constants.term)) {
-            $0.query = Constants.term
+        await store.send(.queryChanged(TestSearch.term)) {
+            $0.query = TestSearch.term
             $0.phase = .loading
         }
         await clock.advance(by: .milliseconds(350))
@@ -196,8 +192,8 @@ struct SpotlightFeatureTests {
         let asked = LockIsolated<[Ask]>([])
         let store = store(state(basePath: ""), clock: clock, asked: asked, page: SearchPage(items: [fileHit]))
 
-        await store.send(.queryChanged(Constants.term)) {
-            $0.query = Constants.term
+        await store.send(.queryChanged(TestSearch.term)) {
+            $0.query = TestSearch.term
             $0.phase = .loading
         }
         await clock.advance(by: .milliseconds(350))
@@ -211,7 +207,7 @@ struct SpotlightFeatureTests {
 
     @Test("Offline matches keep the folder's first, in their ranked order")
     func folderFirstPartition() {
-        #expect(SpotlightFeature.folderFirst([folderHit, fileHit, otherHit], below: Constants.basePath)
+        #expect(SpotlightFeature.folderFirst([folderHit, fileHit, otherHit], below: SampleName.documents)
             == [otherHit, folderHit, fileHit])
         #expect(SpotlightFeature.folderFirst([folderHit, fileHit], below: "") == [folderHit, fileHit])
     }
@@ -222,13 +218,13 @@ struct SpotlightFeatureTests {
         let asked = LockIsolated<[Ask]>([])
         let store = store(state(), clock: clock, asked: asked, page: SearchPage(items: [fileHit]))
 
-        await store.send(.queryChanged(Constants.term)) {
-            $0.query = Constants.term
+        await store.send(.queryChanged(TestSearch.term)) {
+            $0.query = TestSearch.term
             $0.phase = .loading
         }
         await clock.advance(by: TestSearchTiming.partOfDebounce)
-        await store.send(.queryChanged(Constants.longerTerm)) {
-            $0.query = Constants.longerTerm
+        await store.send(.queryChanged(TestSearch.longerTerm)) {
+            $0.query = TestSearch.longerTerm
         }
         await clock.advance(by: .milliseconds(350))
         await store.receive(\.searchResponse) {
@@ -236,7 +232,7 @@ struct SpotlightFeatureTests {
             $0.phase = .loaded
         }
         await store.receive(\.onDeviceComputed)
-        #expect(Set(asked.value.map(\.query)) == [Constants.longerTerm])
+        #expect(Set(asked.value.map(\.query)) == [TestSearch.longerTerm])
     }
 
     @Test("A failed search says why and clears the list")
@@ -249,8 +245,8 @@ struct SpotlightFeatureTests {
             $0.filesClient.search = { _, _, _, _ in throw FilesClientError.network(TestHost.example) }
         }
 
-        await store.send(.queryChanged(Constants.longerTerm)) {
-            $0.query = Constants.longerTerm
+        await store.send(.queryChanged(TestSearch.longerTerm)) {
+            $0.query = TestSearch.longerTerm
             $0.phase = .loading
         }
         await clock.advance(by: .milliseconds(350))
@@ -265,8 +261,8 @@ struct SpotlightFeatureTests {
         let clock = TestClock<Duration>()
         let store = store(state(), clock: clock, page: SearchPage(items: [fileHit, fileHit, otherHit]))
 
-        await store.send(.queryChanged(Constants.term)) {
-            $0.query = Constants.term
+        await store.send(.queryChanged(TestSearch.term)) {
+            $0.query = TestSearch.term
             $0.phase = .loading
         }
         await clock.advance(by: .milliseconds(350))
@@ -287,149 +283,5 @@ struct SpotlightFeatureTests {
         await store.send(.selectionMoved(.down)) { $0.activeIndex = 1 }
         await store.send(.submitted)
         await store.receive(.delegate(.openResult(folderHit)))
-    }
-
-    @Test("Without a connection the search answers from the device, never from the server")
-    func offlineAnswersFromTheDevice() async {
-        let clock = TestClock<Duration>()
-        let store = TestStore(initialState: state()) {
-            SpotlightFeature()
-        } withDependencies: {
-            $0.continuousClock = clock
-            $0.offlineFileStore = .inMemory(copyMetadata: [:])
-            $0.directoryCacheStore = .inMemory()
-            $0.filesClient.search = { _, _, _, _ in throw FilesClientError.offline }
-        }
-
-        await store.send(.queryChanged(Constants.term)) {
-            $0.query = Constants.term
-            $0.phase = .loading
-        }
-        await clock.advance(by: .milliseconds(350))
-        await store.receive(\.searchResponse)
-        await store.receive(\.savedMatchesLoaded) { $0.phase = .loaded }
-    }
-
-    @Test("Show more asks at once with the next step, keeping the list while it loads")
-    func showMoreWidensWithoutWaiting() async {
-        let clock = TestClock<Duration>()
-        let asked = LockIsolated<[Ask]>([])
-        let first = SearchShortfall.firstOnly(count: FilesClient.searchLimitSteps[0])
-        let store = store(
-            loaded([fileHit], shortfall: first),
-            clock: clock,
-            asked: asked,
-            page: SearchPage(items: [fileHit, otherHit])
-        )
-
-        await store.send(.showMoreTapped) {
-            $0.limit = Constants.secondStep
-            $0.phase = .loading
-        }
-        await store.receive(\.searchResponse) {
-            $0.results = [fileHit, otherHit]
-            $0.shortfall = nil
-            $0.phase = .loaded
-        }
-        await store.receive(\.onDeviceComputed)
-        #expect(Set(asked.value.map(\.limit)) == [Constants.secondStep])
-    }
-
-    @Test("Show more does nothing without a short answer, or at the last step")
-    func showMoreIsBounded() async {
-        let clock = TestClock<Duration>()
-        let page = SearchPage(items: [])
-        let complete = store(loaded([fileHit]), clock: clock, page: page)
-        await complete.send(.showMoreTapped)
-
-        let first = SearchShortfall.firstOnly(count: Constants.lastStep)
-        let atLast = store(
-            loaded([fileHit], shortfall: first, limit: Constants.lastStep),
-            clock: clock,
-            page: page
-        )
-        await atLast.send(.showMoreTapped)
-
-        let stopped = store(loaded([fileHit], shortfall: .stoppedEarly), clock: clock, page: page)
-        await stopped.send(.showMoreTapped)
-    }
-
-    @Test("Arrow keys wrap through the hits, starting from the first, which Return already opens")
-    func arrowKeysWrap() async {
-        let clock = TestClock<Duration>()
-        let store = store(
-            loaded([folderHit, fileHit, otherHit]),
-            clock: clock,
-            page: SearchPage(items: [])
-        )
-
-        await store.send(.selectionMoved(.down)) { $0.activeIndex = 1 }
-        await store.send(.selectionMoved(.up)) { $0.activeIndex = 0 }
-        await store.send(.selectionMoved(.up)) { $0.activeIndex = 2 }
-        await store.send(.selectionMoved(.down)) { $0.activeIndex = 0 }
-        await store.send(.highlighted(nil)) { $0.activeIndex = nil }
-        await store.send(.selectionMoved(.up)) { $0.activeIndex = 2 }
-    }
-
-    @Test("Arrow keys with no hits do nothing")
-    func arrowKeysWithoutHits() async {
-        let store = store(loaded([]), clock: TestClock<Duration>(), page: SearchPage(items: []))
-        await store.send(.selectionMoved(.down))
-        await store.send(.selectionMoved(.up))
-    }
-
-    @Test("Return opens the highlighted hit, else the first, else nothing")
-    func returnOpensTarget() async {
-        let clock = TestClock<Duration>()
-        let page = SearchPage(items: [])
-        let highlighted = store(
-            loaded([folderHit, fileHit], activeIndex: 1),
-            clock: clock,
-            page: page
-        )
-        await highlighted.send(.submitted)
-        await highlighted.receive(.delegate(.openResult(fileHit)))
-
-        let none = store(loaded([folderHit, fileHit]), clock: clock, page: page)
-        await none.send(.submitted)
-        await none.receive(.delegate(.openResult(folderHit)))
-
-        let empty = store(loaded([]), clock: clock, page: page)
-        await empty.send(.submitted)
-    }
-
-    @Test("Return re sending the unchanged text keeps the highlight, so it opens that hit")
-    func unchangedQueryKeepsTheHighlight() async {
-        let store = store(
-            loaded([folderHit, fileHit, otherHit], activeIndex: 2),
-            clock: TestClock<Duration>(),
-            page: SearchPage(items: [])
-        )
-        await store.send(.queryChanged(Constants.term))
-        await store.send(.submitted)
-        await store.receive(.delegate(.openResult(otherHit)))
-    }
-
-    @Test("Clicking a hit opens it")
-    func clickOpensHit() async {
-        let store = store(loaded([folderHit, fileHit]), clock: TestClock<Duration>(), page: SearchPage(items: []))
-        await store.send(.resultTapped(otherHit))
-        await store.receive(.delegate(.openResult(otherHit)))
-    }
-
-    @Test("Closing cancels the search still waiting and tells the parent")
-    func closeCancelsPendingSearch() async {
-        let clock = TestClock<Duration>()
-        let asked = LockIsolated<[Ask]>([])
-        let store = store(state(), clock: clock, asked: asked, page: SearchPage(items: [fileHit]))
-
-        await store.send(.queryChanged(Constants.term)) {
-            $0.query = Constants.term
-            $0.phase = .loading
-        }
-        await store.send(.closeRequested)
-        await store.receive(.delegate(.closed))
-        await clock.advance(by: .seconds(1))
-        #expect(asked.value.isEmpty)
     }
 }

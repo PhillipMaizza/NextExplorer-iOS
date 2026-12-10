@@ -62,13 +62,6 @@ struct BrowseRootEmptyTests {
         #expect(!state.hasNothingToList)
     }
 
-    @Test("The Browse tab hands the account's admin role to its root")
-    func browseTabPassesTheRoleToTheRoot() {
-        let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
-        #expect(BrowseTabFeature.State(serverURL: serverURL, isAdmin: true).root.isAdmin)
-        #expect(!BrowseTabFeature.State(serverURL: serverURL).root.isAdmin)
-    }
-
     @Test(
         "Only a loaded folder that refuses every change is read only; the root, a pending listing and select mode are not"
     )

@@ -56,7 +56,7 @@
                         .foregroundStyle(isOpen ? Color.accentText : Color.secondaryText)
                         .rotationEffect(isOpen ? Constants.openChevronRotation : .zero)
                     Rectangle()
-                        .fill(Color.macLine)
+                        .fill(Color.regularLine)
                         .frame(width: .borderWidthHairline, height: .size24)
                         .padding(.leading, .space8)
                 }
@@ -84,12 +84,12 @@
             .padding(.space8)
             .background(
                 RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
-                    .fill(Color.macCard)
+                    .fill(Color.regularCard)
                     .elevation(.level16)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
-                    .strokeBorder(Color.macLine, lineWidth: .borderWidthHairline)
+                    .strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline)
             )
             .transition(.scale(scale: .zero, anchor: Constants.menuAnchor).combined(with: .opacity))
             .accessibilityElement(children: .contain)
@@ -122,7 +122,7 @@
                 .frame(minHeight: Constants.rowMinHeight)
                 .background(
                     RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                        .fill(isSelected ? Color.macRow : .clear)
+                        .fill(isSelected ? Color.regularRow : .clear)
                 )
                 .contentShape(Rectangle())
             }

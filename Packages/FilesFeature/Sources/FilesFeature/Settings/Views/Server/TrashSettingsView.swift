@@ -15,11 +15,7 @@ struct TrashSettingsView: View {
             title: L10n.TrashSettings.navigationTitle,
             subtitle: L10n.TrashSettings.subtitle,
             unavailableMessage: L10n.TrashSettings.unavailable,
-            isUnavailable: store.isUnavailable,
-            failureMessage: store.phase.errorMessage,
-            errorMessage: store.errorMessage,
-            isLoadingFirstTime: store.phase == .loading && store.loadedTrash == nil && !store.isUnavailable,
-            isBusy: store.isSaving,
+            form: store.withState { $0 },
             onAppear: { store.send(.onAppear) }
         ) {
             trashCard
@@ -60,7 +56,7 @@ struct TrashSettingsView: View {
             }
             .padding(.top, ServerSettingsMetrics.fieldGroupInset)
             if store.isTrashInvalid {
-                Text(L10n.TrashSettings.trashInvalid).type(.body3(.regular), style: .error)
+                DSNote(L10n.TrashSettings.trashInvalid, kind: .error)
             }
             Text(L10n.TrashSettings.environmentNote).type(.body3(.regular), style: .tertiary)
         }
@@ -87,7 +83,7 @@ struct TrashSettingsView: View {
             .padding(.top, ServerSettingsMetrics.fieldGroupInset)
             Text(L10n.TrashSettings.tiersHelp).type(.body3(.regular), style: .tertiary)
             if store.isVersionsInvalid {
-                Text(L10n.TrashSettings.versionsInvalid).type(.body3(.regular), style: .error)
+                DSNote(L10n.TrashSettings.versionsInvalid, kind: .error)
             }
             Text(L10n.TrashSettings.versionsEnvironmentNote).type(.body3(.regular), style: .tertiary)
             Text(L10n.TrashSettings.sharedSpace).type(.body3(.regular), style: .tertiary)
@@ -133,10 +129,10 @@ struct TrashSettingsView: View {
                 Text(L10n.TrashSettings.zonesSubtitle).type(.body3(.regular), style: .secondary)
             }
             if let zonesError = store.zonesError {
-                DSErrorCard(zonesError)
+                DSNote(zonesError, kind: .error)
             }
             if store.zones.isEmpty, store.zonesPhase == .loaded {
-                DSInfoCard(L10n.TrashSettings.zonesEmpty)
+                DSNote(L10n.TrashSettings.zonesEmpty, kind: .warning)
             }
             ForEach(store.zones) { zone in
                 zoneCard(zone)
@@ -159,9 +155,41 @@ struct TrashSettingsView: View {
     private var verificationSummary: some View {
         if store.verification != nil {
             if store.totalViolations == 0 {
-                DSInfoCard(L10n.TrashSettings.verifyOk)
+                DSNote(L10n.TrashSettings.verifyOk, kind: .warning)
             } else {
-                DSErrorCard(L10n.TrashSettings.verifyIssues(store.totalViolations))
+                DSNote(L10n.TrashSettings.verifyIssues(store.totalViolations), kind: .error)
+            }
+        }
+    }
+
+    private func zoneProblems(_ zone: TrashZone) -> some View {
+        VStack(alignment: .leading, spacing: .space4) {
+            Text(L10n.TrashSettings.lastPass(Self.lastPass(for: zone)))
+                .type(.body3(.regular), style: .tertiary)
+            if let violations = store.verification?.first(where: { $0.zoneID == zone.id })?.violations,
+               !violations.isEmpty
+            {
+                DSNote(L10n.TrashSettings.zoneProblems(violations.count), kind: .error)
+                ForEach(
+                    Array(violations.filter { !$0.invariant.isEmpty }.enumerated()),
+                    id: \.offset
+                ) { _, violation in
+                    DSNote(L10n.TrashSettings.violation(violation.invariant, violation.detail), kind: .error)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func zoneJournal(_ zone: TrashZone) -> some View {
+        if !zone.events.isEmpty {
+            VStack(alignment: .leading, spacing: .space8) {
+                DSFieldLabel(L10n.TrashSettings.journalHeader)
+                VStack(alignment: .leading, spacing: .space4) {
+                    ForEach(zone.events) { event in
+                        Text(TrashEventLabel.text(for: event)).type(.body3(.regular), style: .secondary)
+                    }
+                }
             }
         }
     }
@@ -169,7 +197,10 @@ struct TrashSettingsView: View {
     private func zoneCard(_ zone: TrashZone) -> some View {
         Card {
             VStack(alignment: .leading, spacing: .space4) {
-                Text(Self.label(for: zone)).type(.body2(.semibold), style: .primaryOnSurface)
+                Text(zone.kind.label(name: zone.name, ownerName: zone.ownerName)).type(
+                    .body2(.semibold),
+                    style: .primaryOnSurface
+                )
                 Text(Self.state(for: zone))
                     .type(.body3(.regular), style: zone.isAvailable ? .secondary : .error)
             }
@@ -188,49 +219,17 @@ struct TrashSettingsView: View {
                         .type(.body3(.regular), style: .tertiary)
                 }
             }
-            VStack(alignment: .leading, spacing: .space4) {
-                Text(L10n.TrashSettings.lastPass(Self.lastPass(for: zone)))
-                    .type(.body3(.regular), style: .tertiary)
-                if let violations = store.verification?.first(where: { $0.zoneID == zone.id })?.violations,
-                   !violations.isEmpty
-                {
-                    Text(L10n.TrashSettings.zoneProblems(violations.count)).type(.body3(.semibold), style: .error)
-                    ForEach(
-                        Array(violations.filter { !$0.invariant.isEmpty }.enumerated()),
-                        id: \.offset
-                    ) { _, violation in
-                        Text(L10n.TrashSettings.violation(violation.invariant, violation.detail))
-                            .type(.body3(.regular), style: .error)
-                    }
-                }
-            }
-            if !zone.events.isEmpty {
-                VStack(alignment: .leading, spacing: .space8) {
-                    DSFieldLabel(L10n.TrashSettings.journalHeader)
-                    VStack(alignment: .leading, spacing: .space4) {
-                        ForEach(zone.events) { event in
-                            Text(TrashEventLabel.text(for: event)).type(.body3(.regular), style: .secondary)
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    static func label(for zone: TrashZone) -> String {
-        switch zone.kind {
-        case .personal: L10n.TrashSettings.zoneKindPersonal(zone.ownerName ?? zone.name)
-        case .userVolume: L10n.TrashSettings.zoneKindUserVolume(zone.name)
-        case .volume: zone.name
+            zoneProblems(zone)
+            zoneJournal(zone)
         }
     }
 
     static func state(for zone: TrashZone) -> String {
         guard !zone.isAvailable else { return L10n.TrashSettings.available }
         switch zone.reason {
-        case "replaced": return L10n.TrashSettings.unavailableReplaced
-        case "unreadable": return L10n.TrashSettings.unavailableUnreadable
-        default: return L10n.TrashSettings.unavailableMissing
+        case .replaced: return L10n.TrashSettings.unavailableReplaced
+        case .unreadable: return L10n.TrashSettings.unavailableUnreadable
+        case .missing, nil: return L10n.TrashSettings.unavailableMissing
         }
     }
 
@@ -299,7 +298,8 @@ extension TrashSettingsFeature.State {
 
 enum PreviewZones {
     static let available = TrashZone(
-        id: "z1", name: "Photos", itemCount: 3, usedBytes: 120_000_000, versionCount: 5, versionBytes: 30_000_000,
+        id: "z1", name: SampleName.photos, itemCount: 3, usedBytes: 120_000_000, versionCount: 5,
+        versionBytes: 30_000_000,
         budgetBytes: 1_000_000_000, lastPass: TrashPass(at: "2026-11-11T07:00:00.000Z", purged: 2),
         events: [TrashEvent(id: "1", kind: "evicted", itemName: "holiday.mov")]
     )
@@ -308,7 +308,7 @@ enum PreviewZones {
         kind: .personal,
         name: "alice",
         isAvailable: false,
-        reason: "missing",
+        reason: .missing,
         itemCount: 1,
         usedBytes: 4_000
     )
@@ -355,13 +355,12 @@ private func trashPreview(
 
 #Preview("Failed") {
     var state = TrashSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-    state.phase = .failed("The server could not be reached.")
+    state.phase = .failed(ServerSettingsPreview.errorMessage)
     return trashPreview(state, failing: true)
 }
 
 #Preview("Not an admin") {
     var state = TrashSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-    state.phase = .loaded
-    state.isUnavailable = true
+    state.phase = .unavailable
     return trashPreview(state, settings: SystemSettings())
 }

@@ -12,11 +12,9 @@ public struct ActivityLogFeature {
     public struct State: Equatable {
         public let serverURL: URL
         public var loadedSettings: ActivitySettings?
-        public var isEnabledDraft = false
-        public var retentionText = String(ActivitySettings.defaultRetentionDays)
-        public var isSavingSettings = false
+        public var draft = Draft()
+        public var settingsStatus = SettingsStatus.ready
         public var settingsError: String?
-        public var isUnavailable = false
 
         public var events: [ActivityEvent] = []
         public var actions: [String] = []
@@ -33,13 +31,33 @@ public struct ActivityLogFeature {
         public var listError: String?
 
         public var clearPhase: ConfirmPhase = .idle
+        public var refreshPhase: RefreshPhase = .idle
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
         }
 
+        public struct Draft: Equatable, Sendable {
+            public var isEnabled = false
+            public var retentionText = String(ActivitySettings.defaultRetentionDays)
+        }
+
+        public enum SettingsStatus: Equatable, Sendable {
+            case ready
+            case unavailable
+            case saving
+        }
+
+        public var isSavingSettings: Bool {
+            settingsStatus == .saving
+        }
+
+        public var isUnavailable: Bool {
+            settingsStatus == .unavailable
+        }
+
         var retentionDays: Int? {
-            guard let days = Int(retentionText.trimmingCharacters(in: .whitespaces)),
+            guard let days = Int(draft.retentionText.trimmingCharacters(in: .whitespaces)),
                   ActivitySettings.retentionRange.contains(days) else { return nil }
             return days
         }
@@ -50,11 +68,11 @@ public struct ActivityLogFeature {
 
         var isSettingsDirty: Bool {
             guard let loadedSettings else { return false }
-            return isEnabledDraft != loadedSettings.isEnabled || retentionDays != loadedSettings.retentionDays
+            return draft.isEnabled != loadedSettings.isEnabled || retentionDays != loadedSettings.retentionDays
         }
 
         var isSaveSettingsEnabled: Bool {
-            isSettingsDirty && isRetentionValid && !isSavingSettings
+            isSettingsDirty && isRetentionValid && settingsStatus == .ready
         }
 
         var canLoadMore: Bool {
@@ -71,6 +89,12 @@ public struct ActivityLogFeature {
         }
     }
 
+    public enum RefreshPhase: Equatable, Sendable {
+        case idle
+        case running
+        case done
+    }
+
     public enum Action: Equatable, Sendable {
         case onAppear
         case settingsResponse(Result<SystemSettings, FilesClientError>)
@@ -84,6 +108,7 @@ public struct ActivityLogFeature {
         case queryChanged(String)
         case searchSubmitted
         case refreshTapped
+        case refreshSettled
         case loadMoreTapped
         case clearTapped
         case clearCancelled
@@ -94,7 +119,11 @@ public struct ActivityLogFeature {
     @Dependency(\.filesClient) var filesClient
     @Dependency(\.continuousClock) var clock
 
-    private enum CancelID { case settings, page, save, clear, query }
+    private enum CancelID { case settings, page, save, clear, query, refreshSettle }
+
+    private enum Constants {
+        static let refreshConfirmation: Duration = .seconds(1.2)
+    }
 
     public init() {}
 
@@ -137,16 +166,16 @@ public struct ActivityLogFeature {
                 return .none
 
             case let .settingsResponse(.success(settings)):
-                state.isUnavailable = false
+                state.settingsStatus = .ready
                 guard let activity = settings.activity else {
-                    state.isUnavailable = true
+                    state.settingsStatus = .unavailable
                     return .none
                 }
                 let untouched = !state.isSettingsDirty
                 state.loadedSettings = activity
                 if untouched {
-                    state.isEnabledDraft = activity.isEnabled
-                    state.retentionText = String(activity.retentionDays)
+                    state.draft.isEnabled = activity.isEnabled
+                    state.draft.retentionText = String(activity.retentionDays)
                 }
                 return .none
 
@@ -161,9 +190,19 @@ public struct ActivityLogFeature {
                 state.actions = page.actions
                 state.isLogEnabled = page.isEnabled
                 state.nextBefore = page.nextBefore
-                return .none
+                guard !isMore, state.refreshPhase == .running else { return .none }
+                state.refreshPhase = .done
+                let clock = clock
+                return .run { send in
+                    try await clock.sleep(for: Constants.refreshConfirmation)
+                    await send(.refreshSettled)
+                }
+                .cancellable(id: CancelID.refreshSettle, cancelInFlight: true)
 
             case let .pageResponse(.failure(error), isMore):
+                if !isMore, state.refreshPhase == .running {
+                    state.refreshPhase = .idle
+                }
                 if isMore {
                     state.morePhase = .failed(error.userMessage)
                 } else if state.phase.hasLoaded {
@@ -174,42 +213,44 @@ public struct ActivityLogFeature {
                 return .none
 
             case let .enabledChanged(isOn):
-                state.isEnabledDraft = isOn
+                state.draft.isEnabled = isOn
                 state.settingsError = nil
                 return .none
 
             case let .retentionChanged(text):
-                state.retentionText = text.filter(\.isASCIIDigit)
+                state.draft.retentionText = text.filter(\.isASCIIDigit)
                 state.settingsError = nil
                 return .none
 
             case .saveSettingsTapped:
                 guard state.isSaveSettingsEnabled, let days = state.retentionDays else { return .none }
-                state.isSavingSettings = true
+                state.settingsStatus = .saving
                 state.settingsError = nil
                 return .saveSettings(
                     filesClient,
                     serverURL: state.serverURL,
-                    patch: SystemSettingsPatch(activity: ActivitySettings(
-                        isEnabled: state.isEnabledDraft,
-                        retentionDays: days
-                    )),
-                    section: \.activity,
-                    missingMessage: "Settings response carried no activity.",
-                    cancelLoad: CancelID.settings,
-                    cancelID: CancelID.save,
+                    save: .init(
+                        patch: SystemSettingsPatch(activity: ActivitySettings(
+                            isEnabled: state.draft.isEnabled,
+                            retentionDays: days
+                        )),
+                        section: \.activity,
+                        missingMessage: "Settings response carried no activity.",
+                        cancelLoad: CancelID.settings,
+                        cancelSave: CancelID.save
+                    ),
                     response: { .saveSettingsResponse($0) }
                 )
 
             case let .saveSettingsResponse(.success(activity)):
-                state.isSavingSettings = false
+                state.settingsStatus = .ready
                 state.loadedSettings = activity
-                state.isEnabledDraft = activity.isEnabled
-                state.retentionText = String(activity.retentionDays)
+                state.draft.isEnabled = activity.isEnabled
+                state.draft.retentionText = String(activity.retentionDays)
                 return loadPage(&state, more: false)
 
             case let .saveSettingsResponse(.failure(error)):
-                state.isSavingSettings = false
+                state.settingsStatus = .ready
                 state.settingsError = error.userMessage
                 return .none
 
@@ -230,8 +271,17 @@ public struct ActivityLogFeature {
                 }
                 .cancellable(id: CancelID.query, cancelInFlight: true)
 
-            case .searchSubmitted, .refreshTapped:
+            case .searchSubmitted:
                 return .merge(.cancel(id: CancelID.query), loadPage(&state, more: false))
+
+            case .refreshTapped:
+                guard state.refreshPhase == .idle else { return .none }
+                state.refreshPhase = .running
+                return .merge(.cancel(id: CancelID.query), loadPage(&state, more: false))
+
+            case .refreshSettled:
+                state.refreshPhase = .idle
+                return .none
 
             case .loadMoreTapped:
                 return loadPage(&state, more: true)

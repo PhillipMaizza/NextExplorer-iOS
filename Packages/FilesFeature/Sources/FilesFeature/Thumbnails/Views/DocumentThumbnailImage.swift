@@ -55,11 +55,17 @@ struct DocumentThumbnailImage<Fallback: View>: View {
         .animation(Constants.revealAnimation, value: state.isReady)
         .task(id: ObjectIdentifier(entry)) {
             store.load(
-                entry: entry, key: cacheKey, item: item, serverURL: serverURL,
-                filesClient: filesClient, cache: documentThumbnailCache, localThumbnails: localThumbnailStore,
-                offlineFiles: offlineFileStore,
-                now: date.now,
-                isMetered: connectivity.isMetered()
+                entry: entry,
+                key: cacheKey,
+                item: item,
+                services: .init(
+                    serverURL: serverURL,
+                    filesClient: filesClient,
+                    cache: documentThumbnailCache,
+                    localThumbnails: localThumbnailStore,
+                    offlineFiles: offlineFileStore
+                ),
+                conditions: .init(now: date.now, isMetered: connectivity.isMetered())
             )
         }
     }
@@ -97,8 +103,14 @@ struct DocumentThumbnailImage<Fallback: View>: View {
 
 #Preview("Loading shows the type icon (previewValue never produces a render)") {
     DocumentThumbnailImage(
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
-        item: FileItem(name: "report.pdf", path: "Documents", dateModified: Date(), size: 800_000, kind: "pdf")
+        serverURL: SampleServer.url,
+        item: FileItem(
+            name: SampleName.reportPDF,
+            path: SampleName.documents,
+            dateModified: Date(),
+            size: 800_000,
+            kind: "pdf"
+        )
     ) {
         FileTypeIcon(kind: "pdf")
     }

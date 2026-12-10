@@ -43,7 +43,7 @@ struct SharedPeopleRail: View {
             }
             .padding(.horizontal, .space16)
         }
-        .scrollClipDisabled()
+        .scrollClipDisabled(!isCompact)
         .scrollStartOnResize()
     }
 
@@ -66,11 +66,7 @@ private struct SharedRailButton: View {
     }
 
     private var label: String {
-        switch option.filter {
-        case .all: L10n.Shared.filterAll
-        case .anyone: L10n.Shared.filterAnyone
-        case .people: option.name
-        }
+        option.title
     }
 
     var body: some View {
@@ -111,7 +107,7 @@ private struct SharedRailButton: View {
         case .all:
             Circle()
                 .fill(Color.accent.opacity(Constants.allFillOpacity))
-                .overlay { glyph(IconKit.squareGrid, tint: Color.accentText) }
+                .overlay { glyph(IconKit.squareGrid, tint: Color.accent) }
         case .anyone:
             glyph(IconKit.web, tint: Color.secondaryDS)
                 .frame(width: innerSize, height: innerSize)
@@ -148,7 +144,6 @@ private struct SharedRailButton: View {
 }
 
 extension SharedFeature.Filter {
-    /// The one person a people row circle stands for.
     var personID: String? {
         if case let .people(ids) = self, ids.count == 1 {
             return ids.first

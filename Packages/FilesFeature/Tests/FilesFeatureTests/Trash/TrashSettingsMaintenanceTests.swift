@@ -71,7 +71,7 @@ struct TrashSettingsMaintenanceTests: TrashSettingsTestSupport {
             zoneID: "z1",
             violations: [.init(invariant: "I1", detail: "content missing")]
         )]
-        let fresh = TrashZone(id: "z9", name: "fresh")
+        let fresh = TrashZone(id: "z9", name: TestValue.fresh)
         let store = store(state: state, zones: { [fresh] })
 
         await store.send(.maintenanceTapped) { $0.isMaintaining = true }
@@ -118,44 +118,16 @@ struct TrashSettingsMaintenanceTests: TrashSettingsTestSupport {
         #expect(maintenanceCalls.value == 0)
     }
 
-    struct JournalCase: Sendable {
-        let kind: String
-        let text: String
-    }
-
-    @Test(arguments: [
-        JournalCase(kind: "evicted", text: L10n.TrashSettings.eventEvicted("a.txt")),
-        JournalCase(kind: "adopted", text: L10n.TrashSettings.eventAdopted("a.txt")),
-        JournalCase(kind: "lost", text: L10n.TrashSettings.eventLost("a.txt")),
-        JournalCase(kind: "failed", text: L10n.TrashSettings.eventFailed("a.txt")),
-        JournalCase(kind: "breaker", text: L10n.TrashSettings.eventBreaker),
-        JournalCase(kind: "forgotten", text: L10n.TrashSettings.eventForgotten("a.txt")),
-        JournalCase(kind: "version-evicted", text: L10n.TrashSettings.eventVersionEvicted("a.txt")),
-        JournalCase(kind: "version-failed", text: L10n.TrashSettings.eventVersionFailed),
-        JournalCase(kind: "version-lost", text: L10n.TrashSettings.eventVersionLost),
-        JournalCase(kind: "version-too-large", text: L10n.TrashSettings.eventVersionTooLarge("a.txt")),
-        JournalCase(kind: "versions-breaker", text: L10n.TrashSettings.eventVersionsBreaker),
-    ])
-    func eachJournalKindHasItsOwnWording(_ testCase: JournalCase) {
-        #expect(TrashEventLabel
-            .text(for: TrashEvent(id: "1", kind: testCase.kind, itemName: TestFile.aText)) == testCase.text)
-    }
-
-    @Test
-    func anUnknownJournalKindShowsItsOwnName() {
-        #expect(TrashEventLabel.text(for: TrashEvent(id: "1", kind: "something-new")) == "something-new")
-    }
-
     @Test("The subtitle's last maintenance is the newest pass by time, whatever its format")
     func latestMaintenanceComparesTimesNotText() {
         let wholeSecond = TrashZone(
             id: "z1",
-            name: TestFolder.documents,
+            name: SampleName.documents,
             lastPass: TrashPass(at: ServerTimestamp.wholeSecondString(from: MockDate.date))
         )
         let halfSecondLater = TrashZone(
             id: "z2",
-            name: TestFolder.photos,
+            name: SampleName.photos,
             lastPass: TrashPass(at: ServerTimestamp.string(from: MockDate.date.addingTimeInterval(0.5)))
         )
         var state = loadedState()

@@ -59,8 +59,8 @@ enum MenuIcon {
         case .keepOffline: IconKit.availableOffline
         case .systemShare: IconKit.share
         case .shareLink, .directLink: IconKit.link
-        case let .favorite(isOn): isOn ? IconKit.starFill : IconKit.star
-        case .unfavorite: IconKit.starFill
+        case let .favorite(isOn): FavoriteToggle(isFavorite: isOn).menuIcon
+        case .unfavorite: IconKit.unfavorite
         case .delete: IconKit.delete
         case .restore: IconKit.restore
         case .restoreTo: IconKit.folder
@@ -69,5 +69,24 @@ enum MenuIcon {
         case .upload: IconKit.upload
         case .versions: IconKit.time
         }
+    }
+}
+
+struct MenuAction: View {
+    let title: String
+    let icon: Image
+    let action: () -> Void
+
+    init(_ title: String, _ icon: Image, action: @escaping () -> Void) {
+        self.title = title
+        self.icon = icon
+        self.action = action
+    }
+
+    var body: some View {
+        Button(action: action) {
+            Label { Text(title) } icon: { icon }
+        }
+        .tint(.primaryDS)
     }
 }

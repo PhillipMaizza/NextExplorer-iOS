@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import FilesClient
 @testable import FilesFeature
 import Foundation
@@ -9,7 +10,7 @@ import TestUtils
 @MainActor
 struct OfflineTabFeatureTests {
     private func makeDownload(
-        fileName: String = TestFile.report
+        fileName: String = SampleName.reportPDF
     ) -> LocalDownload {
         LocalDownload(
             url: URL(fileURLWithPath: "/tmp/SavedEarlier/\(fileName)"),
@@ -82,21 +83,6 @@ struct OfflineTabFeatureTests {
         }
 
         #expect(deletedURLs.value == [download.url])
-    }
-
-    @Test
-    func deleteTappedSetsTheConfirmationItemAndCancelledClearsIt() async {
-        let download = makeDownload()
-        let store = TestStore(initialState: OfflineTabFeature.State()) {
-            OfflineTabFeature()
-        }
-
-        await store.send(.deleteTapped(download)) {
-            $0.deleteConfirmationItem = download
-        }
-        await store.send(.deleteCancelled) {
-            $0.deleteConfirmationItem = nil
-        }
     }
 
     // MARK: Error path

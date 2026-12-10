@@ -1,3 +1,4 @@
+import AuthClient
 import ComposableArchitecture
 import CoreModels
 import Dependencies
@@ -131,7 +132,6 @@ struct ShareUploadAccountMenu: View {
     }
 }
 
-/// The chosen folder, tapping it opens the folder picker.
 struct ShareUploadFolderButton: View {
     let store: StoreOf<ShareUploadFeature>
 
@@ -140,9 +140,9 @@ struct ShareUploadFolderButton: View {
             store.send(.chooseFolderTapped)
         } label: {
             HStack(spacing: .space8) {
-                IconKit.folderFill.foregroundStyle(Color.accentText)
-                Text(store.destination.isEmpty ? L10n.ShareUpload.folderChoose : store.destination)
-                    .type(.body2(.regular), style: store.destination.isEmpty ? .secondary : .primaryOnSurface)
+                IconKit.folderFill.foregroundStyle(Color.accent)
+                Text(store.destinationLabel)
+                    .type(.body2(.regular), style: store.destinationStyle)
                     .lineLimit(Metrics.singleLine)
                     .truncationMode(.head)
                 Spacer()
@@ -153,7 +153,7 @@ struct ShareUploadFolderButton: View {
         .buttonStyle(DSPressableButtonStyle())
         .disabled(store.phase != .ready)
         .accessibilityLabel(L10n.ShareUpload.folderLabel)
-        .accessibilityValue(store.destination.isEmpty ? L10n.ShareUpload.folderChoose : store.destination)
+        .accessibilityValue(store.destinationLabel)
         .accessibilityHint(L10n.ShareUpload.folderHint)
     }
 }
@@ -193,9 +193,9 @@ extension StoreOf<ShareUploadFeature> {
 }
 
 private enum PreviewConstants {
-    static let firstHost = "files.example.com"
+    static let firstHost = SampleServer.filesHost
     static let secondHost = "home.example.org"
-    static let cookieName = "connect.sid"
+    static let cookieName = AuthClientConfiguration.CookieName.local
     static let cookieValue = "preview"
     static let cookiePath = "/"
 }

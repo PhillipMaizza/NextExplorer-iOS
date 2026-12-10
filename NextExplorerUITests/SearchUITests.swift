@@ -11,8 +11,6 @@
             return fields.allElementsBoundByIndex.first { $0.isHittable } ?? fields.firstMatch
         }
 
-        /// The root searches everywhere with no scope to choose, the Images chip narrows the hits,
-        /// and clearing the query brings the listing back.
         func testRootSearchNarrowsByKindAndClearsBackToTheListing() {
             let app = launchApp(auth: .loggedIn, scenario: .normal)
             let browse = BrowseScreen(app: app)
@@ -25,7 +23,6 @@
             XCTAssertFalse(app.buttons[L10n.Browse.scopeThisFolder].exists, "There is no scope choice to make")
             XCTAssertFalse(app.buttons[L10n.Browse.searchEverywhere].exists, "The root cannot be widened")
 
-            // Both a document and an image hit come back before filtering.
             XCTAssertTrue(browse.item(Fixture.searchHit).waitToAppear())
             XCTAssertTrue(browse.item(Fixture.imageSearchHit).waitToAppear())
             let imagesChip = browse.filterChip(L10n.Filter.images)
@@ -45,8 +42,6 @@
             )
         }
 
-        /// A folder search stays in the folder until widened; a new search after clearing starts in
-        /// the folder again.
         func testFolderSearchWidensAndANewSearchStartsInTheFolder() {
             let app = launchApp(auth: .loggedIn, scenario: .normal)
             let browse = BrowseScreen(app: app)

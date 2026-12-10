@@ -34,7 +34,7 @@ struct LineStreamDelegateTests {
         delegate.urlSession(session, dataTask: task, didReceive: Data("ond\n".utf8))
         delegate.urlSession(session, task: task, didCompleteWithError: nil)
 
-        #expect(lines.value == ["first", "second"])
+        #expect(lines.value == [TestValue.first, TestValue.second])
         let body = try #require(try result.value?.get())
         #expect(String(decoding: body, as: UTF8.self) == "first\nsecond\n")
     }

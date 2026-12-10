@@ -16,8 +16,8 @@
             case wholeFile
             case summary
 
-            static let maxTextBytes: Int64 = 2 * 1_024 * 1_024
-            static let byteLimit: Int64 = 100 * 1_024 * 1_024
+            static let maxTextBytes: Int64 = .init(2 * ByteSize.mebibyte)
+            static let byteLimit: Int64 = .init(100 * ByteSize.mebibyte)
 
             init(_ item: FileItem, isSavedOffline: Bool) {
                 guard !item.isDirectory else {
@@ -57,12 +57,12 @@
         let showsHiddenFiles: Bool
 
         @Dependency(\.filesClient) private var filesClient
-        @State private var isPlaying = false
+        @State private var playback = MacPeekPlaybackPhase.idle
 
         var body: some View {
             content
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .environment(\.macPeekFallback, MacPeekFallback(item: item, serverURL: serverURL))
+                .environment(\.previewFallback, PreviewFallback(item: item, serverURL: serverURL))
                 .id(item.id)
         }
 
@@ -79,8 +79,8 @@
             case .image:
                 ImageGalleryPage(item: item, serverURL: serverURL)
             case .media:
-                MediaGalleryPage(item: item, serverURL: serverURL, isPlaying: isPlaying) {
-                    isPlaying = true
+                MediaGalleryPage(item: item, serverURL: serverURL, isPlaying: playback.isPlaying) {
+                    playback = .playing
                 }
             case .text:
                 GalleryFetchedPage(
@@ -141,10 +141,10 @@
     }
 
     private enum PreviewFixture {
-        static let serverURL = URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+        static let serverURL = SampleServer.cloudURL
 
         static func item(_ name: String, kind: String, size: Int64 = 2_400_000) -> FileItem {
-            FileItem(name: name, path: "Documents", dateModified: .distantPast, size: size, kind: kind)
+            FileItem(name: name, path: SampleName.documents, dateModified: .distantPast, size: size, kind: kind)
         }
 
         @MainActor
@@ -157,7 +157,7 @@
                 showsHiddenFiles: false
             )
             .frame(width: MacPeekMetrics.previewWidth, height: MacPeekMetrics.previewHeight)
-            .background(Color.macCard)
+            .background(Color.regularCard)
         }
     }
 
@@ -174,7 +174,7 @@
     }
 
     #Preview("PDF") {
-        PreviewFixture.content(PreviewFixture.item("report.pdf", kind: "pdf"))
+        PreviewFixture.content(PreviewFixture.item(SampleName.reportPDF, kind: "pdf"))
     }
 
     #Preview("No preview") {

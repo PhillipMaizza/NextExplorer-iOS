@@ -30,12 +30,121 @@ struct MainTabHistoryTests {
     }
 
     @Test
+    func backAndForwardLeaveAndReopenAFolderOpenedFromOffline() async {
+        var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)
+        state.selectedTab = .downloads
+        #expect(!state.canGoBack)
+
+        let docs = folder("docs")
+        state.downloads.forwardStack = [docs]
+        let store = TestStore(initialState: state) { MainTabFeature() }
+
+        await store.send(.forwardRequested)
+        await store.receive(\.downloads.goForward) {
+            $0.downloads.forwardStack = []
+            $0.downloads.path[id: 0] = docs
+        }
+        #expect(store.state.canGoBack)
+        #expect(store.state.canGoUp)
+
+        await store.send(.backRequested)
+        await store.receive(\.downloads.goBack) {
+            $0.downloads.path.removeAll()
+            $0.downloads.forwardStack = [docs]
+        }
+        #expect(!store.state.canGoBack)
+    }
+
+    @Test("The inspector state follows the tab on screen, and closing it reaches that tab")
+    func inspectorFollowsTheVisibleTab() async {
+        var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)
+        state.selectedTab = .favorites
+        state.favorites.infoItem = BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 1)
+        state.favorites.infoPhase = .loaded
+        #expect(state.isInspectorOpen)
+
+        state.selectedTab = .browse
+        #expect(!state.isInspectorOpen)
+
+        state.selectedTab = .favorites
+        let store = TestStore(initialState: state) { MainTabFeature() }
+        await store.send(.closeInspectorRequested)
+        await store.receive(\.favorites.infoDismissed) {
+            $0.favorites.infoItem = nil
+            $0.favorites.infoPhase = .idle
+        }
+        #expect(!store.state.isInspectorOpen)
+    }
+
+    @Test("A folder pushed in Favorites owns the inspector over the list under it")
+    func inspectorOfAFolderPushedInFavorites() async {
+        var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)
+        state.selectedTab = .favorites
+        var pushed = folder("docs")
+        pushed.infoItem = BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 1)
+        pushed.infoPhase = .loaded
+        state.favorites.path.append(pushed)
+        #expect(state.isInspectorOpen)
+
+        let store = TestStore(initialState: state) { MainTabFeature() }
+        await store.send(.closeInspectorRequested)
+        await store.receive(\.favorites.path[id: 0].infoDismissed) {
+            $0.favorites.path[id: 0]?.infoItem = nil
+            $0.favorites.path[id: 0]?.infoPhase = .idle
+        }
+        #expect(!store.state.isInspectorOpen)
+    }
+
+    @Test("Closing the inspector from the shell clears the Offline table selection")
+    func inspectorOfTheOfflineTab() async {
+        var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)
+        state.selectedTab = .downloads
+        state.downloads.serverURL = TestHost.serverURL
+        state.downloads.tableSelection = [SampleName.notesText]
+        #expect(state.isInspectorOpen)
+
+        let store = TestStore(initialState: state) { MainTabFeature() }
+        await store.send(.closeInspectorRequested)
+        await store.receive(\.downloads.tableSelectionChanged) { $0.downloads.tableSelection = [] }
+        #expect(!store.state.isInspectorOpen)
+    }
+
+    @Test("Closing the inspector from the shell closes the inspected shared item")
+    func inspectorOfTheSharedTab() async throws {
+        var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)
+        state.selectedTab = .shared
+        #expect(!state.isInspectorOpen)
+        state.shared.byMe = [
+            Share(
+                id: "1",
+                shareToken: "tok1",
+                ownerId: "me",
+                sourcePath: TestPath.docsLowercase,
+                isDirectory: true,
+                accessMode: .readonly,
+                sharingType: .anyone,
+                hasPassword: false,
+                createdAt: MockDate.date,
+                updatedAt: MockDate.date
+            ),
+        ]
+        let id = try #require(state.shared.items(for: .byMe).first?.id)
+        state.shared.detail = SharedFeature.Detail(segment: .byMe, id: id)
+        #expect(state.isInspectorOpen)
+
+        let store = TestStore(initialState: state) { MainTabFeature() }
+        await store.send(.closeInspectorRequested)
+        await store.receive(\.shared.detailDismissed) { $0.shared.detail = nil }
+        #expect(!store.state.isInspectorOpen)
+    }
+
+    @Test
     func backInTrashClimbsThenClosesTheDeletedFolder() async {
         var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)
         state.selectedTab = .trash
         #expect(!state.canGoBack)
 
-        let deleted = TrashItem(id: "t2", name: "Photos", isDirectory: true)
+        let deleted = TrashItem(id: "t2", name: SampleName.photos, isDirectory: true)
         state.trash.folder = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: deleted)
         #expect(state.canGoBack)
         #expect(state.canGoUp)

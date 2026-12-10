@@ -76,7 +76,12 @@
 
     #Preview("Tiles") {
         FileGrid {
-            ArchiveTile(entry: ArchiveListingEntry(path: "Photos", name: "Photos", isDirectory: true, size: nil))
+            ArchiveTile(entry: ArchiveListingEntry(
+                path: SampleName.photos,
+                name: SampleName.photos,
+                isDirectory: true,
+                size: nil
+            ))
             ArchiveTile(entry: ArchiveListingEntry(
                 path: "plan.pdf",
                 name: "plan.pdf",
@@ -93,7 +98,12 @@
                 )
             )
             ArchiveTile(
-                entry: ArchiveListingEntry(path: "notes.txt", name: "notes.txt", isDirectory: false, size: 3_000),
+                entry: ArchiveListingEntry(
+                    path: SampleName.notesText,
+                    name: SampleName.notesText,
+                    isDirectory: false,
+                    size: 3_000
+                ),
                 isOpening: true
             )
         }

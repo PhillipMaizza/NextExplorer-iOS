@@ -17,10 +17,6 @@
             app.outlines.staticTexts.showing(name)
         }
 
-        /// One launch through the section: it starts empty with no Sort button; the file menu keeps
-        /// Download next to Available Offline; a pin marks the sidebar until Offline opens, lists
-        /// there and opens its preview; removing asks first, Cancel keeps it, and confirming empties
-        /// the section again.
         func testAPinListsOpensAndLeavesTheOfflineSection() {
             let app = launchApp()
             openOffline(in: app)
@@ -32,7 +28,12 @@
                 app.buttons[L10n.Common.sort].exists,
                 "The table sorts from its headers, so the section has no Sort button"
             )
+            pinFromBrowse(in: app)
+            openPinnedPreview(in: app)
+            removePinnedFile(in: app)
+        }
 
+        private func pinFromBrowse(in app: XCUIApplication) {
             sidebarItem(L10n.Tab.browse, in: app).click()
             XCTAssertTrue(text(Fixture.file, in: app).waitToAppear())
             openContextMenu(
@@ -57,14 +58,18 @@
                 app.buttons[L10n.DownloadQueue.navigationTitle].exists,
                 "A finished offline run leaves no downloads button in the toolbar"
             )
+        }
 
+        private func openPinnedPreview(in app: XCUIApplication) {
             offlineRow(Fixture.file, in: app).doubleClick()
             let sheet = app.sheets.firstMatch
             XCTAssertTrue(sheet.waitToAppear(), "Double clicking a pinned file opens its preview")
             XCTAssertTrue(sheet.buttons.labeled(L10n.PreviewToolbar.close).waitToAppear())
             app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
             XCTAssertTrue(sheet.waitToVanish(), "Esc closes it, back on the Offline section")
+        }
 
+        private func removePinnedFile(in app: XCUIApplication) {
             let remove = contextMenuItem(L10n.Common.remove, in: app)
             let confirm = app.sheets.buttons.labeled(L10n.Offline.removeConfirm)
             openContextMenu(on: offlineRow(Fixture.file, in: app), in: app, until: remove)

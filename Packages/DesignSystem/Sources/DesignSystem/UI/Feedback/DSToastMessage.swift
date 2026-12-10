@@ -9,23 +9,69 @@ public struct DSToastMessage: Equatable, Identifiable {
     public let text: String
     public let detail: String?
     public let tint: Color
-    public let isPersistent: Bool
-    /// Distinguishes a success confirmation from a warning: both are brief and
-    /// auto dismissing, but only one should play a success haptic instead of an error one.
-    let isSuccess: Bool
+    /// Progress and transfer toasts stay until their owner clears them; a success plays a success
+    /// haptic where a warning or failure plays an error one.
+    let kind: Kind
     /// An optional trailing action button (e.g. "Open"). Not part of `Equatable`, so a closure
     /// here doesn't need to conform.
     public let actionTitle: String?
     public let action: (() -> Void)?
     public let transfer: Transfer?
 
+    enum Kind {
+        case warning, success, failure, progress, transfer
+    }
+
+    public var isPersistent: Bool {
+        kind == .progress || kind == .transfer
+    }
+
+    var isSuccess: Bool {
+        kind == .success
+    }
+
     public struct Transfer {
+        public enum Phase: Equatable {
+            case running
+            case finished
+        }
+
+        public let phase: Phase
         public let fraction: Double?
         public let fileName: String?
         public let timeLeft: String?
         public let hasFailures: Bool
         public let cancelTitle: String
         public let cancel: () -> Void
+
+        public struct Progress {
+            let fraction: Double?
+            let fileName: String?
+            let timeLeft: String?
+            let hasFailures: Bool
+
+            public init(fraction: Double?, fileName: String?, timeLeft: String?, hasFailures: Bool = false) {
+                self.fraction = fraction
+                self.fileName = fileName
+                self.timeLeft = timeLeft
+                self.hasFailures = hasFailures
+            }
+        }
+
+        public init(
+            _ progress: Progress,
+            phase: Phase = .running,
+            cancelTitle: String,
+            cancel: @escaping () -> Void
+        ) {
+            self.phase = phase
+            fraction = progress.fraction
+            fileName = progress.fileName
+            timeLeft = progress.timeLeft
+            hasFailures = progress.hasFailures
+            self.cancelTitle = cancelTitle
+            self.cancel = cancel
+        }
     }
 
     /// A brief, auto dismissing warning style toast.
@@ -40,8 +86,7 @@ public struct DSToastMessage: Equatable, Identifiable {
         self.text = text
         detail = nil
         tint = .negativeText
-        isPersistent = false
-        isSuccess = false
+        kind = .warning
         actionTitle = nil
         action = nil
         transfer = nil
@@ -88,29 +133,16 @@ public struct DSToastMessage: Equatable, Identifiable {
         _ text: String,
         id: String,
         icon: Image,
-        fraction: Double?,
-        fileName: String?,
-        timeLeft: String?,
-        hasFailures: Bool = false,
-        actionTitle: String,
-        action: @escaping () -> Void,
-        cancelTitle: String,
-        cancel: @escaping () -> Void
+        transfer: Transfer,
+        action: (title: String, run: () -> Void)? = nil
     ) -> DSToastMessage {
         DSToastMessage(
             transferText: text,
             id: id,
             icon: icon,
-            actionTitle: actionTitle,
-            action: action,
-            transfer: Transfer(
-                fraction: fraction,
-                fileName: fileName,
-                timeLeft: timeLeft,
-                hasFailures: hasFailures,
-                cancelTitle: cancelTitle,
-                cancel: cancel
-            )
+            actionTitle: action?.title,
+            action: action?.run,
+            transfer: transfer
         )
     }
 
@@ -122,8 +154,7 @@ public struct DSToastMessage: Equatable, Identifiable {
         text = progressText
         detail = nil
         tint = .tertiaryDS
-        isPersistent = true
-        isSuccess = false
+        kind = .progress
         actionTitle = nil
         action = nil
         transfer = nil
@@ -133,8 +164,8 @@ public struct DSToastMessage: Equatable, Identifiable {
         transferText: String,
         id: String,
         icon: Image,
-        actionTitle: String,
-        action: @escaping () -> Void,
+        actionTitle: String?,
+        action: (() -> Void)?,
         transfer: Transfer
     ) {
         self.id = id
@@ -142,8 +173,7 @@ public struct DSToastMessage: Equatable, Identifiable {
         text = transferText
         detail = nil
         tint = .accentText
-        isPersistent = true
-        isSuccess = false
+        kind = .transfer
         self.actionTitle = actionTitle
         self.action = action
         self.transfer = transfer
@@ -155,8 +185,7 @@ public struct DSToastMessage: Equatable, Identifiable {
         text = successText
         self.detail = detail
         tint = .positiveText
-        isPersistent = false
-        isSuccess = true
+        kind = .success
         self.actionTitle = actionTitle
         self.action = action
         transfer = nil
@@ -168,8 +197,7 @@ public struct DSToastMessage: Equatable, Identifiable {
         text = failureText
         detail = nil
         tint = .negativeText
-        isPersistent = false
-        isSuccess = false
+        kind = .failure
         self.actionTitle = actionTitle
         self.action = action
         transfer = nil
@@ -184,5 +212,6 @@ public struct DSToastMessage: Equatable, Identifiable {
             && lhs.transfer?.fileName == rhs.transfer?.fileName
             && lhs.transfer?.timeLeft == rhs.transfer?.timeLeft
             && lhs.transfer?.hasFailures == rhs.transfer?.hasFailures
+            && lhs.transfer?.phase == rhs.transfer?.phase
     }
 }

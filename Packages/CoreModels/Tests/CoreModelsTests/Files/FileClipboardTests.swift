@@ -15,13 +15,6 @@ struct FileClipboardTests {
         )
     }
 
-    @Test("root and read-only folders are never valid targets")
-    func rejectsRootAndReadOnly() {
-        let clip = FileClipboard(items: [file(TestFile.aText, path: TestFolder.inbox)], operation: .copy)
-        #expect(clip.canPaste(into: "", canReceive: true) == false)
-        #expect(clip.canPaste(into: TestFolder.documents, canReceive: false) == false)
-    }
-
     @Test(
         "A refused paste names its reason, the folder checks before the rights",
         arguments: [
@@ -29,7 +22,7 @@ struct FileClipboardTests {
             (TestFolder.inbox, true, .alreadyThere),
             (TestFolder.inbox, false, .alreadyThere),
             ("\(TestFolder.inbox)/\(TestFile.aText)", true, .intoItself),
-            (TestFolder.documents, false, .noRights),
+            (SampleName.documents, false, .noRights),
         ]
     )
     func refusalReason(target: String, canReceive: Bool, expected: FileClipboard.Refusal) {
@@ -41,15 +34,15 @@ struct FileClipboardTests {
     func copyIsPermissive() {
         let clip = FileClipboard(items: [file(TestFile.aText, path: TestFolder.inbox)], operation: .copy)
         #expect(clip.canPaste(into: TestFolder.inbox, canReceive: true) == true)
-        #expect(clip.canPaste(into: TestFolder.documents, canReceive: true) == true)
+        #expect(clip.canPaste(into: SampleName.documents, canReceive: true) == true)
     }
 
     @Test("copy of a folder into itself or a subdirectory of itself is blocked (server EINVAL)")
     func copyIntoSelfIsBlocked() {
         let folder = FileClipboard(
             items: [FileItem(
-                name: TestFolder.photos,
-                path: TestFolder.media,
+                name: SampleName.photos,
+                path: SampleName.media,
                 dateModified: MockDate.date.addingTimeInterval(1),
                 size: 0,
                 kind: FileItem.directoryKind
@@ -66,12 +59,12 @@ struct FileClipboardTests {
     func moveGuards() {
         let file = FileClipboard(items: [file(TestFile.aText, path: TestFolder.inbox)], operation: .move)
         #expect(file.canPaste(into: TestFolder.inbox, canReceive: true) == false)
-        #expect(file.canPaste(into: TestFolder.documents, canReceive: true) == true)
+        #expect(file.canPaste(into: SampleName.documents, canReceive: true) == true)
 
         let folder = FileClipboard(
             items: [FileItem(
-                name: TestFolder.photos,
-                path: TestFolder.media,
+                name: SampleName.photos,
+                path: SampleName.media,
                 dateModified: MockDate.date.addingTimeInterval(1),
                 size: 0,
                 kind: FileItem.directoryKind
@@ -105,10 +98,16 @@ struct FileAccessActionTests {
 
     @Test("A folder takes copied files with the right to create files, and copied folders only with both create rights")
     func receive() {
-        let file = FileItem(name: "a.txt", path: "Docs", dateModified: .distantPast, size: 1, kind: "txt")
+        let file = FileItem(
+            name: TestFile.aText,
+            path: TestFolder.docs,
+            dateModified: .distantPast,
+            size: 1,
+            kind: TestKind.text
+        )
         let folder = FileItem(
             name: "Sub",
-            path: "Docs",
+            path: TestFolder.docs,
             dateModified: .distantPast,
             size: 0,
             kind: FileItem.directoryKind

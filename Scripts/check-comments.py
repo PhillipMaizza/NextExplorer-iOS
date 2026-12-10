@@ -100,7 +100,10 @@ def scan(source):
 
 def swift_files():
     listing = subprocess.run(["git", "ls-files", "*.swift"], cwd=ROOT, capture_output=True, text=True, check=True)
-    return [path for path in listing.stdout.splitlines() if path and path not in GENERATED]
+    return [
+        path for path in listing.stdout.splitlines()
+        if path and path not in GENERATED and (ROOT / path).exists()
+    ]
 
 
 def counts():

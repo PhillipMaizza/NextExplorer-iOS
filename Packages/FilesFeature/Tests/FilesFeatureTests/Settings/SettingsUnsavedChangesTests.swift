@@ -35,21 +35,21 @@ struct SettingsUnsavedChangesTests: SettingsFeatureTestSupport {
         state.thumbnailSettings = thumbnails
         let store = makeStore(state: state)
 
-        await store.send(.switchAccountTapped("other")) { $0.accountPendingSwitch = "other" }
+        await store.send(.switchAccountTapped(TestValue.other)) { $0.accountPendingSwitch = TestValue.other }
         await store.send(.switchDiscardingChangesCancelled) { $0.accountPendingSwitch = nil }
-        await store.send(.switchAccountTapped("other")) { $0.accountPendingSwitch = "other" }
+        await store.send(.switchAccountTapped(TestValue.other)) { $0.accountPendingSwitch = TestValue.other }
         await store.send(.switchDiscardingChangesConfirmed) { $0.accountPendingSwitch = nil }
-        await store.receive(\.delegate, .switchAccount("other"))
+        await store.receive(\.delegate, .switchAccount(TestValue.other))
     }
 
     @Test("A half edited user profile counts as unsaved, so switching account asks first")
     func userProfileEditIsUnsaved() async {
         var users = UserManagementFeature.State(serverURL: serverURL, currentUserID: "1")
-        users.users = [User(id: "2", username: TestUser.jdoe, email: "jane@example.com", displayName: "Jane")]
+        users.users = [User(id: "2", username: TestUser.jdoe, email: TestUser.janeEmail, displayName: "Jane")]
         users.detailUserID = "2"
         users.editDisplayName = "Jane"
         users.editUsername = TestUser.jdoe
-        users.editEmail = "jane@example.com"
+        users.editEmail = TestUser.janeEmail
         var state = makeState()
         state.userManagement = users
         #expect(!state.hasUnsavedChanges(in: .users))
@@ -57,6 +57,6 @@ struct SettingsUnsavedChangesTests: SettingsFeatureTestSupport {
         state.userManagement?.editDisplayName = "Jane Dirty"
         #expect(state.hasUnsavedChanges(in: .users))
         let store = makeStore(state: state)
-        await store.send(.switchAccountTapped("other")) { $0.accountPendingSwitch = "other" }
+        await store.send(.switchAccountTapped(TestValue.other)) { $0.accountPendingSwitch = TestValue.other }
     }
 }

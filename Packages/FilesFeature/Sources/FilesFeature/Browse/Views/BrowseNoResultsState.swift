@@ -7,30 +7,48 @@ import SwiftUI
 /// What a search with no matches shows: a message and, when it helps, a way to search everywhere.
 struct BrowseNoResultsState: View {
     let store: StoreOf<BrowseFeature>
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
 
     var body: some View {
         #if os(macOS)
-            ContentUnavailableView {
-                Label { Text(macTitle) } icon: { IconKit.search }
-            } description: {
-                if store.isSearchTermTooShort {
-                    Text(SearchStatusFooter.tooShortMessage)
-                }
-            } actions: {
-                if store.canWidenSearch, !store.isSearchTermTooShort, store.elsewherePhase != .loaded {
-                    Button(L10n.Browse.searchEverywhere) { store.send(.searchScopeChanged(.everywhere)) }
-                        .buttonStyle(.macDS(.secondary, size: .small))
-                }
-            }
+            guide
         #else
-            iOSBody
+            if isRegularLayout {
+                guide
+            } else {
+                iOSBody
+            }
         #endif
     }
 
-    private var macTitle: String {
-        store.elsewherePhase == .loaded
-            ? L10n.Search.noMatchesAnywhere(store.searchQuery)
-            : L10n.Browse.searchNoMatchesInFolder(store.searchQuery)
+    private var canSearchEverywhere: Bool {
+        store.canWidenSearch && !store.isSearchTermTooShort && store.elsewherePhase != .loaded
+    }
+
+    private var tip: String {
+        if store.isSearchTermTooShort {
+            SearchStatusFooter.tooShortMessage
+        } else if canSearchEverywhere {
+            L10n.EmptyGuide.searchNoMatchesTip
+        } else {
+            L10n.EmptyGuide.searchNoMatchesAnywhereTip
+        }
+    }
+
+    private var guide: some View {
+        SearchGuide(
+            icon: IconKit.search,
+            title: L10n.EmptyGuide.searchNoMatchesTitle(store.searchQuery),
+            tip: tip
+        ) {
+            if canSearchEverywhere {
+                SearchGuideButton(title: L10n.Browse.searchEverywhere, icon: IconKit.search) {
+                    store.send(.searchScopeChanged(.everywhere))
+                }
+            }
+        }
     }
 
     private var iOSBody: some View {
@@ -83,6 +101,31 @@ private enum Constants {
     }
     BrowseNoResultsState(store: Store(initialState: state) { BrowseFeature() })
 }
+
+#if os(iOS)
+    #Preview("iPad, landscape") {
+        BrowseNoResultsState(store: Store(initialState: .preview(mutate: { $0.searchQuery = "invoice" })) {
+            BrowseFeature()
+        })
+        .environment(\.screen, .padLandscape)
+        .frame(width: 1000, height: 700)
+        .background(Color.regularCard)
+        .regularPalette()
+    }
+
+    #Preview("iPad, portrait, dark, anywhere") {
+        let state = BrowseFeature.State.preview { state in
+            state.searchQuery = "invoice"
+            state.elsewherePhase = .loaded
+        }
+        BrowseNoResultsState(store: Store(initialState: state) { BrowseFeature() })
+            .environment(\.screen, .padLandscape)
+            .frame(width: 760, height: 1000)
+            .background(Color.regularCard)
+            .regularPalette()
+            .preferredColorScheme(.dark)
+    }
+#endif
 
 #Preview("Term too short") {
     BrowseNoResultsState(store: Store(initialState: .preview(mutate: { $0.searchQuery = "v" })) {

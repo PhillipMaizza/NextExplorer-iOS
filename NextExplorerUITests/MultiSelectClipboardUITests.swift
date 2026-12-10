@@ -4,9 +4,6 @@
     /// Critical path: multi select mode and the copy/paste clipboard, driven against the mocked
     /// transfer endpoint.
     final class MultiSelectClipboardUITests: UITestCase {
-        /// A copied file pastes back into its own folder as a numbered copy, without asking;
-        /// select mode selects all and cancels out, and two picked rows offer Available Offline and
-        /// delete in bulk.
         func testCopyPasteThenSelectModeDeletesInBulk() {
             let app = launchApp(auth: .loggedIn, scenario: .normal)
             let browse = BrowseScreen(app: app)
@@ -34,7 +31,6 @@
             openMenu({ browse.moreMenu.tap() }, until: browse.selectMenuItem)
             browse.selectMenuItem.tap()
 
-            // Select two rows, then delete them from the selection menu.
             XCTAssertTrue(scrollTo(browse.row(Fixture.file), in: app))
             XCTAssertFalse(browse.selectionActionsMenu.exists, "With nothing selected the bar offers nothing")
             browse.row(Fixture.file).tap()
@@ -51,7 +47,6 @@
             XCTAssertTrue(browse.deleteConfirmButton.waitToAppear(), "Bulk delete should confirm first")
             browse.deleteConfirmButton.tap()
 
-            // The stateful mock removes both; the listing drops them.
             XCTAssertTrue(browse.item(Fixture.file).waitToVanish(), "A bulk delete should remove the selected rows")
         }
 

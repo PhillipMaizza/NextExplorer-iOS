@@ -97,12 +97,11 @@ struct SelectionActionsMenu: View {
                     .disabled(action == nil)
                 }
                 if availability.canFavorite {
+                    let favorite = FavoriteToggle(isFavorite: availability.isAllFavorite)
                     RemovableMenuButton(
-                        title: availability.isAllFavorite
-                            ? L10n.Browse.actionRemoveFromFavorites
-                            : L10n.Browse.actionAddToFavorites,
-                        icon: MenuIcon.favorite(isOn: availability.isAllFavorite).image,
-                        isRemoval: availability.isAllFavorite,
+                        title: favorite.title,
+                        icon: favorite.menuIcon,
+                        isRemoval: false,
                         action: onFavorite
                     )
                     .disabled(!availability.hasLoadedFavorites)
@@ -110,10 +109,12 @@ struct SelectionActionsMenu: View {
             }
             if availability.canDelete {
                 Section {
-                    Button(role: .destructive, action: onDelete) {
-                        Label { Text(L10n.Browse.actionDelete) } icon: { MenuIcon.delete.image }
-                    }
-                    .tint(.red)
+                    RemovableMenuButton(
+                        title: L10n.Browse.actionDelete,
+                        icon: MenuIcon.delete.image,
+                        isRemoval: true,
+                        action: onDelete
+                    )
                 }
             }
         } label: {
@@ -138,7 +139,13 @@ struct SelectionActionsMenu: View {
 
 @MainActor
 private enum PreviewSample {
-    static let report = FileItem(name: "report.pdf", path: "Docs", dateModified: .distantPast, size: 2_048, kind: "pdf")
+    static let report = FileItem(
+        name: SampleName.reportPDF,
+        path: "Docs",
+        dateModified: .distantPast,
+        size: 2_048,
+        kind: "pdf"
+    )
 
     static func menu(_ availability: SelectionActionsMenu.Availability) -> some View {
         SelectionActionsMenu(

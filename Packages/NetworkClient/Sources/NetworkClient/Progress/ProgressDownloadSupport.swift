@@ -11,18 +11,18 @@ final class DownloadTaskHolder: @unchecked Sendable {
     /// Stores the started task, or returns `false` if cancellation already arrived (the caller then
     /// cancels the task immediately instead of resuming it).
     func store(_ task: URLSessionTask) -> Bool {
-        lock.lock()
-        defer { lock.unlock() }
-        guard !cancelled else { return false }
-        self.task = task
-        return true
+        lock.withLock {
+            guard !cancelled else { return false }
+            self.task = task
+            return true
+        }
     }
 
     func cancel() {
-        lock.lock()
-        defer { lock.unlock() }
-        cancelled = true
-        task?.cancel()
+        lock.withLock {
+            cancelled = true
+            task?.cancel()
+        }
     }
 }
 
@@ -60,9 +60,9 @@ final class ProgressObservationBox: @unchecked Sendable {
     private var observation: NSKeyValueObservation?
 
     func set(_ observation: NSKeyValueObservation) {
-        lock.lock()
-        defer { lock.unlock() }
-        self.observation = observation
+        lock.withLock {
+            self.observation = observation
+        }
     }
 
     func invalidate() {

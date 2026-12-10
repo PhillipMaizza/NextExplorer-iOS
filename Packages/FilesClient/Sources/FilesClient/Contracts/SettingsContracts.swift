@@ -1,7 +1,6 @@
 import CoreModels
 import Foundation
 
-/// Wire types for the Settings/branding endpoints. See `FilesService+Settings.swift`.
 extension FilesService {
     /// `GET /api/settings` / the `PATCH` echo. Only `user` and `branding` are decoded;
     /// the admin only `thumbnails`/`access` objects aren't modeled by this envelope.
@@ -42,19 +41,19 @@ extension FilesService {
     }
 
     struct PatchThumbnailsBody: Encodable {
-        struct Thumbnails: Encodable {
-            let isEnabled: Bool
-            let size: Int
-            let quality: Int
-            let concurrency: Int
+        let thumbnails: ThumbnailsPatch
+    }
 
-            private enum CodingKeys: String, CodingKey {
-                case size, quality, concurrency
-                case isEnabled = "enabled"
-            }
+    struct ThumbnailsPatch: Encodable {
+        let isEnabled: Bool
+        let size: Int
+        let quality: Int
+        let concurrency: Int
+
+        private enum CodingKeys: String, CodingKey {
+            case size, quality, concurrency
+            case isEnabled = "enabled"
         }
-
-        let thumbnails: Thumbnails
     }
 
     struct PatchAccessBody: Encodable {

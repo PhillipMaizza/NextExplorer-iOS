@@ -10,93 +10,6 @@ import Foundation
 /// with the disk. Mirrors the web client's `SettingsTrash.vue`.
 @Reducer
 public struct TrashSettingsFeature {
-    /// The trash form as typed: numbers stay text until saved, so a half typed value is not
-    /// rounded under the admin's fingers.
-    public struct TrashDraft: Equatable, Sendable {
-        public var isEnabled: Bool
-        public var retentionText: String
-        public var maxPercentText: String
-        public var maxSizeText: String
-        /// What the server holds. The field shows it to two decimals, so an untouched field must
-        /// send these bytes back and not the rounded text.
-        private let originalMaxBytes: Int?
-
-        public init(_ settings: TrashSettings = TrashSettings()) {
-            originalMaxBytes = settings.maxBytes
-            isEnabled = settings.isEnabled
-            retentionText = String(settings.retentionDays)
-            maxPercentText = String(settings.maxPercent)
-            maxSizeText = settings.maxSizeGiBText
-        }
-
-        var parsed: TrashSettings? {
-            guard let retention = Int(retentionText), TrashSettings.retentionRange.contains(retention),
-                  let percent = Int(maxPercentText), TrashSettings.maxPercentRange.contains(percent)
-            else { return nil }
-            let maxBytes: Int?
-            if maxSizeText == TrashSettings(maxBytes: originalMaxBytes).maxSizeGiBText {
-                maxBytes = originalMaxBytes
-            } else if let typed = TrashSettings.maxBytes(fromGiBText: maxSizeText) {
-                maxBytes = typed
-            } else {
-                return nil
-            }
-            return TrashSettings(
-                isEnabled: isEnabled,
-                retentionDays: retention,
-                maxPercent: percent,
-                maxBytes: maxBytes
-            )
-        }
-    }
-
-    public struct VersionsDraft: Equatable, Sendable {
-        public var isEnabled: Bool
-        public var keepAllHoursText: String
-        public var hourlyDaysText: String
-        public var dailyDaysText: String
-        public var maxPerFileText: String
-        public var checkpointMinutesText: String
-
-        public init(_ settings: VersionsSettings = VersionsSettings()) {
-            isEnabled = settings.isEnabled
-            keepAllHoursText = String(settings.keepAllHours)
-            hourlyDaysText = String(settings.hourlyDays)
-            dailyDaysText = String(settings.dailyDays)
-            maxPerFileText = String(settings.maxPerFile)
-            checkpointMinutesText = String(settings.sessionCheckpointMinutes)
-        }
-
-        var parsed: VersionsSettings? {
-            guard let keepAll = Int(keepAllHoursText), VersionsSettings.keepAllHoursRange.contains(keepAll),
-                  let hourly = Int(hourlyDaysText), VersionsSettings.hourlyDaysRange.contains(hourly),
-                  let daily = Int(dailyDaysText), VersionsSettings.dailyDaysRange.contains(daily),
-                  let perFile = Int(maxPerFileText), VersionsSettings.maxPerFileRange.contains(perFile),
-                  let checkpoint = Int(checkpointMinutesText),
-                  VersionsSettings.sessionCheckpointMinutesRange.contains(checkpoint)
-            else { return nil }
-            let tieredHourly = VersionsSettings.hourlyDays(hourly, keepAllHours: keepAll)
-            return VersionsSettings(
-                isEnabled: isEnabled,
-                keepAllHours: keepAll,
-                hourlyDays: tieredHourly,
-                dailyDays: max(daily, tieredHourly),
-                maxPerFile: perFile,
-                sessionCheckpointMinutes: checkpoint
-            )
-        }
-    }
-
-    public enum VersionField: Equatable, Sendable {
-        case keepAllHours, hourlyDays, dailyDays, maxPerFile, checkpointMinutes
-    }
-
-    /// What a save sent back: only the sections that were saved.
-    public struct SavedSettings: Equatable, Sendable {
-        public var trash: TrashSettings?
-        public var versions: VersionsSettings?
-    }
-
     @ObservableState
     public struct State: Equatable {
         public let serverURL: URL
@@ -104,10 +17,15 @@ public struct TrashSettingsFeature {
         public var loadedVersions: VersionsSettings?
         public var trashDraft = TrashDraft()
         public var versionsDraft = VersionsDraft()
-        public var phase: DataPhase = .idle
-        public var isSaving = false
+        var phase: SettingsFormPhase = .idle
+        var isSaving: Bool {
+            phase.isSaving
+        }
+
         public var errorMessage: String?
-        public var isUnavailable = false
+        var isUnavailable: Bool {
+            phase.isUnavailable
+        }
 
         public var zones: [TrashZone] = []
         public var zonesPhase: DataPhase = .idle
@@ -227,9 +145,8 @@ public struct TrashSettingsFeature {
 
             case let .settingsResponse(.success(settings)):
                 state.phase = .loaded
-                state.isUnavailable = false
                 guard let trash = settings.trash, let versions = settings.versions else {
-                    state.isUnavailable = true
+                    state.phase = .unavailable
                     return .none
                 }
                 if !state.isTrashDirty {
@@ -244,7 +161,7 @@ public struct TrashSettingsFeature {
 
             case let .settingsResponse(.failure(error)):
                 if state.loadedTrash == nil {
-                    state.phase = .failed(error.userMessage)
+                    state.phase.loadFailed(error.userMessage)
                 } else {
                     state.errorMessage = error.userMessage
                 }
@@ -316,7 +233,7 @@ public struct TrashSettingsFeature {
                 if state.isVersionsDirty {
                     patch.versions = state.versionsDraft.parsed
                 }
-                state.isSaving = true
+                state.phase = .saving
                 state.errorMessage = nil
                 let sentTrash = patch.trash != nil
                 let sentVersions = patch.versions != nil
@@ -342,7 +259,7 @@ public struct TrashSettingsFeature {
                 return .merge(.cancel(id: CancelID.settings), saveEffect)
 
             case let .saveResponse(.success(saved)):
-                state.isSaving = false
+                state.phase = .loaded
                 if let trash = saved.trash {
                     state.loadedTrash = trash
                     state.trashDraft = TrashDraft(trash)
@@ -354,7 +271,7 @@ public struct TrashSettingsFeature {
                 return loadZones(&state)
 
             case let .saveResponse(.failure(error)):
-                state.isSaving = false
+                state.phase = .loaded
                 state.errorMessage = error.userMessage
                 return .none
 
@@ -406,5 +323,11 @@ public struct TrashSettingsFeature {
                 return .none
             }
         }
+    }
+}
+
+extension TrashSettingsFeature.State: ServerSettingsFormState {
+    var hasLoaded: Bool {
+        loadedTrash != nil
     }
 }

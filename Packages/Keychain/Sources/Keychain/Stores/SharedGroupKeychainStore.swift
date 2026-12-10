@@ -1,3 +1,4 @@
+import CoreModels
 import Foundation
 import Security
 
@@ -13,7 +14,6 @@ import Security
 /// as the app is installed, and signing out of the newer release could not reach it from the
 /// extension's group. A forced sign in after a downgrade is accepted over that.
 struct SharedGroupKeychainStore: KeychainStore {
-    /// The shared access group.
     let shared: any KeychainStore
     /// No access group: reads find an item in any group the process can reach, and a delete
     /// removes every copy.
@@ -86,8 +86,8 @@ struct SharedGroupKeychainStore: KeychainStore {
 /// `AppIdentifierPrefix` key both Info.plists carry (`$(AppIdentifierPrefix)`); without it (a
 /// test host, a package test) there is no shared group and items stay where they always were.
 public enum KeychainSharing {
-    static let sharedGroupSuffix = "com.phillipmaizza.nextexplorer.shared"
-    static let appGroupSuffix = "com.phillipmaizza.nextexplorer"
+    static let sharedGroupSuffix = "\(AppIdentity.bundleIdentifier).shared"
+    static let appGroupSuffix = AppIdentity.bundleIdentifier
 
     static var appIdentifierPrefix: String? {
         guard

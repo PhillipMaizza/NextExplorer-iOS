@@ -43,12 +43,11 @@ struct OfflinePinnedGridCells: View {
                 )
             } contextMenu: {
                 if !isSelecting {
-                    Button {
+                    Button(role: .destructive) {
                         store.send(.removeTapped(path: usage.root.path), animation: DSMotion.listDiff)
                     } label: {
                         Label { Text(L10n.Common.remove) } icon: { IconKit.delete }
                     }
-                    .tint(.negative)
                 }
             }
         }
@@ -89,11 +88,11 @@ struct OfflinePinnedGrid<Trailing: View>: View {
                     store: Store(initialState: OfflineManageFeature.State()) { OfflineManageFeature() },
                     usages: [
                         OfflinePinnedRootUsage(
-                            root: OfflinePinnedRoot(path: "Documents", isDirectory: true),
+                            root: OfflinePinnedRoot(path: SampleName.documents, isDirectory: true),
                             sizeBytes: 45_000_000
                         ),
                         OfflinePinnedRootUsage(
-                            root: OfflinePinnedRoot(path: "notes.txt", isDirectory: false),
+                            root: OfflinePinnedRoot(path: SampleName.notesText, isDirectory: false),
                             sizeBytes: 1_200
                         ),
                     ]

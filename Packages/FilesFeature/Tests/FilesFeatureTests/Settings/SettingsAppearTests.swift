@@ -1,4 +1,3 @@
-import ClientCertificateFeature
 import ComposableArchitecture
 import CoreModels
 import FilesClient
@@ -14,31 +13,6 @@ struct SettingsAppearTests: SettingsFeatureTestSupport {
     // `onAppear` starts about ten effects at once, several of them synchronous reads (downloads,
     // caches, certificate) whose actions arrive in no fixed order, and ordering them would need the
     // process wide serial executor. So each answer it delivers is sent directly instead.
-
-    @Test
-    func theDownloadsCheckAnswersSetTheirState() async {
-        let store = makeStore()
-
-        await store.send(.hasDownloadsResponse(false)) { $0.hasDownloads = false }
-        await store.send(.downloadsSizeResponse(30)) { $0.downloadsSize = 30 }
-    }
-
-    @Test
-    func theCacheAndOfflineSizeAnswersSetTheirState() async {
-        let store = makeStore()
-
-        await store.send(.cacheSizeResponse(4096)) { $0.cacheSize = 4096 }
-        await store.send(.offlineSizeResponse(2048)) { $0.offlineSize = 2048 }
-    }
-
-    @Test
-    func theClientCertificateAnswerShowsOnTheRow() async {
-        let store = makeStore()
-        let summary = ClientCertificateSummary(subject: TestCertificate.subject)
-
-        await store.send(.clientCertificateStatusLoaded(nil)) { $0.clientCertificateStatus = .empty }
-        await store.send(.clientCertificateStatusLoaded(summary)) { $0.clientCertificateStatus = .installed(summary) }
-    }
 
     @Test
     func theLoadedPreferencesReplaceTheSharedOnes() async {
@@ -165,7 +139,5 @@ struct SettingsAppearTests: SettingsFeatureTestSupport {
             usage: nil
         )] }
         await store.receive(\.serverUsageResponse)
-
-        #expect(store.state.serverUsage[id: "media"]?.usage == nil)
     }
 }

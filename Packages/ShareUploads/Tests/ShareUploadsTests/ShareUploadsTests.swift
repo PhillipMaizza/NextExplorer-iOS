@@ -33,10 +33,10 @@ struct ShareUploadsTests {
         defer { defaults.removePersistentDomain(forName: suite) }
         let client = UploadDefaultsClient.live(defaults: defaults)
 
-        client.save("a", UploadDefaults(folderPath: TestFolder.photos, shouldUploadWithoutAsking: true))
+        client.save("a", UploadDefaults(folderPath: SampleName.photos, shouldUploadWithoutAsking: true))
         client.save("b", UploadDefaults(folderPath: TestFolder.docs))
 
-        #expect(client.load("a").directFolder == TestFolder.photos)
+        #expect(client.load("a").directFolder == SampleName.photos)
         #expect(client.load("b").directFolder == nil, "without Upload Without Asking it still asks")
         #expect(client.load("b").folderPath == TestFolder.docs)
         client.remove("a")
@@ -48,16 +48,16 @@ struct ShareUploadsTests {
     func directFolderNeedsBoth() {
         #expect(UploadDefaults(folderPath: nil, shouldUploadWithoutAsking: true).directFolder == nil)
         #expect(UploadDefaults(folderPath: "", shouldUploadWithoutAsking: true).directFolder == nil)
-        #expect(UploadDefaults(folderPath: TestFolder.photos, shouldUploadWithoutAsking: false).directFolder == nil)
-        #expect(UploadDefaults(folderPath: TestFolder.photos, shouldUploadWithoutAsking: true)
-            .directFolder == TestFolder.photos)
+        #expect(UploadDefaults(folderPath: SampleName.photos, shouldUploadWithoutAsking: false).directFolder == nil)
+        #expect(UploadDefaults(folderPath: SampleName.photos, shouldUploadWithoutAsking: true)
+            .directFolder == SampleName.photos)
     }
 
     @Test("The original file type is asked for: HEIC before its JPEG copy, a video before a still")
     func preferredType() {
         #expect(SharedItemLoader.preferredType(registered: ["public.heic", "public.jpeg"]) == .heic)
         #expect(SharedItemLoader
-            .preferredType(registered: ["com.apple.quicktime-movie", "public.jpeg"]) == .quickTimeMovie)
+            .preferredType(registered: [TestKind.quickTimeUTI, "public.jpeg"]) == .quickTimeMovie)
         #expect(SharedItemLoader.preferredType(registered: ["com.adobe.pdf"]) == .pdf)
         #expect(SharedItemLoader.preferredType(registered: ["public.url"]) == nil, "a link is no file")
         #expect(SharedItemLoader.preferredType(registered: ["public.plain-text"]) == nil)
@@ -121,7 +121,7 @@ struct ShareUploadsTests {
             let directory = root.appendingPathComponent(id, isDirectory: true)
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             try Manifest(
-                accountID: accountID, destination: TestFolder.photos, fileNames: [TestFile.aPhoto],
+                accountID: accountID, destination: SampleName.photos, fileNames: [TestFile.aPhoto],
                 envelopes: [Constants.aEnvelope],
                 contentTypes: ["multipart/form-data; boundary=B"], serverURL: credentials.serverBaseURL,
                 startedAt: TestClock.reference

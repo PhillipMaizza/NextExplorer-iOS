@@ -51,7 +51,7 @@
                     }
                 }
             } label: {
-                MacIconGlyph(MenuIcon.openWith.image)
+                IconGlyph(MenuIcon.openWith.image)
                     .macWorking(model.isWorking)
             }
             .menuStyle(.button)
@@ -112,11 +112,15 @@
         var body: some View {
             let apps = model.apps
             let others = apps.map { lookup in lookup.all.filter { $0.id != lookup.preferred?.id } } ?? []
-            VStack(spacing: Metrics.buttonSpacing) {
+            HStack(spacing: Metrics.buttonSpacing) {
+                if model.canViewAsText {
+                    Button(L10n.OpenWith.viewAsText) { model.viewAsText() }
+                        .buttonStyle(.regularDS(.outline))
+                }
                 if let preferred = apps?.preferred {
                     if others.isEmpty {
                         Button { model.open(with: nil) } label: { openLabel(preferred) }
-                            .buttonStyle(.macDS(.primary))
+                            .buttonStyle(.regularDS(.primary))
                     } else {
                         MacSplitButton(menuLabel: L10n.OpenWith.openWith) {
                             model.open(with: nil)
@@ -127,22 +131,18 @@
                         }
                     }
                 } else if !others.isEmpty {
-                    MacPopupMenu(L10n.OpenWith.openWith, valueLabel: L10n.OpenWith.openWith) {
+                    PopupMenu(L10n.OpenWith.openWith, valueLabel: L10n.OpenWith.openWith) {
                         appItems(others)
                     }
                 } else if apps != nil, !model.canViewAsText, let download {
                     Button(L10n.Common.download, action: download.perform)
-                        .buttonStyle(.macDS(.primary))
-                }
-                if model.canViewAsText {
-                    Button(L10n.OpenWith.viewAsText) { model.viewAsText() }
-                        .buttonStyle(.macDS(.tertiary))
+                        .buttonStyle(.regularDS(.primary))
                 }
             }
             .disabled(model.isWorking)
             .overlay(alignment: .trailing) {
                 if model.isWorking {
-                    MacSpinner().offset(x: Metrics.workingIndicatorOffset)
+                    RegularSpinner().offset(x: Metrics.workingIndicatorOffset)
                 }
             }
             .modifier(MacOpenWithPresentation(model: model))

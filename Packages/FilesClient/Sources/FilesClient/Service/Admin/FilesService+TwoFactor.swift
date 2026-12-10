@@ -25,9 +25,7 @@ extension FilesService {
     /// A wrong code is a 401 carrying a message. Answers the first set of recovery codes.
     func confirmTwoFactorSetup(serverURL: URL, code: String) async throws -> [String] {
         let url = serverURL.appendingPathComponent(APIPath.twoFactorConfirm)
-        var request = Self.makeRequest(url: url, method: .post)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(TwoFactorCodeBody(code: code))
+        let request = try Self.jsonRequest(url: url, method: .post, body: TwoFactorCodeBody(code: code))
         return try await decodeAccountResponse(sendAccountRequest(request), as: RecoveryCodesEnvelope.self)
             .recoveryCodes
     }
@@ -35,9 +33,7 @@ extension FilesService {
     /// `POST /api/auth/totp/recovery-codes`: new codes, the old ones stop working. Needs the password.
     func replaceRecoveryCodes(serverURL: URL, password: String) async throws -> [String] {
         let url = serverURL.appendingPathComponent(APIPath.twoFactorRecoveryCodes)
-        var request = Self.makeRequest(url: url, method: .post)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(PasswordBody(password: password))
+        let request = try Self.jsonRequest(url: url, method: .post, body: PasswordBody(password: password))
         return try await decodeAccountResponse(sendAccountRequest(request), as: RecoveryCodesEnvelope.self)
             .recoveryCodes
     }
@@ -45,9 +41,7 @@ extension FilesService {
     /// `DELETE /api/auth/totp` with the password in the body: 204 when it is off.
     func disableTwoFactor(serverURL: URL, password: String) async throws {
         let url = serverURL.appendingPathComponent(APIPath.twoFactor)
-        var request = Self.makeRequest(url: url, method: .delete)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(PasswordBody(password: password))
+        let request = try Self.jsonRequest(url: url, method: .delete, body: PasswordBody(password: password))
         _ = try await sendAccountRequest(request)
     }
 

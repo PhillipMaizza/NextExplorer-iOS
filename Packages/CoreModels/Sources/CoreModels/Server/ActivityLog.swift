@@ -15,19 +15,13 @@ public struct ActivitySettings: Equatable, Sendable, Codable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case enabled, retentionDays
+        case isEnabled = "enabled", retentionDays
     }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        isEnabled = try container.decodeIfPresent(Bool.self, forKey: .enabled) ?? false
-        retentionDays = try container.decodeIfPresent(Int.self, forKey: .retentionDays) ?? Self.defaultRetentionDays
-    }
-
-    public func encode(to encoder: Encoder) throws {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(isEnabled, forKey: .enabled)
-        try container.encode(retentionDays, forKey: .retentionDays)
+        isEnabled = try container.value(.isEnabled, false)
+        retentionDays = try container.value(.retentionDays, Self.defaultRetentionDays)
     }
 }
 
@@ -74,11 +68,7 @@ public struct ActivityEvent: Equatable, Sendable, Decodable, Identifiable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        if let text = try? container.decode(String.self, forKey: .id) {
-            id = text
-        } else {
-            id = try String(container.decode(Int.self, forKey: .id))
-        }
+        id = try container.stringOrInt(.id)
         at = try container.decode(String.self, forKey: .at)
         action = try container.decode(String.self, forKey: .action)
         let rawOutcome = try container.decodeIfPresent(String.self, forKey: .outcome)
@@ -138,9 +128,9 @@ public struct ActivityPage: Equatable, Sendable, Decodable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        events = try container.decodeIfPresent([ActivityEvent].self, forKey: .events) ?? []
+        events = try container.value(.events, [])
         nextBefore = try container.decodeIfPresent(String.self, forKey: .nextBefore)
-        isEnabled = try container.decodeIfPresent(Bool.self, forKey: .enabled) ?? false
-        actions = try container.decodeIfPresent([String].self, forKey: .actions) ?? []
+        isEnabled = try container.value(.enabled, false)
+        actions = try container.value(.actions, [])
     }
 }

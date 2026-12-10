@@ -22,8 +22,6 @@
             XCTAssertTrue(browse.item(Fixture.file).waitToAppear())
         }
 
-        /// One plain list while nothing is kept; once a file is pinned it heads the results under On
-        /// device with the rest under Remote, in the list and in the grid.
         func testAPinnedFileHeadsTheResultsInTheListAndTheGrid() {
             let app = launchApp()
             let browse = BrowseScreen(app: app)
@@ -56,8 +54,6 @@
             XCTAssertTrue(browse.item(Fixture.searchHit).waitToAppear())
         }
 
-        /// When search cannot reach the server, the kept file is still found under On device, nothing
-        /// is invented, and it opens from the results.
         func testOfflineAPinnedFileIsStillFoundAndOpens() {
             let app = launchApp(searchOffline: true)
             let browse = BrowseScreen(app: app)

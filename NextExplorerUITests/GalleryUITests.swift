@@ -30,8 +30,6 @@
             ]
         }
 
-        /// One walk through the folder: each kind shows as its own page, a text page shows its text,
-        /// and a swipe the other way goes back.
         func testSwipesThroughEveryKindOfFile() {
             let app = openGallery(at: Fixture.archive)
             keepScreenshot(of: Fixture.archive, in: app)
@@ -113,7 +111,6 @@
             toggleBars(on: Fixture.image, in: app)
         }
 
-        /// Every kind's title menu in one walk: the same actions everywhere, and only its own save.
         func testEveryKindOfFileOffersEveryActionWithItsOwnSave() {
             let app = openGallery(at: Fixture.everyFile[0])
             for (index, name) in Fixture.everyFile.enumerated() {
@@ -157,9 +154,6 @@
             save(Fixture.image, in: app)
         }
 
-        /// Get Info, Copy and Create Share Link each come up over the gallery, which stays put.
-        /// Available Offline turns into a removal that asks first and back; Get Info, Copy and Create
-        /// Share Link then open over the gallery on the same file.
         func testOfflineSheetsAndConfirmationsOpenOverTheGallery() {
             let app = openGallery(at: Fixture.document)
             let browse = BrowseScreen(app: app)
@@ -211,8 +205,6 @@
             keepScreenshot(of: "system share", in: app)
         }
 
-        /// Move, rename and delete in a row: the gallery stays open each time, on the neighbour when
-        /// the file leaves the folder and on the new name when it is renamed.
         func testMoveRenameAndDeleteKeepTheGalleryOpen() {
             let app = openGallery(at: Fixture.text)
             let browse = BrowseScreen(app: app)
@@ -256,14 +248,12 @@
             XCTAssertTrue(browse.previewBackButton.exists, "The gallery stays open")
         }
 
-        /// Opens the title menu of the file on screen and taps `action`.
         private func choose(_ action: String, from name: String, in app: XCUIApplication) {
             let item = app.labeledButton(action)
             openMenu({ title(name, in: app).tap() }, until: item)
             item.tap()
         }
 
-        /// Saves the file on screen and checks the save confirms over the gallery, which stays on it.
         private func save(_ name: String, in app: XCUIApplication) {
             choose(saveTitle(for: name), from: name, in: app)
             XCTAssertTrue(
@@ -273,7 +263,6 @@
             XCTAssertTrue(title(name, in: app).exists, "Saving keeps the gallery on \(name)")
         }
 
-        /// A tap hides the page's bars and another brings them back.
         private func toggleBars(on name: String, in app: XCUIApplication) {
             let close = BrowseScreen(app: app).previewBackButton
             XCTAssertTrue(close.waitToAppear(), "\(name) shows its bars")
@@ -303,7 +292,6 @@
             }
         }
 
-        /// Launches into the mixed folder and opens `name` from the list.
         private func openGallery(at name: String) -> XCUIApplication {
             let app = launchApp(auth: .loggedIn, scenario: .gallery)
             let browse = BrowseScreen(app: app)
@@ -343,7 +331,6 @@
             keepScreenshot(of: name, in: app)
         }
 
-        /// Keeps a picture of the page in the test results, to see what each kind of file looks like.
         private func keepScreenshot(of name: String, in app: XCUIApplication) {
             let attachment = XCTAttachment(screenshot: app.screenshot())
             attachment.name = name

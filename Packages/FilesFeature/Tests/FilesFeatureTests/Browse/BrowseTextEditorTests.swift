@@ -11,7 +11,7 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct BrowseTextEditorTests {
-    private let notes = BrowseFixtures.file(TestFile.notes, in: TestFolder.docs)
+    private let notes = BrowseFixtures.file(SampleName.notesText, in: TestFolder.docs)
     private let other = BrowseFixtures.file("other.txt", in: TestFolder.docs)
 
     private func afterSave(_ item: FileItem, _ text: String) -> FileItem {
@@ -36,7 +36,7 @@ struct BrowseTextEditorTests {
     }
 
     /// Saves `text` and lets the server answer that the file changed since the editor opened it.
-    private func saveIntoAConflict(_ store: TestStoreOf<BrowseFeature>, text: String = "mine") async {
+    private func saveIntoAConflict(_ store: TestStoreOf<BrowseFeature>, text: String = TestValue.mine) async {
         await store.send(.textSaveTapped(text)) {
             $0.savingTexts[notes.id] = text
         }
@@ -135,8 +135,20 @@ struct BrowseTextEditorTests {
             $0.previewItem = afterSave(notes, "one")
             $0.savingTexts = [:]
             $0.textContent = "one"
+            $0.textPreview.notice = .saved
         }
         #expect(saves.value == ["one"])
+    }
+
+    func installGatedNotesSave(_ deps: inout DependencyValues, saved: LockIsolated<[String]>, gate: AsyncGate) {
+        let notesID = notes.id
+        deps.filesClient.saveTextContent = { _, path, _ in
+            saved.withValue { $0.append(path) }
+            if path == notesID {
+                try await gate.wait()
+            }
+        }
+        deps.filesClient.fetchTextContent = { _, _ in TestValue.other }
     }
 
     @Test("A second file can be saved while the first save is still answering")
@@ -144,13 +156,7 @@ struct BrowseTextEditorTests {
         let gate = AsyncGate()
         let saved = LockIsolated<[String]>([])
         let store = BrowseFixtures.store(editingState()) {
-            $0.filesClient.saveTextContent = { _, path, _ in
-                saved.withValue { $0.append(path) }
-                if path == notes.id {
-                    try await gate.wait()
-                }
-            }
-            $0.filesClient.fetchTextContent = { _, _ in "other" }
+            installGatedNotesSave(&$0, saved: saved, gate: gate)
         }
 
         await store.send(.textSaveTapped("one")) {
@@ -167,7 +173,7 @@ struct BrowseTextEditorTests {
         }
         await store.receive(\.textContentResponse.success) {
             $0.textPhase = .loaded
-            $0.textContent = "other"
+            $0.textContent = TestValue.other
         }
         await store.send(.textSaveTapped("two")) {
             $0.savingTexts[other.id] = "two"
@@ -178,6 +184,7 @@ struct BrowseTextEditorTests {
             $0.previewItem = afterSave(other, "two")
             $0.savingTexts[other.id] = nil
             $0.textContent = "two"
+            $0.textPreview.notice = .saved
         }
         gate.open()
         await store.receive(\.textSaveResponse) {
@@ -196,7 +203,7 @@ struct BrowseTextEditorTests {
                 try await gate.wait()
                 finished.setValue(true)
             }
-            $0.filesClient.fetchTextContent = { _, _ in "other" }
+            $0.filesClient.fetchTextContent = { _, _ in TestValue.other }
         }
 
         await store.send(.textSaveTapped("one")) {
@@ -209,7 +216,7 @@ struct BrowseTextEditorTests {
         }
         await store.receive(\.textContentResponse.success) {
             $0.textPhase = .loaded
-            $0.textContent = "other"
+            $0.textContent = TestValue.other
         }
         gate.open()
         await store.receive(\.textSaveResponse) {
@@ -250,15 +257,16 @@ struct BrowseTextEditorTests {
         await store.send(.textSaveOverwriteTapped) {
             $0.textSaveConflict = nil
             $0.textSaveError = nil
-            $0.savingTexts[notes.id] = "mine"
+            $0.savingTexts[notes.id] = TestValue.mine
         }
         await store.receive(\.textSaveResponse) {
-            $0.items[id: notes.id] = afterSave(notes, "mine")
-            $0.previewItem = afterSave(notes, "mine")
+            $0.items[id: notes.id] = afterSave(notes, TestValue.mine)
+            $0.previewItem = afterSave(notes, TestValue.mine)
             $0.savingTexts = [:]
-            $0.textContent = "mine"
+            $0.textContent = TestValue.mine
+            $0.textPreview.notice = .saved
         }
-        #expect(sent.value == ["mine", "mine"])
+        #expect(sent.value == [TestValue.mine, TestValue.mine])
     }
 
     @Test("Cancelling the conflict prompt asks again on the next save without touching the server")
@@ -273,7 +281,7 @@ struct BrowseTextEditorTests {
 
         await saveIntoAConflict(store)
         await store.send(.textSaveConflictDismissed) {
-            $0.textSaveConflict?.isAlertPresented = false
+            $0.textSaveConflict?.phase = .dismissed
             $0.textSaveError = nil
         }
         await store.send(.textSaveTapped("mine again")) {

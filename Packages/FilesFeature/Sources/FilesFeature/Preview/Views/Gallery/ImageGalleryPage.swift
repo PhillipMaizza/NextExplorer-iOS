@@ -19,7 +19,7 @@ private enum Constants {
 /// frame, the
 /// final `loaded` image, a `gif`, or a `failed` message. Not `Equatable` because `UIImage` isn't;
 /// the view animates off the derived `hasImage` / `isFinal` instead.
-private enum GalleryImagePhase {
+enum GalleryImagePhase {
     case loading
     case streaming(PlatformImage)
     case loaded(PlatformImage)
@@ -74,6 +74,10 @@ private enum FailureCopy {
     #endif
 }
 
+extension EnvironmentValues {
+    @Entry var galleryPhaseOverride: GalleryImagePhase?
+}
+
 struct ImageGalleryPage: View {
     let item: FileItem
     let serverURL: URL
@@ -92,8 +96,9 @@ struct ImageGalleryPage: View {
     @Dependency(\.connectivity) private var connectivity
 
     @Environment(\.displayScale) private var displayScale
+    @Environment(\.galleryPhaseOverride) private var phaseOverride
     #if os(macOS)
-        @Environment(\.macPeekFallback) private var peekFallback
+        @Environment(\.previewFallback) private var peekFallback
     #endif
 
     @ViewBuilder
@@ -198,7 +203,6 @@ struct ImageGalleryPage: View {
                         .accessibilityLabel(item.name)
                 }
                 .transition(.opacity)
-                // Settle from a slight scale to 1 the moment the final image lands.
                 .scaleEffect(phase.isFinal ? 1 : Constants.settleFromScale)
                 .animation(DSMotion.galleryFade, value: phase.isFinal)
             case let .failed(message):
@@ -217,6 +221,10 @@ struct ImageGalleryPage: View {
 
     @MainActor
     private func load() async {
+        if let phaseOverride {
+            phase = phaseOverride
+            return
+        }
         guard isNear else {
             // Outside the retain window: release the decoded bitmap (and any GIF handle) so it
             // stops counting against resident memory.
@@ -230,26 +238,45 @@ struct ImageGalleryPage: View {
         // Only load from a clean slate; a page already loaded (or mid stream) is left as is.
         guard case .loading = phase else { return }
 
-        // GIFs animate from a file (offline/cache aware); a decoded still would freeze on frame one.
         if item.kind.lowercased() == "gif" {
-            do {
-                let fileURL = try await filesClient.previewFile(serverURL, item)
-                if !Task.isCancelled {
-                    phase = .gif(fileURL)
-                }
-            } catch {
-                noteSessionExpiry(error)
-                if !Task.isCancelled {
-                    phase = .loadFailure(error)
-                }
-            }
+            await loadGIF()
             return
         }
-
         let target = maxPixelDimension
+        guard let source = await resolveSource() else { return }
+        switch source {
+        case let .local(localURL):
+            let decoded = await Task.detached(priority: .userInitiated) {
+                ImageDownsampling.image(from: localURL, maxPixelDimension: target)
+            }.value
+            if Task.isCancelled {
+                return
+            }
+            phase = decoded.map(GalleryImagePhase.loaded) ?? .decodeFailure
+        case .download:
+            await decodeViaPreviewFile(target: target)
+        case let .stream(streamURL):
+            await stream(streamURL, target: target)
+        }
+    }
 
-        // The offline store is read off the main thread: each lookup stats files on disk, and a fast
-        // swipe loads many pages.
+    @MainActor
+    private func loadGIF() async {
+        do {
+            let fileURL = try await filesClient.previewFile(serverURL, item)
+            if !Task.isCancelled {
+                phase = .gif(fileURL)
+            }
+        } catch {
+            noteSessionExpiry(error)
+            if !Task.isCancelled {
+                phase = .loadFailure(error)
+            }
+        }
+    }
+
+    @MainActor
+    private func resolveSource() async -> GalleryImageSource? {
         let item = item
         let serverURL = serverURL
         let store = offlineFileStore
@@ -263,28 +290,11 @@ struct ImageGalleryPage: View {
                 isOnline: isOnline
             )
         }.value
-        if Task.isCancelled {
-            return
-        }
-        let url: URL
-        switch source {
-        case let .local(localURL):
-            // A copy kept on the device decodes locally at final quality with no network.
-            let decoded = await Task.detached(priority: .userInitiated) {
-                ImageDownsampling.image(from: localURL, maxPixelDimension: target)
-            }.value
-            if Task.isCancelled {
-                return
-            }
-            phase = decoded.map(GalleryImagePhase.loaded) ?? .decodeFailure
-            return
-        case .download:
-            await decodeViaPreviewFile(target: target)
-            return
-        case let .stream(streamURL):
-            // Online: stream progressively so the image ramps from rough to sharp with no spinner.
-            url = streamURL
-        }
+        return Task.isCancelled ? nil : source
+    }
+
+    @MainActor
+    private func stream(_ url: URL, target: CGFloat) async {
         let cookies = HTTPCookieStorage.appSession.cookies(for: url) ?? []
         var lastFrame: PlatformImage?
         for await frame in ProgressiveImageLoader.frames(url: url, cookies: cookies, maxPixelDimension: target) {
@@ -329,22 +339,34 @@ struct ImageGalleryPage: View {
 
 #Preview("Photo") {
     ImageGalleryPage(
-        item: FileItem(name: "vacation.jpg", path: "", dateModified: .distantPast, size: 2_400_000, kind: "jpg"),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+        item: FileItem(
+            name: SampleName.vacationJPG,
+            path: "",
+            dateModified: .distantPast,
+            size: 2_400_000,
+            kind: "jpg"
+        ),
+        serverURL: SampleServer.url
     )
 }
 
 #Preview("Animated") {
     ImageGalleryPage(
         item: FileItem(name: "loop.gif", path: "", dateModified: .distantPast, size: 512_000, kind: "gif"),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+        serverURL: SampleServer.url
     )
 }
 
 #Preview("Outside the window") {
     ImageGalleryPage(
-        item: FileItem(name: "vacation.jpg", path: "", dateModified: .distantPast, size: 2_400_000, kind: "jpg"),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        item: FileItem(
+            name: SampleName.vacationJPG,
+            path: "",
+            dateModified: .distantPast,
+            size: 2_400_000,
+            kind: "jpg"
+        ),
+        serverURL: SampleServer.url,
         isNear: false
     )
 }

@@ -6,7 +6,6 @@ import UniformTypeIdentifiers
 /// rather than a JPEG copy, a video's original rather than a transcode), so nothing is compressed.
 public enum SharedItemLoader {
     enum StagingMode: Equatable {
-        /// The provider hands over the file's bytes.
         case representation
         /// The provider hands over a file URL (Finder, Files) to read the file from.
         case fileURL
@@ -63,7 +62,7 @@ public enum SharedItemLoader {
     /// `name` under a `base` the user typed, keeping its extension: the share sheet edits only the part
     /// before it. A `nil` or blank base keeps `name` as it is.
     public static func renamed(_ name: String, to base: String?) -> String {
-        guard let base = base?.trimmingCharacters(in: .whitespacesAndNewlines), !base.isEmpty else { return name }
+        guard let base = base?.trimmed, !base.isEmpty else { return name }
         let fileExtension = (name as NSString).pathExtension
         return fileExtension.isEmpty ? base : "\(base).\(fileExtension)"
     }
@@ -132,7 +131,7 @@ public enum SharedItemLoader {
     static func stageRepresentation(
         type: UTType,
         suggestedName: String?,
-        pairedWith stillName: String?,
+        pairedWith stillName: String? = nil,
         renamedTo base: String? = nil,
         in batch: UploadBatch,
         load: RepresentationLoader,

@@ -5,25 +5,43 @@
     import NetworkClient
 
     extension UITestSupport {
-        /// The account password the mocked two factor and token routes accept.
         static let accountPassword = UITestFixture.Credential.password.rawValue
         /// The message the mocked routes answer a wrong code or password with, as the server does.
         static let wrongCodeMessage = "Invalid code"
-        static let wrongPasswordMessage = "That password is not right."
+        static let wrongPasswordMessage = SampleName.wrongPassword
         static let twoFactorSecret = UITestFixture.Credential.twoFactorSecret.rawValue
-        static let recoveryCodes = ["2HSMP-G9ZSJ", "K3QWE-7RTYU", "ABCDE-FGHJK", "MNPQR-STUVW"]
+        static let recoveryCodes = [SampleSecret.recoveryCode, "K3QWE-7RTYU", "ABCDE-FGHJK", "MNPQR-STUVW"]
 
         /// The signed in account's second factor and API tokens, kept in memory for one app launch so
         /// a UI test can turn two factor on and see it on, or make a token and see it listed.
         final class MockAccountStore: @unchecked Sendable {
             private let lock = NSLock()
             private var isTwoFactorEnabled = false
-            private var tokens: [APIToken] = []
+            private var tokens = UITestFixture.APITokenName.allCases.map(MockAccountStore.seededToken)
             private var nextTokenNumber = 1
 
+            private static func seededToken(_ name: UITestFixture.APITokenName) -> APIToken {
+                let id = "token-seed-\(name)"
+                let createdAt = "2026-10-02T09:30:00.000Z"
+                return switch name {
+                case .backupScript:
+                    APIToken(
+                        id: id, name: name.rawValue, scope: .read, createdAt: createdAt,
+                        lastUsedAt: "2026-11-30T07:15:00.000Z", lastUsedIp: "192.168.1.24"
+                    )
+                case .photoSync:
+                    APIToken(
+                        id: id, name: name.rawValue, scope: .write, createdAt: createdAt,
+                        expiresAt: "2027-03-01T00:00:00.000Z",
+                        lastUsedAt: "2026-11-28T21:40:00.000Z", lastUsedIp: "10.0.0.8"
+                    )
+                case .deployJob:
+                    APIToken(id: id, name: name.rawValue, scope: .write, createdAt: createdAt)
+                }
+            }
+
             private func locked<T>(_ body: () -> T) -> T {
-                lock.lock(); defer { lock.unlock() }
-                return body()
+                lock.withLock(body)
             }
 
             var twoFactorStatus: TwoFactorStatus {
@@ -106,6 +124,14 @@
                 account.setTwoFactor(enabled: false)
             }
 
+            installAPITokenMocks(into: &client, account: account, wrongPassword: wrongPassword)
+        }
+
+        private static func installAPITokenMocks(
+            into client: inout FilesClient,
+            account: MockAccountStore,
+            wrongPassword: FilesClientError
+        ) {
             client.fetchAPITokens = { _ in account.currentTokens() }
             client.createAPIToken = { _, name, scope, expiresInDays, password in
                 guard password == accountPassword else { throw wrongPassword }

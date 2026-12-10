@@ -119,7 +119,7 @@ struct BrowseOfflineCacheTests {
         }
         await store.receive(\.itemsResponse.failure)
         await store.receive(\.offlineListingResolved) {
-            $0.phase = .failed(FilesClientError.offline.userMessage)
+            $0.phase = .failure(.offline)
         }
         favorites.open()
         await store.receive(\.favoritesResponse) {
@@ -129,10 +129,10 @@ struct BrowseOfflineCacheTests {
 
     @Test("A saved copy shows at once without the offline banner, and fresh data replaces it")
     func cacheFirstPaintShowsSavedItemsWithoutTheOfflineBannerThenFreshDataReplacesThem() async {
-        let fresh = BrowseFixtures.file("New.txt", in: TestPath.docsLowercase, size: 2)
+        let fresh = BrowseFixtures.file(TestFile.capitalNewText, in: TestPath.docsLowercase, size: 2)
         let browse = AsyncGate()
         let favorites = AsyncGate()
-        let cached = cachedListing([BrowseFixtures.file("Old.txt", in: TestPath.docsLowercase, size: 1)])
+        let cached = cachedListing([BrowseFixtures.file(TestFile.capitalOldText, in: TestPath.docsLowercase, size: 1)])
         let store = docsStore {
             $0.serveEmptyFolders()
             $0.filesClient.browse = { _, path in
@@ -147,7 +147,7 @@ struct BrowseOfflineCacheTests {
             $0.phase = .loading
         }
         await store.receive(\.cachedListingPainted) {
-            $0.items = [BrowseFixtures.file("Old.txt", in: TestPath.docsLowercase, size: 1)]
+            $0.items = [BrowseFixtures.file(TestFile.capitalOldText, in: TestPath.docsLowercase, size: 1)]
             $0.access = access
             $0.isShowingCachePaint = true
         }
@@ -166,7 +166,7 @@ struct BrowseOfflineCacheTests {
 
     @Test("A successful browse warms the immediate subfolders only, not files")
     func aSuccessfulBrowsePrefetchesImmediateSubfoldersOnly() async {
-        let folder = BrowseFixtures.folder(TestFolder.photos, in: TestPath.docsLowercase)
+        let folder = BrowseFixtures.folder(SampleName.photos, in: TestPath.docsLowercase)
         let file = BrowseFixtures.file(TestFile.aText, in: TestPath.docsLowercase, size: 1)
         let favorites = AsyncGate()
         let prefetched = LockIsolated<[String]>([])

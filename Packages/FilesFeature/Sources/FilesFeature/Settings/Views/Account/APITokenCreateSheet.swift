@@ -59,7 +59,7 @@ struct APITokenCreateSheet: View {
                         Text(L10n.ApiTokens.passwordHint).type(.body3(.regular), style: .secondary)
                     }
                     if let message = store.errorMessage {
-                        DSErrorCard(message)
+                        DSNote(message, kind: .error)
                     }
                     DSButton(L10n.ApiTokens.createSubmit, style: .primary, isLoading: store.isWorking) {
                         store.send(.createSubmitted)
@@ -117,13 +117,17 @@ extension APIToken.Scope {
     var title: String {
         self == .write ? L10n.ApiTokens.scopeWrite : L10n.ApiTokens.scopeRead
     }
+
+    var chipTone: DSChip.Tone {
+        self == .write ? .green : .gray
+    }
 }
 
 @MainActor
 private func createSheetPreview(isPasswordRequired: Bool, configure: (inout APITokensFeature.State) -> Void = { _ in
 }) -> some View {
     var state = APITokensFeature.State(
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         isPasswordRequired: isPasswordRequired,
         phase: .loaded
     )
@@ -135,7 +139,7 @@ private func createSheetPreview(isPasswordRequired: Bool, configure: (inout APIT
 #Preview("With password") { createSheetPreview(isPasswordRequired: true) }
 #Preview("No password: warning") { createSheetPreview(isPasswordRequired: false) }
 #Preview("Wrong password") {
-    createSheetPreview(isPasswordRequired: true) { $0.errorMessage = "That password is not right." }
+    createSheetPreview(isPasswordRequired: true) { $0.errorMessage = SampleName.wrongPassword }
 }
 
 #Preview("Creating") { createSheetPreview(isPasswordRequired: true) { $0.isWorking = true } }

@@ -4,7 +4,7 @@ import FilesClient
 import FolderPickerFeature
 import Foundation
 
-/// Drives editing an existing share (the pushed `EditSharePage` on iOS, `MacEditShareSheet` on the
+/// Drives editing an existing share (the pushed `EditSharePage` on iOS, `EditShareDialog` on the
 /// Mac), saving via `PUT /api/shares/:id`. The shared path can't change; the password's current
 /// value is never shown (only a hash exists server side), so the field is keep / change / remove.
 @Reducer
@@ -18,14 +18,13 @@ public struct EditShareFeature {
         case custom
     }
 
-    /// A form problem shown beside the field it belongs to.
     public enum FieldError: Equatable, Sendable {
         case pastExpiration
         case passwordRequired
     }
 
     @ObservableState
-    public struct State: Equatable, Identifiable {
+    public struct State: Equatable, Identifiable, ShareRecipientsState {
         public let serverURL: URL
         public let share: Share
         /// When the page opened: the reference for the days left line and for an expired share.
@@ -47,132 +46,25 @@ public struct EditShareFeature {
         public var selectedUserIDs: Set<User.ID> = []
         public var usersPhase: DataPhase = .idle
 
-        public var isSaving = false
-        public var isConfirmingDiscard = false
+        public var stage = Stage.editing
+
+        public enum Stage: Equatable, Sendable {
+            case editing
+            case confirmingDiscard
+            case saving
+        }
+
+        public var isSaving: Bool {
+            stage == .saving
+        }
+
+        public var isConfirmingDiscard: Bool {
+            stage == .confirmingDiscard
+        }
+
         public var fieldError: FieldError?
         public var errorMessage: String?
         @Shared(.inMemory(SharedFeature.revisionKey)) var shareLinksRevision = 0
-
-        public var id: Share.ID {
-            share.id
-        }
-
-        public var accessMode: ShareAccessMode {
-            accessChoice.accessMode
-        }
-
-        /// The label opens filled with the share's name. An expired share opens on Custom with a
-        /// fresh date a week out, so bringing it back is one tap on Save.
-        public init(serverURL: URL, share: Share, now: Date) {
-            self.serverURL = serverURL
-            self.share = share
-            openedAt = now
-            label = share.displayName
-            accessChoice = ShareAccessChoice(accessMode: share.accessMode, permissions: share.permissions)
-            permissions = share.permissions
-            target = share.sharingType
-            isPasswordEnabled = share.hasPassword
-            selectedUserIDs = Set(share.permittedUserIds ?? [])
-            let defaultExpiry = now.addingTimeInterval(CreateShareLinkFeature.defaultExpiryDays * Self.secondsPerDay)
-            let opened: (preset: ExpiryPreset, date: Date) = switch share.expiresAt {
-            case nil: (.never, defaultExpiry)
-            case let date? where date <= now: (.custom, defaultExpiry)
-            case let date?: (.custom, date)
-            }
-            expiryPreset = opened.preset
-            expiresAt = opened.date
-            openedExpiryPreset = opened.preset
-            openedExpiresAt = opened.date
-        }
-
-        static let secondsPerDay: TimeInterval = 24 * 60 * 60
-
-        public var isExpiryEnabled: Bool {
-            expiryPreset != .never
-        }
-
-        /// The share had already stopped working when the page opened.
-        public var isExpired: Bool {
-            share.expiresAt.map { $0 <= openedAt } ?? false
-        }
-
-        /// Whole days from opening the page to the chosen expiry, rounded up.
-        public var daysLeft: Int {
-            max(0, Int((expiresAt.timeIntervalSince(openedAt) / Self.secondsPerDay).rounded(.up)))
-        }
-
-        var trimmedLabel: String {
-            label.trimmingCharacters(in: .whitespacesAndNewlines)
-        }
-
-        /// The label to send: none while an unlabeled share still shows its prefilled name, so the
-        /// link keeps following the item's own name.
-        var savedLabel: String? {
-            share.trimmedLabel == nil && trimmedLabel == share.displayName ? nil : trimmedLabel
-        }
-
-        /// Whether the draft differs from the share as saved, which is what Save sends.
-        public var hasChanges: Bool {
-            let isExpiryChanged = isExpiryEnabled
-                ? share.expiresAt != expiresAt
-                : share.expiresAt != nil
-            return isChangedApartFromExpiry || isExpiryChanged
-        }
-
-        /// Whether the person changed anything since the page opened. An expired share opens
-        /// already renewed, which Save would send, but leaving it untouched loses nothing.
-        public var hasEdits: Bool {
-            let isExpiryEdited = expiryPreset != openedExpiryPreset
-                || (isExpiryEnabled && expiresAt != openedExpiresAt)
-            return isChangedApartFromExpiry || isExpiryEdited
-        }
-
-        private var isChangedApartFromExpiry: Bool {
-            let isPeopleChanged = target == .users && selectedUserIDs != Set(share.permittedUserIds ?? [])
-            return savedLabel != share.trimmedLabel
-                || accessMode != share.accessMode
-                || permissions != share.permissions
-                || target != share.sharingType
-                || isPeopleChanged
-                || isPasswordEnabled != share.hasPassword
-                || !newPassword.isEmpty
-        }
-
-        /// Back and the sheet's swipe down ask first while there is something to lose.
-        public var isLeavingGuarded: Bool {
-            hasEdits || isSaving
-        }
-
-        var isPasswordMissing: Bool {
-            isPasswordEnabled && !share.hasPassword && newPassword.isEmpty
-        }
-
-        var isSaveEnabled: Bool {
-            guard !isSaving, hasChanges, !trimmedLabel.isEmpty else { return false }
-            if target == .users {
-                return !selectedUserIDs.isEmpty
-            }
-            return true
-        }
-
-        var selectedUsers: [User] {
-            shareableUsers.filter { selectedUserIDs.contains($0.id) }
-        }
-
-        /// What to do with the password on save. A field left blank with the toggle still on keeps
-        /// the current password; turning the toggle off on a protected share removes it.
-        var passwordChange: UpdateShareRequest.PasswordChange {
-            if target == .users {
-                return share.hasPassword ? .remove : .keep
-            }
-            if isPasswordEnabled, !newPassword.isEmpty {
-                return .set(newPassword)
-            }
-            if !isPasswordEnabled, share.hasPassword {
-                return .remove
-            }
-            return .keep
-        }
     }
 
     public enum Action: Equatable, Sendable {
@@ -236,21 +128,12 @@ public struct EditShareFeature {
                 state.errorMessage = nil
                 return loadUsersIfNeeded(&state)
 
-            case let .shareableUsersResponse(.success(users)):
-                state.usersPhase = .loaded
-                state.shareableUsers = IdentifiedArray(users, id: \.id, uniquingIDsWith: { first, _ in first })
-                return .none
-
-            case let .shareableUsersResponse(.failure(error)):
-                state.usersPhase = .failed(error.userMessage)
+            case let .shareableUsersResponse(result):
+                state.apply(shareableUsers: result)
                 return .none
 
             case let .userToggled(id):
-                if state.selectedUserIDs.contains(id) {
-                    state.selectedUserIDs.remove(id)
-                } else {
-                    state.selectedUserIDs.insert(id)
-                }
+                state.toggleUser(id)
                 return .none
 
             case let .wantsPasswordChanged(isOn):
@@ -298,15 +181,19 @@ public struct EditShareFeature {
             case .cancelTapped:
                 guard !state.isSaving else { return .none }
                 guard state.hasEdits else { return leave() }
-                state.isConfirmingDiscard = true
+                state.stage = .confirmingDiscard
                 return .none
 
             case .discardCancelled:
-                state.isConfirmingDiscard = false
+                if state.stage == .confirmingDiscard {
+                    state.stage = .editing
+                }
                 return .none
 
             case .discardConfirmed:
-                state.isConfirmingDiscard = false
+                if state.stage == .confirmingDiscard {
+                    state.stage = .editing
+                }
                 return leave()
 
             case .saveTapped:
@@ -319,7 +206,7 @@ public struct EditShareFeature {
                     state.fieldError = .pastExpiration
                     return .none
                 }
-                state.isSaving = true
+                state.stage = .saving
                 state.fieldError = nil
                 state.errorMessage = nil
                 let request = UpdateShareRequest(
@@ -342,12 +229,12 @@ public struct EditShareFeature {
                 .cancellable(id: CancelID.save, cancelInFlight: true)
 
             case let .saveResponse(.success(updated)):
-                state.isSaving = false
+                state.stage = .editing
                 state.$shareLinksRevision.withLock { $0 += 1 }
                 return .send(.delegate(.updated(updated)))
 
             case let .saveResponse(.failure(error)):
-                state.isSaving = false
+                state.stage = .editing
                 state.errorMessage = error.userMessage
                 return .none
 

@@ -99,7 +99,7 @@
     }
 
     private enum PreviewSample {
-        static let serverURL = URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+        static let serverURL = SampleServer.url
 
         @MainActor
         static func page(_ name: String, kind: String, preload: GalleryPreload = GalleryPreload()) -> FileGalleryPage {
@@ -117,18 +117,18 @@
 
     #Preview("Text") {
         PreviewSample.page(
-            "notes.txt",
+            SampleName.notesText,
             kind: "txt",
             preload: GalleryPreload(itemID: "Docs/notes.txt", text: "Meeting notes\n\nShip the gallery.")
         )
     }
 
     #Preview("Document loading") {
-        PreviewSample.page("report.pdf", kind: "pdf")
+        PreviewSample.page(SampleName.reportPDF, kind: "pdf")
     }
 
     #Preview("Office document") {
-        PreviewSample.page("budget.xlsx", kind: "xlsx")
+        PreviewSample.page(SampleName.budgetXLSX, kind: "xlsx")
     }
 
     #Preview("Archive") {
@@ -140,6 +140,6 @@
     }
 
     #Preview("Video") {
-        PreviewSample.page("clip.mp4", kind: "mp4")
+        PreviewSample.page(SampleName.clipMP4, kind: "mp4")
     }
 #endif

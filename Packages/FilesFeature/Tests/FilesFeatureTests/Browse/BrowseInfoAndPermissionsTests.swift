@@ -9,7 +9,7 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct BrowseInfoAndPermissionsTests {
-    private let photos = BrowseFixtures.folder(TestFolder.photos)
+    private let photos = BrowseFixtures.folder(SampleName.photos)
 
     private func metadata(_ item: FileItem, size: Int64 = 0) -> FileMetadata {
         FileMetadata(
@@ -27,7 +27,7 @@ struct BrowseInfoAndPermissionsTests {
     @Test("Info on a folder fetches its metadata and the server's disk usage for its path")
     func infoTappedOnAFolderFetchesMetadataAndServerDiskUsage() async {
         let photosMetadata = metadata(photos, size: 4_096)
-        let usage = StorageUsage(path: TestFolder.photos, size: 30, free: 70, total: 100)
+        let usage = StorageUsage(path: SampleName.photos, size: 30, free: 70, total: 100)
         let usageGate = AsyncGate()
         let usagePaths = LockIsolated<[String]>([])
         let store = BrowseFixtures.store {
@@ -51,12 +51,42 @@ struct BrowseInfoAndPermissionsTests {
         await store.receive(\.infoUsageResponse.success) {
             $0.infoUsage = usage
         }
-        #expect(usagePaths.value == [TestFolder.photos])
+        #expect(usagePaths.value == [SampleName.photos])
+    }
+
+    @Test("Info asked for from the preview belongs to the preview; the inspector's does not")
+    func infoFromThePreviewIsMarkedAsThePreviews() async {
+        let notes = BrowseFixtures.file(SampleName.notesText, size: 12)
+        let notesMetadata = metadata(notes, size: 12)
+        var state = BrowseFixtures.state()
+        state.infoItem = photos
+        state.infoPhase = .loaded
+        state.previewItem = notes
+        let store = BrowseFixtures.store(state) {
+            $0.filesClient.fetchMetadata = { _, _ in notesMetadata }
+        }
+        #expect(!store.state.isInfoFromPreview)
+
+        await store.send(.infoTapped(notes)) {
+            $0.infoItem = notes
+            $0.infoPhase = .loading
+            $0.infoSource = .preview
+        }
+        await store.receive(\.infoMetadataResponse.success) {
+            $0.infoPhase = .loaded
+            $0.infoMetadata = notesMetadata
+        }
+        await store.send(.infoDismissed) {
+            $0.infoItem = nil
+            $0.infoMetadata = nil
+            $0.infoPhase = .idle
+            $0.infoSource = .browse
+        }
     }
 
     @Test("Info on a file fetches its metadata and skips the disk usage")
     func infoTappedOnAFileSkipsTheUsageFetch() async {
-        let notes = BrowseFixtures.file(TestFile.notes, size: 12)
+        let notes = BrowseFixtures.file(SampleName.notesText, size: 12)
         let notesMetadata = metadata(notes, size: 12)
         let store = BrowseFixtures.store {
             $0.filesClient.fetchMetadata = { _, _ in notesMetadata }
@@ -83,7 +113,7 @@ struct BrowseInfoAndPermissionsTests {
         let store = BrowseFixtures.store(state)
 
         await store.send(.infoUsageResponse(.success(StorageUsage(
-            path: TestFolder.photos,
+            path: SampleName.photos,
             size: 0,
             free: 0,
             total: 0
@@ -94,7 +124,7 @@ struct BrowseInfoAndPermissionsTests {
 
     @Test("A failed metadata fetch shows a readable message")
     func infoTappedFailureSurfacesAReadableErrorMessage() async {
-        let notes = BrowseFixtures.file(TestFile.notes)
+        let notes = BrowseFixtures.file(SampleName.notesText)
         let store = BrowseFixtures.store {
             $0.filesClient.fetchMetadata = { _, _ in throw FilesClientError.server(statusCode: 403) }
         }
@@ -110,12 +140,12 @@ struct BrowseInfoAndPermissionsTests {
 
     @Test("Info on another item replaces the one showing, dropping its metadata, usage and error")
     func infoTappedOnADifferentItemWhileOneIsAlreadyShowingReplacesIt() async {
-        let documents = BrowseFixtures.folder(TestFolder.documents)
+        let documents = BrowseFixtures.folder(SampleName.documents)
         let documentsMetadata = metadata(documents)
         var state = BrowseFixtures.state()
         state.infoItem = photos
         state.infoMetadata = metadata(photos)
-        state.infoUsage = StorageUsage(path: TestFolder.photos, size: 1, free: 1, total: 2)
+        state.infoUsage = StorageUsage(path: SampleName.photos, size: 1, free: 1, total: 2)
         state.infoPhase = .failed("stale error")
         let usageGate = AsyncGate()
         let store = BrowseFixtures.store(state) {
@@ -146,7 +176,7 @@ struct BrowseInfoAndPermissionsTests {
         var state = BrowseFixtures.state()
         state.infoItem = photos
         state.infoMetadata = metadata(photos)
-        state.infoUsage = StorageUsage(path: TestFolder.photos, size: 1, free: 1, total: 2)
+        state.infoUsage = StorageUsage(path: SampleName.photos, size: 1, free: 1, total: 2)
         state.infoPhase = .failed("some error")
         let store = BrowseFixtures.store(state)
 
@@ -160,10 +190,10 @@ struct BrowseInfoAndPermissionsTests {
 
     // MARK: Permissions
 
-    private static let report = BrowseFixtures.file(TestFile.report, in: TestFolder.documents, size: 10)
+    private static let report = BrowseFixtures.file(SampleName.reportPDF, in: SampleName.documents, size: 10)
 
-    private func permissionsState(isAdmin: Bool, in path: String = TestFolder.documents) -> BrowseFeature.State {
-        let item = BrowseFixtures.file(TestFile.report, in: path, size: 10)
+    private func permissionsState(isAdmin: Bool, in path: String = SampleName.documents) -> BrowseFeature.State {
+        let item = BrowseFixtures.file(SampleName.reportPDF, in: path, size: 10)
         let state = BrowseFixtures.loadedState(path, items: [item])
         state.$isAdmin.withLock { $0 = isAdmin }
         return state
@@ -186,7 +216,7 @@ struct BrowseInfoAndPermissionsTests {
     func permissionsNeedAnAdminOutsideShares() async {
         #expect(permissionsState(isAdmin: true).actions(for: Self.report).canEditPermissions)
         #expect(!permissionsState(isAdmin: false).actions(for: Self.report).canEditPermissions)
-        let shared = permissionsState(isAdmin: true, in: "share/tok")
+        let shared = permissionsState(isAdmin: true, in: TestPath.shareToken)
         #expect(!shared.actions(for: shared.items[0]).canEditPermissions)
 
         let store = BrowseFixtures.store(permissionsState(isAdmin: false))

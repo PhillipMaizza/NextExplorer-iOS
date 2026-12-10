@@ -22,7 +22,7 @@
         var body: some View {
             ZStack {
                 (hasFailures && progress == nil ? IconKit.error : glyph)
-                    .macToolbarGlyph()
+                    .toolbarGlyph()
                     .foregroundStyle(
                         hasFailures && progress == nil
                             ? AnyShapeStyle(Color.negativeText)
@@ -53,7 +53,7 @@
                     hasFailures: activity.failedCount > 0
                 )
             }
-            .buttonStyle(.macToolbarCircle)
+            .buttonStyle(.toolbarCircle)
             .accessibilityLabelWithTooltip(L10n.Uploads.navigationTitle)
             .accessibilityValue(
                 activity.progress?.formatted(.percent.precision(.fractionLength(0)))
@@ -68,7 +68,7 @@
         @Environment(\.locale) private var locale
 
         var body: some View {
-            let activity = MacDownloadActivity(store: store, locale: locale)
+            let activity = DownloadActivity(store: store, locale: locale)
             let progress = activity.isActive ? activity.fraction ?? .zero : nil
             Button(action: activity.showAll) {
                 MacToolbarRingGlyph(glyph: IconKit.download, progress: progress, hasFailures: activity.hasFailures)
@@ -157,7 +157,7 @@
     @MainActor
     private func transferPreviewStore() -> StoreOf<MainTabFeature> {
         Store(initialState: MainTabFeature.State(
-            serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.cloudURL,
             user: User.preview
         )) { MainTabFeature() } withDependencies: { $0.filesClient = .previewValue }
     }

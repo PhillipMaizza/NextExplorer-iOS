@@ -28,13 +28,12 @@
                 footer
             }
             .macPeekCardChrome()
-            .macKeyFocus($focusedKey, equals: focusKey)
+            .regularKeyFocus($focusedKey, equals: focusKey)
             .onAppear {
                 focusedKey = focusKey
                 store.send(.task)
             }
             .onChange(of: focusKey) { focusedKey = focusKey }
-            .onDisappear { store.send(.closed) }
             .onKeyPress(.leftArrow) { step(-1) }
             .onKeyPress(.rightArrow) { step(1) }
             .onExitCommand(perform: onClose)
@@ -50,9 +49,9 @@
         private var header: some View {
             HStack(spacing: .space12) {
                 if store.isAtRoot {
-                    MacItemTile(kind: store.archive.kind, isDirectory: false, size: MacPeekMetrics.iconSize)
+                    ItemTile(kind: store.archive.kind, isDirectory: false, size: MacPeekMetrics.iconSize)
                 } else {
-                    MacIconButton(IconKit.back, label: L10n.Common.back) { store.send(.backTapped) }
+                    DSIconButton(IconKit.back, label: L10n.Common.back) { store.send(.backTapped) }
                 }
                 VStack(alignment: .leading, spacing: .space2) {
                     ArchivePeekCrumbs(names: store.crumbs, onTap: { store.send(.crumbTapped($0)) })
@@ -63,9 +62,9 @@
                 .frame(maxWidth: .infinity, alignment: .leading)
                 if let onExtract, store.canExtract, store.phase == .loaded {
                     Button(L10n.Browse.actionExtract) { onExtract(store.extractPaths) }
-                        .buttonStyle(.macDS(.primary))
+                        .buttonStyle(.regularDS(.primary))
                 }
-                MacIconButton(IconKit.close, label: L10n.Common.close, action: onClose)
+                DSIconButton(IconKit.close, label: L10n.Common.close, action: onClose)
             }
             .padding(.leading, .space24)
             .padding(.trailing, .space16)
@@ -218,7 +217,7 @@
                         size: 10_200_000,
                         kind: "zip"
                     ),
-                    serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+                    serverURL: SampleServer.cloudURL
                 )
             ) {
                 ArchiveBrowserFeature()
@@ -228,13 +227,13 @@
         )
         .padding(MacPeekMetrics.margin)
         .frame(width: 960, height: 820)
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
     }
 
     #Preview("Unreadable archive") {
         var state = ArchiveBrowserFeature.State(
             archive: FileItem(name: "old.rar", path: "Files", dateModified: .distantPast, size: 7, kind: "rar"),
-            serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/")
+            serverURL: SampleServer.cloudURL
         )
         state.phase = .failed(L10n.Archive.unreadable)
         return ArchivePeekCard(
@@ -244,6 +243,6 @@
         )
         .padding(MacPeekMetrics.margin)
         .frame(width: 960, height: 820)
-        .background(Color.macChrome)
+        .background(Color.regularChrome)
     }
 #endif

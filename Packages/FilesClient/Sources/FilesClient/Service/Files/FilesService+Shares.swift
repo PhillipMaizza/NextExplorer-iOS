@@ -80,8 +80,7 @@ extension FilesService {
     func deleteShareLink(serverURL: URL, shareID: String) async throws {
         let url = serverURL.appendingPathComponent(APIPath.shares).appendingPathComponent(shareID)
         let request = Self.makeRequest(url: url, method: .delete)
-        let (_, response) = try await performSend(request)
-        try Self.validate(response)
+        try await sendDiscarding(request)
     }
 
     /// Share expiry wire format has no fractional seconds, unlike the decode path.

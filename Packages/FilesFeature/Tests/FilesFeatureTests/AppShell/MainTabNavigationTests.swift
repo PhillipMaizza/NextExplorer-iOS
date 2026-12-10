@@ -25,7 +25,11 @@ struct MainTabNavigationTests: MainTabTestSupport {
             SettingsHandOff(fromSettings: .signOutButtonTapped, upward: .signOutButtonTapped),
             SettingsHandOff(fromSettings: .switchAccount("account-2"), upward: .switchAccount("account-2")),
             SettingsHandOff(fromSettings: .removeAccount("account-3"), upward: .removeAccount("account-3")),
-            SettingsHandOff(fromSettings: .addAccountRequested, upward: .addAccountRequested),
+            SettingsHandOff(fromSettings: .addAccountRequested(on: nil), upward: .addAccountRequested(on: nil)),
+            SettingsHandOff(
+                fromSettings: .addAccountRequested(on: TestHost.serverURL),
+                upward: .addAccountRequested(on: TestHost.serverURL)
+            ),
         ]
     )
     func settingsDelegatesAreForwardedUpward(_ handOff: SettingsHandOff) async {
@@ -41,8 +45,8 @@ struct MainTabNavigationTests: MainTabTestSupport {
 
         await store.send(.settings(.openDownloadQueueTapped))
         await store.receive(\.settings.delegate, .openDownloadQueue)
-        await store.receive(\.downloadQueue.barTapped) {
-            $0.downloadQueue.isSheetPresented = true
+        await store.receive(\.transferSheetPresented, .downloads) {
+            $0.transferSheet = .downloads
         }
     }
 
@@ -53,10 +57,10 @@ struct MainTabNavigationTests: MainTabTestSupport {
         }
 
         await store.send(.goToFolderPrompted) {
-            $0.isGoToFolderPresented = true
+            $0.macPrompt = .goToFolder
         }
         await store.send(.goToFolderRequested(" /Documents/Reports/ ")) {
-            $0.isGoToFolderPresented = false
+            $0.macPrompt = nil
             $0.selectedTab = .browse
         }
         await store.receive(\.browse.goToPath)
@@ -64,7 +68,7 @@ struct MainTabNavigationTests: MainTabTestSupport {
             $0.browse.path[id: 0] = BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: TestPath.documentsReports,
-                title: "Reports"
+                title: TestFolder.reports
             )
             $0.recentFolders = [TestPath.documentsReports]
         }
@@ -112,7 +116,7 @@ struct MainTabNavigationTests: MainTabTestSupport {
             var reports = BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: TestPath.documentsReports,
-                title: "Reports"
+                title: TestFolder.reports
             )
             reports.reveal = .open(file)
             $0.browse.path[id: 0] = reports
@@ -155,20 +159,27 @@ struct MainTabNavigationTests: MainTabTestSupport {
     func aBlankGoToFolderPathDoesNothing() async {
         let store = makeStore(makeState {
             $0.selectedTab = .settings
-            $0.isGoToFolderPresented = true
+            $0.macPrompt = .goToFolder
         })
 
         await store.send(.goToFolderRequested(" / ")) {
-            $0.isGoToFolderPresented = false
+            $0.macPrompt = nil
         }
     }
 
-    @Test("Dismissing Go to Folder closes the dialog")
-    func goToFolderDismissedClosesTheDialog() async {
-        let store = makeStore(makeState { $0.isGoToFolderPresented = true })
+    @Test("The search panel replaces Go to Folder, and the replaced dialog's late dismissal leaves the panel open")
+    func searchPanelReplacesGoToFolder() async {
+        let store = makeStore(makeState {
+            $0.selectedTab = .settings
+            $0.macPrompt = .goToFolder
+        })
 
-        await store.send(.goToFolderDismissed) {
-            $0.isGoToFolderPresented = false
+        await store.send(.spotlightOpened) {
+            $0.macPrompt = .spotlight(SpotlightFeature.State(serverURL: $0.browse.root.serverURL, basePath: ""))
+        }
+        await store.send(.goToFolderDismissed)
+        await store.send(.goToFolderPrompted) {
+            $0.macPrompt = .goToFolder
         }
     }
 
@@ -180,10 +191,10 @@ struct MainTabNavigationTests: MainTabTestSupport {
     @Test(
         "A typed folder path loses its slashes and spaces, and nothing left means no folder",
         arguments: [
-            PathCase(typed: TestFolder.documents, expected: TestFolder.documents),
+            PathCase(typed: SampleName.documents, expected: SampleName.documents),
             PathCase(typed: " /Documents/Reports/ ", expected: TestPath.documentsReports),
-            PathCase(typed: "//Photos//", expected: TestFolder.photos),
-            PathCase(typed: "\n/Photos\n", expected: TestFolder.photos),
+            PathCase(typed: "//Photos//", expected: SampleName.photos),
+            PathCase(typed: "\n/Photos\n", expected: SampleName.photos),
             PathCase(typed: "My Files/Trip 2026", expected: "My Files/Trip 2026"),
             PathCase(typed: "", expected: nil),
             PathCase(typed: " / ", expected: nil),
@@ -198,29 +209,29 @@ struct MainTabNavigationTests: MainTabTestSupport {
     func openedFoldersFillRecentFoldersNewestFirstWithoutRepeats() async {
         let store = makeStore()
 
-        await store.send(.browse(.navigateToDirectory(path: TestFolder.documents, title: TestFolder.documents))) {
+        await store.send(.browse(.navigateToDirectory(path: SampleName.documents, title: SampleName.documents))) {
             $0.browse.path = StackState([BrowseFeature.State(
                 serverURL: serverURL,
-                directoryPath: TestFolder.documents,
-                title: TestFolder.documents
+                directoryPath: SampleName.documents,
+                title: SampleName.documents
             )])
-            $0.recentFolders = [TestFolder.documents]
+            $0.recentFolders = [SampleName.documents]
         }
-        await store.send(.browse(.navigateToDirectory(path: "Photos/Trip", title: "Trip"))) {
+        await store.send(.browse(.navigateToDirectory(path: "Photos/Trip", title: TestFolder.trip))) {
             $0.browse.path = StackState([BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: "Photos/Trip",
-                title: "Trip"
+                title: TestFolder.trip
             )])
-            $0.recentFolders = ["Photos/Trip", TestFolder.documents]
+            $0.recentFolders = ["Photos/Trip", SampleName.documents]
         }
-        await store.send(.browse(.navigateToDirectory(path: TestFolder.documents, title: TestFolder.documents))) {
+        await store.send(.browse(.navigateToDirectory(path: SampleName.documents, title: SampleName.documents))) {
             $0.browse.path = StackState([BrowseFeature.State(
                 serverURL: serverURL,
-                directoryPath: TestFolder.documents,
-                title: TestFolder.documents
+                directoryPath: SampleName.documents,
+                title: SampleName.documents
             )])
-            $0.recentFolders = [TestFolder.documents, "Photos/Trip"]
+            $0.recentFolders = [SampleName.documents, "Photos/Trip"]
         }
         await store.send(.recentFoldersCleared) {
             $0.recentFolders = []

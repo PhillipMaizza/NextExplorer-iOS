@@ -38,13 +38,13 @@ extension FilesClientLiveTests {
                 case .setUserPassword: try await client.setUserPassword(serverURL, Self.userID, Self.password)
                 case .deleteUser: try await client.deleteUser(serverURL, Self.userID)
                 case .recentDestinations: _ = try await client.recentDestinations(serverURL)
-                case .folderSizes: _ = try await client.folderSizes(serverURL, ["Docs"])
-                case .refreshFolderSize: _ = try await client.refreshFolderSize(serverURL, "Docs")
+                case .folderSizes: _ = try await client.folderSizes(serverURL, [TestFolder.docs])
+                case .refreshFolderSize: _ = try await client.refreshFolderSize(serverURL, TestFolder.docs)
                 case .resetUserSecurity: try await client.resetUserSecurity(serverURL, Self.userID, .passkeys)
-                case .versionText: _ = try await client.versionText(serverURL, "Docs/notes.txt", "v1")
+                case .versionText: _ = try await client.versionText(serverURL, TestPath.docsNotes, "v1")
                 case .replaceWithVersion: try await client.replaceWithVersion(
                         serverURL,
-                        "Docs/notes.txt",
+                        TestPath.docsNotes,
                         "v1",
                         "Docs/other.txt"
                     )
@@ -62,6 +62,16 @@ extension FilesClientLiveTests {
                         .readonly
                     )
                 case .removeUserVolume: try await client.removeUserVolume(serverURL, Self.userID, Self.volumeID)
+                case .browseAdminDirectories, .serverFeatures, .fetchPermissions, .changePermissions,
+                     .changeOwnership, .createShareLink, .mySharedLinks, .sharedWithMeLinks, .shareableUsers,
+                     .deleteShareLink, .favorites, .updateFavorite, .reorderFavorites, .fetchBranding,
+                     .updateBranding, .uploadServerLogo:
+                    try await callSharedRoutes(client, serverURL)
+                }
+            }
+
+            private func callSharedRoutes(_ client: FilesClient, _ serverURL: URL) async throws {
+                switch self {
                 case .browseAdminDirectories: _ = try await client.browseAdminDirectories(serverURL, nil)
                 case .serverFeatures: _ = try await client.serverFeatures(serverURL)
                 case .fetchPermissions: _ = try await client.fetchPermissions(serverURL, TestFolder.docs)
@@ -76,11 +86,15 @@ extension FilesClientLiveTests {
                 case .shareableUsers: _ = try await client.shareableUsers(serverURL)
                 case .deleteShareLink: try await client.deleteShareLink(serverURL, "s1")
                 case .favorites: _ = try await client.favorites(serverURL)
-                case .updateFavorite: _ = try await client.updateFavorite(serverURL, "f1", nil, "star", nil)
+                case .updateFavorite: _ = try await client.updateFavorite(serverURL, "f1", nil, TestValue.starIcon, nil)
                 case .reorderFavorites: _ = try await client.reorderFavorites(serverURL, [])
                 case .fetchBranding: _ = try await client.fetchBranding(serverURL)
                 case .updateBranding: _ = try await client.updateBranding(serverURL, "App", "/logo.svg")
                 case .uploadServerLogo: _ = try await client.uploadServerLogo(serverURL, Data())
+                case .listUsers, .createUser, .updateUser, .setUserPassword, .deleteUser, .recentDestinations,
+                     .resetUserSecurity, .versionText, .replaceWithVersion, .folderSizes, .refreshFolderSize,
+                     .userVolumes, .addUserVolume, .updateUserVolume, .removeUserVolume:
+                    break
                 }
             }
         }

@@ -6,9 +6,23 @@ extension FilesService {
     private enum TusConstants {
         static let maxRetries = 3
         static let maxRestarts = 1
-        static let copyBlockBytes = 1_048_576
+        static let copyBlockBytes = ByteSize.mebibyte
         static let tusFilePrefix = "\(SessionScratchLocation.uploadEnvelopePrefix)tus-"
         static let maxPlainMessageBytes = 300
+    }
+
+    struct TusJob {
+        let serverURL: URL
+        let fileURL: URL
+        let fileName: String
+        let destination: String
+        let chunkSizeBytes: Int
+    }
+
+    private struct TusPiece {
+        let offset: Int
+        let length: Int
+        let totalSize: Int
     }
 
     private enum TusFailure: Error {
@@ -19,21 +33,11 @@ extension FilesService {
         case pieceTooLarge(FilesClientError)
     }
 
-    func uploadChunked(
-        serverURL: URL,
-        fileURL: URL,
-        fileName: String,
-        destination: String,
-        chunkSizeBytes: Int,
-        onProgress: @Sendable @escaping (Double) -> Void
-    ) async throws {
+    func uploadChunked(_ job: TusJob, onProgress: @Sendable @escaping (Double) -> Void) async throws {
         var restarts = 0
         while true {
             do {
-                try await runTusUpload(
-                    serverURL: serverURL, fileURL: fileURL, fileName: fileName,
-                    destination: destination, chunkSizeBytes: chunkSizeBytes, onProgress: onProgress
-                )
+                try await runTusUpload(job, onProgress: onProgress)
                 return
             } catch TusFailure.gone {
                 restarts += 1
@@ -44,52 +48,26 @@ extension FilesService {
         }
     }
 
-    private func runTusUpload(
-        serverURL: URL,
-        fileURL: URL,
-        fileName: String,
-        destination: String,
-        chunkSizeBytes: Int,
-        onProgress: @Sendable @escaping (Double) -> Void
-    ) async throws {
-        let size = try Self.fileSize(of: fileURL)
+    private func runTusUpload(_ job: TusJob, onProgress: @Sendable @escaping (Double) -> Void) async throws {
+        let size = try Self.fileSize(of: job.fileURL)
         let resume = try TusResumeMemory(
-            serverURL: serverURL, scope: activeScope(), destination: destination, fileName: fileName,
-            fingerprint: TusResumeMemory.fingerprint(of: fileURL, size: size)
+            serverURL: job.serverURL, scope: activeScope(), destination: job.destination, fileName: job.fileName,
+            fingerprint: TusResumeMemory.fingerprint(of: job.fileURL, size: size)
         )
         var offset = 0
         let uploadURL: URL
-        if let saved = resume.uploadURL, let savedOffset = try? await tusOffset(uploadURL: saved), savedOffset <= size {
+        if let saved = resume.uploadURL, let savedOffset = try await resumableOffset(of: saved, within: size) {
             uploadURL = saved
             offset = savedOffset
         } else {
+            try Task.checkCancellation()
             uploadURL = try await createTusUpload(
-                serverURL: serverURL, size: size, fileName: fileName, destination: destination
+                serverURL: job.serverURL, size: size, fileName: job.fileName, destination: job.destination
             )
             resume.uploadURL = uploadURL
         }
         do {
-            var failures = 0
-            var pieceBytes = chunkSizeBytes
-            while offset < size {
-                let length = min(pieceBytes, size - offset)
-                do {
-                    offset = try await sendTusChunk(
-                        uploadURL: uploadURL, fileURL: fileURL, offset: offset, length: length,
-                        totalSize: size, onProgress: onProgress
-                    )
-                    failures = 0
-                } catch let TusFailure.retryable(error) {
-                    failures += 1
-                    guard failures <= TusConstants.maxRetries else { throw error }
-                    offset = try await tusOffset(uploadURL: uploadURL)
-                } catch let TusFailure.pieceTooLarge(error) {
-                    guard let smaller = UploadMode.fallbackLadderMiB
-                        .first(where: { $0 * UploadSettings.bytesPerMiB < length })
-                    else { throw error }
-                    pieceBytes = smaller * UploadSettings.bytesPerMiB
-                }
-            }
+            try await sendTusPieces(job, uploadURL: uploadURL, from: offset, size: size, onProgress: onProgress)
             resume.uploadURL = nil
             onProgress(1)
         } catch {
@@ -102,6 +80,41 @@ extension FilesService {
                 Task.detached { _ = try? await service.performSend(request) }
             }
             throw error
+        }
+    }
+
+    private func resumableOffset(of uploadURL: URL, within size: Int) async throws -> Int? {
+        do {
+            let offset = try await tusOffset(uploadURL: uploadURL)
+            return offset <= size ? offset : nil
+        } catch TusFailure.gone {
+            return nil
+        }
+    }
+
+    private func sendTusPieces(
+        _ job: TusJob, uploadURL: URL, from start: Int, size: Int, onProgress: @Sendable @escaping (Double) -> Void
+    ) async throws {
+        var offset = start
+        var failures = 0
+        var pieceBytes = job.chunkSizeBytes
+        while offset < size {
+            let piece = TusPiece(offset: offset, length: min(pieceBytes, size - offset), totalSize: size)
+            do {
+                offset = try await sendTusChunk(
+                    uploadURL: uploadURL, fileURL: job.fileURL, piece: piece, onProgress: onProgress
+                )
+                failures = 0
+            } catch let TusFailure.retryable(error) {
+                failures += 1
+                guard failures <= TusConstants.maxRetries else { throw error }
+                offset = try await tusOffset(uploadURL: uploadURL)
+            } catch let TusFailure.pieceTooLarge(error) {
+                guard let smaller = UploadMode.fallbackLadderMiB
+                    .first(where: { $0 * UploadSettings.bytesPerMiB < piece.length })
+                else { throw error }
+                pieceBytes = smaller * UploadSettings.bytesPerMiB
+            }
         }
     }
 
@@ -123,20 +136,18 @@ extension FilesService {
         return url
     }
 
-    /// Uploads `length` bytes starting at `offset` and returns the offset the server now holds.
+    /// Uploads `piece.length` bytes starting at `piece.offset` and returns the offset the server now holds.
     private func sendTusChunk(
         uploadURL: URL,
         fileURL: URL,
-        offset: Int,
-        length: Int,
-        totalSize: Int,
+        piece: TusPiece,
         onProgress: @Sendable @escaping (Double) -> Void
     ) async throws -> Int {
         let chunkURL = FileManager.default.temporaryDirectory
             .appendingPathComponent("\(TusConstants.tusFilePrefix)\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: chunkURL) }
         do {
-            try Self.copyBytes(from: fileURL, offset: offset, length: length, to: chunkURL)
+            try Self.copyBytes(from: fileURL, offset: piece.offset, length: piece.length, to: chunkURL)
         } catch {
             throw FilesClientError.decoding(error.localizedDescription)
         }
@@ -145,10 +156,10 @@ extension FilesService {
         let response: HTTPURLResponse
         do {
             (data, response) = try await networkClient.upload(
-                TusUpload.patchRequest(uploadURL: uploadURL, offset: offset),
+                TusUpload.patchRequest(uploadURL: uploadURL, offset: piece.offset),
                 chunkURL
             ) { fraction in
-                onProgress((Double(offset) + fraction * Double(length)) / Double(totalSize))
+                onProgress((Double(piece.offset) + fraction * Double(piece.length)) / Double(piece.totalSize))
             }
         } catch {
             let mapped = Self.mapTransportError(error)
@@ -160,7 +171,10 @@ extension FilesService {
             }
             throw mapped
         }
+        return try Self.tusNextOffset(after: piece.offset, data: data, response: response)
+    }
 
+    private static func tusNextOffset(after offset: Int, data: Data, response: HTTPURLResponse) throws -> Int {
         switch response.statusCode {
         case HTTPStatus.noContent, HTTPStatus.ok:
             guard let next = TusUpload.offset(of: response), next > offset else {
@@ -170,11 +184,11 @@ extension FilesService {
         case HTTPStatus.notFound, HTTPStatus.gone:
             throw TusFailure.gone
         case HTTPStatus.payloadTooLarge:
-            throw TusFailure.pieceTooLarge(Self.tusFailure(data, response))
+            throw TusFailure.pieceTooLarge(tusFailure(data, response))
         case HTTPStatus.conflict:
-            throw TusFailure.retryable(Self.tusFailure(data, response))
+            throw TusFailure.retryable(tusFailure(data, response))
         default:
-            let failure = Self.tusFailure(data, response)
+            let failure = tusFailure(data, response)
             // A finalize refusal says a retry cannot help; any other 5xx may be a proxy hiccup.
             let isFinalizeRefusal = TusUpload.finalizeError(of: response) != nil
             if HTTPStatus.serverError ~= response.statusCode,
@@ -222,7 +236,7 @@ extension FilesService {
 
     private static func plainMessage(_ data: Data) -> String? {
         guard data.count <= TusConstants.maxPlainMessageBytes,
-              let text = String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines),
+              let text = String(data: data, encoding: .utf8)?.trimmed,
               !text.isEmpty, !text.hasPrefix("{"), !text.hasPrefix("<")
         else { return nil }
         return text

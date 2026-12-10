@@ -2,17 +2,13 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
+    import Localization
     import SwiftUI
 
     private enum Metrics {
         static let notificationWidth: CGFloat = 360
         static let notificationHeight: CGFloat = 150
         static let notificationInset: CGFloat = .space48
-    }
-
-    enum TransferQueue: String {
-        case uploads
-        case downloads
     }
 
     struct MacTransferButtonAnchorKey: PreferenceKey {
@@ -43,40 +39,41 @@
         @FocusedValue(\.uploadToVisibleFolder) private var uploadHere
         @Environment(\.locale) private var locale
 
-        private var activity: MacDownloadActivity {
-            MacDownloadActivity(store: store, locale: locale)
+        private var activity: DownloadActivity {
+            DownloadActivity(store: store, locale: locale)
         }
 
         private var isShown: Bool {
-            store.uploads.isSheetPresented || store.downloadQueue.isSheetPresented
-        }
-
-        private var scrimOpacity: Double {
-            colorScheme == .dark ? MacPeekMetrics.scrimDarkOpacity : MacPeekMetrics.scrimLightOpacity
+            store.transferSheet != nil
         }
 
         var body: some View {
             GeometryReader { proxy in
                 ZStack {
                     if isShown {
-                        Color.black.opacity(scrimOpacity)
+                        Color.black.opacity(MacPeekMetrics.scrimOpacity(for: colorScheme))
                             .ignoresSafeArea()
                             .onTapGesture(perform: dismiss)
                             .accessibilityHidden(true)
                             .transition(.opacity)
                     }
-                    if store.uploads.isSheetPresented {
+                    switch store.transferSheet {
+                    case .uploads:
                         UploadsView(
                             store: store.scope(state: \.uploads, action: \.uploads),
+                            close: dismiss,
                             onUploadMore: uploadHere.map { upload in { upload() } }
                         )
                         .transition(transition(.uploads, isActive: store.uploads.isActive, in: proxy))
-                    } else if store.downloadQueue.isSheetPresented {
+                    case .downloads:
                         DownloadQueueView(
                             store: store.scope(state: \.downloadQueue, action: \.downloadQueue),
+                            close: dismiss,
                             activity: activity
                         )
                         .transition(transition(.downloads, isActive: activity.isActive, in: proxy))
+                    case nil:
+                        EmptyView()
                     }
                 }
                 .frame(width: proxy.size.width, height: proxy.size.height)
@@ -86,11 +83,7 @@
         }
 
         private func dismiss() {
-            if store.uploads.isSheetPresented {
-                store.send(.uploads(.sheetPresented(false)))
-            } else {
-                store.send(.downloadQueue(.sheetPresented(false)))
-            }
+            store.send(.transferSheetPresented(nil))
         }
 
         private func transition(_ queue: TransferQueue, isActive: Bool, in proxy: GeometryProxy) -> AnyTransition {
@@ -130,11 +123,11 @@
 
     #Preview("Uploads panel") {
         var state = MainTabFeature.State(
-            serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.cloudURL,
             user: User.preview
         )
-        state.uploads.isSheetPresented = true
-        return Color.macChrome
+        state.transferSheet = .uploads
+        return Color.regularChrome
             .overlay {
                 MacTransferPanelLayer(
                     store: Store(initialState: state) { MainTabFeature() },

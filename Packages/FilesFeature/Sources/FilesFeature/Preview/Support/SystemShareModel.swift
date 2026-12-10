@@ -3,6 +3,12 @@ import FilesClient
 import FolderPickerFeature
 import Foundation
 
+enum SystemSharePhase: CaseIterable {
+    case idle
+    case preparing
+    case failed
+}
+
 /// Gets a file ready for the system share sheet: a local file at once, a server file after
 /// downloading it to the cache. Lives outside the control that starts it, so a menu item (torn
 /// down as soon as it is tapped) can start a share as well as a button.
@@ -11,8 +17,19 @@ import Foundation
 final class SystemShareModel {
     /// The file to hand to the share sheet; set once it is on disk.
     var shareURL: IdentifiedURL?
-    private(set) var isPreparing = false
-    private(set) var hasFailed = false
+    private(set) var phase: SystemSharePhase
+
+    init(phase: SystemSharePhase = .idle) {
+        self.phase = phase
+    }
+
+    var isPreparing: Bool {
+        phase == .preparing
+    }
+
+    var hasFailed: Bool {
+        phase == .failed
+    }
 
     @ObservationIgnored
     @Dependency(\.filesClient) private var filesClient
@@ -29,8 +46,7 @@ final class SystemShareModel {
             }
         case let .remote(item, serverURL):
             guard !isPreparing else { return }
-            isPreparing = true
-            hasFailed = false
+            phase = .preparing
             let filesClient = filesClient
             download = Task {
                 // Through `apiResult`, so a 401 signs the user out like every other request; a
@@ -38,14 +54,14 @@ final class SystemShareModel {
                 let fetch: @Sendable () async throws -> URL = { try await filesClient.downloadRawFile(serverURL, item) }
                 let result = try? await apiResult(fetch)
                 guard !Task.isCancelled else { return }
-                isPreparing = false
+                phase = .idle
                 download = nil
                 guard let result else { return }
                 switch result {
                 case let .success(url):
                     shareURL = IdentifiedURL(url: url)
                 case .failure:
-                    hasFailed = true
+                    phase = .failed
                 }
             }
         }
@@ -56,10 +72,14 @@ final class SystemShareModel {
     func cancel() {
         download?.cancel()
         download = nil
-        isPreparing = false
+        if phase == .preparing {
+            phase = .idle
+        }
     }
 
     func clearFailure() {
-        hasFailed = false
+        if phase == .failed {
+            phase = .idle
+        }
     }
 }

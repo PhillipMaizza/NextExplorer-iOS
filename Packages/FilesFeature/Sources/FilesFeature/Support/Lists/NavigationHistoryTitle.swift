@@ -1,3 +1,4 @@
+import DesignSystem
 import SwiftUI
 
 extension View {
@@ -7,17 +8,31 @@ extension View {
     /// button stays a bare chevron. The Mac window keeps no title of its own.
     func navigationHistoryTitle(_ title: String) -> some View {
         #if os(iOS)
-            navigationTitle(title)
-                .toolbarRole(.editor)
-                .toolbar {
-                    ToolbarItem(placement: .principal) {
-                        Color.clear
-                            .frame(width: 0, height: 0)
-                            .accessibilityHidden(true)
-                    }
-                }
+            modifier(NavigationHistoryTitle(title: title))
         #else
             navigationTitle("")
         #endif
     }
 }
+
+#if os(iOS)
+    private struct NavigationHistoryTitle: ViewModifier {
+        let title: String
+        @Environment(\.isRegularLayout) private var isRegularLayout
+
+        func body(content: Content) -> some View {
+            content
+                .navigationTitle(isRegularLayout ? "" : title)
+                .toolbarRole(.editor)
+                .toolbar {
+                    if !isRegularLayout {
+                        ToolbarItem(placement: .principal) {
+                            Color.clear
+                                .frame(width: 0, height: 0)
+                                .accessibilityHidden(true)
+                        }
+                    }
+                }
+        }
+    }
+#endif

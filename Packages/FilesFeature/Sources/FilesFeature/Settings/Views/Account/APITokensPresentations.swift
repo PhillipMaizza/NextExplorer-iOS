@@ -39,18 +39,20 @@ struct APITokensPresentations: ViewModifier {
                 Button(L10n.Common.cancel, role: .cancel) { store.send(.renameCancelled) }
             }
             .dsAlert(isPresented: Binding(get: { store.tokenPendingRevoke != nil }, set: { _ in })) {
-                DSAlertSheet(
-                    icon: .delete,
-                    title: L10n.ApiTokens.revokeTitle,
-                    message: L10n.ApiTokens.revokeMessage(store.tokenPendingRevoke?.name ?? ""),
-                    confirmTitle: L10n.ApiTokens.revokeConfirm,
-                    dismissTitle: L10n.Common.cancel,
-                    role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onConfirm: { store.send(.revokeConfirmed) },
-                    onDismiss: { store.send(.revokeCancelled) }
-                )
+                revokeSheet
             }
+    }
+
+    private var revokeSheet: DSAlertSheet {
+        DSAlertSheet(
+            icon: .delete,
+            title: L10n.ApiTokens.revokeTitle,
+            message: L10n.ApiTokens.revokeMessage(store.tokenPendingRevoke?.name ?? ""),
+            confirmTitle: L10n.ApiTokens.revokeConfirm,
+            role: .destructive,
+            onConfirm: { store.send(.revokeConfirmed) },
+            onDismiss: { store.send(.revokeCancelled) }
+        )
     }
 }
 

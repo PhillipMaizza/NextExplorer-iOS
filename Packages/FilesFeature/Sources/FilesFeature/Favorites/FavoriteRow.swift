@@ -68,8 +68,6 @@ struct FavoriteListRow: View {
     }
 }
 
-/// One favorite as a grid tile: the same behavior as `FavoriteListRow` on the shared
-/// `SelectableGridCell` shell.
 struct FavoriteGridCell: View {
     let store: StoreOf<FavoritesFeature>
     let favorite: Favorite
@@ -118,7 +116,7 @@ private extension Favorite {
         Favorite(
             id: "preview-projects",
             path: "/Documents/Projects",
-            label: "Projects",
+            label: SampleName.projects,
             icon: "folder",
             color: nil,
             position: 0,
@@ -131,7 +129,7 @@ private extension Favorite {
 #Preview("List row") {
     let store = Store(
         initialState: FavoritesFeature.State(
-            serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+            serverURL: SampleServer.url
         )
     ) { FavoritesFeature() }
     return DSGroupedList {
@@ -144,7 +142,7 @@ private extension Favorite {
 #Preview("Grid cell") {
     let store = Store(
         initialState: FavoritesFeature.State(
-            serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+            serverURL: SampleServer.url
         )
     ) { FavoritesFeature() }
     return FavoriteGridCell(store: store, favorite: .preview)

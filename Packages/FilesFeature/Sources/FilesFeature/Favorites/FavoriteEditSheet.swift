@@ -22,15 +22,16 @@ private enum Metrics {
 struct FavoriteEditSheet: View {
     @Bindable var store: StoreOf<FavoriteEditFeature>
     let onClose: () -> Void
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     private let iconColumns = [GridItem(.adaptive(minimum: Metrics.iconColumnMin), spacing: .space8)]
 
     var body: some View {
-        #if os(macOS)
-            MacFavoriteEditForm(store: store, onClose: onClose)
-        #else
+        if isRegularLayout {
+            FavoriteEditDialog(store: store, onClose: onClose)
+        } else {
             phoneBody
-        #endif
+        }
     }
 
     private var phoneBody: some View {
@@ -45,7 +46,7 @@ struct FavoriteEditSheet: View {
                 .environment(\.symbolVariants, store.iconVariant)
 
                 if let error = store.errorMessage {
-                    DSErrorCard(error)
+                    DSNote(error, kind: .error)
                 }
 
                 DSFieldSection(L10n.Favorites.editNameLabel, error: store.nameErrorText) {
@@ -190,9 +191,9 @@ func favoriteEditPreview(
     _ mutate: @Sendable (inout FavoriteEditFeature.State) -> Void = { _ in }
 ) -> some View {
     var state = FavoriteEditFeature.State(
-        serverURL: URL(string: "https://cloud.example.com")!,
+        serverURL: SampleServer.cloudURL,
         favorite: Favorite(
-            id: "f1", path: "Documents/Projects", label: "Projects",
+            id: "f1", path: "Documents/Projects", label: SampleName.projects,
             icon: icon, color: color, position: 0, createdAt: Date(), updatedAt: Date()
         )
     )

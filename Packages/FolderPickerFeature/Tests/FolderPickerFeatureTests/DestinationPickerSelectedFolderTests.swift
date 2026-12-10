@@ -10,15 +10,15 @@ import TestUtils
 @MainActor
 struct DestinationPickerSelectedFolderTests: DestinationPickerTestHelpers {
     private var documents: FileItem {
-        folder(TestFolder.documents)
+        folder(SampleName.documents)
     }
 
     private var notes: FileItem {
-        file(TestFile.notes)
+        file(SampleName.notesText)
     }
 
     private var inboxResult: SearchResultItem {
-        SearchResultItem(name: TestFolder.inbox, path: TestFolder.documents, kind: SearchResultItem.directoryKind)
+        SearchResultItem(name: TestFolder.inbox, path: SampleName.documents, kind: SearchResultItem.directoryKind)
     }
 
     private func loadedState(items: [FileItem], isCopy: Bool = false) -> DestinationPickerFeature.State {

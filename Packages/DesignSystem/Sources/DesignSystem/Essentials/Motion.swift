@@ -8,12 +8,8 @@ import SwiftUI
 /// Shared animation tokens for list screens, so Browse / Favorites / Downloads / Shared
 /// cross fade and reorder identically instead of each carrying its own copy of the numbers.
 public enum DSMotion {
-    /// Skeleton → content (and any list state) cross fade.
-    public static let contentRevealDuration: Double = 0.3
-
-    /// The cross fade animation itself.
     public static var contentReveal: Animation {
-        .easeInOut(duration: contentRevealDuration)
+        .easeInOut(duration: 0.3)
     }
 
     /// Row insert / remove / reorder inside a settled list.
@@ -21,7 +17,6 @@ public enum DSMotion {
         .spring(response: 0.35, dampingFraction: 0.8)
     }
 
-    /// How long `quickFade` takes.
     public static let quickFadeDuration: Double = 0.15
 
     /// Small state on a control: a field's focus, a validation line, a value swapping in a field or a
@@ -30,7 +25,6 @@ public enum DSMotion {
         .easeInOut(duration: quickFadeDuration)
     }
 
-    /// How long `stateFade` takes.
     public static let stateFadeDuration: Double = 0.2
 
     /// A state change on screen that is not a list diff: a banner, a status bar, an overlay, an option
@@ -39,20 +33,14 @@ public enum DSMotion {
         .easeInOut(duration: stateFadeDuration)
     }
 
-    /// How long `appear` takes.
-    public static let appearDuration: Double = 0.35
-
     /// Something arriving or filling on its own: an empty state, a usage bar.
     public static var appear: Animation {
-        .easeOut(duration: appearDuration)
+        .easeOut(duration: 0.35)
     }
-
-    /// How long `fadeOut` takes.
-    public static let fadeOutDuration: Double = 0.4
 
     /// A highlight letting go: a tapped row's flash, the accent flood after sign in.
     public static var fadeOut: Animation {
-        .easeOut(duration: fadeOutDuration)
+        .easeOut(duration: 0.4)
     }
 
     /// A badge, a checkmark or a chip popping in on a change of its own.
@@ -60,12 +48,10 @@ public enum DSMotion {
         .spring(response: 0.3, dampingFraction: 0.75)
     }
 
-    /// A control changing shape: the segmented control's pill sliding, a button collapsing into a spinner.
-    public static var controlMorph: Animation {
-        .spring(response: 0.35, dampingFraction: 0.8)
+    public static var paneResize: Animation {
+        .smooth(duration: 0.35)
     }
 
-    /// How long `toast` takes.
     public static let toastDuration: Double = 0.3
 
     /// A toast sliding in or out.
@@ -78,7 +64,6 @@ public enum DSMotion {
         .spring(response: 0.35, dampingFraction: 0.9)
     }
 
-    /// A card sheet or alert leaving.
     public static var sheetDismiss: Animation {
         .easeIn(duration: stateFadeDuration)
     }
@@ -109,7 +94,6 @@ public enum DSMotion {
         .easeInOut(duration: duration)
     }
 
-    /// The launch flourish leaving.
     public static func splashExit(duration: Double) -> Animation {
         .easeIn(duration: duration)
     }
@@ -152,13 +136,10 @@ public enum DSMotion {
         isReduceMotionEnabled ? contentReveal : .spring(response: 0.25, dampingFraction: 0.85)
     }
 
-    /// How long the gallery's fades take.
-    public static let galleryFadeDuration: Double = 0.22
-
     /// Every fade in the gallery (its bars on a tap, a photo replacing its placeholder and settling,
     /// the PDF page pill): one curve, so the pages and the chrome move alike.
     public static var galleryFade: Animation {
-        .easeInOut(duration: galleryFadeDuration)
+        .easeInOut(duration: 0.22)
     }
 
     @MainActor

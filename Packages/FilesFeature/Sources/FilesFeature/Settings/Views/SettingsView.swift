@@ -30,6 +30,7 @@ struct SettingsView: View {
     }
 
     @Environment(\.isSplitViewDetail) private var isSplitViewDetail
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     /// Top padding for the pinned title, so it lines up with the other tabs. Those carry a
     /// toolbar button that reserves nav bar height; Settings has none, so it pads to match.
@@ -96,10 +97,21 @@ struct SettingsView: View {
         #endif
     }
 
+    @ViewBuilder
     private var root: some View {
         #if os(macOS)
             windowChrome(MacSettingsRoot(store: store))
         #else
+            if isRegularLayout {
+                windowChrome(RegularSettingsRoot(store: store))
+            } else {
+                compactRoot
+            }
+        #endif
+    }
+
+    #if os(iOS)
+        private var compactRoot: some View {
             NavigationStack(path: $store.pages.sending(\.pagesChanged)) {
                 windowChrome(
                     userManagementDestination(
@@ -123,16 +135,16 @@ struct SettingsView: View {
                     )
                 )
             }
-        #endif
-    }
+        }
+    #endif
 
-    /// The grouped list every Settings page shares, with its title.
     private func settingsList(@ViewBuilder _ sections: () -> some View) -> some View {
         DSGroupedList {
             sections()
         }
         .groupedListRowVerticalPadding(Metrics.macRowVerticalPadding)
         .scrollContentBackground(.hidden)
+        .settingsSectionSpacing()
         .contentMargins(.bottom, Metrics.listBottomPadding, for: .scrollContent)
         .backgroundGradient()
         .dismissKeyboardOnTap()
@@ -234,6 +246,42 @@ struct SettingsView: View {
         }
     }
 
+    private var removeAllDownloadsSheet: DSAlertSheet {
+        DSAlertSheet(
+            icon: .delete,
+            title: L10n.Settings.removeAllDownloadsTitle,
+            message: L10n.Settings.removeAllDownloadsMessage,
+            confirmTitle: L10n.Settings.removeAllDownloadsConfirm,
+            role: .destructive,
+            onConfirm: { store.send(.removeAllDownloadsConfirmed) },
+            onDismiss: { store.send(.removeAllDownloadsCancelled) }
+        )
+    }
+
+    private var clearCacheSheet: DSAlertSheet {
+        DSAlertSheet(
+            icon: .delete,
+            title: L10n.Settings.clearCacheTitle,
+            message: L10n.Settings.clearCacheMessage,
+            confirmTitle: L10n.Settings.clearCacheConfirm,
+            role: .destructive,
+            onConfirm: { store.send(.clearCacheConfirmed) },
+            onDismiss: { store.send(.clearCacheCancelled) }
+        )
+    }
+
+    private var removeOfflineSheet: DSAlertSheet {
+        DSAlertSheet(
+            icon: .delete,
+            title: L10n.Offline.removeConfirmTitle,
+            message: L10n.Offline.removeConfirmMessage,
+            confirmTitle: L10n.Offline.removeConfirm,
+            role: .destructive,
+            onConfirm: { store.send(.removeOfflineConfirmed) },
+            onDismiss: { store.send(.removeOfflineCancelled) }
+        )
+    }
+
     /// Confirmations, sheets and the load task, attached once around the whole Settings UI.
     private func windowChrome(_ content: some View) -> some View {
         content
@@ -244,32 +292,12 @@ struct SettingsView: View {
                 ClientCertificateSheet(store: certificateStore)
             }
             .dsAlert(isPresented: isConfirmingRemoveAllDownloads) {
-                DSAlertSheet(
-                    icon: .delete,
-                    title: L10n.Settings.removeAllDownloadsTitle,
-                    message: L10n.Settings.removeAllDownloadsMessage,
-                    confirmTitle: L10n.Settings.removeAllDownloadsConfirm,
-                    dismissTitle: L10n.Common.cancel,
-                    role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onConfirm: { store.send(.removeAllDownloadsConfirmed) },
-                    onDismiss: { store.send(.removeAllDownloadsCancelled) }
-                )
+                removeAllDownloadsSheet
             }
             .dsAlert(isPresented: isConfirmingClearCache) {
-                DSAlertSheet(
-                    icon: .delete,
-                    title: L10n.Settings.clearCacheTitle,
-                    message: L10n.Settings.clearCacheMessage,
-                    confirmTitle: L10n.Settings.clearCacheConfirm,
-                    dismissTitle: L10n.Common.cancel,
-                    role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onConfirm: { store.send(.clearCacheConfirmed) },
-                    onDismiss: { store.send(.clearCacheCancelled) }
-                )
+                clearCacheSheet
             }
-            .modifier(TipJarPresentation(store: store))
+            .modifier(TipJarPresentation(store: store, host: .settings))
             .modifier(SettingsSavedToast(store: store))
             // Here rather than on its section: a sheet attached inside a `List` section may not present.
             .sheet(item: $store.scope(
@@ -282,24 +310,14 @@ struct SettingsView: View {
                 DestinationPickerView(store: pickerStore)
             }
             .sheet(item: $store.scope(state: \.offlineSelection, action: \.offlineSelection)) { selectionStore in
-                #if os(macOS)
-                    MacOfflineSelectionSheet(store: selectionStore)
-                #else
+                if isRegularLayout {
+                    RegularOfflineSelectionSheet(store: selectionStore)
+                } else {
                     OfflineSelectionView(store: selectionStore)
-                #endif
+                }
             }
             .dsAlert(isPresented: isConfirmingRemoveOffline) {
-                DSAlertSheet(
-                    icon: .delete,
-                    title: L10n.Offline.removeConfirmTitle,
-                    message: L10n.Offline.removeConfirmMessage,
-                    confirmTitle: L10n.Offline.removeConfirm,
-                    dismissTitle: L10n.Common.cancel,
-                    role: .destructive,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onConfirm: { store.send(.removeOfflineConfirmed) },
-                    onDismiss: { store.send(.removeOfflineCancelled) }
-                )
+                removeOfflineSheet
             }
             .task {
                 store.send(.onAppear)
@@ -321,79 +339,5 @@ struct SettingsView: View {
                 }
             }
         )
-    }
-}
-
-@MainActor
-private func settingsPreview(
-    configureClient: @Sendable (inout FilesClient) -> Void = { _ in }
-) -> some View {
-    let state = SettingsFeature.State.preview
-    var client = FilesClient.previewValue
-    configureClient(&client)
-    return SettingsView(
-        store: Store(initialState: state) {
-            SettingsFeature()
-        } withDependencies: {
-            $0.filesClient = client
-        }
-    )
-}
-
-// The default `.previewValue` reports `volumeUsage` enabled with two volumes, so the
-// server storage section fills in from `onAppear` like the real thing.
-#Preview {
-    settingsPreview()
-}
-
-#Preview("Accounts: multiple") {
-    @Shared(.inMemory(AccountSummary.sharedKey)) var accounts: [AccountSummary] = []
-    $accounts.withLock {
-        $0 = [
-            AccountSummary(
-                id: "a",
-                username: User.preview.username,
-                serverURL: URL(string: "https://home.example.com") ?? URL(fileURLWithPath: "/"),
-                isActive: true
-            ),
-            AccountSummary(
-                id: "b",
-                username: "work",
-                serverURL: URL(string: "https://files.acme.example.net") ?? URL(fileURLWithPath: "/"),
-                isActive: false
-            ),
-        ]
-    }
-    return settingsPreview()
-}
-
-#Preview("Server storage: off") {
-    settingsPreview {
-        $0.serverFeatures = { _ in ServerFeatures(isVolumeUsageEnabled: false) }
-    }
-}
-
-#Preview("Server storage: loading") {
-    settingsPreview {
-        $0.fetchUsage = { _, _ in
-            try? await Task.sleep(for: .seconds(30))
-            return StorageUsage()
-        }
-    }
-}
-
-#Preview("Server storage: filling up") {
-    settingsPreview {
-        $0.fetchUsage = { _, path in
-            StorageUsage(path: path, size: 78_000_000_000, free: 22_000_000_000, total: 100_000_000_000)
-        }
-    }
-}
-
-#Preview("Server storage: nearly full") {
-    settingsPreview {
-        $0.fetchUsage = { _, path in
-            StorageUsage(path: path, size: 96_000_000_000, free: 4_000_000_000, total: 100_000_000_000)
-        }
     }
 }

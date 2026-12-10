@@ -19,14 +19,16 @@
                     .type(.body1(.regular), style: .secondary)
                 HStack(spacing: .space8) {
                     if let previousFolder {
-                        MacGuideButton(title: L10n.EmptyGuide.goBack, icon: IconKit.macToolbarBack) { previousFolder() }
-                            .buttonStyle(.macDS(.primary))
+                        MacGuideButton(title: L10n.EmptyGuide.goBack, icon: IconKit.regularToolbarBack) {
+                            previousFolder()
+                        }
+                        .buttonStyle(.regularDS(.primary))
                     }
                     if let enclosingFolder {
-                        MacGuideButton(title: L10n.Menu.enclosingFolder, icon: IconKit.macToolbarUp) {
+                        MacGuideButton(title: L10n.Menu.enclosingFolder, icon: IconKit.regularToolbarUp) {
                             enclosingFolder()
                         }
-                        .buttonStyle(.macDS(.secondary))
+                        .buttonStyle(.regularDS(.outline))
                     }
                 }
                 .padding(.top, .space8)
@@ -47,12 +49,14 @@
                     .type(.body1(.regular), style: .secondary)
                 HStack(spacing: .space8) {
                     if let retry {
-                        MacGuideButton(title: L10n.Common.retry, icon: IconKit.macToolbarRefresh) { retry() }
-                            .buttonStyle(.macDS(.primary))
+                        MacGuideButton(title: L10n.Common.retry, icon: IconKit.toolbarRefresh) { retry() }
+                            .buttonStyle(.regularDS(.primary))
                     }
                     if let previousFolder {
-                        MacGuideButton(title: L10n.EmptyGuide.goBack, icon: IconKit.macToolbarBack) { previousFolder() }
-                            .buttonStyle(.macDS(.secondary))
+                        MacGuideButton(title: L10n.EmptyGuide.goBack, icon: IconKit.regularToolbarBack) {
+                            previousFolder()
+                        }
+                        .buttonStyle(.regularDS(.outline))
                     }
                 }
                 .padding(.top, .space8)
@@ -83,15 +87,15 @@
 
     #Preview("Folder missing") {
         MacFolderMissingGuide()
-            .environment(\.showMacPreviousFolder, MacSectionOpener {})
-            .environment(\.showMacEnclosingFolder, MacSectionOpener {})
+            .environment(\.showMacPreviousFolder, SectionOpener {})
+            .environment(\.showMacEnclosingFolder, SectionOpener {})
             .frame(width: 900, height: 600)
     }
 
     #Preview("Server problem, dark") {
         MacServerProblemGuide(statusCode: 500)
-            .environment(\.retryMacFolder, MacSectionOpener {})
-            .environment(\.showMacPreviousFolder, MacSectionOpener {})
+            .environment(\.retryMacFolder, SectionOpener {})
+            .environment(\.showMacPreviousFolder, SectionOpener {})
             .frame(width: 900, height: 600)
             .preferredColorScheme(.dark)
     }

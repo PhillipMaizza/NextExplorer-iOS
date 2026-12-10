@@ -41,7 +41,7 @@ public struct AuthenticatedFeature {
             /// `AppFeature` remounts the authenticated UI or drops to login.
             case activeAccountChanged(SessionCredentials?)
             /// The user asked to add another server; `AppFeature` presents the login sheet.
-            case addAccountRequested
+            case addAccountRequested(on: URL?)
         }
     }
 
@@ -86,12 +86,11 @@ public struct AuthenticatedFeature {
                 // remaining account, if any. This account's cached data is removed here; the full
                 // teardown (every store, preferences) is done by `AppFeature` once the delegate
                 // below reports no account is left.
-                state.mainTab.settings.isSigningOut = true
-                state.mainTab.settings.hasAccountChangeFailed = false
+                state.mainTab.settings.accountChange = .signingOut
                 return remove(state.accountID)
 
             case let .mainTab(.delegate(.switchAccount(accountID))):
-                state.mainTab.settings.hasAccountChangeFailed = false
+                state.mainTab.settings.clearAccountChangeFailure()
                 let authClient = authClient
                 return .run { send in
                     // An unknown account switches nothing: it does not mean the last account is
@@ -108,26 +107,25 @@ public struct AuthenticatedFeature {
                 }
 
             case let .mainTab(.delegate(.removeAccount(accountID))):
-                state.mainTab.settings.hasAccountChangeFailed = false
+                state.mainTab.settings.clearAccountChangeFailure()
                 return remove(accountID)
 
             case .accountChangeFailed:
-                state.mainTab.settings.isSigningOut = false
-                state.mainTab.settings.hasAccountChangeFailed = true
+                state.mainTab.settings.accountChangeFailed()
                 return .none
 
-            case .mainTab(.delegate(.addAccountRequested)):
-                return .send(.delegate(.addAccountRequested))
+            case let .mainTab(.delegate(.addAccountRequested(serverURL))):
+                return .send(.delegate(.addAccountRequested(on: serverURL)))
 
             case let .accountChangeResolved(credentials):
                 guard credentials == nil else {
-                    state.mainTab.settings.isSigningOut = false
+                    state.mainTab.settings.accountChange = .idle
                     return .send(.delegate(.activeAccountChanged(credentials)))
                 }
                 // The last account is gone and `AppFeature` is about to swap in the login screen.
                 // Close the confirmation first and let it finish sliding away: swapping at once
                 // leaves it hanging over the login screen until UIKit gets round to dismissing it.
-                state.mainTab.settings.isConfirmingSignOut = false
+                state.mainTab.settings.accountChange = state.mainTab.settings.isSigningOut ? .leaving : .idle
                 state.mainTab.settings.accountPendingRemoval = nil
                 let clock = clock
                 return .run { send in

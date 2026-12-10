@@ -8,8 +8,9 @@ import SwiftUI
 /// cancel while it runs, retry on failure, and a shortcut to the Downloads tab.
 struct DownloadQueueView: View {
     @Bindable var store: StoreOf<DownloadQueueFeature>
+    let close: () -> Void
     #if os(macOS)
-        var activity: MacDownloadActivity?
+        var activity: DownloadActivity?
     #endif
     @Environment(\.locale) private var locale
 
@@ -25,14 +26,14 @@ struct DownloadQueueView: View {
                 canClear: store.hasCompletedJobs,
                 canRetryFailed: store.failedCount > 0,
                 onCancel: { id in
-                    if id == MacDownloadActivity.offlineRowID {
+                    if id == DownloadActivity.offlineRowID {
                         activity?.cancelOfflineRow()
                     } else {
                         cancel(id)
                     }
                 },
                 onRetry: { id in
-                    if id == MacDownloadActivity.offlineRowID {
+                    if id == DownloadActivity.offlineRowID {
                         activity?.retryOfflineRow()
                     } else {
                         retry(id)
@@ -55,6 +56,8 @@ struct DownloadQueueView: View {
                 rows: rows,
                 emptyIcon: IconKit.download,
                 emptyMessage: L10n.DownloadQueue.emptyList,
+                emptyTitle: L10n.DownloadQueue.emptyTitle,
+                emptyHint: L10n.DownloadQueue.emptyHint,
                 canClear: store.hasClearableJobs,
                 onCancel: cancel,
                 onRetry: retry,
@@ -66,17 +69,15 @@ struct DownloadQueueView: View {
 
     private var rows: [TransferQueueRow] {
         store.jobs.map { job in
-            TransferQueueRow(id: job.id, name: job.fileName, status: {
-                switch job.status {
-                case .queued: .waiting
-                case .downloading: .running(
-                        progress: job.progress,
-                        detail: DownloadProgressText.detail(for: job, locale: locale)
-                    )
-                case .completed: .done(savedLabel(job))
-                case let .failed(message): .failed(message)
-                }
-            }(), subtitle: DownloadProgressText.size(of: job, locale: locale))
+            TransferQueueRow(
+                id: job.id,
+                name: job.fileName,
+                status: job.transferStatus(
+                    detail: DownloadProgressText.detail(for: job, locale: locale),
+                    savedLabel: savedLabel(job)
+                ),
+                subtitle: DownloadProgressText.size(of: job, locale: locale)
+            )
         }
     }
 
@@ -114,10 +115,6 @@ struct DownloadQueueView: View {
         return close
     }
 
-    private func close() {
-        store.send(.sheetPresented(false))
-    }
-
     private func savedLabel(_ job: DownloadQueueFeature.DownloadJob) -> String {
         guard job.receivedBytes > 0 else { return L10n.DownloadQueue.statusSaved }
         return L10n.DownloadQueue.statusSaved + " · " + DownloadProgressText.bytes(job.receivedBytes, locale: locale)
@@ -126,7 +123,7 @@ struct DownloadQueueView: View {
 
 private extension DownloadQueueFeature.State {
     static func preview(_ jobs: [DownloadQueueFeature.DownloadJob]) -> Self {
-        var state = Self(serverURL: URL(string: "https://example.com") ?? URL(fileURLWithPath: "/"))
+        var state = Self(serverURL: SampleServer.exampleURL)
         state.jobs = IdentifiedArray(uniqueElements: jobs)
         return state
     }
@@ -158,12 +155,13 @@ private func previewJob(
                 expected: 1_600_000_000,
                 rate: 12_000_000
             ),
-            previewJob("Photos", kind: "directory", status: .downloading, received: 312_000_000),
+            previewJob(SampleName.photos, kind: FileItem.directoryKind, status: .downloading, received: 312_000_000),
             previewJob("Report.pdf", kind: "pdf", status: .completed, received: 2_400_000),
-            previewJob("Big.iso", kind: "iso", status: .failed("Couldn't reach the server.")),
+            previewJob("Big.iso", kind: "iso", status: .failed(SampleName.serverUnreachable)),
         ])) {
             DownloadQueueFeature()
-        }
+        },
+        close: {}
     )
 }
 
@@ -171,6 +169,7 @@ private func previewJob(
     DownloadQueueView(
         store: Store(initialState: DownloadQueueFeature.State.preview([DownloadQueueFeature.DownloadJob]())) {
             DownloadQueueFeature()
-        }
+        },
+        close: {}
     )
 }

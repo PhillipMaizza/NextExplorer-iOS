@@ -1,3 +1,4 @@
+import AppStorageKeys
 import AuthClient
 import FilesClient
 import Foundation
@@ -24,9 +25,11 @@ public enum LaunchMigrations {
     /// after updating. It runs off the main thread; keychain reads wait for it, so the first
     /// session read never sees a half moved keychain.
     public static func start() {
+        AppStorageKeys.migrateAppearance()
         _ = start(steps: .live)
         Task.detached(priority: .utility) {
             LegacyCacheCleanup.runIfNeeded()
+            LegacyWindowFrameCleanup.run()
             HTTPCookieStorage.shared.removeCookies(since: .distantPast)
             await PendingAccountWipeRecovery.runAtLaunch()
             // What an earlier run's thumbnails left over the cap goes before this run adds more.

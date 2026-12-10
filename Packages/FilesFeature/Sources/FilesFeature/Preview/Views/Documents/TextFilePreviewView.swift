@@ -14,12 +14,12 @@ struct TextFilePreviewView: View {
     let fileName: String
     let kind: String
     let content: String?
-    let errorMessage: String?
-    let isLoading: Bool
-    let isSaving: Bool
+    let load: TextLoadState
     let onSave: (String) -> Void
     let onRetry: () -> Void
     let onDismiss: () -> Void
+    let state: TextPreviewState
+    let send: (TextPreviewAction) -> Void
     /// A file the user just created opens ready to type, once; any other file opens to read.
     var shouldStartEditing = false
     var canEdit = true
@@ -30,29 +30,55 @@ struct TextFilePreviewView: View {
     /// later. That empty then swap is what left Runestone's document half built and blank when the
     /// content arrived after the editor mounted (a slow "Everywhere" search hit this every time).
     @State private var draft: String?
-    @State private var isEditing = false
-    @State private var savedToast: DSToastMessage?
-    /// Closing with edits not yet saved: asking first, then (Save) closing once the save lands.
-    @State private var closeFlow = CloseFlow.idle
+    @State private var mode = TextEditMode.reading
 
-    private enum CloseFlow: Equatable {
-        case idle
-        case confirming
-        case savingThenClosing
+    private var errorMessage: String? {
+        if case let .failed(message) = load {
+            message
+        } else {
+            nil
+        }
+    }
+
+    private var isLoading: Bool {
+        load == .loading
+    }
+
+    private var isSaving: Bool {
+        load == .saving
     }
 
     private var isConfirmingClose: Binding<Bool> {
-        Binding(get: { closeFlow == .confirming }, set: { isShown in
-            if !isShown, closeFlow == .confirming {
-                closeFlow = .idle
+        Binding(get: { state.closeFlow == .confirming }, set: { isShown in
+            if !isShown, state.closeFlow == .confirming {
+                send(.closeCancelled)
             }
         })
     }
 
+    private var savedToast: Binding<DSToastMessage?> {
+        Binding(
+            get: {
+                #if os(iOS)
+                    state.notice == .saved ? .success(L10n.TextPreview.saved) : nil
+                #else
+                    nil
+                #endif
+            },
+            set: {
+                if $0 == nil {
+                    send(.noticeDismissed)
+                }
+            }
+        )
+    }
+
     @Environment(\.openURL) private var openURL
 
-    /// The text currently shown/edited: the edit buffer once the user has typed, otherwise the
-    /// loaded `content` verbatim.
+    private var isEditing: Bool {
+        mode == .editing
+    }
+
     private var currentText: String {
         draft ?? content ?? ""
     }
@@ -64,7 +90,7 @@ struct TextFilePreviewView: View {
     /// Close asks first when there are edits, like any document editor, instead of dropping them.
     private func requestClose() {
         if hasUnsavedChanges {
-            closeFlow = .confirming
+            send(.closeRequested)
         } else {
             onDismiss()
         }
@@ -82,25 +108,17 @@ struct TextFilePreviewView: View {
 
     var body: some View {
         chrome
-            .dsToast($savedToast)
+            .dsToast(savedToast)
             .dsAlert(isPresented: isConfirmingClose) {
                 DSAlertSheet(
                     icon: .rename,
                     title: L10n.TextPreview.unsavedTitle(fileName),
                     message: L10n.TextPreview.unsavedMessage,
                     confirmTitle: L10n.Common.save,
-                    dismissTitle: L10n.Common.cancel,
                     neutralTitle: L10n.TextPreview.dontSave,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onConfirm: {
-                        closeFlow = .savingThenClosing
-                        onSave(currentText)
-                    },
-                    onNeutral: {
-                        closeFlow = .idle
-                        onDismiss()
-                    },
-                    onDismiss: { closeFlow = .idle }
+                    onConfirm: { send(.saveAndClose(currentText)) },
+                    onNeutral: { send(.discardAndClose) },
+                    onDismiss: { send(.closeCancelled) }
                 )
             }
             // A new document (first load, or the reload after a save) discards any stale edit buffer so
@@ -108,22 +126,12 @@ struct TextFilePreviewView: View {
             .onChange(of: content) { _, _ in draft = nil }
             .onAppear {
                 if shouldStartEditing, canEdit {
-                    isEditing = true
+                    mode = .editing
                 }
             }
             .onChange(of: isSaving) { wasSaving, nowSaving in
-                guard wasSaving, !nowSaving else { return }
-                let shouldClose = closeFlow == .savingThenClosing
-                closeFlow = .idle
-                if errorMessage == nil {
-                    #if os(iOS)
-                        savedToast = .success(L10n.TextPreview.saved)
-                    #endif
-                    isEditing = false
-                    if shouldClose {
-                        onDismiss()
-                    }
-                }
+                guard wasSaving, !nowSaving, errorMessage == nil else { return }
+                mode = .reading
             }
     }
 
@@ -132,7 +140,7 @@ struct TextFilePreviewView: View {
             // A Mac sheet has no navigation toolbar: Close, Edit and Save sit in the preview bar,
             // and ⌘S saves while editing, like any Mac editor.
             editorBody
-                .background(Color.macCard.ignoresSafeArea())
+                .background(Color.regularCard.ignoresSafeArea())
                 .macPreviewBar(title: fileName, file: item, onClose: requestClose) {
                     macEditButton
                     macMoreButton
@@ -164,16 +172,16 @@ struct TextFilePreviewView: View {
             if isSaving {
                 DSSpinner(size: .small)
             } else if content != nil, canEdit {
-                Button(isEditing ? L10n.Common.save : L10n.Common.edit, action: toggleEditing)
-                    .buttonStyle(.macDS(.primary))
-                    .keyboardShortcut(isEditing ? KeyboardShortcut("s") : nil)
+                Button(mode.actionTitle, action: toggleEditing)
+                    .buttonStyle(.regularDS(.primary))
+                    .keyboardShortcut(mode.shortcut)
             }
         }
 
         @ViewBuilder
         private var macMoreButton: some View {
             if isHTML, let url = FilesClient.rawFileURL(serverURL: serverURL, item: item) {
-                MacIconButton(IconKit.web, label: L10n.Browse.actionOpenInBrowser) { openURL(url) }
+                DSIconButton(IconKit.web, label: L10n.Browse.actionOpenInBrowser) { openURL(url) }
             }
         }
     #else
@@ -185,10 +193,10 @@ struct TextFilePreviewView: View {
                 DSSpinner()
             } else if content != nil, canEdit {
                 Button(action: toggleEditing) {
-                    (isEditing ? IconKit.checkmark : IconKit.rename)
+                    mode.actionIcon
                         .foregroundStyle(Color.primaryDS)
                 }
-                .accessibilityLabelWithTooltip(isEditing ? L10n.Common.save : L10n.Common.edit)
+                .accessibilityLabelWithTooltip(mode.actionTitle)
             }
         }
 
@@ -213,7 +221,7 @@ struct TextFilePreviewView: View {
         if isEditing {
             onSave(currentText)
         }
-        isEditing.toggle()
+        mode = mode.toggled
     }
 
     @ViewBuilder
@@ -239,64 +247,71 @@ struct TextFilePreviewView: View {
 
 #Preview("Loading") {
     TextFilePreviewView(
-        item: FileItem(name: "notes.txt", path: "", dateModified: Date(), size: 0, kind: "txt"),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
-        fileName: "notes.txt",
+        item: FileItem(name: SampleName.notesText, path: "", dateModified: Date(), size: 0, kind: "txt"),
+        serverURL: SampleServer.url,
+        fileName: SampleName.notesText,
         kind: "txt",
         content: nil,
-        errorMessage: nil,
-        isLoading: true,
-        isSaving: false,
+        load: .loading,
         onSave: { _ in },
         onRetry: {},
-        onDismiss: {}
+        onDismiss: {},
+        state: TextPreviewState(),
+        send: { _ in }
     )
 }
 
 #Preview("Reading") {
     TextFilePreviewView(
-        item: FileItem(name: "README.md", path: "", dateModified: Date(), size: 0, kind: "md"),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
-        fileName: "README.md",
+        item: FileItem(name: SampleName.readme, path: "", dateModified: Date(), size: 0, kind: "md"),
+        serverURL: SampleServer.url,
+        fileName: SampleName.readme,
         kind: "md",
         content: "# NextExplorer\n\nA native iOS client for NextExplorer.",
-        errorMessage: nil,
-        isLoading: false,
-        isSaving: false,
+        load: .idle,
         onSave: { _ in },
         onRetry: {},
-        onDismiss: {}
+        onDismiss: {},
+        state: TextPreviewState(),
+        send: { _ in }
     )
 }
 
 #Preview("Saving") {
     TextFilePreviewView(
         item: FileItem(name: "config.json", path: "", dateModified: Date(), size: 0, kind: "json"),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+        serverURL: SampleServer.url,
         fileName: "config.json",
         kind: "json",
         content: "{\n  \"key\": \"value\"\n}",
-        errorMessage: nil,
-        isLoading: false,
-        isSaving: true,
+        load: .saving,
         onSave: { _ in },
         onRetry: {},
-        onDismiss: {}
+        onDismiss: {},
+        state: TextPreviewState(),
+        send: { _ in }
     )
 }
 
 #Preview("Error") {
     TextFilePreviewView(
-        item: FileItem(name: "notes.txt", path: "", dateModified: Date(), size: 0, kind: "txt"),
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
-        fileName: "notes.txt",
+        item: FileItem(name: SampleName.notesText, path: "", dateModified: Date(), size: 0, kind: "txt"),
+        serverURL: SampleServer.url,
+        fileName: SampleName.notesText,
         kind: "txt",
         content: nil,
-        errorMessage: L10n.TextPreview.loadFailed,
-        isLoading: false,
-        isSaving: false,
+        load: .failed(L10n.TextPreview.loadFailed),
         onSave: { _ in },
         onRetry: {},
-        onDismiss: {}
+        onDismiss: {},
+        state: TextPreviewState(),
+        send: { _ in }
     )
+}
+
+enum TextLoadState: Equatable {
+    case idle
+    case loading
+    case saving
+    case failed(String)
 }

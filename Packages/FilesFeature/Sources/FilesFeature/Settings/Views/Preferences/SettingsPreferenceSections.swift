@@ -7,8 +7,6 @@ import SwiftUI
 
 private enum Constants {
     static let rowIconSize: CGFloat = .iconSmall
-    static let fullOpacity: Double = 1.0
-    static let disabledOpacity: Double = .opacityHalf
 }
 
 /// View local settings search: hides individual preference rows, and whole sections once none
@@ -20,7 +18,6 @@ struct SettingsSearchFilter {
         !query.isEmpty
     }
 
-    /// Whether a row/section with this label should show for the current search.
     func matches(_ label: String) -> Bool {
         query.isEmpty || label.localizedCaseInsensitiveContains(query)
     }
@@ -31,17 +28,6 @@ struct SettingsSearchFilter {
         labels.contains(where: matches)
     }
 }
-
-/// Some rows are iOS only because the Mac already covers them: its file tables show type
-/// icons with date and time columns, a copied item stays on its clipboard after pasting, and
-/// downloads are saved in Finder rather than kept in the app.
-private let isMac: Bool = {
-    #if os(macOS)
-        true
-    #else
-        false
-    #endif
-}()
 
 // MARK: General
 
@@ -94,7 +80,7 @@ struct GeneralSettingsSection: View {
                         isOn: $shouldRenderMarkdownPages
                     )
                 }
-                if !isMac, filter.matches(L10n.Settings.rowDateFormat) {
+                if !Platform.isMac, filter.matches(L10n.Settings.rowDateFormat) {
                     NavigationLink {
                         DateFormatPickerView(selection: dateFormat)
                     } label: {
@@ -153,22 +139,11 @@ struct DisplaySettingsSection: View {
     @Bindable var store: StoreOf<SettingsFeature>
     let filter: SettingsSearchFilter
 
-    @AppStorage(AppStorageKeys.appearanceOverrideSet) private var hasAppearanceOverride = false
-    @AppStorage(AppStorageKeys.prefersDarkMode) private var isDarkAppearanceOverride = false
+    @AppStorage(AppStorageKeys.appearanceMode) private var appearance = AppearanceMode.system
     @AppStorage(AppStorageKeys.thumbnailSize) private var thumbnailSizeRaw = ThumbnailSize.medium.rawValue
     @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
     @AppStorage(AppStorageKeys.showTabLabels) private var shouldShowTabLabels = false
     @Environment(\.isSplitViewDetail) private var isSplitViewDetail
-
-    private var appearance: Binding<AppearanceMode> {
-        Binding(
-            get: { AppearanceMode(hasOverride: hasAppearanceOverride, isDark: isDarkAppearanceOverride) },
-            set: { mode in
-                hasAppearanceOverride = mode.hasOverride
-                isDarkAppearanceOverride = mode.isDark
-            }
-        )
-    }
 
     private var thumbnailSize: Binding<ThumbnailSize> {
         Binding(
@@ -187,7 +162,7 @@ struct DisplaySettingsSection: View {
         ]) {
             Section {
                 if filter.matches(L10n.Settings.rowAppearance) {
-                    DSMenuPickerRow(selection: appearance, value: appearance.wrappedValue.title) {
+                    DSMenuPickerRow(selection: $appearance, value: appearance.title) {
                         ForEach(AppearanceMode.allCases) { mode in
                             Text(mode.title).tag(mode)
                         }
@@ -203,16 +178,16 @@ struct DisplaySettingsSection: View {
                         }
                     }
                     .tint(Color.secondaryDS)
-                    .hapticFeedback(.selection, trigger: appearance.wrappedValue)
+                    .hapticFeedback(.selection, trigger: appearance)
                 }
-                if !isMac, filter.matches(L10n.Settings.toggleShowThumbnails) {
+                if !Platform.isMac, filter.matches(L10n.Settings.toggleShowThumbnails) {
                     DSToggleRow(
                         title: L10n.Settings.toggleShowThumbnails,
                         icon: IconKit.photo,
                         isOn: $store.preferences.shouldShowThumbnails.sending(\.setShowThumbnails)
                     )
                 }
-                if !isMac, filter.matches(L10n.Settings.rowThumbnailSize) {
+                if !Platform.isMac, filter.matches(L10n.Settings.rowThumbnailSize) {
                     DSMenuPickerRow(selection: thumbnailSize, value: thumbnailSize.wrappedValue.title) {
                         ForEach(ThumbnailSize.allCases) { size in
                             Text(size.title).tag(size)
@@ -240,7 +215,7 @@ struct DisplaySettingsSection: View {
                 }
                 // Tab labels only exist on the bottom tab bar (compact). iPad uses the sidebar,
                 // so the toggle is meaningless there.
-                if !isMac, !isSplitViewDetail, filter.matches(L10n.Settings.toggleShowTabLabels) {
+                if !Platform.isMac, !isSplitViewDetail, filter.matches(L10n.Settings.toggleShowTabLabels) {
                     DSToggleRow(
                         title: L10n.Settings.toggleShowTabLabels,
                         icon: IconKit.tabBrowse,
@@ -270,7 +245,7 @@ struct StorageSettingsSection: View {
             L10n.Settings.rowClearCache,
         ]) {
             Section {
-                if !isMac, filter.matches(L10n.Settings.toggleKeepClipboard) {
+                if !Platform.isMac, filter.matches(L10n.Settings.toggleKeepClipboard) {
                     DSToggleRow(
                         title: L10n.Settings.toggleKeepClipboard,
                         subtitle: L10n.Settings.toggleKeepClipboardSubtitle,
@@ -278,7 +253,7 @@ struct StorageSettingsSection: View {
                         isOn: $shouldKeepClipboardAfterCopy
                     )
                 }
-                if !isMac, filter.matches(L10n.Settings.rowRemoveAllDownloads) {
+                if !Platform.isMac, filter.matches(L10n.Settings.rowRemoveAllDownloads) {
                     DSNavigationRow(
                         title: L10n.Settings.rowRemoveAllDownloads,
                         icon: IconKit.delete,
@@ -288,7 +263,7 @@ struct StorageSettingsSection: View {
                         store.send(.removeAllDownloadsTapped)
                     }
                     .disabled(store.removeAllDownloadsPhase.isRunning || !store.hasDownloads)
-                    .opacity(store.hasDownloads ? Constants.fullOpacity : Constants.disabledOpacity)
+                    .settingsDimmed(!store.hasDownloads)
                 }
                 if filter.matches(L10n.Settings.rowClearCache) {
                     DSNavigationRow(
@@ -300,13 +275,13 @@ struct StorageSettingsSection: View {
                         store.send(.clearCacheTapped)
                     }
                     .disabled(store.clearCachePhase.isRunning || store.cacheSize == 0)
-                    .opacity(store.cacheSize > 0 ? Constants.fullOpacity : Constants.disabledOpacity)
+                    .settingsDimmed(store.cacheSize <= 0)
                 }
             } header: {
                 SettingsSectionHeader(L10n.Settings.sectionStorage)
             } footer: {
                 if !filter.isActive {
-                    Text(isMac ? L10n.Settings.storageFootnoteMac : L10n.Settings.storageFootnote)
+                    Text(Platform.isMac ? L10n.Settings.storageFootnoteMac : L10n.Settings.storageFootnote)
                         .type(.body3(.regular), style: .tertiary)
                 }
             }

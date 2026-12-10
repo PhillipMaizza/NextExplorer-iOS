@@ -8,10 +8,15 @@ let package = Package(
         .library(name: "CoreModels", targets: ["CoreModels"]),
     ],
     dependencies: [
+        .package(path: "../SampleData"),
         .package(path: "../TestUtils"),
     ],
     targets: [
-        .target(name: "CoreModels", swiftSettings: [.swiftLanguageMode(.v6)]),
+        .target(
+            name: "CoreModels",
+            dependencies: ["SampleData"],
+            swiftSettings: [.swiftLanguageMode(.v6)]
+        ),
         .testTarget(
             name: "CoreModelsTests",
             dependencies: ["CoreModels", "TestUtils"],

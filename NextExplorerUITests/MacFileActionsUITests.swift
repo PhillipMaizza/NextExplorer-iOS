@@ -5,9 +5,6 @@
 
     /// File actions on the Mac: menus, context menus, rename, delete, peek and previews.
     final class MacFileActionsUITests: MacUITestCase {
-        /// In Documents: the File menu creates a folder; the file's right click menu starts with Open and
-        /// renames in place; Return renames again, where ⌘A selects the name rather than every file;
-        /// and a new text file opens in the editor and saves.
         func testCreateFolderRenameAndWriteANewFile() {
             let app = launchApp()
             openDocuments(in: app)
@@ -23,12 +20,15 @@
                 text(Constants.newFolderName, in: app).waitToAppear(),
                 "The new folder should appear in the table"
             )
+            renameInPlace(in: app)
+            writeANewFile(in: app)
+        }
 
+        private func renameInPlace(in app: XCUIApplication) {
             openContextMenu(on: text(Fixture.file, in: app), in: app, until: contextMenuItem(L10n.Browse.open, in: app))
             let rename = contextMenuItem(L10n.Browse.actionRename, in: app)
             XCTAssertTrue(rename.exists, "Right click should offer Rename")
             rename.click()
-            // The name cell turns into a text field in place, Finder style, with no sheet.
             let field = app.outlines.textFields.firstMatch
             XCTAssertTrue(field.waitToAppear(), "Rename should edit the name in the table")
             field.clearAndType(Constants.renamedFile)
@@ -51,7 +51,9 @@
                 text(Fixture.file, in: app).waitToAppear(),
                 "⌘A then typing should replace the whole name"
             )
+        }
 
+        private func writeANewFile(in app: XCUIApplication) {
             app.menuBars.menuBarItems[Constants.fileMenu].click()
             app.menuItems[L10n.Browse.actionNewFile].click()
             let fileNameField = app.textFields[L10n.Browse.newFilePlaceholder]
@@ -69,8 +71,6 @@
             XCTAssertTrue(text(Constants.newFileName, in: app).waitToAppear(), "The new file should be listed")
         }
 
-        /// Space on a file toggles the peek card, as in Finder, and several selected rows offer
-        /// Move and Download, which the Mac has no select mode for.
         func testPeekTogglesAndSeveralRowsOfferMoveAndDownload() {
             let app = launchApp()
             openDocuments(in: app)
@@ -91,8 +91,6 @@
             app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
         }
 
-        /// A text preview is a sheet with its own Close and Edit, and Esc closes it; closing it with
-        /// unsaved edits asks to save, and Don't Save closes without saving.
         func testTextPreviewClosesAndAsksToSaveEdits() {
             let app = launchApp()
             let file = text(Fixture.file, in: app)

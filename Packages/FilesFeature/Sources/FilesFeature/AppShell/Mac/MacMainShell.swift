@@ -12,14 +12,12 @@
     struct MacMainShell: View {
         let store: StoreOf<MainTabFeature>
         @AppStorage(AppStorageKeys.macSidebarCompact) private var isSidebarCompact = false
-        @AppStorage(AppStorageKeys.macSidebarWidth) private var expandedWidth = Double(MacSidebarWidth.ideal)
+        @AppStorage(AppStorageKeys.macSidebarWidth) private var expandedWidth = Double(SidebarWidth.ideal)
         @State private var dragStartWidth: CGFloat?
         @State private var liveWidth: CGFloat?
-        @State private var isAccountPanelShown = false
-        @State private var isDisplayedCompact: Bool?
         @State private var inspectorReserve: CGFloat = .zero
         @State private var windowWidth: CGFloat = .zero
-        @State private var isSqueezedToRail = false
+        @State private var sidebarDisplay: SidebarDisplay?
         @Environment(\.controlActiveState) private var controlActiveState
         @Environment(\.layoutDirection) private var layoutDirection
 
@@ -27,16 +25,20 @@
             inspectorReserve > .zero && windowWidth - expandedWidth - inspectorReserve < Metrics.contentMinWidth
         }
 
+        private func settledDisplay(isSqueezed: Bool) -> SidebarDisplay {
+            .settled(isSqueezed: isSqueezed, isCompact: isSidebarCompact)
+        }
+
         private var isRailShown: Bool {
-            isSqueezedToRail || (isDisplayedCompact ?? isSidebarCompact)
+            (sidebarDisplay ?? settledDisplay(isSqueezed: isSqueezed)).isRail
         }
 
         private var sidebarWidth: CGFloat {
-            isRailShown ? MacSidebarRail.width : liveWidth ?? expandedWidth
+            isRailShown ? SidebarRail.width : liveWidth ?? expandedWidth
         }
 
         private var detailInset: CGFloat {
-            isSidebarCompact || isSqueezedToRail ? MacSidebarRail.width : liveWidth ?? expandedWidth
+            isSidebarCompact || sidebarDisplay == .squeezedToRail ? SidebarRail.width : liveWidth ?? expandedWidth
         }
 
         var body: some View {
@@ -45,40 +47,39 @@
                     .environment(\.isSplitViewDetail, true)
                     .padding(.leading, detailInset)
                 MainTabSidebar(store: store)
-                    .environment(\.isMacSidebarRail, isRailShown)
-                    .environment(\.isMacAccountPanelShown, $isAccountPanelShown)
+                    .environment(\.isSidebarRail, isRailShown)
                     .frame(width: sidebarWidth)
                     .frame(maxHeight: .infinity)
-                    .macChromeBackground()
+                    .regularChromeBackground()
                     .overlay(alignment: .trailing) { resizeHandle }
             }
-            .macChromeBackground()
+            .regularChromeBackground()
             .onKeyPress(.escape) {
-                guard isAccountPanelShown else { return .ignored }
-                isAccountPanelShown = false
+                guard store.settings.accountPanel.isOpen else { return .ignored }
+                closeAccountPanel()
                 return .handled
             }
             .onChange(of: controlActiveState) { _, state in
                 if state != .key {
-                    isAccountPanelShown = false
+                    closeAccountPanel()
                 }
             }
             .onGeometryChange(for: CGFloat.self, of: \.size.width) { windowWidth = $0 }
-            .onPreferenceChange(MacInspectorReserveKey.self) { inspectorReserve = $0 }
+            .onPreferenceChange(InspectorReserveKey.self) { inspectorReserve = $0 }
             .onChange(of: isSqueezed) { _, squeezed in
-                isAccountPanelShown = false
-                withAnimation(DSMotion.controlMorph) { isSqueezedToRail = squeezed }
+                closeAccountPanel()
+                withAnimation(DSMotion.listDiff) { sidebarDisplay = settledDisplay(isSqueezed: squeezed) }
             }
             .overlay(alignment: .bottom) {
                 SplitDetailBreadcrumb(store: store)
                     .padding(.leading, detailInset)
             }
             .onAppear {
-                isDisplayedCompact = isSidebarCompact
+                sidebarDisplay = settledDisplay(isSqueezed: isSqueezed)
             }
-            .onChange(of: isSidebarCompact) { _, isCompact in
-                isAccountPanelShown = false
-                withAnimation(DSMotion.controlMorph) { isDisplayedCompact = isCompact }
+            .onChange(of: isSidebarCompact) {
+                closeAccountPanel()
+                withAnimation(DSMotion.listDiff) { sidebarDisplay = settledDisplay(isSqueezed: isSqueezed) }
             }
             .platformAccentTint()
             .modifier(MacSplitChrome(
@@ -87,43 +88,51 @@
                 isSidebarCompact: isRailShown,
                 toggleSidebar: toggleSidebar
             ))
-            .overlay(alignment: .bottomLeading) { accountPanel }
+            .overlay(alignment: .bottomLeading) { accountPanelOverlay }
             .macPeekHosting()
             .overlay {
-                if let spotlightStore = store.scope(state: \.spotlight, action: \.spotlight.presented) {
+                if let spotlightStore = store.scope(
+                    state: \.macPrompt?.spotlight,
+                    action: \.macPrompt.presented.spotlight
+                ) {
                     SpotlightView(store: spotlightStore)
                 }
             }
-            .animation(DSMotion.stateFade, value: store.spotlight != nil)
+            .animation(DSMotion.stateFade, value: store.macPrompt?.is(\.spotlight) == true)
             .focusedSceneValue(\.toggleMacSidebar, ToggleSidebarAction(perform: toggleSidebar))
+        }
+
+        private func closeAccountPanel() {
+            guard store.settings.accountPanel.isOpen else { return }
+            store.send(.settings(.accountPanelChanged(.closed)))
         }
 
         private func toggleSidebar() {
             isSidebarCompact.toggle()
         }
 
-        private var accountPanel: some View {
+        private var accountPanelOverlay: some View {
             ZStack(alignment: .bottomLeading) {
-                if isAccountPanelShown {
+                if store.settings.accountPanel.isOpen {
                     Color.clear
                         .contentShape(Rectangle())
-                        .onTapGesture { isAccountPanelShown = false }
+                        .onTapGesture { closeAccountPanel() }
                         .ignoresSafeArea()
                         .accessibilityHidden(true)
                     MacAccountPanel(store: store.scope(state: \.settings, action: \.settings)) {
-                        isAccountPanelShown = false
+                        closeAccountPanel()
                     }
                     .padding(MacAccountPanel.padding(isRail: isRailShown))
-                    .transition(.scale(scale: MacSidebarWidth.panelAppearScale, anchor: .bottomLeading)
+                    .transition(.scale(scale: SidebarWidth.panelAppearScale, anchor: .bottomLeading)
                         .combined(with: .opacity))
                 }
             }
-            .animation(DSMotion.pop, value: isAccountPanelShown)
+            .animation(DSMotion.pop, value: store.settings.accountPanel.isOpen)
         }
 
         private var resizeHandle: some View {
             Color.clear
-                .frame(width: MacSidebarWidth.handle)
+                .frame(width: SidebarWidth.handle)
                 .contentShape(Rectangle())
                 .pointerStyle(.columnResize)
                 .gesture(
@@ -145,7 +154,7 @@
         }
 
         private func resize(to proposed: CGFloat) {
-            let collapses = proposed < MacSidebarWidth.collapseThreshold
+            let collapses = proposed < SidebarWidth.collapseThreshold
             if collapses != isSidebarCompact {
                 isSidebarCompact = collapses
             }
@@ -153,7 +162,7 @@
                 var transaction = Transaction()
                 transaction.disablesAnimations = true
                 withTransaction(transaction) {
-                    liveWidth = min(max(proposed, MacSidebarWidth.min), MacSidebarWidth.max)
+                    liveWidth = min(max(proposed, SidebarWidth.min), SidebarWidth.max)
                 }
             }
         }
@@ -173,20 +182,11 @@
 
     #Preview("Main window") {
         MacMainShell(store: Store(initialState: MainTabFeature.State(
-            serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.cloudURL,
             user: User.preview
         )) { MainTabFeature() } withDependencies: {
             $0.filesClient = .previewValue
         })
         .frame(width: 1100, height: 700)
-    }
-
-    enum MacSidebarWidth {
-        static let min: CGFloat = 220
-        static let ideal: CGFloat = 280
-        static let max: CGFloat = 360
-        static let handle: CGFloat = .space8
-        static let collapseThreshold: CGFloat = (MacSidebarRail.width + min) / 2
-        static let panelAppearScale: CGFloat = 0.96
     }
 #endif

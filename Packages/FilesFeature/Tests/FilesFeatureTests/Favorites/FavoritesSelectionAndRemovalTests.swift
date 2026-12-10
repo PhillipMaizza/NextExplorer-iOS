@@ -12,7 +12,7 @@ import TestUtils
 struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
     @Test
     func rapidRemoveDoubleTapFiresASingleRequest() async {
-        let favorite = makeFavorite(id: "1", path: TestFolder.documents)
+        let favorite = makeFavorite(id: "1", path: SampleName.documents)
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [favorite]
         let gate = AsyncGate()
@@ -34,6 +34,26 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
         await store.receive(\.removeResponse) { $0.favorites = [] }
 
         #expect(completions.value == 1)
+    }
+
+    @Test("Offline, the selection can only be taken off the device")
+    func offlineSelectionOnlyActsWhenEveryPickIsKept() {
+        var state = FavoritesFeature.State(serverURL: serverURL)
+        state.favorites = [
+            makeFavorite(id: "1", path: SampleName.documents),
+            makeFavorite(id: "2", path: SampleName.photos),
+        ]
+        state.selectedFavoriteIDs = ["1"]
+        #expect(state.canActOnSelection)
+
+        state.dataSource = .cached(fetchedAt: MockDate.date)
+        #expect(!state.canActOnSelection)
+
+        state.offlineFavoriteIDs = ["1"]
+        #expect(state.canActOnSelection)
+
+        state.selectedFavoriteIDs = ["1", "2"]
+        #expect(!state.canActOnSelection)
     }
 
     @Test
@@ -85,24 +105,6 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
         }
         await store.send(.deselectAllTapped) {
             $0.selectedFavoriteIDs = []
-        }
-    }
-
-    @Test
-    func removeTappedRemovesASingleFavoriteOnSuccess() async {
-        let favorite = makeFavorite(path: TestFolder.photos)
-        var state = FavoritesFeature.State(serverURL: serverURL)
-        state.favorites = [favorite]
-
-        let store = TestStore(initialState: state) {
-            FavoritesFeature()
-        } withDependencies: {
-            $0.filesClient.removeFavorite = { _, _ in }
-        }
-
-        await store.send(.removeTapped(favorite))
-        await store.receive(\.removeResponse) {
-            $0.favorites = []
         }
     }
 

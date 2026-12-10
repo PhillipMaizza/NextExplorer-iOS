@@ -2,6 +2,7 @@
 common.cancel	Mégse
 common.save	Mentés
 common.edit	Szerkesztés
+common.create	Létrehozás
 common.retry	Próbálja újra
 common.delete	Törlés
 common.remove	Eltávolítás
@@ -72,14 +73,14 @@ browse.actionRename	Átnevezés
 browse.actionExtract	Kicsomagolás
 browse.actionExtractHere	Kibontás ide
 browse.actionVersions	Verziók
-browse.actionShowAllVersions	Összes verzió megjelenítése…
+browse.actionShowAllVersions	Összes verzió megjelenítése
 browse.downloadAsTitle	%lld elem letöltése így
 browse.downloadOneArchive	Egy archívum
 browse.downloadSeparateFiles	Külön fájlok
 browse.downloadSeparateFilesHint	Minden mappa külön ZIP-ként érkezik.
 browse.downloadSaveTo	Mentés ide
 browse.downloadToFilesApp	Fájlok
-browse.downloadToShareSheet	Megosztás…
+browse.downloadToShareSheet	Megosztás
 browse.actionCompress	Tömörítés
 browse.actionDownload	Letöltés
 browse.actionAddToFavorites	Hozzáadás a kedvencekhez
@@ -118,8 +119,8 @@ browse.destinationPickerMoveTitle	Áthelyezés ide
 browse.destinationPickerConfirmMove	Áthelyezés ide
 browse.destinationPickerCopyTitle	Másolás ide
 browse.destinationPickerConfirmCopy	Másolás ide
-browse.actionMoveTo	Áthelyezés ide…
-browse.actionCopyTo	Másolás ide…
+browse.actionMoveTo	Áthelyezés ide
+browse.actionCopyTo	Másolás ide
 browse.destinationPickerNoFolders	Itt nincsenek mappák
 browse.destinationPickerLoadFailed	A mappákat nem sikerült betölteni.
 browse.destinationPickerMoveItems#one	%lld elem áthelyezése
@@ -560,7 +561,7 @@ versionedFiles.newest	Legutóbbi: %@
 versionedFiles.versionPinned	Kitűzve
 versionedFiles.versionUnavailable	Nem érhető el
 versionedFiles.versionBy	Készítette: %@
-versionedFiles.deleteSelectedNone	Jelölje be a törlendő verziókat
+versionedFiles.deleteSelectedNone	Kijelöltek törlése
 versionedFiles.deleteSelected	Kijelöltek törlése (%lld)
 versionedFiles.deleteAll	Az összes verzió törlése
 versionedFiles.confirmAllTitle	Törli a(z) "%@" minden verzióját?
@@ -633,6 +634,8 @@ settings.clearCacheMessage	Ez törli ennek a fióknak a gyorsítótárazott elő
 settings.signOutAlertTitle	Kijelentkezik?
 settings.signOutMessage	A fájlok eléréséhez újra be kell jelentkeznie. A gyorsítótárazott előnézetek, miniatűrök és mentett mappalisták ezen az eszközön törlődnek.
 settings.signOutButton	Kijelentkezés
+settings.switchAccountButton	Váltás
+settings.signOutOfAccount	%@ kijelentkeztetése
 settings.signingOut	Kijelentkezés…
 settings.sectionAccounts	Fiókok
 settings.addAccount	Fiók hozzáadása
@@ -871,7 +874,7 @@ twoFactor.passwordNewCodesIntro	Adja meg a jelszavát a helyreállítási kódok
 twoFactor.passwordTurnOffIntro	Adja meg a jelszavát a kétlépcsős hitelesítés kikapcsolásához.
 twoFactor.passwordField	Jelszó
 twoFactor.passwordConfirmButton	Megerősítés
-twoFactor.manageButton	Kezelés…
+twoFactor.manageButton	Kezelés
 apiTokens.navigationTitle	API-tokenek
 apiTokens.intro	Az API-tokenek lehetővé teszik, hogy szkriptek és más eszközök a jelszava nélkül használják a fiókját. A token csak azt teheti, amit a hozzáférése megenged, és bármikor visszavonhatja.
 apiTokens.emptyTitle	Nincsenek API-tokenek
@@ -947,7 +950,6 @@ browse.searchTooShort	Írjon be legalább %lld karaktert az almappákban való k
 browse.searchStoppedEarly	A keresés elérte az időkorlátját. Ezek az eddig talált eredmények.
 browse.searchFirstOnly	Első %lld találat. Szűkítse a keresést, hogy többet lásson.
 browse.searchShowMore	Továbbiak megjelenítése
-browse.searchMatchColumn	Egyezés
 browse.searchMatchedByName	Név
 browse.searchMatchedByContent	Tartalom
 browse.searchMatchedByBoth	Név és tartalom
@@ -1001,7 +1003,7 @@ offline.preferOfflineToggle	Letöltött másolatok lejátszása
 offline.preferOfflineSubtitle	Használja a letöltött videót a streamelés helyett, ha elérhető.
 offline.tunnelSpeedNote	A kiszolgáló távoli alagúton keresztüli elérése lassíthatja a letöltéseket. Nagy fájlok esetén csatlakozzon ugyanahhoz a hálózathoz, és használja a kiszolgáló helyi címét.
 menu.about	A NextExplorerről
-menu.rateApp	A NextExplorer értékelése…
+menu.rateApp	A NextExplorer értékelése
 menu.support	NextExplorer-támogatás
 menu.redo	Ismétlés
 menu.undo	Visszavonás
@@ -1022,7 +1024,7 @@ browse.clipboardCutOne	A(z) %@ készen áll az áthelyezésre
 browse.clipboardCutMany	%lld elem készen áll az áthelyezésre
 menu.enclosingFolder	Tartalmazó mappa
 common.more	Továbbiak
-openWith.print	Nyomtatás…
+openWith.print	Nyomtatás
 select.slideTipTitle	Kijelölés csúsztatással
 select.slideTipMessage	Csúsztasd az ujjad oldalirányban az elemeken, hogy egyszerre többet jelölj ki.
 settings.rowAppearance	Megjelenés
@@ -1047,11 +1049,11 @@ downloadQueue.savedMany	%lld elem mentve a Letöltésekbe
 downloadQueue.bytesOf	%1$@ / %2$@
 downloadQueue.timeLeft	%@ van hátra
 browse.sectionPersonal	Személyes
-macSettings.addAccount	Fiók hozzáadása…
+macSettings.addAccount	Fiók hozzáadása
 macSettings.accountSettings	Fiókbeállítások
 macSettings.switchAccountHeader	Fiókváltás
-macSettings.changePassword	Jelszó módosítása…
-macSettings.signOut	Kijelentkezés…
+macSettings.changePassword	Jelszó módosítása
+macSettings.signOut	Kijelentkezés
 macSettings.switchAccount	Váltás erre a fiókra
 macSettings.username	Felhasználónév
 macSettings.email	E-mail
@@ -1062,7 +1064,7 @@ macSettings.status	Állapot
 macSettings.statusSignedIn	Bejelentkezve
 macSettings.cache	Gyorsítótár
 macSettings.cachedFiles	Gyorsítótárazott fájlok
-macSettings.support	Súgó és támogatás…
+macSettings.support	Súgó és támogatás
 macSettings.permission	Engedély
 macSettings.icon	Ikon
 menu.go	Ugrás
@@ -1077,33 +1079,33 @@ fileInfo.rowSoftware	Szoftver
 fileInfo.sectionVersions	Verziók
 fileInfo.versionsNone	Nincsenek korábbi verziók
 fileInfo.versionsLoadFailed	Nem sikerült betölteni a verziókat. Ellenőrizd a kapcsolatot, és próbáld újra.
-fileInfo.versionRestore	Visszaállítás…
+fileInfo.versionRestore	Visszaállítás
 fileInfo.restoreTitle	Visszaállítja ezt a verziót?
 fileInfo.restoreMessage	A fájl visszaáll arra az állapotra, amilyen ekkor volt: %@. Ami most benne van, az verzióként megmarad.
 fileInfo.restoreConfirm	Visszaállítás
 fileInfo.sectionSharing	Megosztás
 fileInfo.notShared	Nincsenek megosztási hivatkozások
-fileInfo.createLink	Hivatkozás létrehozása
 fileInfo.newLink	Új hivatkozás
 fileInfo.versionCurrent	Jelenlegi
 fileInfo.quickFavorite	Kedvenc
 fileInfo.versionActions	Verzióműveletek
-fileInfo.versionDownload	Letöltés…
+fileInfo.versionDownload	Letöltés
 fileInfo.versionSaveCopy	Mentés másolatként
-fileInfo.versionRename	Átnevezés…
+fileInfo.versionRename	Átnevezés
 fileInfo.renameTitle	Verzió átnevezése
 fileInfo.renamePlaceholder	Verzió neve
 fileInfo.versionPin	Verzió megtartása
 fileInfo.versionUnpin	Verzió megtartásának leállítása
 fileInfo.versionKept	Megtartva
-fileInfo.versionDelete	Törlés…
+fileInfo.versionDelete	Törlés
+fileInfo.versionRestored	A(z) %@ korábbi verziója visszaállítva.
 fileInfo.deleteTitle	Törli ezt a verziót?
-fileInfo.deleteAll	Az összes verzió törlése…
+fileInfo.deleteAll	Az összes verzió törlése
 fileInfo.deleteAllTitle	Törli az összes verziót?
 fileInfo.deleteMessage	A törölt verziók végleg elvesznek. Maga a fájl változatlan marad.
-macSettings.choose	Kiválasztás…
+macSettings.choose	Kiválasztás
 menu.forward	Előre
-menu.goToFolder	Ugrás mappához…
+menu.goToFolder	Ugrás mappához
 menu.goToFolderTitle	Ugrás a mappához:
 menu.copyPath	Elérési út másolása
 menu.recentFolders	Legutóbbi mappák
@@ -1249,7 +1251,6 @@ search.onDevice	Az eszközön
 search.remote	Távoli
 search.inOtherFolders	Más mappákban
 search.volumes	Kötetek
-search.noMatchesAnywhere	Sehol nincs találat erre: „%@”.
 search.nothingInThisFolder	Ebben a mappában semmi sem ezt a nevet viseli, és nem is tartalmazza: „%@”.
 search.showAllEverywhere	Összes találat mindenhonnan
 offline.tabEmpty	Még semmi sem érhető el offline. Válassza a(z) „Elérhető offline” lehetőséget egy fájlnál vagy mappánál.
@@ -1311,7 +1312,7 @@ trash.deletedByShareLink	Megosztási hivatkozás
 trash.deletedByUnknown	Ismeretlen
 trash.deletedBy	Törölte: %@
 trash.restore	Visszaállítás
-trash.restoreTo	Visszaállítás ide…
+trash.restoreTo	Visszaállítás ide
 trash.restoreToTitle	Visszaállítás ide
 trash.restoreHere	Visszaállítás ide
 trash.restoreFolder	Teljes mappa visszaállítása
@@ -1429,6 +1430,7 @@ requireSignIn.toggle	Bejelentkezés kérése
 # Mac empty state guides.
 emptyGuide.goToBrowse	Ugrás a Böngészéshez
 emptyGuide.favoritesTitle	Mappák egy kattintásnyira
+emptyGuide.favoritesTitleTouch	Mappák egy koppintásnyira
 emptyGuide.favoritesBody	Kattints jobb gombbal egy mappára a Böngészésben, és válaszd a „%1$@” lehetőséget.\nItt jelenik meg, a „%2$@” pedig saját nevet, színt és ikont ad neki.
 emptyGuide.favoritesBodyTouch	Tarts nyomva egy mappát a Böngészésben, és válaszd a „%1$@” lehetőséget.\nItt jelenik meg, a „%2$@” pedig saját nevet, színt és ikont ad neki.
 emptyGuide.sharedTitle	Megosztás linkkel
@@ -1468,7 +1470,12 @@ emptyGuide.serverProblemTitle	Hiba történt a szerveren
 emptyGuide.serverProblemBody	A mappát most nem sikerült megnyitni. A szerver lehet, hogy foglalt vagy újraindul, ezért egy újabb próbálkozás általában sikerül.
 emptyGuide.goBack	Vissza
 emptyGuide.errorCode	Hiba: %lld
-browse.serverProblemFooter	Hiba történt a szerveren.
+emptyGuide.searchNoMatchesTitle	Nincs találat a következőre: „%@”
+emptyGuide.searchNoMatchesTip	Ellenőrizd a helyesírást, vagy keress minden mappában.
+emptyGuide.searchNoMatchesAnywhereTip	Ellenőrizd a helyesírást, vagy próbáld a név egy részével.
+emptyGuide.searchFailedTitle	A keresés nem fejeződött be
+emptyGuide.clearSearch	Keresés törlése
+emptyGuide.searchFailedBanner	A keresés a kiszolgálón nem fejeződött be.
 settings.sectionFolders	Mappák
 browse.actionOpenAtLaunch	Megnyitás indításkor
 browse.actionStopOpeningAtLaunch	Ne nyíljon meg indításkor
@@ -1478,7 +1485,8 @@ settings.rowOpensAtLaunch	Indításkor megnyílik
 settings.launchFolderTopLevel	Legfelső szint
 settings.launchFolderClear	Törlés
 settings.launchFolderFooter	Tartsd lenyomva bármelyik mappát, és válaszd a Megnyitás indításkor lehetőséget, vagy koppints a fenti mappára. Csak %@ számára ezen a szerveren.
-settings.launchFolderFooterMac	Kattints jobb gombbal egy mappára, és válaszd a Megnyitás indításkor lehetőséget, vagy kattints a Kiválasztás… gombra.
+settings.launchFolderFooterMac	Kattints jobb gombbal egy mappára, és válaszd a Megnyitás indításkor lehetőséget, vagy kattints a Kiválasztás gombra.
+settings.launchFolderFooterTouch	Tartsd lenyomva egy mappát, és válaszd a Megnyitás indításkor lehetőséget, vagy koppints a Kiválasztás gombra.
 settings.launchFolderAccount	%@ számára ezen a szerveren
 media.playbackSpeed	Lejátszási sebesség
 media.speedValue	%@×
@@ -1488,3 +1496,26 @@ officeEditor.saving	Mentés…
 officeEditor.saved	Minden módosítás mentve
 officeEditor.viewOnly	Csak olvasható
 browse.actionPreview	Előnézet
+browse.searchInspectorTitle	Nincs kijelölt találat
+browse.searchInspectorTip	Jelöljön ki egy találatot, hogy lássa, hol van és mi egyezett.
+fileInfo.rowMatched	Egyezés
+fileInfo.rowLine	Sor
+fileInfo.quickShowInFolder	Megjelenítés a mappában
+emptyGuide.listFailedTitle	Nem sikerült elérni a szervert
+emptyGuide.listFailedChecks	Ellenőrizd ezeket, majd próbáld újra:
+emptyGuide.listFailedNetwork	A Wi-Fi vagy más hálózat be van kapcsolva
+emptyGuide.listFailedVPN	A VPN csatlakoztatva van, ha a szervernek kell
+emptyGuide.listFailedServer	A szerver fut itt: %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Offline megnyitása
+emptyGuide.listFailedOfflineTitle	Offline vagy
+emptyGuide.listFailedServerBody	Lehet, hogy leterhelt vagy újraindul, ezért egy újabb próba általában sikerül.
+emptyGuide.listFailedNoAccessTitle	Nincs hozzáférésed
+emptyGuide.listFailedNoAccessBody	Kérd meg a szerver adminisztrátorát, hogy adjon hozzáférést a fiókodnak.
+emptyGuide.listFailedOtherTitle	Nem sikerült betölteni a listát
+emptyGuide.listFailedOtherBody	Próbáld újra egy kicsit később. Ha ismétlődik, az alábbi részletek segítenek a szerver adminisztrátorának.
+macSettings.addAccountOnHeader	Fiók hozzáadása ezen:
+macSettings.anotherServer	Másik szerver
+macSettings.anotherServerDetail	Adjon meg egy szervercímet
+login.errorAccountAlreadyAdded	Már be van jelentkezve mint %@. Váltson inkább arra a fiókra.
+common.saveFailed	Nem sikerült menteni. Próbáld újra.

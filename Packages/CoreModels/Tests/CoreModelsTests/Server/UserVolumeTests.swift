@@ -11,7 +11,7 @@ struct UserVolumeTests {
         #expect(volume == UserVolume(
             id: "uv1",
             userId: "u1",
-            label: "Archive",
+            label: TestFolder.archive,
             path: "/mnt/archive",
             accessMode: .readonly,
             createdAt: MockDate.date,
@@ -26,7 +26,7 @@ struct UserVolumeTests {
         #expect(listing.parent == nil)
         #expect(listing.directories == [
             AdminDirectory(name: "archive", path: "/mnt/archive"),
-            AdminDirectory(name: "media", path: "/mnt/media"),
+            AdminDirectory(name: "media", path: TestPath.mntMedia),
         ])
     }
 }

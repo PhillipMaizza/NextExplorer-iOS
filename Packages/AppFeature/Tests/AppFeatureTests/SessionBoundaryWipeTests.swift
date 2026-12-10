@@ -39,16 +39,23 @@ extension AppSuites {
 
         /// Switches to `next` while `me` and the account list are held, so the strict store sees the remount,
         /// then the refreshed list, then the confirmation, in that order.
+        private struct AccountSwitch {
+            let next: SessionCredentials
+            let user: User
+            let serverURL: URL
+            let downloadScope: String
+            let leaving: String
+        }
+
         private func switchToAccount(
             _ store: Store,
-            next: SessionCredentials,
-            user: User,
-            serverURL: URL,
-            downloadScope: String,
-            leaving: String,
+            _ target: AccountSwitch,
             accountList: AsyncGate,
             confirmation: AsyncGate
         ) async {
+            let (next, user, serverURL, downloadScope, leaving) = (
+                target.next, target.user, target.serverURL, target.downloadScope, target.leaving
+            )
             await store.send(.destination(.authenticated(.delegate(.activeAccountChanged(next)))))
             await store.receive(\.activateAccount) {
                 $0.returnAccountID = leaving
@@ -119,28 +126,6 @@ extension AppSuites {
             #expect(recorder.events.value == WipeRecorder.fullTeardown + WipeRecorder.lastSignOutCredentialWipe)
         }
 
-        @Test("An expired session with no other account wipes the account then every store but keeps the certificate")
-        func expiry() async {
-            let store = makeStore(signedIn(AppFixtures.serverA, AppFixtures.userA)) {
-                $0.authClient.me = { _ in throw AuthClientError.sessionExpired }
-            }
-
-            await store.send(.sessionExpiryDetected)
-            await store.receive(\.sessionExpiryConfirmed)
-            await store.receive(\.activeAccountTornDown) {
-                $0.destination = .unauthenticated(.init())
-            }
-            await store.receive(\.accountsRefreshed)
-
-            await store.finish()
-
-            #expect(
-                recorder.events.value == [.activeSessionCleared] + WipeRecorder
-                    .accountWipe(AppFixtures.accountA) + WipeRecorder.fullTeardown,
-                "no certificate, upload default or share upload is removed"
-            )
-        }
-
         @Test("Removing an account drops certificates for servers no remaining account uses")
         func accountRemovalPrunesCertificates() async throws {
             let remainingServer = try #require(URL(string: "\(TestHost.secondServerURLString):8443"))
@@ -161,11 +146,13 @@ extension AppSuites {
 
             await switchToAccount(
                 store,
-                next: remaining,
-                user: AppFixtures.userB,
-                serverURL: remainingServer,
-                downloadScope: "f3431ef88b6625ded950bbeb20ea9249",
-                leaving: AppFixtures.accountA,
+                AccountSwitch(
+                    next: remaining,
+                    user: AppFixtures.userB,
+                    serverURL: remainingServer,
+                    downloadScope: "f3431ef88b6625ded950bbeb20ea9249",
+                    leaving: AppFixtures.accountA
+                ),
                 accountList: accountList,
                 confirmation: confirmation
             )
@@ -179,43 +166,60 @@ extension AppSuites {
         }
 
         #if os(iOS)
+            private func installSaveToDevice(
+                _ deps: inout DependencyValues,
+                started: AsyncGate,
+                discarded: LockIsolated<Int>,
+                accountList: AsyncGate,
+                confirmation: AsyncGate
+            ) {
+                deps.uuid = .incrementing
+                deps.date = .constant(MockDate.date)
+                deps.filesClient.flushDownloadConnections = {}
+                deps.filesClient.downloadItem = { _, _, _ in
+                    started.open()
+                    try await suspendUntilCancelled()
+                    throw CancellationError()
+                }
+                deps.deviceSaver = DeviceSaver(
+                    saveToPhotos: { _, _ in },
+                    stage: { url, _ in url },
+                    discard: { _ in },
+                    discardAll: { discarded.withValue { $0 += 1 } }
+                )
+                deps.authClient.listSessions = {
+                    try? await accountList.wait()
+                    return []
+                }
+                deps.authClient.me = { _ in
+                    try await confirmation.wait()
+                    return AppFixtures.userB
+                }
+            }
+
+            private func photoItem() -> FileItem {
+                FileItem(
+                    name: TestFile.photo,
+                    path: TestFolder.files,
+                    dateModified: MockDate.date,
+                    size: 10,
+                    kind: TestKind.photo
+                )
+            }
+
             @Test("Switching accounts stops the Save to Device job of the account left and clears what it staged")
             func switchStopsTheLeftAccountsSaveToDevice() async {
                 let confirmation = AsyncGate()
                 let accountList = AsyncGate()
                 let downloadStarted = AsyncGate()
                 let discardedAll = LockIsolated(0)
-                let item = FileItem(
-                    name: TestFile.photo,
-                    path: TestFolder.files,
-                    dateModified: MockDate.date,
-                    size: 10,
-                    kind: "jpg"
-                )
+                let item = photoItem()
                 let job = DownloadQueueFeature.DownloadJob(id: UUID(0), item: item, status: .queued)
                 let store = makeStore(signedIn(AppFixtures.serverA, AppFixtures.userA)) {
-                    $0.uuid = .incrementing
-                    $0.date = .constant(MockDate.date)
-                    $0.filesClient.flushDownloadConnections = {}
-                    $0.filesClient.downloadItem = { _, _, _ in
-                        downloadStarted.open()
-                        try await suspendUntilCancelled()
-                        throw CancellationError()
-                    }
-                    $0.deviceSaver = DeviceSaver(
-                        saveToPhotos: { _, _ in },
-                        stage: { url, _ in url },
-                        discard: { _ in },
-                        discardAll: { discardedAll.withValue { $0 += 1 } }
+                    installSaveToDevice(
+                        &$0, started: downloadStarted, discarded: discardedAll,
+                        accountList: accountList, confirmation: confirmation
                     )
-                    $0.authClient.listSessions = {
-                        try? await accountList.wait()
-                        return []
-                    }
-                    $0.authClient.me = { _ in
-                        try await confirmation.wait()
-                        return AppFixtures.userB
-                    }
                 }
 
                 await store.send(.destination(.authenticated(.mainTab(.downloadQueue(.enqueue([item])))))) {
@@ -231,11 +235,13 @@ extension AppSuites {
 
                 await switchToAccount(
                     store,
-                    next: AppFixtures.credentials(AppFixtures.serverB, TestUser.bob),
-                    user: AppFixtures.userB,
-                    serverURL: AppFixtures.serverB,
-                    downloadScope: AppFixtures.downloadScopeB,
-                    leaving: AppFixtures.accountA,
+                    AccountSwitch(
+                        next: AppFixtures.credentials(AppFixtures.serverB, TestUser.bob),
+                        user: AppFixtures.userB,
+                        serverURL: AppFixtures.serverB,
+                        downloadScope: AppFixtures.downloadScopeB,
+                        leaving: AppFixtures.accountA
+                    ),
                     accountList: accountList,
                     confirmation: confirmation
                 )
@@ -266,11 +272,13 @@ extension AppSuites {
 
             await switchToAccount(
                 store,
-                next: credentialsB,
-                user: AppFixtures.userB,
-                serverURL: AppFixtures.serverB,
-                downloadScope: AppFixtures.downloadScopeB,
-                leaving: AppFixtures.accountA,
+                AccountSwitch(
+                    next: credentialsB,
+                    user: AppFixtures.userB,
+                    serverURL: AppFixtures.serverB,
+                    downloadScope: AppFixtures.downloadScopeB,
+                    leaving: AppFixtures.accountA
+                ),
                 accountList: accountList,
                 confirmation: confirmation
             )

@@ -41,6 +41,9 @@ class CommentTests(unittest.TestCase):
         lines = ["let a = 1 // a case - the common one", "/// Checks first \u2014 then saves", "// one--two", " * re-read \u2013 twice"]
         self.assertEqual(len(lines_of(SOURCE, *lines)), 4)
 
+    def test_a_file_item_rebuilt_from_another_is_found(self):
+        self.assertEqual(len(lines_of(SOURCE, "            supportsThumbnail: item.supportsThumbnail")), 1)
+
     def test_hyphenated_words_marks_and_docc_items_pass(self):
         lines = ["// a well-known case", "/// Pre-check", "// MARK: - Section", "/// - Parameters:", "///   - name: the file", "// rwx r-x r--"]
         self.assertEqual(lines_of(SOURCE, *lines), [])
@@ -115,6 +118,59 @@ class SourceRuleTests(unittest.TestCase):
     def test_a_right_click_in_the_mac_helpers_or_a_string_passes(self):
         self.assertEqual(lines_of(check.MAC_UI_HELPERS, "openMenu({ row.rightClick() }, until: item)"), [])
         self.assertEqual(lines_of("NextExplorerUITests/MacTrashUITests.swift", 'let hint = ".rightClick()"'), [])
+
+
+def flags_in(source, added):
+    lines = [(number, text) for number, text in enumerate(source.splitlines(), start=1) if number in added]
+    return check.check_flag_clusters(SOURCE, lines, source)
+
+
+class FlagClusterTests(unittest.TestCase):
+    STATE = "struct State {\n    var isSaving = false\n    var isDone: Bool\n    var name: String\n}\n"
+    VIEW = "struct Row: View {\n    @State private var isOpen = false\n    @State private var isHovered = false\n    var body: some View { EmptyView() }\n}\n"
+
+    def test_a_second_owned_flag_is_found(self):
+        self.assertEqual(len(flags_in(self.STATE, {3})), 1)
+        self.assertEqual(len(flags_in(self.VIEW, {2, 3})), 2)
+
+    def test_a_type_whose_brace_is_on_a_later_line_is_still_counted(self):
+        wrapped = "struct State: Equatable,\n    Sendable\n{\n    var isSaving = false\n    var isDone: Bool\n}\n"
+        self.assertEqual(len(flags_in(wrapped, {4, 5})), 2)
+
+    def test_a_single_flag_or_an_untouched_cluster_passes(self):
+        self.assertEqual(flags_in("struct State {\n    var isSaving = false\n}\n", {2}), [])
+        self.assertEqual(flags_in(self.STATE, {4}), [])
+
+    def test_view_inputs_and_wrappers_are_not_owned_flags(self):
+        source = (
+            "struct Row: View {\n    let isSelected: Bool\n    var isCompact = false\n"
+            "    @Binding var isPresented: Bool\n    @AppStorage(\"k\") private var isOn = true\n"
+            "    @State private var isHovered = false\n}\n"
+        )
+        self.assertEqual(flags_in(source, set(range(1, 8))), [])
+
+    def test_computed_static_and_nested_type_flags_are_kept_apart(self):
+        source = (
+            "struct Outer {\n    var isOpen = false\n    var isAnyOpen: Bool { isOpen }\n"
+            "    static var isDebug = false\n    struct Inner {\n        var isLocked = false\n    }\n}\n"
+        )
+        self.assertEqual(flags_in(source, set(range(1, 9))), [])
+
+    def test_wire_models_and_data_packages_pass(self):
+        model = "struct Share: Codable {\n    var isPublic: Bool\n    var isExpired: Bool\n}\n"
+        self.assertEqual(flags_in(model, {2, 3}), [])
+        lines = [(2, "    var isPublic = false"), (3, "    var isExpired = false")]
+        source = "struct Share {\n    var isPublic = false\n    var isExpired = false\n}\n"
+        self.assertEqual(check.check_flag_clusters("Packages/CoreModels/Sources/CoreModels/Share.swift", lines, source), [])
+
+    def test_component_gallery_demos_pass(self):
+        lines = [(2, "    @State private var isOpen = false"), (3, "    @State private var isHovered = false")]
+        path = "Packages/DesignSystem/Sources/DesignSystem/Playground/Gallery.swift"
+        self.assertEqual(check.check_flag_clusters(path, lines, self.VIEW), [])
+
+    def test_braces_in_strings_do_not_end_a_type(self):
+        source = 'struct State {\n    var title = "}"\n    var isOpen = false\n    var isBusy = false\n}\n'
+        self.assertEqual(len(flags_in(source, {4})), 1)
 
 
 class SecretTests(unittest.TestCase):

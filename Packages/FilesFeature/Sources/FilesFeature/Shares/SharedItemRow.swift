@@ -16,7 +16,6 @@ private enum Constants {
     }
 
     static let sharerAvatarSize: CGFloat = 20
-    static let expiredOpacity: Double = .opacityDim
 }
 
 /// One shared file or folder on the Shared list: icon, name and parent folder, who each share
@@ -27,7 +26,6 @@ struct SharedItemRow: View {
     let serverURL: URL
     let isByMe: Bool
     let isDeleting: Bool
-    /// A hairline above the row, inset to the text, between items.
     var shouldShowDivider = false
     let onTap: () -> Void
 
@@ -36,14 +34,14 @@ struct SharedItemRow: View {
             HStack(alignment: .top, spacing: .space12) {
                 SharedItemIcon(share: item.shares[0], name: item.name, serverURL: serverURL, isByMe: isByMe)
                     .frame(width: Constants.iconSize, height: Constants.iconSize)
-                    .opacity(item.isExpired ? Constants.expiredOpacity : 1)
+                    .dimmedWhenExpired(item.isExpired)
 
                 VStack(alignment: .leading, spacing: .space4) {
                     HStack(alignment: .top, spacing: .space8) {
                         Text(item.title)
                             .type(.body2(.semibold), style: .primaryOnSurface)
                             .lineLimit(2)
-                            .opacity(item.isExpired ? Constants.expiredOpacity : 1)
+                            .dimmedWhenExpired(item.isExpired)
                         Spacer(minLength: .space4)
                         if isByMe {
                             SharedAudienceBadgeRow(badges: item.badges)
@@ -52,7 +50,7 @@ struct SharedItemRow: View {
                     locationText
                     if !isByMe, let sharer = item.badges.first?.people.first {
                         AvatarView.person(sharer.name, size: Constants.sharerAvatarSize)
-                            .opacity(item.isExpired ? Constants.expiredOpacity : 1)
+                            .dimmedWhenExpired(item.isExpired)
                             .accessibilityLabel(sharer.name)
                     }
                     if let daysLeft {
@@ -98,7 +96,6 @@ struct SharedItemRow: View {
     }
 }
 
-/// Folder glyph, a real thumbnail for a By me image, otherwise the per format type icon.
 struct SharedItemIcon: View {
     let share: Share
     let name: String
@@ -110,7 +107,7 @@ struct SharedItemIcon: View {
         if share.isDirectory {
             IconKit.folderFill
                 .resizable().scaledToFit()
-                .foregroundStyle(Color.accentText)
+                .foregroundStyle(Color.accent)
                 .frame(width: folderGlyphSize, height: folderGlyphSize)
         } else if let thumbnailPath {
             ThumbnailImage(

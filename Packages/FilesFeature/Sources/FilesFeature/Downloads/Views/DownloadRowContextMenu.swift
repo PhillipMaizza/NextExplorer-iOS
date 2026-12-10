@@ -31,6 +31,5 @@ struct DownloadRowContextMenu: View {
         } label: {
             Label { Text(L10n.Common.delete) } icon: { MenuIcon.delete.image }
         }
-        .tint(.negative)
     }
 }

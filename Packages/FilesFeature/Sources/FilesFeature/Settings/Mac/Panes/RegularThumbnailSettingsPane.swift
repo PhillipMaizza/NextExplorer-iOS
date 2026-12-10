@@ -1,0 +1,94 @@
+import ComposableArchitecture
+import CoreModels
+import DesignSystem
+import Localization
+import SwiftUI
+
+private enum Metrics {
+    static let sizeStep = 8
+    static let qualityStep = 5
+    static let concurrencyStep = 1
+    static let qualityRowHeight: CGFloat = .size64
+    static let qualityValueWidth: CGFloat = .size32
+}
+
+struct RegularThumbnailSettingsPane: View {
+    @Bindable var store: StoreOf<ThumbnailSettingsFeature>
+
+    var body: some View {
+        FormPage {
+            if store.isUnavailable {
+                DSNote(L10n.ThumbnailSettings.unavailable, kind: .info)
+            } else if store.phase == .loading, store.loaded == nil {
+                RegularSpinner()
+                    .frame(maxWidth: .infinity)
+            } else {
+                settingsGroup
+                if let error = store.errorMessage ?? store.phase.errorMessage {
+                    DSNote(error, kind: .error)
+                }
+            }
+        }
+        .disabled(store.isSaving)
+        .onAppear { store.send(.onAppear) }
+    }
+
+    private var settingsGroup: some View {
+        FormGroup {
+            RegularSwitchRow(
+                L10n.ThumbnailSettings.enable,
+                help: L10n.ThumbnailSettings.enableHelp,
+                isOn: $store.draft.isEnabled.sending(\.enabledChanged)
+            )
+            Group {
+                FormRow {
+                    FormRowTitle(
+                        title: L10n.ThumbnailSettings.quality,
+                        subtitle: L10n.ThumbnailSettings.qualityHelp
+                    )
+                } control: {
+                    HStack(spacing: .space12) {
+                        RegularSlider(
+                            label: L10n.ThumbnailSettings.quality,
+                            value: store.draft.quality,
+                            range: ThumbnailSettings.qualityRange,
+                            step: Metrics.qualityStep
+                        ) {
+                            store.send(.qualityChanged($0))
+                        }
+                        Text(store.draft.quality, format: .number)
+                            .type(.body2(.regular), style: .secondary)
+                            .monospacedDigit()
+                            .frame(width: Metrics.qualityValueWidth, alignment: .trailing)
+                    }
+                }
+                .frame(minHeight: Metrics.qualityRowHeight)
+                RegularStepperRow(
+                    L10n.ThumbnailSettings.maxDimension,
+                    help: L10n.ThumbnailSettings.maxDimensionHelp,
+                    value: store.draft.size,
+                    range: ThumbnailSettings.sizeRange,
+                    step: Metrics.sizeStep
+                ) { store.send(.sizeChanged($0)) }
+                RegularStepperRow(
+                    L10n.ThumbnailSettings.concurrency,
+                    help: L10n.ThumbnailSettings.concurrencyHelp,
+                    value: store.draft.concurrency,
+                    range: ThumbnailSettings.concurrencyRange,
+                    step: Metrics.concurrencyStep
+                ) { store.send(.concurrencyChanged($0)) }
+            }
+            .disabled(!store.draft.isEnabled)
+        }
+    }
+}
+
+#Preview("Thumbnails") {
+    var state = ThumbnailSettingsFeature
+        .State(serverURL: ServerSettingsPreview.serverURL)
+    state.loaded = ThumbnailSettings()
+    state.draft = ThumbnailSettings()
+    state.phase = .loaded
+    return RegularThumbnailSettingsPane(store: Store(initialState: state) { ThumbnailSettingsFeature() })
+        .previewCanvas(.settingsWindow)
+}

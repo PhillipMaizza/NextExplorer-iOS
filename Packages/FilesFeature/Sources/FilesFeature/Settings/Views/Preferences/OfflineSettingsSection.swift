@@ -6,8 +6,6 @@ import Localization
 import SwiftUI
 
 private enum Constants {
-    static let fullOpacity: Double = 1.0
-    static let disabledOpacity: Double = .opacityHalf
     static let progressSpacing: CGFloat = .space8
     static let statusPulseOpacity: Double = 0.55
     static let statusPulseDuration: Double = 1.1
@@ -47,7 +45,7 @@ struct OfflineSettingsSection: View {
                             store.send(.offlineDownloadButtonTapped)
                         }
                         .disabled(progress.isActive)
-                        .opacity(progress.isActive ? Constants.disabledOpacity : Constants.fullOpacity)
+                        .settingsDimmed(progress.isActive)
                         if progress.phase == .waitingForNetwork {
                             OfflineWaitingNote(onResync: store
                                 .offlineSize > 0 ? { store.send(.resyncOfflineTapped) } : nil)
@@ -60,8 +58,7 @@ struct OfflineSettingsSection: View {
                 }
 
                 if case let .failed(message) = progress.phase {
-                    Text(message)
-                        .type(.body3(.regular), style: .error)
+                    DSNote(message, kind: .error)
                 }
 
                 if !progress.isActive, store.offlineSize > 0 {
@@ -117,7 +114,7 @@ struct OfflineSettingsSection: View {
 
     private var progressRow: some View {
         VStack(alignment: .leading, spacing: Constants.progressSpacing) {
-            Text(statusText)
+            Text(progress.barTitle)
                 .type(.body3(.regular), style: .secondary)
                 .lineLimit(1)
                 // A slow breathing fade while a sync runs, so the row reads as actively working.
@@ -154,21 +151,10 @@ struct OfflineSettingsSection: View {
         }
         .padding(.vertical, .space4)
     }
-
-    private var statusText: String {
-        switch progress.phase {
-        case .preparing:
-            L10n.Offline.preparing
-        case .downloading where !progress.currentName.isEmpty:
-            L10n.Offline.downloadingName(progress.currentName)
-        default:
-            L10n.Offline.preparing
-        }
-    }
 }
 
 private enum PreviewFixture {
-    static let serverURL = URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/")
+    static let serverURL = SampleServer.url
     static let user = User.preview
     static let offlineSizeBytes: Int64 = 48_000_000
     static let filesTotal = 12
@@ -185,7 +171,7 @@ private func offlinePreviewStore(
         $0.filesTotal = PreviewFixture.filesTotal
         $0.filesDone = PreviewFixture.filesDone
         $0.unitsDone = Double(PreviewFixture.filesDone)
-        $0.currentName = "report.pdf"
+        $0.currentName = SampleName.reportPDF
     }
     var state = SettingsFeature.State(serverURL: PreviewFixture.serverURL, user: PreviewFixture.user)
     state.offlineSize = offlineSize
@@ -219,7 +205,7 @@ private func offlinePreviewStore(
 
 #Preview("Offline: failed") {
     List { OfflineSettingsSection(
-        store: offlinePreviewStore(phase: .failed("The server could not be reached.")),
+        store: offlinePreviewStore(phase: .failed(ServerSettingsPreview.errorMessage)),
         filter: SettingsSearchFilter(query: "")
     ) }
 }

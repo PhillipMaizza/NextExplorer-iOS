@@ -1,5 +1,6 @@
 import ClientCertificateFeature
 import ComposableArchitecture
+import CoreModels
 import DesignSystem
 import Localization
 import SwiftUI
@@ -47,7 +48,8 @@ extension ClientCertificateFeature.Status {
 
 #Preview("Installed") {
     List {
-        SettingsClientCertificateRow(store: .settingsPreview(status: .installed(.init(subject: "Example iPhone"))))
+        SettingsClientCertificateRow(store: .settingsPreview(status: .installed(.init(subject: SampleName
+                .exampleIPhone))))
     }
 }
 
@@ -60,7 +62,7 @@ extension ClientCertificateFeature.Status {
 #Preview("Expiring soon") {
     List {
         SettingsClientCertificateRow(store: .settingsPreview(status: .installed(.init(
-            subject: "Example iPhone", expiresAt: Date().addingTimeInterval(3 * 24 * 60 * 60)
+            subject: SampleName.exampleIPhone, expiresAt: Date().addingTimeInterval(3 * TimeInterval.day)
         ))))
     }
 }
@@ -68,7 +70,7 @@ extension ClientCertificateFeature.Status {
 #Preview("Expired") {
     List {
         SettingsClientCertificateRow(store: .settingsPreview(status: .installed(.init(
-            subject: "Example iPhone", expiresAt: Date().addingTimeInterval(-24 * 60 * 60)
+            subject: SampleName.exampleIPhone, expiresAt: Date().addingTimeInterval(-TimeInterval.day)
         ))))
     }
 }
@@ -76,7 +78,7 @@ extension ClientCertificateFeature.Status {
 private extension StoreOf<SettingsFeature> {
     static func settingsPreview(status: ClientCertificateFeature.Status) -> StoreOf<SettingsFeature> {
         var state = SettingsFeature.State(
-            serverURL: URL(string: "https://files.example.com")!,
+            serverURL: ServerSettingsPreview.serverURL,
             user: .init(id: "1", username: "phillip", email: nil, roles: [])
         )
         state.clientCertificateStatus = status

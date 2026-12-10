@@ -1,9 +1,5 @@
+import CoreModels
 import SwiftUI
-
-private enum Constants {
-    static let iconSize: CGFloat = .iconSmall
-    static let titleSpacing: CGFloat = .space2
-}
 
 /// A labeled `Toggle` with a leading icon, the shape every settings style switch row in
 /// the app shares (dark mode, show hidden files, show thumbnails, ...). `subtitle` adds a
@@ -25,7 +21,7 @@ public struct DSToggleRow: View {
     public var body: some View {
         Toggle(isOn: $isOn) {
             Label {
-                VStack(alignment: .leading, spacing: Constants.titleSpacing) {
+                VStack(alignment: .leading, spacing: .space2) {
                     Text(title).type(.body2(.regular), style: .primaryOnSurface)
                     if let subtitle {
                         Text(subtitle).type(.body3(.regular), style: .secondary)
@@ -36,7 +32,7 @@ public struct DSToggleRow: View {
                     .resizable()
                     .scaledToFit()
                     .foregroundStyle(Color.secondaryDS)
-                    .frame(width: Constants.iconSize, height: Constants.iconSize)
+                    .frame(width: .iconSmall, height: .iconSmall)
             }
             #if os(macOS)
             // Stretch the label so the switch sits at the trailing edge, as on iOS, and let a
@@ -59,7 +55,7 @@ public struct DSToggleRow: View {
 #Preview {
     VStack(spacing: .space16) {
         DSToggleRow(title: "Dark Mode", icon: IconKit.darkMode, isOn: .constant(true))
-        DSToggleRow(title: "Show Hidden Files", icon: IconKit.eye, isOn: .constant(false))
+        DSToggleRow(title: SampleName.showHiddenFiles, icon: IconKit.eye, isOn: .constant(false))
         DSToggleRow(title: "Show Thumbnails", icon: IconKit.photo, isOn: .constant(true))
         DSToggleRow(
             title: "Remove Archives After Download",

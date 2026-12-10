@@ -91,35 +91,20 @@ public struct User: Codable, Equatable, Hashable, Identifiable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        id = try Self.decodeIDAsString(container, forKey: .id)
+        id = try container.stringOrInt(.id)
         // The server column is nullable, and the admin "edit user" form can blank it out
         // (`values.push(trimmed || null)`), so a later `/api/users` response could carry
         // `username: null`. That must not fail the decode of the whole list.
         username = (try? container.decodeIfPresent(String.self, forKey: .username)) ?? ""
         email = try container.decodeIfPresent(String.self, forKey: .email)
         displayName = try container.decodeIfPresent(String.self, forKey: .displayName)
-        roles = try container.decodeIfPresent([String].self, forKey: .roles) ?? []
+        roles = try container.value(.roles, [])
         isEmailVerified = (try? container.decodeIfPresent(Bool.self, forKey: .isEmailVerified)) ?? false
         createdAt = Self.decodeTimestamp(container, forKey: .createdAt)
         updatedAt = Self.decodeTimestamp(container, forKey: .updatedAt)
         authMethods = (try? container.decodeIfPresent([AuthMethod].self, forKey: .authMethods)) ?? []
         lockedUntil = Self.decodeTimestamp(container, forKey: .lockedUntil)
         isTwoFactorEnabled = (try? container.decodeIfPresent(Bool.self, forKey: .isTwoFactorEnabled)) ?? false
-    }
-
-    public func encode(to encoder: Encoder) throws {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(id, forKey: .id)
-        try container.encode(username, forKey: .username)
-        try container.encodeIfPresent(email, forKey: .email)
-        try container.encodeIfPresent(displayName, forKey: .displayName)
-        try container.encode(roles, forKey: .roles)
-        try container.encode(isEmailVerified, forKey: .isEmailVerified)
-        try container.encodeIfPresent(createdAt, forKey: .createdAt)
-        try container.encodeIfPresent(updatedAt, forKey: .updatedAt)
-        try container.encode(authMethods, forKey: .authMethods)
-        try container.encodeIfPresent(lockedUntil, forKey: .lockedUntil)
-        try container.encode(isTwoFactorEnabled, forKey: .isTwoFactorEnabled)
     }
 
     /// `createdAt` and `updatedAt` are metadata the admin user list shows and nothing else
@@ -138,18 +123,5 @@ public struct User: Codable, Equatable, Hashable, Identifiable, Sendable {
             return nil
         }
         return ServerTimestamp.date(from: raw)
-    }
-
-    /// The server's `id` type isn't confirmed (DB auto increment integer vs. string):
-    /// accept either rather than fail decoding over it.
-    private static func decodeIDAsString(
-        _ container: KeyedDecodingContainer<CodingKeys>,
-        forKey key: CodingKeys
-    ) throws -> String {
-        if let stringValue = try? container.decode(String.self, forKey: key) {
-            return stringValue
-        }
-        let intValue = try container.decode(Int.self, forKey: key)
-        return String(intValue)
     }
 }

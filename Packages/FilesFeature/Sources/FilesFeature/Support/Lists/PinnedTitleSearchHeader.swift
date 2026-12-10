@@ -5,7 +5,6 @@ import Localization
 import SwiftUI
 
 private enum Constants {
-    /// Height of the fade tail under the header.
     static let fadeHeight: CGFloat = .space8
 }
 
@@ -42,6 +41,7 @@ struct PinnedTitleSearchHeader<Accessory: View>: View {
     /// spinner (a thin bar under the header on the Mac, whose field is in the toolbar), so a list
     /// already on screen still says a newer answer is coming.
     var isSearchPending: Bool = false
+    var inspector: InspectorToggle?
     /// Rendered below the search field, e.g. a search scope segmented control plus type filter
     /// chips while searching.
     @ViewBuilder var accessory: () -> Accessory
@@ -52,6 +52,7 @@ struct PinnedTitleSearchHeader<Accessory: View>: View {
         @State private var isOnScreen = false
     #endif
     @Environment(\.areSelectionIndicatorsShown) private var areSelectionIndicatorsShown
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     #if os(iOS)
         /// The selection count is up on the screen on show: the moment slide to select can be tried.
@@ -66,42 +67,45 @@ struct PinnedTitleSearchHeader<Accessory: View>: View {
     }
 
     var body: some View {
-        #if os(macOS)
-            VStack(alignment: .leading, spacing: 0) {
-                MacPaneHeader(
-                    title: shownTitle,
-                    subtitle: subtitle,
-                    crumbs: crumbs,
-                    onCrumbTapped: onCrumbTapped,
-                    inset: MacPaneInset.sectionHeader,
-                    bottom: MacPaneInset.listGap
-                )
-                accessory()
-            }
-            .frame(maxWidth: .infinity)
-            .background(Color.macCard)
-            .overlay(alignment: .bottom) {
-                if isSearchPending {
-                    ProgressView()
-                        .progressViewStyle(.linear)
-                        .controlSize(.small)
-                        .tint(Color.accent)
-                        .accessibilityLabel(L10n.Common.loading)
-                        .allowsHitTesting(false)
-                }
-            }
-            .focusedSceneValue(\.macSearchText, shouldShowSearchField ? $searchText : nil)
-        #else
-            header
-                .onAppear { isOnScreen = true }
-                .onDisappear { isOnScreen = false }
-                // ⌘F from a keyboard focuses the field of the screen on show.
-                .onChange(of: searchFocusRequests) {
-                    if isOnScreen, shouldShowSearchField {
-                        isFocused = true
+        if isRegularLayout {
+            regularHeader
+        } else {
+            #if os(iOS)
+                header
+                    .onAppear { isOnScreen = true }
+                    .onDisappear { isOnScreen = false }
+                    // ⌘F from a keyboard focuses the field of the screen on show.
+                    .onChange(of: searchFocusRequests) {
+                        if isOnScreen, shouldShowSearchField {
+                            isFocused = true
+                        }
                     }
-                }
-        #endif
+            #endif
+        }
+    }
+
+    private var regularHeader: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            PaneHeader(
+                title: shownTitle,
+                subtitle: subtitle,
+                crumbs: crumbs,
+                onCrumbTapped: onCrumbTapped,
+                inset: PaneInset.sectionHeader,
+                bottom: PaneInset.listGap
+            )
+            accessory()
+        }
+        .frame(maxWidth: .infinity)
+        .background(Color.regularCard)
+        .overlay(alignment: .bottom) {
+            if isSearchPending {
+                RegularProgressBar(value: nil)
+                    .accessibilityLabel(L10n.Common.loading)
+                    .allowsHitTesting(false)
+            }
+        }
+        .paneSearch(shouldShowSearchField ? $searchText : nil, prompt: prompt, inspector: inspector)
     }
 
     private var header: some View {
@@ -172,8 +176,6 @@ struct PinnedTitleSearchHeader<Accessory: View>: View {
                 .textInputAutocapitalization(.never)
                 .submitLabel(.search)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Search.field)
-            // Trailing clear (x) button appears whenever there's text. The type filter now lives
-            // in chips below the field (Browse search), so it no longer contends for this slot.
             if !searchText.isEmpty {
                 Button {
                     searchText = ""
@@ -204,7 +206,8 @@ extension PinnedTitleSearchHeader where Accessory == EmptyView {
         extraTopPadding: CGFloat = 0,
         shouldShowSearchField: Bool = true,
         shouldFadeIntoContent: Bool = true,
-        isSearchPending: Bool = false
+        isSearchPending: Bool = false,
+        inspector: InspectorToggle? = nil
     ) {
         self.init(
             title: title,
@@ -215,25 +218,23 @@ extension PinnedTitleSearchHeader where Accessory == EmptyView {
             extraTopPadding: extraTopPadding,
             shouldShowSearchField: shouldShowSearchField,
             shouldFadeIntoContent: shouldFadeIntoContent,
-            isSearchPending: isSearchPending
+            isSearchPending: isSearchPending,
+            inspector: inspector
         ) { EmptyView() }
     }
 }
 
-#if os(macOS)
-    /// Focuses the visible screen's search field; published by `PinnedTitleSearchHeader`.
-    public struct FocusSearchAction {
-        let perform: () -> Void
+public struct FocusSearchAction {
+    let perform: () -> Void
 
-        public func callAsFunction() {
-            perform()
-        }
+    public func callAsFunction() {
+        perform()
     }
+}
 
-    public extension FocusedValues {
-        @Entry var focusSearchField: FocusSearchAction?
-    }
-#endif
+public extension FocusedValues {
+    @Entry var focusSearchField: FocusSearchAction?
+}
 
 #if os(iOS)
     /// ⌘F on an iPad keyboard: the screen on show focuses its search field.

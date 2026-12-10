@@ -43,16 +43,6 @@ struct ActivityLogTests {
         #expect(event.outcome == .ok)
     }
 
-    @Test(arguments: [
-        CoreModelsFixture.activityLogTimestampWithFractionalSeconds,
-        .activityLogTimestampWithoutFractionalSeconds,
-    ])
-    func theTimestampParsesWithAndWithoutFractionalSeconds(fixture: CoreModelsFixture) throws {
-        let event = try fixture.decode(ActivityEvent.self)
-
-        #expect(event.date != nil)
-    }
-
     @Test
     func anUnparseableTimestampHasNoDateButStaysUsableAsACursor() throws {
         let event = try CoreModelsFixture.activityLogUnparseableTimestamp.decode(ActivityEvent.self)

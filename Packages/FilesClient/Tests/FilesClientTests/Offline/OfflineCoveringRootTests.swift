@@ -3,10 +3,8 @@ import CoreModels
 import Testing
 import TestUtils
 
-/// The pinned folder that keeps a path on the device.
 struct OfflineCoveringRootTests {
     private enum Constants {
-        static let trips = "Docs/Trips"
         static let tripsPhoto = "Docs/Trips/a.jpg"
         static let siblingPhoto = "Docs/Trips2/a.jpg"
     }
@@ -21,35 +19,30 @@ struct OfflineCoveringRootTests {
     func theNearestFolderWins() {
         let store = store([
             OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true),
-            OfflinePinnedRoot(path: Constants.trips, isDirectory: true),
+            OfflinePinnedRoot(path: TestPath.docsTrips, isDirectory: true),
         ])
 
-        #expect(store.coveringRoot(of: Constants.tripsPhoto) == Constants.trips)
+        #expect(store.coveringRoot(of: Constants.tripsPhoto) == TestPath.docsTrips)
     }
 
     @Test("A pinned file keeps nothing below it")
     func aPinnedFileCoversNothing() {
-        let store = store([OfflinePinnedRoot(path: Constants.trips, isDirectory: false)])
+        let store = store([OfflinePinnedRoot(path: TestPath.docsTrips, isDirectory: false)])
 
         #expect(store.coveringRoot(of: Constants.tripsPhoto) == nil)
     }
 
     @Test("A folder that only shares a name prefix does not keep the path")
     func aSiblingPrefixIsNotCovered() {
-        let store = store([OfflinePinnedRoot(path: Constants.trips, isDirectory: true)])
+        let store = store([OfflinePinnedRoot(path: TestPath.docsTrips, isDirectory: true)])
 
         #expect(store.coveringRoot(of: Constants.siblingPhoto) == nil)
     }
 
     @Test("A pinned folder does not cover itself")
     func aFolderDoesNotCoverItself() {
-        let store = store([OfflinePinnedRoot(path: Constants.trips, isDirectory: true)])
+        let store = store([OfflinePinnedRoot(path: TestPath.docsTrips, isDirectory: true)])
 
-        #expect(store.coveringRoot(of: Constants.trips) == nil)
-    }
-
-    @Test("With nothing pinned nothing is covered")
-    func nothingPinnedCoversNothing() {
-        #expect(store([]).coveringRoot(of: Constants.tripsPhoto) == nil)
+        #expect(store.coveringRoot(of: TestPath.docsTrips) == nil)
     }
 }

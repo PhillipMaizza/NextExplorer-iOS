@@ -7,9 +7,10 @@ import SwiftUI
 struct BrowseSelectionToolbar: ToolbarContent {
     let store: StoreOf<BrowseFeature>
     let onShareLink: (FileItem) -> Void
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     var body: some ToolbarContent {
-        if store.isSelecting {
+        if store.isSelecting, !isRegularLayout {
             #if os(iOS)
                 ToolbarItem(placement: .bottomBar) {
                     Spacer()
@@ -18,22 +19,31 @@ struct BrowseSelectionToolbar: ToolbarContent {
             // One menu holds every action, and only once something is picked.
             if store.hasSelectionOnScreen {
                 ToolbarItem(placement: .selectionBar) {
-                    SelectionActionsMenu(
-                        availability: store.selectionAvailability,
-                        onInfo: { store.send(.infoTapped($0)) },
-                        onRename: { store.send(.renameTapped($0)) },
-                        onShareLink: onShareLink,
-                        onShareKept: { store.send(.keptShareTapped(store.selectedItems)) },
-                        onCopy: { store.send(.bulkCopyTapped, animation: DSMotion.listDiff) },
-                        onMove: { store.send(.bulkMoveTapped, animation: DSMotion.listDiff) },
-                        onSave: { store.send(.bulkDownloadTapped) },
-                        onOffline: { store.send(.bulkOfflineTapped) },
-                        onFavorite: { store.send(.bulkFavoriteTapped) },
-                        onDelete: { store.send(.bulkDeleteTapped) }
-                    )
+                    BrowseSelectionActionsMenu(store: store, onShareLink: onShareLink)
                 }
             }
         }
+    }
+}
+
+struct BrowseSelectionActionsMenu: View {
+    let store: StoreOf<BrowseFeature>
+    let onShareLink: (FileItem) -> Void
+
+    var body: some View {
+        SelectionActionsMenu(
+            availability: store.selectionAvailability,
+            onInfo: { store.send(.infoTapped($0)) },
+            onRename: { store.send(.renameTapped($0)) },
+            onShareLink: onShareLink,
+            onShareKept: { store.send(.keptShareTapped(store.selectedItems)) },
+            onCopy: { store.send(.bulkCopyTapped, animation: DSMotion.listDiff) },
+            onMove: { store.send(.bulkMoveTapped, animation: DSMotion.listDiff) },
+            onSave: { store.send(.bulkDownloadTapped) },
+            onOffline: { store.send(.bulkOfflineTapped) },
+            onFavorite: { store.send(.bulkFavoriteTapped) },
+            onDelete: { store.send(.bulkDeleteTapped) }
+        )
     }
 }
 

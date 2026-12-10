@@ -17,11 +17,17 @@ public struct AccessRulesFeature {
         /// the first load succeeds.
         public var loaded: [AccessRule]?
         public var drafts: IdentifiedArrayOf<AccessRule> = []
-        public var phase: DataPhase = .idle
-        public var isSaving = false
+        var phase: SettingsFormPhase = .idle
         /// Save failures only; a load failure lives in `phase`.
         public var errorMessage: String?
-        public var isUnavailable = false
+
+        var isSaving: Bool {
+            phase.isSaving
+        }
+
+        var isUnavailable: Bool {
+            phase.isUnavailable
+        }
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
@@ -69,16 +75,18 @@ public struct AccessRulesFeature {
         Reduce { state, action in
             switch action {
             case .onAppear:
-                state.phase = .loading
+                guard !state.isSaving else { return .none }
+                state.phase.beginReload()
                 state.errorMessage = nil
-                let serverURL = state.serverURL
-                let filesClient = filesClient
-                return .run { send in
-                    try await send(.settingsResponse(apiResult {
-                        try await filesClient.fetchSystemSettings(serverURL)
-                    }))
-                }
-                .cancellable(id: CancelID.load, cancelInFlight: true)
+                return .loadSettings(
+                    filesClient,
+                    serverURL: state.serverURL,
+                    cancelID: CancelID.load,
+                    response: { .settingsResponse($0) }
+                )
+
+            case .settingsResponse where state.isSaving:
+                return .none
 
             case let .settingsResponse(.success(settings)):
                 state.phase = .loaded
@@ -86,23 +94,23 @@ public struct AccessRulesFeature {
                 // indistinguishable from an admin with no rules, so treat a response that
                 // also lacks `thumbnails` as "not an admin".
                 if settings.thumbnails == nil, settings.accessRules.isEmpty {
-                    state.isUnavailable = true
+                    state.phase = .unavailable
                     return .none
                 }
                 if !state.isDirty {
                     state.loaded = settings.accessRules
-                    state.drafts = IdentifiedArray(
-                        settings.accessRules,
-                        id: \.id,
-                        uniquingIDsWith: { first, _ in first }
-                    )
+                    state.drafts = IdentifiedArrayOf.firstWins(settings.accessRules)
                 } else {
                     state.loaded = settings.accessRules
                 }
                 return .none
 
             case let .settingsResponse(.failure(error)):
-                state.phase = .failed(error.userMessage)
+                if state.loaded == nil {
+                    state.phase.loadFailed(error.userMessage)
+                } else {
+                    state.errorMessage = error.userMessage
+                }
                 return .none
 
             case .addRuleTapped:
@@ -135,7 +143,7 @@ public struct AccessRulesFeature {
 
             case .saveTapped:
                 guard state.isSaveEnabled else { return .none }
-                state.isSaving = true
+                state.phase = .saving
                 state.errorMessage = nil
                 let serverURL = state.serverURL
                 let rules = state.drafts.elements.filter { !$0.isBlank }
@@ -146,15 +154,16 @@ public struct AccessRulesFeature {
                     }))
                 }
                 .cancellable(id: CancelID.save, cancelInFlight: true)
+                .merge(with: .cancel(id: CancelID.load))
 
             case let .saveResponse(.success(rules)):
-                state.isSaving = false
+                state.phase = .loaded
                 state.loaded = rules
-                state.drafts = IdentifiedArray(rules, id: \.id, uniquingIDsWith: { first, _ in first })
+                state.drafts = IdentifiedArrayOf.firstWins(rules)
                 return .send(.delegate(.saved))
 
             case let .saveResponse(.failure(error)):
-                state.isSaving = false
+                state.phase = .loaded
                 state.errorMessage = error.userMessage
                 return .none
 

@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import DesignSystem
 import Foundation
 import Localization
@@ -12,15 +13,18 @@ extension Character {
 }
 
 enum ServerSettingsPreview {
-    static let serverURL = URL(string: "https://files.example.com") ?? URL(fileURLWithPath: "/")
+    static let serverURL = SampleServer.filesURL
     static let errorMessage = "The server could not be reached."
+    static let excludedPaths = ExcludedPaths(
+        paths: [SampleName.backups, SampleName.tmpCache],
+        environmentPaths: [SampleName.nodeModules]
+    )
 }
 
 enum ServerSettingsMetrics {
     static let contentSpacing: CGFloat = .space32
     static let horizontalPadding: CGFloat = .space16
     static let rowSpacing: CGFloat = .space8
-    static let disabledOpacity: Double = .opacityHalf
     static let tagHorizontalPadding: CGFloat = .space8
     static let tagVerticalPadding: CGFloat = .space2
     static let tagFillOpacity: Double = .opacityWash
@@ -68,9 +72,9 @@ struct ServerSettingsPage<Content: View>: View {
                     .type(.body3(.regular), style: .secondary)
 
                 if isUnavailable {
-                    DSErrorCard(unavailableMessage)
+                    DSNote(unavailableMessage, kind: .error)
                 } else if let failureMessage {
-                    DSErrorCard(failureMessage)
+                    DSNote(failureMessage, kind: .error)
                     DSButton(L10n.Common.retry, icon: IconKit.retry, style: .secondary, action: onAppear)
                         .formActionAlignment()
                 } else {
@@ -78,7 +82,7 @@ struct ServerSettingsPage<Content: View>: View {
                         .disabled(isBusy)
 
                     if let errorMessage {
-                        DSErrorCard(errorMessage)
+                        DSNote(errorMessage, kind: .error)
                     }
                 }
             }
@@ -156,7 +160,7 @@ struct ChoiceRow: View {
         }
         .buttonStyle(DSPressableButtonStyle())
         .disabled(isDisabled)
-        .opacity(isDisabled ? ServerSettingsMetrics.disabledOpacity : 1)
+        .settingsDimmed(isDisabled)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .animation(DSMotion.stateFade, value: isSelected)
         .hapticFeedback(.selection, trigger: isSelected)
@@ -345,7 +349,7 @@ struct ExcludedPathsEditor: View {
                 }
             }
         }
-        .opacity(isEnabled ? 1 : ServerSettingsMetrics.disabledOpacity)
+        .settingsDimmed(!isEnabled)
         .disabled(!isEnabled)
     }
 

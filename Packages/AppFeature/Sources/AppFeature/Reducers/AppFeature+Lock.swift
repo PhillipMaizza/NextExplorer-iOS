@@ -28,11 +28,9 @@ extension AppFeature {
         case .destination(.locked(.delegate(.signOutRequested))):
             return signOutLocked(state)
         case let .destination(.locked(.delegate(.switchAccount(accountID)))):
-            let authClient = authClient
-            return .run { send in
-                guard let credentials = try? await authClient.switchAccount(accountID) else { return }
-                await send(.activateAccount(credentials))
-            }
+            return switchFromLock(to: accountID)
+        case let .destination(.locked(.delegate(.addAccountRequested(serverURL)))):
+            return presentAddAccount(&state, on: serverURL)
         case let .lockedAccountSignedOut(next):
             guard let next else {
                 return teardownToLogin(&state, removesClientCertificates: true)
@@ -66,6 +64,21 @@ extension AppFeature {
             .send(.lockShown(account)),
             lockDue
         )
+    }
+
+    private func switchFromLock(to accountID: String) -> Effect<Action> {
+        let authClient = authClient
+        return .run { send in
+            do {
+                guard let credentials = try await authClient.switchAccount(accountID) else {
+                    await send(.destination(.locked(.switchFailed)))
+                    return
+                }
+                await send(.activateAccount(credentials))
+            } catch {
+                await send(.destination(.locked(.switchFailed)))
+            }
+        }
     }
 
     private func showLock(_ state: inout State, account: AccountSummary) {
@@ -114,7 +127,13 @@ extension AppFeature {
                 knownIDs: Set(state.accounts.map(\.id))
             )
         }
-        return unlock(&state, user: user, serverURL: serverURL, accountID: accountID)
+        return unlock(
+            &state,
+            user: user,
+            serverURL: serverURL,
+            accountID: accountID,
+            isFlooded: lock.signIn != nil
+        )
     }
 
     private func signOutLocked(_ state: State) -> Effect<Action> {
@@ -136,25 +155,29 @@ extension AppFeature {
         _ state: inout State,
         user: User,
         serverURL: URL,
-        accountID: String
+        accountID: String,
+        isFlooded: Bool
     ) -> Effect<Action> {
-        if state.sessionDidExpire {
-            state.$sessionDidExpire.withLock { $0 = false }
-        }
-        CacheAccountScope.set(accountID)
-        pendingAccountWipes.remove(accountID)
+        state.clearSessionExpiry()
+        enterAccountScope(accountID)
         let recordOwner = beginDownloadScope(
             &state,
             accountID: accountID,
             serverURL: serverURL,
             userID: user.id
         )
-        withAnimation(DSMotion.contentReveal) {
-            state.destination = .authenticated(AuthenticatedFeature.State(
-                serverURL: serverURL,
-                user: user,
-                launchFolder: launchFolders.load(accountID)
-            ))
+        let unlocked = AuthenticatedFeature.State(
+            serverURL: serverURL,
+            user: user,
+            launchFolder: launchFolders.load(accountID)
+        )
+        if isFlooded {
+            state.didAuthenticateFromLogin = true
+            state.destination = .authenticated(unlocked)
+        } else {
+            withAnimation(DSMotion.contentReveal) {
+                state.destination = .authenticated(unlocked)
+            }
         }
         return .merge(refreshAccounts, recordOwner, finishAccountWipes)
     }
@@ -167,11 +190,19 @@ extension AppFeature {
         let authClient = authClient
         return .concatenate(
             .run { send in
-                if !knownIDs.contains(accountID) {
-                    _ = try? await authClient.removeAccount(accountID)
+                var isRestored = true
+                do {
+                    if !knownIDs.contains(accountID) {
+                        _ = try await authClient.removeAccount(accountID)
+                    }
+                    _ = try await authClient.switchAccount(lockedID)
+                } catch {
+                    isRestored = false
                 }
-                _ = try? await authClient.switchAccount(lockedID)
                 await send(.destination(.locked(.otherAccountRefused)))
+                if !isRestored {
+                    await send(.destination(.locked(.switchFailed)))
+                }
             },
             refreshAccounts
         )

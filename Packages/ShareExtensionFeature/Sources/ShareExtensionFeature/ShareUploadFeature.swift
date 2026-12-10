@@ -13,12 +13,11 @@ import ShareUploads
 /// starts on its own, so one tap on NextExplorer in the share sheet is all it takes.
 @Reducer
 public struct ShareUploadFeature {
-    private enum Constants {
+    enum Constants {
         /// Long enough to read "Uploading in the background" before the sheet goes.
         static let closeDelay: Duration = .seconds(1.5)
         /// With VoiceOver or Switch Control running, long enough to hear the result and act on it.
         static let assistiveCloseDelay: Duration = .seconds(8)
-        static let notFoundStatusCode = 404
     }
 
     public enum Phase: Hashable, Sendable {
@@ -57,147 +56,25 @@ public struct ShareUploadFeature {
     public struct State: Equatable, Sendable {
         public var phase: Phase = .loading
         public var itemCount = 0
-        /// How many of them are Live Photos, whose motion video goes along with the still.
         public var livePhotoCount = 0
         /// How many items the running preparation pass reads (a retry reads only the failures).
         public var preparingTotal = 0
         public var progress = PreparationProgress()
-        /// How many files are staged and waiting, across every pass.
         public var stagedCount = 0
         /// How many of them are too big to send from here and wait for the app.
         public var deferredCount = 0
-        /// The items the last pass could not prepare, by name.
         public var failures: [ItemFailure] = []
         public var notice: Notice?
         public var credentials: SessionCredentials?
-        /// Every signed in account, to pick which one receives the files.
         public var accounts: [SessionCredentials] = []
         /// `""` until a folder is chosen: the server refuses uploads to the root.
         public var destination = ""
         /// Settings' "Upload Without Asking" for this account: uploads once the connection checks out.
         public var shouldUploadWithoutAsking = false
-        /// Each shared item's name, editable before the upload starts.
         public var names: [EditableItemName] = []
         @Presents public var folderPicker: DestinationPickerFeature.State?
 
         public init() {}
-
-        /// What the extension says once the files are handed over: files kept for the app need it opened.
-        public var startedMessage: String {
-            deferredCount > 0 ? L10n.ShareUpload.startedDeferred : L10n.ShareUpload.started
-        }
-
-        public var canUpload: Bool {
-            phase == .ready && credentials != nil && !destination.isEmpty && names.allSatisfy(\.isAcceptable)
-        }
-
-        /// Names can be changed until the files are being prepared.
-        public var canEditNames: Bool {
-            [.checking, .ready].contains(phase)
-        }
-
-        /// The name fields show while they can be edited, except on the way to an upload that starts on
-        /// its own, which would only flash them.
-        public var shouldShowNames: Bool {
-            !names.isEmpty && canEditNames && !shouldUploadWithoutAsking
-        }
-
-        /// The names the user changed, by item, for the staging pass to upload under.
-        var renames: [Int: String] {
-            Dictionary(uniqueKeysWithValues: names.enumerated().compactMap { index, name in
-                name.isEdited ? (index, name.trimmed) : nil
-            })
-        }
-
-        public var accountName: String {
-            credentials.map(Self.name(for:)) ?? ""
-        }
-
-        public var serverName: String {
-            credentials.map { $0.serverBaseURL.host() ?? $0.serverBaseURL.absoluteString } ?? ""
-        }
-
-        /// Several accounts are signed in: the account row becomes a picker.
-        public var canChooseAccount: Bool {
-            accounts.count > 1 && [.checking, .ready, .signedOut, .locked, .certificateRequired, .certificateRejected]
-                .contains(phase)
-        }
-
-        /// How much of the running preparation pass is done, 0 to 1.
-        public var preparationFraction: Double {
-            guard preparingTotal > 0 else { return 0 }
-            return min(1, (Double(progress.completed) + progress.fraction) / Double(preparingTotal))
-        }
-
-        /// Whether the account and folder rows are shown: while uploading, and read only after a
-        /// failed or partial pass, so the user still sees where the files were going.
-        public var shouldShowDetails: Bool {
-            [.checking, .ready, .preparing, .handingOff, .started, .partiallyPrepared, .failed].contains(phase)
-        }
-
-        /// Work is in flight and the main button shows a spinner instead of accepting taps.
-        public var isWorking: Bool {
-            [.checking, .preparing, .handingOff].contains(phase)
-        }
-
-        /// The item the running preparation pass is reading, counting from 1.
-        public var preparingStep: Int {
-            min(progress.completed + 1, preparingTotal)
-        }
-
-        /// What the footer's main button does in this phase, or `nil` when it has none. Return and
-        /// the prominent button follow it. A state only the app can fix offers opening it where
-        /// that is possible (the Mac) and nothing but the instruction where it is not.
-        public func primaryAction(canOpenApp: Bool) -> Control? {
-            switch phase {
-            case .checking, .ready, .preparing, .handingOff: .upload
-            case .partiallyPrepared: .uploadReady
-            case .failed: .retry
-            case .signedOut, .locked, .sessionUnreadable, .certificateRequired, .certificateRejected:
-                canOpenApp ? .openApp : nil
-            case .loading, .nothingToUpload, .started: nil
-            }
-        }
-
-        public func secondaryAction(canOpenApp: Bool) -> Control? {
-            switch phase {
-            case .partiallyPrepared: .retryFailed
-            case .signedOut, .locked, .sessionUnreadable, .certificateRequired, .certificateRejected:
-                canOpenApp ? .retry : nil
-            case .loading, .checking, .nothingToUpload, .ready, .preparing, .handingOff, .started, .failed: nil
-            }
-        }
-
-        /// "phillip · files.example.com".
-        public static func name(for credentials: SessionCredentials) -> String {
-            let host = credentials.serverBaseURL.serverHost
-            guard let name = AccountSummary.name(
-                fullName: credentials.displayName,
-                username: credentials.username,
-                email: credentials.email
-            ) else {
-                return host
-            }
-            return L10n.ShareUpload.accountSummary(name, host)
-        }
-    }
-
-    /// A button the footer can offer.
-    public enum Control: Equatable, Sendable {
-        case upload
-        case uploadReady
-        case retryFailed
-        case retry
-        case openApp
-
-        var action: Action {
-            switch self {
-            case .upload: .uploadTapped
-            case .uploadReady: .uploadReadyTapped
-            case .retryFailed, .retry: .retryTapped
-            case .openApp: .openAppTapped
-            }
-        }
     }
 
     public enum Action: Equatable {
@@ -231,24 +108,6 @@ public struct ShareUploadFeature {
         }
     }
 
-    public struct UploadFailure: Error, Equatable {}
-
-    public enum ConnectionCheck: Equatable, Sendable {
-        /// Signed in, or not reachable right now (the background upload waits for the network).
-        case usable
-        case signedOut
-        case certificateRequired
-        case certificateRejected
-    }
-
-    public enum DefaultFolderCheck: Equatable, Sendable {
-        /// The folder is there and takes uploads, or it can't be told right now (offline).
-        case usable
-        /// Deleted, moved, or no longer open to uploads for this account.
-        case unavailable
-        case signedOut
-    }
-
     @Dependency(\.authClient) var authClient
     @Dependency(\.filesClient) var filesClient
     @Dependency(\.uploadDefaults) var uploadDefaults
@@ -259,129 +118,6 @@ public struct ShareUploadFeature {
     @Dependency(\.shareAccessibility) var accessibility
 
     public init() {}
-
-    private enum CancelID { case upload, connection, folder, close }
-
-    /// Reads the session again, from a state that has none (first appearance, Try Again).
-    private func loadSession() -> Effect<Action> {
-        let authClient = authClient
-        let uploadDefaults = uploadDefaults
-        return .run { send in
-            do {
-                let credentials = try await authClient.loadSession()
-                let defaults = credentials.map { uploadDefaults.load($0.accountID) } ?? UploadDefaults()
-                await send(.accountsLoaded(authClient.listSessions()))
-                await send(.sessionLoaded(credentials, defaults))
-            } catch {
-                await send(.sessionUnreadable)
-            }
-        }
-    }
-
-    /// Checked before anything is staged, the one tap path included: an expired session or a
-    /// certificate problem would otherwise leave the uploads failing in the background.
-    private func checkConnection(_ credentials: SessionCredentials) -> Effect<Action> {
-        let authClient = authClient
-        return .run { send in
-            let check: ConnectionCheck
-            do {
-                _ = try await authClient.me(credentials.serverBaseURL)
-                check = .usable
-            } catch AuthClientError.sessionExpired {
-                check = .signedOut
-            } catch AuthClientError.clientCertificateRequired {
-                check = .certificateRequired
-            } catch AuthClientError.clientCertificateRejected {
-                check = .certificateRejected
-            } catch {
-                check = .usable
-            }
-            await send(.connectionChecked(accountID: credentials.accountID, check))
-        }
-        .cancellable(id: CancelID.connection, cancelInFlight: true)
-    }
-
-    /// Once, before an automatic upload: a default folder deleted or moved since it was chosen
-    /// would otherwise fail every file in the background.
-    private func checkDefaultFolder(_ credentials: SessionCredentials, path: String) -> Effect<Action> {
-        let filesClient = filesClient
-        return .run { send in
-            let check: DefaultFolderCheck
-            do {
-                let listing = try await filesClient.browse(credentials.serverBaseURL, path)
-                check = listing.access.canUpload ? .usable : .unavailable
-            } catch FilesClientError.server(statusCode: Constants.notFoundStatusCode),
-                FilesClientError.serverMessage(statusCode: Constants.notFoundStatusCode, _),
-                FilesClientError.forbidden
-            {
-                check = .unavailable
-            } catch FilesClientError.sessionExpired {
-                check = .signedOut
-            } catch {
-                if Task.isCancelled {
-                    return
-                }
-                check = .usable
-            }
-            await send(.defaultFolderChecked(accountID: credentials.accountID, check))
-        }
-        .cancellable(id: CancelID.folder, cancelInFlight: true)
-    }
-
-    private func prepare(
-        _ state: inout State,
-        credentials: SessionCredentials,
-        indexes: [Int]?
-    ) -> Effect<Action> {
-        state.phase = .preparing
-        state.failures = []
-        state.progress = PreparationProgress()
-        state.preparingTotal = indexes?.count ?? state.itemCount
-        let destination = state.destination
-        let renames = state.renames
-        let sharedItems = sharedItems
-        return .run { send in
-            do {
-                let report = try await sharedItems.prepare(credentials, destination, indexes, renames) { progress in
-                    Task { await send(.progressed(progress)) }
-                }
-                await send(.preparationFinished(.success(report)))
-            } catch {
-                // A cancellation nobody asked for (the pass gave up on its own) is a failure; one
-                // the store asked for (closing the sheet) is not.
-                if Task.isCancelled {
-                    return
-                }
-                await send(.preparationFinished(.failure(UploadFailure())))
-            }
-        }
-        .cancellable(id: CancelID.upload, cancelInFlight: true)
-    }
-
-    private func startBatch() -> Effect<Action> {
-        let sharedItems = sharedItems
-        return .run { send in
-            let deferred = sharedItems.deferredCount()
-            if deferred > 0 {
-                await send(.deferredCounted(deferred))
-            }
-            do {
-                try await send(.uploadResponse(.success(sharedItems.start())))
-            } catch {
-                await send(.uploadResponse(.failure(UploadFailure())))
-            }
-        }
-    }
-
-    private func discardBatch() -> Effect<Action> {
-        let sharedItems = sharedItems
-        return .run { _ in sharedItems.discard() }
-    }
-
-    private func announce(_ message: String) -> Effect<Action> {
-        let accessibility = accessibility
-        return .run { _ in accessibility.announce(message) }
-    }
 
     public var body: some ReducerOf<Self> {
         Reduce { state, action in

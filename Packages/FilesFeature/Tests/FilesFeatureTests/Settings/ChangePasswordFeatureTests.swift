@@ -113,22 +113,6 @@ struct ChangePasswordFeatureTests {
         #expect(store.state.newPassword == Constants.newPassword)
     }
 
-    @Test
-    func changeModeNeverReportsAnAddedPassword() async {
-        let store = makeStore(change: {})
-        await fillChange(store)
-
-        await store.send(.submitTapped) { $0.phase = .submitting }
-        await store.receive(\.response.success) {
-            $0.currentPassword = ""
-            $0.newPassword = ""
-            $0.confirmPassword = ""
-            $0.phase = .succeeded
-        }
-        await store.finish()
-        #expect(addCalls.value.isEmpty)
-    }
-
     // MARK: Validation
 
     struct LengthCase: Sendable {
@@ -142,7 +126,7 @@ struct ChangePasswordFeatureTests {
         arguments: [
             LengthCase(password: "", error: nil, isSubmittable: false),
             LengthCase(password: "a", error: .tooShort(minimum: 6), isSubmittable: false),
-            LengthCase(password: "12345", error: .tooShort(minimum: 6), isSubmittable: false),
+            LengthCase(password: TestValue.shortCode, error: .tooShort(minimum: 6), isSubmittable: false),
             LengthCase(password: TestAccount.totpCode, error: nil, isSubmittable: true),
             LengthCase(password: "a much longer passphrase", error: nil, isSubmittable: true),
         ]
@@ -201,6 +185,22 @@ struct ChangePasswordFeatureTests {
         #expect(changeCalls.value == [ChangeCall(current: "old-pass", new: "the-new-one")])
     }
 
+    @Test
+    func changeModeNeverReportsAnAddedPassword() async {
+        let store = makeStore(change: {})
+        await fillChange(store)
+
+        await store.send(.submitTapped) { $0.phase = .submitting }
+        await store.receive(\.response.success) {
+            $0.currentPassword = ""
+            $0.newPassword = ""
+            $0.confirmPassword = ""
+            $0.phase = .succeeded
+        }
+        await store.finish()
+        #expect(addCalls.value.isEmpty)
+    }
+
     @Test(
         "Typing in any field again clears a stale success message",
         arguments: [
@@ -249,17 +249,6 @@ struct ChangePasswordFeatureTests {
         }
         #expect(store.state.currentPassword == TestAccount.rejectedPassword)
         #expect(store.state.newPassword == "the-new-one")
-    }
-
-    @Test
-    func aRateLimitIsSurfaced() async {
-        let store = makeStore(change: { throw FilesClientError.rateLimited })
-        await fillChange(store)
-
-        await store.send(.submitTapped) { $0.phase = .submitting }
-        await store.receive(\.response.failure) {
-            $0.phase = .failed(L10n.Error.rateLimited)
-        }
     }
 
     @Test

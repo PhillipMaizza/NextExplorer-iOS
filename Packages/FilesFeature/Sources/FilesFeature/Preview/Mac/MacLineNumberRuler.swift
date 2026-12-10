@@ -109,6 +109,6 @@
             isEditable: false
         )
         .frame(width: 480, height: 320)
-        .background(Color.macCard)
+        .background(Color.regularCard)
     }
 #endif

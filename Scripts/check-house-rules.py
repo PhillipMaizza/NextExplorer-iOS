@@ -15,6 +15,11 @@ or an oversized file grows, so older code is never blocked; it is fixed when tou
                         openContextMenu, which scrolls the row in and reads the panel by its identifier
   bool name             a stored Bool not named as a question (is, has, should, can, did...); a server
                         field keeps its wire name as a CodingKeys raw value
+  flag cluster          a change adding mutable Bool state to a type that then owns two or more flags;
+                        model the states as one enum (a state machine). A view's flags are its @State;
+                        a reducer state, model or class counts its stored vars. Inputs (let, bindings,
+                        environment, storage, focus), Codable wire models and the CoreModels and client
+                        packages do not count
   view size             a view file over 400 lines, newly or growing
   test size             a test file over 600 lines, newly or growing
   missing preview       a new file declaring a View without a #Preview
@@ -69,7 +74,17 @@ BOOL_DECL = re.compile(r"\b(?:let|var)\s+(\w+)\s*:\s*Bool\b")
 BOOL_PREFIX = re.compile(
     r"^(is|are|has|had|should|can|could|may|did|does|will|was|were|shows|supports|needs|allows|requires|wants|must|uses)[A-Z]"
 )
+TYPE_DECL = re.compile(r"^\s*(?:@\w+(?:\([^)]*\))?\s+)*(?:(?:private|fileprivate|internal|public|package|final)\s+)*(struct|class|actor|enum|extension|protocol)\s+(\w+)")
+STORED_BOOL = re.compile(
+    r"^\s*(?P<wrappers>(?:@\w+(?:\([^)]*\))?\s+)*)(?:(?:private|fileprivate|internal|public|package)(?:\(set\))?\s+)*"
+    r"(?P<keyword>var|let)\s+(?P<name>\w+)\s*(?::\s*Bool\??\s*(?:=|$)|=\s*(?:true|false)\s*$)"
+)
+INPUT_WRAPPERS = re.compile(r"@(Binding|Environment|AppStorage|SceneStorage|FocusState|Shared|Entry|Dependency)\b")
+VIEW_LIKE = re.compile(r":[^{]*\b(View|ViewModifier|\w*Style|Layout|Shape|\w*Representable|App|Scene)\b")
+WIRE_MODEL = re.compile(r"\b(Codable|Decodable|Encodable)\b")
+DATA_PACKAGES = ("Packages/CoreModels/", "Packages/FilesClient/", "Packages/AuthClient/", "Packages/NetworkClient/")
 NEGATED_PLATFORM = re.compile(r"#(if|elseif)\s+!os\(")
+ITEM_REBUILD = re.compile(r"\bsupportsThumbnail:\s*\w+\.supportsThumbnail\b")
 BYTE_STREAM = re.compile(r"URLSession\.bytes|\.bytes\((for|from):")
 RIGHT_CLICK = re.compile(r"\.rightClick\(\)")
 MAC_UI_HELPERS = "NextExplorerUITests/MacUITestCase.swift"
@@ -131,11 +146,6 @@ def comment_of(text):
     return code[index:] if index >= 0 else None
 
 
-def code_of(text):
-    """The line without string literals and its trailing comment, so braces in either do not count."""
-    return re.sub(r'"(?:[^"\\]|\\.)*"', '""', text).split("//", 1)[0]
-
-
 def first_preview_line(content):
     for number, text in enumerate(content.splitlines(), start=1):
         if text.lstrip().startswith("#Preview"):
@@ -180,6 +190,8 @@ def check_lines(path, lines, content, denylist):
                 findings.append(f"{where}: literal equal to a DS token, use the token: {text.strip()}")
             if SYMBOL_LITERAL.search(code) and not in_preview and not path.endswith(ICON_CATALOG):
                 findings.append(f"{where}: symbol name literal, add it to IconKit: {text.strip()}")
+            if ITEM_REBUILD.search(code):
+                findings.append(f"{where}: FileItem rebuilt field by field drops fields, use changing(...)")
             if LOADING_FLAG.search(code) and "{" not in code:
                 findings.append(f"{where}: stored loading flag, model a DataPhase")
             for name in BOOL_DECL.findall(code):
@@ -194,6 +206,67 @@ def check_lines(path, lines, content, denylist):
             for term in terms:
                 if term in lowered:
                     findings.append(f"{where}: denylisted term")
+    return findings + check_flag_clusters(path, lines, content)
+
+
+def code_of(text):
+    """The line without string literals and its trailing comment, so braces in either do not count."""
+    return re.sub(r'"(?:[^"\\]|\\.)*"', '""', text).split("//", 1)[0]
+
+
+def is_owned_flag(match, is_view):
+    wrappers = match.group("wrappers")
+    if is_view:
+        return "@State" in wrappers
+    return match.group("keyword") == "var" and not INPUT_WRAPPERS.search(wrappers)
+
+
+def stored_bools(content):
+    """{type name: [(line number, property name)]} of the Bool flags each struct, class or actor owns
+    directly in its body: a view's @State, any other type's stored vars. Computed properties and statics
+    are left out."""
+    found, stack, depth, waiting = {}, [], 0, None
+    for number, text in enumerate(content.splitlines(), start=1):
+        code = code_of(text)
+        declared = TYPE_DECL.match(code) or waiting
+        waiting = None
+        if stack and depth == stack[-1][1]:
+            name, _, is_view = stack[-1]
+            match = STORED_BOOL.match(code)
+            if match and "static " not in code and is_owned_flag(match, is_view):
+                found.setdefault(name, []).append((number, match.group("name")))
+        for char in code:
+            if char == "{":
+                depth += 1
+                if declared:
+                    kind, name = declared.groups()
+                    counted = kind in ("struct", "class", "actor") and not WIRE_MODEL.search(code)
+                    stack.append((name if counted else None, depth, bool(VIEW_LIKE.search(code))))
+                    declared = None
+            elif char == "}":
+                if stack and depth == stack[-1][1]:
+                    stack.pop()
+                depth -= 1
+        if declared and "{" not in code:
+            waiting = declared
+    return {name: bools for name, bools in found.items() if name is not None}
+
+
+def check_flag_clusters(path, lines, content):
+    if content is None or not is_source(path) or path.startswith(DATA_PACKAGES) or "/Playground/" in path:
+        return []
+    added = {number for number, _ in lines}
+    findings = []
+    for type_name, bools in stored_bools(content).items():
+        if len(bools) < 2:
+            continue
+        names = ", ".join(name for _, name in bools)
+        for number, name in bools:
+            if number in added:
+                findings.append(
+                    f"{path}:{number}: {type_name} holds {len(bools)} stored Bools ({names}); "
+                    "model the states as one enum (a state machine)"
+                )
     return findings
 
 
@@ -327,10 +400,10 @@ def check_lint(changed):
     if not swift:
         return []
     findings = []
-    with tempfile.TemporaryDirectory() as temp:
+    with tempfile.TemporaryDirectory(dir=ROOT / ".git") as temp:
         into = pathlib.Path(temp)
-        materialize(tracked([".swiftformat", ".swiftlint.yml", *swift], None), None, into)
-        for command in (["swiftformat", "--lint", *swift], ["swiftlint", "lint", "--quiet", "--strict", "--force-exclude", *swift]):
+        materialize(tracked([".swiftformat", ".swiftlint.yml", ".swiftlint-baseline.json", *swift], None), None, into)
+        for command in (["swiftformat", "--lint", *swift], ["swiftlint", "lint", "--quiet", "--strict", "--force-exclude", "--baseline", ".swiftlint-baseline.json", *swift]):
             if shutil.which(command[0]) is None:
                 findings.append(f"{command[0]} is not installed")
                 continue

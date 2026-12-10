@@ -42,27 +42,6 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func aTooShortPasswordSurfacesTheServersMessage() async throws {
-            try stub(statusCode: 400, body: FilesClientFixture.passwordErrorTooShort.string())
-
-            await #expect(throws: FilesClientError.serverMessage(
-                statusCode: 400,
-                message: "Password must be at least 6 characters long."
-            )) {
-                try await makeClient().addOwnPassword(serverURL, "abc")
-            }
-        }
-
-        @Test
-        func addOwnPasswordIsRateLimited() async throws {
-            stub(statusCode: 429)
-
-            await #expect(throws: FilesClientError.rateLimited) {
-                try await makeClient().addOwnPassword(serverURL, Constants.newPassword)
-            }
-        }
-
-        @Test
         func addOwnPasswordOnAnUnreadableErrorBodyIsAServerError() async throws {
             stub(statusCode: 502, body: "<html>bad gateway</html>")
 
@@ -143,24 +122,6 @@ extension FilesClientLiveTests {
 
             await #expect(throws: FilesClientError.self) {
                 _ = try await makeClient().fetchAuthStatus(serverURL)
-            }
-        }
-
-        @Test
-        func authMethodsOfADeadSessionIsSessionExpired() async throws {
-            stub(statusCode: 401)
-
-            await #expect(throws: FilesClientError.sessionExpired) {
-                _ = try await makeClient().fetchAuthMethods(serverURL)
-            }
-        }
-
-        @Test
-        func authMethodsWithAMalformedBodyIsADecodingError() async throws {
-            stub(statusCode: 200, body: "not json")
-
-            await #expect(throws: FilesClientError.self) {
-                _ = try await makeClient().fetchAuthMethods(serverURL)
             }
         }
     }

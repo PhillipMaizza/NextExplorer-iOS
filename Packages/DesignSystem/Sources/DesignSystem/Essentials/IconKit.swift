@@ -11,6 +11,8 @@ public enum IconKit {
     public static let checkmark = Image(systemName: "checkmark")
     public static let close = Image(systemName: "xmark")
     public static let closeCircle = Image(systemName: "xmark.circle.fill")
+    public static let sidebarToggle = Image(systemName: "sidebar.left")
+    public static let inspectorToggle = Image(systemName: "sidebar.right")
     // `.backward`, not `.left`: the semantic variant auto mirrors under a right to left layout
     // (Arabic), so a back control points the correct way. `.left` is absolute and never flips.
     public static let back = Image(systemName: "chevron.backward")
@@ -22,21 +24,26 @@ public enum IconKit {
     public static let appearance = Image(systemName: "circle.lefthalf.filled")
     public static let logo = Image("logo", bundle: .module)
 
-    public static let macSidebarBrowse = Image("macSidebarBrowse", bundle: .module).renderingMode(.template)
-    public static let macSidebarFavorites = Image("macSidebarFavorites", bundle: .module).renderingMode(.template)
-    public static let macSidebarShared = Image("macSidebarShared", bundle: .module).renderingMode(.template)
-    public static let macSidebarOffline = Image("macSidebarOffline", bundle: .module).renderingMode(.template)
-    public static let macSidebarTrash = Image("macSidebarTrash", bundle: .module).renderingMode(.template)
-    public static let macToolbarSidebar = Image("macToolbarSidebar", bundle: .module).renderingMode(.template)
-    public static let macToolbarBack = Image("macToolbarBack", bundle: .module).renderingMode(.template)
-    public static let macToolbarForward = Image("macToolbarForward", bundle: .module).renderingMode(.template)
-    public static let macToolbarUp = Image("macToolbarUp", bundle: .module).renderingMode(.template)
-    public static let macToolbarSearch = Image("macToolbarSearch", bundle: .module).renderingMode(.template)
-    public static let macToolbarRefresh = Image("macToolbarRefresh", bundle: .module).renderingMode(.template)
-    public static let macToolbarInspector = Image("macToolbarInspector", bundle: .module).renderingMode(.template)
-    public static let macSidebarSettings = Image("macSidebarSettings", bundle: .module).renderingMode(.template)
-    public static let macSidebarHelp = Image("macSidebarHelp", bundle: .module).renderingMode(.template)
-    public static let macSidebarCoffee = Image("macSidebarCoffee", bundle: .module).renderingMode(.template)
+    public static let regularSidebarBrowse = Image("regularSidebarBrowse", bundle: .module).renderingMode(.template)
+    public static let regularSidebarFavorites = Image("regularSidebarFavorites", bundle: .module)
+        .renderingMode(.template)
+    public static let regularSidebarShared = Image("regularSidebarShared", bundle: .module).renderingMode(.template)
+    public static let regularSidebarOffline = Image("regularSidebarOffline", bundle: .module).renderingMode(.template)
+    public static let regularSidebarTrash = Image("regularSidebarTrash", bundle: .module).renderingMode(.template)
+    public static let regularToolbarSidebar = Image("regularToolbarSidebar", bundle: .module).renderingMode(.template)
+    public static let regularToolbarBack = Image("regularToolbarBack", bundle: .module).renderingMode(.template)
+    public static let regularToolbarForward = Image("regularToolbarForward", bundle: .module).renderingMode(.template)
+    public static let regularToolbarUp = Image("regularToolbarUp", bundle: .module).renderingMode(.template)
+    public static let regularToolbarSearch = Image("regularToolbarSearch", bundle: .module).renderingMode(.template)
+    public static let regularToolbarSort = Image("regularToolbarSort", bundle: .module).renderingMode(.template)
+    public static let regularToolbarList = Image("regularToolbarList", bundle: .module).renderingMode(.template)
+    public static let regularToolbarGrid = Image("regularToolbarGrid", bundle: .module).renderingMode(.template)
+    public static let toolbarRefresh = Image("macToolbarRefresh", bundle: .module).renderingMode(.template)
+    public static let regularToolbarInspector = Image("regularToolbarInspector", bundle: .module)
+        .renderingMode(.template)
+    public static let regularSidebarSettings = Image("regularSidebarSettings", bundle: .module).renderingMode(.template)
+    public static let regularSidebarHelp = Image("regularSidebarHelp", bundle: .module).renderingMode(.template)
+    public static let regularSidebarCoffee = Image("regularSidebarCoffee", bundle: .module).renderingMode(.template)
     public static let open = Image("open", bundle: .module).renderingMode(.template)
     public static let tabBrowse = Image("tabBrowse", bundle: .module).renderingMode(.template)
     public static let tabBrowseFill = Image("tabBrowseFill", bundle: .module).renderingMode(.template)
@@ -62,10 +69,10 @@ public enum IconKit {
     public static let tabSettingsSmall = Image("tabSettings_small", bundle: .module).renderingMode(.template)
     public static let tabSettingsFillSmall = Image("tabSettingsFill_small", bundle: .module).renderingMode(.template)
 
-    // Main screen (browse / favorites / settings)
     public static let folder = Image("folder", bundle: .module).renderingMode(.template)
     public static let folderFill = Image(systemName: "folder.fill")
     public static let document = Image("document", bundle: .module).renderingMode(.template)
+    public static let documentFill = Image("documentFill", bundle: .module).renderingMode(.template)
     public static let newFile = Image("newFile", bundle: .module).renderingMode(.template)
     public static let newFolder = Image("newFolder", bundle: .module).renderingMode(.template)
     public static let search = Image(systemName: "magnifyingglass")
@@ -97,7 +104,6 @@ public enum IconKit {
     public static let server = Image(systemName: "macpro.gen3.server")
     public static let listBullet = Image(systemName: "list.bullet")
     public static let squareGrid = Image(systemName: "square.grid.2x2")
-    /// The grid's size and display options.
     public static let gridOptions = Image(systemName: "slider.horizontal.below.square.and.square.filled")
     public static let table = Image(systemName: "tablecells")
     public static let openInApp = Image("openInApp", bundle: .module).renderingMode(.template)
@@ -125,8 +131,8 @@ public enum IconKit {
     public static let haptics = Image(systemName: "waveform")
     /// Copies a file out of the app (Save to Device, Mac Download).
     public static let download = Image("download", bundle: .module).renderingMode(.template)
-    /// Available Offline: one glyph for the badge beside a file, the actions, the pill and the empty
-    /// state. Whether an item is offline shows in the label and the tint, never in a second glyph.
+    /// Available Offline: one glyph for the actions, the pill and the empty state. The badge beside
+    /// a file is `downloadFill` in the tertiary tone, so it reads as a quiet status, not an action.
     public static let availableOffline = Image("availableOffline", bundle: .module).renderingMode(.template)
     public static let upload = Image("upload", bundle: .module).renderingMode(.template)
     public static let uploadFill = Image(systemName: "arrow.up.circle.fill")
@@ -189,5 +195,7 @@ public enum IconKit {
     /// The Settings Storage category; `size` is the same drive glyph meaning a file's size.
     public static let storage = Image(systemName: "internaldrive")
     public static let serverRack = Image(systemName: "server.rack")
+    public static let chat = Image(systemName: "bubble.left")
+    public static let globe = Image(systemName: "globe")
     public static let accessRules = Image(systemName: "lock.shield")
 }

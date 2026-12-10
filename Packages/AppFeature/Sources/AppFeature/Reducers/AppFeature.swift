@@ -24,7 +24,6 @@ public struct AppFeature {
     @ObservableState
     public struct State: Equatable {
         public var destination: Destination.State
-        /// Login sheet for adding another server while already signed in (multi-server).
         @Presents public var addAccount: LoginFormFeature.State?
         @Presents public var tipJar: TipJarFeature.State?
         /// An account the add account sheet just signed in, adopted once the sheet has fully
@@ -106,9 +105,7 @@ public struct AppFeature {
         case addAccountSheetDismissed
         case tipJarRequested
         case tipJar(PresentationAction<TipJarFeature.Action>)
-        /// Files opened in the app from another app's share sheet.
         case incomingFiles([URL])
-        /// The user tapped an "upload finished" notification: open the folder the files went to.
         case uploadNotificationTapped(UploadNotificationTaps.Tap)
         case appLeft
         case appReturned
@@ -141,100 +138,6 @@ public struct AppFeature {
         .fromDependencies
     }
 
-    /// Points the active account at its own folder of saved files and remembers it as their owner,
-    /// so removing the account removes them.
-    func beginDownloadScope(
-        _ state: inout State,
-        accountID: String,
-        serverURL: URL,
-        userID: String
-    ) -> Effect<Action> {
-        let scope = DownloadAccountScope.identifier(serverURL: serverURL, userID: userID)
-        state.$downloadScope.withLock { $0 = scope }
-        let localDownloadStore = localDownloadStore
-        return .run { _ in localDownloadStore.recordOwner(accountID, scope) }
-    }
-
-    /// Reads the folder recorded for `accountID` off the main actor, so its saved files list before
-    /// `me` confirms the user, and with no connection at all.
-    private func loadRecordedDownloadScope(_ accountID: String) -> Effect<Action> {
-        let localDownloadStore = localDownloadStore
-        return .run { send in
-            guard let scope = localDownloadStore.ownerScope(accountID) else { return }
-            await send(.recordedDownloadScopeLoaded(scope: scope, accountID: accountID))
-        }
-    }
-
-    /// The second pass of an account wipe, run once the account's screens are gone.
-    var finishAccountWipes: Effect<Action> {
-        let accountCacheWipe = accountCacheWipe
-        let authClient = authClient
-        return .run { _ in await accountCacheWipe.finishPending(authClient: authClient) }
-    }
-
-    /// Stops the offline sync and the Save to Device queue of the account the app is leaving, so
-    /// neither keeps running behind the next account nor shows its progress there.
-    func stopOfflineWork(leaving accountID: String?) -> Effect<Action> {
-        guard let accountID else { return .none }
-        return .concatenate(
-            .send(.destination(.authenticated(.mainTab(.offline(.accountDeactivated(scope: accountID)))))),
-            .send(.destination(.authenticated(.mainTab(.downloadQueue(.accountLeft)))))
-        )
-    }
-
-    /// Drops the active account whose session the server rejected and wipes its caches. It is
-    /// listed as pending before its session goes, so a kill in between cannot orphan its files.
-    /// When the stored accounts can't be read the account stays signed in, since tearing down then
-    /// would sign every account out, and the next 401 asks again; its caches still go, because the
-    /// server already ended its session.
-    private func tearDownExpired(_ state: State, accountID: String) -> Effect<Action> {
-        let expiredName = state.accounts.first { $0.id == accountID }?.displayName
-        let returnAccountID = state.returnAccountID.flatMap { $0 == accountID ? nil : $0 }
-        let authClient = authClient
-        let accountCacheWipe = accountCacheWipe
-        return .run { send in
-            accountCacheWipe.markPending(accountID)
-            var next: SessionCredentials?
-            do {
-                next = try await authClient.clearActiveSession()
-            } catch {
-                accountCacheWipe.wipe(accountID)
-                accountCacheWipe.pendingWipes.remove(accountID)
-                return
-            }
-            accountCacheWipe.wipe(accountID)
-            if next != nil, let returnAccountID, let back = try? await authClient.switchAccount(returnAccountID) {
-                next = back
-            }
-            await send(.activeAccountTornDown(next, expiredName: expiredName))
-        }
-    }
-
-    private func announceExpiredAccounts(_ state: inout State) -> Effect<Action> {
-        guard !state.expiredAccountNames.isEmpty else { return .none }
-        let names = state.expiredAccountNames
-        state.expiredAccountNames = []
-        return .send(.destination(.authenticated(.mainTab(.accountsSignedOut(names)))))
-    }
-
-    private static func isSessionRejection(_ error: AuthClientError) -> Bool {
-        switch error {
-        case .sessionExpired, .sessionCookieMissing, .invalidCredentials,
-             .server(statusCode: Constants.unauthorizedStatusCode):
-            true
-        default:
-            false
-        }
-    }
-
-    private enum Constants {
-        static let unauthorizedStatusCode = 401
-    }
-
-    private struct AccountWork: Hashable {
-        let accountID: String
-    }
-
     public var body: some ReducerOf<Self> {
         Reduce { state, action in
             let accountID = state.currentAccountID
@@ -263,106 +166,16 @@ public struct AppFeature {
                 }
 
             case let .sessionRestoreResponse(credentials, recordedScope):
-                guard let credentials else {
-                    withAnimation(DSMotion.contentReveal) {
-                        state.destination = .unauthenticated(.init())
-                    }
-                    return refreshAccounts
-                }
-                if credentials.isLocked {
-                    let account = AccountSummary(credentials, isActive: true)
-                    withAnimation(DSMotion.contentReveal) {
-                        state.destination = .locked(LockFeature.State(account: account))
-                    }
-                    return refreshAccounts
-                }
-
-                // The active account's cache namespace must be live before the optimistic Browse
-                // mounts, so its first cache read hits this account's entries, not the previous
-                // one's.
-                CacheAccountScope.set(credentials.accountID)
-                pendingAccountWipes.remove(credentials.accountID)
-                if let recordedScope {
-                    state.$downloadScope.withLock { $0 = recordedScope }
-                }
-
-                // Optimistic: trust the stored cookie and show the app straight away, with a
-                // placeholder user filled in from the confirmed `me` response. The splash
-                // covers this swap; a genuinely rejected session drops back to login through
-                // `sessionValidationResponse(.failure)`.
-                if case .authenticated = state.destination {} else {
-                    state.destination = .authenticated(
-                        AuthenticatedFeature.State(
-                            serverURL: credentials.serverBaseURL,
-                            user: User(id: "", username: credentials.username ?? "", email: nil),
-                            launchFolder: launchFolders.load(credentials.accountID)
-                        )
-                    )
-                }
-
-                let authClient = authClient
-                return .merge(
-                    refreshAccounts,
-                    finishAccountWipes,
-                    .run { send in
-                        do {
-                            let user = try await authClient.me(credentials.serverBaseURL)
-                            await send(.sessionValidationResponse(.success(user), credentials))
-                        } catch {
-                            let authError = (error as? AuthClientError) ?? .network(String(describing: error))
-                            await send(.sessionValidationResponse(.failure(authError), credentials))
-                        }
-                    }
-                )
+                return restoreSession(&state, credentials: credentials, recordedScope: recordedScope)
 
             case let .sessionValidationResponse(.success(user), credentials):
-                // An answer for an account that is no longer the active one must not touch the one
-                // that is.
-                guard credentials.accountID == state.currentAccountID else { return .none }
-                guard credentials.username == nil || credentials.username == user.username else {
-                    return tearDownExpired(state, accountID: credentials.accountID)
-                }
-                if state.sessionDidExpire {
-                    state.$sessionDidExpire.withLock { $0 = false }
-                }
-                state.returnAccountID = nil
-                let recordOwner = beginDownloadScope(
-                    &state,
-                    accountID: credentials.accountID,
-                    serverURL: credentials.serverBaseURL,
-                    userID: user.id
-                )
-                let accounts = Effect<Action>.concatenate(
-                    storeProfile(credentials, of: user),
-                    refreshAccounts
-                )
-                if case var .authenticated(current) = state.destination,
-                   current.accountID == credentials.accountID
-                {
-                    if current.user != user {
-                        current.user = user
-                        current.mainTab.settings.user = user
-                        current.mainTab.browse.root.$isAdmin.withLock { $0 = user.isAdmin }
-                        state.destination = .authenticated(current)
-                    }
-                    return .merge(accounts, recordOwner, announceExpiredAccounts(&state))
-                }
-                withAnimation(DSMotion.contentReveal) {
-                    state.destination = .authenticated(
-                        AuthenticatedFeature.State(
-                            serverURL: credentials.serverBaseURL,
-                            user: user,
-                            launchFolder: launchFolders.load(credentials.accountID)
-                        )
-                    )
-                }
-                return .merge(accounts, recordOwner, announceExpiredAccounts(&state))
+                return validated(&state, user: user, credentials: credentials)
 
             case let .sessionValidationResponse(.failure(error), credentials):
                 // Only a real auth rejection tears down the optimistic session; a network
                 // hiccup or a non-auth server error leaves it in place for the next request
                 // to sort out.
-                guard credentials.accountID == state.currentAccountID, Self.isSessionRejection(error) else {
+                guard credentials.accountID == state.currentAccountID, error.isSessionRejection else {
                     return .none
                 }
                 // The active account is invalid: drop it and fall through to whatever account
@@ -370,9 +183,7 @@ public struct AppFeature {
                 return tearDownExpired(state, accountID: credentials.accountID)
 
             case .sessionExpiryDetected:
-                if state.sessionDidExpire {
-                    state.$sessionDidExpire.withLock { $0 = false }
-                }
+                state.clearSessionExpiry()
                 guard let accountID = state.currentAccountID,
                       let serverURL = state.currentServerURL else { return .none }
                 // Any request that answers 401 raises this flag, including late ones from an account
@@ -381,7 +192,7 @@ public struct AppFeature {
                 return .run { send in
                     do {
                         _ = try await authClient.me(serverURL)
-                    } catch let error as AuthClientError where Self.isSessionRejection(error) {
+                    } catch let error as AuthClientError where error.isSessionRejection {
                         await send(.sessionExpiryConfirmed(accountID: accountID))
                     } catch {}
                 }
@@ -406,52 +217,7 @@ public struct AppFeature {
                 return teardownToLogin(&state, removesClientCertificates: false)
 
             case let .activateAccount(credentials):
-                let leavingAccountID = state.currentAccountID
-                if state.returnAccountID == nil {
-                    state.returnAccountID = leavingAccountID
-                }
-                if credentials.isLocked {
-                    return .concatenate(
-                        stopOfflineWork(leaving: leavingAccountID),
-                        .send(.lockShown(AccountSummary(credentials, isActive: true))),
-                        refreshAccounts
-                    )
-                }
-                state.clearAccountSharedState()
-                if state.sessionDidExpire {
-                    state.$sessionDidExpire.withLock { $0 = false }
-                }
-                CacheAccountScope.set(credentials.accountID)
-                pendingAccountWipes.remove(credentials.accountID)
-                // Decoded thumbnails are keyed by URL alone, and two accounts on one server share paths.
-                thumbnailCache.clearMemory()
-                // Finalized once `me` confirms the user id; empty in the meantime.
-                state.$downloadScope.withLock { $0 = "" }
-                state.didAuthenticateFromLogin = false
-                withAnimation(DSMotion.contentReveal) {
-                    state.destination = .authenticated(
-                        AuthenticatedFeature.State(
-                            serverURL: credentials.serverBaseURL,
-                            user: User(id: "", username: credentials.username ?? "", email: nil),
-                            launchFolder: launchFolders.load(credentials.accountID)
-                        )
-                    )
-                }
-                let authClient = authClient
-                return .merge(
-                    stopOfflineWork(leaving: leavingAccountID),
-                    .concatenate(loadRecordedDownloadScope(credentials.accountID), refreshAccounts),
-                    finishAccountWipes,
-                    .run { send in
-                        do {
-                            let user = try await authClient.me(credentials.serverBaseURL)
-                            await send(.sessionValidationResponse(.success(user), credentials))
-                        } catch {
-                            let authError = (error as? AuthClientError) ?? .network(String(describing: error))
-                            await send(.sessionValidationResponse(.failure(authError), credentials))
-                        }
-                    }
-                )
+                return activate(&state, credentials: credentials)
 
             case let .recordedDownloadScopeLoaded(scope, accountID):
                 // Only for the account still active, and never over the scope `me` confirmed.
@@ -464,52 +230,10 @@ public struct AppFeature {
                 return .none
 
             case let .destination(.unauthenticated(.delegate(.authenticated(user, serverURL)))):
-                if state.sessionDidExpire {
-                    state.$sessionDidExpire.withLock { $0 = false }
-                }
-                let accountID = SessionCredentials.accountID(serverURL: serverURL, username: user.username)
-                CacheAccountScope.set(accountID)
-                pendingAccountWipes.remove(accountID)
-                let recordOwner = beginDownloadScope(
-                    &state,
-                    accountID: accountID,
-                    serverURL: serverURL,
-                    userID: user.id
-                )
-                state.didAuthenticateFromLogin = true
-                state.destination = .authenticated(
-                    AuthenticatedFeature.State(
-                        serverURL: serverURL,
-                        user: user,
-                        launchFolder: launchFolders.load(accountID)
-                    )
-                )
-                // A fresh sign in on the login screen means no account is currently active, so
-                // clear every cache: on a shared device this must not expose a previous account's
-                // cached listings. Every store is scoped by account, so the new one reads only its own.
-                let caches = RebuildableCaches.fromDependencies
-                let offlineFileStore = offlineFileStore
-                let localDownloadStore = localDownloadStore
-                let sessionScratchStore = sessionScratchStore
-                return .merge(
-                    refreshAccounts,
-                    .run { _ in
-                        caches.clearAll()
-                        offlineFileStore.removeAll()
-                        // Files of accounts signed out in a version that kept them; the owner is
-                        // recorded after, so the new account starts its own empty folder.
-                        localDownloadStore.removeAll()
-                        sessionScratchStore.purge(.keepingActiveTransfers)
-                    }
-                    .concatenate(with: recordOwner),
-                    // A session that ran out kept its certificate for the login screen; once
-                    // someone signs in, only the servers with an account keep theirs.
-                    pruneClientCertificates(keeping: serverURL)
-                )
+                return signedInFromLogin(&state, user: user, serverURL: serverURL)
 
-            case .destination(.authenticated(.delegate(.addAccountRequested))):
-                state.addAccount = LoginFormFeature.State()
-                return .none
+            case let .destination(.authenticated(.delegate(.addAccountRequested(serverURL)))):
+                return presentAddAccount(&state, on: serverURL)
 
             case let .destination(.authenticated(.delegate(.activeAccountChanged(credentials)))):
                 guard let credentials else {
@@ -535,7 +259,13 @@ public struct AppFeature {
             case let .destination(.authenticated(.mainTab(.delegate(.requireSignInChanged(accountID, requireSignIn))))):
                 let authClient = authClient
                 return .concatenate(
-                    .run { _ in try? await authClient.setRequireSignIn(accountID, requireSignIn) },
+                    .run { send in
+                        do {
+                            try await authClient.setRequireSignIn(accountID, requireSignIn)
+                        } catch {
+                            await send(.destination(.authenticated(.mainTab(.saveFailed))))
+                        }
+                    },
                     refreshAccounts
                 )
 
@@ -547,6 +277,10 @@ public struct AppFeature {
                 return .none
 
             case let .addAccount(.presented(.delegate(.authenticated(user, serverURL)))):
+                let accountID = SessionCredentials.accountID(serverURL: serverURL, username: user.username)
+                if let existing = state.accounts.first(where: { $0.id == accountID }) {
+                    return refuseAddedAccount(existing, returningTo: state.accounts.first(where: \.isActive)?.id)
+                }
                 // Remounting the app while the sheet was still dismissing left the sheet's
                 // presentation container over the new tree, swallowing every tap. Dismiss first,
                 // adopt from `addAccountSheetDismissed`.
@@ -568,48 +302,14 @@ public struct AppFeature {
 
             case .tipJar(.presented(.delegate(.tipped))):
                 state.tipJar = nil
-                return .none
+                guard case .authenticated = state.destination else { return .none }
+                return .send(.destination(.authenticated(.mainTab(.settings(.tipThanked)))))
 
             case .tipJar:
                 return .none
 
             case .addAccountSheetDismissed:
-                // Login already persisted and activated the new account; adopt it without a cache
-                // wipe so the accounts already signed in keep their caches. The real user is in
-                // hand, so no `me` round trip is needed.
-                guard let added = state.pendingAddedAccount else { return .none }
-                state.pendingAddedAccount = nil
-                let user = added.user
-                let serverURL = added.serverURL
-                state.clearAccountSharedState()
-                let accountID = SessionCredentials.accountID(serverURL: serverURL, username: user.username)
-                let leavingAccountID = state.currentAccountID
-                CacheAccountScope.set(accountID)
-                pendingAccountWipes.remove(accountID)
-                thumbnailCache.clearMemory()
-                let recordOwner = beginDownloadScope(
-                    &state,
-                    accountID: accountID,
-                    serverURL: serverURL,
-                    userID: user.id
-                )
-                state.didAuthenticateFromLogin = false
-                withAnimation(DSMotion.contentReveal) {
-                    state.destination = .authenticated(
-                        AuthenticatedFeature.State(
-                            serverURL: serverURL,
-                            user: user,
-                            launchFolder: launchFolders.load(accountID)
-                        )
-                    )
-                }
-                return .merge(
-                    stopOfflineWork(leaving: leavingAccountID),
-                    refreshAccounts,
-                    recordOwner,
-                    finishAccountWipes,
-                    pruneClientCertificates(keeping: serverURL)
-                )
+                return adoptAddedAccount(&state)
 
             case .addAccount:
                 return .none
@@ -628,102 +328,6 @@ public struct AppFeature {
         }
 
         UploadFolderRouting()
-    }
-
-    /// Removes the client certificates of servers no remaining account is signed in to, so an
-    /// account that leaves the device takes its mTLS identity with it.
-    /// `serverURL` is the server just signed in to, kept even before its session shows up in
-    /// the stored list.
-    func pruneClientCertificates(keeping serverURL: URL? = nil) -> Effect<Action> {
-        let authClient = authClient
-        let clientCertificateClient = clientCertificateClient
-        let uploadDefaults = uploadDefaults
-        let launchFolders = launchFolders
-        let shareUploads = shareUploads
-        return .run { _ in
-            // An unreadable keychain is not "nobody is signed in": prune nothing then.
-            guard let sessions = try? await authClient.listSessionsOrThrow() else { return }
-            var keep = Set(sessions.compactMap { ClientCertificateOrigin(url: $0.serverBaseURL) })
-            if let serverURL, let origin = ClientCertificateOrigin(url: serverURL) {
-                keep.insert(origin)
-            }
-            await clientCertificateClient.removeAll(keep)
-            // A signed out account's default upload folder and pending share uploads go with it.
-            let signedIn = Set(sessions.map(\.accountID))
-            uploadDefaults.retain(signedIn)
-            launchFolders.retain(signedIn)
-            shareUploads.cancel(signedIn)
-        }
-    }
-
-    /// Rebuilds the published account list from the current stored sessions.
-    var refreshAccounts: Effect<Action> {
-        let authClient = authClient
-        return .run { send in
-            let sessions = await authClient.listSessions()
-            let active = await authClient.activeAccountID()
-            await send(.accountsRefreshed(Self.summaries(sessions, activeID: active)))
-        }
-    }
-
-    func storeProfile(_ credentials: SessionCredentials, of user: User) -> Effect<Action> {
-        guard credentials.displayName != user.displayName || credentials.isAdmin != user.isAdmin else { return .none }
-        let authClient = authClient
-        return .run { _ in
-            try? await authClient.setProfile(credentials.accountID, user.displayName, user.isAdmin)
-        }
-    }
-
-    private static func summaries(_ sessions: [SessionCredentials], activeID: String?) -> [AccountSummary] {
-        sessions.map { AccountSummary($0, isActive: $0.accountID == activeID) }
-    }
-
-    /// Full teardown to the login screen: no account left signed in. Clears every cache and
-    /// per-session state so nothing leaks into the next sign in.
-    func teardownToLogin(_ state: inout State, removesClientCertificates: Bool) -> Effect<Action> {
-        state.expiredAccountNames = []
-        state.returnAccountID = nil
-        state.clearAccountSharedState()
-        state.$downloadScope.withLock { $0 = "" }
-        CacheAccountScope.set("")
-        CacheAccountScope.markEveryAccountWiped()
-        state.didAuthenticateFromLogin = false
-        state.addAccount = nil
-        state.pendingAddedAccount = nil
-        withAnimation(DSMotion.contentReveal) {
-            state.destination = .unauthenticated(.init())
-        }
-        let authClient = authClient
-        let caches = RebuildableCaches.fromDependencies
-        let offlineFileStore = offlineFileStore
-        let localDownloadStore = localDownloadStore
-        let sessionScratchStore = sessionScratchStore
-        let pendingAccountWipes = pendingAccountWipes
-        let clientCertificateClient = clientCertificateClient
-        let uploadDefaults = uploadDefaults
-        let launchFolders = launchFolders
-        let shareUploads = shareUploads
-        return .merge(
-            refreshAccounts,
-            .run { @MainActor _ in AppStorageKeys.resetSessionPreferences() },
-            .run { _ in
-                await authClient.clearAllSessions()
-                // A download still landing is dropped by its `CacheAccountScope.wipeStamp`.
-                caches.clearAll()
-                offlineFileStore.removeAll()
-                localDownloadStore.removeAll()
-                sessionScratchStore.purge(.everything)
-                for accountID in pendingAccountWipes.accounts() {
-                    pendingAccountWipes.remove(accountID)
-                }
-                if removesClientCertificates {
-                    await clientCertificateClient.removeAll([])
-                    uploadDefaults.retain([])
-                    launchFolders.retain([])
-                    shareUploads.cancel([])
-                }
-            }
-        )
     }
 }
 

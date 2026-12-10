@@ -7,19 +7,19 @@ import UniformTypeIdentifiers
 
 @Suite("Shared item staging")
 struct SharedItemLoaderStagingTests {
-    private func temporaryDirectory() throws -> URL {
+    func temporaryDirectory() throws -> URL {
         let url = FileManager.default.temporaryDirectory
             .appendingPathComponent("StagingTests-\(TestID.uuid().uuidString)")
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         return url
     }
 
-    private func batch(in root: URL) throws -> UploadBatch {
+    func batch(in root: URL) throws -> UploadBatch {
         let uploader = BackgroundUploader(root: root, notifier: UploadNotifier { _ in }, defaults: .standard)
-        return try uploader.makeBatch(credentials: Harness.credentials, destination: TestFolder.photos)
+        return try uploader.makeBatch(credentials: Harness.credentials, destination: SampleName.photos)
     }
 
-    private func envelopeText(_ file: UploadBatch.StagedFile) throws -> String {
+    func envelopeText(_ file: UploadBatch.StagedFile) throws -> String {
         try String(contentsOf: file.envelopeURL, encoding: .isoLatin1)
     }
 
@@ -32,13 +32,6 @@ struct SharedItemLoaderStagingTests {
         #expect(SharedItemLoader.stagingMode(for: .heic) == .representation)
         #expect(SharedItemLoader.stagingMode(for: .pdf) == .representation)
         #expect(SharedItemLoader.stagingMode(for: .quickTimeMovie) == .representation)
-    }
-
-    @Test("A provider offering only a file URL stages through the file URL path")
-    func fileURLOnlyProvider() {
-        let types = SharedItemLoader.stagingTypes(registered: ["public.file-url"])
-        #expect(types == [.fileURL])
-        #expect(types.map(SharedItemLoader.stagingMode(for:)) == [.fileURL])
     }
 
     @Test("Items without a file stage nothing")
@@ -55,7 +48,7 @@ struct SharedItemLoaderStagingTests {
                 "com.apple.live-photo",
                 "public.heic",
                 "public.jpeg",
-                "com.apple.quicktime-movie",
+                TestKind.quickTimeUTI,
             ])
                 == [.heic, .quickTimeMovie]
         )
@@ -64,9 +57,9 @@ struct SharedItemLoaderStagingTests {
             "no movie offered, nothing to pair"
         )
         #expect(SharedItemLoader
-            .stagingTypes(registered: ["com.apple.live-photo", "com.apple.quicktime-movie"]) == [.quickTimeMovie])
+            .stagingTypes(registered: ["com.apple.live-photo", TestKind.quickTimeUTI]) == [.quickTimeMovie])
         #expect(
-            SharedItemLoader.stagingTypes(registered: ["public.heic", "com.apple.quicktime-movie"]) == [.heic],
+            SharedItemLoader.stagingTypes(registered: ["public.heic", TestKind.quickTimeUTI]) == [.heic],
             "an image next to a video is not a pair"
         )
     }
@@ -273,114 +266,13 @@ struct SharedItemLoaderStagingTests {
         #expect(texts[0].contains(Constants.stillBytes))
         #expect(texts[1].contains(Constants.movieBytes))
     }
-
-    @Test("A plain image provider stages just the one file")
-    func plainImage() async throws {
-        let root = try temporaryDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let image = root.appendingPathComponent(TestFile.photo)
-        try Data("jpeg bytes".utf8).write(to: image)
-        let provider = NSItemProvider()
-        provider.registerFileRepresentation(
-            forTypeIdentifier: UTType.jpeg.identifier,
-            fileOptions: [],
-            visibility: .all
-        ) { completion in
-            completion(image, false, nil)
-            return nil
-        }
-
-        let staged = try await SharedItemLoader.stageAll(provider, in: batch(in: root))
-
-        #expect(staged.map(\.fileName) == [TestFile.photo])
-    }
-
-    // MARK: iCloud placeholders
-
-    @Test("A placeholder is downloaded before it is read, a local file is simply read")
-    func downloadBeforeRead() throws {
-        let root = try temporaryDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let file = root.appendingPathComponent(Constants.textName)
-        try Data("body".utf8).write(to: file)
-        let downloads = LockedList()
-
-        let placeholder = FileAccess(ubiquityStatus: { _ in .notDownloaded }, startDownload: { downloads.add($0) })
-        let read = try placeholder.read(file) { try String(contentsOf: $0, encoding: .utf8) }
-        #expect(read == "body")
-        #expect(downloads.items == [file])
-
-        let local = FileAccess(ubiquityStatus: { _ in .current }, startDownload: { downloads.add($0) })
-        _ = try local.read(file) { $0 }
-        let plain = FileAccess(ubiquityStatus: { _ in nil }, startDownload: { downloads.add($0) })
-        _ = try plain.read(file) { $0 }
-        #expect(downloads.items == [file], "no further download for files already here")
-    }
-
-    @Test("A failed download request stops the read and the error is passed on")
-    func downloadFailure() throws {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("x-\(TestID.uuid().uuidString)")
-        let access = FileAccess(
-            ubiquityStatus: { _ in .notDownloaded },
-            startDownload: { _ in throw CocoaError(.fileReadNoPermission) }
-        )
-        #expect(throws: CocoaError.self) {
-            try access.read(file) { $0 }
-        }
-    }
-
-    @Test("A file the body cannot read surfaces the body's error")
-    func bodyErrorPropagates() throws {
-        let root = try temporaryDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let file = root.appendingPathComponent(Constants.textName)
-        try Data("body".utf8).write(to: file)
-
-        #expect(throws: ShareUploadError.insufficientSpace) {
-            try FileAccess(ubiquityStatus: { _ in nil }, startDownload: { _ in }).read(file) { _ -> Int in
-                throw ShareUploadError.insufficientSpace
-            }
-        }
-    }
-
-    @Test("Staging a file URL asks for the download first, then writes the envelope from the coordinated read")
-    func stagingDownloadsPlaceholders() async throws {
-        let root = try temporaryDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let file = root.appendingPathComponent(Constants.cloudName)
-        try Data(Constants.cloudBytes.utf8).write(to: file)
-        let downloads = LockedList()
-        let access = FileAccess(ubiquityStatus: { _ in .notDownloaded }, startDownload: { downloads.add($0) })
-
-        let staged = try await SharedItemLoader.stageFile(at: file, in: batch(in: root), access: access)
-
-        #expect(downloads.items == [file])
-        #expect(try envelopeText(staged).contains(Constants.cloudBytes))
-        #expect(staged.fileName == Constants.cloudName)
-    }
-}
-
-final class LockedList: @unchecked Sendable {
-    private let lock = NSLock()
-    private var stored: [URL] = []
-
-    var items: [URL] {
-        lock.withLock { stored }
-    }
-
-    func add(_ url: URL) {
-        lock.withLock { stored.append(url) }
-    }
 }
 
 private enum Constants {
-    static let cloudBytes = "cloud bytes"
-    static let cloudName = "Cloud.pdf"
     static let documentName = "Doc.pdf"
     static let fileBytes = "real file bytes"
     static let lowercaseMovieName = "IMG_0042.mov"
     static let movieBytes = "movie bytes"
     static let pdfBytes = "pdf bytes"
     static let stillBytes = "still bytes"
-    static let textName = "doc.txt"
 }

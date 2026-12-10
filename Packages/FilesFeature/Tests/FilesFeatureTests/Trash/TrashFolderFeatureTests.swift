@@ -11,9 +11,9 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct TrashFolderFeatureTests {
-    private let folder = TrashItem(id: "t2", name: "Photos", isDirectory: true, shareCount: 1)
+    private let folder = TrashItem(id: "t2", name: SampleName.photos, isDirectory: true, shareCount: 1)
     private let summer = TrashEntry(name: "Summer", isDirectory: true, shareCount: 1)
-    private let beach = TrashEntry(name: "beach.jpg")
+    private let beach = TrashEntry(name: SampleName.beachJPG)
     private let itinerary = TrashEntry(name: "itinerary.md")
 
     private func store(configure: (inout DependencyValues) -> Void = { _ in }) -> TestStoreOf<TrashFolderFeature> {
@@ -64,7 +64,7 @@ struct TrashFolderFeatureTests {
             $0.phase = .loaded
             $0.entries = [summer]
         }
-        #expect(store.state.title == "Photos")
+        #expect(store.state.title == SampleName.photos)
     }
 
     @Test("Crumbs name the deleted folder and each subfolder, and a crumb jumps back to its level")
@@ -75,7 +75,7 @@ struct TrashFolderFeatureTests {
         state.path = "Summer/Day 1"
         state.phase = .loaded
         #expect(state.crumbs == [
-            PathCrumb(title: "Photos", path: ""),
+            PathCrumb(title: SampleName.photos, path: ""),
             PathCrumb(title: "Summer", path: "Summer"),
             PathCrumb(title: "Day 1", path: "Summer/Day 1"),
         ])
@@ -96,6 +96,27 @@ struct TrashFolderFeatureTests {
             $0.phase = .loaded
             $0.entries = [summer]
         }
+    }
+
+    @Test("Select All picks every entry, and once all are picked it clears them")
+    func selectAllTogglesEveryEntry() async {
+        var state = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: folder)
+        state.entries = [beach, itinerary]
+        state.mode = .selecting
+        state.selectedNames = [beach.id]
+        let store = TestStore(initialState: state) { TrashFolderFeature() }
+
+        await store.send(.selectAllTapped) { $0.selectedNames = [beach.id, itinerary.id] }
+        await store.send(.selectAllTapped) { $0.selectedNames = [] }
+    }
+
+    @Test("Select All over an empty folder picks nothing")
+    func selectAllInAnEmptyFolder() async {
+        var state = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: folder)
+        state.mode = .selecting
+        let store = TestStore(initialState: state) { TrashFolderFeature() }
+
+        await store.send(.selectAllTapped)
     }
 
     @Test("An answer for a folder no longer shown is dropped")
@@ -145,7 +166,7 @@ struct TrashFolderFeatureTests {
         await store.receive(\.restore.restore) { $0.restore.phase = .inPlace }
         await store.receive(\.restore.response.success) {
             $0.restore.phase = .idle
-            $0.restore.notice = TrashNotice(text: L10n.Trash.restored(2), isFailure: false, sequence: 1)
+            $0.restore.notice = TrashNotice(text: L10n.Trash.restored(2), kind: .success, sequence: 1)
         }
         await store.receive(.restore(.delegate(.finished))) {
             $0.phase = .loading
@@ -169,7 +190,7 @@ struct TrashFolderFeatureTests {
             }
         }
 
-        await store.send(.restoreFolderTapped) { $0.isRestoringWholeFolder = true }
+        await store.send(.restoreFolderTapped) { $0.mode = .restoringWholeFolder }
         await store.receive(\.restore.restore) {
             $0.restore.awaitingShareChoice = .init(target: .items(["t2"]), destination: nil, shareCount: 1)
         }
@@ -179,10 +200,28 @@ struct TrashFolderFeatureTests {
         }
         await store.receive(\.restore.response.success) {
             $0.restore.phase = .idle
-            $0.restore.notice = TrashNotice(text: L10n.Trash.restored(1), isFailure: false, sequence: 1)
+            $0.restore.notice = TrashNotice(text: L10n.Trash.restored(1), kind: .success, sequence: 1)
         }
-        await store.receive(.restore(.delegate(.finished))) { $0.isRestoringWholeFolder = false }
+        await store.receive(.restore(.delegate(.finished))) { $0.mode = .browsing }
         await store.receive(.delegate(.restored(isWholeFolder: true)))
+    }
+
+    @Test("Dismissing the share choice of Restore Whole Folder leaves the folder browsing, not restoring")
+    func dismissedWholeFolderRestore() async {
+        var state = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: folder)
+        state.phase = .loaded
+        let store = TestStore(initialState: state) {
+            TrashFolderFeature()
+        }
+
+        await store.send(.restoreFolderTapped) { $0.mode = .restoringWholeFolder }
+        await store.receive(\.restore.restore) {
+            $0.restore.awaitingShareChoice = .init(target: .items(["t2"]), destination: nil, shareCount: 1)
+        }
+        await store.send(.restore(.shareChoiceDismissed)) {
+            $0.restore.awaitingShareChoice = nil
+            $0.mode = .browsing
+        }
     }
 
     @Test("A text entry opens by its path inside the folder")
@@ -199,10 +238,33 @@ struct TrashFolderFeatureTests {
             }
         }
 
-        await store.send(.entryTapped(itinerary)) { $0.text = .loading(name: "itinerary.md") }
+        await store.send(.entryTapped(itinerary)) {
+            $0.text = .loading(.init(itemID: folder.id, path: "Summer/itinerary.md", name: "itinerary.md"))
+        }
         await store.receive(\.textResponse.failure) {
             $0.text = .closed
-            $0.notice = TrashNotice(text: "Too large", isFailure: true, sequence: 1)
+            $0.notice = TrashNotice(text: "Too large", kind: .failure, sequence: 1)
+        }
+    }
+
+    @Test("The text page follows its entry and closes once a reload no longer lists it", arguments: [true, false])
+    func textPageClosesWhenItsEntryLeaves(isStillThere: Bool) async {
+        var state = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: folder)
+        state.phase = .loaded
+        state.entries = [itinerary, beach]
+        state.text = .loaded(
+            .init(itemID: folder.id, path: itinerary.name, name: itinerary.name),
+            TrashText(name: itinerary.name, content: "plan")
+        )
+        #expect(state.openedEntry == itinerary)
+        let store = TestStore(initialState: state) { TrashFolderFeature() }
+
+        let entries = isStillThere ? [itinerary] : [beach]
+        await store.send(.loadResponse(path: "", .success(listing("", entries)))) {
+            $0.entries = IdentifiedArray(uniqueElements: entries)
+            if !isStillThere {
+                $0.text = .closed
+            }
         }
     }
 }

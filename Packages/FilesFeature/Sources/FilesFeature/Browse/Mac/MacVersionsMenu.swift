@@ -30,7 +30,7 @@
         }
 
         @ViewBuilder
-        private func entries(_ phase: VersionsMenuPhase, versions: VersionsModel) -> some View {
+        func entries(_ phase: VersionsMenuPhase, versions: VersionsModel) -> some View {
             switch phase {
             case .hidden, .unloaded:
                 EmptyView()
@@ -43,28 +43,7 @@
                         .disabled(true)
                 }
                 ForEach(history.versions.prefix(Constants.listedVersions)) { version in
-                    let title = version.label ?? VersionsModel.date(version.modifiedAt)
-                    if version.isAvailable != false, history.rights.canActOnVersion {
-                        MacSubmenu(title) {
-                            if history.rights.canRestore {
-                                Button(L10n.FileInfo.versionRestore) {
-                                    onPick(); versions.beginRestore(version, of: item)
-                                }
-                            }
-                            if history.rights.canDownload {
-                                Button(L10n.FileInfo.versionDownload) { onPick(); versions.download(version, of: item) }
-                                if store.canCreateFileHere {
-                                    Button(L10n.FileInfo.versionSaveCopy) { onPick(); versions.saveCopy(
-                                        version,
-                                        of: item
-                                    ) }
-                                }
-                            }
-                        }
-                    } else {
-                        Button(title) {}
-                            .disabled(true)
-                    }
+                    versionEntry(version, history: history, versions: versions)
                 }
             }
             if phase != .unloaded {
@@ -74,6 +53,36 @@
                 onPick()
                 versions.revealRequest = item.id
                 store.send(.infoTapped(item))
+            }
+        }
+
+        @ViewBuilder
+        private func versionEntry(
+            _ version: FileVersion,
+            history: FileVersionHistory,
+            versions: VersionsModel
+        ) -> some View {
+            let title = version.label ?? VersionsModel.date(version.modifiedAt)
+            if version.isAvailable != false, history.rights.canActOnVersion {
+                MacSubmenu(title) {
+                    if history.rights.canRestore {
+                        Button(L10n.FileInfo.versionRestore) {
+                            onPick(); versions.beginRestore(version, of: item)
+                        }
+                    }
+                    if history.rights.canDownload {
+                        Button(L10n.FileInfo.versionDownload) { onPick(); versions.download(version, of: item) }
+                        if store.canCreateFileHere {
+                            Button(L10n.FileInfo.versionSaveCopy) { onPick(); versions.saveCopy(
+                                version,
+                                of: item
+                            ) }
+                        }
+                    }
+                }
+            } else {
+                Button(title) {}
+                    .disabled(true)
             }
         }
     }

@@ -5,7 +5,6 @@
     import SwiftUI
 
     extension View {
-        /// A folder window's toolbar: Refresh, Upload and Get Info at the trailing edge.
         func macWindowToolbar() -> some View {
             modifier(MacWindowToolbar())
         }
@@ -15,7 +14,7 @@
         @FocusedValue(\.uploadToVisibleFolder) private var upload
         @FocusedValue(\.refreshVisibleScreen) private var refresh
         @FocusedValue(\.sharedSegment) private var sharedSegment
-        @FocusedValue(\.openMacInspector) private var openInspector
+        @FocusedValue(\.openInspector) private var openInspector
 
         func body(content: Content) -> some View {
             content
@@ -28,7 +27,7 @@
                             openInspector: openInspector
                         )
                     }
-                    .macPlainToolbarItem()
+                    .plainToolbarItem()
                 }
         }
     }
@@ -37,12 +36,12 @@
         let upload: UploadToVisibleFolderAction?
         let refresh: RefreshScreenAction?
         let isShared: Bool
-        let openInspector: MacInspectorAction?
-        var closeInspector: MacInspectorAction?
+        let openInspector: InspectorAction?
+        var closeInspector: InspectorAction?
         var uploads: MacUploadsActivity?
 
         var body: some View {
-            HStack(spacing: MacToolbarMetrics.gap) {
+            HStack(spacing: ToolbarMetrics.gap) {
                 if let refresh, !isShared {
                     MacRefreshToolbarButton(isRefreshing: refresh.isRefreshing) { refresh() }
                         .transition(Self.buttonTransition)
@@ -52,8 +51,8 @@
                         .macTransferButtonAnchor(.uploads)
                         .transition(Self.buttonTransition)
                 } else if let upload {
-                    Button { upload() } label: { IconKit.upload.macToolbarGlyph() }
-                        .buttonStyle(.macToolbarCircle)
+                    Button { upload() } label: { IconKit.upload.toolbarGlyph() }
+                        .buttonStyle(.toolbarCircle)
                         .accessibilityLabelWithTooltip(L10n.Uploads.actionUploadFromFiles)
                         .accessibilityIdentifier(AccessibilityIdentifiers.Browse.uploadMenu)
                         .macTransferButtonAnchor(.uploads)
@@ -66,19 +65,19 @@
                         } else {
                             openInspector?()
                         }
-                    } label: { IconKit.macToolbarInspector.macToolbarGlyph() }
-                        .buttonStyle(.macToolbarCircle)
+                    } label: { IconKit.regularToolbarInspector.toolbarGlyph() }
+                        .buttonStyle(.toolbarCircle)
                         .accessibilityLabelWithTooltip(
                             closeInspector == nil ? L10n.Browse.actionGetInfo : L10n.Menu.hideInspector
                         )
                         .transition(Self.buttonTransition)
                 }
             }
-            .animation(DSMotion.controlMorph, value: visibleButtons)
+            .animation(DSMotion.listDiff, value: visibleButtons)
         }
 
         static var buttonTransition: AnyTransition {
-            .scale(scale: MacToolbarMetrics.appearScale).combined(with: .opacity)
+            .scale(scale: ToolbarMetrics.appearScale).combined(with: .opacity)
         }
 
         private var visibleButtons: [Bool] {

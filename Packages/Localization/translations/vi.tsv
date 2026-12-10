@@ -2,6 +2,7 @@
 common.cancel	Hủy
 common.save	Lưu
 common.edit	Sửa
+common.create	Tạo
 common.retry	Thử lại
 common.delete	Xóa
 common.remove	Gỡ
@@ -72,14 +73,14 @@ browse.actionRename	Đổi tên
 browse.actionExtract	Giải nén
 browse.actionExtractHere	Giải nén tại đây
 browse.actionVersions	Phiên bản
-browse.actionShowAllVersions	Hiển thị tất cả phiên bản…
+browse.actionShowAllVersions	Hiển thị tất cả phiên bản
 browse.downloadAsTitle	Tải xuống %lld mục dưới dạng
 browse.downloadOneArchive	Một tệp nén
 browse.downloadSeparateFiles	Các tệp riêng
 browse.downloadSeparateFilesHint	Mỗi thư mục đến dưới dạng một tệp ZIP riêng.
 browse.downloadSaveTo	Lưu vào
 browse.downloadToFilesApp	Tệp
-browse.downloadToShareSheet	Chia sẻ…
+browse.downloadToShareSheet	Chia sẻ
 browse.actionCompress	Nén
 browse.actionDownload	Tải xuống
 browse.actionAddToFavorites	Thêm vào Yêu thích
@@ -118,8 +119,8 @@ browse.destinationPickerMoveTitle	Di chuyển đến
 browse.destinationPickerConfirmMove	Di chuyển vào đây
 browse.destinationPickerCopyTitle	Sao chép đến
 browse.destinationPickerConfirmCopy	Sao chép vào đây
-browse.actionMoveTo	Di chuyển đến…
-browse.actionCopyTo	Sao chép đến…
+browse.actionMoveTo	Di chuyển đến
+browse.actionCopyTo	Sao chép đến
 browse.destinationPickerNoFolders	Không có thư mục nào ở đây
 browse.destinationPickerLoadFailed	Không thể tải các thư mục.
 browse.destinationPickerMoveItems#other	Di chuyển %lld mục
@@ -547,7 +548,7 @@ versionedFiles.newest	Mới nhất: %@
 versionedFiles.versionPinned	Đã ghim
 versionedFiles.versionUnavailable	Không khả dụng
 versionedFiles.versionBy	Bởi %@
-versionedFiles.deleteSelectedNone	Đánh dấu các phiên bản cần xóa
+versionedFiles.deleteSelectedNone	Xóa mục đã chọn
 versionedFiles.deleteSelected	Xóa mục đã chọn (%lld)
 versionedFiles.deleteAll	Xóa tất cả phiên bản
 versionedFiles.confirmAllTitle	Xóa mọi phiên bản của "%@"?
@@ -620,6 +621,8 @@ settings.clearCacheMessage	Thao tác này xóa bản xem trước, ảnh thu nh�
 settings.signOutAlertTitle	Đăng xuất?
 settings.signOutMessage	Bạn sẽ cần đăng nhập lại để truy cập tệp. Bản xem trước, ảnh thu nhỏ và danh sách thư mục đã lưu trên thiết bị này sẽ bị xóa.
 settings.signOutButton	Đăng xuất
+settings.switchAccountButton	Chuyển
+settings.signOutOfAccount	Đăng xuất %@
 settings.signingOut	Đang đăng xuất…
 settings.sectionAccounts	Tài khoản
 settings.addAccount	Thêm tài khoản
@@ -858,7 +861,7 @@ twoFactor.passwordNewCodesIntro	Nhập mật khẩu để thay mã khôi phục.
 twoFactor.passwordTurnOffIntro	Nhập mật khẩu để tắt xác thực hai yếu tố.
 twoFactor.passwordField	Mật khẩu
 twoFactor.passwordConfirmButton	Xác nhận
-twoFactor.manageButton	Quản lý…
+twoFactor.manageButton	Quản lý
 apiTokens.navigationTitle	Token API
 apiTokens.intro	Token API cho phép các tập lệnh và công cụ khác dùng tài khoản của bạn mà không cần mật khẩu. Token chỉ làm những gì quyền truy cập của nó cho phép, và bạn có thể thu hồi bất cứ lúc nào.
 apiTokens.emptyTitle	Không có token API
@@ -934,7 +937,6 @@ browse.searchTooShort	Nhập ít nhất %lld ký tự để tìm trong thư mụ
 browse.searchStoppedEarly	Tìm kiếm đã dừng ở giới hạn thời gian. Đây là các kết quả tìm được cho đến nay.
 browse.searchFirstOnly	%lld kết quả đầu tiên. Hãy thu hẹp tìm kiếm để xem thêm.
 browse.searchShowMore	Xem thêm
-browse.searchMatchColumn	Khớp
 browse.searchMatchedByName	Tên
 browse.searchMatchedByContent	Nội dung
 browse.searchMatchedByBoth	Tên và nội dung
@@ -988,7 +990,7 @@ offline.preferOfflineToggle	Phát bản sao đã tải xuống
 offline.preferOfflineSubtitle	Dùng video đã tải xuống thay vì phát trực tuyến khi có sẵn.
 offline.tunnelSpeedNote	Truy cập máy chủ qua đường hầm từ xa có thể làm chậm việc tải xuống. Với tệp lớn, hãy kết nối cùng mạng và dùng địa chỉ cục bộ của máy chủ.
 menu.about	Giới thiệu NextExplorer
-menu.rateApp	Đánh giá NextExplorer…
+menu.rateApp	Đánh giá NextExplorer
 menu.support	Hỗ trợ NextExplorer
 menu.redo	Làm lại
 menu.undo	Hoàn tác
@@ -1009,7 +1011,7 @@ browse.clipboardCutOne	%@ sẵn sàng để di chuyển
 browse.clipboardCutMany	%lld mục sẵn sàng để di chuyển
 menu.enclosingFolder	Thư mục chứa
 common.more	Thêm
-openWith.print	In…
+openWith.print	In
 select.slideTipTitle	Trượt để chọn
 select.slideTipMessage	Trượt ngón tay ngang qua các mục để chọn nhiều mục cùng lúc.
 settings.rowAppearance	Giao diện
@@ -1034,11 +1036,11 @@ downloadQueue.savedMany	Đã lưu %lld mục vào Tải xuống
 downloadQueue.bytesOf	%1$@ trên %2$@
 downloadQueue.timeLeft	Còn %@
 browse.sectionPersonal	Cá nhân
-macSettings.addAccount	Thêm tài khoản…
+macSettings.addAccount	Thêm tài khoản
 macSettings.accountSettings	Cài đặt tài khoản
 macSettings.switchAccountHeader	Chuyển tài khoản
-macSettings.changePassword	Đổi mật khẩu…
-macSettings.signOut	Đăng xuất…
+macSettings.changePassword	Đổi mật khẩu
+macSettings.signOut	Đăng xuất
 macSettings.switchAccount	Chuyển sang tài khoản này
 macSettings.username	Tên người dùng
 macSettings.email	Email
@@ -1049,7 +1051,7 @@ macSettings.status	Trạng thái
 macSettings.statusSignedIn	Đã đăng nhập
 macSettings.cache	Bộ nhớ đệm
 macSettings.cachedFiles	Tệp đã lưu bộ nhớ đệm
-macSettings.support	Trợ giúp và hỗ trợ…
+macSettings.support	Trợ giúp và hỗ trợ
 macSettings.permission	Quyền
 macSettings.icon	Biểu tượng
 menu.go	Đi tới
@@ -1063,33 +1065,33 @@ fileInfo.rowSoftware	Phần mềm
 fileInfo.sectionVersions	Phiên bản
 fileInfo.versionsNone	Không có phiên bản trước
 fileInfo.versionsLoadFailed	Không thể tải các phiên bản. Hãy kiểm tra kết nối và thử lại.
-fileInfo.versionRestore	Khôi phục…
+fileInfo.versionRestore	Khôi phục
 fileInfo.restoreTitle	Khôi phục phiên bản này?
 fileInfo.restoreMessage	Tệp sẽ quay về như lúc %@. Nội dung hiện tại được giữ lại thành một phiên bản.
 fileInfo.restoreConfirm	Khôi phục
 fileInfo.sectionSharing	Chia sẻ
 fileInfo.notShared	Không có liên kết chia sẻ
-fileInfo.createLink	Tạo liên kết
 fileInfo.newLink	Liên kết mới
 fileInfo.versionCurrent	Hiện tại
 fileInfo.quickFavorite	Yêu thích
 fileInfo.versionActions	Thao tác phiên bản
-fileInfo.versionDownload	Tải xuống…
+fileInfo.versionDownload	Tải xuống
 fileInfo.versionSaveCopy	Lưu thành bản sao
-fileInfo.versionRename	Đổi tên…
+fileInfo.versionRename	Đổi tên
 fileInfo.renameTitle	Đổi tên phiên bản
 fileInfo.renamePlaceholder	Tên phiên bản
 fileInfo.versionPin	Giữ phiên bản này
 fileInfo.versionUnpin	Ngừng giữ phiên bản này
 fileInfo.versionKept	Đã giữ
-fileInfo.versionDelete	Xóa…
+fileInfo.versionDelete	Xóa
+fileInfo.versionRestored	Đã khôi phục phiên bản trước của %@.
 fileInfo.deleteTitle	Xóa phiên bản này?
-fileInfo.deleteAll	Xóa tất cả phiên bản…
+fileInfo.deleteAll	Xóa tất cả phiên bản
 fileInfo.deleteAllTitle	Xóa tất cả phiên bản?
 fileInfo.deleteMessage	Các phiên bản đã xóa sẽ mất vĩnh viễn. Bản thân tệp vẫn giữ nguyên.
-macSettings.choose	Chọn…
+macSettings.choose	Chọn
 menu.forward	Tiến
-menu.goToFolder	Đi tới thư mục…
+menu.goToFolder	Đi tới thư mục
 menu.goToFolderTitle	Đi tới thư mục:
 menu.copyPath	Sao chép đường dẫn
 menu.recentFolders	Thư mục gần đây
@@ -1229,7 +1231,6 @@ search.onDevice	Trên thiết bị
 search.remote	Từ xa
 search.inOtherFolders	Trong thư mục khác
 search.volumes	Volume
-search.noMatchesAnywhere	Không có kết quả nào ở bất kỳ đâu cho “%@”.
 search.nothingInThisFolder	Không có gì trong thư mục này có tên hoặc chứa “%@”.
 search.showAllEverywhere	Hiển thị tất cả kết quả ở mọi nơi
 offline.tabEmpty	Chưa có gì khả dụng ngoại tuyến. Chọn “Có sẵn ngoại tuyến” trên một tệp hoặc thư mục.
@@ -1285,7 +1286,7 @@ trash.deletedByShareLink	Liên kết chia sẻ
 trash.deletedByUnknown	Không xác định
 trash.deletedBy	Người xóa: %@
 trash.restore	Khôi phục
-trash.restoreTo	Khôi phục vào…
+trash.restoreTo	Khôi phục vào
 trash.restoreToTitle	Khôi phục vào
 trash.restoreHere	Khôi phục tại đây
 trash.restoreFolder	Khôi phục cả thư mục
@@ -1391,6 +1392,7 @@ requireSignIn.toggle	Yêu cầu đăng nhập
 # Mac empty state guides.
 emptyGuide.goToBrowse	Đi tới Duyệt
 emptyGuide.favoritesTitle	Thư mục chỉ cách một cú nhấp
+emptyGuide.favoritesTitleTouch	Thư mục chỉ cách một lần chạm
 emptyGuide.favoritesBody	Nhấp chuột phải vào một thư mục trong Duyệt và chọn “%1$@”.\nThư mục sẽ hiện ở đây, và “%2$@” cho nó tên, màu và biểu tượng riêng.
 emptyGuide.favoritesBodyTouch	Chạm và giữ một thư mục trong Duyệt và chọn “%1$@”.\nThư mục sẽ hiện ở đây, và “%2$@” cho nó tên, màu và biểu tượng riêng.
 emptyGuide.sharedTitle	Chia sẻ bằng liên kết
@@ -1430,7 +1432,12 @@ emptyGuide.serverProblemTitle	Máy chủ gặp sự cố
 emptyGuide.serverProblemBody	Không thể mở thư mục này lúc này. Máy chủ có thể đang bận hoặc đang khởi động lại, nên thử lại thường sẽ được.
 emptyGuide.goBack	Quay lại
 emptyGuide.errorCode	Lỗi %lld
-browse.serverProblemFooter	Máy chủ gặp sự cố.
+emptyGuide.searchNoMatchesTitle	Không có kết quả cho “%@”
+emptyGuide.searchNoMatchesTip	Kiểm tra chính tả, hoặc tìm trong mọi thư mục.
+emptyGuide.searchNoMatchesAnywhereTip	Kiểm tra chính tả, hoặc thử một phần của tên.
+emptyGuide.searchFailedTitle	Tìm kiếm chưa hoàn tất
+emptyGuide.clearSearch	Xóa tìm kiếm
+emptyGuide.searchFailedBanner	Tìm kiếm trên máy chủ chưa hoàn tất.
 settings.sectionFolders	Thư mục
 browse.actionOpenAtLaunch	Mở khi khởi chạy
 browse.actionStopOpeningAtLaunch	Ngừng mở khi khởi chạy
@@ -1440,7 +1447,8 @@ settings.rowOpensAtLaunch	Mở khi khởi chạy
 settings.launchFolderTopLevel	Cấp cao nhất
 settings.launchFolderClear	Xoá
 settings.launchFolderFooter	Nhấn giữ một thư mục và chọn Mở khi khởi chạy, hoặc chạm vào thư mục ở trên, để thay đổi. Chỉ cho %@ trên máy chủ này.
-settings.launchFolderFooterMac	Nhấp chuột phải vào thư mục và chọn Mở khi khởi chạy, hoặc nhấp Chọn…, để thay đổi.
+settings.launchFolderFooterMac	Nhấp chuột phải vào thư mục và chọn Mở khi khởi chạy, hoặc nhấp Chọn, để thay đổi.
+settings.launchFolderFooterTouch	Chạm và giữ thư mục rồi chọn Mở khi khởi chạy, hoặc chạm Chọn, để thay đổi.
 settings.launchFolderAccount	Cho %@ trên máy chủ này
 media.playbackSpeed	Tốc độ phát
 media.speedValue	%@×
@@ -1450,3 +1458,26 @@ officeEditor.saving	Đang lưu…
 officeEditor.saved	Đã lưu mọi thay đổi
 officeEditor.viewOnly	Chỉ xem
 browse.actionPreview	Xem trước
+browse.searchInspectorTitle	Chưa chọn kết quả
+browse.searchInspectorTip	Chọn một kết quả để xem vị trí và lý do khớp.
+fileInfo.rowMatched	Khớp
+fileInfo.rowLine	Dòng
+fileInfo.quickShowInFolder	Hiện trong thư mục
+emptyGuide.listFailedTitle	Không thể kết nối tới máy chủ
+emptyGuide.listFailedChecks	Hãy kiểm tra các mục sau rồi thử lại:
+emptyGuide.listFailedNetwork	Wi-Fi hoặc mạng khác đang bật
+emptyGuide.listFailedVPN	VPN đã kết nối, nếu máy chủ cần
+emptyGuide.listFailedServer	Máy chủ đang chạy tại %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Mở Ngoại tuyến
+emptyGuide.listFailedOfflineTitle	Bạn đang ngoại tuyến
+emptyGuide.listFailedServerBody	Máy chủ có thể đang bận hoặc đang khởi động lại, nên thử lại thường sẽ được.
+emptyGuide.listFailedNoAccessTitle	Bạn không có quyền truy cập
+emptyGuide.listFailedNoAccessBody	Hãy nhờ quản trị viên máy chủ cấp quyền truy cập cho tài khoản của bạn.
+emptyGuide.listFailedOtherTitle	Không thể tải danh sách này
+emptyGuide.listFailedOtherBody	Hãy thử lại sau giây lát. Nếu vẫn xảy ra, chi tiết bên dưới sẽ giúp quản trị viên máy chủ.
+macSettings.addAccountOnHeader	Thêm tài khoản trên
+macSettings.anotherServer	Máy chủ khác
+macSettings.anotherServerDetail	Nhập địa chỉ máy chủ
+login.errorAccountAlreadyAdded	Bạn đã đăng nhập với tên %@. Hãy chuyển sang tài khoản đó.
+common.saveFailed	Không thể lưu. Hãy thử lại.

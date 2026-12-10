@@ -11,13 +11,12 @@ import TestUtils
 @MainActor
 struct FavoritesOfflineToggleTests: FavoritesTestSupport {
     private enum Constants {
-        static let nestedPath = "Docs/Reports"
-        static let nestedName = "Reports"
+        static let nestedPath = TestPath.docsReports
     }
 
     private var pinnedFolder: FileItem {
         FileItem(
-            name: Constants.nestedName,
+            name: TestFolder.reports,
             path: TestFolder.docs,
             dateModified: MockDate.date,
             size: 0,
@@ -69,7 +68,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
     func removingAFavoriteClearsTheFavoritesInsideIt() async {
         let docs = makeFavorite(id: "A", path: TestFolder.docs)
         let reports = makeFavorite(id: "B", path: Constants.nestedPath)
-        let pinnedReports = makeFavorite(id: "C", path: "\(Constants.nestedPath)/\(Constants.nestedName)")
+        let pinnedReports = makeFavorite(id: "C", path: "\(Constants.nestedPath)/\(TestFolder.reports)")
         let store = store {
             $0.favorites = [docs, reports, pinnedReports]
             $0.offlineFavoriteIDs = ["A", "B", "C"]
@@ -88,7 +87,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
     @Test
     func bulkOfflinePinsTheSelectedFavoritesThatAreNotOfflineYet() async {
         let first = makeFavorite(id: "A", path: Constants.nestedPath)
-        let second = makeFavorite(id: "B", path: TestFolder.photos, position: 1)
+        let second = makeFavorite(id: "B", path: SampleName.photos, position: 1)
         let store = store {
             $0.favorites = [first, second]
             $0.isSelecting = true

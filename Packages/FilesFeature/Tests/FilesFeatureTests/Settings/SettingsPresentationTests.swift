@@ -48,6 +48,13 @@ struct SettingsPresentationTests: SettingsFeatureTestSupport {
             present: { $0.apiTokens = APITokensFeature.State(serverURL: $1, isPasswordRequired: true) },
             clear: { $0.apiTokens = nil }
         ),
+        PresentCase(
+            description: "account settings",
+            tap: .accountSettingsTapped,
+            dismiss: .categoryPathChanged([]),
+            present: { state, _ in state.categoryPath = [.accounts] },
+            clear: { $0.categoryPath = [] }
+        ),
     ])
     func tappingARowPresentsItAndDismissingClearsIt(_ testCase: PresentCase) async {
         let store = makeStore()
@@ -60,9 +67,9 @@ struct SettingsPresentationTests: SettingsFeatureTestSupport {
     func userManagementIsSeededFromTheSession() async {
         let store = makeStore(state: makeState(user: User(
             id: "admin-1",
-            username: "boss",
+            username: TestUser.boss,
             email: "boss@example.com",
-            roles: ["admin"]
+            roles: [TestRole.admin]
         )))
 
         await store.send(.userManagementButtonTapped) {
@@ -165,13 +172,13 @@ struct SettingsPresentationTests: SettingsFeatureTestSupport {
     @Test
     func serverDetailsOpensSeededFromTheSharedBranding() async {
         let state = makeState(user: admin)
-        state.$branding.withLock { $0 = Branding(appName: "Rivendell", appLogoUrl: Branding.defaultLogoPath) }
+        state.$branding.withLock { $0 = Branding(appName: TestFolder.rivendell, appLogoUrl: Branding.defaultLogoPath) }
         let store = makeStore(state: state)
 
         await store.send(.serverDetailsButtonTapped) {
             $0.serverDetails = ServerDetailsFeature.State(
                 serverURL: serverURL,
-                branding: Branding(appName: "Rivendell", appLogoUrl: Branding.defaultLogoPath)
+                branding: Branding(appName: TestFolder.rivendell, appLogoUrl: Branding.defaultLogoPath)
             )
         }
     }

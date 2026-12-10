@@ -10,7 +10,7 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct APITokensFeatureTests {
-    private typealias Store = TestStoreOf<APITokensFeature>
+    typealias Store = TestStoreOf<APITokensFeature>
 
     struct CreateCall: Equatable, Sendable {
         let name: String
@@ -24,21 +24,26 @@ struct APITokensFeatureTests {
         let name: String
     }
 
-    private let serverURL = SettingsTestSupport.serverURL
-    private let backup = APIToken(id: Constants.id, name: "backup", scope: .read, createdAt: "2026-11-10T07:00:00.000Z")
-    private let nightly = APIToken(
+    let serverURL = SettingsTestSupport.serverURL
+    let backup = APIToken(
+        id: APITokensFeatureConstants.id,
+        name: "backup",
+        scope: .read,
+        createdAt: TestValue.timestampNov10
+    )
+    let nightly = APIToken(
         id: "t2",
-        name: Constants.nightlyTokenName,
+        name: APITokensFeatureConstants.nightlyTokenName,
         scope: .write,
-        createdAt: "2026-11-11T07:00:00.000Z",
+        createdAt: TestValue.timestampNov11,
         expiresAt: "2027-01-01T00:00:00.000Z"
     )
-    private let wrongPassword = FilesClientError.serverMessage(statusCode: 401, message: "That password is not right.")
-    private let createCalls = LockIsolated<[CreateCall]>([])
-    private let renameCalls = LockIsolated<[RenameCall]>([])
-    private let revokeCalls = LockIsolated<[String]>([])
+    let wrongPassword = FilesClientError.serverMessage(statusCode: 401, message: "That password is not right.")
+    let createCalls = LockIsolated<[CreateCall]>([])
+    let renameCalls = LockIsolated<[RenameCall]>([])
+    let revokeCalls = LockIsolated<[String]>([])
 
-    private func makeStore(
+    func makeStore(
         isPasswordRequired: Bool = true,
         phase: APITokensFeature.Phase = .loaded,
         tokens: [APIToken]? = nil,
@@ -78,12 +83,12 @@ struct APITokensFeatureTests {
         }
     }
 
-    private func tokens(count: Int) -> [APIToken] {
+    func tokens(count: Int) -> [APIToken] {
         (0 ..< count)
             .map { APIToken(id: "t\($0)", name: "n\($0)", scope: .read, createdAt: "2026-11-10T07:00:00.000Z") }
     }
 
-    private func openedForm(_ store: Store, name: String = "ci", password: String? = nil) async {
+    func openedForm(_ store: Store, name: String = "ci", password: String? = nil) async {
         await store.send(.newTokenTapped) { $0.createForm = APITokensFeature.CreateForm() }
         await store.send(.nameChanged(name)) { $0.createForm?.name = name }
         if let password {
@@ -222,11 +227,6 @@ struct APITokensFeatureTests {
     }
 
     @Test
-    func theChoicesMapToTheDaysTheServerTakes() {
-        #expect(APITokensFeature.Expiry.allCases.map(\.days) == [30, 90, 365, nil])
-    }
-
-    @Test
     func createSendsTheTrimmedNameScopeExpiryAndPasswordThenShowsTheSecret() async {
         let issued = IssuedAPIToken(token: nightly, secret: "nxt_abc.def")
         let store = makeStore(create: { issued })
@@ -245,7 +245,7 @@ struct APITokensFeatureTests {
         }
 
         #expect(createCalls.value == [CreateCall(
-            name: Constants.nightlyTokenName,
+            name: APITokensFeatureConstants.nightlyTokenName,
             scope: .write,
             days: nil,
             password: TestAccount.password
@@ -290,227 +290,12 @@ struct APITokensFeatureTests {
         let message: String
     }
 
-    @Test(arguments: [
-        KeepsPasswordCase(error: .rateLimited, message: L10n.Error.rateLimited),
-        KeepsPasswordCase(
-            error: .serverMessage(statusCode: 500, message: "The server is busy."),
-            message: "The server is busy."
-        ),
-        KeepsPasswordCase(error: .offline, message: L10n.Error.offline),
-    ])
-    func anyOtherFailureKeepsThePassword(_ testCase: KeepsPasswordCase) async {
-        let store = makeStore(create: { throw testCase.error })
-
-        await openedForm(store, password: TestAccount.password)
-        await store.send(.createSubmitted) { $0.isWorking = true }
-        await store.receive(\.createResponse.failure) {
-            $0.isWorking = false
-            $0.errorMessage = testCase.message
-        }
-
-        #expect(store.state.createForm?.password == TestAccount.password)
-    }
-
-    @Test
-    func submittingWhileAnotherActionRunsSendsNothing() async {
-        let store = makeStore(initial: {
-            $0.createForm = APITokensFeature.CreateForm(name: "ci", password: "x")
-            $0.isWorking = true
-        })
-
-        await store.send(.createSubmitted)
-
-        #expect(createCalls.value.isEmpty)
-    }
-
-    @Test
-    func submittingAnInvalidFormSendsNothing() async {
-        let store = makeStore()
-
-        await openedForm(
-            store,
-            name: String(repeating: "a", count: APITokenLimits.maxNameLength + 1),
-            password: TestAccount.password
-        )
-        await store.send(.createSubmitted)
-
-        #expect(createCalls.value.isEmpty)
-    }
-
-    @Test
-    func cancellingTheFormDropsItAndTheError() async {
-        let store = makeStore(initial: {
-            $0.createForm = APITokensFeature.CreateForm(name: "ci", password: "x")
-            $0.errorMessage = "x"
-        })
-
-        await store.send(.createCancelled) {
-            $0.createForm = nil
-            $0.errorMessage = nil
-        }
-    }
-
-    @Test
-    func cancellingWhileTheCreateIsInFlightStopsWaitingForIt() async {
-        let store = makeStore(create: {
-            try await suspendUntilCancelled()
-            throw FilesClientError.offline
-        })
-
-        await openedForm(store, password: TestAccount.password)
-        await store.send(.createSubmitted) { $0.isWorking = true }
-        await store.send(.createCancelled) {
-            $0.createForm = nil
-            $0.isWorking = false
-        }
-        await store.finish()
-
-        #expect(store.state.tokens == [backup])
-    }
-
-    @Test
-    func dismissingTheSecretForgetsIt() async {
-        let store = makeStore(initial: { $0.issued = IssuedAPIToken(token: nightly, secret: "s") })
-
-        await store.send(.issuedDismissed) { $0.issued = nil }
-    }
-
     // MARK: Rename
 
-    @Test
-    func renameStartsFromTheCurrentNameAndReplacesTheTokenInPlace() async {
-        let renamed = APIToken(id: Constants.id, name: "weekly", scope: .read, createdAt: backup.createdAt)
-        let store = makeStore(tokens: [backup, nightly], rename: { renamed })
-
-        await store.send(.renameTapped(backup)) { $0.rename = .init(id: Constants.id, name: "backup") }
-        await store.send(.renameNameChanged("  weekly ")) { $0.rename?.name = "  weekly " }
-        await store.send(.renameSubmitted) { $0.isWorking = true }
-        await store.receive(\.renameResponse.success) {
-            $0.isWorking = false
-            $0.rename = nil
-            $0.tokens = [renamed, nightly]
-        }
-
-        #expect(renameCalls.value == [RenameCall(id: Constants.id, name: "weekly")])
-    }
-
-    @Test
-    func aRenamedTokenTheListDoesNotHoldLeavesTheListAlone() async {
-        let stranger = APIToken(id: "t9", name: "stranger", scope: .read, createdAt: backup.createdAt)
-        let store = makeStore(initial: { $0.isWorking = true })
-
-        await store.send(.renameResponse(.success(stranger))) { $0.isWorking = false }
-    }
-
-    @Test
-    func renameIsRefusedForABlankName() async {
-        let store = makeStore()
-
-        await store.send(.renameTapped(backup)) { $0.rename = .init(id: Constants.id, name: "backup") }
-        await store.send(.renameNameChanged("  ")) { $0.rename?.name = "  " }
-        await store.send(.renameSubmitted)
-
-        #expect(renameCalls.value.isEmpty)
-    }
-
-    @Test
-    func aFailedRenameShowsTheMessageAndKeepsTheOldName() async {
-        let store = makeStore(rename: { throw FilesClientError.serverMessage(
-            statusCode: 404,
-            message: "There is no such token on this account."
-        ) })
-
-        await store.send(.renameTapped(backup)) { $0.rename = .init(id: Constants.id, name: "backup") }
-        await store.send(.renameNameChanged("x")) { $0.rename?.name = "x" }
-        await store.send(.renameSubmitted) { $0.isWorking = true }
-        await store.receive(\.renameResponse.failure) {
-            $0.isWorking = false
-            $0.rename = nil
-            $0.errorMessage = "There is no such token on this account."
-        }
-
-        #expect(store.state.tokens == [backup])
-    }
-
-    @Test
-    func cancellingARenameClearsItAndTheError() async {
-        let store = makeStore(initial: {
-            $0.rename = .init(id: Constants.id, name: "x")
-            $0.errorMessage = TestValue.outdated
-        })
-
-        await store.send(.renameCancelled) {
-            $0.rename = nil
-            $0.errorMessage = nil
-        }
-    }
-
-    @Test
-    func renameAndRevokeDoNotStartWhileAnotherActionRuns() async {
-        let store = makeStore(initial: { $0.isWorking = true })
-
-        await store.send(.renameTapped(backup))
-        await store.send(.revokeTapped(backup))
-    }
-
     // MARK: Revoke
-
-    @Test
-    func revokeAsksFirstAndCancellingChangesNothing() async {
-        let store = makeStore()
-
-        await store.send(.revokeTapped(backup)) { $0.tokenPendingRevoke = backup }
-        await store.send(.revokeCancelled) { $0.tokenPendingRevoke = nil }
-
-        #expect(store.state.tokens == [backup])
-        #expect(revokeCalls.value.isEmpty)
-    }
-
-    @Test
-    func confirmingRevokeSendsTheIdAndRemovesOnlyThatToken() async {
-        let store = makeStore(tokens: [backup, nightly], revoke: {})
-
-        await store.send(.revokeTapped(backup)) { $0.tokenPendingRevoke = backup }
-        await store.send(.revokeConfirmed) {
-            $0.tokenPendingRevoke = nil
-            $0.isWorking = true
-        }
-        await store.receive(\.revokeResponse.success) {
-            $0.isWorking = false
-            $0.tokens = [nightly]
-        }
-
-        #expect(revokeCalls.value == [Constants.id])
-    }
-
-    @Test
-    func aFailedRevokeKeepsTheTokenAndShowsTheMessage() async {
-        let store = makeStore(revoke: { throw FilesClientError.rateLimited })
-
-        await store.send(.revokeTapped(backup)) { $0.tokenPendingRevoke = backup }
-        await store.send(.revokeConfirmed) {
-            $0.tokenPendingRevoke = nil
-            $0.isWorking = true
-        }
-        await store.receive(\.revokeResponse.failure) {
-            $0.isWorking = false
-            $0.errorMessage = L10n.Error.rateLimited
-        }
-
-        #expect(store.state.tokens == [backup])
-    }
-
-    @Test
-    func revokeConfirmedWithNothingPendingDoesNothing() async {
-        let store = makeStore()
-
-        await store.send(.revokeConfirmed)
-
-        #expect(revokeCalls.value.isEmpty)
-    }
 }
 
-private enum Constants {
+enum APITokensFeatureConstants {
     static let id = "t1"
     static let nightlyTokenName = "nightly"
 }

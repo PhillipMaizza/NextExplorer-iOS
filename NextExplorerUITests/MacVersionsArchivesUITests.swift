@@ -21,7 +21,7 @@
 
             let showAll = contextMenuItem(L10n.Browse.actionShowAllVersions, in: app)
             XCTAssertTrue(showAll.waitToAppear(), "Versions opens its submenu")
-            let newest = app.windows.matching(identifier: AccessibilityIdentifiers.ContextMenu.panel)
+            let newest = contextMenuPanels(in: app)
                 .containing(NSPredicate(format: "label == %@", L10n.Browse.actionShowAllVersions))
                 .staticTexts.element(boundBy: 0)
             XCTAssertTrue(newest.waitToAppear(), "The submenu lists the file's versions")

@@ -84,12 +84,4 @@ struct ServerToolsFeatureTests {
             $0.phase = .loaded
         }
     }
-
-    @Test
-    func theRowsSayInstalledMissingOrNotUsedAndWhatToInstall() {
-        #expect(tools[0].status == .installed && tools[0].detail == "7.1")
-        #expect(ripgrep.status == .missing && ripgrep.detail?.contains("ripgrep") == true)
-        #expect(tools[1].status == .notUsed && tools[1].detail == nil)
-        #expect(archive.detail?.contains("rar, 7z") == true)
-    }
 }

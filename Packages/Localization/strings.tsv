@@ -6,7 +6,9 @@ common.cancel	Cancel
 common.decrease	Decrease
 common.increase	Increase
 common.save	Save
+common.saveFailed	Couldn't save. Try again.
 common.edit	Edit
+common.create	Create
 common.retry	Try Again
 common.delete	Delete
 common.remove	Remove
@@ -94,14 +96,14 @@ browse.actionRefreshSize	Refresh Size
 browse.actionExtract	Extract
 browse.actionExtractHere	Extract here
 browse.actionVersions	Versions
-browse.actionShowAllVersions	Show All Versions…
+browse.actionShowAllVersions	Show All Versions
 browse.downloadAsTitle	Download %lld items as
 browse.downloadOneArchive	One Archive
 browse.downloadSeparateFiles	Separate Files
 browse.downloadSeparateFilesHint	Each folder comes as its own zip.
 browse.downloadSaveTo	Save to
 browse.downloadToFilesApp	Files
-browse.downloadToShareSheet	Share…
+browse.downloadToShareSheet	Share
 browse.actionCompress	Compress
 browse.actionDownload	Download
 browse.actionAvailableOffline	Available Offline
@@ -146,8 +148,8 @@ browse.destinationPickerMoveTitle	Move To
 browse.destinationPickerConfirmMove	Move Here
 browse.destinationPickerCopyTitle	Copy To
 browse.destinationPickerConfirmCopy	Copy Here
-browse.actionMoveTo	Move To…
-browse.actionCopyTo	Copy To…
+browse.actionMoveTo	Move To
+browse.actionCopyTo	Copy To
 browse.destinationPickerNoFolders	No folders here
 browse.destinationPickerLoadFailed	Couldn't load folders.
 browse.destinationPickerRecent	Recent
@@ -243,6 +245,8 @@ uploads.cameraDeniedTitle	Camera access needed
 uploads.cameraDeniedMessage	Allow camera access in Settings to take a photo or video.
 uploads.destinationTitle	Upload To
 uploads.destinationConfirm	Upload Here
+uploads.reviewPickFolderHint	Pick a folder to upload these files into.
+uploads.destinationRootNotice	Files can't be uploaded to the root folder. Open a folder to upload into.
 uploads.reviewTitleOne	Upload 1 file
 uploads.reviewTitleMany	Upload %lld files
 uploads.reviewSectionFiles	Files
@@ -252,6 +256,7 @@ uploads.reviewChooseFolder	Choose a folder
 uploads.reviewUploadButton	Upload
 uploads.reviewPreparing	Preparing %lld…
 uploads.reviewAddMore	Add more files
+uploads.reviewTotal	Total %@
 uploads.reviewPreviewFile	Preview %@
 uploads.reviewInsecureNetworkNotice	Connected over http. If this server is only on your home network, uploads won't work while you're away from it.
 uploads.stagingFailed	Couldn't add those files. Try again.
@@ -270,6 +275,8 @@ uploads.completeMany	%lld files uploaded
 uploads.failedGeneric	Couldn't upload this file.
 uploads.clear	Clear
 uploads.emptyList	No uploads yet.
+uploads.emptyTitle	No uploads yet
+uploads.emptyHint	Files you upload show up here with live progress.
 uploads.cancelAll	Cancel all uploads
 
 # ---- shared ----
@@ -633,7 +640,7 @@ versionedFiles.newest	Latest: %@
 versionedFiles.versionPinned	Pinned
 versionedFiles.versionUnavailable	Unavailable
 versionedFiles.versionBy	By %@
-versionedFiles.deleteSelectedNone	Tick versions to delete
+versionedFiles.deleteSelectedNone	Delete Selected
 versionedFiles.deleteSelected	Delete Selected (%lld)
 versionedFiles.deleteAll	Delete All Versions
 versionedFiles.confirmAllTitle	Delete every version of "%@"?
@@ -709,6 +716,8 @@ settings.rowAddPassword	Add Password
 settings.rowServer	Server
 settings.storageFootnote	Folders download as a zip, with nothing left behind on the server. Removing downloads or clearing the cache only affects this device; nothing on the server is touched.
 settings.storageFootnoteMac	Clearing the cache only affects this Mac; nothing on the server is touched.
+settings.storageFootnoteDevice	Clearing the cache only affects this device; nothing on the server is touched.
+settings.sectionPasting	Pasting
 settings.removeAllDownloadsTitle	Remove All Downloads?
 settings.removeAllDownloadsConfirm	Remove All
 settings.removeAllDownloadsMessage	This deletes every downloaded file from this device. They stay on the server.
@@ -718,6 +727,8 @@ settings.clearCacheMessage	This clears this account's cached previews, thumbnail
 settings.signOutAlertTitle	Sign Out?
 settings.signOutMessage	You'll need to sign in again to access your files. Cached previews, thumbnails, and saved folder listings on this device will be cleared.
 settings.signOutButton	Sign Out
+settings.switchAccountButton	Switch
+settings.signOutOfAccount	Sign Out of %@
 settings.signingOut	Signing Out…
 settings.sectionAccounts	Accounts
 settings.sectionSecurity	Security
@@ -804,6 +815,7 @@ permissions.scopeEveryone	Everyone
 
 # ---- archive browser ----
 archive.emptyFolder	This folder is empty.
+archive.emptyArchive	This archive is empty.
 archive.unreadable	This archive is empty or can't be read.
 archive.openFailed	Couldn't open this file.
 archive.openArchiveFailed	Couldn't open this archive.
@@ -814,6 +826,9 @@ archive.entryEncrypted	This file is encrypted and can't be previewed.
 
 # ---- image gallery / text preview ----
 gallery.loadFailed	Couldn't load this image.
+gallery.passwordProtected	This document is password protected.
+gallery.passwordPlaceholder	Password
+gallery.passwordInvalid	Incorrect password.
 gallery.loadFailedTitle	Couldn't load %@
 gallery.decodeFailed	The file may be damaged or in a format this Mac can't read.
 gallery.checkConnection	Check the connection and try again.
@@ -829,6 +844,7 @@ userManagement.searchPrompt	Search users
 userManagement.createUser	Create User
 userManagement.badgeAdmin	Admin
 userManagement.emptyList	No users yet.
+userManagement.clearSearch	Clear Search
 userManagement.noSearchMatches	No users match “%@”.
 userManagement.sortType	Type
 userManagement.sortName	Name
@@ -954,6 +970,10 @@ login.serverInfoAccessibility	About connecting to a server
 login.serverInfoTitle	What is a server?
 login.serverInfoBody	NextExplorer connects to your own NextExplorer server. An administrator runs the server, creates accounts, and shares its web address with you. Enter that address to sign in.\n\nNo server yet? The setup guide shows you how to host one.
 login.serverInfoGuide	Open setup guide
+login.serverInfoSetupTitle	Set up my own
+login.serverInfoAdminTitle	Someone set it up for me
+login.serverInfoAdminBody	Ask them for the server's web address and your account, then enter them here.
+login.serverInfoBack	Back to sign in
 login.testConnection	Test connection
 login.identifierField	Email or username
 login.passwordField	Password
@@ -1035,7 +1055,7 @@ twoFactor.passwordNewCodesIntro	Enter your password to replace your recovery cod
 twoFactor.passwordTurnOffIntro	Enter your password to turn off two-factor authentication.
 twoFactor.passwordField	Password
 twoFactor.passwordConfirmButton	Confirm
-twoFactor.manageButton	Manage…
+twoFactor.manageButton	Manage
 
 # ---- apiTokens ----
 apiTokens.navigationTitle	API Tokens
@@ -1104,6 +1124,7 @@ login.codeField	Code
 login.codeSubmit	Verify
 login.errorInvalidCode	That code is not right.
 login.errorSecondFactorExpired	That sign in expired. Enter your password again.
+login.errorAccountAlreadyAdded	You're already signed in as %@. Switch to that account instead.
 login.diagnosticsButton	Share sign in log
 login.diagnosticsTitle	Sign in log
 login.diagnosticsIntro	This log shows what the server answered at each step, to help find why signing in fails. It never contains your password, the address you typed or your username. Send it to the developer.
@@ -1116,7 +1137,6 @@ browse.searchTooShort	Type at least %lld characters to search subfolders.
 browse.searchStoppedEarly	The search stopped at its time limit. These are the results found so far.
 browse.searchFirstOnly	First %lld results. Narrow the search to see more.
 browse.searchShowMore	Show More
-browse.searchMatchColumn	Match
 browse.searchMatchedByName	Name
 browse.searchMatchedByContent	Contents
 browse.searchMatchedByBoth	Name and Contents
@@ -1180,7 +1200,6 @@ search.onDevice	On device
 search.remote	Remote
 search.inOtherFolders	In other folders
 search.volumes	Volumes
-search.noMatchesAnywhere	No matches anywhere for “%@”.
 search.nothingInThisFolder	Nothing named or containing “%@” in this folder.
 search.showAllEverywhere	Show all results everywhere
 offline.tabEmpty	Nothing is available offline yet. Choose Available Offline on a file or folder.
@@ -1189,7 +1208,7 @@ offline.preferOfflineToggle	Play Downloaded Copies
 offline.preferOfflineSubtitle	Use a downloaded video instead of streaming when it's available.
 offline.tunnelSpeedNote	Reaching your server through a remote tunnel can slow downloads. For large files, connect to the same network and use your server's local address.
 menu.about	About NextExplorer
-menu.rateApp	Rate NextExplorer…
+menu.rateApp	Rate NextExplorer
 menu.support	NextExplorer Support
 menu.redo	Redo
 menu.undo	Undo
@@ -1212,7 +1231,7 @@ browse.clipboardCutOne	%@ ready to move
 browse.clipboardCutMany	%lld items ready to move
 menu.enclosingFolder	Enclosing Folder
 common.more	More
-openWith.print	Print…
+openWith.print	Print
 select.slideTipTitle	Slide to Select
 select.slideTipMessage	Slide a finger sideways across items to select several at once.
 
@@ -1228,6 +1247,8 @@ browse.today	Today
 browse.yesterday	Yesterday
 downloadQueue.navigationTitle	Download Queue
 downloadQueue.emptyList	No downloads in progress.
+downloadQueue.emptyTitle	No downloads yet
+downloadQueue.emptyHint	Files you download show up here with live progress.
 downloadQueue.statusSaved	Saved
 downloadQueue.cancelAll	Cancel all downloads
 downloadQueue.barFailedOne	1 download failed
@@ -1243,12 +1264,14 @@ downloadQueue.photosSaveFailed	Couldn't add this to Photos.
 downloadQueue.bytesOf	%1$@ of %2$@
 downloadQueue.timeLeft	%@ left
 browse.sectionPersonal	Personal
-macSettings.labelFormat	%@:
-macSettings.addAccount	Add Account…
+macSettings.addAccount	Add Account
 macSettings.accountSettings	Account Settings
 macSettings.switchAccountHeader	Switch Account
-macSettings.changePassword	Change Password…
-macSettings.signOut	Sign Out…
+macSettings.addAccountOnHeader	Add an Account on
+macSettings.anotherServer	Another Server
+macSettings.anotherServerDetail	Enter a server address
+macSettings.changePassword	Change Password
+macSettings.signOut	Sign Out
 macSettings.switchAccount	Switch to This Account
 macSettings.username	Username
 macSettings.email	Email
@@ -1259,7 +1282,7 @@ macSettings.status	Status
 macSettings.statusSignedIn	Signed In
 macSettings.cache	Cache
 macSettings.cachedFiles	Cached Files
-macSettings.support	Help & Support…
+macSettings.support	Help & Support
 macSettings.permission	Permission
 macSettings.icon	Icon
 menu.go	Go
@@ -1275,13 +1298,12 @@ fileInfo.rowSoftware	Software
 fileInfo.sectionVersions	Versions
 fileInfo.versionsNone	No earlier versions
 fileInfo.versionsLoadFailed	Couldn't load the versions. Check your connection and try again.
-fileInfo.versionRestore	Restore…
+fileInfo.versionRestore	Restore
 fileInfo.restoreTitle	Restore this version?
 fileInfo.restoreMessage	The file goes back to how it was on %@. What it holds now is kept as a version.
 fileInfo.restoreConfirm	Restore
 fileInfo.sectionSharing	Sharing
 fileInfo.notShared	No share links
-fileInfo.createLink	Create Link
 fileInfo.newLink	New Link
 fileInfo.versionCurrent	Current
 fileInfo.quickFavorite	Favorite
@@ -1289,10 +1311,11 @@ fileInfo.versionActions	Version actions
 fileInfo.versionViewText	View Text
 fileInfo.versionTextTruncated	Showing the first part of this version.
 fileInfo.versionReplaced	Replaced %@.
-fileInfo.versionDownload	Download…
+fileInfo.versionRestored	Restored an earlier version of %@.
+fileInfo.versionDownload	Download
 fileInfo.versionSaveCopy	Save as Copy
-fileInfo.versionRename	Rename…
-fileInfo.versionReplace	Replace Another File…
+fileInfo.versionRename	Rename
+fileInfo.versionReplace	Replace Another File
 fileInfo.replaceTitle	Replace This File?
 fileInfo.replaceMessage	%1$@ is replaced with the version from %2$@. What it holds now is kept as a version.
 fileInfo.renameTitle	Rename Version
@@ -1300,14 +1323,14 @@ fileInfo.renamePlaceholder	Version name
 fileInfo.versionPin	Keep This Version
 fileInfo.versionUnpin	Stop Keeping This Version
 fileInfo.versionKept	Kept
-fileInfo.versionDelete	Delete…
+fileInfo.versionDelete	Delete
 fileInfo.deleteTitle	Delete this version?
-fileInfo.deleteAll	Delete All Versions…
+fileInfo.deleteAll	Delete All Versions
 fileInfo.deleteAllTitle	Delete all versions?
 fileInfo.deleteMessage	Deleted versions are gone for good. The file itself stays as it is.
-macSettings.choose	Choose…
+macSettings.choose	Choose
 menu.forward	Forward
-menu.goToFolder	Go to Folder…
+menu.goToFolder	Go to Folder
 menu.goToFolderTitle	Go to the folder:
 menu.goToFolderPlaceholder	Documents/Reports
 menu.copyPath	Copy Path
@@ -1514,7 +1537,7 @@ trash.deletedByShareLink	Share link
 trash.deletedByUnknown	Unknown
 trash.deletedBy	Deleted by %@
 trash.restore	Restore
-trash.restoreTo	Restore To…
+trash.restoreTo	Restore To
 trash.restoreToTitle	Restore To
 trash.restoreHere	Restore Here
 trash.restoreFolder	Restore Whole Folder
@@ -1611,6 +1634,7 @@ browse.contentSummary	%1$@, %2$@
 # Mac empty state guides.
 emptyGuide.goToBrowse	Go to Browse
 emptyGuide.favoritesTitle	Keep folders one click away
+emptyGuide.favoritesTitleTouch	Keep folders one tap away
 emptyGuide.favoritesBody	Right click a folder in Browse and choose %1$@.\nIt shows up here, and %2$@ gives it its own name, color and icon.
 emptyGuide.favoritesBodyTouch	Touch and hold a folder in Browse and choose %1$@.\nIt shows up here, and %2$@ gives it its own name, color and icon.
 emptyGuide.sharedTitle	Share with a link
@@ -1649,7 +1673,25 @@ emptyGuide.serverProblemTitle	The server ran into a problem
 emptyGuide.serverProblemBody	It couldn't open this folder just now. It may be busy or restarting, so trying again usually works.
 emptyGuide.goBack	Go Back
 emptyGuide.errorCode	Error %lld
-browse.serverProblemFooter	The server ran into a problem.
+emptyGuide.searchNoMatchesTitle	No matches for “%@”
+emptyGuide.searchNoMatchesTip	Check the spelling, or look in every folder.
+emptyGuide.searchNoMatchesAnywhereTip	Check the spelling, or try part of the name.
+emptyGuide.searchFailedTitle	Search didn't finish
+emptyGuide.clearSearch	Clear Search
+emptyGuide.searchFailedBanner	Server search didn't finish.
+emptyGuide.listFailedTitle	Couldn't reach the server
+emptyGuide.listFailedChecks	Check these, then try again:
+emptyGuide.listFailedNetwork	Wi-Fi or another network is on
+emptyGuide.listFailedVPN	VPN is connected, if the server needs one
+emptyGuide.listFailedServer	The server is running at %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Open Offline
+emptyGuide.listFailedOfflineTitle	You're offline
+emptyGuide.listFailedServerBody	It may be busy or restarting, so trying again usually works.
+emptyGuide.listFailedNoAccessTitle	You don't have access
+emptyGuide.listFailedNoAccessBody	Ask the server's admin to give your account access.
+emptyGuide.listFailedOtherTitle	Couldn't load this list
+emptyGuide.listFailedOtherBody	Try again in a moment. If it keeps happening, the details below help the server's admin.
 settings.sectionFolders	Folders
 browse.actionOpenAtLaunch	Open at Launch
 browse.actionStopOpeningAtLaunch	Stop Opening at Launch
@@ -1659,8 +1701,14 @@ settings.rowOpensAtLaunch	Opens at Launch
 settings.launchFolderTopLevel	Top Level
 settings.launchFolderClear	Clear
 settings.launchFolderFooter	Long press any folder and choose Open at Launch, or tap the folder above, to change it. Only for %@ on this server.
-settings.launchFolderFooterMac	Right click a folder and choose Open at Launch, or click Choose…, to change it.
+settings.launchFolderFooterMac	Right click a folder and choose Open at Launch, or click Choose, to change it.
+settings.launchFolderFooterTouch	Touch and hold a folder and choose Open at Launch, or tap Choose, to change it.
 settings.launchFolderAccount	For %@ on this server
 officeEditor.saving	Saving…
 officeEditor.saved	All changes saved
 officeEditor.viewOnly	View Only
+browse.searchInspectorTitle	No Result Selected
+browse.searchInspectorTip	Select a result to see where it is and how it matched.
+fileInfo.rowMatched	Matched
+fileInfo.rowLine	Line
+fileInfo.quickShowInFolder	Show in Folder

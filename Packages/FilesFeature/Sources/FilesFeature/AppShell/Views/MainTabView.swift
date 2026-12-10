@@ -13,7 +13,6 @@ private enum Constants {
     /// Extra lift when a breadcrumb bar is also on screen (its height + `.safeAreaInset`
     /// spacing) so the upload bar rides above it, not over it.
     static let breadcrumbClearance: CGFloat = BrowseBreadcrumbBarMetrics.height + .space8
-    /// Lifts the "upload complete" toast clear of the tab bar.
     static let toastTabBarClearance: CGFloat = 56
     /// Coming back to the app refetches every open folder and checks offline pins. A Mac user
     /// switches apps all day, so there it waits this long since the last time.
@@ -28,8 +27,7 @@ public struct MainTabView: View {
     /// view has already mounted: that transition would otherwise fire `.appBecameActive` and
     /// stomp on whatever `onAppear` just loaded. This tracks past the first activation so only
     /// a genuine later background→active resume triggers a sync.
-    @State private var hasBecomeActiveBefore = false
-    @State private var lastActiveSync = Date.distantPast
+    @State private var lastActiveSync: Date?
     /// Tabs whose content has actually been selected at least once. A non Browse `Tab` builds
     /// its `NavigationStack` off screen while the launch splash still covers the window, and
     /// UIKit lays that nav bar out at the wrong size and never revisits it (large title stuck
@@ -38,9 +36,7 @@ public struct MainTabView: View {
     /// actually on screen.
     @State private var visitedTabs: Set<MainTabFeature.Tab> = [.browse]
     @State private var offlinePhase = OfflineDownloadProgress.Phase.idle
-    #if os(macOS)
-        @State private var closedTransfers: Set<TransferQueue> = []
-    #endif
+    @State private var closedTransfers: Set<TransferQueue> = []
     /// Mirrors `store.uploads.isActive` so list screens can reserve bottom inset for the bar.
     @Shared(.inMemory(UploadBarChrome.visibilityKey)) private var isUploadBarVisible = false
     /// The bar's real rendered height, measured below and read by list screens instead of a
@@ -52,14 +48,7 @@ public struct MainTabView: View {
     /// Regular width (iPad) renders a `NavigationSplitView` sidebar; compact (iPhone, iPad
     /// narrow multitasking) keeps the bottom tab bar. Gated on size class, never device idiom.
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    #if os(iOS)
-        /// Keep the sidebar open beside the detail in both orientations so the account header and
-        /// sections stay visible; the toolbar toggle still hides it on demand.
-        @State private var columnVisibility: NavigationSplitViewVisibility = .all
-        /// Where the sidebar ends, so the path bar floating over the split view keeps to the detail
-        /// column. The detail's own size is not reported again after a rotation; the sidebar's is.
-        @State private var sidebarTrailingEdge: CGFloat = 0
-    #endif
+    @State private var layoutSize = CGSize.zero
 
     public init(store: StoreOf<MainTabFeature>) {
         self.store = store
@@ -67,6 +56,9 @@ public struct MainTabView: View {
 
     public var body: some View {
         shell
+            .resolvingScreen()
+            .environment(\.layoutSize, layoutSize)
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { layoutSize = $0 }
         #if os(macOS)
             .modifier(MacMainWindowChrome(store: store))
         #endif
@@ -110,17 +102,22 @@ public struct MainTabView: View {
                 )
             }
         #else
-            .sheet(isPresented: Binding(
-                get: { store.uploads.isSheetPresented },
-                set: { store.send(.uploads(.sheetPresented($0))) }
-            )) {
-                UploadsView(store: store.scope(state: \.uploads, action: \.uploads))
-            }
-            .sheet(isPresented: Binding(
-                get: { store.downloadQueue.isSheetPresented },
-                set: { store.send(.downloadQueue(.sheetPresented($0))) }
-            )) {
-                DownloadQueueView(store: store.scope(state: \.downloadQueue, action: \.downloadQueue))
+            .sheet(item: Binding(
+                get: { store.transferSheet },
+                set: { store.send(.transferSheetPresented($0)) }
+            )) { queue in
+                switch queue {
+                case .uploads:
+                    UploadsView(
+                        store: store.scope(state: \.uploads, action: \.uploads),
+                        close: { store.send(.transferSheetPresented(nil)) }
+                    )
+                case .downloads:
+                    DownloadQueueView(
+                        store: store.scope(state: \.downloadQueue, action: \.downloadQueue),
+                        close: { store.send(.transferSheetPresented(nil)) }
+                    )
+                }
             }
         #endif
         #if os(iOS)
@@ -143,33 +140,31 @@ public struct MainTabView: View {
             store.send(.deviceShareFinished)
         }
         #endif
-        #if os(macOS)
-            .modifier(MainTabToasts(
+        .modifier(MainTabToasts(
             store: store,
             extraBottomInset: Constants.toastTabBarClearance,
             closedTransfers: $closedTransfers
         ))
-        #else
-        .modifier(MainTabToasts(store: store, extraBottomInset: Constants.toastTabBarClearance))
-        #endif
         .featureToast(error: store.launchFolderNotice, extraBottomInset: Constants.toastTabBarClearance)
         .featureToast(
             error: store.settings.hasAccountChangeFailed ? L10n.Settings.accountChangeFailed : nil,
             extraBottomInset: Constants.toastTabBarClearance
         )
         .environment(\.routesToastsToPane, true)
+        .resolvingScreen()
         .onChange(of: store.selectedTab, initial: true) { _, tab in
             visitedTabs.insert(tab)
         }
         .onChange(of: scenePhase) { _, newPhase in
             guard newPhase == .active else { return }
-            guard hasBecomeActiveBefore else {
-                hasBecomeActiveBefore = true
+            guard lastActiveSync != nil else {
                 lastActiveSync = Date()
                 return
             }
             #if os(macOS)
-                guard Date().timeIntervalSince(lastActiveSync) >= Constants.macActiveSyncInterval else { return }
+                if let lastActiveSync, Date().timeIntervalSince(lastActiveSync) < Constants.macActiveSyncInterval {
+                    return
+                }
             #endif
             lastActiveSync = Date()
             store.send(.appBecameActive)
@@ -195,11 +190,11 @@ public struct MainTabView: View {
         #if os(macOS)
             false
         #else
-            store.uploads.isBarVisible || store.downloadQueue.isBarVisible || offlinePhase.shouldShowOfflineBar
+            horizontalSizeClass != .regular
+                && (store.uploads.isBarVisible || store.downloadQueue.isBarVisible || offlinePhase.shouldShowOfflineBar)
         #endif
     }
 
-    /// Regular width shows the sidebar split view; compact keeps the bottom tab bar.
     @ViewBuilder
     private var shell: some View {
         if horizontalSizeClass == .regular {
@@ -213,49 +208,9 @@ public struct MainTabView: View {
         #if os(macOS)
             MacMainShell(store: store)
         #else
-            perTabSplitView
+            RegularMainShell(store: store)
         #endif
     }
-
-    #if os(iOS)
-        @ViewBuilder
-        private var perTabSplitView: some View {
-            switch store.selectedTab {
-            case .browse:
-                split { BrowseTabView(store: store.scope(state: \.browse, action: \.browse)) }
-            case .favorites:
-                split { FavoritesView(store: store.scope(state: \.favorites, action: \.favorites)) }
-            case .shared:
-                split { SharedView(store: store.scope(state: \.shared, action: \.shared)) }
-            case .downloads:
-                split { OfflineTabView(
-                    store: store.scope(state: \.downloads, action: \.downloads),
-                    offlineStore: store.scope(state: \.offlineManage, action: \.offlineManage),
-                    favorites: store.favorites.favorites
-                ) }
-            case .settings: split { SettingsView(store: store.scope(state: \.settings, action: \.settings)) }
-            case .trash: split { NavigationStack { TrashView(store: store.scope(state: \.trash, action: \.trash)) } }
-            }
-        }
-
-        private func split(@ViewBuilder detail: () -> some View) -> some View {
-            NavigationSplitView(columnVisibility: $columnVisibility) {
-                MainTabSidebar(store: store)
-            } detail: {
-                detail()
-                    .environment(\.isSplitViewDetail, true)
-                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minX } action: {
-                        sidebarTrailingEdge = $0
-                    }
-            }
-            .overlay(alignment: .bottom) {
-                SplitDetailBreadcrumb(store: store)
-                    .padding(.leading, columnVisibility == .detailOnly ? 0 : max(0, sidebarTrailingEdge))
-            }
-            .navigationSplitViewStyle(.balanced)
-            .platformAccentTint()
-        }
-    #endif
 
     private var tabs: some View {
         TabView(selection: Binding(
@@ -286,7 +241,10 @@ public struct MainTabView: View {
 
             Tab(value: MainTabFeature.Tab.shared) {
                 if visitedTabs.contains(.shared) {
-                    SharedView(store: store.scope(state: \.shared, action: \.shared))
+                    SharedView(
+                        store: store.scope(state: \.shared, action: \.shared),
+                        folders: store.scope(state: \.sharedBrowse, action: \.sharedBrowse)
+                    )
                 }
             } label: {
                 MainTabBarLabel(
@@ -328,6 +286,7 @@ public struct MainTabView: View {
             }
         }
         .tint(Color.accent)
+        .monitorsDeviceNetwork()
         // The tab bar caches its item views; without a fresh identity when the preference flips,
         // toggling labels off leaves the old titled items on screen. Rebuild on the toggle.
         // `visitedTabs` (MainTabView @State) and the store bound selection both survive it.
@@ -348,7 +307,7 @@ public struct MainTabView: View {
     MainTabView(
         store: Store(
             initialState: MainTabFeature.State(
-                serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+                serverURL: SampleServer.url,
                 user: User.preview
             )
         ) {

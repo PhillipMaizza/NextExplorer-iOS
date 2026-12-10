@@ -37,11 +37,17 @@ extension UserManagementTestSupport {
     }
 
     var projects: UserVolume {
-        UserVolume(id: TestETag.first, userId: "2", label: "Projects", path: "/srv/projects", accessMode: .readwrite)
+        UserVolume(
+            id: TestETag.first,
+            userId: "2",
+            label: TestFolder.projects,
+            path: TestPath.srvProjects,
+            accessMode: .readwrite
+        )
     }
 
     var media: UserVolume {
-        UserVolume(id: "v9", userId: "2", label: TestFolder.media, path: "/srv/media", accessMode: .readonly)
+        UserVolume(id: "v9", userId: "2", label: SampleName.media, path: TestPath.srvMedia, accessMode: .readonly)
     }
 
     func makeUser(
@@ -64,7 +70,7 @@ extension UserManagementTestSupport {
             username: "user\(id)",
             email: "user\(id)@example.com",
             displayName: "User \(id)",
-            roles: admin ? ["admin"] : [],
+            roles: admin ? [TestRole.admin] : [],
             authMethods: methods,
             lockedUntil: lockedUntil,
             isTwoFactorEnabled: twoFactor
@@ -117,18 +123,7 @@ extension UserManagementTestSupport {
         return TestStore(initialState: state) {
             UserManagementFeature()
         } withDependencies: {
-            $0.filesClient.listUsers = { _ in
-                listCalls.withValue { $0 += 1 }
-                return try await users()
-            }
-            $0.filesClient.serverFeatures = { _ in
-                featureCalls.withValue { $0 += 1 }
-                return try await features()
-            }
-            $0.filesClient.userVolumes = { _, userID in
-                volumeLoads.withValue { $0.append(userID) }
-                return try await volumes(userID)
-            }
+            installReads(&$0.filesClient, users: users, features: features, volumes: volumes)
             $0.filesClient.updateUser = { _, id, request in
                 calls.withValue { $0.append(.updateUser(id: id, request: request)) }
                 return try await updateUser()
@@ -149,20 +144,58 @@ extension UserManagementTestSupport {
                 calls.withValue { $0.append(.setPassword(userID: userID, password: password)) }
                 try await setPassword()
             }
-            $0.filesClient.addUserVolume = { _, userID, request in
-                calls.withValue { $0.append(.addVolume(userID: userID, request: request)) }
-                return try await addVolume()
-            }
-            $0.filesClient.updateUserVolume = { _, userID, volumeID, label, mode in
-                calls
-                    .withValue { $0.append(.updateVolume(userID: userID, volumeID: volumeID, label: label, mode: mode))
-                    }
-                return try await updateVolume()
-            }
-            $0.filesClient.removeUserVolume = { _, userID, volumeID in
-                try await removeVolume(volumeID)
-                calls.withValue { $0.append(.removeVolume(userID: userID, volumeID: volumeID)) }
-            }
+            installVolumeWrites(
+                &$0.filesClient,
+                add: addVolume,
+                update: updateVolume,
+                remove: removeVolume
+            )
+        }
+    }
+
+    func installReads(
+        _ client: inout FilesClient,
+        users: @escaping @Sendable () async throws -> [User],
+        features: @escaping @Sendable () async throws -> ServerFeatures,
+        volumes: @escaping @Sendable (String) async throws -> [UserVolume]
+    ) {
+        let listCalls = listCalls
+        let featureCalls = featureCalls
+        let volumeLoads = volumeLoads
+        client.listUsers = { _ in
+            listCalls.withValue { $0 += 1 }
+            return try await users()
+        }
+        client.serverFeatures = { _ in
+            featureCalls.withValue { $0 += 1 }
+            return try await features()
+        }
+        client.userVolumes = { _, userID in
+            volumeLoads.withValue { $0.append(userID) }
+            return try await volumes(userID)
+        }
+    }
+
+    func installVolumeWrites(
+        _ client: inout FilesClient,
+        add: @escaping @Sendable () async throws -> UserVolume,
+        update: @escaping @Sendable () async throws -> UserVolume,
+        remove: @escaping @Sendable (String) async throws -> Void
+    ) {
+        let calls = calls
+        client.addUserVolume = { _, userID, request in
+            calls.withValue { $0.append(.addVolume(userID: userID, request: request)) }
+            return try await add()
+        }
+        client.updateUserVolume = { _, userID, volumeID, label, mode in
+            calls
+                .withValue { $0.append(.updateVolume(userID: userID, volumeID: volumeID, label: label, mode: mode))
+                }
+            return try await update()
+        }
+        client.removeUserVolume = { _, userID, volumeID in
+            try await remove(volumeID)
+            calls.withValue { $0.append(.removeVolume(userID: userID, volumeID: volumeID)) }
         }
     }
 }

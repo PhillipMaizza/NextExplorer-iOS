@@ -36,7 +36,7 @@ extension FilesClientLiveTests {
             let client = makeClient()
 
             await #expect(throws: FilesClientError.timedOut) {
-                _ = try await client.createFolder(serverURL, TestFolder.docs, TestFolder.photos)
+                _ = try await client.createFolder(serverURL, TestFolder.docs, SampleName.photos)
             }
             await #expect(throws: FilesClientError.timedOut) {
                 _ = try await client.createFile(serverURL, TestFolder.docs, TestFile.aText)
@@ -95,7 +95,7 @@ extension FilesClientLiveTests {
         func onlyServerSideMutationsGetTheLongBudgetWhileReadsAndPostedReadsKeepTheInteractiveOne() async throws {
             resetStubs()
             let item = FileItem(
-                name: "n.txt",
+                name: TestFile.nText,
                 path: TestFolder.docs,
                 dateModified: MockDate.date,
                 size: 1,
@@ -122,7 +122,7 @@ extension FilesClientLiveTests {
             _ = try await client.fetchTextContent(serverURL, item.id)
             _ = try await client.browse(serverURL, TestFolder.docs)
             _ = try await client.deleteItems(serverURL, [item], false, nil)
-            _ = try await client.transferItems(serverURL, [item], "Other", .move, nil)
+            _ = try await client.transferItems(serverURL, [item], TestFolder.capitalOther, .move, nil)
 
             func timeout(_ method: String, _ path: String) -> TimeInterval? {
                 StubURLProtocol.requests.first { $0.httpMethod == method && $0.url?.path == path }?.timeoutInterval

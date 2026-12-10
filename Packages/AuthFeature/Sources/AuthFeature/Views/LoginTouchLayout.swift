@@ -3,29 +3,26 @@
     import DesignSystem
     import SwiftUI
 
-    private enum Constants {
-        static let windowPadding: CGFloat = .space16
-    }
-
     struct LoginTouchLayout<Pages: View>: View {
         let store: StoreOf<LoginFormFeature>
         let onClose: (() -> Void)?
         @ViewBuilder let pages: () -> Pages
         @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-        @State private var isWide = true
+        @State private var width = LoginWidth.roomForSidebar
 
         var body: some View {
             Group {
                 if horizontalSizeClass != .regular {
                     phone
-                } else if isWide {
-                    sidebar
                 } else {
-                    band
+                    switch width {
+                    case .roomForSidebar: shell(MacLoginSidebar(store: store))
+                    case .narrow: shell(LoginStepRail(store: store))
+                    }
                 }
             }
-            .background(Color.macChrome.ignoresSafeArea())
-            .onGeometryChange(for: Bool.self, of: { $0.size.width > $0.size.height }) { isWide = $0 }
+            .background(Color.regularChrome.ignoresSafeArea())
+            .tracksLoginWidth($width)
         }
 
         private var phone: some View {
@@ -40,41 +37,20 @@
                         }
                 }
             }
-            .environment(\.macInsetFill, .macSegment)
+            .environment(\.regularInsetFill, .regularSegment)
+            .environment(\.loginPageGlow, onClose == nil ? .accent : .none)
         }
 
         private var topBar: some View {
             LoginPhoneTopBar(store: store, onClose: onClose)
         }
 
-        private var sidebar: some View {
+        private func shell(_ rail: some View) -> some View {
             MacLoginShell {
-                MacLoginSidebar(store: store)
+                rail
             } content: {
                 pages()
                     .macLoginColumn()
-                    .overlay(alignment: .topTrailing) { closeButton }
-            }
-        }
-
-        private var band: some View {
-            VStack(spacing: .zero) {
-                LoginStepBand(store: store, onClose: onClose)
-                pages()
-                    .macLoginColumn()
-                    .macCard()
-                    .padding(.horizontal, Constants.windowPadding)
-                MacLoginFooterLinks(store: store)
-                    .environment(\.loginFooterAxis, .horizontal)
-                    .padding(.vertical, .space8)
-            }
-        }
-
-        @ViewBuilder
-        private var closeButton: some View {
-            if let onClose {
-                LoginCloseButton(action: onClose)
-                    .padding(.space12)
             }
         }
     }
@@ -84,17 +60,16 @@
             store: Store(initialState: LoginFormFeature.State()) { LoginFormFeature() },
             onClose: nil
         ) {
-            Color.macCard
+            Color.regularCard
         }
     }
 
-    #Preview("iPad, Add Account") {
+    #Preview("iPhone, Add Account") {
         LoginTouchLayout(
             store: Store(initialState: LoginFormFeature.State()) { LoginFormFeature() },
             onClose: {}
         ) {
-            Color.macCard
+            Color.regularCard
         }
-        .environment(\.horizontalSizeClass, .regular)
     }
 #endif

@@ -6,10 +6,10 @@ import TestUtils
 
 @MainActor
 struct FileItemActionsTests {
-    private static let folderPath = "share/tok"
-    private static let file = BrowseFixtures.file("notes.txt", in: folderPath)
+    private static let folderPath = TestPath.shareToken
+    private static let file = BrowseFixtures.file(SampleName.notesText, in: folderPath)
     private static let subfolder = BrowseFixtures.folder("Sub", in: folderPath)
-    private static let archive = BrowseFixtures.file("bundle.zip", in: folderPath)
+    private static let archive = BrowseFixtures.file(TestFile.bundleZip, in: folderPath)
 
     private func access(
         write: Bool = false, upload: Bool = false, delete: Bool = false, share: Bool = false,
@@ -60,9 +60,9 @@ struct FileItemActionsTests {
         var state = screen(access(
             write: true, upload: true, delete: true, share: true, download: true, folder: true, file: true
         ))
-        state.directoryPath = "personal/Docs"
+        state.directoryPath = TestPath.personalDocs
         state.items = [
-            BrowseFixtures.file("bundle.zip", in: state.directoryPath),
+            BrowseFixtures.file(TestFile.bundleZip, in: state.directoryPath),
             BrowseFixtures.folder("Sub", in: state.directoryPath),
         ]
         state.$isAdmin.withLock { $0 = true }
@@ -77,7 +77,7 @@ struct FileItemActionsTests {
             write: true, upload: true, delete: true, share: true, download: true, folder: true, file: true
         ))
         state.directoryPath = ""
-        state.items = [BrowseFixtures.folder("Files", in: ""), BrowseFixtures.folder("Media", in: "")]
+        state.items = [BrowseFixtures.folder(TestFolder.files, in: ""), BrowseFixtures.folder(SampleName.media, in: "")]
         let actions = state.actions(for: state.items[0])
         #expect(actions == FileItemActions(canDownload: true, canKeepOffline: true, canExport: true, canEditText: true))
     }
@@ -99,7 +99,7 @@ struct FileItemActionsTests {
 
     @Test("An item from another folder, as a search hit, gets nothing from this folder's access")
     func itemFromAnotherFolder() {
-        let elsewhere = BrowseFixtures.file("far.txt", in: "personal/Docs")
+        let elsewhere = BrowseFixtures.file("far.txt", in: TestPath.personalDocs)
         let state = screen(access(
             write: true, upload: true, delete: true, share: true, download: true, folder: true, file: true
         ))

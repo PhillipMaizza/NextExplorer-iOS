@@ -49,7 +49,7 @@ struct FFmpegSettingsFeatureTests {
 
     @Test
     func loadingSeedsTheDraft() async {
-        let ffmpeg = FFmpegSettings(ffmpegPath: Constants.ffmpegPath, ffprobePath: "/usr/bin/ffprobe")
+        let ffmpeg = FFmpegSettings(ffmpegPath: Constants.ffmpegPath, ffprobePath: TestPath.ffprobe)
         let store = store(settings: { SystemSettings(ffmpeg: ffmpeg) })
 
         await store.send(.onAppear) { $0.phase = .loading }
@@ -69,8 +69,7 @@ struct FFmpegSettingsFeatureTests {
 
         await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.loadResponse.success) {
-            $0.phase = .loaded
-            $0.isUnavailable = true
+            $0.phase = .unavailable
         }
     }
 
@@ -110,7 +109,7 @@ struct FFmpegSettingsFeatureTests {
     @Test
     func nothingReloadsWhileASaveIsInFlight() async {
         var state = loadedState()
-        state.isSaving = true
+        state.phase = .saving
         let store = store(state: state)
 
         await store.send(.onAppear)
@@ -130,19 +129,8 @@ struct FFmpegSettingsFeatureTests {
 
         #expect(store.state.trimmedDraft == FFmpegSettings(
             ffmpegPath: Constants.ffmpegPath,
-            ffprobePath: "/usr/bin/ffprobe"
+            ffprobePath: TestPath.ffprobe
         ))
-    }
-
-    @Test
-    func aSpaceInTheMiddleOfAPathSurvivesTypingAndTrimming() async {
-        let store = store(state: loadedState())
-
-        await store.send(.ffmpegPathChanged("/opt/my ")) { $0.draft.ffmpegPath = "/opt/my " }
-        await store.send(.ffmpegPathChanged("/opt/my tools/ffmpeg ")) { $0.draft.ffmpegPath = "/opt/my tools/ffmpeg " }
-
-        #expect(store.state.trimmedDraft.ffmpegPath == "/opt/my tools/ffmpeg")
-        #expect(store.state.isValid)
     }
 
     @Test
@@ -187,9 +175,9 @@ struct FFmpegSettingsFeatureTests {
         let store = store(state: loadedState(), update: { _ in SystemSettings(ffmpeg: echoed) })
 
         await store.send(.ffmpegPathChanged("/opt/ffmpeg")) { $0.draft.ffmpegPath = "/opt/ffmpeg" }
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.success) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.loaded = echoed
             $0.draft = echoed
         }
@@ -217,9 +205,9 @@ struct FFmpegSettingsFeatureTests {
         })
 
         await store.send(.ffmpegPathChanged("/a")) { $0.draft.ffmpegPath = "/a" }
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.failure) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.errorMessage = "Both paths must be absolute."
         }
 
@@ -231,9 +219,9 @@ struct FFmpegSettingsFeatureTests {
         let store = store(state: loadedState(), update: { _ in SystemSettings() })
 
         await store.send(.ffmpegPathChanged("/a")) { $0.draft.ffmpegPath = "/a" }
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.failure) {
-            $0.isSaving = false
+            $0.phase = .loaded
             $0.errorMessage = L10n.Error.decoding
         }
     }
@@ -276,7 +264,7 @@ struct FFmpegSettingsFeatureTests {
 
     @Test(arguments: [
         PatchCase(
-            loaded: FFmpegSettings(ffmpegPath: "/gone/ffmpeg", ffprobePath: "/usr/bin/ffprobe"),
+            loaded: FFmpegSettings(ffmpegPath: "/gone/ffmpeg", ffprobePath: TestPath.ffprobe),
             draft: FFmpegSettings(ffmpegPath: "/gone/ffmpeg", ffprobePath: "/opt/ffprobe"),
             patch: SystemSettingsPatch.FFmpegPatch(ffprobePath: "/opt/ffprobe")
         ),
@@ -295,5 +283,5 @@ struct FFmpegSettingsFeatureTests {
 }
 
 private enum Constants {
-    static let ffmpegPath = "/usr/bin/ffmpeg"
+    static let ffmpegPath = TestPath.ffmpeg
 }

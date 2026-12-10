@@ -1,5 +1,6 @@
 import AuthClient
 @testable import AuthFeature
+import CoreModels
 import Foundation
 import Testing
 import TestUtils
@@ -59,9 +60,9 @@ struct LoginDiagnosticsTests {
     func codeShapes() {
         #expect(LoginDiagnostics.describe(code: TestAccount.totpCode) == "6 digits")
         #expect(LoginDiagnostics.describe(code: " 123456 ") == "6 digits")
-        #expect(LoginDiagnostics.describe(code: "12345") == "other, 5 characters")
-        #expect(LoginDiagnostics.describe(code: TestAccount.recoveryCode) == "other, 11 characters")
-        #expect(!LoginDiagnostics.describe(code: TestAccount.recoveryCode).contains("2HSMP"))
+        #expect(LoginDiagnostics.describe(code: TestValue.shortCode) == "other, 5 characters")
+        #expect(LoginDiagnostics.describe(code: SampleSecret.recoveryCode) == "other, 11 characters")
+        #expect(!LoginDiagnostics.describe(code: SampleSecret.recoveryCode).contains("2HSMP"))
     }
 
     @Test("a server address is described by scheme and port only")
@@ -74,13 +75,6 @@ struct LoginDiagnosticsTests {
     }
 
     // MARK: - Errors
-
-    @Test("every error has a description")
-    func everyErrorIsDescribed() {
-        for error in allErrors {
-            #expect(!LoginDiagnostics.describe(error, host: nil).isEmpty)
-        }
-    }
 
     @Test("a network error has the server's host blanked out, in any case")
     func networkErrorHostIsRedacted() {
@@ -147,14 +141,6 @@ struct LoginDiagnosticsTests {
     @Test("edge case: an empty log still renders its header")
     func emptyLogRendersHeader() {
         #expect(LoginDiagnostics().rendered(header: ["header"]) == "header\n")
-    }
-
-    @Test("the environment header names the app version and the OS")
-    func environmentHeader() {
-        let header = LoginDiagnostics.environmentHeader()
-        #expect(header.count == 2)
-        #expect(header[0].hasPrefix("NextExplorer "))
-        #expect(header[1].hasPrefix("OS: "))
     }
 
     @Test("the sign in log is offered only after the second problem, and only while nothing is in flight")

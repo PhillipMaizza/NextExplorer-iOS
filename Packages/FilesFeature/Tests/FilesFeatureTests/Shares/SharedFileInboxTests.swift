@@ -41,8 +41,8 @@ struct SharedFileInboxTests {
     }
 
     private func browseStore(
-        directoryPath: String = TestFolder.documents,
-        title: String = TestFolder.documents,
+        directoryPath: String = SampleName.documents,
+        title: String = SampleName.documents,
         state configure: (inout BrowseFeature.State) -> Void = { _ in },
         dependencies: (inout DependencyValues) -> Void
     ) -> TestStoreOf<BrowseFeature> {
@@ -105,8 +105,8 @@ struct SharedFileInboxTests {
         var state = BrowseTabFeature.State(serverURL: serverURL)
         state.path.append(BrowseFeature.State(
             serverURL: serverURL,
-            directoryPath: TestFolder.documents,
-            title: TestFolder.documents
+            directoryPath: SampleName.documents,
+            title: SampleName.documents
         ))
         let store = TestStore(initialState: state) {
             BrowseTabFeature()
@@ -117,7 +117,7 @@ struct SharedFileInboxTests {
         await store.send(.receiveSharedFiles([scan]))
         await store.receive(\.path[id: 0].receiveSharedFiles)
         await store.receive(\.path[id: 0].reviewSharedFiles) {
-            $0.path[id: 0]?.uploadReview = Review(serverURL: serverURL, startingDestination: TestFolder.documents)
+            $0.path[id: 0]?.uploadReview = Review(serverURL: serverURL, startingDestination: SampleName.documents)
         }
         await store.receive(\.path[id: 0].uploadReview.presented.stage) {
             $0.path[id: 0]?.uploadReview?.preparingCount = 1
@@ -134,7 +134,7 @@ struct SharedFileInboxTests {
     func moreSharedFilesJoinTheReviewAlreadyOpen() async {
         let file = Self.picked("Receipt.jpg")
         let store = browseStore(
-            state: { $0.uploadReview = Review(serverURL: serverURL, startingDestination: TestFolder.documents) },
+            state: { $0.uploadReview = Review(serverURL: serverURL, startingDestination: SampleName.documents) },
             dependencies: { $0.uploadStaging = Self.staging([file]) }
         )
 
@@ -252,7 +252,7 @@ struct SharedFileInboxTests {
 
         await store.send(.receiveSharedFiles([scan]))
         await store.receive(\.reviewSharedFiles) {
-            $0.uploadReview = Review(serverURL: serverURL, startingDestination: TestFolder.documents)
+            $0.uploadReview = Review(serverURL: serverURL, startingDestination: SampleName.documents)
         }
         await receiveStaging(store, file)
     }

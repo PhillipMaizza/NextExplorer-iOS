@@ -21,7 +21,7 @@
 
     #Preview {
         MacSettingsContent(store: Store(initialState: MainTabFeature.State(
-            serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.cloudURL,
             user: User.previewAdmin
         )) { MainTabFeature() } withDependencies: { $0.filesClient = .previewValue })
             .previewCanvas(.settingsWindow)

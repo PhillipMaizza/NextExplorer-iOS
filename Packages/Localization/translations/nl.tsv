@@ -2,6 +2,7 @@
 common.cancel	Annuleren
 common.save	Bewaren
 common.edit	Wijzigen
+common.create	Maken
 common.retry	Opnieuw proberen
 common.delete	Verwijderen
 common.remove	Verwijderen
@@ -69,14 +70,14 @@ browse.actionRefreshSize	Grootte vernieuwen
 browse.actionExtract	Uitpakken
 browse.actionExtractHere	Hier uitpakken
 browse.actionVersions	Versies
-browse.actionShowAllVersions	Alle versies tonen…
+browse.actionShowAllVersions	Alle versies tonen
 browse.downloadAsTitle	%lld onderdelen downloaden als
 browse.downloadOneArchive	Eén archief
 browse.downloadSeparateFiles	Losse bestanden
 browse.downloadSeparateFilesHint	Elke map komt als eigen ZIP.
 browse.downloadSaveTo	Bewaar in
 browse.downloadToFilesApp	Bestanden
-browse.downloadToShareSheet	Delen…
+browse.downloadToShareSheet	Delen
 browse.actionCompress	Comprimeren
 browse.actionDownload	Downloaden
 browse.actionAddToFavorites	Aan favorieten toevoegen
@@ -112,8 +113,8 @@ browse.destinationPickerMoveTitle	Verplaatsen naar
 browse.destinationPickerConfirmMove	Hierheen verplaatsen
 browse.destinationPickerCopyTitle	Kopiëren naar
 browse.destinationPickerConfirmCopy	Hierheen kopiëren
-browse.actionMoveTo	Verplaatsen naar…
-browse.actionCopyTo	Kopiëren naar…
+browse.actionMoveTo	Verplaatsen naar
+browse.actionCopyTo	Kopiëren naar
 browse.destinationPickerNoFolders	Geen mappen hier
 browse.destinationPickerLoadFailed	Kan de mappen niet laden.
 browse.destinationPickerRecent	Recent
@@ -442,6 +443,8 @@ settings.clearCacheMessage	Hiermee worden de gecachte voorbeelden, miniaturen en
 settings.signOutAlertTitle	Uitloggen?
 settings.signOutMessage	Je moet opnieuw inloggen om bij je bestanden te komen.
 settings.signOutButton	Uitloggen
+settings.switchAccountButton	Wissel
+settings.signOutOfAccount	%@ afmelden
 settings.signingOut	Uitloggen…
 settings.dateFormatNavigationTitle	Datumnotatie
 settings.dateFormatShowTime	Tijd tonen
@@ -670,7 +673,6 @@ browse.searchTooShort	Typ minstens %lld tekens om in submappen te zoeken.
 browse.searchStoppedEarly	De zoekopdracht is gestopt bij de tijdslimiet. Dit zijn de resultaten die tot nu toe zijn gevonden.
 browse.searchFirstOnly	Eerste %lld resultaten. Verfijn de zoekopdracht om meer te zien.
 browse.searchShowMore	Meer tonen
-browse.searchMatchColumn	Overeenkomst
 browse.searchMatchedByName	Naam
 browse.searchMatchedByContent	Inhoud
 browse.searchMatchedByBoth	Naam en inhoud
@@ -755,7 +757,7 @@ offline.preferOfflineToggle	Gedownloade kopieën afspelen
 offline.preferOfflineSubtitle	Een gedownloade video gebruiken in plaats van streamen wanneer die beschikbaar is.
 offline.tunnelSpeedNote	Toegang tot je server via een externe tunnel kan downloads vertragen. Verbind voor grote bestanden met hetzelfde netwerk en gebruik het lokale adres van je server.
 menu.about	Over NextExplorer
-menu.rateApp	NextExplorer beoordelen…
+menu.rateApp	NextExplorer beoordelen
 menu.support	NextExplorer-ondersteuning
 menu.redo	Opnieuw
 menu.undo	Herstel
@@ -773,7 +775,7 @@ browse.clipboardCutOne	%@ klaar om te verplaatsen
 browse.clipboardCutMany	%lld onderdelen klaar om te verplaatsen
 menu.enclosingFolder	Bovenliggende map
 common.more	Meer
-openWith.print	Druk af…
+openWith.print	Druk af
 select.slideTipTitle	Veeg om te selecteren
 select.slideTipMessage	Veeg met een vinger zijwaarts over onderdelen om er meerdere tegelijk te selecteren.
 settings.rowAppearance	Weergave
@@ -800,12 +802,11 @@ downloadQueue.timeLeft	nog %@
 browse.sectionPersonal	Persoonlijk
 browse.downloadSavedTo	Bewaard in %@
 browse.downloadSavedAllTo	%1$lld items bewaard in %2$@
-macSettings.labelFormat	%@:
-macSettings.addAccount	Account toevoegen…
+macSettings.addAccount	Account toevoegen
 macSettings.accountSettings	Accountinstellingen
 macSettings.switchAccountHeader	Wissel van account
-macSettings.changePassword	Wachtwoord wijzigen…
-macSettings.signOut	Afmelden…
+macSettings.changePassword	Wachtwoord wijzigen
+macSettings.signOut	Afmelden
 macSettings.switchAccount	Naar dit account overschakelen
 macSettings.username	Gebruikersnaam
 macSettings.email	E-mail
@@ -816,7 +817,7 @@ macSettings.status	Status
 macSettings.statusSignedIn	Aangemeld
 macSettings.cache	Cache
 macSettings.cachedFiles	Bestanden in cache
-macSettings.support	Hulp en ondersteuning…
+macSettings.support	Hulp en ondersteuning
 macSettings.permission	Toegang
 macSettings.icon	Symbool
 menu.go	Ga
@@ -831,13 +832,12 @@ fileInfo.rowSoftware	Software
 fileInfo.sectionVersions	Versies
 fileInfo.versionsNone	Geen eerdere versies
 fileInfo.versionsLoadFailed	Kan versies niet laden. Controleer de verbinding en probeer het opnieuw.
-fileInfo.versionRestore	Zet terug…
+fileInfo.versionRestore	Zet terug
 fileInfo.restoreTitle	Deze versie terugzetten?
 fileInfo.restoreMessage	Het bestand gaat terug naar hoe het was op %@. De huidige inhoud blijft bewaard als versie.
 fileInfo.restoreConfirm	Zet terug
 fileInfo.sectionSharing	Delen
 fileInfo.notShared	Geen deellinks
-fileInfo.createLink	Link maken
 fileInfo.newLink	Nieuwe link
 fileInfo.versionCurrent	Huidig
 fileInfo.quickFavorite	Favoriet
@@ -845,10 +845,11 @@ fileInfo.versionActions	Versieacties
 fileInfo.versionViewText	Tekst bekijken
 fileInfo.versionTextTruncated	Alleen het eerste deel van deze versie wordt getoond.
 fileInfo.versionReplaced	%@ vervangen.
-fileInfo.versionDownload	Download…
+fileInfo.versionRestored	Een eerdere versie van %@ is hersteld.
+fileInfo.versionDownload	Download
 fileInfo.versionSaveCopy	Bewaar als kopie
-fileInfo.versionRename	Wijzig naam…
-fileInfo.versionReplace	Ander bestand vervangen…
+fileInfo.versionRename	Wijzig naam
+fileInfo.versionReplace	Ander bestand vervangen
 fileInfo.replaceTitle	Dit bestand vervangen?
 fileInfo.replaceMessage	%1$@ wordt vervangen door de versie van %2$@. De huidige inhoud blijft bewaard als versie.
 fileInfo.renameTitle	Wijzig versienaam
@@ -856,14 +857,14 @@ fileInfo.renamePlaceholder	Versienaam
 fileInfo.versionPin	Bewaar deze versie
 fileInfo.versionUnpin	Bewaar deze versie niet meer
 fileInfo.versionKept	Bewaard
-fileInfo.versionDelete	Verwijder…
+fileInfo.versionDelete	Verwijder
 fileInfo.deleteTitle	Deze versie verwijderen?
-fileInfo.deleteAll	Verwijder alle versies…
+fileInfo.deleteAll	Verwijder alle versies
 fileInfo.deleteAllTitle	Alle versies verwijderen?
 fileInfo.deleteMessage	Verwijderde versies zijn voorgoed weg. Het bestand zelf blijft zoals het is.
-macSettings.choose	Kies…
+macSettings.choose	Kies
 menu.forward	Vooruit
-menu.goToFolder	Ga naar map…
+menu.goToFolder	Ga naar map
 menu.goToFolderTitle	Ga naar de map:
 menu.copyPath	Kopieer pad
 menu.recentFolders	Recente mappen
@@ -1180,7 +1181,7 @@ versionedFiles.newest	Laatste: %@
 versionedFiles.versionPinned	Vastgezet
 versionedFiles.versionUnavailable	Niet beschikbaar
 versionedFiles.versionBy	Door %@
-versionedFiles.deleteSelectedNone	Vink versies aan om te verwijderen
+versionedFiles.deleteSelectedNone	Selectie verwijderen
 versionedFiles.deleteSelected	Selectie verwijderen (%lld)
 versionedFiles.deleteAll	Alle versies verwijderen
 versionedFiles.confirmAllTitle	Elke versie van „%@” verwijderen?
@@ -1266,7 +1267,7 @@ twoFactor.copyCodesButton	Codes kopiëren
 twoFactor.copyKeyAccessibilityLabel	Installatiesleutel kopiëren
 twoFactor.enrollIntro	Scan deze QR-code met je authenticatie-app of typ de sleutel handmatig in. Voer daarna de 6-cijferige code in die de app toont.
 twoFactor.keyLabel	Installatiesleutel
-twoFactor.manageButton	Beheren…
+twoFactor.manageButton	Beheren
 twoFactor.navigationTitle	Tweestapsverificatie
 twoFactor.newCodesButton	Nieuwe herstelcodes ophalen
 twoFactor.offIntro	Voeg een tweede stap toe aan het inloggen. Na je wachtwoord voer je een code uit een authenticatie-app in.
@@ -1300,7 +1301,6 @@ search.onDevice	Op apparaat
 search.remote	Extern
 search.inOtherFolders	In andere mappen
 search.volumes	Volumes
-search.noMatchesAnywhere	Nergens resultaten voor ‘%@’.
 search.nothingInThisFolder	Niets in deze map heet of bevat ‘%@’.
 search.showAllEverywhere	Alle resultaten overal tonen
 offline.tabEmpty	Er is nog niets offline beschikbaar. Kies ‘Offline beschikbaar’ bij een bestand of map.
@@ -1362,7 +1362,7 @@ trash.deletedByShareLink	Deellink
 trash.deletedByUnknown	Onbekend
 trash.deletedBy	Verwijderd door %@
 trash.restore	Terugzetten
-trash.restoreTo	Terugzetten naar…
+trash.restoreTo	Terugzetten naar
 trash.restoreToTitle	Terugzetten naar
 trash.restoreHere	Hier terugzetten
 trash.restoreFolder	Hele map terugzetten
@@ -1499,6 +1499,7 @@ requireSignIn.toggle	Inloggen vereisen
 # Mac empty state guides.
 emptyGuide.goToBrowse	Naar Verkennen
 emptyGuide.favoritesTitle	Mappen op één klik afstand
+emptyGuide.favoritesTitleTouch	Mappen op één tik afstand
 emptyGuide.favoritesBody	Klik in Verkennen met de rechtermuisknop op een map en kies ‘%1$@’.\nHij verschijnt hier, en met ‘%2$@’ geef je hem een eigen naam, kleur en symbool.
 emptyGuide.favoritesBodyTouch	Houd in Verkennen een map ingedrukt en kies ‘%1$@’.\nHij verschijnt hier, en met ‘%2$@’ geef je hem een eigen naam, kleur en symbool.
 emptyGuide.sharedTitle	Delen met een link
@@ -1538,7 +1539,12 @@ emptyGuide.serverProblemTitle	De server liep tegen een probleem aan
 emptyGuide.serverProblemBody	Deze map kon nu niet worden geopend. De server is misschien druk of start opnieuw op, dus opnieuw proberen werkt meestal.
 emptyGuide.goBack	Ga terug
 emptyGuide.errorCode	Fout %lld
-browse.serverProblemFooter	De server liep tegen een probleem aan.
+emptyGuide.searchNoMatchesTitle	Geen resultaten voor “%@”
+emptyGuide.searchNoMatchesTip	Controleer de spelling of zoek in alle mappen.
+emptyGuide.searchNoMatchesAnywhereTip	Controleer de spelling of probeer een deel van de naam.
+emptyGuide.searchFailedTitle	Zoeken is niet voltooid
+emptyGuide.clearSearch	Zoekopdracht wissen
+emptyGuide.searchFailedBanner	Zoeken op de server is niet voltooid.
 settings.sectionFolders	Mappen
 browse.actionOpenAtLaunch	Openen bij starten
 browse.actionStopOpeningAtLaunch	Niet meer openen bij starten
@@ -1548,7 +1554,8 @@ settings.rowOpensAtLaunch	Opent bij starten
 settings.launchFolderTopLevel	Hoogste niveau
 settings.launchFolderClear	Wis
 settings.launchFolderFooter	Houd een map ingedrukt en kies Openen bij starten, of tik op de map hierboven, om dit te wijzigen. Alleen voor %@ op deze server.
-settings.launchFolderFooterMac	Klik met de rechtermuisknop op een map en kies Openen bij starten, of klik op Kies…, om dit te wijzigen.
+settings.launchFolderFooterMac	Klik met de rechtermuisknop op een map en kies Openen bij starten, of klik op Kies, om dit te wijzigen.
+settings.launchFolderFooterTouch	Houd een map ingedrukt en kies Openen bij starten, of tik op Kies, om dit te wijzigen.
 settings.launchFolderAccount	Voor %@ op deze server
 media.playbackSpeed	Afspeelsnelheid
 media.speedValue	%@×
@@ -1558,3 +1565,26 @@ officeEditor.saving	Bewaren…
 officeEditor.saved	Alle wijzigingen bewaard
 officeEditor.viewOnly	Alleen lezen
 browse.actionPreview	Voorvertoning
+browse.searchInspectorTitle	Geen resultaat geselecteerd
+browse.searchInspectorTip	Selecteer een resultaat om te zien waar het staat en wat overeenkwam.
+fileInfo.rowMatched	Overeenkomst
+fileInfo.rowLine	Regel
+fileInfo.quickShowInFolder	Toon in map
+emptyGuide.listFailedTitle	Kan de server niet bereiken
+emptyGuide.listFailedChecks	Controleer dit en probeer het opnieuw:
+emptyGuide.listFailedNetwork	Wifi of een ander netwerk staat aan
+emptyGuide.listFailedVPN	VPN is verbonden, als de server dat nodig heeft
+emptyGuide.listFailedServer	De server draait op %@
+emptyGuide.listFailedStep	%lld.
+emptyGuide.openOffline	Open Offline
+emptyGuide.listFailedOfflineTitle	Je bent offline
+emptyGuide.listFailedServerBody	Hij is misschien druk of start opnieuw op, dus opnieuw proberen werkt meestal.
+emptyGuide.listFailedNoAccessTitle	Je hebt geen toegang
+emptyGuide.listFailedNoAccessBody	Vraag de beheerder van de server om je account toegang te geven.
+emptyGuide.listFailedOtherTitle	Kan deze lijst niet laden
+emptyGuide.listFailedOtherBody	Probeer het zo opnieuw. Blijft het gebeuren, dan helpen de details hieronder de beheerder van de server.
+macSettings.addAccountOnHeader	Account toevoegen op
+macSettings.anotherServer	Andere server
+macSettings.anotherServerDetail	Voer een serveradres in
+login.errorAccountAlreadyAdded	Je bent al ingelogd als %@. Schakel in plaats daarvan over naar dat account.
+common.saveFailed	Opslaan is mislukt. Probeer het opnieuw.

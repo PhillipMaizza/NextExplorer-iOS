@@ -3,6 +3,7 @@
     import CoreModels
     import DesignSystem
     import Foundation
+    import Localization
     import SwiftUI
 
     /// Browse on the Mac: the sortable file table with the saved copy note under it (a table has
@@ -15,11 +16,6 @@
         @Binding var isPeeking: Bool
         @ViewBuilder let fileActions: (FileItem) -> FileActions
 
-        /// The table row standing in for My Files; its id is the `personal` path it opens.
-        private static var personalSpaceItem: FileItem {
-            FileItem(name: PersonalSpace.rootPath, path: "", dateModified: .distantPast, size: 0, kind: "directory")
-        }
-
         var body: some View {
             if store.isShowingElsewhereResults {
                 MacElsewhereResults(store: store, fileActions: hitActions)
@@ -28,16 +24,8 @@
                 searchContent
                     .transition(.opacity)
             } else {
-                VStack(spacing: 0) {
-                    table
-                    BrowseOfflineFooter(
-                        dataSource: store.dataSource,
-                        onServerProblemRetry: store.listingFailure?.shouldKeepSavedCopy == true
-                            ? { store.send(.refreshButtonTapped) }
-                            : nil
-                    )
-                }
-                .transition(.opacity)
+                table
+                    .transition(.opacity)
             }
         }
 
@@ -50,20 +38,34 @@
                     onToggle: { store.send(.searchCategoryToggled($0)) },
                     onShowAll: { store.send(.searchFilterCleared) }
                 )
+                if store.isSearchFailedBannerShown {
+                    FailureBanner(title: L10n.EmptyGuide.searchFailedBanner, inset: PaneInset.sectionHeader) {
+                        store.send(.searchRetryTapped)
+                    }
+                    .transition(.opacity)
+                }
                 MacSearchResultsTable(
                     sections: store.searchResultSections,
                     lanes: store.searchLanes,
                     favoritePaths: store.favoritePaths,
                     serverURL: store.preferences.shouldShowThumbnails ? store.serverURL : nil,
+                    shareNames: store.receivedShareNames,
+                    isInspecting: store.isInfoFromSearch,
+                    onInspect: inspect,
                     onOpen: { store.send(.searchResultTapped($0)) },
                     fileActions: hitActions
                 )
-                if BrowseSearchFooter.isShown(store) {
+                if BrowseSearchFooter.isShown(store, isRegular: true) {
                     Divider()
-                    BrowseSearchFooter(store: store)
+                    BrowseSearchFooter(store: store, isRegular: true)
                 }
             }
             .backgroundGradient()
+        }
+
+        private func inspect(_ result: SearchResultItem) {
+            guard store.inspectedSearchResult?.id != result.id else { return }
+            store.send(.searchResultInspected(result))
         }
 
         private func hitActions(_ result: SearchResultItem) -> some View {
@@ -71,7 +73,7 @@
                 result: result,
                 isInOpenFolder: store.state.access(for: result.actionItem) != nil,
                 onOpen: { store.send(.searchResultTapped(result)) },
-                onInfo: { store.send(.infoTapped(result.actionItem)) },
+                onInfo: { store.send(.searchResultInspected(result)) },
                 onShowInFolder: { store.send(.searchResultEnclosingFolderTapped(result)) },
                 fileActions: { fileActions(result.actionItem) }
             )
@@ -87,7 +89,7 @@
                     get: { store.selectedItemIDs },
                     set: { store.send(.tableSelectionChanged($0)) }
                 ),
-                cutItemIDs: store.clipboard?.operation == .move ? store.clipboard?.sourceItemPaths ?? [] : [],
+                cutItemIDs: store.clipboard?.cutItemPaths ?? [],
                 offlineItemIDs: store.offlineItemIDs,
                 favoriteItemIDs: store.favoritePaths,
                 launchFolderID: store.launchFolder,
@@ -117,10 +119,10 @@
                         isFilesPickerPresented: $isFilesPickerPresented
                     ) { fileActions($0) }
                 },
-                renamingItemID: store.shouldRenameInTable ? store.renameSheetItem?.id : nil,
+                renamingItemID: store.renameSurface == .table ? store.renameSheetItem?.id : nil,
                 onRenameCommit: { store.send(.renameConfirmed($0)) },
                 onRenameCancel: { store.send(.renameCancelled) },
-                personalSpace: store.shouldShowPersonalSpace ? Self.personalSpaceItem : nil,
+                personalSpace: store.shouldShowPersonalSpace ? .personalSpaceRow : nil,
                 onOpenPersonalSpace: { store.send(.personalSpaceTapped) },
                 isPeeking: isPeeking,
                 onPeek: { isPeeking = true },

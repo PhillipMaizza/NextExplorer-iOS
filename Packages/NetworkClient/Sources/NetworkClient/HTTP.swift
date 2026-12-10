@@ -39,11 +39,8 @@ public struct HTTPStatus: RawRepresentable, Hashable, Sendable {
     public static let internalServerError = HTTPStatus(rawValue: 500)
     public static let insufficientStorage = HTTPStatus(rawValue: 507)
 
-    /// Every 2xx code.
     public static let success = 200 ..< 300
-    /// Every 4xx code.
     public static let clientError = 400 ..< 500
-    /// Every 5xx code.
     public static let serverError = 500 ..< 600
 
     public static func == (code: Int, status: HTTPStatus) -> Bool {
@@ -73,7 +70,6 @@ public enum HTTPHeaderField {
     public static let cookie = "Cookie"
 }
 
-/// Media types sent or accepted by the client.
 public enum MIMEType {
     public static let json = "application/json"
     public static let octetStream = "application/octet-stream"

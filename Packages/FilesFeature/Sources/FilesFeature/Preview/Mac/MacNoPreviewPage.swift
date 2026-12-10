@@ -36,7 +36,7 @@
 
         var body: some View {
             VStack(spacing: .space12) {
-                MacFileTile(item: item, size: Metrics.tileSize, shouldShowPlayBadge: false)
+                FileTile(item: item, size: Metrics.tileSize, shouldShowPlayBadge: false)
                     .accessibilityHidden(true)
                 Text(L10n.UnsupportedPreview.noPreview(item.previewTypeText))
                     .type(.body2(.regular), style: .secondary)
@@ -46,7 +46,7 @@
             }
             .padding(.space24)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.macCard.ignoresSafeArea())
+            .background(Color.regularCard.ignoresSafeArea())
         }
     }
 

@@ -5,6 +5,7 @@ private enum Constants {
     /// Tinted avatars below this diameter lay out their caption at this size, then scale down
     /// as a whole, so every name in a row shrinks by the same amount.
     static let compactDiameter: CGFloat = 32
+    static let largeLayoutDiameter: CGFloat = 120
     /// Lets two letters shrink to fit the smallest avatars (the 20 pt sharer avatar on a Shared row).
     static let minimumTextScale: CGFloat = 0.4
     static let textInsetFraction: CGFloat = 0.2
@@ -86,10 +87,12 @@ public struct AvatarLabel: View {
     }
 
     private var layoutSize: CGFloat {
-        max(size, Constants.compactDiameter)
+        guard size < .size64 else { return Constants.largeLayoutDiameter }
+        return max(size, Constants.compactDiameter)
     }
 
     private var textType: Typography.TextType {
+        guard size < .size64 else { return .headline1 }
         guard size < Constants.compactDiameter else { return .body3(.bold) }
         #if os(macOS)
             return .body3(.bold)
@@ -125,4 +128,6 @@ public struct AvatarLabel: View {
     )
     .colorScheme(.light)
     AvatarView.person("Lea Sato", size: .iconMedium)
+    AvatarView.person("Lea Sato", size: .size72)
+    AvatarView.person("Lea Sato", size: .size96)
 }

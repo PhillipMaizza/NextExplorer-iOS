@@ -3,18 +3,14 @@ import Foundation
 import Testing
 
 struct ServerTimestampTests {
-    @Test
-    func readsATimestampWithFractionalSeconds() throws {
-        let date = try #require(ServerTimestamp.date(from: "2026-11-11T07:00:00.250Z"))
+    @Test(arguments: [
+        ("2026-11-11T07:00:00.250Z", 1_794_380_400.25),
+        ("2026-11-11T07:00:00Z", 1_794_380_400),
+    ])
+    func readsATimestampWithAndWithoutFractionalSeconds(text: String, seconds: TimeInterval) throws {
+        let date = try #require(ServerTimestamp.date(from: text))
 
-        #expect(date.timeIntervalSince1970 == 1_794_380_400.25)
-    }
-
-    @Test
-    func readsATimestampWithoutFractionalSeconds() throws {
-        let date = try #require(ServerTimestamp.date(from: "2026-11-11T07:00:00Z"))
-
-        #expect(date.timeIntervalSince1970 == 1_794_380_400)
+        #expect(date.timeIntervalSince1970 == seconds)
     }
 
     @Test(arguments: ["", "yesterday", "2026-11-11"])

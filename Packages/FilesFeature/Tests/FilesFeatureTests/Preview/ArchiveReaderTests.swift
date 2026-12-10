@@ -174,7 +174,7 @@ struct ArchiveReaderTests {
         let source = try ArchiveReader.open(fileURL: makeZip(in: directory), kind: Constants.zipKind)
 
         #expect(throws: ArchiveReaderError.entryNotFound) {
-            try ArchiveReader.extract("readme.txt", from: source, to: directory.appendingPathComponent("x.out"))
+            try ArchiveReader.extract(TestFile.readmeText, from: source, to: directory.appendingPathComponent("x.out"))
         }
     }
 

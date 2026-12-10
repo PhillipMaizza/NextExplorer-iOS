@@ -20,19 +20,8 @@ final class VersionsModel {
     var errorMessage: String?
     /// What the last change did, shown under the versions until the next one.
     var statusMessage: String?
-    var versionToRestore: FileVersion?
-    var restoreTarget: FileItem?
     var revealRequest: FileItem.ID?
-    var versionToDelete: FileVersion?
-    var versionToRename: FileVersion?
-    var renameDraft = ""
-    /// The version being read as text, shown in a sheet.
-    var textPreview: VersionTextPreview?
-    /// The file chooser open for "Replace Another File", `nil` otherwise.
-    var replacePicker: StoreOf<DestinationPickerFeature>?
-    /// A version and the file picked to receive it, asked about before anything is written.
-    var replacement: VersionReplacement?
-    var isConfirmingDeleteAll = false
+    var dialog: VersionsDialog?
     #if os(iOS)
         var sharedDownload: KeptFilesShare?
     #endif
@@ -45,6 +34,7 @@ final class VersionsModel {
     /// After a change that touches the file or its folder, so the listing refreshes.
     @ObservationIgnored var onFilesChanged: () -> Void = {}
     @ObservationIgnored var onMenuFailure: (String) -> Void = { _ in }
+    @ObservationIgnored var onMenuSuccess: (String) -> Void = { _ in }
 
     var history: FileVersionHistory? {
         item.flatMap { histories[$0.id] }
@@ -86,8 +76,7 @@ final class VersionsModel {
     }
 
     func beginRestore(_ version: FileVersion, of item: FileItem) {
-        restoreTarget = item
-        versionToRestore = version
+        dialog = .restore(version, target: item)
     }
 
     private static let textCharacterLimit = 200_000
@@ -158,10 +147,14 @@ final class VersionsModel {
     /// button's action runs.
     @discardableResult
     func restoreConfirmed(_ version: FileVersion) -> Task<Void, Never>? {
-        versionToRestore = nil
         let target = restoreTarget
-        restoreTarget = nil
-        return perform(on: target, changesFiles: true) { client, serverURL, path in
+        versionToRestore = nil
+        let name = (target ?? item)?.name ?? ""
+        return perform(
+            on: target,
+            changesFiles: true,
+            success: L10n.FileInfo.versionRestored(name)
+        ) { client, serverURL, path in
             try await client.restoreVersion(serverURL, path, version.id)
         }
     }
@@ -175,13 +168,12 @@ final class VersionsModel {
     }
 
     func beginRename(_ version: FileVersion) {
-        renameDraft = version.label ?? ""
-        versionToRename = version
+        dialog = .rename(version, draft: version.label ?? "")
     }
 
     func renameConfirmed(_ version: FileVersion) {
+        let label = renameDraft.trimmed
         versionToRename = nil
-        let label = renameDraft.trimmingCharacters(in: .whitespacesAndNewlines)
         perform { client, serverURL, path in
             _ = try await client.updateVersion(serverURL, path, version.id, label, nil)
         }
@@ -268,6 +260,9 @@ final class VersionsModel {
                 if changesFiles {
                     onFilesChanged()
                 }
+                if isFromMenu, let success {
+                    onMenuSuccess(success)
+                }
                 let refreshed = try? await client.fetchVersions(serverURL, file.id)
                 guard self.serverURL == serverURL, self.account == account else { return }
                 if let refreshed {
@@ -277,14 +272,18 @@ final class VersionsModel {
                 errorMessage = nil
                 statusMessage = success
             } catch {
-                noteSessionExpiry(error)
-                let message = (error as? FilesClientError)?.userMessage ?? error.localizedDescription
-                if isFromMenu {
-                    onMenuFailure(message)
-                } else if self.item?.id == file.id {
-                    errorMessage = message
-                }
+                report(error, isFromMenu: isFromMenu, file: file)
             }
+        }
+    }
+
+    private func report(_ error: Error, isFromMenu: Bool, file: FileItem) {
+        noteSessionExpiry(error)
+        let message = (error as? FilesClientError)?.userMessage ?? error.localizedDescription
+        if isFromMenu {
+            onMenuFailure(message)
+        } else if item?.id == file.id {
+            errorMessage = message
         }
     }
 
@@ -303,19 +302,6 @@ final class VersionsModel {
     }
 }
 
-enum VersionsMenuPhase: Equatable {
-    case hidden
-    case unloaded
-    case loading
-    case loaded(FileVersionHistory)
-}
-
-/// A version going into another file, ready to confirm.
-struct VersionReplacement: Equatable {
-    let version: FileVersion
-    let targetPath: String
-}
-
 /// The file chooser's own reducer plus a hook that hands its answer to the versions model.
 private struct VersionReplacePicker: Reducer {
     typealias State = DestinationPickerFeature.State
@@ -330,12 +316,4 @@ private struct VersionReplacePicker: Reducer {
             return .run { _ in await onFinish(delegate) }
         }
     }
-}
-
-/// One version's text, ready for the sheet.
-struct VersionTextPreview: Identifiable, Equatable {
-    let id: String
-    let title: String
-    let content: String
-    let isTruncated: Bool
 }

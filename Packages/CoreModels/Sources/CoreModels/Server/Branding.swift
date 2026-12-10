@@ -29,8 +29,8 @@ public struct Branding: Codable, Equatable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        appName = try container.decodeIfPresent(String.self, forKey: .appName) ?? Branding.defaultAppName
-        appLogoUrl = try container.decodeIfPresent(String.self, forKey: .appLogoUrl) ?? Branding.defaultLogoPath
+        appName = try container.value(.appName, Branding.defaultAppName)
+        appLogoUrl = try container.value(.appLogoUrl, Branding.defaultLogoPath)
     }
 
     public var isCustomized: Bool {

@@ -21,12 +21,12 @@ struct DestinationPickerRecentsTests: DestinationPickerTestHelpers {
         } withDependencies: {
             $0.filesClient.browse = { _, _ in BrowseResult(items: [], access: access(), path: "") }
             $0.filesClient
-                .recentDestinations = { _ in [TestFolder.documents, "", TestFolder.documents, TestFolder.media] }
+                .recentDestinations = { _ in [SampleName.documents, "", SampleName.documents, SampleName.media] }
         }
 
         await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: []) }
-        await store.receive(\.recentsResponse) { $0.recents = [TestFolder.documents, TestFolder.media] }
+        await store.receive(\.recentsResponse) { $0.recents = [SampleName.documents, SampleName.media] }
         await store.receive(\.locationsResponse)
     }
 
@@ -58,7 +58,7 @@ struct DestinationPickerRecentsTests: DestinationPickerTestHelpers {
             serverURL: serverURL,
             items: [file(TestFile.aText, path: TestFolder.inbox)]
         )
-        state.recents = [TestFolder.documents]
+        state.recents = [SampleName.documents]
         finishLoad(&state, folders: [])
         let store = TestStore(initialState: state) {
             DestinationPickerFeature()
@@ -66,8 +66,8 @@ struct DestinationPickerRecentsTests: DestinationPickerTestHelpers {
             $0.filesClient.browse = { _, path in BrowseResult(items: [], access: access(), path: path) }
         }
 
-        await store.send(.recentTapped(TestFolder.documents)) {
-            $0.directoryPath = TestFolder.documents
+        await store.send(.recentTapped(SampleName.documents)) {
+            $0.directoryPath = SampleName.documents
             $0.navigationHistory = [TestFolder.inbox]
             $0.phase = .loading
             $0.currentAccess = nil
@@ -97,7 +97,7 @@ struct DestinationPickerRecentsTests: DestinationPickerTestHelpers {
         )
         #expect(!state.showsRecentsSection)
 
-        state.recents = [TestFolder.documents]
+        state.recents = [SampleName.documents]
         #expect(state.showsRecentsSection)
 
         state.searchQuery = "Do"

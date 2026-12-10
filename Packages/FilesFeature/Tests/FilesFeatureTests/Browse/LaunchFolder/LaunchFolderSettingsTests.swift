@@ -11,18 +11,14 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct LaunchFolderSettingsTests {
-    private enum Constants {
-        static let launch = "Media/Photos"
-    }
-
     private let user = User(id: "1", username: TestUser.jane, email: nil, roles: [])
 
     @Test("Clear in Settings sends the account back to the top at launch")
     func clearForgetsTheFolder() async {
         let accountID = SessionCredentials.accountID(serverURL: SettingsTestSupport.serverURL, username: TestUser.jane)
-        let launchFolders = LaunchFolderClient.inMemory([accountID: Constants.launch])
+        let launchFolders = LaunchFolderClient.inMemory([accountID: TestPath.mediaPhotos])
         let state = SettingsFeature.State(serverURL: SettingsTestSupport.serverURL, user: user)
-        state.$launchFolder.withLock { $0 = Constants.launch }
+        state.$launchFolder.withLock { $0 = TestPath.mediaPhotos }
         let store = TestStore(initialState: state) {
             SettingsFeature()
         } withDependencies: {
@@ -40,7 +36,7 @@ struct LaunchFolderSettingsTests {
         let accountID = SessionCredentials.accountID(serverURL: SettingsTestSupport.serverURL, username: TestUser.jane)
         let launchFolders = LaunchFolderClient.inMemory()
         let state = SettingsFeature.State(serverURL: SettingsTestSupport.serverURL, user: user)
-        state.$launchFolder.withLock { $0 = Constants.launch }
+        state.$launchFolder.withLock { $0 = TestPath.mediaPhotos }
         let store = TestStore(initialState: state) {
             SettingsFeature()
         } withDependencies: {
@@ -50,7 +46,7 @@ struct LaunchFolderSettingsTests {
         await store.send(.launchFolderChooseTapped) {
             $0.launchFolderPicker = DestinationPickerFeature.State(
                 serverURL: SettingsTestSupport.serverURL,
-                launchFolderStartingAt: TestFolder.media
+                launchFolderStartingAt: SampleName.media
             )
         }
         await store.send(.launchFolderPicker(.presented(.delegate(.confirmed(destination: TestFolder.docs))))) {
@@ -74,23 +70,25 @@ struct LaunchFolderSettingsTests {
         let first = MainTabFeature.State(
             serverURL: SettingsTestSupport.serverURL,
             user: user,
-            launchFolder: Constants.launch
+            launchFolder: TestPath.mediaPhotos
         )
-        #expect(first.launchFolder == Constants.launch)
+        #expect(first.launchFolder == TestPath.mediaPhotos)
         let second = MainTabFeature.State(serverURL: SettingsTestSupport.serverURL, user: user)
         #expect(second.launchFolder == nil)
     }
 
     @Test("A gone launch folder is forgotten with one notice")
     func goneFolderIsForgottenOnce() async {
-        let launchFolders = LaunchFolderClient.inMemory(["": Constants.launch])
-        let store = TestStore(
-            initialState: MainTabFeature.State(
+        let accountID = SessionCredentials.accountID(serverURL: SettingsTestSupport.serverURL, username: TestUser.jane)
+        let launchFolders = LaunchFolderClient.inMemory([accountID: TestPath.mediaPhotos])
+        let state = withDependencies { $0.cacheScope = CacheScopeSource(current: { accountID }) } operation: {
+            MainTabFeature.State(
                 serverURL: SettingsTestSupport.serverURL,
                 user: user,
-                launchFolder: Constants.launch
+                launchFolder: TestPath.mediaPhotos
             )
-        ) {
+        }
+        let store = TestStore(initialState: state) {
             MainTabFeature()
         } withDependencies: {
             $0.launchFolders = launchFolders
@@ -98,9 +96,9 @@ struct LaunchFolderSettingsTests {
 
         await store.send(.browse(.delegate(.launchFolderMissing))) {
             $0.$launchFolder.withLock { $0 = nil }
-            $0.launchFolderNotice = L10n.Browse.launchFolderMissing(TestFolder.photos)
+            $0.launchFolderNotice = L10n.Browse.launchFolderMissing(SampleName.photos)
         }
         await store.send(.browse(.delegate(.launchFolderMissing)))
-        #expect(launchFolders.load("") == nil)
+        #expect(launchFolders.load(accountID) == nil)
     }
 }

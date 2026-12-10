@@ -1,3 +1,4 @@
+import CoreModels
 import TestUtils
 #if os(iOS)
     import ComposableArchitecture
@@ -9,10 +10,6 @@ import TestUtils
     @MainActor
     @Suite(.isolatedDependencies)
     struct DeviceDownloadChoiceTests {
-        private enum Constants {
-            static let zip = "zip"
-        }
-
         private let file = FileItem(
             name: TestFile.aText,
             path: TestFolder.docs,
@@ -21,7 +18,7 @@ import TestUtils
             kind: TestKind.text
         )
         private let folder = FileItem(
-            name: TestFolder.photos,
+            name: SampleName.photos,
             path: TestFolder.docs,
             dateModified: MockDate.date,
             size: 0,
@@ -63,11 +60,11 @@ import TestUtils
         func oneArchiveSavesOneZip() async {
             let store = store(selecting: [folder, file])
             let archive = FileItem(
-                name: "\(TestFolder.docs).\(Constants.zip)",
+                name: "\(TestFolder.docs).\(TestKind.archive)",
                 path: TestFolder.docs,
                 dateModified: MockDate.date,
                 size: 0,
-                kind: Constants.zip
+                kind: TestKind.archive
             )
 
             await store.send(.bulkDownloadTapped) {
@@ -122,7 +119,7 @@ import TestUtils
                 status: .queued,
                 saveTarget: .device(.share)
             )
-            #expect(job.fileName == "\(TestFolder.photos).\(Constants.zip)")
+            #expect(job.fileName == "\(SampleName.photos).\(TestKind.archive)")
             #expect(job.deviceDestination == .share)
             job.saveTarget = nil
             #expect(job.deviceDestination == .files)

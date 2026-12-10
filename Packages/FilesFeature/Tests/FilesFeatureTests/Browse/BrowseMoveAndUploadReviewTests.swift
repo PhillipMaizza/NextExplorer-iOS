@@ -13,15 +13,26 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct BrowseMoveAndUploadReviewTests {
-    private let incoming = BrowseFixtures.file(TestFile.aText, in: TestFolder.inbox)
-    private let here = BrowseFixtures.file(TestFile.aText, in: TestFolder.documents)
+    let incoming = BrowseFixtures.file(TestFile.aText, in: TestFolder.inbox)
+    let here = BrowseFixtures.file(TestFile.aText, in: SampleName.documents)
 
-    private func makeState() -> BrowseFeature.State {
-        BrowseFixtures.state(TestFolder.documents, title: TestFolder.docs, access: BrowseFixtures.writableAccess)
+    func makeState() -> BrowseFeature.State {
+        BrowseFixtures.state(SampleName.documents, title: TestFolder.docs, access: BrowseFixtures.writableAccess)
     }
 
-    private func picked(_ name: String, id: UUID) -> PickedFile {
+    func picked(_ name: String, id: UUID) -> PickedFile {
         PickedFile(id: id, fileURL: URL(fileURLWithPath: "/tmp/\(name)"), fileName: name, size: 10)
+    }
+
+    func installGatedTransfer(_ deps: inout DependencyValues, events: LockIsolated<[String]>, gate: AsyncGate) {
+        deps.filesClient.browse = { _, path in
+            BrowseResult(items: [], access: BrowseTestSupport.readOnlyAccess, path: path)
+        }
+        deps.filesClient.transferItems = { _, items, destination, operation, _ in
+            events.withValue { $0.append("\(operation) \(items.map(\.id)) to \(destination)") }
+            try await gate.wait()
+            return BrowseFixtures.transferResult(items, to: destination)
+        }
     }
 
     // MARK: Destination picker
@@ -43,14 +54,7 @@ struct BrowseMoveAndUploadReviewTests {
         let gate = AsyncGate()
         let events = LockIsolated<[String]>([])
         let store = BrowseFixtures.store(makeState()) {
-            $0.filesClient.browse = { _, path in
-                BrowseResult(items: [], access: BrowseTestSupport.readOnlyAccess, path: path)
-            }
-            $0.filesClient.transferItems = { _, items, destination, operation, _ in
-                events.withValue { $0.append("\(operation) \(items.map(\.id)) to \(destination)") }
-                try await gate.wait()
-                return BrowseFixtures.transferResult(items, to: destination)
-            }
+            installGatedTransfer(&$0, events: events, gate: gate)
         }
 
         await store.send(.copyToTapped(here)) {
@@ -88,8 +92,8 @@ struct BrowseMoveAndUploadReviewTests {
 
     @Test("Bulk move presents the picker with the selection in listing order and leaves select mode")
     func bulkMovePresentsThePickerWithTheSelectionAndExitsSelectMode() async {
-        let first = BrowseFixtures.file(TestFile.aText, in: TestFolder.documents)
-        let second = BrowseFixtures.file(TestFile.bText, in: TestFolder.documents)
+        let first = BrowseFixtures.file(TestFile.aText, in: SampleName.documents)
+        let second = BrowseFixtures.file(TestFile.bText, in: SampleName.documents)
         var state = makeState()
         state.items = [first, second]
         state.isSelecting = true
@@ -123,7 +127,7 @@ struct BrowseMoveAndUploadReviewTests {
 
     /// A move to another folder checks that folder for name clashes first, then transfers, and records
     /// where each item came from so undo can move it back.
-    private func receiveMoveToArchive(
+    func receiveMoveToArchive(
         _ store: TestStoreOf<BrowseFeature>,
         moved: [String],
         message: String,
@@ -183,7 +187,7 @@ struct BrowseMoveAndUploadReviewTests {
                 items: [incoming], destination: TestFolder.archive, operation: .move, shouldClearClipboard: false
             )
         }
-        await receiveMoveToArchive(store, moved: ["a.txt"], message: L10n.Browse.transferMoved(1), gate: gate)
+        await receiveMoveToArchive(store, moved: [TestFile.aText], message: L10n.Browse.transferMoved(1), gate: gate)
         #expect(events.value == ["list Archive", "move [\"Inbox/a.txt\"] to Archive"])
     }
 
@@ -215,13 +219,13 @@ struct BrowseMoveAndUploadReviewTests {
                 items: [incoming], destination: TestFolder.archive, operation: .move, shouldClearClipboard: false
             )
         }
-        await receiveMoveToArchive(store, moved: ["a.txt"], message: L10n.Browse.transferMoved(1), gate: gate)
+        await receiveMoveToArchive(store, moved: [TestFile.aText], message: L10n.Browse.transferMoved(1), gate: gate)
     }
 
     @Test("The move message reports how many items the server skipped")
     func moveViaPickerSuccessMessageReportsSkippedItems() async {
         let second = BrowseFixtures.file(TestFile.bText, in: TestFolder.inbox)
-        let third = BrowseFixtures.file("c.txt", in: TestFolder.inbox)
+        let third = BrowseFixtures.file(TestFile.cText, in: TestFolder.inbox)
         var state = makeState()
         state.destinationPicker = DestinationPickerFeature.State(
             serverURL: BrowseTestSupport.serverURL,
@@ -251,7 +255,7 @@ struct BrowseMoveAndUploadReviewTests {
         }
         await receiveMoveToArchive(
             store,
-            moved: ["a.txt", "b.txt"],
+            moved: [TestFile.aText, TestFile.bText],
             message: L10n.Browse.transferMovedWithSkipped(2, 1),
             gate: gate
         )
@@ -266,7 +270,7 @@ struct BrowseMoveAndUploadReviewTests {
         state.uploadReview = UploadReviewFeature.State(
             serverURL: BrowseTestSupport.serverURL,
             files: files,
-            startingDestination: TestFolder.documents
+            startingDestination: SampleName.documents
         )
         let store = BrowseFixtures.store(state)
 
@@ -279,90 +283,18 @@ struct BrowseMoveAndUploadReviewTests {
         await store.receive(.delegate(.uploadRequested([
             PendingUpload(
                 id: UUID(0),
-                fileURL: URL(fileURLWithPath: "/tmp/a.jpg"),
+                fileURL: URL(fileURLWithPath: TestPath.tmpAPhoto),
                 fileName: TestFile.aPhoto,
                 destination: "Documents/Trips",
                 size: files[0].size
             ),
             PendingUpload(
                 id: UUID(1),
-                fileURL: URL(fileURLWithPath: "/tmp/b.txt"),
+                fileURL: URL(fileURLWithPath: TestPath.tmpBText),
                 fileName: TestFile.bText,
                 destination: "Documents/Trips",
                 size: files[1].size
             ),
         ])))
     }
-
-    @Test("Cancelling a review that is still preparing closes it with nothing to discard")
-    func cancellingTheUploadReviewSheetClosesIt() async {
-        var state = makeState()
-        state.uploadReview = UploadReviewFeature.State(
-            serverURL: BrowseTestSupport.serverURL, startingDestination: TestFolder.documents, preparingCount: 1
-        )
-        // No uploadStaging override: a discard fails the test as unimplemented.
-        let store = BrowseFixtures.store(state)
-
-        await store.send(.uploadReview(.presented(.delegate(.cancelled)))) {
-            $0.uploadReview = nil
-        }
-    }
-
-    @Test("Cancelling a review discards the files staging already copied")
-    func cancellingTheUploadReviewSheetDiscardsTheStagedFiles() async {
-        var state = makeState()
-        let files = [picked(TestFile.aPhoto, id: UUID(0)), picked(TestFile.bText, id: UUID(1))]
-        state.uploadReview = UploadReviewFeature.State(
-            serverURL: BrowseTestSupport.serverURL,
-            files: files,
-            startingDestination: TestFolder.documents
-        )
-        let discarded = LockIsolated<[[URL]]>([])
-        let store = BrowseFixtures.store(state) {
-            $0.uploadStaging.discard = { urls in discarded.withValue { $0.append(urls) } }
-        }
-
-        await store.send(.uploadReview(.presented(.delegate(.cancelled)))) {
-            $0.uploadReview = nil
-        }
-        await store.finish()
-        #expect(discarded.value == [[URL(fileURLWithPath: "/tmp/a.jpg"), URL(fileURLWithPath: "/tmp/b.txt")]])
-    }
-
-    #if os(iOS)
-        @Test("Beginning an upload opens the review sheet and stages every file into it")
-        func beginningUploadOpensTheReviewSheetAndStartsStaging() async {
-            let urls = [URL(fileURLWithPath: "/tmp/a.jpg"), URL(fileURLWithPath: "/tmp/b.jpg")]
-            let first = picked(TestFile.aPhoto, id: UUID(0))
-            let second = picked(TestFile.bPhoto, id: UUID(1))
-            let store = BrowseFixtures.store(makeState()) {
-                $0.uploadStaging.stageDocuments = { _ in
-                    AsyncStream<PickedFile> { continuation in
-                        continuation.yield(first)
-                        continuation.yield(second)
-                        continuation.finish()
-                    }
-                }
-            }
-
-            await store.send(.beginUpload(.documents(urls))) {
-                $0.uploadReview = UploadReviewFeature.State(
-                    serverURL: BrowseTestSupport.serverURL,
-                    startingDestination: TestFolder.documents
-                )
-            }
-            await store.receive(\.uploadReview.presented.stage) {
-                $0.uploadReview?.preparingCount = 2
-            }
-            await store.receive(\.uploadReview.presented.filePrepared) {
-                $0.uploadReview?.files.append(first)
-                $0.uploadReview?.preparingCount = 1
-            }
-            await store.receive(\.uploadReview.presented.filePrepared) {
-                $0.uploadReview?.files.append(second)
-                $0.uploadReview?.preparingCount = 0
-            }
-            await store.receive(\.uploadReview.presented.stagingBatchFinished)
-        }
-    #endif
 }

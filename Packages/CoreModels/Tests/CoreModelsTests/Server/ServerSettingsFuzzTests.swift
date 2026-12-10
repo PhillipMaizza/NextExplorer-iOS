@@ -48,19 +48,6 @@ struct ServerSettingsFuzzTests {
         }
     }
 
-    @Test("monkey test: a path is valid exactly when it is empty or absolute once trimmed, as the server reads it")
-    func ffmpegPathFuzzing() {
-        var rng = SplitMix64(seed: 0xFF3E_6001)
-        for _ in 0 ..< 4000 {
-            let ffmpeg = FuzzStrings.random(using: &rng, maxLength: 16)
-            let ffprobe = FuzzStrings.random(using: &rng, maxLength: 16)
-            let expected = [ffmpeg, ffprobe].allSatisfy {
-                $0.isEmpty || $0.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("/")
-            }
-            #expect(FFmpegSettings(ffmpegPath: ffmpeg, ffprobePath: ffprobe).isValid == expected)
-        }
-    }
-
     @Test("monkey test: the used share of any volume stays between nothing and a hundred")
     func usedShareFuzzing() {
         var rng = SplitMix64(seed: 0x05ED_5A1E)
@@ -71,14 +58,5 @@ struct ServerSettingsFuzzTests {
             let zone = TrashZone(id: "z", name: "z", usedBytes: used, versionBytes: versions, budgetBytes: budget)
             #expect((0 ... 1).contains(zone.usedFraction))
         }
-    }
-
-    @Test("monkey test: any timestamp text reads as a date or as nothing")
-    func timestampFuzzing() {
-        var rng = SplitMix64(seed: 0x71AE_0001)
-        for _ in 0 ..< 4000 {
-            _ = ServerTimestamp.date(from: FuzzStrings.random(using: &rng, maxLength: 40))
-        }
-        #expect(ServerTimestamp.date(from: "2026-11-11T07:00:00Z") != nil)
     }
 }

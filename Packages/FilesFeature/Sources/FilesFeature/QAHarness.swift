@@ -39,18 +39,33 @@ public struct QAHarness: View {
         }
 
         if screen == "search" {
-            state.browse.root.searchQuery = "waterfall"
-            state.browse.root.searchScope = .everywhere
-            state.browse.root.searchPhase = .loaded
-            state.browse.root.searchResults = IdentifiedArray(uniqueElements: [
-                result("release-notes.md", "Projects", "md", "Added the waterfall layout to the gallery grid.", 12),
-                result("app-server.swift", "Projects/Server", "swift", "let waterfall = LayoutEngine(columns: 3)", 47),
-                result("design-spec.txt", "Documents", "txt", "The waterfall view reflows on scroll.", 8),
-                result("waterfall.png", "Photos", "png", nil, nil),
-            ])
+            seedSearch(&state)
         }
+        seedBrowse(&state)
+        seedFavorites(&state)
 
-        // Preseed the Browse root loaded so the hero shot has a rich tree with no skeleton flash.
+        return state
+    }
+
+    private static func seedSearch(_ state: inout MainTabFeature.State) {
+        state.browse.root.searchQuery = "waterfall"
+        state.browse.root.searchScope = .everywhere
+        state.browse.root.searchPhase = .loaded
+        state.browse.root.searchResults = IdentifiedArray(uniqueElements: [
+            result(
+                "release-notes.md",
+                SampleName.projects,
+                "md",
+                "Added the waterfall layout to the gallery grid.",
+                12
+            ),
+            result("app-server.swift", "Projects/Server", "swift", "let waterfall = LayoutEngine(columns: 3)", 47),
+            result("design-spec.txt", SampleName.documents, "txt", "The waterfall view reflows on scroll.", 8),
+            result("waterfall.png", SampleName.photos, "png", nil, nil),
+        ])
+    }
+
+    private static func seedBrowse(_ state: inout MainTabFeature.State) {
         state.browse.root.phase = .loaded
         state.browse.root.access = FileAccess(
             canRead: true,
@@ -61,28 +76,28 @@ public struct QAHarness: View {
             canDownload: true
         )
         state.browse.root.items = IdentifiedArray(uniqueElements: [
-            dir("Documents", "2026-09-12"),
-            dir("Photos", "2026-09-14"),
-            dir("Projects", "2026-09-10"),
+            dir(SampleName.documents, "2026-09-12"),
+            dir(SampleName.photos, "2026-09-14"),
+            dir(SampleName.projects, "2026-09-10"),
             dir("Music", "2026-09-08"),
             dir("Videos", "2026-09-13"),
             file("Q3 Presentation.pptx", "pptx", 2_480_000, "2026-09-11", thumb: false),
             file("Budget 2026.xlsx", "xlsx", 512_000, "2026-09-09", thumb: false),
             file("Proposal.docx", "docx", 340_000, "2026-09-07", thumb: false),
             file("Archive.zip", "zip", 6_700_000, "2026-09-06", thumb: false),
-            file("README.md", "md", 8_400, "2026-09-05", thumb: false),
+            file(SampleName.readme, "md", 8_400, "2026-09-05", thumb: false),
         ])
+    }
 
+    private static func seedFavorites(_ state: inout MainTabFeature.State) {
         state.favorites.phase = .loaded
         state.favorites.favorites = IdentifiedArray(uniqueElements: [
-            fav("1", "Photos", "Photos", 0),
-            fav("2", "Projects", "Projects", 1),
+            fav("1", SampleName.photos, SampleName.photos, 0),
+            fav("2", SampleName.projects, SampleName.projects, 1),
             fav("3", "Documents/Quarterly Report", "Quarterly Report", 2),
             fav("4", "Music", "Music", 3),
             fav("5", "Projects/Design", "Design", 4),
         ])
-
-        return state
     }
 
     private static func result(
@@ -109,7 +124,7 @@ public struct QAHarness: View {
     }
 
     private static func dir(_ name: String, _ ymd: String) -> FileItem {
-        FileItem(name: name, path: "", dateModified: date(ymd), size: 0, kind: "directory")
+        FileItem(name: name, path: "", dateModified: date(ymd), size: 0, kind: FileItem.directoryKind)
     }
 
     private static func file(_ name: String, _ kind: String, _ size: Int64, _ ymd: String, thumb: Bool) -> FileItem {

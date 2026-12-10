@@ -3,6 +3,7 @@
     import CoreModels
     import FilesClient
     import Foundation
+    import NetworkClient
 
     extension UITestSupport {
         /// Replaces the listing routes of `areas` so they come back empty.
@@ -31,26 +32,49 @@
                 case .versions:
                     client.fetchVersionedFiles = { _, _, _, _ in VersionedFilesPage() }
                 case .accessRules:
-                    // Cleared once, so a rule saved afterwards still loads back.
-                    let base = client.fetchSystemSettings
-                    let update = client.updateAccessRules
-                    let isCleared = LockIsolated(false)
-                    client.fetchSystemSettings = { serverURL in
-                        if !isCleared.value {
-                            _ = try await update(serverURL, [])
-                            isCleared.setValue(true)
-                        }
-                        return try await base(serverURL)
-                    }
+                    clearAccessRules(in: &client)
                 case .apiTokens:
-                    client.fetchAPITokens = { _ in [] }
+                    clearAPITokens(in: &client)
                 }
             }
         }
 
+        private static func clearAccessRules(in client: inout FilesClient) {
+            let base = client.fetchSystemSettings
+            let update = client.updateAccessRules
+            let isCleared = LockIsolated(false)
+            client.fetchSystemSettings = { serverURL in
+                if !isCleared.value {
+                    _ = try await update(serverURL, [])
+                    isCleared.setValue(true)
+                }
+                return try await base(serverURL)
+            }
+        }
+
+        private static func clearAPITokens(in client: inout FilesClient) {
+            let base = client.fetchAPITokens
+            let revoke = client.revokeAPIToken
+            let isCleared = LockIsolated(false)
+            client.fetchAPITokens = { serverURL in
+                if !isCleared.value {
+                    for token in try await base(serverURL) {
+                        try await revoke(serverURL, token.id)
+                    }
+                    isCleared.setValue(true)
+                }
+                return try await base(serverURL)
+            }
+        }
+
         /// Replaces the listing routes of `areas` so they fail as an unreachable server does.
-        static func fail(_ areas: Set<UITestArea>, in client: inout FilesClient) {
-            let failure = FilesClientError.network(injectedFailure)
+        static func fail(_ areas: Set<UITestArea>, as kind: UITestFailure = .network, in client: inout FilesClient) {
+            let failure: FilesClientError = switch kind {
+            case .network: .network(injectedFailure)
+            case .serverError: .server(statusCode: HTTPStatus.internalServerError.rawValue)
+            case .forbidden: .forbidden(message: nil)
+            case .badResponse: .decoding(injectedFailure)
+            }
             for area in areas {
                 switch area {
                 case .browse:

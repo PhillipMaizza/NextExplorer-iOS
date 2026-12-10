@@ -9,6 +9,13 @@ import SwiftUI
 extension ServerCapability {
     enum Status: Comparable {
         case missing, installed, notUsed
+
+        var textStyle: Typography.TextStyle {
+            switch self {
+            case .missing: .error
+            case .installed, .notUsed: .secondary
+            }
+        }
     }
 
     var status: Status {
@@ -29,6 +36,10 @@ extension ServerCapability {
         }
     }
 
+    var statusStyle: Typography.TextStyle {
+        status.textStyle
+    }
+
     var detail: String? {
         var parts: [String] = []
         if isAvailable, let version {
@@ -43,7 +54,6 @@ extension ServerCapability {
     }
 }
 
-/// Admin page listing the programs the server found, pushed from the Settings admin section.
 struct ServerToolsView: View {
     let store: StoreOf<ServerToolsFeature>
 
@@ -53,7 +63,7 @@ struct ServerToolsView: View {
                 Text(L10n.ServerTools.subtitle)
                     .type(.body3(.regular), style: .secondary)
                 if let message = store.phase.errorMessage {
-                    DSErrorCard(message)
+                    DSNote(message, kind: .error)
                     DSButton(L10n.Common.retry, icon: IconKit.retry, style: .secondary) { store.send(.onAppear) }
                         .formActionAlignment()
                 } else if store.phase == .loading {
@@ -91,7 +101,7 @@ private struct ServerToolRow: View {
             }
             Spacer(minLength: .space8)
             Text(tool.statusTitle)
-                .type(.body3(.semibold), style: tool.status == .missing ? .error : .secondary)
+                .type(.body3(.semibold), style: tool.statusStyle)
         }
         .accessibilityElement(children: .combine)
     }
@@ -119,7 +129,7 @@ private struct ServerToolRow: View {
     NavigationStack {
         ServerToolsView(store: Store(initialState: {
             var state = ServerToolsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .failed("Couldn't reach the server.")
+            state.phase = .failed(SampleName.serverUnreachable)
             return state
         }()) { ServerToolsFeature() })
     }

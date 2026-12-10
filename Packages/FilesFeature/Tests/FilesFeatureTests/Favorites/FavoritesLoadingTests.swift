@@ -11,25 +11,6 @@ import TestUtils
 @MainActor
 struct FavoritesLoadingTests: FavoritesTestSupport {
     @Test
-    func onAppearLoadsFavorites() async {
-        let favorite = makeFavorite()
-        let store = TestStore(initialState: FavoritesFeature.State(serverURL: serverURL)) {
-            FavoritesFeature()
-        } withDependencies: {
-            $0.filesClient.favorites = { _ in [favorite] }
-        }
-
-        await store.send(.onAppear) {
-            $0.phase = .loading
-        }
-        await store.receive(\.favoritesResponse.success) {
-            $0.phase = .loaded
-            $0.favorites = [favorite]
-        }
-        await store.receive(\.offlineAvailabilityComputed)
-    }
-
-    @Test
     func refreshButtonTappedReloadsEvenWhenFavoritesAreAlreadyLoaded() async {
         let existing = makeFavorite(id: "1", path: "Old")
         let refreshed = makeFavorite(id: "2", path: "New")
@@ -54,7 +35,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
 
     @Test
     func rowTappedPushesTheFavoritedFolderOntoTheOwnPathStackWithoutLeavingTheTab() async {
-        let favorite = makeFavorite(path: "Photos/Vacation", label: "My Trip")
+        let favorite = makeFavorite(path: TestPath.photosVacation, label: "My Trip")
         let store = TestStore(initialState: FavoritesFeature.State(serverURL: serverURL)) {
             FavoritesFeature()
         }
@@ -62,7 +43,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
         await store.send(.rowTapped(favorite)) {
             $0.path.append(BrowseFeature.State(
                 serverURL: serverURL,
-                directoryPath: "Photos/Vacation",
+                directoryPath: TestPath.photosVacation,
                 title: "My Trip"
             ))
         }
@@ -70,7 +51,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
 
     @Test
     func rowTappedWithNoCustomLabelFallsBackToTheLastPathComponent() async {
-        let favorite = makeFavorite(path: "Photos/Vacation", label: nil)
+        let favorite = makeFavorite(path: TestPath.photosVacation, label: nil)
         let store = TestStore(initialState: FavoritesFeature.State(serverURL: serverURL)) {
             FavoritesFeature()
         }
@@ -78,8 +59,8 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
         await store.send(.rowTapped(favorite)) {
             $0.path.append(BrowseFeature.State(
                 serverURL: serverURL,
-                directoryPath: "Photos/Vacation",
-                title: "Vacation"
+                directoryPath: TestPath.photosVacation,
+                title: TestFolder.vacation
             ))
         }
     }
@@ -127,7 +108,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
         await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.favoritesResponse.failure)
         await store.receive(\.offlineFavoritesResolved) {
-            $0.phase = .failed(FilesClientError.offline.userMessage)
+            $0.phase = .failure(.offline)
         }
     }
 
@@ -160,8 +141,8 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
         let offline = OfflineFileStore.inMemory()
         offline.setPinnedRoots([OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true)])
         let root = makeFavorite(id: "A", path: TestFolder.docs, position: 0)
-        let subfolder = makeFavorite(id: "B", path: "Docs/Reports", position: 1)
-        let unrelated = makeFavorite(id: "C", path: TestFolder.photos, position: 2)
+        let subfolder = makeFavorite(id: "B", path: TestPath.docsReports, position: 1)
+        let unrelated = makeFavorite(id: "C", path: SampleName.photos, position: 2)
 
         let store = TestStore(initialState: FavoritesFeature.State(serverURL: serverURL)) {
             FavoritesFeature()
@@ -186,7 +167,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
     @Test
     func aSuccessfulLoadWritesTheSavedCopyAndMarksLive() async throws {
         let cache = JSONCacheStore.inMemory()
-        let fav = makeFavorite(id: "9", path: TestFolder.photos)
+        let fav = makeFavorite(id: "9", path: SampleName.photos)
         let store = TestStore(initialState: FavoritesFeature.State(serverURL: serverURL)) {
             FavoritesFeature()
         } withDependencies: {
@@ -223,8 +204,10 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
         }
     }
 
-    @Test
-    func refreshAfterAFailureClearsThePreviousErrorMessage() async {
+    @Test("Refresh, or coming back to the tab, after a failed load loads again and clears the error", arguments: [
+        FavoritesFeature.Action.refreshButtonTapped, .onAppear,
+    ])
+    func aFailedLoadIsRetried(action: FavoritesFeature.Action) async {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.phase = .failed("Couldn't reach the server.")
         let favorite = makeFavorite()
@@ -235,7 +218,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
             $0.filesClient.favorites = { _ in [favorite] }
         }
 
-        await store.send(.refreshButtonTapped) {
+        await store.send(action) {
             $0.phase = .loading
         }
         await store.receive(\.favoritesResponse.success) {
@@ -259,29 +242,6 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
         // "Unimplemented", proving the guard skips a redundant fetch. `onAppear` still refreshes
         // the offline badges (a disk read, no network), so that one effect is expected.
         await store.send(.onAppear)
-        await store.receive(\.offlineAvailabilityComputed)
-    }
-
-    @Test
-    func onAppearRetriesAfterAFailedLoad() async {
-        var state = FavoritesFeature.State(serverURL: serverURL)
-        state.phase = .failed("Something went wrong.")
-        let favorite = makeFavorite()
-
-        let store = TestStore(initialState: state) {
-            FavoritesFeature()
-        } withDependencies: {
-            $0.filesClient.favorites = { _ in [favorite] }
-        }
-
-        // A `.failed` phase is retryable: coming back to the tab kicks a fresh load.
-        await store.send(.onAppear) {
-            $0.phase = .loading
-        }
-        await store.receive(\.favoritesResponse.success) {
-            $0.phase = .loaded
-            $0.favorites = [favorite]
-        }
         await store.receive(\.offlineAvailabilityComputed)
     }
 

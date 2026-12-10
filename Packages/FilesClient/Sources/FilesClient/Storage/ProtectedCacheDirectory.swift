@@ -103,7 +103,6 @@ public struct ProtectedCacheDirectory: Sendable {
         usage.totals = (entries.count - index, totalBytes)
     }
 
-    /// Removes everything in the folder.
     public func removeAll() {
         let contents = (try? FileManager.default.contentsOfDirectory(at: url, includingPropertiesForKeys: nil)) ?? []
         for item in contents {

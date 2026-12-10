@@ -32,10 +32,6 @@ struct SharedSharePage: View {
         store.state.isExpired(share)
     }
 
-    private var isDeleting: Bool {
-        store.deletingIDs.contains(share.id)
-    }
-
     private var dateFormat: DateDisplayFormat {
         DateDisplayFormat(rawValue: dateFormatRaw) ?? .system
     }
@@ -87,7 +83,7 @@ struct SharedSharePage: View {
                     SharedPeopleCircles(badge: badge)
                         .padding(.vertical, .space4)
                 } header: {
-                    DSFieldLabel(isByMe ? L10n.Shared.metaSharedWith : L10n.Shared.metaSharedBy)
+                    DSFieldLabel(segment.peopleTitle)
                 }
             }
 
@@ -106,14 +102,13 @@ struct SharedSharePage: View {
                 }
             } footer: {
                 if isByMe, let note = facts.expiredNote {
-                    Text(note)
-                        .type(.body3(.regular), style: .error)
+                    DSNote(note, kind: .error)
                 }
             }
 
             Section {
                 fact(L10n.Shared.metaLabel, facts.label)
-                fact(isByMe ? L10n.Shared.metaShared : L10n.Shared.metaReceived, facts.created)
+                fact(segment.dateLabel, facts.created)
                 if isByMe {
                     fact(L10n.Shared.metaLastOpened, facts.lastOpened)
                     fact(L10n.Shared.metaDownloads, facts.downloads)
@@ -136,8 +131,8 @@ struct SharedSharePage: View {
             }
         }
         .sharedSheetList()
-        .opacity(isDeleting ? SharedRowMetrics.deletingOpacity : 1)
-        .disabled(isDeleting)
+        .opacity(store.state.isDeleting(share) ? SharedRowMetrics.deletingOpacity : 1)
+        .disabled(store.state.isDeleting(share))
         .navigationTitle(isPushed ? item.title : "")
         .navigationBarTitleDisplayMode(.inline)
         #if os(iOS)

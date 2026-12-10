@@ -129,11 +129,11 @@ public struct APITokensFeature {
     public init() {}
 
     static func fitsLimit(name: String) -> Bool {
-        name.trimmingCharacters(in: .whitespacesAndNewlines).utf16.count <= APITokenLimits.maxNameLength
+        name.trimmed.utf16.count <= APITokenLimits.maxNameLength
     }
 
     static func isValid(name: String) -> Bool {
-        !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && fitsLimit(name: name)
+        !name.trimmed.isEmpty && fitsLimit(name: name)
     }
 
     public var body: some ReducerOf<Self> {
@@ -191,7 +191,7 @@ public struct APITokensFeature {
                 state.isWorking = true
                 state.errorMessage = nil
                 let serverURL = state.serverURL
-                let name = form.name.trimmingCharacters(in: .whitespacesAndNewlines)
+                let name = form.name.trimmed
                 let password = state.isPasswordRequired ? form.password : nil
                 let filesClient = filesClient
                 return .run { send in
@@ -250,7 +250,7 @@ public struct APITokensFeature {
                 state.isWorking = true
                 state.errorMessage = nil
                 let serverURL = state.serverURL
-                let name = rename.name.trimmingCharacters(in: .whitespacesAndNewlines)
+                let name = rename.name.trimmed
                 let filesClient = filesClient
                 return .run { send in
                     try await send(.renameResponse(apiResult { try await filesClient.renameAPIToken(

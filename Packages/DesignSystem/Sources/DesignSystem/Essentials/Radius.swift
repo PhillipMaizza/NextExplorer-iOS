@@ -1,6 +1,5 @@
 import CoreGraphics
 
-/// Corner radius tokens.
 public extension CGFloat {
     /// 0pt: no rounding.
     /// 4pt: extra small rounding, used for tags.

@@ -6,63 +6,60 @@ import os
 /// (or an unknown code) it falls back to `.module`, i.e. the system resolved language. Generated
 /// `L10n.swift` reads `bundle`/`locale` here.
 public enum LocalizationOverride {
-    /// The app's UI languages, mirroring the web app's set. `en` is the source language.
-    public static let supportedLanguages = [
-        "en",
-        "ar",
-        "cs",
-        "da",
-        "de",
-        "el",
-        "es",
-        "fi",
-        "fr",
-        "he",
-        "hi",
-        "hu",
-        "id",
-        "it",
-        "ja",
-        "ko",
-        "nb",
-        "nl",
-        "pl",
-        "pt",
-        "pt-BR",
-        "ro",
-        "ru",
-        "sv",
-        "th",
-        "tr",
-        "uk",
-        "vi",
-        "zh-CN",
-        "zh-TW",
+    private struct Language {
+        let code: String
+        let name: String
+        let region: String
+
+        init(_ code: String, _ name: String, _ region: String) {
+            self.code = code
+            self.name = name
+            self.region = region
+        }
+    }
+
+    private static let languages: [Language] = [
+        Language("en", "English", "US"),
+        Language("ar", "العربية", "SA"),
+        Language("cs", "Čeština", "CZ"),
+        Language("da", "Dansk", "DK"),
+        Language("de", "Deutsch", "DE"),
+        Language("el", "Ελληνικά", "GR"),
+        Language("es", "Español", "ES"),
+        Language("fi", "Suomi", "FI"),
+        Language("fr", "Français", "FR"),
+        Language("he", "עברית", "IL"),
+        Language("hi", "हिन्दी", "IN"),
+        Language("hu", "Magyar", "HU"),
+        Language("id", "Bahasa Indonesia", "ID"),
+        Language("it", "Italiano", "IT"),
+        Language("ja", "日本語", "JP"),
+        Language("ko", "한국어", "KR"),
+        Language("nb", "Norsk bokmål", "NO"),
+        Language("nl", "Nederlands", "NL"),
+        Language("pl", "Polski", "PL"),
+        Language("pt", "Português (Portugal)", "PT"),
+        Language("pt-BR", "Português (Brasil)", "BR"),
+        Language("ro", "Română", "RO"),
+        Language("ru", "Русский", "RU"),
+        Language("sv", "Svenska", "SE"),
+        Language("th", "ไทย", "TH"),
+        Language("tr", "Türkçe", "TR"),
+        Language("uk", "Українська", "UA"),
+        Language("vi", "Tiếng Việt", "VN"),
+        Language("zh-CN", "简体中文", "CN"),
+        Language("zh-TW", "繁體中文", "TW"),
     ]
 
-    /// Each language's own name (endonym), shown in the picker so a speaker recognizes their
-    /// language regardless of the current UI language.
-    public static let displayNames: [String: String] = [
-        "en": "English", "ar": "العربية", "cs": "Čeština", "da": "Dansk", "de": "Deutsch", "el": "Ελληνικά",
-        "es": "Español",
-        "fi": "Suomi", "fr": "Français",
-        "he": "עברית", "hi": "हिन्दी", "hu": "Magyar", "id": "Bahasa Indonesia", "it": "Italiano", "ja": "日本語", "ko": "한국어",
-        "nb": "Norsk bokmål", "nl": "Nederlands",
-        "pl": "Polski", "pt": "Português (Portugal)", "pt-BR": "Português (Brasil)", "ro": "Română", "ru": "Русский",
-        "sv": "Svenska", "th": "ไทย", "tr": "Türkçe", "uk": "Українська", "vi": "Tiếng Việt", "zh-CN": "简体中文",
-        "zh-TW": "繁體中文",
-    ]
+    public static let supportedLanguages = languages.map(\.code)
+
+    public static let displayNames = Dictionary(uniqueKeysWithValues: languages.map { ($0.code, $0.name) })
 
     public static func displayName(for code: String) -> String {
         displayNames[code] ?? code
     }
 
-    static let flagRegions: [String: String] = [
-        "en": "US", "ar": "SA", "cs": "CZ", "da": "DK", "de": "DE", "el": "GR", "es": "ES", "fi": "FI",
-        "fr": "FR", "he": "IL", "hi": "IN", "hu": "HU", "id": "ID", "it": "IT", "ja": "JP", "ko": "KR",
-        "nb": "NO", "nl": "NL", "pl": "PL", "pt": "PT", "pt-BR": "BR", "ro": "RO", "ru": "RU", "sv": "SE",
-        "th": "TH", "tr": "TR", "uk": "UA", "vi": "VN", "zh-CN": "CN", "zh-TW": "TW",
-    ]
+    static let flagRegions = Dictionary(uniqueKeysWithValues: languages.map { ($0.code, $0.region) })
 
     public static var systemLanguage: String {
         Bundle.preferredLocalizations(from: supportedLanguages, forPreferences: Locale.preferredLanguages)

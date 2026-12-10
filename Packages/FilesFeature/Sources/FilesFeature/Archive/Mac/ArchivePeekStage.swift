@@ -18,11 +18,11 @@
         var body: some View {
             VStack(spacing: .space16) {
                 HStack(spacing: .space16) {
-                    MacIconButton(IconKit.back, label: L10n.VersionedFiles.previous) { onStep(-1) }
+                    DSIconButton(IconKit.back, label: L10n.VersionedFiles.previous) { onStep(-1) }
                         .disabled(index == .zero)
                     content
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    MacIconButton(IconKit.chevronRight, label: L10n.VersionedFiles.next) { onStep(1) }
+                    DSIconButton(IconKit.chevronRight, label: L10n.VersionedFiles.next) { onStep(1) }
                         .disabled(index >= files.count - 1)
                 }
                 if files.count > 1 {
@@ -30,7 +30,7 @@
                 }
             }
             .padding(.space24)
-            .background(Color.macChrome)
+            .background(Color.regularChrome)
         }
 
         @ViewBuilder
@@ -52,7 +52,7 @@
                         Button {
                             onPick(sibling)
                         } label: {
-                            MacItemTile(kind: sibling.kind, isDirectory: false, size: MacPeekMetrics.iconSize)
+                            ItemTile(kind: sibling.kind, isDirectory: false, size: MacPeekMetrics.iconSize)
                                 .padding(.space4)
                                 .overlay {
                                     RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
@@ -98,7 +98,7 @@
                     if let text {
                         CodeEditorView(kind: item.kind, text: .constant(text), isEditable: false)
                             .background(
-                                Color.macCard,
+                                Color.regularCard,
                                 in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
                             )
                     } else {

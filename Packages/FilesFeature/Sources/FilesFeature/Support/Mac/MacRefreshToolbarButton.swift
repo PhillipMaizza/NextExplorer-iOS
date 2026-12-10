@@ -7,7 +7,7 @@
         /// The Mac's stand in for pull to refresh, which a Mac list does not have: publishes the
         /// refresh the window's toolbar button (`macWindowToolbar`) and View › Refresh (⌘R) both
         /// run, so either dims the button.
-        func macToolbarRefresh(
+        func toolbarRefresh(
             onRefresh: @escaping @Sendable () async -> Void,
             onFinished: @escaping () -> Void
         ) -> some View {
@@ -47,8 +47,8 @@
         let action: () -> Void
 
         var body: some View {
-            Button(action: action) { IconKit.macToolbarRefresh.macToolbarGlyph() }
-                .buttonStyle(.macToolbarCircle)
+            Button(action: action) { IconKit.toolbarRefresh.toolbarGlyph() }
+                .buttonStyle(.toolbarCircle)
                 .disabled(isRefreshing)
                 .accessibilityLabelWithTooltip(L10n.Menu.refresh)
         }
@@ -72,8 +72,22 @@
         NavigationStack {
             Text(verbatim: "Folder contents")
                 .previewCanvas(.dialog)
-                .macToolbarRefresh(onRefresh: { try? await Task.sleep(for: .seconds(2)) }, onFinished: {})
+                .toolbarRefresh(onRefresh: { try? await Task.sleep(for: .seconds(2)) }, onFinished: {})
         }
         .macWindowToolbar()
+    }
+#else
+    import SwiftUI
+
+    extension View {
+        func toolbarRefresh(
+            onRefresh: @escaping @Sendable () async -> Void,
+            onFinished: @escaping () -> Void
+        ) -> some View {
+            refreshable {
+                await onRefresh()
+                onFinished()
+            }
+        }
     }
 #endif

@@ -13,7 +13,7 @@ struct GalleryImageSourceTests {
         static let olderCopy = URL(fileURLWithPath: "/offline/older/a.jpg")
     }
 
-    private let photo = BrowseFixtures.file(TestFile.aPhoto, in: TestFolder.photos)
+    private let photo = BrowseFixtures.file(TestFile.aPhoto, in: SampleName.photos)
 
     private func resolve(verified: URL? = nil, anyPinned: URL? = nil, isOnline: Bool) -> GalleryImageSource {
         GalleryImageSource.resolve(
@@ -51,11 +51,11 @@ struct GalleryImageSourceTests {
 
     @Test("What the preview already fetched serves only the file it was fetched for")
     func thePreloadServesOnlyItsOwnFile() {
-        let other = BrowseFixtures.file(TestFile.bPhoto, in: TestFolder.photos)
-        let preload = GalleryPreload(itemID: photo.id, fileURL: Constants.verifiedCopy, text: TestFile.notes)
+        let other = BrowseFixtures.file(TestFile.bPhoto, in: SampleName.photos)
+        let preload = GalleryPreload(itemID: photo.id, fileURL: Constants.verifiedCopy, text: SampleName.notesText)
 
         #expect(preload.fileURL(for: photo) == Constants.verifiedCopy)
-        #expect(preload.text(for: photo) == TestFile.notes)
+        #expect(preload.text(for: photo) == SampleName.notesText)
         #expect(preload.fileURL(for: other) == nil)
         #expect(preload.text(for: other) == nil)
         #expect(GalleryPreload().fileURL(for: photo) == nil)

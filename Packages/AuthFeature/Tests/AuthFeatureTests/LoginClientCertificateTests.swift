@@ -3,6 +3,7 @@ import AuthClient
 import ClientCertificateFeature
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import Foundation
 import Localization
 import NetworkClient
@@ -11,52 +12,62 @@ import TestUtils
 
 @MainActor
 @Suite("LoginFormFeature client certificates", .isolatedDependencies)
-struct LoginClientCertificateTests {
+struct LoginClientCertificateTests: LoginClientCertificateSupport {
     private typealias Store = TestStore<LoginFormFeature.State, LoginFormFeature.Action>
 
-    private let origin = ClientCertificateOrigin(host: TestHost.server, port: 8443)
-    private let summary = ClientCertificateSummary(subject: TestCertificate.subject)
-    private let passwordOnly = AuthStatus(localEnabled: true, oidcEnabled: false)
+    @Test("Back to the server page finds the installed certificate again")
+    func backKeepsInstalledCertificate() async {
+        let store = makeStore(
+            LoginFormFeature.State(
+                currentPage: .credentials,
+                host: TestHost.serverWithPort,
+                certificateInUse: summary
+            ),
+            clock: TestClock(),
+            certificates: [origin: summary]
+        )
 
-    private func makeStore(
-        _ state: LoginFormFeature.State,
-        clock: TestClock<Duration>,
-        certificates: [ClientCertificateOrigin: ClientCertificateSummary] = [:],
-        fetchStatus: @escaping @Sendable (URL) async throws -> AuthStatus = { _ in
-            throw AuthClientError.network("unused")
+        await store.send(.backButtonTapped) {
+            $0.currentPage = .server
+            $0.certificateInUse = nil
         }
-    ) -> Store {
-        TestStore(initialState: state) {
-            LoginFormFeature()
-        } withDependencies: {
-            $0.authClient.fetchStatus = fetchStatus
-            $0.continuousClock = clock
-            $0.clientCertificateClient = .inMemory(certificates)
-        }
+        await store.receive(\.certificateInUseLoaded) { $0.certificateInUse = summary }
     }
 
-    /// Lets a successful connection test run its success beat and move on to the credentials page.
-    private func finishSuccessBeat(_ store: Store, clock: TestClock<Duration>) async {
-        await clock.advance(by: .seconds(0.5))
-        await store.receive(\.advanceToCredentials) { $0.currentPage = .credentials }
+    @Test("Editing the address drops another server's certificate and finds this server's again")
+    func hostEditFollowsTheInstalledCertificate() async {
+        let store = makeStore(
+            LoginFormFeature.State(host: TestHost.serverWithPort, certificateInUse: summary),
+            clock: TestClock(),
+            certificates: [origin: summary]
+        )
+
+        await store.send(.hostChanged(TestHost.nextExplorer)) {
+            $0.host = TestHost.nextExplorer
+            $0.certificateInUse = nil
+        }
+        await store.send(.hostChanged(TestHost.serverWithPort)) {
+            $0.host = TestHost.serverWithPort
+        }
+        await store.receive(\.certificateInUseLoaded) { $0.certificateInUse = summary }
     }
 
     struct CertificateFailure: Sendable {
         let error: AuthClientError
         let message: String
-        let isRejected: Bool
+        let kind: LoginFormFeature.CertificatePrompt.Kind
     }
 
     nonisolated static let failures = [
         CertificateFailure(
             error: .clientCertificateRequired,
             message: L10n.Login.errorClientCertificateRequired,
-            isRejected: false
+            kind: .missing
         ),
         CertificateFailure(
             error: .clientCertificateRejected,
             message: L10n.Login.errorClientCertificateRejected,
-            isRejected: true
+            kind: .rejected
         ),
     ]
 
@@ -77,7 +88,7 @@ struct LoginClientCertificateTests {
         await store.receive(\.testConnectionResponse.failure) {
             $0.connectionPhase = .failure
             $0.errorMessage = failure.message
-            $0.certificatePrompt = .init(origin: origin, isRejected: failure.isRejected)
+            $0.certificatePrompt = .init(origin: origin, kind: failure.kind)
         }
         await clock.advance(by: .seconds(1))
         await store.receive(\.revertToIdle) { $0.connectionPhase = .idle }
@@ -93,7 +104,7 @@ struct LoginClientCertificateTests {
         let store = makeStore(
             LoginFormFeature.State(
                 host: TestHost.serverWithPort,
-                certificatePrompt: .init(origin: origin, isRejected: false),
+                certificatePrompt: .init(origin: origin, kind: .missing),
                 clientCertificate: ClientCertificateFeature.State(origin: origin, status: .empty)
             ),
             clock: clock,
@@ -121,7 +132,7 @@ struct LoginClientCertificateTests {
             LoginFormFeature.State(
                 connectionPhase: .testing,
                 host: TestHost.serverWithPort,
-                certificatePrompt: .init(origin: origin, isRejected: false)
+                certificatePrompt: .init(origin: origin, kind: .missing)
             ),
             clock: clock
         )
@@ -143,14 +154,26 @@ struct LoginClientCertificateTests {
     @Test(
         "A redirect to https carries the answered port, not the typed one",
         arguments: [
-            RedirectCase(typed: Constants.serverWithOtherPort, answeredPort: nil, expected: TestHost.server),
-            RedirectCase(typed: Constants.serverWithOtherPort, answeredPort: 9443, expected: "\(TestHost.server):9443"),
+            RedirectCase(
+                typed: LoginCertificateConstants.serverWithOtherPort,
+                answeredPort: nil,
+                expected: TestHost.server
+            ),
+            RedirectCase(
+                typed: LoginCertificateConstants.serverWithOtherPort,
+                answeredPort: 9443,
+                expected: "\(TestHost.server):9443"
+            ),
             RedirectCase(typed: TestHost.serverWithPort, answeredPort: 8443, expected: TestHost.serverWithPort),
             RedirectCase(typed: TestHost.server, answeredPort: nil, expected: TestHost.server),
             RedirectCase(typed: TestHost.server, answeredPort: 8443, expected: TestHost.serverWithPort),
             RedirectCase(typed: "http://\(TestHost.server):8080/path", answeredPort: nil, expected: TestHost.server),
             RedirectCase(typed: "[::1]:8080", answeredPort: 9443, expected: "[::1]:9443"),
-            RedirectCase(typed: Constants.lanHostWithPort, answeredPort: nil, expected: Constants.lanHost),
+            RedirectCase(
+                typed: LoginCertificateConstants.lanHostWithPort,
+                answeredPort: nil,
+                expected: LoginCertificateConstants.lanHost
+            ),
         ]
     )
     func httpRedirectCarriesThePort(_ testCase: RedirectCase) async {
@@ -185,7 +208,11 @@ struct LoginClientCertificateTests {
             redirectedPort: 9443
         )
         let store = makeStore(
-            LoginFormFeature.State(connectionPhase: .testing, scheme: .http, host: Constants.serverWithOtherPort),
+            LoginFormFeature.State(
+                connectionPhase: .testing,
+                scheme: .http,
+                host: LoginCertificateConstants.serverWithOtherPort
+            ),
             clock: clock
         )
 
@@ -212,109 +239,9 @@ struct LoginClientCertificateTests {
         }
         await finishSuccessBeat(store, clock: clock)
     }
-
-    @Test("A server with a certificate in use shows it, and Change opens the sheet for it")
-    func certificateInUseAndChange() async {
-        let clock = TestClock()
-        let store = makeStore(
-            LoginFormFeature.State(host: TestHost.serverWithPort),
-            clock: clock,
-            certificates: [origin: summary],
-            fetchStatus: { [passwordOnly] _ in passwordOnly }
-        )
-
-        await store.send(.testConnectionButtonTapped) { $0.connectionPhase = .testing }
-        await clock.advance(by: .seconds(0.25))
-        await store.receive(\.testConnectionResponse.success) {
-            $0.connectionPhase = .success
-            $0.authStatus = passwordOnly
-        }
-        await store.receive(\.certificateInUseLoaded) { $0.certificateInUse = summary }
-        await store.send(.changeClientCertificateTapped) {
-            $0.clientCertificate = ClientCertificateFeature.State(origin: origin, status: .installed(summary))
-        }
-        await store.send(.clientCertificate(.presented(.delegate(.removed)))) {
-            $0.certificateInUse = nil
-        }
-        await finishSuccessBeat(store, clock: clock)
-    }
-
-    @Test("Editing the address drops the certificate offer and the certificate in use")
-    func hostChangeClearsPrompt() async {
-        let store = makeStore(
-            LoginFormFeature.State(
-                host: TestHost.serverWithPort,
-                certificatePrompt: .init(origin: origin, isRejected: false),
-                certificateInUse: summary
-            ),
-            clock: TestClock()
-        )
-
-        await store.send(.hostChanged("\(TestHost.server):844")) {
-            $0.host = "\(TestHost.server):844"
-            $0.certificatePrompt = nil
-            $0.certificateInUse = nil
-        }
-    }
-
-    @Test("The text field re-reporting the same address keeps the certificate offer")
-    func unchangedHostKeepsPrompt() async {
-        let store = makeStore(
-            LoginFormFeature.State(
-                host: TestHost.serverWithPort,
-                certificatePrompt: .init(origin: origin, isRejected: false)
-            ),
-            clock: TestClock()
-        )
-
-        await store.send(.hostChanged(TestHost.serverWithPort))
-    }
-
-    struct PromptCase: Sendable {
-        let error: AuthClientError
-        let scheme: LoginFormFeature.URLScheme
-        let host: String
-        let expected: LoginFormFeature.CertificatePrompt?
-    }
-
-    @Test(
-        "Only certificate failures on a valid address offer a certificate, keyed by the lowercased host and port",
-        arguments: [
-            PromptCase(error: .network("x"), scheme: .https, host: TestHost.shortHost, expected: nil),
-            PromptCase(error: .rateLimited, scheme: .https, host: TestHost.shortHost, expected: nil),
-            PromptCase(
-                error: .clientCertificateRequired,
-                scheme: .https,
-                host: AuthFeatureTestValue.invalidHost,
-                expected: nil
-            ),
-            PromptCase(
-                error: .clientCertificateRequired,
-                scheme: .https,
-                host: "A.com",
-                expected: .init(origin: .init(host: TestHost.shortHost, port: 443), isRejected: false)
-            ),
-            PromptCase(
-                error: .clientCertificateRejected,
-                scheme: .https,
-                host: TestHost.shortHost,
-                expected: .init(origin: .init(host: TestHost.shortHost, port: 443), isRejected: true)
-            ),
-            PromptCase(
-                error: .clientCertificateRequired,
-                scheme: .http,
-                host: Constants.lanHostWithPort,
-                expected: .init(origin: .init(host: Constants.lanHost, port: 3000), isRejected: false)
-            ),
-        ]
-    )
-    func certificatePrompt(_ testCase: PromptCase) {
-        #expect(LoginFormFeature
-            .certificatePrompt(for: testCase.error, scheme: testCase.scheme, host: testCase.host) == testCase.expected)
-    }
 }
 
-private enum Constants {
+enum LoginCertificateConstants {
     static let lanHost = "192.168.1.5"
     static let lanHostWithPort = "192.168.1.5:3000"
     static let serverWithOtherPort = "\(TestHost.server):8080"

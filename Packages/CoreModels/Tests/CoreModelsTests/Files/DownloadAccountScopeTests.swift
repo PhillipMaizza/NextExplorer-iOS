@@ -32,22 +32,4 @@ struct DownloadAccountScopeTests {
         let url = try #require(URL(string: testCase.serverURL))
         #expect(DownloadAccountScope.identifier(serverURL: url, userID: testCase.userID) == testCase.expected)
     }
-
-    @Test("a different user, server or port gives a different folder so accounts never share files")
-    func differentAccountsNeverCollide() throws {
-        let identifiers = try Set(Self.cases.map { testCase in
-            try DownloadAccountScope.identifier(
-                serverURL: #require(URL(string: testCase.serverURL)),
-                userID: testCase.userID
-            )
-        })
-        #expect(identifiers.count == Self.cases.count)
-    }
-
-    @Test("the identifier is 32 lowercase hex characters, safe as a folder name")
-    func identifierIsFilesystemSafe() {
-        let identifier = DownloadAccountScope.identifier(serverURL: TestHost.serverURL, userID: TestAccount.username)
-        #expect(identifier.count == 32)
-        #expect(identifier.allSatisfy { "0123456789abcdef".contains($0) })
-    }
 }

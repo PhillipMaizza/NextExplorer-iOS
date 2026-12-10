@@ -14,10 +14,15 @@ public struct FFmpegSettingsFeature {
         public let serverURL: URL
         public var loaded: FFmpegSettings?
         public var draft = FFmpegSettings()
-        public var phase: DataPhase = .idle
-        public var isSaving = false
+        var phase: SettingsFormPhase = .idle
+        var isSaving: Bool {
+            phase.isSaving
+        }
+
         public var errorMessage: String?
-        public var isUnavailable = false
+        var isUnavailable: Bool {
+            phase.isUnavailable
+        }
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
@@ -93,9 +98,8 @@ public struct FFmpegSettingsFeature {
 
             case let .loadResponse(.success(settings)):
                 state.phase = .loaded
-                state.isUnavailable = false
                 guard let ffmpeg = settings.ffmpeg else {
-                    state.isUnavailable = true
+                    state.phase = .unavailable
                     return .none
                 }
                 let untouched = !state.isDirty
@@ -107,7 +111,7 @@ public struct FFmpegSettingsFeature {
 
             case let .loadResponse(.failure(error)):
                 if state.loaded == nil {
-                    state.phase = .failed(error.userMessage)
+                    state.phase.loadFailed(error.userMessage)
                 } else {
                     state.errorMessage = error.userMessage
                 }
@@ -125,27 +129,29 @@ public struct FFmpegSettingsFeature {
 
             case .saveTapped:
                 guard state.isSaveEnabled else { return .none }
-                state.isSaving = true
+                state.phase = .saving
                 state.errorMessage = nil
                 return .saveSettings(
                     filesClient,
                     serverURL: state.serverURL,
-                    patch: SystemSettingsPatch(ffmpeg: state.patch),
-                    section: \.ffmpeg,
-                    missingMessage: "Settings response carried no ffmpeg.",
-                    cancelLoad: CancelID.load,
-                    cancelID: CancelID.save,
+                    save: .init(
+                        patch: SystemSettingsPatch(ffmpeg: state.patch),
+                        section: \.ffmpeg,
+                        missingMessage: "Settings response carried no ffmpeg.",
+                        cancelLoad: CancelID.load,
+                        cancelSave: CancelID.save
+                    ),
                     response: { .saveResponse($0) }
                 )
 
             case let .saveResponse(.success(ffmpeg)):
-                state.isSaving = false
+                state.phase = .loaded
                 state.loaded = ffmpeg
                 state.draft = ffmpeg
                 return .send(.delegate(.saved))
 
             case let .saveResponse(.failure(error)):
-                state.isSaving = false
+                state.phase = .loaded
                 state.errorMessage = error.userMessage
                 return .none
 
@@ -153,5 +159,11 @@ public struct FFmpegSettingsFeature {
                 return .none
             }
         }
+    }
+}
+
+extension FFmpegSettingsFeature.State: ServerSettingsFormState {
+    var hasLoaded: Bool {
+        loaded != nil
     }
 }

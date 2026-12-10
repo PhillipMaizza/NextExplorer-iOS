@@ -66,10 +66,6 @@ GoogleService-Info.plist
 # Simulator/device logs
 *.crash
 
-# Claude working context notes: not project documentation, stays local
-CLAUDE.md
-.claude/
-
 # fastlane
 vendor/bundle/
 .bundle/

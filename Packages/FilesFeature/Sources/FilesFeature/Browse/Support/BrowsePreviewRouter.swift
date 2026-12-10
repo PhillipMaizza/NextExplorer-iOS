@@ -28,7 +28,7 @@ struct BrowsePreviewRouter: View {
             // the preview for the new file, so the image gallery starts on it too.
             routed
                 .id(item.id)
-                .macKeyFocus($focusedItemID, equals: item.id)
+                .regularKeyFocus($focusedItemID, equals: item.id)
                 .onAppear { focusedItemID = item.id }
                 .onChange(of: item.id) { focusedItemID = item.id }
                 .onKeyPress(.leftArrow) { step(by: -1) }
@@ -107,6 +107,7 @@ struct BrowsePreviewRouter: View {
                     serverURL: store.serverURL,
                     preload: GalleryPreload(itemID: item.id, fileURL: store.previewFileURL, text: store.textContent),
                     actions: actions,
+                    store: store,
                     onDismiss: { store.send(.previewDismissed) },
                     onCurrentItemChange: onGalleryItemChange
                 )
@@ -127,28 +128,26 @@ struct BrowsePreviewRouter: View {
             }
         }
 
+        private func previewItemActions(_ actions: FileGalleryActions) -> PreviewItemActions {
+            PreviewItemActions(
+                share: bound(actions.onShare),
+                rename: bound(actions.onRename),
+                download: bound(actions.onDownload),
+                delete: bound(actions.onDelete)
+            )
+        }
+
         @ViewBuilder
         private func macKindRouted(_ actions: FileGalleryActions) -> some View {
             switch store.shouldShowTextEditor ? .text : PreviewKind(item) {
             case .unsupported:
-                UnsupportedFilePreviewView(
-                    item: item,
-                    systemShare: .remote(item, serverURL: store.serverURL),
-                    onDismiss: { store.send(.previewDismissed) },
-                    onShareLink: bound(actions.onShare),
-                    onRename: bound(actions.onRename),
-                    onDownload: bound(actions.onDownload),
-                    onDelete: bound(actions.onDelete)
-                )
+                unsupportedPreview(actions)
             case .media:
                 MediaPreview(
                     item: item,
                     serverURL: store.serverURL,
                     onDismiss: { store.send(.previewDismissed) },
-                    onShare: bound(actions.onShare),
-                    onRename: bound(actions.onRename),
-                    onDownload: bound(actions.onDownload),
-                    onDelete: bound(actions.onDelete)
+                    actions: previewItemActions(actions)
                 )
             case .archive:
                 EmptyView()
@@ -158,6 +157,7 @@ struct BrowsePreviewRouter: View {
                     initialItem: item,
                     serverURL: store.serverURL,
                     actions: actions,
+                    store: store,
                     onDismiss: { store.send(.previewDismissed) },
                     onCurrentItemChange: onGalleryItemChange
                 )
@@ -175,6 +175,18 @@ struct BrowsePreviewRouter: View {
             case .text:
                 textEditor
             }
+        }
+
+        private func unsupportedPreview(_ actions: FileGalleryActions) -> some View {
+            UnsupportedFilePreviewView(
+                item: item,
+                systemShare: .remote(item, serverURL: store.serverURL),
+                onDismiss: { store.send(.previewDismissed) },
+                onShareLink: bound(actions.onShare),
+                onRename: bound(actions.onRename),
+                onDownload: bound(actions.onDownload),
+                onDelete: bound(actions.onDelete)
+            )
         }
     #endif
 
@@ -195,13 +207,13 @@ struct BrowsePreviewRouter: View {
             fileName: item.name,
             kind: item.kind,
             content: store.textContent,
-            errorMessage: store.textEditorErrorMessage,
-            isLoading: store.isLoadingTextContent,
-            isSaving: store.isSavingTextContent,
+            load: store.textLoad,
             onSave: { store.send(.textSaveTapped($0)) },
             onRetry: { store.send(.textContentRetryTapped) },
             // Opened from the gallery's Edit, closing goes back to the gallery on this file.
             onDismiss: { store.send(store.isPreviewEditing ? .previewEditorClosed : .previewDismissed) },
+            state: store.textPreview,
+            send: { store.send(.textPreview($0)) },
             shouldStartEditing: store.newlyCreatedFileID == item.id || store.isPreviewEditing,
             canEdit: store.state.actions(for: item).canEditText
         )
@@ -211,10 +223,8 @@ struct BrowsePreviewRouter: View {
                 title: L10n.TextPreview.conflictTitle(item.name),
                 message: L10n.TextPreview.conflictMessage,
                 confirmTitle: L10n.TextPreview.conflictOverwrite,
-                dismissTitle: L10n.Common.cancel,
                 neutralTitle: L10n.TextPreview.conflictReload,
                 role: .destructive,
-                closeAccessibilityLabel: L10n.Common.close,
                 onConfirm: { store.send(.textSaveOverwriteTapped) },
                 onNeutral: { store.send(.textSaveReloadTapped) },
                 onDismiss: { store.send(.textSaveConflictDismissed) }
@@ -224,9 +234,9 @@ struct BrowsePreviewRouter: View {
 }
 
 #Preview("Text save conflict alert") {
-    let item = FileItem(name: "notes.txt", path: "Docs", dateModified: .distantPast, size: 12, kind: "txt")
+    let item = FileItem(name: SampleName.notesText, path: "Docs", dateModified: .distantPast, size: 12, kind: "txt")
     var state = BrowseFeature.State(
-        serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"), directoryPath: "Docs",
+        serverURL: SampleServer.url, directoryPath: "Docs",
         title: "Docs"
     )
     state.previewItem = item

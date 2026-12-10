@@ -60,10 +60,10 @@
         @State private var width = CGFloat.infinity
 
         var body: some View {
-            let columns = MacBrowseTableColumns(width: width)
+            let columns = BrowseTableColumns(width: width)
             Table(of: FileItem.self, selection: $selection, sortOrder: sortOrder) {
                 TableColumn(L10n.Sort.name, value: \.name) { item in
-                    MacBrowseNameCell(
+                    BrowseNameCell(
                         item: item,
                         title: isPersonalSpace(item) ? L10n.Browse.myFiles : item.name,
                         glyph: isPersonalSpace(item) ? IconKit.person : IconKit.folderFill,
@@ -76,34 +76,22 @@
                         onRenameCommit: onRenameCommit,
                         onRenameCancel: onRenameCancel
                     )
-                    .macBoardTableCell()
+                    .boardTableCell()
                     .opacity(opacity(for: item))
-                    .macRowTag(item.id)
+                    .rowTag(item.id)
                 }
-                .width(min: MacBrowseTableMetrics.nameColumnCompactWidth)
+                .width(min: BrowseTableMetrics.nameColumnCompactWidth)
                 if columns.showsDate {
-                    TableColumn(L10n.Sort.dateModified, value: \.dateModified) { item in
-                        secondaryText(isPersonalSpace(item) || !item.hasKnownDate
-                            ? L10n.Browse.noValue
-                            : dateFormat.tableString(from: item.dateModified, now: .now))
-                            .opacity(opacity(for: item))
-                    }
-                    .width(MacBrowseTableMetrics.dateColumnWidth)
+                    TableColumn(L10n.Sort.dateModified, value: \.dateModified) { detail(.date, $0) }
+                        .width(BrowseTableMetrics.dateColumnWidth)
                 }
                 if columns.showsSize {
-                    TableColumn(L10n.Sort.size, value: \.size) { item in
-                        secondaryText(FileSizeFormat.string(for: item, folderSize: folderSizes[item.id]))
-                            .monospacedDigit()
-                            .opacity(opacity(for: item))
-                    }
-                    .width(MacBrowseTableMetrics.sizeColumnWidth)
+                    TableColumn(L10n.Sort.size, value: \.size) { detail(.size, $0) }
+                        .width(BrowseTableMetrics.sizeColumnWidth)
                 }
                 if columns.showsKind {
-                    TableColumn(L10n.Sort.kind, value: \.kind) { item in
-                        secondaryText(item.isDirectory ? L10n.FileInfo.navigationTitleFolder : item.kind.uppercased())
-                            .opacity(opacity(for: item))
-                    }
-                    .width(MacBrowseTableMetrics.kindColumnWidth)
+                    TableColumn(L10n.Sort.kind, value: \.kind) { detail(.kind, $0) }
+                        .width(BrowseTableMetrics.kindColumnWidth)
                 }
             } rows: {
                 if let personalSpace {
@@ -182,9 +170,9 @@
                     onScrolled: onScrollTargetShown
                 )
             }
-            .macBoardTable(showsHeaders: !items.isEmpty || personalSpace != nil)
+            .boardTable(showsHeaders: !items.isEmpty || personalSpace != nil)
             .backgroundGradient()
-            .macBrowseTableWidth($width)
+            .measuredTableWidth($width)
             // The table's scroll view otherwise draws its header material up under the pinned title.
             .clipped()
             .focused($isFocused)
@@ -204,7 +192,7 @@
             }
             // Finder's ⌘↓ opens the selection. A key equivalent, since the table takes arrow
             // keys before `onKeyPress` sees them; live only while the table has focus.
-            .macOpenShortcut(isEnabled: isFocused) {
+            .openShortcut(isEnabled: isFocused) {
                 if selection.count == 1 {
                     keyboardActions.open()
                 }
@@ -226,7 +214,7 @@
         }
 
         private func opacity(for item: FileItem) -> Double {
-            cutItemIDs.contains(item.id) ? MacBrowseTableMetrics.cutRowOpacity : 1
+            cutItemIDs.contains(item.id) ? BrowseTableMetrics.cutRowOpacity : 1
         }
 
         private var dateFormat: DateDisplayFormat {
@@ -241,10 +229,15 @@
             id.flatMap { items[id: $0] }
         }
 
-        private func secondaryText(_ text: String) -> some View {
-            Text(text)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
+        private func detail(_ column: BrowseColumn, _ item: FileItem) -> some View {
+            BrowseDetailCell(
+                column: column,
+                item: item,
+                isPersonalSpace: isPersonalSpace(item),
+                folderSize: folderSizes[item.id],
+                dateFormat: dateFormat
+            )
+            .opacity(opacity(for: item))
         }
 
         /// The store owns the sort; the table only renders it and reports header clicks.
@@ -264,16 +257,22 @@
     #Preview("Table") {
         @Previewable @State var selection: Set<FileItem.ID> = []
         let items: IdentifiedArrayOf<FileItem> = [
-            FileItem(name: "Projects", path: "", dateModified: Date(), size: 0, kind: "directory"),
             FileItem(
-                name: "report.pdf",
+                name: SampleName.projects,
+                path: "",
+                dateModified: Date(),
+                size: 0,
+                kind: FileItem.directoryKind
+            ),
+            FileItem(
+                name: SampleName.reportPDF,
                 path: "",
                 dateModified: Date().addingTimeInterval(-86_400),
                 size: 182_000,
                 kind: "pdf"
             ),
             FileItem(
-                name: "beach.jpg",
+                name: SampleName.beachJPG,
                 path: "",
                 dateModified: Date().addingTimeInterval(-86_400 * 9),
                 size: 2_400_000,
@@ -291,7 +290,7 @@
             favoriteItemIDs: [items[0].id, items[1].id],
             onOpen: { _ in },
             keyboardActions: .preview,
-            serverURL: URL(string: "https://cloud.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.cloudURL,
             scope: "preview",
             canDropOnFolders: true,
             onDropOnFolder: { _, _ in },

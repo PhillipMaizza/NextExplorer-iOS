@@ -29,13 +29,13 @@ public struct SharePermissions: Equatable, Sendable, Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        canDownload = try container.decodeIfPresent(Bool.self, forKey: .canDownload) ?? true
-        canDelete = try container.decodeIfPresent(Bool.self, forKey: .canDelete) ?? true
-        canCreateFolders = try container.decodeIfPresent(Bool.self, forKey: .canCreateFolders) ?? true
-        canCreateFiles = try container.decodeIfPresent(Bool.self, forKey: .canCreateFiles) ?? true
-        canUpload = try container.decodeIfPresent(Bool.self, forKey: .canUpload) ?? true
-        showsVersions = try container.decodeIfPresent(Bool.self, forKey: .showsVersions) ?? false
-        canDownloadVersions = try container.decodeIfPresent(Bool.self, forKey: .canDownloadVersions) ?? false
+        canDownload = try container.value(.canDownload, true)
+        canDelete = try container.value(.canDelete, true)
+        canCreateFolders = try container.value(.canCreateFolders, true)
+        canCreateFiles = try container.value(.canCreateFiles, true)
+        canUpload = try container.value(.canUpload, true)
+        showsVersions = try container.value(.showsVersions, false)
+        canDownloadVersions = try container.value(.canDownloadVersions, false)
     }
 
     public func encode(to encoder: Encoder) throws {

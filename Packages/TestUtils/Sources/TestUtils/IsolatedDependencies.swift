@@ -1,4 +1,6 @@
 import Dependencies
+import Foundation
+import Sharing
 import Testing
 
 /// Gives every test case its own dependency values, and with them its own `@Shared(.inMemory)` storage.
@@ -22,8 +24,12 @@ public struct IsolatedDependenciesTrait: SuiteTrait, TestTrait, TestScoping {
             try await function()
             return
         }
+        let suiteName = "IsolatedDependencies.\(TestID.name())"
+        let defaults = UserDefaults(suiteName: suiteName) ?? .standard
+        defer { defaults.removePersistentDomain(forName: suiteName) }
         try await withDependencies {
             $0 = DependencyValues()
+            $0.defaultAppStorage = defaults
         } operation: {
             try await function()
         }

@@ -6,14 +6,13 @@ import Localization
 import SwiftUI
 
 extension BrowseFeature.State {
-    /// A folder on an example server holding `items`, for previews.
     static func preview(
-        directoryPath: String = "Documents",
+        directoryPath: String = SampleName.documents,
         items: [FileItem] = [],
         mutate: (inout Self) -> Void = { _ in }
     ) -> Self {
         var state = Self(
-            serverURL: URL(string: "https://nextexplorer.example.com") ?? URL(fileURLWithPath: "/"),
+            serverURL: SampleServer.url,
             directoryPath: directoryPath,
             title: L10n.Browse.navigationTitle
         )
@@ -26,7 +25,7 @@ extension BrowseFeature.State {
 
 @MainActor
 private func browsePreview(
-    directoryPath: String = "Documents",
+    directoryPath: String = SampleName.documents,
     configureClient: (inout FilesClient) -> Void = { _ in },
     mutateState: (inout BrowseFeature.State) -> Void = { _ in }
 ) -> some View {
@@ -46,12 +45,30 @@ private func browsePreview(
 }
 
 let browsePreviewItems: [FileItem] = [
-    FileItem(name: "Projects", path: "Documents", dateModified: Date(), size: 0, kind: "directory"),
-    FileItem(name: "budget.xlsx", path: "Documents", dateModified: Date(), size: 44_000, kind: "xlsx"),
-    FileItem(name: "notes.txt", path: "Documents", dateModified: Date(), size: 1_200, kind: "txt"),
+    FileItem(
+        name: SampleName.projects,
+        path: SampleName.documents,
+        dateModified: Date(),
+        size: 0,
+        kind: FileItem.directoryKind
+    ),
+    FileItem(
+        name: SampleName.budgetXLSX,
+        path: SampleName.documents,
+        dateModified: Date(),
+        size: 44_000,
+        kind: "xlsx"
+    ),
+    FileItem(
+        name: SampleName.notesText,
+        path: SampleName.documents,
+        dateModified: Date(),
+        size: 1_200,
+        kind: "txt"
+    ),
     FileItem(
         name: "cover.jpg",
-        path: "Documents",
+        path: SampleName.documents,
         dateModified: Date(),
         size: 2_400_000,
         kind: "jpg",

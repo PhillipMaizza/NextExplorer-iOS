@@ -135,7 +135,7 @@ extension FilesClientLiveTests {
             try stub(statusCode: 404, body: FilesClientFixture.apiTokenErrorNotFound.string())
 
             await #expect(throws: FilesClientError.self) {
-                try await makeClient().renameAPIToken(serverURL, "gone", "x")
+                try await makeClient().renameAPIToken(serverURL, TestValue.gone, "x")
             }
         }
 
@@ -156,7 +156,7 @@ extension FilesClientLiveTests {
             try stub(statusCode: 404, body: FilesClientFixture.apiTokenErrorNotFound.string())
 
             await #expect(throws: FilesClientError.self) {
-                try await makeClient().revokeAPIToken(serverURL, "gone")
+                try await makeClient().revokeAPIToken(serverURL, TestValue.gone)
             }
         }
 

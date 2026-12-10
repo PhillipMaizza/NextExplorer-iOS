@@ -76,7 +76,7 @@ struct HTMLRenderedAssetTests {
         let page = await HTMLRenderedView.writePage(Constants.page, into: pageFolder) { _ in asset }
 
         let pageURL = try #require(page)
-        #expect(pageURL.lastPathComponent == "index.html")
+        #expect(pageURL.lastPathComponent == TestFile.indexHTML)
         #expect(try String(contentsOf: pageURL, encoding: .utf8) == Constants.page)
         let styles = pageFolder.appendingPathComponent("css/style.css")
         let script = pageFolder.appendingPathComponent("js/app.js")

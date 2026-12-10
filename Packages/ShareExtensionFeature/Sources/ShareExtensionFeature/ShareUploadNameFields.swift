@@ -49,8 +49,7 @@ private struct ShareUploadNameField: View {
                 }
             }
             if let problem = name.problem {
-                Text(problem.message)
-                    .type(.body3(.semibold), style: .error)
+                DSNote(problem.message, kind: .error)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
