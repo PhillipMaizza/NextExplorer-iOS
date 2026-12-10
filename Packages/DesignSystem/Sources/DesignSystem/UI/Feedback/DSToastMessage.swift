@@ -76,27 +76,16 @@ public struct DSToastMessage: Equatable, Identifiable {
 
     /// A brief, auto dismissing warning style toast.
     public init(icon: Image, text: String) {
-        // A fresh id per instance, not derived from `text`: `.task(id:)` below only restarts
-        // the auto dismiss timer when `id` changes, so two identical text toasts triggered
-        // back to back (e.g. tapping two different unsupported files in a row) need distinct
-        // ids or the second tap's toast silently inherits whatever time was left on the
-        // first one's timer instead of a fresh window.
-        id = UUID().uuidString
-        self.icon = icon
-        self.text = text
-        detail = nil
-        tint = .negativeText
-        kind = .warning
-        actionTitle = nil
-        action = nil
-        transfer = nil
+        self.init(.warning, icon: icon, text: text, tint: .negativeText)
     }
 
     /// A persistent progress toast: no auto dismiss timer at all, since there's no fixed
     /// duration for e.g. an archive extract/compress to know in advance. Stays until the
     /// caller's own state (driving the binding) clears it.
     public static func progress(_ text: String) -> DSToastMessage {
-        DSToastMessage(progressText: text)
+        // Keyed by its text, not a fresh id: callers rebuild it from state on every render, and a new
+        // id each time would restart the presenter swap forever. With no timer, reuse is harmless.
+        DSToastMessage(.progress, id: progressIDPrefix + text, icon: nil, text: text, tint: .tertiaryDS)
     }
 
     /// A brief, auto dismissing success confirmation (e.g. "Saved to Documents"). `actionTitle`/
@@ -108,8 +97,11 @@ public struct DSToastMessage: Equatable, Identifiable {
         action: (() -> Void)? = nil
     ) -> DSToastMessage {
         DSToastMessage(
-            successText: text,
+            .success,
+            icon: IconKit.checkmarkCircleFill,
+            text: text,
             detail: detail,
+            tint: .positiveText,
             actionTitle: actionTitle,
             action: action
         )
@@ -123,7 +115,10 @@ public struct DSToastMessage: Equatable, Identifiable {
         action: (() -> Void)? = nil
     ) -> DSToastMessage {
         DSToastMessage(
-            failureText: text,
+            .failure,
+            icon: IconKit.errorFill,
+            text: text,
+            tint: .negativeText,
             actionTitle: actionTitle,
             action: action
         )
@@ -137,70 +132,42 @@ public struct DSToastMessage: Equatable, Identifiable {
         action: (title: String, run: () -> Void)? = nil
     ) -> DSToastMessage {
         DSToastMessage(
-            transferText: text,
+            .transfer,
             id: id,
             icon: icon,
+            text: text,
+            tint: .accentText,
             actionTitle: action?.title,
             action: action?.run,
             transfer: transfer
         )
     }
 
-    /// Keyed by its text, not a fresh id: callers rebuild it from state on every render, and a new
-    /// id each time would restart the presenter swap forever. With no timer, reuse is harmless.
-    private init(progressText: String) {
-        id = Self.progressIDPrefix + progressText
-        icon = nil
-        text = progressText
-        detail = nil
-        tint = .tertiaryDS
-        kind = .progress
-        actionTitle = nil
-        action = nil
-        transfer = nil
-    }
-
     private init(
-        transferText: String,
-        id: String,
-        icon: Image,
-        actionTitle: String?,
-        action: (() -> Void)?,
-        transfer: Transfer
+        _ kind: Kind,
+        // A fresh id per instance, not derived from `text`: `.task(id:)` below only restarts
+        // the auto dismiss timer when `id` changes, so two identical text toasts triggered
+        // back to back (e.g. tapping two different unsupported files in a row) need distinct
+        // ids or the second tap's toast silently inherits whatever time was left on the
+        // first one's timer instead of a fresh window.
+        id: String = UUID().uuidString,
+        icon: Image?,
+        text: String,
+        detail: String? = nil,
+        tint: Color,
+        actionTitle: String? = nil,
+        action: (() -> Void)? = nil,
+        transfer: Transfer? = nil
     ) {
+        self.kind = kind
         self.id = id
         self.icon = icon
-        text = transferText
-        detail = nil
-        tint = .accentText
-        kind = .transfer
+        self.text = text
+        self.detail = detail
+        self.tint = tint
         self.actionTitle = actionTitle
         self.action = action
         self.transfer = transfer
-    }
-
-    private init(successText: String, detail: String?, actionTitle: String?, action: (() -> Void)?) {
-        id = UUID().uuidString
-        icon = IconKit.checkmarkCircleFill
-        text = successText
-        self.detail = detail
-        tint = .positiveText
-        kind = .success
-        self.actionTitle = actionTitle
-        self.action = action
-        transfer = nil
-    }
-
-    private init(failureText: String, actionTitle: String?, action: (() -> Void)?) {
-        id = UUID().uuidString
-        icon = IconKit.errorFill
-        text = failureText
-        detail = nil
-        tint = .negativeText
-        kind = .failure
-        self.actionTitle = actionTitle
-        self.action = action
-        transfer = nil
     }
 
     private static let progressIDPrefix = "progress:"

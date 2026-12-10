@@ -37,7 +37,7 @@ struct SecurityKeychainStore: KeychainStore {
         }
 
         query[kSecValueData] = data
-        query[kSecAttrAccessible] = configuration.accessible.cfString
+        query[kSecAttrAccessible] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
         let status = SecItemAdd(query as CFDictionary, nil)
         guard status == errSecSuccess else {
             throw KeychainError.unexpectedStatus(status)

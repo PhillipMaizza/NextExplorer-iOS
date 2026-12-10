@@ -11,7 +11,7 @@ struct RegularPaneSaveButton: View {
     var body: some View {
         HStack(spacing: .space8) {
             if isSaving {
-                RegularSpinner()
+                DSSpinner(size: .small)
             }
             Button(title, action: action)
                 .buttonStyle(.regularDS(.primary))

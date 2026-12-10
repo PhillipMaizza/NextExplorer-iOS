@@ -74,7 +74,7 @@ struct FileInspector<More: View>: View {
                 } else if let metadata {
                     loadedSections(metadata, proxy)
                 } else {
-                    RegularSpinner().frame(maxWidth: .infinity)
+                    DSSpinner(size: .small).frame(maxWidth: .infinity)
                 }
             }
             .padding(InspectorMetrics.padding)

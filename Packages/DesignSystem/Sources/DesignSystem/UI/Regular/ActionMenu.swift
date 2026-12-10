@@ -255,7 +255,7 @@ private struct MenuRowChrome: ViewModifier {
                     .fill(isHighlighted && isEnabled ? Color.regularMenuHover : Color.clear)
             )
             .contentShape(Rectangle())
-            .opacity(isEnabled ? 1 : DSOpacity.disabled)
+            .opacity(isEnabled ? 1 : .opacityDim)
     }
 }
 

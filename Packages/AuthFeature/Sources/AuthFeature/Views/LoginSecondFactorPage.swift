@@ -230,7 +230,6 @@ struct LoginSecondFactorPage: View {
             isCollapsed: isCollapsed,
             style: phase.buttonStyle,
             size: .medium,
-            isHitEnabled: !isCollapsed,
             action: { store.send(.codeSubmitButtonTapped) }
         ) {
             LoginPhaseGlyph(glyph: phase.glyph, idleTitle: L10n.Login.codeSubmit, successColor: .onAccent)

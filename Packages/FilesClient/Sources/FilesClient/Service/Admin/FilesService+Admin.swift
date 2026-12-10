@@ -9,9 +9,7 @@ extension FilesService {
     /// "Current password is incorrect.") or a password below the minimum length (400).
     func changeOwnPassword(serverURL: URL, currentPassword: String, newPassword: String) async throws {
         let url = serverURL.appendingPathComponent(APIPath.changeOwnPassword)
-        var request = Self.makeRequest(url: url, method: .post)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(ChangeOwnPasswordBody(
+        let request = try Self.jsonRequest(url: url, method: .post, body: ChangeOwnPasswordBody(
             currentPassword: currentPassword, newPassword: newPassword
         ))
         _ = try await sendAccountRequest(request)
@@ -77,9 +75,7 @@ extension FilesService {
     /// `POST /api/users` (admin) → 201 `{ user }`.
     func createUser(serverURL: URL, request: CreateUserRequest) async throws -> User {
         let url = serverURL.appendingPathComponent(APIPath.users)
-        var httpRequest = Self.makeRequest(url: url, method: .post)
-        httpRequest.setJSONContentType()
-        httpRequest.httpBody = try Self.encode(CreateUserBody(
+        let httpRequest = try Self.jsonRequest(url: url, method: .post, body: CreateUserBody(
             email: request.email,
             username: request.username,
             password: request.password,
@@ -93,9 +89,7 @@ extension FilesService {
     /// are sent, matching the server's "update just what's present" behaviour.
     func updateUser(serverURL: URL, userID: String, request: UpdateUserRequest) async throws -> User {
         let url = serverURL.appendingPathComponent(APIPath.users).appendingPathComponent(userID)
-        var httpRequest = Self.makeRequest(url: url, method: .patch)
-        httpRequest.setJSONContentType()
-        httpRequest.httpBody = try Self.encode(UpdateUserBody(
+        let httpRequest = try Self.jsonRequest(url: url, method: .patch, body: UpdateUserBody(
             email: request.email,
             username: request.username,
             displayName: request.displayName,
@@ -107,9 +101,7 @@ extension FilesService {
     func setUserPassword(serverURL: URL, userID: String, newPassword: String) async throws {
         let url = serverURL.appendingPathComponent(APIPath.users).appendingPathComponent(userID)
             .appendingPathComponent(APIPath.Component.password)
-        var httpRequest = Self.makeRequest(url: url, method: .post)
-        httpRequest.setJSONContentType()
-        httpRequest.httpBody = try Self.encode(NewPasswordBody(newPassword: newPassword))
+        let httpRequest = try Self.jsonRequest(url: url, method: .post, body: NewPasswordBody(newPassword: newPassword))
         let (data, response) = try await performSend(httpRequest)
         try Self.validateReportingMessage(data, response)
     }
@@ -142,9 +134,7 @@ extension FilesService {
 
     func addUserVolume(serverURL: URL, userID: String, request: AddUserVolumeRequest) async throws -> UserVolume {
         let url = Self.userVolumesURL(serverURL: serverURL, userID: userID)
-        var httpRequest = Self.makeRequest(url: url, method: .post)
-        httpRequest.setJSONContentType()
-        httpRequest.httpBody = try Self.encode(AddUserVolumeBody(
+        let httpRequest = try Self.jsonRequest(url: url, method: .post, body: AddUserVolumeBody(
             label: request.label,
             path: request.path,
             accessMode: request.accessMode.rawValue
@@ -158,9 +148,11 @@ extension FilesService {
         serverURL: URL, userID: String, volumeID: String, label: String?, accessMode: ShareAccessMode
     ) async throws -> UserVolume {
         let url = Self.userVolumesURL(serverURL: serverURL, userID: userID).appendingPathComponent(volumeID)
-        var httpRequest = Self.makeRequest(url: url, method: .patch)
-        httpRequest.setJSONContentType()
-        httpRequest.httpBody = try Self.encode(UpdateUserVolumeBody(label: label, accessMode: accessMode.rawValue))
+        let httpRequest = try Self.jsonRequest(
+            url: url,
+            method: .patch,
+            body: UpdateUserVolumeBody(label: label, accessMode: accessMode.rawValue)
+        )
         return try await sendReportingMessage(httpRequest, decoding: UserVolumeEnvelope.self).volume
     }
 

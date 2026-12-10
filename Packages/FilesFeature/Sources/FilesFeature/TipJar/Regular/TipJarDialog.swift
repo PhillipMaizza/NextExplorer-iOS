@@ -56,7 +56,7 @@ struct TipJarDialog: View {
     private var tiers: some View {
         switch store.productsPhase {
         case .idle, .loading:
-            RegularSpinner()
+            DSSpinner(size: .small)
                 .frame(maxWidth: .infinity)
                 .regularMinHeight(points: ControlHeight.formRow.points(ofRows: TipProductID.all.count))
         case let .failed(message, _):
@@ -90,7 +90,7 @@ struct TipJarDialog: View {
             .padding(.vertical, .space8)
         } control: {
             if store.purchasingID == product.id {
-                RegularSpinner()
+                DSSpinner(size: .small)
             } else {
                 Button(product.displayPrice) { store.send(.tipTapped(product.id)) }
                     .buttonStyle(.regularDS(.primary, size: .small))

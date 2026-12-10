@@ -147,21 +147,17 @@ struct UploadNotifier: Sendable {
             options: []
         )
         return [
+            (UploadNotificationIdentifier.failedCategory, [retry]),
+            (UploadNotificationIdentifier.doneCategory, []),
+        ].map { identifier, actions in
             UNNotificationCategory(
-                identifier: UploadNotificationIdentifier.failedCategory,
-                actions: [retry],
+                identifier: identifier,
+                actions: actions,
                 intentIdentifiers: [],
                 hiddenPreviewsBodyPlaceholder: L10n.ShareUpload.notificationHiddenPreview,
                 options: []
-            ),
-            UNNotificationCategory(
-                identifier: UploadNotificationIdentifier.doneCategory,
-                actions: [],
-                intentIdentifiers: [],
-                hiddenPreviewsBodyPlaceholder: L10n.ShareUpload.notificationHiddenPreview,
-                options: []
-            ),
-        ]
+            )
+        }
     }
 
     static func registerCategories(using center: NotificationCenterClient = .live) {
@@ -192,21 +188,12 @@ struct UploadNotifier: Sendable {
         ))
     }
 
-    enum PermissionRequest: Equatable {
-        case full
-        case none
-    }
-
-    /// Only a permission never asked for is asked for: an answer, or a quiet grant, stays as it is.
-    static func permissionRequest(for status: UNAuthorizationStatus) -> PermissionRequest {
-        status == .notDetermined ? .full : .none
-    }
-
     /// Asks for full permission once, so results show as banners. Where the system cannot show
     /// the prompt (an extension may be refused), the quiet provisional permission is the fallback:
     /// results then land in Notification Center without asking the user anything.
     static func requestPermission(using authorization: NotificationAuthorization = .live) async {
-        guard await permissionRequest(for: authorization.status()) == .full else { return }
+        // Only a permission never asked for is asked for: an answer, or a quiet grant, stays as it is.
+        guard await authorization.status() == .notDetermined else { return }
         do {
             _ = try await authorization.request([.alert, .sound])
         } catch {

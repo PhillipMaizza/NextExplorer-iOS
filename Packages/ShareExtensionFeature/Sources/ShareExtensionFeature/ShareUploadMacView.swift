@@ -251,7 +251,7 @@
         var macNotice: ShareUploadMacNotice.Notice? {
             switch phase {
             case .started: .done(startedMessage)
-            case .ready where notice == .defaultFolderUnavailable: .problem(L10n.ShareUpload.defaultFolderUnavailable)
+            case .ready where entry == .defaultFolderUnavailable: .problem(L10n.ShareUpload.defaultFolderUnavailable)
             case .signedOut, .locked, .sessionUnreadable, .nothingToUpload, .failed, .certificateRequired,
                  .certificateRejected: phase.problemMessage.map(ShareUploadMacNotice.Notice.problem)
             case .loading, .checking, .ready, .preparing, .handingOff, .partiallyPrepared: nil
@@ -273,7 +273,7 @@
     #Preview("Default folder gone") { ShareUploadMacView(store: .preview(
         .ready,
         destination: "",
-        notice: .defaultFolderUnavailable
+        entry: .defaultFolderUnavailable
     )) }
     #Preview("Checking") { ShareUploadMacView(store: .preview(.checking)) }
     #Preview("Preparing") { ShareUploadMacView(store: .preview(.preparing)) }

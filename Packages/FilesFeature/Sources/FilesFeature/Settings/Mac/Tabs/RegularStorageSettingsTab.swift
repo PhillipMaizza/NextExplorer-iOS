@@ -93,7 +93,7 @@ struct RegularStorageSettingsTab: View {
                     .monospacedDigit()
                 DSUsageBar(fraction: usage.fraction, height: Metrics.usageBarHeight)
             } else if row.usage == nil {
-                RegularSpinner()
+                DSSpinner(size: .small)
             }
         }
     }

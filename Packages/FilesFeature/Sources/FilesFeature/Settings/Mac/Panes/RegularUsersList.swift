@@ -98,7 +98,7 @@ struct RegularUsersList: View {
 
     @ViewBuilder private var content: some View {
         if store.phase == .loading, store.users.isEmpty {
-            RegularSpinner()
+            DSSpinner(size: .small)
                 .frame(maxWidth: .infinity)
                 .regularMinHeight(.large)
         } else if let error = store.phase.errorMessage, store.users.isEmpty {

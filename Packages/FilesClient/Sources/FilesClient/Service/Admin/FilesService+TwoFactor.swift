@@ -18,7 +18,7 @@ extension FilesService {
         var request = Self.makeRequest(url: url, method: .post)
         request.setJSONContentType()
         request.httpBody = Data("{}".utf8)
-        return try await decodeAccountResponse(sendAccountRequest(request), as: TwoFactorSetup.self)
+        return try await Self.decode(TwoFactorSetup.self, from: sendAccountRequest(request))
     }
 
     /// `POST /api/auth/totp/confirm`: turns it on once the code proves the phone holds the secret.
@@ -26,7 +26,7 @@ extension FilesService {
     func confirmTwoFactorSetup(serverURL: URL, code: String) async throws -> [String] {
         let url = serverURL.appendingPathComponent(APIPath.twoFactorConfirm)
         let request = try Self.jsonRequest(url: url, method: .post, body: TwoFactorCodeBody(code: code))
-        return try await decodeAccountResponse(sendAccountRequest(request), as: RecoveryCodesEnvelope.self)
+        return try await Self.decode(RecoveryCodesEnvelope.self, from: sendAccountRequest(request))
             .recoveryCodes
     }
 
@@ -34,7 +34,7 @@ extension FilesService {
     func replaceRecoveryCodes(serverURL: URL, password: String) async throws -> [String] {
         let url = serverURL.appendingPathComponent(APIPath.twoFactorRecoveryCodes)
         let request = try Self.jsonRequest(url: url, method: .post, body: PasswordBody(password: password))
-        return try await decodeAccountResponse(sendAccountRequest(request), as: RecoveryCodesEnvelope.self)
+        return try await Self.decode(RecoveryCodesEnvelope.self, from: sendAccountRequest(request))
             .recoveryCodes
     }
 
@@ -43,13 +43,5 @@ extension FilesService {
         let url = serverURL.appendingPathComponent(APIPath.twoFactor)
         let request = try Self.jsonRequest(url: url, method: .delete, body: PasswordBody(password: password))
         _ = try await sendAccountRequest(request)
-    }
-
-    func decodeAccountResponse<Response: Decodable>(_ data: Data, as _: Response.Type) throws -> Response {
-        do {
-            return try JSONDecoder().decode(Response.self, from: data)
-        } catch {
-            throw FilesClientError.decoding(error.localizedDescription)
-        }
     }
 }

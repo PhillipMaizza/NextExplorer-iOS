@@ -134,7 +134,7 @@ struct RegularTrashSettingsPane: View {
                     }
                 } else if store.zones.isEmpty, store.zonesPhase == .loading {
                     FormRow {
-                        RegularSpinner()
+                        DSSpinner(size: .small)
                     } control: {
                         EmptyView()
                     }
@@ -155,7 +155,7 @@ struct RegularTrashSettingsPane: View {
                         .buttonStyle(.regularDS(.secondary, size: .small))
                         .disabled(store.isVerifying)
                     if store.isVerifying {
-                        RegularSpinner()
+                        DSSpinner(size: .small)
                     } else if store.verification != nil {
                         verificationSummary
                     }
@@ -218,7 +218,7 @@ struct RegularTrashSettingsTools: View {
     var body: some View {
         HStack(spacing: .space8) {
             if store.isMaintaining {
-                RegularSpinner()
+                DSSpinner(size: .small)
             }
             Button(L10n.TrashSettings.runMaintenance) { store.send(.maintenanceTapped) }
                 .buttonStyle(.regularDS(.secondary))

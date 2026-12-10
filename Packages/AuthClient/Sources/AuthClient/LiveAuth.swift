@@ -33,11 +33,11 @@ struct LiveAuth: Sendable {
         }
     }
 
-    private func captureAndPersist(
+    private func signIn(
         _ signedIn: LocalAuthService.SignedIn,
         serverURL: URL,
-        authMode: AuthMode
-    ) async throws {
+        authMode: AuthMode = .local
+    ) async throws -> User {
         let username = signedIn.user.username
         let email = signedIn.user.email
         let displayName = signedIn.user.displayName
@@ -61,14 +61,6 @@ struct LiveAuth: Sendable {
                 throw error
             }
         }
-    }
-
-    private func signIn(_ signedIn: LocalAuthService.SignedIn, serverURL: URL) async throws -> User {
-        try await captureAndPersist(
-            signedIn,
-            serverURL: serverURL,
-            authMode: .local
-        )
         return signedIn.user
     }
 
@@ -114,12 +106,7 @@ struct LiveAuth: Sendable {
             code: code,
             codeVerifier: pkce.verifier
         )
-        try await captureAndPersist(
-            signedIn,
-            serverURL: serverURL,
-            authMode: .oidc
-        )
-        return signedIn.user
+        return try await signIn(signedIn, serverURL: serverURL, authMode: .oidc)
     }
 
     func restoreSession() async -> SessionCredentials? {

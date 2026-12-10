@@ -372,7 +372,6 @@ extension LoginCredentialsPage {
             // the collapsed button reads as the same object flooding the screen.
             style: phase.buttonStyle,
             size: .medium,
-            isHitEnabled: !isCollapsed,
             action: { submit(.continueButtonTapped) }
         ) {
             LoginPhaseGlyph(

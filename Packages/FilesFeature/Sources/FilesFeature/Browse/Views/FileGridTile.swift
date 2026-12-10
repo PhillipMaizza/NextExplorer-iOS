@@ -86,8 +86,8 @@ struct FileGridTile<Picture: View>: View {
                 }
             }
             .overlay(alignment: .bottomTrailing) {
-                if selection.isSelecting {
-                    DSSelectionIndicator(isSelected: selection.isSelected, size: Constants.selectionSize)
+                if selection != .off {
+                    DSSelectionIndicator(isSelected: selection.isHighlighted, size: Constants.selectionSize)
                         .background(Circle().fill(Color.backgroundPrimary))
                         .padding(Constants.overlayInset)
                 }

@@ -90,18 +90,17 @@ extension FilesService {
         var entries: [TrashActionResult.Entry] = []
         for batch in Self.trashBatches(.items(ids)) {
             guard case let .items(batchIDs) = batch else { continue }
-            var request = Self.makeRequest(
+            let request = try Self.jsonRequest(
                 url: serverURL.appendingPathComponent(APIPath.trashDelete),
                 method: .post,
-                isMutation: true
+                isMutation: true,
+                body: PurgeBody(
+                    ids: batchIDs,
+                    shouldForgetUnavailable: forgetUnavailable
+                        ? true
+                        : nil
+                )
             )
-            request.setJSONContentType()
-            request.httpBody = try Self.encode(PurgeBody(
-                ids: batchIDs,
-                shouldForgetUnavailable: forgetUnavailable
-                    ? true
-                    : nil
-            ))
             entries += try await sendReportingMessage(request, decoding: TrashActionResult.self).items
         }
         return TrashActionResult(items: entries)

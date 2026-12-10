@@ -50,7 +50,7 @@ struct RegularTwoFactorSheet: View {
     private var content: some View {
         switch store.phase {
         case .loading:
-            RegularSpinner().frame(maxWidth: .infinity)
+            DSSpinner(size: .small).frame(maxWidth: .infinity)
         case let .failed(message):
             DSNote(message, kind: .error)
         case .off:
@@ -216,7 +216,7 @@ struct RegularTwoFactorSheet: View {
         HStack(spacing: .space8) {
             Spacer()
             if store.isWorking {
-                RegularSpinner()
+                DSSpinner(size: .small)
             }
             Button(L10n.Common.cancel) { store.send(.passwordPromptCancelled) }
                 .buttonStyle(.regularDS(.secondary, size: FormSheetMetrics.buttonSize))

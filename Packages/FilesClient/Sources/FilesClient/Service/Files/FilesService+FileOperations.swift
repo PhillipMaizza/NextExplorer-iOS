@@ -97,12 +97,7 @@ extension FilesService {
         let request = try Self.jsonRequest(url: url, method: .post, body: EditorPathBody(path: path))
         let (data, response) = try await performSend(request)
         try Self.validateReportingMessage(data, response)
-        let envelope: EditorContentEnvelope
-        do {
-            envelope = try Self.makeDecoder().decode(EditorContentEnvelope.self, from: data)
-        } catch {
-            throw FilesClientError.decoding(error.localizedDescription)
-        }
+        let envelope = try Self.decode(EditorContentEnvelope.self, from: data)
         textEditorETags.set(response.value(forHTTPHeaderField: HTTPHeaderField.etag), for: key)
         return envelope.content
     }
@@ -198,13 +193,12 @@ extension FilesService {
 
     func reserveFolderUpload(serverURL: URL, destination: String, folderName: String) async throws -> String {
         let url = serverURL.appendingPathComponent(APIPath.uploadFolderSession)
-        var request = Self.makeRequest(url: url, method: .post, isMutation: true)
-        request.setJSONContentType()
-        do {
-            request.httpBody = try JSONEncoder().encode(FolderUploadBody(uploadTo: destination, sourceRoot: folderName))
-        } catch {
-            throw FilesClientError.decoding(error.localizedDescription)
-        }
+        let request = try Self.jsonRequest(
+            url: url,
+            method: .post,
+            isMutation: true,
+            body: FolderUploadBody(uploadTo: destination, sourceRoot: folderName)
+        )
         return try await send(request, decoding: FolderUploadEnvelope.self).targetRoot
     }
 
@@ -213,17 +207,11 @@ extension FilesService {
     /// auto naming it from the source (`defaultZipNameForItems`) when `name` is omitted.
     func compressItems(serverURL: URL, items: [FileItem]) async throws -> FileItem {
         let url = serverURL.appendingPathComponent(APIPath.zipCompress)
-        var request = Self.makeRequest(url: url, method: .post, isMutation: true)
-        request.setJSONContentType()
-        do {
-            let body = CompressItemBody(
-                items: items.map { CompressItemBody.Item(name: $0.name, path: $0.path) },
-                destination: items.first?.path ?? ""
-            )
-            request.httpBody = try JSONEncoder().encode(body)
-        } catch {
-            throw FilesClientError.decoding(error.localizedDescription)
-        }
+        let body = CompressItemBody(
+            items: items.map { CompressItemBody.Item(name: $0.name, path: $0.path) },
+            destination: items.first?.path ?? ""
+        )
+        let request = try Self.jsonRequest(url: url, method: .post, isMutation: true, body: body)
         let envelope = try await sendStreamedOperation(request, decoding: CompressItemEnvelope.self)
         return envelope.item
     }
@@ -234,21 +222,15 @@ extension FilesService {
     /// break. Used to warn before the fact; the delete still enforces regardless.
     func deleteImpact(serverURL: URL, items: [FileItem]) async throws -> DeleteImpact {
         let url = serverURL.appendingPathComponent(APIPath.filesDeleteImpact)
-        var request = Self.makeRequest(url: url, method: .post)
+        let body = DeleteItemsBody(items: items.map { DeleteItemsBody.Item(
+            path: $0.path,
+            name: $0.name,
+            kind: $0.kind
+        ) })
+        var request = try Self.jsonRequest(url: url, method: .post, body: body)
         #if os(macOS)
             request.timeoutInterval = Constants.deleteImpactMacTimeout
         #endif
-        request.setJSONContentType()
-        do {
-            let body = DeleteItemsBody(items: items.map { DeleteItemsBody.Item(
-                path: $0.path,
-                name: $0.name,
-                kind: $0.kind
-            ) })
-            request.httpBody = try JSONEncoder().encode(body)
-        } catch {
-            throw FilesClientError.decoding(error.localizedDescription)
-        }
         return try await send(request, decoding: DeleteImpact.self)
     }
 
@@ -265,21 +247,15 @@ extension FilesService {
         let scope = activeScope()
         let streamed = onProgress != nil
         let url = serverURL.appendingPathComponent(streamed ? APIPath.filesDeleteStream : APIPath.files)
-        var request = Self.makeRequest(url: url, method: streamed ? .post : .delete, isMutation: true)
-        request.setJSONContentType()
-        do {
-            let body = DeleteItemsBody(
-                items: items.map { DeleteItemsBody.Item(
-                    path: $0.path,
-                    name: $0.name,
-                    kind: $0.kind
-                ) },
-                isPermanent: permanent ? true : nil
-            )
-            request.httpBody = try JSONEncoder().encode(body)
-        } catch {
-            throw FilesClientError.decoding(error.localizedDescription)
-        }
+        let body = DeleteItemsBody(
+            items: items.map { DeleteItemsBody.Item(
+                path: $0.path,
+                name: $0.name,
+                kind: $0.kind
+            ) },
+            isPermanent: permanent ? true : nil
+        )
+        let request = try Self.jsonRequest(url: url, method: streamed ? .post : .delete, isMutation: true, body: body)
         let outcome: DeleteOutcome
         if let onProgress {
             do {
@@ -317,17 +293,11 @@ extension FilesService {
         let scope = activeScope()
         let endpoint = operation == .copy ? APIPath.filesCopy : APIPath.filesMove
         let url = serverURL.appendingPathComponent(endpoint)
-        var request = Self.makeRequest(url: url, method: .post, isMutation: true)
-        request.setJSONContentType()
-        do {
-            let body = TransferItemsBody(
-                items: items.map { TransferItemsBody.Item(path: $0.path, name: $0.name) },
-                destination: destination
-            )
-            request.httpBody = try JSONEncoder().encode(body)
-        } catch {
-            throw FilesClientError.decoding(error.localizedDescription)
-        }
+        let body = TransferItemsBody(
+            items: items.map { TransferItemsBody.Item(path: $0.path, name: $0.name) },
+            destination: destination
+        )
+        let request = try Self.jsonRequest(url: url, method: .post, isMutation: true, body: body)
         let result = try await sendStreamedOperation(request, decoding: TransferResult.self, onProgress: onProgress)
         if operation == .move {
             for item in items {

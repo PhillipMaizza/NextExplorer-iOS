@@ -5,18 +5,6 @@ struct MacKeychainStore: KeychainStore {
     let modern: any KeychainStore
     let legacy: any KeychainStore
 
-    init(modern: any KeychainStore, legacy: any KeychainStore) {
-        self.modern = modern
-        self.legacy = legacy
-    }
-
-    init(configuration: KeychainConfiguration) {
-        self.init(
-            modern: SecurityKeychainStore(configuration: configuration, shouldUseDataProtectionKeychain: true),
-            legacy: SecurityKeychainStore(configuration: configuration)
-        )
-    }
-
     func save(key: String, data: Data) throws {
         do {
             try modern.save(key: key, data: data)

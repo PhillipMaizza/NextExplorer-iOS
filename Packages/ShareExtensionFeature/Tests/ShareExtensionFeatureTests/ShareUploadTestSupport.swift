@@ -143,7 +143,7 @@ extension ShareUploadHarness {
         await store.receive(\.sessionLoaded) {
             $0.credentials = credentials
             $0.destination = folder
-            $0.shouldUploadWithoutAsking = true
+            $0.entry = .direct
             $0.phase = .checking
         }
         await store.receive(\.connectionChecked)

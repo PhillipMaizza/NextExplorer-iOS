@@ -143,7 +143,7 @@
             .disabled(model.isWorking)
             .overlay(alignment: .trailing) {
                 if model.isWorking {
-                    RegularSpinner().offset(x: Metrics.workingIndicatorOffset)
+                    DSSpinner(size: .small).offset(x: Metrics.workingIndicatorOffset)
                 }
             }
             .modifier(MacOpenWithPresentation(model: model))

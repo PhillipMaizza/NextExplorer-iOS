@@ -128,7 +128,7 @@ struct RegularVolumeAssignSheet: View {
             .frame(height: Metrics.browserHeight)
             .overlay {
                 if store.volumeSheet?.browsePhase == .loading, listing == nil {
-                    RegularSpinner()
+                    DSSpinner(size: .small)
                         .regularDialogReveal()
                 }
             }

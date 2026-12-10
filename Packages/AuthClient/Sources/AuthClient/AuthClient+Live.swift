@@ -50,27 +50,6 @@ public extension AuthClient {
     }
 }
 
-/// The launch keychain migrations as separate steps, with the gate that holds keychain reads
-/// back while they run, for a caller that runs them off the main thread.
-public enum KeychainMigration {
-    /// Reads wait from now until `finish()`.
-    public static func begin() {
-        KeychainMigrationGate.shared.begin()
-    }
-
-    public static func finish() {
-        KeychainMigrationGate.shared.finish()
-    }
-
-    public static func sharedGroup() {
-        KeychainClient.migrateToSharedGroupIfNeeded()
-    }
-
-    public static func legacyMac() {
-        KeychainClient.migrateLegacyMacItemsIfNeeded()
-    }
-}
-
 extension AuthClient: DependencyKey {
     public static var liveValue: AuthClient {
         @Dependency(\.networkClient) var networkClient

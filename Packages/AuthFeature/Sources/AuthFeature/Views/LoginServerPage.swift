@@ -300,7 +300,6 @@ struct LoginServerPage: View {
             isCollapsed: isCollapsed,
             style: store.connectionPhase.buttonStyle,
             size: .medium,
-            isHitEnabled: !isCollapsed,
             action: submitTestConnection
         ) {
             testConnectionButtonLabel

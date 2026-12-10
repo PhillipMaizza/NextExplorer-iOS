@@ -89,8 +89,8 @@ struct FolderGridTile<Icon: View>: View {
                 if isOpening {
                     DSSpinner()
                         .controlSize(.small)
-                } else if selection.isSelecting {
-                    DSSelectionIndicator(isSelected: selection.isSelected, size: Constants.selectionSize)
+                } else if selection != .off {
+                    DSSelectionIndicator(isSelected: selection.isHighlighted, size: Constants.selectionSize)
                 }
             }
             .padding(Constants.cornerInset)

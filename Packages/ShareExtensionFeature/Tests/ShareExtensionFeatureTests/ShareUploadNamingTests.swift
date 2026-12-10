@@ -101,7 +101,7 @@ extension ShareUploadFeatureTests {
             state.names = editableNames
             state.phase = .checking
             #expect(state.shouldShowNames)
-            state.shouldUploadWithoutAsking = true
+            state.entry = .direct
             #expect(!state.shouldShowNames)
         }
 

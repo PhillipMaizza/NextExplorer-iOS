@@ -17,7 +17,7 @@ public extension ShareUploadFeature.State {
     }
 
     var shouldShowNames: Bool {
-        !names.isEmpty && canEditNames && !shouldUploadWithoutAsking
+        !names.isEmpty && canEditNames && entry != .direct
     }
 
     var renames: [Int: String] {

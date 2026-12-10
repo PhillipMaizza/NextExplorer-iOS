@@ -9,21 +9,15 @@ private enum Constants {
 
 /// What a grid tile's own content needs to draw select mode: the content decides where the accent
 /// ring and the selection circle go (around a file's picture, around a whole folder card).
-public struct GridTileSelection: Equatable, Sendable {
-    public var isSelecting: Bool
-    public var isSelected: Bool
+public enum GridTileSelection: Equatable, Sendable {
+    case off, unselected, selected
 
     public init(isSelecting: Bool = false, isSelected: Bool = false) {
-        self.isSelecting = isSelecting
-        self.isSelected = isSelected
+        self = !isSelecting ? .off : isSelected ? .selected : .unselected
     }
 
     public var isHighlighted: Bool {
-        isSelecting && isSelected
-    }
-
-    var titleStyle: Typography.TextStyle {
-        isHighlighted ? .link : .primaryOnSurface
+        self == .selected
     }
 
     var accessibilityTraits: AccessibilityTraits {
@@ -63,7 +57,7 @@ private struct PreviewTile: View {
                 .foregroundStyle(Color.accent)
                 .frame(width: Constants.previewIconSize, height: Constants.previewIconSize)
             Text(name)
-                .type(.body2(.semibold), style: selection.titleStyle)
+                .type(.body2(.semibold), style: selection.isHighlighted ? .link : .primaryOnSurface)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity)
         }

@@ -86,7 +86,7 @@ extension ShareUploadFeatureTests {
                 $0.phase = .checking
             }
             await store.receive(\.connectionChecked) { $0.phase = .ready }
-            #expect(!store.state.shouldUploadWithoutAsking, "choosing an account never uploads on its own")
+            #expect(store.state.entry != .direct, "choosing an account never uploads on its own")
             #expect(cookies.cookies(for: SessionCredentials.previewSecond.serverBaseURL)?.first?.value == "preview")
         }
 
@@ -149,7 +149,7 @@ extension ShareUploadFeatureTests {
             await store.receive(\.sessionLoaded) {
                 $0.credentials = .preview
                 $0.destination = SampleName.photos
-                $0.shouldUploadWithoutAsking = true
+                $0.entry = .direct
                 $0.phase = .checking
             }
             await store.receive(\.connectionChecked)
@@ -157,7 +157,7 @@ extension ShareUploadFeatureTests {
             await store.send(.accountSelected(SessionCredentials.previewSecond.accountID)) {
                 $0.credentials = .previewSecond
                 $0.destination = Constants.familyFolder
-                $0.shouldUploadWithoutAsking = false
+                $0.entry = .ask
             }
             gate.open()
             await store.receive(\.connectionChecked) { $0.phase = .ready }

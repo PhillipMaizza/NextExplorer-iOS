@@ -17,7 +17,7 @@ struct RegularThumbnailSettingsPane: View {
             if store.isUnavailable {
                 DSNote(L10n.ThumbnailSettings.unavailable, kind: .info)
             } else if store.phase == .loading, store.loaded == nil {
-                RegularSpinner()
+                DSSpinner(size: .small)
                     .frame(maxWidth: .infinity)
             } else {
                 settingsGroup

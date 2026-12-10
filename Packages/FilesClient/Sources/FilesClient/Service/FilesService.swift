@@ -121,11 +121,7 @@ struct FilesService: Sendable {
             return (event, lineData)
         }
         guard !events.isEmpty else {
-            do {
-                return try decoder.decode(Response.self, from: data)
-            } catch {
-                throw FilesClientError.decoding(error.localizedDescription)
-            }
+            return try decode(Response.self, from: data)
         }
         if let (failure, _) = events.last(where: { $0.0.type == OperationStreamEvent.errorType }) {
             if let error = failure.code.flatMap(ArchivePasswordCode.init)?.error {
@@ -139,11 +135,7 @@ struct FilesService: Sendable {
         guard let (_, doneLine) = events.last(where: { $0.0.type == OperationStreamEvent.doneType }) else {
             throw FilesClientError.decoding("The server ended the operation without a result.")
         }
-        do {
-            return try decoder.decode(Response.self, from: doneLine)
-        } catch {
-            throw FilesClientError.decoding(error.localizedDescription)
-        }
+        return try decode(Response.self, from: doneLine)
     }
 
     /// Maps a raw error from the transport layer to a `FilesClientError`, preserving the

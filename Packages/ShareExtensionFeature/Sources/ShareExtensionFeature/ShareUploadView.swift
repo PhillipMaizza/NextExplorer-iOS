@@ -163,7 +163,7 @@ extension StoreOf<ShareUploadFeature> {
         _ phase: ShareUploadFeature.Phase,
         destination: String = "Photos/2026",
         accounts: Int = 1,
-        notice: ShareUploadFeature.Notice? = nil,
+        entry: ShareUploadFeature.Entry = .ask,
         failures: [ItemFailure] = [],
         livePhotos: Int = 0,
         names: [String] = [],
@@ -182,7 +182,7 @@ extension StoreOf<ShareUploadFeature> {
             .failures = phase == .failed || phase == .partiallyPrepared
             ? (failures.isEmpty ? ItemFailure.previews : failures)
             : []
-        state.notice = notice
+        state.entry = entry
         state.destination = destination
         state.names = names.map { EditableItemName(SharedItemName(base: $0)) }
         if phase != .signedOut, phase != .sessionUnreadable {
@@ -243,7 +243,7 @@ extension SessionCredentials {
 #Preview("Default folder gone") { ShareUploadView(store: .preview(
     .ready,
     destination: "",
-    notice: .defaultFolderUnavailable
+    entry: .defaultFolderUnavailable
 )) }
 
 #Preview("Account menu") {

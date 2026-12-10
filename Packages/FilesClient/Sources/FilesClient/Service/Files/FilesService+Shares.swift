@@ -9,8 +9,6 @@ extension FilesService {
     /// The 201 body is the share row flattened together with `shareUrl` / `directFileUrl`.
     func createShareLink(serverURL: URL, request: CreateShareLinkRequest) async throws -> CreatedShare {
         let url = serverURL.appendingPathComponent(APIPath.shares)
-        var httpRequest = Self.makeRequest(url: url, method: .post)
-        httpRequest.setJSONContentType()
         let body = CreateShareBody(
             sourcePath: request.sourcePath,
             label: request.label,
@@ -21,7 +19,7 @@ extension FilesService {
             expiresAt: request.expiresAt.map(Self.formatShareExpiry),
             permissions: request.permissions
         )
-        httpRequest.httpBody = try Self.encode(body)
+        let httpRequest = try Self.jsonRequest(url: url, method: .post, body: body)
         return try await sendReportingMessage(httpRequest, decoding: CreatedShare.self)
     }
 
@@ -61,8 +59,6 @@ extension FilesService {
     /// updated share unwrapped.
     func updateShareLink(serverURL: URL, shareID: String, request: UpdateShareRequest) async throws -> Share {
         let url = serverURL.appendingPathComponent(APIPath.shares).appendingPathComponent(shareID)
-        var httpRequest = Self.makeRequest(url: url, method: .put)
-        httpRequest.setJSONContentType()
         let body = UpdateShareBody(
             label: request.label,
             accessMode: request.accessMode.rawValue,
@@ -72,7 +68,7 @@ extension FilesService {
             password: request.password,
             permissions: request.permissions
         )
-        httpRequest.httpBody = try Self.encode(body)
+        let httpRequest = try Self.jsonRequest(url: url, method: .put, body: body)
         return try await sendReportingMessage(httpRequest, decoding: Share.self)
     }
 

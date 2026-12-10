@@ -145,7 +145,7 @@ struct RegularOfflineSelectionSheet: View {
     @ViewBuilder
     private var overlay: some View {
         if store.phase == .loading, store.items.isEmpty {
-            RegularSpinner()
+            DSSpinner(size: .small)
                 .regularDialogReveal()
         } else if let errorMessage = store.phase.errorMessage {
             DSNote(errorMessage, kind: .error, actionTitle: L10n.Common.retry) { store.send(.retryTapped) }

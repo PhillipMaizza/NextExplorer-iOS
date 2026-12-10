@@ -6,7 +6,6 @@ extension EnvironmentValues {
 }
 
 private enum Constants {
-    static let hoverOpacity: Double = 0.06
     static let hoverBorderOpacity: Double = 0.2
 }
 
@@ -251,7 +250,7 @@ struct ButtonInteraction<S: InsettableShape>: ViewModifier {
         if isPressed {
             return .opacityFaint
         }
-        return isHovered ? Constants.hoverOpacity : 0
+        return isHovered ? .opacityHover : 0
     }
 }
 

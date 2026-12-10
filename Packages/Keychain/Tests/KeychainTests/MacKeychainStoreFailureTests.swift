@@ -114,8 +114,12 @@ struct MacKeychainStoreFailureTests {
     }
 
     @Test("the real keychains round trip an item and a delete leaves nothing behind")
-    func configurationInitializerUsesBothKeychains() throws {
-        let store = MacKeychainStore(configuration: .unique())
+    func realKeychainsRoundTrip() throws {
+        let configuration = KeychainConfiguration.unique()
+        let store = MacKeychainStore(
+            modern: SecurityKeychainStore(configuration: configuration, shouldUseDataProtectionKeychain: true),
+            legacy: SecurityKeychainStore(configuration: configuration)
+        )
 
         try store.save(key: TestStorageKey.session, data: session)
         #expect(try store.load(key: TestStorageKey.session) == session)

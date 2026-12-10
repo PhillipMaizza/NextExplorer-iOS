@@ -1,9 +1,5 @@
 import SwiftUI
 
-private enum Constants {
-    static let tertiaryOpacity: Double = 0.6
-}
-
 /// Semantic color tokens, extended directly on `Color` rather than wrapped in a
 /// namespace type. Light/dark comes from the asset catalog's appearance variants.
 public extension Color {
@@ -19,15 +15,13 @@ public extension Color {
     static let secondaryDS = Color("TextSecondary", bundle: .module)
     /// Tertiary text, dimmer than `secondaryDS`, no asset of its own so it stays a
     /// derived tone rather than a third hand tuned light/dark pair to maintain.
-    static let tertiaryDS = Color.secondaryDS.opacity(Constants.tertiaryOpacity)
+    static let tertiaryDS = Color.secondaryDS.opacity(.opacityMuted)
     #if os(macOS)
         static let secondaryText = Color.regularChromeSecondary
         static let tertiaryText = Color.regularChromeTertiary
-        static let disabledText = Color.regularChromeDisabled
     #else
         static let secondaryText = Color.secondaryDS
         static let tertiaryText = Color.tertiaryDS
-        static let disabledText = Color.tertiaryDS
     #endif
     static let positive = Color("Success", bundle: .module)
     static let attention = Color("Warning", bundle: .module)
@@ -43,5 +37,4 @@ public extension Color {
     /// Default element divider/border (input fields, dividers).
     static let borderPrimary = Color("Border", bundle: .module)
     static let primaryInverted = Color("TextPrimaryInverted", bundle: .module)
-    static let secondaryInverted = Color("TextSecondaryInverted", bundle: .module)
 }
