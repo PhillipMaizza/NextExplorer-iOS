@@ -143,7 +143,8 @@ struct FileInspector<More: View>: View {
 
     private var duration: String? {
         metadata?.video?.duration.map { seconds in
-            Duration.seconds(seconds).formatted(.time(pattern: seconds >= 3600 ? .hourMinuteSecond : .minuteSecond))
+            let isOverAnHour = seconds >= TimeInterval.hour
+            return Duration.seconds(seconds).formatted(.time(pattern: isOverAnHour ? .hourMinuteSecond : .minuteSecond))
         }
     }
 

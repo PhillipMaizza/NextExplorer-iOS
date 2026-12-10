@@ -267,7 +267,7 @@ private enum PreviewFixture {
         FileItem(
             name: name,
             path: SampleName.documents,
-            dateModified: Date(timeIntervalSinceReferenceDate: 815_000_000 - daysAgo * 86_400),
+            dateModified: Date(timeIntervalSinceReferenceDate: 815_000_000 - daysAgo * TimeInterval.day),
             size: size,
             kind: kind
         )
