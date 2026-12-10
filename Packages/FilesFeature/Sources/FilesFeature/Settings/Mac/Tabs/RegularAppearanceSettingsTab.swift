@@ -72,6 +72,7 @@ struct RegularAppearanceSettingsTab<Notice: View>: View {
             } control: {
                 if isSelected {
                     IconKit.checkmark
+                        .bold()
                         .foregroundStyle(Color.accent)
                 }
             }

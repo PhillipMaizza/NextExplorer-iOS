@@ -47,7 +47,7 @@ public struct DialogChoiceRow: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 IconKit.checkmark
-                    .fontWeight(.semibold)
+                    .fontWeight(.bold)
                     .foregroundStyle(Color.accentText)
                     .opacity(isSelected ? 1 : 0)
                     .accessibilityHidden(true)

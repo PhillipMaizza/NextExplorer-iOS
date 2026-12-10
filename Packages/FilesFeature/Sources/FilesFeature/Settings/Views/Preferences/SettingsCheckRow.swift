@@ -36,6 +36,7 @@ struct SettingsCheckRow: View {
                     IconKit.checkmark
                         .resizable()
                         .scaledToFit()
+                        .bold()
                         .foregroundStyle(Color.accent)
                         .frame(width: Constants.checkmarkSize, height: Constants.checkmarkSize)
                         .transition(.scale.combined(with: .opacity))
