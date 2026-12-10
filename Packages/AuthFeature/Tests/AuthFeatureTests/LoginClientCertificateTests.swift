@@ -15,7 +15,7 @@ import TestUtils
 struct LoginClientCertificateTests: LoginClientCertificateSupport {
     private typealias Store = TestStore<LoginFormFeature.State, LoginFormFeature.Action>
 
-    @Test("Back to the server page finds the installed certificate again")
+    @Test("Back to the server page keeps the installed certificate")
     func backKeepsInstalledCertificate() async {
         let store = makeStore(
             LoginFormFeature.State(
@@ -27,14 +27,10 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
             certificates: [origin: summary]
         )
 
-        await store.send(.backButtonTapped) {
-            $0.currentPage = .server
-            $0.certificateInUse = nil
-        }
-        await store.receive(\.certificateInUseLoaded) { $0.certificateInUse = summary }
+        await store.send(.backButtonTapped) { $0.currentPage = .server }
     }
 
-    @Test("Editing the address drops another server's certificate and finds this server's again")
+    @Test("The certificate stays while the origin does, and follows it when it changes")
     func hostEditFollowsTheInstalledCertificate() async {
         let store = makeStore(
             LoginFormFeature.State(host: TestHost.serverWithPort, certificateInUse: summary),
@@ -42,10 +38,13 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
             certificates: [origin: summary]
         )
 
+        await store.send(.hostChanged("\(TestHost.serverWithPort)/")) {
+            $0.host = "\(TestHost.serverWithPort)/"
+        }
         await store.send(.hostChanged(TestHost.nextExplorer)) {
             $0.host = TestHost.nextExplorer
-            $0.certificateInUse = nil
         }
+        await store.receive(\.certificateInUseLoaded) { $0.certificateInUse = nil }
         await store.send(.hostChanged(TestHost.serverWithPort)) {
             $0.host = TestHost.serverWithPort
         }
@@ -108,6 +107,7 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
                 clientCertificate: ClientCertificateFeature.State(origin: origin, status: .empty)
             ),
             clock: clock,
+            certificates: [origin: summary],
             fetchStatus: { [passwordOnly] _ in passwordOnly }
         )
 

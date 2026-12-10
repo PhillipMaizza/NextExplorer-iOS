@@ -190,7 +190,9 @@ public extension LoginFormFeature {
             branding = nil
             clearError()
             certificatePrompt = nil
-            certificateInUse = nil
+            if LoginFormFeature.origin(scheme: scheme, host: host) == nil {
+                certificateInUse = nil
+            }
         }
 
         mutating func clearSubmitError() {

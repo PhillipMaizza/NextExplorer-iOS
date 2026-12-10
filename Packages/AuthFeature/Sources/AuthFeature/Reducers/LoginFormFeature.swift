@@ -72,7 +72,7 @@ public struct LoginFormFeature {
         case accountAlreadyAdded(String)
         case clientCertificateButtonTapped
         case changeClientCertificateTapped
-        case certificateInUseLoaded(ClientCertificateSummary)
+        case certificateInUseLoaded(ClientCertificateSummary?)
         case clientCertificate(PresentationAction<ClientCertificateFeature.Action>)
         case delegate(Delegate)
 

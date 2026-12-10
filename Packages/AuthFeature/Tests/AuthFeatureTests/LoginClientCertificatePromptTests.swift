@@ -51,8 +51,8 @@ struct LoginClientCertificatePromptTests: LoginClientCertificateSupport {
         await store.send(.hostChanged("\(TestHost.server):844")) {
             $0.host = "\(TestHost.server):844"
             $0.certificatePrompt = nil
-            $0.certificateInUse = nil
         }
+        await store.receive(\.certificateInUseLoaded) { $0.certificateInUse = nil }
     }
 
     @Test("The text field re-reporting the same address keeps the certificate offer")
