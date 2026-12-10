@@ -173,6 +173,19 @@ enum BrowseFixtures {
     }
 
     @MainActor
+    static func runningStore(
+        _ state: BrowseFeature.State? = nil,
+        configure: @escaping (inout DependencyValues) -> Void
+    ) -> StoreOf<BrowseFeature> {
+        Store(initialState: state ?? self.state()) {
+            BrowseFeature()
+        } withDependencies: { deps in
+            deps.date = .constant(MockDate.date)
+            configure(&deps)
+        }
+    }
+
+    @MainActor
     static func store(
         _ state: BrowseFeature.State? = nil,
         configure: (inout DependencyValues) -> Void = { _ in }

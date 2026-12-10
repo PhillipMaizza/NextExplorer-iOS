@@ -91,7 +91,7 @@ struct BrowsePrefetchTests {
         state.favoritePaths = favoritePaths
         let offline = OfflineFileStore.inMemory()
         offline.setPinnedRoots(pinned.map { OfflinePinnedRoot(path: $0, isDirectory: true) })
-        let store = BrowseFixtures.store(state) {
+        let store = BrowseFixtures.runningStore(state) {
             installPrefetchFakes(&$0, isMetered: isMetered, offline: offline, prefetched: prefetched)
             installDirectoryCache(&$0, store: directoryCacheStore, freshPaths: freshPaths, cacheAges: cacheAges)
         }
@@ -100,21 +100,7 @@ struct BrowsePrefetchTests {
             items: directories,
             access: access,
             path: TestPath.docsLowercase
-        )))) {
-            $0.phase = .loaded
-            $0.items = IdentifiedArray(uniqueElements: directories)
-            $0.access = access
-        }
-        let availableOffline = Set(directories.map(\.id).filter(pinned.contains))
-        if availableOffline.isEmpty {
-            await store.receive(\.offlineAvailabilityComputed)
-        } else {
-            await store.receive(\.offlineAvailabilityComputed) {
-                $0.offlineItemIDs = availableOffline
-                $0.offlinePinnedItemIDs = availableOffline
-            }
-        }
-        await store.finish()
+        )))).finish()
         return prefetched.value
     }
 
@@ -232,16 +218,12 @@ struct BrowsePrefetchTests {
     func favoritesBeyondTheSubfolderCapAreStillWarmedOnTheirOwnBudget() async {
         let prefetched = LockIsolated<[String]>([])
         let paths = (0 ..< 45).map { "Fav\($0)" }
-        let store = BrowseFixtures.store {
+        let store = BrowseFixtures.runningStore {
             $0.filesClient.prefetchDirectory = { _, path in prefetched.withValue { $0.append(path) } }
             $0.directoryCacheStore.lastWrittenAt = { _, _ in nil }
         }
 
-        await store.send(.favoritesResponse(paths.map { BrowseFixtures.favorite($0) })) {
-            $0.favoritePaths = Set(paths)
-            $0.hasLoadedFavorites = true
-        }
-        await store.finish()
+        await store.send(.favoritesResponse(paths.map { BrowseFixtures.favorite($0) })).finish()
 
         #expect(prefetched.value.count == 40)
         #expect(Set(prefetched.value) == Set(paths.prefix(40)))
