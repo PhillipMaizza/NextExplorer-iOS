@@ -82,7 +82,7 @@ struct FolderSizeSettingsFeatureTests {
             $0.draftPaths = ["docker"]
         }
 
-        #expect(store.state.mode == .full)
+        #expect(store.state.choice == .full)
         #expect(store.state.environmentPaths == ["tmp"])
         #expect(!store.state.isDirty)
         #expect(fetchedURLs.value == [serverURL])
@@ -113,7 +113,7 @@ struct FolderSizeSettingsFeatureTests {
 
         #expect(store.state.lockedBy == nil)
         #expect(store.state.effectiveChoice == nil)
-        #expect(store.state.mode == .shallow)
+        #expect(store.state.choice == .shallow)
     }
 
     @Test
@@ -133,7 +133,7 @@ struct FolderSizeSettingsFeatureTests {
         }
 
         #expect(store.state.loaded?.mode == FolderSizeMode.off)
-        #expect(store.state.mode == .full)
+        #expect(store.state.choice == .full)
         #expect(store.state.isChoiceLocked)
     }
 
@@ -219,7 +219,7 @@ struct FolderSizeSettingsFeatureTests {
 
         await store.send(.choiceChanged(.off))
 
-        #expect(store.state.mode == .full)
+        #expect(store.state.choice == .full)
         #expect(patches.value.isEmpty)
     }
 
@@ -258,7 +258,7 @@ struct FolderSizeSettingsFeatureTests {
             $0.errorMessage = TestFailure.adminRequired
         }
 
-        #expect(store.state.mode == .off)
+        #expect(store.state.choice == .off)
     }
 
     @Test

@@ -15,7 +15,7 @@ struct RegularUserDetailForm: View {
     let user: User
 
     private var tabs: [UserManagementFeature.DetailTab] {
-        UserManagementFeature.DetailTab.allCases.filter { $0 != .volumes || store.isUserVolumesEnabled }
+        UserManagementFeature.DetailTab.allCases.filter { $0 != .volumes || store.isUserVolumesEnabled == true }
     }
 
     var body: some View {

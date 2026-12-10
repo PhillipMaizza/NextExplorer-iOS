@@ -238,12 +238,12 @@ private struct RegularOfflineProgress: View {
 }
 
 #Preview("Storage") {
-    RegularStorageSettingsTab(store: Store(initialState: .macPreview) { SettingsFeature() })
+    RegularStorageSettingsTab(store: Store(initialState: .preview) { SettingsFeature() })
         .previewCanvas(.settingsPane)
 }
 
 #Preview("Storage: offline files") {
-    var state = SettingsFeature.State.macPreview
+    var state = SettingsFeature.State.preview
     state.offlineSize = Metrics.previewOfflineSizeBytes
     return RegularStorageSettingsTab(store: Store(initialState: state) { SettingsFeature() })
         .previewCanvas(.settingsWindow)
@@ -252,7 +252,7 @@ private struct RegularOfflineProgress: View {
 #Preview("Storage: offline waiting for network") {
     @Shared(.inMemory(OfflineDownloadProgress.sharedKey)) var progress = OfflineDownloadProgress()
     $progress.withLock { $0.phase = .waitingForNetwork }
-    var state = SettingsFeature.State.macPreview
+    var state = SettingsFeature.State.preview
     state.offlineSize = Metrics.previewOfflineSizeBytes
     return RegularStorageSettingsTab(store: Store(initialState: state) { SettingsFeature() })
         .previewCanvas(.settingsPane)
@@ -268,6 +268,6 @@ private struct RegularOfflineProgress: View {
         $0.unitsDone = 4.5
         $0.downloadStartedAt = .now.addingTimeInterval(-30)
     }
-    return RegularStorageSettingsTab(store: Store(initialState: .macPreview) { SettingsFeature() })
+    return RegularStorageSettingsTab(store: Store(initialState: .preview) { SettingsFeature() })
         .previewCanvas(.settingsPane)
 }

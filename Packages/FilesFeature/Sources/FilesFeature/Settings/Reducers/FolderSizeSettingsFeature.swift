@@ -38,9 +38,3 @@ public enum FolderSizeSection: ExcludedPathsSection {
         SystemSettingsPatch(folderSize: .init(excludedPaths: excludedPaths))
     }
 }
-
-extension FolderSizeSettingsFeature.State {
-    var mode: FolderSizeMode {
-        choice
-    }
-}

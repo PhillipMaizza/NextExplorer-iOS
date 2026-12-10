@@ -3,10 +3,6 @@ import Localization
 import StoreKit
 import SwiftUI
 
-private enum Constants {
-    static let rowIconSize: CGFloat = .iconSmall
-}
-
 /// Hosted pages the app links to outside Settings' legal rows.
 public enum AppLinks {
     static let contactEmail = "hello@phillipmaizza.com"
@@ -74,7 +70,7 @@ struct SupportSettingsSection: View {
                     .resizable()
                     .scaledToFit()
                     .foregroundStyle(Color.secondaryDS)
-                    .frame(width: Constants.rowIconSize, height: Constants.rowIconSize)
+                    .frame(width: .iconSmall, height: .iconSmall)
             }
         }
         .buttonStyle(.plain)

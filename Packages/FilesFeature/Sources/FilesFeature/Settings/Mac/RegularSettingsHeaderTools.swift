@@ -142,7 +142,7 @@ struct RegularSettingsHeaderTools: View {
 }
 
 #Preview("Header tools") {
-    let store = StoreOf<SettingsFeature>(initialState: .macPreview) { EmptyReducer() }
+    let store = StoreOf<SettingsFeature>(initialState: .preview) { EmptyReducer() }
     VStack(spacing: .space16) {
         RegularSettingsHeaderTools(store: store, category: .accounts)
         RegularSettingsHeaderTools(store: store, category: .appearance)

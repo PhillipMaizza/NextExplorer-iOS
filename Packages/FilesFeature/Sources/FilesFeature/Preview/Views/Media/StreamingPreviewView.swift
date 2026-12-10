@@ -24,10 +24,15 @@ struct StreamingPreviewView: View {
     /// the video.
     private let isEmbedded: Bool
 
+    private enum Stage {
+        case preparing
+        case started
+        case failed
+    }
+
     @State private var playback: StreamingPlayback
-    @State private var hasStartedPlaying = false
+    @State private var stage = Stage.preparing
     @State private var timeControlStatus: AVPlayer.TimeControlStatus = .paused
-    @State private var hasReportedFailure = false
     @State private var speed = PlaybackSpeed.normal
 
     init(
@@ -56,15 +61,15 @@ struct StreamingPreviewView: View {
     /// The spinner shows while the player is waiting to fill its buffer, and before the first frame
     /// while the asset is still loading, but never once playback is actually under way.
     private var isBuffering: Bool {
-        guard !hasStartedPlaying else { return timeControlStatus == .waitingToPlayAtSpecifiedRate }
+        guard stage != .started else { return timeControlStatus == .waitingToPlayAtSpecifiedRate }
         return true
     }
 
     var body: some View {
         chrome
             .onReceive(playback.player.publisher(for: \.rate)) { rate in
-                if rate != 0 {
-                    hasStartedPlaying = true
+                if rate != 0, stage == .preparing {
+                    stage = .started
                 }
             }
             .onReceive(playback.player.publisher(for: \.defaultRate)) { rate in
@@ -139,7 +144,7 @@ struct StreamingPreviewView: View {
             // A poster frame before playback starts, matching the web client's `<video poster>`,
             // rather than a blank black rectangle. Keyed on "has playback ever started", not "is
             // playing now": the latter would bring the poster back over a paused frame.
-            if item.isVideo, item.supportsThumbnail, !hasStartedPlaying {
+            if item.isVideo, item.supportsThumbnail, stage != .started {
                 ThumbnailImage(
                     serverURL: serverURL,
                     path: item.id,
@@ -172,8 +177,8 @@ struct StreamingPreviewView: View {
     }
 
     private func reportFailureOnce() {
-        guard !hasReportedFailure, let onPlaybackFailed else { return }
-        hasReportedFailure = true
+        guard stage != .failed, let onPlaybackFailed else { return }
+        stage = .failed
         playback.player.pause()
         onPlaybackFailed()
     }

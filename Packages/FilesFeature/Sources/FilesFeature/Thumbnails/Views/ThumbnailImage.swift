@@ -122,9 +122,9 @@ struct ThumbnailImage: View {
                 ThumbnailLoadingPlaceholder()
             }
         }
-        .task(id: loadKey) {
-            if loadedKey != loadKey {
-                loadedKey = loadKey
+        .task(id: loader.cacheKey) {
+            if loadedKey != loader.cacheKey {
+                loadedKey = loader.cacheKey
                 thumb = .loading
             }
             guard thumb.image == nil else { return }
@@ -205,10 +205,6 @@ struct ThumbnailImage: View {
         }
     }
 
-    private var loadKey: String {
-        "\(path)\u{0}\(signature)"
-    }
-
     /// The server's thumbnail URL for this file. While the server still makes it (a video's first
     /// frame takes a moment) this asks again, so the thumbnail appears by itself; a failed request
     /// leaves the placeholder icon without being remembered, so the next appearance asks again.
@@ -258,13 +254,9 @@ struct ThumbnailImage: View {
     /// A picture is decoded from the kept copy and a video gives its first frame, so both show with
     /// no network and need nothing saved besides the file itself.
     private func offlineImage() async -> PlatformImage? {
-        let store = offlineFileStore
         let target = maxPixelDimension
         let item = loader.item
-        let local = await Task.detached(priority: .userInitiated) {
-            store.localURLIgnoringStaleness(item)
-        }.value
-        guard let local else { return nil }
+        guard let local = await loader.keptCopy() else { return nil }
         // Kept in memory like a server thumbnail, so scrolling back does not decode or frame it again.
         let key = local.appendingPathComponent(String(Int(target))) as NSURL
         if let cached = ThumbnailMemoryCache.shared.object(forKey: key) {

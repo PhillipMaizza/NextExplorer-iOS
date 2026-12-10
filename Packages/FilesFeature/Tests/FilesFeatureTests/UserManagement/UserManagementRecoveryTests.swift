@@ -26,10 +26,10 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
         #expect(!store.state.isConfirmingSecurityReset)
         await store.receive(\.securityResetConfirmed) {
             $0.securityResetToConfirm = nil
-            $0.isResettingSecurity = true
+            $0.running.insert(.resettingSecurity)
         }
         await store.receive(\.securityResetResponse) {
-            $0.isResettingSecurity = false
+            $0.running.remove(.resettingSecurity)
             $0.users[id: "2"] = locked.afterReset(.lock)
             $0.toast = L10n.UserManagement.toastUnlocked
         }
@@ -46,10 +46,10 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
         #expect(calls.value.isEmpty)
         await store.send(.securityResetConfirmed) {
             $0.securityResetToConfirm = nil
-            $0.isResettingSecurity = true
+            $0.running.insert(.resettingSecurity)
         }
         await store.receive(\.securityResetResponse) {
-            $0.isResettingSecurity = false
+            $0.running.remove(.resettingSecurity)
             $0.users[id: "2"] = locked.afterReset(.twoFactor)
             $0.toast = L10n.UserManagement.toastTwoFactorReset
         }
@@ -64,10 +64,10 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
         await store.send(.securityResetTapped(.passkeys)) { $0.securityResetToConfirm = .passkeys }
         await store.send(.securityResetConfirmed) {
             $0.securityResetToConfirm = nil
-            $0.isResettingSecurity = true
+            $0.running.insert(.resettingSecurity)
         }
         await store.receive(\.securityResetResponse) {
-            $0.isResettingSecurity = false
+            $0.running.remove(.resettingSecurity)
             $0.toast = L10n.UserManagement.toastPasskeysRemoved
         }
         #expect(store.state.users[id: "2"] == locked)
@@ -92,10 +92,10 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
         await store.send(.securityResetTapped(.twoFactor)) { $0.securityResetToConfirm = .twoFactor }
         await store.send(.securityResetConfirmed) {
             $0.securityResetToConfirm = nil
-            $0.isResettingSecurity = true
+            $0.running.insert(.resettingSecurity)
         }
         await store.receive(\.securityResetResponse) {
-            $0.isResettingSecurity = false
+            $0.running.remove(.resettingSecurity)
             $0.detailErrorMessage = "User not found"
         }
         #expect(store.state.users[id: "2"] == locked)

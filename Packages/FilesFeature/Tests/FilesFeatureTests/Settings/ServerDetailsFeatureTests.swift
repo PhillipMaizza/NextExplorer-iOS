@@ -172,7 +172,7 @@ struct ServerDetailsFeatureTests {
         await store.send(.nameChanged(TestValue.blank)) {
             $0.nameDraft = TestValue.blank
         }
-        #expect(store.state.nameError == .empty)
+        #expect(store.state.nameError == L10n.ServerDetails.nameErrorEmpty)
         #expect(store.state.isSaveEnabled == false)
 
         await store.send(.updateTapped) // guarded: no state change, no effect

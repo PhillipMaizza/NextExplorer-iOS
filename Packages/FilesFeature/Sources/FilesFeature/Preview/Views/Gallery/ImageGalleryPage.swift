@@ -55,23 +55,13 @@ enum GalleryImagePhase {
 }
 
 private enum FailureCopy {
-    #if os(macOS)
-        static var unreachable: String {
-            L10n.Gallery.checkConnection
-        }
+    static var unreachable: String {
+        Platform.isMac ? L10n.Gallery.checkConnection : L10n.Gallery.loadFailed
+    }
 
-        static var undecodable: String {
-            L10n.Gallery.decodeFailed
-        }
-    #elseif os(iOS)
-        static var unreachable: String {
-            L10n.Gallery.loadFailed
-        }
-
-        static var undecodable: String {
-            L10n.Gallery.loadFailed
-        }
-    #endif
+    static var undecodable: String {
+        Platform.isMac ? L10n.Gallery.decodeFailed : L10n.Gallery.loadFailed
+    }
 }
 
 extension EnvironmentValues {
@@ -246,13 +236,7 @@ struct ImageGalleryPage: View {
         guard let source = await resolveSource() else { return }
         switch source {
         case let .local(localURL):
-            let decoded = await Task.detached(priority: .userInitiated) {
-                ImageDownsampling.image(from: localURL, maxPixelDimension: target)
-            }.value
-            if Task.isCancelled {
-                return
-            }
-            phase = decoded.map(GalleryImagePhase.loaded) ?? .decodeFailure
+            await decode(localURL, target: target)
         case .download:
             await decodeViaPreviewFile(target: target)
         case let .stream(streamURL):
@@ -318,16 +302,20 @@ struct ImageGalleryPage: View {
     }
 
     @MainActor
+    private func decode(_ fileURL: URL, target: CGFloat) async {
+        let decoded = await Task.detached(priority: .userInitiated) {
+            ImageDownsampling.image(from: fileURL, maxPixelDimension: target)
+        }.value
+        if Task.isCancelled {
+            return
+        }
+        phase = decoded.map(GalleryImagePhase.loaded) ?? .decodeFailure
+    }
+
+    @MainActor
     private func decodeViaPreviewFile(target: CGFloat) async {
         do {
-            let fileURL = try await filesClient.previewFile(serverURL, item)
-            let decoded = await Task.detached(priority: .userInitiated) {
-                ImageDownsampling.image(from: fileURL, maxPixelDimension: target)
-            }.value
-            if Task.isCancelled {
-                return
-            }
-            phase = decoded.map(GalleryImagePhase.loaded) ?? .decodeFailure
+            try await decode(filesClient.previewFile(serverURL, item), target: target)
         } catch {
             noteSessionExpiry(error)
             if !Task.isCancelled {

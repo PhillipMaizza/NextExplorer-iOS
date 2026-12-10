@@ -2,10 +2,6 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-private enum Constants {
-    static let iconSize: CGFloat = .iconSmall
-}
-
 struct SettingsValueLabel: View {
     let title: String
     let value: String
@@ -23,7 +19,7 @@ struct SettingsValueLabel: View {
                 .resizable()
                 .scaledToFit()
                 .foregroundStyle(Color.secondaryDS)
-                .frame(width: Constants.iconSize, height: Constants.iconSize)
+                .frame(width: .iconSmall, height: .iconSmall)
         }
     }
 }

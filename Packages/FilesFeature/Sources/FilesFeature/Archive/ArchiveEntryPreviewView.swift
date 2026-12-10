@@ -67,7 +67,7 @@
         let isGIF: Bool
         let onDismiss: () -> Void
 
-        @State private var controls = ArchiveControlsPhase.shown
+        @State private var controls = GalleryChrome.Controls.shown
 
         var body: some View {
             iOSBody
@@ -132,9 +132,13 @@
         let resolveAsset: (String) async -> URL?
         let onDismiss: () -> Void
 
-        @State private var content: String?
-        @State private var renderedMarkdownHTML = ""
-        @State private var loadErrorMessage: String?
+        private enum Load {
+            case loading
+            case loaded(text: String, markdownHTML: String)
+            case failed
+        }
+
+        @State private var load = Load.loading
         @AppStorage(AppStorageKeys.renderHTMLPages) private var shouldRenderHTMLPages = false
         @AppStorage(AppStorageKeys.renderMarkdownPages) private var shouldRenderMarkdownPages = false
 
@@ -176,28 +180,24 @@
                     }.value
                     // A detached task ignores the view's cancellation: a closed preview commits nothing.
                     guard !Task.isCancelled else { return }
-                    guard let loaded else {
-                        loadErrorMessage = L10n.Archive.openFailed
-                        return
-                    }
-                    content = loaded.text
-                    renderedMarkdownHTML = loaded.markdownHTML
+                    load = loaded.map { .loaded(text: $0.text, markdownHTML: $0.markdownHTML) } ?? .failed
                 }
         }
 
         @ViewBuilder
         private var body_: some View {
-            if let loadErrorMessage {
+            switch load {
+            case .failed:
                 VStack(spacing: .space16) {
                     IconKit.warning
                         .resizable()
                         .scaledToFit()
                         .foregroundStyle(Color.negative)
                         .frame(width: .iconMedium, height: .iconMedium)
-                    Text(loadErrorMessage).type(.body1(.regular), style: .secondary)
+                    Text(L10n.Archive.openFailed).type(.body1(.regular), style: .secondary)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else if let content {
+            case let .loaded(content, renderedMarkdownHTML):
                 if item.isHTML, shouldRenderHTMLPages {
                     HTMLRenderedView(cacheKey: item.id, html: content, resolveAsset: resolveAsset)
                 } else if isMarkdown, shouldRenderMarkdownPages {
@@ -205,7 +205,7 @@
                 } else {
                     CodeEditorView(kind: item.kind, text: .constant(content), isEditable: false)
                 }
-            } else {
+            case .loading:
                 DSSpinner().frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }

@@ -14,7 +14,7 @@ struct UserDetailView: View {
     @Bindable var store: StoreOf<UserManagementFeature>
 
     private var tabs: [UserManagementFeature.DetailTab] {
-        store.isUserVolumesEnabled ? UserManagementFeature.DetailTab.allCases : [.profile, .security]
+        store.isUserVolumesEnabled == true ? UserManagementFeature.DetailTab.allCases : [.profile, .security]
     }
 
     var body: some View {

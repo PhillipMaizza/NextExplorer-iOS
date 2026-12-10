@@ -19,9 +19,6 @@ extension SettingsFeature {
             )
             return .none
 
-        case .userManagement:
-            return .none
-
         case .changePasswordButtonTapped:
             state.changePassword = ChangePasswordFeature.State(
                 serverURL: state.serverURL,
@@ -65,9 +62,6 @@ extension SettingsFeature {
             state.changePassword = nil
             return .none
 
-        case .changePassword:
-            return .none
-
         case let .requireSignInChanged(requireSignIn):
             let accountID = state.activeAccount.id
             state.$accounts.withLock { accounts in
@@ -78,9 +72,6 @@ extension SettingsFeature {
 
         case .twoFactorButtonTapped:
             state.twoFactor = TwoFactorFeature.State(serverURL: state.serverURL)
-            return .none
-
-        case .twoFactor:
             return .none
 
         case .accountSettingsTapped:
@@ -109,18 +100,12 @@ extension SettingsFeature {
 
     func reduceApiTokensAndServerDetailsButtonTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .apiTokens:
-            return .none
-
         case .serverDetailsButtonTapped:
             guard state.user.isAdmin else { return .none }
             state.serverDetails = ServerDetailsFeature.State(
                 serverURL: state.serverURL,
                 branding: state.branding
             )
-            return .none
-
-        case .serverDetails:
             return .none
 
         case .thumbnailSettings(.presented(.delegate(.saved))),
@@ -138,12 +123,14 @@ extension SettingsFeature {
             state.savedToast = nil
             return .none
 
+        case .userManagement, .changePassword, .twoFactor, .apiTokens, .serverDetails, .thumbnailSettings,
+             .accessRules, .uploadSettings, .serverTools, .ffmpegSettings, .searchIndexSettings,
+             .folderSizeSettings, .activityLog, .trashSettings, .versionedFiles:
+            return .none
+
         case .thumbnailSettingsButtonTapped:
             guard state.user.isAdmin else { return .none }
             state.thumbnailSettings = ThumbnailSettingsFeature.State(serverURL: state.serverURL)
-            return .none
-
-        case .thumbnailSettings:
             return .none
 
         case .accessRulesButtonTapped:
@@ -152,21 +139,15 @@ extension SettingsFeature {
             return .none
 
         default:
-            return reduceAccessRulesAndUploadSettingsButtonTapped(&state, action)
+            return reduceUploadSettingsAndServerToolsButtonTapped(&state, action)
         }
     }
 
-    func reduceAccessRulesAndUploadSettingsButtonTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceUploadSettingsAndServerToolsButtonTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .accessRules:
-            return .none
-
         case .uploadSettingsButtonTapped:
             guard state.user.isAdmin else { return .none }
             state.uploadSettings = UploadSettingsFeature.State(serverURL: state.serverURL)
-            return .none
-
-        case .uploadSettings:
             return .none
 
         case .serverToolsButtonTapped:
@@ -174,15 +155,9 @@ extension SettingsFeature {
             state.serverTools = ServerToolsFeature.State(serverURL: state.serverURL)
             return .none
 
-        case .serverTools:
-            return .none
-
         case .ffmpegSettingsButtonTapped:
             guard state.user.isAdmin else { return .none }
             state.ffmpegSettings = FFmpegSettingsFeature.State(serverURL: state.serverURL)
-            return .none
-
-        case .ffmpegSettings:
             return .none
 
         case .searchIndexSettingsButtonTapped:
@@ -190,30 +165,21 @@ extension SettingsFeature {
             state.searchIndexSettings = SearchIndexSettingsFeature.State(serverURL: state.serverURL)
             return .none
 
-        case .searchIndexSettings:
-            return .none
-
         case .folderSizeSettingsButtonTapped:
             guard state.user.isAdmin else { return .none }
             state.folderSizeSettings = FolderSizeSettingsFeature.State(serverURL: state.serverURL)
             return .none
 
-        case .folderSizeSettings:
-            return .none
-
         default:
-            return reduceActivityLogButtonTappedAndActivityLog(&state, action)
+            return reduceActivityLogAndTrashButtonTapped(&state, action)
         }
     }
 
-    func reduceActivityLogButtonTappedAndActivityLog(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceActivityLogAndTrashButtonTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .activityLogButtonTapped:
             guard state.user.isAdmin else { return .none }
             state.activityLog = ActivityLogFeature.State(serverURL: state.serverURL)
-            return .none
-
-        case .activityLog:
             return .none
 
         case .trashSettingsButtonTapped:
@@ -221,15 +187,9 @@ extension SettingsFeature {
             state.trashSettings = TrashSettingsFeature.State(serverURL: state.serverURL)
             return .none
 
-        case .trashSettings:
-            return .none
-
         case .versionedFilesButtonTapped:
             guard state.user.isAdmin else { return .none }
             state.versionedFiles = VersionedFilesFeature.State(serverURL: state.serverURL)
-            return .none
-
-        case .versionedFiles:
             return .none
 
         case let .pendingSelectionChanged(category):

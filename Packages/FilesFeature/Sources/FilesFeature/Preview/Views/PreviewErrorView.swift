@@ -6,6 +6,12 @@ private enum Constants {
     static let spacing: CGFloat = .space16
 }
 
+#if os(macOS)
+    private typealias FailurePage = MacPeekFileSummary
+#elseif os(iOS)
+    private typealias FailurePage = PreviewFailureView
+#endif
+
 /// A preview that could not load: the warning, the reason, and a retry when the load can be asked
 /// again, so a passing network error is not a dead end that forces closing the preview.
 struct PreviewErrorView: View {
@@ -15,29 +21,16 @@ struct PreviewErrorView: View {
     @Environment(\.previewFallback) private var peekFallback
 
     var body: some View {
-        #if os(macOS)
-            if let peekFallback {
-                MacPeekFileSummary(
-                    item: peekFallback.item,
-                    serverURL: peekFallback.serverURL,
-                    message: message,
-                    onRetry: onRetry
-                )
-            } else {
-                notice
-            }
-        #elseif os(iOS)
-            if let peekFallback {
-                PreviewFailureView(
-                    item: peekFallback.item,
-                    serverURL: peekFallback.serverURL,
-                    message: message,
-                    onRetry: onRetry
-                )
-            } else {
-                notice
-            }
-        #endif
+        if let peekFallback {
+            FailurePage(
+                item: peekFallback.item,
+                serverURL: peekFallback.serverURL,
+                message: message,
+                onRetry: onRetry
+            )
+        } else {
+            notice
+        }
     }
 
     private var notice: some View {

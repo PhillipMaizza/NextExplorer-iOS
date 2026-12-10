@@ -36,12 +36,12 @@ struct ThumbnailContentLoader {
         )
     }
 
-    private var cacheKey: String {
-        "\(path)\u{0}\(signature)"
+    var cacheKey: String {
+        DocumentThumbnailCache.cacheKey(id: path, signature: signature)
     }
 
     /// The kept copy of the file, when it has one: nothing is fetched for it.
-    private func keptCopy() async -> URL? {
+    func keptCopy() async -> URL? {
         let store = offlineFileStore
         let item = item
         return await Task.detached(priority: .userInitiated) {

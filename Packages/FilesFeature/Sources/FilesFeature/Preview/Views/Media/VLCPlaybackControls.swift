@@ -68,7 +68,7 @@ struct VLCPlaybackControls<Artwork: View>: View {
 
     @ViewBuilder
     private var playButton: some View {
-        if controller.isBuffering {
+        if controller.status == .buffering {
             DSSpinner()
                 .tint(Color.white)
                 .frame(width: .size64, height: .size64)
@@ -170,7 +170,7 @@ private struct VLCScrubBar: View {
     let controller = VLCPlaybackController()
     controller.audioTracks = [VLCTrackChoice(id: 1, name: "English"), VLCTrackChoice(id: 2, name: "Français")]
     controller.subtitleTracks = [VLCTrackChoice(id: -1, name: "Disable"), VLCTrackChoice(id: 3, name: "English")]
-    controller.isBuffering = false
+    controller.status = .ready
     return VLCPlaybackControls(controller: controller)
         .background(Color.black)
 }

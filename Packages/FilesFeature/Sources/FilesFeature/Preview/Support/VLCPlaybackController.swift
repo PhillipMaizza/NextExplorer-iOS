@@ -22,9 +22,14 @@ struct VLCTrackChoice: Equatable, Identifiable {
 final class VLCPlaybackController: NSObject, ObservableObject, VLCMediaPlayerDelegate {
     let player = VLCMediaPlayer()
 
+    enum Status {
+        case buffering
+        case ready
+        case failed
+    }
+
     @Published var isPlaying = false
-    @Published var isBuffering = true
-    @Published var hasError = false
+    @Published var status = Status.buffering
     @Published var position: Float = 0
     @Published var elapsedText = "0:00"
     @Published var durationText = "0:00"
@@ -146,10 +151,12 @@ final class VLCPlaybackController: NSObject, ObservableObject, VLCMediaPlayerDel
         Task { @MainActor [weak self] in
             guard let self else { return }
             isPlaying = player.isPlaying
-            isBuffering = player.state == .buffering || player.state == .opening
-            hasError = player.state == .error
-            if hasError {
-                isBuffering = false
+            status = if player.state == .error {
+                .failed
+            } else if player.state == .buffering || player.state == .opening {
+                .buffering
+            } else {
+                .ready
             }
             durationText = player.media?.length.stringValue ?? durationText
             remainingText = player.remainingTime?.stringValue ?? remainingText
@@ -169,8 +176,8 @@ final class VLCPlaybackController: NSObject, ObservableObject, VLCMediaPlayerDel
             elapsedText = player.time.stringValue
             remainingText = player.remainingTime?.stringValue ?? remainingText
             durationText = player.media?.length.stringValue ?? durationText
-            if isBuffering {
-                isBuffering = false
+            if status == .buffering {
+                status = .ready
             }
         }
     }

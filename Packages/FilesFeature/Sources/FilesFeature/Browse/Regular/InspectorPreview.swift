@@ -13,7 +13,6 @@ private enum Metrics {
     static let paperRadius: CGFloat = .radiusSmall
     static let paperShadowRadius: CGFloat = 1.5
     static let paperShadowOffset: CGFloat = 1
-    static let maxTextBytes: Int64 = .init(2 * ByteSize.mebibyte)
 }
 
 struct InspectorPreview: View {
@@ -29,7 +28,7 @@ struct InspectorPreview: View {
             switch PreviewKind(item) {
             case .media where item.isVideo:
                 self = .video
-            case .text where item.size > 0 && item.size <= Metrics.maxTextBytes:
+            case .text where item.size > 0 && item.size <= PreviewKind.maxTextBytes:
                 self = .text
             case .document where DocumentThumbnailStore.isEligible(item):
                 self = .document

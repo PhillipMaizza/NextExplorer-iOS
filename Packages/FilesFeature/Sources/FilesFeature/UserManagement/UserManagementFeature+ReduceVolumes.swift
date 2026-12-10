@@ -35,10 +35,6 @@ extension UserManagementFeature {
             state.volumeSheet = nil
             return .none
 
-        case let .volumeBrowsePhaseChanged(phase):
-            state.volumeSheet?.browsePhase = phase
-            return .none
-
         case let .volumeLabelChanged(value):
             state.volumeSheet?.label = value
             return .none
@@ -48,6 +44,36 @@ extension UserManagementFeature {
             if state.volumeSheet?.label.trimmed.isEmpty == true {
                 state.volumeSheet?.label = (path as NSString).lastPathComponent
             }
+            return .none
+
+        default:
+            return reduceVolumeBrowse(&state, action)
+        }
+    }
+
+    func reduceVolumeBrowse(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case let .volumeBrowseRequested(path):
+            guard state.volumeSheet?.isEditing == false else { return .none }
+            state.volumeSheet?.browsePhase = .loading
+            let serverURL = state.serverURL
+            let filesClient = filesClient
+            return .run { send in
+                do {
+                    try await send(.volumeBrowseLoaded(filesClient.browseAdminDirectories(serverURL, path)))
+                } catch {
+                    let message = (error as? FilesClientError)?.userMessage
+                    await send(.volumeBrowseFailed(message ?? L10n.UserDetail.directoryPickerFailed))
+                }
+            }
+
+        case let .volumeBrowseLoaded(listing):
+            state.volumeSheet?.listing = listing
+            state.volumeSheet?.browsePhase = .loaded
+            return .none
+
+        case let .volumeBrowseFailed(message):
+            state.volumeSheet?.browsePhase = .failed(message)
             return .none
 
         default:

@@ -47,7 +47,7 @@ extension RegularFilesSettingsTab {
 }
 
 #Preview("Files") {
-    RegularFilesSettingsTab(store: Store(initialState: .macPreview) { SettingsFeature() })
+    RegularFilesSettingsTab(store: Store(initialState: .preview) { SettingsFeature() })
         .previewCanvas(.settingsPane)
 }
 

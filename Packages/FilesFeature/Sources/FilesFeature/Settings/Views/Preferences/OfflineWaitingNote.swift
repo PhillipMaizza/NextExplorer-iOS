@@ -2,10 +2,6 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-private enum Constants {
-    static let rowSpacing: CGFloat = .space8
-}
-
 /// The note under the Download row while the pinned folders cannot be listed: it says why nothing is
 /// moving, offers a Resync once something is pinned, and is announced to VoiceOver when it appears.
 /// The caller shows it only while the offline state says it is waiting, so it goes away when the
@@ -15,7 +11,7 @@ struct OfflineWaitingNote: View {
     let onResync: (() -> Void)?
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: Constants.rowSpacing) {
+        HStack(alignment: .firstTextBaseline, spacing: .space8) {
             Text(L10n.Offline.waitingForNetwork)
                 .type(.body3(.regular), style: .secondary)
             Spacer(minLength: 0)

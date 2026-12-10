@@ -101,7 +101,7 @@ struct ServerDetailsView: View {
     private var detailsCard: some View {
         Card {
             VStack(spacing: Metrics.sectionSpacing) {
-                section(L10n.ServerDetails.nameLabel, error: store.nameError?.message) {
+                section(L10n.ServerDetails.nameLabel, error: store.nameError) {
                     DSTextField(
                         L10n.ServerDetails.namePlaceholder,
                         text: $store.nameDraft.sending(\.nameChanged)

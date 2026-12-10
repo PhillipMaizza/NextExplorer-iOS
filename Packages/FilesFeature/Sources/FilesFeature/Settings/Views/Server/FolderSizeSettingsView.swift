@@ -28,14 +28,14 @@ struct FolderSizeSettingsView: View {
                 ChoiceRowList(
                     items: FolderSizeMode.allCases,
                     title: \.title,
-                    isSelected: { store.mode == $0 },
+                    isSelected: { store.choice == $0 },
                     isDisabled: store.isChoiceLocked,
                     edges: .bottom,
                     onSelect: { store.send(.choiceChanged($0)) }
                 )
             }
 
-            if store.loaded != nil, store.mode == .off {
+            if store.loaded != nil, store.choice == .off {
                 FeatureOffNotice(setting: "FOLDER_SIZE_MODE=full", isSwitchable: store.lockedBy == nil)
             }
 
@@ -49,7 +49,7 @@ struct FolderSizeSettingsView: View {
                 displayedPaths: store.displayedPaths,
                 checkedPaths: store.draftPaths,
                 newPath: $store.newPath.sending(\.newPathChanged),
-                isEnabled: store.mode != .off,
+                isEnabled: store.choice != .off,
                 onAdd: { store.send(.addPathTapped) },
                 onToggle: { store.send(.pathToggled($0)) }
             )

@@ -11,13 +11,13 @@ extension UserManagementFeature {
     func reduceRolesResponse(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .rolesResponse(.success(user)):
-            state.isUpdatingRoles = false
+            state.running.remove(.updatingRoles)
             state.users[id: user.id] = user.withListFields(from: state.users[id: user.id])
             state.toast = L10n.UserManagement.toastAdminGranted
             return .none
 
         case let .rolesResponse(.failure(error)):
-            state.isUpdatingRoles = false
+            state.running.remove(.updatingRoles)
             state.detailErrorMessage = error.userMessage
             return .none
 
@@ -33,7 +33,7 @@ extension UserManagementFeature {
             let reset = state.securityResetToConfirm
             state.securityResetToConfirm = nil
             guard let reset, let id = state.detailUserID, !state.isResettingSecurity else { return .none }
-            state.isResettingSecurity = true
+            state.running.insert(.resettingSecurity)
             state.detailErrorMessage = nil
             let serverURL = state.serverURL
             let filesClient = filesClient
@@ -53,7 +53,7 @@ extension UserManagementFeature {
     func reduceSecurityResetResponse(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .securityResetResponse(id, reset, .success):
-            state.isResettingSecurity = false
+            state.running.remove(.resettingSecurity)
             if let user = state.users[id: id] {
                 state.users[id: id] = user.afterReset(reset)
             }
@@ -61,7 +61,7 @@ extension UserManagementFeature {
             return .none
 
         case let .securityResetResponse(_, _, .failure(error)):
-            state.isResettingSecurity = false
+            state.running.remove(.resettingSecurity)
             state.detailErrorMessage = error.userMessage
             return .none
 

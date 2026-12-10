@@ -134,7 +134,7 @@
     }
 
     #Preview("Settings window") {
-        MacSettingsRoot(store: Store(initialState: .macPreview) { SettingsFeature() })
+        MacSettingsRoot(store: Store(initialState: .preview) { SettingsFeature() })
             .previewCanvas(.settingsWindow)
     }
 #endif

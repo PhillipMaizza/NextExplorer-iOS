@@ -12,9 +12,7 @@ private typealias Metrics = UserDetailMetrics
 struct VolumeAssignSheet: View {
     @Bindable var store: StoreOf<UserManagementFeature>
     @Environment(\.dismiss) private var dismiss
-    @Dependency(\.filesClient) private var filesClient
 
-    @State private var listing: AdminDirectoryListing?
     /// The directory currently being listed; `nil` is the server's volume root. Bound to a
     /// `.task(id:)` so drilling in or out cancels any in flight listing before the next one,
     /// since rapid taps otherwise race and the slower one wins.
@@ -94,8 +92,7 @@ struct VolumeAssignSheet: View {
             }
         }
         .task(id: browsePath) {
-            guard sheet?.isEditing == false else { return }
-            await loadDirectories(path: browsePath)
+            await store.send(.volumeBrowseRequested(browsePath)).finish()
         }
     }
 
@@ -142,7 +139,7 @@ struct VolumeAssignSheet: View {
 
     private func directoryBrowser(selectedPath: String) -> some View {
         VStack(alignment: .leading, spacing: .space8) {
-            if let listing {
+            if let listing = sheet?.listing {
                 listingHeader(listing)
                 Button {
                     store.send(.volumePathSelected(listing.current))
@@ -177,23 +174,6 @@ struct VolumeAssignSheet: View {
         }
         .padding(.vertical, .space4)
         .contentShape(Rectangle())
-    }
-
-    private func loadDirectories(path: String?) async {
-        store.send(.volumeBrowsePhaseChanged(.loading))
-        do {
-            let next = try await filesClient.browseAdminDirectories(store.serverURL, path)
-            guard !Task.isCancelled else { return }
-            listing = next
-            store.send(.volumeBrowsePhaseChanged(.loaded))
-        } catch {
-            guard !Task.isCancelled else { return }
-            store
-                .send(.volumeBrowsePhaseChanged(.failed(
-                    (error as? FilesClientError)?.userMessage ?? L10n.UserDetail
-                        .directoryPickerFailed
-                )))
-        }
     }
 }
 

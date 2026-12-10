@@ -38,9 +38,3 @@ public enum SearchIndexSection: ExcludedPathsSection {
         SystemSettingsPatch(searchIndex: .init(excludedPaths: excludedPaths))
     }
 }
-
-extension SearchIndexSettingsFeature.State {
-    var isEnabled: Bool {
-        choice
-    }
-}

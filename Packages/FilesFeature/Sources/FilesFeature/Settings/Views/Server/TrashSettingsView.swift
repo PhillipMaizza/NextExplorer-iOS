@@ -247,7 +247,7 @@ struct TrashSettingsView: View {
         ByteCountFormatter.string(fromByteCount: Int64(count), countStyle: .file)
     }
 
-    private static func date(_ iso: String?) -> String? {
+    static func date(_ iso: String?) -> String? {
         iso.flatMap(ServerTimestamp.date(from:))?.formatted(date: .abbreviated, time: .shortened)
     }
 }

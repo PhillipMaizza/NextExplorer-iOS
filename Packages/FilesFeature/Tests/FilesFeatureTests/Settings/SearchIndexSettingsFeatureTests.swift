@@ -83,7 +83,7 @@ struct SearchIndexSettingsFeatureTests {
         }
 
         #expect(store.state.environmentPaths == ["tmp"])
-        #expect(store.state.isEnabled)
+        #expect(store.state.choice)
         #expect(!store.state.isDirty)
         #expect(fetchedURLs.value == [serverURL])
     }
@@ -117,7 +117,7 @@ struct SearchIndexSettingsFeatureTests {
         }
 
         #expect(!(store.state.loaded?.isEnabled ?? true))
-        #expect(store.state.isEnabled)
+        #expect(store.state.choice)
         #expect(store.state.isChoiceLocked)
     }
 

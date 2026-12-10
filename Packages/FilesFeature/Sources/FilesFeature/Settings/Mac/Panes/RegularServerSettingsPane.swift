@@ -45,7 +45,7 @@ struct RegularServerSettingsPane: View {
                     .onSubmit { store.send(.updateTapped) }
                 }
                 if let nameError = store.nameError {
-                    DSNote(nameError.message, kind: .error)
+                    DSNote(nameError, kind: .error)
                 }
             }
             VStack(alignment: .leading, spacing: .space8) {

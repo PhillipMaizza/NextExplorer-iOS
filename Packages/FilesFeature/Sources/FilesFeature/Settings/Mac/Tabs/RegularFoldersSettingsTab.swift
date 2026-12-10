@@ -4,10 +4,6 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-private enum Metrics {
-    static let pathIconSize: CGFloat = .iconSmall
-}
-
 struct RegularFoldersSettingsTab: View {
     var launchFolder: RegularLaunchFolderRow?
 
@@ -105,7 +101,7 @@ struct RegularLaunchFolderRow: View {
                         .resizable()
                         .scaledToFit()
                         .foregroundStyle(Color.accent)
-                        .frame(width: Metrics.pathIconSize, height: Metrics.pathIconSize)
+                        .frame(width: .iconSmall, height: .iconSmall)
                     Text(path.map(LaunchFolder.foldedCrumbs(of:)) ?? L10n.Settings.launchFolderTopLevel)
                         .type(.body2(.regular), style: .primaryOnSurface)
                         .lineLimit(1)
@@ -128,7 +124,7 @@ struct RegularLaunchFolderRow: View {
 }
 
 #Preview("Folders") {
-    RegularFoldersSettingsTab(store: Store(initialState: .macPreview) { SettingsFeature() })
+    RegularFoldersSettingsTab(store: Store(initialState: .preview) { SettingsFeature() })
         .previewCanvas(.settingsPane)
 }
 

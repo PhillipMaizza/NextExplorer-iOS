@@ -30,12 +30,8 @@ enum ServerSettingsMetrics {
     static let tagFillOpacity: Double = .opacityWash
 
     /// Between the parts of a one line summary, such as a count and a size.
-    static var detailSeparator: String {
-        L10n.ServerSettings.detailSeparator
-    }
-
     static func joined(_ parts: [String]) -> String {
-        parts.joined(separator: detailSeparator)
+        parts.joined(separator: L10n.ServerSettings.detailSeparator)
     }
 
     /// Between the fields of a form card, and the extra gap between a card's toggle and its first field.
@@ -168,34 +164,18 @@ struct ChoiceRow: View {
         .hapticFeedback(.selection, trigger: isSelected)
     }
 
-    @ViewBuilder
     private var indicatorView: some View {
-        switch indicator {
-        case .radio:
-            ZStack {
-                IconKit.radioUnselected
-                    .resizable()
-                    .foregroundStyle(Color.secondaryDS)
-                    .opacity(isSelected ? 0 : 1)
-                IconKit.radioSelected
-                    .resizable()
-                    .foregroundStyle(Color.accent)
-                    .opacity(isSelected ? 1 : 0)
-            }
-            .frame(width: ServerSettingsMetrics.indicatorSize, height: ServerSettingsMetrics.indicatorSize)
-        case .check:
-            ZStack {
-                IconKit.radioUnselected
-                    .resizable()
-                    .foregroundStyle(Color.secondaryDS)
-                    .opacity(isSelected ? 0 : 1)
-                IconKit.checkmarkCircleFill
-                    .resizable()
-                    .foregroundStyle(Color.accent)
-                    .opacity(isSelected ? 1 : 0)
-            }
-            .frame(width: ServerSettingsMetrics.indicatorSize, height: ServerSettingsMetrics.indicatorSize)
+        ZStack {
+            IconKit.radioUnselected
+                .resizable()
+                .foregroundStyle(Color.secondaryDS)
+                .opacity(isSelected ? 0 : 1)
+            (indicator == .radio ? IconKit.radioSelected : IconKit.checkmarkCircleFill)
+                .resizable()
+                .foregroundStyle(Color.accent)
+                .opacity(isSelected ? 1 : 0)
         }
+        .frame(width: ServerSettingsMetrics.indicatorSize, height: ServerSettingsMetrics.indicatorSize)
     }
 }
 
