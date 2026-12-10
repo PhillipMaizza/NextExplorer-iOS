@@ -43,7 +43,7 @@ public enum ScreenClass: Equatable, Sendable {
 public enum Device {
     public static var isPhone: Bool {
         #if os(iOS)
-            UITraitCollection.current.userInterfaceIdiom == .phone
+            UIDevice.current.userInterfaceIdiom == .phone
         #else
             false
         #endif
