@@ -138,8 +138,8 @@ private struct AddAccountChoiceRow: View {
     AddAccountChoiceList(
         servers: [
             AccountServer(
-                serverURL: URL(string: "https://\(UITestFixture.Host.primary.rawValue)") ?? URL(fileURLWithPath: "/"),
-                accountNames: [UITestFixture.SignedInAccount.username.rawValue]
+                serverURL: SampleServer.url,
+                accountNames: [SampleName.janeDoe]
             ),
         ]
     ) { _ in }

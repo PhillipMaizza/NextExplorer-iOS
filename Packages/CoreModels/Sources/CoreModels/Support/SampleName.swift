@@ -1,9 +1,9 @@
 public enum SampleName {
-    public static let documents = UITestFixture.Folder.documents.rawValue
-    public static let photos = UITestFixture.Folder.photos.rawValue
-    public static let projects = UITestFixture.Folder.projects.rawValue
+    public static let documents = "Documents"
+    public static let photos = "Photos"
+    public static let projects = "Projects"
     public static let backups = "Backups"
-    public static let media = UITestFixture.Folder.media.rawValue
+    public static let media = "Media"
     public static let janeDoe = "Jane Doe"
     public static let exampleIPhone = "Example iPhone"
     public static let serverUnreachable = "Couldn't reach the server."
@@ -17,7 +17,7 @@ public enum SampleName {
     public static let readme = "README.md"
     public static let showHiddenFiles = "Show Hidden Files"
     public static let saveChanges = "Save Changes"
-    public static let quarterlyReport = UITestFixture.File.quarterlyReport.rawValue
+    public static let quarterlyReport = "Quarterly Report.txt"
     public static let savedToDocuments = "Saved to Documents"
     public static let rivendellCloud = "Rivendell Cloud"
     public static let nodeModules = "node_modules"

@@ -268,69 +268,71 @@ public struct DestinationPickerView: View {
     #endif
 }
 
-#Preview("Short term filters by name") {
-    var state = DestinationPickerFeature.State.previewSample()
-    state.searchQuery = "P"
-    return DestinationPickerView(
-        store: Store(initialState: state) {
-            DestinationPickerFeature()
-        } withDependencies: {
-            $0.filesClient = .previewValue
-        }
-    )
-}
+#if DEBUG
+    #Preview("Short term filters by name") {
+        var state = DestinationPickerFeature.State.previewSample()
+        state.searchQuery = "P"
+        return DestinationPickerView(
+            store: Store(initialState: state) {
+                DestinationPickerFeature()
+            } withDependencies: {
+                $0.filesClient = .previewValue
+            }
+        )
+    }
 
-#Preview("Refining a search") {
-    var state = DestinationPickerFeature.State.previewSample()
-    state.searchQuery = "Pho"
-    state.searchPhase = .loading
-    state.searchResults = [SearchResultItem(name: SampleName.photos, path: "Media", kind: "dir")]
-    return DestinationPickerView(store: Store(initialState: state) { EmptyReducer() })
-}
+    #Preview("Refining a search") {
+        var state = DestinationPickerFeature.State.previewSample()
+        state.searchQuery = "Pho"
+        state.searchPhase = .loading
+        state.searchResults = [SearchResultItem(name: SampleName.photos, path: "Media", kind: "dir")]
+        return DestinationPickerView(store: Store(initialState: state) { EmptyReducer() })
+    }
 
-#Preview("Searching") {
-    var state = DestinationPickerFeature.State.previewSample()
-    state.searchQuery = "Pho"
-    state.searchPhase = .loading
-    return DestinationPickerView(store: Store(initialState: state) { EmptyReducer() })
-}
+    #Preview("Searching") {
+        var state = DestinationPickerFeature.State.previewSample()
+        state.searchQuery = "Pho"
+        state.searchPhase = .loading
+        return DestinationPickerView(store: Store(initialState: state) { EmptyReducer() })
+    }
 
-#Preview("Search failed") {
-    var state = DestinationPickerFeature.State.previewSample()
-    state.searchQuery = "Pho"
-    state.searchPhase = .failed(L10n.Browse.searchFailed)
-    return DestinationPickerView(store: Store(initialState: state) { EmptyReducer() })
-}
+    #Preview("Search failed") {
+        var state = DestinationPickerFeature.State.previewSample()
+        state.searchQuery = "Pho"
+        state.searchPhase = .failed(L10n.Browse.searchFailed)
+        return DestinationPickerView(store: Store(initialState: state) { EmptyReducer() })
+    }
 
-#Preview("Recent destinations") {
-    var state = DestinationPickerFeature.State.previewSample()
-    state.recents = ["Documents/Projects", "Media/Photos"]
-    return DestinationPickerView(
-        store: Store(initialState: state) {
-            DestinationPickerFeature()
-        } withDependencies: {
-            $0.filesClient = .previewValue
-        }
-    )
-}
+    #Preview("Recent destinations") {
+        var state = DestinationPickerFeature.State.previewSample()
+        state.recents = ["Documents/Projects", "Media/Photos"]
+        return DestinationPickerView(
+            store: Store(initialState: state) {
+                DestinationPickerFeature()
+            } withDependencies: {
+                $0.filesClient = .previewValue
+            }
+        )
+    }
 
-#Preview("Folders") {
-    DestinationPickerView(
-        store: Store(
-            initialState: DestinationPickerFeature.State(
-                serverURL: SampleServer.exampleURL,
-                items: [FileItem(
-                    name: SampleName.reportPDF,
-                    path: SampleName.documents,
-                    dateModified: .now,
-                    size: 0,
-                    kind: "pdf"
-                )]
-            )
-        ) {
-            DestinationPickerFeature()
-        } withDependencies: {
-            $0.filesClient = .previewValue
-        }
-    )
-}
+    #Preview("Folders") {
+        DestinationPickerView(
+            store: Store(
+                initialState: DestinationPickerFeature.State(
+                    serverURL: SampleServer.exampleURL,
+                    items: [FileItem(
+                        name: SampleName.reportPDF,
+                        path: SampleName.documents,
+                        dateModified: .now,
+                        size: 0,
+                        kind: "pdf"
+                    )]
+                )
+            ) {
+                DestinationPickerFeature()
+            } withDependencies: {
+                $0.filesClient = .previewValue
+            }
+        )
+    }
+#endif

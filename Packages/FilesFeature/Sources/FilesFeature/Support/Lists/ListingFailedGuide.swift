@@ -227,7 +227,7 @@ private struct GuidePreview: View {
 
     var body: some View {
         ListingFailedGuide(message: message, reason: reason, failureGuide: failureGuide) {}
-            .environment(\.serverHost, UITestFixture.Host.primary.rawValue)
+            .environment(\.serverHost, SampleServer.host)
             .environment(\.showOffline, SectionOpener {})
             .environment(\.deviceNetwork, network)
             .frame(width: 900, height: 600)

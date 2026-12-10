@@ -109,8 +109,8 @@ public extension AccountServer {
 #Preview("Add account choices") {
     let servers = [
         AccountServer(
-            serverURL: URL(string: "https://\(UITestFixture.Host.primary.rawValue)") ?? URL(fileURLWithPath: "/"),
-            accountNames: [UITestFixture.SignedInAccount.username.rawValue]
+            serverURL: SampleServer.url,
+            accountNames: [SampleName.janeDoe]
         ),
     ]
     VStack(alignment: .leading, spacing: .space12) {
