@@ -630,6 +630,8 @@ previewToolbar.delete	Eliminar
 previewToolbar.share	Partilhar
 previewToolbar.rename	Mudar o nome
 login.serverQuestion	Onde está a sua instância do NextExplorer?
+login.otherServerQuestion	Onde está o outro servidor?
+login.checkingServer	A verificar o servidor
 login.testConnection	Testar ligação
 login.emailField	E-mail
 login.passwordField	Palavra-passe
@@ -695,6 +697,14 @@ login.showPassword	Mostrar senha
 login.hidePassword	Ocultar senha
 browse.breadcrumbHint	Abre esta pasta
 login.serverInfoAccessibility	Sobre a ligação a um servidor
+login.serverInfoQuestion	Tem um servidor?
+login.serverInfoIntro	O NextExplorer liga-se ao seu próprio servidor, gerido por si ou por alguém que conhece.
+login.serverInfoNeedAddress	O endereço web
+login.serverInfoNeedAddressDetail	Como files.example.com
+login.serverInfoNeedAccount	A sua conta
+login.serverInfoNeedAccountDetail	Nome de utilizador ou e-mail e palavra-passe, ou SSO
+login.serverInfoNeedCertificate	Um ficheiro de certificado
+login.serverInfoNeedCertificateDetail	Apenas se disserem que o servidor precisa de um
 login.serverInfoTitle	O que é um servidor?
 login.serverInfoBody	O NextExplorer liga-se ao seu próprio servidor NextExplorer. Um administrador gere o servidor, cria as contas e partilha o respetivo endereço web. Introduza esse endereço para iniciar sessão.\n\nAinda não tem um servidor? O guia de configuração mostra como alojar um.
 login.serverInfoGuide	Abrir guia de configuração
@@ -1442,13 +1452,10 @@ login.stepLogIn	Iniciar sessão
 login.stepCode	Código
 login.serverAddressLabel	Endereço do servidor
 login.serverSubtitle	O endereço onde abre o NextExplorer no navegador.
-login.stepProgress	%1$lld de %2$lld
-login.welcomeBack	Bem-vindo de volta
+login.welcomeBack	Bem-vindo de volta!
 login.codeTitle	Introduza o código
 login.addClientCertificateHint	Só se o servidor o pedir
 login.troubleTitle	Problemas ao iniciar sessão?
-login.lostPhoneTitle	Perdeu o telemóvel?
-login.lostPhoneMessage	Use um dos códigos de recuperação que guardou.
 login.schemeHttpsDetail	Encriptado, recomendado
 login.schemeHttpDetail	Não encriptado, só redes locais
 login.schemeAccessibility	Tipo de ligação
@@ -1480,6 +1487,7 @@ lock.subtitle	Inicie sessão novamente para abrir os seus ficheiros.
 lock.signIn	Iniciar sessão
 lock.otherAccount	Essa é outra conta. Inicie sessão como %@ para desbloquear, ou termine a sessão.
 lock.status	Bloqueado
+lock.selectOrAddAccount	Escolher ou adicionar conta
 lockedSettings.note	%@ está bloqueada. As definições da conta e do servidor voltam depois de iniciar sessão de novo.
 lockedSettings.showLockScreen	Mostrar ecrã de bloqueio
 lockedSettings.accountFooter	Esta conta está bloqueada e a sessão terminou. Inicie sessão de novo no ecrã de bloqueio para ver as definições dela e do servidor.

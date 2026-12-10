@@ -816,7 +816,17 @@ previewToolbar.delete	Törlés
 previewToolbar.share	Megosztás
 previewToolbar.rename	Átnevezés
 login.serverQuestion	Hol van a NextExplorer példánya?
+login.otherServerQuestion	Hol van a másik szerver?
+login.checkingServer	Szerver ellenőrzése
 login.serverInfoAccessibility	A kiszolgálóhoz való csatlakozásról
+login.serverInfoQuestion	Van szervere?
+login.serverInfoIntro	A NextExplorer a saját szerveréhez kapcsolódik, amelyet Ön vagy egy ismerőse üzemeltet.
+login.serverInfoNeedAddress	A webcím
+login.serverInfoNeedAddressDetail	Például files.example.com
+login.serverInfoNeedAccount	Az Ön fiókja
+login.serverInfoNeedAccountDetail	Felhasználónév vagy e-mail és jelszó, vagy SSO
+login.serverInfoNeedCertificate	Egy tanúsítványfájl
+login.serverInfoNeedCertificateDetail	Csak ha azt mondják, hogy a szerver igényli
 login.serverInfoTitle	Mi az a kiszolgáló?
 login.serverInfoBody	A NextExplorer a saját NextExplorer-kiszolgálójához csatlakozik. Egy rendszergazda üzemelteti a kiszolgálót, létrehozza a fiókokat, és megosztja Önnel a webcímét. Adja meg ezt a címet a bejelentkezéshez.\n\nMég nincs kiszolgálója? A beállítási útmutató megmutatja, hogyan üzemeltethet egyet.
 login.serverInfoGuide	Beállítási útmutató megnyitása
@@ -1373,13 +1383,10 @@ login.stepLogIn	Bejelentkezés
 login.stepCode	Kód
 login.serverAddressLabel	Szervercím
 login.serverSubtitle	A cím, amelyen böngészőben megnyitod a NextExplorert.
-login.stepProgress	%1$lld/%2$lld
-login.welcomeBack	Üdv újra
+login.welcomeBack	Üdv újra!
 login.codeTitle	Add meg a kódot
 login.addClientCertificateHint	Csak ha a szerver kéri
 login.troubleTitle	Nem sikerül bejelentkezni?
-login.lostPhoneTitle	Elvesztetted a telefonod?
-login.lostPhoneMessage	Használd az egyik elmentett helyreállítási kódot.
 login.schemeHttpsDetail	Titkosított, ajánlott
 login.schemeHttpDetail	Titkosítatlan, csak helyi hálózat
 login.schemeAccessibility	Kapcsolat típusa
@@ -1411,6 +1418,7 @@ lock.subtitle	Jelentkezz be újra a fájljaid megnyitásához.
 lock.signIn	Bejelentkezés
 lock.otherAccount	Ez egy másik fiók. Jelentkezz be mint %@ a feloldáshoz, vagy jelentkezz ki.
 lock.status	Zárolva
+lock.selectOrAddAccount	Fiók választása vagy hozzáadása
 lockedSettings.note	%@ zárolva van. A fiók- és szerverbeállítások újbóli bejelentkezés után visszatérnek.
 lockedSettings.showLockScreen	Zárolási képernyő megjelenítése
 lockedSettings.accountFooter	Ez a fiók zárolva van, és a munkamenete véget ért. Jelentkezz be újra a zárolási képernyőn, hogy lásd a fiók és a szerver beállításait.

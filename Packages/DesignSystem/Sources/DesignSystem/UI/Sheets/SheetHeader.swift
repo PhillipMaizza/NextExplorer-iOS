@@ -19,6 +19,7 @@ public struct DSSheetHeader: View {
     private let title: String?
     private let tint: Color
     private let closeAccessibilityLabel: String
+    private let closeStyle: DSCloseButton.Style
     private let onClose: () -> Void
     private let back: Back?
     private let leading: AnyView?
@@ -38,6 +39,7 @@ public struct DSSheetHeader: View {
         title: String? = nil,
         tint: Color = .accent,
         closeAccessibilityLabel: String = "Close",
+        closeStyle: DSCloseButton.Style = .sheet,
         back: Back? = nil,
         leading: AnyView? = nil,
         onClose: @escaping () -> Void
@@ -48,6 +50,7 @@ public struct DSSheetHeader: View {
         self.title = title
         self.tint = tint
         self.closeAccessibilityLabel = closeAccessibilityLabel
+        self.closeStyle = closeStyle
         self.onClose = onClose
     }
 
@@ -55,7 +58,12 @@ public struct DSSheetHeader: View {
         VStack(alignment: .leading, spacing: .space16) {
             HStack(spacing: .space8) {
                 if let back {
-                    circleButton(IconKit.back, label: back.accessibilityLabel, action: back.action)
+                    DSCloseButton(
+                        icon: IconKit.back,
+                        style: closeStyle,
+                        accessibilityLabel: back.accessibilityLabel,
+                        action: back.action
+                    )
                 } else if let leading {
                     leading
                 } else {
@@ -68,7 +76,7 @@ public struct DSSheetHeader: View {
 
                 Spacer(minLength: .space8)
 
-                DSCloseButton(style: .sheet, accessibilityLabel: closeAccessibilityLabel, action: onClose)
+                DSCloseButton(style: closeStyle, accessibilityLabel: closeAccessibilityLabel, action: onClose)
             }
 
             if let title {
@@ -78,21 +86,6 @@ public struct DSSheetHeader: View {
                     .lineLimit(Constants.titleLineLimit)
             }
         }
-    }
-
-    private func circleButton(_ glyph: Image, label: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            glyph
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(Color.primaryDS)
-                .frame(width: .iconXSmall, height: .iconXSmall)
-                .padding(.space8)
-                .background(Circle().fill(Color.backgroundSecondary))
-                .dsMinimumHitTarget()
-        }
-        .buttonStyle(DSPressableButtonStyle())
-        .accessibilityLabel(label)
     }
 }
 

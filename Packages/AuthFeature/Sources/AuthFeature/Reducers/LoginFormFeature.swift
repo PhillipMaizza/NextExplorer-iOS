@@ -62,6 +62,7 @@ public struct LoginFormFeature {
         case stepSelected(Page)
         case continueButtonTapped
         case secondFactorRequested
+        case advanceToSecondFactor
         case secondFactorBackButtonTapped
         case codeSubmitButtonTapped
         case submitSucceeded(User, URL)
@@ -225,6 +226,15 @@ public struct LoginFormFeature {
 
             case .secondFactorRequested:
                 state.logError("sign in", .secondFactorRequired, at: now)
+                state.submitPhase = .codeRequired
+                let clock = clock
+                return .run { send in
+                    try await clock.sleep(for: LoginFormConstants.successDisplayDuration)
+                    await send(.advanceToSecondFactor)
+                }
+                .cancellable(id: CancelID.successAdvance, cancelInFlight: true)
+
+            case .advanceToSecondFactor:
                 state.submitPhase = .idle
                 state.code = ""
                 state.codeMode = .authenticator

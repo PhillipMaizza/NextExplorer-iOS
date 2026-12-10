@@ -816,7 +816,17 @@ previewToolbar.delete	Διαγραφή
 previewToolbar.share	Κοινοποίηση
 previewToolbar.rename	Μετονομασία
 login.serverQuestion	Πού βρίσκεται το NextExplorer σας;
+login.otherServerQuestion	Πού είναι ο άλλος διακομιστής;
+login.checkingServer	Έλεγχος του διακομιστή
 login.serverInfoAccessibility	Σχετικά με τη σύνδεση σε διακομιστή
+login.serverInfoQuestion	Έχετε διακομιστή;
+login.serverInfoIntro	Το NextExplorer συνδέεται στον δικό σας διακομιστή, που τον διαχειρίζεστε εσείς ή κάποιος που γνωρίζετε.
+login.serverInfoNeedAddress	Η διεύθυνση ιστού
+login.serverInfoNeedAddressDetail	Όπως files.example.com
+login.serverInfoNeedAccount	Ο λογαριασμός σας
+login.serverInfoNeedAccountDetail	Όνομα χρήστη ή email και κωδικός, ή SSO
+login.serverInfoNeedCertificate	Ένα αρχείο πιστοποιητικού
+login.serverInfoNeedCertificateDetail	Μόνο αν σας πουν ότι το χρειάζεται ο διακομιστής
 login.serverInfoTitle	Τι είναι ο διακομιστής;
 login.serverInfoBody	Το NextExplorer συνδέεται στον δικό σας διακομιστή NextExplorer. Ένας διαχειριστής εκτελεί τον διακομιστή, δημιουργεί λογαριασμούς και μοιράζεται μαζί σας τη διεύθυνση ιστού του. Εισαγάγετε αυτήν τη διεύθυνση για να συνδεθείτε.\n\nΔεν έχετε ακόμη διακομιστή; Ο οδηγός ρύθμισης δείχνει πώς να φιλοξενήσετε έναν.
 login.serverInfoGuide	Άνοιγμα οδηγού ρύθμισης
@@ -1373,13 +1383,10 @@ login.stepLogIn	Σύνδεση
 login.stepCode	Κωδικός
 login.serverAddressLabel	Διεύθυνση διακομιστή
 login.serverSubtitle	Η διεύθυνση όπου ανοίγετε το NextExplorer σε πρόγραμμα περιήγησης.
-login.stepProgress	%1$lld από %2$lld
-login.welcomeBack	Καλώς ήρθατε ξανά
+login.welcomeBack	Καλώς ήρθατε ξανά!
 login.codeTitle	Εισαγάγετε τον κωδικό
 login.addClientCertificateHint	Μόνο αν το ζητήσει ο διακομιστής σας
 login.troubleTitle	Πρόβλημα με τη σύνδεση;
-login.lostPhoneTitle	Χάσατε το τηλέφωνό σας;
-login.lostPhoneMessage	Χρησιμοποιήστε έναν από τους κωδικούς ανάκτησης που αποθηκεύσατε.
 login.schemeHttpsDetail	Κρυπτογραφημένο, προτείνεται
 login.schemeHttpDetail	Μη κρυπτογραφημένο, μόνο τοπικά δίκτυα
 login.schemeAccessibility	Τύπος σύνδεσης
@@ -1411,6 +1418,7 @@ lock.subtitle	Συνδεθείτε ξανά για να ανοίξετε τα α
 lock.signIn	Σύνδεση
 lock.otherAccount	Αυτός είναι άλλος λογαριασμός. Συνδεθείτε ως %@ για ξεκλείδωμα ή αποσυνδεθείτε.
 lock.status	Κλειδωμένο
+lock.selectOrAddAccount	Επιλογή ή προσθήκη λογαριασμού
 lockedSettings.note	Ο λογαριασμός %@ είναι κλειδωμένος. Οι ρυθμίσεις λογαριασμού και διακομιστή επιστρέφουν όταν συνδεθείτε ξανά.
 lockedSettings.showLockScreen	Εμφάνιση οθόνης κλειδώματος
 lockedSettings.accountFooter	Αυτός ο λογαριασμός είναι κλειδωμένος και η συνεδρία του έληξε. Συνδεθείτε ξανά από την οθόνη κλειδώματος για να δείτε τις ρυθμίσεις του και του διακομιστή.

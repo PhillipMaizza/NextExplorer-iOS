@@ -966,6 +966,8 @@ previewToolbar.rename	Rename
 
 # ---- login ----
 login.serverQuestion	Where's your instance of NextExplorer?
+login.otherServerQuestion	Where's the other server?
+login.checkingServer	Checking the server
 login.serverInfoAccessibility	About connecting to a server
 login.serverInfoTitle	What is a server?
 login.serverInfoBody	NextExplorer connects to your own NextExplorer server. An administrator runs the server, creates accounts, and shares its web address with you. Enter that address to sign in.\n\nNo server yet? The setup guide shows you how to host one.
@@ -974,6 +976,14 @@ login.serverInfoSetupTitle	Set up my own
 login.serverInfoAdminTitle	Someone set it up for me
 login.serverInfoAdminBody	Ask them for the server's web address and your account, then enter them here.
 login.serverInfoBack	Back to sign in
+login.serverInfoQuestion	Do you have a server?
+login.serverInfoIntro	NextExplorer connects to your own server, run by you or someone you know.
+login.serverInfoNeedAddress	The web address
+login.serverInfoNeedAddressDetail	Like files.example.com
+login.serverInfoNeedAccount	Your account
+login.serverInfoNeedAccountDetail	Username or email and password, or SSO
+login.serverInfoNeedCertificate	A certificate file
+login.serverInfoNeedCertificateDetail	Only if they say the server needs one
 login.testConnection	Test connection
 login.identifierField	Email or username
 login.passwordField	Password
@@ -1000,6 +1010,7 @@ lock.subtitle	Sign in again to open your files.
 lock.signIn	Sign In
 lock.otherAccount	That's a different account. Sign in as %@ to unlock, or sign out.
 lock.status	Locked
+lock.selectOrAddAccount	Select or Add Account
 lockedSettings.note	%@ is locked. Account and server settings come back after you sign in again.
 lockedSettings.showLockScreen	Show Lock Screen
 lockedSettings.accountFooter	This account is locked and its session has ended. Sign in again from the lock screen to see its settings and the server's.
@@ -1610,13 +1621,10 @@ login.stepLogIn	Log In
 login.stepCode	Code
 login.serverAddressLabel	Server address
 login.serverSubtitle	The address you open NextExplorer at in a browser.
-login.stepProgress	%1$lld of %2$lld
-login.welcomeBack	Welcome back
+login.welcomeBack	Welcome back!
 login.codeTitle	Enter your code
 login.addClientCertificateHint	Only if your server asks for one
 login.troubleTitle	Trouble signing in?
-login.lostPhoneTitle	Lost your phone?
-login.lostPhoneMessage	Use one of the recovery codes you saved.
 login.schemeHttpsDetail	Encrypted, recommended
 login.schemeHttpDetail	Not encrypted, local networks only
 login.schemeAccessibility	Connection type

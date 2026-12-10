@@ -842,7 +842,17 @@ previewToolbar.delete	Smazat
 previewToolbar.share	Sdílet
 previewToolbar.rename	Přejmenovat
 login.serverQuestion	Kde je vaše instance NextExploreru?
+login.otherServerQuestion	Kde je ten druhý server?
+login.checkingServer	Kontrola serveru
 login.serverInfoAccessibility	O připojení k serveru
+login.serverInfoQuestion	Máte server?
+login.serverInfoIntro	NextExplorer se připojuje k vašemu vlastnímu serveru, který provozujete vy nebo někdo, koho znáte.
+login.serverInfoNeedAddress	Webová adresa
+login.serverInfoNeedAddressDetail	Například files.example.com
+login.serverInfoNeedAccount	Váš účet
+login.serverInfoNeedAccountDetail	Uživatelské jméno nebo e-mail a heslo, případně SSO
+login.serverInfoNeedCertificate	Soubor s certifikátem
+login.serverInfoNeedCertificateDetail	Jen pokud vám řeknou, že ho server vyžaduje
 login.serverInfoTitle	Co je server?
 login.serverInfoBody	NextExplorer se připojuje k vašemu vlastnímu serveru NextExplorer. Správce server provozuje, vytváří účty a sdílí s vámi jeho webovou adresu. Zadejte tuto adresu a přihlaste se.\n\nZatím nemáte server? Průvodce nastavením ukáže, jak si ho zřídit.
 login.serverInfoGuide	Otevřít průvodce nastavením
@@ -1452,13 +1462,10 @@ login.stepLogIn	Přihlásit se
 login.stepCode	Kód
 login.serverAddressLabel	Adresa serveru
 login.serverSubtitle	Adresa, na které otevíráte NextExplorer v prohlížeči.
-login.stepProgress	%1$lld z %2$lld
-login.welcomeBack	Vítejte zpět
+login.welcomeBack	Vítejte zpět!
 login.codeTitle	Zadejte kód
 login.addClientCertificateHint	Jen pokud o něj server požádá
 login.troubleTitle	Potíže s přihlášením?
-login.lostPhoneTitle	Ztratili jste telefon?
-login.lostPhoneMessage	Použijte jeden z uložených obnovovacích kódů.
 login.schemeHttpsDetail	Šifrované, doporučeno
 login.schemeHttpDetail	Nešifrované, jen pro místní sítě
 login.schemeAccessibility	Typ připojení
@@ -1494,6 +1501,7 @@ lock.subtitle	Přihlaste se znovu a otevřete své soubory.
 lock.signIn	Přihlásit se
 lock.otherAccount	To je jiný účet. Přihlaste se jako %@ a odemkněte, nebo se odhlaste.
 lock.status	Zamčeno
+lock.selectOrAddAccount	Vybrat nebo přidat účet
 lockedSettings.note	%@ je uzamčen. Nastavení účtu a serveru se vrátí, až se znovu přihlásíte.
 lockedSettings.showLockScreen	Zobrazit zamykací obrazovku
 lockedSettings.accountFooter	Tento účet je uzamčen a jeho relace skončila. Přihlaste se znovu na zamykací obrazovce, abyste viděli jeho nastavení a nastavení serveru.

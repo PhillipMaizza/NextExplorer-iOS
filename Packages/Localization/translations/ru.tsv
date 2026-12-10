@@ -657,6 +657,8 @@ previewToolbar.delete	Удалить
 previewToolbar.share	Поделиться
 previewToolbar.rename	Переименовать
 login.serverQuestion	Где находится ваш экземпляр NextExplorer?
+login.otherServerQuestion	Где находится другой сервер?
+login.checkingServer	Проверка сервера
 login.testConnection	Проверить соединение
 login.emailField	Эл. почта
 login.passwordField	Пароль
@@ -721,6 +723,14 @@ login.showPassword	Показать пароль
 login.hidePassword	Скрыть пароль
 browse.breadcrumbHint	Открывает эту папку
 login.serverInfoAccessibility	О подключении к серверу
+login.serverInfoQuestion	У вас есть сервер?
+login.serverInfoIntro	NextExplorer подключается к вашему собственному серверу, который ведёте вы или ваш знакомый.
+login.serverInfoNeedAddress	Веб-адрес
+login.serverInfoNeedAddressDetail	Например, files.example.com
+login.serverInfoNeedAccount	Ваша учётная запись
+login.serverInfoNeedAccountDetail	Имя пользователя или почта и пароль либо SSO
+login.serverInfoNeedCertificate	Файл сертификата
+login.serverInfoNeedCertificateDetail	Только если вам скажут, что серверу он нужен
 login.serverInfoTitle	Что такое сервер?
 login.serverInfoBody	NextExplorer подключается к вашему собственному серверу NextExplorer. Администратор управляет сервером, создаёт учётные записи и сообщает вам его веб-адрес. Введите этот адрес, чтобы войти.\n\nЕщё нет сервера? Руководство по установке покажет, как разместить свой.
 login.serverInfoGuide	Открыть руководство по установке
@@ -1518,13 +1528,10 @@ login.stepLogIn	Войти
 login.stepCode	Код
 login.serverAddressLabel	Адрес сервера
 login.serverSubtitle	Адрес, по которому вы открываете NextExplorer в браузере.
-login.stepProgress	%1$lld из %2$lld
-login.welcomeBack	С возвращением
+login.welcomeBack	С возвращением!
 login.codeTitle	Введите код
 login.addClientCertificateHint	Только если сервер его запросит
 login.troubleTitle	Не получается войти?
-login.lostPhoneTitle	Потеряли телефон?
-login.lostPhoneMessage	Используйте один из сохранённых кодов восстановления.
 login.schemeHttpsDetail	Зашифровано, рекомендуется
 login.schemeHttpDetail	Без шифрования, только локальные сети
 login.schemeAccessibility	Тип подключения
@@ -1560,6 +1567,7 @@ lock.subtitle	Войдите снова, чтобы открыть файлы.
 lock.signIn	Войти
 lock.otherAccount	Это другая учётная запись. Войдите как %@, чтобы разблокировать, или выйдите.
 lock.status	Заблокировано
+lock.selectOrAddAccount	Выбрать или добавить учётную запись
 lockedSettings.note	%@ заблокирован. Настройки учётной записи и сервера вернутся после повторного входа.
 lockedSettings.showLockScreen	Показать экран блокировки
 lockedSettings.accountFooter	Эта учётная запись заблокирована, и её сеанс завершён. Войдите снова на экране блокировки, чтобы увидеть её настройки и настройки сервера.

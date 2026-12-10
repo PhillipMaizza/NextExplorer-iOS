@@ -842,7 +842,17 @@ previewToolbar.delete	Видалити
 previewToolbar.share	Поділитися
 previewToolbar.rename	Перейменувати
 login.serverQuestion	Де ваш екземпляр NextExplorer?
+login.otherServerQuestion	Де інший сервер?
+login.checkingServer	Перевірка сервера
 login.serverInfoAccessibility	Про підключення до сервера
+login.serverInfoQuestion	У вас є сервер?
+login.serverInfoIntro	NextExplorer підключається до вашого власного сервера, яким керуєте ви або ваш знайомий.
+login.serverInfoNeedAddress	Вебадреса
+login.serverInfoNeedAddressDetail	Наприклад, files.example.com
+login.serverInfoNeedAccount	Ваш обліковий запис
+login.serverInfoNeedAccountDetail	Ім’я користувача або пошта та пароль чи SSO
+login.serverInfoNeedCertificate	Файл сертифіката
+login.serverInfoNeedCertificateDetail	Лише якщо вам скажуть, що сервер його вимагає
 login.serverInfoTitle	Що таке сервер?
 login.serverInfoBody	NextExplorer підключається до вашого власного сервера NextExplorer. Адміністратор запускає сервер, створює облікові записи й ділиться з вами його вебадресою. Введіть цю адресу, щоб увійти.\n\nЩе немає сервера? Посібник із налаштування покаже, як його розгорнути.
 login.serverInfoGuide	Відкрити посібник із налаштування
@@ -1453,13 +1463,10 @@ login.stepLogIn	Увійти
 login.stepCode	Код
 login.serverAddressLabel	Адреса сервера
 login.serverSubtitle	Адреса, за якою ви відкриваєте NextExplorer у браузері.
-login.stepProgress	%1$lld з %2$lld
-login.welcomeBack	З поверненням
+login.welcomeBack	З поверненням!
 login.codeTitle	Введіть код
 login.addClientCertificateHint	Лише якщо сервер його вимагає
 login.troubleTitle	Не вдається увійти?
-login.lostPhoneTitle	Загубили телефон?
-login.lostPhoneMessage	Скористайтеся одним зі збережених кодів відновлення.
 login.schemeHttpsDetail	Зашифровано, рекомендовано
 login.schemeHttpDetail	Без шифрування, лише локальні мережі
 login.schemeAccessibility	Тип підключення
@@ -1495,6 +1502,7 @@ lock.subtitle	Увійдіть знову, щоб відкрити файли.
 lock.signIn	Увійти
 lock.otherAccount	Це інший обліковий запис. Увійдіть як %@, щоб розблокувати, або вийдіть.
 lock.status	Заблоковано
+lock.selectOrAddAccount	Вибрати або додати обліковий запис
 lockedSettings.note	%@ заблоковано. Налаштування облікового запису й сервера повернуться після повторного входу.
 lockedSettings.showLockScreen	Показати екран блокування
 lockedSettings.accountFooter	Цей обліковий запис заблоковано, і його сеанс завершено. Увійдіть знову на екрані блокування, щоб побачити його налаштування й налаштування сервера.

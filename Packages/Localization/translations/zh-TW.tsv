@@ -618,6 +618,8 @@ previewToolbar.delete	刪除
 previewToolbar.share	分享
 previewToolbar.rename	重新命名
 login.serverQuestion	您的 NextExplorer 執行個體在哪裡？
+login.otherServerQuestion	另一台伺服器在哪裡？
+login.checkingServer	正在檢查伺服器
 login.testConnection	測試連線
 login.emailField	電子郵件
 login.passwordField	密碼
@@ -682,6 +684,14 @@ login.showPassword	顯示密碼
 login.hidePassword	隱藏密碼
 browse.breadcrumbHint	開啟此資料夾
 login.serverInfoAccessibility	關於連線到伺服器
+login.serverInfoQuestion	你有伺服器嗎？
+login.serverInfoIntro	NextExplorer 連接到你自己的伺服器，由你或你認識的人營運。
+login.serverInfoNeedAddress	網址
+login.serverInfoNeedAddressDetail	例如 files.example.com
+login.serverInfoNeedAccount	你的帳號
+login.serverInfoNeedAccountDetail	使用者名稱或電子郵件和密碼，或單一登入
+login.serverInfoNeedCertificate	憑證檔案
+login.serverInfoNeedCertificateDetail	僅當對方表示伺服器需要時
 login.serverInfoTitle	什麼是伺服器？
 login.serverInfoBody	NextExplorer 會連線到你自己的 NextExplorer 伺服器。管理員負責運行伺服器、建立帳戶並與你分享其網址。輸入該網址即可登入。\n\n還沒有伺服器？安裝指南會教你如何自行架設。
 login.serverInfoGuide	開啟安裝指南
@@ -1404,13 +1414,10 @@ login.stepLogIn	登入
 login.stepCode	驗證碼
 login.serverAddressLabel	伺服器位址
 login.serverSubtitle	你在瀏覽器中開啟 NextExplorer 的位址。
-login.stepProgress	%1$lld/%2$lld
-login.welcomeBack	歡迎回來
+login.welcomeBack	歡迎回來！
 login.codeTitle	輸入驗證碼
 login.addClientCertificateHint	僅在伺服器要求時
 login.troubleTitle	登入遇到問題？
-login.lostPhoneTitle	手機遺失了？
-login.lostPhoneMessage	使用你儲存的任一復原碼。
 login.schemeHttpsDetail	已加密，建議使用
 login.schemeHttpDetail	未加密，僅限本機網路
 login.schemeAccessibility	連線類型
@@ -1440,6 +1447,7 @@ lock.subtitle	請重新登入以開啟你的檔案。
 lock.signIn	登入
 lock.otherAccount	這是另一個帳號。請以 %@ 身分登入以解鎖，或登出。
 lock.status	已鎖定
+lock.selectOrAddAccount	選擇或新增帳號
 lockedSettings.note	%@ 已鎖定。重新登入後，帳號和伺服器設定會恢復。
 lockedSettings.showLockScreen	顯示鎖定畫面
 lockedSettings.accountFooter	此帳號已鎖定，工作階段已結束。請在鎖定畫面重新登入，以查看其設定和伺服器設定。

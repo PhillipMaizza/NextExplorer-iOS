@@ -16,6 +16,7 @@ struct LoginSecondFactorPage: View {
     var isEmbedded = false
     var presentation = LoginPresentation.firstLaunch
     @FocusState private var isCodeFocused: Bool
+    @Environment(\.screen) private var screen
 
     private enum Constants {
         static let recoveryCodePlaceholder = "XXXXX-XXXXX"
@@ -73,7 +74,7 @@ struct LoginSecondFactorPage: View {
             switch phase {
             case .submitting: isCodeFocused = false
             case .idle: isCodeFocused = true
-            case .success, .failure: break
+            case .success, .codeRequired, .failure: break
             }
         }
     }
@@ -87,31 +88,13 @@ struct LoginSecondFactorPage: View {
         #else
             errorNote
             verifyButton
+            codeModeButton
             if horizontalSizeClass == .compact {
-                if store.codeMode == .recovery {
-                    codeModeButton
-                        .transition(.opacity)
-                }
                 Spacer(minLength: .zero)
-                if store.codeMode == .authenticator {
-                    DSNote(
-                        L10n.Login.lostPhoneMessage,
-                        kind: .info,
-                        title: L10n.Login.lostPhoneTitle,
-                        icon: IconKit.key,
-                        actionTitle: L10n.Login.codeUseRecovery
-                    ) {
-                        store.send(.toggleCodeModeTapped)
-                    }
-                    .accessibilityIdentifier(AccessibilityIdentifiers.Login.codeModeButton)
-                    .transition(.opacity.combined(with: .move(edge: .bottom)))
-                }
                 if store.isSignInLogOffered {
                     LoginDiagnosticsButton(diagnostics: store.diagnostics, isRow: true)
                         .transition(.opacity.combined(with: .move(edge: .bottom)))
                 }
-            } else {
-                codeModeButton
             }
         #endif
     }
@@ -143,14 +126,7 @@ struct LoginSecondFactorPage: View {
     @ViewBuilder
     private var pageHeading: some View {
         #if os(iOS)
-            if horizontalSizeClass == .compact {
-                VStack(alignment: .leading, spacing: .space8) {
-                    Text(L10n.Login.codeTitle)
-                        .type(.headline2)
-                        .accessibilityAddTraits(.isHeader)
-                    intro
-                }
-            } else {
+            if screen.usesPadDesign {
                 serverHeading
                 intro
                     .multilineTextAlignment(.center)
@@ -298,6 +274,7 @@ struct LoginSecondFactorPage: View {
             displayedErrorMessage: state.errorMessage,
             submitButtonRect: .constant(.zero)
         )
+        .environment(\.screen, sizeClass == .regular ? .padPortrait : .phone)
     }
 
     #Preview("Empty") {

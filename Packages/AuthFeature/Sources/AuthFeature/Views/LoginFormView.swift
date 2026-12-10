@@ -55,10 +55,11 @@ public struct LoginFormView: View {
                 #if os(macOS)
                     MacLoginLayout(store: store) { pages }
                 #else
-                    LoginTouchLayout(store: store, onClose: presentation.onClose) { pages }
+                    LoginTouchLayout(store: store, presentation: presentation) { pages(showing: $0) }
                 #endif
             }
         }
+        .resolvingScreen()
         .coordinateSpace(.named(locked == nil ? LoginCoordinateSpace.root : LoginCoordinateSpace.lockedForm))
         .overlay {
             if locked == nil, let floodSeed {
@@ -185,8 +186,12 @@ public struct LoginFormView: View {
     }
 
     private var pages: some View {
+        pages(showing: store.currentPage)
+    }
+
+    private func pages(showing page: LoginFormFeature.Page) -> some View {
         ZStack {
-            if store.currentPage == .server {
+            if page == .server {
                 LoginServerPage(
                     store: store,
                     shouldAutoFocus: shouldAutoFocus,
@@ -196,7 +201,7 @@ public struct LoginFormView: View {
                     presentation: presentation
                 )
                 .transition(.move(edge: .leading).combined(with: .opacity))
-            } else if store.currentPage == .credentials {
+            } else if page == .credentials {
                 LoginCredentialsPage(
                     store: store,
                     horizontalSizeClass: horizontalSizeClass,
@@ -223,7 +228,7 @@ public struct LoginFormView: View {
         }
         .animation(
             DSMotion.pageTransition,
-            value: store.currentPage
+            value: page
         )
     }
 }

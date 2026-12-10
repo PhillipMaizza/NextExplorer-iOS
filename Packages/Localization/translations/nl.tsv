@@ -631,6 +631,8 @@ previewToolbar.delete	Verwijderen
 previewToolbar.share	Delen
 previewToolbar.rename	Naam wijzigen
 login.serverQuestion	Waar staat jouw NextExplorer-instantie?
+login.otherServerQuestion	Waar is de andere server?
+login.checkingServer	Server controleren
 login.testConnection	Verbinding testen
 login.emailField	E-mail
 login.passwordField	Wachtwoord
@@ -695,6 +697,14 @@ login.showPassword	Wachtwoord tonen
 login.hidePassword	Wachtwoord verbergen
 browse.breadcrumbHint	Opent deze map
 login.serverInfoAccessibility	Over verbinden met een server
+login.serverInfoQuestion	Heb je een server?
+login.serverInfoIntro	NextExplorer maakt verbinding met je eigen server, beheerd door jou of iemand die je kent.
+login.serverInfoNeedAddress	Het webadres
+login.serverInfoNeedAddressDetail	Zoals files.example.com
+login.serverInfoNeedAccount	Je account
+login.serverInfoNeedAccountDetail	Gebruikersnaam of e-mail en wachtwoord, of SSO
+login.serverInfoNeedCertificate	Een certificaatbestand
+login.serverInfoNeedCertificateDetail	Alleen als ze zeggen dat de server dat vereist
 login.serverInfoTitle	Wat is een server?
 login.serverInfoBody	NextExplorer maakt verbinding met je eigen NextExplorer-server. Een beheerder beheert de server, maakt accounts aan en deelt het webadres met je. Voer dat adres in om in te loggen.\n\nNog geen server? De installatiegids laat zien hoe je er zelf een host.
 login.serverInfoGuide	Installatiegids openen
@@ -1442,13 +1452,10 @@ login.stepLogIn	Inloggen
 login.stepCode	Code
 login.serverAddressLabel	Serveradres
 login.serverSubtitle	Het adres waarop je NextExplorer in een browser opent.
-login.stepProgress	%1$lld van %2$lld
-login.welcomeBack	Welkom terug
+login.welcomeBack	Welkom terug!
 login.codeTitle	Voer je code in
 login.addClientCertificateHint	Alleen als je server erom vraagt
 login.troubleTitle	Problemen met inloggen?
-login.lostPhoneTitle	Telefoon kwijt?
-login.lostPhoneMessage	Gebruik een van de herstelcodes die je hebt bewaard.
 login.schemeHttpsDetail	Versleuteld, aanbevolen
 login.schemeHttpDetail	Niet versleuteld, alleen lokale netwerken
 login.schemeAccessibility	Verbindingstype
@@ -1480,6 +1487,7 @@ lock.subtitle	Log opnieuw in om je bestanden te openen.
 lock.signIn	Inloggen
 lock.otherAccount	Dat is een ander account. Log in als %@ om te ontgrendelen, of log uit.
 lock.status	Vergrendeld
+lock.selectOrAddAccount	Account kiezen of toevoegen
 lockedSettings.note	%@ is vergrendeld. Account- en serverinstellingen komen terug nadat je opnieuw inlogt.
 lockedSettings.showLockScreen	Toon vergrendelscherm
 lockedSettings.accountFooter	Dit account is vergrendeld en de sessie is beëindigd. Log opnieuw in via het vergrendelscherm om de instellingen en die van de server te zien.

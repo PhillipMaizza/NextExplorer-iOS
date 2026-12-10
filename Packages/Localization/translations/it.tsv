@@ -630,6 +630,8 @@ previewToolbar.delete	Elimina
 previewToolbar.share	Condividi
 previewToolbar.rename	Rinomina
 login.serverQuestion	Dov'è la tua istanza di NextExplorer?
+login.otherServerQuestion	Dov'è l'altro server?
+login.checkingServer	Verifica del server
 login.testConnection	Prova la connessione
 login.emailField	Email
 login.passwordField	Password
@@ -695,6 +697,14 @@ login.showPassword	Mostra password
 login.hidePassword	Nascondi password
 browse.breadcrumbHint	Apre questa cartella
 login.serverInfoAccessibility	Informazioni sulla connessione a un server
+login.serverInfoQuestion	Hai un server?
+login.serverInfoIntro	NextExplorer si collega al tuo server, gestito da te o da qualcuno che conosci.
+login.serverInfoNeedAddress	L'indirizzo web
+login.serverInfoNeedAddressDetail	Per esempio files.example.com
+login.serverInfoNeedAccount	Il tuo account
+login.serverInfoNeedAccountDetail	Nome utente o email e password, oppure SSO
+login.serverInfoNeedCertificate	Un file di certificato
+login.serverInfoNeedCertificateDetail	Solo se ti dicono che il server lo richiede
 login.serverInfoTitle	Cos'è un server?
 login.serverInfoBody	NextExplorer si connette al tuo server NextExplorer. Un amministratore gestisce il server, crea gli account e ti comunica il suo indirizzo web. Inserisci quell'indirizzo per accedere.\n\nNon hai ancora un server? La guida alla configurazione ti mostra come ospitarne uno.
 login.serverInfoGuide	Apri la guida alla configurazione
@@ -1442,13 +1452,10 @@ login.stepLogIn	Accedi
 login.stepCode	Codice
 login.serverAddressLabel	Indirizzo del server
 login.serverSubtitle	L’indirizzo con cui apri NextExplorer nel browser.
-login.stepProgress	%1$lld di %2$lld
-login.welcomeBack	Bentornato
+login.welcomeBack	Bentornato!
 login.codeTitle	Inserisci il codice
 login.addClientCertificateHint	Solo se il server lo richiede
 login.troubleTitle	Problemi ad accedere?
-login.lostPhoneTitle	Hai perso il telefono?
-login.lostPhoneMessage	Usa uno dei codici di recupero che hai salvato.
 login.schemeHttpsDetail	Cifrato, consigliato
 login.schemeHttpDetail	Non cifrato, solo reti locali
 login.schemeAccessibility	Tipo di connessione
@@ -1480,6 +1487,7 @@ lock.subtitle	Accedi di nuovo per aprire i tuoi file.
 lock.signIn	Accedi
 lock.otherAccount	Questo è un altro account. Accedi come %@ per sbloccare, oppure esci.
 lock.status	Bloccato
+lock.selectOrAddAccount	Scegli o aggiungi account
 lockedSettings.note	%@ è bloccato. Le impostazioni dell’account e del server tornano dopo un nuovo accesso.
 lockedSettings.showLockScreen	Mostra schermata di blocco
 lockedSettings.accountFooter	Questo account è bloccato e la sua sessione è terminata. Accedi di nuovo dalla schermata di blocco per vedere le sue impostazioni e quelle del server.

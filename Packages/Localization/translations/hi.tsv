@@ -631,6 +631,8 @@ previewToolbar.delete	हटाएं
 previewToolbar.share	साझा करें
 previewToolbar.rename	नाम बदलें
 login.serverQuestion	आपका NextExplorer इंस्टेंस कहां है?
+login.otherServerQuestion	दूसरा सर्वर कहाँ है?
+login.checkingServer	सर्वर की जाँच हो रही है
 login.testConnection	कनेक्शन जांचें
 login.emailField	ईमेल
 login.passwordField	पासवर्ड
@@ -695,6 +697,14 @@ login.showPassword	पासवर्ड दिखाएँ
 login.hidePassword	पासवर्ड छिपाएँ
 browse.breadcrumbHint	यह फ़ोल्डर खोलता है
 login.serverInfoAccessibility	सर्वर से कनेक्ट करने के बारे में
+login.serverInfoQuestion	क्या आपके पास सर्वर है?
+login.serverInfoIntro	NextExplorer आपके अपने सर्वर से जुड़ता है, जिसे आप या आपका कोई परिचित चलाता है।
+login.serverInfoNeedAddress	वेब पता
+login.serverInfoNeedAddressDetail	जैसे files.example.com
+login.serverInfoNeedAccount	आपका खाता
+login.serverInfoNeedAccountDetail	उपयोगकर्ता नाम या ईमेल और पासवर्ड, या SSO
+login.serverInfoNeedCertificate	प्रमाणपत्र फ़ाइल
+login.serverInfoNeedCertificateDetail	केवल तभी जब बताया जाए कि सर्वर को इसकी ज़रूरत है
 login.serverInfoTitle	सर्वर क्या है?
 login.serverInfoBody	NextExplorer आपके अपने NextExplorer सर्वर से कनेक्ट होता है। एक व्यवस्थापक सर्वर चलाता है, खाते बनाता है और आपके साथ इसका वेब पता साझा करता है। साइन इन करने के लिए वह पता दर्ज करें।\n\nअभी तक सर्वर नहीं है? सेटअप गाइड आपको एक होस्ट करने का तरीका बताती है।
 login.serverInfoGuide	सेटअप गाइड खोलें
@@ -1442,13 +1452,10 @@ login.stepLogIn	साइन इन करें
 login.stepCode	कोड
 login.serverAddressLabel	सर्वर का पता
 login.serverSubtitle	वह पता जिससे आप ब्राउज़र में NextExplorer खोलते हैं।
-login.stepProgress	%2$lld में से %1$lld
-login.welcomeBack	फिर से स्वागत है
+login.welcomeBack	फिर से स्वागत है!
 login.codeTitle	अपना कोड डालें
 login.addClientCertificateHint	सिर्फ़ तब, जब आपका सर्वर मांगे
 login.troubleTitle	साइन इन करने में दिक्कत?
-login.lostPhoneTitle	फ़ोन खो गया?
-login.lostPhoneMessage	अपने सहेजे गए रिकवरी कोड में से एक इस्तेमाल करें।
 login.schemeHttpsDetail	एन्क्रिप्टेड, सुझाया गया
 login.schemeHttpDetail	एन्क्रिप्टेड नहीं, सिर्फ़ लोकल नेटवर्क
 login.schemeAccessibility	कनेक्शन का प्रकार
@@ -1480,6 +1487,7 @@ lock.subtitle	अपनी फ़ाइलें खोलने के लि�
 lock.signIn	साइन इन करें
 lock.otherAccount	यह कोई दूसरा खाता है। अनलॉक करने के लिए %@ के रूप में साइन इन करें, या साइन आउट करें।
 lock.status	लॉक है
+lock.selectOrAddAccount	खाता चुनें या जोड़ें
 lockedSettings.note	%@ लॉक है। फिर से साइन इन करने के बाद खाते और सर्वर की सेटिंग्स वापस आ जाएँगी।
 lockedSettings.showLockScreen	लॉक स्क्रीन दिखाएँ
 lockedSettings.accountFooter	यह खाता लॉक है और इसका सत्र समाप्त हो गया है। इसकी और सर्वर की सेटिंग्स देखने के लिए लॉक स्क्रीन से फिर से साइन इन करें।

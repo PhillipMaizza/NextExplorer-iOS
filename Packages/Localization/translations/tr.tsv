@@ -816,7 +816,17 @@ previewToolbar.delete	Sil
 previewToolbar.share	Paylaş
 previewToolbar.rename	Yeniden Adlandır
 login.serverQuestion	NextExplorer örneğiniz nerede?
+login.otherServerQuestion	Diğer sunucu nerede?
+login.checkingServer	Sunucu denetleniyor
 login.serverInfoAccessibility	Bir sunucuya bağlanma hakkında
+login.serverInfoQuestion	Bir sunucunuz var mı?
+login.serverInfoIntro	NextExplorer, sizin veya tanıdığınız birinin yönettiği kendi sunucunuza bağlanır.
+login.serverInfoNeedAddress	Web adresi
+login.serverInfoNeedAddressDetail	Örneğin files.example.com
+login.serverInfoNeedAccount	Hesabınız
+login.serverInfoNeedAccountDetail	Kullanıcı adı veya e-posta ve parola ya da SSO
+login.serverInfoNeedCertificate	Bir sertifika dosyası
+login.serverInfoNeedCertificateDetail	Yalnızca sunucunun gerektirdiği söylenirse
 login.serverInfoTitle	Sunucu nedir?
 login.serverInfoBody	NextExplorer kendi NextExplorer sunucunuza bağlanır. Sunucuyu bir yönetici çalıştırır, hesapları oluşturur ve web adresini sizinle paylaşır. Oturum açmak için bu adresi girin.\n\nHenüz sunucunuz yok mu? Kurulum kılavuzu nasıl barındıracağınızı gösterir.
 login.serverInfoGuide	Kurulum kılavuzunu aç
@@ -1373,13 +1383,10 @@ login.stepLogIn	Oturum Aç
 login.stepCode	Kod
 login.serverAddressLabel	Sunucu adresi
 login.serverSubtitle	NextExplorer’ı tarayıcıda açtığınız adres.
-login.stepProgress	%1$lld / %2$lld
-login.welcomeBack	Tekrar hoş geldiniz
+login.welcomeBack	Tekrar hoş geldiniz!
 login.codeTitle	Kodu girin
 login.addClientCertificateHint	Yalnızca sunucunuz isterse
 login.troubleTitle	Giriş yapmakta sorun mu var?
-login.lostPhoneTitle	Telefonunuzu mu kaybettiniz?
-login.lostPhoneMessage	Kaydettiğiniz kurtarma kodlarından birini kullanın.
 login.schemeHttpsDetail	Şifreli, önerilen
 login.schemeHttpDetail	Şifresiz, yalnızca yerel ağlar
 login.schemeAccessibility	Bağlantı türü
@@ -1411,6 +1418,7 @@ lock.subtitle	Dosyalarını açmak için yeniden oturum aç.
 lock.signIn	Oturum Aç
 lock.otherAccount	Bu başka bir hesap. Kilidi açmak için %@ olarak oturum aç veya oturumu kapat.
 lock.status	Kilitli
+lock.selectOrAddAccount	Hesap Seç veya Ekle
 lockedSettings.note	%@ kilitli. Yeniden oturum açtığınızda hesap ve sunucu ayarları geri gelir.
 lockedSettings.showLockScreen	Kilit Ekranını Göster
 lockedSettings.accountFooter	Bu hesap kilitli ve oturumu sona erdi. Ayarlarını ve sunucunun ayarlarını görmek için kilit ekranından yeniden oturum açın.

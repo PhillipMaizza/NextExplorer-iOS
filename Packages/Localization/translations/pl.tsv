@@ -657,6 +657,8 @@ previewToolbar.delete	Usuń
 previewToolbar.share	Udostępnij
 previewToolbar.rename	Zmień nazwę
 login.serverQuestion	Gdzie znajduje się Twoja instancja NextExplorer?
+login.otherServerQuestion	Gdzie jest ten drugi serwer?
+login.checkingServer	Sprawdzanie serwera
 login.testConnection	Testuj połączenie
 login.emailField	E-mail
 login.passwordField	Hasło
@@ -721,6 +723,14 @@ login.showPassword	Pokaż hasło
 login.hidePassword	Ukryj hasło
 browse.breadcrumbHint	Otwiera ten folder
 login.serverInfoAccessibility	Informacje o łączeniu z serwerem
+login.serverInfoQuestion	Masz serwer?
+login.serverInfoIntro	NextExplorer łączy się z Twoim własnym serwerem, prowadzonym przez Ciebie lub kogoś, kogo znasz.
+login.serverInfoNeedAddress	Adres internetowy
+login.serverInfoNeedAddressDetail	Na przykład files.example.com
+login.serverInfoNeedAccount	Twoje konto
+login.serverInfoNeedAccountDetail	Nazwa użytkownika lub e-mail i hasło albo SSO
+login.serverInfoNeedCertificate	Plik certyfikatu
+login.serverInfoNeedCertificateDetail	Tylko jeśli usłyszysz, że serwer go wymaga
 login.serverInfoTitle	Czym jest serwer?
 login.serverInfoBody	NextExplorer łączy się z Twoim własnym serwerem NextExplorer. Administrator zarządza serwerem, tworzy konta i udostępnia jego adres internetowy. Wpisz ten adres, aby się zalogować.\n\nNie masz jeszcze serwera? Przewodnik konfiguracji pokaże, jak go uruchomić.
 login.serverInfoGuide	Otwórz przewodnik konfiguracji
@@ -1518,13 +1528,10 @@ login.stepLogIn	Zaloguj się
 login.stepCode	Kod
 login.serverAddressLabel	Adres serwera
 login.serverSubtitle	Adres, pod którym otwierasz NextExplorer w przeglądarce.
-login.stepProgress	%1$lld z %2$lld
-login.welcomeBack	Witaj ponownie
+login.welcomeBack	Witaj ponownie!
 login.codeTitle	Wpisz kod
 login.addClientCertificateHint	Tylko jeśli serwer o niego prosi
 login.troubleTitle	Problem z logowaniem?
-login.lostPhoneTitle	Zgubiłeś telefon?
-login.lostPhoneMessage	Użyj jednego z zapisanych kodów odzyskiwania.
 login.schemeHttpsDetail	Szyfrowane, zalecane
 login.schemeHttpDetail	Nieszyfrowane, tylko sieci lokalne
 login.schemeAccessibility	Typ połączenia
@@ -1560,6 +1567,7 @@ lock.subtitle	Zaloguj się ponownie, aby otworzyć pliki.
 lock.signIn	Zaloguj się
 lock.otherAccount	To inne konto. Zaloguj się jako %@, aby odblokować, lub wyloguj się.
 lock.status	Zablokowane
+lock.selectOrAddAccount	Wybierz lub dodaj konto
 lockedSettings.note	%@ jest zablokowane. Ustawienia konta i serwera wrócą po ponownym zalogowaniu.
 lockedSettings.showLockScreen	Pokaż ekran blokady
 lockedSettings.accountFooter	To konto jest zablokowane, a jego sesja się zakończyła. Zaloguj się ponownie na ekranie blokady, aby zobaczyć jego ustawienia i ustawienia serwera.

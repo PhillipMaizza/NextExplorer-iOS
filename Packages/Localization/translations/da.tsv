@@ -816,7 +816,17 @@ previewToolbar.delete	Slet
 previewToolbar.share	Del
 previewToolbar.rename	Omdøb
 login.serverQuestion	Hvor er din NextExplorer-instans?
+login.otherServerQuestion	Hvor er den anden server?
+login.checkingServer	Tjekker serveren
 login.serverInfoAccessibility	Om forbindelse til en server
+login.serverInfoQuestion	Har du en server?
+login.serverInfoIntro	NextExplorer forbinder til din egen server, som du eller en, du kender, driver.
+login.serverInfoNeedAddress	Webadressen
+login.serverInfoNeedAddressDetail	Som files.example.com
+login.serverInfoNeedAccount	Din konto
+login.serverInfoNeedAccountDetail	Brugernavn eller e-mail og adgangskode, eller SSO
+login.serverInfoNeedCertificate	En certifikatfil
+login.serverInfoNeedCertificateDetail	Kun hvis de siger, at serveren kræver det
 login.serverInfoTitle	Hvad er en server?
 login.serverInfoBody	NextExplorer forbinder til din egen NextExplorer-server. En administrator driver serveren, opretter konti og deler dens webadresse med dig. Indtast adressen for at logge ind.\n\nIngen server endnu? Opsætningsguiden viser, hvordan du hoster en.
 login.serverInfoGuide	Åbn opsætningsguiden
@@ -1373,13 +1383,10 @@ login.stepLogIn	Log ind
 login.stepCode	Kode
 login.serverAddressLabel	Serveradresse
 login.serverSubtitle	Adressen, du åbner NextExplorer på i en browser.
-login.stepProgress	%1$lld af %2$lld
-login.welcomeBack	Velkommen tilbage
+login.welcomeBack	Velkommen tilbage!
 login.codeTitle	Indtast din kode
 login.addClientCertificateHint	Kun hvis din server beder om et
 login.troubleTitle	Problemer med at logge ind?
-login.lostPhoneTitle	Mistet din telefon?
-login.lostPhoneMessage	Brug en af de gendannelseskoder, du gemte.
 login.schemeHttpsDetail	Krypteret, anbefales
 login.schemeHttpDetail	Ikke krypteret, kun lokale netværk
 login.schemeAccessibility	Forbindelsestype
@@ -1411,6 +1418,7 @@ lock.subtitle	Log ind igen for at åbne dine filer.
 lock.signIn	Log ind
 lock.otherAccount	Det er en anden konto. Log ind som %@ for at låse op, eller log ud.
 lock.status	Låst
+lock.selectOrAddAccount	Vælg eller tilføj konto
 lockedSettings.note	%@ er låst. Konto- og serverindstillinger vender tilbage, når du logger ind igen.
 lockedSettings.showLockScreen	Vis låseskærm
 lockedSettings.accountFooter	Denne konto er låst, og dens session er afsluttet. Log ind igen fra låseskærmen for at se dens indstillinger og serverens.

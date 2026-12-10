@@ -43,6 +43,7 @@ public extension LoginFormFeature {
         case idle
         case submitting
         case success
+        case codeRequired
         case failure
     }
 

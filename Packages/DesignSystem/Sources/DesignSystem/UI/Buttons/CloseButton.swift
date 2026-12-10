@@ -1,7 +1,7 @@
 import Localization
 import SwiftUI
 
-extension View {
+public extension View {
     /// Grows a small control's tappable area to the 44pt touch minimum without changing its layout
     /// size or how it draws: the hit region is padded out and the layout padding taken back. The Mac
     /// pointer has no such minimum, so it is a no op there.
@@ -67,12 +67,15 @@ public struct DSCloseButton: View {
     private let style: Style
     private let action: () -> Void
     private let accessibilityLabel: String
+    private let icon: Image
 
     public init(
+        icon: Image = IconKit.close,
         style: Style = .glass,
         accessibilityLabel: String = L10n.Common.close,
         action: @escaping () -> Void
     ) {
+        self.icon = icon
         self.style = style
         self.accessibilityLabel = accessibilityLabel
         self.action = action
@@ -111,7 +114,7 @@ public struct DSCloseButton: View {
     }
 
     private func glyph(_ color: Color) -> some View {
-        IconKit.close
+        icon
             .resizable()
             .scaledToFit()
             .foregroundStyle(color)

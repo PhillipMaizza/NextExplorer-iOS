@@ -25,14 +25,7 @@
         var icon: Image {
             switch self {
             case .https: IconKit.lock
-            case .http: IconKit.warning
-            }
-        }
-
-        var iconColor: Color {
-            switch self {
-            case .https: .secondaryText
-            case .http: .accentText
+            case .http: IconKit.lockOpen
             }
         }
     }
@@ -74,6 +67,7 @@
     struct LoginSchemeMenu: View {
         let store: StoreOf<LoginFormFeature>
         @Binding var isOpen: Bool
+        @Environment(\.screen) private var screen
 
         var body: some View {
             VStack(spacing: .space4) {
@@ -96,6 +90,21 @@
             .accessibilityAddTraits(.isModal)
         }
 
+        private func icon(of scheme: LoginFormFeature.URLScheme) -> some View {
+            scheme.icon
+                .foregroundStyle(Color.secondaryText)
+                .frame(width: .iconSmall)
+                .accessibilityHidden(true)
+        }
+
+        private func checkmark(isShown: Bool) -> some View {
+            IconKit.checkmark
+                .bold()
+                .foregroundStyle(Color.accentText)
+                .opacity(isShown ? 1 : 0)
+                .accessibilityHidden(true)
+        }
+
         private func row(_ scheme: LoginFormFeature.URLScheme) -> some View {
             let isSelected = scheme == store.scheme
             return Button {
@@ -103,19 +112,21 @@
                 isOpen = false
             } label: {
                 HStack(spacing: .space12) {
-                    IconKit.checkmark
-                        .bold()
-                        .foregroundStyle(Color.accentText)
-                        .opacity(isSelected ? 1 : 0)
-                        .accessibilityHidden(true)
+                    if screen.usesPadDesign {
+                        checkmark(isShown: isSelected)
+                    } else {
+                        icon(of: scheme)
+                    }
                     VStack(alignment: .leading, spacing: .space2) {
                         Text(scheme.prefix).type(.body1(.semibold))
                         Text(scheme.detail).type(.body3(.regular), style: .secondary)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    scheme.icon
-                        .foregroundStyle(scheme.iconColor)
-                        .accessibilityHidden(true)
+                    if screen.usesPadDesign {
+                        icon(of: scheme)
+                    } else {
+                        checkmark(isShown: isSelected)
+                    }
                 }
                 .foregroundStyle(Color.primaryDS)
                 .padding(.horizontal, .space12)

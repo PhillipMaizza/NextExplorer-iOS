@@ -18,7 +18,7 @@ extension LoginFormFeature.SubmitPhase {
         switch self {
         case .idle: .idle
         case .submitting: .busy
-        case .success: .success
+        case .success, .codeRequired: .success
         case .failure: .failure
         }
     }

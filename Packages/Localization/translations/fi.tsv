@@ -816,7 +816,17 @@ previewToolbar.delete	Poista
 previewToolbar.share	Jaa
 previewToolbar.rename	Nimeä uudelleen
 login.serverQuestion	Missä NextExplorer-instanssisi on?
+login.otherServerQuestion	Missä toinen palvelin on?
+login.checkingServer	Tarkistetaan palvelinta
 login.serverInfoAccessibility	Palvelimeen yhdistämisestä
+login.serverInfoQuestion	Onko sinulla palvelin?
+login.serverInfoIntro	NextExplorer yhdistää omaan palvelimeesi, jota ylläpidät itse tai joku tuntemasi henkilö.
+login.serverInfoNeedAddress	Verkko-osoite
+login.serverInfoNeedAddressDetail	Esimerkiksi files.example.com
+login.serverInfoNeedAccount	Tilisi
+login.serverInfoNeedAccountDetail	Käyttäjätunnus tai sähköposti ja salasana, tai SSO
+login.serverInfoNeedCertificate	Varmennetiedosto
+login.serverInfoNeedCertificateDetail	Vain jos sinulle sanotaan, että palvelin vaatii sen
 login.serverInfoTitle	Mikä palvelin on?
 login.serverInfoBody	NextExplorer yhdistää omaan NextExplorer-palvelimeesi. Ylläpitäjä ylläpitää palvelinta, luo tilit ja jakaa sen verkko-osoitteen kanssasi. Kirjoita osoite kirjautuaksesi sisään.\n\nEikö palvelinta vielä ole? Asennusopas näyttää, miten sellaisen isännöidään.
 login.serverInfoGuide	Avaa asennusopas
@@ -1373,13 +1383,10 @@ login.stepLogIn	Kirjaudu sisään
 login.stepCode	Koodi
 login.serverAddressLabel	Palvelimen osoite
 login.serverSubtitle	Osoite, jolla avaat NextExplorerin selaimessa.
-login.stepProgress	%1$lld/%2$lld
-login.welcomeBack	Tervetuloa takaisin
+login.welcomeBack	Tervetuloa takaisin!
 login.codeTitle	Anna koodi
 login.addClientCertificateHint	Vain jos palvelin pyytää sitä
 login.troubleTitle	Ongelmia kirjautumisessa?
-login.lostPhoneTitle	Kadotitko puhelimesi?
-login.lostPhoneMessage	Käytä jotakin tallentamistasi palautuskoodeista.
 login.schemeHttpsDetail	Salattu, suositeltu
 login.schemeHttpDetail	Salaamaton, vain paikallisverkot
 login.schemeAccessibility	Yhteyden tyyppi
@@ -1411,6 +1418,7 @@ lock.subtitle	Kirjaudu uudelleen avataksesi tiedostosi.
 lock.signIn	Kirjaudu
 lock.otherAccount	Tämä on eri tili. Kirjaudu tilillä %@ avataksesi lukituksen tai kirjaudu ulos.
 lock.status	Lukittu
+lock.selectOrAddAccount	Valitse tai lisää tili
 lockedSettings.note	%@ on lukittu. Tilin ja palvelimen asetukset palaavat, kun kirjaudut uudelleen.
 lockedSettings.showLockScreen	Näytä lukitusnäyttö
 lockedSettings.accountFooter	Tämä tili on lukittu ja sen istunto on päättynyt. Kirjaudu uudelleen lukitusnäytöstä nähdäksesi sen ja palvelimen asetukset.

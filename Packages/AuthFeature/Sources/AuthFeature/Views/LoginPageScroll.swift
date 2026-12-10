@@ -17,7 +17,7 @@ struct LoginPageScroll<Content: View>: View {
             }
             .onGeometryChange(for: CGFloat.self, of: \.size.height) { scrollHeight = $0 }
             .scrollDismissesKeyboard(.immediately)
-            .background { LoginPageSurface() }
+            .background(Color.regularCard)
         }
     }
 }
