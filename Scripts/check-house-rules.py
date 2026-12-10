@@ -11,6 +11,8 @@ or an oversized file grows, so older code is never blocked; it is fixed when tou
   loading flags         a stored isLoading or hasLoaded; model a DataPhase
   negated platform      #if !os(...); name the platform
   byte streaming        URLSession bytes; download the file instead
+  repeated literal      seconds per hour or day, the middle dot separator or a numeric status check
+                        written again beside the constant that already names it
   raw right click       .rightClick() in a Mac UI test outside MacUITestCase; go through
                         openContextMenu, which scrolls the row in and reads the panel by its identifier
   bool name             a stored Bool not named as a question (is, has, should, can, did...); a server
@@ -85,6 +87,12 @@ WIRE_MODEL = re.compile(r"\b(Codable|Decodable|Encodable)\b")
 DATA_PACKAGES = ("Packages/CoreModels/", "Packages/FilesClient/", "Packages/AuthClient/", "Packages/NetworkClient/")
 NEGATED_PLATFORM = re.compile(r"#(if|elseif)\s+!os\(")
 ITEM_REBUILD = re.compile(r"\bsupportsThumbnail:\s*\w+\.supportsThumbnail\b")
+# Values that already have one home, and the file that is that home.
+SHARED_LITERALS = (
+    (re.compile(r"(?<![\w.])(86_?400|3_?600)(?![\w.])|\b60 \* 60\b"), "TimeInterval.hour or .day", "Support/ByteSize.swift"),
+    (re.compile(r'"[^"]*(\u00b7|\\u\{00B7\})[^"]*"'), "InspectorMetrics.separator", "UI/Regular/InspectorKit.swift"),
+    (re.compile(r"\bstatusCode\s*[=!]=\s*\d{3}\b"), "an HTTPStatus case", "HTTPStatus.swift"),
+)
 BYTE_STREAM = re.compile(r"URLSession\.bytes|\.bytes\((for|from):")
 RIGHT_CLICK = re.compile(r"\.rightClick\(\)")
 MAC_UI_HELPERS = "NextExplorerUITests/MacUITestCase.swift"
@@ -190,6 +198,9 @@ def check_lines(path, lines, content, denylist):
                 findings.append(f"{where}: literal equal to a DS token, use the token: {text.strip()}")
             if SYMBOL_LITERAL.search(code) and not in_preview and not path.endswith(ICON_CATALOG):
                 findings.append(f"{where}: symbol name literal, add it to IconKit: {text.strip()}")
+            for pattern, home, owner in SHARED_LITERALS:
+                if pattern.search(code) and not in_preview and not path.endswith(owner):
+                    findings.append(f"{where}: repeated literal, use {home}: {text.strip()}")
             if ITEM_REBUILD.search(code):
                 findings.append(f"{where}: FileItem rebuilt field by field drops fields, use changing(...)")
             if LOADING_FLAG.search(code) and "{" not in code:

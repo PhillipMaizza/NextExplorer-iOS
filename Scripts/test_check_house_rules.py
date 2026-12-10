@@ -109,6 +109,14 @@ class SourceRuleTests(unittest.TestCase):
     def test_a_negated_platform_check_is_found(self):
         self.assertEqual(len(lines_of(SOURCE, "#if !os(macOS)", "#if os(iOS)")), 1)
 
+    def test_a_literal_with_a_shared_home_is_found(self):
+        lines = ["let day = 86400", "let hour = 60 * 60", 'text.joined(separator: " \u00b7 ")', "if response.statusCode == 401 {"]
+        self.assertEqual(len(lines_of(SOURCE, *lines)), 4)
+
+    def test_the_shared_constants_and_other_numbers_pass(self):
+        lines = ["let day = TimeInterval.day", "let bytes = 3_600_000", "let year = 1 ... 3650", "case 401:"]
+        self.assertEqual(lines_of(SOURCE, *lines), [])
+
     def test_byte_streaming_is_found(self):
         self.assertEqual(len(lines_of(SOURCE, "let (bytes, _) = try await session.bytes(for: request)")), 1)
 

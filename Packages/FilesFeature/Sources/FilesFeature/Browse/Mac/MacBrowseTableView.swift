@@ -265,7 +265,7 @@
             FileItem(
                 name: SampleName.reportPDF,
                 path: "",
-                dateModified: Date().addingTimeInterval(-86_400),
+                dateModified: Date().addingTimeInterval(-TimeInterval.day),
                 size: 182_000,
                 kind: "pdf"
             ),
