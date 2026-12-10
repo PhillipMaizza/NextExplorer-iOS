@@ -24,6 +24,10 @@ public struct VersionedFilesFeature {
         }
     }
 
+    public enum Operation: Sendable {
+        case reloading, writing
+    }
+
     @ObservableState
     public struct State: Equatable {
         public let serverURL: URL
@@ -31,7 +35,11 @@ public struct VersionedFilesFeature {
         public var page: VersionedFilesPage?
         public var offset = 0
         public var phase: DataPhase = .idle
-        public var isReloading = false
+        public var running: Set<Operation> = []
+        public var isReloading: Bool {
+            running.contains(.reloading)
+        }
+
         public var listError: String?
 
         public var expanded: Set<String> = []
@@ -39,7 +47,9 @@ public struct VersionedFilesFeature {
         public var detailErrors: [String: String] = [:]
         public var selection: [String: Set<String>] = [:]
         public var confirmation: Confirmation?
-        public var isWorking = false
+        public var isWorking: Bool {
+            running.contains(.writing)
+        }
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
@@ -87,7 +97,7 @@ public struct VersionedFilesFeature {
 
     private func loadPage(_ state: inout State) -> Effect<Action> {
         if state.phase == .loaded {
-            state.isReloading = true
+            state.running.insert(.reloading)
         } else {
             state.phase = .loading
         }
@@ -146,7 +156,7 @@ public struct VersionedFilesFeature {
 
             case let .pageResponse(.success(page)):
                 state.phase = .loaded
-                state.isReloading = false
+                state.running.remove(.reloading)
                 state.page = page
                 let shownIDs = Set(page.files.map(\.id))
                 state.details = state.details.filter { shownIDs.contains($0.key) }
@@ -160,7 +170,7 @@ public struct VersionedFilesFeature {
                 return .none
 
             case let .pageResponse(.failure(error)):
-                state.isReloading = false
+                state.running.remove(.reloading)
                 if state.phase.hasLoaded {
                     state.listError = error.userMessage
                 } else {
@@ -250,7 +260,7 @@ public struct VersionedFilesFeature {
             case .confirmationConfirmed:
                 guard let confirmation = state.confirmation else { return .none }
                 state.confirmation = nil
-                state.isWorking = true
+                state.running.insert(.writing)
                 state.listError = nil
                 let fileID = confirmation.fileID
                 let ids: [String]? = switch confirmation {
@@ -267,7 +277,7 @@ public struct VersionedFilesFeature {
                 )
 
             case let .deleteResponse(fileID, .success(outcome)):
-                state.isWorking = false
+                state.running.remove(.writing)
                 state.selection[fileID] = nil
                 let effect: Effect<Action>
                 if outcome.remaining > 0 {
@@ -296,7 +306,7 @@ public struct VersionedFilesFeature {
                 return effect
 
             case let .deleteResponse(_, .failure(error)):
-                state.isWorking = false
+                state.running.remove(.writing)
                 state.listError = error.userMessage
                 return .none
             }

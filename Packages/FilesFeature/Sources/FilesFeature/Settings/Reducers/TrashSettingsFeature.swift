@@ -10,6 +10,10 @@ import Foundation
 /// with the disk. Mirrors the web client's `SettingsTrash.vue`.
 @Reducer
 public struct TrashSettingsFeature {
+    public enum Operation: Sendable {
+        case verifying, maintaining
+    }
+
     @ObservableState
     public struct State: Equatable {
         public let serverURL: URL
@@ -39,8 +43,14 @@ public struct TrashSettingsFeature {
         }
 
         public var verification: [TrashVerification]?
-        public var isVerifying = false
-        public var isMaintaining = false
+        public var running: Set<Operation> = []
+        public var isVerifying: Bool {
+            running.contains(.verifying)
+        }
+
+        public var isMaintaining: Bool {
+            running.contains(.maintaining)
+        }
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
@@ -277,7 +287,7 @@ public struct TrashSettingsFeature {
 
             case .verifyTapped:
                 guard !state.isVerifying else { return .none }
-                state.isVerifying = true
+                state.running.insert(.verifying)
                 state.zonesError = nil
                 let serverURL = state.serverURL
                 let filesClient = filesClient
@@ -288,18 +298,18 @@ public struct TrashSettingsFeature {
                 )
 
             case let .verifyResponse(.success(results)):
-                state.isVerifying = false
+                state.running.remove(.verifying)
                 state.verification = results
                 return .none
 
             case let .verifyResponse(.failure(error)):
-                state.isVerifying = false
+                state.running.remove(.verifying)
                 state.zonesError = error.userMessage
                 return .none
 
             case .maintenanceTapped:
                 guard !state.isMaintaining else { return .none }
-                state.isMaintaining = true
+                state.running.insert(.maintaining)
                 state.zonesError = nil
                 let serverURL = state.serverURL
                 let filesClient = filesClient
@@ -313,12 +323,12 @@ public struct TrashSettingsFeature {
                 )
 
             case .maintenanceResponse(.success):
-                state.isMaintaining = false
+                state.running.remove(.maintaining)
                 state.verification = nil
                 return loadZones(&state)
 
             case let .maintenanceResponse(.failure(error)):
-                state.isMaintaining = false
+                state.running.remove(.maintaining)
                 state.zonesError = error.userMessage
                 return .none
             }

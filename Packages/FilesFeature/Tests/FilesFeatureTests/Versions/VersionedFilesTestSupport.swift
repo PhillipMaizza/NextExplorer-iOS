@@ -98,7 +98,7 @@ extension VersionedFilesTestSupport {
     /// The answer to the page read a reload started: it ends the reload and replaces the page.
     func receivePage(_ store: Store, _ page: VersionedFilesPage) async {
         await store.receive(.pageResponse(.success(page))) {
-            $0.isReloading = false
+            $0.running.remove(.reloading)
             $0.page = page
         }
     }

@@ -32,7 +32,7 @@ public struct CreateShareLinkFeature {
         public var serverURL: URL
         public var itemName: String
         public var itemPath: String
-        public var isDirectory: Bool
+        public let isDirectory: Bool
         public var isWritable: Bool
         var shouldCheckWritability: Bool
 

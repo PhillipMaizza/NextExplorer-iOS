@@ -108,12 +108,12 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
 
         await store.send(.confirmationConfirmed) {
             $0.confirmation = nil
-            $0.isWorking = true
+            $0.running.insert(.writing)
         }
         await store.receive(\.deleteResponse) {
-            $0.isWorking = false
+            $0.running.remove(.writing)
             $0.selection = [:]
-            $0.isReloading = true
+            $0.running.insert(.reloading)
         }
         await store.receive(.detailResponse(fileID: "f1", .success(newDetail))) { $0.details["f1"] = newDetail }
         pageGate.open()
@@ -142,13 +142,13 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
 
         await store.send(.confirmationConfirmed) {
             $0.confirmation = nil
-            $0.isWorking = true
+            $0.running.insert(.writing)
         }
         await store.receive(\.deleteResponse) {
-            $0.isWorking = false
+            $0.running.remove(.writing)
             $0.selection = [:]
             $0.details = [:]
-            $0.isReloading = true
+            $0.running.insert(.reloading)
         }
         await receivePage(store, newPage)
 
@@ -171,13 +171,13 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
 
         await store.send(.confirmationConfirmed) {
             $0.confirmation = nil
-            $0.isWorking = true
+            $0.running.insert(.writing)
         }
         await store.receive(\.deleteResponse) {
-            $0.isWorking = false
+            $0.running.remove(.writing)
             $0.expanded = []
             $0.details = [:]
-            $0.isReloading = true
+            $0.running.insert(.reloading)
         }
         await receivePage(store, empty)
 
@@ -197,10 +197,10 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
 
         await store.send(.confirmationConfirmed) {
             $0.confirmation = nil
-            $0.isWorking = true
+            $0.running.insert(.writing)
         }
         await store.receive(\.deleteResponse) {
-            $0.isWorking = false
+            $0.running.remove(.writing)
             $0.listError = "Could not delete."
         }
         #expect(store.state.selection["f1"] == [TestETag.first])
@@ -226,7 +226,7 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
 
         await store
             .send(.deleteResponse(fileID: "f1", .success(VersionsDeletion(deleted: 1, remaining: 0)))) {
-                $0.isReloading = true
+                $0.running.insert(.reloading)
             }
         await store.receive(.pageResponse(.success(emptyLastPage))) {
             $0.page = emptyLastPage
@@ -251,11 +251,11 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
 
         await store.send(.confirmationConfirmed) {
             $0.confirmation = nil
-            $0.isWorking = true
+            $0.running.insert(.writing)
         }
         await store.receive(\.deleteResponse) {
-            $0.isWorking = false
-            $0.isReloading = true
+            $0.running.remove(.writing)
+            $0.running.insert(.reloading)
             $0.listError = L10n.VersionedFiles.deleteFailed
         }
         await receivePage(store, page)
@@ -273,7 +273,7 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
 
         await store.send(.refreshTapped) {
             $0.details = [:]
-            $0.isReloading = true
+            $0.running.insert(.reloading)
         }
         await store.receive(.detailResponse(fileID: "f1", .success(fresh))) { $0.details["f1"] = fresh }
         pageGate.open()
