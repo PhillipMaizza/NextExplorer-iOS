@@ -194,39 +194,37 @@
             let canPaste = store.clipboard != nil && !store.directoryPath.isEmpty
             let selected = store.state.actions(for: store.selectedItems)
             self.init(
-                cut: { store.send(.cutSelectionTapped) },
+                cut: selected.canMove ? { store.send(.cutSelectionTapped) } : nil,
                 copy: { store.send(.copySelectionTapped) },
-                duplicate: { store.send(.duplicateSelectionTapped, animation: DSMotion.listDiff) },
-                undo: { store.send(.undoTapped, animation: DSMotion.listDiff) },
+                duplicate: selected.canDuplicate
+                    ? { store.send(.duplicateSelectionTapped, animation: DSMotion.listDiff) }
+                    : nil,
+                undo: store.undoStack.isEmpty ? nil : { store.send(.undoTapped, animation: DSMotion.listDiff) },
                 paste: {
                     guard canPaste else { return }
                     store.send(.pasteTapped(keepItemsAfterCopy: shouldKeepClipboard), animation: DSMotion.listDiff)
                 },
-                delete: { store.send(.deleteSelectionTapped) },
+                delete: selected.canDelete ? { store.send(.deleteSelectionTapped) } : nil,
                 rename: { store.send(.renameSelectionTapped) },
                 selectAll: { store.send(.tableSelectionChanged(Set(store.displayedItems.map(\.id)))) },
                 getInfo: { store.send(.infoSelectionTapped) },
                 canPaste: canPaste,
-                open: {
-                    if store.isPersonalSpaceSelected {
-                        store.send(.personalSpaceTapped)
-                        return
-                    }
-                    guard let item = store.singleSelectedItem else { return }
-                    open(item)
-                },
+                open: !store.isPersonalSpaceSelected && store.singleSelectedItem == nil
+                    ? nil
+                    : {
+                        if store.isPersonalSpaceSelected {
+                            store.send(.personalSpaceTapped)
+                            return
+                        }
+                        guard let item = store.singleSelectedItem else { return }
+                        open(item)
+                    },
                 copyPath: {
                     let paths = store.displayedItems.filter { store.selectedItemIDs.contains($0.id) }.map(\.id)
                     guard !paths.isEmpty else { return }
                     PlatformPasteboard.copy(paths.joined(separator: "\n"))
                 },
-                redo: { store.send(.redoTapped, animation: DSMotion.listDiff) },
-                canCut: selected.canMove,
-                canDelete: selected.canDelete,
-                canDuplicate: selected.canDuplicate,
-                canOpen: store.isPersonalSpaceSelected || store.singleSelectedItem != nil,
-                canUndo: !store.undoStack.isEmpty,
-                canRedo: !store.redoStack.isEmpty
+                redo: store.redoStack.isEmpty ? nil : { store.send(.redoTapped, animation: DSMotion.listDiff) }
             )
         }
     }

@@ -177,11 +177,7 @@ public struct TrashFolderFeature {
                 return .none
 
             case let .selectionToggled(name):
-                if state.selectedNames.contains(name) {
-                    state.selectedNames.remove(name)
-                } else {
-                    state.selectedNames.insert(name)
-                }
+                state.selectedNames.formSymmetricDifference([name])
                 return .none
 
             case .selectAllTapped:

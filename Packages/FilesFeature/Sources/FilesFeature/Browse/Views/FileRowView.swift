@@ -9,7 +9,6 @@ private enum Constants {
     static let tileRadius: CGFloat = .radiusSmall
     static let chevronSize: CGFloat = .iconXSmall
     static let fullOpacity: Double = 1.0
-    static let halfOpacity: Double = .opacityHalf
 }
 
 struct FileRowView: View {
@@ -176,7 +175,7 @@ struct FileRowView: View {
     var body: some View {
         HStack(spacing: .space12) {
             leadingIcon
-                .opacity(isHidden ? Constants.halfOpacity : Constants.fullOpacity)
+                .opacity(isHidden ? .opacityHalf : Constants.fullOpacity)
                 .previewMatchedSource(matchedSource)
 
             VStack(alignment: .leading, spacing: .space2) {

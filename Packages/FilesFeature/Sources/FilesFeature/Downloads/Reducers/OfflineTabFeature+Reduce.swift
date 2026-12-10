@@ -118,19 +118,11 @@ extension OfflineTabFeature {
             return .none
 
         case let .itemSelectionToggled(id):
-            if state.selectedDownloadIDs.contains(id) {
-                state.selectedDownloadIDs.remove(id)
-            } else {
-                state.selectedDownloadIDs.insert(id)
-            }
+            state.selectedDownloadIDs.formSymmetricDifference([id])
             return .none
 
         case let .pinnedSelectionToggled(path):
-            if state.selectedPinnedPaths.contains(path) {
-                state.selectedPinnedPaths.remove(path)
-            } else {
-                state.selectedPinnedPaths.insert(path)
-            }
+            state.selectedPinnedPaths.formSymmetricDifference([path])
             return .none
 
         case let .selectionSwept(pinnedPaths, downloadIDs):

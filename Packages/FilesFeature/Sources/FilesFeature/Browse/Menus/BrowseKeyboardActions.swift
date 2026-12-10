@@ -3,29 +3,23 @@
 
     /// What the Edit and File menus can do to the focused file table's selection.
     public struct BrowseKeyboardActions {
-        public let cut: () -> Void
+        public let cut: (() -> Void)?
         public let copy: () -> Void
-        public let duplicate: () -> Void
+        public let duplicate: (() -> Void)?
         /// Undoes the last file operation; does nothing when none is waiting.
-        public let undo: () -> Void
+        public let undo: (() -> Void)?
         public let paste: () -> Void
-        public let delete: () -> Void
+        public let delete: (() -> Void)?
         public let rename: () -> Void
         public let selectAll: () -> Void
         public let getInfo: () -> Void
         public let canPaste: Bool
         /// File ▸ Open (⌘O, ⌘↓): opens the one selected item.
-        public var open: () -> Void = {}
+        public var open: (() -> Void)? = {}
         /// Edit ▸ Copy Path (⌥⌘C): the selection's server paths, one per line.
         public var copyPath: () -> Void = {}
         /// Does the last undone operation again; does nothing when none is waiting.
-        public var redo: () -> Void = {}
-        public var canCut = true
-        public var canDelete = true
-        public var canDuplicate = true
-        public var canOpen = true
-        public var canUndo = true
-        public var canRedo = true
+        public var redo: (() -> Void)? = {}
     }
 
     /// The visible Browse screen's sort, for the View menu's Sort By.

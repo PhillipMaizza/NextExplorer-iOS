@@ -1,8 +1,12 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FolderPickerFeature
+import Foundation
 
 protocol ShareRecipientsState {
+    var serverURL: URL { get }
+    var target: ShareTarget { get }
     var shareableUsers: IdentifiedArrayOf<User> { get set }
     var selectedUserIDs: Set<User.ID> { get set }
     var usersPhase: DataPhase { get set }
@@ -19,11 +23,21 @@ extension ShareRecipientsState {
         }
     }
 
-    mutating func toggleUser(_ id: User.ID) {
-        if selectedUserIDs.contains(id) {
-            selectedUserIDs.remove(id)
-        } else {
-            selectedUserIDs.insert(id)
+    /// Specific users needs the list of people to pick from; it loads once per page.
+    mutating func loadUsersIfNeeded<Action>(
+        _ filesClient: @autoclosure () -> FilesClient,
+        as response: @escaping @Sendable (Result<[User], FilesClientError>) -> Action
+    ) -> Effect<Action> {
+        guard target == .users, usersPhase.shouldLoadOnAppear else { return .none }
+        usersPhase = .loading
+        let serverURL = serverURL
+        let client = filesClient()
+        return .run { send in
+            try await send(response(apiResult { try await client.shareableUsers(serverURL) }))
         }
+    }
+
+    mutating func toggleUser(_ id: User.ID) {
+        selectedUserIDs.formSymmetricDifference([id])
     }
 }

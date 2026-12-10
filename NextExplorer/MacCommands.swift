@@ -69,10 +69,10 @@
                     }
                 }
                 .keyboardShortcut("d")
-                .disabled(fileActions.map { !$0.canDuplicate } ?? (duplicateSelection == nil))
-                Button(L10n.Browse.open) { fileActions?.open() }
+                .disabled(fileActions.map { $0.duplicate == nil } ?? (duplicateSelection == nil))
+                Button(L10n.Browse.open) { fileActions?.open?() }
                     .keyboardShortcut("o")
-                    .disabled(fileActions.map { !$0.canOpen } ?? true)
+                    .disabled(fileActions.map { $0.open == nil } ?? true)
                 Button(L10n.Browse.actionGetInfo) {
                     if let fileActions {
                         fileActions.getInfo()
@@ -94,15 +94,15 @@
             CommandGroup(replacing: .undoRedo) {
                 Button(L10n.Menu.undo) { perform(fileActions?.undo, fallback: Selector(("undo:"))) }
                     .keyboardShortcut("z")
-                    .disabled(!isSheetInFront && fileActions.map { !$0.canUndo } ?? false)
+                    .disabled(!isSheetInFront && fileActions.map { $0.undo == nil } ?? false)
                 Button(L10n.Menu.redo) { perform(fileActions?.redo, fallback: Selector(("redo:"))) }
                     .keyboardShortcut("z", modifiers: [.command, .shift])
-                    .disabled(!isSheetInFront && fileActions.map { !$0.canRedo } ?? false)
+                    .disabled(!isSheetInFront && fileActions.map { $0.redo == nil } ?? false)
             }
             CommandGroup(replacing: .pasteboard) {
                 Button(L10n.Browse.actionCut) { perform(fileActions?.cut, fallback: #selector(NSText.cut(_:))) }
                     .keyboardShortcut("x")
-                    .disabled(fileActions.map { !$0.canCut } ?? false)
+                    .disabled(fileActions.map { $0.cut == nil } ?? false)
                 Button(L10n.Browse.actionCopy) { perform(fileActions?.copy, fallback: #selector(NSText.copy(_:))) }
                     .keyboardShortcut("c")
                 Button(L10n.Browse.actionPaste) {
@@ -115,7 +115,7 @@
                 .disabled(fileActions.map { !$0.canPaste } ?? false)
                 Button(L10n.Common.delete) { perform(fileActions?.delete, fallback: #selector(NSText.delete(_:))) }
                     .keyboardShortcut(.delete)
-                    .disabled(fileActions.map { !$0.canDelete } ?? false)
+                    .disabled(fileActions.map { $0.delete == nil } ?? false)
                 Button(L10n.Select.selectAll) { perform(
                     fileActions?.selectAll,
                     fallback: #selector(NSText.selectAll(_:))

@@ -10,17 +10,13 @@
         let uploads: Binding<UploadPicker?>
         @Binding var isGrid: Bool
 
-        private var isAllSelected: Bool {
-            store.hasDisplayedItems && store.selectedItems.count == store.displayedItemCount
-        }
-
         var body: some ToolbarContent {
             PadSelectToolbar(
                 isSelecting: store.isSelecting,
-                isAllSelected: isAllSelected,
+                isAllSelected: store.isAllSelected,
                 canSelect: store.canSelectItems && !store.isSearching,
                 onToggle: toggleSelectMode,
-                onSelectAll: { store.send(isAllSelected ? .deselectAllTapped : .selectAllTapped) }
+                onSelectAll: { store.send(store.isAllSelected ? .deselectAllTapped : .selectAllTapped) }
             )
             if !store.isSelecting {
                 PadToolbarSpacer()

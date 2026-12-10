@@ -20,7 +20,6 @@ private enum Constants {
     static let trailingSpacing: CGFloat = .space4
     static let selectionSize: CGFloat = .size24
     static let selectionRingWidth: CGFloat = .borderWidthStrong
-    static let hiddenOpacity: Double = .opacityHalf
     static let fullOpacity: Double = 1
     static let previewWidth: CGFloat = 180
 }
@@ -60,7 +59,7 @@ struct FolderGridTile<Icon: View>: View {
         VStack(alignment: .leading, spacing: size.isDense ? Constants.denseSpacing : Constants.spacing) {
             icon()
                 .frame(width: iconSide, height: iconSide)
-                .opacity(isHidden ? Constants.hiddenOpacity : Constants.fullOpacity)
+                .opacity(isHidden ? .opacityHalf : Constants.fullOpacity)
                 .previewMatchedSource(matchedSource)
             VStack(alignment: .leading, spacing: Constants.textSpacing) {
                 GridTileName(

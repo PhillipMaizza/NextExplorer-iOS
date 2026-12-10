@@ -183,11 +183,7 @@ public struct TrashFeature {
                 return .none
 
             case let .selectionToggled(id):
-                if state.selectedIDs.contains(id) {
-                    state.selectedIDs.remove(id)
-                } else {
-                    state.selectedIDs.insert(id)
-                }
+                state.selectedIDs.formSymmetricDifference([id])
                 return .none
 
             case .selectAllTapped:

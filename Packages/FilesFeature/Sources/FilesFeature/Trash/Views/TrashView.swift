@@ -4,11 +4,6 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-private enum Constants {
-    /// An item whose volume is gone reads as out of reach.
-    static let unavailableOpacity: Double = .opacityHalf
-}
-
 /// The trash on iPhone and iPad, pushed from the Browse root's Trash row: the Browse rows,
 /// selection and sort, with how long items stay behind the toolbar's info button.
 struct TrashView: View {
@@ -126,7 +121,7 @@ struct TrashView: View {
                 kind: TrashRowText.kind(item.name, isDirectory: item.isDirectory),
                 shouldWrapText: true
             )
-            .opacity(item.isAvailable ? 1 : Constants.unavailableOpacity)
+            .opacity(item.isAvailable ? 1 : TrashColumnMetrics.unavailableOpacity)
         } trailingSwipe: {
             BrowseQuickActionButtons(actions: BrowseQuickAction.trashActions(for: item, store: store), style: .swipe)
         } contextMenu: {

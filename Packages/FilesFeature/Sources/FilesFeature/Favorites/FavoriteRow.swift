@@ -127,11 +127,7 @@ private extension Favorite {
 }
 
 #Preview("List row") {
-    let store = Store(
-        initialState: FavoritesFeature.State(
-            serverURL: SampleServer.url
-        )
-    ) { FavoritesFeature() }
+    let store = FavoritePreviewData.store()
     return DSGroupedList {
         FavoriteListRow(store: store, favorite: .preview, isFirst: true, isLast: false)
         FavoriteListRow(store: store, favorite: .preview, isFirst: false, isLast: true)
@@ -140,11 +136,7 @@ private extension Favorite {
 }
 
 #Preview("Grid cell") {
-    let store = Store(
-        initialState: FavoritesFeature.State(
-            serverURL: SampleServer.url
-        )
-    ) { FavoritesFeature() }
+    let store = FavoritePreviewData.store()
     return FavoriteGridCell(store: store, favorite: .preview)
         .frame(width: 120)
         .padding()

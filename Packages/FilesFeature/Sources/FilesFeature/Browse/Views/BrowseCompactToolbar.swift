@@ -16,18 +16,6 @@
 
         @Environment(\.isRegularLayout) private var isRegularLayout
 
-        private var isPadTable: Bool {
-            #if os(iOS)
-                isRegularLayout
-            #else
-                false
-            #endif
-        }
-
-        private var isAllSelected: Bool {
-            store.hasDisplayedItems && store.selectedItems.count == store.displayedItemCount
-        }
-
         private var menuItems: MoreMenuItems {
             var items: MoreMenuItems = store.clipboard != nil && !store.directoryPath.isEmpty ? .clipboard : []
             guard !store.items.isEmpty else { return items }
@@ -42,17 +30,17 @@
         }
 
         var body: some ToolbarContent {
-            if !isPadTable {
+            if !isRegularLayout {
                 selectSortToolbar(
                     SelectSortState(
                         isSelecting: store.isSelecting,
-                        isAllSelected: isAllSelected,
+                        isAllSelected: store.isAllSelected,
                         menuItems: menuItems,
                         isGridView: viewMode == .grid
                     ),
                     actions: SelectSortActions(
                         toggleSelectMode: { store.send(.selectModeToggled) },
-                        toggleSelectAll: { store.send(isAllSelected ? .deselectAllTapped : .selectAllTapped) },
+                        toggleSelectAll: { store.send(store.isAllSelected ? .deselectAllTapped : .selectAllTapped) },
                         toggleViewMode: onToggleViewMode,
                         trash: showsTrash ? { store.send(.trashTapped) } : nil
                     ),
@@ -65,7 +53,7 @@
                     }
                 }
             }
-            if !isPadTable, !store.isSelecting, store.canAddHere {
+            if !isRegularLayout, !store.isSelecting, store.canAddHere {
                 if #available(iOS 26.0, *) {
                     ToolbarSpacer(.fixed, placement: .topBarTrailing)
                 }

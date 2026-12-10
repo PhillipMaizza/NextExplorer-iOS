@@ -16,20 +16,18 @@ enum TrashColumnMetrics {
     static let deletedByColumnWidth: CGFloat = 100
     static let dateColumnWidth: CGFloat = 116
     static let sizeColumnWidth: CGFloat = 70
-    static let columnSpacing = RegularTableMetrics.columnSpacing
+    /// An item whose volume is gone reads as out of reach.
     static let unavailableOpacity: Double = .opacityHalf
 }
 
-enum TrashColumn: Hashable {
-    case name, location, deletedBy, deletedOn, removed, size
-
+extension TrashSortOption {
     private typealias Metrics = TrashColumnMetrics
 
     static func fit(width: CGFloat) -> TableColumnFit<Self> {
         TableColumnFit(
             width: width,
             nameWidth: Metrics.nameColumnMinWidth,
-            spacing: Metrics.columnSpacing,
+            spacing: RegularTableMetrics.columnSpacing,
             byPriority: byPriority
         )
     }
@@ -53,43 +51,10 @@ enum TrashColumn: Hashable {
     #endif
 
     static let displayOrder: [Self] = [.name, .location, .deletedBy, .deletedOn, .removed, .size]
-
-    var title: String {
-        switch self {
-        case .name: L10n.Sort.name
-        case .location: L10n.Trash.columnOriginalLocation
-        case .deletedBy: L10n.Trash.columnDeletedBy
-        case .deletedOn: L10n.Trash.columnDeletedOn
-        case .removed: L10n.Trash.columnRemoved
-        case .size: L10n.Sort.size
-        }
-    }
-
-    var sortOption: TrashSortOption {
-        switch self {
-        case .name: .name
-        case .deletedOn: .deletedOn
-        case .size: .size
-        case .location: .location
-        case .deletedBy: .deletedBy
-        case .removed: .removed
-        }
-    }
-
-    init(_ option: TrashSortOption) {
-        switch option {
-        case .name: self = .name
-        case .deletedOn: self = .deletedOn
-        case .size: self = .size
-        case .location: self = .location
-        case .deletedBy: self = .deletedBy
-        case .removed: self = .removed
-        }
-    }
 }
 
 struct TrashCell: View {
-    let column: TrashColumn
+    let column: TrashSortOption
     let item: TrashItem
     let now: Date
     let calendar: Calendar
@@ -130,7 +95,7 @@ struct TrashCell: View {
     VStack(alignment: .leading, spacing: .space12) {
         ForEach(store.displayedItems) { item in
             HStack(spacing: .space16) {
-                ForEach(TrashColumn.displayOrder, id: \.self) { column in
+                ForEach(TrashSortOption.displayOrder, id: \.self) { column in
                     TrashCell(column: column, item: item, now: .now, calendar: .current)
                 }
             }

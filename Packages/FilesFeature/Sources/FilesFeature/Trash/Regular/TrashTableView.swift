@@ -131,13 +131,13 @@ struct TrashTableView: View {
         #endif
     }
 
-    private func cell(_ column: TrashColumn, _ item: TrashItem) -> TrashCell {
+    private func cell(_ column: TrashSortOption, _ item: TrashItem) -> TrashCell {
         TrashCell(column: column, item: item, now: date.now, calendar: calendar)
     }
 
     #if os(macOS)
         private var macTable: some View {
-            let columns = TrashColumn.fit(width: width)
+            let columns = TrashSortOption.fit(width: width)
             return Table(store.displayedItems, selection: $selection, sortOrder: sortOrder) {
                 TableColumn(L10n.Sort.name, value: \.name) { item in
                     cell(.name, item)
@@ -179,8 +179,6 @@ struct TrashTableView: View {
                 .measuredTableWidth($width)
                 .backgroundGradient()
                 .clipped()
-                .focused($isFocused)
-                .focusEffectDisabled()
                 .focusedWhenOnTop($isFocused)
                 .disabled(store.isBusy)
                 .onChange(of: store.displayedItems.map(\.id)) { _, ids in selection.formIntersection(ids) }

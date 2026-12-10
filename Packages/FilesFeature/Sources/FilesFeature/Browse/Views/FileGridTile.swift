@@ -12,7 +12,6 @@ private enum Constants {
     static let selectionSize: CGFloat = .size24
     static let selectionRingWidth: CGFloat = .borderWidthStrong
     static let openingDimOpacity: Double = .opacityDim
-    static let hiddenOpacity: Double = .opacityHalf
     static let fullOpacity: Double = 1
     static let previewWidth: CGFloat = 120
     #if os(macOS)
@@ -69,7 +68,7 @@ struct FileGridTile<Picture: View>: View {
             .aspectRatio(isRoomy ? Constants.roomyRatio : Constants.squareRatio, contentMode: .fit)
             .overlay {
                 picture()
-                    .opacity(isHidden ? Constants.hiddenOpacity : Constants.fullOpacity)
+                    .opacity(isHidden ? .opacityHalf : Constants.fullOpacity)
             }
             .overlay {
                 if isOpening {

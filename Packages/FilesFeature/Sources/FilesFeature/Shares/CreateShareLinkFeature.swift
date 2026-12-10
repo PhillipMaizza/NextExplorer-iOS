@@ -218,15 +218,7 @@ public struct CreateShareLinkFeature {
                 state.permissions.showsVersions = target == .users
                 state.permissions.canDownloadVersions = target == .users
                 state.errorMessage = nil
-                guard target == .users, state.usersPhase.shouldLoadOnAppear else { return .none }
-                state.usersPhase = .loading
-                let serverURL = state.serverURL
-                let filesClient = filesClient
-                return .run { send in
-                    try await send(.shareableUsersResponse(apiResult {
-                        try await filesClient.shareableUsers(serverURL)
-                    }))
-                }
+                return state.loadUsersIfNeeded(filesClient, as: Action.shareableUsersResponse)
 
             case let .shareableUsersResponse(result):
                 state.apply(shareableUsers: result)

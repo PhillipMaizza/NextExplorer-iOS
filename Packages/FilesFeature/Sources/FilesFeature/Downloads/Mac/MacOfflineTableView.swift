@@ -49,7 +49,7 @@
                 .width(min: BrowseTableMetrics.nameColumnMinWidth)
                 if columns.shows(.location) {
                     TableColumn(L10n.FileInfo.rowLocation) { cell(.location, $0) }
-                        .width(min: OfflineColumnMetrics.locationColumnMinWidth)
+                        .width(min: BrowseTableMetrics.listLocationColumnMinWidth)
                 }
                 if columns.shows(.size) {
                     TableColumn(L10n.Sort.size, value: \.sortSize) { cell(.size, $0) }
@@ -66,8 +66,6 @@
             .measuredTableWidth($width)
             // The table's scroll view otherwise draws its header material up under the pinned title.
             .clipped()
-            .focused($isFocused)
-            .focusEffectDisabled()
             .focusedWhenOnTop($isFocused)
             .onKeyPress(.return) {
                 guard selection.count == 1, let row = row(for: selection.first, in: rows) else { return .ignored }

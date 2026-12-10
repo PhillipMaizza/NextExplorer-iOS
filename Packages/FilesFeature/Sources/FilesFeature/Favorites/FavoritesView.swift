@@ -289,28 +289,12 @@ struct FavoritesView: FileListModeView {
 
 #Preview {
     FavoritesView(
-        store: Store(
-            initialState: FavoritesFeature.State(
-                serverURL: SampleServer.url
-            )
-        ) {
-            FavoritesFeature()
-        } withDependencies: {
-            $0.filesClient = .previewValue
-        }
+        store: FavoritePreviewData.store { $0.filesClient = .previewValue }
     )
 }
 
 #Preview("Empty") {
     FavoritesView(
-        store: Store(
-            initialState: FavoritesFeature.State(
-                serverURL: SampleServer.url
-            )
-        ) {
-            FavoritesFeature()
-        } withDependencies: {
-            $0.filesClient.favorites = { _ in [] }
-        }
+        store: FavoritePreviewData.store { $0.filesClient.favorites = { _ in [] } }
     )
 }

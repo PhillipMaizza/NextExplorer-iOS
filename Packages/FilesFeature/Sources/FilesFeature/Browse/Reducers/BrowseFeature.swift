@@ -358,15 +358,6 @@ public struct BrowseFeature {
     }
 }
 
-/// An item that sorts folders first then by name: `FileItem` and `SearchResultItem`.
-protocol DirectoryFirstSortable {
-    var name: String { get }
-    var isDirectory: Bool { get }
-}
-
-extension FileItem: DirectoryFirstSortable {}
-extension SearchResultItem: DirectoryFirstSortable {}
-
 extension BrowseFeature {
     func openUploadReview(
         _ source: UploadReviewFeature.PickSource,

@@ -18,12 +18,7 @@ extension BrowseFeature {
             recordUndo(&state, FileUndoEntry(.madeNew(file)))
             syncListingCache(state)
             state.newlyCreatedFileID = file.id
-            let clock = clock
-            return .run { send in
-                try await clock.sleep(for: Constants.previewActionSettleDelay)
-                await send(.rowTapped(file))
-            }
-            .cancellable(id: state.cancelID(.previewDeferredAction), cancelInFlight: true)
+            return sendAfterSettle(state, .rowTapped(file))
 
         case let .newFileResponse(.failure(error)):
             state.isPerformingFileAction = false

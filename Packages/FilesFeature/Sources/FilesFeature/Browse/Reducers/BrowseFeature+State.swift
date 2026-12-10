@@ -212,6 +212,10 @@ public extension BrowseFeature.State {
         FileCategory.of(kind: item.kind, isDirectory: item.isDirectory)
     }
 
+    internal var isAllSelected: Bool {
+        hasDisplayedItems && selectedItems.count == displayedItemCount
+    }
+
     var hasDisplayedItems: Bool {
         guard selectedFolderCategories.isEmpty else { return !filteredItems.isEmpty }
         return preferences.shouldShowHiddenFiles ? !items.isEmpty : items.contains { !isHiddenFileName($0.name) }

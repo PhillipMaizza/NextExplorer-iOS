@@ -131,11 +131,7 @@ extension FavoritesFeature {
             return .none
 
         case let .itemSelectionToggled(id):
-            if state.selectedFavoriteIDs.contains(id) {
-                state.selectedFavoriteIDs.remove(id)
-            } else {
-                state.selectedFavoriteIDs.insert(id)
-            }
+            state.selectedFavoriteIDs.formSymmetricDifference([id])
             return .none
 
         case let .selectionSwept(ids):

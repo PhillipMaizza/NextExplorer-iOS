@@ -49,7 +49,7 @@ struct SkeletonColumn: Identifiable {
     static func search(width _: CGFloat) -> [Self] {
         #if os(macOS)
             let nameWidth = BrowseTableMetrics.nameColumnMinWidth
-            let locationWidth = FavoriteColumnMetrics.locationColumnMinWidth
+            let locationWidth = BrowseTableMetrics.listLocationColumnMinWidth
         #else
             let nameWidth = BrowseTableMetrics.searchNameColumnMinWidth
             let locationWidth = BrowseTableMetrics.searchLocationColumnMinWidth
@@ -67,8 +67,8 @@ struct SkeletonColumn: Identifiable {
     }
 
     static func trash(width: CGFloat) -> [Self] {
-        let fit = TrashColumn.fit(width: width)
-        return TrashColumn.displayOrder.filter { $0 == .name || fit.shows($0) }.map { column in
+        let fit = TrashSortOption.fit(width: width)
+        return TrashSortOption.displayOrder.filter { $0 == .name || fit.shows($0) }.map { column in
             switch column {
             case .name:
                 name(minWidth: TrashColumnMetrics.nameColumnMinWidth)
@@ -97,14 +97,14 @@ struct SkeletonColumn: Identifiable {
     static func favorites(width: CGFloat) -> [Self] {
         let fit = FavoriteColumn.fit(width: width)
         return [name(minWidth: BrowseTableMetrics.nameColumnMinWidth)] + (fit.shows(.location)
-            ? [location(minWidth: FavoriteColumnMetrics.locationColumnMinWidth)]
+            ? [location(minWidth: BrowseTableMetrics.listLocationColumnMinWidth)]
             : [])
     }
 
     static func offline(width: CGFloat) -> [Self] {
         let fit = OfflineColumn.fit(width: width)
         return [name(minWidth: BrowseTableMetrics.nameColumnMinWidth)]
-            + (fit.shows(.location) ? [location(minWidth: OfflineColumnMetrics.locationColumnMinWidth)] : [])
+            + (fit.shows(.location) ? [location(minWidth: BrowseTableMetrics.listLocationColumnMinWidth)] : [])
             + (fit.shows(.size) ? [size()] : [])
     }
 
