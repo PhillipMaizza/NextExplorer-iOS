@@ -15,7 +15,7 @@ struct UploadSettingsView: View {
             title: L10n.UploadSettings.navigationTitle,
             subtitle: L10n.UploadSettings.subtitle,
             unavailableMessage: L10n.UploadSettings.unavailable,
-            form: store.withState { $0 },
+            form: store.state,
             onAppear: { store.send(.onAppear) }
         ) {
             Card {

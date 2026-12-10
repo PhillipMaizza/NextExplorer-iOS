@@ -15,7 +15,7 @@ struct SearchIndexSettingsView: View {
             title: L10n.SearchIndexSettings.navigationTitle,
             subtitle: L10n.SearchIndexSettings.subtitle,
             unavailableMessage: L10n.SearchIndexSettings.unavailable,
-            form: store.withState { $0 },
+            form: store.state,
             onAppear: { store.send(.onAppear) }
         ) {
             Card {

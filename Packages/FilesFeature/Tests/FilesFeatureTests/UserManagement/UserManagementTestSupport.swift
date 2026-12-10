@@ -116,9 +116,6 @@ extension UserManagementTestSupport {
         removeVolume: @escaping @Sendable (String) async throws -> Void = { _ in throw FilesClientError.offline }
     ) -> Store {
         let calls = calls
-        let listCalls = listCalls
-        let featureCalls = featureCalls
-        let volumeLoads = volumeLoads
         return TestStore(initialState: state) {
             UserManagementFeature()
         } withDependencies: {

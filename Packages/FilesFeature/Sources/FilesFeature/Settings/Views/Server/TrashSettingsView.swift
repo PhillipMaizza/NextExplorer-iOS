@@ -15,7 +15,7 @@ struct TrashSettingsView: View {
             title: L10n.TrashSettings.navigationTitle,
             subtitle: L10n.TrashSettings.subtitle,
             unavailableMessage: L10n.TrashSettings.unavailable,
-            form: store.withState { $0 },
+            form: store.state,
             onAppear: { store.send(.onAppear) }
         ) {
             trashCard

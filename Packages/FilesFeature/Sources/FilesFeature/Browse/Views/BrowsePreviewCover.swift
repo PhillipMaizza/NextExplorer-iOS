@@ -38,7 +38,9 @@ struct BrowsePreviewCover: View {
         .environment(\.previewFallback, PreviewFallback(item: item, serverURL: store.serverURL))
         .environment(
             \.previewDownload,
-            store.state.actions(for: item).canDownload ? { store.send(.downloadTapped(item)) } : nil
+            store.state.actions(for: item).canDownload
+                ? PreviewDownload(id: item.id) { store.send(.downloadTapped(item)) }
+                : nil
         )
         // The preview stays put through downloads and renames: their result
         // toasts surface over the cover, and "Open" on a download routes back

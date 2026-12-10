@@ -39,6 +39,7 @@ struct SettingsClientCertificateTests {
     // origin the reducer derives and by delivering its answer, not by running `onAppear` end to end.
 
     @Test
+    @available(*, deprecated, message: "Calls the reducer directly to leave out the rest of the onAppear fan out.")
     func theRowLooksTheCertificateUpForThisServersHostAndPort() async {
         let asked = LockIsolated<[ClientCertificateOrigin]>([])
         let store = TestStore(initialState: state(status: .loading)) {
