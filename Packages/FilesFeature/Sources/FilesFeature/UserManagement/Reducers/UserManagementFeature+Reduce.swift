@@ -66,13 +66,14 @@ extension UserManagementFeature {
 
         case let .userTapped(id):
             guard let user = state.users[id: id] else { return .none }
+            let endPreviousForm: Effect<Action> = id == state.detailUserID ? .none : endUserFormWork(&state)
             state.detailUserID = id
             state.detailTab = .profile
             state.detailErrorMessage = nil
             state.volumes = []
             state.volumesPhase = .idle
             seedProfileForm(&state, from: user)
-            var effects: [Effect<Action>] = []
+            var effects: [Effect<Action>] = [endPreviousForm]
             if state.isUserVolumesEnabled == nil {
                 let serverURL = state.serverURL
                 let filesClient = filesClient
@@ -97,25 +98,9 @@ extension UserManagementFeature {
         case .detailDismissed:
             state.detailUserID = nil
             state.detailErrorMessage = nil
-            state.running.remove(.savingProfile)
-            state.running.remove(.updatingRoles)
             state.userToGrantAdmin = nil
             state.securityResetToConfirm = nil
-            state.running.remove(.resettingSecurity)
-            state.volumeSheet?.isSubmitting = false
-            if state.volumesPhase == .loading {
-                state.volumesPhase = .idle
-            }
-            return .merge(
-                [
-                    .cancel(id: CancelID.saveProfile),
-                    .cancel(id: CancelID.grantRole),
-                    .cancel(id: CancelID.deleteUser),
-                    .cancel(id: CancelID.securityReset),
-                    .cancel(id: CancelID.volumeSave),
-                    .cancel(id: CancelID.volumes),
-                ] + state.volumes.map { .cancel(id: CancelID.volumeRemoval($0.id)) }
-            )
+            return endDetailWork(&state)
 
         case let .detailTabChanged(tab):
             state.detailTab = tab
@@ -209,5 +194,33 @@ extension UserManagementFeature {
         default:
             return reduceRolesResponse(&state, action)
         }
+    }
+}
+
+extension UserManagementFeature {
+    func endUserFormWork(_ state: inout State) -> Effect<Action> {
+        state.running.remove(.savingProfile)
+        state.running.remove(.updatingRoles)
+        state.running.remove(.resettingSecurity)
+        if state.volumesPhase == .loading {
+            state.volumesPhase = .idle
+        }
+        return .merge(
+            .cancel(id: CancelID.saveProfile),
+            .cancel(id: CancelID.grantRole),
+            .cancel(id: CancelID.securityReset),
+            .cancel(id: CancelID.volumes)
+        )
+    }
+
+    func endDetailWork(_ state: inout State) -> Effect<Action> {
+        state.volumeSheet?.isSubmitting = false
+        return .merge(
+            [
+                endUserFormWork(&state),
+                .cancel(id: CancelID.deleteUser),
+                .cancel(id: CancelID.volumeSave),
+            ] + state.volumes.map { .cancel(id: CancelID.volumeRemoval($0.id)) }
+        )
     }
 }
