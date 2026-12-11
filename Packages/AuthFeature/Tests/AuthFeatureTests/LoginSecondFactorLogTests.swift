@@ -25,11 +25,13 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
         }
 
         await store.send(.binding(.set(\.code, TestValue.shortCode))) { $0.code = TestValue.shortCode }
+        await store.receive(\.secondFactor.codeEdited)
         #expect(calls.value.isEmpty)
 
         await store.send(.binding(.set(\.code, TestAccount.totpCode))) { $0.code = TestAccount.totpCode }
-        await store.receive(.codeSubmitButtonTapped) { $0.submitPhase = .submitting }
-        try await Support.finishSuccessfulSubmit(store, clock: clock, user: user)
+        await store.receive(\.secondFactor.codeEdited)
+        await store.receive(.secondFactor(.codeSubmitButtonTapped)) { $0.submitPhase = .submitting }
+        try await Support.finishSuccessfulSubmit(store, clock: clock, user: user, viaSecondFactor: true)
 
         #expect(calls.value == [SecondFactorTOTPCall(url: Support.serverURL, code: TestAccount.totpCode)])
     }
@@ -60,6 +62,7 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
         }
 
         await store.send(.binding(.set(\.code, testCase.typed))) { $0.code = testCase.typed }
+        await store.receive(\.secondFactor.codeEdited)
 
         #expect(calls.value == 0)
     }
@@ -70,12 +73,12 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
         state.errorMessage = TestValue.outdated
         let store = Support.makeStore(state, clock: TestClock())
 
-        await store.send(.toggleCodeModeTapped) {
+        await store.send(.secondFactor(.toggleCodeModeTapped)) {
             $0.codeMode = .recovery
             $0.code = ""
             $0.errorMessage = nil
         }
-        await store.send(.toggleCodeModeTapped) { $0.codeMode = .authenticator }
+        await store.send(.secondFactor(.toggleCodeModeTapped)) { $0.codeMode = .authenticator }
     }
 
     @Test("Toggling the mode cancels the pending dismissal of the error it cleared")
@@ -85,14 +88,14 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             $0.authClient.loginTOTP = { _, _ in throw AuthClientError.invalidCode }
         }
 
-        await store.send(.codeSubmitButtonTapped) { $0.submitPhase = .submitting }
+        await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.submitPhase = .submitting }
         await clock.advance(by: .seconds(0.25))
-        await store.receive(\.submitFailed) {
+        await store.receive(.secondFactor(.codeRejected(.invalidCode))) { $0.code = "" }
+        await store.receive(.secondFactor(.delegate(.failed(.invalidCode)))) {
             $0.submitPhase = .failure
             $0.errorMessage = L10n.Login.errorInvalidCode
-            $0.code = ""
         }
-        await store.send(.toggleCodeModeTapped) {
+        await store.send(.secondFactor(.toggleCodeModeTapped)) {
             $0.codeMode = .recovery
             $0.errorMessage = nil
         }
@@ -129,7 +132,7 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             $0.authClient.loginTOTP = { _, _ in user }
         }
 
-        await store.send(.codeSubmitButtonTapped) { $0.submitPhase = .submitting }
+        await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.submitPhase = .submitting }
         await store.send(.secondFactorBackButtonTapped) {
             $0.currentPage = .credentials
             $0.code = ""
@@ -151,9 +154,10 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
                     .loginTOTP = { _, _ in throw AuthClientError.network("Could not connect to \(Support.host)") }
             }
 
-        await store.send(.codeSubmitButtonTapped) { $0.submitPhase = .submitting }
+        await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.submitPhase = .submitting }
         await clock.advance(by: .seconds(0.25))
-        await store.receive(\.submitFailed) {
+        await store.receive(.secondFactor(.codeRejected(.network("Could not connect to \(Support.host)"))))
+        await store.receive(.secondFactor(.delegate(.failed(.network("Could not connect to \(Support.host)"))))) {
             $0.submitPhase = .failure
             $0.errorMessage = L10n.Login.errorUnreachable
         }

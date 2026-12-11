@@ -54,13 +54,10 @@ public struct LoginFormFeature {
         case serverPageAppeared
         case credentialsPageAppeared(isLocked: Bool)
         case credentialsFocusDelayElapsed(isLocked: Bool)
-        case secondFactorFocusRequested
-        case secondFactorFocusDelayElapsed
         case submitAfterKeyboardDismissed(KeyboardSubmission)
         case errorRevealed(String)
         case invalidFieldHighlightExpired
         case logoLoaded(Data)
-        case toggleCodeModeTapped
         case togglePasswordVisibility
         case testConnectionButtonTapped
         case testConnectionResponse(Result<AuthStatus, AuthClientError>)
@@ -74,13 +71,13 @@ public struct LoginFormFeature {
         case secondFactorRequested
         case advanceToSecondFactor
         case secondFactorBackButtonTapped
-        case codeSubmitButtonTapped
         case submitSucceeded(User, URL)
         case submitFailed(AuthClientError)
         case ssoButtonTapped
         case oidcResponse(Result<User, AuthClientError>, URL)
         case accountAlreadyAdded(String)
         case changeClientCertificateTapped
+        case secondFactor(SecondFactorFeature.Action)
         case certificate(LoginCertificateFeature.Action)
         case delegate(Delegate)
 
@@ -115,6 +112,9 @@ public struct LoginFormFeature {
         Scope(state: \.certificate, action: \.certificate) {
             LoginCertificateFeature()
         }
+        Scope(state: \.secondFactorContext, action: \.secondFactor) {
+            SecondFactorFeature()
+        }
 
         BindingReducer()
             .onChange(of: \.host) { previousHost, editedHost in
@@ -139,7 +139,7 @@ public struct LoginFormFeature {
                 return .concatenate(Self.cancelInFlightWork(), lookUpCertificateInUse(state))
 
             case .binding(\.code):
-                return codeEdited(&state)
+                return .send(.secondFactor(.codeEdited))
 
             case .binding:
                 return .none
@@ -162,15 +162,6 @@ public struct LoginFormFeature {
                 credentialsFocusDelayElapsed(&state, isLocked: isLocked)
                 return .none
 
-            case .secondFactorFocusRequested:
-                state.focusedField = nil
-                return focusAfterPageSettles(.secondFactorFocusDelayElapsed)
-
-            case .secondFactorFocusDelayElapsed:
-                guard state.currentPage == .secondFactor else { return .none }
-                state.focusedField = .code
-                return .none
-
             case let .submitAfterKeyboardDismissed(submission):
                 return submitAfterKeyboardDismissed(submission)
 
@@ -183,12 +174,6 @@ public struct LoginFormFeature {
 
             case let .logoLoaded(imageData):
                 state.logoImageData = imageData
-                return .none
-
-            case .toggleCodeModeTapped:
-                state.codeMode = state.codeMode == .authenticator ? .recovery : .authenticator
-                state.code = ""
-                state.errorMessage = nil
                 return .none
 
             case .togglePasswordVisibility:
@@ -294,13 +279,11 @@ public struct LoginFormFeature {
                 state.currentPage = .secondFactor
                 return .none
 
-            case .codeSubmitButtonTapped:
-                return codeSubmitted(&state)
+            case let .submitSucceeded(user, url), let .secondFactor(.delegate(.signedIn(user, url))):
+                return signedIn(&state, user, url)
 
-            case let .submitSucceeded(user, url):
-                state.diagnostics.record("sign in: signed in", at: now)
-                state.submitPhase = .success
-                return handOff(clock, user, url, id: .successAdvance)
+            case let .secondFactor(.delegate(.failed(error))):
+                return submitFailed(&state, error)
 
             case let .submitFailed(error):
                 return submitFailed(&state, error)
@@ -354,7 +337,7 @@ public struct LoginFormFeature {
             case .certificate(.delegate(.installed)):
                 return .send(.testConnectionButtonTapped)
 
-            case .certificate:
+            case .certificate, .secondFactor:
                 return .none
 
             case .delegate:

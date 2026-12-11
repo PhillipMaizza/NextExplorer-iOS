@@ -51,7 +51,7 @@ struct LoginSecondFactorPage: View {
                         isWorking: store.submitPhase == .submitting,
                         confirmIdentifier: AccessibilityIdentifiers.Login.codeSubmitButton,
                         onCancel: dialogCancel,
-                        onConfirm: { store.send(.codeSubmitButtonTapped) }
+                        onConfirm: { store.send(.secondFactor(.codeSubmitButtonTapped)) }
                     )
                 } else {
                     pageControls
@@ -64,7 +64,7 @@ struct LoginSecondFactorPage: View {
         }
         .onChange(of: store.focusedField) { _, field in isCodeFocused = field == .code }
         .onChange(of: isCodeFocused) { _, isFocused in store.focusedField = isFocused ? .code : nil }
-        .task(id: store.codeMode) { store.send(.secondFactorFocusRequested) }
+        .task(id: store.codeMode) { store.send(.secondFactor(.focusRequested)) }
         // The keyboard leaves before the button collapses, so the button is where the flood starts,
         // and comes back once a failed check has settled so the next attempt needs no extra tap.
         .onChange(of: store.submitPhase) { _, phase in
@@ -164,13 +164,13 @@ struct LoginSecondFactorPage: View {
 
     private var codeModeButton: some View {
         #if os(macOS)
-            Button(store.codeMode.switchTitle) { store.send(.toggleCodeModeTapped) }
+            Button(store.codeMode.switchTitle) { store.send(.secondFactor(.toggleCodeModeTapped)) }
                 .buttonStyle(.regularDS(.tertiary, size: .small))
                 .frame(maxWidth: .infinity)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Login.codeModeButton)
         #else
             LoginLinkButton(title: store.codeMode.switchTitle) {
-                store.send(.toggleCodeModeTapped)
+                store.send(.secondFactor(.toggleCodeModeTapped))
             }
             .frame(maxWidth: .infinity)
             .accessibilityIdentifier(AccessibilityIdentifiers.Login.codeModeButton)
@@ -206,7 +206,7 @@ struct LoginSecondFactorPage: View {
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
                 .submitLabel(.go)
-                .onSubmit { store.send(.codeSubmitButtonTapped) }
+                .onSubmit { store.send(.secondFactor(.codeSubmitButtonTapped)) }
                 .focused($isCodeFocused)
                 .accessibilityLabel(L10n.Login.codeField)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Login.codeField)
@@ -223,7 +223,7 @@ struct LoginSecondFactorPage: View {
             isCollapsed: isCollapsed,
             style: phase.buttonStyle,
             size: .medium,
-            action: { store.send(.codeSubmitButtonTapped) }
+            action: { store.send(.secondFactor(.codeSubmitButtonTapped)) }
         ) {
             LoginPhaseGlyph(glyph: phase.glyph, idleTitle: L10n.Login.codeSubmit, successColor: .onAccent)
         }

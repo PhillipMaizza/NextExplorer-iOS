@@ -25,19 +25,6 @@ extension LoginFormFeature {
         return .concatenate(Self.cancelInFlightWork(), lookUpCertificateInUse(state))
     }
 
-    func codeEdited(_ state: inout State) -> Effect<Action> {
-        switch state.codeMode {
-        case .recovery:
-            state.code = String(state.code.prefix(LoginFormConstants.maxRecoveryCodeLength))
-            return .none
-        case .authenticator:
-            state.code = CredentialRules.authenticatorCode(state.code)
-            guard state.code.count == CredentialRules.authenticatorCodeLength,
-                  state.submitPhase == .idle else { return .none }
-            return .send(.codeSubmitButtonTapped)
-        }
-    }
-
     func statusReceived(_ state: inout State, _ status: AuthStatus) -> Effect<Action> {
         state.authStatus = status
         state.diagnostics.record(
@@ -99,29 +86,10 @@ extension LoginFormFeature {
         .cancellable(id: CancelID.submit, cancelInFlight: true)
     }
 
-    func codeSubmitted(_ state: inout State) -> Effect<Action> {
-        let code = state.code.trimmed
-        guard state.currentPage == .secondFactor,
-              state.submitPhase == .idle,
-              !code.isEmpty,
-              let url = Self.normalizedURL(scheme: state.scheme, host: state.host)
-        else {
-            return .none
-        }
-        state.submitPhase = .submitting
-        state.clearError()
-        state.diagnostics.record("code: sending, \(LoginDiagnostics.describe(code: code))", at: now)
-        let authClient = authClient
-        let clock = clock
-        return .run { send in
-            async let result = Self.result { try await authClient.loginTOTP(url, code) }
-            try? await clock.sleep(for: LoginFormConstants.minimumSpinnerDuration)
-            switch await result {
-            case let .success(user): await send(.submitSucceeded(user, url))
-            case let .failure(error): await send(.submitFailed(error))
-            }
-        }
-        .cancellable(id: CancelID.submit, cancelInFlight: true)
+    func signedIn(_ state: inout State, _ user: User, _ url: URL) -> Effect<Action> {
+        state.diagnostics.record("sign in: signed in", at: now)
+        state.submitPhase = .success
+        return handOff(clock, user, url, id: .successAdvance)
     }
 
     func submitFailed(_ state: inout State, _ error: AuthClientError) -> Effect<Action> {
@@ -129,11 +97,6 @@ extension LoginFormFeature {
         state.submitPhase = .failure
         if error == .secondFactorExpired {
             state.currentPage = .credentials
-            state.code = ""
-            state.codeMode = .authenticator
-        }
-        if error == .invalidCode, state.codeMode == .authenticator {
-            state.code = ""
         }
         state.errorMessage = Self.message(for: error)
         switch error {

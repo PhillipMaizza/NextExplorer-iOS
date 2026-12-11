@@ -86,8 +86,8 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
                 }
             }
 
-        await store.send(.codeSubmitButtonTapped) { $0.submitPhase = .submitting }
-        try await Support.finishSuccessfulSubmit(store, clock: clock, user: user)
+        await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.submitPhase = .submitting }
+        try await Support.finishSuccessfulSubmit(store, clock: clock, user: user, viaSecondFactor: true)
 
         #expect(calls.value == [SecondFactorTOTPCall(url: Support.serverURL, code: testCase.sentCode)])
         #expect(store.state.diagnostics.entries == [
@@ -158,14 +158,21 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             $0.authClient.loginTOTP = { [error = testCase.error] _, _ in throw error }
         }
 
-        await store.send(.codeSubmitButtonTapped) { $0.submitPhase = .submitting }
+        await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.submitPhase = .submitting }
         await clock.advance(by: .seconds(0.25))
-        await store.receive(\.submitFailed) {
+        let resetsCode = testCase.expectedCode != testCase.code || testCase.expectedMode != testCase.mode
+        if resetsCode {
+            await store.receive(.secondFactor(.codeRejected(testCase.error))) {
+                $0.code = testCase.expectedCode
+                $0.codeMode = testCase.expectedMode
+            }
+        } else {
+            await store.receive(.secondFactor(.codeRejected(testCase.error)))
+        }
+        await store.receive(.secondFactor(.delegate(.failed(testCase.error)))) {
             $0.submitPhase = .failure
             $0.errorMessage = testCase.message
             $0.currentPage = testCase.page
-            $0.code = testCase.expectedCode
-            $0.codeMode = testCase.expectedMode
         }
         let highlight: LoginFormFeature.InvalidFieldHighlight? = testCase.page == .credentials ? .identifier : nil
         await Support.revealError(store, clock: clock, message: testCase.message, highlighting: highlight)
@@ -206,7 +213,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             }
         }
 
-        await store.send(.codeSubmitButtonTapped)
+        await store.send(.secondFactor(.codeSubmitButtonTapped))
 
         #expect(calls.value == 0)
         #expect(store.state.diagnostics.entries.isEmpty)
@@ -223,9 +230,9 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             }
         }
 
-        await store.send(.codeSubmitButtonTapped) { $0.submitPhase = .submitting }
-        await store.send(.codeSubmitButtonTapped)
-        try await Support.finishSuccessfulSubmit(store, clock: clock, user: user)
+        await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.submitPhase = .submitting }
+        await store.send(.secondFactor(.codeSubmitButtonTapped))
+        try await Support.finishSuccessfulSubmit(store, clock: clock, user: user, viaSecondFactor: true)
 
         #expect(calls.value == [SecondFactorTOTPCall(url: Support.serverURL, code: TestAccount.totpCode)])
     }
@@ -263,6 +270,11 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             clock: TestClock()
         )
 
-        await store.send(.binding(.set(\.code, input.typed))) { $0.code = input.expected }
+        await store.send(.binding(.set(\.code, input.typed))) { $0.code = input.typed }
+        if input.expected == input.typed {
+            await store.receive(\.secondFactor.codeEdited)
+        } else {
+            await store.receive(\.secondFactor.codeEdited) { $0.code = input.expected }
+        }
     }
 }
