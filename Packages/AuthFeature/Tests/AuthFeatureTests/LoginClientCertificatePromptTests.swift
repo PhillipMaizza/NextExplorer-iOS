@@ -27,6 +27,7 @@ struct LoginClientCertificatePromptTests: LoginClientCertificateSupport {
             $0.connectionPhase = .success
             $0.authStatus = passwordOnly
         }
+        await store.receive(\.certificate.lookUpRequested)
         await store.receive(\.certificate.inUseLoaded) { $0.certificate.inUse = summary }
         await store.send(.changeClientCertificateTapped)
         await store.receive(\.certificate.changeTapped) {
@@ -52,6 +53,7 @@ struct LoginClientCertificatePromptTests: LoginClientCertificateSupport {
             $0.host = "\(TestHost.server):844"
             $0.certificate.prompt = nil
         }
+        await store.receive(\.certificate.lookUpRequested)
         await store.receive(\.certificate.inUseLoaded) { $0.certificate.inUse = nil }
     }
 

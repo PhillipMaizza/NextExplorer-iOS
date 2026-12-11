@@ -85,4 +85,42 @@ struct LoginCertificateFeatureTests: LoginClientCertificateSupport {
         ))
         await store.send(.sheet(.dismiss)) { $0.sheet = nil }
     }
+
+    @Test("A lookup reports the certificate installed for the origin when it differs from the one shown")
+    func lookUpReportsTheInstalledCertificate() async {
+        let store = makeStore(.init(), certificates: [origin: summary])
+        await store.send(.lookUpRequested(origin))
+        await store.receive(\.inUseLoaded) { $0.inUse = summary }
+    }
+
+    @Test("A lookup that finds what is already shown stays quiet")
+    func lookUpWithNoChangeStaysQuiet() async {
+        let store = makeStore(.init(inUse: summary), certificates: [origin: summary])
+        await store.send(.lookUpRequested(origin))
+    }
+
+    @Test("A lookup that finds no certificate clears the one shown")
+    func lookUpWithNoCertificateClears() async {
+        let store = makeStore(.init(inUse: summary))
+        await store.send(.lookUpRequested(origin))
+        await store.receive(\.inUseLoaded) { $0.inUse = nil }
+    }
+
+    @Test("An address with no origin stops a lookup still running for the one before")
+    func missingOriginCancelsTheRunningLookup() async {
+        let gate = AsyncGate()
+        let found = summary
+        let store = TestStore(initialState: LoginCertificateFeature.State()) {
+            LoginCertificateFeature()
+        } withDependencies: {
+            $0.clientCertificateClient.summary = { _ in
+                try? await gate.wait()
+                return found
+            }
+        }
+        await store.send(.lookUpRequested(origin))
+        await store.send(.lookUpRequested(nil))
+        gate.open()
+        await store.finish()
+    }
 }

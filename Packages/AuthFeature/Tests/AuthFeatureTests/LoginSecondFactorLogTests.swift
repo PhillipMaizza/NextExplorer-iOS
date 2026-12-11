@@ -215,6 +215,7 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             $0.connectionPhase = .failure
             $0.errorMessage = L10n.Login.errorServer(502)
         }
+        await store.receive(\.certificate.lookUpRequested)
         await Support.revealError(store, clock: clock, message: L10n.Login.errorServer(502))
         await clock.advance(by: .seconds(1))
         await store.receive(\.revertToIdle) { $0.connectionPhase = .idle }
@@ -238,6 +239,7 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             $0.connectionPhase = .success
             $0.authStatus = Support.passwordOnly
         }
+        await store.receive(\.certificate.lookUpRequested)
         await clock.advance(by: .seconds(0.5))
         await store.receive(\.advanceToCredentials) { $0.currentPage = .credentials }
 

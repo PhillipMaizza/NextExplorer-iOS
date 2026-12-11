@@ -48,6 +48,7 @@ struct LoginBrandingTests {
             $0.authStatus = status
             $0.connectionPhase = .success
         }
+        await store.receive(\.certificate.lookUpRequested)
         await store.receive(\.brandingLoaded) { $0.branding = custom }
         await store.receive(\.logoLoaded) { $0.logoImageData = logoBytes }
         await clock.advance(by: .seconds(0.5))
@@ -60,6 +61,7 @@ struct LoginBrandingTests {
             $0.branding = nil
             $0.logoImageData = nil
         }
+        await store.receive(\.certificate.lookUpRequested)
     }
 
     @Test("A logo the server refuses to serve leaves the monogram: no image data is kept")
@@ -71,6 +73,7 @@ struct LoginBrandingTests {
             $0.authStatus = status
             $0.connectionPhase = .success
         }
+        await store.receive(\.certificate.lookUpRequested)
         await store.receive(\.brandingLoaded) { $0.branding = custom }
         await clock.advance(by: .seconds(0.5))
         await store.receive(\.advanceToCredentials) { $0.currentPage = .credentials }
@@ -89,6 +92,7 @@ struct LoginBrandingTests {
                 $0.authStatus = status
                 $0.connectionPhase = .success
             }
+            await store.receive(\.certificate.lookUpRequested)
             await clock.advance(by: .seconds(0.5))
             await store.receive(\.advanceToCredentials) { $0.currentPage = .credentials }
         }

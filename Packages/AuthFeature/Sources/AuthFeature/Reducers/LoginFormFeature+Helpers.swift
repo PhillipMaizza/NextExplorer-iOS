@@ -9,14 +9,7 @@ import NetworkClient
 
 extension LoginFormFeature {
     func lookUpCertificateInUse(_ state: State) -> Effect<Action> {
-        guard let origin = Self.origin(scheme: state.scheme, host: state.host) else { return .none }
-        return .run { [client = clientCertificateClient, shown = state.certificate.inUse] send in
-            let summary = await client.summary(origin)
-            if summary != shown {
-                await send(.certificate(.inUseLoaded(summary)))
-            }
-        }
-        .cancellable(id: CancelID.certificateLookup, cancelInFlight: true)
+        .send(.certificate(.lookUpRequested(Self.origin(scheme: state.scheme, host: state.host))))
     }
 
     static func certificatePrompt(for error: AuthClientError, scheme: URLScheme, host: String) -> CertificatePrompt? {

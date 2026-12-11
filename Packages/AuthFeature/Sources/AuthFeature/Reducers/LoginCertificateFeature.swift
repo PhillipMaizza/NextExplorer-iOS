@@ -5,6 +5,10 @@ import NetworkClient
 
 @Reducer
 public struct LoginCertificateFeature {
+    enum CancelID {
+        case lookup
+    }
+
     @ObservableState
     public struct State: Equatable {
         public var prompt: LoginFormFeature.CertificatePrompt?
@@ -25,6 +29,7 @@ public struct LoginCertificateFeature {
     public enum Action: Equatable, Sendable {
         case buttonTapped
         case changeTapped(ClientCertificateOrigin)
+        case lookUpRequested(ClientCertificateOrigin?)
         case inUseLoaded(ClientCertificateSummary?)
         case sheet(PresentationAction<ClientCertificateFeature.Action>)
         case delegate(Delegate)
@@ -33,6 +38,8 @@ public struct LoginCertificateFeature {
             case installed
         }
     }
+
+    @Dependency(\.clientCertificateClient) var clientCertificateClient
 
     public init() {}
 
@@ -50,6 +57,16 @@ public struct LoginCertificateFeature {
                     status: state.inUse.map(ClientCertificateFeature.Status.installed) ?? .loading
                 )
                 return .none
+
+            case let .lookUpRequested(origin):
+                guard let origin else { return .cancel(id: CancelID.lookup) }
+                return .run { [client = clientCertificateClient, shown = state.inUse] send in
+                    let summary = await client.summary(origin)
+                    if summary != shown {
+                        await send(.inUseLoaded(summary))
+                    }
+                }
+                .cancellable(id: CancelID.lookup, cancelInFlight: true)
 
             case let .inUseLoaded(summary):
                 state.inUse = summary

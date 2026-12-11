@@ -28,6 +28,7 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
         )
 
         await store.send(.backButtonTapped) { $0.currentPage = .server }
+        await store.receive(\.certificate.lookUpRequested)
     }
 
     @Test("The certificate stays while the origin does, and follows it when it changes")
@@ -41,13 +42,16 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
         await store.send(.binding(.set(\.host, "\(TestHost.serverWithPort)/"))) {
             $0.host = "\(TestHost.serverWithPort)/"
         }
+        await store.receive(\.certificate.lookUpRequested)
         await store.send(.binding(.set(\.host, TestHost.nextExplorer))) {
             $0.host = TestHost.nextExplorer
         }
+        await store.receive(\.certificate.lookUpRequested)
         await store.receive(\.certificate.inUseLoaded) { $0.certificate.inUse = nil }
         await store.send(.binding(.set(\.host, TestHost.serverWithPort))) {
             $0.host = TestHost.serverWithPort
         }
+        await store.receive(\.certificate.lookUpRequested)
         await store.receive(\.certificate.inUseLoaded) { $0.certificate.inUse = summary }
     }
 
@@ -89,6 +93,7 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
             $0.errorMessage = failure.message
             $0.certificate.prompt = .init(origin: origin, kind: failure.kind)
         }
+        await store.receive(\.certificate.lookUpRequested)
         await LoginFormTestSupport.revealError(store, clock: clock, message: failure.message)
         await clock.advance(by: .seconds(1))
         await store.receive(\.revertToIdle) { $0.connectionPhase = .idle }
@@ -126,6 +131,7 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
             $0.connectionPhase = .success
             $0.authStatus = passwordOnly
         }
+        await store.receive(\.certificate.lookUpRequested)
         await finishSuccessBeat(store, clock: clock)
     }
 
@@ -146,6 +152,7 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
             $0.certificate.prompt = nil
             $0.connectionPhase = .success
         }
+        await store.receive(\.certificate.lookUpRequested)
         await finishSuccessBeat(store, clock: clock)
     }
 
@@ -199,6 +206,7 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
             $0.host = testCase.expected
             $0.connectionPhase = .success
         }
+        await store.receive(\.certificate.lookUpRequested)
         await finishSuccessBeat(store, clock: clock)
     }
 
@@ -224,6 +232,7 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
             $0.authStatus = status
             $0.connectionPhase = .success
         }
+        await store.receive(\.certificate.lookUpRequested)
         await finishSuccessBeat(store, clock: clock)
     }
 
@@ -241,6 +250,7 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
             $0.scheme = .https
             $0.connectionPhase = .success
         }
+        await store.receive(\.certificate.lookUpRequested)
         await finishSuccessBeat(store, clock: clock)
     }
 }

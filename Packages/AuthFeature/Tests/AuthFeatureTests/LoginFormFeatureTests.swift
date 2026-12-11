@@ -104,6 +104,7 @@ struct LoginFormFeatureTests {
         await store.send(.binding(.set(\.host, String(repeating: "a", count: 5000)))) {
             $0.host = String(repeating: "a", count: 2048)
         }
+        await store.receive(\.certificate.lookUpRequested)
         await store.send(.binding(.set(\.identifier, String(repeating: "x", count: 5000)))) {
             $0.identifier = String(repeating: "x", count: 254)
         }
@@ -157,6 +158,7 @@ struct LoginFormFeatureTests {
             $0.connectionPhase = .success
             $0.authStatus = testCase.status
         }
+        await store.receive(\.certificate.lookUpRequested)
         await clock.advance(by: .seconds(0.5))
         await store.receive(\.advanceToCredentials) { $0.currentPage = .credentials }
 
@@ -216,6 +218,7 @@ struct LoginFormFeatureTests {
             $0.connectionPhase = .failure
             $0.errorMessage = L10n.Login.errorUnreachable
         }
+        await store.receive(\.certificate.lookUpRequested)
         await Support.revealError(store, clock: clock, message: L10n.Login.errorUnreachable)
         await clock.advance(by: .seconds(1))
         await store.receive(\.revertToIdle) { $0.connectionPhase = .idle }
@@ -226,6 +229,7 @@ struct LoginFormFeatureTests {
             $0.errorMessage = nil
             $0.displayedErrorMessage = nil
         }
+        await store.receive(\.certificate.lookUpRequested)
     }
 
     // MARK: - Typing the address
@@ -253,6 +257,7 @@ struct LoginFormFeatureTests {
             $0.host = testCase.typed
             $0.scheme = testCase.expected
         }
+        await store.receive(\.certificate.lookUpRequested)
     }
 
     struct PortHintCase: Sendable {

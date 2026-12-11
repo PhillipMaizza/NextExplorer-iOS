@@ -121,6 +121,7 @@ struct LoginFormTimingTests {
             $0.currentPage = .server
             $0.authStatus = nil
         }
+        await store.receive(\.certificate.lookUpRequested)
         await clock.advance(by: .seconds(0.4))
     }
 
@@ -208,6 +209,7 @@ struct LoginFormTimingTests {
 
         await store.send(.submitAfterKeyboardDismissed(.signIn))
         await store.send(.backButtonTapped)
+        await store.receive(\.certificate.lookUpRequested)
         await clock.advance(by: .seconds(0.5))
     }
 

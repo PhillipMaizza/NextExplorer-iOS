@@ -1,5 +1,4 @@
 import AuthClient
-import ClientCertificateFeature
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
@@ -35,7 +34,6 @@ public struct LoginFormFeature {
     /// abandoned can never land its result (or an auto advance) on the current screen.
     enum CancelID: CaseIterable {
         case connectionTest
-        case certificateLookup
         case successAdvance
         case failureRevert
         case submit
@@ -92,7 +90,6 @@ public struct LoginFormFeature {
     }
 
     @Dependency(\.authClient) var authClient
-    @Dependency(\.clientCertificateClient) var clientCertificateClient
     @Dependency(\.continuousClock) var clock
     @Dependency(\.motionSpeed) var motionSpeed
     @Dependency(\.loginLogDate) var logDate
