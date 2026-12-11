@@ -6,51 +6,6 @@ import Foundation
 import Localization
 
 extension FavoritesFeature {
-    func reduceFileSearchResponseAndSearchCategoryToggled(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
-        case let .fileSearchResponse(.success(results), _):
-            state.fileSearchResults = IdentifiedArrayOf.firstWins(SearchTerm(state.searchQuery).ranked(results))
-            state.searchPhase = .loaded
-            state.selectedSearchCategories.formIntersection(state.availableSearchCategories)
-            return .none
-
-        case let .searchCategoryToggled(category):
-            state.selectedSearchCategories.formSymmetricDifference([category])
-            return .none
-
-        case .searchFilterCleared:
-            state.selectedSearchCategories = []
-            return .none
-
-        case let .fileSearchResponse(.failure(error), _):
-            if state.fileSearchResults == nil {
-                state.searchPhase = .failure(error)
-            } else {
-                state.searchPhase = .loaded
-                state.actionErrorMessage = error.userMessage
-            }
-            return .none
-
-        case .searchRetryTapped:
-            return favoriteSearch(&state, isDebounced: false)
-
-        case .computeSearchOnDevice:
-            return .searchOnDevice(
-                state.fileSearchResults?.elements ?? [],
-                ids: &state.searchOnDeviceIDs,
-                store: offlineFileStore.pinned(to: state.cacheScope),
-                cancelID: CancelID.searchOnDevice
-            ) { .searchOnDeviceComputed($0) }
-
-        case let .searchOnDeviceComputed(ids):
-            state.searchOnDeviceIDs = ids
-            return .none
-
-        default:
-            return reduceSearchResultTappedAndSearchResultEnclosingFolderTapped(&state, action)
-        }
-    }
-
     func reduceSearchResultTappedAndSearchResultEnclosingFolderTapped(
         _ state: inout State,
         _ action: Action
@@ -111,11 +66,11 @@ extension FavoritesFeature {
             return .send(.delegate(.goToSharedTab))
 
         case .previewHost(.presented(.delegate(.renamed))):
-            return .send(.searchRetryTapped)
+            return .send(.search(.searchRetryTapped))
 
         case .previewHost(.presented(.delegate(.removed))):
             state.previewHost = nil
-            return .send(.searchRetryTapped)
+            return .send(.search(.searchRetryTapped))
 
         case .previewHost:
             return .none

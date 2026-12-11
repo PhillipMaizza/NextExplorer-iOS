@@ -33,17 +33,17 @@ extension SearchOnDeviceTests {
             $0.filesClient.search = { _, _, _, _ in throw FilesClientError.offline }
         }
 
-        await store.send(.searchQueryChanged(TestSearch.term)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.term))) {
             $0.searchQuery = TestSearch.term
             $0.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.fileSearchResponse) {
+        await store.receive(\.search.fileSearchResponse) {
             $0.fileSearchResults = [photoHit, planHit]
             $0.searchPhase = .loaded
         }
-        await store.send(.computeSearchOnDevice)
-        await store.receive(\.searchOnDeviceComputed) {
+        await store.send(.search(.computeSearchOnDevice))
+        await store.receive(\.search.searchOnDeviceComputed) {
             $0.searchOnDeviceIDs = [planHit.id]
         }
     }
@@ -62,12 +62,12 @@ extension SearchOnDeviceTests {
             $0.filesClient.search = { _, _, _, _ in throw FilesClientError.offline }
         }
 
-        await store.send(.searchQueryChanged(TestSearch.term)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.term))) {
             $0.searchQuery = TestSearch.term
             $0.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.fileSearchResponse) {
+        await store.receive(\.search.fileSearchResponse) {
             $0.searchPhase = .failure(.offline)
         }
     }
@@ -94,12 +94,12 @@ extension SearchOnDeviceTests {
             $0.filesClient.search = { _, _, _, _ in throw FilesClientError.offline }
         }
 
-        await store.send(.searchQueryChanged(Constants.noMatchTerm)) {
+        await store.send(.search(.searchQueryChanged(Constants.noMatchTerm))) {
             $0.searchQuery = Constants.noMatchTerm
             $0.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.fileSearchResponse) {
+        await store.receive(\.search.fileSearchResponse) {
             $0.fileSearchResults = []
             $0.searchPhase = .loaded
         }
@@ -117,8 +117,8 @@ extension SearchOnDeviceTests {
         }
 
         await store.send(.offlineAvailabilityChanged)
-        await store.receive(\.computeSearchOnDevice)
-        await store.receive(\.searchOnDeviceComputed) {
+        await store.receive(\.search.computeSearchOnDevice)
+        await store.receive(\.search.searchOnDeviceComputed) {
             $0.searchOnDeviceIDs = [planHit.id]
         }
     }

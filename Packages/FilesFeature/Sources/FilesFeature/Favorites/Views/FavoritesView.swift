@@ -64,7 +64,7 @@ struct FavoritesView: FileListModeView {
             noResultsMessage: L10n.EmptyState.noSearchMatches(store.searchQuery),
             pullOffset: pullOffset,
             guide: .favorites,
-            onRetry: { store.send(store.isSearching ? .searchRetryTapped : .refreshButtonTapped) }
+            onRetry: { store.send(store.isSearching ? .search(.searchRetryTapped) : .refreshButtonTapped) }
         )
     }
 
@@ -122,7 +122,7 @@ struct FavoritesView: FileListModeView {
                     ? nil
                     : L10n.Shared
                         .itemCount(store.displayedFavorites.count),
-                searchText: $store.searchQuery.sending(\.searchQueryChanged),
+                searchText: $store.searchQuery.sending(\.search.searchQueryChanged),
                 shouldShowSearchField: !store.favorites.isEmpty || !store.searchQuery.isEmpty,
                 shouldFadeIntoContent: !isTable,
                 isSearchPending: store.isSearchPending,

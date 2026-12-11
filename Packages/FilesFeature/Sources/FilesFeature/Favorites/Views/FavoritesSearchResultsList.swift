@@ -21,7 +21,7 @@ struct FavoritesSearchResultsList: View {
     var body: some View {
         content
             .task(id: store.fileSearchResults?.ids.elements) {
-                store.send(.computeSearchOnDevice)
+                store.send(.search(.computeSearchOnDevice))
             }
     }
 
@@ -36,8 +36,8 @@ struct FavoritesSearchResultsList: View {
                         availableCategories: store.availableSearchCategories,
                         counts: store.searchCategoryCounts,
                         selectedCategories: store.selectedSearchCategories,
-                        onToggle: { store.send(.searchCategoryToggled($0)) },
-                        onShowAll: { store.send(.searchFilterCleared) }
+                        onToggle: { store.send(.search(.searchCategoryToggled($0))) },
+                        onShowAll: { store.send(.search(.searchFilterCleared)) }
                     )
                     MacSearchResultsTable(
                         sections: store.searchResultSections,

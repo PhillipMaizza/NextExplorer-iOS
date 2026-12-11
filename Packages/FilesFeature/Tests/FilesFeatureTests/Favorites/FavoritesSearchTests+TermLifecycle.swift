@@ -15,7 +15,7 @@ extension FavoritesSearchTests {
         let queries = LockIsolated<[String]>([])
         let store = heldSearchStore(FavoritesFeature.State(serverURL: serverURL), gate: gate, queries: queries)
 
-        await store.send(.searchQueryChanged(Constants.term)) {
+        await store.send(.search(.searchQueryChanged(Constants.term))) {
             $0.searchQuery = Constants.term
             $0.fileSearchResults = []
             $0.searchPhase = .loaded
@@ -23,12 +23,12 @@ extension FavoritesSearchTests {
         await store.send(.favoritesResponse(.success([bills]))) {
             $0.phase = .loaded
             $0.favorites = [bills]
-            $0.searchPhase = .loading
         }
+        await store.receive(\.search.refreshRequested) { $0.searchPhase = .loading }
         #expect(store.state.isSearchPending)
         await store.receive(\.offlineAvailabilityComputed)
         gate.open()
-        await store.receive(\.fileSearchResponse) {
+        await store.receive(\.search.fileSearchResponse) {
             $0.fileSearchResults = [hit]
             $0.searchPhase = .loaded
         }
@@ -66,8 +66,8 @@ extension FavoritesSearchTests {
 
         await store.send(.refreshButtonTapped) {
             $0.phase = .loading
-            $0.searchPhase = .loading
         }
+        await store.receive(\.search.refreshRequested) { $0.searchPhase = .loading }
         #expect(store.state.fileSearchResults == [])
         #expect(store.state.isSearchPending)
         await store.receive(\.favoritesResponse.success) {
@@ -75,7 +75,7 @@ extension FavoritesSearchTests {
         }
         await store.receive(\.offlineAvailabilityComputed)
         gate.open()
-        await store.receive(\.fileSearchResponse) {
+        await store.receive(\.search.fileSearchResponse) {
             $0.fileSearchResults = [hit]
             $0.searchPhase = .loaded
         }
@@ -94,7 +94,7 @@ extension FavoritesSearchTests {
         let queries = LockIsolated<[String]>([])
         let store = heldSearchStore(state, gate: AsyncGate(), queries: queries)
 
-        await store.send(.searchQueryChanged(Constants.shortTerm)) {
+        await store.send(.search(.searchQueryChanged(Constants.shortTerm))) {
             $0.searchQuery = Constants.shortTerm
         }
 
@@ -164,7 +164,7 @@ extension FavoritesSearchTests {
             FavoritesFeature()
         }
 
-        await store.send(.fileSearchResponse(.success([content, contains, hit]), term: Constants.term)) {
+        await store.send(.search(.fileSearchResponse(.success([content, contains, hit]), term: Constants.term))) {
             $0.fileSearchResults = [hit, contains, content]
             $0.searchPhase = .loaded
         }

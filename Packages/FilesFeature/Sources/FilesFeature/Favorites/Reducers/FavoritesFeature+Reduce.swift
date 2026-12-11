@@ -37,7 +37,7 @@ extension FavoritesFeature {
             return .merge(load(&state), availability)
 
         case .refreshButtonTapped:
-            return .merge(load(&state), refreshSearch(&state))
+            return .merge(load(&state), refreshSearch(state))
 
         case let .offlineRunPhaseChanged(phase):
             return phase == .completed ? .send(.offlineAvailabilityRequested) : .none
@@ -215,17 +215,15 @@ extension FavoritesFeature {
             state.actionErrorMessage = L10n.Favorites.reorderFailed
             return load(&state)
 
-        case let .searchQueryChanged(query):
-            let isNewTerm = SearchTerm(query) != SearchTerm(state.searchQuery)
-            state.searchQuery = query
-            guard isNewTerm else { return .none }
-            return favoriteSearch(&state)
+        case let .search(.delegate(.failed(message))):
+            state.actionErrorMessage = message
+            return .none
 
-        case let .fileSearchResponse(_, term) where term != SearchTerm(state.searchQuery).text:
-            return state.searchPhase == .loading ? favoriteSearch(&state, isDebounced: false) : .none
+        case .search:
+            return .none
 
         default:
-            return reduceFileSearchResponseAndSearchCategoryToggled(&state, action)
+            return reduceSearchResultTappedAndSearchResultEnclosingFolderTapped(&state, action)
         }
     }
 }

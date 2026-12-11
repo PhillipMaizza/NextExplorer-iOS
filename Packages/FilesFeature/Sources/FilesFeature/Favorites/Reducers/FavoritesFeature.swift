@@ -209,14 +209,7 @@ public struct FavoritesFeature {
         case editSheet(PresentationAction<FavoriteEditFeature.Action>)
         case favoritesMoved(IndexSet, Int)
         case reorderResponse(Result<[Favorite], FilesClientError>)
-        case searchQueryChanged(String)
-        case fileSearchResponse(Result<[SearchResultItem], FilesClientError>, term: String)
-        case searchRetryTapped
-        case searchCategoryToggled(FileCategory)
-        case searchFilterCleared
-        /// The results changed, or what is kept offline did: find which results are on the device.
-        case computeSearchOnDevice
-        case searchOnDeviceComputed(Set<String>)
+        case search(FavoriteSearchFeature.Action)
         case viewSharesFromPreviewTapped
         case searchResultTapped(SearchResultItem)
         /// A search result's Show in Enclosing Folder: pushes the folder it lives in, keeping the
@@ -286,17 +279,14 @@ public struct FavoritesFeature {
 
     static let cacheNamespace = "favorites"
 
-    enum CancelID: Hashable { case reorder, load, remove(Favorite.ID), search, offlineAvailability,
-                                   searchOnDevice, info, infoPermissions, sharedLinks
-    }
-
-    enum Constants {
-        static let searchLimit = 100
+    enum CancelID: Hashable { case reorder, load, remove(Favorite.ID), offlineAvailability,
+                                   info, infoPermissions, sharedLinks
     }
 
     public init() {}
 
     public var body: some ReducerOf<Self> {
+        Scope(state: \.searchContext, action: \.search) { FavoriteSearchFeature() }
         Reduce(reduceFavorites)
             .forEach(\.path, action: \.path) {
                 BrowseFeature()

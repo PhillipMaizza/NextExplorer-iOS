@@ -287,8 +287,8 @@ struct SearchOnDeviceTests {
             $0.offlineFileStore = pinnedTrips()
         }
 
-        await store.send(.computeSearchOnDevice)
-        await store.receive(\.searchOnDeviceComputed) {
+        await store.send(.search(.computeSearchOnDevice))
+        await store.receive(\.search.searchOnDeviceComputed) {
             $0.searchOnDeviceIDs = [planHit.id]
         }
 

@@ -76,12 +76,12 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         #expect(state.searchCategoryCounts == [.image: 1, .document: 1])
         let store = TestStore(initialState: state) { FavoritesFeature() }
 
-        await store.send(.searchCategoryToggled(.image)) {
+        await store.send(.search(.searchCategoryToggled(.image))) {
             $0.selectedSearchCategories = [.image]
         }
         #expect(store.state.displayedSearchResults == [photo])
 
-        await store.send(.fileSearchResponse(.success([hit]), term: Constants.term)) {
+        await store.send(.search(.fileSearchResponse(.success([hit]), term: Constants.term))) {
             $0.fileSearchResults = [hit]
             $0.selectedSearchCategories = []
         }
@@ -105,14 +105,14 @@ struct FavoritesSearchTests: FavoritesTestSupport {
 
         // The name filter over the favorite folders still applies (a query also kicks off the
         // recursive file search fan out, exercised in its own test).
-        await store.send(.searchQueryChanged("vaca")) {
+        await store.send(.search(.searchQueryChanged("vaca"))) {
             $0.searchQuery = "vaca"
             $0.searchPhase = .loading
         }
         #expect(store.state.displayedFavorites == [vacation])
 
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.fileSearchResponse) {
+        await store.receive(\.search.fileSearchResponse) {
             $0.fileSearchResults = []
             $0.searchPhase = .loaded
         }
@@ -135,10 +135,10 @@ struct FavoritesSearchTests: FavoritesTestSupport {
 
         await store.send(.bulkRemoveResponse(removedPaths: [vacation.path], attempted: 1)) {
             $0.favorites = [work]
-            $0.searchPhase = .loading
             $0.isSelecting = false
         }
-        await store.receive(\.fileSearchResponse) {
+        await store.receive(\.search.refreshRequested) { $0.searchPhase = .loading }
+        await store.receive(\.search.fileSearchResponse) {
             $0.fileSearchResults = []
             $0.searchPhase = .loaded
         }
@@ -175,13 +175,13 @@ struct FavoritesSearchTests: FavoritesTestSupport {
             }
         }
 
-        await store.send(.searchQueryChanged("internet")) {
+        await store.send(.search(.searchQueryChanged("internet"))) {
             $0.searchQuery = "internet"
             $0.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
         // Both hits merged into the results, alphabetically.
-        await store.receive(\.fileSearchResponse) {
+        await store.receive(\.search.fileSearchResponse) {
             $0.fileSearchResults = [billsHit, photosHit]
             $0.searchPhase = .loaded
         }
@@ -205,7 +205,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
             $0.filesClient.search = { _, _, _, _ in [] }
         }
 
-        await store.send(.searchQueryChanged("")) {
+        await store.send(.search(.searchQueryChanged(""))) {
             $0.searchQuery = ""
             $0.fileSearchResults = nil
             $0.searchPhase = .idle
@@ -220,7 +220,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         let queries = LockIsolated<[String]>([])
         let store = searchingStore(clock: clock, queries: queries)
 
-        await store.send(.searchQueryChanged(Constants.term)) {
+        await store.send(.search(.searchQueryChanged(Constants.term))) {
             $0.searchQuery = Constants.term
             $0.searchPhase = .loading
         }
@@ -228,7 +228,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         #expect(queries.value.isEmpty)
 
         await clock.advance(by: TestSearchTiming.lastMoment)
-        await store.receive(\.fileSearchResponse) {
+        await store.receive(\.search.fileSearchResponse) {
             $0.fileSearchResults = [hit]
             $0.searchPhase = .loaded
         }
@@ -241,12 +241,12 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         let queries = LockIsolated<[String]>([])
         let store = searchingStore(clock: clock, queries: queries)
 
-        await store.send(.searchQueryChanged(Constants.term)) {
+        await store.send(.search(.searchQueryChanged(Constants.term))) {
             $0.searchQuery = Constants.term
             $0.searchPhase = .loading
         }
-        await store.send(.fileSearchResponse(.success([]), term: Constants.earlierTerm))
-        await store.receive(\.fileSearchResponse) {
+        await store.send(.search(.fileSearchResponse(.success([]), term: Constants.earlierTerm)))
+        await store.receive(\.search.fileSearchResponse) {
             $0.fileSearchResults = [hit]
             $0.searchPhase = .loaded
         }
@@ -259,16 +259,16 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         let queries = LockIsolated<[String]>([])
         let store = searchingStore(clock: clock, queries: queries)
 
-        await store.send(.searchQueryChanged(Constants.term)) {
+        await store.send(.search(.searchQueryChanged(Constants.term))) {
             $0.searchQuery = Constants.term
             $0.searchPhase = .loading
         }
         await clock.advance(by: TestSearchTiming.partOfDebounce)
-        await store.send(.searchQueryChanged(Constants.termWithSpace)) {
+        await store.send(.search(.searchQueryChanged(Constants.termWithSpace))) {
             $0.searchQuery = Constants.termWithSpace
         }
         await clock.advance(by: TestSearchTiming.restOfDebounce)
-        await store.receive(\.fileSearchResponse) {
+        await store.receive(\.search.fileSearchResponse) {
             $0.fileSearchResults = [hit]
             $0.searchPhase = .loaded
         }
@@ -284,10 +284,10 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         let queries = LockIsolated<[String]>([])
         let store = searchingStore(state, clock: clock, queries: queries)
 
-        await store.send(.searchRetryTapped) {
+        await store.send(.search(.searchRetryTapped)) {
             $0.searchPhase = .loading
         }
-        await store.receive(\.fileSearchResponse) {
+        await store.receive(\.search.fileSearchResponse) {
             $0.fileSearchResults = [hit]
             $0.searchPhase = .loaded
         }
