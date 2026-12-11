@@ -36,8 +36,8 @@ extension StoreOf<OfflineTabFeature> {
     func contextMenu(for download: LocalDownload) -> DownloadRowContextMenu {
         DownloadRowContextMenu(
             download: download,
-            onRename: { self.send(.renameTapped(download)) },
-            onDelete: { self.send(.deleteTapped(download)) }
+            onRename: { self.send(.savedFile(.renameTapped(download))) },
+            onDelete: { self.send(.savedFile(.deleteTapped(download))) }
         )
     }
 }

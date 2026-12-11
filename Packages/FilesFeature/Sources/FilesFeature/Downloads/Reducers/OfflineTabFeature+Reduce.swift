@@ -37,55 +37,6 @@ extension OfflineTabFeature {
             }
             return .none
 
-        case let .deleteTapped(download):
-            state.previewedDownload = nil
-            state.deleteConfirmationItem = download
-            return .none
-
-        case .deleteCancelled:
-            state.deleteConfirmationItem = nil
-            return .none
-
-        case .deleteConfirmed:
-            return confirmDelete(&state)
-
-        default:
-            return reduceDeleteResponse(&state, action)
-        }
-    }
-
-    func reduceDeleteResponse(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
-        case let .deleteResponse(.success(id)):
-            state.downloads.remove(id: id)
-            return .none
-
-        case let .deleteResponse(.failure(error)):
-            state.actionErrorMessage = error.userMessage
-            return .none
-
-        case let .renameTapped(download):
-            state.previewedDownload = nil
-            state.renameItem = download
-            return .none
-
-        case .renameCancelled:
-            state.renameItem = nil
-            return .none
-
-        case let .renameConfirmed(newName):
-            return confirmRename(&state, newName: newName)
-
-        case let .renameResponse(.success(downloads)):
-            state.renameItem = nil
-            state.downloads = IdentifiedArrayOf.firstWins(downloads)
-            return .none
-
-        case let .renameResponse(.failure(error)):
-            state.renameItem = nil
-            state.actionErrorMessage = error.userMessage
-            return .none
-
         case let .searchQueryChanged(query):
             state.searchQuery = query
             return .none
@@ -100,6 +51,28 @@ extension OfflineTabFeature {
 
         case let .preferenceToggled(key, value):
             return .syncPreference(key, value, in: state.$preferences, serverURL: state.serverURL)
+
+        default:
+            return reduceSavedFileDelegates(&state, action)
+        }
+    }
+
+    func reduceSavedFileDelegates(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case let .savedFile(.delegate(.removed(id))):
+            state.downloads.remove(id: id)
+            return .none
+
+        case let .savedFile(.delegate(.renamed(downloads))):
+            state.downloads = IdentifiedArrayOf.firstWins(downloads)
+            return .none
+
+        case let .savedFile(.delegate(.failed(message))):
+            state.actionErrorMessage = message
+            return .none
+
+        case .savedFile:
+            return .none
 
         default:
             return reduceSelectModeToggledAndTableSelectionChanged(&state, action)
@@ -338,10 +311,6 @@ extension OfflineTabFeature {
 
         case .path(.element(id: _, action: .delegate(.directoryContentsChanged))):
             return .merge(state.path.ids.map { .send(.path(.element(id: $0, action: .refreshButtonTapped))) })
-
-        case let .downloadPreviewTapped(download):
-            state.previewedDownload = download
-            return .none
 
         case let .offlineRunPhaseChanged(phase):
             state.offlineRunPhase = phase

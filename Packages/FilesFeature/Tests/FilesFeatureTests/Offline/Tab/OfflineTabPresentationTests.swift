@@ -23,7 +23,7 @@ struct OfflineTabPresentationTests {
         let item = download("a.pdf")
         let store = TestStore(initialState: OfflineTabFeature.State()) { OfflineTabFeature() }
 
-        await store.send(.downloadPreviewTapped(item)) { $0.previewedDownload = item }
+        await store.send(.savedFile(.downloadPreviewTapped(item))) { $0.previewedDownload = item }
         await store.send(.binding(.set(\.previewedDownload, nil))) { $0.previewedDownload = nil }
     }
 
@@ -34,12 +34,12 @@ struct OfflineTabPresentationTests {
         initial.previewedDownload = item
         let store = TestStore(initialState: initial) { OfflineTabFeature() }
 
-        await store.send(.renameTapped(item)) {
+        await store.send(.savedFile(.renameTapped(item))) {
             $0.previewedDownload = nil
             $0.renameItem = item
         }
-        await store.send(.downloadPreviewTapped(item)) { $0.previewedDownload = item }
-        await store.send(.deleteTapped(item)) {
+        await store.send(.savedFile(.downloadPreviewTapped(item))) { $0.previewedDownload = item }
+        await store.send(.savedFile(.deleteTapped(item))) {
             $0.previewedDownload = nil
             $0.deleteConfirmationItem = item
         }

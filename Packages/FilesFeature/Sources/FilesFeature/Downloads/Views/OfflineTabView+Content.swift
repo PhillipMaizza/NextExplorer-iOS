@@ -21,9 +21,9 @@ extension OfflineTabView {
                 isSelecting: store.isSelecting,
                 isSelected: store.selectedDownloadIDs.contains(download.id),
                 onToggleSelection: { store.send(.itemSelectionToggled(download.id)) },
-                onPreview: { store.send(.downloadPreviewTapped(download)) },
-                onDelete: { store.send(.deleteTapped(download)) },
-                onRename: { store.send(.renameTapped(download)) }
+                onPreview: { store.send(.savedFile(.downloadPreviewTapped(download))) },
+                onDelete: { store.send(.savedFile(.deleteTapped(download))) },
+                onRename: { store.send(.savedFile(.renameTapped(download))) }
             )
         }
     }
@@ -126,9 +126,9 @@ extension OfflineTabView {
                 isSelecting: store.isSelecting,
                 isSelected: store.selectedDownloadIDs.contains(download.id),
                 onToggleSelection: { store.send(.itemSelectionToggled(download.id)) },
-                onPreview: { store.send(.downloadPreviewTapped(download)) },
-                onDelete: { store.send(.deleteTapped(download)) },
-                onRename: { store.send(.renameTapped(download)) }
+                onPreview: { store.send(.savedFile(.downloadPreviewTapped(download))) },
+                onDelete: { store.send(.savedFile(.deleteTapped(download))) },
+                onRename: { store.send(.savedFile(.renameTapped(download))) }
             )
         }
     }
@@ -153,7 +153,7 @@ extension OfflineTabView {
             pinned: displayedPinned,
             saved: store.displayedDownloads,
             favorites: favorites,
-            onPreview: { store.send(.downloadPreviewTapped($0)) }
+            onPreview: { store.send(.savedFile(.downloadPreviewTapped($0))) }
         )
         #if os(iOS)
         .previewZoom(zoom)

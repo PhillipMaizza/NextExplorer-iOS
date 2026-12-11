@@ -17,8 +17,8 @@ private struct DownloadRenameSheet: ViewModifier {
                     confirmTitle: L10n.Common.save,
                     initialName: item.fileName,
                     isBusy: false,
-                    onConfirm: { store.send(.renameConfirmed($0)) },
-                    onCancel: { store.send(.renameCancelled) }
+                    onConfirm: { store.send(.savedFile(.renameConfirmed($0))) },
+                    onCancel: { store.send(.savedFile(.renameCancelled)) }
                 )
             }
     }

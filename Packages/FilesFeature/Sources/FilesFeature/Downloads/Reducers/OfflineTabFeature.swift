@@ -88,18 +88,10 @@ public struct OfflineTabFeature {
     public enum Action: BindableAction, Equatable, Sendable {
         case binding(BindingAction<State>)
         case onAppear
-        case downloadPreviewTapped(LocalDownload)
         case sortSheetTapped
         case refreshButtonTapped
         case downloadsResponse(Result<[LocalDownload], FilesClientError>)
-        case deleteTapped(LocalDownload)
-        case deleteCancelled
-        case deleteConfirmed
-        case deleteResponse(Result<String, FilesClientError>)
-        case renameTapped(LocalDownload)
-        case renameCancelled
-        case renameConfirmed(String)
-        case renameResponse(Result<[LocalDownload], FilesClientError>)
+        case savedFile(SavedFileActionsFeature.Action)
         case searchQueryChanged(String)
         case sortOptionChanged(SortOption)
         case sortDirectionChanged(BrowseFeature.SortDirection)
@@ -160,6 +152,7 @@ public struct OfflineTabFeature {
 
     public var body: some ReducerOf<Self> {
         BindingReducer()
+        Scope(state: \.savedFileContext, action: \.savedFile) { SavedFileActionsFeature() }
         Reduce(reduceOfflineTab)
             .forEach(\.path, action: \.path) {
                 BrowseFeature()

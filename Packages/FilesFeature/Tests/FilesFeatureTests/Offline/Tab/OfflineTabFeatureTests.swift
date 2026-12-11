@@ -75,10 +75,10 @@ struct OfflineTabFeatureTests {
             $0.localDownloadStore.delete = { url in deletedURLs.withValue { $0.append(url) } }
         }
 
-        await store.send(.deleteConfirmed) {
+        await store.send(.savedFile(.deleteConfirmed)) {
             $0.deleteConfirmationItem = nil
         }
-        await store.receive(\.deleteResponse.success) {
+        await store.receive(\.savedFile.delegate.removed) {
             $0.downloads = []
         }
 
@@ -113,10 +113,10 @@ struct OfflineTabFeatureTests {
             $0.localDownloadStore.delete = { _ in throw FilesClientError.network("permission denied") }
         }
 
-        await store.send(.deleteConfirmed) {
+        await store.send(.savedFile(.deleteConfirmed)) {
             $0.deleteConfirmationItem = nil
         }
-        await store.receive(\.deleteResponse.failure) {
+        await store.receive(\.savedFile.delegate.failed) {
             $0.actionErrorMessage = FilesClientError.network("permission denied").userMessage
         }
 
@@ -154,6 +154,6 @@ struct OfflineTabFeatureTests {
             OfflineTabFeature()
         }
 
-        await store.send(.deleteConfirmed)
+        await store.send(.savedFile(.deleteConfirmed))
     }
 }

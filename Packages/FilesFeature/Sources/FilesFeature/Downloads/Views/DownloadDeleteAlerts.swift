@@ -22,8 +22,8 @@ private struct DownloadDeleteAlerts: ViewModifier {
                     message: L10n.Downloads.deleteSingleMessage,
                     confirmTitle: L10n.Common.delete,
                     role: .destructive,
-                    onConfirm: { store.send(.deleteConfirmed) },
-                    onDismiss: { store.send(.deleteCancelled) }
+                    onConfirm: { store.send(.savedFile(.deleteConfirmed)) },
+                    onDismiss: { store.send(.savedFile(.deleteCancelled)) }
                 )
             }
             .dsAlert(isPresented: .constant(store.bulkDeletePhase.isConfirming)) {
