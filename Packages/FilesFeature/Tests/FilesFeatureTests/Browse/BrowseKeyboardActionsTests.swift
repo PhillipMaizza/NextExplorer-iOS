@@ -141,7 +141,7 @@ struct BrowseKeyboardActionsTests {
         let store = BrowseFixtures.store(state)
 
         await store.send(.infoSelectionTapped)
-        await store.receive(\.infoDismissed) {
+        await store.receive(\.inspector.infoDismissed) {
             $0.infoItem = nil
         }
     }
@@ -162,18 +162,18 @@ struct BrowseKeyboardActionsTests {
         #expect(folder.isDirectory)
 
         await store.send(.infoSelectionTapped)
-        await store.receive(\.infoTapped) {
+        await store.receive(\.inspector.infoTapped) {
             $0.infoItem = folder
             $0.infoPhase = .loading
         }
-        await store.receive(\.infoMetadataResponse.failure) {
+        await store.receive(\.inspector.infoMetadataResponse.failure) {
             $0.infoPhase = .failed(L10n.Error.offline)
         }
         usageGate.open()
-        await store.receive(\.infoUsageResponse.failure)
+        await store.receive(\.inspector.infoUsageResponse.failure)
 
         await store.send(.infoSelectionTapped)
-        await store.receive(\.infoDismissed) {
+        await store.receive(\.inspector.infoDismissed) {
             $0.infoItem = nil
             $0.infoPhase = .idle
         }

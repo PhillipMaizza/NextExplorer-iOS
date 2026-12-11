@@ -167,7 +167,7 @@ public struct BrowseFeature {
         case transferCancelTapped
         case transferResponse(Result<TransferOutcome, FilesClientError>)
         case destinationPicker(PresentationAction<DestinationPickerFeature.Action>)
-        case infoTapped(FileItem)
+        case inspector(BrowseInspectorFeature.Action)
         #if os(iOS)
             case versionsTapped(FileItem)
             case versionsClosed
@@ -179,13 +179,6 @@ public struct BrowseFeature {
         case officeEditor(PresentationAction<OfficeEditorFeature.Action>)
         case archiveBrowser(PresentationAction<ArchiveBrowserFeature.Action>)
         case previewWithoutEditorTapped(FileItem)
-        case infoDismissed
-        case infoPermissionsRequested
-        case infoPermissionsLoaded(FilePermissions?)
-        case sharedLinksRequested
-        case sharedLinksLoaded([Share]?)
-        case infoMetadataResponse(Result<FileMetadata, FilesClientError>)
-        case infoUsageResponse(Result<StorageUsage, FilesClientError>)
         case previewDismissed
         case previewEditTapped(FileItem)
         case previewEditorClosed

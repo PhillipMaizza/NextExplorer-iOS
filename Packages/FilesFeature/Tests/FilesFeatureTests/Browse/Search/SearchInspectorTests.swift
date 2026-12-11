@@ -49,7 +49,7 @@ struct SearchInspectorTests {
         }
         #expect(store.state.isInspectorOpen)
         await store.send(.infoSelectionTapped)
-        await store.receive(\.infoDismissed) {
+        await store.receive(\.inspector.infoDismissed) {
             $0.infoSource = .browse
         }
     }
@@ -68,7 +68,7 @@ struct SearchInspectorTests {
             $0.infoItem = hit.actionItem
             $0.infoPhase = .loading
         }
-        await store.receive(\.infoMetadataResponse.success) {
+        await store.receive(\.inspector.infoMetadataResponse.success) {
             $0.infoPhase = .loaded
             $0.infoMetadata = hitMetadata
             $0.infoItem = FileItem(
@@ -90,12 +90,12 @@ struct SearchInspectorTests {
         }
         #expect(hit.id == report.id)
 
-        await store.send(.infoTapped(report)) {
+        await store.send(.inspector(.infoTapped(report))) {
             $0.infoSource = .search(hit)
             $0.infoItem = report
             $0.infoPhase = .loading
         }
-        await store.receive(\.infoMetadataResponse.success) {
+        await store.receive(\.inspector.infoMetadataResponse.success) {
             $0.infoPhase = .loaded
             $0.infoMetadata = reportMetadata
         }

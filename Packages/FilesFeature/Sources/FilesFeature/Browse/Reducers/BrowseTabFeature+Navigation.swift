@@ -33,19 +33,19 @@ extension BrowseTabFeature {
             if let cameFrom = state.visibleFolder.items[id: old.directoryPath] {
                 guard isBackAllowed else { return .none }
                 effects.append(sendToVisibleFolder(state, .tableSelectionChanged([cameFrom.id])))
-                effects.append(sendToVisibleFolder(state, .infoTapped(cameFrom)))
+                effects.append(sendToVisibleFolder(state, .inspector(.infoTapped(cameFrom))))
             } else if let entered = ([state.root] + Array(state.path))
                 .lazy
                 .compactMap({ $0.items[id: new.directoryPath] })
                 .first
             {
-                effects.append(sendToVisibleFolder(state, .infoTapped(entered)))
+                effects.append(sendToVisibleFolder(state, .inspector(.infoTapped(entered))))
             }
             if new.screenID != nil, state.root.isInspectorOpen {
-                effects.append(.send(.root(.infoDismissed)))
+                effects.append(.send(.root(.inspector(.infoDismissed))))
             }
             for id in state.path.ids.dropLast() where state.path[id: id]?.isInspectorOpen == true {
-                effects.append(.send(.path(.element(id: id, action: .infoDismissed))))
+                effects.append(.send(.path(.element(id: id, action: .inspector(.infoDismissed)))))
             }
             return .concatenate(effects)
         #else
@@ -80,7 +80,10 @@ extension BrowseTabFeature {
             {
                 let clock = clock
                 return .run { send in
-                    await send(.path(.element(id: id, action: .infoDismissed)), animation: DSMotion.quickFade)
+                    await send(
+                        .path(.element(id: id, action: .inspector(.infoDismissed))),
+                        animation: DSMotion.quickFade
+                    )
                     try await clock.sleep(for: .seconds(DSMotion.quickFadeDuration))
                     await send(.inspectorClosedForBack(id))
                 }
@@ -113,7 +116,7 @@ extension BrowseTabFeature {
             guard folder.canSelectItems else { return .none }
             return .concatenate(Self.sendToVisibleFolder(state, .selectModeToggled), selectAll)
         case .closeInspector:
-            return Self.sendToVisibleFolder(state, .infoDismissed)
+            return Self.sendToVisibleFolder(state, .inspector(.infoDismissed))
         }
     }
 }

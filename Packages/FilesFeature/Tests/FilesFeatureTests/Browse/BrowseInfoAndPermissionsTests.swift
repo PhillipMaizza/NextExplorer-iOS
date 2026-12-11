@@ -39,16 +39,16 @@ struct BrowseInfoAndPermissionsTests {
             }
         }
 
-        await store.send(.infoTapped(photos)) {
+        await store.send(.inspector(.infoTapped(photos))) {
             $0.infoItem = photos
             $0.infoPhase = .loading
         }
-        await store.receive(\.infoMetadataResponse.success) {
+        await store.receive(\.inspector.infoMetadataResponse.success) {
             $0.infoPhase = .loaded
             $0.infoMetadata = photosMetadata
         }
         usageGate.open()
-        await store.receive(\.infoUsageResponse.success) {
+        await store.receive(\.inspector.infoUsageResponse.success) {
             $0.infoUsage = usage
         }
         #expect(usagePaths.value == [SampleName.photos])
@@ -67,16 +67,16 @@ struct BrowseInfoAndPermissionsTests {
         }
         #expect(!store.state.isInfoFromPreview)
 
-        await store.send(.infoTapped(notes)) {
+        await store.send(.inspector(.infoTapped(notes))) {
             $0.infoItem = notes
             $0.infoPhase = .loading
             $0.infoSource = .preview
         }
-        await store.receive(\.infoMetadataResponse.success) {
+        await store.receive(\.inspector.infoMetadataResponse.success) {
             $0.infoPhase = .loaded
             $0.infoMetadata = notesMetadata
         }
-        await store.send(.infoDismissed) {
+        await store.send(.inspector(.infoDismissed)) {
             $0.infoItem = nil
             $0.infoMetadata = nil
             $0.infoPhase = .idle
@@ -96,11 +96,11 @@ struct BrowseInfoAndPermissionsTests {
             }
         }
 
-        await store.send(.infoTapped(notes)) {
+        await store.send(.inspector(.infoTapped(notes))) {
             $0.infoItem = notes
             $0.infoPhase = .loading
         }
-        await store.receive(\.infoMetadataResponse.success) {
+        await store.receive(\.inspector.infoMetadataResponse.success) {
             $0.infoPhase = .loaded
             $0.infoMetadata = notesMetadata
         }
@@ -112,12 +112,12 @@ struct BrowseInfoAndPermissionsTests {
         state.infoUsage = StorageUsage(path: "x", size: 1, free: 1, total: 2)
         let store = BrowseFixtures.store(state)
 
-        await store.send(.infoUsageResponse(.success(StorageUsage(
+        await store.send(.inspector(.infoUsageResponse(.success(StorageUsage(
             path: SampleName.photos,
             size: 0,
             free: 0,
             total: 0
-        )))) {
+        ))))) {
             $0.infoUsage = nil
         }
     }
@@ -129,11 +129,11 @@ struct BrowseInfoAndPermissionsTests {
             $0.filesClient.fetchMetadata = { _, _ in throw FilesClientError.server(statusCode: 403) }
         }
 
-        await store.send(.infoTapped(notes)) {
+        await store.send(.inspector(.infoTapped(notes))) {
             $0.infoItem = notes
             $0.infoPhase = .loading
         }
-        await store.receive(\.infoMetadataResponse.failure) {
+        await store.receive(\.inspector.infoMetadataResponse.failure) {
             $0.infoPhase = .failed(FilesClientError.server(statusCode: 403).userMessage)
         }
     }
@@ -156,19 +156,19 @@ struct BrowseInfoAndPermissionsTests {
             }
         }
 
-        await store.send(.infoTapped(documents)) {
+        await store.send(.inspector(.infoTapped(documents))) {
             $0.infoItem = documents
             $0.infoMetadata = nil
             $0.infoUsage = nil
             $0.infoPhase = .loading
         }
-        await store.receive(\.infoMetadataResponse.success) {
+        await store.receive(\.inspector.infoMetadataResponse.success) {
             $0.infoPhase = .loaded
             $0.infoMetadata = documentsMetadata
         }
         usageGate.open()
         // All zeros: dropped, so the usage stays empty.
-        await store.receive(\.infoUsageResponse.success)
+        await store.receive(\.inspector.infoUsageResponse.success)
     }
 
     @Test("Dismissing the info clears every part of its state")
@@ -180,7 +180,7 @@ struct BrowseInfoAndPermissionsTests {
         state.infoPhase = .failed("some error")
         let store = BrowseFixtures.store(state)
 
-        await store.send(.infoDismissed) {
+        await store.send(.inspector(.infoDismissed)) {
             $0.infoItem = nil
             $0.infoMetadata = nil
             $0.infoUsage = nil
@@ -247,16 +247,16 @@ struct BrowseInfoAndPermissionsTests {
             }
         }
 
-        await store.send(.infoPermissionsRequested)
+        await store.send(.inspector(.infoPermissionsRequested))
         #expect(fetched.value.isEmpty)
         await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
-        await store.receive(\.infoPermissionsLoaded) { $0.infoPermissions = permissions(SampleName.photos) }
+        await store.receive(\.inspector.infoPermissionsLoaded) { $0.infoPermissions = permissions(SampleName.photos) }
         #expect(fetched.value == [SampleName.photos])
 
         isFailing.setValue(true)
-        await store.send(.infoPermissionsRequested) { $0.infoPermissions = nil }
+        await store.send(.inspector(.infoPermissionsRequested)) { $0.infoPermissions = nil }
         await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
-        await store.receive(\.infoPermissionsLoaded)
+        await store.receive(\.inspector.infoPermissionsLoaded)
     }
 
     @Test("A newer permissions request replaces the one still waiting")
@@ -273,10 +273,10 @@ struct BrowseInfoAndPermissionsTests {
             }
         }
 
-        await store.send(.infoPermissionsRequested)
-        await store.send(.infoPermissionsRequested)
+        await store.send(.inspector(.infoPermissionsRequested))
+        await store.send(.inspector(.infoPermissionsRequested))
         await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
-        await store.receive(\.infoPermissionsLoaded) { $0.infoPermissions = permissions(SampleName.photos) }
+        await store.receive(\.inspector.infoPermissionsLoaded) { $0.infoPermissions = permissions(SampleName.photos) }
         #expect(fetched.value == [SampleName.photos])
     }
 
@@ -288,14 +288,14 @@ struct BrowseInfoAndPermissionsTests {
         state.infoPermissions = permissions(SampleName.photos)
         let store = BrowseFixtures.store(state) { $0.continuousClock = clock }
 
-        await store.send(.infoPermissionsRequested) { $0.infoPermissions = nil }
-        await store.send(.infoDismissed) { $0.infoItem = nil }
+        await store.send(.inspector(.infoPermissionsRequested)) { $0.infoPermissions = nil }
+        await store.send(.inspector(.infoDismissed)) { $0.infoItem = nil }
         await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
     }
 
     @Test("Asking for permissions with nothing inspected loads nothing")
     func permissionsWithNothingInspectedLoadNothing() async {
         let store = BrowseFixtures.store()
-        await store.send(.infoPermissionsRequested)
+        await store.send(.inspector(.infoPermissionsRequested))
     }
 }

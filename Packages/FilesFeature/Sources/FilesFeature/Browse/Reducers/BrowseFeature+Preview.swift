@@ -4,16 +4,8 @@ import FilesClient
 import Foundation
 
 extension BrowseFeature {
-    /// `settle` holds the requests back a moment, for an inspector following the selection: arrow
-    /// keys skipping past rows then never ask the server for each one (a folder's size is a scan).
     func closeInfo(_ state: inout State) -> Effect<Action> {
-        state.infoItem = nil
-        state.infoMetadata = nil
-        state.infoUsage = nil
-        state.infoPhase = .idle
-        state.infoPermissions = nil
-        state.infoSource = .browse
-        return .merge(.cancel(id: state.cancelID(.info)), .cancel(id: state.cancelID(.infoPermissions)))
+        BrowseInspectorFeature().closeInfo(&state.inspectorContext).map(Action.inspector)
     }
 
     func showSelectionInfo(_ state: inout State) -> Effect<Action> {
@@ -37,19 +29,7 @@ extension BrowseFeature {
     }
 
     func loadInfo(_ state: inout State, item: FileItem, settle: Duration? = nil) -> Effect<Action> {
-        state.infoSource = state.previewItem != nil ? .preview : .browse
-        state.infoItem = item
-        state.infoMetadata = nil
-        state.infoUsage = nil
-        state.infoPhase = .loading
-        return FileInfoLoad.effect(
-            for: item,
-            serverURL: state.serverURL,
-            settle: settle,
-            metadata: Action.infoMetadataResponse,
-            usage: Action.infoUsageResponse
-        )
-        .cancellable(id: state.cancelID(.info), cancelInFlight: true)
+        BrowseInspectorFeature().loadInfo(&state.inspectorContext, item: item, settle: settle).map(Action.inspector)
     }
 
     func openPreview(_ state: inout State, item: FileItem) -> Effect<Action> {

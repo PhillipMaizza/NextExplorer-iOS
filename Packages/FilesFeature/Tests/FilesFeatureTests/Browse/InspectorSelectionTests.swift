@@ -44,7 +44,7 @@ import CoreModels
                 $0.infoSource = .selection
             }
             await store.send(.infoSelectionTapped)
-            await store.receive(\.infoDismissed) {
+            await store.receive(\.inspector.infoDismissed) {
                 $0.infoSource = .browse
             }
         }
@@ -72,7 +72,7 @@ import CoreModels
                 }
             }
 
-            await store.send(.infoTapped(report)) {
+            await store.send(.inspector(.infoTapped(report))) {
                 $0.infoItem = report
                 $0.infoPhase = .loading
             }
@@ -101,7 +101,7 @@ import CoreModels
                 $0.infoPhase = .loading
             }
             await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
-            await store.receive(\.infoMetadataResponse.success) {
+            await store.receive(\.inspector.infoMetadataResponse.success) {
                 $0.infoPhase = .loaded
                 $0.infoMetadata = notesMetadata
             }
@@ -121,10 +121,10 @@ import CoreModels
                 $0.infoItem = folder
                 $0.infoPhase = .loading
             }
-            await store.receive(\.infoMetadataResponse.failure) {
+            await store.receive(\.inspector.infoMetadataResponse.failure) {
                 $0.infoPhase = .failed(L10n.Error.offline)
             }
-            await store.receive(\.infoUsageResponse.failure)
+            await store.receive(\.inspector.infoUsageResponse.failure)
         }
 
         @Test("Clearing the selection at the root closes the inspector")
@@ -191,7 +191,7 @@ import CoreModels
             }
             await store.receive(\.delegate.contentsChanged)
             await store.receive(.delegate(.removed))
-            await store.receive(\.infoMetadataResponse.success) {
+            await store.receive(\.inspector.infoMetadataResponse.success) {
                 $0.infoPhase = .loaded
                 $0.infoMetadata = reportMetadata
             }
@@ -214,10 +214,10 @@ import CoreModels
             }
             await store.receive(\.delegate.contentsChanged)
             await store.receive(.delegate(.removed))
-            await store.receive(\.infoMetadataResponse.failure) {
+            await store.receive(\.inspector.infoMetadataResponse.failure) {
                 $0.infoPhase = .failed(L10n.Error.offline)
             }
-            await store.receive(\.infoUsageResponse.failure)
+            await store.receive(\.inspector.infoUsageResponse.failure)
         }
 
         @Test("An inspector on the folder reloads its counts when the rows change")
@@ -240,11 +240,11 @@ import CoreModels
             await store.receive(\.delegate.contentsChanged)
             await store.receive(.delegate(.removed))
             await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
-            await store.receive(\.infoMetadataResponse.failure) {
+            await store.receive(\.inspector.infoMetadataResponse.failure) {
                 $0.infoPhase = .failed(L10n.Error.offline)
             }
             await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
-            await store.receive(\.infoUsageResponse.failure)
+            await store.receive(\.inspector.infoUsageResponse.failure)
         }
     }
 #endif

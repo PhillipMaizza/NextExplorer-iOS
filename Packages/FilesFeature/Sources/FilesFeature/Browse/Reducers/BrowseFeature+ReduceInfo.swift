@@ -8,13 +8,6 @@ extension BrowseFeature {
     /// The info and permissions sheets, the file preview and the text editor.
     func reduceInfo(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .infoTapped(item):
-            let load = loadInfo(&state, item: item)
-            if state.isSearching, let hit = state.searchResults?.first(where: { $0.id == item.id }) {
-                state.infoSource = .search(hit)
-            }
-            return load
-
         #if os(iOS)
             case let .versionsTapped(item):
                 guard state.isVersionsEnabled, !item.isDirectory else { return .none }
@@ -34,67 +27,13 @@ extension BrowseFeature {
         case .permissions:
             return .none
 
-        case .infoDismissed:
-            return closeInfo(&state)
-
-        case let .infoMetadataResponse(.success(metadata)):
-            state.infoPhase = .loaded
-            state.infoMetadata = metadata
-            if state.isInfoFromSearch, let item = state.infoItem, item.size != metadata.size {
-                state.infoItem = item.changing(dateModified: metadata.dateModified, size: metadata.size)
-            }
-            return .none
-
-        case let .infoMetadataResponse(.failure(error)):
-            state.infoPhase = .failed(error.userMessage)
-            return .none
-
         default:
-            return reduceInfoLoads(&state, action)
+            return reducePreviewClose(&state, action)
         }
     }
 
-    func reduceInfoLoads(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reducePreviewClose(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .infoPermissionsRequested:
-            state.infoPermissions = nil
-            guard let item = state.infoItem else { return .cancel(id: state.cancelID(.infoPermissions)) }
-            return FileInfoLoad.permissionsEffect(
-                path: item.id,
-                serverURL: state.serverURL,
-                response: Action.infoPermissionsLoaded
-            )
-            .cancellable(id: state.cancelID(.infoPermissions), cancelInFlight: true)
-
-        case let .infoPermissionsLoaded(permissions):
-            state.infoPermissions = permissions
-            return .none
-
-        case .sharedLinksRequested:
-            guard state.infoItem != nil else { return .none }
-            return FileInfoLoad.sharedLinksEffect(serverURL: state.serverURL, response: Action.sharedLinksLoaded)
-                .cancellable(id: state.cancelID(.sharedLinks), cancelInFlight: true)
-
-        case let .sharedLinksLoaded(links):
-            state.sharedLinks = links
-            return .none
-
-        default:
-            return reduceFolderUsageAndPreviewClose(&state, action)
-        }
-    }
-
-    func reduceFolderUsageAndPreviewClose(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
-        case let .infoUsageResponse(.success(usage)):
-            // Kept only when the server actually reported disk figures: a denied path
-            // answers all zeros, which the "Server disk" section shouldn't show.
-            state.infoUsage = usage.isMeaningful ? usage : nil
-            return .none
-
-        case .infoUsageResponse(.failure):
-            return .none
-
         case .previewDismissed:
             if state.hasOpenOfficeEditor {
                 return .send(.officeEditor(.presented(.closeTapped)))

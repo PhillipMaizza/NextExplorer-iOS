@@ -81,7 +81,7 @@ struct FileActionsMenu: View {
         #endif
         if isGetInfoAvailable, !store.shouldShowDeviceContent {
             MenuAction(L10n.Browse.actionGetInfo, MenuIcon.getInfo.image) {
-                store.send(.infoTapped(item))
+                store.send(.inspector(.infoTapped(item)))
             }
             .regularMenuShortcut("i")
             #if os(macOS)

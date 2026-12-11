@@ -43,7 +43,7 @@ struct BrowseActionSheets: ViewModifier {
                     serverURL: store.serverURL,
                     account: store.cacheScope,
                     versions: store.scope(state: \.infoSheetVersions, action: \.infoSheetVersions),
-                    onDismiss: { store.send(.infoDismissed) },
+                    onDismiss: { store.send(.inspector(.infoDismissed)) },
                     onShowAllVersions: { store.send(.versionsTapped($0)) }
                 )
             }
@@ -288,7 +288,7 @@ struct BrowseActionSheets: ViewModifier {
             get: { isFrontmost && isInfoSheetSurface ? store.infoSheetPhase : nil },
             set: {
                 if $0 == nil {
-                    store.send(.infoDismissed)
+                    store.send(.inspector(.infoDismissed))
                 }
             }
         )

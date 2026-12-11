@@ -24,7 +24,7 @@ struct BrowseInspector<More: View>: ViewModifier {
                 onOpen: screen.directoryPath.isEmpty && !screen.isSearching
                     ? nil
                     : { screen.send(.infoSelectionTapped) },
-                onClose: { screen.send(.infoDismissed) }
+                onClose: { screen.send(.inspector(.infoDismissed)) }
             ) {
                 if let item = screen.infoItem {
                     inspector(item)
@@ -35,7 +35,7 @@ struct BrowseInspector<More: View>: ViewModifier {
                 }
             }
             .task(id: SharesLoad(isOpen: screen.infoItem != nil, revision: screen.shareLinksRevision)) {
-                screen.send(.sharedLinksRequested)
+                screen.send(.inspector(.sharedLinksRequested))
             }
     }
 
@@ -49,7 +49,7 @@ struct BrowseInspector<More: View>: ViewModifier {
             serverURL: screen.serverURL,
             permissions: screen.infoPermissions,
             isEditingPermissions: screen.permissions != nil,
-            onLoadPermissions: { screen.send(.infoPermissionsRequested) },
+            onLoadPermissions: { screen.send(.inspector(.infoPermissionsRequested)) },
             onEditPermissions: screen.state.actions(for: item).canEditPermissions
                 ? { screen.send(.permissionsTapped(item)) }
                 : nil,
@@ -61,7 +61,9 @@ struct BrowseInspector<More: View>: ViewModifier {
             onOpen: open(item, hit: hit),
             searchHit: hit,
             onShowInFolder: hit.map { hit in { screen.send(.searchResultEnclosingFolderTapped(hit)) } },
-            onRetry: { screen.send(hit.map(BrowseFeature.Action.searchResultInspected) ?? .infoTapped(item)) },
+            onRetry: {
+                screen.send(hit.map(BrowseFeature.Action.searchResultInspected) ?? .inspector(.infoTapped(item)))
+            },
             shouldShowThumbnails: screen.preferences.shouldShowThumbnails,
             showsMore: (screen.items[id: item.id] != nil || item.id == screen.directoryPath)
                 && !screen.state.inspectorMoreRows(for: item).isEmpty,

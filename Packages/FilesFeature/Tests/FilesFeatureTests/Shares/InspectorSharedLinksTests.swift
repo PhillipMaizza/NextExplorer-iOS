@@ -55,7 +55,7 @@ struct InspectorSharedLinksTests {
             }
         }
 
-        await store.send(.sharedLinksRequested)
+        await store.send(.inspector(.sharedLinksRequested))
         #expect(requested.value == 0)
     }
 
@@ -72,11 +72,11 @@ struct InspectorSharedLinksTests {
             }
         }
 
-        await store.send(.sharedLinksRequested)
-        await store.receive(\.sharedLinksLoaded) { $0.sharedLinks = [mine] }
+        await store.send(.inspector(.sharedLinksRequested))
+        await store.receive(\.inspector.sharedLinksLoaded) { $0.sharedLinks = [mine] }
         isFailing.setValue(true)
-        await store.send(.sharedLinksRequested)
-        await store.receive(\.sharedLinksLoaded) { $0.sharedLinks = nil }
+        await store.send(.inspector(.sharedLinksRequested))
+        await store.receive(\.inspector.sharedLinksLoaded) { $0.sharedLinks = nil }
     }
 
     @Test

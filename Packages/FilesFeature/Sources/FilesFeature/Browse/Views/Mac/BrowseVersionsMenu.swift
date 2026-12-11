@@ -18,7 +18,7 @@
                 downloadName: { store.inspectorVersions.downloadName(of: $0, target: item) },
                 onShowAll: {
                     store.send(.inspectorVersions(.revealRequested(item.id)))
-                    store.send(.infoTapped(item))
+                    store.send(.inspector(.infoTapped(item)))
                 },
                 onRestore: { store.send(.inspectorVersions(.restoreTapped($0, of: item))) },
                 onSaveCopy: { store.send(.inspectorVersions(.saveCopyTapped($0, of: item))) },

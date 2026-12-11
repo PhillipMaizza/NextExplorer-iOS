@@ -141,7 +141,7 @@
         @ViewBuilder
         private func folderActions(_ folder: FileItem) -> some View {
             Section {
-                Button { store.send(.infoTapped(folder)) } label: {
+                Button { store.send(.inspector(.infoTapped(folder))) } label: {
                     Label { Text(L10n.Browse.actionGetInfo) } icon: { MenuIcon.getInfo.image }
                 }
                 .tint(.primaryDS)

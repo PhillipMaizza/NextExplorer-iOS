@@ -109,7 +109,7 @@ struct InspectorFollowsItemTests {
         }
         await store.receive(\.delegate.contentsChanged)
         await store.receive(.delegate(.renamed))
-        await store.receive(\.infoMetadataResponse.success) {
+        await store.receive(\.inspector.infoMetadataResponse.success) {
             $0.infoPhase = .loaded
             $0.infoMetadata = metadata
         }
@@ -182,7 +182,7 @@ struct InspectorFollowsItemTests {
         }
         #expect(fetched.value.isEmpty)
         await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
-        await store.receive(\.infoMetadataResponse.success) {
+        await store.receive(\.inspector.infoMetadataResponse.success) {
             $0.infoPhase = .loaded
             $0.infoMetadata = metadata(of: notes)
         }
@@ -218,7 +218,7 @@ struct InspectorFollowsItemTests {
             $0.infoItem = draft
         }
         await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
-        await store.receive(\.infoMetadataResponse.success) {
+        await store.receive(\.inspector.infoMetadataResponse.success) {
             $0.infoPhase = .loaded
             $0.infoMetadata = metadata(of: draft)
         }
@@ -253,11 +253,11 @@ struct InspectorFollowsItemTests {
         }
         await store.receive(\.delegate.contentsChanged)
         await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
-        await store.receive(\.infoMetadataResponse.success) {
+        await store.receive(\.inspector.infoMetadataResponse.success) {
             $0.infoPhase = .loaded
             $0.infoMetadata = metadata(of: folder)
         }
-        await store.receive(\.infoUsageResponse.success) {
+        await store.receive(\.inspector.infoUsageResponse.success) {
             $0.infoUsage = usage
         }
     }

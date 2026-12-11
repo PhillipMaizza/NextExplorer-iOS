@@ -59,7 +59,7 @@ extension BrowseFeature {
 
         case .infoSelectionTapped:
             if state.isSearching {
-                guard !state.isInspectorOpen else { return .send(.infoDismissed) }
+                guard !state.isInspectorOpen else { return .send(.inspector(.infoDismissed)) }
                 let close = closeInfo(&state)
                 state.infoSource = .search(nil)
                 return close
@@ -68,15 +68,15 @@ extension BrowseFeature {
             #if os(macOS)
                 guard !state.directoryPath.isEmpty else { return .none }
                 if items.count > 1 {
-                    return state.isInfoShowingSelection ? .send(.infoDismissed) : showSelectionInfo(&state)
+                    return state.isInfoShowingSelection ? .send(.inspector(.infoDismissed)) : showSelectionInfo(&state)
                 }
             #endif
             guard let item = items.count == 1 ? items.first : items.isEmpty ? state.folderItem(now: date.now) : nil
             else { return .none }
             if state.infoItem?.id == item.id {
-                return .send(.infoDismissed)
+                return .send(.inspector(.infoDismissed))
             }
-            return .send(.infoTapped(item))
+            return .send(.inspector(.infoTapped(item)))
 
         default:
             return reduceTransferDestination(&state, action)

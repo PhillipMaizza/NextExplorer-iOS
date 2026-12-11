@@ -69,7 +69,7 @@ struct BrowseTabFolderCommandTests: MainTabTestSupport {
         let id = store.state.path.ids[0]
 
         await store.send(.commandInVisibleFolder(.closeInspector))
-        await store.receive(\.path[id: id].infoDismissed) {
+        await store.receive(\.path[id: id].inspector.infoDismissed) {
             $0.path[id: id]?.infoItem = nil
             $0.path[id: id]?.infoPhase = .idle
         }

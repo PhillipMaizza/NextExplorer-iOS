@@ -40,10 +40,10 @@ extension MainTabFeature {
             return .send(.browse(.commandInVisibleFolder(.closeInspector)))
         case .favorites:
             guard let id = state.favorites.path.ids.last else { return .send(.favorites(.infoDismissed)) }
-            return .send(.favorites(.path(.element(id: id, action: .infoDismissed))))
+            return .send(.favorites(.path(.element(id: id, action: .inspector(.infoDismissed)))))
         case .downloads:
             guard let id = state.downloads.path.ids.last else { return .send(.downloads(.tableSelectionChanged([]))) }
-            return .send(.downloads(.path(.element(id: id, action: .infoDismissed))))
+            return .send(.downloads(.path(.element(id: id, action: .inspector(.infoDismissed)))))
         case .shared:
             guard state.sharedBrowse.path.isEmpty
             else { return .send(.sharedBrowse(.commandInVisibleFolder(.closeInspector))) }

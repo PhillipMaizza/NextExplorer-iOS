@@ -78,6 +78,7 @@ extension BrowseFeature {
 
     @ReducerBuilder<State, Action>
     var browsing: some ReducerOf<Self> {
+        Scope(state: \.inspectorContext, action: \.inspector) { BrowseInspectorFeature() }
         Scope(state: \.inspectorVersions, action: \.inspectorVersions) { VersionsFeature() }
         #if os(iOS)
             Scope(state: \.infoSheetVersions, action: \.infoSheetVersions) { VersionsFeature() }
