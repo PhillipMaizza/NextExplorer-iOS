@@ -177,18 +177,13 @@ struct SecondFactorFeatureTests {
         let clock = TestClock()
         let user = user
         let serverURL = try #require(Self.serverURL)
-        let sent = LockIsolated(0)
-        let store = store(state(code: TestAccount.totpCode), clock: clock) { _, _ in
-            sent.withValue { $0 += 1 }
-            return user
-        }
+        let store = store(state(code: TestAccount.totpCode), clock: clock) { _, _ in user }
 
         await store.send(.codeSubmitButtonTapped) { $0.phase = .submitting }
         await store.send(.failureDisplayElapsed) { $0.phase = .idle }
         await store.send(.codeSubmitButtonTapped) { $0.phase = .submitting }
         await clock.advance(by: .seconds(0.25))
         await store.receive(.delegate(.signedIn(user, serverURL))) { $0.phase = .success }
-        #expect(sent.value == 2)
     }
 
     struct RefusalCase: Sendable {

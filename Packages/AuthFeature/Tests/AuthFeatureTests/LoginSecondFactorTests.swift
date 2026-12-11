@@ -117,6 +117,8 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
         try await Support.finishSuccessfulSubmit(store, clock: clock, user: user, viaSecondFactor: true)
     }
 
+    nonisolated static let codeServer = URL(string: LoginFormTestSupport.serverURL)
+
     struct CodeFailureCase: Sendable {
         let mode: LoginFormFeature.CodeMode
         let code: String
@@ -125,6 +127,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
         let page: LoginFormFeature.Page
         let expectedCode: String
         let expectedMode: LoginFormFeature.CodeMode
+        let expectedServer: URL?
         let sendingLog: String
         let resultLog: String
     }
@@ -136,12 +139,14 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             CodeFailureCase(
                 mode: .authenticator, code: "000000", error: .invalidCode, message: L10n.Login.errorInvalidCode,
                 page: .secondFactor, expectedCode: "", expectedMode: .authenticator,
+                expectedServer: Self.codeServer,
                 sendingLog: "code: sending, 6 digits", resultLog: "code: code rejected by the server"
             ),
             // A wrong recovery code is kept, so a typo can be fixed.
             CodeFailureCase(
                 mode: .recovery, code: "2HSMP-G9ZSX", error: .invalidCode, message: L10n.Login.errorInvalidCode,
                 page: .secondFactor, expectedCode: "2HSMP-G9ZSX", expectedMode: .recovery,
+                expectedServer: Self.codeServer,
                 sendingLog: "code: sending, other, 11 characters", resultLog: "code: code rejected by the server"
             ),
             // A sign in the server no longer waits on sends the user back to the password page.
@@ -149,6 +154,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
                 mode: .authenticator, code: "123456", error: .secondFactorExpired,
                 message: L10n.Login.errorSecondFactorExpired,
                 page: .credentials, expectedCode: "", expectedMode: .authenticator,
+                expectedServer: nil,
                 sendingLog: "code: sending, 6 digits",
                 resultLog: "code: server no longer has a sign in waiting for a code"
             ),
@@ -156,12 +162,14 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
                 mode: .recovery, code: "2HSMP-G9ZSX", error: .secondFactorExpired,
                 message: L10n.Login.errorSecondFactorExpired,
                 page: .credentials, expectedCode: "", expectedMode: .authenticator,
+                expectedServer: nil,
                 sendingLog: "code: sending, other, 11 characters",
                 resultLog: "code: server no longer has a sign in waiting for a code"
             ),
             CodeFailureCase(
                 mode: .authenticator, code: "123456", error: .rateLimited, message: L10n.Login.errorRateLimited,
                 page: .secondFactor, expectedCode: TestAccount.totpCode, expectedMode: .authenticator,
+                expectedServer: Self.codeServer,
                 sendingLog: "code: sending, 6 digits",
                 resultLog: "code: server answered 429, too many attempts or account locked"
             ),
@@ -169,6 +177,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
                 mode: .authenticator, code: "123456", error: .network(TestFailure.offline),
                 message: L10n.Login.errorUnreachable,
                 page: .secondFactor, expectedCode: TestAccount.totpCode, expectedMode: .authenticator,
+                expectedServer: Self.codeServer,
                 sendingLog: "code: sending, 6 digits", resultLog: "code: network error: offline"
             ),
         ]
@@ -187,9 +196,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             $0.currentPage = testCase.page
             $0.secondFactor.code = testCase.expectedCode
             $0.secondFactor.codeMode = testCase.expectedMode
-            if testCase.page == .credentials {
-                $0.secondFactor.serverURL = nil
-            }
+            $0.secondFactor.serverURL = testCase.expectedServer
         }
         let highlight: LoginFormFeature.InvalidFieldHighlight? = testCase.page == .credentials ? .identifier : nil
         await Support.revealError(store, clock: clock, message: testCase.message, highlighting: highlight)
