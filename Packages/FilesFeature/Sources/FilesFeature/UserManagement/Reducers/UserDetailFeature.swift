@@ -59,11 +59,7 @@ public struct UserDetailFeature {
         public var userToDelete: User?
         public var userToGrantAdmin: User?
 
-        public var volumes: IdentifiedArrayOf<UserVolume> = []
-        public var volumesPhase: DataPhase = .idle
-        public var volumeToRemove: UserVolume?
-        public var removingVolumeIDs: Set<String> = []
-        public var volumeSheet: VolumeSheetState?
+        public var volumes: UserVolumesFeature.State
 
         public init(
             serverURL: URL,
@@ -77,6 +73,7 @@ public struct UserDetailFeature {
             self.otherUsers = otherUsers
             self.isOwnAccount = isOwnAccount
             self.isUserVolumesEnabled = isUserVolumesEnabled
+            volumes = UserVolumesFeature.State(serverURL: serverURL, userID: user.id)
             seedProfileForm()
         }
 
@@ -137,8 +134,8 @@ public struct UserDetailFeature {
         mutating func reopen() {
             tab = .profile
             errorMessage = nil
-            volumes = []
-            volumesPhase = .idle
+            volumes.volumes = []
+            volumes.phase = .idle
             seedProfileForm()
         }
 
@@ -155,8 +152,7 @@ public struct UserDetailFeature {
         case binding(BindingAction<State>)
         case delegate(Delegate)
         case tabChanged(DetailTab)
-        case loadVolumes
-        case volumesResponse(Result<[UserVolume], FilesClientError>)
+        case volumes(UserVolumesFeature.Action)
 
         case saveProfileTapped
         case profileResponse(Result<User, FilesClientError>)
@@ -178,20 +174,6 @@ public struct UserDetailFeature {
 
         case setPasswordTapped
 
-        case addVolumeTapped
-        case editVolumeTapped(UserVolume)
-        case volumeSheetDismissed
-        case volumeBrowseRequested(String?)
-        case volumeBrowseLoaded(AdminDirectoryListing)
-        case volumeBrowseFailed(String)
-        case volumePathSelected(String)
-        case volumeSubmitTapped
-        case volumeResponse(Result<UserVolume, FilesClientError>)
-        case removeVolumeTapped(UserVolume)
-        case removeVolumeConfirmed
-        case removeVolumeCancelled
-        case removeVolumeResponse(UserVolume, Result<Bool, FilesClientError>)
-
         @CasePathable
         public enum Delegate: Equatable, Sendable {
             case updated(User)
@@ -207,51 +189,14 @@ public struct UserDetailFeature {
 
     public var body: some ReducerOf<Self> {
         BindingReducer()
+        Scope(state: \.volumes, action: \.volumes) {
+            UserVolumesFeature()
+        }
         Reduce(reduceTabs)
         Reduce(reduceProfile)
         Reduce(reduceRoles)
         Reduce(reduceSecurity)
         Reduce(reduceDelete)
-        Reduce(reduceVolumeSheet)
-        Reduce(reduceVolumeBrowse)
-        Reduce(reduceVolumeSave)
-        Reduce(reduceVolumeRemoval)
-    }
-}
-
-public extension UserDetailFeature {
-    struct VolumeSheetState: Equatable, Sendable {
-        public var userID: String
-        public var editingVolumeID: String?
-        public var label = ""
-        public var selectedPath = ""
-        public var accessMode: ShareAccessMode = .readwrite
-        public var isSubmitting = false
-        public var errorMessage: String?
-        public var browsePhase: DataPhase = .idle
-        public var listing: AdminDirectoryListing?
-        var otherVolumes: [UserVolume] = []
-
-        var isEditing: Bool {
-            editingVolumeID != nil
-        }
-
-        var isSubmitEnabled: Bool {
-            !label.trimmed.isEmpty && !selectedPath.trimmed.isEmpty && !isSubmitting && labelError == nil
-                && pathError == nil
-        }
-
-        var labelError: String? {
-            if ReservedVolumeLabel.contains(label) {
-                return L10n.UserDetail.volumeErrorReservedLabel(label.trimmed)
-            }
-            return otherVolumes.contains { $0.label == label.trimmed } ? L10n.UserDetail.volumeErrorLabelTaken : nil
-        }
-
-        var pathError: String? {
-            guard !isEditing, !selectedPath.trimmed.isEmpty else { return nil }
-            let path = URL(fileURLWithPath: selectedPath).standardizedFileURL.path
-            return otherVolumes.contains { $0.path == path } ? L10n.UserDetail.volumeErrorPathTaken : nil
-        }
+        Reduce(reduceVolumesDelegate)
     }
 }

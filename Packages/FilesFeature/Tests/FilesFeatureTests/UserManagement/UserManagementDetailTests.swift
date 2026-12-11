@@ -81,12 +81,12 @@ struct UserManagementDetailTests: UserManagementTestSupport {
         await store.send(.userTapped("2")) {
             $0.detail = detailState(of: user, in: state)
         }
-        await store.receive(\.detail.presented.loadVolumes) {
-            $0.detail?.volumesPhase = .loading
+        await store.receive(\.detail.presented.volumes.load) {
+            $0.detail?.volumes.phase = .loading
         }
-        await store.receive(\.detail.presented.volumesResponse.success) {
-            $0.detail?.volumesPhase = .loaded
-            $0.detail?.volumes = [projects]
+        await store.receive(\.detail.presented.volumes.volumesResponse.success) {
+            $0.detail?.volumes.phase = .loaded
+            $0.detail?.volumes.volumes = [projects]
         }
         #expect(volumeLoads.value == ["2"])
     }
@@ -98,12 +98,12 @@ struct UserManagementDetailTests: UserManagementTestSupport {
             volumes: { _ in throw FilesClientError.server(statusCode: 500) }
         )
 
-        await store.send(.detail(.presented(.tabChanged(.volumes)))) {
-            $0.detail?.tab = .volumes
-            $0.detail?.volumesPhase = .loading
+        await store.send(.detail(.presented(.tabChanged(.volumes)))) { $0.detail?.tab = .volumes }
+        await store.receive(\.detail.presented.volumes.load) { $0.detail?.volumes.phase = .loading }
+        await store.receive(\.detail.presented.volumes.volumesResponse.failure) {
+            $0.detail?.volumes.phase = .failed(L10n.Error.server(500))
         }
-        await store.receive(\.detail.presented.volumesResponse.failure) {
-            $0.detail?.volumesPhase = .failed(L10n.Error.server(500))
+        await store.receive(\.detail.presented.volumes.delegate.failed) {
             $0.detail?.errorMessage = L10n.Error.server(500)
         }
     }
@@ -118,13 +118,11 @@ struct UserManagementDetailTests: UserManagementTestSupport {
         await store.send(.detail(.presented(.tabChanged(.security)))) { $0.detail?.tab = .security }
         #expect(volumeLoads.value.isEmpty)
 
-        await store.send(.detail(.presented(.tabChanged(.volumes)))) {
-            $0.detail?.tab = .volumes
-            $0.detail?.volumesPhase = .loading
-        }
-        await store.receive(\.detail.presented.volumesResponse.success) {
-            $0.detail?.volumesPhase = .loaded
-            $0.detail?.volumes = [projects]
+        await store.send(.detail(.presented(.tabChanged(.volumes)))) { $0.detail?.tab = .volumes }
+        await store.receive(\.detail.presented.volumes.load) { $0.detail?.volumes.phase = .loading }
+        await store.receive(\.detail.presented.volumes.volumesResponse.success) {
+            $0.detail?.volumes.phase = .loaded
+            $0.detail?.volumes.volumes = [projects]
         }
 
         await store.send(.detail(.presented(.tabChanged(.security)))) { $0.detail?.tab = .security }
@@ -153,8 +151,8 @@ struct UserManagementDetailTests: UserManagementTestSupport {
         await store.send(.userTapped("2")) {
             $0.detail = detailState(of: user, in: state)
         }
-        await store.receive(\.detail.presented.loadVolumes) {
-            $0.detail?.volumesPhase = .loading
+        await store.receive(\.detail.presented.volumes.load) {
+            $0.detail?.volumes.phase = .loading
         }
         await store.send(.detailDismissed) { $0.detail = nil }
         await store.finish()
@@ -213,10 +211,10 @@ struct UserManagementDetailTests: UserManagementTestSupport {
     func volumeFieldWritesAreDroppedWhileNoSheetIsOpen() async {
         let store = makeStore(loadedState([makeUser(id: "2")], detail: "2"))
 
-        await store.send(.detail(.presented(.binding(.set(\.volumeLabel, "media")))))
-        await store.send(.detail(.presented(.binding(.set(\.volumeAccessMode, .readonly)))))
+        await store.send(.detail(.presented(.volumes(.binding(.set(\.volumeLabel, "media"))))))
+        await store.send(.detail(.presented(.volumes(.binding(.set(\.volumeAccessMode, .readonly))))))
 
-        #expect(store.state.detail?.volumeLabel.isEmpty == true)
-        #expect(store.state.detail?.volumeAccessMode == .readwrite)
+        #expect(store.state.detail?.volumes.volumeLabel.isEmpty == true)
+        #expect(store.state.detail?.volumes.volumeAccessMode == .readwrite)
     }
 }

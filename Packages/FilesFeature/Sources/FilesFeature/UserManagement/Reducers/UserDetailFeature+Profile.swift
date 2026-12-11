@@ -9,22 +9,9 @@ extension UserDetailFeature {
         switch action {
         case let .tabChanged(tab):
             state.tab = tab
-            if tab == .volumes, state.isUserVolumesEnabled == true, state.volumesPhase.shouldLoadOnAppear {
-                return loadVolumes(&state)
+            if tab == .volumes, state.isUserVolumesEnabled == true, state.volumes.phase.shouldLoadOnAppear {
+                return .send(.volumes(.load))
             }
-            return .none
-
-        case .loadVolumes:
-            return loadVolumes(&state)
-
-        case let .volumesResponse(.success(volumes)):
-            state.volumesPhase = .loaded
-            state.volumes = IdentifiedArrayOf.firstWins(volumes)
-            return .none
-
-        case let .volumesResponse(.failure(error)):
-            state.volumesPhase = .failed(error.userMessage)
-            state.errorMessage = error.userMessage
             return .none
 
         default:
@@ -72,16 +59,17 @@ extension UserDetailFeature {
         }
     }
 
-    func loadVolumes(_ state: inout State) -> Effect<Action> {
-        state.volumesPhase = .loading
-        let serverURL = state.serverURL
-        let id = state.user.id
-        let filesClient = filesClient
-        return .run { send in
-            try await send(.volumesResponse(apiResult {
-                try await filesClient.userVolumes(serverURL, id)
-            }))
+    func reduceVolumesDelegate(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case let .volumes(.delegate(.toast(message))):
+            return .send(.delegate(.toast(message)))
+
+        case let .volumes(.delegate(.failed(message))):
+            state.errorMessage = message
+            return .none
+
+        default:
+            return .none
         }
-        .cancellable(id: CancelID.volumes, cancelInFlight: true)
     }
 }

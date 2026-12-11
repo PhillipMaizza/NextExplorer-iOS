@@ -214,12 +214,12 @@ struct SecurityTabView: View {
 /// Assigned volumes list (edit / remove each) plus the assign action, gated behind the
 /// `USER_VOLUMES` server feature by the parent.
 struct VolumesTabView: View {
-    let store: StoreOf<UserDetailFeature>
+    let store: StoreOf<UserVolumesFeature>
 
     var body: some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             Card(L10n.UserDetail.sectionAssignedVolumes) {
-                if store.volumesPhase == .loading {
+                if store.phase == .loading {
                     DSSpinner().frame(maxWidth: .infinity, alignment: .center).padding(.vertical, .space8)
                 } else if store.volumes.isEmpty {
                     VStack(spacing: .space4) {
@@ -294,10 +294,10 @@ struct VolumesTabView: View {
 
 #Preview("Tabs: volumes") {
     let state = previewDetailState(userID: "u2", tab: .volumes) {
-        $0.volumes = IdentifiedArray(uniqueElements: UserVolume.previewVolumes(userID: "u2"))
-        $0.volumesPhase = .loaded
+        $0.volumes.volumes = IdentifiedArray(uniqueElements: UserVolume.previewVolumes(userID: "u2"))
+        $0.volumes.phase = .loaded
     }
     ScrollView {
-        VolumesTabView(store: Store(initialState: state) { UserDetailFeature() })
+        VolumesTabView(store: Store(initialState: state.volumes) { UserVolumesFeature() })
     }
 }

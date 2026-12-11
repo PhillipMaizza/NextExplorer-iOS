@@ -271,13 +271,11 @@ struct UserDetailFeatureTests {
         }
 
         await store.send(.tabChanged(.security)) { $0.tab = .security }
-        await store.send(.tabChanged(.volumes)) {
-            $0.tab = .volumes
-            $0.volumesPhase = .loading
-        }
-        await store.receive(\.volumesResponse.success) {
-            $0.volumesPhase = .loaded
-            $0.volumes = [volume]
+        await store.send(.tabChanged(.volumes)) { $0.tab = .volumes }
+        await store.receive(\.volumes.load) { $0.volumes.phase = .loading }
+        await store.receive(\.volumes.volumesResponse.success) {
+            $0.volumes.phase = .loaded
+            $0.volumes.volumes = [volume]
         }
         await store.send(.tabChanged(.profile)) { $0.tab = .profile }
         await store.send(.tabChanged(.volumes)) { $0.tab = .volumes }
@@ -292,15 +290,12 @@ struct UserDetailFeatureTests {
     }
 
     @Test
-    func aVolumesLoadFailureShowsInTheBanner() async {
-        let failure = failure
-        let store = makeStore(makeState(volumesEnabled: true)) { $0.userVolumes = { _, _ in throw failure } }
+    func theVolumesChildReportsToastsAndFailuresThroughTheDetail() async {
+        let store = makeStore(makeState(volumesEnabled: true))
 
-        await store.send(.loadVolumes) { $0.volumesPhase = .loading }
-        await store.receive(\.volumesResponse.failure) {
-            $0.volumesPhase = .failed(failure.userMessage)
-            $0.errorMessage = failure.userMessage
-        }
+        await store.send(.volumes(.delegate(.toast("Saved"))))
+        await store.receive(\.delegate.toast)
+        await store.send(.volumes(.delegate(.failed("Broke")))) { $0.errorMessage = "Broke" }
     }
 
     @Test

@@ -41,7 +41,7 @@ struct UserDetailView: View {
                 case .security:
                     SecurityTabView(store: store, user: store.user)
                 case .volumes:
-                    VolumesTabView(store: store)
+                    VolumesTabView(store: store.scope(state: \.volumes, action: \.volumes))
                 }
             }
             .padding(.horizontal, Metrics.horizontalPadding)
@@ -51,10 +51,10 @@ struct UserDetailView: View {
         .navigationTitle(store.user.displayLabel)
         .navigationBarTitleDisplayMode(.inline)
         .dsSheet(isPresented: volumeSheetPresented) {
-            VolumeAssignSheet(store: store)
+            VolumeAssignSheet(store: store.scope(state: \.volumes, action: \.volumes))
         }
         .dsAlert(isPresented: removeVolumeAlertPresented) {
-            removeVolumeAlert(store: store)
+            removeVolumeAlert(store: store.scope(state: \.volumes, action: \.volumes))
         }
         .dsAlert(isPresented: grantAdminAlertPresented) {
             DSAlertSheet(
@@ -98,13 +98,13 @@ struct UserDetailView: View {
     // MARK: Sheet bindings
 
     private var volumeSheetPresented: Binding<Bool> {
-        .shown(store.volumeSheet != nil, onDismiss: { store.send(.volumeSheetDismissed) })
+        .shown(store.volumes.sheet != nil, onDismiss: { store.send(.volumes(.volumeSheetDismissed)) })
     }
 
     /// Both confirmation sheets are dismiss disabled and only close through one
     /// of `DSAlertSheet`'s own buttons, which drive the reducer directly.
     private var removeVolumeAlertPresented: Binding<Bool> {
-        .shown(store.volumeToRemove != nil)
+        .shown(store.volumes.volumeToRemove != nil)
     }
 
     private var securityResetAlertPresented: Binding<Bool> {
@@ -161,8 +161,8 @@ func previewDetailState(
 #Preview("Detail: volumes") {
     NavigationStack {
         UserDetailView(store: Store(initialState: previewDetailState(userID: "u2", tab: .volumes) {
-            $0.volumes = IdentifiedArray(uniqueElements: UserVolume.previewVolumes(userID: "u2"))
-            $0.volumesPhase = .loaded
+            $0.volumes.volumes = IdentifiedArray(uniqueElements: UserVolume.previewVolumes(userID: "u2"))
+            $0.volumes.phase = .loaded
         }) { UserDetailFeature() } withDependencies: { $0.filesClient = .previewValue })
     }
 }
@@ -170,7 +170,7 @@ func previewDetailState(
 #Preview("Detail: volumes loading") {
     NavigationStack {
         UserDetailView(store: Store(initialState: previewDetailState(userID: "u2", tab: .volumes) {
-            $0.volumesPhase = .loading
+            $0.volumes.phase = .loading
         }) { UserDetailFeature() } withDependencies: { $0.filesClient = .previewValue })
     }
 }

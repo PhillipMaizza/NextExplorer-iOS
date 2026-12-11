@@ -100,7 +100,7 @@ extension UserManagementFeature {
                 })
             }
             if state.isUserVolumesEnabled == true {
-                effects.append(.send(.detail(.presented(.loadVolumes))))
+                effects.append(.send(.detail(.presented(.volumes(.load)))))
             }
             return .merge(effects)
 

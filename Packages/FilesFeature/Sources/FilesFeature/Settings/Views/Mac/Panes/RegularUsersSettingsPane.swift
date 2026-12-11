@@ -103,13 +103,13 @@ private struct UserDetailDialogs: ViewModifier {
     func body(content: Content) -> some View {
         content
             .sheet(isPresented: .shown(
-                store.volumeSheet != nil,
-                onDismiss: { store.send(.volumeSheetDismissed) }
+                store.volumes.sheet != nil,
+                onDismiss: { store.send(.volumes(.volumeSheetDismissed)) }
             )) {
-                RegularVolumeAssignSheet(store: store)
+                RegularVolumeAssignSheet(store: store.scope(state: \.volumes, action: \.volumes))
             }
-            .dsAlert(isPresented: .shown(store.volumeToRemove != nil)) {
-                removeVolumeAlert(store: store)
+            .dsAlert(isPresented: .shown(store.volumes.volumeToRemove != nil)) {
+                removeVolumeAlert(store: store.scope(state: \.volumes, action: \.volumes))
             }
             .dsAlert(isPresented: .shown(store.userToGrantAdmin != nil)) {
                 grantAdminSheet

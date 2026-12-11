@@ -13,7 +13,7 @@ private enum Metrics {
 /// Assign or edit a user volume as a native sheet: a label, the access mode, and for a new
 /// volume a folder browser on the server (click to choose, double click to open).
 struct RegularVolumeAssignSheet: View {
-    @Bindable var store: StoreOf<UserDetailFeature>
+    @Bindable var store: StoreOf<UserVolumesFeature>
 
     /// The folder being listed; `nil` is the server's volume root. A `.task(id:)` key, so
     /// opening folders quickly cancels the listing before the next.
@@ -21,7 +21,7 @@ struct RegularVolumeAssignSheet: View {
     @State private var browseAttempt = 0
 
     var body: some View {
-        let sheet = store.volumeSheet
+        let sheet = store.sheet
         let isEditing = sheet?.isEditing ?? false
         FormSheet(
             title: isEditing ? L10n.UserDetail.volumeSheetTitleEdit : L10n.UserDetail.volumeSheetTitleNew,
@@ -65,7 +65,7 @@ struct RegularVolumeAssignSheet: View {
     }
 
     private var listing: AdminDirectoryListing? {
-        store.volumeSheet?.listing
+        store.sheet?.listing
     }
 
     private var browserHeader: some View {
@@ -109,7 +109,7 @@ struct RegularVolumeAssignSheet: View {
                             Hairline()
                         #endif
                     }
-                    if let browseError = store.volumeSheet?.browsePhase.errorMessage {
+                    if let browseError = store.sheet?.browsePhase.errorMessage {
                         DSNote(
                             browseError,
                             kind: .error,
@@ -125,7 +125,7 @@ struct RegularVolumeAssignSheet: View {
             }
             .frame(height: Metrics.browserHeight)
             .overlay {
-                if store.volumeSheet?.browsePhase == .loading, listing == nil {
+                if store.sheet?.browsePhase == .loading, listing == nil {
                     DSSpinner(size: .small)
                         .regularDialogReveal()
                 }
@@ -166,12 +166,12 @@ private struct BrowseRequest: Hashable {
 @MainActor
 private func volumeSheetPreview(editing volumeID: String? = nil, error: String? = nil) -> some View {
     var state = previewDetailState(userID: "u2")
-    var sheet = UserDetailFeature.VolumeSheetState(userID: "u2", editingVolumeID: volumeID)
+    var sheet = UserVolumesFeature.VolumeSheetState(userID: "u2", editingVolumeID: volumeID)
     sheet.label = volumeID == nil ? "" : "Media"
     sheet.selectedPath = volumeID == nil ? "" : "/mnt/media"
     sheet.errorMessage = error
-    state.volumeSheet = sheet
-    return RegularVolumeAssignSheet(store: Store(initialState: state) { UserDetailFeature() })
+    state.volumes.sheet = sheet
+    return RegularVolumeAssignSheet(store: Store(initialState: state.volumes) { UserVolumesFeature() })
         .dependency(\.filesClient, .previewValue)
 }
 

@@ -4,15 +4,43 @@ import FilesClient
 import Foundation
 import Localization
 
-extension UserDetailFeature {
+extension UserVolumesFeature {
+    func reduceLoading(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case .load:
+            state.phase = .loading
+            let serverURL = state.serverURL
+            let id = state.userID
+            let filesClient = filesClient
+            return .run { send in
+                try await send(.volumesResponse(apiResult {
+                    try await filesClient.userVolumes(serverURL, id)
+                }))
+            }
+            .cancellable(id: CancelID.load, cancelInFlight: true)
+
+        case let .volumesResponse(.success(volumes)):
+            state.phase = .loaded
+            state.volumes = IdentifiedArrayOf.firstWins(volumes)
+            return .none
+
+        case let .volumesResponse(.failure(error)):
+            state.phase = .failed(error.userMessage)
+            return .send(.delegate(.failed(error.userMessage)))
+
+        default:
+            return .none
+        }
+    }
+
     func reduceVolumeSheet(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .addVolumeTapped:
-            state.volumeSheet = VolumeSheetState(userID: state.user.id, otherVolumes: Array(state.volumes))
+            state.sheet = VolumeSheetState(userID: state.userID, otherVolumes: Array(state.volumes))
             return .none
 
         case let .editVolumeTapped(volume):
-            state.volumeSheet = VolumeSheetState(
+            state.sheet = VolumeSheetState(
                 userID: volume.userId,
                 editingVolumeID: volume.id,
                 label: volume.label,
@@ -23,13 +51,13 @@ extension UserDetailFeature {
             return .none
 
         case .volumeSheetDismissed:
-            state.volumeSheet = nil
+            state.sheet = nil
             return .none
 
         case let .volumePathSelected(path):
-            state.volumeSheet?.selectedPath = path
-            if state.volumeSheet?.label.trimmed.isEmpty == true {
-                state.volumeSheet?.label = (path as NSString).lastPathComponent
+            state.sheet?.selectedPath = path
+            if state.sheet?.label.trimmed.isEmpty == true {
+                state.sheet?.label = (path as NSString).lastPathComponent
             }
             return .none
 
@@ -41,8 +69,8 @@ extension UserDetailFeature {
     func reduceVolumeBrowse(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .volumeBrowseRequested(path):
-            guard state.volumeSheet?.isEditing == false else { return .none }
-            state.volumeSheet?.browsePhase = .loading
+            guard state.sheet?.isEditing == false else { return .none }
+            state.sheet?.browsePhase = .loading
             let serverURL = state.serverURL
             let filesClient = filesClient
             return .run { send in
@@ -55,12 +83,12 @@ extension UserDetailFeature {
             }
 
         case let .volumeBrowseLoaded(listing):
-            state.volumeSheet?.listing = listing
-            state.volumeSheet?.browsePhase = .loaded
+            state.sheet?.listing = listing
+            state.sheet?.browsePhase = .loaded
             return .none
 
         case let .volumeBrowseFailed(message):
-            state.volumeSheet?.browsePhase = .failed(message)
+            state.sheet?.browsePhase = .failed(message)
             return .none
 
         default:
@@ -71,9 +99,9 @@ extension UserDetailFeature {
     func reduceVolumeSave(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .volumeSubmitTapped:
-            guard let sheet = state.volumeSheet, sheet.isSubmitEnabled else { return .none }
-            state.volumeSheet?.isSubmitting = true
-            state.volumeSheet?.errorMessage = nil
+            guard let sheet = state.sheet, sheet.isSubmitEnabled else { return .none }
+            state.sheet?.isSubmitting = true
+            state.sheet?.errorMessage = nil
             let serverURL = state.serverURL
             let filesClient = filesClient
             let userID = sheet.userID
@@ -91,16 +119,16 @@ extension UserDetailFeature {
                     )
                 }))
             }
-            .cancellable(id: CancelID.volumeSave, cancelInFlight: true)
+            .cancellable(id: CancelID.save, cancelInFlight: true)
 
         case let .volumeResponse(.success(volume)):
-            state.volumeSheet = nil
+            state.sheet = nil
             state.volumes[id: volume.id] = volume
             return .send(.delegate(.toast(L10n.UserManagement.toastVolumeSaved)))
 
         case let .volumeResponse(.failure(error)):
-            state.volumeSheet?.isSubmitting = false
-            state.volumeSheet?.errorMessage = error.userMessage
+            state.sheet?.isSubmitting = false
+            state.sheet?.errorMessage = error.userMessage
             return .none
 
         default:
@@ -130,7 +158,7 @@ extension UserDetailFeature {
                     return true
                 }))
             }
-            .cancellable(id: CancelID.volumeRemoval(volume.id))
+            .cancellable(id: CancelID.removal(volume.id))
 
         case let .removeVolumeResponse(volume, .success):
             state.removingVolumeIDs.remove(volume.id)
@@ -139,8 +167,7 @@ extension UserDetailFeature {
 
         case let .removeVolumeResponse(volume, .failure(error)):
             state.removingVolumeIDs.remove(volume.id)
-            state.errorMessage = error.userMessage
-            return .none
+            return .send(.delegate(.failed(error.userMessage)))
 
         default:
             return .none

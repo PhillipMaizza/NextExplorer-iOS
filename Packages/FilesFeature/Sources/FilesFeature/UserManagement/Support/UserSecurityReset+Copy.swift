@@ -84,7 +84,7 @@ struct UserRecoveryRow: Identifiable {
 
 /// The confirmation for a two factor or passkey reset. Releasing a lock never presents it.
 @MainActor
-func removeVolumeAlert(store: StoreOf<UserDetailFeature>) -> DSAlertSheet {
+func removeVolumeAlert(store: StoreOf<UserVolumesFeature>) -> DSAlertSheet {
     DSAlertSheet(
         icon: .drive,
         title: L10n.UserDetail.removeVolumeTitle,

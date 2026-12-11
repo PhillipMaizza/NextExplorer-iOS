@@ -90,8 +90,8 @@ extension UserManagementTestSupport {
             isUserVolumesEnabled: state.isUserVolumesEnabled
         )
         if let volumes {
-            detail.volumes = IdentifiedArray(uniqueElements: volumes)
-            detail.volumesPhase = .loaded
+            detail.volumes.volumes = IdentifiedArray(uniqueElements: volumes)
+            detail.volumes.phase = .loaded
         }
         return detail
     }

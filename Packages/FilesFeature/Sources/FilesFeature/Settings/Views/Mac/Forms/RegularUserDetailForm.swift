@@ -202,25 +202,25 @@ struct RegularUserDetailForm: View {
     private var volumesTab: some View {
         VStack(alignment: .leading, spacing: .space8) {
             FormGroup(L10n.UserDetail.sectionAssignedVolumes) {
-                if store.volumesPhase == .loading {
+                if store.volumes.phase == .loading {
                     FormRow {
                         DSSpinner(size: .small)
                     } control: {
                         EmptyView()
                     }
-                } else if store.volumes.isEmpty {
+                } else if store.volumes.volumes.isEmpty {
                     FormRow {
                         Text(L10n.UserDetail.volumesNone).foregroundStyle(Color.regularChromeSecondary)
                     } control: {
                         EmptyView()
                     }
                 }
-                ForEach(store.volumes) { volume in
+                ForEach(store.volumes.volumes) { volume in
                     volumeRow(volume)
                 }
             }
             FormFootnote(L10n.UserDetail.volumesFootnote)
-            Button(L10n.UserDetail.volumesAssign) { store.send(.addVolumeTapped) }
+            Button(L10n.UserDetail.volumesAssign) { store.send(.volumes(.addVolumeTapped)) }
                 .buttonStyle(.regularDS(.primary, size: .small))
                 .padding(.top, .space8)
         }
@@ -245,10 +245,10 @@ struct RegularUserDetailForm: View {
                     text: volume.accessMode.title,
                     tone: volume.accessMode.chipTone
                 )
-                Button(L10n.Common.edit) { store.send(.editVolumeTapped(volume)) }
+                Button(L10n.Common.edit) { store.send(.volumes(.editVolumeTapped(volume))) }
                     .buttonStyle(.regularDS(.ghost, size: .small))
                     .accessibilityLabel(L10n.UserDetail.volumeEditAccessibility(volume.label))
-                Button(L10n.Common.remove, role: .destructive) { store.send(.removeVolumeTapped(volume)) }
+                Button(L10n.Common.remove, role: .destructive) { store.send(.volumes(.removeVolumeTapped(volume))) }
                     .buttonStyle(.regularDS(.destructiveText, size: .small))
                     .accessibilityLabel(L10n.UserDetail.volumeRemoveAccessibility(volume.label))
             }
@@ -278,8 +278,8 @@ struct RegularUserDetailForm: View {
 @MainActor
 private func userDetailPreview(_ tab: UserDetailFeature.DetailTab) -> some View {
     var state = previewDetailState(userID: "u2", tab: tab)
-    state.volumesPhase = .loaded
-    state.volumes = [UserVolume(
+    state.volumes.phase = .loaded
+    state.volumes.volumes = [UserVolume(
         id: "v1",
         userId: "u2",
         label: "Media",
