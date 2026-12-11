@@ -253,8 +253,8 @@ struct SettingsView: View {
             message: L10n.Settings.removeAllDownloadsMessage,
             confirmTitle: L10n.Settings.removeAllDownloadsConfirm,
             role: .destructive,
-            onConfirm: { store.send(.removeAllDownloadsConfirmed) },
-            onDismiss: { store.send(.removeAllDownloadsCancelled) }
+            onConfirm: { store.send(.storage(.removeAllDownloadsConfirmed)) },
+            onDismiss: { store.send(.storage(.removeAllDownloadsCancelled)) }
         )
     }
 
@@ -265,8 +265,8 @@ struct SettingsView: View {
             message: L10n.Settings.clearCacheMessage,
             confirmTitle: L10n.Settings.clearCacheConfirm,
             role: .destructive,
-            onConfirm: { store.send(.clearCacheConfirmed) },
-            onDismiss: { store.send(.clearCacheCancelled) }
+            onConfirm: { store.send(.storage(.clearCacheConfirmed)) },
+            onDismiss: { store.send(.storage(.clearCacheCancelled)) }
         )
     }
 

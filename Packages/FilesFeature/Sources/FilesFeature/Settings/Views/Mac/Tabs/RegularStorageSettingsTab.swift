@@ -116,7 +116,7 @@ struct RegularStorageSettingsTab: View {
             FormRow {
                 Spacer(minLength: .zero)
             } control: {
-                Button(L10n.Settings.rowClearCache) { store.send(.clearCacheTapped) }
+                Button(L10n.Settings.rowClearCache) { store.send(.storage(.clearCacheTapped)) }
                     .buttonStyle(.regularDS(.secondary, size: .small))
                     .disabled(store.clearCachePhase.isRunning || store.cacheSize == 0)
             }

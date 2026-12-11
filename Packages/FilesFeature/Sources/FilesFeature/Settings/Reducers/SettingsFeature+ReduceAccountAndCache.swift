@@ -54,11 +54,11 @@ extension SettingsFeature {
             return .none
 
         default:
-            return reduceRemoveAccountConfirmedAndRemoveAllDownloadsTapped(&state, action)
+            return reduceRemoveAccountConfirmed(&state, action)
         }
     }
 
-    func reduceRemoveAccountConfirmedAndRemoveAllDownloadsTapped(
+    func reduceRemoveAccountConfirmed(
         _ state: inout State,
         _ action: Action
     ) -> Effect<Action> {
@@ -67,76 +67,6 @@ extension SettingsFeature {
             guard let id = state.accountPendingRemoval?.id else { return .none }
             state.accountPendingRemoval = nil
             return .send(.delegate(.removeAccount(id)))
-
-        case .removeAllDownloadsTapped:
-            state.removeAllDownloadsPhase.ask()
-            return .none
-
-        case .removeAllDownloadsCancelled:
-            state.removeAllDownloadsPhase.cancel()
-            return .none
-
-        case .removeAllDownloadsConfirmed:
-            state.removeAllDownloadsPhase = .running
-            let localDownloadStore = localDownloadStore
-            let downloadScope = state.downloadScope
-            return .run { send in
-                let downloads = (try? localDownloadStore.list(downloadScope)) ?? []
-                for download in downloads {
-                    try? localDownloadStore.delete(download.url)
-                }
-                await send(.removeAllDownloadsResponse)
-            }
-
-        case .removeAllDownloadsResponse:
-            state.removeAllDownloadsPhase = .idle
-            state.hasDownloads = false
-            state.downloadsSize = 0
-            return .send(.delegate(.allDownloadsRemoved))
-
-        case let .hasDownloadsResponse(hasDownloads):
-            state.hasDownloads = hasDownloads
-            return .none
-
-        case let .downloadsSizeResponse(size):
-            state.downloadsSize = size
-            return .none
-
-        default:
-            return reduceCacheSizeResponseAndClearCacheTapped(&state, action)
-        }
-    }
-
-    func reduceCacheSizeResponseAndClearCacheTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
-        case let .cacheSizeResponse(size):
-            state.cacheSize = size
-            return .none
-
-        case .clearCacheTapped:
-            state.clearCachePhase.ask()
-            return .none
-
-        case .clearCacheCancelled:
-            state.clearCachePhase.cancel()
-            return .none
-
-        case .clearCacheConfirmed:
-            state.clearCachePhase = .running
-            let caches = RebuildableCaches.fromDependencies
-            let scope = cacheScope.current()
-            return .run { send in
-                caches.clearAccount(scope)
-                await send(.clearCacheResponse)
-            }
-
-        case .clearCacheResponse:
-            state.clearCachePhase = .idle
-            state.cacheSize = 0
-            return .none
-
-        case .delegate:
-            return .none
 
         default:
             return .none

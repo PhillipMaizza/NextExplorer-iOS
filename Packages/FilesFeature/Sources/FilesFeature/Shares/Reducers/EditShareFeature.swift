@@ -64,6 +64,28 @@ public struct EditShareFeature {
         public var fieldError: FieldError?
         public var errorMessage: String?
         @Shared(.inMemory(SharedFeature.revisionKey)) var shareLinksRevision = 0
+
+        init(serverURL: URL, share: Share, now: Date) {
+            self.serverURL = serverURL
+            self.share = share
+            openedAt = now
+            label = share.displayName
+            accessChoice = ShareAccessChoice(accessMode: share.accessMode, permissions: share.permissions)
+            permissions = share.permissions
+            target = share.sharingType
+            isPasswordEnabled = share.hasPassword
+            selectedUserIDs = Set(share.permittedUserIds ?? [])
+            let defaultExpiry = now.addingTimeInterval(CreateShareLinkFeature.defaultExpiryDays * Self.secondsPerDay)
+            let opened: (preset: EditShareFeature.ExpiryPreset, date: Date) = switch share.expiresAt {
+            case nil: (.never, defaultExpiry)
+            case let date? where date <= now: (.custom, defaultExpiry)
+            case let date?: (.custom, date)
+            }
+            expiryPreset = opened.preset
+            expiresAt = opened.date
+            openedExpiryPreset = opened.preset
+            openedExpiresAt = opened.date
+        }
     }
 
     public enum Action: Equatable, Sendable {

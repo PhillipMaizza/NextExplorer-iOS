@@ -122,6 +122,9 @@ extension SettingsFeature {
             state.savedToast = nil
             return .none
 
+        case .storage(.delegate(.allDownloadsRemoved)):
+            return .send(.delegate(.allDownloadsRemoved))
+
         case .userManagement, .changePassword, .twoFactor, .apiTokens, .serverDetails, .thumbnailSettings,
              .accessRules, .uploadSettings, .serverTools, .ffmpegSettings, .searchIndexSettings,
              .folderSizeSettings, .activityLog, .trashSettings, .versionedFiles:

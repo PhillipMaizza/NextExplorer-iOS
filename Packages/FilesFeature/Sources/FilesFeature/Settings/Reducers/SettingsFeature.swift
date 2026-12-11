@@ -236,6 +236,7 @@ public struct SettingsFeature {
         case savedToastShown
         case serverInfo(ServerInfoFeature.Action)
         case preferences(FilePreferencesFeature.Action)
+        case storage(LocalStorageFeature.Action)
         case signOutButtonTapped
         case cancelSignOutTapped
         case confirmSignOutTapped
@@ -246,17 +247,6 @@ public struct SettingsFeature {
         case switchDiscardingChangesConfirmed
         case switchDiscardingChangesCancelled
         case removeAccountConfirmed
-        case removeAllDownloadsTapped
-        case removeAllDownloadsCancelled
-        case removeAllDownloadsConfirmed
-        case removeAllDownloadsResponse
-        case hasDownloadsResponse(Bool)
-        case downloadsSizeResponse(Int64)
-        case cacheSizeResponse(Int64)
-        case clearCacheTapped
-        case clearCacheCancelled
-        case clearCacheConfirmed
-        case clearCacheResponse
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -283,15 +273,9 @@ public struct SettingsFeature {
     }
 
     @Dependency(\.filesClient) var filesClient
-    @Dependency(\.localDownloadStore) var localDownloadStore
-    @Dependency(\.previewCacheStore) var previewCacheStore
-    @Dependency(\.directoryCacheStore) var directoryCacheStore
-    @Dependency(\.jsonCacheStore) var jsonCacheStore
-    @Dependency(\.localThumbnailStore) var localThumbnailStore
 
     @Dependency(\.offlineFileStore) var offlineFileStore
     @Dependency(\.clientCertificateClient) var clientCertificateClient
-    @Dependency(\.cacheScope) var cacheScope
 
     enum CancelID: Hashable { case offlineSize, authMethods, authStatus }
 
@@ -306,6 +290,9 @@ public struct SettingsFeature {
         }
         Scope(state: \.preferencesContext, action: \.preferences) {
             FilePreferencesFeature()
+        }
+        Scope(state: \.storageContext, action: \.storage) {
+            LocalStorageFeature()
         }
         Reduce(reduceSettings)
             .ifLet(\.$userManagement, action: \.userManagement) {

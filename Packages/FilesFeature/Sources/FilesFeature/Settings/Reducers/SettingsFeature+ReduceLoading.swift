@@ -20,33 +20,13 @@ extension SettingsFeature {
     }
 
     func startupChecks(_ state: State) -> Effect<Action> {
-        let localDownloadStore = localDownloadStore
-        let previewCacheStore = previewCacheStore
-        let downloadScope = state.downloadScope
-        let checkDownloads = Effect<Action>.run { send in
-            let downloads = (try? localDownloadStore.list(downloadScope)) ?? []
-            await send(.hasDownloadsResponse(!downloads.isEmpty))
-            await send(.downloadsSizeResponse(downloads.reduce(0) { $0 + $1.size }))
-        }
-        let directoryCacheStore = directoryCacheStore
-        let jsonCacheStore = jsonCacheStore
-        let localThumbnailStore = localThumbnailStore
-        let sizeScope = cacheScope.current()
-        let checkCacheSize = Effect<Action>.run { send in
-            await send(.cacheSizeResponse(Self.cacheSizeBytes(
-                scope: sizeScope, preview: previewCacheStore, directories: directoryCacheStore,
-                lists: jsonCacheStore,
-                uploadThumbnails: localThumbnailStore
-            )))
-        }
         let offlineFileStore = offlineFileStore
         let checkOfflineSize = Effect<Action>.run { send in
             await send(.offlineSizeResponse(offlineFileStore.totalSizeBytes()))
         }
         let loadUploadDefaults = Effect<Action>.send(.uploadDefaults(.onAppear))
         return .merge(
-            checkDownloads,
-            checkCacheSize,
+            LocalStorageFeature().load(state.storageContext).map(Action.storage),
             checkOfflineSize,
             clientCertificateLookup(state),
             loadUploadDefaults

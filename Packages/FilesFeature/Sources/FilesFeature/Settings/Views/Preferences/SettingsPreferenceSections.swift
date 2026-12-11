@@ -256,7 +256,7 @@ struct StorageSettingsSection: View {
                         accessory: .detail(FileSizeFormat.string(store.downloadsSize)),
                         role: .accent
                     ) {
-                        store.send(.removeAllDownloadsTapped)
+                        store.send(.storage(.removeAllDownloadsTapped))
                     }
                     .disabled(store.removeAllDownloadsPhase.isRunning || !store.hasDownloads)
                     .settingsDimmed(!store.hasDownloads)
@@ -268,7 +268,7 @@ struct StorageSettingsSection: View {
                         accessory: .detail(FileSizeFormat.string(store.cacheSize)),
                         role: .accent
                     ) {
-                        store.send(.clearCacheTapped)
+                        store.send(.storage(.clearCacheTapped))
                     }
                     .disabled(store.clearCachePhase.isRunning || store.cacheSize == 0)
                     .settingsDimmed(store.cacheSize <= 0)
