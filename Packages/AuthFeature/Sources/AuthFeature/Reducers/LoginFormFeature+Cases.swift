@@ -21,8 +21,7 @@ extension LoginFormFeature {
         } else if !state.isSchemeSetByUser, let first = trimmed.first {
             state.scheme = first.isNumber ? .http : .https
         }
-        state.resetConnection()
-        return .concatenate(Self.cancelInFlightWork(), lookUpCertificateInUse(state))
+        return resetConnection(&state)
     }
 
     func statusReceived(_ state: inout State, _ status: AuthStatus) -> Effect<Action> {
@@ -88,23 +87,51 @@ extension LoginFormFeature {
 
     func signedIn(_ state: inout State, _ user: User, _ url: URL) -> Effect<Action> {
         state.diagnostics.record("sign in: signed in", at: now)
-        state.submitPhase = .success
         return handOff(clock, user, url, id: .successAdvance)
     }
 
     func submitFailed(_ state: inout State, _ error: AuthClientError) -> Effect<Action> {
-        state.logError(state.currentPage == .secondFactor ? "code" : "sign in", error, at: now)
+        showFailure(&state, error, step: "sign in")
         state.submitPhase = .failure
+        return Self.scheduleSubmitRevert(clock)
+    }
+
+    func codeRefused(_ state: inout State, _ error: AuthClientError) {
+        showFailure(&state, error, step: "code")
         if error == .secondFactorExpired {
             state.currentPage = .credentials
         }
+    }
+
+    private func showFailure(_ state: inout State, _ error: AuthClientError, step: String) {
+        state.logError(step, error, at: now)
         state.errorMessage = Self.message(for: error)
         switch error {
         case .invalidCredentials: state.invalidFieldsScope = .identifierAndPassword
         case .sessionExpired: state.invalidFieldsScope = .password
         default: state.invalidFieldsScope = nil
         }
-        return Self.scheduleSubmitRevert(clock)
+    }
+
+    func codeCheckStarted(_ state: inout State, phase: SubmitPhase) {
+        guard phase == .submitting else { return }
+        state.clearError()
+        state.diagnostics.record(
+            "code: sending, \(LoginDiagnostics.describe(code: state.secondFactor.code.trimmed))",
+            at: now
+        )
+    }
+
+    func resetConnection(_ state: inout State) -> Effect<Action> {
+        let closesCodePage = closeSecondFactor(&state)
+        state.resetConnection()
+        return .concatenate(Self.cancelInFlightWork(), closesCodePage, lookUpCertificateInUse(state))
+    }
+
+    func closeSecondFactor(_ state: inout State) -> Effect<Action> {
+        let wasOpen = state.secondFactor.serverURL != nil
+        state.secondFactor = SecondFactorFeature.State()
+        return wasOpen ? .send(.secondFactor(.closed)) : .none
     }
 
     func errorMessageChanged(_ state: inout State, to errorMessage: String?) -> Effect<Action> {

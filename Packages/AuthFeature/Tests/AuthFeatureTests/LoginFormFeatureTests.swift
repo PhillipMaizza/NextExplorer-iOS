@@ -285,14 +285,14 @@ struct LoginFormFeatureTests {
     @Test("Credentials and code submit only with their required input")
     func submitReadiness() {
         var state = LoginFormFeature.State(scheme: .https, host: TestHost.server)
-        #expect(!state.canSubmitCredentials && !state.canSubmitCode && state.canAddCertificate)
+        #expect(!state.canSubmitCredentials && !state.secondFactor.canSubmit && state.canAddCertificate)
         state.identifier = "  "
         state.password = "x"
-        state.code = " 123456 "
-        #expect(!state.canSubmitCredentials && state.canSubmitCode)
+        state.secondFactor.code = " 123456 "
+        #expect(!state.canSubmitCredentials && state.secondFactor.canSubmit)
         state.identifier = "a"
-        state.submitPhase = .submitting
-        #expect(state.canSubmitCredentials && !state.canSubmitCode)
+        state.secondFactor.phase = .submitting
+        #expect(state.canSubmitCredentials && !state.secondFactor.canSubmit)
         state.certificate.inUse = nil
         state.host = ""
         #expect(!state.canAddCertificate)

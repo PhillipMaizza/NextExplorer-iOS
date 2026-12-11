@@ -16,7 +16,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
     // MARK: - Asking for the code
 
     @Test("regression NXTIOS-0095: a right password on a 2FA account opens the code page and logs it without a problem")
-    func secondFactorRequiredOpensCodePage() async {
+    func secondFactorRequiredOpensCodePage() async throws {
         let clock = TestClock()
         let calls = LockIsolated<[String]>([])
         let store = Support.makeStore(Support.credentialsState(), clock: clock) {
@@ -34,6 +34,8 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             $0.submitPhase = .idle
             $0.currentPage = .secondFactor
         }
+        let serverURL = try Support.url(Support.serverURL)
+        await store.receive(.secondFactor(.opened(serverURL))) { $0.secondFactor.serverURL = serverURL }
 
         #expect(calls.value == ["\(TestHost.nextExplorerURLString)|\(TestUser.asmith)|\(TestAccount.password)"])
         #expect(store.state.diagnostics.entries == [
@@ -86,7 +88,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
                 }
             }
 
-        await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.submitPhase = .submitting }
+        await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.secondFactor.phase = .submitting }
         try await Support.finishSuccessfulSubmit(store, clock: clock, user: user, viaSecondFactor: true)
 
         #expect(calls.value == [SecondFactorTOTPCall(url: Support.serverURL, code: testCase.sentCode)])
@@ -158,25 +160,21 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             $0.authClient.loginTOTP = { [error = testCase.error] _, _ in throw error }
         }
 
-        await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.submitPhase = .submitting }
+        await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.secondFactor.phase = .submitting }
         await clock.advance(by: .seconds(0.25))
-        let resetsCode = testCase.expectedCode != testCase.code || testCase.expectedMode != testCase.mode
-        if resetsCode {
-            await store.receive(.secondFactor(.codeRejected(testCase.error))) {
-                $0.code = testCase.expectedCode
-                $0.codeMode = testCase.expectedMode
-            }
-        } else {
-            await store.receive(.secondFactor(.codeRejected(testCase.error)))
-        }
         await store.receive(.secondFactor(.delegate(.failed(testCase.error)))) {
-            $0.submitPhase = .failure
+            $0.secondFactor.phase = .failure
             $0.errorMessage = testCase.message
             $0.currentPage = testCase.page
+            $0.secondFactor.code = testCase.expectedCode
+            $0.secondFactor.codeMode = testCase.expectedMode
+            if testCase.page == .credentials {
+                $0.secondFactor.serverURL = nil
+            }
         }
         let highlight: LoginFormFeature.InvalidFieldHighlight? = testCase.page == .credentials ? .identifier : nil
         await Support.revealError(store, clock: clock, message: testCase.message, highlighting: highlight)
-        await Support.expireSubmitError(store, clock: clock)
+        await Support.expireCodeError(store, clock: clock)
         if highlight != nil {
             await Support.expireFieldHighlight(store, clock: clock)
         }
@@ -203,8 +201,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
         ]
     )
     func blockedSubmitIsIgnored(_ testCase: BlockedSubmitCase) async {
-        var state = secondFactorState(code: testCase.code)
-        state.currentPage = testCase.page
+        let state = secondFactorState(code: testCase.code, page: testCase.page)
         let calls = LockIsolated(0)
         let store = Support.makeStore(state, clock: TestClock()) { [user] in
             $0.authClient.loginTOTP = { _, _ in
@@ -230,7 +227,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             }
         }
 
-        await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.submitPhase = .submitting }
+        await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.secondFactor.phase = .submitting }
         await store.send(.secondFactor(.codeSubmitButtonTapped))
         try await Support.finishSuccessfulSubmit(store, clock: clock, user: user, viaSecondFactor: true)
 
@@ -270,11 +267,6 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             clock: TestClock()
         )
 
-        await store.send(.binding(.set(\.code, input.typed))) { $0.code = input.typed }
-        if input.expected == input.typed {
-            await store.receive(\.secondFactor.codeEdited)
-        } else {
-            await store.receive(\.secondFactor.codeEdited) { $0.code = input.expected }
-        }
+        await store.send(.secondFactor(.binding(.set(\.code, input.typed)))) { $0.secondFactor.code = input.expected }
     }
 }

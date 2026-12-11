@@ -55,7 +55,7 @@ enum LoginFormTestSupport {
         await clock.advance(by: .seconds(0.25))
         if viaSecondFactor {
             try await store.receive(.secondFactor(.delegate(.signedIn(user, url(serverURL))))) {
-                $0.submitPhase = .success
+                $0.secondFactor.phase = .success
             }
         } else {
             await store.receive(\.submitSucceeded) { $0.submitPhase = .success }
@@ -87,6 +87,11 @@ enum LoginFormTestSupport {
     static func expireSubmitError(_ store: Store, clock: TestClock<Duration>) async {
         await clock.advance(by: .seconds(1))
         await store.receive(\.revertSubmitToIdle) { $0.submitPhase = .idle }
+    }
+
+    static func expireCodeError(_ store: Store, clock: TestClock<Duration>) async {
+        await clock.advance(by: .seconds(1))
+        await store.receive(\.secondFactor.failureDisplayElapsed) { $0.secondFactor.phase = .idle }
     }
 
     static func url(_ string: String) throws -> URL {

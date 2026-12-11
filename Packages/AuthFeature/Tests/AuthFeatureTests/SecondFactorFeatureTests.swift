@@ -9,27 +9,16 @@ import TestUtils
 @MainActor
 @Suite("SecondFactorFeature", .isolatedDependencies)
 struct SecondFactorFeatureTests {
+    private nonisolated static let serverURL = URL(string: TestHost.nextExplorerURLString)
     private let user = User(id: "1", username: TestUser.asmith, email: nil, roles: [])
-    private let url = URL(string: TestHost.nextExplorerURLString)
 
     private func state(
         code: String = "",
         mode: LoginFormFeature.CodeMode = .authenticator,
-        page: LoginFormFeature.Page = .secondFactor,
         phase: LoginFormFeature.SubmitPhase = .idle,
-        serverURL: URL? = URL(string: TestHost.nextExplorerURLString)
+        serverURL: URL? = Self.serverURL
     ) -> SecondFactorFeature.State {
-        SecondFactorFeature.State(
-            code: code,
-            codeMode: mode,
-            currentPage: page,
-            submitPhase: phase,
-            errorMessage: nil,
-            invalidFieldsScope: nil,
-            focusedField: nil,
-            serverURL: serverURL,
-            diagnostics: LoginDiagnostics()
-        )
+        SecondFactorFeature.State(serverURL: serverURL, code: code, codeMode: mode, phase: phase)
     }
 
     private func store(
@@ -43,141 +32,219 @@ struct SecondFactorFeatureTests {
             SecondFactorFeature()
         } withDependencies: {
             $0.continuousClock = clock
-            $0.loginLogDate = { MockDate.date }
             $0.authClient.loginTOTP = loginTOTP
         }
     }
 
-    @Test("An authenticator code keeps ASCII digits capped at six and sends itself on the sixth")
-    func authenticatorCodeSubmitsOnTheSixthDigit() async {
-        let user = user
-        let store = store(state(code: "12a3"), loginTOTP: { _, _ in user })
-        await store.send(.codeEdited) { $0.code = "123" }
+    // MARK: - The field
 
+    struct EditCase: Sendable {
+        let mode: LoginFormFeature.CodeMode
+        let phase: LoginFormFeature.SubmitPhase
+        let typed: String
+        let expected: String
+    }
+
+    @Test(
+        "Typing filters and caps the code in the same step, and sends nothing short of a sixth digit on an idle authenticator",
+        arguments: [
+            EditCase(mode: .authenticator, phase: .idle, typed: "12a3", expected: "123"),
+            EditCase(
+                mode: .authenticator,
+                phase: .submitting,
+                typed: TestAccount.totpCode,
+                expected: TestAccount.totpCode
+            ),
+            EditCase(
+                mode: .authenticator,
+                phase: .failure,
+                typed: TestAccount.totpCode,
+                expected: TestAccount.totpCode
+            ),
+            EditCase(
+                mode: .recovery,
+                phase: .idle,
+                typed: String(repeating: "A", count: 40),
+                expected: String(repeating: "A", count: 32)
+            ),
+        ]
+    )
+    func typingFiltersWithoutSending(_ testCase: EditCase) async {
+        let store = store(state(mode: testCase.mode, phase: testCase.phase))
+        await store.send(.binding(.set(\.code, testCase.typed))) { $0.code = testCase.expected }
+    }
+
+    @Test("The sixth authenticator digit sends the code without a tap")
+    func sixthDigitSubmits() async throws {
         let clock = TestClock()
-        let sending = self.store(state(code: TestAccount.totpCode), clock: clock, loginTOTP: { _, _ in user })
-        await sending.send(.codeEdited)
-        await sending.receive(.codeSubmitButtonTapped) { $0.submitPhase = .submitting }
+        let user = user
+        let serverURL = try #require(Self.serverURL)
+        let store = store(state(), clock: clock) { _, _ in user }
+
+        await store.send(.binding(.set(\.code, TestAccount.totpCode))) { $0.code = TestAccount.totpCode }
+        await store.receive(.codeSubmitButtonTapped) { $0.phase = .submitting }
         await clock.advance(by: .seconds(0.25))
-        await sending.receive(.delegate(.signedIn(user, url!)))
+        await store.receive(.delegate(.signedIn(user, serverURL))) { $0.phase = .success }
     }
 
-    @Test("A sixth digit typed while a check runs, or into a recovery code, sends nothing")
-    func noAutoSubmit() async {
-        let running = store(state(code: TestAccount.totpCode, phase: .submitting))
-        await running.send(.codeEdited)
-
-        let recovery = store(state(code: String(repeating: "A", count: 40), mode: .recovery))
-        await recovery.send(.codeEdited) { $0.code = String(repeating: "A", count: 32) }
+    @Test("The field's focus follows the view")
+    func focusBinding() async {
+        let store = store(state())
+        await store.send(.binding(.set(\.isCodeFocused, true))) { $0.isCodeFocused = true }
     }
 
-    @Test("The toggle swaps the code mode both ways, clearing the code and the error")
+    @Test("The toggle swaps the code mode both ways and clears the code")
     func toggleCodeMode() async {
-        var initial = state(code: "123")
-        initial.errorMessage = "old"
-        let store = store(initial)
+        let store = store(state(code: "123"))
         await store.send(.toggleCodeModeTapped) {
             $0.codeMode = .recovery
             $0.code = ""
-            $0.errorMessage = nil
         }
         await store.send(.toggleCodeModeTapped) { $0.codeMode = .authenticator }
     }
 
+    // MARK: - Opening and closing
+
+    @Test("Opening the page for a server starts it clean")
+    func openedStartsClean() async throws {
+        let serverURL = try #require(Self.serverURL)
+        let store = store(state(code: "123", mode: .recovery, phase: .failure, serverURL: nil))
+        await store.send(.opened(serverURL)) {
+            $0 = SecondFactorFeature.State(serverURL: serverURL)
+        }
+    }
+
+    @Test("cancellation: closing the page stops a running check, a failure beat and a focus wait")
+    func closedCancelsEverything() async {
+        let clock = TestClock()
+        let user = user
+        let store = store(state(code: TestAccount.totpCode), clock: clock) { _, _ in user }
+
+        await store.send(.codeSubmitButtonTapped) { $0.phase = .submitting }
+        await store.send(.delegate(.failed(.rateLimited))) { $0.phase = .failure }
+        await store.send(.focusRequested)
+        await store.send(.closed)
+
+        await clock.advance(by: .seconds(10))
+        await store.finish()
+    }
+
+    // MARK: - Sending the code
+
+    struct BlockedSubmitCase: Sendable {
+        let phase: LoginFormFeature.SubmitPhase
+        let code: String
+        let isOpen: Bool
+    }
+
     @Test(
-        "A tap off the code page, during a check, with no code or with no server does nothing",
+        "A tap on a closed page, during a check or its failure beat, or with no code sends nothing",
         arguments: [
-            (LoginFormFeature.Page.credentials, LoginFormFeature.SubmitPhase.idle, TestAccount.totpCode, true),
-            (.secondFactor, .submitting, TestAccount.totpCode, true),
-            (.secondFactor, .idle, "  ", true),
-            (.secondFactor, .idle, TestAccount.totpCode, false),
+            BlockedSubmitCase(phase: .idle, code: TestAccount.totpCode, isOpen: false),
+            BlockedSubmitCase(phase: .submitting, code: TestAccount.totpCode, isOpen: true),
+            BlockedSubmitCase(phase: .failure, code: TestAccount.totpCode, isOpen: true),
+            BlockedSubmitCase(phase: .idle, code: TestValue.blank, isOpen: true),
         ]
     )
-    func submitGuards(
-        page: LoginFormFeature.Page,
-        phase: LoginFormFeature.SubmitPhase,
-        code: String,
-        hasServer: Bool
-    ) async {
-        let store = store(state(code: code, page: page, phase: phase, serverURL: hasServer ? url : nil))
+    func submitGuards(_ testCase: BlockedSubmitCase) async {
+        let store = store(state(
+            code: testCase.code,
+            phase: testCase.phase,
+            serverURL: testCase.isOpen ? Self.serverURL : nil
+        ))
         await store.send(.codeSubmitButtonTapped)
     }
 
-    @Test("A code the server accepts hands the user to the form after the minimum spinner time")
-    func submitSucceeds() async {
+    @Test("A code the server accepts is sent trimmed and reports the user after the minimum spinner time")
+    func submitSucceeds() async throws {
         let clock = TestClock()
         let user = user
+        let serverURL = try #require(Self.serverURL)
         let sent = LockIsolated<[String]>([])
         let store = store(state(code: " \(TestAccount.totpCode) "), clock: clock) { _, code in
             sent.withValue { $0.append(code) }
             return user
         }
-        await store.send(.codeSubmitButtonTapped) { $0.submitPhase = .submitting }
+
+        await store.send(.codeSubmitButtonTapped) { $0.phase = .submitting }
         await clock.advance(by: .seconds(0.25))
-        await store.receive(.delegate(.signedIn(user, url!)))
+        await store.receive(.delegate(.signedIn(user, serverURL))) { $0.phase = .success }
         #expect(sent.value == [TestAccount.totpCode])
-        #expect(store.state.diagnostics.entries.count == 1)
     }
 
-    @Test("A refused code reports the error and clears the code only where the rules say so")
-    func submitFails() async {
+    struct RefusalCase: Sendable {
+        let mode: LoginFormFeature.CodeMode
+        let code: String
+        let error: AuthClientError
+        let expected: SecondFactorFeature.State
+    }
+
+    @Test(
+        "A refused code fails the check in one step, clears what the rules say, and settles back to idle",
+        arguments: [
+            RefusalCase(
+                mode: .authenticator, code: TestAccount.totpCode, error: .invalidCode,
+                expected: SecondFactorFeature.State(serverURL: Self.serverURL, phase: .failure)
+            ),
+            RefusalCase(
+                mode: .recovery, code: SampleSecret.recoveryCode, error: .invalidCode,
+                expected: SecondFactorFeature.State(
+                    serverURL: Self.serverURL, code: SampleSecret.recoveryCode, codeMode: .recovery, phase: .failure
+                )
+            ),
+            RefusalCase(
+                mode: .recovery, code: SampleSecret.recoveryCode, error: .secondFactorExpired,
+                expected: SecondFactorFeature.State(phase: .failure)
+            ),
+            RefusalCase(
+                mode: .authenticator, code: TestAccount.totpCode, error: .rateLimited,
+                expected: SecondFactorFeature.State(
+                    serverURL: Self.serverURL,
+                    code: TestAccount.totpCode,
+                    phase: .failure
+                )
+            ),
+        ]
+    )
+    func refusedCode(_ testCase: RefusalCase) async {
         let clock = TestClock()
-        let store = store(state(code: TestAccount.totpCode), clock: clock) { _, _ in throw AuthClientError.invalidCode }
-        await store.send(.codeSubmitButtonTapped) { $0.submitPhase = .submitting }
-        await clock.advance(by: .seconds(0.25))
-        await store.receive(.codeRejected(.invalidCode)) { $0.code = "" }
-        await store.receive(.delegate(.failed(.invalidCode)))
-    }
-
-    @Test("A wrong code in recovery mode keeps what was typed")
-    func recoveryKeepsTheCode() async {
-        let store = store(state(code: "2HSMP-G9ZSX", mode: .recovery))
-        await store.send(.codeRejected(.invalidCode))
-        await store.receive(.delegate(.failed(.invalidCode)))
-    }
-
-    @Test("An expired sign in clears the code and goes back to the authenticator mode")
-    func expiredResetsTheMode() async {
-        let store = store(state(code: "2HSMP-G9ZSX", mode: .recovery))
-        await store.send(.codeRejected(.secondFactorExpired)) {
-            $0.code = ""
-            $0.codeMode = .authenticator
+        let store = store(
+            state(code: testCase.code, mode: testCase.mode),
+            clock: clock
+        ) { [error = testCase.error] _, _ in
+            throw error
         }
-        await store.receive(.delegate(.failed(.secondFactorExpired)))
+
+        await store.send(.codeSubmitButtonTapped) { $0.phase = .submitting }
+        await clock.advance(by: .seconds(0.25))
+        await store.receive(.delegate(.failed(testCase.error))) { $0 = testCase.expected }
+        await clock.advance(by: .seconds(1))
+        await store.receive(.failureDisplayElapsed) { $0.phase = .idle }
     }
 
-    @Test("Any other error leaves the code alone")
-    func otherErrorsKeepTheCode() async {
-        let store = store(state(code: TestAccount.totpCode))
-        await store.send(.codeRejected(.rateLimited))
-        await store.receive(.delegate(.failed(.rateLimited)))
-    }
+    // MARK: - Focus
 
     @Test("Focus is dropped at once and lands on the code field once the page has settled")
     func focusAfterThePageSettles() async {
         let clock = TestClock()
         var initial = state()
-        initial.focusedField = .identifier
+        initial.isCodeFocused = true
         let store = store(initial, clock: clock)
-        await store.send(.focusRequested) { $0.focusedField = nil }
+
+        await store.send(.focusRequested) { $0.isCodeFocused = false }
         await clock.advance(by: .seconds(0.4))
-        await store.receive(.focusDelayElapsed) { $0.focusedField = .code }
+        await store.receive(.focusDelayElapsed) { $0.isCodeFocused = true }
     }
 
-    @Test("A second focus request restarts the wait, and a page the user already left takes no focus")
+    @Test("A second focus request restarts the wait, and a page already closed takes no focus")
     func focusRestartsAndChecksThePage() async {
         let clock = TestClock()
-        let store = store(state(page: .credentials), clock: clock)
+        let store = store(state(serverURL: nil), clock: clock)
+
         await store.send(.focusRequested)
         await clock.advance(by: .seconds(0.2))
         await store.send(.focusRequested)
         await clock.advance(by: .seconds(0.4))
         await store.receive(.focusDelayElapsed)
-    }
-
-    @Test("The delegate needs no handling in the child")
-    func delegateIsInert() async {
-        let store = store(state())
-        await store.send(.delegate(.failed(.rateLimited)))
     }
 }

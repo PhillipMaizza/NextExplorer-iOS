@@ -33,8 +33,12 @@ struct LoginSecondFactorPage: View {
         #endif
     }
 
+    private var secondFactor: StoreOf<SecondFactorFeature> {
+        store.scope(state: \.secondFactor, action: \.secondFactor)
+    }
+
     private var isSubmitEnabled: Bool {
-        store.canSubmitCode
+        secondFactor.canSubmit
     }
 
     var body: some View {
@@ -48,7 +52,7 @@ struct LoginSecondFactorPage: View {
                     DialogButtons(
                         confirmTitle: L10n.Login.codeSubmit,
                         isConfirmEnabled: isSubmitEnabled,
-                        isWorking: store.submitPhase == .submitting,
+                        isWorking: secondFactor.phase == .submitting,
                         confirmIdentifier: AccessibilityIdentifiers.Login.codeSubmitButton,
                         onCancel: dialogCancel,
                         onConfirm: { store.send(.secondFactor(.codeSubmitButtonTapped)) }
@@ -59,15 +63,15 @@ struct LoginSecondFactorPage: View {
             }
             .frame(maxWidth: .infinity)
             .padding(dialogCancel == nil ? pageInsets : EdgeInsets())
-            .animation(DSMotion.appear, value: store.codeMode)
+            .animation(DSMotion.appear, value: secondFactor.codeMode)
             .animation(DSMotion.appear, value: store.isSignInLogOffered)
         }
-        .onChange(of: store.focusedField) { _, field in isCodeFocused = field == .code }
-        .onChange(of: isCodeFocused) { _, isFocused in store.focusedField = isFocused ? .code : nil }
-        .task(id: store.codeMode) { store.send(.secondFactor(.focusRequested)) }
+        .onChange(of: secondFactor.isCodeFocused) { _, isFocused in isCodeFocused = isFocused }
+        .onChange(of: isCodeFocused) { _, isFocused in secondFactor.isCodeFocused = isFocused }
+        .task(id: secondFactor.codeMode) { store.send(.secondFactor(.focusRequested)) }
         // The keyboard leaves before the button collapses, so the button is where the flood starts,
         // and comes back once a failed check has settled so the next attempt needs no extra tap.
-        .onChange(of: store.submitPhase) { _, phase in
+        .onChange(of: secondFactor.phase) { _, phase in
             switch phase {
             case .submitting: isCodeFocused = false
             case .idle: isCodeFocused = true
@@ -148,7 +152,7 @@ struct LoginSecondFactorPage: View {
     }
 
     private var intro: some View {
-        Text(store.codeMode.intro)
+        Text(secondFactor.codeMode.intro)
             .type(.body2(.regular), style: .secondary)
             .fixedSize(horizontal: false, vertical: true)
             .contentTransition(.opacity)
@@ -164,12 +168,12 @@ struct LoginSecondFactorPage: View {
 
     private var codeModeButton: some View {
         #if os(macOS)
-            Button(store.codeMode.switchTitle) { store.send(.secondFactor(.toggleCodeModeTapped)) }
+            Button(secondFactor.codeMode.switchTitle) { store.send(.secondFactor(.toggleCodeModeTapped)) }
                 .buttonStyle(.regularDS(.tertiary, size: .small))
                 .frame(maxWidth: .infinity)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Login.codeModeButton)
         #else
-            LoginLinkButton(title: store.codeMode.switchTitle) {
+            LoginLinkButton(title: secondFactor.codeMode.switchTitle) {
                 store.send(.secondFactor(.toggleCodeModeTapped))
             }
             .frame(maxWidth: .infinity)
@@ -179,10 +183,10 @@ struct LoginSecondFactorPage: View {
 
     @ViewBuilder
     private var codeInput: some View {
-        switch store.codeMode {
+        switch secondFactor.codeMode {
         case .authenticator:
             DSCodeBoxes(
-                code: $store.code,
+                code: Bindable(secondFactor).code,
                 isFocused: $isCodeFocused,
                 length: CredentialRules.authenticatorCodeLength,
                 isInvalid: store.errorMessage != nil,
@@ -194,7 +198,7 @@ struct LoginSecondFactorPage: View {
         case .recovery:
             DSFieldContainer(label: L10n.Login.codeField, isFocused: isCodeFocused) {
                 TextField(
-                    text: $store.code,
+                    text: Bindable(secondFactor).code,
                     prompt: Text(verbatim: Constants.recoveryCodePlaceholder).foregroundStyle(Color.secondaryText)
                 ) {
                     EmptyView()
@@ -216,7 +220,7 @@ struct LoginSecondFactorPage: View {
     }
 
     private var verifyButton: some View {
-        let phase = store.submitPhase
+        let phase = secondFactor.phase
         let isCollapsed = phase != .idle
         return DSAnimatedButton(
             phase: phase,
@@ -275,14 +279,15 @@ struct LoginSecondFactorPage: View {
 
     #Preview("Code typed") {
         previewPage(LoginFormFeature.State(
-            currentPage: .secondFactor, scheme: .http, host: PreviewConstants.host, code: PreviewConstants.sampleCode
+            currentPage: .secondFactor, scheme: .http, host: PreviewConstants.host,
+            secondFactor: .init(code: PreviewConstants.sampleCode)
         ))
     }
 
     #Preview("Verifying") {
         previewPage(LoginFormFeature.State(
             currentPage: .secondFactor, scheme: .http, host: PreviewConstants.host,
-            code: PreviewConstants.sampleCode, submitPhase: .submitting
+            secondFactor: .init(code: PreviewConstants.sampleCode, phase: .submitting)
         ))
     }
 
@@ -291,7 +296,8 @@ struct LoginSecondFactorPage: View {
         diagnostics.record("code: code rejected by the server", isProblem: true, at: .distantPast)
         var state = LoginFormFeature.State(
             currentPage: .secondFactor, scheme: .http, host: PreviewConstants.host,
-            code: PreviewConstants.sampleCode, submitPhase: .failure, errorMessage: L10n.Login.errorInvalidCode
+            secondFactor: .init(code: PreviewConstants.sampleCode, phase: .failure),
+            errorMessage: L10n.Login.errorInvalidCode
         )
         state.diagnostics = diagnostics
         return previewPage(state)
@@ -300,7 +306,7 @@ struct LoginSecondFactorPage: View {
     #Preview("Recovery code") {
         previewPage(LoginFormFeature.State(
             currentPage: .secondFactor, scheme: .http, host: PreviewConstants.host,
-            code: PreviewConstants.sampleRecoveryCode, codeMode: .recovery
+            secondFactor: .init(code: PreviewConstants.sampleRecoveryCode, codeMode: .recovery)
         ))
     }
 

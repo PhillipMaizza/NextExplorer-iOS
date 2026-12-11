@@ -101,7 +101,7 @@ public struct LoginFormView: View {
 
     private var floodSeed: CGRect? {
         guard presentation.shouldFloodIntoApp, !reduceMotion else { return nil }
-        if store.submitPhase == .success, submitButtonRect != .zero {
+        if store.signInPhase == .success, submitButtonRect != .zero {
             return submitButtonRect
         }
         if store.oidcPhase == .success, ssoButtonRect != .zero {

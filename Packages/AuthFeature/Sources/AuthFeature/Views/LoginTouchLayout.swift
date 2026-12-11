@@ -77,7 +77,7 @@
                     host: store.host,
                     branding: store.branding,
                     logoImageData: store.logoImageData,
-                    codeMode: store.codeMode,
+                    codeMode: store.secondFactor.codeMode,
                     isEphemeralSession: store.browserSession == .ephemeral,
                     onClose: presentation.onClose,
                     onBack: goBack,

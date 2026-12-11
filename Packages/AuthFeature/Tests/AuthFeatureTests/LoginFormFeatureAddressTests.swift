@@ -18,8 +18,11 @@ struct LoginFormFeatureAddressTests {
             currentPage: .secondFactor,
             connectionPhase: .success,
             host: Support.host,
-            code: TestAccount.totpCode,
-            codeMode: .recovery,
+            secondFactor: SecondFactorFeature.State(
+                serverURL: URL(string: Support.serverURL),
+                code: TestAccount.totpCode,
+                codeMode: .recovery
+            ),
             submitPhase: .failure,
             oidcPhase: .success,
             errorMessage: TestValue.outdated,
@@ -112,14 +115,14 @@ struct LoginFormFeatureAddressTests {
             $0.host = testCase.expectedHost
             $0.currentPage = .server
             $0.connectionPhase = .idle
-            $0.code = ""
-            $0.codeMode = .authenticator
+            $0.secondFactor = SecondFactorFeature.State()
             $0.submitPhase = .idle
             $0.oidcPhase = .idle
             $0.errorMessage = nil
             $0.invalidFieldsScope = nil
             $0.authStatus = nil
         }
+        await store.receive(\.secondFactor.closed)
         await store.receive(\.certificate.lookUpRequested)
     }
 

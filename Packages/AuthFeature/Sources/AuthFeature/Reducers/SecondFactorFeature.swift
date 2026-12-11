@@ -5,25 +5,42 @@ import Foundation
 
 @Reducer
 public struct SecondFactorFeature {
-    public struct State: Equatable {
+    @ObservableState
+    public struct State: Equatable, Sendable {
+        var serverURL: URL?
         var code: String
         var codeMode: LoginFormFeature.CodeMode
-        var currentPage: LoginFormFeature.Page
-        var submitPhase: LoginFormFeature.SubmitPhase
-        var errorMessage: String?
-        var invalidFieldsScope: LoginFormFeature.InvalidFieldScope?
-        var focusedField: LoginFormFeature.FocusField?
-        var serverURL: URL?
-        var diagnostics: LoginDiagnostics
+        var phase: LoginFormFeature.SubmitPhase
+        var isCodeFocused: Bool
+
+        public init(
+            serverURL: URL? = nil,
+            code: String = "",
+            codeMode: LoginFormFeature.CodeMode = .authenticator,
+            phase: LoginFormFeature.SubmitPhase = .idle,
+            isCodeFocused: Bool = false
+        ) {
+            self.serverURL = serverURL
+            self.code = code
+            self.codeMode = codeMode
+            self.phase = phase
+            self.isCodeFocused = isCodeFocused
+        }
+
+        var canSubmit: Bool {
+            !code.trimmed.isEmpty && phase == .idle
+        }
     }
 
-    public enum Action: Equatable, Sendable {
-        case codeEdited
+    public enum Action: BindableAction, Equatable, Sendable {
+        case binding(BindingAction<State>)
+        case opened(URL)
+        case closed
         case toggleCodeModeTapped
         case codeSubmitButtonTapped
         case focusRequested
         case focusDelayElapsed
-        case codeRejected(AuthClientError)
+        case failureDisplayElapsed
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -32,52 +49,69 @@ public struct SecondFactorFeature {
         }
     }
 
+    enum CancelID: CaseIterable {
+        case submit
+        case failureDisplay
+        case focusDelay
+    }
+
     @Dependency(\.authClient) var authClient
     @Dependency(\.continuousClock) var clock
     @Dependency(\.motionSpeed) var motionSpeed
-    @Dependency(\.loginLogDate) var logDate
 
     public init() {}
 
     public var body: some ReducerOf<Self> {
-        Reduce(reduceSecondFactor)
-    }
+        BindingReducer()
+        Reduce { state, action in
+            switch action {
+            case .binding(\.code):
+                return codeEdited(&state)
 
-    func reduceSecondFactor(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
-        case .codeEdited:
-            return codeEdited(&state)
+            case .binding:
+                return .none
 
-        case .toggleCodeModeTapped:
-            state.codeMode = state.codeMode == .authenticator ? .recovery : .authenticator
-            state.code = ""
-            state.errorMessage = nil
-            return .none
+            case let .opened(serverURL):
+                state = State(serverURL: serverURL)
+                return .none
 
-        case .codeSubmitButtonTapped:
-            return submit(&state)
+            case .closed:
+                return .merge(CancelID.allCases.map { .cancel(id: $0) })
 
-        case .focusRequested:
-            state.focusedField = nil
-            let clock = clock
-            let motionSpeed = motionSpeed
-            return .run { send in
-                try await clock.waitForStep(LoginFormConstants.pageSettleDelay, speed: motionSpeed)
-                await send(.focusDelayElapsed)
+            case .toggleCodeModeTapped:
+                state.codeMode = state.codeMode == .authenticator ? .recovery : .authenticator
+                state.code = ""
+                return .none
+
+            case .codeSubmitButtonTapped:
+                return submit(&state)
+
+            case .focusRequested:
+                state.isCodeFocused = false
+                let clock = clock
+                let motionSpeed = motionSpeed
+                return .run { send in
+                    try await clock.waitForStep(LoginFormConstants.pageSettleDelay, speed: motionSpeed)
+                    await send(.focusDelayElapsed)
+                }
+                .cancellable(id: CancelID.focusDelay, cancelInFlight: true)
+
+            case .focusDelayElapsed:
+                guard state.serverURL != nil else { return .none }
+                state.isCodeFocused = true
+                return .none
+
+            case .failureDisplayElapsed:
+                state.phase = .idle
+                return .none
+
+            case .delegate(.signedIn):
+                state.phase = .success
+                return .none
+
+            case let .delegate(.failed(error)):
+                return codeRefused(&state, error)
             }
-            .cancellable(id: LoginFormFeature.CancelID.focusDelay, cancelInFlight: true)
-
-        case .focusDelayElapsed:
-            guard state.currentPage == .secondFactor else { return .none }
-            state.focusedField = .code
-            return .none
-
-        case let .codeRejected(error):
-            codeRejected(&state, error)
-            return .send(.delegate(.failed(error)))
-
-        case .delegate:
-            return .none
         }
     }
 
@@ -89,34 +123,35 @@ public struct SecondFactorFeature {
         case .authenticator:
             state.code = CredentialRules.authenticatorCode(state.code)
             guard state.code.count == CredentialRules.authenticatorCodeLength,
-                  state.submitPhase == .idle else { return .none }
+                  state.phase == .idle else { return .none }
             return .send(.codeSubmitButtonTapped)
         }
     }
 
-    private func codeRejected(_ state: inout State, _ error: AuthClientError) {
-        if error == .secondFactorExpired {
+    private func codeRefused(_ state: inout State, _ error: AuthClientError) -> Effect<Action> {
+        state.phase = .failure
+        switch error {
+        case .secondFactorExpired:
+            state.serverURL = nil
             state.code = ""
             state.codeMode = .authenticator
-        }
-        if error == .invalidCode, state.codeMode == .authenticator {
+        case .invalidCode where state.codeMode == .authenticator:
             state.code = ""
+        default:
+            break
         }
+        let clock = clock
+        return .run { send in
+            try await clock.sleep(for: LoginFormConstants.failureDisplayDuration)
+            await send(.failureDisplayElapsed)
+        }
+        .cancellable(id: CancelID.failureDisplay, cancelInFlight: true)
     }
 
     private func submit(_ state: inout State) -> Effect<Action> {
         let code = state.code.trimmed
-        guard state.currentPage == .secondFactor,
-              state.submitPhase == .idle,
-              !code.isEmpty,
-              let url = state.serverURL
-        else {
-            return .none
-        }
-        state.submitPhase = .submitting
-        state.errorMessage = nil
-        state.invalidFieldsScope = nil
-        state.diagnostics.record("code: sending, \(LoginDiagnostics.describe(code: code))", at: logDate())
+        guard state.phase == .idle, !code.isEmpty, let url = state.serverURL else { return .none }
+        state.phase = .submitting
         let authClient = authClient
         let clock = clock
         return .run { send in
@@ -124,36 +159,9 @@ public struct SecondFactorFeature {
             try? await clock.sleep(for: LoginFormConstants.minimumSpinnerDuration)
             switch await result {
             case let .success(user): await send(.delegate(.signedIn(user, url)))
-            case let .failure(error): await send(.codeRejected(error))
+            case let .failure(error): await send(.delegate(.failed(error)))
             }
         }
-        .cancellable(id: LoginFormFeature.CancelID.submit, cancelInFlight: true)
-    }
-}
-
-extension LoginFormFeature.State {
-    var secondFactorContext: SecondFactorFeature.State {
-        get {
-            SecondFactorFeature.State(
-                code: code,
-                codeMode: codeMode,
-                currentPage: currentPage,
-                submitPhase: submitPhase,
-                errorMessage: errorMessage,
-                invalidFieldsScope: invalidFieldsScope,
-                focusedField: focusedField,
-                serverURL: serverURL,
-                diagnostics: diagnostics
-            )
-        }
-        set {
-            code = newValue.code
-            codeMode = newValue.codeMode
-            submitPhase = newValue.submitPhase
-            errorMessage = newValue.errorMessage
-            invalidFieldsScope = newValue.invalidFieldsScope
-            focusedField = newValue.focusedField
-            diagnostics = newValue.diagnostics
-        }
+        .cancellable(id: CancelID.submit, cancelInFlight: true)
     }
 }

@@ -82,7 +82,6 @@ public extension LoginFormFeature {
     enum FocusField: Equatable, Hashable, Sendable {
         case identifier
         case password
-        case code
     }
 
     enum InvalidFieldHighlight: Equatable, Sendable {
@@ -136,8 +135,7 @@ public extension LoginFormFeature {
         var isSchemeSetByUser: Bool = false
         public var identifier: String
         public var password: String
-        public var code: String
-        public var codeMode: CodeMode
+        public var secondFactor: SecondFactorFeature.State
         @ObservationStateIgnored var diagnostics = LoginDiagnostics()
 
         var serverURL: URL? {
@@ -156,8 +154,8 @@ public extension LoginFormFeature {
             !identifier.trimmed.isEmpty && !password.isEmpty
         }
 
-        var canSubmitCode: Bool {
-            !code.trimmed.isEmpty && submitPhase == .idle
+        var signInPhase: SubmitPhase {
+            secondFactor.phase == .idle ? submitPhase : secondFactor.phase
         }
 
         public var showsMissingPortHint: Bool {
@@ -185,8 +183,7 @@ public extension LoginFormFeature {
             host: String = "",
             identifier: String = "",
             password: String = "",
-            code: String = "",
-            codeMode: CodeMode = .authenticator,
+            secondFactor: SecondFactorFeature.State = .init(),
             passwordReveal: PasswordReveal = .hidden,
             submitPhase: SubmitPhase = .idle,
             oidcPhase: OIDCPhase = .idle,
@@ -202,8 +199,7 @@ public extension LoginFormFeature {
             self.host = host
             self.identifier = identifier
             self.password = password
-            self.code = code
-            self.codeMode = codeMode
+            self.secondFactor = secondFactor
             self.passwordReveal = passwordReveal
             self.submitPhase = submitPhase
             self.oidcPhase = oidcPhase
@@ -228,7 +224,7 @@ public extension LoginFormFeature {
         }
 
         var isSignInLogOffered: Bool {
-            submitPhase == .idle
+            signInPhase == .idle
                 && oidcPhase == .idle
                 && diagnostics.problemCount >= LoginDiagnostics.problemsBeforeOffer
         }
@@ -244,8 +240,7 @@ public extension LoginFormFeature {
         mutating func resetConnection() {
             currentPage = .server
             connectionPhase = .idle
-            code = ""
-            codeMode = .authenticator
+            secondFactor = SecondFactorFeature.State()
             submitPhase = .idle
             oidcPhase = .idle
             authStatus = nil

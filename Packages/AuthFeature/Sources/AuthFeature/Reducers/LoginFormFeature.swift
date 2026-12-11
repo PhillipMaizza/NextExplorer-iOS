@@ -112,8 +112,20 @@ public struct LoginFormFeature {
         Scope(state: \.certificate, action: \.certificate) {
             LoginCertificateFeature()
         }
-        Scope(state: \.secondFactorContext, action: \.secondFactor) {
+        Scope(state: \.secondFactor, action: \.secondFactor) {
             SecondFactorFeature()
+        }
+        .onChange(of: \.secondFactor.codeMode) { _, _ in
+            Reduce { state, _ in
+                state.errorMessage = nil
+                return .none
+            }
+        }
+        .onChange(of: \.secondFactor.phase) { _, phase in
+            Reduce { state, _ in
+                codeCheckStarted(&state, phase: phase)
+                return .none
+            }
         }
 
         BindingReducer()
@@ -135,11 +147,7 @@ public struct LoginFormFeature {
                 // would contradict the picker, so it goes.
                 state.host = Self.strippingSchemePrefix(state.host)
                 state.isSchemeSetByUser = true
-                state.resetConnection()
-                return .concatenate(Self.cancelInFlightWork(), lookUpCertificateInUse(state))
-
-            case .binding(\.code):
-                return .send(.secondFactor(.codeEdited))
+                return resetConnection(&state)
 
             case .binding:
                 return .none
@@ -181,19 +189,13 @@ public struct LoginFormFeature {
                 return .none
 
             case .secondFactorBackButtonTapped:
+                let closesCodePage = closeSecondFactor(&state)
                 state.currentPage = .credentials
-                state.code = ""
-                state.codeMode = .authenticator
-                state.submitPhase = .idle
                 state.clearError()
-                return .merge(
-                    .cancel(id: CancelID.submit),
-                    .cancel(id: CancelID.submitRevert)
-                )
+                return closesCodePage
 
             case .backButtonTapped:
-                state.resetConnection()
-                return .concatenate(Self.cancelInFlightWork(), lookUpCertificateInUse(state))
+                return resetConnection(&state)
 
             case let .stepSelected(page):
                 switch (state.currentPage, page) {
@@ -274,16 +276,20 @@ public struct LoginFormFeature {
 
             case .advanceToSecondFactor:
                 state.submitPhase = .idle
-                state.code = ""
-                state.codeMode = .authenticator
                 state.currentPage = .secondFactor
-                return .none
+                guard let serverURL = state.serverURL else { return .none }
+                return .send(.secondFactor(.opened(serverURL)))
 
-            case let .submitSucceeded(user, url), let .secondFactor(.delegate(.signedIn(user, url))):
+            case let .submitSucceeded(user, url):
+                state.submitPhase = .success
+                return signedIn(&state, user, url)
+
+            case let .secondFactor(.delegate(.signedIn(user, url))):
                 return signedIn(&state, user, url)
 
             case let .secondFactor(.delegate(.failed(error))):
-                return submitFailed(&state, error)
+                codeRefused(&state, error)
+                return .none
 
             case let .submitFailed(error):
                 return submitFailed(&state, error)
@@ -322,13 +328,13 @@ public struct LoginFormFeature {
                 return .none
 
             case let .accountAlreadyAdded(name):
+                let closesCodePage = closeSecondFactor(&state)
                 state.currentPage = .credentials
-                state.code = ""
                 state.submitPhase = .idle
                 state.oidcPhase = .idle
                 state.invalidFieldsScope = nil
                 state.errorMessage = L10n.Login.errorAccountAlreadyAdded(name)
-                return .none
+                return closesCodePage
 
             case .changeClientCertificateTapped:
                 guard let origin = Self.origin(scheme: state.scheme, host: state.host) else { return .none }
