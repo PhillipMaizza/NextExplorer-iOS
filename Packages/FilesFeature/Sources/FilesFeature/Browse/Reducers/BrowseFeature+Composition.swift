@@ -88,6 +88,7 @@ extension BrowseFeature {
         Scope(state: \.folderSizesContext, action: \.folderSizes) { BrowseFolderSizesFeature() }
         Scope(state: \.offlineContext, action: \.offline) { BrowseOfflineFeature() }
         Scope(state: \.deleteContext, action: \.delete) { BrowseDeleteFeature() }
+        Scope(state: \.archiveContext, action: \.archive) { BrowseArchiveFeature() }
         Reduce(reduceSearchInspector)
         Scope(state: \.searchContext, action: \.search) { BrowseSearchFeature() }
         CombineReducers {

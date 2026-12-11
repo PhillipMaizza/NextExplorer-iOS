@@ -86,13 +86,9 @@ public struct BrowseFeature {
         case delete(BrowseDeleteFeature.Action)
         case extractTapped(FileItem, entryPaths: [String]? = nil)
         case extractHereTapped(FileItem)
-        case extractResponse(Result<[FileItem], FilesClientError>)
-        case archivePasswordRequired(ArchivePasswordPrompt)
-        case archivePasswordSubmitted(String)
-        case archivePasswordCancelled
         case compressTapped(FileItem)
         case compressSelectionTapped
-        case compressResponse(Result<FileItem, FilesClientError>)
+        case archive(BrowseArchiveFeature.Action)
         case downloadTapped(FileItem)
         case searchResultEnclosingFolderTapped(SearchResultItem)
         /// Rows dragged in from another Browse window, moved into `destination`.

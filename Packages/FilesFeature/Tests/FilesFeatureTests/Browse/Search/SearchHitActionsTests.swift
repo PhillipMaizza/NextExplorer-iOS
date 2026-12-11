@@ -75,7 +75,8 @@ struct SearchHitActionsTests {
             $0.filesClient.search = { _, _, _, _ in [hit] }
         }
 
-        await store.send(.compressResponse(.success(archive))) {
+        await store.send(.archive(.compressResponse(.success(archive))))
+        await store.receive(\.archive.delegate.compressed) {
             $0.searchPhase = .loading
         }
         await store.receive(\.delegate.contentsChanged)

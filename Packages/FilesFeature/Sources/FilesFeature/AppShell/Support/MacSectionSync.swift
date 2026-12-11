@@ -12,7 +12,7 @@ extension BrowseFeature {
         switch action {
         case .renameResponse(.success), .newFolderResponse(.success), .newFileResponse(.success),
              .delete(.delegate(.deleted)),
-             .delete(.delegate(.bulkDeleted)), .extractResponse(.success), .compressResponse(.success),
+             .delete(.delegate(.bulkDeleted)), .archive(.delegate(.extracted)), .archive(.delegate(.compressed)),
              .preview(.textSaveResponse(_, .success)):
             .folders([directoryPath])
         case .transferResponse(.success), .undoResponse(.success), .redoResponse(.success):

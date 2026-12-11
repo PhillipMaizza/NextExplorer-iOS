@@ -179,9 +179,11 @@ struct BrowseDeleteAndArchiveTests {
             $0.isPerformingFileAction = true
             $0.fileActionProgressMessage = "Extracting…"
         }
-        await store.receive(\.extractResponse.success) {
+        await store.receive(\.archive.extractResponse.success) {
             $0.isPerformingFileAction = false
             $0.fileActionProgressMessage = nil
+        }
+        await store.receive(\.archive.delegate.extracted) {
             $0.items = [archive, extracted]
             $0.selectedItemIDs = [extracted.id]
             $0.scrollTargetID = extracted.id
@@ -202,9 +204,11 @@ struct BrowseDeleteAndArchiveTests {
             $0.isPerformingFileAction = true
             $0.fileActionProgressMessage = "Extracting…"
         }
-        await store.receive(\.extractResponse.success) {
+        await store.receive(\.archive.extractResponse.success) {
             $0.isPerformingFileAction = false
             $0.fileActionProgressMessage = nil
+        }
+        await store.receive(\.archive.delegate.extracted) {
             $0.items = [archive, notes, photo]
             $0.selectedItemIDs = [notes.id, photo.id]
             $0.scrollTargetID = notes.id
@@ -228,9 +232,11 @@ struct BrowseDeleteAndArchiveTests {
             $0.isPerformingFileAction = true
             $0.fileActionProgressMessage = "Extracting…"
         }
-        await store.receive(\.extractResponse.success) {
+        await store.receive(\.archive.extractResponse.success) {
             $0.isPerformingFileAction = false
             $0.fileActionProgressMessage = nil
+        }
+        await store.receive(\.archive.delegate.extracted) {
             $0.items = [archive, extracted]
             $0.selectedItemIDs = [extracted.id]
             $0.scrollTargetID = extracted.id
@@ -249,9 +255,11 @@ struct BrowseDeleteAndArchiveTests {
             $0.isPerformingFileAction = true
             $0.fileActionProgressMessage = "Extracting…"
         }
-        await store.receive(\.extractResponse.failure) {
+        await store.receive(\.archive.extractResponse.failure) {
             $0.isPerformingFileAction = false
             $0.fileActionProgressMessage = nil
+        }
+        await store.receive(\.archive.delegate.failed) {
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 415).userMessage
             $0.toast.raise(.warning(FilesClientError.server(statusCode: 415).userMessage))
         }

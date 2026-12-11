@@ -221,51 +221,17 @@ extension BrowseFeature {
         _ item: FileItem,
         operation: @escaping @Sendable (FilesClient, URL) async throws -> [FileItem]
     ) -> Effect<Action> {
-        guard !state.isPerformingFileAction, state.actions(for: item).canExtract else { return .none }
-        state.isPerformingFileAction = true
-        state.fileActionProgressMessage = L10n.Browse.progressExtracting
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        return .run { send in
-            try await send(.extractResponse(apiResult { try await operation(filesClient, serverURL) }))
-        }
+        guard state.actions(for: item).canExtract else { return .none }
+        return BrowseArchiveFeature().extract(&state.archiveContext, operation: operation).map(Action.archive)
     }
 
-    func extractZip(
-        _ state: inout State,
-        _ prompt: ArchivePasswordPrompt,
-        password: String?
-    ) -> Effect<Action> {
-        guard !state.isPerformingFileAction, state.actions(for: prompt.item).canExtract else { return .none }
-        state.isPerformingFileAction = true
-        state.fileActionProgressMessage = L10n.Browse.progressExtracting
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        return .run { send in
-            let result = try await apiResult {
-                switch prompt.destination {
-                case .newFolder: try await [filesClient.extractZip(serverURL, prompt.item, password)]
-                case .currentFolder: try await filesClient.extractZipHere(serverURL, prompt.item, password)
-                }
-            }
-            switch result {
-            case .failure(.archivePasswordRequired), .failure(.archiveInvalidPassword):
-                return await send(.archivePasswordRequired(prompt))
-            default:
-                break
-            }
-            await send(.extractResponse(result))
-        }
+    func extractZip(_ state: inout State, _ prompt: ArchivePasswordPrompt) -> Effect<Action> {
+        guard state.actions(for: prompt.item).canExtract else { return .none }
+        return BrowseArchiveFeature().extractZip(&state.archiveContext, prompt, password: nil).map(Action.archive)
     }
 
     func compress(_ state: inout State, items: [FileItem]) -> Effect<Action> {
-        guard !state.isPerformingFileAction, state.actions(for: items).canCompress else { return .none }
-        state.isPerformingFileAction = true
-        state.fileActionProgressMessage = L10n.Browse.progressCompressing
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        return .run { send in
-            try await send(.compressResponse(apiResult { try await filesClient.compressItems(serverURL, items) }))
-        }
+        guard state.actions(for: items).canCompress else { return .none }
+        return BrowseArchiveFeature().compress(&state.archiveContext, items: items).map(Action.archive)
     }
 }

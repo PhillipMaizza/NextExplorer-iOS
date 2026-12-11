@@ -83,12 +83,12 @@ import TestUtils
                 ),
                 ChangeCase(
                     name: "extract",
-                    action: .extractResponse(.success([item])),
+                    action: .archive(.delegate(.extracted([item]))),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(
                     name: "compress",
-                    action: .compressResponse(.success(item)),
+                    action: .archive(.delegate(.compressed(item))),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(

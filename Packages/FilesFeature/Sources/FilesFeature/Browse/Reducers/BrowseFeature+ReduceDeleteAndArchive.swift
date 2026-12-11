@@ -49,14 +49,14 @@ extension BrowseFeature {
 
         case let .extractTapped(item, entryPaths):
             guard let entryPaths else {
-                return extractZip(&state, ArchivePasswordPrompt(item: item, destination: .newFolder), password: nil)
+                return extractZip(&state, ArchivePasswordPrompt(item: item, destination: .newFolder))
             }
             return extract(&state, item) { filesClient, serverURL in
                 try await filesClient.extractArchiveEntries(serverURL, item, entryPaths)
             }
 
         case let .extractHereTapped(item):
-            return extractZip(&state, ArchivePasswordPrompt(item: item, destination: .currentFolder), password: nil)
+            return extractZip(&state, ArchivePasswordPrompt(item: item, destination: .currentFolder))
 
         default:
             return reduceArchivePassword(&state, action)
@@ -65,31 +65,7 @@ extension BrowseFeature {
 
     func reduceArchivePassword(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case var .archivePasswordRequired(prompt):
-            state.isPerformingFileAction = false
-            state.fileActionProgressMessage = nil
-            if let shown = state.archivePasswordPrompt, shown.item == prompt.item,
-               shown.destination == prompt.destination
-            {
-                prompt = shown
-                prompt.invalidAttempts += 1
-            }
-            state.archivePasswordPrompt = prompt
-            return .none
-
-        case let .archivePasswordSubmitted(password):
-            guard let prompt = state.archivePasswordPrompt, !password.isEmpty else { return .none }
-            return extractZip(&state, prompt, password: password)
-
-        case .archivePasswordCancelled:
-            guard !state.isPerformingFileAction else { return .none }
-            state.archivePasswordPrompt = nil
-            return .none
-
-        case let .extractResponse(.success(extracted)):
-            state.isPerformingFileAction = false
-            state.fileActionProgressMessage = nil
-            state.archivePasswordPrompt = nil
+        case let .archive(.delegate(.extracted(extracted))):
             let here = extracted.filter { $0.path == state.directoryPath }
             guard !here.isEmpty else { return refreshSearch(&state) }
             for item in here where state.items[id: item.id] == nil {
@@ -107,10 +83,7 @@ extension BrowseFeature {
 
     func reduceCompress(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .extractResponse(.failure(error)):
-            state.isPerformingFileAction = false
-            state.fileActionProgressMessage = nil
-            state.archivePasswordPrompt = nil
+        case let .archive(.delegate(.failed(error))):
             state.fileActionErrorMessage = error.userMessage
             return refetchAfterAmbiguousFailure(&state, error)
 
@@ -120,21 +93,13 @@ extension BrowseFeature {
         case .compressSelectionTapped:
             return compress(&state, items: state.selectedItems)
 
-        case let .compressResponse(.success(compressed)):
-            state.isPerformingFileAction = false
-            state.fileActionProgressMessage = nil
+        case let .archive(.delegate(.compressed(compressed))):
             guard compressed.path == state.directoryPath else { return refreshSearch(&state) }
             state.items.append(compressed)
             state.selectedItemIDs = [compressed.id]
             state.scrollTargetID = compressed.id
             syncListingCache(state)
             return load(&state)
-
-        case let .compressResponse(.failure(error)):
-            state.isPerformingFileAction = false
-            state.fileActionProgressMessage = nil
-            state.fileActionErrorMessage = error.userMessage
-            return refetchAfterAmbiguousFailure(&state, error)
 
         case let .keptShareTapped(items):
             state.fileActionErrorMessage = nil

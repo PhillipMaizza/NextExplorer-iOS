@@ -19,7 +19,7 @@ extension BrowseDeleteAndArchiveTests {
     }
 
     func submitArchivePassword(_ store: TestStoreOf<BrowseFeature>, _ password: String) async {
-        await store.send(.archivePasswordSubmitted(password)) {
+        await store.send(.archive(.archivePasswordSubmitted(password))) {
             $0.isPerformingFileAction = true
             $0.fileActionProgressMessage = "Extracting…"
         }
@@ -39,23 +39,25 @@ extension BrowseDeleteAndArchiveTests {
             $0.isPerformingFileAction = true
             $0.fileActionProgressMessage = "Extracting…"
         }
-        await store.receive(\.archivePasswordRequired) {
+        await store.receive(\.archive.archivePasswordRequired) {
             $0.isPerformingFileAction = false
             $0.fileActionProgressMessage = nil
             $0.archivePasswordPrompt = prompt
         }
-        await store.send(.archivePasswordSubmitted(""))
+        await store.send(.archive(.archivePasswordSubmitted("")))
         await submitArchivePassword(store, BrowseDeleteAndArchiveConstants.wrongPassword)
-        await store.receive(\.archivePasswordRequired) {
+        await store.receive(\.archive.archivePasswordRequired) {
             $0.isPerformingFileAction = false
             $0.fileActionProgressMessage = nil
             $0.archivePasswordPrompt?.invalidAttempts = 1
         }
         await submitArchivePassword(store, BrowseDeleteAndArchiveConstants.rightPassword)
-        await store.receive(\.extractResponse.success) {
+        await store.receive(\.archive.extractResponse.success) {
             $0.isPerformingFileAction = false
             $0.fileActionProgressMessage = nil
             $0.archivePasswordPrompt = nil
+        }
+        await store.receive(\.archive.delegate.extracted) {
             $0.items = [archive, extracted]
             $0.selectedItemIDs = [extracted.id]
             $0.scrollTargetID = extracted.id
@@ -79,12 +81,12 @@ extension BrowseDeleteAndArchiveTests {
             $0.isPerformingFileAction = true
             $0.fileActionProgressMessage = "Extracting…"
         }
-        await store.receive(\.archivePasswordRequired) {
+        await store.receive(\.archive.archivePasswordRequired) {
             $0.isPerformingFileAction = false
             $0.fileActionProgressMessage = nil
             $0.archivePasswordPrompt = BrowseFeature.ArchivePasswordPrompt(item: archive, destination: .currentFolder)
         }
-        await store.send(.archivePasswordCancelled) {
+        await store.send(.archive(.archivePasswordCancelled)) {
             $0.archivePasswordPrompt = nil
         }
     }
@@ -106,9 +108,11 @@ extension BrowseDeleteAndArchiveTests {
             $0.isPerformingFileAction = true
             $0.fileActionProgressMessage = "Compressing…"
         }
-        await store.receive(\.compressResponse.success) {
+        await store.receive(\.archive.compressResponse.success) {
             $0.isPerformingFileAction = false
             $0.fileActionProgressMessage = nil
+        }
+        await store.receive(\.archive.delegate.compressed) {
             $0.items = [folder, archive]
             $0.selectedItemIDs = [archive.id]
             $0.scrollTargetID = archive.id
@@ -147,9 +151,11 @@ extension BrowseDeleteAndArchiveTests {
             $0.isPerformingFileAction = true
             $0.fileActionProgressMessage = "Compressing…"
         }
-        await store.receive(\.compressResponse.failure) {
+        await store.receive(\.archive.compressResponse.failure) {
             $0.isPerformingFileAction = false
             $0.fileActionProgressMessage = nil
+        }
+        await store.receive(\.archive.delegate.failed) {
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
             $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).userMessage))
         }
