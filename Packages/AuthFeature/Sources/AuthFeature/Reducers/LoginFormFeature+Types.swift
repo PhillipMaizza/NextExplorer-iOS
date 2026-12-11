@@ -155,7 +155,7 @@ public extension LoginFormFeature {
         }
 
         var signInPhase: SubmitPhase {
-            secondFactor.phase == .idle ? submitPhase : secondFactor.phase
+            submitPhase == .idle ? secondFactor.phase : submitPhase
         }
 
         public var showsMissingPortHint: Bool {
