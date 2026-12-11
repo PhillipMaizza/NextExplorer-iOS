@@ -62,14 +62,20 @@
             if case let .browse(browseAction) = action,
                let change = BrowseTabFeature.folderContentsChange(after: browseAction, in: state.browse)
             {
-                return change.refresh(directory: FavoritesFeature.Action.refreshDirectory, everything: .syncPathStack)
-                    .map(Action.favorites)
+                return change.refresh(
+                    directory: FavoritesFeature.Action.refreshDirectory,
+                    everything: .pathStackRefreshRequested
+                )
+                .map(Action.favorites)
             }
             if case let .favorites(favoritesAction) = action,
                let change = FavoritesFeature.folderContentsChange(after: favoritesAction, in: state.favorites)
             {
-                return change.refresh(directory: BrowseTabFeature.Action.refreshDirectory, everything: .syncPathStack)
-                    .map(Action.browse)
+                return change.refresh(
+                    directory: BrowseTabFeature.Action.refreshDirectory,
+                    everything: .pathStackRefreshRequested
+                )
+                .map(Action.browse)
             }
             return .none
         }

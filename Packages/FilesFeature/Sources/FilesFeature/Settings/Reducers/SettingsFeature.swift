@@ -1,3 +1,4 @@
+import AppStorageKeys
 import ClientCertificateFeature
 import ComposableArchitecture
 import CoreModels
@@ -49,6 +50,15 @@ public struct SettingsFeature {
         /// Whether the server allows password sign in, from `GET /api/auth/status`.
         public var localSignInStatus: LocalSignInStatus = .unknown
         public var pendingSelection: SettingsCategory?
+        public var prompt: Prompt?
+
+        public enum Prompt: Equatable, Sendable {
+            case discardChanges
+            case licenses
+        }
+
+        @Shared(.appStorage(AppStorageKeys.macSettingsPane)) public var macCategory = SettingsCategory.appearance
+        var windowOwnerAccountID: String?
 
         /// Held by the feature, not created inline in the view: a `Store` built in a
         /// `NavigationLink`'s destination builder is torn down and rebuilt empty on any
@@ -195,7 +205,15 @@ public struct SettingsFeature {
         /// The Mac Settings window left an admin pane (another category, or the window closed):
         /// it is released so coming back loads it fresh.
         case adminPaneLeft(AdminPane)
-        case pendingSelectionChanged(SettingsCategory?)
+        case macCategorySelected(SettingsCategory)
+        case categoryLeft(SettingsCategory)
+        case selectionDiscardConfirmed
+        case selectionDiscardCancelled
+        case discardPromptRequested
+        case licensesTapped
+        case promptDismissed(State.Prompt)
+        case macWindowAppeared
+        case macWindowDisappeared
         case offlineDownloadButtonTapped
         case offlineSelection(PresentationAction<OfflineSelectionFeature.Action>)
         case offlineManageButtonTapped
@@ -225,7 +243,7 @@ public struct SettingsFeature {
         case launchFolderClearTapped
         case launchFolderChooseTapped
         case preferencesResponse(Result<UserPreferences, FilesClientError>)
-        case setShowHiddenFiles(Bool)
+        case showHiddenFilesToggled(Bool)
         case setShowThumbnails(Bool)
         case signOutButtonTapped
         case cancelSignOutTapped

@@ -1,26 +1,21 @@
-import ComposableArchitecture
 import DesignSystem
 import Localization
 import SwiftUI
 
 struct BrowseClipboardMenu: View {
-    let store: StoreOf<BrowseFeature>
-    let shouldKeepClipboard: Bool
+    let pasteTitle: String
+    let canPaste: Bool
+    let onPaste: () -> Void
+    let onClear: () -> Void
 
     var body: some View {
-        if store.clipboard != nil, !store.directoryPath.isEmpty {
-            Section {
-                Button {
-                    store.send(.pasteTapped(keepItemsAfterCopy: shouldKeepClipboard), animation: DSMotion.listDiff)
-                } label: {
-                    Label { Text(BrowsePasteMenu.actionTitle(store)) } icon: { IconKit.paste }
-                }
-                .disabled(!BrowsePasteMenu.canPaste(store))
-                Button {
-                    store.send(.clipboardCleared, animation: DSMotion.listDiff)
-                } label: {
-                    Label { Text(L10n.Browse.actionClearClipboard) } icon: { IconKit.close }
-                }
+        Section {
+            Button(action: onPaste) {
+                Label { Text(pasteTitle) } icon: { IconKit.paste }
+            }
+            .disabled(!canPaste)
+            Button(action: onClear) {
+                Label { Text(L10n.Browse.actionClearClipboard) } icon: { IconKit.close }
             }
         }
     }
@@ -28,9 +23,6 @@ struct BrowseClipboardMenu: View {
 
 #Preview {
     Menu(L10n.Browse.actionClearClipboard) {
-        BrowseClipboardMenu(
-            store: Store(initialState: .preview(items: browsePreviewItems)) { BrowseFeature() },
-            shouldKeepClipboard: false
-        )
+        BrowseClipboardMenu(pasteTitle: L10n.Browse.actionPaste, canPaste: true, onPaste: {}, onClear: {})
     }
 }

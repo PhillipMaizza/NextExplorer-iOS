@@ -9,8 +9,6 @@ import SwiftUI
 struct TrashFolderView: View {
     @Bindable var store: StoreOf<TrashFolderFeature>
     @Environment(\.dismiss) private var dismiss
-    @Dependency(\.date) private var date
-    @Dependency(\.calendar) private var calendar
     #if os(iOS)
         @Environment(\.isRegularLayout) private var isRegularLayout
     #endif
@@ -57,7 +55,7 @@ struct TrashFolderView: View {
         TrashTextPage(
             state: store.text,
             crumbs: [Self.trashListCrumb] + store.crumbs,
-            removal: TrashRowText.removal(store.item, now: date.now, calendar: calendar),
+            removal: TrashRowText.removal(store.item, now: store.now, calendar: store.calendar),
             isBusy: store.restore.isRestoring,
             onRestore: store.openedEntry.map { entry in { store.send(.restoreTapped([entry])) } },
             onCrumbTapped: { crumb in
@@ -206,11 +204,7 @@ struct TrashFolderView: View {
     #endif
 
     private var textBinding: Binding<Bool> {
-        Binding(get: { store.text.isPresented }, set: {
-            if !$0 {
-                store.send(.textDismissed)
-            }
-        })
+        .shown(store.text.isPresented, onDismiss: { store.send(.textDismissed) })
     }
 }
 

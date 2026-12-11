@@ -12,8 +12,9 @@ extension BrowseFeature {
         state.infoMetadata = nil
         state.infoUsage = nil
         state.infoPhase = .idle
+        state.infoPermissions = nil
         state.infoSource = .browse
-        return .cancel(id: state.cancelID(.info))
+        return .merge(.cancel(id: state.cancelID(.info)), .cancel(id: state.cancelID(.infoPermissions)))
     }
 
     func showSelectionInfo(_ state: inout State) -> Effect<Action> {

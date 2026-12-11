@@ -37,6 +37,7 @@ extension BrowseClipboardTests {
             $0.isPerformingFileAction = false
             $0.transferProgress = nil
             $0.transferErrorMessage = "Nope."
+            $0.toast.raise(.transferFailed("Nope."))
         }
         await store.send(.retryTransferTapped) {
             $0.isPerformingFileAction = true

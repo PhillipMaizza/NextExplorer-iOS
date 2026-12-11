@@ -104,7 +104,7 @@ extension APITokensFeatureTests {
         let store = makeStore(tokens: [backup, nightly], rename: { renamed })
 
         await store.send(.renameTapped(backup)) { $0.rename = .init(id: APITokensFeatureConstants.id, name: "backup") }
-        await store.send(.renameNameChanged("  weekly ")) { $0.rename?.name = "  weekly " }
+        await store.send(.binding(.set(\.renameName, "  weekly "))) { $0.rename?.name = "  weekly " }
         await store.send(.renameSubmitted) { $0.isWorking = true }
         await store.receive(\.renameResponse.success) {
             $0.isWorking = false
@@ -128,7 +128,7 @@ extension APITokensFeatureTests {
         let store = makeStore()
 
         await store.send(.renameTapped(backup)) { $0.rename = .init(id: APITokensFeatureConstants.id, name: "backup") }
-        await store.send(.renameNameChanged("  ")) { $0.rename?.name = "  " }
+        await store.send(.binding(.set(\.renameName, "  "))) { $0.rename?.name = "  " }
         await store.send(.renameSubmitted)
 
         #expect(renameCalls.value.isEmpty)
@@ -142,7 +142,7 @@ extension APITokensFeatureTests {
         ) })
 
         await store.send(.renameTapped(backup)) { $0.rename = .init(id: APITokensFeatureConstants.id, name: "backup") }
-        await store.send(.renameNameChanged("x")) { $0.rename?.name = "x" }
+        await store.send(.binding(.set(\.renameName, "x"))) { $0.rename?.name = "x" }
         await store.send(.renameSubmitted) { $0.isWorking = true }
         await store.receive(\.renameResponse.failure) {
             $0.isWorking = false

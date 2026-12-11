@@ -160,4 +160,16 @@ extension SharedFeatureItemsTests {
         ])
         #expect(SharedTableColumns(width: 0, isByMe: true).visible == [.name])
     }
+
+    @Test
+    func theListSplitsLiveLinksFromExpiredOnesInOrder() {
+        let live = byMe("live", path: "Live", expiresAt: MockDate.date.addingTimeInterval(day), age: 1)
+        let lapsed = byMe("lapsed", path: "Lapsed", expiresAt: MockDate.date.addingTimeInterval(-1), age: 2)
+        let forever = byMe("forever", path: "Forever", age: 0)
+
+        let sections = state(byMe: [live, lapsed, forever]).itemSections(for: .byMe)
+
+        #expect(sections.active.flatMap(\.shares).map(\.id) == ["live", "forever"])
+        #expect(sections.expired.flatMap(\.shares).map(\.id) == ["lapsed"])
+    }
 }

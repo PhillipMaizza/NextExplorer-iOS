@@ -200,6 +200,7 @@ struct BrowseSelectionTests {
             $0.isBulkActionInFlight = false
             $0.bulkDeleteProgress = nil
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
+            $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).userMessage))
         }
     }
 
@@ -270,6 +271,7 @@ struct BrowseSelectionTests {
 
             await store.send(.downloadTapped(item)) {
                 $0.downloadSuccessMessage = "Downloading movie.mkv"
+                $0.toast.raise(.downloaded("Downloading movie.mkv", isInPreview: true))
             }
             await store.receive(.delegate(.downloadRequested([item])))
         }

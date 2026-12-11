@@ -30,6 +30,7 @@ struct MainTabOfflineParityTests: MainTabTestSupport {
             $0.date = .constant(MockDate.date)
             $0.uuid = .incrementing
             $0.offlineFileStore = offline
+            $0.continuousClock = ImmediateClock()
             $0.filesClient.offlineDownloadFile = { _, item, onProgress in
                 onDownload(item)
                 onProgress(1)

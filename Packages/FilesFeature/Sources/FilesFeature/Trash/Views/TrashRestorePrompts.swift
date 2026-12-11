@@ -35,7 +35,7 @@ struct TrashRestorePrompts: ViewModifier {
     }
 
     private var shareChoiceBinding: Binding<Bool> {
-        Binding(get: { store.awaitingShareChoice != nil }, set: { _ in })
+        .shown(store.awaitingShareChoice != nil)
     }
 
     private var shareChoiceAlert: DSAlertSheet {

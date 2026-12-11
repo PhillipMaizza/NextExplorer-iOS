@@ -30,7 +30,7 @@ struct UploadSettingsView: View {
             Card {
                 VStack(alignment: .leading, spacing: ServerSettingsMetrics.rowSpacing) {
                     Stepper(
-                        value: Binding(get: { store.chunkSizeMiB }, set: { store.send(.chunkSizeChanged($0)) }),
+                        value: $store.chunkSizeMiB.sending(\.chunkSizeChanged),
                         in: UploadSettings.minChunkSizeMiB ... store.maxChunkSizeMiB
                     ) {
                         HStack {

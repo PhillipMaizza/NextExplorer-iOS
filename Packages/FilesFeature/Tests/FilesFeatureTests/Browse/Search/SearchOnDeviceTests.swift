@@ -163,7 +163,7 @@ struct SearchOnDeviceTests {
             $0.offlineFileStore = .inMemory(localURLs: [photoHit.id: Constants.keptCopy])
         }
 
-        await store.send(.computeSearchOnDevice)
+        await store.send(.searchOnDeviceInputsChanged)
         await store.receive(\.searchOnDeviceComputed) {
             $0.searchOnDeviceIDs = [photoHit.id]
         }
@@ -195,7 +195,7 @@ struct SearchOnDeviceTests {
             $0.searchSavedItems = [plan.id: plan]
             $0.searchResults = [photoHit, planHit]
         }
-        await store.send(.computeSearchOnDevice)
+        await store.send(.searchOnDeviceInputsChanged)
         await store.receive(\.searchOnDeviceComputed) {
             $0.searchOnDeviceIDs = [planHit.id]
         }
@@ -239,7 +239,7 @@ struct SearchOnDeviceTests {
             $0.searchSavedItems = [kept.id: kept]
             $0.searchResults = [photoHit, planHit]
         }
-        await store.send(.computeSearchOnDevice)
+        await store.send(.searchOnDeviceInputsChanged)
         await store.receive(\.searchOnDeviceComputed) {
             $0.searchOnDeviceIDs = [planHit.id]
         }
@@ -269,7 +269,7 @@ struct SearchOnDeviceTests {
         state.searchOnDeviceIDs = [planHit.id]
         let store = BrowseFixtures.store(state)
 
-        await store.send(.computeSearchOnDevice) {
+        await store.send(.searchOnDeviceInputsChanged) {
             $0.searchOnDeviceIDs = []
         }
     }

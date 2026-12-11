@@ -1,0 +1,270 @@
+import ComposableArchitecture
+import CoreModels
+import FilesClient
+@testable import FilesFeature
+import Foundation
+import Localization
+import NetworkClient
+import Testing
+import TestUtils
+
+@Suite(.isolatedDependencies)
+@MainActor
+struct MainTabShellTests: MainTabTestSupport {
+    @Test("The first activation only records its time; later ones sync, a Mac only after the pause")
+    func activationsSyncAfterThePause() async {
+        let now = LockIsolated(MockDate.date)
+        let store = makeStore {
+            $0.date = DateGenerator { now.value }
+            $0.connectivity = ConnectivityClient(isOnline: { false }, events: { AsyncStream { $0.finish() } })
+            $0.filesClient.fetchPreferences = { _ in UserPreferences() }
+            $0.filesClient.browse = { _, path in
+                BrowseResult(items: [], access: BrowseTestSupport.fullAccess, path: path)
+            }
+        }
+
+        await store.send(.sceneBecameActive) {
+            $0.lastActiveSync = MockDate.date
+        }
+        #if os(macOS)
+            now.setValue(MockDate.date.addingTimeInterval(MainTabFeature.macActiveSyncInterval - 1))
+            await store.send(.sceneBecameActive)
+            #expect(store.state.lastActiveSync == MockDate.date)
+        #endif
+        let later = MockDate.date.addingTimeInterval(MainTabFeature.macActiveSyncInterval)
+        now.setValue(later)
+        await store.send(.sceneBecameActive) { $0.lastActiveSync = later }
+        await store.receive(\.appBecameActive)
+        await store.receive(\.browse.pathStackRefreshRequested)
+        await store.receive(\.sharedBrowse.pathStackRefreshRequested)
+        await store.receive(\.favorites.pathStackRefreshRequested)
+        await store.receive(\.uploads.appResumed)
+        await store.receive(\.settings.loadPreferences)
+        await store.receive(\.offline.autoSync)
+        await store.receive(\.browse.root.refreshButtonTapped) { $0.browse.root.phase = .loading }
+        await store.receive(\.settings.preferencesResponse) { $0.settings.preferencesPhase = .loaded }
+        await store.receive(\.browse.root.serverFeaturesResponse) { $0.browse.root.serverFeatures = .userVolumes }
+        await store.receive(\.browse.root.itemsResponse) {
+            $0.browse.root.phase = .loaded
+            $0.browse.root.access = BrowseTestSupport.fullAccess
+        }
+        await store.receive(\.browse.root.favoritesResponse) {
+            $0.browse.root.favoritePaths = [SampleName.documents]
+            $0.browse.root.hasLoadedFavorites = true
+        }
+    }
+
+    @Test("A closed transfer toast stays closed until its queue changes or Show All opens it")
+    func closedTransferToastsComeBack() async {
+        let store = makeStore { $0.continuousClock = ImmediateClock() }
+
+        await store.send(.transferToastClosed(.uploads)) { $0.closedTransfers = [.uploads] }
+        await store.send(.transferToastClosed(.downloads)) { $0.closedTransfers = [.uploads, .downloads] }
+        await store.send(.transferToastShowAllTapped(.uploads)) {
+            $0.closedTransfers = [.downloads]
+            $0.transferSheet = .uploads
+        }
+        await store.send(.offline(.prepared(fileCount: 2))) {
+            $0.$offlineProgress.withLock {
+                $0.phase = .downloading
+                $0.filesTotal = 2
+                $0.downloadStartedAt = MockDate.date
+            }
+            $0.offlineRunReveal = .pending
+            $0.closedTransfers = []
+        }
+        await store.receive(\.offlineManage.onAppear)
+        await store.receive(\.offlineManage.usagesLoaded)
+        await store.receive(\.offlineRunRevealElapsed) { $0.offlineRunReveal = .shown }
+    }
+
+    @Test("The offline activity shows once a run has lasted past the reveal delay, and a failure at once")
+    func offlineActivityWaitsForTheRevealDelay() async {
+        let clock = TestClock()
+        let store = makeStore { $0.continuousClock = clock }
+
+        await store.send(.offline(.prepared(fileCount: 2))) {
+            $0.$offlineProgress.withLock {
+                $0.phase = .downloading
+                $0.filesTotal = 2
+                $0.downloadStartedAt = MockDate.date
+            }
+            $0.offlineRunReveal = .pending
+        }
+        await store.receive(\.offlineManage.onAppear)
+        await store.receive(\.offlineManage.usagesLoaded)
+        #expect(!store.state.showsDownloadActivity)
+
+        await clock.advance(by: MainTabFeature.offlineRevealDelay - .milliseconds(1))
+        #expect(!store.state.showsDownloadActivity)
+        await clock.advance(by: .milliseconds(1))
+        await store.receive(\.offlineRunRevealElapsed) { $0.offlineRunReveal = .shown }
+        #expect(store.state.showsDownloadActivity)
+
+        await store.send(.offline(.completed)) {
+            $0.$offlineProgress.withLock { $0.phase = .completed }
+            $0.offlineRunReveal = .hidden
+        }
+        await store.receive(\.offlineManage.onAppear)
+        await store.receive(\.offlineManage.usagesLoaded)
+        #expect(!store.state.showsDownloadActivity)
+    }
+
+    @Test("A run that ends before the delay never shows the offline activity", arguments: [
+        OfflineDownloadProgress.Phase.idle, .completed, .waitingForNetwork,
+    ])
+    func quietPhasesShowNoActivity(phase: OfflineDownloadProgress.Phase) {
+        let state = makeState {
+            $0.offlineRunReveal = .shown
+            $0.$offlineProgress.withLock { $0.phase = phase }
+        }
+        #expect(!state.showsDownloadActivity)
+    }
+
+    @Test("A failed run shows the activity without waiting")
+    func failedRunShowsActivity() {
+        let state = makeState { $0.$offlineProgress.withLock { $0.phase = .failed("Lost connection") } }
+        #expect(state.showsDownloadActivity)
+    }
+
+    #if os(macOS)
+        @Test("A drained upload queue posts one notification naming what it finished")
+        func drainedUploadsNotify() async {
+            let posted = LockIsolated<[String]>([])
+            let finished = UploadsFeature.UploadJob(
+                id: UUID(0), fileURL: URL(fileURLWithPath: TestPath.tmpAText), fileName: TestFile.aText,
+                destination: TestFolder.inbox, progress: 1, status: .completed
+            )
+            let running = UploadsFeature.UploadJob(
+                id: UUID(1), fileURL: URL(fileURLWithPath: TestPath.tmpAText), fileName: TestFile.aText,
+                destination: TestFolder.inbox, progress: 0.5, status: .uploading
+            )
+            let store = makeStore(makeState { $0.uploads.jobs = [finished, running] }) {
+                $0.transferNotifications = TransferNotificationClient(
+                    requestAuthorization: {},
+                    post: { title, body in posted.withValue { $0.append("\(title)|\(body)") } }
+                )
+            }
+
+            await store.send(.uploads(.cancelJobTapped(id: UUID(1)))) { $0.uploads.jobs = [finished] }
+            await store.receive(\.uploads.startNextIfIdle)
+            await store.receive(\.uploads.delegate) {
+                $0.uploadToast = MainTabFeature.UploadToast(
+                    message: L10n.Uploads.complete,
+                    openDestination: TestFolder.inbox
+                )
+            }
+            await store.receive(\.browse.refreshDirectory)
+            await store.receive(\.sharedBrowse.refreshDirectory)
+            await store.receive(\.favorites.refreshDirectory)
+            await store.receive(\.offline.uploadsLanded)
+            await store.finish()
+            #expect(posted.value == ["\(L10n.Uploads.notifyDone)|\(L10n.Uploads.notifyBody(1))"])
+        }
+
+        @Test("A queue that finishes nothing posts nothing")
+        func emptyDrainStaysQuiet() async {
+            let posted = LockIsolated(0)
+            let running = UploadsFeature.UploadJob(
+                id: UUID(1), fileURL: URL(fileURLWithPath: TestPath.tmpAText), fileName: TestFile.aText,
+                destination: TestFolder.inbox, progress: 0.5, status: .uploading
+            )
+            let store = makeStore(makeState { $0.uploads.jobs = [running] }) {
+                $0.transferNotifications = TransferNotificationClient(
+                    requestAuthorization: {},
+                    post: { _, _ in posted.withValue { $0 += 1 } }
+                )
+            }
+
+            await store.send(.uploads(.cancelJobTapped(id: UUID(1)))) { $0.uploads.jobs = [] }
+            await store.receive(\.uploads.startNextIfIdle)
+            await store.finish()
+            #expect(posted.value == 0)
+        }
+
+        @Test("Show in Finder reveals the file the last save wrote")
+        func savedDownloadReveal() async {
+            let revealed = LockIsolated<[URL]>([])
+            let saved = URL(fileURLWithPath: TestPath.tmpAText)
+            let store = makeStore(makeState { $0.lastSavedDownloadURL = saved }) {
+                $0.finder = FinderClient(reveal: { url in revealed.withValue { $0.append(url) } })
+            }
+
+            await store.send(.savedDownloadRevealTapped)
+            await store.finish()
+            #expect(revealed.value == [saved])
+        }
+
+        @Test("A double click on the title bar goes to the window")
+        func titleBarDoubleClick() async {
+            let clicks = LockIsolated(0)
+            let store = makeStore {
+                $0.window = WindowClient(titleBarDoubleClicked: { clicks.withValue { $0 += 1 } })
+            }
+
+            await store.send(.titleBarDoubleClicked)
+            await store.finish()
+            #expect(clicks.value == 1)
+        }
+
+    #endif
+
+    @Test("Opening the shell drains files shared in before it mounted")
+    func shellMountDrainsTheInbox() async {
+        let file = URL(fileURLWithPath: TestPath.tmpAText)
+        let store = makeStore(makeState {
+            $0.selectedTab = .settings
+            $0.$sharedFileInbox.withLock { $0 = [file] }
+        }) {
+            $0.connectivity = ConnectivityClient(isOnline: { false }, events: { AsyncStream { $0.finish() } })
+            $0.filesClient.fetchPreferences = { _ in UserPreferences() }
+        }
+
+        await store.send(.task) {
+            $0.selectedTab = .browse
+            $0.$sharedFileInbox.withLock { $0 = [] }
+        }
+        await store.receive(\.browse.receiveSharedFiles)
+        await store.receive(\.settings.loadPreferences)
+        await store.receive(\.offline.autoSync)
+        await store.receive(\.browse.root.receiveSharedFiles)
+        await store.receive(\.browse.root.reviewSharedFiles) {
+            $0.browse.root.uploadReview = UploadReviewFeature.State(serverURL: serverURL, startingDestination: "")
+        }
+        await store.receive(\.browse.root.uploadReview) { $0.browse.root.uploadReview?.preparingCount = 1 }
+        await store.receive(\.settings.preferencesResponse) { $0.settings.preferencesPhase = .loaded }
+        await store.receive(\.browse.root.uploadReview) {
+            $0.browse.root.uploadReview?.preparingCount = 0
+            $0.browse.root.uploadReview?.staging = .failed
+            $0.browse.root.uploadReview?.skippedCount = 1
+        }
+    }
+
+    @Test("Go enables for a path with something besides spaces", arguments: [
+        ("", false), ("   ", false), ("/Documents", true), (" /Documents ", true),
+    ])
+    func goToFolderValidation(path: String, isEnabled: Bool) {
+        var state = GoToFolderFeature.State()
+        state.path = path
+        #expect(state.isGoEnabled == isEnabled)
+    }
+
+    @Test("Asking for Go to Folder again keeps what was typed")
+    func goToFolderKeepsTheTypedPath() async {
+        let store = makeStore()
+
+        await store.send(.goToFolderPrompted) { $0.macPrompt = .goToFolder(GoToFolderFeature.State()) }
+        await store.send(.macPrompt(.presented(.goToFolder(.binding(.set(\.path, "/Docs")))))) {
+            var typed = GoToFolderFeature.State()
+            typed.path = "/Docs"
+            $0.macPrompt = .goToFolder(typed)
+        }
+        await store.send(.goToFolderPrompted)
+
+        guard case let .goToFolder(folder)? = store.state.macPrompt else {
+            Issue.record("Go to Folder is not showing")
+            return
+        }
+        #expect(folder.path == "/Docs")
+    }
+}

@@ -21,7 +21,10 @@ struct DestinationPickerLaunchFolderTests: DestinationPickerTestHelpers {
         }
         let photos = folder(SampleName.photos, path: SampleName.media)
 
-        await store.send(.rowSelected(photos.id)) { $0.selectedFolderPath = photos.id }
+        await store.send(.rowSelected(photos.id)) {
+            $0.selectedFolderPath = photos.id
+            $0.highlightedRow = photos.id
+        }
         await store.send(.confirmTapped)
         await store.receive(.delegate(.confirmed(destination: photos.id)))
     }
@@ -43,9 +46,15 @@ struct DestinationPickerLaunchFolderTests: DestinationPickerTestHelpers {
         }
         #expect(!store.state.canConfirm)
 
-        await store.send(.rowSelected(SampleName.photos)) { $0.selectedFolderPath = SampleName.photos }
+        await store.send(.rowSelected(SampleName.photos)) {
+            $0.selectedFolderPath = SampleName.photos
+            $0.highlightedRow = SampleName.photos
+        }
         #expect(store.state.canConfirm)
-        await store.send(.rowSelected(TestFile.aText)) { $0.selectedFolderPath = nil }
+        await store.send(.rowSelected(TestFile.aText)) {
+            $0.selectedFolderPath = nil
+            $0.highlightedRow = TestFile.aText
+        }
         #expect(!store.state.canConfirm)
     }
 }

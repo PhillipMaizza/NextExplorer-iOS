@@ -1,4 +1,3 @@
-import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import Localization
@@ -8,21 +7,25 @@ import SwiftUI
 /// toggles selection while selecting, otherwise hands back through `onPreview` so the host drives
 /// the `.zoom` cover; delete / rename / share hang off the trailing swipe and the shared menu.
 struct DownloadListRow: View {
-    let store: StoreOf<OfflineTabFeature>
     let download: LocalDownload
     let zoom: PreviewZoomContext
     let isFirst: Bool
     let isLast: Bool
+    let isSelecting: Bool
+    let isSelected: Bool
+    let onToggleSelection: () -> Void
     let onPreview: () -> Void
+    let onDelete: () -> Void
+    let onRename: () -> Void
 
     var body: some View {
         SelectableListRow(
             selectionID: OfflineTabSweepID.download(download.id),
-            isSelecting: store.isSelecting,
-            isSelected: store.selectedDownloadIDs.contains(download.id),
+            isSelecting: isSelecting,
+            isSelected: isSelected,
             isFirst: isFirst,
             isLast: isLast,
-            onTap: handleTap
+            onTap: isSelecting ? onToggleSelection : onPreview
         ) {
             FileRowView(
                 name: download.fileName,
@@ -32,21 +35,17 @@ struct DownloadListRow: View {
                 matchedSource: zoom.source(for: download.id)
             )
         } trailingSwipe: {
-            if !store.isSelecting {
+            if !isSelecting {
                 // No `role: .destructive`; a destructive role swipe button makes `List`
                 // collapse the row itself the moment it's tapped, before the confirmation
                 // alert is answered. On Cancel the row is already gone, and the next data
                 // update crashes the collection view with a section count mismatch.
-                Button {
-                    store.send(.deleteTapped(download))
-                } label: {
+                Button(action: onDelete) {
                     IconKit.delete
                 }
                 .tint(.negative)
                 .accessibilityLabel(L10n.Common.delete)
-                Button {
-                    store.send(.renameTapped(download))
-                } label: {
+                Button(action: onRename) {
                     IconKit.rename
                 }
                 .tint(.positive)
@@ -60,33 +59,29 @@ struct DownloadListRow: View {
                 .accessibilityLabel(L10n.Common.share)
             }
         } contextMenu: {
-            if !store.isSelecting {
-                DownloadRowContextMenu(store: store, download: download)
+            if !isSelecting {
+                DownloadRowContextMenu(download: download, onRename: onRename, onDelete: onDelete)
             }
-        }
-    }
-
-    private func handleTap() {
-        if store.isSelecting {
-            store.send(.itemSelectionToggled(download.id))
-        } else {
-            onPreview()
         }
     }
 }
 
 struct DownloadGridCell: View {
-    let store: StoreOf<OfflineTabFeature>
     let download: LocalDownload
     let zoom: PreviewZoomContext
+    let isSelecting: Bool
+    let isSelected: Bool
+    let onToggleSelection: () -> Void
     let onPreview: () -> Void
+    let onDelete: () -> Void
+    let onRename: () -> Void
 
     var body: some View {
         SelectableGridCell(
             selectionID: OfflineTabSweepID.download(download.id),
-            isSelecting: store.isSelecting,
-            isSelected: store.selectedDownloadIDs.contains(download.id),
-            onTap: handleTap
+            isSelecting: isSelecting,
+            isSelected: isSelected,
+            onTap: isSelecting ? onToggleSelection : onPreview
         ) {
             GridCellView(
                 name: download.fileName,
@@ -96,17 +91,9 @@ struct DownloadGridCell: View {
                 matchedSource: zoom.source(for: download.id)
             )
         } contextMenu: {
-            if !store.isSelecting {
-                DownloadRowContextMenu(store: store, download: download)
+            if !isSelecting {
+                DownloadRowContextMenu(download: download, onRename: onRename, onDelete: onDelete)
             }
-        }
-    }
-
-    private func handleTap() {
-        if store.isSelecting {
-            store.send(.itemSelectionToggled(download.id))
-        } else {
-            onPreview()
         }
     }
 }
@@ -123,16 +110,19 @@ private extension LocalDownload {
 }
 
 #Preview("List row") {
-    let store = Store(initialState: OfflineTabFeature.State()) { OfflineTabFeature() }
-    return DownloadRowPreview { zoom in
+    DownloadRowPreview { zoom in
         DSGroupedList {
             DownloadListRow(
-                store: store,
                 download: .preview,
                 zoom: zoom,
                 isFirst: true,
                 isLast: true,
-                onPreview: {}
+                isSelecting: false,
+                isSelected: false,
+                onToggleSelection: {},
+                onPreview: {},
+                onDelete: {},
+                onRename: {}
             )
         }
         .listStyle(.insetGrouped)
@@ -140,13 +130,16 @@ private extension LocalDownload {
 }
 
 #Preview("Grid cell") {
-    let store = Store(initialState: OfflineTabFeature.State()) { OfflineTabFeature() }
-    return DownloadRowPreview { zoom in
+    DownloadRowPreview { zoom in
         DownloadGridCell(
-            store: store,
             download: .preview,
             zoom: zoom,
-            onPreview: {}
+            isSelecting: false,
+            isSelected: false,
+            onToggleSelection: {},
+            onPreview: {},
+            onDelete: {},
+            onRename: {}
         )
         .frame(width: 120)
         .padding()

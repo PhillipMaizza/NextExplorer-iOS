@@ -13,10 +13,6 @@ struct APITokenCreateSheet: View {
     @Bindable var store: StoreOf<APITokensFeature>
     @FocusState private var isNameFocused: Bool
 
-    private var scope: Binding<APIToken.Scope> {
-        Binding(get: { store.createForm?.scope ?? .read }, set: { store.send(.scopeChanged($0)) })
-    }
-
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -27,21 +23,21 @@ struct APITokenCreateSheet: View {
                     LabeledField(L10n.ApiTokens.fieldName, uppercased: false) {
                         DSTextField(
                             L10n.ApiTokens.fieldName,
-                            text: Binding(get: { store.createForm?.name ?? "" }, set: { store.send(.nameChanged($0)) }),
+                            text: $store.createName,
                             prompt: Text(L10n.ApiTokens.namePlaceholder),
                             focused: $isNameFocused
                         )
                         .accessibilityIdentifier(AccessibilityIdentifiers.Settings.apiTokenNameField)
                     }
                     LabeledField(L10n.ApiTokens.fieldAccess, uppercased: false) {
-                        DSSegmentedControl(options: APIToken.Scope.allCases, selection: scope) { $0.title }
+                        DSSegmentedControl(options: APIToken.Scope.allCases, selection: $store.createScope) { $0.title }
                     }
                     LabeledField(L10n.ApiTokens.fieldExpiry, uppercased: false) {
                         ChoiceRowList(
                             items: APITokensFeature.Expiry.allCases,
                             title: \.title,
-                            isSelected: { $0 == (store.createForm?.expiry ?? .days90) },
-                            onSelect: { store.send(.expiryChanged($0)) }
+                            isSelected: { $0 == store.createExpiry },
+                            onSelect: { store.createExpiry = $0 }
                         )
                         .dsCard()
                     }
@@ -49,10 +45,7 @@ struct APITokenCreateSheet: View {
                         LabeledField(L10n.ApiTokens.fieldPassword, uppercased: false) {
                             DSSecureField(
                                 L10n.ApiTokens.fieldPassword,
-                                text: Binding(
-                                    get: { store.createForm?.password ?? "" },
-                                    set: { store.send(.passwordChanged($0)) }
-                                )
+                                text: $store.createPassword
                             )
                             .textContentType(.password)
                         }

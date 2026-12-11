@@ -1,3 +1,4 @@
+import ComposableArchitecture
 import DesignSystem
 import Foundation
 import Network
@@ -52,5 +53,17 @@ enum LocalNetworkPrimer {
             conn?.cancel()
             conn = nil
         }
+    }
+}
+
+private enum LocalNetworkPrimerKey: DependencyKey {
+    static let liveValue: @Sendable () -> Void = { LocalNetworkPrimer.prime() }
+    static let testValue: @Sendable () -> Void = { reportIssue("localNetworkPrimer is unimplemented") }
+}
+
+extension DependencyValues {
+    var localNetworkPrimer: @Sendable () -> Void {
+        get { self[LocalNetworkPrimerKey.self] }
+        set { self[LocalNetworkPrimerKey.self] = newValue }
     }
 }

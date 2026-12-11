@@ -8,28 +8,6 @@ import Localization
 import SwiftUI
 
 extension OfflineTabFeature {
-    static func displayedPinned(
-        _ usages: IdentifiedArrayOf<OfflinePinnedRootUsage>,
-        searchQuery: String,
-        sortOption: SortOption,
-        sortDirection: BrowseFeature.SortDirection
-    ) -> [OfflinePinnedRootUsage] {
-        let matches = usages.enumerated().filter {
-            searchQuery.isEmpty || SearchMatch.matches(query: searchQuery, in: $0.element.displayName)
-        }
-        let sorted = matches.sorted { lhs, rhs in
-            switch sortOption {
-            case .name:
-                lhs.element.displayName.localizedCaseInsensitiveCompare(rhs.element.displayName) == .orderedAscending
-            case .size:
-                lhs.element.sizeBytes < rhs.element.sizeBytes
-            case .dateAdded:
-                lhs.offset < rhs.offset
-            }
-        }
-        return (sortDirection == .ascending ? sorted : sorted.reversed()).map(\.element)
-    }
-
     func load(_ state: inout State) -> Effect<Action> {
         state.phase = .loading
         let localDownloadStore = localDownloadStore
@@ -38,6 +16,24 @@ extension OfflineTabFeature {
             try await send(.downloadsResponse(apiResult { try localDownloadStore.list(downloadScope) }))
         }
         .cancellable(id: CancelID.load, cancelInFlight: true)
+    }
+
+    func resolveLocalFile(of row: OfflineTableRow) -> Effect<Action> {
+        let item = row.inspectorItem
+        let offlineFileStore = offlineFileStore
+        return .run { send in
+            let resolved = await Task.detached(priority: .userInitiated) { () -> URL? in
+                switch row {
+                case .pinned where item.isDirectory: nil
+                case .pinned: offlineFileStore.localURLIgnoringStaleness(item)
+                case let .saved(download): FileManager.default.fileExists(atPath: download.url.path)
+                    ? download.url
+                    : nil
+                }
+            }.value
+            await send(.inspectedLocalFileResolved(rowID: row.id, resolved))
+        }
+        .cancellable(id: CancelID.inspectedLocalFile, cancelInFlight: true)
     }
 
     func confirmDelete(_ state: inout State) -> Effect<Action> {

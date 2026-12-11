@@ -1,0 +1,257 @@
+import ComposableArchitecture
+import CoreModels
+@testable import FilesFeature
+import Foundation
+import Localization
+import Testing
+import TestUtils
+
+@Suite(.isolatedDependencies)
+@MainActor
+struct SettingsHeaderToolsTests {
+    private let serverURL = TestHost.serverURL
+
+    private func settings(_ mutate: (inout SettingsFeature.State) -> Void = { _ in }) -> SettingsFeature.State {
+        var state = SettingsFeature.State.preview
+        mutate(&state)
+        return state
+    }
+
+    private nonisolated static let toollessCategories: [SettingsCategory] = [
+        .appearance, .files, .folders, .storage, .serverTools, .versions, .about,
+    ]
+
+    private nonisolated static let paneCategories: [SettingsCategory] = [
+        .apiTokens, .server, .thumbnails, .accessRules, .uploads, .ffmpeg,
+        .searchIndex, .folderSize, .activity, .users, .trash,
+    ]
+
+    @Test(arguments: toollessCategories)
+    func categoriesWithoutAPaneToolHaveNone(_ category: SettingsCategory) {
+        #expect(settings().headerTools(for: category) == .none)
+    }
+
+    @Test(arguments: paneCategories)
+    func aPaneThatIsNotOpenHasNoTools(_ category: SettingsCategory) {
+        #expect(settings().headerTools(for: category) == .none)
+    }
+
+    @Test
+    func addAccountListsTheServersAndFollowsSigningOut() {
+        let idle = settings()
+        #expect(idle.headerTools(for: .accounts) == .addAccount(servers: idle.accountRows.servers, isDisabled: false))
+
+        let leaving = settings { $0.accountChange = .signingOut }
+        #expect(leaving.headerTools(for: .accounts) == .addAccount(
+            servers: leaving.accountRows.servers,
+            isDisabled: true
+        ))
+    }
+
+    @Test
+    func newTokenIsEnabledOnlyWhenLoadedBelowTheLimitAndIdle() {
+        let loading = settings { $0.apiTokens = APITokensFeature.State(serverURL: serverURL) }
+        #expect(loading.headerTools(for: .apiTokens) == .newToken(isDisabled: true))
+
+        let loaded = settings { $0.apiTokens = APITokensFeature.State(serverURL: serverURL, phase: .loaded) }
+        #expect(loaded.headerTools(for: .apiTokens) == .newToken(isDisabled: false))
+
+        let working = settings {
+            var tokens = APITokensFeature.State(serverURL: serverURL, phase: .loaded)
+            tokens.isWorking = true
+            $0.apiTokens = tokens
+        }
+        #expect(working.headerTools(for: .apiTokens) == .newToken(isDisabled: true))
+    }
+
+    @Test
+    func createUserShowsOnceTheUserListIsOpen() {
+        let state = settings {
+            $0.userManagement = UserManagementFeature.State(serverURL: serverURL, currentUserID: TestID.name())
+        }
+        #expect(state.headerTools(for: .users) == .createUser)
+    }
+
+    @Test
+    func serverSaveFollowsTheNameDraft() {
+        let branding = Branding(appName: "Explorer", appLogoUrl: Branding.defaultLogoPath)
+        var details = ServerDetailsFeature.State(serverURL: serverURL, branding: branding)
+        let clean = settings { $0.serverDetails = details }
+        #expect(clean.headerTools(for: .server) == .save(.init(
+            title: L10n.ServerDetails.updateButton, isSaving: false, isEnabled: false, tap: .serverSave
+        )))
+
+        details.nameDraft = "Rivendell"
+        let edited = settings { $0.serverDetails = details }
+        #expect(edited.headerTools(for: .server) == .save(.init(
+            title: L10n.ServerDetails.updateButton, isSaving: false, isEnabled: true, tap: .serverSave
+        )))
+    }
+
+    @Test
+    func singleSaveToolsHideWhenTheServerHasNoSuchPaneAndShowOtherwise() {
+        var thumbnails = ThumbnailSettingsFeature.State(serverURL: serverURL)
+        var uploads = UploadSettingsFeature.State(serverURL: serverURL)
+        var ffmpeg = FFmpegSettingsFeature.State(serverURL: serverURL)
+
+        let ready = settings {
+            $0.thumbnailSettings = thumbnails
+            $0.uploadSettings = uploads
+            $0.ffmpegSettings = ffmpeg
+        }
+        #expect(ready.headerTools(for: .thumbnails) == .save(.init(
+            title: L10n.ThumbnailSettings.saveButton, isSaving: false, isEnabled: false, tap: .thumbnailsSave
+        )))
+        #expect(ready.headerTools(for: .uploads) == .save(.init(
+            title: L10n.UploadSettings.saveButton, isSaving: false, isEnabled: false, tap: .uploadsSave
+        )))
+        #expect(ready.headerTools(for: .ffmpeg) == .save(.init(
+            title: L10n.FfmpegSettings.saveButton, isSaving: false, isEnabled: false, tap: .ffmpegSave
+        )))
+
+        thumbnails.phase = .unavailable
+        uploads.phase = .unavailable
+        ffmpeg.phase = .unavailable
+        let unavailable = settings {
+            $0.thumbnailSettings = thumbnails
+            $0.uploadSettings = uploads
+            $0.ffmpegSettings = ffmpeg
+        }
+        #expect(unavailable.headerTools(for: .thumbnails) == .none)
+        #expect(unavailable.headerTools(for: .uploads) == .none)
+        #expect(unavailable.headerTools(for: .ffmpeg) == .none)
+    }
+
+    @Test
+    func accessRulesPairAddRuleWithSaveAndLockBothWhileSaving() {
+        var rules = AccessRulesFeature.State(serverURL: serverURL)
+        let idle = settings { $0.accessRules = rules }
+        #expect(idle.headerTools(for: .accessRules) == .buttonAndSave(
+            .init(title: L10n.AccessRules.addRule, isDisabled: false, tap: .addAccessRule),
+            .init(title: L10n.AccessRules.saveButton, isSaving: false, isEnabled: false, tap: .accessRulesSave)
+        ))
+
+        rules.phase = .saving
+        let saving = settings { $0.accessRules = rules }
+        #expect(saving.headerTools(for: .accessRules) == .buttonAndSave(
+            .init(title: L10n.AccessRules.addRule, isDisabled: true, tap: .addAccessRule),
+            .init(title: L10n.AccessRules.saveButton, isSaving: true, isEnabled: false, tap: .accessRulesSave)
+        ))
+
+        rules.phase = .unavailable
+        #expect(settings { $0.accessRules = rules }.headerTools(for: .accessRules) == .none)
+    }
+
+    @Test
+    func excludedPathPanesLockDiscardWhileCleanOrSaving() {
+        var search = SearchIndexSettingsFeature.State(serverURL: serverURL)
+        var sizes = FolderSizeSettingsFeature.State(serverURL: serverURL)
+        let clean = settings {
+            $0.searchIndexSettings = search
+            $0.folderSizeSettings = sizes
+        }
+        #expect(clean.headerTools(for: .searchIndex) == .buttonAndSave(
+            .init(title: L10n.SearchIndexSettings.discardButton, isDisabled: true, tap: .searchIndexDiscard),
+            .init(title: L10n.SearchIndexSettings.saveButton, isSaving: false, isEnabled: false, tap: .searchIndexSave)
+        ))
+        #expect(clean.headerTools(for: .folderSize) == .buttonAndSave(
+            .init(title: L10n.FolderSizeSettings.discardButton, isDisabled: true, tap: .folderSizeDiscard),
+            .init(title: L10n.FolderSizeSettings.saveButton, isSaving: false, isEnabled: false, tap: .folderSizeSave)
+        ))
+
+        search.phase = .saving
+        sizes.phase = .unavailable
+        let mixed = settings {
+            $0.searchIndexSettings = search
+            $0.folderSizeSettings = sizes
+        }
+        #expect(mixed.headerTools(for: .folderSize) == .none)
+        #expect(mixed.headerTools(for: .searchIndex) == .buttonAndSave(
+            .init(title: L10n.SearchIndexSettings.discardButton, isDisabled: true, tap: .searchIndexDiscard),
+            .init(title: L10n.SearchIndexSettings.saveButton, isSaving: true, isEnabled: false, tap: .searchIndexSave)
+        ))
+    }
+
+    @Test
+    func activityClearIsDestructiveAndDisabledOnAnEmptyUnfilteredLog() {
+        var log = ActivityLogFeature.State(serverURL: serverURL)
+        let empty = settings { $0.activityLog = log }
+        guard case let .buttonAndSave(clear, save) = empty.headerTools(for: .activity) else {
+            Issue.record("expected the clear and save pair")
+            return
+        }
+        #expect(clear.title == L10n.ActivityLog.clear)
+        #expect(clear.role == .destructive)
+        #expect(clear.isDisabled)
+        #expect(clear.tap == .activityClear)
+        #expect(save.title == L10n.ActivityLog.saveButton)
+        #expect(save.tap == .activitySave)
+
+        log.submittedFilter = ActivityFilter(query: "login")
+        guard case let .buttonAndSave(filtered, _) = settings({ $0.activityLog = log }).headerTools(for: .activity)
+        else {
+            Issue.record("expected the clear and save pair")
+            return
+        }
+        #expect(!filtered.isDisabled)
+
+        log.phase = .failed("offline")
+        #expect(settings { $0.activityLog = log }.headerTools(for: .activity) == .none)
+
+        log.phase = .idle
+        log.settingsStatus = .unavailable
+        #expect(settings { $0.activityLog = log }.headerTools(for: .activity) == .none)
+    }
+
+    @Test
+    func trashMaintenanceShowsASpinnerAndLocksWhileItRuns() {
+        var trash = TrashSettingsFeature.State(serverURL: serverURL)
+        let noZones = settings { $0.trashSettings = trash }
+        guard case let .buttonAndSave(idle, save) = noZones.headerTools(for: .trash) else {
+            Issue.record("expected the maintenance and save pair")
+            return
+        }
+        #expect(idle.title == L10n.TrashSettings.runMaintenance)
+        #expect(idle.isDisabled)
+        #expect(!idle.isRunning)
+        #expect(save.title == L10n.TrashSettings.saveButton)
+        #expect(save.tap == .trashSave)
+
+        trash.running = [.maintaining]
+        guard case let .buttonAndSave(running, _) = settings({ $0.trashSettings = trash }).headerTools(for: .trash)
+        else {
+            Issue.record("expected the maintenance and save pair")
+            return
+        }
+        #expect(running.isRunning)
+        #expect(running.isDisabled)
+        #expect(running.tap == .trashMaintenance)
+    }
+
+    @Test
+    func everyTapReachesItsPaneThroughThePresentedAction() {
+        #expect(SettingsHeaderTap.newToken.action.is(\.apiTokens.presented.newTokenTapped))
+        #expect(SettingsHeaderTap.serverSave.action.is(\.serverDetails.presented.updateTapped))
+        #expect(SettingsHeaderTap.thumbnailsSave.action.is(\.thumbnailSettings.presented.saveTapped))
+        #expect(SettingsHeaderTap.addAccessRule.action.is(\.accessRules.presented.addRuleTapped))
+        #expect(SettingsHeaderTap.accessRulesSave.action.is(\.accessRules.presented.saveTapped))
+        #expect(SettingsHeaderTap.uploadsSave.action.is(\.uploadSettings.presented.saveTapped))
+        #expect(SettingsHeaderTap.ffmpegSave.action.is(\.ffmpegSettings.presented.saveTapped))
+        #expect(SettingsHeaderTap.searchIndexDiscard.action.is(\.searchIndexSettings.presented.discardTapped))
+        #expect(SettingsHeaderTap.searchIndexSave.action.is(\.searchIndexSettings.presented.saveTapped))
+        #expect(SettingsHeaderTap.folderSizeDiscard.action.is(\.folderSizeSettings.presented.discardTapped))
+        #expect(SettingsHeaderTap.folderSizeSave.action.is(\.folderSizeSettings.presented.saveTapped))
+        #expect(SettingsHeaderTap.activityClear.action.is(\.activityLog.presented.clearTapped))
+        #expect(SettingsHeaderTap.activitySave.action.is(\.activityLog.presented.saveSettingsTapped))
+        #expect(SettingsHeaderTap.createUser.action.is(\.userManagement.presented.createUserTapped))
+        #expect(SettingsHeaderTap.trashMaintenance.action.is(\.trashSettings.presented.maintenanceTapped))
+        #expect(SettingsHeaderTap.trashSave.action.is(\.trashSettings.presented.saveTapped))
+    }
+
+    @Test
+    func onlyAddingARuleAnimates() {
+        #expect(SettingsHeaderTap.addAccessRule.animation != nil)
+        #expect(SettingsHeaderTap.accessRulesSave.animation == nil)
+        #expect(SettingsHeaderTap.trashSave.animation == nil)
+    }
+}

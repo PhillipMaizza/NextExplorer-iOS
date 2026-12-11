@@ -23,12 +23,12 @@ struct CreateShareLinkFeatureTests {
         )
     }
 
-    func makeCreated(target: ShareTarget = .anyone) -> CreatedShare {
+    func makeCreated(target: ShareTarget = .anyone, expiresAt: Date? = nil) -> CreatedShare {
         CreatedShare(
             share: Share(
                 id: "s1", shareToken: "TOK123", ownerId: "me",
                 sourcePath: "Documents/Report.pdf", isDirectory: false,
-                accessMode: .readonly, sharingType: target, hasPassword: false,
+                accessMode: .readonly, sharingType: target, hasPassword: false, expiresAt: expiresAt,
                 createdAt: now, updatedAt: now
             ),
             shareUrl: URL(string: "http://proxy.internal/share/TOK123")!,

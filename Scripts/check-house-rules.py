@@ -26,6 +26,13 @@ or an oversized file grows, so older code is never blocked; it is fixed when tou
   view size             a view file over 400 lines, newly or growing
   test size             a test file over 600 lines, newly or growing
   missing preview       a new file declaring a View without a #Preview
+  view not agnostic     a feature package view that reads an @Dependency, a leaf view (Row, Cell, Tile,
+                        Card, Button, Chip, Badge, Label, Header, Item) that takes a StoreOf, or a
+                        Binding(get:set:) beside a store; screens hold the store and pass values and
+                        closures down, logic lives in the reducer
+  view folder           a new feature package file declaring a View outside a Views folder
+                        (both view rules skip the files listed in Scripts/view-rules-baseline.json,
+                        code that predates them; the list only shrinks)
   key material          a private key, App Store Connect key, GitHub token or signing file
   denylisted term       a term listed in .git/info/house-rules-denylist (local only, never committed);
                         a line "!prefix" there exempts paths starting with prefix
@@ -44,6 +51,7 @@ Nothing here edits, formats or stashes the working tree: staged content is read 
 checked in temporary copies.
 """
 import argparse
+import json
 import os
 import pathlib
 import re
@@ -88,12 +96,11 @@ WIRE_MODEL = re.compile(r"\b(Codable|Decodable|Encodable)\b")
 DATA_PACKAGES = ("Packages/CoreModels/", "Packages/FilesClient/", "Packages/AuthClient/", "Packages/NetworkClient/")
 # Types whose flags are independent of each other, so no enum fits. (file name, type): why.
 INDEPENDENT_FLAGS = {
-    ("FileItemActions.swift", "FileItemActions"): "one capability per menu action",
-    ("SelectionActionsMenu.swift", "Availability"): "one capability per menu action",
     ("VLCPlaybackController.swift", "VLCPlaybackController"): "scrubbing happens while playing or paused",
     ("CodeEditorView.swift", "Coordinator"): "a reentrancy guard and a first layout latch",
-    ("CreateShareLinkFeature.swift", "State"): "form toggles, and an input beside its answer",
     ("TrashFeature.swift", "State"): "a server setting and the select mode",
+    ("OfflineTabFeature.swift", "State"): "the sort sheet and the select mode",
+    ("CreateShareLinkFeature.swift", "State"): "form toggles, and an input beside its answer",
     ("UserManagementFeature.swift", "CreateUserState"): "a form field and its submission",
 }
 NEGATED_PLATFORM = re.compile(r"#(if|elseif)\s+!os\(")
@@ -107,6 +114,13 @@ SHARED_LITERALS = (
 BYTE_STREAM = re.compile(r"URLSession\.bytes|\.bytes\((for|from):")
 RIGHT_CLICK = re.compile(r"\.rightClick\(\)")
 MAC_UI_HELPERS = "NextExplorerUITests/MacUITestCase.swift"
+VIEW_BASELINE = set(json.loads((ROOT / "Scripts/view-rules-baseline.json").read_text())) if (ROOT / "Scripts/view-rules-baseline.json").exists() else set()
+VIEW_RULE_MESSAGES = ("reads a dependency", "leaf view takes a store", "ad hoc Binding", "outside a Views folder")
+FEATURE_SOURCES = re.compile(r"^Packages/\w+Feature/Sources/")
+LEAF_VIEW_FILE = re.compile(r"(Row|Cell|Tile|Card|Button|Chip|Badge|Label|Header|Item)s?\w*\.swift$")
+STORE_PARAMETER = re.compile(r"\b(let|var)\s+\w+\s*:\s*StoreOf<")
+AD_HOC_BINDING = re.compile(r"\bBinding\(\s*get:")
+DEPENDENCY_WRAPPER = re.compile(r"@Dependency\(")
 VIEW_DECL = re.compile(r"\bstruct\s+\w+(<[^>]*>)?\s*:\s*([\w.]+\s*,\s*)*View\b")
 KEY_MATERIAL = re.compile(
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----|\bAuthKey_[A-Z0-9]{10}\b|\bghp_[A-Za-z0-9]{30,}|\bgithub_pat_\w{20,}"
@@ -221,6 +235,14 @@ def check_lines(path, lines, content, denylist):
                     findings.append(f"{where}: Bool '{name}' should read as a question (is, has, should...)")
             if BYTE_STREAM.search(code):
                 findings.append(f"{where}: byte by byte streaming, download instead")
+        if is_source(path) and FEATURE_SOURCES.match(path) and path not in VIEW_BASELINE and content is not None and VIEW_DECL.search(content):
+            code = text.split("//", 1)[0]
+            if DEPENDENCY_WRAPPER.search(code):
+                findings.append(f"{where}: view reads a dependency, move the logic into the reducer: {text.strip()}")
+            if STORE_PARAMETER.search(code) and LEAF_VIEW_FILE.search(path):
+                findings.append(f"{where}: leaf view takes a store, pass values and closures: {text.strip()}")
+            if AD_HOC_BINDING.search(code) and "StoreOf<" in content:
+                findings.append(f"{where}: ad hoc Binding beside a store, use $store or @Presents: {text.strip()}")
         if KEY_MATERIAL.search(text):
             findings.append(f"{where}: looks like key material")
         if not path.startswith(exempt):
@@ -280,7 +302,7 @@ def check_flag_clusters(path, lines, content):
     added = {number for number, _ in lines}
     findings = []
     for type_name, bools in stored_bools(content).items():
-        if len(bools) < 2:
+        if len(bools) < 2 or (path.rsplit("/", 1)[-1], type_name) in INDEPENDENT_FLAGS:
             continue
         names = ", ".join(name for _, name in bools)
         for number, name in bools:
@@ -312,6 +334,27 @@ def check_all_flags(sources):
     return findings
 
 
+def view_rule_findings(path, content):
+    """The view rules alone for one file, ignoring the baseline."""
+    lines = list(enumerate(content.splitlines(), start=1))
+    kept = set(VIEW_BASELINE)
+    VIEW_BASELINE.clear()
+    try:
+        found = check_lines(path, lines, content, []) + check_new_file(path, content)
+    finally:
+        VIEW_BASELINE.update(kept)
+    return [f for f in found if any(key in f for key in VIEW_RULE_MESSAGES)]
+
+
+def check_view_baseline(sources):
+    """Baseline entries whose file is gone or no longer breaks a view rule: the list only shrinks."""
+    return [
+        f"{path}: no longer needs its view rules allowance"
+        for path in sorted(VIEW_BASELINE)
+        if path not in sources or not view_rule_findings(path, sources[path])
+    ]
+
+
 def check_size(path, old, new):
     if new is None:
         return []
@@ -332,6 +375,8 @@ def check_new_file(path, new):
     findings = []
     if is_source(path) and new is not None and VIEW_DECL.search(new) and "#Preview" not in new:
         findings.append(f"{path}: new view file without a #Preview")
+    if is_source(path) and FEATURE_SOURCES.match(path) and path not in VIEW_BASELINE and new is not None and VIEW_DECL.search(new) and "/Views/" not in path:
+        findings.append(f"{path}: new view file outside a Views folder")
     if SIGNING_FILE.search(path) and not TEST_FIXTURE.search("/" + path):
         findings.append(f"{path}: signing or key file must never be committed")
     return findings
@@ -537,7 +582,9 @@ def main():
         findings, changed = check_change([f"{base}...HEAD"], lambda p: f"{base}:{p}", lambda p: f"HEAD:{p}", denylist)
         findings += check_localization(changed, "HEAD")
         swift = git("ls-files", "*.swift").split()
-        findings += check_all_flags({path: blob(f"HEAD:{path}") or "" for path in swift})
+        sources = {path: blob(f"HEAD:{path}") or "" for path in swift}
+        findings += check_all_flags(sources)
+        findings += check_view_baseline(sources)
         findings += check_comments(changed, "HEAD")
         for sha in git("rev-list", "--no-merges", f"{base}..HEAD").split():
             for finding in check_commit_message(git("log", "-1", "--format=%B", sha), denylist):

@@ -153,7 +153,7 @@ extension SettingsFeature {
             state.preferencesPhase = .failed(error.userMessage)
             return .none
 
-        case let .setShowHiddenFiles(value):
+        case let .showHiddenFilesToggled(value):
             return .syncPreference(.showHiddenFiles, value, in: state.$preferences, serverURL: state.serverURL)
 
         case let .setShowThumbnails(value):

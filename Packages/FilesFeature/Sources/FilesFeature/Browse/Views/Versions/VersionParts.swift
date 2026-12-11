@@ -1,4 +1,5 @@
 #if os(iOS)
+    import ComposableArchitecture
     import CoreModels
     import DesignSystem
     import Localization
@@ -38,32 +39,32 @@
     }
 
     struct VersionActions: View {
-        let model: VersionsModel
+        let store: StoreOf<VersionsFeature>
         let rights: FileVersionHistory.Rights
         let version: FileVersion
 
         var body: some View {
             let isAvailable = version.isAvailable != false
             if rights.canRestore {
-                Button(L10n.FileInfo.versionRestore) { model.versionToRestore = version }
+                Button(L10n.FileInfo.versionRestore) { store.send(.restoreTapped(version)) }
                     .disabled(!isAvailable)
             }
             if rights.canDownload {
-                Button(L10n.FileInfo.versionDownload) { model.download(version) }
+                Button(L10n.FileInfo.versionDownload) { store.send(.downloadTapped(version)) }
                     .disabled(!isAvailable)
-                Button(L10n.FileInfo.versionSaveCopy) { model.saveCopy(version) }
+                Button(L10n.FileInfo.versionSaveCopy) { store.send(.saveCopyTapped(version)) }
                     .disabled(!isAvailable)
             }
             if rights.canRestore {
                 Divider()
-                Button(L10n.FileInfo.versionRename) { model.beginRename(version) }
+                Button(L10n.FileInfo.versionRename) { store.send(.renameTapped(version)) }
                 Button(version.pinTitle) {
-                    model.togglePin(version)
+                    store.send(.pinToggled(version))
                 }
             }
             if rights.canRemove {
                 Divider()
-                Button(L10n.FileInfo.versionDelete, role: .destructive) { model.versionToDelete = version }
+                Button(L10n.FileInfo.versionDelete, role: .destructive) { store.send(.deleteTapped(version)) }
             }
         }
     }
@@ -88,34 +89,34 @@
     }
 
     struct VersionsDialogs: ViewModifier {
-        @Bindable var model: VersionsModel
+        let store: StoreOf<VersionsFeature>
 
         func body(content: Content) -> some View {
             content
-                .dsAlert(isPresented: model.isPresented(\.versionToRestore)) { restoreAlert }
-                .dsAlert(isPresented: model.isPresented(\.versionToDelete)) { deleteAlert }
-                .dsSheet(item: $model.versionToRename) { version in renameSheet(version) }
-                .keptFilesShareSheet(model.sharedDownload) { model.shareFinished() }
+                .dsAlert(isPresented: store.isPresenting(.restore)) { restoreAlert }
+                .dsAlert(isPresented: store.isPresenting(.delete)) { deleteAlert }
+                .dsSheet(item: store.presented(.rename, \.versionToRename)) { version in renameSheet(version) }
+                .keptFilesShareSheet(store.sharedDownload) { store.send(.shareFinished) }
         }
 
         private var restoreAlert: DSAlertSheet {
-            let version = model.versionToRestore
+            let version = store.versionToRestore
             return DSAlertSheet(
                 icon: .restore,
                 title: L10n.FileInfo.restoreTitle,
-                message: version.map { L10n.FileInfo.restoreMessage(VersionsModel.date($0.modifiedAt)) },
+                message: version.map { L10n.FileInfo.restoreMessage(VersionFormat.date($0.modifiedAt)) },
                 confirmTitle: L10n.FileInfo.restoreConfirm,
                 onConfirm: {
                     if let version {
-                        model.restoreConfirmed(version)
+                        store.send(.restoreConfirmed(version))
                     }
                 },
-                onDismiss: { model.versionToRestore = nil }
+                onDismiss: { store.send(.dialogDismissed(.restore)) }
             )
         }
 
         private var deleteAlert: DSAlertSheet {
-            let version = model.versionToDelete
+            let version = store.versionToDelete
             return DSAlertSheet(
                 icon: .delete,
                 title: L10n.FileInfo.deleteTitle,
@@ -124,10 +125,10 @@
                 role: .destructive,
                 onConfirm: {
                     if let version {
-                        model.deleteConfirmed(version)
+                        store.send(.deleteConfirmed(version))
                     }
                 },
-                onDismiss: { model.versionToDelete = nil }
+                onDismiss: { store.send(.dialogDismissed(.delete)) }
             )
         }
 
@@ -137,14 +138,13 @@
                 title: L10n.FileInfo.renameTitle,
                 placeholder: L10n.FileInfo.renamePlaceholder,
                 confirmTitle: L10n.Common.save,
-                initialName: model.renameDraft,
+                initialName: store.renameDraft,
                 isBusy: false,
                 rule: .versionLabel,
                 onConfirm: { name in
-                    model.renameDraft = name
-                    model.renameConfirmed(version)
+                    store.send(.renameConfirmed(version, label: name))
                 },
-                onCancel: { model.versionToRename = nil }
+                onCancel: { store.send(.dialogDismissed(.rename)) }
             )
         }
     }

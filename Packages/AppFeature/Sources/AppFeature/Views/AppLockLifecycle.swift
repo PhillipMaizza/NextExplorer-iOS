@@ -19,18 +19,10 @@ struct AppLockLifecycle: ViewModifier {
         private static let returnedNotification = NSApplication.didBecomeActiveNotification
     #endif
 
-    private var isCovered: Bool {
-        #if os(iOS)
-            scenePhase != .active && store.shouldCoverWhenInactive
-        #elseif os(macOS)
-            false
-        #endif
-    }
-
     func body(content: Content) -> some View {
         content
             .overlay {
-                if isCovered {
+                if store.state.coversScreen(in: scenePhase) {
                     PrivacyCover()
                 }
             }

@@ -1,6 +1,6 @@
 @testable import AppFeature
 import AuthClient
-import AuthFeature
+@testable import AuthFeature
 import ComposableArchitecture
 import CoreModels
 import FilesClient
@@ -53,7 +53,7 @@ extension AppSuites {
             await store.send(.incomingFiles([scan])) {
                 $0.$sharedFileInbox.withLock { $0 = [] }
             }
-            await store.receive(\.destination.authenticated.mainTab.sharedFilesArrived)
+            await store.receive(\.destination.authenticated.mainTab.sharedFilesReceived)
             await store.receive(\.destination.authenticated.mainTab.browse.receiveSharedFiles)
             await store.receive(\.destination.authenticated.mainTab.browse.root.receiveSharedFiles)
             await store.receive(\.destination.authenticated.mainTab.browse.root.reviewSharedFiles) {
@@ -162,7 +162,9 @@ extension AppSuites {
             state.addAccount = LoginFormFeature.State(knownServer: AppFixtures.serverB)
             state.$accounts.withLock { $0 = [summaryA, summaryB] }
             let switchedTo = LockIsolated<[String]>([])
+            let clock = TestClock()
             let store = makeStore(state) {
+                $0.continuousClock = clock
                 $0.authClient.switchAccount = { [credentialsA] accountID in
                     switchedTo.withValue { $0.append(accountID) }
                     return credentialsA
@@ -177,6 +179,15 @@ extension AppSuites {
                 $0.addAccount?.errorMessage = L10n.Login.errorAccountAlreadyAdded(summaryB.displayName)
             }
             await store.receive(\.accountsRefreshed)
+            await clock.advance(by: .seconds(0.4))
+            await store.receive(\.addAccount.presented.errorRevealed) {
+                $0.addAccount?.displayedErrorMessage = L10n.Login.errorAccountAlreadyAdded(summaryB.displayName)
+                $0.addAccount?.invalidFieldHighlight = LoginFormFeature.InvalidFieldHighlight(scope: nil)
+            }
+            await clock.advance(by: .seconds(2))
+            await store.receive(\.addAccount.presented.invalidFieldHighlightExpired) {
+                $0.addAccount?.invalidFieldHighlight = .none
+            }
 
             #expect(switchedTo.value == [AppFixtures.accountA])
             #expect(recorder.events.value.isEmpty)
@@ -189,7 +200,9 @@ extension AppSuites {
             var state = authenticated(AppFixtures.serverA, AppFixtures.userA)
             state.addAccount = LoginFormFeature.State(knownServer: AppFixtures.serverB)
             state.$accounts.withLock { $0 = [summaryA, summaryB] }
+            let clock = TestClock()
             let store = makeStore(state) {
+                $0.continuousClock = clock
                 $0.authClient.switchAccount = { _ in throw AuthClientError.network(TestSession.cookieValue) }
                 $0.authClient.listSessions = { [credentialsA, credentialsB] in [credentialsA, credentialsB] }
                 $0.authClient.activeAccountID = { AppFixtures.accountA }
@@ -206,6 +219,15 @@ extension AppSuites {
                 $0.destination = .authenticated(authenticated)
             }
             await store.receive(\.accountsRefreshed)
+            await clock.advance(by: .seconds(0.4))
+            await store.receive(\.addAccount.presented.errorRevealed) {
+                $0.addAccount?.displayedErrorMessage = L10n.Login.errorAccountAlreadyAdded(summaryB.displayName)
+                $0.addAccount?.invalidFieldHighlight = LoginFormFeature.InvalidFieldHighlight(scope: nil)
+            }
+            await clock.advance(by: .seconds(2))
+            await store.receive(\.addAccount.presented.invalidFieldHighlightExpired) {
+                $0.addAccount?.invalidFieldHighlight = .none
+            }
         }
     }
 }

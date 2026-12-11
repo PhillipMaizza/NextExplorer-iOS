@@ -74,6 +74,7 @@ struct BrowseDropReducerTests {
             $0.transferProgress = nil
             $0.pendingTransferRetry = nil
             $0.transferSuccessMessage = L10n.Browse.transferMoved(moved.count)
+            $0.toast.raise(.transferred(L10n.Browse.transferMoved(moved.count), canUndo: true))
             $0.items = IdentifiedArray(uniqueElements: remaining)
             $0.$undoStack.withLock {
                 $0.record(FileUndoEntry(.moved(moved.map {
@@ -251,6 +252,7 @@ struct BrowseDropReducerTests {
             $0.isPerformingFileAction = false
             $0.transferProgress = nil
             $0.transferErrorMessage = rejection.userMessage
+            $0.toast.raise(.transferFailed(rejection.userMessage))
         }
     }
 

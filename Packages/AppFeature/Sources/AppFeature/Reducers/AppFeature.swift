@@ -52,6 +52,7 @@ public struct AppFeature {
         @Shared(.inMemory(DownloadAccountScope.sharedKey)) public var downloadScope = ""
         /// Every signed-in account, for the Settings switcher. Rebuilt after any account change.
         @Shared(.inMemory(AccountSummary.sharedKey)) public var accounts: [AccountSummary] = []
+        var splashPhase = SplashPhase.covering
         public var leftAt: Date?
         public var expiredAccountNames: [String] = []
         public var returnAccountID: String?
@@ -79,6 +80,14 @@ public struct AppFeature {
             return accounts.contains { $0.requireSignIn != nil }
         }
 
+        func coversScreen(in scenePhase: ScenePhase) -> Bool {
+            #if os(iOS)
+                scenePhase != .active && shouldCoverWhenInactive
+            #else
+                false
+            #endif
+        }
+
         var currentServerURL: URL? {
             guard case let .authenticated(authenticated) = destination else { return nil }
             return authenticated.serverURL
@@ -87,6 +96,8 @@ public struct AppFeature {
 
     public enum Action {
         case onAppear
+        case splashExitStarted
+        case splashFinished
         /// The stored session, and the saved files folder recorded for its account (read with it, so
         /// the account's files list before `me` answers, or with no connection at all).
         case sessionRestoreResponse(SessionCredentials?, recordedDownloadScope: String? = nil)
@@ -104,6 +115,7 @@ public struct AppFeature {
         case addAccount(PresentationAction<LoginFormFeature.Action>)
         case addAccountSheetDismissed
         case tipJarRequested
+        case scenePhaseChanged(ScenePhase)
         case tipJar(PresentationAction<TipJarFeature.Action>)
         case incomingFiles([URL])
         case uploadNotificationTapped(UploadNotificationTaps.Tap)
@@ -131,6 +143,9 @@ public struct AppFeature {
     @Dependency(\.launchFolders) var launchFolders
     @Dependency(\.shareUploads) var shareUploads
     @Dependency(\.date) var date
+    @Dependency(\.backgroundObservers) var backgroundObservers
+    @Dependency(\.appWindows) var appWindows
+    private enum ObserverID { case tipTransactions, uploadNotificationTaps }
 
     public init() {}
 
@@ -155,15 +170,34 @@ public struct AppFeature {
                 let authClient = authClient
                 let localDownloadStore = localDownloadStore
                 let accountCacheWipe = accountCacheWipe
-                return .run { send in
-                    let locked = await (try? authClient.lockSessions { $0.requireSignIn != nil }) ?? []
-                    let credentials = await authClient.restoreSession().map { restored in
-                        restored.requireSignIn == nil ? restored : restored.locked
+                let observers = backgroundObservers
+                return .merge(
+                    .run { send in
+                        let locked = await (try? authClient.lockSessions { $0.requireSignIn != nil }) ?? []
+                        let credentials = await authClient.restoreSession().map { restored in
+                            restored.requireSignIn == nil ? restored : restored.locked
+                        }
+                        let scope = credentials.flatMap { localDownloadStore.ownerScope($0.accountID) }
+                        await send(.sessionRestoreResponse(credentials, recordedDownloadScope: scope))
+                        await Self.endLockedSessions(locked, authClient: authClient, accountCacheWipe: accountCacheWipe)
+                    },
+                    .run { _ in await observers.tipTransactions() }
+                        .cancellable(id: ObserverID.tipTransactions, cancelInFlight: true),
+                    .run { send in
+                        for await tap in observers.uploadNotificationTaps() {
+                            await send(.uploadNotificationTapped(tap))
+                        }
                     }
-                    let scope = credentials.flatMap { localDownloadStore.ownerScope($0.accountID) }
-                    await send(.sessionRestoreResponse(credentials, recordedDownloadScope: scope))
-                    await Self.endLockedSessions(locked, authClient: authClient, accountCacheWipe: accountCacheWipe)
-                }
+                    .cancellable(id: ObserverID.uploadNotificationTaps, cancelInFlight: true)
+                )
+
+            case .splashExitStarted:
+                state.splashPhase = .exiting
+                return .none
+
+            case .splashFinished:
+                state.splashPhase = .gone
+                return .none
 
             case let .sessionRestoreResponse(credentials, recordedScope):
                 return restoreSession(&state, credentials: credentials, recordedScope: recordedScope)
@@ -287,11 +321,26 @@ public struct AppFeature {
                 state.$sharedFileInbox.withLock { $0.append(contentsOf: files) }
                 // Signed in: hand them over now. Otherwise the tab shell drains the inbox on mount.
                 guard case .authenticated = state.destination else { return .none }
-                return .send(.destination(.authenticated(.mainTab(.sharedFilesArrived))))
+                return .send(.destination(.authenticated(.mainTab(.sharedFilesReceived))))
 
             case .tipJarRequested:
-                state.tipJar = TipJarFeature.State()
-                return .none
+                let appWindows = appWindows
+                let bringWindowForward = Effect<Action>.run { _ in
+                    await appWindows.bringMainWindowForward()
+                }
+                guard case .authenticated = state.destination else {
+                    state.tipJar = TipJarFeature.State()
+                    return bringWindowForward
+                }
+                return .merge(
+                    .send(.destination(.authenticated(.mainTab(.settings(.tipJarButtonTapped))))),
+                    bringWindowForward
+                )
+
+            case let .scenePhaseChanged(phase):
+                guard phase == .active else { return .none }
+                let observers = backgroundObservers
+                return .run { _ in await observers.sceneBecameActive() }
 
             case .tipJar(.presented(.delegate(.tipped))):
                 state.tipJar = nil

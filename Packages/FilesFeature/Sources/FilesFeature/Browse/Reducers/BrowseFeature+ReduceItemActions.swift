@@ -62,11 +62,36 @@ extension BrowseFeature {
 
     func reducePreviewShortcuts(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .openDownloadsFromPreview:
+        case .previewDownloadsToastTapped:
             return .merge(.send(.previewDismissed), sendAfterSettle(state, .delegate(.openDownloadsTapped)))
 
         case let .shareTargetChanged(item):
             state.shareTarget = item
+            return .none
+
+        case .presentedChanged(.upload(.cameraRequested)):
+            return .run { [cameraAccess] send in
+                await send(.presentedChanged(.upload(cameraAccess.resolvedUploadPicker())))
+            }
+
+        case let .presentedChanged(presented):
+            state.presented = presented
+            return .none
+
+        case let .toastRaised(kind):
+            state.toast.raise(kind)
+            return .none
+
+        case .toastDismissed:
+            state.toast.dismiss()
+            return .none
+
+        case let .inspectorToastRaised(kind):
+            state.raiseInspectorToast(kind)
+            return .none
+
+        case .padToastDismissed:
+            state.padToast.dismiss()
             return .none
 
         case .goToSharedTabFromPreview:

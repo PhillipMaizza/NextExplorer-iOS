@@ -1,4 +1,3 @@
-import ComposableArchitecture
 import SwiftUI
 
 /// What a slide across the Offline tab knows each item by: pinned items and saved files share one
@@ -24,25 +23,28 @@ enum OfflineTabSweepID {
 }
 
 struct OfflineTabDragToSelect: ViewModifier {
-    let store: StoreOf<OfflineTabFeature>
+    let isSelecting: Bool
+    let selectedPinnedPaths: Set<String>
+    let selectedDownloadIDs: Set<LocalDownload.ID>
     let pinnedPaths: [String]
+    let displayedDownloadIDs: () -> [LocalDownload.ID]
+    let onSweep: (_ pinnedPaths: Set<String>, _ downloadIDs: Set<LocalDownload.ID>) -> Void
 
     private var selection: Set<String> {
-        Set(store.selectedPinnedPaths.map(OfflineTabSweepID.pinned))
-            .union(store.selectedDownloadIDs.map(OfflineTabSweepID.download))
+        Set(selectedPinnedPaths.map(OfflineTabSweepID.pinned))
+            .union(selectedDownloadIDs.map(OfflineTabSweepID.download))
     }
 
     func body(content: Content) -> some View {
         content.dragToSelect(
-            isEnabled: store.isSelecting,
+            isEnabled: isSelecting,
             selection: selection,
             order: { [pinnedPaths] in
-                pinnedPaths.map(OfflineTabSweepID.pinned)
-                    + store.displayedDownloads.map { OfflineTabSweepID.download($0.id) }
+                pinnedPaths.map(OfflineTabSweepID.pinned) + displayedDownloadIDs().map(OfflineTabSweepID.download)
             },
             onChange: { ids in
                 let split = OfflineTabSweepID.split(ids)
-                store.send(.selectionSwept(pinnedPaths: split.pinnedPaths, downloadIDs: split.downloadIDs))
+                onSweep(split.pinnedPaths, split.downloadIDs)
             }
         )
     }

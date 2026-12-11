@@ -9,8 +9,6 @@ import SwiftUI
 struct TrashView: View {
     @Bindable var store: StoreOf<TrashFeature>
     @State private var isSortSheetPresented = false
-    @Dependency(\.date) private var date
-    @Dependency(\.calendar) private var calendar
 
     var body: some View {
         content
@@ -117,7 +115,7 @@ struct TrashView: View {
             FileRowView(
                 name: item.name,
                 isDirectory: item.isDirectory,
-                subtitle: TrashRowText.subtitle(item, now: date.now, calendar: calendar),
+                subtitle: TrashRowText.subtitle(item, now: store.now, calendar: store.calendar),
                 kind: TrashRowText.kind(item.name, isDirectory: item.isDirectory),
                 shouldWrapText: true
             )
@@ -149,15 +147,11 @@ struct TrashView: View {
     }
 
     private var textBinding: Binding<Bool> {
-        Binding(get: { store.text.isPresented }, set: {
-            if !$0 {
-                store.send(.textDismissed)
-            }
-        })
+        .shown(store.text.isPresented, onDismiss: { store.send(.textDismissed) })
     }
 
     private var confirmationBinding: Binding<Bool> {
-        Binding(get: { store.confirmPhase != .idle }, set: { _ in })
+        .shown(store.confirmPhase != .idle)
     }
 
     private var confirmationAlert: DSAlertSheet {

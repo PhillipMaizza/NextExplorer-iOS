@@ -64,7 +64,7 @@
                     .keyboardShortcut("f")
             }
             CommandGroup(before: .sidebar) {
-                Button(L10n.Menu.refresh) { send(.refreshSelectedTab) }
+                Button(L10n.Menu.refresh) { send(.refreshMenuTapped) }
                     .keyboardShortcut("r")
                 Divider()
             }

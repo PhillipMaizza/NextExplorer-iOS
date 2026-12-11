@@ -219,3 +219,12 @@ private struct DSCardSheetHost<CardContent: View>: View {
         .opacity(isCardShown ? 1 : 0)
     }
 }
+
+#Preview("Card sheet") {
+    @Previewable @State var isPresented = true
+    Button("Show sheet") { isPresented = true }
+        .dsSheet(isPresented: $isPresented) {
+            Text(verbatim: "Sheet body")
+                .padding(.space24)
+        }
+}

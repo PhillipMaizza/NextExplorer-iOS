@@ -76,11 +76,59 @@ public extension LoginFormFeature {
     enum Presented: Equatable, Hashable, Sendable {
         case serverInfo
         case schemeMenu
+        case diagnostics
+    }
+
+    enum FocusField: Equatable, Hashable, Sendable {
+        case identifier
+        case password
+        case code
+    }
+
+    enum InvalidFieldHighlight: Equatable, Sendable {
+        case none
+        case identifier
+        case password
+        case identifierAndPassword
+
+        var isIdentifierInvalid: Bool {
+            self == .identifier || self == .identifierAndPassword
+        }
+
+        var isPasswordInvalid: Bool {
+            self == .password || self == .identifierAndPassword
+        }
+
+        init(scope: InvalidFieldScope?) {
+            switch scope {
+            case .identifierAndPassword: self = .identifierAndPassword
+            case .password: self = .password
+            case nil: self = .identifier
+            }
+        }
+    }
+
+    enum KeyboardSubmission: Equatable, Sendable {
+        case testConnection
+        case signIn
+        case singleSignOn
+
+        var action: Action {
+            switch self {
+            case .testConnection: .testConnectionButtonTapped
+            case .signIn: .continueButtonTapped
+            case .singleSignOn: .ssoButtonTapped
+            }
+        }
     }
 
     @ObservableState
     struct State: Equatable {
         public var presented: Presented?
+        public var focusedField: FocusField?
+        public var displayedErrorMessage: String?
+        var invalidFieldHighlight = InvalidFieldHighlight.none
+        var logoImageData: Data?
         public var currentPage: Page
         public var connectionPhase: ConnectionPhase
         public var scheme: URLScheme
@@ -91,6 +139,26 @@ public extension LoginFormFeature {
         public var code: String
         public var codeMode: CodeMode
         @ObservationStateIgnored var diagnostics = LoginDiagnostics()
+
+        var serverURL: URL? {
+            LoginFormFeature.normalizedURL(scheme: scheme, host: host)
+        }
+
+        var diagnosticsHeader: [String] {
+            LoginDiagnostics.environmentHeader()
+        }
+
+        var canAddCertificate: Bool {
+            certificatePrompt == nil && certificateInUse == nil && serverURL != nil
+        }
+
+        var canSubmitCredentials: Bool {
+            !identifier.trimmed.isEmpty && !password.isEmpty
+        }
+
+        var canSubmitCode: Bool {
+            !code.trimmed.isEmpty && submitPhase == .idle
+        }
 
         public var showsMissingPortHint: Bool {
             guard scheme == .http else { return false }
@@ -188,6 +256,7 @@ public extension LoginFormFeature {
             oidcPhase = .idle
             authStatus = nil
             branding = nil
+            logoImageData = nil
             clearError()
             certificatePrompt = nil
             if LoginFormFeature.origin(scheme: scheme, host: host) == nil {

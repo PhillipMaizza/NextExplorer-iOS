@@ -9,36 +9,14 @@ import SwiftUI
 private struct DownloadDeleteAlerts: ViewModifier {
     let store: StoreOf<OfflineTabFeature>
 
-    /// No op setters: each confirmation sheet is dismiss disabled and only closes through one
-    /// of `DSAlertSheet`'s own buttons, which drive the reducer directly.
-    private var deleteConfirmationBinding: Binding<Bool> {
-        Binding(get: { store.deleteConfirmationItem != nil }, set: { _ in })
-    }
-
-    private var deleteConfirmationTitle: String {
-        guard let item = store.deleteConfirmationItem else { return L10n.Downloads.deleteConfirmTitle }
-        return L10n.Downloads.deleteConfirmOne(item.fileName)
-    }
-
-    private var bulkDeleteConfirmationBinding: Binding<Bool> {
-        Binding(get: { store.bulkDeletePhase.isConfirming }, set: { _ in })
-    }
-
-    private var bulkDeleteConfirmationTitle: String {
-        if store.selectedDownloadIDs.count == 1, let id = store.selectedDownloadIDs.first,
-           let download = store.downloads[id: id]
-        {
-            return L10n.Downloads.deleteConfirmOne(download.fileName)
-        }
-        return L10n.Downloads.deleteConfirmMany(store.selectedDownloadIDs.count)
-    }
-
     func body(content: Content) -> some View {
         content
-            .dsAlert(isPresented: deleteConfirmationBinding) {
+            // Each sheet is dismiss disabled and only closes through its own buttons, which drive the
+            // reducer, so the presentation never writes back.
+            .dsAlert(isPresented: .constant(store.deleteConfirmationItem != nil)) {
                 DSAlertSheet(
                     icon: .delete,
-                    title: deleteConfirmationTitle,
+                    title: store.deleteConfirmationTitle,
                     // Distinguishes this from every other delete confirmation in the app, which
                     // deletes on the server: this one only ever touches the local copy.
                     message: L10n.Downloads.deleteSingleMessage,
@@ -48,10 +26,10 @@ private struct DownloadDeleteAlerts: ViewModifier {
                     onDismiss: { store.send(.deleteCancelled) }
                 )
             }
-            .dsAlert(isPresented: bulkDeleteConfirmationBinding) {
+            .dsAlert(isPresented: .constant(store.bulkDeletePhase.isConfirming)) {
                 DSAlertSheet(
                     icon: .delete,
-                    title: bulkDeleteConfirmationTitle,
+                    title: store.bulkDeleteConfirmationTitle,
                     message: L10n.Downloads.deleteBulkMessage,
                     confirmTitle: L10n.Common.delete,
                     role: .destructive,

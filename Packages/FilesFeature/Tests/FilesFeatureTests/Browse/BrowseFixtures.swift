@@ -159,6 +159,10 @@ enum BrowseFixtures {
         #endif
     }
 
+    static func onScreenTransferToast(_ message: String) -> BrowseToastSlot.Kind? {
+        onScreenTransferMessage(message).map { .transferred($0, canUndo: true) }
+    }
+
     /// The transfer answer of a copy into the folder on screen, as the reducer applies it: the copies
     /// join the listing (unless `alreadyListed`, a name the folder held before) and are recorded for
     /// undo, and the listing waits for them to show up.
@@ -176,6 +180,9 @@ enum BrowseFixtures {
             $0.transferProgress = nil
             $0.pendingTransferRetry = nil
             $0.transferSuccessMessage = onScreenTransferMessage(message)
+            if let toast = onScreenTransferToast(message) {
+                $0.toast.raise(toast)
+            }
             for item in listed {
                 $0.items.append(item)
             }

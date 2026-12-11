@@ -54,6 +54,9 @@ struct BrowseKeyboardActionsTests {
         await store.send(.copySelectionTapped) {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [first, third], operation: .copy) }
             $0.clipboardStagedMessage = L10n.Browse.clipboardCopiedMany(2)
+            #if os(iOS)
+                $0.toast.raise(.success(L10n.Browse.clipboardCopiedMany(2)))
+            #endif
         }
     }
 
@@ -64,6 +67,9 @@ struct BrowseKeyboardActionsTests {
         await store.send(.cutSelectionTapped) {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [first], operation: .move) }
             $0.clipboardStagedMessage = L10n.Browse.clipboardCutOne(TestFile.aText)
+            #if os(iOS)
+                $0.toast.raise(.success(L10n.Browse.clipboardCutOne(TestFile.aText)))
+            #endif
         }
     }
 

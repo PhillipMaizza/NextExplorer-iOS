@@ -5,7 +5,7 @@ import SwiftUI
 
 /// "Shared Files": the folder files shared from other apps start in, and Upload Without Asking.
 struct SettingsUploadDefaultsSection: View {
-    let store: StoreOf<UploadDefaultsFeature>
+    @Bindable var store: StoreOf<UploadDefaultsFeature>
     let filter: SettingsSearchFilter
 
     var body: some View {
@@ -25,10 +25,7 @@ struct SettingsUploadDefaultsSection: View {
                 DSToggleRow(
                     title: L10n.Settings.uploadDefaultsWithoutAsking,
                     icon: IconKit.upload,
-                    isOn: Binding(
-                        get: { store.defaults.shouldUploadWithoutAsking },
-                        set: { store.send(.shouldUploadWithoutAskingChanged($0)) }
-                    )
+                    isOn: $store.defaults.shouldUploadWithoutAsking.sending(\.shouldUploadWithoutAskingChanged)
                 )
                 .disabled(!store.hasFolder)
                 if store.hasFolder {

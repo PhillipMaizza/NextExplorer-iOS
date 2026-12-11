@@ -67,11 +67,11 @@ struct MainTabUploadsTests: MainTabTestSupport {
         await store.receive(\.sharedBrowse.refreshDirectory)
         await store.receive(\.favorites.refreshDirectory)
         await store.receive(\.offline.uploadsLanded)
-        await store.send(.openUploadedLocation(TestPath.documentsReports)) {
+        await store.send(.uploadToastOpenTapped(TestPath.documentsReports)) {
             $0.uploadToast = nil
             $0.selectedTab = .browse
         }
-        await store.receive(\.browse.navigateToDirectory) {
+        await store.receive(\.browse.directoryOpenRequested) {
             $0.browse.path[id: 0] = BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: TestPath.documentsReports,
@@ -112,6 +112,19 @@ struct MainTabUploadsTests: MainTabTestSupport {
         await store.receive(\.browse.root.favoritesResponse) {
             $0.browse.root.hasLoadedFavorites = true
         }
+    }
+
+    @Test("Dismissing the upload toast clears it and leaves the folder alone")
+    func dismissingTheUploadToastClearsIt() async {
+        let state = makeState {
+            $0.uploadToast = MainTabFeature.UploadToast(
+                message: L10n.Uploads.completeMany(2),
+                openDestination: TestPath.documentsReports
+            )
+        }
+        let store = makeStore(state)
+
+        await store.send(.uploadToastDismissed) { $0.uploadToast = nil }
     }
 
     @Test("A finished upload into a folder nobody is looking at refetches nothing")
@@ -181,9 +194,9 @@ struct MainTabUploadsTests: MainTabTestSupport {
         }
 
         await store.send(.appBecameActive)
-        await store.receive(\.browse.syncPathStack)
-        await store.receive(\.sharedBrowse.syncPathStack)
-        await store.receive(\.favorites.syncPathStack)
+        await store.receive(\.browse.pathStackRefreshRequested)
+        await store.receive(\.sharedBrowse.pathStackRefreshRequested)
+        await store.receive(\.favorites.pathStackRefreshRequested)
         await store.receive(\.uploads.appResumed)
         await store.receive(\.settings.loadPreferences)
         await store.receive(\.offline.autoSync)

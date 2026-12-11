@@ -5,19 +5,11 @@ import Localization
 import SwiftUI
 
 private struct DownloadRenameSheet: ViewModifier {
-    let store: StoreOf<OfflineTabFeature>
-
-    private var renameItemBinding: Binding<LocalDownload?> {
-        Binding(get: { store.renameItem }, set: {
-            if $0 == nil {
-                store.send(.renameCancelled)
-            }
-        })
-    }
+    @Bindable var store: StoreOf<OfflineTabFeature>
 
     func body(content: Content) -> some View {
         content
-            .dsSheet(item: renameItemBinding) { item in
+            .dsSheet(item: $store.renameItem) { item in
                 NameInputSheet(
                     icon: IconKit.rename,
                     title: L10n.Browse.renameTitle,

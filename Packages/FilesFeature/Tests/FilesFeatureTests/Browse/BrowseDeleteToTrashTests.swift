@@ -100,6 +100,7 @@ struct BrowseDeleteToTrashTests {
             $0.isPerformingFileAction = false
             $0.items = [notes]
             $0.trashNotice = .init(count: 1, sequence: 1)
+            $0.toast.raise(.movedToTrash(count: 1, canUndo: false))
         }
         #expect(asked.value == [false])
         let cached = try #require(cache.read(serverURL: BrowseTestSupport.serverURL, path: TestFolder.docs))
@@ -180,6 +181,7 @@ struct BrowseDeleteToTrashTests {
             $0.items = [photo]
             $0.keptDeletes = [kept]
             $0.trashNotice = .init(count: 1, sequence: 1)
+            $0.toast.raise(.movedToTrash(count: 1, canUndo: false))
         }
         await store.send(.keptDeletePermanentlyConfirmed) {
             $0.keptDeletes = []
@@ -241,6 +243,7 @@ struct BrowseDeleteToTrashTests {
             $0.isPerformingFileAction = false
             $0.items = []
             $0.trashNotice = .init(count: 1, sequence: 5)
+            $0.toast.raise(.movedToTrash(count: 1, canUndo: false))
         }
     }
 

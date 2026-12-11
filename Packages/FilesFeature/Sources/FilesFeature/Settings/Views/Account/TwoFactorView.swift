@@ -1,7 +1,4 @@
 import ComposableArchitecture
-import CoreGraphics
-import CoreImage
-import CoreImage.CIFilterBuiltins
 import CoreModels
 import DesignSystem
 import Localization
@@ -12,7 +9,6 @@ private enum Metrics {
     static let contentSpacing: CGFloat = .space16
     static let horizontalPadding: CGFloat = .space16
     static let qrSize: CGFloat = 200
-    static let qrScale: CGFloat = 8
     static let qrPadding: CGFloat = .space12
     static let qrCornerRadius: CGFloat = .radiusCard
     static let rowIconSize: CGFloat = .iconSmall
@@ -89,7 +85,7 @@ struct TwoFactorView: View {
     private func enrollingSection(_ setup: TwoFactorSetup) -> some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             Text(L10n.TwoFactor.enrollIntro).type(.body3(.regular), style: .secondary)
-            QRCodeView(text: setup.uri, accessibilityLabel: L10n.TwoFactor.qrAccessibilityLabel)
+            QRCodeView(png: store.qrCodePNG, accessibilityLabel: L10n.TwoFactor.qrAccessibilityLabel)
                 .frame(maxWidth: .infinity)
             LabeledField(L10n.TwoFactor.keyLabel, uppercased: false) {
                 HStack {
@@ -162,7 +158,7 @@ struct TwoFactorView: View {
             LabeledField(L10n.TwoFactor.passwordField, uppercased: false) {
                 DSSecureField(
                     L10n.TwoFactor.passwordField,
-                    text: Binding(get: { prompt.password }, set: { store.send(.passwordChanged($0)) })
+                    text: $store.promptPassword
                 )
                 .textContentType(.password)
             }
@@ -208,18 +204,16 @@ struct TwoFactorView: View {
     }
 }
 
-/// Draws `text` as a QR code. Built once, off the main thread, since Core Image is not free
-/// and the view redraws as the code is typed.
+/// Shows a rendered QR code (PNG bytes), a spinner until the reducer has produced it.
 struct QRCodeView: View {
-    let text: String
+    let png: Data?
     let accessibilityLabel: String
     var size: CGFloat = Metrics.qrSize
-    @State private var image: CGImage?
 
     var body: some View {
         Group {
-            if let image {
-                Image(decorative: image, scale: 1)
+            if let image = png.flatMap(PlatformImage.init(data:)) {
+                Image(platformImage: image)
                     .interpolation(.none)
                     .resizable()
                     .scaledToFit()
@@ -231,24 +225,6 @@ struct QRCodeView: View {
         .padding(Metrics.qrPadding)
         .background(RoundedRectangle(cornerRadius: Metrics.qrCornerRadius).fill(Color.white))
         .accessibilityLabel(accessibilityLabel)
-        .task(id: text) {
-            image = await Self.render(text)
-        }
-    }
-
-    private static func render(_ text: String) async -> CGImage? {
-        await Task.detached(priority: .userInitiated) {
-            let filter = CIFilter.qrCodeGenerator()
-            filter.message = Data(text.utf8)
-            filter.correctionLevel = "M"
-            guard let output = filter.outputImage?.transformed(by: CGAffineTransform(
-                scaleX: Metrics.qrScale,
-                y: Metrics.qrScale
-            )) else {
-                return nil
-            }
-            return CIContext().createCGImage(output, from: output.extent)
-        }.value
     }
 }
 

@@ -1,0 +1,87 @@
+import AppStorageKeys
+import ComposableArchitecture
+import CoreModels
+import DesignSystem
+import Localization
+import SwiftUI
+
+extension FavoritesView {
+    var table: some View {
+        FavoritesTable(store: store, favorites: store.displayedFavorites)
+    }
+
+    var listContent: some View {
+        let favorites = store.displayedFavorites
+        let firstID = favorites.first?.id
+        let lastID = favorites.last?.id
+        return DSGroupedList {
+            if listPhase == .loading {
+                SkeletonFileRows(entries: FavoritesSkeleton.entries)
+            } else {
+                ForEach(favorites) { favorite in
+                    FavoriteListRow(
+                        favorite: favorite,
+                        isFirst: favorite.id == firstID,
+                        isLast: favorite.id == lastID,
+                        isSelecting: store.isSelecting,
+                        isSelected: store.selectedFavoriteIDs.contains(favorite.id),
+                        isKept: store.offlineFavoriteIDs.contains(favorite.id),
+                        onToggleSelection: { store.send(.itemSelectionToggled(favorite.id)) },
+                        onOpen: { store.send(.rowTapped(favorite)) },
+                        onEdit: { store.send(.editTapped(favorite)) },
+                        onRemove: { store.send(.removeTapped(favorite)) },
+                        contextMenu: { store.contextMenu(for: favorite) }
+                    )
+                }
+                .onMove(perform: store.canReorder ? { store.send(.favoritesMoved($0, $1)) } : nil)
+            }
+        }
+        .listStyle(.insetGrouped)
+        .scrollContentBackground(.hidden)
+        .modifier(dragToSelect)
+        .backgroundGradient()
+        .scrollPullOffset($pullOffset)
+        .dismissKeyboardOnTap()
+    }
+
+    var gridContent: some View {
+        ScrollView {
+            FileGrid(.folders) {
+                if listPhase == .loading {
+                    SkeletonGridCells(entries: FavoritesSkeleton.entries)
+                } else {
+                    favoriteCells
+                }
+            }
+            .padding(FileGridMetrics.margin)
+            .animation(listPhase == .content ? DSMotion.listDiff : nil, value: store.displayedFavorites)
+        }
+        .modifier(dragToSelect)
+        .backgroundGradient()
+        .scrollPullOffset($pullOffset)
+        .dismissKeyboardOnTap()
+    }
+
+    var dragToSelect: FavoritesDragToSelect {
+        FavoritesDragToSelect(
+            isSelecting: store.isSelecting,
+            selection: store.selectedFavoriteIDs,
+            order: { store.displayedFavorites.map(\.id) },
+            onSweep: { store.send(.selectionSwept($0)) }
+        )
+    }
+
+    var favoriteCells: some View {
+        ForEach(store.displayedFavorites) { favorite in
+            FavoriteGridCell(
+                favorite: favorite,
+                isSelecting: store.isSelecting,
+                isSelected: store.selectedFavoriteIDs.contains(favorite.id),
+                isKept: store.offlineFavoriteIDs.contains(favorite.id),
+                onToggleSelection: { store.send(.itemSelectionToggled(favorite.id)) },
+                onOpen: { store.send(.rowTapped(favorite)) },
+                contextMenu: { store.contextMenu(for: favorite) }
+            )
+        }
+    }
+}

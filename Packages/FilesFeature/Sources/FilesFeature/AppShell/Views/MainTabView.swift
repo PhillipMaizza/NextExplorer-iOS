@@ -14,20 +14,11 @@ private enum Constants {
     /// spacing) so the upload bar rides above it, not over it.
     static let breadcrumbClearance: CGFloat = BrowseBreadcrumbBarMetrics.height + .space8
     static let toastTabBarClearance: CGFloat = 56
-    /// Coming back to the app refetches every open folder and checks offline pins. A Mac user
-    /// switches apps all day, so there it waits this long since the last time.
-    static let macActiveSyncInterval: TimeInterval = 30
 }
 
 public struct MainTabView: View {
     @Bindable var store: StoreOf<MainTabFeature>
     @Environment(\.scenePhase) private var scenePhase
-    /// `.onChange(of: scenePhase)` doesn't fire for the *initial* value, but iOS commonly
-    /// still transitions `.inactive` → `.active` once shortly after a cold launch, once this
-    /// view has already mounted: that transition would otherwise fire `.appBecameActive` and
-    /// stomp on whatever `onAppear` just loaded. This tracks past the first activation so only
-    /// a genuine later background→active resume triggers a sync.
-    @State private var lastActiveSync: Date?
     /// Tabs whose content has actually been selected at least once. A non Browse `Tab` builds
     /// its `NavigationStack` off screen while the launch splash still covers the window, and
     /// UIKit lays that nav bar out at the wrong size and never revisits it (large title stuck
@@ -36,7 +27,6 @@ public struct MainTabView: View {
     /// actually on screen.
     @State private var visitedTabs: Set<MainTabFeature.Tab> = [.browse]
     @State private var offlinePhase = OfflineDownloadProgress.Phase.idle
-    @State private var closedTransfers: Set<TransferQueue> = []
     /// Mirrors `store.uploads.isActive` so list screens can reserve bottom inset for the bar.
     @Shared(.inMemory(UploadBarChrome.visibilityKey)) private var isUploadBarVisible = false
     /// The bar's real rendered height, measured below and read by list screens instead of a
@@ -97,7 +87,6 @@ public struct MainTabView: View {
             .overlayPreferenceValue(MacTransferButtonAnchorKey.self) { anchors in
                 MacTransferPanelLayer(
                     store: store,
-                    closedNotifications: closedTransfers,
                     buttonAnchors: anchors
                 )
             }
@@ -140,11 +129,7 @@ public struct MainTabView: View {
             store.send(.deviceShareFinished)
         }
         #endif
-        .modifier(MainTabToasts(
-            store: store,
-            extraBottomInset: Constants.toastTabBarClearance,
-            closedTransfers: $closedTransfers
-        ))
+        .modifier(MainTabToasts(store: store, extraBottomInset: Constants.toastTabBarClearance))
         .featureToast(error: store.launchFolderNotice, extraBottomInset: Constants.toastTabBarClearance)
         .featureToast(
             error: store.settings.hasAccountChangeFailed ? L10n.Settings.accountChangeFailed : nil,
@@ -156,27 +141,16 @@ public struct MainTabView: View {
             visitedTabs.insert(tab)
         }
         .onChange(of: scenePhase) { _, newPhase in
-            guard newPhase == .active else { return }
-            guard lastActiveSync != nil else {
-                lastActiveSync = Date()
-                return
+            if newPhase == .active {
+                store.send(.sceneBecameActive)
             }
-            #if os(macOS)
-                if let lastActiveSync, Date().timeIntervalSince(lastActiveSync) < Constants.macActiveSyncInterval {
-                    return
-                }
-            #endif
-            lastActiveSync = Date()
-            store.send(.appBecameActive)
         }
         .task {
             // Switching accounts remounts this view via its `.id`, so this `.task` can fire
             // while the switch action is still reducing. Yield first so the send lands on the
             // next tick, never reentrantly during that action (TCA forbids reentrant sends).
             await Task.yield()
-            // Files shared in before this shell mounted (cold launch, or while signed out).
-            store.send(.sharedFilesArrived)
-            await store.send(.observeConnectivity).finish()
+            await store.send(.task).finish()
         }
     }
 
@@ -276,7 +250,7 @@ public struct MainTabView: View {
         #if os(iOS)
             guard horizontalSizeClass == .regular else { return 0 }
         #endif
-        return store.splitBreadcrumbPath == nil ? 0 : Constants.breadcrumbClearance
+        return store.splitBreadcrumb == nil ? 0 : Constants.breadcrumbClearance
     }
 }
 

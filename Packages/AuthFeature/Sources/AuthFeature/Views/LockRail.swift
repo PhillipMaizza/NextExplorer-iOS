@@ -1,5 +1,4 @@
 #if os(iOS)
-    import ComposableArchitecture
     import CoreModels
     import DesignSystem
     import Localization
@@ -11,7 +10,11 @@
     }
 
     struct LockRail: View {
-        let store: StoreOf<LockFeature>
+        let accounts: [AccountSummary]
+        let currentAccountID: String
+        let isBusy: Bool
+        let onAccountTapped: (String) -> Void
+        let onAddAccountTapped: (URL?) -> Void
 
         var body: some View {
             TouchRail {
@@ -30,21 +33,18 @@
                     .accessibilityLabel(L10n.Lock.status)
                     .padding(.top, .space16)
                 Spacer(minLength: .space24)
-                accounts
+                accountTiles
             }
         }
 
-        private var accounts: some View {
-            let accounts = store.listedAccounts
-            return VStack(spacing: .space8) {
+        private var accountTiles: some View {
+            VStack(spacing: .space8) {
                 ForEach(accounts) { account in
-                    LockRailAccount(account: account, isCurrent: account.id == store.account.id) {
-                        store.send(.accountTapped(account.id))
+                    LockRailAccount(account: account, isCurrent: account.id == currentAccountID) {
+                        onAccountTapped(account.id)
                     }
                 }
-                AddAccountChooser(servers: accounts.servers, arrowEdge: .leading) {
-                    store.send(.addAccountTapped(on: $0))
-                } label: {
+                AddAccountChooser(servers: accounts.servers, arrowEdge: .leading, add: onAddAccountTapped) {
                     IconKit.plus
                         .iconFrame(.iconSmall)
                         .foregroundStyle(Color.secondaryDS)
@@ -55,7 +55,7 @@
                 .buttonStyle(DSPressableButtonStyle())
                 .accessibilityLabel(L10n.Settings.addAccount)
             }
-            .disabled(store.isBusy)
+            .disabled(isBusy)
             .accessibilityElement(children: .contain)
             .accessibilityLabel(L10n.Settings.sectionAccounts)
         }
@@ -85,8 +85,14 @@
     }
 
     #Preview("Rail, several accounts") {
-        LockRail(store: Store(initialState: .previewSeveralAccounts()) { LockFeature() })
-            .frame(height: 900)
-            .background(Color.regularChrome)
+        LockRail(
+            accounts: LockFeature.State.previewSeveralAccounts().listedAccounts,
+            currentAccountID: LockFeature.State.preview(authMode: .local).account.id,
+            isBusy: false,
+            onAccountTapped: { _ in },
+            onAddAccountTapped: { _ in }
+        )
+        .frame(height: 900)
+        .background(Color.regularChrome)
     }
 #endif

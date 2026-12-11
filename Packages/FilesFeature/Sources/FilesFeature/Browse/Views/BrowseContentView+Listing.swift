@@ -19,14 +19,30 @@ extension BrowseContentView {
                     MacBrowseContentTable(
                         store: store,
                         shouldKeepClipboard: shouldKeepClipboardAfterCopy,
-                        isFilesPickerPresented: $presented.isPresenting(.upload(.files)),
+                        isFilesPickerPresented: presentation.isPresenting(.upload(.files)),
                         onOpen: handleTap,
-                        isPeeking: $presented.isPresenting(.peek)
+                        isPeeking: presentation.isPresenting(.peek)
                     ) { fileActionsMenu(for: $0) }
                 #else
                     VStack(spacing: 0) {
                         if store.isSearching {
-                            BrowseSearchPadTable(store: store)
+                            BrowseSearchPadTable(
+                                lanes: store.shownSearchLanes,
+                                results: store.searchResultSections,
+                                isFailureBannerShown: store.searchFailureMessage != nil,
+                                isInspectorOpen: store.isInspectorOpen,
+                                inspectedID: store.inspectedSearchResult?.id,
+                                favoritePaths: store.favoritePaths,
+                                serverURL: store.preferences.shouldShowThumbnails ? store.serverURL : nil,
+                                shareNames: store.receivedShareNames,
+                                onOpen: { store.send(.searchResultTapped($0)) },
+                                onInspect: { store.send(.searchResultInspected($0)) },
+                                onShowInFolder: { store.send(.searchResultEnclosingFolderTapped($0)) }
+                            ) {
+                                if BrowseSearchFooter.isShown(store, isRegular: true) {
+                                    BrowseSearchFooter(store: store, isRegular: true)
+                                }
+                            }
                         } else {
                             BrowsePadTable(store: store, source: previewSource, onOpen: handleTap) {
                                 fileActionsMenu(for: $0)
@@ -71,7 +87,7 @@ extension BrowseContentView {
         .focusedSceneValue(
             \.uploadToVisibleFolder,
             !store.isSelecting && store.canUploadHere
-                ? UploadToVisibleFolderAction { presented = .upload(.files) }
+                ? UploadToVisibleFolderAction { store.send(.presentedChanged(.upload(.files))) }
                 : nil
         )
         #endif
@@ -121,7 +137,7 @@ extension BrowseContentView {
                             viewModeRaw = (viewMode == .grid ? BrowseViewMode.list : .grid).rawValue
                         }
                     },
-                    onSort: { presented = .sort }
+                    onSort: { store.send(.presentedChanged(.sort)) }
                 )
             }
         #endif
@@ -130,15 +146,15 @@ extension BrowseContentView {
                 photosSelection: $photosSelection,
                 onDocumentsPicked: { urls in
                     guard !urls.isEmpty else { return }
-                    store.send(.beginUpload(.documents(urls)))
+                    store.send(.uploadSourcePicked(.documents(urls)))
                 },
                 onPhotosPicked: { items in
                     guard !items.isEmpty else { return }
-                    store.send(.beginUpload(.photos(items)))
+                    store.send(.uploadSourcePicked(.photos(items)))
                     photosSelection = []
                 },
                 onCameraCaptured: { url in
-                    store.send(.beginUpload(.camera(url)))
+                    store.send(.uploadSourcePicked(.camera(url)))
                 }
             ))
         #if os(macOS)
@@ -158,7 +174,7 @@ extension BrowseContentView {
             .selectModeChrome(isSelecting: store.isSelecting)
             .prefersToolbarItemsInVerticalBar()
             .toolbar { BrowseSelectionToolbar(store: store) { store.send(.shareTargetChanged($0)) } }
-            .modifier(BrowseListSheets(store: store, isSortSheetPresented: $presented.isPresenting(.sort)))
+            .modifier(BrowseListSheets(store: store, isSortSheetPresented: presentation.isPresenting(.sort)))
         #if os(macOS)
             .modifier(ArchivePeekPresenter(store: store))
         #endif

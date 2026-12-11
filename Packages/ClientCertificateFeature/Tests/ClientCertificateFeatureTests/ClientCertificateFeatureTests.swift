@@ -279,6 +279,26 @@ struct ClientCertificateFeatureTests {
         #expect(ClientCertificateFeature.readFile(at: directory.appending(path: "missing.p12")) == nil)
     }
 
+    @Test("The confirm button follows the installed certificate and any picked file")
+    func confirmButton() {
+        let empty = ClientCertificateFeature.State(origin: origin, status: .empty)
+        let installed = ClientCertificateFeature.State(origin: origin, status: .installed(summary))
+        var picked = empty
+        picked.pendingFile = file
+        var importing = picked
+        importing.importPhase = .importing
+        #expect(ClientCertificateFeature.State(origin: origin).confirmButton == .chooseFile)
+        #expect(!ClientCertificateFeature.State(origin: origin).isConfirmButtonEnabled)
+        #expect(empty.confirmButton == .chooseFile)
+        #expect(empty.isConfirmButtonEnabled)
+        #expect(installed.confirmButton == .replace)
+        #expect(installed.isConfirmButtonEnabled)
+        #expect(picked.confirmButton == .install)
+        #expect(picked.isConfirmButtonEnabled)
+        #expect(importing.confirmButton == .install)
+        #expect(!importing.isConfirmButtonEnabled)
+    }
+
     @Test("The server name hides the default port")
     func serverName() {
         #expect(ClientCertificateFeature.State(origin: .init(host: TestHost.shortHost, port: 443))

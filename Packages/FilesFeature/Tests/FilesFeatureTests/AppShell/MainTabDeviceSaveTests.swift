@@ -38,6 +38,7 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
             $0.date = .constant(MockDate.date)
             $0.uuid = .incrementing
             $0.offlineFileStore = offline
+            $0.continuousClock = ImmediateClock()
             $0.filesClient.browse = { _, path in
                 BrowseResult(items: [], access: BrowseTestSupport.fullAccess, path: path)
             }
@@ -117,7 +118,7 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
         await store.receive(\.sharedBrowse.offlineAvailabilityChanged)
         await store.receive(\.favorites.offlineAvailabilityChanged)
         await store.receive(\.downloads.offlineAvailabilityChanged)
-        await store.receive(\.browse.root.computeOfflineAvailability)
+        await store.receive(\.browse.root.offlineAvailabilityRequested)
     }
 
     #if os(iOS)

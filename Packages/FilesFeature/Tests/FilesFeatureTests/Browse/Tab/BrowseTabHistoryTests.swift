@@ -71,7 +71,7 @@ struct BrowseTabHistoryTests {
     func aBreadcrumbToAnOpenFolderKeepsForward() async {
         let store = makeStore(pushing: ["A", TestPath.nestedLetters, "A/B/C"])
 
-        await store.send(.navigateToDirectory(path: "A", title: "A")) {
+        await store.send(.directoryOpenRequested(path: "A", title: "A")) {
             $0.path.removeLast(2)
             $0.forwardStack = [screen("A/B/C"), screen(TestPath.nestedLetters)]
         }
@@ -79,8 +79,8 @@ struct BrowseTabHistoryTests {
             $0.forwardStack = [screen("A/B/C")]
             $0.path.append(screen(TestPath.nestedLetters))
         }
-        await store.send(.navigateToDirectory(path: TestPath.nestedLetters, title: "B"))
-        await store.send(.navigateToDirectory(path: "", title: "")) {
+        await store.send(.directoryOpenRequested(path: TestPath.nestedLetters, title: "B"))
+        await store.send(.directoryOpenRequested(path: "", title: "")) {
             $0.path.removeAll()
             $0.forwardStack = [screen("A/B/C"), screen(TestPath.nestedLetters), screen("A")]
         }
@@ -90,7 +90,7 @@ struct BrowseTabHistoryTests {
     func navigatingSomewhereNewClearsForward() async {
         let store = makeStore(forward: ["A"])
 
-        await store.send(.navigateToDirectory(path: "B", title: "B")) {
+        await store.send(.directoryOpenRequested(path: "B", title: "B")) {
             $0.forwardStack = []
             $0.path = StackState([screen("B")])
         }

@@ -121,19 +121,13 @@ struct AccountConfirmations: ViewModifier {
             .sheet(item: changePasswordSheet) { passwordStore in
                 RegularChangePasswordSheet(store: passwordStore) { store.send(.changePassword(.dismiss)) }
             }
-            .dsAlert(isPresented: Binding(get: { shouldShowPrompts && store.isConfirmingSignOut }, set: { _ in })) {
+            .dsAlert(isPresented: .shown(shouldShowPrompts && store.isConfirmingSignOut)) {
                 signOutSheet
             }
-            .dsAlert(isPresented: Binding(
-                get: { shouldShowPrompts && store.accountPendingRemoval != nil },
-                set: { _ in }
-            )) {
+            .dsAlert(isPresented: .shown(shouldShowPrompts && store.accountPendingRemoval != nil)) {
                 removeAccountSheet
             }
-            .dsAlert(isPresented: Binding(
-                get: { shouldShowPrompts && store.accountPendingSwitch != nil },
-                set: { _ in }
-            )) {
+            .dsAlert(isPresented: .shown(shouldShowPrompts && store.accountPendingSwitch != nil)) {
                 discardSwitchSheet
             }
         #if os(macOS)

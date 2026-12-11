@@ -48,6 +48,7 @@ struct BrowseLaunchFolderTests {
         await store.send(.launchFolderToggled(folder)) {
             $0.$launchFolder.withLock { $0 = folder.id }
             $0.launchFolderNotice = L10n.Browse.launchFolderSet(SampleName.photos)
+            $0.toast.raise(.success(L10n.Browse.launchFolderSet(SampleName.photos)))
         }
         #expect(launchFolders.load(Constants.account) == folder.id)
 
@@ -64,6 +65,7 @@ struct BrowseLaunchFolderTests {
         await store.send(.launchFolderToggled(folder)) {
             $0.$launchFolder.withLock { $0 = folder.id }
             $0.launchFolderNotice = L10n.Browse.launchFolderSet(SampleName.photos)
+            $0.toast.raise(.success(L10n.Browse.launchFolderSet(SampleName.photos)))
         }
         let renamed = FileItem(
             name: Constants.renamedPhotos,
@@ -108,6 +110,7 @@ struct BrowseLaunchFolderTests {
         await store.send(.launchFolderToggled(folder)) {
             $0.$launchFolder.withLock { $0 = folder.id }
             $0.launchFolderNotice = L10n.Browse.launchFolderSet(SampleName.photos)
+            $0.toast.raise(.success(L10n.Browse.launchFolderSet(SampleName.photos)))
         }
         let outcome = BrowseFeature.TransferOutcome(
             result: TransferResult(
@@ -120,6 +123,7 @@ struct BrowseLaunchFolderTests {
 
         await store.send(.transferResponse(.success(outcome))) {
             $0.transferSuccessMessage = BrowseFeature.transferSuccessMessage(for: outcome)
+            $0.toast.raise(.transferred(BrowseFeature.transferSuccessMessage(for: outcome), canUndo: false))
             $0.$launchFolder.withLock { $0 = "Archive/Media/Photos" }
         }
         await store.receive(.delegate(.directoryContentsChanged))

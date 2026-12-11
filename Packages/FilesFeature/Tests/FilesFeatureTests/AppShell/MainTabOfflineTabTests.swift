@@ -99,7 +99,7 @@ struct MainTabOfflineTabTests: MainTabTestSupport {
             await store.send(.downloadQueue(.delegate(.queueFinished(.init(savedCount: 1, failedCount: 0))))) {
                 $0.downloadToast = L10n.DownloadQueue.savedOne
             }
-            await store.send(.dismissDownloadToast) {
+            await store.send(.downloadToastDismissed) {
                 $0.downloadToast = nil
             }
         }
@@ -124,7 +124,7 @@ struct MainTabOfflineTabTests: MainTabTestSupport {
         await store.receive(\.sharedBrowse.offlineAvailabilityChanged)
         await store.receive(\.favorites.offlineAvailabilityChanged)
         await store.receive(\.downloads.offlineAvailabilityChanged)
-        await store.receive(\.browse.root.computeOfflineAvailability)
+        await store.receive(\.browse.root.offlineAvailabilityRequested)
         await store.receive(\.downloads.downloadsResponse.success) {
             $0.downloads.phase = .loaded
         }

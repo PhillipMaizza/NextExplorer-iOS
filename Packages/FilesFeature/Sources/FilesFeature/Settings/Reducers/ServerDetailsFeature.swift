@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import FilesClient
 import FolderPickerFeature
 import Foundation
@@ -17,6 +18,12 @@ public struct ServerDetailsFeature {
     /// The server rejects a logo over 2 MB; the client enforces the same before uploading.
     static let maxLogoBytes = 2 * ByteSize.mebibyte
 
+    public enum Picker: Equatable, Sendable {
+        case camera
+        case cameraDenied
+        case gallery
+    }
+
     @ObservableState
     public struct State: Equatable {
         public let serverURL: URL
@@ -27,6 +34,7 @@ public struct ServerDetailsFeature {
         public var pendingLogoData: Data?
         public var isSaving = false
         public var errorMessage: String?
+        public var picker: Picker?
         @Shared(.inMemory(Branding.sharedKey)) public var sharedBranding = Branding()
 
         public init(serverURL: URL, branding: Branding) {
@@ -59,9 +67,17 @@ public struct ServerDetailsFeature {
     }
 
     public enum Action: Equatable, Sendable {
+        case cameraTapped
+        case cameraAccessResolved(isGranted: Bool)
+        case galleryTapped
+        case pickerClosed
+        case pickerDismissed(Picker)
         case onAppear
         case brandingResponse(Result<Branding, FilesClientError>)
         case nameChanged(String)
+        case logoFileChosen(URL)
+        case logoBytesChosen(Data)
+        case logoImageChosen(PickedLogoImage)
         case logoPicked(Data)
         case logoPickFailed
         case updateTapped
@@ -74,6 +90,11 @@ public struct ServerDetailsFeature {
     }
 
     @Dependency(\.filesClient) var filesClient
+    @Dependency(\.cameraAccess) var cameraAccess
+
+    private static func logoResult(_ image: PlatformImage?) -> Action {
+        image.flatMap(prepareLogo).map(Action.logoPicked) ?? .logoPickFailed
+    }
 
     private enum CancelID { case load, save }
 
@@ -82,6 +103,29 @@ public struct ServerDetailsFeature {
     public var body: some ReducerOf<Self> {
         Reduce { state, action in
             switch action {
+            case .cameraTapped:
+                return .run { [cameraAccess] send in
+                    await send(.cameraAccessResolved(isGranted: cameraAccess.resolve()))
+                }
+
+            case let .cameraAccessResolved(isGranted):
+                state.picker = isGranted ? .camera : .cameraDenied
+                return .none
+
+            case .galleryTapped:
+                state.picker = .gallery
+                return .none
+
+            case .pickerClosed:
+                state.picker = nil
+                return .none
+
+            case let .pickerDismissed(picker):
+                if state.picker == picker {
+                    state.picker = nil
+                }
+                return .none
+
             case .onAppear:
                 let serverURL = state.serverURL
                 let filesClient = filesClient
@@ -108,6 +152,25 @@ public struct ServerDetailsFeature {
                 state.nameDraft = String(value.prefix(ServerDetailsFeature.maxNameLength))
                 state.errorMessage = nil
                 return .none
+
+            case let .logoFileChosen(url):
+                return .run(priority: .userInitiated) { send in
+                    let scoped = url.startAccessingSecurityScopedResource()
+                    defer {
+                        if scoped {
+                            url.stopAccessingSecurityScopedResource()
+                        }
+                    }
+                    await send(Self.logoResult((try? Data(contentsOf: url)).flatMap(PlatformImage.init(data:))))
+                }
+
+            case let .logoBytesChosen(bytes):
+                return .run(priority: .userInitiated) { send in
+                    await send(Self.logoResult(PlatformImage(data: bytes)))
+                }
+
+            case let .logoImageChosen(picked):
+                return .run(priority: .userInitiated) { send in await send(Self.logoResult(picked.image)) }
 
             case let .logoPicked(data):
                 state.pendingLogoData = data

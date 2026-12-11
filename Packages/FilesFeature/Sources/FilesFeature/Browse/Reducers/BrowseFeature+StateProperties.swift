@@ -29,7 +29,9 @@ public extension BrowseFeature {
         public var serverFeatures: ServerCapabilities = []
         #if os(iOS)
             var versionsItem: FileItem?
+            var infoSheetVersions = VersionsFeature.State()
         #endif
+        var inspectorVersions = VersionsFeature.State()
         @Shared(.inMemory(AccountRole.isAdminSharedKey)) public var isAdmin = false
         var archiveExtensions: [String] = []
         var officeExtensions: [String] = []
@@ -42,6 +44,9 @@ public extension BrowseFeature {
         public var access: FileAccess?
         public var shareName: String?
         public var shareTarget: FileItem?
+        var presented: BrowsePresentation?
+        var toast = BrowseToastSlot()
+        var padToast = BrowseToastSlot()
         public var phase: DataPhase = .idle
         var listingFailure: ListingFailure?
         public var dataSource: DataSource = .live
@@ -109,6 +114,9 @@ public extension BrowseFeature {
         public var infoMetadata: FileMetadata?
         public var infoUsage: StorageUsage?
         public var infoPhase: DataPhase = .idle
+        var infoPermissions: FilePermissions?
+        var sharedLinks: [Share]?
+        @Shared(.inMemory(SharedFeature.revisionKey)) var shareLinksRevision = 0
         public var infoSource = InfoSource.browse
 
         public var previewItem: FileItem?

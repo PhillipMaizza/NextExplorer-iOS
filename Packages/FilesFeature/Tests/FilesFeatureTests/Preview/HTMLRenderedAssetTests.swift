@@ -40,7 +40,7 @@ struct HTMLRenderedAssetTests {
         ScanCase(html: "<p>No references at all</p>", expected: []),
     ])
     func scansRelativeReferences(_ testCase: ScanCase) {
-        #expect(HTMLRenderedView.relativeAssetPaths(in: testCase.html) == testCase.expected)
+        #expect(HTMLPageStaging.relativeAssetPaths(in: testCase.html) == testCase.expected)
     }
 
     @Test("References resolve against the file's own folder and never climb above the root", arguments: [
@@ -73,7 +73,7 @@ struct HTMLRenderedAssetTests {
         defer { try? FileManager.default.removeItem(at: root) }
         let pageFolder = root.appendingPathComponent(Constants.pageFolder, isDirectory: true)
 
-        let page = await HTMLRenderedView.writePage(Constants.page, into: pageFolder) { _ in asset }
+        let page = await HTMLPageStaging.writePage(Constants.page, into: pageFolder) { _ in asset }
 
         let pageURL = try #require(page)
         #expect(pageURL.lastPathComponent == TestFile.indexHTML)
@@ -92,7 +92,7 @@ struct HTMLRenderedAssetTests {
         defer { try? FileManager.default.removeItem(at: root) }
         let pageFolder = root.appendingPathComponent(Constants.pageFolder, isDirectory: true)
 
-        let page = await HTMLRenderedView.writePage(Constants.page, into: pageFolder) { _ in
+        let page = await HTMLPageStaging.writePage(Constants.page, into: pageFolder) { _ in
             withUnsafeCurrentTask { $0?.cancel() }
             return asset
         }

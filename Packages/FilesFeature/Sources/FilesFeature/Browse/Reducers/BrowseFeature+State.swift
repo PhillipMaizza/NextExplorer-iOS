@@ -10,6 +10,28 @@ import ShareUploads
 import SwiftUI
 
 public extension BrowseFeature.State {
+    internal var infoSharedLinks: [Share]? {
+        guard let infoItem, ReceivedShareSpace.shareRoot(of: infoItem.id) == nil else { return nil }
+        return FileInfoLoad.links(sharedLinks, at: infoItem.id)
+    }
+
+    internal var shareSheetNow: Date {
+        @Dependency(\.date) var date
+        return date.now
+    }
+
+    internal var infoSheetPhase: BrowseInfoSheetPhase? {
+        guard let item = infoItem else { return nil }
+        return infoMetadata != nil || infoErrorMessage != nil ? .result(item) : .loading(item)
+    }
+
+    #if os(macOS)
+        internal func keptCopy(of item: FileItem) -> @Sendable () -> URL? {
+            @Dependency(\.offlineFileStore) var offlineFileStore
+            return offlineFileStore.pinned(to: cacheScope).keptCopy(of: item)
+        }
+    #endif
+
     internal var selectedOfflineAction: OfflineBulkAction? {
         OfflineBulkAction.resolve(
             selectedIDs: selectedItems.map(\.id),

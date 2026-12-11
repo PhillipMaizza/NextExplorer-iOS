@@ -1,4 +1,5 @@
 #if os(iOS)
+    import ComposableArchitecture
     import CoreModels
     import Dependencies
     import DesignSystem
@@ -10,8 +11,7 @@
         let item: FileItem
         let serverURL: URL
         let account: String
-        let model: VersionsModel
-        let onFilesChanged: () -> Void
+        let store: StoreOf<VersionsFeature>
 
         @State private var phase: DataPhase = .loading
 
@@ -19,13 +19,13 @@
             content
                 .navigationTitle(L10n.FileInfo.sectionVersions)
                 .navigationBarTitleDisplayMode(.inline)
-                .modifier(VersionsDialogs(model: model))
+                .modifier(VersionsDialogs(store: store))
                 .task(id: item.id) { await load() }
         }
 
         @ViewBuilder
         private var content: some View {
-            if let history = model.history(for: item), history.rights.canSee {
+            if let history = store.state.history(for: item), history.rights.canSee {
                 list(history)
             } else if let failure = phase.errorMessage {
                 EmptyStateView(icon: IconKit.warning, message: failure) {
@@ -52,9 +52,9 @@
                 } header: {
                     DSFieldLabel(item.name)
                 } footer: {
-                    if let message = model.errorMessage {
+                    if let message = store.errorMessage {
                         DSNote(message, kind: .error)
-                    } else if let message = model.statusMessage {
+                    } else if let message = store.statusMessage {
                         Text(message).type(.body3(.regular), style: .secondary)
                     } else if history.versions.isEmpty {
                         Text(L10n.FileInfo.versionsNone).type(.body3(.regular), style: .secondary)
@@ -83,7 +83,7 @@
                 )
                 if rights.hasVersionActions {
                     Menu {
-                        VersionActions(model: model, rights: rights, version: version)
+                        VersionActions(store: store, rights: rights, version: version)
                     } label: {
                         IconKit.moreOptions
                             .foregroundStyle(Color.secondaryDS)
@@ -94,11 +94,11 @@
                 }
             }
             .contextMenu {
-                VersionActions(model: model, rights: rights, version: version)
+                VersionActions(store: store, rights: rights, version: version)
             }
             .swipeActions(edge: .trailing) {
                 if rights.canRestore, version.isAvailable != false {
-                    Button(L10n.FileInfo.restoreConfirm) { model.versionToRestore = version }
+                    Button(L10n.FileInfo.restoreConfirm) { store.send(.restoreTapped(version)) }
                         .tint(Color.accent)
                 }
             }
@@ -106,10 +106,9 @@
 
         private func load() async {
             phase = .loading
-            model.onFilesChanged = onFilesChanged
-            await model.load(item: item, serverURL: serverURL, account: account)
+            await store.send(.loadRequested(item: item, serverURL: serverURL, account: account)).finish()
             guard !Task.isCancelled else { return }
-            phase = model.history(for: item) == nil ? .failed(L10n.FileInfo.versionsLoadFailed) : .loaded
+            phase = store.state.history(for: item) == nil ? .failed(L10n.FileInfo.versionsLoadFailed) : .loaded
         }
 
         static func days(_ versions: [FileVersion]) -> [(day: Date, versions: [FileVersion])] {
@@ -122,21 +121,20 @@
 
     @MainActor
     private func versionsPreview(_ history: FileVersionHistory?) -> some View {
-        let model = withDependencies {
+        let store = withDependencies {
             $0.filesClient.fetchVersions = { _, _ in
                 guard let history else { throw FilesClientError.offline }
                 return history
             }
         } operation: {
-            VersionsModel()
+            Store(initialState: VersionsFeature.State()) { VersionsFeature() }
         }
         return NavigationStack {
             VersionsPage(
                 item: browsePreviewItems[2],
                 serverURL: URL(fileURLWithPath: "/"),
                 account: "",
-                model: model,
-                onFilesChanged: {}
+                store: store
             )
         }
     }

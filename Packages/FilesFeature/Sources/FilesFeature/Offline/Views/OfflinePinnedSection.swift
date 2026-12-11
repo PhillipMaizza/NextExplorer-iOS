@@ -8,7 +8,6 @@ import SwiftUI
 /// The Offline tab's block of pinned items: one row per pinned file or folder with its size and a
 /// swipe to remove. Live progress is the pill above the tab bar.
 struct OfflinePinnedSection: View {
-    let store: StoreOf<OfflineManageFeature>
     /// What to list, already filtered and ordered by the tab.
     let usages: [OfflinePinnedRootUsage]
     /// The offline run's phase, which every pinned row's state follows.
@@ -21,6 +20,7 @@ struct OfflinePinnedSection: View {
     /// The tab's preview zoom, so a kept file grows from its row when opened.
     var zoom: PreviewZoomContext?
     var onOpen: (OfflinePinnedRoot) -> Void = { _ in }
+    var onRemove: (String) -> Void = { _ in }
 
     var body: some View {
         Section {
@@ -42,7 +42,7 @@ struct OfflinePinnedSection: View {
                     isSelected: selectedPaths.contains(usage.root.path),
                     matchedSource: usage.root.isDirectory ? nil : zoom?.source(for: usage.root.path)
                 ) {
-                    store.send(.removeTapped(path: usage.root.path), animation: DSMotion.listDiff)
+                    onRemove(usage.root.path)
                 }
             }
         }
@@ -54,7 +54,6 @@ private let previewUsages = OfflinePreviewData.pinned
 #Preview("Pinned") {
     List {
         OfflinePinnedSection(
-            store: Store(initialState: OfflineManageFeature.State()) { OfflineManageFeature() },
             usages: previewUsages
         )
     }

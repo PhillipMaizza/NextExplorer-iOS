@@ -75,6 +75,7 @@ struct BrowseFileOperationsTests {
         await store.receive(\.renameResponse.failure) {
             $0.isPerformingFileAction = false
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 409).userMessage
+            $0.toast.raise(.warning(FilesClientError.server(statusCode: 409).userMessage))
             #if os(macOS)
                 $0.renameSheetItem = nil
             #endif
@@ -163,6 +164,7 @@ struct BrowseFileOperationsTests {
         await store.receive(\.newFolderResponse.failure) {
             $0.isPerformingFileAction = false
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
+            $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).userMessage))
         }
     }
 
@@ -341,6 +343,7 @@ struct BrowseFileOperationsTests {
         await store.receive(\.newFileResponse.failure) {
             $0.isPerformingFileAction = false
             $0.fileActionErrorMessage = FilesClientError.forbidden(message: nil).userMessage
+            $0.toast.raise(.warning(FilesClientError.forbidden(message: nil).userMessage))
         }
     }
 }

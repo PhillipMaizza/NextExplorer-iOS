@@ -48,6 +48,9 @@ struct BrowseClipboardTests {
         await store.send(.copyTapped(landed)) {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [landed], operation: .copy) }
             $0.clipboardStagedMessage = L10n.Browse.clipboardCopiedOne(TestFile.aText)
+            #if os(iOS)
+                $0.toast.raise(.success(L10n.Browse.clipboardCopiedOne(TestFile.aText)))
+            #endif
         }
     }
 
@@ -64,6 +67,9 @@ struct BrowseClipboardTests {
         await store.send(.bulkCopyTapped) {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [first, second], operation: .copy) }
             $0.clipboardStagedMessage = L10n.Browse.clipboardCopiedMany(2)
+            #if os(iOS)
+                $0.toast.raise(.success(L10n.Browse.clipboardCopiedMany(2)))
+            #endif
             $0.isSelecting = false
             $0.selectedItemIDs = []
         }
@@ -81,6 +87,9 @@ struct BrowseClipboardTests {
         await store.send(.bulkCopyTapped) {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [only], operation: .copy) }
             $0.clipboardStagedMessage = L10n.Browse.clipboardCopiedOne(only.name)
+            #if os(iOS)
+                $0.toast.raise(.success(L10n.Browse.clipboardCopiedOne(only.name)))
+            #endif
             $0.isSelecting = false
             $0.selectedItemIDs = []
         }
@@ -256,6 +265,7 @@ struct BrowseClipboardTests {
             $0.isPerformingFileAction = false
             $0.transferProgress = nil
             $0.transferErrorMessage = "Nope."
+            $0.toast.raise(.transferFailed("Nope."))
         }
     }
 

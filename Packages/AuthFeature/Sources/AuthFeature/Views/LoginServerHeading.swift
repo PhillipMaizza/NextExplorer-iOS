@@ -22,13 +22,13 @@ private enum Constants {
 struct LoginServerHeading: View {
     let branding: Branding?
     let host: String
-    let serverURL: URL?
+    let logoImageData: Data?
     var certificate: ClientCertificateSummary?
     let onChange: () -> Void
 
     var body: some View {
         VStack(spacing: .space4) {
-            LoginServerLogo(branding: branding, serverURL: serverURL, size: Constants.logoSize)
+            LoginServerLogo(branding: branding, logoImageData: logoImageData, size: Constants.logoSize)
                 .padding(.bottom, .space8)
             VStack(spacing: .space4) {
                 Text(branding?.appName ?? host)
@@ -73,7 +73,7 @@ struct LoginServerHeading: View {
     LoginServerHeading(
         branding: Branding(appName: "Family Cloud"),
         host: SampleServer.filesHost,
-        serverURL: nil,
+        logoImageData: nil,
         onChange: {}
     )
     .padding(.space24)
@@ -81,7 +81,7 @@ struct LoginServerHeading: View {
 }
 
 #Preview("Default server") {
-    LoginServerHeading(branding: nil, host: SampleServer.filesHost, serverURL: nil, onChange: {})
+    LoginServerHeading(branding: nil, host: SampleServer.filesHost, logoImageData: nil, onChange: {})
         .padding(.space24)
         .background(Color.regularCard)
 }

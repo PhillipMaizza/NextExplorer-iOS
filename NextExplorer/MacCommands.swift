@@ -32,6 +32,7 @@
         @FocusedValue(\.previewZoom) private var previewZoom
         @FocusedValue(\.browseCreateAvailability) private var createAvailability
         @Environment(\.openWindow) private var openWindow
+        private let responderChain = MacResponderChain.live
         /// Read by `body`, so every menu title is rebuilt in a newly chosen language.
         @AppStorage(AppStorageKeys.appLanguage) private var appLanguage = ""
 
@@ -39,7 +40,18 @@
             AppMenu.sections(includingOffline: false)
         }
 
+        private var menu: MacMenuState {
+            MacMenuState(
+                fileActions: fileActions,
+                createAvailability: createAvailability,
+                hasDuplicateSelection: duplicateSelection != nil,
+                hasInspector: openInspector != nil,
+                isSheetInFront: responderChain.isSheetInFront()
+            )
+        }
+
         var body: some Commands {
+            let menu = menu
             CommandGroup(replacing: .sidebar) {
                 Button(L10n.Menu.toggleSidebar) { toggleMacSidebar?() }
                     .keyboardShortcut("s", modifiers: [.command, .control])
@@ -56,10 +68,10 @@
             CommandGroup(replacing: .newItem) {
                 Button(L10n.Browse.actionNewFolder) { sendUnlessSheet(.newFolderRequested) }
                     .keyboardShortcut(BrowseShortcut.newFolder)
-                    .disabled(createAvailability?.canCreateFolder == false)
+                    .disabled(!menu.isNewFolderEnabled)
                 Button(L10n.Browse.actionNewFile) { sendUnlessSheet(.newFileRequested) }
                     .keyboardShortcut(BrowseShortcut.newFile)
-                    .disabled(createAvailability?.canCreateFile == false)
+                    .disabled(!menu.isNewFileEnabled)
                 Divider()
                 Button(L10n.Browse.actionDuplicate) {
                     if let duplicate = fileActions?.duplicate {
@@ -69,10 +81,10 @@
                     }
                 }
                 .keyboardShortcut("d")
-                .disabled(fileActions.map { $0.duplicate == nil } ?? (duplicateSelection == nil))
+                .disabled(!menu.isDuplicateEnabled)
                 Button(L10n.Browse.open) { fileActions?.open?() }
                     .keyboardShortcut("o")
-                    .disabled(fileActions.map { $0.open == nil } ?? true)
+                    .disabled(!menu.isOpenEnabled)
                 Button(L10n.Browse.actionGetInfo) {
                     if let fileActions {
                         fileActions.getInfo()
@@ -81,7 +93,7 @@
                     }
                 }
                 .keyboardShortcut("i")
-                .disabled(fileActions == nil && openInspector == nil)
+                .disabled(!menu.isGetInfoEnabled)
                 Button(L10n.Menu.hideInspector) { closeInspector?() }
                     .keyboardShortcut("i", modifiers: [.command, .control])
                     .disabled(closeInspector == nil)
@@ -94,15 +106,15 @@
             CommandGroup(replacing: .undoRedo) {
                 Button(L10n.Menu.undo) { perform(fileActions?.undo, fallback: Selector(("undo:"))) }
                     .keyboardShortcut("z")
-                    .disabled(!isSheetInFront && fileActions.map { $0.undo == nil } ?? false)
+                    .disabled(!menu.isUndoEnabled)
                 Button(L10n.Menu.redo) { perform(fileActions?.redo, fallback: Selector(("redo:"))) }
                     .keyboardShortcut("z", modifiers: [.command, .shift])
-                    .disabled(!isSheetInFront && fileActions.map { $0.redo == nil } ?? false)
+                    .disabled(!menu.isRedoEnabled)
             }
             CommandGroup(replacing: .pasteboard) {
                 Button(L10n.Browse.actionCut) { perform(fileActions?.cut, fallback: #selector(NSText.cut(_:))) }
                     .keyboardShortcut("x")
-                    .disabled(fileActions.map { $0.cut == nil } ?? false)
+                    .disabled(!menu.isCutEnabled)
                 Button(L10n.Browse.actionCopy) { perform(fileActions?.copy, fallback: #selector(NSText.copy(_:))) }
                     .keyboardShortcut("c")
                 Button(L10n.Browse.actionPaste) {
@@ -112,10 +124,10 @@
                     )
                 }
                 .keyboardShortcut(BrowseShortcut.paste)
-                .disabled(fileActions.map { !$0.canPaste } ?? false)
+                .disabled(!menu.isPasteEnabled)
                 Button(L10n.Common.delete) { perform(fileActions?.delete, fallback: #selector(NSText.delete(_:))) }
                     .keyboardShortcut(.delete)
-                    .disabled(fileActions.map { $0.delete == nil } ?? false)
+                    .disabled(!menu.isDeleteEnabled)
                 Button(L10n.Select.selectAll) { perform(
                     fileActions?.selectAll,
                     fallback: #selector(NSText.selectAll(_:))
@@ -125,7 +137,7 @@
             CommandGroup(after: .pasteboard) {
                 Button(L10n.Menu.copyPath) { fileActions?.copyPath() }
                     .keyboardShortcut("c", modifiers: [.command, .option])
-                    .disabled(fileActions == nil)
+                    .disabled(!menu.isCopyPathEnabled)
                 Divider()
                 Button(L10n.Common.search) { focusSearchField?() }
                     .keyboardShortcut("f")
@@ -142,7 +154,7 @@
                     if let refreshVisibleScreen {
                         refreshVisibleScreen()
                     } else {
-                        send(.refreshSelectedTab)
+                        send(.refreshMenuTapped)
                     }
                 }
                 .keyboardShortcut("r")
@@ -186,21 +198,16 @@
             }
         }
 
-        private var recentFolders: [String] {
-            guard case let .authenticated(session) = store.destination else { return [] }
-            return session.mainTab.recentFolders
-        }
-
         private var recentFoldersMenu: some View {
             Menu(L10n.Menu.recentFolders) {
-                if !recentFolders.isEmpty {
-                    ForEach(recentFolders, id: \.self) { path in
+                if !store.recentFolders.isEmpty {
+                    ForEach(store.recentFolders, id: \.self) { path in
                         Button(PersonalSpace.folderTitle(path)) { send(.goToFolderRequested(path)) }
                     }
                     Divider()
                 }
                 Button(L10n.Menu.clearRecent) { send(.recentFoldersCleared) }
-                    .disabled(recentFolders.isEmpty)
+                    .disabled(store.recentFolders.isEmpty)
             }
         }
 
@@ -228,11 +235,8 @@
 
         private var shouldShowHiddenFiles: Binding<Bool> {
             Binding(
-                get: {
-                    guard case let .authenticated(session) = store.destination else { return false }
-                    return session.mainTab.settings.preferences.shouldShowHiddenFiles
-                },
-                set: { send(.settings(.setShowHiddenFiles($0))) }
+                get: { store.showsHiddenFiles },
+                set: { send(.settings(.showHiddenFilesToggled($0))) }
             )
         }
 
@@ -242,7 +246,7 @@
             if let fileAction, !isSheetInFront {
                 fileAction()
             } else {
-                NSApp.sendAction(fallback, to: nil, from: nil)
+                responderChain.send(fallback)
             }
         }
 
@@ -252,7 +256,7 @@
         }
 
         private var isSheetInFront: Bool {
-            NSApp.keyWindow?.isSheet == true
+            responderChain.isSheetInFront()
         }
 
         private func send(_ action: MainTabFeature.Action) {
@@ -275,5 +279,13 @@
         var body: some View {
             Button(L10n.Menu.support) { openURL(AppLinks.supportMail) }
         }
+    }
+
+    #Preview("Rate app button") {
+        RateAppButton().padding()
+    }
+
+    #Preview("Support button") {
+        SupportButton().padding()
     }
 #endif

@@ -1,0 +1,92 @@
+import ComposableArchitecture
+import CoreModels
+import DesignSystem
+import Localization
+import SwiftUI
+
+/// The `…` / long press action menu for one favorite, shared by the Favorites list rows and
+/// grid cells. Edit (rename/recolor), then remove from favorites.
+struct FavoriteRowContextMenu: View {
+    /// Showing the saved list with no network: only taking a kept folder off the device works.
+    let isOffline: Bool
+    let isKept: Bool
+    let onInfo: () -> Void
+    let onEdit: () -> Void
+    let onOfflineToggle: () -> Void
+    let onRemove: () -> Void
+    @Environment(\.isRegularLayout) private var isRegularLayout
+
+    var body: some View {
+        if !isOffline {
+            Section {
+                if isRegularLayout {
+                    Button(action: onInfo) {
+                        Label { Text(L10n.Browse.actionGetInfo) } icon: { MenuIcon.getInfo.image }
+                    }
+                    .tint(.primaryDS)
+                    .regularMenuShortcut("i")
+                }
+                Button(action: onEdit) {
+                    Label { Text(L10n.Favorites.actionEdit) } icon: { MenuIcon.rename.image }
+                }
+                .tint(.primaryDS)
+            }
+        }
+        Section {
+            // A folder kept through a pinned parent removes that parent, after a confirmation naming it.
+            if !isOffline || isKept {
+                RemovableMenuButton(
+                    title: OfflineBulkAction(isKept: isKept).title,
+                    icon: MenuIcon.keepOffline.image,
+                    isRemoval: isKept
+                ) {
+                    onOfflineToggle()
+                }
+            }
+            if !isOffline {
+                RemovableMenuButton(
+                    title: L10n.Favorites.actionRemoveFromFavorites,
+                    icon: MenuIcon.unfavorite.image,
+                    isRemoval: false
+                ) {
+                    onRemove()
+                }
+            }
+        }
+    }
+}
+
+extension StoreOf<FavoritesFeature> {
+    /// The action menu of one favorite, for every list, grid and table that shows it.
+    func contextMenu(for favorite: Favorite) -> FavoriteRowContextMenu {
+        FavoriteRowContextMenu(
+            isOffline: state.dataSource != .live,
+            isKept: state.offlineFavoriteIDs.contains(favorite.id),
+            onInfo: { self.send(.infoTapped(favorite)) },
+            onEdit: { self.send(.editTapped(favorite)) },
+            onOfflineToggle: { self.send(.offlineToggleTapped(favorite)) },
+            onRemove: { self.send(.removeTapped(favorite)) }
+        )
+    }
+}
+
+#Preview("Online") {
+    Menu(SampleName.projects) {
+        FavoriteRowContextMenu(
+            isOffline: false,
+            isKept: true,
+            onInfo: {},
+            onEdit: {},
+            onOfflineToggle: {},
+            onRemove: {}
+        )
+    }
+    .padding()
+}
+
+#Preview("Saved copy") {
+    Menu(SampleName.projects) {
+        FavoriteRowContextMenu(isOffline: true, isKept: true, onInfo: {}, onEdit: {}, onOfflineToggle: {}, onRemove: {})
+    }
+    .padding()
+}

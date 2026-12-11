@@ -86,7 +86,7 @@ struct APITokensView: View {
             .padding(.vertical, .space16)
         } else {
             ForEach(store.tokens) { token in
-                APITokenRow(token: token) {
+                APITokenRow(token: token, now: store.now) {
                     store.send(.renameTapped(token))
                 } onRevoke: {
                     store.send(.revokeTapped(token))
@@ -106,8 +106,8 @@ struct APITokensView: View {
 }
 
 private struct APITokenRow: View {
-    @Dependency(\.date.now) private var now
     let token: APIToken
+    let now: Date
     let onRename: () -> Void
     let onRevoke: () -> Void
 

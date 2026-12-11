@@ -1,0 +1,166 @@
+import ComposableArchitecture
+import CoreModels
+import FilesClient
+import FolderPickerFeature
+import Foundation
+import Localization
+
+extension VersionsFeature {
+    typealias Operation = @Sendable (FilesClient, URL, String, Send<Action>) async throws -> Void
+
+    func reduceVersions(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case let .loadRequested(item, serverURL, account, settle):
+            return load(&state, item: item, serverURL: serverURL, account: account, settle: settle)
+
+        case let .featuresLoaded(serverURL, isVersionsEnabled):
+            state.featuresServerURL = serverURL
+            state.isServerEnabled = isVersionsEnabled
+            return .none
+
+        case let .historyLoaded(history, fileID, serverURL, account):
+            guard state.serverURL == serverURL, state.account == account else { return .none }
+            state.isServerEnabled = history.isEnabled
+            state.histories[fileID] = history
+            return .none
+
+        case let .revealRequested(id):
+            state.revealRequest = id
+            return .none
+
+        case .revealHandled:
+            state.revealRequest = nil
+            return .none
+
+        case .delegate:
+            return .none
+
+        default:
+            return reduceChanges(&state, action)
+        }
+    }
+
+    func reduceChanges(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case let .changeRefreshed(refreshed, fileID, serverURL, account, success):
+            guard state.serverURL == serverURL, state.account == account else { return .none }
+            if let refreshed {
+                state.histories[fileID] = refreshed
+            }
+            guard state.item?.id == fileID else { return .none }
+            state.errorMessage = nil
+            state.statusMessage = success
+            return .none
+
+        case let .changeFailed(message, fileID, isFromMenu):
+            if isFromMenu {
+                state.menuNotice = state.menuNotice.next(.failure, message)
+            } else if state.item?.id == fileID {
+                state.errorMessage = message
+            }
+            return .none
+
+        case let .menuSucceeded(message):
+            state.menuNotice = state.menuNotice.next(.success, message)
+            return .none
+
+        case let .downloadDestinationChosen(version, target, destination):
+            return perform(&state, on: target) { client, serverURL, path, _ in
+                try await client.downloadVersion(serverURL, path, version.id, destination)
+            }
+
+        case let .pinToggled(version):
+            return perform(&state) { client, serverURL, path, _ in
+                _ = try await client.updateVersion(serverURL, path, version.id, nil, !version.isPinned)
+            }
+
+        case let .saveCopyTapped(version, target):
+            guard let folder = (target ?? state.item)?.path else { return .none }
+            return perform(&state, on: target, changesFiles: true) { client, serverURL, path, _ in
+                _ = try await client.copyVersion(serverURL, path, version.id, folder)
+            }
+
+        default:
+            return reduceDialogs(&state, action)
+        }
+    }
+
+    private func load(
+        _ state: inout State,
+        item: FileItem,
+        serverURL: URL,
+        account: String,
+        settle: Duration
+    ) -> Effect<Action> {
+        if state.serverURL != serverURL || state.account != account {
+            state.histories = [:]
+            state.featuresServerURL = nil
+        }
+        state.item = item
+        state.serverURL = serverURL
+        state.account = account
+        state.errorMessage = nil
+        state.statusMessage = nil
+        guard !item.isDirectory else { return .none }
+        let needsFeatures = state.featuresServerURL != serverURL
+        let clock = clock
+        let filesClient = filesClient
+        return .run { send in
+            if settle > .zero {
+                try? await clock.sleep(for: settle)
+                guard !Task.isCancelled else { return }
+            }
+            if needsFeatures, let features = try? await filesClient.serverFeatures(serverURL) {
+                await send(.featuresLoaded(serverURL: serverURL, isVersionsEnabled: features.isVersionsEnabled))
+            }
+            guard !Task.isCancelled, let loaded = try? await filesClient.fetchVersions(serverURL, item.id) else {
+                return
+            }
+            await send(.historyLoaded(loaded, fileID: item.id, serverURL: serverURL, account: account))
+        }
+    }
+
+    func perform(
+        _ state: inout State,
+        on target: FileItem? = nil,
+        changesFiles: Bool = false,
+        success: String? = nil,
+        operation: @escaping Operation
+    ) -> Effect<Action> {
+        guard let serverURL = state.serverURL, let account = state.account, let file = target ?? state.item else {
+            return .none
+        }
+        let isFromMenu = target != nil
+        let filesClient = filesClient
+        state.statusMessage = nil
+        return .run { send in
+            do {
+                try await operation(filesClient, serverURL, file.id, send)
+                if changesFiles {
+                    await send(.delegate(.filesChanged))
+                }
+                if isFromMenu, let success {
+                    await send(.menuSucceeded(success))
+                }
+                let refreshed = try? await filesClient.fetchVersions(serverURL, file.id)
+                await send(.changeRefreshed(
+                    refreshed,
+                    fileID: file.id,
+                    serverURL: serverURL,
+                    account: account,
+                    success: success
+                ))
+            } catch {
+                noteSessionExpiry(error)
+                let message = (error as? FilesClientError)?.userMessage ?? error.localizedDescription
+                await send(.changeFailed(message, fileID: file.id, isFromMenu: isFromMenu))
+            }
+        }
+    }
+}
+
+private extension VersionsMenuNotice? {
+    func next(_ kind: VersionsMenuNotice.Kind, _ message: String) -> VersionsMenuNotice {
+        VersionsMenuNotice(kind: kind, message: message, serial: (self?.serial ?? 0) + 1)
+    }
+}

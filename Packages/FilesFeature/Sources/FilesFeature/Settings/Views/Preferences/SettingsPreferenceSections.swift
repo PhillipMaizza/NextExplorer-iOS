@@ -63,7 +63,7 @@ struct GeneralSettingsSection: View {
                     DSToggleRow(
                         title: L10n.Settings.toggleShowHiddenFiles,
                         icon: IconKit.eye,
-                        isOn: $store.preferences.shouldShowHiddenFiles.sending(\.setShowHiddenFiles)
+                        isOn: $store.preferences.shouldShowHiddenFiles.sending(\.showHiddenFilesToggled)
                     )
                 }
                 if filter.matches(L10n.Settings.toggleRenderHTML) {
@@ -335,4 +335,33 @@ struct LegalSettingsSection: View {
         .buttonStyle(.plain)
         .contentShape(Rectangle())
     }
+}
+
+@MainActor
+private func previewSections(
+    filter: SettingsSearchFilter = SettingsSearchFilter(query: ""),
+    @ViewBuilder _ section: (StoreOf<SettingsFeature>, SettingsSearchFilter) -> some View
+) -> some View {
+    let store = StoreOf<SettingsFeature>(initialState: .preview) { EmptyReducer() }
+    return DSGroupedList { section(store, filter) }
+}
+
+#Preview("General") {
+    previewSections { GeneralSettingsSection(store: $0, filter: $1) }
+}
+
+#Preview("Display") {
+    previewSections { DisplaySettingsSection(store: $0, filter: $1) }
+}
+
+#Preview("Storage") {
+    previewSections { StorageSettingsSection(store: $0, filter: $1) }
+}
+
+#Preview("Legal") {
+    previewSections { LegalSettingsSection(filter: $1) }
+}
+
+#Preview("Search without a match") {
+    previewSections(filter: SettingsSearchFilter(query: "zzz")) { GeneralSettingsSection(store: $0, filter: $1) }
 }

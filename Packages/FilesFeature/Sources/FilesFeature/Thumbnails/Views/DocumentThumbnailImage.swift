@@ -1,9 +1,6 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
-import FilesClient
-import NetworkClient
-import ShareUploads
 import SwiftUI
 #if os(iOS)
     import UIKit
@@ -31,12 +28,7 @@ struct DocumentThumbnailImage<Fallback: View>: View {
     var isGridWell = false
     @ViewBuilder let fallback: () -> Fallback
 
-    @Dependency(\.filesClient) private var filesClient
-    @Dependency(\.documentThumbnailCache) private var documentThumbnailCache
-    @Dependency(\.localThumbnailStore) private var localThumbnailStore
-    @Dependency(\.date) private var date
-    @Dependency(\.connectivity) private var connectivity
-    @Dependency(\.offlineFileStore) private var offlineFileStore
+    @Dependency(\.thumbnailLoader) private var thumbnailLoader
     private let store = DocumentThumbnailStore.shared
 
     private var cacheKey: String {
@@ -54,19 +46,7 @@ struct DocumentThumbnailImage<Fallback: View>: View {
         }
         .animation(Constants.revealAnimation, value: state.isReady)
         .task(id: ObjectIdentifier(entry)) {
-            store.load(
-                entry: entry,
-                key: cacheKey,
-                item: item,
-                services: .init(
-                    serverURL: serverURL,
-                    filesClient: filesClient,
-                    cache: documentThumbnailCache,
-                    localThumbnails: localThumbnailStore,
-                    offlineFiles: offlineFileStore
-                ),
-                conditions: .init(now: date.now, isMetered: connectivity.isMetered())
-            )
+            thumbnailLoader.loadDocumentPage(entry, cacheKey, item, serverURL)
         }
     }
 

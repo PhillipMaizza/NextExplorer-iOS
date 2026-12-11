@@ -45,7 +45,19 @@
                         trash: showsTrash ? { store.send(.trashTapped) } : nil
                     ),
                     clipboardMenu: {
-                        BrowseClipboardMenu(store: store, shouldKeepClipboard: shouldKeepClipboard)
+                        if store.isClipboardMenuShown {
+                            BrowseClipboardMenu(
+                                pasteTitle: store.pasteActionTitle,
+                                canPaste: store.canPasteHere,
+                                onPaste: {
+                                    store.send(
+                                        .pasteTapped(keepItemsAfterCopy: shouldKeepClipboard),
+                                        animation: DSMotion.listDiff
+                                    )
+                                },
+                                onClear: { store.send(.clipboardCleared, animation: DSMotion.listDiff) }
+                            )
+                        }
                     }
                 ) {
                     Button(action: onSort) {

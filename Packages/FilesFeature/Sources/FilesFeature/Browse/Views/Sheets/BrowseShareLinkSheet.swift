@@ -1,0 +1,63 @@
+import ComposableArchitecture
+import CoreModels
+import DesignSystem
+import SwiftUI
+
+struct BrowseShareLinkSheet: View {
+    let store: StoreOf<BrowseFeature>
+    let item: FileItem
+    let onViewShares: () -> Void
+
+    var body: some View {
+        ItemShareLinkSheet(
+            serverURL: store.serverURL,
+            item: item,
+            now: store.state.shareSheetNow,
+            isWritable: store.state.isWritable(item),
+            shouldCheckWritability: item.isDirectory || item.path != store.state.directoryPath,
+            onViewShares: onViewShares
+        )
+    }
+}
+
+struct ItemShareLinkSheet: View {
+    let serverURL: URL
+    let item: FileItem
+    let now: Date
+    var isWritable = false
+    var shouldCheckWritability = true
+    let onViewShares: () -> Void
+
+    var body: some View {
+        CreateShareLinkSheet(
+            store: Store(
+                initialState: CreateShareLinkFeature.State(
+                    serverURL: serverURL,
+                    itemName: item.name,
+                    itemPath: item.path,
+                    isDirectory: item.isDirectory,
+                    isWritable: isWritable,
+                    shouldCheckWritability: shouldCheckWritability,
+                    now: now
+                )
+            ) {
+                CreateShareLinkFeature()
+            },
+            onViewShares: onViewShares
+        )
+    }
+}
+
+#Preview("Share link") {
+    Color.clear.sheet(isPresented: .constant(true)) {
+        BrowseShareLinkSheet(
+            store: Store(initialState: BrowseFeature.State.preview(items: browsePreviewItems)) {
+                BrowseFeature()
+            } withDependencies: {
+                $0.filesClient = .previewValue
+            },
+            item: browsePreviewItems[1],
+            onViewShares: {}
+        )
+    }
+}

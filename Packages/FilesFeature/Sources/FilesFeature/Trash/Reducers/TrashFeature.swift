@@ -32,6 +32,16 @@ public struct TrashFeature {
         public var notice: TrashNotice?
         public var searchQuery = ""
 
+        var now: Date {
+            @Dependency(\.date.now) var now
+            return now
+        }
+
+        var calendar: Calendar {
+            @Dependency(\.calendar) var calendar
+            return calendar
+        }
+
         public init(serverURL: URL) {
             self.serverURL = serverURL
             restore = TrashRestoreFeature.State(serverURL: serverURL)

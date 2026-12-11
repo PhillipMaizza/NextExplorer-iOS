@@ -137,7 +137,7 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
             $0.offlineFileStore = offline
         }
 
-        await store.send(.computeOfflineAvailability)
+        await store.send(.offlineAvailabilityRequested)
         await store.receive(\.offlineAvailabilityComputed) {
             $0.offlineItemIDs = [tripsPhoto.id, nested.id]
             $0.offlinePinnedItemIDs = []
@@ -153,7 +153,7 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
             $0.offlineFileStore = offline
         }
 
-        await store.send(.computeOfflineAvailability)
+        await store.send(.offlineAvailabilityRequested)
         await store.receive(\.offlineAvailabilityComputed) {
             $0.offlineItemIDs = [trips.id]
             $0.offlinePinnedItemIDs = [trips.id]
@@ -168,7 +168,7 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
             $0.offlineFileStore = offline
         }
 
-        await store.send(.computeOfflineAvailability)
+        await store.send(.offlineAvailabilityRequested)
         await store.receive(\.offlineAvailabilityComputed)
         #expect(store.state.offlineItemIDs.isEmpty)
         #expect(store.state.offlinePinnedItemIDs.isEmpty)

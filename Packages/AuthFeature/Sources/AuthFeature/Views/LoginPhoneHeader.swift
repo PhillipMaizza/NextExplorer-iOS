@@ -1,5 +1,4 @@
 #if os(iOS)
-    import ComposableArchitecture
     import CoreModels
     import DesignSystem
     import Localization
@@ -11,8 +10,13 @@
     }
 
     struct LoginPhoneHeader: View {
-        let store: StoreOf<LoginFormFeature>
+        let host: String
+        let branding: Branding?
+        let logoImageData: Data?
+        let codeMode: LoginFormFeature.CodeMode
+        let isEphemeralSession: Bool
         let onClose: (() -> Void)?
+        let onBack: () -> Void
         let page: LoginFormFeature.Page
         let logoPage: LoginFormFeature.Page
         let content: LoginPageContent
@@ -28,17 +32,15 @@
                 LoginBandTitle(title: title, message: message)
                     .opacity(content == .shown ? 1 : 0)
             }
-            .animation(DSMotion.appear, value: store.codeMode)
+            .animation(DSMotion.appear, value: codeMode)
             .accessibilityElement(children: .contain)
         }
 
         private var logo: some View {
             let isOnServerPage = logoPage == .server
             return LoginServerLogo(
-                branding: isOnServerPage ? nil : store.branding,
-                serverURL: isOnServerPage
-                    ? nil
-                    : LoginFormFeature.normalizedURL(scheme: store.scheme, host: store.host),
+                branding: isOnServerPage ? nil : branding,
+                logoImageData: isOnServerPage ? nil : logoImageData,
                 size: isOnServerPage ? .size56 : .size40,
                 radius: .radiusControl,
                 monogramType: .body1(.semibold)
@@ -72,14 +74,14 @@
         }
 
         private var isAddingToKnownServer: Bool {
-            onClose != nil && store.browserSession == .ephemeral
+            onClose != nil && isEphemeralSession
         }
 
         private var message: String? {
             switch page {
             case .server: L10n.Login.serverSubtitle
             case .credentials: nil
-            case .secondFactor: store.codeMode.intro
+            case .secondFactor: codeMode.intro
             }
         }
 
@@ -90,10 +92,10 @@
                 }
                 closeButton
                 VStack(alignment: .leading, spacing: .space2) {
-                    Text(store.branding?.appName ?? store.host)
+                    Text(branding?.appName ?? host)
                         .type(.body1(.semibold), style: .custom(.onAccent))
-                    if store.branding != nil {
-                        Text(store.host)
+                    if branding != nil {
+                        Text(host)
                             .type(.body3(.regular), style: .custom(.onAccent))
                     }
                 }
@@ -113,15 +115,9 @@
         }
 
         private var backButton: some View {
-            bandButton(IconKit.back, label: L10n.Common.back) {
-                switch store.currentPage {
-                case .server: break
-                case .credentials: store.send(.backButtonTapped)
-                case .secondFactor: store.send(.secondFactorBackButtonTapped)
-                }
-            }
-            .accessibilityIdentifier(AccessibilityIdentifiers.Login.backButton)
-            .keyboardShortcut(.cancelAction)
+            bandButton(IconKit.back, label: L10n.Common.back, action: onBack)
+                .accessibilityIdentifier(AccessibilityIdentifiers.Login.backButton)
+                .keyboardShortcut(.cancelAction)
         }
 
         private func bandButton(_ icon: Image, label: String, action: @escaping () -> Void) -> some View {
@@ -144,8 +140,13 @@
 
     #Preview("Server") {
         LoginPhoneHeader(
-            store: Store(initialState: LoginFormFeature.State()) { LoginFormFeature() },
+            host: "",
+            branding: nil,
+            logoImageData: nil,
+            codeMode: .authenticator,
+            isEphemeralSession: false,
             onClose: nil,
+            onBack: {},
             page: .server,
             logoPage: .server,
             content: .shown
@@ -155,10 +156,13 @@
 
     #Preview("Code, Add Account") {
         LoginPhoneHeader(
-            store: Store(initialState: LoginFormFeature.State(currentPage: .secondFactor, host: SampleServer.host)) {
-                LoginFormFeature()
-            },
+            host: SampleServer.host,
+            branding: nil,
+            logoImageData: nil,
+            codeMode: .authenticator,
+            isEphemeralSession: false,
             onClose: {},
+            onBack: {},
             page: .secondFactor,
             logoPage: .secondFactor,
             content: .shown

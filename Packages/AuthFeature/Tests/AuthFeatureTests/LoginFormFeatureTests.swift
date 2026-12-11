@@ -101,13 +101,13 @@ struct LoginFormFeatureTests {
     func fieldsAreLengthCapped() async {
         let store = Support.makeStore(LoginFormFeature.State(), clock: TestClock())
 
-        await store.send(.hostChanged(String(repeating: "a", count: 5000))) {
+        await store.send(.binding(.set(\.host, String(repeating: "a", count: 5000)))) {
             $0.host = String(repeating: "a", count: 2048)
         }
-        await store.send(.identifierChanged(String(repeating: "x", count: 5000))) {
+        await store.send(.binding(.set(\.identifier, String(repeating: "x", count: 5000)))) {
             $0.identifier = String(repeating: "x", count: 254)
         }
-        await store.send(.passwordChanged(String(repeating: "p", count: 5000))) {
+        await store.send(.binding(.set(\.password, String(repeating: "p", count: 5000)))) {
             $0.password = String(repeating: "p", count: 256)
         }
     }
@@ -178,6 +178,7 @@ struct LoginFormFeatureTests {
             $0.connectionPhase = .failure
             $0.errorMessage = L10n.Login.errorInvalidServer
         }
+        await Support.revealError(store, clock: clock, message: L10n.Login.errorInvalidServer)
         await expireConnectionError(store, clock: clock)
 
         #expect(calls.value == 0)
@@ -198,6 +199,7 @@ struct LoginFormFeatureTests {
             $0.authStatus = noMethods
             $0.errorMessage = L10n.Login.errorNoAuthMethods
         }
+        await Support.revealError(store, clock: clock, message: L10n.Login.errorNoAuthMethods)
         await expireConnectionError(store, clock: clock)
     }
 
@@ -214,13 +216,15 @@ struct LoginFormFeatureTests {
             $0.connectionPhase = .failure
             $0.errorMessage = L10n.Login.errorUnreachable
         }
+        await Support.revealError(store, clock: clock, message: L10n.Login.errorUnreachable)
         await clock.advance(by: .seconds(1))
         await store.receive(\.revertToIdle) { $0.connectionPhase = .idle }
 
         await clock.advance(by: .seconds(60))
-        await store.send(.hostChanged(Support.host + "x")) {
+        await store.send(.binding(.set(\.host, Support.host + "x"))) {
             $0.host = Support.host + "x"
             $0.errorMessage = nil
+            $0.displayedErrorMessage = nil
         }
     }
 
@@ -245,7 +249,7 @@ struct LoginFormFeatureTests {
     func schemeFollowsHost(_ testCase: SchemeCase) async {
         let store = Support.makeStore(LoginFormFeature.State(scheme: testCase.initial), clock: TestClock())
 
-        await store.send(.hostChanged(testCase.typed)) {
+        await store.send(.binding(.set(\.host, testCase.typed))) {
             $0.host = testCase.typed
             $0.scheme = testCase.expected
         }
@@ -271,5 +275,21 @@ struct LoginFormFeatureTests {
     func missingPortHint(_ testCase: PortHintCase) {
         let state = LoginFormFeature.State(scheme: testCase.scheme, host: testCase.host)
         #expect(state.showsMissingPortHint == testCase.expected)
+    }
+
+    @Test("Credentials and code submit only with their required input")
+    func submitReadiness() {
+        var state = LoginFormFeature.State(scheme: .https, host: TestHost.server)
+        #expect(!state.canSubmitCredentials && !state.canSubmitCode && state.canAddCertificate)
+        state.identifier = "  "
+        state.password = "x"
+        state.code = " 123456 "
+        #expect(!state.canSubmitCredentials && state.canSubmitCode)
+        state.identifier = "a"
+        state.submitPhase = .submitting
+        #expect(state.canSubmitCredentials && !state.canSubmitCode)
+        state.certificateInUse = nil
+        state.host = ""
+        #expect(!state.canAddCertificate)
     }
 }

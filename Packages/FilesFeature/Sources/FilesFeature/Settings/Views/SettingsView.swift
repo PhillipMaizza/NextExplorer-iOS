@@ -47,19 +47,19 @@ struct SettingsView: View {
         return .size44
     }
 
-    // No op setters: each confirmation sheet is dismiss disabled and only closes through one
+    // Each confirmation sheet is dismiss disabled and only closes through one
     // of `DSAlertSheet`'s own buttons, which drive the reducer directly.
 
     private var isConfirmingRemoveAllDownloads: Binding<Bool> {
-        Binding(get: { store.removeAllDownloadsPhase.isConfirming }, set: { _ in })
+        .shown(store.removeAllDownloadsPhase.isConfirming)
     }
 
     private var isConfirmingClearCache: Binding<Bool> {
-        Binding(get: { store.clearCachePhase.isConfirming }, set: { _ in })
+        .shown(store.clearCachePhase.isConfirming)
     }
 
     private var isConfirmingRemoveOffline: Binding<Bool> {
-        Binding(get: { store.removeOfflinePhase.isConfirming }, set: { _ in })
+        .shown(store.removeOfflinePhase.isConfirming)
     }
 
     /// The Mac shows Change Password as a window sheet (`AccountConfirmations`), opened from the
@@ -339,5 +339,11 @@ struct SettingsView: View {
                 }
             }
         )
+    }
+}
+
+#Preview("Settings") {
+    NavigationStack {
+        SettingsView(store: Store(initialState: .preview) { SettingsFeature() })
     }
 }

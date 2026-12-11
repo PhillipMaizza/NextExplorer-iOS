@@ -8,7 +8,6 @@ import SwiftUI
 /// The Offline tab's pinned items as grid tiles: a folder opens in place, a file in a preview from its
 /// kept copy, and the context menu removes the pin (after the usual confirmation).
 struct OfflinePinnedGridCells: View {
-    let store: StoreOf<OfflineManageFeature>
     var usages: [OfflinePinnedRootUsage]
     var favorites: IdentifiedArrayOf<Favorite> = []
     var serverURL: URL?
@@ -18,6 +17,7 @@ struct OfflinePinnedGridCells: View {
     /// The tab's preview zoom, so a kept file grows from its tile when opened.
     var zoom: PreviewZoomContext?
     var onOpen: (OfflinePinnedRoot) -> Void = { _ in }
+    var onRemove: (String) -> Void = { _ in }
 
     var body: some View {
         ForEach(usages) { usage in
@@ -44,7 +44,7 @@ struct OfflinePinnedGridCells: View {
             } contextMenu: {
                 if !isSelecting {
                     Button(role: .destructive) {
-                        store.send(.removeTapped(path: usage.root.path), animation: DSMotion.listDiff)
+                        onRemove(usage.root.path)
                     } label: {
                         Label { Text(L10n.Common.remove) } icon: { IconKit.delete }
                     }
@@ -57,26 +57,20 @@ struct OfflinePinnedGridCells: View {
 /// The Offline tab's grid: pinned folders as cards first, then pinned files followed by `trailing`
 /// (the tab's downloads), each in its own `FileGrid` so folders and files take their own columns.
 struct OfflinePinnedGrid<Trailing: View>: View {
-    let cells: OfflinePinnedGridCells
+    let folders: OfflinePinnedGridCells
+    let files: OfflinePinnedGridCells
     @ViewBuilder let trailing: () -> Trailing
 
     var body: some View {
-        let folders = cells(isDirectory: true)
         if !folders.usages.isEmpty {
             FileGrid(.folders) {
                 folders
             }
         }
         FileGrid {
-            cells(isDirectory: false)
+            files
             trailing()
         }
-    }
-
-    private func cells(isDirectory: Bool) -> OfflinePinnedGridCells {
-        var subset = cells
-        subset.usages = cells.usages.filter { $0.root.isDirectory == isDirectory }
-        return subset
     }
 }
 
@@ -84,19 +78,18 @@ struct OfflinePinnedGrid<Trailing: View>: View {
     ScrollView {
         VStack(spacing: .space24) {
             OfflinePinnedGrid(
-                cells: OfflinePinnedGridCells(
-                    store: Store(initialState: OfflineManageFeature.State()) { OfflineManageFeature() },
-                    usages: [
-                        OfflinePinnedRootUsage(
-                            root: OfflinePinnedRoot(path: SampleName.documents, isDirectory: true),
-                            sizeBytes: 45_000_000
-                        ),
-                        OfflinePinnedRootUsage(
-                            root: OfflinePinnedRoot(path: SampleName.notesText, isDirectory: false),
-                            sizeBytes: 1_200
-                        ),
-                    ]
-                )
+                folders: OfflinePinnedGridCells(usages: [
+                    OfflinePinnedRootUsage(
+                        root: OfflinePinnedRoot(path: SampleName.documents, isDirectory: true),
+                        sizeBytes: 45_000_000
+                    ),
+                ]),
+                files: OfflinePinnedGridCells(usages: [
+                    OfflinePinnedRootUsage(
+                        root: OfflinePinnedRoot(path: SampleName.notesText, isDirectory: false),
+                        sizeBytes: 1_200
+                    ),
+                ])
             ) {
                 EmptyView()
             }

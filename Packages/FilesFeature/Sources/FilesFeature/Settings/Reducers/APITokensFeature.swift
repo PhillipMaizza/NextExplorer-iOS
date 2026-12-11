@@ -73,6 +73,11 @@ public struct APITokensFeature {
         public var rename: Rename?
         public var tokenPendingRevoke: APIToken?
 
+        var now: Date {
+            @Dependency(\.date.now) var now
+            return now
+        }
+
         public init(serverURL: URL, isPasswordRequired: Bool = true, phase: Phase = .loading, tokens: [APIToken] = []) {
             self.serverURL = serverURL
             self.isPasswordRequired = isPasswordRequired
@@ -89,27 +94,48 @@ public struct APITokensFeature {
             return APITokensFeature.fitsLimit(name: form.name) && (!isPasswordRequired || !form.password.isEmpty)
         }
 
+        var createName: String {
+            get { createForm?.name ?? "" }
+            set { createForm?.name = newValue }
+        }
+
+        var createScope: APIToken.Scope {
+            get { createForm?.scope ?? .read }
+            set { createForm?.scope = newValue }
+        }
+
+        var createExpiry: Expiry {
+            get { createForm?.expiry ?? .days90 }
+            set { createForm?.expiry = newValue }
+        }
+
+        var createPassword: String {
+            get { createForm?.password ?? "" }
+            set { createForm?.password = newValue }
+        }
+
+        var renameName: String {
+            get { rename?.name ?? "" }
+            set { rename?.name = newValue }
+        }
+
         public var isRenameEnabled: Bool {
             guard let rename, !isWorking else { return false }
             return APITokensFeature.isValid(name: rename.name)
         }
     }
 
-    public enum Action: Equatable, Sendable {
+    public enum Action: BindableAction, Equatable, Sendable {
+        case binding(BindingAction<State>)
         case task
         case retryTapped
         case listResponse(Result<[APIToken], FilesClientError>)
         case newTokenTapped
-        case nameChanged(String)
-        case scopeChanged(APIToken.Scope)
-        case expiryChanged(Expiry)
-        case passwordChanged(String)
         case createCancelled
         case createSubmitted
         case createResponse(Result<IssuedAPIToken, FilesClientError>)
         case issuedDismissed
         case renameTapped(APIToken)
-        case renameNameChanged(String)
         case renameCancelled
         case renameSubmitted
         case renameResponse(Result<APIToken, FilesClientError>)
@@ -137,8 +163,12 @@ public struct APITokensFeature {
     }
 
     public var body: some ReducerOf<Self> {
+        BindingReducer()
         Reduce { state, action in
             switch action {
+            case .binding:
+                return .none
+
             case .task, .retryTapped:
                 state.phase = .loading
                 state.errorMessage = nil
@@ -162,22 +192,6 @@ public struct APITokensFeature {
                 guard state.phase == .loaded, !state.hasReachedLimit, !state.isWorking else { return .none }
                 state.errorMessage = nil
                 state.createForm = CreateForm()
-                return .none
-
-            case let .nameChanged(name):
-                state.createForm?.name = name
-                return .none
-
-            case let .scopeChanged(scope):
-                state.createForm?.scope = scope
-                return .none
-
-            case let .expiryChanged(expiry):
-                state.createForm?.expiry = expiry
-                return .none
-
-            case let .passwordChanged(password):
-                state.createForm?.password = password
                 return .none
 
             case .createCancelled:
@@ -234,10 +248,6 @@ public struct APITokensFeature {
                 guard !state.isWorking else { return .none }
                 state.errorMessage = nil
                 state.rename = Rename(id: token.id, name: token.name)
-                return .none
-
-            case let .renameNameChanged(name):
-                state.rename?.name = name
                 return .none
 
             case .renameCancelled:

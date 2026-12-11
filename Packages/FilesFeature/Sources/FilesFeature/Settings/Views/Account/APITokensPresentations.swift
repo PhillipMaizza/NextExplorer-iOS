@@ -11,11 +11,7 @@ struct APITokensPresentations: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .sheet(isPresented: Binding(get: { store.createForm != nil }, set: {
-                if !$0 {
-                    store.send(.createCancelled)
-                }
-            })) {
+            .sheet(isPresented: .shown(store.createForm != nil, onDismiss: { store.send(.createCancelled) })) {
                 APITokenCreateSheet(store: store)
             }
             .sheet(item: Binding(get: { store.issued }, set: {
@@ -25,20 +21,19 @@ struct APITokensPresentations: ViewModifier {
             })) { issued in
                 APITokenIssuedSheet(issued: issued) { store.send(.issuedDismissed) }
             }
-            .alert(L10n.ApiTokens.renameTitle, isPresented: Binding(get: { store.rename != nil }, set: {
-                if !$0 {
-                    store.send(.renameCancelled)
-                }
-            })) {
+            .alert(
+                L10n.ApiTokens.renameTitle,
+                isPresented: .shown(store.rename != nil, onDismiss: { store.send(.renameCancelled) })
+            ) {
                 TextField(
                     L10n.ApiTokens.fieldName,
-                    text: Binding(get: { store.rename?.name ?? "" }, set: { store.send(.renameNameChanged($0)) })
+                    text: $store.renameName
                 )
                 Button(L10n.ApiTokens.renameSave) { store.send(.renameSubmitted) }
                     .disabled(!store.isRenameEnabled)
                 Button(L10n.Common.cancel, role: .cancel) { store.send(.renameCancelled) }
             }
-            .dsAlert(isPresented: Binding(get: { store.tokenPendingRevoke != nil }, set: { _ in })) {
+            .dsAlert(isPresented: .shown(store.tokenPendingRevoke != nil)) {
                 revokeSheet
             }
     }

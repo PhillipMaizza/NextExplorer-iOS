@@ -74,3 +74,10 @@ public extension SettingsFeature.State {
         [.present, .absent].contains(passwordStatus) && [.enabled, .disabled].contains(localSignInStatus)
     }
 }
+
+extension SettingsFeature.State {
+    var clientCertificateDetail: String {
+        @Dependency(\.date.now) var now
+        return clientCertificateStatus.settingsDetail(now: now)
+    }
+}

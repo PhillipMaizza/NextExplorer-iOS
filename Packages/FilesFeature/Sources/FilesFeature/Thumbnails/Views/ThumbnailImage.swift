@@ -9,10 +9,6 @@ import SwiftUI
 #endif
 
 private enum Constants {
-    static let textPageInset: CGFloat = .space16
-    /// How often a thumbnail the server is still making is asked for, and how long to wait between
-    /// asks when the server doesn't say. About 40 seconds in all, enough for a long video.
-    static let pendingAttempts = 20
     /// The longest side, in pixels, of a picture drawn as an icon in a grid well (favicons run 16 to 128).
     static let iconSizedMaxPixels = 128
     static let pendingRetryDelay = Duration.seconds(2)
@@ -60,12 +56,7 @@ struct ThumbnailImage: View {
 
     @State private var thumb = ThumbState.loading
     @State private var loadedKey: String?
-    @Dependency(\.filesClient) private var filesClient
-    @Dependency(\.thumbnailCache) private var thumbnailCache
-    @Dependency(\.localThumbnailStore) private var localThumbnailStore
-    @Dependency(\.offlineFileStore) private var offlineFileStore
-    @Dependency(\.date) private var date
-    @Dependency(\.continuousClock) private var clock
+    @Dependency(\.thumbnailLoader) private var thumbnailLoader
 
     /// How long to wait before asking again: what the server asked, kept within bounds so a wrong
     /// value from it can neither hammer it nor park the thumbnail for good.
@@ -88,219 +79,34 @@ struct ThumbnailImage: View {
         hasServerThumbnail || kind.map(shouldReadOwnContent) == true
     }
 
+    private var request: ThumbnailRequest {
+        ThumbnailRequest(
+            serverURL: serverURL, path: path, signature: signature, maxPixel: maxPixelDimension,
+            fileSize: fileSize, modified: modified
+        )
+    }
+
     var body: some View {
-        Group {
-            if let snippet = thumb.snippet, isGridWell {
-                TextThumbnailView(snippet: snippet)
-                    .padding(Constants.textPageInset)
-            } else if let snippet = thumb.snippet {
-                TextThumbnailView(snippet: snippet)
-            } else if let uiImage = thumb.image {
-                if isGridWell, Self.isIconSized(uiImage) {
-                    // A favicon or an icon stretched across the well would blur; it sits in the
-                    // symbol box like a page instead.
-                    GridWellSymbol(kind: loader.item.kind) { _ in
-                        Image(platformImage: uiImage)
-                            .resizable()
-                            .scaledToFit()
-                    }
-                } else if isGridWell {
-                    // Cropped to the well first, so the badge sits in the well's corner and not
-                    // in the corner of a wider frame hanging off its sides.
-                    Image(platformImage: uiImage)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
-                        .clipped()
-                        .overlay(alignment: .bottomLeading) {
-                            if loader.item.isVideo || loader.item.isAudio {
-                                GridPlayBadge()
-                            }
-                        }
-                } else {
-                    ThumbnailPicture(image: uiImage, fill: fill)
-                }
-            } else if thumb.isEmpty || isGridWell || fallbackKind != nil {
-                fallbackImage
-            } else {
-                ThumbnailLoadingPlaceholder()
-            }
-        }
-        .task(id: loader.cacheKey) {
-            if loadedKey != loader.cacheKey {
-                loadedKey = loader.cacheKey
+        ThumbnailCell(
+            thumb: thumb,
+            item: ThumbnailContentLoader.item(path: path),
+            fallbackIcon: fallbackIcon,
+            fallbackKind: fallbackKind,
+            iconTint: iconTint,
+            fallbackSize: fallbackSize,
+            isGridWell: isGridWell,
+            fill: fill
+        )
+        .task(id: request.cacheKey) {
+            if loadedKey != request.cacheKey {
+                loadedKey = request.cacheKey
                 thumb = .loading
             }
             guard thumb.image == nil else { return }
-            // Audio and text have no server thumbnail: the app reads the file's own tags or first lines.
-            if loader.item.isAudio {
-                thumb = await ThumbState(image: loader.audioArtwork(), isFinal: !Task.isCancelled)
-                return
-            }
-            if TextSnippet.isTextKind(loader.item.kind) {
-                thumb = await ThumbState(snippet: loader.textSnippet(), isFinal: !Task.isCancelled)
-                return
-            }
-            let seeded = await seededImage()
-            if Task.isCancelled {
-                return
-            }
-            if let seeded {
-                thumb = .image(seeded)
-            }
-            // A file kept offline is already on this device: draw it from that copy, whether or not
-            // its folder was ever opened, instead of waiting on the server for a thumbnail.
-            if seeded == nil, let local = await offlineImage() {
-                if !Task.isCancelled {
-                    thumb = .image(local)
-                }
-                return
-            }
-            let thumbnailURL = await resolveThumbnailURL()
-            // A cancelled task (the row scrolled away, or the tab was switched mid load) is not
-            // a failure: leave it loading so appearing again retries, instead of
-            // marking it resolved and dropping to the generic fallback icon.
-            if Task.isCancelled {
-                return
-            }
-            guard let thumbnailURL else {
-                // The server made none (it cannot decode every image, an .ico for one): the device
-                // decodes the picture itself.
-                thumb = await ThumbState(image: loader.deviceDecodedImage(), isFinal: !Task.isCancelled)
-                return
-            }
-            if let cached = ThumbnailMemoryCache.shared.object(forKey: thumbnailURL as NSURL) {
-                thumb = .image(cached)
-                if seeded != nil {
-                    dropSeed()
-                }
-                return
-            }
-            let data: Data
-            do {
-                data = try await thumbnailCache.data(thumbnailURL)
-            } catch {
-                if !Task.isCancelled, thumb.image == nil {
-                    thumb = .empty
-                }
-                return
-            }
-            if Task.isCancelled {
-                return
-            }
-            let target = maxPixelDimension
-            let decoded = await Task.detached(priority: .utility) {
-                ImageDownsampling.image(from: data, maxPixelDimension: target)
-            }.value
-            if Task.isCancelled {
-                return
-            }
-            if let decoded {
-                ThumbnailMemoryCache.shared.setObject(
-                    decoded,
-                    forKey: thumbnailURL as NSURL,
-                    cost: ThumbnailMemoryCache.decodedByteCost(of: decoded)
-                )
-                if seeded != nil {
-                    dropSeed()
-                }
-            }
-            thumb = ThumbState(image: decoded ?? seeded, isFinal: true)
-        }
-    }
-
-    /// The server's thumbnail URL for this file. While the server still makes it (a video's first
-    /// frame takes a moment) this asks again, so the thumbnail appears by itself; a failed request
-    /// leaves the placeholder icon without being remembered, so the next appearance asks again.
-    private func resolveThumbnailURL() async -> URL? {
-        let serverURL = serverURL
-        let path = path
-        let filesClient = filesClient
-        for _ in 0 ..< Constants.pendingAttempts {
-            do {
-                return try await thumbnailCache.resolvedURL(path, signature) {
-                    try await filesClient.thumbnailURL(serverURL, path)
-                }
-            } catch let pending as ThumbnailPendingError {
-                try? await clock.sleep(for: Self.pendingDelay(asked: pending.retryAfter))
-                if Task.isCancelled {
-                    return nil
-                }
-            } catch {
-                return nil
+            for await state in thumbnailLoader.states(request) {
+                thumb = state
             }
         }
-        return nil
-    }
-
-    /// The seeded thumbnail of a file just shared into the app; `nil` without the file's size and
-    /// date or when no seed matches them.
-    private func seededImage() async -> PlatformImage? {
-        guard let fileSize, let modified else { return nil }
-        return await SeededThumbnail.image(
-            from: localThumbnailStore,
-            file: .init(path: path, size: fileSize, modified: modified),
-            maxPixel: maxPixelDimension, priority: .userInitiated, now: date.now
-        )
-    }
-
-    private var loader: ThumbnailContentLoader {
-        ThumbnailContentLoader(
-            serverURL: serverURL,
-            path: path,
-            signature: signature,
-            maxPixel: maxPixelDimension,
-            thumbnailCache: thumbnailCache,
-            offlineFileStore: offlineFileStore
-        )
-    }
-
-    /// A picture is decoded from the kept copy and a video gives its first frame, so both show with
-    /// no network and need nothing saved besides the file itself.
-    private func offlineImage() async -> PlatformImage? {
-        let target = maxPixelDimension
-        let item = loader.item
-        guard let local = await loader.keptCopy() else { return nil }
-        // Kept in memory like a server thumbnail, so scrolling back does not decode or frame it again.
-        let key = local.appendingPathComponent(String(Int(target))) as NSURL
-        if let cached = ThumbnailMemoryCache.shared.object(forKey: key) {
-            return cached
-        }
-        let image: PlatformImage? = if item.isVideo {
-            await VideoThumbnailView.firstFrame(of: local, maxPixelSize: target)
-        } else {
-            await Task.detached(priority: .userInitiated) {
-                ImageDownsampling.image(from: local, maxPixelDimension: target)
-            }.value
-        }
-        if let image {
-            ThumbnailMemoryCache.shared.setObject(
-                image, forKey: key, cost: ThumbnailMemoryCache.decodedByteCost(of: image)
-            )
-        }
-        return image
-    }
-
-    private func dropSeed() {
-        let localThumbnailStore = localThumbnailStore
-        let path = path
-        Task.detached(priority: .utility) { localThumbnailStore.remove(path) }
-    }
-
-    private var fallbackImage: some View {
-        Group {
-            if isGridWell {
-                FileKindChip(kind: loader.item.kind)
-            } else if let fallbackKind {
-                FileTypeIcon(kind: fallbackKind)
-            } else {
-                fallbackIcon
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(iconTint)
-            }
-        }
-        .frame(maxWidth: fallbackSize, maxHeight: fallbackSize)
     }
 }
 
@@ -327,7 +133,18 @@ struct ThumbnailImage: View {
 
     #Preview("Seeded from a file just shared into the app") {
         withDependencies {
-            $0.localThumbnailStore.thumbnail = { _, _, _ in PreviewSeed.jpeg }
+            $0.thumbnailLoader.states = { _ in
+                AsyncStream { continuation in
+                    continuation.yield(
+                        PreviewSeed.jpeg.flatMap { ImageDownsampling.image(
+                            from: $0,
+                            maxPixelDimension: 64
+                        ) }
+                        .map(ThumbState.image) ?? .empty
+                    )
+                    continuation.finish()
+                }
+            }
         } operation: {
             ThumbnailImage(
                 serverURL: SampleServer.url,

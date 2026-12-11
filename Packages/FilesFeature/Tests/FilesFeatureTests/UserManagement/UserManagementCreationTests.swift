@@ -16,6 +16,28 @@ struct UserManagementCreationTests: UserManagementTestSupport {
     let volumeLoads = LockIsolated<[String]>([])
 
     @Test
+    func sheetFieldWritesAreDroppedWhileNoSheetIsOpen() async {
+        let admin = makeUser(id: "1", admin: true)
+        let store = makeStore(loadedState([admin]), users: { [admin] })
+
+        await store.send(.binding(.set(\.createEmail, TestUser.newEmail)))
+        await store.send(.binding(.set(\.createUsername, "newbie")))
+        await store.send(.binding(.set(\.createPassword, "secret1")))
+        await store.send(.binding(.set(\.isNewUserAdmin, true)))
+        await store.send(.binding(.set(\.newPassword, "secret1")))
+        await store.send(.binding(.set(\.volumeLabel, "media")))
+        await store.send(.binding(.set(\.volumeAccessMode, .readonly)))
+
+        #expect(store.state.createEmail.isEmpty)
+        #expect(store.state.createUsername.isEmpty)
+        #expect(store.state.createPassword.isEmpty)
+        #expect(!store.state.isNewUserAdmin)
+        #expect(store.state.newPassword.isEmpty)
+        #expect(store.state.volumeLabel.isEmpty)
+        #expect(store.state.volumeAccessMode == .readwrite)
+    }
+
+    @Test
     func creatingAUserSendsTheTrimmedRequestAndAppendsItToTheList() async {
         let admin = makeUser(id: "1", admin: true)
         let created = makeUser(id: "9", password: false)
@@ -25,10 +47,10 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         await store.send(.createUserTapped) {
             $0.createSheet = .init(takenUsernames: ["user1"], passwordEmails: ["user1@example.com"])
         }
-        await store.send(.createEmailChanged(TestUser.newEmail)) { $0.createSheet?.email = TestUser.newEmail }
-        await store.send(.createUsernameChanged("  newbie  ")) { $0.createSheet?.username = "  newbie  " }
-        await store.send(.createPasswordChanged("secret1")) { $0.createSheet?.password = "secret1" }
-        await store.send(.createIsAdminChanged(true)) { $0.createSheet?.isAdmin = true }
+        await store.send(.binding(.set(\.createEmail, TestUser.newEmail))) { $0.createSheet?.email = TestUser.newEmail }
+        await store.send(.binding(.set(\.createUsername, "  newbie  "))) { $0.createSheet?.username = "  newbie  " }
+        await store.send(.binding(.set(\.createPassword, "secret1"))) { $0.createSheet?.password = "secret1" }
+        await store.send(.binding(.set(\.isNewUserAdmin, true))) { $0.createSheet?.isAdmin = true }
         await store.send(.createSubmitTapped) { $0.createSheet?.isSubmitting = true }
         await store.receive(\.createResponse.success) {
             $0.createSheet = nil
@@ -54,11 +76,11 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         let store = makeStore(loadedState([]), users: { [listed] }, createUser: { created })
 
         await store.send(.createUserTapped) { $0.createSheet = .init() }
-        await store.send(.createEmailChanged(TestUser.newEmail)) { $0.createSheet?.email = TestUser.newEmail }
+        await store.send(.binding(.set(\.createEmail, TestUser.newEmail))) { $0.createSheet?.email = TestUser.newEmail }
         if !username.isEmpty {
-            await store.send(.createUsernameChanged(username)) { $0.createSheet?.username = username }
+            await store.send(.binding(.set(\.createUsername, username))) { $0.createSheet?.username = username }
         }
-        await store.send(.createPasswordChanged("secret1")) { $0.createSheet?.password = "secret1" }
+        await store.send(.binding(.set(\.createPassword, "secret1"))) { $0.createSheet?.password = "secret1" }
         await store.send(.createSubmitTapped) { $0.createSheet?.isSubmitting = true }
         await store.receive(\.createResponse.success) {
             $0.createSheet = nil
@@ -189,7 +211,7 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         await store.send(.setPasswordTapped) {
             $0.passwordSheet = .init(userID: "2", userLabel: TestUser.user2Name, hasExistingPassword: false)
         }
-        await store.send(.passwordFieldChanged("secret1")) { $0.passwordSheet?.password = "secret1" }
+        await store.send(.binding(.set(\.newPassword, "secret1"))) { $0.passwordSheet?.password = "secret1" }
         await store.send(.passwordSubmitTapped) { $0.passwordSheet?.isSubmitting = true }
         await store.receive(\.passwordResponse.success) {
             $0.passwordSheet = nil
@@ -212,7 +234,7 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         await store.send(.setPasswordTapped) {
             $0.passwordSheet = .init(userID: "2", userLabel: TestUser.user2Name, hasExistingPassword: true)
         }
-        await store.send(.passwordFieldChanged("secret1")) { $0.passwordSheet?.password = "secret1" }
+        await store.send(.binding(.set(\.newPassword, "secret1"))) { $0.passwordSheet?.password = "secret1" }
         await store.send(.passwordSubmitTapped) { $0.passwordSheet?.isSubmitting = true }
         await store.receive(\.passwordResponse.failure) {
             $0.passwordSheet?.isSubmitting = false

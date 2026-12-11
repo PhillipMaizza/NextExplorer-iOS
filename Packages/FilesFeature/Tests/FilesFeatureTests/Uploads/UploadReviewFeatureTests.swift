@@ -149,6 +149,17 @@ struct UploadReviewFeatureTests {
         #expect(store.state.canUpload)
     }
 
+    @Test(arguments: [true, false])
+    func cameraRequestResolvesPermissionIntoThePicker(isGranted: Bool) async {
+        let store = makeStore(state())
+        store.dependencies.cameraAccess = CameraAccessClient(resolve: { isGranted })
+
+        await store.send(.pickerChanged(.cameraRequested))
+        await store.receive(\.pickerChanged) {
+            $0.picker = isGranted ? .camera : .cameraDenied
+        }
+    }
+
     @Test
     func cancellingTheFolderPickerKeepsTheDestination() async {
         let store = makeStore(state(files: [file(TestFile.aPhoto, id: 0, size: 1)], destination: TestFolder.inbox))

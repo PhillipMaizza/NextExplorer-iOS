@@ -74,6 +74,10 @@ struct LoginFormSignInTests {
             $0.oidcPhase = .idle
             $0.errorMessage = testCase.message
         }
+        if let message = testCase.message {
+            await Support.revealError(store, clock: clock, message: message, highlighting: .identifier)
+            await Support.expireFieldHighlight(store, clock: clock)
+        }
         await store.finish()
     }
 
@@ -187,6 +191,7 @@ struct LoginFormSignInTests {
         let error: AuthClientError
         let message: String
         let scope: LoginFormFeature.InvalidFieldScope?
+        let highlight: LoginFormFeature.InvalidFieldHighlight
     }
 
     @Test(
@@ -195,12 +200,28 @@ struct LoginFormSignInTests {
             LoginFailureCase(
                 error: .invalidCredentials,
                 message: L10n.Login.errorInvalidCredentials,
-                scope: .identifierAndPassword
+                scope: .identifierAndPassword,
+                highlight: .identifierAndPassword
             ),
-            LoginFailureCase(error: .sessionExpired, message: L10n.Login.errorSessionExpired, scope: .password),
+            LoginFailureCase(
+                error: .sessionExpired,
+                message: L10n.Login.errorSessionExpired,
+                scope: .password,
+                highlight: .password
+            ),
             // A rate limit or a server fault says nothing about which field was wrong.
-            LoginFailureCase(error: .rateLimited, message: L10n.Login.errorRateLimited, scope: nil),
-            LoginFailureCase(error: .server(statusCode: 503), message: L10n.Login.errorServer(503), scope: nil),
+            LoginFailureCase(
+                error: .rateLimited,
+                message: L10n.Login.errorRateLimited,
+                scope: nil,
+                highlight: .identifier
+            ),
+            LoginFailureCase(
+                error: .server(statusCode: 503),
+                message: L10n.Login.errorServer(503),
+                scope: nil,
+                highlight: .identifier
+            ),
         ]
     )
     func loginFailureShowsMessage(_ testCase: LoginFailureCase) async {
@@ -219,11 +240,14 @@ struct LoginFormSignInTests {
             $0.errorMessage = testCase.message
             $0.invalidFieldsScope = testCase.scope
         }
+        await Support.revealError(store, clock: clock, message: testCase.message, highlighting: testCase.highlight)
         await Support.expireSubmitError(store, clock: clock)
+        await Support.expireFieldHighlight(store, clock: clock)
         await clock.advance(by: .seconds(60))
-        await store.send(.passwordChanged(TestAccount.password + "x")) {
+        await store.send(.binding(.set(\.password, TestAccount.password + "x"))) {
             $0.password = TestAccount.password + "x"
             $0.errorMessage = nil
+            $0.displayedErrorMessage = nil
             $0.invalidFieldsScope = nil
         }
     }
@@ -246,9 +270,16 @@ struct LoginFormSignInTests {
             $0.submitPhase = .failure
             $0.errorMessage = L10n.Login.errorIncomplete
         }
+        await Support.revealError(
+            store,
+            clock: clock,
+            message: L10n.Login.errorIncomplete,
+            highlighting: .identifier
+        )
         // The button still reexpands so the user can retry: only the message is sticky.
         await clock.advance(by: .seconds(1))
         await store.receive(\.revertSubmitToIdle) { $0.submitPhase = .idle }
+        await Support.expireFieldHighlight(store, clock: clock)
 
         await clock.advance(by: .seconds(30))
         await store.finish()

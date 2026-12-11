@@ -15,14 +15,11 @@ struct MediaPreview: View {
     var onDismiss: () -> Void = {}
     var actions = PreviewItemActions()
 
-    @Dependency(\.offlineFileStore) private var offlineFileStore
     /// When on, a fully downloaded copy plays locally even online; off streams when online and uses
     /// the local copy only as an offline fallback.
     @AppStorage(AppStorageKeys.preferOfflineMedia) private var shouldPreferOfflineMedia = true
 
-    /// Where this item plays from, read off the main thread once per item: each lookup stats the
-    /// offline store on disk, too much to repeat on every render of a playing page.
-    @State private var sources: MediaSources?
+    @State private var store = Store(initialState: MediaSourcesFeature.State()) { MediaSourcesFeature() }
 
     private var sourcesID: String {
         "\(item.id)\u{0}\(item.cacheSignature)\u{0}\(shouldPreferOfflineMedia)"
@@ -34,20 +31,16 @@ struct MediaPreview: View {
         // page holding it had no size at all.
         ZStack {
             Color.black
-            if let sources, let url = sources.playback {
+            if let sources = store.sources, let url = sources.playback {
                 player(url: url, offlineFallbackURL: sources.offlineFallback)
             }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(AccessibilityIdentifiers.Media.player)
         .task(id: sourcesID) {
-            let store = offlineFileStore
-            let item = item
-            let serverURL = serverURL
-            let prefersOffline = shouldPreferOfflineMedia
-            sources = await Task.detached(priority: .userInitiated) {
-                MediaSources(item: item, serverURL: serverURL, prefersOffline: prefersOffline, store: store)
-            }.value
+            await store.send(.lookupRequested(.init(
+                item: item, serverURL: serverURL, shouldPreferOffline: shouldPreferOfflineMedia
+            ))).finish()
         }
     }
 
@@ -64,26 +57,6 @@ struct MediaPreview: View {
             actions: actions,
             isEmbedded: isEmbedded
         )
-    }
-}
-
-private struct MediaSources: Equatable {
-    /// A pinned copy whose `dateModified|size` staleness key proves it complete and current plays
-    /// locally even online when preferred; otherwise online playback streams the fresh file.
-    let playback: URL?
-    /// A pinned copy that couldn't be verified complete (a placeholder `FileItem` opened from search
-    /// or Favorites, with no real size or date), used only if the stream fails. `nil` when the
-    /// primary is already the verified local copy.
-    let offlineFallback: URL?
-
-    init(item: FileItem, serverURL: URL, prefersOffline: Bool, store: OfflineFileStore) {
-        let complete = store.localURL(item)
-        if prefersOffline, let complete {
-            playback = complete
-        } else {
-            playback = FilesClient.previewURL(serverURL: serverURL, item: item)
-        }
-        offlineFallback = complete == nil ? store.localURLIgnoringStaleness(item) : nil
     }
 }
 

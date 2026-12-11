@@ -1,0 +1,135 @@
+#if os(macOS)
+    import AppKit
+    import CoreModels
+    import DesignSystem
+    import Localization
+    import SwiftUI
+
+    private enum Metrics {
+        static let lightsInset: CGFloat = 92
+        static let fullScreenInset: CGFloat = .zero
+        static let fullScreenMargins: CGFloat = .space32
+        static let trailingInset: CGFloat = .space16
+    }
+
+    struct MacTopBar: View {
+        let canGoBack: Bool
+        let canGoForward: Bool
+        let canGoUp: Bool
+        let isTrashSelected: Bool
+        var downloads: MacDownloadsActivity?
+        let onBack: () -> Void
+        let onForward: () -> Void
+        let onEnclosingFolder: () -> Void
+        let onSpotlight: () -> Void
+        let onTitleBarDoubleClick: () -> Void
+        let sidebarWidth: CGFloat
+        var isFullScreen = false
+        var isSidebarCompact = false
+        let toggleSidebar: () -> Void
+        var refresh: RefreshScreenAction?
+        var searchText: Binding<String>?
+        let actions: MacWindowActions
+        @Environment(\.layoutDirection) private var layoutDirection
+
+        private var searchPrompt: String {
+            if actions.isShared {
+                return L10n.Shared.searchPrompt
+            }
+            return isTrashSelected ? L10n.Trash.searchPrompt : L10n.Spotlight.placeholder
+        }
+
+        var body: some View {
+            HStack(spacing: ToolbarMetrics.gap) {
+                HStack(spacing: ToolbarMetrics.gap) {
+                    button(IconKit.regularToolbarSidebar, label: L10n.Menu.toggleSidebar, action: toggleSidebar)
+                    button(IconKit.regularToolbarBack, label: L10n.Common.back, action: onBack)
+                        .disabled(!canGoBack)
+                    button(IconKit.regularToolbarForward, label: L10n.Menu.forward, action: onForward)
+                        .disabled(!canGoForward)
+                    button(IconKit.regularToolbarUp, label: L10n.Menu.enclosingFolder, action: onEnclosingFolder)
+                        .disabled(!canGoUp)
+                    if let refresh {
+                        MacRefreshToolbarButton(isRefreshing: refresh.isRefreshing) { refresh() }
+                            .transition(MacWindowActions.buttonTransition)
+                    }
+                }
+                .animation(DSMotion.listDiff, value: refresh != nil)
+                .padding(.leading, max(.zero, sidebarWidth - leadingInset))
+                .animation(DSMotion.listDiff, value: isSidebarCompact)
+                TopBarSearch(
+                    text: searchText,
+                    prompt: searchPrompt
+                ) { onSpotlight() }
+                HStack(spacing: ToolbarMetrics.gap) {
+                    if let downloads {
+                        MacDownloadsActivityButton(activity: downloads)
+                            .buttonStyle(.toolbarCircle)
+                            .macTransferButtonAnchor(.downloads)
+                            .transition(MacWindowActions.buttonTransition)
+                    }
+                    actions
+                }
+                .animation(DSMotion.listDiff, value: downloads != nil)
+            }
+            .padding(.leading, leadingInset)
+            .padding(.trailing, trailingInset)
+            .frame(maxHeight: .infinity)
+            .background {
+                Color.clear
+                    .contentShape(Rectangle())
+                    .gesture(WindowDragGesture())
+                    .simultaneousGesture(TapGesture(count: 2).onEnded { onTitleBarDoubleClick() })
+            }
+            .accessibilityElement(children: .contain)
+        }
+
+        static func fullScreenWidth(window: CGFloat) -> CGFloat {
+            max(.zero, window - Metrics.fullScreenMargins)
+        }
+
+        private var lightsInset: CGFloat {
+            isFullScreen ? Metrics.fullScreenInset : Metrics.lightsInset
+        }
+
+        private var isRightToLeft: Bool {
+            layoutDirection == .rightToLeft
+        }
+
+        private var leadingInset: CGFloat {
+            isRightToLeft ? Metrics.trailingInset : lightsInset
+        }
+
+        private var trailingInset: CGFloat {
+            isRightToLeft ? lightsInset : Metrics.trailingInset
+        }
+
+        private func button(_ icon: Image, label: String, action: @escaping () -> Void) -> some View {
+            Button(action: action) { icon.toolbarGlyph() }
+                .buttonStyle(.toolbarCircle)
+                .accessibilityLabelWithTooltip(label)
+        }
+    }
+
+    #Preview("Top bar") {
+        MacTopBar(
+            canGoBack: true,
+            canGoForward: false,
+            canGoUp: true,
+            isTrashSelected: false,
+            downloads: MacDownloadsActivity(progress: 0.4, hasFailures: false, failureTitle: "") {},
+            onBack: {},
+            onForward: {},
+            onEnclosingFolder: {},
+            onSpotlight: {},
+            onTitleBarDoubleClick: {},
+            sidebarWidth: SidebarWidth.ideal,
+            toggleSidebar: {},
+            refresh: RefreshScreenAction(isRefreshing: false) {},
+            searchText: .constant(""),
+            actions: MacWindowActions(upload: nil, refresh: nil, isShared: false, openInspector: nil)
+        )
+        .frame(width: 1400, height: 52)
+        .background(Color.regularChrome)
+    }
+#endif

@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import FilesClient
 @testable import FilesFeature
 import Foundation
@@ -186,4 +187,101 @@ struct ServerDetailsFeatureTests {
             $0.errorMessage = L10n.ServerDetails.logoErrorTooLarge
         }
     }
+
+    @Test
+    func chosenBytesThatAreNoImageFailTheLogoPick() async {
+        let store = TestStore(initialState: makeState()) { ServerDetailsFeature() }
+
+        await store.send(.logoBytesChosen(Data("not an image".utf8)))
+        await store.receive(\.logoPickFailed) {
+            $0.errorMessage = L10n.ServerDetails.logoErrorTooLarge
+        }
+    }
+
+    @Test
+    func chosenImageBytesBecomeThePendingLogo() async throws {
+        let store = TestStore(initialState: makeState()) { ServerDetailsFeature() }
+        let encoded = try #require(Data(base64Encoded: Constants.onePixelPNG))
+        let expected = try #require(PlatformImage(data: encoded).flatMap(ServerDetailsFeature.prepareLogo))
+
+        await store.send(.logoBytesChosen(encoded))
+        await store.receive(\.logoPicked) {
+            $0.pendingLogoData = expected
+        }
+    }
+
+    @Test
+    func chosenImageIsPreparedAsItCame() async throws {
+        let store = TestStore(initialState: makeState()) { ServerDetailsFeature() }
+        let image = try #require(Data(base64Encoded: Constants.onePixelPNG).flatMap(PlatformImage.init(data:)))
+        let expected = try #require(ServerDetailsFeature.prepareLogo(image))
+
+        await store.send(.logoImageChosen(PickedLogoImage(image)))
+        await store.receive(\.logoPicked) {
+            $0.pendingLogoData = expected
+        }
+    }
+
+    @Test
+    func chosenFileIsReadAndPreparedLikeBytes() async throws {
+        let store = TestStore(initialState: makeState()) { ServerDetailsFeature() }
+        let encoded = try #require(Data(base64Encoded: Constants.onePixelPNG))
+        let expected = try #require(PlatformImage(data: encoded).flatMap(ServerDetailsFeature.prepareLogo))
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
+        try encoded.write(to: file)
+        defer { try? FileManager.default.removeItem(at: file) }
+
+        await store.send(.logoFileChosen(file))
+        await store.receive(\.logoPicked) {
+            $0.pendingLogoData = expected
+        }
+    }
+
+    @Test
+    func missingChosenFileFailsTheLogoPick() async {
+        let store = TestStore(initialState: makeState()) { ServerDetailsFeature() }
+        let missing = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
+
+        await store.send(.logoFileChosen(missing))
+        await store.receive(\.logoPickFailed) {
+            $0.errorMessage = L10n.ServerDetails.logoErrorTooLarge
+        }
+    }
+
+    @Test(arguments: [true, false])
+    func cameraTapResolvesPermissionIntoThePicker(isGranted: Bool) async {
+        let store = TestStore(initialState: makeState()) {
+            ServerDetailsFeature()
+        } withDependencies: {
+            $0.cameraAccess = CameraAccessClient(resolve: { isGranted })
+        }
+
+        await store.send(.cameraTapped)
+        await store.receive(\.cameraAccessResolved) {
+            $0.picker = isGranted ? .camera : .cameraDenied
+        }
+    }
+
+    @Test
+    func galleryTapShowsTheGalleryAndClosingClearsAnyPicker() async {
+        let store = TestStore(initialState: makeState()) { ServerDetailsFeature() }
+
+        await store.send(.galleryTapped) { $0.picker = .gallery }
+        await store.send(.pickerClosed) { $0.picker = nil }
+        await store.send(.pickerClosed)
+    }
+
+    @Test
+    func dismissingAPickerThatAnotherReplacedLeavesTheReplacement() async {
+        var state = makeState()
+        state.picker = .camera
+        let store = TestStore(initialState: state) { ServerDetailsFeature() }
+
+        await store.send(.pickerDismissed(.gallery))
+        await store.send(.pickerDismissed(.camera)) { $0.picker = nil }
+    }
+}
+
+private enum Constants {
+    static let onePixelPNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
 }

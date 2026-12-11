@@ -2,9 +2,6 @@ import ComposableArchitecture
 import DesignSystem
 import Localization
 import SwiftUI
-#if os(macOS)
-    import AppKit
-#endif
 
 struct MainTabToasts: ViewModifier {
     let store: StoreOf<MainTabFeature>
@@ -21,8 +18,6 @@ struct MainTabToasts: ViewModifier {
         @Environment(\.locale) private var locale
         @State private var uploadTransfer: DSToastMessage?
         @State private var downloadTransfer: DSToastMessage?
-        @State private var isDownloadActivityShown = false
-        @Binding var closedTransfers: Set<TransferQueue>
     #endif
 
     func body(content: Content) -> some View {
@@ -31,18 +26,11 @@ struct MainTabToasts: ViewModifier {
                 .dsToast(transferBinding(.uploads, $uploadTransfer), extraBottomInset: extraBottomInset)
                 .dsToast(transferBinding(.downloads, $downloadTransfer), extraBottomInset: extraBottomInset)
                 .onChange(of: transferMessage(.uploads), initial: true) { _, message in
-                    uploadTransfer = closedTransfers.contains(.uploads) ? nil : message
+                    uploadTransfer = store.closedTransfers.contains(.uploads) ? nil : message
                 }
                 .onChange(of: transferMessage(.downloads), initial: true) { _, message in
-                    downloadTransfer = closedTransfers.contains(.downloads) ? nil : message
+                    downloadTransfer = store.closedTransfers.contains(.downloads) ? nil : message
                 }
-                .onChange(of: store.uploads.isActive) { _, _ in
-                    closedTransfers.remove(.uploads)
-                }
-                .onChange(of: store.downloadQueue.isActive || store.offlineProgress.isActive) { _, _ in
-                    closedTransfers.remove(.downloads)
-                }
-                .downloadActivityVisible(store, isVisible: $isDownloadActivityShown)
         #else
             outcomes(content)
         #endif
@@ -66,11 +54,11 @@ struct MainTabToasts: ViewModifier {
     private func outcomes(_ content: Content) -> some View {
         content
             .dsToast(
-                dismissable($uploadMessage) { store.send(.dismissUploadToast) },
+                dismissable($uploadMessage) { store.send(.uploadToastDismissed) },
                 extraBottomInset: extraBottomInset
             )
             .dsToast(
-                dismissable($downloadMessage) { store.send(.dismissDownloadToast) },
+                dismissable($downloadMessage) { store.send(.downloadToastDismissed) },
                 extraBottomInset: extraBottomInset
             )
             .onChange(of: store.uploadToast, initial: true) { _, toast in
@@ -110,7 +98,7 @@ struct MainTabToasts: ViewModifier {
                 get: { message.wrappedValue },
                 set: {
                     if $0 == nil, message.wrappedValue != nil {
-                        closedTransfers.insert(queue)
+                        store.send(.transferToastClosed(queue))
                     }
                     message.wrappedValue = $0
                 }
@@ -142,15 +130,12 @@ struct MainTabToasts: ViewModifier {
                         cancelTitle: queue.cancelTitle,
                         cancel: { store.send(.uploads(.cancelAllTapped)) }
                     ),
-                    action: (L10n.Menu.showAll, {
-                        closedTransfers.remove(.uploads)
-                        store.send(.transferSheetPresented(.uploads))
-                    })
+                    action: (L10n.Menu.showAll, { store.send(.transferToastShowAllTapped(.uploads)) })
                 )
             case .downloads:
-                guard isDownloadActivityShown else { return nil }
+                guard store.showsDownloadActivity else { return nil }
                 let activity = DownloadActivity(store: store, locale: locale)
-                return activity.notification { closedTransfers.remove(.downloads) } ?? finishedDownloads(activity)
+                return activity.notification() ?? finishedDownloads(activity)
             }
         }
 
@@ -184,15 +169,15 @@ struct MainTabToasts: ViewModifier {
             detail: destination.split(separator: "/").last.map(String.init),
             actionTitle: L10n.Browse.open
         ) {
-            store.send(.openUploadedLocation(destination))
+            store.send(.uploadToastOpenTapped(destination))
         }
     }
 
     private func downloadToastMessage(_ message: String) -> DSToastMessage {
         #if os(macOS)
-            if let savedURL = store.lastSavedDownloadURL {
+            if store.lastSavedDownloadURL != nil {
                 return .success(message, actionTitle: L10n.Browse.showInFinder) {
-                    NSWorkspace.shared.activateFileViewerSelecting([savedURL])
+                    store.send(.savedDownloadRevealTapped)
                 }
             }
         #endif

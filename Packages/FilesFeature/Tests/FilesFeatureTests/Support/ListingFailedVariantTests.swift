@@ -1,5 +1,6 @@
 import CoreModels
 @testable import FilesFeature
+import Localization
 import NetworkClient
 import Testing
 import TestUtils
@@ -34,6 +35,15 @@ struct ListingFailedVariantTests {
     func actions(variant: ListingFailedVariant, hasChecks: Bool, offersOffline: Bool) {
         #expect(variant.hasChecks == hasChecks)
         #expect(variant.shouldOfferOffline == offersOffline)
+    }
+
+    @Test("The checks name the network and the VPN, then the server when its host is known")
+    func checksListTheServerOnlyWithAHost() {
+        let withoutHost = ListingFailedVariant.unreachable.checks(serverHost: nil)
+        #expect(withoutHost == [L10n.EmptyGuide.listFailedNetwork, L10n.EmptyGuide.listFailedVPN])
+
+        let withHost = ListingFailedVariant.unreachable.checks(serverHost: TestHost.server)
+        #expect(withHost == withoutHost + [L10n.EmptyGuide.listFailedServer(TestHost.server)])
     }
 
     @Test(

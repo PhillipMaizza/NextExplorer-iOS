@@ -90,9 +90,9 @@ struct APITokensFeatureTests {
 
     func openedForm(_ store: Store, name: String = "ci", password: String? = nil) async {
         await store.send(.newTokenTapped) { $0.createForm = APITokensFeature.CreateForm() }
-        await store.send(.nameChanged(name)) { $0.createForm?.name = name }
+        await store.send(.binding(.set(\.createName, name))) { $0.createForm?.name = name }
         if let password {
-            await store.send(.passwordChanged(password)) { $0.createForm?.password = password }
+            await store.send(.binding(.set(\.createPassword, password))) { $0.createForm?.password = password }
         }
     }
 
@@ -138,6 +138,21 @@ struct APITokensFeatureTests {
             $0.phase = .loaded
         }
         #expect(attempts.value == 2)
+    }
+
+    @Test("A token's expiry is judged at the moment the row draws")
+    func expiryFollowsTheClockAtDrawTime() throws {
+        let state = APITokensFeature.State(serverURL: serverURL, tokens: [nightly])
+        let iso = try #require(nightly.expiresAt)
+        let expiry = try #require(ServerTimestamp.date(from: iso))
+        let before = withDependencies { $0.date = .constant(MockDate.date) } operation: {
+            nightly.isExpired(now: state.now)
+        }
+        let after = withDependencies { $0.date = .constant(expiry.addingTimeInterval(1)) } operation: {
+            nightly.isExpired(now: state.now)
+        }
+        #expect(!before)
+        #expect(after)
     }
 
     // MARK: Create form
@@ -195,7 +210,10 @@ struct APITokensFeatureTests {
         await store.send(.newTokenTapped) { $0.createForm = APITokensFeature.CreateForm() }
         #expect(!store.state.isCreateEnabled)
 
-        await store.send(.passwordChanged(TestAccount.password)) { $0.createForm?.password = TestAccount.password }
+        await store
+            .send(.binding(.set(\.createPassword, TestAccount.password))) {
+                $0.createForm?.password = TestAccount.password
+            }
         #expect(store.state.isCreateEnabled)
     }
 
@@ -227,15 +245,35 @@ struct APITokensFeatureTests {
     }
 
     @Test
+    func formFieldWritesAreDroppedWhileNoFormIsOpen() async {
+        let store = makeStore()
+
+        await store.send(.binding(.set(\.createName, "ghost")))
+        await store.send(.binding(.set(\.createScope, .write)))
+        await store.send(.binding(.set(\.createExpiry, .never)))
+        await store.send(.binding(.set(\.createPassword, TestAccount.password)))
+        await store.send(.binding(.set(\.renameName, "ghost")))
+
+        #expect(store.state.createName.isEmpty)
+        #expect(store.state.createScope == .read)
+        #expect(store.state.createExpiry == .days90)
+        #expect(store.state.createPassword.isEmpty)
+        #expect(store.state.renameName.isEmpty)
+    }
+
+    @Test
     func createSendsTheTrimmedNameScopeExpiryAndPasswordThenShowsTheSecret() async {
         let issued = IssuedAPIToken(token: nightly, secret: "nxt_abc.def")
         let store = makeStore(create: { issued })
 
         await store.send(.newTokenTapped) { $0.createForm = APITokensFeature.CreateForm() }
-        await store.send(.nameChanged("  nightly  ")) { $0.createForm?.name = "  nightly  " }
-        await store.send(.scopeChanged(.write)) { $0.createForm?.scope = .write }
-        await store.send(.expiryChanged(.never)) { $0.createForm?.expiry = .never }
-        await store.send(.passwordChanged(TestAccount.password)) { $0.createForm?.password = TestAccount.password }
+        await store.send(.binding(.set(\.createName, "  nightly  "))) { $0.createForm?.name = "  nightly  " }
+        await store.send(.binding(.set(\.createScope, .write))) { $0.createForm?.scope = .write }
+        await store.send(.binding(.set(\.createExpiry, .never))) { $0.createForm?.expiry = .never }
+        await store
+            .send(.binding(.set(\.createPassword, TestAccount.password))) {
+                $0.createForm?.password = TestAccount.password
+            }
         await store.send(.createSubmitted) { $0.isWorking = true }
         await store.receive(\.createResponse.success) {
             $0.isWorking = false

@@ -1,5 +1,5 @@
+import ComposableArchitecture
 import CoreModels
-import Dependencies
 import FilesClient
 @testable import FilesFeature
 import Foundation
@@ -8,6 +8,7 @@ import Testing
 import TestUtils
 
 @MainActor
+@Suite(.isolatedDependencies)
 struct VersionsMenuTests {
     private let serverURL = URL(string: TestHost.exampleURLString)!
 
@@ -28,16 +29,32 @@ struct VersionsMenuTests {
         FileItem(name: name, path: TestFolder.docs, dateModified: MockDate.date, size: 1, kind: TestKind.text)
     }
 
-    private func model(versionsEnabled: Bool = true, canSee: Bool = true) -> VersionsModel {
-        withDependencies {
+    private func model(versionsEnabled: Bool = true, canSee: Bool = true) -> StoreOf<VersionsFeature> {
+        store {
             $0.filesClient.serverFeatures = { _ in ServerFeatures(isVersionsEnabled: versionsEnabled) }
             $0.filesClient.fetchVersions = { _, path in
                 Self.history(for: path, canSee: canSee, isEnabled: versionsEnabled)
             }
             $0.filesClient.restoreVersion = { _, _, _ in }
-        } operation: {
-            VersionsModel()
         }
+    }
+
+    private func store(_ prepare: (inout DependencyValues) -> Void) -> StoreOf<VersionsFeature> {
+        withDependencies {
+            prepare(&$0)
+        } operation: {
+            Store(initialState: VersionsFeature.State()) { VersionsFeature() }
+        }
+    }
+
+    private func load(
+        _ store: StoreOf<VersionsFeature>,
+        item: FileItem,
+        serverURL: URL? = nil,
+        account: String
+    ) async {
+        await store.send(.loadRequested(item: item, serverURL: serverURL ?? self.serverURL, account: account))
+            .finish()
     }
 
     @Test("The submenu lists the loaded history; a file nobody loaded offers only Show All Versions")
@@ -46,10 +63,10 @@ struct VersionsMenuTests {
         let item = Self.file(TestFile.aText)
         let other = Self.file(TestFile.bText)
 
-        await model.load(item: item, serverURL: serverURL, account: Constants.account)
+        await load(model, item: item, account: Constants.account)
 
-        #expect(model.menuPhase(for: item) == .loaded(Self.history(for: item.id)))
-        #expect(model.menuPhase(for: other) == .unloaded)
+        #expect(model.state.menuPhase(for: item) == .loaded(Self.history(for: item.id)))
+        #expect(model.state.menuPhase(for: other) == .unloaded)
     }
 
     @Test("No submenu when the server keeps no versions, for folders, or when a share hides them")
@@ -65,104 +82,99 @@ struct VersionsMenuTests {
         let off = model(versionsEnabled: false)
         let hidden = model(canSee: false)
 
-        await off.load(item: item, serverURL: serverURL, account: Constants.account)
-        await hidden.load(item: item, serverURL: serverURL, account: Constants.account)
+        await load(off, item: item, account: Constants.account)
+        await load(hidden, item: item, account: Constants.account)
 
-        #expect(off.menuPhase(for: item) == .hidden)
-        #expect(off.menuPhase(for: folder) == .hidden)
-        #expect(hidden.menuPhase(for: item) == .hidden)
+        #expect(off.state.menuPhase(for: item) == .hidden)
+        #expect(off.state.menuPhase(for: folder) == .hidden)
+        #expect(hidden.state.menuPhase(for: item) == .hidden)
     }
 
     @Test("Versions switched off or on while the app runs show on the next file loaded")
     func theSubmenuFollowsTheServerSwitch() async {
         let isEnabled = LockIsolated(true)
-        let model = withDependencies {
+        let model = store {
             $0.filesClient.serverFeatures = { _ in ServerFeatures(isVersionsEnabled: true) }
             $0.filesClient.fetchVersions = { _, path in Self.history(for: path, isEnabled: isEnabled.value) }
-        } operation: {
-            VersionsModel()
         }
         let first = Self.file(TestFile.aText)
         let second = Self.file(TestFile.bText)
 
-        await model.load(item: first, serverURL: serverURL, account: Constants.account)
+        await load(model, item: first, account: Constants.account)
         isEnabled.setValue(false)
-        await model.load(item: second, serverURL: serverURL, account: Constants.account)
-        #expect(model.menuPhase(for: second) == .hidden)
+        await load(model, item: second, account: Constants.account)
+        #expect(model.state.menuPhase(for: second) == .hidden)
 
         isEnabled.setValue(true)
-        await model.load(item: first, serverURL: serverURL, account: Constants.account)
-        #expect(model.menuPhase(for: first) != .hidden)
+        await load(model, item: first, account: Constants.account)
+        #expect(model.state.menuPhase(for: first) != .hidden)
     }
 
     @Test("A menu restore on another row refreshes that row, keeps the selection's history and tells the window")
     func aMenuRestoreOnAnotherRowKeepsTheSelection() async throws {
         let model = model()
-        let reported = LockIsolated<String?>(nil)
-        model.onMenuSuccess = { reported.setValue($0) }
         let other = Self.file(TestFile.bText)
         let selected = Self.file(TestFile.aText)
-        await model.load(item: other, serverURL: serverURL, account: Constants.account)
-        await model.load(item: selected, serverURL: serverURL, account: Constants.account)
-        let version = try #require(model.history(for: other)?.versions.first)
+        await load(model, item: other, account: Constants.account)
+        await load(model, item: selected, account: Constants.account)
+        let version = try #require(model.state.history(for: other)?.versions.first)
 
-        model.beginRestore(version, of: other)
-        await model.restoreConfirmed(version)?.value
+        model.send(.restoreTapped(version, of: other))
+        await model.send(.restoreConfirmed(version)).finish()
 
-        #expect(model.restoreTarget == nil)
-        #expect(model.history?.versions.first?.id == selected.id)
-        #expect(model.history(for: other)?.versions.first?.id == other.id)
-        #expect(reported.value == L10n.FileInfo.versionRestored(other.name))
-        #expect(model.statusMessage == nil)
+        #expect(model.state.restoreTarget == nil)
+        #expect(model.state.history?.versions.first?.id == selected.id)
+        #expect(model.state.history(for: other)?.versions.first?.id == other.id)
+        #expect(model.state.menuNotice?.message == L10n.FileInfo.versionRestored(other.name))
+        #expect(model.state.menuNotice?.kind == .success)
+        #expect(model.state.statusMessage == nil)
     }
 
     @Test("A failed change from the menu is reported to the window, not under the inspector")
     func aMenuFailureGoesToTheWindow() async throws {
-        let reported = LockIsolated<String?>(nil)
-        let model = withDependencies {
+        let model = store {
             $0.filesClient.serverFeatures = { _ in ServerFeatures(isVersionsEnabled: true) }
             $0.filesClient.fetchVersions = { _, path in Self.history(for: path) }
             $0.filesClient.copyVersion = { _, _, _, _ in
                 throw FilesClientError.serverMessage(statusCode: 403, message: Constants.refusal)
             }
-        } operation: {
-            VersionsModel()
         }
-        model.onMenuFailure = { reported.setValue($0) }
         let item = Self.file(TestFile.aText)
-        await model.load(item: item, serverURL: serverURL, account: Constants.account)
-        let version = try #require(model.history?.versions.first)
+        await load(model, item: item, account: Constants.account)
+        let version = try #require(model.state.history?.versions.first)
 
-        await model.saveCopy(version, of: item)?.value
+        await model.send(.saveCopyTapped(version, of: item)).finish()
 
-        #expect(reported.value == Constants.refusal)
-        #expect(model.errorMessage == nil)
+        #expect(model.state.menuNotice?.message == Constants.refusal)
+        #expect(model.state.menuNotice?.kind == .failure)
+        #expect(model.state.errorMessage == nil)
     }
 
     @Test("Another account on the same server starts with no remembered histories")
     func switchingAccountForgetsHistories() async {
         let model = model()
         let item = Self.file(TestFile.aText)
-        await model.load(item: item, serverURL: serverURL, account: Constants.account)
+        await load(model, item: item, account: Constants.account)
 
-        await model.load(item: Self.file(TestFile.bText), serverURL: serverURL, account: Constants.otherAccount)
+        await load(model, item: Self.file(TestFile.bText), account: Constants.otherAccount)
 
-        #expect(model.history(for: item) == nil)
+        #expect(model.state.history(for: item) == nil)
     }
 
     @Test("Another server starts with no remembered histories")
     func switchingServerForgetsHistories() async {
         let model = model()
         let item = Self.file(TestFile.aText)
-        await model.load(item: item, serverURL: serverURL, account: Constants.account)
+        await load(model, item: item, account: Constants.account)
 
-        await model.load(
+        await load(
+            model,
             item: Self.file(TestFile.bText),
             serverURL: Constants.otherServer,
             account: Constants.account
         )
 
-        #expect(model.history(for: item) == nil)
+        #expect(model.state.history(for: item) == nil)
     }
 }
 

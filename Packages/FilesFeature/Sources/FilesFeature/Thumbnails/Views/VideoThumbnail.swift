@@ -1,4 +1,5 @@
 import AVFoundation
+import ComposableArchitecture
 import DesignSystem
 import SwiftUI
 #if os(iOS)
@@ -29,6 +30,7 @@ struct VideoThumbnailView: View {
     }
 
     @State private var phase: FramePhase = .loading
+    @Dependency(\.thumbnailLoader) private var thumbnailLoader
 
     private var frame: PlatformImage? {
         if case let .loaded(image) = phase {
@@ -60,7 +62,7 @@ struct VideoThumbnailView: View {
         .frame(width: size, height: size)
         .clipShape(RoundedRectangle(cornerRadius: .radiusSmall))
         .task(id: url) {
-            if let image = await Self.firstFrame(of: url, maxPixelSize: size * Constants.renderScale) {
+            if let image = await thumbnailLoader.videoFrame(url, size * Constants.renderScale) {
                 phase = .loaded(image)
             } else if !Task.isCancelled {
                 // A cancelled generate (row scrolled away) is not a failure; leave the

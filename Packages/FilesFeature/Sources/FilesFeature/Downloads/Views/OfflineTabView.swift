@@ -29,25 +29,16 @@ struct OfflineTabView: FileListModeView {
     let offlineStore: StoreOf<OfflineManageFeature>
     /// Favorites, so a pinned favorite folder keeps its icon and color.
     var favorites: IdentifiedArrayOf<Favorite> = []
-    /// The offline run's phase, kept here so the list updates per phase, not per progress tick.
-    @State var offlinePhase = OfflineDownloadProgress.Phase.idle
     /// The same list or grid choice as Browse and Favorites, so a folder opened from this tab keeps it.
     @AppStorage(AppStorageKeys.browseViewMode) var viewModeRaw = FileListViewMode.list.rawValue
 
-    @State var previewedDownload: LocalDownload?
-    @State var isSortSheetPresented = false
     @Namespace var previewTransition
     @State var sourceVisibility = PreviewSourceVisibility()
     @Environment(\.isRegularLayout) var isRegularLayout
 
     /// The pinned items to show: filtered by the search text and ordered like the downloads.
     var displayedPinned: [OfflinePinnedRootUsage] {
-        OfflineTabFeature.displayedPinned(
-            offlineStore.usages,
-            searchQuery: store.searchQuery,
-            sortOption: store.sortOption,
-            sortDirection: store.sortDirection
-        )
+        store.state.displayedPinned(from: offlineStore.usages)
     }
 
     func pinnedTapped(_ root: OfflinePinnedRoot) {
@@ -105,7 +96,7 @@ struct OfflineTabView: FileListModeView {
                     store: store,
                     offlineStore: offlineStore,
                     pinned: displayedPinned
-                ) { previewedDownload = $0 }
+                ) { store.send(.downloadPreviewTapped($0)) }
             )
             // No refresh control: the tab lists what is on the device, read again on appear and
             // whenever an offline run finishes; there is nothing on the server to sync.
@@ -137,7 +128,7 @@ struct OfflineTabView: FileListModeView {
                             hasItems: !store.downloads.isEmpty || !offlineStore.isEmpty,
                             pinnedPaths: displayedPinned.map(\.root.path),
                             isGridView: viewMode == .grid,
-                            onSort: { isSortSheetPresented = true },
+                            onSort: { store.send(.sortSheetTapped) },
                             onToggleViewMode: {
                                 withAnimation(DSMotion.contentReveal) {
                                     viewModeRaw = viewMode.toggled.rawValue
@@ -146,7 +137,7 @@ struct OfflineTabView: FileListModeView {
                         )
                     }
                 }
-                .modifier(OfflineSortSheet(store: store, isPresented: $isSortSheetPresented))
+                .modifier(OfflineSortSheet(store: store, isPresented: $store.isSortSheetPresented))
             #endif
                 .selectModeChrome(isSelecting: store.isSelecting)
                 .prefersToolbarItemsInVerticalBar()
@@ -154,8 +145,8 @@ struct OfflineTabView: FileListModeView {
                     // The bar's actions only once something is picked, never greyed out over nothing.
                     if !isPadTable, store.isSelecting, store.selectedCount > 0 {
                         OfflineSelectionToolbar(
-                            selectedPinnedPaths: displayedPinned.map(\.root.path)
-                                .filter(store.selectedPinnedPaths.contains),
+                            selectedPinnedPaths: store.state
+                                .selectedPinnedPaths(among: displayedPinned.map(\.root.path)),
                             selectedDownloadURLs: store.selectedDownloadURLs,
                             onRemoveFromOffline: { offlineStore.send(.removeSelectionTapped(paths: $0)) },
                             onDelete: { store.send(.bulkDeleteTapped) }
@@ -179,20 +170,14 @@ struct OfflineTabView: FileListModeView {
                     zoom: zoom,
                     onViewShares: { store.send(.viewSharesFromPreviewTapped) }
                 ))
-                .fullScreenCover(item: $previewedDownload) { download in
+                .fullScreenCover(item: $store.previewedDownload) { download in
                     ZoomingPreview(sourceID: download.id, context: zoom) {
                         FilePreviewContainerView(
                             fileURL: download.url,
                             errorMessage: nil,
-                            onDismiss: { previewedDownload = nil },
-                            onRename: {
-                                previewedDownload = nil
-                                store.send(.renameTapped(download))
-                            },
-                            onDelete: {
-                                previewedDownload = nil
-                                store.send(.deleteTapped(download))
-                            }
+                            onDismiss: { store.send(.binding(.set(\.previewedDownload, nil))) },
+                            onRename: { store.send(.renameTapped(download)) },
+                            onDelete: { store.send(.deleteTapped(download)) }
                         )
                     }
                 }
@@ -216,13 +201,9 @@ struct OfflineTabView: FileListModeView {
                         store.send(.shownPinnedPathsChanged(paths))
                     }
                 }
-                .onOfflinePhaseChange(isInitial: true) { offlinePhase = $0 }
+                .onOfflinePhaseChange(isInitial: true) { store.send(.offlineRunPhaseChanged($0)) }
                 // Only a run finishing while the tab is up reads it again; `.task` covers appearing.
-                .onOfflinePhaseChange { phase in
-                    if phase == .completed {
-                        Task { @MainActor in offlineStore.send(.onAppear) }
-                    }
-                }
+                .onOfflinePhaseChange { offlineStore.send(.offlineRunPhaseChanged($0)) }
                 .paneContentInset()
         } destination: { pushed in
             BrowseContentView(store: pushed)

@@ -127,6 +127,9 @@ struct FileUndoTests {
             $0.transferProgress = nil
             $0.pendingTransferRetry = nil
             $0.transferSuccessMessage = BrowseFixtures.onScreenTransferMessage(L10n.Browse.transferCopied(1))
+            if let toast = BrowseFixtures.onScreenTransferToast(L10n.Browse.transferCopied(1)) {
+                $0.toast.raise(toast)
+            }
             $0.items = IdentifiedArray(uniqueElements: [misc, copy])
             $0.$undoStack.withLock { $0 = [FileUndoEntry(.created([copy]))] }
             $0.selectedItemIDs = [copy.id]
@@ -169,6 +172,7 @@ struct FileUndoTests {
             $0.transferProgress = nil
             $0.pendingTransferRetry = nil
             $0.transferSuccessMessage = L10n.Browse.transferMoved(1)
+            $0.toast.raise(.transferred(L10n.Browse.transferMoved(1), canUndo: true))
             $0.items = IdentifiedArray(uniqueElements: [archive])
             $0.$undoStack.withLock { $0 = [movedEntry] }
         }

@@ -43,6 +43,6 @@ struct BrowseTabTrashTests {
         await store.send(.trash(.presented(.delegate(.openPath(path: "", title: "Browse"))))) {
             $0.trash = nil
         }
-        await store.receive(\.navigateToDirectory)
+        await store.receive(\.directoryOpenRequested)
     }
 }

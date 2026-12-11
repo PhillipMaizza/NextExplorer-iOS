@@ -82,6 +82,7 @@ struct BrowseMoveAndUploadReviewTests {
             $0.transferProgress = nil
             $0.pendingTransferRetry = nil
             $0.transferSuccessMessage = L10n.Browse.transferCopied(1)
+            $0.toast.raise(.transferred(L10n.Browse.transferCopied(1), canUndo: true))
             $0.$undoStack.withLock {
                 $0.record(FileUndoEntry(.created([BrowseFixtures.file(TestFile.aText, in: TestFolder.archive)])))
             }
@@ -142,6 +143,7 @@ struct BrowseMoveAndUploadReviewTests {
             $0.transferProgress = nil
             $0.pendingTransferRetry = nil
             $0.transferSuccessMessage = message
+            $0.toast.raise(.transferred(message, canUndo: true))
             $0.$undoStack.withLock {
                 $0.record(FileUndoEntry(.moved(moved.map {
                     FileUndoEntry.MovedItem(

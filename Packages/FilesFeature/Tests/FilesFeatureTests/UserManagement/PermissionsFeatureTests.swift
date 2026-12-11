@@ -84,6 +84,24 @@ struct PermissionsFeatureTests {
     // MARK: Loading
 
     @Test
+    func retryTappedFetchesThePermissionsAgain() async {
+        let perms = permissions()
+        var state = PermissionsFeature.State(serverURL: serverURL, item: file())
+        state.phase = .failed("offline")
+        let store = makeStore(state, fetch: { perms })
+
+        await store.send(.retryTapped) { $0.phase = .loading }
+        await store.receive(\.permissionsResponse.success) {
+            $0.phase = .loaded
+            $0.permissions = perms
+            $0.grid = [.owner: [.read, .write, .execute], .group: [.read, .execute], .others: [.read, .execute]]
+            $0.numericDraft = TestMode.standardDirectory
+            $0.ownerDraft = TestAccount.username
+            $0.groupDraft = TestUser.staff
+        }
+    }
+
+    @Test
     func onAppearLoadsPermissionsAndSeedsTheGridAndDrafts() async {
         let perms = permissions()
         let store = makeStore(PermissionsFeature.State(serverURL: serverURL, item: file()), fetch: { perms })

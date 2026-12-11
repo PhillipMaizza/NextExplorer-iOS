@@ -39,6 +39,7 @@ extension OfflineTabFeature {
             return .none
 
         case let .deleteTapped(download):
+            state.previewedDownload = nil
             state.deleteConfirmationItem = download
             return .none
 
@@ -65,6 +66,7 @@ extension OfflineTabFeature {
             return .none
 
         case let .renameTapped(download):
+            state.previewedDownload = nil
             state.renameItem = download
             return .none
 
@@ -339,10 +341,35 @@ extension OfflineTabFeature {
         case .path(.element(id: _, action: .delegate(.directoryContentsChanged))):
             return .merge(state.path.ids.map { .send(.path(.element(id: $0, action: .refreshButtonTapped))) })
 
+        case let .downloadPreviewTapped(download):
+            state.previewedDownload = download
+            return .none
+
+        case let .offlineRunPhaseChanged(phase):
+            state.offlineRunPhase = phase
+            return .none
+
+        case let .inspectedLocalFileRequested(row):
+            state.inspectedLocalFile = nil
+            return resolveLocalFile(of: row)
+
+        case let .inspectedLocalFileResolved(rowID, url):
+            state.inspectedLocalFile = InspectedLocalFile(rowID: rowID, url: url)
+            return .none
+
+        case let .sortHeaderTapped(option):
+            state.sortDirection = state.sortDirection.afterTapping(option, current: state.sortOption)
+            state.sortOption = option
+            return .none
+
+        case .sortSheetTapped:
+            state.isSortSheetPresented = true
+            return .none
+
         case .offlineAvailabilityChanged:
             return .merge(
                 state.path.ids
-                    .map { .send(.path(.element(id: $0, action: .computeOfflineAvailability))) }
+                    .map { .send(.path(.element(id: $0, action: .offlineAvailabilityRequested))) }
             )
 
         case .path, .delegate:

@@ -47,6 +47,11 @@ struct BrowseTrashUndoTests {
             $0.isPerformingFileAction = false
             $0.items = [notes]
             $0.trashNotice = .init(count: 1, sequence: 1)
+            #if os(macOS)
+                $0.toast.raise(.movedToTrash(count: 1, canUndo: true))
+            #else
+                $0.toast.raise(.movedToTrash(count: 1, canUndo: false))
+            #endif
             $0.$undoStack.withLock { $0 = [trashed] }
         }
     }
@@ -119,6 +124,7 @@ struct BrowseTrashUndoTests {
         await store.receive(\.undoResponse.failure) {
             $0.isPerformingFileAction = false
             $0.fileActionErrorMessage = L10n.Trash.failureBlocked
+            $0.toast.raise(.warning(L10n.Trash.failureBlocked))
         }
         await store.receive(.delegate(.directoryContentsChanged))
         #expect(store.state.redoStack.isEmpty)

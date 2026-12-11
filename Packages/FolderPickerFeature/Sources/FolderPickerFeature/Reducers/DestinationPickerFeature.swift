@@ -1,0 +1,316 @@
+import ComposableArchitecture
+import CoreModels
+import DesignSystem
+import FilesClient
+import Foundation
+import Localization
+
+/// The modal folder chooser presented for "Move" and "Upload". Navigates the same
+/// `GET /api/browse` tree `BrowseFeature` uses, folders only, in place. It never performs the
+/// action itself: confirming hands the chosen path back to `BrowseFeature` via
+/// `delegate(.confirmed(destination:))`, which owns the transfer / upload effect.
+@Reducer
+public struct DestinationPickerFeature {
+    enum Constants {
+        static let searchLimit = 50
+    }
+
+    public enum Purpose: Equatable, Sendable {
+        case move, copy, upload, restore, replaceFile, launchFolder
+
+        var isPickingFile: Bool {
+            self == .replaceFile
+        }
+    }
+
+    public enum Action: Equatable, Sendable {
+        case onAppear
+        case foldersResponse(Result<BrowseResult, FilesClientError>)
+        case locationsResponse([FileItem])
+        case locationTapped(String)
+        case newFolderTapped
+        case newFolderConfirmed
+        case newFolder(PresentationAction<NewFolderFeature.Action>)
+        case newFolderResponse(Result<FileItem, FilesClientError>)
+        case personalSpaceAvailable
+        case searchQueryChanged(String)
+        case searchResultsResponse(Result<[SearchResultItem], FilesClientError>, term: String)
+        case searchResultTapped(SearchResultItem)
+        case recentsResponse([String])
+        case recentTapped(String)
+        case folderTapped(FileItem)
+        /// `.replaceFile`: the row now highlighted, a file to pick or a folder to ignore.
+        case rowSelected(String?)
+        case rowOpened(String)
+        case rowDoubleClicked(String)
+        /// A breadcrumb segment tap: jump straight to `path` (same behavior as the bottom
+        /// `BrowseBreadcrumbBar`).
+        case breadcrumbTapped(path: String)
+        case backTapped
+        case retryTapped
+        case confirmTapped
+        case cancelTapped
+        case delegate(Delegate)
+
+        public enum Delegate: Equatable, Sendable {
+            case confirmed(destination: String)
+            case cancelled
+        }
+    }
+
+    @Dependency(\.filesClient) var filesClient
+    @Dependency(\.continuousClock) var clock
+    enum CancelID { case load, search, recents, locations, newFolder }
+
+    public init() {}
+
+    public var body: some ReducerOf<Self> {
+        Reduce { state, action in
+            switch action {
+            case .onAppear:
+                guard state.folders.isEmpty, state.phase.errorMessage == nil,
+                      state.phase != .loading else { return .none }
+                // One after the other: the folders are what the user is waiting for, and a fixed order
+                // keeps the two answers from racing each other.
+                return .concatenate(load(&state), loadRecents(state), loadLocations(state))
+
+            case .retryTapped:
+                return load(&state)
+
+            case let .foldersResponse(.success(result)):
+                state.phase = .loaded
+                state.currentAccess = result.access
+                state.shareName = result.shareInfo?.name
+                state.folders = IdentifiedArray(uniqueElements: Self.choices(from: result.items, for: state))
+                state.files = state.purpose.isPickingFile || state.purpose == .launchFolder || state.directoryPath
+                    .isEmpty
+                    ? []
+                    : result.items.filter { !$0.isDirectory }.sorted(by: Self.byName)
+                state.selectedFilePath = state.pendingFileSelection.flatMap { state.folders[id: $0] }
+                    .flatMap { $0.isDirectory ? nil : $0.id }
+                state.pendingFileSelection = nil
+                if let path = state.selectedFilePath {
+                    state.highlightedRow = path
+                }
+                return .none
+
+            case .personalSpaceAvailable:
+                guard state.phase == .loaded, state.directoryPath.isEmpty, !state.purpose.isPickingFile,
+                      state.folders[id: PersonalSpace.rootPath] == nil else { return .none }
+                state.folders.insert(Self.personalSpaceFolder, at: 0)
+                return .none
+
+            case let .foldersResponse(.failure(error)):
+                state
+                    .phase = .failed(
+                        error == .sessionExpired
+                            ? L10n.Error.sessionExpired
+                            : L10n.Browse.destinationPickerLoadFailed
+                    )
+                return .none
+
+            case let .searchQueryChanged(query):
+                // A typed space or a resent binding leaves the term unchanged: the pending
+                // search keeps its debounce instead of starting over.
+                let isNewTerm = SearchTerm(query) != SearchTerm(state.searchQuery)
+                let queryChanged = query != state.searchQuery
+                state.searchQuery = query
+                if queryChanged {
+                    clearHighlight(&state)
+                }
+                guard isNewTerm else { return .none }
+                state.selectedFolderPath = nil
+                return search(&state)
+
+            case let .searchResultsResponse(_, term) where term != SearchTerm(state.searchQuery).text:
+                return state.searchPhase == .loading ? search(&state, isDebounced: false) : .none
+
+            case let .searchResultsResponse(.success(results), _):
+                state.searchPhase = .loaded
+                let source = state.purpose.isPickingFile ? state.items.first?.id : nil
+                state.searchResults = IdentifiedArray(
+                    uniqueElements: results
+                        .filter { ($0.isDirectory || state.purpose.isPickingFile) && $0.id != source }
+                        .sorted(by: Self.byName)
+                )
+                return .none
+
+            case let .searchResultsResponse(.failure(error), _):
+                state.searchResults = []
+                state.searchPhase = .failed(
+                    error == .sessionExpired
+                        ? L10n.Error.sessionExpired
+                        : L10n.Browse.searchFailed
+                )
+                return .none
+
+            case let .searchResultTapped(result):
+                return open(result, in: &state)
+
+            case let .folderTapped(folder):
+                guard folder.isDirectory else { return .none }
+                return drill(&state, into: folder.id)
+
+            case let .recentsResponse(paths):
+                // Paths come from the server; a blank or repeated one would only break the list.
+                state.recents = paths.reduce(into: []) { result, path in
+                    if !path.isEmpty, !result.contains(path) {
+                        result.append(path)
+                    }
+                }
+                return .none
+
+            case let .locationsResponse(locations):
+                state.locations = locations
+                return .none
+
+            case let .locationTapped(path), let .recentTapped(path):
+                guard path != state.directoryPath else { return .none }
+                return drill(&state, into: path)
+
+            case .newFolderTapped:
+                guard state.canCreateFolder else { return .none }
+                state.newFolder = NewFolderFeature.State()
+                return .none
+
+            case .newFolder(.dismiss):
+                return .cancel(id: CancelID.newFolder)
+
+            case .newFolder:
+                return .none
+
+            case .newFolderConfirmed:
+                guard let draft = state.newFolder, draft.canCreate else { return .none }
+                state.newFolder?.phase = .loading
+                let serverURL = state.serverURL
+                let path = state.directoryPath
+                let name = draft.trimmedName
+                let filesClient = filesClient
+                return .run { send in
+                    try await send(.newFolderResponse(apiResult { try await filesClient.createFolder(
+                        serverURL,
+                        path,
+                        name
+                    ) }))
+                }
+                .cancellable(id: CancelID.newFolder, cancelInFlight: true)
+
+            case let .newFolderResponse(.success(folder)):
+                state.newFolder = nil
+                guard folder.path == state.directoryPath else { return .none }
+                #if os(iOS)
+                    return drill(&state, into: folder.id)
+                #else
+                    state.folders[id: folder.id] = folder
+                    state.folders.sort(by: Self.byName)
+                    state.searchQuery = ""
+                    state.selectedFolderPath = folder.id
+                    state.highlightedRow = folder.id
+                    return .none
+                #endif
+
+            case let .newFolderResponse(.failure(error)):
+                state.newFolder?.phase = .failed(error.userMessage)
+                return .none
+
+            case let .breadcrumbTapped(path):
+                guard path != state.directoryPath else { return .none }
+                truncateHistory(&state, to: path)
+                return go(&state, to: path)
+
+            case .backTapped:
+                guard let previous = state.navigationHistory.popLast() else { return .none }
+                return go(&state, to: previous)
+
+            case let .rowSelected(id):
+                state.highlightedRow = id
+                selectRow(id, in: &state)
+                return .none
+
+            case let .rowOpened(id):
+                return openRow(id, in: &state)
+
+            case let .rowDoubleClicked(id):
+                guard !state.showsSearchResults, let folder = state.folders[id: id], !folder.isDirectory else {
+                    return openRow(id, in: &state)
+                }
+                selectRow(folder.id, in: &state)
+                if let path = state.selectedFilePath {
+                    state.highlightedRow = path
+                }
+                return confirmation(for: state)
+
+            case .confirmTapped:
+                return confirmation(for: state)
+
+            case .cancelTapped:
+                return .send(.delegate(.cancelled))
+
+            case .delegate:
+                return .none
+            }
+        }
+        .ifLet(\.$newFolder, action: \.newFolder) { NewFolderFeature() }
+    }
+
+    private func open(_ result: SearchResultItem, in state: inout State) -> Effect<Action> {
+        guard result.isDirectory else {
+            // A file found while replacing one: open its folder and pick it once listed.
+            let effect = drill(&state, into: result.path)
+            state.pendingFileSelection = result.id
+            return effect
+        }
+        return drill(&state, into: result.id)
+    }
+
+    private func openRow(_ id: String, in state: inout State) -> Effect<Action> {
+        if state.showsSearchResults {
+            guard let result = state.searchResults[id: id] else { return .none }
+            return open(result, in: &state)
+        }
+        guard let folder = state.folders[id: id], folder.isDirectory else { return .none }
+        return drill(&state, into: folder.id)
+    }
+
+    func clearHighlight(_ state: inout State) {
+        guard state.highlightedRow != nil else { return }
+        state.highlightedRow = nil
+        selectRow(nil, in: &state)
+    }
+
+    private func selectRow(_ id: String?, in state: inout State) {
+        switch state.purpose {
+        case .replaceFile:
+            state.selectedFilePath = id.flatMap { state.folders[id: $0] }
+                .flatMap { $0.isDirectory ? nil : $0.id }
+        case .move, .copy, .launchFolder:
+            state.selectedFolderPath = id.flatMap { path in
+                let isFolder = state.folders[id: path]?.isDirectory ?? state.searchResults[id: path]?
+                    .isDirectory
+                return isFolder == true ? path : nil
+            }
+        case .upload, .restore:
+            break
+        }
+    }
+
+    private func confirmation(for state: State) -> Effect<Action> {
+        guard state.canConfirm else { return .none }
+        switch state.purpose {
+        case .replaceFile:
+            return state.selectedFilePath.map { .send(.delegate(.confirmed(destination: $0))) } ?? .none
+        case .move, .copy, .launchFolder:
+            return .send(.delegate(.confirmed(destination: state.transferDestination)))
+        case .upload, .restore:
+            return .send(.delegate(.confirmed(destination: state.directoryPath)))
+        }
+    }
+}
+
+/// Folder listings and folder search results, both sorted by name in the picker.
+protocol FolderNamed {
+    var name: String { get }
+}
+
+extension FileItem: FolderNamed {}
+extension SearchResultItem: FolderNamed {}

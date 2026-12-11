@@ -299,3 +299,15 @@ struct MorphingButtonChrome: Animatable, ViewModifier {
             .overlay(Capsule().strokeBorder(borderColor, lineWidth: .borderWidthHairline))
     }
 }
+
+#Preview("Button styles") {
+    VStack(spacing: .space12) {
+        ForEach(DSButtonStyle.allCases, id: \.self) { style in
+            DSButton(String(describing: style).capitalized, style: style) {}
+        }
+        DSButton("Loading", isLoading: true) {}
+        DSButton("Disabled") {}
+            .disabled(true)
+    }
+    .padding(.space24)
+}

@@ -118,4 +118,65 @@ extension CreateShareLinkFeatureTests {
         )
         #expect(state.isWritable(item) == isWritable)
     }
+
+    @Test(arguments: [
+        (CreateShareLinkFeature.CopiedField.shareLink, "\(TestHost.serverURLString)/share/TOK123"),
+        (.directLink, "\(TestHost.serverURLString)/api/share/TOK123/file?mode=download"),
+    ])
+    func copyingAFieldPutsExactlyItsLinkOnThePasteboard(
+        field: CreateShareLinkFeature.CopiedField,
+        expected: String
+    ) async {
+        let clock = TestClock()
+        let copied = LockIsolated<[String]>([])
+        var state = makeState()
+        state.step = .created(makeCreated())
+        state.directLinkMode = .download
+        let store = TestStore(initialState: state) {
+            CreateShareLinkFeature()
+        } withDependencies: {
+            $0.continuousClock = clock
+            $0.pasteboard = PasteboardClient(copy: { text in copied.withValue { $0.append(text) } })
+        }
+
+        await store.send(.copyTapped(field)) { $0.copied = field }
+        await clock.advance(by: .seconds(CreateShareLinkFeature.copyFeedbackSeconds))
+        await store.receive(.copyFeedbackExpired) { $0.copied = nil }
+        #expect(copied.value == [expected])
+    }
+
+    @Test
+    func theSummaryNamesTheChosenPeopleOrFallsBackToSpecificPeople() {
+        var state = makeState()
+        #expect(state.recipientNames == L10n.CreateShare.summarySpecificPeople)
+        state.shareableUsers = [.janeDoeFixture, .jamieFixture]
+        state.selectedUserIDs = [User.jamieFixture.id]
+        #expect(state.recipients == [.jamieFixture])
+        #expect(state.recipientNames == "Jamie")
+        state.selectedUserIDs = [User.jamieFixture.id, User.janeDoeFixture.id]
+        #expect(state.recipients == [.janeDoeFixture, .jamieFixture])
+    }
+
+    @Test
+    func theSummaryShowsAnExpiryOnlyWhenTheCreatedLinkHasOne() {
+        var state = makeState()
+        #expect(state.expiryText == nil)
+        state.step = .created(makeCreated())
+        #expect(state.expiryText == nil)
+        state.step = .created(makeCreated(expiresAt: now))
+        #expect(state.expiryText?.contains("2023") == true)
+        #expect(state.shareLinkText == "\(TestHost.serverURLString)/share/TOK123")
+    }
+
+    @Test(arguments: [(0.0, true), (60.0, true), (TimeInterval.day, false)])
+    func theChipShowsTheTimeOnlyForALinkThatExpiresTheSameDay(offset: TimeInterval, showsTime: Bool) {
+        let expiresAt = now.addingTimeInterval(offset)
+        let share = makeCreated(expiresAt: expiresAt).share
+        let dateOnly = expiresAt.formatted(date: .abbreviated, time: .omitted)
+
+        let text = share.expiryChipText(now: now)
+
+        #expect((text != dateOnly) == showsTime)
+        #expect(makeCreated().share.expiryChipText(now: now) == nil)
+    }
 }

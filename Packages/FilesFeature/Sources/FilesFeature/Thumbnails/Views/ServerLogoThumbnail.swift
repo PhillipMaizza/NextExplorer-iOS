@@ -20,7 +20,7 @@ struct ServerLogoThumbnail: View {
     @State private var fetched: PlatformImage?
     @State private var overrideImage: PlatformImage?
     @Environment(\.displayScale) private var displayScale
-    @Dependency(\.networkClient) private var networkClient
+    @Dependency(\.thumbnailLoader) private var thumbnailLoader
 
     private var maxPixelDimension: CGFloat {
         size * displayScale
@@ -55,10 +55,7 @@ struct ServerLogoThumbnail: View {
             overrideImage = nil
             return
         }
-        let target = maxPixelDimension
-        let image = await Task.detached(priority: .utility) {
-            ImageDownsampling.image(from: overrideImageData, maxPixelDimension: target)
-        }.value
+        let image = await thumbnailLoader.decoded(overrideImageData, maxPixelDimension)
         if !Task.isCancelled {
             overrideImage = image
         }
@@ -69,14 +66,8 @@ struct ServerLogoThumbnail: View {
             fetched = nil
             return
         }
-        guard
-            let (data, response) = try? await networkClient.send(URLRequest(url: url)),
-            HTTPStatus.success ~= response.statusCode
-        else { return }
-        let target = maxPixelDimension
-        let image = await Task.detached(priority: .utility) {
-            ImageDownsampling.image(from: data, maxPixelDimension: target)
-        }.value
+        guard let data = await thumbnailLoader.serverLogo(url) else { return }
+        let image = await thumbnailLoader.decoded(data, maxPixelDimension)
         if !Task.isCancelled {
             fetched = image
         }

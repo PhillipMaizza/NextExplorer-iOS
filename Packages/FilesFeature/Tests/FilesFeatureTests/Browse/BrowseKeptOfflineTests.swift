@@ -144,7 +144,10 @@ struct BrowseKeptOfflineTests {
         let store = BrowseFixtures.store(state) { $0.offlineFileStore = .inMemory() }
 
         await store.send(.keptShareTapped([keptPhoto]))
-        await store.receive(\.keptShareResolved) { $0.fileActionErrorMessage = L10n.Offline.shareNotKept }
+        await store.receive(\.keptShareResolved) {
+            $0.fileActionErrorMessage = L10n.Offline.shareNotKept
+            $0.toast.raise(.warning(L10n.Offline.shareNotKept))
+        }
     }
 
     @Test("A saved listing and the kept one merge, the saved entry winning for a file in both")

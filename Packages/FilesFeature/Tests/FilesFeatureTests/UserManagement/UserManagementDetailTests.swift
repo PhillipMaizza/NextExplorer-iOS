@@ -164,7 +164,8 @@ struct UserManagementDetailTests: UserManagementTestSupport {
             return unchanged
         })
 
-        await store.send(.editDisplayNameChanged(TestValue.renamed)) { $0.editDisplayName = TestValue.renamed }
+        await store
+            .send(.binding(.set(\.editDisplayName, TestValue.renamed))) { $0.editDisplayName = TestValue.renamed }
         await store.send(.saveProfileTapped) { $0.running.insert(.savingProfile) }
         await store.send(.detailDismissed) {
             $0.detailUserID = nil

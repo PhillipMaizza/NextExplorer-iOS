@@ -24,7 +24,7 @@ struct MainTabSessionStartTests: MainTabTestSupport {
             $0.filesClient.fetchPreferences = { _ in UserPreferences() }
         }
 
-        await store.send(.observeConnectivity) {
+        await store.send(.task) {
             $0.$offlineProgress.withLock { $0 = OfflineDownloadProgress() }
         }
         await store.receive(\.settings.loadPreferences)

@@ -20,10 +20,10 @@ extension BrowseFeature {
         case .refreshButtonTapped:
             return .merge(load(&state), refreshSearch(&state))
 
-        case .computeOfflineAvailability:
-            return computeOfflineAvailability(&state)
+        case .offlineAvailabilityRequested:
+            return offlineAvailabilityEffect(&state)
 
-        case .computeSearchOnDevice:
+        case .searchOnDeviceInputsChanged:
             return .searchOnDevice(
                 (state.searchResults?.elements ?? []) + state.volumeSearch.results,
                 ids: &state.searchOnDeviceIDs,
@@ -140,7 +140,7 @@ extension BrowseFeature {
             listingChanged(&state)
             return .merge(
                 recheckArrivals(&state),
-                computeOfflineAvailability(&state),
+                offlineAvailabilityEffect(&state),
                 loadFolderSizes(state),
                 prefetch(
                     serverURL: state.serverURL,
@@ -201,12 +201,12 @@ extension BrowseFeature {
                 state.access = Self.shownAccess(cached.access, isNarrowed: true)
                 state.dataSource = .cached(fetchedAt: cached.fetchedAt)
                 listingChanged(&state)
-                return computeOfflineAvailability(&state)
+                return offlineAvailabilityEffect(&state)
             } else if !state.items.isEmpty {
                 state.phase = .loaded
                 state.access = state.access.map { Self.shownAccess($0, isNarrowed: true) }
                 state.dataSource = .cached(fetchedAt: date.now)
-                return computeOfflineAvailability(&state)
+                return offlineAvailabilityEffect(&state)
             }
             return failItemsLoad(&state, error)
 
@@ -218,7 +218,7 @@ extension BrowseFeature {
             state.items = IdentifiedArrayOf.firstWins(Self.sortedAlphabetically(kept.items))
             state.access = Self.shownAccess(kept.access, isNarrowed: true)
             listingChanged(&state)
-            return computeOfflineAvailability(&state)
+            return offlineAvailabilityEffect(&state)
 
         default:
             return reduceCachedListingPaint(&state, action)

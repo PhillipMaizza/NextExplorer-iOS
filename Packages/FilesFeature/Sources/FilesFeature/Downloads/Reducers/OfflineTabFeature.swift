@@ -49,6 +49,8 @@ public struct OfflineTabFeature {
 
         public var deleteConfirmationItem: LocalDownload?
         public var renameItem: LocalDownload?
+        public var previewedDownload: LocalDownload?
+        public var isSortSheetPresented = false
         public var searchQuery = ""
         public var sortOption: SortOption = .name
         public var sortDirection: BrowseFeature.SortDirection = .ascending
@@ -57,6 +59,8 @@ public struct OfflineTabFeature {
         /// Pinned items picked in select mode; they can only be removed from offline, never deleted.
         public var selectedPinnedPaths: Set<String> = []
         public var tableSelection: Set<String> = []
+        public var offlineRunPhase = OfflineDownloadProgress.Phase.idle
+        var inspectedLocalFile: InspectedLocalFile?
         public var bulkDeletePhase: ConfirmPhase = .idle
         /// Current account's downloads scope, so the tab lists only this account's files.
         @Shared(.inMemory(DownloadAccountScope.sharedKey)) public var downloadScope = ""
@@ -71,16 +75,22 @@ public struct OfflineTabFeature {
         @Presents public var previewHost: BrowseFeature.State?
         /// The account the tab belongs to, so a pinned file opens from its own kept copy.
         let cacheScope: String
+        let keptCopyLookup: OfflineKeptCopyLookup
 
         public init(serverURL: URL? = nil) {
             self.serverURL = serverURL
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
+            @Dependency(\.offlineFileStore) var offlineFileStore
+            keptCopyLookup = OfflineKeptCopyLookup(store: offlineFileStore)
         }
     }
 
-    public enum Action: Equatable, Sendable {
+    public enum Action: BindableAction, Equatable, Sendable {
+        case binding(BindingAction<State>)
         case onAppear
+        case downloadPreviewTapped(LocalDownload)
+        case sortSheetTapped
         case refreshButtonTapped
         case downloadsResponse(Result<[LocalDownload], FilesClientError>)
         case deleteTapped(LocalDownload)
@@ -94,9 +104,13 @@ public struct OfflineTabFeature {
         case searchQueryChanged(String)
         case sortOptionChanged(SortOption)
         case sortDirectionChanged(BrowseFeature.SortDirection)
+        case sortHeaderTapped(SortOption)
         case selectModeToggled
         case preferenceToggled(UserPreferenceKey, Bool)
         case tableSelectionChanged(Set<String>)
+        case offlineRunPhaseChanged(OfflineDownloadProgress.Phase)
+        case inspectedLocalFileRequested(OfflineTableRow)
+        case inspectedLocalFileResolved(rowID: String, URL?)
         case itemSelectionToggled(LocalDownload.ID)
         case pinnedSelectionToggled(path: String)
         case selectionSwept(pinnedPaths: Set<String>, downloadIDs: Set<LocalDownload.ID>)
@@ -141,11 +155,12 @@ public struct OfflineTabFeature {
     @Dependency(\.offlineFileStore) var offlineFileStore
     @Dependency(\.date) var date
 
-    enum CancelID { case load }
+    enum CancelID { case load, inspectedLocalFile }
 
     public init() {}
 
     public var body: some ReducerOf<Self> {
+        BindingReducer()
         Reduce(reduceOfflineTab)
             .forEach(\.path, action: \.path) {
                 BrowseFeature()

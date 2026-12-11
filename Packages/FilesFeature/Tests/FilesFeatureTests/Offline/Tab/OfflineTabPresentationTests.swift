@@ -1,0 +1,99 @@
+import ComposableArchitecture
+import FilesClient
+@testable import FilesFeature
+import Foundation
+import Localization
+import Testing
+import TestUtils
+
+@Suite(.isolatedDependencies)
+@MainActor
+struct OfflineTabPresentationTests {
+    private func download(_ name: String) -> LocalDownload {
+        LocalDownload(
+            url: URL(fileURLWithPath: "\(TestPath.tmpDownloads)\(name)"),
+            fileName: name,
+            size: 10,
+            modifiedDate: MockDate.date
+        )
+    }
+
+    @Test
+    func aPreviewOpensFromARowAndClosesThroughItsBinding() async {
+        let item = download("a.pdf")
+        let store = TestStore(initialState: OfflineTabFeature.State()) { OfflineTabFeature() }
+
+        await store.send(.downloadPreviewTapped(item)) { $0.previewedDownload = item }
+        await store.send(.binding(.set(\.previewedDownload, nil))) { $0.previewedDownload = nil }
+    }
+
+    @Test
+    func renameAndDeleteFromThePreviewCloseItFirst() async {
+        let item = download("a.pdf")
+        var initial = OfflineTabFeature.State()
+        initial.previewedDownload = item
+        let store = TestStore(initialState: initial) { OfflineTabFeature() }
+
+        await store.send(.renameTapped(item)) {
+            $0.previewedDownload = nil
+            $0.renameItem = item
+        }
+        await store.send(.downloadPreviewTapped(item)) { $0.previewedDownload = item }
+        await store.send(.deleteTapped(item)) {
+            $0.previewedDownload = nil
+            $0.deleteConfirmationItem = item
+        }
+    }
+
+    @Test
+    func theSortSheetOpensAndClosesThroughItsBinding() async {
+        let store = TestStore(initialState: OfflineTabFeature.State()) { OfflineTabFeature() }
+
+        await store.send(.sortSheetTapped) { $0.isSortSheetPresented = true }
+        await store.send(.binding(.set(\.isSortSheetPresented, false))) { $0.isSortSheetPresented = false }
+    }
+
+    @Test
+    func closingTheRenameSheetThroughItsBindingClearsTheItem() async {
+        let item = download("a.pdf")
+        var initial = OfflineTabFeature.State()
+        initial.renameItem = item
+        let store = TestStore(initialState: initial) { OfflineTabFeature() }
+
+        await store.send(.binding(.set(\.renameItem, nil))) { $0.renameItem = nil }
+    }
+
+    @Test
+    func theDeleteTitlesNameTheFileOrCountTheSelection() {
+        let first = download("a.pdf")
+        let second = download("b.pdf")
+        var state = OfflineTabFeature.State()
+        state.downloads = [first, second]
+        #expect(state.deleteConfirmationTitle == L10n.Downloads.deleteConfirmTitle)
+        state.deleteConfirmationItem = first
+        #expect(state.deleteConfirmationTitle == L10n.Downloads.deleteConfirmOne("a.pdf"))
+
+        state.selectedDownloadIDs = [second.id]
+        #expect(state.bulkDeleteConfirmationTitle == L10n.Downloads.deleteConfirmOne("b.pdf"))
+        state.selectedDownloadIDs = [first.id, second.id]
+        #expect(state.bulkDeleteConfirmationTitle == L10n.Downloads.deleteConfirmMany(2))
+    }
+
+    @Test
+    func aFinishedRunReadsThePinnedItemsAgainAndOtherPhasesDoNot() async {
+        let docs = OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true)
+        let offline = OfflineFileStore.inMemory()
+        offline.setPinnedRoots([docs])
+        let store = TestStore(initialState: OfflineManageFeature.State()) {
+            OfflineManageFeature()
+        } withDependencies: {
+            $0.offlineFileStore = offline
+        }
+
+        await store.send(.offlineRunPhaseChanged(.downloading))
+        await store.send(.offlineRunPhaseChanged(.completed))
+        await store.receive(\.usagesLoaded) {
+            $0.usages = [OfflinePinnedRootUsage(root: docs, sizeBytes: 0)]
+        }
+    }
+}

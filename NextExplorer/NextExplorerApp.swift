@@ -105,14 +105,7 @@ struct NextExplorerApp: App {
 
     #if os(macOS)
         private static func openTipJar() {
-            if case .authenticated = store.destination {
-                store.send(.destination(.authenticated(.mainTab(.settings(.tipJarButtonTapped)))))
-            } else {
-                store.send(.tipJarRequested)
-            }
-            NSApp.activate(ignoringOtherApps: true)
-            NSApp.windows.first { $0.isVisible && $0.canBecomeMain && $0.title != L10n.Menu.about }?
-                .makeKeyAndOrderFront(nil)
+            store.send(.tipJarRequested)
         }
     #endif
 
@@ -148,9 +141,7 @@ struct NextExplorerApp: App {
             // Share uploads that ran or finished while the app was closed or in the background
             // get cleaned up and reported each time the app comes to the front.
             .onChange(of: scenePhase, initial: true) { _, phase in
-                guard phase == .active else { return }
-                BackgroundUploadEvents.startPeriodicReconnect()
-                Task.detached { await BackgroundUploadEvents.sceneDidBecomeActive() }
+                Self.store.send(.scenePhaseChanged(phase))
             }
             .tint(Color.accent)
             .appAppearance(appearanceMode)

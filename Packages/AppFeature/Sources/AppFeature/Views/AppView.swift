@@ -26,10 +26,6 @@ public struct AppView: View {
     #endif
 
     @Bindable var store: StoreOf<AppFeature>
-    /// The launch splash sits on top of `destinationContent` and removes itself once its own
-    /// animation has cleared: the reducer flips `destination` the moment auth resolves, the
-    /// splash just holds the frame until then.
-    @State private var splashPhase = SplashPhase.covering
     /// `exiting` starts the moment the splash commits to its exit, while it still covers the screen:
     /// the authenticated tree mounts then (not after the splash is gone) so its wing opening
     /// reveal uncovers the real Browse screen with its skeleton, not a blank frame.
@@ -80,13 +76,13 @@ public struct AppView: View {
                     .zIndex(2)
             }
 
-            if splashPhase.isPresented {
+            if store.splashPhase.isPresented {
                 SplashView(
                     isReady: store.destination != .loading,
                     timeScale: Self.splashTimeScale,
-                    onExitStarted: { splashPhase = .exiting }
+                    onExitStarted: { store.send(.splashExitStarted) }
                 ) {
-                    splashPhase = .gone
+                    store.send(.splashFinished)
                 }
                 .transition(.identity)
                 .zIndex(3)
@@ -120,17 +116,6 @@ public struct AppView: View {
             .task {
                 store.send(.onAppear)
             }
-            // Finish tip transactions that resolve outside the inline purchase (Ask to Buy approvals,
-            // interrupted purchases). Started once for the app's lifetime; without it StoreKit
-            // redelivers the same unfinished transaction on every launch.
-            .task {
-                await TipTransactionObserver.run()
-            }
-            .task {
-                for await tap in UploadNotificationTaps.taps {
-                    store.send(.uploadNotificationTapped(tap))
-                }
-            }
             .onChange(of: store.sessionDidExpire) { _, didExpire in
                 guard didExpire else { return }
                 store.send(.sessionExpiryDetected)
@@ -157,7 +142,7 @@ public struct AppView: View {
                     state: \.destination.unauthenticated,
                     action: \.destination.unauthenticated
                 ) {
-                    LoginFormView(store: scopedStore, shouldAutoFocus: !splashPhase.isPresented)
+                    LoginFormView(store: scopedStore, shouldAutoFocus: !store.splashPhase.isPresented)
                         .transition(.opacity)
                 }
 
@@ -166,11 +151,11 @@ public struct AppView: View {
                 // wing opening reveal uncovers the real Browse skeleton, not a blank frame.
                 // But a `NavigationStack` that does its first layout under the splash has its
                 // large titles sized collapsed by UIKit and never revisited (every tab stuck
-                // inline until a manual tab switch). `.id(splashPhase.isPresented)` reestablishes
+                // inline until a manual tab switch). `.id(store.splashPhase.isPresented)` reestablishes
                 // each nav bar's layout on screen the moment the splash is gone; the TCA store
                 // state survives the identity change, so the content stays put and only the
                 // nav bars relayout, no reload flash.
-                if splashPhase.shouldMountAuthenticatedTree,
+                if store.splashPhase.shouldMountAuthenticatedTree,
                    let scopedStore = store.scope(
                        state: \.destination.authenticated,
                        action: \.destination.authenticated
@@ -183,7 +168,7 @@ public struct AppView: View {
                         // A plain quick fade (not the zoom reveal): the switch should feel light.
                         // The TCA store state survives the identity change.
                         .id(AuthenticatedIdentity(
-                            isSplashPresented: splashPhase.isPresented,
+                            isSplashPresented: store.splashPhase.isPresented,
                             accountID: store.currentAccountID
                         ))
                     #if os(macOS)

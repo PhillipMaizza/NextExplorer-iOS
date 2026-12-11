@@ -250,6 +250,7 @@ struct LockFeatureTests {
         let store = makeStore(state)
 
         #expect(store.state.switchableAccounts.map(\.id) == [state.account.id, TestValue.other])
+        #expect(store.state.otherSwitchableAccounts.map(\.id) == [TestValue.other])
         await store.send(.accountTapped(state.account.id))
         await store.send(.accountTapped(TestValue.other))
         await store.receive(\.delegate, .switchAccount(TestValue.other))
@@ -261,7 +262,7 @@ struct LockFeatureTests {
         @Shared(.inMemory(AccountSummary.sharedKey)) var accounts: [AccountSummary] = []
         $accounts.withLock { $0 = [state.account] }
 
-        #expect(state.switchableAccounts.isEmpty)
+        #expect(state.switchableAccounts.isEmpty && state.otherSwitchableAccounts.isEmpty)
         #expect(state.listedAccounts == [state.account])
     }
 
@@ -271,9 +272,55 @@ struct LockFeatureTests {
 
         await store.send(.accountListTapped) { $0.accountList = .open }
         await store.send(.accountListAddTapped) { $0.accountList = .closingToAdd }
-        await store.send(.accountListDismissed) { $0.accountList = .leftForAdd }
+        await store.send(.accountListDismissed) {
+            $0.accountList = .leftForAdd
+            $0.addAccountCard = .shown
+        }
         await store.send(.addAccountRowTapped) { $0.accountList = .closed }
         await store.send(.accountListTapped) { $0.accountList = .open }
         await store.send(.accountTapped(store.state.account.id)) { $0.accountList = .closed }
+    }
+
+    @Test("A system dismissal closes an open account list, but leaves one that is handing over to Add Account")
+    func accountListSheetDismissal() async {
+        let store = makeStore(lockState(.local))
+
+        await store.send(.accountListTapped) { $0.accountList = .open }
+        await store.send(.binding(.set(\.isAccountListOpen, false))) { $0.accountList = .closed }
+        await store.send(.accountListDismissed)
+
+        await store.send(.accountListTapped) { $0.accountList = .open }
+        await store.send(.accountListAddTapped) { $0.accountList = .closingToAdd }
+        await store.send(.binding(.set(\.isAccountListOpen, false)))
+    }
+
+    @Test("The inline Add Account row opens the add account card at once")
+    func addAccountRowShowsTheCard() async {
+        let store = makeStore(lockState(.local))
+
+        await store.send(.addAccountRowTapped) { $0.addAccountCard = .shown }
+    }
+
+    @Test("The inline sign in does not start for a single sign on account, or when one is already open")
+    func inlineSignInGuards() async {
+        let ssoStore = makeStore(lockState(.oidc))
+        await ssoStore.send(.inlineSignInStarted)
+
+        var running = lockState(.local)
+        running.signIn = LoginFormFeature.State()
+        let runningStore = makeStore(running)
+        await runningStore.send(.inlineSignInStarted)
+    }
+
+    @Test("Cancelling the sign out alert from a system dismissal returns to idle, a running sign out stays")
+    func signOutAlertDismissal() async {
+        let store = makeStore(lockState(.local))
+
+        await store.send(.signOutButtonTapped) { $0.signOut = .confirming }
+        await store.send(.signOutCancelled) { $0.signOut = .idle }
+        await store.send(.signOutButtonTapped) { $0.signOut = .confirming }
+        await store.send(.signOutConfirmed) { $0.signOut = .running }
+        await store.receive(\.delegate.signOutRequested)
+        await store.send(.signOutCancelled)
     }
 }

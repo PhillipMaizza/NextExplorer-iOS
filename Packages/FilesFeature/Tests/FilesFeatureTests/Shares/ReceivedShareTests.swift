@@ -115,7 +115,7 @@ struct ReceivedShareBrowseTests: MainTabTestSupport {
 
     private func openShare(_ store: TestStoreOf<MainTabFeature>) async {
         await store.send(.shared(.delegate(.openFolder(path: Fixture.shareRoot, title: Fixture.folderName))))
-        await store.receive(\.sharedBrowse.navigateToDirectory) {
+        await store.receive(\.sharedBrowse.directoryOpenRequested) {
             $0.sharedBrowse.path[id: 0] = screen
         }
     }
@@ -179,13 +179,13 @@ struct ReceivedShareBrowseTests: MainTabTestSupport {
 
     @Test("Go to Folder with a share path opens it under Shared")
     func goToFolderWithASharePathOpensUnderShared() async {
-        let store = makeStore(makeState { $0.macPrompt = .goToFolder })
+        let store = makeStore(makeState { $0.macPrompt = .goToFolder(GoToFolderFeature.State()) })
 
         await store.send(.goToFolderRequested(Fixture.shareRoot)) {
             $0.selectedTab = .shared
             $0.macPrompt = nil
         }
-        await store.receive(\.sharedBrowse.navigateToDirectory) {
+        await store.receive(\.sharedBrowse.directoryOpenRequested) {
             $0.sharedBrowse.path[id: 0] = BrowseFeature.State(
                 serverURL: serverURL, directoryPath: Fixture.shareRoot, title: Fixture.token
             )
@@ -197,11 +197,11 @@ struct ReceivedShareBrowseTests: MainTabTestSupport {
         let store = makeStore(makeState { $0.selectedTab = .shared })
         await openShare(store)
 
-        await store.send(.sharedBrowse(.navigateToDirectory(path: TestPath.personalDocs, title: TestFolder.docs)))
+        await store.send(.sharedBrowse(.directoryOpenRequested(path: TestPath.personalDocs, title: TestFolder.docs)))
         await store.receive(\.sharedBrowse.delegate) {
             $0.selectedTab = .browse
         }
-        await store.receive(\.browse.navigateToDirectory) {
+        await store.receive(\.browse.directoryOpenRequested) {
             $0.recentFolders = [TestPath.personalDocs]
             $0.browse.path[id: 1] = BrowseFeature.State(
                 serverURL: serverURL, directoryPath: TestPath.personalDocs, title: TestFolder.docs

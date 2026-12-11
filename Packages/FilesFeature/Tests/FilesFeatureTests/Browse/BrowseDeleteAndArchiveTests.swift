@@ -115,6 +115,7 @@ struct BrowseDeleteAndArchiveTests {
         await store.receive(\.deleteResponse.failure) {
             $0.isPerformingFileAction = false
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
+            $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).userMessage))
         }
     }
 
@@ -236,6 +237,7 @@ struct BrowseDeleteAndArchiveTests {
             $0.isPerformingFileAction = false
             $0.fileActionProgressMessage = nil
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 415).userMessage
+            $0.toast.raise(.warning(FilesClientError.server(statusCode: 415).userMessage))
         }
     }
 }

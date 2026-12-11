@@ -38,6 +38,7 @@ import TestUtils
             await store.send(.renameConfirmed("a/b.pdf")) {
                 $0.renameSheetItem = nil
                 $0.fileActionErrorMessage = L10n.Browse.nameErrorSeparators
+                $0.toast.raise(.warning(L10n.Browse.nameErrorSeparators))
             }
         }
 
@@ -110,8 +111,8 @@ import TestUtils
             ]
         )
         func transferNotificationsFireOnceWhenAQueueDrains(_ edge: TransferEdge) {
-            #expect(MacTransferNotifications.didStart(old: edge.old, new: edge.new) == edge.didStart)
-            #expect(MacTransferNotifications.didDrain(old: edge.old, new: edge.new) == edge.didDrain)
+            #expect(MainTabFeature.didStart(old: edge.old, new: edge.new) == edge.didStart)
+            #expect(MainTabFeature.didDrain(old: edge.old, new: edge.new) == edge.didDrain)
         }
 
         struct DockStep: Sendable {

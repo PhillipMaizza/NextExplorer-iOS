@@ -79,6 +79,6 @@ struct MainTabTrashTests: MainTabTestSupport {
         let store = makeStore(makeState { $0.selectedTab = .trash })
 
         await store.send(.trash(.delegate(.openPath(path: "", title: "Browse")))) { $0.selectedTab = .browse }
-        await store.receive(\.browse.navigateToDirectory)
+        await store.receive(\.browse.directoryOpenRequested)
     }
 }

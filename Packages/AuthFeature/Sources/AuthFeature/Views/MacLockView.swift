@@ -31,10 +31,7 @@ struct MacLockView<Actions: View>: View {
                 lockedSummary
             }
         }
-        .task(id: store.account.id) {
-            guard !store.shouldUnlockWithSSO, store.signIn == nil else { return }
-            store.send(.inlineSignInStarted)
-        }
+        .task(id: store.account.id) { store.send(.inlineSignInStarted) }
         .onChange(of: store.signIn == nil) { _, isClosed in
             if isClosed {
                 store.send(.signInSheetDismissed)
@@ -126,7 +123,14 @@ struct MacLockView<Actions: View>: View {
         #if os(iOS)
             switch width {
             case .roomForSidebar: sidebarFrame
-            case .narrow: LockRail(store: store)
+            case .narrow:
+                LockRail(
+                    accounts: store.listedAccounts,
+                    currentAccountID: store.account.id,
+                    isBusy: store.isBusy,
+                    onAccountTapped: { store.send(.accountTapped($0)) },
+                    onAddAccountTapped: { store.send(.addAccountTapped(on: $0)) }
+                )
             }
         #else
             sidebarFrame

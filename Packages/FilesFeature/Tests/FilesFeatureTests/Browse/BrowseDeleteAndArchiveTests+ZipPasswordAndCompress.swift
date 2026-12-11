@@ -148,6 +148,7 @@ extension BrowseDeleteAndArchiveTests {
             $0.isPerformingFileAction = false
             $0.fileActionProgressMessage = nil
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
+            $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).userMessage))
         }
         #expect(Set(sent.value) == Set(picked.map(\.id)))
     }

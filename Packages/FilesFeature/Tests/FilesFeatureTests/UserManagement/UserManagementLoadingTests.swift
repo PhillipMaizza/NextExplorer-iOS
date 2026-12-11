@@ -124,7 +124,8 @@ struct UserManagementLoadingTests: UserManagementTestSupport {
         let user = makeUser(id: "2")
         let store = makeStore(loadedState([user], detail: "2"), users: { [user] }, features: { ServerFeatures() })
 
-        await store.send(.editDisplayNameChanged("Half-typed name")) { $0.editDisplayName = "Half-typed name" }
+        await store
+            .send(.binding(.set(\.editDisplayName, "Half-typed name"))) { $0.editDisplayName = "Half-typed name" }
         await store.send(.refreshRequested)
         await store.receive(\.usersResponse.success)
         await store.receive(\.featuresResponse)

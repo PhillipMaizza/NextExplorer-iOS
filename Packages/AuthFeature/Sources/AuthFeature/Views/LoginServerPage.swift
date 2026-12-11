@@ -33,8 +33,8 @@ struct LoginServerPage: View {
     /// Only floors the centered content's `minHeight`.
     @State private var serverScrollHeight: CGFloat = 0
 
-    private var presented: Binding<LoginFormFeature.Presented?> {
-        Binding(get: { store.presented }, set: { store.send(.presentedChanged($0)) })
+    private var isSchemeMenuOpen: Binding<Bool> {
+        $store.presented.isPresenting(.schemeMenu)
     }
 
     var body: some View {
@@ -53,7 +53,7 @@ struct LoginServerPage: View {
             }
         }
         .animation(DSMotion.stateFade, value: store.host.isEmpty)
-        .onAppear { LocalNetworkPrimer.prime() }
+        .onAppear { store.send(.serverPageAppeared) }
     }
 
     private func dialog(onCancel: @escaping () -> Void) -> some View {
@@ -76,7 +76,7 @@ struct LoginServerPage: View {
                 onConfirm: submitTestConnection
             ) {
                 Button {
-                    store.send(.presentedChanged(.serverInfo))
+                    store.send(.serverInfoButtonTapped)
                 } label: {
                     Label { Text(L10n.Login.serverInfoTitle) } icon: { IconKit.help }
                 }
@@ -86,15 +86,15 @@ struct LoginServerPage: View {
         }
         .animation(DSMotion.stateFade, value: canAddCertificate)
         .animation(DSMotion.stateFade, value: store.scheme)
-        .closesSchemeMenuOnTap(presented.isPresenting(.schemeMenu))
+        .closesSchemeMenuOnTap(isSchemeMenuOpen)
     }
 
     private func addressField(showInfo: (() -> Void)? = nil) -> some View {
         LoginServerAddressField(
-            store: store,
+            scheme: $store.scheme,
             showInfo: showInfo,
             menuPlacement: presentation.dialogCancel(horizontalSizeClass) == nil ? .belowField : .popover,
-            isSchemeMenuOpen: presented.isPresenting(.schemeMenu),
+            isSchemeMenuOpen: isSchemeMenuOpen,
             isFocused: isHostFocused,
             isInvalid: errorKind == .error && displayedErrorMessage?.isEmpty == false,
             shakeTrigger: shakeTrigger
@@ -121,8 +121,7 @@ struct LoginServerPage: View {
     }
 
     private var canAddCertificate: Bool {
-        store.certificatePrompt == nil && store.certificateInUse == nil
-            && LoginFormFeature.normalizedURL(scheme: store.scheme, host: store.host) != nil
+        store.canAddCertificate
     }
 
     @ViewBuilder
@@ -141,7 +140,7 @@ struct LoginServerPage: View {
     #if os(iOS)
         private var phoneContent: some View {
             VStack(alignment: .leading, spacing: .space16) {
-                addressField { store.send(.presentedChanged(.serverInfo)) }
+                addressField { store.send(.serverInfoButtonTapped) }
                 message
                 if store.certificatePrompt != nil {
                     certificate
@@ -163,7 +162,7 @@ struct LoginServerPage: View {
             .animation(DSMotion.stateFade, value: canAddCertificate)
             .animation(DSMotion.stateFade, value: store.connectionPhase)
             .animation(DSMotion.stateFade, value: store.scheme)
-            .closesSchemeMenuOnTap(presented.isPresenting(.schemeMenu))
+            .closesSchemeMenuOnTap(isSchemeMenuOpen)
         }
 
         @ViewBuilder
@@ -199,7 +198,7 @@ struct LoginServerPage: View {
             DSSegmentedControl(
                 L10n.Login.serverQuestion,
                 options: LoginFormFeature.URLScheme.allCases,
-                selection: Binding(get: { store.scheme }, set: { store.send(.schemeChanged($0)) }),
+                selection: $store.scheme,
                 isFullWidth: true,
                 label: \.displayName
             )
@@ -235,7 +234,7 @@ struct LoginServerPage: View {
 
     private var hostTextField: some View {
         TextField(
-            text: Binding(get: { store.host }, set: { store.send(.hostChanged($0)) }),
+            text: $store.host,
             prompt: Text(store.scheme.hostPlaceholder).foregroundColor(Color.secondaryText)
         ) {
             EmptyView()
@@ -322,7 +321,7 @@ struct LoginServerPage: View {
     private func submitTestConnection() {
         let wasFocused = isHostFocused
         isHostFocused = false
-        LoginKeyboard.send(.testConnectionButtonTapped, to: store, afterDismissing: wasFocused)
+        LoginKeyboard.submit(.testConnection, to: store, afterDismissing: wasFocused)
     }
 }
 

@@ -41,7 +41,7 @@ struct VersionedFilesView: View {
             DSNote(L10n.VersionedFiles.summary(
                 page.total,
                 page.totalVersions,
-                TrashSettingsView.bytes(page.totalBytes)
+                ServerSettingsFormat.bytes(page.totalBytes)
             ), kind: .warning)
         }
     }
@@ -119,9 +119,9 @@ struct VersionedFilesView: View {
                             .body3(.semibold),
                             style: file.state.textStyle
                         )
-                        Text(L10n.VersionedFiles.rowSummary(file.versions, TrashSettingsView.bytes(file.bytes)))
+                        Text(L10n.VersionedFiles.rowSummary(file.versions, ServerSettingsFormat.bytes(file.bytes)))
                             .type(.body3(.regular), style: .tertiary)
-                        if let newest = TrashSettingsView.date(file.newest) {
+                        if let newest = ServerSettingsFormat.dateAndTime(iso: file.newest) {
                             Text(L10n.VersionedFiles.newest(newest)).type(.body3(.regular), style: .tertiary)
                         }
                     }
@@ -206,7 +206,7 @@ struct VersionedFilesView: View {
     // MARK: Words
 
     private func versionTitle(_ version: FileVersion) -> String {
-        "\(version.modifiedAt.formatted(date: .abbreviated, time: .shortened))\(InspectorMetrics.separator)\(TrashSettingsView.bytes(Int(version.size)))"
+        "\(ServerSettingsFormat.dateAndTime(version.modifiedAt))\(InspectorMetrics.separator)\(version.sizeLine)"
     }
 }
 
@@ -296,7 +296,7 @@ private func versionsPreview(
 
 extension View {
     func versionedFilesDeleteAlert(_ store: StoreOf<VersionedFilesFeature>) -> some View {
-        dsAlert(isPresented: Binding(get: { store.confirmation != nil }, set: { _ in })) {
+        dsAlert(isPresented: .shown(store.confirmation != nil)) {
             DSAlertSheet(
                 icon: .delete,
                 title: Self.versionedFilesConfirmationTitle(store),
