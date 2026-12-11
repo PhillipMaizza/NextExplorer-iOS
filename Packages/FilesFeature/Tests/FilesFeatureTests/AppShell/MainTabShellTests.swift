@@ -17,7 +17,7 @@ struct MainTabShellTests: MainTabTestSupport {
         let store = makeStore {
             $0.date = DateGenerator { now.value }
             $0.connectivity = ConnectivityClient(isOnline: { false }, events: { AsyncStream { $0.finish() } })
-            $0.filesClient.fetchPreferences = { _ in UserPreferences() }
+            $0.filesClient = FilesClient.previewValue
             $0.filesClient.browse = { _, path in
                 BrowseResult(items: [], access: BrowseTestSupport.fullAccess, path: path)
             }
