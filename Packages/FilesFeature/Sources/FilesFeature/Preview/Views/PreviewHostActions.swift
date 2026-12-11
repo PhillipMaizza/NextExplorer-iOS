@@ -72,16 +72,16 @@ struct PreviewHostActions: ViewModifier {
                 BrowseDeleteCopy.alert(
                     title: BrowseDeleteCopy.title(confirming: host.deleteConfirmationItem),
                     check: host.deleteImpactCheck,
-                    onConfirm: { host.send(.deleteConfirmed) },
-                    onDeletePermanently: { host.send(.deletePermanentlyConfirmed(fromPreview: false)) },
-                    onDismiss: { host.send(.deleteCancelled) }
+                    onConfirm: { host.send(.delete(.deleteConfirmed)) },
+                    onDeletePermanently: { host.send(.delete(.deletePermanentlyConfirmed)) },
+                    onDismiss: { host.send(.delete(.deleteCancelled)) }
                 )
             }
             .dsAlert(isPresented: isShowingKept) {
                 BrowseDeleteCopy.keptAlert(
                     host.keptDeletes,
-                    onDeletePermanently: { host.send(.keptDeletePermanentlyConfirmed) },
-                    onDismiss: { host.send(.keptDeleteDismissed) }
+                    onDeletePermanently: { host.send(.delete(.keptDeletePermanentlyConfirmed)) },
+                    onDismiss: { host.send(.delete(.keptDeleteDismissed)) }
                 )
             }
             .dsSheet(item: shareTarget) { item in shareLinkSheet(for: item) }

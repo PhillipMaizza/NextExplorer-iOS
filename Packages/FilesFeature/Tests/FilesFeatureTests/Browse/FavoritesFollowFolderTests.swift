@@ -86,7 +86,8 @@ struct FavoritesFollowFolderTests {
     func deletingParentDropsNestedFavorite() async {
         let store = makeStore(favorites: [nestedFavorite, documents.id])
 
-        await store.send(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [docs.id])))) {
+        await store.send(.delete(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [docs.id])))))
+        await store.receive(\.delete.delegate.deleted) {
             $0.items = [documents]
             $0.favoritePaths = [documents.id]
         }

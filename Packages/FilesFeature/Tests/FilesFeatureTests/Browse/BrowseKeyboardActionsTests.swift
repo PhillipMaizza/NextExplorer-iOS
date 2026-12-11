@@ -92,11 +92,10 @@ struct BrowseKeyboardActionsTests {
 
         await store.send(.deleteSelectionTapped)
         await store.receive(.deleteTapped(first)) {
-            $0.deleteConfirmationItem = first
-            $0.deleteImpactCheck = .checking
+            $0.deletePhase = .confirming(.item(first), .checking)
         }
-        await store.receive(\.deleteImpactResponse.success) {
-            $0.deleteImpactCheck = .loaded(DeleteImpact(shareCount: 0))
+        await store.receive(\.delete.deleteImpactResponse.success) {
+            $0.deletePhase = .confirming(.item(first), .loaded(DeleteImpact(shareCount: 0)))
         }
     }
 
@@ -108,11 +107,10 @@ struct BrowseKeyboardActionsTests {
 
         await store.send(.deleteSelectionTapped)
         await store.receive(.bulkDeleteTapped) {
-            $0.bulkDeletePhase = .confirming
-            $0.deleteImpactCheck = .checking
+            $0.deletePhase = .confirming(.selection, .checking)
         }
-        await store.receive(\.deleteImpactResponse.success) {
-            $0.deleteImpactCheck = .loaded(DeleteImpact(shareCount: 0))
+        await store.receive(\.delete.deleteImpactResponse.success) {
+            $0.deletePhase = .confirming(.selection, .loaded(DeleteImpact(shareCount: 0)))
         }
     }
 

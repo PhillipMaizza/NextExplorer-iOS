@@ -65,7 +65,7 @@ extension BrowseFeature {
             .previewClosed
         case .renameResponse(.success):
             .renamed
-        case let .deleteResponse(.success(result)) where !result.removedIDs.isEmpty:
+        case let .delete(.delegate(.deleted(result))) where !result.removedIDs.isEmpty:
             .removed
         default:
             nil
@@ -87,6 +87,7 @@ extension BrowseFeature {
         Scope(state: \.uploadsContext, action: \.uploads) { BrowseUploadsFeature() }
         Scope(state: \.folderSizesContext, action: \.folderSizes) { BrowseFolderSizesFeature() }
         Scope(state: \.offlineContext, action: \.offline) { BrowseOfflineFeature() }
+        Scope(state: \.deleteContext, action: \.delete) { BrowseDeleteFeature() }
         Reduce(reduceSearchInspector)
         Scope(state: \.searchContext, action: \.search) { BrowseSearchFeature() }
         CombineReducers {

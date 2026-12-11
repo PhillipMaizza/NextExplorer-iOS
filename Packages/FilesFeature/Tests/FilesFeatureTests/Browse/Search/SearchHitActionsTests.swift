@@ -40,7 +40,8 @@ struct SearchHitActionsTests {
     func deletingAHitDropsIt() async {
         let store = BrowseFixtures.store(searching())
 
-        await store.send(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [hit.id])))) {
+        await store.send(.delete(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [hit.id])))))
+        await store.receive(\.delete.delegate.deleted) {
             $0.searchResults = [folderHit]
         }
         await store.receive(\.delegate.contentsChanged)

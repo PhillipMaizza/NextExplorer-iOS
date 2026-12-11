@@ -11,8 +11,8 @@ extension BrowseFeature {
     static func folderContentsChange(after action: Action, directoryPath: String) -> FolderContentsChange? {
         switch action {
         case .renameResponse(.success), .newFolderResponse(.success), .newFileResponse(.success),
-             .deleteResponse(.success),
-             .bulkDeleteResponse(.success), .extractResponse(.success), .compressResponse(.success),
+             .delete(.delegate(.deleted)),
+             .delete(.delegate(.bulkDeleted)), .extractResponse(.success), .compressResponse(.success),
              .preview(.textSaveResponse(_, .success)):
             .folders([directoryPath])
         case .transferResponse(.success), .undoResponse(.success), .redoResponse(.success):

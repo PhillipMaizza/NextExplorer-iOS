@@ -39,12 +39,15 @@ struct BrowseTrashUndoTests {
     }
 
     func confirmDelete(_ store: TestStoreOf<BrowseFeature>, trashed: FileUndoEntry) async {
-        await store.send(.deleteConfirmed) {
-            $0.deleteConfirmationItem = nil
+        await store.send(.delete(.deleteConfirmed)) {
+            $0.deletePhase = .idle
             $0.isPerformingFileAction = true
         }
-        await store.receive(\.deleteResponse.success) {
+        await store.receive(\.delete.deleteResponse.success) {
             $0.isPerformingFileAction = false
+            $0.$undoStack.withLock { $0 = [trashed] }
+        }
+        await store.receive(\.delete.delegate.deleted) {
             $0.items = [notes]
             $0.trashNotice = .init(count: 1, sequence: 1)
             #if os(macOS)
@@ -52,7 +55,6 @@ struct BrowseTrashUndoTests {
             #else
                 $0.toast.raise(.movedToTrash(count: 1, canUndo: false))
             #endif
-            $0.$undoStack.withLock { $0 = [trashed] }
         }
         await store.receive(\.delegate.contentsChanged)
         await store.receive(.delegate(.removed))
@@ -61,7 +63,7 @@ struct BrowseTrashUndoTests {
     @Test("Undo after Move to Trash restores the item and selects it; Redo puts it back in the trash")
     func undoRestoresAndRedoTrashesAgain() async {
         var state = BrowseFixtures.loadedState(TestFolder.docs, items: [photo, notes])
-        state.deleteConfirmationItem = photo
+        state.deletePhase = .confirming(.item(photo), .idle)
         let restored = LockIsolated<[TrashTarget]>([])
         let deletes = LockIsolated<[Bool]>([])
         let trashID = LockIsolated(Constants.firstTrashID)
@@ -137,7 +139,7 @@ struct BrowseTrashUndoTests {
     @Test("A permanent delete leaves nothing to undo")
     func permanentDeleteRecordsNoUndo() async {
         var state = BrowseFixtures.loadedState(TestFolder.docs, items: [photo])
-        state.deleteConfirmationItem = photo
+        state.deletePhase = .confirming(.item(photo), .idle)
         let store = BrowseFixtures.store(state) {
             $0.directoryCacheStore = .inMemory()
             $0.filesClient.deleteItems = { _, items, _, _ in
@@ -145,12 +147,14 @@ struct BrowseTrashUndoTests {
             }
         }
 
-        await store.send(.deletePermanentlyConfirmed(fromPreview: false)) {
-            $0.deleteConfirmationItem = nil
+        await store.send(.delete(.deletePermanentlyConfirmed)) {
+            $0.deletePhase = .idle
             $0.isPerformingFileAction = true
         }
-        await store.receive(\.deleteResponse.success) {
+        await store.receive(\.delete.deleteResponse.success) {
             $0.isPerformingFileAction = false
+        }
+        await store.receive(\.delete.delegate.deleted) {
             $0.items = []
         }
         await store.receive(\.delegate.contentsChanged)

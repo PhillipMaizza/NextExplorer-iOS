@@ -27,11 +27,10 @@ struct BrowseDeleteAndArchiveTests {
         }
 
         await store.send(.deleteTapped(photo)) {
-            $0.deleteConfirmationItem = photo
-            $0.deleteImpactCheck = .checking
+            $0.deletePhase = .confirming(.item(photo), .checking)
         }
-        await store.receive(\.deleteImpactResponse.success) {
-            $0.deleteImpactCheck = .loaded(DeleteImpact(shareCount: 2))
+        await store.receive(\.delete.deleteImpactResponse.success) {
+            $0.deletePhase = .confirming(.item(photo), .loaded(DeleteImpact(shareCount: 2)))
         }
         #expect(checked.value == [[SampleName.vacationJPG]])
     }
@@ -46,11 +45,10 @@ struct BrowseDeleteAndArchiveTests {
         }
 
         await store.send(.deleteTapped(photo)) {
-            $0.deleteConfirmationItem = photo
-            $0.deleteImpactCheck = .checking
+            $0.deletePhase = .confirming(.item(photo), .checking)
         }
-        await store.receive(\.deleteImpactResponse.failure) {
-            $0.deleteImpactCheck = .unavailable
+        await store.receive(\.delete.deleteImpactResponse.failure) {
+            $0.deletePhase = .confirming(.item(photo), .unavailable)
         }
     }
 
@@ -60,7 +58,7 @@ struct BrowseDeleteAndArchiveTests {
     func deleteConfirmedRemovesTheItemAndItsFavoriteOnSuccess() async {
         var state = BrowseFixtures.state(SampleName.documents, items: [photo])
         state.favoritePaths = [photo.id]
-        state.deleteConfirmationItem = photo
+        state.deletePhase = .confirming(.item(photo), .idle)
         let deleted = LockIsolated<[[String]]>([])
         let store = BrowseFixtures.store(state) {
             $0.filesClient.deleteItems = { _, items, _, _ in
@@ -69,12 +67,14 @@ struct BrowseDeleteAndArchiveTests {
             }
         }
 
-        await store.send(.deleteConfirmed) {
-            $0.deleteConfirmationItem = nil
+        await store.send(.delete(.deleteConfirmed)) {
+            $0.deletePhase = .idle
             $0.isPerformingFileAction = true
         }
-        await store.receive(\.deleteResponse.success) {
+        await store.receive(\.delete.deleteResponse.success) {
             $0.isPerformingFileAction = false
+        }
+        await store.receive(\.delete.delegate.deleted) {
             $0.items = []
             $0.favoritePaths = []
         }
@@ -87,17 +87,19 @@ struct BrowseDeleteAndArchiveTests {
     @Test("Deleting an item that is not a favorite does not tell the Favorites tab to refresh")
     func deleteConfirmedOfANonFavoritedItemDoesNotSignalTheFavoritesTabToRefresh() async {
         var state = BrowseFixtures.state(SampleName.documents, items: [photo])
-        state.deleteConfirmationItem = photo
+        state.deletePhase = .confirming(.item(photo), .idle)
         let store = BrowseFixtures.store(state) {
             $0.filesClient.deleteItems = { _, _, _, _ in DeleteOutcome() }
         }
 
-        await store.send(.deleteConfirmed) {
-            $0.deleteConfirmationItem = nil
+        await store.send(.delete(.deleteConfirmed)) {
+            $0.deletePhase = .idle
             $0.isPerformingFileAction = true
         }
-        await store.receive(\.deleteResponse.success) {
+        await store.receive(\.delete.deleteResponse.success) {
             $0.isPerformingFileAction = false
+        }
+        await store.receive(\.delete.delegate.deleted) {
             $0.items = []
         }
         await store.receive(\.delegate.contentsChanged)
@@ -107,17 +109,19 @@ struct BrowseDeleteAndArchiveTests {
     @Test("A failed delete shows a readable message and keeps the item")
     func deleteConfirmedFailureSurfacesAReadableErrorMessageAndKeepsTheItem() async {
         var state = BrowseFixtures.state(SampleName.documents, items: [photo])
-        state.deleteConfirmationItem = photo
+        state.deletePhase = .confirming(.item(photo), .idle)
         let store = BrowseFixtures.store(state) {
             $0.filesClient.deleteItems = { _, _, _, _ in throw FilesClientError.server(statusCode: 403) }
         }
 
-        await store.send(.deleteConfirmed) {
-            $0.deleteConfirmationItem = nil
+        await store.send(.delete(.deleteConfirmed)) {
+            $0.deletePhase = .idle
             $0.isPerformingFileAction = true
         }
-        await store.receive(\.deleteResponse.failure) {
+        await store.receive(\.delete.deleteResponse.failure) {
             $0.isPerformingFileAction = false
+        }
+        await store.receive(\.delete.delegate.failed) {
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
             $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).userMessage))
         }
@@ -127,7 +131,7 @@ struct BrowseDeleteAndArchiveTests {
     func deleteConfirmedFromPreviewDismissesTheCoverThenDeletesAfterASettle() async {
         var state = BrowseFixtures.state(SampleName.documents, items: [photo])
         state.previewItem = photo
-        state.deleteConfirmationItem = photo
+        state.deletePhase = .confirming(.item(photo), .idle)
         let clock = TestClock()
         let deletes = LockIsolated(0)
         let store = BrowseFixtures.store(state) {
@@ -139,7 +143,7 @@ struct BrowseDeleteAndArchiveTests {
         }
 
         await store.send(.deleteConfirmedFromPreview) {
-            $0.deleteConfirmationItem = nil
+            $0.deletePhase = .idle
             $0.isPerformingFileAction = true
         }
         // The cover closes right away; the request waits for the settle so the row animates out of
@@ -150,8 +154,10 @@ struct BrowseDeleteAndArchiveTests {
         await store.receive(.delegate(.previewClosed))
         #expect(deletes.value == 0)
         await clock.advance(by: .milliseconds(350))
-        await store.receive(\.deleteResponse.success) {
+        await store.receive(\.delete.deleteResponse.success) {
             $0.isPerformingFileAction = false
+        }
+        await store.receive(\.delete.delegate.deleted) {
             $0.items = []
         }
         await store.receive(\.delegate.contentsChanged)

@@ -60,7 +60,9 @@ struct InspectorFollowsItemTests {
     func deletingTheInspectedItemClosesTheInspector() async {
         let store = makeStore(showing: report, among: [report, notes])
 
-        await store.send(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [TestPath.docsReportPDF])))) {
+        await store
+            .send(.delete(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [TestPath.docsReportPDF])))))
+        await store.receive(\.delete.delegate.deleted) {
             $0.items = [notes]
             $0.infoItem = nil
             $0.infoPhase = .idle
@@ -73,7 +75,9 @@ struct InspectorFollowsItemTests {
     func removingAnotherItemKeepsTheInspectorOpen() async {
         let store = makeStore(showing: report, among: [report, notes])
 
-        await store.send(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [TestPath.docsNotes])))) {
+        await store
+            .send(.delete(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [TestPath.docsNotes])))))
+        await store.receive(\.delete.delegate.deleted) {
             $0.items = [report]
         }
         await store.receive(\.delegate.contentsChanged)

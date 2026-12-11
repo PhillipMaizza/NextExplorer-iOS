@@ -95,15 +95,13 @@ public extension BrowseFeature {
         public var nameSheet: NameSheet?
         public var newFileServerExtensions: [String] = []
         public var newlyCreatedFileID: FileItem.ID?
-        public var deleteConfirmationItem: FileItem?
-        public var deleteImpactCheck: DeleteImpactCheck = .idle
+        var deletePhase: BrowseDeleteFeature.Phase = .idle
         public var inFlight: InFlightWork = []
         public var fileActionErrorMessage: String?
         public var isSelecting = false
         public var selectedItemIDs: Set<FileItem.ID> = []
         public var bulkDeleteProgress: Double?
         public var transferProgress: Double?
-        public var bulkDeletePhase: ConfirmPhase = .idle
         public var keptDeletes: [KeptDelete] = []
         public var archivePasswordPrompt: ArchivePasswordPrompt?
         public var bulkDownloadChoice: [FileItem]?

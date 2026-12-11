@@ -182,7 +182,8 @@ import CoreModels
                 $0.filesClient.fetchMetadata = { _, _ in reportMetadata }
             }
 
-            await store.send(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [notes.id])))) {
+            await store.send(.delete(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [notes.id])))))
+            await store.receive(\.delete.delegate.deleted) {
                 $0.items = [report]
                 $0.selectedItemIDs = [report.id]
                 $0.infoSource = .browse
@@ -205,7 +206,11 @@ import CoreModels
             }
             let folder = try #require(store.state.folderItem(now: MockDate.date))
 
-            await store.send(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [report.id, notes.id])))) {
+            await store.send(.delete(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [
+                report.id,
+                notes.id,
+            ])))))
+            await store.receive(\.delete.delegate.deleted) {
                 $0.items = []
                 $0.selectedItemIDs = []
                 $0.infoSource = .browse
@@ -233,7 +238,8 @@ import CoreModels
                 $0.filesClient.fetchUsage = { _, _ in throw FilesClientError.offline }
             }
 
-            await store.send(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [notes.id])))) {
+            await store.send(.delete(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [notes.id])))))
+            await store.receive(\.delete.delegate.deleted) {
                 $0.items = [report]
                 $0.infoPhase = .loading
             }

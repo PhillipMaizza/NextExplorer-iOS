@@ -59,10 +59,11 @@ import TestUtils
             }
 
             await store
-                .send(.previewHost(.presented(.deleteResponse(.success(
+                .send(.previewHost(.presented(.delete(.deleteResponse(.success(
                     BrowseFeature
                         .DeleteResult(removedIDs: [TestPath.docsAText])
-                )))))
+                ))))))
+            await store.receive(\.previewHost.presented.delete.delegate.deleted)
             await store.receive(\.previewHost.presented.delegate.contentsChanged)
             await store.receive(.previewHost(.presented(.delegate(.removed)))) {
                 $0.previewHost = nil

@@ -78,18 +78,12 @@ public struct BrowseFeature {
         case newFileConfirmed(String)
         case newFileExtensionsLoaded([String])
         case newFileResponse(Result<FileItem, FilesClientError>)
-        case deleteCancelled
-        case deleteConfirmed
         /// Confirm came from a full screen preview: dismiss the cover, then delete after a
         /// short settle so the list row animates out where the user can see it.
         case deleteConfirmedFromPreview
         /// Delete Permanently on a confirmation that would otherwise move the item to the trash.
-        case deletePermanentlyConfirmed(fromPreview: Bool)
-        /// The prompt about items the trash refused: delete them for good, or leave them.
-        case keptDeletePermanentlyConfirmed
-        case keptDeleteDismissed
-        case deleteImpactResponse(Result<DeleteImpact, FilesClientError>)
-        case deleteResponse(Result<DeleteResult, FilesClientError>)
+        case deletePermanentlyConfirmedFromPreview
+        case delete(BrowseDeleteFeature.Action)
         case extractTapped(FileItem, entryPaths: [String]? = nil)
         case extractHereTapped(FileItem)
         case extractResponse(Result<[FileItem], FilesClientError>)
@@ -111,12 +105,7 @@ public struct BrowseFeature {
         case selectAllTapped
         case deselectAllTapped
         case bulkDeleteTapped
-        case bulkDeleteCancelled
-        case bulkDeleteConfirmed
-        case bulkDeletePermanentlyConfirmed
-        case bulkDeleteProgressed(Double)
         case bulkDeleteCancelTapped
-        case bulkDeleteResponse(Result<DeleteResult, FilesClientError>)
         case bulkFavoriteTapped
         case bulkFavoriteResponse(BulkFavoriteToggleResult)
         case bulkDownloadTapped

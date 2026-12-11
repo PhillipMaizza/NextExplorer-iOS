@@ -197,9 +197,11 @@ struct BrowseActionSheets: ViewModifier {
         return BrowseDeleteCopy.alert(
             title: BrowseDeleteCopy.title(confirming: store.deleteConfirmationItem),
             check: store.deleteImpactCheck,
-            onConfirm: { store.send(fromPreview ? .deleteConfirmedFromPreview : .deleteConfirmed) },
-            onDeletePermanently: { store.send(.deletePermanentlyConfirmed(fromPreview: fromPreview)) },
-            onDismiss: { store.send(.deleteCancelled) }
+            onConfirm: { store.send(fromPreview ? .deleteConfirmedFromPreview : .delete(.deleteConfirmed)) },
+            onDeletePermanently: {
+                store.send(fromPreview ? .deletePermanentlyConfirmedFromPreview : .delete(.deletePermanentlyConfirmed))
+            },
+            onDismiss: { store.send(.delete(.deleteCancelled)) }
         )
     }
 
@@ -211,8 +213,8 @@ struct BrowseActionSheets: ViewModifier {
     private var keptSheet: DSAlertSheet {
         BrowseDeleteCopy.keptAlert(
             store.keptDeletes,
-            onDeletePermanently: { store.send(.keptDeletePermanentlyConfirmed) },
-            onDismiss: { store.send(.keptDeleteDismissed) }
+            onDeletePermanently: { store.send(.delete(.keptDeletePermanentlyConfirmed)) },
+            onDismiss: { store.send(.delete(.keptDeleteDismissed)) }
         )
     }
 
@@ -304,7 +306,7 @@ struct BrowseListSheets: ViewModifier {
     func body(content: Content) -> some View {
         content
             .dsAlert(isPresented: .shown(
-                store.bulkDeletePhase.isConfirming && BrowseDeleteCopy.isReady(store.deleteImpactCheck)
+                store.isConfirmingBulkDelete && BrowseDeleteCopy.isReady(store.deleteImpactCheck)
             )) { bulkDeleteAlert }
             .dsSheet(isPresented: $isSortSheetPresented) { sortSheet }
             .dsSheet(isPresented: newFolderBinding) { newFolderSheet }
@@ -323,9 +325,9 @@ struct BrowseListSheets: ViewModifier {
         BrowseDeleteCopy.alert(
             title: BrowseDeleteCopy.bulkTitle(selected: store.selectedItems),
             check: store.deleteImpactCheck,
-            onConfirm: { store.send(.bulkDeleteConfirmed) },
-            onDeletePermanently: { store.send(.bulkDeletePermanentlyConfirmed) },
-            onDismiss: { store.send(.bulkDeleteCancelled) }
+            onConfirm: { store.send(.delete(.bulkDeleteConfirmed)) },
+            onDeletePermanently: { store.send(.delete(.bulkDeletePermanentlyConfirmed)) },
+            onDismiss: { store.send(.delete(.bulkDeleteCancelled)) }
         )
     }
 

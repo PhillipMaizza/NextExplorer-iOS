@@ -73,12 +73,12 @@ import TestUtils
                 ),
                 ChangeCase(
                     name: "delete",
-                    action: .deleteResponse(.success(.init(removedIDs: [TestPath.docsAText]))),
+                    action: .delete(.delegate(.deleted(.init(removedIDs: [TestPath.docsAText])))),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(
                     name: "bulk delete",
-                    action: .bulkDeleteResponse(.success(.init(removedIDs: [TestPath.docsAText]))),
+                    action: .delete(.delegate(.bulkDeleted(.init(removedIDs: [TestPath.docsAText])))),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(
@@ -116,7 +116,7 @@ import TestUtils
                     expected: .everything
                 ),
                 ChangeCase(name: "rename failure", action: .renameResponse(.failure(.offline)), expected: nil),
-                ChangeCase(name: "delete failure", action: .deleteResponse(.failure(.offline)), expected: nil),
+                ChangeCase(name: "delete failure", action: .delete(.delegate(.failed(.offline))), expected: nil),
                 ChangeCase(name: "transfer failure", action: .transferResponse(.failure(.offline)), expected: nil),
                 ChangeCase(name: "undo failure", action: .undoResponse(.failure(.offline)), expected: nil),
                 ChangeCase(name: "redo failure", action: .redoResponse(.failure(.offline)), expected: nil),

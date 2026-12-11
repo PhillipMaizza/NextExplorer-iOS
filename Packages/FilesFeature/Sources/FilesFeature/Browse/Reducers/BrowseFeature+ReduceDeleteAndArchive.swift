@@ -24,22 +24,6 @@ extension BrowseFeature {
             state.fileActionErrorMessage = error.userMessage
             return .none
 
-        case .deleteCancelled:
-            state.deleteConfirmationItem = nil
-            state.deleteImpactCheck = .idle
-            return .cancel(id: state.cancelID(.deleteImpact))
-
-        case let .deleteImpactResponse(.success(impact)):
-            state.deleteImpactCheck = .loaded(impact)
-            return .none
-
-        case .deleteImpactResponse(.failure):
-            state.deleteImpactCheck = .unavailable
-            return .none
-
-        case .deleteConfirmed:
-            return confirmDelete(&state)
-
         default:
             return reduceDeleteOutcome(&state, action)
         }
@@ -50,31 +34,18 @@ extension BrowseFeature {
         case .deleteConfirmedFromPreview:
             return .merge(
                 .send(.previewDismissed),
-                confirmDelete(&state, deferred: true)
+                BrowseDeleteFeature().confirm(&state.deleteContext, deferred: true).map(Action.delete)
             )
 
-        case let .deletePermanentlyConfirmed(fromPreview):
-            guard fromPreview else { return confirmDelete(&state, permanent: true) }
+        case .deletePermanentlyConfirmedFromPreview:
             return .merge(
                 .send(.previewDismissed),
-                confirmDelete(&state, deferred: true, permanent: true)
+                BrowseDeleteFeature().confirm(&state.deleteContext, deferred: true, permanent: true)
+                    .map(Action.delete)
             )
 
-        case .keptDeletePermanentlyConfirmed:
-            return deleteKeptPermanently(&state)
-
-        case .keptDeleteDismissed:
-            state.keptDeletes = []
-            return .none
-
-        case let .deleteResponse(.success(result)):
-            state.isPerformingFileAction = false
+        case let .delete(.delegate(.deleted(result))):
             return applyDeleteResult(&state, result)
-
-        case let .deleteResponse(.failure(error)):
-            state.isPerformingFileAction = false
-            state.fileActionErrorMessage = error.userMessage
-            return refetchAfterAmbiguousFailure(&state, error)
 
         case let .extractTapped(item, entryPaths):
             guard let entryPaths else {

@@ -92,7 +92,8 @@ struct BrowseMutationFailureTests {
             $0.holdFavorites(favorites)
         }
 
-        await store.send(.deleteResponse(.failure(error))) {
+        await store.send(.delete(.deleteResponse(.failure(error))))
+        await store.receive(\.delete.delegate.failed) {
             $0.fileActionErrorMessage = error.userMessage
             $0.toast.raise(.warning(error.userMessage))
             $0.phase = .loading
@@ -133,7 +134,8 @@ struct BrowseMutationFailureTests {
         // No filesClient override: a refetch fails the test as unimplemented.
         let store = BrowseFixtures.store(BrowseFixtures.loadedState(TestPath.docsLowercase, items: [kept]))
 
-        await store.send(.deleteResponse(.failure(.server(statusCode: 500)))) {
+        await store.send(.delete(.deleteResponse(.failure(.server(statusCode: 500)))))
+        await store.receive(\.delete.delegate.failed) {
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 500).userMessage
             $0.toast.raise(.warning(FilesClientError.server(statusCode: 500).userMessage))
         }
