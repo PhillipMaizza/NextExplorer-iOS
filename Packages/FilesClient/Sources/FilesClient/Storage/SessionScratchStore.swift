@@ -23,6 +23,7 @@ public struct SessionScratchStore: Sendable {
     }
 
     public var purge: @Sendable (_ scope: Scope) -> Void
+    public var remove: @Sendable (_ url: URL) -> Void
 }
 
 public enum SessionScratchLocation {
@@ -61,14 +62,14 @@ public extension SessionScratchStore {
                 try? fileManager.removeItem(at: entry)
             }
             URLCache.shared.removeAllCachedResponses()
-        })
+        }, remove: { try? FileManager.default.removeItem(at: $0) })
     }
 }
 
 extension SessionScratchStore: DependencyKey {
     public static let liveValue: SessionScratchStore = .live()
-    public static let testValue = SessionScratchStore(purge: { _ in })
-    public static let previewValue = SessionScratchStore(purge: { _ in })
+    public static let testValue = SessionScratchStore(purge: { _ in }, remove: { _ in })
+    public static let previewValue = SessionScratchStore(purge: { _ in }, remove: { _ in })
 }
 
 public extension DependencyValues {

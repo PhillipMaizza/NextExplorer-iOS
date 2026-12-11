@@ -116,7 +116,7 @@ struct ArchivePreviewLoadingTests {
     }
 
     @Test("Closing the browser removes its scratch folder")
-    func closingRemovesTheScratchFolder() async throws {
+    func closingRemovesTheScratchFolder() async {
         let ownArchive = FileItem(
             name: TestID.name(),
             path: TestFolder.files,
@@ -125,14 +125,18 @@ struct ArchivePreviewLoadingTests {
             kind: TestKind.archive
         )
         let scratch = ArchiveBrowserFeature.scratchDirectory(for: ownArchive)
-        try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
+        let removed = LockIsolated<[URL]>([])
         let store = TestStore(
             initialState: ArchiveBrowserFeature.State(archive: ownArchive, serverURL: TestHost.serverURL)
-        ) { ArchiveBrowserFeature() }
+        ) {
+            ArchiveBrowserFeature()
+        } withDependencies: {
+            $0.sessionScratchStore.remove = { url in removed.withValue { $0.append(url) } }
+        }
 
         await store.send(.closed).finish()
 
-        #expect(!FileManager.default.fileExists(atPath: scratch.path))
+        #expect(removed.value == [scratch])
     }
 
     private static func eightPixelImage() -> CGImage {

@@ -108,6 +108,7 @@ public struct ArchiveBrowserFeature {
 
     @Dependency(\.filesClient) var filesClient
     @Dependency(\.archiveReader) var archiveReader
+    @Dependency(\.sessionScratchStore) var sessionScratchStore
 
     public var body: some ReducerOf<Self> {
         Reduce { state, action in
@@ -225,10 +226,11 @@ public struct ArchiveBrowserFeature {
                     .cancel(id: CancelID.text)
                 )
                 let scratch = Self.scratchDirectory(for: state.archive)
+                let sessionScratchStore = sessionScratchStore
                 return .merge(
                     cancels,
                     Self.release(state.source),
-                    .run { _ in try? FileManager.default.removeItem(at: scratch) }
+                    .run { _ in sessionScratchStore.remove(scratch) }
                 )
             }
         }
