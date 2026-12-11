@@ -147,18 +147,19 @@ struct BrowseOfficeEditorTests {
             $0.date = .constant(MockDate.date)
         }
 
-        await store.send(.viewSharesFromPreviewTapped)
-        await store.receive(.previewHost(.presented(.previewDismissed)))
+        await store.send(.previewCover(.viewSharesTapped))
+        await store.receive(.previewCover(.delegate(.goToSharedTab)))
+        await store.receive(.previewCover(.host(.presented(.previewDismissed))))
         await store.receive(.delegate(.goToSharedTab))
-        await store.receive(.previewHost(.presented(.officeEditor(.presented(.closeTapped))))) {
+        await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.closeTapped)))))) {
             $0.previewHost?.officeEditor?.isClosing = true
         }
-        await store.receive(.previewHost(.presented(.officeEditor(.presented(.delegate(.closed))))))
-        await store.receive(.previewHost(.presented(.previewDismissed))) {
+        await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.delegate(.closed)))))))
+        await store.receive(.previewCover(.host(.presented(.previewDismissed)))) {
             $0.previewHost?.previewItem = nil
             $0.previewHost?.officeEditor = nil
         }
-        await store.receive(.previewHost(.presented(.delegate(.previewClosed)))) {
+        await store.receive(.previewCover(.host(.presented(.delegate(.previewClosed))))) {
             $0.previewHost = nil
         }
     }
@@ -196,16 +197,16 @@ struct BrowseOfficeEditorTests {
             $0.date = .constant(MockDate.date)
         }
 
-        await store.send(.previewHost(.presented(.previewDismissed)))
-        await store.receive(.previewHost(.presented(.officeEditor(.presented(.closeTapped))))) {
+        await store.send(.previewCover(.host(.presented(.previewDismissed))))
+        await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.closeTapped)))))) {
             $0.previewHost?.officeEditor?.isClosing = true
         }
-        await store.receive(.previewHost(.presented(.officeEditor(.presented(.delegate(.closed))))))
-        await store.receive(.previewHost(.presented(.previewDismissed))) {
+        await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.delegate(.closed)))))))
+        await store.receive(.previewCover(.host(.presented(.previewDismissed)))) {
             $0.previewHost?.previewItem = nil
             $0.previewHost?.officeEditor = nil
         }
-        await store.receive(.previewHost(.presented(.delegate(.previewClosed)))) {
+        await store.receive(.previewCover(.host(.presented(.delegate(.previewClosed))))) {
             $0.previewHost = nil
         }
     }

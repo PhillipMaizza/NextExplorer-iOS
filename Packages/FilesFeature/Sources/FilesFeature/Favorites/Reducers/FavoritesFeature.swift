@@ -200,12 +200,11 @@ public struct FavoritesFeature {
         case favoritesMoved(IndexSet, Int)
         case reorderResponse(Result<[Favorite], FilesClientError>)
         case search(FavoriteSearchFeature.Action)
-        case viewSharesFromPreviewTapped
         case searchResultTapped(SearchResultItem)
         /// A search result's Show in Enclosing Folder: pushes the folder it lives in, keeping the
         /// search under it to come back to.
         case searchResultEnclosingFolderTapped(SearchResultItem)
-        case previewHost(PresentationAction<BrowseFeature.Action>)
+        case previewCover(PreviewCoverFeature.Action)
         case selectModeToggled
         case preferenceToggled(UserPreferenceKey, Bool)
         case itemSelectionToggled(Favorite.ID)
@@ -277,15 +276,13 @@ public struct FavoritesFeature {
 
     public var body: some ReducerOf<Self> {
         Scope(state: \.search, action: \.search) { FavoriteSearchFeature() }
+        Scope(state: \.previewCoverContext, action: \.previewCover) { PreviewCoverFeature() }
         Reduce(reduceFavorites)
             .forEach(\.path, action: \.path) {
                 BrowseFeature()
             }
             .ifLet(\.$editSheet, action: \.editSheet) {
                 FavoriteEditFeature()
-            }
-            .ifLet(\.$previewHost, action: \.previewHost) {
-                BrowseFeature()
             }
             .ifLet(\.$shareLink, action: \.shareLink) {
                 CreateShareLinkFeature()

@@ -166,9 +166,9 @@ struct OfflineTabView: FileListModeView {
                 )
                 .downloadRenameSheet(store: store)
                 .modifier(PreviewHostCover(
-                    host: $store.scope(state: \.previewHost, action: \.previewHost),
+                    host: $store.scope(state: \.previewHost, action: \.previewCover.host),
                     zoom: zoom,
-                    onViewShares: { store.send(.viewSharesFromPreviewTapped) }
+                    onViewShares: { store.send(.previewCover(.viewSharesTapped)) }
                 ))
                 .fullScreenCover(item: $store.previewedDownload) { download in
                     ZoomingPreview(sourceID: download.id, context: zoom) {

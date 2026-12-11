@@ -26,7 +26,7 @@ struct FavoritesInspector: ViewModifier {
                 .dsSheet(item: $store.scope(state: \.shareLink, action: \.shareLink)) { linkStore in
                     CreateShareLinkSheet(
                         store: linkStore,
-                        onViewShares: { store.send(.viewSharesFromPreviewTapped) }
+                        onViewShares: { store.send(.previewCover(.viewSharesTapped)) }
                     )
                 }
         } else {

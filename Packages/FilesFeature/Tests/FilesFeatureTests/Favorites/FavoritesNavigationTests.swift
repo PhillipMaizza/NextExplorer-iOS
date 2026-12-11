@@ -223,14 +223,15 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
             ])
         }
 
-        await store.send(.searchResultTapped(result)) {
+        await store.send(.searchResultTapped(result))
+        await store.receive(\.previewCover.opened) {
             $0.previewHost = .previewHost(for: kept, serverURL: serverURL, folderTitle: SampleName.photos)
         }
-        await store.receive(\.previewHost.rowTapped)
-        await store.send(.previewHost(.presented(.previewDismissed))) {
+        await store.receive(\.previewCover.host.rowTapped)
+        await store.send(.previewCover(.host(.presented(.previewDismissed)))) {
             $0.previewHost?.previewItem = nil
         }
-        await store.receive(.previewHost(.presented(.delegate(.previewClosed)))) {
+        await store.receive(.previewCover(.host(.presented(.delegate(.previewClosed))))) {
             $0.previewHost = nil
         }
     }

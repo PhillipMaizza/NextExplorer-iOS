@@ -198,8 +198,7 @@ extension OfflineTabFeature {
             )
             host.offlineItemIDs = [item.id]
             host.offlinePinnedItemIDs = [item.id]
-            state.previewHost = host
-            return .send(.previewHost(.presented(.rowTapped(item))))
+            return .send(.previewCover(.opened(host, item: item)))
 
         default:
             return reducePreviewHost(&state, action)
@@ -208,35 +207,28 @@ extension OfflineTabFeature {
 
     func reducePreviewHost(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .previewHost(.presented(.delegate(.offlinePinRequested(items)))):
+        case let .previewCover(.delegate(.offlinePinRequested(items))):
             return .send(.delegate(.offlinePinRequested(items)))
 
-        case let .previewHost(.presented(.delegate(.offlineUnpinRequested(path)))):
-            state.previewHost = nil
-            return .send(.delegate(.offlineUnpinRequested(path: path)))
+        case let .previewCover(.delegate(.offlineUnpinRequested(path))):
+            return .merge(
+                .send(.previewCover(.closeRequested)),
+                .send(.delegate(.offlineUnpinRequested(path: path)))
+            )
 
-        case let .previewHost(.presented(.delegate(.downloadRequested(items)))):
+        case let .previewCover(.delegate(.downloadRequested(items))):
             return .send(.delegate(.downloadRequested(items)))
 
-        case let .previewHost(.presented(.delegate(.saveRequested(requests)))):
+        case let .previewCover(.delegate(.saveRequested(requests))):
             return .send(.delegate(.saveRequested(requests)))
 
-        case .previewHost(.presented(.delegate(.goToSharedTab))), .viewSharesFromPreviewTapped:
-            guard state.previewHost?.hasOpenOfficeEditor != true else {
-                return .merge(.send(.previewHost(.presented(.previewDismissed))), .send(.delegate(.goToSharedTab)))
-            }
-            state.previewHost = nil
+        case .previewCover(.delegate(.goToSharedTab)):
             return .send(.delegate(.goToSharedTab))
 
-        case .previewHost(.presented(.delegate(.previewClosed))):
-            state.previewHost = nil
-            return .none
+        case .previewCover(.delegate(.hostSharesRequested)):
+            return .send(.previewCover(.viewSharesTapped))
 
-        case .previewHost(.presented(.delegate(.removed))):
-            state.previewHost = nil
-            return .none
-
-        case .previewHost:
+        case .previewCover:
             return .none
 
         case .goBack:
@@ -345,5 +337,12 @@ extension OfflineTabFeature {
         default:
             return .none
         }
+    }
+}
+
+extension OfflineTabFeature.State {
+    var previewCoverContext: PreviewCoverFeature.State {
+        get { PreviewCoverFeature.State(host: previewHost) }
+        set { previewHost = newValue.host }
     }
 }

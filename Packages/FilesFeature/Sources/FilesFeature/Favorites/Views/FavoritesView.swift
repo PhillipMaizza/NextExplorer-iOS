@@ -197,9 +197,9 @@ struct FavoritesView: FileListModeView {
                 FavoriteEditSheet(store: editStore, onClose: { store.send(.editSheet(.dismiss)) })
             }
             .modifier(PreviewHostCover(
-                host: $store.scope(state: \.previewHost, action: \.previewHost),
+                host: $store.scope(state: \.previewHost, action: \.previewCover.host),
                 zoom: zoom,
-                onViewShares: { store.send(.viewSharesFromPreviewTapped) }
+                onViewShares: { store.send(.previewCover(.viewSharesTapped)) }
             ))
             .toolbar {
                 // The bar's actions only once something is picked, never greyed out over nothing. Showing

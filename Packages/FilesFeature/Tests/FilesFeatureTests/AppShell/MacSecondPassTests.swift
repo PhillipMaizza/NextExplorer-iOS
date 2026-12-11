@@ -189,9 +189,10 @@ import TestUtils
                 FavoritesFeature()
             }
 
-            await store.send(.viewSharesFromPreviewTapped) {
+            await store.send(.previewCover(.viewSharesTapped)) {
                 $0.previewHost = nil
             }
+            await store.receive(.previewCover(.delegate(.goToSharedTab)))
             await store.receive(.delegate(.goToSharedTab))
         }
     }
