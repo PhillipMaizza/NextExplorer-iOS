@@ -98,6 +98,25 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
         ])
     }
 
+    @Test("A code check clears the last error and its highlighted fields and logs the code's shape")
+    func codeCheckClearsTheError() async throws {
+        let clock = TestClock()
+        var state = secondFactorState(code: TestAccount.totpCode)
+        state.errorMessage = TestValue.outdated
+        state.invalidFieldsScope = .identifierAndPassword
+        let store = Support.makeStore(state, clock: clock) { [user] in
+            $0.authClient.loginTOTP = { _, _ in user }
+        }
+
+        await store.send(.secondFactor(.codeSubmitButtonTapped)) {
+            $0.secondFactor.phase = .submitting
+            $0.errorMessage = nil
+            $0.invalidFieldsScope = nil
+        }
+        #expect(store.state.diagnostics.entries == [Support.entry("code: sending, 6 digits")])
+        try await Support.finishSuccessfulSubmit(store, clock: clock, user: user, viaSecondFactor: true)
+    }
+
     struct CodeFailureCase: Sendable {
         let mode: LoginFormFeature.CodeMode
         let code: String
