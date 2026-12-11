@@ -74,6 +74,7 @@ struct ChangePasswordView: View {
                             text: $store.confirmPassword.sending(\.confirmPasswordChanged)
                         )
                         .textContentType(.newPassword)
+                        .onSubmit { store.send(.submitTapped) }
                     }
                 }
 

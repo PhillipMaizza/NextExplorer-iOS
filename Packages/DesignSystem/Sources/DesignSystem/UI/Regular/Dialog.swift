@@ -253,6 +253,7 @@ public struct DialogButtons<Leading: View>: View {
     /// `nil` hides Cancel, for a dialog whose only way out is its confirm button.
     var cancelTitle: String? = L10n.Common.cancel
     var secondaryTitle: String?
+    var isSecondaryEnabled = true
     var onSecondary: () -> Void = {}
     let onCancel: () -> Void
     let onConfirm: () -> Void
@@ -265,6 +266,7 @@ public struct DialogButtons<Leading: View>: View {
         confirmIdentifier: String = "",
         cancelTitle: String? = L10n.Common.cancel,
         secondaryTitle: String? = nil,
+        isSecondaryEnabled: Bool = true,
         onSecondary: @escaping () -> Void = {},
         onCancel: @escaping () -> Void,
         onConfirm: @escaping () -> Void,
@@ -276,6 +278,7 @@ public struct DialogButtons<Leading: View>: View {
         self.confirmIdentifier = confirmIdentifier
         self.cancelTitle = cancelTitle
         self.secondaryTitle = secondaryTitle
+        self.isSecondaryEnabled = isSecondaryEnabled
         self.onSecondary = onSecondary
         self.onCancel = onCancel
         self.onConfirm = onConfirm
@@ -289,6 +292,7 @@ public struct DialogButtons<Leading: View>: View {
             if let secondaryTitle {
                 Button(secondaryTitle, action: onSecondary)
                     .buttonStyle(.regularDS(.outline, size: Metrics.buttonSize))
+                    .disabled(!isSecondaryEnabled)
             }
             if let cancelTitle {
                 Button(cancelTitle, action: onCancel)

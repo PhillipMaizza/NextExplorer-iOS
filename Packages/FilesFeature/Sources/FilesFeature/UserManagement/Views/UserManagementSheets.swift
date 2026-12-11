@@ -55,6 +55,7 @@ struct CreateUserSheet: View {
                             L10n.UserManagement.createPasswordPlaceholder(CredentialRules.minimumPasswordLength),
                             text: $store.createPassword
                         )
+                        .onSubmit { store.send(.createSubmitTapped) }
                     }
                     DSToggleRow(
                         title: L10n.UserManagement.createGrantAdminToggle,
@@ -117,6 +118,7 @@ struct SetPasswordSheet: View {
                             L10n.UserManagement.setPasswordPlaceholder(CredentialRules.minimumPasswordLength),
                             text: $store.newPassword
                         )
+                        .onSubmit { store.send(.passwordSubmitTapped) }
                     }
                 }
             }

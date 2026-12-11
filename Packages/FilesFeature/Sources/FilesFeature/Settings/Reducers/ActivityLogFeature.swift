@@ -294,6 +294,7 @@ public struct ActivityLogFeature {
                 return .none
 
             case .clearConfirmed:
+                guard state.clearPhase != .running else { return .none }
                 state.clearPhase = .running
                 state.listError = nil
                 let serverURL = state.serverURL

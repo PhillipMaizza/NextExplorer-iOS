@@ -42,6 +42,7 @@ struct VolumeAssignSheet: View {
                     LabeledField(L10n.UserDetail.volumeSheetLabelField, uppercased: false) {
                         DSTextField(L10n.UserDetail.volumeSheetLabelPlaceholder, text: $store.volumeLabel)
                             .autocorrectionDisabled()
+                            .onSubmit { store.send(.volumeSubmitTapped) }
                     }
 
                     VStack(alignment: .leading, spacing: .space4) {
