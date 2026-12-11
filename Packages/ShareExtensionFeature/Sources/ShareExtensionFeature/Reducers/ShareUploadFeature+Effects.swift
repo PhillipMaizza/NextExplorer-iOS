@@ -52,10 +52,9 @@ extension ShareUploadFeature {
             do {
                 let listing = try await filesClient.browse(credentials.serverBaseURL, path)
                 check = listing.access.canUpload ? .usable : .unavailable
-            } catch FilesClientError.server(statusCode: HTTPStatus.notFound.rawValue),
-                FilesClientError.serverMessage(statusCode: HTTPStatus.notFound.rawValue, _),
-                FilesClientError.forbidden
-            {
+            } catch let error as FilesClientError where error.isNotFound {
+                check = .unavailable
+            } catch FilesClientError.forbidden {
                 check = .unavailable
             } catch FilesClientError.sessionExpired {
                 check = .signedOut

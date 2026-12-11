@@ -49,6 +49,10 @@ public extension FilesClientError {
         }
     }
 
+    var isNotFound: Bool {
+        statusCode == HTTPStatus.notFound.rawValue
+    }
+
     var isBadRequest: Bool {
         statusCode == HTTPStatus.badRequest.rawValue
     }

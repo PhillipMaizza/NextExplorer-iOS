@@ -72,12 +72,3 @@ enum LaunchFolder {
         return newPath + String(Constants.separator) + launchFolder.dropFirst(prefix.count)
     }
 }
-
-extension FilesClientError {
-    var isNotFound: Bool {
-        switch self {
-        case let .server(statusCode), let .serverMessage(statusCode, _): statusCode == HTTPStatus.notFound
-        default: false
-        }
-    }
-}
