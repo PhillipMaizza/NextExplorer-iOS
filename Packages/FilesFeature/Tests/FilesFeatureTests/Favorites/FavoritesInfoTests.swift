@@ -153,8 +153,9 @@ struct FavoritesInfoTests: FavoritesTestSupport {
         initial.infoPhase = .loaded
         let store = store(initial) { metadata(of: $0) }
 
-        await store.send(.removeTapped(favorite))
+        await store.send(.removeTapped(favorite)) { $0.removingIDs = [favorite.id] }
         await store.receive(\.removeResponse) {
+            $0.removingIDs = []
             $0.favorites.remove(id: favorite.id)
             $0.infoItem = nil
             $0.infoMetadata = nil
