@@ -400,7 +400,8 @@ def check_lint(changed):
     if not swift:
         return []
     findings = []
-    with tempfile.TemporaryDirectory(dir=ROOT / ".git") as temp:
+    git_dir = subprocess.run(["git", "rev-parse", "--absolute-git-dir"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    with tempfile.TemporaryDirectory(dir=git_dir) as temp:
         into = pathlib.Path(temp)
         materialize(tracked([".swiftformat", ".swiftlint.yml", ".swiftlint-baseline.json", *swift], None), None, into)
         for command in (["swiftformat", "--lint", *swift], ["swiftlint", "lint", "--quiet", "--strict", "--force-exclude", "--baseline", ".swiftlint-baseline.json", *swift]):
