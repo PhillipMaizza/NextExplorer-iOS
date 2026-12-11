@@ -3,6 +3,7 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
+    import FilesClient
     import SwiftUI
 
     private enum Metrics {
@@ -38,5 +39,16 @@
                 ? EdgeInsets(top: 0, leading: Metrics.railLeadingInset, bottom: .space12, trailing: 0)
                 : EdgeInsets(top: 0, leading: .space16, bottom: Metrics.fullBottomInset, trailing: 0)
         }
+    }
+
+    #Preview {
+        MacAccountPanel(
+            store: Store(initialState: SettingsFeature.State.preview) {
+                SettingsFeature()
+            } withDependencies: {
+                $0.filesClient = .previewValue
+            },
+            close: {}
+        )
     }
 #endif

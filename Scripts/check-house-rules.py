@@ -96,6 +96,8 @@ WIRE_MODEL = re.compile(r"\b(Codable|Decodable|Encodable)\b")
 DATA_PACKAGES = ("Packages/CoreModels/", "Packages/FilesClient/", "Packages/AuthClient/", "Packages/NetworkClient/")
 # Types whose flags are independent of each other, so no enum fits. (file name, type): why.
 INDEPENDENT_FLAGS = {
+    ("FileItemActions.swift", "FileItemActions"): "one capability per menu action",
+    ("SelectionActionsMenu.swift", "Availability"): "one capability per menu action",
     ("VLCPlaybackController.swift", "VLCPlaybackController"): "scrubbing happens while playing or paused",
     ("CodeEditorView.swift", "Coordinator"): "a reentrancy guard and a first layout latch",
     ("TrashFeature.swift", "State"): "a server setting and the select mode",
