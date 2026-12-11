@@ -91,8 +91,9 @@ extension BrowseFeature {
             return rememberFolderSizeMode(&state, .off)
 
         case let .folderSizeRefreshTapped(id):
-            guard state.folderSizeMode != .off, state.items[id: id]?.isDirectory == true else { return .none }
-            state.refreshingFolderSizeIDs.insert(id)
+            guard state.folderSizeMode != .off, state.items[id: id]?.isDirectory == true,
+                  state.refreshingFolderSizeIDs.insert(id).inserted
+            else { return .none }
             let serverURL = state.serverURL
             let filesClient = filesClient
             return .run { send in
