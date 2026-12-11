@@ -114,8 +114,14 @@ extension DownloadQueueFeatureTests {
     func aKeptFileSavesFromItsCopy() async {
         let kept = file(SampleName.notesText)
         let downloads = LockIsolated(0)
+        let keptURL = temporaryFile()
+        let copied = LockIsolated<[URL]>([])
         let store = makeStore {
-            $0.offlineFileStore = .inMemory(localURLs: [kept.id: temporaryFile()])
+            $0.offlineFileStore = .inMemory(localURLs: [kept.id: keptURL])
+            $0.sessionScratchStore.copy = { url in
+                copied.withValue { $0.append(url) }
+                return url
+            }
             $0.filesClient.downloadItem = { _, _, _ in
                 downloads.withValue { $0 += 1 }
                 throw FilesClientError.offline
@@ -139,5 +145,6 @@ extension DownloadQueueFeatureTests {
         await store.receive(.delegate(.queueFinished(summary)))
 
         #expect(downloads.value == 0)
+        #expect(copied.value == [keptURL])
     }
 }

@@ -55,6 +55,7 @@ public struct DownloadQueueFeature {
     @Dependency(\.filesClient) var filesClient
     @Dependency(\.localDownloadStore) var localDownloadStore
     @Dependency(\.deviceSaver) var deviceSaver
+    @Dependency(\.sessionScratchStore) var sessionScratchStore
     @Dependency(\.offlineFileStore) var offlineFileStore
     @Dependency(\.cacheScope) var cacheScopeSource
     @Dependency(\.uuid) var uuid

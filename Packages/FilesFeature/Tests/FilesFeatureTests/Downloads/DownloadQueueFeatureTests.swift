@@ -40,9 +40,7 @@ struct DownloadQueueFeatureTests {
     }
 
     nonisolated func temporaryFile() -> URL {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
-        FileManager.default.createFile(atPath: url.path, contents: Data("x".utf8))
-        return url
+        URL(fileURLWithPath: "/tmp/" + TestID.name())
     }
 
     /// A store whose downloads answer from the closures given, with ids and the clock fixed.

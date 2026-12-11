@@ -11,12 +11,20 @@ extension DownloadQueueFeature {
         let filesClient = filesClient
         let localDownloadStore = localDownloadStore
         let deviceSaver = deviceSaver
+        let sessionScratchStore = sessionScratchStore
         let keptCopies = offlineFileStore.pinned(to: cacheScopeSource.current())
         let tools = TransferTools(
             filesClient: filesClient,
             localDownloadStore: localDownloadStore,
             deviceSaver: deviceSaver,
-            fetch: Self.fetcher(for: job, serverURL: serverURL, filesClient: filesClient, keptCopies: keptCopies)
+            sessionScratchStore: sessionScratchStore,
+            fetch: Self.fetcher(
+                for: job,
+                serverURL: serverURL,
+                filesClient: filesClient,
+                keptCopies: keptCopies,
+                sessionScratchStore: sessionScratchStore
+            )
         )
         return .run { send in await BackgroundActivity.whileTransferring(name: Self.activityName) {
             let result = await Self.transferReportingProgress(
@@ -78,6 +86,7 @@ extension DownloadQueueFeature {
         let filesClient: FilesClient
         let localDownloadStore: LegacyDownloadStore
         let deviceSaver: DeviceSaver
+        let sessionScratchStore: SessionScratchStore
         let fetch: @Sendable (FileItem, @escaping @Sendable (TransferProgress) -> Void) async throws -> URL
     }
 
@@ -85,13 +94,14 @@ extension DownloadQueueFeature {
         for job: DownloadJob,
         serverURL: URL,
         filesClient: FilesClient,
-        keptCopies: OfflineFileStore
+        keptCopies: OfflineFileStore,
+        sessionScratchStore: SessionScratchStore
     ) -> @Sendable (FileItem, @escaping @Sendable (TransferProgress) -> Void) async throws -> URL {
         { item, onProgress in
             if !job.archiveOf.isEmpty {
                 return try await filesClient.downloadArchive(serverURL, job.archiveOf, item.path, onProgress)
             }
-            if let kept = keptCopies.localURL(item), let copy = Self.temporaryCopy(of: kept) {
+            if let kept = keptCopies.localURL(item), let copy = sessionScratchStore.copy(kept) {
                 return copy
             }
             return try await filesClient.downloadItem(serverURL, item, onProgress)
@@ -119,7 +129,7 @@ extension DownloadQueueFeature {
             let temporaryURL = try await tools.fetch(job.item) { update in
                 onProgress(update)
             }
-            defer { try? FileManager.default.removeItem(at: temporaryURL) }
+            defer { tools.sessionScratchStore.remove(temporaryURL) }
             try Task.checkCancellation()
             do {
                 return try tools.localDownloadStore.save(temporaryURL, job.fileName, scope)
@@ -127,7 +137,7 @@ extension DownloadQueueFeature {
                 throw FilesClientError.decoding(error.localizedDescription)
             }
         #else
-            return try await Self.saveToDevice(job, fetch: tools.fetch, deviceSaver: tools.deviceSaver) { update in
+            return try await Self.saveToDevice(job, tools: tools) { update in
                 onProgress(update)
             }
         #endif
@@ -138,20 +148,20 @@ extension DownloadQueueFeature {
     #if os(iOS)
         private static func saveToDevice(
             _ job: DownloadJob,
-            fetch: @Sendable (FileItem, @escaping @Sendable (TransferProgress) -> Void) async throws -> URL,
-            deviceSaver: DeviceSaver,
+            tools: TransferTools,
             onProgress: @escaping @Sendable (TransferProgress) -> Void
         ) async throws -> URL {
-            let temporaryURL = try await fetch(job.item, onProgress)
+            let deviceSaver = tools.deviceSaver
+            let temporaryURL = try await tools.fetch(job.item, onProgress)
             guard !Task.isCancelled else {
-                try? FileManager.default.removeItem(at: temporaryURL)
+                tools.sessionScratchStore.remove(temporaryURL)
                 throw CancellationError()
             }
             let staged: URL
             do {
                 staged = try deviceSaver.stage(temporaryURL, job.fileName)
             } catch {
-                try? FileManager.default.removeItem(at: temporaryURL)
+                tools.sessionScratchStore.remove(temporaryURL)
                 throw FilesClientError.decoding(error.localizedDescription)
             }
             guard case let .photos(isVideo) = job.deviceDestination else {
@@ -170,18 +180,6 @@ extension DownloadQueueFeature {
             return staged
         }
     #endif
-
-    static func temporaryCopy(of kept: URL) -> URL? {
-        let copy = FileManager.default.temporaryDirectory
-            .appendingPathComponent(NetworkClient.temporaryDownloadName())
-            .appendingPathExtension(kept.pathExtension)
-        do {
-            try FileManager.default.copyItem(at: kept, to: copy)
-            return copy
-        } catch {
-            return nil
-        }
-    }
 
     func discardStaged(_ jobs: [DownloadJob]) {
         #if os(iOS)

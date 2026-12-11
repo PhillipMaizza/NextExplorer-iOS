@@ -24,6 +24,7 @@ public struct SessionScratchStore: Sendable {
 
     public var purge: @Sendable (_ scope: Scope) -> Void
     public var remove: @Sendable (_ url: URL) -> Void
+    public var copy: @Sendable (_ url: URL) -> URL?
 }
 
 public enum SessionScratchLocation {
@@ -62,14 +63,24 @@ public extension SessionScratchStore {
                 try? fileManager.removeItem(at: entry)
             }
             URLCache.shared.removeAllCachedResponses()
-        }, remove: { try? FileManager.default.removeItem(at: $0) })
+        }, remove: { try? FileManager.default.removeItem(at: $0) }, copy: { kept in
+            let copy = temporaryDirectory
+                .appendingPathComponent(NetworkClient.temporaryDownloadName())
+                .appendingPathExtension(kept.pathExtension)
+            do {
+                try FileManager.default.copyItem(at: kept, to: copy)
+                return copy
+            } catch {
+                return nil
+            }
+        })
     }
 }
 
 extension SessionScratchStore: DependencyKey {
     public static let liveValue: SessionScratchStore = .live()
-    public static let testValue = SessionScratchStore(purge: { _ in }, remove: { _ in })
-    public static let previewValue = SessionScratchStore(purge: { _ in }, remove: { _ in })
+    public static let testValue = SessionScratchStore(purge: { _ in }, remove: { _ in }, copy: { _ in nil })
+    public static let previewValue = SessionScratchStore(purge: { _ in }, remove: { _ in }, copy: { _ in nil })
 }
 
 public extension DependencyValues {
